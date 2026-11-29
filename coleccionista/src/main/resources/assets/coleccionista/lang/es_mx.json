@@ -1859,5 +1859,6 @@
   "block.coleccionista.plafon_oficina": "Plafón de oficina",
   "coleccionista.hotel.pista.clausurada": "SI ESTÁ CLAUSURADA|BUSCA OTRA ESCALERA",
   "coleccionista.hotel.pista.comida": "ABRE LOS CAJONES|HAY COMIDA",
-  "coleccionista.man.ve_casa": "Bájense y vayan a la casa: sigan las lucecitas"
+  "coleccionista.man.ve_casa": "Bájense y vayan a la casa: sigan las lucecitas",
+  "coleccionista.man.espera_quieto": "Todavía no. Escucha primero."
 }

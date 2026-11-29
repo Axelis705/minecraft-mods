@@ -312,6 +312,113 @@ public final class Mascota {
         }
     }
 
+    // ------------------------------------------------------------------ el telón de la jaula y los que se quieren ir antes
+
+    /** Lo que había donde se pone el telón (para dejarlo igual) y desde cuándo se sube (-1: no se está subiendo). */
+    private static final Map<BlockPos, BlockState> bajoTelon = new java.util.LinkedHashMap<>();
+    private static long subeTelon = -1;
+
+    /** Las casillas del telón: frente a la reja de la jaula, de muro a muro y del piso al techo de la jaula. */
+    private static List<BlockPos> casillasTelon(MinecraftServer s) {
+        List<BlockPos> l = new ArrayList<>();
+        BlockPos o = Complejo.origen(s, "mansion");
+        if (o == null) {
+            return l;
+        }
+        int x0 = Mansion.REJA_X0 - 1, x1 = Mansion.REJA_X0 + Mansion.REJA_Z1 + 1, z = Mansion.REJA_Z - 1;
+        for (int y = Mansion.PB + 1; y <= Mansion.PA - 1; y++) {
+            for (int x = x0; x <= x1; x++) {
+                l.add(o.offset(x, y, z));
+            }
+        }
+        return l;
+    }
+
+    /** Baja (o quita de una vez) el telón de terciopelo frente a la jaula. */
+    private static void telon(MinecraftServer s, boolean poner) {
+        ServerLevel l = s.overworld();
+        if (poner) {
+            if (!bajoTelon.isEmpty()) {
+                return;
+            }
+            int abajo = Mansion.PB + 1;
+            BlockPos o = Complejo.origen(s, "mansion");
+            for (BlockPos p : casillasTelon(s)) {
+                bajoTelon.put(p, l.getBlockState(p));
+                boolean fleco = o != null && p.getY() - o.getY() == abajo;
+                l.setBlock(p, Complejo.estado(MOD + (fleco ? ":telon_borde" : ":telon")), 2);
+            }
+            BlockPos g = Complejo.pos(s, "man.jaula");
+            if (g != null) {
+                l.playSound(null, g, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 2F, 0.6F);
+            }
+            subeTelon = -1;
+        } else {
+            for (Map.Entry<BlockPos, BlockState> e : bajoTelon.entrySet()) {
+                l.setBlock(e.getKey(), e.getValue(), 2);
+            }
+            bajoTelon.clear();
+            subeTelon = -1;
+        }
+    }
+
+    /** El telón se sube de abajo hacia arriba, una fila cada 4 ticks, con su sonido de tela. */
+    private static void subirTelon(MinecraftServer s, long now) {
+        if (bajoTelon.isEmpty()) {
+            subeTelon = -1;
+            return;
+        }
+        if ((now - subeTelon) % 4 != 0) {
+            return;
+        }
+        ServerLevel l = s.overworld();
+        int fila = Integer.MAX_VALUE;
+        for (BlockPos p : bajoTelon.keySet()) {
+            fila = Math.min(fila, p.getY());
+        }
+        List<BlockPos> quitar = new ArrayList<>();
+        for (BlockPos p : bajoTelon.keySet()) {
+            if (p.getY() == fila) {
+                quitar.add(p);
+            }
+        }
+        for (BlockPos p : quitar) {
+            l.setBlock(p, bajoTelon.remove(p), 2);
+        }
+        if (!quitar.isEmpty()) {
+            l.playSound(null, quitar.get(quitar.size() / 2), SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 1.2F, 0.7F);
+        }
+    }
+
+    /** Mientras habla: el que sale del vestíbulo o sube a la galería regresa al centro del vestíbulo (una pared invisible). */
+    private static void quietos(MinecraftServer s, Evento ev) {
+        BlockPos o = Complejo.origen(s, "mansion"), c = Complejo.pos(s, "man.centro");
+        if (o == null || c == null) {
+            return;
+        }
+        for (Pieza p : ev.vivos()) {
+            Entity e = Evento.entidad(s, p);
+            if (e == null || e instanceof ServerPlayer sp && (sp.isSpectator() || sp.isCreative())) {
+                continue;
+            }
+            double x = e.getX() - o.getX(), y = e.getY() - o.getY(), z = e.getZ() - o.getZ();
+            boolean dentro = x >= Mansion.HX0 + 0.3 && x <= Mansion.HX1 + 0.7 && z >= Mansion.HZ0 + 2.3 && z <= Mansion.REJA_Z - 1.3
+                    && y < Mansion.PB + 3;
+            if (dentro) {
+                continue;
+            }
+            // de vuelta adentro, lo más cerca de donde estaba
+            double nx = Math.max(Mansion.HX0 + 1.0, Math.min(Mansion.HX1, x)), nz = Math.max(Mansion.HZ0 + 3.0, Math.min(Mansion.REJA_Z - 2.0, z));
+            double ny = c.getY();
+            if (e instanceof ServerPlayer sp) {
+                sp.teleportTo(s.overworld(), o.getX() + nx, ny, o.getZ() + nz, sp.getYRot(), sp.getXRot());
+                Plat.msg(sp, Component.translatable(MOD + ".man.espera_quieto").withStyle(ChatFormatting.GRAY), true);
+            } else {
+                e.moveTo(o.getX() + nx, ny, o.getZ() + nz, e.getYRot(), 0F);
+            }
+        }
+    }
+
     private static void puertasPasillo(MinecraftServer s, boolean abrir) {
         puerta(s, "pas_man.izq", abrir);
         puerta(s, "pas_man.der", abrir);
@@ -365,6 +472,8 @@ public final class Mascota {
             }
         }
         puertasPasillo(s, false);
+        // el telón tapa la jaula mientras habla (29-nov-2026: que no se vea hasta que empiece)
+        telon(s, true);
         Escena.presentacion(s, "II", MOD + ".man.titulo", MOD + ".man.lema");
         Pantallas.soloGrande(s, true);
         Pantallas.hablar(s, "mansion", () -> esconder(s));
@@ -379,6 +488,8 @@ public final class Mascota {
         }
         fase = Fase.ESCONDER;
         desde = s.overworld().getGameTime();
+        // se sube el telón: ahí está la jaula
+        subeTelon = desde;
         Evento ev = Evento.get(s);
         ev.reloj(s, segundosEsconder);
         Pantallas.modo(s, "texto", Component.translatable(MOD + ".man.pantalla.esconder").getString());
@@ -445,6 +556,8 @@ public final class Mascota {
             Pantallas.callar(s);
         }
         fase = Fase.CAZA;
+        // (por si se saltó el esconderse: el telón ya no estorba)
+        telon(s, false);
         desde = s.overworld().getGameTime();
         Evento ev = Evento.get(s);
         ServerPlayer p = quien(s);
@@ -749,6 +862,10 @@ public final class Mascota {
                 }
             }
             case HABLANDO -> {
+                // mientras habla nadie se va a esconder antes: el que sale del vestíbulo (o sube a la galería) regresa
+                if (now % 5 == 0) {
+                    quietos(s, ev);
+                }
                 // "¿Cascabel?… uy, creo que se escapó" (silencio)… "ah, no, ahí está": rugido y los barrotes se sacuden; luego sigue gruñendo
                 String c = Pantallas.clave();
                 if (c.endsWith(".mansion.ahi_esta") && !sacudio) {
@@ -761,6 +878,9 @@ public final class Mascota {
                 }
             }
             case ESCONDER -> {
+                if (subeTelon >= 0) {
+                    subirTelon(s, now);
+                }
                 if (now >= gruneEn) {
                     gruneEn = now + 120 + R.nextInt(120);
                     BlockPos g = Complejo.pos(s, "man.jaula");
@@ -967,6 +1087,7 @@ public final class Mascota {
         }
         fase = Fase.NADA;
         enParada = false;
+        telon(s, false);
         comiendo.clear();
         quieto.clear();
         comidos = 0;
