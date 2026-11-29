@@ -112,6 +112,17 @@ jobs:
       - name: Compilar ${{ matrix.mod }} ${{ matrix.mc }}
         working-directory: ${{ env.MOD }}
         run: ./gradlew build --no-daemon --stacktrace
+      # para cuando hay prisa: el jar (con el Core dentro) a los pocos minutos, en la rama jar-<mod>-<versión>-sinprobar; el probado
+      # sale al final en la rama de siempre
+      - name: Guardar el jar sin probar (rápido)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          MODJAR=$(ls $MOD/build/libs/${{ matrix.mod }}-*.jar | grep -vE -- '-(dev|sources|slim)\.jar$' | head -1)
+          COREJAR=$(ls $CORE/build/libs/axelis_core-*.jar | grep -vE -- '-(dev|sources|slim)\.jar$' | head -1)
+          d=$(mktemp -d)
+          cp "$MODJAR" "$d/"
+          python3 tools/jarjar.py "$d/$(basename "$MODJAR")" "$COREJAR"
+          bash tools/push_jar.sh ${{ matrix.mod }} ${{ matrix.mc }}-sinprobar "$d" ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.sha }}
       - name: Servidor de desarrollo con ${{ matrix.mod }}
         run: bash tools/boot_server.sh $MOD
       - name: Meter el Core dentro (Jar-in-Jar)
