@@ -194,9 +194,9 @@ final class Amueblar {
         switch (c.tipo) {
             case "habitacion" -> {
                 cama("cama_antigua");
-                // (la lámpara en una mesa: encima del cajón de 9 px se veía flotando)
+                // (la lámpara en el buró, de un bloque completo: encima del cajón de 9 px se veía flotando)
                 piso("cajon", false);
-                if (piso("mesa", true)) {
+                if (piso("buro", true)) {
                     encima("lampara_mesa");
                 }
                 alto("ropero");
@@ -209,9 +209,9 @@ final class Amueblar {
             case "suite" -> {
                 cama("cama_antigua");
                 cama("cama_antigua");
-                // (la lámpara en una mesa: encima del cajón de 9 px se veía flotando)
+                // (la lámpara en el buró, de un bloque completo: encima del cajón de 9 px se veía flotando)
                 piso("cajon", false);
-                if (piso("mesa", true)) {
+                if (piso("buro", true)) {
                     encima("lampara_mesa");
                 }
                 alto("sillon");
@@ -231,6 +231,8 @@ final class Amueblar {
                 piso("tina", false);
                 piso("tina", false);
                 alto("planta");
+                // (un mueble de toallas que se abre: en todos los pisos debe haber dónde buscar comida)
+                piso("buro", false);
                 pared("lavabo", 1);
                 pared("espejo", 2);
             }
@@ -242,6 +244,7 @@ final class Amueblar {
                 bloque("archivero", 2);
                 bloque("estante_archivo", 2);
                 pared("reloj", 3);
+                piso("caja_carton", false);
                 suelo("papeles");
                 suelo("papeles");
             }
@@ -311,6 +314,7 @@ final class Amueblar {
                 alto("sillon");
                 alto("candelabro");
                 piso("mesa", false);
+                piso("buro", false);
                 pared(retrato(), 2);
             }
             case "quemado" -> {
@@ -338,6 +342,7 @@ final class Amueblar {
                 piso("silla", false);
                 piso("globo", false);
                 alto("telescopio");
+                piso("caja_carton", false);
             }
             case "enfermeria" -> {
                 piso("camilla", false);

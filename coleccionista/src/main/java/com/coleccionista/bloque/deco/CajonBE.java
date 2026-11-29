@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Lo de adentro del baúl de una celda (27 casillas, como un barril). */
+/** Lo de adentro de un mueble que se abre: el baúl de una celda, un buró, una caja, un barril (27 casillas, como un barril). */
 public class CajonBE extends RandomizableContainerBlockEntity {
     private NonNullList<ItemStack> items = NonNullList.withSize(27, ItemStack.EMPTY);
 
@@ -32,7 +32,8 @@ public class CajonBE extends RandomizableContainerBlockEntity {
 
     @Override
     protected Component getDefaultName() {
-        return Component.translatable("block.coleccionista.cajon");
+        // (el nombre del mueble: "Buró antiguo", "Caja de madera"...; antes todos decían "Baúl de la celda")
+        return Component.translatable(getBlockState().getBlock().getDescriptionId());
     }
 
     @Override

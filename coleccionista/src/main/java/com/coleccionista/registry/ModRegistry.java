@@ -138,6 +138,24 @@ public final class ModRegistry {
     /** El tubo suelto del hotel: solo sirve contra las ratas (de un golpe). */
     public static final net.minecraftforge.registries.RegistryObject<Item> TUBO = ITEMS.register("tubo_suelto",
             () -> new Item(com.axeliscore.plat.Reg.item(Coleccionista.MODID, "tubo_suelto").stacksTo(1)));
+    /**
+     * La comida del hotel (29-nov-2026, pedido de Axelis: el hambre se gasta en 35 minutos): se encuentra en los cajones, burós y cajas de
+     * los cuartos, y se borra del inventario al salir del hotel. Las mentas dan un poquito de velocidad (unos segundos).
+     */
+    public static final net.minecraftforge.registries.RegistryObject<Item> HOTEL_GALLETAS = ITEMS.register("hotel_galletas",
+            () -> new Item(com.axeliscore.plat.Reg.item(Coleccionista.MODID, "hotel_galletas").stacksTo(16)
+                    .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(3).saturationMod(0.3F).fast().build())));
+    public static final net.minecraftforge.registries.RegistryObject<Item> HOTEL_CHOCOLATE = ITEMS.register("hotel_chocolate",
+            () -> new Item(com.axeliscore.plat.Reg.item(Coleccionista.MODID, "hotel_chocolate").stacksTo(16)
+                    .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(4).saturationMod(0.3F).fast().build())));
+    public static final net.minecraftforge.registries.RegistryObject<Item> HOTEL_SANDWICH = ITEMS.register("hotel_sandwich",
+            () -> new Item(com.axeliscore.plat.Reg.item(Coleccionista.MODID, "hotel_sandwich").stacksTo(16)
+                    .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(6).saturationMod(0.6F).build())));
+    public static final net.minecraftforge.registries.RegistryObject<Item> HOTEL_MENTAS = ITEMS.register("hotel_mentas",
+            () -> new com.coleccionista.hotel.Mentas(com.axeliscore.plat.Reg.item(Coleccionista.MODID, "hotel_mentas").stacksTo(16)
+                    .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(1).saturationMod(0.1F).fast().alwaysEat()
+                            .effect(() -> new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED,
+                                    com.coleccionista.hotel.Mentas.TICKS, 0, false, true, true), 1F).build())));
     public static final net.minecraftforge.registries.RegistryObject<SoundEvent> HOTEL_TIMBRE = SOUNDS.register("hotel_timbre",
             () -> SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation(Coleccionista.MODID, "hotel_timbre")));
     public static final net.minecraftforge.registries.RegistryObject<SoundEvent> HOTEL_CARRITO = SOUNDS.register("hotel_carrito",

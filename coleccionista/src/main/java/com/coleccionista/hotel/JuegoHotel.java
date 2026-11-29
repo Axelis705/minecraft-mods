@@ -554,6 +554,7 @@ public final class JuegoHotel {
         }
         escribirTablero(s);
         escribirPistas(s);
+        ponerComida(s);
         ponerMonitores(s);
         encenderTodo(s);
     }
@@ -1154,12 +1155,66 @@ public final class JuegoHotel {
         l.playSound(null, c, SoundEvents.FIREWORK_ROCKET_TWINKLE, SoundSource.PLAYERS, 0.8F, 1.2F);
     }
 
+    /** Le quita lo que es del hotel: la tubería y la comida (al salir por el tobogán y al terminar el juego). */
     private static void quitarTubos(ServerPlayer sp) {
         for (int i = 0; i < sp.getInventory().getContainerSize(); i++) {
-            if (sp.getInventory().getItem(i).is(ModRegistry.TUBO.get())) {
+            if (delHotel(sp.getInventory().getItem(i))) {
                 sp.getInventory().setItem(i, ItemStack.EMPTY);
             }
         }
+    }
+
+    private static boolean delHotel(ItemStack st) {
+        return st.is(ModRegistry.TUBO.get()) || st.is(ModRegistry.HOTEL_GALLETAS.get()) || st.is(ModRegistry.HOTEL_CHOCOLATE.get())
+                || st.is(ModRegistry.HOTEL_SANDWICH.get()) || st.is(ModRegistry.HOTEL_MENTAS.get());
+    }
+
+    /** Cuánta comida hay en todo el hotel (por partida): unas 5 cosas de comer por piso y una o dos mentas. */
+    public static int comidaPorPiso = 5, mentasPorPiso = 1;
+
+    /**
+     * La comida del hotel (29-nov-2026): se vacían todos los cajones, burós, cajas y barriles del hotel y en algunos (al azar, unos cuantos
+     * por piso) se pone algo de comer: galletas, chocolate o un sándwich; y en unos pocos, caramelos de menta. En las cocinas hay más.
+     */
+    private static void ponerComida(MinecraftServer s) {
+        ServerLevel l = nivel(s);
+        BlockPos o = Complejo.origen(s, "hotel");
+        if (o == null) {
+            return;
+        }
+        int x1 = o.getX() + com.coleccionista.mapa.HotelPisos.X1, z1 = o.getZ() + com.coleccionista.mapa.HotelPisos.Z1;
+        int y1 = o.getY() + Hotel.PISOS * Hotel.ALTO_PISO;
+        Map<Integer, List<com.coleccionista.bloque.deco.CajonBE>> porPiso = new HashMap<>();
+        for (int cx = o.getX() >> 4; cx <= x1 >> 4; cx++) {
+            for (int cz = o.getZ() >> 4; cz <= z1 >> 4; cz++) {
+                for (var be : l.getChunk(cx, cz).getBlockEntities().values()) {
+                    BlockPos p = be.getBlockPos();
+                    if (be instanceof com.coleccionista.bloque.deco.CajonBE c && p.getX() >= o.getX() && p.getX() <= x1 && p.getZ() >= o.getZ()
+                            && p.getZ() <= z1 && p.getY() >= o.getY() && p.getY() <= y1) {
+                        c.clearContent();
+                        c.setChanged();
+                        porPiso.computeIfAbsent(Hotel.piso(p.getY() - o.getY()), k -> new ArrayList<>()).add(c);
+                    }
+                }
+            }
+        }
+        int puestas = 0;
+        for (List<com.coleccionista.bloque.deco.CajonBE> cs : porPiso.values()) {
+            Collections.shuffle(cs, R);
+            int i = 0;
+            for (int k = 0; k < comidaPorPiso && i < cs.size(); k++, i++) {
+                int q = R.nextInt(10);
+                ItemStack st = new ItemStack(q < 4 ? ModRegistry.HOTEL_GALLETAS.get() : q < 7 ? ModRegistry.HOTEL_CHOCOLATE.get()
+                        : ModRegistry.HOTEL_SANDWICH.get(), R.nextInt(4) == 0 ? 2 : 1);
+                cs.get(i).setItem(R.nextInt(27), st);
+                puestas++;
+            }
+            for (int k = 0; k < mentasPorPiso + (R.nextInt(3) == 0 ? 1 : 0) && i < cs.size(); k++, i++) {
+                cs.get(i).setItem(R.nextInt(27), new ItemStack(ModRegistry.HOTEL_MENTAS.get(), 1 + R.nextInt(2)));
+                puestas++;
+            }
+        }
+        Coleccionista.LOGGER.info("COLECCIONISTA_HOTEL comida cajones={} con_algo={}", porPiso.values().stream().mapToInt(List::size).sum(), puestas);
     }
 
     // ------------------------------------------------------------------ las puertas

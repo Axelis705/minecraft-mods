@@ -1848,5 +1848,10 @@
   "block.coleccionista.caja_madera": "Wooden crate",
   "block.coleccionista.caja_carton": "Cardboard box",
   "block.coleccionista.buro": "Antique nightstand",
-  "block.coleccionista.puerta_cuarto": "Hotel room door"
+  "block.coleccionista.puerta_cuarto": "Hotel room door",
+  "item.coleccionista.hotel_galletas": "Minibar crackers",
+  "item.coleccionista.hotel_chocolate": "Minibar chocolate",
+  "item.coleccionista.hotel_sandwich": "Room service sandwich",
+  "item.coleccionista.hotel_mentas": "Peppermint candies",
+  "item.coleccionista.hotel_mentas.desc": "A little faster for %s seconds"
 }

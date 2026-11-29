@@ -1848,5 +1848,10 @@
   "block.coleccionista.caja_madera": "Caja de madera",
   "block.coleccionista.caja_carton": "Caja de cartón",
   "block.coleccionista.buro": "Buró antiguo",
-  "block.coleccionista.puerta_cuarto": "Puerta de cuarto"
+  "block.coleccionista.puerta_cuarto": "Puerta de cuarto",
+  "item.coleccionista.hotel_galletas": "Galletas del minibar",
+  "item.coleccionista.hotel_chocolate": "Chocolate del minibar",
+  "item.coleccionista.hotel_sandwich": "Sándwich del servicio a cuartos",
+  "item.coleccionista.hotel_mentas": "Caramelos de menta",
+  "item.coleccionista.hotel_mentas.desc": "Un poquito más rápido por %s segundos"
 }
