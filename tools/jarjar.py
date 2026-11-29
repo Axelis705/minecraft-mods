@@ -6,8 +6,10 @@ Mete un mod dentro de otro (Jar-in-Jar de Forge), sin depender de ForgeGradle (s
 
 - El jar de la librería queda en META-INF/jarjar/<nombre>.jar dentro del jar del mod.
 - Se escribe (o se completa) META-INF/jarjar/metadata.json, que Forge lee al arrancar: si varios mods traen la misma librería
-  (mismo grupo y artefacto), carga UNA sola, la de versión más alta dentro de los rangos que piden.
-- La versión se saca del mods.toml de la librería. Por defecto: grupo com.axeliscore, artefacto axelis_core, rango [1.0.0,).
+  (mismo grupo y artefacto), carga UNA sola: junta los rangos que piden todos y toma LA PRIMERA que quepa (¡no la más alta!).
+  Por eso el rango por defecto es "[<versión que lleva>,)": así el rango junto de todos es "[la más nueva,)" y solo cabe la más nueva.
+  (29-nov-2026: con "[1.0.0,)" en todos, Forge cargó el Core 1.6.2 de navidad en vez del 1.6.3 del coleccionista y el juego crasheó.)
+- La versión se saca del mods.toml de la librería. Por defecto: grupo com.axeliscore, artefacto axelis_core, rango [versión,).
 """
 import json
 import os
@@ -27,8 +29,10 @@ def lib_version(lib):
     return m.group(1)
 
 
-def main(mod, lib, group="com.axeliscore", artifact="axelis_core", rng="[1.0.0,)"):
+def main(mod, lib, group="com.axeliscore", artifact="axelis_core", rng=None):
     ver = lib_version(lib)
+    if not rng:
+        rng = "[" + ver + ",)"
     inner = "META-INF/jarjar/" + os.path.basename(lib)
     meta = {"jars": []}
     fd, tmp = tempfile.mkstemp(suffix=".jar")

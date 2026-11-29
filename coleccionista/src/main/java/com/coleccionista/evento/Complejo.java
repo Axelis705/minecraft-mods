@@ -294,7 +294,12 @@ public final class Complejo {
             datos(level.getServer()).putInt("huella." + z.id(), huella(p));
             WorldStore.get(level.getServer(), MOD).dirty();
             Coleccionista.LOGGER.info("COLECCIONISTA_CONSTRUIDO {} bloques={}", z.id(), p.m.size());
-            revisar(level, base, z);
+            try {
+                revisar(level, base, z);
+            } catch (LinkageError e) {
+                // (si Forge cargó un Axelis Core viejo de otro mod, la revisión no existe: que no tumbe el juego)
+                Coleccionista.LOGGER.warn("COLECCIONISTA_REVISION {} no se pudo: el Axelis Core cargado es viejo ({})", z.id(), e.toString());
+            }
             Proteccion.alConstruir(level);
             if (fin != null) {
                 fin.run();
