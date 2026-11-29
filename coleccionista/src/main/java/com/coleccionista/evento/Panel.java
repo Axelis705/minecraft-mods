@@ -9,8 +9,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 
+import java.util.ArrayList;
 import java.util.UUID;
 
 /**
@@ -61,6 +63,82 @@ public final class Panel {
                     } else {
                         Plat.msg(p, Component.translatable(Coleccionista.MODID + ".panel.ir_no", x.nombre), true);
                     }
+                }
+            }
+            // ---- herramientas para probar (29-nov-2026): no son para el evento en vivo, que va solo
+            case "revivir_todos" -> {
+                int n = 0;
+                for (Pieza q : new ArrayList<>(ev.piezas())) {
+                    if (!q.vivo()) {
+                        ev.revivir(s, q);
+                        n++;
+                    }
+                }
+                Plat.msg(p, Component.translatable(Coleccionista.MODID + ".panel.h_revividos", n), true);
+            }
+            case "curar_todos" -> {
+                for (Pieza q : ev.vivos()) {
+                    if (Evento.entidad(s, q) instanceof net.minecraft.world.entity.LivingEntity le) {
+                        le.setHealth(le.getMaxHealth());
+                        if (le instanceof ServerPlayer sp) {
+                            sp.getFoodData().setFoodLevel(20);
+                            sp.getFoodData().setSaturation(10F);
+                        }
+                    }
+                }
+            }
+            case "traer_todos" -> {
+                int n = 0;
+                for (Pieza q : ev.vivos()) {
+                    Entity e = Evento.entidad(s, q);
+                    if (e == null || e == p) {
+                        continue;
+                    }
+                    double a = n++ * 2.4, r = 1.5 + n * 0.25;
+                    double tx = p.getX() + Math.cos(a) * r, tz = p.getZ() + Math.sin(a) * r;
+                    e.stopRiding();
+                    e.fallDistance = 0;
+                    if (e instanceof ServerPlayer sp) {
+                        sp.teleportTo(p.serverLevel(), tx, p.getY(), tz, sp.getYRot(), 0F);
+                    } else {
+                        e.moveTo(tx, p.getY(), tz, e.getYRot(), 0F);
+                    }
+                }
+            }
+            case "sin_indicador" -> {
+                boolean quitar = Objetivo.SIN.isEmpty();
+                Objetivo.SIN.clear();
+                if (quitar) {
+                    for (ServerPlayer o : s.getPlayerList().getPlayers()) {
+                        Objetivo.SIN.add(o.getUUID());
+                    }
+                }
+                Plat.msg(p, Component.translatable(Coleccionista.MODID + (quitar ? ".panel.h_sin_ind" : ".panel.h_con_ind")), true);
+            }
+            case "mi_modo" -> {
+                int m = Nbt.i(d, "n");
+                p.setGameMode(m == 0 ? net.minecraft.world.level.GameType.CREATIVE : m == 1 ? net.minecraft.world.level.GameType.SPECTATOR
+                        : net.minecraft.world.level.GameType.ADVENTURE);
+                p.setHealth(p.getMaxHealth());
+                p.getFoodData().setFoodLevel(20);
+            }
+            case "ir_a" -> {
+                String marca = Nbt.s(d, "marca");
+                if (marca.startsWith("hotel.cab.")) {
+                    marca = "hotel.cab." + Math.max(0, Math.min(com.coleccionista.mapa.Hotel.PISOS - 1, Nbt.i(d, "n") - 1)) * 2;
+                }
+                BlockPos b = Complejo.pos(s, marca);
+                if (b == null) {
+                    Plat.msg(p, Component.translatable(Coleccionista.MODID + ".panel.h_no_zona"), true);
+                } else {
+                    float yaw = Complejo.yaw(marca);
+                    double r0 = Math.toRadians(yaw);
+                    // (un paso hacia adelante: de una cabina de llegada, ya afuera en el pasillo)
+                    double adelante = marca.startsWith("hotel.cab.") ? 2 : 0;
+                    p.stopRiding();
+                    p.fallDistance = 0;
+                    p.teleportTo(s.overworld(), b.getX() + 0.5 - Math.sin(r0) * adelante, b.getY(), b.getZ() + 0.5 + Math.cos(r0) * adelante, yaw, 0F);
+                    Coleccionista.LOGGER.info("COLECCIONISTA_IR_A {} {}", p.getGameProfile().getName(), marca);
                 }
             }
             case "inscribir_todos" -> {

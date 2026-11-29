@@ -103,7 +103,7 @@ public class PanelScreen extends UiScreen {
         Tabs t = add(new Tabs(px + 12, py + 30, pw - 24, 15, i -> {
             tab = i;
             init();
-        }, tr("tab_piezas"), tr("tab_evento"), tr("tab_pruebas"), tr("tab_camaras")));
+        }, tr("tab_piezas"), tr("tab_evento"), tr("tab_pruebas"), tr("tab_camaras"), tr("tab_probar")));
         t.active = tab;
         if (tab == 0) {
             piezas();
@@ -111,8 +111,10 @@ public class PanelScreen extends UiScreen {
             evento();
         } else if (tab == 2) {
             pruebas();
-        } else {
+        } else if (tab == 3) {
             camaras();
+        } else {
+            probar();
         }
     }
 
@@ -237,6 +239,53 @@ public class PanelScreen extends UiScreen {
             String op = guion[i][0];
             add(new Button(x + (gw + 6) * i, y, gw, 16, tr(guion[i][1]), () -> pedir(op, null)))
                     .help(Component.translatable(MOD + ".panel." + guion[i][1] + "_ayuda"));
+        }
+    }
+
+    // ------------------------------------------------------------------ para probar (29-nov-2026)
+
+    private static int pisoHotel = 1;
+
+    /**
+     * Herramientas para PROBAR el evento solo o con pocos (el evento en vivo va solo): revivir a todos, curar, traer a todos, quitar los
+     * indicadores; cambiar de modo; e ir a cualquier zona (el hotel, al piso que se elija).
+     */
+    private void probar() {
+        int x = px + 16, y = py + 56, w = pw - 32;
+        int bw = (w - 3 * 6) / 4;
+        String[][] gente = {{"revivir_todos", "h_revivir"}, {"curar_todos", "h_curar"}, {"traer_todos", "h_traer"}, {"sin_indicador", "h_indicador"}};
+        for (int i = 0; i < gente.length; i++) {
+            String op = gente[i][0];
+            add(new Button(x + (bw + 6) * i, y, bw, 16, tr(gente[i][1]), () -> pedir(op, null)))
+                    .help(Component.translatable(MOD + ".panel." + gente[i][1] + "_ayuda"));
+        }
+        y += 22;
+        String[] modos = {"h_creativo", "h_espectador", "h_aventura"};
+        for (int i = 0; i < modos.length; i++) {
+            int m = i;
+            add(new Button(x + (bw + 6) * i, y, bw, 16, tr(modos[i]), () -> pedir("mi_modo", null, n("n", m))));
+        }
+        y += 26;
+        // ir a: cada zona (con el piso del hotel que se elija)
+        add(new Slider(x, y, bw * 2 + 6, tr("h_piso"), 1F, 20F, 1F, pisoHotel, v -> String.valueOf(Math.round(v)), v -> pisoHotel = Math.round(v)));
+        add(new Button(x + (bw + 6) * 2, y + 3, bw, 16, tr("h_ir_hotel", pisoHotel), () -> {
+            CompoundTag t = n("n", pisoHotel);
+            t.putString("marca", "hotel.cab.");
+            pedir("ir_a", null, t);
+            onClose();
+        }));
+        y += 26;
+        String[][] zonas = {{"centro", "z_celdas"}, {"sala.entrada", "z_pasillo"}, {"hotel.espera.centro", "z_espera"}, {"equipos.entrada", "z_equipos"},
+                {"vit.antesala", "z_antesala"}, {"bus_man.subir", "z_parada"}, {"man.entrada", "z_mansion"}, {"caja.entrada", "z_caja"},
+                {"sor.entrada", "z_sorpresa"}, {"te.entrada", "z_te"}, {"piano.entrada", "z_piano"}, {"v21.entrada", "z_veintiuno"}};
+        for (int i = 0; i < zonas.length; i++) {
+            String marca = zonas[i][0];
+            add(new Button(x + (bw + 6) * (i % 4), y + (i / 4) * 20, bw, 16, tr(zonas[i][1]), () -> {
+                CompoundTag t = new CompoundTag();
+                t.putString("marca", marca);
+                pedir("ir_a", null, t);
+                onClose();
+            }));
         }
     }
 

@@ -41,6 +41,11 @@ public final class Objetivo {
         }
     }
 
+    /** Más lejos que esto (bloques) no se dibuja: ya no es "camina hacia allá". */
+    public static double LEJOS = 160;
+    /** A quiénes el organizador les quitó el indicador (para probar). */
+    public static final java.util.Set<UUID> SIN = new java.util.HashSet<>();
+
     /** Lo último que se le mandó a cada jugador (para no mandar lo mismo cada medio segundo). */
     private static final Map<UUID, String> ENVIADO = new HashMap<>();
 
@@ -59,7 +64,11 @@ public final class Objetivo {
         Evento ev = Evento.get(s);
         for (ServerPlayer sp : s.getPlayerList().getPlayers()) {
             Pieza p = ev.pieza(sp);
-            Meta m = p == null || !p.vivo() || ev.fase() == Evento.Fase.PAUSA ? null : calcular(s, ev, p, sp);
+            Meta m = p == null || !p.vivo() || ev.fase() == Evento.Fase.PAUSA || SIN.contains(sp.getUUID()) ? null : calcular(s, ev, p, sp);
+            // (29-nov-2026: en una prueba quedó un indicador a 600 m: lo que está tan lejos no es a donde hay que caminar; no se dibuja)
+            if (m != null && sp.distanceToSqr(m.x(), m.y(), m.z()) > LEJOS * LEJOS) {
+                m = null;
+            }
             String firma = m == null ? "" : m.firma();
             if (!firma.equals(ENVIADO.get(sp.getUUID()))) {
                 ENVIADO.put(sp.getUUID(), firma);
