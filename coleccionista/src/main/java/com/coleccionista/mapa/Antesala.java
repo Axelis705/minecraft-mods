@@ -336,7 +336,7 @@ public final class Antesala {
                     p.set(x, 1, cz - 3, C + "vela");
                     p.set(x, 1, cz + 2, C + "vela");
                 }
-                p.set(26, 1, cz - 1, C + "placa_altar[facing=west]");
+                p.set(26, 1, cz - 1, C + "placa_altar");
             }
             case "puertas" -> {
                 // tres marcos de luz en el muro norte, uno de cada color: el anuncio de lo que viene

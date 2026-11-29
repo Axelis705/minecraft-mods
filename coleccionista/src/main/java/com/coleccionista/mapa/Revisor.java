@@ -105,6 +105,8 @@ public final class Revisor {
      * "hang" (colgado del techo), "plain" (telarañas y placas), o el tipo de bloque ("cubo", "losa", "alfombra", "cama"...).
      */
     public static final Map<String, String> MONTAJE = new HashMap<>();
+    /** Las propiedades de cada adorno ("prop" de deco.json). */
+    public static final Map<String, Set<String>> PROPIEDADES = new HashMap<>();
     /** Los que cuelgan del techo pero también se pueden parar encima de algo (su modelo llega al piso del bloque). */
     static final Set<String> PARADOS = Set.of("coleccionista:farol", "coleccionista:foco", "minecraft:lantern", "minecraft:soul_lantern");
 
@@ -117,7 +119,26 @@ public final class Revisor {
         Matcher k = KIND.matcher(o);
         String kind = k.find() ? k.group(1) : "cubo";
         Matcher sb = SUB.matcher(o);
-        MONTAJE.put(id, "prop".equals(kind) && sb.find() ? sb.group(1) : kind);
+        String sub = sb.find() ? sb.group(1) : "";
+        MONTAJE.put(id, "prop".equals(kind) && !sub.isEmpty() ? sub : kind);
+        if ("prop".equals(kind)) {
+            // las propiedades que tiene un adorno (como DecoBlock.createBlockStateDefinition): si el plano pone otra, el juego no lo
+            // reconoce y lo pone como aire
+            Set<String> ps = new HashSet<>();
+            if (!sub.equals("plain") && !sub.equals("cube")) {
+                ps.add("facing");
+            }
+            if (Pattern.compile("\"tall\"\\s*:\\s*true").matcher(o).find()) {
+                ps.add("half");
+            }
+            if (Pattern.compile("\"apagable\"\\s*:\\s*true").matcher(o).find()) {
+                ps.add("encendida");
+                if (Pattern.compile("\"parpadeo\"\\s*:\\s*true").matcher(o).find()) {
+                    ps.add("falla");
+                }
+            }
+            PROPIEDADES.put(id, ps);
+        }
         boolean choca = !NO_CHOCA.matcher(o).find();
         Forma f;
         switch (kind) {
@@ -839,6 +860,20 @@ public final class Revisor {
         Set<String> vistos = new HashSet<>();
         for (Map.Entry<Long, String> e : p.m.entrySet()) {
             String id = idDe(e.getValue());
+            String v = e.getValue();
+            // un adorno con una propiedad que no tiene (por ejemplo, orientación en uno que no gira) tampoco existe para el juego
+            Set<String> ps = id.startsWith("coleccionista:") ? PROPIEDADES.get(id.substring(14)) : null;
+            if (ps != null && v.contains("[") && vistos.add(v)) {
+                for (String kv : v.substring(v.indexOf('[') + 1, v.lastIndexOf(']')).split(",")) {
+                    String clave = kv.contains("=") ? kv.substring(0, kv.indexOf('=')).trim() : kv.trim();
+                    if (!clave.isEmpty() && !ps.contains(clave)) {
+                        long k = e.getKey();
+                        problemas.add(new Problema("bloque que no existe", Plano.kx(k), Plano.ky(k), Plano.kz(k),
+                                v + " (no tiene la propiedad " + clave + ")"));
+                        break;
+                    }
+                }
+            }
             if (!id.startsWith("coleccionista:") || existen.contains(id.substring(14)) || !vistos.add(id)) {
                 continue;
             }
