@@ -333,7 +333,12 @@ public final class Complejo {
             if (quiere == null || !level.isLoaded(q)) {
                 continue;
             }
-            if (level.getBlockState(q).getBlock() != quiere.getBlock()) {
+            BlockState hay = level.getBlockState(q);
+            if (hay.getBlock() != quiere.getBlock()) {
+                // (el agua de los canales corre a las casillas de aire de al lado: eso no es un bloque que falte)
+                if (quiere.isAir() && !hay.getFluidState().isEmpty()) {
+                    continue;
+                }
                 faltan++;
                 if (ejemplos.size() < 10) {
                     ejemplos.add("falta " + spec + " en " + Plano.kx(k) + " " + Plano.ky(k) + " " + Plano.kz(k) + " (hay "
