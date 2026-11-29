@@ -332,11 +332,11 @@ public final class AlaCeldas {
             p.set(x1 + 2, 1, z, C + "candelabro[facing=east,half=lower]");
             p.set(x1 + 2, 2, z, C + "candelabro[facing=east,half=upper]");
         }
-        // bocinas y cámaras arriba en las esquinas de la torre
-        p.set(x0 - 1, 11, z0 - 1, C + "camara[facing=north]");
-        p.set(x1 + 1, 11, z1 + 1, C + "camara[facing=south]");
-        p.set(x0 - 1, 11, z1 + 1, C + "bocina[facing=west]");
-        p.set(x1 + 1, 11, z0 - 1, C + "bocina[facing=east]");
+        // bocinas y cámaras arriba, en las orillas de la torre (atornilladas a su cara, no en el aire de la esquina)
+        p.set(x0, 11, z0 - 1, C + "camara[facing=north]");
+        p.set(x1, 11, z1 + 1, C + "camara[facing=south]");
+        p.set(x0 - 1, 11, z1, C + "bocina[facing=west]");
+        p.set(x1 + 1, 11, z0, C + "bocina[facing=east]");
     }
 
     // ------------------------------------------------------------------ techo: vigas y tuberías

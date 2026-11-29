@@ -64,8 +64,8 @@ public final class SalaSorpresa {
         }
         // marionetas colgando frente a los muros del norte y del sur (arriba de los estandartes)
         for (int x = HX0 + 6; x <= 42; x += 6) {
-            p.set(x, 10, HZ0 + 2, C + "marioneta[facing=south]");
-            p.set(x + 3, 10, HZ1 - 2, C + "marioneta[facing=north]");
+            p.colgar(x, 10, HZ0 + 2, C + "marioneta[facing=south]");
+            p.colgar(x + 3, 10, HZ1 - 2, C + "marioneta[facing=north]");
         }
         // ruedas de la fortuna en el muro de la entrada y el letrero de la función arriba de la puerta
         p.set(HX0, 8, CZ - 6, C + "ruleta[facing=east]");

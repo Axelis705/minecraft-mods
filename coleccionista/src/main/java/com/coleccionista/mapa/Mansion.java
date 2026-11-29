@@ -59,6 +59,7 @@ public final class Mansion {
         MansionCuartos.plantaAlta(t);
         MansionCuartos.atico(t);
         MansionCuartos.sotano(t);
+        MansionObra.despejarEscaleras(t);
         salida(t);
         alumbrar(t);
         return p;

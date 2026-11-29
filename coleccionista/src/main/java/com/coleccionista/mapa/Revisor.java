@@ -105,6 +105,8 @@ public final class Revisor {
      * "hang" (colgado del techo), "plain" (telarañas y placas), o el tipo de bloque ("cubo", "losa", "alfombra", "cama"...).
      */
     public static final Map<String, String> MONTAJE = new HashMap<>();
+    /** Los que cuelgan del techo pero también se pueden parar encima de algo (su modelo llega al piso del bloque). */
+    static final Set<String> PARADOS = Set.of("coleccionista:farol", "coleccionista:foco", "minecraft:lantern", "minecraft:soul_lantern");
 
     private static void leerBloque(String o, Map<String, Forma> out) {
         Matcher m = ID.matcher(o);
@@ -651,7 +653,10 @@ public final class Revisor {
             switch (m) {
                 case "floor" -> {
                     Forma f = forma(x, y - 1, z);
-                    boolean ok = f.choca() && (f.alto() >= 0.9 || f.mueble() && f.alto() >= 0.5);
+                    String colgado = p.get(x, y + 1, z);
+                    // (una muñeca o un adorno colgado de una cadena también está sostenido)
+                    boolean ok = f.choca() && (f.alto() >= 0.9 || f.mueble() && f.alto() >= 0.5)
+                            || colgado != null && (colgado.contains("cadena") || colgado.contains("chain"));
                     if (!ok) {
                         String abajo = p.get(x, y - 1, z);
                         problemas.add(new Problema("mueble flotando", x, y, z, v + " sin piso debajo (" + abajo + ")"));
@@ -662,13 +667,15 @@ public final class Revisor {
                     if (d == null) {
                         break;
                     }
-                    if (!firme(x - d[0], y, z - d[1])) {
+                    if (!firme(x - d[0], y, z - d[1]) && !pantallaSostenida(x, y, z, v, d)) {
                         problemas.add(new Problema("mueble flotando", x, y, z, v + " sin pared atrás (" + p.get(x - d[0], y, z - d[1]) + ")"));
                     }
                 }
                 case "hang" -> {
                     String arriba = p.get(x, y + 1, z);
-                    boolean ok = forma(x, y + 1, z).choca() || arriba != null && (arriba.contains("cadena") || arriba.contains("chain"));
+                    boolean ok = forma(x, y + 1, z).choca() || arriba != null && (arriba.contains("cadena") || arriba.contains("chain"))
+                            // los faroles también se paran encima de algo (un poste, una mesa)
+                            || PARADOS.contains(idDe(v)) && forma(x, y - 1, z).choca() && forma(x, y - 1, z).alto() >= 0.5;
                     if (!ok) {
                         problemas.add(new Problema("mueble flotando", x, y, z, v + " sin techo arriba (" + arriba + ")"));
                     }
@@ -685,6 +692,35 @@ public final class Revisor {
             }
         }
         return this;
+    }
+
+    /**
+     * Una pantalla grande (su imagen es mucho más grande que su bloque) está bien puesta si detrás de la imagen hay muro (al menos un
+     * tercio de la superficie) o si cuelga de cadenas que llegan a su orilla de arriba.
+     */
+    private boolean pantallaSostenida(int x, int y, int z, String v, int[] d) {
+        if (!v.startsWith("coleccionista:pantalla") || !v.contains("grande=true")) {
+            return false;
+        }
+        float[] t = tamPantalla(v, p.nbt.get(Plano.key(x, y, z)));
+        int mw = (int) Math.floor(t[0] / 2), mh = (int) Math.floor(t[1] / 2);
+        // a lo ancho: perpendicular a hacia dónde mira
+        int ax = -d[1], az = d[0];
+        int muro = 0, total = 0;
+        boolean cadena = false;
+        for (int i = -mw; i <= mw; i++) {
+            for (int j = -mh; j <= mh; j++) {
+                total++;
+                if (firme(x - d[0] + ax * i, y + j, z - d[1] + az * i)) {
+                    muro++;
+                }
+            }
+            for (int j = mh; j <= mh + 4; j++) {
+                String b = p.get(x + ax * i, y + j, z + az * i);
+                cadena |= b != null && (b.contains("cadena") || b.contains("chain"));
+            }
+        }
+        return muro * 3 >= total || cadena;
     }
 
     // ------------------------------------------------------------------ escaleras que no sirven
@@ -724,22 +760,73 @@ public final class Revisor {
                 continue;
             }
             String sig = p.get(x + d[0], y + 1, z + d[1]), ant = p.get(x - d[0], y - 1, z - d[1]);
-            boolean hayArriba = esEscalera(sig) && sentido(sig).equals(sentido(v));
-            boolean hayAbajo = esEscalera(ant) && sentido(ant).equals(sentido(v));
+            int lx = -d[1], lz = d[0];
+            // el siguiente escalón puede estar enfrente o a un lado (las de caracol dan vuelta)
+            boolean hayArriba = esEscalera(sig) && sentido(sig).equals(sentido(v)) || vuelta(x, y + 1, z, lx, lz, v, d, true);
+            boolean hayAbajo = esEscalera(ant) && sentido(ant).equals(sentido(v)) || vuelta(x, y - 1, z, lx, lz, v, d, false);
             if (!hayArriba && !hayAbajo) {
                 continue;
             }
             if (!cabe(x, y + 1, z)) {
                 problemas.add(new Problema("escalera sin espacio", x, y, z, "no cabe nadie parado en el escalón (techo o pared encima)"));
             }
-            if (!hayArriba && !cabe(x + d[0], y + 1, z + d[1])) {
+            // (en una escalera ancha basta con que uno de sus carriles tenga salida o entrada: de lado se pasa al otro)
+            if (!hayArriba && !carril(x, y, z, v, d, true) && !cabe(x + lx, y + 1, z + lz) && !cabe(x - lx, y + 1, z - lz)) {
                 problemas.add(new Problema("escalera sin salida", x, y, z, "el último escalón da contra la pared: no hay a dónde llegar"));
             }
-            if (!hayAbajo && !cabe(x - d[0], y, z - d[1])) {
+            // (a un escalón de abajo también se sube de lado: se pisa su parte baja)
+            // (o desde atrás, al mismo nivel: encima de otro escalón o de un piso a la altura de este escalón)
+            if (!hayAbajo && !carril(x, y, z, v, d, false) && !cabe(x + lx, y, z + lz) && !cabe(x - lx, y, z - lz)
+                    && !cabe(x - d[0], y + 1, z - d[1])) {
                 problemas.add(new Problema("escalera sin entrada", x, y, z, "no hay dónde pararse para empezar a subir"));
             }
         }
         return this;
+    }
+
+    /**
+     * ¿Hay un escalón de la misma escalera a un lado, un piso más arriba (o más abajo), que da vuelta? Para que cuente tiene que mirar
+     * hacia afuera de este (arriba) o hacia este (abajo): así sigue el camino.
+     */
+    private boolean vuelta(int x, int y, int z, int lx, int lz, String v, int[] d, boolean arriba) {
+        for (int sg : new int[] {1, -1}) {
+            String c = p.get(x + lx * sg, y, z + lz * sg);
+            if (!esEscalera(c)) {
+                continue;
+            }
+            int[] e = vector(c);
+            if (e == null) {
+                continue;
+            }
+            // arriba: el de al lado sube alejándose de mí (su sentido = de mí hacia él); abajo: sube hacia mí
+            int hx = lx * sg, hz = lz * sg;
+            if (arriba ? e[0] == hx && e[1] == hz : e[0] == -hx && e[1] == -hz) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * ¿El escalón de (x, y, z) o alguno de los de su misma fila (de lado, mismo sentido, pegados) tiene a dónde llegar ({@code arriba}) o
+     * dónde empezar a subir?
+     */
+    private boolean carril(int x, int y, int z, String v, int[] d, boolean arriba) {
+        int lx = -d[1], lz = d[0];
+        for (int sg : new int[] {1, -1}) {
+            for (int i = sg == 1 ? 0 : 1; i <= 6; i++) {
+                int cx = x + lx * i * sg, cz = z + lz * i * sg;
+                String c = p.get(cx, y, cz);
+                if (!esEscalera(c) || !sentido(c).equals(sentido(v))) {
+                    break;
+                }
+                boolean ok = arriba ? cabe(cx + d[0], y + 1, cz + d[1]) : cabe(cx - d[0], y, cz - d[1]);
+                if (ok) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     // ------------------------------------------------------------------ bloques que no existen

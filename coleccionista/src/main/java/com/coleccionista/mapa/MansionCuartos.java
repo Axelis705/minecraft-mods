@@ -279,7 +279,7 @@ final class MansionCuartos {
         t.puerta(x0 + 1, y, 22, "dark_oak", "east", "left");
         esc(t, x0, y, 22);
         t.luz(42, PA - 2, 19, 8);
-        t.set(x1, y + 3, z1, C + "farol");
+        t.p.colgar(x1, y + 3, z1, C + "farol");
     }
 
     private static void salonBaile(Trazo t) {
@@ -794,19 +794,20 @@ final class MansionCuartos {
             t.set(m[0], y, m[1], C + "papeles");
         }
         // telarañas en las vigas y poca luz (faroles colgados)
+        // (las telarañas pegadas abajo de cada viga, no al lado en el aire)
         for (int z = 4; z <= 48; z += 12) {
             for (int x = 12; x <= 42; x += 10) {
-                if (t.p.vacio(x, AZOTEA - 2, z + 1)) {
-                    t.set(x, AZOTEA - 2, z + 1, C + "telarana");
+                if (t.p.vacio(x, AZOTEA - 2, z)) {
+                    t.set(x, AZOTEA - 2, z, C + "telarana");
                 }
             }
         }
         for (int[] f : new int[][] {{16, 10}, {30, 20}, {20, 30}, {36, 34}, {14, 44}, {30, 45}}) {
-            t.set(f[0], AZOTEA - 2, f[1], C + "farol");
+            t.p.colgar(f[0], AZOTEA - 2, f[1], C + "farol");
         }
         // los desvanes de los hastiales (al frente y atrás): un baúl, un retrato tapado y un escondite
         t.deco(26, y, 2, "cofre_boveda", "south");
-        t.set(27, y + 4, 2, C + "telarana");
+        t.p.pegarArriba(27, y + 4, 2, C + "telarana");
         t.alto(23, y, 1, "maniqui", "south");
         t.deco(26, y, Z1 - 2, "cofre_boveda", "north");
         t.alto(30, y, Z1 - 1, "maniqui", "north");
@@ -820,7 +821,7 @@ final class MansionCuartos {
             int x = este ? t.e(7) : 7;
             t.set(x, y, -4, C + "cajon[facing=south]");
             t.set(x, y + 1, -4, C + "cajon[facing=south]");
-            t.set(x, ATI + 5, -1, C + "telarana");
+            t.p.pegarArriba(x, ATI + 5, -1, C + "telarana");
             esc(t, este ? t.e(6) : 6, y, -1);
             // el mirador de arriba: una banca, un telescopio y velas
             t.alto(este ? t.e(8) : 8, TORRE + 1, -1, "telescopio", "north");
@@ -986,7 +987,8 @@ final class MansionCuartos {
         t.set(13, y, 45, C + "sangre");
         t.set(7, y, 41, C + "craneo");
         t.p.texto(X0 + 1, y + 2, 44, "rayon", "east", 0x8A2020, "TODAS", "TIENEN", "NUMERO");
-        t.luz(12, y + 3, 44, 5);
+        // (la luz a un lado: en (12, 44) cuelga una muñeca de su cadena)
+        t.luz(11, y + 3, 44, 5);
         esc(t, 17, y, 40);
         esc(t, 7, y, 48);
         // la lavandería (x 20..33): tinas, ropa tendida (cortinas en cadenas), charcos

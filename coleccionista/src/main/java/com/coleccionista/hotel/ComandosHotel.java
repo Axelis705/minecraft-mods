@@ -99,8 +99,9 @@ public final class ComandosHotel {
                         .then(Commands.argument("pieza", StringArgumentType.word()).suggests(vivas).executes(c -> {
                             Entity e = entidad(c);
                             String cual = StringArgumentType.getString(c, "cual");
-                            int k = cual.equals("salida") ? JuegoHotel.puertaDe(false) : cual.equals("trampa") ? JuegoHotel.puertaDe(true)
-                                    : parse(cual);
+                            // ("trampa": la primera que no se haya jalado; así se puede probar más de una)
+                            int k = cual.equals("salida") ? JuegoHotel.puertaDe(false) : cual.equals("trampa")
+                                    ? (JuegoHotel.trampaSinUsar() >= 0 ? JuegoHotel.trampaSinUsar() : JuegoHotel.puertaDe(true)) : parse(cual);
                             if (e == null || k < 0) {
                                 return si(c, false);
                             }

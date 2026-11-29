@@ -10,6 +10,7 @@ javac -encoding UTF-8 -d "$d" src/main/java/com/coleccionista/mapa/Plano.java sr
 java -cp "$d" com.coleccionista.mapa.Marco
 # Los mapas hechos con planos de texto: que todo se pueda caminar desde la entrada (cuartos y escondites), sin Minecraft.
 javac -encoding UTF-8 -nowarn -d "$d" src/main/java/com/coleccionista/mapa/*.java herramientas/mapas/*.java
-java -Djava.awt.headless=true -cp "$d:src/main/resources" com.coleccionista.mapa.RevisarMapas "$d/vistas" mansion --estricto
-# Los caminos hacia adelante: de donde terminan todos en cada sala, a su salida, por el pasillo, hasta el pasillo de servicio de la siguiente.
-java -Djava.awt.headless=true -cp "$d:src/main/resources" com.coleccionista.mapa.RevisarMapas "$d/vistas" caminos --estricto
+# Todo junto y estricto (28-nov-2026: cualquier aviso es falla): la mansión, el hotel (los 20 pisos, el pasillo de los 40 ascensores, la sala
+# de los equipos y la sala de espera), el patio de las celdas, la ESTRUCTURA de todos los mapas (nada flotando, nada partido, escaleras que
+# sirven, bloques que existen), los caminos hacia adelante y las pantallas.
+java -Djava.awt.headless=true -cp "$d:src/main/resources" com.coleccionista.mapa.RevisarMapas "$d/vistas" todo --estricto

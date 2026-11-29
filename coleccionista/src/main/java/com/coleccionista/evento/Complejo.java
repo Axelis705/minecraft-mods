@@ -294,11 +294,64 @@ public final class Complejo {
             datos(level.getServer()).putInt("huella." + z.id(), huella(p));
             WorldStore.get(level.getServer(), MOD).dirty();
             Coleccionista.LOGGER.info("COLECCIONISTA_CONSTRUIDO {} bloques={}", z.id(), p.m.size());
+            revisar(level, base, z);
             Proteccion.alConstruir(level);
             if (fin != null) {
                 fin.run();
             }
         }));
+    }
+
+    /** Los bloques del plano que el juego no conoce (se ponen como aire): para la revisión. */
+    private static final java.util.Set<String> DESCONOCIDOS = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    /**
+     * La revisión del mundo ya construido (28-nov-2026, "que no pueda fallar"): con la revisión del Core ({@link
+     * com.axeliscore.mundo.Revision}: mitades solas, camas partidas, lo que el juego dice que no se sostiene) y, además, que CADA bloque del
+     * plano haya quedado de verdad en el mundo (si no: bloques que faltan) y que ninguno sea desconocido. Si algo sale mal se escribe como
+     * error (la prueba automática falla con cualquier error); si no, "problemas=0".
+     */
+    private static void revisar(ServerLevel level, BlockPos base, Zona z) {
+        Plano p = z.plano();
+        com.axeliscore.mundo.Revision.Resultado r = com.axeliscore.mundo.Revision.revisar(level, base.offset(p.x0, p.y0, p.z0),
+                base.offset(p.x1, p.y1, p.z1), 10);
+        int faltan = 0, desconocidos = 0;
+        List<String> ejemplos = new ArrayList<>();
+        java.util.Set<String> vistos = new java.util.HashSet<>();
+        for (Map.Entry<Long, String> e : p.m.entrySet()) {
+            String spec = e.getValue();
+            if (DESCONOCIDOS.contains(spec)) {
+                if (vistos.add(spec)) {
+                    desconocidos++;
+                    ejemplos.add("desconocido " + spec);
+                }
+                continue;
+            }
+            BlockState quiere = estado(spec);
+            long k = e.getKey();
+            BlockPos q = base.offset(Plano.kx(k), Plano.ky(k), Plano.kz(k));
+            if (quiere == null || !level.isLoaded(q)) {
+                continue;
+            }
+            if (level.getBlockState(q).getBlock() != quiere.getBlock()) {
+                faltan++;
+                if (ejemplos.size() < 10) {
+                    ejemplos.add("falta " + spec + " en " + Plano.kx(k) + " " + Plano.ky(k) + " " + Plano.kz(k) + " (hay "
+                            + level.getBlockState(q) + ")");
+                }
+            }
+        }
+        int total = r.total() + faltan + desconocidos;
+        if (total == 0) {
+            Coleccionista.LOGGER.info("COLECCIONISTA_REVISION {} problemas=0 revisados={}", z.id(), r.revisados());
+            return;
+        }
+        for (com.axeliscore.mundo.Revision.Problema q : r.problemas()) {
+            ejemplos.add(q.tipo() + " en " + (q.pos().getX() - base.getX()) + " " + (q.pos().getY() - base.getY()) + " "
+                    + (q.pos().getZ() - base.getZ()) + ": " + q.bloque());
+        }
+        Coleccionista.LOGGER.error("COLECCIONISTA_REVISION {} problemas={} (mundo {}, faltan {}, desconocidos {}): {}", z.id(), total,
+                r.total(), faltan, desconocidos, String.join(" | ", ejemplos));
     }
 
     /** La "huella" de un plano: cambia si cambia cualquier bloque o marca (así se sabe qué zonas hay que volver a construir). */
@@ -423,6 +476,7 @@ public final class Complejo {
                 return BlockStateParser.parseForBlock(BuiltInRegistries.BLOCK.asLookup(), full, false).blockState();
             } catch (Exception e) {
                 Coleccionista.LOGGER.warn("bloque desconocido en el plano: {}", k);
+                DESCONOCIDOS.add(k);
                 return Blocks.AIR.defaultBlockState();
             }
         });

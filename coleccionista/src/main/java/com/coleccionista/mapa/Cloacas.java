@@ -132,6 +132,13 @@ public final class Cloacas {
 
     /** Liquen que brilla verde (luz muy baja) pegado a una pared. */
     private static void liquen(Plano p, int x, int y, int z, String cara) {
+        // solo si de ese lado hay pared de verdad (no reja, no aire): si no, quedaría pegado a nada
+        int dx = cara.equals("east") ? 1 : cara.equals("west") ? -1 : 0, dz = cara.equals("south") ? 1 : cara.equals("north") ? -1 : 0;
+        String pared = p.get(x + dx, y, z + dz);
+        if (pared == null || pared.equals("air") || pared.contains("bars") || pared.contains("barrotes") || pared.contains("reja")
+                || pared.startsWith("light")) {
+            return;
+        }
         if (p.vacio(x, y, z)) {
             p.set(x, y, z, "glow_lichen[" + cara + "=true]");
         }
@@ -417,7 +424,7 @@ public final class Cloacas {
         farol(p, 110, 6, 20);
         p.set(111, 3, 14, "coleccionista:pantalla[facing=west]");
         p.marca("enc.pantalla.refugio", 111, 3, 14, 90);
-        p.letrero(108, 4, 7, "spruce_wall_sign", "south", "white", "", "A SALVO", "...POR AHORA", "");
+        p.letrero(108, 4, 7, "spruce_wall_sign", "east", "white", "", "A SALVO", "...POR AHORA", "");
         p.marca("enc.salida", 110, 1, 14, 90);
     }
 }

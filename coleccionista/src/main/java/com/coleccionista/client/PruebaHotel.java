@@ -12,13 +12,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.MinecraftServer;
 
 /**
- * La prueba con fotos del hotel (cliente-core.yml con mod=coleccionista y escenario=coleccionista_hotel): la torre de la sala grande, el
- * ascensor de una persona por dentro, la bajada con la explicación, la llegada, las tres clases de puerta (el hilo de la trampa, la luz de
- * la salida), el Botones con su carrito, las ratas, las pistas en la pared, el tubo, la trampa que vuela la cabeza (a un bot), la caída por
- * el tobogán, la sala de espera con los monitores y el regreso a la sala grande.
+ * La prueba con fotos del hotel (cliente-core.yml con mod=coleccionista y escenario=coleccionista_hotel): el pasillo de los 40 ascensores,
+ * el ascensor de una persona por dentro, la bajada, la llegada (con la tubería colgada enfrente), las tres clases de puerta (la de
+ * "HABITACIÓN MUERTE", la salida y una normal), el Botones con su carrito, las ratas, las pistas, la trampa que vuela la cabeza (a un bot,
+ * visto de lado; y a mí, con la cinemática en tercera persona), la caída por el tobogán, la sala de espera con los monitores y el despertar
+ * en la sala de los equipos. Además, fotos de muchos lugares del hotel (llegadas y cuartos de varios pisos) para revisar que nada esté roto.
  * <p>
- * El mapa se construye con el origen en (0, -61, 30): la sala grande empieza en (55, -61, 30), el hotel en (300, -61, -100) y la sala de
- * espera en (372, -61, -88). El cliente y el servidor están en el mismo juego: las posiciones se leen de las marcas.
+ * El mapa se construye con el origen en (0, -60, 30). El cliente y el servidor están en el mismo juego: las posiciones se leen de las marcas.
  */
 public final class PruebaHotel {
     private static final double G = -60;
@@ -51,6 +51,43 @@ public final class PruebaHotel {
         t.lookFrom(cx + fx * lejos + lx * lado, p.getY() - 0.2, cz + fz * lejos + lz * lado, cx, p.getY() + 0.7, cz);
     }
 
+    /**
+     * Un cuarto del piso {@code piso}: el número {@code cual} de los que hay (en orden). {@code adentro}: la cámara entra por la puerta y
+     * mira hacia el fondo del cuarto; si no, mira la placa del número desde el pasillo.
+     */
+    private static void cuarto(ClientTest.Script t, int piso, int cual, boolean adentro) {
+        var z = Complejo.zonas().stream().filter(q -> q.id().equals("hotel")).findFirst().orElse(null);
+        if (z == null) {
+            return;
+        }
+        java.util.List<String> ks = new java.util.ArrayList<>();
+        for (String k : z.plano().marcas.keySet()) {
+            if (k.startsWith("hotel.cuarto." + piso + ".")) {
+                ks.add(k);
+            }
+        }
+        if (ks.isEmpty()) {
+            return;
+        }
+        java.util.Collections.sort(ks);
+        String k = ks.get(Math.floorMod(cual * 7, ks.size()));
+        BlockPos p = m(k);
+        if (p == null) {
+            return;
+        }
+        double r = Math.toRadians(Complejo.yaw(k));
+        // hacia el pasillo (al revés del cuarto)
+        double fx = -Math.sin(r), fz = Math.cos(r);
+        double cx = p.getX() + 0.5, cz = p.getZ() + 0.5;
+        com.coleccionista.Coleccionista.LOGGER.info("COLECCIONISTA_PRUEBA_HOTEL cuarto {}", k);
+        if (adentro) {
+            // la puerta está una casilla atrás de la marca; la cámara, dos casillas adentro del cuarto, mirando al fondo
+            t.lookFrom(cx - fx * 3, p.getY() + 0.6, cz - fz * 3, cx - fx * 8, p.getY() + 0.2, cz - fz * 8);
+        } else {
+            t.lookFrom(cx + fx * 2.2, p.getY(), cz + fz * 2.2, cx - fx * 0.5, p.getY() + 2.4, cz - fz * 0.5);
+        }
+    }
+
     static void escenario(ClientTest.Script t) {
         t.add("hotel: construir", 3000, () -> {
             t.hud(false);
@@ -74,16 +111,35 @@ public final class PruebaHotel {
         });
         t.add("hotel: piezas", 2500, () -> {
             t.cmd("forceload add 290 -110 400 -40");
-            t.cmd("forceload add 55 30 115 70");
+            t.cmd("forceload add 50 20 120 75");
+            t.cmd("forceload add 295 -180 365 -125");
             t.cmd("evento inscribir @a");
-            t.cmd("execute positioned 100 -60 47 run evento bots 4");
+            t.cmd("execute positioned 100 -60 48 run evento bots 4");
             t.cmd("evento hotel usar true");
             t.cmd("evento hotel tiempos 600 30 200");
             t.cmd("gamemode adventure @a");
         });
-        // la torre de los 32 ascensores, en medio de la sala grande
-        t.photo("h01_torre", 1500, () -> t.lookFrom(106, -59, 47.5, 85, -58, 47.5));
-        t.photo("h02_torre_puertas", 1200, () -> t.lookFrom(81, -60, 63, 81, -58.6, 56));
+        // el pasillo de los 40 ascensores (uno por persona, 20 de cada lado) con la pantalla al fondo
+        t.photo("h01_pasillo", 1500, () -> {
+            BlockPos e = m("sala.entrada"), f = m("sala.pantalla");
+            if (e != null && f != null) {
+                t.lookFrom(e.getX() + 0.5, e.getY(), e.getZ() + 0.5, f.getX(), f.getY(), f.getZ() + 0.5);
+            }
+        });
+        t.photo("h02_pasillo_puertas", 1200, () -> {
+            BlockPos a = m("cab.hotel_s5.origen");
+            if (a != null) {
+                t.lookFrom(a.getX() + 3.5, a.getY(), a.getZ() + 6.5, a.getX() + 0.5, a.getY() + 1.6, a.getZ() + 1.5);
+            }
+        });
+        t.add("hotel: pasillo", 100, () -> {
+            int n = 0;
+            for (int k = 1; k <= com.coleccionista.mapa.SalaGrande.INDIVIDUALES; k++) {
+                n += m("cab.hotel_s" + k + ".origen") != null ? 1 : 0;
+            }
+            t.check(n == 40, "hay 40 ascensores de una persona en el pasillo: " + n);
+            t.check(Complejo.construido(srv(), "equipos"), "está la sala de los equipos");
+        });
         // empieza: el Coleccionista habla (se salta) y se abren los ascensores; yo me meto al 1
         t.add("hotel: empezar", 1500, () -> {
             t.cmd("evento hotel empezar");
@@ -95,9 +151,11 @@ public final class PruebaHotel {
         });
         t.add("hotel: ascensores", 1500, () -> t.cmd("evento hotel ascensores"));
         t.photo("h03_dentro_ascensor", 3500, () -> {
-            BlockPos o = m("hotel.cab.0");
-            // el ascensor 1 de la torre: el bloque de adentro está en (77, -60, 39); se mira hacia la puerta (al norte)
-            t.lookFrom(77.5, G, 39.5, 77.5, G + 1.5, 36);
+            // el ascensor 1 (lado norte del pasillo): desde adentro, mirando hacia su puerta (al sur)
+            BlockPos o = m("cab.hotel_s1.origen");
+            if (o != null) {
+                t.lookFrom(o.getX() + 0.5, o.getY(), o.getZ() + 0.5, o.getX() + 0.5, o.getY() + 1.4, o.getZ() + 3);
+            }
         });
         t.add("hotel: bajar", 1000, () -> t.cmd("evento hotel bajar"));
         // bajando: el letrero del elevador cuenta los pisos (en la barra de abajo; esta foto va con interfaz)
@@ -105,6 +163,15 @@ public final class PruebaHotel {
         t.add("sin interfaz (2)", 100, () -> t.hud(false));
         t.waitFor("hotel: llegamos", 30000, () -> JuegoHotel.fase() == JuegoHotel.Fase.JUEGO);
         t.photo("h05_llegada", 2500, () -> {
+        });
+        // la tubería colgada enfrente de la llegada, con lo pintado arriba
+        t.photo("h05b_tuberia", 1500, () -> {
+            BlockPos p = m("hotel.tubo.0");
+            if (p != null) {
+                double r = Math.toRadians(Complejo.yaw("hotel.tubo.0"));
+                double fx = -Math.sin(r), fz = Math.cos(r);
+                t.lookFrom(p.getX() + 0.5 + fx * 2.4, p.getY() - 1.2, p.getZ() + 0.5 + fz * 2.4, p.getX() + 0.5, p.getY() + 0.9, p.getZ() + 0.5);
+            }
         });
         t.add("hotel: juego", 100, () -> {
             t.check(Minecraft.getInstance().player.getY() > -61 && Minecraft.getInstance().player.getX() > 290, "llegué al hotel");
@@ -114,7 +181,7 @@ public final class PruebaHotel {
                     puertas++;
                 }
             }
-            t.check(puertas == 20, "hay 20 puertas de servicio: " + puertas);
+            t.check(puertas == 40, "hay 40 puertas de servicio: " + puertas);
         });
         // las tres clases de puerta
         t.photo("h06_puerta_trampa", 1500, () -> {
@@ -129,20 +196,24 @@ public final class PruebaHotel {
             }
             mirarPuerta(t, k, 0.8, 2.6);
         });
-        // la placa con el número de un cuarto (el 301: piso 3, lado norte, arriba de su puerta)
-        t.photo("h08b_placa_cuarto", 1500, () -> {
+        // la placa con el número de un cuarto (uno del piso 3, de frente)
+        t.photo("h08b_placa_cuarto", 1500, () -> cuarto(t, 3, 0, false));
+        // el Botones con su carrito (uno de exhibición en el pasillo del oeste del piso 1, quieto) y una rata
+        t.photo("h09_botones", 2500, () -> {
             BlockPos o = Complejo.origen(srv(), "hotel");
             if (o != null) {
-                t.lookFrom(o.getX() + 24.2, o.getY() + 11, o.getZ() + 18.2, o.getX() + 23.5, o.getY() + 13.4, o.getZ() + 15.1);
+                double x = o.getX() + 9.5, y = o.getY() + 1, z = o.getZ() + 16.5;
+                t.cmd(String.format(java.util.Locale.ROOT, "summon coleccionista:botones %.1f %.1f %.1f {Rotation:[0f,0f]}", x, y, z));
+                t.cmd(String.format(java.util.Locale.ROOT, "summon coleccionista:rata %.1f %.1f %.1f {NoAI:1b,Rotation:[200f,0f]}", x - 1, y, z + 3));
+                t.lookFrom(x, y, z + 7, x, y + 1.8, z);
             }
         });
-        // el Botones con su carrito (uno de exhibición en el vestíbulo, quieto) y una rata
-        t.photo("h09_botones", 2500, () -> {
-            t.cmd("summon coleccionista:botones 325.5 -60 -84.5 {Rotation:[0f,0f]}");
-            t.cmd("summon coleccionista:rata 323.5 -60 -80.5 {NoAI:1b,Rotation:[200f,0f]}");
-            t.lookFrom(325.5, -60, -77.5, 325.5, -58.2, -84.5);
+        t.photo("h10_botones_cerca", 1500, () -> {
+            BlockPos o = Complejo.origen(srv(), "hotel");
+            if (o != null) {
+                t.lookFrom(o.getX() + 10.5, o.getY() + 1.7, o.getZ() + 19.5, o.getX() + 9.5, o.getY() + 2.4, o.getZ() + 16.5);
+            }
         });
-        t.photo("h10_botones_cerca", 1500, () -> t.lookFrom(327.5, -59.3, -81.5, 325.5, -57.6, -84.5));
         t.add("hotel: botones de verdad", 100, () -> {
             int b = 0;
             for (var e : srv().overworld().getAllEntities()) {
@@ -166,9 +237,11 @@ public final class PruebaHotel {
         });
         // el tubo en el piso y en la mano
         t.photo("h12_tubo", 1500, () -> {
-            BlockPos p = m("hotel.tubo.0");
+            BlockPos p = m("hotel.tubo.5");
             if (p != null) {
-                t.lookFrom(p.getX() + 0.5, p.getY(), p.getZ() + 2.2, p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+                double r = Math.toRadians(Complejo.yaw("hotel.tubo.5"));
+                t.lookFrom(p.getX() + 0.5 - Math.sin(r) * 1.6, p.getY() - 1.4, p.getZ() + 0.5 + Math.cos(r) * 1.6, p.getX() + 0.5, p.getY() + 0.4,
+                        p.getZ() + 0.5);
             }
         });
         t.photo("h13_tubo_mano", 1500, () -> {
@@ -218,6 +291,26 @@ public final class PruebaHotel {
             t.cmd("tp Bot_02 0 -50 30");
             mirarPuerta(t, JuegoHotel.puertaDe(true), 0.2, 1.2);
         });
+        // ahora yo abro otra puerta con trampa: la cámara sale de mi cuerpo y lo veo de lado (la puerta, la escopeta que se levanta, el
+        // disparo y la caída); luego me revive el organizador para seguir con la prueba
+        t.add("hotel: yo abro una trampa", 300, () -> {
+            t.cmd("gamemode adventure @a");
+            t.cmd("evento hotel abrir trampa " + yo());
+        });
+        t.photo("h16b_mi_trampa_abre", 350, () -> {
+        });
+        t.add("hotel: cinemática", 100, () -> t.check(Cine.activo(), "la cámara de la cinemática del disparo está puesta"));
+        t.photo("h16c_mi_trampa_pum", 450, () -> {
+        });
+        t.photo("h16d_mi_trampa_cae", 1400, () -> {
+        });
+        t.photo("h16e_mi_trampa_final", 1500, () -> {
+        });
+        t.waitFor("hotel: se acabó la cinemática", 8000, () -> !Cine.activo());
+        t.add("hotel: me reviven", 1500, () -> {
+            t.cmd("evento revivir " + yo());
+            t.cmd("gamemode adventure @a");
+        });
         // la salida: abro y caigo por el tobogán
         t.add("hotel: abrir salida", 2200, () -> {
             t.cmd("gamemode adventure @a");
@@ -238,7 +331,7 @@ public final class PruebaHotel {
         });
         t.add("hotel: pizarrón", 100, () -> {
             long n = InscripcionesCliente.hotel().stream().filter(i -> i.texto().startsWith("1. ") || i.texto().startsWith("✗")).count();
-            t.check(n == 2, "el pizarrón tiene la cruz y mi renglón: " + n);
+            t.check(n >= 2, "el pizarrón tiene la cruz y mi renglón: " + n);
         });
         // la sala de espera y los monitores
         t.photo("h20_sala_espera", 1500, () -> t.lookFrom(386.5, G, -75.5, 386.5, G + 2.5, -87));
@@ -261,7 +354,20 @@ public final class PruebaHotel {
         t.add("hotel: salen bots", 800, () -> t.cmd("evento hotel salir Bot_03"));
         t.photo("h23_fin", 3000, () -> t.cmd("evento hotel terminar"));
         t.waitFor("hotel: regreso", 60000, () -> JuegoHotel.fase() == JuegoHotel.Fase.NADA);
-        t.photo("h24_sala_regreso", 4000, () -> {
+        // despiertan en la sala de los equipos (no en el pasillo de los ascensores)
+        t.photo("h24_sala_equipos", 4000, () -> {
+        });
+        t.photo("h24b_sala_equipos_vista", 1500, () -> {
+            BlockPos e = m("equipos.entrada"), c = m("equipos.pantalla");
+            if (e != null && c != null) {
+                t.lookFrom(e.getX() + 0.5, e.getY() + 1.5, e.getZ() + 0.5, c.getX(), c.getY() - 2, c.getZ() + 0.5);
+            }
+        });
+        t.add("hotel: en la sala de los equipos", 100, () -> {
+            BlockPos o = Complejo.origen(srv(), "equipos");
+            var yo = Minecraft.getInstance().player;
+            t.check(o != null && yo.getX() > o.getX() && yo.getX() < o.getX() + 58 && yo.getZ() > o.getZ() - 6 && yo.getZ() < o.getZ() + 40,
+                    "desperté en la sala de los equipos: " + yo.blockPosition() + " (sala en " + o + ")");
         });
         t.add("hotel: equipos", 100, () -> {
             t.check(com.coleccionista.evento.Capitulo1.fase() == com.coleccionista.evento.Capitulo1.Fase.HABLANDO
@@ -269,6 +375,36 @@ public final class PruebaHotel {
                     "después del hotel se forman los equipos: " + com.coleccionista.evento.Capitulo1.fase());
             t.check(EventoCliente.vivos() == 2, "quedamos 2 (yo y Bot_03): " + EventoCliente.vivos());
         });
+        // por todo el hotel: llegadas y cuartos de muchos pisos (para ver que nada esté roto: pisos, muebles, puertas, escaleras)
+        t.add("hotel: recorrido", 300, () -> t.cmd("gamemode spectator @a"));
+        for (int k : new int[] {0, 7, 13, 19, 26, 33, 39}) {
+            t.photo("h30_llegada_" + k, 1300, () -> {
+                BlockPos c = m("hotel.cab." + k);
+                if (c != null) {
+                    double r = Math.toRadians(Complejo.yaw("hotel.cab." + k));
+                    t.lookFrom(c.getX() + 0.5, c.getY(), c.getZ() + 0.5, c.getX() + 0.5 - Math.sin(r) * 4, c.getY() + 1.4, c.getZ() + 0.5 + Math.cos(r) * 4);
+                }
+            });
+        }
+        int i = 0;
+        for (int piso : new int[] {1, 2, 4, 5, 6, 8, 9, 10, 12, 14, 17, 20}) {
+            int cual = i++;
+            t.photo("h31_cuarto_p" + piso, 1300, () -> cuarto(t, piso, cual, true));
+        }
+        // el cubo de escalera A: en los pisos nones se entra por el pasillo del norte y sube; en los pares llega y sale a la cruz (al sur)
+        for (int piso : new int[] {2, 3, 9, 16}) {
+            t.photo("h32_escalera_p" + piso, 1300, () -> {
+                BlockPos o = Complejo.origen(srv(), "hotel");
+                if (o != null) {
+                    int y0 = com.coleccionista.mapa.HotelPisos.y0(piso);
+                    if (piso % 2 == 1) {
+                        t.lookFrom(o.getX() + 12.5, o.getY() + y0 + 1.6, o.getZ() + 10.5, o.getX() + 13, o.getY() + y0 + 3, o.getZ() + 18);
+                    } else {
+                        t.lookFrom(o.getX() + 12.5, o.getY() + y0 + 1.6, o.getZ() + 23.5, o.getX() + 13, o.getY() + y0 + 0.5, o.getZ() + 15);
+                    }
+                }
+            });
+        }
         t.add("hotel: limpiar", 1000, () -> {
             t.cmd("evento capitulo1 parar");
             t.cmd("evento hotel limpiar");

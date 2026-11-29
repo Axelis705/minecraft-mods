@@ -22,6 +22,10 @@ import net.minecraft.world.phys.AABB;
  */
 public class TrampaEscopeta extends net.minecraft.world.entity.Entity implements Animated {
     private static final EntityDataAccessor<Integer> DISPAROS = SynchedEntityData.defineId(TrampaEscopeta.class, EntityDataSerializers.INT);
+    /** Cuántas veces se levantó (al empezar a abrirse la puerta): antes está agachada, con el cañón al piso, escondida en lo oscuro. */
+    private static final EntityDataAccessor<Integer> ARMADA = SynchedEntityData.defineId(TrampaEscopeta.class, EntityDataSerializers.INT);
+    /** Cuánto tarda en levantarse y apuntar (ticks), y qué tan agachada está antes (grados y pixeles). */
+    public static final float TICKS_ARMAR = 12F, AGACHADA_GRADOS = 52F, AGACHADA_PX = 7F;
     private final AnimHost anim = new AnimHost();
 
     public TrampaEscopeta(EntityType<?> type, Level level) {
@@ -34,6 +38,16 @@ public class TrampaEscopeta extends net.minecraft.world.entity.Entity implements
     @Override
     protected void defineSynchedData() {
         entityData.define(DISPAROS, 0);
+        entityData.define(ARMADA, 0);
+    }
+
+    public int armada() {
+        return entityData.get(ARMADA);
+    }
+
+    /** Se levanta y apunta a la puerta (la puerta se está abriendo). */
+    public void armar() {
+        entityData.set(ARMADA, armada() + 1);
     }
 
     public int disparos() {
@@ -73,6 +87,26 @@ public class TrampaEscopeta extends net.minecraft.world.entity.Entity implements
 
     @Override
     public void axPose(AnimHost h, Pose pose, float pt) {
+        // se levanta del piso y apunta: agachada (cañón al piso) hasta que se abre la puerta; luego sube en TICKS_ARMAR con un frenón
+        Object va = h.data.get("armada");
+        int ar = armada();
+        if (!(va instanceof Integer v) || v != ar) {
+            h.data.put("armada", ar);
+            if (ar == 0) {
+                h.data.remove("armaEn");
+            } else {
+                // si ya estaba levantada cuando llegué (la vi por primera vez), ya está arriba
+                h.data.put("armaEn", va instanceof Integer ? tickCount : -9999);
+            }
+        }
+        Object ae = h.data.get("armaEn");
+        float k = ae instanceof Integer t0 ? Math.min(1F, (tickCount + pt - t0) / TICKS_ARMAR) : 0F;
+        // sube rápido y se pasa tantito (como un resorte), luego se asienta
+        float sube = k >= 1F ? 1F : (float) (1 - Math.pow(1 - k, 3) + 0.08 * Math.sin(k * Math.PI));
+        float abajo = 1F - sube;
+        int arma = h.geo().bone("arma");
+        pose.addRot(arma, abajo * AGACHADA_GRADOS * (float) Math.PI / 180F, 0, 0);
+        pose.addPos(arma, 0, abajo * AGACHADA_PX, 0);
         // el fogonazo solo un instante, justo al disparar
         Object en = h.data.get("disparoEn");
         float dt = en instanceof Integer t ? tickCount + pt - t : 999F;

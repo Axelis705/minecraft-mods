@@ -53,6 +53,42 @@ public final class Plano {
         z1 = Math.max(z1, z);
     }
 
+    /**
+     * Pone algo que cuelga del techo (un farol, una lámpara, una marioneta) y le pone cadena hasta el techo: hacia arriba, mientras haya
+     * aire (hasta 8 bloques). Si arriba no hay nada a menos de 8 bloques, no pone cadena (y la revisión lo marca como flotando). El techo
+     * tiene que estar puesto antes.
+     */
+    public void colgar(int x, int y, int z, String b) {
+        set(x, y, z, b);
+        for (int yy = y + 1; yy <= y + 8; yy++) {
+            String c = get(x, yy, z);
+            if (c != null && !c.equals("air") && !c.startsWith("light")) {
+                for (int k = y + 1; k < yy; k++) {
+                    set(x, k, z, "coleccionista:cadena[axis=y]");
+                }
+                return;
+            }
+        }
+    }
+
+    /**
+     * Pone algo que se pega al techo (una telaraña): si en (x, y, z) no toca nada, sube hasta quedar pegado abajo del techo (hasta 6
+     * bloques). Si no hay techo cerca, no lo pone.
+     */
+    public void pegarArriba(int x, int y, int z, String b) {
+        for (int yy = y; yy <= y + 6; yy++) {
+            String c = get(x, yy, z);
+            if (c != null && !c.equals("air") && !c.startsWith("light")) {
+                return;
+            }
+            String arriba = get(x, yy + 1, z);
+            if (arriba != null && !arriba.equals("air") && !arriba.startsWith("light")) {
+                set(x, yy, z, b);
+                return;
+            }
+        }
+    }
+
     public String get(int x, int y, int z) {
         return m.get(key(x, y, z));
     }

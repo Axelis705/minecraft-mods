@@ -38,6 +38,10 @@ public final class Cine {
     /** Momento en que empezó el parpadeo (0 = no hay). */
     private static long parpadeo;
     private static long ultimoLatido;
+    /** La cinemática del disparo: a dónde cae el cuerpo, cuándo es el disparo (s) y cuándo se acabó (para salir del negro). */
+    private static Vec3 cuerpo;
+    private static float pum;
+    private static long finNegro;
 
     private Cine() {
     }
@@ -152,6 +156,16 @@ public final class Cine {
             Vec3 pa = v(t, "a"), pb = v(t, "b"), pm = v(t, "mira");
             if (pa != null && pb != null && pm != null) {
                 empezar("estatua", pa, pb, pm, 6.5F);
+            }
+            return;
+        }
+        if ("disparo".equals(t.getString("tipo"))) {
+            // abrió una puerta con trampa: se ve desde afuera, de perfil (la puerta, la escopeta que se levanta, el disparo y la caída)
+            Vec3 pa = v(t, "a"), pb = v(t, "b"), pm = v(t, "mira"), pc = v(t, "cuerpo");
+            if (pa != null && pb != null && pm != null) {
+                cuerpo = pc != null ? pc : pm;
+                pum = t.getFloat("pum");
+                empezar("disparo", pa, pb, pm, t.contains("dur") ? t.getFloat("dur") : 4F);
             }
             return;
         }
@@ -302,6 +316,21 @@ public final class Cine {
                 return;
             }
             poner(a.lerp(b, suave(t / dur)), mira);
+        } else if ("disparo".equals(tipo)) {
+            if (t >= dur) {
+                terminar(false);
+                finNegro = System.currentTimeMillis();
+                return;
+            }
+            // se acerca despacio; con el disparo, un sacudón que se va calmando, y la mirada sigue al cuerpo que cae
+            Vec3 p = a.lerp(b, suave(t / dur));
+            float tras = t - pum;
+            if (tras > 0 && tras < 0.9F) {
+                double f = 0.09 * (1 - tras / 0.9F);
+                p = p.add(f * Math.sin(t * 61), f * Math.sin(t * 47 + 1), f * Math.cos(t * 53));
+            }
+            Vec3 m = tras > 0 ? mira.lerp(cuerpo, 0.65 * suave(tras / 1.3F)) : mira;
+            poner(p, m);
         } else if ("pantalla".equals(tipo)) {
             var o = mc.options;
             if (mc.screen == null && (o.keyUp.isDown() || o.keyDown.isDown() || o.keyLeft.isDown() || o.keyRight.isDown() || o.keyJump.isDown())) {
@@ -366,6 +395,24 @@ public final class Cine {
                 int y = h - barra / 2 - 4;
                 tecla(g, f, "R", w / 2 - sw / 2 - 16, y - 2, p);
                 g.drawString(f, s, w / 2 - sw / 2, y, com.axeliscore.ui.Ui.alpha(0xFFF4ECE4, p), true);
+            }
+        }
+        if (activo && "disparo".equals(tipo)) {
+            float t = (now - inicio) / 1000F;
+            // franjas de cine que entran rápido, y al final se va a negro
+            int barra = (int) (h * 0.12F * suave(t / 0.35F));
+            g.fill(0, 0, w, barra, 0xFF000000);
+            g.fill(0, h - barra, w, h, 0xFF000000);
+            if (t > dur - 0.8F) {
+                g.fill(0, 0, w, h, com.axeliscore.ui.Ui.alpha(0xFF000000, suave((t - (dur - 0.8F)) / 0.8F)));
+            }
+        } else if (finNegro > 0) {
+            // ya regresó la cámara: sale del negro despacio
+            float t = (now - finNegro) / 1000F;
+            if (t > 1.4F) {
+                finNegro = 0;
+            } else {
+                g.fill(0, 0, w, h, com.axeliscore.ui.Ui.alpha(0xFF000000, 1 - suave(t / 1.4F)));
             }
         }
         if (activo && "despertar".equals(tipo)) {

@@ -118,7 +118,8 @@ public final class SalaVeintiuno {
             if (Math.abs(z - 21.5) < 4) {
                 continue;
             }
-            p.set(HX0, 3, z, C + "losa_madera");
+            // (repisa en la mitad de arriba del bloque: lo de encima se apoya, no flota medio bloque)
+            p.set(HX0, 3, z, C + "losa_madera[type=top]");
             p.set(HX0, 4, z, z % 2 == 0 ? C + "muneca[facing=east]" : C + "craneo[facing=east]");
         }
         // candelabros en las esquinas y telarañas
@@ -153,7 +154,7 @@ public final class SalaVeintiuno {
             p.set((int) Math.floor(CX), y, z, C + "cadena");
         }
         p.set((int) Math.floor(CX), 6, z, C + "lampara_billar[facing=east]");
-        p.set((int) Math.floor(CX) - 1, 6, z, C + "lampara_billar[facing=east]");
+        p.colgar((int) Math.floor(CX) - 1, 6, z, C + "lampara_billar[facing=east]");
         // la luz de la mesa: fuerte, no se baja nunca
         luz(p, (int) Math.floor(CX), 5, z, 15);
         luz(p, MX0 - 1, 5, z, 14);

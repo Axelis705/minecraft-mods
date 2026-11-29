@@ -411,6 +411,13 @@ evento reiniciar confirmar
 #expect COLECCIONISTA_CAP1 sueltos=
 #expect COLECCIONISTA_CONSTRUIDO hotel
 #expect COLECCIONISTA_CONSTRUIDO hotel_espera
+#expect COLECCIONISTA_CONSTRUIDO equipos
+#expect COLECCIONISTA_REVISION celdas problemas=0
+#expect COLECCIONISTA_REVISION sala problemas=0
+#expect COLECCIONISTA_REVISION hotel problemas=0
+#expect COLECCIONISTA_REVISION hotel_espera problemas=0
+#expect COLECCIONISTA_REVISION equipos problemas=0
+#expect COLECCIONISTA_REVISION mansion problemas=0
 #expect COLECCIONISTA_HOTEL empieza
 #expect COLECCIONISTA_DISCURSO hotel
 #expect COLECCIONISTA_HOTEL ascensores

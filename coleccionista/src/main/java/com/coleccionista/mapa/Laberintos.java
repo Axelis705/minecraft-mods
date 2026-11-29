@@ -175,7 +175,7 @@ public final class Laberintos {
                 p.set(ox + LADO - 2, y, ZL, "air");
             }
             p.set(ox + LADO - 2, 0, ZL, C + "marca_verde");
-            p.set(ox + LADO - 2, 3, 1, "lantern[hanging=true]");
+            p.colgar(ox + LADO - 2, 3, 1, "lantern[hanging=true]");
             p.marca("cie.lab." + k + ".salida", ox + LADO - 2, 1, 2, 180);
             p.marca("cie.lab." + k + ".guia", ox + 1, 9, ZL + LADO - 2, 180);
             p.marca("cie.lab." + k + ".origen", ox, 0, ZL, 0);

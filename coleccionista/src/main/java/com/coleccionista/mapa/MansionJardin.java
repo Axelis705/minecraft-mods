@@ -309,6 +309,12 @@ final class MansionJardin {
         }
         t.p.letrero(26, SOT + 5, z1 - 1, "letrero", "north", "gold", "PANTEON DE LA", "FAMILIA");
         panteon(t);
+        // el último escalón, ya en el piso del panteón (si no, el piso queda un bloque más arriba que el último escalón y no se sube)
+        for (int x = 24; x <= 29; x++) {
+            t.set(x, SUELO, z1 + SUELO - 1, C + "escalera_sillar[facing=south,half=bottom]");
+            t.set(x, SUELO + 1, z1 + SUELO - 1, "air");
+            t.set(x, SUELO + 2, z1 + SUELO - 1, "air");
+        }
     }
 
     /** El panteón de la familia (encima de la cripta): sillar, vitrales, techo de pizarra de dos aguas y la puerta hacia la casa. */
@@ -377,7 +383,8 @@ final class MansionJardin {
         // adentro: el altar al norte, ángeles en las esquinas, la placa de la familia, candelabros, telarañas
         for (int x = 24; x <= 29; x++) {
             t.set(x, y0, z0 + 1, C + "marmol_negro");
-            t.set(x, y0 + 1, z0 + 1, x == 26 || x == 27 ? C + "losa_marmol[type=bottom]" : C + "vela");
+            // (el pedestal del cráneo entero: encima de media losa quedaba flotando)
+            t.set(x, y0 + 1, z0 + 1, x == 26 || x == 27 ? C + "losa_marmol[type=double]" : C + "vela");
         }
         t.set(26, y0 + 2, z0 + 1, C + "craneo");
         t.alto(x0 + 1, y0, z0 + 1, "angel", "south");

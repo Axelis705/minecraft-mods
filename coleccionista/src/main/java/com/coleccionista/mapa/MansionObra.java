@@ -331,6 +331,33 @@ final class MansionObra {
         }
     }
 
+    /**
+     * Vuelve a despejar el paso de las escaleras de servicio (x 46..47) después de armar los cuartos: el forro de yeso o papel de los
+     * muros de afuera se pone después y tapaba la cabeza en el carril pegado al muro (28-nov: "escalera sin espacio").
+     */
+    static void despejarEscaleras(Trazo t) {
+        java.util.List<int[]> pasos = new java.util.ArrayList<>();
+        for (int k = 0; k < PB - SOT; k++) {
+            pasos.add(new int[] {PB - k, BZ0 + k});
+        }
+        for (int k = 0; k < PA - PB; k++) {
+            pasos.add(new int[] {PB + 1 + k, BZ1 - k});
+        }
+        for (int k = 0; k < ATI - PA; k++) {
+            pasos.add(new int[] {PA + 1 + k, Z1 - 3 - k});
+        }
+        for (int[] q : pasos) {
+            for (int x = 46; x <= 47; x++) {
+                for (int yy = q[0] + 1; yy <= q[0] + 2; yy++) {
+                    String b = t.p.get(x, yy, q[1]);
+                    if (b != null && (b.endsWith("yeso") || b.endsWith("papel_tapiz") || b.endsWith("panel_madera") || b.contains(":papel_"))) {
+                        t.set(x, yy, q[1], "air");
+                    }
+                }
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ el techo a la francesa
 
     /** Cuánto se mete la mansarda en cada altura (y ATI+1 .. ATI+5); arriba queda la azotea plana. */

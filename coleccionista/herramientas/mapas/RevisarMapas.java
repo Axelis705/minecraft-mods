@@ -228,7 +228,7 @@ public final class RevisarMapas {
             int f = r.problemas.size();
             total += f;
             if (f > 0) {
-                System.out.print(r.informe("Estructura de " + e.getKey(), 6));
+                System.out.print(r.informe("Estructura de " + e.getKey(), Integer.getInteger("limite", 6)));
             }
         }
         System.out.println("ESTRUCTURA " + (total == 0 ? "OK" : "FALLA " + total));
@@ -240,6 +240,7 @@ public final class RevisarMapas {
         Map<String, Plano> t = new java.util.LinkedHashMap<>();
         t.put("celdas", AlaCeldas.crear(1234L));
         t.put("sala", SalaGrande.crear(1234L));
+        t.put("equipos", SalaEquipos.crear(1234L));
         t.put("hotel", Hotel.crear(1234L));
         t.put("hotel_espera", Hotel.espera(1234L));
         for (int k = 1; k <= Circuito.CIRCUITOS; k++) {
@@ -287,7 +288,7 @@ public final class RevisarMapas {
 
     /**
      * El hotel: desde cualquier ascensor de llegada se llega a todos los demás y al frente de las 20 puertas de servicio; la torre de la
-     * sala grande (32 puertas) y la sala de espera (los monitores) también se recorren. Saca la planta de cada piso y vistas en 3D.
+     * pasillo de los 40 ascensores, la sala de los equipos y la sala de espera (los monitores) también se recorren. Saca la planta de cada piso y vistas en 3D.
      */
     private static int hotel(File out, Map<String, Revisor.Forma> deco, Path tex) throws Exception {
         int fallas = 0;
@@ -300,8 +301,8 @@ public final class RevisarMapas {
         System.out.print(r.informe("El hotel", 12));
         int f = r.problemas.size() + frentes(r, p) + cerca(r, p, "hotel.tubo.", 1) + cerca(r, p, "hotel.bot.", 1) + cerca(r, p, "hotel.nota.", 1);
         System.out.println("HOTEL " + Hotel.ascensores + " ascensores, " + Hotel.puertas + " puertas" + (f == 0 ? " OK" : " FALLA " + f));
-        System.out.println("HOTEL detalles: " + Hotel.placasCuarto + " placas de cuarto, " + Hotel.cuadros + " cuadros, " + Hotel.telaranas
-                + " telarañas, " + Hotel.manchas + " manchas");
+        System.out.println("HOTEL detalles: " + com.coleccionista.mapa.HotelPisos.cuartos + " cuartos, " + com.coleccionista.mapa.HotelPisos.muebles
+                + " muebles, " + com.coleccionista.mapa.HotelPisos.notas + " notas, " + Hotel.placasCuarto + " placas de cuarto");
         fallas += f;
         Vista v = new Vista(p, r, tex);
         for (int k = 1; k <= Hotel.PISOS; k++) {
@@ -313,14 +314,32 @@ public final class RevisarMapas {
         v.iso(new File(out, "hotel_iso_5.png"), 28, 0, null, 7, "Hotel · piso 5 (quemado)");
         v.iso(new File(out, "hotel_iso_cubo.png"), 16, 0, new int[] {8, 6, 20, 26}, 18, "Hotel · el cubo A (pisos 2 y 3)");
         v.iso(new File(out, "hotel_iso_todo.png"), 121, 2, null, 4, "Hotel · por fuera");
-        // la torre de la sala grande
+        // el pasillo de los 40 ascensores (antes, la sala grande) y la sala de los equipos (a donde llegan después del hotel)
         Plano sg = SalaGrande.crear(1234L);
         Plano.Marca e = sg.marcas.get("sala.entrada");
         Revisor rs = new Revisor(sg, deco).caminar(e.x(), e.y(), e.z());
-        int fs = cerca(rs, sg, "cab.hotel_s", 2);
-        System.out.println("SALA TORRE 32 ascensores" + (fs == 0 ? " OK" : " FALLA " + fs));
+        rs.marcas("sala.centro").marcas("sala.entrada").mitades().apoyo().escaleras().puertas().islas(5, sg.y0, sg.y1);
+        System.out.print(rs.informe("El pasillo de los ascensores", 8));
+        int fs = rs.problemas.size() + cerca(rs, sg, "cab.hotel_s", 2);
+        long cabs = sg.marcas.keySet().stream().filter(k -> k.matches("cab\\.hotel_s\\d+\\.origen")).count();
+        if (cabs != SalaGrande.INDIVIDUALES) {
+            System.out.println("  faltan ascensores: hay " + cabs + " de " + SalaGrande.INDIVIDUALES);
+            fs++;
+        }
+        System.out.println("SALA PASILLO " + cabs + " ascensores" + (fs == 0 ? " OK" : " FALLA " + fs));
         fallas += fs;
-        new Vista(sg, rs, tex).iso(new File(out, "sala_torre.png"), 8, 2, null, 9, "La sala grande con la torre de ascensores");
+        Vista vs = new Vista(sg, rs, tex);
+        vs.iso(new File(out, "sala_pasillo.png"), 3, 2, null, 9, "El pasillo de los 40 ascensores");
+        vs.planta(new File(out, "sala_pasillo_planta.png"), 0, 8, "sala.", "El pasillo de los 40 ascensores (planta)");
+        Plano pq = SalaEquipos.crear(1234L);
+        Plano.Marca qe = pq.marcas.get("equipos.centro");
+        Revisor rq = new Revisor(pq, deco).caminar(qe.x(), qe.y(), qe.z());
+        rq.marcas("equipos.centro").marcas("equipos.entrada").mitades().apoyo().escaleras().puertas().islas(5, pq.y0, pq.y1);
+        System.out.print(rq.informe("La sala de los equipos", 8));
+        int fq = rq.problemas.size() + cerca(rq, pq, "cab.sala_", 2);
+        System.out.println("SALA EQUIPOS " + SalaEquipos.ASCENSORES + " ascensores" + (fq == 0 ? " OK" : " FALLA " + fq));
+        fallas += fq;
+        new Vista(pq, rq, tex).iso(new File(out, "sala_equipos.png"), 4, 2, null, 9, "La sala de los equipos");
         // la sala de espera
         Plano pe = Hotel.espera(1234L);
         Plano.Marca c = pe.marcas.get("hotel.espera.centro");
@@ -361,7 +380,7 @@ public final class RevisarMapas {
         Map<String, Revisor.Forma> deco = Revisor.leerDeco(base.resolve("src/main/resources/data/coleccionista/deco.json"));
         Path tex = base.resolve("src/main/resources/assets/coleccionista/textures/block");
         int fallas = 0;
-        if (cual.equals("mansion")) {
+        if (cual.equals("mansion") || cual.equals("todo")) {
             Plano p = Mansion.crear(1234L);
             Plano.Marca e = p.marcas.get("man.entrada");
             Revisor r = new Revisor(p, deco).caminar(e.x(), e.y(), e.z());

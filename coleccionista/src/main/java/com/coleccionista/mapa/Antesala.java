@@ -159,8 +159,8 @@ public final class Antesala {
             p.set(x, 1, cz + 4, C + "silla[facing=north]");
         }
         // letreros con historia en el muro de la jaula (lado del salón)
-        p.letrero(7, 3, 5, "", "east", "white", "Sus cosas", "ya no son suyas.", "Ustedes tampoco.");
-        p.letrero(7, 3, 16, "", "east", "red", "Sonrían.", "Los estoy viendo.");
+        p.letrero(7, 3, 7, "", "east", "white", "Sus cosas", "ya no son suyas.", "Ustedes tampoco.");
+        p.letrero(7, 3, 14, "", "east", "red", "Sonrían.", "Los estoy viendo.");
         p.set(13, Y1 - 2, 1, C + "camara[facing=south]");
         p.set(27, Y1 - 2, Z1 - 1, C + "camara[facing=north]");
         // detalles de la zona
@@ -178,7 +178,8 @@ public final class Antesala {
         p.set(XA - 1, 2, cz + 3, C + "candelabro[facing=west,half=upper]");
         p.texto(XA - 1, 7, cz - 1, "letrero", "west", 0xC0281F, t.numero);
         p.texto(XA - 1, 7, cz, "letrero", "west", 0xE8E2D0, t.titulo);
-        p.letrero(XA - 2, 3, cz - 5, "", "west", "gray", t.lema);
+        // (pegado al muro, a un lado del portón)
+        p.letrero(XA - 1, 3, cz - 5, "", "west", "gray", t.lema);
         p.set(XA - 1, 9, cz, "coleccionista:pantalla[facing=west]");
         p.marca(pre + "pantalla", XA - 1, 9, cz, 0);
         p.marca(pre + "centro", 20, 1, cz, 90);
@@ -305,8 +306,8 @@ public final class Antesala {
                 p.set(13, 1, cz + 3, C + "sillon[facing=east,half=lower]");
                 p.set(13, 2, cz + 3, C + "sillon[facing=east,half=upper]");
                 for (int x = 15; x <= 27; x += 6) {
-                    p.set(x, Y1 - 2, cz - 6, C + "lampara_billar");
-                    p.set(x, Y1 - 2, cz + 5, C + "lampara_billar");
+                    p.colgar(x, Y1 - 2, cz - 6, C + "lampara_billar");
+                    p.colgar(x, Y1 - 2, cz + 5, C + "lampara_billar");
                 }
             }
             case "laberintos" -> {
@@ -351,7 +352,8 @@ public final class Antesala {
                     p.set(x + 1, 2, 1, C + "metal_negro");
                     p.set(x + 1, 3, 1, C + "metal_negro");
                 }
-                for (int x = 14; x <= 28; x += 2) {
+                // (en las x nones: en las pares están las sillas, y una silla encima de una trampilla flota si se abre)
+                for (int x = 15; x <= 27; x += 2) {
                     p.set(x, 0, cz + 4, C + "trampilla[facing=north,half=top,open=false]");
                 }
             }

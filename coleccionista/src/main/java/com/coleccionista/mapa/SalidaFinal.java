@@ -65,10 +65,10 @@ public final class SalidaFinal {
             }
             // repisas con muñecas que miran pasar al ganador (una de cada lado, alternadas)
             if (x % 6 == 3) {
-                p.set(x, 3, za, C + "losa_madera");
+                p.set(x, 3, za, C + "losa_madera[type=top]");
                 p.set(x, 4, za, C + "muneca[facing=south]");
             } else if (x % 6 == 0 && x > 1) {
-                p.set(x, 3, zb, C + "losa_madera");
+                p.set(x, 3, zb, C + "losa_madera[type=top]");
                 p.set(x, 4, zb, x % 12 == 0 ? C + "craneo[facing=north]" : C + "muneca[facing=north]");
             }
             if (x % 6 == 2) {

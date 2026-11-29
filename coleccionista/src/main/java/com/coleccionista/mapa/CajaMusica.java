@@ -106,7 +106,7 @@ public final class CajaMusica {
         }
         for (int[] q : new int[][] {{HX0 + 4, HZ0 + 6}, {HX0 + 5, HZ1 - 7}, {HX1 - 6, HZ0 + 6}, {HX1 - 5, HZ1 - 7}}) {
             p.set(q[0], ALTO, q[1], C + "nota_musical[facing=south]");
-            p.set(q[0] + 2, ALTO - 1, q[1] + 1, C + "nota_musical[facing=east]");
+            p.colgar(q[0] + 2, ALTO - 1, q[1] + 1, C + "nota_musical[facing=east]");
         }
         // las bailarinas de porcelana, en las cuatro esquinas (mirando al centro), con partituras a su alrededor
         for (int[] q : new int[][] {{HX0 + 4, HZ0 + 4, 0}, {HX0 + 4, HZ1 - 4, 1}, {HX1 - 7, HZ0 + 6, 2}, {HX1 - 7, HZ1 - 6, 3}}) {

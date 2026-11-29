@@ -172,7 +172,8 @@ public final class Galeria {
         for (int x = c - 4; x <= c + 4; x++) {
             p.set(x, 0, Z_SALIDA, C + "metal_placa");
         }
-        p.texto(c, 3, Z_SALIDA - 1, "letrero", "north", 0x4CB050, "SALIDA");
+        // el letrero en el muro del fondo del carril (no en el aire a medio carril)
+        p.texto(c, 3, Z_SALIDA + 4, "letrero", "north", 0x4CB050, "SALIDA");
         p.marca("tres." + k + ".salida", c, 1, Z_SALIDA + 1, 180);
         p.set(c, 4, Z_SALIDA + 2, C + "lampara_tubo[facing=east,encendida=true,falla=false]");
     }

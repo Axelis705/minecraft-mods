@@ -1233,8 +1233,22 @@ public final class JuegoHotel {
             h.abrir(false);
             l.playSound(null, h.blockPosition(), ModRegistry.HOTEL_RECHINIDO.get(), SoundSource.BLOCKS, 1.2F, 0.9F);
             disparadas.add(k);
-            disparo.put(k, new Object[] {ahora(s) + 13, quien.getUUID()});
+            disparo.put(k, new Object[] {ahora(s) + DISPARO_TICKS, quien.getUUID()});
             later(s, 30, () -> barrera(s, k, false));
+            // adentro, la escopeta se levanta del piso y apunta... y quien abrió lo ve desde afuera (en tercera persona)
+            Integer tid = trampasEnt.get(k);
+            if (tid != null && l.getEntity(tid) instanceof TrampaEscopeta te) {
+                te.armar();
+                // el hilo se tensa y, adentro, un clac de metal: la escopeta se levanta
+                l.playSound(null, h.blockPosition(), ModRegistry.HOTEL_CUERDA.get(), SoundSource.BLOCKS, 1F, 1F);
+                later(s, 6, () -> l.playSound(null, te.getX(), te.getY() + 1.4, te.getZ(), SoundEvents.CROSSBOW_LOADING_END, SoundSource.BLOCKS,
+                        1.3F, 0.55F));
+            }
+            if (quien instanceof ServerPlayer sp) {
+                cineDisparo(s, sp, k);
+                // se queda quieto viendo cómo se abre (no puede correr: ya jaló el hilo)
+                sp.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, DISPARO_TICKS + 6, 9, false, false, false));
+            }
         } else {
             h.abrir(false);
             l.playSound(null, h.blockPosition(), ModRegistry.HOTEL_RECHINIDO.get(), SoundSource.BLOCKS, 1.2F, 0.95F + R.nextFloat() * 0.15F);
@@ -1264,6 +1278,77 @@ public final class JuegoHotel {
         BlockPos p = Complejo.pos(s, "hotel.serv." + k);
         return p != null && !nivel(s).getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
                 new AABB(p).expandTowards(0, 1, 0).inflate(0.1), e -> !e.isSpectator()).isEmpty();
+    }
+
+    /** Cuánto pasa desde que se abre la puerta con trampa hasta el disparo (ticks). */
+    public static final int DISPARO_TICKS = 16;
+
+    /**
+     * La cinemática de quien abrió una puerta con trampa: la cámara sale de su cuerpo y se pone a un lado, en el pasillo, de perfil (se ve
+     * la puerta abriéndose, la escopeta que se levanta, el disparo y el cuerpo que cae de espaldas). Se acerca despacio. Si hay pared, la
+     * cámara se queda antes (nunca adentro de un muro): se prueba de los dos lados del pasillo y se queda con el que tenga más espacio.
+     */
+    private static void cineDisparo(MinecraftServer s, ServerPlayer sp, int k) {
+        BlockPos p = Complejo.pos(s, "hotel.serv." + k);
+        if (p == null) {
+            return;
+        }
+        ServerLevel l = nivel(s);
+        double r = Math.toRadians(Complejo.yaw("hotel.serv." + k));
+        // n: de la puerta hacia el pasillo; lado: a lo largo de la pared
+        Vec3 n = new Vec3(Math.sin(r), 0, -Math.cos(r));
+        Vec3 lado = new Vec3(-n.z, 0, n.x);
+        Vec3 ojo = sp.getEyePosition();
+        Vec3 puerta = new Vec3(p.getX() + 0.5, p.getY() + 1.1, p.getZ() + 0.5);
+        Vec3 mira = ojo.add(puerta).scale(0.5).add(0, -0.15, 0);
+        Vec3 mejor = null, mejorB = null;
+        double espacio = -1;
+        for (int sg : new int[] {1, -1}) {
+            Vec3 quiere = ojo.add(lado.scale(3.1 * sg)).add(n.scale(0.55)).add(0, 0.25, 0);
+            Vec3 c = libre(l, sp, mira, quiere);
+            double d = c.distanceTo(mira);
+            if (d > espacio) {
+                espacio = d;
+                mejor = c;
+                mejorB = libre(l, sp, mira, ojo.add(lado.scale(2.3 * sg)).add(n.scale(0.4)).add(0, 0.1, 0));
+            }
+        }
+        if (mejor == null || espacio < 1.2) {
+            // sin espacio en el pasillo: desde atrás, por encima del hombro
+            mejor = libre(l, sp, mira, ojo.add(n.scale(2.4)).add(0, 0.5, 0));
+            mejorB = libre(l, sp, mira, ojo.add(n.scale(1.8)).add(0, 0.35, 0));
+        }
+        CompoundTag t = new CompoundTag();
+        t.putString("tipo", "disparo");
+        t.put("a", punto(mejor.x, mejor.y, mejor.z));
+        t.put("b", punto(mejorB.x, mejorB.y, mejorB.z));
+        t.put("mira", punto(mira.x, mira.y, mira.z));
+        // a dónde cae: de espaldas, lejos de la puerta (la cabeza queda como a metro y medio, en el piso)
+        Vec3 cae = sp.position().add(n.scale(1.5)).add(0, 0.35, 0);
+        t.put("cuerpo", punto(cae.x, cae.y, cae.z));
+        t.putFloat("dur", 4.2F);
+        t.putFloat("pum", DISPARO_TICKS / 20F);
+        PlayerStore.Sync.toPlayer(sp, com.coleccionista.evento.Despertar.KEY_CINE, t);
+    }
+
+    private static ListTag punto(double x, double y, double z) {
+        ListTag t = new ListTag();
+        t.add(net.minecraft.nbt.DoubleTag.valueOf(x));
+        t.add(net.minecraft.nbt.DoubleTag.valueOf(y));
+        t.add(net.minecraft.nbt.DoubleTag.valueOf(z));
+        return t;
+    }
+
+    /** Hasta dónde puede llegar la cámara de {@code desde} a {@code hasta} sin meterse en un bloque (se queda 0.3 antes). */
+    private static Vec3 libre(ServerLevel l, Entity e, Vec3 desde, Vec3 hasta) {
+        var hit = l.clip(new net.minecraft.world.level.ClipContext(desde, hasta, net.minecraft.world.level.ClipContext.Block.OUTLINE,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, e));
+        if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS) {
+            return hasta;
+        }
+        Vec3 d = hasta.subtract(desde);
+        double largo = Math.max(0, hit.getLocation().distanceTo(desde) - 0.3);
+        return desde.add(d.normalize().scale(largo));
     }
 
     /** ¡Pum! La escopeta le vuela la cabeza a quien abrió (solo a él) y cae de espaldas, sin cabeza. */
@@ -1970,6 +2055,16 @@ public final class JuegoHotel {
             return salida;
         }
         return muertes.isEmpty() ? -1 : muertes.iterator().next();
+    }
+
+    /** Para probar: una puerta con trampa que todavía no se haya jalado (-1 si ya no hay). */
+    public static int trampaSinUsar() {
+        for (int k : muertes) {
+            if (!disparadas.contains(k)) {
+                return k;
+            }
+        }
+        return -1;
     }
 
     /** Para probar: lleva a alguien frente a la puerta K (del lado del pasillo). */
