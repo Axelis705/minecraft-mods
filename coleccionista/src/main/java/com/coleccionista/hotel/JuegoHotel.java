@@ -88,8 +88,8 @@ public final class JuegoHotel {
     public static int segundos = 2100, entrarSeg = 60, viajeTicks = 900;
     /** ¿El último en salir también se queda? (lo decide el organizador en el momento). */
     public static boolean ultimoCae = false;
-    /** (Con 20 pisos: 3 Botones; antes, con 10, eran 2.) */
-    public static int trampas = 3, cuantosBotones = 3;
+    /** (Con 20 pisos: 4 Botones, lo pidió Axelis el 29-nov; antes, con 10, eran 2.) */
+    public static int trampas = 3, cuantosBotones = 4;
 
     public enum Fase {
         NADA, HABLANDO, ASCENSORES, BAJANDO, JUEGO, FIN
