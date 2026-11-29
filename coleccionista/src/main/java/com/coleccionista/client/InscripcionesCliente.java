@@ -81,7 +81,10 @@ public final class InscripcionesCliente {
             if (texto.startsWith("@")) {
                 // una clave de idioma y el renglón ("@clave#1"): cada quien lo lee en su idioma
                 int h = texto.lastIndexOf('#');
-                String[] rs = net.minecraft.network.chat.Component.translatable(texto.substring(1, h)).getString().split("\\|");
+                // "@clave~dato~dato#renglón": los datos van dentro del texto (el número de un piso, una palabra)
+                String[] partes = texto.substring(1, h).split("~");
+                Object[] datos = java.util.Arrays.copyOfRange(partes, 1, partes.length, Object[].class);
+                String[] rs = net.minecraft.network.chat.Component.translatable(partes[0], datos).getString().split("\\|");
                 int r = Integer.parseInt(texto.substring(h + 1));
                 if (r >= rs.length) {
                     continue;

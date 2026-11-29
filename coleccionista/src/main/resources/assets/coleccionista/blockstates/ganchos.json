@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "coleccionista:block/ganchos"
+  },
+  "facing=east": {
+   "model": "coleccionista:block/ganchos",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "coleccionista:block/ganchos",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "coleccionista:block/ganchos",
+   "y": 270
+  }
+ }
+}

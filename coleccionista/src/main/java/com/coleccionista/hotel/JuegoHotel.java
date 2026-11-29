@@ -85,7 +85,7 @@ public final class JuegoHotel {
     /** ¿La sala grande pasa primero por el hotel? (el organizador lo puede apagar). */
     public static boolean usar = true;
     /** Duración del juego, tiempo para meterse a los ascensores (s) y lo que tarda en bajar el ascensor (ticks). */
-    public static int segundos = 600, entrarSeg = 60, viajeTicks = 900;
+    public static int segundos = 2100, entrarSeg = 60, viajeTicks = 900;
     /** ¿El último en salir también se queda? (lo decide el organizador en el momento). */
     public static boolean ultimoCae = false;
     public static int trampas = 3, cuantosBotones = 2;
@@ -148,7 +148,8 @@ public final class JuegoHotel {
 
     /** ¿Está construido todo lo que necesita? */
     public static boolean listo(MinecraftServer s) {
-        return Complejo.construido(s, "hotel") && Complejo.construido(s, "hotel_espera") && Complejo.construido(s, "sala");
+        return Complejo.construido(s, "hotel") && Complejo.construido(s, "hotel_espera") && Complejo.construido(s, "sala")
+                && Complejo.construido(s, "equipos");
     }
 
     private static ServerLevel nivel(MinecraftServer s) {
@@ -203,7 +204,8 @@ public final class JuegoHotel {
         for (int n = 1; n <= SalaGrande.INDIVIDUALES; n++) {
             Cabina.puerta(s, "hotel_s" + n, true);
         }
-        Anuncio.sonido(s, SoundEvents.BELL_BLOCK, 1F, 0.8F);
+        // (sin campanazo ni sonido de presión al abrir: eso suena solo cuando faltan 10 segundos)
+        avisoDiez = false;
         Pantallas.modo(s, "texto", Component.translatable(MOD + ".hotel.pantalla").getString());
         Anuncio.todos(s, Anuncio.coleccionista(Component.translatable(MOD + ".hotel.chat.entren", entrarSeg)));
         Evento.get(s).reloj(s, entrarSeg);
@@ -247,6 +249,13 @@ public final class JuegoHotel {
         Evento ev = Evento.get(s);
         if (ev.fase() == Evento.Fase.PAUSA) {
             return;
+        }
+        // cuando faltan 10 segundos: el sonido de presión (y el tictac del reloj de arriba)
+        if (!avisoDiez && ev.resta(s) == 10) {
+            avisoDiez = true;
+            Anuncio.sonido(s, SoundEvents.WARDEN_HEARTBEAT, 1F, 1F);
+            Anuncio.sonido(s, SoundEvents.PISTON_EXTEND, 0.7F, 0.5F);
+            Coleccionista.LOGGER.info("COLECCIONISTA_HOTEL faltan_diez");
         }
         // los bots (solo en las pruebas) se meten solos a los ascensores libres
         if (!botsDentro && now - faseDesde >= 40) {
@@ -293,7 +302,7 @@ public final class JuegoHotel {
     }
 
     private static Map<Integer, List<Entity>> ultimaOcupacion = new HashMap<>();
-    private static boolean botsDentro;
+    private static boolean botsDentro, avisoDiez;
 
     /** El indicador de "ir acá": mientras se abren los ascensores, a quien no está en uno, el libre más cercano. */
     public static com.coleccionista.evento.Objetivo.Meta objetivo(MinecraftServer s, ServerPlayer sp) {
@@ -435,7 +444,7 @@ public final class JuegoHotel {
     /** Los ascensores de llegada, repartidos: uno de cada piso por turnos (al azar), así cada quien empieza en un lugar distinto. */
     private static List<Integer> repartir(int cuantos) {
         Map<Integer, List<Integer>> porPiso = new HashMap<>();
-        for (int k = 0; k < 64; k++) {
+        for (int k = 0; k < 256; k++) {
             Plano3 m = marca("hotel.cab." + k);
             if (m == null) {
                 break;
@@ -505,14 +514,15 @@ public final class JuegoHotel {
             puerta(s, l, k);
         }
         // los tubos, los botiquines, los candelabros y los charcos, como nuevos
-        for (int k = 0; k < 64; k++) {
+        for (int k = 0; k < 256; k++) {
             BlockPos t = Complejo.pos(s, "hotel.tubo." + k);
             if (t == null) {
                 break;
             }
-            l.setBlock(t, Complejo.estado(MOD + ":tubo_suelo[facing=" + new String[] {"north", "east", "south", "west"}[R.nextInt(4)] + "]"), 2);
+            // la tubería colgada enfrente de cada llegada (si se la llevaron, quedaron los ganchos)
+            l.setBlock(t, Complejo.estado(MOD + ":tubo_pared[facing=" + hacia(Complejo.yaw("hotel.tubo." + k)) + "]"), 2);
         }
-        for (int k = 0; k < 64; k++) {
+        for (int k = 0; k < 256; k++) {
             BlockPos b = Complejo.pos(s, "hotel.bot." + k);
             if (b == null) {
                 break;
@@ -525,7 +535,7 @@ public final class JuegoHotel {
         }
         caidos.clear();
         caeEn.clear();
-        for (int k = 0; k < 64; k++) {
+        for (int k = 0; k < 256; k++) {
             BlockPos c = Complejo.pos(s, "hotel.cand." + k);
             if (c == null) {
                 break;
@@ -537,7 +547,7 @@ public final class JuegoHotel {
         // lo que haya quedado tirado (tubos soltados)
         BlockPos o = Complejo.origen(s, "hotel");
         if (o != null) {
-            for (ItemEntity it : l.getEntitiesOfClass(ItemEntity.class, new AABB(o).inflate(0).expandTowards(51, 52, 51))) {
+            for (ItemEntity it : l.getEntitiesOfClass(ItemEntity.class, new AABB(o).inflate(0).expandTowards(com.coleccionista.mapa.HotelPisos.X1 + 1, Hotel.PISOS * Hotel.ALTO_PISO + 2, com.coleccionista.mapa.HotelPisos.Z1 + 1))) {
                 it.discard();
             }
         }
@@ -555,7 +565,7 @@ public final class JuegoHotel {
         }
         ServerLevel l = nivel(s);
         int n = 0;
-        for (BlockPos q : BlockPos.betweenClosed(o, o.offset(50, Hotel.PISOS * Hotel.ALTO_PISO, 50))) {
+        for (BlockPos q : BlockPos.betweenClosed(o, o.offset(com.coleccionista.mapa.HotelPisos.X1, Hotel.PISOS * Hotel.ALTO_PISO, com.coleccionista.mapa.HotelPisos.Z1))) {
             BlockState st = l.getBlockState(q);
             if (st.hasProperty(DecoBlock.ENCENDIDA) && st.hasProperty(DecoBlock.FALLA) && !st.getValue(DecoBlock.ENCENDIDA)) {
                 l.setBlock(q, st.setValue(DecoBlock.ENCENDIDA, true), net.minecraft.world.level.block.Block.UPDATE_ALL);
@@ -577,6 +587,15 @@ public final class JuegoHotel {
         l.setBlock(p, net.minecraft.world.level.block.Blocks.BARRIER.defaultBlockState(), 2);
         l.setBlock(p.above(), net.minecraft.world.level.block.Blocks.BARRIER.defaultBlockState(), 2);
         int tipo = k == salida ? PuertaHotel.SALIDA : muertes.contains(k) ? PuertaHotel.TRAMPA : PuertaHotel.NORMAL;
+        // la placa de arriba: las trampas dicen "HABITACIÓN MUERTE" (en rojo); las demás, "SERVICIO 7A"
+        BlockPos placa = Complejo.pos(s, "hotel.serv." + k + ".placa");
+        if (placa != null && l.getBlockEntity(placa) instanceof com.coleccionista.bloque.deco.TextoBE tb) {
+            if (tipo == PuertaHotel.TRAMPA) {
+                tb.escribir(0xE8302A, "HABITACIÓN", "MUERTE");
+            } else {
+                tb.escribir(0xD9A93A, "SERVICIO", Hotel.codigo(k));
+            }
+        }
         // el clóset: piso de concreto (o la boca del tobogán) y vacío hasta el techo
         for (int i = 0; i < 4; i++) {
             BlockPos c = Complejo.pos(s, "hotel.serv." + k + ".k" + i);
@@ -680,7 +699,7 @@ public final class JuegoHotel {
                 puestos++;
             }
         }
-        for (int k = 0; k < 64; k++) {
+        for (int k = 0; k < 256; k++) {
             if (Complejo.pos(s, "hotel.rata." + k) == null) {
                 break;
             }
@@ -722,7 +741,8 @@ public final class JuegoHotel {
             return false;
         }
         double x = e.getX() - o.getX(), y = e.getY() - o.getY(), z = e.getZ() - o.getZ();
-        return x >= 0 && x <= 51 && z >= 0 && z <= 51 && y >= -1 && y <= 51;
+        return x >= 0 && x <= com.coleccionista.mapa.HotelPisos.X1 + 1 && z >= 0 && z <= com.coleccionista.mapa.HotelPisos.Z1 + 1 && y >= -1
+                && y <= Hotel.PISOS * Hotel.ALTO_PISO + 1;
     }
 
     private record Despues(long cuando, Runnable que) {
@@ -877,7 +897,7 @@ public final class JuegoHotel {
         candelabros(s, l, now, adentro);
         // las ratas que se acabaron vuelven a salir de su nido (a los 45 s)
         if (now % 20 == 0) {
-            for (int k = 0; k < 64; k++) {
+            for (int k = 0; k < 256; k++) {
                 if (Complejo.pos(s, "hotel.rata." + k) == null) {
                     break;
                 }
@@ -901,22 +921,27 @@ public final class JuegoHotel {
         if (now % 10 == 0) {
             monitores(s, l, adentro);
         }
-        // el Coleccionista ayuda un poquito (si no, casi nadie saldría): a los 5 minutos de que acabe, si es piso par o impar; a los 2,
-        // el piso (las dos puertas de ese piso: una puede ser la trampa)
+        // el Coleccionista ayuda un poquito, sin regalar nada: a un tercio del tiempo si su piso favorito es par o impar; a dos tercios,
+        // un acertijo con la letra de la puerta; a los 5 minutos, entre qué pisos está (tres pisos posibles)
         int resta = ev.resta(s);
-        if (ayudas && segundos >= 360 && resta == 300 && !ayudaDada.contains(300)) {
-            ayudaDada.add(300);
-            int ps = salida / 2 + 1;
+        int ps = salida / 2 + 1;
+        int[] momentos = {segundos * 2 / 3, segundos / 3, 300};
+        for (int i = 0; i < momentos.length; i++) {
+            int m = momentos[i];
+            if (!ayudas || m < 120 || m >= segundos || resta != m || ayudaDada.contains(m)) {
+                continue;
+            }
+            ayudaDada.add(m);
             Anuncio.sonido(s, SoundEvents.BELL_BLOCK, 1F, 1.2F);
-            Anuncio.todos(s, Anuncio.coleccionista(Component.translatable(MOD + ".hotel.chat.ayuda_par",
-                    Component.translatable(MOD + (ps % 2 == 0 ? ".hotel.par" : ".hotel.impar")))));
-            Coleccionista.LOGGER.info("COLECCIONISTA_HOTEL ayuda par");
-        }
-        if (ayudas && segundos >= 180 && resta == 120 && !ayudaDada.contains(120)) {
-            ayudaDada.add(120);
-            Anuncio.sonido(s, SoundEvents.BELL_BLOCK, 1F, 1.2F);
-            Anuncio.todos(s, Anuncio.coleccionista(Component.translatable(MOD + ".hotel.chat.ayuda_piso", salida / 2 + 1)));
-            Coleccionista.LOGGER.info("COLECCIONISTA_HOTEL ayuda piso");
+            Component c = switch (i) {
+                case 0 -> Component.translatable(MOD + ".hotel.chat.ayuda1", Component.translatable(MOD + (ps % 2 == 0 ? ".hotel.par" : ".hotel.impar")));
+                case 1 -> Component.translatable(MOD + ".hotel.chat.ayuda2", palabraLetra(salida % 2 == 0));
+                default -> ps <= 2 ? Component.translatable(MOD + ".hotel.chat.ayuda3b", ps + 2)
+                        : ps >= Hotel.PISOS - 1 ? Component.translatable(MOD + ".hotel.chat.ayuda3c", ps - 2)
+                        : Component.translatable(MOD + ".hotel.chat.ayuda3", ps - 2, ps + 2);
+            };
+            Anuncio.todos(s, Anuncio.coleccionista(c));
+            Coleccionista.LOGGER.info("COLECCIONISTA_HOTEL ayuda {}", i + 1);
         }
         // el último minuto: el Coleccionista avisa y se va la luz alrededor de cada quien; los últimos 30 s, el reloj
         if (segundos >= 90 && resta == 60 && !ayudaDada.contains(60)) {
@@ -1025,18 +1050,21 @@ public final class JuegoHotel {
             float vol = 0.8F, tono = 0.8F + R.nextFloat() * 0.3F;
             int cual = R.nextInt(4);
             if (cual == 0) {
-                ev = switch (piso) {
-                    case 2 -> SoundEvent3.propio("piano_" + R.nextInt(8));
-                    case 4 -> SoundEvents.PISTON_CONTRACT;
-                    case 5 -> SoundEvents.FIRE_AMBIENT;
-                    case 6, 8 -> SoundEvents.POINTED_DRIPSTONE_DRIP_WATER;
-                    case 10 -> SoundEvents.ELYTRA_FLYING;
+                // el ruido según el tema del piso (piano en el salón de baile, máquinas en la lavandería, fuego en los quemados, goteo
+                // donde hay agua, viento en el ático)
+                String tema = com.coleccionista.mapa.HotelPisos.tema(piso).nombre();
+                ev = switch (tema) {
+                    case "Salón de baile", "Suites doradas" -> SoundEvent3.propio("piano_" + R.nextInt(8));
+                    case "Lavandería", "Cocinas" -> SoundEvents.PISTON_CONTRACT;
+                    case "Cuartos quemados", "Habitaciones quemadas" -> SoundEvents.FIRE_AMBIENT;
+                    case "Spa", "Inundado", "Enfermería" -> SoundEvents.POINTED_DRIPSTONE_DRIP_WATER;
+                    case "Ático" -> SoundEvents.ELYTRA_FLYING;
                     default -> SoundEvents.WOODEN_DOOR_CLOSE;
                 };
-                if (piso == 4) {
+                if (tema.equals("Lavandería") || tema.equals("Cocinas")) {
                     tono = 0.5F;
                 }
-                if (piso == 10) {
+                if (tema.equals("Ático")) {
                     vol = 0.3F;
                     tono = 0.5F;
                 }
@@ -1151,7 +1179,7 @@ public final class JuegoHotel {
         BlockState st = l.getBlockState(p);
         String id = id(st);
         if (st.is(net.minecraft.world.level.block.Blocks.BARRIER)) {
-            for (int k = 0; k < 64; k++) {
+            for (int k = 0; k < 256; k++) {
                 BlockPos d = Complejo.pos(s, "hotel.serv." + k);
                 if (d == null) {
                     break;
@@ -1164,13 +1192,16 @@ public final class JuegoHotel {
                     return;
                 }
             }
-        } else if (id.equals("tubo_suelo") && presaValida(sp)) {
+        } else if ((id.equals("tubo_suelo") || id.equals("tubo_pared")) && presaValida(sp)) {
             e.setCanceled(true);
             if (sp.getInventory().contains(new ItemStack(ModRegistry.TUBO.get()))) {
                 Plat.msg(sp, Component.translatable(MOD + ".hotel.ya_tubo").withStyle(ChatFormatting.GRAY), true);
                 return;
             }
-            l.setBlock(p, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+            // de la pared quedan los ganchos vacíos; del piso, nada
+            l.setBlock(p, id.equals("tubo_pared") ? Complejo.estado(MOD + ":ganchos[facing="
+                    + st.getValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING).getName() + "]")
+                    : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
             sp.getInventory().add(new ItemStack(ModRegistry.TUBO.get()));
             l.playSound(null, p, SoundEvents.CHAIN_PLACE, SoundSource.PLAYERS, 1F, 0.7F);
             Plat.msg(sp, Component.translatable(MOD + ".hotel.tubo").withStyle(ChatFormatting.YELLOW), true);
@@ -1296,7 +1327,7 @@ public final class JuegoHotel {
         if (now % 2 != 0) {
             return;
         }
-        for (int k = 0; k < 64; k++) {
+        for (int k = 0; k < 256; k++) {
             BlockPos c = Complejo.pos(s, "hotel.charco." + k);
             if (c == null) {
                 break;
@@ -1337,7 +1368,7 @@ public final class JuegoHotel {
 
     /** Los candelabros: al pasar abajo, cruje la cadena… y se cae (con el golpe de la caída). */
     private static void candelabros(MinecraftServer s, ServerLevel l, long now, List<Entity> adentro) {
-        for (int k = 0; k < 64; k++) {
+        for (int k = 0; k < 256; k++) {
             BlockPos c = Complejo.pos(s, "hotel.cand." + k);
             if (c == null) {
                 break;
@@ -1586,43 +1617,79 @@ public final class JuegoHotel {
         PlayerStore.Sync.toAll(s, KEY_PISTAS, estadoPistas());
     }
 
+    /** Una palabra cuya primera letra es la de la puerta buena (A o B), para los acertijos. */
+    private static String palabraLetra(boolean a) {
+        String[] pa = {"Abrir", "Araña", "Adiós", "Ático", "Alfombra"};
+        String[] pb = {"Bienvenido", "Botones", "Brincolín", "Baile", "Bala"};
+        return a ? pa[R.nextInt(pa.length)] : pb[R.nextInt(pb.length)];
+    }
+
+    /** Un acertijo cuya respuesta es ese número de piso (o null si no hay). */
+    private static String acertijo(int piso) {
+        return switch (piso) {
+            case 2, 4, 5, 6, 7, 8, 10, 12, 13, 20 -> "hotel.p2.acertijo_" + piso;
+            default -> null;
+        };
+    }
+
     /**
-     * Escribe las pistas: en cada piso, una dice si la salida está más arriba, más abajo o "en este piso"; las otras son consejos (el
-     * hilo, la luz de colores, los tubos, el timbre). Van en la pared más cercana a su marca (si no hay, en el piso), con gis o en rojo.
+     * Escribe las pistas en las paredes. Ninguna regala la salida: unas la descartan ("en el piso 7 NO está"), otras dan una pista que
+     * hay que juntar con otras (par o impar, más arriba o más abajo de un piso, múltiplo de algo, cuánto suman sus números, un acertijo,
+     * la letra de la puerta) y el resto son consejos para sobrevivir. Van regadas por todos los pisos (cada quien las lee en su idioma).
      */
     private static void escribirPistas(MinecraftServer s) {
         ServerLevel l = nivel(s);
         ListTag lista = new ListTag();
-        int pisoSalida = salida / 2 + 1;
-        String[] consejos = {"hotel.pista.hilo", "hotel.pista.luz", "hotel.pista.agachate", "hotel.pista.tubo", "hotel.pista.correr",
-                "hotel.pista.timbre", "hotel.pista.cuartos", "hotel.pista.botiquin"};
-        Map<Integer, Integer> porPiso = new HashMap<>();
-        int c = 0;
+        int f = salida / 2 + 1;
+        boolean letraA = salida % 2 == 0;
+        List<String> pistasTexto = new ArrayList<>();
+        // las que descartan un piso: una por cada piso que no es
+        for (int x = 1; x <= Hotel.PISOS; x++) {
+            if (x != f) {
+                pistasTexto.add("hotel.p2.no_piso~" + x);
+            }
+        }
+        // las que hay que juntar (cada una dos veces, en lugares distintos)
+        List<String> juntar = new ArrayList<>();
+        juntar.add(f % 2 == 0 ? "hotel.p2.par" : "hotel.p2.impar");
+        juntar.add("hotel.p2.arriba~" + Math.max(0, f - 1 - R.nextInt(4)));
+        juntar.add("hotel.p2.abajo~" + Math.min(Hotel.PISOS + 1, f + 1 + R.nextInt(4)));
+        int mult = new int[] {3, 4, 5}[R.nextInt(3)];
+        juntar.add((f % mult == 0 ? "hotel.p2.multiplo~" : "hotel.p2.no_multiplo~") + mult);
+        juntar.add(f >= 10 ? "hotel.p2.suma~" + (f / 10 + f % 10) : "hotel.p2.un_digito");
+        juntar.add("hotel.p2.letra~" + palabraLetra(letraA));
+        String ac = acertijo(f);
+        if (ac != null) {
+            juntar.add(ac);
+        }
+        for (String j : juntar) {
+            pistasTexto.add(j);
+            pistasTexto.add(j);
+        }
+        String[] consejos = {"hotel.p2.muerte", "hotel.p2.juntos", "hotel.p2.escaleras", "hotel.pista.agachate", "hotel.pista.tubo",
+                "hotel.pista.correr", "hotel.pista.timbre", "hotel.pista.cuartos", "hotel.pista.botiquin"};
+        List<BlockPos> lugares = new ArrayList<>();
         BlockPos o = Complejo.origen(s, "hotel");
-        for (int k = 0; k < 64 && o != null; k++) {
+        for (int k = 0; k < 256 && o != null; k++) {
             BlockPos p = Complejo.pos(s, "hotel.nota." + k);
             if (p == null) {
                 break;
             }
-            int piso = Hotel.piso(p.getY() - 1 - o.getY());
-            int cual = porPiso.merge(piso, 1, Integer::sum);
-            // (se manda la clave: cada quien la lee en su idioma; "@clave#renglón")
-            String clave;
-            int estilo;
-            // las dos primeras de cada piso dicen hacia dónde está la salida (una en rojo y otra en gis); las demás son consejos
-            if (cual <= 2) {
-                clave = piso < pisoSalida ? "hotel.pista.arriba" : piso > pisoSalida ? "hotel.pista.abajo" : "hotel.pista.aqui";
-                estilo = cual == 1 ? Pistas.ROJO : Pistas.TIZA;
-            } else {
-                clave = consejos[c++ % consejos.length];
-                estilo = Pistas.TIZA;
-            }
+            lugares.add(p);
+        }
+        Collections.shuffle(lugares, R);
+        Collections.shuffle(pistasTexto, R);
+        int c = 0;
+        for (int i = 0; i < lugares.size(); i++) {
+            String clave = i < pistasTexto.size() ? pistasTexto.get(i) : consejos[c++ % consejos.length];
+            boolean pista = i < pistasTexto.size();
+            // (se manda la clave con sus datos: "@clave~dato#renglón"; cada quien la lee en su idioma)
             String[] lineas = {"@" + MOD + "." + clave + "#0", "@" + MOD + "." + clave + "#1"};
-            escribir(l, lista, p, lineas, estilo);
+            escribir(l, lista, lugares.get(i), lineas, pista ? (R.nextBoolean() ? Pistas.ROJO : Pistas.TIZA_ROJA) : Pistas.TIZA);
         }
         pistas = lista;
         syncPistas(s);
-        Coleccionista.LOGGER.info("COLECCIONISTA_HOTEL pistas={} piso_salida={}", lista.size(), pisoSalida);
+        Coleccionista.LOGGER.info("COLECCIONISTA_HOTEL pistas={} lugares={} piso_salida={}", pistasTexto.size(), lugares.size(), f);
     }
 
     private static void escribir(ServerLevel l, ListTag lista, BlockPos p, String[] lineas, int estilo) {
@@ -1759,16 +1826,17 @@ public final class JuegoHotel {
         later(s, 50, () -> despertar(s));
     }
 
-    /** …y despiertan en la sala grande: ahora sí, equipos. */
+    /** …y despiertan en la sala de los equipos (la de los ascensores de equipo): ahora sí, equipos. */
     private static void despertar(MinecraftServer s) {
-        BlockPos c = Complejo.pos(s, "sala.centro");
+        BlockPos c = Complejo.pos(s, "equipos.centro");
         int n = 0;
         for (Pieza p : Evento.get(s).vivos()) {
             Entity e = Evento.entidad(s, p);
             if (e == null || c == null) {
                 continue;
             }
-            double x = c.getX() + 0.5 - (n % 6) * 1.5, z = c.getZ() + 0.5 + (n / 6 - 2) * 1.5;
+            // en filas de 8, mirando a la pantalla (al este)
+            double x = c.getX() + 0.5 - (n / 8) * 1.6, z = c.getZ() + 0.5 + (n % 8 - 3.5) * 1.6;
             if (e instanceof ServerPlayer sp) {
                 sp.teleportTo(s.overworld(), x, c.getY(), z, 270F, 0F);
                 sp.setHealth(sp.getMaxHealth());

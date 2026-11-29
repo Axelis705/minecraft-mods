@@ -215,6 +215,26 @@ public final class RevisarMapas {
         return f;
     }
 
+    /**
+     * Lo que nunca puede salir mal, en TODOS los mapas: muebles flotando, muebles partidos (camas, puertas y muebles altos sin su otra
+     * mitad), escaleras que no se pueden usar, bloques que no existen y puertas corredizas que abren al paso. Cada cosa es una falla.
+     */
+    private static int estructura(Map<String, Revisor.Forma> deco) throws Exception {
+        java.util.Set<String> existen = new java.util.HashSet<>(Revisor.MONTAJE.keySet());
+        existen.addAll(java.util.List.of("pantalla", "candado", "foco", "teclado", "copa"));
+        int total = 0;
+        for (Map.Entry<String, Plano> e : todos().entrySet()) {
+            Revisor r = new Revisor(e.getValue(), deco).apoyo().mitades().escaleras().desconocidos(existen).corredizas();
+            int f = r.problemas.size();
+            total += f;
+            if (f > 0) {
+                System.out.print(r.informe("Estructura de " + e.getKey(), 6));
+            }
+        }
+        System.out.println("ESTRUCTURA " + (total == 0 ? "OK" : "FALLA " + total));
+        return total;
+    }
+
     /** Todos los mapas del evento (como en Complejo.zonas()), con su nombre. */
     private static Map<String, Plano> todos() {
         Map<String, Plano> t = new java.util.LinkedHashMap<>();
@@ -274,11 +294,11 @@ public final class RevisarMapas {
         Plano p = Hotel.crear(1234L);
         Plano.Marca ini = p.marcas.get("hotel.cab.0");
         Revisor r = new Revisor(p, deco).caminar(ini.x(), ini.y(), ini.z());
-        // (sin revisar los escalones: las camas viejas son bajitas y el revisor las toma por escalones; las escaleras las revisa el .py)
-        r.marcas("hotel.cab.").mitades();
+        // TODO cuenta como falla (lo aprendido el 28-nov: el revisor encontraba muebles partidos y no se contaban)
+        r.marcas("hotel.cab.").marcas("hotel.cuarto.").mitades().apoyo().escaleras().puertas().pisos(p.x0, p.z0, p.x1, p.z1, p.y0, p.y1)
+                .islas(5, p.y0, p.y1);
         System.out.print(r.informe("El hotel", 12));
-        int f = (int) (r.cuantos("no se llega") + r.cuantos("no cabe nadie")) + frentes(r, p) + cerca(r, p, "hotel.tubo.", 1)
-                + cerca(r, p, "hotel.bot.", 1) + cerca(r, p, "hotel.nota.", 1);
+        int f = r.problemas.size() + frentes(r, p) + cerca(r, p, "hotel.tubo.", 1) + cerca(r, p, "hotel.bot.", 1) + cerca(r, p, "hotel.nota.", 1);
         System.out.println("HOTEL " + Hotel.ascensores + " ascensores, " + Hotel.puertas + " puertas" + (f == 0 ? " OK" : " FALLA " + f));
         System.out.println("HOTEL detalles: " + Hotel.placasCuarto + " placas de cuarto, " + Hotel.cuadros + " cuadros, " + Hotel.telaranas
                 + " telarañas, " + Hotel.manchas + " manchas");
@@ -288,10 +308,11 @@ public final class RevisarMapas {
             int y = (k - 1) * Hotel.ALTO_PISO;
             v.planta(new File(out, "hotel_piso_" + k + ".png"), y, y + 4, "hotel.", "Hotel · piso " + k);
         }
-        v.iso(new File(out, "hotel_iso_1.png"), 4, 2, null, 7, "Hotel · piso 1 (vestíbulo)");
-        v.iso(new File(out, "hotel_iso_2.png"), 9, 1, null, 7, "Hotel · piso 2 (salón de baile)");
-        v.iso(new File(out, "hotel_iso_5.png"), 24, 0, null, 7, "Hotel · piso 5 (quemado)");
-        v.iso(new File(out, "hotel_iso_todo.png"), 52, 2, null, 5, "Hotel · por fuera");
+        v.iso(new File(out, "hotel_iso_1.png"), 4, 2, null, 7, "Hotel · piso 1 (recepción)");
+        v.iso(new File(out, "hotel_iso_2.png"), 10, 1, null, 7, "Hotel · piso 2 (salón de baile)");
+        v.iso(new File(out, "hotel_iso_5.png"), 28, 0, null, 7, "Hotel · piso 5 (quemado)");
+        v.iso(new File(out, "hotel_iso_cubo.png"), 16, 0, new int[] {8, 6, 20, 26}, 18, "Hotel · el cubo A (pisos 2 y 3)");
+        v.iso(new File(out, "hotel_iso_todo.png"), 121, 2, null, 4, "Hotel · por fuera");
         // la torre de la sala grande
         Plano sg = SalaGrande.crear(1234L);
         Plano.Marca e = sg.marcas.get("sala.entrada");
@@ -375,6 +396,9 @@ public final class RevisarMapas {
         }
         if (cual.equals("celdas") || cual.equals("todo")) {
             fallas += celdas(out, deco, tex);
+        }
+        if (cual.equals("estructura") || cual.equals("todo")) {
+            fallas += estructura(deco);
         }
         if (cual.equals("caminos") || cual.equals("todo")) {
             fallas += caminos(out, deco, tex);

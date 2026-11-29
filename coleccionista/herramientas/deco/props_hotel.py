@@ -94,21 +94,87 @@ def tubo_suelo():
 
 
 def puas():
-    """Tabla podrida con clavos largos para arriba (algunos chuecos) y manchas de sangre."""
+    """Dos tablones gruesos y claros, clavados en cruz, con clavos largos y brillantes para arriba (se ven de lejos: no hay que pisarlos)
+    y manchas de sangre."""
     p = Prop('puas', 'Tabla con clavos', 'Nail board', kind='floor', sound='wood', seed=720, collide=False,
-             shape=[[0, 0, 0, 16, 3, 16]])
-    tabla = kit.wood(Ramp('#2e2016', '#3e2c1e', '#4c3828', '#5a4634'), grain=2.6, seams=3, seed=720)
-    clavo = kit.metal(Ramp('#3a2a22', '#5a4a40', '#7a7068', '#9a948c'), seed=721)
-    sangre = solid('#5a0a0c')
-    p.box(0.5, 0, 0.5, 15.5, 1.2, 15.5, tabla)
-    p.box(3, 1.2, 4, 7, 1.25, 7, sangre)
-    p.box(9, 1.2, 10, 12, 1.25, 12.5, sangre)
+             shape=[[0, 0, 0, 16, 7, 16]])
+    tabla = kit.wood(Ramp('#5a4026', '#6e5030', '#82603c', '#94704a'), grain=2.6, seams=3, seed=720)
+    clavo = kit.metal(Ramp('#6a6460', '#8a8480', '#aaa49e', '#cfcac4'), seed=721, sparkle=0.08)
+    sangre = solid('#6a0a0c')
+    p.box(0.5, 0, 3, 15.5, 2.2, 7.5, tabla)                     # dos tablones anchos
+    p.box(0.5, 0, 8.5, 15.5, 2.2, 13, tabla)
+    p.box(3, 2.2, 0.5, 6, 3.2, 15.5, tabla)                     # el travesaño que los une
+    p.box(10, 2.2, 0.5, 13, 3.2, 15.5, tabla)
+    p.box(4, 2.25, 4, 9, 2.3, 7, sangre)
+    p.box(8, 2.25, 9, 12, 2.3, 12.5, sangre)
     r = np.random.RandomState(720)
-    for i in range(4):
-        for j in range(4):
-            x, z = 2 + i * 3.6 + r.uniform(-0.6, 0.6), 2 + j * 3.6 + r.uniform(-0.6, 0.6)
-            h = r.uniform(2.4, 3.6)
-            p.box(x, 1.2, z, x + 0.5, 1.2 + h, z + 0.5, clavo)
+    for i in range(5):
+        for j in range(2):
+            x = 1.6 + i * 2.9 + r.uniform(-0.3, 0.3)
+            z = (4.5 if j == 0 else 10) + r.uniform(-0.8, 0.8)
+            h = r.uniform(4.2, 5.6)
+            p.box(x, 2.2, z, x + 0.9, 2.2 + h, z + 0.9, clavo)          # clavos gruesos
+            p.box(x + 0.25, 2.2 + h, z + 0.25, x + 0.65, 2.6 + h, z + 0.65, clavo)
+    return p
+
+
+def _fierro_viejo(seed):
+    return kit.metal(Ramp('#3b2a20', '#5a3a26', '#6e5040', '#7c6a5c', '#8a8880'), streak=0.7, seed=seed, sparkle=0.02)
+
+
+def _cinta(P):
+    return _colores(P, 'X', 0.75, ['#f2c414', '#1a1a1a'], seed=741)
+
+
+_cinta.emit = True
+
+
+def _ganchos(p, fierro):
+    """Dos ganchos de fierro atornillados a la pared (en z 16), en forma de L, a la altura del pecho."""
+    for x0 in (2.5, 12.0):
+        p.box(x0, 6.5, 14.6, x0 + 1.5, 12.5, 16, fierro)            # la placa contra la pared
+        p.box(x0, 6.5, 10.5, x0 + 1.5, 7.6, 14.6, fierro)            # el brazo que sale
+        p.box(x0, 7.6, 10.5, x0 + 1.5, 9.2, 11.4, fierro)            # la punta que detiene el tubo
+        p.box(x0 + 0.4, 10.6, 15.6, x0 + 1.1, 11.3, 15.9, solid('#2a2422'))   # el tornillo
+
+
+def tubo_pared():
+    """Una tubería de fierro colgada en dos ganchos de la pared: el mango enrollado con cinta adhesiva gris y, en la otra punta, un CODO
+    (la curva de 90 grados, con sus anillos de cople) que apunta hacia arriba. Brilla un poquito para que se vea desde el ascensor.
+    Clic derecho: te la llevas (y quedan los ganchos)."""
+    p = Prop('tubo_pared', 'Tubería', 'Pipe', kind='wall', sound='metal', seed=740, collide=False, light=2,
+             shape=[[0.5, 6.5, 10.5, 15.5, 15, 16]])
+    fierro = _fierro_viejo(740)
+    acero = kit.metal(Ramp('#3e4246', '#565c62', '#6c7378', '#868d92', '#a3aaae'), streak=0.8, seed=743, sparkle=0.06)
+    oscuro = kit.metal(Ramp('#2a2c2e', '#3a3d40', '#4a4e52', '#5a5f63'), streak=0.5, seed=744)
+
+    def cinta_gris(P):
+        out = _colores(P, 'X', 0.55, ['#b9bcc0', '#a6a9ad', '#cfd2d6', '#8e9195'], seed=745)
+        return out
+    _ganchos(p, fierro)
+    # el mango con cinta adhesiva (un poco más grueso que el tubo) y su punta suelta
+    p.box(0.6, 7.3, 11.0, 5.8, 10.9, 14.8, cinta_gris)
+    p.box(0.6, 7.6, 11.3, 5.8, 10.6, 14.5, cinta_gris)
+    p.box(5.8, 7.2, 11.0, 6.6, 8.2, 14.8, cinta_gris)                  # la punta de la cinta que cuelga
+    p.box(0.3, 7.9, 11.6, 0.6, 10.3, 14.2, solid('#1c1c1e'))          # la punta del mango, tapada
+    # el tubo: dos cajas cruzadas para que se vea redondo
+    p.box(5.8, 7.9, 11.4, 12.2, 10.3, 14.4, acero)
+    p.box(5.8, 7.6, 11.7, 12.2, 10.6, 14.1, acero)
+    # el codo: cople (anillo), la curva y el tramo que sube
+    p.box(12.2, 7.3, 11.1, 13.2, 10.9, 14.7, oscuro)                  # anillo de abajo
+    p.box(13.2, 7.6, 11.4, 15.6, 10.6, 14.4, acero)                   # la vuelta
+    p.box(12.9, 10.6, 11.4, 15.6, 11.4, 14.4, acero)
+    p.box(12.6, 11.4, 11.1, 15.9, 12.4, 14.7, oscuro)                 # anillo de arriba
+    p.box(13.2, 12.4, 11.4, 15.6, 14.8, 14.4, acero)                  # el tramo que sube
+    p.box(13.5, 14.8, 11.7, 15.3, 14.9, 14.1, solid('#141414'))       # el hueco de arriba
+    return p
+
+
+def ganchos():
+    """Los dos ganchos vacíos (alguien ya se llevó la tubería)."""
+    p = Prop('ganchos', 'Ganchos vacíos', 'Empty hooks', kind='wall', sound='metal', seed=742, collide=False,
+             shape=[[2, 6.5, 10.5, 14, 12.5, 16]])
+    _ganchos(p, _fierro_viejo(742))
     return p
 
 
@@ -254,4 +320,5 @@ def plafon(on=True):
 
 
 def todos():
-    return [piano_pared(), tubo_suelo(), puas(), botiquin(), botiquin_vacio(), boca_tobogan(), colchon_brinco(), monitor()]
+    return [piano_pared(), tubo_suelo(), puas(), botiquin(), botiquin_vacio(), boca_tobogan(), colchon_brinco(), monitor(), tubo_pared(),
+            ganchos()]

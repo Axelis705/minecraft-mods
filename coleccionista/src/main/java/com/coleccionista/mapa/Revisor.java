@@ -99,6 +99,13 @@ public final class Revisor {
     private static final Pattern SHAPE = Pattern.compile("\"shape\"\\s*:\\s*\\[(.*?)\\]\\s*\\]", Pattern.DOTALL);
     private static final Pattern NUM = Pattern.compile("-?[0-9]+(?:\\.[0-9]+)?");
 
+    private static final Pattern SUB = Pattern.compile("\"sub\"\\s*:\\s*\"([a-z]+)\"");
+    /**
+     * Cómo se sostiene cada bloque del complejo (de {@code deco.json}): "floor" (en el piso), "wall" (colgado en la pared de atrás),
+     * "hang" (colgado del techo), "plain" (telarañas y placas), o el tipo de bloque ("cubo", "losa", "alfombra", "cama"...).
+     */
+    public static final Map<String, String> MONTAJE = new HashMap<>();
+
     private static void leerBloque(String o, Map<String, Forma> out) {
         Matcher m = ID.matcher(o);
         if (!m.find()) {
@@ -107,6 +114,8 @@ public final class Revisor {
         String id = m.group(1);
         Matcher k = KIND.matcher(o);
         String kind = k.find() ? k.group(1) : "cubo";
+        Matcher sb = SUB.matcher(o);
+        MONTAJE.put(id, "prop".equals(kind) && sb.find() ? sb.group(1) : kind);
         boolean choca = !NO_CHOCA.matcher(o).find();
         Forma f;
         switch (kind) {
@@ -117,6 +126,7 @@ public final class Revisor {
             case "palanca", "cadena" -> f = Forma.AIRE;
             case "barrotes", "reja" -> f = new Forma(true, 1.5, false, false, false);
             case "tubo", "pilar" -> f = Forma.MUEBLE;
+            case "cama" -> f = new Forma(true, 0.5625, false, false, false, true);
             default -> {
                 if (!choca) {
                     f = Forma.AIRE;
@@ -136,6 +146,8 @@ public final class Revisor {
                         }
                     }
                     f = new Forma(true, Math.min(1, alto), false, false, false, true);
+                } else if (id.equals("archivero") || id.equals("estante_archivo") || id.equals("lingotes")) {
+                    f = Forma.MUEBLE;
                 } else {
                     f = Forma.LLENO;
                 }
@@ -547,7 +559,204 @@ public final class Revisor {
                 if (!pies) {
                     problemas.add(new Problema("mueble partido", x, y, z, v + " sin los pies"));
                 }
+            } else if (v.contains("part=foot")) {
+                boolean cabecera = false;
+                for (int[] d : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                    String o = p.get(x + d[0], y, z + d[1]);
+                    cabecera |= o != null && idDe(o).equals(idDe(v)) && o.contains("part=head");
+                }
+                if (!cabecera) {
+                    problemas.add(new Problema("mueble partido", x, y, z, v + " sin la cabecera"));
+                }
             }
+        }
+        return this;
+    }
+
+    // ------------------------------------------------------------------ muebles flotando
+
+    private static int[] vector(String v) {
+        return v.contains("facing=north") ? new int[] {0, -1} : v.contains("facing=south") ? new int[] {0, 1}
+                : v.contains("facing=east") ? new int[] {1, 0} : v.contains("facing=west") ? new int[] {-1, 0} : null;
+    }
+
+    /** ¿Ese bloque es una pared firme (algo que choca y llena su bloque)? */
+    private boolean firme(int x, int y, int z) {
+        Forma f = forma(x, y, z);
+        return f.choca() && f.alto() >= 1;
+    }
+
+    /** Cómo se sostiene un bloque del plano: "floor", "wall", "hang", "plain" o "" (estructura: no necesita apoyo). */
+    static String montaje(String v) {
+        String id = idDe(v);
+        String n = id.substring(id.indexOf(':') + 1);
+        if (v.contains("half=upper")) {
+            return "";
+        }
+        if (id.startsWith("coleccionista:")) {
+            String m = MONTAJE.get(n);
+            if (m == null) {
+                return switch (n) {
+                    case "pantalla", "candado", "teclado" -> "wall";
+                    case "foco" -> "hang";
+                    case "copa" -> "floor";
+                    default -> "";
+                };
+            }
+            return switch (m) {
+                case "floor", "wall", "hang", "plain" -> m;
+                case "alfombra", "capas", "cama" -> "floor";
+                case "palanca" -> "wall";
+                case "cadena" -> "hang";
+                default -> "";
+            };
+        }
+        if (n.equals("wall_torch") || n.endsWith("_wall_torch") || n.endsWith("wall_sign") || n.endsWith("wall_banner") || n.equals("ladder")
+                || n.endsWith("_wall_head") || n.endsWith("_wall_skull") || n.endsWith("wall_hanging_sign")) {
+            return "wall";
+        }
+        if (n.equals("lantern") || n.equals("soul_lantern")) {
+            return v.contains("hanging=true") ? "hang" : "floor";
+        }
+        if (n.endsWith("hanging_sign")) {
+            return "hang";
+        }
+        if (n.equals("cobweb")) {
+            return "plain";
+        }
+        if (n.endsWith("_carpet") || n.endsWith("_bed") || n.equals("torch") || n.equals("soul_torch") || n.endsWith("_door")
+                || n.contains("flower") || n.equals("grass") || n.equals("tall_grass") || n.contains("fern") || n.contains("sapling")
+                || n.startsWith("potted_") || n.endsWith("pressure_plate") || n.contains("rail") || n.equals("redstone_wire")
+                || n.endsWith("candle") || n.endsWith("_sign") || n.endsWith("_banner") || n.endsWith("_head") || n.endsWith("_skull")
+                || n.equals("flower_pot") || n.equals("lever") || n.endsWith("_button")) {
+            return "floor";
+        }
+        return "";
+    }
+
+    /**
+     * Lo que flota: cada mueble tiene que estar sostenido por algo. Los de piso, encima de algo firme (un mueble alto como una mesa cuenta;
+     * una alfombra, una losa de abajo o el aire, no: quedaría flotando o atravesado); los de pared, con una pared firme atrás (atrás es al
+     * revés de hacia donde miran); los del techo, con techo (o una cadena) arriba; las telarañas, con algo firme a un lado.
+     */
+    public Revisor apoyo() {
+        for (Map.Entry<Long, String> e : p.m.entrySet()) {
+            String v = e.getValue();
+            String m = montaje(v);
+            if (m.isEmpty()) {
+                continue;
+            }
+            long k = e.getKey();
+            int x = Plano.kx(k), y = Plano.ky(k), z = Plano.kz(k);
+            switch (m) {
+                case "floor" -> {
+                    Forma f = forma(x, y - 1, z);
+                    boolean ok = f.choca() && (f.alto() >= 0.9 || f.mueble() && f.alto() >= 0.5);
+                    if (!ok) {
+                        String abajo = p.get(x, y - 1, z);
+                        problemas.add(new Problema("mueble flotando", x, y, z, v + " sin piso debajo (" + abajo + ")"));
+                    }
+                }
+                case "wall" -> {
+                    int[] d = vector(v);
+                    if (d == null) {
+                        break;
+                    }
+                    if (!firme(x - d[0], y, z - d[1])) {
+                        problemas.add(new Problema("mueble flotando", x, y, z, v + " sin pared atrás (" + p.get(x - d[0], y, z - d[1]) + ")"));
+                    }
+                }
+                case "hang" -> {
+                    String arriba = p.get(x, y + 1, z);
+                    boolean ok = forma(x, y + 1, z).choca() || arriba != null && (arriba.contains("cadena") || arriba.contains("chain"));
+                    if (!ok) {
+                        problemas.add(new Problema("mueble flotando", x, y, z, v + " sin techo arriba (" + arriba + ")"));
+                    }
+                }
+                default -> {
+                    boolean ok = false;
+                    for (int[] d : new int[][] {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}}) {
+                        ok |= firme(x + d[0], y + d[1], z + d[2]);
+                    }
+                    if (!ok) {
+                        problemas.add(new Problema("mueble flotando", x, y, z, v + " en el aire"));
+                    }
+                }
+            }
+        }
+        return this;
+    }
+
+    // ------------------------------------------------------------------ escaleras que no sirven
+
+    private static boolean esEscalera(String v) {
+        if (v == null || v.contains("half=top")) {
+            return false;
+        }
+        String id = idDe(v);
+        String n = id.substring(id.indexOf(':') + 1);
+        // (las de pizarra y teja son techos, no escaleras para caminar)
+        if (n.contains("pizarra") || n.contains("teja")) {
+            return false;
+        }
+        return n.endsWith("_stairs") || id.startsWith("coleccionista:") && "escalera".equals(MONTAJE.get(n));
+    }
+
+    private static String sentido(String v) {
+        return v.contains("facing=north") ? "n" : v.contains("facing=south") ? "s" : v.contains("facing=east") ? "e" : "w";
+    }
+
+    /**
+     * Las escaleras de verdad (dos o más escalones seguidos): cada escalón con lugar para pararse encima (dos de aire), abajo un lugar para
+     * empezar a subir y arriba un lugar a donde llegar. Si no, es una escalera "pegada a la pared" que no se puede usar. Los escalones
+     * sueltos (adornos, gradas) no cuentan.
+     */
+    public Revisor escaleras() {
+        for (Map.Entry<Long, String> e : p.m.entrySet()) {
+            String v = e.getValue();
+            if (!esEscalera(v)) {
+                continue;
+            }
+            long k = e.getKey();
+            int x = Plano.kx(k), y = Plano.ky(k), z = Plano.kz(k);
+            int[] d = vector(v);
+            if (d == null) {
+                continue;
+            }
+            String sig = p.get(x + d[0], y + 1, z + d[1]), ant = p.get(x - d[0], y - 1, z - d[1]);
+            boolean hayArriba = esEscalera(sig) && sentido(sig).equals(sentido(v));
+            boolean hayAbajo = esEscalera(ant) && sentido(ant).equals(sentido(v));
+            if (!hayArriba && !hayAbajo) {
+                continue;
+            }
+            if (!cabe(x, y + 1, z)) {
+                problemas.add(new Problema("escalera sin espacio", x, y, z, "no cabe nadie parado en el escalón (techo o pared encima)"));
+            }
+            if (!hayArriba && !cabe(x + d[0], y + 1, z + d[1])) {
+                problemas.add(new Problema("escalera sin salida", x, y, z, "el último escalón da contra la pared: no hay a dónde llegar"));
+            }
+            if (!hayAbajo && !cabe(x - d[0], y, z - d[1])) {
+                problemas.add(new Problema("escalera sin entrada", x, y, z, "no hay dónde pararse para empezar a subir"));
+            }
+        }
+        return this;
+    }
+
+    // ------------------------------------------------------------------ bloques que no existen
+
+    /**
+     * Los bloques del complejo que no existen (en el juego se ponen como aire: "bloques que faltan"). {@code existen}: los nombres de los
+     * bloques del mod (los de {@code deco.json} y los registrados aparte).
+     */
+    public Revisor desconocidos(java.util.Set<String> existen) {
+        Set<String> vistos = new HashSet<>();
+        for (Map.Entry<Long, String> e : p.m.entrySet()) {
+            String id = idDe(e.getValue());
+            if (!id.startsWith("coleccionista:") || existen.contains(id.substring(14)) || !vistos.add(id)) {
+                continue;
+            }
+            long k = e.getKey();
+            problemas.add(new Problema("bloque que no existe", Plano.kx(k), Plano.ky(k), Plano.kz(k), e.getValue()));
         }
         return this;
     }

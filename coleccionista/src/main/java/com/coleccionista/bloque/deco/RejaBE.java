@@ -73,7 +73,20 @@ public class RejaBE extends BlockEntity {
         }
     }
 
+    /** Cuándo y dónde sonó por última vez cada sonido de rejas (en el cliente). */
+    private static final java.util.Map<SoundEvent, long[]> ULTIMO = new java.util.HashMap<>();
+
+    /**
+     * Suena, pero si muchas rejas o puertas se mueven a la vez cerca (los 40 ascensores que se abren juntos, las celdas), suena UNA sola
+     * vez: si el mismo sonido ya sonó hace menos de 4 ticks a menos de 24 bloques, no se repite (si no, se oye un golpe de "presión").
+     */
     private static void sonar(Level l, BlockPos p, SoundEvent e, float vol, float tono) {
+        long t = l.getGameTime();
+        long[] u = ULTIMO.get(e);
+        if (u != null && t - u[0] < 4 && Math.abs(p.getX() - u[1]) < 24 && Math.abs(p.getZ() - u[2]) < 24) {
+            return;
+        }
+        ULTIMO.put(e, new long[] {t, p.getX(), p.getZ()});
         l.playLocalSound(p.getX() + 0.5, p.getY() + 1, p.getZ() + 0.5, e, SoundSource.BLOCKS, vol, tono, false);
     }
 

@@ -100,9 +100,11 @@ public final class Capitulo1 {
 
     /** Lo mismo, con el guion que toque ("hotel_regreso" si vienen del hotel). */
     public static Component equipos(MinecraftServer s, String guion) {
-        if (!Complejo.construido(s, "sala")) {
+        if (!Complejo.construido(s, "equipos")) {
             return Component.translatable(MOD + ".cap1.sin_mapa");
         }
+        // los ascensores de equipo están en la sala de los equipos: si alguien sigue en otro lado (sin hotel), pasa ahí (fundido a negro)
+        aLaSalaEquipos(s);
         if (fase == Fase.HABLANDO || fase == Fase.FORMAR || fase == Fase.CUENTA || fase == Fase.BAJANDO) {
             return Component.translatable(MOD + ".cap1.ya");
         }
@@ -110,8 +112,6 @@ public final class Capitulo1 {
         cierraEn = -1;
         hablaEn = -1;
         Evento.get(s).prueba(s, PRUEBA);
-        // los bots que siguieran en el patio entran (solo hay bots en las pruebas)
-        botsALaSala(s);
         if (Celdas.portonAbierto(s)) {
             Celdas.porton(s, false);
         }
@@ -119,6 +119,47 @@ public final class Capitulo1 {
         Pantallas.hablar(s, guion, () -> formar(s));
         Coleccionista.LOGGER.info("COLECCIONISTA_CAP1 equipos");
         return null;
+    }
+
+    /** ¿Está en la sala de los equipos? */
+    public static boolean enEquipos(MinecraftServer s, Entity e) {
+        BlockPos o = Complejo.origen(s, "equipos");
+        if (o == null) {
+            return false;
+        }
+        double x = e.getX() - o.getX(), z = e.getZ() - o.getZ(), y = e.getY() - o.getY();
+        return x >= 0 && x <= 58 && z >= -6 && z <= 40 && y >= -1 && y <= 14;
+    }
+
+    /** Lleva a la sala de los equipos a las piezas vivas que no estén ahí (con un fundido a negro: parece que pasó el tiempo). */
+    public static int aLaSalaEquipos(MinecraftServer s) {
+        BlockPos c = Complejo.pos(s, "equipos.centro");
+        if (c == null) {
+            return 0;
+        }
+        int n = 0, i = 0;
+        for (Pieza p : Evento.get(s).vivos()) {
+            Entity e = Evento.entidad(s, p);
+            if (e == null) {
+                continue;
+            }
+            i++;
+            if (enEquipos(s, e)) {
+                continue;
+            }
+            double x = c.getX() + 0.5 - ((i - 1) / 8) * 1.6, z = c.getZ() + 0.5 + ((i - 1) % 8 - 3.5) * 1.6;
+            if (e instanceof ServerPlayer sp) {
+                com.axeliscore.fx.Fx.flash(sp, 0xFF000000, 40);
+                sp.teleportTo(s.overworld(), x, c.getY(), z, 270F, 0F);
+            } else {
+                if (e instanceof PiezaBot b) {
+                    b.getNavigation().stop();
+                }
+                e.moveTo(x, c.getY(), z, 270F, 0F);
+            }
+            n++;
+        }
+        return n;
     }
 
     /** Los bots pasan del patio a la sala (en el juego real no hay bots; en las pruebas automáticas no caminan solos). */

@@ -54,7 +54,7 @@ public class Botones extends CoreMob {
     private int estadoDesde, ultimoGolpe = -100, sinVer, quietoDesde;
     private UUID presa;
     private int carritoId = -1;
-    /** La esquina del hotel (en el mundo) y el piso en que anda (1..10). */
+    /** La esquina del hotel (en el mundo) y el piso en que anda (1..20). */
     public BlockPos base;
     public int piso = 1;
     private int esquina;
@@ -96,10 +96,14 @@ public class Botones extends CoreMob {
 
     // ------------------------------------------------------------------ la cabeza (servidor)
 
-    /** Las cuatro esquinas del pasillo (alrededor del patio) del piso en que anda. */
+    /**
+     * Los puntos de su ronda en el piso en que anda: las esquinas del pasillo en anillo y donde lo cruzan los pasillos del centro (ocho, en
+     * orden alrededor).
+     */
+    private static final int[][] RONDA = {{9, 9}, {32, 9}, {55, 9}, {55, 24}, {55, 39}, {32, 39}, {9, 39}, {9, 24}};
+
     private Vec3 esquina(int i) {
-        int[][] e = {{17, 17}, {33, 17}, {33, 33}, {17, 33}};
-        int[] q = e[Math.floorMod(i, 4)];
+        int[] q = RONDA[Math.floorMod(i, 8)];
         return new Vec3(base.getX() + q[0] + 0.5, base.getY() + (piso - 1) * com.coleccionista.mapa.Hotel.ALTO_PISO + 1, base.getZ() + q[1] + 0.5);
     }
 
@@ -338,7 +342,7 @@ public class Botones extends CoreMob {
         entityData.set(CARRITO, true);
         presa = null;
         piso = Mth.clamp(k, 1, com.coleccionista.mapa.Hotel.PISOS);
-        esquina = random.nextInt(4);
+        esquina = random.nextInt(8);
         Vec3 e = esquina(esquina);
         getNavigation().stop();
         moveTo(e.x, e.y, e.z, random.nextFloat() * 360F, 0F);

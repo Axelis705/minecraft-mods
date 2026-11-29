@@ -219,9 +219,9 @@ public final class Pantallas {
     /** Capítulo 1, en la sala grande: que formen equipos de 2 o de 3 y se suban a un ascensor. */
     public static List<Frase> hotel() {
         List<Frase> l = new ArrayList<>();
-        l.add(new Frase("bienvenidos", 85, null, 1F));
+        l.add(new Frase("bienvenidos", 90, null, 1F));
         l.add(new Frase("solos", 100, null, 1F));
-        l.add(new Frase("torre", 115, null, 1F));
+        l.add(new Frase("torre", 125, null, 1F));
         l.add(new Frase("metanse", 90, null, 1F));
         l.add(new Frase("risa", 60, SoundEvents.WITCH_CELEBRATE, 0.55F));
         return l;
@@ -231,11 +231,11 @@ public final class Pantallas {
         List<Frase> l = new ArrayList<>();
         l.add(new Frase("tranquilos", 105, null, 1F));
         l.add(new Frase("salida", 115, null, 1F));
-        l.add(new Frase("puertas", 110, null, 1F));
-        l.add(new Frase("notas", 125, null, 1F));
+        l.add(new Frase("puertas", 85, null, 1F));
+        l.add(new Frase("notas", 165, null, 1F));
         l.add(new Frase("timbre", 120, null, 1F));
-        l.add(new Frase("ratas", 100, null, 1F));
-        l.add(new Frase("diez", 120, null, 1F));
+        l.add(new Frase("ratas", 130, null, 1F));
+        l.add(new Frase("diez", 140, null, 1F));
         l.add(new Frase("vitrina", 65, null, 1F));
         return l;
     }
@@ -260,7 +260,7 @@ public final class Pantallas {
 
     public static List<Frase> equipos() {
         List<Frase> l = new ArrayList<>();
-        l.add(new Frase("bienvenidos", 85, null, 1F));
+        l.add(new Frase("bienvenidos", 90, null, 1F));
         l.add(new Frase("formen", 98, null, 1F));
         l.add(new Frase("ascensor", 115, null, 1F));
         l.add(new Frase("solos", 100, null, 1F));

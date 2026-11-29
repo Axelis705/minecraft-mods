@@ -2,7 +2,7 @@
 """Los sonidos del hotel (capítulo 1), hechos a mano (sin descargar nada):
 
 - timbre.ogg     el timbre de recepción del Botones: ¡ding! metálico y brillante, con su eco por el pasillo
-- carrito.ogg    las ruedas del carrito que rechinan (dos chillidos chuecos y el traqueteo)
+- carrito.ogg    el carrito de maletas rodando: retumbo grave de ruedas de madera, la rueda floja y un crujido (sin chillidos)
 - cuerda.ogg     la cuerda de la rata de juguete: el trinquete que hace clic-clic-clic
 - chillido.ogg   el chillido de la rata (metálico, de juguete)
 - rechinido.ogg  la puerta de servicio que se abre despacio: bisagra oxidada que rechina a tirones
@@ -37,20 +37,33 @@ def timbre():
 
 
 def carrito():
-    tt = t_(1.2)
+    """El carrito de maletas rodando (28-nov: el de antes, con dos chillidos agudos, era horrible): ruedas de madera pesadas que retumban
+    bajo sobre la alfombra, un golpecito de la rueda floja en cada vuelta, un crujido grave de la madera y las hebillas de las maletas que
+    tintinean muy bajito. Dura lo mismo que un paso del Botones (0.9 s) para que al repetirse suene parejo."""
+    tt = t_(0.9)
     x = np.zeros_like(tt)
-    for t0, f0, dur in ((0.05, 1450, 0.28), (0.55, 1180, 0.35)):
-        m = (tt >= t0) & (tt < t0 + dur)
-        k = (tt[m] - t0) / dur
-        f = f0 * (1 + 0.18 * np.sin(np.pi * k) + 0.03 * np.sin(2 * np.pi * 37 * tt[m]))
-        fase = 2 * np.pi * np.cumsum(f) / SR
-        x[m] += (np.sin(fase) + 0.4 * np.sign(np.sin(fase * 2))) * np.sin(np.pi * k) * 0.5
-    # el traqueteo de las ruedas en el piso
-    for t0 in np.arange(0.0, 1.2, 0.09):
-        i = int(t0 * SR)
-        n = int(0.02 * SR)
-        x[i:i + n] += lp(R.randn(n), 900) * np.exp(-np.arange(n) / (0.004 * SR)) * 0.5
-    return normal(bp(x, 300, 7000), 0.8)
+    # el retumbo de las ruedas: ruido grave que sube y baja con cada vuelta (6 vueltas por segundo)
+    ret = lp(R.randn(len(tt)), 160) * (0.75 + 0.25 * np.sin(2 * np.pi * 6.2 * tt))
+    x += ret * 1.4
+    # la rueda floja: un golpecito sordo dos veces
+    for t0 in (0.08, 0.53):
+        m = tt >= t0
+        k = tt[m] - t0
+        x[m] += (np.sin(2 * np.pi * 85 * k) * np.exp(-k * 38) + lp(R.randn(m.sum()), 600) * np.exp(-k * 90) * 0.5) * 0.9
+    # un crujido grave de madera (no un chillido)
+    m = (tt >= 0.28) & (tt < 0.5)
+    k = (tt[m] - 0.28) / 0.22
+    f = 210 * (1 + 0.06 * np.sin(2 * np.pi * 9 * tt[m]))
+    fase = 2 * np.pi * np.cumsum(f) / SR
+    x[m] += np.sin(fase) * np.sin(np.pi * k) ** 2 * 0.22
+    # las hebillas de las maletas: dos tintineos muy bajitos
+    for t0 in (0.33, 0.78):
+        m = tt >= t0
+        k = tt[m] - t0
+        x[m] += (np.sin(2 * np.pi * 3100 * k) + 0.6 * np.sin(2 * np.pi * 4700 * k)) * np.exp(-k * 55) * 0.05
+    # entra y sale suave (al repetirse no se notan las costuras)
+    env = np.minimum(1, np.minimum(tt / 0.06, (tt[-1] - tt) / 0.08))
+    return normal(lp(x * env, 5000), 0.6)
 
 
 def cuerda():

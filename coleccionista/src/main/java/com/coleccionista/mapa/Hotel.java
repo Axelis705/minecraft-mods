@@ -20,7 +20,7 @@ import java.util.List;
 public final class Hotel {
     private static final String C = "coleccionista:";
     public static final String PLANO = "/data/coleccionista/planos/hotel.txt";
-    public static final int PISOS = 10, ALTO_PISO = 5;
+    public static final int PISOS = HotelPisos.PISOS, ALTO_PISO = HotelPisos.ALTO;
     /** Cuántos ascensores de llegada y puertas de servicio tiene (los cuenta el plano). */
     public static int ascensores, puertas;
     private static final int[][] DIR = {{0, -1}, {0, 1}, {1, 0}, {-1, 0}};
@@ -30,9 +30,9 @@ public final class Hotel {
     private Hotel() {
     }
 
-    /** El piso (1..10) de una altura del plano. */
+    /** El piso (1..20) de una altura del plano. */
     public static int piso(int y) {
-        return y / ALTO_PISO + 1;
+        return HotelPisos.piso(y);
     }
 
     /** "4A", "4B": el código de la puerta de servicio N (dos por piso, en el orden del plano). */
@@ -51,246 +51,18 @@ public final class Hotel {
     }
 
     public static Plano crear(long semilla) {
-        Plano p = new Plano(semilla);
-        Casa c = Casa.leer(PLANO);
-        c.construir(p);
-        List<String> nombres = new ArrayList<>(p.marcas.keySet());
-        int cabs = 0, servs = 0;
-        for (String n : nombres) {
-            Plano.Marca m = p.marcas.get(n);
-            Casa.Piso f = c.pisos.get(Math.min(c.pisos.size() - 1, piso(m.y() - 1) - 1));
-            int y0 = m.y() - 1;
-            if (n.startsWith("hotel.cab.")) {
-                // la marca mira al pasillo; se entra al revés
-                int k = Integer.parseInt(n.substring("hotel.cab.".length()));
-                Cabinas.individual(p, "hotel_h" + k, Marco.deBloque(m.x(), m.z(), m.yaw() + 180F), y0, "PISO " + piso(y0));
-                cabs++;
-            } else if (n.startsWith("hotel.serv.")) {
-                servicio(p, f, n, m, y0);
-                servs++;
-            } else if (n.startsWith("hotel.cand.")) {
-                p.set(m.x(), y0 + 4, m.z(), C + "arana");
-            } else if (n.startsWith("hotel.charco.")) {
-                p.set(m.x(), y0 + 1, m.z(), C + "charco[facing=north]");
-            } else if (n.startsWith("hotel.pua.")) {
-                p.set(m.x(), y0 + 1, m.z(), C + "puas[facing=" + (m.x() % 2 == 0 ? "north" : "east") + "]");
-            } else if (n.startsWith("hotel.tubo.")) {
-                p.set(m.x(), y0 + 1, m.z(), C + "tubo_suelo[facing=" + haciaYaw(m.yaw()) + "]");
-            } else if (n.startsWith("hotel.rata.")) {
-                p.set(m.x(), y0 + 1, m.z(), C + "papeles[facing=" + haciaYaw(m.yaw() + 90F) + "]");
-            } else if (n.startsWith("hotel.botiquin.")) {
-                botiquin(p, f, n, m, y0);
-            }
-        }
-        lamparas(p, c);
-        detalles(p, c);
-        ascensores = cabs;
-        puertas = servs;
+        Plano p = HotelPisos.crear(semilla);
+        ascensores = HotelPisos.ascensores;
+        puertas = HotelPisos.puertas;
+        placasCuarto = HotelPisos.cuartos;
+        cuadros = HotelPisos.muebles;
+        telaranas = 0;
+        manchas = HotelPisos.notas;
         return p;
     }
 
-    /**
-     * Las lámparas que se ven: una de cada tres luces de la cuadrícula del techo se vuelve lámpara de techo (faroles en el ático; los cuartos
-     * quemados, los clósets y el pasillo de servicio se quedan casi a oscuras) y en los pasillos hay apliques en la pared cada tantos
-     * pasos. Unas cuantas parpadean (las elige el bloque).
-     */
-    private static void lamparas(Plano p, Casa c) {
-        String[] mira = {"south", "north", "west", "east"};
-        for (Casa.Piso f : c.pisos) {
-            int y0 = f.y();
-            for (int z = 0; z < 51; z++) {
-                for (int x = 0; x < 51; x++) {
-                    char ch = f.en(x, z);
-                    String arriba = p.get(x, y0 + 4, z);
-                    // (una de cada tres: las demás se quedan como luz sin lámpara; así no parpadean cientos a la vez)
-                    if (arriba != null && arriba.startsWith("light[") && ch != 'u' && ch != 'k' && ch != 'e'
-                            && Math.floorMod(x / 5 + z / 5 * 2, 3) == 0) {
-                        p.set(x, y0 + 4, z, ch == 't' ? C + "farol[facing=north,encendida=true,falla=false]"
-                                : C + "plafon[facing=north,encendida=true,falla=false]");
-                    }
-                    if (ch == 'c' && Math.floorMod(x * 3 + z * 7, 5) == 0 && "air".equals(p.get(x, y0 + 2, z))) {
-                        for (int i = 0; i < 4; i++) {
-                            char w = f.en(x + DIR[i][0], z + DIR[i][1]);
-                            if (w == '#' || w == 'X') {
-                                p.set(x, y0 + 2, z, C + "aplique[facing=" + mira[i] + ",encendida=true,falla=false]");
-                                break;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    /** Cuántos detalles se pusieron (para la revisión): placas de cuarto, cuadros, telarañas y manchas. */
+    /** Cuántos detalles se pusieron (para la revisión): cuartos con placa, muebles y lugares de pistas. */
     public static int placasCuarto, cuadros, telaranas, manchas;
-
-    /**
-     * Los detalles de los pasillos: cada puerta de cuarto tiene su placa con el número (301, 302... en el sentido del reloj desde la
-     * esquina noroeste; los cuartos especiales dicen qué son: salón, cocina, lavandería, oficina, spa), cuadros viejos colgados entre
-     * puertas, telarañas arriba y manchas en la alfombra. Nada de esto estorba al caminar.
-     */
-    private static void detalles(Plano p, Casa c) {
-        String[] mira = {"south", "north", "west", "east"};
-        String[] retratos = {"retrato_dama", "retrato_caballero", "retrato_nina"};
-        placasCuarto = cuadros = telaranas = manchas = 0;
-        for (Casa.Piso f : c.pisos) {
-            int y0 = f.y(), piso = piso(y0);
-            // 1) las placas de los cuartos: puertas que dan al pasillo, en orden alrededor del patio
-            List<int[]> ps = new ArrayList<>();
-            for (int z = 0; z < 51; z++) {
-                for (int x = 0; x < 51; x++) {
-                    if (f.en(x, z) != 'D') {
-                        continue;
-                    }
-                    for (int i = 0; i < 4; i++) {
-                        if (f.en(x + DIR[i][0], z + DIR[i][1]) == 'c') {
-                            ps.add(new int[] {x, z, i});
-                            break;
-                        }
-                    }
-                }
-            }
-            ps.sort((a, b) -> Double.compare(angulo(a[0], a[1]), angulo(b[0], b[1])));
-            int n = 0;
-            for (int[] q : ps) {
-                int x = q[0], z = q[1], i = q[2];
-                int ax = x + DIR[i][0], az = z + DIR[i][1];
-                if (!"air".equals(p.get(ax, y0 + 3, az))) {
-                    continue;
-                }
-                String que = cuarto(f, x - DIR[i][0], z - DIR[i][1], -DIR[i][0], -DIR[i][1]);
-                if (que == null) {
-                    continue;
-                }
-                String texto = que.isEmpty() ? String.valueOf(piso * 100 + ++n) : que;
-                // (la placa mira hacia el pasillo: hacia donde va de la puerta al pasillo)
-                p.texto(ax, y0 + 3, az, "placa", HACIA[i], 0xF2CE6B, texto);
-                placasCuarto++;
-            }
-            // 2) cuadros y telarañas por el pasillo; manchas en el piso de los cuartos (en el pasillo está la alfombra)
-            for (int z = 0; z < 51; z++) {
-                for (int x = 0; x < 51; x++) {
-                    int h = Math.floorMod(x * 7 + z * 11 + piso * 5, 97);
-                    if ("hjismu".indexOf(f.en(x, z)) >= 0 && h % 31 == 7 && "air".equals(p.get(x, y0 + 1, z))) {
-                        p.set(x, y0 + 1, z, C + "mancha[facing=" + mira[h % 4] + "]");
-                        manchas++;
-                    }
-                    if (f.en(x, z) != 'c') {
-                        continue;
-                    }
-                    int pared = -1;
-                    for (int i = 0; i < 4; i++) {
-                        if (f.en(x + DIR[i][0], z + DIR[i][1]) == '#') {
-                            pared = i;
-                            break;
-                        }
-                    }
-                    if (pared >= 0 && h % 6 == 0 && "air".equals(p.get(x, y0 + 2, z)) && "air".equals(p.get(x, y0 + 3, z))) {
-                        p.set(x, y0 + 2, z, C + retratos[h % 3] + "[facing=" + mira[pared] + "]");
-                        cuadros++;
-                    } else if (pared >= 0 && h % 23 == 4 && "air".equals(p.get(x, y0 + 4, z))) {
-                        p.set(x, y0 + 4, z, C + "telarana");
-                        telaranas++;
-                    }
-                }
-            }
-        }
-    }
-
-    /** El ángulo alrededor del patio (desde la esquina noroeste, en el sentido del reloj). */
-    private static double angulo(int x, int z) {
-        double a = Math.atan2(z - 25, x - 25) + Math.PI * 3 / 4;
-        return a < 0 ? a + Math.PI * 2 : a;
-    }
-
-    /**
-     * Qué hay detrás de una puerta: "" si es un cuarto de hotel (lleva número), el nombre si es un cuarto especial, o null si no es un
-     * cuarto (escaleras, pasillo de servicio).
-     */
-    private static String cuarto(Casa.Piso f, int x, int z, int dx, int dz) {
-        for (int k = 0; k < 4; k++) {
-            char ch = f.en(x + dx * k, z + dz * k);
-            switch (ch) {
-                case 'h', 'j', 'i', 's', 'm', 'u', 't', 'b' -> {
-                    return "";
-                }
-                case 'r' -> {
-                    return "SALÓN";
-                }
-                case 'q' -> {
-                    return "COCINA";
-                }
-                case 'l' -> {
-                    return "LAVANDERÍA";
-                }
-                case 'o' -> {
-                    return "OFICINA";
-                }
-                case 'p' -> {
-                    return "SPA";
-                }
-                default -> {
-                }
-            }
-        }
-        return null;
-    }
-
-    /**
-     * Una puerta de servicio: el hueco se tapa con barrera (choca y se puede picar; la hoja la dibuja la entidad de la puerta), la placa
-     * de latón arriba, por el lado del pasillo, y las cuatro casillas del clóset (para el hoyo del tobogán, la trampa o los trastes).
-     */
-    private static void servicio(Plano p, Casa.Piso f, String n, Plano.Marca m, int y0) {
-        int k = Integer.parseInt(n.substring("hotel.serv.".length()));
-        p.set(m.x(), y0 + 1, m.z(), "minecraft:barrier");
-        p.set(m.x(), y0 + 2, m.z(), "minecraft:barrier");
-        int[] d = dir(m.yaw());
-        // la placa, del lado del pasillo (mirando hacia afuera del clóset)
-        String afuera = haciaYaw(m.yaw() + 180F);
-        p.texto(m.x() - d[0], y0 + 3, m.z() - d[1], "placa", afuera, 0xD9A93A, "SERVICIO", codigo(k));
-        // el clóset: 2 x 2 detrás de la puerta (hacia un lado o hacia el otro: el que sea clóset en el dibujo)
-        int px = -d[1], pz = d[0];
-        if (f.en(m.x() + d[0] + px, m.z() + d[1] + pz) != 'k') {
-            px = -px;
-            pz = -pz;
-        }
-        List<int[]> cs = new ArrayList<>();
-        for (int a = 1; a <= 2; a++) {
-            for (int b = 0; b <= 1; b++) {
-                cs.add(new int[] {m.x() + d[0] * a + px * b, m.z() + d[1] * a + pz * b});
-            }
-        }
-        int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE;
-        for (int[] q : cs) {
-            minX = Math.min(minX, q[0]);
-            minZ = Math.min(minZ, q[1]);
-        }
-        for (int i = 0; i < cs.size(); i++) {
-            int[] q = cs.get(i);
-            boolean oeste = q[0] == minX, norte = q[1] == minZ;
-            // la esquina del tobogán: el modelo tiene muro al norte y al oeste; girado cubre cada esquina
-            float giro = norte ? (oeste ? 180F : 270F) : (oeste ? 90F : 0F);
-            p.marca(n + ".k" + i, q[0], y0, q[1], giro);
-        }
-        // el fondo del clóset (para la trampa: apunta a la puerta)
-        p.marca(n + ".fondo", m.x() + d[0] * 2, y0 + 1, m.z() + d[1] * 2, m.yaw() + 180F);
-    }
-
-    /** El botiquín va en la pared más cercana a su casilla (la marca queda en el bloque del botiquín). */
-    private static void botiquin(Plano p, Casa.Piso f, String n, Plano.Marca m, int y0) {
-        String[] mira = {"south", "north", "west", "east"};
-        for (int i = 0; i < 4; i++) {
-            char c = f.en(m.x() + DIR[i][0], m.z() + DIR[i][1]);
-            if (c == '#' || c == 'X' || c == 'W') {
-                p.set(m.x(), y0 + 2, m.z(), C + "botiquin[facing=" + mira[i] + "]");
-                p.marca(n.replace("botiquin", "bot"), m.x(), y0 + 2, m.z(), 0);
-                return;
-            }
-        }
-        p.set(m.x(), y0 + 1, m.z(), C + "botiquin[facing=north]");
-        p.marca(n.replace("botiquin", "bot"), m.x(), y0 + 1, m.z(), 0);
-    }
 
     // ------------------------------------------------------------------ la sala de espera
 

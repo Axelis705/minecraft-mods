@@ -103,28 +103,55 @@ public final class Fantasmas {
         }
     }
 
-    /** ¿Ese lugar (los pies o los ojos del fantasma) está dentro de un bloque sólido? */
+    /** ¿Ese lugar (los pies o los ojos del fantasma) está dentro de un bloque sólido? (las puertas no cuentan: se atraviesan) */
     private static boolean metido(ServerLevel l, ServerPlayer sp, net.minecraft.world.phys.Vec3 pies) {
         for (double dy : new double[] {0.1, sp.getEyeHeight()}) {
-            net.minecraft.core.BlockPos b = net.minecraft.core.BlockPos.containing(pies.x, pies.y + dy, pies.z);
-            if (!l.getBlockState(b).getCollisionShape(l, b).isEmpty()) {
+            if (pared(l, net.minecraft.core.BlockPos.containing(pies.x, pies.y + dy, pies.z))) {
                 return true;
             }
         }
         return false;
     }
 
-    /** ¿Entre esos dos lugares hay una pared (a la altura de los ojos o de los pies)? */
+    /**
+     * ¿Ese bloque frena a un fantasma? Las paredes sí; las puertas no (de cualquier tipo: de madera, corredizas, de celda, de ascensor,
+     * trampillas, rejas de cerca), ni el hueco de una puerta del hotel (barrera con la puerta dibujada encima): así siguen a los vivos.
+     */
+    private static boolean pared(ServerLevel l, net.minecraft.core.BlockPos b) {
+        net.minecraft.world.level.block.state.BlockState st = l.getBlockState(b);
+        if (st.getCollisionShape(l, b).isEmpty()) {
+            return false;
+        }
+        net.minecraft.world.level.block.Block k = st.getBlock();
+        if (k instanceof net.minecraft.world.level.block.DoorBlock || k instanceof net.minecraft.world.level.block.TrapDoorBlock
+                || k instanceof net.minecraft.world.level.block.FenceGateBlock) {
+            return false;
+        }
+        if (k == net.minecraft.world.level.block.Blocks.BARRIER) {
+            return l.getEntitiesOfClass(com.coleccionista.hotel.PuertaHotel.class, new net.minecraft.world.phys.AABB(b).inflate(1.0)).isEmpty();
+        }
+        return true;
+    }
+
+    /** ¿Entre esos dos lugares hay una pared (a la altura de los ojos o de los pies)? Se mira cada cuarto de bloque del camino. */
     private static boolean cruza(ServerLevel l, ServerPlayer sp, net.minecraft.world.phys.Vec3 a, net.minecraft.world.phys.Vec3 b) {
         for (double dy : new double[] {0.2, sp.getEyeHeight()}) {
             net.minecraft.world.phys.Vec3 x = a.add(0, dy, 0), y = b.add(0, dy, 0);
-            if (x.distanceToSqr(y) < 1.0E-6) {
+            double d = x.distanceTo(y);
+            if (d < 1.0E-3) {
                 continue;
             }
-            net.minecraft.world.phys.BlockHitResult h = l.clip(new net.minecraft.world.level.ClipContext(x, y,
-                    net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, sp));
-            if (h.getType() != net.minecraft.world.phys.HitResult.Type.MISS) {
-                return true;
+            int pasos = Math.max(1, (int) Math.ceil(d / 0.25));
+            net.minecraft.core.BlockPos ultimo = null;
+            for (int i = 1; i <= pasos; i++) {
+                net.minecraft.core.BlockPos q = net.minecraft.core.BlockPos.containing(x.lerp(y, i / (double) pasos));
+                if (q.equals(ultimo)) {
+                    continue;
+                }
+                ultimo = q;
+                if (pared(l, q)) {
+                    return true;
+                }
             }
         }
         return false;
