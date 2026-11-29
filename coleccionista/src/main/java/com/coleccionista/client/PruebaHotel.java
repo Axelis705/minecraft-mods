@@ -14,7 +14,7 @@ import net.minecraft.server.MinecraftServer;
 /**
  * La prueba con fotos del hotel (cliente-core.yml con mod=coleccionista y escenario=coleccionista_hotel): el pasillo de los 40 ascensores,
  * el ascensor de una persona por dentro, la bajada, la llegada (con la tubería colgada enfrente), las tres clases de puerta (la de
- * "HABITACIÓN MUERTE", la salida y una normal), el Botones con su carrito, las ratas, las pistas, la trampa que vuela la cabeza (a un bot,
+ * la que dice MUERTE, la salida y una normal), el Botones con su carrito, las ratas, las pistas, la trampa que vuela la cabeza (a un bot,
  * visto de lado; y a mí, con la cinemática en tercera persona), la caída por el tobogán, la sala de espera con los monitores y el despertar
  * en la sala de los equipos. Además, fotos de muchos lugares del hotel (llegadas y cuartos de varios pisos) para revisar que nada esté roto.
  * <p>
@@ -189,7 +189,7 @@ public final class PruebaHotel {
             t.cmd("gamemode spectator @a");
             mirarPuerta(t, JuegoHotel.puertaDe(true), 0.6, 1.6);
         });
-        // la placa de arriba de la puerta con trampa: "HABITACIÓN MUERTE" en rojo
+        // la placa de arriba de la puerta con trampa: "SERVICIO / MUERTE" en blanco, igual que las demás (29-nov-2026)
         t.photo("h06b_placa_muerte", 1500, () -> {
             String k = "hotel.serv." + JuegoHotel.puertaDe(true) + ".placa";
             BlockPos p = m(k);

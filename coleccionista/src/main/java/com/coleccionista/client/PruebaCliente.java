@@ -1478,9 +1478,18 @@ final class PruebaCliente {
         t.add("al vestibulo", 200, () -> t.lookFrom(747.0, -53, 438.5, 747.0, -43.5, 446.9));
         t.waitFor("cap2: habla", 15000, () -> "HABLANDO".equals(MascotaCliente.fase()));
         foto(t, "c2_02_vestibulo", 9000, () -> t.lookFrom(747.0, -53, 436.5, 747.0, -43.5, 446.9));
+        // (29-nov-2026: mientras habla, la jaula está tapada con el telón y nadie sale del vestíbulo; la foto de la galería, de espectador)
         foto(t, "c2_03_jaula", 4000, () -> t.lookFrom(747.0, -53, 442.5, 747.0, -51, 447));
-        foto(t, "c2_04_galeria", 2500, () -> t.lookFrom(747.0, -45, 432.5, 747.0, -45, 446.9));
+        t.add("cap2: telón", 100, () -> {
+            var st = Minecraft.getInstance().level.getBlockState(new net.minecraft.core.BlockPos(747, -52, 446));
+            t.check(st.getBlock().getDescriptionId().contains("telon"), "el telón tapa la jaula mientras habla: " + st);
+        });
+        foto(t, "c2_04_galeria", 2500, () -> {
+            t.cmd("gamemode spectator @a");
+            t.lookFrom(747.0, -45, 432.5, 747.0, -45, 446.9);
+        });
         foto(t, "c2_05_esconder", 1800, () -> {
+            t.cmd("gamemode adventure @a");
             t.cmd("evento mascota saltar");
             t.lookFrom(744.5, -53, 442.5, 736, -52, 442.5);
         });
