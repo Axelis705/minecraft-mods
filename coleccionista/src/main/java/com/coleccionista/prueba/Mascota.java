@@ -68,8 +68,13 @@ public final class Mascota {
     public static int segundosEsconder = 60, segundosCazar = 300;
     /** Al terminar el capítulo 1 (la antesala del teatro), pasan solos a la casa. */
     public static boolean auto = true;
-    /** Cuánto espera a que entren todos al vestíbulo antes de hablar de todos modos (ticks). */
-    public static int esperaVestibulo = 1500;
+    /**
+     * Cuánto espera a que entren todos al vestíbulo antes de hablar de todos modos (ticks): 2 minutos con el reloj a la vista (29-nov-2026,
+     * pedido de Axelis); al acabarse, los que se quedaron afuera aparecen en el vestíbulo.
+     */
+    public static int esperaVestibulo = 2400;
+    /** Llegaron en el autobús: la puerta se cierra cuando bajan todos (o a los 30 s, sacando a los que se queden). */
+    private static boolean enParada, busCerrado;
 
     public enum Fase {
         NADA, AUTOBUS, LLEGANDO, HABLANDO, ESCONDER, CAZA, FIN
@@ -214,12 +219,97 @@ public final class Mascota {
         }
         fase = Fase.LLEGANDO;
         desde = s.overworld().getGameTime();
+        enParada = true;
+        busCerrado = false;
         Evento ev = Evento.get(s);
         ev.prueba(s, Component.translatable(MOD + ".man.prueba_llegar").getString());
-        ev.reloj(s, 0);
+        ev.reloj(s, esperaVestibulo / 20);
         Pantallas.modo(s, "apagada", "");
         enviar(s);
+        for (ServerPlayer sp : s.getPlayerList().getPlayers()) {
+            sp.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(10, 60, 20));
+            sp.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal("")));
+            sp.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(
+                    Component.translatable(MOD + ".man.ve_casa").withStyle(ChatFormatting.GOLD)));
+        }
         Coleccionista.LOGGER.info("COLECCIONISTA_MASCOTA en la parada");
+    }
+
+    /**
+     * En la parada (29-nov-2026): cuando ya bajaron todos del autobús se cierra su puerta (a los 30 s, a los que sigan adentro los baja él);
+     * y del autobús a la casa hay un camino de lucecitas que se mueve hacia la reja, la fuente y el pórtico (además del indicador).
+     */
+    private static void parada(MinecraftServer s, Evento ev, long now) {
+        int ancho = com.coleccionista.mapa.Vehiculos.BUS_ANCHO, alto = com.coleccionista.mapa.Vehiculos.BUS_ALTO;
+        int largo = com.coleccionista.mapa.Vehiculos.BUS_LARGO;
+        if (!busCerrado && now % 10 == 0 && now - desde >= 60) {
+            List<Entity> adentro = new ArrayList<>();
+            for (Pieza p : ev.vivos()) {
+                Entity e = Evento.entidad(s, p);
+                if (e != null && Cabina.dentro(s, "bus_man", e, ancho, alto, largo)) {
+                    adentro.add(e);
+                }
+            }
+            if (!adentro.isEmpty() && now - desde >= 600) {
+                // los que no se bajaron: a la banqueta, frente a la reja
+                BlockPos o = Complejo.origen(s, "mansion");
+                for (Entity e : adentro) {
+                    if (o != null) {
+                        double x = o.getX() - 0.5, y = o.getY() + 7, z = o.getZ() - 17.5;
+                        if (e instanceof ServerPlayer sp) {
+                            sp.teleportTo(s.overworld(), x, y, z, -90F, 0F);
+                        } else {
+                            e.moveTo(x, y, z, -90F, 0F);
+                        }
+                    }
+                }
+                adentro.clear();
+            }
+            if (adentro.isEmpty()) {
+                Cabina.puerta(s, "bus_man", false);
+                busCerrado = true;
+                BlockPos pa = Complejo.pos(s, "cab.bus_man.puerta.a");
+                if (pa != null) {
+                    s.overworld().playSound(null, pa, net.minecraft.sounds.SoundEvents.PISTON_CONTRACT, net.minecraft.sounds.SoundSource.BLOCKS,
+                            0.8F, 0.6F);
+                }
+                Coleccionista.LOGGER.info("COLECCIONISTA_MASCOTA cierra el autobus");
+            }
+        }
+        if (now % 6 == 0) {
+            camino(s, now);
+        }
+    }
+
+    /** El camino de luz de la parada al vestíbulo: puntos en el camino de grava, y uno más brillante que avanza (hacia dónde ir). */
+    private static void camino(MinecraftServer s, long now) {
+        BlockPos o = Complejo.origen(s, "mansion"), c = Complejo.pos(s, "man.centro");
+        if (o == null || c == null) {
+            return;
+        }
+        Vec3[] pts = {Vec3.atBottomCenterOf(o.offset(-1, 7, -18)), Vec3.atBottomCenterOf(o.offset(1, 7, -18)),
+                Vec3.atBottomCenterOf(o.offset(20, 7, -18)), Vec3.atBottomCenterOf(o.offset(26, 8, -1)), Vec3.atBottomCenterOf(c)};
+        ServerLevel l = s.overworld();
+        double total = 0;
+        for (int i = 0; i + 1 < pts.length; i++) {
+            total += pts[i].distanceTo(pts[i + 1]);
+        }
+        // la que avanza: recorre todo el camino en unos 6 segundos
+        double va = (now % 120) / 120.0 * total, andado = 0;
+        org.joml.Vector3f tenue = new org.joml.Vector3f(1F, 0.82F, 0.45F), fuerte = new org.joml.Vector3f(1F, 0.95F, 0.7F);
+        for (int i = 0; i + 1 < pts.length; i++) {
+            Vec3 a = pts[i], b = pts[i + 1];
+            double d = a.distanceTo(b);
+            for (double t = 0; t < d; t += 2.0) {
+                Vec3 q = a.add(b.subtract(a).scale(t / d));
+                l.sendParticles(new net.minecraft.core.particles.DustParticleOptions(tenue, 0.7F), q.x, q.y + 0.25, q.z, 1, 0.05, 0.02, 0.05, 0);
+            }
+            if (va >= andado && va < andado + d) {
+                Vec3 q = a.add(b.subtract(a).scale((va - andado) / d));
+                l.sendParticles(new net.minecraft.core.particles.DustParticleOptions(fuerte, 1.6F), q.x, q.y + 0.5, q.z, 3, 0.12, 0.08, 0.12, 0);
+            }
+            andado += d;
+        }
     }
 
     private static void puertasPasillo(MinecraftServer s, boolean abrir) {
@@ -258,6 +348,8 @@ public final class Mascota {
 
     private static void hablar(MinecraftServer s) {
         fase = Fase.HABLANDO;
+        enParada = false;
+        Evento.get(s).reloj(s, 0);
         desde = s.overworld().getGameTime();
         sacudio = false;
         // nadie se queda en el pasillo (ahí estaría a salvo): los que no entraron pasan al vestíbulo antes de que se cierren las puertas
@@ -630,6 +722,9 @@ public final class Mascota {
         }
         switch (fase) {
             case LLEGANDO -> {
+                if (enParada) {
+                    parada(s, ev, now);
+                }
                 if (now % 10 == 0) {
                     boolean todos = true;
                     int vivos = 0;
@@ -871,6 +966,7 @@ public final class Mascota {
             Pantallas.callar(s);
         }
         fase = Fase.NADA;
+        enParada = false;
         comiendo.clear();
         quieto.clear();
         comidos = 0;

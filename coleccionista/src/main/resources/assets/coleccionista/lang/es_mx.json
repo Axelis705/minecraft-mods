@@ -1858,5 +1858,6 @@
   "block.coleccionista.alfombra_humeda": "Alfombra húmeda",
   "block.coleccionista.plafon_oficina": "Plafón de oficina",
   "coleccionista.hotel.pista.clausurada": "SI ESTÁ CLAUSURADA|BUSCA OTRA ESCALERA",
-  "coleccionista.hotel.pista.comida": "ABRE LOS CAJONES|HAY COMIDA"
+  "coleccionista.hotel.pista.comida": "ABRE LOS CAJONES|HAY COMIDA",
+  "coleccionista.man.ve_casa": "Bájense y vayan a la casa: sigan las lucecitas"
 }

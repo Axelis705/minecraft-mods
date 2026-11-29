@@ -107,6 +107,14 @@ final class MansionJardin {
         farola(t, x1, -11);
         t.p.letrero(x1, y + 3, -23, "", "west", "gold", "PARADA", "LA CASA");
         Vehiculos.autobus(t.p, "bus_man", new Marco(-7, -28, 0), y);
+        // paredes invisibles a los dos lados del autobús (29-nov-2026): al bajar no se puede rodear (de cerca se notaba que nadie maneja);
+        // solo queda la banqueta, de la puerta del autobús a la reja
+        for (int x = x0 + 1; x <= x1; x++) {
+            for (int yy = y + 1; yy <= y + 5; yy++) {
+                t.set(x, yy, -30, "minecraft:barrier");
+                t.set(x, yy, -14, "minecraft:barrier");
+            }
+        }
         // luz de la calle (un poco más fuerte junto a la reja)
         for (int x = x0 + 2; x <= x1; x += 5) {
             for (int z = z0 + 2; z <= z1 - 1; z += 5) {

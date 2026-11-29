@@ -453,7 +453,8 @@ public final class RevisarMapas {
             Plano.Marca e = p.marcas.get("man.entrada");
             Revisor r = new Revisor(p, deco).caminar(e.x(), e.y(), e.z());
             // la jaula de Cascabel está cerrada a propósito (la reja se abre en el juego); los techos, bardas y setos no son cuartos
-            r.cerrado(Mansion.REJA_X0 - 1, Mansion.REJA_Z, Mansion.REJA_X0 + Mansion.REJA_Z1 + 1, Mansion.HZ1)
+            // (y la calle de la parada, del otro lado de las paredes invisibles del autobús: ahí no se debe poder ir)
+            r.cerrado(Mansion.REJA_X0 - 1, Mansion.REJA_Z, Mansion.REJA_X0 + Mansion.REJA_Z1 + 1, Mansion.HZ1).cerrado(-12, -34, -1, -3)
                     .ignorarIslas(c -> Mansion.enTecho(p, c[0], c[1], c[2])).islas(8, 0, 60).marcas("man.esc.").marcas("man.entrada")
                     .marcas("salida.mansion").marcas("bus_man.subir").marcas("bus_man.centro").pisos(p.x0, p.z0, p.x1, p.z1, 0, 40).puertas().mitades();
             System.out.print(r.informe("La mansión", 12));

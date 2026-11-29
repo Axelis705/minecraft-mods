@@ -1858,5 +1858,6 @@
   "block.coleccionista.alfombra_humeda": "Damp carpet",
   "block.coleccionista.plafon_oficina": "Office ceiling tile",
   "coleccionista.hotel.pista.clausurada": "IF IT IS BOARDED UP|FIND ANOTHER STAIRWAY",
-  "coleccionista.hotel.pista.comida": "OPEN THE DRAWERS|THERE IS FOOD"
+  "coleccionista.hotel.pista.comida": "OPEN THE DRAWERS|THERE IS FOOD",
+  "coleccionista.man.ve_casa": "Get off and go to the house: follow the little lights"
 }
