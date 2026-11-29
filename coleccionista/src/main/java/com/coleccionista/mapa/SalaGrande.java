@@ -109,10 +109,10 @@ public final class SalaGrande {
         for (int x = 4; x <= X1 - 4; x += 8) {
             p.set(x, ALTO, 18, C + "arana");
         }
-        for (int x = 2; x <= X1 - 1; x += 5) {
+        for (int x = 2; x <= X1 - 1; x += 4) {
             for (int z : new int[] {PZ0 + 1, 18, PZ1 - 1}) {
                 if (p.vacio(x, 6, z)) {
-                    p.set(x, 6, z, "light[level=13]");
+                    p.set(x, 6, z, "light[level=15]");
                 }
             }
         }

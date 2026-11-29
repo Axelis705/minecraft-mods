@@ -53,6 +53,13 @@ public class TextoRenderer implements BlockEntityRenderer<TextoBE> {
                 esc = 0.011F;
             }
         }
+        // letra más grande (la pintura de las llegadas del hotel): se sale de su bloque y se ve un poco aunque esté oscuro
+        float tam = be.tam();
+        if (tam != 1F) {
+            esc *= tam;
+            light = net.minecraft.client.renderer.LightTexture.pack(Math.max(9, net.minecraft.client.renderer.LightTexture.block(light)),
+                    net.minecraft.client.renderer.LightTexture.sky(light));
+        }
         ps.pushPose();
         ps.translate(0.5, 0.5, 0.5);
         ps.mulPose(Axis.YP.rotationDegrees(-rot));

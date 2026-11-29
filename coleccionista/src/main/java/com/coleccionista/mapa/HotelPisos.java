@@ -212,7 +212,35 @@ public final class HotelPisos {
                 new Amueblar(p, c, y0(h.f()), h.r()).todo();
             }
         }
+        // 4) la luz pareja (invisible), al final para no estorbar nada: con solo las lámparas el hotel quedaba casi negro en las fotos
+        for (Hecho h : hechos) {
+            alumbrar(p, y0(h.f()), h.pasillo(), h.normales());
+        }
         return p;
+    }
+
+    /**
+     * Luz invisible: en el pasillo, cada 4 casillas por el centro (nivel 10, como el hotel de antes); en cada cuarto, una en medio (9).
+     * Solo en casillas de aire, a la altura de la cabeza o más arriba: no estorba al caminar ni tapa nada.
+     */
+    private static void alumbrar(Plano p, int y0, Set<Long> pasillo, List<Cuarto> cuartos) {
+        for (long k : pasillo) {
+            int x = Plano.kx(k), z = Plano.kz(k);
+            boolean centroX = pasillo.contains(Plano.key(x - 1, 0, z)) && pasillo.contains(Plano.key(x + 1, 0, z));
+            boolean centroZ = pasillo.contains(Plano.key(x, 0, z - 1)) && pasillo.contains(Plano.key(x, 0, z + 1));
+            if ((centroX || centroZ) && Math.floorMod(x + z, 4) == 2 && p.vacio(x, y0 + 3, z)) {
+                p.set(x, y0 + 3, z, "light[level=10]");
+            }
+        }
+        for (Cuarto c : cuartos) {
+            int cx = (c.x0 + c.x1) / 2, cz = (c.z0 + c.z1) / 2;
+            for (int y = y0 + 3; y <= y0 + 4; y++) {
+                if (p.vacio(cx, y, cz)) {
+                    p.set(cx, y, cz, "light[level=9]");
+                    break;
+                }
+            }
+        }
     }
 
     /** Contadores de marcas (rata, púa, candelabro, charco, nota, botiquín, tubo). */
@@ -353,7 +381,12 @@ public final class HotelPisos {
         String hacia = NOMBRE[opuesto(c.dir)];
         p.set(tx, y0 + 2, tz, C + "tubo_pared[facing=" + hacia + "]");
         p.marca("hotel.tubo." + k, tx, y0 + 2, tz, YAW[opuesto(c.dir)]);
-        p.texto(tx, y0 + 3, tz, "rayon", hacia, 0xB01414, "TÓMALA.", "TE VA A SERVIR.");
+        // pintado en rojo, grande (que se lea desde el ascensor), y una luz tenue encima de la tubería
+        p.textoGrande(tx, y0 + 3, tz, "rayon", hacia, 0xD42222, 2.6F, "TÓMALA.", "TE VA A SERVIR.");
+        int fx = tx + DIR[opuesto(c.dir)][0], fz = tz + DIR[opuesto(c.dir)][1];
+        if (p.vacio(fx, y0 + 4, fz) || "air".equals(p.get(fx, y0 + 4, fz))) {
+            p.set(fx, y0 + 4, fz, "light[level=9]");
+        }
         ascensores++;
     }
 

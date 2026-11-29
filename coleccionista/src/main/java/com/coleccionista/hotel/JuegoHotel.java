@@ -1307,14 +1307,15 @@ public final class JuegoHotel {
         Vec3 mira = ojo.add(puerta).scale(0.5).add(0, -0.15, 0);
         Vec3 mejor = null, mejorB = null;
         double espacio = -1;
+        // del otro lado del pasillo y un poco de lado (unos 45°): así se ve adentro del clóset (la escopeta) y a quien abrió
         for (int sg : new int[] {1, -1}) {
-            Vec3 quiere = ojo.add(lado.scale(3.1 * sg)).add(n.scale(0.55)).add(0, 0.25, 0);
+            Vec3 quiere = ojo.add(lado.scale(2.2 * sg)).add(n.scale(1.75)).add(0, 0.3, 0);
             Vec3 c = libre(l, sp, mira, quiere);
             double d = c.distanceTo(mira);
             if (d > espacio) {
                 espacio = d;
                 mejor = c;
-                mejorB = libre(l, sp, mira, ojo.add(lado.scale(2.3 * sg)).add(n.scale(0.4)).add(0, 0.1, 0));
+                mejorB = libre(l, sp, mira, ojo.add(lado.scale(1.6 * sg)).add(n.scale(1.6)).add(0, 0.15, 0));
             }
         }
         if (mejor == null || espacio < 1.2) {

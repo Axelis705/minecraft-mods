@@ -102,10 +102,10 @@ public final class SalaEquipos {
 
     /** Arañas de velas colgando del techo, vigas doradas y una luz pareja (invisible). */
     private static void lamparas(Plano p) {
-        for (int x = 3; x <= X1 - 1; x += 6) {
-            for (int z = 3; z <= Z1 - 1; z += 6) {
-                if (p.vacio(x, 5, z)) {
-                    p.set(x, 5, z, "light[level=14]");
+        for (int x = 3; x <= X1 - 1; x += 5) {
+            for (int z = 3; z <= Z1 - 1; z += 5) {
+                if (p.vacio(x, 4, z)) {
+                    p.set(x, 4, z, "light[level=15]");
                 }
             }
         }

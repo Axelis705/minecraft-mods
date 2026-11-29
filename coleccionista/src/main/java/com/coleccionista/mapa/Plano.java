@@ -157,6 +157,13 @@ public final class Plano {
         nbt(x, y, z, sb.toString());
     }
 
+    /** Texto grande ({@code tam} veces el normal): pintura en la pared que se sale de su bloque. */
+    public void textoGrande(int x, int y, int z, String bloque, String facing, int color, float tam, String... lineas) {
+        texto(x, y, z, bloque, facing, color, lineas);
+        String n = nbt.get(key(x, y, z));
+        nbt(x, y, z, n.substring(0, n.length() - 1) + ",tam:" + tam + "f}");
+    }
+
     /** Un letrero de pared con texto (hasta 4 líneas). */
     /**
      * Un letrero de pared con texto (el letrero propio del complejo; antes era un letrero de Minecraft). {@code bloque} ya no se usa.
