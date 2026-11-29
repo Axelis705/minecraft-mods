@@ -623,6 +623,27 @@
    "light": 0
   },
   {
+   "id": "papel_amarillo",
+   "kind": "cubo",
+   "sound": "wool",
+   "strength": 2.0,
+   "light": 0
+  },
+  {
+   "id": "alfombra_humeda",
+   "kind": "cubo",
+   "sound": "wool",
+   "strength": 2.0,
+   "light": 0
+  },
+  {
+   "id": "plafon_oficina",
+   "kind": "cubo",
+   "sound": "stone",
+   "strength": 2.0,
+   "light": 0
+  },
+  {
    "id": "pasto",
    "kind": "cubo",
    "sound": "wool",

@@ -1853,5 +1853,10 @@
   "item.coleccionista.hotel_chocolate": "Chocolate del minibar",
   "item.coleccionista.hotel_sandwich": "Sándwich del servicio a cuartos",
   "item.coleccionista.hotel_mentas": "Caramelos de menta",
-  "item.coleccionista.hotel_mentas.desc": "Un poquito más rápido por %s segundos"
+  "item.coleccionista.hotel_mentas.desc": "Un poquito más rápido por %s segundos",
+  "block.coleccionista.papel_amarillo": "Papel tapiz amarillo",
+  "block.coleccionista.alfombra_humeda": "Alfombra húmeda",
+  "block.coleccionista.plafon_oficina": "Plafón de oficina",
+  "coleccionista.hotel.pista.clausurada": "SI ESTÁ CLAUSURADA|BUSCA OTRA ESCALERA",
+  "coleccionista.hotel.pista.comida": "ABRE LOS CAJONES|HAY COMIDA"
 }

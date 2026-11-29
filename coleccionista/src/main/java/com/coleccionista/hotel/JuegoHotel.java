@@ -553,6 +553,7 @@ public final class JuegoHotel {
             }
         }
         escribirTablero(s);
+        escaleras(s, true);
         escribirPistas(s);
         ponerComida(s);
         ponerMonitores(s);
@@ -1167,6 +1168,60 @@ public final class JuegoHotel {
     private static boolean delHotel(ItemStack st) {
         return st.is(ModRegistry.TUBO.get()) || st.is(ModRegistry.HOTEL_GALLETAS.get()) || st.is(ModRegistry.HOTEL_CHOCOLATE.get())
                 || st.is(ModRegistry.HOTEL_SANDWICH.get()) || st.is(ModRegistry.HOTEL_MENTAS.get());
+    }
+
+    /** Las escaleras que quedaron abiertas en esta partida: la de cada piso (cuál de las cuatro). */
+    private static final Map<Integer, Integer> escaleraAbierta = new HashMap<>();
+
+    /** Cuál de las cuatro escaleras que suben del piso {@code f} quedó abierta en esta partida (-1: todas, o no se ha preparado). */
+    public static int escaleraAbierta(int f) {
+        return escaleraAbierta.getOrDefault(f, -1);
+    }
+
+    /**
+     * Las escaleras cambian de lugar en cada partida (29-nov-2026): entre cada piso y el de arriba hay cuatro cubos de escalera; queda
+     * abierto uno al azar y a los demás se les clavan tablas en las dos puertas (y su letrero dice CLAUSURADA). {@code barajar} false: todas
+     * abiertas otra vez (al limpiar el hotel, como en el plano).
+     */
+    private static void escaleras(MinecraftServer s, boolean barajar) {
+        ServerLevel l = nivel(s);
+        escaleraAbierta.clear();
+        BlockState tabla = Complejo.estado(MOD + ":tablon"), aire = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        int n = com.coleccionista.mapa.HotelPisos.ESCALERAS.length;
+        for (int f = 1; f < Hotel.PISOS; f++) {
+            int abierta = barajar ? R.nextInt(n) : -1;
+            if (barajar) {
+                escaleraAbierta.put(f, abierta);
+            }
+            for (int c = 0; c < n; c++) {
+                boolean abre = !barajar || c == abierta;
+                for (char ab : new char[] {'a', 'b'}) {
+                    BlockPos p = Complejo.pos(s, com.coleccionista.mapa.HotelPisos.marcaEscalera(f, c, ab));
+                    if (p == null) {
+                        continue;
+                    }
+                    // el arco es de dos de ancho (hacia el este) y dos de alto
+                    for (int dx = 0; dx <= 1; dx++) {
+                        for (int dy = 0; dy <= 1; dy++) {
+                            l.setBlock(p.offset(dx, dy, 0), abre ? aire : tabla, 2);
+                        }
+                    }
+                }
+                for (char pq : new char[] {'p', 'q'}) {
+                    BlockPos p = Complejo.pos(s, com.coleccionista.mapa.HotelPisos.marcaEscalera(f, c, pq));
+                    if (p != null && l.getBlockEntity(p) instanceof com.coleccionista.bloque.deco.TextoBE tb) {
+                        if (abre) {
+                            tb.escribir(BLANCO_PLACA, "ESCALERA", pq == 'p' ? "SUBE ▲" : "BAJA ▼");
+                        } else {
+                            tb.escribir(0xD04040, "ESCALERA", "CLAUSURADA");
+                        }
+                    }
+                }
+            }
+        }
+        if (barajar) {
+            Coleccionista.LOGGER.info("COLECCIONISTA_HOTEL escaleras {}", escaleraAbierta);
+        }
     }
 
     /** Cuánta comida hay en todo el hotel (por partida): unas 5 cosas de comer por piso y una o dos mentas. */
@@ -1814,7 +1869,8 @@ public final class JuegoHotel {
             pistasTexto.add(j);
         }
         String[] consejos = {"hotel.p2.juntos", "hotel.p2.escaleras", "hotel.pista.agachate", "hotel.pista.tubo",
-                "hotel.pista.correr", "hotel.pista.timbre", "hotel.pista.cuartos", "hotel.pista.botiquin"};
+                "hotel.pista.correr", "hotel.pista.timbre", "hotel.pista.cuartos", "hotel.pista.botiquin", "hotel.pista.clausurada",
+                "hotel.pista.comida"};
         // los lugares, por piso (29-nov-2026: salían tres "no está en el piso..." juntas en un mismo piso; ahora cada piso lleva a lo
         // más una que descarta un piso, a lo más una de las que hay que juntar y uno o dos consejos)
         Map<Integer, List<BlockPos>> porPiso = new LinkedHashMap<>();
@@ -2148,6 +2204,7 @@ public final class JuegoHotel {
         quitarEntidades(s);
         restaurarRegen(s);
         limpiarTodo(s);
+        escaleras(s, false);
         pistas = new ListTag();
         syncPistas(s);
         hecho = false;

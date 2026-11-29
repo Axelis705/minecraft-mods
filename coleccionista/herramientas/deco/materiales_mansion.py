@@ -283,3 +283,47 @@ def techo_yeso(seed=0):
     rgb = cracks(rgb, seed + 21203, n=1, dark=0.6) if seed % 3 == 2 else rgb
     rgb = grime(rgb, seed + 21204, amount=0.22)
     return img(rgb)
+
+
+# ---------------------------------------------------------------- el piso del hotel que no debería existir (29-nov-2026)
+def papel_amarillo(seed=0):
+    """Papel tapiz amarillo de oficina vieja, con rayas verticales tenues y manchas de humedad que bajan (el "nivel 0")."""
+    y, x = np.mgrid[0:N, 0:N]
+    base = hexc('#bba862') * (0.9 + 0.14 * fbm(N, N, 8, seed + 22101))[..., None]
+    raya = ((x % 8) == 0) | ((x % 8) == 1)
+    rgb = np.where(raya[..., None], base * 0.93, base)
+    # un dibujito de rombos muy tenue entre las rayas
+    rombo = (np.abs((x % 8) - 4.5) + np.abs((y % 8) - 3.5)) < 1.2
+    rgb = np.where(rombo[..., None], rgb * 0.95, rgb)
+    hum = fbm(N, N, 10, seed + 22102) * 0.6 + (y / N) * 0.5
+    rgb = mix(rgb, np.broadcast_to(hexc('#8a7638'), rgb.shape), np.clip((hum - 0.6) * 1.6, 0, 0.5))
+    rgb = grime(rgb, seed + 22103, amount=0.18)
+    return img(rgb)
+
+
+def alfombra_humeda(seed=0):
+    """Alfombra de oficina beige, húmeda: fibras, manchas más oscuras de agua y una costura."""
+    y, x = np.mgrid[0:N, 0:N]
+    n = fbm(N, N, 3, seed + 22201) * 0.5 + white(N, N, seed + 22202) * 0.5
+    rgb = hexc('#9c8c5a') * (0.8 + 0.35 * n)[..., None]
+    agua = fbm(N, N, 12, seed + 22203)
+    rgb = mix(rgb, np.broadcast_to(hexc('#6a5a32'), rgb.shape), np.clip((agua - 0.55) * 2.0, 0, 0.6))
+    if seed % 2 == 0:
+        rgb = np.where((x == 31)[..., None], rgb * 0.85, rgb)
+    rgb = grime(rgb, seed + 22204, amount=0.15)
+    return img(rgb)
+
+
+def plafon_oficina(seed=0):
+    """Techo de plafones de oficina (cuadros de 16 px con su marco de metal), con hoyitos y uno que otro manchado."""
+    y, x = np.mgrid[0:N, 0:N]
+    base = hexc('#cfc8b0') * (0.92 + 0.1 * white(N, N, seed + 22301))[..., None]
+    hoyos = white(N, N, seed + 22302) > 0.88
+    rgb = np.where(hoyos[..., None], base * 0.82, base)
+    marco = ((x % 16) == 0) | ((y % 16) == 0)
+    rgb = np.where(marco[..., None], hexc('#a8a290'), rgb)
+    if seed % 3 == 1:
+        mancha = np.hypot((x % 16) - 8, (y % 16) - 9) < 5 + 2 * fbm(N, N, 6, seed + 22303)
+        rgb = np.where((mancha & ~marco & (x < 16))[..., None], rgb * 0.78 + hexc('#3a2a10') * 0.12, rgb)
+    return img(rgb)
+

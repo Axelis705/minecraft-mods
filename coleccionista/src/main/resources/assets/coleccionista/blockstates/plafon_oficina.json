@@ -1,0 +1,15 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "coleccionista:block/plafon_oficina_0"
+   },
+   {
+    "model": "coleccionista:block/plafon_oficina_1"
+   },
+   {
+    "model": "coleccionista:block/plafon_oficina_2"
+   }
+  ]
+ }
+}

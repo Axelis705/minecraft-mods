@@ -1853,5 +1853,10 @@
   "item.coleccionista.hotel_chocolate": "Minibar chocolate",
   "item.coleccionista.hotel_sandwich": "Room service sandwich",
   "item.coleccionista.hotel_mentas": "Peppermint candies",
-  "item.coleccionista.hotel_mentas.desc": "A little faster for %s seconds"
+  "item.coleccionista.hotel_mentas.desc": "A little faster for %s seconds",
+  "block.coleccionista.papel_amarillo": "Yellow wallpaper",
+  "block.coleccionista.alfombra_humeda": "Damp carpet",
+  "block.coleccionista.plafon_oficina": "Office ceiling tile",
+  "coleccionista.hotel.pista.clausurada": "IF IT IS BOARDED UP|FIND ANOTHER STAIRWAY",
+  "coleccionista.hotel.pista.comida": "OPEN THE DRAWERS|THERE IS FOOD"
 }

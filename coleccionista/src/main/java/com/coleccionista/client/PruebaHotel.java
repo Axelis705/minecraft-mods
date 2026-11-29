@@ -418,6 +418,59 @@ public final class PruebaHotel {
                 }
             });
         }
+        // las escaleras de esta partida: de cada piso, una abierta y tres con tablas (29-nov-2026)
+        t.add("hotel: escaleras clausuradas", 100, () -> {
+            int tapadas = 0, abiertas = 0;
+            for (int f = 1; f < com.coleccionista.mapa.Hotel.PISOS; f++) {
+                for (int c = 0; c < com.coleccionista.mapa.HotelPisos.ESCALERAS.length; c++) {
+                    BlockPos a = m(com.coleccionista.mapa.HotelPisos.marcaEscalera(f, c, 'a'));
+                    if (a != null && srv().overworld().getBlockState(a).isAir()) {
+                        abiertas++;
+                    } else if (a != null) {
+                        tapadas++;
+                    }
+                }
+            }
+            t.check(abiertas == com.coleccionista.mapa.Hotel.PISOS - 1 && tapadas == abiertas * 3,
+                    "una escalera abierta por piso y tres tapadas: abiertas=" + abiertas + " tapadas=" + tapadas);
+        });
+        for (int piso : new int[] {1, 6}) {
+            t.photo("h33_clausurada_p" + piso, 1300, () -> {
+                // una de las tapadas, desde el pasillo
+                int abierta = JuegoHotel.escaleraAbierta(piso);
+                int c = (abierta + 1) % com.coleccionista.mapa.HotelPisos.ESCALERAS.length;
+                BlockPos a = m(com.coleccionista.mapa.HotelPisos.marcaEscalera(piso, c, 'a'));
+                if (a != null) {
+                    int s = piso % 2 == 1 ? -1 : 1;
+                    t.lookFrom(a.getX() + 1, a.getY(), a.getZ() + s * 3.2, a.getX() + 1, a.getY() + 1.6, a.getZ());
+                }
+            });
+        }
+        // los pisos distintos: el nivel 0 (13), el almacén (17), los quemados sin paredes (5 y 18), un derrumbe (7) y un elevador roto (3)
+        for (int piso : new int[] {13, 17, 5, 18}) {
+            t.photo("h34_planta_p" + piso, 1300, () -> {
+                BlockPos c = m("hotel.cab." + (piso - 1) * 2);
+                if (c != null) {
+                    double r = Math.toRadians(Complejo.yaw("hotel.cab." + (piso - 1) * 2)), fx = -Math.sin(r), fz = Math.cos(r);
+                    t.lookFrom(c.getX() + 0.5 + fx * 4, c.getY() + 0.4, c.getZ() + 0.5 + fz * 4, c.getX() + 0.5 + fx * 14, c.getY() + 1.2,
+                            c.getZ() + 0.5 + fz * 14);
+                }
+            });
+        }
+        t.photo("h35_derrumbe_p7", 1300, () -> {
+            BlockPos o = Complejo.origen(srv(), "hotel");
+            if (o != null) {
+                int y0 = com.coleccionista.mapa.HotelPisos.y0(7);
+                t.lookFrom(o.getX() + 14.5, o.getY() + y0 + 1, o.getZ() + 9.5, o.getX() + 21, o.getY() + y0 + 2, o.getZ() + 9.5);
+            }
+        });
+        t.photo("h36_elevador_roto", 1300, () -> {
+            BlockPos e = m("hotel.roto.3");
+            if (e != null) {
+                double r = Math.toRadians(Complejo.yaw("hotel.roto.3")), fx = -Math.sin(r), fz = Math.cos(r);
+                t.lookFrom(e.getX() + 0.5 + fx * 2.5, e.getY(), e.getZ() + 0.5 + fz * 2.5, e.getX() + 0.5 - fx * 2, e.getY() + 1, e.getZ() + 0.5 - fz * 2);
+            }
+        });
         t.add("hotel: limpiar", 1000, () -> {
             t.cmd("evento capitulo1 parar");
             t.cmd("evento hotel limpiar");

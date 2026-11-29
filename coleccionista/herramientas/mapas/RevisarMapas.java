@@ -287,6 +287,73 @@ public final class RevisarMapas {
     }
 
     /**
+     * Cada piso del hotel por su cuenta (29-nov-2026: las escaleras cambian de lugar y el juego clausura tres de cada cuatro): con TODAS las
+     * escaleras tapadas, desde una llegada de cada piso se debe llegar a la otra llegada, al frente de las dos puertas de servicio, al
+     * frente de cada arco de escalera de ese piso, a las puertas de los cuartos y a las pistas. Así cualquier escalera que quede abierta
+     * sirve, y no hay rincones a los que solo se llegue bajando o subiendo por otra escalera.
+     */
+    private static int pisosSueltos(Plano p, Map<String, Revisor.Forma> deco) {
+        Plano q = new Plano(0);
+        q.m.putAll(p.m);
+        q.nbt.putAll(p.nbt);
+        q.marcas.putAll(p.marcas);
+        q.x0 = p.x0;
+        q.y0 = p.y0;
+        q.z0 = p.z0;
+        q.x1 = p.x1;
+        q.y1 = p.y1;
+        q.z1 = p.z1;
+        for (Map.Entry<String, Plano.Marca> e : p.marcas.entrySet()) {
+            String k = e.getKey();
+            if (k.matches("hotel\\.esc\\.\\d+\\.\\d+\\.[ab]")) {
+                Plano.Marca m = e.getValue();
+                for (int dx = 0; dx <= 1; dx++) {
+                    for (int dy = 0; dy <= 1; dy++) {
+                        q.set(m.x() + dx, m.y() + dy, m.z(), "coleccionista:tablon");
+                    }
+                }
+            }
+        }
+        int fallas = 0;
+        for (int piso = 1; piso <= Hotel.PISOS; piso++) {
+            Plano.Marca ini = p.marcas.get("hotel.cab." + (piso - 1) * 2);
+            Revisor r = new Revisor(q, deco).caminar(ini.x(), ini.y(), ini.z());
+            int lejos = 0;
+            for (Map.Entry<String, Plano.Marca> e : p.marcas.entrySet()) {
+                String k = e.getKey();
+                Plano.Marca m = e.getValue();
+                if (Hotel.piso(m.y()) != piso) {
+                    continue;
+                }
+                int x = m.x(), y = m.y(), z = m.z();
+                if (k.matches("hotel\\.esc\\.\\d+\\.\\d+\\.[ab]")) {
+                    z += Math.round(m.yaw()) % 360 == 0 ? -1 : 1;
+                } else if (k.matches("hotel\\.serv\\.\\d+")) {
+                    double r0 = Math.toRadians(m.yaw());
+                    x -= (int) Math.round(-Math.sin(r0));
+                    z -= (int) Math.round(Math.cos(r0));
+                } else if (!k.startsWith("hotel.cab.") && !k.startsWith("hotel.cuarto.") && !k.startsWith("hotel.nota.")) {
+                    continue;
+                }
+                if (!r.alcanzado.contains(Plano.key(x, y, z))) {
+                    lejos++;
+                    System.out.println("  piso " + piso + " suelto: con las escaleras tapadas no se llega a " + k + " (" + x + ", " + y + ", " + z + ")");
+                }
+            }
+            // la ronda del Botones (Botones.RONDA): las esquinas del anillo y donde lo cruza la cruz
+            for (int[] q2 : new int[][] {{9, 9}, {32, 9}, {55, 9}, {55, 24}, {55, 39}, {32, 39}, {9, 39}, {9, 24}}) {
+                if (!r.alcanzado.contains(Plano.key(q2[0], Hotel.ALTO_PISO * (piso - 1) + 1, q2[1]))) {
+                    lejos++;
+                    System.out.println("  piso " + piso + ": el Botones no llega a su punto de ronda (" + q2[0] + ", " + q2[1] + ")");
+                }
+            }
+            fallas += lejos;
+        }
+        System.out.println("HOTEL pisos por su cuenta (escaleras tapadas)" + (fallas == 0 ? " OK" : " FALLA " + fallas));
+        return fallas;
+    }
+
+    /**
      * El hotel: desde cualquier ascensor de llegada se llega a todos los demás y al frente de las 20 puertas de servicio; la torre de la
      * pasillo de los 40 ascensores, la sala de los equipos y la sala de espera (los monitores) también se recorren. Saca la planta de cada piso y vistas en 3D.
      */
@@ -300,6 +367,7 @@ public final class RevisarMapas {
                 .islas(5, p.y0, p.y1);
         System.out.print(r.informe("El hotel", 12));
         int f = r.problemas.size() + frentes(r, p) + cerca(r, p, "hotel.tubo.", 1) + cerca(r, p, "hotel.bot.", 1) + cerca(r, p, "hotel.nota.", 1);
+        f += pisosSueltos(p, deco);
         System.out.println("HOTEL " + Hotel.ascensores + " ascensores, " + Hotel.puertas + " puertas" + (f == 0 ? " OK" : " FALLA " + f));
         System.out.println("HOTEL detalles: " + com.coleccionista.mapa.HotelPisos.cuartos + " cuartos, " + com.coleccionista.mapa.HotelPisos.muebles
                 + " muebles, " + com.coleccionista.mapa.HotelPisos.notas + " notas, " + Hotel.placasCuarto + " placas de cuarto");
