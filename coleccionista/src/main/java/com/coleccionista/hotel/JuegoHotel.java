@@ -88,7 +88,8 @@ public final class JuegoHotel {
     public static int segundos = 2100, entrarSeg = 60, viajeTicks = 900;
     /** ¿El último en salir también se queda? (lo decide el organizador en el momento). */
     public static boolean ultimoCae = false;
-    public static int trampas = 3, cuantosBotones = 2;
+    /** (Con 20 pisos: 3 Botones; antes, con 10, eran 2.) */
+    public static int trampas = 3, cuantosBotones = 3;
 
     public enum Fase {
         NADA, HABLANDO, ASCENSORES, BAJANDO, JUEGO, FIN
@@ -673,7 +674,10 @@ public final class JuegoHotel {
         regen.set(false, s);
         ServerLevel l = nivel(s);
         // los Botones, lejos uno del otro, y una rata en cada nido
-        List<Integer> pisos = new ArrayList<>(List.of(3, 4, 5, 7, 8, 9));
+        List<Integer> pisos = new ArrayList<>();
+        for (int pi = 2; pi < com.coleccionista.mapa.HotelPisos.PISOS; pi++) {
+            pisos.add(pi);
+        }
         Collections.shuffle(pisos, R);
         int puestos = 0;
         for (int pi : pisos) {

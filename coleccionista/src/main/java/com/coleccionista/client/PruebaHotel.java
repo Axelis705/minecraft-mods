@@ -221,7 +221,7 @@ public final class PruebaHotel {
                     b++;
                 }
             }
-            t.check(b == 2, "hay dos Botones rondando: " + b);
+            t.check(b == JuegoHotel.cuantosBotones, "hay " + JuegoHotel.cuantosBotones + " Botones rondando: " + b);
         });
         // una pista en la pared
         t.photo("h11_pista", 1500, () -> {
