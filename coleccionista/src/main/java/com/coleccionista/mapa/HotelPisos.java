@@ -3,6 +3,7 @@ package com.coleccionista.mapa;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 
@@ -210,6 +211,12 @@ public final class HotelPisos {
         for (Hecho h : hechos) {
             for (Cuarto c : h.normales()) {
                 new Amueblar(p, c, y0(h.f()), h.r()).todo();
+            }
+        }
+        // (los tramos de pared apartados para las pistas de los cuartos vuelven a ser aire)
+        for (Map.Entry<Long, String> e : p.m.entrySet()) {
+            if (APARTADO.equals(e.getValue())) {
+                e.setValue("air");
             }
         }
         // 4) la luz pareja (invisible), al final para no estorbar nada: con solo las lámparas el hotel quedaba casi negro en las fotos
@@ -587,38 +594,57 @@ public final class HotelPisos {
     // ------------------------------------------------------------------ lo del juego
 
     private static void juego(Plano p, int f, int y0, Tema t, List<Cuarto> cs, Set<Long> pasillo, Random r, int[] cont) {
-        // las pistas: cuatro por piso, en paredes de pasillo (lejos de puertas) y de cuartos
+        // las pistas: tres por piso en paredes de pasillo y una dentro de un cuarto. Cada una en un tramo de pared liso y libre (el letrero
+        // mide casi dos bloques de ancho: un cuadro, un aplique u otro letrero al lado lo tapaban) y lejos de las otras del mismo piso
+        List<int[]> puestas = new ArrayList<>();
         List<long[]> paredes = new ArrayList<>();
         for (long k : pasillo) {
             int x = Plano.kx(k), z = Plano.kz(k);
-            if (!"air".equals(p.get(x, y0 + 1, z)) || !"air".equals(p.get(x, y0 + 2, z))) {
+            if (cercaDePuerta(p, x, y0, z)) {
                 continue;
             }
             for (int i = 0; i < 4; i++) {
-                if (pared(p, x + DIR[i][0], y0 + 2, z + DIR[i][1]) && pared(p, x + DIR[i][0], y0 + 1, z + DIR[i][1])
-                        && !cercaDePuerta(p, x, y0, z)) {
+                if (paredLibre(p, x, y0, z, i, 2, null)) {
                     paredes.add(new long[] {x, z, i});
                     break;
                 }
             }
         }
         java.util.Collections.shuffle(paredes, r);
-        int puestas = 0;
         for (long[] w : paredes) {
-            if (puestas >= 3) {
+            if (puestas.size() >= 3) {
                 break;
             }
-            p.marca("hotel.nota." + cont[NOTA]++, (int) w[0], y0 + 1, (int) w[1], YAW[opuesto((int) w[2])]);
-            puestas++;
-            notas++;
-        }
-        // una pista dentro de un cuarto
-        if (!cs.isEmpty()) {
-            Cuarto c = cs.get(r.nextInt(cs.size()));
-            int[] q = libreJuntoAPared(p, c, y0, r);
-            if (q != null) {
-                p.marca("hotel.nota." + cont[NOTA]++, q[0], y0 + 1, q[1], 0F);
+            if (lejos(puestas, (int) w[0], (int) w[1], 9)) {
+                p.marca("hotel.nota." + cont[NOTA]++, (int) w[0], y0 + 1, (int) w[1], YAW[opuesto((int) w[2])]);
+                puestas.add(new int[] {(int) w[0], (int) w[1]});
                 notas++;
+            }
+        }
+        // la del cuarto: se aparta su tramo de pared (con bloques vacíos de estructura) para que los muebles no se pongan enfrente; al
+        // terminar de amueblar se vuelven aire
+        List<Cuarto> barajados = new ArrayList<>(cs);
+        java.util.Collections.shuffle(barajados, r);
+        cuarto:
+        for (Cuarto c : barajados) {
+            for (int intento = 0; intento < 40; intento++) {
+                int x = c.x0 + r.nextInt(c.x1 - c.x0 + 1), z = c.z0 + r.nextInt(c.z1 - c.z0 + 1);
+                if (cercaDePuerta(p, x, y0, z) || !lejos(puestas, x, z, 9)) {
+                    continue;
+                }
+                for (int i = 0; i < 4; i++) {
+                    if (paredLibre(p, x, y0, z, i, 1, c)) {
+                        int ax = -DIR[i][1], az = DIR[i][0];
+                        for (int t2 = -1; t2 <= 1; t2++) {
+                            for (int y = y0 + 1; y <= y0 + 3; y++) {
+                                p.set(x + ax * t2, y, z + az * t2, APARTADO);
+                            }
+                        }
+                        p.marca("hotel.nota." + cont[NOTA]++, x, y0 + 1, z, YAW[opuesto(i)]);
+                        notas++;
+                        break cuarto;
+                    }
+                }
             }
         }
         // el candelabro que se cae y las tablas con clavos: en el pasillo (no frente a puertas ni escaleras)
@@ -673,6 +699,44 @@ public final class HotelPisos {
                 }
             }
         }
+    }
+
+    /** Lo que aparta un lugar mientras se amueblan los cuartos (al final se vuelve aire). */
+    static final String APARTADO = "minecraft:structure_void";
+
+    /**
+     * ¿Cabe un letrero de pista en la casilla (x, z) contra la pared de la dirección {@code i}? La pared, firme y lisa en {@code ancho}
+     * casillas a cada lado, y enfrente nada (ni cuadros, ni apliques, ni otros letreros, ni tuberías) de la altura del pie a la de arriba de
+     * la cabeza. {@code dentro}: si no es null, todo el tramo debe quedar dentro de ese cuarto.
+     */
+    static boolean paredLibre(Plano p, int x, int y0, int z, int i, int ancho, Cuarto dentro) {
+        int ax = -DIR[i][1], az = DIR[i][0];
+        for (int t = -ancho; t <= ancho; t++) {
+            int cx = x + ax * t, cz = z + az * t;
+            if (dentro != null && !dentro.dentro(cx, cz)) {
+                return false;
+            }
+            for (int y = y0 + 1; y <= y0 + 3; y++) {
+                if (!"air".equals(p.get(cx, y, cz))) {
+                    return false;
+                }
+            }
+            if (!pared(p, cx + DIR[i][0], y0 + 1, cz + DIR[i][1]) || !pared(p, cx + DIR[i][0], y0 + 2, cz + DIR[i][1])
+                    || !pared(p, cx + DIR[i][0], y0 + 3, cz + DIR[i][1])) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** ¿Queda a {@code d} casillas o más de todas las ya puestas? */
+    static boolean lejos(List<int[]> puestas, int x, int z, int d) {
+        for (int[] q : puestas) {
+            if ((q[0] - x) * (q[0] - x) + (q[1] - z) * (q[1] - z) < d * d) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** ¿Hay una puerta (o el arco de una escalera, o un ascensor) a dos pasos o menos? */

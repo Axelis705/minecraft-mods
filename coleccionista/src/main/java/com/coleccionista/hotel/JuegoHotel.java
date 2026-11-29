@@ -1760,36 +1760,115 @@ public final class JuegoHotel {
         }
         String[] consejos = {"hotel.p2.juntos", "hotel.p2.escaleras", "hotel.pista.agachate", "hotel.pista.tubo",
                 "hotel.pista.correr", "hotel.pista.timbre", "hotel.pista.cuartos", "hotel.pista.botiquin"};
-        List<BlockPos> lugares = new ArrayList<>();
+        // los lugares, por piso (29-nov-2026: salían tres "no está en el piso..." juntas en un mismo piso; ahora cada piso lleva a lo
+        // más una que descarta un piso, a lo más una de las que hay que juntar y uno o dos consejos)
+        Map<Integer, List<BlockPos>> porPiso = new LinkedHashMap<>();
+        Map<BlockPos, Float> giro = new HashMap<>();
         BlockPos o = Complejo.origen(s, "hotel");
-        for (int k = 0; k < 256 && o != null; k++) {
+        for (int k = 0; k < 512 && o != null; k++) {
             BlockPos p = Complejo.pos(s, "hotel.nota." + k);
             if (p == null) {
                 break;
             }
-            lugares.add(p);
+            porPiso.computeIfAbsent(Hotel.piso(p.getY() - o.getY()), q -> new ArrayList<>()).add(p);
+            giro.put(p, Complejo.yaw("hotel.nota." + k));
         }
-        Collections.shuffle(lugares, R);
-        Collections.shuffle(pistasTexto, R);
-        int c = 0;
-        for (int i = 0; i < lugares.size(); i++) {
-            String clave = i < pistasTexto.size() ? pistasTexto.get(i) : consejos[c++ % consejos.length];
-            boolean pista = i < pistasTexto.size();
-            // (se manda la clave con sus datos: "@clave~dato#renglón"; cada quien la lee en su idioma)
-            String[] lineas = {"@" + MOD + "." + clave + "#0", "@" + MOD + "." + clave + "#1"};
-            escribir(l, lista, lugares.get(i), lineas, pista ? (R.nextBoolean() ? Pistas.ROJO : Pistas.TIZA_ROJA) : Pistas.TIZA);
+        List<Integer> pisos = new ArrayList<>(porPiso.keySet());
+        for (List<BlockPos> l2 : porPiso.values()) {
+            Collections.shuffle(l2, R);
+        }
+        Map<Integer, List<String>> texto = new HashMap<>();
+        // 1) las que descartan un piso: nunca en ese mismo piso, una por piso
+        List<String> descartan = new ArrayList<>(), demas = new ArrayList<>();
+        for (String t : pistasTexto) {
+            (t.startsWith("hotel.p2.no_piso~") ? descartan : demas).add(t);
+        }
+        Collections.shuffle(descartan, R);
+        for (String t : descartan) {
+            int x = Integer.parseInt(t.substring(t.indexOf('~') + 1));
+            Collections.shuffle(pisos, R);
+            // (si ya no hay piso sin una, en el que tenga lugar: que no se pierda)
+            for (int vuelta = 0; vuelta < 2; vuelta++) {
+                int puesta = -1;
+                for (int fp : pisos) {
+                    List<String> ya = texto.getOrDefault(fp, List.of());
+                    if (fp != x && (vuelta == 0 ? ya.isEmpty() : ya.size() < porPiso.get(fp).size() - 1) && !porPiso.get(fp).isEmpty()) {
+                        texto.computeIfAbsent(fp, q -> new ArrayList<>()).add(t);
+                        puesta = fp;
+                        break;
+                    }
+                }
+                if (puesta >= 0) {
+                    break;
+                }
+            }
+        }
+        // 2) las que hay que juntar: una por piso, y las dos copias de la misma lejos (al menos 3 pisos entre una y otra)
+        Map<String, Integer> dondeVa = new HashMap<>();
+        Collections.shuffle(demas, R);
+        for (String t : demas) {
+            Collections.shuffle(pisos, R);
+            boolean puesta = false;
+            for (int lejos = 3; lejos >= 0 && !puesta; lejos -= 3) {
+                for (int fp : pisos) {
+                    List<String> ya = texto.getOrDefault(fp, List.of());
+                    boolean hayJuntar = ya.stream().anyMatch(q -> !q.startsWith("hotel.p2.no_piso~"));
+                    Integer otra = dondeVa.get(t);
+                    if (!hayJuntar && ya.size() < porPiso.get(fp).size() && (otra == null || Math.abs(otra - fp) >= Math.max(1, lejos))) {
+                        texto.computeIfAbsent(fp, q -> new ArrayList<>()).add(t);
+                        dondeVa.put(t, fp);
+                        puesta = true;
+                        break;
+                    }
+                }
+            }
+        }
+        // 3) consejos hasta tres letreros por piso (el lugar que sobra se queda sin nada)
+        int c = R.nextInt(consejos.length), escritas = 0;
+        for (int fp : porPiso.keySet()) {
+            List<String> ya = texto.computeIfAbsent(fp, q -> new ArrayList<>());
+            int pistasAqui = ya.size();
+            while (ya.size() < Math.min(3, porPiso.get(fp).size())) {
+                ya.add(consejos[c++ % consejos.length]);
+            }
+            List<BlockPos> lugares = porPiso.get(fp);
+            for (int i = 0; i < ya.size(); i++) {
+                String clave = ya.get(i);
+                boolean pista = i < pistasAqui;
+                // (se manda la clave con sus datos: "@clave~dato#renglón"; cada quien la lee en su idioma)
+                String[] lineas = {"@" + MOD + "." + clave + "#0", "@" + MOD + "." + clave + "#1"};
+                BlockPos lugar = lugares.get(i);
+                escribir(l, lista, lugar, giro.get(lugar), lineas, pista ? (R.nextBoolean() ? Pistas.ROJO : Pistas.TIZA_ROJA) : Pistas.TIZA);
+                escritas++;
+            }
         }
         pistas = lista;
         syncPistas(s);
-        Coleccionista.LOGGER.info("COLECCIONISTA_HOTEL pistas={} lugares={} piso_salida={}", pistasTexto.size(), lugares.size(), f);
+        Coleccionista.LOGGER.info("COLECCIONISTA_HOTEL pistas={} letreros={} pisos={} piso_salida={}", pistasTexto.size(), escritas, porPiso.size(), f);
     }
 
-    private static void escribir(ServerLevel l, ListTag lista, BlockPos p, String[] lineas, int estilo) {
-        // la pared más cercana (a la altura del pecho)
+    /** Escribe un letrero en la pared que tiene detrás (la marca mira hacia afuera de la pared; si ahí no hay pared, busca la más cercana). */
+    private static void escribir(ServerLevel l, ListTag lista, BlockPos p, Float yaw, String[] lineas, int estilo) {
+        int[][] d = {{0, -1}, {0, 1}, {1, 0}, {-1, 0}};
+        int lado = -1;
+        if (yaw != null) {
+            int y = Math.floorMod(Math.round(yaw), 360);
+            // (mira al sur: la pared está al norte; mira al oeste: la pared está al este)
+            int i = y == 0 ? 0 : y == 180 ? 1 : y == 90 ? 2 : 3;
+            BlockPos w = p.offset(d[i][0], 1, d[i][1]);
+            if (l.getBlockState(w).isCollisionShapeFullBlock(l, w)) {
+                lado = i;
+            }
+        }
+        escribir(l, lista, p, lineas, estilo, lado);
+    }
+
+    private static void escribir(ServerLevel l, ListTag lista, BlockPos p, String[] lineas, int estilo, int ladoDado) {
+        // la pared que se pidió o, si no, la más cercana (a la altura del pecho)
         int[][] d = {{0, -1}, {0, 1}, {1, 0}, {-1, 0}};
         float[] ang = {0F, 180F, 270F, 90F};
-        int lado = -1;
-        for (int i = 0; i < 4; i++) {
+        int lado = ladoDado;
+        for (int i = 0; i < 4 && lado < 0; i++) {
             BlockPos w = p.offset(d[i][0], 1, d[i][1]);
             if (l.getBlockState(w).isCollisionShapeFullBlock(l, w)) {
                 lado = i;
