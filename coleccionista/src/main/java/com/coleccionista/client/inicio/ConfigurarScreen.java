@@ -17,8 +17,8 @@ import java.util.List;
 
 /**
  * (Cliente) Configurar, lo justo: a la izquierda las teclas para moverse (adelante, atrás, a los lados, saltar, correr, agacharse) y la
- * de hablar del chat de voz; a la derecha la sensibilidad del ratón y el volumen (general, música, la voz del Coleccionista y los
- * efectos). El tamaño de la interfaz no se toca: siempre es 3 para todos.
+ * de hablar del chat de voz; a la derecha la sensibilidad del ratón, el brillo y el volumen (general, música, la voz del Coleccionista
+ * y los efectos). El tamaño de la interfaz no se toca: siempre es 3 para todos.
  */
 public class ConfigurarScreen extends Screen {
     private static final String MOD = Coleccionista.MODID;
@@ -86,6 +86,10 @@ public class ConfigurarScreen extends Screen {
         y = y0;
         addRenderableWidget(new Estilo.Deslizador(xd, y, col, alto, () -> o.sensitivity().get(), v -> o.sensitivity().set(v),
                 v -> Component.translatable(MOD + ".config.raton", (int) (v * 200) + "%")));
+        y += paso;
+        // el brillo (el de Minecraft): el evento es oscuro a propósito, pero con 0% hay lugares que se ven negros
+        addRenderableWidget(new Estilo.Deslizador(xd, y, col, alto, () -> o.gamma().get(), v -> o.gamma().set(v),
+                v -> Component.translatable(MOD + ".config.brillo", (int) Math.round(v * 100) + "%")));
         y += paso + 8;
         y = volumen(xd, y, col, alto, SoundSource.MASTER, "general") + paso;
         y = volumen(xd, y, col, alto, SoundSource.MUSIC, "musica") + paso;

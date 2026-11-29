@@ -1625,6 +1625,7 @@
   "coleccionista.config.agacharse": "Sneak",
   "coleccionista.config.hablar": "Talk (voice)",
   "coleccionista.config.raton": "Mouse sensitivity: %s",
+  "coleccionista.config.brillo": "Brightness: %s",
   "coleccionista.config.general": "Master volume: %s",
   "coleccionista.config.musica": "Music: %s",
   "coleccionista.config.voz": "Collector voice: %s",

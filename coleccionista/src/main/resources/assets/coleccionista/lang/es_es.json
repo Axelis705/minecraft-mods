@@ -1625,6 +1625,7 @@
   "coleccionista.config.agacharse": "Agacharse",
   "coleccionista.config.hablar": "Hablar (voz)",
   "coleccionista.config.raton": "Sensibilidad del ratón: %s",
+  "coleccionista.config.brillo": "Brillo: %s",
   "coleccionista.config.general": "Volumen general: %s",
   "coleccionista.config.musica": "Música: %s",
   "coleccionista.config.voz": "Voz del Coleccionista: %s",
