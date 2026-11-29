@@ -186,6 +186,35 @@ public final class RevisarMapas {
         return f;
     }
 
+    /**
+     * El patio de las celdas: desde el centro del patio se llega a las 40 celdas (las de arriba por las escaleras y la galería; las puertas
+     * de reja cuentan como abiertas) y las puertas corredizas abren a un lugar libre. Saca la planta de los dos pisos y una vista en 3D.
+     */
+    private static int celdas(File out, Map<String, Revisor.Forma> deco, Path tex) throws Exception {
+        Plano p = AlaCeldas.crear(1234L);
+        Plano.Marca c = p.marcas.get("centro");
+        Revisor r = new Revisor(p, deco).caminar(c.x(), c.y(), c.z());
+        r.marcas("ala.escalera.").corredizas().mitades();
+        int f = 0;
+        for (int n = 1; n <= AlaCeldas.CELDAS; n++) {
+            Plano.Marca m = p.marcas.get("celda." + n);
+            if (m == null || !r.alcanzado.contains(Plano.key(m.x(), m.y(), m.z()))) {
+                f++;
+                System.out.println("  no se llega a la celda " + n + (m == null ? "" : " (" + m.x() + ", " + m.y() + ", " + m.z() + ")"));
+            }
+        }
+        System.out.print(r.informe("El patio de las celdas", 12));
+        f += (int) (r.cuantos("no se llega") + r.cuantos("no cabe nadie") + r.cuantos("puerta corrediza") + r.cuantos("mueble partido"));
+        System.out.println("CELDAS " + AlaCeldas.CELDAS + " celdas" + (f == 0 ? " OK" : " FALLA " + f));
+        Vista v = new Vista(p, r, tex);
+        v.planta(new File(out, "celdas_abajo.png"), 1, 4, "celda.", "Patio de las celdas · abajo");
+        v.planta(new File(out, "celdas_arriba.png"), 6, 9, "celda.", "Patio de las celdas · arriba (galería)");
+        v.iso(new File(out, "celdas_iso.png"), 12, 0, null, 9, "Patio de las celdas");
+        v.iso(new File(out, "celdas_iso_2.png"), 12, 2, null, 9, "Patio de las celdas (del otro lado)");
+        v.iso(new File(out, "celdas_escalera.png"), 12, 0, new int[] {36, 0, 54, 16}, 22, "La escalera del norte y la galería");
+        return f;
+    }
+
     /** Todos los mapas del evento (como en Complejo.zonas()), con su nombre. */
     private static Map<String, Plano> todos() {
         Map<String, Plano> t = new java.util.LinkedHashMap<>();
@@ -343,6 +372,9 @@ public final class RevisarMapas {
         }
         if (cual.equals("hotel") || cual.equals("todo")) {
             fallas += hotel(out, deco, tex);
+        }
+        if (cual.equals("celdas") || cual.equals("todo")) {
+            fallas += celdas(out, deco, tex);
         }
         if (cual.equals("caminos") || cual.equals("todo")) {
             fallas += caminos(out, deco, tex);

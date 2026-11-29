@@ -386,6 +386,11 @@ evento capitulo1 parar
 evento hotel limpiar
 evento hotel ultimo false
 evento reiniciar confirmar
+execute in minecraft:overworld positioned 18 -60 51 run evento bots 30
+#pausa 3
+evento sala
+#pausa 3
+evento reiniciar confirmar
 #expect PRUEBA_COLECCIONISTA_OK Axelis Core
 #expect COLECCIONISTA_CONSTRUIDO sala
 #expect COLECCIONISTA_CONSTRUIDO circ_1
@@ -678,3 +683,6 @@ evento reiniciar confirmar
 #expect COLECCIONISTA_TRES salio trio=
 #expect COLECCIONISTA_TRES fin eliminados=3
 #expect COLECCIONISTA_TRES terminada
+#expect COLECCIONISTA_CELDA 21 Bot_21 -> 21
+#expect COLECCIONISTA_CELDA 30 Bot_30 -> 30
+#expect COLECCIONISTA_SALA_ESPERA piezas=30

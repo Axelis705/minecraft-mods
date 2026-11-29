@@ -63,6 +63,15 @@ public final class PruebaHotel {
         });
         t.waitFor("hotel: construido", 600000, () -> srv() != null && Complejo.construido(srv(), "hotel")
                 && Complejo.construido(srv(), "hotel_espera") && !Complejo.construyendo());
+        // el patio de las celdas con su segundo piso (40 celdas): la galería del norte con su escalera, y caminando por la galería
+        t.photo("h00a_celdas_galeria", 3500, () -> t.lookFrom(44, -57, 55, 40, -55, 37));
+        t.photo("h00b_celdas_pasillo", 2500, () -> t.lookFrom(12, -55, 38.5, 30, -54.4, 38.5));
+        t.add("celdas: segundo piso", 100, () -> {
+            var bp = Complejo.pos(srv(), "celda.21.puerta");
+            t.check(com.coleccionista.mapa.AlaCeldas.CELDAS == 40 && bp != null
+                    && srv().overworld().getBlockState(bp).getBlock().getDescriptionId().contains("puerta_celda"),
+                    "hay 40 celdas y la 21 (arriba de la 1) tiene su puerta: " + bp);
+        });
         t.add("hotel: piezas", 2500, () -> {
             t.cmd("forceload add 290 -110 400 -40");
             t.cmd("forceload add 55 30 115 70");

@@ -288,23 +288,31 @@ public final class Celdas {
 
     // ------------------------------------------------------------------ a quién le toca cada celda
 
-    /** Le da una celda libre (la más baja) a la pieza, si no tenía. */
+    /**
+     * Le da una celda libre (la más baja) a la pieza, si no tenía. Si ya no hay libres (más piezas que celdas), la mete en la que tenga
+     * menos gente: nadie se queda sin celda.
+     */
     public static int asignar(MinecraftServer s, Evento ev, Pieza p) {
         if (p.celda > 0) {
             return p.celda;
         }
-        Set<Integer> usadas = new HashSet<>();
+        int total = com.coleccionista.mapa.AlaCeldas.CELDAS;
+        int[] cuantas = new int[total + 1];
         for (Pieza o : ev.piezas()) {
-            usadas.add(o.celda);
-        }
-        for (int n = 1; n <= com.coleccionista.mapa.AlaCeldas.CELDAS; n++) {
-            if (!usadas.contains(n)) {
-                p.celda = n;
-                Coleccionista.LOGGER.info("COLECCIONISTA_CELDA {} {} -> {}", p.etiqueta(), p.nombre, n);
-                return n;
+            if (o != p && o.celda > 0 && o.celda <= total) {
+                cuantas[o.celda]++;
             }
         }
-        return 0;
+        int mejor = 1;
+        for (int n = 1; n <= total; n++) {
+            if (cuantas[n] < cuantas[mejor]) {
+                mejor = n;
+            }
+        }
+        p.celda = mejor;
+        Coleccionista.LOGGER.info("COLECCIONISTA_CELDA {} {} -> {}{}", p.etiqueta(), p.nombre, mejor,
+                cuantas[mejor] > 0 ? " (compartida)" : "");
+        return mejor;
     }
 
     /** Lleva a la pieza a su celda, mirando a su pantalla. Con {@code acostar}, la deja dormida en la cama. */

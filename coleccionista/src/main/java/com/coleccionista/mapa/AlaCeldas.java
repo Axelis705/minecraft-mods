@@ -1,16 +1,18 @@
 package com.coleccionista.mapa;
 
 /**
- * El Patio de las celdas: donde despiertan las piezas. Un solo piso, fácil de entender: 20 celdas alrededor de un patio largo (8 al norte, 8
- * al sur y 4 al oeste) que miran todas a la torre del centro, una torre negra con cámaras (el Coleccionista habla en la pantalla chica de cada celda). Al
- * este, el único camino: el portón de barrotes que sube y lleva a la sala grande. Azulejo de hospital, yeso descarapelado, barrotes
- * oxidados y lámparas que zumban; todo con bloques propios del mod.
+ * El Patio de las celdas: donde despiertan las piezas. 40 celdas en dos pisos alrededor de un patio largo (abajo: 8 al norte, 8 al sur y 4
+ * al oeste; arriba, otras tantas encima, con una galería de rejilla y barandal y dos escaleras al patio) que miran todas a la torre del
+ * centro, una torre negra con cámaras (el Coleccionista habla en la pantalla chica de cada celda). Al este, el único camino: el portón de
+ * barrotes que sube y lleva a la sala grande. Azulejo de hospital, yeso descarapelado, barrotes oxidados y lámparas que zumban; todo con
+ * bloques propios del mod.
  * <pre>
  *   x: 0 ... 54 (celdas del oeste 1..5, patio 7..53, portón en x 54)
  *   z: 0 ... 36 (celdas del norte 1..5, patio 7..29, celdas del sur 31..35)
  *   y: 0 ... 13 (las celdas miden 4 de alto; el patio, 12)
  * </pre>
- * Celdas: 1-8 al norte (de oeste a este), 9-16 al sur (de este a oeste) y 17-20 al oeste (de sur a norte).
+ * Celdas: 1-8 al norte (de oeste a este), 9-16 al sur (de este a oeste) y 17-20 al oeste (de sur a norte); 21-40, lo mismo en el segundo
+ * piso (la 21 encima de la 1, etc.). Se reparten de la más baja a la más alta: con 20 piezas o menos nadie sube.
  * Marcas por celda N: {@code celda.N} (donde aparece, mirando a su pantalla), {@code celda.N.esquina} (la esquina de atrás a la izquierda
  * del interior, con el giro de la celda), {@code celda.N.pantalla}, {@code celda.N.puerta} (mitad de abajo de la puerta),
  * {@code celda.N.candado}, {@code celda.N.barril} (el baúl con las pistas), {@code celda.N.letrero} y {@code celda.N.letrero2},
@@ -19,7 +21,9 @@ package com.coleccionista.mapa;
  * {@code ala.luz.K} (las lámparas del patio que se apagan en la sala de espera).
  */
 public final class AlaCeldas {
-    public static final int CELDAS = 20;
+    public static final int CELDAS = 40;
+    /** Las celdas de un piso y la altura del piso de arriba (su piso es el techo de las de abajo). */
+    public static final int POR_PISO = 20, ARRIBA = 5;
     /** El portón: columnas en x 54, z 16..20; mide 5 de alto. */
     public static final int PORTON_X = 54, PORTON_Z0 = 16, PORTON_Z1 = 20, PORTON_ALTO = 5;
     private static final String C = "coleccionista:";
@@ -32,8 +36,11 @@ public final class AlaCeldas {
     private AlaCeldas() {
     }
 
-    /** El marco (esquina y giro) de cada celda, del 1 al 20. */
+    /** El marco (esquina y giro) de cada celda, del 1 al 40 (las de arriba usan el marco de la de abajo). */
     public static Marco marco(int n) {
+        if (n > POR_PISO) {
+            n -= POR_PISO;
+        }
         if (n <= 8) {
             return new Marco(7 + 6 * (n - 1), 1, 0);
         }
@@ -54,8 +61,9 @@ public final class AlaCeldas {
         muros(p);
         piso(p);
         for (int n = 1; n <= CELDAS; n++) {
-            celda(p, n, marco(n));
+            celda(p, n, marco(n), n > POR_PISO ? ARRIBA : 0);
         }
+        galeria(p);
         torre(p);
         techo(p);
         porton(p);
@@ -136,22 +144,21 @@ public final class AlaCeldas {
      * Una celda en su marco: interior de 5 x 5 (i 0..4, k 0..4), la pared del fondo en k -1 y los barrotes al frente en k 5. Se escribe
      * como si mirara al sur: el catre a la izquierda (oeste local), el baño a la derecha y la pantalla en la pared del fondo.
      */
-    private static void celda(Plano p, int n, Marco m) {
-        int y0 = 0;
+    private static void celda(Plano p, int n, Marco m, int y0) {
         // muros de los lados y del fondo con su banda, y el hueco del interior
-        for (int y = 1; y <= 4; y++) {
+        for (int y = y0 + 1; y <= y0 + 4; y++) {
             for (int k = -1; k <= 4; k++) {
-                m.set(p, -1, y, k, banda(y));
-                m.set(p, 5, y, k, banda(y));
+                m.set(p, -1, y, k, banda(y - y0));
+                m.set(p, 5, y, k, banda(y - y0));
             }
             for (int i = 0; i <= 4; i++) {
-                m.set(p, i, y, -1, banda(y));
+                m.set(p, i, y, -1, banda(y - y0));
             }
             // las columnas de acero entre celdas, al frente
             m.set(p, -1, y, 5, VIGA + "[axis=y]");
             m.set(p, 5, y, 5, VIGA + "[axis=y]");
         }
-        m.caja(p, 0, 1, 0, 4, 4, 4, "air");
+        m.caja(p, 0, y0 + 1, 0, 4, y0 + 4, 4, "air");
         m.caja(p, 0, y0, 0, 4, y0, 4, PISO);
         m.caja(p, 0, y0 + 5, 0, 4, y0 + 5, 4, CONCRETO);
         // frente: barrotes oxidados con dintel de acero y la puerta en medio
@@ -165,8 +172,8 @@ public final class AlaCeldas {
         m.set(p, 2, y0 + 2, 5, C + "puerta_celda[facing=north,half=upper,hinge=left,open=false]");
         m.set(p, 2, y0 + 3, 5, BARROTES);
         m.marca(p, "celda." + n + ".puerta", 2, y0 + 1, 5, 0);
-        // el número de la celda: placa atornillada arriba de la puerta, del lado del patio
-        m.texto(p, 2, y0 + 5, 6, "placa", "south", 0xE8E2D0, "PIEZA", String.format("%02d", n));
+        // el número de la celda: placa atornillada en el dintel de la puerta, del lado del patio (arriba de las de abajo pasa la galería)
+        m.texto(p, 2, y0 + 4, 6, "placa", "south", 0xE8E2D0, "PIEZA", String.format("%02d", n));
         // el catre (cabecera contra el fondo, a la izquierda)
         m.set(p, 0, y0 + 1, 0, C + "catre[facing=north,part=head]");
         m.set(p, 0, y0 + 1, 1, C + "catre[facing=north,part=foot]");
@@ -224,6 +231,56 @@ public final class AlaCeldas {
         m.marca(p, "celda." + n, 2, y0 + 1, 3, 180);
         // la esquina del interior (para las pistas y para saber si alguien sigue en la celda)
         p.marca("celda." + n + ".esquina", m.cx, y0 + 1, m.cz, m.yaw);
+    }
+
+    // ------------------------------------------------------------------ la galería del segundo piso
+
+    /** Dónde bajan las dos escaleras de la galería al patio (x de la primera columna; son de 2 de ancho). */
+    public static final int ESCALERA_X = 46;
+
+    /**
+     * La galería de las celdas de arriba: un pasillo de rejilla de 2 de ancho pegado a las celdas (norte, oeste y sur, en forma de U) a la
+     * altura de su piso, con barandal hacia el patio, y dos escaleras de metal que bajan al patio (una al norte y otra al sur). Abajo queda
+     * techado el pasillo de las celdas de abajo (con 4 de alto: las puertas corredizas abren igual).
+     */
+    private static void galeria(Plano p) {
+        String piso = C + "rejilla_piso[type=top]", barandal = C + "barandal";
+        for (int x = XA; x <= XB; x++) {
+            for (int z : new int[] {ZA, ZA + 1, ZB - 1, ZB}) {
+                p.set(x, ARRIBA, z, piso);
+            }
+        }
+        for (int z = ZA + 2; z <= ZB - 2; z++) {
+            p.set(XA, ARRIBA, z, piso);
+            p.set(XA + 1, ARRIBA, z, piso);
+        }
+        // el barandal (deja el hueco de las escaleras)
+        for (int x = XA + 2; x <= XB; x++) {
+            if (x == ESCALERA_X || x == ESCALERA_X + 1) {
+                continue;
+            }
+            p.set(x, ARRIBA + 1, ZA + 2, barandal);
+            p.set(x, ARRIBA + 1, ZB - 2, barandal);
+        }
+        for (int z = ZA + 2; z <= ZB - 2; z++) {
+            p.set(XA + 2, ARRIBA + 1, z, barandal);
+        }
+        // las escaleras: del borde de la galería bajan hacia el centro del patio, un escalón por bloque, con barandal a los lados
+        for (int paso = 0; paso < ARRIBA; paso++) {
+            int y = ARRIBA - paso, zn = ZA + 2 + paso, zs = ZB - 2 - paso;
+            for (int x = ESCALERA_X; x <= ESCALERA_X + 1; x++) {
+                p.set(x, y, zn, C + "escalera_metal[facing=north]");
+                p.set(x, y, zs, C + "escalera_metal[facing=south]");
+            }
+            if (paso > 0) {
+                for (int x : new int[] {ESCALERA_X - 1, ESCALERA_X + 2}) {
+                    p.set(x, y + 1, zn, barandal);
+                    p.set(x, y + 1, zs, barandal);
+                }
+            }
+        }
+        p.marca("ala.escalera.norte", ESCALERA_X + 1, 1, ZA + 2 + ARRIBA, 180);
+        p.marca("ala.escalera.sur", ESCALERA_X + 1, 1, ZB - 2 - ARRIBA, 0);
     }
 
     // ------------------------------------------------------------------ la torre del Coleccionista
@@ -362,12 +419,12 @@ public final class AlaCeldas {
                 luz(p, x, TECHO - 3, z, C + "lampara_tubo[facing=north,encendida=true,falla=" + (p.azar(0.12) ? "true" : "false") + "]");
             }
         }
-        // focos de jaula en las columnas de las celdas, mirando al patio
+        // focos de jaula en las columnas de las celdas, mirando al patio (abajo bajo la galería y arriba sobre ella)
         for (int n = 1; n <= CELDAS; n++) {
             Marco m = marco(n);
             int[] b = m.b(-1, 6);
             if (b[0] >= XA && b[0] <= XB && b[1] >= ZA && b[1] <= ZB) {
-                luz(p, b[0], 4, b[1], m.bloque(C + "lampara_jaula[facing=south,encendida=true,falla=false]"));
+                luz(p, b[0], n > POR_PISO ? ARRIBA + 4 : 4, b[1], m.bloque(C + "lampara_jaula[facing=south,encendida=true,falla=false]"));
             }
         }
     }
