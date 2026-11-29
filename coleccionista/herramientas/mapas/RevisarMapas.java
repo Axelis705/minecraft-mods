@@ -368,6 +368,16 @@ public final class RevisarMapas {
         System.out.print(r.informe("El hotel", 12));
         int f = r.problemas.size() + frentes(r, p) + cerca(r, p, "hotel.tubo.", 1) + cerca(r, p, "hotel.bot.", 1) + cerca(r, p, "hotel.nota.", 1);
         f += pisosSueltos(p, deco);
+        // lo que el juego cambia en cada partida tiene que estar en su lugar (29-nov-2026: en el almacén el salón borró las placas)
+        for (Map.Entry<String, Plano.Marca> e : p.marcas.entrySet()) {
+            String k = e.getKey(), b = p.get(e.getValue().x(), e.getValue().y(), e.getValue().z());
+            boolean placa = k.matches("hotel\\.serv\\.\\d+\\.placa") || k.matches("hotel\\.esc\\.\\d+\\.\\d+\\.[pq]");
+            boolean tubo = k.matches("hotel\\.tubo\\.\\d+");
+            if (placa && (b == null || !b.startsWith("coleccionista:placa")) || tubo && (b == null || !b.startsWith("coleccionista:tubo_pared"))) {
+                System.out.println("  falta: en " + k + " hay " + b);
+                f++;
+            }
+        }
         System.out.println("HOTEL " + Hotel.ascensores + " ascensores, " + Hotel.puertas + " puertas" + (f == 0 ? " OK" : " FALLA " + f));
         System.out.println("HOTEL detalles: " + com.coleccionista.mapa.HotelPisos.cuartos + " cuartos, " + com.coleccionista.mapa.HotelPisos.muebles
                 + " muebles, " + com.coleccionista.mapa.HotelPisos.notas + " notas, " + Hotel.placasCuarto + " placas de cuarto");

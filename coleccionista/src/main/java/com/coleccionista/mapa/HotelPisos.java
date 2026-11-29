@@ -472,12 +472,12 @@ public final class HotelPisos {
         for (int x = x0; x <= x1; x++) {
             for (int z = z0; z <= z1; z++) {
                 long k = Plano.key(x, 0, z);
-                if (macizo.contains(k)) {
+                // (los pasillos de siempre ya están huecos y tienen sus cosas: placas de los cuartos y de las puertas de servicio, la
+                // tubería de las llegadas; no se tocan)
+                if (macizo.contains(k) || pasillo.contains(k)) {
                     continue;
                 }
-                if (!pasillo.contains(k)) {
-                    p.set(x, y0, z, piso);
-                }
+                p.set(x, y0, z, piso);
                 for (int y = y0 + 1; y <= y0 + 4; y++) {
                     p.set(x, y, z, "air");
                 }

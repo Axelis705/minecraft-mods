@@ -447,16 +447,26 @@ public final class PruebaHotel {
             });
         }
         // los pisos distintos: el nivel 0 (13), el almacén (17), los quemados sin paredes (5 y 18), un derrumbe (7) y un elevador roto (3)
-        for (int piso : new int[] {13, 17, 5, 18}) {
-            t.photo("h34_planta_p" + piso, 1300, () -> {
-                BlockPos c = m("hotel.cab." + (piso - 1) * 2);
-                if (c != null) {
-                    double r = Math.toRadians(Complejo.yaw("hotel.cab." + (piso - 1) * 2)), fx = -Math.sin(r), fz = Math.cos(r);
-                    t.lookFrom(c.getX() + 0.5 + fx * 4, c.getY() + 0.4, c.getZ() + 0.5 + fz * 4, c.getX() + 0.5 + fx * 14, c.getY() + 1.2,
-                            c.getZ() + 0.5 + fz * 14);
+        // (desde un pasillo de siempre hacia el salón de en medio: {x, z, a dónde mira x, z})
+        int[][] vistas = {{13, 32, 24, 20, 14}, {17, 32, 9, 22, 18}, {5, 32, 24, 42, 16}, {18, 32, 24, 20, 32}, {13, 9, 9, 20, 20}, {17, 55, 39, 44, 30}};
+        for (int[] v : vistas) {
+            t.photo("h34_planta_p" + v[0] + "_" + v[1] + "_" + v[2], 1300, () -> {
+                BlockPos o = Complejo.origen(srv(), "hotel");
+                if (o != null) {
+                    int y0 = com.coleccionista.mapa.HotelPisos.y0(v[0]);
+                    t.lookFrom(o.getX() + v[1] + 0.5, o.getY() + y0 + 1, o.getZ() + v[2] + 0.5, o.getX() + v[3] + 0.5, o.getY() + y0 + 2,
+                            o.getZ() + v[4] + 0.5);
                 }
             });
         }
+        // la puerta de servicio del almacén con su placa (ahí el salón borraba las placas)
+        t.photo("h34b_placa_almacen", 1300, () -> {
+            BlockPos p = m("hotel.serv.32.placa");
+            if (p != null) {
+                double r = Math.toRadians(Complejo.yaw("hotel.serv.32.placa")), fx = -Math.sin(r), fz = Math.cos(r);
+                t.lookFrom(p.getX() + 0.5 + fx * 2.5, p.getY() - 2, p.getZ() + 0.5 + fz * 2.5, p.getX() + 0.5, p.getY() + 0.3, p.getZ() + 0.5);
+            }
+        });
         t.photo("h35_derrumbe_p7", 1300, () -> {
             BlockPos o = Complejo.origen(srv(), "hotel");
             if (o != null) {
