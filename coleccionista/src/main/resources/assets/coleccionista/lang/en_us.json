@@ -143,7 +143,7 @@
   "coleccionista.voz.hotel.risa": "Heh, heh…",
   "coleccionista.voz.hotel_ascensor.tranquilos": "Relax. It's just an old hotel… a very old one.",
   "coleccionista.voz.hotel_ascensor.salida": "There is only one way out. It's behind a service door.",
-  "coleccionista.voz.hotel_ascensor.puertas": "Some doors say DEATH. Believe them.",
+  "coleccionista.voz.hotel_ascensor.puertas": "There are many service doors. Open them carefully.",
   "coleccionista.voz.hotel_ascensor.notas": "Those who came before left notes on the walls. None tells everything… put them together.",
   "coleccionista.voz.hotel_ascensor.timbre": "If you hear a bell… run. My bellboy doesn't play gently.",
   "coleccionista.voz.hotel_ascensor.ratas": "The wind-up rats bite. When you get off, take the pipe I left you.",
@@ -1844,5 +1844,8 @@
   "coleccionista.hotel.chat.ayuda2": "Another gift: the right door has the letter that \"%s\" starts with.",
   "coleccionista.hotel.chat.ayuda3": "The last one: the exit is above floor %s… and below floor %s.",
   "coleccionista.hotel.chat.ayuda3b": "The last one: the exit is below floor %s.",
-  "coleccionista.hotel.chat.ayuda3c": "The last one: the exit is above floor %s."
+  "coleccionista.hotel.chat.ayuda3c": "The last one: the exit is above floor %s.",
+  "block.coleccionista.caja_madera": "Wooden crate",
+  "block.coleccionista.caja_carton": "Cardboard box",
+  "block.coleccionista.buro": "Antique nightstand"
 }

@@ -71,7 +71,7 @@ GUIONES = {
          "Mientras el ascensor cae: calmado, como si nada."),
         ("salida", "Hay una sola salida. Está detrás de una puerta de servicio.", "There is only one way out. It's behind a service door.",
          "Despacio, que se entienda."),
-        ("puertas", "Algunas puertas dicen MUERTE. Créanles.", "Some doors say DEATH. Believe them.",
+        ("puertas", "Hay muchas puertas de servicio. Abran con cuidado.", "There are many service doors. Open them carefully.",
          "Bajando la voz al final."),
         ("notas", "Los que estuvieron antes dejaron notas en las paredes. Ninguna lo dice todo… júntenlas.",
          "Those who came before left notes on the walls. None tells everything… put them together.",

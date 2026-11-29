@@ -319,6 +319,41 @@ def plafon(on=True):
     return p
 
 
+def caja_madera():
+    """Caja de madera de embarque, de un bloque completo (29-nov-2026): para apilar (los cajones de 9 px se veían flotando uno encima de
+    otro) y para el almacén del hotel. Tablas con marco en las orillas; se puede abrir (cajón)."""
+    p = Prop('caja_madera', 'Caja de madera', 'Wooden crate', kind='floor', sound='wood', seed=61)
+    tabla = kit.wood(Ramp('#5a4026', '#6b4c2d', '#7c5935', '#8c6740'), axis='h', grain=2.0, seams=4, seed=61)
+    marco = kit.wood(Ramp('#3f2b18', '#4a331d', '#563c22', '#634528'), axis='v', grain=2.4, seed=62)
+    p.box(1, 0, 1, 15, 16, 15, tabla)
+    # el marco: las aristas verticales y las de arriba y abajo, salidas medio pixel
+    for x0, z0 in ((0, 0), (14, 0), (0, 14), (14, 14)):
+        p.box(x0, 0, z0, x0 + 2, 16, z0 + 2, marco)
+    for y0 in (0, 14):
+        p.box(0, y0, 0, 16, y0 + 2, 2, marco)
+        p.box(0, y0, 14, 16, y0 + 2, 16, marco)
+        p.box(0, y0, 2, 2, y0 + 2, 14, marco)
+        p.box(14, y0, 2, 16, y0 + 2, 14, marco)
+    # la tabla en diagonal del frente (refuerzo) y un letrero quemado
+    p.box(2, 7, 0.4, 14, 9, 1, marco)
+    p.box(5, 10.5, 0.6, 11, 12.5, 1, solid('#2b1d10'))
+    return p
+
+
+def caja_carton():
+    """Caja de cartón vieja, de un bloque completo (para el almacén): cinta café encima y una etiqueta."""
+    p = Prop('caja_carton', 'Caja de cartón', 'Cardboard box', kind='floor', sound='wool', seed=63)
+    carton = kit.cloth('#9c7a4c', weave=0.05, seed=63, fold=0.15)
+    p.box(0.5, 0, 0.5, 15.5, 16, 15.5, carton)              # de 16 px: lo de encima se apoya
+    p.box(0.3, 15.6, 6.5, 15.7, 16.1, 9.5, solid('#7a5a32'))   # la cinta de arriba
+    p.box(0.3, 9, 6.5, 0.5, 15.5, 9.5, solid('#7a5a32'))
+    p.box(15.5, 9, 6.5, 15.7, 15.5, 9.5, solid('#7a5a32'))
+    p.box(4, 5, 0.3, 12, 9, 0.5, solid('#e8e0cc'))             # etiqueta
+    p.box(5, 7.5, 0.2, 11, 8, 0.3, solid('#3a3a3a'))
+    p.box(5, 6, 0.2, 9, 6.5, 0.3, solid('#3a3a3a'))
+    return p
+
+
 def todos():
     return [piano_pared(), tubo_suelo(), puas(), botiquin(), botiquin_vacio(), boca_tobogan(), colchon_brinco(), monitor(), tubo_pared(),
             ganchos()]

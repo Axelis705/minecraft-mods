@@ -107,11 +107,18 @@ public class Botones extends CoreMob {
         return new Vec3(base.getX() + q[0] + 0.5, base.getY() + (piso - 1) * com.coleccionista.mapa.Hotel.ALTO_PISO + 1, base.getZ() + q[1] + 0.5);
     }
 
+    /** Hasta cuándo sigue invisible después de cambiar de piso. */
+    private int invisibleHasta = -1;
+
     @Override
     public void aiStep() {
         super.aiStep();
         if (level().isClientSide || base == null || showcasing()) {
             return;
+        }
+        if (invisibleHasta >= 0 && tickCount >= invisibleHasta) {
+            invisibleHasta = -1;
+            setInvisible(false);
         }
         switch (estado) {
             case PATRULLA -> patrulla();
@@ -122,9 +129,9 @@ public class Botones extends CoreMob {
         }
         // los pasos de porcelana (pesados) y las ruedas del carrito que rechinan
         if (walkDist - walkDistO > 0.01F && tickCount % 9 == 0) {
-            level().playSound(null, blockPosition(), SoundEvents.DEEPSLATE_TILES_STEP, SoundSource.HOSTILE, 1.1F, 0.55F);
+            sonar(SoundEvents.DEEPSLATE_TILES_STEP, OIDO_PASOS, 0.55F);
             if (conCarrito() && tickCount % 18 == 0) {
-                level().playSound(null, blockPosition(), ModRegistry.HOTEL_CARRITO.get(), SoundSource.HOSTILE, 0.8F, 0.9F + random.nextFloat() * 0.2F);
+                sonar(ModRegistry.HOTEL_CARRITO.get(), OIDO_CARRITO, 0.9F + random.nextFloat() * 0.2F);
             }
         }
     }
@@ -150,7 +157,7 @@ public class Botones extends CoreMob {
             estado(Estado.VIO);
             playAction("campana", 32);
             getLookControl().setLookAt(v, 180F, 180F);
-            level().playSound(null, blockPosition(), ModRegistry.HOTEL_TIMBRE.get(), SoundSource.HOSTILE, 2.2F, 1F);
+            sonar(ModRegistry.HOTEL_TIMBRE.get(), OIDO_TIMBRE, 1F);
             Coleccionista.LOGGER.info("COLECCIONISTA_HOTEL botones_vio {}", v.getGameProfile().getName());
         }
     }
@@ -172,7 +179,7 @@ public class Botones extends CoreMob {
             lookAt(p, 30F, 30F);
         }
         if (hace() == 14) {
-            level().playSound(null, blockPosition(), ModRegistry.HOTEL_TIMBRE.get(), SoundSource.HOSTILE, 2.2F, 0.94F);
+            sonar(ModRegistry.HOTEL_TIMBRE.get(), OIDO_TIMBRE, 0.94F);
         }
         if (hace() >= 30) {
             soltarCarrito();
@@ -231,7 +238,7 @@ public class Botones extends CoreMob {
         if (v != null && hace() > 20) {
             presa = v.getUUID();
             sinVer = 0;
-            level().playSound(null, blockPosition(), ModRegistry.HOTEL_TIMBRE.get(), SoundSource.HOSTILE, 2.2F, 1.05F);
+            sonar(ModRegistry.HOTEL_TIMBRE.get(), OIDO_TIMBRE, 1.05F);
             estado(Estado.PERSIGUE);
             return;
         }
@@ -262,7 +269,7 @@ public class Botones extends CoreMob {
         if (v != null) {
             presa = v.getUUID();
             sinVer = 0;
-            level().playSound(null, blockPosition(), ModRegistry.HOTEL_TIMBRE.get(), SoundSource.HOSTILE, 2.2F, 1.05F);
+            sonar(ModRegistry.HOTEL_TIMBRE.get(), OIDO_TIMBRE, 1.05F);
             estado(Estado.PERSIGUE);
         }
     }
@@ -279,7 +286,7 @@ public class Botones extends CoreMob {
             carritoId = c.getId();
         }
         entityData.set(CARRITO, false);
-        level().playSound(null, blockPosition(), SoundEvents.CHAIN_FALL, SoundSource.HOSTILE, 1F, 0.6F);
+        sonar(SoundEvents.CHAIN_FALL, OIDO_PASOS, 0.6F);
     }
 
     private void recogerCarrito(Carrito c) {
@@ -328,12 +335,96 @@ public class Botones extends CoreMob {
         return a.x * b.x + a.z * b.z > -0.2;
     }
 
-    /** (Servidor) Se va por el elevador de servicio a otro piso: aparece en una esquina del pasillo con un "ding". */
-    public void irAPiso(int k) {
+    /**
+     * Qué tan lejos se le oye (bloques), solo en SU piso (29-nov-2026, Axelis: "lo escuchas en otros pisos" y "tienes que estar más cerca de
+     * lo que él te nota"): el carrito y los pasos se oyen desde más lejos de lo que él ve ({@link #vista}), así da tiempo de esconderse.
+     */
+    public static float OIDO_CARRITO = 30F, OIDO_PASOS = 24F, OIDO_TIMBRE = 34F, OIDO_LLEGA = 20F;
+
+    /** Un sonido del Botones que solo oyen los de su piso (con dirección, desde donde está él) y hasta {@code radio} bloques. */
+    private void sonar(net.minecraft.sounds.SoundEvent ev, float radio, float pitch) {
         if (!(level() instanceof ServerLevel l)) {
             return;
         }
-        l.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY() + 1.5, getZ(), 20, 0.4, 1, 0.4, 0.01);
+        var h = net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ev);
+        // (el cliente lo oye hasta 16 x volumen bloques; arriba de 1 no suena más fuerte, solo llega más lejos)
+        float vol = Math.max(1F, radio / 16F);
+        long semilla = random.nextLong();
+        for (ServerPlayer p : l.players()) {
+            if (Math.abs(p.getY() - getY()) > 3.2 || p.distanceToSqr(this) > radio * radio) {
+                continue;
+            }
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(h, SoundSource.HOSTILE, getX(), getY() + 1,
+                    getZ(), vol, pitch, semilla));
+        }
+    }
+
+    /** ¿Alguien lo puede ver ahorita (o ver el punto {@code q} a la altura de su cara)? */
+    private boolean loVen(ServerLevel l, Vec3 q) {
+        for (ServerPlayer p : l.players()) {
+            if (p.isSpectator() || p.distanceToSqr(q) > 48 * 48) {
+                continue;
+            }
+            Vec3 ojo = p.getEyePosition();
+            var hit = l.clip(new net.minecraft.world.level.ClipContext(ojo, q, net.minecraft.world.level.ClipContext.Block.VISUAL,
+                    net.minecraft.world.level.ClipContext.Fluid.NONE, p));
+            if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS || hit.getLocation().distanceToSqr(q) < 0.5) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * (Servidor) Se cambia de piso por el elevador de servicio, SIN que nadie lo vea (29-nov: "vi cómo se tepeó enfrente de mí"): solo si
+     * nadie lo ve donde está y si en el otro piso hay una esquina que nadie ve y lejos de todos (la más lejos). Si no, no se mueve
+     * (lo intentará después). Devuelve si se movió.
+     */
+    public boolean cambiarDePiso(int k) {
+        if (!(level() instanceof ServerLevel l) || base == null) {
+            return false;
+        }
+        if (loVen(l, position().add(0, 1.6, 0)) || loVen(l, position().add(0, 0.5, 0))) {
+            return false;
+        }
+        int antes = piso;
+        piso = Mth.clamp(k, 1, com.coleccionista.mapa.Hotel.PISOS);
+        int mejor = -1;
+        double lejos = -1;
+        for (int i = 0; i < RONDA.length; i++) {
+            Vec3 e = esquina(i);
+            double cerca = Double.MAX_VALUE;
+            for (ServerPlayer p : l.players()) {
+                if (!p.isSpectator() && Math.abs(p.getY() - e.y) < 3.2) {
+                    cerca = Math.min(cerca, p.position().distanceTo(e));
+                }
+            }
+            if (cerca < 20 || loVen(l, e.add(0, 1.6, 0)) || loVen(l, e.add(0, 0.4, 0))) {
+                continue;
+            }
+            if (cerca > lejos) {
+                lejos = cerca;
+                mejor = i;
+            }
+        }
+        if (mejor < 0) {
+            piso = antes;
+            return false;
+        }
+        piso = antes;
+        irAPiso(k, mejor);
+        return true;
+    }
+
+    /** (Servidor) Se va a otro piso, a una esquina al azar (al empezar la partida, cuando todavía no hay nadie en el hotel). */
+    public void irAPiso(int k) {
+        irAPiso(k, random.nextInt(RONDA.length));
+    }
+
+    private void irAPiso(int k, int cual) {
+        if (!(level() instanceof ServerLevel l)) {
+            return;
+        }
         Carrito c = carrito();
         if (c != null) {
             c.discard();
@@ -342,14 +433,17 @@ public class Botones extends CoreMob {
         entityData.set(CARRITO, true);
         presa = null;
         piso = Mth.clamp(k, 1, com.coleccionista.mapa.Hotel.PISOS);
-        esquina = random.nextInt(8);
+        esquina = Math.floorMod(cual, RONDA.length);
         Vec3 e = esquina(esquina);
         getNavigation().stop();
+        // invisible unos instantes: el cliente lo desliza de un piso al otro (atravesando el piso: "apareció medio cuerpo")
+        setInvisible(true);
+        invisibleHasta = tickCount + 8;
         moveTo(e.x, e.y, e.z, random.nextFloat() * 360F, 0F);
         estado(Estado.PATRULLA);
         quietoDesde = tickCount;
         playAction("campana", 32);
-        l.playSound(null, blockPosition(), ModRegistry.HOTEL_TIMBRE.get(), SoundSource.HOSTILE, 3F, 1.2F);
+        sonar(ModRegistry.HOTEL_TIMBRE.get(), OIDO_LLEGA, 1.2F);
         Coleccionista.LOGGER.info("COLECCIONISTA_HOTEL botones_piso {}", piso);
     }
 

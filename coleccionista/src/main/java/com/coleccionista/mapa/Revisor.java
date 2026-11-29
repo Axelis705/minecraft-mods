@@ -676,7 +676,8 @@ public final class Revisor {
                     Forma f = forma(x, y - 1, z);
                     String colgado = p.get(x, y + 1, z);
                     // (una muñeca o un adorno colgado de una cadena también está sostenido)
-                    boolean ok = f.choca() && (f.alto() >= 0.9 || f.mueble() && f.alto() >= 0.5)
+                    // (encima de un mueble solo si su tapa llega casi arriba del bloque: en un cajón de 9 px una botella se ve volando; 29-nov)
+                    boolean ok = f.choca() && f.alto() >= 0.9
                             || colgado != null && (colgado.contains("cadena") || colgado.contains("chain"));
                     if (!ok) {
                         String abajo = p.get(x, y - 1, z);

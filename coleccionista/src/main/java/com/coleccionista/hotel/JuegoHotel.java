@@ -588,14 +588,11 @@ public final class JuegoHotel {
         l.setBlock(p, net.minecraft.world.level.block.Blocks.BARRIER.defaultBlockState(), 2);
         l.setBlock(p.above(), net.minecraft.world.level.block.Blocks.BARRIER.defaultBlockState(), 2);
         int tipo = k == salida ? PuertaHotel.SALIDA : muertes.contains(k) ? PuertaHotel.TRAMPA : PuertaHotel.NORMAL;
-        // la placa de arriba: las trampas dicen "HABITACIÓN MUERTE" (en rojo); las demás, "SERVICIO 7A"
+        // la placa de arriba, igual en todas (letra blanca): "SERVICIO 7A"; en las trampas, en vez del código, "MUERTE" (y nada más las
+        // delata: ni hilo, ni mancha, ni placa chueca; lo pidió Axelis el 29-nov: que pase desapercibida)
         BlockPos placa = Complejo.pos(s, "hotel.serv." + k + ".placa");
         if (placa != null && l.getBlockEntity(placa) instanceof com.coleccionista.bloque.deco.TextoBE tb) {
-            if (tipo == PuertaHotel.TRAMPA) {
-                tb.escribir(0xE8302A, "HABITACIÓN", "MUERTE");
-            } else {
-                tb.escribir(0xD9A93A, "SERVICIO", Hotel.codigo(k));
-            }
+            tb.escribir(BLANCO_PLACA, "SERVICIO", tipo == PuertaHotel.TRAMPA ? "MUERTE" : Hotel.codigo(k));
         }
         // el clóset: piso de concreto (o la boca del tobogán) y vacío hasta el techo
         for (int i = 0; i < 4; i++) {
@@ -610,12 +607,7 @@ public final class JuegoHotel {
                 l.setBlock(c.above(y), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
             }
         }
-        if (tipo == PuertaHotel.SALIDA) {
-            BlockPos c = Complejo.pos(s, "hotel.serv." + k + ".k0");
-            if (c != null) {
-                l.setBlock(c.above(3), Complejo.estado("minecraft:light[level=10]"), 2);
-            }
-        } else if (tipo == PuertaHotel.NORMAL) {
+        if (tipo == PuertaHotel.NORMAL) {
             // trastes: una maleta vieja, papeles, una telaraña
             BlockPos a = Complejo.pos(s, "hotel.serv." + k + ".k2"), b = Complejo.pos(s, "hotel.serv." + k + ".k3");
             String mira = hacia(yaw + 180F);
@@ -1229,6 +1221,11 @@ public final class JuegoHotel {
         }
         if (k == salida) {
             h.abrir(false);
+            // la luz de adentro (el tobogán de colores) se prende hasta que se abre: cerrada no se debe notar nada desde el pasillo
+            BlockPos c0 = Complejo.pos(s, "hotel.serv." + k + ".k0");
+            if (c0 != null) {
+                l.setBlock(c0.above(3), Complejo.estado("minecraft:light[level=10]"), 2);
+            }
             l.playSound(null, h.blockPosition(), ModRegistry.HOTEL_RECHINIDO.get(), SoundSource.BLOCKS, 1.2F, 1.1F);
             cierraPuerta.put(k, ahora(s) + 200);
             later(s, 22, () -> barrera(s, k, false));
@@ -1283,6 +1280,9 @@ public final class JuegoHotel {
         return p != null && !nivel(s).getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
                 new AABB(p).expandTowards(0, 1, 0).inflate(0.1), e -> !e.isSpectator()).isEmpty();
     }
+
+    /** El color de la letra de las placas de las puertas de servicio (todas iguales, también las de la trampa). */
+    private static final int BLANCO_PLACA = 0xE8E2D0;
 
     /** Cuánto pasa desde que se abre la puerta con trampa hasta el disparo (ticks). */
     public static final int DISPARO_TICKS = 16;
@@ -1509,7 +1509,8 @@ public final class JuegoHotel {
             }
         }
         for (Botones b : bs) {
-            if (b.estado() != Botones.Estado.PATRULLA || gente.getOrDefault(b.piso, 0) > 0 && R.nextInt(3) > 0) {
+            // solo se va de un piso donde ya no hay nadie (antes, a veces dejaba a la gente de su piso por el piso más lleno)
+            if (b.estado() != Botones.Estado.PATRULLA || gente.getOrDefault(b.piso, 0) > 0) {
                 continue;
             }
             int mejor = -1, max = 0;
@@ -1524,7 +1525,8 @@ public final class JuegoHotel {
                 }
             }
             if (mejor > 0) {
-                b.irAPiso(mejor);
+                // (sin que nadie lo vea irse ni llegar; si no se puede ahorita, después)
+                b.cambiarDePiso(mejor);
             }
         }
     }
@@ -1756,7 +1758,7 @@ public final class JuegoHotel {
             pistasTexto.add(j);
             pistasTexto.add(j);
         }
-        String[] consejos = {"hotel.p2.muerte", "hotel.p2.juntos", "hotel.p2.escaleras", "hotel.pista.agachate", "hotel.pista.tubo",
+        String[] consejos = {"hotel.p2.juntos", "hotel.p2.escaleras", "hotel.pista.agachate", "hotel.pista.tubo",
                 "hotel.pista.correr", "hotel.pista.timbre", "hotel.pista.cuartos", "hotel.pista.botiquin"};
         List<BlockPos> lugares = new ArrayList<>();
         BlockPos o = Complejo.origen(s, "hotel");

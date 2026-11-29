@@ -534,6 +534,22 @@ def tina():
     return p
 
 
+def buro():
+    """Buró de nogal (29-nov-2026): la mesita de noche junto a las camas, con un cajón y una puertita. Mide un bloque completo para que la
+    lámpara o las velas de encima no floten (el baúl de metal de 9 px las dejaba en el aire). Se abre como cajón."""
+    p = Prop('buro', 'Buró antiguo', 'Antique nightstand', kind='floor', sound='wood', seed=420)
+    m, f, o = nogal(420), nogal(422), oro(421)
+    for x0, z0 in ((1.5, 1.5), (13, 1.5), (1.5, 13), (13, 13)):
+        p.box(x0, 0, z0, x0 + 1.5, 3, z0 + 1.5, m)            # patas torneadas
+    p.box(1.5, 3, 1.5, 14.5, 15, 14.5, m)                     # cuerpo
+    p.box(0.8, 15, 0.8, 15.2, 16, 15.2, m)                    # cubierta (sale un poco)
+    p.box(2.5, 10.5, 1.1, 13.5, 14, 1.5, f)                   # el cajón
+    p.box(7.2, 11.7, 0.6, 8.8, 12.8, 1.1, o)                  # jaladera
+    p.box(2.5, 4, 1.1, 13.5, 9.5, 1.5, f)                     # la puertita de abajo
+    p.box(11.6, 6.2, 0.7, 12.4, 7.4, 1.1, o)
+    return p
+
+
 def todos():
     return [ropero(), reloj_pie(), armadura(), busto(),
             retrato('retrato_dama', 'Retrato de una dama', 'Portrait of a lady', '#1e2a22', '#3a1424', '#c8a890', '#2a1a10', 390),

@@ -19,7 +19,7 @@ estilo t nombre=Ático piso=coleccionista:tablon|coleccionista:losa_tablon pared
 estilo u nombre=Quemado piso=coleccionista:losa_tablon|coleccionista:brasas pared=coleccionista:ladrillo_oscuro zoclo=coleccionista:ladrillo_oscuro luz=6
 mueble B coleccionista:cama_antigua cama
 mueble R coleccionista:ropero doble
-mueble K coleccionista:cajon encima=coleccionista:lampara_mesa[facing={mira}]
+mueble K coleccionista:buro encima=coleccionista:lampara_mesa[facing={mira}]
 mueble M coleccionista:mesa
 mueble S coleccionista:silla mira=mesa
 mueble A coleccionista:sillon doble

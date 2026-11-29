@@ -24,8 +24,8 @@ import org.joml.Vector3f;
  * pica con clic derecho, ver {@link JuegoHotel}); la entidad solo la dibuja y la anima. Mira hacia el pasillo (el frente del modelo, con
  * la manija y la placa, queda de ese lado) y abre hacia adentro del clóset.
  * <p>
- * Según lo que haya detrás (lo decide el servidor en cada partida), se le nota un detalle: las de la trampa tienen un hilo de nylon que
- * sube a la manija, una mancha en el piso y la placa chueca; la de la salida deja pasar luz de colores por abajo.
+ * Por fuera todas se ven iguales (desde el 29-nov-2026): lo que hay detrás (lo decide el servidor en cada partida) no se nota; solo la
+ * placa de arriba de las trampas dice MUERTE en vez del código.
  */
 public class PuertaHotel extends net.minecraft.world.entity.Entity implements Animated {
     /** 0 cerrada, 1 abriéndose (despacio), 2 abierta, 3 abriéndose de golpe, 4 cerrándose (portazo). */
@@ -110,17 +110,7 @@ public class PuertaHotel extends net.minecraft.world.entity.Entity implements An
         super.tick();
         int e = estado(), dt = hace();
         if (level().isClientSide) {
-            // la salida: de vez en cuando, polvito de colores que se cuela por abajo
-            if (tipo() == SALIDA && e == CERRADA && random.nextInt(9) == 0) {
-                Vec3 f = frente(0.25);
-                int[] c = {0xFF3A30, 0xFFD030, 0x40E050, 0x3A8AFF};
-                int k = c[random.nextInt(4)];
-                Vector3f col = new Vector3f((k >> 16 & 255) / 255F, (k >> 8 & 255) / 255F, (k & 255) / 255F);
-                double lado = (random.nextDouble() - 0.5) * 0.8;
-                double r = Math.toRadians(getYRot());
-                level().addParticle(new DustParticleOptions(col, 0.6F), f.x + Math.cos(r) * lado, getY() + 0.04, f.z + Math.sin(r) * lado,
-                        0, 0.01, 0);
-            }
+            // (antes la salida soltaba polvito de colores por abajo: ya no, no se debe notar desde afuera; pedido de Axelis, 29-nov)
             return;
         }
         if (e == ABRIENDO && dt >= TICKS_ABRIR || e == DE_GOLPE && dt >= TICKS_GOLPE) {
@@ -164,12 +154,11 @@ public class PuertaHotel extends net.minecraft.world.entity.Entity implements An
     public void axPose(AnimHost h, Pose pose, float pt) {
         Geo geo = h.geo();
         int t = tipo();
-        pose.hide(geo.bone("hilo"), t != TRAMPA);
-        pose.hide(geo.bone("mancha"), t != TRAMPA);
-        pose.hide(geo.bone("luz"), t != SALIDA || estado() != CERRADA);
-        if (t == TRAMPA) {
-            pose.addRot(geo.bone("placa"), 0, 0, 11F * (float) Math.PI / 180F);
-        }
+        // todas las puertas se ven iguales por fuera (el único cambio es la placa de arriba de la trampa, que dice MUERTE): ni hilo, ni
+        // mancha, ni placa chueca, ni luz de colores por abajo
+        pose.hide(geo.bone("hilo"), true);
+        pose.hide(geo.bone("mancha"), true);
+        pose.hide(geo.bone("luz"), true);
     }
 
     // ------------------------------------------------------------------ como entidad

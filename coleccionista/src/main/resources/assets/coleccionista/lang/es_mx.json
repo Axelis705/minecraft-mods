@@ -143,7 +143,7 @@
   "coleccionista.voz.hotel.risa": "Je, je…",
   "coleccionista.voz.hotel_ascensor.tranquilos": "Tranquilos. Solo es un hotel viejo… muy viejo.",
   "coleccionista.voz.hotel_ascensor.salida": "Hay una sola salida. Está detrás de una puerta de servicio.",
-  "coleccionista.voz.hotel_ascensor.puertas": "Algunas puertas dicen MUERTE. Créanles.",
+  "coleccionista.voz.hotel_ascensor.puertas": "Hay muchas puertas de servicio. Abran con cuidado.",
   "coleccionista.voz.hotel_ascensor.notas": "Los que estuvieron antes dejaron notas en las paredes. Ninguna lo dice todo… júntenlas.",
   "coleccionista.voz.hotel_ascensor.timbre": "Si oyen un timbre… corran. Mi botones no sabe jugar suave.",
   "coleccionista.voz.hotel_ascensor.ratas": "Las ratas de cuerda muerden. Al bajar, tomen la tubería que les dejé.",
@@ -1844,5 +1844,8 @@
   "coleccionista.hotel.chat.ayuda2": "Otro regalo: la puerta buena lleva la letra con la que empieza \"%s\".",
   "coleccionista.hotel.chat.ayuda3": "El último: la salida está más arriba del piso %s… y más abajo del piso %s.",
   "coleccionista.hotel.chat.ayuda3b": "El último: la salida está más abajo del piso %s.",
-  "coleccionista.hotel.chat.ayuda3c": "El último: la salida está más arriba del piso %s."
+  "coleccionista.hotel.chat.ayuda3c": "El último: la salida está más arriba del piso %s.",
+  "block.coleccionista.caja_madera": "Caja de madera",
+  "block.coleccionista.caja_carton": "Caja de cartón",
+  "block.coleccionista.buro": "Buró antiguo"
 }

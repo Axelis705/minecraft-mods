@@ -194,7 +194,9 @@ final class Amueblar {
         switch (c.tipo) {
             case "habitacion" -> {
                 cama("cama_antigua");
-                if (piso("cajon", true)) {
+                // (la lámpara en una mesa: encima del cajón de 9 px se veía flotando)
+                piso("cajon", false);
+                if (piso("mesa", true)) {
                     encima("lampara_mesa");
                 }
                 alto("ropero");
@@ -207,7 +209,9 @@ final class Amueblar {
             case "suite" -> {
                 cama("cama_antigua");
                 cama("cama_antigua");
-                if (piso("cajon", true)) {
+                // (la lámpara en una mesa: encima del cajón de 9 px se veía flotando)
+                piso("cajon", false);
+                if (piso("mesa", true)) {
                     encima("lampara_mesa");
                 }
                 alto("sillon");
@@ -261,7 +265,8 @@ final class Amueblar {
                 piso("barril", false);
                 piso("barril", false);
                 piso("maleta", false);
-                if (piso("cajon", true)) {
+                piso("cajon", false);
+                if (piso("caja_madera", true)) {
                     encima("botella");
                 }
                 bloque("estante_archivo", 2);
@@ -283,7 +288,8 @@ final class Amueblar {
                 piso("silla", false);
                 piso("silla", false);
                 piso("barril", false);
-                if (piso("cajon", true)) {
+                piso("cajon", false);
+                if (piso("caja_madera", true)) {
                     encima("botella");
                 }
                 suelo("mancha");
@@ -337,7 +343,8 @@ final class Amueblar {
                 piso("camilla", false);
                 piso("camilla", false);
                 piso("silla_ruedas", false);
-                if (piso("cajon", true)) {
+                piso("cajon", false);
+                if (piso("mesa", true)) {
                     encima("botella");
                 }
                 pared("lavabo", 1);

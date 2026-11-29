@@ -234,7 +234,7 @@ final class MansionCuartos {
         // el aparador y las vitrinas contra los muros
         t.alto(x0, y, 4, "vitrina", "east");
         t.alto(x0, y, 8, "vitrina", "east");
-        t.deco(x0, y, 6, "cajon", "east");
+        t.deco(x0, y, 6, "buro", "east");
         t.set(x0, y + 1, 6, C + "vela");
         t.alto(x1, y, 14, "reloj_pie", "west");
         t.deco(x0, y + 3, 6, "retrato_dama", "east");
@@ -266,7 +266,7 @@ final class MansionCuartos {
         t.deco(40, y, z1 - 1, "silla", "south");
         t.deco(x1, y, 17, "cofre_boveda", "west");
         t.alto(x1, y, 19, "maniqui", "west");
-        t.deco(x1, y, 20, "cajon", "west");
+        t.deco(x1, y, 20, "caja_madera", "west");
         t.set(x1, y + 1, 20, C + "cajon[facing=west]");
         t.set(x0 + 1, y + 2, 16, C + "argolla[facing=south]");
         t.set(x0 + 2, y + 2, 16, C + "argolla[facing=south]");
@@ -538,9 +538,9 @@ final class MansionCuartos {
         tapete(t, 10, 4, 15, 9, PA);
         // la cama con dosel (cabecera al este), burós con lámparas, roperos, tocador, sillón frente a la chimenea
         camaDosel(t, x1, y, 6, "east", true);
-        t.deco(x1, y, 4, "cajon", "west");
+        t.deco(x1, y, 4, "buro", "west");
         t.set(x1, y + 1, 4, C + "lampara_mesa");
-        t.deco(x1, y, 9, "cajon", "west");
+        t.deco(x1, y, 9, "buro", "west");
         t.set(x1, y + 1, 9, C + "lampara_mesa");
         t.alto(12, y, z0, "ropero", "south");
         t.alto(13, y, z0, "ropero", "south");
@@ -570,7 +570,7 @@ final class MansionCuartos {
         t.deco(13, y, 20, "caballito", "west");
         t.set(x1, y, 15, C + "cama_antigua[facing=east,part=head]");
         t.set(x1 - 1, y, 15, C + "cama_antigua[facing=east,part=foot]");
-        t.deco(x1, y, 17, "cofre_boveda", "west");
+        t.deco(x1, y, 17, "caja_madera", "west");
         for (int[] m : new int[][] {{7, 16}, {8, 21}, {12, 17}, {14, 19}, {9, 15}, {11, 22}, {6, 19}}) {
             t.set(m[0], y, m[1], C + "muneca[facing=north]");
         }
@@ -641,7 +641,7 @@ final class MansionCuartos {
         int y = PA + 1, x0 = HX1 + 2, x1 = X1 - 1, z0 = 14, z1 = BZ0 - 2;
         paredes(t, x0, z0, x1, z1, y, ATI - 2, C + "papel_azul", true);
         camaDosel(t, x1, y, 17, "east", false);
-        t.deco(x1, y, 16, "cajon", "west");
+        t.deco(x1, y, 16, "buro", "west");
         t.set(x1, y + 1, 16, C + "vela");
         t.alto(x0, y, 15, "ropero", "east");
         t.alto(x0, y, 21, "maniqui", "east");
@@ -674,7 +674,7 @@ final class MansionCuartos {
             t.set(x1, y, z, C + "telon");
             t.set(x1, y + 1, z, z == 42 ? C + "telon" : "air");
         }
-        t.deco(x0, y, 44, "cajon", "east");
+        t.deco(x0, y, 44, "buro", "east");
         t.deco(x0, y, 45, "cajon", "east");
         t.set(x0, y + 1, 44, C + "papeles");
         t.deco(x0, y + 2, 46, "espejo", "east");
@@ -727,7 +727,7 @@ final class MansionCuartos {
         for (int x = 36; x <= 42; x += 3) {
             t.set(x, y, 40, C + "catre[facing=north,part=head]");
             t.set(x, y, 41, C + "catre[facing=north,part=foot]");
-            t.deco(x + 1, y, 40, "cajon", "south");
+            t.deco(x + 1, y, 40, "buro", "south");
             t.set(x + 1, y + 1, 40, C + "vela");
         }
         t.deco(x0, y, 47, "lavabo", "east");
@@ -772,7 +772,9 @@ final class MansionCuartos {
                     int h = 1 + Math.floorMod(x * 31 + z * 17, 3);
                     for (int yy = y; yy < y + h; yy++) {
                         if (t.p.vacio(x, yy, z)) {
-                            t.set(x, yy, z, (x + z + yy) % 3 == 0 ? C + "barril[facing=north]" : C + "cajon[facing=" + (z % 2 == 0 ? "north" : "east") + "]");
+                            // abajo van cajas de madera (de un bloque completo: lo de encima se apoya); el cajón de metal (9 px) solo hasta arriba
+                            t.set(x, yy, z, (x + z + yy) % 3 == 0 ? C + "barril[facing=north]"
+                                    : C + (yy == y + h - 1 ? "cajon" : "caja_madera") + "[facing=" + (z % 2 == 0 ? "north" : "east") + "]");
                         }
                     }
                 }
@@ -819,7 +821,7 @@ final class MansionCuartos {
         // los cuartos de las torres a la altura del ático: cajas, telarañas, un retrato
         for (boolean este : new boolean[] {false, true}) {
             int x = este ? t.e(7) : 7;
-            t.set(x, y, -4, C + "cajon[facing=south]");
+            t.set(x, y, -4, C + "caja_madera[facing=south]");
             t.set(x, y + 1, -4, C + "cajon[facing=south]");
             t.p.pegarArriba(x, ATI + 5, -1, C + "telarana");
             esc(t, este ? t.e(6) : 6, y, -1);
@@ -947,7 +949,7 @@ final class MansionCuartos {
                     continue;
                 }
                 for (int yy = y; yy <= y + 2; yy++) {
-                    t.set(x, yy, z, (z + yy) % 3 == 0 ? C + "barril[facing=north]" : C + "cajon[facing=east]");
+                    t.set(x, yy, z, (z + yy) % 3 == 0 ? C + "barril[facing=north]" : C + (yy == y + 2 ? "cajon" : "caja_madera") + "[facing=east]");
                 }
             }
         }
@@ -1018,7 +1020,7 @@ final class MansionCuartos {
             }
             t.set(42, y, z, C + "barril[facing=west]");
         }
-        t.set(36, y, 41, C + "cajon[facing=south]");
+        t.set(36, y, 41, C + "caja_madera[facing=south]");
         t.set(37, y, 41, C + "cajon[facing=south]");
         t.set(36, y + 1, 41, C + "cajon[facing=south]");
         t.set(38, PB - 2, 45, C + "farol");

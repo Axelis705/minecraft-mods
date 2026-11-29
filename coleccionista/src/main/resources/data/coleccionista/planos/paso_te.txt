@@ -1,7 +1,7 @@
 # Un pasillo hacia adelante (lo arma herramientas/mapas/pasos_plano.py; lo lee Casa.java). Cada letra, una columna de bloques.
 mueble V coleccionista:vitrina doble
 mueble C coleccionista:candelabro doble
-mueble K coleccionista:cajon encima=coleccionista:muneca[facing={mira}]
+mueble K coleccionista:caja_madera encima=coleccionista:muneca[facing={mira}]
 mueble O coleccionista:barril
 mueble x coleccionista:craneo
 mueble z coleccionista:zapatos

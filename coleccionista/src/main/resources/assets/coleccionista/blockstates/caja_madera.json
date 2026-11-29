@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "coleccionista:block/caja_madera"
+  },
+  "facing=east": {
+   "model": "coleccionista:block/caja_madera",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "coleccionista:block/caja_madera",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "coleccionista:block/caja_madera",
+   "y": 270
+  }
+ }
+}

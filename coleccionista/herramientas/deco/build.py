@@ -594,6 +594,10 @@ def catalogo():
     for p in props_salas.todos():
         prop(p)
     # el hotel del capítulo 1 y su sala de espera (el colchón rebota)
+    # cajas de un bloque completo que se pueden abrir (como el cajón): para apilar y para el almacén del hotel
+    prop(props_hotel.caja_madera(), {'cajon': True})
+    prop(props_hotel.caja_carton(), {'cajon': True})
+    prop(props_mansion.buro(), {'cajon': True})
     for p in props_hotel.todos():
         prop(p, {'brinco': True} if p.id == 'colchon_brinco' else None)
     con_apagado(props_hotel.aplique(True), props_hotel.aplique(False), {'parpadeo': True})

@@ -389,7 +389,7 @@ public final class Circuito {
         p.set(49, 1, 114, C + "caballito[facing=west]");
         p.set(49, 1, 124, C + "maniqui[facing=west,half=lower]");
         p.set(49, 2, 124, C + "maniqui[facing=west,half=upper]");
-        p.set(49, 1, 125, C + "cajon[facing=west]");
+        p.set(49, 1, 125, C + "caja_madera[facing=west]");
         p.set(49, 2, 125, C + "muneca[facing=west]");
         // retratos de niñas y relojes (arriba de la cabeza: nadie se pega con ellos), telarañas en las esquinas
         p.set(OSC_X0, 3, 113, C + "retrato_nina[facing=east]");

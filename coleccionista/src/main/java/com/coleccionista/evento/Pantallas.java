@@ -231,7 +231,7 @@ public final class Pantallas {
         List<Frase> l = new ArrayList<>();
         l.add(new Frase("tranquilos", 105, null, 1F));
         l.add(new Frase("salida", 115, null, 1F));
-        l.add(new Frase("puertas", 85, null, 1F));
+        l.add(new Frase("puertas", 105, null, 1F));
         l.add(new Frase("notas", 165, null, 1F));
         l.add(new Frase("timbre", 120, null, 1F));
         l.add(new Frase("ratas", 130, null, 1F));
