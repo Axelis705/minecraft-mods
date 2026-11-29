@@ -232,6 +232,15 @@ public final class HotelPisos {
                 p.set(x, y0 + 3, z, "light[level=10]");
             }
         }
+        // los cubos de escalera: luz en los dos descansos de cada cubo
+        for (int[] q : new int[][] {{12, 13}, {13, 20}, {51, 28}, {52, 35}}) {
+            for (int y = y0 + 3; y >= y0 + 2; y--) {
+                if (p.vacio(q[0], y, q[1])) {
+                    p.set(q[0], y, q[1], "light[level=11]");
+                    break;
+                }
+            }
+        }
         for (Cuarto c : cuartos) {
             int cx = (c.x0 + c.x1) / 2, cz = (c.z0 + c.z1) / 2;
             for (int y = y0 + 3; y <= y0 + 4; y++) {

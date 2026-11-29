@@ -74,9 +74,11 @@ public class TextoRenderer implements BlockEntityRenderer<TextoBE> {
             float x = -font.width(t) / 2F, y = y0 + i * lh;
             if (estilo.equals("rayon")) {
                 font.drawInBatch(t, x + 0.7F, y + 0.7F, 0xFF1C1914, false, ps.last().pose(), buf, Font.DisplayMode.POLYGON_OFFSET, 0, light);
-                ps.translate(0, 0, -0.4F);
+                // (la separación entre la sombra y el trazo, siempre la misma en bloques: con letra grande se metía en la pared)
+                float sep = 0.4F / tam;
+                ps.translate(0, 0, -sep);
                 font.drawInBatch(t, x, y, color, false, ps.last().pose(), buf, Font.DisplayMode.POLYGON_OFFSET, 0, light);
-                ps.translate(0, 0, 0.4F);
+                ps.translate(0, 0, sep);
             } else {
                 font.drawInBatch(t, x, y, color, false, ps.last().pose(), buf, Font.DisplayMode.POLYGON_OFFSET, 0, light);
             }

@@ -195,7 +195,7 @@ public final class PruebaHotel {
             BlockPos p = m(k);
             if (p != null) {
                 double r = Math.toRadians(Complejo.yaw(k)), fx = -Math.sin(r), fz = Math.cos(r);
-                t.lookFrom(p.getX() + 0.5 + fx * 2.6, p.getY() - 2, p.getZ() + 0.5 + fz * 2.6, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5);
+                t.lookFrom(p.getX() + 0.5 + fx * 1.8, p.getY() - 2, p.getZ() + 0.5 + fz * 1.8, p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5);
             }
         });
         t.photo("h07_puerta_salida", 1500, () -> mirarPuerta(t, JuegoHotel.puertaDe(false), -0.5, 1.8));
