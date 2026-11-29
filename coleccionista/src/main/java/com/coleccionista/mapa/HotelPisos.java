@@ -1075,6 +1075,10 @@ public final class HotelPisos {
                     continue;
                 }
                 String mira = NOMBRE[opuesto(i)];
+                if (cercaDeLetrero(p, x, y0, z)) {
+                    // (nada junto a los letreros: un cuadro o un aplique al lado los tapaba)
+                    break;
+                }
                 int h = Math.floorMod(x * 7 + z * 11 + f * 5, 97);
                 if (h % 9 == 0 && "air".equals(p.get(x, y0 + 3, z)) && "air".equals(p.get(x, y0 + 2, z))) {
                     p.set(x, y0 + 3, z, C + "aplique[facing=" + mira + ",encendida=true,falla=" + (h % 4 == 0) + "]");
@@ -1086,6 +1090,22 @@ public final class HotelPisos {
                 break;
             }
         }
+    }
+
+    /** ¿Hay un letrero (placa, pintado), una tubería o una puerta de servicio a dos casillas o menos, a la altura de la vista? */
+    static boolean cercaDeLetrero(Plano p, int x, int y0, int z) {
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                for (int y = y0 + 1; y <= y0 + 4; y++) {
+                    String s = p.get(x + dx, y, z + dz);
+                    if (s != null && (s.startsWith(C + "placa") || s.startsWith(C + "rayon") || s.startsWith(C + "tubo_pared")
+                            || s.equals("minecraft:barrier"))) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 
     /** ¿Es una pared firme (un bloque lleno, no aire ni puerta ni mueble)? */
