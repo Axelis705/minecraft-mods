@@ -182,7 +182,8 @@ function jugador(img) {
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.needsUpdate = true;
   const mat = new THREE.MeshLambertMaterial({ map: tex, alphaTest: 0.5 });
-  const mat2 = new THREE.MeshLambertMaterial({ map: tex, alphaTest: 0.5, side: THREE.DoubleSide });
+  // la segunda capa es translúcida como en Minecraft (hay skins de "slime" con la capa de afuera medio transparente: se ve lo de adentro)
+  const mat2 = new THREE.MeshLambertMaterial({ map: tex, alphaTest: 0.02, transparent: true, depthWrite: false, side: THREE.DoubleSide });
   // ¿brazos delgados? (en las skins de 3 px esa columna queda vacía)
   const cv = document.createElement('canvas');
   cv.width = 64; cv.height = 64;
