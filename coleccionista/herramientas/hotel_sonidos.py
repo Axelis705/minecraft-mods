@@ -5,11 +5,13 @@
 - carrito.ogg    el carrito de maletas rodando: retumbo grave de ruedas de madera, la rueda floja y un crujido (sin chillidos)
 - cuerda.ogg     la cuerda de la rata de juguete: el trinquete que hace clic-clic-clic
 - chillido.ogg   el chillido de la rata (metálico, de juguete)
-- rechinido.ogg  la puerta de servicio que se abre despacio: bisagra oxidada que rechina a tirones
+- puerta.ogg     la puerta de servicio que se abre despacio (29-nov-2026: antes rechinaba y era muy molesto): la manija de metal, el
+                 pestillo que se suelta, la hoja pesada que se mueve con un soplo grave y el tope suave al final
+- cuarto_abre.ogg / cuarto_cierra.ogg  las puertas de madera de los cuartos: la perilla, el pestillo y el golpe suave al cerrar
 - tobogan.ogg    la caída por el tubo de colores: el viento que zumba, el plástico que retumba y un "¡boing!" al final
 - reloj.ogg      el tic de un reloj de péndulo viejo (los últimos 30 segundos; el juego lo alterna con un tono más grave: tic-tac)
 
-Uso: python3 herramientas/hotel_sonidos.py  (necesita ffmpeg con libvorbis)
+Uso: python3 herramientas/hotel_sonidos.py [nombre ...]  (sin nombres, todos; necesita ffmpeg con libvorbis)
 """
 import os
 import sys
@@ -88,20 +90,71 @@ def chillido():
     return normal(bp(x, 900, 9000), 0.8)
 
 
-def rechinido():
-    tt = t_(1.8)
+def golpecito(tt, t0, f, decae, a):
+    """Un golpe de madera o metal: un seno que se apaga rápido (con su ataque de ruido)."""
     x = np.zeros_like(tt)
-    # a tirones: tres chirridos de bisagra con la frecuencia que sube y baja (stick-slip)
-    for t0, dur, f0 in ((0.0, 0.35, 380), (0.45, 0.55, 520), (1.05, 0.6, 430)):
-        m = (tt >= t0) & (tt < t0 + dur)
-        k = (tt[m] - t0) / dur
-        f = f0 * (1 + 0.35 * np.sin(np.pi * k * 1.3)) * (1 + 0.04 * np.sign(np.sin(2 * np.pi * 23 * tt[m])))
-        fase = 2 * np.pi * np.cumsum(f) / SR
-        sierra = 2 * ((fase / (2 * np.pi)) % 1) - 1
-        env = np.sin(np.pi * k) ** 0.5
-        x[m] += (sierra * 0.6 + np.sin(fase * 3) * 0.25) * env
-    x += lp(R.randn(len(tt)), 400) * 0.03
-    return normal(eco(bp(x, 200, 6000), 0.9, 0.25, 3000))
+    m = tt >= t0
+    k = tt[m] - t0
+    x[m] = np.sin(2 * np.pi * f * k) * np.exp(-k * decae) * a
+    return x
+
+
+def puerta():
+    """La puerta de servicio (metal pesado, bisagras aceitadas): clac de la manija, el pestillo, la hoja que se mueve con un soplo grave
+    (sin chirridos: nada arriba de 1 kHz que dure) y el tope suave. Dura lo que la animación (1.6 s)."""
+    r = np.random.RandomState(4242)
+    tt = t_(1.75)
+    x = np.zeros_like(tt)
+    # la manija: un clac corto y apagado
+    x += bp(r.randn(len(tt)), 900, 4000) * np.exp(-tt * 180) * 0.35
+    x += golpecito(tt, 0.0, 1150, 90, 0.18)
+    # el pestillo que se suelta: un tunc grave
+    x += golpecito(tt, 0.07, 140, 32, 0.8) + golpecito(tt, 0.07, 310, 55, 0.3)
+    m = tt >= 0.07
+    x[m] += lp(r.randn(m.sum()), 700) * np.exp(-(tt[m] - 0.07) * 60) * 0.35
+    # la hoja moviéndose: un soplo grave que crece y se va (aire empujado) y un zumbido muy bajo de la bisagra, liso
+    sw = (tt >= 0.18) & (tt < 1.5)
+    k = (tt[sw] - 0.18) / 1.32
+    env = np.sin(np.pi * k) ** 2
+    x[sw] += lp(r.randn(sw.sum()), 260 + 200 * env) * env * 0.55
+    f = 72 * (1 + 0.03 * np.sin(2 * np.pi * 1.7 * tt[sw]))
+    x[sw] += np.sin(2 * np.pi * np.cumsum(f) / SR) * env * 0.12
+    # el tope: la hoja llega y descansa (un golpe sordo y un temblor de metal muy bajito)
+    x += golpecito(tt, 1.5, 110, 26, 0.55) + golpecito(tt, 1.5, 230, 40, 0.2)
+    m = tt >= 1.5
+    x[m] += bp(r.randn(m.sum()), 200, 1200) * np.exp(-(tt[m] - 1.5) * 35) * 0.15
+    return normal(eco(lp(x, 4500), 0.7, 0.18, 2200), 0.9)
+
+
+def cuarto_abre():
+    """La puerta de madera de un cuarto al abrirse: la perilla que gira (dos clics chiquitos), el pestillo de madera y un soplo corto."""
+    r = np.random.RandomState(4343)
+    tt = t_(0.7)
+    x = np.zeros_like(tt)
+    for t0, a in ((0.0, 0.25), (0.045, 0.18)):
+        m = tt >= t0
+        x[m] += bp(r.randn(m.sum()), 1800, 6000) * np.exp(-(tt[m] - t0) * 420) * a
+    x += golpecito(tt, 0.09, 520, 70, 0.55) + golpecito(tt, 0.09, 860, 95, 0.25) + golpecito(tt, 0.09, 180, 45, 0.35)
+    sw = (tt >= 0.12) & (tt < 0.62)
+    k = (tt[sw] - 0.12) / 0.5
+    x[sw] += lp(r.randn(sw.sum()), 380) * np.sin(np.pi * k) ** 2 * 0.4
+    return normal(eco(x, 0.5, 0.15, 2500), 0.85)
+
+
+def cuarto_cierra():
+    """La puerta de madera de un cuarto al cerrarse: el soplo, el golpe suave del marco y el pestillo que entra."""
+    r = np.random.RandomState(4444)
+    tt = t_(0.7)
+    x = np.zeros_like(tt)
+    sw = tt < 0.2
+    k = tt[sw] / 0.2
+    x[sw] += lp(r.randn(sw.sum()), 420) * np.sin(np.pi * k) ** 2 * 0.35
+    x += golpecito(tt, 0.2, 95, 30, 0.8) + golpecito(tt, 0.2, 340, 60, 0.35) + golpecito(tt, 0.2, 610, 90, 0.15)
+    m = tt >= 0.2
+    x[m] += lp(r.randn(m.sum()), 900) * np.exp(-(tt[m] - 0.2) * 70) * 0.3
+    m = tt >= 0.24
+    x[m] += bp(r.randn(m.sum()), 1500, 5000) * np.exp(-(tt[m] - 0.24) * 380) * 0.22
+    return normal(eco(x, 0.5, 0.15, 2500), 0.85)
 
 
 def tobogan():
@@ -135,10 +188,15 @@ def reloj():
     return normal(eco(clic + madera + golpe, 0.35, 0.18, 4000))
 
 
+TODOS = (('timbre', timbre), ('carrito', carrito), ('cuerda', cuerda), ('chillido', chillido), ('tobogan', tobogan), ('reloj', reloj),
+         ('puerta', puerta), ('cuarto_abre', cuarto_abre), ('cuarto_cierra', cuarto_cierra))
+
+
 def main():
-    for nombre, f in (('timbre', timbre), ('carrito', carrito), ('cuerda', cuerda), ('chillido', chillido), ('rechinido', rechinido),
-                      ('tobogan', tobogan), ('reloj', reloj)):
-        guardar(nombre, f())
+    pedidos = set(sys.argv[1:])
+    for nombre, f in TODOS:
+        if not pedidos or nombre in pedidos:
+            guardar(nombre, f())
 
 
 if __name__ == '__main__':

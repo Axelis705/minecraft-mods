@@ -359,11 +359,13 @@ public final class HotelPisos {
                 }
             }
         }
-        // la puerta (de madera oscura, completa: abajo y arriba) y la placa con el número del lado del pasillo
+        // la puerta (la nuestra, de madera con tableros, que gira despacio; la bisagra a un lado u otro según el cuarto) y la placa con el
+        // número del lado del pasillo
         String mira = NOMBRE[c.dir];
+        String bisagra = Math.floorMod(c.px * 7 + c.pz * 3, 2) == 0 ? "left" : "right";
         p.set(c.px, y0, c.pz, C + t.piso());
-        p.set(c.px, y0 + 1, c.pz, "minecraft:dark_oak_door[facing=" + mira + ",half=lower,hinge=left,open=false]");
-        p.set(c.px, y0 + 2, c.pz, "minecraft:dark_oak_door[facing=" + mira + ",half=upper,hinge=left,open=false]");
+        p.set(c.px, y0 + 1, c.pz, C + "puerta_cuarto[facing=" + mira + ",half=lower,hinge=" + bisagra + ",open=false]");
+        p.set(c.px, y0 + 2, c.pz, C + "puerta_cuarto[facing=" + mira + ",half=upper,hinge=" + bisagra + ",open=false]");
         int ax = c.px + DIR[c.dir][0], az = c.pz + DIR[c.dir][1];
         String texto = switch (c.tipo) {
             case "salon" -> "SALÓN";
@@ -582,7 +584,8 @@ public final class HotelPisos {
     /** ¿Es una pared firme (un bloque lleno, no aire ni puerta ni mueble)? */
     static boolean pared(Plano p, int x, int y, int z) {
         String s = p.get(x, y, z);
-        if (s == null || s.equals("air") || s.contains("door") || s.contains("puerta") || s.contains("barrier") || s.startsWith("light")) {
+        if (s == null || s.equals("air") || s.equals(APARTADO) || s.contains("door") || s.contains("puerta") || s.contains("barrier")
+                || s.startsWith("light")) {
             return false;
         }
         String id = s.contains("[") ? s.substring(0, s.indexOf('[')) : s;

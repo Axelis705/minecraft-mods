@@ -68,6 +68,7 @@ public final class Deco {
     public static BlockEntityType<CajonBE> CAJON_BE;
     public static BlockEntityType<TextoBE> TEXTO_BE;
     public static BlockEntityType<RejaBE> REJA_BE;
+    public static BlockEntityType<BatienteBE> BATIENTE_BE;
 
     private Deco() {
     }
@@ -151,6 +152,7 @@ public final class Deco {
             case "barrotes" -> d.flag("alto") ? new DecoBarandal(p.noOcclusion()) : new IronBarsBlock(p.noOcclusion());
             case "puerta" -> new DoorBlock(p.noOcclusion(), BlockSetType.IRON);
             case "reja" -> new DecoReja(p.noOcclusion(), d.flag("ascensor"));
+            case "batiente" -> new DecoBatiente(p.noOcclusion());
             case "capas" -> new DecoCapas(p.noOcclusion());
             case "cadena" -> new net.minecraft.world.level.block.ChainBlock(p.noOcclusion());
             case "trampilla" -> new net.minecraft.world.level.block.TrapDoorBlock(p.noOcclusion(), BlockSetType.IRON);
@@ -200,6 +202,9 @@ public final class Deco {
             h.register(new ResourceLocation(Coleccionista.MODID, "texto"), TEXTO_BE);
             REJA_BE = BlockEntityType.Builder.of(RejaBE::new, BLOCKS.values().stream().filter(b -> b instanceof DecoReja).toArray(Block[]::new)).build(null);
             h.register(new ResourceLocation(Coleccionista.MODID, "reja"), REJA_BE);
+            BATIENTE_BE = BlockEntityType.Builder.of(BatienteBE::new, BLOCKS.values().stream().filter(b -> b instanceof DecoBatiente)
+                    .toArray(Block[]::new)).build(null);
+            h.register(new ResourceLocation(Coleccionista.MODID, "batiente"), BATIENTE_BE);
         });
         e.register(Registries.CREATIVE_MODE_TAB, h -> h.register(new ResourceLocation(Coleccionista.MODID, "deco"),
                 CreativeModeTab.builder().title(Component.translatable("itemGroup.coleccionista.deco"))

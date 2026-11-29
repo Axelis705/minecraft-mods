@@ -146,8 +146,18 @@ public final class ModRegistry {
             () -> SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation(Coleccionista.MODID, "hotel_cuerda")));
     public static final net.minecraftforge.registries.RegistryObject<SoundEvent> HOTEL_CHILLIDO = SOUNDS.register("hotel_chillido",
             () -> SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation(Coleccionista.MODID, "hotel_chillido")));
-    public static final net.minecraftforge.registries.RegistryObject<SoundEvent> HOTEL_RECHINIDO = SOUNDS.register("hotel_rechinido",
-            () -> SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation(Coleccionista.MODID, "hotel_rechinido")));
+    /** La puerta de servicio al abrirse (29-nov-2026: antes rechinaba; ahora la manija, el pestillo y la hoja pesada, suave). */
+    public static final net.minecraftforge.registries.RegistryObject<SoundEvent> HOTEL_PUERTA = SOUNDS.register("hotel_puerta",
+            () -> SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation(Coleccionista.MODID, "hotel_puerta")));
+    /** Las puertas de los cuartos (los usa su tipo de bloque desde que se crea, por eso son objetos fijos y no se crean al registrar). */
+    public static final SoundEvent CUARTO_ABRE = SoundEvent.createVariableRangeEvent(
+            new net.minecraft.resources.ResourceLocation(Coleccionista.MODID, "hotel_cuarto_abre"));
+    public static final SoundEvent CUARTO_CIERRA = SoundEvent.createVariableRangeEvent(
+            new net.minecraft.resources.ResourceLocation(Coleccionista.MODID, "hotel_cuarto_cierra"));
+    public static final net.minecraftforge.registries.RegistryObject<SoundEvent> HOTEL_CUARTO_ABRE = SOUNDS.register("hotel_cuarto_abre",
+            () -> CUARTO_ABRE);
+    public static final net.minecraftforge.registries.RegistryObject<SoundEvent> HOTEL_CUARTO_CIERRA = SOUNDS.register("hotel_cuarto_cierra",
+            () -> CUARTO_CIERRA);
     public static final net.minecraftforge.registries.RegistryObject<SoundEvent> HOTEL_TOBOGAN = SOUNDS.register("hotel_tobogan",
             () -> SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation(Coleccionista.MODID, "hotel_tobogan")));
     public static final net.minecraftforge.registries.RegistryObject<SoundEvent> HOTEL_DISPARO = SOUNDS.register("hotel_disparo",

@@ -452,14 +452,17 @@ public final class Revisor {
             if (x < x0 || x > x1 || z < z0 || z > z1 || y < yMin || y > yMax) {
                 continue;
             }
-            // un hoyo: alrededor (los cuatro lados) se está un bloque más arriba
+            // un hoyo: alrededor (los cuatro lados) el PISO está un bloque más arriba (un rincón entre muebles, como una cama, una mesa y
+            // un baúl, no es un hoyo: ahí se baja de los muebles al piso)
             int altos = 0;
             for (int[] d : new int[][] {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
-                if (alcanzado.contains(Plano.key(x + d[0], y + 1, z + d[1]))) {
+                Forma f = forma(x + d[0], y, z + d[1]);
+                if (alcanzado.contains(Plano.key(x + d[0], y + 1, z + d[1])) && f.alto() >= 1 && !f.mueble()) {
                     altos++;
                 }
             }
-            if (altos >= 3 && !forma(x, y + 1, z).choca() && !forma(x, y - 1, z).escalon()) {
+            // (si en la casilla hay algo encima del piso, como una cama, no es un hoyo: se está parado encima de eso)
+            if (altos >= 3 && !forma(x, y, z).choca() && !forma(x, y + 1, z).choca() && !forma(x, y - 1, z).escalon()) {
                 problemas.add(new Problema("hoyo en el piso", x, y - 1, z, "alrededor el piso está un bloque más arriba"));
             }
             // un escalón raro: al lado se está un bloque más arriba, sin escalón/losa en medio

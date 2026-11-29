@@ -6498,6 +6498,12 @@
    "cajon": true
   },
   {
+   "id": "puerta_cuarto",
+   "kind": "batiente",
+   "sound": "wood",
+   "strength": 3.0
+  },
+  {
    "id": "piano_pared",
    "kind": "prop",
    "tall": true,

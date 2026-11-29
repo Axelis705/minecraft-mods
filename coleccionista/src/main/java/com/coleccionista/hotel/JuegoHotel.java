@@ -1226,13 +1226,13 @@ public final class JuegoHotel {
             if (c0 != null) {
                 l.setBlock(c0.above(3), Complejo.estado("minecraft:light[level=10]"), 2);
             }
-            l.playSound(null, h.blockPosition(), ModRegistry.HOTEL_RECHINIDO.get(), SoundSource.BLOCKS, 1.2F, 1.1F);
+            l.playSound(null, h.blockPosition(), ModRegistry.HOTEL_PUERTA.get(), SoundSource.BLOCKS, 1F, 0.95F + R.nextFloat() * 0.1F);
             cierraPuerta.put(k, ahora(s) + 200);
             later(s, 22, () -> barrera(s, k, false));
         } else if (muertes.contains(k) && !disparadas.contains(k)) {
             // el hilo se tensa mientras abre... y a la mitad, ¡pum!
             h.abrir(false);
-            l.playSound(null, h.blockPosition(), ModRegistry.HOTEL_RECHINIDO.get(), SoundSource.BLOCKS, 1.2F, 0.9F);
+            l.playSound(null, h.blockPosition(), ModRegistry.HOTEL_PUERTA.get(), SoundSource.BLOCKS, 1F, 0.95F + R.nextFloat() * 0.1F);
             disparadas.add(k);
             disparo.put(k, new Object[] {ahora(s) + DISPARO_TICKS, quien.getUUID()});
             later(s, 30, () -> barrera(s, k, false));
@@ -1252,7 +1252,7 @@ public final class JuegoHotel {
             }
         } else {
             h.abrir(false);
-            l.playSound(null, h.blockPosition(), ModRegistry.HOTEL_RECHINIDO.get(), SoundSource.BLOCKS, 1.2F, 0.95F + R.nextFloat() * 0.15F);
+            l.playSound(null, h.blockPosition(), ModRegistry.HOTEL_PUERTA.get(), SoundSource.BLOCKS, 1F, 0.95F + R.nextFloat() * 0.1F);
             later(s, 22, () -> barrera(s, k, false));
         }
         Coleccionista.LOGGER.info("COLECCIONISTA_HOTEL abre {} puerta={} ({}) tipo={}", quien.getName().getString(), k, Hotel.codigo(k), h.tipo());

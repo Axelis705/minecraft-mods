@@ -357,3 +357,46 @@ def caja_carton():
 def todos():
     return [piano_pared(), tubo_suelo(), puas(), botiquin(), botiquin_vacio(), boca_tobogan(), colchon_brinco(), monitor(), tubo_pared(),
             ganchos()]
+
+
+def puerta_cuarto(lado):
+    """La puerta de los cuartos del hotel (29-nov-2026, "que todas sean puertas tuyas"): madera oscura barnizada con seis tableros en
+    relieve, perilla de latón con su placa, mirilla y la chapa de latón de abajo. Las dos caras iguales (por fuera y por dentro). Cerrada
+    queda como la de Minecraft (z 13..16 mirando al norte); el lado es "i" (bisagra a la izquierda, en x 0) o "d" (en x 16): la perilla
+    va del otro lado. La anima el juego girando sobre la bisagra."""
+    p = Prop('puerta_cuarto_' + lado, 'Puerta de cuarto', 'Hotel room door', kind='floor', tall=True, sound='wood', seed=470)
+    m, o = nogal(470), oro(472)
+    # la moldura más oscura y el tablero un poco más claro (para que se lean los seis tableros)
+    mo = kit.wood(Ramp('#1c100a', '#24150c', '#2d1a0e', '#372012'), axis='v', grain=2.6, seed=473)
+    t = kit.wood(Ramp('#3a2212', '#462a16', '#54331b', '#623d21'), axis='v', grain=2.2, seed=471)
+    z0, z1 = 13, 16
+    px = 13.6 if lado == 'i' else 2.4
+
+    def caras(x0, y0, x1, y1, mat, h=0.35):
+        p.box(x0, y0, z0 - h, x1, y1, z0, mat)
+        p.box(x0, y0, z1, x1, y1, z1 + h, mat)
+
+    def tablero(x0, y0, x1, y1):
+        # el marco del tablero (moldura) y el tablero en relieve adentro
+        caras(x0, y0, x1, y0 + 0.6, mo, 0.3)
+        caras(x0, y1 - 0.6, x1, y1, mo, 0.3)
+        caras(x0, y0, x0 + 0.6, y1, mo, 0.3)
+        caras(x1 - 0.6, y0, x1, y1, mo, 0.3)
+        caras(x0 + 1.1, y0 + 1.1, x1 - 1.1, y1 - 1.1, t, 0.25)
+
+    p.at('lower')
+    p.box(0, 0, z0, 16, 16, z1, m)
+    tablero(2.2, 3.2, 7.4, 15.6)
+    tablero(8.6, 3.2, 13.8, 15.6)
+    caras(1, 0.4, 15, 2.4, o, 0.2)                              # la chapa de latón de abajo
+    # la perilla (un poco abajo de la orilla de arriba de esta mitad) con su placa
+    caras(px - 0.6, 12.2, px + 0.6, 15.8, o, 0.15)
+    p.box(px - 0.7, 13.3, z0 - 1.3, px + 0.7, 14.7, z0 - 0.15, o)
+    p.box(px - 0.7, 13.3, z1 + 0.15, px + 0.7, 14.7, z1 + 1.3, o)
+    p.at('upper')
+    p.box(0, 0, z0, 16, 16, z1, m)
+    tablero(2.2, 0.4, 7.4, 9.2)
+    tablero(8.6, 0.4, 13.8, 9.2)
+    tablero(2.2, 10.4, 13.8, 14.6)
+    caras(7.5, 9.5, 8.5, 10.3, o, 0.2)                          # la mirilla
+    return p

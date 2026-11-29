@@ -1602,17 +1602,6 @@
       }
     ]
   },
-  "hotel_rechinido": {
-    "category": "block",
-    "subtitle": "coleccionista.sub.hotel_rechinido",
-    "sounds": [
-      {
-        "name": "coleccionista:hotel/rechinido",
-        "volume": 1.0,
-        "attenuation_distance": 24
-      }
-    ]
-  },
   "hotel_tobogan": {
     "category": "master",
     "subtitle": "coleccionista.sub.hotel_tobogan",
@@ -1640,6 +1629,39 @@
     "sounds": [
       {
         "name": "coleccionista:hotel/reloj"
+      }
+    ]
+  },
+  "hotel_puerta": {
+    "category": "block",
+    "subtitle": "coleccionista.sub.hotel_puerta",
+    "sounds": [
+      {
+        "name": "coleccionista:hotel/puerta",
+        "volume": 1.0,
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "hotel_cuarto_abre": {
+    "category": "block",
+    "subtitle": "subtitles.block.door.toggle",
+    "sounds": [
+      {
+        "name": "coleccionista:hotel/cuarto_abre",
+        "volume": 0.9,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "hotel_cuarto_cierra": {
+    "category": "block",
+    "subtitle": "subtitles.block.door.toggle",
+    "sounds": [
+      {
+        "name": "coleccionista:hotel/cuarto_cierra",
+        "volume": 0.9,
+        "attenuation_distance": 16
       }
     ]
   }

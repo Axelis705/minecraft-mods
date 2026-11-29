@@ -175,6 +175,33 @@ def puerta(bid, es, en, abajo, arriba, sonido='metal'):
     nombre(bid, es, en)
 
 
+def puerta_batiente(pi, pd, bid, es, en, sonido='wood'):
+    """Puerta que se abre girando sobre su bisagra (la de los cuartos del hotel): los modelos cerrados de cada bisagra ('i' izquierda,
+    'd' derecha; el juego los gira con animación) y el estado. Abierta, sin animación (el visor): la de la otra bisagra girada 90 grados
+    (las dos caras son iguales, así que queda igual que la de verdad)."""
+    for p, lado in ((pi, 'i'), (pd, 'd')):
+        models, img, alpha = kit.build(p)
+        img.save(os.path.join(A, 'textures/block', p.id + '.png'))
+        for part in ('lower', 'upper'):
+            dump(f'models/block/{bid}_{part}_{lado}.json', {'textures': {'0': f'{NS}:block/{p.id}', 'particle': f'{NS}:block/{p.id}'},
+                                                            'elements': models[part], 'display': kit.DISPLAY, 'ambientocclusion': False})
+    rot = {'north': 0, 'east': 90, 'south': 180, 'west': 270}
+    v = {}
+    for f, y in rot.items():
+        for part in ('lower', 'upper'):
+            for hinge, lado, otro, giro in (('left', 'i', 'd', 90), ('right', 'd', 'i', 270)):
+                for op in ('false', 'true'):
+                    yy = y if op == 'false' else (y + giro) % 360
+                    e = {'model': f'{NS}:block/{bid}_{part}_{lado if op == "false" else otro}'}
+                    if yy:
+                        e['y'] = yy
+                    v[f'facing={f},half={part},hinge={hinge},open={op}'] = e
+    dump(f'blockstates/{bid}.json', {'variants': v})
+    dump(f'models/item/{bid}.json', {'parent': f'{NS}:block/{bid}_lower_i'})
+    ficha.append({'id': bid, 'kind': 'batiente', 'sound': sonido, 'strength': 3.0})
+    nombre(bid, es, en)
+
+
 def puerta_reja(p, corre=15, sale=2.5, ascensor=False, icono=None):
     """Puerta corrediza de reja (kit, dos bloques de alto). Modelos cerrados (los que dibuja el juego moviendolos) y abiertos (ya corrida
     a un lado y un poco hacia afuera: los usa el visor y el bloque si no hay animacion). bisagra izquierda corre a +x, derecha a -x."""
@@ -598,6 +625,7 @@ def catalogo():
     prop(props_hotel.caja_madera(), {'cajon': True})
     prop(props_hotel.caja_carton(), {'cajon': True})
     prop(props_mansion.buro(), {'cajon': True})
+    puerta_batiente(props_hotel.puerta_cuarto('i'), props_hotel.puerta_cuarto('d'), 'puerta_cuarto', 'Puerta de cuarto', 'Hotel room door')
     for p in props_hotel.todos():
         prop(p, {'brinco': True} if p.id == 'colchon_brinco' else None)
     con_apagado(props_hotel.aplique(True), props_hotel.aplique(False), {'parpadeo': True})

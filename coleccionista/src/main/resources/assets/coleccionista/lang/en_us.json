@@ -1777,7 +1777,7 @@
   "coleccionista.sub.hotel_carrito": "Cart wheels squeak",
   "coleccionista.sub.hotel_cuerda": "Wind-up toy",
   "coleccionista.sub.hotel_chillido": "A rat squeaks",
-  "coleccionista.sub.hotel_rechinido": "A door creaks",
+  "coleccionista.sub.hotel_puerta": "A door opens",
   "coleccionista.sub.hotel_tobogan": "You slide down the chute",
   "coleccionista.sub.hotel_disparo": "A shotgun blast!",
   "coleccionista.linea.p.hotel_empezar": "Hotel now",
@@ -1847,5 +1847,6 @@
   "coleccionista.hotel.chat.ayuda3c": "The last one: the exit is above floor %s.",
   "block.coleccionista.caja_madera": "Wooden crate",
   "block.coleccionista.caja_carton": "Cardboard box",
-  "block.coleccionista.buro": "Antique nightstand"
+  "block.coleccionista.buro": "Antique nightstand",
+  "block.coleccionista.puerta_cuarto": "Hotel room door"
 }

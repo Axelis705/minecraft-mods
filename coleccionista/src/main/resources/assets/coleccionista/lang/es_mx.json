@@ -1777,7 +1777,7 @@
   "coleccionista.sub.hotel_carrito": "Rechinan las ruedas de un carrito",
   "coleccionista.sub.hotel_cuerda": "Cuerda de juguete",
   "coleccionista.sub.hotel_chillido": "Chilla una rata",
-  "coleccionista.sub.hotel_rechinido": "Rechina una puerta",
+  "coleccionista.sub.hotel_puerta": "Se abre una puerta",
   "coleccionista.sub.hotel_tobogan": "Caes por el tobogán",
   "coleccionista.sub.hotel_disparo": "¡Un escopetazo!",
   "coleccionista.linea.p.hotel_empezar": "Hotel ya",
@@ -1847,5 +1847,6 @@
   "coleccionista.hotel.chat.ayuda3c": "El último: la salida está más arriba del piso %s.",
   "block.coleccionista.caja_madera": "Caja de madera",
   "block.coleccionista.caja_carton": "Caja de cartón",
-  "block.coleccionista.buro": "Buró antiguo"
+  "block.coleccionista.buro": "Buró antiguo",
+  "block.coleccionista.puerta_cuarto": "Puerta de cuarto"
 }

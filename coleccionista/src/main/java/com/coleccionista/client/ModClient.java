@@ -39,6 +39,7 @@ public final class ModClient {
         e.registerBlockEntityRenderer(ModRegistry.PANTALLA_BE.get(), PantallaRenderer::new);
         e.registerBlockEntityRenderer(com.coleccionista.bloque.deco.Deco.TEXTO_BE, TextoRenderer::new);
         e.registerBlockEntityRenderer(com.coleccionista.bloque.deco.Deco.REJA_BE, RejaRenderer::new);
+        e.registerBlockEntityRenderer(com.coleccionista.bloque.deco.Deco.BATIENTE_BE, BatienteRenderer::new);
     }
 
     @SubscribeEvent
