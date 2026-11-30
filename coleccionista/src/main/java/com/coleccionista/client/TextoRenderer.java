@@ -16,6 +16,16 @@ import net.minecraft.world.level.block.state.BlockState;
  * (una sombra oscura y el trazo claro encima); el resto, como pintura.
  */
 public class TextoRenderer implements BlockEntityRenderer<TextoBE> {
+    /**
+     * Hasta dónde se dibujan (30-nov-2026, rendimiento del hotel: unas 800 placas): las letras chicas a 28 bloques (de más lejos no se leen);
+     * las grandes (la pintura de las llegadas), a 64.
+     */
+    @Override
+    public boolean shouldRender(TextoBE be, net.minecraft.world.phys.Vec3 cam) {
+        double d = be.tam() > 1F ? 64 : 28;
+        return net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()).distanceToSqr(cam) < d * d;
+    }
+
     private final Font font;
 
     public TextoRenderer(BlockEntityRendererProvider.Context c) {

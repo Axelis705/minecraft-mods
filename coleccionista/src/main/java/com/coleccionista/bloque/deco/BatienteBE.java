@@ -14,10 +14,11 @@ public class BatienteBE extends BlockEntity {
     /** Lo que avanza por tick (1 = abierta del todo). */
     public static final float VEL = 1F / 7F;
     float prog, antes;
-    private boolean listo;
 
     public BatienteBE(BlockPos p, BlockState s) {
         super(Deco.BATIENTE_BE, p, s);
+        // (recién cargada: ya está donde debe; solo late mientras gira, así que de aquí sale la animación siguiente)
+        prog = antes = s.getValue(DoorBlock.OPEN) ? 1F : 0F;
     }
 
     /** 0 cerrada, 1 abierta (sin suavizar). */
@@ -28,12 +29,6 @@ public class BatienteBE extends BlockEntity {
     void tickCliente(BlockState s) {
         float meta = s.getValue(DoorBlock.OPEN) ? 1F : 0F;
         antes = prog;
-        if (!listo) {
-            // recién cargada: ya está donde debe (sin animación)
-            prog = antes = meta;
-            listo = true;
-            return;
-        }
         prog = meta > prog ? Math.min(meta, prog + VEL) : Math.max(meta, prog - VEL);
     }
 

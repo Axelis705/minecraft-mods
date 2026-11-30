@@ -43,7 +43,8 @@ public class BatienteRenderer implements BlockEntityRenderer<BatienteBE> {
     public void render(BatienteBE be, float pt, PoseStack ps, MultiBufferSource buf, int luz, int overlay) {
         BlockState s = be.getBlockState();
         Level l = be.getLevel();
-        if (!(s.getBlock() instanceof DecoBatiente) || l == null) {
+        // (quieta, la dibuja el chunk con su modelo: aquí no se hace nada)
+        if (!(s.getBlock() instanceof DecoBatiente) || l == null || !s.getValue(DecoBatiente.ANIMA)) {
             return;
         }
         float t = suave(be.avance(pt));
@@ -53,7 +54,7 @@ public class BatienteRenderer implements BlockEntityRenderer<BatienteBE> {
         Direction atras = f.getOpposite(), lado = izq ? f.getCounterClockWise() : f.getClockWise();
         float px = 0.5F + atras.getStepX() * (6.5F / 16F) + lado.getStepX() * (6.5F / 16F);
         float pz = 0.5F + atras.getStepZ() * (6.5F / 16F) + lado.getStepZ() * (6.5F / 16F);
-        BlockState abajo = s.setValue(DoorBlock.OPEN, false).setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER);
+        BlockState abajo = s.setValue(DoorBlock.OPEN, false).setValue(DoorBlock.HALF, DoubleBlockHalf.LOWER).setValue(DecoBatiente.ANIMA, false);
         BlockState arriba = abajo.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER);
         BlockPos p = be.getBlockPos();
         RenderType rt = RenderType.cutout();

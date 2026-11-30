@@ -280,6 +280,11 @@ public class DecoBlock extends HorizontalDirectionalBlock {
     public static int porcentajeMalas = 30;
 
     /** ¿Esta lámpara es de las malas? Fijo según dónde está, así siempre son las mismas. */
+    /** ¿Hay alguien (no espectador) a 18 bloques o menos? Si no, el parpadeo no se ve y no vale la pena recalcular la luz. */
+    private static boolean alguienCerca(ServerLevel l, BlockPos p) {
+        return l.getNearestPlayer(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, 18, e -> !e.isSpectator()) != null;
+    }
+
     public boolean mala(BlockPos p) {
         return parpadeo && Math.floorMod(Mth.getSeed(p) >> 7, 100) < porcentajeMalas;
     }
@@ -308,8 +313,8 @@ public class DecoBlock extends HorizontalDirectionalBlock {
             }
             return;
         }
-        // las buenas también fallan, pero muy de vez en cuando: un parpadeo y vuelve
-        if (!s.getValue(FALLA) && r.nextFloat() < 0.35F) {
+        // las buenas también fallan, pero muy de vez en cuando: un parpadeo y vuelve (solo si alguien puede verlo)
+        if (!s.getValue(FALLA) && r.nextFloat() < 0.35F && alguienCerca(l, p)) {
             l.setBlock(p, s.setValue(FALLA, true), Block.UPDATE_CLIENTS);
             l.scheduleTick(p, this, r.nextFloat() < 0.7F ? 2 + r.nextInt(4) : 20 + r.nextInt(60));
             chispa(l, p, r, 0.5F);
@@ -341,6 +346,9 @@ public class DecoBlock extends HorizontalDirectionalBlock {
                 // ¿sigue la racha? (en promedio 2 o 3 parpadeos seguidos) o descansa de 3 a 20 segundos
                 l.scheduleTick(p, this, r.nextFloat() < 0.55F ? 2 + r.nextInt(4) : 60 + r.nextInt(340));
             }
+        } else if (mala && !alguienCerca(l, p)) {
+            // (30-nov-2026, rendimiento: el hotel tiene cientos; cada parpadeo recalcula la luz. Sin nadie cerca, espera sin parpadear)
+            l.scheduleTick(p, this, 60 + r.nextInt(120));
         } else if (mala) {
             l.setBlock(p, s.setValue(FALLA, true), Block.UPDATE_CLIENTS);
             chispa(l, p, r, 1F);
