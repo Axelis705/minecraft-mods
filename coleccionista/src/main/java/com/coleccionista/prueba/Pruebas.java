@@ -29,6 +29,56 @@ public final class Pruebas {
         RolesPrueba.init();
     }
 
+    /** Cuántos segundos para mirar el lugar al llegar a una sala, antes de que hable el Coleccionista (0: empieza de una vez). */
+    public static int explorar = 30;
+
+    /**
+     * La espera para mirar el lugar (30-nov-2026, Axelis: "déjales unos 30 segundos, que caminen y traten de adivinar qué juego es"): cuando
+     * ya llegaron todos al salón, se avisa y se cuentan los segundos; después empieza. Cada sala tiene la suya.
+     */
+    public static final class Explorar {
+        private long listos = -1, ultimo = -100;
+        private int dicho = -1;
+
+        /**
+         * ¿Ya puede empezar? {@code todos}: ya llegaron todos; {@code agotado}: se acabó la espera máxima (los que no llegaron, ni modo);
+         * {@code t}: el reloj de la sala (ticks).
+         */
+        public boolean listo(MinecraftServer s, boolean todos, boolean agotado, long t) {
+            if (t - ultimo > 40) {
+                // (otra llegada: de cero)
+                listos = -1;
+                dicho = -1;
+            }
+            ultimo = t;
+            if (explorar <= 0) {
+                return todos || agotado;
+            }
+            if (listos < 0 && (todos || agotado)) {
+                listos = t;
+                com.coleccionista.evento.Anuncio.titulo(s, net.minecraft.network.chat.Component.empty(),
+                        net.minecraft.network.chat.Component.translatable("coleccionista.explorar.mira", explorar));
+            }
+            if (listos < 0) {
+                return false;
+            }
+            int falta = (int) Math.ceil((explorar * 20L - (t - listos)) / 20.0);
+            if (falta != dicho && falta > 0 && (falta <= 3 || falta == 10)) {
+                dicho = falta;
+                com.coleccionista.evento.Anuncio.titulo(s, net.minecraft.network.chat.Component.literal(String.valueOf(falta)),
+                        net.minecraft.network.chat.Component.translatable("coleccionista.explorar.empieza"));
+                com.coleccionista.evento.Anuncio.sonido(s, net.minecraft.sounds.SoundEvents.NOTE_BLOCK_HAT.get(), 0.8F, falta <= 3 ? 1.4F : 1F);
+            }
+            if (t - listos >= explorar * 20L) {
+                listos = -1;
+                dicho = -1;
+                ultimo = -100;
+                return true;
+            }
+            return false;
+        }
+    }
+
     /** El reloj del evento llegó a cero: le toca a la prueba que esté en marcha. Devuelve si alguna lo atendió. */
     public static boolean alAcabarReloj(MinecraftServer s) {
         return Encadenados.alAcabarReloj(s) || Compartir.alAcabarReloj(s) || LasPuertas.alAcabarReloj(s) || LasCopas.alAcabarReloj(s) || Sacrificio.alAcabarReloj(s)

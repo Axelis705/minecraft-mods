@@ -92,7 +92,10 @@ public final class Objetivo {
         if (Desenlace.activo()) {
             return Desenlace.objetivo(s, sp);
         }
-        // subiéndose a un vehículo (el autobús de la casa): a su puerta
+        // subiéndose a un vehículo (el autobús de la casa): a su puerta; ya adentro del tren o del elevador de un pasillo, nada
+        if (Transbordo.activo() && Transbordo.enVehiculo(s, sp)) {
+            return null;
+        }
         if (Transbordo.activo()) {
             Meta t = Transbordo.objetivo(s, sp);
             if (t != null) {

@@ -232,6 +232,44 @@ public final class RevisarMapas {
             }
         }
         System.out.println("ESTRUCTURA " + (total == 0 ? "OK" : "FALLA " + total));
+        return total + fugas(deco);
+    }
+
+    /**
+     * Fugas al mundo en TODOS los mapas (30-nov-2026): desde cada marca donde cabe alguien se camina todo, y ninguna casilla de al lado
+     * puede ser un hoyo sin nada abajo (en el juego es aire hasta el mundo) ni salirse de la caja, salvo junto a las puertas que siguen en
+     * otra zona (la salida de una sala y las dos puntas de su pasillo).
+     */
+    private static int fugas(Map<String, Revisor.Forma> deco) {
+        int total = 0;
+        for (Map.Entry<String, Plano> e : todos().entrySet()) {
+            Plano p = e.getValue();
+            java.util.List<int[]> puertas = new java.util.ArrayList<>();
+            for (Map.Entry<String, Plano.Marca> m : p.marcas.entrySet()) {
+                if (m.getKey().matches("salida\\..*|paso_.*\\.(inicio|fin)|.*\\.entrada.*|.*\\.llegada.*")) {
+                    puertas.add(new int[] {m.getValue().x(), m.getValue().y(), m.getValue().z()});
+                }
+            }
+            // (la sala grande se pega al portón del patio de las celdas en x -1, y el pasillo de la luz a la mesa de juego en x -1)
+            boolean pegadaAlOeste = e.getKey().equals("sala") || e.getKey().equals("salida_final");
+            Revisor r = new Revisor(p, deco).caminarDesdeMarcas().fugas(c -> {
+                if (pegadaAlOeste && c[0] == p.x0 - 1) {
+                    return true;
+                }
+                for (int[] q : puertas) {
+                    if (Math.abs(q[0] - c[0]) <= 2 && Math.abs(q[2] - c[2]) <= 2 && Math.abs(q[1] - c[1]) <= 2) {
+                        return true;
+                    }
+                }
+                return false;
+            });
+            int f = r.problemas.size();
+            total += f;
+            if (f > 0) {
+                System.out.print(r.informe("Fugas de " + e.getKey(), Integer.getInteger("limite", 6)));
+            }
+        }
+        System.out.println("FUGAS AL MUNDO " + (total == 0 ? "OK" : "FALLA " + total));
         return total;
     }
 

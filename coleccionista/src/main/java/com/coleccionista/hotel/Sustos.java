@@ -66,6 +66,9 @@ public final class Sustos {
     /** Cuántos sustos van y cuántas luces tiene apagadas el Botones ahorita (para la prueba con fotos). */
     public static volatile int hechos;
 
+    /** Dónde estaban los Botones la última vez que se revisaron las luces. */
+    private static String ultimaFirma = "";
+
     /** Dónde están las luces apagadas (para prenderlas si se apaga el servidor a media partida). */
     private static ServerLevel donde;
 
@@ -227,6 +230,15 @@ public final class Sustos {
      */
     private static void luces(ServerLevel l, BlockPos o, List<Botones> bs) {
         donde = l;
+        // (rendimiento: si ningún Botones cambió de casilla, nada cambia)
+        StringBuilder firma = new StringBuilder();
+        for (Botones b : bs) {
+            firma.append(b.blockPosition().asLong()).append(',');
+        }
+        if (firma.toString().equals(ultimaFirma)) {
+            return;
+        }
+        ultimaFirma = firma.toString();
         Set<BlockPos> cerca = new HashSet<>();
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (Botones b : bs) {
@@ -306,6 +318,7 @@ public final class Sustos {
             prender(l, e.getKey(), e.getValue());
         }
         apagadas.clear();
+        ultimaFirma = "";
         notas.clear();
         siguiente.clear();
     }

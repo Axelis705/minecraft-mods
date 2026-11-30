@@ -94,6 +94,8 @@ public final class Caja {
     /** Al terminar La mascota, pasan solos a la caja. */
     public static boolean encadenar = true;
     public static int esperaPasillo = 1800, esperaSalon = 900;
+    /** Los segundos para mirar el salón antes de que empiece (Pruebas.explorar). */
+    private static final Pruebas.Explorar explorar = new Pruebas.Explorar();
     /** Los tonos de voz para disfrazar (más grave o más aguda). */
     private static final float[] TONOS = {0.72F, 0.8F, 1.3F, 1.42F};
 
@@ -1637,7 +1639,7 @@ public final class Caja {
                         }
                         todos &= enSalon(s, e);
                     }
-                    if (n > 0 && todos || t - desde >= esperaSalon) {
+                    if (explorar.listo(s, n > 0 && todos, t - desde >= esperaSalon, t)) {
                         hablar(s);
                     }
                 }

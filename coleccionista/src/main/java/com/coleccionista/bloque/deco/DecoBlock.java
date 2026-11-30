@@ -74,7 +74,9 @@ public class DecoBlock extends HorizontalDirectionalBlock {
 
     static Block crear(BlockBehaviour.Properties p, Deco.Def d) {
         boolean apagable = d.flag("apagable"), parpadeo = apagable && d.flag("parpadeo");
-        p = p.noOcclusion().lightLevel(s -> (!apagable || s.getValue(ENCENDIDA)) && !(parpadeo && s.getValue(FALLA)) ? d.light() : 0);
+        // (30-nov-2026, rendimiento: el parpadeo ya NO cambia la luz, solo el modelo; antes cada parpadeo recalculaba la luz alrededor en todos
+        // los jugadores y en el hotel hay cientos de lámparas malas. La luz solo cambia cuando el evento la apaga o la prende)
+        p = p.noOcclusion().lightLevel(s -> !apagable || s.getValue(ENCENDIDA) ? d.light() : 0);
         if (!d.collide()) {
             p = p.noCollission();
         }
@@ -280,9 +282,13 @@ public class DecoBlock extends HorizontalDirectionalBlock {
     public static int porcentajeMalas = 30;
 
     /** ¿Esta lámpara es de las malas? Fijo según dónde está, así siempre son las mismas. */
-    /** ¿Hay alguien (no espectador) a 18 bloques o menos? Si no, el parpadeo no se ve y no vale la pena recalcular la luz. */
+    /**
+     * ¿Hay alguien (no espectador) a 14 bloques o menos y en el mismo piso (4 bloques arriba o abajo)? Si no, el parpadeo no se ve y no vale
+     * la pena mandarlo: cada parpadeo hace que todos los jugadores vuelvan a armar ese pedazo del mapa.
+     */
     private static boolean alguienCerca(ServerLevel l, BlockPos p) {
-        return l.getNearestPlayer(p.getX() + 0.5, p.getY() + 0.5, p.getZ() + 0.5, 18, e -> !e.isSpectator()) != null;
+        double y = p.getY() + 0.5;
+        return l.getNearestPlayer(p.getX() + 0.5, y, p.getZ() + 0.5, 14, e -> !e.isSpectator() && Math.abs(e.getY() + 1 - y) < 4.5) != null;
     }
 
     public boolean mala(BlockPos p) {

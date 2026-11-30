@@ -71,6 +71,8 @@ public final class Piano {
     /** Cuánto tienen para subir cada quien a su pista (segundos); luego la caja sube a los que falten. */
     public static int segundosSubir = 45;
     public static int esperaPasillo = 1800, esperaSalon = 900;
+    /** Los segundos para mirar el salón antes de que empiece (Pruebas.explorar). */
+    private static final Pruebas.Explorar explorar = new Pruebas.Explorar();
     /** Al terminar el salón de té, pasan solos al salón de baile; {@code rapido}: los bots tocan al instante y no se equivocan solos. */
     public static boolean encadenar = true, rapido;
     /** Para las pruebas: las piezas que se equivocan (a propósito) en su siguiente nota, y cuántas (al azar) en cada ronda que sigue. */
@@ -839,7 +841,7 @@ public final class Piano {
                         }
                         todos &= enSalon(s, e);
                     }
-                    if (n > 0 && todos || dt >= esperaSalon) {
+                    if (explorar.listo(s, n > 0 && todos, dt >= esperaSalon, t)) {
                         hablar(s);
                     }
                 }

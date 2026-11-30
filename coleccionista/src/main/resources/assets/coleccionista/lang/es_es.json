@@ -147,7 +147,7 @@
   "coleccionista.voz.hotel_ascensor.notas": "Los que estuvieron antes dejaron notas en las paredes. Ninguna lo dice todo… júntenlas.",
   "coleccionista.voz.hotel_ascensor.timbre": "Si oyen un timbre… corran. Mi botones no sabe jugar suave.",
   "coleccionista.voz.hotel_ascensor.ratas": "Las ratas de cuerda muerden. Al bajar, tomen la tubería que les dejé.",
-  "coleccionista.voz.hotel_ascensor.diez": "Tienen treinta y cinco minutos. Quien no salga… se queda en el hotel.",
+  "coleccionista.voz.hotel_ascensor.diez": "Tienen veinticinco minutos. Quien no salga… se queda en el hotel.",
   "coleccionista.voz.hotel_ascensor.vitrina": "La vitrina está abierta.",
   "coleccionista.voz.hotel_fin.tiempo": "Se acabó el tiempo.",
   "coleccionista.voz.hotel_fin.quedan": "Los que siguen adentro… ya son parte del hotel.",
@@ -1893,5 +1893,12 @@
   "coleccionista.panel.h_no_zona": "Esa zona no está construida.",
   "coleccionista.sub.hotel_pasos": "Pasos arriba",
   "coleccionista.sub.hotel_toc": "Tocan una puerta",
-  "coleccionista.sub.hotel_portazo": "Un portazo"
+  "coleccionista.sub.hotel_portazo": "Un portazo",
+  "coleccionista.panel.h_salen": "Hotel: salen todos",
+  "coleccionista.panel.h_salen_ayuda": "Los que siguen en el hotel salen por el tobogán, vivos (para pasar a lo que sigue sin eliminar a nadie).",
+  "coleccionista.panel.h_salieron": "Salieron del hotel: %s.",
+  "coleccionista.panel.h_menos": "Reloj −%s min",
+  "coleccionista.panel.h_quedan": "Quedan %s s",
+  "coleccionista.explorar.mira": "Miren bien el lugar… empieza en %s segundos",
+  "coleccionista.explorar.empieza": "Ya va a empezar"
 }

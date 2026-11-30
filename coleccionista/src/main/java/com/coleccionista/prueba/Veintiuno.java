@@ -77,6 +77,8 @@ public final class Veintiuno {
     /** Ajustes: cuántas rondas perdidas cortan, los segundos de cada turno, si hay comodines. */
     public static int golpesMax = 3, segundosTurno = 25;
     public static int esperaPasillo = 1800, esperaSalon = 900;
+    /** Los segundos para mirar el salón antes de que empiece (Pruebas.explorar). */
+    private static final Pruebas.Explorar explorar = new Pruebas.Explorar();
     public static boolean comodines = true;
     /** ¿Al empezar la final, el organizador se disfraza del Coleccionista y se sienta en el trono? (se puede levantar y caminar) */
     public static boolean trono = true;
@@ -909,7 +911,7 @@ public final class Veintiuno {
                         }
                         todos &= enCuarto(s, e);
                     }
-                    if (n > 0 && todos || dt >= esperaSalon) {
+                    if (explorar.listo(s, n > 0 && todos, dt >= esperaSalon, t)) {
                         hablar(s);
                     }
                 }

@@ -246,6 +246,22 @@ public final class Transbordo {
         }
     }
 
+    /**
+     * ¿Va adentro del vehículo de un pasillo (el tren fantasma, el elevador de la merienda), en cualquiera de sus dos cabinas? (30-nov-2026:
+     * mientras tanto no se dibuja el indicador; antes ya marcaba el pasillo del otro lado de la pared)
+     */
+    public static boolean enVehiculo(MinecraftServer s, Entity e) {
+        for (Vehiculo v : new Vehiculo[] {TREN, ELEVADOR}) {
+            for (String cab : new String[] {v.sale(), v.llega()}) {
+                AABB c = Cabina.caja(s, cab, v.ancho(), v.alto(), v.largo());
+                if (c != null && c.inflate(0.3).contains(e.position())) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private static boolean dentro(MinecraftServer s, Vehiculo v, Entity e) {
         AABB c = Cabina.caja(s, v.sale(), v.ancho(), v.alto(), v.largo());
         return c != null && c.contains(e.position());

@@ -1,5 +1,6 @@
 axeliscore
 coleccionista
+evento explorar 0
 forceload add -16 -48 224 144
 forceload add -160 32 -16 80
 forceload add -112 64 -32 128
@@ -370,6 +371,7 @@ evento reiniciar confirmar
 #expect COLECCIONISTA_SENTIDOS elegir
 #expect COLECCIONISTA_SENTIDOS rol
 #expect COLECCIONISTA_SENTIDOS empieza
+#expect COLECCIONISTA_VOZ sentidos_ok
 #expect COLECCIONISTA_SENTIDOS salida equipo=
 #expect COLECCIONISTA_SENTIDOS sentados equipo=
 #expect ultimo=false

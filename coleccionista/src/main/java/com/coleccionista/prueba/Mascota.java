@@ -101,7 +101,9 @@ public final class Mascota {
 
     public static void init() {
         // la caja cabe por las puertas de la casa (2 de alto, 1 de ancho) aunque el modelo se vea más grande
-        Formas.registrar(new Formas.Def(FORMA, 0.9F, 1.95F, 1.75F));
+        // (30-nov-2026: de ancho, como un jugador: con 0.9 no cabía por las 9 puertas de una hoja de la casa, porque la hoja abierta deja
+        // 13/16 de bloque; se ve igual de grande, solo el choque es más angosto)
+        Formas.registrar(new Formas.Def(FORMA, 0.6F, 1.95F, 1.75F));
         AxelisCore.onServerTick(Mascota::tick);
         AxelisCore.onLogin(p -> PlayerStore.Sync.toPlayer(p, KEY, estado()));
         Actions.on(ACCION, Mascota::accion);
@@ -221,6 +223,7 @@ public final class Mascota {
         desde = s.overworld().getGameTime();
         enParada = true;
         busCerrado = false;
+        bienParado.clear();
         Evento ev = Evento.get(s);
         ev.prueba(s, Component.translatable(MOD + ".man.prueba_llegar").getString());
         ev.reloj(s, esperaVestibulo / 20);
@@ -318,15 +321,18 @@ public final class Mascota {
     private static final Map<BlockPos, BlockState> bajoTelon = new java.util.LinkedHashMap<>();
     private static long subeTelon = -1;
 
-    /** Las casillas del telón: frente a la reja de la jaula, de muro a muro y del piso al techo de la jaula. */
+    /**
+     * Las casillas del telón: donde van los barrotes de la reja (30-nov-2026, Axelis: frente a la reja salía hacia adelante y tapaba las
+     * letras de arriba). Al subirse, cada fila deja otra vez sus barrotes; luego la reja se abre para la bestia.
+     */
     private static List<BlockPos> casillasTelon(MinecraftServer s) {
         List<BlockPos> l = new ArrayList<>();
         BlockPos o = Complejo.origen(s, "mansion");
         if (o == null) {
             return l;
         }
-        int x0 = Mansion.REJA_X0 - 1, x1 = Mansion.REJA_X0 + Mansion.REJA_Z1 + 1, z = Mansion.REJA_Z - 1;
-        for (int y = Mansion.PB + 1; y <= Mansion.PA - 1; y++) {
+        int x0 = Mansion.REJA_X0, x1 = Mansion.REJA_X0 + Mansion.REJA_Z1 - Mansion.REJA_Z0, z = Mansion.REJA_Z;
+        for (int y = Mansion.PB + 1; y < Mansion.PB + 1 + Mansion.REJA_ALTO; y++) {
             for (int x = x0; x <= x1; x++) {
                 l.add(o.offset(x, y, z));
             }
@@ -390,6 +396,15 @@ public final class Mascota {
         }
     }
 
+    /** Dónde estaba cada quien bien parado dentro del vestíbulo (mientras habla el Coleccionista). */
+    private static final Map<java.util.UUID, Vec3> bienParado = new HashMap<>();
+
+    /** ¿Ahí caben los pies y la cabeza (nada que choque)? */
+    private static boolean libre(MinecraftServer s, BlockPos p) {
+        ServerLevel l = s.overworld();
+        return l.getBlockState(p).getCollisionShape(l, p).isEmpty() && l.getBlockState(p.above()).getCollisionShape(l, p.above()).isEmpty();
+    }
+
     /** Mientras habla: el que sale del vestíbulo o sube a la galería regresa al centro del vestíbulo (una pared invisible). */
     private static void quietos(MinecraftServer s, Evento ev) {
         BlockPos o = Complejo.origen(s, "mansion"), c = Complejo.pos(s, "man.centro");
@@ -405,16 +420,22 @@ public final class Mascota {
             boolean dentro = x >= Mansion.HX0 + 0.3 && x <= Mansion.HX1 + 0.7 && z >= Mansion.HZ0 + 2.3 && z <= Mansion.REJA_Z - 1.3
                     && y < Mansion.PB + 3;
             if (dentro) {
+                // (dónde estaba bien parado: ahí se regresa si se sale)
+                if (e.onGround() && libre(s, e.blockPosition())) {
+                    bienParado.put(e.getUUID(), e.position());
+                }
                 continue;
             }
-            // de vuelta adentro, lo más cerca de donde estaba
-            double nx = Math.max(Mansion.HX0 + 1.0, Math.min(Mansion.HX1, x)), nz = Math.max(Mansion.HZ0 + 3.0, Math.min(Mansion.REJA_Z - 2.0, z));
-            double ny = c.getY();
+            // de vuelta a donde estaba bien parado hace un momento (30-nov-2026: antes se bajaba al piso en la misma x, z, y quien iba en
+            // la escalera quedaba metido en los escalones); si no hay, al centro del vestíbulo
+            Vec3 a = bienParado.getOrDefault(e.getUUID(), Vec3.atBottomCenterOf(c));
             if (e instanceof ServerPlayer sp) {
-                sp.teleportTo(s.overworld(), o.getX() + nx, ny, o.getZ() + nz, sp.getYRot(), sp.getXRot());
+                sp.teleportTo(s.overworld(), a.x, a.y, a.z, sp.getYRot(), sp.getXRot());
+                sp.setDeltaMovement(Vec3.ZERO);
+                sp.fallDistance = 0;
                 Plat.msg(sp, Component.translatable(MOD + ".man.espera_quieto").withStyle(ChatFormatting.GRAY), true);
             } else {
-                e.moveTo(o.getX() + nx, ny, o.getZ() + nz, e.getYRot(), 0F);
+                e.moveTo(a.x, a.y, a.z, e.getYRot(), 0F);
             }
         }
     }

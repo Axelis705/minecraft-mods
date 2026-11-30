@@ -36,6 +36,17 @@ public final class Salida {
                 p.set(xx, 4, zz, C + "metal_negro");
             }
         }
+        // los lados de ese pedazo: si afuera del muro no hay nada (la casa: su sótano da al terreno), se tapa con ladrillo; si no, en el juego
+        // quedaba una rendija de aire hasta el mundo a cada lado (30-nov-2026)
+        for (int xx = x + 1; xx <= hastaX; xx++) {
+            for (int zz : new int[] {z - 1, z + 2}) {
+                for (int y = 0; y <= 4; y++) {
+                    if (p.vacio(xx, y, zz)) {
+                        p.set(xx, y, zz, C + "ladrillo_viejo");
+                    }
+                }
+            }
+        }
         p.marca(marca + ".a", x, 1, z, 270);
         p.marca(marca + ".b", x, 1, z + 1, 270);
     }

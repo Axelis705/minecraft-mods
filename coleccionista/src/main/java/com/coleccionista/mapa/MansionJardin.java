@@ -46,11 +46,12 @@ final class MansionJardin {
             columna(t, x, TZ1, (x - TX0) % 8 == 0 || x == TX1);
         }
         for (int z = TZ0; z <= TZ1; z++) {
+            // (30-nov-2026: el muro del este también se saltaba estas tres casillas y quedaba un hueco al mundo enfrente de la reja)
+            columna(t, TX1, z, (z - TZ0) % 8 == 0 || z == TZ1);
             if (z >= REJA_Z0 && z <= REJA_Z1) {
                 continue;
             }
             columna(t, TX0, z, (z - TZ0) % 8 == 0 || z == TZ1 || z == REJA_Z0 - 1 || z == REJA_Z1 + 1);
-            columna(t, TX1, z, (z - TZ0) % 8 == 0 || z == TZ1);
         }
         // la reja de entrada: el arco de sillar con su letrero y las dos hojas de hierro abiertas hacia adentro
         int y = SUELO;

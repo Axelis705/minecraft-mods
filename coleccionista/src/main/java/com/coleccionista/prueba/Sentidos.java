@@ -831,6 +831,39 @@ public final class Sentidos {
         Anuncio.sonido(s, SoundEvents.CHAIN_BREAK, 1F, 0.5F);
         cambio = true;
         Coleccionista.LOGGER.info("COLECCIONISTA_SENTIDOS empieza");
+        revisarVoz();
+    }
+
+    /**
+     * Revisión de la voz al empezar (30-nov-2026, para la prueba automática): quien trae la cinta está callado y nadie lo oye; quien trae la
+     * venda (o las esposas) se oye con su equipo pero no con los otros equipos. La venda solo tapa los ojos, no la voz.
+     */
+    private static void revisarVoz() {
+        int cinta = 0, malas = 0, pares = 0;
+        for (Equipo eq : equipos) {
+            for (UUID id : eq.ids) {
+                boolean callado = com.coleccionista.voz.VozPuente.mudos.contains(id);
+                if (eq.roles.get(id) == Rol.CINTA) {
+                    cinta++;
+                    malas += callado ? 0 : 1;
+                } else if (callado) {
+                    malas++;
+                }
+                for (Equipo otro : equipos) {
+                    for (UUID b : otro.ids) {
+                        if (b.equals(id)) {
+                            continue;
+                        }
+                        boolean oye = com.coleccionista.voz.VozPuente.oye(id, b, java.util.Set.of(), java.util.Set.of(),
+                                com.coleccionista.voz.VozPuente.separados) && !callado;
+                        boolean debe = otro == eq && eq.roles.get(id) != Rol.CINTA;
+                        pares++;
+                        malas += oye == debe ? 0 : 1;
+                    }
+                }
+            }
+        }
+        Coleccionista.LOGGER.info("COLECCIONISTA_VOZ sentidos_{} cinta={} pares={} malas={}", malas == 0 ? "ok" : "MAL", cinta, pares, malas);
     }
 
     /** Cada equipo solo se oye entre sí; la cinta corta el micrófono. Desde que se abre el telón, todos se oyen. */

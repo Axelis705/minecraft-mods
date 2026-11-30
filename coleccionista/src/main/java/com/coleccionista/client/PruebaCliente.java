@@ -33,6 +33,8 @@ final class PruebaCliente {
             SoloPrimera.permitir = true;
             t.hud(true);
             t.cmd("evento reiniciar confirmar");
+            // (los 30 s para mirar cada sala al llegar alargarían la prueba; aquí, sin espera)
+            t.cmd("evento explorar 0");
             t.cmd("kill @e[type=!player]");
             t.cmd("time set 18000");
             t.cmd("gamemode adventure @a");

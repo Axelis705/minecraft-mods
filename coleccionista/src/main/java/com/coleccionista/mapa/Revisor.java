@@ -284,6 +284,31 @@ public final class Revisor {
 
     /** Recorre todo: dónde se puede estar y a dónde se llega desde {@code (x, y, z)} (los pies de alguien en la entrada). */
     public Revisor caminar(int x, int y, int z) {
+        return caminar(java.util.List.of(new int[] {x, y, z}), true);
+    }
+
+    /**
+     * Como {@link #caminar(int, int, int)} pero desde todas las marcas del plano donde cabe alguien (o justo encima de ellas): para los
+     * mapas que no tienen una sola entrada (lo usa la revisión de fugas de todos los mapas).
+     */
+    public Revisor caminarDesdeMarcas() {
+        calcularParado();
+        java.util.List<int[]> ini = new ArrayList<>();
+        for (Plano.Marca m : p.marcas.values()) {
+            for (int dy = 0; dy <= 1; dy++) {
+                if (parado.contains(Plano.key(m.x(), m.y() + dy, m.z()))) {
+                    ini.add(new int[] {m.x(), m.y() + dy, m.z()});
+                    break;
+                }
+            }
+        }
+        return ini.isEmpty() ? this : caminar(ini, false);
+    }
+
+    private void calcularParado() {
+        if (!parado.isEmpty()) {
+            return;
+        }
         for (int yy = p.y0; yy <= p.y1; yy++) {
             for (int xx = p.x0; xx <= p.x1; xx++) {
                 for (int zz = p.z0; zz <= p.z1; zz++) {
@@ -293,13 +318,23 @@ public final class Revisor {
                 }
             }
         }
-        if (!parado.contains(Plano.key(x, y, z))) {
-            problemas.add(new Problema("entrada sin lugar", x, y, z, "ahí no cabe nadie parado"));
-            return this;
-        }
+    }
+
+    private Revisor caminar(java.util.List<int[]> inicios, boolean avisar) {
+        calcularParado();
         ArrayDeque<Long> cola = new ArrayDeque<>();
-        cola.add(Plano.key(x, y, z));
-        alcanzado.add(Plano.key(x, y, z));
+        for (int[] i : inicios) {
+            int x = i[0], y = i[1], z = i[2];
+            if (!parado.contains(Plano.key(x, y, z))) {
+                if (avisar) {
+                    problemas.add(new Problema("entrada sin lugar", x, y, z, "ahí no cabe nadie parado"));
+                }
+                continue;
+            }
+            if (alcanzado.add(Plano.key(x, y, z))) {
+                cola.add(Plano.key(x, y, z));
+            }
+        }
         int[][] lados = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
         while (!cola.isEmpty()) {
             long k = cola.poll();
@@ -965,6 +1000,41 @@ public final class Revisor {
             }
             if (corta > 0) {
                 problemas.add(new Problema("pantalla metida en el muro", x, y, z, corta + " casillas de muro dentro de la imagen"));
+            }
+        }
+        return this;
+    }
+
+    /**
+     * Las fugas (30-nov-2026, Axelis se salió dos veces al mundo: un hueco en el muro del jardín y una rendija junto a la salida del
+     * sótano). En el juego, todo lo que el plano no llena dentro de su caja se vacía (aire hasta abajo de la caja, donde empieza el mundo);
+     * así que desde donde se llega caminando, una casilla de al lado por la que se puede pasar (pies y cabeza libres) y que no tiene NADA
+     * del plano abajo es un hoyo al mundo; y salirse de la caja del plano, también. {@code permitida} dice qué casillas sí pueden dar
+     * afuera de la caja (la puerta de salida que sigue en el pasillo de la siguiente sala); un hoyo sin nada abajo nunca se permite.
+     */
+    public Revisor fugas(java.util.function.Predicate<int[]> permitida) {
+        Set<Long> vistas = new HashSet<>();
+        int[][] lados = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        for (long k : alcanzado) {
+            int x = Plano.kx(k), y = Plano.ky(k), z = Plano.kz(k);
+            for (int[] d : lados) {
+                int nx = x + d[0], nz = z + d[1];
+                boolean fuera = nx < p.x0 || nx > p.x1 || nz < p.z0 || nz > p.z1;
+                if (!fuera && (estorba(nx, y, nz) || forma(nx, y + 1, nz).choca())) {
+                    continue;
+                }
+                boolean hoyo = fuera;
+                if (!fuera) {
+                    hoyo = true;
+                    for (int yy = y; yy >= p.y0 && hoyo; yy--) {
+                        String b = p.get(nx, yy, nz);
+                        hoyo = b == null || b.equals("air") || b.equals("minecraft:air");
+                    }
+                }
+                if (hoyo && !(fuera && permitida.test(new int[] {nx, y, nz})) && vistas.add(Plano.key(nx, y, nz))) {
+                    problemas.add(new Problema("fuga al mundo", nx, y, nz, fuera ? "se sale de la caja del plano" : "hoyo sin nada abajo (junto a "
+                            + x + "," + y + "," + z + ")"));
+                }
             }
         }
         return this;

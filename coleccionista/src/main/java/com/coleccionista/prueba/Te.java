@@ -75,6 +75,8 @@ public final class Te {
     /** Ajustes (los cambia el organizador con /evento te ...). */
     public static int segundosParejas = 60, segundosJugada = 12, segundosCaliz = 20;
     public static int esperaPasillo = 1800, esperaSalon = 900;
+    /** Los segundos para mirar el salón antes de que empiece (Pruebas.explorar). */
+    private static final Pruebas.Explorar explorar = new Pruebas.Explorar();
     /** Al terminar la caja sorpresa, pasan solos al salón de té. */
     public static boolean encadenar = true;
     /** Para las pruebas: cuál cáliz tiene el veneno (-1: al azar) y que los bots jueguen al instante. */
@@ -1114,7 +1116,7 @@ public final class Te {
                         }
                         todos &= enSalon(s, e);
                     }
-                    if (n > 0 && todos || dt >= esperaSalon) {
+                    if (explorar.listo(s, n > 0 && todos, dt >= esperaSalon, t)) {
                         hablar(s);
                     }
                 }

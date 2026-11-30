@@ -472,6 +472,29 @@ public final class Evento {
         if (e.fase == Fase.PAUSA && s.getTickCount() % 10 == 0) {
             Pausa.mantener(s, e);
         }
+        if (s.getTickCount() % 20 == 7) {
+            sinHambre(s, e);
+        }
+    }
+
+    /**
+     * El hambre (30-nov-2026, Axelis): solo baja en el juego del hotel (ahí hay comida en los cajones); en todo lo demás (los sentidos, la
+     * casa, las cajas...) la barra se queda llena.
+     */
+    private static void sinHambre(MinecraftServer s, Evento e) {
+        boolean hotel = com.coleccionista.hotel.JuegoHotel.fase() == com.coleccionista.hotel.JuegoHotel.Fase.JUEGO;
+        for (ServerPlayer sp : s.getPlayerList().getPlayers()) {
+            Pieza p = e.pieza(sp);
+            if (p == null || !p.vivo() || hotel && com.coleccionista.hotel.JuegoHotel.enHotel(s, sp)) {
+                continue;
+            }
+            net.minecraft.world.food.FoodData f = sp.getFoodData();
+            if (f.getFoodLevel() < 20 || f.getSaturationLevel() < 5F) {
+                f.setFoodLevel(20);
+                f.setSaturation(5F);
+            }
+            f.setExhaustion(0F);
+        }
     }
 
     // ------------------------------------------------------------------ guardar y mandar

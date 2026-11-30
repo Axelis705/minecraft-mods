@@ -147,7 +147,7 @@
   "coleccionista.voz.hotel_ascensor.notas": "Those who came before left notes on the walls. None tells everything… put them together.",
   "coleccionista.voz.hotel_ascensor.timbre": "If you hear a bell… run. My bellboy doesn't play gently.",
   "coleccionista.voz.hotel_ascensor.ratas": "The wind-up rats bite. When you get off, take the pipe I left you.",
-  "coleccionista.voz.hotel_ascensor.diez": "You have thirty-five minutes. Whoever doesn't get out… stays in the hotel.",
+  "coleccionista.voz.hotel_ascensor.diez": "You have twenty-five minutes. Whoever doesn't get out… stays in the hotel.",
   "coleccionista.voz.hotel_ascensor.vitrina": "The display case is open.",
   "coleccionista.voz.hotel_fin.tiempo": "Time is up.",
   "coleccionista.voz.hotel_fin.quedan": "Those still inside… now belong to the hotel.",
@@ -1893,5 +1893,12 @@
   "coleccionista.panel.h_no_zona": "That zone is not built.",
   "coleccionista.sub.hotel_pasos": "Footsteps above",
   "coleccionista.sub.hotel_toc": "Knocking on a door",
-  "coleccionista.sub.hotel_portazo": "A door slams"
+  "coleccionista.sub.hotel_portazo": "A door slams",
+  "coleccionista.panel.h_salen": "Hotel: everyone out",
+  "coleccionista.panel.h_salen_ayuda": "Everyone still in the hotel leaves down the slide, alive (to move on without eliminating anyone).",
+  "coleccionista.panel.h_salieron": "Left the hotel: %s.",
+  "coleccionista.panel.h_menos": "Clock −%s min",
+  "coleccionista.panel.h_quedan": "%s s left",
+  "coleccionista.explorar.mira": "Take a good look around… it starts in %s seconds",
+  "coleccionista.explorar.empieza": "It is about to start"
 }

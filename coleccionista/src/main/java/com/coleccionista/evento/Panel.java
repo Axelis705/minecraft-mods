@@ -115,6 +115,12 @@ public final class Panel {
                 }
                 Plat.msg(p, Component.translatable(Coleccionista.MODID + (quitar ? ".panel.h_sin_ind" : ".panel.h_con_ind")), true);
             }
+            case "hotel_salen" -> {
+                // (30-nov-2026) todos los que siguen en el hotel salen por el tobogán, vivos: el juego termina solo y se sigue al capítulo
+                // de los equipos sin que nadie caiga (antes, al traerlos a mano, el final del hotel los eliminaba)
+                int n = com.coleccionista.hotel.JuegoHotel.todosSalen(s);
+                Plat.msg(p, Component.translatable(Coleccionista.MODID + ".panel.h_salieron", n), true);
+            }
             case "mi_modo" -> {
                 int m = Nbt.i(d, "n");
                 p.setGameMode(m == 0 ? net.minecraft.world.level.GameType.CREATIVE : m == 1 ? net.minecraft.world.level.GameType.SPECTATOR

@@ -76,6 +76,8 @@ public final class Sorpresa {
     public static int segundosMax = 360;
     private static long limiteEn = -1;
     public static int esperaPasillo = 1800, esperaSalon = 900;
+    /** Los segundos para mirar el salón antes de que empiece (Pruebas.explorar). */
+    private static final Pruebas.Explorar explorar = new Pruebas.Explorar();
     /** Al terminar la caja de música, pasan solos a la caja sorpresa. */
     public static boolean encadenar = true;
     /** Para las pruebas: el número secreto de la siguiente caja (0: al azar) y quién va primero. */
@@ -691,7 +693,7 @@ public final class Sorpresa {
                         }
                         todos &= enSalon(s, e);
                     }
-                    if (n > 0 && todos || dt >= esperaSalon) {
+                    if (explorar.listo(s, n > 0 && todos, dt >= esperaSalon, t)) {
                         hablar(s);
                     }
                 }

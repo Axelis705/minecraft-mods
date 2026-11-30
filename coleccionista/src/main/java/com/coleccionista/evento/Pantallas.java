@@ -631,13 +631,11 @@ public final class Pantallas {
         modo = "coleccionista";
         hablando = true;
         linea = MOD + ".voz." + guionId + "." + fr.clave();
+        numeroFrase++;
+        // (30-nov-2026, Axelis: "si te vas moviendo, la voz se queda atrás"): la voz grabada ya no se manda como sonido en el lugar de cada
+        // quien; la toca el cliente sin lugar (en los oídos, como la tele) al ver que empezó una frase nueva (VozColeccionista)
         enviar(s);
-        // la voz grabada (si existe en el paquete de recursos) y el sonido de la frase
-        ResourceLocation voz = new ResourceLocation(MOD, "voz." + guionId + "." + fr.clave());
         for (ServerPlayer p : s.getPlayerList().getPlayers()) {
-            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSoundPacket(
-                    net.minecraft.core.Holder.direct(SoundEvent.createVariableRangeEvent(voz)), SoundSource.VOICE, p.getX(), p.getY(),
-                    p.getZ(), 1F, 1F, p.getRandom().nextLong()));
             if (fr.sonido() != null) {
                 p.playNotifySound(fr.sonido(), SoundSource.VOICE, 1F, fr.tono());
             }
@@ -646,12 +644,16 @@ public final class Pantallas {
 
     // ------------------------------------------------------------------ a los clientes
 
+    /** Cuántas frases se han dicho (el cliente toca la voz grabada cuando cambia). */
+    private static int numeroFrase;
+
     public static CompoundTag estado() {
         CompoundTag t = new CompoundTag();
         t.putString("modo", modo);
         t.putString("texto", texto);
         t.putString("linea", linea);
         t.putBoolean("hablando", hablando);
+        t.putInt("frase", numeroFrase);
         t.putBoolean("soloGrande", soloGrande);
         t.putLong("desde", servidor == null ? 0 : servidor.overworld().getGameTime());
         return t;

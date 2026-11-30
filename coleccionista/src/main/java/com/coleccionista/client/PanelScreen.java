@@ -265,6 +265,14 @@ public class PanelScreen extends UiScreen {
             int m = i;
             add(new Button(x + (bw + 6) * i, y, bw, 16, tr(modos[i]), () -> pedir("mi_modo", null, n("n", m))));
         }
+        add(new Button(x + (bw + 6) * 3, y, bw, 16, tr("h_salen"), () -> pedir("hotel_salen", null)))
+                .help(Component.translatable(MOD + ".panel.h_salen_ayuda"));
+        y += 22;
+        // el reloj (30-nov-2026: no había cómo quitarle tiempo): menos uno, menos cinco, que queden 60 o 10 segundos
+        add(new Button(x, y, bw, 16, tr("h_menos", 1), () -> pedir("reloj_mas", null, n("n", -60))));
+        add(new Button(x + (bw + 6), y, bw, 16, tr("h_menos", 5), () -> pedir("reloj_mas", null, n("n", -300))));
+        add(new Button(x + (bw + 6) * 2, y, bw, 16, tr("h_quedan", 60), () -> pedir("reloj", null, n("n", 60))));
+        add(new Button(x + (bw + 6) * 3, y, bw, 16, tr("h_quedan", 10), () -> pedir("reloj", null, n("n", 10))));
         y += 26;
         // ir a: cada zona (con el piso del hotel que se elija)
         add(new Slider(x, y, bw * 2 + 6, tr("h_piso"), 1F, 20F, 1F, pisoHotel, v -> String.valueOf(Math.round(v)), v -> pisoHotel = Math.round(v)));

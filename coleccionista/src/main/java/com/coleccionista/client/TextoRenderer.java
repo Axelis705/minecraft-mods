@@ -23,7 +23,12 @@ public class TextoRenderer implements BlockEntityRenderer<TextoBE> {
     @Override
     public boolean shouldRender(TextoBE be, net.minecraft.world.phys.Vec3 cam) {
         double d = be.tam() > 1F ? 64 : 28;
-        return net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos()).distanceToSqr(cam) < d * d;
+        net.minecraft.world.phys.Vec3 c = net.minecraft.world.phys.Vec3.atCenterOf(be.getBlockPos());
+        // (las chicas de otro piso, más de 5 bloques arriba o abajo, están detrás del techo o del piso: solo de cerca)
+        if (be.tam() <= 1F && Math.abs(c.y - cam.y) > 5) {
+            d = 10;
+        }
+        return c.distanceToSqr(cam) < d * d;
     }
 
     private final Font font;

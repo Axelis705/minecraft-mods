@@ -39,6 +39,29 @@ public final class PruebaHotel {
     }
 
     /** Mirar una puerta de servicio desde el pasillo (de frente, un poco de lado y a la altura de los ojos). */
+    /** Seis segundos de cuadros por segundo (uno por segundo) y cuántos pedazos y entidades se dibujan; al registro. */
+    private static void medir(ClientTest.Script t, String nombre) {
+        int[] suma = {0, 0, Integer.MAX_VALUE};
+        t.add("rendimiento " + nombre, 2500, () -> {
+            suma[0] = 0;
+            suma[1] = 0;
+            suma[2] = Integer.MAX_VALUE;
+        });
+        for (int i = 0; i < 6; i++) {
+            t.add("rendimiento " + nombre + " " + i, 1000, () -> {
+                int f = Minecraft.getInstance().getFps();
+                suma[0] += f;
+                suma[1]++;
+                suma[2] = Math.min(suma[2], f);
+            });
+        }
+        t.add("rendimiento " + nombre + " fin", 100, () -> {
+            var lr = Minecraft.getInstance().levelRenderer;
+            com.coleccionista.Coleccionista.LOGGER.info("COLECCIONISTA_RENDIMIENTO hotel {} fps={} minimo={} | {} | {}", nombre,
+                    suma[0] / Math.max(1, suma[1]), suma[2], lr.getChunkStatistics(), lr.getEntityStatistics());
+        });
+    }
+
     private static void mirarPuerta(ClientTest.Script t, int k, double lado, double lejos) {
         BlockPos p = m("hotel.serv." + k);
         if (p == null) {
@@ -178,6 +201,12 @@ public final class PruebaHotel {
         t.add("hotel: un susto", 600, () -> t.cmd("evento hotel susto"));
         t.add("hotel: sustos", 100, () -> t.check(com.coleccionista.hotel.Sustos.hechos > 0, "hubo un susto: " + com.coleccionista.hotel.Sustos.hechos));
         t.waitFor("hotel: el Botones apaga luces", 15000, () -> com.coleccionista.hotel.Sustos.apagadas() > 0);
+        // rendimiento (30-nov-2026, Axelis: bajan los FPS en el hotel): cuadros por segundo en la llegada del piso 1 con el parpadeo normal y
+        // sin parpadeo (en la nube se dibuja sin tarjeta de video: los números sirven para comparar, no son los de una computadora de verdad)
+        medir(t, "normal");
+        t.add("hotel: sin parpadeo", 100, () -> t.cmd("evento hotel malas 0"));
+        medir(t, "sin_parpadeo");
+        t.add("hotel: parpadeo de vuelta", 100, () -> t.cmd("evento hotel malas 30"));
         // la tubería colgada enfrente de la llegada, con lo pintado arriba
         t.photo("h05b_tuberia", 1500, () -> {
             BlockPos p = m("hotel.tubo.0");

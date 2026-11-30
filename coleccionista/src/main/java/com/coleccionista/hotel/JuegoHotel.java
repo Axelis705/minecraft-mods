@@ -85,7 +85,7 @@ public final class JuegoHotel {
     /** ¿La sala grande pasa primero por el hotel? (el organizador lo puede apagar). */
     public static boolean usar = true;
     /** Duración del juego, tiempo para meterse a los ascensores (s) y lo que tarda en bajar el ascensor (ticks). */
-    public static int segundos = 2100, entrarSeg = 60, viajeTicks = 900;
+    public static int segundos = 1500, entrarSeg = 60, viajeTicks = 900;
     /** ¿El último en salir también se queda? (lo decide el organizador en el momento). */
     public static boolean ultimoCae = false;
     /** (Con 20 pisos: 4 Botones, lo pidió Axelis el 29-nov; antes, con 10, eran 2.) */
@@ -1122,6 +1122,22 @@ public final class JuegoHotel {
     }
 
     /** Cae por el tobogán: aparece arriba del tubo de colores y cae a la sala de espera. */
+    /** Para probar (panel, pestaña Probar): todos los vivos que siguen en el hotel salen por el tobogán. Cuántos. */
+    public static int todosSalen(MinecraftServer s) {
+        if (fase != Fase.JUEGO) {
+            return 0;
+        }
+        int n = 0;
+        for (Entity e : vivos(s)) {
+            if (!salieron.contains(e.getUUID()) && enHotel(s, e)) {
+                salir(s, e);
+                n++;
+            }
+        }
+        Coleccionista.LOGGER.info("COLECCIONISTA_HOTEL todos_salen n={}", n);
+        return n;
+    }
+
     public static void salir(MinecraftServer s, Entity e) {
         if (salieron.contains(e.getUUID())) {
             return;
@@ -1170,12 +1186,22 @@ public final class JuegoHotel {
         l.playSound(null, c, SoundEvents.FIREWORK_ROCKET_TWINKLE, SoundSource.PLAYERS, 0.8F, 1.2F);
     }
 
-    /** Le quita lo que es del hotel: la tubería y la comida (al salir por el tobogán y al terminar el juego). */
+    /**
+     * Le quita lo que es del hotel: la tubería y la comida (al salir por el tobogán y al terminar el juego). Desde el 30-nov-2026 (Axelis:
+     * "no deberían de tener nada"), a los que juegan se les vacía todo el inventario; al organizador en creativo o espectador, solo lo del
+     * hotel.
+     */
     private static void quitarTubos(ServerPlayer sp) {
+        boolean todo = !sp.isCreative() && !sp.isSpectator() && Evento.get(sp.getServer()).pieza(sp) != null;
         for (int i = 0; i < sp.getInventory().getContainerSize(); i++) {
-            if (delHotel(sp.getInventory().getItem(i))) {
+            ItemStack st = sp.getInventory().getItem(i);
+            if (!st.isEmpty() && (todo || delHotel(st))) {
                 sp.getInventory().setItem(i, ItemStack.EMPTY);
             }
+        }
+        if (todo) {
+            sp.containerMenu.setCarried(ItemStack.EMPTY);
+            sp.inventoryMenu.getCraftSlots().clearContent();
         }
     }
 
