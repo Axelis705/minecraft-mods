@@ -88,6 +88,8 @@ public final class Evento {
             Fantasmas.alEntrar(e, p);
             PlayerStore.Sync.toPlayer(p, KEY, e.estado(Plat.server(p)));
         });
+        // (antes de guardar: las luces que apagó el Botones del hotel, prendidas otra vez)
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.server.ServerStoppingEvent ev) -> com.coleccionista.hotel.Sustos.alApagar());
         MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent ev) -> {
             actual = null;
             de = null;

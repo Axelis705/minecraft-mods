@@ -174,6 +174,10 @@ public final class PruebaHotel {
             }
             t.check(puertas == 40, "hay 40 puertas de servicio: " + puertas);
         });
+        // los sustos (30-nov-2026): uno a la fuerza, y el Botones apagando las luces a su alrededor
+        t.add("hotel: un susto", 600, () -> t.cmd("evento hotel susto"));
+        t.add("hotel: sustos", 100, () -> t.check(com.coleccionista.hotel.Sustos.hechos > 0, "hubo un susto: " + com.coleccionista.hotel.Sustos.hechos));
+        t.waitFor("hotel: el Botones apaga luces", 15000, () -> com.coleccionista.hotel.Sustos.apagadas() > 0);
         // la tubería colgada enfrente de la llegada, con lo pintado arriba
         t.photo("h05b_tuberia", 1500, () -> {
             BlockPos p = m("hotel.tubo.0");

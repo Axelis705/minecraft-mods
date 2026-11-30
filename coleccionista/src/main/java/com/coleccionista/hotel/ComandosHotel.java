@@ -77,6 +77,20 @@ public final class ComandosHotel {
                     JuegoHotel.usar = BoolArgumentType.getBool(c, "si");
                     return ok(c, Component.literal("hotel usar=" + JuegoHotel.usar));
                 })))
+                .then(Commands.literal("sustos").then(Commands.argument("si", BoolArgumentType.bool()).executes(c -> {
+                    JuegoHotel.sustos = BoolArgumentType.getBool(c, "si");
+                    return ok(c, Component.literal("hotel sustos=" + JuegoHotel.sustos));
+                })))
+                .then(Commands.literal("susto").executes(c -> {
+                    // (si lo pide un jugador, a él; si lo pide la consola, a todos los que estén dentro del hotel)
+                    net.minecraft.server.level.ServerPlayer yo = c.getSource().getPlayer();
+                    boolean hecho = false;
+                    for (net.minecraft.server.level.ServerPlayer sp : yo != null ? java.util.List.of(yo)
+                            : c.getSource().getServer().getPlayerList().getPlayers()) {
+                        hecho |= Sustos.ya(c.getSource().getServer(), sp);
+                    }
+                    return si(c, hecho);
+                }))
                 .then(Commands.literal("ultimo").then(Commands.argument("si", BoolArgumentType.bool()).executes(c -> {
                     JuegoHotel.ultimoCae = BoolArgumentType.getBool(c, "si");
                     return ok(c, Component.literal("hotel ultimoCae=" + JuegoHotel.ultimoCae));

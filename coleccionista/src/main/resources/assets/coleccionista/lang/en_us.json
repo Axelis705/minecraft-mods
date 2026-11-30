@@ -1890,5 +1890,8 @@
   "coleccionista.panel.h_revividos": "Revived %s.",
   "coleccionista.panel.h_sin_ind": "Markers removed.",
   "coleccionista.panel.h_con_ind": "Markers back.",
-  "coleccionista.panel.h_no_zona": "That zone is not built."
+  "coleccionista.panel.h_no_zona": "That zone is not built.",
+  "coleccionista.sub.hotel_pasos": "Footsteps above",
+  "coleccionista.sub.hotel_toc": "Knocking on a door",
+  "coleccionista.sub.hotel_portazo": "A door slams"
 }

@@ -8,6 +8,7 @@
 - puerta.ogg     la puerta de servicio que se abre despacio (29-nov-2026: antes rechinaba y era muy molesto): la manija de metal, el
                  pestillo que se suelta, la hoja pesada que se mueve con un soplo grave y el tope suave al final
 - cuarto_abre.ogg / cuarto_cierra.ogg  las puertas de madera de los cuartos: la perilla, el pestillo y el golpe suave al cerrar
+- pasos.ogg / toc.ogg / portazo.ogg  los sustos (30-nov-2026): pasos en el piso de arriba, alguien que toca una puerta, un portazo lejos
 - tobogan.ogg    la caída por el tubo de colores: el viento que zumba, el plástico que retumba y un "¡boing!" al final
 - reloj.ogg      el tic de un reloj de péndulo viejo (los últimos 30 segundos; el juego lo alterna con un tono más grave: tic-tac)
 
@@ -157,6 +158,51 @@ def cuarto_cierra():
     return normal(eco(x, 0.5, 0.15, 2500), 0.85)
 
 
+def pasos():
+    """Pasos en el piso de arriba (30-nov-2026, sustos): cinco pisadas lentas y pesadas, apagadas por el techo (solo graves), con un
+    crujido de duela bajito en la tercera."""
+    r = np.random.RandomState(4545)
+    tt = t_(3.6)
+    x = np.zeros_like(tt)
+    for i, t0 in enumerate((0.15, 0.82, 1.5, 2.2, 2.95)):
+        a = 0.9 - 0.08 * i
+        x += golpecito(tt, t0, 62 + 6 * (i % 2), 22, a) + golpecito(tt, t0 + 0.012, 120, 35, a * 0.4)
+        m = tt >= t0
+        x[m] += lp(r.randn(m.sum()), 260) * np.exp(-(tt[m] - t0) * 30) * 0.35 * a
+    # el crujido de la duela (grave, corto)
+    m = (tt >= 1.55) & (tt < 1.85)
+    k = (tt[m] - 1.55) / 0.3
+    f = 180 + 40 * k
+    x[m] += np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * k) * 0.08
+    return normal(eco(lp(x, 700), 0.6, 0.2, 1200), 0.8)
+
+
+def toc():
+    """Alguien toca una puerta de madera: toc... toc, toc (nudillos), con el eco del pasillo."""
+    r = np.random.RandomState(4646)
+    tt = t_(2.4)
+    x = np.zeros_like(tt)
+    for t0, a in ((0.1, 0.9), (0.85, 0.8), (1.12, 0.85)):
+        x += golpecito(tt, t0, 410, 55, a) + golpecito(tt, t0, 690, 80, a * 0.45) + golpecito(tt, t0, 160, 40, a * 0.5)
+        m = tt >= t0
+        x[m] += bp(r.randn(m.sum()), 800, 3500) * np.exp(-(tt[m] - t0) * 260) * 0.3 * a
+    return normal(eco(x, 1.1, 0.3, 2000), 0.85)
+
+
+def portazo():
+    """Un portazo a lo lejos: el golpe seco de una puerta pesada, el marco que tiembla y el eco largo del pasillo."""
+    r = np.random.RandomState(4747)
+    tt = t_(2.6)
+    x = np.zeros_like(tt)
+    x += golpecito(tt, 0.05, 70, 14, 1.0) + golpecito(tt, 0.05, 145, 26, 0.6) + golpecito(tt, 0.05, 330, 50, 0.3)
+    m = tt >= 0.05
+    x[m] += lp(r.randn(m.sum()), 1400) * np.exp(-(tt[m] - 0.05) * 22) * 0.55
+    # el marco que tiembla (traqueteo corto)
+    for t0 in (0.12, 0.16, 0.21):
+        x += golpecito(tt, t0, 520, 90, 0.12)
+    return normal(eco(lp(x, 2200), 1.6, 0.4, 900), 0.9)
+
+
 def tobogan():
     tt = t_(3.2)
     viento = bp(R.randn(len(tt)), 300, 3000)
@@ -189,7 +235,8 @@ def reloj():
 
 
 TODOS = (('timbre', timbre), ('carrito', carrito), ('cuerda', cuerda), ('chillido', chillido), ('tobogan', tobogan), ('reloj', reloj),
-         ('puerta', puerta), ('cuarto_abre', cuarto_abre), ('cuarto_cierra', cuarto_cierra))
+         ('puerta', puerta), ('cuarto_abre', cuarto_abre), ('cuarto_cierra', cuarto_cierra), ('pasos', pasos), ('toc', toc),
+         ('portazo', portazo))
 
 
 def main():

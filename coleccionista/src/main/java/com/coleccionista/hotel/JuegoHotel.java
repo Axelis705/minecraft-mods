@@ -162,6 +162,10 @@ public final class JuegoHotel {
     }
 
     private static void fase(MinecraftServer s, Fase f) {
+        if (fase == Fase.JUEGO && f != Fase.JUEGO) {
+            // (se acabó el juego: las luces que apagó el Botones, prendidas otra vez)
+            Sustos.reiniciar(nivel(s));
+        }
         fase = f;
         faseDesde = ahora(s);
     }
@@ -827,6 +831,16 @@ public final class JuegoHotel {
             return;
         }
         ServerLevel l = nivel(s);
+        // los sustos: las luces que apaga el Botones, pasos arriba, toquidos, portazos, la melodía
+        if (sustos) {
+            List<Botones> bs = new ArrayList<>();
+            for (int id : botones) {
+                if (l.getEntity(id) instanceof Botones b) {
+                    bs.add(b);
+                }
+            }
+            Sustos.tick(s, l, now, bs);
+        }
         // las trampas que ya se jalaron: ¡pum!
         for (Map.Entry<Integer, Object[]> d : new ArrayList<>(disparo.entrySet())) {
             if (now >= (long) d.getValue()[0]) {
@@ -1223,6 +1237,9 @@ public final class JuegoHotel {
             Coleccionista.LOGGER.info("COLECCIONISTA_HOTEL escaleras {}", escaleraAbierta);
         }
     }
+
+    /** Los sustos del hotel (30-nov-2026): se pueden quitar con {@code /evento hotel sustos false}. */
+    public static boolean sustos = true;
 
     /** Cuánta comida hay en todo el hotel (por partida): unas 5 cosas de comer por piso y una o dos mentas. */
     public static int comidaPorPiso = 5, mentasPorPiso = 1;
@@ -2205,6 +2222,7 @@ public final class JuegoHotel {
         restaurarRegen(s);
         limpiarTodo(s);
         escaleras(s, false);
+        Sustos.reiniciar(nivel(s));
         pistas = new ListTag();
         syncPistas(s);
         hecho = false;

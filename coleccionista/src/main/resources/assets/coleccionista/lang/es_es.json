@@ -1890,5 +1890,8 @@
   "coleccionista.panel.h_revividos": "Reviví a %s.",
   "coleccionista.panel.h_sin_ind": "Indicadores quitados.",
   "coleccionista.panel.h_con_ind": "Indicadores de vuelta.",
-  "coleccionista.panel.h_no_zona": "Esa zona no está construida."
+  "coleccionista.panel.h_no_zona": "Esa zona no está construida.",
+  "coleccionista.sub.hotel_pasos": "Pasos arriba",
+  "coleccionista.sub.hotel_toc": "Tocan una puerta",
+  "coleccionista.sub.hotel_portazo": "Un portazo"
 }

@@ -172,6 +172,13 @@ public final class ModRegistry {
             new net.minecraft.resources.ResourceLocation(Coleccionista.MODID, "hotel_cuarto_abre"));
     public static final SoundEvent CUARTO_CIERRA = SoundEvent.createVariableRangeEvent(
             new net.minecraft.resources.ResourceLocation(Coleccionista.MODID, "hotel_cuarto_cierra"));
+    /** Los sustos del hotel (30-nov-2026): pasos en el piso de arriba, alguien que toca una puerta y un portazo lejos. */
+    public static final net.minecraftforge.registries.RegistryObject<SoundEvent> HOTEL_PASOS = SOUNDS.register("hotel_pasos",
+            () -> SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation(Coleccionista.MODID, "hotel_pasos")));
+    public static final net.minecraftforge.registries.RegistryObject<SoundEvent> HOTEL_TOC = SOUNDS.register("hotel_toc",
+            () -> SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation(Coleccionista.MODID, "hotel_toc")));
+    public static final net.minecraftforge.registries.RegistryObject<SoundEvent> HOTEL_PORTAZO = SOUNDS.register("hotel_portazo",
+            () -> SoundEvent.createVariableRangeEvent(new net.minecraft.resources.ResourceLocation(Coleccionista.MODID, "hotel_portazo")));
     public static final net.minecraftforge.registries.RegistryObject<SoundEvent> HOTEL_CUARTO_ABRE = SOUNDS.register("hotel_cuarto_abre",
             () -> CUARTO_ABRE);
     public static final net.minecraftforge.registries.RegistryObject<SoundEvent> HOTEL_CUARTO_CIERRA = SOUNDS.register("hotel_cuarto_cierra",

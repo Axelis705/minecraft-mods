@@ -1664,5 +1664,38 @@
         "attenuation_distance": 16
       }
     ]
+  },
+  "hotel_pasos": {
+    "category": "ambient",
+    "subtitle": "coleccionista.sub.hotel_pasos",
+    "sounds": [
+      {
+        "name": "coleccionista:hotel/pasos",
+        "volume": 1.0,
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "hotel_toc": {
+    "category": "ambient",
+    "subtitle": "coleccionista.sub.hotel_toc",
+    "sounds": [
+      {
+        "name": "coleccionista:hotel/toc",
+        "volume": 1.0,
+        "attenuation_distance": 20
+      }
+    ]
+  },
+  "hotel_portazo": {
+    "category": "ambient",
+    "subtitle": "coleccionista.sub.hotel_portazo",
+    "sounds": [
+      {
+        "name": "coleccionista:hotel/portazo",
+        "volume": 1.0,
+        "attenuation_distance": 32
+      }
+    ]
   }
 }
