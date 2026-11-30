@@ -285,6 +285,22 @@ def techo_yeso(seed=0):
     return img(rgb)
 
 
+def techo_grieta(seed=0):
+    """El plafón de yeso a punto de caerse (30-nov-2026, la trampa del techo del hotel): los mismos casetones, pero con grietas
+    largas y oscuras, una panza de humedad y el yeso pelado en pedazos (se ve el enlistonado de madera)."""
+    y, x = np.mgrid[0:N, 0:N]
+    rgb = np.array(techo_yeso(seed * 3).convert('RGB'), dtype=np.float32)
+    hum = fbm(N, N, 6, seed + 21301)
+    rgb = mix(rgb, np.broadcast_to(hexc('#3e3424'), rgb.shape), np.clip((hum - 0.45) * 1.6, 0, 0.6))
+    rgb = cracks(rgb, seed + 21302, n=4, dark=0.35)
+    # pedazos pelados: el enlistonado (tiras de madera oscura) se asoma
+    pel = fbm(N, N, 9, seed + 21303) > 0.68
+    liston = (y % 4) < 2
+    rgb = np.where((pel & liston)[..., None], hexc('#3b2a18') * 1.0, np.where(pel[..., None], hexc('#1c140c') * 1.0, rgb))
+    rgb = grime(rgb, seed + 21304, amount=0.3)
+    return img(rgb)
+
+
 # ---------------------------------------------------------------- el piso del hotel que no debería existir (29-nov-2026)
 def papel_amarillo(seed=0):
     """Papel tapiz amarillo de oficina vieja, con rayas verticales tenues y manchas de humedad que bajan (el "nivel 0")."""

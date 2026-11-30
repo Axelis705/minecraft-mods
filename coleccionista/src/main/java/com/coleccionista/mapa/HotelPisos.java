@@ -219,6 +219,24 @@ public final class HotelPisos {
         };
     }
 
+    /**
+     * Los pisos con elevador exprés (30-nov-2026, Axelis: "del 1 al 5, al 10, al 15 y al 20, y entre todos"): en el lugar del cuarto N4
+     * (arriba de la cruz), una cabina de 4 x 4 con cuatro botones (uno por cada otro piso exprés) y su puerta corrediza al pasillo norte.
+     */
+    public static final int[] EXPRES = {1, 5, 10, 15, 20};
+    static final String CUARTO_EXPRES = "N4";
+    /** El interior de la cabina exprés (x0, z0, x1, z1), en todos los pisos que la tienen. */
+    public static final int[] EXPRES_DENTRO = {30, 3, 33, 6};
+
+    public static boolean expres(int f) {
+        for (int e : EXPRES) {
+            if (e == f) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** Los pisos con un elevador descompuesto (en el lugar de un cuarto) y cuál cuarto. */
     static String elevadorRoto(int f) {
         return switch (f) {
@@ -323,7 +341,7 @@ public final class HotelPisos {
     }
 
     /** Contadores de marcas (rata, púa, candelabro, charco, nota, botiquín, tubo). */
-    private static final int RATA = 0, PUA = 1, CAND = 2, CHARCO = 3, NOTA = 4, BOT = 5;
+    private static final int RATA = 0, PUA = 1, CAND = 2, CHARCO = 3, NOTA = 4, BOT = 5, TECHO = 6, VAPOR = 7;
 
     private static Hecho obra(Plano p, int f, Random r) {
         int y0 = y0(f);
@@ -386,6 +404,8 @@ public final class HotelPisos {
             } else if (pl == Planta.NIVEL_CERO || pl != Planta.NORMAL && adentro(c)) {
                 // (ese lugar lo ocupa el salón del piso)
                 continue;
+            } else if (c.nombre.equals(CUARTO_EXPRES) && expres(f)) {
+                expres(p, c, y0, f);
             } else if (c.nombre.equals(elevadorRoto(f))) {
                 elevadorRoto(p, c, y0);
             } else {
@@ -800,6 +820,61 @@ public final class HotelPisos {
     }
 
     /**
+     * La cabina del elevador exprés (en el cuarto N4: x 29..35, z 1..6, con la puerta en el muro z 7): por dentro 4 x 4 (x 30..33, z 3..6)
+     * y 3 de alto, de metal negro con cobre, piso de placa y rejilla, dos paneles de luz; en el fondo, un botón por cada OTRO piso exprés con
+     * su número arriba; al frente, dos hojas corredizas (abiertas mientras no viaja). Afuera, arriba de la puerta: ELEVADOR EXPRÉS y los
+     * pisos a los que va. Marcas: {@code hotel.expres.F} (adentro, mirando a la puerta), {@code .a}/{@code .b} (las hojas) y
+     * {@code .boton.D} (el botón que lleva al piso D).
+     */
+    private static void expres(Plano p, Cuarto c, int y0, int f) {
+        int ix0 = EXPRES_DENTRO[0], iz0 = EXPRES_DENTRO[1], ix1 = EXPRES_DENTRO[2], iz1 = EXPRES_DENTRO[3];
+        for (int x = c.x0; x <= c.x1; x++) {
+            for (int z = c.z0; z <= c.pz; z++) {
+                boolean dentro = x >= ix0 && x <= ix1 && z >= iz0 && z <= iz1;
+                p.set(x, y0, z, C + (dentro && (x + z) % 2 == 0 ? "rejilla_piso[type=double]" : "metal_placa"));
+                for (int y = y0 + 1; y <= y0 + 4; y++) {
+                    if (dentro && y <= y0 + 3) {
+                        p.set(x, y, z, "air");
+                    } else {
+                        p.set(x, y, z, C + ((x + y + z) % 4 == 0 ? "cobre_viejo" : "metal_negro"));
+                    }
+                }
+            }
+        }
+        // el techo: dos paneles de luz y su luz invisible
+        for (int x : new int[] {31, 32}) {
+            p.set(x, y0 + 4, 5, C + "panel_luz");
+        }
+        p.set(31, y0 + 3, 5, "light[level=12]");
+        // la puerta: dos hojas corredizas en el muro (z 7), abiertas (el juego las cierra al viajar)
+        int z = c.pz;
+        p.set(32, y0 + 1, z, C + "puerta_ascensor[facing=north,half=lower,hinge=left,open=true]");
+        p.set(32, y0 + 2, z, C + "puerta_ascensor[facing=north,half=upper,hinge=left,open=true]");
+        p.set(31, y0 + 1, z, C + "puerta_ascensor[facing=north,half=lower,hinge=right,open=true]");
+        p.set(31, y0 + 2, z, C + "puerta_ascensor[facing=north,half=upper,hinge=right,open=true]");
+        p.set(31, y0, z, C + "metal_placa");
+        p.set(32, y0, z, C + "metal_placa");
+        p.marca("hotel.expres." + f + ".a", 32, y0 + 1, z, 0F);
+        p.marca("hotel.expres." + f + ".b", 31, y0 + 1, z, 0F);
+        // afuera, arriba de la puerta
+        p.texto(31, y0 + 3, z + 1, "placa", "south", 0xD9A93A, "ELEVADOR", "EXPRÉS");
+        p.texto(32, y0 + 3, z + 1, "placa", "south", 0xD9A93A, "1 · 5 · 10", "15 · 20");
+        // adentro, en el fondo: un botón por cada otro piso exprés, con su número arriba
+        int x = ix0;
+        for (int d : EXPRES) {
+            if (d == f) {
+                continue;
+            }
+            p.set(x, y0 + 2, iz0, "minecraft:polished_blackstone_button[face=wall,facing=south,powered=false]");
+            p.texto(x, y0 + 3, iz0, "placa", "south", 0xF2CE6B, "PISO", String.valueOf(d));
+            p.marca("hotel.expres." + f + ".boton." + d, x, y0 + 2, iz0, 0F);
+            x++;
+        }
+        p.marca("hotel.expres." + f, (ix0 + ix1) / 2, y0 + 1, (iz0 + iz1) / 2 + 1, 0F);
+        ascensores++;
+    }
+
+    /**
      * Un tramo de pasillo derrumbado (el techo se vino abajo): escombro de dos bloques de alto (no se brinca) con losas y una viga encima.
      * El pasillo en anillo y la cruz dejan siempre otro camino.
      */
@@ -1207,6 +1282,35 @@ public final class HotelPisos {
                 p.marca("hotel.charco." + cont[CHARCO]++, (int) q[0], y0 + 1, (int) q[1], 0F);
             }
         }
+        // las trampas nuevas (30-nov-2026, Axelis: "que quiten un poco de vida; que dé tiempo de irte para atrás, pero no hacia adelante"):
+        // en los pisos nones un tramo de techo agrietado que se viene abajo; en los pares, una tubería del techo que revienta con vapor.
+        // Cada una en un tramo derecho de pasillo de 4 de largo por 3 de ancho (lejos de puertas): al pisarlo se avisa (crujido o
+        // silbido) y casi enseguida cae; quien acaba de entrar alcanza a salir para atrás, pero no a cruzarlo
+        int[] zt = tramoTrampa(p, y0, pasillo, r);
+        if (zt != null) {
+            boolean techo = f % 2 == 1 && planta(f) != Planta.NIVEL_CERO;
+            String k = techo ? "hotel.techo." + cont[TECHO]++ : "hotel.vapor." + cont[VAPOR]++;
+            p.marca(k, zt[0], y0 + 1, zt[1], 0F);
+            p.marca(k + ".b", zt[2], y0 + 1, zt[3], 0F);
+            boolean largoX = zt[2] - zt[0] == 3;
+            if (techo) {
+                for (int x = zt[0]; x <= zt[2]; x++) {
+                    for (int z = zt[1]; z <= zt[3]; z++) {
+                        p.set(x, y0 + 5, z, C + "techo_grieta");
+                    }
+                }
+            } else {
+                // la tubería: por el centro del tramo, pegada al techo, y un bloque más a cada lado
+                int cx = (zt[0] + zt[2]) / 2, cz = (zt[1] + zt[3]) / 2;
+                for (int i = -1; i <= 4; i++) {
+                    int x = largoX ? zt[0] + i : cx, z = largoX ? cz : zt[1] + i;
+                    String b = p.get(x, y0 + 4, z);
+                    if (b == null || b.equals("air") || b.startsWith("light")) {
+                        p.set(x, y0 + 4, z, C + "tubo[axis=" + (largoX ? "x" : "z") + "]");
+                    }
+                }
+            }
+        }
         // un nido de ratas en un cuarto y un botiquín en la pared de otro
         if (!cs.isEmpty()) {
             Cuarto c = cs.get(r.nextInt(cs.size()));
@@ -1229,6 +1333,39 @@ public final class HotelPisos {
                 }
             }
         }
+    }
+
+    /**
+     * Un tramo para una trampa: 4 de largo por 3 de ancho (en x o en z), todo pasillo, sin nada a la altura del cuerpo, lejos de puertas,
+     * escaleras y ascensores, y con el techo de yeso de siempre arriba. Devuelve {x0, z0, x1, z1} o null.
+     */
+    private static int[] tramoTrampa(Plano p, int y0, Set<Long> pasillo, Random r) {
+        List<int[]> ops = new ArrayList<>();
+        for (long k : pasillo) {
+            int x0 = Plano.kx(k), z0 = Plano.kz(k);
+            for (boolean largoX : new boolean[] {true, false}) {
+                int x1 = x0 + (largoX ? 3 : 2), z1 = z0 + (largoX ? 2 : 3);
+                boolean ok = true;
+                for (int x = x0; x <= x1 && ok; x++) {
+                    for (int z = z0; z <= z1 && ok; z++) {
+                        ok = pasillo.contains(Plano.key(x, 0, z)) && !cercaDePuerta(p, x, y0, z) && "air".equals(p.get(x, y0 + 1, z))
+                                && "air".equals(p.get(x, y0 + 2, z)) && "techo_yeso".equals(idCorto(p.get(x, y0 + 5, z)));
+                    }
+                }
+                if (ok) {
+                    ops.add(new int[] {x0, z0, x1, z1});
+                }
+            }
+        }
+        return ops.isEmpty() ? null : ops.get(r.nextInt(ops.size()));
+    }
+
+    private static String idCorto(String b) {
+        if (b == null) {
+            return "";
+        }
+        int i = b.indexOf('[');
+        return (i >= 0 ? b.substring(0, i) : b).replace(C, "");
     }
 
     /** Lo que aparta un lugar mientras se amueblan los cuartos (al final se vuelve aire). */

@@ -676,6 +676,10 @@ public final class Revisor {
                 || n.endsWith("_wall_head") || n.endsWith("_wall_skull") || n.endsWith("wall_hanging_sign")) {
             return "wall";
         }
+        if (n.endsWith("_button") || n.equals("lever")) {
+            // (botones y palancas: en la pared, en el piso o en el techo según "face")
+            return v.contains("face=wall") ? "wall" : v.contains("face=ceiling") ? "hang" : "floor";
+        }
         if (n.equals("lantern") || n.equals("soul_lantern")) {
             return v.contains("hanging=true") ? "hang" : "floor";
         }

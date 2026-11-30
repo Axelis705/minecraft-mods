@@ -31,12 +31,12 @@ punto 2 paso_veintiuno.codo1 0
 punto 3 paso_veintiuno.codo2 0
 punto 4 paso_veintiuno.fin 270
 
-# el pasillo (x del mundo 1094..1109; sale en z 37..38, llega en z 21..22)
-piso 0 alto 4 origen 0 20
-      ##########
-      #a3aaaaaa4
-      #aaaaaaaaa
-      #Taa######
+# el pasillo (x del mundo 1094..1109; sale en z 4..5, llega en z 21..22)
+piso 0 alto 4 origen 0 3
+###########
+1aaaaaaa2a#
+aaaaaaaaaa#
+#######Taa#
       #aaa#
       #aaH#
       #aaa#
@@ -49,8 +49,9 @@ piso 0 alto 4 origen 0 20
       #aaH#
       #aaa#
       #Taa#
-#######aaa#
-1aaaaaaa2a#
-aaaaaaaaaa#
-###########
+      #aaa#
+      #aaH######
+      #a3aaaaaa4
+      #aaaaaaaaa
+      ##########
 fin

@@ -201,6 +201,82 @@ public final class PruebaHotel {
         t.add("hotel: un susto", 600, () -> t.cmd("evento hotel susto"));
         t.add("hotel: sustos", 100, () -> t.check(com.coleccionista.hotel.Sustos.hechos > 0, "hubo un susto: " + com.coleccionista.hotel.Sustos.hechos));
         t.waitFor("hotel: el Botones apaga luces", 15000, () -> com.coleccionista.hotel.Sustos.apagadas() > 0);
+        // el elevador exprés (30-nov-2026): la cabina del piso 1 por dentro (los botones) y un viaje al 10
+        t.photo("h37_expres", 1500, () -> {
+            t.cmd("gamemode spectator @a");
+            BlockPos c = m("hotel.expres.1");
+            if (c != null) {
+                t.lookFrom(c.getX() + 0.5, c.getY(), c.getZ() + 2.4, c.getX() + 0.5, c.getY() + 1.2, c.getZ() - 1.5);
+            }
+        });
+        t.add("hotel: exprés al 10", 300, () -> {
+            BlockPos c = m("hotel.expres.1");
+            if (c != null) {
+                t.lookFrom(c.getX() + 0.5, c.getY(), c.getZ() + 0.5, c.getX() + 0.5, c.getY() + 1, c.getZ() + 4);
+            }
+        });
+        t.add("hotel: pedir exprés", 5000, () -> t.cmd("evento hotel expres 1 10"));
+        t.add("hotel: llegué al 10", 100, () -> {
+            BlockPos d = m("hotel.expres.10");
+            double y = Minecraft.getInstance().player.getY();
+            t.check(d != null && Math.abs(y - d.getY()) < 1.5 && com.coleccionista.hotel.Expres.hechos > 0,
+                    "el exprés me llevó al piso 10: y=" + y + " esperado=" + (d == null ? "?" : d.getY()));
+        });
+        t.photo("h38_expres_llegada", 1500, () -> {
+            BlockPos d = m("hotel.expres.10");
+            if (d != null) {
+                t.lookFrom(d.getX() + 0.5, d.getY(), d.getZ() + 6.5, d.getX() + 0.5, d.getY() + 1.2, d.getZ() + 2);
+            }
+        });
+        // las trampas nuevas (30-nov-2026): el techo que se viene abajo y la tubería que revienta (se pisa la orilla del tramo y se mira)
+        t.photo("h39_techo_grieta", 1500, () -> {
+            BlockPos a = m("hotel.techo.0"), b = m("hotel.techo.0.b");
+            if (a != null && b != null) {
+                double cx = (a.getX() + b.getX()) / 2.0 + 0.5, cz = (a.getZ() + b.getZ()) / 2.0 + 0.5;
+                boolean largoX = b.getX() - a.getX() == 3;
+                t.lookFrom(largoX ? a.getX() - 2.5 : cx, a.getY(), largoX ? cz : a.getZ() - 2.5, cx, a.getY() + 3.5, cz);
+            }
+        });
+        t.add("hotel: pisar el techo", 2200, () -> {
+            t.cmd("gamemode adventure @a");
+            BlockPos a = m("hotel.techo.0"), b = m("hotel.techo.0.b");
+            if (a != null && b != null) {
+                double cx = (a.getX() + b.getX()) / 2.0 + 0.5, cz = (a.getZ() + b.getZ()) / 2.0 + 0.5;
+                boolean largoX = b.getX() - a.getX() == 3;
+                t.lookFrom(largoX ? a.getX() + 0.5 : cx, a.getY(), largoX ? cz : a.getZ() + 0.5, cx, a.getY() + 0.5, cz);
+            }
+        });
+        t.photo("h40_techo_caido", 300, () -> {
+            BlockPos a = m("hotel.techo.0"), b = m("hotel.techo.0.b");
+            if (a != null && b != null) {
+                double cx = (a.getX() + b.getX()) / 2.0 + 0.5, cz = (a.getZ() + b.getZ()) / 2.0 + 0.5;
+                boolean largoX = b.getX() - a.getX() == 3;
+                t.cmd("gamemode spectator @a");
+                t.lookFrom(largoX ? a.getX() - 2.5 : cx, a.getY() + 0.5, largoX ? cz : a.getZ() - 2.5, cx, a.getY() + 2.5, cz);
+            }
+        });
+        t.add("hotel: vapor", 600, () -> {
+            t.cmd("gamemode adventure @a");
+            BlockPos a = m("hotel.vapor.0"), b = m("hotel.vapor.0.b");
+            if (a != null && b != null) {
+                double cx = (a.getX() + b.getX()) / 2.0 + 0.5, cz = (a.getZ() + b.getZ()) / 2.0 + 0.5;
+                boolean largoX = b.getX() - a.getX() == 3;
+                t.lookFrom(largoX ? a.getX() + 0.5 : cx, a.getY(), largoX ? cz : a.getZ() + 0.5, cx, a.getY() + 1, cz);
+            }
+        });
+        t.photo("h41_vapor", 400, () -> {
+            BlockPos a = m("hotel.vapor.0"), b = m("hotel.vapor.0.b");
+            if (a != null && b != null) {
+                double cx = (a.getX() + b.getX()) / 2.0 + 0.5, cz = (a.getZ() + b.getZ()) / 2.0 + 0.5;
+                boolean largoX = b.getX() - a.getX() == 3;
+                t.cmd("gamemode spectator @a");
+                t.lookFrom(largoX ? a.getX() - 3.5 : cx, a.getY(), largoX ? cz : a.getZ() - 3.5, cx, a.getY() + 1, cz);
+            }
+        });
+        t.add("hotel: trampas nuevas", 3000, () -> t.check(com.coleccionista.hotel.Trampas.hechos >= 1,
+                "se disparó el techo (y el vapor va): " + com.coleccionista.hotel.Trampas.hechos));
+        t.add("hotel: trampas nuevas 2", 100, () -> t.check(com.coleccionista.hotel.Trampas.hechos >= 2,
+                "se dispararon las dos trampas nuevas: " + com.coleccionista.hotel.Trampas.hechos));
         // rendimiento (30-nov-2026, Axelis: bajan los FPS en el hotel): cuadros por segundo en la llegada del piso 1 con el parpadeo normal y
         // sin parpadeo (en la nube se dibuja sin tarjeta de video: los números sirven para comparar, no son los de una computadora de verdad)
         medir(t, "normal");

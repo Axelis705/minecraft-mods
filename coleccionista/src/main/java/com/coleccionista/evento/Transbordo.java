@@ -42,7 +42,7 @@ public final class Transbordo {
     /** El tren fantasma del pasillo de los payasos (de la caja de música a la caja sorpresa). */
     public static final Vehiculo TREN = new Vehiculo("tren", "tren_a", "tren_b", Cabina.Tipo.TREN, Vehiculos.CAB_ANCHO,
             Vehiculos.Estilo.TREN.alto, Vehiculos.CAB_FONDO, 200, null, null, true);
-    /** El elevador de la merienda (de la caja sorpresa al salón de té). */
+    /** El elevador de la galería de espejos (de la caja sorpresa al salón del piano; antes del 30-nov-2026 iba al té). */
     public static final Vehiculo ELEVADOR = new Vehiculo("elevador", "elev_a", "elev_b", Cabina.Tipo.ELEVADOR, Vehiculos.CAB_ANCHO,
             Vehiculos.Estilo.ELEVADOR.alto, Vehiculos.CAB_FONDO, 180, null, null, true);
 
@@ -50,7 +50,7 @@ public final class Transbordo {
     public static Vehiculo delPaso(String hacia) {
         return switch (hacia) {
             case "sorpresa" -> TREN;
-            case "te" -> ELEVADOR;
+            case "piano" -> ELEVADOR;
             default -> null;
         };
     }

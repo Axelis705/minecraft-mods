@@ -10,8 +10,8 @@ package com.coleccionista.mapa;
 public final class Pasos {
     /** Las salas a las que se llega caminando, en orden, con la que se deja y dónde empieza su pasillo (x relativa, como las zonas). */
     public static final String[][] PASOS = {
-            {"caja", "mansion", "775"}, {"sorpresa", "caja", "852"}, {"te", "sorpresa", "934"}, {"piano", "te", "1014"},
-            {"veintiuno", "piano", "1094"}};
+            {"caja", "mansion", "775"}, {"sorpresa", "caja", "852"}, {"piano", "sorpresa", "934"}, {"te", "piano", "1014"},
+            {"veintiuno", "te", "1094"}};
 
     private Pasos() {
     }
@@ -22,7 +22,8 @@ public final class Pasos {
         // en dos pasillos, a la mitad del tramo largo, un vehículo (dos cabinas espalda con espalda: se sube en una y se baja de la otra)
         if (sala.equals("sorpresa")) {
             Vehiculos.cabinaDoble(p, "tren_a", "tren_b", 8, 10, 1, Vehiculos.Estilo.TREN);
-        } else if (sala.equals("te")) {
+        } else if (sala.equals("piano")) {
+            // (el elevador va en el pasillo que sale de la caja sorpresa: desde el 30-nov-2026 ese lleva al piano)
             Vehiculos.cabinaDoble(p, "elev_a", "elev_b", 7, 36, -1, Vehiculos.Estilo.ELEVADOR);
         }
         return p;

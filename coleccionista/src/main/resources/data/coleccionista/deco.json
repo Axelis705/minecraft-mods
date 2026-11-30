@@ -595,6 +595,13 @@
    "light": 0
   },
   {
+   "id": "techo_grieta",
+   "kind": "cubo",
+   "sound": "stone",
+   "strength": 2.0,
+   "light": 0
+  },
+  {
    "id": "papel_verde",
    "kind": "cubo",
    "sound": "wool",

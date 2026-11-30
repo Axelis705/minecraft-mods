@@ -176,7 +176,7 @@ public final class Te {
         if (!Complejo.construido(s, "te")) {
             return Component.translatable(MOD + ".te.sin_mapa");
         }
-        if (!Complejo.construido(s, "sorpresa")) {
+        if (!Complejo.construido(s, "piano")) {
             return llegar(s);
         }
         Pruebas.cerrarOtras(s, "te");
@@ -185,7 +185,7 @@ public final class Te {
         if (adelante) {
             Adelante.abrir(s, "te", "pas_te", true);
         } else {
-            puertas(s, "pas_sor", true);
+            puertas(s, "pas_piano", true);
         }
         fase = Fase.PASILLO;
         desde = t;
@@ -218,14 +218,14 @@ public final class Te {
             if (ad && Cabina.dentro(s, "pas_te", e, Pasaje.ANCHO, Pasaje.ALTO, Pasaje.LARGO)) {
                 continue; // ya llegó caminando
             }
-            if (Complejo.construido(s, "sorpresa") && Cabina.dentro(s, "pas_sor", e, Pasaje.ANCHO, Pasaje.ALTO, Pasaje.LARGO)) {
+            if (Complejo.construido(s, "piano") && Cabina.dentro(s, "pas_piano", e, Pasaje.ANCHO, Pasaje.ALTO, Pasaje.LARGO)) {
                 enPasillo.add(e);
             } else {
                 fuera.add(e);
             }
         }
         if (!enPasillo.isEmpty()) {
-            Cabina.trasladar(s, "pas_sor", "pas_te", enPasillo, List.of());
+            Cabina.trasladar(s, "pas_piano", "pas_te", enPasillo, List.of());
         }
         BlockPos c = Complejo.pos(s, "pas_te.centro");
         int n = 0;
@@ -236,7 +236,7 @@ public final class Te {
             ir(s, e, c.getX() + 0.5 - 1.5 + (n % 3) * 1.5, c.getY(), c.getZ() + 0.5 - 1 + (n / 3 % 4), 270F);
             n++;
         }
-        puertas(s, "pas_sor", false);
+        puertas(s, "pas_piano", false);
         puertas(s, "pas_te", true);
         fase = Fase.LLEGANDO;
         desde = t;
@@ -289,7 +289,7 @@ public final class Te {
         }
         puertas(s, "pas_te", false);
         crearSofa(s);
-        Escena.presentacion(s, "V", MOD + ".te.titulo", MOD + ".te.lema");
+        Escena.presentacion(s, "VI", MOD + ".te.titulo", MOD + ".te.lema");
         Pantallas.soloGrande(s, true);
         Pantallas.hablar(s, "te", () -> empezarParejas(s));
         Evento.get(s).prueba(s, PRUEBA);
@@ -545,11 +545,14 @@ public final class Te {
     /** Las jaulas en un orden que reparte a la gente alrededor de la mesa (no todas juntas de un lado). */
     private static List<Integer> ordenJaulas() {
         List<Integer> l = new ArrayList<>();
-        for (int k = 0; k < SalaTe.JAULAS; k += 2) {
-            l.add(k);
-        }
-        for (int k = 1; k < SalaTe.JAULAS; k += 2) {
-            l.add(k);
+        // primero las de adentro (más cerca de la mesa), repartidas; luego las de afuera (30-nov-2026, para 30)
+        for (int[] r : new int[][] {{0, SalaTe.JAULAS_DENTRO}, {SalaTe.JAULAS_DENTRO, SalaTe.JAULAS}}) {
+            for (int k = r[0]; k < r[1]; k += 2) {
+                l.add(k);
+            }
+            for (int k = r[0] + 1; k < r[1]; k += 2) {
+                l.add(k);
+            }
         }
         return l;
     }
@@ -1049,7 +1052,7 @@ public final class Te {
         long dt = t - desde;
         switch (fase) {
             case PASILLO -> {
-                String pas = adelante ? "pas_te" : "pas_sor";
+                String pas = adelante ? "pas_te" : "pas_piano";
                 if (t % 10 == 0) {
                     boolean todos = true;
                     int n = 0;
@@ -1219,7 +1222,7 @@ public final class Te {
             case FIN -> {
                 if (aPiano > 0 && t >= aPiano) {
                     aPiano = 0;
-                    Piano.llamar(s);
+                    Veintiuno.llamar(s);
                     return;
                 }
             }
@@ -1339,9 +1342,9 @@ public final class Te {
                 }
             }
             Evento.get(s).prueba(s, Component.translatable(MOD + ".te.fin_capitulo").getString());
-            Coleccionista.LOGGER.info("COLECCIONISTA_CAPITULO5 fin vivos={}", ev.vivos().size());
-            // y de aquí, solos, al salón de baile (el piano gigante)
-            if (Piano.encadenar && Complejo.construido(s, "piano") && fase == Fase.FIN) {
+            Coleccionista.LOGGER.info("COLECCIONISTA_CAPITULO6 fin vivos={}", ev.vivos().size());
+            // y de aquí, solos, a la final (30-nov-2026: el té va después del piano)
+            if (Veintiuno.encadenar && Complejo.construido(s, "veintiuno") && fase == Fase.FIN) {
                 aPiano = t + 80;
             }
         });
@@ -1461,7 +1464,7 @@ public final class Te {
             if (m != null) {
                 return m;
             }
-        } else if (fase == Fase.PASILLO && !Cabina.dentro(s, "pas_sor", sp, Pasaje.ANCHO, Pasaje.ALTO, Pasaje.LARGO)) {
+        } else if (fase == Fase.PASILLO && !Cabina.dentro(s, "pas_piano", sp, Pasaje.ANCHO, Pasaje.ALTO, Pasaje.LARGO)) {
             return Objetivo.Meta.en(Complejo.pos(s, "pas_sor.centro"), 1.5, MOD + ".obj.pasillo");
         }
         if (fase == Fase.LLEGANDO && desde <= t && !enSalon(s, sp)) {

@@ -16,9 +16,10 @@ DIR = os.path.join(AQUI, '..', '..', 'src', 'main', 'resources', 'data', 'colecc
 PASOS = [
     ('caja', 775, 15, 8, 'cajas'),
     ('sorpresa', 852, 18, 8, 'payasos'),
-    ('te', 934, 16, 39, 'merienda'),
-    ('piano', 1014, 16, 4, 'espejos'),
-    ('veintiuno', 1094, 16, 37, 'cartas'),
+    # (30-nov-2026: el piano va antes que el té)
+    ('piano', 934, 16, 39, 'espejos'),
+    ('te', 1014, 16, 37, 'merienda'),
+    ('veintiuno', 1094, 16, 4, 'cartas'),
 ]
 Z_LLEGA = 21
 
@@ -40,7 +41,7 @@ LEYENDA = """\
 # Un pasillo hacia adelante (lo arma herramientas/mapas/pasos_plano.py; lo lee Casa.java). Cada letra, una columna de bloques.
 mueble V coleccionista:vitrina doble
 mueble C coleccionista:candelabro doble
-mueble K coleccionista:cajon encima=coleccionista:muneca[facing={mira}]
+mueble K coleccionista:caja_madera encima=coleccionista:muneca[facing={mira}]
 mueble O coleccionista:barril
 mueble x coleccionista:craneo
 mueble z coleccionista:zapatos

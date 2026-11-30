@@ -163,8 +163,9 @@ public final class JuegoHotel {
 
     private static void fase(MinecraftServer s, Fase f) {
         if (fase == Fase.JUEGO && f != Fase.JUEGO) {
-            // (se acabó el juego: las luces que apagó el Botones, prendidas otra vez)
+            // (se acabó el juego: las luces que apagó el Botones, prendidas otra vez; los exprés, abiertos y sin viajes)
             Sustos.reiniciar(nivel(s));
+            Expres.reiniciar(s);
         }
         fase = f;
         faseDesde = ahora(s);
@@ -549,6 +550,9 @@ public final class JuegoHotel {
             l.setBlock(c, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
         }
         charcos.clear();
+        // el techo que se cayó y la tubería que reventó (la partida anterior), como nuevos; los exprés abiertos
+        Trampas.reiniciar(l);
+        Expres.reiniciar(s);
         // lo que haya quedado tirado (tubos soltados)
         BlockPos o = Complejo.origen(s, "hotel");
         if (o != null) {
@@ -707,10 +711,57 @@ public final class JuegoHotel {
             }
             rata(s, k);
         }
+        ratasEnCuartos(s);
         Anuncio.sonido(s, SoundEvents.BELL_BLOCK, 1F, 0.5F);
         Anuncio.todos(s, Anuncio.coleccionista(Component.translatable(MOD + ".hotel.chat.empieza", segundos / 60)));
         Coleccionista.LOGGER.info("COLECCIONISTA_HOTEL juego salida={} ({}) botones={} llegaron={}", salida, Hotel.codigo(salida), botones.size(),
                 llegados);
+    }
+
+    /** Cuántas ratas extra por piso, en cuartos con la puerta abierta (30-nov-2026, Axelis: "más ratas, no solo en los nidos"). */
+    public static int ratasPorPiso = 2;
+
+    /**
+     * Ratas sueltas: en cada piso, en uno o dos cuartos al azar (salitas, recámaras, oficinas...), la puerta se queda entreabierta y adentro
+     * hay una rata (no sale de nido ni vuelve a salir). Quien se asoma o pasa por enfrente la despierta.
+     */
+    private static void ratasEnCuartos(MinecraftServer s) {
+        ServerLevel l = nivel(s);
+        int n = 0;
+        for (int f = 1; f <= Hotel.PISOS; f++) {
+            List<String> cs = new ArrayList<>();
+            for (int i = 1; i <= 60; i++) {
+                String k = "hotel.cuarto." + f + "." + (f * 100 + i);
+                if (Complejo.pos(s, k) != null) {
+                    cs.add(k);
+                }
+            }
+            java.util.Collections.shuffle(cs, R);
+            for (int j = 0; j < Math.min(ratasPorPiso, cs.size()); j++) {
+                BlockPos m = Complejo.pos(s, cs.get(j));
+                double r = Math.toRadians(Complejo.yaw(cs.get(j)));
+                int dx = (int) Math.round(-Math.sin(r)), dz = (int) Math.round(Math.cos(r));
+                BlockPos puerta = m.offset(-dx, 0, -dz);
+                BlockState st = l.getBlockState(puerta);
+                if (st.getBlock() instanceof com.coleccionista.bloque.deco.DecoBatiente d && !st.getValue(net.minecraft.world.level.block.DoorBlock.OPEN)) {
+                    d.setOpen(null, l, st, puerta, true);
+                }
+                BlockPos dentro = null;
+                for (int k = 2; k <= 4 && dentro == null; k++) {
+                    BlockPos q = m.offset(-dx * k, 0, -dz * k);
+                    if (l.getBlockState(q).getCollisionShape(l, q).isEmpty() && l.getBlockState(q.above()).getCollisionShape(l, q.above()).isEmpty()) {
+                        dentro = q;
+                    }
+                }
+                Rata rt = dentro == null ? null : ModRegistry.RATA.get().create(l);
+                if (rt != null) {
+                    rt.moveTo(dentro.getX() + 0.5, dentro.getY(), dentro.getZ() + 0.5, R.nextFloat() * 360F, 0F);
+                    l.addFreshEntity(rt);
+                    n++;
+                }
+            }
+        }
+        Coleccionista.LOGGER.info("COLECCIONISTA_HOTEL ratas_en_cuartos={}", n);
     }
 
     private static void rata(MinecraftServer s, int k) {
@@ -841,6 +892,7 @@ public final class JuegoHotel {
             }
             Sustos.tick(s, l, now, bs);
         }
+        Expres.tick(s, now);
         // las trampas que ya se jalaron: ¡pum!
         for (Map.Entry<Integer, Object[]> d : new ArrayList<>(disparo.entrySet())) {
             if (now >= (long) d.getValue()[0]) {
@@ -907,6 +959,7 @@ public final class JuegoHotel {
         }
         charcos(s, l, now, adentro);
         candelabros(s, l, now, adentro);
+        Trampas.tick(s, l, now, adentro);
         // las ratas que se acabaron vuelven a salir de su nido (a los 45 s)
         if (now % 20 == 0) {
             for (int k = 0; k < 256; k++) {
@@ -1327,6 +1380,10 @@ public final class JuegoHotel {
         BlockPos p = e.getPos();
         BlockState st = l.getBlockState(p);
         String id = id(st);
+        // los botones del elevador exprés (el botón se hunde como cualquier botón; el viaje lo hace Expres)
+        if (st.getBlock() instanceof net.minecraft.world.level.block.ButtonBlock && Expres.picar(s, sp, p)) {
+            return;
+        }
         if (st.is(net.minecraft.world.level.block.Blocks.BARRIER)) {
             for (int k = 0; k < 256; k++) {
                 BlockPos d = Complejo.pos(s, "hotel.serv." + k);
@@ -1623,8 +1680,9 @@ public final class JuegoHotel {
             if (cae == null) {
                 for (Entity e : adentro) {
                     double dx = e.getX() - (c.getX() + 0.5), dz = e.getZ() - (c.getZ() + 0.5);
-                    if (dx * dx + dz * dz < 1.6 && Math.abs(e.getY() - c.getY()) < 1.5) {
-                        caeEn.put(k, now + 12);
+                    // (30-nov-2026, Axelis: "demasiado fácil de esquivar"): se suelta casi enseguida y cae rápido
+                    if (dx * dx + dz * dz < 2.0 && Math.abs(e.getY() - c.getY()) < 1.5) {
+                        caeEn.put(k, now + 4);
                         l.playSound(null, c.above(3), SoundEvents.CHAIN_BREAK, SoundSource.BLOCKS, 1.2F, 0.6F);
                         l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.FALLING_DUST,
                                 net.minecraft.world.level.block.Blocks.GRAVEL.defaultBlockState()), c.getX() + 0.5, c.getY() + 3.2, c.getZ() + 0.5, 10, 0.3, 0.1, 0.3, 0);
@@ -1640,6 +1698,7 @@ public final class JuegoHotel {
                     FallingBlockEntity f = FallingBlockEntity.fall(l, a, st);
                     f.setHurtsEntities(2.5F, 8);
                     f.dropItem = false;
+                    f.setDeltaMovement(0, -0.8, 0);
                 }
                 l.playSound(null, c, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.4F, 0.6F);
             }
@@ -1913,7 +1972,7 @@ public final class JuegoHotel {
         }
         String[] consejos = {"hotel.p2.juntos", "hotel.p2.escaleras", "hotel.pista.agachate", "hotel.pista.tubo",
                 "hotel.pista.correr", "hotel.pista.timbre", "hotel.pista.cuartos", "hotel.pista.botiquin", "hotel.pista.clausurada",
-                "hotel.pista.comida"};
+                "hotel.pista.comida", "hotel.pista.expres"};
         // los lugares, por piso (29-nov-2026: salían tres "no está en el piso..." juntas en un mismo piso; ahora cada piso lleva a lo
         // más una que descarta un piso, a lo más una de las que hay que juntar y uno o dos consejos)
         Map<Integer, List<BlockPos>> porPiso = new LinkedHashMap<>();
@@ -2249,6 +2308,8 @@ public final class JuegoHotel {
         limpiarTodo(s);
         escaleras(s, false);
         Sustos.reiniciar(nivel(s));
+        Expres.reiniciar(s);
+        Trampas.reiniciar(nivel(s));
         pistas = new ListTag();
         syncPistas(s);
         hecho = false;

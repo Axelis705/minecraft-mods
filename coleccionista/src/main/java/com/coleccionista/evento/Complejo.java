@@ -101,10 +101,10 @@ public final class Complejo {
             l.add(new Zona("caja", com.coleccionista.mapa.CajaMusica.crear(SEMILLA), 790, 0, 400, 1));
             // capítulo 4: la caja sorpresa (el teatrito de Resortes), al este de la caja de música
             l.add(new Zona("sorpresa", com.coleccionista.mapa.SalaSorpresa.crear(SEMILLA), 870, 0, 400, 1));
-            // capítulo 5: el salón de té (las parejas, las jaulas colgadas y los cálices)
-            l.add(new Zona("te", com.coleccionista.mapa.SalaTe.crear(SEMILLA), 950, 0, 400, 1));
-            // capítulo 6: el salón de baile del piano gigante (la bailarina y los cuatro pianos de piso)
-            l.add(new Zona("piano", com.coleccionista.mapa.SalaPiano.crear(SEMILLA), 1030, 0, 400, 1));
+            // capítulo 5: el salón de baile del piano gigante (la bailarina y los cuatro pianos de piso); 30-nov-2026, antes que el té
+            l.add(new Zona("piano", com.coleccionista.mapa.SalaPiano.crear(SEMILLA), 950, 0, 400, 1));
+            // capítulo 6: el salón de té (las parejas, las jaulas colgadas y los cálices)
+            l.add(new Zona("te", com.coleccionista.mapa.SalaTe.crear(SEMILLA), 1030, 0, 400, 1));
             l.add(new Zona("veintiuno", com.coleccionista.mapa.SalaVeintiuno.crear(SEMILLA), 1110, 0, 400, 1));
             // el desenlace: el pasillo largo hacia la luz, pegado al este de la mesa de juego (sin margen: lo limpia la de junto)
             l.add(new Zona("salida_final", com.coleccionista.mapa.SalidaFinal.crear(SEMILLA), 1160, 0, 400, 0));

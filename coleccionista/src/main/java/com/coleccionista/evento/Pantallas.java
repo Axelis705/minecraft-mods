@@ -432,6 +432,8 @@ public final class Pantallas {
     public static List<Frase> te_fin() {
         List<Frase> l = new ArrayList<>();
         l.add(new Frase("terminado", 50, null, 1F));
+        // (30-nov-2026: el té va después del piano: el aviso de "queda un último juego" ahora se dice aquí, con su misma grabación)
+        l.add(new Frase("@piano_fin.ultimo", 95, null, 1F));
         l.add(new Frase("enteros", 80, null, 1F));
         return l;
     }
@@ -459,7 +461,6 @@ public final class Pantallas {
     public static List<Frase> piano_fin() {
         List<Frase> l = new ArrayList<>();
         l.add(new Frase("cansada", 65, null, 1F));
-        l.add(new Frase("ultimo", 95, null, 1F));
         l.add(new Frase("enteros", 80, null, 1F));
         return l;
     }
@@ -630,7 +631,8 @@ public final class Pantallas {
         quedan = fr.ticks();
         modo = "coleccionista";
         hablando = true;
-        linea = MOD + ".voz." + guionId + "." + fr.clave();
+        // ("@guion.clave": una frase de otro guion, con su grabación)
+        linea = fr.clave().startsWith("@") ? MOD + ".voz." + fr.clave().substring(1) : MOD + ".voz." + guionId + "." + fr.clave();
         numeroFrase++;
         // (30-nov-2026, Axelis: "si te vas moviendo, la voz se queda atrás"): la voz grabada ya no se manda como sonido en el lugar de cada
         // quien; la toca el cliente sin lugar (en los oídos, como la tele) al ver que empezó una frase nueva (VozColeccionista)

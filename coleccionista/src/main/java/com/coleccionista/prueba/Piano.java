@@ -148,7 +148,7 @@ public final class Piano {
         if (!Complejo.construido(s, "piano")) {
             return Component.translatable(MOD + ".piano.sin_mapa");
         }
-        if (!Complejo.construido(s, "te")) {
+        if (!Complejo.construido(s, "sorpresa")) {
             return llegar(s);
         }
         Pruebas.cerrarOtras(s, "piano");
@@ -157,7 +157,7 @@ public final class Piano {
         if (adelante) {
             Adelante.abrir(s, "piano", "pas_piano", true);
         } else {
-            puertas(s, "pas_te", true);
+            puertas(s, "pas_sor", true);
         }
         fase = Fase.PASILLO;
         desde = t;
@@ -189,14 +189,14 @@ public final class Piano {
             if (ad && Cabina.dentro(s, "pas_piano", e, Pasaje.ANCHO, Pasaje.ALTO, Pasaje.LARGO)) {
                 continue; // ya llegó caminando
             }
-            if (Complejo.construido(s, "te") && Cabina.dentro(s, "pas_te", e, Pasaje.ANCHO, Pasaje.ALTO, Pasaje.LARGO)) {
+            if (Complejo.construido(s, "sorpresa") && Cabina.dentro(s, "pas_sor", e, Pasaje.ANCHO, Pasaje.ALTO, Pasaje.LARGO)) {
                 enPasillo.add(e);
             } else {
                 fuera.add(e);
             }
         }
         if (!enPasillo.isEmpty()) {
-            Cabina.trasladar(s, "pas_te", "pas_piano", enPasillo, List.of());
+            Cabina.trasladar(s, "pas_sor", "pas_piano", enPasillo, List.of());
         }
         BlockPos c = Complejo.pos(s, "pas_piano.centro");
         int n = 0;
@@ -207,7 +207,7 @@ public final class Piano {
             ir(s, e, c.getX() + 0.5 - 1.5 + (n % 3) * 1.5, c.getY(), c.getZ() + 0.5 - 1 + (n / 3 % 4), 270F);
             n++;
         }
-        puertas(s, "pas_te", false);
+        puertas(s, "pas_sor", false);
         puertas(s, "pas_piano", true);
         fase = Fase.LLEGANDO;
         desde = t;
@@ -278,7 +278,7 @@ public final class Piano {
         if (bailarina != null) {
             bailarina.estado(Bailarina.BAILA);
         }
-        Escena.presentacion(s, "VI", MOD + ".piano.titulo", MOD + ".piano.lema");
+        Escena.presentacion(s, "V", MOD + ".piano.titulo", MOD + ".piano.lema");
         Pantallas.soloGrande(s, true);
         Pantallas.hablar(s, "piano", () -> {
             if (fase == Fase.HABLANDO) {
@@ -774,7 +774,7 @@ public final class Piano {
         long dt = t - desde;
         switch (fase) {
             case PASILLO -> {
-                String pas = adelante ? "pas_piano" : "pas_te";
+                String pas = adelante ? "pas_piano" : "pas_sor";
                 if (t % 10 == 0) {
                     boolean todos = true;
                     int n = 0;
@@ -920,9 +920,10 @@ public final class Piano {
             case FIN -> {
                 if (aFinal > 0 && t >= aFinal) {
                     aFinal = 0;
-                    if (Veintiuno.encadenar && Complejo.construido(s, "veintiuno")) {
-                        Coleccionista.LOGGER.info("COLECCIONISTA_PIANO a_la_final");
-                        Veintiuno.llamar(s);
+                    // (30-nov-2026: después del piano, la hora del té; y del té, la final)
+                    if (Te.encadenar && Complejo.construido(s, "te")) {
+                        Coleccionista.LOGGER.info("COLECCIONISTA_PIANO al_te");
+                        Te.llamar(s);
                         return;
                     }
                 }
@@ -1007,7 +1008,7 @@ public final class Piano {
         }
         Pantallas.hablar(s, "piano_fin", () -> {
             Evento.get(s).prueba(s, Component.translatable(MOD + ".piano.fin_capitulo").getString());
-            Coleccionista.LOGGER.info("COLECCIONISTA_CAPITULO6 fin vivos={}", Evento.get(s).vivos().size());
+            Coleccionista.LOGGER.info("COLECCIONISTA_CAPITULO5 fin vivos={}", Evento.get(s).vivos().size());
             if (fase == Fase.FIN) {
                 aFinal = t + 60;
             }
@@ -1087,7 +1088,7 @@ public final class Piano {
             if (m != null) {
                 return m;
             }
-        } else if (fase == Fase.PASILLO && !Cabina.dentro(s, "pas_te", sp, Pasaje.ANCHO, Pasaje.ALTO, Pasaje.LARGO)) {
+        } else if (fase == Fase.PASILLO && !Cabina.dentro(s, "pas_sor", sp, Pasaje.ANCHO, Pasaje.ALTO, Pasaje.LARGO)) {
             return Objetivo.Meta.en(Complejo.pos(s, "pas_te.centro"), 1.5, MOD + ".obj.pasillo");
         }
         if (fase == Fase.LLEGANDO && desde <= t && !enSalon(s, sp)) {

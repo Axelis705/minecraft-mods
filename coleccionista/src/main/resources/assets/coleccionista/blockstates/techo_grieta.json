@@ -1,0 +1,12 @@
+{
+ "variants": {
+  "": [
+   {
+    "model": "coleccionista:block/techo_grieta_0"
+   },
+   {
+    "model": "coleccionista:block/techo_grieta_1"
+   }
+  ]
+ }
+}

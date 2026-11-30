@@ -77,6 +77,9 @@ public final class ComandosHotel {
                     JuegoHotel.usar = BoolArgumentType.getBool(c, "si");
                     return ok(c, Component.literal("hotel usar=" + JuegoHotel.usar));
                 })))
+                .then(Commands.literal("expres").then(Commands.argument("de", IntegerArgumentType.integer(1, 20))
+                        .then(Commands.argument("a", IntegerArgumentType.integer(1, 20)).executes(c -> si(c, Expres.pedir(c.getSource().getServer(),
+                                IntegerArgumentType.getInteger(c, "de"), IntegerArgumentType.getInteger(c, "a"), null))))))
                 .then(Commands.literal("malas").then(Commands.argument("n", IntegerArgumentType.integer(0, 100)).executes(c -> {
                     // qué parte de las lámparas viejas parpadea seguido (para medir el rendimiento)
                     com.coleccionista.bloque.deco.DecoBlock.porcentajeMalas = IntegerArgumentType.getInteger(c, "n");

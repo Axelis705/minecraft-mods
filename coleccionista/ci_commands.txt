@@ -252,7 +252,7 @@ evento caja
 evento caja
 #pausa 200
 evento caja
-evento te encadenar false
+evento piano encadenar false
 evento sorpresa comer 2
 evento sorpresa rapido true
 evento sorpresa llegar
@@ -285,7 +285,7 @@ evento te
 evento te limpiar
 evento te rapido false
 evento te veneno 0
-evento te encadenar true
+evento te encadenar false
 evento revivir Bot_01
 evento revivir Bot_02
 evento revivir Bot_03
@@ -306,6 +306,7 @@ evento piano limpiar
 evento piano rapido false
 evento piano caen 0
 evento piano encadenar true
+evento te encadenar true
 evento revivir Bot_01
 evento revivir Bot_02
 evento revivir Bot_03

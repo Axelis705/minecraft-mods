@@ -285,7 +285,7 @@ public class PanelScreen extends UiScreen {
         y += 26;
         String[][] zonas = {{"centro", "z_celdas"}, {"sala.entrada", "z_pasillo"}, {"hotel.espera.centro", "z_espera"}, {"equipos.entrada", "z_equipos"},
                 {"vit.antesala", "z_antesala"}, {"bus_man.subir", "z_parada"}, {"man.entrada", "z_mansion"}, {"caja.entrada", "z_caja"},
-                {"sor.entrada", "z_sorpresa"}, {"te.entrada", "z_te"}, {"piano.entrada", "z_piano"}, {"v21.entrada", "z_veintiuno"}};
+                {"sor.entrada", "z_sorpresa"}, {"piano.entrada", "z_piano"}, {"te.entrada", "z_te"}, {"v21.entrada", "z_veintiuno"}};
         for (int i = 0; i < zonas.length; i++) {
             String marca = zonas[i][0];
             add(new Button(x + (bw + 6) * (i % 4), y + (i / 4) * 20, bw, 16, tr(zonas[i][1]), () -> {

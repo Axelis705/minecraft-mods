@@ -25,8 +25,15 @@ public final class SalaTe {
     public static final int MX0 = 40, MX1 = 48, MZ0 = 20, MZ1 = 22;
     public static final double CX = 44.5, CZ = 21.5;
     /** Las jaulas: cuántas, a qué distancia de la mesa y la altura del piso de adentro (donde se para la pieza). */
-    public static final int JAULAS = 12, PISO_JAULA = 6;
+    public static final int JAULAS = 28, PISO_JAULA = 6;
     public static final double RADIO_JAULAS = 10.0;
+    /**
+     * (30-nov-2026, Axelis: "éramos muchos y no había asiento para todos"): para 30, las 12 jaulas de siempre (anillo de radio 10) y 16 más
+     * en un anillo de afuera (radio 15), colgadas 3 bloques más arriba (se ve la mesa por encima de las de adentro) y sin tapar la pantalla
+     * del este. Los sillones de dos pasan de 6 a 15.
+     */
+    public static final int JAULAS_DENTRO = 12, PISO_JAULA_FUERA = 9;
+    public static final double RADIO_FUERA = 15.0;
     public static int jaulas, sofas, luces;
 
     private SalaTe() {
@@ -221,15 +228,26 @@ public final class SalaTe {
 
     // ------------------------------------------------------------------ las jaulas colgadas
 
-    /** El bloque central de la jaula k (el piso de adentro está en {@link #PISO_JAULA}). */
+    /** El bloque central de la jaula k (el piso de adentro está en {@link #pisoJaula(int)}). */
     public static int[] jaula(int k) {
-        double a = Math.toRadians(15 + 360.0 / JAULAS * k);
-        return new int[] {(int) Math.floor(CX + Math.cos(a) * RADIO_JAULAS), (int) Math.floor(CZ + Math.sin(a) * RADIO_JAULAS)};
+        if (k < JAULAS_DENTRO) {
+            double a = Math.toRadians(15 + 360.0 / JAULAS_DENTRO * k);
+            return new int[] {(int) Math.floor(CX + Math.cos(a) * RADIO_JAULAS), (int) Math.floor(CZ + Math.sin(a) * RADIO_JAULAS)};
+        }
+        // las de afuera: de 32 a 328 grados (no enfrente de la pantalla del este)
+        int i = k - JAULAS_DENTRO, n = JAULAS - JAULAS_DENTRO;
+        double a = Math.toRadians(32 + (328.0 - 32) / (n - 1) * i);
+        return new int[] {(int) Math.floor(CX + Math.cos(a) * RADIO_FUERA), (int) Math.floor(CZ + Math.sin(a) * RADIO_FUERA)};
+    }
+
+    /** La altura del piso de adentro de la jaula k (donde se para quien va adentro). */
+    public static int pisoJaula(int k) {
+        return k < JAULAS_DENTRO ? PISO_JAULA : PISO_JAULA_FUERA;
     }
 
     private static void jaulas(Plano p) {
-        int y0 = PISO_JAULA - 1;
         for (int k = 0; k < JAULAS; k++) {
+            int y0 = pisoJaula(k) - 1;
             int[] c = jaula(k);
             int x = c[0], z = c[1];
             // el piso: tablitas oscuras con un aro dorado; un cojín rojo al centro
@@ -252,14 +270,16 @@ public final class SalaTe {
             // la luz de adentro (se ven las caras y, si queda un muerto, se ve verde)
             luz(p, x, y0 + 3, z, 9);
             float yaw = (float) Math.toDegrees(Math.atan2(-(CX - (x + 0.5)), CZ - (z + 0.5)));
-            p.marca("te.jaula." + jaulas++, x, PISO_JAULA, z, yaw);
+            p.marca("te.jaula." + jaulas++, x, pisoJaula(k), z, yaw);
         }
     }
 
     // ------------------------------------------------------------------ los sillones de dos (para elegir pareja)
 
     private static void sillones(Plano p) {
-        int[][] lugares = {{23, 4}, {23, 11}, {29, 7}, {23, 30}, {23, 37}, {29, 34}};
+        // (30-nov-2026: 15 sillones, para 30) tres columnas por lado, en filas, dejando libre el camino de la entrada a la mesa
+        int[][] lugares = {{20, 3}, {25, 3}, {30, 3}, {20, 8}, {25, 8}, {30, 8}, {20, 13}, {25, 13}, {20, 28}, {25, 28}, {20, 33}, {25, 33},
+                {30, 33}, {20, 38}, {25, 38}};
         for (int[] l : lugares) {
             int x = l[0], z = l[1];
             // dos sillones juntos mirando al este (hacia la mesa y la pantalla), una mesita con vela a un lado

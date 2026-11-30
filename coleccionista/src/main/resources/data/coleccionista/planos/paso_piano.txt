@@ -31,12 +31,12 @@ punto 2 paso_piano.codo1 0
 punto 3 paso_piano.codo2 0
 punto 4 paso_piano.fin 270
 
-# el pasillo (x del mundo 1014..1029; sale en z 4..5, llega en z 21..22)
-piso 0 alto 4 origen 0 3
-###########
-1aaaaaaa2a#
-aaaaaaaaaa#
-#######Eaa#
+# el pasillo (x del mundo 934..949; sale en z 39..40, llega en z 21..22)
+piso 0 alto 4 origen 0 20
+      ##########
+      #a3aaaaaa4
+      #aaaaaaaaa
+      #Eaa######
       #aaa#
       #aaA#
       #aaa#
@@ -50,8 +50,9 @@ aaaaaaaaaa#
       #aaa#
       #Eaa#
       #aaa#
-      #aaA######
-      #a3aaaaaa4
-      #aaaaaaaaa
-      ##########
+      #aaA#
+#######aaa#
+1aaaaaaa2a#
+aaaaaaaaaa#
+###########
 fin

@@ -33,8 +33,9 @@ public final class RevisarMapas {
             case "mansion" -> 720;
             case "caja" -> 790;
             case "sorpresa" -> 870;
-            case "te" -> 950;
-            case "piano" -> 1030;
+            // (30-nov-2026: el piano antes que el té, como en Complejo)
+            case "piano" -> 950;
+            case "te" -> 1030;
             case "veintiuno" -> 1110;
             default -> throw new IllegalArgumentException(id);
         };
@@ -370,7 +371,8 @@ public final class RevisarMapas {
                     double r0 = Math.toRadians(m.yaw());
                     x -= (int) Math.round(-Math.sin(r0));
                     z -= (int) Math.round(Math.cos(r0));
-                } else if (!k.startsWith("hotel.cab.") && !k.startsWith("hotel.cuarto.") && !k.startsWith("hotel.nota.")) {
+                } else if (!k.startsWith("hotel.cab.") && !k.startsWith("hotel.cuarto.") && !k.startsWith("hotel.nota.")
+                        && !k.matches("hotel\\.expres\\.\\d+")) {
                     continue;
                 }
                 if (!r.alcanzado.contains(Plano.key(x, y, z))) {

@@ -29,6 +29,7 @@ public class Rata extends CoreMob {
     /** Cuánto corre antes de que se le acabe la cuerda, y cuánto se queda quieta (ticks). */
     public static int cuerda = 200, descanso = 80;
     private ServerPlayer presa;
+    private boolean dormida;
     private int corriendo, quieta, ultimaMordida = -100;
     /** El nido del que salió (hotel.rata.N), para saber cuántas hay de cada uno. */
     public int nido = -1;
@@ -51,6 +52,13 @@ public class Rata extends CoreMob {
     public void aiStep() {
         super.aiStep();
         if (level().isClientSide || isDeadOrDying() || showcasing()) {
+            return;
+        }
+        // (rendimiento, 30-nov-2026: hay más ratas; sin nadie a 20 bloques se queda dormida y no piensa)
+        if (tickCount % 20 == 0) {
+            dormida = level().getNearestPlayer(this, 20) == null;
+        }
+        if (dormida && presa == null) {
             return;
         }
         // la cuerda: corre un rato y se detiene (la llave deja de girar), luego vuelve

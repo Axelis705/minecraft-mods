@@ -102,18 +102,19 @@ public class LineaScreen extends UiScreen {
                 new Paso("sor_saltar", "sor_saltar", null),
                 new Paso("sor_terminar", "sor_terminar", null),
                 new Paso("sor_limpiar", "sor_limpiar", null))));
+        // (30-nov-2026: el piano antes que el té)
         l.add(new Capitulo("c5", List.of(
-                new Paso("te_llamar", "te_llamar", null),
-                new Paso("te_llegar", "te_llegar", null),
-                new Paso("te_saltar", "te_saltar", null),
-                new Paso("te_terminar", "te_terminar", null),
-                new Paso("te_limpiar", "te_limpiar", null))));
-        l.add(new Capitulo("c6", List.of(
                 new Paso("piano_llamar", "piano_llamar", null),
                 new Paso("piano_llegar", "piano_llegar", null),
                 new Paso("piano_saltar", "piano_saltar", null),
                 new Paso("piano_terminar", "piano_terminar", null),
                 new Paso("piano_limpiar", "piano_limpiar", null))));
+        l.add(new Capitulo("c6", List.of(
+                new Paso("te_llamar", "te_llamar", null),
+                new Paso("te_llegar", "te_llegar", null),
+                new Paso("te_saltar", "te_saltar", null),
+                new Paso("te_terminar", "te_terminar", null),
+                new Paso("te_limpiar", "te_limpiar", null))));
         l.add(new Capitulo("c7", List.of(
                 new Paso("v21_llamar", "v21_llamar", null),
                 new Paso("v21_llegar", "v21_llegar", null),

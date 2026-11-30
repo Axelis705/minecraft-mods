@@ -559,6 +559,7 @@ def catalogo():
     barrotes('balaustrada', 'Balaustrada de madera', 'Wooden balustrade', lambda s: MM.balaustrada(s), sonido='wood')
     ficha[-1]['alto'] = True  # choca como cerca: nadie se sube
     cubo('techo_yeso', 'Plafón de yeso', 'Plaster ceiling', lambda s: MM.techo_yeso(s), variantes=3)
+    cubo('techo_grieta', 'Plafón agrietado', 'Cracked ceiling', lambda s: MM.techo_grieta(s), variantes=2)
     cubo('papel_verde', 'Papel tapiz verde', 'Green wallpaper', lambda s: MM.papel(s, '#142218', '#2c4228'), variantes=3, sonido='wool')
     cubo('papel_azul', 'Papel tapiz azul', 'Blue wallpaper', lambda s: MM.papel(s, '#141a2a', '#2c3550'), variantes=3, sonido='wool')
     cubo('papel_rosa', 'Papel tapiz rosa', 'Faded pink wallpaper', lambda s: MM.papel(s, '#5a3a3c', '#7a5658'), variantes=3, sonido='wool')

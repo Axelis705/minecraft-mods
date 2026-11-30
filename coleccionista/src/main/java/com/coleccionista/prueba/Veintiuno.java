@@ -164,7 +164,7 @@ public final class Veintiuno {
         if (!Complejo.construido(s, "veintiuno")) {
             return Component.translatable(MOD + ".v21.sin_mapa");
         }
-        if (!Complejo.construido(s, "piano")) {
+        if (!Complejo.construido(s, "te")) {
             return llegar(s);
         }
         Pruebas.cerrarOtras(s, "veintiuno");
@@ -173,7 +173,7 @@ public final class Veintiuno {
         if (adelante) {
             Adelante.abrir(s, "veintiuno", "pas_veintiuno", true);
         } else {
-            puertas(s, "pas_piano", true);
+            puertas(s, "pas_te", true);
         }
         fase = Fase.PASILLO;
         desde = t;
@@ -205,14 +205,14 @@ public final class Veintiuno {
             if (ad && Cabina.dentro(s, "pas_veintiuno", e, Pasaje.ANCHO, Pasaje.ALTO, Pasaje.LARGO)) {
                 continue; // ya llegó caminando
             }
-            if (Complejo.construido(s, "piano") && Cabina.dentro(s, "pas_piano", e, Pasaje.ANCHO, Pasaje.ALTO, Pasaje.LARGO)) {
+            if (Complejo.construido(s, "te") && Cabina.dentro(s, "pas_te", e, Pasaje.ANCHO, Pasaje.ALTO, Pasaje.LARGO)) {
                 enPasillo.add(e);
             } else {
                 fuera.add(e);
             }
         }
         if (!enPasillo.isEmpty()) {
-            Cabina.trasladar(s, "pas_piano", "pas_veintiuno", enPasillo, List.of());
+            Cabina.trasladar(s, "pas_te", "pas_veintiuno", enPasillo, List.of());
         }
         BlockPos c = Complejo.pos(s, "pas_veintiuno.centro");
         int n = 0;
@@ -223,7 +223,7 @@ public final class Veintiuno {
             ir(s, e, c.getX() + 0.5 - 1.5 + (n % 3) * 1.5, c.getY(), c.getZ() + 0.5 - 1 + (n / 3 % 4), 270F);
             n++;
         }
-        puertas(s, "pas_piano", false);
+        puertas(s, "pas_te", false);
         puertas(s, "pas_veintiuno", true);
         fase = Fase.LLEGANDO;
         desde = t;
@@ -844,7 +844,7 @@ public final class Veintiuno {
         long dt = t - desde;
         switch (fase) {
             case PASILLO -> {
-                String pas = adelante ? "pas_veintiuno" : "pas_piano";
+                String pas = adelante ? "pas_veintiuno" : "pas_te";
                 if (t % 10 == 0) {
                     boolean todos = true;
                     int n = 0;
@@ -1170,7 +1170,7 @@ public final class Veintiuno {
             if (m != null) {
                 return m;
             }
-        } else if (fase == Fase.PASILLO && !Cabina.dentro(s, "pas_piano", sp, Pasaje.ANCHO, Pasaje.ALTO, Pasaje.LARGO)) {
+        } else if (fase == Fase.PASILLO && !Cabina.dentro(s, "pas_te", sp, Pasaje.ANCHO, Pasaje.ALTO, Pasaje.LARGO)) {
             return Objetivo.Meta.en(Complejo.pos(s, "pas_piano.centro"), 1.5, MOD + ".obj.pasillo");
         }
         if (fase == Fase.LLEGANDO && desde <= t && !enCuarto(s, sp)) {

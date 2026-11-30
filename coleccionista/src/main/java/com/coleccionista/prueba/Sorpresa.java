@@ -830,7 +830,7 @@ public final class Sorpresa {
                     for (Silla si : sillas.values()) {
                         si.soltar();
                     }
-                    Te.llamar(s);
+                    Piano.llamar(s);
                     return;
                 }
             }
@@ -1116,8 +1116,8 @@ public final class Sorpresa {
         Pantallas.hablar(s, "sorpresa_fin", () -> {
             Evento.get(s).prueba(s, Component.translatable(MOD + ".sor.fin_capitulo").getString());
             Coleccionista.LOGGER.info("COLECCIONISTA_CAPITULO4 fin vivos={}", Evento.get(s).vivos().size());
-            // "los que siguen enteros…": el capítulo 5 (se abre el pasillo hacia el salón de té)
-            if (Te.encadenar && Complejo.construido(s, "te") && fase == Fase.FIN) {
+            // "los que siguen enteros…": el capítulo 5 (30-nov-2026: el piano antes que el té; se abre el pasillo hacia el salón de baile)
+            if (Piano.encadenar && Complejo.construido(s, "piano") && fase == Fase.FIN) {
                 aTe = t + 60;
             }
         });
