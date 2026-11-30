@@ -106,6 +106,10 @@ public final class Te {
     /** Las parejas, en el orden de los duelos ({a, b}; b null = contra la muñeca). */
     private static final List<UUID[]> parejas = new ArrayList<>();
     private static int duelo = -1;
+    /** (30-nov-2026) Cuántos murieron en este té, hasta cuántos ya se decidió, cuántos empezaron, el último y si ya se paró. */
+    private static int muertes, decididas, alEmpezar;
+    private static String ultimoMuerto = "";
+    private static boolean pararTras;
     /** En qué jaula está cada quien (vivo o muerto). */
     private static final Map<UUID, Integer> jaulaDe = new HashMap<>();
     private static final Map<Integer, Cadaver> muertosEnJaula = new HashMap<>();
@@ -496,6 +500,10 @@ public final class Te {
             sb.append(nombre(ev, pr[0])).append('+').append(pr[1] == null ? "muneca" : nombre(ev, pr[1])).append(' ');
         }
         Coleccionista.LOGGER.info("COLECCIONISTA_TE parejas={} {}", parejas.size(), sb.toString().trim());
+        muertes = 0;
+        decididas = 0;
+        pararTras = false;
+        alEmpezar = Evento.get(s).vivos().size();
         Pantallas.callar(s);
         fase = Fase.JAULAS;
         desde = t;
@@ -937,6 +945,8 @@ public final class Te {
                     Coleccionista.LOGGER.info("COLECCIONISTA_TE perdona {}", p.nombre);
                 } else {
                     Coleccionista.LOGGER.info("COLECCIONISTA_TE muere {} {}", p.etiqueta(), p.nombre);
+                    muertes++;
+                    ultimoMuerto = p.nombre;
                 }
             }
         }
@@ -995,7 +1005,7 @@ public final class Te {
             }
         }
         duelo++;
-        if (sig != null) {
+        if (sig != null && !pararTras) {
             aLaMesa(s, sig);
         } else {
             for (int l = 0; l < 2; l++) {
@@ -1206,13 +1216,25 @@ public final class Te {
             }
             case BEBE -> bebeTick(s, dt);
             case MUERE -> {
-                if (dt >= 90) {
-                    cambio(s);
+                if (dt >= 90 && !com.coleccionista.evento.Decision.pendiente("te")) {
+                    if (muertes > decididas && duelo + 1 < parejas.size()) {
+                        // (30-nov-2026) cayó alguien y quedan duelos: ¿que caiga otro o ya? (el organizador; si no hay, el juego)
+                        decididas = muertes;
+                        int vivos = Evento.get(s).vivos().size();
+                        int auto = com.coleccionista.evento.Decision.objetivoAuto(alEmpezar);
+                        com.coleccionista.evento.Decision.tras(s, "te", ultimoMuerto, muertes, vivos, auto, () -> cambio(s), () -> {
+                            // ya: los duelos que faltan no se juegan (esas parejas se salvan)
+                            pararTras = true;
+                            cambio(s);
+                        });
+                    } else {
+                        cambio(s);
+                    }
                 }
             }
             case CAMBIO -> {
                 if (t >= apagonFin) {
-                    if (duelo < parejas.size()) {
+                    if (duelo < parejas.size() && !pararTras) {
                         empezarDuelo(s);
                     } else {
                         fin(s);

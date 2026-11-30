@@ -81,6 +81,11 @@ public final class Comandos {
                         .then(Commands.argument("tam", IntegerArgumentType.integer(2, 10)).executes(c -> equipos(c,
                                 IntegerArgumentType.getInteger(c, "tam")))))
                 .then(Commands.literal("parejas").executes(c -> equipos(c, 2)))
+                .then(Commands.literal("decidir")
+                        .then(Commands.literal("otro").executes(c -> Decision.responder(c.getSource().getServer(), true, c.getSource().getTextName())
+                                ? 1 : error(c, Component.translatable(MOD + ".decision.nada"))))
+                        .then(Commands.literal("seguimos").executes(c -> Decision.responder(c.getSource().getServer(), false, c.getSource().getTextName())
+                                ? 1 : error(c, Component.translatable(MOD + ".decision.nada")))))
                 .then(Commands.literal("explorar").then(Commands.argument("segundos", IntegerArgumentType.integer(0, 300)).executes(c -> {
                     // cuánto se deja mirar cada sala al llegar, antes de que empiece (0 en las pruebas automáticas)
                     com.coleccionista.prueba.Pruebas.explorar = IntegerArgumentType.getInteger(c, "segundos");

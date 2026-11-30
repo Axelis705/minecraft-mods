@@ -95,6 +95,7 @@ public final class ModClient {
         CeraCliente.init();
         Ambiente.init();
         VozColeccionista.init();
+        DecisionScreen.registrar();
         MudoCliente.init();
         com.coleccionista.client.inicio.Inicio.init();
         com.axeliscore.ui.ScreenRegistry.register(Coleccionista.MODID + ":candado", CandadoScreen::new);

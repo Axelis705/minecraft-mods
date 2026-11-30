@@ -446,6 +446,7 @@ evento reiniciar confirmar
 #expect COLECCIONISTA_SORPRESA susto cara=
 #expect COLECCIONISTA_SORPRESA come
 #expect COLECCIONISTA_SORPRESA fin comidos=
+#expect COLECCIONISTA_DECISION sorpresa sola
 #expect COLECCIONISTA_DISCURSO sorpresa_fin
 #expect COLECCIONISTA_CAPITULO4 fin
 #expect COLECCIONISTA_CONSTRUIDO te
@@ -463,6 +464,7 @@ evento reiniciar confirmar
 #expect COLECCIONISTA_CUERPO veneno
 #expect COLECCIONISTA_TE cambio
 #expect COLECCIONISTA_TE fin vivos=
+#expect COLECCIONISTA_DECISION te sola
 #expect COLECCIONISTA_DISCURSO te_fin
 #expect COLECCIONISTA_CAPITULO5 fin
 #expect COLECCIONISTA_CONSTRUIDO piano
@@ -480,6 +482,7 @@ evento reiniciar confirmar
 #expect ] cae
 #expect COLECCIONISTA_PIANO cae
 #expect COLECCIONISTA_PIANO fin cayeron=1
+#expect COLECCIONISTA_DECISION piano sola
 #expect COLECCIONISTA_DISCURSO piano_fin
 #expect COLECCIONISTA_CAPITULO6 fin
 #expect COLECCIONISTA_CONSTRUIDO veintiuno

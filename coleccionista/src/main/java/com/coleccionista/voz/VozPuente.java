@@ -16,6 +16,12 @@ public final class VozPuente {
     public static volatile Set<UUID> vivos = Set.of(), fantasmas = Set.of(), organizadores = Set.of(), altavoz = Set.of();
     /** A quién se le cortó el micrófono (la cinta en la boca de Encadenados de tres). */
     public static volatile Set<UUID> mudos = Set.of();
+    /**
+     * Prueba de voz con eco (30-nov-2026, Axelis: "no sé cómo me voy a escuchar"): a estos jugadores se les regresa su propia voz tal como
+     * la oyen los demás (nada si traen la cinta; cambiada si les toca la voz cambiada). Y la distancia a la que se oye la voz.
+     */
+    public static volatile Set<UUID> eco = Set.of();
+    public static volatile double distancia = 48;
     /** A quién se le puso la cinta para probar ({@code /evento probar cinta}). */
     public static volatile Set<UUID> mudosPrueba = Set.of();
     /** Las voces cambiadas (la caja de música): quién habla con otro tono (menos de 1, más grave; más de 1, más aguda). */

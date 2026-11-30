@@ -35,6 +35,69 @@ public final class Voz {
     private static void tick(MinecraftServer s) {
         if (++n % 10 == 0) {
             actualizar(s);
+            if (!VozPuente.eco.isEmpty()) {
+                estadoEco(s);
+            }
+        }
+    }
+
+    /** La clave del letrero de la prueba de voz (si tiene eco, si va callado, si su voz va cambiada y cuántos lo oyen). */
+    public static final String KEY_YO = Coleccionista.MODID + ":voz_yo";
+
+    /** Prende o apaga el eco de alguien (la prueba de voz). */
+    public static boolean eco(MinecraftServer s, UUID id) {
+        Set<UUID> e = new HashSet<>(VozPuente.eco);
+        boolean si = e.add(id);
+        if (!si) {
+            e.remove(id);
+        }
+        VozPuente.eco = Set.copyOf(e);
+        var sp = s.getPlayerList().getPlayer(id);
+        if (sp != null && !si) {
+            com.axeliscore.data.PlayerStore.Sync.toPlayer(sp, KEY_YO, new net.minecraft.nbt.CompoundTag());
+        }
+        Coleccionista.LOGGER.info("COLECCIONISTA_VOZ eco {} {}", id, si);
+        return si;
+    }
+
+    /**
+     * Para cada quien con eco: si puede hablar, si su voz va cambiada y cuántos lo oirían ahorita (con las mismas reglas que la voz: grupos,
+     * fantasmas, organizador, altavoz y la distancia del chat de voz; las paredes no tapan la voz).
+     */
+    private static void estadoEco(MinecraftServer s) {
+        for (UUID id : VozPuente.eco) {
+            var sp = s.getPlayerList().getPlayer(id);
+            if (sp == null) {
+                continue;
+            }
+            boolean mudo = VozPuente.mudos.contains(id) || VozPuente.mudosPrueba.contains(id);
+            boolean fantasma = VozPuente.fantasmas.contains(id), altavoz = VozPuente.altavoz.contains(id);
+            Float tono = VozPuente.tonos.get(id);
+            if (tono == null) {
+                tono = VozPuente.tonosDisfraz.get(id);
+            }
+            boolean cambiada = tono != null && Math.abs(tono - 1F) > 0.01F;
+            double lejos = cambiada ? 32 : VozPuente.distancia;
+            int oyen = 0;
+            for (var o : s.getPlayerList().getPlayers()) {
+                if (o == sp || mudo) {
+                    continue;
+                }
+                UUID b = o.getUUID();
+                boolean llega = fantasma ? VozPuente.oyeAlFantasma(b) : altavoz
+                        || VozPuente.oye(id, b) && o.level() == sp.level() && o.distanceToSqr(sp) <= lejos * lejos;
+                oyen += llega ? 1 : 0;
+            }
+            net.minecraft.nbt.CompoundTag t = new net.minecraft.nbt.CompoundTag();
+            t.putBoolean("eco", true);
+            t.putBoolean("mudo", mudo);
+            t.putBoolean("fantasma", fantasma);
+            t.putBoolean("altavoz", altavoz);
+            t.putFloat("tono", cambiada ? tono : 1F);
+            t.putInt("oyen", oyen);
+            t.putInt("grupo", VozPuente.separados.getOrDefault(id, -1));
+            t.putBoolean("svc", VozPuente.disponible);
+            com.axeliscore.data.PlayerStore.Sync.toPlayer(sp, KEY_YO, t);
         }
     }
 

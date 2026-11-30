@@ -131,6 +131,15 @@ public final class PruebaVoz {
         ver(callado(pl, fantasma), "el fantasma no se oye por cercanía");
         ver(llegaron.contains(org) && !llegaron.contains(venda) && !llegaron.contains(otro) && !llegaron.contains(cinta),
                 "al fantasma solo lo oye el organizador por el canal (los vivos no): " + llegaron.stream().map(nombre::get).toList());
+        // la prueba de voz (eco): la venda se oye a sí misma; la cinta, aunque tenga eco, no (así sabe que va callada)
+        VozPuente.eco = Set.of(venda, cinta);
+        llegaron.clear();
+        callado(pl, venda);
+        ver(llegaron.contains(venda), "con eco, la venda se oye a sí misma");
+        llegaron.clear();
+        callado(pl, cinta);
+        ver(!llegaron.contains(cinta), "con eco, la cinta no se oye (va callada)");
+        VozPuente.eco = Set.of();
         System.out.println(fallas == 0 ? "PRUEBA_VOZ OK" : "PRUEBA_VOZ FALLA " + fallas);
         System.exit(fallas == 0 ? 0 : 1);
     }

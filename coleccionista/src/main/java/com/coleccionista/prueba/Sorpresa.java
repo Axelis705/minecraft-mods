@@ -105,6 +105,9 @@ public final class Sorpresa {
     private static String turnoNombre = "";
     /** La caja: su número secreto y cuántas vueltas lleva. */
     private static int secreto, cuenta, quiere, dadas, comidos, cuota, zapatosK, nota;
+    /** Hasta cuántos comidos ya se decidió seguir (el organizador o el juego); y quién fue el último. */
+    private static int decididos, cuotaAuto;
+    private static String ultimoComido = "";
     /** Quienes dieron solo 1 vuelta: la próxima vez que les toque están obligados a dar 3 (aunque ya sea otra caja). */
     private static final Set<UUID> deben = new HashSet<>();
     /** Si al que tiene el turno ahora le toca dar 3. */
@@ -371,7 +374,10 @@ public final class Sorpresa {
             yawCentro.put(p.id, yaw);
         }
         comidos = 0;
-        cuota = comer > 0 ? comer : Math.max(1, (int) Math.round(orden.size() * 0.4));
+        // (30-nov-2026: después de cada muerte decide el organizador; esto es solo si decide el juego: 3 si son 16 o más, 2 si 8 o más)
+        cuota = comer > 0 ? comer : com.coleccionista.evento.Decision.objetivoAuto(orden.size());
+        cuotaAuto = cuota;
+        decididos = 0;
         cuota = Math.max(1, Math.min(cuota, orden.size() - 1));
         nuevaCaja();
         // empieza uno al azar (o el que pidieron las pruebas)
@@ -405,6 +411,26 @@ public final class Sorpresa {
     private static void siguiente(MinecraftServer s) {
         Evento ev = Evento.get(s);
         boolean tiempo = limiteEn > 0 && s.overworld().getGameTime() >= limiteEn;
+        if (com.coleccionista.evento.Decision.pendiente("sorpresa")) {
+            return;
+        }
+        // cayó alguien desde la última vez: ¿que caiga otro o ya? (el organizador; si no hay, el juego)
+        if (comidos > decididos && ev.vivos().size() > 1 && !tiempo) {
+            decididos = comidos;
+            int vivosAqui = 0;
+            for (UUID id : orden) {
+                Pieza q = ev.pieza(id);
+                vivosAqui += q != null && q.vivo() ? 1 : 0;
+            }
+            com.coleccionista.evento.Decision.tras(s, "sorpresa", ultimoComido, comidos, vivosAqui, cuotaAuto, () -> {
+                cuota = Integer.MAX_VALUE;
+                siguiente(s);
+            }, () -> {
+                cuota = comidos;
+                siguiente(s);
+            });
+            return;
+        }
         if (comidos >= cuota || ev.vivos().size() <= 1 || tiempo) {
             if (tiempo && comidos < cuota) {
                 Anuncio.todos(s, Anuncio.coleccionista(Component.translatable(MOD + ".sor.chat.tiempo")));
@@ -901,6 +927,7 @@ public final class Sorpresa {
             String motivo = Component.translatable(MOD + ".sor.motivo").getString();
             if (ev.eliminarEnPrueba(s, p, motivo)) {
                 comidos++;
+                ultimoComido = p.nombre;
                 Coleccionista.LOGGER.info("COLECCIONISTA_SORPRESA come {} {} comidos={}/{}", p.etiqueta(), p.nombre, comidos, cuota);
             } else {
                 Cuerpos.SIN_CUERPO.remove(p.id);
@@ -1146,7 +1173,8 @@ public final class Sorpresa {
         CompoundTag e = new CompoundTag();
         e.putString("fase", fase.name());
         e.putInt("comidos", comidos);
-        e.putInt("cuota", cuota);
+        // (si el organizador dijo "que caiga otro", ya no hay un total: solo cuántos van)
+        e.putInt("cuota", cuota == Integer.MAX_VALUE ? -1 : cuota);
         e.putBoolean("obligado", (fase == Fase.IR || fase == Fase.ELIGE) && obligadoAhora);
         if (turno != null) {
             e.putUUID("turno", turno);

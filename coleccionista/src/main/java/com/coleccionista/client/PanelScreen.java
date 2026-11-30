@@ -267,6 +267,8 @@ public class PanelScreen extends UiScreen {
         }
         add(new Button(x + (bw + 6) * 3, y, bw, 16, tr("h_salen"), () -> pedir("hotel_salen", null)))
                 .help(Component.translatable(MOD + ".panel.h_salen_ayuda"));
+        y += 20;
+        add(new Button(x, y, bw * 2 + 6, 16, tr("h_eco"), () -> pedir("eco", null))).help(Component.translatable(MOD + ".panel.h_eco_ayuda"));
         y += 22;
         // el reloj (30-nov-2026: no había cómo quitarle tiempo): menos uno, menos cinco, que queden 60 o 10 segundos
         add(new Button(x, y, bw, 16, tr("h_menos", 1), () -> pedir("reloj_mas", null, n("n", -60))));

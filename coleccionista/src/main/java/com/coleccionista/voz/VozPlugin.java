@@ -73,7 +73,14 @@ public class VozPlugin implements VoicechatPlugin {
 
     @Override
     public void registerEvents(EventRegistration r) {
-        r.registerEvent(VoicechatServerStartedEvent.class, e -> server = e.getVoicechat());
+        r.registerEvent(VoicechatServerStartedEvent.class, e -> {
+            server = e.getVoicechat();
+            try {
+                VozPuente.distancia = server.getVoiceChatDistance();
+            } catch (RuntimeException ex) {
+                // (versiones viejas: se queda en 48)
+            }
+        });
         r.registerEvent(MicrophonePacketEvent.class, this::alHablar);
         r.registerEvent(EntitySoundPacketEvent.class, this::filtrar);
         r.registerEvent(LocationalSoundPacketEvent.class, this::filtrar);
@@ -134,17 +141,24 @@ public class VozPlugin implements VoicechatPlugin {
         }
         UUID yo = de.getPlayer().getUuid();
         if (VozPuente.mudos.contains(yo) || VozPuente.mudosPrueba.contains(yo)) {
-            e.cancel(); // tiene la cinta en la boca: nadie lo oye
+            e.cancel(); // tiene la cinta en la boca: nadie lo oye (con eco, tampoco él: así sabe que va callado)
             return;
         }
         if (disfrazar(api, de, yo, e)) {
             return;
         }
         boolean fantasma = VozPuente.fantasmas.contains(yo), altavoz = VozPuente.altavoz.contains(yo);
+        byte[] data = e.getPacket().getOpusEncodedData();
+        if (VozPuente.eco.contains(yo) && data != null && data.length > 0) {
+            // la prueba de voz: su voz, tal cual la oyen los demás, de regreso a él
+            StaticAudioChannel propio = canal(api, yo, de);
+            if (propio != null) {
+                propio.send(data);
+            }
+        }
         if (!fantasma && !altavoz) {
             return;
         }
-        byte[] data = e.getPacket().getOpusEncodedData();
         e.cancel();
         if (data == null || data.length == 0) {
             return;
@@ -214,6 +228,13 @@ public class VozPlugin implements VoicechatPlugin {
         }
         if (nuevo == null || nuevo.length == 0) {
             return true;
+        }
+        if (VozPuente.eco.contains(yo)) {
+            // la prueba de voz: se oye a sí mismo con la voz cambiada
+            StaticAudioChannel propio = canal(api, yo, de);
+            if (propio != null) {
+                propio.send(nuevo);
+            }
         }
         de.maxhenkel.voicechat.api.Position p = de.getPlayer().getPosition();
         for (VoicechatConnection c : conectados(api)) {

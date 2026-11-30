@@ -162,7 +162,9 @@ public final class SorpresaCliente {
         }
         Font font = Ui.font();
         int comidos = Nbt.i(estado, "comidos"), cuota = Nbt.i(estado, "cuota");
-        if (cuota > 0) {
+        if (cuota < 0 && comidos > 0) {
+            EventoHud.lado(g, Component.translatable(MOD + ".sor.hud.comidos_van", comidos).getString(), EventoHud.ROJO_CL, true);
+        } else if (cuota > 0) {
             EventoHud.lado(g, Component.translatable(MOD + ".sor.hud.comidos", comidos, cuota).getString(), EventoHud.ROJO_CL, true);
         }
         if (meToca()) {

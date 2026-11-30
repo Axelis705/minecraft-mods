@@ -34,9 +34,22 @@ public final class ComandosVoz {
                 .then(Commands.literal("fantasmas_organizador")
                         .then(Commands.literal("si").executes(c -> fantasmasOrg(c, true)))
                         .then(Commands.literal("no").executes(c -> fantasmasOrg(c, false))))
+                .then(Commands.literal("eco").executes(c -> eco(c, c.getSource().getPlayerOrException()))
+                        .then(Commands.argument("quien", net.minecraft.commands.arguments.EntityArgument.player())
+                                .executes(c -> eco(c, net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "quien")))))
                 .then(Commands.literal("probar")
                         .then(Commands.argument("habla", StringArgumentType.word()).suggests(piezas)
                                 .then(Commands.argument("oye", StringArgumentType.word()).suggests(piezas).executes(ComandosVoz::probar))));
+    }
+
+    /** La prueba de voz: oírse como lo oyen los demás (y el letrero de cuántos lo oyen). */
+    private static int eco(CommandContext<CommandSourceStack> c, ServerPlayer sp) {
+        boolean si = Voz.eco(c.getSource().getServer(), sp.getUUID());
+        c.getSource().sendSuccess(() -> Component.translatable(MOD + (si ? ".voz.eco_si" : ".voz.eco_no"), sp.getGameProfile().getName()), false);
+        if (!VozPuente.disponible) {
+            c.getSource().sendFailure(Component.translatable(MOD + ".voz.no_instalado"));
+        }
+        return 1;
     }
 
     private static int estado(CommandContext<CommandSourceStack> c) {

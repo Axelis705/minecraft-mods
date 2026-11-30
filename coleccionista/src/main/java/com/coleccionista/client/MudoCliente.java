@@ -24,6 +24,51 @@ public final class MudoCliente {
         ClientData.listen(Voz.KEY_MUDO, t -> VozPuente.yoMudo = Nbt.b(t, "mudo"));
         MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> VozPuente.yoMudo = false);
         com.axeliscore.fx.client.Hud.add(MudoCliente::hud);
+        com.axeliscore.fx.client.Hud.add(MudoCliente::prueba);
+    }
+
+    /**
+     * La prueba de voz (30-nov-2026): arriba a la izquierda, si te oyen o no, cuántos, si tu voz va cambiada y si solo te oye tu grupo. Solo
+     * con el eco prendido ({@code /evento voz eco} o el botón del panel).
+     */
+    private static void prueba(G g, int w, int h) {
+        Minecraft mc = Minecraft.getInstance();
+        net.minecraft.nbt.CompoundTag t = ClientData.get(Voz.KEY_YO);
+        if (t == null || !Nbt.b(t, "eco") || mc.player == null || mc.options.hideGui) {
+            return;
+        }
+        String m = Coleccionista.MODID + ".voz.yo.";
+        java.util.List<String> l = new java.util.ArrayList<>();
+        l.add(Component.translatable(m + "titulo").getString());
+        if (!Nbt.b(t, "svc")) {
+            l.add(Component.translatable(m + "sin_svc").getString());
+        }
+        if (Nbt.b(t, "mudo")) {
+            l.add(Component.translatable(m + "callado").getString());
+        } else {
+            l.add(Component.translatable(m + "oyen", Nbt.i(t, "oyen")).getString());
+            float tono = t.getFloat("tono");
+            l.add(tono != 1F ? Component.translatable(m + "cambiada", String.format("%.2f", tono)).getString()
+                    : Component.translatable(m + "normal").getString());
+            if (Nbt.b(t, "fantasma")) {
+                l.add(Component.translatable(m + "fantasma").getString());
+            } else if (Nbt.b(t, "altavoz")) {
+                l.add(Component.translatable(m + "altavoz").getString());
+            } else if (Nbt.i(t, "grupo") >= 0) {
+                l.add(Component.translatable(m + "grupo", Nbt.i(t, "grupo")).getString());
+            }
+            l.add(Component.translatable(m + "paredes").getString());
+        }
+        int ancho = 0;
+        for (String s : l) {
+            ancho = Math.max(ancho, Ui.font().width(s));
+        }
+        int x = 6, y = 6;
+        g.fill(x - 3, y - 3, x + ancho + 4, y + l.size() * 11 + 1, Ui.alpha(0xC0100406, 1F));
+        g.fill(x - 3, y - 3, x - 1, y + l.size() * 11 + 1, Nbt.b(t, "mudo") ? EventoHud.ROJO : 0xFF6FBF73);
+        for (int i = 0; i < l.size(); i++) {
+            g.drawString(Ui.font(), l.get(i), x + 2, y + i * 11, i == 0 ? 0xFFE8C060 : 0xFFE8E2D8, true);
+        }
     }
 
     private static void hud(G g, int w, int h) {

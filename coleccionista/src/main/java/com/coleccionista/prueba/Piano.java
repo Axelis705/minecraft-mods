@@ -102,6 +102,9 @@ public final class Piano {
     private static final List<UUID> salvados = new ArrayList<>(), extras = new ArrayList<>();
     private static final List<Integer> melodia = new ArrayList<>();
     private static int ronda, largo, cayeron, cuota = 1;
+    /** Hasta cuántos caídos ya se decidió (el organizador o el juego), lo que caerían si decide el juego y el último que cayó. */
+    private static int decididos, cuotaAuto = 1;
+    private static String ultimoCaido = "";
     private static boolean desempate;
     /** Lo de cada pieza en la ronda: cuántas notas lleva, si ya se equivocó o terminó, y lo que va pisando. */
     private static final Map<UUID, Jugador> jug = new HashMap<>();
@@ -391,9 +394,12 @@ public final class Piano {
         largo = Math.max(1, notasInicio) - 1;
         cayeron = 0;
         desempate = false;
-        // cuántos caen: los que pidió el organizador o, si no, los que sobran para que lleguen dos a la final
-        cuota = caer > 0 ? caer : Math.max(1, ev.vivos().size() - 2);
+        // cuántos caen si decide el juego (30-nov-2026, Axelis: "que solo muera uno o dos"; después de cada caída decide el organizador):
+        // los que pidió con /evento piano caen, o 2 (1 si son menos de 8)
+        cuota = caer > 0 ? caer : piano.size() >= 8 ? 2 : 1;
         cuota = Math.min(cuota, Math.max(1, piano.size() - 1));
+        cuotaAuto = cuota;
+        decididos = 0;
         luces(s, true);
         Coleccionista.LOGGER.info("COLECCIONISTA_PIANO pianos={} extras={} caen={}", piano.size(), extras.size(), cuota);
     }
@@ -728,6 +734,7 @@ public final class Piano {
             String motivo = Component.translatable(MOD + ".piano.motivo").getString();
             if (ev.eliminarEnPrueba(s, p, motivo)) {
                 cayeron++;
+                ultimoCaido = p.nombre;
                 Coleccionista.LOGGER.info("COLECCIONISTA_PIANO cae {} {} cayeron={}/{}", p.etiqueta(), p.nombre, cayeron, cuota);
             } else {
                 // se salvó (no quedan suficientes para la final): sale del foso
@@ -891,6 +898,21 @@ public final class Piano {
                 if (dt == T_ELIMINA) {
                     eliminarCaidos(s);
                     enviar(s);
+                }
+                if (dt >= T_CAE && com.coleccionista.evento.Decision.pendiente("piano")) {
+                    break;
+                }
+                if (dt >= T_CAE && cayeron > decididos && juegan.size() > 1) {
+                    // cayó alguien: ¿que caiga otro o ya? (el organizador; si no hay, el juego)
+                    decididos = cayeron;
+                    int quedan = 0;
+                    for (Map.Entry<UUID, Integer> en : piano.entrySet()) {
+                        Pieza q = ev.pieza(en.getKey());
+                        quedan += q != null && q.vivo() ? 1 : 0;
+                    }
+                    com.coleccionista.evento.Decision.tras(s, "piano", ultimoCaido, cayeron, quedan, cuotaAuto,
+                            () -> cuota = Integer.MAX_VALUE, () -> cuota = cayeron);
+                    break;
                 }
                 if (dt >= T_CAE) {
                     if (cayeron >= cuota || juegan.size() <= 1) {

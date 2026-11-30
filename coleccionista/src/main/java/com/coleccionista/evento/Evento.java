@@ -422,6 +422,7 @@ public final class Evento {
     /** Borra todo el evento (vuelve a todos al juego normal). */
     public void reiniciar(MinecraftServer s) {
         Pausa.congelar(s, this, false);
+        Decision.reiniciar(s);
         for (Pieza p : new ArrayList<>(piezas.values())) {
             if (p.bot) {
                 Entity e = entidad(s, p);

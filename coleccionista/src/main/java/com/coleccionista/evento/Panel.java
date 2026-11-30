@@ -115,6 +115,17 @@ public final class Panel {
                 }
                 Plat.msg(p, Component.translatable(Coleccionista.MODID + (quitar ? ".panel.h_sin_ind" : ".panel.h_con_ind")), true);
             }
+            case "eco" -> {
+                // (30-nov-2026) la prueba de voz: oírse como lo oyen los demás
+                boolean si = com.coleccionista.voz.Voz.eco(s, p.getUUID());
+                Plat.msg(p, Component.translatable(Coleccionista.MODID + (si ? ".voz.eco_si" : ".voz.eco_no"), p.getGameProfile().getName()), true);
+            }
+            case "decidir" -> {
+                // (30-nov-2026) la ventana de "¿que caiga otro?" del organizador
+                if (!Decision.responder(s, d.getBoolean("otro"), p.getGameProfile().getName())) {
+                    Plat.msg(p, Component.translatable(Coleccionista.MODID + ".decision.nada"), true);
+                }
+            }
             case "hotel_salen" -> {
                 // (30-nov-2026) todos los que siguen en el hotel salen por el tobogán, vivos: el juego termina solo y se sigue al capítulo
                 // de los equipos sin que nadie caiga (antes, al traerlos a mano, el final del hotel los eliminaba)
