@@ -902,20 +902,21 @@ public final class Piano {
                 if (dt >= T_CAE && com.coleccionista.evento.Decision.pendiente("piano")) {
                     break;
                 }
-                if (dt >= T_CAE && cayeron > decididos && juegan.size() > 1) {
+                // los que siguen en su piano (vivos y sin caer)
+                int quedan = 0;
+                for (Map.Entry<UUID, Integer> en : piano.entrySet()) {
+                    Pieza q = ev.pieza(en.getKey());
+                    quedan += q != null && q.vivo() && !cae.contains(en.getKey()) && !caidos.contains(en.getKey()) ? 1 : 0;
+                }
+                if (dt >= T_CAE && cayeron > decididos && quedan > 1) {
                     // cayó alguien: ¿que caiga otro o ya? (el organizador; si no hay, el juego)
                     decididos = cayeron;
-                    int quedan = 0;
-                    for (Map.Entry<UUID, Integer> en : piano.entrySet()) {
-                        Pieza q = ev.pieza(en.getKey());
-                        quedan += q != null && q.vivo() ? 1 : 0;
-                    }
                     com.coleccionista.evento.Decision.tras(s, "piano", ultimoCaido, cayeron, quedan, cuotaAuto,
                             () -> cuota = Integer.MAX_VALUE, () -> cuota = cayeron);
                     break;
                 }
                 if (dt >= T_CAE) {
-                    if (cayeron >= cuota || juegan.size() <= 1) {
+                    if (cayeron >= cuota || quedan <= 1) {
                         fin(s);
                     } else {
                         // quedan por caer: vuelven a jugar todos los que siguen en su piano (los salvados solo se salvaron de esa caída)
