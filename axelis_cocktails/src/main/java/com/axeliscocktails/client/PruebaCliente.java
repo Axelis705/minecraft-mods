@@ -35,12 +35,17 @@ public final class PruebaCliente {
         ClientTest.scenario(Cocktails.MODID, t -> {
             t.add("preparar", 2500, () -> {
                 t.cmd("gamemode creative @a");
+                t.cmd("difficulty peaceful");
                 t.cmd("time set 6000");
                 t.cmd("weather clear");
                 t.cmd("gamerule doDaylightCycle false");
                 t.cmd("gamerule doWeatherCycle false");
                 t.cmd("gamerule doMobSpawning false");
                 t.cmd("kill @e[type=!player]");
+                // en 1.21.1 los comandos de los mods aparecen en el mundo de un jugador hasta recargar los datos
+                t.cmd("reload");
+            });
+            t.add("comandos", 2500, () -> {
                 t.cmd(Cocktails.MODID);
                 t.cmd(Cocktails.MODID + " bar 0 -60 0");
                 t.cmd(Cocktails.MODID + " galeria -6 -60 12");
