@@ -208,7 +208,7 @@ public class EstacionBlock extends Orientado implements EntityBlock, InfoBlock {
         be.colorChorro = color;
         be.changed();
         level.playSound(null, pos, ModSounds.SERVIR.get(), SoundSource.BLOCKS, 0.9F, 0.9F + level.random.nextFloat() * 0.2F);
-        com.axeliscore.anim.PosesJugador.tocar(p, com.axeliscore.plat.Ids.rl(Cocktails.MODID, "animations/jugador.animation.json"), "servir");
+        com.axeliscore.anim.mc.PosesJugador.tocar(p, com.axeliscore.plat.Ids.rl(Cocktails.MODID, "animations/jugador.animation.json"), "servir");
     }
 
     /** El minijuego de agitar terminó: sale la bebida en la copa. */

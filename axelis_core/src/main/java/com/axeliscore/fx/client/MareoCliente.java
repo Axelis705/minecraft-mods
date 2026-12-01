@@ -140,7 +140,7 @@ public final class MareoCliente {
     public static void fov(ViewportEvent.ComputeFov e) {
         if (nivel > 0.05F && e.usedConfiguredFov()) {
             double t = seg();
-            e.setFOV(e.getFOV() * (1 + Math.sin(t * 1.4) * 0.07 * nivel));
+            e.setFOV((float) (e.getFOV() * (1 + Math.sin(t * 1.4) * 0.07 * nivel)));
         }
     }
 

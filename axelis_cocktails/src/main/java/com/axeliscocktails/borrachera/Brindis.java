@@ -2,7 +2,7 @@ package com.axeliscocktails.borrachera;
 
 import com.axeliscocktails.Cocktails;
 import com.axeliscocktails.registry.ModSounds;
-import com.axeliscore.anim.PosesJugador;
+import com.axeliscore.anim.mc.PosesJugador;
 import com.axeliscore.fx.Efectos;
 import com.axeliscore.plat.Ids;
 import com.axeliscore.plat.Plat;

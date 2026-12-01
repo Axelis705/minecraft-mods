@@ -27,7 +27,11 @@ public final class Asientos {
         a.setPos(pos.getX() + 0.5, pos.getY() + altura + desfase(), pos.getZ() + 0.5);
         a.setYRot(p.getYRot());
         l.addFreshEntity(a);
+        //#if MC >= 26.1
+        //$$ return p.startRiding(a, true, true);
+        //#else
         return p.startRiding(a, true);
+        //#endif
     }
 
     /** ¿Alguien está sentado en ese bloque? */

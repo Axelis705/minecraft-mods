@@ -377,6 +377,15 @@ public final class FlairCliente {
                 y -= f.alto() * 16F * 4F * k * (1 - k);
                 float giro = f.vueltas() * 360F * k;
                 ps.pushPose();
+                // si el cuerpo da una vuelta (hueso "root"), la botella en el aire no gira con él
+                //#if MC >= 26.1
+                //$$ float vuelta = 0;
+                //#else
+                float vuelta = com.axeliscore.anim.client.PosesJugadorCliente.giroCuerpo(e.getId());
+                //#endif
+                if (vuelta != 0) {
+                    ps.mulPose(Axis.YP.rotationDegrees(vuelta));
+                }
                 ps.translate(x / 16F, y / 16F, z / 16F);
                 ps.mulPose(Axis.ZP.rotationDegrees(180F));
                 ps.mulPose(Axis.XP.rotationDegrees(giro));

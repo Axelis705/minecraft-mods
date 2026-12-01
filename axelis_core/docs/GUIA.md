@@ -44,7 +44,7 @@ Versión actual: **1.7.0 (API 10)**. Un mod que necesita algo nuevo lo pide en s
 | 6 | Vestuario (`vestir/`): ropa y accesorios encima del jugador |
 | 7 | Formas (`forma/`): transformar a un jugador en otra criatura |
 | 8 | `NpcCliente.nombrePropio` (el mod dibuja el nombre de sus NPC) |
-| 10 | Minijuegos de habilidad (`juego/client/`: `BarraPunto`, `Ritmo`, `Aguja`, `Secuencia`), mareo/borrachera (`fx/Mareo`), poses del jugador desde animaciones (`anim/PosesJugador`), cámara de cine (`cine/Cine`, `CamaraCine`) y asientos (`mundo/Asientos`) |
+| 10 | Minijuegos de habilidad (`juego/client/`: `BarraPunto`, `Ritmo`, `Aguja`, `Secuencia`), mareo/borrachera (`fx/Mareo`), poses del jugador desde animaciones (`anim/mc/PosesJugador`), cámara de cine (`cine/Cine`, `CamaraCine`) y asientos (`mundo/Asientos`) |
 
 ## Personajes
 

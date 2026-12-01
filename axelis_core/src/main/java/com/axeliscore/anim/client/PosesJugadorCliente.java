@@ -2,7 +2,7 @@ package com.axeliscore.anim.client;
 
 import com.axeliscore.anim.Clip;
 import com.axeliscore.anim.Expr;
-import com.axeliscore.anim.PosesJugador;
+import com.axeliscore.anim.mc.PosesJugador;
 import com.axeliscore.data.client.ClientData;
 import com.axeliscore.plat.client.Draw;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -226,10 +226,42 @@ public final class PosesJugadorCliente {
                 p.z += v[2] * w;
             }
         }
+        //#if MC < 1.21.2
         if (derecho) {
-            // la cabeza lleva su capa (en 1.20.1 se copia al final de setupAnim; aquí por si acaso)
+            // la cabeza lleva su capa (en 1.20.1 se copia al final de setupAnim; aquí por si acaso; desde 1.21.2 es hija de la cabeza)
             m.hat.copyFrom(m.head);
         }
+        //#endif
+    }
+
+    /**
+     * Vuelta de todo el cuerpo: el hueso "root" (o "jugador") de la animación, solo su giro en Y, en grados (0 si no tiene). Se aplica
+     * girando todo el dibujo del jugador alrededor de sus pies (1.20.1 y 1.21.1).
+     */
+    public static float giroCuerpo(int id) {
+        Activa a = ACTIVAS.get(id);
+        if (a == null) {
+            return 0;
+        }
+        Clip c = clip(a);
+        if (c == null) {
+            return 0;
+        }
+        float w = peso(a, c, System.currentTimeMillis());
+        if (w <= 0) {
+            return 0;
+        }
+        float t = (System.currentTimeMillis() - a.inicio) / 1000F * a.vel;
+        t = c.loop == Clip.Loop.LOOP && c.length > 0 ? t % c.length : Math.min(t, c.length);
+        float[] v = new float[3];
+        for (Clip.Track tr : c.tracks) {
+            String b = tr.bone.toLowerCase(java.util.Locale.ROOT);
+            if ((b.equals("root") || b.equals("jugador")) && tr.rot != null) {
+                tr.rot.sample(t, Expr.EMPTY, v);
+                return v[1] * w;
+            }
+        }
+        return 0;
     }
 
     // ------------------------------------------------------------------------------------------------ antes y después de dibujar
@@ -263,12 +295,20 @@ public final class PosesJugadorCliente {
     private static net.minecraft.world.item.ItemStack guardadoPrincipal, guardadoOtra;
     private static net.minecraft.world.entity.player.Player guardadoDe;
 
+    private static net.minecraft.world.entity.player.Player girado;
+
     private static void antes(net.minecraftforge.client.event.RenderPlayerEvent.Pre e) {
         net.minecraft.world.entity.player.Player p = e.getEntity();
         HumanoidModel<?> m = e.getRenderer().getModel();
         if (ACTIVAS.containsKey(p.getId())) {
             m.rightArmPose = pose();
             m.leftArmPose = pose();
+            float g = giroCuerpo(p.getId());
+            if (g != 0 && girado == null) {
+                e.getPoseStack().pushPose();
+                e.getPoseStack().mulPose(com.mojang.math.Axis.YP.rotationDegrees(g));
+                girado = p;
+            }
         }
         boolean principal = manoOculta(p.getId(), true), otra = manoOculta(p.getId(), false);
         if (principal || otra) {
@@ -287,6 +327,10 @@ public final class PosesJugadorCliente {
     }
 
     private static void despues(net.minecraftforge.client.event.RenderPlayerEvent.Post e) {
+        if (girado != null && girado == e.getEntity()) {
+            e.getPoseStack().popPose();
+            girado = null;
+        }
         if (guardadoDe != null && guardadoDe == e.getEntity()) {
             net.minecraft.world.entity.player.Inventory inv = guardadoDe.getInventory();
             if (guardadoPrincipal != null) {
