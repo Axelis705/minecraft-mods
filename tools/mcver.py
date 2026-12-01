@@ -79,7 +79,13 @@ REMAP = [
                (r"\.getAllKeys\(\)", ".keySet()"),
                (r"\.noCollission\(\)", ".noCollision()"),
                # en 26.x los eventos que usamos (atributos, renderers, capas del HUD) viven en el bus normal, no en el del mod
-               (", bus = Mod.EventBusSubscriber.Bus.MOD", "")]),
+               (", bus = Mod.EventBusSubscriber.Bus.MOD", ""),
+               # efectos con nombre nuevo (desde 1.21.5)
+               (r"\bMobEffects\.MOVEMENT_SPEED\b", "MobEffects.SPEED"), (r"\bMobEffects\.MOVEMENT_SLOWDOWN\b", "MobEffects.SLOWNESS"),
+               (r"\bMobEffects\.DIG_SPEED\b", "MobEffects.HASTE"), (r"\bMobEffects\.DIG_SLOWDOWN\b", "MobEffects.MINING_FATIGUE"),
+               (r"\bMobEffects\.DAMAGE_BOOST\b", "MobEffects.STRENGTH"), (r"\bMobEffects\.HEAL\b", "MobEffects.INSTANT_HEALTH"),
+               (r"\bMobEffects\.HARM\b", "MobEffects.INSTANT_DAMAGE"), (r"\bMobEffects\.JUMP\b", "MobEffects.JUMP_BOOST"),
+               (r"\bMobEffects\.CONFUSION\b", "MobEffects.NAUSEA"), (r"\bMobEffects\.DAMAGE_RESISTANCE\b", "MobEffects.RESISTANCE")]),
     ((26, 3), [("PushReaction.BLOCK", "PushReaction.IMMOVEABLE"),
                (r"\.mulPose\(", ".rotate(")]),
 ]
@@ -165,6 +171,9 @@ def recipe(obj, mc):
         res = dict(r["result"])
         res["id"] = res.pop("item")
         r["result"] = res
+    # hornos y fogatas: en 1.20.1 el resultado es solo el id; desde 1.20.5 es {"id": ...}
+    if m >= (1, 20, 5) and isinstance(r.get("result"), str):
+        r["result"] = {"id": r["result"]}
     if m >= (1, 21, 2):
         if "key" in r:
             r["key"] = {k: ingredient(v) for k, v in r["key"].items()}
@@ -218,6 +227,10 @@ def gen_resources(src_res, dst_res, mc, modid):
                 item_models.append(f[:-5])
             # una versión puede traer su propio archivo: nombre.json + nombre@1.21.4.json (gana el más alto que aplique)
             if "@" in f:
+                continue
+            # nombre.json@1.21.2.quitar (vacío) junto a nombre.json: desde esa versión el archivo no se copia (por ejemplo, efectos de
+            # pantalla con el formato viejo, que las versiones nuevas leerían mal)
+            if any(g.startswith(f + "@") and g.endswith(".quitar") and vkey(g[len(f) + 1:-len(".quitar")]) <= m for g in os.listdir(root)):
                 continue
             best = None
             stem, ext = os.path.splitext(f)

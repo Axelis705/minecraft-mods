@@ -1,0 +1,60 @@
+{
+ "variants": {
+  "age=0,axis=x": {
+   "model": "axelis_cocktails:block/lupulo_planta_0"
+  },
+  "age=0,axis=z": {
+   "model": "axelis_cocktails:block/lupulo_planta_0",
+   "y": 90
+  },
+  "age=1,axis=x": {
+   "model": "axelis_cocktails:block/lupulo_planta_1"
+  },
+  "age=1,axis=z": {
+   "model": "axelis_cocktails:block/lupulo_planta_1",
+   "y": 90
+  },
+  "age=2,axis=x": {
+   "model": "axelis_cocktails:block/lupulo_planta_2"
+  },
+  "age=2,axis=z": {
+   "model": "axelis_cocktails:block/lupulo_planta_2",
+   "y": 90
+  },
+  "age=3,axis=x": {
+   "model": "axelis_cocktails:block/lupulo_planta_3"
+  },
+  "age=3,axis=z": {
+   "model": "axelis_cocktails:block/lupulo_planta_3",
+   "y": 90
+  },
+  "age=4,axis=x": {
+   "model": "axelis_cocktails:block/lupulo_planta_4"
+  },
+  "age=4,axis=z": {
+   "model": "axelis_cocktails:block/lupulo_planta_4",
+   "y": 90
+  },
+  "age=5,axis=x": {
+   "model": "axelis_cocktails:block/lupulo_planta_5"
+  },
+  "age=5,axis=z": {
+   "model": "axelis_cocktails:block/lupulo_planta_5",
+   "y": 90
+  },
+  "age=6,axis=x": {
+   "model": "axelis_cocktails:block/lupulo_planta_6"
+  },
+  "age=6,axis=z": {
+   "model": "axelis_cocktails:block/lupulo_planta_6",
+   "y": 90
+  },
+  "age=7,axis=x": {
+   "model": "axelis_cocktails:block/lupulo_planta_7"
+  },
+  "age=7,axis=z": {
+   "model": "axelis_cocktails:block/lupulo_planta_7",
+   "y": 90
+  }
+ }
+}

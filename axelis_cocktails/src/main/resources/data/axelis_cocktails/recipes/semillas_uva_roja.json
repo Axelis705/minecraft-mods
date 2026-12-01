@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "axelis_cocktails:uva_roja"
+    }
+  ],
+  "result": {
+    "item": "axelis_cocktails:semillas_uva_roja",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "axelis_cocktails:menta"
+    }
+  ],
+  "result": {
+    "item": "axelis_cocktails:semillas_menta",
+    "count": 2
+  }
+}

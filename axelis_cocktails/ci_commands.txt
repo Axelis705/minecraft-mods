@@ -1,0 +1,6 @@
+axeliscore
+axelis_cocktails
+#expect PRUEBA_AXELIS_COCKTAILS_OK Axelis Core
+#expect usuarios=[axelis_cocktails]
+axelis_cocktails revisar
+#expect mal=0 cocteles=

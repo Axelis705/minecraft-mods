@@ -99,7 +99,17 @@ def render(rx, ry):
     lo, hi = allp.min(0), allp.max(0)
     sc = min(SIZE * 0.9 / max(hi[0] - lo[0], 1e-6), SIZE * 0.9 / max(hi[1] - lo[1], 1e-6), SIZE / 24.0 * 2.2)
     mid = (lo + hi) / 2
-    for pts, uv, im, sh in quads:
+    # primero lo opaco (con profundidad) y después lo translúcido de atrás hacia adelante, mezclado (como el juego)
+    def translucida(im):
+        a = im[..., 3]
+        return bool(((a > 8) & (a < 250)).any())
+    orden = [q for q in quads if not translucida(q[2])]
+    tr = [q for q in quads if translucida(q[2])]
+    tr.sort(key=lambda q: float(((q[0] - 8) @ M.T)[:, 2].mean()))
+    orden += [(q[0], q[1], q[2], q[3], True) for q in tr]
+    for item in orden:
+        pts, uv, im, sh = item[:4]
+        mezcla = len(item) > 4
         p = ((pts - 8) @ M.T)
         scr = np.stack([SIZE/2 + (p[:,0]-mid[0])*sc, SIZE/2 - (p[:,1]-mid[1])*sc], 1); z = p[:,2]
         # descarta caras traseras
@@ -126,10 +136,18 @@ def render(rx, ry):
             col = im[ty, tx].astype(np.float32)
             sub = zb[y0:y1+1, x0:x1+1]
             ok = inside & (zz > sub) & (col[...,3] > 8)
-            sub[ok] = zz[ok]
             tgt = img[y0:y1+1, x0:x1+1]
             c = col.copy(); c[...,:3] *= sh
-            tgt[ok] = c[ok]
+            if mezcla:
+                a = c[..., 3:4] / 255.0
+                base = tgt.copy()
+                mix_rgb = base[..., :3] * (1 - a) + c[..., :3] * a
+                mix_a = np.maximum(base[..., 3:4], c[..., 3:4]) * 0 + (base[..., 3:4] + c[..., 3:4] * (1 - base[..., 3:4] / 255.0))
+                out = np.concatenate([np.where(base[..., 3:4] > 0, mix_rgb, c[..., :3]), mix_a], -1)
+                tgt[ok] = out[ok]
+            else:
+                sub[ok] = zz[ok]
+                tgt[ok] = c[ok]
     return img
 
 tiles = []

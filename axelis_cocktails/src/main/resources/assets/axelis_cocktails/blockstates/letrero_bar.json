@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "axelis_cocktails:block/letrero_bar"
+  },
+  "facing=east": {
+   "model": "axelis_cocktails:block/letrero_bar",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "axelis_cocktails:block/letrero_bar",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "axelis_cocktails:block/letrero_bar",
+   "y": 270
+  }
+ }
+}

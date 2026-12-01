@@ -32,7 +32,7 @@ AxelisCore.onBreak((jugador, mundo, pos, bloque) -> ...);  // un jugador rompe u
 AxelisCore.onServerTick(servidor -> ...);    // al final de cada tick del servidor (20 por segundo)
 ```
 
-Versión actual: **1.4.0 (API 5)**. Un mod que necesita algo nuevo lo pide en su `mods.toml` (`versionRange="[1.4.0,)"`).
+Versión actual: **1.7.0 (API 10)**. Un mod que necesita algo nuevo lo pide en su `mods.toml` (`versionRange="[1.7.0,)"`).
 
 | API | Qué se agregó |
 |---|---|
@@ -41,6 +41,10 @@ Versión actual: **1.4.0 (API 5)**. Un mod que necesita algo nuevo lo pide en su
 | 3 | Combate (`combat/`): estados (`Estados`, `Estado`), barras de vida y números de daño, ataques con aviso (`Aviso`), proyectiles (`Proyectil`, `ProyectilTipo`), jefes por fases (`Jefe`, `Fase`, `Ataque`, `JefeRenderer`), música de jefe, ayudas (`Combate`), renderizador sencillo (`CoreEntityRenderer`) |
 | 4 | NPC (`npc/`): `NpcDef`, `Npc`, misiones (`Mision`, `Objetivo`, `Misiones`), tiendas (`Tienda`), amistad (`Amistad`), ventana del NPC, diario (tecla N) y rastreador; teclas propias (`Teclas`) |
 | 5 | Estudio: `.bbmodel` directo (`BbModel`), carpeta `axelis_estudio` que recarga sola, editor de animaciones (`/axeliscore estudio`), curvas Bézier y `easingArgs`, mezcla por valor (`Layer.mezcla`), máscaras suaves, `Animator.query`, `anim.mc.Procedural` (resortes, mirar, ruido), `Huesos.posicion`; efectos por capas (`fx/Efectos`, `EfectosCliente`); interfaz pixel art (`Theme.fondo`, `Ui.boton`, `Ui.nueve`, `Ui.ranura`, `Ui.fondo`, `Ui.relieve`); `Ejemplos` |
+| 6 | Vestuario (`vestir/`): ropa y accesorios encima del jugador |
+| 7 | Formas (`forma/`): transformar a un jugador en otra criatura |
+| 8 | `NpcCliente.nombrePropio` (el mod dibuja el nombre de sus NPC) |
+| 10 | Minijuegos de habilidad (`juego/client/`: `BarraPunto`, `Ritmo`, `Aguja`, `Secuencia`), mareo/borrachera (`fx/Mareo`), poses del jugador desde animaciones (`anim/PosesJugador`), cámara de cine (`cine/Cine`, `CamaraCine`) y asientos (`mundo/Asientos`) |
 
 ## Personajes
 
@@ -347,6 +351,37 @@ FormasCliente.registrar(Ids.rl("mimod", "bestia"), new FormaGeo(Ids.rl("mimod", 
 - Transformado no se ven las manos en primera persona ni la etiqueta del nombre. Por ahora el dibujo y el tamaño solo están en 1.20.1
   (en las otras versiones el jugador se sigue viendo como jugador).
 - Ejemplo: Cascabel, la mascota del Coleccionista (`coleccionista/herramientas/mascota.py` hace el modelo, la textura y las animaciones).
+
+## Minijuegos de habilidad (`juego/client/`, API 10)
+
+Pantallas cortas que se juegan con una tecla y dan de 1 a 5 estrellas. Todas comparten la base `Minijuego` (cuenta regresiva,
+"¡Perfecto!/¡Bien!/Fallo", racha, sonidos, resultado con estrellas) y se arman encadenando:
+```java
+Minijuego.abrir(new BarraPunto().intentos(3).zonas(0.22F, 0.06F)        // detener una marca en la zona (la dorada es perfecta)
+        .<BarraPunto>tema(Theme.MADERA).<BarraPunto>icono(stack).<BarraPunto>nombre(texto).<BarraPunto>ayuda(texto)
+        .alTerminar(r -> ClientData.send("mimod:fin", ...)));            // r.estrellas(), r.puntaje(), r.perfectos(), r.salir()
+```
+- `Ritmo`: notas que bajan a una línea al ritmo (`bpm`, `golpes`, `patron`). `Aguja`: mantener una aguja en la zona con ESPACIO y
+  "cortar" en momentos marcados (`cortes`, `etiquetas`). `Secuencia`: pasos con tecla y momento exactos (`paso(tecla, segundos,
+  etiqueta)`), como un show.
+- `alEvento(e -> ...)` avisa de cada golpe (para animar al jugador o sonar algo); `demo(true)` lo juega solo (para las fotos).
+
+## Mareo y borrachera (`fx/Mareo`, API 10)
+
+`Mareo.poner(jugador, nivel)` (0 a 1) desde el servidor: la cámara se balancea y se ladea, el campo de visión respira, la pantalla
+se ve doble y borrosa (shader, hasta 1.21.1), el jugador camina solo y, con más nivel, los controles se invierten (primero izquierda y
+derecha, luego adelante y atrás). `Mareo.hipo(jugador)` da un saltito de cámara y `Mareo.desmayo(jugador, ticks)` funde a negro.
+Se puede apagar en la configuración del cliente (`mareo_pantalla`, `mareo_controles`).
+
+## Poses del jugador, cámara de cine y asientos (API 10)
+
+- `PosesJugador.tocar(jugador, Ids.rl("mimod", "animations/jugador.animation.json"), "brindis")` mueve brazos, cabeza, cuerpo y
+  piernas del jugador con una animación de Blockbench (huesos `right_arm`, `left_arm`, `head`, `body`, `right_leg`, `left_leg`; grados
+  como en Blockbench). Lo ven todos. En el cliente: `PosesJugadorCliente.extra(...)` dibuja algo pegado al cuerpo (una botella en la
+  mano) y `ocultarMano(...)` esconde lo que tiene en la mano.
+- `CamaraCine.orbitar(entidad, radio, altura, gradosPorSegundo, desde, segundos)`, `fija(desde, hacia, segundos)`,
+  `viaje(...)` y `soltar()` toman la cámara con entrada y salida suaves (servidor: `Cine`).
+- `Asientos.sentar(jugador, pos, altura)` sienta al jugador en un bloque (taburetes, sillas); se levanta con Shift.
 
 ## Comandos de prueba
 

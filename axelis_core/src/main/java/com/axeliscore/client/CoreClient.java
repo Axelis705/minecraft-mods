@@ -35,6 +35,7 @@ public final class CoreClient {
         e.registerEntityRenderer(CoreEntities.NPC.get(), c -> new PersonaRenderer<>(c, com.axeliscore.npc.client.NpcCliente::piel));
         e.registerEntityRenderer(CoreEntities.AVISO.get(), com.axeliscore.combat.client.AvisoRenderer::new);
         e.registerEntityRenderer(CoreEntities.PROYECTIL.get(), com.axeliscore.combat.client.ProyectilRenderer::new);
+        e.registerEntityRenderer(CoreEntities.ASIENTO.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
     }
 
     /** La ropa del Vestuario encima de los dos modelos de jugador (brazos normales y delgados). */
@@ -45,6 +46,7 @@ public final class CoreClient {
         //$$     net.minecraft.client.renderer.entity.player.AvatarRenderer<net.minecraft.client.player.AbstractClientPlayer> r = e.getPlayerRenderer(t);
         //$$     if (r != null) {
         //$$         r.addLayer(new com.axeliscore.vestir.client.CapaVestuario(r));
+        //$$         r.addLayer(new com.axeliscore.anim.client.CapaExtras(r));
         //$$     }
         //$$ }
         //#elif MC >= 1.20.2
@@ -52,6 +54,7 @@ public final class CoreClient {
         //$$     net.minecraft.client.renderer.entity.player.PlayerRenderer r = e.getPlayerSkin(t);
         //$$     if (r != null) {
         //$$         r.addLayer(new com.axeliscore.vestir.client.CapaVestuario(r));
+        //$$         r.addLayer(new com.axeliscore.anim.client.CapaExtras(r));
         //$$     }
         //$$ }
         //#else
@@ -59,6 +62,7 @@ public final class CoreClient {
             net.minecraft.client.renderer.entity.player.PlayerRenderer r = e.getSkin(t);
             if (r != null) {
                 r.addLayer(new com.axeliscore.vestir.client.CapaVestuario(r));
+                r.addLayer(new com.axeliscore.anim.client.CapaExtras(r));
             }
         }
         //#endif
@@ -68,6 +72,9 @@ public final class CoreClient {
     public static void onClientSetup(FMLClientSetupEvent e) {
         com.axeliscore.vestir.client.VestuarioCliente.init();
         com.axeliscore.forma.client.FormasCliente.init();
+        com.axeliscore.fx.client.MareoCliente.init();
+        com.axeliscore.anim.client.PosesJugadorCliente.init();
+        com.axeliscore.cine.client.CamaraCine.init();
         if (com.axeliscore.Ejemplos.activos()) {
             // prendas de muestra (para las pruebas y como ejemplo): un overol tipo piel con número y un sombrero de Blockbench
             com.axeliscore.vestir.client.VestuarioCliente.registrar(Ids.core("overol"), com.axeliscore.vestir.client.Prenda

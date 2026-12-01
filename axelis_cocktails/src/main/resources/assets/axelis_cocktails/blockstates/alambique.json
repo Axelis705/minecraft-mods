@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "axelis_cocktails:block/alambique"
+  },
+  "facing=east": {
+   "model": "axelis_cocktails:block/alambique",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "axelis_cocktails:block/alambique",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "axelis_cocktails:block/alambique",
+   "y": 270
+  }
+ }
+}

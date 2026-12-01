@@ -60,6 +60,11 @@ public final class CoreEntities {
                     com.axeliscore.combat.Proyectil::new, MobCategory.MISC).sized(0.4F, 0.4F).clientTrackingRange(8).updateInterval(1).fireImmune()
                     .noSave()));
 
+    /** Asiento invisible para sentarse en bloques ({@link com.axeliscore.mundo.Asientos}); también es el punto de vista de la cámara de cine. */
+    public static final RegistryObject<EntityType<com.axeliscore.mundo.Asiento>> ASIENTO = ENTITIES.register("asiento",
+            () -> Reg.entity(AxelisCore.MODID, "asiento", EntityType.Builder.<com.axeliscore.mundo.Asiento>of(com.axeliscore.mundo.Asiento::new,
+                    MobCategory.MISC).sized(0.2F, 0.2F).clientTrackingRange(8).updateInterval(20).noSave()));
+
     private CoreEntities() {
     }
 

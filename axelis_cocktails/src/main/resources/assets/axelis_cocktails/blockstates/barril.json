@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,cerrado=false": {
+   "model": "axelis_cocktails:block/barril"
+  },
+  "facing=east,cerrado=false": {
+   "model": "axelis_cocktails:block/barril",
+   "y": 90
+  },
+  "facing=south,cerrado=false": {
+   "model": "axelis_cocktails:block/barril",
+   "y": 180
+  },
+  "facing=west,cerrado=false": {
+   "model": "axelis_cocktails:block/barril",
+   "y": 270
+  },
+  "facing=north,cerrado=true": {
+   "model": "axelis_cocktails:block/barril_cerrado"
+  },
+  "facing=east,cerrado=true": {
+   "model": "axelis_cocktails:block/barril_cerrado",
+   "y": 90
+  },
+  "facing=south,cerrado=true": {
+   "model": "axelis_cocktails:block/barril_cerrado",
+   "y": 180
+  },
+  "facing=west,cerrado=true": {
+   "model": "axelis_cocktails:block/barril_cerrado",
+   "y": 270
+  }
+ }
+}

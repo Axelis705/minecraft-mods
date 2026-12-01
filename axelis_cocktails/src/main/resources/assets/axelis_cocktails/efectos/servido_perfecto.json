@@ -1,0 +1,37 @@
+{
+  "sonido": "minecraft:block.amethyst_block.chime",
+  "volumen": 0.8,
+  "tono": 1.4,
+  "capas": [
+    {
+      "particula": "polvo",
+      "forma": "espiral",
+      "cuantas": 40,
+      "velocidad": 0,
+      "hacia": "nada",
+      "color": "#FFD84A",
+      "color2": "#FFFFFF",
+      "tam": 0.9,
+      "radio": 0.4,
+      "alto": 1.0,
+      "vueltas": 2,
+      "duracion": 12
+    },
+    {
+      "particula": "brillo",
+      "forma": "esfera",
+      "cuantas": 10,
+      "velocidad": 0.2,
+      "hacia": "afuera",
+      "radio": 0.2
+    },
+    {
+      "particula": "feliz",
+      "forma": "anillo",
+      "cuantas": 8,
+      "velocidad": 0.05,
+      "hacia": "arriba",
+      "radio": 0.5
+    }
+  ]
+}

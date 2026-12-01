@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "axelis_cocktails:granos_cafe"
+    }
+  ],
+  "result": {
+    "item": "axelis_cocktails:semillas_cafe",
+    "count": 2
+  }
+}

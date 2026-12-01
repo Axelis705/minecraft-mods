@@ -1,0 +1,11 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "axelis_cocktails:block/espaldera"
+  },
+  "axis=z": {
+   "model": "axelis_cocktails:block/espaldera",
+   "y": 90
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "axelis_cocktails:limon"
+    }
+  ],
+  "result": {
+    "item": "axelis_cocktails:semilla_limonero",
+    "count": 2
+  }
+}

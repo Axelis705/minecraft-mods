@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "category": "food",
+  "ingredient": {
+    "item": "axelis_cocktails:pina_agave"
+  },
+  "result": "axelis_cocktails:agave_ahumado",
+  "experience": 0.3,
+  "cookingtime": 600
+}

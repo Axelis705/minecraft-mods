@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "axelis_cocktails:chile"
+    }
+  ],
+  "result": {
+    "item": "axelis_cocktails:semillas_chile",
+    "count": 2
+  }
+}

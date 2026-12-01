@@ -21,6 +21,7 @@ public final class CoreClientEvents {
 
     /** El campo de visión de este cuadro (para pasar puntos del mundo a la pantalla: barras de vida y números de daño). */
     public static void onFov(ViewportEvent.ComputeFov e) {
+        com.axeliscore.fx.client.MareoCliente.fov(e);
         if (e.usedConfiguredFov()) {
             com.axeliscore.combat.client.Proyeccion.fov(e.getFOV(), (float) e.getPartialTick());
         }
@@ -34,6 +35,8 @@ public final class CoreClientEvents {
             e.setPitch(e.getPitch() + s[1]);
             e.setRoll(e.getRoll() + s[2]);
         }
+        com.axeliscore.fx.client.MareoCliente.camara(e);
+        com.axeliscore.cine.client.CamaraCine.angulos(e);
         com.axeliscore.combat.client.Proyeccion.angulos(e.getYaw(), e.getPitch());
     }
 }

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "axelis_cocktails:block/estacion_coctel"
+  },
+  "facing=east": {
+   "model": "axelis_cocktails:block/estacion_coctel",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "axelis_cocktails:block/estacion_coctel",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "axelis_cocktails:block/estacion_coctel",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "capas": [
+    {
+      "particula": "polvo",
+      "forma": "disco",
+      "cuantas": 14,
+      "velocidad": 0.18,
+      "hacia": "arriba",
+      "color": "#E87A98",
+      "color2": "#FFB0C0",
+      "tam": 0.9,
+      "radio": 0.35
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+ "variants": {
+  "agua=0,facing=north": {
+   "model": "axelis_cocktails:block/dispensador_soda_0"
+  },
+  "agua=1,facing=north": {
+   "model": "axelis_cocktails:block/dispensador_soda_1"
+  },
+  "agua=2,facing=north": {
+   "model": "axelis_cocktails:block/dispensador_soda_1"
+  },
+  "agua=3,facing=north": {
+   "model": "axelis_cocktails:block/dispensador_soda_1"
+  },
+  "agua=4,facing=north": {
+   "model": "axelis_cocktails:block/dispensador_soda_1"
+  },
+  "agua=5,facing=north": {
+   "model": "axelis_cocktails:block/dispensador_soda_2"
+  },
+  "agua=6,facing=north": {
+   "model": "axelis_cocktails:block/dispensador_soda_2"
+  },
+  "agua=7,facing=north": {
+   "model": "axelis_cocktails:block/dispensador_soda_2"
+  },
+  "agua=8,facing=north": {
+   "model": "axelis_cocktails:block/dispensador_soda_2"
+  },
+  "agua=0,facing=east": {
+   "model": "axelis_cocktails:block/dispensador_soda_0",
+   "y": 90
+  },
+  "agua=1,facing=east": {
+   "model": "axelis_cocktails:block/dispensador_soda_1",
+   "y": 90
+  },
+  "agua=2,facing=east": {
+   "model": "axelis_cocktails:block/dispensador_soda_1",
+   "y": 90
+  },
+  "agua=3,facing=east": {
+   "model": "axelis_cocktails:block/dispensador_soda_1",
+   "y": 90
+  },
+  "agua=4,facing=east": {
+   "model": "axelis_cocktails:block/dispensador_soda_1",
+   "y": 90
+  },
+  "agua=5,facing=east": {
+   "model": "axelis_cocktails:block/dispensador_soda_2",
+   "y": 90
+  },
+  "agua=6,facing=east": {
+   "model": "axelis_cocktails:block/dispensador_soda_2",
+   "y": 90
+  },
+  "agua=7,facing=east": {
+   "model": "axelis_cocktails:block/dispensador_soda_2",
+   "y": 90
+  },
+  "agua=8,facing=east": {
+   "model": "axelis_cocktails:block/dispensador_soda_2",
+   "y": 90
+  },
+  "agua=0,facing=south": {
+   "model": "axelis_cocktails:block/dispensador_soda_0",
+   "y": 180
+  },
+  "agua=1,facing=south": {
+   "model": "axelis_cocktails:block/dispensador_soda_1",
+   "y": 180
+  },
+  "agua=2,facing=south": {
+   "model": "axelis_cocktails:block/dispensador_soda_1",
+   "y": 180
+  },
+  "agua=3,facing=south": {
+   "model": "axelis_cocktails:block/dispensador_soda_1",
+   "y": 180
+  },
+  "agua=4,facing=south": {
+   "model": "axelis_cocktails:block/dispensador_soda_1",
+   "y": 180
+  },
+  "agua=5,facing=south": {
+   "model": "axelis_cocktails:block/dispensador_soda_2",
+   "y": 180
+  },
+  "agua=6,facing=south": {
+   "model": "axelis_cocktails:block/dispensador_soda_2",
+   "y": 180
+  },
+  "agua=7,facing=south": {
+   "model": "axelis_cocktails:block/dispensador_soda_2",
+   "y": 180
+  },
+  "agua=8,facing=south": {
+   "model": "axelis_cocktails:block/dispensador_soda_2",
+   "y": 180
+  },
+  "agua=0,facing=west": {
+   "model": "axelis_cocktails:block/dispensador_soda_0",
+   "y": 270
+  },
+  "agua=1,facing=west": {
+   "model": "axelis_cocktails:block/dispensador_soda_1",
+   "y": 270
+  },
+  "agua=2,facing=west": {
+   "model": "axelis_cocktails:block/dispensador_soda_1",
+   "y": 270
+  },
+  "agua=3,facing=west": {
+   "model": "axelis_cocktails:block/dispensador_soda_1",
+   "y": 270
+  },
+  "agua=4,facing=west": {
+   "model": "axelis_cocktails:block/dispensador_soda_1",
+   "y": 270
+  },
+  "agua=5,facing=west": {
+   "model": "axelis_cocktails:block/dispensador_soda_2",
+   "y": 270
+  },
+  "agua=6,facing=west": {
+   "model": "axelis_cocktails:block/dispensador_soda_2",
+   "y": 270
+  },
+  "agua=7,facing=west": {
+   "model": "axelis_cocktails:block/dispensador_soda_2",
+   "y": 270
+  },
+  "agua=8,facing=west": {
+   "model": "axelis_cocktails:block/dispensador_soda_2",
+   "y": 270
+  }
+ }
+}

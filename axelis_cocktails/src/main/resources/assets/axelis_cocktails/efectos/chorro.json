@@ -1,0 +1,11 @@
+{
+  "capas": [
+    {
+      "particula": "salpicar",
+      "forma": "punto",
+      "cuantas": 6,
+      "velocidad": 0.08,
+      "hacia": "arriba"
+    }
+  ]
+}

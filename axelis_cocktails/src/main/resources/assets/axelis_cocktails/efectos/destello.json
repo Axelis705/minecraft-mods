@@ -1,0 +1,22 @@
+{
+  "capas": [
+    {
+      "particula": "polvo",
+      "forma": "esfera",
+      "cuantas": 8,
+      "velocidad": 0.1,
+      "hacia": "afuera",
+      "color": "#FFFFFF",
+      "color2": "#FFE27A",
+      "tam": 0.5,
+      "radio": 0.05
+    },
+    {
+      "particula": "brillo",
+      "forma": "punto",
+      "cuantas": 2,
+      "velocidad": 0.05,
+      "hacia": "azar"
+    }
+  ]
+}

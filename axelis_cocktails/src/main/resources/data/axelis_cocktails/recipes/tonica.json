@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "axelis_cocktails:soda"
+    },
+    {
+      "item": "axelis_cocktails:limon"
+    },
+    {
+      "item": "axelis_cocktails:naranja"
+    }
+  ],
+  "result": {
+    "item": "axelis_cocktails:tonica",
+    "count": 1
+  }
+}

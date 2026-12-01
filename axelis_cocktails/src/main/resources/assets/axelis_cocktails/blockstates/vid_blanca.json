@@ -1,0 +1,60 @@
+{
+ "variants": {
+  "age=0,axis=x": {
+   "model": "axelis_cocktails:block/vid_blanca_0"
+  },
+  "age=0,axis=z": {
+   "model": "axelis_cocktails:block/vid_blanca_0",
+   "y": 90
+  },
+  "age=1,axis=x": {
+   "model": "axelis_cocktails:block/vid_blanca_1"
+  },
+  "age=1,axis=z": {
+   "model": "axelis_cocktails:block/vid_blanca_1",
+   "y": 90
+  },
+  "age=2,axis=x": {
+   "model": "axelis_cocktails:block/vid_blanca_2"
+  },
+  "age=2,axis=z": {
+   "model": "axelis_cocktails:block/vid_blanca_2",
+   "y": 90
+  },
+  "age=3,axis=x": {
+   "model": "axelis_cocktails:block/vid_blanca_3"
+  },
+  "age=3,axis=z": {
+   "model": "axelis_cocktails:block/vid_blanca_3",
+   "y": 90
+  },
+  "age=4,axis=x": {
+   "model": "axelis_cocktails:block/vid_blanca_4"
+  },
+  "age=4,axis=z": {
+   "model": "axelis_cocktails:block/vid_blanca_4",
+   "y": 90
+  },
+  "age=5,axis=x": {
+   "model": "axelis_cocktails:block/vid_blanca_5"
+  },
+  "age=5,axis=z": {
+   "model": "axelis_cocktails:block/vid_blanca_5",
+   "y": 90
+  },
+  "age=6,axis=x": {
+   "model": "axelis_cocktails:block/vid_blanca_6"
+  },
+  "age=6,axis=z": {
+   "model": "axelis_cocktails:block/vid_blanca_6",
+   "y": 90
+  },
+  "age=7,axis=x": {
+   "model": "axelis_cocktails:block/vid_blanca_7"
+  },
+  "age=7,axis=z": {
+   "model": "axelis_cocktails:block/vid_blanca_7",
+   "y": 90
+  }
+ }
+}

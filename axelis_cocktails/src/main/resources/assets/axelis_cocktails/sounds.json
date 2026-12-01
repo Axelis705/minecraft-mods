@@ -1,0 +1,102 @@
+{
+  "hipo": {
+    "sounds": [
+      "axelis_cocktails:hipo1",
+      "axelis_cocktails:hipo2",
+      "axelis_cocktails:hipo3"
+    ],
+    "subtitle": "axelis_cocktails.sub.hipo"
+  },
+  "desmayo": {
+    "sounds": [
+      "axelis_cocktails:desmayo"
+    ],
+    "subtitle": "axelis_cocktails.sub.desmayo"
+  },
+  "servir": {
+    "sounds": [
+      "axelis_cocktails:servir1",
+      "axelis_cocktails:servir2"
+    ],
+    "subtitle": "axelis_cocktails.sub.servir"
+  },
+  "descorchar": {
+    "sounds": [
+      "axelis_cocktails:descorchar"
+    ],
+    "subtitle": "axelis_cocktails.sub.descorchar"
+  },
+  "brindis": {
+    "sounds": [
+      "axelis_cocktails:brindis"
+    ],
+    "subtitle": "axelis_cocktails.sub.brindis"
+  },
+  "agitar": {
+    "sounds": [
+      "axelis_cocktails:agitar1",
+      "axelis_cocktails:agitar2",
+      "axelis_cocktails:agitar3"
+    ],
+    "subtitle": "axelis_cocktails.sub.agitar"
+  },
+  "pisar": {
+    "sounds": [
+      "axelis_cocktails:pisar1",
+      "axelis_cocktails:pisar2",
+      "axelis_cocktails:pisar3"
+    ],
+    "subtitle": "axelis_cocktails.sub.pisar"
+  },
+  "burbujas": {
+    "sounds": [
+      "axelis_cocktails:burbujas"
+    ],
+    "subtitle": "axelis_cocktails.sub.burbujas"
+  },
+  "goteo": {
+    "sounds": [
+      "axelis_cocktails:goteo"
+    ],
+    "subtitle": "axelis_cocktails.sub.goteo"
+  },
+  "lanzar": {
+    "sounds": [
+      "axelis_cocktails:lanzar1",
+      "axelis_cocktails:lanzar2"
+    ],
+    "subtitle": "axelis_cocktails.sub.lanzar"
+  },
+  "atrapar": {
+    "sounds": [
+      "axelis_cocktails:atrapar1",
+      "axelis_cocktails:atrapar2"
+    ],
+    "subtitle": "axelis_cocktails.sub.atrapar"
+  },
+  "aplausos": {
+    "sounds": [
+      "axelis_cocktails:aplausos"
+    ],
+    "subtitle": "axelis_cocktails.sub.aplausos"
+  },
+  "hielo": {
+    "sounds": [
+      "axelis_cocktails:hielo1",
+      "axelis_cocktails:hielo2"
+    ],
+    "subtitle": "axelis_cocktails.sub.hielo"
+  },
+  "tijeras": {
+    "sounds": [
+      "axelis_cocktails:tijeras"
+    ],
+    "subtitle": "axelis_cocktails.sub.tijeras"
+  },
+  "tapa": {
+    "sounds": [
+      "axelis_cocktails:tapa"
+    ],
+    "subtitle": "axelis_cocktails.sub.tapa"
+  }
+}
