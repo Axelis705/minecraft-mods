@@ -17,7 +17,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.function.Consumer;
@@ -67,8 +66,8 @@ public class SemillaItem extends CoreItem {
 
     private boolean suelo(BlockState s) {
         return switch (cultivo.tipo) {
-            case HUERTO -> s.getBlock() instanceof FarmBlock;
-            case ARBUSTO -> s.getBlock() instanceof FarmBlock || s.is(BlockTags.DIRT);
+            case HUERTO -> s.is(net.minecraft.world.level.block.Blocks.FARMLAND);
+            case ARBUSTO -> s.is(net.minecraft.world.level.block.Blocks.FARMLAND) || s.is(BlockTags.DIRT);
             case DESIERTO -> s.is(BlockTags.SAND) || s.is(BlockTags.DIRT);
             default -> false;
         };
@@ -76,7 +75,7 @@ public class SemillaItem extends CoreItem {
 
     /** ¿Sirve de suelo para la primera espaldera de una vid? */
     public static boolean sueloVid(BlockState s) {
-        return s.getBlock() instanceof FarmBlock || s.is(BlockTags.DIRT);
+        return s.is(net.minecraft.world.level.block.Blocks.FARMLAND) || s.is(BlockTags.DIRT);
     }
 
     @Override

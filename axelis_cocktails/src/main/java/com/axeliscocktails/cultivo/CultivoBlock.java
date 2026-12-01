@@ -24,7 +24,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FarmBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -63,8 +62,8 @@ public class CultivoBlock extends CoreBlock implements InfoBlock {
     public boolean canSurvive(BlockState s, LevelReader l, BlockPos p) {
         BlockState abajo = l.getBlockState(p.below());
         return switch (cultivo.tipo) {
-            case HUERTO -> abajo.getBlock() instanceof FarmBlock;
-            case ARBUSTO -> abajo.getBlock() instanceof FarmBlock || abajo.is(BlockTags.DIRT);
+            case HUERTO -> abajo.is(net.minecraft.world.level.block.Blocks.FARMLAND);
+            case ARBUSTO -> abajo.is(net.minecraft.world.level.block.Blocks.FARMLAND) || abajo.is(BlockTags.DIRT);
             default -> abajo.is(BlockTags.SAND) || abajo.is(BlockTags.DIRT);
         };
     }
@@ -91,7 +90,7 @@ public class CultivoBlock extends CoreBlock implements InfoBlock {
         float f = cultivo.rapidez;
         // en tierra arada mojada crece más rápido
         BlockState abajo = level.getBlockState(pos.below());
-        if (abajo.getBlock() instanceof FarmBlock && abajo.getValue(FarmBlock.MOISTURE) > 0) {
+        if (abajo.is(net.minecraft.world.level.block.Blocks.FARMLAND) && abajo.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.MOISTURE) > 0) {
             f *= 1.4F;
         }
         if (r.nextFloat() < f) {
