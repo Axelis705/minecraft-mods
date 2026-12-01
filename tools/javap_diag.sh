@@ -20,7 +20,7 @@ for j in $cands; do
   if unzip -l "$j" 2>/dev/null | grep -q 'net/minecraft/client/Minecraft.class'; then jar="$j"; break; fi
 done
 fi
-[ -z "$jar" ] && { echo "no encontré el jar de Minecraft"; # clases de un paquete en todos los jar (para buscar eventos nuevos): DIAG_LISTA="net/minecraftforge/client/event/ otro/paquete/"
+listar() { # clases de un paquete en todos los jar (para buscar eventos nuevos): DIAG_LISTA="net/minecraftforge/client/event/ otro/paquete/"
 for pre in ${DIAG_LISTA:-}; do
   echo "===== clases en $pre"
   for j in $cands; do
@@ -31,7 +31,10 @@ for pre in ${DIAG_LISTA:-}; do
     esac | sed "s|^|$(basename "$(dirname "$j")")/$(basename "$j"): |"
   done | sort -u | head -300
 done
-exit 0; }
+}
+[ -z "$jar" ] && { echo "no encontré el jar de Minecraft"; listar; exit 0; }
+# también con el jar encontrado: las clases de los paquetes pedidos
+[ -n "${DIAG_LISTA:-}" ] && listar
 echo "JAR: $jar"
 for c in "$@"; do
   c="${c//%/\$}"   # en el flujo manual se escribe Clase%Interna (el $ lo come bash)
