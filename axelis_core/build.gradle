@@ -160,6 +160,8 @@ tasks.named('processResources', ProcessResources).configure {
             mod_authors: mod_authors, mod_description: mod_description,
     ]
     inputs.properties replaceProperties
+    // las marcas de otras versiones (nombre.json@1.21.2.quitar) no van en el jar de 1.20.1
+    exclude '**/*.quitar'
 
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
         expand replaceProperties + [project: project]

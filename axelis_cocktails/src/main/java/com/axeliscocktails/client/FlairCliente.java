@@ -122,8 +122,8 @@ public final class FlairCliente {
         d.putFloat("cuenta", CUENTA);
         ClientData.send(Cocktails.MODID + ":flair_inicio", d);
         // la cámara da vueltas empezando de frente
-        CamaraCine.orbitar(p, 2.9F, 1.25F, 22F, -p.getYRot(), CUENTA + s.dura + 0.8F);
-        Minijuego.abrir(sec.cuenta(CUENTA).<Secuencia>tema(MinijuegosCliente.TEMA).<Secuencia>icono(p.getMainHandItem())
+        CamaraCine.orbitar(p, 3.4F, 1.45F, 22F, -p.getYRot(), CUENTA + s.dura + 0.8F);
+        Minijuego.abrir(sec.cuenta(CUENTA).<Secuencia>compacto().<Secuencia>tema(MinijuegosCliente.TEMA).<Secuencia>icono(p.getMainHandItem())
                 .<Secuencia>nombre(Component.translatable("axelis_cocktails.juego.flair"))
                 .<Secuencia>ayuda(Component.translatable("axelis_cocktails.juego.flair.ayuda"))
                 .<Secuencia>alEvento(e -> {

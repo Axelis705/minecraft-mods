@@ -156,7 +156,7 @@ public class Secuencia extends Minijuego {
         prep();
         int cy = y + h / 2 - 4;
         int hitX = x + w / 2;
-        float pxPorSeg = 70;
+        float pxPorSeg = 90;
         // carril con la marca del centro
         Ui.round(g, x + 2, cy - 15, w - 4, 30, 0x99140C06);
         g.fill(hitX - 1, cy - 15, hitX + 1, cy + 15, 0x55FFFFFF);
@@ -176,10 +176,7 @@ public class Secuencia extends Minijuego {
                     int r = 10 + (int) (Math.max(0, dt) / aviso * 22);
                     anillo(g, px, cy, r, Ui.alpha(cerca > 0.9F ? 0xFFFFFFFF : 0xFFFFD35A, 0.4F + cerca * 0.6F));
                 }
-                if (!p.etiqueta().isEmpty() && dt < aviso) {
-                    String s = p.etiqueta();
-                    g.drawString(Ui.font(), s, px - Ui.font().width(s) / 2, cy + 13, Ui.alpha(0xFFFFFFFF, 0.5F + cerca * 0.5F), true);
-                }
+
             } else {
                 float e = (t - p.momento()) / 0.4F;
                 if (e < 1 && e > -1) {
@@ -188,8 +185,28 @@ public class Secuencia extends Minijuego {
                 }
             }
         }
-        String s = perfectos + " ★  " + buenos + " ✓  " + fallos + " ✗";
-        g.drawString(Ui.font(), s, x + w - Ui.font().width(s) - 4, y + h - 9, 0xCCFFFFFF, true);
+        // nombres de los pasos que vienen (del más cercano al más lejano, sin encimarse)
+        int libreDesde = Integer.MIN_VALUE;
+        for (int k = 0; k < pasos.size(); k++) {
+            Paso p = pasos.get(k);
+            float dt = p.momento() - t;
+            if (estado[k] != 0 || p.etiqueta().isEmpty() || dt >= aviso || dt < -vBien) {
+                continue;
+            }
+            int px = hitX + (int) (dt * pxPorSeg);
+            String s = p.etiqueta();
+            int lw = Ui.font().width(s), l0 = px - lw / 2;
+            if (l0 < libreDesde + 4 || l0 < x || l0 + lw > x + w) {
+                continue;
+            }
+            float cerca = 1 - Math.max(0, Math.min(1, dt / aviso));
+            g.drawString(Ui.font(), s, l0, cy + 13, Ui.alpha(0xFFFFFFFF, 0.5F + cerca * 0.5F), true);
+            libreDesde = l0 + lw;
+        }
+        if (!compacto) {
+            String s = perfectos + " ★  " + buenos + " ✓  " + fallos + " ✗";
+            g.drawString(Ui.font(), s, x + w - Ui.font().width(s) - 4, y + h - 9, 0xCCFFFFFF, true);
+        }
     }
 
     private static void anillo(G g, int cx, int cy, int r, int c) {

@@ -55,8 +55,9 @@ public class EstacionRenderer extends CoreBER<EstacionBE> {
             ps.pushPose();
             float sv = t - be.servidoEn;
             float sube = !be.servido.isEmpty() && sv >= 0 && sv < 8 ? (1 - sv / 8F) : 0;
-            ps.translate(0.05, 0.5 - sube * 0.08, -0.12);
+            ps.translate(0.05, 0.5 * 0.65 - sube * 0.08, -0.12);
             ps.mulPose(Axis.YP.rotationDegrees(180));
+            ps.scale(0.65F, 0.65F, 0.65F);
             d.item(copa, ItemDisplayContext.FIXED, ps, light, be.getLevel(), seed + 1);
             ps.popPose();
         }
@@ -64,7 +65,7 @@ public class EstacionRenderer extends CoreBER<EstacionBE> {
         float sv = t - be.servidoEn;
         if (sv >= 0 && sv < 14) {
             float a = sv < 10 ? 1 : 1 - (sv - 10) / 4F;
-            chorro(ps, d, light, be.colorChorro, 0.05F, -0.12F, 0.95F, 0.36F, t, a);
+            chorro(ps, d, light, be.colorChorro, 0.05F, -0.12F, 0.95F, 0.3F, t, a);
         }
         // los ingredientes que van, flotando en fila atrás a la derecha
         int i = 0;

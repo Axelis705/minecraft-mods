@@ -196,9 +196,18 @@ public class Aguja extends Minijuego {
         if (!etiquetaAlta.isEmpty()) {
             g.drawString(Ui.font(), etiquetaAlta, bx + bw - Ui.font().width(etiquetaAlta), by + bh + 4, 0xFFFF9C8A, true);
         }
+        // ¿toca cortar ahora? (entonces el aviso va en lugar del porcentaje, para que no se encimen)
+        boolean cortando = false;
+        for (int k = 0; k < cortes.length; k++) {
+            if ((notaCorte == null || notaCorte[k] < 0) && Math.abs(tt - cortes[k]) < vCorte) {
+                cortando = true;
+            }
+        }
         // porcentaje adentro
-        String p = Component.translatable("axelis_core.juego.en_zona", Math.round(total <= 0 ? 0 : dentro / total * 100)).getString();
-        g.drawString(Ui.font(), p, x + w / 2 - Ui.font().width(p) / 2, by + bh + 4, adentro ? 0xFFB8FFB0 : 0xFFDDDDDD, true);
+        if (!cortando) {
+            String p = Component.translatable("axelis_core.juego.en_zona", Math.round(total <= 0 ? 0 : dentro / total * 100)).getString();
+            g.drawString(Ui.font(), p, x + w / 2 - Ui.font().width(p) / 2, by + bh + 4, adentro ? 0xFFB8FFB0 : 0xFFDDDDDD, true);
+        }
         // los cortes: una línea de tiempo abajo
         int ly = y + h - 12, lx0 = x + 6, lx1 = x + w - 6;
         g.fill(lx0, ly, lx1, ly + 2, 0x55FFFFFF);
@@ -211,8 +220,10 @@ public class Aguja extends Minijuego {
             Ui.round(g, cx - 3, ly - 3, 7, 8, cc);
             if (n < 0 && Math.abs(tt - cortes[k]) < vCorte) {
                 float f = 1 - Math.abs(tt - cortes[k]) / vCorte;
-                grande(g, Component.translatable("axelis_core.juego.corta").getString(), x + w / 2, y + h - 26, 0xFFFFE070, 1.2F + f * 0.4F, 0.5F + f * 0.5F);
-                teclaDibujo(g, TECLA_E, x + w / 2 + 44, y + h - 26, 0xFFFFE070, 1F);
+                String ct = Component.translatable("axelis_core.juego.corta").getString();
+                int cy = (by + bh + ly) / 2;
+                grande(g, ct, x + w / 2 - 10, cy, 0xFFFFE070, 1.1F + f * 0.3F, 0.5F + f * 0.5F);
+                teclaDibujo(g, TECLA_E, x + w / 2 + Ui.font().width(ct) / 2 + 14, cy, 0xFFFFE070, 1F);
             }
         }
     }

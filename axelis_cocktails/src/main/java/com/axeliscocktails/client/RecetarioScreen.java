@@ -186,9 +186,10 @@ public class RecetarioScreen extends UiScreen {
             ItemStack st = Ingredientes.muestra(e.getKey());
             Ui.ranura(g, cx, cy, theme, false);
             g.renderItem(st, cx + 1, cy + 1);
-            String n = (Ingredientes.esLicor(e.getKey()) ? e.getValue() + " " + Component.translatable(M + ".recetario.medidas").getString() + " "
-                    : "x" + e.getValue() + " ") + st.getHoverName().getString();
-            g.drawString(Ui.font(), Ui.fit(n, (w - 12) / 2 - 22), cx + 21, cy + 5, theme.text, false);
+            // los licores van por medidas (en dorado); lo demás, por pieza
+            boolean licor = Ingredientes.esLicor(e.getKey());
+            String n = "x" + e.getValue() + " " + st.getHoverName().getString();
+            g.drawString(Ui.font(), Ui.fit(n, (w - 12) / 2 - 22), cx + 21, cy + 5, licor ? 0xFFFFD98A : theme.text, false);
             col++;
             if (col == 2) {
                 col = 0;

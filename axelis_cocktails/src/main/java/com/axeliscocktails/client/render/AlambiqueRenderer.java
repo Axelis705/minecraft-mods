@@ -35,8 +35,9 @@ public class AlambiqueRenderer extends CoreBER<AlambiqueBE> {
         double bx = be.getBlockPos().getX() + 0.5, by = be.getBlockPos().getY(), bz = be.getBlockPos().getZ() + 0.5;
         // la salida (pico) mira al frente
         double sx = bx + f.getStepX() * 0.45, sz = bz + f.getStepZ() * 0.45;
-        if (fuego && l.getRandom().nextFloat() < (destila ? 0.25F : 0.05F) && !net.minecraft.client.Minecraft.getInstance().isPaused()) {
-            l.addParticle(ParticleTypes.CLOUD, bx + (l.getRandom().nextFloat() - 0.5) * 0.2, by + 1.0, bz + (l.getRandom().nextFloat() - 0.5) * 0.2, 0,
+        if (fuego && l.getRandom().nextFloat() < (destila ? 0.12F : 0.025F) && !net.minecraft.client.Minecraft.getInstance().isPaused()) {
+            // vapor chiquito saliendo de la tapa (la nube grande tapaba todo)
+            l.addParticle(ParticleTypes.SMOKE, bx + (l.getRandom().nextFloat() - 0.5) * 0.2, by + 1.0, bz + (l.getRandom().nextFloat() - 0.5) * 0.2, 0,
                     0.02, 0);
         }
         if (destila && l.getRandom().nextFloat() < 0.2F && !net.minecraft.client.Minecraft.getInstance().isPaused()) {

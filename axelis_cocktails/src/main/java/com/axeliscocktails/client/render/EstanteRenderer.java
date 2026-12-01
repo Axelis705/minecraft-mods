@@ -30,8 +30,8 @@ public class EstanteRenderer extends CoreBER<EstanteBE> {
             }
             ps.pushPose();
             // repisa a 4 px de alto, botellas a lo largo (de izquierda a derecha viéndolo de frente)
-            ps.translate((i - 1) * 0.31, 4 / 16.0 + 0.5 * 0.82, -0.18);
-            ps.scale(0.82F, 0.82F, 0.82F);
+            ps.translate((i - 1) * 0.31, 4 / 16.0 + 0.5 * 0.74, -0.18);
+            ps.scale(0.74F, 0.74F, 0.74F);
             ps.mulPose(Axis.YP.rotationDegrees(180 + (i - 1) * 12));
             d.item(be.botellas[i], ItemDisplayContext.FIXED, ps, light, be.getLevel(), i);
             ps.popPose();

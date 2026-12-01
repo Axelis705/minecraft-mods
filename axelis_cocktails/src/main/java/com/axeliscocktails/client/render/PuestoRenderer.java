@@ -10,6 +10,8 @@ import net.minecraft.world.item.ItemDisplayContext;
 
 /** (Cliente) La botella o copa puesta en la mesa, con su modelo 3D y girada hacia donde la dejaron. */
 public class PuestoRenderer extends CoreBER<PuestoBE> {
+    public static final float ESCALA = 0.62F;
+
     public PuestoRenderer(BlockEntityRendererProvider.Context ctx) {
     }
 
@@ -19,8 +21,11 @@ public class PuestoRenderer extends CoreBER<PuestoBE> {
             return;
         }
         ps.pushPose();
-        ps.translate(0.5, 0.5, 0.5);
+        // a escala de la mesa: más chica que un bloque, apoyada en la superficie
+        float k = ESCALA;
+        ps.translate(0.5, 0.5 * k, 0.5);
         ps.mulPose(Axis.YP.rotationDegrees(be.giro));
+        ps.scale(k, k, k);
         d.item(be.objeto, ItemDisplayContext.FIXED, ps, light, be.getLevel(), (int) be.getBlockPos().asLong());
         ps.popPose();
     }

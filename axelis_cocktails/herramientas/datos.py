@@ -371,7 +371,7 @@ t(f"{M}.recetario.cultivos", "Cultivos", "Crops")
 t(f"{M}.recetario.guia", "Guía", "Guide")
 t(f"{M}.recetario.elige", "Elige una bebida para ver su receta.", "Pick a drink to see its recipe.")
 t(f"{M}.recetario.en", "Se sirve en: %s", "Served in: %s")
-t(f"{M}.recetario.lleva", "Lleva:", "Ingredients:")
+t(f"{M}.recetario.lleva", "Lleva (en dorado, medidas de botella):", "Ingredients (gold = pours):")
 t(f"{M}.recetario.medidas", "medidas de", "pours of")
 t(f"{M}.recetario.progreso", "Preparados: %s de %s", "Made: %s of %s")
 t(f"{M}.recetario.record", "Récord de flair: %s", "Flair record: %s")
@@ -490,9 +490,15 @@ for k, es, en in (("hipo", "Hipo", "Hiccup"), ("desmayo", "Alguien se desmaya", 
     t(f"{M}.sub.{k}", es, en)
 
 
+def limpio(v):
+    """Sin emojis (la letra de Minecraft no los tiene y saldrían cuadritos): solo caracteres del plano básico."""
+    v = "".join(ch for ch in v if ord(ch) <= 0xFFFF and ch != "\ufe0f")
+    return v.strip()
+
+
 def idiomas():
-    es = {k: v for k, v, _ in T}
-    en = {k: v for k, _, v in T}
+    es = {k: limpio(v) for k, v, _ in T}
+    en = {k: limpio(v) for k, _, v in T}
     base = os.path.join(ASSETS, "lang")
     for nombre, d in (("es_es", es), ("es_mx", es), ("en_us", en)):
         p = os.path.join(base, nombre + ".json")

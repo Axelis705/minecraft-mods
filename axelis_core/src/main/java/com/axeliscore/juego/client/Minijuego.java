@@ -68,6 +68,8 @@ public abstract class Minijuego extends CoreScreen {
     /** El panel: ancho y alto (se acomoda abajo y al centro). */
     protected int pw = 286, ph = 98;
     protected int px, py;
+    /** Panel bajito pegado abajo (para juegos donde hay que ver la escena, como un show con la cámara de cine). */
+    protected boolean compacto;
     private int ultimaCuenta = 99;
 
     private record Pop(String texto, int color, long en, float x, float y, float escala) {
@@ -97,6 +99,14 @@ public abstract class Minijuego extends CoreScreen {
     /** Una línea de ayuda debajo del panel ("Espacio: pisar · Esc: salir"). */
     public <T extends Minijuego> T ayuda(Component c) {
         ayuda = c;
+        return yo();
+    }
+
+    /** Panel bajito pegado al borde de abajo: deja ver la escena (la ayuda sale arriba del panel solo al empezar). */
+    public <T extends Minijuego> T compacto() {
+        compacto = true;
+        pw = 300;
+        ph = 66;
         return yo();
     }
 
@@ -294,7 +304,7 @@ public abstract class Minijuego extends CoreScreen {
             avanzar(t);
         }
         px = (width - pw) / 2;
-        py = height - ph - 40;
+        py = compacto ? height - ph - 4 : height - ph - 40;
         float abrir = Math.min(1, (ahora - inicio) / 260F);
         int dy = (int) ((1 - Ui.pop(abrir)) * 40);
         int sx = 0, sy = 0;
@@ -323,10 +333,17 @@ public abstract class Minijuego extends CoreScreen {
         g.fill(bx0, py + 20, bx0 + (int) ((bx1 - bx0) * Math.max(0, Math.min(1, avance()))), py + 22, tema.accent);
         dibujarJuego(g, t, px + 8, py + 26, pw - 16, ph - 32);
         g.pop();
-        // ayuda debajo
-        if (!ayuda.getString().isEmpty()) {
-            String a = ayuda.getString();
-            g.drawString(Ui.font(), a, (width - Ui.font().width(a)) / 2, py + ph + 6 + dy, 0xCCFFFFFF, true);
+        // ayuda debajo (en compacto, arriba del panel y solo al empezar), partida en renglones si no cabe
+        if (!ayuda.getString().isEmpty() && (!compacto || t < 2.5F)) {
+            var lineas = Ui.font().split(ayuda, Math.min(width - 16, Math.max(pw + 80, 320)));
+            int ly = compacto ? py - 4 - lineas.size() * 10 + dy : py + ph + 6 + dy;
+            int a = compacto ? (int) (0xCC * Math.max(0, Math.min(1, (2.5F - t) / 0.6F))) : 0xCC;
+            if (a > 4) {
+                for (var l : lineas) {
+                    g.drawString(Ui.font(), l, (width - Ui.font().width(l)) / 2, ly, (a << 24) | 0xFFFFFF, true);
+                    ly += 10;
+                }
+            }
         }
         // cuenta
         if (t < 0 && resultado == null) {

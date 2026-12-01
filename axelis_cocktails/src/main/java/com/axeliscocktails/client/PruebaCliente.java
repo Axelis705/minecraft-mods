@@ -110,10 +110,10 @@ public final class PruebaCliente {
             });
             t.photo("pose_brindis", 900, () -> PosesJugadorCliente.tocar(yo(), FlairCliente.ANIM, "brindis", 1F));
             t.photo("pose_servir", 1100, () -> PosesJugadorCliente.tocar(yo(), FlairCliente.ANIM, "servir", 1F));
-            t.photo("pose_agitar", 700, () -> PosesJugadorCliente.tocar(yo(), FlairCliente.ANIM, "agitar", 1F));
+            t.photo("pose_agitar", 250, () -> PosesJugadorCliente.tocar(yo(), FlairCliente.ANIM, "agitar", 1F));
             t.add("soltar", 900, CamaraCine::cortar);
             // ---------------------------------------------------------------- sentarse
-            t.add("sentar", 1200, () -> t.cmd(Cocktails.MODID + " sentar -2 -60 6"));
+            t.add("sentar", 1200, () -> t.cmd("execute as @p at @s run " + Cocktails.MODID + " sentar -2 -60 6"));
             t.add("camara2", 600, () -> CamaraCine.fija(new Vec3(-4.6, OY + 1.4, 6.5), new Vec3(-1.5, OY + 0.8, 6.5), 6F));
             t.photo("sentado", 900, () -> {
             });
@@ -125,12 +125,12 @@ public final class PruebaCliente {
             t.add("sin_hud", 300, () -> t.hud(false));
             t.photo("borracho_40", 3500, () -> {
                 t.lookFrom(1.5, OY + 0.5, 10.5, 1.5, OY + 1, 4);
-                t.cmd(Cocktails.MODID + " borracho 50");
+                t.cmd(Cocktails.MODID + " borracho 50 @p");
             });
-            t.photo("borracho_75", 3500, () -> t.cmd(Cocktails.MODID + " borracho 80"));
+            t.photo("borracho_75", 3500, () -> t.cmd(Cocktails.MODID + " borracho 80 @p"));
             t.add("mareo", 200, () -> t.check(MareoCliente.nivel() > 0.5F, "el mareo llegó al cliente"));
             t.add("sobrio", 1500, () -> {
-                t.cmd(Cocktails.MODID + " borracho 0");
+                t.cmd(Cocktails.MODID + " borracho 0 @p");
                 MareoCliente.poner(0);
             });
             // ---------------------------------------------------------------- recetario

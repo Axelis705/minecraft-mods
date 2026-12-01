@@ -52,6 +52,14 @@ def todas(tex, uv=None, sin=(), cull=None):
     return d
 
 
+def tapar(el, *dirs):
+    """Marca caras que tocan el borde del bloque para que no se dibujen si hay un bloque al lado (y no parpadeen)."""
+    for d in dirs:
+        if d in el["faces"]:
+            el["faces"][d]["cullface"] = d
+    return el
+
+
 def caras(**kw):
     """caras(north=("#a", [0,0,16,16]), up="#b", ...)"""
     d = {}
@@ -677,10 +685,11 @@ def modelos_bar():
     for var in ("roble", "oscura", "marmol"):
         f, t, k = "#f", "#t", "#k"
         el = [
-            caja([0, 0, 2], [16, 14, 16], caras(north=(f, [0, 2, 16, 16]), south=(f, [0, 2, 16, 16]), east=(f, [2, 2, 16, 16]),
-                                                west=(f, [0, 2, 14, 16]), down=(f, [0, 0, 16, 14]))),
-            caja([0, 14, 0], [16, 16, 16], caras(north=(k, [0, 0, 16, 2]), south=(k, [0, 0, 16, 2]), east=(k, [0, 0, 16, 2]),
-                                                 west=(k, [0, 0, 16, 2]), up=(t, [0, 0, 16, 16]), down=(t, [0, 0, 16, 16]))),
+            tapar(caja([0, 0, 2], [16, 14, 16], caras(north=(f, [0, 2, 16, 16]), south=(f, [0, 2, 16, 16]), east=(f, [2, 2, 16, 16]),
+                                                      west=(f, [0, 2, 14, 16]), down=(f, [0, 0, 16, 14]))), "east", "west", "south", "down"),
+            tapar(caja([0, 14, 0], [16, 16, 16], caras(north=(k, [0, 0, 16, 2]), south=(k, [0, 0, 16, 2]), east=(k, [0, 0, 16, 2]),
+                                                       west=(k, [0, 0, 16, 2]), up=(t, [0, 0, 16, 16]), down=(t, [0, 0, 16, 16]))),
+                  "east", "west", "north", "south", "up"),
             # barandal de latón para los pies (del lado de los clientes) y sus soportes
             caja([0, 2.5, 0.6], [16, 3.5, 1.6], caras(north=("#l", [0, 0, 16, 1]), south=("#l", [0, 0, 16, 1]), up=("#l", [0, 0, 16, 1]),
                                                       down=("#l", [0, 0, 16, 1]))),
@@ -697,10 +706,11 @@ def modelos_bar():
     # ---------------- estación de coctelería (misma forma, tapete y frente de acero)
     f, t, k = "#f", "#t", "#k"
     el = [
-        caja([0, 0, 2], [16, 14, 16], caras(north=(f, [0, 2, 16, 16]), south=("#b", [0, 2, 16, 16]), east=("#b", [2, 2, 16, 16]),
-                                            west=("#b", [0, 2, 14, 16]), down=("#b", [0, 0, 16, 14]))),
-        caja([0, 14, 0], [16, 16, 16], caras(north=(k, [0, 0, 16, 2]), south=(k, [0, 0, 16, 2]), east=(k, [0, 0, 16, 2]),
-                                             west=(k, [0, 0, 16, 2]), up=(t, [0, 0, 16, 16]), down=(t, [0, 0, 16, 16]))),
+        tapar(caja([0, 0, 2], [16, 14, 16], caras(north=(f, [0, 2, 16, 16]), south=("#b", [0, 2, 16, 16]), east=("#b", [2, 2, 16, 16]),
+                                                  west=("#b", [0, 2, 14, 16]), down=("#b", [0, 0, 16, 14]))), "east", "west", "down"),
+        tapar(caja([0, 14, 0], [16, 16, 16], caras(north=(k, [0, 0, 16, 2]), south=(k, [0, 0, 16, 2]), east=(k, [0, 0, 16, 2]),
+                                                   west=(k, [0, 0, 16, 2]), up=(t, [0, 0, 16, 16]), down=(t, [0, 0, 16, 16]))),
+              "east", "west", "north", "up"),
         # riel de botellas "speed rail" del lado del bartender
         caja([1, 9, 16], [15, 10, 17.5], caras(north=("#c", [0, 0, 14, 1]), south=("#c", [0, 0, 14, 1]), up=("#c", [0, 0, 14, 2]),
                                                down=("#c", [0, 0, 14, 2]), east=("#c", [0, 0, 2, 1]), west=("#c", [0, 0, 2, 1]))),
@@ -847,7 +857,18 @@ def modelos_procesos():
     objeto_de_bloque("alambique")
 
 
+def etiquetas():
+    """Los cultivos mantienen la tierra arada (si no, se seca, se vuelve tierra y la planta se rompe)."""
+    import json as _j
+    d = os.path.join(os.path.dirname(ASSETS), "..", "data", "minecraft", "tags", "blocks")
+    os.makedirs(d, exist_ok=True)
+    vals = [f"{M}:{n}" for n in list(VIDES) + CULTIVOS]
+    with open(os.path.join(d, "maintains_farmland.json"), "w", encoding="utf-8") as fh:
+        _j.dump({"replace": False, "values": vals}, fh, indent=2)
+
+
 def generar():
+    etiquetas()
     pintar_materiales()
     pintar_barras()
     pintar_estacion()

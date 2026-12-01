@@ -30,7 +30,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * nuevo. Se dibuja con su modelo 3D, girada hacia donde miraba quien la puso.
  */
 public class PuestoBlock extends CoreBlock implements EntityBlock {
-    private static final VoxelShape FORMA = Block.box(5, 0, 5, 11, 12, 11);
+    private static final VoxelShape FORMA = Block.box(5, 0, 5, 11, 9, 11);
 
     public PuestoBlock(Properties props) {
         super(props);

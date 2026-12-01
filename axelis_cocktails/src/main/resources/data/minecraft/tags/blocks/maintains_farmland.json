@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "axelis_cocktails:vid_roja",
+    "axelis_cocktails:vid_blanca",
+    "axelis_cocktails:lupulo_planta",
+    "axelis_cocktails:agave_planta",
+    "axelis_cocktails:limonero",
+    "axelis_cocktails:naranjo",
+    "axelis_cocktails:cafeto",
+    "axelis_cocktails:pina_planta",
+    "axelis_cocktails:menta_planta",
+    "axelis_cocktails:chile_planta"
+  ]
+}
