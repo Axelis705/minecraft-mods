@@ -207,7 +207,7 @@ public class EstacionBlock extends Orientado implements EntityBlock, InfoBlock {
         be.servidoEn = level.getGameTime();
         be.colorChorro = color;
         be.changed();
-        level.playSound(null, pos, ModSounds.SERVIR.get(), SoundSource.BLOCKS, 0.9F, 0.9F + level.random.nextFloat() * 0.2F);
+        level.playSound(null, pos, ModSounds.SERVIR.get(), SoundSource.BLOCKS, 0.9F, 0.9F + level.getRandom().nextFloat() * 0.2F);
         com.axeliscore.anim.mc.PosesJugador.tocar(p, com.axeliscore.plat.Ids.rl(Cocktails.MODID, "animations/jugador.animation.json"), "servir");
     }
 

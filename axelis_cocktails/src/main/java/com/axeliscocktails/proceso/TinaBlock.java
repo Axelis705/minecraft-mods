@@ -180,7 +180,7 @@ public class TinaBlock extends CoreBlock implements EntityBlock, InfoBlock {
         }
         be.pisadaEn = ahora;
         be.changed();
-        level.playSound(null, pos, ModSounds.PISAR.get(), SoundSource.BLOCKS, bien ? 1F : 0.7F, 0.85F + level.random.nextFloat() * 0.3F);
+        level.playSound(null, pos, ModSounds.PISAR.get(), SoundSource.BLOCKS, bien ? 1F : 0.7F, 0.85F + level.getRandom().nextFloat() * 0.3F);
         String ef = switch (be.fruta) {
             case "uva_roja" -> ":pisada_tinto";
             case "uva_mezcla" -> ":pisada_rosado";

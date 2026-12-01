@@ -148,7 +148,7 @@ public class VidBlock extends CoreBlock implements InfoBlock {
         // polvo de hueso: crece, pero la uva sale peor
         if (st.is(Items.BONE_MEAL) && edad < 7) {
             if (!level.isClientSide()) {
-                level.setBlock(pos, s.setValue(EDAD, Math.min(7, edad + 1 + level.random.nextInt(2))).setValue(FORZADA, true), 3);
+                level.setBlock(pos, s.setValue(EDAD, Math.min(7, edad + 1 + level.getRandom().nextInt(2))).setValue(FORZADA, true), 3);
                 level.levelEvent(1505, pos, 0);
                 if (!p.getAbilities().instabuild) {
                     st.shrink(1);
@@ -185,18 +185,18 @@ public class VidBlock extends CoreBlock implements InfoBlock {
             return;
         }
         int cal = estrellas + (s.getValue(PODADA) ? 1 : 0) - (s.getValue(FORZADA) ? 1 : 0);
-        int n = 2 + level.random.nextInt(2) + (juego && estrellas >= 4 ? 1 : 0);
+        int n = 2 + level.getRandom().nextInt(2) + (juego && estrellas >= 4 ? 1 : 0);
         ItemStack fruto = ModRegistry.stack(v.cultivo.fruto);
         fruto.setCount(n);
         if (v.cultivo.conCalidad()) {
             Calidad.poner(fruto, Calidad.limitar(cal));
         }
         Block.popResource(level, pos, fruto);
-        if (level.random.nextFloat() < 0.25F) {
+        if (level.getRandom().nextFloat() < 0.25F) {
             Block.popResource(level, pos, ModRegistry.stack(v.cultivo.semilla));
         }
         level.setBlock(pos, s.setValue(EDAD, 5).setValue(PODADA, false).setValue(FORZADA, false), 3);
-        level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1F, 0.9F + level.random.nextFloat() * 0.2F);
+        level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1F, 0.9F + level.getRandom().nextFloat() * 0.2F);
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 6, 0.3, 0.3, 0.3, 0);
         com.axeliscocktails.Logros.evento(p, "vendimia");
     }

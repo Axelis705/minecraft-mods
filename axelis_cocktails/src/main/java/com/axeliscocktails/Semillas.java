@@ -29,10 +29,10 @@ public final class Semillas {
         if (!pasto && !seco) {
             return;
         }
-        if (level.random.nextFloat() > (seco ? 0.25F : 0.07F)) {
+        if (level.getRandom().nextFloat() > (seco ? 0.25F : 0.07F)) {
             return;
         }
-        String bioma = level.getBiome(pos).unwrapKey().map(k -> k.location().getPath()).orElse("");
+        String bioma = level.getBiome(pos).unwrapKey().map(Object::toString).orElse("");  // "ResourceKey[minecraft:worldgen/biome / minecraft:plains]"
         Cultivo[] posibles;
         if (seco || bioma.contains("desert") || bioma.contains("badlands")) {
             posibles = new Cultivo[] {Cultivo.AGAVE};
@@ -45,7 +45,7 @@ public final class Semillas {
         } else {
             posibles = new Cultivo[] {Cultivo.UVA_ROJA, Cultivo.UVA_BLANCA, Cultivo.UVA_ROJA, Cultivo.LUPULO, Cultivo.MENTA, Cultivo.LIMONERO, Cultivo.CHILE};
         }
-        Cultivo c = posibles[level.random.nextInt(posibles.length)];
+        Cultivo c = posibles[level.getRandom().nextInt(posibles.length)];
         ItemStack st = ModRegistry.stack(c.semilla);
         Block.popResource(level, pos, st);
     }

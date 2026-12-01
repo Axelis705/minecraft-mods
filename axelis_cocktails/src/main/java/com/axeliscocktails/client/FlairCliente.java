@@ -98,7 +98,7 @@ public final class FlairCliente {
             return;
         }
         if (!Flair.sirve(p.getMainHandItem())) {
-            p.displayClientMessage(Component.translatable("axelis_cocktails.flair.necesita"), true);
+            com.axeliscore.plat.Plat.msg(p, Component.translatable("axelis_cocktails.flair.necesita"), true);
             return;
         }
         int n = 4 + (int) (Math.random() * 2);

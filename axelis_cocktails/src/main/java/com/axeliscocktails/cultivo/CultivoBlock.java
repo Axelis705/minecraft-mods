@@ -104,7 +104,7 @@ public class CultivoBlock extends CoreBlock implements InfoBlock {
         int edad = s.getValue(EDAD);
         if (st.is(Items.BONE_MEAL) && edad < 4) {
             if (!level.isClientSide()) {
-                level.setBlock(pos, s.setValue(EDAD, Math.min(4, edad + 1 + level.random.nextInt(2))), 3);
+                level.setBlock(pos, s.setValue(EDAD, Math.min(4, edad + 1 + level.getRandom().nextInt(2))), 3);
                 level.levelEvent(1505, pos, 0);
                 com.axeliscocktails.util.Util.gastarUno(p, st);
             }
@@ -114,23 +114,23 @@ public class CultivoBlock extends CoreBlock implements InfoBlock {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide()) {
-            int n = 2 + level.random.nextInt(2);
+            int n = 2 + level.getRandom().nextInt(2);
             ItemStack fruto = ModRegistry.stack(cultivo.fruto);
             fruto.setCount(cultivo == Cultivo.AGAVE ? 1 : n);
             Block.popResource(level, pos, fruto);
             if (cultivo.despues() < 0) {
                 // el agave se arranca entero y deja hijuelos
                 ItemStack h = ModRegistry.stack(cultivo.semilla);
-                h.setCount(1 + level.random.nextInt(2));
+                h.setCount(1 + level.getRandom().nextInt(2));
                 Block.popResource(level, pos, h);
                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
             } else {
                 level.setBlock(pos, s.setValue(EDAD, cultivo.despues()), 3);
-                if (level.random.nextFloat() < 0.15F) {
+                if (level.getRandom().nextFloat() < 0.15F) {
                     Block.popResource(level, pos, ModRegistry.stack(cultivo.semilla));
                 }
             }
-            level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1F, 0.9F + level.random.nextFloat() * 0.2F);
+            level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1F, 0.9F + level.getRandom().nextFloat() * 0.2F);
             ((ServerLevel) level).sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5, 5, 0.3, 0.2, 0.3, 0);
         }
         return Plat.ok(level.isClientSide());
