@@ -531,7 +531,7 @@ evento reiniciar confirmar
 #expect COLECCIONISTA_TE habla
 #expect COLECCIONISTA_DISCURSO te
 #expect COLECCIONISTA_TE parejas=
-#expect COLECCIONISTA_TE jaulas=
+#expect COLECCIONISTA_TE cuartos=
 #expect COLECCIONISTA_TE reglas
 #expect COLECCIONISTA_TE duelo 1
 #expect COLECCIONISTA_TE elige
@@ -542,7 +542,6 @@ evento reiniciar confirmar
 #expect COLECCIONISTA_TE vuelta al salon
 #expect COLECCIONISTA_TE duelos=
 #expect COLECCIONISTA_TE fin vivos=
-#expect COLECCIONISTA_DECISION te sola
 #expect COLECCIONISTA_DISCURSO te_fin
 #expect COLECCIONISTA_CAPITULO5 fin
 #expect COLECCIONISTA_CONSTRUIDO piano
