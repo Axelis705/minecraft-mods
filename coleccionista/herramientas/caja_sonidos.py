@@ -2,7 +2,7 @@
 """Los sonidos de la caja de música, hechos a mano (sin descargar nada):
 
 - caja_disparo.ogg   un escopetazo fuerte: chasquido, estallido, golpe grave y el eco largo del salón
-- caja_tension.ogg   ~5 s de tensión: un zumbido grave que sube, un latido que se acelera y un silencio seco al final
+- caja_tension.ogg   ~3.6 s de tensión: un zumbido grave que sube, un latido que se acelera y un silencio seco al final
 - caja_cerrojo.ogg   el arma se arma: dos golpes metálicos (clic-clac) de escopeta de corredera
 - caja_tictac.ogg    el mecanismo de cuerda girando: tic... tac... (2 s)
 - caja_compuerta.ogg la compuerta del piso: golpe de metal, cadenas y un siseo de vapor
@@ -96,7 +96,8 @@ def disparo():
 
 
 def tension():
-    tt = t_(5.2)
+    # (2-dic, Axelis: con 18 piezas la vuelta del arma se hacía larga) 3.6 s en lugar de 5.2
+    tt = t_(3.6)
     dur = tt[-1]
     # el zumbido grave que sube (dos tonos un poco desafinados, con armónicos)
     f = 46 * (1 + 0.55 * (tt / dur) ** 2)
@@ -106,7 +107,7 @@ def tension():
     sis = bp(R.randn(len(tt)), 800, 3500) * (tt / dur) ** 3 * 0.35
     # el latido: cada vez más rápido
     lat = np.zeros_like(tt)
-    k, intervalo = 0.25, 0.95
+    k, intervalo = 0.2, 0.75
     while k < dur - 0.4:
         for dk, amp in ((0.0, 1.0), (0.17, 0.6)):
             i = int((k + dk) * SR)

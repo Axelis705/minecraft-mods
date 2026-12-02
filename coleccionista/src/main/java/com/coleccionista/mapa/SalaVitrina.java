@@ -258,7 +258,7 @@ public final class SalaVitrina {
         }
         p.letrero(x1, 6, 41, "", "west", "white", "SALIDA DE", "AUTOBUSES");
         // el autobús, de frente a la cortina; su puerta da al andén (al norte)
-        Vehiculos.autobus(p, "bus_tea", new Marco(60, 44, 270), 0);
+        Vehiculos.autobus(p, "bus_tea", new Marco(57, 44, 270), 0);
         // las rayas amarillas del andén
         for (int x = 59; x <= 74; x++) {
             p.set(x, 0, 36, C + "marco_luz_apagado");

@@ -24,7 +24,7 @@ for gid, titulo in orden:
     m = re.search(r"public static List<Frase> " + gid + r"\(\) \{(.*?)return l;", src, re.S)
     if not m:
         continue
-    fr = re.findall(r'new Frase\("([a-z_]+)", (\d+)', m.group(1))
+    fr = re.findall(r'new Frase\("([a-z_0-9]+)", (\d+)', m.group(1))
     out.append(f"## {titulo}\n")
     out.append("| # | Archivo | Dura | Texto |\n|---|---|---|---|")
     for i, (k, t) in enumerate(fr, 1):

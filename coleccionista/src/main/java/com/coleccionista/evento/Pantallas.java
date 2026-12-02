@@ -283,6 +283,32 @@ public final class Pantallas {
         return l;
     }
 
+    /** Capítulo 1, el taller: un equipo llegó a la salida y se salvó (una línea por número de equipo; se dice solo la de ese equipo). */
+    public static List<Frase> salvado() {
+        List<Frase> l = new ArrayList<>();
+        l.add(new Frase("e1", 90, null, 1F));
+        l.add(new Frase("e2", 90, null, 1F));
+        l.add(new Frase("e3", 90, null, 1F));
+        l.add(new Frase("e4", 90, null, 1F));
+        l.add(new Frase("e5", 90, null, 1F));
+        l.add(new Frase("e6", 90, null, 1F));
+        l.add(new Frase("e7", 90, null, 1F));
+        l.add(new Frase("e8", 90, null, 1F));
+        l.add(new Frase("e9", 90, null, 1F));
+        l.add(new Frase("e10", 90, null, 1F));
+        return l;
+    }
+
+    /** Solo la línea de ese equipo (con lo que dura su grabación). */
+    private static List<Frase> salvadoUno(String n) {
+        for (Frase f : salvado()) {
+            if (f.clave().equals("e" + n)) {
+                return List.of(new Frase("@salvado." + f.clave(), f.ticks(), f.sonido(), f.tono()));
+            }
+        }
+        return null;
+    }
+
     /** Capítulo 1, la vitrina: llegan las sillas del último equipo. */
     public static List<Frase> vitrina() {
         List<Frase> l = new ArrayList<>();
@@ -306,7 +332,9 @@ public final class Pantallas {
         List<Frase> l = new ArrayList<>();
         l.add(new Frase("polvo", 90, null, 1F));
         l.add(new Frase("servian", 104, null, 1F));
-        l.add(new Frase("casa", 85, null, 1F));
+        // (2-dic) antes decía "Sigan el pasillo", pero lo que sigue es el autobús: esa parte se quitó de la grabación y va una línea nueva
+        l.add(new Frase("autobus", 60, null, 1F));
+        l.add(new Frase("casa", 50, null, 1F));
         return l;
     }
 
@@ -316,6 +344,12 @@ public final class Pantallas {
         l.add(new Frase("comodos", 95, null, 1F));
         l.add(new Frase("chofer", 85, null, 1F));
         l.add(new Frase("ventanas", 130, null, 1F));
+        return l;
+    }
+
+    /** En el autobús, ya casi al llegar (2-dic: el viaje ahora dura minutos; esta línea va al final, no junto con las otras). */
+    public static List<Frase> autobus_llega() {
+        List<Frase> l = new ArrayList<>();
         l.add(new Frase("llegamos", 115, null, 1F));
         return l;
     }
@@ -521,10 +555,12 @@ public final class Pantallas {
             case "hotel_regreso" -> hotel_regreso();
             case "equipos" -> equipos();
             case "sentidos" -> sentidos();
+            case "salvado" -> salvado();
             case "vitrina" -> vitrina();
             case "vitrina_fin" -> vitrina_fin();
             case "antesala" -> antesala();
             case "autobus" -> autobus();
+            case "autobus_llega" -> autobus_llega();
             case "mansion" -> mansion();
             case "mansion_suelta" -> mansion_suelta();
             case "mansion_fin" -> mansion_fin();
@@ -544,7 +580,8 @@ public final class Pantallas {
             case "veintiuno_reglas" -> veintiuno_reglas();
             case "veintiuno_fin" -> veintiuno_fin();
             case "desenlace" -> desenlace();
-            default -> null;
+            // "salvado_3": solo la línea del equipo 3 (con su grabación)
+            default -> id.startsWith("salvado_") ? salvadoUno(id.substring(8)) : null;
         };
     }
 

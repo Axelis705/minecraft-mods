@@ -181,7 +181,8 @@ def planta():
     p.box(3.5, 3, 3.5, 12.5, 9, 12.5, u)
     p.box(2.5, 6, 7, 3.5, 8, 9, u)                            # asas
     p.box(12.5, 6, 7, 13.5, 8, 9, u)
-    p.box(4, 8.8, 4, 12, 9, 12, tierra)
+    # (2-dic, Axelis: falla de textura en la maceta) la tierra quedaba al ras del borde de la urna y parpadeaba con la piedra
+    p.box(4, 8.8, 4, 12, 9.15, 12, tierra)
     p.box(7.4, 9, 7.4, 8.6, 16, 8.6, tallo)
     p.box(4, 13, 7.2, 12, 13.6, 8.8, hoja)
     p.box(7.2, 14, 4, 8.8, 14.6, 12, hoja2)
@@ -190,7 +191,7 @@ def planta():
     for (x0, z0, x1, z1, y, h) in ((1, 7, 8, 9, 3, hoja), (8, 7, 15, 9, 4, hoja2), (7, 1, 9, 8, 5, hoja2), (7, 8, 9, 15, 2, hoja),
                                    (2, 2, 7, 7, 6, hoja), (9, 9, 14, 14, 6, hoja2), (9, 2, 14, 7, 7, hoja), (2, 9, 7, 14, 5, hoja2)):
         p.box(x0, y, z0, x1, y + 0.6, z1, h)
-    p.box(5.5, 6, 5.5, 10.5, 8, 10.5, hoja)
+    p.box(5.5, 6.1, 5.5, 10.5, 8, 10.5, hoja)
     return p
 
 

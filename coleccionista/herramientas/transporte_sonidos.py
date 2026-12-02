@@ -6,6 +6,9 @@
 - bus_frena.ogg    el rechinido de los frenos, el motor que baja y el aire de los frenos (psssh)
 - bus_puerta.ogg   la puerta neumática: aire y el golpe de la hoja al doblarse
 - montacargas.ogg  el montacargas de jaula subiendo: el motor de engranes, los dientes, la cadena y la jaula que cruje
+- elevador.ogg     el elevador andando, tranquilo (3 s; se repite): zumbido grave del motor y el aire del cubo, sin golpecitos metálicos
+- elevador_llega.ogg  la campanita suave de llegada: dos notas graves y redondas que se apagan rápido (nada agudo)
+- caida.ogg        el elevador viejo que baja rápido (3 s; se repite): retumbo grave y viento, sin chirridos ni tintineos
 
 Uso: python3 herramientas/transporte_sonidos.py  (necesita ffmpeg con libvorbis)
 """
@@ -152,12 +155,46 @@ def montacargas():
     return bordes(normal(np.tanh(x * 1.2)) * 0.85, 0.06, 0.06)
 
 
+def elevador():
+    tt = t_(3.0)
+    # motor: 55 y 110 Hz que respiran despacio; el aire del cubo (ruido muy grave); ni un clic
+    x = (np.sin(2 * np.pi * 55 * tt) * 0.4 + np.sin(2 * np.pi * 110 * tt) * 0.18) * (0.9 + 0.1 * np.sin(2 * np.pi * 0.6 * tt))
+    x += lp(R.randn(len(tt)), 160) * 2.0
+    x += lp(hp(R.randn(len(tt)), 150), 500) * 0.05 * (0.7 + 0.3 * np.sin(2 * np.pi * 0.33 * tt))
+    # que empiece y termine igual (se repite sin brincos)
+    return bordes(normal(np.tanh(x)) * 0.55, 0.25, 0.25)
+
+
+def elevador_llega():
+    tt = t_(1.6)
+    x = np.zeros(len(tt))
+    for k, (f, ini) in enumerate(((587.0, 0.0), (440.0, 0.32))):
+        c = t_(1.25)
+        nota = (np.sin(2 * np.pi * f * c) + 0.25 * np.sin(2 * np.pi * 2 * f * c)) * np.exp(-c * 4.2) * np.minimum(1, c / 0.012)
+        poner(x, nota, ini, 0.6)
+    return bordes(normal(lp(x, 1400)) * 0.5, 0.005, 0.1)
+
+
+def caida():
+    tt = t_(3.0)
+    # retumbo grave que tiembla y el viento (filtrado: nada arriba de ~700 Hz), golpes sordos de las guías
+    x = lp(R.randn(len(tt)), 120) * 3.0 * (0.8 + 0.2 * np.sin(2 * np.pi * 7 * tt))
+    x += lp(hp(R.randn(len(tt)), 200), 700) * 0.35 * (0.6 + 0.4 * np.sin(2 * np.pi * 0.5 * tt + 1))
+    for k in (0.4, 1.3, 2.2):
+        c = t_(0.25)
+        poner(x, np.sin(2 * np.pi * 70 * c) * np.exp(-c * 18) * 0.8, k + 0.1 * R.rand())
+    return bordes(normal(np.tanh(x * 1.1)) * 0.6, 0.2, 0.2)
+
+
 def main():
     guardar('bus_motor', bus_motor())
     guardar('bus_arranca', bus_arranca())
     guardar('bus_frena', bus_frena())
     guardar('bus_puerta', bus_puerta())
     guardar('montacargas', montacargas())
+    guardar('elevador', elevador())
+    guardar('elevador_llega', elevador_llega())
+    guardar('caida', caida())
 
 
 if __name__ == '__main__':

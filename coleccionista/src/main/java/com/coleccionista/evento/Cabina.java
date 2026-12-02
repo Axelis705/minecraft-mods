@@ -179,35 +179,31 @@ public final class Cabina {
                 sacudir(v, 0.7F, 10);
             } else if (t == 0) {
                 // arranca: un jalón
-                sonido(s, v, v.tipo == Tipo.TREN ? SoundEvents.MINECART_RIDING : SoundEvents.ANVIL_PLACE, 0.8F, 0.5F);
-                sacudir(v, v.tipo == Tipo.CAIDA ? 1.4F : 0.8F, 8);
-                if (v.tipo == Tipo.CAIDA) {
-                    // se suelta: chirrido de metal, el estómago al aire
-                    sonido(s, v, SoundEvents.GRINDSTONE_USE, 1F, 0.5F);
-                    sonido(s, v, SoundEvents.ELYTRA_FLYING, 0.7F, 1.3F);
+                // (2-dic: nada agudo ni metálico que se repita; Axelis: "el tin tin tin molesta mucho")
+                if (v.tipo == Tipo.TREN) {
+                    sonido(s, v, SoundEvents.MINECART_RIDING, 0.8F, 0.5F);
+                } else {
+                    sonido(s, v, SoundEvents.WOOD_FALL, 0.8F, 0.5F);
+                    sonido(s, v, propio(v.tipo == Tipo.CAIDA ? "caida" : "elevador"), 0.8F, 1F);
                 }
+                sacudir(v, v.tipo == Tipo.CAIDA ? 1.4F : 0.8F, 8);
             }
             if (t > 0 && t < v.dura && v.tipo == Tipo.CAIDA) {
                 // cae a toda velocidad: tiembla todo el tiempo, golpes fuertes al azar, chispas y el viento
                 if (t % 8 == 0) {
                     sacudir(v, 0.45F + R.nextFloat() * 0.2F, 10);
                 }
-                if (t % 37 == 11 || R.nextInt(70) == 0) {
+                if (t % 37 == 11 || R.nextInt(90) == 0) {
+                    // golpe sordo de las guías (grave, sin metal)
                     sacudir(v, 1.1F, 7);
-                    sonido(s, v, R.nextBoolean() ? SoundEvents.ANVIL_LAND : SoundEvents.CHAIN_HIT, 0.7F, 0.5F + R.nextFloat() * 0.3F);
+                    sonido(s, v, SoundEvents.WOOD_FALL, 0.6F, 0.5F);
                 }
-                if (t % 23 == 5) {
-                    sonido(s, v, com.coleccionista.registry.ModRegistry.CHISPA.get(), 0.8F, 0.7F + R.nextFloat() * 0.5F);
-                }
-                if (t % 50 == 25) {
-                    sonido(s, v, SoundEvents.ELYTRA_FLYING, 0.6F, 1.2F + R.nextFloat() * 0.3F);
-                }
-                if (t % 31 == 17) {
-                    sonido(s, v, SoundEvents.GRINDSTONE_USE, 0.6F, 0.45F + R.nextFloat() * 0.2F);
+                if (t % 58 == 57) {
+                    sonido(s, v, propio("caida"), 0.8F, 1F);
                 }
                 if (!v.pasaron && t >= v.dura / 2) {
                     pasar(s, v);
-                    sonido(s, v, SoundEvents.ANVIL_LAND, 0.6F, 0.5F);
+                    sonido(s, v, SoundEvents.WOOD_FALL, 0.8F, 0.45F);
                     sacudir(v, 1.3F, 12);
                 }
             } else if (t > 0 && t < v.dura && v.tipo == Tipo.AUTOBUS) {
@@ -258,21 +254,18 @@ public final class Cabina {
                         sonido(s, v, SoundEvents.MINECART_RIDING, 0.5F, 0.6F);
                     }
                 } else {
-                    // el elevador: cables, motor y algún golpe
+                    // el elevador: el zumbido tranquilo del motor (sin tintineos de cadena)
                     if (t % 20 == 1) {
                         sacudir(v, 0.14F, 22);
                     }
-                    if (t % 27 == 13) {
-                        sonido(s, v, R.nextBoolean() ? SoundEvents.CHAIN_STEP : SoundEvents.CHAIN_HIT, 0.8F, 0.5F + R.nextFloat() * 0.3F);
-                    }
-                    if (t % 40 == 5) {
-                        sonido(s, v, SoundEvents.BEACON_AMBIENT, 0.5F, 0.5F);
+                    if (t % 58 == 57) {
+                        sonido(s, v, propio("elevador"), 0.7F, 1F);
                     }
                 }
                 // a la mitad, con una sacudida fuerte que lo disimula, pasan a la otra cabina
                 if (!v.pasaron && t >= v.dura / 2) {
                     pasar(s, v);
-                    sonido(s, v, SoundEvents.ANVIL_LAND, 0.4F, 0.6F);
+                    sonido(s, v, SoundEvents.WOOD_FALL, 0.5F, 0.6F);
                     sacudir(v, 1.0F, 10);
                 }
             }
@@ -281,8 +274,7 @@ public final class Cabina {
                     pasar(s, v);
                 }
                 if (v.tipo == Tipo.CAIDA) {
-                    // el frenón: chirrido largo y el golpe del final
-                    sonido(s, v, SoundEvents.GRINDSTONE_USE, 1F, 0.4F);
+                    // el frenón: golpe grave del final
                     sacudir(v, 1.6F, 14);
                 }
                 if (v.tipo == Tipo.AUTOBUS) {
@@ -290,8 +282,10 @@ public final class Cabina {
                     sonido(s, v, propio("bus_frena"), 1F, 1F);
                     sacudir(v, 0.9F, 12);
                 } else {
-                    sonido(s, v, SoundEvents.ANVIL_LAND, 0.7F, 0.5F);
-                    sonido(s, v, SoundEvents.BELL_BLOCK, 0.8F, 0.9F);
+                    sonido(s, v, SoundEvents.WOOD_FALL, 0.8F, 0.5F);
+                    if (v.tipo != Tipo.TREN) {
+                        sonido(s, v, propio("elevador_llega"), 0.7F, 1F);
+                    }
                     sacudir(v, 0.9F, 8);
                 }
             }

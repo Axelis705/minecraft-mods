@@ -170,6 +170,64 @@ def tubo_pared():
     return p
 
 
+def _tubo_techo(pid, es, en, llave):
+    """La tubería del techo de los pasillos del hotel (2-dic, Axelis: "el tubo no está conectado al techo"): pegada al plafón con su
+    abrazadera. {@code llave}: None (solo el tubo), 'bien' (una llave de paso entera) o 'rota' (la de la trampa: el volante roto y
+    chueco, óxido y una gota que cae de vez en cuando; se nota solo si te fijas)."""
+    rota = llave == 'rota'
+    p = Prop(pid, es, en, kind='hang', sound='metal', seed=790, collide=False, shape=[[0, 9, 5, 16, 16, 11]],
+             particles=[{'type': 'minecraft:dripping_water', 'pos': [6.2, 7.6, 8.6], 'rate': 0.035}] if rota else None)
+    acero = kit.metal(Ramp('#3a3d3a', '#4d5249', '#5f655b', '#727a6e', '#8a9186'), streak=0.8, seed=791, sparkle=0.03)
+    oscuro = kit.metal(Ramp('#25272a', '#33363a', '#43474b', '#53585c'), streak=0.5, seed=792)
+    fierro = _fierro_viejo(793)
+    # el tubo (dos cajas cruzadas: se ve redondo) pegado al techo
+    p.box(0, 11, 6, 16, 14, 10, acero)
+    p.box(0, 10.5, 6.5, 16, 14.5, 9.5, acero)
+    # el cople en la unión de cada tramo
+    p.box(0, 10.2, 5.7, 1.2, 14.8, 10.3, oscuro)
+    # la abrazadera: una cinta de fierro que abraza el tubo y se atornilla al techo
+    p.box(10.5, 14.5, 5.4, 11.7, 16, 10.6, fierro)
+    p.box(10.5, 10.1, 5.4, 11.7, 10.5, 10.6, fierro)
+    p.box(10.5, 10.1, 5.4, 11.7, 14.5, 5.8, fierro)
+    p.box(10.5, 10.1, 10.2, 11.7, 14.5, 10.6, fierro)
+    p.box(9.8, 15.6, 4.6, 12.4, 16, 11.4, fierro)
+    if llave is None:
+        return p
+    # la llave de paso: el cuerpo abajo del tubo, el vástago y el volante
+    p.box(4.8, 9.2, 6.6, 7.6, 10.6, 9.4, oscuro)
+    p.box(5.8, 7.6, 7.6, 6.6, 9.2, 8.4, fierro)
+    rojo = pintado('#7a1c16', oxido=0.55 if rota else 0.3, seed=794)
+    if not rota:
+        p.box(3.7, 7.0, 5.5, 8.7, 7.6, 6.1, rojo)                  # el volante (un aro de cuatro lados y su cruz)
+        p.box(3.7, 7.0, 9.9, 8.7, 7.6, 10.5, rojo)
+        p.box(3.7, 7.0, 6.1, 4.3, 7.6, 9.9, rojo)
+        p.box(8.1, 7.0, 6.1, 8.7, 7.6, 9.9, rojo)
+        p.box(4.3, 7.1, 7.7, 8.1, 7.5, 8.3, rojo)
+        p.box(5.9, 7.1, 6.1, 6.5, 7.5, 9.9, rojo)
+        return p
+    # rota: al volante le falta un pedazo y lo que queda está chueco (más bajo de un lado); óxido alrededor de la llave
+    p.box(3.7, 6.6, 5.5, 8.7, 7.2, 6.1, rojo)
+    p.box(3.7, 6.2, 6.1, 4.3, 6.8, 9.9, rojo)
+    p.box(4.3, 6.5, 7.7, 6.2, 6.9, 8.3, rojo)
+    p.box(8.1, 7.0, 6.1, 8.7, 7.6, 7.4, rojo)                      # la punta rota que quedó
+    oxido = pintado('#6a3a1c', oxido=0.9, seed=795)
+    p.box(4.4, 9.0, 6.4, 8.0, 9.2, 9.6, oxido)                     # la mancha de óxido bajo la llave
+    p.box(5.9, 10.4, 9.5, 7.3, 13.0, 9.7, oxido)                   # el chorrito seco por un lado del tubo
+    return p
+
+
+def tubo_techo():
+    return _tubo_techo('tubo_techo', 'Tubería del techo', 'Ceiling pipe', None)
+
+
+def tubo_techo_llave():
+    return _tubo_techo('tubo_techo_llave', 'Tubería con llave', 'Ceiling pipe with valve', 'bien')
+
+
+def tubo_techo_rota():
+    return _tubo_techo('tubo_techo_rota', 'Tubería con llave rota', 'Ceiling pipe with broken valve', 'rota')
+
+
 def ganchos():
     """Los dos ganchos vacíos (alguien ya se llevó la tubería)."""
     p = Prop('ganchos', 'Ganchos vacíos', 'Empty hooks', kind='wall', sound='metal', seed=742, collide=False,
@@ -356,7 +414,7 @@ def caja_carton():
 
 def todos():
     return [piano_pared(), tubo_suelo(), puas(), botiquin(), botiquin_vacio(), boca_tobogan(), colchon_brinco(), monitor(), tubo_pared(),
-            ganchos()]
+            ganchos(), tubo_techo(), tubo_techo_llave(), tubo_techo_rota()]
 
 
 def puerta_cuarto(lado):

@@ -28,7 +28,7 @@ def guiones():
     src = open(PANTALLAS, encoding="utf-8").read()
     out = {}
     for m in re.finditer(r"public static List<Frase> (\w+)\(\) \{(.*?)return l;", src, re.S):
-        out[m.group(1)] = [k for k, _ in re.findall(r'new Frase\("([a-z_]+)", (\d+)', m.group(2))]
+        out[m.group(1)] = [k for k, _ in re.findall(r'new Frase\("([a-z_0-9]+)", (\d+)', m.group(2))]
     return out
 
 
@@ -113,7 +113,7 @@ def main():
                 return f'new Frase("{mm.group(1)}", {t}, null, 1F));'
 
             partes.append(src[ultimo:m.start(2)])
-            partes.append(re.sub(r'new Frase\("([a-z_]+)", (\d+), [^;]*?\)\);', rep, m.group(2)))
+            partes.append(re.sub(r'new Frase\("([a-z_0-9]+)", (\d+), [^;]*?\)\);', rep, m.group(2)))
             ultimo = m.end(2)
         partes.append(src[ultimo:])
         open(PANTALLAS, "w", encoding="utf-8").write("".join(partes))

@@ -334,7 +334,7 @@ public final class Caja {
             }
         }
         puertas(s, "pas_caj", false);
-        Escena.presentacion(s, "III", MOD + ".caja.titulo", MOD + ".caja.lema");
+        Escena.presentacion(s, "IV", MOD + ".caja.titulo", MOD + ".caja.lema");
         Pantallas.soloGrande(s, true);
         Pantallas.hablar(s, "caja", () -> sentarse(s));
         Evento.get(s).prueba(s, PRUEBA);
@@ -1287,7 +1287,8 @@ public final class Caja {
                 otros.add(e);
             }
         }
-        if (!otros.isEmpty() && R.nextFloat() < 0.6F) {
+        // (2-dic: amaga menos seguido, para que la vuelta no sea tan larga con muchas piezas)
+        if (!otros.isEmpty() && R.nextFloat() < 0.35F) {
             Entity f = otros.get(R.nextInt(otros.size()));
             amago = f.getUUID();
             arma.apuntarA(f.getEyePosition());
@@ -1752,7 +1753,7 @@ public final class Caja {
                     // llegó al falso: se queda un momento (al otro se le para el corazón)
                     if (arma.apuntando()) {
                         amagoEtapa = 2;
-                        amagoHasta = t + 25 + R.nextInt(25);
+                        amagoHasta = t + 15 + R.nextInt(20);
                         Pieza f = amago == null ? null : Evento.get(s).pieza(amago);
                         if (f != null && Evento.entidad(s, f) instanceof ServerPlayer sp) {
                             sp.playNotifySound(SoundEvents.WARDEN_HEARTBEAT, SoundSource.MASTER, 1F, 1.3F);
@@ -1796,7 +1797,7 @@ public final class Caja {
                         decidir(s, true);
                     } else if (fase == Fase.REVISION) {
                         Integer e = eligio.get(id);
-                        if (e != null && dt >= 50 || dt >= segundosElegir * 20L) {
+                        if (e != null && dt >= 30 || dt >= segundosElegir * 20L) {
                             boolean bien = traidor || e != null && e.equals(simbolo.get(id));
                             decidir(s, !bien);
                         }
@@ -1807,11 +1808,12 @@ public final class Caja {
             }
             case BIEN, BALA -> {
                 // la misma tensión para los dos: el zumbido y el latido, la carga (los cañones se quiebran y se cierran)... y al final
-                if (dt == 64 && arma != null) {
+                // (2-dic: más corto; la tensión dura 3.6 s)
+                if (dt == 40 && arma != null) {
                     arma.cargar();
                     sonidoArma(s, propio("caja_cerrojo"), 2F, 1F);
                 }
-                if (dt == 104) {
+                if (dt == 72) {
                     if (paso == Paso.BALA) {
                         disparar(s, id);
                     } else {
@@ -1828,7 +1830,7 @@ public final class Caja {
                         Coleccionista.LOGGER.info("COLECCIONISTA_CAJA clic {}", p == null ? id : p.nombre);
                     }
                 }
-                if (dt >= (paso == Paso.BALA ? 190 : 150)) {
+                if (dt >= (paso == Paso.BALA ? 150 : 105)) {
                     siguiente(s);
                 }
             }
@@ -1937,7 +1939,9 @@ public final class Caja {
         t0.putInt("turnos", TURNOS);
         t0.putBoolean("anonimo", anonimo());
         UUID a = apuntado();
-        if (a != null) {
+        // (2-dic, Axelis: "que no te avise antes que es tu turno: cuando te apunte, que te apunte") mientras el arma gira no se dice a
+        // quién va: el aviso sale hasta que ya te está apuntando
+        if (a != null && paso != Paso.GIRAR) {
             t0.putUUID("apuntado", a);
             t0.putString("paso", paso == Paso.BIEN || paso == Paso.BALA ? "TENSION" : paso.name());
         }

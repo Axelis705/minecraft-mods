@@ -6821,6 +6821,85 @@
    "sub": "wall"
   },
   {
+   "id": "tubo_techo",
+   "kind": "prop",
+   "tall": false,
+   "light": 0,
+   "collide": false,
+   "sound": "metal",
+   "shape": [
+    [
+     0,
+     9,
+     5,
+     16,
+     16,
+     11
+    ]
+   ],
+   "particles": [],
+   "es": "Tubería del techo",
+   "en": "Ceiling pipe",
+   "soft": false,
+   "sub": "hang"
+  },
+  {
+   "id": "tubo_techo_llave",
+   "kind": "prop",
+   "tall": false,
+   "light": 0,
+   "collide": false,
+   "sound": "metal",
+   "shape": [
+    [
+     0,
+     9,
+     5,
+     16,
+     16,
+     11
+    ]
+   ],
+   "particles": [],
+   "es": "Tubería con llave",
+   "en": "Ceiling pipe with valve",
+   "soft": false,
+   "sub": "hang"
+  },
+  {
+   "id": "tubo_techo_rota",
+   "kind": "prop",
+   "tall": false,
+   "light": 0,
+   "collide": false,
+   "sound": "metal",
+   "shape": [
+    [
+     0,
+     9,
+     5,
+     16,
+     16,
+     11
+    ]
+   ],
+   "particles": [
+    {
+     "type": "minecraft:dripping_water",
+     "pos": [
+      6.2,
+      7.6,
+      8.6
+     ],
+     "rate": 0.035
+    }
+   ],
+   "es": "Tubería con llave rota",
+   "en": "Ceiling pipe with broken valve",
+   "soft": false,
+   "sub": "hang"
+  },
+  {
    "id": "aplique",
    "kind": "prop",
    "tall": false,

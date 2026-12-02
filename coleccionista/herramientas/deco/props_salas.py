@@ -295,15 +295,17 @@ def tambor():
     rojo, blanco, la, cuero = pintado('#9a2220', 750), pintado('#e6dccb', 751), laton(752), solid('#d9c9a4')
     p.box(2.5, 0, 3.5, 13.5, 9, 12.5, rojo)
     p.box(3.5, 0, 2.5, 12.5, 9, 13.5, rojo)
-    p.box(2.3, 0, 3.3, 13.7, 1.2, 12.7, blanco)                  # aros
-    p.box(2.3, 7.8, 3.3, 13.7, 9, 12.7, blanco)
-    p.box(3.3, 0, 2.3, 12.7, 1.2, 13.7, blanco)
-    p.box(3.3, 7.8, 2.3, 12.7, 9, 13.7, blanco)
-    p.box(3.5, 9, 3.5, 12.5, 9.3, 12.5, cuero)                   # el parche
+    # aros (2-dic, Axelis: falla de textura) sus caras de arriba quedaban al mismo nivel que la del cuerpo (y entre ellas): parpadeaban
+    # rojo y blanco. Ahora cada una a su altura
+    p.box(2.3, 0, 3.3, 13.7, 1.2, 12.7, blanco)
+    p.box(2.3, 7.8, 3.3, 13.7, 9.2, 12.7, blanco)
+    p.box(3.3, 0.05, 2.3, 12.7, 1.25, 13.7, blanco)
+    p.box(3.3, 7.75, 2.3, 12.7, 9.25, 13.7, blanco)
+    p.box(3.5, 9, 3.5, 12.5, 9.4, 12.5, cuero)                   # el parche
     for x in (4.5, 7.5, 10.5):
         p.box(x, 1.2, 2.2, x + 0.6, 7.8, 2.4, la)                # cuerdas
-    p.box(4, 9.3, 6, 12, 10, 6.7, solid('#5a3a22'))              # baquetas
-    p.box(5, 9.3, 9, 13, 10, 9.7, solid('#5a3a22'))
+    p.box(4, 9.4, 6, 12, 10.1, 6.7, solid('#5a3a22'))            # baquetas
+    p.box(5, 9.4, 9, 13, 10.1, 9.7, solid('#5a3a22'))
     return p
 
 

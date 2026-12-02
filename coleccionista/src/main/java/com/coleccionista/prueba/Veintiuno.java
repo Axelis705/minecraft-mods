@@ -326,7 +326,7 @@ public final class Veintiuno {
         puertas(s, "pas_veintiuno", false);
         crearMaquinas(s);
         alTrono(s);
-        Escena.presentacion(s, "VII", MOD + ".v21.titulo", MOD + ".v21.lema");
+        Escena.presentacion(s, "VIII", MOD + ".v21.titulo", MOD + ".v21.lema");
         Pantallas.soloGrande(s, true);
         Pantallas.hablar(s, "veintiuno", () -> {
             if (fase == Fase.HABLANDO) {

@@ -28,7 +28,7 @@ public final class MudoCliente {
     }
 
     /**
-     * La prueba de voz (30-nov-2026): arriba a la izquierda, si te oyen o no, cuántos, si tu voz va cambiada y si solo te oye tu grupo. Solo
+     * La prueba de voz (30-nov-2026): a la derecha, si te oyen o no, cuántos, si tu voz va cambiada y si solo te oye tu grupo. Solo
      * con el eco prendido ({@code /evento voz eco} o el botón del panel).
      */
     private static void prueba(G g, int w, int h) {
@@ -63,9 +63,10 @@ public final class MudoCliente {
         for (String s : l) {
             ancho = Math.max(ancho, Ui.font().width(s));
         }
-        int x = 6, y = 6;
+        // (2-dic) antes iba arriba a la izquierda, encima de la tarjeta de la pieza: ahora a la derecha, a un tercio de la altura
+        int x = w - ancho - 10, y = h / 3;
         g.fill(x - 3, y - 3, x + ancho + 4, y + l.size() * 11 + 1, Ui.alpha(0xC0100406, 1F));
-        g.fill(x - 3, y - 3, x - 1, y + l.size() * 11 + 1, Nbt.b(t, "mudo") ? EventoHud.ROJO : 0xFF6FBF73);
+        g.fill(x + ancho + 2, y - 3, x + ancho + 4, y + l.size() * 11 + 1, Nbt.b(t, "mudo") ? EventoHud.ROJO : 0xFF6FBF73);
         for (int i = 0; i < l.size(); i++) {
             g.drawString(Ui.font(), l.get(i), x + 2, y + i * 11, i == 0 ? 0xFFE8C060 : 0xFFE8E2D8, true);
         }

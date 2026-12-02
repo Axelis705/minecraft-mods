@@ -106,10 +106,7 @@ public final class Objetivo {
         if (h != null) {
             return h;
         }
-        Meta m = Capitulo1.objetivo(s, sp);
-        if (m != null) {
-            return m;
-        }
+        // (2-dic) al formar equipos ya no se marca un ascensor: sirven todos y cada equipo elige el suyo (Capitulo1.objetivo se deja sin usar)
         if (com.coleccionista.prueba.Veintiuno.abierta()) {
             return com.coleccionista.prueba.Veintiuno.objetivo(s, sp);
         }

@@ -280,7 +280,7 @@ public final class Sorpresa {
         }
         puertas(s, "pas_sor", false);
         crearCaja(s);
-        Escena.presentacion(s, "IV", MOD + ".sor.titulo", MOD + ".sor.lema");
+        Escena.presentacion(s, "V", MOD + ".sor.titulo", MOD + ".sor.lema");
         Pantallas.soloGrande(s, true);
         Pantallas.hablar(s, "sorpresa", () -> sentar(s));
         Evento.get(s).prueba(s, PRUEBA);

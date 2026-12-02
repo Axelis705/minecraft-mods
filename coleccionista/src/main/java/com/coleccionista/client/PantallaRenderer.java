@@ -213,7 +213,12 @@ public class PantallaRenderer implements BlockEntityRenderer<PantallaBE> {
                     0, 0, 1, 1, 0xC0000000, 0xC0000000);
             quad(d.translucent(TARJETAS[i]), ps, cx - m, cy - m + bam, cx + m, cy + m + bam, z + 0.002F, 0, 0, 1, 1, 0xFFFFFFFF, 0xFFFFFFFF);
             if (e >= 1F) {
-                texto(d, ps, w, h, z + 0.004F, CajaCliente.nombreSimbolo(i), cy - lado / 2 - h * 0.035F, lado * 1.3F, 0.32F);
+                // (2-dic, Axelis: abajo de las tarjetas salían "rayitos blancos": era el nombre en letra diminuta, ilegible de lejos)
+                // ahora más grande y sobre una franja oscura, para que se lea y no se pierda contra el sombrero
+                float ly = cy - lado / 2 - h * 0.05F;
+                quad(d.translucent(BLANCO), ps, cx - lado * 0.66F, ly - h * 0.03F, cx + lado * 0.66F, ly + h * 0.03F, z + 0.003F, 0, 0, 1, 1,
+                        0xD0080204, 0xD0080204);
+                texto(d, ps, w, h, z + 0.005F, CajaCliente.nombreSimbolo(i), ly, lado * 1.3F, 0.45F);
             }
         }
     }

@@ -37,11 +37,14 @@ import java.util.UUID;
  * Es muy alto para pasar por las puertas y las escaleras: solo anda por los pasillos (los cuartos son refugio). Cambia de piso por el
  * elevador de servicio (lo decide {@link JuegoHotel}: aparece con un "ding").
  * <p>
- * Hace daño pero no mata de un golpe (6 de vida, y después se queda un momento quieto: da tiempo de huir).
+ * (2-dic, Axelis) Corre un poco más rápido que alguien corriendo, alcanza un poco más lejos con sus brazos y mata de un golpe (si ya no
+ * se puede eliminar a nadie más en el hotel, solo lastima).
  */
 public class Botones extends CoreMob {
     private static final EntityDataAccessor<Boolean> CARRITO = SynchedEntityData.defineId(Botones.class, EntityDataSerializers.BOOLEAN);
     public static float danio = 6F;
+    /** Qué tan rápido persigue (sobre su velocidad normal) y hasta dónde alcanza su golpe (bloques). */
+    public static double rapidez = 1.35, alcance = 3.4;
     /** Qué tan lejos ve (bloques) y cuánto aguanta sin ver a quien persigue antes de rendirse (ticks). */
     public static double vista = 18;
     public static int paciencia = 120;
@@ -201,16 +204,24 @@ public class Botones extends CoreMob {
             return;
         }
         getLookControl().setLookAt(p, 30F, 30F);
-        if (tickCount % 8 == 0) {
-            getNavigation().moveTo(p, 1.0);
+        if (tickCount % 6 == 0) {
+            getNavigation().moveTo(p, rapidez);
         }
         // lo agarra: se lanza, junta las manos de golpe (el golpe pega a la mitad del gesto) y se queda un momento quieto
         double d = distanceToSqr(p);
-        if (d < 2.6 * 2.6 && tickCount - ultimoGolpe > 50) {
+        if (d < (alcance - 0.4) * (alcance - 0.4) && tickCount - ultimoGolpe > 50) {
             ultimoGolpe = tickCount;
             playAction("atacar", 18);
         }
-        if (tickCount - ultimoGolpe == 8 && d < 3.0 * 3.0) {
+        if (tickCount - ultimoGolpe == 8 && d < alcance * alcance) {
+            com.coleccionista.evento.Evento ev = com.coleccionista.evento.Evento.get(p.server);
+            com.coleccionista.evento.Pieza pz = ev.pieza(p);
+            if (pz != null && pz.vivo() && ev.eliminarEnPrueba(p.server, pz, JuegoHotel.PRUEBA)) {
+                level().playSound(null, p.blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.HOSTILE, 1.4F, 0.5F);
+                com.axeliscore.fx.Fx.shake(p, 2F, 16);
+                Coleccionista.LOGGER.info("COLECCIONISTA_HOTEL botones_mata {}", p.getGameProfile().getName());
+                return;
+            }
             p.hurt(damageSources().mobAttack(this), danio);
             Vec3 k = p.position().subtract(position()).normalize().scale(0.6);
             p.push(k.x, 0.25, k.z);

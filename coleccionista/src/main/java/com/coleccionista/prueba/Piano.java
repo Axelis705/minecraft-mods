@@ -281,7 +281,7 @@ public final class Piano {
         if (bailarina != null) {
             bailarina.estado(Bailarina.BAILA);
         }
-        Escena.presentacion(s, "V", MOD + ".piano.titulo", MOD + ".piano.lema");
+        Escena.presentacion(s, "VI", MOD + ".piano.titulo", MOD + ".piano.lema");
         Pantallas.soloGrande(s, true);
         Pantallas.hablar(s, "piano", () -> {
             if (fase == Fase.HABLANDO) {

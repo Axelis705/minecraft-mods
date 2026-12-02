@@ -151,9 +151,9 @@ Las risas por ahora suenan con un efecto del juego; si grabas tu risa, se usa la
 
 | # | Archivo | Dura | Texto |
 |---|---|---|---|
-| 1 | `hotel_bienvenidos.ogg` | 4.2 s | Bienvenidos… a mi gran vestíbulo. |
+| 1 | `hotel_bienvenidos.ogg` | 4.5 s | Bienvenidos… a la entrada de mi hotel. |
 | 2 | `hotel_solos.ogg` | 5.0 s | Antes de formar equipos… quiero verlos solos. |
-| 3 | `hotel_torre.ogg` | 5.8 s | Esa torre tiene un ascensor para cada uno. Uno por persona. |
+| 3 | `hotel_torre.ogg` | 6.2 s | Cada ascensor de este pasillo es para uno solo. Uno por persona. |
 | 4 | `hotel_metanse.ogg` | 4.5 s | Métanse. No se empujen… caben todos. |
 | 5 | `hotel_risa.ogg` | 3.0 s | Je, je… |
 
@@ -163,11 +163,11 @@ Las risas por ahora suenan con un efecto del juego; si grabas tu risa, se usa la
 |---|---|---|---|
 | 1 | `hotel_ascensor_tranquilos.ogg` | 5.2 s | Tranquilos. Solo es un hotel viejo… muy viejo. |
 | 2 | `hotel_ascensor_salida.ogg` | 5.8 s | Hay una sola salida. Está detrás de una puerta de servicio. |
-| 3 | `hotel_ascensor_puertas.ogg` | 5.5 s | Hay muchas puertas. Algunas… es mejor no abrirlas. |
-| 4 | `hotel_ascensor_notas.ogg` | 6.2 s | Los que estuvieron antes dejaron notas en las paredes. Léanlas. |
+| 3 | `hotel_ascensor_puertas.ogg` | 5.2 s | Hay muchas puertas de servicio. Abran con cuidado. |
+| 4 | `hotel_ascensor_notas.ogg` | 8.2 s | Los que estuvieron antes dejaron notas en las paredes. Ninguna lo dice todo… júntenlas. |
 | 5 | `hotel_ascensor_timbre.ogg` | 6.0 s | Si oyen un timbre… corran. Mi botones no sabe jugar suave. |
-| 6 | `hotel_ascensor_ratas.ogg` | 5.0 s | Las ratas de cuerda muerden. Un tubo las calla. |
-| 7 | `hotel_ascensor_diez.ogg` | 6.0 s | Tienen diez minutos. Quien no salga… se queda en el hotel. |
+| 6 | `hotel_ascensor_ratas.ogg` | 6.5 s | Las ratas de cuerda muerden. Al bajar, tomen la tubería que les dejé. |
+| 7 | `hotel_ascensor_diez.ogg` | 7.0 s | Tienen veinticinco minutos. Quien no salga… se queda en el hotel. |
 | 8 | `hotel_ascensor_vitrina.ogg` | 3.2 s | La vitrina está abierta. |
 
 ## Capítulo 1 · El hotel: se acabó el tiempo (en la sala de espera, antes del gas)
@@ -192,7 +192,7 @@ Las risas por ahora suenan con un efecto del juego; si grabas tu risa, se usa la
 
 | # | Archivo | Dura | Texto |
 |---|---|---|---|
-| 1 | `equipos_bienvenidos.ogg` | 4.2 s | Bienvenidos… a mi gran vestíbulo. |
+| 1 | `equipos_bienvenidos.ogg` | 4.5 s | Bienvenidos… a la entrada de mi hotel. |
 | 2 | `equipos_formen.ogg` | 4.9 s | Ahora formen equipos. De dos… o de tres. |
 | 3 | `equipos_ascensor.ogg` | 5.8 s | Cada equipo, a un ascensor. Ni uno más… ni uno menos. |
 | 4 | `equipos_solos.ogg` | 5.0 s | Los que se queden solos… se quedan conmigo. |
@@ -211,6 +211,21 @@ Las risas por ahora suenan con un efecto del juego; si grabas tu risa, se usa la
 | 7 | `sentidos_cadena.ogg` | 6.2 s | Ah, por cierto: van a estar encadenados. Juntos hasta la salida. |
 | 8 | `sentidos_ultimo.ogg` | 5.5 s | El último equipo en salir… se queda en mi vitrina. |
 | 9 | `sentidos_abierta.ogg` | 3.2 s | La vitrina está abierta. |
+
+## Capítulo 1 · El taller de los sentidos: un equipo llegó a la salida (se dice solo la línea de ese equipo; graba las 10)
+
+| # | Archivo | Dura | Texto |
+|---|---|---|---|
+| 1 | `salvado_e1.ogg` | 4.5 s | El equipo 1 llegó al final. El equipo 1 se ha salvado. |
+| 2 | `salvado_e2.ogg` | 4.5 s | El equipo 2 llegó al final. El equipo 2 se ha salvado. |
+| 3 | `salvado_e3.ogg` | 4.5 s | El equipo 3 llegó al final. El equipo 3 se ha salvado. |
+| 4 | `salvado_e4.ogg` | 4.5 s | El equipo 4 llegó al final. El equipo 4 se ha salvado. |
+| 5 | `salvado_e5.ogg` | 4.5 s | El equipo 5 llegó al final. El equipo 5 se ha salvado. |
+| 6 | `salvado_e6.ogg` | 4.5 s | El equipo 6 llegó al final. El equipo 6 se ha salvado. |
+| 7 | `salvado_e7.ogg` | 4.5 s | El equipo 7 llegó al final. El equipo 7 se ha salvado. |
+| 8 | `salvado_e8.ogg` | 4.5 s | El equipo 8 llegó al final. El equipo 8 se ha salvado. |
+| 9 | `salvado_e9.ogg` | 4.5 s | El equipo 9 llegó al final. El equipo 9 se ha salvado. |
+| 10 | `salvado_e10.ogg` | 4.5 s | El equipo 10 llegó al final. El equipo 10 se ha salvado. |
 
 ## Capítulo 1 · La vitrina (el último equipo)
 
@@ -235,7 +250,8 @@ Las risas por ahora suenan con un efecto del juego; si grabas tu risa, se usa la
 |---|---|---|---|
 | 1 | `antesala_polvo.ogg` | 4.5 s | Las piezas lentas… solo juntan polvo. |
 | 2 | `antesala_servian.ogg` | 5.2 s | Esas no me servían. Ustedes… todavía sí. |
-| 3 | `antesala_casa.ogg` | 4.2 s | Sigan el pasillo. Mi casa los espera. |
+| 3 | `antesala_autobus.ogg` | 3.0 s | Súbanse a mi autobús. |
+| 4 | `antesala_casa.ogg` | 2.5 s | Mi casa los espera. |
 
 ## Capítulo 1 → 2 · En el autobús (de la cochera del teatro a la parada de la casa; habla en la pantalla del frente)
 
@@ -243,8 +259,13 @@ Las risas por ahora suenan con un efecto del juego; si grabas tu risa, se usa la
 |---|---|---|---|
 | 1 | `autobus_comodos.ogg` | 4.8 s | Pónganse cómodos. Mi casa queda un poco lejos. |
 | 2 | `autobus_chofer.ogg` | 4.2 s | No le hablen al chofer… se distrae. |
-| 3 | `autobus_ventanas.ogg` | 6.5 s | Y no se asomen por las ventanas. Afuera hay cosas que no colecciono. |
-| 4 | `autobus_llegamos.ogg` | 5.8 s | Ya casi llegamos. Alguien en casa se muere por conocerlos. |
+| 3 | `autobus_ventanas.ogg` | 6.5 s | Y no abran las cortinas. Afuera hay cosas que no colecciono. |
+
+## Capítulo 1 → 2 · En el autobús, ya casi al llegar (el viaje dura unos 2 minutos para que platiquen)
+
+| # | Archivo | Dura | Texto |
+|---|---|---|---|
+| 1 | `autobus_llega_llegamos.ogg` | 5.8 s | Ya casi llegamos. Alguien en casa se muere por conocerlos. |
 
 ## Capítulo 2 · La mascota: en el vestíbulo de la casa (cuando ya entraron todos)
 
@@ -387,8 +408,7 @@ Las risas por ahora suenan con un efecto del juego; si grabas tu risa, se usa la
 | # | Archivo | Dura | Texto |
 |---|---|---|---|
 | 1 | `piano_fin_cansada.ogg` | 3.2 s | Mi bailarina está cansada. |
-| 2 | `piano_fin_ultimo.ogg` | 4.8 s | La noche casi termina. Queda un último juego. |
-| 3 | `piano_fin_enteros.ogg` | 4.0 s | Los que siguen enteros… síganme. |
+| 2 | `piano_fin_enteros.ogg` | 4.0 s | Los que siguen enteros… síganme. |
 
 ## Capítulo 7 (final) · Veintiuno: en la mesa de juego (cuando ya entraron todos)
 
@@ -427,4 +447,4 @@ Las risas por ahora suenan con un efecto del juego; si grabas tu risa, se usa la
 | 2 | `desenlace_proxima.ogg` | 3.8 s | Hasta la próxima colección… |
 | 3 | `desenlace_risa.ogg` | 3.0 s | Je, je, je… |
 
-**Total: 226 líneas (≈20 minutos de voz).** Cuando las tengas, pásamelas todas juntas y yo las meto al mod.
+**Total: 236 líneas (≈20 minutos de voz).** Cuando las tengas, pásamelas todas juntas y yo las meto al mod.

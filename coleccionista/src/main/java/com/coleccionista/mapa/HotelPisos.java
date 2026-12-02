@@ -1300,16 +1300,22 @@ public final class HotelPisos {
                     }
                 }
             } else {
-                // la tubería: por el centro del tramo, pegada al techo, y un bloque más a cada lado
-                int cx = (zt[0] + zt[2]) / 2, cz = (zt[1] + zt[3]) / 2;
-                for (int i = -1; i <= 4; i++) {
-                    int x = largoX ? zt[0] + i : cx, z = largoX ? cz : zt[1] + i;
-                    String b = p.get(x, y0 + 4, z);
-                    if (b == null || b.equals("air") || b.startsWith("light")) {
-                        p.set(x, y0 + 4, z, C + "tubo[axis=" + (largoX ? "x" : "z") + "]");
-                    }
-                }
+                tuberia(p, y0, zt, true, r);
             }
+        }
+        // (2-dic, Axelis) tuberías señuelo en otros tramos (en todos los pisos): iguales a la de la trampa, pero con la llave entera. La
+        // de la trampa se distingue solo de cerca: su llave está rota y gotea (con su propio azar: no cambia el resto del piso)
+        Random rs = new Random(f * 7919L + 13);
+        for (int n = 0, senuelos = 0; n < 12 && senuelos < 2; n++) {
+            int[] q = tramoTrampa(p, y0, pasillo, rs);
+            if (q == null) {
+                break;
+            }
+            if (zt != null && Math.abs(q[0] - zt[0]) + Math.abs(q[1] - zt[1]) < 10) {
+                continue;
+            }
+            tuberia(p, y0, q, false, rs);
+            senuelos++;
         }
         // un nido de ratas en un cuarto y un botiquín en la pared de otro
         if (!cs.isEmpty()) {
@@ -1339,6 +1345,24 @@ public final class HotelPisos {
      * Un tramo para una trampa: 4 de largo por 3 de ancho (en x o en z), todo pasillo, sin nada a la altura del cuerpo, lejos de puertas,
      * escaleras y ascensores, y con el techo de yeso de siempre arriba. Devuelve {x0, z0, x1, z1} o null.
      */
+    /**
+     * Una tubería pegada al techo por el centro de un tramo (y un bloque más a cada lado), con su abrazadera; {@code trampa}: la de la
+     * llave rota que gotea (en el tramo que revienta); si no, un señuelo con la llave entera (o sin llave).
+     */
+    private static void tuberia(Plano p, int y0, int[] zt, boolean trampa, Random r) {
+        boolean largoX = zt[2] - zt[0] == 3;
+        int cx = (zt[0] + zt[2]) / 2, cz = (zt[1] + zt[3]) / 2;
+        int llave = trampa ? r.nextInt(4) : r.nextInt(3) == 0 ? -9 : r.nextInt(6) - 1;
+        for (int i = -1; i <= 4; i++) {
+            int x = largoX ? zt[0] + i : cx, z = largoX ? cz : zt[1] + i;
+            String b = p.get(x, y0 + 4, z);
+            if (b == null || b.equals("air") || b.startsWith("light")) {
+                String id = i != llave ? "tubo_techo" : trampa ? "tubo_techo_rota" : "tubo_techo_llave";
+                p.set(x, y0 + 4, z, C + id + "[facing=" + (largoX ? "north" : "east") + "]");
+            }
+        }
+    }
+
     private static int[] tramoTrampa(Plano p, int y0, Set<Long> pasillo, Random r) {
         List<int[]> ops = new ArrayList<>();
         for (long k : pasillo) {

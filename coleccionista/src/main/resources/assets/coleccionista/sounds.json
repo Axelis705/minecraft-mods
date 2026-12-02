@@ -1697,5 +1697,29 @@
         "attenuation_distance": 32
       }
     ]
+  },
+  "elevador": {
+    "sounds": [
+      {
+        "name": "coleccionista:transporte/elevador"
+      }
+    ],
+    "subtitle": "coleccionista.sub.elevador"
+  },
+  "elevador_llega": {
+    "sounds": [
+      {
+        "name": "coleccionista:transporte/elevador_llega"
+      }
+    ],
+    "subtitle": "coleccionista.sub.elevador_llega"
+  },
+  "caida": {
+    "sounds": [
+      {
+        "name": "coleccionista:transporte/caida"
+      }
+    ],
+    "subtitle": "coleccionista.sub.caida"
   }
 }

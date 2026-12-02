@@ -99,6 +99,8 @@ public final class JuegoHotel {
     private static boolean hecho;
     private static long faseDesde, cierraEn = -1;
     private static int salida = -1, viajes, llegados;
+    /** El Botones que cuida el piso de la salida (no se va a otro piso). */
+    private static int botonSalida = -1;
     private static final Set<Integer> muertes = new HashSet<>();
     private static final Set<Integer> disparadas = new HashSet<>();
     private static final Map<Integer, Integer> puertas = new HashMap<>(), trampasEnt = new HashMap<>(), ratas = new HashMap<>();
@@ -681,6 +683,18 @@ public final class JuegoHotel {
             pisos.add(pi);
         }
         Collections.shuffle(pisos, R);
+        // (2-dic, Axelis: "el piso de la salida debería tener un Botones") uno de más que se queda siempre en el piso de la salida
+        botonSalida = -1;
+        int pisoSalida = salida < 0 ? -1 : salida / 2 + 1;
+        Botones guardia = pisoSalida < 1 ? null : ModRegistry.BOTONES.get().create(l);
+        if (guardia != null) {
+            guardia.base = Complejo.origen(s, "hotel");
+            guardia.piso = pisoSalida;
+            l.addFreshEntity(guardia);
+            guardia.irAPiso(pisoSalida);
+            botones.add(guardia.getId());
+            botonSalida = guardia.getId();
+        }
         int puestos = 0;
         for (int pi : pisos) {
             if (puestos >= cuantosBotones) {
@@ -1722,7 +1736,7 @@ public final class JuegoHotel {
         }
         for (Botones b : bs) {
             // solo se va de un piso donde ya no hay nadie (antes, a veces dejaba a la gente de su piso por el piso más lleno)
-            if (b.estado() != Botones.Estado.PATRULLA || gente.getOrDefault(b.piso, 0) > 0) {
+            if (b.getId() == botonSalida || b.estado() != Botones.Estado.PATRULLA || gente.getOrDefault(b.piso, 0) > 0) {
                 continue;
             }
             int mejor = -1, max = 0;

@@ -325,6 +325,10 @@ public final class Comandos {
                                     com.coleccionista.prueba.Mascota.auto = com.mojang.brigadier.arguments.BoolArgumentType.getBool(c, "si");
                                     return ok(c, Component.literal("auto=" + com.coleccionista.prueba.Mascota.auto));
                                 })))
+                        .then(Commands.literal("autobus").then(Commands.argument("segundos", IntegerArgumentType.integer(10, 900)).executes(c -> {
+                            Transbordo.segundosAutobus = IntegerArgumentType.getInteger(c, "segundos");
+                            return ok(c, Component.literal("autobus=" + Transbordo.segundosAutobus + " s"));
+                        })))
                         .then(Commands.literal("tiempos").then(Commands.argument("esconder", IntegerArgumentType.integer(5, 600))
                                 .then(Commands.argument("cazar", IntegerArgumentType.integer(20, 3600)).executes(c -> {
                                     com.coleccionista.prueba.Mascota.segundosEsconder = IntegerArgumentType.getInteger(c, "esconder");

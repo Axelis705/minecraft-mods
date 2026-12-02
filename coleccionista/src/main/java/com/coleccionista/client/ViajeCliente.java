@@ -121,7 +121,8 @@ public final class ViajeCliente {
             float fase = ((ms + n * periodo * 0.5F) % periodo) / periodo;
             float cx = w * (1.3F - 1.6F * fase);
             int ancho = w / 3;
-            int a = (int) (f * (n == 0 ? 46 : 26));
+            // (2-dic: con las cortinas corridas solo se cuela un poco de la luz de los faroles)
+            int a = (int) (f * (n == 0 ? 20 : 11));
             int col = (a << 24) | 0xFFB060;
             horizontal(g, (int) (cx - ancho), (int) cx, h, 0x00FFB060, col);
             horizontal(g, (int) cx, (int) (cx + ancho), h, col, 0x00FFB060);

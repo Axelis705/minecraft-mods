@@ -58,8 +58,18 @@ public class RejaRenderer implements BlockEntityRenderer<RejaBE> {
         BlockPos p = be.getBlockPos();
         RenderType rt = RenderType.cutout();
         VertexConsumer vc = buf.getBuffer(rt);
+        // (2-dic, Axelis: abierta se veía en la orilla del bloque con falla de textura) ya metida en el muro no se dibuja; y mientras se
+        // corre va apenas más chica que el bloque, para que sus caras no queden en el mismo plano que las del muro (parpadeaban)
+        if (asc && t >= 0.995F) {
+            return;
+        }
         ps.pushPose();
         ps.translate(corre.getStepX() * lado + sale.getStepX() * fuera, 0, corre.getStepZ() * lado + sale.getStepZ() * fuera);
+        if (asc && t > 0.001F) {
+            ps.translate(0.5, 1, 0.5);
+            ps.scale(0.994F, 0.998F, 0.994F);
+            ps.translate(-0.5, -1, -0.5);
+        }
         bloques.getModelRenderer().tesselateBlock(l, bloques.getBlockModel(abajo), abajo, p, ps, vc, false, azar, abajo.getSeed(p), overlay,
                 ModelData.EMPTY, rt);
         ps.translate(0, 1, 0);

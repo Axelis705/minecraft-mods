@@ -639,7 +639,7 @@ public final class Sentidos {
     private static void hablar(MinecraftServer s) {
         fase = Fase.HABLANDO;
         cambio = true;
-        Escena.presentacion(s, "I", MOD + ".sen.titulo", MOD + ".sen.lema");
+        Escena.presentacion(s, "II", MOD + ".sen.titulo", MOD + ".sen.lema");
         Pantallas.hablar(s, "sentidos", () -> {
             if (fase == Fase.HABLANDO) {
                 elegir(s);
@@ -893,9 +893,20 @@ public final class Sentidos {
         return p == null || !p.vivo() ? null : Evento.entidad(s, p);
     }
 
+    /** Los equipos que llegaron y falta que el Coleccionista diga que se salvaron. */
+    private static final List<Integer> porAnunciar = new ArrayList<>();
+
     private static void tick(MinecraftServer s) {
         if (fase == Fase.NADA) {
+            porAnunciar.clear();
             return;
+        }
+        if (!porAnunciar.isEmpty()) {
+            if (fase != Fase.JUEGO) {
+                porAnunciar.clear();
+            } else if (!Pantallas.ocupado() && s.getTickCount() % 10 == 0) {
+                Pantallas.hablar(s, "salvado_" + Math.min(10, porAnunciar.remove(0)), null);
+            }
         }
         long now = s.overworld().getGameTime();
         Evento ev = Evento.get(s);
@@ -1309,7 +1320,9 @@ public final class Sentidos {
         sonar(s, eq, SoundEvents.IRON_TRAPDOOR_CLOSE, 1F, 0.5F);
         if (!eq.perdio) {
             Anuncio.todos(s, Anuncio.coleccionista(Component.translatable(MOD + ".sen.chat.salio", eq.k)));
-            Anuncio.sonido(s, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 0.5F, 1F);
+            // (2-dic, Axelis: el sonido de cuando llega un equipo era muy fuerte) ahora lo dice el Coleccionista con su voz:
+            // "El equipo N llegó al final. El equipo N se ha salvado." (en cola, por si llegan dos equipos casi juntos)
+            porAnunciar.add(eq.k);
         }
         actualizarVoz(s);
         cambio = true;
@@ -1959,6 +1972,8 @@ public final class Sentidos {
             eq.sillas.clear();
         }
         ev.prueba(s, Component.translatable(MOD + ".sen.fin_capitulo").getString());
+        // (2-dic) los equipos eran solo para este capítulo: en la casa cada quien va solo (antes seguía diciendo "Equipo 1: ...")
+        ev.sinEquipos(s);
         com.coleccionista.voz.Voz.juntar();
         com.coleccionista.voz.Voz.mudos(Set.of());
         Pantallas.modo(s, "coleccionista", "");
@@ -1991,6 +2006,10 @@ public final class Sentidos {
             return m;
         }
         if (fase == Fase.JUEGO && eq.etapa.ordinal() >= Etapa.POSTES.ordinal() && eq.etapa.ordinal() < Etapa.SALIDA.ordinal()) {
+            // (2-dic) el camino solo lo ve el guía (el del farol: el de las esposas). Los demás no ven la señal: él los tiene que llevar
+            if (conFarol(s, eq) != sp) {
+                return null;
+            }
             BlockPos o = Complejo.origen(s, "circ_" + eq.k);
             if (o == null) {
                 return null;

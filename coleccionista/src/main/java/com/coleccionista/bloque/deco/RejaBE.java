@@ -22,6 +22,8 @@ public class RejaBE extends BlockEntity {
     float prog, antes;
     private boolean listo;
     private int pasos;
+    /** Compartidos entre todas las rejas: si se abren 10 ascensores juntos, suena una campanita, no diez. */
+    private static long ultimaCampana = -100, ultimoMotor = -100;
 
     public RejaBE(BlockPos p, BlockState s) {
         super(Deco.REJA_BE, p, s);
@@ -48,10 +50,17 @@ public class RejaBE extends BlockEntity {
         if (prog == 0F || prog == 1F) {
             if (asc) {
                 // la campanita del ascensor y el motor de la puerta
-                if (abre) {
-                    sonar(l, p, SoundEvents.NOTE_BLOCK_BELL.get(), 0.7F, 1.2F);
+                // (2-dic) una sola campanita suave aunque abran muchos ascensores a la vez (antes: un "tin" agudo por cada puerta)
+                long ahora = l.getGameTime();
+                if (abre && ahora - ultimaCampana > 30) {
+                    ultimaCampana = ahora;
+                    sonar(l, p, net.minecraft.sounds.SoundEvent.createVariableRangeEvent(
+                            new net.minecraft.resources.ResourceLocation(com.coleccionista.Coleccionista.MODID, "elevador_llega")), 0.45F, 1F);
                 }
-                sonar(l, p, abre ? SoundEvents.PISTON_EXTEND : SoundEvents.PISTON_CONTRACT, 0.35F, 0.55F);
+                if (ahora - ultimoMotor > 10) {
+                    ultimoMotor = ahora;
+                    sonar(l, p, abre ? SoundEvents.PISTON_EXTEND : SoundEvents.PISTON_CONTRACT, 0.35F, 0.55F);
+                }
             } else {
                 // arranca: el pestillo y el chirrido del riel
                 sonar(l, p, abre ? SoundEvents.IRON_DOOR_OPEN : SoundEvents.IRON_DOOR_CLOSE, 0.9F, 0.55F);

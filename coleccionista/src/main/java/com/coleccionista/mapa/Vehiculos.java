@@ -10,9 +10,10 @@ package com.coleccionista.mapa;
  */
 public final class Vehiculos {
     /** El autobús del Coleccionista por dentro: 5 de ancho, 3 de alto y 13 de largo (el chofer y la pantalla van al frente). */
-    public static final int BUS_ANCHO = 5, BUS_ALTO = 3, BUS_LARGO = 13;
+    // (2-dic: 18 de largo, antes 13, para que quepan sentadas las 30 piezas a los lados)
+    public static final int BUS_ANCHO = 5, BUS_ALTO = 3, BUS_LARGO = 18;
     /** Las dos hojas de la puerta del autobús (del lado i = BUS_ANCHO, cerca del frente). */
-    public static final int BUS_PUERTA_K = 9;
+    public static final int BUS_PUERTA_K = BUS_LARGO - 4;
     private static final String C = "coleccionista:";
 
     private Vehiculos() {
@@ -61,14 +62,22 @@ public final class Vehiculos {
         p.letrero(m.b(2, l + 1)[0], y + 3, m.b(2, l + 1)[1], "", m.f("south"), "gold", "LA COLECCIÓN", "Ruta 13");
         int[] pl = m.b(a + 1, 4);
         p.texto(pl[0], y + 2, pl[1], "placa", m.f("east"), 0xD9C38A, "TRANSPORTES", "DEL", "COLECCIONISTA");
-        // adentro: asientos a los dos lados (mirando al frente), el pasillo con su tapete y las agarraderas
-        for (int k = 0; k <= l - 5; k++) {
-            m.set(p, 0, y + 1, k, C + "asiento_bus[facing=south]");
-            if (k < kp - 1) {
-                m.set(p, a - 1, y + 1, k, C + "asiento_bus[facing=south]");
-            }
+        // adentro (2-dic, Axelis: "que todos estuvieran sentados a los lados"): una fila de asientos pegada a cada lado, mirando al pasillo,
+        // y al fondo una banca de 3 mirando al frente; cada asiento tiene su marca (ahí el evento pone una silla invisible para sentarse)
+        int n = 0;
+        for (int k = 0; k <= l - 4; k++) {
+            m.set(p, 0, y + 1, k, C + "asiento_bus[facing=east]");
+            m.marca(p, id + ".asiento." + n++, 0, y + 1, k, 270);
         }
-        for (int k = 0; k <= l - 2; k++) {
+        for (int k = 0; k <= kp - 2; k++) {
+            m.set(p, a - 1, y + 1, k, C + "asiento_bus[facing=west]");
+            m.marca(p, id + ".asiento." + n++, a - 1, y + 1, k, 90);
+        }
+        for (int i = 1; i <= a - 2; i++) {
+            m.set(p, i, y + 1, 0, C + "asiento_bus[facing=south]");
+            m.marca(p, id + ".asiento." + n++, i, y + 1, 0, 0);
+        }
+        for (int k = 1; k <= l - 2; k++) {
             m.set(p, 2, y + 1, k, C + "alfombra_negra");
             if (k % 2 == 0 && k <= l - 3) {
                 m.set(p, 1, y + 3, k, C + "cadena");
@@ -105,15 +114,15 @@ public final class Vehiculos {
         if (alto == 3) {
             return C + "carroceria_crema";
         }
-        // la fila de las ventanas
+        // la fila de las ventanas (2-dic: con las cortinas de terciopelo corridas; así no se ve que afuera nada se mueve)
         if (lado) {
             boolean poste = frente || atras || k % 3 == 2;
-            return poste ? C + "carroceria" : C + "vidrio_sucio";
+            return poste ? C + "carroceria" : C + "telon";
         }
         if (frente) {
-            return C + "vidrio_sucio";
+            return C + "telon";
         }
-        return i >= 1 && i <= BUS_ANCHO - 2 ? C + "vidrio_sucio" : C + "carroceria";
+        return i >= 1 && i <= BUS_ANCHO - 2 ? C + "telon" : C + "carroceria";
     }
 
     /** Una cabina de un pasillo (elevador o vagón): 3 de ancho, 3 de fondo; las dos van espalda con espalda en el pasillo de 3. */

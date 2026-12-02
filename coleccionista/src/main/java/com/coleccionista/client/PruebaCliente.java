@@ -374,7 +374,7 @@ final class PruebaCliente {
                 "el tapete va a ras del piso (no un bloque arriba)"));
         t.add("saltar a formar", 600, () -> t.cmd("evento capitulo1 formar"));
         foto(t, "c1_53_ascensores", 4500, () -> t.lookFrom(86.5, -60, 40.5, 86.5, -59, 29));
-        t.add("hay objetivo", 100, () -> t.check(ObjetivoCliente.hay(), "el indicador de «ir acá» apunta a un ascensor"));
+        t.add("sin objetivo", 100, () -> t.check(!ObjetivoCliente.hay(), "al formar equipos no se marca ningún ascensor (sirven todos)"));
         t.add("al ascensor", 200, () -> t.lookFrom(86.5, -60, 27.5, 86.5, -59.5, 31));
         foto(t, "c1_54_ascensor_listo", 1800, () -> {
         });
@@ -1448,18 +1448,22 @@ final class PruebaCliente {
         // la casa está en (720, -61, 430) (local + eso = mundo): el pasillo de la cripta en x 743..750 y z 368..381 (sus puertas en z 382),
         // el vestíbulo en x 737..756 y z 431..452 (pies en y -53), la jaula al fondo (reja en z 447) y la pantalla arriba de ella
         // la cochera del teatro (theater local + (-80, -61, 430)): el autobús con la puerta abierta; los bots ya subieron, yo subo y arranca
+        t.add("autobús corto", 100, () -> t.cmd("evento mascota autobus 24"));
         t.waitFor("cap2: al autobús", 30000, () -> !"".equals(MascotaCliente.fase()) && !"NADA".equals(MascotaCliente.fase()));
         foto(t, "c2_00_cochera", 1500, () -> {
             t.cmd("gamemode adventure @a");
             t.lookFrom(-18.5, -60, 459.5, -10.5, -58.6, 467.0);
         });
         t.add("cochera: puerta del autobús", 100, () -> {
-            var st = Minecraft.getInstance().level.getBlockState(new net.minecraft.core.BlockPos(-11, -60, 468));
+            var st = Minecraft.getInstance().level.getBlockState(new net.minecraft.core.BlockPos(-9, -60, 468));
             t.check(st.getBlock() instanceof net.minecraft.world.level.block.DoorBlock && st.getValue(net.minecraft.world.level.block.DoorBlock.OPEN),
                     "el autobús espera con la puerta abierta");
         });
         t.add("subir al autobús", 3500, () -> t.lookFrom(-15.5, -60, 471.5, -7.0, -58.4, 471.5));
-        foto(t, "c2_00b_autobus", 2500, () -> t.check(ViajeCliente.viaje("AUTOBUS"), "voy en el autobús"));
+        foto(t, "c2_00b_autobus", 2500, () -> {
+            t.check(ViajeCliente.viaje("AUTOBUS"), "voy en el autobús");
+            t.check(Minecraft.getInstance().player.getVehicle() != null, "voy sentado en un asiento del autobús");
+        });
         t.waitFor("cap2: a la parada", 45000, () -> "LLEGANDO".equals(MascotaCliente.fase()) || "HABLANDO".equals(MascotaCliente.fase()));
         // (la puerta se abre en el mismo instante en que llega; al cliente le toma unos ticks enterarse)
         t.waitFor("en la parada se abre la puerta del autobús frente a la reja", 5000, () -> {

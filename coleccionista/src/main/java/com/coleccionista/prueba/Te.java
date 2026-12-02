@@ -293,7 +293,7 @@ public final class Te {
         }
         puertas(s, "pas_te", false);
         crearSofa(s);
-        Escena.presentacion(s, "VI", MOD + ".te.titulo", MOD + ".te.lema");
+        Escena.presentacion(s, "VII", MOD + ".te.titulo", MOD + ".te.lema");
         Pantallas.soloGrande(s, true);
         Pantallas.hablar(s, "te", () -> empezarParejas(s));
         Evento.get(s).prueba(s, PRUEBA);

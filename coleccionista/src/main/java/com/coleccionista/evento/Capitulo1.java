@@ -313,8 +313,9 @@ public final class Capitulo1 {
                 for (Entity e : l2) {
                     if (e instanceof ServerPlayer sp) {
                         Plat.msg(sp, Component.translatable(MOD + ".cap1.bajan", seg).withStyle(ChatFormatting.RED), true);
-                        if (now % 20 == 0) {
-                            sp.playNotifySound(SoundEvents.NOTE_BLOCK_HAT.get(), SoundSource.MASTER, 1F, 0.7F);
+                        // (2-dic) antes sonaba un "tin" agudo cada segundo: ahora un golpecito grave y suave, solo los últimos 5 segundos
+                        if (now % 20 == 0 && seg <= 5) {
+                            sp.playNotifySound(SoundEvents.NOTE_BLOCK_BASEDRUM.get(), SoundSource.MASTER, 0.35F, 0.6F);
                         }
                     }
                 }

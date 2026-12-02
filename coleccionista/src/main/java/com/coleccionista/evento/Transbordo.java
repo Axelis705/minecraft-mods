@@ -56,6 +56,13 @@ public final class Transbordo {
     }
     /** Cuánto espera a que suban todos antes de irse de todos modos (los de afuera suben solos). */
     public static int esperaAbordar = 1200;
+    /**
+     * Cuánto dura el viaje del autobús, en segundos (2-dic, Axelis: "unos minutos para que vayan platicando"; antes 23 s). El organizador
+     * lo cambia con {@code /evento mascota autobus <segundos>}.
+     */
+    public static int segundosAutobus = 120;
+    /** Las sillas invisibles de los asientos del autobús (para sentarse; viajan con quien va sentado). */
+    private static final List<Silla> asientos = new ArrayList<>();
 
     private enum Fase { NADA, ABORDAR, VIAJE }
 
@@ -102,6 +109,7 @@ public final class Transbordo {
             Coleccionista.LOGGER.info("COLECCIONISTA_TRANSBORDO abre {}", v.id());
             return;
         }
+        ponerAsientos(s, v);
         BlockPos c = Complejo.pos(s, v.id().equals("autobus") ? "vit.antesala" : v.sale() + ".subir");
         int n = 0;
         for (Entity e : vivos(s)) {
@@ -113,7 +121,14 @@ public final class Transbordo {
         Coleccionista.LOGGER.info("COLECCIONISTA_TRANSBORDO abordar {}", v.id());
     }
 
+    /** Cuándo dice el Coleccionista "ya casi llegamos" (-1: ya lo dijo o no toca). */
+    private static long casiEn = -1;
+
     private static void tick(MinecraftServer s) {
+        if (fase == Fase.VIAJE && casiEn >= 0 && s.overworld().getGameTime() >= casiEn && !Pantallas.ocupado()) {
+            casiEn = -1;
+            Pantallas.hablar(s, "autobus_llega", null);
+        }
         if (fase != Fase.ABORDAR || activo == null) {
             return;
         }
@@ -201,10 +216,13 @@ public final class Transbordo {
         }
         fase = Fase.VIAJE;
         luces(s, v, false);
+        sentar(s, todos);
         Runnable fin = alLlegar;
-        boolean ok = Cabina.viajar(s, v.sale(), v.llega(), v.tipo(), v.viaje(), v.ancho(), v.alto(), v.largo(), todos, () -> {
+        int dura = v == AUTOBUS ? segundosAutobus * 20 : v.viaje();
+        boolean ok = Cabina.viajar(s, v.sale(), v.llega(), v.tipo(), dura, v.ancho(), v.alto(), v.largo(), todos, new ArrayList<>(asientos), () -> {
             fase = Fase.NADA;
             activo = null;
+            quitarAsientos();
             luces(s, v, true);
             Coleccionista.LOGGER.info("COLECCIONISTA_TRANSBORDO llega {}", v.id());
             if (fin != null) {
@@ -214,6 +232,7 @@ public final class Transbordo {
         if (!ok) {
             fase = Fase.NADA;
             activo = null;
+            quitarAsientos();
             if (fin != null) {
                 fin.run();
             }
@@ -222,8 +241,62 @@ public final class Transbordo {
         if (v.guion() != null) {
             Pantallas.soloGrande(s, true);
             Pantallas.hablar(s, v.guion(), null);
+            // y unos 15 s antes de llegar: "ya casi llegamos"
+            casiEn = v == AUTOBUS ? s.overworld().getGameTime() + dura - 300 : -1;
         }
         Coleccionista.LOGGER.info("COLECCIONISTA_TRANSBORDO sale {} van={}", v.id(), todos.size());
+    }
+
+    /** Una silla invisible en cada asiento del vehículo (clic derecho para sentarse; al arrancar se sienta a quien siga parado). */
+    private static void ponerAsientos(MinecraftServer s, Vehiculo v) {
+        quitarAsientos();
+        ServerLevel l = s.overworld();
+        for (int n = 0; n < 64; n++) {
+            String m = v.sale() + ".asiento." + n;
+            BlockPos b = Complejo.pos(s, m);
+            Silla si = b == null ? null : com.coleccionista.registry.ModRegistry.SILLA.get().create(l);
+            if (si == null) {
+                break;
+            }
+            float yaw = Complejo.yaw(m);
+            si.moveTo(b.getX() + 0.5, b.getY(), b.getZ() + 0.5, yaw, 0F);
+            si.setYHeadRot(yaw);
+            si.grupo = "bus";
+            si.oculta(true);
+            l.addFreshEntity(si);
+            asientos.add(si);
+        }
+    }
+
+    /** Al arrancar: quien siga parado se sienta en el asiento libre más cercano (si alcanzan). */
+    private static void sentar(MinecraftServer s, List<Entity> todos) {
+        for (Entity e : todos) {
+            if (!e.isAlive() || e.getVehicle() instanceof Silla) {
+                continue;
+            }
+            Silla mejor = null;
+            double dm = Double.MAX_VALUE;
+            for (Silla si : asientos) {
+                if (si.isAlive() && !si.isVehicle() && si.distanceToSqr(e) < dm) {
+                    dm = si.distanceToSqr(e);
+                    mejor = si;
+                }
+            }
+            if (mejor == null) {
+                return;
+            }
+            e.stopRiding();
+            e.startRiding(mejor, true);
+        }
+    }
+
+    /** Se quitan las sillas invisibles (y se levanta quien iba sentado). */
+    private static void quitarAsientos() {
+        for (Silla si : asientos) {
+            si.ejectPassengers();
+            si.discard();
+        }
+        asientos.clear();
     }
 
     /** Sube a alguien al vehículo: a un lugar del pasillo (en fila, de atrás hacia adelante), mirando al frente. */
@@ -310,6 +383,8 @@ public final class Transbordo {
     }
 
     public static void reiniciar(MinecraftServer s) {
+        quitarAsientos();
+        casiEn = -1;
         if (activo != null) {
             luces(s, activo, true);
         }

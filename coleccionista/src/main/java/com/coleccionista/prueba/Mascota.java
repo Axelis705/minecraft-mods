@@ -146,6 +146,7 @@ public final class Mascota {
             }
             Pruebas.cerrarOtras(s, "mascota");
             reiniciarCasa(s);
+            Evento.get(s).sinEquipos(s);
             fase = Fase.AUTOBUS;
             desde = s.overworld().getGameTime();
             Evento ev = Evento.get(s);
@@ -169,6 +170,7 @@ public final class Mascota {
         Evento ev = Evento.get(s);
         Pruebas.cerrarOtras(s, "mascota");
         reiniciarCasa(s);
+        ev.sinEquipos(s);
         List<Entity> van = new ArrayList<>();
         BlockPos o = Complejo.pos(s, "cab.pas_tea.origen");
         for (Pieza p : ev.vivos()) {
@@ -495,7 +497,7 @@ public final class Mascota {
         puertasPasillo(s, false);
         // el telón tapa la jaula mientras habla (29-nov-2026: que no se vea hasta que empiece)
         telon(s, true);
-        Escena.presentacion(s, "II", MOD + ".man.titulo", MOD + ".man.lema");
+        Escena.presentacion(s, "III", MOD + ".man.titulo", MOD + ".man.lema");
         Pantallas.soloGrande(s, true);
         Pantallas.hablar(s, "mansion", () -> esconder(s));
         Evento.get(s).prueba(s, PRUEBA);
@@ -509,8 +511,7 @@ public final class Mascota {
         }
         fase = Fase.ESCONDER;
         desde = s.overworld().getGameTime();
-        // se sube el telón: ahí está la jaula
-        subeTelon = desde;
+        // (2-dic, Axelis: "no tiene sentido ver la jaula vacía") el telón sigue abajo mientras se esconden: se sube hasta que sale Cascabel
         Evento ev = Evento.get(s);
         ev.reloj(s, segundosEsconder);
         Pantallas.modo(s, "texto", Component.translatable(MOD + ".man.pantalla.esconder").getString());
@@ -577,9 +578,14 @@ public final class Mascota {
             Pantallas.callar(s);
         }
         fase = Fase.CAZA;
-        // (por si se saltó el esconderse: el telón ya no estorba)
-        telon(s, false);
         desde = s.overworld().getGameTime();
+        // Cascabel ya está en la jaula: ahora se sube el telón (fila por fila) y, ya arriba, se abre la reja
+        if (bajoTelon.isEmpty()) {
+            abrirEn = desde;
+        } else {
+            subeTelon = desde;
+            abrirEn = desde + Mansion.REJA_ALTO * 4L + 12;
+        }
         Evento ev = Evento.get(s);
         ServerPlayer p = quien(s);
         BlockPos j = Complejo.pos(s, "man.jaula");
@@ -601,6 +607,19 @@ public final class Mascota {
             Coleccionista.LOGGER.info("COLECCIONISTA_MASCOTA sin_cazador");
             Anuncio.organizadores(s, Component.translatable(MOD + ".man.sin_cazador"));
         }
+        enviar(s);
+        return true;
+    }
+
+    /** Cuándo se abre la reja (ya con el telón arriba y Cascabel adentro); -1: ya se abrió. */
+    private static long abrirEn = -1;
+
+    /** El telón ya subió: se abre la reja de golpe y empieza la cacería. */
+    private static void abrirJaula(MinecraftServer s) {
+        abrirEn = -1;
+        telon(s, false);
+        Evento ev = Evento.get(s);
+        desde = s.overworld().getGameTime();
         reja(s, false);
         ev.reloj(s, segundosCazar);
         Pantallas.hablar(s, "mansion_suelta", null);
@@ -615,7 +634,6 @@ public final class Mascota {
             Fx.shake(sp, 0.7F, 14);
         }
         enviar(s);
-        return true;
     }
 
     /** Detrás de la reja (en lo oscuro) algo grande ruge y la sacude. */
@@ -919,6 +937,14 @@ public final class Mascota {
                 }
             }
             case CAZA -> {
+                if (abrirEn >= 0) {
+                    if (subeTelon >= 0) {
+                        subirTelon(s, now);
+                    }
+                    if (now >= abrirEn) {
+                        abrirJaula(s);
+                    }
+                }
                 comiendoTick(s, now);
                 ServerPlayer p = cazador == null ? null : s.getPlayerList().getPlayer(cazador);
                 if (p != null) {
@@ -1094,6 +1120,7 @@ public final class Mascota {
 
     /** Deja la casa como nueva: la reja cerrada, las puertas del pasillo cerradas. */
     private static void reiniciarCasa(MinecraftServer s) {
+        abrirEn = -1;
         if (!Complejo.construido(s, "mansion")) {
             return;
         }
