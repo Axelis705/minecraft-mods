@@ -1654,6 +1654,8 @@
   "coleccionista.des.sin_ganador": "For the ending there must be exactly one piece alive (there are %s).",
   "coleccionista.des.soltar": "Move to release the camera",
   "coleccionista.des.fin": "THE END",
+  "coleccionista.des.post": "%s walked out the door… but nobody leaves the collection. Now they are in a display case.",
+  "coleccionista.des.despues": "The collection is over. You can all hang out and talk here.",
   "coleccionista.des.creditos.el": "THE",
   "coleccionista.des.creditos.titulo": "COLLECTOR",
   "coleccionista.des.creditos.evento": "An event by Axelis",

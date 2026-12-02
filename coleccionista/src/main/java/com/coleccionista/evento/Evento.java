@@ -181,9 +181,15 @@ public final class Evento {
         cambio(s);
     }
 
+    /**
+     * (2-dic-2026, Axelis: "cuando termine todo, que todos aparezcamos en aventura y podamos platicar") después del FIN: ya nadie es
+     * fantasma (todos se ven, se oyen y escriben juntos), aunque la colección (quién cayó y dónde) se queda igual.
+     */
+    public static boolean fiesta;
+
     public boolean esFantasma(UUID id) {
         Pieza p = piezas.get(id);
-        return p != null && !p.vivo();
+        return !fiesta && p != null && !p.vivo();
     }
 
     /** La entidad de una pieza: el jugador conectado o el bot (null si no está en el mundo). */
@@ -421,6 +427,7 @@ public final class Evento {
 
     /** Borra todo el evento (vuelve a todos al juego normal). */
     public void reiniciar(MinecraftServer s) {
+        fiesta = false;
         Pausa.congelar(s, this, false);
         Decision.reiniciar(s);
         for (Pieza p : new ArrayList<>(piezas.values())) {
@@ -583,6 +590,7 @@ public final class Evento {
         t.putBoolean("chatCerrado", chatCerrado);
         t.putBoolean("autoInscribir", autoInscribir);
         t.putBoolean("pocos", pocos);
+        t.putBoolean("fiesta", fiesta);
         ListTag l = new ListTag();
         int vivos = 0;
         for (Pieza p : piezas.values()) {

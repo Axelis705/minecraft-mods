@@ -107,7 +107,8 @@ public final class Voz {
         Set<UUID> vivos = new HashSet<>(), fantasmas = new HashSet<>(), org = new HashSet<>();
         for (Pieza p : ev.piezas()) {
             if (!p.bot) {
-                (p.vivo() ? vivos : fantasmas).add(p.id);
+                // (después del FIN todos platican juntos)
+                (p.vivo() || Evento.fiesta ? vivos : fantasmas).add(p.id);
             }
         }
         for (var sp : s.getPlayerList().getPlayers()) {

@@ -408,6 +408,16 @@ public final class DesenlaceCliente {
             if ("POST".equals(fase) || "FIN".equals(fase)) {
                 Espera.subtituloCine(g, w, h, barra);
             }
+            // (2-dic-2026, Axelis: no se entendía por qué el ganador está en la vitrina) arriba, en la franja: quién es y qué pasó
+            if ("POST".equals(fase)) {
+                float tp = (System.currentTimeMillis() - desde) / 1000F;
+                float a = suave((tp - 3F) / 1.2F);
+                String nom = estado.getString("nombre");
+                if (a > 0.01F && !nom.isEmpty()) {
+                    String s = Component.translatable(MOD + ".des.post", nom).getString();
+                    g.drawString(f, s, w / 2 - f.width(s) / 2, barra / 2 - 4, Ui.alpha(0xFFEFE3CC, a), false);
+                }
+            }
         }
         if (blanco > 0.003F) {
             g.fill(0, 0, w, h, Ui.alpha(0xFFFFFDF6, Math.min(1, blanco)));

@@ -262,6 +262,41 @@ public final class Desenlace {
         Coleccionista.LOGGER.info("COLECCIONISTA_DESENLACE fin");
     }
 
+    /**
+     * Ya acabó todo: todos (también los que cayeron) en modo aventura, juntos en la sala de la mesa de juego, oyéndose y viéndose, para
+     * platicar. La vitrina con el ganador se queda.
+     */
+    private static void despues(MinecraftServer s) {
+        Evento ev = Evento.get(s);
+        Evento.fiesta = true;
+        com.coleccionista.voz.Voz.juntar();
+        com.coleccionista.voz.Voz.mudos(java.util.Set.of());
+        BlockPos v = Complejo.pos(s, "v21.vitrina");
+        ServerLevel l = s.overworld();
+        int i = 0;
+        for (ServerPlayer sp : s.getPlayerList().getPlayers()) {
+            if (sp.isSpectator() || sp.gameMode.getGameModeForPlayer() == GameType.SURVIVAL) {
+                sp.setGameMode(GameType.ADVENTURE);
+            }
+            sp.removeAllEffects();
+            sp.setHealth(sp.getMaxHealth());
+            if (v != null) {
+                double x = v.getX() + 0.5 + (i % 6) - 2.5, z = v.getZ() + 9.5 + (i / 6) * 1.2;
+                sp.teleportTo(l, x, v.getY() - 1, z, 180F, 0F);
+            }
+            i++;
+        }
+        for (Pieza p : ev.piezas()) {
+            if (p.bot && Evento.entidad(s, p) instanceof com.coleccionista.bot.PiezaBot b) {
+                b.fantasma(false);
+            }
+        }
+        com.coleccionista.voz.Voz.actualizar(s);
+        ev.cambio(s);
+        Anuncio.todos(s, Component.translatable(MOD + ".des.despues").withStyle(net.minecraft.ChatFormatting.GOLD));
+        Coleccionista.LOGGER.info("COLECCIONISTA_DESENLACE despues todos={}", i);
+    }
+
     private static void luzVitrina(MinecraftServer s, boolean prender) {
         BlockPos p = Complejo.pos(s, "v21.vitrina.luz");
         if (p == null) {
@@ -311,6 +346,7 @@ public final class Desenlace {
                 if (dt >= T_FIN) {
                     fase = Fase.NADA;
                     enviar(s);
+                    despues(s);
                 }
             }
             default -> {

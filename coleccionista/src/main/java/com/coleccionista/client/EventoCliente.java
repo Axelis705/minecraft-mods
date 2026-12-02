@@ -142,7 +142,7 @@ public final class EventoCliente {
 
     public static boolean esFantasma(UUID id) {
         CompoundTag p = PIEZAS.get(id);
-        return p != null && !vivo(p);
+        return p != null && !vivo(p) && !Nbt.b(estado, "fiesta");
     }
 
     public static boolean soyOrganizador() {

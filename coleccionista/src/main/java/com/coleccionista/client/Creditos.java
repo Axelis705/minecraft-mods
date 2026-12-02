@@ -50,6 +50,21 @@ public class Creditos extends Screen {
         armar(piezas, ganador);
     }
 
+    private static final net.minecraft.resources.ResourceLocation LOGO = new net.minecraft.resources.ResourceLocation(MOD,
+            "textures/gui/logo_axelis.png");
+
+    /** El logo de Axelis (960 x 212), de 180 de ancho, centrado en cx, con su transparencia. */
+    private static void logo(GuiGraphics g, int cx, int y, float a) {
+        if (a <= 0.01F) {
+            return;
+        }
+        int w = 180, h = 40;
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(0.94F, 0.89F, 0.8F, a);
+        g.blit(LOGO, cx - w / 2, y, w, h, 0F, 0F, 960, 212, 960, 212);
+        com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
+    }
+
     private static String tr(String k, Object... a) {
         return Component.translatable(MOD + ".des.creditos." + k, a).getString();
     }
@@ -139,7 +154,8 @@ public class Creditos extends Screen {
         }
         // hecho por
         renglones.add(new Renglon(18, (g, f, cx, y, a) -> espaciado(g, f, tr("hecho"), cx, y, 1.0F, GRIS, a)));
-        renglones.add(new Renglon(36, (g, f, cx, y, a) -> espaciado(g, f, tr("axelis"), cx, y, 3.0F, CREMA, a)));
+        // (2-dic-2026, Axelis: "en los créditos pon mi logo") el logo (la A con el diamante y AXELIS), en blanco
+        renglones.add(new Renglon(56, (g, f, cx, y, a) -> logo(g, cx, y, a)));
         renglones.add(new Renglon(14, (g, f, cx, y, a) -> linea(g, cx, y + 4, 60, a)));
         renglones.add(new Renglon(14, (g, f, cx, y, a) -> texto(g, f, tr("idea"), cx, y, 1.0F, 0xFFB8A888, a)));
         renglones.add(new Renglon(14, (g, f, cx, y, a) -> texto(g, f, tr("organizacion"), cx, y, 1.0F, 0xFFB8A888, a)));
@@ -152,6 +168,12 @@ public class Creditos extends Screen {
 
     @Override
     public boolean isPauseScreen() {
+        return false;
+    }
+
+    /** (2-dic-2026, Axelis: "no quiero que nadie salte los créditos") Esc no los cierra. */
+    @Override
+    public boolean shouldCloseOnEsc() {
         return false;
     }
 

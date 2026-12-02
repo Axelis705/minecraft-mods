@@ -64,8 +64,9 @@ def modelo():
     # las correas (arcos de latón sobre el brazo; la bisagra en la orilla de abajo de un lado: se abren girando)
     for nombre, z in (('correa_a', 3.4), ('correa_b', -2.9)):
         hueso(nombre, 'base', (0, 4.3, z + 0.6))
-        cubo(nombre, (-3.0, 4.3, z), (0.8, 4.2, 1.2), 'laton')
-        cubo(nombre, (2.2, 4.3, z), (0.8, 4.2, 1.2), 'laton')
+        # (2-dic-2026: los lados llegaban hasta dentro del arco y sus caras se encimaban con las de él: parpadeaban) ahora llegan justo abajo
+        cubo(nombre, (-3.0, 4.3, z), (0.8, 4.0, 1.2), 'laton')
+        cubo(nombre, (2.2, 4.3, z), (0.8, 4.0, 1.2), 'laton')
         cubo(nombre, (-3.0, 8.3, z), (6.0, 0.8, 1.2), 'laton')
         cubo(nombre, (-0.5, 8.7, z - 0.1), (1.0, 0.6, 1.4), 'remache')
     # la guillotina (arriba, lista para caer a la mitad del brazo)

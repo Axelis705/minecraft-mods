@@ -1654,6 +1654,8 @@
   "coleccionista.des.sin_ganador": "Para el desenlace tiene que quedar una sola pieza viva (hay %s).",
   "coleccionista.des.soltar": "Muévete para soltar la cámara",
   "coleccionista.des.fin": "FIN",
+  "coleccionista.des.post": "%s salió por la puerta… pero nadie sale de la colección. Ahora está en su vitrina.",
+  "coleccionista.des.despues": "Se acabó la colección. Ya pueden platicar todos juntos aquí.",
   "coleccionista.des.creditos.el": "EL",
   "coleccionista.des.creditos.titulo": "COLECCIONISTA",
   "coleccionista.des.creditos.evento": "Un evento de Axelis",
