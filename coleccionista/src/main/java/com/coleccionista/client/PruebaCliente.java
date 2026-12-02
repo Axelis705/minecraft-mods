@@ -374,11 +374,12 @@ final class PruebaCliente {
         t.add("piso", 100, () -> t.check(!Minecraft.getInstance().level.getBlockState(new net.minecraft.core.BlockPos(80, -60, 48)).is(
                 net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("coleccionista", "tapete_rojo"))),
                 "el tapete va a ras del piso (no un bloque arriba)"));
-        // (2-dic) primero me subo yo al ascensor 1 y luego se forman (los bots llenan primero los ascensores donde hay alguien solo); me
-        // pongo al fondo de la cabina (z 25.5): en z 27.5 está la puerta, que sigue cerrada, y me ahogaba adentro de ella
-        t.add("al ascensor", 300, () -> t.lookFrom(86.5, -60, 25.5, 86.5, -59.5, 31));
-        t.add("saltar a formar", 600, () -> t.cmd("evento capitulo1 formar"));
-        foto(t, "c1_53_ascensores", 1500, () -> mirarA(86.5, -59, 40.5));
+        // (2-dic) primero me subo yo al ascensor 1 y luego se forman (los bots llenan primero los ascensores donde hay alguien solo). Los
+        // ascensores de equipo están en la sala de los equipos (zona en x 300, z -200): el 1 por dentro va de x 312 a 315 y de z -174 a
+        // -172 (la puerta en z -171, que sigue cerrada); me pongo en medio, mirando a la sala
+        t.add("al ascensor", 300, () -> t.lookFrom(313.5, -60, -172.5, 313.5, -59.5, -165));
+        t.add("saltar a formar", 1500, () -> t.cmd("evento capitulo1 formar"));
+        foto(t, "c1_53_ascensores", 1500, () -> mirarA(313.5, -59, -160));
         t.add("sin objetivo", 100, () -> t.check(!ObjetivoCliente.hay(), "al formar equipos no se marca ningún ascensor (sirven todos)"));
         foto(t, "c1_54_ascensor_listo", 1800, () -> {
         });
