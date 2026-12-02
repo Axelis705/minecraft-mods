@@ -1801,13 +1801,17 @@ public final class Te {
 
     /** El duelo del cuarto donde está alguien que no juega (a menos de 9 bloques de su mesa), o null. */
     private static Duelo cuartoCerca(MinecraftServer s, ServerPlayer sp) {
+        Duelo mejor = null;
+        double dm = 9 * 9;
         for (Duelo d : duelos) {
             BlockPos m = Complejo.pos(s, "tec." + d.k + ".mesa");
-            if (m != null && sp.distanceToSqr(m.getX() + 0.5, m.getY(), m.getZ() + 0.5) < 9 * 9) {
-                return d;
+            double dd = m == null ? Double.MAX_VALUE : sp.distanceToSqr(m.getX() + 0.5, m.getY(), m.getZ() + 0.5);
+            if (dd < dm) {
+                dm = dd;
+                mejor = d;
             }
         }
-        return null;
+        return mejor;
     }
 
     /** Lo de cada pieza: de qué lado de la mesa está, si tiene que elegir jugada o cáliz, y la cámara cuando bebe. */
