@@ -88,7 +88,7 @@ public final class RhythmGame extends SkillGame {
             if (n.result < 0 && n.t + GOOD < now) {
                 n.result = 0.0;
                 combo = 0;
-                pops.add(new Pop(n.t + GOOD, "Fallo", 0.0));
+                pops.add(new Pop(n.t + GOOD, "pop.miss", 0.0));
             }
         }
     }
@@ -123,14 +123,14 @@ public final class RhythmGame extends SkillGame {
             // pulsar al aire resta un poco y rompe el combo
             penalty += 0.25;
             combo = 0;
-            pop("¡Sin nota!", 0.0);
+            pop("pop.no_note", 0.0);
             return;
         }
         double v = bd <= PERFECT ? 1.0 : bd <= GREAT ? 0.55 : 0.25;
         best.result = v;
         combo++;
         bestCombo = Math.max(bestCombo, combo);
-        pop(v >= 1.0 ? "¡PERFECTO!" : v >= 0.6 ? "¡Genial!" : "Bien", v);
+        pop(v >= 1.0 ? "pop.perfect" : v >= 0.6 ? "pop.great" : "pop.good", v);
     }
 
     @Override

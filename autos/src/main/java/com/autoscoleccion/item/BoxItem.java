@@ -1,5 +1,6 @@
 package com.autoscoleccion.item;
 
+import com.autoscoleccion.T;
 import com.autoscoleccion.game.Boxes;
 import com.autoscoleccion.game.CarDef;
 import com.autoscoleccion.game.Cars;
@@ -32,7 +33,7 @@ public class BoxItem extends Item {
 
     @Override
     public Component getName(ItemStack stack) {
-        return Component.literal("Caja " + Boxes.NAME[box]).withStyle(Style.EMPTY.withColor(TextColor.fromRgb(Boxes.COLOR[box])).withBold(box == 2));
+        return T.c("box_item", Boxes.nameC(box)).withStyle(Style.EMPTY.withColor(TextColor.fromRgb(Boxes.COLOR[box])).withBold(box == 2));
     }
 
     @Override
@@ -46,7 +47,7 @@ public class BoxItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> tip, TooltipFlag flag) {
-        tip.add(Component.literal(Boxes.TAGLINE[box] + " · " + Boxes.size(box) + " autos posibles").withStyle(ChatFormatting.GRAY));
+        tip.add(T.c("tip.box", T.c("box." + box + ".tagline"), Boxes.size(box)).withStyle(ChatFormatting.GRAY));
         for (Rarity r : Rarity.values()) {
             double p = 0;
             for (CarDef c : Cars.all()) {
@@ -55,10 +56,10 @@ public class BoxItem extends Item {
                 }
             }
             if (p > 0) {
-                tip.add(Component.literal(String.format(Locale.ROOT, "  %s  %.1f%%", r.label, p * 100))
+                tip.add(Component.literal("  ").append(r.textC()).append(String.format(Locale.ROOT, "  %.1f%%", p * 100))
                         .withStyle(Style.EMPTY.withColor(TextColor.fromRgb(r.rgb))));
             }
         }
-        tip.add(Component.literal("Clic derecho para abrir").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+        tip.add(T.c("tip.open_box").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
     }
 }

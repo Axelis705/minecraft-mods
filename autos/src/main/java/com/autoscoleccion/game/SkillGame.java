@@ -1,5 +1,6 @@
 package com.autoscoleccion.game;
 
+import com.autoscoleccion.T;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -85,21 +86,30 @@ public abstract class SkillGame {
         pops.add(new Pop(now, text, value));
     }
 
-    /** Texto según lo bien que salió un intento (0 a 1). */
+    /** El nombre y las instrucciones del minijuego ya traducidos (solo en el cliente). */
+    public static String name(int type) {
+        return com.autoscoleccion.T.s("game." + type);
+    }
+
+    public static String howto(int type) {
+        return com.autoscoleccion.T.s("game." + type + ".howto");
+    }
+
+    /** Texto según lo bien que salió un intento (0 a 1): una clave de traducción ({@code pop.*}). */
     protected static String judge(double v) {
         if (v >= 0.92) {
-            return "¡PERFECTO!";
+            return "pop.perfect";
         }
         if (v >= 0.7) {
-            return "¡Genial!";
+            return "pop.great";
         }
         if (v >= 0.4) {
-            return "Bien";
+            return "pop.good";
         }
         if (v > 0.0) {
-            return "Justo";
+            return "pop.ok";
         }
-        return "Fallo";
+        return "pop.miss";
     }
 
     /**

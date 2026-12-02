@@ -105,7 +105,7 @@ public final class SequenceGame extends SkillGame {
             int deadline = roundStart + PREVIEW + limit[round];
             if (now >= deadline) {
                 result[round] = 0.38 * pos / seq[round].length;
-                pops.add(new Pop(deadline, "¡Sin tiempo!", result[round]));
+                pops.add(new Pop(deadline, "pop.no_time", result[round]));
                 endRound(deadline);
                 continue;
             }
@@ -142,7 +142,7 @@ public final class SequenceGame extends SkillGame {
         } else {
             failed = true;
             result[round] = 0.38 * pos / s.length;
-            pop("¡Error!", result[round]);
+            pop("pop.error", result[round]);
             endRound(t);
         }
     }

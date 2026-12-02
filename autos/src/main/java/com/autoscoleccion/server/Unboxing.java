@@ -1,5 +1,6 @@
 package com.autoscoleccion.server;
 
+import com.autoscoleccion.T;
 import com.autoscoleccion.game.Boxes;
 import com.autoscoleccion.game.CarDef;
 import com.autoscoleccion.game.Cars;
@@ -48,9 +49,9 @@ public final class Unboxing {
         AutosEvents.give(sp, AutosEvents.carStack(car));
         CarDef c = Cars.get(car);
         if (first && (c.rarity == Rarity.LEGENDARIO || c.rarity == Rarity.EPICO)) {
-            sp.getServer().getPlayerList().broadcastSystemMessage(Component.literal((c.rarity == Rarity.LEGENDARIO ? "§6" : "§d") + "✦ "
-                    + sp.getGameProfile().getName() + " consiguió el " + c.rarity.label.toLowerCase() + " §l" + c.name + "§r"
-                    + (c.rarity == Rarity.LEGENDARIO ? "§6" : "§d") + " para su colección."), false);
+            sp.getServer().getPlayerList().broadcastSystemMessage(T.c(c.rarity == Rarity.LEGENDARIO ? "msg.got_legendary" : "msg.got_epic", sp.getGameProfile().getName(),
+                    c.nameC().withStyle(net.minecraft.ChatFormatting.BOLD)).withStyle(c.rarity == Rarity.LEGENDARIO
+                    ? net.minecraft.ChatFormatting.GOLD : net.minecraft.ChatFormatting.LIGHT_PURPLE), false);
         }
         AutosNet.toPlayer(sp, new CollectionPacket(AutosData.counts(sp), false));
     }

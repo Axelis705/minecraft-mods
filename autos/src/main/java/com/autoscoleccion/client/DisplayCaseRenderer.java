@@ -72,7 +72,7 @@ public class DisplayCaseRenderer implements BlockEntityRenderer<DisplayCaseBlock
             // placa con el nombre al frente
             ps.pushPose();
             ps.translate(0, 1.55F / 16.0F, 7.06F / 16.0F);
-            String name = car.name;
+            String name = car.title();
             float s = Math.min(0.0085F, (12.0F / 16.0F) / Math.max(1, font.width(name)));
             ps.scale(s, -s, s);
             font.drawInBatch(name, -font.width(name) / 2.0F, -4, 0xFF000000 | car.rarity.rgb, false, ps.last().pose(), buf,

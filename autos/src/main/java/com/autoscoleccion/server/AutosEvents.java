@@ -1,5 +1,6 @@
 package com.autoscoleccion.server;
 
+import com.autoscoleccion.T;
 import com.autoscoleccion.AutosMod;
 import com.autoscoleccion.registry.ModItems;
 import net.minecraft.network.chat.Component;
@@ -19,7 +20,7 @@ public final class AutosEvents {
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         if (e.getEntity() instanceof ServerPlayer sp && AutosData.pendingCar(sp) >= 0) {
             Unboxing.claim(sp);
-            sp.sendSystemMessage(Component.literal("§eTe entregamos el auto de la caja que dejaste abierta."));
+            sp.sendSystemMessage(T.c("msg.pending_car"));
         }
     }
 

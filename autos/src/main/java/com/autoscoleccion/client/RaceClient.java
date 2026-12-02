@@ -1,5 +1,6 @@
 package com.autoscoleccion.client;
 
+import com.autoscoleccion.T;
 import com.autoscoleccion.AutosMod;
 import com.autoscoleccion.net.RaceStatePacket;
 import com.autoscoleccion.net.TrackInfoPacket;
@@ -79,19 +80,19 @@ public final class RaceClient {
         Gfx.begin(g, false);
         Gfx.round(cx - 110, 4, cx + 110, 34, 6, 0xC00B0B14);
         Gfx.end();
-        Gfx.text(g, mc.font, "Vuelta " + s.lap() + "/" + s.laps(), cx - 70, 10, 1.0F, 0xFFFFFFFF);
-        String place = s.place() + "º de " + s.total();
+        Gfx.text(g, mc.font, T.s("race.lap", s.lap(), s.laps()), cx - 70, 10, 1.0F, 0xFFFFFFFF);
+        String place = T.s("race.place", s.place(), s.total());
         Gfx.text(g, mc.font, place, cx, 9, 1.4F, s.place() == 1 ? 0xFFFFD34D : 0xFFFFFFFF);
         int ms = s.timeMs() + (s.phase() == 1 && !s.finished() ? (int) Math.min(250, now - stateAt) : 0);
         Gfx.text(g, mc.font, String.format("%d:%02d.%d", ms / 60000, (ms / 1000) % 60, (ms / 100) % 10), cx + 72, 10, 1.0F, 0xFF9AE6FF);
-        Gfx.text(g, mc.font, "Mini pista", cx, 24, 0.6F, 0x90FFFFFF);
+        Gfx.text(g, mc.font, T.s("screen.track"), cx, 24, 0.6F, 0x90FFFFFF);
         // tabla a la izquierda
         List<String> board = s.board();
         Gfx.begin(g, false);
         Gfx.round(4, 40, 128, 46 + board.size() * 10, 4, 0x900B0B14);
         Gfx.end();
         for (int i = 0; i < board.size(); i++) {
-            Gfx.textL(g, mc.font, board.get(i), 8, 44 + i * 10, 0.75F, i == s.me() ? 0xFFFFD34D : 0xFFE6E6F0);
+            Gfx.textL(g, mc.font, T.dec(board.get(i)), 8, 44 + i * 10, 0.75F, i == s.me() ? 0xFFFFD34D : 0xFFE6E6F0);
         }
         // cuenta regresiva
         if (s.phase() == 0) {
@@ -100,7 +101,7 @@ public final class RaceClient {
                 lastCount = secs;
                 Sfx.play("count", 1.0F, 0.9F);
             }
-            String txt = secs > 3 ? "¡Prepárate!" : String.valueOf(secs);
+            String txt = secs > 3 ? T.s("race.ready") : String.valueOf(secs);
             float pulse = 1.0F + 0.25F * ((s.timer() % 20) / 20.0F);
             Gfx.text(g, mc.font, txt, cx, H * 0.32F, 4.0F * pulse * (secs > 3 ? 0.6F : 1), secs <= 1 ? 0xFFFF5A5A : 0xFFFFD34D);
         } else if (s.phase() == 1 && lastCount > 0) {
@@ -108,19 +109,19 @@ public final class RaceClient {
             Sfx.play("go", 1.0F, 1.0F);
         }
         if (s.phase() == 1 && s.timeMs() < 1500 && !s.finished()) {
-            Gfx.text(g, mc.font, "¡YA!", cx, H * 0.32F, 4.5F, 0xFF6CFF8A);
+            Gfx.text(g, mc.font, T.s("go"), cx, H * 0.32F, 4.5F, 0xFF6CFF8A);
         }
         if (s.finished() && s.phase() == 1) {
-            Gfx.text(g, mc.font, "¡Llegaste " + s.place() + "º!", cx, H * 0.3F, 2.5F, s.place() == 1 ? 0xFFFFD34D : 0xFFFFFFFF);
-            Gfx.text(g, mc.font, "Esperando a los demás…", cx, H * 0.3F + 26, 0.9F, 0xC0FFFFFF);
+            Gfx.text(g, mc.font, T.s("race.finished", s.place()), cx, H * 0.3F, 2.5F, s.place() == 1 ? 0xFFFFD34D : 0xFFFFFFFF);
+            Gfx.text(g, mc.font, T.s("race.waiting"), cx, H * 0.3F + 26, 0.9F, 0xC0FFFFFF);
         }
         if (s.phase() == 2) {
             Gfx.begin(g, false);
             Gfx.round(cx - 120, H * 0.22F, cx + 120, H * 0.22F + 40 + board.size() * 13, 8, 0xE00B0B14);
             Gfx.end();
-            Gfx.text(g, mc.font, "Resultados", cx, H * 0.22F + 8, 1.6F, 0xFFFFD34D);
+            Gfx.text(g, mc.font, T.s("race.results"), cx, H * 0.22F + 8, 1.6F, 0xFFFFD34D);
             for (int i = 0; i < board.size(); i++) {
-                Gfx.text(g, mc.font, board.get(i), cx, H * 0.22F + 30 + i * 13, 1.0F, i == s.me() ? 0xFFFFD34D : 0xFFFFFFFF);
+                Gfx.text(g, mc.font, T.dec(board.get(i)), cx, H * 0.22F + 30 + i * 13, 1.0F, i == s.me() ? 0xFFFFD34D : 0xFFFFFFFF);
             }
         }
     }

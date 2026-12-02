@@ -1,5 +1,6 @@
 package com.autoscoleccion.client;
 
+import com.autoscoleccion.T;
 import com.autoscoleccion.AutosMod;
 import com.autoscoleccion.entity.RcCarEntity;
 import com.autoscoleccion.game.CarStats;
@@ -171,7 +172,7 @@ public final class RcDriving {
                 Sfx.play("skid", 0.9F + mc.level.random.nextFloat() * 0.2F, 0.35F);
             }
             if (mc.player.distanceToSqr(car) > 94 * 94) {
-                mc.player.displayClientMessage(net.minecraft.network.chat.Component.literal("§eEl auto se alejó demasiado y volvió al garaje."), true);
+                mc.player.displayClientMessage(T.c("msg.too_far"), true);
                 end(true);
             }
         }
@@ -297,8 +298,8 @@ public final class RcDriving {
         Gfx.end();
         Gfx.text(g, mc.font, String.valueOf(kmh), cx, cy + 6, 1.3F, 0xFFFFFFFF);
         Gfx.text(g, mc.font, "km/h", cx, cy + 18, 0.6F, 0xFF9A9AC0);
-        Gfx.text(g, mc.font, car.def().name, cx, cy - R - 14, 0.7F, 0xFF000000 | car.def().rarity.rgb);
-        String help = "W/S acelerar · A/D girar · Espacio derrapar · Shift guardar";
+        Gfx.text(g, mc.font, car.def().title(), cx, cy - R - 14, 0.7F, 0xFF000000 | car.def().rarity.rgb);
+        String help = T.s("drive.help");
         Gfx.textL(g, mc.font, help, 6, H - 12, 0.65F, 0xC0FFFFFF);
         if (car.speed < -0.02F) {
             Gfx.text(g, mc.font, "R", cx, cy - 12, 1.0F, 0xFFFF5A5A);

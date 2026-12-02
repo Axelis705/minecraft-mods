@@ -130,7 +130,7 @@ public final class ComboGame extends SkillGame {
                 segCount++;
                 if ((simT - LAUNCH_START) % SEGMENT == 0 && segCount > 0) {
                     double sv = segGot / segCount;
-                    pops.add(new Pop(simT, sv >= 0.92 ? "¡PERFECTO!" : sv >= 0.7 ? "¡Genial!" : sv >= 0.4 ? "Bien" : sv > 0.1 ? "Justo" : "¡Fuera!",
+                    pops.add(new Pop(simT, sv >= 0.92 ? "pop.perfect" : sv >= 0.7 ? "pop.great" : sv >= 0.4 ? "pop.good" : sv > 0.1 ? "pop.ok" : "pop.out",
                             sv));
                     segGot = 0;
                     segCount = 0;

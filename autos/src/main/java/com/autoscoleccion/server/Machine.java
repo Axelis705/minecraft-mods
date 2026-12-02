@@ -1,5 +1,6 @@
 package com.autoscoleccion.server;
 
+import com.autoscoleccion.T;
 import com.autoscoleccion.game.Boxes;
 import com.autoscoleccion.game.SkillGame;
 import com.autoscoleccion.net.AutosNet;
@@ -105,8 +106,8 @@ public final class Machine {
                 front.x, front.y + 0.3, front.z, box == 2 ? 40 : 14, 0.3, 0.3, 0.3, box == 2 ? 0.25 : 0.05);
         level.blockEvent(s.pos, level.getBlockState(s.pos).getBlock(), 1, box);
         if (box == 2) {
-            level.getServer().getPlayerList().broadcastSystemMessage(Component.literal("§6✦ " + sp.getGameProfile().getName()
-                    + " sacó una caja §lLeyendas del Circuito§r§6 en la máquina expendedora."), false);
+            level.getServer().getPlayerList().broadcastSystemMessage(T.c("msg.legend_box", sp.getGameProfile().getName(), Boxes.nameC(2).withStyle(net.minecraft.ChatFormatting.BOLD))
+                    .withStyle(net.minecraft.ChatFormatting.GOLD), false);
         }
     }
 }

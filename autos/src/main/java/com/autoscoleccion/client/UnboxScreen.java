@@ -1,5 +1,6 @@
 package com.autoscoleccion.client;
 
+import com.autoscoleccion.T;
 import com.autoscoleccion.game.Boxes;
 import com.autoscoleccion.game.CarDef;
 import com.autoscoleccion.game.CarMesh;
@@ -56,7 +57,7 @@ public class UnboxScreen extends Screen {
     private long lastFrame = System.currentTimeMillis();
 
     public UnboxScreen(UnboxPacket m) {
-        super(Component.literal("Abrir caja"));
+        super(T.c("screen.unbox"));
         this.m = m;
         this.car = Cars.get(Math.max(0, Math.min(Cars.COUNT - 1, m.car())));
         this.hadBefore = AutosClient.counts[car.index()];
@@ -428,16 +429,16 @@ public class UnboxScreen extends Screen {
         if (openAt < 0) {
             if (age > DROP) {
                 float k = 0.6F + 0.4F * (float) Math.sin(now / 200.0);
-                String msg = grabbing ? "¡Sigue jalando!  " + Math.round(peel * 100) + "%" : peel > 0 ? "¡Agarra la cinta y sigue jalando!" : "¡Agarra la punta de la cinta y arrástrala!";
+                String msg = grabbing ? T.s("unbox.keep_pulling", Math.round(peel * 100)) : peel > 0 ? T.s("unbox.grab_again") : T.s("unbox.grab");
                 Gfx.text(g, font, msg, cx, H - 34, 1.2F, Gfx.argb(0xFFFFFF, k));
-                Gfx.text(g, font, "(o pulsa Espacio)", cx, H - 20, 0.7F, 0x70FFFFFF);
+                Gfx.text(g, font, T.s("unbox.space"), cx, H - 20, 0.7F, 0x70FFFFFF);
             }
-            Gfx.text(g, font, "Caja " + Boxes.NAME[m.box()], cx, 16, 1.6F, 0xFF000000 | boxCol);
-            Gfx.text(g, font, Boxes.TAGLINE[m.box()], cx, 34, 0.9F, 0xC0FFFFFF);
+            Gfx.text(g, font, T.s("box_item", Boxes.name(m.box())), cx, 16, 1.6F, 0xFF000000 | boxCol);
+            Gfx.text(g, font, Boxes.tagline(m.box()), cx, 34, 0.9F, 0xC0FFFFFF);
         } else if (!revealed) {
-            Gfx.text(g, font, "clic para saltar", cx, H - 14, 0.7F, 0x60FFFFFF);
+            Gfx.text(g, font, T.s("unbox.skip"), cx, H - 14, 0.7F, 0x60FFFFFF);
         } else if (e > REVEAL + 500) {
-            Gfx.text(g, font, "Clic para guardarlo en tu garaje", cx, H - 14, 0.85F, Gfx.argb(0xFFFFFF, 0.6F + 0.4F * (float) Math.sin(now / 220.0)));
+            Gfx.text(g, font, T.s("unbox.save"), cx, H - 14, 0.85F, Gfx.argb(0xFFFFFF, 0.6F + 0.4F * (float) Math.sin(now / 220.0)));
         }
 
         confetti(g, dt);
@@ -468,9 +469,9 @@ public class UnboxScreen extends Screen {
         Gfx.begin(g, true);
         Gfx.glow(x, y, x + cw, y + ch, Gfx.argb(r.rgb, 0.5F), 7);
         Gfx.end();
-        Gfx.textL(g, font, r.label.toUpperCase() + "  ·  Nº " + car.number + "/" + Cars.COUNT, x + 8, y + 6, 0.8F, 0xFF101018);
-        Gfx.textL(g, font, car.name, x + 8, y + 22, 1.6F, 0xFF000000 | r.rgb);
-        List<FormattedCharSequence> lines = font.split(Component.literal(car.blurb), (int) ((cw - 16) / 0.8F));
+        Gfx.textL(g, font, r.text().toUpperCase() + "  ·  " + T.s("unbox.number", car.number, Cars.COUNT), x + 8, y + 6, 0.8F, 0xFF101018);
+        Gfx.textL(g, font, car.title(), x + 8, y + 22, 1.6F, 0xFF000000 | r.rgb);
+        List<FormattedCharSequence> lines = font.split(Component.literal(car.info()), (int) ((cw - 16) / 0.8F));
         float ly = y + 42;
         for (FormattedCharSequence l : lines) {
             g.pose().pushPose();
@@ -480,7 +481,7 @@ public class UnboxScreen extends Screen {
             g.pose().popPose();
             ly += 9;
         }
-        Gfx.textL(g, font, "Serie " + Boxes.NAME[car.line], x + 8, y + ch - 10, 0.7F, 0xFF9A9AC0);
+        Gfx.textL(g, font, T.s("series", Boxes.name(car.line)), x + 8, y + ch - 10, 0.7F, 0xFF9A9AC0);
         // insignia
         g.pose().pushPose();
         g.pose().translate(x + cw - 34, y + 4, 0);
@@ -491,12 +492,12 @@ public class UnboxScreen extends Screen {
             Gfx.begin(g, false);
             Gfx.round(-26, -9, 26, 9, 4, 0xFFFF3A6A);
             Gfx.end();
-            Gfx.text(g, font, "¡NUEVO!", 0, -4, 1.0F, 0xFFFFFFFF);
+            Gfx.text(g, font, T.s("unbox.new"), 0, -4, 1.0F, 0xFFFFFFFF);
         } else {
             Gfx.begin(g, false);
             Gfx.round(-30, -9, 30, 9, 4, 0xFF34345A);
             Gfx.end();
-            Gfx.text(g, font, "Repetido x" + (hadBefore + 1), 0, -4, 0.8F, 0xFFE0E0F0);
+            Gfx.text(g, font, T.s("unbox.dupe", hadBefore + 1), 0, -4, 0.8F, 0xFFE0E0F0);
         }
         g.pose().popPose();
     }

@@ -1,5 +1,6 @@
 package com.autoscoleccion.game;
 
+import com.autoscoleccion.T;
 import java.util.Random;
 
 /**
@@ -21,6 +22,24 @@ public final class Boxes {
     public static final double OLD_FACTOR = 0.5;
 
     private Boxes() {
+    }
+
+    /** El nombre de la serie en el idioma del jugador. */
+    public static net.minecraft.network.chat.MutableComponent nameC(int box) {
+        return com.autoscoleccion.T.c("box." + box);
+    }
+
+    /** Ya traducidos (solo en el cliente). */
+    public static String name(int box) {
+        return nameC(box).getString();
+    }
+
+    public static String tagline(int box) {
+        return com.autoscoleccion.T.s("box." + box + ".tagline");
+    }
+
+    public static String shortName(int box) {
+        return com.autoscoleccion.T.s("box." + box + ".short");
     }
 
     /** Peso del auto dentro de la caja {@code box} (0 si no puede salir en ella). */

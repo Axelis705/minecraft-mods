@@ -1,5 +1,6 @@
 package com.autoscoleccion.item;
 
+import com.autoscoleccion.T;
 import com.autoscoleccion.client.CarItemRenderer;
 import com.autoscoleccion.game.Boxes;
 import com.autoscoleccion.game.CarDef;
@@ -34,16 +35,16 @@ public class CarItem extends Item {
     @Override
     public Component getName(ItemStack stack) {
         CarDef c = def();
-        return Component.literal(c.name).withStyle(Style.EMPTY.withColor(TextColor.fromRgb(c.rarity.rgb)));
+        return c.nameC().withStyle(Style.EMPTY.withColor(TextColor.fromRgb(c.rarity.rgb)));
     }
 
     @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> tip, TooltipFlag flag) {
         CarDef c = def();
-        tip.add(Component.literal("★".repeat(c.rarity.stars) + "☆".repeat(5 - c.rarity.stars) + "  " + c.rarity.label)
+        tip.add(Component.literal("★".repeat(c.rarity.stars) + "☆".repeat(5 - c.rarity.stars) + "  ").append(c.rarity.textC())
                 .withStyle(Style.EMPTY.withColor(TextColor.fromRgb(c.rarity.rgb))));
-        tip.add(Component.literal("Nº " + c.number + "/" + Cars.COUNT + " · Serie " + Boxes.NAME[c.line]).withStyle(ChatFormatting.GRAY));
-        tip.add(Component.literal(c.blurb).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+        tip.add(T.c("tip.car_number", c.number, Cars.COUNT, Boxes.nameC(c.line)).withStyle(ChatFormatting.GRAY));
+        tip.add(T.c("car." + c.id).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
     }
 
     @Override

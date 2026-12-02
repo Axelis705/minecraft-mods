@@ -1,5 +1,6 @@
 package com.autoscoleccion.server;
 
+import com.autoscoleccion.T;
 import com.autoscoleccion.AutosMod;
 import com.autoscoleccion.block.TrackBlock;
 import com.autoscoleccion.entity.RcCarEntity;
@@ -52,7 +53,8 @@ public final class Races {
     private static final int RESULTS = 200;
     /** Qué tan lejos del bloque puede estar un jugador para correr (su auto no puede alejarse más de 64 de él). */
     private static final double JOIN_RANGE = 40;
-    private static final String[] BOT_NAMES = {"Bot Rayo", "Bot Turbo", "Bot Chispa", "Bot Neón", "Bot Pistón", "Bot Nitro", "Bot Drift"};
+    /** Los bots (se traducen en el cliente: van como marca {@code ⟦bot.N⟧}). */
+    private static final int BOTS = 7;
 
     private static final Map<String, Lobby> LOBBIES = new HashMap<>();
 
@@ -129,7 +131,7 @@ public final class Races {
         l.joined.forEach((id, car) -> {
             ServerPlayer p = level.getServer().getPlayerList().getPlayer(id);
             if (p != null) {
-                names.add(p.getGameProfile().getName() + " · " + Cars.get(car).name);
+                names.add(p.getGameProfile().getName() + " · " + T.enc("item.autos_coleccion.auto_" + Cars.get(car).id));
             }
         });
         AutosNet.toPlayer(sp, new TrackInfoPacket(pos, st.getValue(TrackBlock.BUILT), st.getValue(TrackBlock.THEME), l.laps, l.bots, l.race != null, names, open));
@@ -157,12 +159,12 @@ public final class Races {
                     int n = TrackBuilder.build(level, pos, st.getValue(TrackBlock.FACING), st.getValue(TrackBlock.THEME));
                     level.setBlock(pos, st.setValue(TrackBlock.BUILT, true), 3);
                     level.playSound(null, pos, ModSounds.get("result"), SoundSource.BLOCKS, 0.8F, 1.0F);
-                    sp.sendSystemMessage(Component.literal("§a¡Mini pista lista! §7(" + n + " bloques)"));
+                    sp.sendSystemMessage(T.c("msg.track_ready", n));
                 }
             }
             case RaceActionPacket.JOIN -> {
                 if (l.race != null) {
-                    sp.displayClientMessage(Component.literal("§eYa hay una carrera en curso."), true);
+                    sp.displayClientMessage(T.c("msg.race_running"), true);
                 } else if (arg >= 0 && arg < Cars.COUNT && AutosData.has(sp, arg)) {
                     l.joined.put(sp.getUUID(), arg);
                 }
@@ -212,11 +214,11 @@ public final class Races {
             return;
         }
         if (!st.getValue(TrackBlock.BUILT)) {
-            sp.displayClientMessage(Component.literal("§ePrimero construye la pista."), true);
+            sp.displayClientMessage(T.c("msg.build_first"), true);
             return;
         }
         if (l.joined.isEmpty()) {
-            sp.displayClientMessage(Component.literal("§eAnótate con un auto antes de empezar."), true);
+            sp.displayClientMessage(T.c("msg.join_first"), true);
             return;
         }
         Direction facing = st.getValue(TrackBlock.FACING);
@@ -244,7 +246,7 @@ public final class Races {
             slot++;
         }
         if (race.racers.isEmpty()) {
-            sp.displayClientMessage(Component.literal("§eAcérquense a la pista para correr."), true);
+            sp.displayClientMessage(T.c("msg.come_closer"), true);
             return;
         }
         RandomSource rnd = level.getRandom();
@@ -266,7 +268,7 @@ public final class Races {
             car.topMul = 0.82F + rnd.nextFloat() * 0.14F;
             level.addFreshEntity(car);
             Racer r = new Racer();
-            r.name = BOT_NAMES[b % BOT_NAMES.length];
+            r.name = T.enc("bot." + (b % BOTS));
             r.car = pick;
             r.entity = car.getId();
             r.progress = (float) g[3];
@@ -453,7 +455,7 @@ public final class Races {
         List<String> board = new ArrayList<>();
         for (int i = 0; i < st.size() && i < 8; i++) {
             Racer r = st.get(i);
-            String tail = r.finishTick >= 0 ? time(r.finishTick) : r.out && race.phase == 2 && r.player != null ? "fuera" : "vuelta " + r.lap;
+            String tail = r.finishTick >= 0 ? time(r.finishTick) : r.out && race.phase == 2 && r.player != null ? T.enc("race.out") : T.enc("race.lap_n", r.lap);
             board.add((i + 1) + ". " + r.name + "  " + tail);
         }
         for (int i = 0; i < st.size(); i++) {
@@ -490,7 +492,7 @@ public final class Races {
                 if (p != null) {
                     AutosNet.toPlayer(p, new RaceStatePacket(-1, 0, 0, 0, 0, 0, 0, false, List.of(), -1));
                     if (cancelled) {
-                        p.displayClientMessage(Component.literal("§eLa carrera se canceló."), true);
+                        p.displayClientMessage(T.c("msg.race_cancelled"), true);
                     }
                 }
             }

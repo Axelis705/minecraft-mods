@@ -1,5 +1,6 @@
 package com.autoscoleccion.client;
 
+import com.autoscoleccion.T;
 import com.autoscoleccion.game.Boxes;
 import com.autoscoleccion.game.CarDef;
 import com.autoscoleccion.game.CarMesh;
@@ -30,14 +31,13 @@ public class GarageScreen extends Screen {
     // geometría calculada en render (para los clics)
     private float px, py, pw, ph, gridX, gridY, cellW, cellH;
     private final float[] tabX = new float[Boxes.COUNT + 1];
-    private static final String[] SHORT = {"Urbana", "Nocturna", "Leyendas", "Exclusivos"};
     /** Botón de manejar: rectángulo y a qué auto corresponde (-1 = no hay botón). */
     private float bx0, by0, bx1, by1;
     private int driveCar = -1;
     private float tabY;
 
     public GarageScreen() {
-        super(Component.literal("Garaje"));
+        super(T.c("screen.garage"));
         int[] c = AutosClient.counts;
         for (int i = 0; i < Cars.COUNT; i++) {
             if (c[i] > 0) {
@@ -154,8 +154,8 @@ public class GarageScreen extends Screen {
                 total++;
             }
         }
-        Gfx.textL(g, font, "MI GARAJE", px + 12, py + 9, 1.7F, 0xFFFFE066);
-        String prog = total + "/" + Cars.COUNT + " autos";
+        Gfx.textL(g, font, T.s("garage.title"), px + 12, py + 9, 1.7F, 0xFFFFE066);
+        String prog = T.s("garage.progress", total, Cars.COUNT);
         Gfx.textL(g, font, prog, px + pw - 12 - font.width(prog) * 0.9F, py + 8, 0.9F, 0xFFFFFFFF);
         Gfx.begin(g, false);
         float pb0 = px + pw - 132, pb1 = px + pw - 12;
@@ -173,7 +173,7 @@ public class GarageScreen extends Screen {
                     have++;
                 }
             }
-            String label = SHORT[i] + " " + have + "/10";
+            String label = Boxes.shortName(i) + " " + have + "/10";
             float tw = font.width(label) * 0.8F + 16;
             tabX[i] = tx;
             boolean on = tab == i;
@@ -217,7 +217,7 @@ public class GarageScreen extends Screen {
             float yaw = -35 + (own ? time * (1.2F + 4 * hover[idx]) : 0);
             CarModel.renderInGui(g, c.style, x + cellW / 2, y + cellH * 0.42F - lift, 150, size, yaw, 20, own ? CarMesh.MODE_NORMAL : CarMesh.MODE_SILHOUETTE,
                     time);
-            String name = own ? c.name : "???";
+            String name = own ? c.title() : "???";
             float ns = Math.min(0.7F, (cellW - 6) / Math.max(1, font.width(name)));
             Gfx.text(g, font, name, x + cellW / 2, y + cellH - 19 - lift, ns, own ? 0xFF000000 | rc : 0xFF55556A);
             String stars = "★".repeat(c.rarity.stars);
@@ -238,8 +238,7 @@ public class GarageScreen extends Screen {
         Gfx.round(dx, dy, dx + detailW, dy + dh, 6, 0xFF13131F);
         Gfx.end();
         if (show < 0) {
-            List<FormattedCharSequence> lines = font.split(Component.literal("Haz clic en un auto para verlo en grande y manejarlo. "
-                    + "Consigue cajas en la máquina expendedora (con un lingote de oro) y exhíbelos en una vitrina."), (int) ((detailW - 14) / 0.75F));
+            List<FormattedCharSequence> lines = font.split(T.c("garage.help"), (int) ((detailW - 14) / 0.75F));
             float ly = dy + 12;
             for (FormattedCharSequence l : lines) {
                 g.pose().pushPose();
@@ -263,12 +262,12 @@ public class GarageScreen extends Screen {
             CarModel.renderInGui(g, c.style, dx + detailW / 2, dy + dh * 0.3F, 200, detailW / 19.0F, -35 + time * 1.5F, 18,
                     own ? CarMesh.MODE_NORMAL : CarMesh.MODE_SILHOUETTE, time);
             float ty = dy + dh * 0.5F;
-            Gfx.text(g, font, own ? c.name : "???", dx + detailW / 2, ty, Math.min(1.1F, (detailW - 8) / Math.max(1, font.width(own ? c.name : "???"))),
+            Gfx.text(g, font, own ? c.title() : "???", dx + detailW / 2, ty, Math.min(1.1F, (detailW - 8) / Math.max(1, font.width(own ? c.title() : "???"))),
                     own ? 0xFF000000 | rc : 0xFF6A6A8A);
-            Gfx.text(g, font, "★".repeat(c.rarity.stars) + " " + c.rarity.label, dx + detailW / 2, ty + 13, 0.75F, 0xFF000000 | rc);
+            Gfx.text(g, font, "★".repeat(c.rarity.stars) + " " + c.rarity.text(), dx + detailW / 2, ty + 13, 0.75F, 0xFF000000 | rc);
             float ly = ty + 26;
             if (own) {
-                for (FormattedCharSequence l : font.split(Component.literal(c.blurb), (int) ((detailW - 14) / 0.7F))) {
+                for (FormattedCharSequence l : font.split(Component.literal(c.info()), (int) ((detailW - 14) / 0.7F))) {
                     g.pose().pushPose();
                     g.pose().translate(dx + 7, ly, 0);
                     g.pose().scale(0.7F, 0.7F, 1);
@@ -304,16 +303,16 @@ public class GarageScreen extends Screen {
                 Gfx.end();
                 Gfx.text(g, font, "MANEJAR", (bx0 + bx1) / 2 + 6, by0 + 4.5F, 0.85F, hb ? 0xFF101018 : 0xFF000000 | rc2);
             }
-            Gfx.textL(g, font, "Sale en:", dx + 7, ly, 0.7F, 0xFF9A9AC0);
+            Gfx.textL(g, font, T.s("garage.found_in"), dx + 7, ly, 0.7F, 0xFF9A9AC0);
             ly += 9;
             for (int b = 0; b < Boxes.COUNT; b++) {
                 double p = Boxes.chance(c, b);
                 if (p > 0) {
-                    Gfx.textL(g, font, String.format(Locale.ROOT, "%s  %.1f%%", Boxes.NAME[b], p * 100), dx + 10, ly, 0.68F, 0xFF000000 | Boxes.COLOR[b]);
+                    Gfx.textL(g, font, String.format(Locale.ROOT, "%s  %.1f%%", Boxes.name(b), p * 100), dx + 10, ly, 0.68F, 0xFF000000 | Boxes.COLOR[b]);
                     ly += 8;
                 }
             }
         }
-        Gfx.text(g, font, "← → cambiar serie · ESC salir", px + pw / 2, py + ph - 8, 0.6F, 0x60FFFFFF);
+        Gfx.text(g, font, T.s("garage.keys"), px + pw / 2, py + ph - 8, 0.6F, 0x60FFFFFF);
     }
 }

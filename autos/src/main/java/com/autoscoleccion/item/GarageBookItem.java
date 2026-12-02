@@ -1,5 +1,6 @@
 package com.autoscoleccion.item;
 
+import com.autoscoleccion.T;
 import com.autoscoleccion.net.AutosNet;
 import com.autoscoleccion.net.CollectionPacket;
 import com.autoscoleccion.registry.ModSounds;
@@ -35,6 +36,6 @@ public class GarageBookItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> tip, TooltipFlag flag) {
-        tip.add(Component.literal("Clic derecho: ver tu colección de autos").withStyle(ChatFormatting.GRAY));
+        tip.add(T.c("tip.garage").withStyle(ChatFormatting.GRAY));
     }
 }

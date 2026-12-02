@@ -118,7 +118,7 @@ public final class ShiftGame extends SkillGame {
                 now = end;
                 result[gear] = 0.0;
                 at[gear] = 1.0;
-                pop("¡Al rojo!", 0.0);
+                pop("pop.redline", 0.0);
                 nextGear(end);
                 now = keep;
                 continue;
@@ -148,7 +148,7 @@ public final class ShiftGame extends SkillGame {
         if (r < REVEAL || k != key[gear]) {
             // demasiado pronto (la tecla ni se veía) o tecla equivocada
             result[gear] = 0.0;
-            pop(r < REVEAL ? "¡Muy pronto!" : "Tecla equivocada", 0.0);
+            pop(r < REVEAL ? "pop.too_soon" : "pop.wrong_key", 0.0);
         } else {
             double half = width[gear] / 2.0;
             double d = Math.abs(r - center[gear]);

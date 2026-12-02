@@ -133,7 +133,7 @@ public final class AutosNet {
             b.writeVarInt(m.bots());
             b.writeBoolean(m.running());
             b.writeVarInt(m.names().size());
-            m.names().forEach(n -> b.writeUtf(n, 64));
+            m.names().forEach(n -> b.writeUtf(n, 256));
             b.writeBoolean(m.open());
         }, b -> {
             BlockPos pos = b.readBlockPos();
@@ -144,7 +144,7 @@ public final class AutosNet {
             int n = Math.min(b.readVarInt(), 32);
             List<String> names = new ArrayList<>();
             for (int i = 0; i < n; i++) {
-                names.add(b.readUtf(64));
+                names.add(b.readUtf(256));
             }
             return new TrackInfoPacket(pos, built, theme, laps, bots, running, names, b.readBoolean());
         }, (m, c) -> client(c, () -> () -> RaceClient.onTrackInfo(m)));
@@ -158,7 +158,7 @@ public final class AutosNet {
             b.writeVarInt(m.timeMs());
             b.writeBoolean(m.finished());
             b.writeVarInt(m.board().size());
-            m.board().forEach(n -> b.writeUtf(n, 80));
+            m.board().forEach(n -> b.writeUtf(n, 256));
             b.writeVarInt(m.me() + 1);
         }, b -> {
             int phase = b.readVarInt() - 1, timer = b.readVarInt(), lap = b.readVarInt(), laps = b.readVarInt(), place = b.readVarInt();
@@ -167,7 +167,7 @@ public final class AutosNet {
             int n = Math.min(b.readVarInt(), 16);
             List<String> board = new ArrayList<>();
             for (int i = 0; i < n; i++) {
-                board.add(b.readUtf(80));
+                board.add(b.readUtf(256));
             }
             return new RaceStatePacket(phase, timer, lap, laps, place, total, time, fin, board, b.readVarInt() - 1);
         }, (m, c) -> client(c, () -> () -> RaceClient.onState(m)));

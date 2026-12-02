@@ -1,5 +1,6 @@
 package com.autoscoleccion.server;
 
+import com.autoscoleccion.T;
 import com.autoscoleccion.AutosMod;
 import com.autoscoleccion.game.Boxes;
 import com.autoscoleccion.game.Cars;
@@ -65,12 +66,12 @@ public final class AutosCommands {
         ServerLevel level = src.getLevel();
         BlockState st = level.getBlockState(pos);
         if (!(st.getBlock() instanceof TrackBlock)) {
-            src.sendFailure(Component.literal("Ahí no hay un bloque de mini pista."));
+            src.sendFailure(T.c("cmd.no_track"));
             return 0;
         }
         int n = TrackBuilder.build(level, pos, st.getValue(TrackBlock.FACING), st.getValue(TrackBlock.THEME));
         level.setBlock(pos, st.setValue(TrackBlock.BUILT, true), 3);
-        src.sendSuccess(() -> Component.literal("Mini pista construida (" + n + " bloques)."), true);
+        src.sendSuccess(() -> T.c("cmd.track_built", n), true);
         return 1;
     }
 
@@ -82,9 +83,9 @@ public final class AutosCommands {
             }
             AutosData.setCounts(sp, c);
             AutosNet.toPlayer(sp, new CollectionPacket(c, false));
-            sp.sendSystemMessage(Component.literal(all ? "§a¡Álbum completo! Ya tienes los " + Cars.COUNT + " autos." : "§eTu álbum de autos quedó vacío."));
+            sp.sendSystemMessage(all ? T.c("msg.album_full", Cars.COUNT) : T.c("msg.album_empty"));
         }
-        src.sendSuccess(() -> Component.literal((all ? "Álbum desbloqueado para " : "Álbum reiniciado para ") + players.size() + " jugador(es)."), true);
+        src.sendSuccess(() -> T.c(all ? "cmd.album_unlocked" : "cmd.album_reset", players.size()), true);
         return players.size();
     }
 
@@ -94,7 +95,7 @@ public final class AutosCommands {
         if (!sp.getInventory().add(st)) {
             sp.drop(st, false);
         }
-        src.sendSuccess(() -> Component.literal("Te di " + count + " caja(s) " + Boxes.NAME[type] + "."), false);
+        src.sendSuccess(() -> T.c("cmd.gave_boxes", count, Boxes.nameC(type)), false);
         return count;
     }
 }

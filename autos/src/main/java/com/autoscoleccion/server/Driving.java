@@ -1,5 +1,6 @@
 package com.autoscoleccion.server;
 
+import com.autoscoleccion.T;
 import com.autoscoleccion.entity.RcCarEntity;
 import com.autoscoleccion.game.Cars;
 import com.autoscoleccion.net.AutosNet;
@@ -36,7 +37,7 @@ public final class Driving {
     /** Saca el auto en un lugar dado (la parrilla de salida de una carrera). @return la entidad, o null si no se pudo */
     public static RcCarEntity startAt(ServerPlayer sp, int car, double x, double y, double z, float yaw) {
         if (car < 0 || car >= Cars.COUNT || !AutosData.has(sp, car)) {
-            sp.displayClientMessage(Component.literal("§cTodavía no tienes ese auto."), true);
+            sp.displayClientMessage(T.c("msg.not_owned"), true);
             return null;
         }
         stop(sp);

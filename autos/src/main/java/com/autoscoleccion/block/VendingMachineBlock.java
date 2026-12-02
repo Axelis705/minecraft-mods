@@ -1,5 +1,6 @@
 package com.autoscoleccion.block;
 
+import com.autoscoleccion.T;
 import com.autoscoleccion.server.Machine;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -142,12 +143,12 @@ public class VendingMachineBlock extends BaseEntityBlock {
         }
         if (!gold) {
             if (hand == InteractionHand.MAIN_HAND) {
-                sp.displayClientMessage(Component.literal("§eMete un §6lingote de oro§e para jugar y ganar una caja de autos."), true);
+                sp.displayClientMessage(T.c("msg.insert_gold"), true);
             }
             return hand == InteractionHand.MAIN_HAND ? InteractionResult.CONSUME : InteractionResult.PASS;
         }
         if (Machine.busy(sp)) {
-            sp.displayClientMessage(Component.literal("§cYa estás jugando en una máquina."), true);
+            sp.displayClientMessage(T.c("msg.busy"), true);
             return InteractionResult.CONSUME;
         }
         BlockPos lower = state.getValue(HALF) == DoubleBlockHalf.UPPER ? pos.below() : pos;

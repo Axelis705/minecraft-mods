@@ -1,5 +1,6 @@
 package com.autoscoleccion.client;
 
+import com.autoscoleccion.T;
 import com.autoscoleccion.game.Boxes;
 import com.autoscoleccion.game.ComboGame;
 import com.autoscoleccion.game.RhythmGame;
@@ -59,7 +60,7 @@ public class MinigameScreen extends Screen {
     private long lastFrame = System.currentTimeMillis();
 
     public MinigameScreen(StartGamePacket start) {
-        super(Component.literal("Máquina expendedora"));
+        super(T.c("screen.machine"));
         this.start = start;
         this.game = SkillGame.create(start.type(), start.seed());
     }
@@ -214,8 +215,8 @@ public class MinigameScreen extends Screen {
         background(g, px, py, pw, ph, now, t);
 
         // encabezado
-        Gfx.text(g, font, SkillGame.NAME[game.type()].toUpperCase(Locale.ROOT), px + pw / 2.0F, py + 8, 1.7F, 0xFFFFE066);
-        Gfx.text(g, font, "Prueba de habilidad · mejor puntaje = mejor caja", px + pw / 2.0F, py + 25, 0.75F, 0xFFB9A6FF);
+        Gfx.text(g, font, SkillGame.name(game.type()).toUpperCase(Locale.ROOT), px + pw / 2.0F, py + 8, 1.7F, 0xFFFFE066);
+        Gfx.text(g, font, T.s("mg.subtitle"), px + pw / 2.0F, py + 25, 0.75F, 0xFFB9A6FF);
 
         float gx = px + 14, gy = py + 40, gw = pw - 28, gh = ph - 74;
         if (t >= 0 && !(sent && outcome != null && now - outcomeAt > 300)) {
@@ -236,15 +237,15 @@ public class MinigameScreen extends Screen {
             Gfx.round(px + 14, fy, px + pw - 120, fy + 10, 4, 0xC0101020);
             Gfx.hgrad(px + 16, fy + 2, px + 16 + (pw - 138) * (float) sc, fy + 8, 0xFF7B3FE4, 0xFF3FE0FF);
             Gfx.end();
-            Gfx.textL(g, font, String.format(Locale.ROOT, "Puntaje %d%%", Math.round(sc * 100)), px + pw - 112, fy + 1, 0.85F, 0xFFFFFFFF);
-            Gfx.text(g, font, "ESC: terminar ya", px + pw / 2.0F, py + ph - 11, 0.65F, 0x80FFFFFF);
+            Gfx.textL(g, font, T.s("mg.score", Math.round(sc * 100)), px + pw - 112, fy + 1, 0.85F, 0xFFFFFFFF);
+            Gfx.text(g, font, T.s("mg.esc"), px + pw / 2.0F, py + ph - 11, 0.65F, 0x80FFFFFF);
         }
 
         if (t < 0) {
             intro(g, px, py, pw, ph, t);
         } else if (t < 700) {
             float k = t / 700.0F;
-            Gfx.text(g, font, "¡YA!", px + pw / 2.0F, py + ph / 2.0F - 20 - 10 * k, 4.0F + k * 2, Gfx.argb(0x5BFF8A, 1 - k));
+            Gfx.text(g, font, T.s("go"), px + pw / 2.0F, py + ph / 2.0F - 20 - 10 * k, 4.0F + k * 2, Gfx.argb(0x5BFF8A, 1 - k));
         }
         if (sent) {
             results(g, px, py, pw, ph, now);
@@ -363,8 +364,8 @@ public class MinigameScreen extends Screen {
         Gfx.begin(g, true);
         Gfx.glow(-cw / 2, -ch / 2, cw / 2, ch / 2, 0x603FE0FF, 6);
         Gfx.end();
-        Gfx.text(g, font, "¿CÓMO SE JUEGA?", 0, -ch / 2 + 8, 1.2F, 0xFF3FE0FF);
-        List<FormattedCharSequence> lines = font.split(Component.literal(SkillGame.HOWTO[game.type()]), (int) cw - 24);
+        Gfx.text(g, font, T.s("mg.howto"), 0, -ch / 2 + 8, 1.2F, 0xFF3FE0FF);
+        List<FormattedCharSequence> lines = font.split(Component.literal(SkillGame.howto(game.type())), (int) cw - 24);
         int y = (int) (-ch / 2 + 26);
         for (FormattedCharSequence l : lines) {
             g.drawString(font, l, -font.width(l) / 2, y, 0xFFEFEFFF, true);
@@ -395,7 +396,7 @@ public class MinigameScreen extends Screen {
             float k = age / 900.0F;
             int col = p.value() >= 0.92 ? 0xFFE066 : p.value() >= 0.6 ? 0x5BFF8A : p.value() > 0 ? 0x9FD8FF : 0xFF4A5A;
             float sc = 1.3F + 0.8F * Gfx.back(Math.min(1, age / 160.0F)) - 0.6F * k;
-            Gfx.text(g, font, p.text(), cx, top + 4 + shown * 2 - 18 * k, sc, Gfx.argb(col, 1 - k * k));
+            Gfx.text(g, font, T.s(p.text()), cx, top + 4 + shown * 2 - 18 * k, sc, Gfx.argb(col, 1 - k * k));
         }
     }
 
@@ -476,12 +477,12 @@ public class MinigameScreen extends Screen {
         tach(g, cx, cy, R, sg.rpm(), sg.center(), sg.width(), !wait);
         float kx = gx + gw * 0.74F, ky = gy + gh * 0.18F;
         int key = sg.shownKey();
-        keyArea(g, kx, ky, key, now, wait ? "PREPÁRATE" : "ESPERA...");
+        keyArea(g, kx, ky, key, now, wait ? T.s("mg.ready") : T.s("mg.wait"));
         double[] res = new double[ShiftGame.GEARS];
         for (int i = 0; i < res.length; i++) {
             res[i] = sg.result(i);
         }
-        Gfx.text(g, font, "MARCHA " + Math.min(ShiftGame.GEARS, sg.gear() + 1) + "/" + ShiftGame.GEARS, kx, ky + 66, 1.0F, 0xFFB9A6FF);
+        Gfx.text(g, font, T.s("mg.gear", Math.min(ShiftGame.GEARS, sg.gear() + 1), ShiftGame.GEARS), kx, ky + 66, 1.0F, 0xFFB9A6FF);
         gearDots(g, kx, ky + 84, ShiftGame.GEARS, sg.gear(), res);
     }
 
@@ -501,7 +502,7 @@ public class MinigameScreen extends Screen {
             Gfx.end();
             keycap(g, -s / 2, -s / 2, s, SkillGame.keyName(key), 0x2A2F4A, 0x3FE0FF, held.contains(key), 2.6F);
             g.pose().popPose();
-            Gfx.text(g, font, "¡PULSA EN VERDE!", kx, ky + s + 6, 0.75F, 0xFF4CFF8F);
+            Gfx.text(g, font, T.s("mg.press_green"), kx, ky + s + 6, 0.75F, 0xFF4CFF8F);
         } else {
             keycap(g, kx - s / 2, ky, s, "?", 0x1A1C2A, 0x34345A, false, 2.6F);
             Gfx.text(g, font, idle, kx, ky + s + 6, 0.75F, 0xFF9A9AC0);
@@ -596,8 +597,8 @@ public class MinigameScreen extends Screen {
         float kx = gx + gw * 0.7F;
         boolean down = cg.holding();
         keycap(g, kx - 26, gy + gh * 0.18F, 52, "W", down ? 0x3A5F46 : 0x2A2F4A, down ? 0x4CFF8F : 0x3FE0FF, down, 2.6F);
-        Gfx.text(g, font, down ? "ACELERANDO" : "SUELTA = BAJA", kx, gy + gh * 0.18F + 62, 0.85F, down ? 0xFF4CFF8F : 0xFFFF9A4A);
-        Gfx.text(g, font, String.format(Locale.ROOT, "En verde: %d%%", Math.round(cg.launchSoFar() * 100)), kx, gy + gh * 0.18F + 76, 0.85F,
+        Gfx.text(g, font, down ? T.s("mg.accel") : T.s("mg.release"), kx, gy + gh * 0.18F + 62, 0.85F, down ? 0xFF4CFF8F : 0xFFFF9A4A);
+        Gfx.text(g, font, T.s("mg.in_green", Math.round(cg.launchSoFar() * 100)), kx, gy + gh * 0.18F + 76, 0.85F,
                 0xFFFFFFFF);
         Gfx.begin(g, false);
         float px0 = kx - 50, px1 = kx + 50, py = gy + gh * 0.18F + 92;
@@ -615,7 +616,7 @@ public class MinigameScreen extends Screen {
         float x0 = gx + gw / 2 - (n * (s + gap) - gap) / 2;
         float y = gy + gh * 0.36F;
         if (sq.between()) {
-            Gfx.text(g, font, sq.done() ? "¡TERMINADO!" : "RONDA " + (sq.round() + 1) + "/" + SequenceGame.ROUNDS, gx + gw / 2, y, 2.0F, 0xFFFFE066);
+            Gfx.text(g, font, sq.done() ? T.s("mg.done") : T.s("mg.round", sq.round() + 1, SequenceGame.ROUNDS), gx + gw / 2, y, 2.0F, 0xFFFFE066);
         } else {
             boolean running = sq.running();
             for (int i = 0; i < n; i++) {
@@ -626,7 +627,7 @@ public class MinigameScreen extends Screen {
                 keycap(g, x0 + i * (s + gap), y + bob, s, SkillGame.keyName(seq[i]), face, cur ? 0x3FE0FF : 0x34345A, done, s / 18.0F);
             }
             if (!running) {
-                Gfx.text(g, font, "¡LÉELA!", gx + gw / 2, y - 18, 1.2F, 0xFF3FE0FF);
+                Gfx.text(g, font, T.s("mg.read_it"), gx + gw / 2, y - 18, 1.2F, 0xFF3FE0FF);
             }
             float tl = (float) sq.timeLeft();
             Gfx.begin(g, false);
@@ -645,18 +646,18 @@ public class MinigameScreen extends Screen {
 
     private static String grade(double s) {
         if (s >= 0.9) {
-            return "¡LEYENDA DEL VOLANTE!";
+            return T.s("grade.legend");
         }
         if (s >= 0.75) {
-            return "¡PILOTO PRO!";
+            return T.s("grade.pro");
         }
         if (s >= 0.55) {
-            return "¡Muy bien!";
+            return T.s("grade.very_good");
         }
         if (s >= 0.35) {
-            return "Nada mal";
+            return T.s("grade.not_bad");
         }
-        return "Sigue practicando";
+        return T.s("grade.practice");
     }
 
     private void results(GuiGraphics g, float px, float py, int pw, int ph, long now) {
@@ -672,7 +673,7 @@ public class MinigameScreen extends Screen {
                 Gfx.blob(cx + (float) Math.cos(a) * 14, py + ph / 2.0F + (float) Math.sin(a) * 14, 4, Gfx.argb(0x3FE0FF, i / 8.0F));
             }
             Gfx.end();
-            Gfx.text(g, font, "Calculando puntaje...", cx, py + ph / 2.0F + 26, 1.0F, 0xFFB9A6FF);
+            Gfx.text(g, font, T.s("mg.calculating"), cx, py + ph / 2.0F + 26, 1.0F, 0xFFB9A6FF);
             return;
         }
         long e = now - outcomeAt;
@@ -731,7 +732,7 @@ public class MinigameScreen extends Screen {
             g.pose().scale(2.2F, 2.2F, 2.2F);
             g.renderItem(new ItemStack(ModItems.BOXES.get(b).get()), -8, -8);
             g.pose().popPose();
-            Gfx.text(g, font, Boxes.NAME[b], 0, ly + 56, 0.75F, 0xFF000000 | col);
+            Gfx.text(g, font, Boxes.name(b), 0, ly + 56, 0.75F, 0xFF000000 | col);
             float fill = Gfx.ease((e - 1200 - b * 150) / 900.0F);
             Gfx.begin(g, false);
             Gfx.round(lx + 10, ly + 72, lx + cw - 10, ly + 80, 3, 0xFF22223A);
@@ -743,8 +744,8 @@ public class MinigameScreen extends Screen {
         if (done) {
             int b = outcome.box();
             float k = Gfx.back(Math.min(1, (e - rouletteAt[rouletteAt.length - 1] - 250) / 350.0F));
-            Gfx.text(g, font, "¡Caja " + Boxes.NAME[b] + "!", cx, py + ph - 38, 1.6F * k, 0xFF000000 | Boxes.COLOR[b]);
-            Gfx.text(g, font, "Salió por la bandeja de la máquina · clic o tecla para cerrar", cx, py + ph - 16, 0.7F, 0xC0FFFFFF);
+            Gfx.text(g, font, T.s("mg.box_won", Boxes.name(b)), cx, py + ph - 38, 1.6F * k, 0xFF000000 | Boxes.COLOR[b]);
+            Gfx.text(g, font, T.s("mg.box_tray"), cx, py + ph - 16, 0.7F, 0xC0FFFFFF);
         }
     }
 

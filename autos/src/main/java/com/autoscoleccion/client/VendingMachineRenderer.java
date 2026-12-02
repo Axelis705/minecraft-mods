@@ -1,5 +1,6 @@
 package com.autoscoleccion.client;
 
+import com.autoscoleccion.T;
 import com.autoscoleccion.block.VendingMachineBlock;
 import com.autoscoleccion.block.VendingMachineBlockEntity;
 import com.autoscoleccion.game.Boxes;
@@ -103,7 +104,7 @@ public class VendingMachineRenderer implements BlockEntityRenderer<VendingMachin
         ps.translate(0, 1 + 14.6F / 16.0F, 7.23F / 16.0F);
         float ts = 0.0072F;
         ps.scale(ts, -ts, ts);
-        String title = "AUTOS DE COLECCIÓN";
+        String title = T.s("machine.sign");
         int pulse = Gfx.mix(0xFFD24A, 0xFFFFFF, 0.5F + 0.5F * (float) Math.sin(time * 0.15F));
         font.drawInBatch(title, -font.width(title) / 2.0F, -4, 0xFF000000 | pulse, false, ps.last().pose(), buf, Font.DisplayMode.POLYGON_OFFSET, 0,
                 full);
