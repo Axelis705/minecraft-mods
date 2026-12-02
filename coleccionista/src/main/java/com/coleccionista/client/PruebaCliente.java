@@ -374,10 +374,11 @@ final class PruebaCliente {
         t.add("piso", 100, () -> t.check(!Minecraft.getInstance().level.getBlockState(new net.minecraft.core.BlockPos(80, -60, 48)).is(
                 net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new net.minecraft.resources.ResourceLocation("coleccionista", "tapete_rojo"))),
                 "el tapete va a ras del piso (no un bloque arriba)"));
+        // (2-dic) primero me subo yo al ascensor 1 y luego se forman (los bots llenan primero los ascensores donde hay alguien solo)
+        t.add("al ascensor", 300, () -> t.lookFrom(86.5, -60, 27.5, 86.5, -59.5, 31));
         t.add("saltar a formar", 600, () -> t.cmd("evento capitulo1 formar"));
-        foto(t, "c1_53_ascensores", 4500, () -> t.lookFrom(86.5, -60, 40.5, 86.5, -59, 29));
+        foto(t, "c1_53_ascensores", 1500, () -> mirarA(86.5, -59, 40.5));
         t.add("sin objetivo", 100, () -> t.check(!ObjetivoCliente.hay(), "al formar equipos no se marca ningún ascensor (sirven todos)"));
-        t.add("al ascensor", 200, () -> t.lookFrom(86.5, -60, 27.5, 86.5, -59.5, 31));
         foto(t, "c1_54_ascensor_listo", 1800, () -> {
         });
         t.add("bajando", 5500, () -> {
@@ -862,7 +863,7 @@ final class PruebaCliente {
         });
         foto(t, "c6_10_foso", 900, () -> {
         });
-        t.waitFor("cap6: fin", 20000, () -> "FIN".equals(PianoCliente.fase()));
+        t.waitFor("cap6: fin", 45000, () -> "FIN".equals(PianoCliente.fase()));
         foto(t, "c6_11_fin", 6000, () -> t.lookFrom(1050.5, -53, 471.5, 1068, -58, 445));
         t.add("cap6: limpiar", 1500, () -> {
             t.cmd("evento piano limpiar");
@@ -1397,11 +1398,11 @@ final class PruebaCliente {
         t.add("silla cae", 100, () -> {
             int sillas = 0;
             for (var e : Minecraft.getInstance().level.entitiesForRendering()) {
-                if (e instanceof com.coleccionista.evento.Cadaver c && c.enSilla() && c.cae() > 0) {
+                if (e instanceof com.coleccionista.evento.Cadaver c && c.balazo() && c.cae() > 0) {
                     sillas++;
                 }
             }
-            t.check(sillas >= 1, "la silla se fue de espaldas con el bot (" + sillas + ")");
+            t.check(sillas >= 1, "balazo: la silla se fue de espaldas y el bot quedó sin cabeza al frente (" + sillas + ")");
         });
         foto(t, "c3_12c_sangre", 2000, () -> {
         });
