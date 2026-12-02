@@ -51,6 +51,12 @@ public final class DesenlaceCliente {
     private static SimpleSoundInstance musica;
     /** ¿Se cerraron los créditos con Esc? (no se vuelven a abrir) */
     private static boolean sinCreditos;
+    /**
+     * (2-dic-2026, Axelis: "que se vaya haciendo cada vez más blanco, que tu personaje siga caminando y tu cámara se quede atrás, mientras
+     * suena la musiquita") el ganador, en el último tramo: la cámara se queda atrás y él sigue caminando solo hacia la luz.
+     */
+    private static boolean alejando;
+    private static final double TRAMO = 11.0;
 
     private DesenlaceCliente() {
     }
@@ -132,9 +138,12 @@ public final class DesenlaceCliente {
             case "LUZ" -> mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_CHIME, 0.5F, 1.0F));
             case "CREDITOS" -> {
                 soltar();
-                mc.getMusicManager().stopPlaying();
-                musica = SimpleSoundInstance.forUI(SoundEvent.createVariableRangeEvent(new ResourceLocation(MOD, "menu.musica")), 0.94F, 0.8F);
-                mc.getSoundManager().play(musica);
+                dejarDeCaminar();
+                if (musica == null || !mc.getSoundManager().isActive(musica)) {
+                    mc.getMusicManager().stopPlaying();
+                    musica = SimpleSoundInstance.forUI(SoundEvent.createVariableRangeEvent(new ResourceLocation(MOD, "menu.musica")), 0.94F, 0.8F);
+                    mc.getSoundManager().play(musica);
+                }
                 if (!sinCreditos) {
                     mc.setScreen(new Creditos(t.getList("piezas", Tag.TAG_COMPOUND), t.getInt("dura"), ganador()));
                 }
@@ -160,6 +169,7 @@ public final class DesenlaceCliente {
                 }
                 pararMusica();
                 soltar();
+                dejarDeCaminar();
                 blanco = 0;
                 negro = 0;
             }
@@ -189,6 +199,14 @@ public final class DesenlaceCliente {
             cam.setNoGravity(true);
         }
         camara = true;
+    }
+
+    /** Ya no se camina solo (se suelta la tecla de avanzar que se dejó apretada). */
+    private static void dejarDeCaminar() {
+        if (alejando) {
+            alejando = false;
+            Minecraft.getInstance().options.keyUp.setDown(false);
+        }
     }
 
     private static void soltar() {
@@ -275,8 +293,35 @@ public final class DesenlaceCliente {
                 // lo blanco: crece mientras él (o yo) se acerca a la luz
                 Vec3 donde = g != null ? g.position() : mc.player.position();
                 if (luz != null) {
+                    // cada vez más blanco, hasta quedar todo blanco al llegar a la luz
                     float k = Mth.clamp((float) ((donde.x - (luz.x - 28)) / 28.0), 0, 1);
-                    blanco = 0.55F * k * k;
+                    blanco = Math.max(blanco, k * k * k);
+                }
+                // el ganador, en el último tramo: la cámara se queda atrás y él sigue caminando solo; empieza la música
+                if (soyGanador() && luz != null && puerta != null && mc.player.getX() > puerta.x + 0.5 && luz.x - mc.player.getX() < TRAMO) {
+                    if (!alejando) {
+                        alejando = true;
+                        ponerCamara();
+                        pos = mc.player.getEyePosition(e.renderTickTime);
+                        if (musica == null) {
+                            mc.getMusicManager().stopPlaying();
+                            musica = SimpleSoundInstance.forUI(SoundEvent.createVariableRangeEvent(new ResourceLocation(MOD, "menu.musica")), 0.94F,
+                                    0.8F);
+                            mc.getSoundManager().play(musica);
+                        }
+                    }
+                    if (mc.screen == null) {
+                        mc.options.keyUp.setDown(true);
+                    }
+                    mc.player.setYRot(-90F);
+                    mc.player.setXRot(0F);
+                    // la cámara se queda y se va para atrás despacio (y sube un poquito)
+                    pos = pos.add(-0.6 * dt, 0.08 * dt, 0);
+                    mirar(pos, mc.player.getPosition(e.renderTickTime).add(0, 1.2, 0));
+                    if (mc.getCameraEntity() != cam) {
+                        mc.setCameraEntity(cam);
+                    }
+                    return;
                 }
                 // los fantasmas lo ven irse con la cámara de cine (moverse la suelta)
                 if (!soyGanador() && mc.player.isSpectator() && g != null && puerta != null && !soltado) {
@@ -308,7 +353,10 @@ public final class DesenlaceCliente {
                     soltar();
                 }
             }
-            case "LUZ" -> blanco = Math.max(blanco, 0.55F + 0.45F * suave(t / 2.2F));
+            case "LUZ" -> {
+                blanco = Math.max(blanco, 0.55F + 0.45F * suave(t / 2.2F));
+                dejarDeCaminar();
+            }
             case "CREDITOS" -> blanco = 1;
             case "POST", "FIN" -> {
                 Vec3 a = v("cam_a"), b = v("cam_b"), m = v("cam_mira");
@@ -353,7 +401,7 @@ public final class DesenlaceCliente {
             int barra = (int) (h * 0.1F);
             g.fill(0, 0, w, barra, 0xFF000000);
             g.fill(0, h - barra, w, h, 0xFF000000);
-            if ("CAMINA".equals(fase)) {
+            if ("CAMINA".equals(fase) && !alejando) {
                 String s = Component.translatable(MOD + ".des.soltar").getString();
                 g.drawString(f, s, w - 10 - f.width(s), barra / 2 - 4, 0xFF9A928A, false);
             }

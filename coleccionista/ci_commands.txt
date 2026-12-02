@@ -213,6 +213,7 @@ execute in minecraft:overworld positioned 85 -60 58 run evento bots 4
 evento sentidos bots true 3 4
 evento sentidos tiempos 8 120
 evento mascota tiempos 8 120
+evento mascota autobus 24
 evento hotel usar false
 evento porton abrir
 evento capitulo1 sala
@@ -257,6 +258,10 @@ evento sorpresa comer 2
 evento sorpresa rapido true
 evento sorpresa llegar
 #pausa 4
+evento sorpresa saltar
+#pausa 3
+evento sorpresa saltar
+#pausa 3
 evento sorpresa saltar
 #pausa 3
 evento sorpresa saltar
@@ -509,6 +514,8 @@ evento reiniciar confirmar
 #expect COLECCIONISTA_SORPRESA llegan
 #expect COLECCIONISTA_SORPRESA habla
 #expect COLECCIONISTA_DISCURSO sorpresa
+#expect COLECCIONISTA_SORPRESA sientense sillas=
+#expect COLECCIONISTA_SORPRESA presenta sentados=
 #expect COLECCIONISTA_SORPRESA sentados=
 #expect COLECCIONISTA_SORPRESA turno
 #expect COLECCIONISTA_SORPRESA vueltas
@@ -532,7 +539,8 @@ evento reiniciar confirmar
 #expect COLECCIONISTA_TE bebe
 #expect COLECCIONISTA_TE veneno
 #expect COLECCIONISTA_CUERPO veneno
-#expect COLECCIONISTA_TE cambio
+#expect COLECCIONISTA_TE vuelta al salon
+#expect COLECCIONISTA_TE duelos=
 #expect COLECCIONISTA_TE fin vivos=
 #expect COLECCIONISTA_DECISION te sola
 #expect COLECCIONISTA_DISCURSO te_fin

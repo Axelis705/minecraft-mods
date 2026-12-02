@@ -59,6 +59,8 @@ public final class VeintiunoCliente {
     private static PlayerModel<AbstractClientPlayer> ancho, delgado;
     /** El tamaño de una carta sobre la mesa (a lo largo, hacia el otro, y a lo ancho) y cuánto se separan. */
     private static final float LARGO = 0.36F, ANCHO = 0.24F, PASO = 0.27F;
+    /** La altura de las cartas sobre la silla: arriba de las orillas de madera de la mesa (0.975), no del paño (0.95). */
+    private static final float ALTO_CARTA = 0.98F;
 
     private VeintiunoCliente() {
     }
@@ -169,16 +171,21 @@ public final class VeintiunoCliente {
     }
 
     /** El centro de la carta k de ese lado (0 la tapada) sobre el tapete. */
+    /**
+     * Dónde va la carta k (de n) del lado l. (2-dic-2026, Axelis: "las cartas se ponen hacia arriba y no encaja; deberían ir hacia un lado, y
+     * algunas atraviesan la mesa") en fila de lado a lado frente a quien juega (a la derecha de su máquina), no hacia el otro jugador; y un
+     * poquito arriba del tapete, para no meterse en las orillas de madera de cada bloque de la mesa (que están más altas que el paño).
+     */
     private static Vec3 carta(int l, int k, int n) {
         double[] s = silla(l);
-        float paso = n > 6 ? PASO * 6F / n : PASO;
-        Vec3 p = new Vec3(s[0], s[1] + 0.952 + k * 0.002, s[2]);
-        return p.add(frente(s).scale(0.47 + paso * k)).add(derecha(s).scale(0.4));
+        float paso = n > 5 ? Math.min(PASO, 1.15F / (n - 1)) : PASO;
+        Vec3 p = new Vec3(s[0], s[1] + ALTO_CARTA + k * 0.002, s[2]);
+        return p.add(frente(s).scale(0.8)).add(derecha(s).scale(0.3 + (k - (n - 1) / 2.0) * paso));
     }
 
     private static Vec3 mazo() {
         double[] a = silla(0), b = silla(1);
-        return new Vec3((a[0] + b[0]) / 2, a[1] + 0.952, (a[2] + b[2]) / 2);
+        return new Vec3((a[0] + b[0]) / 2, a[1] + ALTO_CARTA, (a[2] + b[2]) / 2);
     }
 
     /** ¿Ve la cara de la tapada de ese lado? (su dueño, quien la espió o todos cuando se voltean) y cuál es (0 si no la ve). */

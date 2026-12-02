@@ -53,6 +53,7 @@ public final class TeCliente {
     private static CompoundTag estado = new CompoundTag(), mio = new CompoundTag();
     private static boolean jugadaVista, calizVista;
     private static long cineDe = -1;
+    private static String manosVista = "";
     /** El cáliz que señala la mano en la pantalla de elegir (-1 ninguno). */
     public static int senalado = -1;
     private static PlayerModel<AbstractClientPlayer> ancho, delgado;
@@ -184,6 +185,15 @@ public final class TeCliente {
         if (meToca("caliz") && !calizVista && mc.screen == null) {
             calizVista = true;
             mc.setScreen(new CalizScreen());
+        }
+        // las manos se sacuden y muestran la jugada: los dos jugadores lo ven desde un lado de la mesa (una vez por ronda)
+        String rondaClave = Nbt.i(estado, "duelo") + ":" + Nbt.i(estado, "ronda");
+        if ("MANOS".equals(fase()) && miLado() >= 0 && !rondaClave.equals(manosVista)) {
+            manosVista = rondaClave;
+            double[] a = silla(0), b = silla(1);
+            if (a != null && b != null) {
+                Cine.duelo(new Vec3(a[0], a[1], a[2]), new Vec3(b[0], b[1], b[2]), (ManoGigante.T_MUESTRA + 46) / 20F);
+            }
         }
         if (meToca("cine") && mio.getLong("bebeDesde") != cineDe) {
             cineDe = mio.getLong("bebeDesde");

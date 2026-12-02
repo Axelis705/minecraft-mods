@@ -250,6 +250,29 @@ public final class Cine {
         empezar("beber", desde, hasta, cabeza.add(0, -0.2, 0), segundos);
     }
 
+    /**
+     * (2-dic-2026, Axelis: "el que juega no ve la partida") piedra, papel o tijera en el té: mientras las manos se sacuden y muestran la
+     * jugada, la cámara sale a un lado de la mesa (a media altura) y se acerca despacio, viendo a los dos jugadores y las dos manos.
+     */
+    public static void duelo(Vec3 a, Vec3 b, float segundos) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) {
+            return;
+        }
+        if (activo) {
+            terminar(false);
+        }
+        Vec3 c = a.add(b).scale(0.5);
+        Vec3 eje = b.subtract(a).normalize();
+        Vec3 lado = new Vec3(-eje.z, 0, eje.x);
+        // del lado de la mesa donde quede la cámara más cerca de mí (para que el paso desde mis ojos no sea brusco)
+        if (mc.player.getEyePosition().subtract(c).dot(lado) < 0) {
+            lado = lado.scale(-1);
+        }
+        Vec3 desde = c.add(lado.scale(4.2)).add(0, 2.0, 0), hasta = c.add(lado.scale(3.2)).add(0, 1.5, 0);
+        empezar("duelo", desde, hasta, c.add(0, 1.0, 0), segundos);
+    }
+
     /** ¿La cámara está en el candado? */
     public static boolean enCandado() {
         return activo && "candado".equals(tipo);
