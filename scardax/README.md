@@ -7,7 +7,7 @@ Mod de Minecraft Forge 1.20.1 (Forge 47.4.10, Java 17) para controlar el spawneo
 - Para compilar: `gradlew build` (el .jar queda en `build/libs`).
 
 ## Uso
-`/scardax` (o `/quitarmobs`, solo operadores) abre la pantalla. Cada mob de **cualquier mod** aparece con su dibujo, su mod y su categoría:
+`/editmobs` (solo operadores) abre la pantalla. Cada mob de **cualquier mod** aparece con su dibujo, su mod y su categoría:
 - barra de spawneo de 0 a 300 % (100 % = normal, menos = aparece menos, más = aparecen extra en apariciones naturales);
 - botón **Quitar** (pone 0 %: no vuelve a aparecer);
 - filtros por texto, categoría, mod y estado; botones para quitar o restaurar todos los visibles;

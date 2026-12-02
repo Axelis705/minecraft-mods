@@ -13,7 +13,7 @@ import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-/** /scardax (o /quitarmobs): abre la pantalla de control de mobs. Solo operadores (nivel 2). */
+/** /editmobs: abre la pantalla de control de mobs. Solo operadores (nivel 2). (2-dic-2026: antes era /scardax o /quitarmobs.) */
 @Mod.EventBusSubscriber(modid = Scardax.MODID)
 public final class ScardaxCommand {
     private ScardaxCommand() {
@@ -22,11 +22,9 @@ public final class ScardaxCommand {
     @SubscribeEvent
     public static void onRegister(RegisterCommandsEvent e) {
         CommandDispatcher<CommandSourceStack> d = e.getDispatcher();
-        for (String name : new String[]{"scardax", "quitarmobs"}) {
-            d.register(Commands.literal(name)
-                    .requires(s -> s.hasPermission(2))
-                    .executes(ctx -> open(ctx.getSource())));
-        }
+        d.register(Commands.literal("editmobs")
+                .requires(s -> s.hasPermission(2))
+                .executes(ctx -> open(ctx.getSource())));
     }
 
     private static int open(CommandSourceStack src) throws CommandSyntaxException {
