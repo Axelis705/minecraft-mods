@@ -63,7 +63,8 @@ public final class CoreEntities {
     /** Asiento invisible para sentarse en bloques ({@link com.axeliscore.mundo.Asientos}); también es el punto de vista de la cámara de cine. */
     public static final RegistryObject<EntityType<com.axeliscore.mundo.Asiento>> ASIENTO = ENTITIES.register("asiento",
             () -> Reg.entity(AxelisCore.MODID, "asiento", EntityType.Builder.<com.axeliscore.mundo.Asiento>of(com.axeliscore.mundo.Asiento::new,
-                    MobCategory.MISC).sized(0.2F, 0.2F).clientTrackingRange(8).updateInterval(20).noSave()));
+                    MobCategory.MISC).sized(0.2F, 0.2F).clientTrackingRange(8).updateInterval(20)));
+    // (sin noSave: desde 1.21.x el servidor no deja montar entidades que no se guardan; el asiento se borra solo al quedar vacío)
 
     private CoreEntities() {
     }
