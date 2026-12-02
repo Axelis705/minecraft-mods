@@ -148,6 +148,8 @@ public final class Piano {
     // ------------------------------------------------------------------ del salón de té al salón de baile
 
     public static Component llamar(MinecraftServer s) {
+        // (2-dic-2026) las parejas o equipos de la sala anterior ya no cuentan aquí (si no, siguen saliendo en la tarjeta)
+        Evento.get(s).sinEquipos(s);
         if (!Complejo.construido(s, "piano")) {
             return Component.translatable(MOD + ".piano.sin_mapa");
         }
@@ -174,6 +176,8 @@ public final class Piano {
     }
 
     public static Component llegar(MinecraftServer s) {
+        // (2-dic-2026) las parejas o equipos de la sala anterior ya no cuentan aquí (si no, siguen saliendo en la tarjeta)
+        Evento.get(s).sinEquipos(s);
         if (!Complejo.construido(s, "piano")) {
             return Component.translatable(MOD + ".piano.sin_mapa");
         }

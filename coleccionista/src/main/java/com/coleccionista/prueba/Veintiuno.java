@@ -161,6 +161,8 @@ public final class Veintiuno {
     // ------------------------------------------------------------------ del salón de baile a la mesa de juego
 
     public static Component llamar(MinecraftServer s) {
+        // (2-dic-2026) las parejas o equipos de la sala anterior ya no cuentan aquí (si no, siguen saliendo en la tarjeta)
+        Evento.get(s).sinEquipos(s);
         if (!Complejo.construido(s, "veintiuno")) {
             return Component.translatable(MOD + ".v21.sin_mapa");
         }
@@ -187,6 +189,8 @@ public final class Veintiuno {
     }
 
     public static Component llegar(MinecraftServer s) {
+        // (2-dic-2026) las parejas o equipos de la sala anterior ya no cuentan aquí (si no, siguen saliendo en la tarjeta)
+        Evento.get(s).sinEquipos(s);
         if (!Complejo.construido(s, "veintiuno")) {
             return Component.translatable(MOD + ".v21.sin_mapa");
         }

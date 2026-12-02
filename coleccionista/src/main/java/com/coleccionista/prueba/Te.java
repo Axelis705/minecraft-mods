@@ -313,6 +313,8 @@ public final class Te {
 
     /** Al terminar la caja sorpresa: se abren las puertas de su pasillo y el Coleccionista los llama. */
     public static Component llamar(MinecraftServer s) {
+        // (2-dic-2026) las parejas o equipos de la sala anterior ya no cuentan aquí (si no, siguen saliendo en la tarjeta)
+        Evento.get(s).sinEquipos(s);
         if (!Complejo.construido(s, "te")) {
             return Component.translatable(MOD + ".te.sin_mapa");
         }
@@ -340,6 +342,8 @@ public final class Te {
 
     /** Los vivos pasan (sin que se note) del pasillo del teatrito al del salón de té y se abren las puertas al salón. */
     public static Component llegar(MinecraftServer s) {
+        // (2-dic-2026) las parejas o equipos de la sala anterior ya no cuentan aquí (si no, siguen saliendo en la tarjeta)
+        Evento.get(s).sinEquipos(s);
         if (!Complejo.construido(s, "te")) {
             return Component.translatable(MOD + ".te.sin_mapa");
         }

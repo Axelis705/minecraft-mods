@@ -221,9 +221,5 @@ public class Creditos extends Screen {
         if (t > total - 1.2F) {
             g.fill(0, 0, width, height, Ui.alpha(0xFF000000, suave((t - (total - 1.2F)) / 1.0F)));
         }
-        if (t > 3F && t < total - 2F) {
-            String s = tr("saltar");
-            g.drawString(f, s, width - 8 - f.width(s), height - 14, 0x80777068, false);
-        }
     }
 }
