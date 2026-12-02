@@ -60,7 +60,11 @@ import java.util.UUID;
  * explica: piedra, papel o tijera; el que pierde bebe de uno de sus cinco cálices, y uno de los cinco está envenenado (al azar). Ah, y solo
  * uno de cada pareja sale.
  * <p>
- * Los duelos van uno por uno: cada ronda los dos eligen en secreto (si no, al azar); dos manos gigantes de porcelana salen de la mesa, se
+ * (2-dic-2026, Axelis: "que cada pareja tenga su cuartito y que no se vean entre salas") ya hechas las parejas, en un apagón cada pareja
+ * aparece en su cuarto (zona {@code te_cuartos}), sentada frente a frente en su mesa; la tele de cada cuarto explica y todos los duelos
+ * van AL MISMO TIEMPO. Cuando ya terminaron todos, en otro apagón los ganadores vuelven al salón y los muertos quedan en las jaulas.
+ * <p>
+ * En cada duelo: cada ronda los dos eligen en secreto (si no, al azar); dos manos gigantes de porcelana salen de la mesa, se
  * sacuden tres veces y muestran las jugadas. El que pierde agarra uno de sus cálices (la mano es el mouse) y se le ve bebiendo: a salvo, se
  * marea y sigue; envenenado, tose, se pone verde y se va de espaldas con la silla. Luego, en un parpadeo de oscuridad, el muerto queda en
  * una jaula (verde, tieso) y el ganador en otra, y la siguiente pareja aparece en la mesa. Si sobra alguien sin pareja, juega contra la
@@ -90,7 +94,7 @@ public final class Te {
     public static final int T_TRAGA = 60, T_SALVO = 120, T_MUERE = 130;
 
     public enum Fase {
-        NADA, PASILLO, LLEGANDO, HABLANDO, PAREJAS, JAULAS, REGLAS, JUGADA, MANOS, CALIZ, BEBE, MUERE, CAMBIO, FIN
+        NADA, PASILLO, LLEGANDO, HABLANDO, PAREJAS, JAULAS, REGLAS, JUGADA, MANOS, CALIZ, BEBE, MUERE, CAMBIO, DUELOS, VUELTA, FIN
     }
 
     private static Fase fase = Fase.NADA;
@@ -113,11 +117,47 @@ public final class Te {
     /** En qué jaula está cada quien (vivo o muerto). */
     private static final Map<UUID, Integer> jaulaDe = new HashMap<>();
     private static final Map<Integer, Cadaver> muertosEnJaula = new HashMap<>();
-    /** El duelo de ahora: las sillas, las manos, los cálices que quedan (bits), cuál tiene veneno, las jugadas y quién perdió. */
-    private static final Silla[] silla = new Silla[2];
-    private static final ManoGigante[] mano = new ManoGigante[2];
-    private static final int[] copas = new int[2], veneno = new int[2], jugada = new int[2];
-    private static final long[] botJuega = new long[2];
+    /**
+     * Un duelo (una pareja en su cuarto). Todos van a la vez: para atender a uno se "carga" ({@link #cargar}) en las variables de abajo, se
+     * hace lo de siempre y se guarda ({@link #guardar}). Los arreglos (sillas, manos, cálices...) son los del duelo (no se copian).
+     */
+    private static final class Duelo {
+        final UUID[] par;
+        final int k;
+        Fase fase = Fase.REGLAS;
+        long desde;
+        final Silla[] silla = new Silla[2];
+        final ManoGigante[] mano = new ManoGigante[2];
+        final int[] copas = new int[2], veneno = new int[2], jugada = new int[2];
+        final long[] botJuega = new long[2];
+        int perdedor = -1, ganador = -1, bebida = -1, ronda;
+        boolean muere, muneca, munecaRota, listo;
+        long bebeDesde, munecaJuegaEn = -1, munecaBebeEn = -1;
+        String resultado = "";
+
+        Duelo(UUID[] par, int k) {
+            this.par = par;
+            this.k = k;
+        }
+
+        boolean tiene(UUID id) {
+            return id != null && (id.equals(par[0]) || id.equals(par[1]));
+        }
+    }
+
+    private static final List<Duelo> duelos = new ArrayList<>();
+    /** El duelo que se está atendiendo (null: ninguno). */
+    private static Duelo cur;
+    /** La fase de todo el té mientras van los duelos (DUELOS o VUELTA); {@link #fase} es la del duelo cargado. */
+    private static Fase general = Fase.NADA;
+    /** La fase (y desde cuándo) de todo el té, guardadas mientras hay un duelo cargado. */
+    private static Fase faseFuera = Fase.NADA;
+    private static long desdeFuera;
+    /** Las variables del duelo cargado. */
+    private static Silla[] silla = new Silla[2];
+    private static ManoGigante[] mano = new ManoGigante[2];
+    private static int[] copas = new int[2], veneno = new int[2], jugada = new int[2];
+    private static long[] botJuega = new long[2];
     private static int perdedor = -1, ganador = -1, bebida = -1, ronda;
     private static boolean muere, muneca, munecaRota;
     private static long bebeDesde, munecaJuegaEn, munecaBebeEn;
@@ -129,10 +169,106 @@ public final class Te {
     private Te() {
     }
 
+    /** Pone el duelo {@code d} en las variables de siempre (fase, desde, sillas, manos, cálices...). */
+    private static void cargar(Duelo d) {
+        if (cur == null) {
+            faseFuera = fase;
+            desdeFuera = desde;
+        }
+        cur = d;
+        duelo = d.k;
+        fase = d.fase;
+        desde = d.desde;
+        silla = d.silla;
+        mano = d.mano;
+        copas = d.copas;
+        veneno = d.veneno;
+        jugada = d.jugada;
+        botJuega = d.botJuega;
+        perdedor = d.perdedor;
+        ganador = d.ganador;
+        bebida = d.bebida;
+        ronda = d.ronda;
+        muere = d.muere;
+        muneca = d.muneca;
+        munecaRota = d.munecaRota;
+        bebeDesde = d.bebeDesde;
+        munecaJuegaEn = d.munecaJuegaEn;
+        munecaBebeEn = d.munecaBebeEn;
+        resultado = d.resultado;
+    }
+
+    /** Guarda lo que cambió del duelo cargado y regresa a la fase general. */
+    private static void guardar() {
+        Duelo d = cur;
+        if (d == null) {
+            return;
+        }
+        d.fase = fase;
+        d.desde = desde;
+        d.perdedor = perdedor;
+        d.ganador = ganador;
+        d.bebida = bebida;
+        d.ronda = ronda;
+        d.muere = muere;
+        d.muneca = muneca;
+        d.munecaRota = munecaRota;
+        d.bebeDesde = bebeDesde;
+        d.munecaJuegaEn = munecaJuegaEn;
+        d.munecaBebeEn = munecaBebeEn;
+        d.resultado = resultado;
+        cur = null;
+        fase = faseFuera;
+        desde = desdeFuera;
+        silla = new Silla[2];
+        mano = new ManoGigante[2];
+        copas = new int[2];
+        veneno = new int[2];
+        jugada = new int[2];
+        botJuega = new long[2];
+    }
+
+    /** El duelo de esa pieza (o null). */
+    private static Duelo dueloDe(UUID id) {
+        for (Duelo d : duelos) {
+            if (d.tiene(id)) {
+                return d;
+            }
+        }
+        return null;
+    }
+
+    /** ¿Ya van los duelos (en sus cuartos)? */
+    private static boolean enDuelos() {
+        return general == Fase.DUELOS || general == Fase.VUELTA;
+    }
+
+    /** Los jugadores del duelo cargado. */
+    private static List<ServerPlayer> delDuelo(MinecraftServer s) {
+        List<ServerPlayer> l = new ArrayList<>();
+        for (ServerPlayer sp : s.getPlayerList().getPlayers()) {
+            if (cur != null && cur.tiene(sp.getUUID())) {
+                l.add(sp);
+            }
+        }
+        return l;
+    }
+
+    /** Un sonido para el cuarto del duelo cargado (en la mesa). */
+    private static void sonidoCuarto(MinecraftServer s, SoundEvent e, float vol, float tono) {
+        Silla si = silla[0] != null ? silla[0] : silla[1];
+        BlockPos m = cur == null ? null : Complejo.pos(s, "tec." + cur.k + ".mesa");
+        if (m != null) {
+            s.overworld().playSound(null, m.getX() + 0.5, m.getY() + 0.5, m.getZ() + 0.5, e, SoundSource.PLAYERS, vol, tono);
+        } else if (si != null) {
+            s.overworld().playSound(null, si.getX(), si.getY() + 1, si.getZ(), e, SoundSource.PLAYERS, vol, tono);
+        }
+    }
+
     public static void init() {
         AxelisCore.onServerTick(Te::tick);
         AxelisCore.onLogin(p -> {
-            PlayerStore.Sync.toPlayer(p, KEY, estado());
+            enviar(Plat.server(p));
             mio(Plat.server(p), p);
         });
         Actions.on(ACCION, Te::accion);
@@ -509,7 +645,7 @@ public final class Te {
         desde = t;
         apagonFin = t + 70;
         ev.reloj(s, 0);
-        Apagon.hacer(s, s.getPlayerList().getPlayers(), 60, () -> aLasJaulas(s));
+        Apagon.hacer(s, s.getPlayerList().getPlayers(), 60, () -> aLosCuartos(s));
         enviar(s);
     }
 
@@ -519,6 +655,41 @@ public final class Te {
     }
 
     /** En lo oscuro: todos a sus jaulas, menos la primera pareja, que queda en las sillas de la mesa. */
+    /** En lo oscuro: cada pareja a su cuarto, sentada en su mesa, con sus manos y sus cálices. Los demás (no debería haber) a las jaulas. */
+    private static void aLosCuartos(MinecraftServer s) {
+        for (Silla si : sofa) {
+            si.soltar();
+            si.discard();
+        }
+        sofa.clear();
+        botVa.clear();
+        duelos.clear();
+        jaulaDe.clear();
+        int n = Math.min(parejas.size(), com.coleccionista.mapa.SalaTeCuartos.CUARTOS);
+        for (int i = 0; i < n; i++) {
+            Duelo d = new Duelo(parejas.get(i), i);
+            duelos.add(d);
+            cargar(d);
+            crearManos(s);
+            aLaMesa(s, d.par);
+            fase = Fase.REGLAS;
+            guardar();
+        }
+        // (si fueran más de 15 parejas: los que sobran esperan en las jaulas del salón)
+        Evento ev = Evento.get(s);
+        List<Integer> orden = ordenJaulas();
+        int j = 0;
+        for (Pieza p : ev.vivos()) {
+            Entity e = Evento.entidad(s, p);
+            if (e != null && dueloDe(p.id) == null && j < orden.size()) {
+                jaulaDe.put(p.id, orden.get(j));
+                aJaula(s, e, orden.get(j++));
+            }
+        }
+        luces(s, true);
+        Coleccionista.LOGGER.info("COLECCIONISTA_TE cuartos={} jaulas={}", duelos.size(), jaulaDe.size());
+    }
+
     private static void aLasJaulas(MinecraftServer s) {
         for (Silla si : sofa) {
             si.soltar();
@@ -587,7 +758,7 @@ public final class Te {
     }
 
     private static void crearManos(MinecraftServer s) {
-        BlockPos m = Complejo.pos(s, "te.mesa");
+        BlockPos m = Complejo.pos(s, cur != null ? "tec." + cur.k + ".mesa" : "te.mesa");
         if (m == null) {
             return;
         }
@@ -601,8 +772,8 @@ public final class Te {
             if (g == null) {
                 continue;
             }
-            double x = SalaTeOrigen.x(s) + SalaTe.CX + (lado == 0 ? -2.2 : 2.2);
-            double z = SalaTeOrigen.z(s) + SalaTe.CZ;
+            double x = cur != null ? m.getX() + 0.5 + (lado == 0 ? -2.2 : 2.2) : SalaTeOrigen.x(s) + SalaTe.CX + (lado == 0 ? -2.2 : 2.2);
+            double z = cur != null ? m.getZ() + 0.5 : SalaTeOrigen.z(s) + SalaTe.CZ;
             float yaw = lado == 0 ? 270F : 90F;
             g.moveTo(x, y, z, yaw, 0F);
             g.setYHeadRot(yaw);
@@ -621,7 +792,7 @@ public final class Te {
                 silla[lado].discard();
                 silla[lado] = null;
             }
-            String m = "te.silla." + lado;
+            String m = cur != null ? "tec." + cur.k + ".silla." + lado : "te.silla." + lado;
             BlockPos b = Complejo.pos(s, m);
             Silla si = b == null ? null : ModRegistry.SILLA.get().create(l);
             if (si == null) {
@@ -655,7 +826,7 @@ public final class Te {
         Pantallas.soloGrande(s, true);
         Pantallas.hablar(s, "te_reglas", () -> {
             if (fase == Fase.REGLAS) {
-                empezarDuelo(s);
+                empezarDuelos(s);
             }
         });
         enviar(s);
@@ -663,12 +834,26 @@ public final class Te {
     }
 
     private static UUID lado(int l) {
-        return duelo < 0 || duelo >= parejas.size() ? null : parejas.get(duelo)[l];
+        return cur == null ? null : cur.par[l];
+    }
+
+    /** Ya explicó: empiezan todos los duelos a la vez, cada uno en su cuarto. */
+    private static void empezarDuelos(MinecraftServer s) {
+        general = Fase.DUELOS;
+        fase = Fase.DUELOS;
+        desde = t;
+        Pantallas.modo(s, "texto", Component.translatable(MOD + ".te.pantalla.cuartos").getString());
+        for (Duelo d : duelos) {
+            cargar(d);
+            empezarDuelo(s);
+            guardar();
+        }
+        enviar(s);
+        Coleccionista.LOGGER.info("COLECCIONISTA_TE duelos={} a la vez", duelos.size());
     }
 
     private static void empezarDuelo(MinecraftServer s) {
-        if (duelo < 0 || duelo >= parejas.size()) {
-            fin(s);
+        if (cur == null) {
             return;
         }
         Evento ev = Evento.get(s);
@@ -680,10 +865,11 @@ public final class Te {
         perdedor = -1;
         ganador = -1;
         String a = nombre(ev, lado(0)), b = muneca ? Component.translatable(MOD + ".te.muneca").getString() : nombre(ev, lado(1));
-        Anuncio.titulo(s, Component.translatable(MOD + ".te.duelo.titulo", duelo + 1, parejas.size()).withStyle(ChatFormatting.GOLD),
-                Component.translatable(MOD + ".te.duelo.sub", a, b));
-        Pantallas.modo(s, "texto", Component.translatable(MOD + ".te.pantalla.duelo", a, b).getString());
-        Anuncio.sonido(s, SoundEvents.BELL_BLOCK, 1F, 0.6F);
+        for (ServerPlayer sp : delDuelo(s)) {
+            Fx.title(sp, Component.translatable(MOD + ".te.duelo.titulo.cuarto").withStyle(ChatFormatting.GOLD),
+                    Component.translatable(MOD + ".te.duelo.sub", a, b), 0xE8E2D8);
+        }
+        sonidoCuarto(s, SoundEvents.BELL_BLOCK, 1F, 0.6F);
         Coleccionista.LOGGER.info("COLECCIONISTA_TE duelo {} {} vs {} veneno={},{}", duelo + 1, a, b, veneno[0], veneno[1]);
         nuevaRonda(s);
     }
@@ -702,16 +888,15 @@ public final class Te {
             }
         }
         Evento ev = Evento.get(s);
-        ev.reloj(s, segundosJugada);
         for (int l = 0; l < 2; l++) {
             Pieza p = lado(l) == null ? null : ev.pieza(lado(l));
             botJuega[l] = p != null && p.bot ? t + (rapido ? 6 : 25 + R.nextInt(70)) : -1;
         }
         munecaJuegaEn = muneca ? t + 20 + R.nextInt(40) : -1;
-        for (ServerPlayer sp : s.getPlayerList().getPlayers()) {
+        for (ServerPlayer sp : delDuelo(s)) {
             mio(s, sp);
         }
-        enviar(s);
+        enviarDuelo(s);
     }
 
     /** Alguien eligió su jugada (1 piedra, 2 papel, 3 tijera). Cuando ya están las dos, las manos se sacuden. */
@@ -726,13 +911,13 @@ public final class Te {
                 mio(s, sp);
             }
         }
-        // a todos: un clic de que ya eligió (sin decir qué)
-        Anuncio.sonido(s, SoundEvents.STONE_BUTTON_CLICK_ON, 0.6F, 1.4F);
+        // en el cuarto: un clic de que ya eligió (sin decir qué)
+        sonidoCuarto(s, SoundEvents.STONE_BUTTON_CLICK_ON, 0.6F, 1.4F);
         Coleccionista.LOGGER.info("COLECCIONISTA_TE elige {} ronda={}", nombre(ev, lado(l)), ronda);
         if (jugada[0] != ManoGigante.NADA && jugada[1] != ManoGigante.NADA) {
             revelar(s);
         } else {
-            enviar(s);
+            enviarDuelo(s);
         }
         return true;
     }
@@ -740,16 +925,15 @@ public final class Te {
     private static void revelar(MinecraftServer s) {
         fase = Fase.MANOS;
         desde = t;
-        Evento.get(s).reloj(s, 0);
         for (int l = 0; l < 2; l++) {
             if (mano[l] != null) {
                 mano[l].jugar(jugada[l]);
             }
         }
-        for (ServerPlayer sp : s.getPlayerList().getPlayers()) {
+        for (ServerPlayer sp : delDuelo(s)) {
             mio(s, sp);
         }
-        enviar(s);
+        enviarDuelo(s);
     }
 
     /** Piedra le gana a tijera, tijera a papel y papel a piedra. Devuelve el lado que pierde, o -1 si empatan. */
@@ -779,16 +963,14 @@ public final class Te {
                         : muneca ? "muneca" : nombre(ev, lado(1)));
         if (pierde < 0) {
             resultado = "empate";
-            Anuncio.sonido(s, SoundEvents.NOTE_BLOCK_BASS.get(), 1F, 0.7F);
+            sonidoCuarto(s, SoundEvents.NOTE_BLOCK_BASS.get(), 1F, 0.7F);
         } else {
             perdedor = pierde;
             resultado = "pierde";
-            Anuncio.sonido(s, SoundEvents.NOTE_BLOCK_BASS.get(), 1F, 0.5F);
-            Anuncio.sonido(s, SoundEvents.WARDEN_HEARTBEAT, 1F, 1F);
-            String quien = pierde == 1 && muneca ? Component.translatable(MOD + ".te.muneca").getString() : nombre(ev, lado(pierde));
-            Pantallas.modo(s, "texto", Component.translatable(MOD + ".te.pantalla.bebe", quien).getString());
+            sonidoCuarto(s, SoundEvents.NOTE_BLOCK_BASS.get(), 1F, 0.5F);
+            sonidoCuarto(s, SoundEvents.WARDEN_HEARTBEAT, 1F, 1F);
         }
-        enviar(s);
+        enviarDuelo(s);
     }
 
     private static void elegirCaliz(MinecraftServer s) {
@@ -800,7 +982,6 @@ public final class Te {
             }
         }
         Evento ev = Evento.get(s);
-        ev.reloj(s, segundosCaliz);
         UUID id = lado(perdedor);
         Pieza p = id == null ? null : ev.pieza(id);
         botJuega[0] = botJuega[1] = -1;
@@ -810,10 +991,10 @@ public final class Te {
         } else if (p != null && p.bot) {
             botJuega[perdedor] = t + (rapido ? 8 : 40 + R.nextInt(60));
         }
-        for (ServerPlayer sp : s.getPlayerList().getPlayers()) {
+        for (ServerPlayer sp : delDuelo(s)) {
             mio(s, sp);
         }
-        enviar(s);
+        enviarDuelo(s);
     }
 
     private static int calizAlAzar(int l) {
@@ -838,15 +1019,14 @@ public final class Te {
         desde = t;
         bebeDesde = s.overworld().getGameTime();
         Evento ev = Evento.get(s);
-        ev.reloj(s, 0);
         Silla si = silla[perdedor];
         if (si != null) {
             s.overworld().playSound(null, si.getX(), si.getY() + 1, si.getZ(), SoundEvents.GLASS_HIT, SoundSource.PLAYERS, 1F, 1.4F);
         }
-        for (ServerPlayer sp : s.getPlayerList().getPlayers()) {
+        for (ServerPlayer sp : delDuelo(s)) {
             mio(s, sp);
         }
-        enviar(s);
+        enviarDuelo(s);
         Coleccionista.LOGGER.info("COLECCIONISTA_TE bebe {} caliz={} quedan={}", perdedor == 1 && muneca ? "muneca" : nombre(ev, lado(perdedor)),
                 k + 1, Integer.bitCount(copas[perdedor]));
         return true;
@@ -866,7 +1046,7 @@ public final class Te {
             sonidoMesa(s, l, SoundEvents.GENERIC_DRINK, 1.2F, 0.85F);
         }
         if (dt < T_TRAGA && dt % 14 == 0) {
-            Anuncio.sonido(s, SoundEvents.WARDEN_HEARTBEAT, 0.8F, 1F);
+            sonidoCuarto(s, SoundEvents.WARDEN_HEARTBEAT, 0.8F, 1F);
         }
         Evento ev = Evento.get(s);
         UUID id = lado(l);
@@ -876,7 +1056,7 @@ public final class Te {
             if (!muere) {
                 resultado = "salvo";
                 sonidoMesa(s, l, SoundEvents.PLAYER_BURP, 1F, 0.8F);
-                Anuncio.sonido(s, SoundEvents.AMETHYST_BLOCK_CHIME, 1F, 0.9F);
+                sonidoCuarto(s, SoundEvents.AMETHYST_BLOCK_CHIME, 1F, 0.9F);
                 if (e instanceof ServerPlayer sp) {
                     sp.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 150, 0, false, false));
                 }
@@ -885,7 +1065,7 @@ public final class Te {
                 resultado = "veneno";
                 sonidoMesa(s, l, SoundEvents.WITCH_DRINK, 1.2F, 0.5F);
                 sonidoMesa(s, l, SoundEvents.PLAYER_HURT_DROWN, 1.2F, 0.8F);
-                Anuncio.sonido(s, SoundEvents.ELDER_GUARDIAN_CURSE, 0.5F, 1.4F);
+                sonidoCuarto(s, SoundEvents.ELDER_GUARDIAN_CURSE, 0.5F, 1.4F);
                 if (e instanceof ServerPlayer sp) {
                     sp.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 120, 1, false, false));
                     sp.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 80, 0, false, false));
@@ -893,7 +1073,7 @@ public final class Te {
                 }
                 Coleccionista.LOGGER.info("COLECCIONISTA_TE veneno {}", l == 1 && muneca ? "muneca" : nombre(ev, id));
             }
-            enviar(s);
+            enviarDuelo(s);
         }
         if (muere && dt > T_TRAGA && dt < T_MUERE) {
             // se ahoga: tos, arcadas y burbujas verdes
@@ -950,11 +1130,11 @@ public final class Te {
                 }
             }
         }
-        for (ServerPlayer sp : s.getPlayerList().getPlayers()) {
+        for (ServerPlayer sp : delDuelo(s)) {
             Fx.shake(sp, 0.6F, 10);
             mio(s, sp);
         }
-        enviar(s);
+        enviarDuelo(s);
     }
 
     /** Un parpadeo de oscuridad: el muerto a una jaula, el ganador a otra y la siguiente pareja a la mesa. */
@@ -1027,6 +1207,14 @@ public final class Te {
         if (o != null) {
             net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(o.getX() + SalaTe.MX0 - 4, o.getY(), o.getZ() + SalaTe.MZ0 - 4,
                     o.getX() + SalaTe.MX1 + 5, o.getY() + 5, o.getZ() + SalaTe.MZ1 + 5);
+            for (Cadaver c : l.getEntitiesOfClass(Cadaver.class, box, x -> p.id.equals(x.dueno()))) {
+                c.discard();
+            }
+        }
+        BlockPos oc = Complejo.origen(s, "te_cuartos");
+        if (oc != null) {
+            net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(oc.getX() - 2, oc.getY() - 2, oc.getZ() - 2, oc.getX() + 46,
+                    oc.getY() + 10, oc.getZ() + 44);
             for (Cadaver c : l.getEntitiesOfClass(Cadaver.class, box, x -> p.id.equals(x.dueno()))) {
                 c.discard();
             }
@@ -1147,6 +1335,58 @@ public final class Te {
                     reglas(s);
                 }
             }
+            case DUELOS -> duelosTick(s);
+            case VUELTA -> {
+                if (t >= apagonFin) {
+                    fin(s);
+                }
+            }
+            case CAMBIO -> {
+                if (t >= apagonFin) {
+                    if (duelo < parejas.size() && !pararTras) {
+                        empezarDuelo(s);
+                    } else {
+                        fin(s);
+                    }
+                }
+            }
+            case FIN -> {
+                if (aPiano > 0 && t >= aPiano) {
+                    aPiano = 0;
+                    Veintiuno.llamar(s);
+                    return;
+                }
+            }
+            default -> {
+            }
+        }
+        if (t % 20 == 0 && fase.ordinal() >= Fase.REGLAS.ordinal() && fase != Fase.FIN && fase != Fase.CAMBIO && fase != Fase.VUELTA) {
+            vigilar(s);
+        }
+        if (t % 40 == 0) {
+            enviar(s);
+        }
+    }
+
+    /** Cada duelo, en su cuarto: se carga, se hace lo de su fase y se guarda. Cuando ya terminaron todos, de regreso al salón. */
+    private static void duelosTick(MinecraftServer s) {
+        boolean todos = true;
+        for (Duelo d : new ArrayList<>(duelos)) {
+            if (d.listo) {
+                continue;
+            }
+            cargar(d);
+            dueloTick(s, t - desde);
+            guardar();
+            todos &= d.listo;
+        }
+        if (todos && general == Fase.DUELOS) {
+            volverAlSalon(s);
+        }
+    }
+
+    private static void dueloTick(MinecraftServer s, long dt) {
+        switch (fase) {
             case JUGADA -> {
                 for (int l = 0; l < 2; l++) {
                     if (botJuega[l] > 0 && t >= botJuega[l]) {
@@ -1210,57 +1450,98 @@ public final class Te {
                     beber(s, calizAlAzar(1));
                 }
                 if (fase == Fase.CALIZ && dt >= segundosCaliz * 20L) {
-                    Anuncio.todos(s, Anuncio.coleccionista(Component.translatable(MOD + ".te.chat.elijo")));
+                    for (ServerPlayer sp : delDuelo(s)) {
+                        Plat.msg(sp, Anuncio.coleccionista(Component.translatable(MOD + ".te.chat.elijo")), false);
+                    }
                     beber(s, calizAlAzar(perdedor));
                 }
             }
             case BEBE -> bebeTick(s, dt);
             case MUERE -> {
-                if (dt >= 90 && !com.coleccionista.evento.Decision.pendiente("te")) {
-                    if (muertes > decididas && duelo + 1 < parejas.size()) {
-                        // (30-nov-2026) cayó alguien y quedan duelos: ¿que caiga otro o ya? (el organizador; si no hay, el juego)
-                        decididas = muertes;
-                        int vivos = Evento.get(s).vivos().size();
-                        int auto = com.coleccionista.evento.Decision.objetivoAuto(alEmpezar);
-                        com.coleccionista.evento.Decision.tras(s, "te", ultimoMuerto, muertes, vivos, auto, () -> cambio(s), () -> {
-                            // ya: los duelos que faltan no se juegan (esas parejas se salvan)
-                            pararTras = true;
-                            cambio(s);
-                        });
-                    } else {
-                        cambio(s);
-                    }
-                }
-            }
-            case CAMBIO -> {
-                if (t >= apagonFin) {
-                    if (duelo < parejas.size() && !pararTras) {
-                        empezarDuelo(s);
-                    } else {
-                        fin(s);
-                    }
-                }
-            }
-            case FIN -> {
-                if (aPiano > 0 && t >= aPiano) {
-                    aPiano = 0;
-                    Veintiuno.llamar(s);
-                    return;
+                // (2-dic: todos los duelos van a la vez; cada pareja deja a uno) el duelo ya terminó
+                if (dt >= 90 && cur != null) {
+                    cur.listo = true;
                 }
             }
             default -> {
             }
         }
-        if (t % 20 == 0 && fase.ordinal() >= Fase.REGLAS.ordinal() && fase != Fase.FIN && fase != Fase.CAMBIO) {
-            vigilar(s);
-        }
-        if (t % 40 == 0) {
-            enviar(s);
-        }
+    }
+
+    /**
+     * Terminaron todos los duelos: un apagón y, en lo oscuro, los ganadores vuelven al salón (frente a la salida) y los muertos quedan en
+     * las jaulas colgadas. Las sillas y las manos de los cuartos se quitan.
+     */
+    private static void volverAlSalon(MinecraftServer s) {
+        general = Fase.VUELTA;
+        fase = Fase.VUELTA;
+        desde = t;
+        apagonFin = t + 70;
+        Apagon.hacer(s, s.getPlayerList().getPlayers(), 60, () -> {
+            Evento ev = Evento.get(s);
+            BlockPos c = Complejo.pos(s, "te.centro");
+            int n = 0;
+            for (Duelo d : duelos) {
+                for (int l = 0; l < 2; l++) {
+                    UUID id = d.par[l];
+                    Pieza p = id == null ? null : ev.pieza(id);
+                    if (p == null) {
+                        continue;
+                    }
+                    if (p.vivo()) {
+                        Entity e = Evento.entidad(s, p);
+                        if (e != null && c != null) {
+                            e.stopRiding();
+                            ir(s, e, c.getX() + 0.5 - (n / 4) * 1.4, c.getY(), c.getZ() + 0.5 - 2.1 + (n % 4) * 1.4, 90F);
+                            n++;
+                            if (!ganadores.contains(id)) {
+                                ganadores.add(id);
+                            }
+                        }
+                    } else {
+                        int j = jaulaLibre();
+                        if (j >= 0) {
+                            muertoAJaula(s, p, j);
+                        }
+                    }
+                }
+                for (int l = 0; l < 2; l++) {
+                    if (d.silla[l] != null) {
+                        d.silla[l].soltar();
+                        d.silla[l].discard();
+                        d.silla[l] = null;
+                    }
+                    if (d.mano[l] != null) {
+                        d.mano[l].discard();
+                        d.mano[l] = null;
+                    }
+                }
+            }
+            // los que esperaban en las jaulas (si sobraron) también bajan
+            for (UUID id : new ArrayList<>(jaulaDe.keySet())) {
+                Pieza p = ev.pieza(id);
+                Entity e = p == null || !p.vivo() ? null : Evento.entidad(s, p);
+                if (e != null && c != null) {
+                    ir(s, e, c.getX() + 0.5 - (n / 4) * 1.4, c.getY(), c.getZ() + 0.5 - 2.1 + (n % 4) * 1.4, 90F);
+                    n++;
+                }
+            }
+            jaulaDe.clear();
+            Coleccionista.LOGGER.info("COLECCIONISTA_TE vuelta al salon vivos={} muertos={}", n, muertosEnJaula.size());
+        });
+        enviar(s);
     }
 
     /** Los de la mesa no se levantan; los de las jaulas no se salen (si alguien se sale o se reconecta, vuelve a su lugar). */
     private static void vigilar(MinecraftServer s) {
+        if (cur == null && enDuelos()) {
+            for (Duelo d : duelos) {
+                cargar(d);
+                vigilar(s);
+                guardar();
+            }
+            return;
+        }
         Evento ev = Evento.get(s);
         for (int l = 0; l < 2; l++) {
             UUID id = lado(l);
@@ -1325,6 +1606,7 @@ public final class Te {
                 m.estado(ManoGigante.BAJA);
             }
         }
+        general = Fase.NADA;
         luces(s, false);
         Pantallas.hablar(s, "te_fin", () -> {
             if (fase == Fase.FIN) {
@@ -1375,6 +1657,19 @@ public final class Te {
     // ------------------------------------------------------------------ lo que mandan los clientes
 
     private static void accion(ServerPlayer p, CompoundTag d) {
+        Duelo du = dueloDe(p.getUUID());
+        if (!enDuelos() || du == null || cur != null) {
+            return;
+        }
+        cargar(du);
+        try {
+            accion0(p, d);
+        } finally {
+            guardar();
+        }
+    }
+
+    private static void accion0(ServerPlayer p, CompoundTag d) {
         MinecraftServer s = p.server;
         String que = d.getString("que");
         int l = p.getUUID().equals(lado(0)) ? 0 : p.getUUID().equals(lado(1)) ? 1 : -1;
@@ -1451,11 +1746,83 @@ public final class Te {
 
     private static void enviar(MinecraftServer s) {
         srv = s;
-        PlayerStore.Sync.toAll(s, KEY, estado());
+        if (!enDuelos() || general == Fase.VUELTA) {
+            PlayerStore.Sync.toAll(s, KEY, estado());
+            return;
+        }
+        // cada quien recibe lo de SU duelo (su cuarto); los que no juegan (organizador, fantasmas), el del cuarto donde estén
+        Duelo antes = cur;
+        if (antes != null) {
+            guardar();
+        }
+        CompoundTag general = estado();
+        Map<Duelo, CompoundTag> cache = new HashMap<>();
+        for (ServerPlayer sp : s.getPlayerList().getPlayers()) {
+            Duelo d = dueloDe(sp.getUUID());
+            if (d == null) {
+                d = cuartoCerca(s, sp);
+            }
+            if (d == null) {
+                PlayerStore.Sync.toPlayer(sp, KEY, general);
+                continue;
+            }
+            CompoundTag tag = cache.get(d);
+            if (tag == null) {
+                cargar(d);
+                tag = estado();
+                guardar();
+                cache.put(d, tag);
+            }
+            PlayerStore.Sync.toPlayer(sp, KEY, tag);
+        }
+        if (antes != null) {
+            cargar(antes);
+        }
+    }
+
+    private static void enviarDuelo(MinecraftServer s) {
+        enviar(s);
+    }
+
+    /** Lleva a alguien (el organizador) a ver el cuarto k: parado junto a la puerta de la tele, mirando la mesa. */
+    public static boolean verCuarto(ServerPlayer sp, int k) {
+        BlockPos c = Complejo.pos(sp.server, "tec." + k + ".centro"), m = Complejo.pos(sp.server, "tec." + k + ".mesa");
+        if (c == null || m == null) {
+            return false;
+        }
+        double x = c.getX() + 0.5, y = c.getY(), z = c.getZ() + 0.5;
+        float yaw = (float) Math.toDegrees(Math.atan2(-(m.getX() + 0.5 - x), m.getZ() + 0.5 - z));
+        sp.teleportTo(sp.serverLevel(), x, y, z, yaw, 30F);
+        enviar(sp.server);
+        return true;
+    }
+
+    /** El duelo del cuarto donde está alguien que no juega (a menos de 9 bloques de su mesa), o null. */
+    private static Duelo cuartoCerca(MinecraftServer s, ServerPlayer sp) {
+        for (Duelo d : duelos) {
+            BlockPos m = Complejo.pos(s, "tec." + d.k + ".mesa");
+            if (m != null && sp.distanceToSqr(m.getX() + 0.5, m.getY(), m.getZ() + 0.5) < 9 * 9) {
+                return d;
+            }
+        }
+        return null;
     }
 
     /** Lo de cada pieza: de qué lado de la mesa está, si tiene que elegir jugada o cáliz, y la cámara cuando bebe. */
     private static void mio(MinecraftServer s, ServerPlayer sp) {
+        if (cur == null && enDuelos()) {
+            Duelo du = dueloDe(sp.getUUID());
+            if (du != null) {
+                cargar(du);
+                mio0(s, sp);
+                guardar();
+                return;
+            }
+        }
+        mio0(s, sp);
+    }
+
+    private static void mio0(MinecraftServer s, ServerPlayer sp) {
         CompoundTag d = new CompoundTag();
         int l = sp.getUUID().equals(lado(0)) ? 0 : sp.getUUID().equals(lado(1)) ? 1 : -1;
         if (fase != Fase.NADA && l >= 0) {
@@ -1557,6 +1924,37 @@ public final class Te {
     private static void limpiarTodo(MinecraftServer s) {
         aPiano = 0;
         ServerLevel l = s.overworld();
+        if (cur != null) {
+            guardar();
+        }
+        for (Duelo d : duelos) {
+            for (int k = 0; k < 2; k++) {
+                if (d.silla[k] != null) {
+                    d.silla[k].soltar();
+                    d.silla[k].discard();
+                }
+                if (d.mano[k] != null) {
+                    d.mano[k].discard();
+                }
+            }
+        }
+        duelos.clear();
+        general = Fase.NADA;
+        BlockPos oc = Complejo.origen(s, "te_cuartos");
+        if (oc != null) {
+            net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(oc.getX() - 2, oc.getY() - 2, oc.getZ() - 2, oc.getX() + 46,
+                    oc.getY() + 10, oc.getZ() + 44);
+            for (Silla si : l.getEntitiesOfClass(Silla.class, box, x -> "te".equals(x.grupo))) {
+                si.soltar();
+                si.discard();
+            }
+            for (ManoGigante m : l.getEntitiesOfClass(ManoGigante.class, box)) {
+                m.discard();
+            }
+            for (Cadaver c : l.getEntitiesOfClass(Cadaver.class, box)) {
+                c.discard();
+            }
+        }
         for (Silla si : sofa) {
             si.soltar();
             si.discard();
@@ -1644,7 +2042,27 @@ public final class Te {
             }
             case REGLAS -> {
                 Pantallas.callar(s);
-                empezarDuelo(s);
+                empezarDuelos(s);
+                return true;
+            }
+            case DUELOS -> {
+                // a cada duelo: el que no ha elegido, al azar; el que tiene que beber, un cáliz al azar
+                for (Duelo d : duelos) {
+                    if (d.listo) {
+                        continue;
+                    }
+                    cargar(d);
+                    if (fase == Fase.JUGADA) {
+                        for (int l = 0; l < 2 && fase == Fase.JUGADA; l++) {
+                            if (jugada[l] == ManoGigante.NADA) {
+                                jugar(s, l, 1 + R.nextInt(3));
+                            }
+                        }
+                    } else if (fase == Fase.CALIZ) {
+                        beber(s, calizAlAzar(perdedor));
+                    }
+                    guardar();
+                }
                 return true;
             }
             case JUGADA -> {

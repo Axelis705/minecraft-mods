@@ -230,7 +230,8 @@ public final class TeCliente {
             EventoHud.lado(g, Component.translatable(MOD + ".te.hud.pareja").getString(), EventoHud.ORO, true);
             return;
         }
-        if (Nbt.i(estado, "duelos") <= 0 || "FIN".equals(f) || "PASILLO".equals(f) || "LLEGANDO".equals(f) || "JAULAS".equals(f)) {
+        if (Nbt.i(estado, "duelos") <= 0 || "FIN".equals(f) || "PASILLO".equals(f) || "LLEGANDO".equals(f) || "JAULAS".equals(f)
+                || "DUELOS".equals(f) || "VUELTA".equals(f)) {
             return;
         }
         int duelo = Nbt.i(estado, "duelo"), duelos = Nbt.i(estado, "duelos");

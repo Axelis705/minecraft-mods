@@ -105,6 +105,8 @@ public final class Complejo {
             l.add(new Zona("piano", com.coleccionista.mapa.SalaPiano.crear(SEMILLA), 950, 0, 400, 1));
             // capítulo 6: el salón de té (las parejas, las jaulas colgadas y los cálices)
             l.add(new Zona("te", com.coleccionista.mapa.SalaTe.crear(SEMILLA), 1030, 0, 400, 1));
+            // (2-dic-2026) los cuartitos del té: uno por pareja, todos los duelos a la vez (al sur del salón de té)
+            l.add(new Zona("te_cuartos", com.coleccionista.mapa.SalaTeCuartos.crear(SEMILLA), 1030, 0, 470, 1));
             l.add(new Zona("veintiuno", com.coleccionista.mapa.SalaVeintiuno.crear(SEMILLA), 1110, 0, 400, 1));
             // el desenlace: el pasillo largo hacia la luz, pegado al este de la mesa de juego (sin margen: lo limpia la de junto)
             l.add(new Zona("salida_final", com.coleccionista.mapa.SalidaFinal.crear(SEMILLA), 1160, 0, 400, 0));

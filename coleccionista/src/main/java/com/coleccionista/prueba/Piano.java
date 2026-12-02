@@ -394,9 +394,9 @@ public final class Piano {
         largo = Math.max(1, notasInicio) - 1;
         cayeron = 0;
         desempate = false;
-        // cuántos caen si decide el juego (30-nov-2026, Axelis: "que solo muera uno o dos"; después de cada caída decide el organizador):
-        // los que pidió con /evento piano caen, o 2 (1 si son menos de 8)
-        cuota = caer > 0 ? caer : piano.size() >= 8 ? 2 : 1;
+        // cuántos caen si decide el juego (después de cada caída decide el organizador): los que pidió con /evento piano caen; si no
+        // (2-dic-2026, Axelis: "llegamos con 14 y que queden unos 8; prefiero que mueran 6") los que hagan falta para que queden 8, de 1 a 6
+        cuota = caer > 0 ? caer : Math.max(1, Math.min(6, piano.size() - 8));
         cuota = Math.min(cuota, Math.max(1, piano.size() - 1));
         cuotaAuto = cuota;
         decididos = 0;

@@ -73,7 +73,7 @@ public final class Sorpresa {
     /** Ajustes (los cambia el organizador con /evento sorpresa ...). */
     public static int comer = 0, segundosIr = 45, segundosElegir = 20, segundosVolver = 40;
     /** Tiempo máximo de la caja (segundos, desde que todos están sentados; 0 = sin límite): al acabarse, termina el turno que va y se acaba. */
-    public static int segundosMax = 360;
+    public static int segundosMax = 900;
     private static long limiteEn = -1;
     public static int esperaPasillo = 1800, esperaSalon = 900;
     /** Los segundos para mirar el salón antes de que empiece (Pruebas.explorar). */
@@ -587,6 +587,8 @@ public final class Sorpresa {
             }
             com.coleccionista.evento.Decision.tras(s, "sorpresa", ultimoComido, comidos, vivosAqui, cuotaAuto, () -> {
                 cuota = Integer.MAX_VALUE;
+                // (2-dic, Axelis: le dio "seguir" y aun así se acabó) si el organizador pide otro, ya no cuenta el límite de tiempo
+                limiteEn = -1;
                 siguiente(s);
             }, () -> {
                 cuota = comidos;

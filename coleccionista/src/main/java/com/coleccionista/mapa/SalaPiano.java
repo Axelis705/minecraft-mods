@@ -20,11 +20,13 @@ package com.coleccionista.mapa;
  */
 public final class SalaPiano {
     private static final String C = "coleccionista:";
-    public static final int HX0 = 17, HX1 = 61, HZ0 = 0, HZ1 = 42, ALTO = 14;
-    /** Los tapetes de los cuatro pianos (esquina noroeste) y su fila. */
+    /** (2-dic-2026, Axelis: "no hay pista para todos") el salón es más largo: 4 filas de 4 pianos (16 pistas). */
+    public static final int HX0 = 17, HX1 = 61, HZ0 = 0, HZ1 = 72, ALTO = 14;
+    /** Los tapetes de cada fila de pianos (esquina noroeste) y las filas (z), de adelante (junto al escenario) hacia atrás. */
     // simétricos con la bailarina (x 39): la cortina de en medio queda justo frente a ella y a los dos lados quedan 4 de ancho para pasar
     public static final int[] CX = {25, 34, 43, 52};
-    public static final int CZ = 22, PIANOS = 4, PISO = 3;
+    public static final int[] FILAS = {22, 35, 48, 61};
+    public static final int CZ = 22, COLUMNAS = 4, PIANOS = 16, PISO = 3;
     /** Las teclas, en el sentido del reloj desde el norte: esquina noroeste de cada una, relativa a la del tapete. */
     public static final int[][] TECLA = {{0, -2}, {2, -2}, {2, 0}, {2, 2}, {0, 2}, {-2, 2}, {-2, 0}, {-2, -2}};
     /** El color de cada tecla (concreto de Minecraft) y el color con que brilla (RGB). */
@@ -39,7 +41,7 @@ public final class SalaPiano {
     public static Plano crear(long semilla) {
         Plano p = new Plano(semilla);
         luces = 0;
-        p.caja(0, -3, -1, 63, ALTO + 2, 43, C + "ladrillo_oscuro");
+        p.caja(0, -3, -1, 63, ALTO + 2, HZ1 + 1, C + "ladrillo_oscuro");
         Pasaje.pasillo(p, "pas_piano", new Marco(2, 26, 270), Pasaje.BAILE);
         // se llega caminando desde la sala anterior (el pasillo de en medio es la zona "paso_...")
         Salida.llegada(p, C + "madera_pulida");
@@ -198,7 +200,8 @@ public final class SalaPiano {
     // ------------------------------------------------------------------ un piano de piso (con su foso)
 
     private static void piano(Plano p, int k) {
-        int cx = CX[k], cz = CZ;
+        int col = k % COLUMNAS, fila = k / COLUMNAS;
+        int cx = CX[col], cz = FILAS[fila];
         // la tarima (3 de alto) con el foso adentro: paredes de madera por fuera, ladrillo por dentro, picos al fondo
         for (int x = cx - 3; x <= cx + 4; x++) {
             for (int z = cz - 3; z <= cz + 4; z++) {
@@ -243,10 +246,11 @@ public final class SalaPiano {
         p.texto(cx + 2, 2, cz + 5, "placa", "south", 0xD9A93A, String.valueOf(k + 1));
         // las cortinas a los DOS lados de cada piano (entre dos pianos, una sola): altas, para que nadie vea las teclas del otro, y parejas
         // (el primero y el último también tienen la suya hacia la pared)
-        int oeste = k == 0 ? cx - 4 : (CX[k - 1] + CX[k]) / 2 + 1;
-        int este = k == PIANOS - 1 ? cx + 5 : (CX[k] + CX[k + 1]) / 2 + 1;
+        int oeste = col == 0 ? cx - 4 : (CX[col - 1] + CX[col]) / 2 + 1;
+        int este = col == COLUMNAS - 1 ? cx + 5 : (CX[col] + CX[col + 1]) / 2 + 1;
+        // (2-dic: con varias filas, las cortinas solo van junto a la tarima; enfrente de la escalera queda el pasillo para cruzar)
         for (int xc : new int[] {oeste, este}) {
-            for (int z = cz - 5; z <= cz + 7; z++) {
+            for (int z = cz - 4; z <= cz + 4; z++) {
                 for (int y = 1; y <= PISO + 5; y++) {
                     p.set(xc, y, z, y == PISO + 5 ? C + "telon_borde" : C + "telon");
                 }

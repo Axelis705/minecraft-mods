@@ -44,6 +44,11 @@ public final class ComandosTe {
                 .then(Commands.literal("llegar").executes(c -> resultado(c, Te.llegar(c.getSource().getServer()))))
                 .then(Commands.literal("saltar").executes(c -> si(c, Te.saltar(c.getSource().getServer()))))
                 .then(Commands.literal("terminar").executes(c -> si(c, Te.terminar(c.getSource().getServer()))))
+                // (2-dic) para el organizador: ir a ver el cuarto de un duelo (1..15)
+                .then(Commands.literal("ver").then(Commands.argument("cuarto", IntegerArgumentType.integer(1, 15)).executes(c -> {
+                    net.minecraft.server.level.ServerPlayer p = c.getSource().getPlayerOrException();
+                    return si(c, Te.verCuarto(p, IntegerArgumentType.getInteger(c, "cuarto") - 1));
+                })))
                 .then(Commands.literal("limpiar").executes(c -> {
                     Te.reiniciar(c.getSource().getServer());
                     return ok(c, Component.literal(Te.resumen()));

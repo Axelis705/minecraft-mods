@@ -654,9 +654,12 @@ final class PruebaCliente {
         foto(t, "c5_03_sillones", 2500, () -> t.lookFrom(986.5, -58.5, 451.5, 975, -59.5, 444));
         t.add("cap5: formar parejas", 400, () -> t.cmd("evento te saltar"));
         t.waitFor("cap5: reglas", 15000, () -> "REGLAS".equals(TeCliente.fase()));
-        foto(t, "c5_04_jaulas", 2000, () -> t.lookFrom(1008.5, -53, 467.5, 994.5, -56.5, 451.5));
-        foto(t, "c5_05_mesa", 1500, () -> t.lookFrom(994.5, -57.5, 444.5, 994.5, -58.8, 451.5));
-        foto(t, "c5_05b_desde_jaula", 1200, () -> t.lookFrom(1004.5, -55, 454.5, 994.5, -59, 451.5));
+        // (2-dic) cada pareja en su cuarto: voy a ver el primero
+        t.add("cap5: ver el cuarto 1", 800, () -> t.cmd("evento te ver 1"));
+        foto(t, "c5_04_cuarto", 2000, () -> {
+        });
+        t.add("cap5: la pareja en su mesa", 100, () -> t.check(TeCliente.silla(0) != null && TeCliente.silla(1) != null,
+                "en el cuarto 1 están las dos sillas del duelo"));
         // mientras habla la tele: las pantallas (simuladas en la mía): elegir jugada y elegir cáliz con la mano
         foto(t, "c5_13_jugada", 900, () -> {
             CompoundTag m = new CompoundTag();
@@ -689,7 +692,8 @@ final class PruebaCliente {
         });
         t.add("cap5: duelo", 300, () -> t.cmd("evento te saltar"));
         t.waitFor("cap5: manos", 15000, () -> "MANOS".equals(TeCliente.fase()));
-        foto(t, "c5_06_manos", 700, () -> t.lookFrom(994.5, -59.8, 447.0, 994.5, -58.3, 451.5));
+        foto(t, "c5_06_manos", 700, () -> {
+        });
         foto(t, "c5_07_jugadas", 1400, () -> {
         });
         t.waitFor("cap5: bebe", 30000, () -> "BEBE".equals(TeCliente.fase()));
@@ -710,8 +714,10 @@ final class PruebaCliente {
         t.waitFor("cap5: muere", 15000, () -> "MUERE".equals(TeCliente.fase()));
         foto(t, "c5_10_cae", 1200, () -> {
         });
-        t.waitFor("cap5: cambio", 15000, () -> "CAMBIO".equals(TeCliente.fase()));
-        t.waitFor("cap5: siguiente duelo", 15000, () -> !"CAMBIO".equals(TeCliente.fase()));
+        // todos los duelos van a la vez: cuando acaban, de regreso al salón (los muertos, en las jaulas)
+        t.waitFor("cap5: vuelta al salón", 30000, () -> "VUELTA".equals(TeCliente.fase()) || "FIN".equals(TeCliente.fase()));
+        t.waitFor("cap5: fin", 20000, () -> "FIN".equals(TeCliente.fase()));
+        t.add("cap5: al salón", 1500, () -> t.cmd("tp @p 1074.5 -56 451.5"));
         t.add("cap5: el muerto en su jaula", 400, () -> {
             com.coleccionista.evento.Cadaver muerto = null;
             for (var e : Minecraft.getInstance().level.entitiesForRendering()) {
@@ -721,7 +727,7 @@ final class PruebaCliente {
             }
             t.check(muerto != null, "el envenenado quedó en una jaula");
             if (muerto != null) {
-                double dx = 994.5 - muerto.getX(), dz = 451.5 - muerto.getZ();
+                double dx = 1074.5 - muerto.getX(), dz = 451.5 - muerto.getZ();
                 double d = Math.hypot(dx, dz);
                 t.lookFrom(muerto.getX() + dx / d * 3.2, muerto.getY() - 0.6, muerto.getZ() + dz / d * 3.2, muerto.getX(), muerto.getY() + 0.5,
                         muerto.getZ());
@@ -729,10 +735,7 @@ final class PruebaCliente {
         });
         foto(t, "c5_11_jaula_muerto", 1500, () -> {
         });
-        foto(t, "c5_12_cambio", 1200, () -> t.lookFrom(994.5, -57.5, 444.5, 994.5, -58.8, 451.5));
-        t.add("cap5: terminar", 1500, () -> t.cmd("evento te terminar"));
-        t.waitFor("cap5: fin", 20000, () -> "FIN".equals(TeCliente.fase()));
-        foto(t, "c5_15_fin", 9000, () -> t.lookFrom(1008.5, -53, 467.5, 994.5, -56.5, 451.5));
+        foto(t, "c5_15_fin", 4000, () -> t.lookFrom(1008.5, -53, 467.5, 994.5, -56.5, 451.5));
         t.add("cap5: limpiar", 1500, () -> {
             t.cmd("evento te limpiar");
             t.cmd("evento te rapido false");
