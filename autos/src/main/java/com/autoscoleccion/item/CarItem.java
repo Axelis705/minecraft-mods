@@ -35,15 +35,15 @@ public class CarItem extends Item {
     @Override
     public Component getName(ItemStack stack) {
         CarDef c = def();
-        return c.nameC().withStyle(Style.EMPTY.withColor(TextColor.fromRgb(c.rarity.rgb)));
+        return T.car(c).withStyle(Style.EMPTY.withColor(TextColor.fromRgb(c.rarity.rgb)));
     }
 
     @Override
     public void appendHoverText(ItemStack stack, Level level, List<Component> tip, TooltipFlag flag) {
         CarDef c = def();
-        tip.add(Component.literal("★".repeat(c.rarity.stars) + "☆".repeat(5 - c.rarity.stars) + "  ").append(c.rarity.textC())
+        tip.add(Component.literal("★".repeat(c.rarity.stars) + "☆".repeat(5 - c.rarity.stars) + "  ").append(T.rarity(c.rarity))
                 .withStyle(Style.EMPTY.withColor(TextColor.fromRgb(c.rarity.rgb))));
-        tip.add(T.c("tip.car_number", c.number, Cars.COUNT, Boxes.nameC(c.line)).withStyle(ChatFormatting.GRAY));
+        tip.add(T.c("tip.car_number", c.number, Cars.COUNT, T.box(c.line)).withStyle(ChatFormatting.GRAY));
         tip.add(T.c("car." + c.id).withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
     }
 

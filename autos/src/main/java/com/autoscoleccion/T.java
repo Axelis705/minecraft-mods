@@ -31,6 +31,47 @@ public final class T {
         return c(k, args).getString();
     }
 
+    // ---- los datos de la colección (las clases de game/ no usan Minecraft: así se prueban solas)
+
+    /** El nombre del auto (el de su objeto). */
+    public static MutableComponent car(com.autoscoleccion.game.CarDef c) {
+        return Component.translatable("item.autos_coleccion.auto_" + c.id);
+    }
+
+    public static String carS(com.autoscoleccion.game.CarDef c) {
+        return car(c).getString();
+    }
+
+    public static String carInfo(com.autoscoleccion.game.CarDef c) {
+        return s("car." + c.id);
+    }
+
+    public static MutableComponent rarity(com.autoscoleccion.game.Rarity r) {
+        return c("rarity." + r.name().toLowerCase(java.util.Locale.ROOT));
+    }
+
+    public static String rarityS(com.autoscoleccion.game.Rarity r) {
+        return rarity(r).getString();
+    }
+
+    public static MutableComponent box(int b) {
+        return c("box." + b);
+    }
+
+    public static String boxS(int b) {
+        return s("box." + b);
+    }
+
+    public static String track(com.autoscoleccion.game.TrackLayout t, String suffix) {
+        int i = 0;
+        for (int j = 0; j < com.autoscoleccion.game.TrackLayout.ALL.length; j++) {
+            if (com.autoscoleccion.game.TrackLayout.ALL[j] == t) {
+                i = j;
+            }
+        }
+        return s("track." + i + suffix);
+    }
+
     /** Una marca para traducir en el cliente (los argumentos van como texto). */
     public static String enc(String k, Object... args) {
         StringBuilder b = new StringBuilder().append(A).append(k);

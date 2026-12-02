@@ -95,7 +95,7 @@ public final class AutosCommands {
         if (!sp.getInventory().add(st)) {
             sp.drop(st, false);
         }
-        src.sendSuccess(() -> T.c("cmd.gave_boxes", count, Boxes.nameC(type)), false);
+        src.sendSuccess(() -> T.c("cmd.gave_boxes", count, T.box(type)), false);
         return count;
     }
 }

@@ -126,8 +126,8 @@ public class TrackScreen extends Screen {
         Gfx.text(g, font, T.s("track.title"), px + pw / 2.0F, py + 8, 1.2F, 0xFFFFD34D);
         TrackLayout lay = TrackLayout.ALL[Math.max(0, Math.min(TrackLayout.ALL.length - 1, info.theme()))];
         if (!info.built()) {
-            Gfx.text(g, font, lay.title(), px + pw / 2.0F, py + 32, 1.3F, THEME_COL[info.theme() % THEME_COL.length]);
-            Gfx.text(g, font, lay.info(), px + pw / 2.0F, py + 46, 0.75F, 0xFFE6E6F0);
+            Gfx.text(g, font, T.track(lay, ""), px + pw / 2.0F, py + 32, 1.3F, THEME_COL[info.theme() % THEME_COL.length]);
+            Gfx.text(g, font, T.track(lay, ".desc"), px + pw / 2.0F, py + 46, 0.75F, 0xFFE6E6F0);
             miniMap(g, lay, px + pw / 2.0F, py + 58, pw - 60, ph - 140);
             Gfx.text(g, font, T.s("track.size", size(lay), Math.round(lay.length)), px + pw / 2.0F, py + ph - 78, 0.7F,
                     0xFFE6E6F0);
@@ -136,7 +136,7 @@ public class TrackScreen extends Screen {
             super.render(g, mx, my, pt);
             return;
         }
-        Gfx.text(g, font, lay.title(), px + pw / 2.0F, py + 28, 0.8F, THEME_COL[info.theme() % THEME_COL.length]);
+        Gfx.text(g, font, T.track(lay, ""), px + pw / 2.0F, py + 28, 0.8F, THEME_COL[info.theme() % THEME_COL.length]);
         int right = px + pw - 150;
         Gfx.text(g, font, T.s(info.laps() == 1 ? "track.lap" : "track.laps", info.laps()), right + 70, py + 45, 1.0F, 0xFFFFFFFF);
         Gfx.text(g, font, info.bots() == 0 ? T.s("track.no_bots") : T.s(info.bots() == 1 ? "track.bot" : "track.bots", info.bots()), right + 70, py + 69, 1.0F, 0xFFFFFFFF);
@@ -159,7 +159,7 @@ public class TrackScreen extends Screen {
             CarDef c = Cars.get(owned.get(carPick));
             float t = (System.currentTimeMillis() % 100000) / 50.0F;
             CarModel.renderInGui(g, c.style, lx + 85, py + 80, 200, 3.6F, t * 1.2F, 20, CarMesh.MODE_NORMAL, t);
-            Gfx.text(g, font, c.title(), lx + 85, py + 113, 0.9F, 0xFF000000 | c.rarity.rgb);
+            Gfx.text(g, font, T.carS(c), lx + 85, py + 113, 0.9F, 0xFF000000 | c.rarity.rgb);
             Gfx.text(g, font, (carPick + 1) + " / " + owned.size(), lx + 85, py + 132, 0.65F, 0x80FFFFFF);
         }
         Gfx.text(g, font, T.s("track.help"), px + pw / 2.0F, py + ph - 64, 0.6F,

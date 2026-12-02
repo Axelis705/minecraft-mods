@@ -433,8 +433,8 @@ public class UnboxScreen extends Screen {
                 Gfx.text(g, font, msg, cx, H - 34, 1.2F, Gfx.argb(0xFFFFFF, k));
                 Gfx.text(g, font, T.s("unbox.space"), cx, H - 20, 0.7F, 0x70FFFFFF);
             }
-            Gfx.text(g, font, T.s("box_item", Boxes.name(m.box())), cx, 16, 1.6F, 0xFF000000 | boxCol);
-            Gfx.text(g, font, Boxes.tagline(m.box()), cx, 34, 0.9F, 0xC0FFFFFF);
+            Gfx.text(g, font, T.s("box_item", T.boxS(m.box())), cx, 16, 1.6F, 0xFF000000 | boxCol);
+            Gfx.text(g, font, T.s("box." + m.box() + ".tagline"), cx, 34, 0.9F, 0xC0FFFFFF);
         } else if (!revealed) {
             Gfx.text(g, font, T.s("unbox.skip"), cx, H - 14, 0.7F, 0x60FFFFFF);
         } else if (e > REVEAL + 500) {
@@ -469,9 +469,9 @@ public class UnboxScreen extends Screen {
         Gfx.begin(g, true);
         Gfx.glow(x, y, x + cw, y + ch, Gfx.argb(r.rgb, 0.5F), 7);
         Gfx.end();
-        Gfx.textL(g, font, r.text().toUpperCase() + "  ·  " + T.s("unbox.number", car.number, Cars.COUNT), x + 8, y + 6, 0.8F, 0xFF101018);
-        Gfx.textL(g, font, car.title(), x + 8, y + 22, 1.6F, 0xFF000000 | r.rgb);
-        List<FormattedCharSequence> lines = font.split(Component.literal(car.info()), (int) ((cw - 16) / 0.8F));
+        Gfx.textL(g, font, T.rarityS(r).toUpperCase() + "  ·  " + T.s("unbox.number", car.number, Cars.COUNT), x + 8, y + 6, 0.8F, 0xFF101018);
+        Gfx.textL(g, font, T.carS(car), x + 8, y + 22, 1.6F, 0xFF000000 | r.rgb);
+        List<FormattedCharSequence> lines = font.split(Component.literal(T.carInfo(car)), (int) ((cw - 16) / 0.8F));
         float ly = y + 42;
         for (FormattedCharSequence l : lines) {
             g.pose().pushPose();
@@ -481,7 +481,7 @@ public class UnboxScreen extends Screen {
             g.pose().popPose();
             ly += 9;
         }
-        Gfx.textL(g, font, T.s("series", Boxes.name(car.line)), x + 8, y + ch - 10, 0.7F, 0xFF9A9AC0);
+        Gfx.textL(g, font, T.s("series", T.boxS(car.line)), x + 8, y + ch - 10, 0.7F, 0xFF9A9AC0);
         // insignia
         g.pose().pushPose();
         g.pose().translate(x + cw - 34, y + 4, 0);

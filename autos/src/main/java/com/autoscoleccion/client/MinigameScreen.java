@@ -215,7 +215,7 @@ public class MinigameScreen extends Screen {
         background(g, px, py, pw, ph, now, t);
 
         // encabezado
-        Gfx.text(g, font, SkillGame.name(game.type()).toUpperCase(Locale.ROOT), px + pw / 2.0F, py + 8, 1.7F, 0xFFFFE066);
+        Gfx.text(g, font, T.s("game." + game.type()).toUpperCase(Locale.ROOT), px + pw / 2.0F, py + 8, 1.7F, 0xFFFFE066);
         Gfx.text(g, font, T.s("mg.subtitle"), px + pw / 2.0F, py + 25, 0.75F, 0xFFB9A6FF);
 
         float gx = px + 14, gy = py + 40, gw = pw - 28, gh = ph - 74;
@@ -365,7 +365,7 @@ public class MinigameScreen extends Screen {
         Gfx.glow(-cw / 2, -ch / 2, cw / 2, ch / 2, 0x603FE0FF, 6);
         Gfx.end();
         Gfx.text(g, font, T.s("mg.howto"), 0, -ch / 2 + 8, 1.2F, 0xFF3FE0FF);
-        List<FormattedCharSequence> lines = font.split(Component.literal(SkillGame.howto(game.type())), (int) cw - 24);
+        List<FormattedCharSequence> lines = font.split(Component.literal(T.s("game." + game.type() + ".howto")), (int) cw - 24);
         int y = (int) (-ch / 2 + 26);
         for (FormattedCharSequence l : lines) {
             g.drawString(font, l, -font.width(l) / 2, y, 0xFFEFEFFF, true);
@@ -732,7 +732,7 @@ public class MinigameScreen extends Screen {
             g.pose().scale(2.2F, 2.2F, 2.2F);
             g.renderItem(new ItemStack(ModItems.BOXES.get(b).get()), -8, -8);
             g.pose().popPose();
-            Gfx.text(g, font, Boxes.name(b), 0, ly + 56, 0.75F, 0xFF000000 | col);
+            Gfx.text(g, font, T.boxS(b), 0, ly + 56, 0.75F, 0xFF000000 | col);
             float fill = Gfx.ease((e - 1200 - b * 150) / 900.0F);
             Gfx.begin(g, false);
             Gfx.round(lx + 10, ly + 72, lx + cw - 10, ly + 80, 3, 0xFF22223A);
@@ -744,7 +744,7 @@ public class MinigameScreen extends Screen {
         if (done) {
             int b = outcome.box();
             float k = Gfx.back(Math.min(1, (e - rouletteAt[rouletteAt.length - 1] - 250) / 350.0F));
-            Gfx.text(g, font, T.s("mg.box_won", Boxes.name(b)), cx, py + ph - 38, 1.6F * k, 0xFF000000 | Boxes.COLOR[b]);
+            Gfx.text(g, font, T.s("mg.box_won", T.boxS(b)), cx, py + ph - 38, 1.6F * k, 0xFF000000 | Boxes.COLOR[b]);
             Gfx.text(g, font, T.s("mg.box_tray"), cx, py + ph - 16, 0.7F, 0xC0FFFFFF);
         }
     }

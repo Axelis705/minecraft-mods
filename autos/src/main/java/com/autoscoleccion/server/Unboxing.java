@@ -50,7 +50,7 @@ public final class Unboxing {
         CarDef c = Cars.get(car);
         if (first && (c.rarity == Rarity.LEGENDARIO || c.rarity == Rarity.EPICO)) {
             sp.getServer().getPlayerList().broadcastSystemMessage(T.c(c.rarity == Rarity.LEGENDARIO ? "msg.got_legendary" : "msg.got_epic", sp.getGameProfile().getName(),
-                    c.nameC().withStyle(net.minecraft.ChatFormatting.BOLD)).withStyle(c.rarity == Rarity.LEGENDARIO
+                    T.car(c).withStyle(net.minecraft.ChatFormatting.BOLD)).withStyle(c.rarity == Rarity.LEGENDARIO
                     ? net.minecraft.ChatFormatting.GOLD : net.minecraft.ChatFormatting.LIGHT_PURPLE), false);
         }
         AutosNet.toPlayer(sp, new CollectionPacket(AutosData.counts(sp), false));

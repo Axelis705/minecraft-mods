@@ -1,6 +1,5 @@
 package com.autoscoleccion.game;
 
-import com.autoscoleccion.T;
 /** Rareza de un auto: decide cuántas veces sale (peso dentro de su caja), su color y cuántas estrellas tiene. */
 public enum Rarity {
     COMUN("Común", 0xB8C4D6, 1, 40),
@@ -15,16 +14,6 @@ public enum Rarity {
     public final int stars;
     /** Peso base: un Común sale unas 29 veces más que un Legendario de la misma caja. */
     public final double weight;
-
-    /** El nombre de la rareza en el idioma del jugador. */
-    public net.minecraft.network.chat.MutableComponent textC() {
-        return com.autoscoleccion.T.c("rarity." + name().toLowerCase(java.util.Locale.ROOT));
-    }
-
-    /** Ya traducido (solo en el cliente). */
-    public String text() {
-        return textC().getString();
-    }
 
     Rarity(String label, int rgb, int stars, double weight) {
         this.label = label;

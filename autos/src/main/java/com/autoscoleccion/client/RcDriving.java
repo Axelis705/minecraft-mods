@@ -298,7 +298,7 @@ public final class RcDriving {
         Gfx.end();
         Gfx.text(g, mc.font, String.valueOf(kmh), cx, cy + 6, 1.3F, 0xFFFFFFFF);
         Gfx.text(g, mc.font, "km/h", cx, cy + 18, 0.6F, 0xFF9A9AC0);
-        Gfx.text(g, mc.font, car.def().title(), cx, cy - R - 14, 0.7F, 0xFF000000 | car.def().rarity.rgb);
+        Gfx.text(g, mc.font, T.carS(car.def()), cx, cy - R - 14, 0.7F, 0xFF000000 | car.def().rarity.rgb);
         String help = T.s("drive.help");
         Gfx.textL(g, mc.font, help, 6, H - 12, 0.65F, 0xC0FFFFFF);
         if (car.speed < -0.02F) {

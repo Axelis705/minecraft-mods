@@ -1,6 +1,5 @@
 package com.autoscoleccion.game;
 
-import com.autoscoleccion.T;
 /**
  * El trazado de la mini pista, en bloques y en coordenadas "locales" del bloque de la pista: x hacia la derecha, z hacia adelante
  * (a donde mira el bloque). Es una curva cerrada (Catmull-Rom) que pasa por puntos dibujados a mano: recta de salida frente al bloque,
@@ -43,24 +42,6 @@ public final class TrackLayout {
     private final float[] xs, zs, txs, tzs;
     public final int n;
     public final float length;
-
-    private int index() {
-        for (int i = 0; i < ALL.length; i++) {
-            if (ALL[i] == this) {
-                return i;
-            }
-        }
-        return 0;
-    }
-
-    /** El nombre y la descripción de la pista ya traducidos (solo en el cliente). */
-    public String title() {
-        return com.autoscoleccion.T.s("track." + index());
-    }
-
-    public String info() {
-        return com.autoscoleccion.T.s("track." + index() + ".desc");
-    }
 
     private TrackLayout(String name, String blurb, float halfW, float... PTS) {
         this.name = name;

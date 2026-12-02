@@ -33,7 +33,7 @@ public class BoxItem extends Item {
 
     @Override
     public Component getName(ItemStack stack) {
-        return T.c("box_item", Boxes.nameC(box)).withStyle(Style.EMPTY.withColor(TextColor.fromRgb(Boxes.COLOR[box])).withBold(box == 2));
+        return T.c("box_item", T.box(box)).withStyle(Style.EMPTY.withColor(TextColor.fromRgb(Boxes.COLOR[box])).withBold(box == 2));
     }
 
     @Override
@@ -56,7 +56,7 @@ public class BoxItem extends Item {
                 }
             }
             if (p > 0) {
-                tip.add(Component.literal("  ").append(r.textC()).append(String.format(Locale.ROOT, "  %.1f%%", p * 100))
+                tip.add(Component.literal("  ").append(T.rarity(r)).append(String.format(Locale.ROOT, "  %.1f%%", p * 100))
                         .withStyle(Style.EMPTY.withColor(TextColor.fromRgb(r.rgb))));
             }
         }

@@ -1,6 +1,5 @@
 package com.autoscoleccion.game;
 
-import com.autoscoleccion.T;
 /** Un cochecito de la colección: número (1-30), id de objeto, nombre, línea (caja donde aparece por primera vez), rareza y forma. */
 public final class CarDef {
     public final int number;
@@ -20,21 +19,6 @@ public final class CarDef {
         this.rarity = rarity;
         this.blurb = blurb;
         this.style = style;
-    }
-
-    /** El nombre en el idioma del jugador (el del objeto). */
-    public net.minecraft.network.chat.MutableComponent nameC() {
-        return net.minecraft.network.chat.Component.translatable("item.autos_coleccion.auto_" + id);
-    }
-
-    /** El nombre ya traducido (solo en el cliente). */
-    public String title() {
-        return nameC().getString();
-    }
-
-    /** La descripción ya traducida (solo en el cliente). */
-    public String info() {
-        return com.autoscoleccion.T.s("car." + id);
     }
 
     /** Índice (0-29) dentro de la colección. */
