@@ -340,13 +340,14 @@ Las risas por ahora suenan con un efecto del juego; si grabas tu risa, se usa la
 
 | # | Archivo | Dura | Texto |
 |---|---|---|---|
-| 1 | `sorpresa_bienvenidos.ogg` | 3.2 s | Bienvenidos a mi teatrito. |
-| 2 | `sorpresa_amigo.ogg` | 7.6 s | Les presento a mi amigo más viejo: Resortes. Vive en esta caja. |
-| 3 | `sorpresa_cuerda.ogg` | 10.3 s | Le gusta que le den cuerda. Uno por uno van a subir y darle una, dos o tres vueltas a la manivela. |
-| 4 | `sorpresa_una_tres.ogg` | 7.2 s | Pero si alguien le da solo una… la siguiente vez tendrá que darle tres. |
-| 5 | `sorpresa_hambre.ogg` | 6.0 s | Resortes siempre sale con hambre. Y nadie sabe en qué vuelta. |
-| 6 | `sorpresa_zapatos.ogg` | 5.0 s | No se preocupen… siempre deja los zapatos. |
-| 7 | `sorpresa_empecemos.ogg` | 2.5 s | Empecemos. |
+| 1 | `sorpresa_bienvenidos.ogg` | 3.2 s | Bienvenidos a mi pequeño teatro. |
+| 2 | `sorpresa_sientense.ogg` | 4.0 s | Tomen asiento. Escojan bien su silla… |
+| 3 | `sorpresa_amigo.ogg` | 7.6 s | Les presento a mi amigo más viejo: Resortes. Vive en esta caja. |
+| 4 | `sorpresa_cuerda.ogg` | 10.3 s | Le gusta que le den cuerda. Uno por uno van a subir y darle una, dos o tres vueltas a la manivela. |
+| 5 | `sorpresa_una_tres.ogg` | 7.2 s | Pero si alguien le da solo una… la siguiente vez tendrá que darle tres. |
+| 6 | `sorpresa_hambre.ogg` | 6.0 s | Resortes siempre sale con hambre. Y nadie sabe en qué vuelta. |
+| 7 | `sorpresa_zapatos.ogg` | 5.0 s | No se preocupen… siempre deja los zapatos. |
+| 8 | `sorpresa_empecemos.ogg` | 2.5 s | Empecemos. |
 
 ## Capítulo 4 · La caja sorpresa: el final (Resortes ya está lleno)
 
@@ -447,4 +448,4 @@ Las risas por ahora suenan con un efecto del juego; si grabas tu risa, se usa la
 | 2 | `desenlace_proxima.ogg` | 3.8 s | Hasta la próxima colección… |
 | 3 | `desenlace_risa.ogg` | 3.0 s | Je, je, je… |
 
-**Total: 236 líneas (≈20 minutos de voz).** Cuando las tengas, pásamelas todas juntas y yo las meto al mod.
+**Total: 237 líneas (≈21 minutos de voz).** Cuando las tengas, pásamelas todas juntas y yo las meto al mod.

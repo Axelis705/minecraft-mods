@@ -1070,7 +1070,16 @@ final class PruebaCliente {
         });
         foto(t, "c4_02b_caja", 2500, () -> t.lookFrom(912.5, -57.5, 451.5, 922, -56.5, 451.5));
         foto(t, "c4_02c_gradas", 1500, () -> t.lookFrom(914.5, -57.5, 444.5, 900, -59, 451.5));
-        t.add("cap4: a las gradas", 200, () -> t.cmd("evento sorpresa saltar"));
+        // (2-dic) cada quien se sienta solo; el telón sigue cerrado hasta que el Coleccionista presenta a Resortes
+        t.add("cap4: a sentarse", 200, () -> t.cmd("evento sorpresa saltar"));
+        t.waitFor("cap4: sientan", 5000, () -> "SIENTAN".equals(SorpresaCliente.fase()));
+        foto(t, "c4_02d_telon_cerrado", 2500, () -> t.lookFrom(905.5, -58, 451.5, 922, -56.5, 451.5));
+        t.add("telón cerrado", 100, () -> t.check(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(Minecraft.getInstance().level
+                .getBlockState(new net.minecraft.core.BlockPos(917, -57, 451)).getBlock()).getPath().startsWith("telon"), "el telón tapa la caja"));
+        t.add("cap4: todos sentados", 200, () -> t.cmd("evento sorpresa saltar"));
+        t.waitFor("cap4: presenta", 5000, () -> "PRESENTA".equals(SorpresaCliente.fase()));
+        foto(t, "c4_02e_presenta", 4000, () -> mirarA(922.5, -56.5, 451.5));
+        t.add("cap4: a los turnos", 200, () -> t.cmd("evento sorpresa saltar"));
         t.waitFor("cap4: turno", 15000, () -> "IR".equals(SorpresaCliente.fase()));
         foto(t, "c4_03_sentados", 1500, () -> mirarA(922.5, -56.5, 451.5));
         t.add("sentado en la grada", 100, () -> t.check(Minecraft.getInstance().player.getVehicle() instanceof com.coleccionista.evento.Silla,
@@ -1090,6 +1099,8 @@ final class PruebaCliente {
         t.waitFor("cap4: agarra", 5000, () -> "AGARRA".equals(SorpresaCliente.fase()));
         foto(t, "c4_06_agarra", 900, () -> mirarA(922.5, -55, 451.5));
         t.add("sin zoom", 50, () -> Minecraft.getInstance().options.fov().set(70));
+        t.waitFor("cap4: lanza", 5000, () -> "LANZA".equals(SorpresaCliente.fase()));
+        foto(t, "c4_06b_lanza", 700, () -> mirarA(922.5, -53, 451.5));
         t.waitFor("cap4: muerde", 5000, () -> "MUERDE".equals(SorpresaCliente.fase()));
         foto(t, "c4_07_mordida", 150, () -> {
         });

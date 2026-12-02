@@ -19,6 +19,8 @@ public final class Cuerpos {
     public static final java.util.Set<java.util.UUID> ESTATUAS = new java.util.HashSet<>();
     /** Quiénes, al ser eliminados, se van de espaldas con su silla (la caja de música: el balazo). */
     public static final java.util.Set<java.util.UUID> EN_SILLA = new java.util.HashSet<>();
+    /** Quiénes, al ser eliminados, recibieron el balazo en la cabeza (la caja de música): la silla de espaldas y el cuerpo de frente al piso. */
+    public static final java.util.Set<java.util.UUID> BALAZO = new java.util.HashSet<>();
     /** Quiénes, al ser eliminados, se envenenaron en el salón de té: verdes, y se van de espaldas con su silla. */
     public static final java.util.Set<java.util.UUID> VENENO = new java.util.HashSet<>();
     /** Quiénes, al ser eliminados, perdieron la final: se quedan en su silla, desangrados y echados hacia atrás, con medio brazo izquierdo. */
@@ -64,6 +66,19 @@ public final class Cuerpos {
             sm.discard();
             l.addFreshEntity(c);
             Coleccionista.LOGGER.info("COLECCIONISTA_CUERPO manco {} {}", p.etiqueta(), p.nombre);
+            return;
+        }
+        if (BALAZO.remove(p.id) && e.getVehicle() instanceof Silla sb) {
+            // la silla y el cuerpo los dibuja el cliente (la silla de espaldas, el cuerpo sin cabeza de frente al piso); la de verdad se quita
+            c.moveTo(sb.getX(), sb.getY(), sb.getZ(), sb.getYRot(), 0);
+            c.de(p.id, p.nombre, Cadaver.BALAZO + Math.abs(p.id.hashCode()) % 3);
+            c.setYRot(sb.getYRot());
+            c.setNoGravity(true);
+            c.caer((int) l.getGameTime());
+            sb.soltar();
+            sb.discard();
+            l.addFreshEntity(c);
+            Coleccionista.LOGGER.info("COLECCIONISTA_CUERPO balazo {} {}", p.etiqueta(), p.nombre);
             return;
         }
         if (EN_SILLA.remove(p.id) && e.getVehicle() instanceof Silla si) {

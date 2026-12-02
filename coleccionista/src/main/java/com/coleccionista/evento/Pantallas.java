@@ -299,6 +299,16 @@ public final class Pantallas {
         return l;
     }
 
+    /** Un pedazo de un guion (las frases de {@code de} a {@code hasta}), cada una con su grabación. */
+    private static List<Frase> parte(List<Frase> todo, String gid, int de, int hasta) {
+        List<Frase> l = new ArrayList<>();
+        for (int i = de; i < Math.min(hasta, todo.size()); i++) {
+            Frase f = todo.get(i);
+            l.add(new Frase("@" + gid + "." + f.clave(), f.ticks(), f.sonido(), f.tono()));
+        }
+        return l;
+    }
+
     /** Solo la línea de ese equipo (con lo que dura su grabación). */
     private static List<Frase> salvadoUno(String n) {
         for (Frase f : salvado()) {
@@ -426,6 +436,8 @@ public final class Pantallas {
     public static List<Frase> sorpresa() {
         List<Frase> l = new ArrayList<>();
         l.add(new Frase("bienvenidos", 65, null, 1F));
+        // (2-dic) aquí se sientan; lo que sigue lo dice ya con todos sentados (y se sube el telón con "amigo")
+        l.add(new Frase("sientense", 80, null, 1F));
         l.add(new Frase("amigo", 152, null, 1F));
         l.add(new Frase("cuerda", 206, null, 1F));
         l.add(new Frase("una_tres", 144, null, 1F));
@@ -581,6 +593,9 @@ public final class Pantallas {
             case "veintiuno_fin" -> veintiuno_fin();
             case "desenlace" -> desenlace();
             // "salvado_3": solo la línea del equipo 3 (con su grabación)
+            // la caja sorpresa en dos partes: la bienvenida (hasta "siéntense") y, ya sentados, la presentación de Resortes y las reglas
+            case "sorpresa_1" -> parte(sorpresa(), "sorpresa", 0, 2);
+            case "sorpresa_2" -> parte(sorpresa(), "sorpresa", 2, 99);
             default -> id.startsWith("salvado_") ? salvadoUno(id.substring(8)) : null;
         };
     }

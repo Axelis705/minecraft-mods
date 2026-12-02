@@ -111,10 +111,20 @@ public class Cadaver extends Entity {
         return postura() >= SIN_CABEZA && postura() < SIN_CABEZA + 100;
     }
 
+    /**
+     * Postura desde la que el cuerpo es el del balazo de la caja de música (2-dic, Axelis): el tiro le revienta la cabeza, la silla se va de
+     * espaldas sola y el cuerpo, sin cabeza, cae de frente al piso un poco más adelante.
+     */
+    public static final int BALAZO = 700;
+
+    public boolean balazo() {
+        return postura() >= BALAZO && postura() < BALAZO + 100;
+    }
+
     @Override
     public void tick() {
         super.tick();
-        if (estatua() || enSilla() || veneno() || enJaula() || manco()) {
+        if (estatua() || enSilla() || veneno() || enJaula() || manco() || balazo()) {
             setDeltaMovement(Vec3.ZERO);
             return;
         }

@@ -1373,7 +1373,7 @@ public final class Caja {
         boolean traidor = traidoresIds.contains(id);
         String motivo = Component.translatable(MOD + (traidor ? ".caja.motivo_traidor" : ".caja.motivo")).getString();
         if (e != null && e.getVehicle() instanceof Silla) {
-            Cuerpos.EN_SILLA.add(id);
+            Cuerpos.BALAZO.add(id);
         }
         if (p != null && ev.eliminarEnPrueba(s, p, motivo)) {
             balas++;
@@ -1396,6 +1396,11 @@ public final class Caja {
                 l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.REDSTONE_BLOCK.defaultBlockState()), c.x, c.y - 0.3, c.z, 50,
                         0.3, 0.3, 0.3, 0.25);
                 mancharPiso(s, e.blockPosition());
+                // (2-dic, Axelis: "que le dispare a la cabeza y se le rompa") pedazos de la cabeza para atrás, como en las puertas del hotel
+                Vec3 atras = arma == null ? Vec3.ZERO : c.subtract(arma.punta()).normalize();
+                com.axeliscore.fx.Efectos.lanzar(l, MOD + ":cabeza", c, atras, 1F);
+                l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.BONE_BLOCK.defaultBlockState()), c.x, c.y, c.z, 14, 0.2, 0.2,
+                        0.2, 0.3);
             }
             for (Pieza v : ev.vivos()) {
                 if (Evento.entidad(s, v) instanceof ServerPlayer sp) {
@@ -1410,7 +1415,7 @@ public final class Caja {
             Coleccionista.LOGGER.info("COLECCIONISTA_CAJA bang {} {}{}", p.etiqueta(), p.nombre, traidor ? " (traidor)" : "");
         } else {
             // se trabó: quedan muy pocos para lo que sigue (o ya no estaba)
-            Cuerpos.EN_SILLA.remove(id);
+            Cuerpos.BALAZO.remove(id);
             if (arma != null) {
                 arma.clic();
             }
@@ -2158,6 +2163,7 @@ public final class Caja {
         botDesde.clear();
         botVa.clear();
         Cuerpos.EN_SILLA.clear();
+        Cuerpos.BALAZO.clear();
         aSorpresa = 0;
         turno = -1;
         idx = -1;

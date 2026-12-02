@@ -1108,16 +1108,6 @@
       }
     ]
   },
-  "voz.sorpresa.bienvenidos": {
-    "category": "voice",
-    "subtitle": "coleccionista.voz.sorpresa.bienvenidos",
-    "sounds": [
-      {
-        "name": "coleccionista:voz/sorpresa_bienvenidos",
-        "stream": true
-      }
-    ]
-  },
   "voz.sorpresa.cuerda": {
     "category": "voice",
     "subtitle": "coleccionista.voz.sorpresa.cuerda",

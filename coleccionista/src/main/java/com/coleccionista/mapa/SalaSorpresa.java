@@ -23,6 +23,8 @@ public final class SalaSorpresa {
     public static final int CX = 35, CZ = 21;
     /** La caja (bloque del piso del escenario donde va su centro). */
     public static final int BX = 52, BZ = 21, PISO_ESCENARIO = 3;
+    /** El telón de enfrente del escenario: en x 47, de z 10 a 32, de y 3 a 7 (la barra en y 8 y la pantalla arriba, en y 11). */
+    public static final int TELON_X = 47, TELON_Z0 = 10, TELON_Z1 = 32, TELON_ARRIBA = 7;
     public static int sillas, zapatos, luces;
 
     private SalaSorpresa() {
@@ -319,6 +321,25 @@ public final class SalaSorpresa {
                 p.set(x, y, z1 + 1, C + "telon");
             }
         }
+        // (2-dic, Axelis) el telón de enfrente: cerrado mientras exploran y mientras se sientan (así Resortes no sale "de la nada"); se
+        // sube cuando el Coleccionista lo presenta. Cuelga de una barra dorada; arriba de la barra, la pantalla (antes estaba hasta el
+        // fondo y casi no se veía)
+        for (int z = z0 - 1; z <= z1 + 1; z++) {
+            for (int y = 3; y <= TELON_ARRIBA; y++) {
+                p.set(TELON_X, y, z, y == 3 ? C + "telon_borde" : C + "telon");
+            }
+            p.set(TELON_X, TELON_ARRIBA + 1, z, C + "marco_dorado");
+        }
+        // una pared invisible alrededor de la caja: nadie se acerca tanto como para ver a Resortes adentro (se deja libre la manivela)
+        for (int x = BX - 3; x <= BX + 3; x++) {
+            for (int z = BZ - 3; z <= BZ + 3; z++) {
+                if (x == BX - 3 || x == BX + 3 || z == BZ - 3 || z == BZ + 3) {
+                    for (int y = 3; y <= 4; y++) {
+                        p.set(x, y, z, "minecraft:barrier");
+                    }
+                }
+            }
+        }
         // la caja sorpresa (la pone la prueba) y donde se para quien le da cuerda (al frente de la manivela)
         p.marca("sor.caja", BX, PISO_ESCENARIO, BZ, 90);
         p.marca("sor.manivela", BX - 4, PISO_ESCENARIO, BZ, 270);
@@ -340,14 +361,20 @@ public final class SalaSorpresa {
         }
         luz(p, BX, 9, BZ, 13);
         // reflectores al frente del escenario (13: no se bajan con el apagón; así desde las gradas siempre se ve lo que pasa en la caja)
-        luz(p, x0 + 1, 6, BZ - 5, 13);
-        luz(p, x0 + 1, 6, BZ + 5, 13);
+        luz(p, x0, 6, BZ - 5, 13);
+        luz(p, x0, 6, BZ + 5, 13);
         luz(p, x0 + 2, 7, BZ, 13);
         luz(p, BX - 4, 8, BZ - 6, 10);
         luz(p, BX - 4, 8, BZ + 6, 10);
-        // la pantalla grande arriba del telón
-        p.set(x1, 10, BZ, C + "pantalla[facing=west,grande=true]");
-        p.marca("sor.pantalla", x1, 10, BZ, 90);
+        // la pantalla grande arriba del telón de enfrente (7 x 4), con un tablero detrás que cuelga del techo
+        for (int z = BZ - 4; z <= BZ + 4; z++) {
+            for (int y = TELON_ARRIBA + 2; y <= ALTO; y++) {
+                p.set(TELON_X + 1, y, z, C + "panel_madera");
+            }
+        }
+        p.set(TELON_X, 11, BZ, C + "pantalla[facing=west,grande=true]");
+        p.nbt(TELON_X, 11, BZ, "{tam:1,dx:0.0f}");
+        p.marca("sor.pantalla", TELON_X, 11, BZ, 90);
         p.texto(x0 - 1, 2, CZ - 6, "placa", "west", 0xD9A93A, "DON", "RESORTE");
         p.texto(x0 - 1, 2, CZ + 6, "placa", "west", 0xD9A93A, "DON", "RESORTE");
     }

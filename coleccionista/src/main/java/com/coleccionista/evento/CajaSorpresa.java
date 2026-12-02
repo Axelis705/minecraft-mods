@@ -26,17 +26,20 @@ import net.minecraft.world.phys.Vec3;
  * <ul>
  * <li>{@link #CERRADA}: quieta (Resortes aplastado adentro: su cabeza gigante no tiene cómo caber).</li>
  * <li>{@link #SALTO}: la tapa revienta, el resorte se estira, la cabeza se infla y rebota; los brazos se agitan.</li>
- * <li>{@link #AGARRA}: se inclina hacia quien le dio cuerda, lo agarra con los guantes y abre la boca enorme.</li>
+ * <li>{@link #AGARRA}: se lanza hacia quien le dio cuerda con la boca enorme abierta y lo atrapa con los dientes.</li>
+ * <li>{@link #LANZA}: echa la cabeza para atrás y lo avienta hacia arriba; lo espera con la boca abierta y lo cacha.</li>
  * <li>{@link #MUERDE}: la mordida (la quijada se cierra de golpe) y luego mastica, sacudiendo la cabeza.</li>
  * <li>{@link #ESCUPE}: abre la boca y escupe los zapatos (vuelan hasta su lugar en el escenario).</li>
  * <li>{@link #GUARDA}: se vuelve a meter (aplastándose) y la tapa se cierra de golpe.</li>
  * </ul>
+ * (2-dic, Axelis: "que no tenga manos, solo la cabeza"; y que no se atraviese a sí mismo) los brazos ya no se dibujan, y al abrir la boca
+ * la cabeza sube un poco y la quijada baja menos (antes la quijada se metía en la gola).
  * El frente de la caja (con la manivela) mira hacia donde mira la entidad (su yaw). No se guarda en el mundo.
  */
 public class CajaSorpresa extends Entity implements Animated {
-    public static final int CERRADA = 0, SALTO = 1, AGARRA = 2, MUERDE = 3, ESCUPE = 4, GUARDA = 5;
+    public static final int CERRADA = 0, SALTO = 1, AGARRA = 2, MUERDE = 3, ESCUPE = 4, GUARDA = 5, LANZA = 6;
     /** Cuánto dura cada parte (ticks). */
-    public static final int T_SALTO = 34, T_AGARRA = 28, T_MUERDE = 80, T_ESCUPE = 34, T_GUARDA = 30;
+    public static final int T_SALTO = 34, T_AGARRA = 24, T_LANZA = 34, T_MUERDE = 80, T_ESCUPE = 34, T_GUARDA = 30;
     /** Cuánto se estira el resorte (px) y cuántos ticks tarda una vuelta de manivela. */
     public static final float ESTIRA = 36F;
     /** Qué tan grande se dibuja (y qué tan grande es): 1.4 veces el modelo, para que desde las gradas se vea bien la mordida. */
@@ -165,21 +168,32 @@ public class CajaSorpresa extends Entity implements Animated {
                 abrazos = 25F * (float) Math.sin(t * 1.1F);
             }
             case AGARRA -> {
+                // se lanza de frente con la boca abierta y, al llegar, la cierra a medias (lo tiene entre los dientes)
                 tapa = -118F;
                 fuera = 1F;
                 escala = 1F;
-                float x = suave(t / 10F);
-                brazos = -40F - 55F * x;
-                abrazos = 10F * (1F - x);
-                inclina = 18F * suave((t - 6) / 14F);
-                quijada = 18F + 52F * suave((t - 8) / 14F);
+                inclina = 34F * suave(t / 10F) - 10F * suave((t - 16) / 8F);
+                quijada = t < 14 ? 60F * suave(t / 8F) : 60F - 40F * suave((t - 14) / 3F);
+                sacude = t >= 14 ? 5F * (float) Math.sin(t * 1.6F) * (1F - suave((t - 18) / 6F)) : 0F;
+            }
+            case LANZA -> {
+                // echa la cabeza para atrás y lo avienta hacia arriba (abre la boca); lo espera mirando arriba con la boca abierta
+                tapa = -118F;
+                fuera = 1F;
+                escala = 1F;
+                if (t < 8) {
+                    inclina = 24F - 54F * suave(t / 6F);
+                    quijada = 20F + 45F * suave((t - 4) / 3F);
+                } else {
+                    inclina = -30F - 6F * (float) Math.sin((t - 8) * 0.35F);
+                    quijada = 65F - 6F * (float) Math.sin((t - 8) * 0.5F);
+                }
             }
             case MUERDE -> {
                 tapa = -118F;
                 fuera = 1F;
                 escala = 1F;
-                inclina = 18F - 8F * suave(t / 20F);
-                brazos = -95F + 40F * suave(t / 20F);
+                inclina = -30F + 30F * suave(t / 16F);
                 // ¡ñam! se cierra de golpe; luego mastica (abre y cierra) sacudiendo la cabeza
                 if (t < 2) {
                     quijada = 70F * (1F - t / 2F);
@@ -223,13 +237,13 @@ public class CajaSorpresa extends Entity implements Animated {
         }
         int cab = geo.bone("cabeza");
         pose.mulScale(cab, escala, escala * (e == CERRADA ? 0.8F : 1F), escala);
-        pose.addRot(cab, 0, 0, sacude * r);
+        // al abrir la boca la cabeza sube un poco (40%) y la quijada baja el resto: así no se mete en la gola
+        pose.addRot(cab, -quijada * 0.4F * r, 0, sacude * r);
         pose.addRot(geo.bone("cuerpo"), inclina * r, 0, 0);
         pose.addRot(geo.bone("mandibula"), quijada * r, 0, 0);
-        pose.addRot(geo.bone("brazo_der"), brazos * r, 0, -abrazos * r);
-        pose.addRot(geo.bone("brazo_izq"), brazos * r, 0, abrazos * r);
-        pose.mulScale(geo.bone("brazo_der"), escala, escala, escala);
-        pose.mulScale(geo.bone("brazo_izq"), escala, escala, escala);
+        // sin manos (los guantes ya no se dibujan)
+        pose.mulScale(geo.bone("brazo_der"), 0F, 0F, 0F);
+        pose.mulScale(geo.bone("brazo_izq"), 0F, 0F, 0F);
         // la manivela: cada vuelta, un giro completo despacio
         float desdeVuelta = tickCount + pt - entityData.get(VUELTA_EN);
         float giro = (vueltas() - 1 + suave(desdeVuelta / TICKS_VUELTA)) * 360F;

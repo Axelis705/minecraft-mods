@@ -87,7 +87,8 @@ public final class Sorpresa {
     public static boolean rapido;
 
     public enum Fase {
-        NADA, PASILLO, LLEGANDO, HABLANDO, SENTANDO, IR, ELIGE, GIRANDO, VOLVER, SALTO, AGARRA, MUERDE, ESCUPE, GUARDA, FIN
+        NADA, PASILLO, LLEGANDO, HABLANDO, SIENTAN, PRESENTA, SENTANDO, IR, ELIGE, GIRANDO, VOLVER, SALTO, AGARRA, LANZA, MUERDE, ESCUPE,
+        GUARDA, FIN
     }
 
     private static Fase fase = Fase.NADA;
@@ -98,6 +99,15 @@ public final class Sorpresa {
 
     /** Las sillas de cada pieza y el orden de los turnos (en el sentido del reloj). */
     private static final Map<UUID, Silla> sillas = new LinkedHashMap<>();
+    /**
+     * (2-dic, Axelis: "no quiero que los TPs directamente a la silla; que ellos se sienten") las sillas de las gradas mientras cada quien
+     * escoge la suya (clic derecho), en el orden de la herradura; y cuánto se espera antes de sentar a los que falten.
+     */
+    private static final List<Silla> libres = new ArrayList<>();
+    public static int segundosSentarse = 60;
+    /** Desde cuándo se sube el telón de enfrente (-1: no se está subiendo). */
+    private static long telonDesde = -1;
+    private static boolean telonSubio;
     private static final List<UUID> orden = new ArrayList<>();
     private static final Map<UUID, Float> yawCentro = new HashMap<>();
     private static int idx = -1;
@@ -157,6 +167,10 @@ public final class Sorpresa {
 
     /** ¿Puede sentarse en esa silla? Solo el que tiene turno, en la suya, al volver. */
     public static boolean puedeSentarse(ServerPlayer sp, Silla si) {
+        if (fase == Fase.SIENTAN) {
+            Pieza p = Evento.get(sp.server).pieza(sp);
+            return p != null && p.vivo() && libres.contains(si);
+        }
         return fase == Fase.VOLVER && sp.getUUID().equals(turno) && sillas.get(turno) == si;
     }
 
@@ -282,7 +296,9 @@ public final class Sorpresa {
         crearCaja(s);
         Escena.presentacion(s, "V", MOD + ".sor.titulo", MOD + ".sor.lema");
         Pantallas.soloGrande(s, true);
-        Pantallas.hablar(s, "sorpresa", () -> sentar(s));
+        // primero solo la bienvenida y que se sienten; a Resortes lo presenta ya con todos sentados (y se sube el telón)
+        telon(s, true);
+        Pantallas.hablar(s, "sorpresa_1", () -> sentar(s));
         Evento.get(s).prueba(s, PRUEBA);
         enviar(s);
         Coleccionista.LOGGER.info("COLECCIONISTA_SORPRESA habla");
@@ -302,7 +318,10 @@ public final class Sorpresa {
         }
     }
 
-    /** Se acabó el discurso: un apagón, y en lo oscuro todos aparecen sentados (y atados) en las gradas. */
+    /**
+     * Se acabó la bienvenida: aparecen las sillas en las gradas y cada quien se sienta en la que quiera (clic derecho; al sentarse lo atan).
+     * Los bots se sientan solos; a los que no se sienten en {@link #segundosSentarse} los sienta la caja.
+     */
     public static void sentar(MinecraftServer s) {
         if (fase != Fase.HABLANDO && fase != Fase.LLEGANDO) {
             return;
@@ -310,69 +329,210 @@ public final class Sorpresa {
         if (fase == Fase.HABLANDO) {
             Pantallas.callar(s);
         }
-        fase = Fase.SENTANDO;
+        fase = Fase.SIENTAN;
         desde = t;
-        apagonFin = t + 70;
         crearCaja(s);
-        Apagon.hacer(s, s.getPlayerList().getPlayers(), 60, () -> acomodar(s));
+        telon(s, true);
+        ponerSillas(s);
+        Pantallas.modo(s, "texto", Component.translatable(MOD + ".sor.pantalla.sientense").getString());
+        Anuncio.titulo(s, Component.empty(), Component.translatable(MOD + ".sor.sientense").withStyle(ChatFormatting.GOLD));
+        Evento.get(s).reloj(s, segundosSentarse);
         enviar(s);
+        Coleccionista.LOGGER.info("COLECCIONISTA_SORPRESA sientense sillas={}", libres.size());
     }
 
-    private static void acomodar(MinecraftServer s) {
-        Evento ev = Evento.get(s);
+    /** Las sillas de las gradas (sin atar), repartidas por la herradura: una por cada pieza viva. */
+    private static void ponerSillas(MinecraftServer s) {
         ServerLevel l = s.overworld();
-        List<Pieza> v = new ArrayList<>(ev.vivos());
-        Collections.shuffle(v, R);
-        // las sillas, en orden alrededor de la herradura
-        List<BlockPos> lugares = new ArrayList<>();
-        List<Float> yaws = new ArrayList<>();
-        for (int k = 0; k < 200; k++) {
+        for (Silla si : libres) {
+            si.discard();
+        }
+        libres.clear();
+        List<Integer> usar = lugaresRepartidos(s, Evento.get(s).vivos().size());
+        for (int k : usar) {
             BlockPos b = Complejo.pos(s, "sor.silla." + k);
-            if (b == null) {
-                break;
-            }
-            lugares.add(b);
-            yaws.add(Complejo.yaw("sor.silla." + k));
-        }
-        // de preferencia las de la grada de abajo, repartidas (no todas juntas)
-        List<Integer> usar = new ArrayList<>();
-        for (int k = 0; k < lugares.size(); k++) {
-            usar.add(k);
-        }
-        int n = Math.min(v.size(), lugares.size());
-        if (n < lugares.size()) {
-            List<Integer> elegidas = new ArrayList<>();
-            double paso = lugares.size() / (double) n;
-            for (int i = 0; i < n; i++) {
-                elegidas.add((int) Math.floor(i * paso));
-            }
-            usar = elegidas;
-        }
-        sillas.clear();
-        orden.clear();
-        yawCentro.clear();
-        for (int i = 0; i < n; i++) {
-            int k = usar.get(i);
-            BlockPos b = lugares.get(k);
-            Silla si = ModRegistry.SILLA.get().create(l);
+            Silla si = b == null ? null : ModRegistry.SILLA.get().create(l);
             if (si == null) {
                 continue;
             }
-            float yaw = yaws.get(k);
+            float yaw = Complejo.yaw("sor.silla." + k);
             si.moveTo(b.getX() + 0.5, b.getY(), b.getZ() + 0.5, yaw, 0F);
             si.setYHeadRot(yaw);
             si.grupo = "sorpresa";
             l.addFreshEntity(si);
-            Pieza p = v.get(i);
-            Entity e = Evento.entidad(s, p);
-            if (e != null) {
-                sentar(s, e, si);
-            }
-            si.cerrar(true, false);
-            sillas.put(p.id, si);
-            orden.add(p.id);
-            yawCentro.put(p.id, yaw);
+            libres.add(si);
         }
+    }
+
+    /** Qué sillas de la herradura se usan para {@code n} piezas (de preferencia repartidas, no todas juntas). */
+    private static List<Integer> lugaresRepartidos(MinecraftServer s, int n) {
+        int total = 0;
+        while (Complejo.pos(s, "sor.silla." + total) != null && total < 200) {
+            total++;
+        }
+        List<Integer> usar = new ArrayList<>();
+        n = Math.min(n, total);
+        if (n >= total) {
+            for (int k = 0; k < total; k++) {
+                usar.add(k);
+            }
+        } else {
+            double paso = total / (double) n;
+            for (int i = 0; i < n; i++) {
+                usar.add((int) Math.floor(i * paso));
+            }
+        }
+        return usar;
+    }
+
+    /** ¿Ya va sentado en una de las sillas de las gradas? */
+    private static Silla sillaDe(Entity e) {
+        return e != null && e.getVehicle() instanceof Silla si && libres.contains(si) ? si : null;
+    }
+
+    /** Mientras se sientan: los bots buscan silla, se ata a quien ya se sentó y, cuando ya están todos (o se acabó el tiempo), se presenta. */
+    private static void sientanTick(MinecraftServer s, long dt) {
+        if (t % 10 != 0) {
+            return;
+        }
+        Evento ev = Evento.get(s);
+        boolean todos = true;
+        int botN = 0;
+        for (Pieza p : ev.vivos()) {
+            Entity e = Evento.entidad(s, p);
+            if (e == null) {
+                continue;
+            }
+            Silla si = sillaDe(e);
+            if (si != null) {
+                if (!si.cerrada()) {
+                    si.cerrar(true, true);
+                }
+                continue;
+            }
+            todos = false;
+            // los bots, uno cada medio segundo, a la silla libre más cercana
+            if (p.bot && dt >= 40 + 10L * botN++) {
+                Silla libre = sillaLibre(e);
+                if (libre != null) {
+                    sentar(s, e, libre);
+                    libre.cerrar(true, false);
+                }
+            }
+        }
+        if (todos || dt >= segundosSentarse * 20L) {
+            sentarTodos(s);
+            presentar(s);
+        }
+    }
+
+    private static Silla sillaLibre(Entity e) {
+        Silla mejor = null;
+        double dm = Double.MAX_VALUE;
+        for (Silla si : libres) {
+            if (si.isAlive() && !si.isVehicle() && si.distanceToSqr(e) < dm) {
+                dm = si.distanceToSqr(e);
+                mejor = si;
+            }
+        }
+        return mejor;
+    }
+
+    /** A los que siguen parados los sienta la caja (en la silla libre más cercana) y se arma el orden de los turnos. */
+    private static void sentarTodos(MinecraftServer s) {
+        Evento ev = Evento.get(s);
+        for (Pieza p : ev.vivos()) {
+            Entity e = Evento.entidad(s, p);
+            if (e != null && sillaDe(e) == null) {
+                Silla libre = sillaLibre(e);
+                if (libre != null) {
+                    sentar(s, e, libre);
+                }
+            }
+        }
+        sillas.clear();
+        orden.clear();
+        yawCentro.clear();
+        // el orden de los turnos es el de la herradura (el de las sillas), no el de quién se sentó primero
+        for (Silla si : libres) {
+            si.cerrar(true, false);
+            for (Entity e : si.getPassengers()) {
+                Pieza p = ev.pieza(e.getUUID());
+                if (p != null && p.vivo() && !sillas.containsKey(p.id)) {
+                    sillas.put(p.id, si);
+                    orden.add(p.id);
+                    yawCentro.put(p.id, si.getYRot());
+                }
+            }
+        }
+        // las que quedaron vacías se quitan
+        for (Silla si : libres) {
+            if (!si.isVehicle()) {
+                si.discard();
+            }
+        }
+        libres.clear();
+        ev.reloj(s, 0);
+    }
+
+    /** Todos sentados: el Coleccionista presenta a Resortes y se sube el telón; luego explica y empiezan los turnos. */
+    private static void presentar(MinecraftServer s) {
+        fase = Fase.PRESENTA;
+        desde = t;
+        telonDesde = -1;
+        telonSubio = false;
+        Pantallas.hablar(s, "sorpresa_2", () -> empezar(s));
+        enviar(s);
+        Coleccionista.LOGGER.info("COLECCIONISTA_SORPRESA presenta sentados={}", orden.size());
+    }
+
+    /** Pone (cerrado) o quita de una vez el telón de enfrente del escenario. */
+    private static void telon(MinecraftServer s, boolean cerrado) {
+        BlockPos o = Complejo.origen(s, "sorpresa");
+        if (o == null) {
+            return;
+        }
+        ServerLevel l = s.overworld();
+        BlockState tela = Complejo.estado(MOD + ":telon"), borde = Complejo.estado(MOD + ":telon_borde");
+        for (int y = 3; y <= SalaSorpresa.TELON_ARRIBA; y++) {
+            for (int z = SalaSorpresa.TELON_Z0; z <= SalaSorpresa.TELON_Z1; z++) {
+                BlockPos q = o.offset(SalaSorpresa.TELON_X, y, z);
+                BlockState st = !cerrado ? Blocks.AIR.defaultBlockState() : y == 3 ? borde : tela;
+                if (st != null && l.getBlockState(q) != st) {
+                    l.setBlock(q, st, 2);
+                }
+            }
+        }
+        if (cerrado) {
+            telonDesde = -1;
+        }
+    }
+
+    /** El telón se sube de abajo hacia arriba, una fila cada 5 ticks, con su sonido de tela. */
+    private static void subirTelon(MinecraftServer s) {
+        BlockPos o = Complejo.origen(s, "sorpresa");
+        long dt = t - telonDesde;
+        if (o == null || dt % 5 != 0) {
+            return;
+        }
+        int y = 3 + (int) (dt / 5);
+        if (y > SalaSorpresa.TELON_ARRIBA) {
+            telonDesde = -1;
+            return;
+        }
+        ServerLevel l = s.overworld();
+        for (int z = SalaSorpresa.TELON_Z0; z <= SalaSorpresa.TELON_Z1; z++) {
+            l.setBlock(o.offset(SalaSorpresa.TELON_X, y, z), Blocks.AIR.defaultBlockState(), 2);
+        }
+        l.playSound(null, o.offset(SalaSorpresa.TELON_X, y, SalaSorpresa.BZ), SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 2F, 0.7F);
+    }
+
+    /** Ya explicó: empiezan los turnos. */
+    private static void empezar(MinecraftServer s) {
+        if (fase != Fase.PRESENTA) {
+            return;
+        }
+        telon(s, false);
         comidos = 0;
         // (30-nov-2026: después de cada muerte decide el organizador; esto es solo si decide el juego: 3 si son 16 o más, 2 si 8 o más)
         cuota = comer > 0 ? comer : com.coleccionista.evento.Decision.objetivoAuto(orden.size());
@@ -380,7 +540,6 @@ public final class Sorpresa {
         decididos = 0;
         cuota = Math.max(1, Math.min(cuota, orden.size() - 1));
         nuevaCaja();
-        // empieza uno al azar (o el que pidieron las pruebas)
         idx = R.nextInt(Math.max(1, orden.size())) - 1;
         if (primero != null && orden.contains(primero)) {
             idx = orden.indexOf(primero) - 1;
@@ -388,6 +547,10 @@ public final class Sorpresa {
         primero = null;
         luces(s, true);
         limiteEn = segundosMax > 0 ? s.overworld().getGameTime() + segundosMax * 20L : -1;
+        fase = Fase.SENTANDO;
+        desde = t;
+        apagonFin = t + 20;
+        enviar(s);
         Coleccionista.LOGGER.info("COLECCIONISTA_SORPRESA sentados={} cuota={} secreto={} maximo={}", orden.size(), cuota, secreto, segundosMax);
     }
 
@@ -729,6 +892,18 @@ public final class Sorpresa {
                     siguiente(s);
                 }
             }
+            case SIENTAN -> sientanTick(s, dt);
+            case PRESENTA -> {
+                // "Les presento a mi amigo más viejo…": se sube el telón
+                if (!telonSubio && Pantallas.clave().endsWith(".sorpresa.amigo")) {
+                    telonSubio = true;
+                    telonDesde = t;
+                    sonidoCaja(s, SoundEvents.WOOL_PLACE, 3F, 0.5F);
+                }
+                if (telonDesde >= 0) {
+                    subirTelon(s);
+                }
+            }
             case IR -> irTick(s, dt);
             case ELIGE -> {
                 quieto(s);
@@ -764,10 +939,10 @@ public final class Sorpresa {
                 }
             }
             case AGARRA -> {
-                // lo levanta hasta su boca
-                if (dt == 8 && agarre != null && caja != null) {
+                // (2-dic: ya sin manos) la cabeza se lanza y lo atrapa con los dientes: lo jala hasta su boca
+                if (dt == 10 && agarre != null && caja != null) {
                     Vec3 b = caja.boca();
-                    agarre.irA(new Vec3(b.x, b.y - 1.5, b.z), 0.16);
+                    agarre.irA(new Vec3(b.x, b.y - 1.3, b.z), 0.3);
                     for (ServerPlayer sp : s.getPlayerList().getPlayers()) {
                         if (sp.getUUID().equals(turno)) {
                             sp.playNotifySound(SoundEvents.WARDEN_HEARTBEAT, SoundSource.MASTER, 1F, 1.8F);
@@ -777,6 +952,27 @@ public final class Sorpresa {
                     sonidoCaja(s, SoundEvents.PLAYER_HURT_SWEET_BERRY_BUSH, 2F, 0.5F);
                 }
                 if (dt >= CajaSorpresa.T_AGARRA) {
+                    fase = Fase.LANZA;
+                    desde = t;
+                    if (caja != null) {
+                        caja.estado(CajaSorpresa.LANZA);
+                    }
+                    enviar(s);
+                }
+            }
+            case LANZA -> {
+                // lo avienta para arriba... y lo cacha con la boca abierta
+                if (dt == 5 && agarre != null && caja != null) {
+                    Vec3 b = caja.boca();
+                    agarre.irA(new Vec3(b.x, b.y + 3.2, b.z), 0.55);
+                    sonidoCaja(s, SoundEvents.PLAYER_ATTACK_SWEEP, 3F, 0.5F);
+                    sonidoCaja(s, SoundEvents.WITCH_CELEBRATE, 2.5F, 0.5F);
+                }
+                if (dt == 18 && agarre != null && caja != null) {
+                    Vec3 b = caja.boca();
+                    agarre.irA(new Vec3(b.x, b.y - 1.0, b.z), 0.45);
+                }
+                if (dt >= CajaSorpresa.T_LANZA) {
                     morder(s);
                 }
             }
@@ -1220,6 +1416,12 @@ public final class Sorpresa {
         if (fase == Fase.LLEGANDO && desde <= t && !enSalon(s, sp)) {
             return Objetivo.Meta.en(Complejo.pos(s, "sor.entrada"), 1.5, MOD + ".obj.teatro");
         }
+        if (fase == Fase.SIENTAN && sillaDe(sp) == null) {
+            Silla libre = sillaLibre(sp);
+            if (libre != null) {
+                return Objetivo.Meta.en(libre.blockPosition(), 1.0, MOD + ".obj.silla");
+            }
+        }
         if (sp.getUUID().equals(turno)) {
             if (fase == Fase.IR) {
                 return Objetivo.Meta.en(Complejo.pos(s, "sor.manivela"), 1.2, MOD + ".obj.manivela");
@@ -1270,6 +1472,12 @@ public final class Sorpresa {
     /** Quita todo: sillas, la caja, los zapatos, la sangre y el foco; vuelve la luz. */
     private static void limpiarTodo(MinecraftServer s) {
         ServerLevel l = s.overworld();
+        for (Silla si : libres) {
+            si.soltar();
+            si.discard();
+        }
+        libres.clear();
+        telon(s, true);
         for (Silla si : sillas.values()) {
             si.soltar();
             si.discard();
@@ -1321,7 +1529,7 @@ public final class Sorpresa {
     }
 
     public static void reiniciar(MinecraftServer s) {
-        if (fase == Fase.HABLANDO || fase == Fase.FIN) {
+        if (fase == Fase.HABLANDO || fase == Fase.PRESENTA || fase == Fase.FIN) {
             Pantallas.callar(s);
         }
         if (fase != Fase.NADA) {
@@ -1348,6 +1556,16 @@ public final class Sorpresa {
             }
             case HABLANDO -> {
                 sentar(s);
+                return true;
+            }
+            case SIENTAN -> {
+                sentarTodos(s);
+                presentar(s);
+                return true;
+            }
+            case PRESENTA -> {
+                Pantallas.callar(s);
+                empezar(s);
                 return true;
             }
             case IR -> {
