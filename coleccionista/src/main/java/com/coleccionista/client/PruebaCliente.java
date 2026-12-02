@@ -346,6 +346,8 @@ final class PruebaCliente {
             t.cmd("evento sentidos bots true 34 35");
             t.cmd("evento sentidos tiempos 20 300");
             t.cmd("evento mascota tiempos 6 90");
+            // (el hotel tiene su propia prueba: aquí, de la sala grande directo a formar equipos)
+            t.cmd("evento hotel usar false");
             t.cmd("forceload add 704 424 784 488");
             t.cmd("forceload add 0 428 200 576");
             t.cmd("forceload add -82 428 -8 492");
@@ -674,6 +676,7 @@ final class PruebaCliente {
             com.axeliscore.plat.client.Screens.close();
         });
         t.add("caliz", 1500, () -> {
+            com.axeliscore.plat.client.Screens.close();
             CompoundTag m = new CompoundTag();
             m.putInt("lado", 0);
             m.putBoolean("caliz", true);
@@ -1011,13 +1014,15 @@ final class PruebaCliente {
      * hablando; el FIN. El pasillo está en (1160, -61, 430): se camina por z 452.0 (el centro), la luz empieza en x 1238.
      */
     private static void desenlace(ClientTest.Script t) {
-        t.add("des: preparar", 400, () -> t.cmd("forceload add 1156 440 1262 464"));
+        t.add("des: preparar", 400, () -> t.cmd("forceload add 1156 440 1332 464"));
         t.waitFor("des: camina", 90000, () -> "CAMINA".equals(DesenlaceCliente.fase()));
         foto(t, "d_01_puerta", 2500, () -> t.lookFrom(1152.5, -60, 452.0, 1162, -59, 452.0));
         foto(t, "d_02_casa", 1500, () -> t.lookFrom(1165.5, -60, 452.0, 1180, -58.8, 452.0));
         foto(t, "d_03_sotano", 1500, () -> t.lookFrom(1190.5, -60, 452.0, 1206, -58.8, 452.0));
         foto(t, "d_04_yeso", 1500, () -> t.lookFrom(1226.5, -60, 452.0, 1245, -58.0, 452.0));
-        t.add("des: a la luz", 300, () -> t.lookFrom(1243.5, -60, 452.0, 1255, -58, 452.0));
+        // (2-dic) el pasillo es más largo: el portón en x 1285 y la luz en 1290
+        foto(t, "d_04b_yeso_lejos", 1500, () -> t.lookFrom(1262.5, -60, 452.0, 1285, -58.0, 452.0));
+        t.add("des: a la luz", 300, () -> t.lookFrom(1291.5, -60, 452.0, 1300, -58, 452.0));
         t.waitFor("des: luz", 15000, () -> "LUZ".equals(DesenlaceCliente.fase()));
         foto(t, "d_05_luz", 1600, () -> {
         });
@@ -1126,6 +1131,8 @@ final class PruebaCliente {
         });
         // la pantalla de las vueltas (simulada en mi pantalla), obligado a dar 3
         foto(t, "c4_11_vueltas", 900, () -> {
+            // (si quedó abierta otra ventana, como la de decidir del organizador, se cierra primero)
+            com.axeliscore.plat.client.Screens.close();
             CompoundTag m = new CompoundTag();
             m.putBoolean("turno", true);
             m.putBoolean("elige", true);

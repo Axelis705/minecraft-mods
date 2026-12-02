@@ -1527,6 +1527,8 @@ public final class Te {
                 }
             }
             jaulaDe.clear();
+            // ya no hay duelos: desde aquí todos reciben lo mismo (el final en el salón)
+            duelos.clear();
             Coleccionista.LOGGER.info("COLECCIONISTA_TE vuelta al salon vivos={} muertos={}", n, muertosEnJaula.size());
         });
         enviar(s);
@@ -1534,7 +1536,7 @@ public final class Te {
 
     /** Los de la mesa no se levantan; los de las jaulas no se salen (si alguien se sale o se reconecta, vuelve a su lugar). */
     private static void vigilar(MinecraftServer s) {
-        if (cur == null && enDuelos()) {
+        if (cur == null && !duelos.isEmpty()) {
             for (Duelo d : duelos) {
                 cargar(d);
                 vigilar(s);
@@ -1658,7 +1660,7 @@ public final class Te {
 
     private static void accion(ServerPlayer p, CompoundTag d) {
         Duelo du = dueloDe(p.getUUID());
-        if (!enDuelos() || du == null || cur != null) {
+        if (duelos.isEmpty() || du == null || cur != null) {
             return;
         }
         cargar(du);
@@ -1746,7 +1748,7 @@ public final class Te {
 
     private static void enviar(MinecraftServer s) {
         srv = s;
-        if (!enDuelos() || general == Fase.VUELTA) {
+        if (duelos.isEmpty() || general == Fase.VUELTA) {
             PlayerStore.Sync.toAll(s, KEY, estado());
             return;
         }
@@ -1810,7 +1812,7 @@ public final class Te {
 
     /** Lo de cada pieza: de qué lado de la mesa está, si tiene que elegir jugada o cáliz, y la cámara cuando bebe. */
     private static void mio(MinecraftServer s, ServerPlayer sp) {
-        if (cur == null && enDuelos()) {
+        if (cur == null && !duelos.isEmpty()) {
             Duelo du = dueloDe(sp.getUUID());
             if (du != null) {
                 cargar(du);
