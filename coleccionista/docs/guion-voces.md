@@ -444,8 +444,9 @@ Las risas por ahora suenan con un efecto del juego; si grabas tu risa, se usa la
 
 | # | Archivo | Dura | Texto |
 |---|---|---|---|
-| 1 | `desenlace_pieza.ogg` | 4.0 s | Una pieza nueva para mi colección. |
-| 2 | `desenlace_proxima.ogg` | 3.8 s | Hasta la próxima colección… |
-| 3 | `desenlace_risa.ogg` | 3.0 s | Je, je, je… |
+| 1 | `desenlace_ganador.ogg` | 4.2 s | Bienvenido, mi ganador… a tu vitrina. |
+| 2 | `desenlace_pieza.ogg` | 4.0 s | Una pieza nueva para mi colección. |
+| 3 | `desenlace_proxima.ogg` | 3.8 s | Hasta la próxima colección… |
+| 4 | `desenlace_risa.ogg` | 3.0 s | Je, je, je… |
 
-**Total: 237 líneas (≈21 minutos de voz).** Cuando las tengas, pásamelas todas juntas y yo las meto al mod.
+**Total: 238 líneas (≈21 minutos de voz).** Cuando las tengas, pásamelas todas juntas y yo las meto al mod.

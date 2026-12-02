@@ -3,20 +3,21 @@ package com.coleccionista.mapa;
 /**
  * La salida del ganador (el desenlace): detrás de la puerta del este de la mesa de juego empieza un pasillo largo que se va quedando
  * atrás de la casa del Coleccionista. Primero sigue la casa (parquet, alfombra roja, lambrín, sus muñecas en repisas), luego un sótano
- * viejo (ladrillo, piso húmedo, telarañas, cadenas, casi sin luz), luego un tramo de yeso blanco cada vez más alto y más claro, y al fondo un portón
- * abierto que da a la luz: un cuarto todo blanco, sin sombras. Ahí se acaba el evento.
+ * viejo (ladrillo, piso húmedo, telarañas, cadenas, casi sin luz), luego un tramo MUY largo de yeso blanco, cada vez más claro, y un portón
+ * abierto tras el que el pasillo sigue, todo blanco. (2-dic-2026, Axelis: "que no se vea una caja blanca al final, que nada más se vaya
+ * haciendo blanca la imagen") ya no hay cuarto blanco al fondo: la pantalla se pone blanca antes de llegar al final.
  * <pre>
- *   x: 0 ... 100   z: 13 ... 30   y: -1 ... 11 (piso en y 0)
+ *   x: 0 ... 170   z: 13 ... 30   y: -1 ... 11 (piso en y 0)
  *   se entra por x 0 (z 21 y 22, frente a la puerta de la mesa de juego); el pasillo va hacia el este por el centro (z 21.5)
- *   la casa x 1..22 · el sótano x 23..50 · el yeso x 51..74 · el portón x 75..77 · la luz x 78..99
+ *   la casa x 1..22 · el sótano x 23..50 · el yeso x 51..124 · el portón x 125..127 · lo blanco x 128..169
  * </pre>
  * Marcas: {@code sf.inicio}, {@code sf.luz} (al pasar de aquí empieza el final), {@code sf.fin} (el fondo de la luz).
  */
 public final class SalidaFinal {
     private static final String C = "coleccionista:";
-    public static final int LARGO = 100;
+    public static final int LARGO = 170;
     /** Dónde empieza cada tramo (x). */
-    public static final int SOTANO = 23, YESO = 51, PORTON = 75, LUZ = 78;
+    public static final int SOTANO = 23, YESO = 51, PORTON = 125, LUZ = 128;
 
     private SalidaFinal() {
     }
@@ -152,8 +153,9 @@ public final class SalidaFinal {
         }
     }
 
+    /** Después del portón, el pasillo sigue igual de ancho que el portón, todo blanco y lleno de luz (no un cuarto). */
     private static void luz(Plano p) {
-        int za = 14, zb = 29, alto = 10;
+        int za = 17, zb = 26, alto = 8;
         hueco(p, LUZ, LARGO - 1, za, zb, alto);
         for (int x = LUZ; x < LARGO; x++) {
             for (int z = za; z <= zb; z++) {
@@ -172,14 +174,6 @@ public final class SalidaFinal {
         for (int z = za - 1; z <= zb + 1; z++) {
             for (int y = 0; y <= alto + 1; y++) {
                 p.set(LARGO, y, z, "white_concrete");
-            }
-        }
-        // el muro del portón visto desde la luz, también blanco
-        for (int z = za; z <= zb; z++) {
-            for (int y = 1; y <= alto; y++) {
-                if (z < 17 || z > 26 || y > 8) {
-                    p.set(LUZ - 1, y, z, "white_concrete");
-                }
             }
         }
     }

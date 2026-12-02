@@ -294,7 +294,7 @@ public final class DesenlaceCliente {
                 Vec3 donde = g != null ? g.position() : mc.player.position();
                 if (luz != null) {
                     // cada vez más blanco, hasta quedar todo blanco al llegar a la luz
-                    float k = Mth.clamp((float) ((donde.x - (luz.x - 28)) / 28.0), 0, 1);
+                    float k = Mth.clamp((float) ((donde.x - (luz.x - 45)) / 45.0), 0, 1);
                     blanco = Math.max(blanco, k * k * k);
                 }
                 // el ganador, en el último tramo: la cámara se queda atrás y él sigue caminando solo; empieza la música

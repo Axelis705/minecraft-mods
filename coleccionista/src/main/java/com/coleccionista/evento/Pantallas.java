@@ -542,6 +542,8 @@ public final class Pantallas {
 
     public static List<Frase> desenlace() {
         List<Frase> l = new ArrayList<>();
+        // (2-dic-2026, Axelis) primero le da la bienvenida al ganador a su vitrina
+        l.add(new Frase("ganador", 85, null, 1F));
         l.add(new Frase("pieza", 80, null, 1F));
         l.add(new Frase("proxima", 75, null, 1F));
         l.add(new Frase("risa", 60, SoundEvents.WITCH_CELEBRATE, 0.55F));
