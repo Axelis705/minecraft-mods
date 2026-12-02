@@ -86,15 +86,15 @@ public final class CamaraCine {
             cam = Asiento.crear(mc.level);
         }
         Vec3 o = ojos(1F);
-        mover(o, mc.player.getViewVector(1F));
+        mover(o);
         //#if MC >= 26.1
-        //$$ // en 26.x el jugador propio solo se dibuja con la cámara "separada": se usa tercera persona y la entidad de la cámara va
-        //$$ // DISTANCIA bloques adelante de donde debe quedar (Minecraft la echa para atrás esa distancia)
+        //$$ // en 26.x el jugador propio solo se dibuja si la cámara es él y va "separada": tercera persona con el jugador como
+        //$$ // entidad de la cámara, y después de que Minecraft la acomoda se pone donde pide la toma (Camera.setPosition, protegido)
         //$$ mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         //#else
         mc.options.setCameraType(CameraType.FIRST_PERSON);
-        //#endif
         mc.setCameraEntity(cam);
+        //#endif
     }
 
     /** Da vueltas alrededor de una entidad mirando su pecho. */
@@ -160,20 +160,32 @@ public final class CamaraCine {
         return mc.player.getEyePosition(pt);
     }
 
-    /** Lo que Minecraft aleja la cámara en tercera persona (26.x). */
-    private static final double DISTANCIA = 4.0;
+    //#if MC >= 26.1
+    //$$ private static java.lang.reflect.Method setPosition;
+    //$$ private static boolean sinSetPosition;
+    //$$
+    //$$ /** Pone la cámara de Minecraft en p (después de que la acomodó detrás del jugador). */
+    //$$ private static boolean ponerCamara(net.minecraft.client.Camera c, Vec3 p) {
+    //$$     if (sinSetPosition) {
+    //$$         return false;
+    //$$     }
+    //$$     try {
+    //$$         if (setPosition == null) {
+    //$$             setPosition = net.minecraft.client.Camera.class.getDeclaredMethod("setPosition", Vec3.class);
+    //$$             setPosition.setAccessible(true);
+    //$$         }
+    //$$         setPosition.invoke(c, p);
+    //$$         return true;
+    //$$     } catch (ReflectiveOperationException | RuntimeException ex) {
+    //$$         sinSetPosition = true;
+    //$$         com.axeliscore.AxelisCore.LOGGER.warn("Axelis Core: la cámara de cine no puede moverse en esta versión ({})", ex.toString());
+    //$$         return false;
+    //$$     }
+    //$$ }
+    //#endif
 
-    /** Pone la cámara en p mirando hacia dir. */
-    private static void mover(Vec3 p, Vec3 dir) {
-        //#if MC >= 26.1
-        //$$ Vec3 d = dir.lengthSqr() < 1e-6 ? new Vec3(0, 0, 1) : dir.normalize();
-        //$$ p = p.add(d.scale(DISTANCIA));
-        //$$ float yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z)), pitch = (float) Math.toDegrees(-Math.asin(Math.max(-1, Math.min(1, d.y))));
-        //$$ cam.setYRot(yaw);
-        //$$ cam.setXRot(pitch);
-        //$$ cam.yRotO = yaw;
-        //$$ cam.xRotO = pitch;
-        //#endif
+    /** Pone la entidad de la cámara en p. */
+    private static void mover(Vec3 p) {
         double y = p.y - cam.getEyeHeight();
         cam.setPos(p.x, y, p.z);
         cam.xo = p.x;
@@ -238,8 +250,13 @@ public final class CamaraCine {
             dir = dirToma;
         }
         double h = Math.sqrt(dir.x * dir.x + dir.z * dir.z);
+        //#if MC >= 26.1
+        //$$ if (!ponerCamara(e.getCamera(), pos)) {
+        //$$     return; // si no se puede mover, se queda la tercera persona normal (se ve al jugador por detrás)
+        //$$ }
+        //#endif
         e.setYaw((float) Math.toDegrees(Math.atan2(-dir.x, dir.z)));
         e.setPitch((float) Math.toDegrees(-Math.atan2(dir.y, h)));
-        mover(pos, dir);
+        mover(pos);
     }
 }
