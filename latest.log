@@ -1,0 +1,67 @@
+[02Dec2026 00:00:00.488] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_barra_cerca
+[02Dec2026 00:00:00.812] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -59.700000, 5.900000
+[02Dec2026 00:00:02.384] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_estacion
+[02Dec2026 00:00:02.705] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -0.500000, -59.400000, 5.800000
+[02Dec2026 00:00:04.239] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_estante
+[02Dec2026 00:00:04.558] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -3.500000, -59.600000, 14.600000
+[02Dec2026 00:00:06.430] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_galeria_1
+[02Dec2026 00:00:06.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 2.500000, -59.600000, 14.600000
+[02Dec2026 00:00:08.028] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_galeria_2
+[02Dec2026 00:00:08.364] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 8.500000, -59.600000, 14.600000
+[02Dec2026 00:00:09.593] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_galeria_3
+[02Dec2026 00:00:09.920] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 14.500000, -59.600000, 14.600000
+[02Dec2026 00:00:11.184] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_galeria_4
+[02Dec2026 00:00:11.518] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 20.500000, -59.600000, 14.600000
+[02Dec2026 00:00:12.742] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_galeria_5
+[02Dec2026 00:00:13.060] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 7.500000
+[02Dec2026 00:00:16.543] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_vendimia
+[02Dec2026 00:00:19.360] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: vendimia termina
+[02Dec2026 00:00:22.610] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_pisar
+[02Dec2026 00:00:29.804] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: pisar termina
+[02Dec2026 00:00:34.042] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_destilar
+[02Dec2026 00:00:41.369] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: destilar termina
+[02Dec2026 00:00:41.375] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Aged rum]
+[02Dec2026 00:00:41.377] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 2.500000, -60.000000, 8.500000
+[02Dec2026 00:00:44.594] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_flair_1
+[02Dec2026 00:00:45.440] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_flair_2
+[02Dec2026 00:00:46.733] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_flair_3
+[02Dec2026 00:00:48.493] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_flair_4
+[02Dec2026 00:00:50.681] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_flair_5
+[02Dec2026 00:00:55.407] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: flair termina
+[02Dec2026 00:00:55.408] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Mojito]
+[02Dec2026 00:00:57.295] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_pose_brindis
+[02Dec2026 00:00:58.782] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_pose_servir
+[02Dec2026 00:00:59.426] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_pose_agitar
+[02Dec2026 00:01:00.671] [Server thread/INFO] [com.axeliscocktails.Cocktails/]: AXC_SENTAR true
+[02Dec2026 00:01:03.483] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_sentado
+[02Dec2026 00:01:03.815] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev stopped riding entity.axelis_core.asiento
+[02Dec2026 00:01:04.962] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 1.500000, -59.500000, 10.500000
+[02Dec2026 00:01:04.963] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: borrachera de Dev = 50
+[02Dec2026 00:01:04.963] [Server thread/INFO] [com.axeliscocktails.Cocktails/]: AXC_BORRACHO Dev 50
+[02Dec2026 00:01:08.552] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_borracho_40
+[02Dec2026 00:01:08.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: borrachera de Dev = 80
+[02Dec2026 00:01:08.866] [Server thread/INFO] [com.axeliscocktails.Cocktails/]: AXC_BORRACHO Dev 80
+[02Dec2026 00:01:12.411] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_borracho_75
+[02Dec2026 00:01:12.725] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el mareo llegó al cliente
+[02Dec2026 00:01:12.972] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: borrachera de Dev = 0
+[02Dec2026 00:01:12.972] [Server thread/INFO] [com.axeliscocktails.Cocktails/]: AXC_BORRACHO Dev 0
+[02Dec2026 00:01:16.272] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_recetario_cocteles
+[02Dec2026 00:01:17.432] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_recetario_coctel_2
+[02Dec2026 00:01:18.895] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_recetario_licores
+[02Dec2026 00:01:20.355] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_recetario_cultivos
+[02Dec2026 00:01:21.803] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto axelis_cocktails_recetario_guia
+[02Dec2026 00:01:22.667] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=32 fallos=0
+[02Dec2026 00:01:22.684] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[02Dec2026 00:01:22.701] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[02Dec2026 00:01:22.702] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev left the game
+[02Dec2026 00:01:22.708] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[02Dec2026 00:01:22.759] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[02Dec2026 00:01:22.761] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[02Dec2026 00:01:22.761] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[02Dec2026 00:01:23.097] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[02Dec2026 00:01:23.130] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[02Dec2026 00:01:23.132] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[02Dec2026 00:01:23.162] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[02Dec2026 00:01:23.162] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[02Dec2026 00:01:23.163] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[02Dec2026 00:01:23.163] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
