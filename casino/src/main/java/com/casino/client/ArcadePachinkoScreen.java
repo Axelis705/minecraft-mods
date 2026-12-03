@@ -60,7 +60,7 @@ public final class ArcadePachinkoScreen extends CasinoScreen {
                 b -> CasinoNet.sendToServer(new ArcadePacket(ArcadePacket.PACHINKO_BUY, pos, 5))).bounds(left + 6, top + 64, W - 12, 18).build());
         fire = addRenderableWidget(Button.builder(Component.translatable("casino.pachinko.fire").withStyle(ChatFormatting.BOLD), b -> {
         }).bounds(left + 6, top + 128, W - 12, 22).build());
-        addRenderableWidget(Button.builder(Component.translatable("casino.cashier.close"), b -> onClose()).bounds(left + 6, top + 222, W - 12, 18).build());
+        addRenderableWidget(Button.builder(Component.translatable("casino.cashier.close"), b -> onClose()).bounds(left + 6, Math.min(top + 222, height - 22), W - 12, 18).build());
     }
 
     @Override
@@ -170,7 +170,7 @@ public final class ArcadePachinkoScreen extends CasinoScreen {
         lastMy = my;
         PachinkoBE b = be();
         var p = Minecraft.getInstance().player;
-        int h = 244;
+        int h = Math.min(244, height - top - 2);
         g.fill(left - 2, top - 2, left + W + 2, top + h + 2, 0xFF3FE8FF);
         g.fill(left - 1, top - 1, left + W + 1, top + h + 1, 0xFF0C0620);
         g.fill(left, top, left + W, top + 18, 0xFF5A1080);
@@ -194,6 +194,9 @@ public final class ArcadePachinkoScreen extends CasinoScreen {
             g.drawString(font, f, left + (W - font.width(f)) / 2, ty, blink, true);
         } else {
             for (FormattedCharSequence line : font.split(Component.translatable("casino.pachinko.hint"), W - 12)) {
+                if (ty > Math.min(top + 222, height - 22) - 10) {
+                    break;   // pantalla chica: lo que no cabe no se escribe encima del botón
+                }
                 g.drawString(font, line, left + 6, ty, 0xFF9C8CC8, false);
                 ty += 9;
             }

@@ -42,6 +42,7 @@ public final class ArcadeAutoTest {
     private static long joinedAt;
     private static int fails;
     private static boolean started;
+    private static long waitUntil;
 
     private ArcadeAutoTest() {
     }
@@ -274,10 +275,13 @@ public final class ArcadeAutoTest {
             check(d.phase() == DuckRaceBE.RACE, "los patos están corriendo (fase " + d.phase() + ")");
             shot("patos_carrera");
         });
-        add("patos: esperar", 22000, () -> {
-        });
-        add("patos: resultado", 300, () -> {
+        add("patos: esperar", 100, () -> waitUntil = System.currentTimeMillis() + 30000);
+        add("patos: hasta el resultado", 300, () -> {
             DuckRaceBE d = be(DUCKS, DuckRaceBE.class);
+            if (d.phase() != DuckRaceBE.RESULT && System.currentTimeMillis() < waitUntil) {
+                idx--;   // otra vez este paso
+                return;
+            }
             check(d.phase() == DuckRaceBE.RESULT, "la carrera terminó (fase " + d.phase() + ")");
             shot("patos_resultado");
         });
