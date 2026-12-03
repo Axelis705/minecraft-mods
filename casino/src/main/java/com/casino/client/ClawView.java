@@ -4,9 +4,7 @@ import com.casino.Casino;
 import com.casino.arcade.ArcadeBE;
 import com.casino.arcade.ClawBE;
 import com.casino.game.ClawRules;
-//#if MC < 26.1
 import net.minecraft.client.Camera;
-//#endif
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -20,16 +18,22 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
-//#if MC < 1.21.2
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraftforge.client.event.ViewportEvent;
+//#if MC >= 26.1
+//$$ import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+//$$ import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+//$$ import net.minecraftforge.client.event.RenderLivingEvent;
+//#elif MC >= 1.21.2
+//$$ import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+//$$ import net.minecraft.client.renderer.entity.state.PlayerRenderState;
+//$$ import net.minecraftforge.client.event.RenderLivingEvent;
+//#else
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.event.RenderPlayerEvent;
-//#endif
-//#if MC < 26.1
-import net.minecraftforge.client.event.ViewportEvent;
 //#endif
 
 import java.lang.reflect.Method;
@@ -42,9 +46,7 @@ import java.lang.reflect.Modifier;
  * <p>
  * Medidas en coordenadas de la máquina (como el renderizador): x a la derecha del jugador, z hacia el jugador, y desde el piso.
  */
-//#if MC < 26.1
 @Mod.EventBusSubscriber(modid = Casino.MODID, value = Dist.CLIENT)
-//#endif
 public final class ClawView {
     /** La palanca y el botón sobre la repisa de controles. */
     public static final float SHELF = 0.93F;
@@ -173,7 +175,6 @@ public final class ClawView {
 
     // ------------------------------------------------------------------ cámara
 
-    //#if MC < 26.1
     private static Method setPos;
     private static boolean searched;
 
@@ -205,7 +206,6 @@ public final class ClawView {
             return false;
         }
     }
-    //#endif
 
     private static float smooth(float k, float dt) {
         return 1 - (float) Math.exp(-k * dt);
@@ -270,7 +270,6 @@ public final class ClawView {
         return new double[]{cam.x, cam.y, cam.z, yaw, pitch};
     }
 
-    //#if MC < 26.1
     @SubscribeEvent
     public static void onCamera(ViewportEvent.ComputeCameraAngles e) {
         double[] f = frame((float) e.getPartialTick());
@@ -282,20 +281,19 @@ public final class ClawView {
             e.setPitch((float) f[4]);
         }
     }
-    //#endif
 
     // ------------------------------------------------------------------ brazos del que juega
 
-    //#if MC < 1.21.2
     private static HumanoidModel.ArmPose pose;
-    private static ClawBE current;
-    private static Player currentPlayer;
-    private static float currentPt;
 
     /** Hay que crear la pose antes de dibujar a cualquier jugador (Minecraft arma su tabla de poses la primera vez). */
     public static void initPose() {
         if (pose == null) {
+            //#if MC >= 26.1
+            //$$ pose = HumanoidModel.ArmPose.create("CASINO_CLAW", false, true, ClawView::arm);
+            //#else
             pose = HumanoidModel.ArmPose.create("CASINO_CLAW", false, ClawView::arm);
+            //#endif
         }
     }
 
@@ -304,6 +302,100 @@ public final class ClawView {
         return pose;
     }
 
+    /**
+     * Pone un brazo apuntando a la palanca (derecho) o al botón (izquierdo). (ex, ey, ez) y body: dónde se dibuja el jugador y hacia
+     * dónde mira su cuerpo en este cuadro; age: sus ticks de vida (con fracción); scale: su tamaño.
+     */
+    private static void poseArm(HumanoidModel<?> m, ClawBE c, boolean right, double ex, double ey, double ez, float body, float age, float pt,
+                                float scale) {
+        ModelPart part = right ? m.rightArm : m.leftArm;
+        Vec3 target = right ? stickTop(c, pt) : buttonTop(c, pt);
+        // qué tan cerca está de su lugar (mientras camina, los brazos se mueven normal)
+        Vec3 spot = world(c, 0, 0, STAND_Z);
+        double away = Math.sqrt((spot.x - ex) * (spot.x - ex) + (spot.z - ez) * (spot.z - ez));
+        float w = (float) Mth.clamp(1 - (away - 0.12) / 0.35, 0, 1);
+        if (w <= 0) {
+            return;
+        }
+        // del mundo al modelo: el renderizador gira el cuerpo (180 - giro), voltea x e y, escala 0.9375 y baja 1.501
+        double k = 0.9375 * (scale > 0 ? scale : 1);
+        double th = Math.toRadians(-(180 - body));
+        double wx = target.x - ex, wy = target.y - ey, wz = target.z - ez;
+        double qx = wx * Math.cos(th) + wz * Math.sin(th);
+        double qz = -wx * Math.sin(th) + wz * Math.cos(th);
+        double mx = -qx / k, my = -wy / k + 1.501, mz = qz / k;
+        // hombro (el centro del brazo está un pixel más afuera que su eje)
+        double sx = (right ? -6 : 6) / 16.0, sy = 2 / 16.0;
+        double dx = mx - sx, dy = my - sy, dz = mz;
+        double len = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (len < 1e-4) {
+            return;
+        }
+        dx /= len;
+        dy /= len;
+        dz /= len;
+        float xr = (float) Math.asin(Mth.clamp(dz, -1, 1));
+        float zr = (float) Math.atan2(-dx, dy);
+        // después de esto Minecraft mece un poquito los brazos: se descuenta para que la mano no se despegue
+        float s = right ? 1 : -1;
+        xr -= s * Mth.sin(age * 0.067F) * 0.05F;
+        zr -= s * (Mth.cos(age * 0.09F) * 0.05F + 0.05F);
+        part.xRot = Mth.lerp(w, part.xRot, xr);
+        part.yRot = Mth.lerp(w, part.yRot, 0);
+        part.zRot = Mth.lerp(w, part.zRot, zr);
+    }
+
+    //#if MC >= 1.21.2
+    //$$ /** Jugadores que se están dibujando en la máquina (por número de entidad): el modelo se pone después, con su "estado". */
+    //$$ private static final java.util.Map<Integer, ClawBE> POSED = new java.util.HashMap<>();
+    //$$
+    //$$ @SubscribeEvent
+    //$$ public static void onLiving(RenderLivingEvent.Pre<?, ?, ?> e) {
+    //#if MC >= 26.1
+    //$$     if (!(e.getState() instanceof AvatarRenderState s)) {
+    //#else
+    //$$     if (!(e.getState() instanceof PlayerRenderState s)) {
+    //#endif
+    //$$         return;
+    //$$     }
+    //$$     var level = Minecraft.getInstance().level;
+    //$$     ClawBE c = level != null && level.getEntity(s.id) instanceof Player p ? clawOf(p) : null;
+    //$$     if (c == null) {
+    //$$         POSED.remove(s.id);
+    //$$         return;
+    //$$     }
+    //$$     POSED.put(s.id, c);
+    //$$     s.rightArmPose = pose();
+    //$$     s.leftArmPose = pose();
+    //$$     // con las manos en la palanca y el botón no se dibuja lo que tiene en la mano
+    //#if MC >= 26.1
+    //$$     s.rightHandItemState.clear();
+    //$$     s.leftHandItemState.clear();
+    //#else
+    //$$     s.rightHandItem.clear();
+    //$$     s.leftHandItem.clear();
+    //#endif
+    //$$ }
+    //$$
+    //$$ private static void arm(HumanoidModel<? extends HumanoidRenderState> m, HumanoidRenderState st, HumanoidArm side) {
+    //#if MC >= 26.1
+    //$$     if (!(st instanceof AvatarRenderState s)) {
+    //#else
+    //$$     if (!(st instanceof PlayerRenderState s)) {
+    //#endif
+    //$$         return;
+    //$$     }
+    //$$     ClawBE c = POSED.get(s.id);
+    //$$     if (c == null || c.isRemoved()) {
+    //$$         return;
+    //$$     }
+    //$$     float pt = s.ageInTicks - (float) Math.floor(s.ageInTicks);
+    //$$     poseArm(m, c, side == HumanoidArm.RIGHT, s.x, s.y, s.z, s.bodyRot, s.ageInTicks, pt, s.scale);
+    //$$ }
+    //#else
+    private static ClawBE current;
+    private static Player currentPlayer;
+    private static float currentPt;
     private static ItemStack hiddenMain = ItemStack.EMPTY, hiddenOff = ItemStack.EMPTY;
     private static Player hiddenFrom;
 
@@ -350,51 +442,14 @@ public final class ClawView {
         }
     }
 
-    /** Pone el brazo apuntando a la palanca (derecho) o al botón (izquierdo). */
     private static void arm(HumanoidModel<?> m, LivingEntity e, HumanoidArm side) {
         ClawBE c = current;
         if (c == null || e != currentPlayer) {
             return;
         }
         float pt = currentPt;
-        boolean right = side == HumanoidArm.RIGHT;
-        ModelPart part = right ? m.rightArm : m.leftArm;
-        Vec3 target = right ? stickTop(c, pt) : buttonTop(c, pt);
         double ex = Mth.lerp(pt, e.xo, e.getX()), ey = Mth.lerp(pt, e.yo, e.getY()), ez = Mth.lerp(pt, e.zo, e.getZ());
-        // qué tan cerca está de su lugar (mientras camina, los brazos se mueven normal)
-        Vec3 spot = world(c, 0, 0, STAND_Z);
-        double away = Math.sqrt((spot.x - ex) * (spot.x - ex) + (spot.z - ez) * (spot.z - ez));
-        float w = (float) Mth.clamp(1 - (away - 0.12) / 0.35, 0, 1);
-        if (w <= 0) {
-            return;
-        }
-        // del mundo al modelo: el renderizador gira el cuerpo (180 - giro), voltea x e y, escala 0.9375 y baja 1.501
-        float body = Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot);
-        double th = Math.toRadians(-(180 - body));
-        double wx = target.x - ex, wy = target.y - ey, wz = target.z - ez;
-        double qx = wx * Math.cos(th) + wz * Math.sin(th);
-        double qz = -wx * Math.sin(th) + wz * Math.cos(th);
-        double mx = -qx / 0.9375, my = -wy / 0.9375 + 1.501, mz = qz / 0.9375;
-        // hombro (el centro del brazo está un pixel más afuera que su eje)
-        double sx = (right ? -6 : 6) / 16.0, sy = 2 / 16.0;
-        double dx = mx - sx, dy = my - sy, dz = mz;
-        double len = Math.sqrt(dx * dx + dy * dy + dz * dz);
-        if (len < 1e-4) {
-            return;
-        }
-        dx /= len;
-        dy /= len;
-        dz /= len;
-        float xr = (float) Math.asin(Mth.clamp(dz, -1, 1));
-        float zr = (float) Math.atan2(-dx, dy);
-        // después de esto Minecraft mece un poquito los brazos: se descuenta para que la mano no se despegue
-        float age = e.tickCount + pt;
-        float s = right ? 1 : -1;
-        xr -= s * Mth.sin(age * 0.067F) * 0.05F;
-        zr -= s * (Mth.cos(age * 0.09F) * 0.05F + 0.05F);
-        part.xRot = Mth.lerp(w, part.xRot, xr);
-        part.yRot = Mth.lerp(w, part.yRot, 0);
-        part.zRot = Mth.lerp(w, part.zRot, zr);
+        poseArm(m, c, side == HumanoidArm.RIGHT, ex, ey, ez, Mth.rotLerp(pt, e.yBodyRotO, e.yBodyRot), e.tickCount + pt, pt, 1F);
     }
     //#endif
 }
