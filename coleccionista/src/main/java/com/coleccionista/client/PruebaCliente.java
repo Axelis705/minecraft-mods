@@ -393,7 +393,8 @@ final class PruebaCliente {
         // el Coleccionista espera a que salgan todos del ascensor (los bots salen solos)
         t.add("esperando", 100, () -> t.check("ESPERA".equals(SentidosCliente.fase()), "espera a que salgamos del ascensor (" + SentidosCliente.fase() + ")"));
         t.add("salir del ascensor", 1500, () -> t.lookFrom(149.5, -60, 437.5, 149.5, -59.5, 441));
-        t.add("habla", 100, () -> t.check("HABLANDO".equals(SentidosCliente.fase()), "ya que estamos todos en el taller, habla (" + SentidosCliente.fase() + ")"));
+        // (sale antes la tarjeta del capítulo: puede tardar unos segundos en empezar a hablar)
+        t.waitFor("habla", 12000, () -> "HABLANDO".equals(SentidosCliente.fase()));
         t.add("saltar discurso", 1200, () -> t.cmd("evento sentidos saltar"));
         t.add("en la mesa", 100, () -> t.check("ELEGIR".equals(SentidosCliente.fase()), "estamos eligiendo objetos (" + SentidosCliente.fase() + ")"));
         foto(t, "c1_56_mesa", 900, () -> {
@@ -1511,7 +1512,7 @@ final class PruebaCliente {
         // (29-nov-2026: mientras habla, la jaula está tapada con el telón y nadie sale del vestíbulo; la foto de la galería, de espectador)
         foto(t, "c2_03_jaula", 4000, () -> t.lookFrom(747.0, -53, 442.5, 747.0, -51, 447));
         t.add("cap2: telón", 100, () -> {
-            var st = Minecraft.getInstance().level.getBlockState(new net.minecraft.core.BlockPos(747, -52, 446));
+            var st = Minecraft.getInstance().level.getBlockState(new net.minecraft.core.BlockPos(747, -52, 447)); // (30-nov: el telón va donde están los barrotes)
             t.check(st.getBlock().getDescriptionId().contains("telon"), "el telón tapa la jaula mientras habla: " + st);
         });
         foto(t, "c2_04_galeria", 2500, () -> {

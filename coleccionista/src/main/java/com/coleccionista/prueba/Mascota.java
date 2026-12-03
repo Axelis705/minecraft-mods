@@ -579,6 +579,9 @@ public final class Mascota {
         }
         fase = Fase.CAZA;
         desde = s.overworld().getGameTime();
+        // (2-dic) el reloj del minuto para esconderse se reinicia ya: si el organizador suelta antes, ese reloj seguía corriendo y al
+        // acabarse terminaba la prueba mientras subía el telón (al abrir la reja se vuelve a poner)
+        Evento.get(s).reloj(s, segundosCazar);
         // Cascabel ya está en la jaula: ahora se sube el telón (fila por fila) y, ya arriba, se abre la reja
         if (bajoTelon.isEmpty()) {
             abrirEn = desde;
