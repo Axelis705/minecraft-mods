@@ -156,6 +156,7 @@ jobs:
                 mkdir -p run/screenshots
                 ffmpeg -loglevel error -y -f x11grab -video_size 1920x1080 -i :98 -frames:v 1 run/screenshots/atascado.png
                 for j in $(jps -q); do echo "===== $j $(jps -l | grep "^$j ")"; jstack "$j"; done > run/screenshots/hilos.txt 2>&1
+                pkill -9 java
               fi ) &
             timeout 1800 ./gradlew runClient --no-daemon > cliente.log 2>&1
             echo "salida del juego: $?"
