@@ -1,5 +1,14 @@
 # las zonas de prueba quedan cargadas (desde 1.20.5 el spawn solo mantiene 2 chunks a la redonda)
 forceload add -16 -16 207 127
+# sala recreativa: garra, empuja-monedas, pachinko y patos (dos bloques de alto). Se colocan al principio para que corran un rato
+setblock 150 119 100 casino:claw_machine[facing=south,half=lower]
+setblock 150 120 100 casino:claw_machine[facing=south,half=upper]
+setblock 152 119 100 casino:coin_pusher[facing=south,half=lower]
+setblock 152 120 100 casino:coin_pusher[facing=south,half=upper]
+setblock 154 119 100 casino:pachinko[facing=south,half=lower]
+setblock 154 120 100 casino:pachinko[facing=south,half=upper]
+setblock 156 119 100 casino:duck_race[facing=south,half=lower]
+setblock 156 120 100 casino:duck_race[facing=south,half=upper]
 # Pruebas en el servidor real: el crupier y la mesa de blackjack (13 bloques) se crean sin errores
 # (los crupieres de prueba flotan: si no, caen del y=120 y pueden morir antes de la comprobacion cuando el servidor del CI va lento)
 summon casino:dealer 0 120 0 {NoGravity:1b}
@@ -156,6 +165,20 @@ casino pelea 317 101 173
 execute if entity @e[type=casino:dealer,nbt={Game:6,NoAI:1b}] run say PRUEBA_SALOON_PELEA
 place structure casino:el_saloon 0 -60 600
 execute if entity @e[type=casino:dealer,nbt={Game:3,Variant:64},x=0,y=-60,z=600,distance=..60] run say PRUEBA_SALOON_ESTRUCTURA
+# sala recreativa: cada máquina ya arrancó (la garra con premios, la mesa con monedas, los patos con su carrera)
+execute if block 150 120 100 casino:claw_machine[half=upper] if data block 150 119 100 Prizes[0] run say PRUEBA_ARCADE_GARRA
+execute if block 150 120 100 casino:claw_machine[half=upper] if data block 150 119 100 casino.Prizes[0] run say PRUEBA_ARCADE_GARRA
+execute if data block 152 119 100 Sim[4] run say PRUEBA_ARCADE_EMPUJA
+execute if data block 152 119 100 casino.Sim[4] run say PRUEBA_ARCADE_EMPUJA
+execute if data block 154 119 100 Knob run say PRUEBA_ARCADE_PACHINKO
+execute if data block 154 119 100 casino.Knob run say PRUEBA_ARCADE_PACHINKO
+execute if block 156 119 100 casino:duck_race unless data block 156 119 100 {Seed:0L} unless data block 156 119 100 {casino:{Seed:0L}} run say PRUEBA_ARCADE_PATOS
+data get block 150 119 100
+data get block 156 119 100
+#expect PRUEBA_ARCADE_GARRA
+#expect PRUEBA_ARCADE_EMPUJA
+#expect PRUEBA_ARCADE_PACHINKO
+#expect PRUEBA_ARCADE_PATOS
 #expect PRUEBA_RASCA_OK
 #expect PRUEBA_POKER_OK
 #expect PRUEBA_CRUPIER_OK

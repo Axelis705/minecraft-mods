@@ -1,0 +1,503 @@
+#!/usr/bin/env python3
+"""Sala recreativa (casino Divertido), primera tanda: máquina de garra, empuja-monedas, pachinko y carrera de patos.
+Texturas (estilo neón de los 80), modelos de los muebles (dos bloques de alto), estados, objetos y recetas.
+Lo que se mueve lo dibujan los renderizadores (ArcadeRenderers).
+
+    python3 casino/herramientas/arcade_assets.py [--preview carpeta]
+
+Coordenadas de las cajas: como en el renderizador, en bloques, con el centro de la máquina en x = z = 0: x a la derecha del jugador,
+z hacia el jugador (el frente) y y de 0 a 2. Se pasan solas a los dos modelos (mitad de abajo y de arriba) con el frente al norte.
+"""
+import math
+import os
+import random
+import sys
+
+from PIL import Image, ImageDraw
+
+H = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, H)
+import decor_models as dm  # noqa: E402
+
+A = dm.A
+D = dm.D
+BT = os.path.join(A, "textures", "block", "arcade")
+ET = os.path.join(A, "textures", "entity", "arcade")
+T = lambda n: "casino:block/arcade/" + n  # noqa: E731
+DIRS = (("north", 0), ("east", 90), ("south", 180), ("west", 270))
+
+PINK = (255, 79, 216)
+CYAN = (63, 232, 255)
+YELLOW = (255, 224, 74)
+PURPLE = (40, 16, 70)
+DARK = (22, 12, 40)
+
+
+def save(im, folder, name):
+    os.makedirs(folder, exist_ok=True)
+    im.save(os.path.join(folder, name + ".png"))
+    return im
+
+
+def rgba(c, a=255):
+    return tuple(c[:3]) + (a,)
+
+
+# ================================================================== texturas de bloque
+
+def cab():
+    im = Image.new("RGBA", (16, 16), rgba(DARK))
+    px = im.load()
+    for y in range(16):
+        for x in range(16):
+            if (x + y) % 8 == 0:
+                px[x, y] = rgba((34, 20, 58))
+            if (x - y) % 8 == 4 and (x + y) % 2 == 0:
+                px[x, y] = rgba((30, 16, 52))
+    return save(im, BT, "cab")
+
+
+def side_neon():
+    """Costado: fondo oscuro con dos franjas diagonales de neón (rosa y azul) y triangulitos: puro 1986."""
+    s = 32
+    im = Image.new("RGBA", (s, s), rgba(DARK))
+    d = ImageDraw.Draw(im)
+    for k in range(0, s, 4):
+        d.point((k, (k * 3) % s), fill=rgba((60, 36, 96)))
+    for off, col in ((6, PINK), (16, CYAN)):
+        for t in range(-s, s * 2):
+            x, y = t, s - (t - off)
+            for w in range(2):
+                if 0 <= x + w < s and 0 <= y < s:
+                    d.point((x + w, y), fill=rgba(col))
+    # glow suave alrededor de las franjas
+    px = im.load()
+    out = im.copy()
+    po = out.load()
+    for y in range(s):
+        for x in range(s):
+            if px[x, y][:3] == DARK:
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    q = px[(x + dx) % s, (y + dy) % s]
+                    if q[:3] in (PINK, CYAN):
+                        po[x, y] = rgba(tuple(int(a * 0.35 + b * 0.65) for a, b in zip(q[:3], DARK)))
+    for tx, ty, col in ((4, 24, YELLOW), (24, 6, PINK), (26, 26, CYAN)):
+        ImageDraw.Draw(out).polygon([(tx, ty), (tx + 3, ty), (tx + 1, ty - 3)], outline=rgba(col))
+    return save(out, BT, "side_neon")
+
+
+def chrome():
+    im = Image.new("RGBA", (16, 16))
+    px = im.load()
+    for y in range(16):
+        v = int(150 + 90 * math.sin(y / 15 * math.pi))
+        for x in range(16):
+            px[x, y] = rgba((v - 10, v - 6, min(255, v + 12)))
+    return save(im, BT, "chrome")
+
+
+def neon(name, col):
+    im = Image.new("RGBA", (16, 16))
+    px = im.load()
+    for y in range(16):
+        for x in range(16):
+            d = abs(x - 7.5) / 7.5
+            k = 1 - d * 0.55
+            c = tuple(min(255, int(v * k + 255 * (1 - d) * 0.45)) for v in col)
+            px[x, y] = rgba(c)
+    return save(im, BT, name)
+
+
+def glass():
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = im.load()
+    for i in range(16):
+        px[0, i] = (200, 230, 255, 255)
+        px[15, i] = (200, 230, 255, 255)
+    for i in range(5):
+        px[10 + i, 1 + i] = (235, 248, 255, 255)
+        px[3 + i, 9 + i] = (235, 248, 255, 255)
+    return save(im, BT, "glass")
+
+
+def marquee():
+    s = 32
+    im = Image.new("RGBA", (s, s), rgba((26, 6, 44)))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, s - 1, s - 1], outline=rgba(PINK))
+    d.rectangle([1, 1, s - 2, s - 2], outline=rgba((120, 30, 110)))
+    rnd = random.Random(3)
+    for _ in range(14):
+        x, y = rnd.randrange(3, s - 3), rnd.randrange(3, s - 3)
+        d.point((x, y), fill=rgba(rnd.choice([YELLOW, CYAN, (255, 255, 255)])))
+    return save(im, BT, "marquee")
+
+
+def floor_pink():
+    im = Image.new("RGBA", (16, 16), rgba((230, 110, 190)))
+    px = im.load()
+    for y in range(16):
+        for x in range(16):
+            if x % 8 == 0 or y % 8 == 0:
+                px[x, y] = rgba((190, 70, 150))
+            elif (x % 8 in (1, 7)) or (y % 8 in (1, 7)):
+                px[x, y] = rgba((240, 140, 205))
+    return save(im, BT, "claw_floor")
+
+
+def panel(name, draw_fn):
+    s = 32
+    im = Image.new("RGBA", (s, s), rgba(DARK))
+    d = ImageDraw.Draw(im)
+    d.rectangle([1, 1, s - 2, s - 2], outline=rgba(CYAN))
+    d.rectangle([2, 2, s - 3, s - 3], outline=rgba((30, 90, 110)))
+    draw_fn(d, im)
+    return save(im, BT, name)
+
+
+def claw_front(d, im):
+    # puerta de premios (abajo a la izquierda, debajo de la boca) y ranura de la moneda
+    d.rectangle([5, 14, 15, 26], fill=rgba((8, 4, 14)), outline=rgba(YELLOW))
+    d.rectangle([6, 15, 14, 18], fill=rgba((60, 40, 80)))
+    d.text((6, 20), "", fill=rgba(YELLOW))
+    d.rectangle([21, 8, 25, 14], fill=rgba((40, 30, 50)), outline=rgba(PINK))
+    d.line([(23, 9), (23, 13)], fill=rgba((10, 6, 16)))
+    # estrellita
+    for (x, y) in ((22, 22), (24, 20), (26, 22), (24, 24)):
+        d.point((x, y), fill=rgba(YELLOW))
+    d.point((24, 22), fill=rgba((255, 255, 255)))
+
+
+def pusher_front(d, im):
+    d.rectangle([4, 18, 27, 25], fill=rgba((8, 4, 14)), outline=rgba(YELLOW))
+    for x in range(6, 26, 4):
+        d.ellipse([x, 21, x + 2, 23], fill=rgba((232, 184, 48)))
+    d.rectangle([12, 6, 19, 9], fill=rgba((40, 30, 50)), outline=rgba(PINK))
+
+
+def pach_front(d, im):
+    d.rectangle([4, 6, 27, 14], fill=rgba((10, 6, 18)), outline=rgba((200, 160, 60)))
+    for x in range(6, 26, 3):
+        d.ellipse([x, 8, x + 2, 10], fill=rgba((210, 214, 226)))
+    d.ellipse([20, 18, 28, 26], fill=rgba((40, 40, 48)), outline=rgba(YELLOW))
+
+
+def duck_front(d, im):
+    cols = [(255, 216, 58), (255, 90, 90), (79, 195, 255), (91, 224, 91), (255, 139, 216), (255, 154, 46)]
+    for i, c in enumerate(cols):
+        x = 5 + (i % 3) * 8
+        y = 7 + (i // 3) * 9
+        d.ellipse([x, y, x + 5, y + 5], fill=rgba(c), outline=rgba((255, 255, 255)))
+    d.rectangle([5, 25, 26, 27], fill=rgba(PINK))
+
+
+def pusher_table():
+    im = Image.new("RGBA", (16, 16), rgba((40, 46, 78)))
+    px = im.load()
+    for y in range(16):
+        for x in range(16):
+            if x % 4 == 0:
+                px[x, y] = rgba((52, 60, 98))
+    return save(im, BT, "pusher_table")
+
+
+def pusher_back():
+    s = 32
+    im = Image.new("RGBA", (s, s), rgba((30, 10, 60)))
+    d = ImageDraw.Draw(im)
+    for r, col in ((14, PINK), (10, CYAN), (6, YELLOW)):
+        d.ellipse([16 - r, 30 - r, 16 + r, 30 + r], outline=rgba(col))
+    rnd = random.Random(7)
+    for _ in range(18):
+        d.point((rnd.randrange(s), rnd.randrange(16)), fill=rgba((255, 255, 255)))
+    return save(im, BT, "pusher_back")
+
+
+def frame_gold():
+    im = Image.new("RGBA", (16, 16))
+    px = im.load()
+    for y in range(16):
+        for x in range(16):
+            v = 0.75 + 0.25 * math.sin((x + y) / 3.0)
+            px[x, y] = rgba((int(224 * v), int(176 * v), int(64 * v)))
+    return save(im, BT, "gold_frame")
+
+
+def bezel():
+    im = Image.new("RGBA", (16, 16), rgba((12, 12, 16)))
+    px = im.load()
+    for i in range(16):
+        px[i, 0] = rgba((50, 50, 64))
+    return save(im, BT, "bezel")
+
+
+def speaker():
+    im = Image.new("RGBA", (16, 16), rgba((20, 14, 30)))
+    px = im.load()
+    for y in range(1, 15, 2):
+        for x in range(1, 15, 2):
+            if (x - 7.5) ** 2 + (y - 7.5) ** 2 < 49:
+                px[x, y] = rgba((8, 4, 12))
+    return save(im, BT, "speaker")
+
+
+# ================================================================== texturas de los renderizadores
+
+def white():
+    return save(Image.new("RGBA", (4, 4), (255, 255, 255, 255)), ET, "white")
+
+
+def coin_face():
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([0, 0, 15, 15], fill=rgba((232, 184, 48)), outline=rgba((168, 122, 24)))
+    d.ellipse([4, 4, 11, 11], outline=rgba((255, 230, 140)))
+    return save(im, ET, "coin_face")
+
+
+def duck_body():
+    """El pato en tonos de gris (el renderizador le pone el color): cuerpo, cabeza, ala, cola."""
+    s = 32
+    im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    base, light, dark = (235, 235, 235), (255, 255, 255), (170, 170, 170)
+    d.ellipse([3, 14, 27, 29], fill=rgba(dark))
+    d.ellipse([4, 14, 26, 27], fill=rgba(base))
+    d.polygon([(2, 15), (8, 18), (5, 22)], fill=rgba(base))                     # cola
+    d.ellipse([15, 3, 27, 15], fill=rgba(dark))
+    d.ellipse([15, 3, 26, 14], fill=rgba(base))                                 # cabeza
+    d.ellipse([9, 17, 19, 23], fill=rgba(light))                                # ala
+    d.arc([9, 17, 19, 23], 20, 160, fill=rgba(dark))
+    d.ellipse([17, 5, 21, 8], fill=rgba(light))
+    return save(im, ET, "duck_body")
+
+
+def duck_detail():
+    s = 32
+    im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.polygon([(25, 8), (31, 9), (31, 11), (25, 12)], fill=rgba((255, 140, 30)))   # pico
+    d.line([(25, 10), (30, 10)], fill=rgba((200, 90, 10)))
+    d.rectangle([21, 6, 22, 8], fill=rgba((20, 16, 24)))                          # ojo
+    d.point((21, 6), fill=rgba((255, 255, 255)))
+    # agua alrededor
+    for x in range(0, s, 3):
+        d.point((x, 29), fill=rgba((200, 235, 255)))
+    return save(im, ET, "duck_detail")
+
+
+def pachinko_board():
+    """Fondo del tablero (de 0 a 1 de ancho y de 0 a 1.5 de alto): morado con anillos de neón, el riel de lanzamiento a la izquierda
+    y un arco dorado arriba. Los clavos, las bolsas y la pantalla los pone el renderizador encima."""
+    w, h = 128, 192
+    im = Image.new("RGBA", (w, h), rgba((24, 8, 48)))
+    d = ImageDraw.Draw(im)
+    for y in range(h):
+        k = y / h
+        d.line([(0, y), (w, y)], fill=rgba((int(24 + 30 * k), int(8 + 6 * k), int(48 + 40 * (1 - k)))))
+    cx, cy = w // 2, int(h * 0.42)
+    for r, col in ((60, PINK), (48, CYAN), (36, YELLOW), (24, PINK)):
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=rgba(col, 255))
+    rnd = random.Random(11)
+    for _ in range(60):
+        x, y = rnd.randrange(w), rnd.randrange(h)
+        d.point((x, y), fill=rgba(rnd.choice([(255, 255, 255), YELLOW, CYAN])))
+    # arco de arriba y riel
+    d.arc([2, 2, w - 3, int(h * 0.5)], 180, 360, fill=rgba((230, 180, 70)), width=3)
+    d.line([(4, h - 6), (4, int(h * 0.25))], fill=rgba((230, 180, 70)), width=3)
+    d.rectangle([0, h - 6, w - 1, h - 1], fill=rgba((12, 4, 24)))
+    return save(im, ET, "pachinko_board")
+
+
+# ================================================================== modelos
+
+def split(boxes, render_cutout=True):
+    """De cajas en bloques (coordenadas del renderizador) a elementos de los modelos de abajo y de arriba."""
+    lower, upper = [], []
+    for (x0, y0, z0, x1, y1, z1, tex, faces) in boxes:
+        # coordenadas del modelo con el frente al norte: x del modelo = (0.5 - x) * 16; z del modelo = (0.5 - z) * 16
+        mx0, mx1 = sorted(((0.5 - x0) * 16, (0.5 - x1) * 16))
+        mz0, mz1 = sorted(((0.5 - z0) * 16, (0.5 - z1) * 16))
+        fc = None
+        if faces:
+            # caras en el sistema del renderizador: front (+z) = north del modelo; right (+x) = west del modelo
+            m = {"front": "north", "back": "south", "right": "west", "left": "east", "up": "up", "down": "down"}
+            fc = [m[f] for f in faces]
+        for (lo, hi, out, off) in ((0, 1, lower, 0), (1, 2, upper, 16)):
+            a, b = max(y0, lo), min(y1, hi)
+            if b - a <= 1e-6:
+                continue
+            out.append(dm.box([mx0, a * 16 - off, mz0], [mx1, b * 16 - off, mz1], tex, faces=fc))
+    return lower, upper
+
+
+def textured(tex_map):
+    """Caja con textura distinta por cara: tex_map = {cara del renderizador: textura}; se arma con una caja por cara."""
+    return tex_map
+
+
+def machine(name, boxes):
+    lower, upper = split(boxes)
+    for part, els in (("lower", lower), ("upper", upper)):
+        m = dm.emit(els, {}, T("cab"))
+        m["render_type"] = "minecraft:cutout"
+        dm.write(os.path.join(A, "models", "block", "arcade", f"{name}_{part}.json"), m)
+    # objeto: las dos mitades juntas
+    full = lower + [dict(e, **{"from": [e["from"][0], e["from"][1] + 16, e["from"][2]], "to": [e["to"][0], e["to"][1] + 16, e["to"][2]]}) for e in upper]
+    m = dm.emit(full, {}, T("cab"))
+    m["render_type"] = "minecraft:cutout"
+    dm.write(os.path.join(A, "models", "block", "arcade", f"{name}_full.json"), m)
+    v = {}
+    for f, y in DIRS:
+        for half in ("lower", "upper"):
+            v[f"facing={f},half={half}"] = {"model": f"casino:block/arcade/{name}_{half}", "y": y}
+    dm.write(os.path.join(A, "blockstates", name + ".json"), {"variants": v})
+    disp = {"gui": {"rotation": [30, 225, 0], "translation": [0, -2.5, 0], "scale": [0.33, 0.33, 0.33]},
+            "ground": {"translation": [0, 3, 0], "scale": [0.2, 0.2, 0.2]},
+            "fixed": {"rotation": [0, 180, 0], "translation": [0, -4, 0], "scale": [0.35, 0.35, 0.35]},
+            "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 1.5, 0], "scale": [0.2, 0.2, 0.2]},
+            "thirdperson_lefthand": {"rotation": [75, 45, 0], "translation": [0, 1.5, 0], "scale": [0.2, 0.2, 0.2]},
+            "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, -1, 0], "scale": [0.22, 0.22, 0.22]},
+            "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, -1, 0], "scale": [0.22, 0.22, 0.22]}}
+    dm.write(os.path.join(A, "models", "item", name + ".json"), {"parent": f"casino:block/arcade/{name}_full", "display": disp})
+
+
+def body(y0, y1, front, z1=0.47, x=0.47, back=-0.47):
+    """El cuerpo del mueble: costados de neón, frente con su panel, atrás y arriba oscuros."""
+    return [(-x, y0, back, x, y1, z1, "a_side", ["left", "right"]),
+            (-x, y0, back, x, y1, z1, front, ["front"]),
+            (-x, y0, back, x, y1, z1, "a_cab", ["back", "up", "down"])]
+
+
+def common_top(y0):
+    """Letrero de arriba (el texto y los foquitos los pone el renderizador) y tiras de neón en las esquinas del frente."""
+    return (body(y0, 2.0, "a_marquee")
+            + [(-0.49, 0.0, 0.44, -0.46, 2.0, 0.49, "a_neon_p", None),
+               (0.46, 0.0, 0.44, 0.49, 2.0, 0.49, "a_neon_c", None),
+               (-0.47, 0.0, -0.47, 0.47, 0.05, 0.49, "a_chrome", None)])
+
+
+def glass_box(y0, y1, x=0.45, zb=-0.45, zf=0.455):
+    t = 0.006
+    return [(-x, y0, zf, x, y1, zf + t, "a_glass", ["front", "back"]),
+            (-x, y0, zb - t, x, y1, zb, "a_glass", ["front", "back"]),
+            (-x - t, y0, zb, -x, y1, zf, "a_glass", ["left", "right"]),
+            (x, y0, zb, x + t, y1, zf, "a_glass", ["left", "right"])]
+
+
+def posts(y0, y1, x=0.45, zb=-0.45, zf=0.455):
+    w = 0.025
+    out = []
+    for px in (-x - w, x):
+        for pz in (zb - w, zf):
+            out.append((px, y0, pz, px + w, y1, pz + w, "a_chrome", None))
+    return out
+
+
+def claw_model():
+    b = body(0.0, 0.92, "a_claw_front")
+    b += [(-0.45, 0.86, 0.47, 0.45, 0.93, 0.585, "a_cab", None),               # repisa de controles
+          (-0.45, 0.85, 0.585, 0.45, 0.93, 0.595, "a_neon_c", None),
+          (-0.44, 0.92, -0.44, 0.44, 0.94, 0.44, "a_floor", ["up"])]           # piso del foso
+    # paredes de la boca (vidrio con orilla cromada)
+    cx, cz, r = -0.22, 0.22, 0.09
+    b += [(cx - r, 0.94, cz - r - 0.006, cx + r, 1.10, cz - r, "a_glass", ["front", "back"]),
+          (cx - r - 0.006, 0.94, cz - r, cx - r, 1.10, cz + r, "a_glass", ["left", "right"]),
+          (cx + r, 0.94, cz - r, cx + r + 0.006, 1.10, cz + r, "a_glass", ["left", "right"]),
+          (cx - r - 0.006, 1.10, cz - r - 0.006, cx + r + 0.006, 1.115, cz - r, "a_chrome", None),
+          (cx - r - 0.006, 1.10, cz - r, cx - r, 1.115, cz + r, "a_chrome", None),
+          (cx + r, 1.10, cz - r, cx + r + 0.006, 1.115, cz + r, "a_chrome", None)]
+    b += glass_box(0.94, 1.78) + posts(0.92, 1.80)
+    b += [(-0.44, 1.735, -0.44, -0.41, 1.765, 0.44, "a_chrome", None),           # rieles de la garra
+          (0.41, 1.735, -0.44, 0.44, 1.765, 0.44, "a_chrome", None)]
+    b += common_top(1.80)
+    machine("claw_machine", b)
+
+
+def pusher_model():
+    b = body(0.0, 0.80, "a_pusher_front")
+    b += [(-0.42, 0.53, 0.47, 0.42, 0.58, 0.56, "a_chrome", None),                # charola
+          (-0.42, 0.78, -0.46, 0.42, 0.80, 0.42, "a_table", ["up"]),               # mesa
+          (-0.47, 0.80, -0.47, -0.42, 1.80, 0.47, "a_side", ["left", "right"]),    # paredes de los lados
+          (-0.47, 0.80, -0.47, -0.42, 1.80, 0.47, "a_cab", ["front", "back", "up"]),
+          (0.42, 0.80, -0.47, 0.47, 1.80, 0.47, "a_side", ["left", "right"]),
+          (0.42, 0.80, -0.47, 0.47, 1.80, 0.47, "a_cab", ["front", "back", "up"]),
+          (-0.42, 0.80, -0.47, 0.42, 1.80, -0.46, "a_pusher_back", ["front"]),    # fondo
+          (-0.42, 0.80, -0.47, 0.42, 1.80, -0.46, "a_cab", ["back"]),
+          (-0.42, 0.80, 0.455, 0.42, 1.80, 0.461, "a_glass", ["front", "back"]),  # vidrio del frente
+          (-0.42, 1.30, -0.05, -0.40, 1.42, 0.0, "a_chrome", None),               # soportes del riel del carrito
+          (0.40, 1.30, -0.05, 0.42, 1.42, 0.0, "a_chrome", None)]
+    b += common_top(1.80)
+    machine("coin_pusher", b)
+
+
+def pachinko_model():
+    b = body(0.0, 0.40, "a_pach_front")
+    b += [(-0.42, 0.40, -0.47, 0.42, 1.72, 0.38, "a_cab", ["front", "back", "up"]),  # detrás del tablero
+          (-0.47, 0.40, -0.47, -0.42, 1.72, 0.38, "a_side", ["left", "right"]),       # costados
+          (-0.47, 0.40, -0.47, -0.42, 1.72, 0.38, "a_cab", ["back", "up"]),
+          (0.42, 0.40, -0.47, 0.47, 1.72, 0.38, "a_side", ["left", "right"]),
+          (0.42, 0.40, -0.47, 0.47, 1.72, 0.38, "a_cab", ["back", "up"]),
+          (-0.47, 0.38, 0.38, -0.42, 1.72, 0.47, "a_gold", None),                     # marco dorado del frente
+          (0.42, 0.38, 0.38, 0.47, 1.72, 0.47, "a_gold", None),
+          (-0.42, 0.38, 0.38, 0.42, 0.40, 0.47, "a_gold", None),
+          (-0.42, 1.70, 0.38, 0.42, 1.72, 0.47, "a_gold", None),
+          (-0.42, 0.40, 0.455, 0.42, 1.70, 0.461, "a_glass", ["front", "back"])]
+    b += common_top(1.72)
+    machine("pachinko", b)
+
+
+def ducks_model():
+    b = body(0.0, 0.92, "a_duck_front")
+    b += [(-0.45, 0.80, 0.47, 0.45, 0.92, 0.57, "a_cab", None),                  # repisa
+          (-0.45, 0.79, 0.57, 0.45, 0.92, 0.58, "a_neon_p", None),
+          (-0.47, 0.92, -0.47, 0.47, 1.86, 0.45, "a_side", ["left", "right"]),     # caja de la pantalla
+          (-0.47, 0.92, -0.47, 0.47, 1.86, 0.45, "a_bezel", ["front"]),
+          (-0.47, 0.92, -0.47, 0.47, 1.86, 0.45, "a_cab", ["back", "up"]),
+          (-0.47, 0.92, 0.45, -0.43, 1.86, 0.47, "a_neon_c", None),               # marco de neón de la pantalla
+          (0.43, 0.92, 0.45, 0.47, 1.86, 0.47, "a_neon_c", None),
+          (-0.43, 0.92, 0.45, 0.43, 0.975, 0.47, "a_neon_c", None),
+          (-0.43, 1.80, 0.45, 0.43, 1.86, 0.47, "a_neon_c", None),
+          (-0.30, 0.06, 0.47, 0.30, 0.30, 0.475, "a_speaker", ["front"])]
+    b += common_top(1.86)
+    machine("duck_race", b)
+
+
+def recipes():
+    common = {"P": "minecraft:purple_concrete", "G": "minecraft:glass_pane", "I": "minecraft:iron_ingot", "R": "minecraft:redstone_block"}
+    dm.recipe("claw_machine", ["PGP", "GTG", "IRI"], dict(common, T="minecraft:tripwire_hook"))
+    dm.recipe("coin_pusher", ["PGP", "GOG", "IRI"], dict(common, O="minecraft:gold_ingot"))
+    dm.recipe("pachinko", ["PGP", "GBG", "IRI"], dict(common, B="minecraft:iron_bars"))
+    dm.recipe("duck_race", ["PGP", "GFG", "IRI"], dict(common, F="minecraft:feather"))
+
+
+if __name__ == "__main__":
+    texs = [cab(), side_neon(), chrome(), neon("neon_pink", PINK), neon("neon_cyan", CYAN), glass(), marquee(), floor_pink(),
+            panel("claw_front", claw_front), panel("pusher_front", pusher_front), panel("pach_front", pach_front),
+            panel("duck_front", duck_front), pusher_table(), pusher_back(), frame_gold(), bezel(), speaker()]
+    white()
+    coin_face()
+    ents = [duck_body(), duck_detail(), pachinko_board()]
+    dm.TEX.update({"a_cab": T("cab"), "a_side": T("side_neon"), "a_chrome": T("chrome"), "a_neon_p": T("neon_pink"),
+                   "a_neon_c": T("neon_cyan"), "a_glass": T("glass"), "a_marquee": T("marquee"), "a_floor": T("claw_floor"),
+                   "a_claw_front": T("claw_front"), "a_pusher_front": T("pusher_front"), "a_pach_front": T("pach_front"),
+                   "a_duck_front": T("duck_front"), "a_table": T("pusher_table"), "a_pusher_back": T("pusher_back"),
+                   "a_gold": T("gold_frame"), "a_bezel": T("bezel"), "a_speaker": T("speaker")})
+    claw_model()
+    pusher_model()
+    pachinko_model()
+    ducks_model()
+    recipes()
+    if "--preview" in sys.argv:
+        out = sys.argv[sys.argv.index("--preview") + 1]
+        sheet = Image.new("RGBA", (10 * 70, 2 * 70 + 200), (40, 40, 40, 255))
+        for i, im in enumerate(texs):
+            big = im.resize((64, 64), Image.NEAREST)
+            sheet.paste(big, ((i % 10) * 70 + 3, (i // 10) * 70 + 3), big)
+        x = 3
+        for im in ents:
+            big = im.resize((im.width * 2 if im.width < 64 else im.width, im.height * 2 if im.width < 64 else im.height), Image.NEAREST)
+            sheet.paste(big, (x, 145), big)
+            x += big.width + 10
+        sheet.save(out)
+    print("recursos de la sala recreativa listos")

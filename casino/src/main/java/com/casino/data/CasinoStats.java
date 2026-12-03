@@ -34,7 +34,12 @@ public final class CasinoStats extends SavedData {
     public static final int DUEL = 9;
     public static final int DICE = 10;
     public static final int ARM = 11;
-    public static final int GAMES = 12;
+    /** Juegos de la sala recreativa (casino Divertido). */
+    public static final int CLAW = 12;
+    public static final int PUSHER = 13;
+    public static final int PACHINKO = 14;
+    public static final int DUCKS = 15;
+    public static final int GAMES = 16;
     /** Los juegos que cuentan para el logro "probar todos" (los del principio; los nuevos no lo quitan a quien ya lo tiene). */
     public static final int CLASSIC = 7;
     public static final int CLASSIC_MASK = (1 << CLASSIC) - 1;

@@ -35,6 +35,7 @@ public class Casino {
         com.casino.diamond.DiamondReg.init();
         com.casino.heist.HeistReg.init();
         com.casino.west.WestReg.init();
+        com.casino.arcade.ArcadeReg.init();
         ModBlocks.BLOCKS.register(bus);
         ModItems.ITEMS.register(bus);
         ModEntities.ENTITIES.register(bus);

@@ -43,6 +43,10 @@ public final class ClientModEvents {
         e.registerBlockEntityRenderer(com.casino.west.WestReg.DICE_BE.get(), WestRenderers.Dice::new);
         e.registerBlockEntityRenderer(com.casino.west.WestReg.ARM_BE.get(), WestRenderers.Arm::new);
         e.registerEntityRenderer(com.casino.west.WestReg.BULL_RIDE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        e.registerBlockEntityRenderer(com.casino.arcade.ArcadeReg.CLAW_BE.get(), ArcadeRenderers.Claw::new);
+        e.registerBlockEntityRenderer(com.casino.arcade.ArcadeReg.PUSHER_BE.get(), ArcadeRenderers.Pusher::new);
+        e.registerBlockEntityRenderer(com.casino.arcade.ArcadeReg.PACHINKO_BE.get(), ArcadeRenderers.Pachinko::new);
+        e.registerBlockEntityRenderer(com.casino.arcade.ArcadeReg.DUCKS_BE.get(), ArcadeRenderers.Ducks::new);
         e.registerEntityRenderer(ModEntities.DEALER.get(), DealerRenderer::new);
         e.registerEntityRenderer(com.casino.registry.ModDecor.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
     }

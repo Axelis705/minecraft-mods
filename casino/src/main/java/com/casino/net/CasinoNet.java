@@ -54,6 +54,8 @@ public final class CasinoNet {
         Net.register(31, TournamentPacket.class, TournamentPacket::encode, TournamentPacket::decode, TournamentPacket::handle);
         Net.register(32, com.casino.west.WestPacket.class, com.casino.west.WestPacket::encode, com.casino.west.WestPacket::decode,
                 com.casino.west.WestPacket::handle);
+        Net.register(33, com.casino.arcade.ArcadePacket.class, com.casino.arcade.ArcadePacket::encode, com.casino.arcade.ArcadePacket::decode,
+                com.casino.arcade.ArcadePacket::handle);
         Net.done();
     }
 
