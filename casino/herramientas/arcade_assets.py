@@ -292,8 +292,8 @@ def tile(name, base, grout, size=4):
         for x in range(16):
             if x % size == 0 or y % size == 0:
                 px[x, y] = rgba(grout)
-            elif (x + y) % 7 == 0:
-                px[x, y] = rgba(tuple(min(255, v + 18) for v in base))
+            elif (x % size == 1 or y % size == 1):
+                px[x, y] = rgba(tuple(min(255, v + 10) for v in base))
     return save(im, BT, name)
 
 
@@ -602,7 +602,7 @@ if __name__ == "__main__":
     texs = [cab(), side_neon(), chrome(), neon("neon_pink", PINK), neon("neon_cyan", CYAN), glass(), marquee(), floor_pink(),
             panel("claw_front", claw_front), panel("pusher_front", pusher_front),
             panel("duck_front", duck_front), pusher_table(), pusher_back(), frame_gold(), bezel(), speaker(),
-            tile("pool_tile", (90, 190, 230), (230, 245, 255)), metal_plate(), duck_back(), duck_console(), stripes()]
+            tile("pool_tile", (52, 128, 196), (84, 160, 222), 8), metal_plate(), duck_back(), duck_console(), stripes()]
     white()
     coin_face()
     coin()

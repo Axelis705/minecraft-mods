@@ -702,7 +702,7 @@ public final class ArcadeRenderers {
             }
 
             Texts tx = new Texts();
-            tx.add(Component.translatable("casino.ducks.marquee"), 0, 1.875F, 0.471F, 0.10F, 0xFFFFE070, 0.5F);
+            tx.add(Component.translatable("casino.ducks.marquee"), 0, 1.865F, 0.471F, 0.125F, 0xFFFFE070, 0.5F);
             float tz = bz + 0.002F;
             tx.add(Component.translatable("casino.ducks.title"), -1.34F, 1.745F, tz, 0.05F, 0xFFFFE070, 0F);
             Component state = switch (ph) {

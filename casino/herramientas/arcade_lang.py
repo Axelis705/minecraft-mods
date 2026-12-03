@@ -55,7 +55,7 @@ ES = {
     # empuja-monedas
     "casino.pusher.tray": "Había %s monedas en la charola: ¡son tuyas!",
     "casino.pusher.capsule": "¡Cayó una cápsula! +%s boletos",
-    "casino.pusher.won": "¡Cayeron %s monedas! Son tuyas.",
+    "casino.pusher.won": "Monedas ganadas: +%s",
     "casino.pusher.tray_sign": "En la charola: %s monedas",
     "casino.claw.screen_luck": "¡SUERTE!",
     "casino.claw.screen_got": "¡LO TIENES!",
@@ -131,7 +131,7 @@ EN = {
     "casino.claw.marquee": "★ CLAW ★",
     "casino.pusher.tray": "There were %s coins in the tray: they're yours!",
     "casino.pusher.capsule": "A capsule fell! +%s tickets",
-    "casino.pusher.won": "%s coins fell! They're yours.",
+    "casino.pusher.won": "Coins won: +%s",
     "casino.pusher.tray_sign": "In the tray: %s coins",
     "casino.claw.screen_luck": "GOOD LUCK!",
     "casino.claw.screen_got": "GOT IT!",

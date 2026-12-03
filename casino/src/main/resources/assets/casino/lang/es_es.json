@@ -1335,7 +1335,7 @@
   "casino.claw.marquee": "★ GARRA ★",
   "casino.pusher.tray": "Había %s monedas en la charola: ¡son tuyas!",
   "casino.pusher.capsule": "¡Cayó una cápsula! +%s boletos",
-  "casino.pusher.won": "¡Cayeron %s monedas! Son tuyas.",
+  "casino.pusher.won": "Monedas ganadas: +%s",
   "casino.pusher.tray_sign": "En la charola: %s monedas",
   "casino.pusher.marquee": "EMPUJA-MONEDAS",
   "casino.ducks.closed": "Ya cerraron las apuestas de esta carrera.",

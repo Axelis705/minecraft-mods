@@ -25,6 +25,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.client.event.RenderPlayerEvent;
 //#endif
 //#if MC < 26.1
@@ -237,17 +238,17 @@ public final class ClawView {
             float headY = 1.65F - drop * 0.58F;
             if (ph == ClawBE.DOWN || ph == ClawBE.GRAB || ph == ClawBE.UP) {
                 // la garra baja: la cámara se acerca y la sigue
-                tCam = world(c, 0.62 + cx * 0.3, 1.85, 1.45);
+                tCam = world(c, 0.88 + cx * 0.25, 2.2, 1.3);
                 tLook = world(c, cx, headY - 0.1, cz);
                 k = 2.6F;
             } else if (ph == ClawBE.CARRY || ph == ClawBE.RELEASE) {
-                tCam = world(c, 0.35, 1.85, 1.5);
+                tCam = world(c, 0.7, 2.12, 1.35);
                 tLook = world(c, (cx + ClawRules.CHUTE_X) / 2, 1.1, (cz + ClawRules.CHUTE_Z) / 2);
                 k = 2.2F;
             } else {
-                // detrás de tu hombro derecho, viendo el foso por encima
-                tCam = world(c, 0.95, 2.12, 2.0);
-                tLook = world(c, cx * 0.45, 1.2, cz * 0.45 - 0.05);
+                // detrás de tu hombro derecho, viendo el foso por encima (sin que tu cabeza lo tape)
+                tCam = world(c, 1.2, 2.45, 2.0);
+                tLook = world(c, cx * 0.45, 1.12, cz * 0.45 - 0.05);
                 k = 2.4F;
             }
         } else {
@@ -303,8 +304,12 @@ public final class ClawView {
         return pose;
     }
 
+    private static ItemStack hiddenMain = ItemStack.EMPTY, hiddenOff = ItemStack.EMPTY;
+    private static Player hiddenFrom;
+
     @SubscribeEvent
     public static void onPlayer(RenderPlayerEvent.Pre e) {
+        restore();
         Player p = e.getEntity();
         ClawBE c = clawOf(p);
         current = c;
@@ -314,6 +319,34 @@ public final class ClawView {
             HumanoidModel<?> m = e.getRenderer().getModel();
             m.rightArmPose = pose();
             m.leftArmPose = pose();
+            // con las manos en la palanca y el botón no se dibuja lo que tiene en la mano (se devuelve al terminar de dibujarlo)
+            var inv = p.getInventory();
+            hiddenFrom = p;
+            hiddenMain = inv.items.get(inv.selected);
+            hiddenOff = inv.offhand.get(0);
+            inv.items.set(inv.selected, ItemStack.EMPTY);
+            inv.offhand.set(0, ItemStack.EMPTY);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerDone(RenderPlayerEvent.Post e) {
+        restore();
+    }
+
+    /** Devuelve a la mano lo que se escondió para dibujar al jugador. */
+    private static void restore() {
+        if (hiddenFrom != null) {
+            var inv = hiddenFrom.getInventory();
+            if (inv.items.get(inv.selected).isEmpty()) {
+                inv.items.set(inv.selected, hiddenMain);
+            }
+            if (inv.offhand.get(0).isEmpty()) {
+                inv.offhand.set(0, hiddenOff);
+            }
+            hiddenFrom = null;
+            hiddenMain = ItemStack.EMPTY;
+            hiddenOff = ItemStack.EMPTY;
         }
     }
 

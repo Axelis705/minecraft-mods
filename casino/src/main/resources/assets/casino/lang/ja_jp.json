@@ -1335,7 +1335,7 @@
   "casino.claw.marquee": "★ CLAW ★",
   "casino.pusher.tray": "There were %s coins in the tray: they're yours!",
   "casino.pusher.capsule": "A capsule fell! +%s tickets",
-  "casino.pusher.won": "%s coins fell! They're yours.",
+  "casino.pusher.won": "Coins won: +%s",
   "casino.pusher.tray_sign": "In the tray: %s coins",
   "casino.pusher.marquee": "COIN PUSHER",
   "casino.ducks.closed": "Bets for this race are closed.",
