@@ -227,7 +227,7 @@ public final class ArcadeAutoTest {
             ClawBE c = be(CLAW, ClawBE.class);
             check(c.phase() == ClawBE.IDLE || c.phase() == ClawBE.RELEASE, "la garra terminó su vuelta (fase " + c.phase() + ")");
             shot("garra_fin");
-            Minecraft.getInstance().setScreen(null);
+            ClientHooks.open(null);
         });
         // ---- empuja-monedas
         photo("empuja_mesa", 1200, () -> look(-0.5, -60, 2.0, -0.5, -59.2, 0.4));
@@ -254,7 +254,7 @@ public final class ArcadeAutoTest {
         add("pachinko: panel", 1200, () -> ArcadeClient.openPachinko(PACH));
         add("pachinko: foto panel", 300, () -> {
             shot("pachinko_panel");
-            Minecraft.getInstance().setScreen(null);
+            ClientHooks.open(null);
         });
         add("pachinko: fiebre", 1500, () -> onServer(p -> {
             PachinkoBE b = (PachinkoBE) p.level().getBlockEntity(PACH);
@@ -267,7 +267,7 @@ public final class ArcadeAutoTest {
         add("patos: foto pantalla", 300, () -> shot("patos_pantalla_apuesta"));
         add("patos: apostar", 900, () -> {
             CasinoNet.sendToServer(new ArcadePacket(ArcadePacket.DUCK_BET, DUCKS, 2));
-            Minecraft.getInstance().setScreen(null);
+            ClientHooks.open(null);
         });
         add("patos: arrancar", 4000, () -> onServer(p -> ((DuckRaceBE) p.level().getBlockEntity(DUCKS)).debugStart()));
         add("patos: foto carrera", 300, () -> {
