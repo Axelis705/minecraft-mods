@@ -147,7 +147,17 @@ jobs:
             echo "salida del juego: $?"
             kill -INT $fp; sleep 3
           else
-            timeout 1800 xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClient --no-daemon > cliente.log 2>&1
+            Xvfb :98 -screen 0 1920x1080x24 &
+            sleep 2
+            export DISPLAY=:98
+            # si a los 7 minutos la prueba no empezó (el juego se quedó en alguna pantalla), se guarda lo que se ve y qué hace cada hilo
+            ( sleep 420
+              if ! grep -q "AUTOTEST inicio" run/logs/latest.log 2>/dev/null; then
+                mkdir -p run/screenshots
+                ffmpeg -loglevel error -y -f x11grab -video_size 1920x1080 -i :98 -frames:v 1 run/screenshots/atascado.png
+                for j in $(jps -q); do echo "===== $j $(jps -l | grep "^$j ")"; jstack "$j"; done > run/screenshots/hilos.txt 2>&1
+              fi ) &
+            timeout 1800 ./gradlew runClient --no-daemon > cliente.log 2>&1
             echo "salida del juego: $?"
           fi
           echo "----- AUTOTEST -----"
@@ -184,6 +194,7 @@ jobs:
         run: |
           d=$(mktemp -d)
           cp $P/run/screenshots/*.png "$d"/ 2>/dev/null || true
+          cp $P/run/screenshots/*.txt "$d"/ 2>/dev/null || true
           cp $P/clips/*.mp4 "$d"/ 2>/dev/null || true
           cp $P/run/logs/latest.log "$d"/ 2>/dev/null || true
           ls $P/crash-reports/*.txt >/dev/null 2>&1 && cp $P/crash-reports/*.txt "$d"/ || true
