@@ -1,0 +1,400 @@
+[22:02:51] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_TIEMPO El despertar
+[22:02:51] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_APAGON
+[22:02:52] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO sorpresa bloques=48960
+[22:02:52] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION sorpresa problemas=0 revisados=26838
+[22:02:52] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:02:53] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_24a_apagon
+[22:02:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se fue la luz de mi celda
+[22:02:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: todavía no hay números escritos
+[22:02:54] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO piano bloques=96000
+[22:02:54] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION piano problemas=0 revisados=31763
+[22:02:54] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:02:54] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PISTAS reveladas inscripciones=120 celda1: techo=5 _ _ bajo_lavabo=_ 9 _ dintel=_ _ 8
+[22:02:55] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO te bloques=60480
+[22:02:55] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION te problemas=0 revisados=12284
+[22:02:55] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:02:55] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO te_cuartos bloques=12341
+[22:02:55] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION te_cuartos problemas=0 revisados=4421
+[22:02:55] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:02:56] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO veintiuno bloques=36000
+[22:02:56] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION veintiuno problemas=0 revisados=10063
+[22:02:56] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:02:57] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO salida_final bloques=40014
+[22:02:57] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION salida_final problemas=0 revisados=9292
+[22:02:57] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:02:57] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DISCURSO bienvenida
+[22:02:58] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO cloacas bloques=58410
+[22:02:58] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION cloacas problemas=0 revisados=49764
+[22:02:58] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:02:58] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO salon bloques=17820
+[22:02:58] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION salon problemas=0 revisados=6023
+[22:02:58] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:02:59] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO puertas bloques=35301
+[22:02:59] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION puertas problemas=0 revisados=27311
+[22:02:59] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:02:59] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO final bloques=17298
+[22:02:59] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION final problemas=0 revisados=10275
+[22:02:59] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:02:59] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO capilla bloques=16790
+[22:02:59] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION capilla problemas=0 revisados=12372
+[22:02:59] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:03:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_24b_pistas
+[22:03:00] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO archivo bloques=15330
+[22:03:00] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION archivo problemas=0 revisados=11235
+[22:03:00] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:03:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: mi celda tiene sus 3 números escondidos (3)
+[22:03:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: las demás celdas también (120)
+[22:03:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cada número dice su lugar ([_ # _, _ _ #, # _ _])
+[22:03:00] [Render thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PRUEBA_PISTA techo '5 _ _'
+[22:03:00] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Spectator Mode
+[22:03:00] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 7.500000, -59.076000, 33.200000
+[22:03:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Spectator Mode
+[22:03:01] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO laberintos bloques=58870
+[22:03:01] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION laberintos problemas=0 revisados=40204
+[22:03:01] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:03:01] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO galeria bloques=20496
+[22:03:01] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION galeria problemas=0 revisados=12637
+[22:03:01] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:03:02] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO ante_cloacas bloques=18354
+[22:03:02] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION ante_cloacas problemas=0 revisados=6844
+[22:03:02] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:03:02] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_24c_pista_1
+[22:03:02] [Render thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PRUEBA_PISTA bajo_lavabo '_ 9 _'
+[22:03:02] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 11.044000, -61.240000, 34.770000
+[22:03:02] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO ante_archivo bloques=18354
+[22:03:02] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION ante_archivo problemas=0 revisados=6949
+[22:03:02] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:03:03] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO ante_salon bloques=18354
+[22:03:03] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION ante_salon problemas=0 revisados=6933
+[22:03:03] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:03:03] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO ante_laberintos bloques=18354
+[22:03:03] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION ante_laberintos problemas=0 revisados=6815
+[22:03:03] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:03:03] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO ante_capilla bloques=18354
+[22:03:03] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION ante_capilla problemas=0 revisados=6927
+[22:03:03] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:03:04] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_24c_pista_2
+[22:03:04] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO ante_puertas bloques=18354
+[22:03:04] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION ante_puertas problemas=0 revisados=6919
+[22:03:04] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:03:04] [Render thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PRUEBA_PISTA dintel '_ _ 8'
+[22:03:04] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 7.900000, -58.060000, 35.044000
+[22:03:04] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO ante_final bloques=18354
+[22:03:04] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION ante_final problemas=0 revisados=6939
+[22:03:04] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:03:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO ante_galeria bloques=18354
+[22:03:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION ante_galeria problemas=0 revisados=6849
+[22:03:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:03:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO paso_caja bloques=750
+[22:03:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION paso_caja problemas=0 revisados=555
+[22:03:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:03:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO paso_sorpresa bloques=822
+[22:03:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION paso_sorpresa problemas=0 revisados=595
+[22:03:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:03:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO paso_piano bloques=924
+[22:03:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION paso_piano problemas=0 revisados=638
+[22:03:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:03:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO paso_te bloques=864
+[22:03:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION paso_te problemas=0 revisados=561
+[22:03:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:03:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CONSTRUIDO paso_veintiuno bloques=894
+[22:03:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVISION paso_veintiuno problemas=0 revisados=581
+[22:03:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PROTECCION bichos_quitados=0
+[22:03:05] [Server thread/INFO] [minecraft/MinecraftServer]: Cell Wing built (origin 0 -61 30). Next: /evento sala
+[22:03:06] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_24c_pista_3
+[22:03:06] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Adventure Mode
+[22:03:06] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 9.500000, -60.000000, 34.500000
+[22:03:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Adventure Mode
+[22:03:07] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: llevo el uniforme de pieza
+[22:03:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_24d_uniforme_frente
+[22:03:09] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_24e_uniforme_espalda
+[22:03:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_24_tele_habla
+[22:03:11] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: las pantallas muestran al Coleccionista
+[22:03:14] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_25_zoom_tele
+[22:03:14] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la cámara está frente a la tele
+[22:03:19] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_25b_zoom_subtitulo
+[22:04:08] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DISCURSO_FIN bienvenida
+[22:04:08] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CANDADOS activos segundos=120
+[22:04:27] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_25c_zoom_fin
+[22:04:27] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: ya terminó de hablar (aviso de cerrar con R)
+[22:04:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la torre del patio ya no tiene pantalla grande
+[22:04:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: corre el reloj para salir de la celda (100 s)
+[22:04:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_24f_reloj_salir
+[22:04:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: está abierta la vista del candado
+[22:04:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la cámara está frente al candado
+[22:04:31] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_26_candado
+[22:04:32] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_26e_candado_girando
+[22:04:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: las ruedas quedaron en 3 _ 8 (308)
+[22:04:33] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CANDADO_MAL celda=1 puso=308
+[22:04:34] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_26f_candado_mal
+[22:04:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la cámara regresó a mis ojos
+[22:04:35] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Spectator Mode
+[22:04:35] [Server thread/INFO] [minecraft/MinecraftServer]: Applied effect Night Vision to Dev
+[22:04:35] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 9.500000, -60.000000, 39.300000
+[22:04:35] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SALIDA todas fuera piezas=8
+[22:04:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Spectator Mode
+[22:04:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Organizador] Every piece left its cell: the clock drops to 10 seconds, then the gate rises.
+[22:04:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_26b_reja_cerrada
+[22:04:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: salió el último de su celda: el reloj bajó a 10 segundos (8)
+[22:04:37] [Server thread/INFO] [minecraft/MinecraftServer]: Cells open.
+[22:04:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_26c_reja_abriendo
+[22:04:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_26d_reja_abierta
+[22:04:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la reja de la celda 1 está abierta
+[22:04:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la reja terminó de correrse
+[22:04:40] [Server thread/INFO] [minecraft/MinecraftServer]: Removed effect Night Vision from Dev
+[22:04:40] [Server thread/INFO] [minecraft/MinecraftServer]: Cells open.
+[22:04:40] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 52.500000, -59.000000, 48.500000
+[22:04:43] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_27_pasillo
+[22:04:43] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_ELIMINADO 02 Bot_02 quedan=7
+[22:04:43] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CUERPO 02 Bot_02
+[22:04:43] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_02 was eliminated.
+[22:04:43] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 15.500000, -59.400000, 39.500000
+[22:04:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ☠ Pieza 02 · Bot_02 has been eliminated and is now part of the collection. (Encadenados) 7 remain.
+[22:04:45] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_TIEMPO Get out of your cell
+[22:04:45] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PORTON sube
+[22:04:45] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CAP1 sala
+[22:04:45] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SALIDA porton abiertas_solas=0
+[22:04:46] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_28_cuerpo
+[22:04:46] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 12.500000, -59.000000, 48.500000
+[22:04:48] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_29_torre_camaras
+[22:04:48] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 52.000000, -52.000000, 38.000000
+[22:04:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_30_patio
+[22:04:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: algunas lámparas del pasillo parpadean solas (203 ticks con alguna apagada)
+[22:04:50] [Server thread/INFO] [minecraft/MinecraftServer]: Dev is no longer in the event.
+[22:04:50] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DISFRAZ 380df991-f603-344c-a090-369bad2a924a true
+[22:04:50] [Server thread/INFO] [minecraft/MinecraftServer]: You are now The Collector.
+[22:04:52] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 44.500000, -60.000000, 48.500000
+[22:04:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_31_disfraz
+[22:04:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: estoy disfrazado del Coleccionista
+[22:04:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al acabarse el reloj, el portón subió solo
+[22:04:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el disfraz me saca de espectador
+[22:04:54] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DISFRAZ 380df991-f603-344c-a090-369bad2a924a false
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: You took off the costume.
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: cap1=NADA
+[22:04:54] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PORTON baja
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: Gate ↓
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Adventure Mode
+[22:04:54] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_INSCRITO 09 Dev bot=false
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: 1 signed up (8 pieces in total).
+[22:04:54] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVIVIDO 02 Bot_02
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_02 is back in the game.
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_03 is still alive.
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_04 is still alive.
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_05 is still alive.
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_06 is still alive.
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_07 is still alive.
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_08 is still alive.
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: bots 34..35
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: elegir=20 juego=300
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: esconder=6 cazar=90
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: hotel usar=false
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [44, 26] chunks in minecraft:overworld from [44, 26] to [49, 30] to be force loaded
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [0, 26] chunks in minecraft:overworld from [0, 26] to [12, 36] to be force loaded
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-6, 26] chunks in minecraft:overworld from [-6, 26] to [-1, 30] to be force loaded
+[22:04:54] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 46.500000, -60.000000, 48.500000
+[22:04:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Adventure Mode
+[22:04:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ↺ Pieza 02 · Bot_02 is back in the game.
+[22:04:57] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PORTON sube
+[22:04:57] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CAP1 sala
+[22:04:57] [Server thread/INFO] [minecraft/MinecraftServer]: Gate ↑
+[22:05:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_51_porton
+[22:05:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el portón subió (ya no hay barrotes abajo)
+[22:05:00] [Server thread/INFO] [minecraft/MinecraftServer]: 8 pieces taken to the grand hall.
+[22:05:00] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 57.500000, -59.000000, 48.500000
+[22:05:01] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CAP1 todos_en_sala=true dentro=8 vivos=8
+[22:05:02] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_52_sala_grande
+[22:05:04] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PORTON baja
+[22:05:04] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DISCURSO equipos
+[22:05:04] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CAP1 equipos
+[22:05:07] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la pantalla de la sala grande se prendió (coleccionista)
+[22:05:07] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 96.500000, -59.000000, 48.500000
+[22:05:11] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_52b_equipos
+[22:05:11] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el portón bajó detrás de todos
+[22:05:11] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el tapete va a ras del piso (no un bloque arriba)
+[22:05:11] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 313.500000, -60.000000, -172.500000
+[22:05:11] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CAP1 formar
+[22:05:11] [Server thread/INFO] [minecraft/MinecraftServer]: cap1=FORMAR
+[22:05:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] El Coleccionista: Form teams of two or three and get into a lift. You have 150 seconds.
+[22:05:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_53_ascensores
+[22:05:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al formar equipos no se marca ningún ascensor (sirven todos)
+[22:05:15] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CAP1 cuenta
+[22:05:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] El Coleccionista: Everyone aboard. Going down in five seconds…
+[22:05:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_54_ascensor_listo
+[22:05:20] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_VOZ mudos=0
+[22:05:20] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_VOZ separados=8
+[22:05:20] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS preparada equipos=4
+[22:05:20] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CABINA sale sala_1 -> circ_1 van=2
+[22:05:20] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CABINA sale sala_2 -> circ_2 van=2
+[22:05:20] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CABINA sale sala_3 -> circ_3 van=2
+[22:05:20] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CABINA sale sala_4 -> circ_4 van=2
+[22:05:20] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CAP1 bajan equipos=4 viajes=4 forzado=false
+[22:05:23] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: voy en el ascensor que cae
+[22:05:24] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_55_cayendo
+[22:05:34] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CABINA llega circ_1
+[22:05:34] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CABINA llega circ_2
+[22:05:34] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CABINA llega circ_3
+[22:05:34] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CABINA llega circ_4
+[22:05:34] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CAP1 llegaron
+[22:05:34] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS llegaron
+[22:05:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: espera a que salgamos del ascensor (ESPERA)
+[22:05:37] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 149.500000, -60.000000, 437.500000
+[22:06:00] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[22:06:00] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[22:06:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_UNIFORME desgaste piezas=8 pruebas=1
+[22:06:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PRESENTACION II
+[22:06:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DISCURSO sentidos
+[22:06:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS habla
+[22:06:05] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: habla
+[22:06:05] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS elegir
+[22:06:05] [Server thread/INFO] [minecraft/MinecraftServer]: ELEGIR 1=mesa 2=mesa 3=mesa 4=mesa
+[22:06:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] El Coleccionista: Each of you, take one object from the table. You have 20 seconds.
+[22:06:06] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: estamos eligiendo objetos (ELEGIR)
+[22:06:06] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS rol 09 ESPOSAS
+[22:06:06] [Server thread/INFO] [minecraft/MinecraftServer]: ELEGIR 1=mesa 2=mesa 3=mesa 4=mesa
+[22:06:06] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 149.500000, -60.000000, 436.500000
+[22:06:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Pieza 09 · Dev put on the CUFFS (won't be able to touch anything).
+[22:06:07] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_56_mesa
+[22:06:07] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS rol 08 VENDA
+[22:06:07] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS rol 02 VENDA
+[22:06:07] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS rol 03 VENDA
+[22:06:07] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS rol 04 ESPOSAS
+[22:06:07] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS rol 05 VENDA
+[22:06:07] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS rol 06 ESPOSAS
+[22:06:07] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS rol 07 ESPOSAS
+[22:06:07] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_VOZ separados=8
+[22:06:07] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_VOZ mudos=0
+[22:06:07] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS empieza
+[22:06:07] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_VOZ sentidos_ok cinta=0 pares=56 malas=0
+[22:06:07] [Server thread/INFO] [minecraft/MinecraftServer]: JUEGO 1=postes 2=postes 3=postes 4=postes
+[22:06:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Pieza 02 · Bot_02 put on the BLINDFOLD (won't see a thing).
+[22:06:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] El Coleccionista: The doors open. You have 5 minutes. The last team… stays with me.
+[22:06:11] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: me tocaron las esposas (ESPOSAS)
+[22:06:11] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: ya empezó el recorrido (JUEGO)
+[22:06:11] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Spectator Mode
+[22:06:11] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 153.500000, -59.000000, 440.500000
+[22:06:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Spectator Mode
+[22:06:13] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_57_equipo_encadenado
+[22:06:13] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Adventure Mode
+[22:06:13] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Adventure Mode
+[22:06:14] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Spectator Mode
+[22:06:14] [Server thread/INFO] [minecraft/MinecraftServer]: JUEGO 1=postes 2=postes 3=postes 4=postes
+[22:06:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Spectator Mode
+[22:06:14] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 149.500000, -59.000000, 449.500000
+[22:06:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_58_pasillo_munecas
+[22:06:16] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 153.500000, -58.500000, 467.000000
+[22:06:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_59_postes
+[22:06:18] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 181.500000, -57.000000, 489.200000
+[22:06:19] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_60_pasarela
+[22:06:19] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 167.000000, -55.500000, 515.000000
+[22:06:21] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_61_baldosas
+[22:06:21] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Adventure Mode
+[22:06:21] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS oscuro equipo=1 (a mano) origen=BlockPos{x=0, y=-61, z=430} munecas: 34,113 35,116 38,117 42,117 36,121 39,121 42,120 34,125 46,114 48,125
+[22:06:21] [Server thread/INFO] [minecraft/MinecraftServer]: JUEGO 1=oscuro 2=postes 3=postes 4=postes
+[22:06:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Adventure Mode
+[22:06:24] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: mi equipo va en el cuarto a oscuras (OSCURO)
+[22:06:24] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: llevo el farol en la mano
+[22:06:24] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 49.887000, -60.000000, 542.300000
+[22:06:25] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_62_oscuro
+[22:06:26] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 50.887000, -60.000000, 542.300000
+[22:06:27] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS red equipo=1
+[22:06:27] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_62b_rincon
+[22:06:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: hay muñecas en el cuarto a oscuras
+[22:06:28] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 34.500000, -60.000000, 543.500000
+[22:06:28] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS muneca equipo=1 x=34 z=113
+[22:06:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_62c_susto
+[22:06:29] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS cayo equipo=1 ck=ck.oscuro
+[22:06:31] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO en en la entrada: java.lang.AssertionError: tras el susto, de vuelta a la entrada del cuarto (38.8, 543.5)
+[22:06:31] [Render thread/ERROR] [co.ax.AxelisCore/]: AXCORE_AUTOTEST
+java.lang.AssertionError: tras el susto, de vuelta a la entrada del cuarto (38.8, 543.5)
+	at com.axeliscore.test.ClientTest$Script.check(ClientTest.java:205) ~[axelis_core-1.7.0-dev.jar:?] {re:classloading}
+	at com.coleccionista.client.PruebaCliente.lambda$capitulo1$117(PruebaCliente.java:464) ~[main/:?] {re:classloading}
+	at com.axeliscore.test.ClientTest$Script.lambda$add$0(ClientTest.java:160) ~[axelis_core-1.7.0-dev.jar:?] {re:classloading}
+	at com.axeliscore.test.ClientTest$Script.step(ClientTest.java:142) ~[axelis_core-1.7.0-dev.jar:?] {re:classloading}
+	at com.axeliscore.test.ClientTest.tick(ClientTest.java:94) ~[axelis_core-1.7.0-dev.jar:?] {re:classloading}
+	at net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:156) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading}
+	at net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:130) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:115) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.client.Minecraft.runTick(Minecraft.java:1106) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.Minecraft.run(Minecraft.java:718) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?] {}
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?] {}
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?] {}
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.10.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.10.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.ForgeClientUserdevLaunchHandler.devService(ForgeClientUserdevLaunchHandler.java:19) ~[fmlloader-1.20.1-47.4.10.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonDevLaunchHandler.lambda$makeService$7(CommonDevLaunchHandler.java:135) ~[fmlloader-1.20.1-47.4.10.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?] {}
+[22:06:31] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS salida equipo=1 sillas=2
+[22:06:31] [Server thread/INFO] [minecraft/MinecraftServer]: JUEGO 1=salida 2=postes 3=postes 4=postes
+[22:06:31] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: Dev moved wrongly!
+[22:06:31] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: Dev moved wrongly!
+[22:06:32] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al salir ya no traigo el farol
+[22:06:33] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 166.000000, -59.500000, 565.000000
+[22:06:33] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: Dev moved wrongly!
+[22:06:34] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_63_salida_sillas
+[22:06:34] [Server thread/INFO] [minecraft/MinecraftServer]: Dev started riding Exit chair
+[22:06:34] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_VOZ separados=8
+[22:06:34] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_VOZ mudos=0
+[22:06:34] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS sentados equipo=1 ultimo=false
+[22:06:34] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] El Coleccionista: Team 1 got out.
+[22:06:34] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DISCURSO salvado_1
+[22:06:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: estoy sentado en la silla de la salida
+[22:06:40] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DISCURSO_FIN salvado_1
+[22:06:41] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS salida equipo=2 sillas=2
+[22:06:41] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS salida equipo=3 sillas=2
+[22:06:41] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS salida equipo=4 sillas=2
+[22:06:42] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_VOZ separados=8
+[22:06:42] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_VOZ mudos=0
+[22:06:42] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS sentados equipo=2 ultimo=false
+[22:06:42] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_VOZ separados=8
+[22:06:42] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_VOZ mudos=0
+[22:06:42] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS sentados equipo=3 ultimo=false
+[22:06:42] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_VOZ separados=8
+[22:06:42] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_VOZ mudos=0
+[22:06:42] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS sentados equipo=4 ultimo=true
+[22:06:42] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS final equipos=4 pierden=1
+[22:06:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] El Coleccionista: Team 2 got out.
+[22:06:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] El Coleccionista: Team 3 got out.
+[22:06:44] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CABINA sale sal_circ_1 -> sal_tea_1 van=2
+[22:06:44] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CABINA sale sal_circ_2 -> sal_tea_2 van=2
+[22:06:44] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CABINA sale sal_circ_3 -> sal_tea_3 van=2
+[22:06:44] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS palcos (montacargas)
+[22:06:44] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS gas
+[22:06:45] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: montacargas
+[22:06:47] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_63b_montacargas
+[22:06:49] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CABINA traslada sal_circ_1 -> sal_tea_1 van=2 sillas=2
+[22:06:49] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CABINA traslada sal_circ_2 -> sal_tea_2 van=2 sillas=2
+[22:06:49] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CABINA traslada sal_circ_3 -> sal_tea_3 van=2 sillas=2
+[22:06:49] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al teatro
+[22:06:52] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS vitrina victimas=2
+[22:06:52] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[22:06:53] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_64_palco_puerta
+[22:06:53] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: llegué al teatro sentado en mi silla (-73, 436)
+[22:06:53] [Server thread/INFO] [minecraft/MinecraftServer]: Dev stopped riding Exit chair
+[22:06:54] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Spectator Mode
+[22:06:54] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to -53.000000, -59.000000, 457.500000
+[22:06:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Spectator Mode
+[22:06:54] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CABINA llega sal_tea_1
+[22:06:54] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS arriba equipo=1
+[22:06:54] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CABINA llega sal_tea_2
+[22:06:54] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS arriba equipo=2
+[22:06:54] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CABINA llega sal_tea_3
+[22:06:54] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS arriba equipo=3
+[22:06:55] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_65_teatro_telon
+[22:07:42] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_VOZ separados=8
+[22:07:42] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_VOZ mudos=0
+[22:07:42] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_SENTIDOS telon
+[22:07:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: telon abierto
+[22:07:42] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to -53.000000, -57.500000, 462.000000
+[22:07:44] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DISCURSO vitrina
+[22:07:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_c1_66_vitrinas
