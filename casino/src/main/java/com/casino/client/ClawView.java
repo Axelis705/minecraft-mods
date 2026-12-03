@@ -238,7 +238,7 @@ public final class ClawView {
             float headY = 1.65F - drop * 0.58F;
             if (ph == ClawBE.DOWN || ph == ClawBE.GRAB || ph == ClawBE.UP) {
                 // la garra baja: la cámara se acerca y la sigue
-                tCam = world(c, 0.88 + cx * 0.25, 2.2, 1.3);
+                tCam = world(c, 1.05 + cx * 0.2, 2.3, 1.2);
                 tLook = world(c, cx, headY - 0.1, cz);
                 k = 2.6F;
             } else if (ph == ClawBE.CARRY || ph == ClawBE.RELEASE) {
