@@ -44,7 +44,7 @@ public final class ArcadePachinkoScreen extends CasinoScreen {
     @Override
     protected void init() {
         left = width - W - 10;
-        top = Math.max(6, height / 2 - 105);
+        top = Math.max(6, height / 2 - 122);
         var p = Minecraft.getInstance().player;
         if (!aimed && p != null) {
             aimed = true;
@@ -60,7 +60,7 @@ public final class ArcadePachinkoScreen extends CasinoScreen {
                 b -> CasinoNet.sendToServer(new ArcadePacket(ArcadePacket.PACHINKO_BUY, pos, 5))).bounds(left + 6, top + 64, W - 12, 18).build());
         fire = addRenderableWidget(Button.builder(Component.translatable("casino.pachinko.fire").withStyle(ChatFormatting.BOLD), b -> {
         }).bounds(left + 6, top + 128, W - 12, 22).build());
-        addRenderableWidget(Button.builder(Component.translatable("casino.cashier.close"), b -> onClose()).bounds(left + 6, top + 186, W - 12, 18).build());
+        addRenderableWidget(Button.builder(Component.translatable("casino.cashier.close"), b -> onClose()).bounds(left + 6, top + 222, W - 12, 18).build());
     }
 
     @Override
@@ -170,7 +170,7 @@ public final class ArcadePachinkoScreen extends CasinoScreen {
         lastMy = my;
         PachinkoBE b = be();
         var p = Minecraft.getInstance().player;
-        int h = 210;
+        int h = 244;
         g.fill(left - 2, top - 2, left + W + 2, top + h + 2, 0xFF3FE8FF);
         g.fill(left - 1, top - 1, left + W + 1, top + h + 1, 0xFF0C0620);
         g.fill(left, top, left + W, top + 18, 0xFF5A1080);

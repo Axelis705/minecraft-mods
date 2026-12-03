@@ -274,7 +274,7 @@ public final class ArcadeAutoTest {
             check(d.phase() == DuckRaceBE.RACE, "los patos están corriendo (fase " + d.phase() + ")");
             shot("patos_carrera");
         });
-        add("patos: esperar", 12000, () -> {
+        add("patos: esperar", 22000, () -> {
         });
         add("patos: resultado", 300, () -> {
             DuckRaceBE d = be(DUCKS, DuckRaceBE.class);

@@ -15,7 +15,7 @@ import net.minecraft.network.chat.Component;
 /** Apuestas de la carrera de patos: eliges pato y cuántas monedas, y ves el multiplicador de cada uno y el tiempo que queda. */
 public final class DuckBetScreen extends CasinoScreen {
     private static final int W = 260;
-    private static final int H = 214;
+    private static final int H = 236;
     private static final int[] AMOUNTS = {1, 2, 5, 10};
     /** Color de cada pato (el mismo que en la pantalla de la máquina). */
     public static final int[] COLORS = {0xFFFFD83A, 0xFFFF5A5A, 0xFF4FC3FF, 0xFF5BE05B, 0xFFFF8BD8, 0xFFFF9A2E, 0xFFB07CFF, 0xFFF4F4F4};

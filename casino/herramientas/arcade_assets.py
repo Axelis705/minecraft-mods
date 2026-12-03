@@ -114,9 +114,9 @@ def glass():
     for i in range(16):
         px[0, i] = (200, 230, 255, 255)
         px[15, i] = (200, 230, 255, 255)
-    for i in range(5):
-        px[10 + i, 1 + i] = (235, 248, 255, 255)
-        px[3 + i, 9 + i] = (235, 248, 255, 255)
+    # solo un brillito en una esquina (las rayas grandes estorbaban para ver adentro)
+    px[13, 2] = (235, 248, 255, 255)
+    px[12, 3] = (235, 248, 255, 255)
     return save(im, BT, "glass")
 
 

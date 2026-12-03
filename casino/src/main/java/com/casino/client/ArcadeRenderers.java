@@ -385,6 +385,9 @@ public final class ArcadeRenderers {
                 PachinkoBoard.Path path = b.path();
                 ArcadeGfx.sphere(vb, p, x(path.xAt(t)), y(path.yAt(t)), Z + 0.012F, br, 0xFFE8ECF4, 0xFFB0B8C8, FULL, 6);
             }
+            // pantalla (fondo; los números van encima)
+            ArcadeGfx.front(vb, p, x(PachinkoBoard.LCD_X0), y(PachinkoBoard.LCD_Y0), x(PachinkoBoard.LCD_X1), y(PachinkoBoard.LCD_Y1), Z + 0.021F,
+                    fever ? ArcadeGfx.mix(0xFF300848, 0xFF701060, (gt % 20) / 20F) : 0xFF120A30, FULL);
             // perilla
             float kx = 0.31F, ky = 0.24F, kz = 0.50F;
             ArcadeGfx.discFront(vb, p, kx, ky, kz, 0.05F, 0xFF202028, lt, 14);
@@ -396,9 +399,6 @@ public final class ArcadeRenderers {
             p = ps.last();
 
             VB gl = d.glow(WHITE);
-            // pantalla encendida
-            ArcadeGfx.front(gl, p, x(PachinkoBoard.LCD_X0), y(PachinkoBoard.LCD_Y0), x(PachinkoBoard.LCD_X1), y(PachinkoBoard.LCD_Y1), Z + 0.021F,
-                    fever ? ArcadeGfx.mix(0xFF300848, 0xFF701060, (gt % 20) / 20F) : 0xFF120A30, FULL);
             if (fever) {
                 ArcadeGfx.box(gl, p, x(PachinkoBoard.ATT_X) - aw, ay + 0.002F, Z + 0.02F, x(PachinkoBoard.ATT_X) + aw, ay + 0.006F, Z + 0.024F, neon(gt, 3), FULL);
             }
