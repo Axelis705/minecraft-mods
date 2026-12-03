@@ -81,6 +81,48 @@ public class ClawBE extends ArcadeBE {
         return ownerName;
     }
 
+    public UUID owner() {
+        return owner;
+    }
+
+    /** Las teclas que tiene apretadas el que juega (para la palanca de los demás). */
+    public int input() {
+        return input;
+    }
+
+    // ------------------------------------------------------------------ cliente: palanca y botón animados
+
+    /** Máquinas de garra cargadas en el cliente (para poner los brazos del que juega). */
+    public static final java.util.Set<ClawBE> CLIENT = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+    /** Inclinación de la palanca (-1 a 1; z negativo = hacia el fondo), ahora y en el tick anterior. */
+    public float tiltX, tiltZ, ptiltX, ptiltZ;
+    /** Lo que marca el ratón del que juega en este cliente (lo pone su pantalla). */
+    public float localX, localZ;
+    public long localAt = -99;
+    /** Cuándo se apretó el botón (para animarlo). */
+    public long pressAt = -99;
+    private int lastPhase;
+
+    public float tiltX(float pt) {
+        return ptiltX + (tiltX - ptiltX) * pt;
+    }
+
+    public float tiltZ(float pt) {
+        return ptiltZ + (tiltZ - ptiltZ) * pt;
+    }
+
+    /** Qué tan hundido está el botón (0 a 1). */
+    public float press(float pt) {
+        if (level == null) {
+            return 0;
+        }
+        float t = level.getGameTime() + pt - pressAt;
+        if (t < 0 || t > 9) {
+            return 0;
+        }
+        return t < 2.5F ? t / 2.5F : t < 4.5F ? 1 : Math.max(0, 1 - (t - 4.5F) / 4.5F);
+    }
+
     /** Ticks que le quedan para mover. */
     public int moveLeft() {
         return phase == MOVE ? (int) Math.max(0, phaseStart + ClawRules.MOVE_TICKS - now()) : 0;
@@ -123,8 +165,9 @@ public class ClawBE extends ArcadeBE {
     }
 
     public void input(ServerPlayer p, int bits) {
-        if (phase == MOVE && isOwner(p.getUUID())) {
+        if (phase == MOVE && isOwner(p.getUUID()) && input != (bits & 15)) {
             input = bits & 15;
+            sync();
         }
     }
 
@@ -371,6 +414,29 @@ public class ClawBE extends ArcadeBE {
     public void clientTick() {
         px = x;
         pz = z;
+        CLIENT.add(this);
+        ptiltX = tiltX;
+        ptiltZ = tiltZ;
+        float tx = 0, tz = 0;
+        if (phase == MOVE) {
+            if (level != null && level.getGameTime() - localAt < 4) {
+                tx = localX;
+                tz = localZ;
+            } else {
+                tx = ((input & IN_D) != 0 ? 1 : 0) - ((input & IN_A) != 0 ? 1 : 0);
+                tz = ((input & IN_S) != 0 ? 1 : 0) - ((input & IN_W) != 0 ? 1 : 0);
+                if (tx != 0 && tz != 0) {
+                    tx *= 0.7071F;
+                    tz *= 0.7071F;
+                }
+            }
+        }
+        tiltX += (tx - tiltX) * 0.45F;
+        tiltZ += (tz - tiltZ) * 0.45F;
+        if (phase == DOWN && lastPhase != DOWN && level != null) {
+            pressAt = level.getGameTime();
+        }
+        lastPhase = phase;
     }
 
     // ------------------------------------------------------------------ guardar
@@ -385,6 +451,7 @@ public class ClawBE extends ArcadeBE {
         tag.putString("OwnerName", ownerName);
         tag.putFloat("X", x);
         tag.putFloat("Z", z);
+        tag.putInt("Input", input);
         tag.putFloat("CFX", carryFromX);
         tag.putFloat("CFZ", carryFromZ);
         tag.putInt("CarryTicks", carryTicks);
@@ -412,6 +479,7 @@ public class ClawBE extends ArcadeBE {
         ownerName = Nbt.s(tag, "OwnerName");
         x = Nbt.has(tag, "X") ? Nbt.f(tag, "X") : ClawRules.CHUTE_X;
         z = Nbt.has(tag, "Z") ? Nbt.f(tag, "Z") : ClawRules.CHUTE_Z;
+        input = Nbt.i(tag, "Input");
         carryFromX = Nbt.f(tag, "CFX");
         carryFromZ = Nbt.f(tag, "CFZ");
         carryTicks = Nbt.i(tag, "CarryTicks");

@@ -244,25 +244,27 @@ public class RecordScreenRenderer extends CasinoBER<RecordScreenBE> {
         }
         // barras: apuestas por juego
         float bx0 = lx1 + (x1 - x0) * 0.04F;
-        float gh = bodyH / CasinoStats.GAMES;
+        int[] shown = CasinoStats.shownGames();
+        float gh = bodyH / shown.length;
         float gs = Math.min(gh * 0.5F, (x1 - bx0) / 14F);
         long max = 1;
         for (long v : data.gameBets) {
             max = Math.max(max, v);
         }
         float labelW = 0;
-        for (int i = 0; i < CasinoStats.GAMES; i++) {
+        for (int i : shown) {
             labelW = Math.max(labelW, width(Component.translatable("casino.records.game_" + i).getString(), gs));
         }
         labelW = Math.min(labelW, (x1 - bx0) * 0.42F);
-        for (int i = 0; i < CasinoStats.GAMES; i++) {
-            float gy1 = y1 - i * gh;
+        for (int row = 0; row < shown.length; row++) {
+            int i = shown[row];
+            float gy1 = y1 - row * gh;
             float gy0 = gy1 - gh * 0.78F;
-            float grow = ease(clamp((age - i * 2) / 14F, 0F, 1F));
+            float grow = ease(clamp((age - row * 2) / 14F, 0F, 1F));
             float barX = bx0 + labelW + gs * 0.5F;
             float barMax = x1 - gs * 0.3F - barX - width(fmt(max), gs) - gs * 0.4F;
             float bw = Math.max(0.01F, barMax * (data.gameBets[i] / (float) max) * grow);
-            int c = ACCENT[(i + 1) % ACCENT.length];
+            int c = ACCENT[(row + 1) % ACCENT.length];
             fill(vb, p, barX, gy0, barX + barMax, gy1, Z * 6, 0xFF10132A);
             gquad(vb, p, barX, gy0, barX + bw, gy1, Z * 7, mix(c, 0xFF000000, 0.45F), c);
             float ty = gy0 + (gy1 - gy0 - gs) / 2 + gs * 0.1F;

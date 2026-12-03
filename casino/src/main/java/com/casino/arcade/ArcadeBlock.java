@@ -43,8 +43,6 @@ public class ArcadeBlock extends UseBlock implements EntityBlock {
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     public static final int CLAW = 0;
     public static final int PUSHER = 1;
-    public static final int PACHINKO = 2;
-    public static final int DUCKS = 3;
     private static final Map<Direction, VoxelShape> SHAPE = Shapes.rotated(new double[]{0.5, 0, 0.5, 15.5, 16, 15.5});
 
     private final int kind;
@@ -162,15 +160,7 @@ public class ArcadeBlock extends UseBlock implements EntityBlock {
                     pusher.insert(sp);
                 }
             }
-            case PACHINKO -> {
-                if (level.isClientSide() && be instanceof PachinkoBE) {
-                    com.casino.plat.Net.onClient(() -> com.casino.client.ArcadeClient.openPachinko(master));
-                }
-            }
             default -> {
-                if (level.isClientSide() && be instanceof DuckRaceBE) {
-                    com.casino.plat.Net.onClient(() -> com.casino.client.ArcadeClient.openDucks(master));
-                }
             }
         }
         return Plat.ok(level.isClientSide());
@@ -184,9 +174,7 @@ public class ArcadeBlock extends UseBlock implements EntityBlock {
         }
         return switch (kind) {
             case CLAW -> new ClawBE(pos, state);
-            case PUSHER -> new PusherBE(pos, state);
-            case PACHINKO -> new PachinkoBE(pos, state);
-            default -> new DuckRaceBE(pos, state);
+            default -> new PusherBE(pos, state);
         };
     }
 

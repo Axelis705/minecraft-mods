@@ -1,55 +1,88 @@
 import com.casino.game.PusherSim;
 
-/** Empuja-monedas: no se traba, no se sale de la mesa, y paga entre 80 % y 98 % de lo que se echa (en fichas). */
+/**
+ * Empuja-monedas: no se traba, ninguna moneda se sale de la máquina, la mesa no se llena hasta el tope, y paga entre 80 % y 98 % de lo
+ * que se echa (en fichas: moneda = 5, boleto = 1), tanto echando al azar como atinándole al centro del péndulo (el BONUS).
+ */
 public class PusherTest {
-    public static void main(String[] a) {
-        double worst = 9, best = 0, sum = 0;
-        int runs = 6;
-        for (int run = 0; run < runs; run++) {
-            PusherSim s = new PusherSim();
-            s.fill(38, run * 77L);
-            // calentar: la mesa se acomoda sin que cuente
-            for (int t = 0; t < 400; t++) {
-                s.step();
+    static double run(long seed, boolean skilled, boolean print) {
+        PusherSim s = new PusherSim();
+        s.fill(seed);
+        for (int t = 0; t < 600; t++) {
+            s.step();
+        }
+        java.util.Random r = new java.util.Random(seed);
+        long in = 0, outCoins = 0, outCaps = 0, bonusCoins = 0, lost = 0, bonusHits = 0, maxN = 0, stacked = 0;
+        int sinceCap = 0;
+        int next = 25;
+        for (int t = 0; t < 100_000; t++) {
+            boolean go = --next <= 0;
+            if (go && skilled) {
+                // espera a que el péndulo vaya a pasar por el centro cuando la moneda llegue a la punta (a veces falla por poquito)
+                float tipAt = PusherSim.tip(s.tick + 17)[0];
+                go = Math.abs(tipAt) < PusherSim.CUP_R * (r.nextFloat() < 0.6F ? 0.9F : 2.5F);
             }
-            java.util.Random r = new java.util.Random(run);
-            long coins = 0, tickets = 0, side = 0, front = 0, caps = 0;
-            int sinceCap = 0;
-            for (int t = 0; t < 150_000; t++) {
-                if (t % 25 == 0) {
-                    s.drop(run % 2 == 0 ? r.nextFloat() : 0.3F + 0.4F * r.nextFloat());   // pares: al azar; nones: al centro
-                    coins++;
-                    if (++sinceCap >= PusherSim.CAPSULE_EVERY && s.capsules() < 2) {
-                        s.addCapsule();
-                        sinceCap = 0;
-                    }
-                }
-                PusherSim.Fall f = s.step();
-                tickets += f.tickets();
-                side += f.sideCoins;
-                front += f.frontCoins;
-                caps += f.frontCapsules;
-                for (int i = 0; i < s.n; i++) {
-                    if (!(s.x[i] >= 0 && s.x[i] <= 1 && s.z[i] >= 0 && s.z[i] <= 1.05)) {
-                        throw new AssertionError("ficha fuera de la mesa: " + s.x[i] + "," + s.z[i]);
-                    }
+            if (go) {
+                s.insert();
+                in++;
+                next = 20 + r.nextInt(15);
+                if (++sinceCap >= PusherSim.CAPSULE_EVERY && s.capsules() < 2) {
+                    s.addCapsule();
+                    sinceCap = 0;
                 }
             }
-            double rtp = tickets / (coins * 5.0);
-            sum += rtp;
-            worst = Math.min(worst, rtp);
-            best = Math.max(best, rtp);
-            System.out.printf("corrida %d: %d monedas, frente %d, lados %d, capsulas %d, en mesa %d, retorno %.1f%%%n", run, coins, front, side, caps, s.n, rtp * 100);
-            // guardar y leer
-            PusherSim c = new PusherSim();
-            c.unpack(s.pack());
-            if (c.n != s.n || Math.abs(c.x[0] - s.x[0]) > 0.001 || c.tick != s.tick) {
-                throw new AssertionError("pack/unpack");
+            PusherSim.Fall f = s.step();
+            outCoins += f.win;
+            outCaps += f.winCaps;
+            lost += f.lost;
+            for (int b = 0; b < f.bonus; b++) {
+                bonusHits++;
+                int roll = PusherSim.bonusRoll(r.nextFloat());
+                if (roll > 0) {
+                    s.rain(roll);
+                    bonusCoins += roll;
+                } else if (roll < 0) {
+                    s.addCapsule();
+                }
+            }
+            maxN = Math.max(maxN, s.n);
+            for (int i = 0; i < s.n; i++) {
+                if (!(Math.abs(s.x[i]) <= 0.46F && s.z[i] >= -0.45F && s.z[i] <= PusherSim.FRONT + 0.01F)) {
+                    throw new AssertionError("moneda fuera de la máquina: " + s.x[i] + "," + s.z[i] + " piso " + s.tier[i]);
+                }
+                if (s.lay[i] > 0) {
+                    stacked++;
+                }
             }
         }
-        double avg = sum / runs;
-        System.out.printf("retorno promedio %.1f%% (de %.1f%% a %.1f%%)%n", avg * 100, worst * 100, best * 100);
-        if (avg < 0.80 || avg > 0.98) {
+        double rtp = (outCoins * 5.0 + outCaps * PusherSim.CAPSULE_TICKETS) / (in * 5.0);
+        if (print) {
+            System.out.printf("%s semilla %d: echadas %d, ganadas %d (+%d cápsulas), perdidas %d, bonus %d (llovieron %d), máx en mesa %d, encimadas %.1f%%, retorno %.1f%%%n",
+                    skilled ? "atinándole" : "al azar", seed, in, outCoins, outCaps, lost, bonusHits, bonusCoins, maxN, stacked * 100.0 / 100_000 / Math.max(1, s.n),
+                    rtp * 100);
+        }
+        if (maxN >= PusherSim.MAX - 5) {
+            throw new AssertionError("la mesa se llenó hasta el tope");
+        }
+        // guardar y leer
+        PusherSim c = new PusherSim();
+        c.unpack(s.pack());
+        if (c.n != s.n || c.fn != s.fn || c.tick != s.tick || (s.n > 0 && Math.abs(c.x[0] - s.x[0]) > 0.001)) {
+            throw new AssertionError("pack/unpack");
+        }
+        return rtp;
+    }
+
+    public static void main(String[] a) {
+        double sumR = 0, sumS = 0;
+        int runs = 3;
+        for (int k = 0; k < runs; k++) {
+            sumR += run(k * 77L + 1, false, true);
+            sumS += run(k * 77L + 2, true, true);
+        }
+        double rand = sumR / runs, skill = sumS / runs;
+        System.out.printf("retorno al azar %.1f%%, atinándole %.1f%%%n", rand * 100, skill * 100);
+        if (rand < 0.80 || rand > 0.98 || skill > 1.0) {
             throw new AssertionError("retorno fuera de rango");
         }
         System.out.println("PusherTest OK");

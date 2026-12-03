@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Textos de la sala recreativa (casino Divertido), primera tanda: garra, empuja-monedas, pachinko y carrera de patos.
+"""Textos de la sala recreativa (casino Divertido), garra, empuja-monedas de dos pisos y carrera de patos.
 Luego: lang_variants.py y lang_build.py.
 
     python3 casino/herramientas/arcade_lang.py
@@ -19,11 +19,9 @@ DUCKS_EN = ["Turbo Duckling", "Quackers", "Swift Feathers", "Sir Duck", "Captain
 ES = {
     "block.casino.claw_machine": "Máquina de garra",
     "block.casino.coin_pusher": "Empuja-monedas",
-    "block.casino.pachinko": "Pachinko",
     "block.casino.duck_race": "Carrera de patos",
     "casino.records.game_12": "Garra",
     "casino.records.game_13": "Empuja-monedas",
-    "casino.records.game_14": "Pachinko",
     "casino.records.game_15": "Patos",
     "casino.arcade.no_coins": "Te faltan monedas arcade (necesitas %s). Se cambian en la caja.",
     "casino.arcade.one_coin": "1 MONEDA",
@@ -44,8 +42,8 @@ ES = {
     "casino.claw.kind.3": "cápsula dorada",
     "casino.claw.kind.4": "premio especial",
     "casino.claw.title": "MÁQUINA DE GARRA",
-    "casino.claw.keys": "WASD o flechas: mover",
-    "casino.claw.keys2": "ESPACIO: bajar la garra",
+    "casino.claw.keys": "Ratón (o WASD): mover la palanca",
+    "casino.claw.keys2": "Clic (o ESPACIO): apretar el botón",
     "casino.claw.state_down": "Bajando...",
     "casino.claw.state_grab": "Cerrando la garra...",
     "casino.claw.state_holding": "¡Lo agarró! Ya casi...",
@@ -55,25 +53,24 @@ ES = {
     "casino.claw.state_wait": "Esperando...",
     "casino.claw.marquee": "★ GARRA ★",
     # empuja-monedas
-    "casino.pusher.tray": "Había %s boletos en la charola: ¡son tuyos!",
+    "casino.pusher.tray": "Había %s monedas en la charola: ¡son tuyas!",
     "casino.pusher.capsule": "¡Cayó una cápsula! +%s boletos",
-    "casino.pusher.won": "+%s boletos",
-    "casino.pusher.tray_sign": "En la charola: %s boletos",
+    "casino.pusher.won": "¡Cayeron %s monedas! Son tuyas.",
+    "casino.pusher.tray_sign": "En la charola: %s monedas",
+    "casino.claw.screen_luck": "¡SUERTE!",
+    "casino.claw.screen_got": "¡LO TIENES!",
+    "casino.claw.screen_miss": "NADA...",
+    "casino.claw.screen_idle": "¡ATRÁPALO!",
+    "casino.claw.screen_last": "Último premio: %s",
+    "casino.pusher.jackpot": "¡JACKPOT!",
+    "casino.pusher.rain": "¡LLUEVEN %s!",
+    "casino.pusher.lcd_capsule": "¡CÁPSULA!",
+    "casino.pusher.almost": "¡CASI!",
+    "casino.pusher.lcd_hint": "Atínale a la copa del centro",
+    "casino.pusher.lcd_won": "+%s MONEDAS",
+    "casino.ducks.board_bets": "%s mon.",
+    "casino.ducks.press_hint": "Botón = 1 moneda · agachado = 5",
     "casino.pusher.marquee": "EMPUJA-MONEDAS",
-    # pachinko
-    "casino.pachinko.busy": "Está jugando %s.",
-    "casino.pachinko.fever_title": "¡FIEBRE!",
-    "casino.pachinko.fever": "¡Tres iguales! +%s boletos y las tulipas se abren las próximas %s bolitas.",
-    "casino.pachinko.buy": "+%s bolitas (%s mon.)",
-    "casino.pachinko.title": "PACHINKO",
-    "casino.pachinko.balls": "Bolitas: %s",
-    "casino.pachinko.power": "Fuerza: %s %%",
-    "casino.pachinko.fire": "LANZAR (mantén)",
-    "casino.pachinko.fever_left": "¡FIEBRE! Quedan %s",
-    "casino.pachinko.hint": "Mantén ESPACIO para lanzar. Rueda del ratón o A/D: fuerza. La bolsa del centro gira la pantalla: tres iguales = ¡FIEBRE!",
-    "casino.pachinko.reach": "¡CASI!",
-    "casino.pachinko.fever_sign": "FIEBRE ×%s",
-    "casino.pachinko.marquee": "PACHINKO",
     # carrera de patos
     "casino.ducks.closed": "Ya cerraron las apuestas de esta carrera.",
     "casino.ducks.max": "Lo más por carrera son %s monedas.",
@@ -94,17 +91,15 @@ ES = {
     "casino.ducks.sign_bet": "APUESTAS %s s",
     "casino.ducks.sign_race": "¡ARRANCAN!",
     "casino.ducks.sign_win": "¡GANA EL %s!",
-    "casino.ducks.waiting": "Haz clic en la máquina para apostar",
+    "casino.ducks.waiting": "Aprieta el botón de tu pato para apostar",
 }
 
 EN = {
     "block.casino.claw_machine": "Claw Machine",
     "block.casino.coin_pusher": "Coin Pusher",
-    "block.casino.pachinko": "Pachinko",
     "block.casino.duck_race": "Duck Race",
     "casino.records.game_12": "Claw",
     "casino.records.game_13": "Coin pusher",
-    "casino.records.game_14": "Pachinko",
     "casino.records.game_15": "Ducks",
     "casino.arcade.no_coins": "Not enough arcade coins (you need %s). Exchange them at the cashier.",
     "casino.arcade.one_coin": "1 COIN",
@@ -124,8 +119,8 @@ EN = {
     "casino.claw.kind.3": "golden capsule",
     "casino.claw.kind.4": "special prize",
     "casino.claw.title": "CLAW MACHINE",
-    "casino.claw.keys": "WASD or arrows: move",
-    "casino.claw.keys2": "SPACE: drop the claw",
+    "casino.claw.keys": "Mouse (or WASD): move the joystick",
+    "casino.claw.keys2": "Click (or SPACE): press the button",
     "casino.claw.state_down": "Going down...",
     "casino.claw.state_grab": "Closing the claw...",
     "casino.claw.state_holding": "Got it! Almost there...",
@@ -134,24 +129,24 @@ EN = {
     "casino.claw.state_again": "Click the machine to play again",
     "casino.claw.state_wait": "Waiting...",
     "casino.claw.marquee": "★ CLAW ★",
-    "casino.pusher.tray": "There were %s tickets in the tray: they're yours!",
+    "casino.pusher.tray": "There were %s coins in the tray: they're yours!",
     "casino.pusher.capsule": "A capsule fell! +%s tickets",
-    "casino.pusher.won": "+%s tickets",
-    "casino.pusher.tray_sign": "In the tray: %s tickets",
+    "casino.pusher.won": "%s coins fell! They're yours.",
+    "casino.pusher.tray_sign": "In the tray: %s coins",
+    "casino.claw.screen_luck": "GOOD LUCK!",
+    "casino.claw.screen_got": "GOT IT!",
+    "casino.claw.screen_miss": "NOTHING...",
+    "casino.claw.screen_idle": "GRAB IT!",
+    "casino.claw.screen_last": "Last prize: %s",
+    "casino.pusher.jackpot": "JACKPOT!",
+    "casino.pusher.rain": "%s RAIN DOWN!",
+    "casino.pusher.lcd_capsule": "CAPSULE!",
+    "casino.pusher.almost": "SO CLOSE!",
+    "casino.pusher.lcd_hint": "Hit the cup in the middle",
+    "casino.pusher.lcd_won": "+%s COINS",
+    "casino.ducks.board_bets": "%s coin",
+    "casino.ducks.press_hint": "Button = 1 coin · sneaking = 5",
     "casino.pusher.marquee": "COIN PUSHER",
-    "casino.pachinko.busy": "%s is playing.",
-    "casino.pachinko.fever_title": "FEVER!",
-    "casino.pachinko.fever": "Three of a kind! +%s tickets and the tulips open for the next %s balls.",
-    "casino.pachinko.buy": "+%s balls (%s coin)",
-    "casino.pachinko.title": "PACHINKO",
-    "casino.pachinko.balls": "Balls: %s",
-    "casino.pachinko.power": "Power: %s %%",
-    "casino.pachinko.fire": "LAUNCH (hold)",
-    "casino.pachinko.fever_left": "FEVER! %s left",
-    "casino.pachinko.hint": "Hold SPACE to launch. Mouse wheel or A/D: power. The center pocket spins the screen: three of a kind = FEVER!",
-    "casino.pachinko.reach": "REACH!",
-    "casino.pachinko.fever_sign": "FEVER ×%s",
-    "casino.pachinko.marquee": "PACHINKO",
     "casino.ducks.closed": "Bets for this race are closed.",
     "casino.ducks.max": "The most per race is %s coins.",
     "casino.ducks.bet_ok": "You bet %s coin(s) on %s (x%s).",
@@ -171,7 +166,7 @@ EN = {
     "casino.ducks.sign_bet": "BETS %s s",
     "casino.ducks.sign_race": "THEY'RE OFF!",
     "casino.ducks.sign_win": "No. %s WINS!",
-    "casino.ducks.waiting": "Click the machine to bet",
+    "casino.ducks.waiting": "Press your duck's button to bet",
 }
 
 for i, (es, en) in enumerate(zip(DUCKS_ES, DUCKS_EN)):
@@ -179,10 +174,14 @@ for i, (es, en) in enumerate(zip(DUCKS_ES, DUCKS_EN)):
     EN[f"casino.ducks.name.{i}"] = en
 
 
+GONE = ("casino.pachinko.", "block.casino.pachinko")
+
+
 def merge(code, extra):
     p = os.path.join(L, code + ".json")
     with open(p, encoding="utf-8") as fh:
         d = json.load(fh)
+    d = {k: v for k, v in d.items() if not k.startswith(GONE)}
     d.update(extra)
     with open(p, "w", encoding="utf-8") as fh:
         json.dump(d, fh, indent=2, ensure_ascii=False)
@@ -193,4 +192,8 @@ if __name__ == "__main__":
     assert set(ES) == set(EN), set(ES) ^ set(EN)
     merge("es_es", ES)
     merge("en_us", EN)
+    # quitar lo del pachinko (ya no existe) de todos los idiomas
+    for f in sorted(os.listdir(L)):
+        if f.endswith(".json") and f not in ("es_es.json", "en_us.json"):
+            merge(f[:-5], {})
     print(f"textos de la sala recreativa listos ({len(ES)} claves)")

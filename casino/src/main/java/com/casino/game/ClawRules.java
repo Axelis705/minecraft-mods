@@ -49,8 +49,8 @@ public final class ClawRules {
     /** Qué tan seguido sale cada uno al rellenar (el especial no sale al azar). */
     public static final int[] WEIGHT = {50, 30, 15, 5, 0};
     /** Cuántos premios hay en el foso. */
-    public static final int FULL = 12;
-    public static final int MIN = 7;
+    public static final int FULL = 18;
+    public static final int MIN = 12;
 
     private ClawRules() {
     }

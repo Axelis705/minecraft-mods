@@ -61,6 +61,16 @@ public final class Tokens {
         }
     }
 
+    /** Devuelve monedas arcade (lo que no quepa cae a sus pies). */
+    public static void giveCoins(ServerPlayer p, int n) {
+        int left = n;
+        while (left > 0) {
+            int c = Math.min(left, 64);
+            ItemHandlerHelper.giveItemToPlayer(p, new ItemStack(ModItems.ARCADE_COIN.get(), c));
+            left -= c;
+        }
+    }
+
     /** Anota una jugada: lo que costó (en monedas) y lo que pagó (en boletos). */
     public static void record(ServerPlayer p, int game, int coinsSpent, int ticketsWon) {
         CasinoStats.play(p, game, (long) coinsSpent * COIN_VALUE, ticketsWon);

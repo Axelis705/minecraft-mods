@@ -144,6 +144,38 @@ final class ArcadeGfx {
         }
     }
 
+    /**
+     * Moneda de metal con la textura de moneda (la cara usa el círculo de la textura; el canto, la orilla estriada, con sombras
+     * alternadas). Centrada en el origen, acostada (cara hacia +y); se gira con la pose antes de llamar.
+     */
+    static void coinTex(VB vb, PoseStack.Pose p, float rad, float thick, int tint, int light, int seg) {
+        float h = thick / 2;
+        int under = shade(tint, 0.55F);
+        for (int j = 0; j < seg; j++) {
+            double f0 = Math.PI * 2 * j / seg, f1 = Math.PI * 2 * (j + 1) / seg;
+            float c0 = (float) Math.cos(f0), s0 = (float) Math.sin(f0), c1 = (float) Math.cos(f1), s1 = (float) Math.sin(f1);
+            float ax = rad * c0, az = rad * s0, bx = rad * c1, bz = rad * s1;
+            // cara de arriba (u, v del círculo de la textura)
+            v(vb, p, 0, h, 0, tint, 0.5F, 0.5F, light, 0, 1, 0);
+            v(vb, p, bx, h, bz, tint, 0.5F + 0.5F * c1, 0.5F + 0.5F * s1, light, 0, 1, 0);
+            v(vb, p, ax, h, az, tint, 0.5F + 0.5F * c0, 0.5F + 0.5F * s0, light, 0, 1, 0);
+            v(vb, p, 0, h, 0, tint, 0.5F, 0.5F, light, 0, 1, 0);
+            // cara de abajo
+            v(vb, p, 0, -h, 0, under, 0.5F, 0.5F, light, 0, -1, 0);
+            v(vb, p, ax, -h, az, under, 0.5F + 0.5F * c0, 0.5F + 0.5F * s0, light, 0, -1, 0);
+            v(vb, p, bx, -h, bz, under, 0.5F + 0.5F * c1, 0.5F + 0.5F * s1, light, 0, -1, 0);
+            v(vb, p, 0, -h, 0, under, 0.5F, 0.5F, light, 0, -1, 0);
+            // canto estriado
+            int e = shade(tint, j % 2 == 0 ? 0.85F : 0.62F);
+            float nx = (float) Math.cos((f0 + f1) / 2), nz = (float) Math.sin((f0 + f1) / 2);
+            float eu = 0.5F + 0.47F * nx, ev = 0.5F + 0.47F * nz;
+            v(vb, p, ax, -h, az, e, eu, ev, light, nx, 0, nz);
+            v(vb, p, ax, h, az, e, eu, ev, light, nx, 0, nz);
+            v(vb, p, bx, h, bz, e, eu, ev, light, nx, 0, nz);
+            v(vb, p, bx, -h, bz, e, eu, ev, light, nx, 0, nz);
+        }
+    }
+
     /** Disco parado que mira al frente (botones, perillas, bolitas planas). */
     static void discFront(VB vb, PoseStack.Pose p, float cx, float cy, float z, float rad, int c, int light, int seg) {
         for (int j = 0; j < seg; j++) {

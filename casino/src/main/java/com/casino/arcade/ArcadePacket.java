@@ -4,14 +4,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 
-/** Jugador -> servidor en la sala recreativa: la garra (empezar, teclas, bajar), el pachinko (comprar bolitas, lanzar) y apostar a un pato. */
+/** Jugador -> servidor en la sala recreativa: la garra (empezar, teclas, bajar), el empuja-monedas y apostar a un pato. */
 public final class ArcadePacket {
     public static final int CLAW_START = 0;
     public static final int CLAW_INPUT = 1;
     public static final int CLAW_DROP = 2;
-    public static final int PACHINKO_BUY = 3;
-    /** value = fuerza × 1000. */
-    public static final int PACHINKO_FIRE = 4;
     /** value = pato × 1000 + monedas. */
     public static final int DUCK_BET = 5;
 
@@ -57,16 +54,6 @@ public final class ArcadePacket {
             case CLAW_DROP -> {
                 if (a instanceof ClawBE c) {
                     c.dropClaw(p);
-                }
-            }
-            case PACHINKO_BUY -> {
-                if (a instanceof PachinkoBE pa) {
-                    pa.buy(p, m.value);
-                }
-            }
-            case PACHINKO_FIRE -> {
-                if (a instanceof PachinkoBE pa) {
-                    pa.fire(p, Math.max(0, Math.min(1000, m.value)) / 1000F);
                 }
             }
             case DUCK_BET -> {

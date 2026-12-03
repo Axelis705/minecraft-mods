@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sala recreativa (casino Divertido), primera tanda: máquina de garra, empuja-monedas, pachinko y carrera de patos.
+"""Sala recreativa (casino Divertido), máquina de garra, empuja-monedas de dos pisos y carrera de patos (mueble de feria de 3 de ancho).
 Texturas (estilo neón de los 80), modelos de los muebles (dos bloques de alto), estados, objetos y recetas.
 Lo que se mueve lo dibujan los renderizadores (ArcadeRenderers).
 
@@ -175,13 +175,6 @@ def pusher_front(d, im):
     d.rectangle([12, 6, 19, 9], fill=rgba((40, 30, 50)), outline=rgba(PINK))
 
 
-def pach_front(d, im):
-    d.rectangle([4, 6, 27, 14], fill=rgba((10, 6, 18)), outline=rgba((200, 160, 60)))
-    for x in range(6, 26, 3):
-        d.ellipse([x, 8, x + 2, 10], fill=rgba((210, 214, 226)))
-    d.ellipse([20, 18, 28, 26], fill=rgba((40, 40, 48)), outline=rgba(YELLOW))
-
-
 def duck_front(d, im):
     cols = [(255, 216, 58), (255, 90, 90), (79, 195, 255), (91, 224, 91), (255, 139, 216), (255, 154, 46)]
     for i, c in enumerate(cols):
@@ -255,6 +248,107 @@ def coin_face():
     return save(im, ET, "coin_face")
 
 
+def coin():
+    """Moneda arcade de metal: dorado con degradado, orilla en relieve, estrella al centro y la orilla estriada (anillo de afuera)."""
+    s = 32
+    im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    px = im.load()
+    c = (s - 1) / 2
+    for y in range(s):
+        for x in range(s):
+            dx, dy = x - c, y - c
+            r = math.hypot(dx, dy) / c
+            if r > 1.0:
+                continue
+            # luz de arriba a la izquierda
+            lgt = 0.5 - (dx + dy) / (2 * c) * 0.35
+            if r > 0.86:
+                # orilla estriada
+                k = 0.62 + 0.25 * (1 if (int(math.atan2(dy, dx) / math.pi * 24) % 2 == 0) else 0)
+            elif r > 0.74:
+                k = 1.05 + lgt * 0.35   # aro en relieve (brilla)
+            elif r > 0.70:
+                k = 0.62
+            else:
+                k = 0.78 + lgt * 0.45 + 0.08 * math.sin(r * 9)
+            gold = (255 * k, 196 * k, 62 * k)
+            px[x, y] = tuple(max(0, min(255, int(v))) for v in gold) + (255,)
+    # estrella en relieve al centro
+    d = ImageDraw.Draw(im)
+    pts = []
+    for i in range(10):
+        a = -math.pi / 2 + i * math.pi / 5
+        rr = 8 if i % 2 == 0 else 3.4
+        pts.append((c + rr * math.cos(a), c + rr * math.sin(a)))
+    d.polygon([(x + 0.7, y + 0.7) for x, y in pts], fill=(150, 98, 20, 255))
+    d.polygon(pts, fill=(255, 236, 150, 255))
+    return save(im, ET, "coin")
+
+
+def tile(name, base, grout, size=4):
+    im = Image.new("RGBA", (16, 16), rgba(base))
+    px = im.load()
+    for y in range(16):
+        for x in range(16):
+            if x % size == 0 or y % size == 0:
+                px[x, y] = rgba(grout)
+            elif (x + y) % 7 == 0:
+                px[x, y] = rgba(tuple(min(255, v + 18) for v in base))
+    return save(im, BT, name)
+
+
+def metal_plate():
+    """Lámina de metal con relieve de diamantes (mesa del empuja-monedas)."""
+    im = Image.new("RGBA", (16, 16), rgba((70, 78, 110)))
+    px = im.load()
+    for y in range(16):
+        for x in range(16):
+            if (x + 2 * y) % 8 == 0 or (x - 2 * y) % 8 == 4:
+                px[x, y] = rgba((112, 122, 160))
+            elif (x + 2 * y) % 8 == 1:
+                px[x, y] = rgba((52, 58, 86))
+    return save(im, BT, "pusher_plate")
+
+
+def duck_back():
+    """Fondo de la carrera de patos: cielo de feria con olas y estrellitas."""
+    s = 32
+    im = Image.new("RGBA", (s, s), rgba((14, 30, 80)))
+    d = ImageDraw.Draw(im)
+    for y in range(s):
+        k = y / s
+        d.line([(0, y), (s, y)], fill=rgba((int(14 + 20 * k), int(30 + 50 * k), int(80 + 70 * k))))
+    for x in range(s):
+        y = int(24 + 2 * math.sin(x / 32 * math.pi * 4))
+        d.point((x, y), fill=rgba((120, 200, 255)))
+        d.point((x, y + 4), fill=rgba((90, 170, 240)))
+    rnd = random.Random(11)
+    for _ in range(10):
+        d.point((rnd.randrange(s), rnd.randrange(18)), fill=rgba((255, 255, 210)))
+    return save(im, BT, "duck_back")
+
+
+def duck_console():
+    s = 32
+    im = Image.new("RGBA", (s, s), rgba((24, 14, 50)))
+    d = ImageDraw.Draw(im)
+    d.line([(0, 2), (s, 2)], fill=rgba(YELLOW))
+    d.line([(0, s - 3), (s, s - 3)], fill=rgba(PINK))
+    for x in range(0, s, 8):
+        d.rectangle([x + 2, 8, x + 5, 22], outline=rgba((60, 40, 100)))
+    return save(im, BT, "duck_console")
+
+
+def stripes():
+    """Toldo de feria (rayas rojas y blancas)."""
+    im = Image.new("RGBA", (16, 16))
+    px = im.load()
+    for y in range(16):
+        for x in range(16):
+            px[x, y] = rgba((235, 40, 50) if (x // 4) % 2 == 0 else (250, 245, 235))
+    return save(im, BT, "awning")
+
+
 def duck_body():
     """El pato en tonos de gris (el renderizador le pone el color): cuerpo, cabeza, ala, cola."""
     s = 32
@@ -284,29 +378,6 @@ def duck_detail():
     for x in range(0, s, 3):
         d.point((x, 29), fill=rgba((200, 235, 255)))
     return save(im, ET, "duck_detail")
-
-
-def pachinko_board():
-    """Fondo del tablero (de 0 a 1 de ancho y de 0 a 1.5 de alto): morado con anillos de neón, el riel de lanzamiento a la izquierda
-    y un arco dorado arriba. Los clavos, las bolsas y la pantalla los pone el renderizador encima."""
-    w, h = 128, 192
-    im = Image.new("RGBA", (w, h), rgba((24, 8, 48)))
-    d = ImageDraw.Draw(im)
-    for y in range(h):
-        k = y / h
-        d.line([(0, y), (w, y)], fill=rgba((int(24 + 30 * k), int(8 + 6 * k), int(48 + 40 * (1 - k)))))
-    cx, cy = w // 2, int(h * 0.42)
-    for r, col in ((60, PINK), (48, CYAN), (36, YELLOW), (24, PINK)):
-        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=rgba(col, 255))
-    rnd = random.Random(11)
-    for _ in range(60):
-        x, y = rnd.randrange(w), rnd.randrange(h)
-        d.point((x, y), fill=rgba(rnd.choice([(255, 255, 255), YELLOW, CYAN])))
-    # arco de arriba y riel
-    d.arc([2, 2, w - 3, int(h * 0.5)], 180, 360, fill=rgba((230, 180, 70)), width=3)
-    d.line([(4, h - 6), (4, int(h * 0.25))], fill=rgba((230, 180, 70)), width=3)
-    d.rectangle([0, h - 6, w - 1, h - 1], fill=rgba((12, 4, 24)))
-    return save(im, ET, "pachinko_board")
 
 
 # ================================================================== modelos
@@ -415,77 +486,136 @@ def claw_model():
 
 
 def pusher_model():
-    b = body(0.0, 0.80, "a_pusher_front")
-    b += [(-0.42, 0.53, 0.47, 0.42, 0.58, 0.56, "a_chrome", None),                # charola
-          (-0.42, 0.78, -0.46, 0.42, 0.80, 0.42, "a_table", ["up"]),               # mesa
-          (-0.47, 0.80, -0.47, -0.42, 1.80, 0.47, "a_side", ["left", "right"]),    # paredes de los lados
-          (-0.47, 0.80, -0.47, -0.42, 1.80, 0.47, "a_cab", ["front", "back", "up"]),
-          (0.42, 0.80, -0.47, 0.47, 1.80, 0.47, "a_side", ["left", "right"]),
-          (0.42, 0.80, -0.47, 0.47, 1.80, 0.47, "a_cab", ["front", "back", "up"]),
-          (-0.42, 0.80, -0.47, 0.42, 1.80, -0.46, "a_pusher_back", ["front"]),    # fondo
-          (-0.42, 0.80, -0.47, 0.42, 1.80, -0.46, "a_cab", ["back"]),
-          (-0.42, 0.80, 0.455, 0.42, 1.80, 0.461, "a_glass", ["front", "back"]),  # vidrio del frente
-          (-0.42, 1.30, -0.05, -0.40, 1.42, 0.0, "a_chrome", None),               # soportes del riel del carrito
-          (0.40, 1.30, -0.05, 0.42, 1.42, 0.0, "a_chrome", None)]
+    """Empuja-monedas de dos pisos: la mesa de abajo (y = 0.70), el empujador que pasa por debajo de la pared del fondo (lo dibuja el
+    renderizador), la boca de pago abajo al frente con su charola, la pantalla del BONUS y el eje del péndulo arriba."""
+    b = body(0.0, 0.26, "a_pusher_front")
+    b += [(-0.42, 0.26, 0.40, 0.42, 0.30, 0.62, "a_chrome", None),               # charola (sale de la boca)
+          (-0.42, 0.30, 0.585, 0.42, 0.36, 0.62, "a_chrome", None),              # orilla de la charola
+          (-0.42, 0.30, -0.47, 0.42, 0.66, 0.40, "a_cab", None),                  # adentro, debajo de la mesa
+          (-0.40, 0.66, -0.47, 0.40, 0.70, 0.40, "a_plate", ["up", "front"]),     # mesa
+          (-0.42, 0.66, -0.47, -0.40, 0.70, 0.14, "a_chrome", None),              # orillas (hasta los canales)
+          (0.40, 0.66, -0.47, 0.42, 0.70, 0.14, "a_chrome", None),
+          (-0.47, 0.26, -0.47, -0.42, 1.80, 0.47, "a_side", ["left", "right"]),   # costados
+          (-0.47, 0.26, -0.47, -0.42, 1.80, 0.47, "a_cab", ["front", "back", "up"]),
+          (0.42, 0.26, -0.47, 0.47, 1.80, 0.47, "a_side", ["left", "right"]),
+          (0.42, 0.26, -0.47, 0.47, 1.80, 0.47, "a_cab", ["front", "back", "up"]),
+          (-0.42, 0.70, -0.47, 0.42, 1.80, -0.46, "a_cab", ["front", "back"]),    # fondo
+          (-0.42, 0.815, -0.46, 0.42, 1.24, -0.40, "a_pusher_back", ["front"]),   # pared que raspa el piso de arriba
+          (-0.42, 0.815, -0.46, 0.42, 1.24, -0.40, "a_chrome", ["down", "up"]),
+          (-0.42, 1.24, -0.46, 0.42, 1.80, -0.42, "a_cab", ["front", "down"]),    # detrás de la pantalla
+          (-0.39, 1.25, -0.42, 0.39, 1.59, -0.405, "a_bezel", ["front", "down", "up", "left", "right"]),
+          (-0.05, 1.58, -0.33, 0.05, 1.67, -0.42, "a_chrome", None),              # eje del péndulo
+          (-0.42, 0.74, 0.455, 0.42, 1.80, 0.461, "a_glass", ["front", "back"]),  # vidrio (abajo queda la ranura de pago)
+          (-0.47, 0.70, 0.455, 0.47, 0.74, 0.47, "a_neon_c", None)]               # tira de neón sobre la ranura
     b += common_top(1.80)
     machine("coin_pusher", b)
 
 
-def pachinko_model():
-    b = body(0.0, 0.40, "a_pach_front")
-    b += [(-0.42, 0.40, -0.47, 0.42, 1.72, 0.38, "a_cab", ["front", "back", "up"]),  # detrás del tablero
-          (-0.47, 0.40, -0.47, -0.42, 1.72, 0.38, "a_side", ["left", "right"]),       # costados
-          (-0.47, 0.40, -0.47, -0.42, 1.72, 0.38, "a_cab", ["back", "up"]),
-          (0.42, 0.40, -0.47, 0.47, 1.72, 0.38, "a_side", ["left", "right"]),
-          (0.42, 0.40, -0.47, 0.47, 1.72, 0.38, "a_cab", ["back", "up"]),
-          (-0.47, 0.38, 0.38, -0.42, 1.72, 0.47, "a_gold", None),                     # marco dorado del frente
-          (0.42, 0.38, 0.38, 0.47, 1.72, 0.47, "a_gold", None),
-          (-0.42, 0.38, 0.38, 0.42, 0.40, 0.47, "a_gold", None),
-          (-0.42, 1.70, 0.38, 0.42, 1.72, 0.47, "a_gold", None),
-          (-0.42, 0.40, 0.455, 0.42, 1.70, 0.461, "a_glass", ["front", "back"])]
-    b += common_top(1.72)
-    machine("pachinko", b)
+LANES = 6
+
+
+def lane(i):
+    """Carril i (0 = el de enfrente): centro en z, ancho y altura del agua (más altos hacia atrás, como gradas)."""
+    return 0.38 - 0.13 * i, 0.13, 0.74 + 0.06 * i
+
+
+def split3(boxes):
+    """Como split, pero para un mueble de 3 de ancho: corta cada caja por bloque (x de -1.5 a 1.5) y por mitad (abajo/arriba)."""
+    parts = {}
+    for k, ox in enumerate((-1, 0, 1)):
+        cut = []
+        for (x0, y0, z0, x1, y1, z1, tex, faces) in boxes:
+            a, b2 = max(x0, ox - 0.5), min(x1, ox + 0.5)
+            if b2 - a <= 1e-6:
+                continue
+            cut.append((a - ox, y0, z0, b2 - ox, y1, z1, tex, faces))
+        parts[k] = split(cut)
+    return parts
+
+
+def wide_machine(name, boxes):
+    parts = split3(boxes)
+    full = []
+    for k, (lower, upper) in parts.items():
+        for half, els in (("lower", lower), ("upper", upper)):
+            m = dm.emit(els, {}, T("cab"))
+            m["render_type"] = "minecraft:cutout"
+            dm.write(os.path.join(A, "models", "block", "arcade", f"{name}_{half}_{k}.json"), m)
+        # el modelo del objeto: las seis piezas juntas (x del modelo: la parte 0, izquierda del jugador, queda en +16)
+        sx = (1 - k) * 16
+        for e in lower:
+            full.append(dict(e, **{"from": [e["from"][0] + sx, e["from"][1], e["from"][2]], "to": [e["to"][0] + sx, e["to"][1], e["to"][2]]}))
+        for e in upper:
+            full.append(dict(e, **{"from": [e["from"][0] + sx, e["from"][1] + 16, e["from"][2]], "to": [e["to"][0] + sx, e["to"][1] + 16, e["to"][2]]}))
+    m = dm.emit(full, {}, T("cab"))
+    m["render_type"] = "minecraft:cutout"
+    dm.write(os.path.join(A, "models", "block", "arcade", f"{name}_full.json"), m)
+    v = {}
+    for f, y in DIRS:
+        for half in ("lower", "upper"):
+            for k in range(3):
+                v[f"facing={f},half={half},part={k}"] = {"model": f"casino:block/arcade/{name}_{half}_{k}", "y": y}
+    dm.write(os.path.join(A, "blockstates", name + ".json"), {"variants": v})
+    disp = {"gui": {"rotation": [30, 225, 0], "translation": [0, -1, 0], "scale": [0.2, 0.2, 0.2]},
+            "ground": {"translation": [0, 3, 0], "scale": [0.12, 0.12, 0.12]},
+            "fixed": {"rotation": [0, 180, 0], "translation": [0, -2, 0], "scale": [0.22, 0.22, 0.22]},
+            "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 1.5, 0], "scale": [0.12, 0.12, 0.12]},
+            "thirdperson_lefthand": {"rotation": [75, 45, 0], "translation": [0, 1.5, 0], "scale": [0.12, 0.12, 0.12]},
+            "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, -1, 0], "scale": [0.14, 0.14, 0.14]},
+            "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, -1, 0], "scale": [0.14, 0.14, 0.14]}}
+    dm.write(os.path.join(A, "models", "item", name + ".json"), {"parent": f"casino:block/arcade/{name}_full", "display": disp})
 
 
 def ducks_model():
-    b = body(0.0, 0.92, "a_duck_front")
-    b += [(-0.45, 0.80, 0.47, 0.45, 0.92, 0.57, "a_cab", None),                  # repisa
-          (-0.45, 0.79, 0.57, 0.45, 0.92, 0.58, "a_neon_p", None),
-          (-0.47, 0.92, -0.47, 0.47, 1.86, 0.45, "a_side", ["left", "right"]),     # caja de la pantalla
-          (-0.47, 0.92, -0.47, 0.47, 1.86, 0.45, "a_bezel", ["front"]),
-          (-0.47, 0.92, -0.47, 0.47, 1.86, 0.45, "a_cab", ["back", "up"]),
-          (-0.47, 0.92, 0.45, -0.43, 1.86, 0.47, "a_neon_c", None),               # marco de neón de la pantalla
-          (0.43, 0.92, 0.45, 0.47, 1.86, 0.47, "a_neon_c", None),
-          (-0.43, 0.92, 0.45, 0.43, 0.975, 0.47, "a_neon_c", None),
-          (-0.43, 1.80, 0.45, 0.43, 1.86, 0.47, "a_neon_c", None),
-          (-0.30, 0.06, 0.47, 0.30, 0.30, 0.475, "a_speaker", ["front"])]
-    b += common_top(1.86)
-    machine("duck_race", b)
+    """Carrera de patos de feria: tres de ancho. Abajo el mueble con la repisa de los seis botones; arriba la pileta con seis carriles
+    en gradas (el de atrás más alto), el fondo con el tablero (lo dibuja el renderizador), el toldo a rayas y el letrero."""
+    b = [(-1.47, 0.0, -0.47, 1.47, 0.62, 0.47, "a_side", ["left", "right"]),
+         (-1.47, 0.0, -0.47, 1.47, 0.62, 0.47, "a_duck_console", ["front"]),
+         (-1.47, 0.0, -0.47, 1.47, 0.62, 0.47, "a_cab", ["back", "down"]),
+         (-1.42, 0.55, 0.47, 1.42, 0.62, 0.60, "a_cab", None),                    # repisa de los botones
+         (-1.42, 0.54, 0.60, 1.42, 0.62, 0.61, "a_neon_p", None),
+         (-1.47, 0.62, -0.47, 1.47, 1.86, -0.40, "a_duck_back", ["front"]),       # fondo
+         (-1.47, 0.62, -0.47, 1.47, 1.86, -0.40, "a_cab", ["back", "up", "left", "right"]),
+         (-1.47, 0.62, -0.40, -1.40, 1.20, 0.47, "a_tile", None),                 # paredes de la pileta
+         (1.40, 0.62, -0.40, 1.47, 1.20, 0.47, "a_tile", None),
+         (-1.40, 0.62, 0.455, 1.40, 0.80, 0.461, "a_glass", ["front", "back"]),   # vidrio bajito del frente
+         (-1.50, 0.0, -0.47, -1.47, 2.0, 0.49, "a_neon_p", None),                 # postes de neón
+         (1.47, 0.0, -0.47, 1.50, 2.0, 0.49, "a_neon_c", None),
+         (-1.47, 1.86, -0.47, 1.47, 1.92, 0.30, "a_awning", ["up", "down", "left", "right"]),   # toldo
+         (-1.47, 1.84, 0.30, 1.47, 2.0, 0.47, "a_marquee", ["front", "up", "down", "back"]),    # letrero
+         (-1.47, 1.84, 0.30, 1.47, 2.0, 0.47, "a_side", ["left", "right"])]
+    for i in range(LANES):
+        zc, w, y = lane(i)
+        z0, z1 = zc - w / 2, zc + w / 2
+        b.append((-1.40, 0.62, z0, 1.40, y - 0.03, z1, "a_tile", ["up", "front"]))
+    wide_machine("duck_race", b)
 
 
 def recipes():
     common = {"P": "minecraft:purple_concrete", "G": "minecraft:glass_pane", "I": "minecraft:iron_ingot", "R": "minecraft:redstone_block"}
     dm.recipe("claw_machine", ["PGP", "GTG", "IRI"], dict(common, T="minecraft:tripwire_hook"))
     dm.recipe("coin_pusher", ["PGP", "GOG", "IRI"], dict(common, O="minecraft:gold_ingot"))
-    dm.recipe("pachinko", ["PGP", "GBG", "IRI"], dict(common, B="minecraft:iron_bars"))
     dm.recipe("duck_race", ["PGP", "GFG", "IRI"], dict(common, F="minecraft:feather"))
 
 
 if __name__ == "__main__":
     texs = [cab(), side_neon(), chrome(), neon("neon_pink", PINK), neon("neon_cyan", CYAN), glass(), marquee(), floor_pink(),
-            panel("claw_front", claw_front), panel("pusher_front", pusher_front), panel("pach_front", pach_front),
-            panel("duck_front", duck_front), pusher_table(), pusher_back(), frame_gold(), bezel(), speaker()]
+            panel("claw_front", claw_front), panel("pusher_front", pusher_front),
+            panel("duck_front", duck_front), pusher_table(), pusher_back(), frame_gold(), bezel(), speaker(),
+            tile("pool_tile", (90, 190, 230), (230, 245, 255)), metal_plate(), duck_back(), duck_console(), stripes()]
     white()
     coin_face()
-    ents = [duck_body(), duck_detail(), pachinko_board()]
+    coin()
+    ents = [duck_body(), duck_detail()]
     dm.TEX.update({"a_cab": T("cab"), "a_side": T("side_neon"), "a_chrome": T("chrome"), "a_neon_p": T("neon_pink"),
                    "a_neon_c": T("neon_cyan"), "a_glass": T("glass"), "a_marquee": T("marquee"), "a_floor": T("claw_floor"),
-                   "a_claw_front": T("claw_front"), "a_pusher_front": T("pusher_front"), "a_pach_front": T("pach_front"),
+                   "a_claw_front": T("claw_front"), "a_pusher_front": T("pusher_front"),
                    "a_duck_front": T("duck_front"), "a_table": T("pusher_table"), "a_pusher_back": T("pusher_back"),
-                   "a_gold": T("gold_frame"), "a_bezel": T("bezel"), "a_speaker": T("speaker")})
+                   "a_gold": T("gold_frame"), "a_bezel": T("bezel"), "a_speaker": T("speaker"),
+                   "a_tile": T("pool_tile"), "a_plate": T("pusher_plate"), "a_duck_back": T("duck_back"),
+                   "a_duck_console": T("duck_console"), "a_awning": T("awning")})
     claw_model()
     pusher_model()
-    pachinko_model()
     ducks_model()
     recipes()
     if "--preview" in sys.argv:

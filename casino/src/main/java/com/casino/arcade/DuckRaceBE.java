@@ -46,9 +46,27 @@ public class DuckRaceBE extends ArcadeBE {
     private DuckRace race;
     /** Últimos ganadores (para el letrero). */
     public int lastWinner = -1;
+    /** Cuándo se apretó cada botón en este cliente (para animarlo). */
+    public final long[] pressedAt = new long[DuckRace.N];
 
     public DuckRaceBE(BlockPos pos, BlockState state) {
         super(ArcadeReg.DUCKS_BE.get(), pos, state);
+    }
+
+    @Override
+    protected net.minecraft.world.phys.AABB renderBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition).inflate(2.0, 0, 2.0).expandTowards(0, 2.2, 0);
+    }
+
+    /** Monedas apostadas (de todos) a cada pato. */
+    public int[] totals() {
+        int[] t = new int[DuckRace.N];
+        for (Bet b : bets) {
+            if (b.duck >= 0 && b.duck < DuckRace.N) {
+                t[b.duck] += b.coins;
+            }
+        }
+        return t;
     }
 
     public int phase() {

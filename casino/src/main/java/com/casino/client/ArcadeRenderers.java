@@ -4,11 +4,10 @@ import com.casino.Casino;
 import com.casino.arcade.ArcadeBE;
 import com.casino.arcade.ClawBE;
 import com.casino.arcade.DuckRaceBE;
-import com.casino.arcade.PachinkoBE;
 import com.casino.arcade.PusherBE;
+import com.casino.arcade.WideArcadeBlock;
 import com.casino.game.ClawRules;
 import com.casino.game.DuckRace;
-import com.casino.game.PachinkoBoard;
 import com.casino.game.PusherSim;
 import com.casino.plat.Ids;
 import com.casino.plat.client.CasinoBER;
@@ -29,16 +28,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Renderizadores de la sala recreativa. El mueble de cada máquina es un modelo de bloque; aquí se dibuja lo que se mueve: la garra y
- * los premios, las monedas y la repisa, el tablero del pachinko con sus bolitas y la pantalla de la carrera de patos.
+ * Renderizadores de la sala recreativa. El mueble de cada máquina es un modelo de bloque; aquí se dibuja lo que se mueve: la garra,
+ * la palanca, el botón y los premios; el empujador de dos pisos con sus monedas de metal, el péndulo y la pantalla del BONUS; y la
+ * pileta de la carrera de patos con sus patos en 3D, el tablero y los botones de apuesta.
  * Coordenadas locales: x a la derecha del jugador, y hacia arriba (0 = piso de la máquina, 2 = techo), z hacia el jugador.
  */
 public final class ArcadeRenderers {
     static final ResourceLocation WHITE = Ids.rl(Casino.MODID, "textures/entity/arcade/white.png");
-    static final ResourceLocation BOARD = Ids.rl(Casino.MODID, "textures/entity/arcade/pachinko_board.png");
     static final ResourceLocation DUCK = Ids.rl(Casino.MODID, "textures/entity/arcade/duck_body.png");
     static final ResourceLocation DUCK_DETAIL = Ids.rl(Casino.MODID, "textures/entity/arcade/duck_detail.png");
-    static final ResourceLocation COIN = Ids.rl(Casino.MODID, "textures/entity/arcade/coin_face.png");
+    static final ResourceLocation COIN = Ids.rl(Casino.MODID, "textures/entity/arcade/coin.png");
     static final int FULL = ArcadeGfx.FULL;
     static final int[] NEON = {0xFFFF4FD8, 0xFF3FE8FF, 0xFFFFE04A, 0xFF7CFF5A, 0xFFB07CFF};
     static final int[] CAPS = {0xFFFF5A8A, 0xFF4FC3FF, 0xFF7CE05A, 0xFFFFB03A, 0xFFB07CFF, 0xFFFF6A3A};
@@ -88,7 +87,11 @@ public final class ArcadeRenderers {
 
     /** Foquitos que corren alrededor del letrero. */
     private static void bulbs(VB vb, PoseStack.Pose p, float x0, float y0, float x1, float y1, float z, long gt) {
-        int nx = 9, ny = 2;
+        bulbs(vb, p, x0, y0, x1, y1, z, gt, 9);
+    }
+
+    private static void bulbs(VB vb, PoseStack.Pose p, float x0, float y0, float x1, float y1, float z, long gt, int nx) {
+        int ny = 2;
         int k = 0;
         for (int i = 0; i <= nx; i++) {
             float x = x0 + (x1 - x0) * i / nx;
@@ -106,11 +109,14 @@ public final class ArcadeRenderers {
         }
     }
 
+
     // ================================================================== máquina de garra
 
     public static final class Claw extends CasinoBER<ClawBE> {
         static final float FLOOR = 0.94F;
         static final float RAIL = 1.73F;
+        /** Las bolitas del foso (adorno): encima quedan los premios. */
+        static final float PIT = 0.028F;
 
         public Claw(BlockEntityRendererProvider.Context ctx) {
         }
@@ -142,8 +148,9 @@ public final class ArcadeRenderers {
             int ti = (int) t;
             float drop = ClawRules.drop(ph, ti) + (ClawRules.drop(ph, ti + 1) - ClawRules.drop(ph, ti)) * (t - ti);
             float close = ClawRules.close(ph, (int) t);
+            float base = FLOOR + PIT * 1.4F;
             float headTop = RAIL - 0.08F;
-            float headLow = FLOOR + 0.13F;
+            float headLow = base + 0.13F;
             float headY = headTop - drop * (headTop - headLow);
 
             ps.pushPose();
@@ -153,10 +160,11 @@ public final class ArcadeRenderers {
             // puente y carrito
             ArcadeGfx.box(vb, p, -0.44F, RAIL, cz - 0.018F, 0.44F, RAIL + 0.025F, cz + 0.018F, 0xFFC8CCD8, lt);
             ArcadeGfx.box(vb, p, cx - 0.035F, RAIL - 0.025F, cz - 0.03F, cx + 0.035F, RAIL + 0.03F, cz + 0.03F, 0xFF8C93A8, lt);
-            // cable
+            // cable (se mece un poquito al moverse)
+            float sway = (float) Math.sin((gt + pt) * 0.5) * 0.004F * (ph == ClawBE.MOVE ? Math.abs(be.tiltX(pt)) + Math.abs(be.tiltZ(pt)) : 0);
             ArcadeGfx.box(vb, p, cx - 0.004F, headY + 0.04F, cz - 0.004F, cx + 0.004F, RAIL - 0.025F, cz + 0.004F, 0xFF303038, lt);
             // cabeza
-            ArcadeGfx.box(vb, p, cx - 0.03F, headY, cz - 0.03F, cx + 0.03F, headY + 0.045F, cz + 0.03F, 0xFFE0B040, lt);
+            ArcadeGfx.box(vb, p, cx - 0.03F + sway, headY, cz - 0.03F, cx + 0.03F + sway, headY + 0.045F, cz + 0.03F, 0xFFE0B040, lt);
             ArcadeGfx.box(vb, p, cx - 0.02F, headY + 0.045F, cz - 0.02F, cx + 0.02F, headY + 0.06F, cz + 0.02F, 0xFFB08020, lt);
             // tres dedos
             float open = (1 - close);
@@ -164,19 +172,30 @@ public final class ArcadeRenderers {
                 double a = Math.PI * 2 * i / 3 + Math.PI / 6;
                 float ox = (float) Math.cos(a), oz = (float) Math.sin(a);
                 float spread = 0.025F + open * 0.045F;
-                float kx = cx + ox * spread, kz = cz + oz * spread;
+                float kx = cx + sway + ox * spread, kz = cz + oz * spread;
                 float ky = headY - 0.06F;
-                ArcadeGfx.rod(vb, ps, cx + ox * 0.02F, headY + 0.005F, cz + oz * 0.02F, kx, ky, kz, 0.009F, 0xFFD8DCE8, lt);
+                ArcadeGfx.rod(vb, ps, cx + sway + ox * 0.02F, headY + 0.005F, cz + oz * 0.02F, kx, ky, kz, 0.009F, 0xFFD8DCE8, lt);
                 float tx = kx - ox * (0.018F + close * 0.012F), tz = kz - oz * (0.018F + close * 0.012F);
                 ArcadeGfx.rod(vb, ps, kx, ky, kz, tx, ky - 0.035F, tz, 0.008F, 0xFFD8DCE8, lt);
             }
             p = ps.last();
+            // el foso lleno de bolitas de colores
+            long seed = be.getBlockPos().asLong();
+            for (int k = 0; k < 90; k++) {
+                float bx = (PusherSim.hash(k, seed) * 2 - 1) * 0.42F, bz = (PusherSim.hash(k, seed + 5) * 2 - 1) * 0.42F;
+                if (ClawRules.inChute(bx, bz, PIT)) {
+                    continue;
+                }
+                float by = FLOOR + PIT + (k >= 60 ? PIT * 1.3F : 0);
+                int c = ArcadeGfx.mix(CAPS[k % CAPS.length], 0xFFFFFFFF, 0.25F);
+                ArcadeGfx.sphere(vb, p, bx, by, bz, PIT, c, ArcadeGfx.shade(c, 0.8F), lt, 6);
+            }
             // premios
             int specialAt = -1;
             float specialY = 0, specialX = 0, specialZ = 0;
             for (int i = 0; i < be.n; i++) {
                 float rr = ClawRules.RADIUS[be.kinds[i]];
-                float px = be.xs[i], pz = be.zs[i], py = FLOOR + rr;
+                float px = be.xs[i], pz = be.zs[i], py = base + rr;
                 boolean carried = i == be.held && (ph == ClawBE.UP || ph == ClawBE.CARRY || ph == ClawBE.RELEASE || ph == ClawBE.GRAB);
                 if (carried) {
                     if (ph == ClawBE.GRAB) {
@@ -184,7 +203,7 @@ public final class ArcadeRenderers {
                         px += (cx - px) * f;
                         pz += (cz - pz) * f;
                     } else {
-                        px = cx;
+                        px = cx + sway;
                         pz = cz;
                         py = headY - 0.075F - rr * 0.6F;
                         if (ph == ClawBE.RELEASE) {
@@ -198,25 +217,33 @@ public final class ArcadeRenderers {
                     specialX = px;
                     specialY = py;
                     specialZ = pz;
-                    ArcadeGfx.sphere(vb, p, px, py, pz, rr, 0xFFFFE070, 0xFFFFE070, lt, 6);
+                    ArcadeGfx.sphere(vb, p, px, py, pz, rr, 0xFFFFE070, 0xFFFFE070, lt, 8);
                     continue;
                 }
                 int low = be.kinds[i] == ClawRules.GOLD ? 0xFFE8A020 : 0xFFF4F4FA;
-                ArcadeGfx.sphere(vb, p, px, py, pz, rr, col, low, lt, 8);
+                ArcadeGfx.sphere(vb, p, px, py, pz, rr, col, low, lt, 10);
             }
-            // palanca y botón
-            float mvx = be.x - be.px, mvz = be.z - be.pz;
-            float tilt = (ph == ClawBE.MOVE) ? 1 : 0;
-            float sx = 0.17F, sy = 0.955F, sz = 0.52F;
-            ArcadeGfx.box(vb, p, sx - 0.025F, sy - 0.01F, sz - 0.025F, sx + 0.025F, sy + 0.005F, sz + 0.025F, 0xFF202028, lt);
-            float lx = Math.signum(mvx) * 0.025F * tilt, lz = Math.signum(mvz) * 0.025F * tilt;
-            ArcadeGfx.rod(vb, ps, sx, sy, sz, sx + lx, sy + 0.08F, sz + lz, 0.01F, 0xFF303038, lt);
+            // palanca: base, varilla inclinada y bolita roja
+            float sx = ClawView.STICK_X, sz = ClawView.STICK_Z, sy = ClawView.SHELF;
+            float lx = be.tiltX(pt) * ClawView.STICK_TILT, lz = be.tiltZ(pt) * ClawView.STICK_TILT;
+            ArcadeGfx.box(vb, p, sx - 0.032F, sy, sz - 0.032F, sx + 0.032F, sy + 0.008F, sz + 0.032F, 0xFF202028, lt);
+            ArcadeGfx.box(vb, p, sx - 0.018F, sy + 0.008F, sz - 0.018F, sx + 0.018F, sy + 0.014F, sz + 0.018F, 0xFF101014, lt);
+            ArcadeGfx.rod(vb, ps, sx, sy + 0.01F, sz, sx + lx, sy + ClawView.STICK_LEN, sz + lz, 0.011F, 0xFFB8BCC8, lt);
             p = ps.last();
-            ArcadeGfx.sphere(vb, p, sx + lx, sy + 0.085F, sz + lz, 0.02F, 0xFFE02040, 0xFFE02040, lt, 6);
-            // vidrio de la boca
+            ArcadeGfx.sphere(vb, p, sx + lx, sy + ClawView.STICK_LEN + 0.012F, sz + lz, 0.024F, 0xFFE02040, 0xFFB01830, lt, 8);
+            // botón grande: aro cromado y domo rojo que se hunde
+            float bx = ClawView.BUTTON_X, bz = ClawView.BUTTON_Z;
+            float press = be.press(pt);
+            ArcadeGfx.coin(vb, p, bx, sy, bz, ClawView.BUTTON_R + 0.01F, 0.012F, 0xFFC8CCD8, 0xFF8C93A8, lt, 14);
+            float dome = sy + 0.012F + ClawView.BUTTON_H * (1 - press * 0.7F);
+            ArcadeGfx.coin(vb, p, bx, sy + 0.012F, bz, ClawView.BUTTON_R, dome - sy - 0.012F, 0xFFFF3050, 0xFFB01830, lt, 14);
+            // la boca
             float qx0 = ClawRules.CHUTE_X - ClawRules.CHUTE_R, qx1 = ClawRules.CHUTE_X + ClawRules.CHUTE_R;
             float qz0 = ClawRules.CHUTE_Z - ClawRules.CHUTE_R, qz1 = ClawRules.CHUTE_Z + ClawRules.CHUTE_R;
             ArcadeGfx.top(vb, p, qx0, qz0, qx1, qz1, FLOOR + 0.001F, 0xFF0A0614, lt);
+            // pantalla de adentro (al fondo): oscura con luz propia
+            ArcadeGfx.front(vb, p, -0.30F, 1.40F, 0.30F, 1.66F, -0.443F, 0xFF0A0A1C, FULL);
+            ArcadeGfx.front(vb, p, -0.31F, 1.39F, 0.31F, 1.67F, -0.444F, 0xFF3FE8FF, FULL);
 
             // neón (sin sombra)
             VB gl = d.glow(WHITE);
@@ -227,12 +254,13 @@ public final class ArcadeRenderers {
             ArcadeGfx.box(gl, p, qx0, y, qz1, qx1, y + 0.006F, qz1 + 0.004F, nc, FULL);
             ArcadeGfx.box(gl, p, qx0 - 0.004F, y, qz0, qx0, y + 0.006F, qz1, nc, FULL);
             ArcadeGfx.box(gl, p, qx1, y, qz0, qx1 + 0.004F, y + 0.006F, qz1, nc, FULL);
-            boolean btn = ph == ClawBE.MOVE && (gt / 5) % 2 == 0;
-            ArcadeGfx.discFront(gl, p, 0.33F, 0.975F, 0.54F, 0.028F, btn ? 0xFFFF3050 : 0xFF601020, FULL, 10);
+            if (ph == ClawBE.MOVE && (gt / 5) % 2 == 0 || press > 0) {
+                ArcadeGfx.coin(gl, p, bx, sy + 0.013F, bz, ClawView.BUTTON_R * 0.8F, dome - sy - 0.01F, 0xFFFF6070, 0xFF802030, FULL, 14);
+            }
             bulbs(gl, p, -0.44F, 1.80F, 0.44F, 1.97F, 0.485F, gt);
-            if (be.kinds.length > 0 && ph == ClawBE.MOVE) {
+            if (ph == ClawBE.MOVE) {
                 // sombra de la garra en el piso: ayuda a apuntar
-                ArcadeGfx.top(gl, p, cx - 0.012F, cz - 0.012F, cx + 0.012F, cz + 0.012F, FLOOR + 0.003F, 0x80FF4FD8, FULL);
+                ArcadeGfx.top(gl, p, cx - 0.014F, cz - 0.014F, cx + 0.014F, cz + 0.014F, base + 0.002F, 0x80FF4FD8, FULL);
             }
             if (specialAt >= 0) {
                 ps.pushPose();
@@ -245,17 +273,50 @@ public final class ArcadeRenderers {
             Texts tx = new Texts();
             tx.add(Component.translatable("casino.claw.marquee"), 0, 1.83F, 0.49F, 0.075F, 0xFFFF7BE5, 0.5F);
             tx.add(Component.translatable("casino.arcade.one_coin"), 0, 0.80F, 0.481F, 0.035F, 0xFFFFE070, 0.5F);
+            // la pantalla de adentro
+            float sz2 = -0.442F;
+            switch (ph) {
+                case ClawBE.MOVE -> {
+                    int secs = (be.moveLeft() + 19) / 20;
+                    tx.add(Component.literal(String.valueOf(secs)), 0, 1.46F, sz2, 0.13F, secs <= 3 && (gt / 4) % 2 == 0 ? 0xFFFF4040 : 0xFF3FE8FF, 0.5F);
+                    tx.add(Component.literal(be.ownerName()), 0, 1.415F, sz2, 0.03F, 0xFFFFE070, 0.5F);
+                }
+                case ClawBE.DOWN, ClawBE.GRAB -> tx.add(Component.translatable("casino.claw.screen_luck"), 0, 1.50F, sz2, 0.06F, 0xFFFF7BE5, 0.5F);
+                case ClawBE.UP, ClawBE.CARRY, ClawBE.RELEASE -> tx.add(Component.translatable(be.held >= 0 ? "casino.claw.screen_got" : "casino.claw.screen_miss"), 0,
+                        1.50F, sz2, 0.06F, be.held >= 0 ? ((gt / 3) % 2 == 0 ? 0xFFFFE070 : 0xFFFF7BE5) : 0xFF8890B0, 0.5F);
+                default -> {
+                    tx.add(Component.translatable("casino.claw.screen_idle"), 0, 1.56F, sz2, 0.05F, 0xFFFF7BE5, 0.5F);
+                    if (!be.lastWinner.isEmpty() && (gt / 60) % 2 == 0) {
+                        tx.add(Component.translatable("casino.claw.screen_last", be.lastWinner), 0, 1.45F, sz2, 0.028F, 0xFFFFE070, 0.5F);
+                    } else {
+                        tx.add(Component.translatable("casino.arcade.one_coin"), 0, 1.45F, sz2, 0.035F, 0xFF3FE8FF, 0.5F);
+                    }
+                }
+            }
             tx.flush(ps, d);
             ps.popPose();
         }
     }
 
-    // ================================================================== empuja-monedas
+    // ================================================================== empuja-monedas de dos pisos
 
     public static final class Pusher extends CasinoBER<PusherBE> {
-        static final float X0 = -0.40F, W = 0.80F, Z0 = -0.34F, D = 0.74F, Y = 0.80F;
+        /** Símbolos de la pantalla del BONUS: 7 (jackpot), estrella (6), signo de pesos (3), diamante (cápsula). */
+        static final String[] SYM = {"7", "★", "$", "♦"};
+        static final int[] SYM_C = {0xFFFF3050, 0xFFFFE070, 0xFF7CFF5A, 0xFF3FE8FF};
 
         public Pusher(BlockEntityRendererProvider.Context ctx) {
+        }
+
+        private static int[] finalSymbols(PusherBE be) {
+            int r = be.reelResult;
+            int s = r >= 15 ? 0 : r >= 6 ? 1 : r > 0 ? 2 : r < 0 ? 3 : -1;
+            if (s >= 0) {
+                return new int[]{s, s, s};
+            }
+            // nada: dos iguales y uno distinto (para que se sienta el "casi")
+            int a = (int) Math.floorMod(be.reelAt, 4), b = (a + 1 + (int) Math.floorMod(be.reelAt / 4, 3)) % 4;
+            return Math.floorMod(be.reelAt, 2) == 0 ? new int[]{a, a, b} : new int[]{b, a, a};
         }
 
         @Override
@@ -267,177 +328,212 @@ public final class ArcadeRenderers {
             long gt = level.getGameTime();
             int lt = lit(level, be, light);
             PusherSim s = be.sim;
-            double simT = s.tick + pt;
+            double st = s.tick + pt;
+            float pz = PusherSim.plate(s.tick) + (PusherSim.plate(s.tick + 1) - PusherSim.plate(s.tick)) * pt;
+            float upShift = pz - PusherSim.plate(s.tick);
             ps.pushPose();
             face(ps, be);
             PoseStack.Pose p = ps.last();
             VB vb = d.cutout(WHITE);
-            // repisa
-            float plate = Z0 + PusherSim.plate((long) Math.floor(simT)) * D;
-            float plate2 = Z0 + PusherSim.plate((long) Math.floor(simT) + 1) * D;
-            float pz = plate + (plate2 - plate) * (float) (simT - Math.floor(simT));
-            ArcadeGfx.box(vb, p, X0, Y, -0.46F, X0 + W, Y + 0.07F, pz, 0xFFB8BED0, lt);
-            ArcadeGfx.box(vb, p, X0, Y + 0.07F, -0.46F, X0 + W, Y + 0.075F, pz - 0.01F, 0xFF6A7088, lt);
-            // monedas y cápsulas
-            float coinR = PusherSim.COIN_R * 0.78F;
+            // el empujador (su techo es el piso de arriba)
+            float W = PusherSim.W;
+            ArcadeGfx.box(vb, p, -W, PusherSim.LOW_Y, -0.46F, W, PusherSim.UP_Y, pz, 0xFF8C96C8, lt);
+            ArcadeGfx.top(vb, p, -W, -0.46F, W, pz, PusherSim.UP_Y + 0.0008F, 0xFF33407E, lt);
+            ArcadeGfx.front(vb, p, -W, PusherSim.LOW_Y, W, PusherSim.UP_Y, pz + 0.0008F, 0xFFB8C0E0, lt);
+            // canales de los lados (por donde se pierden) y la ranura de pago
+            ArcadeGfx.top(vb, p, -0.42F, PusherSim.GUTTER_Z, -W, PusherSim.FRONT + 0.06F, PusherSim.LOW_Y + 0.0005F, 0xFF06040A, lt);
+            ArcadeGfx.top(vb, p, W, PusherSim.GUTTER_Z, 0.42F, PusherSim.FRONT + 0.06F, PusherSim.LOW_Y + 0.0005F, 0xFF06040A, lt);
+            // péndulo: eje, brazo con su canal y la moneda que baja
+            float a = PusherSim.swing(st);
+            float[] tip = PusherSim.tip(st);
+            float pzv = PusherSim.PIVOT_Z;
+            ArcadeGfx.rod(vb, ps, 0, PusherSim.PIVOT_Y, pzv - 0.012F, tip[0], tip[1], pzv - 0.012F, 0.012F, 0xFFC8CCD8, lt);
+            ArcadeGfx.rod(vb, ps, 0, PusherSim.PIVOT_Y, pzv + 0.012F, tip[0], tip[1], pzv + 0.012F, 0.012F, 0xFFC8CCD8, lt);
+            p = ps.last();
+            ArcadeGfx.box(vb, p, -0.03F, PusherSim.PIVOT_Y - 0.03F, pzv - 0.03F, 0.03F, PusherSim.PIVOT_Y + 0.03F, pzv + 0.03F, 0xFFE0B040, lt);
+            ArcadeGfx.box(vb, p, tip[0] - 0.02F, tip[1] - 0.012F, pzv - 0.02F, tip[0] + 0.02F, tip[1], pzv + 0.02F, 0xFFE0B040, lt);
+            // copa del BONUS (embudo dorado)
+            float cy = PusherSim.CUP_Y;
+            ArcadeGfx.coin(vb, p, 0, cy, pzv, PusherSim.CUP_R + 0.012F, 0.012F, 0xFFFFD040, 0xFFB08020, lt, 16);
+            ArcadeGfx.coin(vb, p, 0, cy - 0.03F, pzv, PusherSim.CUP_R * 0.75F, 0.03F, 0xFFE0B040, 0xFFA07018, lt, 16);
+            ArcadeGfx.coin(vb, p, 0, cy - 0.07F, pzv, PusherSim.CUP_R * 0.4F, 0.04F, 0xFFC09028, 0xFF806010, lt, 12);
+            ArcadeGfx.rod(vb, ps, 0, cy - 0.07F, pzv, 0, PusherSim.UP_Y + 0.25F, -0.40F, 0.02F, 0xFF8C93A8, lt);
+            p = ps.last();
+            // cápsulas de premio
             for (int i = 0; i < s.n; i++) {
-                float x = X0 + s.x[i] * W;
-                float z = Z0 + Math.min(1.02F, s.z[i]) * D;
-                if (s.capsule[i]) {
+                if (s.cap[i]) {
+                    float z = s.z[i] + (s.tier[i] == 0 ? upShift : 0);
                     int c = CAPS[Math.floorMod(s.id[i], CAPS.length)];
-                    ArcadeGfx.sphere(vb, p, x, Y + 0.062F, z, PusherSim.CAPSULE_R * 0.74F, c, 0xFFF4F4FA, lt, 8);
-                } else {
-                    // las monedas apiladas en la orilla se ven un poquito más altas
-                    float lift = (PusherSim.hash(s.id[i], 5) < 0.25F) ? 0.011F : 0;
-                    ArcadeGfx.coin(vb, p, x, Y + 0.001F + lift, z, coinR, 0.010F, 0xFFE8B830, 0xFFA87A18, lt, 10);
+                    ArcadeGfx.sphere(vb, p, s.x[i], s.y(i) + PusherSim.CAP_R * 0.8F, z, PusherSim.CAP_R * 0.8F, c, 0xFFF4F4FA, lt, 10);
                 }
             }
-            // carrito de arriba con la moneda lista
-            float ax = X0 + 0.06F + PusherBE.aim(simT) * (W - 0.12F);
-            ArcadeGfx.box(vb, p, X0, 1.395F, -0.02F, X0 + W, 1.405F, 0.0F, 0xFF8C93A8, lt);
-            ArcadeGfx.box(vb, p, ax - 0.04F, 1.36F, -0.035F, ax + 0.04F, 1.44F, 0.015F, 0xFFE0B040, lt);
-            ArcadeGfx.discFront(vb, p, ax, 1.335F, 0.0F, 0.028F, 0xFFE8B830, lt, 10);
+            for (int k = 0; k < s.fn; k++) {
+                if (s.fcap[k]) {
+                    float[] f = s.fxPos(k, st);
+                    int c = CAPS[Math.floorMod(s.fid[k], CAPS.length)];
+                    ArcadeGfx.sphere(vb, p, f[0], f[1] + PusherSim.CAP_R * 0.8F, f[2], PusherSim.CAP_R * 0.8F, c, 0xFFF4F4FA, lt, 10);
+                }
+            }
+            // pantalla del BONUS (fondo con luz propia)
+            ArcadeGfx.front(vb, p, -0.37F, 1.27F, 0.37F, 1.57F, -0.4045F, 0xFF080818, FULL);
+            boolean spinning = gt - be.reelAt < PusherBE.REEL_TICKS + 50;
+            if (spinning) {
+                for (int r = 0; r < 3; r++) {
+                    float rx = -0.24F + 0.24F * r;
+                    ArcadeGfx.front(vb, p, rx - 0.10F, 1.30F, rx + 0.10F, 1.50F, -0.4040F, 0xFFF4F0E6, FULL);
+                }
+            }
+
+            // monedas de metal
+            VB cv = d.cutout(COIN);
+            float rad = PusherSim.R, th = PusherSim.T;
+            for (int i = 0; i < s.n; i++) {
+                if (s.cap[i]) {
+                    continue;
+                }
+                float z = s.z[i] + (s.tier[i] == 0 ? upShift : 0);
+                if (s.tier[i] == 1 && z - rad < pz) {
+                    z = pz + rad;
+                }
+                ps.pushPose();
+                ps.translate(s.x[i], s.y(i) + th / 2, z);
+                if (s.lay[i] > 0) {
+                    // las de encima quedan un poquito chuecas
+                    ps.mulPose(Axis.XP.rotationDegrees((PusherSim.hash(s.id[i], 1) - 0.5F) * 14));
+                    ps.mulPose(Axis.ZP.rotationDegrees((PusherSim.hash(s.id[i], 2) - 0.5F) * 14));
+                }
+                ps.mulPose(Axis.YP.rotationDegrees(PusherSim.hash(s.id[i], 3) * 360));
+                int tint = PusherSim.hash(s.id[i], 4) < 0.12F ? 0xFFE8E8F0 : 0xFFFFFFFF;
+                ArcadeGfx.coinTex(cv, ps.last(), rad, th, tint, lt, 14);
+                ps.popPose();
+            }
+            for (int k = 0; k < s.fn; k++) {
+                if (s.fcap[k] || (st < s.fs[k])) {
+                    continue;
+                }
+                float[] f = s.fxPos(k, st);
+                ps.pushPose();
+                ps.translate(f[0], f[1] + th / 2, f[2]);
+                if (s.fk[k] == PusherSim.CHUTE) {
+                    // rueda parada por el canal del péndulo
+                    ps.mulPose(Axis.ZP.rotation(a));
+                    ps.mulPose(Axis.XP.rotationDegrees(90));
+                    ps.mulPose(Axis.YP.rotationDegrees(f[3] * 360));
+                } else {
+                    ps.mulPose(Axis.XP.rotationDegrees(f[3] * 360));
+                }
+                ArcadeGfx.coinTex(cv, ps.last(), rad, th, 0xFFFFFFFF, lt, 14);
+                ps.popPose();
+            }
+            // lo ganado se ve en la charola un rato
+            int shown = gt - be.shownAt < 100 ? Math.min(30, be.shownWin + 3) : 3;
+            for (int k = 0; k < shown; k++) {
+                float tx0 = (PusherSim.hash(k, 31) * 2 - 1) * 0.32F, tz0 = 0.45F + PusherSim.hash(k, 32) * 0.12F;
+                ps.pushPose();
+                ps.translate(tx0, PusherSim.TRAY_Y + th / 2 + (k % 3) * th * 0.8F, tz0);
+                ps.mulPose(Axis.XP.rotationDegrees((PusherSim.hash(k, 33) - 0.5F) * 20));
+                ArcadeGfx.coinTex(cv, ps.last(), rad, th, 0xFFFFFFFF, lt, 12);
+                ps.popPose();
+            }
 
             VB gl = d.glow(WHITE);
             p = ps.last();
-            // orilla de la repisa iluminada y la mira del carrito
-            ArcadeGfx.box(gl, p, X0, Y + 0.02F, pz, X0 + W, Y + 0.03F, pz + 0.004F, neon(gt, 1), FULL);
-            ArcadeGfx.box(gl, p, ax - 0.003F, Y + 0.002F, Z0 + PusherSim.LAND_Z0 * D, ax + 0.003F, Y + 0.004F, Z0 + PusherSim.LAND_Z1 * D, 0x90FF4FD8, FULL);
-            ArcadeGfx.box(gl, p, X0, Y - 0.005F, Z0 + D, X0 + W, Y, Z0 + D + 0.006F, neon(gt, 2), FULL);
+            // destellos del metal
+            for (int i = 0; i < s.n; i++) {
+                if (!s.cap[i] && PusherSim.hash(s.id[i], gt / 6) < 0.03F) {
+                    float z = s.z[i] + (s.tier[i] == 0 ? upShift : 0);
+                    float yy = s.y(i) + th + 0.002F;
+                    float k2 = 0.012F;
+                    ArcadeGfx.top(gl, p, s.x[i] - k2, z - 0.002F, s.x[i] + k2, z + 0.002F, yy, 0xFFFFF4C0, FULL);
+                    ArcadeGfx.top(gl, p, s.x[i] - 0.002F, z - k2, s.x[i] + 0.002F, z + k2, yy, 0xFFFFF4C0, FULL);
+                }
+            }
+            // orilla de neón del empujador, luces de la copa, tiras de los lados
+            ArcadeGfx.box(gl, p, -W, PusherSim.UP_Y - 0.02F, pz, W, PusherSim.UP_Y - 0.008F, pz + 0.004F, neon(gt, 1), FULL);
+            boolean cupOn = (gt / 3) % 2 == 0 || gt - be.reelAt < PusherBE.REEL_TICKS;
+            for (int k = 0; k < 8; k++) {
+                double ang = Math.PI * 2 * k / 8 + gt * 0.1;
+                float lx = (float) Math.cos(ang) * (PusherSim.CUP_R + 0.012F), lz = (float) Math.sin(ang) * (PusherSim.CUP_R + 0.012F);
+                ArcadeGfx.box(gl, p, lx - 0.005F, cy + 0.012F, pzv + lz - 0.005F, lx + 0.005F, cy + 0.02F, pzv + lz + 0.005F,
+                        cupOn ? neon(gt, k) : 0xFF402030, FULL);
+            }
+            ArcadeGfx.box(gl, p, -0.42F, 1.76F, -0.40F, -0.415F, 1.78F, 0.45F, neon(gt, 2), FULL);
+            ArcadeGfx.box(gl, p, 0.415F, 1.76F, -0.40F, 0.42F, 1.78F, 0.45F, neon(gt, 3), FULL);
+            ArcadeGfx.box(gl, p, -0.40F, PusherSim.LOW_Y - 0.004F, PusherSim.FRONT, 0.40F, PusherSim.LOW_Y, PusherSim.FRONT + 0.006F, neon(gt, 2), FULL);
             bulbs(gl, p, -0.44F, 1.80F, 0.44F, 1.97F, 0.485F, gt);
 
             Texts tx = new Texts();
             tx.add(Component.translatable("casino.pusher.marquee"), 0, 1.83F, 0.49F, 0.07F, 0xFF3FE8FF, 0.5F);
-            if (gt - be.shownAt < 60 && be.shownWin > 0 && (gt / 4) % 2 == 0) {
-                tx.add(Component.translatable("casino.arcade.plus_tickets", be.shownWin), 0, 1.58F, 0.47F, 0.06F, 0xFFFFE070, 0.5F);
-            } else if (be.pending() > 0) {
-                tx.add(Component.translatable("casino.pusher.tray_sign", be.pending()), 0, 1.58F, 0.47F, 0.04F, 0xFF8CF08C, 0.5F);
-            }
-            tx.add(Component.translatable("casino.arcade.one_coin"), 0, 0.62F, 0.481F, 0.035F, 0xFFFFE070, 0.5F);
-            tx.flush(ps, d);
-            ps.popPose();
-        }
-    }
-
-    // ================================================================== pachinko
-
-    public static final class Pachinko extends CasinoBER<PachinkoBE> {
-        static final float BX = -0.42F, BY = 0.40F, S = 0.84F, Z = 0.385F;
-
-        public Pachinko(BlockEntityRendererProvider.Context ctx) {
-        }
-
-        static float x(float bx) {
-            return BX + bx * S;
-        }
-
-        static float y(float by) {
-            return BY + by * S;
-        }
-
-        @Override
-        protected void draw(PachinkoBE be, float pt, PoseStack ps, Draw d, int light, int overlay) {
-            Level level = be.getLevel();
-            if (level == null) {
-                return;
-            }
-            long gt = level.getGameTime();
-            int lt = lit(level, be, light);
-            boolean fever = be.feverLeft > 0;
-            ps.pushPose();
-            face(ps, be);
-            PoseStack.Pose p = ps.last();
-            VB art = d.cutout(BOARD);
-            ArcadeGfx.front(art, p, x(0), y(0), x(1), y(PachinkoBoard.H), Z, 0xFFFFFFFF, lt, 0, 0, 1, 1);
-            VB vb = d.cutout(WHITE);
-            p = ps.last();
-            // clavos
-            float pr = PachinkoBoard.PIN_R * S;
-            for (int i = 0; i < PachinkoBoard.PIN_X.length; i++) {
-                float px = x(PachinkoBoard.PIN_X[i]), py = y(PachinkoBoard.PIN_Y[i]);
-                ArcadeGfx.box(vb, p, px - pr, py - pr, Z, px + pr, py + pr, Z + 0.018F, 0xFFE8D088, lt);
-            }
-            // pantalla (marco)
-            ArcadeGfx.box(vb, p, x(PachinkoBoard.LCD_X0) - 0.01F, y(PachinkoBoard.LCD_Y0) - 0.01F, Z, x(PachinkoBoard.LCD_X1) + 0.01F,
-                    y(PachinkoBoard.LCD_Y1) + 0.01F, Z + 0.02F, 0xFFE0B040, lt);
-            // bolsas
-            float sw = PachinkoBoard.START_W * S;
-            ArcadeGfx.box(vb, p, x(PachinkoBoard.START_X) - sw, y(PachinkoBoard.START_Y) - 0.025F, Z, x(PachinkoBoard.START_X) + sw,
-                    y(PachinkoBoard.START_Y), Z + 0.02F, 0xFFE02040, lt);
-            float tw = (fever ? PachinkoBoard.TULIP_W_FEVER : PachinkoBoard.TULIP_W) * S;
-            for (float tx : PachinkoBoard.TULIP_X) {
-                float cx = x(tx), cy = y(PachinkoBoard.TULIP_Y);
-                ArcadeGfx.box(vb, p, cx - 0.012F, cy - 0.022F, Z, cx + 0.012F, cy, Z + 0.02F, 0xFFFF6090, lt);
-                ArcadeGfx.box(vb, p, cx - tw - 0.006F, cy - 0.004F, Z, cx - tw, cy + 0.03F, Z + 0.02F, 0xFFFF3070, lt);
-                ArcadeGfx.box(vb, p, cx + tw, cy - 0.004F, Z, cx + tw + 0.006F, cy + 0.03F, Z + 0.02F, 0xFFFF3070, lt);
-            }
-            float aw = PachinkoBoard.ATT_W * S;
-            float ay = y(PachinkoBoard.ATT_Y);
-            ArcadeGfx.box(vb, p, x(PachinkoBoard.ATT_X) - aw, ay - (fever ? 0.03F : 0.008F), Z, x(PachinkoBoard.ATT_X) + aw, ay, Z + 0.02F,
-                    fever ? 0xFF30E060 : 0xFF404858, lt);
-            // bolitas
-            float br = PachinkoBoard.BALL_R * S;
-            for (PachinkoBE.Ball b : be.balls) {
-                float t = gt + pt - b.start;
-                if (t < 0) {
-                    continue;
+            float lz = -0.403F;
+            if (spinning) {
+                int[] fin = finalSymbols(be);
+                long age = gt - be.reelAt;
+                boolean stopped = true;
+                for (int r = 0; r < 3; r++) {
+                    boolean spin = age < 14 + r * 14;
+                    stopped &= !spin;
+                    int sym = spin ? (int) Math.floorMod(gt * 3 + r * 5, 4) : fin[r];
+                    tx.add(Component.literal(SYM[sym]), -0.24F + 0.24F * r, 1.33F, lz, 0.13F, SYM_C[sym], 0.5F);
                 }
-                PachinkoBoard.Path path = b.path();
-                ArcadeGfx.sphere(vb, p, x(path.xAt(t)), y(path.yAt(t)), Z + 0.012F, br, 0xFFE8ECF4, 0xFFB0B8C8, FULL, 6);
+                if (stopped) {
+                    int res = be.reelResult;
+                    Component c = res >= 15 ? Component.translatable("casino.pusher.jackpot")
+                            : res > 0 ? Component.translatable("casino.pusher.rain", res)
+                            : res < 0 ? Component.translatable("casino.pusher.lcd_capsule") : Component.translatable("casino.pusher.almost");
+                    tx.add(c, 0, 1.515F, lz, 0.045F, (gt / 3) % 2 == 0 ? 0xFFFFE070 : 0xFFFF7BE5, 0.5F);
+                } else {
+                    tx.add(Component.literal("BONUS"), 0, 1.515F, lz, 0.045F, 0xFFFF7BE5, 0.5F);
+                }
+            } else {
+                tx.add(Component.literal("BONUS"), 0, 1.47F, lz, 0.075F, (gt / 10) % 2 == 0 ? 0xFFFFE070 : 0xFFFF7BE5, 0.5F);
+                tx.add(Component.translatable("casino.pusher.lcd_hint"), 0, 1.40F, lz, 0.026F, 0xFF3FE8FF, 0.5F);
+                if (gt - be.shownAt < 60 && be.shownWin > 0) {
+                    tx.add(Component.translatable("casino.pusher.lcd_won", be.shownWin), 0, 1.31F, lz, 0.04F, (gt / 4) % 2 == 0 ? 0xFFFFE070 : 0xFFFFFFFF, 0.5F);
+                } else if (be.pending() > 0) {
+                    tx.add(Component.translatable("casino.pusher.tray_sign", be.pending()), 0, 1.31F, lz, 0.03F, 0xFF8CF08C, 0.5F);
+                }
             }
-            // pantalla (fondo; los números van encima)
-            ArcadeGfx.front(vb, p, x(PachinkoBoard.LCD_X0), y(PachinkoBoard.LCD_Y0), x(PachinkoBoard.LCD_X1), y(PachinkoBoard.LCD_Y1), Z + 0.021F,
-                    fever ? ArcadeGfx.mix(0xFF300848, 0xFF701060, (gt % 20) / 20F) : 0xFF120A30, FULL);
-            // perilla
-            float kx = 0.31F, ky = 0.24F, kz = 0.50F;
-            ArcadeGfx.discFront(vb, p, kx, ky, kz, 0.05F, 0xFF202028, lt, 14);
-            ps.pushPose();
-            ps.translate(kx, ky, kz + 0.002F);
-            ps.mulPose(Axis.ZP.rotationDegrees(135 - be.knob * 270));
-            ArcadeGfx.box(vb, ps.last(), -0.006F, 0, 0, 0.006F, 0.045F, 0.006F, 0xFFE0B040, lt);
-            ps.popPose();
-            p = ps.last();
-
-            VB gl = d.glow(WHITE);
-            if (fever) {
-                ArcadeGfx.box(gl, p, x(PachinkoBoard.ATT_X) - aw, ay + 0.002F, Z + 0.02F, x(PachinkoBoard.ATT_X) + aw, ay + 0.006F, Z + 0.024F, neon(gt, 3), FULL);
-            }
-            bulbs(gl, p, -0.44F, 1.82F, 0.44F, 1.97F, 0.485F, gt);
-
-            Texts tx = new Texts();
-            // la tragamonedas de la pantalla
-            float since = gt + pt - be.reelsAt;
-            float cy = y((PachinkoBoard.LCD_Y0 + PachinkoBoard.LCD_Y1) / 2) - 0.035F;
-            float lw = (x(PachinkoBoard.LCD_X1) - x(PachinkoBoard.LCD_X0)) / 3;
-            for (int i = 0; i < 3; i++) {
-                float stopAt = 16 + 10 * i;
-                boolean spinning = since >= 0 && since < stopAt;
-                int digit = spinning ? 1 + (int) Math.floorMod((long) ((gt + i * 3) / 2), 9L) : be.reels[i];
-                boolean jp = be.reelsJackpot && since >= stopAt && since < 120;
-                int col = jp ? ((gt / 3) % 2 == 0 ? 0xFFFFE070 : 0xFFFF4FD8) : spinning ? 0xFF9CA8FF : 0xFFFFFFFF;
-                tx.add(Component.literal(String.valueOf(digit)), x(PachinkoBoard.LCD_X0) + lw * (i + 0.5F), cy, Z + 0.024F, 0.07F, col, 0.5F);
-            }
-            boolean reach = since >= 26 && since < 36 && be.reels[0] == be.reels[1];
-            if (reach) {
-                tx.add(Component.translatable("casino.pachinko.reach"), 0, y(PachinkoBoard.LCD_Y1) - 0.045F, Z + 0.024F, 0.035F, 0xFFFF5050, 0.5F);
-            }
-            if (fever) {
-                tx.add(Component.translatable("casino.pachinko.fever_sign", be.feverLeft), 0, y(PachinkoBoard.LCD_Y0) + 0.01F, Z + 0.024F, 0.03F,
-                        (gt / 4) % 2 == 0 ? 0xFFFFE070 : 0xFFFF4FD8, 0.5F);
-            }
-            tx.add(Component.translatable("casino.pachinko.marquee"), 0, 1.845F, 0.49F, 0.07F, 0xFFFFE070, 0.5F);
+            tx.add(Component.translatable("casino.arcade.one_coin"), 0, 0.15F, 0.481F, 0.035F, 0xFFFFE070, 0.5F);
             tx.flush(ps, d);
             ps.popPose();
         }
     }
 
-    // ================================================================== carrera de patos
+    // ================================================================== carrera de patos (mueble de feria de 3 de ancho)
 
     public static final class Ducks extends CasinoBER<DuckRaceBE> {
-        static final float X0 = -0.42F, X1 = 0.42F, Y0 = 0.98F, Y1 = 1.79F, Z = 0.456F;
         static final int[] DUCK_COLORS = DuckBetScreen.COLORS;
+        static final float START = -1.25F, FINISH = 1.25F;
 
         public Ducks(BlockEntityRendererProvider.Context ctx) {
+        }
+
+        /** Centro del carril i (en z), su ancho y la altura del agua (los de atrás más altos, como gradas). */
+        static float laneZ(int i) {
+            return 0.38F - 0.13F * i;
+        }
+
+        static float laneY(int i) {
+            return 0.74F + 0.06F * i;
+        }
+
+        static final float LANE_W = 0.13F;
+
+        /** Un pato de feria en 3D mirando hacia +x, con la base en el origen. */
+        private static void duck(VB vb, PoseStack.Pose p, int c, int lt) {
+            int dark = ArcadeGfx.shade(c, 0.8F), light = ArcadeGfx.mix(c, 0xFFFFFFFF, 0.25F);
+            ArcadeGfx.box(vb, p, -0.05F, 0.0F, -0.035F, 0.04F, 0.05F, 0.035F, c, lt);            // cuerpo
+            ArcadeGfx.box(vb, p, 0.03F, 0.006F, -0.029F, 0.06F, 0.044F, 0.029F, light, lt);      // pecho
+            ArcadeGfx.box(vb, p, -0.075F, 0.03F, -0.018F, -0.045F, 0.062F, 0.018F, c, lt);       // cola
+            ArcadeGfx.box(vb, p, -0.03F, 0.014F, -0.04F, 0.025F, 0.042F, -0.034F, dark, lt);     // alas
+            ArcadeGfx.box(vb, p, -0.03F, 0.014F, 0.034F, 0.025F, 0.042F, 0.04F, dark, lt);
+            ArcadeGfx.box(vb, p, 0.018F, 0.05F, -0.025F, 0.068F, 0.098F, 0.025F, c, lt);        // cabeza
+            ArcadeGfx.box(vb, p, 0.068F, 0.062F, -0.015F, 0.094F, 0.074F, 0.015F, 0xFFFF8C1E, lt); // pico
+            ArcadeGfx.box(vb, p, 0.068F, 0.056F, -0.012F, 0.088F, 0.062F, 0.012F, 0xFFE07010, lt);
+            ArcadeGfx.box(vb, p, 0.045F, 0.077F, -0.0262F, 0.057F, 0.089F, -0.0249F, 0xFF101018, lt); // ojos
+            ArcadeGfx.box(vb, p, 0.045F, 0.077F, 0.0249F, 0.057F, 0.089F, 0.0262F, 0xFF101018, lt);
+            ArcadeGfx.box(vb, p, 0.049F, 0.084F, -0.0265F, 0.053F, 0.088F, -0.026F, 0xFFFFFFFF, lt);
+            ArcadeGfx.box(vb, p, 0.049F, 0.084F, 0.026F, 0.053F, 0.088F, 0.0265F, 0xFFFFFFFF, lt);
         }
 
         @Override
@@ -448,101 +544,209 @@ public final class ArcadeRenderers {
             }
             long gt = level.getGameTime();
             float time = gt + pt;
+            int lt = lit(level, be, light);
             DuckRace r = be.race();
             int ph = be.phase();
             float t = be.phaseTime(pt);
             double secs = ph == DuckRaceBE.RACE ? t / 20.0 : ph == DuckRaceBE.RESULT ? 999 : 0;
+            int[] totals = be.totals();
+            var me = net.minecraft.client.Minecraft.getInstance().player;
             ps.pushPose();
             face(ps, be);
             PoseStack.Pose p = ps.last();
-            float head = 0.085F;
-            float laneTop = Y1 - head, laneBot = Y0 + 0.02F;
-            float lh = (laneTop - laneBot) / DuckRace.N;
-            float startX = X0 + 0.08F, finishX = X1 - 0.07F;
             VB vb = d.cutout(WHITE);
-            ArcadeGfx.front(vb, p, X0, Y0, X1, Y1, Z, 0xFF081430, FULL);
-            ArcadeGfx.front(vb, p, X0, laneTop, X1, Y1, Z + 0.0005F, 0xFF14508A, FULL);
-            for (int i = 0; i < DuckRace.N; i++) {
-                float ly0 = laneTop - (i + 1) * lh, ly1 = laneTop - i * lh;
-                boolean win = ph == DuckRaceBE.RESULT && r.winner() == i;
-                int water = win ? ArcadeGfx.mix(0xFF2A7AD0, 0xFFFFD040, 0.35F + 0.25F * (float) Math.sin(time * 0.4)) : (i % 2 == 0 ? 0xFF1E6AB8 : 0xFF2A7AD0);
-                ArcadeGfx.front(vb, p, X0 + 0.005F, ly0 + 0.003F, X1 - 0.005F, ly1 - 0.003F, Z + 0.001F, water, FULL);
-                // olitas que corren
-                for (int k = 0; k < 7; k++) {
-                    float wx = X0 + 0.02F + ((k * 0.13F + (float) ((time * 0.006 + i * 0.37) % 0.13)) % 0.8F);
-                    ArcadeGfx.front(vb, p, wx, ly0 + lh * 0.3F, wx + 0.03F, ly0 + lh * 0.3F + 0.004F, Z + 0.0015F, 0xFF6FB8F0, FULL);
-                }
-            }
-            // meta a cuadros
-            for (int k = 0; k < 16; k++) {
-                float yy0 = laneBot + (laneTop - laneBot) * k / 16, yy1 = laneBot + (laneTop - laneBot) * (k + 1) / 16;
-                ArcadeGfx.front(vb, p, finishX, yy0, finishX + 0.012F, yy1, Z + 0.002F, k % 2 == 0 ? 0xFFFFFFFF : 0xFF101010, FULL);
-                ArcadeGfx.front(vb, p, finishX + 0.012F, yy0, finishX + 0.024F, yy1, Z + 0.002F, k % 2 == 1 ? 0xFFFFFFFF : 0xFF101010, FULL);
-            }
-            // los patos (cuerpo de color + detalles encima)
-            float size = Math.min(lh * 0.9F, 0.09F);
-            float[] dx = new float[DuckRace.N], dy = new float[DuckRace.N], rot = new float[DuckRace.N];
+            // posiciones de los patos
+            float[] dx = new float[DuckRace.N];
             for (int i = 0; i < DuckRace.N; i++) {
                 double prog = Math.min(1.08, r.progress(i, secs));
-                dx[i] = startX + (float) prog * (finishX - startX - size * 0.4F);
-                dy[i] = laneTop - (i + 0.5F) * lh + (float) Math.sin(time * 0.35 + i * 1.7) * lh * 0.06F;
-                rot[i] = ph == DuckRaceBE.RACE && r.spinning(i, secs) ? (float) ((time * 0.6) % (Math.PI * 2)) : 0;
+                dx[i] = START + (float) prog * (FINISH - START);
             }
-            VB body = d.cutout(DUCK);
+            for (int i = 0; i < DuckRace.N; i++) {
+                float zc = laneZ(i), wy = laneY(i);
+                int c = 0xFF000000 | DUCK_COLORS[r.color[i] % DUCK_COLORS.length];
+                // cuerdas con boyitas entre carriles
+                float rz = zc + LANE_W / 2;
+                for (int k = 0; k < 28; k++) {
+                    float bx = -1.38F + k * 0.1F;
+                    int bc = k % 2 == 0 ? 0xFFE83040 : 0xFFF4F4F4;
+                    ArcadeGfx.box(vb, p, bx, wy + 0.002F, rz - 0.008F, bx + 0.05F, wy + 0.016F, rz + 0.002F, bc, lt);
+                }
+                // compuerta de salida (sube cuando arrancan)
+                float gate = ph == DuckRaceBE.BET ? 0 : ph == DuckRaceBE.RACE ? Math.min(1, t / 8F) : 1;
+                float gy = wy + 0.005F + gate * 0.14F;
+                ArcadeGfx.box(vb, p, START - 0.09F, gy, zc - LANE_W / 2 + 0.01F, START - 0.075F, gy + 0.06F, zc + LANE_W / 2 - 0.01F,
+                        (gt / 6) % 2 == 0 ? 0xFFE83040 : 0xFFF4F4F4, lt);
+                // el pato
+                float bob = (float) Math.sin(time * 0.35 + i * 1.7) * 0.006F;
+                ps.pushPose();
+                ps.translate(dx[i], wy - 0.016F + bob, zc);
+                if (ph == DuckRaceBE.RACE && r.spinning(i, secs)) {
+                    ps.mulPose(Axis.YP.rotation((float) ((time * 0.6) % (Math.PI * 2))));
+                }
+                ps.mulPose(Axis.ZP.rotationDegrees((float) Math.sin(time * 0.5 + i) * (ph == DuckRaceBE.RACE ? 8 : 4)));
+                float sc = 1.15F;
+                ps.scale(sc, sc, sc);
+                duck(vb, ps.last(), c, lt);
+                ps.popPose();
+                p = ps.last();
+            }
+            // meta: postes y bandera a cuadros arriba
+            float fy = 1.13F;
+            ArcadeGfx.box(vb, p, FINISH - 0.01F, 0.62F, 0.44F, FINISH + 0.01F, fy + 0.05F, 0.46F, 0xFFC8CCD8, lt);
+            ArcadeGfx.box(vb, p, FINISH - 0.01F, 0.62F, -0.39F, FINISH + 0.01F, fy + 0.05F, -0.37F, 0xFFC8CCD8, lt);
+            for (int k = 0; k < 20; k++) {
+                float z0 = -0.38F + 0.042F * k;
+                for (int row = 0; row < 2; row++) {
+                    int cc = (k + row) % 2 == 0 ? 0xFFFFFFFF : 0xFF101010;
+                    ArcadeGfx.box(vb, p, FINISH - 0.004F, fy + row * 0.025F, z0, FINISH + 0.004F, fy + (row + 1) * 0.025F, z0 + 0.042F, cc, lt);
+                }
+            }
+            // salida: poste con foco
+            ArcadeGfx.box(vb, p, START - 0.11F, 0.62F, 0.44F, START - 0.09F, 1.10F, 0.46F, 0xFFC8CCD8, lt);
+            // botones de apuesta: aro y domo del color del pato (se hunde al apretarlo)
+            for (int i = 0; i < DuckRace.N; i++) {
+                float bx = WideArcadeBlock.buttonX(i);
+                int c = 0xFF000000 | DUCK_COLORS[r.color[i] % DUCK_COLORS.length];
+                float pr = Math.max(0, 1 - (time - be.pressedAt[i]) / 6F);
+                ArcadeGfx.coin(vb, p, bx, 0.62F, WideArcadeBlock.BUTTON_Z, WideArcadeBlock.BUTTON_R + 0.012F, 0.012F, 0xFFC8CCD8, 0xFF8C93A8, lt, 16);
+                ArcadeGfx.coin(vb, p, bx, 0.632F, WideArcadeBlock.BUTTON_Z, WideArcadeBlock.BUTTON_R, 0.03F - pr * 0.02F, c, ArcadeGfx.shade(c, 0.7F), lt, 16);
+            }
+            // tablero del fondo (con luz propia)
+            float bz = -0.399F;
+            ArcadeGfx.front(vb, p, -1.38F, 1.19F, 1.38F, 1.82F, bz, 0xFF070A1C, FULL);
+            ArcadeGfx.front(vb, p, -1.38F, 1.72F, 1.38F, 1.82F, bz + 0.0004F, 0xFF14306A, FULL);
+            for (int i = 0; i < DuckRace.N; i++) {
+                float cx = -1.15F + 0.46F * i;
+                boolean win = ph == DuckRaceBE.RESULT && r.winner() == i;
+                int c = 0xFF000000 | DUCK_COLORS[r.color[i] % DUCK_COLORS.length];
+                if (win && (gt / 4) % 2 == 0) {
+                    ArcadeGfx.front(vb, p, cx - 0.22F, 1.20F, cx + 0.22F, 1.71F, bz + 0.0004F, 0xFF5A4A10, FULL);
+                }
+                ArcadeGfx.front(vb, p, cx - 0.21F, 1.62F, cx - 0.13F, 1.70F, bz + 0.0008F, c, FULL);
+            }
+
+            // agua (translúcida, con olas que corren)
+            VB wv = d.translucent(WHITE);
             p = ps.last();
             for (int i = 0; i < DuckRace.N; i++) {
-                sprite(body, p, dx[i], dy[i], size, rot[i], Z + 0.003F, 0xFF000000 | DUCK_COLORS[r.color[i] % DUCK_COLORS.length]);
+                float zc = laneZ(i), wy = laneY(i);
+                boolean win = ph == DuckRaceBE.RESULT && r.winner() == i;
+                int segs = 28;
+                for (int k = 0; k < segs; k++) {
+                    float x0 = -1.40F + 2.80F * k / segs, x1 = -1.40F + 2.80F * (k + 1) / segs;
+                    float w = 0.5F + 0.5F * (float) Math.sin(x0 * 14 - time * 0.18 + i * 1.3);
+                    int c = ArcadeGfx.mix(0xFF2678C8, 0xFF66C4F4, w * 0.7F);
+                    if (win) {
+                        c = ArcadeGfx.mix(c, 0xFFFFD040, 0.35F + 0.2F * (float) Math.sin(time * 0.4));
+                    }
+                    ArcadeGfx.top(wv, p, x0, zc - LANE_W / 2, x1, zc + LANE_W / 2, wy, (0xC0 << 24) | (c & 0xFFFFFF), lt);
+                }
             }
-            VB det = d.cutout(DUCK_DETAIL);
-            p = ps.last();
-            for (int i = 0; i < DuckRace.N; i++) {
-                sprite(det, p, dx[i], dy[i], size, rot[i], Z + 0.004F, 0xFFFFFFFF);
-            }
+
             VB gl = d.glow(WHITE);
             p = ps.last();
-            bulbs(gl, p, -0.44F, 1.86F, 0.44F, 1.97F, 0.485F, gt);
+            // estela de espuma detrás de cada pato mientras corren
+            if (ph == DuckRaceBE.RACE) {
+                for (int i = 0; i < DuckRace.N; i++) {
+                    float zc = laneZ(i), wy = laneY(i) + 0.003F;
+                    for (int k = 1; k <= 5; k++) {
+                        float fx0 = dx[i] - 0.06F - k * 0.035F;
+                        float spread = 0.008F + k * 0.004F;
+                        int a2 = 0x60 - k * 0x0C;
+                        ArcadeGfx.top(gl, p, fx0, zc - spread, fx0 + 0.025F, zc + spread, wy, (a2 << 24) | 0xA0D8FF, FULL);
+                    }
+                    if (r.spinning(i, secs)) {
+                        for (int k = 0; k < 10; k++) {
+                            double ang = time * 0.3 + k * Math.PI / 5;
+                            float rx = dx[i] + (float) Math.cos(ang) * 0.07F, rz = zc + (float) Math.sin(ang) * 0.05F;
+                            ArcadeGfx.top(gl, p, rx - 0.006F, rz - 0.006F, rx + 0.006F, rz + 0.006F, wy + 0.001F, 0x90C0F0FF, FULL);
+                        }
+                    }
+                }
+            }
+            // línea de meta en el agua
+            for (int i = 0; i < DuckRace.N; i++) {
+                float zc = laneZ(i), wy = laneY(i) + 0.002F;
+                for (int k = 0; k < 4; k++) {
+                    float z0 = zc - LANE_W / 2 + LANE_W * k / 4, z1 = z0 + LANE_W / 4;
+                    ArcadeGfx.top(gl, p, FINISH - 0.012F, z0, FINISH, z1, wy, k % 2 == 0 ? 0xFFFFFFFF : 0xFF404040, FULL);
+                    ArcadeGfx.top(gl, p, FINISH, z0, FINISH + 0.012F, z1, wy, k % 2 == 1 ? 0xFFFFFFFF : 0xFF404040, FULL);
+                }
+            }
+            // botones encendidos mientras se puede apostar
+            for (int i = 0; i < DuckRace.N; i++) {
+                float bx = WideArcadeBlock.buttonX(i);
+                int c = 0xFF000000 | DUCK_COLORS[r.color[i] % DUCK_COLORS.length];
+                boolean mine = me != null && be.coinsOn(me.getUUID(), i) > 0;
+                boolean on = ph == DuckRaceBE.BET && ((gt / 6 + i) % 3 != 0 || mine) || ph == DuckRaceBE.RESULT && r.winner() == i && (gt / 3) % 2 == 0;
+                if (on) {
+                    ArcadeGfx.coin(gl, p, bx, 0.6325F, WideArcadeBlock.BUTTON_Z, WideArcadeBlock.BUTTON_R * 0.7F, 0.03F, ArcadeGfx.mix(c, 0xFFFFFFFF, 0.3F), c, FULL, 14);
+                }
+            }
+            bulbs(gl, p, -1.45F, 1.855F, 1.45F, 1.985F, 0.475F, gt, 24);
+            // foco de la salida
+            ArcadeGfx.box(gl, p, START - 0.115F, 1.10F, 0.435F, START - 0.085F, 1.13F, 0.465F,
+                    ph == DuckRaceBE.BET ? (be.betLeft() < 100 && (gt / 4) % 2 == 0 ? 0xFFFFE040 : 0xFFFF3030) : 0xFF40FF60, FULL);
+
+            // monedas apostadas junto a cada botón
+            VB cv = d.cutout(COIN);
+            for (int i = 0; i < DuckRace.N; i++) {
+                int nCoins = Math.min(16, totals[i]);
+                for (int k = 0; k < nCoins; k++) {
+                    ps.pushPose();
+                    ps.translate(WideArcadeBlock.buttonX(i) + 0.125F, 0.625F + k * 0.0075F, 0.53F + (k % 2) * 0.002F);
+                    ps.mulPose(Axis.YP.rotationDegrees(k * 37));
+                    ArcadeGfx.coinTex(cv, ps.last(), 0.028F, 0.007F, 0xFFFFFFFF, lt, 12);
+                    ps.popPose();
+                }
+            }
 
             Texts tx = new Texts();
-            float tz = Z + 0.006F;
-            Component title = Component.translatable("casino.ducks.marquee");
-            tx.add(title, X0 + 0.02F, Y1 - head + 0.018F, tz, 0.05F, 0xFFFFE070, 0F);
-            Component right = switch (ph) {
+            tx.add(Component.translatable("casino.ducks.marquee"), 0, 1.875F, 0.471F, 0.10F, 0xFFFFE070, 0.5F);
+            float tz = bz + 0.002F;
+            tx.add(Component.translatable("casino.ducks.title"), -1.34F, 1.745F, tz, 0.05F, 0xFFFFE070, 0F);
+            Component state = switch (ph) {
                 case DuckRaceBE.BET -> Component.translatable("casino.ducks.sign_bet", (be.betLeft() + 19) / 20);
                 case DuckRaceBE.RACE -> Component.translatable("casino.ducks.sign_race");
                 default -> Component.translatable("casino.ducks.sign_win", r.winner() + 1);
             };
-            tx.add(right, X1 - 0.02F, Y1 - head + 0.022F, tz, 0.04F, ph == DuckRaceBE.BET && be.betLeft() < 100 && (gt / 4) % 2 == 0 ? 0xFFFF5050 : 0xFFFFFFFF, 1F);
+            tx.add(state, 1.34F, 1.745F, tz, 0.05F, ph == DuckRaceBE.BET && be.betLeft() < 100 && (gt / 4) % 2 == 0 ? 0xFFFF5050 : 0xFFFFFFFF, 1F);
+            // posiciones en vivo
+            int[] rank = new int[DuckRace.N];
             for (int i = 0; i < DuckRace.N; i++) {
-                float ly = laneTop - (i + 1) * lh + lh * 0.28F;
-                tx.add(Component.literal(String.valueOf(i + 1)), X0 + 0.02F, ly, tz, lh * 0.5F, 0xFFFFFFFF, 0F);
-                if (ph == DuckRaceBE.BET) {
-                    tx.add(Component.translatable("casino.ducks.name." + r.name[i]), startX + size + 0.02F, ly, tz, lh * 0.42F, 0xFFE8F4FF, 0F);
-                    tx.add(Component.literal("x" + r.mult[i]), finishX - 0.015F, ly, tz, lh * 0.48F, 0xFFFFE070, 1F);
-                } else if (ph == DuckRaceBE.RESULT) {
-                    int place = r.place[i];
-                    String medal = place == 0 ? "1º" : place == 1 ? "2º" : place == 2 ? "3º" : "";
-                    if (!medal.isEmpty()) {
-                        tx.add(Component.literal(medal), finishX - 0.04F, ly, tz, lh * 0.5F, place == 0 ? 0xFFFFD040 : place == 1 ? 0xFFD8D8E0 : 0xFFE09050, 1F);
+                for (int j = 0; j < DuckRace.N; j++) {
+                    if (dx[j] > dx[i] || (dx[j] == dx[i] && j < i)) {
+                        rank[i]++;
                     }
                 }
             }
-            if (ph == DuckRaceBE.BET && be.bets.isEmpty() && (gt / 20) % 2 == 0) {
-                tx.add(Component.translatable("casino.ducks.waiting"), 0, Y0 + 0.03F, tz + 0.001F, 0.032F, 0xFFFF7BE5, 0.5F);
+            for (int i = 0; i < DuckRace.N; i++) {
+                float cx = -1.15F + 0.46F * i;
+                tx.add(Component.literal(String.valueOf(i + 1)), cx - 0.17F, 1.635F, tz, 0.05F, 0xFF101010, 0.5F);
+                tx.add(Component.translatable("casino.ducks.name." + r.name[i]), cx - 0.11F, 1.645F, tz, 0.032F, 0xFFE8F4FF, 0F);
+                tx.add(Component.literal("x" + r.mult[i]), cx, 1.47F, tz, 0.11F, 0xFFFFE070, 0.5F);
+                if (ph == DuckRaceBE.RACE) {
+                    tx.add(Component.literal((rank[i] + 1) + "º"), cx, 1.33F, tz, 0.08F, rank[i] == 0 ? 0xFFFFD040 : 0xFFB0C0E0, 0.5F);
+                } else if (ph == DuckRaceBE.RESULT) {
+                    int place = r.place[i];
+                    if (place < 3) {
+                        tx.add(Component.literal((place + 1) + "º"), cx, 1.33F, tz, 0.08F,
+                                place == 0 ? 0xFFFFD040 : place == 1 ? 0xFFD8D8E0 : 0xFFE09050, 0.5F);
+                    }
+                } else {
+                    tx.add(Component.translatable("casino.ducks.board_bets", totals[i]), cx, 1.35F, tz, 0.032F, 0xFF8CF08C, 0.5F);
+                }
+                if (me != null && be.coinsOn(me.getUUID(), i) > 0) {
+                    tx.add(Component.translatable("casino.ducks.mine", be.coinsOn(me.getUUID(), i)), cx, 1.24F, tz, 0.032F, 0xFFFF7BE5, 0.5F);
+                }
+                // número en la repisa de los botones
+                tx.add(Component.literal(String.valueOf(i + 1)), WideArcadeBlock.buttonX(i), 0.565F, 0.6115F, 0.04F, 0xFFFFFFFF, 0.5F);
+            }
+            if (ph == DuckRaceBE.BET && (gt / 30) % 2 == 0) {
+                tx.add(Component.translatable("casino.ducks.press_hint"), 0, 0.565F, 0.6115F, 0.026F, 0xFFFFE070, 0.5F);
             }
             tx.flush(ps, d);
             ps.popPose();
-        }
-
-        /** Un pato de frente (mirando a la derecha), girado {@code rot} si está en el remolino. */
-        private static void sprite(VB vb, PoseStack.Pose p, float cx, float cy, float size, float rot, float z, int c) {
-            float h = size / 2;
-            float[][] q = {{-h, -h, 0, 1}, {h, -h, 1, 1}, {h, h, 1, 0}, {-h, h, 0, 0}};
-            float cs = (float) Math.cos(rot), sn = (float) Math.sin(rot);
-            for (float[] v : q) {
-                float x = cx + v[0] * cs - v[1] * sn, y = cy + v[0] * sn + v[1] * cs;
-                vb.v(p, x, y, z, ArcadeGfx.r(c), ArcadeGfx.g(c), ArcadeGfx.b(c), 255, v[2], v[3], net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY,
-                        FULL, 0, 0, 1);
-            }
         }
     }
 }

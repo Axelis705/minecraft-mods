@@ -4,7 +4,6 @@ import com.casino.Casino;
 import com.casino.arcade.ArcadePacket;
 import com.casino.arcade.ClawBE;
 import com.casino.arcade.DuckRaceBE;
-import com.casino.arcade.PachinkoBE;
 import com.casino.arcade.PusherBE;
 import com.casino.net.CasinoNet;
 import com.mojang.blaze3d.platform.NativeImage;
@@ -26,12 +25,11 @@ import java.util.function.Consumer;
 /**
  * Prueba con el juego de verdad, solo para el CI (workflow "Prueba con el cliente", mod casino): se activa con
  * {@code -Dcasino.autotest=true}. Pone las máquinas de la sala recreativa en un mundo plano, juega un poco con cada una (garra,
- * empuja-monedas, pachinko y carrera de patos), toma fotos y cierra el juego. Sin esa opción no hace nada.
+ * empuja-monedas y carrera de patos), toma fotos y cierra el juego. Sin esa opción no hace nada.
  */
 public final class ArcadeAutoTest {
     public static final boolean ON = Boolean.getBoolean("casino.autotest");
-    private static final BlockPos CLAW = new BlockPos(-3, -60, 0), PUSHER = new BlockPos(-1, -60, 0), PACH = new BlockPos(1, -60, 0),
-            DUCKS = new BlockPos(3, -60, 0);
+    private static final BlockPos CLAW = new BlockPos(-4, -60, 0), PUSHER = new BlockPos(-2, -60, 0), DUCKS = new BlockPos(2, -60, 0);
 
     private record Step(String name, long pause, Runnable run) {
     }
@@ -188,88 +186,107 @@ public final class ArcadeAutoTest {
             cmd("gamerule doDaylightCycle false");
             cmd("time set 6000");
             cmd("gamemode survival @a");
-            for (BlockPos p : new BlockPos[]{CLAW, PUSHER, PACH, DUCKS}) {
-                String id = p == CLAW ? "claw_machine" : p == PUSHER ? "coin_pusher" : p == PACH ? "pachinko" : "duck_race";
+            for (BlockPos p : new BlockPos[]{CLAW, PUSHER}) {
+                String id = p == CLAW ? "claw_machine" : "coin_pusher";
                 cmd(String.format("setblock %d %d %d casino:%s[facing=south,half=lower]", p.getX(), p.getY(), p.getZ(), id));
                 cmd(String.format("setblock %d %d %d casino:%s[facing=south,half=upper]", p.getX(), p.getY() + 1, p.getZ(), id));
             }
+            // la carrera de patos ocupa 3 de ancho (mirando al sur, la izquierda del jugador queda al oeste)
+            for (int part = 0; part < 3; part++) {
+                int x = DUCKS.getX() - 1 + part;
+                cmd(String.format("setblock %d %d %d casino:duck_race[facing=south,half=upper,part=%d]", x, DUCKS.getY() + 1, DUCKS.getZ(), part));
+                if (part != 1) {
+                    cmd(String.format("setblock %d %d %d casino:duck_race[facing=south,half=lower,part=%d]", x, DUCKS.getY(), DUCKS.getZ(), part));
+                }
+            }
+            cmd(String.format("setblock %d %d %d casino:duck_race[facing=south,half=lower,part=1]", DUCKS.getX(), DUCKS.getY(), DUCKS.getZ()));
             cmd("give @a casino:arcade_coin 64");
             cmd("give @a casino:arcade_coin 64");
         });
-        photo("fila", 1500, () -> look(0.5, -60, 5.5, 0.5, -59, 0.5));
+        photo("fila", 1500, () -> look(-0.5, -60, 5.5, -0.5, -59, 0.5));
         add("hay máquinas", 100, () -> {
-            check(be(CLAW, ClawBE.class) != null && be(PUSHER, PusherBE.class) != null && be(PACH, PachinkoBE.class) != null
-                    && be(DUCKS, DuckRaceBE.class) != null, "las cuatro máquinas tienen su bloque-entidad");
+            check(be(CLAW, ClawBE.class) != null && be(PUSHER, PusherBE.class) != null && be(DUCKS, DuckRaceBE.class) != null,
+                    "las tres máquinas tienen su bloque-entidad");
             check(be(CLAW, ClawBE.class).n > 0, "la garra tiene premios (" + be(CLAW, ClawBE.class).n + ")");
-            check(be(PUSHER, PusherBE.class).sim.n > 10, "la mesa tiene monedas (" + be(PUSHER, PusherBE.class).sim.n + ")");
+            check(be(PUSHER, PusherBE.class).sim.n > 40, "la mesa tiene monedas (" + be(PUSHER, PusherBE.class).sim.n + ")");
         });
-        // ---- garra
-        photo("garra_cerca", 1200, () -> look(-2.5, -60, 2.3, -2.5, -58.9, 0.5));
-        add("garra: jugar", 1200, () -> ArcadeClient.openClaw(CLAW));
+        // ---- garra: el personaje camina a la palanca y la cámara se pone detrás de su hombro
+        photo("garra_cerca", 1200, () -> look(-3.0, -60, 3.0, -3.5, -58.9, 0.5));
+        add("garra: jugar", 2500, () -> ArcadeClient.openClaw(CLAW));
         add("garra: empezó", 100, () -> {
             ClawBE c = be(CLAW, ClawBE.class);
             check(c != null && c.phase() == ClawBE.MOVE, "la garra está esperando que la muevas (fase " + (c == null ? -1 : c.phase()) + ")");
+            var pl = Minecraft.getInstance().player;
+            double d = Math.hypot(pl.getX() - (CLAW.getX() + 0.5), pl.getZ() - (CLAW.getZ() + 0.5 + ClawView.STAND_Z));
+            check(d < 0.3, String.format(java.util.Locale.ROOT, "el personaje caminó hasta los controles (a %.2f)", d));
         });
-        add("garra: shot hud", 300, () -> shot("garra_pantalla"));
-        add("garra: mover", 1400, () -> CasinoNet.sendToServer(new ArcadePacket(ArcadePacket.CLAW_INPUT, CLAW, ClawBE.IN_D | ClawBE.IN_W)));
-        add("garra: parar", 300, () -> CasinoNet.sendToServer(new ArcadePacket(ArcadePacket.CLAW_INPUT, CLAW, 0)));
+        add("garra: foto cámara", 300, () -> shot("garra_camara"));
+        add("garra: palanca", 1600, () -> ClawScreen.test(1F, -0.8F));
         add("garra: se movió", 300, () -> {
             ClawBE c = be(CLAW, ClawBE.class);
-            check(c.x > -0.2F && c.z < 0.2F, String.format(java.util.Locale.ROOT, "la garra se movió a la derecha y al fondo (%.2f, %.2f)", c.x, c.z));
-            shot("garra_movida");
+            check(c.x > -0.2F && c.z < 0.2F, String.format(java.util.Locale.ROOT, "la palanca movió la garra a la derecha y al fondo (%.2f, %.2f)", c.x, c.z));
+            shot("garra_palanca");
         });
-        add("garra: bajar", 700, () -> CasinoNet.sendToServer(new ArcadePacket(ArcadePacket.CLAW_DROP, CLAW, 0)));
+        add("garra: palanca izquierda", 800, () -> ClawScreen.test(-1F, 0F));
+        add("garra: foto izquierda", 300, () -> {
+            shot("garra_palanca_izq");
+            ClawScreen.test(0F, 0F);
+        });
+        add("garra: botón", 250, () -> CasinoNet.sendToServer(new ArcadePacket(ArcadePacket.CLAW_DROP, CLAW, 0)));
+        add("garra: foto botón", 500, () -> shot("garra_boton"));
         add("garra: bajando", 300, () -> shot("garra_bajando"));
         add("garra: espera", 1300, () -> {
         });
         add("garra: subiendo", 300, () -> shot("garra_subiendo"));
-        add("garra: espera fin", 3500, () -> {
-        });
+        add("garra: espera fin", 4500, () -> ClawScreen.test(Float.NaN, Float.NaN));
         add("garra: terminó", 300, () -> {
             ClawBE c = be(CLAW, ClawBE.class);
             check(c.phase() == ClawBE.IDLE || c.phase() == ClawBE.RELEASE, "la garra terminó su vuelta (fase " + c.phase() + ")");
             shot("garra_fin");
             ClientHooks.open(null);
         });
-        // ---- empuja-monedas
-        photo("empuja_mesa", 1200, () -> look(-0.5, -60, 2.0, -0.5, -59.2, 0.4));
-        add("empuja: echar monedas", 4000, () -> onServer(p -> {
+        add("garra: cámara de vuelta", 1500, () -> {
+        });
+        photo("garra_otro_lado", 300, () -> look(-1.8, -60, 2.2, -3.5, -59.0, 1.2));
+        // ---- empuja-monedas de dos pisos
+        photo("empuja_mesa", 1200, () -> look(-1.5, -60, 2.0, -1.5, -59.2, 0.3));
+        add("empuja: echar monedas", 700, () -> onServer(p -> {
             PusherBE b = (PusherBE) p.level().getBlockEntity(PUSHER);
-            for (int i = 0; i < 12; i++) {
+            for (int i = 0; i < 10; i++) {
                 b.insert(p);
             }
         }));
+        add("empuja: foto péndulo", 300, () -> {
+            check(be(PUSHER, PusherBE.class).sim.fn > 0, "hay monedas bajando por el péndulo (" + be(PUSHER, PusherBE.class).sim.fn + ")");
+            shot("empuja_pendulo");
+        });
+        add("empuja: espera", 3500, () -> {
+        });
         add("empuja: foto", 300, () -> shot("empuja_monedas"));
-        photo("empuja_frente", 300, () -> look(-0.5, -60, 3.2, -0.5, -58.6, 0.5));
-        // ---- pachinko
-        add("pachinko: comprar", 800, () -> CasinoNet.sendToServer(new ArcadePacket(ArcadePacket.PACHINKO_BUY, PACH, 3)));
-        photo("pachinko_tablero", 800, () -> look(1.5, -60, 2.6, 1.5, -58.9, 0.5));
-        for (int i = 0; i < 10; i++) {
-            final int k = i;
-            add("pachinko: lanzar " + i, 450, () -> CasinoNet.sendToServer(new ArcadePacket(ArcadePacket.PACHINKO_FIRE, PACH, 350 + k * 30)));
-        }
-        add("pachinko: bolitas", 300, () -> {
-            PachinkoBE b = be(PACH, PachinkoBE.class);
-            check(!b.balls.isEmpty(), "hay bolitas en el tablero (" + b.balls.size() + ")");
-            shot("pachinko_bolitas");
+        add("empuja: BONUS", 1200, () -> onServer(p -> ((PusherBE) p.level().getBlockEntity(PUSHER)).debugBonus(15)));
+        add("empuja: foto pantalla", 300, () -> shot("empuja_bonus_girando"));
+        add("empuja: espera premio", 2600, () -> {
         });
-        add("pachinko: panel", 1200, () -> ArcadeClient.openPachinko(PACH));
-        add("pachinko: foto panel", 300, () -> {
-            shot("pachinko_panel");
-            ClientHooks.open(null);
-        });
-        add("pachinko: fiebre", 1500, () -> onServer(p -> {
-            PachinkoBE b = (PachinkoBE) p.level().getBlockEntity(PACH);
-            b.debugFever();
-        }));
-        add("pachinko: foto fiebre", 300, () -> shot("pachinko_fiebre"));
-        // ---- carrera de patos
-        photo("patos_apuestas", 1200, () -> look(3.5, -60, 2.6, 3.5, -58.6, 0.5));
+        add("empuja: foto lluvia", 300, () -> shot("empuja_bonus_lluvia"));
+        photo("empuja_frente", 2500, () -> look(-1.5, -60, 3.0, -1.5, -59.3, 0.5));
+        photo("empuja_arriba", 300, () -> look(-1.5, -59.2, 1.3, -1.5, -59.2, 0.1));
+        // ---- carrera de patos (feria, 3 de ancho)
+        photo("patos_apuestas", 1200, () -> look(2.5, -60, 3.8, 2.5, -59.0, 0.5));
+        photo("patos_botones", 300, () -> look(1.6, -60, 1.9, 1.2, -59.4, 0.6));
         add("patos: pantalla", 1200, () -> ArcadeClient.openDucks(DUCKS));
         add("patos: foto pantalla", 300, () -> shot("patos_pantalla_apuesta"));
         add("patos: apostar", 900, () -> {
-            CasinoNet.sendToServer(new ArcadePacket(ArcadePacket.DUCK_BET, DUCKS, 2));
             ClientHooks.open(null);
+            onServer(p -> {
+                DuckRaceBE d = (DuckRaceBE) p.level().getBlockEntity(DUCKS);
+                d.bet(p, 2, 3);
+                d.bet(p, 4, 1);
+            });
+        });
+        add("patos: apostó", 300, () -> {
+            DuckRaceBE d = be(DUCKS, DuckRaceBE.class);
+            check(d.totals()[2] == 3, "la apuesta al pato 3 quedó (" + d.totals()[2] + " monedas)");
+            shot("patos_apostado");
         });
         add("patos: arrancar", 4000, () -> onServer(p -> ((DuckRaceBE) p.level().getBlockEntity(DUCKS)).debugStart()));
         add("patos: foto carrera", 300, () -> {
@@ -277,6 +294,7 @@ public final class ArcadeAutoTest {
             check(d.phase() == DuckRaceBE.RACE, "los patos están corriendo (fase " + d.phase() + ")");
             shot("patos_carrera");
         });
+        photo("patos_carrera_cerca", 2500, () -> look(2.0, -60, 1.9, 2.8, -59.2, 0.4));
         add("patos: esperar", 100, () -> waitUntil = System.currentTimeMillis() + 30000);
         add("patos: hasta el resultado", 300, () -> {
             DuckRaceBE d = be(DUCKS, DuckRaceBE.class);
@@ -285,9 +303,10 @@ public final class ArcadeAutoTest {
                 return;
             }
             check(d.phase() == DuckRaceBE.RESULT, "la carrera terminó (fase " + d.phase() + ")");
-            shot("patos_resultado");
+            look(2.5, -60, 3.8, 2.5, -59.0, 0.5);
         });
-        photo("fila_final", 1500, () -> look(0.5, -60, 5.0, 0.5, -59, 0.5));
+        add("patos: foto resultado", 300, () -> shot("patos_resultado"));
+        photo("fila_final", 1500, () -> look(-0.5, -60, 6.0, -0.5, -59, 0.5));
         add("fin", 3000, () -> log("AUTOTEST_FIN fallos=" + fails));
         add("cerrar", 1000, () -> Minecraft.getInstance().stop());
     }

@@ -45,9 +45,11 @@ public final class ClientModEvents {
         e.registerEntityRenderer(com.casino.west.WestReg.BULL_RIDE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         e.registerBlockEntityRenderer(com.casino.arcade.ArcadeReg.CLAW_BE.get(), ArcadeRenderers.Claw::new);
         e.registerBlockEntityRenderer(com.casino.arcade.ArcadeReg.PUSHER_BE.get(), ArcadeRenderers.Pusher::new);
-        e.registerBlockEntityRenderer(com.casino.arcade.ArcadeReg.PACHINKO_BE.get(), ArcadeRenderers.Pachinko::new);
         e.registerBlockEntityRenderer(com.casino.arcade.ArcadeReg.DUCKS_BE.get(), ArcadeRenderers.Ducks::new);
         ArcadeAutoTest.start();
+        //#if MC < 1.21.2
+        ClawView.initPose();
+        //#endif
         e.registerEntityRenderer(ModEntities.DEALER.get(), DealerRenderer::new);
         e.registerEntityRenderer(com.casino.registry.ModDecor.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
     }

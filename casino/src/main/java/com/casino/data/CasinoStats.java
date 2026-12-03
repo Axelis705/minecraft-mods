@@ -37,9 +37,23 @@ public final class CasinoStats extends SavedData {
     /** Juegos de la sala recreativa (casino Divertido). */
     public static final int CLAW = 12;
     public static final int PUSHER = 13;
-    public static final int PACHINKO = 14;
+    /** 14 era el pachinko (se quitó); el número queda libre para no mezclar récords viejos. */
     public static final int DUCKS = 15;
     public static final int GAMES = 16;
+    /** Números de juegos que ya no existen (no se muestran en la pantalla de récords). */
+    public static final int RETIRED = 14;
+
+    /** Los juegos que se muestran en la pantalla de récords. */
+    public static int[] shownGames() {
+        int[] a = new int[GAMES - 1];
+        int k = 0;
+        for (int i = 0; i < GAMES; i++) {
+            if (i != RETIRED) {
+                a[k++] = i;
+            }
+        }
+        return a;
+    }
     /** Los juegos que cuentan para el logro "probar todos" (los del principio; los nuevos no lo quitan a quien ya lo tiene). */
     public static final int CLASSIC = 7;
     public static final int CLASSIC_MASK = (1 << CLASSIC) - 1;
