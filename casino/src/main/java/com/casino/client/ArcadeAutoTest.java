@@ -168,6 +168,8 @@ public final class ArcadeAutoTest {
         };
         //#if MC >= 26.3
         //$$ Screenshot.takeScreenshot(Minecraft.getInstance().gameRenderer.mainRenderTarget(), save);
+        //#elif MC >= 26.2
+        //$$ log("sin foto en 26.2: " + name); // (la prueba con cliente no corre en 26.2)
         //#elif MC >= 1.21.5
         //$$ Screenshot.takeScreenshot(Minecraft.getInstance().getMainRenderTarget(), save);
         //#else
