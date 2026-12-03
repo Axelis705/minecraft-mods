@@ -70,6 +70,9 @@ public final class ArcadeAutoTest {
 
     private static void tick() {
         Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null && mc.screen != null) {
+            skipWarning(mc.screen);
+        }
         if (mc.player == null || mc.level == null || mc.getSingleplayerServer() == null) {
             return;
         }
@@ -93,6 +96,43 @@ public final class ArcadeAutoTest {
             Casino.LOGGER.error("AUTOTEST", e);
         }
         next = System.currentTimeMillis() + s.pause;
+    }
+
+    private static long warnedAt;
+
+    /**
+     * Desde 1.21 el mundo de prueba (con las estructuras del casino) abre con el aviso de "ajustes experimentales" y se queda ahí:
+     * se aprieta "Sé lo que hago" (se busca el botón por su texto traducible y se aprieta por reflexión: cambia entre versiones).
+     */
+    private static void skipWarning(net.minecraft.client.gui.screens.Screen screen) {
+        long now = System.currentTimeMillis();
+        if (now - warnedAt < 1000) {
+            return;
+        }
+        warnedAt = now;
+        for (Object o : screen.children()) {
+            if (!(o instanceof net.minecraft.client.gui.components.AbstractWidget w)) {
+                continue;
+            }
+            if (!(w.getMessage().getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents tc)
+                    || !"selectWorld.backupJoinSkipButton".equals(tc.getKey())) {
+                continue;
+            }
+            for (Class<?> c = w.getClass(); c != null; c = c.getSuperclass()) {
+                for (java.lang.reflect.Method m : c.getDeclaredMethods()) {
+                    if (m.getName().equals("onPress") && m.getParameterCount() <= 1) {
+                        try {
+                            m.setAccessible(true);
+                            m.invoke(w, m.getParameterCount() == 0 ? new Object[0] : new Object[]{null});
+                            log("aviso de ajustes experimentales: seguir");
+                            return;
+                        } catch (Exception e) {
+                            log("no pude apretar el aviso: " + e);
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private static void add(String name, long wait, Runnable r) {
