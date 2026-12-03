@@ -340,7 +340,9 @@ public final class PruebaHotel {
                     b++;
                 }
             }
-            t.check(b == JuegoHotel.cuantosBotones, "hay " + JuegoHotel.cuantosBotones + " Botones rondando: " + b);
+            // (2-dic) más uno que cuida el piso de la salida
+            int esperados = JuegoHotel.cuantosBotones + (JuegoHotel.hayGuardia() ? 1 : 0);
+            t.check(b == esperados, "hay " + esperados + " Botones rondando: " + b);
         });
         // una pista en la pared
         t.photo("h11_pista", 1500, () -> {

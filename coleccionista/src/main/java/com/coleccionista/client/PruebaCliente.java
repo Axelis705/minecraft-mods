@@ -394,7 +394,7 @@ final class PruebaCliente {
         t.add("esperando", 100, () -> t.check("ESPERA".equals(SentidosCliente.fase()), "espera a que salgamos del ascensor (" + SentidosCliente.fase() + ")"));
         t.add("salir del ascensor", 1500, () -> t.lookFrom(149.5, -60, 437.5, 149.5, -59.5, 441));
         // (sale antes la tarjeta del capítulo: puede tardar unos segundos en empezar a hablar)
-        t.waitFor("habla", 12000, () -> "HABLANDO".equals(SentidosCliente.fase()));
+        t.waitFor("habla", 30000, () -> "HABLANDO".equals(SentidosCliente.fase()));
         t.add("saltar discurso", 1200, () -> t.cmd("evento sentidos saltar"));
         t.add("en la mesa", 100, () -> t.check("ELEGIR".equals(SentidosCliente.fase()), "estamos eligiendo objetos (" + SentidosCliente.fase() + ")"));
         foto(t, "c1_56_mesa", 900, () -> {

@@ -101,6 +101,11 @@ public final class JuegoHotel {
     private static int salida = -1, viajes, llegados;
     /** El Botones que cuida el piso de la salida (no se va a otro piso). */
     private static int botonSalida = -1;
+
+    /** ¿Hay un Botones extra cuidando el piso de la salida? (para la prueba) */
+    public static boolean hayGuardia() {
+        return botonSalida >= 0;
+    }
     private static final Set<Integer> muertes = new HashSet<>();
     private static final Set<Integer> disparadas = new HashSet<>();
     private static final Map<Integer, Integer> puertas = new HashMap<>(), trampasEnt = new HashMap<>(), ratas = new HashMap<>();
