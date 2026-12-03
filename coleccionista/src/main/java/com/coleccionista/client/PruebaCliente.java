@@ -10,6 +10,8 @@ import net.minecraft.nbt.CompoundTag;
  * (la franja y la escena propia), fantasma, panel del organizador, pausa y ganador. Corre con bots: no hace falta nadie más.
  */
 final class PruebaCliente {
+    /** Dónde me dejó el servidor al entrar al cuarto a oscuras de mi equipo. */
+    private static double entradaX = 179.5, entradaZ = 543.5;
     private static final double G = -60;
 
     private PruebaCliente() {
@@ -427,11 +429,16 @@ final class PruebaCliente {
             t.cmd("evento sentidos oscuro " + yo());
         });
         t.add("con farol", 100, () -> {
+            // (3-dic) el cuarto a oscuras es el del circuito de MI equipo (cambia según el ascensor): todo lo que sigue va desde donde
+            // me dejó el servidor, no con coordenadas fijas (antes la prueba me llevaba al cuarto de otro equipo y sus muñecas no asustan)
+            var me = Minecraft.getInstance().player;
+            entradaX = me.getX();
+            entradaZ = me.getZ();
             t.check("OSCURO".equals(SentidosCliente.miEtapa()), "mi equipo va en el cuarto a oscuras (" + SentidosCliente.miEtapa() + ")");
             t.check(Minecraft.getInstance().player.getMainHandItem().is(net.minecraft.world.item.Items.LANTERN), "llevo el farol en la mano");
         });
-        foto(t, "c1_62_oscuro", 1500, () -> t.lookFrom(180.5, -60, 543.5, 171, -59.4, 543.5));
-        foto(t, "c1_62b_rincon", 1500, () -> t.lookFrom(181.5, -60, 543.5, 189, -59.6, 543.2));
+        foto(t, "c1_62_oscuro", 1500, () -> t.lookFrom(entradaX + 1, -60, entradaZ, entradaX - 8.5, -59.4, entradaZ));
+        foto(t, "c1_62b_rincon", 1500, () -> t.lookFrom(entradaX + 2, -60, entradaZ, entradaX + 9.5, -59.6, entradaZ - 0.3));
         // choco con una muñeca: su cara en mi pantalla y todo el equipo de regreso a la entrada del cuarto
         foto(t, "c1_62c_susto", 300, () -> {
             var mc = Minecraft.getInstance();
@@ -454,7 +461,7 @@ final class PruebaCliente {
         });
         t.add("en la entrada", 100, () -> {
             var p = Minecraft.getInstance().player;
-            t.check(Math.abs(p.getZ() - 543.5) < 1.6 && Math.abs(p.getX() - 179.5) < 2.6,
+            t.check(Math.abs(p.getZ() - entradaZ) < 1.6 && Math.abs(p.getX() - entradaX) < 2.6,
                     String.format(java.util.Locale.ROOT, "tras el susto, de vuelta a la entrada del cuarto (%.1f, %.1f)", p.getX(), p.getZ()));
         });
         t.add("a la salida", 1500, () -> {
