@@ -13,6 +13,9 @@ on:
       video:
         description: 'true = en vez de fotos, graba un video de las animaciones (rama videos-celular-<versión>)'
         default: 'false'
+      mod:
+        description: 'Qué mod probar: celular o casino (sala recreativa)'
+        default: 'celular'
 
 jobs:
   preparar:
@@ -44,7 +47,8 @@ jobs:
       matrix:
         include: ${{ fromJson(needs.preparar.outputs.matriz) }}
     env:
-      P: ${{ matrix.mc == '1.20.1' && 'celular' || format('gen/celular-{0}', matrix.mc) }}
+      M: ${{ github.event.inputs.mod || 'celular' }}
+      P: ${{ matrix.mc == '1.20.1' && (github.event.inputs.mod || 'celular') || format('gen/{0}-{1}', github.event.inputs.mod || 'celular', matrix.mc) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -58,7 +62,7 @@ jobs:
           sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils mesa-vulkan-drivers ffmpeg
       - name: Generar el proyecto de ${{ matrix.mc }}
         if: matrix.mc != '1.20.1'
-        run: python3 tools/mkproject.py celular ${{ matrix.mc }} $P
+        run: python3 tools/mkproject.py $M ${{ matrix.mc }} $P
       - name: Mundo plano (lo crea el servidor de prueba)
         run: |
           mkdir -p $P/run
@@ -72,6 +76,8 @@ jobs:
           spawn-animals=false
           spawn-npcs=false
           EOF
+          # el casino trae sus propias pruebas del servidor (construyen casinos enteros): aquí no hacen falta
+          [ "$M" = casino ] && rm -f $P/ci_commands.txt $P/ci_server.properties
           bash tools/boot_server.sh $P
           mkdir -p $P/run/saves
           rm -rf $P/run/saves/prueba
@@ -80,7 +86,7 @@ jobs:
       - name: Opciones del juego y de la prueba
         run: |
           mkdir -p $P/run/celular/musica $P/run/config
-          cp celular/tests/fixtures/tono.mp3 celular/tests/fixtures/tono.lrc $P/run/celular/musica/ || true
+          [ "$M" = celular ] && cp celular/tests/fixtures/tono.mp3 celular/tests/fixtures/tono.lrc $P/run/celular/musica/ || true
           cat > $P/run/options.txt <<'EOF'
           onboardAccessibility:false
           tutorialStep:none
@@ -102,7 +108,7 @@ jobs:
           minecraft {
               runs {
                   client {
-                      property 'celular.autotest', 'true'
+                      property "${System.getenv('M')}.autotest", 'true'
                       property 'celular.autotest.video', '${{ github.event.inputs.video }}'
                       args '--quickPlaySingleplayer', 'prueba', '--width', '1280', '--height', '720'
                   }
@@ -115,7 +121,7 @@ jobs:
           minecraft {
               runs {
                   named('client') {
-                      systemProperty 'celular.autotest', 'true'
+                      systemProperty "${System.getenv('M')}.autotest", 'true'
                       systemProperty 'celular.autotest.video', '${{ github.event.inputs.video }}'
                       args '--quickPlaySingleplayer', 'prueba', '--width', '1280', '--height', '720'
                   }
@@ -185,7 +191,7 @@ jobs:
           tail -400 $P/cliente.log > "$d/cliente_tail.log" 2>/dev/null || true
           cd "$d"
           echo "${{ github.sha }} ${{ matrix.mc }}" > LEEME.txt
-          b="fotos-celular-${{ matrix.mc }}"
+          b="fotos-$M-${{ matrix.mc }}"
           [ "${{ github.event.inputs.video }}" = "true" ] && b="videos-celular-${{ matrix.mc }}"
           git init -q -b "$b"
           git config user.name ci; git config user.email ci@example.com

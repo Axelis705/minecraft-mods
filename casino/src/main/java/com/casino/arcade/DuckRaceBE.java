@@ -130,6 +130,14 @@ public class DuckRaceBE extends ArcadeBE {
         sync();
     }
 
+    /** Para probar (y para el dueño): cierra las apuestas y arranca la carrera ya. */
+    public void debugStart() {
+        if (phase == BET) {
+            level.playSound(null, worldPosition, ModSounds.RACE_BUGLE.get(), SoundSource.BLOCKS, 0.8F, 1.3F);
+            setPhase(RACE);
+        }
+    }
+
     private void setPhase(int ph) {
         phase = ph;
         phaseStart = now();

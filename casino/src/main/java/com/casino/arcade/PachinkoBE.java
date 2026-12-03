@@ -121,6 +121,15 @@ public class PachinkoBE extends ArcadeBE {
         sync();
     }
 
+    /** Para probar: la pantalla saca tres sietes y empieza la fiebre. */
+    public void debugFever() {
+        reels = new int[]{7, 7, 7};
+        reelsAt = now();
+        reelsJackpot = true;
+        feverLeft = PachinkoBoard.FEVER_BALLS;
+        sync();
+    }
+
     @Override
     public void serverTick() {
         if (level == null || balls.isEmpty()) {
