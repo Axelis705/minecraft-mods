@@ -597,6 +597,16 @@ public final class Sentidos {
                     return;
                 }
             }
+            // (3-dic) para revisar en las pruebas: alguien casi encima de una muñeca que no asustó
+            if (now % 40 == 0 && e instanceof ServerPlayer) {
+                for (int[] m : eq.munecas) {
+                    double dx = e.getX() - (o.getX() + m[0] + 0.5), dz = e.getZ() - (o.getZ() + m[1] + 0.5);
+                    if (dx * dx + dz * dz < 4) {
+                        Coleccionista.LOGGER.info("COLECCIONISTA_SENTIDOS cerca muneca equipo={} d={} y={}", eq.k,
+                                String.format(java.util.Locale.ROOT, "%.2f", Math.sqrt(dx * dx + dz * dz)), String.format(java.util.Locale.ROOT, "%.1f", e.getY() - o.getY()));
+                    }
+                }
+            }
         }
         if (todosMas(ents, o, Circuito.Z_OSCURO_FIN)) {
             puerta(s, eq.pre() + "puerta4", true);
@@ -2098,7 +2108,12 @@ public final class Sentidos {
         volver(s, eq, "ck.oscuro");
         avisar(s, eq, MOD + ".sen.oscuro");
         cambio = true;
-        Coleccionista.LOGGER.info("COLECCIONISTA_SENTIDOS oscuro equipo={} (a mano)", eq.k);
+        StringBuilder mm = new StringBuilder();
+        for (int[] m : eq.munecas) {
+            mm.append(' ').append(m[0]).append(',').append(m[1]);
+        }
+        BlockPos o = Complejo.origen(s, "circ_" + eq.k);
+        Coleccionista.LOGGER.info("COLECCIONISTA_SENTIDOS oscuro equipo={} (a mano) origen={} munecas:{}", eq.k, o, mm);
         return true;
     }
 

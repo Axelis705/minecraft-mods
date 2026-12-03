@@ -1247,6 +1247,8 @@ final class PruebaCliente {
         fotosPaso(t, "c3_00b_caja", 775, 15, 8);
         t.add("cap3: entrar al pasillo", 400, () -> t.cmd("tp @a 794.5 -60 451.5 90 0"));
         t.waitFor("cap3: llegando", 15000, () -> "LLEGANDO".equals(CajaCliente.fase()));
+        // (3-dic) la puerta se cierra en el servidor y tarda un momento en llegar: se espera a verla cerrada
+        t.waitFor("se cierran", 4000, () -> !puertaAbierta(773, -60, 438) && !puertaAbierta(791, -60, 451));
         t.add("se cierra detrás", 2500, () -> {
             t.check(!puertaAbierta(773, -60, 438), "se cerró la salida de la mansión");
             t.check(!puertaAbierta(791, -60, 451), "se cerró la puerta de atrás del pasillo");
