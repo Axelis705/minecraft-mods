@@ -17,7 +17,7 @@ Versiones: **1.20.1** (se compila desde la carpeta), **1.21.1, 1.21.4 y 26.3** (
 - Un modelo por carcasa × pantalla (`phone3d/<color>_<app>.json`); la de la llamada usa `base_ear.json` (otra forma de sostenerlo).
 - Cómo se sostiene: `thirdperson_righthand` rotación [0, -50, 90], traslación [-0.5, -1, -1.2], escala 0.45 (la parte de arriba hacia los dedos, la pantalla hacia la palma, inclinado 40°); primera persona abajo a la derecha mirando a la cámara. Todo calculado con `herramientas/sim` (ver su LEEME): simula la cadena del juego (brazo → mano → `display`) y dibuja un jugador de cajas con cada pose.
 - Poses (`PhonePoses.aim`: el brazo apunta a un lado con la palma hacia otro y de ahí salen los ángulos Z·Y·X): escribir (las dos manos delante del pecho, vaivén y pulgares), foto (las dos manos arriba delante de la cara; pantalla de la cámara), llamada (`EAR` = 18, el codo afuera y el celular entre la cabeza y el brazo), linterna (el brazo hacia donde mira). En la simulación la pantalla queda mirando a los ojos al escribir y al tomar foto (0.99 de 1).
-- Haz de la linterna: motitas de luz (`END_ROD`) delante de cualquier jugador cercano que alumbra.
+- Haz de la linterna: desde el 4-dic es un cono de luz con círculo proyectado (ver «Linterna realista»); las motitas `END_ROD` de antes se quitaron.
 
 ## Animaciones de la interfaz (17-nov)
 `client/Anim`: valores que se acercan suave a su objetivo. Interruptores que se deslizan (Ajustes, Notas, Mapa), pestañas con la pastilla que se mueve (Música, Notas), brillo al tocar cualquier botón (`App.drawPress`), burbujas nuevas que suben y aparecen, el saldo de la billetera que cuenta, y el botón de la linterna que se hunde con un resplandor que crece.
@@ -190,6 +190,11 @@ Axelis pidió más realismo en la linterna. Eligió «haz visible + círculo».
 - Prueba con el cliente: pared de piedra de noche, fotos de otro jugador alumbrando (de lado, de frente que encandila, con lluvia) y la
   mía (al piso, a la pared, en tercera persona); comprueba que se dibuja el haz y que hay caras iluminadas (`haz_otro`, `haz_mio`).
 - Protocolo de red 5 (entidad y estado de bloque nuevos: el servidor y los amigos necesitan esta versión).
+- **Resultado**: prueba con el cliente sin fallos en 1.20.1, 1.21.4 y 26.3 (commit `874be74c`; antes también 1.21.1). En las fotos el
+  círculo sale entero en las tres, el brillo que encandila igual de fuerte y el cono suave.
+- **Instalado** en la instancia «test» (juego cerrado: `latest.log` terminaba en «Stopping!»): `celular-1.0.0-mc1.20.1.jar` del commit
+  `874be74c`, 1 233 795 bytes, sha1 `6f054194c2421a7ce58b5f5db140d0c0186fc604`. Junto con `axelis_cocktails` del mismo commit (trae el
+  Core 1.8.0: 2 140 278 bytes, sha1 `ffc0a29657a673ee0065854fc11b4ee0acde653f`).
 
 ## Llamadas y voz
 - `CallManager` (servidor): DIAL → el que recibe ve "Llamada entrante" y su celular **suena de verdad** (lo oyen los de cerca) cada 2.6 s; 30 s sin contestar = llamada perdida. Ocupado, sin celular, desconectado, rechazada: cada una con su mensaje.
