@@ -1318,8 +1318,8 @@
   "casino.claw.won_special": "SPECIAL PRIZE!",
   "casino.claw.won_gold": "GOLDEN CAPSULE!",
   "casino.claw.kind.0": "small capsule",
-  "casino.claw.kind.1": "medium capsule",
-  "casino.claw.kind.2": "big capsule",
+  "casino.claw.kind.1": "teddy bear",
+  "casino.claw.kind.2": "plush bunny",
   "casino.claw.kind.3": "golden capsule",
   "casino.claw.kind.4": "special prize",
   "casino.claw.title": "CLAW MACHINE",
@@ -1398,5 +1398,6 @@
   "casino.claw.window": "PRIZES",
   "casino.claw.window_win": "PRIZE!",
   "casino.ducks.leading": "In the lead: %s!",
-  "casino.ducks.go": "GO!"
+  "casino.ducks.go": "GO!",
+  "casino.pusher.slot": "COIN"
 }

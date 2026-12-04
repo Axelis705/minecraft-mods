@@ -121,6 +121,50 @@ public final class ArcadeRenderers {
         public Claw(BlockEntityRendererProvider.Context ctx) {
         }
 
+        /**
+         * Peluche hecho de cajas (1 = osito sentado, 2 = conejito), del color dado, con la base en (x, y - rr, z), girado yaw grados.
+         * rr = el radio del premio (el tamaño).
+         */
+        static void plush(VB vb, PoseStack ps, int kind, float x, float y, float z, float rr, float yaw, int c, int lt) {
+            ps.pushPose();
+            ps.translate(x, y - rr, z);
+            ps.mulPose(Axis.YP.rotationDegrees(yaw));
+            float s = rr / 0.07F;
+            ps.scale(s, s, s);
+            PoseStack.Pose p = ps.last();
+            int soft = ArcadeGfx.mix(c, 0xFFFFFFFF, 0.45F), dark = ArcadeGfx.shade(c, 0.78F), black = 0xFF16121C;
+            if (kind == 1) {
+                ArcadeGfx.box(vb, p, -0.035F, 0.0F, -0.03F, 0.035F, 0.06F, 0.03F, c, lt);                 // cuerpo
+                ArcadeGfx.box(vb, p, -0.022F, 0.01F, 0.028F, 0.022F, 0.046F, 0.033F, soft, lt);           // panza
+                ArcadeGfx.box(vb, p, -0.036F, 0.0F, 0.02F, -0.012F, 0.018F, 0.052F, dark, lt);            // patas
+                ArcadeGfx.box(vb, p, 0.012F, 0.0F, 0.02F, 0.036F, 0.018F, 0.052F, dark, lt);
+                ArcadeGfx.box(vb, p, -0.049F, 0.02F, -0.012F, -0.034F, 0.052F, 0.014F, dark, lt);         // brazos
+                ArcadeGfx.box(vb, p, 0.034F, 0.02F, -0.012F, 0.049F, 0.052F, 0.014F, dark, lt);
+                ArcadeGfx.box(vb, p, -0.032F, 0.058F, -0.028F, 0.032F, 0.11F, 0.028F, c, lt);             // cabeza
+                ArcadeGfx.box(vb, p, -0.013F, 0.066F, 0.028F, 0.013F, 0.084F, 0.037F, soft, lt);          // hocico
+                ArcadeGfx.box(vb, p, -0.005F, 0.077F, 0.037F, 0.005F, 0.084F, 0.040F, black, lt);         // nariz
+                ArcadeGfx.box(vb, p, -0.019F, 0.088F, 0.0281F, -0.011F, 0.096F, 0.030F, black, lt);       // ojos
+                ArcadeGfx.box(vb, p, 0.011F, 0.088F, 0.0281F, 0.019F, 0.096F, 0.030F, black, lt);
+                ArcadeGfx.box(vb, p, -0.034F, 0.104F, -0.008F, -0.019F, 0.122F, 0.006F, dark, lt);        // orejas
+                ArcadeGfx.box(vb, p, 0.019F, 0.104F, -0.008F, 0.034F, 0.122F, 0.006F, dark, lt);
+            } else {
+                ArcadeGfx.box(vb, p, -0.032F, 0.0F, -0.028F, 0.032F, 0.055F, 0.028F, c, lt);              // cuerpo
+                ArcadeGfx.box(vb, p, -0.02F, 0.008F, 0.027F, 0.02F, 0.044F, 0.031F, soft, lt);            // panza
+                ArcadeGfx.box(vb, p, -0.031F, 0.0F, 0.018F, -0.008F, 0.013F, 0.048F, soft, lt);           // patas
+                ArcadeGfx.box(vb, p, 0.008F, 0.0F, 0.018F, 0.031F, 0.013F, 0.048F, soft, lt);
+                ArcadeGfx.box(vb, p, -0.011F, 0.012F, -0.040F, 0.011F, 0.034F, -0.028F, 0xFFF8F8F8, lt);  // colita
+                ArcadeGfx.box(vb, p, -0.028F, 0.052F, -0.026F, 0.028F, 0.1F, 0.026F, c, lt);              // cabeza
+                ArcadeGfx.box(vb, p, -0.021F, 0.098F, -0.006F, -0.008F, 0.152F, 0.005F, c, lt);           // orejas largas
+                ArcadeGfx.box(vb, p, 0.008F, 0.098F, -0.006F, 0.021F, 0.152F, 0.005F, c, lt);
+                ArcadeGfx.box(vb, p, -0.018F, 0.104F, 0.005F, -0.011F, 0.146F, 0.0065F, 0xFFFFA8C8, lt);
+                ArcadeGfx.box(vb, p, 0.011F, 0.104F, 0.005F, 0.018F, 0.146F, 0.0065F, 0xFFFFA8C8, lt);
+                ArcadeGfx.box(vb, p, -0.004F, 0.07F, 0.026F, 0.004F, 0.076F, 0.029F, 0xFFFF7FA8, lt);     // nariz
+                ArcadeGfx.box(vb, p, -0.017F, 0.08F, 0.0261F, -0.009F, 0.088F, 0.028F, black, lt);        // ojos
+                ArcadeGfx.box(vb, p, 0.009F, 0.08F, 0.0261F, 0.017F, 0.088F, 0.028F, black, lt);
+            }
+            ps.popPose();
+        }
+
         private static int capsuleColor(ClawBE be, int i) {
             int k = be.kinds[i];
             if (k == ClawRules.GOLD) {
@@ -145,6 +189,13 @@ public final class ArcadeRenderers {
             float t = be.phaseTime(pt);
             float cx = be.px + (be.x - be.px) * pt;
             float cz = be.pz + (be.z - be.pz) * pt;
+            if (ph == ClawBE.IDLE && t > 160) {
+                // modo demostración: si nadie juega, la garra se pasea sola por el foso (solo se ve; vuelve a la boca al jugar)
+                float w = Math.min(1F, (t - 160) / 60F);
+                float tt = gt + pt;
+                cx += (0.24F * (float) Math.sin(tt * 0.019) - cx) * w;
+                cz += (0.18F * (float) Math.sin(tt * 0.031 + 1.3) - cz) * w;
+            }
             int ti = (int) t;
             float drop = ClawRules.drop(ph, ti) + (ClawRules.drop(ph, ti + 1) - ClawRules.drop(ph, ti)) * (t - ti);
             float close = ClawRules.close(ph, (int) t);
@@ -235,7 +286,14 @@ public final class ArcadeRenderers {
                     continue;
                 }
                 int low = be.kinds[i] == ClawRules.GOLD ? 0xFFE8A020 : 0xFFF4F4FA;
-                ArcadeGfx.sphere(vb, p, px, py, pz, rr, col, low, lt, 10);
+                if (be.kinds[i] == ClawRules.MEDIUM || be.kinds[i] == ClawRules.BIG) {
+                    // peluches: osito (mediano) y conejito (grande); colgando de la garra se ladean un poco
+                    float yaw = be.rots[i] + (carried ? (float) Math.sin((gt + pt) * 0.3) * 12 : 0);
+                    plush(vb, ps, be.kinds[i] == ClawRules.MEDIUM ? 1 : 2, px, py, pz, rr, yaw, ArcadeGfx.mix(col, 0xFFFFFFFF, 0.2F), lt);
+                    p = ps.last();
+                } else {
+                    ArcadeGfx.sphere(vb, p, px, py, pz, rr, col, low, lt, 10);
+                }
             }
             // palanca: base, varilla inclinada y bolita roja
             float sx = ClawView.STICK_X, sz = ClawView.STICK_Z, sy = ClawView.SHELF;
@@ -268,7 +326,13 @@ public final class ArcadeRenderers {
                 float py = wy1 - rr + (wy0 + rr + 0.01F - (wy1 - rr)) * f * f + bounce;
                 int c = be.winKind == ClawRules.GOLD ? 0xFFFFC83A : be.winKind == ClawRules.SPECIAL ? 0xFFFFE070
                         : CAPS[Math.floorMod(be.winColorSeed ^ (be.winColorSeed >>> 13), CAPS.length)];
-                ArcadeGfx.sphere(vb, p, ClawRules.CHUTE_X, py, wz - rr - 0.01F, rr, c, be.winKind == ClawRules.GOLD ? 0xFFE8A020 : 0xFFF4F4FA, FULL, 10);
+                if (be.winKind == ClawRules.MEDIUM || be.winKind == ClawRules.BIG) {
+                    plush(vb, ps, be.winKind == ClawRules.MEDIUM ? 1 : 2, ClawRules.CHUTE_X, py, wz - rr - 0.01F, rr, 0,
+                            ArcadeGfx.mix(c, 0xFFFFFFFF, 0.2F), FULL);
+                    p = ps.last();
+                } else {
+                    ArcadeGfx.sphere(vb, p, ClawRules.CHUTE_X, py, wz - rr - 0.01F, rr, c, be.winKind == ClawRules.GOLD ? 0xFFE8A020 : 0xFFF4F4FA, FULL, 10);
+                }
             }
             // pantalla de adentro (al fondo): oscura con luz propia
             ArcadeGfx.front(vb, p, -0.30F, 1.40F, 0.30F, 1.66F, -0.443F, 0xFF0A0A1C, FULL);
@@ -336,6 +400,8 @@ public final class ArcadeRenderers {
     // ================================================================== empuja-monedas de dos pisos
 
     public static final class Pusher extends CasinoBER<PusherBE> {
+        /** La ranura donde entra la moneda (al frente, a la derecha, sobre el vidrio). */
+        static final float SLOT_X = 0.33F, SLOT_Y = 0.79F;
         /** Símbolos de la pantalla del BONUS: 7 (jackpot), estrella (6), signo de pesos (3), diamante (cápsula). */
         static final String[] SYM = {"7", "★", "$", "♦"};
         static final int[] SYM_C = {0xFFFF3050, 0xFFFFE070, 0xFF7CFF5A, 0xFF3FE8FF};
@@ -409,6 +475,9 @@ public final class ArcadeRenderers {
                     ArcadeGfx.sphere(vb, p, f[0], f[1] + PusherSim.CAP_R * 0.8F, f[2], PusherSim.CAP_R * 0.8F, c, 0xFFF4F4FA, lt, 10);
                 }
             }
+            // placa de la ranura de monedas
+            ArcadeGfx.box(vb, p, SLOT_X - 0.055F, SLOT_Y - 0.05F, 0.461F, SLOT_X + 0.055F, SLOT_Y + 0.06F, 0.472F, 0xFFC8CCD8, lt);
+            ArcadeGfx.front(vb, p, SLOT_X - 0.035F, SLOT_Y - 0.006F, SLOT_X + 0.035F, SLOT_Y + 0.006F, 0.4725F, 0xFF06040A, lt);
             // pantalla del BONUS (fondo con luz propia)
             ArcadeGfx.front(vb, p, -0.37F, 1.27F, 0.37F, 1.57F, -0.4045F, 0xFF080818, FULL);
             boolean spinning = gt - be.reelAt < PusherBE.REEL_TICKS + 50;
@@ -444,6 +513,16 @@ public final class ArcadeRenderers {
             }
             for (int k = 0; k < s.fn; k++) {
                 if (s.fcap[k] || (st < s.fs[k])) {
+                    continue;
+                }
+                if (s.fk[k] == PusherSim.CHUTE && st - s.fs[k] < 5) {
+                    // primero se ve entrar por la ranura del frente (luego sale arriba, por el péndulo)
+                    float g = (float) (st - s.fs[k]) / 5F;
+                    ps.pushPose();
+                    ps.translate(SLOT_X, SLOT_Y + 0.02F - g * 0.02F, 0.50F - g * 0.045F);
+                    ps.mulPose(Axis.XP.rotationDegrees(90));
+                    ArcadeGfx.coinTex(cv, ps.last(), rad, th, 0xFFFFFFFF, lt, 14);
+                    ps.popPose();
                     continue;
                 }
                 float[] f = s.fxPos(k, st);
@@ -530,6 +609,7 @@ public final class ArcadeRenderers {
                 }
             }
             tx.add(Component.translatable("casino.arcade.one_coin"), 0, 0.15F, 0.481F, 0.035F, 0xFFFFE070, 0.5F);
+            tx.add(Component.translatable("casino.pusher.slot"), SLOT_X, SLOT_Y + 0.018F, 0.4726F, 0.022F, 0xFF101018, 0.5F);
             tx.flush(ps, d);
             ps.popPose();
         }

@@ -252,6 +252,7 @@ public final class ArcadeAutoTest {
         });
         // ---- garra: el personaje camina a la palanca y la cámara se pone detrás de su hombro
         photo("garra_cerca", 1200, () -> look(-3.0, -60, 3.0, -3.5, -58.9, 0.5));
+        photo("garra_peluches", 300, () -> look(-3.5, -59.25, 1.25, -3.5, -59.05, 0.4));
         add("garra: jugar", 2500, () -> ArcadeClient.openClaw(CLAW));
         add("garra: empezó", 100, () -> {
             ClawBE c = be(CLAW, ClawBE.class);
@@ -296,12 +297,17 @@ public final class ArcadeAutoTest {
         photo("garra_otro_lado", 300, () -> look(-1.8, -60, 2.2, -3.5, -59.0, 1.2));
         // ---- empuja-monedas de dos pisos
         photo("empuja_mesa", 1200, () -> look(-1.5, -60, 2.0, -1.5, -59.2, 0.3));
-        add("empuja: echar monedas", 700, () -> onServer(p -> {
+        add("empuja: mirar la ranura", 900, () -> look(-1.2, -59.8, 1.6, -1.17, -59.2, 0.95));
+        add("empuja: echar monedas", 120, () -> onServer(p -> {
             PusherBE b = (PusherBE) p.level().getBlockEntity(PUSHER);
             for (int i = 0; i < 10; i++) {
                 b.insert(p);
             }
         }));
+        add("empuja: foto ranura", 500, () -> {
+            shot("empuja_ranura");
+            look(-1.5, -60, 2.0, -1.5, -59.2, 0.3);
+        });
         add("empuja: foto péndulo", 300, () -> {
             check(be(PUSHER, PusherBE.class).sim.fn > 0, "hay monedas bajando por el péndulo (" + be(PUSHER, PusherBE.class).sim.fn + ")");
             shot("empuja_pendulo");

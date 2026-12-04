@@ -259,8 +259,12 @@ public class DuckRaceBE extends ArcadeBE {
                     level.playSound(null, worldPosition.above(), ModSounds.GALLERY_QUACK.get(), SoundSource.BLOCKS, 0.35F,
                             0.9F + level.getRandom().nextFloat() * 0.6F);
                 }
+                if (t == 2) {
+                    level.playSound(null, worldPosition.above(), ModSounds.RACE_GATE.get(), SoundSource.BLOCKS, 0.8F, 1.2F);
+                }
                 if (t >= race().raceTicks()) {
                     pay();
+                    level.playSound(null, worldPosition.above(), ModSounds.RACE_CROWD.get(), SoundSource.BLOCKS, 0.9F, 1.1F);
                     setPhase(RESULT);
                 }
             }

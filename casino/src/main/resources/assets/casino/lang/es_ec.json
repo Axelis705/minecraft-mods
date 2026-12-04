@@ -1318,8 +1318,8 @@
   "casino.claw.won_special": "¡PREMIO ESPECIAL!",
   "casino.claw.won_gold": "¡CÁPSULA DORADA!",
   "casino.claw.kind.0": "cápsula chica",
-  "casino.claw.kind.1": "cápsula mediana",
-  "casino.claw.kind.2": "cápsula grande",
+  "casino.claw.kind.1": "osito de peluche",
+  "casino.claw.kind.2": "conejito de peluche",
   "casino.claw.kind.3": "cápsula dorada",
   "casino.claw.kind.4": "premio especial",
   "casino.claw.title": "MÁQUINA DE GARRA",
@@ -1398,5 +1398,6 @@
   "casino.claw.window": "PREMIOS",
   "casino.claw.window_win": "¡PREMIO!",
   "casino.ducks.leading": "¡Adelante: %s!",
-  "casino.ducks.go": "¡YA!"
+  "casino.ducks.go": "¡YA!",
+  "casino.pusher.slot": "MONEDA"
 }
