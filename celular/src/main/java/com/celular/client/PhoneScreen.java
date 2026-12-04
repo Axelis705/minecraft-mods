@@ -330,12 +330,68 @@ public class PhoneScreen extends BaseScreen {
         return room >= 92 ? 3 : room >= 63 ? 2 : room >= 34 ? 1 : 0;
     }
 
+    /** Lo que suena para el widget, el bloqueo y la isla: mis canciones o, si no suenan, la música de la PC (Spotify). */
+    static final class Suena {
+        String title = "", artist = "";
+        int hue;
+        boolean playing, pc;
+
+        void toggle() {
+            if (pc) {
+                PcMusica.orden("pausa");
+                PcMusica.avisarYa();
+            } else {
+                Radio.toggle();
+            }
+        }
+
+        void next() {
+            if (pc) {
+                PcMusica.orden("siguiente");
+                PcMusica.avisarYa();
+            } else {
+                Radio.next();
+            }
+        }
+
+        void cover(G g, int x, int y, int size, int round) {
+            if (pc && PcMusica.hayPortada()) {
+                g.blit(PcMusica.COVER, x, y, size, size, 0, 0, 1, 1, 1, 1);
+            } else {
+                D.cover(g, hue, x, y, size, round);
+            }
+        }
+    }
+
+    static Suena suena() {
+        com.celular.music.Track tr = com.celular.music.MusicPlayer.current;
+        PcMusica.Ahora a = PcMusica.actual();
+        if (tr != null && (com.celular.music.MusicPlayer.playing || a == null || a.status != 4)) {
+            Suena x = new Suena();
+            x.title = tr.title;
+            x.artist = tr.artist;
+            x.hue = tr.hue();
+            x.playing = com.celular.music.MusicPlayer.playing;
+            return x;
+        }
+        if (a != null) {
+            Suena x = new Suena();
+            x.title = a.title;
+            x.artist = a.artist;
+            x.hue = Math.floorMod(a.title.hashCode(), 360);
+            x.playing = a.status == 4;
+            x.pc = true;
+            return x;
+        }
+        return null;
+    }
+
     /** Recuadro del widget (música o clima) entre el reloj y las apps (alto 0 = no se muestra). */
     private int[] widgetRect() {
         int h = header(), gt = gridTop();
         int y0 = h == 3 ? cy0 + 58 : h == 2 ? cy0 + 31 : cy0 + 3;
         int y1 = Math.min(y0 + 40, gt - (h == 3 ? 8 : 6));
-        if (h == 0 || h == 1 && com.celular.music.MusicPlayer.current == null) {
+        if (h == 0 || h == 1 && suena() == null) {
             y1 = y0;
         }
         return new int[]{dx0 + 7, y0, dx1 - 7, y1};
@@ -398,7 +454,7 @@ public class PhoneScreen extends BaseScreen {
             D.fit(g, font, time, cx, cy0 + 20, 3F, 2F, dw() - 10, 0xFFFFFFFF, true, true);
         } else if (hd == 2) {
             midClock(g, font, cx, cy0 + 4, time, date);
-        } else if (hd == 1 && com.celular.music.MusicPlayer.current == null) {
+        } else if (hd == 1 && suena() == null) {
             midClock(g, font, cx, cy0 + 6, time, date);
         }
         drawWidget(g, mx, my, interactive);
@@ -450,11 +506,11 @@ public class PhoneScreen extends BaseScreen {
         D.rr(g, w[0], w[1], w[2], w[3], 9, hov ? 0x70000000 : 0x55000000);
         D.rrLine(g, w[0], w[1], w[2], w[3], 9, 0x30FFFFFF);
         int h = w[3] - w[1];
-        com.celular.music.Track tr = com.celular.music.MusicPlayer.current;
+        Suena tr = suena();
         if (tr != null) {
             // en celulares chicos la portada se achica para dejarle lugar al título
             int cs = Math.min(h - 10, Math.max(14, (w[2] - w[0]) / 5));
-            D.cover(g, tr.hue(), w[0] + 5, w[1] + (h - cs) / 2, cs, 4);
+            tr.cover(g, w[0] + 5, w[1] + (h - cs) / 2, cs, 4);
             int tx = w[0] + cs + 10, tw = w[2] - tx - 34;
             D.fit(g, font, tr.title, tx, w[1] + h / 2 - 9, 1F, 0.7F, tw, 0xFFFFFFFF, false, false);
             g.push();
@@ -463,7 +519,7 @@ public class PhoneScreen extends BaseScreen {
             g.drawString(font, D.cut(font, tr.artist.isEmpty() ? "♪" : tr.artist, (int) (tw / 0.7F)), 0, 0, 0xC0FFFFFF, false);
             g.pop();
             boolean hp = interactive && in(mx, my, w[2] - 32, w[1], w[2] - 17, w[3]), hn = interactive && in(mx, my, w[2] - 17, w[1], w[2], w[3]);
-            D.icon(g, com.celular.music.MusicPlayer.playing ? D.PAUSE : D.PLAY, w[2] - 30, w[1] + h / 2 - 6, 12, hp ? 0xFFFF2D55 : 0xFFFFFFFF);
+            D.icon(g, tr.playing ? D.PAUSE : D.PLAY, w[2] - 30, w[1] + h / 2 - 6, 12, hp ? 0xFFFF2D55 : 0xFFFFFFFF);
             D.icon(g, D.SKIP, w[2] - 15, w[1] + h / 2 - 6, 12, hn ? 0xFFFF2D55 : 0xFFFFFFFF);
             return;
         }
@@ -520,11 +576,11 @@ public class PhoneScreen extends BaseScreen {
             long left = (Notes.timerEnd - now + 999) / 1000;
             y = lockCard(g, font, y, D.APP_NOTES, Component.translatable("celular.lock.timer", String.format(java.util.Locale.ROOT, "%d:%02d", left / 60, left % 60)));
         }
-        com.celular.music.Track tr = com.celular.music.MusicPlayer.current;
+        Suena tr = suena();
         if (tr != null) {
             int x0 = dx0 + 7, x1 = dx1 - 7, y1 = y + 30;
             D.rr(g, x0, y, x1, y1, 8, 0x70000000);
-            D.cover(g, tr.hue(), x0 + 4, y + 4, 22, 4);
+            tr.cover(g, x0 + 4, y + 4, 22, 4);
             g.drawString(font, D.cut(font, tr.title, x1 - x0 - 64), x0 + 30, y + 6, 0xFFFFFFFF, false);
             g.push();
             g.translate(x0 + 30, y + 17, 0);
@@ -532,7 +588,7 @@ public class PhoneScreen extends BaseScreen {
             g.drawString(font, D.cut(font, tr.artist, (int) ((x1 - x0 - 64) / 0.7F)), 0, 0, 0xC0FFFFFF, false);
             g.pop();
             boolean hp = in(mx, my, x1 - 32, y, x1 - 17, y1), hn = in(mx, my, x1 - 17, y, x1, y1);
-            D.icon(g, com.celular.music.MusicPlayer.playing ? D.PAUSE : D.PLAY, x1 - 30, y + 9, 12, hp ? 0xFFFF2D55 : 0xFFFFFFFF);
+            D.icon(g, tr.playing ? D.PAUSE : D.PLAY, x1 - 30, y + 9, 12, hp ? 0xFFFF2D55 : 0xFFFFFFFF);
             D.icon(g, D.SKIP, x1 - 15, y + 9, 12, hn ? 0xFFFF2D55 : 0xFFFFFFFF);
         }
         // "desliza para abrir" que sube y baja
@@ -568,19 +624,20 @@ public class PhoneScreen extends BaseScreen {
 
     /** ¿El clic en la pantalla de bloqueo fue en los botones de la música? (no desbloquea) */
     private boolean lockMusicClick(double x, double y) {
-        if (com.celular.music.MusicPlayer.current == null) {
+        Suena sn = suena();
+        if (sn == null) {
             return false;
         }
         int yy = cy0 + 74 + (ClientHooks.badgeCalls > 0 ? 24 : 0) + (ClientHooks.badgeInsta > 0 ? 24 : 0) + (Chats.badge > 0 ? 24 : 0)
                 + (Notes.timerEnd > System.currentTimeMillis() ? 24 : 0);
         int x1 = dx1 - 7;
         if (in(x, y, x1 - 32, yy, x1 - 17, yy + 30)) {
-            Radio.toggle();
+            sn.toggle();
             ClientHooks.tap();
             return true;
         }
         if (in(x, y, x1 - 17, yy, x1, yy + 30)) {
-            Radio.next();
+            sn.next();
             ClientHooks.tap();
             return true;
         }
@@ -594,6 +651,15 @@ public class PhoneScreen extends BaseScreen {
         long now = System.currentTimeMillis();
         Font font = Minecraft.getInstance().font;
         float open = D.easeOut((now - openedAt) / 320F);
+        if (closingAt != 0) {
+            float c = (now - closingAt) / 190F;
+            if (c >= 1F) {
+                closingAt = 0;
+                super.onClose();
+                return;
+            }
+            open = Math.min(open, 1F - c * c);
+        }
         int slide = Math.round((1 - open) * (height - py + 10));
         g.fillGradient(0, 0, width, height, D.alpha(0x70000000, open), D.alpha(0xA0000000, open));
         g.push();
@@ -714,16 +780,22 @@ public class PhoneScreen extends BaseScreen {
             g.scale(0.75F, 0.75F, 1);
             g.drawString(font, s, 0, 0, 0xFF30D158, false);
             g.pop();
-        } else if (com.celular.music.MusicPlayer.current != null && com.celular.music.MusicPlayer.playing) {
-            // la isla muestra la canción: portada a la izquierda y barritas a la derecha
-            com.celular.music.Track tr = com.celular.music.MusicPlayer.current;
+        } else if (suena() != null && suena().playing) {
+            // la isla muestra la canción: portada a la izquierda y barritas a la derecha (las de la PC se mueven solas)
+            Suena tr = suena();
             D.rr(g, cx - 22, dy0 + 2, cx + 22, dy0 + 11, 4, 0xFF000000);
-            D.rr(g, cx - 20, dy0 + 3, cx - 13, dy0 + 10, 2, D.hsv(tr.hue(), 0.65F, 0.95F));
-            float[] lv = com.celular.music.MusicPlayer.levels();
+            if (tr.pc && PcMusica.hayPortada()) {
+                g.blit(PcMusica.COVER, cx - 20, dy0 + 3, 7, 7, 0, 0, 1, 1, 1, 1);
+            } else {
+                D.rr(g, cx - 20, dy0 + 3, cx - 13, dy0 + 10, 2, D.hsv(tr.hue, 0.65F, 0.95F));
+            }
+            float[] lv = tr.pc ? null : com.celular.music.MusicPlayer.levels();
+            double tt = System.currentTimeMillis() / 1000.0;
             for (int i = 0; i < 4; i++) {
-                float v = lv == null ? 0.2F : Math.max(0.2F, lv[2 + i * 3]);
+                float v = lv != null ? Math.max(0.2F, lv[2 + i * 3])
+                        : tr.pc ? (float) (0.45 + 0.35 * Math.sin(tt * (5.1 + i * 1.7) + i * 1.3)) : 0.2F;
                 int bh = 1 + (int) (v * 6);
-                g.fill(cx + 10 + i * 3, dy0 + 10 - bh, cx + 12 + i * 3, dy0 + 10, 0xFFFF2D55);
+                g.fill(cx + 10 + i * 3, dy0 + 10 - bh, cx + 12 + i * 3, dy0 + 10, tr.pc ? 0xFF1DB954 : 0xFFFF2D55);
             }
         } else if (Notes.timerEnd > System.currentTimeMillis()) {
             // la isla muestra el temporizador
@@ -748,7 +820,17 @@ public class PhoneScreen extends BaseScreen {
     // ------------------------------------------------------------------ entrada
 
     private boolean busy() {
-        return animApp != null || System.currentTimeMillis() - openedAt < 320;
+        return animApp != null || closingAt != 0 || System.currentTimeMillis() - openedAt < 320;
+    }
+
+    /** Al cerrar, el celular baja (como al abrir, pero al revés) y luego se cierra de verdad. */
+    private long closingAt;
+
+    @Override
+    public void onClose() {
+        if (closingAt == 0) {
+            closingAt = System.currentTimeMillis();
+        }
     }
 
     @Override
@@ -792,14 +874,18 @@ public class PhoneScreen extends BaseScreen {
         }
         int[] w = widgetRect();
         if (w[3] - w[1] >= 26 && in(x, y, w[0], w[1], w[2], w[3])) {
-            if (com.celular.music.MusicPlayer.current != null) {
+            Suena sn = suena();
+            if (sn != null) {
                 if (in(x, y, w[2] - 32, w[1], w[2] - 17, w[3])) {
-                    Radio.toggle();
+                    sn.toggle();
                     ClientHooks.tap();
                 } else if (in(x, y, w[2] - 17, w[1], w[2], w[3])) {
-                    Radio.next();
+                    sn.next();
                     ClientHooks.tap();
                 } else {
+                    if (sn.pc) {
+                        MusicApp.tab = 3;          // la pestaña PC
+                    }
                     openApp("music");
                 }
             } else {

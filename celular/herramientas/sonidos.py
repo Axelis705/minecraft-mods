@@ -136,6 +136,32 @@ def unlock():
     return s
 
 
+def click(at, pitch, vol, seed):
+    """Un clic de botón de plástico: golpecito de ruido agudo + un 'toc' grave muy corto."""
+    n = int(R * 0.025)
+    c = bandpass_noise(n, 2500 * pitch, 9000 * pitch, seed) * env(n, 0.0003, 0.012, 7)
+    c += note(900 * pitch, 0.025, "sine", 0.35) * np.exp(-np.arange(n) / R * 160)
+    return c * vol, at
+
+
+def flash_on():
+    buf = np.zeros(int(R * 0.16))
+    for s, at in (click(0, 1.0, 1.0, 21), click(0.045, 1.25, 0.7, 22)):
+        place(buf, s, at)
+    # un zumbidito muy bajo de la luz que prende
+    x = t(0.09)
+    hum = np.sin(2 * np.pi * 3200 * x) * np.exp(-x * 40) * 0.05
+    place(buf, hum, 0.05)
+    return buf
+
+
+def flash_off():
+    buf = np.zeros(int(R * 0.12))
+    for s, at in (click(0, 0.85, 1.0, 23), click(0.04, 0.7, 0.55, 24)):
+        place(buf, s, at)
+    return buf
+
+
 # ---------------------------------------------------------------- botonera de DJ (Jam)
 
 def saw(freq, x):
@@ -195,7 +221,8 @@ def dj_drop():
 
 
 SOUNDS = {"shutter": shutter, "ringtone": ringtone, "ringback": ringback, "notify": notify, "like": like, "hangup": hangup,
-          "tap": tap, "unlock": unlock, "dj_horn": dj_horn, "dj_scratch": dj_scratch, "dj_claps": dj_claps, "dj_drop": dj_drop}
+          "tap": tap, "unlock": unlock, "dj_horn": dj_horn, "dj_scratch": dj_scratch, "dj_claps": dj_claps, "dj_drop": dj_drop,
+          "flash_on": flash_on, "flash_off": flash_off}
 
 
 def main():

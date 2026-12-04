@@ -164,19 +164,19 @@ public final class NombreLimpio {
         }
     }
 
-    /** Texto para buscar todo junto (lo que se pone en la caja de "Buscar otra letra"). */
+    /** Texto para buscar todo junto (lo que se pone en la caja de "Buscar otra letra"): "artista título", ya limpios. */
     public static String consulta(String titulo, String artista, String archivo) {
-        List<String[]> v = variantes(titulo, artista, archivo);
-        String[] best = v.size() > 2 ? v.get(2) : v.isEmpty() ? new String[]{titulo == null ? "" : titulo, ""} : v.get(v.size() - 1);
-        // la tercera es la limpia (título y artista limpios); si no hay, la última
-        for (String[] x : v) {
-            if (!x[1].isEmpty()) {
-                best = x;
-                if (!x[0].equals(titulo) || !x[1].equals(artista)) {
-                    break;
-                }
-            }
+        String ti = titulo == null ? "" : titulo.trim(), ar = artista == null ? "" : artista.trim();
+        String[] pt = partir(ti);
+        boolean dentro = !pt[1].isEmpty() && (ar.isEmpty() || pt[1].equalsIgnoreCase(ar) || ar.toLowerCase(Locale.ROOT).contains("topic"));
+        String cti = limpiar(dentro ? pt[0] : ti, false);
+        String car = limpiar(ar.isEmpty() || ar.toLowerCase(Locale.ROOT).endsWith("topic") ? pt[1] : ar, false)
+                .replaceAll("(?i)\\s*-\\s*topic$|vevo$", "").trim();
+        if (cti.isEmpty() && archivo != null) {
+            String[] pa = partir(archivo);
+            cti = pa[0];
+            car = pa[1];
         }
-        return (principal(best[1]) + " " + sinFeat(best[0], false)).trim();
+        return (principal(car) + " " + sinFeat(cti, false)).trim();
     }
 }

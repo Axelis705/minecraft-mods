@@ -56,6 +56,10 @@ public final class CelularReg {
     public static final RegistryObject<net.minecraft.world.level.block.Block> FLASH_LIGHT = BLOCKS.register("flash_light",
             () -> new FlashLightBlock(Reg.block("flash_light").noCollission().replaceable().noLootTable().randomTicks()
                     .lightLevel(st -> 15)));
+    /** La luz suave de la linterna, unos pasos delante de quien alumbra. */
+    public static final RegistryObject<net.minecraft.world.level.block.Block> FLASH_GLOW = BLOCKS.register("flash_glow",
+            () -> new FlashLightBlock(Reg.block("flash_glow").noCollission().replaceable().noLootTable().randomTicks()
+                    .lightLevel(st -> 10)));
 
     public static final RegistryObject<SoundEvent> SHUTTER = sound("shutter");
     public static final RegistryObject<SoundEvent> RINGTONE = sound("ringtone");
@@ -65,6 +69,8 @@ public final class CelularReg {
     public static final RegistryObject<SoundEvent> HANGUP = sound("hangup");
     public static final RegistryObject<SoundEvent> TAP = sound("tap");
     public static final RegistryObject<SoundEvent> UNLOCK = sound("unlock");
+    public static final RegistryObject<SoundEvent> FLASH_ON = sound("flash_on");
+    public static final RegistryObject<SoundEvent> FLASH_OFF = sound("flash_off");
     /** Botonera de DJ del Jam: bocina, scratch, aplausos y bajo. */
     public static final List<RegistryObject<SoundEvent>> DJ = List.of(sound("dj_horn"), sound("dj_scratch"), sound("dj_claps"), sound("dj_drop"));
 

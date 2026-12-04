@@ -14,6 +14,8 @@ import net.minecraft.network.chat.Component;
 public final class Flash {
     /** Linterna encendida. */
     public static boolean on;
+    /** Cuándo se prendió (para el parpadeo al prender). */
+    static long onAt;
     private static int sent = -1;
 
     private Flash() {
@@ -35,7 +37,10 @@ public final class Flash {
             return;
         }
         on = !on;
-        ClientHooks.tap();
+        if (on) {
+            onAt = System.currentTimeMillis();
+        }
+        ClientHooks.play(on ? com.celular.CelularReg.FLASH_ON.get() : com.celular.CelularReg.FLASH_OFF.get(), 1.0F, 0.5F);
     }
 
     /** La pantalla que debe verse ahora en mi celular. */
@@ -61,6 +66,7 @@ public final class Flash {
         ClientHooks.putAwayIfClosed();
         if (on && !inHand(mc) && !(ClientHooks.screen() instanceof PhoneScreen)) {
             on = false;                                    // soltó el celular (o lo cambió de mano a la barra)
+            ClientHooks.play(com.celular.CelularReg.FLASH_OFF.get(), 1.0F, 0.5F);
             com.celular.plat.Plat.msg(mc.player, Component.translatable("celular.flash.off_msg"), true);
         }
         beams(mc);
@@ -106,5 +112,48 @@ public final class Flash {
     static void reset() {
         on = false;
         sent = -1;
+    }
+
+    // ------------------------------------------------------------------ cómo se ve en primera persona
+
+    private static final net.minecraft.resources.ResourceLocation DARK = com.celular.plat.Ids.mod("textures/gui/flash_dark.png");
+    private static final net.minecraft.resources.ResourceLocation GLOW = com.celular.plat.Ids.mod("textures/gui/flash_glow.png");
+
+    /**
+     * De noche (o bajo tierra) con la linterna prendida en primera persona: las orillas de la pantalla se oscurecen y el centro tiene
+     * un brillo cálido, como un haz de luz. Al prender parpadea un poquito.
+     */
+    static void hud(com.celular.plat.client.G g, Minecraft mc, int sw, int sh) {
+        boolean want = on && mc.player != null && mc.level != null && mc.options.getCameraType().isFirstPerson() && ClientHooks.screen() == null;
+        float dark = 0;
+        if (want) {
+            net.minecraft.core.BlockPos bp = net.minecraft.core.BlockPos.containing(mc.player.getEyePosition());
+            int sky = mc.level.getBrightness(net.minecraft.world.level.LightLayer.SKY, bp) - mc.level.getSkyDarken();
+            dark = Math.max(0F, Math.min(1F, (10 - sky) / 7F));
+        }
+        float k = Anim.ease("linterna:hud", dark, 7F);
+        long t = System.currentTimeMillis() - onAt;
+        if (want && t < 320) {
+            // parpadeo al prender: luz, nada, luz
+            k *= t < 70 ? 0.9F : t < 140 ? 0.25F : t < 200 ? 1F : 0.85F;
+        }
+        if (k < 0.02F) {
+            return;
+        }
+        int size = (int) (Math.max(sw, sh * 1.78F) * 1.3F);
+        int x = sw / 2 - size / 2, y = sh / 2 - size / 2;
+        int a = (int) (k * 0.6F * 255);
+        g.blitTint(DARK, x, y, size, size, 0, 0, 128, 128, 128, 128, a << 24 | 0xFFFFFF);
+        if (y > 0) {
+            g.fill(0, 0, sw, y, a << 24);
+            g.fill(0, y + size, sw, sh, a << 24);
+        }
+        if (x > 0) {
+            g.fill(0, 0, x, sh, a << 24);
+            g.fill(x + size, 0, sw, sh, a << 24);
+        }
+        int gs = (int) (size * 0.55F);
+        int ga = (int) (k * 0.13F * 255);
+        g.blitTint(GLOW, sw / 2 - gs / 2, sh / 2 - gs / 2, gs, gs, 0, 0, 128, 128, 128, 128, ga << 24 | 0xFFFFFF);
     }
 }

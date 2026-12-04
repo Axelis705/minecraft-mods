@@ -16,6 +16,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.Executors;
@@ -44,6 +45,8 @@ public final class PhoneUse {
     }
 
     private static final Map<UUID, Light> LIGHTS = new HashMap<>();
+    /** La luz suave cerca del jugador (para que también se vea alrededor, no solo el punto lejano). */
+    private static final Map<UUID, Light> GLOWS = new HashMap<>();
     private static final ScheduledExecutorService TIMER = Executors.newSingleThreadScheduledExecutor(r -> {
         Thread t = new Thread(r, "Celular Pantallas");
         t.setDaemon(true);
@@ -184,7 +187,7 @@ public final class PhoneUse {
                 }
             }
         }
-        if (ACTIVE.isEmpty() && LIGHTS.isEmpty() && ticking != null) {
+        if (ACTIVE.isEmpty() && LIGHTS.isEmpty() && GLOWS.isEmpty() && ticking != null) {
             ticking.cancel(false);
             ticking = null;
         }
@@ -194,7 +197,88 @@ public final class PhoneUse {
 
     /** ¿Esta luz la está usando alguna linterna? (las que no, se borran solas). */
     public static boolean lightInUse(Level level, BlockPos pos) {
-        for (Light l : LIGHTS.values()) {
+        for (Map<UUID, Light> m : List.of(LIGHTS, GLOWS)) {
+            for (Light l : m.values()) {
+                if (l.pos.equals(pos) && l.dim == level.dimension()) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean esLuz(BlockState st) {
+        return st.getBlock() == CelularReg.FLASH_LIGHT.get() || st.getBlock() == CelularReg.FLASH_GLOW.get();
+    }
+
+    private static void flash(MinecraftServer s, ServerPlayer p) {
+        ServerLevel level = (ServerLevel) p.level();
+        Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
+        Vec3 end = eye.add(look.scale(FLASH_RANGE));
+        HitResult hit = level.clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+        BlockPos spot = null;
+        double dist = FLASH_RANGE;
+        if (hit.getType() == HitResult.Type.BLOCK) {
+            BlockHitResult bh = (BlockHitResult) hit;
+            // el bloque de aire justo delante de lo que alumbras
+            spot = libre(level, bh.getBlockPos().relative(bh.getDirection()), look, 4);
+            dist = hit.getLocation().distanceTo(eye);
+        }
+        // apuntando al cielo no hay punto que alumbrar: solo la luz de cerca
+        place(s, level, p, LIGHTS, spot, CelularReg.FLASH_LIGHT.get());
+        // luz suave a unos pasos delante (si el punto está lejos); así no se queda oscuro alrededor
+        BlockPos glow = null;
+        if (dist > 6.5) {
+            glow = libre(level, BlockPos.containing(eye.add(look.scale(3.2)).add(0, -0.6, 0)), look, 3);
+            if (glow != null && glow.equals(spot)) {
+                glow = null;
+            }
+        }
+        place(s, level, p, GLOWS, glow, CelularReg.FLASH_GLOW.get());
+    }
+
+    /** Un bloque libre (aire o ya una luz) en {@code b} o un poco más cerca del jugador; null si no hay. */
+    private static BlockPos libre(ServerLevel level, BlockPos b, Vec3 look, int tries) {
+        Vec3 back = look.scale(-1);
+        Vec3 at = Vec3.atCenterOf(b);
+        for (int k = 0; k < tries; k++) {
+            BlockPos c = BlockPos.containing(at.add(back.scale(k)));
+            BlockState st = level.getBlockState(c);
+            if (st.isAir() || esLuz(st)) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    /** Pone (o mueve) una luz de la linterna de este jugador; {@code want} null = apagarla. */
+    private static void place(MinecraftServer s, ServerLevel level, ServerPlayer p, Map<UUID, Light> map, BlockPos want,
+                              net.minecraft.world.level.block.Block block) {
+        Light old = map.get(p.getUUID());
+        if (want == null) {
+            if (old != null) {
+                map.remove(p.getUUID());
+                remove(s, old);
+            }
+            return;
+        }
+        if (old != null && old.pos.equals(want) && old.dim == level.dimension() && level.getBlockState(want).getBlock() == block) {
+            return;                                        // sigue alumbrando lo mismo
+        }
+        map.put(p.getUUID(), new Light(level.dimension(), want));
+        if (old != null) {
+            remove(s, old);
+        }
+        BlockState now = level.getBlockState(want);
+        if (now.isAir() || esLuz(now) && now.getBlock() != block && !lightInUseOther(level, want, map)) {
+            level.setBlock(want, block.defaultBlockState(), 2);
+        }
+    }
+
+    /** ¿Otra luz (del otro tipo) está en ese lugar? (entonces no se pisa). */
+    private static boolean lightInUseOther(Level level, BlockPos pos, Map<UUID, Light> mine) {
+        Map<UUID, Light> other = mine == LIGHTS ? GLOWS : LIGHTS;
+        for (Light l : other.values()) {
             if (l.pos.equals(pos) && l.dim == level.dimension()) {
                 return true;
             }
@@ -202,53 +286,14 @@ public final class PhoneUse {
         return false;
     }
 
-    private static void flash(MinecraftServer s, ServerPlayer p) {
-        ServerLevel level = (ServerLevel) p.level();
-        Vec3 eye = p.getEyePosition();
-        Vec3 end = eye.add(p.getLookAngle().scale(FLASH_RANGE));
-        HitResult hit = level.clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
-        BlockPos target = null;
-        if (hit.getType() == HitResult.Type.BLOCK) {
-            BlockHitResult bh = (BlockHitResult) hit;
-            // el bloque de aire justo delante de lo que alumbras
-            target = bh.getBlockPos().relative(bh.getDirection());
-        } else {
-            target = BlockPos.containing(end);
-        }
-        // si ahí no cabe (agua, plantas, otro bloque), se busca un poco más cerca
-        Vec3 back = p.getLookAngle().scale(-1);
-        Vec3 at = Vec3.atCenterOf(target);
-        BlockPos chosen = null;
-        for (int k = 0; k < 4; k++) {
-            BlockPos b = BlockPos.containing(at.add(back.scale(k)));
-            BlockState st = level.getBlockState(b);
-            if (st.isAir() || st.getBlock() == CelularReg.FLASH_LIGHT.get()) {
-                chosen = b;
-                break;
-            }
-        }
-        Light old = LIGHTS.get(p.getUUID());
-        if (chosen == null) {
-            lightOff(s, p.getUUID());
-            return;
-        }
-        if (old != null && old.pos.equals(chosen) && old.dim == level.dimension()
-                && level.getBlockState(chosen).getBlock() == CelularReg.FLASH_LIGHT.get()) {
-            return;                                        // sigue alumbrando lo mismo
-        }
-        LIGHTS.put(p.getUUID(), new Light(level.dimension(), chosen));
-        if (old != null) {
-            remove(s, old);
-        }
-        if (level.getBlockState(chosen).isAir()) {
-            level.setBlock(chosen, CelularReg.FLASH_LIGHT.get().defaultBlockState(), 2);
-        }
-    }
-
     private static void lightOff(MinecraftServer s, UUID id) {
         Light l = LIGHTS.remove(id);
         if (l != null) {
             remove(s, l);
+        }
+        Light g = GLOWS.remove(id);
+        if (g != null) {
+            remove(s, g);
         }
     }
 
@@ -257,12 +302,14 @@ public final class PhoneUse {
         if (level == null || !level.isLoaded(l.pos)) {
             return;                                        // si no está cargado, se borrará sola cuando vuelva a cargarse
         }
-        for (Light o : LIGHTS.values()) {
-            if (o.pos.equals(l.pos) && o.dim == l.dim) {
-                return;                                    // otra linterna alumbra en el mismo sitio
+        for (Map<UUID, Light> m : List.of(LIGHTS, GLOWS)) {
+            for (Light o : m.values()) {
+                if (o.pos.equals(l.pos) && o.dim == l.dim) {
+                    return;                                // otra linterna alumbra en el mismo sitio
+                }
             }
         }
-        if (level.getBlockState(l.pos).getBlock() == CelularReg.FLASH_LIGHT.get()) {
+        if (esLuz(level.getBlockState(l.pos))) {
             level.setBlock(l.pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
         }
     }
@@ -323,10 +370,13 @@ public final class PhoneUse {
     }
 
     public static void clear(MinecraftServer s) {
-        for (Light l : new ArrayList<>(LIGHTS.values())) {
+        List<Light> all = new ArrayList<>(LIGHTS.values());
+        all.addAll(GLOWS.values());
+        LIGHTS.clear();
+        GLOWS.clear();
+        for (Light l : all) {
             remove(s, l);
         }
-        LIGHTS.clear();
         ACTIVE.clear();
         if (ticking != null) {
             ticking.cancel(false);

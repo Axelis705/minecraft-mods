@@ -1909,6 +1909,25 @@ def speaker_block():
         json.dump({"parent": "celular:block/speaker"}, fh, indent=2)
 
 
+def linterna_hud():
+    """Lo que se ve en primera persona con la linterna de noche: las orillas oscuras y un brillo cálido en medio."""
+    import numpy as np
+    n = 128
+    y, x = np.mgrid[0:n, 0:n]
+    r = np.sqrt((x - n / 2 + 0.5) ** 2 + (y - n / 2 + 0.5) ** 2) / (n / 2)
+
+    def smooth(a, b, v):
+        k = np.clip((v - a) / (b - a), 0, 1)
+        return k * k * (3 - 2 * k)
+    dark = np.zeros((n, n, 4), np.uint8)
+    dark[..., 3] = (smooth(0.30, 0.98, r) * 255).astype(np.uint8)
+    save(Image.fromarray(dark, "RGBA"), "gui/flash_dark.png", blur=True)
+    glow = np.zeros((n, n, 4), np.uint8)
+    glow[..., 0], glow[..., 1], glow[..., 2] = 255, 242, 210
+    glow[..., 3] = (((1 - smooth(0.0, 0.62, r)) ** 1.6) * 255).astype(np.uint8)
+    save(Image.fromarray(glow, "RGBA"), "gui/flash_glow.png", blur=True)
+
+
 def hsv_rgb(h, sat, v):
     import colorsys
     r, g, b = colorsys.hsv_to_rgb((h % 360) / 360.0, sat, v)
@@ -1921,6 +1940,7 @@ def main():
     phone3d()
     headphones()
     speaker_block()
+    linterna_hud()
     apps = [icon_insta(), icon_camera(), icon_gallery(), icon_phone(), icon_patreon(), icon_settings(), icon_music(), icon_weather(),
             icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet(), icon_activity()]
     atlas = Image.new("RGBA", (S * len(apps), S), (0, 0, 0, 0))

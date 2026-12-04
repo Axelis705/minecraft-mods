@@ -62,6 +62,16 @@ public final class SelfTest {
                     lvl.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
                 }
                 bad += check(log, "luz", placed && gone);
+                // la luz suave (10) igual
+                lvl.setBlock(pos, CelularReg.FLASH_GLOW.get().defaultBlockState(), 2);
+                BlockState sg = lvl.getBlockState(pos);
+                boolean gPlaced = sg.getBlock() == CelularReg.FLASH_GLOW.get() && sg.getLightEmission() == 10;
+                sg.randomTick(lvl, pos, lvl.getRandom());
+                boolean gGone = lvl.getBlockState(pos).isAir();
+                if (!gGone) {
+                    lvl.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
+                }
+                bad += check(log, "luz_suave", gPlaced && gGone);
             }
         } catch (Throwable e) {
             bad += check(log, "luz " + e, false);

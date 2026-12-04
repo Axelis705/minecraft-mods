@@ -24,6 +24,8 @@ final class ActivityApp extends App {
     static int metric;
     private boolean editing;
     String selBadge;
+    private int lastTab = -1, tabDir = 1;
+    private long tabAt;
     private final Scroll scroll = new Scroll();
     private int opens;
 
@@ -86,6 +88,7 @@ final class ActivityApp extends App {
             int ti = i;
             hit(sx, y, ex, y + 13, () -> {
                 if (tab != ti) {
+                    tabDir = ti > tab ? 1 : -1;
                     tab = ti;
                     scroll.reset();
                     editing = false;
@@ -93,15 +96,26 @@ final class ActivityApp extends App {
             });
         }
         int ctop = y + 16, bottom = s.cy1;
+        if (tab != lastTab) {
+            lastTab = tab;
+            tabAt = System.currentTimeMillis();
+        }
+        float tk = D.easeOut(Math.min(1F, (System.currentTimeMillis() - tabAt) / 220F));
         Diario d = Actividad.diario();
         LocalDate hoy = LocalDate.now();
         Diario.Dia dia = d.dia(hoy);
         g.scissor(s.dx0, ctop, s.dx1, bottom);
+        g.push();
+        g.translate((1 - tk) * 10 * tabDir, 0, 0);
         int h;
         switch (tab) {
             case 1 -> h = drawWeek(g, d, hoy, mx, my, ctop - scroll.off(), ctop, bottom);
             case 2 -> h = drawBadges(g, d, dia, mx, my, ctop - scroll.off(), ctop, bottom);
             default -> h = drawToday(g, d, dia, hoy, mx, my, ctop - scroll.off(), ctop, bottom);
+        }
+        g.pop();
+        if (tk < 1) {
+            g.fill(s.dx0, ctop, s.dx1, bottom, D.alpha(0xFF000000, (1 - tk) * 0.9F));
         }
         g.noScissor();
         scroll.update(h, bottom - ctop);

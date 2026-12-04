@@ -126,6 +126,9 @@ public class LetrasTest {
         check(limpia && v.size() >= 3, "variantes: incluye la limpia (" + v.size() + " formas)");
         java.util.List<String[]> w = NombreLimpio.variantes("Grupo - Tema", "", "pista7.mp3");
         check(w.size() >= 2 && w.get(1)[0].equals("Tema") && w.get(1)[1].equals("Grupo"), "título con 'Artista - Título' adentro y sin artista");
+        check(NombreLimpio.consulta("Y Ahora", "Vangan", null).equals("Vangan Y Ahora"), "caja: artista y título ya limpios no se voltean ("
+                + NombreLimpio.consulta("Y Ahora", "Vangan", null) + ")");
+        check(NombreLimpio.consulta("", "", "05 - Grupo - Tema (Audio).mp3").equals("Grupo Tema"), "caja: sin etiquetas, del nombre del archivo");
         check(NombreLimpio.consulta("Tema (feat. Otro) [HD]", "Grupo, Otro", null).equals("Grupo Tema"), "texto para la caja de búsqueda: "
                 + NombreLimpio.consulta("Tema (feat. Otro) [HD]", "Grupo, Otro", null));
     }

@@ -70,5 +70,17 @@
       "celular:dj_drop"
     ],
     "subtitle": "subtitles.celular.dj_drop"
+  },
+  "flash_on": {
+    "sounds": [
+      "celular:flash_on"
+    ],
+    "subtitle": "subtitles.celular.flash_on"
+  },
+  "flash_off": {
+    "sounds": [
+      "celular:flash_off"
+    ],
+    "subtitle": "subtitles.celular.flash_off"
   }
 }

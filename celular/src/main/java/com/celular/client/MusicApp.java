@@ -92,6 +92,28 @@ final class MusicApp extends App {
     @Override
     void draw(G g, int mx, int my, float pt) {
         updateBars();
+        // al cambiar de vista (lista, reproductor, letra, buscar, pestaña) la nueva aparece suave
+        String vista = (player ? "p" : "l") + lmode + (pcVista ? "pc" : "") + tab;
+        long now = System.currentTimeMillis();
+        if (!vista.equals(vistaKey)) {
+            vistaKey = vista;
+            vistaAt = now;
+        }
+        float vk = D.easeOut(Math.min(1F, (now - vistaAt) / 200F));
+        g.push();
+        g.translate(0, (1 - vk) * 8, 0);
+        drawVista(g, mx, my);
+        g.pop();
+        if (vk < 1) {
+            int c = player || pcVista ? 0xFF000000 : s.bg();
+            g.fill(s.dx0, s.dy0, s.dx1, s.dy1, D.alpha(c, (1 - vk) * 0.85F));
+        }
+    }
+
+    private String vistaKey = "";
+    private long vistaAt;
+
+    private void drawVista(G g, int mx, int my) {
         if (pcVista) {
             if (PcMusica.actual() == null) {
                 pcVista = false;
@@ -1644,10 +1666,11 @@ final class MusicApp extends App {
                 spinner(g, (s.dx0 + s.dx1) / 2, cy - 10, 0xFFFFFFFF);
                 centered(g, Component.translatable("celular.music.lyrics_searching"), cy + 4, 0xC0FFFFFF);
             } else {
-                D.icon(g, D.LYRICS, (s.dx0 + s.dx1) / 2 - 10, cy - 30, 20, 0x60FFFFFF);
-                centered(g, Component.translatable(eleccion.equals("ninguna") ? "celular.music.lyrics_off" : "celular.music.lyrics_notfound"),
-                        cy - 4, 0xFFFFFFFF, bottom);
-                centeredSmall(g, Component.translatable("celular.music.lyrics_notfound_tip").getString(), cy + 14, 0x90FFFFFF);
+                D.icon(g, D.LYRICS, (s.dx0 + s.dx1) / 2 - 10, cy - 34, 20, 0x60FFFFFF);
+                Component titulo = Component.translatable(eleccion.equals("ninguna") ? "celular.music.lyrics_off" : "celular.music.lyrics_notfound");
+                int lines = f.split(titulo, s.dx1 - s.dx0 - 16).size();
+                centered(g, titulo, cy - 8, 0xFFFFFFFF, bottom);
+                centeredSmall(g, Component.translatable("celular.music.lyrics_notfound_tip").getString(), cy - 8 + lines * 10 + 5, 0x90FFFFFF);
             }
         } else {
             drawRenglones(g, f, le, mx, my, top, bottom);

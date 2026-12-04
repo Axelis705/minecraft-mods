@@ -29,6 +29,12 @@ try {
     })[0]
     $null = [Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager, Windows.Media.Control, ContentType = WindowsRuntime]
     $null = [Windows.Storage.Streams.IRandomAccessStreamWithContentType, Windows.Storage.Streams, ContentType = WindowsRuntime]
+    $null = [Windows.Storage.Streams.IInputStream, Windows.Storage.Streams, ContentType = WindowsRuntime]
+    $null = [Windows.Storage.Streams.DataReader, Windows.Storage.Streams, ContentType = WindowsRuntime]
+    # PowerShell no encuentra AsStreamForRead si se llama directo con un objeto de Windows: se llama por reflexion (como AsTask)
+    $script:asStream = [System.IO.WindowsRuntimeStreamExtensions].GetMethods() | Where-Object {
+        $_.Name -eq 'AsStreamForRead' -and $_.GetParameters().Count -eq 1
+    } | Select-Object -First 1
     $T_MGR = [Windows.Media.Control.GlobalSystemMediaTransportControlsSessionManager]
     $T_PROPS = [Windows.Media.Control.GlobalSystemMediaTransportControlsSessionMediaProperties]
     $T_STREAM = [Windows.Storage.Streams.IRandomAccessStreamWithContentType]
@@ -42,6 +48,27 @@ function Esperar($op, [Type]$t) {
     $task = $script:asTask.MakeGenericMethod($t).Invoke($null, @($op))
     if (-not $task.Wait(5000)) { throw 'tardo demasiado' }
     return $task.Result
+}
+
+function GuardarPortada($ref) {
+    $st = Esperar ($ref.OpenReadAsync()) $T_STREAM
+    try {
+        $net = $script:asStream.Invoke($null, @($st))
+        $ms = New-Object System.IO.MemoryStream
+        $net.CopyTo($ms)
+        $net.Dispose()
+        [IO.File]::WriteAllBytes($portada, $ms.ToArray())
+        return
+    } catch {
+        Log ("portada (stream): " + $_)
+    }
+    # otra forma: leer los bytes con DataReader
+    $size = [uint32]$st.Size
+    $dr = [Windows.Storage.Streams.DataReader]::new($st.GetInputStreamAt(0))
+    $n = Esperar ($dr.LoadAsync($size)) ([uint32])
+    $bytes = New-Object byte[] $n
+    $dr.ReadBytes($bytes)
+    [IO.File]::WriteAllBytes($portada, $bytes)
 }
 
 function Mandar($op) {
@@ -115,15 +142,11 @@ while ($true) {
                 $ultimaClave = $clave
                 $nPortada++
                 try {
-                    if ($null -ne $p.Thumbnail) {
-                        $st = Esperar ($p.Thumbnail.OpenReadAsync()) $T_STREAM
-                        $net = [System.IO.WindowsRuntimeStreamExtensions]::AsStreamForRead($st)
-                        $ms = New-Object System.IO.MemoryStream
-                        $net.CopyTo($ms)
-                        $net.Dispose()
-                        [IO.File]::WriteAllBytes($portada, $ms.ToArray())
-                    } elseif (Test-Path -LiteralPath $portada) {
+                    if (Test-Path -LiteralPath $portada) {
                         Remove-Item -LiteralPath $portada -ErrorAction SilentlyContinue
+                    }
+                    if ($null -ne $p.Thumbnail) {
+                        GuardarPortada $p.Thumbnail
                     }
                 } catch {
                     Log ("portada: " + $_)

@@ -104,12 +104,17 @@ public final class PcMusica {
             Path d = dir();
             Files.createDirectories(d);
             Path ps1 = d.resolve("musica_pc.ps1");
-            try (InputStream in = PcMusica.class.getResourceAsStream("/celular/musica_pc.ps1")) {
-                if (in == null) {
-                    error = "arranque";
-                    return;
+            Path prueba = d.resolve("musica_pc_prueba.ps1");
+            if (Files.isRegularFile(prueba)) {
+                ps1 = prueba;                   // para probar cambios del lector sin compilar el mod (si existe, se usa ese)
+            } else {
+                try (InputStream in = PcMusica.class.getResourceAsStream("/celular/musica_pc.ps1")) {
+                    if (in == null) {
+                        error = "arranque";
+                        return;
+                    }
+                    Files.copy(in, ps1, StandardCopyOption.REPLACE_EXISTING);
                 }
-                Files.copy(in, ps1, StandardCopyOption.REPLACE_EXISTING);
             }
             Files.deleteIfExists(d.resolve("musica_pc_orden.txt"));
             long pid = ProcessHandle.current().pid();
@@ -271,6 +276,7 @@ public final class PcMusica {
     // ------------------------------------------------------------------ cada cuadro
 
     private static long lastShare, lastOff;
+    private static String lastTitle = "";
     private static String lastSig = "";
     private static boolean compartiendo;
 
@@ -286,6 +292,16 @@ public final class PcMusica {
         }
         // la portada: se carga cuando cambia de canción
         Ahora a = actual();
+        if (a != null && !prueba) {
+            String t = a.title + "|" + a.artist;
+            if (!t.equals(lastTitle)) {
+                if (!lastTitle.isEmpty() && Prefs.musicToasts && !(ClientHooks.screen() instanceof PhoneScreen)) {
+                    PhoneHud.toastQuiet(D.APP_MUSIC, "celular.app.music", net.minecraft.network.chat.Component.translatable("celular.pc.now_playing",
+                            a.title, a.artist.isEmpty() ? appNombre(a.app) : a.artist));
+                }
+                lastTitle = t;
+            }
+        }
         if (a != null && a.cover != coverHecha) {
             coverHecha = a.cover;
             hayPortada = false;
