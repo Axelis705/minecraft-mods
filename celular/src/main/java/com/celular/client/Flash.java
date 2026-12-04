@@ -96,8 +96,9 @@ public final class Flash {
             if (!lit || p.distanceToSqr(mc.player) > 48 * 48) {
                 continue;
             }
-            if (p == mc.player && mc.options.getCameraType().isFirstPerson()) {
-                continue;               // la mía en primera persona: las chispas tapaban justo donde miras (la luz ya se ve)
+            if (p == mc.player && (mc.options.getCameraType().isFirstPerson()
+                    || mc.options.getCameraType() == net.minecraft.client.CameraType.THIRD_PERSON_FRONT)) {
+                continue;               // la mía en primera persona (o viéndome de frente): las chispas tapaban la vista
             }
             net.minecraft.world.phys.Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
             double d = 1.2 + RND.nextDouble() * 9.0;

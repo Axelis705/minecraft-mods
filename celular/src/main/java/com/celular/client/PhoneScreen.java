@@ -73,7 +73,7 @@ public class PhoneScreen extends BaseScreen {
         if (openedAt == 0) {
             openedAt = System.currentTimeMillis();
             locked = Prefs.lockScreen && startApp == null && ClientHooks.call.state == CallState.IDLE;
-            if (!locked) {
+            if (!locked && !"home".equals(startApp)) {
                 ClientHooks.play(CelularReg.UNLOCK.get(), 1.0F, 0.4F);
             }
             if (ClientHooks.call.state != CallState.IDLE) {

@@ -508,7 +508,7 @@ public final class LetrasHud {
         Letra.Linea ln = l.lineas.get(i);
         linea = ln.texto;
         double[] ts = l.tiempos(i, MAX_LINEA);
-        int y = sh - 78;
+        int y = sh - 94;                 // encima de los mensajes de la barra de acción y del nombre del objeto
         String pre = f.mia ? "♪ " : "♪ " + f.quien + ": ";
         int total = font.width(pre) + font.width(ln.texto);
         float sc = Math.min(1F, (sw - 20F) / Math.max(1, total));

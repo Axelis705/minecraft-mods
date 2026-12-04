@@ -306,8 +306,8 @@ public class CameraScreen extends BaseScreen {
             toggle();
             return true;
         }
-        if (key == 256) { // escape: de vuelta al celular
-            ClientHooks.open(new PhoneScreen(color, null));
+        if (key == 256) { // escape: de vuelta al inicio del celular (sin volver a bloquearlo)
+            ClientHooks.open(new PhoneScreen(color, "home"));
             return true;
         }
         return super.onKey(key, scan, mods);

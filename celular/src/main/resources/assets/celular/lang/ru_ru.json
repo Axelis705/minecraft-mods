@@ -159,6 +159,7 @@
   "celular.music.lyrics_notfound": "I couldn't find lyrics for this song",
   "celular.music.lyrics_notfound_tip": "Tap «Other lyrics» and type the name, or put a .lrc with the same name next to the song.",
   "celular.music.lyrics_off": "You turned off lyrics for this song",
+  "celular.music.lyrics_off_tip": "Tap «Automatic» to find them again, or «Other lyrics» to pick some.",
   "celular.music.lyrics_off_btn": "No lyrics",
   "celular.music.lyrics_off_done": "Done: this song won't show lyrics",
   "celular.music.lyrics_auto": "Automatic",

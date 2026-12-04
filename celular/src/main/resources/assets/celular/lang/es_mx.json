@@ -158,6 +158,7 @@
   "celular.music.lyrics_notfound": "No encontré la letra de esta canción",
   "celular.music.lyrics_notfound_tip": "Toca «Buscar otra letra» y escribe el nombre, o pon un .lrc con el mismo nombre junto a la canción.",
   "celular.music.lyrics_off": "Le quitaste la letra a esta canción",
+  "celular.music.lyrics_off_tip": "Toca «Automática» para que la vuelva a buscar sola, o «Otra letra» para elegir una.",
   "celular.music.lyrics_off_btn": "Sin letra",
   "celular.music.lyrics_off_done": "Listo: esta canción ya no muestra letra",
   "celular.music.lyrics_auto": "Automática",

@@ -1670,7 +1670,8 @@ final class MusicApp extends App {
                 Component titulo = Component.translatable(eleccion.equals("ninguna") ? "celular.music.lyrics_off" : "celular.music.lyrics_notfound");
                 int lines = f.split(titulo, s.dx1 - s.dx0 - 16).size();
                 centered(g, titulo, cy - 8, 0xFFFFFFFF, bottom);
-                centeredSmall(g, Component.translatable("celular.music.lyrics_notfound_tip").getString(), cy - 8 + lines * 10 + 5, 0x90FFFFFF);
+                centeredSmall(g, Component.translatable(eleccion.equals("ninguna") ? "celular.music.lyrics_off_tip" : "celular.music.lyrics_notfound_tip")
+                        .getString(), cy - 8 + lines * 10 + 5, 0x90FFFFFF);
             }
         } else {
             drawRenglones(g, f, le, mx, my, top, bottom);
