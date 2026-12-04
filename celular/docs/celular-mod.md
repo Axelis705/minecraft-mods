@@ -183,6 +183,10 @@ Axelis pidió más realismo en la linterna. Eligió «haz visible + círculo».
   se quitaron. El viñeteado de primera persona bajó a 0.5.
 - **Luz que se suma**: hasta 1.21.1 `RenderType.eyes`; desde 1.21.2 los "ojos" ya no suman (en 1.21.4 el haz salía negro) y se usa
   `energySwirl` (el brillo del creeper cargado, que dibuja las dos caras: `Draw.LUZ_DOS_CARAS`).
+  Las texturas de luz son **opacas** y la fuerza va solo en el color. Pero ese pincel **escribe profundidad**: con texturas opacas el
+  cono tapaba el círculo (media luna en 26.3) y el brillo que encandila. Por eso desde 1.21.2 se usa `plat/client/LuzTipo`: en 1.21.4
+  un `RenderType` propio (sombreador de los ojos + suma + solo color + sin tapar caras) y en 26.3 una copia del `RenderPipeline` del
+  creeper sin escribir profundidad.
 - Prueba con el cliente: pared de piedra de noche, fotos de otro jugador alumbrando (de lado, de frente que encandila, con lluvia) y la
   mía (al piso, a la pared, en tercera persona); comprueba que se dibuja el haz y que hay caras iluminadas (`haz_otro`, `haz_mio`).
 - Protocolo de red 5 (entidad y estado de bloque nuevos: el servidor y los amigos necesitan esta versión).

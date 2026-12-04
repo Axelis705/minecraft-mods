@@ -221,14 +221,21 @@ cliente: `EfectosCliente.lanzar(...)`. En Blockbench, un cuadro de **partícula*
   del lugar). Campos: `color`, `color2`, `tam`, `tam2` (en el rayo, el alto), `vida`, `gravedad`, `friccion`, `brillo`. Los 10
   efectos del Core se rehicieron con ellas y además alumbran de verdad al lanzarse (`Efectos.luz(id, fuerza, ticks)` para los tuyos).
 - **Resplandor**: de noche o bajo tierra, lo que alumbra (antorcha en la mano, algo en llamas, un blaze) tiene un halo de su color
-  (azul las de alma, naranja las de fuego, que titilan).
+  (azul las de alma, naranja las de fuego, que titilan). También las luces puestas en el mundo cerca de la cámara (antorchas en la
+  pared, faroles, piedra luminosa, velas...; busca con `findBlockLightSources` cada segundo, las 64 más cercanas, sin líquidos).
 - **Efectos de pantalla**: temblor "de cine" (ruido suave, golpe al empezar; los largos retumban), destello que sube en un instante y
   se apaga como una luz de verdad con el centro más fuerte, viñeta con degradado que late un poquito, y **rayos de luz** desde un punto
   del mundo (`Fx.rayos(p, pos, argb, ticks)` / `Fx.rayosCerca(level, pos, radio, argb, ticks)`): se ven cuando el punto está a la vista
   y se apagan suave si algo lo tapa. `/axeliscore efecto rayos`.
-- `Draw.luz(tex)`: pincel de luz que se suma en todas las versiones (hasta 1.21.1 los "ojos"; desde 1.21.2 los ojos ya no suman y se usa
-  el del creeper cargado, que dibuja las dos caras: `Draw.LUZ_DOS_CARAS`). Las texturas de luz van premultiplicadas (el color ya
-  trae la fuerza); se generan con `herramientas/luces.py`.
+- `Draw.luz(tex)`: pincel de luz que se suma **sin escribir profundidad** en todas las versiones (hasta 1.21.1 los "ojos"; desde 1.21.2
+  los ojos ya no suman y el brillo del creeper cargado escribe profundidad, así que un cuadrito de luz tapaba lo de atrás: se usa
+  `plat/client/LuzTipo`, en 26.x una copia del `RenderPipeline` del creeper con `DepthStencilState(..., false)`; dibuja las dos caras:
+  `Draw.LUZ_DOS_CARAS`). En 26.3 de Forge `RenderTypes.eyes` devuelve el tipo del texto (`ForgeRenderTypes.getText`). Las texturas de luz son **opacas** y la fuerza va solo
+  en el color (el pincel del creeper descarta lo casi transparente: con transparencia los halos salían más chicos); se generan con
+  `herramientas/luces.py`. Las que se dibujan en la pantalla (viñeta, destello, rayos, `brillo_pantalla`) sí llevan transparencia.
+- Los efectos (`EfectosCliente`), la música de los jefes y las partículas van con el **tick del cliente** (`CoreClientEvents.tickCliente`):
+  antes los efectos iban con el dibujo de la interfaz y en 1.20.1 con F1 dejaban de salir. Lo que se dibuja en la pantalla (viñeta,
+  destello, rayos) en 1.20.1 sí se esconde con F1, como todo el HUD.
 - La red del Core subió a la versión 2 (mensaje nuevo de rayos).
 
 ## Ejemplos (`Ejemplos`)

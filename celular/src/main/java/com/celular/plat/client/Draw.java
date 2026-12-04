@@ -45,9 +45,9 @@ public final class Draw {
     //$$     batches.clear();
     //$$ }
     //$$
-    //$$ /** Luz que se suma (brilla en la oscuridad). Desde 1.21.2 los "ojos" ya no suman: se usa el brillo del creeper cargado. */
+    //$$ /** Luz que se suma (brilla en la oscuridad) sin escribir profundidad ({@link LuzTipo}). */
     //$$ public VB glow(ResourceLocation tex) {
-    //$$     return rec(RenderTypes.energySwirl(tex, 0F, 0F));
+    //$$     return rec(LuzTipo.get(tex));
     //$$ }
     //#else
     private final MultiBufferSource buf;
@@ -60,19 +60,20 @@ public final class Draw {
     }
 
     /**
-     * Luz que se suma (brilla en la oscuridad). Hasta 1.21.1 con los "ojos"; desde 1.21.2 los ojos ya no suman (se veía negro) y se usa
-     * el brillo del creeper cargado. OJO: pedir el pincel justo antes de usarlo (Minecraft termina el anterior).
+     * Luz que se suma (brilla en la oscuridad) y no tapa lo de atrás. Hasta 1.21.1 con los "ojos"; desde 1.21.2 los ojos ya no suman (se
+     * veía negro) y el brillo del creeper escribe profundidad: se usa {@link LuzTipo}. OJO: pedir el pincel justo antes de usarlo
+     * (Minecraft termina el anterior).
      */
     public VB glow(ResourceLocation tex) {
         //#if MC >= 1.21.2
-        //$$ return new VB(buf.getBuffer(RenderType.energySwirl(tex, 0F, 0F)));
+        //$$ return new VB(buf.getBuffer(LuzTipo.get(tex)));
         //#else
         return new VB(buf.getBuffer(RenderType.eyes(tex)));
         //#endif
     }
     //#endif
 
-    /** ¿El pincel de luz dibuja las dos caras? (el del creeper sí: entonces no hay que repetir cada cuadrito al revés). */
+    /** ¿El pincel de luz dibuja las dos caras? (desde 1.21.2, {@link LuzTipo} sí: entonces no hay que repetir cada cuadrito al revés). */
     public static final boolean LUZ_DOS_CARAS =
             //#if MC >= 1.21.2
             //$$ true;

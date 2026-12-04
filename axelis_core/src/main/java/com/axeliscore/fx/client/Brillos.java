@@ -54,7 +54,7 @@ public final class Brillos {
     private static boolean hayResplandor;
     private static long vacioDesde;
     /** Para las pruebas: partículas vivas y resplandores del último cuadro. */
-    public static int ultimasParticulas, ultimosResplandores;
+    public static int ultimasParticulas, ultimosResplandores, ultimasFuentes;
 
     private Brillos() {
     }
@@ -180,6 +180,7 @@ public final class Brillos {
     /** Las luces puestas en los bloques cercanos (antorchas, faroles, piedra luminosa...), sin los líquidos (la lava sería demasiado). */
     private static void buscarFuentes(Minecraft mc) {
         FUENTES.clear();
+        ultimasFuentes = 0;
         Vec3 cam = Draw.camPos();
         if (oscuridad(mc.level, BlockPos.containing(cam)) < 0.08F) {
             return;
@@ -211,6 +212,7 @@ public final class Brillos {
         }
         todas.sort((a, b) -> Double.compare(BlockPos.of(a[0]).distToCenterSqr(cam), BlockPos.of(b[0]).distToCenterSqr(cam)));
         FUENTES.addAll(todas.subList(0, Math.min(64, todas.size())));
+        ultimasFuentes = FUENTES.size();
     }
 
     private static boolean solido(Level l, double x, double y, double z) {
@@ -361,10 +363,10 @@ public final class Brillos {
                 long sem = fu[0];
                 float flick = tipo == TIPO_FUEGO || tipo == TIPO_ALMA
                         ? (float) (0.84 + 0.09 * Math.sin(time * 8.3 + (sem & 63)) + 0.07 * Math.sin(time * 21.1 + (sem >> 6 & 63))) : 1F;
-                float b = (lleno ? 0.16F : 0.26F) * osc * em / 15F * flick;
+                float b = (lleno ? 0.2F : 0.36F) * osc * em / 15F * flick;
                 double d = Math.sqrt(bp.distToCenterSqr(cam));
                 float lejos = (float) Math.max(0, 1 - Math.max(0, d - 16) / 12);  // se apagan suave a lo lejos
-                double tam = lleno ? 1.9 : 0.45 + em * 0.05;
+                double tam = lleno ? 2.0 : 0.6 + em * 0.05;
                 frente(f.luz, bp.getX() + 0.5 - base.x, bp.getY() + (lleno ? 0.5 : 0.6) - base.y, bp.getZ() + 0.5 - base.z, (float) tam, 0, col,
                         b * lejos, cr, cu);
                 n++;

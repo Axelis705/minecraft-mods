@@ -87,6 +87,8 @@ final class LucesScenario {
             t.cmd("setblock 5 -60 " + zp + " minecraft:glowstone");
             t.lookFrom(0.5, -60, z0, 0.5, -58.8, z0 - 7);
         });
+        t.add("halos de las luces puestas", 100, () -> t.check(Brillos.ultimasFuentes >= 3,
+                "las luces puestas en el mundo tienen halo (" + Brillos.ultimasFuentes + ")"));
         t.add("quitar luces puestas", 300, () -> {
             int zp = (int) (z0 - 7);
             t.cmd("fill -6 -60 " + zp + " 6 -56 " + zp + " minecraft:air");

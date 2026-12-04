@@ -65,9 +65,9 @@ public final class Draw {
     //$$     return rec(RenderTypes.eyes(tex));
     //$$ }
     //$$
-    //$$ /** Luz que se suma de verdad (brilla en la oscuridad): en 26.x los "ojos" ya no suman, se usa el brillo del creeper cargado. */
+    //$$ /** Luz que se suma de verdad (brilla en la oscuridad) y no tapa lo de atrás ({@link LuzTipo}: en 26.x los "ojos" ya no suman). */
     //$$ public VB luz(ResourceLocation tex) {
-    //$$     return rec(RenderTypes.energySwirl(tex, 0F, 0F));
+    //$$     return rec(LuzTipo.get(tex));
     //$$ }
     //$$
     //$$ public VB translucent(ResourceLocation tex) {
@@ -109,7 +109,7 @@ public final class Draw {
     /** Luz que se suma de verdad (brilla en la oscuridad; la fuerza va en el color). */
     public VB luz(ResourceLocation tex) {
         //#if MC >= 1.21.2
-        //$$ return new VB(buf.getBuffer(RenderType.energySwirl(tex, 0F, 0F)));
+        //$$ return new VB(buf.getBuffer(LuzTipo.get(tex)));
         //#else
         return new VB(buf.getBuffer(RenderType.eyes(tex)));
         //#endif
@@ -132,7 +132,7 @@ public final class Draw {
     }
     //#endif
 
-    /** ¿El pincel {@link #luz} dibuja las dos caras? (el del creeper sí: entonces no hay que repetir cada cuadrito al revés). */
+    /** ¿El pincel {@link #luz} dibuja las dos caras? (desde 1.21.2, {@link LuzTipo} sí: entonces no hay que repetir cada cuadrito al revés). */
     public static final boolean LUZ_DOS_CARAS =
             //#if MC >= 1.21.2
             //$$ true;
