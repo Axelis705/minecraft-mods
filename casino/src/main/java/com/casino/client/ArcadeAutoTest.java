@@ -334,7 +334,10 @@ public final class ArcadeAutoTest {
             check(d.totals()[2] == 3, "la apuesta al pato 3 quedó (" + d.totals()[2] + " monedas)");
             shot("patos_apostado");
         });
-        add("patos: cuenta regresiva", 700, () -> onServer(p -> ((DuckRaceBE) p.level().getBlockEntity(DUCKS)).debugCountdown()));
+        add("patos: cuenta regresiva", 700, () -> {
+            look(2.5, -60, 3.8, 2.5, -59.0, 0.5);
+            onServer(p -> ((DuckRaceBE) p.level().getBlockEntity(DUCKS)).debugCountdown());
+        });
         add("patos: foto cuenta", 300, () -> shot("patos_cuenta"));
         add("patos: espera salida", 3500, () -> {
         });

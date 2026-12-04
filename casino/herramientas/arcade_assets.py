@@ -156,10 +156,7 @@ def panel(name, draw_fn):
 
 
 def claw_front(d, im):
-    # puerta de premios (abajo a la izquierda, debajo de la boca) y ranura de la moneda
-    d.rectangle([5, 14, 15, 26], fill=rgba((8, 4, 14)), outline=rgba(YELLOW))
-    d.rectangle([6, 15, 14, 18], fill=rgba((60, 40, 80)))
-    d.text((6, 20), "", fill=rgba(YELLOW))
+    # (la ventanita de premios la dibuja el renderizador) y ranura de la moneda
     d.rectangle([21, 8, 25, 14], fill=rgba((40, 30, 50)), outline=rgba(PINK))
     d.line([(23, 9), (23, 13)], fill=rgba((10, 6, 16)))
     # estrellita
