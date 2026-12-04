@@ -1,12 +1,16 @@
 package com.celular.client;
 
+import com.celular.music.Letra;
+import com.celular.music.Letras;
 import com.celular.music.MusicPlayer;
+import com.celular.music.NombreLimpio;
 import com.celular.music.Spectrum;
 import com.celular.music.Track;
 import com.celular.plat.client.G;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +39,17 @@ final class MusicApp extends App {
     void enter() {
         Music.init();
         MusicPlayer.scan();
+        boolean was = player && MusicPlayer.current != null;
         player = MusicPlayer.current != null && MusicPlayer.playing;
+        if (lmode != L_NO && was) {
+            // cambió el tamaño de la ventana estando en la letra: se queda ahí (y vuelve a poner la caja de búsqueda)
+            player = true;
+            if (lmode == L_BUSCAR) {
+                cajaBusqueda(lBoxText);
+            }
+        } else {
+            lmode = L_NO;
+        }
         scroll.reset();
         inviting = false;
         Radio.requestLibrary();
@@ -43,6 +57,12 @@ final class MusicApp extends App {
             Radio.jamListRequest();
             jamListAt = System.currentTimeMillis();
         }
+    }
+
+    @Override
+    void leave() {
+        lmode = L_NO;
+        s.removeBox();
     }
 
     @Override
@@ -66,9 +86,20 @@ final class MusicApp extends App {
     void draw(G g, int mx, int my, float pt) {
         updateBars();
         if (player && MusicPlayer.current != null) {
-            drawPlayer(g, mx, my);
+            if (lmode == L_VER) {
+                drawLetra(g, mx, my);
+            } else if (lmode == L_BUSCAR) {
+                drawBuscar(g, mx, my);
+            } else {
+                drawPlayer(g, mx, my);
+            }
+            drawAviso(g);
         } else {
             player = false;
+            if (lmode != L_NO) {
+                lmode = L_NO;
+                s.removeBox();
+            }
             drawList(g, mx, my);
         }
     }
@@ -772,9 +803,12 @@ final class MusicApp extends App {
                 : Component.translatable("celular.music.now_playing")).getString().toUpperCase(java.util.Locale.ROOT);
         label = D.cut(f, label, (int) ((s.dw() - 44) / 0.65F));
         small(g, label, cx - (int) (f.width(label) * 0.65F / 2), hy + 5, jam ? 0xFF7CF0A6 : 0xB0FFFFFF, 0.65F);
+        // botón de la letra (arriba a la derecha)
+        boolean hl = s.in(mx, my, s.dx1 - 18, hy, s.dx1 - 2, hy + 14);
+        D.icon(g, D.LYRICS, s.dx1 - 16, hy + 1, 12, hl ? 0xFFFFFFFF : 0xC0FFFFFF);
         if (Radio.broadcasting()) {
             // lo que suena lo oyen los de cerca
-            D.icon(g, D.SPEAKER, s.dx1 - 15, hy + 2, 10, 0xFF7CF0A6);
+            D.icon(g, D.SPEAKER, s.dx1 - 30, hy + 2, 10, 0xFF7CF0A6);
         }
         // disco que gira detrás de la portada
         int cs = Math.min(s.dw() - 40, (s.cy1 - s.cy0) / 2 - 22);
@@ -904,8 +938,8 @@ final class MusicApp extends App {
                 txt = Component.translatable("celular.music.lyrics_searching").getString();
                 col = 0x90FFFFFF;
             } else if (est.equals("ninguna")) {
-                txt = Component.translatable("celular.music.lyrics_none").getString();
-                col = 0x70FFFFFF;
+                txt = Component.translatable("celular.music.lyrics_none_tap").getString();
+                col = 0x80FFFFFF;
             }
         }
         if (txt == null || txt.isEmpty()) {
@@ -938,6 +972,10 @@ final class MusicApp extends App {
 
     @Override
     boolean click(double x, double y, int b) {
+        if (player && lmode != L_NO) {
+            clickHits(x, y);
+            return true;
+        }
         if (player) {
             return clickPlayer(x, y);
         }
@@ -949,6 +987,12 @@ final class MusicApp extends App {
         if (s.in(x, y, s.dx0, s.cy0, s.dx0 + 22, s.cy0 + 18)) {
             player = false;
             ClientHooks.tap();
+            return true;
+        }
+        int eqBottom = s.cy1 - 2, eqTop = Math.max(volumeY() + 14, eqBottom - 44);
+        if (s.in(x, y, s.dx1 - 20, s.cy0, s.dx1, s.cy0 + 18) || (eqBottom - eqTop >= 10 && s.in(x, y, s.dx0, eqTop, s.dx1, eqBottom))) {
+            ClientHooks.tap();
+            abrirLetra();
             return true;
         }
         int[] pb = progressBar();
@@ -1018,7 +1062,12 @@ final class MusicApp extends App {
             setVolume(x);
             return true;
         }
-        if (!player) {
+        if (player && lmode == L_VER) {
+            lscroll.drag(dy);
+            lUserAt = System.currentTimeMillis();
+        } else if (player && lmode == L_BUSCAR) {
+            oscroll.drag(dy);
+        } else if (!player) {
             scroll.drag(dy);
         }
         return true;
@@ -1043,7 +1092,12 @@ final class MusicApp extends App {
 
     @Override
     boolean scroll(double x, double y, double d) {
-        if (player) {
+        if (player && lmode == L_VER) {
+            lscroll.wheel(d);
+            lUserAt = System.currentTimeMillis();
+        } else if (player && lmode == L_BUSCAR) {
+            oscroll.wheel(d);
+        } else if (player) {
             MusicPlayer.volume = (float) Math.max(0, Math.min(1, MusicPlayer.volume + d * 0.05));
             Prefs.musicVolume = MusicPlayer.volume;
             Prefs.save();
@@ -1055,6 +1109,13 @@ final class MusicApp extends App {
 
     @Override
     boolean key(int key) {
+        if (player && lmode == L_BUSCAR) {
+            if (key == 257 || key == 335) {  // Enter = buscar lo que escribiste
+                buscarOpciones(s.boxValue());
+                return true;
+            }
+            return false;                    // lo demás lo escribe la caja
+        }
         if (key == 32) {                     // espacio = pausa
             Radio.toggle();
             return true;
@@ -1072,10 +1133,446 @@ final class MusicApp extends App {
 
     @Override
     boolean back() {
+        if (player && lmode == L_BUSCAR) {
+            lmode = L_VER;
+            s.removeBox();
+            return true;
+        }
+        if (player && lmode == L_VER) {
+            lmode = L_NO;
+            return true;
+        }
         if (player) {
             player = false;
             return true;
         }
         return false;
+    }
+
+    // ------------------------------------------------------------------ letra completa y "Buscar otra letra"
+
+    private static final int L_NO = 0, L_VER = 1, L_BUSCAR = 2;
+    private int lmode;
+    private final Scroll lscroll = new Scroll(), oscroll = new Scroll();
+    /** Cuándo movió la letra con la rueda o el dedo (un ratito no la sigue sola). */
+    private long lUserAt;
+    private String lBoxText = "";
+    /** Lo que encontró "Buscar otra letra": 0 nada, 1 buscando, 2 listo, 3 sin internet. */
+    private volatile int opEstado;
+    private volatile List<Letras.Opcion> opciones = List.of();
+    private volatile int opId;
+    private Letras.Pedido opPedido;
+    private String aviso;
+    private long avisoAt;
+    /** La letra acomodada en renglones para el ancho de la pantalla (se calcula una vez por letra). */
+    private Letra layLetra;
+    private int layW;
+    private List<List<FormattedCharSequence>> layLines = List.of();
+    private int[] layTop = new int[0], layH = new int[0];
+    private int layTotal;
+
+    private void abrirLetra() {
+        lmode = L_VER;
+        lUserAt = 0;
+        layLetra = null;
+        Letra le = LetrasHud.mia();
+        lscroll.reset();
+        if (le != null) {
+            // empieza ya en la línea que se canta (sin animación)
+            acomodar(le, s.dw() - 20);
+            int li = Math.max(0, le.linea(MusicPlayer.position()));
+            int view = (s.cy1 - 22) - (s.cy0 + 26);
+            if (li < layTop.length) {
+                lscroll.max = Math.max(0, layTotal - view);
+                lscroll.target = lscroll.pos = Math.max(0, Math.min(lscroll.max, layTop[li] + layH[li] / 2 - view / 2));
+            }
+        }
+    }
+
+    private void abrirBuscar() {
+        Letras.Pedido p = LetrasHud.pedidoMio();
+        if (p == null) {
+            return;
+        }
+        lmode = L_BUSCAR;
+        Track t = MusicPlayer.current;
+        String q = NombreLimpio.consulta(p.titulo, p.artista, p.archivo);
+        if (q.isBlank() && t != null) {
+            q = t.title;
+        }
+        cajaBusqueda(q);
+        oscroll.reset();
+        if (Prefs.lyricsNet) {
+            buscarOpciones(null);       // de entrada: todas las formas de buscar el nombre
+        } else {
+            opEstado = 0;
+            opciones = List.of();
+        }
+    }
+
+    private void cajaBusqueda(String text) {
+        int y = s.cy0 + 20;
+        var box = s.box(s.dx0 + 20, y + 4, s.dw() - 40, 10, "celular.music.find_hint", 80);
+        box.setTextColor(0xFFFFFFFF);
+        box.setValue(text == null ? "" : text);
+        lBoxText = box.getValue();
+    }
+
+    private void buscarOpciones(String consulta) {
+        Letras.Pedido p = LetrasHud.pedidoMio();
+        if (p == null) {
+            return;
+        }
+        if (!Prefs.lyricsNet) {
+            opEstado = 0;
+            return;
+        }
+        opPedido = p;
+        int id = ++opId;
+        opEstado = 1;
+        opciones = List.of();
+        oscroll.reset();
+        Thread th = new Thread(() -> {
+            try {
+                List<Letras.Opcion> r = Letras.opciones(p, consulta);
+                if (id == opId) {
+                    opciones = r;
+                    opEstado = 2;
+                }
+            } catch (Exception e) {
+                if (id == opId) {
+                    opEstado = 3;
+                }
+            }
+        }, "Celular-Letras-Buscar");
+        th.setDaemon(true);
+        th.start();
+    }
+
+    private void avisar(String key) {
+        aviso = Component.translatable(key).getString();
+        avisoAt = System.currentTimeMillis();
+    }
+
+    private void drawAviso(G g) {
+        long age = System.currentTimeMillis() - avisoAt;
+        if (aviso == null || age > 1800) {
+            return;
+        }
+        Font f = font();
+        float a = age < 150 ? age / 150F : age > 1500 ? (1800 - age) / 300F : 1F;
+        int w = Math.min(s.dw() - 16, f.width(aviso) + 14);
+        int cx = (s.dx0 + s.dx1) / 2, y = s.cy0 + 22;
+        D.rr(g, cx - w / 2, y, cx + w / 2, y + 14, 7, D.alpha(0xF0202024, a));
+        String t = D.cut(f, aviso, w - 10);
+        g.drawString(f, t, cx - f.width(t) / 2, y + 3, D.alpha(0xFFFFFFFF, a), false);
+    }
+
+    /** Parte cada línea de la letra en renglones que caben (la que se canta se ve más grande: se mide a ese tamaño). */
+    private void acomodar(Letra le, int w) {
+        if (le == layLetra && w == layW) {
+            return;
+        }
+        Font f = font();
+        layLetra = le;
+        layW = w;
+        int n = le.lineas.size();
+        List<List<FormattedCharSequence>> out = new ArrayList<>(n);
+        layTop = new int[n];
+        layH = new int[n];
+        int y = 0;
+        for (int i = 0; i < n; i++) {
+            String tx = le.lineas.get(i).texto;
+            List<FormattedCharSequence> rows = tx.isBlank() ? List.of() : f.split(Component.literal(tx).withStyle(ChatFormatting.BOLD), w);
+            out.add(rows);
+            int h = rows.isEmpty() ? 6 : rows.size() * 10;
+            layTop[i] = y;
+            layH[i] = h;
+            y += h + 5;
+        }
+        layLines = out;
+        layTotal = y;
+    }
+
+    private void drawLetra(G g, int mx, int my) {
+        hits.clear();
+        Font f = font();
+        Track t = MusicPlayer.current;
+        int hue = t.hue();
+        g.fillGradient(s.dx0, s.dy0, s.dx1, s.dy1, D.hsv(hue, 0.55F, 0.34F), D.hsv(hue + 30, 0.6F, 0.10F));
+        // arriba: bajar, portada chiquita, título, artista y pausa
+        int hy = s.cy0 + 2;
+        boolean hd = s.in(mx, my, s.dx0 + 2, hy, s.dx0 + 16, hy + 16);
+        D.icon(g, D.DOWN, s.dx0 + 3, hy + 2, 12, hd ? 0xFFFFFFFF : 0xC0FFFFFF);
+        hit(s.dx0, hy - 2, s.dx0 + 17, hy + 18, () -> lmode = L_NO);
+        D.cover(g, hue, s.dx0 + 18, hy, 17, 3);
+        int tw = s.dw() - 58;
+        g.drawString(f, D.cut(f, t.title, tw), s.dx0 + 39, hy + 1, 0xFFFFFFFF, false);
+        String artist = t.artist.isEmpty() ? Component.translatable("celular.music.unknown_artist").getString() : t.artist;
+        small(g, D.cut(f, artist, (int) (tw / 0.7F)), s.dx0 + 39, hy + 11, 0xB0FFFFFF, 0.7F);
+        boolean hp = s.in(mx, my, s.dx1 - 17, hy, s.dx1 - 2, hy + 16);
+        D.circle(g, s.dx1 - 10, hy + 8, hp ? 8 : 7, 0xFFFFFFFF);
+        D.icon(g, MusicPlayer.playing ? D.PAUSE : D.PLAY, s.dx1 - 15, hy + 3, 10, D.hsv(hue, 0.55F, 0.34F));
+        hit(s.dx1 - 18, hy - 1, s.dx1, hy + 17, Radio::toggle);
+        int top = s.cy0 + 24, bottom = s.cy1 - 22;
+        Letra le = LetrasHud.mia();
+        String est = LetrasHud.estadoMia();
+        Letras.Pedido p = LetrasHud.pedidoMio();
+        String eleccion = p == null ? "" : Letras.eleccion(p);
+        if (le == null) {
+            int cy = (top + bottom) / 2;
+            if (est.equals("buscando") || est.isEmpty() && Prefs.lyricsNet) {
+                spinner(g, (s.dx0 + s.dx1) / 2, cy - 10, 0xFFFFFFFF);
+                centered(g, Component.translatable("celular.music.lyrics_searching"), cy + 4, 0xC0FFFFFF);
+            } else {
+                D.icon(g, D.LYRICS, (s.dx0 + s.dx1) / 2 - 10, cy - 30, 20, 0x60FFFFFF);
+                centered(g, Component.translatable(eleccion.equals("ninguna") ? "celular.music.lyrics_off" : "celular.music.lyrics_notfound"),
+                        cy - 4, 0xFFFFFFFF, bottom);
+                centeredSmall(g, Component.translatable("celular.music.lyrics_notfound_tip").getString(), cy + 14, 0x90FFFFFF);
+            }
+        } else {
+            drawRenglones(g, f, le, mx, my, top, bottom);
+        }
+        // abajo: "Buscar otra letra" y "Sin letra" / "Automática"
+        int by = s.cy1 - 19, mid = (s.dx0 + s.dx1) / 2;
+        pastilla(g, s.dx0 + 4, by, mid - 2, by + 16, D.SEARCH, "celular.music.find_other", mx, my, this::abrirBuscar);
+        if (!eleccion.isEmpty() || le == null) {
+            pastilla(g, mid + 2, by, s.dx1 - 4, by + 16, D.REFRESH, "celular.music.lyrics_auto", mx, my, () -> {
+                if (p != null) {
+                    Letras.reiniciar(p);
+                    layLetra = null;
+                    lscroll.reset();
+                    avisar("celular.music.lyrics_auto_done");
+                }
+            });
+        } else {
+            pastilla(g, mid + 2, by, s.dx1 - 4, by + 16, D.CLOSE, "celular.music.lyrics_off_btn", mx, my, () -> {
+                if (p != null) {
+                    Letras.quitar(p);
+                    avisar("celular.music.lyrics_off_done");
+                }
+            });
+        }
+    }
+
+    private void centeredSmall(G g, String text, int y, int color) {
+        Font f = font();
+        int w = (int) ((s.dw() - 16) / 0.7F);
+        List<FormattedCharSequence> rows = f.split(Component.literal(text), w);
+        int cx = (s.dx0 + s.dx1) / 2;
+        for (FormattedCharSequence r : rows) {
+            g.push();
+            g.translate(cx - f.width(r) * 0.7F / 2F, y, 0);
+            g.scale(0.7F, 0.7F, 1F);
+            g.drawString(f, r, 0, 0, color, false);
+            g.pop();
+            y += 8;
+        }
+    }
+
+    private void pastilla(G g, int x0, int y0, int x1, int y1, int icon, String key, int mx, int my, Runnable run) {
+        Font f = font();
+        boolean h = s.in(mx, my, x0, y0, x1, y1);
+        D.rr(g, x0, y0, x1, y1, (y1 - y0) / 2, h ? 0x50FFFFFF : 0x30FFFFFF);
+        String t = Component.translatable(key).getString();
+        int maxW = (int) ((x1 - x0 - 18) / 0.7F);
+        t = D.cut(f, t, maxW);
+        int w = 10 + (int) (f.width(t) * 0.7F);
+        int sx = (x0 + x1) / 2 - w / 2;
+        D.icon(g, icon, sx, (y0 + y1) / 2 - 4, 8, 0xFFFFFFFF);
+        small(g, t, sx + 10, (y0 + y1) / 2 - 3, 0xFFFFFFFF, 0.7F);
+        hit(x0, y0, x1, y1, () -> {
+            ClientHooks.tap();
+            run.run();
+        });
+    }
+
+    /** La letra completa: la línea que se canta grande y blanca en medio; las demás más tenues. Tocar una línea salta ahí. */
+    private void drawRenglones(G g, Font f, Letra le, int mx, int my, int top, int bottom) {
+        int w = s.dw() - 20;
+        acomodar(le, (int) (w / 0.85F));
+        int view = bottom - top;
+        double pos = MusicPlayer.position();
+        int li = le.linea(pos);
+        long now = System.currentTimeMillis();
+        lscroll.max = Math.max(0, (int) (layTotal * 0.85F) + view / 2 - view / 3);
+        if (now - lUserAt > 3000 && li >= 0) {
+            float c = (layTop[li] + layH[li] / 2F) * 0.85F;
+            lscroll.target = Math.max(0, Math.min(lscroll.max, c - view / 3F));
+        }
+        lscroll.update((int) (layTotal * 0.85F) + view / 2, view);
+        int off = lscroll.off();
+        boolean jam = Radio.inJam();
+        g.scissor(s.dx0, top, s.dx1, bottom);
+        int x0 = s.dx0 + 10;
+        for (int i = 0; i < layLines.size(); i++) {
+            int ly = top + 6 + (int) (layTop[i] * 0.85F) - off;
+            int lh = (int) (layH[i] * 0.85F);
+            if (ly + lh < top || ly > bottom) {
+                continue;
+            }
+            boolean cur = i == li;
+            int col = cur ? 0xFFFFFFFF : i < li ? 0x55FFFFFF : 0x99FFFFFF;
+            boolean hov = !jam && le.sincronizada && s.in(mx, my, s.dx0, ly - 2, s.dx1, ly + lh + 2) && my >= top && my < bottom;
+            if (hov && !cur) {
+                col = 0xD0FFFFFF;
+            }
+            int ry = ly;
+            for (FormattedCharSequence r : layLines.get(i)) {
+                g.push();
+                g.translate(x0, ry, 0);
+                g.scale(0.85F, 0.85F, 1F);
+                g.drawString(f, r, 0, 0, col, cur);
+                g.pop();
+                ry += (int) (10 * 0.85F);
+            }
+            if (!jam && le.sincronizada) {
+                double tt = le.lineas.get(i).t;
+                hitIn(s.dx0, ly - 2, s.dx1, ly + lh + 2, top, bottom, () -> {
+                    MusicPlayer.seek(Math.max(0, tt));
+                    lUserAt = 0;
+                });
+            }
+        }
+        // de dónde salió la letra, al final
+        int fy = top + 6 + (int) (layTotal * 0.85F) - off + 4;
+        if (fy < bottom && fy > top - 10) {
+            String o = le.origen == null || le.origen.isEmpty() ? "" : Component.translatable("celular.music.lyrics_from_" + le.origen).getString();
+            String txt = o + (le.sincronizada ? "" : (o.isEmpty() ? "" : " · ") + Component.translatable("celular.music.lyrics_approx").getString());
+            if (!txt.isEmpty()) {
+                small(g, D.cut(f, txt, (int) ((s.dw() - 20) / 0.6F)), x0, fy, 0x70FFFFFF, 0.6F);
+            }
+        }
+        g.noScissor();
+        // se desvanece arriba y abajo
+        int c0 = D.hsv(MusicPlayer.current.hue(), 0.55F, 0.30F);
+        g.fillGradient(s.dx0, top, s.dx1, top + 8, D.alpha(c0, 0.9F), D.alpha(c0, 0F));
+        int c1 = D.hsv(MusicPlayer.current.hue() + 30, 0.6F, 0.12F);
+        g.fillGradient(s.dx0, bottom - 10, s.dx1, bottom, D.alpha(c1, 0F), D.alpha(c1, 0.95F));
+    }
+
+    private void drawBuscar(G g, int mx, int my) {
+        hits.clear();
+        Font f = font();
+        Track t = MusicPlayer.current;
+        Letras.Pedido p = LetrasHud.pedidoMio();
+        if (p == null || opPedido != null && !opPedido.clave.equals(p.clave) && opEstado != 0) {
+            // cambió la canción: vuelve a la letra
+            lmode = L_VER;
+            s.removeBox();
+            opPedido = null;
+            opEstado = 0;
+            return;
+        }
+        lBoxText = s.boxValue();
+        int hue = t.hue();
+        g.fillGradient(s.dx0, s.dy0, s.dx1, s.dy1, D.hsv(hue, 0.45F, 0.26F), D.hsv(hue + 30, 0.5F, 0.09F));
+        int hy = s.cy0 + 2;
+        boolean hb = s.in(mx, my, s.dx0 + 2, hy, s.dx0 + 16, hy + 16);
+        D.icon(g, D.BACK, s.dx0 + 3, hy + 2, 12, hb ? 0xFFFFFFFF : 0xC0FFFFFF);
+        hit(s.dx0, hy - 2, s.dx0 + 17, hy + 18, () -> {
+            lmode = L_VER;
+            s.removeBox();
+        });
+        String title = Component.translatable("celular.music.find_other_title").getString();
+        g.drawString(f, Component.literal(D.cut(f, title, s.dw() - 24)).withStyle(ChatFormatting.BOLD), s.dx0 + 19, hy + 4, 0xFFFFFFFF, false);
+        // la caja para escribir
+        int y = s.cy0 + 20;
+        D.rr(g, s.dx0 + 4, y, s.dx1 - 4, y + 17, 8, 0x40FFFFFF);
+        D.icon(g, D.SEARCH, s.dx0 + 8, y + 4, 9, 0xC0FFFFFF);
+        boolean hg = s.in(mx, my, s.dx1 - 19, y + 1, s.dx1 - 5, y + 16);
+        D.circle(g, s.dx1 - 12, y + 8, 6, hg ? 0xFFFFFFFF : 0xD0FFFFFF);
+        D.icon(g, D.NEXT, s.dx1 - 16, y + 4, 8, D.hsv(hue, 0.5F, 0.3F));
+        hit(s.dx1 - 20, y, s.dx1 - 4, y + 17, () -> {
+            ClientHooks.tap();
+            buscarOpciones(s.boxValue());
+        });
+        int top = y + 21, bottom = s.cy1 - 2;
+        int cx = (s.dx0 + s.dx1) / 2;
+        if (!Prefs.lyricsNet) {
+            centered(g, Component.translatable("celular.music.find_net_off"), top + 16, 0xFFFFFFFF, bottom);
+            pastilla(g, cx - 40, top + 46, cx + 40, top + 62, D.GLOBE, "celular.music.find_net_on", mx, my, () -> {
+                Prefs.lyricsNet = true;
+                Prefs.save();
+                buscarOpciones(s.boxValue());
+            });
+            return;
+        }
+        int est = opEstado;
+        List<Letras.Opcion> ops = opciones;
+        if (est == 1) {
+            spinner(g, cx, top + 24, 0xFFFFFFFF);
+            centered(g, Component.translatable("celular.music.find_searching"), top + 38, 0xC0FFFFFF);
+            return;
+        }
+        if (est == 3) {
+            centered(g, Component.translatable("celular.music.find_error"), top + 20, 0xFFFFFFFF, bottom);
+            return;
+        }
+        if (est == 2 && ops.isEmpty()) {
+            centered(g, Component.translatable("celular.music.find_empty"), top + 20, 0xFFFFFFFF, bottom);
+            return;
+        }
+        int rowH = 26;
+        oscroll.update(ops.size() * rowH, bottom - top);
+        g.scissor(s.dx0, top, s.dx1, bottom);
+        int seg = p.segundos > 0 ? p.segundos : MusicPlayer.length();
+        for (int i = 0; i < ops.size(); i++) {
+            Letras.Opcion o = ops.get(i);
+            int ry = top + i * rowH - oscroll.off();
+            if (ry + rowH < top || ry > bottom) {
+                continue;
+            }
+            boolean h = s.in(mx, my, s.dx0 + 4, ry, s.dx1 - 4, ry + rowH - 2) && my >= top && my < bottom;
+            D.rr(g, s.dx0 + 4, ry, s.dx1 - 4, ry + rowH - 2, 6, h ? 0x40FFFFFF : 0x22FFFFFF);
+            // con tiempos (karaoke) o sin tiempos
+            int badge = o.sincronizada() ? 0xFF1DB954 : 0xFF8E8E93;
+            D.icon(g, o.sincronizada() ? D.NOTE : D.LYRICS, s.dx0 + 8, ry + 7, 10, badge);
+            int tx = s.dx0 + 22, tw = s.dx1 - 8 - tx;
+            g.drawString(f, D.cut(f, o.titulo.isEmpty() ? "?" : o.titulo, tw), tx, ry + 3, 0xFFFFFFFF, false);
+            boolean misma = seg > 0 && o.segundos > 0 && Math.abs(o.segundos - seg) <= 3;
+            String info = (o.artista.isEmpty() ? "" : o.artista + " · ") + (o.segundos > 0 ? D.clock(o.segundos) : "--:--") + " · "
+                    + Component.translatable(o.sincronizada() ? "celular.music.find_synced" : "celular.music.find_plain").getString()
+                    + (misma ? " · " + Component.translatable("celular.music.find_same").getString() : "");
+            small(g, D.cut(f, info, (int) (tw / 0.65F)), tx, ry + 14, misma ? 0xFF9EF0B8 : 0xA0FFFFFF, 0.65F);
+            hitIn(s.dx0 + 4, ry, s.dx1 - 4, ry + rowH - 2, top, bottom, () -> elegir(p, o));
+        }
+        g.noScissor();
+    }
+
+    // ---- para la prueba automática
+
+    void testLetra() {
+        player = true;
+        abrirLetra();
+    }
+
+    void testBuscar() {
+        player = true;
+        abrirBuscar();
+        opId++;
+        opPedido = LetrasHud.pedidoMio();
+        int seg = Math.max(1, MusicPlayer.length());
+        opciones = List.of(new Letras.Opcion("Tono de prueba", "Celular", "", seg, "[00:01.00]Hola", null),
+                new Letras.Opcion("Tono de prueba (en vivo)", "Celular y amigos", "", seg + 40, null, "Hola"),
+                new Letras.Opcion("Otro tono con un nombre muy largo que no cabe", "Alguien", "", 0, null, "Hola"));
+        opEstado = 2;
+    }
+
+    int testModo() {
+        return lmode;
+    }
+
+    private void elegir(Letras.Pedido p, Letras.Opcion o) {
+        ClientHooks.tap();
+        Letra l = Letras.elegir(p, o);
+        if (l == null) {
+            avisar("celular.music.find_bad");
+            return;
+        }
+        s.removeBox();
+        lmode = L_VER;
+        abrirLetra();
+        avisar("celular.music.find_done");
     }
 }

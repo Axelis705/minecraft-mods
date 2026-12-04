@@ -1,5 +1,6 @@
 import com.celular.music.Letra;
 import com.celular.music.Letras;
+import com.celular.music.NombreLimpio;
 
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
@@ -83,6 +84,8 @@ public class LetrasTest {
         check(best != null && best[0] != null && best[0].contains("Con ácento") && best[0].contains("\"comillas\""), "elige la versión con tiempos y la duración que cuadra");
         check(mejorDe(json, 0) != null, "sin duración también elige");
         check(mejorDe("[]", 100) == null, "sin resultados");
+        nombresFeos();
+        servidorFalso();
         // internet (opcional: si LRCLIB no responde no es un fallo). Una canción de dominio público.
         if (a.length > 0 && a[0].equals("--internet")) {
             Letras.internet = true;
@@ -95,6 +98,97 @@ public class LetrasTest {
             }
         }
         System.out.println("LetrasTest OK");
+    }
+
+    /** Nombres "feos" de archivo: se limpian y se separan bien. */
+    static void nombresFeos() {
+        String[] r = NombreLimpio.partir("01 - Bad Bunny - Tití Me Preguntó (Official Video) [HD].mp3");
+        check(r[0].equals("Tití Me Preguntó") && r[1].equals("Bad Bunny"), "número de pista, (Official Video) y [HD]: " + r[0] + " / " + r[1]);
+        r = NombreLimpio.partir("Artista_-_Cancion_(Letra)");
+        check(r[0].equals("Cancion") && r[1].equals("Artista"), "guiones bajos y (Letra): " + r[0] + " / " + r[1]);
+        r = NombreLimpio.partir("y2mate.com - Grupo Ejemplo - Mi Canción (Video Oficial)");
+        check(r[0].equals("Mi Canción") && r[1].equals("Grupo Ejemplo"), "página de descarga: " + r[0] + " / " + r[1]);
+        r = NombreLimpio.partir("Cantante – Tema Bonito | Official Lyric Video");
+        check(r[0].equals("Tema Bonito") && r[1].equals("Cantante"), "raya larga y 'Official Lyric Video' suelto: " + r[0] + " / " + r[1]);
+        check(NombreLimpio.limpiar("Canción (Remix)", false).equals("Canción (Remix)"), "un (Remix) no es basura");
+        check(NombreLimpio.limpiar("Canción (Remix)", true).equals("Canción"), "suelto: quita todos los paréntesis");
+        check(NombreLimpio.sinFeat("Canción (feat. Otro Cantante)", false).equals("Canción"), "quita (feat. X)");
+        check(NombreLimpio.sinFeat("Canción ft. Otro", false).equals("Canción"), "quita ft. X");
+        check(NombreLimpio.sinFeat("Con Calma", true).equals("Con Calma"), "no quita 'Con' al principio");
+        check(NombreLimpio.sinFeat("Bailando con Alguien", false).equals("Bailando con Alguien"), "estricto: deja 'con'");
+        check(NombreLimpio.principal("Artista Uno, Artista Dos & Tres").equals("Artista Uno"), "primer artista");
+        check(NombreLimpio.principal("Uno x Dos").equals("Uno"), "primer artista (x)");
+        java.util.List<String[]> v = NombreLimpio.variantes("Mi Canción (Official Video)", "Artista - Topic", "Artista - Mi Canción.mp3");
+        boolean limpia = false;
+        for (String[] x : v) {
+            limpia |= x[0].equals("Mi Canción") && x[1].equals("Artista");
+        }
+        check(limpia && v.size() >= 3, "variantes: incluye la limpia (" + v.size() + " formas)");
+        java.util.List<String[]> w = NombreLimpio.variantes("Grupo - Tema", "", "pista7.mp3");
+        check(w.size() >= 2 && w.get(1)[0].equals("Tema") && w.get(1)[1].equals("Grupo"), "título con 'Artista - Título' adentro y sin artista");
+        check(NombreLimpio.consulta("Tema (feat. Otro) [HD]", "Grupo, Otro", null).equals("Grupo Tema"), "texto para la caja de búsqueda: "
+                + NombreLimpio.consulta("Tema (feat. Otro) [HD]", "Grupo, Otro", null));
+    }
+
+    /** Un LRCLIB de mentira en esta PC: la primera forma no encuentra nada y la limpia sí. También elegir otra letra y "Sin letra". */
+    static void servidorFalso() throws Exception {
+        com.sun.net.httpserver.HttpServer srv = com.sun.net.httpserver.HttpServer.create(new java.net.InetSocketAddress("127.0.0.1", 0), 0);
+        java.util.List<String> pedidos = java.util.Collections.synchronizedList(new java.util.ArrayList<>());
+        String bueno = "{\"id\":7,\"trackName\":\"Mi Cancion\",\"artistName\":\"Artista\",\"albumName\":\"Disco\",\"duration\":200.0,"
+                + "\"instrumental\":false,\"plainLyrics\":\"Linea uno\\nLinea dos\",\"syncedLyrics\":\"[00:01.00]Linea uno\\n[00:03.00]Linea dos\"}";
+        String otro = "{\"id\":8,\"trackName\":\"Mi Cancion (en vivo)\",\"artistName\":\"Artista\",\"albumName\":\"\",\"duration\":260.0,"
+                + "\"instrumental\":false,\"plainLyrics\":\"Otra version\",\"syncedLyrics\":null}";
+        srv.createContext("/api/", ex -> {
+            String q = java.net.URLDecoder.decode(ex.getRequestURI().getRawQuery() == null ? "" : ex.getRequestURI().getRawQuery(), StandardCharsets.UTF_8);
+            String path = ex.getRequestURI().getPath();
+            pedidos.add(path + "?" + q);
+            String body;
+            int code = 200;
+            boolean limpio = q.contains("track_name=Mi Canción") && !q.contains("Official") || q.contains("q=") && q.contains("Mi Canción");
+            if (path.equals("/api/get")) {
+                code = limpio && q.contains("artist_name=Artista&") ? 200 : 404;
+                body = code == 200 ? bueno : "{\"code\":404}";
+            } else {
+                body = limpio ? "[" + bueno + "," + otro + "]" : "[]";
+            }
+            byte[] b = body.getBytes(StandardCharsets.UTF_8);
+            ex.sendResponseHeaders(code, b.length);
+            ex.getResponseBody().write(b);
+            ex.close();
+        });
+        srv.start();
+        String antes = Letras.servidor;
+        Path dir = Files.createTempDirectory("letras-cache");
+        try {
+            Letras.servidor = "http://127.0.0.1:" + srv.getAddress().getPort();
+            Letras.internet = true;
+            Letras.cache = dir;
+            Letras.Pedido p = new Letras.Pedido("feo1", null, "mp3", "Mi Canción (Official Video) [HD]", "Artista - Topic", 200,
+                    "03 - Artista - Mi Canción (Official Video).mp3");
+            Letra l = Letras.buscar(p);
+            check(l != null && l.sincronizada && l.lineas.size() == 2, "nombre feo: la encuentra probando otra forma (" + pedidos.size() + " pedidos)");
+            check(pedidos.size() >= 2 && pedidos.size() <= 10, "no pregunta de más: " + pedidos.size());
+            java.util.List<Letras.Opcion> ops = Letras.opciones(p, null);
+            check(ops.size() == 2 && ops.get(0).sincronizada() && ops.get(0).segundos == 200, "opciones: primero la de tiempos y misma duración");
+            Letra e = Letras.elegir(p, ops.get(1));
+            check(e != null && !e.sincronizada && Letras.eleccion(p).equals("letra"), "elegir otra letra (sin tiempos)");
+            Letra again = Letras.buscar(p);
+            check(again != null && again.origen.equals("elegida") && again.lineas.get(0).texto.equals("Otra version"), "la elegida gana después");
+            Letras.quitar(p);
+            check(Letras.buscar(p) == null && Letras.eleccion(p).equals("ninguna") && Letras.estado(p.clave).equals("ninguna"), "Sin letra");
+            Letras.reiniciar(p);
+            check(Letras.eleccion(p).isEmpty() && Letras.estado(p.clave).isEmpty(), "Automática: olvida lo elegido");
+            check(Letras.buscar(p) != null, "y la vuelve a encontrar sola");
+            pedidos.clear();
+            Letras.Pedido nada = new Letras.Pedido("feo2", null, "mp3", "Nada Que Ver", "Nadie", 100);
+            check(Letras.buscar(nada) == null, "si no existe: sin letra");
+            check(new java.io.File(dir.toFile(), "feo2.none").exists(), "se recuerda que no hay (para no preguntar cada vez)");
+            check(Letras.opciones(p, "Mi Canción").size() == 2, "buscar con lo que escribió el jugador");
+        } finally {
+            Letras.servidor = antes;
+            Letras.cache = null;
+            srv.stop(0);
+        }
     }
 
     static String[] mejorDe(String json, int segundos) throws Exception {

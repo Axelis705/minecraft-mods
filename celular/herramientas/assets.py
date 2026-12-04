@@ -783,6 +783,119 @@ def g_link(d, u):
     d.rounded_rectangle((u(10.5), u(8), u(21.5), u(16)), u(4), outline=W, width=int(u(2.2)))
 
 
+def g_search(d, u):
+    d.ellipse((u(3), u(3), u(16), u(16)), outline=W, width=int(u(2.4)))
+    d.line([(u(14), u(14)), (u(20.5), u(20.5))], fill=W, width=int(u(3)))
+
+
+def g_lyrics(d, u):
+    # globo de texto con renglones (la letra)
+    d.rounded_rectangle((u(2.5), u(3), u(21.5), u(17)), u(4), fill=W)
+    d.polygon([(u(15), u(16)), (u(19), u(21.5)), (u(19.5), u(16))], fill=W)
+    for y, x1 in ((7.2, 17.5), (10.2, 15), (13.2, 12)):
+        d.line([(u(6.5), u(y)), (u(x1), u(y))], fill=(0, 0, 0, 0), width=int(u(1.5)))
+
+
+def g_steps(d, u):
+    # dos huellas
+    for ox, oy in ((2.5, 9), (12, 2.5)):
+        d.ellipse((u(ox), u(oy), u(ox + 7), u(oy + 9.5)), fill=W)
+        d.ellipse((u(ox + 1), u(oy + 10.5), u(ox + 6), u(oy + 14)), fill=W)
+
+
+def g_pick(d, u):
+    # pico (de minar): mango en diagonal y la cabeza curva atravesada
+    import math
+    d.line([(u(3.5), u(20.5)), (u(15.5), u(8.5))], fill=W, width=int(u(2.8)))
+    outer, inner = [], []
+    for i in range(0, 21):
+        a = math.radians(-45 + (i - 10) * 4.6)
+        w = 1 - abs(i - 10) / 10 * 0.6
+        outer.append((u(5 + (13.5 + 1.6 * w) * math.cos(a)), u(19 + (13.5 + 1.6 * w) * math.sin(a))))
+        inner.append((u(5 + (13.5 - 1.6 * w) * math.cos(a)), u(19 + (13.5 - 1.6 * w) * math.sin(a))))
+    d.polygon(outer + inner[::-1], fill=W)
+
+
+def g_sword(d, u):
+    d.polygon([(u(20.5), u(3.5)), (u(20.5), u(7)), (u(10), u(17.5)), (u(6.5), u(14))], fill=W)
+    d.line([(u(4), u(13)), (u(11), u(20))], fill=W, width=int(u(2.4)))
+    d.line([(u(7.5), u(16.5)), (u(3.5), u(20.5))], fill=W, width=int(u(2.6)))
+
+
+def g_flame(d, u):
+    d.polygon([(u(12), u(2)), (u(15.5), u(7)), (u(18.5), u(10.5)), (u(19.5), u(15)), (u(17.5), u(19.5)), (u(12), u(22)), (u(6.5), u(19.5)),
+               (u(4.5), u(15)), (u(5.5), u(10.5)), (u(8), u(13)), (u(9), u(8))], fill=W)
+    d.polygon([(u(12), u(12)), (u(14.8), u(16)), (u(14.5), u(19)), (u(12), u(20.5)), (u(9.5), u(19)), (u(9.2), u(16))], fill=(0, 0, 0, 0))
+
+
+def g_trophy(d, u):
+    d.rounded_rectangle((u(6.5), u(3), u(17.5), u(13)), u(4), fill=W)
+    d.arc((u(2.5), u(4.5), u(9), u(11.5)), 90, 270, fill=W, width=int(u(1.8)))
+    d.arc((u(15), u(4.5), u(21.5), u(11.5)), 270, 90, fill=W, width=int(u(1.8)))
+    d.rectangle((u(10.8), u(12.5), u(13.2), u(17)), fill=W)
+    d.rounded_rectangle((u(7), u(17), u(17), u(21)), u(1), fill=W)
+
+
+def g_chart(d, u):
+    for x0, y0 in ((3.5, 12), (9.5, 6), (15.5, 9)):
+        d.rounded_rectangle((u(x0), u(y0), u(x0 + 4.8), u(20.5)), u(1), fill=W)
+
+
+def g_target(d, u):
+    d.ellipse((u(2.5), u(2.5), u(21.5), u(21.5)), outline=W, width=int(u(2)))
+    d.ellipse((u(7), u(7), u(17), u(17)), outline=W, width=int(u(2)))
+    d.ellipse((u(10.5), u(10.5), u(13.5), u(13.5)), fill=W)
+
+
+def g_wave(d, u):
+    import math
+    for yy in (8, 14):
+        pts = [(u(2.5 + i * 0.5), u(yy + 2.2 * math.sin(i * 0.5 / 3.2 * math.pi))) for i in range(0, 39)]
+        d.line(pts, fill=W, width=int(u(2.2)))
+
+
+def g_monitor(d, u):
+    d.rounded_rectangle((u(2.5), u(3.5), u(21.5), u(16)), u(2), outline=W, width=int(u(2.2)))
+    d.rectangle((u(10.5), u(16), u(13.5), u(19)), fill=W)
+    d.rounded_rectangle((u(7), u(19), u(17), u(21)), u(1), fill=W)
+
+
+def g_cast(d, u):
+    # alguien transmitiendo (ondas a los lados)
+    d.ellipse((u(9.5), u(9.5), u(14.5), u(14.5)), fill=W)
+    d.arc((u(5.5), u(5.5), u(18.5), u(18.5)), 140, 220, fill=W, width=int(u(2)))
+    d.arc((u(5.5), u(5.5), u(18.5), u(18.5)), 320, 40, fill=W, width=int(u(2)))
+    d.arc((u(1.5), u(1.5), u(22.5), u(22.5)), 140, 220, fill=W, width=int(u(2)))
+    d.arc((u(1.5), u(1.5), u(22.5), u(22.5)), 320, 40, fill=W, width=int(u(2)))
+
+
+def g_jump(d, u):
+    d.polygon([(u(12), u(2.5)), (u(19), u(10)), (u(14.5), u(10)), (u(14.5), u(16)), (u(9.5), u(16)), (u(9.5), u(10)), (u(5), u(10))], fill=W)
+    d.rounded_rectangle((u(4), u(18.5), u(20), u(21)), u(1), fill=W)
+
+
+def g_medal(d, u):
+    d.polygon([(u(6), u(2.5)), (u(10.5), u(2.5)), (u(13), u(9)), (u(9.5), u(10))], fill=W)
+    d.polygon([(u(18), u(2.5)), (u(13.5), u(2.5)), (u(11), u(9)), (u(14.5), u(10))], fill=W)
+    d.ellipse((u(5.5), u(9), u(18.5), u(22)), fill=W)
+    d.ellipse((u(8.5), u(12), u(15.5), u(19)), outline=(0, 0, 0, 0), width=int(u(1.4)))
+
+
+def g_calendar(d, u):
+    d.rounded_rectangle((u(3), u(4.5), u(21), u(21)), u(2.5), fill=W)
+    d.rectangle((u(4.5), u(9.5), u(19.5), u(19.5)), fill=(0, 0, 0, 0))
+    for x in (7, 17):
+        d.rounded_rectangle((u(x - 1.2), u(2.5), u(x + 1.2), u(6.5)), u(1), fill=W)
+    for x, y in ((8, 12.5), (12, 12.5), (16, 12.5), (8, 16.5), (12, 16.5)):
+        d.rectangle((u(x - 1.3), u(y - 1.3), u(x + 1.3), u(y + 1.3)), fill=W)
+
+
+def g_wing(d, u):
+    # alas (élitros)
+    d.polygon([(u(11), u(5)), (u(3), u(8)), (u(2.5), u(14)), (u(6), u(20.5)), (u(11), u(12))], fill=W)
+    d.polygon([(u(13), u(5)), (u(21), u(8)), (u(21.5), u(14)), (u(18), u(20.5)), (u(13), u(12))], fill=W)
+
+
 GLYPHS = [g_heart, g_heart_full, g_home, g_plus, g_user, g_call, g_hangup, g_camera,
           g_switch, g_trash, g_back, g_send, g_star, g_wifi, g_battery, g_signal,
           g_gallery, g_gear, g_mic, g_bell, g_clock, g_people, g_close, g_wallpaper,
@@ -790,7 +903,9 @@ GLYPHS = [g_heart, g_heart_full, g_home, g_plus, g_user, g_call, g_hangup, g_cam
           g_folder, g_note, g_vol_low, g_vol_high, g_refresh, g_down, g_sun, g_moon,
           g_rain, g_storm, g_cloud, g_pin, g_nav, g_skull, g_lock, g_sliders,
           g_upload, g_speaker, g_headphones, g_globe, g_crown, g_thumb, g_download, g_queue,
-          g_chat, g_map, g_notes, g_flash, g_wallet, g_stopwatch, g_alarm, g_link]
+          g_chat, g_map, g_notes, g_flash, g_wallet, g_stopwatch, g_alarm, g_link,
+          g_search, g_lyrics, g_steps, g_pick, g_sword, g_flame, g_trophy, g_chart,
+          g_target, g_wave, g_monitor, g_cast, g_jump, g_medal, g_calendar, g_wing]
 
 
 # =====================================================================================================================
@@ -1794,7 +1909,7 @@ def main():
     for i, a in enumerate(apps):
         atlas.paste(a, (i * S, 0))
     save(atlas, "gui/apps.png", blur=True)
-    ui = Image.new("RGBA", (G * 8, G * 8), (0, 0, 0, 0))
+    ui = Image.new("RGBA", (G * 8, G * ((len(GLYPHS) + 7) // 8)), (0, 0, 0, 0))
     for i, fn in enumerate(GLYPHS):
         ui.paste(glyph(fn), ((i % 8) * G, (i // 8) * G))
     save(ui, "gui/ui.png", blur=True)

@@ -154,7 +154,14 @@ public final class LetrasHud {
     }
 
     private static Letras.Pedido pedido(SongInfo i) {
-        return new Letras.Pedido("h" + i.hash, Radio.cacheFile(i), i.ext, i.title, i.artist, i.seconds);
+        // el archivo de la caché se llama como su SHA-1: no sirve para adivinar el nombre
+        return new Letras.Pedido("h" + i.hash, Radio.cacheFile(i), i.ext, i.title, i.artist, i.seconds, null);
+    }
+
+    /** El pedido de letra de lo que suena en mi celular (para "Buscar otra letra"); null si no suena nada. */
+    public static Letras.Pedido pedidoMio() {
+        Track t = MusicPlayer.current;
+        return t == null ? null : pedido(t);
     }
 
     /** La letra de lo que suena en mi celular (null si no hay o aún se busca). También la usa la app de Música. */

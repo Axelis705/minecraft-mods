@@ -27,7 +27,11 @@ public final class D {
             SHUFFLE = 29, REPEAT = 30, REPEAT1 = 31, FOLDER = 32, NOTE = 33, VOL_LOW = 34, VOL_HIGH = 35, REFRESH = 36, DOWN = 37, SUN = 38,
             MOON = 39, RAIN = 40, STORM = 41, CLOUD = 42, PIN = 43, NAV = 44, SKULL = 45, LOCK = 46, SLIDERS = 47, UPLOAD = 48, SPEAKER = 49,
             HEADPHONES = 50, GLOBE = 51, CROWN = 52, THUMB = 53, DOWNLOAD = 54, QUEUE = 55, CHAT = 56, MAP = 57, NOTES = 58, FLASH = 59,
-            WALLET = 60, STOPWATCH = 61, ALARM = 62, LINK = 63;
+            WALLET = 60, STOPWATCH = 61, ALARM = 62, LINK = 63,
+            SEARCH = 64, LYRICS = 65, STEPS = 66, PICK = 67, SWORD = 68, FLAME = 69, TROPHY = 70, CHART = 71, TARGET = 72, WAVE = 73,
+            MONITOR = 74, CAST = 75, JUMP = 76, MEDAL = 77, CALENDAR = 78, WING = 79;
+    /** Filas de iconos en ui.png (8 por fila). */
+    private static final int UI_ROWS = 10;
     // apps de apps.png (64 × 64 cada una)
     public static final int APP_INSTA = 0, APP_CAMERA = 1, APP_GALLERY = 2, APP_PHONE = 3, APP_PATREON = 4, APP_SETTINGS = 5, APP_MUSIC = 6,
             APP_WEATHER = 7, APP_COMPASS = 8, APP_CALC = 9, APP_FLASH = 10, APP_MESSAGES = 11, APP_NOTES = 12, APP_MAP = 13, APP_WALLET = 14;
@@ -79,7 +83,7 @@ public final class D {
     }
 
     public static void icon(G g, int idx, int x, int y, int size, int argb) {
-        g.blitTint(UI, x, y, size, size, (idx % 8) * 24, (idx / 8) * 24, 24, 24, 192, 192, argb);
+        g.blitTint(UI, x, y, size, size, (idx % 8) * 24, (idx / 8) * 24, 24, 24, 192, 24 * UI_ROWS, argb);
     }
 
     public static void app(G g, int idx, int x, int y, int size) {

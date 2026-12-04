@@ -351,10 +351,29 @@ public final class AutoTest {
         add("letras (fin)", 300, () -> {
             LetrasHud.debugOtro = null;
             LetrasHud.debugLetraOtro = null;
+            LetrasHud.debugSeg = -1;
             Prefs.lyricsMine = true;
             Prefs.lyricsNet = true;
             ui(true);
         });
+        // ---- la letra completa en la app de Música y "Buscar otra letra" (con resultados de prueba, sin internet)
+        add("música (abrir)", 1500, () -> ClientHooks.open(new PhoneScreen(0, "music")));
+        photo("9_musica_letra", 800, () -> {
+            if (mc.screen instanceof PhoneScreen ps && ps.app instanceof MusicApp m) {
+                m.testLetra();
+            }
+        });
+        add("letra (comprobar)", 200, () -> check(mc.screen instanceof PhoneScreen ps && ps.app instanceof MusicApp m && m.testModo() == 1,
+                "se abre la letra completa"));
+        photo("9_musica_buscar_letra", 800, () -> {
+            if (mc.screen instanceof PhoneScreen ps && ps.app instanceof MusicApp m) {
+                m.testBuscar();
+            }
+        });
+        add("buscar (comprobar)", 200, () -> check(mc.screen instanceof PhoneScreen ps && ps.app instanceof MusicApp m && m.testModo() == 2
+                && ps.boxValue().length() > 0, "la caja de búsqueda trae el nombre de la canción (" + (mc.screen instanceof PhoneScreen ps
+                ? ps.boxValue() : "") + ")"));
+        add("cerrar música", 600, AutoTest::close);
 
         // ---- la bocina (encendida y apagada)
         photo("5_bocinas", 2000, () -> lookFrom(7.5, -3.6, 7.5, GROUND + 0.5, -6.5));

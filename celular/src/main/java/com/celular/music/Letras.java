@@ -23,10 +23,13 @@ import java.util.Map;
 /**
  * Busca la letra de una canción, en este orden:
  * <ol>
+ * <li>la que eligió el jugador con "Buscar otra letra" (o "Sin letra");</li>
  * <li>un archivo <code>.lrc</code> (o <code>.txt</code>) con el mismo nombre junto a la canción, o en una carpeta <code>letras</code>;</li>
  * <li>la letra guardada dentro de la canción (MP3: marcos SYLT y USLT; OGG: comentarios LYRICS);</li>
  * <li>lo que ya se bajó antes (carpeta de caché);</li>
- * <li>internet: LRCLIB (lrclib.net, gratis), por título, artista y duración. Lo que encuentra se guarda en la caché.</li>
+ * <li>internet: LRCLIB (lrclib.net, gratis), por título, artista y duración. Si no la encuentra, prueba más formas: limpia el nombre
+ * ("(Official Video)", "[HD]", número de pista, "feat."), lo saca del nombre del archivo, al revés... ({@link NombreLimpio}). Lo que
+ * encuentra se guarda en la caché.</li>
  * </ol>
  * Todo pasa en un hilo aparte ("Celular-Letras"); mientras tanto {@link #get} devuelve null. Sin nada de Minecraft.
  */
@@ -42,14 +45,41 @@ public final class Letras {
         public final String titulo;
         public final String artista;
         public final int segundos;
+        /** Nombre del archivo (para sacar título y artista si las etiquetas no sirven); puede ser null. */
+        public final String archivo;
 
         public Pedido(String clave, Path audio, String ext, String titulo, String artista, int segundos) {
+            this(clave, audio, ext, titulo, artista, segundos, audio == null || audio.getFileName() == null ? null : audio.getFileName().toString());
+        }
+
+        public Pedido(String clave, Path audio, String ext, String titulo, String artista, int segundos, String archivo) {
             this.clave = clave;
             this.audio = audio;
             this.ext = ext == null ? "" : ext.toLowerCase(Locale.ROOT);
             this.titulo = titulo == null ? "" : titulo.trim();
             this.artista = artista == null ? "" : artista.trim();
             this.segundos = segundos;
+            this.archivo = archivo;
+        }
+    }
+
+    /** Una letra que se puede elegir ("Buscar otra letra"). */
+    public static final class Opcion {
+        public final String titulo, artista, album;
+        public final int segundos;
+        public final String conTiempos, sinTiempos;
+
+        public Opcion(String titulo, String artista, String album, int segundos, String conTiempos, String sinTiempos) {
+            this.titulo = titulo;
+            this.artista = artista;
+            this.album = album;
+            this.segundos = segundos;
+            this.conTiempos = conTiempos;
+            this.sinTiempos = sinTiempos;
+        }
+
+        public boolean sincronizada() {
+            return conTiempos != null;
         }
     }
 
@@ -126,6 +156,24 @@ public final class Letras {
     // ------------------------------------------------------------------ buscar (sin hilo: lo usan las pruebas)
 
     public static Letra buscar(Pedido p) throws IOException {
+        // 0) la que eligió el jugador con "Buscar otra letra" (o "Sin letra")
+        Path c0 = cache;
+        if (c0 != null) {
+            String n = seguro(p.clave) + ".elegida";
+            if (Files.isRegularFile(c0.resolve(n + ".none"))) {
+                return null;
+            }
+            for (String ext : new String[]{".lrc", ".txt"}) {
+                Path f = c0.resolve(n + ext);
+                if (Files.isRegularFile(f)) {
+                    Letra l = Letra.de(Files.readString(f, StandardCharsets.UTF_8), p.segundos);
+                    if (l != null) {
+                        l.origen = "elegida";
+                        return l;
+                    }
+                }
+            }
+        }
         // 1) archivo junto a la canción
         if (p.audio != null) {
             String txt = archivoJunto(p.audio);
@@ -168,7 +216,7 @@ public final class Letras {
             }
         }
         // 4) internet
-        if (!internet || p.titulo.isEmpty()) {
+        if (!internet || (p.titulo.isEmpty() && (p.archivo == null || p.archivo.isBlank()))) {
             return null;
         }
         Letra l = null;
@@ -512,36 +560,208 @@ public final class Letras {
     static String[] lrclib(Pedido p) throws IOException {
         String dur = p.segundos > 0 ? "&duration=" + p.segundos : "";
         boolean respondio = false;
-        if (!p.artista.isEmpty()) {
-            Object[] r = pedir("/api/get?track_name=" + q(p.titulo) + "&artist_name=" + q(p.artista) + dur);
+        List<String[]> vars = NombreLimpio.variantes(p.titulo, p.artista, p.archivo);
+        List<Object> todos = new ArrayList<>();
+        int pedidos = 0;
+        // 1) exacto (título + artista + duración), con las formas que tienen artista
+        for (String[] v : vars) {
+            if (v[1].isEmpty() || pedidos >= 4) {
+                continue;
+            }
+            Object[] r = pedir("/api/get?track_name=" + q(v[0]) + "&artist_name=" + q(v[1]) + dur);
+            pedidos++;
             respondio = true;
             if ((int) r[0] == 200) {
-                String[] l = letraDe(Json.parse((String) r[1]));
-                if (l != null) {
+                Object o = Json.parse((String) r[1]);
+                String[] l = letraDe(o);
+                if (l != null && l[0] != null) {
                     return l;
+                }
+                if (o != null) {
+                    todos.add(o);
                 }
             }
         }
+        // 2) búsquedas, de la más exacta a la más suelta; se para en cuanto una cuadra bien
         List<String> busquedas = new ArrayList<>();
-        busquedas.add("/api/search?track_name=" + q(p.titulo) + (p.artista.isEmpty() ? "" : "&artist_name=" + q(p.artista)));
-        busquedas.add("/api/search?q=" + q((p.artista + " " + p.titulo).trim()));
+        for (String[] v : vars) {
+            busquedas.add("/api/search?track_name=" + q(v[0]) + (v[1].isEmpty() ? "" : "&artist_name=" + q(v[1])));
+        }
+        for (String[] v : vars) {
+            busquedas.add("/api/search?q=" + q((v[1] + " " + v[0]).trim()));
+        }
+        java.util.Set<String> hechas = new java.util.HashSet<>();
         for (String b : busquedas) {
+            if (!hechas.add(b) || pedidos >= 10) {
+                continue;
+            }
             Object[] r = pedir(b);
+            pedidos++;
             respondio = true;
             if ((int) r[0] != 200) {
                 continue;
             }
             Object arr = Json.parse((String) r[1]);
-            String[] l = mejor(arr, p.segundos);
-            if (l != null) {
+            if (arr instanceof List<?> l) {
+                todos.addAll(l);
+            }
+            String[] l = mejor(arr, p.segundos, 3);
+            if (l != null && l[0] != null) {
                 return l;
             }
+        }
+        // 3) lo mejor de todo lo que se juntó: primero con tiempos y duración parecida (±8 s, luego ±20 s); si no, sin tiempos
+        String[] l = mejor(todos, p.segundos, 8);
+        if (l == null) {
+            l = mejor(todos, p.segundos, 20);
+        }
+        if (l == null && p.segundos > 0) {
+            l = mejor(todos, -1, 0);
+            if (l != null) {
+                l = new String[]{null, l[1] != null ? l[1] : sinMarcas(l[0])};   // otra versión: sin tiempos (se reparten)
+            }
+        }
+        if (l != null) {
+            return l;
         }
         return respondio ? new String[]{null, null} : null;
     }
 
+    /** Quita las marcas [mm:ss.xx] de una letra con tiempos (para usarla como letra sin tiempos). */
+    static String sinMarcas(String lrc) {
+        return lrc == null ? null : lrc.replaceAll("\\[[0-9:.]+\\]|<[0-9:.]+>", "").replaceAll("(?m)^\\s+", "").trim();
+    }
+
+    /** Las letras que se pueden elegir para esta canción (o para lo que escribió el jugador en {@code consulta}). Tarda: no usar en el juego. */
+    public static List<Opcion> opciones(Pedido p, String consulta) throws IOException {
+        List<String> busquedas = new ArrayList<>();
+        if (consulta != null && !consulta.isBlank()) {
+            busquedas.add("/api/search?q=" + q(consulta.trim()));
+        } else {
+            List<String[]> vars = NombreLimpio.variantes(p.titulo, p.artista, p.archivo);
+            for (String[] v : vars) {
+                busquedas.add("/api/search?track_name=" + q(v[0]) + (v[1].isEmpty() ? "" : "&artist_name=" + q(v[1])));
+            }
+            for (String[] v : vars) {
+                busquedas.add("/api/search?q=" + q((v[1] + " " + v[0]).trim()));
+            }
+        }
+        List<Opcion> out = new ArrayList<>();
+        java.util.Set<String> vistos = new java.util.HashSet<>();
+        int pedidos = 0;
+        for (String b : busquedas) {
+            if (pedidos >= 6 || out.size() >= 30) {
+                break;
+            }
+            Object[] r = pedir(b);
+            pedidos++;
+            if ((int) r[0] != 200 || !(Json.parse((String) r[1]) instanceof List<?> l)) {
+                continue;
+            }
+            for (Object o : l) {
+                if (!(o instanceof Map<?, ?> m) || Boolean.TRUE.equals(m.get("instrumental"))) {
+                    continue;
+                }
+                String[] le = letraDe(m);
+                if (le == null) {
+                    continue;
+                }
+                String id = String.valueOf(m.get("id"));
+                if (!vistos.add(id)) {
+                    continue;
+                }
+                int d = m.get("duration") instanceof Number n ? (int) Math.round(n.doubleValue()) : 0;
+                out.add(new Opcion(str(m.get("trackName")), str(m.get("artistName")), str(m.get("albumName")), d, le[0], le[1]));
+            }
+        }
+        // primero las que tienen tiempos y duran lo mismo que la canción
+        int seg = p.segundos;
+        out.sort(java.util.Comparator.comparingDouble(o -> (seg > 0 && o.segundos > 0 ? Math.abs(o.segundos - seg) : 30) + (o.sincronizada() ? 0 : 15)));
+        return out;
+    }
+
+    private static String str(Object o) {
+        return o instanceof String x ? x : "";
+    }
+
+    /** El jugador eligió esta letra: se guarda (gana sobre todo lo demás) y se usa ya. */
+    public static Letra elegir(Pedido p, Opcion o) {
+        Letra l = o.conTiempos != null ? Letra.lrc(o.conTiempos) : null;
+        if (l == null && o.sinTiempos != null) {
+            l = Letra.plana(o.sinTiempos, p.segundos);
+        }
+        if (l == null || l.vacia()) {
+            return null;
+        }
+        l.origen = "elegida";
+        guardarElegida(p, l.guardar(), l.sincronizada ? ".lrc" : ".txt");
+        synchronized (RES) {
+            RES.put(p.clave, l);
+        }
+        return l;
+    }
+
+    /** El jugador no quiere letra en esta canción. */
+    public static void quitar(Pedido p) {
+        guardarElegida(p, "", ".none");
+        synchronized (RES) {
+            RES.put(p.clave, NINGUNA);
+        }
+    }
+
+    /** Lo que eligió el jugador para esta canción: "letra" (eligió una), "ninguna" (pidió "Sin letra") o "" (nada: es la automática). */
+    public static String eleccion(Pedido p) {
+        Path c = cache;
+        if (c == null) {
+            return "";
+        }
+        String n = seguro(p.clave) + ".elegida";
+        if (Files.isRegularFile(c.resolve(n + ".none"))) {
+            return "ninguna";
+        }
+        return Files.isRegularFile(c.resolve(n + ".lrc")) || Files.isRegularFile(c.resolve(n + ".txt")) ? "letra" : "";
+    }
+
+    /** Vuelve a buscar sola la letra (olvida lo elegido). */
+    public static void reiniciar(Pedido p) {
+        Path c = cache;
+        if (c != null) {
+            String n = seguro(p.clave);
+            for (String e : new String[]{".elegida.lrc", ".elegida.txt", ".elegida.none", ".lrc", ".txt", ".none"}) {
+                try {
+                    Files.deleteIfExists(c.resolve(n + e));
+                } catch (IOException ignored) {
+                }
+            }
+        }
+        synchronized (RES) {
+            RES.remove(p.clave);
+        }
+    }
+
+    private static void guardarElegida(Pedido p, String texto, String ext) {
+        Path c = cache;
+        if (c == null) {
+            return;
+        }
+        String n = seguro(p.clave) + ".elegida";
+        try {
+            Files.createDirectories(c);
+            for (String e : new String[]{".lrc", ".txt", ".none"}) {
+                Files.deleteIfExists(c.resolve(n + e));
+            }
+            Files.writeString(c.resolve(n + ext), texto, StandardCharsets.UTF_8);
+        } catch (IOException ignored) {
+        }
+    }
+
     /** De una lista de resultados, la que mejor cuadra con la duración (las que tienen tiempos primero). */
     static String[] mejor(Object arr, int segundos) {
+        return mejor(arr, segundos, 8);
+    }
+
+    /** Igual, con la diferencia de duración que se acepta (segundos). */
+    static String[] mejor(Object arr, int segundos, int tolerancia) {
         if (!(arr instanceof List<?> l)) {
             return null;
         }
@@ -557,7 +777,7 @@ public final class Letras {
             }
             double d = m.get("duration") instanceof Number n ? n.doubleValue() : -1;
             double diff = segundos > 0 && d > 0 ? Math.abs(d - segundos) : 0;
-            if (segundos > 0 && d > 0 && diff > 8) {
+            if (segundos > 0 && d > 0 && diff > tolerancia) {
                 continue;                            // otra versión de la canción: los tiempos no cuadrarían
             }
             double score = diff + (le[0] == null ? 5 : 0);
