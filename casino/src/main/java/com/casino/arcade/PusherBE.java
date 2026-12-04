@@ -181,6 +181,22 @@ public class PusherBE extends ArcadeBE {
     @Override
     public void clientTick() {
         PusherSim.Fall f = sim.step();
+        if (level != null) {
+            var r = level.getRandom();
+            // destellos en la charola cuando caen monedas ganadas
+            for (int k = 0; k < Math.min(3, f.win + f.winCaps); k++) {
+                particle(net.minecraft.core.particles.ParticleTypes.END_ROD, (r.nextFloat() - 0.5F) * 0.5F, PusherSim.TRAY_Y + 0.1F, PusherSim.TRAY_Z,
+                        0, 0.02F + r.nextFloat() * 0.02F, 0.01F);
+            }
+            // el BONUS se detuvo con premio: fuegos artificiales arriba
+            long since = level.getGameTime() - reelAt;
+            if (reelResult != 0 && since >= REEL_TICKS && since < REEL_TICKS + (reelResult >= 15 ? 60 : 20) && since % 4 == 0) {
+                for (int k = 0; k < (reelResult >= 15 ? 6 : 3); k++) {
+                    particle(net.minecraft.core.particles.ParticleTypes.FIREWORK, (r.nextFloat() - 0.5F) * 0.6F, 1.65F, 0.2F,
+                            (r.nextFloat() - 0.5F) * 0.08F, 0.05F + r.nextFloat() * 0.06F, 0.06F);
+                }
+            }
+        }
         if (level != null && (f.lands > 0 || f.drops > 0)) {
             // el "clinc" de las monedas que caen, solo para quien está cerca
             level.playLocalSound(worldPosition.getX() + 0.5, worldPosition.getY() + 0.8, worldPosition.getZ() + 0.5, ModSounds.CHIP.get(),

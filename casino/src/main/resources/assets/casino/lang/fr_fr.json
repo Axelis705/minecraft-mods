@@ -1394,5 +1394,9 @@
   "casino.pusher.lcd_hint": "Hit the cup in the middle",
   "casino.pusher.lcd_won": "+%s COINS",
   "casino.ducks.board_bets": "%s coin",
-  "casino.ducks.press_hint": "Button = 1 coin · sneaking = 5"
+  "casino.ducks.press_hint": "Button = 1 coin · sneaking = 5",
+  "casino.claw.window": "PRIZES",
+  "casino.claw.window_win": "PRIZE!",
+  "casino.ducks.leading": "In the lead: %s!",
+  "casino.ducks.go": "GO!"
 }

@@ -160,21 +160,24 @@ public final class ArcadeRenderers {
             // puente y carrito
             ArcadeGfx.box(vb, p, -0.44F, RAIL, cz - 0.018F, 0.44F, RAIL + 0.025F, cz + 0.018F, 0xFFC8CCD8, lt);
             ArcadeGfx.box(vb, p, cx - 0.035F, RAIL - 0.025F, cz - 0.03F, cx + 0.035F, RAIL + 0.03F, cz + 0.03F, 0xFF8C93A8, lt);
-            // cable (se mece un poquito al moverse)
-            float sway = (float) Math.sin((gt + pt) * 0.5) * 0.004F * (ph == ClawBE.MOVE ? Math.abs(be.tiltX(pt)) + Math.abs(be.tiltZ(pt)) : 0);
-            ArcadeGfx.box(vb, p, cx - 0.004F, headY + 0.04F, cz - 0.004F, cx + 0.004F, RAIL - 0.025F, cz + 0.004F, 0xFF303038, lt);
+            // el gancho cuelga del cable y se mece con la inercia (más cuanto más largo el cable)
+            float reach = (RAIL - headY) / (RAIL - headLow);
+            float sway = be.swayX(pt) * (0.4F + reach), swayZ = be.swayZ(pt) * (0.4F + reach);
+            float hx = cx + sway, hz = cz + swayZ;
+            ArcadeGfx.rod(vb, ps, cx, RAIL - 0.025F, cz, hx, headY + 0.055F, hz, 0.008F, 0xFF303038, lt);
+            p = ps.last();
             // cabeza
-            ArcadeGfx.box(vb, p, cx - 0.03F + sway, headY, cz - 0.03F, cx + 0.03F + sway, headY + 0.045F, cz + 0.03F, 0xFFE0B040, lt);
-            ArcadeGfx.box(vb, p, cx - 0.02F, headY + 0.045F, cz - 0.02F, cx + 0.02F, headY + 0.06F, cz + 0.02F, 0xFFB08020, lt);
+            ArcadeGfx.box(vb, p, hx - 0.03F, headY, hz - 0.03F, hx + 0.03F, headY + 0.045F, hz + 0.03F, 0xFFE0B040, lt);
+            ArcadeGfx.box(vb, p, hx - 0.02F, headY + 0.045F, hz - 0.02F, hx + 0.02F, headY + 0.06F, hz + 0.02F, 0xFFB08020, lt);
             // tres dedos
             float open = (1 - close);
             for (int i = 0; i < 3; i++) {
                 double a = Math.PI * 2 * i / 3 + Math.PI / 6;
                 float ox = (float) Math.cos(a), oz = (float) Math.sin(a);
                 float spread = 0.025F + open * 0.045F;
-                float kx = cx + sway + ox * spread, kz = cz + oz * spread;
+                float kx = hx + ox * spread, kz = hz + oz * spread;
                 float ky = headY - 0.06F;
-                ArcadeGfx.rod(vb, ps, cx + sway + ox * 0.02F, headY + 0.005F, cz + oz * 0.02F, kx, ky, kz, 0.009F, 0xFFD8DCE8, lt);
+                ArcadeGfx.rod(vb, ps, hx + ox * 0.02F, headY + 0.005F, hz + oz * 0.02F, kx, ky, kz, 0.009F, 0xFFD8DCE8, lt);
                 float tx = kx - ox * (0.018F + close * 0.012F), tz = kz - oz * (0.018F + close * 0.012F);
                 ArcadeGfx.rod(vb, ps, kx, ky, kz, tx, ky - 0.035F, tz, 0.008F, 0xFFD8DCE8, lt);
             }
@@ -203,12 +206,23 @@ public final class ArcadeRenderers {
                         px += (cx - px) * f;
                         pz += (cz - pz) * f;
                     } else {
-                        px = cx + sway;
-                        pz = cz;
+                        px = hx;
+                        pz = hz;
                         py = headY - 0.075F - rr * 0.6F;
                         if (ph == ClawBE.RELEASE) {
                             py -= Math.min(1, t / 4F) * (py - (FLOOR - 0.2F));
                         }
+                    }
+                }
+                if (i == be.slipIdx && !carried) {
+                    // se resbaló: cae desde la garra y rebota hasta su lugar
+                    float f = Math.min(1F, (gt + pt - be.slipTime) / 12F);
+                    if (f < 1) {
+                        float fromY = headTop - be.slipDrop * (headTop - headLow) - 0.075F - rr * 0.6F;
+                        px = be.slipX + (px - be.slipX) * f;
+                        pz = be.slipZ + (pz - be.slipZ) * f;
+                        float fall = Math.min(1F, f * 1.8F);
+                        py = fromY + (py - fromY) * fall * fall + (float) Math.abs(Math.sin(f * Math.PI * 2.5)) * (1 - f) * 0.06F * (f > 0.55F ? 1 : 0);
                     }
                 }
                 int col = capsuleColor(be, i);
@@ -241,6 +255,21 @@ public final class ArcadeRenderers {
             float qx0 = ClawRules.CHUTE_X - ClawRules.CHUTE_R, qx1 = ClawRules.CHUTE_X + ClawRules.CHUTE_R;
             float qz0 = ClawRules.CHUTE_Z - ClawRules.CHUTE_R, qz1 = ClawRules.CHUTE_Z + ClawRules.CHUTE_R;
             ArcadeGfx.top(vb, p, qx0, qz0, qx1, qz1, FLOOR + 0.001F, 0xFF0A0614, lt);
+            // ventanita de premios (abajo, debajo de la boca): ahí aparece lo que ganaste
+            float wx0 = ClawRules.CHUTE_X - 0.13F, wx1 = ClawRules.CHUTE_X + 0.13F, wy0 = 0.30F, wy1 = 0.56F, wz = 0.4712F;
+            ArcadeGfx.front(vb, p, wx0 - 0.012F, wy0 - 0.012F, wx1 + 0.012F, wy1 + 0.012F, wz - 0.0004F, 0xFFC8CCD8, lt);
+            ArcadeGfx.front(vb, p, wx0, wy0, wx1, wy1, wz, 0xFF0A0614, lt);
+            long sinceWin = gt - be.winAt;
+            boolean celebrate = sinceWin >= 4 && sinceWin < 120;
+            if (celebrate) {
+                float f = Math.min(1F, (sinceWin + pt - 4) / 8F);
+                float rr = ClawRules.RADIUS[Math.max(0, Math.min(ClawRules.KINDS - 1, be.winKind))] * 0.9F;
+                float bounce = (float) Math.abs(Math.sin(Math.min(1F, (sinceWin + pt - 4) / 16F) * Math.PI * 2)) * 0.04F * (1 - Math.min(1F, (sinceWin - 4) / 16F));
+                float py = wy1 - rr + (wy0 + rr + 0.01F - (wy1 - rr)) * f * f + bounce;
+                int c = be.winKind == ClawRules.GOLD ? 0xFFFFC83A : be.winKind == ClawRules.SPECIAL ? 0xFFFFE070
+                        : CAPS[Math.floorMod(be.winColorSeed ^ (be.winColorSeed >>> 13), CAPS.length)];
+                ArcadeGfx.sphere(vb, p, ClawRules.CHUTE_X, py, wz - rr - 0.01F, rr, c, be.winKind == ClawRules.GOLD ? 0xFFE8A020 : 0xFFF4F4FA, FULL, 10);
+            }
             // pantalla de adentro (al fondo): oscura con luz propia
             ArcadeGfx.front(vb, p, -0.30F, 1.40F, 0.30F, 1.66F, -0.443F, 0xFF0A0A1C, FULL);
             ArcadeGfx.front(vb, p, -0.31F, 1.39F, 0.31F, 1.67F, -0.444F, 0xFF3FE8FF, FULL);
@@ -257,7 +286,11 @@ public final class ArcadeRenderers {
             if (ph == ClawBE.MOVE && (gt / 5) % 2 == 0 || press > 0) {
                 ArcadeGfx.coin(gl, p, bx, sy + 0.013F, bz, ClawView.BUTTON_R * 0.8F, dome - sy - 0.01F, 0xFFFF6070, 0xFF802030, FULL, 14);
             }
-            bulbs(gl, p, -0.44F, 1.80F, 0.44F, 1.97F, 0.485F, gt);
+            bulbs(gl, p, -0.44F, 1.80F, 0.44F, 1.97F, 0.485F, celebrate ? gt * 4 : gt);
+            // marco de la ventanita: parpadea cuando ganas
+            int wc = celebrate && (gt / 2) % 2 == 0 ? 0xFFFFE070 : neon(gt, 2);
+            ArcadeGfx.box(gl, p, wx0 - 0.012F, wy1 + 0.012F, wz, wx1 + 0.012F, wy1 + 0.018F, wz + 0.004F, wc, FULL);
+            ArcadeGfx.box(gl, p, wx0 - 0.012F, wy0 - 0.018F, wz, wx1 + 0.012F, wy0 - 0.012F, wz + 0.004F, wc, FULL);
             if (ph == ClawBE.MOVE) {
                 // sombra de la garra en el piso: ayuda a apuntar
                 ArcadeGfx.top(gl, p, cx - 0.014F, cz - 0.014F, cx + 0.014F, cz + 0.014F, base + 0.002F, 0x80FF4FD8, FULL);
@@ -272,7 +305,9 @@ public final class ArcadeRenderers {
             }
             Texts tx = new Texts();
             tx.add(Component.translatable("casino.claw.marquee"), 0, 1.83F, 0.49F, 0.075F, 0xFFFF7BE5, 0.5F);
-            tx.add(Component.translatable("casino.arcade.one_coin"), 0, 0.80F, 0.481F, 0.035F, 0xFFFFE070, 0.5F);
+            tx.add(Component.translatable("casino.arcade.one_coin"), 0.18F, 0.80F, 0.481F, 0.035F, 0xFFFFE070, 0.5F);
+            tx.add(Component.translatable(celebrate ? "casino.claw.window_win" : "casino.claw.window"), ClawRules.CHUTE_X, 0.245F, 0.4722F, 0.03F,
+                    celebrate && (gt / 3) % 2 == 0 ? 0xFFFFE070 : 0xFFFF7BE5, 0.5F);
             // la pantalla de adentro
             float sz2 = -0.442F;
             switch (ph) {
@@ -460,7 +495,8 @@ public final class ArcadeRenderers {
             ArcadeGfx.box(gl, p, -0.42F, 1.76F, -0.40F, -0.415F, 1.78F, 0.45F, neon(gt, 2), FULL);
             ArcadeGfx.box(gl, p, 0.415F, 1.76F, -0.40F, 0.42F, 1.78F, 0.45F, neon(gt, 3), FULL);
             ArcadeGfx.box(gl, p, -0.40F, PusherSim.LOW_Y - 0.004F, PusherSim.FRONT, 0.40F, PusherSim.LOW_Y, PusherSim.FRONT + 0.006F, neon(gt, 2), FULL);
-            bulbs(gl, p, -0.44F, 1.80F, 0.44F, 1.97F, 0.485F, gt);
+            boolean party = be.reelResult != 0 && gt - be.reelAt >= PusherBE.REEL_TICKS && gt - be.reelAt < PusherBE.REEL_TICKS + 100;
+            bulbs(gl, p, -0.44F, 1.80F, 0.44F, 1.97F, 0.485F, party || spinning ? gt * 4 : gt);
 
             Texts tx = new Texts();
             tx.add(Component.translatable("casino.pusher.marquee"), 0, 1.83F, 0.49F, 0.07F, 0xFF3FE8FF, 0.5F);
@@ -576,12 +612,18 @@ public final class ArcadeRenderers {
                 float gy = wy + 0.005F + gate * 0.14F;
                 ArcadeGfx.box(vb, p, START - 0.09F, gy, zc - LANE_W / 2 + 0.01F, START - 0.075F, gy + 0.06F, zc + LANE_W / 2 - 0.01F,
                         (gt / 6) % 2 == 0 ? 0xFFE83040 : 0xFFF4F4F4, lt);
-                // el pato
+                // el pato (el ganador salta de gusto y da vueltas)
                 float bob = (float) Math.sin(time * 0.35 + i * 1.7) * 0.006F;
+                boolean champ = ph == DuckRaceBE.RESULT && r.winner() == i;
+                if (champ) {
+                    bob += (float) Math.abs(Math.sin(time * 0.35)) * 0.07F;
+                }
                 ps.pushPose();
                 ps.translate(dx[i], wy - 0.016F + bob, zc);
                 if (ph == DuckRaceBE.RACE && r.spinning(i, secs)) {
                     ps.mulPose(Axis.YP.rotation((float) ((time * 0.6) % (Math.PI * 2))));
+                } else if (champ) {
+                    ps.mulPose(Axis.YP.rotationDegrees((time * 6) % 360));
                 }
                 ps.mulPose(Axis.ZP.rotationDegrees((float) Math.sin(time * 0.5 + i) * (ph == DuckRaceBE.RACE ? 8 : 4)));
                 float sc = 1.15F;
@@ -704,7 +746,26 @@ public final class ArcadeRenderers {
             Texts tx = new Texts();
             tx.add(Component.translatable("casino.ducks.marquee"), 0, 1.865F, 0.471F, 0.125F, 0xFFFFE070, 0.5F);
             float tz = bz + 0.002F;
-            tx.add(Component.translatable("casino.ducks.title"), -1.34F, 1.745F, tz, 0.05F, 0xFFFFE070, 0F);
+            int leader = 0;
+            for (int i = 1; i < DuckRace.N; i++) {
+                if (dx[i] > dx[leader]) {
+                    leader = i;
+                }
+            }
+            if (ph == DuckRaceBE.RACE && t > 20) {
+                // el narrador: quién va adelante
+                tx.add(Component.translatable("casino.ducks.leading", Component.translatable("casino.ducks.name." + r.name[leader])), -1.34F, 1.745F, tz, 0.05F,
+                        0xFF000000 | DUCK_COLORS[r.color[leader] % DUCK_COLORS.length], 0F);
+            } else {
+                tx.add(Component.translatable("casino.ducks.title"), -1.34F, 1.745F, tz, 0.05F, 0xFFFFE070, 0F);
+            }
+            if (ph == DuckRaceBE.BET && be.betLeft() <= 60 && be.betLeft() > 0 && !be.bets.isEmpty()) {
+                // cuenta regresiva grande sobre la pileta
+                int n = (be.betLeft() + 19) / 20;
+                tx.add(Component.literal(String.valueOf(n)), 0, 0.95F, 0.43F, 0.30F, n == 1 ? 0xFF40FF60 : n == 2 ? 0xFFFFE040 : 0xFFFF4040, 0.5F);
+            } else if (ph == DuckRaceBE.RACE && t < 25) {
+                tx.add(Component.translatable("casino.ducks.go"), 0, 0.98F, 0.43F, 0.20F, (gt / 3) % 2 == 0 ? 0xFF40FF60 : 0xFFFFFFFF, 0.5F);
+            }
             Component state = switch (ph) {
                 case DuckRaceBE.BET -> Component.translatable("casino.ducks.sign_bet", (be.betLeft() + 19) / 20);
                 case DuckRaceBE.RACE -> Component.translatable("casino.ducks.sign_race");

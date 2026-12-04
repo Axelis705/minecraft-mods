@@ -1394,5 +1394,9 @@
   "casino.pusher.lcd_hint": "Atínale a la copa del centro",
   "casino.pusher.lcd_won": "+%s MONEDAS",
   "casino.ducks.board_bets": "%s mon.",
-  "casino.ducks.press_hint": "Botón = 1 moneda · agachado = 5"
+  "casino.ducks.press_hint": "Botón = 1 moneda · agachado = 5",
+  "casino.claw.window": "PREMIOS",
+  "casino.claw.window_win": "¡PREMIO!",
+  "casino.ducks.leading": "¡Adelante: %s!",
+  "casino.ducks.go": "¡YA!"
 }

@@ -53,6 +53,61 @@ public class DuckRaceBE extends ArcadeBE {
         super(ArcadeReg.DUCKS_BE.get(), pos, state);
     }
 
+    /** La pileta: centro del carril i (z), altura de su agua, y dónde están la salida y la meta (x). */
+    public static float laneZ(int i) {
+        return 0.38F - 0.13F * i;
+    }
+
+    public static float laneY(int i) {
+        return 0.74F + 0.06F * i;
+    }
+
+    public static final float START = -1.25F, FINISH = 1.25F;
+    private int seenPhase = -1;
+
+    /** Dónde va el pato i (x) en este momento de la carrera. */
+    public float duckX(int i, double secs) {
+        return START + (float) Math.min(1.08, race().progress(i, secs)) * (FINISH - START);
+    }
+
+    @Override
+    public void clientTick() {
+        if (level == null) {
+            return;
+        }
+        var r = level.getRandom();
+        var pt = net.minecraft.core.particles.ParticleTypes.SPLASH;
+        float t = phaseTime(0);
+        if (phase == RACE) {
+            double secs = t / 20.0;
+            if (seenPhase != RACE) {
+                // ¡arrancan! salpicadas en la salida
+                for (int i = 0; i < DuckRace.N; i++) {
+                    for (int k = 0; k < 6; k++) {
+                        particle(pt, START + r.nextFloat() * 0.1F, laneY(i) + 0.02F, laneZ(i) + (r.nextFloat() - 0.5F) * 0.1F, 0, 0.08F, 0);
+                    }
+                }
+            }
+            if (level.getGameTime() % 2 == 0) {
+                int i = r.nextInt(DuckRace.N);
+                particle(pt, duckX(i, secs) - 0.07F, laneY(i) + 0.02F, laneZ(i) + (r.nextFloat() - 0.5F) * 0.06F, -0.02F, 0.05F, 0);
+                if (race().spinning(i, secs)) {
+                    particle(net.minecraft.core.particles.ParticleTypes.BUBBLE_POP, duckX(i, secs), laneY(i) + 0.03F, laneZ(i), 0, 0.02F, 0);
+                }
+            }
+        } else if (phase == RESULT) {
+            int w = race().winner();
+            if (seenPhase != RESULT || (t < 60 && level.getGameTime() % 8 == 0)) {
+                // fuegos artificiales sobre el ganador
+                for (int k = 0; k < (seenPhase != RESULT ? 25 : 6); k++) {
+                    particle(net.minecraft.core.particles.ParticleTypes.FIREWORK, FINISH - 0.1F + r.nextFloat() * 0.2F, laneY(w) + 0.25F + r.nextFloat() * 0.2F,
+                            laneZ(w), (r.nextFloat() - 0.5F) * 0.12F, 0.04F + r.nextFloat() * 0.08F, (r.nextFloat() - 0.5F) * 0.12F);
+                }
+            }
+        }
+        seenPhase = phase;
+    }
+
     @Override
     protected net.minecraft.world.phys.AABB renderBox() {
         return new net.minecraft.world.phys.AABB(worldPosition).inflate(2.0, 0, 2.0).expandTowards(0, 2.2, 0);
@@ -148,6 +203,14 @@ public class DuckRaceBE extends ArcadeBE {
         sync();
     }
 
+    /** Para probar: faltan 2.5 s para que cierren las apuestas (se ve la cuenta regresiva). */
+    public void debugCountdown() {
+        if (phase == BET) {
+            phaseStart = now() - (DuckRace.BET_TICKS - 50);
+            sync();
+        }
+    }
+
     /** Para probar (y para el dueño): cierra las apuestas y arranca la carrera ya. */
     public void debugStart() {
         if (phase == BET) {
@@ -184,6 +247,11 @@ public class DuckRaceBE extends ArcadeBE {
                     }
                 } else if (t % 100 == 0) {
                     sync();
+                }
+                long left = DuckRace.BET_TICKS - t;
+                if (!bets.isEmpty() && left > 0 && left <= 60 && left % 20 == 0) {
+                    // 3, 2, 1...
+                    level.playSound(null, worldPosition.above(), ModSounds.SLOT_STOP.get(), SoundSource.BLOCKS, 0.7F, left == 20 ? 1.6F : 1.1F);
                 }
             }
             case RACE -> {

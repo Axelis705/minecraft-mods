@@ -32,6 +32,24 @@ public abstract class ArcadeBE extends CasinoBE {
         }
     }
 
+    /** De coordenadas de la máquina (x a la derecha del jugador, z hacia el jugador) al mundo: {x, y, z}. */
+    public double[] toWorld(double lx, double ly, double lz) {
+        double a = Math.toRadians(-facing().toYRot());
+        double wx = lx * Math.cos(a) + lz * Math.sin(a), wz = -lx * Math.sin(a) + lz * Math.cos(a);
+        return new double[]{worldPosition.getX() + 0.5 + wx, worldPosition.getY() + ly, worldPosition.getZ() + 0.5 + wz};
+    }
+
+    /** Partículas en el cliente, en coordenadas de la máquina. */
+    protected void particle(net.minecraft.core.particles.ParticleOptions type, double lx, double ly, double lz, double vx, double vy, double vz) {
+        if (level == null) {
+            return;
+        }
+        double[] w = toWorld(lx, ly, lz);
+        double a = Math.toRadians(-facing().toYRot());
+        double wvx = vx * Math.cos(a) + vz * Math.sin(a), wvz = -vx * Math.sin(a) + vz * Math.cos(a);
+        level.addParticle(type, w[0], w[1], w[2], wvx, vy, wvz);
+    }
+
     public long now() {
         return level == null ? 0 : level.getGameTime();
     }

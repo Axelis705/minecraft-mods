@@ -287,6 +287,12 @@ public final class ArcadeAutoTest {
         });
         add("garra: cámara de vuelta", 1500, () -> {
         });
+        photo("garra_ventanita_antes", 600, () -> look(-3.5, -60, 2.2, -3.72, -59.55, 0.5));
+        add("garra: gana", 700, () -> onServer(p -> ((ClawBE) p.level().getBlockEntity(CLAW)).debugWin(p)));
+        add("garra: foto premio", 300, () -> {
+            check(be(CLAW, ClawBE.class).winAt > 0, "la garra celebró el premio");
+            shot("garra_premio");
+        });
         photo("garra_otro_lado", 300, () -> look(-1.8, -60, 2.2, -3.5, -59.0, 1.2));
         // ---- empuja-monedas de dos pisos
         photo("empuja_mesa", 1200, () -> look(-1.5, -60, 2.0, -1.5, -59.2, 0.3));
@@ -328,7 +334,10 @@ public final class ArcadeAutoTest {
             check(d.totals()[2] == 3, "la apuesta al pato 3 quedó (" + d.totals()[2] + " monedas)");
             shot("patos_apostado");
         });
-        add("patos: arrancar", 4000, () -> onServer(p -> ((DuckRaceBE) p.level().getBlockEntity(DUCKS)).debugStart()));
+        add("patos: cuenta regresiva", 700, () -> onServer(p -> ((DuckRaceBE) p.level().getBlockEntity(DUCKS)).debugCountdown()));
+        add("patos: foto cuenta", 300, () -> shot("patos_cuenta"));
+        add("patos: espera salida", 3500, () -> {
+        });
         add("patos: foto carrera", 300, () -> {
             DuckRaceBE d = be(DUCKS, DuckRaceBE.class);
             check(d.phase() == DuckRaceBE.RACE, "los patos están corriendo (fase " + d.phase() + ")");
@@ -343,8 +352,10 @@ public final class ArcadeAutoTest {
                 return;
             }
             check(d.phase() == DuckRaceBE.RESULT, "la carrera terminó (fase " + d.phase() + ")");
-            look(2.5, -60, 3.8, 2.5, -59.0, 0.5);
+            look(2.9, -60, 2.6, 3.0, -59.0, 0.3);
         });
+        add("patos: foto ganador", 600, () -> shot("patos_ganador"));
+        add("patos: de frente", 100, () -> look(2.5, -60, 3.8, 2.5, -59.0, 0.5));
         add("patos: foto resultado", 300, () -> shot("patos_resultado"));
         photo("fila_final", 1500, () -> look(-0.5, -60, 6.0, -0.5, -59, 0.5));
         add("fin", 3000, () -> log("AUTOTEST_FIN fallos=" + fails));

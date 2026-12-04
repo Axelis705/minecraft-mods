@@ -103,6 +103,27 @@ public class ClawBE extends ArcadeBE {
     public long pressAt = -99;
     private int lastPhase;
 
+    /** El gancho se mece con la inercia (cuánto se aparta del carrito, en bloques) ahora y en el tick anterior. */
+    public float swayX, swayZ, pswayX, pswayZ;
+    private float swayVx, swayVz, lastX = Float.NaN, lastZ, lastVx, lastVz;
+    /** El premio que se resbaló (para verlo caer rebotando): cuál, cuándo y desde dónde. */
+    public int slipIdx = -1;
+    public long slipTime;
+    public float slipX, slipZ, slipDrop;
+    private int prevHeld = -1;
+    /** Cuándo ganó el último premio y de qué tipo (para la ventanita de premios y las luces). */
+    public long winAt = -999;
+    public int winKind;
+    public int winColorSeed;
+
+    public float swayX(float pt) {
+        return pswayX + (swayX - pswayX) * pt;
+    }
+
+    public float swayZ(float pt) {
+        return pswayZ + (swayZ - pswayZ) * pt;
+    }
+
     public float tiltX(float pt) {
         return ptiltX + (tiltX - ptiltX) * pt;
     }
@@ -181,6 +202,19 @@ public class ClawBE extends ArcadeBE {
         input = 0;
         level.playSound(null, worldPosition.above(), ModSounds.SLOT_LEVER.get(), SoundSource.BLOCKS, 0.35F, 0.7F);
         setPhase(DOWN);
+    }
+
+    /** Para probar: la garra ya trae el primer premio sobre la boca y lo suelta (se gana). */
+    public void debugWin(ServerPlayer p) {
+        if (n == 0 || phase != IDLE) {
+            return;
+        }
+        owner = p.getUUID();
+        ownerName = p.getGameProfile().getName();
+        held = 0;
+        x = px = ClawRules.CHUTE_X;
+        z = pz = ClawRules.CHUTE_Z;
+        setPhase(RELEASE);
     }
 
     /** Agachado: con un objeto en la mano lo pone de premio especial; con la mano vacía dice cuál es. */
@@ -436,6 +470,53 @@ public class ClawBE extends ArcadeBE {
         if (phase == DOWN && lastPhase != DOWN && level != null) {
             pressAt = level.getGameTime();
         }
+        // vaivén del gancho: un resorte que se atrasa cuando el carrito acelera o frena
+        pswayX = swayX;
+        pswayZ = swayZ;
+        if (Float.isNaN(lastX)) {
+            lastX = x;
+            lastZ = z;
+        }
+        float vx = x - lastX, vz = z - lastZ;
+        float ax = vx - lastVx, az = vz - lastVz;
+        lastX = x;
+        lastZ = z;
+        lastVx = vx;
+        lastVz = vz;
+        float hold = held >= 0 && (phase == UP || phase == CARRY) ? 1.3F : 1F;   // con premio pesa más y se mece más
+        swayVx += -0.10F * swayX - 0.10F * swayVx - ax * 1.6F * hold;
+        swayVz += -0.10F * swayZ - 0.10F * swayVz - az * 1.6F * hold;
+        swayX = Math.max(-0.05F, Math.min(0.05F, swayX + swayVx));
+        swayZ = Math.max(-0.05F, Math.min(0.05F, swayZ + swayVz));
+        if (level != null) {
+            long gt = level.getGameTime();
+            // se le resbaló el premio mientras subía
+            if (prevHeld >= 0 && held < 0 && phase == UP) {
+                slipIdx = prevHeld;
+                slipTime = gt;
+                slipX = x + swayX;
+                slipZ = z + swayZ;
+                slipDrop = ClawRules.drop(phase, (int) phaseTime(0));
+                level.playLocalSound(worldPosition.getX() + 0.5, worldPosition.getY() + 1.2, worldPosition.getZ() + 0.5,
+                        ModSounds.PLINKO_LAND.get(), SoundSource.BLOCKS, 0.5F, 1.2F, false);
+            }
+            // ganó: el premio cae a la ventanita de abajo, con chispas
+            if (phase == RELEASE && lastPhase != RELEASE && held >= 0 && held < n) {
+                winAt = gt;
+                winKind = kinds[held];
+                winColorSeed = Float.floatToIntBits(rots[held]);
+            }
+            long sinceWin = gt - winAt;
+            if (sinceWin >= 4 && sinceWin < 40 && sinceWin % 3 == 0) {
+                var r = level.getRandom();
+                for (int k = 0; k < (winKind >= ClawRules.GOLD ? 4 : 2); k++) {
+                    particle(sinceWin < 10 ? net.minecraft.core.particles.ParticleTypes.FIREWORK : net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER,
+                            ClawRules.CHUTE_X + (r.nextFloat() - 0.5F) * 0.15F, 0.62F + r.nextFloat() * 0.2F, 0.52F,
+                            (r.nextFloat() - 0.5F) * 0.05F, 0.03F + r.nextFloat() * 0.04F, 0.04F + r.nextFloat() * 0.03F);
+                }
+            }
+        }
+        prevHeld = held;
         lastPhase = phase;
     }
 
