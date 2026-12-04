@@ -115,6 +115,11 @@ public final class ClawView {
         mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
     }
 
+    /** ¿Estás viendo la máquina en primera persona (tu cabeza no se dibuja para ti)? */
+    public static boolean firstPerson(Player p) {
+        return stage != 0 && p == Minecraft.getInstance().player;
+    }
+
     public static void end() {
         if (stage == 1) {
             stage = 2;
@@ -236,20 +241,17 @@ public final class ClawView {
             int ti = (int) t;
             float drop = ClawRules.drop(ph, ti) + (ClawRules.drop(ph, ti + 1) - ClawRules.drop(ph, ti)) * (t - ti);
             float headY = 1.65F - drop * 0.58F;
+            // primera persona: desde tus ojos (un poquito al frente, tu cabeza no se dibuja para ti); abajo se ven tus brazos en la
+            // palanca y el botón. Tus ojos siguen a la garra.
+            Vec3 ahead = world(c, 0, 0, -0.12).subtract(world(c, 0, 0, 0));
+            tCam = eye.add(ahead);
+            k = 9F;
             if (ph == ClawBE.DOWN || ph == ClawBE.GRAB || ph == ClawBE.UP) {
-                // la garra baja: la cámara se acerca y la sigue
-                tCam = world(c, 1.05 + cx * 0.2, 2.3, 1.2);
-                tLook = world(c, cx, headY - 0.1, cz);
-                k = 2.6F;
+                tLook = world(c, cx, headY - 0.12, cz);
             } else if (ph == ClawBE.CARRY || ph == ClawBE.RELEASE) {
-                tCam = world(c, 0.7, 2.12, 1.35);
-                tLook = world(c, (cx + ClawRules.CHUTE_X) / 2, 1.1, (cz + ClawRules.CHUTE_Z) / 2);
-                k = 2.2F;
+                tLook = world(c, (cx + ClawRules.CHUTE_X) / 2, 1.05, (cz + ClawRules.CHUTE_Z) / 2);
             } else {
-                // detrás de tu hombro derecho, viendo el foso por encima (sin que tu cabeza lo tape)
-                tCam = world(c, 1.2, 2.45, 2.0);
-                tLook = world(c, cx * 0.45, 1.12, cz * 0.45 - 0.05);
-                k = 2.4F;
+                tLook = world(c, cx * 0.6, 1.02, cz * 0.6 + 0.02);
             }
         } else {
             stage = 2;
@@ -259,7 +261,7 @@ public final class ClawView {
         }
         float a = smooth(k, dt);
         cam = cam.add(tCam.subtract(cam).scale(a));
-        look = look.add(tLook.subtract(look).scale(smooth(k * 1.4F, dt)));
+        look = look.add(tLook.subtract(look).scale(smooth(stage == 1 ? 3.5F : k * 1.4F, dt)));
         if (stage == 2 && cam.distanceTo(eye) < 0.12) {
             finish();
             return null;
@@ -391,6 +393,13 @@ public final class ClawView {
     //$$     }
     //$$     float pt = s.ageInTicks - (float) Math.floor(s.ageInTicks);
     //$$     poseArm(m, c, side == HumanoidArm.RIGHT, s.x, s.y, s.z, s.bodyRot, s.ageInTicks, pt, s.scale);
+    //$$     var me = Minecraft.getInstance().player;
+    //$$     if (me != null && me.getId() == s.id && firstPerson(me)) {
+    //$$         // la cámara está en tus ojos: tu cabeza (y lo que lleva) no se dibuja; el modelo vuelve a su tamaño en el siguiente cuadro
+    //$$         m.head.xScale = 0;
+    //$$         m.head.yScale = 0;
+    //$$         m.head.zScale = 0;
+    //$$     }
     //$$ }
     //#else
     private static ClawBE current;
@@ -418,16 +427,31 @@ public final class ClawView {
             hiddenOff = inv.offhand.get(0);
             inv.items.set(inv.selected, ItemStack.EMPTY);
             inv.offhand.set(0, ItemStack.EMPTY);
+            if (firstPerson(p)) {
+                // la cámara está en tus ojos: tu cabeza no se dibuja (se devuelve al terminar)
+                headless = m;
+                hatWas = m.hat.visible;
+                m.head.visible = false;
+                m.hat.visible = false;
+            }
         }
     }
+
+    private static HumanoidModel<?> headless;
+    private static boolean hatWas;
 
     @SubscribeEvent
     public static void onPlayerDone(RenderPlayerEvent.Post e) {
         restore();
     }
 
-    /** Devuelve a la mano lo que se escondió para dibujar al jugador. */
+    /** Devuelve a la mano lo que se escondió para dibujar al jugador (y su cabeza). */
     private static void restore() {
+        if (headless != null) {
+            headless.head.visible = true;
+            headless.hat.visible = hatWas;
+            headless = null;
+        }
         if (hiddenFrom != null) {
             var inv = hiddenFrom.getInventory();
             if (inv.items.get(inv.selected).isEmpty()) {
