@@ -1,0 +1,339 @@
+[04Dec2026 06:33:51.162] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--gameDir, ., --launchTarget, forge_userdev_client, --version, MOD_DEV, --assetIndex, 34, --assetsDir, /home/runner/.minecraft/assets, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[04Dec2026 06:33:51.164] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS
+[04Dec2026 06:33:51.164] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.2.6 starting: java version 25.0.5.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
+[04Dec2026 06:33:51.237] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/casino-26.3/run/config/fml.toml is not correct. Correcting
+[04Dec2026 06:33:51.239] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[04Dec2026 06:33:51.239] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
+[04Dec2026 06:33:51.241] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[04Dec2026 06:33:51.241] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[04Dec2026 06:33:51.241] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[04Dec2026 06:33:51.241] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[04Dec2026 06:33:51.241] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[04Dec2026 06:33:51.242] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[04Dec2026 06:33:51.242] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[04Dec2026 06:33:51.243] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[04Dec2026 06:33:51.243] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[04Dec2026 06:33:51.243] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[04Dec2026 06:33:51.243] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[04Dec2026 06:33:51.261] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[04Dec2026 06:33:51.348] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.7/8ab114ac385e6dbdad5efafe28aba4df8120915f/mixin-0.8.7.jar!/ Service=ModLauncher Env=CLIENT
+[04Dec2026 06:33:52.545] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[04Dec2026 06:33:52.707] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forge_userdev_client' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.minecraft/assets, --assetIndex, 34, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[04Dec2026 06:33:55.070] [Datafixer Bootstrap #0/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 307 Datafixer optimizations took 606 milliseconds
+[04Dec2026 06:33:59.122] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/casino-26.3/.gradle/mavenizer/repo/net/minecraftforge/forge/26.3-66.1.5/forge-26.3-66.1.5.jar%230!/assets/.mcassetsroot' uses unexpected schema
+[04Dec2026 06:33:59.123] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/casino-26.3/.gradle/mavenizer/repo/net/minecraftforge/forge/26.3-66.1.5/forge-26.3-66.1.5.jar%230!/data/.mcassetsroot' uses unexpected schema
+[04Dec2026 06:33:59.150] [Render thread/INFO] [com.mojang.authlib.services.MinecraftServicesDiscoveryService/]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[04Dec2026 06:33:59.173] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[04Dec2026 06:33:59.291] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.4.3+4
+[04Dec2026 06:33:59.318] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App name: Minecraft
+[04Dec2026 06:33:59.318] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App version: 26.3
+[04Dec2026 06:33:59.319] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[04Dec2026 06:33:59.319] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: SDL revision: SDL-3.4.14--128-NOTFOUND
+[04Dec2026 06:34:02.115] [Render thread/ERROR] [net.minecraft.client.Minecraft/]: Failed to create backend OpenGL
+com.mojang.renderpearl.api.device.BackendCreationException: Failed to create window for OpenGL context: Couldn't find matching GLX visual
+	at TRANSFORMER/minecraft@26.3/com.mojang.renderpearl.backend.opengl.GlDevice.<init>(GlDevice.java:77) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.renderpearl.backend.opengl.GlBackend.createDevice(GlBackend.java:76) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.<init>(Minecraft.java:491) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:272) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[04Dec2026 06:34:02.156] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Enabling optional FeatureSet [EXT MultiDraw]
+[04Dec2026 06:34:02.157] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Enabling optional FeatureSet [Calibrated Timestamps]
+[04Dec2026 06:34:02.158] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Optional FeatureSet [AMD Buffer Marker] not supported
+[04Dec2026 06:34:02.158] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Enabling optional FeatureSet [Wireframe]
+[04Dec2026 06:34:02.158] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Optional FeatureSet [NV Diagnostic Checkpoint] not supported
+[04Dec2026 06:34:02.257] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics backend Vulkan, using drivers: 1.4.354 llvmpipe Mesa 26.2.4-1ubuntu1~26.04.1 (LLVM 22.1.2)
+[04Dec2026 06:34:02.257] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device: llvmpipe (LLVM 22.1.2, 256 bits) (0x10005)
+[04Dec2026 06:34:02.257] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_push_descriptor (D), VK_KHR_xlib_surface (I), VK_EXT_debug_utils (I), VK_KHR_dynamic_rendering (D)
+[04Dec2026 06:34:02.267] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: Created window using SDL video driver: x11
+[04Dec2026 06:34:02.370] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 66.1.5, for MC 26.3 with MCP 20260918.230105
+[04Dec2026 06:34:02.371] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v66.1.5 Initialized
+[04Dec2026 06:34:02.394] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Opening jdk.naming.dns/com.sun.jndi.dns to java.naming
+[04Dec2026 06:34:03.251] [Download-1/INFO] [com.mojang.realmsclient.client.RealmsClient/]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[04Dec2026 06:34:03.252] [Download-1/ERROR] [com.mojang.realmsclient.client.RealmsClient/]: Failed to fetch Realms feature flags
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:622) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.fetchFeatureFlags(RealmsClient.java:177) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) [?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
+[04Dec2026 06:34:03.505] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, vanilla, mod:forge, mod:casino
+[04Dec2026 06:34:03.537] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/casino-26.3/run/config/forge-client.toml is not correct. Correcting
+[04Dec2026 06:34:03.538] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[04Dec2026 06:34:03.538] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[04Dec2026 06:34:03.538] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[04Dec2026 06:34:03.750] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[04Dec2026 06:34:04.043] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-17.0.01.hex, loading
+[04Dec2026 06:34:04.062] [Worker-Main-3/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_pua-17.0.01.hex, loading
+[04Dec2026 06:34:04.138] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 66.1.5 Target: 66.1.9
+[04Dec2026 06:34:04.343] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-17.0.01.hex, loading
+[04Dec2026 06:34:09.193] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:185) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.init(Library.java:66) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:112) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:103) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:120) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:43) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503) ~[?:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:75) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[04Dec2026 06:34:09.196] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[04Dec2026 06:34:09.254] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[04Dec2026 06:34:09.256] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[04Dec2026 06:34:09.260] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[04Dec2026 06:34:09.265] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[04Dec2026 06:34:09.269] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[04Dec2026 06:34:09.273] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 4096x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[04Dec2026 06:34:09.422] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[04Dec2026 06:34:09.437] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[04Dec2026 06:34:09.447] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[04Dec2026 06:34:09.448] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[04Dec2026 06:34:09.448] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[04Dec2026 06:34:13.014] [Worker-Main-3/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1866 advancements
+[04Dec2026 06:34:13.651] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST aviso de ajustes experimentales: seguir
+[04Dec2026 06:34:13.875] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 26.3
+[04Dec2026 06:34:13.876] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[04Dec2026 06:34:14.166] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 0 persistent chunks...
+[04Dec2026 06:34:14.167] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[04Dec2026 06:34:14.179] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[04Dec2026 06:34:14.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[04Dec2026 06:34:14.217] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[04Dec2026 06:34:14.325] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[04Dec2026 06:34:15.856] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 48 chunks for player spawn...
+[04Dec2026 06:34:15.858] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[04Dec2026 06:34:15.876] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[04Dec2026 06:34:15.931] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[04Dec2026 06:34:16.181] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 46%
+[04Dec2026 06:34:16.376] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Time elapsed: 2210 ms
+[04Dec2026 06:34:16.791] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:2f641c05] logged in with entity id 1 at (-4.5, -60.0, 0.5)
+[04Dec2026 06:34:16.834] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev joined the game
+[04Dec2026 06:34:16.945] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] You got the Casino Guide. Read it to learn how to play!
+[04Dec2026 06:34:16.964] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST inicio pasos=152
+[04Dec2026 06:34:17.050] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 6, from 10
+[04Dec2026 06:34:17.066] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 5, from 0
+[04Dec2026 06:34:17.127] [Render thread/WARN] [net.minecraft.client.renderer.ShaderManager/]: Requested post effect does not exist: minecraft:end_of_frame
+[04Dec2026 06:34:17.173] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[04Dec2026 06:34:17.660] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[04Dec2026 06:34:17.797] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[04Dec2026 06:34:18.438] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[04Dec2026 06:34:19.104] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[04Dec2026 06:34:19.105] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[04Dec2026 06:34:19.735] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[04Dec2026 06:34:19.736] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[04Dec2026 06:34:19.947] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[04Dec2026 06:34:19.948] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[04Dec2026 06:34:20.302] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[04Dec2026 06:34:20.306] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[04Dec2026 06:34:20.640] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[04Dec2026 06:34:20.640] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[04Dec2026 06:34:24.970] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Incorrect argument for command
+[04Dec2026 06:34:24.971] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule doDaylightCycle false<--[HERE]
+[04Dec2026 06:34:24.976] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[04Dec2026 06:34:24.979] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: The difficulty has been set to Peaceful
+[04Dec2026 06:34:24.988] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -4, -60, 0
+[04Dec2026 06:34:25.012] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -4, -59, 0
+[04Dec2026 06:34:25.013] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -2, -60, 0
+[04Dec2026 06:34:25.014] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at -2, -59, 0
+[04Dec2026 06:34:25.015] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 1, -59, 0
+[04Dec2026 06:34:25.015] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 1, -60, 0
+[04Dec2026 06:34:25.015] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2, -59, 0
+[04Dec2026 06:34:25.016] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 3, -59, 0
+[04Dec2026 06:34:25.016] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 3, -60, 0
+[04Dec2026 06:34:25.016] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2, -60, 0
+[04Dec2026 06:34:25.017] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 6, -59, -1
+[04Dec2026 06:34:25.018] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 6, -60, -1
+[04Dec2026 06:34:25.018] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 6, -59, 0
+[04Dec2026 06:34:25.019] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 6, -60, 0
+[04Dec2026 06:34:25.019] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 10, -60, 0
+[04Dec2026 06:34:25.019] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 10, -59, 0
+[04Dec2026 06:34:25.020] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 14, -59, -1
+[04Dec2026 06:34:25.020] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 14, -60, -1
+[04Dec2026 06:34:25.021] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 14, -59, 0
+[04Dec2026 06:34:25.021] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 14, -60, 0
+[04Dec2026 06:34:25.032] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Gave 64 [Arcade Coin] to Dev
+[04Dec2026 06:34:25.036] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Gave 64 [Arcade Coin] to Dev
+[04Dec2026 06:34:27.991] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -0.500000, -60.000000, 5.500000
+[04Dec2026 06:34:29.502] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto fila
+[04Dec2026 06:34:30.464] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: las tres máquinas tienen su bloque-entidad
+[04Dec2026 06:34:30.465] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: la garra tiene premios (18)
+[04Dec2026 06:34:30.465] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: la mesa tiene monedas (142)
+[04Dec2026 06:34:30.604] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -3.000000, -60.000000, 3.000000
+[04Dec2026 06:34:31.822] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto garra_cerca
+[04Dec2026 06:34:32.136] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -3.500000, -59.250000, 1.250000
+[04Dec2026 06:34:32.501] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto garra_peluches
+[04Dec2026 06:34:35.368] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: la garra está esperando que la muevas (fase 1)
+[04Dec2026 06:34:35.369] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: el personaje caminó hasta los controles (a 0.01)
+[04Dec2026 06:34:35.482] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto garra_camara
+[04Dec2026 06:34:37.403] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: la palanca movió la garra a la derecha y al fondo (0.16, -0.16)
+[04Dec2026 06:34:37.404] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto garra_palanca
+[04Dec2026 06:34:38.591] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto garra_palanca_izq
+[04Dec2026 06:34:39.160] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto garra_boton
+[04Dec2026 06:34:39.730] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto garra_bajando
+[04Dec2026 06:34:41.395] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto garra_subiendo
+[04Dec2026 06:34:42.807] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Welcome to the club! Here's your Member Card: use it to see your level, achievements and claim your daily bonus.
+[04Dec2026 06:34:42.808] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ★ Achievement unlocked! First bet (+25 chips)
+[04Dec2026 06:34:46.221] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: la garra terminó su vuelta (fase 0)
+[04Dec2026 06:34:46.222] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto garra_fin
+[04Dec2026 06:34:48.052] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to -3.500000, -60.000000, 2.200000
+[04Dec2026 06:34:48.651] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto garra_ventanita_antes
+[04Dec2026 06:34:49.136] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ★ Bronze Dev has made the advancement [Diamonds!]
+[04Dec2026 06:34:49.220] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ★ Bronze Dev has made the advancement [Diamonds!]
+[04Dec2026 06:34:49.224] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 22 advancements
+[04Dec2026 06:34:49.710] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: la garra celebró el premio
+[04Dec2026 06:34:49.710] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto garra_premio
+[04Dec2026 06:34:50.040] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to -1.800000, -60.000000, 2.200000
+[04Dec2026 06:34:50.369] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto garra_otro_lado
+[04Dec2026 06:34:50.699] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to -1.500000, -60.000000, 2.000000
+[04Dec2026 06:34:51.931] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto empuja_mesa
+[04Dec2026 06:34:52.262] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to -1.200000, -59.800000, 1.600000
+[04Dec2026 06:34:53.337] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto empuja_ranura
+[04Dec2026 06:34:53.339] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to -1.500000, -60.000000, 2.000000
+[04Dec2026 06:34:53.870] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: hay monedas bajando por el péndulo (10)
+[04Dec2026 06:34:53.870] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto empuja_pendulo
+[04Dec2026 06:34:57.705] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto empuja_monedas
+[04Dec2026 06:34:59.236] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto empuja_bonus_girando
+[04Dec2026 06:35:02.189] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto empuja_bonus_lluvia
+[04Dec2026 06:35:02.506] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to -1.500000, -60.000000, 3.000000
+[04Dec2026 06:35:05.056] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto empuja_frente
+[04Dec2026 06:35:05.382] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to -1.500000, -59.200000, 1.300000
+[04Dec2026 06:35:05.698] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto empuja_arriba
+[04Dec2026 06:35:06.019] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to 2.500000, -60.000000, 3.800000
+[04Dec2026 06:35:07.232] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto patos_apuestas
+[04Dec2026 06:35:07.558] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to 1.600000, -60.000000, 1.900000
+[04Dec2026 06:35:07.882] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto patos_botones
+[04Dec2026 06:35:09.430] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto patos_pantalla_apuesta
+[04Dec2026 06:35:10.643] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: la apuesta al pato 3 quedó (3 monedas)
+[04Dec2026 06:35:10.643] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto patos_apostado
+[04Dec2026 06:35:10.952] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to 2.500000, -60.000000, 3.800000
+[04Dec2026 06:35:11.697] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto patos_cuenta
+[04Dec2026 06:35:15.539] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: los patos están corriendo (fase 1)
+[04Dec2026 06:35:15.539] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto patos_carrera
+[04Dec2026 06:35:15.931] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to 2.000000, -60.000000, 1.900000
+[04Dec2026 06:35:18.470] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto patos_carrera_cerca
+[04Dec2026 06:35:29.620] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: la carrera terminó (fase 2)
+[04Dec2026 06:35:29.621] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to 2.900000, -60.000000, 2.600000
+[04Dec2026 06:35:29.947] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto patos_ganador
+[04Dec2026 06:35:30.602] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to 2.500000, -60.000000, 3.800000
+[04Dec2026 06:35:30.771] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto patos_resultado
+[04Dec2026 06:35:31.076] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to 6.500000, -60.000000, 3.600000
+[04Dec2026 06:35:32.590] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto canasta_frente
+[04Dec2026 06:35:32.902] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to 8.600000, -59.600000, 1.400000
+[04Dec2026 06:35:33.247] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto canasta_lado
+[04Dec2026 06:35:36.178] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: la canasta está jugando (fase 1)
+[04Dec2026 06:35:36.179] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: el personaje caminó hasta la canasta (a 0.02)
+[04Dec2026 06:35:36.386] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto canasta_manos
+[04Dec2026 06:35:37.199] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto canasta_apunta
+[04Dec2026 06:35:37.845] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto canasta_vuelo
+[04Dec2026 06:35:38.579] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: el tiro perfecto entró (2 puntos)
+[04Dec2026 06:35:38.580] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto canasta_encesto
+[04Dec2026 06:35:39.225] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto canasta_tablero
+[04Dec2026 06:35:41.329] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: los tiros malos no entraron (1 de 3)
+[04Dec2026 06:35:44.511] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: racha de 3 (3)
+[04Dec2026 06:35:44.511] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto canasta_llamas
+[04Dec2026 06:35:45.447] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: último tramo: el aro se mueve
+[04Dec2026 06:35:45.448] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto canasta_ultimos
+[04Dec2026 06:35:46.127] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto canasta_fuego
+[04Dec2026 06:35:47.242] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto canasta_brazos_fuera
+[04Dec2026 06:35:47.826] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto canasta_tiro_lado
+[04Dec2026 06:35:56.872] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] New machine record: 14 points!
+[04Dec2026 06:35:56.985] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: terminó el juego (14 puntos, récord 14)
+[04Dec2026 06:35:56.986] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to 6.500000, -60.000000, 2.600000
+[04Dec2026 06:35:57.290] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto canasta_marcador
+[04Dec2026 06:35:57.949] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to 10.500000, -60.000000, 3.000000
+[04Dec2026 06:35:59.499] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto topo_frente
+[04Dec2026 06:35:59.825] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to 10.500000, -59.300000, 1.600000
+[04Dec2026 06:36:00.135] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto topo_demo
+[04Dec2026 06:36:03.095] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: el topo está jugando (fase 1)
+[04Dec2026 06:36:03.095] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: el personaje caminó hasta la mesa (a 0.00)
+[04Dec2026 06:36:03.297] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto topo_mazo
+[04Dec2026 06:36:04.138] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto topo_apunta
+[04Dec2026 06:36:04.674] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: le pegó a un topo (1, 1 puntos)
+[04Dec2026 06:36:04.674] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto topo_golpe
+[04Dec2026 06:36:06.097] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: le pegó a varios topos (4)
+[04Dec2026 06:36:07.803] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: le pegó al erizo (resta puntos)
+[04Dec2026 06:36:07.803] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto topo_erizo
+[04Dec2026 06:36:08.501] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: FRENESÍ al final
+[04Dec2026 06:36:08.502] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto topo_frenesi
+[04Dec2026 06:36:09.490] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto topo_brazos_fuera
+[04Dec2026 06:36:09.904] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto topo_golpe_lado
+[04Dec2026 06:36:18.905] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] New mole record: 6 points!
+[04Dec2026 06:36:19.141] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: terminó el juego del topo (6 puntos)
+[04Dec2026 06:36:19.142] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to 10.500000, -60.000000, 2.400000
+[04Dec2026 06:36:19.442] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto topo_marcador
+[04Dec2026 06:36:20.047] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to 14.500000, -60.000000, 3.600000
+[04Dec2026 06:36:21.597] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto skee_frente
+[04Dec2026 06:36:21.957] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to 14.500000, -59.100000, 0.600000
+[04Dec2026 06:36:22.304] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto skee_tablero
+[04Dec2026 06:36:24.145] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: el skee-ball está jugando con 9 bolas
+[04Dec2026 06:36:24.345] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: el personaje caminó hasta la pista (a 0.01)
+[04Dec2026 06:36:25.873] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto skee_mano
+[04Dec2026 06:36:26.726] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto skee_jala
+[04Dec2026 06:36:27.333] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto skee_rueda
+[04Dec2026 06:36:27.873] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto skee_vuela
+[04Dec2026 06:36:28.781] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: la bola cayó en el 40 (40 puntos)
+[04Dec2026 06:36:28.781] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto skee_cayo
+[04Dec2026 06:36:30.748] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: sin fuerza no suma puntos
+[04Dec2026 06:36:34.835] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto skee_brazos_fuera
+[04Dec2026 06:36:35.694] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto skee_tiro_lado
+[04Dec2026 06:36:35.996] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: el 50 y el 100 suman (190 puntos)
+[04Dec2026 06:36:41.942] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] New Skee-Ball record: 390 points!
+[04Dec2026 06:36:42.271] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST ok: terminó el skee-ball (390 puntos)
+[04Dec2026 06:36:43.178] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to 14.500000, -59.500000, 1.600000
+[04Dec2026 06:36:44.394] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto skee_marcador
+[04Dec2026 06:36:44.718] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported ★ Bronze Dev to 5.500000, -60.000000, 8.000000
+[04Dec2026 06:36:46.219] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST foto fila_final
+[04Dec2026 06:36:46.525] [Render thread/INFO] [com.casino.Casino/]: AUTOTEST AUTOTEST_FIN fallos=0
+[04Dec2026 06:36:49.602] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[04Dec2026 06:36:49.630] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[04Dec2026 06:36:49.631] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[04Dec2026 06:36:49.658] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[04Dec2026 06:36:49.659] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ★ Bronze Dev left the game
+[04Dec2026 06:36:49.673] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[04Dec2026 06:36:49.673] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[04Dec2026 06:36:50.122] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[04Dec2026 06:36:50.495] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[04Dec2026 06:36:50.498] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
