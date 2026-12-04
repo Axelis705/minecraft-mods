@@ -174,8 +174,13 @@ public final class Flash {
      */
     private static void sway(Minecraft mc, int sw, int sh) {
         long now = System.nanoTime();
-        float dt = swayAt == 0 ? 0 : Math.min(0.1F, (now - swayAt) / 1e9F);
+        // si no se dibujó por un rato (con una pantalla abierta, el chat...) se empieza de cero: si no, el giro de ese rato daría un salto
+        boolean gap = swayAt == 0 || now - swayAt > 150_000_000L;
+        float dt = gap ? 0 : Math.min(0.1F, (now - swayAt) / 1e9F);
         swayAt = now;
+        if (gap) {
+            swayX = swayY = 0;
+        }
         float yaw = mc.player.getYRot(), pitch = mc.player.getXRot();
         if (Float.isNaN(lastYaw) || dt == 0) {
             lastYaw = yaw;

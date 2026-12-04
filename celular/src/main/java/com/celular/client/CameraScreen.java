@@ -356,7 +356,8 @@ public class CameraScreen extends BaseScreen {
     @Override
     protected boolean onScroll(double x, double y, double delta) {
         if (!selfie && delta != 0) {
-            zoom = (float) Math.max(1F, Math.min(ZOOM_MAX, zoom * (delta > 0 ? 1.15F : 1 / 1.15F)));
+            // cada muesca de la rueda acerca un 15 % (algunos mouse mandan varias muescas juntas)
+            zoom = (float) Math.max(1F, Math.min(ZOOM_MAX, zoom * Math.pow(1.15, Math.max(-6, Math.min(6, delta)))));
             if (zoom < 1.04F) {
                 zoom = 1F;
             }
