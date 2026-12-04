@@ -113,7 +113,14 @@ public final class ClawView {
         walk = 0;
         last = System.nanoTime();
         mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        if (!hidGui) {
+            hidGui = true;
+            guiWas = mc.options.hideGui;
+            mc.options.hideGui = true;   // sin la barra de abajo: no tapa tus manos
+        }
     }
+
+    private static boolean hidGui, guiWas;
 
     /** ¿Estás viendo la máquina en primera persona (tu cabeza no se dibuja para ti)? */
     public static boolean firstPerson(Player p) {
@@ -134,6 +141,10 @@ public final class ClawView {
             mc.options.setCameraType(prev);
         }
         prev = null;
+        if (hidGui) {
+            hidGui = false;
+            mc.options.hideGui = guiWas;
+        }
     }
 
     /** Cada tick mientras juegas: caminar hasta la máquina, quedarse ahí y mirar la garra. */
@@ -243,15 +254,16 @@ public final class ClawView {
             float headY = 1.65F - drop * 0.58F;
             // primera persona: desde tus ojos (un poquito al frente, tu cabeza no se dibuja para ti); abajo se ven tus brazos en la
             // palanca y el botón. Tus ojos siguen a la garra.
-            Vec3 ahead = world(c, 0, 0, -0.12).subtract(world(c, 0, 0, 0));
-            tCam = eye.add(ahead);
+            Vec3 back = world(c, 0, 0, 0.06).subtract(world(c, 0, 0, 0));
+            tCam = eye.add(back).add(0, 0.10, 0);
             k = 9F;
             if (ph == ClawBE.DOWN || ph == ClawBE.GRAB || ph == ClawBE.UP) {
                 tLook = world(c, cx, headY - 0.12, cz);
             } else if (ph == ClawBE.CARRY || ph == ClawBE.RELEASE) {
                 tLook = world(c, (cx + ClawRules.CHUTE_X) / 2, 1.05, (cz + ClawRules.CHUTE_Z) / 2);
             } else {
-                tLook = world(c, cx * 0.6, 1.02, cz * 0.6 + 0.02);
+                // un poco hacia abajo: se ven la palanca, el botón y tus manos, y todo el foso
+                tLook = world(c, cx * 0.5, 0.98, cz * 0.5 + 0.28);
             }
         } else {
             stage = 2;
@@ -399,6 +411,9 @@ public final class ClawView {
     //$$         m.head.xScale = 0;
     //$$         m.head.yScale = 0;
     //$$         m.head.zScale = 0;
+    //$$         m.hat.xScale = 0;
+    //$$         m.hat.yScale = 0;
+    //$$         m.hat.zScale = 0;
     //$$     }
     //$$ }
     //#else
