@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Sala recreativa (casino Divertido), máquina de garra, empuja-monedas de dos pisos y carrera de patos (mueble de feria de 3 de ancho).
+"""Sala recreativa (casino Divertido), máquina de garra, empuja-monedas de dos pisos, carrera de patos (mueble de feria de 3 de ancho)
+y canasta (dos de fondo).
 Texturas (estilo neón de los 80), modelos de los muebles (dos bloques de alto), estados, objetos y recetas.
 Lo que se mueve lo dibujan los renderizadores (ArcadeRenderers).
 
@@ -179,6 +180,35 @@ def duck_front(d, im):
         y = 7 + (i // 3) * 9
         d.ellipse([x, y, x + 5, y + 5], fill=rgba(c), outline=rgba((255, 255, 255)))
     d.rectangle([5, 25, 26, 27], fill=rgba(PINK))
+
+
+def hoop_front(d, im):
+    """Frente de la canasta: un balón de básquet grande abajo y franjas naranjas."""
+    org = (255, 122, 30)
+    d.rectangle([3, 13, 28, 14], fill=rgba(org))
+    d.ellipse([10, 17, 22, 29], fill=rgba(org), outline=rgba((120, 40, 10)))
+    d.line([(16, 17), (16, 29)], fill=rgba((40, 14, 6)))
+    d.line([(10, 23), (22, 23)], fill=rgba((40, 14, 6)))
+    d.arc([6, 17, 14, 29], -60, 60, fill=rgba((40, 14, 6)))
+    d.arc([18, 17, 26, 29], 120, 240, fill=rgba((40, 14, 6)))
+    for x in (5, 26):
+        for y in range(18, 29, 3):
+            d.point((x, y), fill=rgba(YELLOW))
+
+
+def hoop_back():
+    """Pared del fondo de la canasta: cancha de noche con luces."""
+    s = 32
+    im = Image.new("RGBA", (s, s), rgba((20, 10, 44)))
+    d = ImageDraw.Draw(im)
+    for y in range(s):
+        k = y / s
+        d.line([(0, y), (s, y)], fill=rgba((int(20 + 30 * k), int(10 + 12 * k), int(44 + 20 * k))))
+    for x in range(2, s, 6):
+        d.ellipse([x, 2, x + 2, 4], fill=rgba((255, 236, 170)))
+    d.line([(0, 27), (s, 27)], fill=rgba((255, 122, 30)))
+    d.line([(0, 29), (s, 29)], fill=rgba(CYAN))
+    return save(im, BT, "hoop_back")
 
 
 def pusher_table():
@@ -588,17 +618,85 @@ def ducks_model():
     wide_machine("duck_race", b)
 
 
+def split_deep(boxes):
+    """Para un mueble de dos de fondo: corta cada caja por bloque (z de -1.5 a -0.5 es el de atrás, parte 1) y por mitad."""
+    parts = {}
+    for k, oz in enumerate((0, -1)):
+        cut = []
+        for (x0, y0, z0, x1, y1, z1, tex, faces) in boxes:
+            a, b2 = max(z0, oz - 0.5), min(z1, oz + 0.5)
+            if b2 - a <= 1e-6:
+                continue
+            cut.append((x0, y0, a - oz, x1, y1, b2 - oz, tex, faces))
+        parts[k] = split(cut)
+    return parts
+
+
+def deep_machine(name, boxes):
+    parts = split_deep(boxes)
+    full = []
+    for k, (lower, upper) in parts.items():
+        for half, els in (("lower", lower), ("upper", upper)):
+            m = dm.emit(els, {}, T("cab"))
+            m["render_type"] = "minecraft:cutout"
+            dm.write(os.path.join(A, "models", "block", "arcade", f"{name}_{half}_{k}.json"), m)
+        # el objeto: las cuatro piezas juntas (la de atrás queda en z + 16 del modelo)
+        sz = k * 16
+        for e in lower:
+            full.append(dict(e, **{"from": [e["from"][0], e["from"][1], e["from"][2] + sz], "to": [e["to"][0], e["to"][1], e["to"][2] + sz]}))
+        for e in upper:
+            full.append(dict(e, **{"from": [e["from"][0], e["from"][1] + 16, e["from"][2] + sz], "to": [e["to"][0], e["to"][1] + 16, e["to"][2] + sz]}))
+    m = dm.emit(full, {}, T("cab"))
+    m["render_type"] = "minecraft:cutout"
+    dm.write(os.path.join(A, "models", "block", "arcade", f"{name}_full.json"), m)
+    v = {}
+    for f, y in DIRS:
+        for half in ("lower", "upper"):
+            for k in range(2):
+                v[f"facing={f},half={half},part={k}"] = {"model": f"casino:block/arcade/{name}_{half}_{k}", "y": y}
+    dm.write(os.path.join(A, "blockstates", name + ".json"), {"variants": v})
+    disp = {"gui": {"rotation": [30, 225, 0], "translation": [1, -1.5, 0], "scale": [0.24, 0.24, 0.24]},
+            "ground": {"translation": [0, 3, 0], "scale": [0.14, 0.14, 0.14]},
+            "fixed": {"rotation": [0, 180, 0], "translation": [0, -2, 0], "scale": [0.26, 0.26, 0.26]},
+            "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 1.5, 0], "scale": [0.14, 0.14, 0.14]},
+            "thirdperson_lefthand": {"rotation": [75, 45, 0], "translation": [0, 1.5, 0], "scale": [0.14, 0.14, 0.14]},
+            "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, -1, 0], "scale": [0.16, 0.16, 0.16]},
+            "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, -1, 0], "scale": [0.16, 0.16, 0.16]}}
+    dm.write(os.path.join(A, "models", "item", name + ".json"), {"parent": f"casino:block/arcade/{name}_full", "display": disp})
+
+
+def hoop_model():
+    """Canasta de feria: un bloque de ancho y dos de fondo. Al frente el mueble con la charola donde regresan los balones; atrás la base
+    de la rampa y la pared del fondo. La rampa, el tablero, el aro, la red, la jaula y el marcador los dibuja el renderizador."""
+    b = [(-0.47, 0.0, -0.5, 0.47, 0.90, 0.47, "a_side", ["left", "right"]),
+         (-0.47, 0.0, -0.5, 0.47, 0.90, 0.47, "a_hoop_front", ["front"]),
+         (-0.47, 0.0, -0.5, 0.47, 0.90, 0.47, "a_cab", ["up", "down"]),
+         (-0.44, 0.90, 0.44, 0.44, 0.985, 0.48, "a_chrome", None),               # orilla de la charola
+         (-0.50, 0.90, -0.5, -0.465, 1.12, 0.47, "a_neon_p", None),              # paredes bajitas del carril
+         (0.465, 0.90, -0.5, 0.50, 1.12, 0.47, "a_neon_c", None),
+         (-0.50, 0.0, 0.44, -0.47, 0.90, 0.49, "a_neon_p", None),                # tiras de neón del frente
+         (0.47, 0.0, 0.44, 0.50, 0.90, 0.49, "a_neon_c", None),
+         (-0.47, 0.0, -1.47, 0.47, 0.97, -0.5, "a_side", ["left", "right"]),     # base de atrás
+         (-0.47, 0.0, -1.47, 0.47, 0.97, -0.5, "a_cab", ["up", "down", "back"]),
+         (-0.50, 0.97, -1.44, -0.465, 1.12, -0.5, "a_neon_p", None),
+         (0.465, 0.97, -1.44, 0.50, 1.12, -0.5, "a_neon_c", None),
+         (-0.50, 0.97, -1.50, 0.50, 2.0, -1.44, "a_hoop_back", ["front"]),      # pared del fondo
+         (-0.50, 0.97, -1.50, 0.50, 2.0, -1.44, "a_cab", ["back", "up", "left", "right"])]
+    deep_machine("hoop_machine", b)
+
+
 def recipes():
     common = {"P": "minecraft:purple_concrete", "G": "minecraft:glass_pane", "I": "minecraft:iron_ingot", "R": "minecraft:redstone_block"}
     dm.recipe("claw_machine", ["PGP", "GTG", "IRI"], dict(common, T="minecraft:tripwire_hook"))
     dm.recipe("coin_pusher", ["PGP", "GOG", "IRI"], dict(common, O="minecraft:gold_ingot"))
     dm.recipe("duck_race", ["PGP", "GFG", "IRI"], dict(common, F="minecraft:feather"))
+    dm.recipe("hoop_machine", ["PGP", "GBG", "IRI"], dict(common, B="minecraft:orange_wool"))
 
 
 if __name__ == "__main__":
     texs = [cab(), side_neon(), chrome(), neon("neon_pink", PINK), neon("neon_cyan", CYAN), glass(), marquee(), floor_pink(),
             panel("claw_front", claw_front), panel("pusher_front", pusher_front),
-            panel("duck_front", duck_front), pusher_table(), pusher_back(), frame_gold(), bezel(), speaker(),
+            panel("duck_front", duck_front), panel("hoop_front", hoop_front), hoop_back(), pusher_table(), pusher_back(), frame_gold(), bezel(), speaker(),
             tile("pool_tile", (52, 128, 196), (84, 160, 222), 8), metal_plate(), duck_back(), duck_console(), stripes()]
     white()
     coin_face()
@@ -610,10 +708,12 @@ if __name__ == "__main__":
                    "a_duck_front": T("duck_front"), "a_table": T("pusher_table"), "a_pusher_back": T("pusher_back"),
                    "a_gold": T("gold_frame"), "a_bezel": T("bezel"), "a_speaker": T("speaker"),
                    "a_tile": T("pool_tile"), "a_plate": T("pusher_plate"), "a_duck_back": T("duck_back"),
-                   "a_duck_console": T("duck_console"), "a_awning": T("awning")})
+                   "a_duck_console": T("duck_console"), "a_awning": T("awning"),
+                   "a_hoop_front": T("hoop_front"), "a_hoop_back": T("hoop_back")})
     claw_model()
     pusher_model()
     ducks_model()
+    hoop_model()
     recipes()
     if "--preview" in sys.argv:
         out = sys.argv[sys.argv.index("--preview") + 1]

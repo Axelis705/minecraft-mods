@@ -14,6 +14,11 @@ public final class ArcadeClient {
         ClientHooks.open(new ClawScreen(pos));
     }
 
+    public static void openHoop(BlockPos pos) {
+        CasinoNet.sendToServer(new ArcadePacket(ArcadePacket.HOOP_START, pos, 0));
+        ClientHooks.open(new HoopScreen(pos));
+    }
+
     public static void openDucks(BlockPos pos) {
         ClientHooks.open(new DuckBetScreen(pos));
     }

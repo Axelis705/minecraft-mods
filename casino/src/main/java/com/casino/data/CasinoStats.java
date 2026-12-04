@@ -39,7 +39,8 @@ public final class CasinoStats extends SavedData {
     public static final int PUSHER = 13;
     /** 14 era el pachinko (se quitó); el número queda libre para no mezclar récords viejos. */
     public static final int DUCKS = 15;
-    public static final int GAMES = 16;
+    public static final int HOOP = 16;
+    public static final int GAMES = 17;
     /** Números de juegos que ya no existen (no se muestran en la pantalla de récords). */
     public static final int RETIRED = 14;
 

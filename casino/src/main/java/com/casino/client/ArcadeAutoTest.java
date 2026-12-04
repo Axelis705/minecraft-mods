@@ -4,6 +4,7 @@ import com.casino.Casino;
 import com.casino.arcade.ArcadePacket;
 import com.casino.arcade.ClawBE;
 import com.casino.arcade.DuckRaceBE;
+import com.casino.arcade.HoopBE;
 import com.casino.arcade.PusherBE;
 import com.casino.net.CasinoNet;
 import com.mojang.blaze3d.platform.NativeImage;
@@ -25,11 +26,12 @@ import java.util.function.Consumer;
 /**
  * Prueba con el juego de verdad, solo para el CI (workflow "Prueba con el cliente", mod casino): se activa con
  * {@code -Dcasino.autotest=true}. Pone las máquinas de la sala recreativa en un mundo plano, juega un poco con cada una (garra,
- * empuja-monedas y carrera de patos), toma fotos y cierra el juego. Sin esa opción no hace nada.
+ * empuja-monedas, carrera de patos y canasta), toma fotos y cierra el juego. Sin esa opción no hace nada.
  */
 public final class ArcadeAutoTest {
     public static final boolean ON = Boolean.getBoolean("casino.autotest");
-    private static final BlockPos CLAW = new BlockPos(-4, -60, 0), PUSHER = new BlockPos(-2, -60, 0), DUCKS = new BlockPos(2, -60, 0);
+    private static final BlockPos CLAW = new BlockPos(-4, -60, 0), PUSHER = new BlockPos(-2, -60, 0), DUCKS = new BlockPos(2, -60, 0),
+            HOOP = new BlockPos(6, -60, 0);
 
     private record Step(String name, long pause, Runnable run) {
     }
@@ -240,6 +242,12 @@ public final class ArcadeAutoTest {
                 }
             }
             cmd(String.format("setblock %d %d %d casino:duck_race[facing=south,half=lower,part=1]", DUCKS.getX(), DUCKS.getY(), DUCKS.getZ()));
+            // la canasta: dos de fondo (mirando al sur, el bloque de atrás queda al norte)
+            for (int part = 1; part >= 0; part--) {
+                int z = HOOP.getZ() - part;
+                cmd(String.format("setblock %d %d %d casino:hoop_machine[facing=south,half=upper,part=%d]", HOOP.getX(), HOOP.getY() + 1, z, part));
+                cmd(String.format("setblock %d %d %d casino:hoop_machine[facing=south,half=lower,part=%d]", HOOP.getX(), HOOP.getY(), z, part));
+            }
             cmd("give @a casino:arcade_coin 64");
             cmd("give @a casino:arcade_coin 64");
         });
@@ -366,7 +374,71 @@ public final class ArcadeAutoTest {
         add("patos: foto ganador", 600, () -> shot("patos_ganador"));
         add("patos: de frente", 100, () -> look(2.5, -60, 3.8, 2.5, -59.0, 0.5));
         add("patos: foto resultado", 300, () -> shot("patos_resultado"));
-        photo("fila_final", 1500, () -> look(-0.5, -60, 6.0, -0.5, -59, 0.5));
+        // ---- canasta: tiras en primera persona con tus manos y el balón
+        photo("canasta_frente", 1500, () -> look(6.5, -60, 3.6, 6.5, -58.9, -0.4));
+        photo("canasta_lado", 300, () -> look(8.6, -59.6, 1.4, 6.5, -58.7, -0.5));
+        add("canasta: jugar", 2600, () -> ArcadeClient.openHoop(HOOP));
+        add("canasta: empezó", 100, () -> {
+            HoopBE h = be(HOOP, HoopBE.class);
+            check(h != null && h.phase() == HoopBE.PLAY && h.gameTick() >= 0, "la canasta está jugando (fase " + (h == null ? -1 : h.phase()) + ")");
+            var pl = Minecraft.getInstance().player;
+            double d = Math.hypot(pl.getX() - (HOOP.getX() + 0.5), pl.getZ() - (HOOP.getZ() + 0.5 + ClawView.STAND_Z));
+            check(d < 0.3, String.format(java.util.Locale.ROOT, "el personaje caminó hasta la canasta (a %.2f)", d));
+        });
+        add("canasta: foto manos", 300, () -> shot("canasta_manos"));
+        add("canasta: apuntar", 500, () -> HoopScreen.test(0.5F));
+        add("canasta: foto apuntando", 300, () -> {
+            shot("canasta_apunta");
+            HoopScreen.test(0F);
+        });
+        add("canasta: tiro perfecto", 330, () -> onServer(p -> ((HoopBE) p.level().getBlockEntity(HOOP)).debugShot(0F, 0.5F)));
+        add("canasta: foto vuelo", 700, () -> shot("canasta_vuelo"));
+        add("canasta: encestó", 300, () -> {
+            HoopBE h = be(HOOP, HoopBE.class);
+            check(h.score == 2 && h.made == 1, "el tiro perfecto entró (" + h.score + " puntos)");
+            shot("canasta_encesto");
+        });
+        add("canasta: tiro fuerte", 330, () -> onServer(p -> ((HoopBE) p.level().getBlockEntity(HOOP)).debugShot(0F, 0.95F)));
+        add("canasta: foto tablero", 1200, () -> shot("canasta_tablero"));
+        add("canasta: tiro chueco", 900, () -> onServer(p -> ((HoopBE) p.level().getBlockEntity(HOOP)).debugShot(0.8F, 0.5F)));
+        add("canasta: fallaron", 300, () -> {
+            HoopBE h = be(HOOP, HoopBE.class);
+            check(h.shots == 3 && h.made == 1, "los tiros malos no entraron (" + h.made + " de " + h.shots + ")");
+        });
+        for (int i = 0; i < 3; i++) {
+            add("canasta: racha " + i, 900, () -> onServer(p -> ((HoopBE) p.level().getBlockEntity(HOOP)).debugShot(0F, 0.5F)));
+        }
+        add("canasta: en llamas", 300, () -> {
+            HoopBE h = be(HOOP, HoopBE.class);
+            check(h.streak >= 3, "racha de 3 (" + h.streak + ")");
+            shot("canasta_llamas");
+        });
+        add("canasta: último tramo", 600, () -> onServer(p -> ((HoopBE) p.level().getBlockEntity(HOOP)).debugFinal()));
+        add("canasta: foto final", 300, () -> {
+            check(be(HOOP, HoopBE.class).finalStretch(), "último tramo: el aro se mueve");
+            shot("canasta_ultimos");
+        });
+        add("canasta: tiro de 3", 330, () -> onServer(p -> ((HoopBE) p.level().getBlockEntity(HOOP)).debugShot(Float.NaN, 0.5F)));
+        add("canasta: foto fuego", 300, () -> shot("canasta_fuego"));
+        add("canasta: salir", 1800, () -> ClientHooks.open(null));
+        add("canasta: cámara atrás", 700, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
+        add("canasta: foto brazos", 300, () -> {
+            shot("canasta_brazos_fuera");
+            Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+        });
+        add("canasta: esperar", 100, () -> waitUntil = System.currentTimeMillis() + 20000);
+        add("canasta: hasta el final", 300, () -> {
+            HoopBE h = be(HOOP, HoopBE.class);
+            if (h.phase() == HoopBE.PLAY && System.currentTimeMillis() < waitUntil) {
+                idx--;
+                return;
+            }
+            check(h.phase() == HoopBE.IDLE && h.lastScore >= 8 && h.record == h.lastScore, "terminó el juego (" + h.lastScore + " puntos, récord "
+                    + h.record + ")");
+            look(6.5, -60, 2.6, 6.5, -58.4, -0.6);
+        });
+        add("canasta: foto marcador", 600, () -> shot("canasta_marcador"));
+        photo("fila_final", 1500, () -> look(1.5, -60, 7.0, 1.5, -59, 0.5));
         add("fin", 3000, () -> log("AUTOTEST_FIN fallos=" + fails));
         add("cerrar", 1000, () -> Minecraft.getInstance().stop());
     }

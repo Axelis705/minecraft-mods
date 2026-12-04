@@ -1,0 +1,146 @@
+{
+ "textures": {
+  "a_neon_p": "casino:block/arcade/neon_pink",
+  "a_neon_c": "casino:block/arcade/neon_cyan",
+  "particle": "casino:block/arcade/cab"
+ },
+ "elements": [
+  {
+   "from": [
+    15.44,
+    0,
+    0.48
+   ],
+   "to": [
+    16.0,
+    1.92,
+    16.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a_neon_p",
+     "uv": [
+      0.0,
+      14.08,
+      0.56,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#a_neon_p",
+     "uv": [
+      15.44,
+      14.08,
+      16.0,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#a_neon_p",
+     "uv": [
+      0.48,
+      14.08,
+      16.0,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#a_neon_p",
+     "uv": [
+      0.0,
+      14.08,
+      15.52,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#a_neon_p",
+     "uv": [
+      15.44,
+      0.48,
+      16.0,
+      16.0
+     ]
+    },
+    "down": {
+     "texture": "#a_neon_p",
+     "uv": [
+      15.44,
+      0.0,
+      16.0,
+      15.52
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.0,
+    0,
+    0.48
+   ],
+   "to": [
+    0.56,
+    1.92,
+    16.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a_neon_c",
+     "uv": [
+      15.44,
+      14.08,
+      16.0,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#a_neon_c",
+     "uv": [
+      0.0,
+      14.08,
+      0.56,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#a_neon_c",
+     "uv": [
+      0.48,
+      14.08,
+      16.0,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#a_neon_c",
+     "uv": [
+      0.0,
+      14.08,
+      15.52,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#a_neon_c",
+     "uv": [
+      0.0,
+      0.48,
+      0.56,
+      16.0
+     ]
+    },
+    "down": {
+     "texture": "#a_neon_c",
+     "uv": [
+      0.0,
+      0.0,
+      0.56,
+      15.52
+     ]
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

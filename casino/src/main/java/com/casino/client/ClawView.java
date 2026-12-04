@@ -3,6 +3,7 @@ package com.casino.client;
 import com.casino.Casino;
 import com.casino.arcade.ArcadeBE;
 import com.casino.arcade.ClawBE;
+import com.casino.arcade.HoopBE;
 import com.casino.game.ClawRules;
 import net.minecraft.client.Camera;
 import net.minecraft.client.CameraType;
@@ -96,6 +97,37 @@ public final class ClawView {
         return null;
     }
 
+    /** La máquina "en persona" (garra o canasta) que está jugando este jugador (o null). */
+    public static ArcadeBE seatOf(Player p) {
+        ClawBE c = clawOf(p);
+        if (c != null) {
+            return c;
+        }
+        for (HoopBE h : HoopBE.CLIENT) {
+            if (!h.isRemoved() && h.getLevel() == p.level() && h.phase() == HoopBE.PLAY && p.getUUID().equals(h.owner())) {
+                return h;
+            }
+        }
+        return null;
+    }
+
+    /** ¿Sigue jugando alguien en esta máquina? */
+    private static boolean active(ArcadeBE b) {
+        if (b == null || b.isRemoved()) {
+            return false;
+        }
+        return b instanceof ClawBE || b instanceof HoopBE h && h.phase() == HoopBE.PLAY;
+    }
+
+    /** Dónde va la mano derecha o la izquierda (en el mundo). */
+    private static Vec3 handTarget(ArcadeBE b, boolean right, float pt) {
+        if (b instanceof ClawBE c) {
+            return right ? stickTop(c, pt) : buttonTop(c, pt);
+        }
+        float[] h = ((HoopBE) b).hand(right, pt);
+        return world(b, h[0], h[1], h[2]);
+    }
+
     // ------------------------------------------------------------------ empezar y terminar (los llama la pantalla de la garra)
 
     public static void begin(BlockPos p) {
@@ -167,7 +199,7 @@ public final class ClawView {
     }
 
     /** Cada tick mientras juegas: caminar hasta la máquina, quedarse ahí y mirar la garra. */
-    public static void tick(ClawBE c) {
+    public static void tick(ArcadeBE c) {
         LocalPlayer p = Minecraft.getInstance().player;
         if (p == null || c == null) {
             return;
@@ -189,9 +221,15 @@ public final class ClawView {
             if (d > 0.02 && d < 0.4) {
                 p.setPos(spot.x, p.getY(), spot.z);
             }
-            // mirar la garra
-            float h = ClawRules.drop(c.phase(), (int) c.phaseTime(0));
-            Vec3 claw = world(c, c.x, 1.65 - h * 0.58, c.z);
+            // mirar la garra (o el aro)
+            Vec3 claw;
+            if (c instanceof ClawBE cl) {
+                float h = ClawRules.drop(cl.phase(), (int) cl.phaseTime(0));
+                claw = world(c, cl.x, 1.65 - h * 0.58, cl.z);
+            } else {
+                float[] l = ((HoopBE) c).look(0);
+                claw = world(c, l[0], l[1], l[2]);
+            }
             Vec3 eye = p.getEyePosition();
             double lx = claw.x - eye.x, ly = claw.y - eye.y, lz = claw.z - eye.z;
             yaw = (float) (Math.atan2(lz, lx) * 180 / Math.PI) - 90F;
@@ -263,8 +301,15 @@ public final class ClawView {
         Vec3 eye = p.getEyePosition(pt);
         Vec3 tCam, tLook;
         float k;
-        ClawBE c = pos != null && mc.level.getBlockEntity(pos) instanceof ClawBE b ? b : null;
-        if (stage == 1 && c != null && !c.isRemoved()) {
+        ArcadeBE be = pos != null && mc.level.getBlockEntity(pos) instanceof ArcadeBE b ? b : null;
+        if (stage == 1 && be instanceof HoopBE h && active(h)) {
+            // canasta: desde tus ojos, mirando al aro; abajo se ven tus manos con el balón
+            Vec3 ahead = world(h, 0, 0, -0.17).subtract(world(h, 0, 0, 0));
+            tCam = eye.add(ahead).add(0, 0.05, 0);
+            k = 9F;
+            float[] l = h.look(pt);
+            tLook = world(h, l[0], l[1], l[2]);
+        } else if (stage == 1 && be instanceof ClawBE c && !c.isRemoved()) {
             int ph = c.phase();
             float t = c.phaseTime(pt);
             float cx = c.px + (c.x - c.px) * pt, cz = c.pz + (c.z - c.pz) * pt;
@@ -343,10 +388,10 @@ public final class ClawView {
      * Pone un brazo apuntando a la palanca (derecho) o al botón (izquierdo). (ex, ey, ez) y body: dónde se dibuja el jugador y hacia
      * dónde mira su cuerpo en este cuadro; age: sus ticks de vida (con fracción); scale: su tamaño.
      */
-    private static void poseArm(HumanoidModel<?> m, ClawBE c, boolean right, double ex, double ey, double ez, float body, float age, float pt,
+    private static void poseArm(HumanoidModel<?> m, ArcadeBE c, boolean right, double ex, double ey, double ez, float body, float age, float pt,
                                 float scale) {
         ModelPart part = right ? m.rightArm : m.leftArm;
-        Vec3 target = right ? stickTop(c, pt) : buttonTop(c, pt);
+        Vec3 target = handTarget(c, right, pt);
         // qué tan cerca está de su lugar (mientras camina, los brazos se mueven normal)
         Vec3 spot = world(c, 0, 0, STAND_Z);
         double away = Math.sqrt((spot.x - ex) * (spot.x - ex) + (spot.z - ez) * (spot.z - ez));
@@ -384,7 +429,7 @@ public final class ClawView {
 
     //#if MC >= 1.21.2
     //$$ /** Jugadores que se están dibujando en la máquina (por número de entidad): el modelo se pone después, con su "estado". */
-    //$$ private static final java.util.Map<Integer, ClawBE> POSED = new java.util.HashMap<>();
+    //$$ private static final java.util.Map<Integer, ArcadeBE> POSED = new java.util.HashMap<>();
     //$$
     //$$ @SubscribeEvent
     //$$ public static void onLiving(RenderLivingEvent.Pre<?, ?, ?> e) {
@@ -396,7 +441,7 @@ public final class ClawView {
     //$$         return;
     //$$     }
     //$$     var level = Minecraft.getInstance().level;
-    //$$     ClawBE c = level != null && level.getEntity(s.id) instanceof Player p ? clawOf(p) : null;
+    //$$     ArcadeBE c = level != null && level.getEntity(s.id) instanceof Player p ? seatOf(p) : null;
     //$$     if (c == null) {
     //$$         POSED.remove(s.id);
     //$$         return;
@@ -422,7 +467,7 @@ public final class ClawView {
     //#endif
     //$$         return;
     //$$     }
-    //$$     ClawBE c = POSED.get(s.id);
+    //$$     ArcadeBE c = POSED.get(s.id);
     //$$     if (c == null || c.isRemoved()) {
     //$$         return;
     //$$     }
@@ -442,7 +487,7 @@ public final class ClawView {
     //$$     }
     //$$ }
     //#else
-    private static ClawBE current;
+    private static ArcadeBE current;
     private static Player currentPlayer;
     private static float currentPt;
     private static ItemStack hiddenMain = ItemStack.EMPTY, hiddenOff = ItemStack.EMPTY;
@@ -452,7 +497,7 @@ public final class ClawView {
     public static void onPlayer(RenderPlayerEvent.Pre e) {
         restore();
         Player p = e.getEntity();
-        ClawBE c = clawOf(p);
+        ArcadeBE c = seatOf(p);
         current = c;
         currentPlayer = p;
         currentPt = e.getPartialTick();
@@ -507,7 +552,7 @@ public final class ClawView {
     }
 
     private static void arm(HumanoidModel<?> m, LivingEntity e, HumanoidArm side) {
-        ClawBE c = current;
+        ArcadeBE c = current;
         if (c == null || e != currentPlayer) {
             return;
         }

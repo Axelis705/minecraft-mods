@@ -11,6 +11,10 @@ public final class ArcadePacket {
     public static final int CLAW_DROP = 2;
     /** value = pato × 1000 + monedas. */
     public static final int DUCK_BET = 5;
+    /** Canasta: empezar; puntería y carga (para los brazos); lanzar. value = puntería (0 a 2000) × 1001 + fuerza (0 a 1000). */
+    public static final int HOOP_START = 6;
+    public static final int HOOP_AIM = 7;
+    public static final int HOOP_SHOOT = 8;
 
     public final int action;
     public final BlockPos pos;
@@ -59,6 +63,21 @@ public final class ArcadePacket {
             case DUCK_BET -> {
                 if (a instanceof DuckRaceBE d) {
                     d.bet(p, m.value / 1000, m.value % 1000);
+                }
+            }
+            case HOOP_START -> {
+                if (a instanceof HoopBE h) {
+                    h.start(p);
+                }
+            }
+            case HOOP_AIM -> {
+                if (a instanceof HoopBE h) {
+                    h.input(p, m.value);
+                }
+            }
+            case HOOP_SHOOT -> {
+                if (a instanceof HoopBE h) {
+                    h.shoot(p, m.value);
                 }
             }
             default -> {

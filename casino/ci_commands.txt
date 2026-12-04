@@ -1,11 +1,14 @@
 # las zonas de prueba quedan cargadas (desde 1.20.5 el spawn solo mantiene 2 chunks a la redonda)
 forceload add -16 -16 207 127
-# sala recreativa: garra, empuja-monedas y patos (dos bloques de alto). Se colocan al principio para que corran un rato
+# sala recreativa: garra, empuja-monedas, patos y canasta (dos bloques de alto). Se colocan al principio para que corran un rato
 setblock 150 119 100 casino:claw_machine[facing=south,half=lower]
 setblock 150 120 100 casino:claw_machine[facing=south,half=upper]
 setblock 152 119 100 casino:coin_pusher[facing=south,half=lower]
 setblock 152 120 100 casino:coin_pusher[facing=south,half=upper]
-setblock 154 120 100 casino:pachinko[facing=south,half=upper]
+setblock 158 119 100 casino:hoop_machine[facing=south,half=lower,part=0]
+setblock 158 120 100 casino:hoop_machine[facing=south,half=upper,part=0]
+setblock 158 119 99 casino:hoop_machine[facing=south,half=lower,part=1]
+setblock 158 120 99 casino:hoop_machine[facing=south,half=upper,part=1]
 setblock 156 119 100 casino:duck_race[facing=south,half=lower]
 setblock 156 120 100 casino:duck_race[facing=south,half=upper]
 # Pruebas en el servidor real: el crupier y la mesa de blackjack (13 bloques) se crean sin errores
@@ -170,11 +173,14 @@ execute if block 150 120 100 casino:claw_machine[half=upper] if data block 150 1
 execute if data block 152 119 100 Sim[4] run say PRUEBA_ARCADE_EMPUJA
 execute if data block 152 119 100 casino.Sim[4] run say PRUEBA_ARCADE_EMPUJA
 execute if block 156 119 100 casino:duck_race unless data block 156 119 100 {Seed:0L} unless data block 156 119 100 {casino:{Seed:0L}} run say PRUEBA_ARCADE_PATOS
+execute if block 158 120 99 casino:hoop_machine[half=upper,part=1] if data block 158 119 100 Throws run say PRUEBA_ARCADE_CANASTA
+execute if block 158 120 99 casino:hoop_machine[half=upper,part=1] if data block 158 119 100 casino.Throws run say PRUEBA_ARCADE_CANASTA
 data get block 150 119 100
 data get block 156 119 100
 #expect PRUEBA_ARCADE_GARRA
 #expect PRUEBA_ARCADE_EMPUJA
 #expect PRUEBA_ARCADE_PATOS
+#expect PRUEBA_ARCADE_CANASTA
 #expect PRUEBA_RASCA_OK
 #expect PRUEBA_POKER_OK
 #expect PRUEBA_CRUPIER_OK

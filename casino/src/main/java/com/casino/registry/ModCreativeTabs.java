@@ -45,6 +45,7 @@ public final class ModCreativeTabs {
                 out.accept(com.casino.arcade.ArcadeReg.CLAW_ITEM.get());
                 out.accept(com.casino.arcade.ArcadeReg.PUSHER_ITEM.get());
                 out.accept(com.casino.arcade.ArcadeReg.DUCKS_ITEM.get());
+                out.accept(com.casino.arcade.ArcadeReg.HOOP_ITEM.get());
                 for (var h : com.casino.heist.HeistReg.ITEMS) {
                     out.accept(h.get());
                 }

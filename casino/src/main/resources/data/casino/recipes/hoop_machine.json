@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PGP",
+  "GBG",
+  "IRI"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:purple_concrete"
+  },
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "R": {
+   "item": "minecraft:redstone_block"
+  },
+  "B": {
+   "item": "minecraft:orange_wool"
+  }
+ },
+ "result": {
+  "item": "casino:hoop_machine",
+  "count": 1
+ }
+}

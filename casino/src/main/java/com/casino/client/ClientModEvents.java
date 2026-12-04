@@ -46,6 +46,7 @@ public final class ClientModEvents {
         e.registerBlockEntityRenderer(com.casino.arcade.ArcadeReg.CLAW_BE.get(), ArcadeRenderers.Claw::new);
         e.registerBlockEntityRenderer(com.casino.arcade.ArcadeReg.PUSHER_BE.get(), ArcadeRenderers.Pusher::new);
         e.registerBlockEntityRenderer(com.casino.arcade.ArcadeReg.DUCKS_BE.get(), ArcadeRenderers.Ducks::new);
+        e.registerBlockEntityRenderer(com.casino.arcade.ArcadeReg.HOOP_BE.get(), ArcadeRenderers.Hoop::new);
         ArcadeAutoTest.start();
         ClawView.initPose();
         e.registerEntityRenderer(ModEntities.DEALER.get(), DealerRenderer::new);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Textos de la sala recreativa (casino Divertido), garra, empuja-monedas de dos pisos y carrera de patos.
+"""Textos de la sala recreativa (casino Divertido), garra, empuja-monedas de dos pisos, carrera de patos y canasta.
 Luego: lang_variants.py y lang_build.py.
 
     python3 casino/herramientas/arcade_lang.py
@@ -97,6 +97,31 @@ ES = {
     "casino.ducks.sign_race": "¡ARRANCAN!",
     "casino.ducks.sign_win": "¡GANA EL %s!",
     "casino.ducks.waiting": "Aprieta el botón de tu pato para apostar",
+    # canasta
+    "block.casino.hoop_machine": "Canasta de básquet",
+    "casino.records.game_16": "Canasta",
+    "casino.hoop.busy": "La canasta está ocupada: está jugando %s.",
+    "casino.hoop.result": "¡Se acabó! %s puntos (%s de %s canastas): ganaste %s boletos.",
+    "casino.hoop.new_record": "¡NUEVO RÉCORD! %s PUNTOS",
+    "casino.hoop.title": "CANASTA",
+    "casino.hoop.score": "Puntos: %s",
+    "casino.hoop.made": "Canastas: %s/%s",
+    "casino.hoop.final": "Hiciste %s puntos: %s boletos",
+    "casino.hoop.wait": "Echa una moneda para jugar",
+    "casino.hoop.go": "¡YA!",
+    "casino.hoop.final_stretch": "¡ÚLTIMOS 10 SEGUNDOS! CANASTAS DE 3",
+    "casino.hoop.time_up": "¡TIEMPO!",
+    "casino.hoop.on_fire": "¡EN LLAMAS! x%s",
+    "casino.hoop.power": "FUERZA",
+    "casino.hoop.keys": "Ratón: apuntar · Mantén clic: fuerza · Suelta: ¡tira!",
+    "casino.hoop.reload": "Agarrando otro balón...",
+    "casino.hoop.board_score": "PUNTOS",
+    "casino.hoop.board_time": "TIEMPO",
+    "casino.hoop.board_three": "¡CANASTAS DE 3!",
+    "casino.hoop.board_final": "FINAL · %s",
+    "casino.hoop.board_idle": "¡ENCESTA!",
+    "casino.hoop.board_record": "RÉCORD %s · %s",
+    "casino.hoop.marquee": "CANASTA",
 }
 
 EN = {
@@ -177,6 +202,30 @@ EN = {
     "casino.ducks.sign_race": "THEY'RE OFF!",
     "casino.ducks.sign_win": "No. %s WINS!",
     "casino.ducks.waiting": "Press your duck's button to bet",
+    "block.casino.hoop_machine": "Basketball Hoops",
+    "casino.records.game_16": "Hoops",
+    "casino.hoop.busy": "The hoops machine is busy: %s is playing.",
+    "casino.hoop.result": "Game over! %s points (%s of %s baskets): you won %s tickets.",
+    "casino.hoop.new_record": "NEW RECORD! %s POINTS",
+    "casino.hoop.title": "HOOPS",
+    "casino.hoop.score": "Points: %s",
+    "casino.hoop.made": "Baskets: %s/%s",
+    "casino.hoop.final": "You scored %s points: %s tickets",
+    "casino.hoop.wait": "Insert a coin to play",
+    "casino.hoop.go": "GO!",
+    "casino.hoop.final_stretch": "LAST 10 SECONDS! 3-POINT BASKETS",
+    "casino.hoop.time_up": "TIME!",
+    "casino.hoop.on_fire": "ON FIRE! x%s",
+    "casino.hoop.power": "POWER",
+    "casino.hoop.keys": "Mouse: aim · Hold click: power · Release: shoot!",
+    "casino.hoop.reload": "Grabbing another ball...",
+    "casino.hoop.board_score": "POINTS",
+    "casino.hoop.board_time": "TIME",
+    "casino.hoop.board_three": "3-POINT BASKETS!",
+    "casino.hoop.board_final": "FINAL · %s",
+    "casino.hoop.board_idle": "SHOOT!",
+    "casino.hoop.board_record": "RECORD %s · %s",
+    "casino.hoop.marquee": "HOOPS",
 }
 
 for i, (es, en) in enumerate(zip(DUCKS_ES, DUCKS_EN)):
