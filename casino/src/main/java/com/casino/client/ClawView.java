@@ -175,7 +175,15 @@ public final class ClawView {
 
     /** ¿Estás viendo la máquina en primera persona (tu cabeza no se dibuja para ti)? */
     public static boolean firstPerson(Player p) {
-        return stage != 0 && p == Minecraft.getInstance().player;
+        return stage != 0 && testCam == null && p == Minecraft.getInstance().player;
+    }
+
+    /** Para la prueba automática: la cámara en un lugar fijo mirando a otro (null = normal), para ver al personaje desde fuera. */
+    private static Vec3 testCam, testLook;
+
+    static void testCamera(Vec3 at, Vec3 lookAt) {
+        testCam = at;
+        testLook = lookAt;
     }
 
     public static void end() {
@@ -302,9 +310,9 @@ public final class ClawView {
         Vec3 tCam, tLook;
         float k;
         ArcadeBE be = pos != null && mc.level.getBlockEntity(pos) instanceof ArcadeBE b ? b : null;
-        if (stage == 1 && be instanceof HoopBE h && active(h)) {
+        if (stage == 1 && be instanceof HoopBE h && !h.isRemoved()) {
             // canasta: desde tus ojos, mirando al aro; abajo se ven tus manos con el balón
-            Vec3 ahead = world(h, 0, 0, -0.17).subtract(world(h, 0, 0, 0));
+            Vec3 ahead = world(h, 0, 0, -0.10).subtract(world(h, 0, 0, 0));
             tCam = eye.add(ahead).add(0, 0.05, 0);
             k = 9F;
             float[] l = h.look(pt);
@@ -354,6 +362,12 @@ public final class ClawView {
 
     @SubscribeEvent
     public static void onCamera(ViewportEvent.ComputeCameraAngles e) {
+        if (testCam != null && place(e.getCamera(), testCam)) {
+            double lx = testLook.x - testCam.x, ly = testLook.y - testCam.y, lz = testLook.z - testCam.z;
+            e.setYaw((float) (Math.atan2(lz, lx) * 180 / Math.PI - 90));
+            e.setPitch((float) (-Math.atan2(ly, Math.sqrt(lx * lx + lz * lz)) * 180 / Math.PI));
+            return;
+        }
         double[] f = frame((float) e.getPartialTick());
         if (f == null) {
             return;

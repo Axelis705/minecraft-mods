@@ -227,13 +227,14 @@ public final class HoopScreen extends CasinoScreen {
         mouseAim = Math.max(-1, Math.min(1, (mouseX - width / 2F) / span));
         boolean mine = mine(h);
         int gtk = h.gameTick();
-        int w = 236;
-        int x0 = (width - w) / 2;
+        // marcador chico arriba a la izquierda (el centro queda libre para ver el balón volar)
+        int w = 170;
+        int x0 = 8;
         int y0 = 8;
         // marcador de arriba: puntos, tiempo y canastas
-        g.fill(x0 - 2, y0 - 2, x0 + w + 2, y0 + 40, 0xC0180A30);
+        g.fill(x0 - 2, y0 - 2, x0 + w + 2, y0 + 48, 0xC0180A30);
         g.fill(x0 - 2, y0 - 2, x0 + w + 2, y0 - 1, 0xFFFF8A1E);
-        g.fill(x0 - 2, y0 + 39, x0 + w + 2, y0 + 40, 0xFF3FE8FF);
+        g.fill(x0 - 2, y0 + 47, x0 + w + 2, y0 + 48, 0xFF3FE8FF);
         Component title = Component.translatable("casino.hoop.title").withStyle(ChatFormatting.BOLD);
         g.drawString(font, title, x0 + (w - font.width(title)) / 2, y0 + 2, 0xFFFFA040, true);
         if (h.phase() == HoopBE.PLAY) {
@@ -244,11 +245,11 @@ public final class HoopScreen extends CasinoScreen {
             boolean fin = h.finalStretch();
             g.drawString(font, t, x0 + w - 8 - font.width(t), y0 + 15, fin && (gtk / 5) % 2 == 0 ? 0xFFFF4040 : 0xFFFFE04A, true);
             Component made = Component.translatable("casino.hoop.made", h.made, h.shots);
-            g.drawString(font, made, x0 + (w - font.width(made)) / 2, y0 + 15, 0xFFB8F0FF, false);
+            g.drawString(font, made, x0 + 8, y0 + 26, 0xFFB8F0FF, false);
             // barra del tiempo
             float f = Math.max(0, Math.min(1, 1 - Math.max(0, gtk) / (float) HoopPhysics.GAME_TICKS));
-            g.fill(x0 + 8, y0 + 28, x0 + w - 8, y0 + 33, 0xFF2A1450);
-            g.fill(x0 + 8, y0 + 28, x0 + 8 + Math.round((w - 16) * f), y0 + 33, fin ? 0xFFFF4040 : 0xFF3FE8FF);
+            g.fill(x0 + 8, y0 + 38, x0 + w - 8, y0 + 43, 0xFF2A1450);
+            g.fill(x0 + 8, y0 + 38, x0 + 8 + Math.round((w - 16) * f), y0 + 43, fin ? 0xFFFF4040 : 0xFF3FE8FF);
         } else if (h.lastScore >= 0 && wasOwner) {
             Component s = Component.translatable("casino.hoop.final", h.lastScore, HoopPhysics.tickets(h.lastScore));
             g.drawString(font, s, x0 + (w - font.width(s)) / 2, y0 + 18, 0xFFFFFFFF, true);
@@ -266,12 +267,13 @@ public final class HoopScreen extends CasinoScreen {
         } else if (gtk < 18) {
             big(g, Component.translatable("casino.hoop.go").withStyle(ChatFormatting.BOLD), height / 2 - 40, 3.5F, 0xFF7CFF5A);
         } else if (gtk >= HoopPhysics.GAME_TICKS - HoopPhysics.FINAL_TICKS && gtk < HoopPhysics.GAME_TICKS - HoopPhysics.FINAL_TICKS + 40) {
-            big(g, Component.translatable("casino.hoop.final_stretch").withStyle(ChatFormatting.BOLD), height / 2 - 50, 2F, 0xFFFF6A3A);
+            big(g, Component.translatable("casino.hoop.final_stretch").withStyle(ChatFormatting.BOLD), height / 2 - 60, 1.6F, 0xFFFF6A3A);
+            big(g, Component.translatable("casino.hoop.final_stretch2").withStyle(ChatFormatting.BOLD), height / 2 - 42, 1.2F, 0xFFFFE070);
         } else if (gtk >= HoopPhysics.GAME_TICKS) {
             big(g, Component.translatable("casino.hoop.time_up").withStyle(ChatFormatting.BOLD), height / 2 - 40, 3F, 0xFFFF4040);
         }
         if (h.streak >= 3 && gtk >= 0 && gtk < HoopPhysics.GAME_TICKS) {
-            big(g, Component.translatable("casino.hoop.on_fire", h.streak).withStyle(ChatFormatting.BOLD), y0 + 48, 1.5F,
+            big(g, Component.translatable("casino.hoop.on_fire", h.streak).withStyle(ChatFormatting.BOLD), 14, 1.5F,
                     (gtk / 3) % 2 == 0 ? 0xFFFF6A1E : 0xFFFFD040);
         }
         // la última canasta: "+2" / "+3" que sube

@@ -284,8 +284,10 @@ public class HoopBE extends ArcadeBE {
             Tokens.giveTickets(p, tickets);
             Tokens.record(p, CasinoStats.HOOP, 0, tickets);
             Plat.msg(p, Component.translatable("casino.hoop.result", score, made, shots, tickets).withStyle(ChatFormatting.GREEN), true);
-            if (rec) {
+            if (rec && score >= 30) {
                 CasinoNet.sendTo(p, new WheelWinPacket(new Prize(Component.translatable("casino.hoop.new_record", score), List.of(), 0, -1, true)));
+            } else if (rec) {
+                Plat.msg(p, Component.translatable("casino.hoop.record_chat", score).withStyle(ChatFormatting.GOLD), false);
             }
         }
         level.playSound(null, worldPosition.above(), rec ? ModSounds.WHEEL_JACKPOT.get() : tickets > 0 ? ModSounds.WHEEL_WIN.get()
@@ -421,7 +423,7 @@ public class HoopBE extends ArcadeBE {
     }
 
     /** A qué altura tiene el balón antes de tirar (a la altura de la cara: así lo ves). */
-    public static final float HOLD_Y = 1.45F;
+    public static final float HOLD_Y = 1.36F;
     /** Los primeros ticks del vuelo el balón sale de tus manos (se mezcla con la física). */
     public static final float BLEND = 3F;
 

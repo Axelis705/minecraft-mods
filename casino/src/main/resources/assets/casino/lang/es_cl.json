@@ -1411,7 +1411,7 @@
   "casino.hoop.final": "Hiciste %s puntos: %s boletos",
   "casino.hoop.wait": "Echa una moneda para jugar",
   "casino.hoop.go": "¡YA!",
-  "casino.hoop.final_stretch": "¡ÚLTIMOS 10 SEGUNDOS! CANASTAS DE 3",
+  "casino.hoop.final_stretch": "¡ÚLTIMOS 10 SEGUNDOS!",
   "casino.hoop.time_up": "¡TIEMPO!",
   "casino.hoop.on_fire": "¡EN LLAMAS! x%s",
   "casino.hoop.power": "FUERZA",
@@ -1423,5 +1423,7 @@
   "casino.hoop.board_final": "FINAL · %s",
   "casino.hoop.board_idle": "¡ENCESTA!",
   "casino.hoop.board_record": "RÉCORD %s · %s",
-  "casino.hoop.marquee": "CANASTA"
+  "casino.hoop.marquee": "CANASTA",
+  "casino.hoop.final_stretch2": "Cada canasta vale 3 y el aro se mueve",
+  "casino.hoop.record_chat": "¡Nuevo récord de la máquina: %s puntos!"
 }

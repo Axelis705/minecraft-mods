@@ -420,12 +420,16 @@ public final class ArcadeAutoTest {
         });
         add("canasta: tiro de 3", 330, () -> onServer(p -> ((HoopBE) p.level().getBlockEntity(HOOP)).debugShot(Float.NaN, 0.5F)));
         add("canasta: foto fuego", 300, () -> shot("canasta_fuego"));
-        add("canasta: salir", 1800, () -> ClientHooks.open(null));
-        add("canasta: cámara atrás", 700, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
-        add("canasta: foto brazos", 300, () -> {
-            shot("canasta_brazos_fuera");
-            Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+        // cómo te ven los demás: la cámara a un lado (el personaje sigue jugando con el balón en las manos)
+        add("canasta: cámara de lado", 700, () -> ClawView.testCamera(new net.minecraft.world.phys.Vec3(HOOP.getX() + 2.3, HOOP.getY() + 1.7, HOOP.getZ() + 1.9),
+                new net.minecraft.world.phys.Vec3(HOOP.getX() + 0.5, HOOP.getY() + 1.2, HOOP.getZ() + 1.0)));
+        add("canasta: foto brazos", 300, () -> shot("canasta_brazos_fuera"));
+        add("canasta: tiro visto de lado", 250, () -> onServer(p -> ((HoopBE) p.level().getBlockEntity(HOOP)).debugShot(Float.NaN, 0.5F)));
+        add("canasta: foto tiro de lado", 300, () -> {
+            shot("canasta_tiro_lado");
+            ClawView.testCamera(null, null);
         });
+        add("canasta: salir", 1500, () -> ClientHooks.open(null));
         add("canasta: esperar", 100, () -> waitUntil = System.currentTimeMillis() + 20000);
         add("canasta: hasta el final", 300, () -> {
             HoopBE h = be(HOOP, HoopBE.class);
@@ -433,7 +437,7 @@ public final class ArcadeAutoTest {
                 idx--;
                 return;
             }
-            check(h.phase() == HoopBE.IDLE && h.lastScore >= 8 && h.record == h.lastScore, "terminó el juego (" + h.lastScore + " puntos, récord "
+            check(h.phase() == HoopBE.IDLE && h.lastScore >= 11 && h.record == h.lastScore, "terminó el juego (" + h.lastScore + " puntos, récord "
                     + h.record + ")");
             look(6.5, -60, 2.6, 6.5, -58.4, -0.6);
         });

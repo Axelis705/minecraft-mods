@@ -1411,7 +1411,7 @@
   "casino.hoop.final": "You scored %s points: %s tickets",
   "casino.hoop.wait": "Insert a coin to play",
   "casino.hoop.go": "GO!",
-  "casino.hoop.final_stretch": "LAST 10 SECONDS! 3-POINT BASKETS",
+  "casino.hoop.final_stretch": "LAST 10 SECONDS!",
   "casino.hoop.time_up": "TIME!",
   "casino.hoop.on_fire": "ON FIRE! x%s",
   "casino.hoop.power": "POWER",
@@ -1423,5 +1423,7 @@
   "casino.hoop.board_final": "FINAL · %s",
   "casino.hoop.board_idle": "SHOOT!",
   "casino.hoop.board_record": "RECORD %s · %s",
-  "casino.hoop.marquee": "HOOPS"
+  "casino.hoop.marquee": "HOOPS",
+  "casino.hoop.final_stretch2": "Every basket is worth 3 and the hoop moves",
+  "casino.hoop.record_chat": "New machine record: %s points!"
 }
