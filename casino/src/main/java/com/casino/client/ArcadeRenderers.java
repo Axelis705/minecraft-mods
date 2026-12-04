@@ -5,11 +5,13 @@ import com.casino.arcade.ArcadeBE;
 import com.casino.arcade.ClawBE;
 import com.casino.arcade.DuckRaceBE;
 import com.casino.arcade.HoopBE;
+import com.casino.arcade.MoleBE;
 import com.casino.arcade.PusherBE;
 import com.casino.arcade.WideArcadeBlock;
 import com.casino.game.ClawRules;
 import com.casino.game.DuckRace;
 import com.casino.game.HoopPhysics;
+import com.casino.game.MolePlan;
 import com.casino.game.PusherSim;
 import com.casino.plat.Ids;
 import com.casino.plat.client.CasinoBER;
@@ -1081,6 +1083,196 @@ public final class ArcadeRenderers {
             }
             tx.add(Component.translatable("casino.hoop.marquee"), 0, 0.74F, 0.4722F, 0.07F, 0xFFFF8A1E, 0.5F);
             tx.add(Component.translatable("casino.arcade.one_coin"), 0, 0.64F, 0.4722F, 0.032F, 0xFFFFE070, 0.5F);
+            tx.flush(ps, d);
+            ps.popPose();
+        }
+    }
+
+    // ================================================================== golpea al topo
+
+    public static final class Mole extends CasinoBER<MoleBE> {
+        static final int BROWN = 0xFF7A5230, GOLD = 0xFFFFC830, HEDGE = 0xFF8A7A66;
+        private static MolePlan.Pop[] demo;
+        private static long demoSeed = Long.MIN_VALUE;
+
+        public Mole(BlockEntityRendererProvider.Context ctx) {
+        }
+
+        /** Un topo (o un erizo) asomando de su agujero, con la base en el origen y la cara hacia +z (hacia el jugador). */
+        static void critter(VB vb, PoseStack.Pose p, int kind, boolean dizzy, float time, int lt) {
+            int c = kind == MolePlan.GOLD ? GOLD : kind == MolePlan.HEDGEHOG ? HEDGE : BROWN;
+            int light = kind == MolePlan.GOLD ? FULL : lt;
+            int belly = ArcadeGfx.mix(c, 0xFFFFF0D8, 0.45F), dark = ArcadeGfx.shade(c, 0.7F);
+            ArcadeGfx.box(vb, p, -0.05F, 0.0F, -0.045F, 0.05F, 0.13F, 0.045F, c, light);             // cuerpo
+            ArcadeGfx.box(vb, p, -0.045F, 0.13F, -0.04F, 0.045F, 0.16F, 0.04F, c, light);            // coronilla
+            ArcadeGfx.box(vb, p, -0.035F, 0.0F, 0.045F, 0.035F, 0.075F, 0.05F, belly, light);         // panza
+            ArcadeGfx.box(vb, p, -0.058F, 0.12F, -0.01F, -0.044F, 0.145F, 0.01F, dark, light);       // orejitas
+            ArcadeGfx.box(vb, p, 0.044F, 0.12F, -0.01F, 0.058F, 0.145F, 0.01F, dark, light);
+            ArcadeGfx.box(vb, p, -0.012F, 0.085F, 0.045F, 0.012F, 0.105F, 0.065F, 0xFFFF8CA8, light);  // nariz
+            ArcadeGfx.box(vb, p, -0.009F, 0.068F, 0.045F, 0.009F, 0.085F, 0.050F, 0xFFFFFFFF, light);  // dientes
+            if (dizzy) {
+                // ojos en X (rayitas)
+                ArcadeGfx.box(vb, p, -0.034F, 0.112F, 0.045F, -0.014F, 0.117F, 0.047F, 0xFF101018, light);
+                ArcadeGfx.box(vb, p, 0.014F, 0.112F, 0.045F, 0.034F, 0.117F, 0.047F, 0xFF101018, light);
+            } else {
+                ArcadeGfx.box(vb, p, -0.030F, 0.105F, 0.045F, -0.016F, 0.122F, 0.047F, 0xFF101018, light);
+                ArcadeGfx.box(vb, p, 0.016F, 0.105F, 0.045F, 0.030F, 0.122F, 0.047F, 0xFF101018, light);
+                ArcadeGfx.box(vb, p, -0.026F, 0.116F, 0.047F, -0.021F, 0.121F, 0.048F, 0xFFFFFFFF, light);
+                ArcadeGfx.box(vb, p, 0.020F, 0.116F, 0.047F, 0.025F, 0.121F, 0.048F, 0xFFFFFFFF, light);
+            }
+            ArcadeGfx.box(vb, p, -0.045F, 0.09F, 0.045F, -0.030F, 0.098F, 0.047F, 0xFFFF9AAE, light); // cachetes
+            ArcadeGfx.box(vb, p, 0.030F, 0.09F, 0.045F, 0.045F, 0.098F, 0.047F, 0xFFFF9AAE, light);
+            if (kind == MolePlan.HEDGEHOG) {
+                // púas en la espalda y arriba
+                int sp = 0xFF3A3028;
+                for (int i = 0; i < 5; i++) {
+                    float x = -0.045F + i * 0.0225F;
+                    ArcadeGfx.box(vb, p, x - 0.006F, 0.16F, -0.03F, x + 0.006F, 0.19F, 0.0F, sp, lt);
+                    ArcadeGfx.box(vb, p, x - 0.006F, 0.04F, -0.07F, x + 0.006F, 0.14F, -0.045F, sp, lt);
+                }
+            } else if (kind == MolePlan.GOLD) {
+                // coronita
+                ArcadeGfx.box(vb, p, -0.03F, 0.16F, -0.02F, 0.03F, 0.175F, 0.02F, 0xFFFFF070, FULL);
+                for (float x : new float[]{-0.025F, 0F, 0.025F}) {
+                    ArcadeGfx.box(vb, p, x - 0.005F, 0.175F, -0.005F, x + 0.005F, 0.19F + (float) Math.sin(time * 0.3 + x * 40) * 0.003F, 0.005F,
+                            0xFFFFF070, FULL);
+                }
+            } else {
+                ArcadeGfx.box(vb, p, -0.004F, 0.16F, -0.004F, 0.004F, 0.18F, 0.004F, dark, lt);       // pelito
+            }
+        }
+
+        /** El mazo: cabeza roja con gomas negras en las puntas y mango de madera de la cabeza al agarre. */
+        static void mallet(VB vb, PoseStack ps, float[] head, float[] grip, int lt) {
+            float dx = grip[0] - head[0], dy = grip[1] - head[1], dz = grip[2] - head[2];
+            float len = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
+            ArcadeGfx.rod(vb, ps, head[0], head[1], head[2], head[0] + dx / len * (len + 0.06F), head[1] + dy / len * (len + 0.06F),
+                    head[2] + dz / len * (len + 0.06F), 0.022F, 0xFFD8A860, lt);
+            ps.pushPose();
+            ps.translate(head[0], head[1], head[2]);
+            ps.mulPose(Axis.YP.rotation((float) Math.atan2(dx, dz)));
+            PoseStack.Pose p = ps.last();
+            ArcadeGfx.box(vb, p, -0.055F, -0.042F, -0.042F, 0.055F, 0.042F, 0.042F, 0xFFE02838, lt);
+            ArcadeGfx.box(vb, p, -0.075F, -0.036F, -0.036F, -0.055F, 0.036F, 0.036F, 0xFF1A1418, lt);
+            ArcadeGfx.box(vb, p, 0.055F, -0.036F, -0.036F, 0.075F, 0.036F, 0.036F, 0xFF1A1418, lt);
+            ArcadeGfx.box(vb, p, -0.04F, 0.042F, -0.02F, 0.04F, 0.046F, 0.02F, 0xFFFF7080, lt);
+            ps.popPose();
+        }
+
+        @Override
+        protected void draw(MoleBE be, float pt, PoseStack ps, Draw d, int light, int overlay) {
+            Level level = be.getLevel();
+            if (level == null) {
+                return;
+            }
+            long gt = level.getGameTime();
+            float time = gt + pt;
+            int lt = lit(level, be, light);
+            boolean play = be.phase() == MoleBE.PLAY;
+            ps.pushPose();
+            face(ps, be);
+            PoseStack.Pose p = ps.last();
+            VB vb = d.cutout(WHITE);
+            float ty = MoleBE.TABLE;
+            // los agujeros: hoyo oscuro con montículo de tierra alrededor
+            for (int h = 0; h < MolePlan.HOLES; h++) {
+                float hx = MoleBE.holeX(h), hz = MoleBE.holeZ(h);
+                ArcadeGfx.coin(vb, p, hx, ty, hz, MoleBE.HOLE_R, 0.0015F, 0xFF120A06, 0xFF120A06, lt, 16);
+                int seg = 14;
+                float rr = MoleBE.HOLE_R + 0.008F;
+                for (int i = 0; i < seg; i++) {
+                    double a0 = Math.PI * 2 * i / seg, a1 = Math.PI * 2 * (i + 1) / seg;
+                    ArcadeGfx.rod(vb, ps, hx + (float) Math.cos(a0) * rr, ty + 0.006F, hz + (float) Math.sin(a0) * rr,
+                            hx + (float) Math.cos(a1) * rr, ty + 0.006F, hz + (float) Math.sin(a1) * rr, 0.016F, i % 2 == 0 ? 0xFF6A4424 : 0xFF5A381C, lt);
+                }
+            }
+            // los topos: los del juego, o los de la demostración si nadie juega
+            MolePlan.Pop[] plan;
+            float g;
+            if (play) {
+                plan = be.plan();
+                g = be.gameTime(pt);
+            } else {
+                long ds = gt / MolePlan.GAME_TICKS;
+                if (demo == null || demoSeed != ds) {
+                    demo = MolePlan.plan(ds * 31 + 7);
+                    demoSeed = ds;
+                }
+                plan = demo;
+                g = (gt % MolePlan.GAME_TICKS) + pt;
+            }
+            for (int i = 0; i < plan.length; i++) {
+                MolePlan.Pop pop = plan[i];
+                if (g < pop.start - 1 || g > pop.end() + 6) {
+                    continue;
+                }
+                float up = pop.up(g);
+                boolean hit = play && be.wasHit(i);
+                float squash = 1;
+                if (hit) {
+                    float s = gt + pt - be.hitSeen[i];
+                    up = Math.max(0, Math.min(up, 1 - s / 6F));
+                    squash = 1 - 0.4F * Math.min(1, Math.max(0, s) / 1.5F);
+                }
+                if (up <= 0) {
+                    continue;
+                }
+                ps.pushPose();
+                ps.translate(MoleBE.holeX(pop.hole), ty - 0.17F + up * 0.175F, MoleBE.holeZ(pop.hole));
+                if (!hit) {
+                    // se mueve un poquito (mira a los lados)
+                    ps.mulPose(Axis.YP.rotationDegrees((float) Math.sin(time * 0.25 + i) * 10));
+                }
+                ps.scale(1, squash, 1);
+                critter(vb, ps.last(), pop.kind, hit, time, lt);
+                ps.popPose();
+            }
+            // el mazo: en la mano del que juega, o acostado en la mesa
+            if (play) {
+                float[] head = be.mallet(pt), grip = be.grip(pt);
+                mallet(vb, ps, head, grip, lt);
+                // sombrita bajo el mazo (ayuda a atinarle)
+                float l = be.lift(pt);
+                if (l > 0.2F) {
+                    ArcadeGfx.coin(vb, p, head[0], ty + 0.003F, head[2], 0.035F + 0.02F * l, 0.001F, 0xFF234A1A, 0xFF234A1A, lt, 12);
+                }
+            } else {
+                mallet(vb, ps, new float[]{0.31F, ty + 0.045F, 0.36F}, new float[]{0.10F, ty + 0.035F, 0.43F}, lt);
+            }
+            // el marcador (pared de atrás)
+            float bz = -0.268F, x0 = -0.40F, x1 = 0.40F, y0 = 0.92F, y1 = 1.30F;
+            ArcadeGfx.box(vb, p, x0 - 0.02F, y0 - 0.02F, bz - 0.004F, x1 + 0.02F, y1 + 0.02F, bz + 0.006F, 0xFF1C4A1C, lt);
+            ArcadeGfx.box(vb, p, x0, y0, bz, x1, y1, bz + 0.008F, 0xFF06080A, FULL);
+            ArcadeGfx.box(vb, p, -0.005F, y0 + 0.02F, bz, 0.005F, y1 - 0.02F, bz + 0.010F, 0xFF1C4A1C, lt);
+            bulbs(vb, p, x0 - 0.01F, y0 - 0.01F, x1 + 0.01F, y1 + 0.01F, bz + 0.010F, gt, 12);
+            Texts tx = new Texts();
+            float tz = bz + 0.011F;
+            if (play && g >= 0) {
+                boolean fin = be.frenzy();
+                tx.add(Component.translatable("casino.hoop.board_score"), -0.20F, 1.24F, tz, 0.032F, 0xFF9CFF7A, 0.5F);
+                tx.add(Component.literal(String.format("%02d", be.score)), -0.20F, 1.02F, tz, 0.17F, 0xFFFF3030, 0.5F);
+                tx.add(Component.translatable("casino.hoop.board_time"), 0.20F, 1.24F, tz, 0.032F, 0xFF9CFF7A, 0.5F);
+                tx.add(Component.literal(String.format("%02d", be.secondsLeft())), 0.20F, 1.02F, tz, 0.17F,
+                        fin && (gt / 4) % 2 == 0 ? 0xFFFFFFFF : 0xFFFFD030, 0.5F);
+                if (fin) {
+                    tx.add(Component.translatable("casino.mole.board_frenzy"), 0, 0.935F, tz, 0.03F, (gt / 5) % 2 == 0 ? 0xFFFF4040 : 0xFFFFE070, 0.5F);
+                }
+            } else if (play) {
+                int n = Math.max(1, Math.min(3, (int) Math.ceil(-g / 13F)));
+                tx.add(Component.literal(String.valueOf(n)), 0, 0.98F, tz, 0.24F, 0xFFFFE070, 0.5F);
+            } else if (be.lastScore >= 0 && gt - be.lastEnd < 200) {
+                tx.add(Component.translatable("casino.hoop.board_final", be.lastName), 0, 1.24F, tz, 0.03F, 0xFF9CFF7A, 0.5F);
+                tx.add(Component.literal(String.format("%02d", be.lastScore)), 0, 1.0F, tz, 0.17F, (gt / 6) % 2 == 0 ? 0xFFFF3030 : 0xFFFFE070, 0.5F);
+            } else {
+                tx.add(Component.translatable("casino.mole.board_idle"), 0, 1.17F, tz, 0.055F, (gt / 20) % 2 == 0 ? 0xFF9CFF7A : 0xFFFFE070, 0.5F);
+                if (be.record > 0) {
+                    tx.add(Component.translatable("casino.hoop.board_record", be.record, be.recordName), 0, 1.03F, tz, 0.03F, 0xFFFFE070, 0.5F);
+                } else {
+                    tx.add(Component.translatable("casino.arcade.one_coin"), 0, 1.03F, tz, 0.035F, 0xFFFFE070, 0.5F);
+                }
+            }
+            tx.add(Component.translatable("casino.mole.marquee"), 0, 1.84F, -0.178F, 0.075F, 0xFF9CFF7A, 0.5F);
+            tx.add(Component.translatable("casino.arcade.one_coin"), 0, 0.66F, 0.4722F, 0.035F, 0xFFFFE070, 0.5F);
             tx.flush(ps, d);
             ps.popPose();
         }

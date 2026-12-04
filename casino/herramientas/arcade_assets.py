@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sala recreativa (casino Divertido), máquina de garra, empuja-monedas de dos pisos, carrera de patos (mueble de feria de 3 de ancho)
-y canasta (dos de fondo).
+canasta (dos de fondo) y golpea al topo.
 Texturas (estilo neón de los 80), modelos de los muebles (dos bloques de alto), estados, objetos y recetas.
 Lo que se mueve lo dibujan los renderizadores (ArcadeRenderers).
 
@@ -209,6 +209,54 @@ def hoop_back():
     d.line([(0, 27), (s, 27)], fill=rgba((255, 122, 30)))
     d.line([(0, 29), (s, 29)], fill=rgba(CYAN))
     return save(im, BT, "hoop_back")
+
+
+def mole_front(d, im):
+    """Frente del topo: un topito asomando de su agujero y pasto."""
+    br, dk = (122, 82, 48), (80, 50, 26)
+    d.rectangle([3, 26, 28, 28], fill=rgba((80, 170, 60)))
+    d.ellipse([9, 24, 22, 29], fill=rgba((20, 10, 6)))
+    d.rectangle([11, 14, 20, 26], fill=rgba(br))
+    d.rectangle([12, 12, 19, 14], fill=rgba(br))
+    d.point((13, 17), fill=rgba((10, 10, 16)))
+    d.point((18, 17), fill=rgba((10, 10, 16)))
+    d.rectangle([15, 19, 16, 20], fill=rgba((255, 140, 168)))
+    d.point((15, 21), fill=rgba((255, 255, 255)))
+    d.point((16, 21), fill=rgba((255, 255, 255)))
+    d.point((10, 13), fill=rgba(dk))
+    d.point((21, 13), fill=rgba(dk))
+    for (x, y) in ((5, 6), (26, 8), (6, 18), (25, 20)):
+        d.point((x, y), fill=rgba(YELLOW))
+
+
+def mole_table():
+    """La mesa del topo: pasto de caricatura."""
+    im = Image.new("RGBA", (16, 16), rgba((86, 176, 64)))
+    px = im.load()
+    rnd = random.Random(5)
+    for y in range(16):
+        for x in range(16):
+            v = rnd.random()
+            if v < 0.18:
+                px[x, y] = rgba((70, 150, 52))
+            elif v < 0.26:
+                px[x, y] = rgba((110, 200, 80))
+    return save(im, BT, "mole_table")
+
+
+def mole_back():
+    """Pared de atrás del topo: cielo de día con nubes y colinas."""
+    s = 32
+    im = Image.new("RGBA", (s, s), rgba((120, 200, 255)))
+    d = ImageDraw.Draw(im)
+    for y in range(s):
+        k = y / s
+        d.line([(0, y), (s, y)], fill=rgba((int(90 + 60 * k), int(180 + 40 * k), 255)))
+    for (cx, cy) in ((7, 6), (22, 10)):
+        d.ellipse([cx - 4, cy - 2, cx + 4, cy + 2], fill=rgba((255, 255, 255)))
+    d.ellipse([-6, 22, 18, 40], fill=rgba((86, 176, 64)))
+    d.ellipse([12, 24, 40, 42], fill=rgba((70, 150, 52)))
+    return save(im, BT, "mole_back")
 
 
 def pusher_table():
@@ -685,18 +733,42 @@ def hoop_model():
     deep_machine("hoop_machine", b)
 
 
+def mole_model():
+    """Golpea al topo: mesa bajita de pasto con 9 agujeros (los agujeros, los topos, el mazo y el marcador los dibuja el renderizador),
+    torre de atrás con el cielo y letrero arriba."""
+    b = [(-0.47, 0.0, -0.47, 0.47, 0.78, 0.47, "a_side", ["left", "right"]),
+         (-0.47, 0.0, -0.47, 0.47, 0.78, 0.47, "a_mole_front", ["front"]),
+         (-0.47, 0.0, -0.47, 0.47, 0.78, 0.47, "a_cab", ["back", "down"]),
+         (-0.47, 0.78, -0.27, 0.47, 0.80, 0.47, "a_mole_table", ["up"]),        # mesa de pasto
+         (-0.47, 0.78, -0.27, 0.47, 0.80, 0.47, "a_chrome", ["front", "left", "right"]),
+         (-0.47, 0.76, 0.47, 0.47, 0.84, 0.50, "a_neon_p", None),               # orilla acolchada
+         (-0.50, 0.80, -0.27, -0.47, 0.88, 0.47, "a_neon_c", None),             # orillas de los lados
+         (0.47, 0.80, -0.27, 0.50, 0.88, 0.47, "a_neon_c", None),
+         (-0.50, 0.0, 0.44, -0.47, 0.76, 0.49, "a_neon_p", None),               # tiras del frente
+         (0.47, 0.0, 0.44, 0.50, 0.76, 0.49, "a_neon_c", None),
+         (-0.47, 0.78, -0.47, 0.47, 1.78, -0.27, "a_mole_back", ["front"]),     # torre de atrás
+         (-0.47, 0.78, -0.47, 0.47, 1.78, -0.27, "a_side", ["left", "right"]),
+         (-0.47, 0.78, -0.47, 0.47, 1.78, -0.27, "a_cab", ["back", "up"]),
+         (-0.49, 1.78, -0.47, 0.49, 2.0, -0.18, "a_marquee", ["front", "up", "down"]),   # letrero
+         (-0.49, 1.78, -0.47, 0.49, 2.0, -0.18, "a_side", ["left", "right"]),
+         (-0.49, 1.78, -0.47, 0.49, 2.0, -0.18, "a_cab", ["back"])]
+    machine("mole_machine", b)
+
+
 def recipes():
     common = {"P": "minecraft:purple_concrete", "G": "minecraft:glass_pane", "I": "minecraft:iron_ingot", "R": "minecraft:redstone_block"}
     dm.recipe("claw_machine", ["PGP", "GTG", "IRI"], dict(common, T="minecraft:tripwire_hook"))
     dm.recipe("coin_pusher", ["PGP", "GOG", "IRI"], dict(common, O="minecraft:gold_ingot"))
     dm.recipe("duck_race", ["PGP", "GFG", "IRI"], dict(common, F="minecraft:feather"))
     dm.recipe("hoop_machine", ["PGP", "GBG", "IRI"], dict(common, B="minecraft:orange_wool"))
+    dm.recipe("mole_machine", ["PGP", "GMG", "IRI"], dict(common, M="minecraft:wooden_shovel"))
 
 
 if __name__ == "__main__":
     texs = [cab(), side_neon(), chrome(), neon("neon_pink", PINK), neon("neon_cyan", CYAN), glass(), marquee(), floor_pink(),
             panel("claw_front", claw_front), panel("pusher_front", pusher_front),
-            panel("duck_front", duck_front), panel("hoop_front", hoop_front), hoop_back(), pusher_table(), pusher_back(), frame_gold(), bezel(), speaker(),
+            panel("duck_front", duck_front), panel("hoop_front", hoop_front), hoop_back(),
+            panel("mole_front", mole_front), mole_table(), mole_back(), pusher_table(), pusher_back(), frame_gold(), bezel(), speaker(),
             tile("pool_tile", (52, 128, 196), (84, 160, 222), 8), metal_plate(), duck_back(), duck_console(), stripes()]
     white()
     coin_face()
@@ -709,11 +781,13 @@ if __name__ == "__main__":
                    "a_gold": T("gold_frame"), "a_bezel": T("bezel"), "a_speaker": T("speaker"),
                    "a_tile": T("pool_tile"), "a_plate": T("pusher_plate"), "a_duck_back": T("duck_back"),
                    "a_duck_console": T("duck_console"), "a_awning": T("awning"),
-                   "a_hoop_front": T("hoop_front"), "a_hoop_back": T("hoop_back")})
+                   "a_hoop_front": T("hoop_front"), "a_hoop_back": T("hoop_back"),
+                   "a_mole_front": T("mole_front"), "a_mole_table": T("mole_table"), "a_mole_back": T("mole_back")})
     claw_model()
     pusher_model()
     ducks_model()
     hoop_model()
+    mole_model()
     recipes()
     if "--preview" in sys.argv:
         out = sys.argv[sys.argv.index("--preview") + 1]

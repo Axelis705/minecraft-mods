@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Textos de la sala recreativa (casino Divertido), garra, empuja-monedas de dos pisos, carrera de patos y canasta.
+"""Textos de la sala recreativa (casino Divertido), garra, empuja-monedas de dos pisos, carrera de patos, canasta y topo.
 Luego: lang_variants.py y lang_build.py.
 
     python3 casino/herramientas/arcade_lang.py
@@ -124,6 +124,27 @@ ES = {
     "casino.hoop.board_idle": "¡ENCESTA!",
     "casino.hoop.board_record": "RÉCORD %s · %s",
     "casino.hoop.marquee": "CANASTA",
+    # topo
+    "block.casino.mole_machine": "Golpea al topo",
+    "casino.records.game_17": "Topo",
+    "casino.mole.busy": "La máquina del topo está ocupada: está jugando %s.",
+    "casino.mole.result": "¡Se acabó! %s puntos (%s topos): ganaste %s boletos.",
+    "casino.mole.new_record": "¡NUEVO RÉCORD! %s PUNTOS",
+    "casino.mole.record_chat": "¡Nuevo récord del topo: %s puntos!",
+    "casino.mole.title": "GOLPEA AL TOPO",
+    "casino.mole.score": "Puntos: %s",
+    "casino.mole.hits": "Topos: %s",
+    "casino.mole.final": "Hiciste %s puntos: %s boletos",
+    "casino.mole.wait": "Echa una moneda para jugar",
+    "casino.mole.go": "¡YA!",
+    "casino.mole.frenzy": "¡FRENESÍ!",
+    "casino.mole.frenzy2": "Salen de dos en dos y valen doble",
+    "casino.mole.time_up": "¡TIEMPO!",
+    "casino.mole.combo": "¡COMBO x%s!",
+    "casino.mole.keys": "Ratón: mover el mazo · Clic: ¡golpe! · 1-9 también · ¡No le pegues al erizo!",
+    "casino.mole.board_frenzy": "¡FRENESÍ!",
+    "casino.mole.board_idle": "¡A GOLPEAR!",
+    "casino.mole.marquee": "¡GOLPEA AL TOPO!",
 }
 
 EN = {
@@ -230,6 +251,26 @@ EN = {
     "casino.hoop.board_idle": "SHOOT!",
     "casino.hoop.board_record": "RECORD %s · %s",
     "casino.hoop.marquee": "HOOPS",
+    "block.casino.mole_machine": "Whack-a-Mole",
+    "casino.records.game_17": "Moles",
+    "casino.mole.busy": "The mole machine is busy: %s is playing.",
+    "casino.mole.result": "Game over! %s points (%s moles): you won %s tickets.",
+    "casino.mole.new_record": "NEW RECORD! %s POINTS",
+    "casino.mole.record_chat": "New mole record: %s points!",
+    "casino.mole.title": "WHACK-A-MOLE",
+    "casino.mole.score": "Points: %s",
+    "casino.mole.hits": "Moles: %s",
+    "casino.mole.final": "You scored %s points: %s tickets",
+    "casino.mole.wait": "Insert a coin to play",
+    "casino.mole.go": "GO!",
+    "casino.mole.frenzy": "FRENZY!",
+    "casino.mole.frenzy2": "They pop up in pairs and score double",
+    "casino.mole.time_up": "TIME!",
+    "casino.mole.combo": "COMBO x%s!",
+    "casino.mole.keys": "Mouse: move the mallet · Click: whack! · 1-9 too · Don't hit the hedgehog!",
+    "casino.mole.board_frenzy": "FRENZY!",
+    "casino.mole.board_idle": "WHACK 'EM!",
+    "casino.mole.marquee": "WHACK-A-MOLE!",
 }
 
 for i, (es, en) in enumerate(zip(DUCKS_ES, DUCKS_EN)):

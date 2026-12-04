@@ -28,7 +28,7 @@ import java.util.UUID;
  * <p>
  * Tiempos "del juego": tick 0 = empieza a contar el reloj (antes, la cuenta regresiva en negativo).
  */
-public class HoopBE extends ArcadeBE {
+public class HoopBE extends ArcadeBE implements Seat {
     public static final int IDLE = 0, PLAY = 1;
     /** Cuenta regresiva antes de empezar (ticks). */
     public static final int READY_TICKS = 40;
@@ -430,7 +430,23 @@ public class HoopBE extends ArcadeBE {
     /** La charola donde regresan los balones (frente de la máquina). */
     public static final float TRAY_Y = 0.93F, TRAY_Z = 0.40F;
 
+    @Override
+    public ArcadeBE machine() {
+        return this;
+    }
+
+    @Override
+    public boolean seatedBy(UUID id) {
+        return phase == PLAY && isOwner(id);
+    }
+
+    @Override
+    public float standZ() {
+        return 0.92F;
+    }
+
     /** Dónde va la mano (derecha o izquierda), en coordenadas de la máquina. */
+    @Override
     public float[] hand(boolean right, float pt) {
         float side = right ? 1 : -1;
         float[] b = heldBall(pt);
@@ -451,6 +467,7 @@ public class HoopBE extends ArcadeBE {
     }
 
     /** Hacia dónde mira la cámara del que juega. */
+    @Override
     public float[] look(float pt) {
         return new float[]{hoopX(pt) * 0.5F + aim(pt) * 0.12F, 1.30F, -0.85F};
     }
@@ -499,6 +516,7 @@ public class HoopBE extends ArcadeBE {
             return;
         }
         CLIENT.add(this);
+        Seat.CLIENT.add(this);
         pShowAim = showAim;
         pShowCharge = showCharge;
         boolean local = level.getGameTime() - localAt < 4;

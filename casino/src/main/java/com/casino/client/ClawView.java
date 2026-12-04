@@ -3,7 +3,7 @@ package com.casino.client;
 import com.casino.Casino;
 import com.casino.arcade.ArcadeBE;
 import com.casino.arcade.ClawBE;
-import com.casino.arcade.HoopBE;
+import com.casino.arcade.Seat;
 import com.casino.game.ClawRules;
 import net.minecraft.client.Camera;
 import net.minecraft.client.CameraType;
@@ -103,20 +103,18 @@ public final class ClawView {
         if (c != null) {
             return c;
         }
-        for (HoopBE h : HoopBE.CLIENT) {
-            if (!h.isRemoved() && h.getLevel() == p.level() && h.phase() == HoopBE.PLAY && p.getUUID().equals(h.owner())) {
-                return h;
+        for (Seat s : Seat.CLIENT) {
+            ArcadeBE m = s.machine();
+            if (!m.isRemoved() && m.getLevel() == p.level() && s.seatedBy(p.getUUID())) {
+                return m;
             }
         }
         return null;
     }
 
-    /** ¿Sigue jugando alguien en esta máquina? */
-    private static boolean active(ArcadeBE b) {
-        if (b == null || b.isRemoved()) {
-            return false;
-        }
-        return b instanceof ClawBE || b instanceof HoopBE h && h.phase() == HoopBE.PLAY;
+    /** Dónde se para el jugador en esta máquina (z). */
+    public static float standZ(ArcadeBE b) {
+        return b instanceof Seat s ? s.standZ() : STAND_Z;
     }
 
     /** Dónde va la mano derecha o la izquierda (en el mundo). */
@@ -124,7 +122,7 @@ public final class ClawView {
         if (b instanceof ClawBE c) {
             return right ? stickTop(c, pt) : buttonTop(c, pt);
         }
-        float[] h = ((HoopBE) b).hand(right, pt);
+        float[] h = ((Seat) b).hand(right, pt);
         return world(b, h[0], h[1], h[2]);
     }
 
@@ -212,7 +210,7 @@ public final class ClawView {
         if (p == null || c == null) {
             return;
         }
-        Vec3 spot = world(c, 0, 0, STAND_Z);
+        Vec3 spot = world(c, 0, 0, standZ(c));
         double dx = spot.x - p.getX(), dz = spot.z - p.getZ();
         double d = Math.sqrt(dx * dx + dz * dz);
         float body = c.facing().getOpposite().toYRot();
@@ -235,7 +233,7 @@ public final class ClawView {
                 float h = ClawRules.drop(cl.phase(), (int) cl.phaseTime(0));
                 claw = world(c, cl.x, 1.65 - h * 0.58, cl.z);
             } else {
-                float[] l = ((HoopBE) c).look(0);
+                float[] l = ((Seat) c).look(0);
                 claw = world(c, l[0], l[1], l[2]);
             }
             Vec3 eye = p.getEyePosition();
@@ -310,13 +308,13 @@ public final class ClawView {
         Vec3 tCam, tLook;
         float k;
         ArcadeBE be = pos != null && mc.level.getBlockEntity(pos) instanceof ArcadeBE b ? b : null;
-        if (stage == 1 && be instanceof HoopBE h && !h.isRemoved()) {
-            // canasta: desde tus ojos, mirando al aro; abajo se ven tus manos con el balón
-            Vec3 ahead = world(h, 0, 0, -0.10).subtract(world(h, 0, 0, 0));
+        if (stage == 1 && be instanceof Seat h && !be.isRemoved()) {
+            // canasta, topo...: desde tus ojos (un poquito al frente), mirando a donde dice la máquina; abajo se ven tus manos
+            Vec3 ahead = world(be, 0, 0, -h.camAhead()).subtract(world(be, 0, 0, 0));
             tCam = eye.add(ahead).add(0, 0.05, 0);
             k = 9F;
             float[] l = h.look(pt);
-            tLook = world(h, l[0], l[1], l[2]);
+            tLook = world(be, l[0], l[1], l[2]);
         } else if (stage == 1 && be instanceof ClawBE c && !c.isRemoved()) {
             int ph = c.phase();
             float t = c.phaseTime(pt);
@@ -407,7 +405,7 @@ public final class ClawView {
         ModelPart part = right ? m.rightArm : m.leftArm;
         Vec3 target = handTarget(c, right, pt);
         // qué tan cerca está de su lugar (mientras camina, los brazos se mueven normal)
-        Vec3 spot = world(c, 0, 0, STAND_Z);
+        Vec3 spot = world(c, 0, 0, standZ(c));
         double away = Math.sqrt((spot.x - ex) * (spot.x - ex) + (spot.z - ez) * (spot.z - ez));
         float w = (float) Mth.clamp(1 - (away - 0.12) / 0.35, 0, 1);
         if (w <= 0) {

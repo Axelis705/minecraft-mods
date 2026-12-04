@@ -5,6 +5,7 @@ import com.casino.arcade.ArcadePacket;
 import com.casino.arcade.ClawBE;
 import com.casino.arcade.DuckRaceBE;
 import com.casino.arcade.HoopBE;
+import com.casino.arcade.MoleBE;
 import com.casino.arcade.PusherBE;
 import com.casino.net.CasinoNet;
 import com.mojang.blaze3d.platform.NativeImage;
@@ -26,12 +27,12 @@ import java.util.function.Consumer;
 /**
  * Prueba con el juego de verdad, solo para el CI (workflow "Prueba con el cliente", mod casino): se activa con
  * {@code -Dcasino.autotest=true}. Pone las máquinas de la sala recreativa en un mundo plano, juega un poco con cada una (garra,
- * empuja-monedas, carrera de patos y canasta), toma fotos y cierra el juego. Sin esa opción no hace nada.
+ * empuja-monedas, carrera de patos, canasta y topo), toma fotos y cierra el juego. Sin esa opción no hace nada.
  */
 public final class ArcadeAutoTest {
     public static final boolean ON = Boolean.getBoolean("casino.autotest");
     private static final BlockPos CLAW = new BlockPos(-4, -60, 0), PUSHER = new BlockPos(-2, -60, 0), DUCKS = new BlockPos(2, -60, 0),
-            HOOP = new BlockPos(6, -60, 0);
+            HOOP = new BlockPos(6, -60, 0), MOLE = new BlockPos(10, -60, 0);
 
     private record Step(String name, long pause, Runnable run) {
     }
@@ -248,6 +249,8 @@ public final class ArcadeAutoTest {
                 cmd(String.format("setblock %d %d %d casino:hoop_machine[facing=south,half=upper,part=%d]", HOOP.getX(), HOOP.getY() + 1, z, part));
                 cmd(String.format("setblock %d %d %d casino:hoop_machine[facing=south,half=lower,part=%d]", HOOP.getX(), HOOP.getY(), z, part));
             }
+            cmd(String.format("setblock %d %d %d casino:mole_machine[facing=south,half=lower]", MOLE.getX(), MOLE.getY(), MOLE.getZ()));
+            cmd(String.format("setblock %d %d %d casino:mole_machine[facing=south,half=upper]", MOLE.getX(), MOLE.getY() + 1, MOLE.getZ()));
             cmd("give @a casino:arcade_coin 64");
             cmd("give @a casino:arcade_coin 64");
         });
@@ -442,7 +445,86 @@ public final class ArcadeAutoTest {
             look(6.5, -60, 2.6, 6.5, -58.4, -0.6);
         });
         add("canasta: foto marcador", 600, () -> shot("canasta_marcador"));
-        photo("fila_final", 1500, () -> look(1.5, -60, 7.0, 1.5, -59, 0.5));
+        // ---- golpea al topo: el mazo en tu mano, en primera persona
+        photo("topo_frente", 1500, () -> look(10.5, -60, 3.0, 10.5, -59.2, 0.3));
+        photo("topo_demo", 300, () -> look(10.5, -59.3, 1.6, 10.5, -59.2, 0.2));
+        add("topo: jugar", 2600, () -> ArcadeClient.openMole(MOLE));
+        add("topo: empezó", 100, () -> {
+            MoleBE m = be(MOLE, MoleBE.class);
+            check(m != null && m.phase() == MoleBE.PLAY && m.gameTick() >= 0, "el topo está jugando (fase " + (m == null ? -1 : m.phase()) + ")");
+            var pl = Minecraft.getInstance().player;
+            double d = Math.hypot(pl.getX() - (MOLE.getX() + 0.5), pl.getZ() - (MOLE.getZ() + 0.5 + MoleBE.STAND));
+            check(d < 0.3, String.format(java.util.Locale.ROOT, "el personaje caminó hasta la mesa (a %.2f)", d));
+        });
+        add("topo: foto mazo", 300, () -> shot("topo_mazo"));
+        add("topo: apuntar", 500, () -> MoleScreen.test(1F, -1F));
+        add("topo: foto apunta", 300, () -> {
+            shot("topo_apunta");
+            MoleScreen.test(Float.NaN, Float.NaN);
+        });
+        add("topo: esperar topos", 100, () -> waitUntil = System.currentTimeMillis() + 6000);
+        add("topo: golpe", 120, () -> {
+            MoleBE m = be(MOLE, MoleBE.class);
+            if (m.hits < 1 && System.currentTimeMillis() < waitUntil) {
+                onServer(p -> ((MoleBE) p.level().getBlockEntity(MOLE)).debugWhack(false));
+                idx--;
+                return;
+            }
+            check(m.hits >= 1, "le pegó a un topo (" + m.hits + ", " + m.score + " puntos)");
+            shot("topo_golpe");
+        });
+        add("topo: más golpes", 100, () -> waitUntil = System.currentTimeMillis() + 8000);
+        add("topo: racha", 250, () -> {
+            MoleBE m = be(MOLE, MoleBE.class);
+            if (m.hits < 4 && System.currentTimeMillis() < waitUntil) {
+                onServer(p -> ((MoleBE) p.level().getBlockEntity(MOLE)).debugWhack(false));
+                idx--;
+                return;
+            }
+            check(m.hits >= 4, "le pegó a varios topos (" + m.hits + ")");
+        });
+        add("topo: buscar erizo", 100, () -> waitUntil = System.currentTimeMillis() + 12000);
+        add("topo: erizo", 150, () -> {
+            MoleBE m = be(MOLE, MoleBE.class);
+            boolean hitHog = false;
+            var pl = m.plan();
+            for (int i = 0; i < pl.length; i++) {
+                hitHog |= pl[i].kind == com.casino.game.MolePlan.HEDGEHOG && m.wasHit(i);
+            }
+            if (!hitHog && System.currentTimeMillis() < waitUntil) {
+                onServer(p -> ((MoleBE) p.level().getBlockEntity(MOLE)).debugWhack(true));
+                idx--;
+                return;
+            }
+            check(hitHog, "le pegó al erizo (resta puntos)");
+            shot("topo_erizo");
+        });
+        add("topo: frenesí", 500, () -> onServer(p -> ((MoleBE) p.level().getBlockEntity(MOLE)).debugFrenzy()));
+        add("topo: foto frenesí", 300, () -> {
+            check(be(MOLE, MoleBE.class).frenzy(), "FRENESÍ al final");
+            shot("topo_frenesi");
+        });
+        add("topo: cámara de lado", 600, () -> ClawView.testCamera(new net.minecraft.world.phys.Vec3(MOLE.getX() + 2.0, MOLE.getY() + 1.6, MOLE.getZ() + 1.8),
+                new net.minecraft.world.phys.Vec3(MOLE.getX() + 0.5, MOLE.getY() + 0.95, MOLE.getZ() + 0.7)));
+        add("topo: foto brazos", 300, () -> shot("topo_brazos_fuera"));
+        add("topo: golpe de lado", 60, () -> onServer(p -> ((MoleBE) p.level().getBlockEntity(MOLE)).debugWhack(false)));
+        add("topo: foto golpe de lado", 300, () -> {
+            shot("topo_golpe_lado");
+            ClawView.testCamera(null, null);
+        });
+        add("topo: salir", 1500, () -> ClientHooks.open(null));
+        add("topo: esperar fin", 100, () -> waitUntil = System.currentTimeMillis() + 15000);
+        add("topo: hasta el final", 300, () -> {
+            MoleBE m = be(MOLE, MoleBE.class);
+            if (m.phase() == MoleBE.PLAY && System.currentTimeMillis() < waitUntil) {
+                idx--;
+                return;
+            }
+            check(m.phase() == MoleBE.IDLE && m.lastScore > 0 && m.record == m.lastScore, "terminó el juego del topo (" + m.lastScore + " puntos)");
+            look(10.5, -60, 2.4, 10.5, -59.0, 0.0);
+        });
+        add("topo: foto marcador", 600, () -> shot("topo_marcador"));
+        photo("fila_final", 1500, () -> look(3.5, -60, 7.5, 3.5, -59, 0.5));
         add("fin", 3000, () -> log("AUTOTEST_FIN fallos=" + fails));
         add("cerrar", 1000, () -> Minecraft.getInstance().stop());
     }

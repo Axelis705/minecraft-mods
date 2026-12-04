@@ -15,6 +15,10 @@ public final class ArcadePacket {
     public static final int HOOP_START = 6;
     public static final int HOOP_AIM = 7;
     public static final int HOOP_SHOOT = 8;
+    /** Topo: empezar; dónde está el mazo (x × 1001 + z, de 0 a 1000); golpe (value = agujero, 9 = entre agujeros). */
+    public static final int MOLE_START = 9;
+    public static final int MOLE_AIM = 10;
+    public static final int MOLE_WHACK = 11;
 
     public final int action;
     public final BlockPos pos;
@@ -78,6 +82,21 @@ public final class ArcadePacket {
             case HOOP_SHOOT -> {
                 if (a instanceof HoopBE h) {
                     h.shoot(p, m.value);
+                }
+            }
+            case MOLE_START -> {
+                if (a instanceof MoleBE mo) {
+                    mo.start(p);
+                }
+            }
+            case MOLE_AIM -> {
+                if (a instanceof MoleBE mo) {
+                    mo.input(p, m.value);
+                }
+            }
+            case MOLE_WHACK -> {
+                if (a instanceof MoleBE mo) {
+                    mo.whack(p, m.value);
                 }
             }
             default -> {
