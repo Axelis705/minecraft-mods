@@ -30,7 +30,7 @@ public class MoleBE extends ArcadeBE implements Seat {
     public static final int IDLE = 0, PLAY = 1;
     public static final int READY_TICKS = 40;
     /** Medidas: altura de la mesa, separación de los agujeros, fila del centro (z) y radio de un agujero. */
-    public static final float TABLE = 0.80F, HX = 0.25F, HZ = 0.20F, MID_Z = 0.12F, HOLE_R = 0.075F;
+    public static final float TABLE = 0.80F, HX = 0.25F, HZ = 0.18F, MID_Z = 0.0F, HOLE_R = 0.072F;
     /** Dónde se para el jugador (más cerca que en otras máquinas: la mesa es bajita). */
     public static final float STAND = 0.80F;
     /** Lo que se perdona del retraso de la red al pegar (ticks). */
@@ -486,8 +486,8 @@ public class MoleBE extends ArcadeBE implements Seat {
                 lastPts = MolePlan.points(pop.kind, MolePlan.frenzy(Math.min(Math.max(0, g), MolePlan.GAME_TICKS - 1)));
                 lastPtsAt = now;
                 float hx = holeX(pop.hole), hz = holeZ(pop.hole);
-                for (int k = 0; k < (pop.kind == MolePlan.GOLD ? 8 : 5); k++) {
-                    particle(pop.kind == MolePlan.HEDGEHOG ? ParticleTypes.ANGRY_VILLAGER : pop.kind == MolePlan.GOLD ? ParticleTypes.FIREWORK
+                for (int k = 0; k < (pop.kind == MolePlan.GOLD ? 8 : pop.kind == MolePlan.HEDGEHOG ? 3 : 5); k++) {
+                    particle(pop.kind == MolePlan.HEDGEHOG ? ParticleTypes.SMOKE : pop.kind == MolePlan.GOLD ? ParticleTypes.FIREWORK
                             : ParticleTypes.CRIT, hx + (r.nextFloat() - 0.5F) * 0.1F, TABLE + 0.12F, hz + (r.nextFloat() - 0.5F) * 0.1F,
                             (r.nextFloat() - 0.5F) * 0.12F, 0.05F + r.nextFloat() * 0.06F, (r.nextFloat() - 0.5F) * 0.12F);
                 }

@@ -180,9 +180,9 @@ public final class MoleScreen extends CasinoScreen {
         // del ratón a la mesa (medido con la cámara: la fila del fondo queda un poco arriba del centro y la de enfrente abajo)
         float half = height / 2F;
         float nx = (mouseX - width / 2F) / half, ny = -(mouseY - height / 2F) / half;
-        float z = ny >= -0.15F ? (ny + 0.15F) / -0.21F : (ny + 0.15F) / -0.27F;
+        float z = ny >= -0.10F ? (ny + 0.10F) / -0.19F : (ny + 0.10F) / -0.24F;
         z = Math.max(-1.2F, Math.min(1.2F, z));
-        float sx = 0.35F + z * (z < 0 ? 0.04F : 0.05F);
+        float sx = 0.36F + z * (z < 0 ? 0.04F : 0.05F);
         ax = Math.max(-1.2F, Math.min(1.2F, nx / sx));
         az = z;
         boolean mine = mine(m);
