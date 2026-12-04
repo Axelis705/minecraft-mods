@@ -1,0 +1,321 @@
+[04Dec2026 23:36:28.779] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--gameDir, ., --launchTarget, forge_userdev_client, --version, MOD_DEV, --assetIndex, 34, --assetsDir, /home/runner/.minecraft/assets, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[04Dec2026 23:36:28.781] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS
+[04Dec2026 23:36:28.781] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.2.6 starting: java version 25.0.5.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
+[04Dec2026 23:36:28.826] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/celular-26.3/run/config/fml.toml is not correct. Correcting
+[04Dec2026 23:36:28.827] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[04Dec2026 23:36:28.828] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
+[04Dec2026 23:36:28.828] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[04Dec2026 23:36:28.828] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[04Dec2026 23:36:28.828] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[04Dec2026 23:36:28.828] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[04Dec2026 23:36:28.828] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[04Dec2026 23:36:28.828] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[04Dec2026 23:36:28.829] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[04Dec2026 23:36:28.829] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[04Dec2026 23:36:28.829] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[04Dec2026 23:36:28.829] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[04Dec2026 23:36:28.829] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[04Dec2026 23:36:28.838] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[04Dec2026 23:36:28.889] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.7/8ab114ac385e6dbdad5efafe28aba4df8120915f/mixin-0.8.7.jar!/ Service=ModLauncher Env=CLIENT
+[04Dec2026 23:36:29.650] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[04Dec2026 23:36:29.793] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forge_userdev_client' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.minecraft/assets, --assetIndex, 34, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[04Dec2026 23:36:31.528] [Datafixer Bootstrap #0/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 307 Datafixer optimizations took 428 milliseconds
+[04Dec2026 23:36:34.603] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/celular-26.3/.gradle/mavenizer/repo/net/minecraftforge/forge/26.3-66.1.5/forge-26.3-66.1.5.jar%230!/assets/.mcassetsroot' uses unexpected schema
+[04Dec2026 23:36:34.604] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/celular-26.3/.gradle/mavenizer/repo/net/minecraftforge/forge/26.3-66.1.5/forge-26.3-66.1.5.jar%230!/data/.mcassetsroot' uses unexpected schema
+[04Dec2026 23:36:34.652] [Render thread/INFO] [com.mojang.authlib.services.MinecraftServicesDiscoveryService/]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[04Dec2026 23:36:34.676] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[04Dec2026 23:36:34.767] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.4.3+4
+[04Dec2026 23:36:34.795] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App name: Minecraft
+[04Dec2026 23:36:34.795] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App version: 26.3
+[04Dec2026 23:36:34.795] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[04Dec2026 23:36:34.795] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: SDL revision: SDL-3.4.14--128-NOTFOUND
+[04Dec2026 23:36:36.720] [Render thread/ERROR] [net.minecraft.client.Minecraft/]: Failed to create backend OpenGL
+com.mojang.renderpearl.api.device.BackendCreationException: Failed to create window for OpenGL context: Couldn't find matching GLX visual
+	at TRANSFORMER/minecraft@26.3/com.mojang.renderpearl.backend.opengl.GlDevice.<init>(GlDevice.java:77) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.renderpearl.backend.opengl.GlBackend.createDevice(GlBackend.java:76) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.<init>(Minecraft.java:491) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:272) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[04Dec2026 23:36:36.751] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Enabling optional FeatureSet [Wireframe]
+[04Dec2026 23:36:36.752] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Enabling optional FeatureSet [Calibrated Timestamps]
+[04Dec2026 23:36:36.752] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Enabling optional FeatureSet [EXT MultiDraw]
+[04Dec2026 23:36:36.752] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Optional FeatureSet [AMD Buffer Marker] not supported
+[04Dec2026 23:36:36.752] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Optional FeatureSet [NV Diagnostic Checkpoint] not supported
+[04Dec2026 23:36:36.839] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics backend Vulkan, using drivers: 1.4.354 llvmpipe Mesa 26.2.4-1ubuntu1~26.04.1 (LLVM 22.1.2)
+[04Dec2026 23:36:36.839] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device: llvmpipe (LLVM 22.1.2, 256 bits) (0x10005)
+[04Dec2026 23:36:36.840] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_push_descriptor (D), VK_KHR_xlib_surface (I), VK_EXT_debug_utils (I), VK_KHR_dynamic_rendering (D)
+[04Dec2026 23:36:36.869] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: Created window using SDL video driver: x11
+[04Dec2026 23:36:36.955] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 66.1.5, for MC 26.3 with MCP 20260918.230105
+[04Dec2026 23:36:36.956] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v66.1.5 Initialized
+[04Dec2026 23:36:36.967] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Opening jdk.naming.dns/com.sun.jndi.dns to java.naming
+[04Dec2026 23:36:37.642] [Download-1/INFO] [com.mojang.realmsclient.client.RealmsClient/]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[04Dec2026 23:36:37.643] [Download-1/ERROR] [com.mojang.realmsclient.client.RealmsClient/]: Failed to fetch Realms feature flags
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:622) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.fetchFeatureFlags(RealmsClient.java:177) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) [?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
+[04Dec2026 23:36:37.777] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, vanilla, mod:forge, mod:celular
+[04Dec2026 23:36:37.807] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/celular-26.3/run/config/forge-client.toml is not correct. Correcting
+[04Dec2026 23:36:37.808] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[04Dec2026 23:36:37.808] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[04Dec2026 23:36:37.809] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[04Dec2026 23:36:38.175] [Worker-Main-1/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-17.0.01.hex, loading
+[04Dec2026 23:36:38.179] [Worker-Main-3/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_pua-17.0.01.hex, loading
+[04Dec2026 23:36:38.367] [Worker-Main-1/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-17.0.01.hex, loading
+[04Dec2026 23:36:38.861] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[04Dec2026 23:36:39.107] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 66.1.5 Target: 66.1.9
+[04Dec2026 23:36:41.481] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:185) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.init(Library.java:66) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:112) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:103) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:120) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:43) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503) ~[?:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:75) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[04Dec2026 23:36:41.483] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[04Dec2026 23:36:41.509] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[04Dec2026 23:36:41.510] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[04Dec2026 23:36:41.512] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[04Dec2026 23:36:41.514] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[04Dec2026 23:36:41.517] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[04Dec2026 23:36:41.519] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[04Dec2026 23:36:41.592] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[04Dec2026 23:36:41.630] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[04Dec2026 23:36:41.638] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[04Dec2026 23:36:41.639] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[04Dec2026 23:36:41.640] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[04Dec2026 23:36:44.187] [Worker-Main-3/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1866 advancements
+[04Dec2026 23:36:44.567] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 26.3
+[04Dec2026 23:36:44.567] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[04Dec2026 23:36:44.866] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 0 persistent chunks...
+[04Dec2026 23:36:44.877] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[04Dec2026 23:36:44.888] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[04Dec2026 23:36:44.902] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[04Dec2026 23:36:44.956] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[04Dec2026 23:36:46.243] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 48 chunks for player spawn...
+[04Dec2026 23:36:46.249] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[04Dec2026 23:36:46.266] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[04Dec2026 23:36:46.313] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[04Dec2026 23:36:46.413] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 30%
+[04Dec2026 23:36:46.563] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Time elapsed: 1697 ms
+[04Dec2026 23:36:46.920] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:3ddc6c0b] logged in with entity id 1 at (-3.5, -60.0, -2.5)
+[04Dec2026 23:36:46.953] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev joined the game
+[04Dec2026 23:36:47.096] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 6, from 10
+[04Dec2026 23:36:47.102] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 5, from 0
+[04Dec2026 23:36:47.122] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[04Dec2026 23:36:47.235] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST inicio pasos=158
+[04Dec2026 23:36:47.327] [Render thread/WARN] [net.minecraft.client.renderer.ShaderManager/]: Requested post effect does not exist: minecraft:end_of_frame
+[04Dec2026 23:36:47.379] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[04Dec2026 23:36:47.749] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[04Dec2026 23:36:48.198] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[04Dec2026 23:36:48.436] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[04Dec2026 23:36:48.437] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[04Dec2026 23:36:48.745] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[04Dec2026 23:36:48.746] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[04Dec2026 23:36:48.883] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[04Dec2026 23:36:48.884] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[04Dec2026 23:36:48.976] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[04Dec2026 23:36:48.977] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[04Dec2026 23:36:49.138] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[04Dec2026 23:36:49.138] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[04Dec2026 23:36:57.286] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Incorrect argument for command
+[04Dec2026 23:36:57.287] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule sendCommandFeedback false<--[HERE]
+[04Dec2026 23:36:57.288] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Incorrect argument for command
+[04Dec2026 23:36:57.288] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule logAdminCommands false<--[HERE]
+[04Dec2026 23:36:57.938] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set Dev's game mode to Creative Mode
+[04Dec2026 23:36:57.941] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[04Dec2026 23:36:57.941] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Incorrect argument for command
+[04Dec2026 23:36:57.941] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule doDaylightCycle false<--[HERE]
+[04Dec2026 23:36:57.942] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[04Dec2026 23:36:57.943] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Incorrect argument for command
+[04Dec2026 23:36:57.943] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule doWeatherCycle false<--[HERE]
+[04Dec2026 23:36:57.943] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Incorrect argument for command
+[04Dec2026 23:36:57.943] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule randomTickSpeed 0<--[HERE]
+[04Dec2026 23:36:57.943] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Incorrect argument for command
+[04Dec2026 23:36:57.943] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule doMobSpawning false<--[HERE]
+[04Dec2026 23:36:57.963] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[04Dec2026 23:36:57.980] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 83 entities
+[04Dec2026 23:36:57.993] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: No items were found on player Dev
+[04Dec2026 23:36:58.009] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Phone]
+[04Dec2026 23:36:58.011] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Bluetooth Speaker]
+[04Dec2026 23:36:58.015] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Headphones]
+[04Dec2026 23:36:58.035] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 6, -60, -6
+[04Dec2026 23:36:58.035] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 8, -60, -6
+[04Dec2026 23:36:58.036] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 7, -60, -7
+[04Dec2026 23:36:58.041] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 6.500000
+[04Dec2026 23:36:58.880] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[04Dec2026 23:36:58.880] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[04Dec2026 23:37:02.817] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 1_bloqueo
+[04Dec2026 23:37:05.404] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 1_inicio
+[04Dec2026 23:37:08.176] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 1_inicio_cancion
+[04Dec2026 23:37:10.284] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_insta
+[04Dec2026 23:37:12.379] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_gallery
+[04Dec2026 23:37:14.530] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_phone
+[04Dec2026 23:37:16.675] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_patreon
+[04Dec2026 23:37:18.827] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_settings
+[04Dec2026 23:37:20.917] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_music
+[04Dec2026 23:37:23.009] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_weather
+[04Dec2026 23:37:25.083] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_compass
+[04Dec2026 23:37:27.227] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_calc
+[04Dec2026 23:37:29.328] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_flash
+[04Dec2026 23:37:31.407] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_messages
+[04Dec2026 23:37:33.554] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_notes
+[04Dec2026 23:37:37.373] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_map
+[04Dec2026 23:37:39.509] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_wallet
+[04Dec2026 23:37:41.608] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_activity
+[04Dec2026 23:37:44.422] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_camera
+[04Dec2026 23:37:47.223] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_camera_zoom
+[04Dec2026 23:37:47.474] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: camara_zoom 2.0
+[04Dec2026 23:37:50.214] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_camera_selfie
+[04Dec2026 23:37:52.805] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 3_mano_bloqueo
+[04Dec2026 23:37:54.620] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 3_mano_inicio
+[04Dec2026 23:37:56.476] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 3_mano_musica
+[04Dec2026 23:37:58.837] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -1.700000
+[04Dec2026 23:38:00.057] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_texto_frente
+[04Dec2026 23:38:00.331] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2.700000, -60.000000, 0.500000
+[04Dec2026 23:38:01.578] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_texto_derecha
+[04Dec2026 23:38:01.874] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2.060000, -60.000000, -1.060000
+[04Dec2026 23:38:03.086] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_texto_34
+[04Dec2026 23:38:03.370] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -1.700000, -60.000000, 0.500000
+[04Dec2026 23:38:04.620] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_texto_izquierda
+[04Dec2026 23:38:04.928] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -1.700000
+[04Dec2026 23:38:06.172] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_oreja_frente
+[04Dec2026 23:38:06.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2.700000, -60.000000, 0.500000
+[04Dec2026 23:38:07.671] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_oreja_derecha
+[04Dec2026 23:38:07.982] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2.060000, -60.000000, -1.060000
+[04Dec2026 23:38:09.230] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_oreja_34
+[04Dec2026 23:38:09.518] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -1.700000, -60.000000, 0.500000
+[04Dec2026 23:38:10.731] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_oreja_izquierda
+[04Dec2026 23:38:11.006] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2.060000, -60.000000, -1.060000
+[04Dec2026 23:38:12.233] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_oreja_mira_abajo
+[04Dec2026 23:38:12.512] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2.060000, -60.000000, -1.060000
+[04Dec2026 23:38:13.724] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_oreja_gira_cabeza
+[04Dec2026 23:38:14.237] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -1.700000
+[04Dec2026 23:38:15.478] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_foto_frente
+[04Dec2026 23:38:15.754] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2.700000, -60.000000, 0.500000
+[04Dec2026 23:38:16.953] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_foto_derecha
+[04Dec2026 23:38:17.230] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2.060000, -60.000000, -1.060000
+[04Dec2026 23:38:18.475] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_foto_34
+[04Dec2026 23:38:18.755] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -1.700000
+[04Dec2026 23:38:19.955] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_linterna_frente
+[04Dec2026 23:38:20.218] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2.700000, -60.000000, 0.500000
+[04Dec2026 23:38:21.472] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_linterna_derecha
+[04Dec2026 23:38:21.779] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2.060000, -60.000000, -1.060000
+[04Dec2026 23:38:23.006] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_linterna_34
+[04Dec2026 23:38:23.560] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -1.700000
+[04Dec2026 23:38:24.785] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_audifonos_frente
+[04Dec2026 23:38:25.060] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2.700000, -60.000000, 0.500000
+[04Dec2026 23:38:26.265] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_audifonos_derecha
+[04Dec2026 23:38:26.528] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2.060000, -60.000000, -1.060000
+[04Dec2026 23:38:27.734] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_audifonos_34
+[04Dec2026 23:38:28.312] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 6.500000
+[04Dec2026 23:38:29.819] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: la letra de tono.mp3 se lee del .lrc de al lado (lista)
+[04Dec2026 23:38:29.819] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: las letras flotan y el subtítulo va en la línea correcta (6, Letras que flotan a tu alrededor)
+[04Dec2026 23:38:29.821] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: lo que está delante de la cámara cae en el centro de la pantalla (213.0,120.0 / 213.00003,120.0)
+[04Dec2026 23:38:30.553] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_letras_primera_persona
+[04Dec2026 23:38:32.073] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_letras_tercera_persona
+[04Dec2026 23:38:33.562] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_letras_de_frente
+[04Dec2026 23:38:33.875] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 3.300000, -60.000000, -2.300000
+[04Dec2026 23:38:35.130] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: letras alrededor del otro jugador (6)
+[04Dec2026 23:38:35.630] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_letras_de_otro
+[04Dec2026 23:38:36.718] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_pc_cancion_del_otro
+[04Dec2026 23:38:39.724] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_musica_letra
+[04Dec2026 23:38:40.033] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: se abre la letra completa
+[04Dec2026 23:38:41.115] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_musica_buscar_letra
+[04Dec2026 23:38:41.372] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: la caja de búsqueda trae el nombre de la canción (Celular Tono)
+[04Dec2026 23:38:42.214] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: la canción de la PC tiene pedido de letra
+[04Dec2026 23:38:44.731] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_pc_pestana
+[04Dec2026 23:38:45.933] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_pc_letra
+[04Dec2026 23:38:46.208] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: la canción de la PC avanza sola (16.493 s)
+[04Dec2026 23:38:47.057] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: llegan las estadísticas del servidor a la app de Actividad
+[04Dec2026 23:38:50.175] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_actividad_hoy
+[04Dec2026 23:38:52.021] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_actividad_semana
+[04Dec2026 23:38:53.559] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_actividad_logros
+[04Dec2026 23:38:54.477] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 7.500000, -60.000000, -3.600000
+[04Dec2026 23:38:56.476] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_bocinas
+[04Dec2026 23:38:56.783] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 6.500000, -60.000000, -4.400000
+[04Dec2026 23:38:58.311] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_bocina_cerca
+[04Dec2026 23:38:58.587] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 72 block(s)
+[04Dec2026 23:38:58.588] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 9 block(s)
+[04Dec2026 23:38:59.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 18000 tick(s)
+[04Dec2026 23:38:59.205] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 5.000000, -60.000000, 3.000000
+[04Dec2026 23:39:02.219] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_noche_linterna_otro
+[04Dec2026 23:39:02.522] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: haz_otro 1 28
+[04Dec2026 23:39:02.833] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 7.000000, -60.000000, -3.000000
+[04Dec2026 23:39:04.863] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_noche_linterna_lado
+[04Dec2026 23:39:05.175] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 1.100000, -60.000000, -5.000000
+[04Dec2026 23:39:07.704] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_noche_encandila
+[04Dec2026 23:39:07.981] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to rain
+[04Dec2026 23:39:07.982] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 5.000000, -60.000000, 3.000000
+[04Dec2026 23:39:11.504] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_noche_lluvia
+[04Dec2026 23:39:11.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[04Dec2026 23:39:11.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 8.500000
+[04Dec2026 23:39:14.877] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_noche_mi_linterna
+[04Dec2026 23:39:15.155] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: haz_mio 1 22
+[04Dec2026 23:39:15.458] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 1.500000
+[04Dec2026 23:39:18.522] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_noche_mi_linterna_pared
+[04Dec2026 23:39:18.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2.500000, -60.000000, 3.500000
+[04Dec2026 23:39:21.783] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_noche_mi_linterna_3p
+[04Dec2026 23:39:22.071] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[04Dec2026 23:39:22.074] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 72 block(s)
+[04Dec2026 23:39:22.074] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 9 block(s)
+[04Dec2026 23:39:23.135] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST AUTOTEST_FIN fotos=64 fallos=0
+[04Dec2026 23:39:27.213] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[04Dec2026 23:39:27.218] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[04Dec2026 23:39:27.218] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev left the game
+[04Dec2026 23:39:27.232] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[04Dec2026 23:39:27.265] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[04Dec2026 23:39:27.267] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[04Dec2026 23:39:27.267] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[04Dec2026 23:39:27.428] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[04Dec2026 23:39:27.722] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[04Dec2026 23:39:27.726] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
