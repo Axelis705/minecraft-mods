@@ -254,8 +254,9 @@ public final class ClawView {
             float headY = 1.65F - drop * 0.58F;
             // primera persona: desde tus ojos (un poquito al frente, tu cabeza no se dibuja para ti); abajo se ven tus brazos en la
             // palanca y el botón. Tus ojos siguen a la garra.
-            Vec3 back = world(c, 0, 0, 0.06).subtract(world(c, 0, 0, 0));
-            tCam = eye.add(back).add(0, 0.10, 0);
+            // un poquito al frente de tu cara: el torso y los hombros quedan detrás; se ven tus antebrazos y manos
+            Vec3 ahead = world(c, 0, 0, -0.17).subtract(world(c, 0, 0, 0));
+            tCam = eye.add(ahead).add(0, 0.05, 0);
             k = 9F;
             if (ph == ClawBE.DOWN || ph == ClawBE.GRAB || ph == ClawBE.UP) {
                 tLook = world(c, cx, headY - 0.12, cz);
