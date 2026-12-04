@@ -129,7 +129,12 @@ public final class Flash {
         float dark = 0;
         if (want) {
             net.minecraft.core.BlockPos bp = net.minecraft.core.BlockPos.containing(mc.player.getEyePosition());
-            int sky = mc.level.getBrightness(net.minecraft.world.level.LightLayer.SKY, bp) - mc.level.getSkyDarken();
+            // (el "oscurecimiento del cielo" del cliente no se actualiza solo: se calcula con la hora, como lo hace el juego)
+            long tod = Math.floorMod(WeatherApp.dayTime(mc.level), 24000L);
+            double c = Math.cos(((tod / 24000.0) - 0.25) * 2 * Math.PI);
+            double day = 0.5 + 2 * Math.max(-0.25, Math.min(0.25, c));
+            int skyDark = (int) ((1 - day) * 11);
+            int sky = mc.level.getBrightness(net.minecraft.world.level.LightLayer.SKY, bp) - skyDark;
             dark = Math.max(0F, Math.min(1F, (10 - sky) / 7F));
         }
         float k = Anim.ease("linterna:hud", dark, 7F);

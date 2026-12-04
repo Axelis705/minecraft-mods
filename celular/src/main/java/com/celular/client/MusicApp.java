@@ -209,7 +209,8 @@ final class MusicApp extends App {
         }
         drawTabs(g, top, mx, my);
         int ctop = top + 19;
-        int bottom = s.cy1 - (MusicPlayer.current != null ? 28 : 0);
+        boolean mini = MusicPlayer.current != null && tab != TAB_PC;     // en la pestaña PC manda la música de la PC
+        int bottom = s.cy1 - (mini ? 28 : 0);
         switch (tab) {
             case TAB_WORLD -> drawWorld(g, mx, my, ctop, bottom);
             case TAB_PC -> drawPc(g, mx, my, ctop, bottom);
@@ -223,7 +224,7 @@ final class MusicApp extends App {
             }
             default -> drawMine(g, mx, my, ctop, bottom);
         }
-        if (MusicPlayer.current != null) {
+        if (mini) {
             drawMini(g, mx, my, bottom);
             int x1 = s.dx1 - 4;
             hit(s.dx0 + 4, bottom, s.dx1 - 4, s.cy1, () -> player = true);

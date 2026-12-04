@@ -47,6 +47,8 @@ public final class PcMusica {
         public int cover;
         public boolean has;
         long recibido;
+        /** Desde cuándo se cuenta la posición (ver {@link PcMusica#base}). */
+        long base;
     }
 
     /** Lo que escucha otro jugador en su PC. */
@@ -180,12 +182,32 @@ public final class PcMusica {
                 a.upd = num(m.get("upd"));
                 a.cover = (int) num(m.get("cover"));
                 a.recibido = System.currentTimeMillis();
+                a.base = base(ahora, a);
                 ahora = a;
                 error = "";
             }
         } catch (Exception e) {
             Celular.LOGGER.debug("Celular: se cerró el lector de música de la PC", e);
         }
+    }
+
+    /**
+     * Desde cuándo cuenta la posición. Normalmente la hora que da Windows; pero a veces (al saltar o al cambiar de canción) Spotify
+     * cambia la posición sin cambiar esa hora, y la canción parecía irse al final: entonces cuenta desde que llegó el dato.
+     */
+    static long base(Ahora antes, Ahora a) {
+        long now = a.recibido;
+        boolean updSana = a.upd > 0 && a.upd <= now + 2000 && now - a.upd < 6L * 3600_000;
+        if (antes == null || !antes.title.equals(a.title) || a.upd != antes.upd) {
+            if (updSana && (a.status != 4 || a.pos + (now - a.upd) <= (a.dur > 0 ? a.dur + 1000 : Long.MAX_VALUE))) {
+                return a.upd;
+            }
+            return now;
+        }
+        if (a.pos != antes.pos || a.status != antes.status) {
+            return now;
+        }
+        return antes.base;
     }
 
     private static long num(Object o) {
@@ -217,8 +239,8 @@ public final class PcMusica {
             return 0;
         }
         long ms = a.pos;
-        if (a.status == 4 && a.upd > 0) {
-            ms += Math.max(0, System.currentTimeMillis() - a.upd);
+        if (a.status == 4 && a.base > 0) {
+            ms += Math.max(0, System.currentTimeMillis() - a.base);
         }
         if (a.dur > 0) {
             ms = Math.min(ms, a.dur);

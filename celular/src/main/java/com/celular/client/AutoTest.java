@@ -390,6 +390,7 @@ public final class AutoTest {
             a.dur = 200_000;
             a.pos = 12_500;
             a.upd = System.currentTimeMillis();
+            a.base = a.upd;
             PcMusica.ahora = a;
             com.celular.music.Letras.Pedido pp = PcMusica.pedido();
             check(pp != null, "la canción de la PC tiene pedido de letra");
