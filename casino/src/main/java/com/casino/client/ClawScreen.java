@@ -160,9 +160,23 @@ public final class ClawScreen extends CasinoScreen {
         return false;
     }
 
-    /** Radio del círculo de la palanca (en pixeles de la interfaz). */
+    /** Radio del círculo de la palanca (en pixeles de la interfaz): el ratón lejos del centro = palanca inclinada. */
     private int ring() {
         return Math.max(30, Math.min(width, height) / 6);
+    }
+
+    /** Letrero del centro: cuál y desde cuándo (tick del mundo). */
+    private Component banner;
+    private int bannerColor;
+    private long bannerAt = -999;
+    private int seenPhase = -1;
+    private long seenSlip, seenWin;
+
+    private void show(Component c, int color) {
+        banner = c;
+        bannerColor = color;
+        var l = Minecraft.getInstance().level;
+        bannerAt = l == null ? 0 : l.getGameTime();
     }
 
     @Override
@@ -171,6 +185,7 @@ public final class ClawScreen extends CasinoScreen {
         if (c == null) {
             return;
         }
+        long gt = c.getLevel().getGameTime();
         int cx = width / 2, cy = height / 2;
         int r = ring();
         float fx = (mouseX - cx) / (float) r, fz = (mouseY - cy) / (float) r;
@@ -182,55 +197,70 @@ public final class ClawScreen extends CasinoScreen {
         mx = Float.isNaN(testX) ? fx : testX;
         mz = Float.isNaN(testZ) ? fz : testZ;
         int ph = c.phase();
-        boolean moving = ph == ClawBE.MOVE && mine(c);
-        if (moving) {
-            // el círculo de la palanca: la bolita sigue al ratón
-            int seg = 40;
-            for (int i = 0; i < seg; i++) {
-                double a = Math.PI * 2 * i / seg;
-                int px = cx + (int) Math.round(Math.cos(a) * r), py = cy + (int) Math.round(Math.sin(a) * r);
-                g.fill(px - 1, py - 1, px + 1, py + 1, 0x70FFFFFF);
+        boolean mine = mine(c);
+        boolean moving = ph == ClawBE.MOVE && mine;
+        // letreros cuando pasa algo
+        if (ph != seenPhase) {
+            if (mine || wasOwner) {
+                if (ph == ClawBE.DOWN) {
+                    show(Component.translatable("casino.claw.screen_luck"), ArcadeHud.PINK);
+                } else if (ph == ClawBE.UP && c.held >= 0) {
+                    show(Component.translatable("casino.claw.state_holding"), ArcadeHud.YELLOW);
+                } else if (ph == ClawBE.UP) {
+                    show(Component.translatable("casino.claw.banner_miss"), 0xFFB8B0D0);
+                }
             }
-            int dz = Math.round(r * DEAD);
-            for (int i = 0; i < 16; i++) {
-                double a = Math.PI * 2 * i / 16;
-                int px = cx + (int) Math.round(Math.cos(a) * dz), py = cy + (int) Math.round(Math.sin(a) * dz);
-                g.fill(px, py, px + 1, py + 1, 0x50FFFFFF);
-            }
-            int kx = cx + Math.round(c.tiltX(pt) * r), ky = cy + Math.round(c.tiltZ(pt) * r);
-            g.fill(cx, cy, cx + 1, cy + 1, 0x90FFFFFF);
-            g.fill(kx - 4, ky - 4, kx + 4, ky + 4, 0xC0E02040);
-            g.fill(kx - 3, ky - 3, kx + 1, ky - 1, 0xC0FF8090);
+            seenPhase = ph;
         }
-        int w = 236;
-        int x0 = (width - w) / 2;
-        int y0 = 8;
-        g.fill(x0 - 2, y0 - 2, x0 + w + 2, y0 + 50, 0xC0180A30);
-        g.fill(x0 - 2, y0 - 2, x0 + w + 2, y0 - 1, 0xFFFF4FD8);
-        g.fill(x0 - 2, y0 + 49, x0 + w + 2, y0 + 50, 0xFF3FE8FF);
+        if (c.slipTime != seenSlip) {
+            if (seenSlip != 0 && gt - c.slipTime < 10) {
+                show(Component.translatable("casino.claw.banner_slip"), ArcadeHud.ORANGE);
+            }
+            seenSlip = c.slipTime;
+        }
+        if (c.winAt != seenWin) {
+            if (seenWin != 0 && gt - c.winAt < 10 && wasOwner) {
+                show(Component.translatable("casino.claw.banner_win"), ArcadeHud.GREEN);
+            }
+            seenWin = c.winAt;
+        }
+        // arriba a la izquierda: el nombre de la máquina y qué está pasando
         Component title = Component.translatable("casino.claw.title").withStyle(ChatFormatting.BOLD);
-        g.drawString(font, title, x0 + (w - font.width(title)) / 2, y0 + 3, 0xFFFF7BE5, true);
+        String k = switch (ph) {
+            case ClawBE.MOVE -> mine ? "casino.claw.state_move" : "casino.claw.state_wait";
+            case ClawBE.DOWN -> "casino.claw.state_down";
+            case ClawBE.GRAB -> "casino.claw.state_grab";
+            case ClawBE.UP, ClawBE.CARRY -> c.held >= 0 ? "casino.claw.state_holding" : "casino.claw.state_empty";
+            case ClawBE.RELEASE -> c.held >= 0 ? "casino.claw.state_win" : "casino.claw.state_empty";
+            default -> wasOwner ? "casino.claw.state_again" : "casino.claw.state_wait";
+        };
+        Component state = Component.translatable(k);
+        int pw = Math.max(font.width(title), font.width(state)) + 20;
+        ArcadeHud.panel(g, 8, 8, 8 + pw, 38, ArcadeHud.PINK);
+        g.drawString(font, title, 18, 13, 0xFFFF7BE5, true);
+        g.drawString(font, state, 18, 25, 0xFFE8E0FF, false);
+        // arriba a la derecha: el reloj
         if (moving) {
-            float f = c.moveLeft() / (float) ClawRules.MOVE_TICKS;
-            int bw = w - 16;
-            g.fill(x0 + 8, y0 + 16, x0 + 8 + bw, y0 + 22, 0xFF2A1450);
-            int col = f > 0.35F ? 0xFF3FE8FF : f > 0.15F ? 0xFFFFD040 : 0xFFFF4040;
-            g.fill(x0 + 8, y0 + 16, x0 + 8 + Math.round(bw * f), y0 + 22, col);
-            String secs = String.valueOf((c.moveLeft() + 19) / 20);
-            g.drawString(font, secs, x0 + w - 8 - font.width(secs), y0 + 25, 0xFFFFFFFF, true);
-            g.drawString(font, Component.translatable("casino.claw.keys"), x0 + 8, y0 + 25, 0xFFE0D8FF, false);
-            g.drawString(font, Component.translatable("casino.claw.keys2"), x0 + 8, y0 + 36, 0xFFB8F0FF, false);
-        } else {
-            String k = switch (ph) {
-                case ClawBE.DOWN -> "casino.claw.state_down";
-                case ClawBE.GRAB -> "casino.claw.state_grab";
-                case ClawBE.UP, ClawBE.CARRY -> c.held >= 0 ? "casino.claw.state_holding" : "casino.claw.state_empty";
-                case ClawBE.RELEASE -> c.held >= 0 ? "casino.claw.state_win" : "casino.claw.state_empty";
-                case ClawBE.IDLE -> wasOwner ? "casino.claw.state_again" : "casino.claw.state_wait";
-                default -> "casino.claw.state_wait";
-            };
-            Component s = Component.translatable(k);
-            g.drawString(font, s, x0 + (w - font.width(s)) / 2, y0 + 24, 0xFFFFFFFF, true);
+            int left = c.moveLeft();
+            ArcadeHud.timer(g, font, width - 30, 30, 18, left / (float) ClawRules.MOVE_TICKS, (left + 19) / 20, ArcadeHud.CYAN, gt);
+        }
+        // abajo: la palanca (derecha) y el botón (izquierda), como en la máquina
+        if (mine && ph != ClawBE.IDLE) {
+            ArcadeHud.joystick(g, width - 44, height - 46, 22, c.tiltX(pt), c.tiltZ(pt), moving);
+            boolean hurry = moving && c.moveLeft() < 5 * 20;
+            ArcadeHud.button(g, 44, height - 48, 14, c.press(pt), hurry, gt);
+            ArcadeHud.text(g, font, Component.translatable("casino.claw.button"), 44, height - 28, 1F, hurry ? ArcadeHud.RED : 0xFFE0D8FF, 0.5F);
+        }
+        if (moving) {
+            ArcadeHud.hint(g, font, width, height - 22, age, Component.translatable("casino.hud.mouse").getString() + " / WASD",
+                    Component.translatable("casino.claw.hint_move").getString(), Component.translatable("casino.hud.click").getString() + " / "
+                            + Component.translatable("casino.hud.space").getString(), Component.translatable("casino.claw.hint_drop").getString());
+        }
+        // el letrero del centro (arriba de la garra, sin taparla)
+        float since = gt + pt - bannerAt;
+        if (banner != null && since < 36) {
+            ArcadeHud.banner(g, font, banner.copy().withStyle(ChatFormatting.BOLD), cx, height * 0.30F, 2F,
+                    ArcadeHud.alpha(bannerColor, since > 28 ? 1 - (since - 28) / 8F : 1), since);
         }
     }
 }

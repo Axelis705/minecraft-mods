@@ -202,12 +202,17 @@ public final class HoopScreen extends CasinoScreen {
         return false;
     }
 
-    private void big(G g, Component c, int y, float scale, int color) {
-        g.push();
-        g.translate(width / 2.0, y, 0);
-        g.scale(scale, scale, 1);
-        g.drawString(font, c, -font.width(c) / 2, 0, color, true);
-        g.pop();
+    /** Para los letreros: cuándo se vio por última vez cada cosa. */
+    private long seenSwish = -99;
+    private int seenStreak;
+    private Component banner;
+    private int bannerColor;
+    private long bannerAt = -999;
+
+    private void show(Component c, int color, long now) {
+        banner = c;
+        bannerColor = color;
+        bannerAt = now;
     }
 
     @Override
@@ -216,6 +221,7 @@ public final class HoopScreen extends CasinoScreen {
         if (h == null) {
             return;
         }
+        long now = h.getLevel().getGameTime();
         // puntería con el ratón (si se movió, deja de usar las teclas)
         if (mouseX != lastMouseX) {
             if (lastMouseX != Integer.MIN_VALUE) {
@@ -227,107 +233,105 @@ public final class HoopScreen extends CasinoScreen {
         mouseAim = Math.max(-1, Math.min(1, (mouseX - width / 2F) / span));
         boolean mine = mine(h);
         int gtk = h.gameTick();
-        // marcador chico arriba a la izquierda (el centro queda libre para ver el balón volar)
-        int w = 170;
-        int x0 = 8;
-        int y0 = 8;
-        // marcador de arriba: puntos, tiempo y canastas
-        g.fill(x0 - 2, y0 - 2, x0 + w + 2, y0 + 48, 0xC0180A30);
-        g.fill(x0 - 2, y0 - 2, x0 + w + 2, y0 - 1, 0xFFFF8A1E);
-        g.fill(x0 - 2, y0 + 47, x0 + w + 2, y0 + 48, 0xFF3FE8FF);
-        Component title = Component.translatable("casino.hoop.title").withStyle(ChatFormatting.BOLD);
-        g.drawString(font, title, x0 + (w - font.width(title)) / 2, y0 + 2, 0xFFFFA040, true);
-        if (h.phase() == HoopBE.PLAY) {
-            Component sc = Component.translatable("casino.hoop.score", h.score);
-            g.drawString(font, sc, x0 + 8, y0 + 15, 0xFFFFFFFF, true);
-            int secs = h.secondsLeft();
-            String t = secs + "s";
-            boolean fin = h.finalStretch();
-            g.drawString(font, t, x0 + w - 8 - font.width(t), y0 + 15, fin && (gtk / 5) % 2 == 0 ? 0xFFFF4040 : 0xFFFFE04A, true);
-            Component made = Component.translatable("casino.hoop.made", h.made, h.shots);
-            g.drawString(font, made, x0 + 8, y0 + 26, 0xFFB8F0FF, false);
-            // barra del tiempo
-            float f = Math.max(0, Math.min(1, 1 - Math.max(0, gtk) / (float) HoopPhysics.GAME_TICKS));
-            g.fill(x0 + 8, y0 + 38, x0 + w - 8, y0 + 43, 0xFF2A1450);
-            g.fill(x0 + 8, y0 + 38, x0 + 8 + Math.round((w - 16) * f), y0 + 43, fin ? 0xFFFF4040 : 0xFF3FE8FF);
-        } else if (h.lastScore >= 0 && wasOwner) {
-            Component s = Component.translatable("casino.hoop.final", h.lastScore, HoopPhysics.tickets(h.lastScore));
-            g.drawString(font, s, x0 + (w - font.width(s)) / 2, y0 + 18, 0xFFFFFFFF, true);
-        } else {
-            Component s = Component.translatable("casino.hoop.wait");
-            g.drawString(font, s, x0 + (w - font.width(s)) / 2, y0 + 18, 0xFFFFFFFF, true);
+        boolean play = h.phase() == HoopBE.PLAY;
+        // letreros: canasta, racha
+        if (h.swishAt != seenSwish) {
+            if (seenSwish > 0 && now - h.swishAt < 10) {
+                int pts = HoopPhysics.points(Math.max(0, gtk - (now - h.swishAt)));
+                show(Component.translatable("casino.hoop.banner_swish", pts), ArcadeHud.GREEN, now);
+            }
+            seenSwish = h.swishAt;
         }
-        if (h.phase() != HoopBE.PLAY) {
+        if (play && h.streak >= 3 && h.streak != seenStreak) {
+            show(Component.translatable("casino.hoop.on_fire", h.streak), ArcadeHud.ORANGE, now);
+        }
+        seenStreak = h.streak;
+        // arriba a la izquierda: puntos y canastas
+        Component title = Component.translatable("casino.hoop.title").withStyle(ChatFormatting.BOLD);
+        ArcadeHud.panel(g, 8, 8, 132, 52, ArcadeHud.ORANGE);
+        g.drawString(font, title, 16, 13, 0xFFFFA040, true);
+        if (play) {
+            ArcadeHud.text(g, font, Component.literal(String.valueOf(h.score)), 16, 24, 2F, ArcadeHud.WHITE, 0F);
+            g.drawString(font, Component.translatable("casino.hoop.points_word"), 16 + font.width(String.valueOf(h.score)) * 2 + 4, 31, 0xFFB8B0D0, false);
+            g.drawString(font, Component.translatable("casino.hoop.made", h.made, h.shots), 16, 42, 0xFFB8F0FF, false);
+        } else if (h.lastScore >= 0 && wasOwner) {
+            g.drawString(font, Component.translatable("casino.hoop.final", h.lastScore, HoopPhysics.tickets(h.lastScore)), 16, 28, ArcadeHud.WHITE, true);
+        } else {
+            g.drawString(font, Component.translatable("casino.hoop.wait"), 16, 28, ArcadeHud.WHITE, true);
+        }
+        if (!play) {
             return;
         }
+        // arriba a la derecha: el reloj
+        boolean fin = h.finalStretch();
+        float frac = Math.max(0, Math.min(1, 1 - Math.max(0, gtk) / (float) HoopPhysics.GAME_TICKS));
+        ArcadeHud.timer(g, font, width - 30, 30, 18, frac, h.secondsLeft(), fin ? ArcadeHud.RED : ArcadeHud.CYAN, now);
         // cuenta regresiva y avisos grandes
+        float cy = height * 0.30F;
         if (gtk < 0) {
-            int n = (-gtk + 12) / 13;
-            big(g, Component.literal(n > 0 ? String.valueOf(Math.min(3, n)) : "").withStyle(ChatFormatting.BOLD), height / 2 - 40, 4F, 0xFFFFE04A);
+            int n = Math.min(3, (-gtk + 12) / 13);
+            if (n > 0) {
+                ArcadeHud.banner(g, font, Component.literal(String.valueOf(n)).withStyle(ChatFormatting.BOLD), width / 2F, cy, 4F, ArcadeHud.YELLOW,
+                        (-gtk) % 13 == 0 ? 0 : 13 - (-gtk) % 13 + pt);
+            }
         } else if (gtk < 18) {
-            big(g, Component.translatable("casino.hoop.go").withStyle(ChatFormatting.BOLD), height / 2 - 40, 3.5F, 0xFF7CFF5A);
+            ArcadeHud.banner(g, font, Component.translatable("casino.hoop.go").withStyle(ChatFormatting.BOLD), width / 2F, cy, 3.5F, ArcadeHud.GREEN, gtk + pt);
         } else if (gtk >= HoopPhysics.GAME_TICKS - HoopPhysics.FINAL_TICKS && gtk < HoopPhysics.GAME_TICKS - HoopPhysics.FINAL_TICKS + 40) {
-            big(g, Component.translatable("casino.hoop.final_stretch").withStyle(ChatFormatting.BOLD), height / 2 - 60, 1.6F, 0xFFFF6A3A);
-            big(g, Component.translatable("casino.hoop.final_stretch2").withStyle(ChatFormatting.BOLD), height / 2 - 42, 1.2F, 0xFFFFE070);
+            float a = gtk - (HoopPhysics.GAME_TICKS - HoopPhysics.FINAL_TICKS) + pt;
+            ArcadeHud.banner(g, font, Component.translatable("casino.hoop.final_stretch").withStyle(ChatFormatting.BOLD), width / 2F, cy, 2F, ArcadeHud.ORANGE, a);
+            ArcadeHud.text(g, font, Component.translatable("casino.hoop.final_stretch2"), width / 2F, cy + 16, 1F, ArcadeHud.YELLOW, 0.5F);
         } else if (gtk >= HoopPhysics.GAME_TICKS) {
-            big(g, Component.translatable("casino.hoop.time_up").withStyle(ChatFormatting.BOLD), height / 2 - 40, 3F, 0xFFFF4040);
+            ArcadeHud.banner(g, font, Component.translatable("casino.hoop.time_up").withStyle(ChatFormatting.BOLD), width / 2F, cy, 3F, ArcadeHud.RED,
+                    gtk - HoopPhysics.GAME_TICKS + pt);
+        } else {
+            float since = now + pt - bannerAt;
+            if (banner != null && since < 26) {
+                ArcadeHud.banner(g, font, banner.copy().withStyle(ChatFormatting.BOLD), width / 2F, cy, 2.2F,
+                        ArcadeHud.alpha(bannerColor, since > 18 ? 1 - (since - 18) / 8F : 1), since);
+            }
         }
         if (h.streak >= 3 && gtk >= 0 && gtk < HoopPhysics.GAME_TICKS) {
-            big(g, Component.translatable("casino.hoop.on_fire", h.streak).withStyle(ChatFormatting.BOLD), 14, 1.5F,
-                    (gtk / 3) % 2 == 0 ? 0xFFFF6A1E : 0xFFFFD040);
-        }
-        // la última canasta: "+2" / "+3" que sube
-        long since = h.getLevel().getGameTime() - h.swishAt;
-        if (since >= 0 && since < 20) {
-            Component plus = Component.literal("+" + HoopPhysics.points(Math.max(0, gtk - since))).withStyle(ChatFormatting.BOLD);
-            big(g, plus, height / 2 - 70 - (int) since * 2, 2.5F, 0xFF7CFF5A);
+            ArcadeHud.text(g, font, Component.translatable("casino.hoop.on_fire", h.streak).withStyle(ChatFormatting.BOLD), 70, 58, 1F,
+                    (gtk / 3) % 2 == 0 ? 0xFFFF6A1E : 0xFFFFD040, 0.5F);
         }
         if (!mine) {
             return;
         }
-        // barra de fuerza (a la derecha): sube y baja mientras mantienes el clic
-        int bx = width / 2 + Math.max(70, width / 6), by0 = height / 2 - 50, by1 = height / 2 + 50;
-        g.fill(bx - 1, by0 - 1, bx + 13, by1 + 1, 0xC0101020);
+        // la barra de fuerza (a la derecha): sube y baja mientras mantienes el clic; la zona buena brilla
+        int bx = width - 40, by0 = height / 2 - 56, by1 = height / 2 + 44;
+        ArcadeHud.panel(g, bx - 8, by0 - 8, bx + 22, by1 + 20, ArcadeHud.ORANGE);
         int seg = 20;
-        for (int i = 0; i < seg; i++) {
-            float k = i / (float) (seg - 1);
-            int col = k < 0.35F ? 0xFF3FA0FF : k < 0.43F ? 0xFF7CFF5A : k < 0.57F ? 0xFF3FFF7A : k < 0.65F ? 0xFF7CFF5A : 0xFFFF5A3A;
-            int y = by1 - Math.round((by1 - by0) * (i + 1) / (float) seg);
-            g.fill(bx + 1, y + 1, bx + 11, y + (by1 - by0) / seg, ArcadeGfxColors.dim(col, 0.35F));
-        }
         float pw = power();
-        if (chargeFrom >= 0) {
-            int top = by1 - Math.round((by1 - by0) * pw);
-            for (int i = 0; i < seg; i++) {
-                float k = i / (float) (seg - 1);
-                int y = by1 - Math.round((by1 - by0) * (i + 1) / (float) seg);
-                if (y < top) {
-                    break;
-                }
-                int col = k < 0.35F ? 0xFF3FA0FF : k < 0.43F ? 0xFF7CFF5A : k < 0.57F ? 0xFF3FFF7A : k < 0.65F ? 0xFF7CFF5A : 0xFFFF5A3A;
-                g.fill(bx + 1, y + 1, bx + 11, y + (by1 - by0) / seg, col);
-            }
-            g.fill(bx - 4, top - 1, bx + 16, top + 1, 0xFFFFFFFF);
+        boolean charging = chargeFrom >= 0;
+        int top = by1 - Math.round((by1 - by0) * pw);
+        for (int i = 0; i < seg; i++) {
+            float k = (i + 0.5F) / seg;
+            int col = k < 0.30F ? 0xFF3FA0FF : k < 0.40F ? 0xFF7CE0FF : k < 0.60F ? 0xFF3FFF7A : k < 0.70F ? 0xFFFFD040 : 0xFFFF5A3A;
+            int y1 = by1 - Math.round((by1 - by0) * i / (float) seg), y0 = by1 - Math.round((by1 - by0) * (i + 1) / (float) seg) + 1;
+            boolean lit = charging && y0 >= top;
+            g.fill(bx, y0, bx + 14, y1, lit ? col : ArcadeHud.mix(col, 0xFF0E0A1C, 0.72F));
         }
-        int mid = (by0 + by1) / 2;
-        g.fill(bx - 6, mid, bx - 2, mid + 1, 0xFFFFFFFF);
-        Component pl = Component.translatable("casino.hoop.power");
-        g.drawString(font, pl, bx + 6 - font.width(pl) / 2, by1 + 4, 0xFFE0D8FF, true);
-        // puntería: una flechita abajo
+        // la zona buena: marquitas a los lados
+        int z0 = by1 - Math.round((by1 - by0) * 0.60F), z1 = by1 - Math.round((by1 - by0) * 0.40F);
+        g.fill(bx - 4, z0, bx - 2, z1, ArcadeHud.GREEN);
+        g.fill(bx + 16, z0, bx + 18, z1, ArcadeHud.GREEN);
+        if (charging) {
+            g.fill(bx - 5, top - 1, bx + 19, top + 1, ArcadeHud.WHITE);
+        }
+        ArcadeHud.text(g, font, Component.translatable("casino.hoop.power"), bx + 7, by1 + 6, 1F, 0xFFFFC080, 0.5F);
+        // puntería: una mira abajo, sobre una línea
         int ax = width / 2 + Math.round(aim() * span);
-        int ay = height - 46;
+        int ay = height - 48;
         g.fill(width / 2 - (int) span, ay, width / 2 + (int) span, ay + 1, 0x60FFFFFF);
         g.fill(width / 2, ay - 3, width / 2 + 1, ay + 4, 0x90FFFFFF);
-        g.fill(ax - 3, ay - 4, ax + 4, ay + 5, 0xE0FF8A1E);
-        Component keys = Component.translatable(canShoot(h) ? "casino.hoop.keys" : "casino.hoop.reload");
-        g.drawString(font, keys, (width - font.width(keys)) / 2, ay + 10, 0xFFE0D8FF, true);
-    }
-
-    /** Colores para la barra. */
-    private static final class ArcadeGfxColors {
-        static int dim(int c, float k) {
-            int r = Math.round(((c >> 16) & 255) * k), gg = Math.round(((c >> 8) & 255) * k), b = Math.round((c & 255) * k);
-            return 0xFF000000 | r << 16 | gg << 8 | b;
+        ArcadeHud.disc(g, ax + 0.5F, ay + 0.5F, 5, ArcadeHud.alpha(ArcadeHud.ORANGE, 0.9F));
+        ArcadeHud.disc(g, ax + 0.5F, ay + 0.5F, 2, ArcadeHud.WHITE);
+        if (canShoot(h)) {
+            ArcadeHud.hint(g, font, width, height - 22, age, Component.translatable("casino.hud.mouse").getString(),
+                    Component.translatable("casino.hoop.hint_aim").getString(), Component.translatable("casino.hud.hold").getString(),
+                    Component.translatable("casino.hoop.hint_power").getString());
+        } else {
+            ArcadeHud.text(g, font, Component.translatable("casino.hoop.reload"), width / 2F, height - 20, 1F, 0xFFB8B0D0, 0.5F);
         }
     }
 }

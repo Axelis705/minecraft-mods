@@ -163,13 +163,9 @@ public final class MoleScreen extends CasinoScreen {
         return super.onKey(key, scan, mods);
     }
 
-    private void big(G g, Component c, int y, float scale, int color) {
-        g.push();
-        g.translate(width / 2.0, y, 0);
-        g.scale(scale, scale, 1);
-        g.drawString(font, c, -font.width(c) / 2, 0, color, true);
-        g.pop();
-    }
+    private Component banner;
+    private int bannerColor;
+    private long bannerAt = -999, seenPts = -99;
 
     @Override
     protected void draw(G g, int mouseX, int mouseY, float pt) {
@@ -177,6 +173,7 @@ public final class MoleScreen extends CasinoScreen {
         if (m == null) {
             return;
         }
+        long now = m.getLevel().getGameTime();
         // del ratón a la mesa (medido con la cámara: la fila del fondo queda un poco arriba del centro y la de enfrente abajo)
         float half = height / 2F;
         float nx = (mouseX - width / 2F) / half, ny = -(mouseY - height / 2F) / half;
@@ -187,54 +184,65 @@ public final class MoleScreen extends CasinoScreen {
         az = z;
         boolean mine = mine(m);
         int gtk = m.gameTick();
-        int w = 170, x0 = 8, y0 = 8;
-        g.fill(x0 - 2, y0 - 2, x0 + w + 2, y0 + 48, 0xC0102A10);
-        g.fill(x0 - 2, y0 - 2, x0 + w + 2, y0 - 1, 0xFF7CFF5A);
-        g.fill(x0 - 2, y0 + 47, x0 + w + 2, y0 + 48, 0xFFFFE04A);
-        Component title = Component.translatable("casino.mole.title").withStyle(ChatFormatting.BOLD);
-        g.drawString(font, title, x0 + (w - font.width(title)) / 2, y0 + 2, 0xFF9CFF7A, true);
-        if (m.phase() == MoleBE.PLAY) {
-            g.drawString(font, Component.translatable("casino.mole.score", m.score), x0 + 8, y0 + 14, 0xFFFFFFFF, true);
-            boolean fin = m.frenzy();
-            String t = m.secondsLeft() + "s";
-            g.drawString(font, t, x0 + w - 8 - font.width(t), y0 + 14, fin && (gtk / 5) % 2 == 0 ? 0xFFFF4040 : 0xFFFFE04A, true);
-            g.drawString(font, Component.translatable("casino.mole.hits", m.hits), x0 + 8, y0 + 26, 0xFFB8F0FF, false);
-            float f = Math.max(0, Math.min(1, 1 - Math.max(0, gtk) / (float) MolePlan.GAME_TICKS));
-            g.fill(x0 + 8, y0 + 38, x0 + w - 8, y0 + 43, 0xFF143014);
-            g.fill(x0 + 8, y0 + 38, x0 + 8 + Math.round((w - 16) * f), y0 + 43, fin ? 0xFFFF4040 : 0xFF7CFF5A);
-        } else if (m.lastScore >= 0 && wasOwner) {
-            Component s = Component.translatable("casino.mole.final", m.lastScore, MolePlan.tickets(m.lastScore));
-            g.drawString(font, s, x0 + 8, y0 + 18, 0xFFFFFFFF, true);
-        } else {
-            g.drawString(font, Component.translatable("casino.mole.wait"), x0 + 8, y0 + 18, 0xFFFFFFFF, true);
+        boolean play = m.phase() == MoleBE.PLAY;
+        if (m.lastPtsAt != seenPts) {
+            if (seenPts > 0 && now - m.lastPtsAt < 10) {
+                banner = Component.literal((m.lastPts > 0 ? "+" : "") + m.lastPts);
+                bannerColor = m.lastPts >= 3 ? ArcadeHud.YELLOW : m.lastPts > 0 ? ArcadeHud.GREEN : ArcadeHud.RED;
+                bannerAt = now;
+            }
+            seenPts = m.lastPtsAt;
         }
-        if (m.phase() != MoleBE.PLAY) {
+        Component title = Component.translatable("casino.mole.title").withStyle(ChatFormatting.BOLD);
+        ArcadeHud.panel(g, 8, 8, 140, 52, ArcadeHud.GREEN);
+        g.drawString(font, title, 16, 13, 0xFF9CFF7A, true);
+        if (play) {
+            ArcadeHud.text(g, font, Component.literal(String.valueOf(m.score)), 16, 24, 2F, ArcadeHud.WHITE, 0F);
+            g.drawString(font, Component.translatable("casino.hoop.points_word"), 16 + font.width(String.valueOf(m.score)) * 2 + 4, 31, 0xFFB8B0D0, false);
+            g.drawString(font, Component.translatable("casino.mole.hits", m.hits), 16, 42, 0xFFB8F0FF, false);
+        } else if (m.lastScore >= 0 && wasOwner) {
+            g.drawString(font, Component.translatable("casino.mole.final", m.lastScore, MolePlan.tickets(m.lastScore)), 16, 28, ArcadeHud.WHITE, true);
+        } else {
+            g.drawString(font, Component.translatable("casino.mole.wait"), 16, 28, ArcadeHud.WHITE, true);
+        }
+        if (!play) {
             return;
         }
+        boolean fin = m.frenzy();
+        float frac = Math.max(0, Math.min(1, 1 - Math.max(0, gtk) / (float) MolePlan.GAME_TICKS));
+        ArcadeHud.timer(g, font, width - 30, 30, 18, frac, m.secondsLeft(), fin ? ArcadeHud.RED : ArcadeHud.GREEN, now);
+        // los avisos van arriba (la mesa queda abajo, a la vista)
+        float cy = height * 0.16F + 10;
         if (gtk < 0) {
-            int n = (-gtk + 12) / 13;
-            big(g, Component.literal(n > 0 ? String.valueOf(Math.min(3, n)) : "").withStyle(ChatFormatting.BOLD), height / 2 - 70, 4F, 0xFFFFE04A);
+            int n = Math.min(3, (-gtk + 12) / 13);
+            if (n > 0) {
+                ArcadeHud.banner(g, font, Component.literal(String.valueOf(n)).withStyle(ChatFormatting.BOLD), width / 2F, cy, 3.5F, ArcadeHud.YELLOW,
+                        (-gtk) % 13 == 0 ? 0 : 13 - (-gtk) % 13 + pt);
+            }
         } else if (gtk < 18) {
-            big(g, Component.translatable("casino.mole.go").withStyle(ChatFormatting.BOLD), height / 2 - 70, 3.5F, 0xFF7CFF5A);
+            ArcadeHud.banner(g, font, Component.translatable("casino.mole.go").withStyle(ChatFormatting.BOLD), width / 2F, cy, 3F, ArcadeHud.GREEN, gtk + pt);
         } else if (gtk >= MolePlan.GAME_TICKS - MolePlan.FINAL_TICKS && gtk < MolePlan.GAME_TICKS - MolePlan.FINAL_TICKS + 40) {
-            big(g, Component.translatable("casino.mole.frenzy").withStyle(ChatFormatting.BOLD), height / 2 - 80, 2.2F, 0xFFFF6A3A);
-            big(g, Component.translatable("casino.mole.frenzy2").withStyle(ChatFormatting.BOLD), height / 2 - 58, 1.2F, 0xFFFFE070);
+            ArcadeHud.banner(g, font, Component.translatable("casino.mole.frenzy").withStyle(ChatFormatting.BOLD), width / 2F, cy, 2.2F, ArcadeHud.ORANGE,
+                    gtk - (MolePlan.GAME_TICKS - MolePlan.FINAL_TICKS) + pt);
+            ArcadeHud.text(g, font, Component.translatable("casino.mole.frenzy2"), width / 2F, cy + 16, 1F, ArcadeHud.YELLOW, 0.5F);
         } else if (gtk >= MolePlan.GAME_TICKS) {
-            big(g, Component.translatable("casino.mole.time_up").withStyle(ChatFormatting.BOLD), height / 2 - 70, 3F, 0xFFFF4040);
+            ArcadeHud.banner(g, font, Component.translatable("casino.mole.time_up").withStyle(ChatFormatting.BOLD), width / 2F, cy, 3F, ArcadeHud.RED,
+                    gtk - MolePlan.GAME_TICKS + pt);
         }
         if (m.combo >= 3 && gtk >= 0 && gtk < MolePlan.GAME_TICKS) {
-            big(g, Component.translatable("casino.mole.combo", m.combo).withStyle(ChatFormatting.BOLD), 14, 1.5F,
-                    (gtk / 3) % 2 == 0 ? 0xFFFFD040 : 0xFFFF8A1E);
+            ArcadeHud.text(g, font, Component.translatable("casino.mole.combo", m.combo).withStyle(ChatFormatting.BOLD), 74, 58, 1F,
+                    (gtk / 3) % 2 == 0 ? 0xFFFFD040 : 0xFFFF8A1E, 0.5F);
         }
-        long since = m.getLevel().getGameTime() - m.lastPtsAt;
-        if (since >= 0 && since < 16) {
-            String s = (m.lastPts > 0 ? "+" : "") + m.lastPts;
-            big(g, Component.literal(s).withStyle(ChatFormatting.BOLD), height / 2 - 30 - (int) since * 2, 2.5F,
-                    m.lastPts > 0 ? 0xFF7CFF5A : 0xFFFF4040);
+        float since = now + pt - bannerAt;
+        if (banner != null && since < 14 && gtk >= 18) {
+            // los puntos saltan cerca del mazo, hacia arriba
+            ArcadeHud.text(g, font, banner.copy().withStyle(ChatFormatting.BOLD), mouseX, mouseY - 20 - since * 2, 2F,
+                    ArcadeHud.alpha(bannerColor, since > 9 ? 1 - (since - 9) / 5F : 1), 0.5F);
         }
         if (mine) {
-            Component keys = Component.translatable("casino.mole.keys");
-            g.drawString(font, keys, (width - font.width(keys)) / 2, height - 20, 0xFFE0D8FF, true);
+            ArcadeHud.hint(g, font, width, height - 22, age, Component.translatable("casino.hud.mouse").getString(),
+                    Component.translatable("casino.mole.hint_move").getString(), Component.translatable("casino.hud.click").getString() + " / 1-9",
+                    Component.translatable("casino.mole.hint_whack").getString());
         }
     }
 }
