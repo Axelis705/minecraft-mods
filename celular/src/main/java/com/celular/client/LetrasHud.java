@@ -319,7 +319,7 @@ public final class LetrasHud {
                 continue;
             }
             String t = o.st.now.title + (o.st.now.artist.isEmpty() ? "" : " · " + o.st.now.artist);
-            t = D.cut(font, t, 150);
+            t = D.cut(font, t, 220);
             float sc = (float) Mth.clamp(6.0 / Math.max(1.0, sp[2]), 0.45, 1.0);
             float a = (float) Mth.clamp((32 - dist) / 6.0, 0, 1) * (o.st.now.playing ? 1F : 0.6F);
             if (a < 0.05F) {

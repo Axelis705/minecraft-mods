@@ -348,8 +348,9 @@ final class MusicApp extends App {
             if (le != null) {
                 int li = le.linea(pos);
                 if (li >= 0) {
-                    String line = D.cut(f, le.lineas.get(li).texto, (int) ((cx - 34 - x0 - 4) / 0.6F));
-                    small(g, line, x0 + 5, cy - 3, 0xE0FFFFFF, 0.6F);
+                    // la línea que se canta, debajo de "en Spotify"
+                    String line = "♪ " + D.cut(f, le.lineas.get(li).texto, (int) (tw / 0.6F) - 10);
+                    small(g, line, tx, y + 37, 0xF0FFFFFF, 0.6F);
                 }
             }
             y += ch + 5;
@@ -1693,12 +1694,12 @@ final class MusicApp extends App {
         boolean h = s.in(mx, my, x0, y0, x1, y1);
         D.rr(g, x0, y0, x1, y1, (y1 - y0) / 2, h ? 0x50FFFFFF : 0x30FFFFFF);
         String t = Component.translatable(key).getString();
-        int maxW = (int) ((x1 - x0 - 15) / 0.65F);
+        int maxW = (int) ((x1 - x0 - 13) / 0.6F);
         t = D.cut(f, t, maxW);
-        int w = 10 + (int) (f.width(t) * 0.65F);
+        int w = 9 + (int) (f.width(t) * 0.6F);
         int sx = (x0 + x1) / 2 - w / 2;
-        D.icon(g, icon, sx, (y0 + y1) / 2 - 4, 8, 0xFFFFFFFF);
-        small(g, t, sx + 10, (y0 + y1) / 2 - 3, 0xFFFFFFFF, 0.65F);
+        D.icon(g, icon, sx, (y0 + y1) / 2 - 4, 7, 0xFFFFFFFF);
+        small(g, t, sx + 9, (y0 + y1) / 2 - 3, 0xFFFFFFFF, 0.6F);
         hit(x0, y0, x1, y1, () -> {
             ClientHooks.tap();
             run.run();
