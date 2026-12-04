@@ -133,6 +133,13 @@
           "type": "minecraft:model",
           "model": "celular:item/phone3d/phone_gold_ear"
         }
+      },
+      {
+        "threshold": 19,
+        "model": {
+          "type": "minecraft:model",
+          "model": "celular:item/phone3d/phone_gold_activity"
+        }
       }
     ]
   }

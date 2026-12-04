@@ -148,7 +148,7 @@ public final class Diario {
     /** Cuánto lleva de cada meta (0..; 1 = cumplida). */
     public float[] avance(Dia d) {
         return new float[]{d.pasos() / (float) Math.max(1, metaPasos), d.bloques() / (float) Math.max(1, metaBloques),
-                d.minutos() / (float) Math.max(1, metaMinutos)};
+                d.v[ACTIVO] / 1200F / Math.max(1, metaMinutos)};
     }
 
     private void eventos(Dia d, boolean[] antes, List<String> ev) {

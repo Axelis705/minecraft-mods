@@ -112,6 +112,12 @@
         "custom_model_data": 18
       },
       "model": "celular:item/phone3d/phone_blue_ear"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 19
+      },
+      "model": "celular:item/phone3d/phone_blue_activity"
     }
   ]
 }

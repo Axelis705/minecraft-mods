@@ -128,6 +128,7 @@ public class PhoneScreen extends BaseScreen {
             case "notes" -> com.celular.PhoneUse.NOTES;
             case "map" -> com.celular.PhoneUse.MAP;
             case "wallet" -> com.celular.PhoneUse.WALLET;
+            case "activity" -> com.celular.PhoneUse.ACTIVITY;
             default -> com.celular.PhoneUse.HOME;
         };
     }

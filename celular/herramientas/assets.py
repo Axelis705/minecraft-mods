@@ -1085,7 +1085,7 @@ def wall_galaxy():
 # El orden es el número que va en custom_model_data (1 = inicio ... ); tiene que ser igual al de PhoneUse.java.
 # "lock" (sin número) es la pantalla normal (el celular guardado); "ear" es la pantalla apagada pegada a la oreja.
 SCREENS = ["home", "insta", "camera", "gallery", "call", "patreon", "settings", "music", "weather", "compass", "calc", "messages",
-           "notes", "map", "wallet", "flash", "jam", "ear"]
+           "notes", "map", "wallet", "flash", "jam", "ear", "activity"]
 SW, SH = 32, 64       # píxeles de la pantalla
 SS4 = 4               # se dibuja a 4x y se achica (bordes suaves)
 
@@ -1155,6 +1155,12 @@ class Scr:
         col = None if c is None else hexc(c) if isinstance(c, str) else c
         self._over(lambda d: d.ellipse(((cx - r) * SS4, (cy - r) * SS4, (cx + r) * SS4, (cy + r) * SS4), fill=col,
                                        outline=(hexc(outline) if outline else None), width=int(w * SS4)))
+
+    def arc(self, cx, cy, r, a0, a1, c, w):
+        """Pedazo de anillo (ángulos en grados, 0 = derecha, en el sentido del reloj)."""
+        col = hexc(c) if isinstance(c, str) else c
+        self._over(lambda d: d.arc(((cx - r) * SS4, (cy - r) * SS4, (cx + r) * SS4, (cy + r) * SS4), a0, a1, fill=col,
+                                   width=int(w * SS4)))
 
     def line(self, pts, c, w=1.0):
         col = hexc(c) if isinstance(c, str) else c
@@ -1587,10 +1593,32 @@ def scr_jam():
     return s.done()
 
 
+def scr_activity():
+    s = Scr("#000000")
+    s.status()
+    s.rect(3, 6.5, 17, 8.7, "#ffffff", 0.6)                      # "Actividad"
+    s.rect(3, 10.5, 29, 13.6, "#1c1c1e", 1.5)                    # Hoy / Semana / Logros
+    s.rect(3.6, 11, 12.2, 13.1, "#3a3a3c", 1.2)
+    for r, col, dim, frac in ((11, "#ff9f0a", "#4a2e05", 0.78), (8.2, "#30d158", "#0d3d1a", 0.55), (5.4, "#bf5af2", "#38173f", 0.9)):
+        s.circ(16, 27, r, None, outline=dim, w=2.5)                 # el anillo vacío
+        s.arc(16, 27, r, -90, -90 + 360 * frac, col, 2.5)           # lo que lleva hoy
+    for i, col in enumerate(("#ff9f0a", "#30d158", "#bf5af2")):   # leyenda: pasos, bloques, minutos
+        y = 41 + i * 3.4
+        s.circ(4.6, y + 0.8, 1.0, col)
+        s.rect(7, y + 0.2, 15, y + 1.4, "#e5e5ea", 0.4)
+        s.rect(21, y + 0.2, 29, y + 1.4, col, 0.4)
+    for x0, x1, col in ((3, 15.4, "#0a84ff"), (16.6, 29, "#ff453a")):  # distancia y calorías
+        s.rect(x0, 51.5, x1, 58.5, "#1c1c1e", 1.2)
+        s.circ(x0 + 2.2, 53.6, 1.0, col)
+        s.rect(x0 + 1.4, 55.6, x1 - 3, 57.2, "#ffffff", 0.4)
+    s.home_bar()
+    return s.done()
+
+
 SCREEN_ART = {"lock": scr_lock, "home": scr_home, "insta": scr_insta, "camera": scr_camera, "gallery": scr_gallery, "call": scr_call,
               "patreon": scr_patreon, "settings": scr_settings, "music": scr_music, "weather": scr_weather, "compass": scr_compass,
               "calc": scr_calc, "messages": scr_messages, "notes": scr_notes, "map": scr_map, "wallet": scr_wallet, "flash": scr_flash,
-              "jam": scr_jam, "ear": scr_ear}
+              "jam": scr_jam, "ear": scr_ear, "activity": scr_activity}
 
 
 def case_tex(name, base, light, dark):

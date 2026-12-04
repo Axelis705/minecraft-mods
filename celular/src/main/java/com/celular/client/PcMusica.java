@@ -2,6 +2,7 @@ package com.celular.client;
 
 import com.celular.Celular;
 import com.celular.music.Letras;
+import com.celular.music.MusicPlayer;
 import com.celular.net.PcNet;
 import com.celular.plat.Ids;
 import com.celular.plat.Net;
@@ -272,6 +273,11 @@ public final class PcMusica {
             s = s.substring(bang + 1);
         }
         return s.replaceAll("(?i)\\.exe$", "");
+    }
+
+    /** Las teclas de música van a la PC: no suena (ni está cargada) música del celular, no hay Jam y la PC tiene algo. */
+    static boolean manda() {
+        return MusicPlayer.current == null && !Radio.inJam() && actual() != null;
     }
 
     /** Pausa, siguiente, anterior o ir a un segundo (lo hace el lector de PowerShell). */

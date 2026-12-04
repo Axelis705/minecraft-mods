@@ -99,14 +99,27 @@ public final class PhoneHud {
                 }
             }
         }
+        // sin música del celular sonando, las teclas de música manejan lo que suena en la PC (Spotify...)
         while (MUSIC_TOGGLE.consumeClick()) {
-            Radio.toggle();
+            if (PcMusica.manda()) {
+                PcMusica.orden("pausa");
+            } else {
+                Radio.toggle();
+            }
         }
         while (MUSIC_NEXT.consumeClick()) {
-            Radio.next();
+            if (PcMusica.manda()) {
+                PcMusica.orden("siguiente");
+            } else {
+                Radio.next();
+            }
         }
         while (MUSIC_PREV.consumeClick()) {
-            Radio.prev();
+            if (PcMusica.manda()) {
+                PcMusica.orden("anterior");
+            } else {
+                Radio.prev();
+            }
         }
         while (FLASHLIGHT.consumeClick()) {
             Flash.toggle();
