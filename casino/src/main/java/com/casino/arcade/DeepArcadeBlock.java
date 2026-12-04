@@ -42,9 +42,13 @@ public class DeepArcadeBlock extends UseBlock implements EntityBlock {
     public static final IntegerProperty PART = IntegerProperty.create("part", 0, 1);
 
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 16, 16);
+    /** Qué máquina es. */
+    public static final int HOOP = 0, SKEE = 1;
+    private final int kind;
 
-    public DeepArcadeBlock(Properties props) {
+    public DeepArcadeBlock(Properties props, int kind) {
         super(props);
+        this.kind = kind;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(HALF, DoubleBlockHalf.LOWER).setValue(PART, 0));
     }
 
@@ -164,11 +168,16 @@ public class DeepArcadeBlock extends UseBlock implements EntityBlock {
             return InteractionResult.PASS;
         }
         BlockPos master = masterOf(pos, state);
-        if (!(level.getBlockEntity(master) instanceof HoopBE)) {
+        BlockEntity be = level.getBlockEntity(master);
+        if (!(be instanceof HoopBE) && !(be instanceof SkeeBE)) {
             return InteractionResult.PASS;
         }
         if (level.isClientSide()) {
-            com.casino.plat.Net.onClient(() -> com.casino.client.ArcadeClient.openHoop(master));
+            if (be instanceof SkeeBE) {
+                com.casino.plat.Net.onClient(() -> com.casino.client.ArcadeClient.openSkee(master));
+            } else {
+                com.casino.plat.Net.onClient(() -> com.casino.client.ArcadeClient.openHoop(master));
+            }
         }
         return Plat.ok(level.isClientSide());
     }
@@ -179,7 +188,7 @@ public class DeepArcadeBlock extends UseBlock implements EntityBlock {
         if (state.getValue(HALF) != DoubleBlockHalf.LOWER || state.getValue(PART) != 0) {
             return null;
         }
-        return new HoopBE(pos, state);
+        return kind == SKEE ? new SkeeBE(pos, state) : new HoopBE(pos, state);
     }
 
     @Nullable

@@ -1463,5 +1463,20 @@
   "casino.hoop.hint_power": "power, release to shoot",
   "casino.mole.hint_move": "move the mallet",
   "casino.mole.hint_whack": "whack!",
-  "casino.ducks.coins_word": "coins per bet"
+  "casino.ducks.coins_word": "coins per bet",
+  "block.casino.skee_ball": "Skee-Ball",
+  "casino.records.game_18": "Skee-Ball",
+  "casino.skee.busy": "The Skee-Ball lane is busy: %s is playing.",
+  "casino.skee.result": "Game over! %s points: you won %s tickets.",
+  "casino.skee.new_record": "NEW RECORD! %s POINTS",
+  "casino.skee.record_chat": "New Skee-Ball record: %s points!",
+  "casino.skee.title": "SKEE-BALL",
+  "casino.skee.final": "You scored %s points: %s tickets",
+  "casino.skee.wait": "Insert a coin: 9 balls",
+  "casino.skee.key_pull": "CLICK & PULL",
+  "casino.skee.hint_pull": "down, release to roll",
+  "casino.skee.next": "Grabbing another ball...",
+  "casino.skee.board_balls": "BALLS",
+  "casino.skee.board_idle": "ROLL & WIN!",
+  "casino.skee.marquee": "SKEE-BALL"
 }

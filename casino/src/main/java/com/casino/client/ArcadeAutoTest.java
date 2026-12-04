@@ -6,6 +6,7 @@ import com.casino.arcade.ClawBE;
 import com.casino.arcade.DuckRaceBE;
 import com.casino.arcade.HoopBE;
 import com.casino.arcade.MoleBE;
+import com.casino.arcade.SkeeBE;
 import com.casino.arcade.PusherBE;
 import com.casino.net.CasinoNet;
 import com.mojang.blaze3d.platform.NativeImage;
@@ -32,7 +33,8 @@ import java.util.function.Consumer;
 public final class ArcadeAutoTest {
     public static final boolean ON = Boolean.getBoolean("casino.autotest");
     private static final BlockPos CLAW = new BlockPos(-4, -60, 0), PUSHER = new BlockPos(-2, -60, 0), DUCKS = new BlockPos(2, -60, 0),
-            HOOP = new BlockPos(6, -60, 0), MOLE = new BlockPos(10, -60, 0);
+            HOOP = new BlockPos(6, -60, 0), MOLE = new BlockPos(10, -60, 0),
+            SKEE = new BlockPos(14, -60, 0);
 
     private record Step(String name, long pause, Runnable run) {
     }
@@ -253,6 +255,11 @@ public final class ArcadeAutoTest {
             }
             cmd(String.format("setblock %d %d %d casino:mole_machine[facing=south,half=lower]", MOLE.getX(), MOLE.getY(), MOLE.getZ()));
             cmd(String.format("setblock %d %d %d casino:mole_machine[facing=south,half=upper]", MOLE.getX(), MOLE.getY() + 1, MOLE.getZ()));
+            for (int part = 1; part >= 0; part--) {
+                int z = SKEE.getZ() - part;
+                cmd(String.format("setblock %d %d %d casino:skee_ball[facing=south,half=upper,part=%d]", SKEE.getX(), SKEE.getY() + 1, z, part));
+                cmd(String.format("setblock %d %d %d casino:skee_ball[facing=south,half=lower,part=%d]", SKEE.getX(), SKEE.getY(), z, part));
+            }
             cmd("give @a casino:arcade_coin 64");
             cmd("give @a casino:arcade_coin 64");
         });
@@ -550,7 +557,71 @@ public final class ArcadeAutoTest {
             look(10.5, -60, 2.4, 10.5, -59.0, 0.0);
         });
         add("topo: foto marcador", 600, () -> shot("topo_marcador"));
-        photo("fila_final", 1500, () -> look(3.5, -60, 7.5, 3.5, -59, 0.5));
+        // ---- skee-ball: la bola en tu mano, la jalas y la ruedas
+        photo("skee_frente", 1500, () -> look(14.5, -60, 3.6, 14.5, -59.1, -0.4));
+        photo("skee_tablero", 300, () -> look(14.5, -59.1, 0.6, 14.5, -58.9, -1.0));
+        add("skee: jugar", 1500, () -> {
+            ArcadeClient.openSkee(SKEE);
+            waitUntil = System.currentTimeMillis() + 12000;
+        });
+        add("skee: empezó", 200, () -> {
+            SkeeBE k = be(SKEE, SkeeBE.class);
+            if ((k == null || k.phase() != SkeeBE.PLAY) && System.currentTimeMillis() < waitUntil) {
+                idx--;
+                return;
+            }
+            check(k != null && k.phase() == SkeeBE.PLAY && k.ballsLeft() == 9, "el skee-ball está jugando con 9 bolas");
+        });
+        add("skee: caminar", 1500, () -> {
+            var pl = Minecraft.getInstance().player;
+            double d = Math.hypot(pl.getX() - (SKEE.getX() + 0.5), pl.getZ() - (SKEE.getZ() + 0.5 + be(SKEE, SkeeBE.class).standZ()));
+            check(d < 0.3, String.format(java.util.Locale.ROOT, "el personaje caminó hasta la pista (a %.2f)", d));
+        });
+        add("skee: foto mano", 300, () -> shot("skee_mano"));
+        add("skee: jalar", 500, () -> SkeeScreen.testPull(0.8F));   // como si jalara el ratón (el brazo va hacia atrás)
+        add("skee: foto jalando", 300, () -> shot("skee_jala"));
+        add("skee: rodar al 40", 280, () -> {
+            SkeeScreen.testPull(Float.NaN);
+            onServer(p -> ((SkeeBE) p.level().getBlockEntity(SKEE)).debugRoll(0F, 0.615F));
+        });
+        add("skee: foto rodando", 450, () -> shot("skee_rueda"));
+        add("skee: foto volando", 900, () -> shot("skee_vuela"));
+        add("skee: cayó", 300, () -> {
+            SkeeBE k = be(SKEE, SkeeBE.class);
+            check(k.score == 40, "la bola cayó en el 40 (" + k.score + " puntos)");
+            shot("skee_cayo");
+        });
+        add("skee: sin fuerza", 1600, () -> onServer(p -> ((SkeeBE) p.level().getBlockEntity(SKEE)).debugRoll(0F, 0.1F)));
+        add("skee: no llegó", 300, () -> check(be(SKEE, SkeeBE.class).score == 40, "sin fuerza no suma puntos"));
+        add("skee: al 50", 1600, () -> onServer(p -> ((SkeeBE) p.level().getBlockEntity(SKEE)).debugRoll(-0.05F, 0.87F)));
+        add("skee: al 100", 1600, () -> onServer(p -> ((SkeeBE) p.level().getBlockEntity(SKEE)).debugRoll(1F, 0.915F)));
+        add("skee: cámara de lado", 500, () -> ClawView.testCamera(new net.minecraft.world.phys.Vec3(SKEE.getX() + 2.3, SKEE.getY() + 1.6, SKEE.getZ() + 1.4),
+                new net.minecraft.world.phys.Vec3(SKEE.getX() + 0.5, SKEE.getY() + 1.0, SKEE.getZ() + 0.2)));
+        add("skee: foto brazos", 300, () -> shot("skee_brazos_fuera"));
+        add("skee: tiro de lado", 450, () -> onServer(p -> ((SkeeBE) p.level().getBlockEntity(SKEE)).debugRoll(0F, 0.62F)));
+        add("skee: foto tiro de lado", 300, () -> {
+            shot("skee_tiro_lado");
+            ClawView.testCamera(null, null);
+        });
+        add("skee: puntos", 1500, () -> {
+            SkeeBE k = be(SKEE, SkeeBE.class);
+            check(k.score >= 120, "el 50 y el 100 suman (" + k.score + " puntos)");
+        });
+        add("skee: últimas bolas", 100, () -> waitUntil = System.currentTimeMillis() + 30000);
+        add("skee: rodar las demás", 900, () -> {
+            SkeeBE k = be(SKEE, SkeeBE.class);
+            if (k.phase() == SkeeBE.PLAY && System.currentTimeMillis() < waitUntil) {
+                if (k.ballsLeft() > 0) {
+                    onServer(p -> ((SkeeBE) p.level().getBlockEntity(SKEE)).debugRoll(0F, 0.615F));
+                }
+                idx--;
+                return;
+            }
+            check(k.phase() == SkeeBE.IDLE && k.lastScore >= 160 && k.record == k.lastScore, "terminó el skee-ball (" + k.lastScore + " puntos)");
+            ClientHooks.open(null);
+        });
+        photo("skee_marcador", 1200, () -> look(14.5, -59.5, 1.6, 14.5, -58.6, -1.0));
+        photo("fila_final", 1500, () -> look(5.5, -60, 8.0, 5.5, -59, 0.5));
         add("fin", 3000, () -> log("AUTOTEST_FIN fallos=" + fails));
         add("cerrar", 1000, () -> Minecraft.getInstance().stop());
     }

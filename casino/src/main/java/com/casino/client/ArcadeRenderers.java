@@ -6,12 +6,14 @@ import com.casino.arcade.ClawBE;
 import com.casino.arcade.DuckRaceBE;
 import com.casino.arcade.HoopBE;
 import com.casino.arcade.MoleBE;
+import com.casino.arcade.SkeeBE;
 import com.casino.arcade.PusherBE;
 import com.casino.arcade.WideArcadeBlock;
 import com.casino.game.ClawRules;
 import com.casino.game.DuckRace;
 import com.casino.game.HoopPhysics;
 import com.casino.game.MolePlan;
+import com.casino.game.SkeePhysics;
 import com.casino.game.PusherSim;
 import com.casino.plat.Ids;
 import com.casino.plat.client.CasinoBER;
@@ -1273,6 +1275,176 @@ public final class ArcadeRenderers {
             }
             tx.add(Component.translatable("casino.mole.marquee"), 0, 1.84F, -0.178F, 0.075F, 0xFF9CFF7A, 0.5F);
             tx.add(Component.translatable("casino.arcade.one_coin"), 0, 0.66F, 0.4722F, 0.035F, 0xFFFFE070, 0.5F);
+            tx.flush(ps, d);
+            ps.popPose();
+        }
+    }
+
+    // ================================================================== skee-ball
+
+    public static final class Skee extends CasinoBER<SkeeBE> {
+        static final int WOOD = 0xFFC89A5C, WOOD_D = 0xFFA87C44, BALL = 0xFF9A6234, BALL_D = 0xFF6E4220;
+        /** Colores de cada aro (en el orden de SkeePhysics.VALUE). */
+        static final int[] RING = {0xFFFF4FD8, 0xFFFF4FD8, 0xFFFFC830, 0xFFE83040, 0xFF2AA050, 0xFF2A64C8, 0xFFE8E8F0};
+
+        public Skee(BlockEntityRendererProvider.Context ctx) {
+        }
+
+        static void ball(VB vb, PoseStack ps, float x, float y, float z, float spin, int lt) {
+            ps.pushPose();
+            ps.translate(x, y, z);
+            ps.mulPose(Axis.XP.rotationDegrees(spin));
+            ArcadeGfx.sphere(vb, ps.last(), 0, 0, 0, SkeePhysics.R, BALL, BALL_D, lt, 10);
+            ArcadeGfx.coin(vb, ps.last(), 0, -0.002F, 0, SkeePhysics.R * 1.01F, 0.004F, 0xFF4A2A10, 0xFF4A2A10, lt, 14);
+            ps.popPose();
+        }
+
+        /** Un plano inclinado de z0 (altura y0) a z1 (altura y1), de x0 a x1. */
+        static void slope(VB vb, PoseStack ps, float x0, float x1, float z0, float y0, float z1, float y1, int c, int lt) {
+            float len = (float) Math.hypot(z1 - z0, y1 - y0);
+            ps.pushPose();
+            ps.translate(0, y0, z0);
+            ps.mulPose(Axis.XP.rotation((float) Math.atan2(y1 - y0, z0 - z1)));
+            ArcadeGfx.top(vb, ps.last(), x0, -len, x1, 0, 0, c, lt);
+            ps.popPose();
+        }
+
+        /** Entra al marco del tablero (y = 0 es su superficie, -z hacia arriba del tablero). */
+        static void boardFrame(PoseStack ps) {
+            ps.translate(0, SkeePhysics.BOARD_Y0, SkeePhysics.BOARD_Z0);
+            ps.mulPose(Axis.XP.rotation((float) Math.atan2(SkeePhysics.BOARD_Y1 - SkeePhysics.BOARD_Y0, SkeePhysics.BOARD_Z0 - SkeePhysics.BOARD_Z1)));
+        }
+
+        @Override
+        protected void draw(SkeeBE be, float pt, PoseStack ps, Draw d, int light, int overlay) {
+            Level level = be.getLevel();
+            if (level == null) {
+                return;
+            }
+            long gt = level.getGameTime();
+            int lt = lit(level, be, light);
+            boolean play = be.phase() == SkeeBE.PLAY;
+            float g = be.gameTime(pt);
+            ps.pushPose();
+            face(ps, be);
+            PoseStack.Pose p = ps.last();
+            VB vb = d.cutout(WHITE);
+            float ly = SkeePhysics.LANE_Y, hw = SkeePhysics.HALF_W;
+            // la pista de madera con sus tablas y flechitas
+            ArcadeGfx.top(vb, p, -hw, SkeePhysics.RAMP_Z0, hw, SkeeBE.TRAY_Z + 0.06F, ly, WOOD, lt);
+            for (int k = 1; k < 8; k++) {
+                float x = -hw + 2 * hw * k / 8;
+                ArcadeGfx.top(vb, p, x - 0.003F, SkeePhysics.RAMP_Z0, x + 0.003F, SkeeBE.TRAY_Z + 0.06F, ly + 0.001F, WOOD_D, lt);
+            }
+            for (int k = 0; k < 3; k++) {
+                float z = -0.25F - k * 0.13F;
+                int c = (gt / 4 + k) % 3 == 0 ? 0xFFFFE04A : 0xFFE87A20;
+                ArcadeGfx.top(vb, p, -0.012F, z - 0.05F, 0.012F, z, ly + 0.002F, c, lt);
+                ArcadeGfx.top(vb, p, -0.04F, z - 0.05F, 0.04F, z - 0.035F, ly + 0.002F, c, lt);
+            }
+            // la rampita y el hueco antes del tablero
+            slope(vb, ps, -hw, hw, SkeePhysics.RAMP_Z0, ly, SkeePhysics.RAMP_Z1, ly + SkeePhysics.RAMP_H, 0xFFE0B070, lt);
+            ArcadeGfx.box(vb, p, -hw, ly - 0.10F, SkeePhysics.BOARD_Z0 - 0.02F, hw, ly + 0.02F, SkeePhysics.RAMP_Z1, 0xFF1A1028, lt);
+            ArcadeGfx.box(vb, p, -hw, ly + SkeePhysics.RAMP_H - 0.01F, SkeePhysics.RAMP_Z1 - 0.012F, hw, ly + SkeePhysics.RAMP_H + 0.006F,
+                    SkeePhysics.RAMP_Z1, 0xFFB8BCC8, lt);
+            // el tablero inclinado con los aros
+            ps.pushPose();
+            boardFrame(ps);
+            PoseStack.Pose bp = ps.last();
+            float len = SkeePhysics.boardLen();
+            ArcadeGfx.top(vb, bp, -0.42F, -len - 0.02F, 0.42F, 0.02F, 0, 0xFF1A2A5A, lt);
+            for (int i = SkeePhysics.VALUE.length - 1; i >= 0; i--) {
+                float hx = SkeePhysics.HX[i], hs = SkeePhysics.HS[i], hr = SkeePhysics.HR[i];
+                boolean band = i == 4 || i == 5;   // el 30 y el 20 son anillos alrededor del 40
+                int c = RING[i];
+                if (be.lastPtsAt > 0 && gt - be.lastPtsAt < 20 && SkeePhysics.VALUE[i] == be.lastPts && (gt / 3) % 2 == 0) {
+                    c = 0xFFFFFFFF;   // el aro donde cayó parpadea
+                }
+                float y = 0.001F * (7 - i);
+                if (band) {
+                    ArcadeGfx.coin(vb, bp, hx, y, -hs, hr, 0.002F, c, c, lt, 24);
+                } else {
+                    ArcadeGfx.coin(vb, bp, hx, y, -hs, hr + 0.012F, 0.002F, c, c, lt, 20);
+                    ArcadeGfx.coin(vb, bp, hx, y + 0.001F, -hs, hr, 0.002F, 0xFF0A0610, 0xFF0A0610, lt, 20);
+                }
+            }
+            ps.popPose();
+            // la jaula de red sobre el tablero
+            int netc = 0xFF2A2C36;
+            float cz0 = -1.44F, cz1 = -0.90F, cy0 = 1.0F, cy1 = 1.95F, X = 0.43F;
+            for (float sx : new float[]{-X, X}) {
+                for (int k = 0; k <= 7; k++) {
+                    float zz = cz0 + (cz1 - cz0) * k / 7;
+                    ArcadeGfx.box(vb, p, sx - 0.0015F, cy0, zz - 0.0015F, sx + 0.0015F, cy1, zz + 0.0015F, netc, lt);
+                }
+                for (int k = 0; k <= 10; k++) {
+                    float yy = cy0 + (cy1 - cy0) * k / 10;
+                    ArcadeGfx.box(vb, p, sx - 0.0015F, yy - 0.0015F, cz0, sx + 0.0015F, yy + 0.0015F, cz1, netc, lt);
+                }
+                ArcadeGfx.box(vb, p, sx - 0.012F, 0.95F, cz1 - 0.012F, sx + 0.012F, cy1 + 0.012F, cz1 + 0.012F, 0xFFB8BCC8, lt);
+                ArcadeGfx.box(vb, p, sx - 0.012F, cy1 - 0.012F, cz0, sx + 0.012F, cy1 + 0.012F, cz1, 0xFFB8BCC8, lt);
+            }
+            for (int k = 0; k <= 8; k++) {
+                float xx = -X + 2 * X * k / 8;
+                ArcadeGfx.box(vb, p, xx - 0.0015F, cy1 - 0.0015F, cz0, xx + 0.0015F, cy1 + 0.0015F, cz1, netc, lt);
+            }
+            ArcadeGfx.box(vb, p, -X, cy1 - 0.012F, cz1 - 0.012F, X, cy1 + 0.012F, cz1 + 0.012F, 0xFFB8BCC8, lt);
+            // el marcador en la pared del fondo
+            float mz = -1.43F, mx0 = -0.40F, mx1 = 0.40F, my0 = 1.48F, my1 = 1.86F;
+            ArcadeGfx.box(vb, p, mx0 - 0.02F, my0 - 0.02F, mz - 0.03F, mx1 + 0.02F, my1 + 0.02F, mz, 0xFF143058, lt);
+            ArcadeGfx.box(vb, p, mx0, my0, mz, mx1, my1, mz + 0.002F, 0xFF06040C, FULL);
+            ArcadeGfx.box(vb, p, 0.10F, my0 + 0.02F, mz, 0.11F, my1 - 0.02F, mz + 0.004F, 0xFF143058, lt);
+            bulbs(vb, p, mx0 - 0.01F, my0 - 0.01F, mx1 + 0.01F, my1 + 0.01F, mz + 0.004F, gt, 12);
+            // las bolas: las que ruedan, la de tu mano y las que esperan en la charola
+            for (int i = 0; i < be.rn; i++) {
+                float[] q = be.ball(i, g);
+                if (q != null) {
+                    ball(vb, ps, q[0], q[1], q[2], -(g - be.rAt[i]) * 30, lt);
+                }
+            }
+            float[] hb = be.heldBall(pt);
+            if (hb != null) {
+                ball(vb, ps, hb[0], hb[1], hb[2], 0, lt);
+            }
+            int waiting = play ? Math.max(0, be.ballsLeft() - (hb != null ? 1 : 0)) : SkeePhysics.BALLS;
+            for (int i = 0; i < waiting; i++) {
+                ball(vb, ps, -0.32F + i * 0.08F, ly + SkeePhysics.R + 0.01F, SkeeBE.TRAY_Z, i * 40, lt);
+            }
+            // números en los aros (sobre el tablero)
+            Texts bt = new Texts();
+            for (int i = 0; i < SkeePhysics.VALUE.length; i++) {
+                float hs = SkeePhysics.HS[i], hx = SkeePhysics.HX[i], hr = SkeePhysics.HR[i];
+                float size = i >= 4 ? 0.035F : 0.03F;
+                // el 30 y el 20 se escriben en su anillo (abajo del de 40); los demás arriba de su hoyo
+                float at = i == 4 ? hs - 0.068F : i == 5 ? hs - 0.113F : i == 6 ? hs - 0.02F : hs + hr + 0.008F;
+                bt.add(Component.literal(String.valueOf(SkeePhysics.VALUE[i])), hx, at - size * 0.3F, 0.004F, size, i == 6 ? 0xFF1A1A28 : 0xFFFFFFFF, 0.5F);
+            }
+            ps.pushPose();
+            boardFrame(ps);
+            ps.mulPose(Axis.XP.rotationDegrees(-90));
+            bt.flush(ps, d);
+            ps.popPose();
+            Texts tx = new Texts();
+            float tz = mz + 0.004F;
+            if (play) {
+                tx.add(Component.translatable("casino.hoop.board_score"), -0.15F, 1.79F, tz, 0.032F, 0xFF7CE8FF, 0.5F);
+                tx.add(Component.literal(String.format("%03d", be.score)), -0.15F, 1.56F, tz, 0.16F, 0xFFFF3030, 0.5F);
+                tx.add(Component.translatable("casino.skee.board_balls"), 0.255F, 1.79F, tz, 0.032F, 0xFF7CE8FF, 0.5F);
+                tx.add(Component.literal(String.valueOf(be.ballsLeft())), 0.255F, 1.56F, tz, 0.16F, 0xFFFFD030, 0.5F);
+            } else if (be.lastScore >= 0 && gt - be.lastEnd < 200) {
+                tx.add(Component.translatable("casino.hoop.board_final", be.lastName), 0, 1.79F, tz, 0.032F, 0xFF7CE8FF, 0.5F);
+                tx.add(Component.literal(String.format("%03d", be.lastScore)), 0, 1.56F, tz, 0.16F, (gt / 6) % 2 == 0 ? 0xFFFF3030 : 0xFFFFE070, 0.5F);
+            } else {
+                tx.add(Component.translatable("casino.skee.board_idle"), 0, 1.72F, tz, 0.055F, (gt / 20) % 2 == 0 ? 0xFF7CE8FF : 0xFFFFE070, 0.5F);
+                if (be.record > 0) {
+                    tx.add(Component.translatable("casino.hoop.board_record", be.record, be.recordName), 0, 1.58F, tz, 0.03F, 0xFFFFE070, 0.5F);
+                } else {
+                    tx.add(Component.translatable("casino.arcade.one_coin"), 0, 1.58F, tz, 0.035F, 0xFFFFE070, 0.5F);
+                }
+            }
+            tx.add(Component.translatable("casino.skee.marquee"), 0, 1.90F, mz + 0.004F, 0.07F, 0xFFFFE070, 0.5F);
+            tx.add(Component.translatable("casino.skee.marquee"), 0, 0.62F, 0.4722F, 0.06F, 0xFF7CE8FF, 0.5F);
+            tx.add(Component.translatable("casino.arcade.one_coin"), 0, 0.52F, 0.4722F, 0.032F, 0xFFFFE070, 0.5F);
             tx.flush(ps, d);
             ps.popPose();
         }

@@ -164,6 +164,22 @@ ES = {
     "casino.mole.hint_move": "mover el mazo",
     "casino.mole.hint_whack": "¡golpe!",
     "casino.ducks.coins_word": "monedas por apuesta",
+    # skee-ball
+    "block.casino.skee_ball": "Skee-Ball",
+    "casino.records.game_18": "Skee-Ball",
+    "casino.skee.busy": "El Skee-Ball está ocupado: está jugando %s.",
+    "casino.skee.result": "¡Se acabó! %s puntos: ganaste %s boletos.",
+    "casino.skee.new_record": "¡NUEVO RÉCORD! %s PUNTOS",
+    "casino.skee.record_chat": "¡Nuevo récord del Skee-Ball: %s puntos!",
+    "casino.skee.title": "SKEE-BALL",
+    "casino.skee.final": "Hiciste %s puntos: %s boletos",
+    "casino.skee.wait": "Echa una moneda: 9 bolas",
+    "casino.skee.key_pull": "CLIC Y JALA",
+    "casino.skee.hint_pull": "hacia abajo y suelta para rodar",
+    "casino.skee.next": "Agarrando otra bola...",
+    "casino.skee.board_balls": "BOLAS",
+    "casino.skee.board_idle": "¡RUEDA Y GANA!",
+    "casino.skee.marquee": "SKEE-BALL",
 }
 
 EN = {
@@ -308,6 +324,21 @@ EN = {
     "casino.mole.hint_move": "move the mallet",
     "casino.mole.hint_whack": "whack!",
     "casino.ducks.coins_word": "coins per bet",
+    "block.casino.skee_ball": "Skee-Ball",
+    "casino.records.game_18": "Skee-Ball",
+    "casino.skee.busy": "The Skee-Ball lane is busy: %s is playing.",
+    "casino.skee.result": "Game over! %s points: you won %s tickets.",
+    "casino.skee.new_record": "NEW RECORD! %s POINTS",
+    "casino.skee.record_chat": "New Skee-Ball record: %s points!",
+    "casino.skee.title": "SKEE-BALL",
+    "casino.skee.final": "You scored %s points: %s tickets",
+    "casino.skee.wait": "Insert a coin: 9 balls",
+    "casino.skee.key_pull": "CLICK & PULL",
+    "casino.skee.hint_pull": "down, release to roll",
+    "casino.skee.next": "Grabbing another ball...",
+    "casino.skee.board_balls": "BALLS",
+    "casino.skee.board_idle": "ROLL & WIN!",
+    "casino.skee.marquee": "SKEE-BALL",
 }
 
 for i, (es, en) in enumerate(zip(DUCKS_ES, DUCKS_EN)):

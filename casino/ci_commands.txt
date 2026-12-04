@@ -1,6 +1,6 @@
 # las zonas de prueba quedan cargadas (desde 1.20.5 el spawn solo mantiene 2 chunks a la redonda)
 forceload add -16 -16 207 127
-# sala recreativa: garra, empuja-monedas, patos, canasta y topo (dos bloques de alto). Se colocan al principio para que corran un rato
+# sala recreativa: garra, empuja-monedas, patos, canasta, topo y skee-ball (dos bloques de alto). Se colocan al principio para que corran un rato
 setblock 150 119 100 casino:claw_machine[facing=south,half=lower]
 setblock 150 120 100 casino:claw_machine[facing=south,half=upper]
 setblock 152 119 100 casino:coin_pusher[facing=south,half=lower]
@@ -11,6 +11,10 @@ setblock 158 119 99 casino:hoop_machine[facing=south,half=lower,part=1]
 setblock 158 120 99 casino:hoop_machine[facing=south,half=upper,part=1]
 setblock 160 119 100 casino:mole_machine[facing=south,half=lower]
 setblock 160 120 100 casino:mole_machine[facing=south,half=upper]
+setblock 162 119 100 casino:skee_ball[facing=south,half=lower,part=0]
+setblock 162 120 100 casino:skee_ball[facing=south,half=upper,part=0]
+setblock 162 119 99 casino:skee_ball[facing=south,half=lower,part=1]
+setblock 162 120 99 casino:skee_ball[facing=south,half=upper,part=1]
 setblock 156 119 100 casino:duck_race[facing=south,half=lower]
 setblock 156 120 100 casino:duck_race[facing=south,half=upper]
 # Pruebas en el servidor real: el crupier y la mesa de blackjack (13 bloques) se crean sin errores
@@ -179,6 +183,8 @@ execute if block 158 120 99 casino:hoop_machine[half=upper,part=1] if data block
 execute if block 158 120 99 casino:hoop_machine[half=upper,part=1] if data block 158 119 100 casino.Throws run say PRUEBA_ARCADE_CANASTA
 execute if block 160 120 100 casino:mole_machine[half=upper] if data block 160 119 100 Hit run say PRUEBA_ARCADE_TOPO
 execute if block 160 120 100 casino:mole_machine[half=upper] if data block 160 119 100 casino.Hit run say PRUEBA_ARCADE_TOPO
+execute if block 162 120 99 casino:skee_ball[half=upper,part=1] if data block 162 119 100 Rolls run say PRUEBA_ARCADE_SKEE
+execute if block 162 120 99 casino:skee_ball[half=upper,part=1] if data block 162 119 100 casino.Rolls run say PRUEBA_ARCADE_SKEE
 data get block 150 119 100
 data get block 156 119 100
 #expect PRUEBA_ARCADE_GARRA
@@ -186,6 +192,7 @@ data get block 156 119 100
 #expect PRUEBA_ARCADE_PATOS
 #expect PRUEBA_ARCADE_CANASTA
 #expect PRUEBA_ARCADE_TOPO
+#expect PRUEBA_ARCADE_SKEE
 #expect PRUEBA_RASCA_OK
 #expect PRUEBA_POKER_OK
 #expect PRUEBA_CRUPIER_OK

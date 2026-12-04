@@ -41,7 +41,8 @@ public final class CasinoStats extends SavedData {
     public static final int DUCKS = 15;
     public static final int HOOP = 16;
     public static final int MOLE = 17;
-    public static final int GAMES = 18;
+    public static final int SKEE = 18;
+    public static final int GAMES = 19;
     /** Números de juegos que ya no existen (no se muestran en la pantalla de récords). */
     public static final int RETIRED = 14;
 

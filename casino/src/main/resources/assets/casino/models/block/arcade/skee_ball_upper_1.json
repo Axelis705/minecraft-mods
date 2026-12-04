@@ -1,0 +1,83 @@
+{
+ "textures": {
+  "a_skee_back": "casino:block/arcade/skee_back",
+  "a_cab": "casino:block/arcade/cab",
+  "particle": "casino:block/arcade/cab"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    0,
+    15.04
+   ],
+   "to": [
+    16.0,
+    16.0,
+    16.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "#a_skee_back",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.0,
+    0,
+    15.04
+   ],
+   "to": [
+    16.0,
+    16.0,
+    16.0
+   ],
+   "faces": {
+    "south": {
+     "texture": "#a_cab",
+     "uv": [
+      0.0,
+      0.0,
+      16.0,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#a_cab",
+     "uv": [
+      0.0,
+      15.04,
+      16.0,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "#a_cab",
+     "uv": [
+      0.0,
+      0.0,
+      0.96,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#a_cab",
+     "uv": [
+      15.04,
+      0.0,
+      16.0,
+      16
+     ]
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:cutout"
+}

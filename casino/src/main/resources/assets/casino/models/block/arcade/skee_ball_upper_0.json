@@ -1,0 +1,7 @@
+{
+ "textures": {
+  "particle": "casino:block/arcade/cab"
+ },
+ "elements": [],
+ "render_type": "minecraft:cutout"
+}

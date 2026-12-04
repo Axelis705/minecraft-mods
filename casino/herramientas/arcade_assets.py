@@ -259,6 +259,30 @@ def mole_back():
     return save(im, BT, "mole_back")
 
 
+def skee_front(d, im):
+    """Frente del Skee-Ball: los aros de colores (diana) y una bola."""
+    for r, col in ((11, (42, 100, 200)), (8, (42, 160, 80)), (5, (232, 48, 64)), (2, (255, 200, 48))):
+        d.ellipse([16 - r, 19 - r, 16 + r, 19 + r], fill=rgba(col))
+    d.rectangle([3, 3, 28, 5], fill=rgba(CYAN))
+    d.ellipse([23, 25, 28, 30], fill=rgba((154, 98, 52)))
+
+
+def skee_back():
+    """Pared del fondo del Skee-Ball: azul de noche con estrellitas y rayas de neón."""
+    s = 32
+    im = Image.new("RGBA", (s, s), rgba((14, 22, 60)))
+    d = ImageDraw.Draw(im)
+    for y in range(s):
+        k = y / s
+        d.line([(0, y), (s, y)], fill=rgba((int(14 + 10 * k), int(22 + 30 * k), int(60 + 50 * k))))
+    rnd = random.Random(3)
+    for _ in range(14):
+        d.point((rnd.randrange(s), rnd.randrange(s)), fill=rgba((255, 255, 220)))
+    d.line([(0, 30), (s, 30)], fill=rgba(CYAN))
+    d.line([(0, 28), (s, 28)], fill=rgba(PINK))
+    return save(im, BT, "skee_back")
+
+
 def pusher_table():
     im = Image.new("RGBA", (16, 16), rgba((40, 46, 78)))
     px = im.load()
@@ -755,6 +779,26 @@ def mole_model():
     machine("mole_machine", b)
 
 
+def skee_model():
+    """Skee-Ball: dos de fondo. Al frente el mueble con la charola de las bolas; orillas de la pista a los dos lados; atrás la base del
+    tablero y la pared del fondo. La pista, la rampita, el tablero de los aros, la red y el marcador los dibuja el renderizador."""
+    b = [(-0.47, 0.0, -0.5, 0.47, 0.78, 0.47, "a_side", ["left", "right"]),
+         (-0.47, 0.0, -0.5, 0.47, 0.78, 0.47, "a_skee_front", ["front"]),
+         (-0.47, 0.0, -0.5, 0.47, 0.78, 0.47, "a_cab", ["up", "down"]),
+         (-0.40, 0.78, 0.44, 0.40, 0.88, 0.48, "a_chrome", None),               # orilla de la charola
+         (-0.47, 0.78, -0.5, -0.37, 0.96, 0.47, "a_neon_p", None),              # orillas de la pista
+         (0.37, 0.78, -0.5, 0.47, 0.96, 0.47, "a_neon_c", None),
+         (-0.50, 0.0, 0.44, -0.47, 0.96, 0.49, "a_neon_p", None),
+         (0.47, 0.0, 0.44, 0.50, 0.96, 0.49, "a_neon_c", None),
+         (-0.47, 0.0, -1.47, 0.47, 0.68, -0.5, "a_side", ["left", "right"]),    # base de atrás
+         (-0.47, 0.0, -1.47, 0.47, 0.68, -0.5, "a_cab", ["up", "down", "back"]),
+         (-0.47, 0.68, -1.44, -0.37, 1.0, -0.5, "a_neon_p", None),
+         (0.37, 0.68, -1.44, 0.47, 1.0, -0.5, "a_neon_c", None),
+         (-0.50, 0.68, -1.50, 0.50, 2.0, -1.44, "a_skee_back", ["front"]),     # pared del fondo
+         (-0.50, 0.68, -1.50, 0.50, 2.0, -1.44, "a_cab", ["back", "up", "left", "right"])]
+    deep_machine("skee_ball", b)
+
+
 def recipes():
     common = {"P": "minecraft:purple_concrete", "G": "minecraft:glass_pane", "I": "minecraft:iron_ingot", "R": "minecraft:redstone_block"}
     dm.recipe("claw_machine", ["PGP", "GTG", "IRI"], dict(common, T="minecraft:tripwire_hook"))
@@ -762,13 +806,14 @@ def recipes():
     dm.recipe("duck_race", ["PGP", "GFG", "IRI"], dict(common, F="minecraft:feather"))
     dm.recipe("hoop_machine", ["PGP", "GBG", "IRI"], dict(common, B="minecraft:orange_wool"))
     dm.recipe("mole_machine", ["PGP", "GMG", "IRI"], dict(common, M="minecraft:wooden_shovel"))
+    dm.recipe("skee_ball", ["PGP", "GSG", "IRI"], dict(common, S="minecraft:snowball"))
 
 
 if __name__ == "__main__":
     texs = [cab(), side_neon(), chrome(), neon("neon_pink", PINK), neon("neon_cyan", CYAN), glass(), marquee(), floor_pink(),
             panel("claw_front", claw_front), panel("pusher_front", pusher_front),
             panel("duck_front", duck_front), panel("hoop_front", hoop_front), hoop_back(),
-            panel("mole_front", mole_front), mole_table(), mole_back(), pusher_table(), pusher_back(), frame_gold(), bezel(), speaker(),
+            panel("mole_front", mole_front), mole_table(), mole_back(), panel("skee_front", skee_front), skee_back(), pusher_table(), pusher_back(), frame_gold(), bezel(), speaker(),
             tile("pool_tile", (52, 128, 196), (84, 160, 222), 8), metal_plate(), duck_back(), duck_console(), stripes()]
     white()
     coin_face()
@@ -782,12 +827,14 @@ if __name__ == "__main__":
                    "a_tile": T("pool_tile"), "a_plate": T("pusher_plate"), "a_duck_back": T("duck_back"),
                    "a_duck_console": T("duck_console"), "a_awning": T("awning"),
                    "a_hoop_front": T("hoop_front"), "a_hoop_back": T("hoop_back"),
-                   "a_mole_front": T("mole_front"), "a_mole_table": T("mole_table"), "a_mole_back": T("mole_back")})
+                   "a_mole_front": T("mole_front"), "a_mole_table": T("mole_table"), "a_mole_back": T("mole_back"),
+                   "a_skee_front": T("skee_front"), "a_skee_back": T("skee_back")})
     claw_model()
     pusher_model()
     ducks_model()
     hoop_model()
     mole_model()
+    skee_model()
     recipes()
     if "--preview" in sys.argv:
         out = sys.argv[sys.argv.index("--preview") + 1]

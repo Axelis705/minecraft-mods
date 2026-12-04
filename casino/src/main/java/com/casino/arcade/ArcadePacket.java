@@ -19,6 +19,10 @@ public final class ArcadePacket {
     public static final int MOLE_START = 9;
     public static final int MOLE_AIM = 10;
     public static final int MOLE_WHACK = 11;
+    /** Skee-Ball: empezar; puntería y cuánto jala; rodar (value = puntería (0 a 2000) × 1001 + fuerza (0 a 1000)). */
+    public static final int SKEE_START = 12;
+    public static final int SKEE_AIM = 13;
+    public static final int SKEE_ROLL = 14;
 
     public final int action;
     public final BlockPos pos;
@@ -97,6 +101,21 @@ public final class ArcadePacket {
             case MOLE_WHACK -> {
                 if (a instanceof MoleBE mo) {
                     mo.whack(p, m.value);
+                }
+            }
+            case SKEE_START -> {
+                if (a instanceof SkeeBE sk) {
+                    sk.start(p);
+                }
+            }
+            case SKEE_AIM -> {
+                if (a instanceof SkeeBE sk) {
+                    sk.input(p, m.value);
+                }
+            }
+            case SKEE_ROLL -> {
+                if (a instanceof SkeeBE sk) {
+                    sk.roll(p, m.value);
                 }
             }
             default -> {
