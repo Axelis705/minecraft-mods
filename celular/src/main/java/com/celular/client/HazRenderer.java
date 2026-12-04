@@ -48,8 +48,10 @@ public class HazRenderer extends MundoRenderer<HazEntity, Haz.Foto> {
             for (int k = 0; k < 4; k++) {
                 put(vb, p, v, q + k * 8, light, ov);
             }
-            for (int k = 3; k >= 0; k--) {
-                put(vb, p, v, q + k * 8, light, ov);
+            if (!Draw.LUZ_DOS_CARAS) {
+                for (int k = 3; k >= 0; k--) {
+                    put(vb, p, v, q + k * 8, light, ov);
+                }
             }
         }
     }

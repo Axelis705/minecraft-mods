@@ -1,0 +1,9 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "axelis_core:block/luz"
+      }
+    }
+  ]
+}

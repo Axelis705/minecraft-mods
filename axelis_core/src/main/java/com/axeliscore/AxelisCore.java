@@ -21,12 +21,12 @@ import org.slf4j.Logger;
 public class AxelisCore {
     public static final String MODID = "axelis_core";
     /** Versión del Core (la misma que la del jar). */
-    public static final String VERSION = "1.7.0";
+    public static final String VERSION = "1.8.0";
     /**
      * Nivel de la API: sube cada vez que se agrega algo público. Un mod puede comprobar {@code AxelisCore.API >= n} si necesita algo
      * nuevo (Forge ya se encarga de cargar la versión más alta que haya).
      */
-    public static final int API = 10;
+    public static final int API = 11;
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public AxelisCore(FMLJavaModLoadingContext context) {
@@ -55,7 +55,9 @@ public class AxelisCore {
             com.axeliscore.npc.CoreNpcs.init();
         }
         com.axeliscore.ui.Teclas.nueva(MODID, "diario", 'N', () -> com.axeliscore.ui.ScreenRegistry.open(com.axeliscore.npc.NpcAcciones.DIARIO));
+        com.axeliscore.luz.Luces.init();
         com.axeliscore.registry.CoreEntities.ENTITIES.register(bus);
+        com.axeliscore.registry.CoreBlocks.BLOCKS.register(bus);
         com.axeliscore.registry.CoreItems.ITEMS.register(bus);
         // los objetos con modelo de Blockbench (en 26.x hay que avisarle a Minecraft antes de cargar los modelos)
         com.axeliscore.plat.Net.onClient(com.axeliscore.item.client.ObjetoModelo::registrar);

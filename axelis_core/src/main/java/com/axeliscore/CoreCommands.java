@@ -92,7 +92,7 @@ public final class CoreCommands {
                         .executes(c -> dataTest(c, net.minecraft.commands.arguments.EntityArgument.getPlayers(c, "jugadores"))));
         d.register(Commands.literal("axeliscore").executes(CoreCommands::info).then(galeria).then(criaturas).then(probar).then(ir).then(efecto)
                 .then(datos).then(com.axeliscore.combat.CombateComandos.nodo()).then(com.axeliscore.npc.NpcComandos.nodo())
-                .then(com.axeliscore.anim.mc.EstudioServidor.nodo()).then(vestir()).then(desvestir())
+                .then(com.axeliscore.anim.mc.EstudioServidor.nodo()).then(vestir()).then(desvestir()).then(com.axeliscore.luz.Luces.nodo())
                 .then(Commands.literal("particulas").requires(Plat::isOp).then(Commands.argument("efecto", StringArgumentType.greedyString())
                         .executes(c -> {
                             var s = c.getSource();
@@ -244,6 +244,8 @@ public final class CoreCommands {
                 case "temblor" -> com.axeliscore.fx.Fx.shake(p, 1F, 30);
                 case "destello" -> com.axeliscore.fx.Fx.flash(p, 0xC0FFFFFF, 12);
                 case "vineta" -> com.axeliscore.fx.Fx.vignette(p, 0xB0600000, 40);
+                case "rayos" -> com.axeliscore.fx.Fx.rayos(p, p.getEyePosition().add(p.getLookAngle().multiply(1, 0, 1).normalize().scale(14)).add(0, 5, 0),
+                        0xC0FFE6A8, 120);
                 case "titulo" -> com.axeliscore.fx.Fx.title(p, Component.literal("¡Récord!"), Component.literal("Salmón de 54 cm"), 0xFFD166);
                 case "aviso" -> com.axeliscore.fx.Fx.toast(p, new ItemStack(Items.TROPICAL_FISH), Component.literal("¡Pez nuevo!"),
                         Component.literal("Pez tropical · 31 cm"), 0x7FF0E0);
@@ -260,7 +262,7 @@ public final class CoreCommands {
                             }
                         });
                 default -> {
-                    c.getSource().sendFailure(Component.literal("temblor, destello, vineta, titulo, aviso, dialogo o demo"));
+                    c.getSource().sendFailure(Component.literal("temblor, destello, vineta, rayos, titulo, aviso, dialogo o demo"));
                     return 0;
                 }
             }

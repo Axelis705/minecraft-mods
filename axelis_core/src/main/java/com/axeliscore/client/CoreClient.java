@@ -36,6 +36,7 @@ public final class CoreClient {
         e.registerEntityRenderer(CoreEntities.AVISO.get(), com.axeliscore.combat.client.AvisoRenderer::new);
         e.registerEntityRenderer(CoreEntities.PROYECTIL.get(), com.axeliscore.combat.client.ProyectilRenderer::new);
         e.registerEntityRenderer(CoreEntities.ASIENTO.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        e.registerEntityRenderer(CoreEntities.ESCENA.get(), com.axeliscore.fx.client.EscenaRenderer::new);
     }
 
     /** La ropa del Vestuario encima de los dos modelos de jugador (brazos normales y delgados). */

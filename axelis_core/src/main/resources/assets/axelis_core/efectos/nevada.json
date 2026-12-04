@@ -21,6 +21,20 @@
       "duracion": 60,
       "velocidad": 0.02,
       "hacia": "abajo"
+    },
+    {
+      "particula": "destello",
+      "color": "#E8F6FF",
+      "tam": 0.18,
+      "vida": 20,
+      "brillo": 0.6,
+      "forma": "disco",
+      "radio": 3.5,
+      "alto": 3.0,
+      "cuantas": 14,
+      "duracion": 60,
+      "velocidad": 0.01,
+      "hacia": "abajo"
     }
   ]
 }

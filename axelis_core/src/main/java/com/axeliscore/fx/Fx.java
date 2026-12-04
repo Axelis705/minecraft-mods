@@ -13,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
  * <pre>
  *     Fx.shake(p, 0.8F, 20);                                   // temblor fuerte un segundo
  *     Fx.flash(p, 0xFFFFFFFF, 8);                              // destello blanco
+ *     Fx.rayos(p, portal, 0xB0FFE0A0, 100);                    // rayos de luz desde un punto (1.8)
  *     Fx.title(p, Component.literal("¡Récord!"), Component.literal("42 cm"), 0xFFD166);
  *     Fx.toast(p, new ItemStack(Items.COD), Component.literal("¡Nuevo pez!"), Component.literal("Bacalao"), 0x7FF0E0);
  * </pre>
@@ -48,6 +49,23 @@ public final class Fx {
     /** Bordes oscurecidos (o de un color) que se desvanecen. */
     public static void vignette(ServerPlayer p, int argb, int ticks) {
         CoreNet.NET.toPlayer(p, new CoreNet.FxMsg(VIGNETTE, argb, 1F, ticks));
+    }
+
+    /**
+     * Rayos de luz que salen de un punto del mundo (el brillo de un jefe, un portal, un tesoro, el sol): se ven cuando el jugador tiene
+     * ese punto a la vista y se apagan suave si algo lo tapa. Color ARGB (la opacidad es la fuerza).
+     */
+    public static void rayos(ServerPlayer p, net.minecraft.world.phys.Vec3 pos, int argb, int ticks) {
+        CoreNet.NET.toPlayer(p, new CoreNet.RayosMsg(pos.x, pos.y, pos.z, argb, ticks));
+    }
+
+    /** Rayos de luz para todos los jugadores cerca de un punto. */
+    public static void rayosCerca(net.minecraft.server.level.ServerLevel l, net.minecraft.world.phys.Vec3 pos, double radio, int argb, int ticks) {
+        for (ServerPlayer p : l.players()) {
+            if (p.distanceToSqr(pos) <= radio * radio) {
+                rayos(p, pos, argb, ticks);
+            }
+        }
     }
 
     /** Título grande en el centro con subtítulo (aparece con un salto y se desvanece). */

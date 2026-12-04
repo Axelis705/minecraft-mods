@@ -13,9 +13,20 @@ public final class CoreClientEvents {
         //#if MC >= 26.1
         //$$ ViewportEvent.ComputeCameraAngles.BUS.addListener(CoreClientEvents::onCamera);
         //$$ ViewportEvent.ComputeFov.BUS.addListener(CoreClientEvents::onFov);
+        //$$ net.minecraftforge.event.TickEvent.ClientTickEvent.Post.BUS.addListener(e -> com.axeliscore.fx.client.Brillos.tick());
+        //#elif MC >= 1.21
+        //$$ net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CoreClientEvents::onCamera);
+        //$$ net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CoreClientEvents::onFov);
+        //$$ net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
+        //$$         (net.minecraftforge.event.TickEvent.ClientTickEvent.Post e) -> com.axeliscore.fx.client.Brillos.tick());
         //#else
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CoreClientEvents::onCamera);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CoreClientEvents::onFov);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ClientTickEvent e) -> {
+            if (e.phase == net.minecraftforge.event.TickEvent.Phase.END) {
+                com.axeliscore.fx.client.Brillos.tick();
+            }
+        });
         //#endif
     }
 

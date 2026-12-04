@@ -182,7 +182,7 @@ public final class Haz {
     }
 
     /** Hasta dónde llega la luz y qué caras de bloques ilumina (las que miran hacia la luz y no quedan detrás de otro bloque). */
-    private static void calcular(Level level, Player p, Luz l, int max) {
+    private static void calcular(net.minecraft.client.multiplayer.ClientLevel level, Player p, Luz l, int max) {
         Vec3 o = p.getEyePosition(1F), d = p.getViewVector(1F);
         HitResult hit = level.clip(new ClipContext(o, o.add(d.scale(RANGO)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
         l.caras.clear();
@@ -317,9 +317,8 @@ public final class Haz {
      * Qué tan oscuro está ahí para la linterna (0 = de día al aire libre, la linterna casi no se nota; 1 = de noche o bajo tierra). Se
      * usa la luz del cielo menos lo que la oscurece la hora (el "oscurecimiento del cielo" del cliente no se actualiza solo).
      */
-    static float oscuridad(Level level, BlockPos pos) {
-        long tod = Math.floorMod(level instanceof net.minecraft.client.multiplayer.ClientLevel cl ? WeatherApp.dayTime(cl) : level.getDayTime(),
-                24000L);
+    static float oscuridad(net.minecraft.client.multiplayer.ClientLevel level, BlockPos pos) {
+        long tod = Math.floorMod(WeatherApp.dayTime(level), 24000L);
         double c = Math.cos(((tod / 24000.0) - 0.25) * 2 * Math.PI);
         double day = 0.5 + 2 * Math.max(-0.25, Math.min(0.25, c));
         float lluvia = level.getRainLevel(1F);
@@ -520,7 +519,7 @@ public final class Haz {
         int lados = 16;
         for (int capa = 0; capa < 2; capa++) {
             double ancho = capa == 0 ? 1.0 : 0.42;
-            float fuerza = capa == 0 ? k : k * 1.5F;
+            float fuerza = capa == 0 ? k : k * 1.15F;
             for (int i = 0; i + 1 < ss.size(); i++) {
                 for (int j = 0; j < lados; j++) {
                     double[][] q = new double[4][];
@@ -528,14 +527,15 @@ public final class Haz {
                     for (int v = 0; v < 4; v++) {
                         double s = ss.get(idx[v][0]);
                         double ang = idx[v][1] * Math.PI * 2 / lados;
-                        double r = (0.03 + s * TAN_HAZ) * ancho;
+                        double r = (0.05 + s * TAN_HAZ) * ancho;
                         double nx = b[0].x * Math.cos(ang) + b[1].x * Math.sin(ang), ny = b[0].y * Math.cos(ang) + b[1].y * Math.sin(ang),
                                 nz = b[0].z * Math.cos(ang) + b[1].z * Math.sin(ang);
                         double x = lente.x + a.x * s + nx * r, y = lente.y + a.y * s + ny * r, z = lente.z + a.z * s + nz * r;
                         double tx = cam.x - x, ty = cam.y - y, tz = cam.z - z;
                         double dist = Math.sqrt(tx * tx + ty * ty + tz * tz);
                         double vista = Math.pow(Math.abs((nx * tx + ny * ty + nz * tz) / Math.max(1e-4, dist)), 1.5);
-                        float entra = mia ? suave(s0, s0 + 1.5, s) : suave(0, 0.8, s);
+                        // sale suave de la mano (si no, cerca del celular parecía un rayo láser)
+                        float entra = mia ? suave(s0, s0 + 1.5, s) : capa == 0 ? suave(0, 1.2, s) : suave(0.3, 2.2, s);
                         // cerca de la superficie que alumbra se apaga un poquito (ahí manda el círculo de luz)
                         float sale = pega ? 1F - 0.4F * suave(largo - 1.2, largo, s) : 1F - suave(largo * 0.6, largo, s);
                         double cae = 1 / (1 + 0.08 * s + 0.003 * s * s);

@@ -66,6 +66,11 @@ public final class CoreEntities {
                     MobCategory.MISC).sized(0.2F, 0.2F).clientTrackingRange(8).updateInterval(20)));
     // (sin noSave: desde 1.21.x el servidor no deja montar entidades que no se guardan; el asiento se borra solo al quedar vacío)
 
+    /** Marca invisible que solo existe en cada cliente: dibuja las partículas que brillan y el resplandor de las luces (nunca en el servidor). */
+    public static final RegistryObject<EntityType<com.axeliscore.fx.Escena>> ESCENA = ENTITIES.register("escena",
+            () -> Reg.entity(AxelisCore.MODID, "escena", EntityType.Builder.<com.axeliscore.fx.Escena>of(com.axeliscore.fx.Escena::new,
+                    MobCategory.MISC).sized(0.1F, 0.1F).clientTrackingRange(4).noSave().noSummon()));
+
     private CoreEntities() {
     }
 

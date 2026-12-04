@@ -42,7 +42,8 @@ import java.util.stream.Collectors;
  * </pre>
  * Partículas: polvo, brillo, chispa, fuego, fuego_alma, humo, humo_grande, nube, explosion, critico, magia, encantar, portal, nota,
  * corazon, feliz, enojado, burbuja, nieve, ceniza, hoja, totem, vara (end_rod), tinta, salpicar, lava, sculk, cera, y cualquier
- * "minecraft:..." sencilla.
+ * "minecraft:..." sencilla. Desde 1.8 también las del Core que brillan de verdad ({@link Brillos}): luz, fuego_luz, chispa_luz,
+ * destello, onda, onda_suelo, rayo y humo_suave, con "color", "color2", "tam", "tam2", "vida", "gravedad", "friccion" y "brillo".
  */
 public final class EfectosCliente {
     /** Una capa en marcha. */
@@ -207,9 +208,13 @@ public final class EfectosCliente {
         }
         // cuántas deberían llevarse en esta ronda
         int debe = duracion <= 0 ? cuantas : (int) Math.min(cuantas, (enRonda + 1) * cuantas / (duracion + 1));
-        ParticleOptions p = particula(s(c, "particula", "vara"), c);
+        String nombre = s(c, "particula", "vara");
+        int propia = Brillos.tipo(nombre);
+        ParticleOptions p = propia >= 0 ? null : particula(nombre, c);
         for (; a.hechas < debe; a.hechas++) {
-            if (p != null) {
+            if (propia >= 0) {
+                unaPropia(a, propia, a.hechas, cuantas);
+            } else if (p != null) {
                 una(mc, a, p, a.hechas, cuantas);
             }
         }
@@ -221,8 +226,53 @@ public final class EfectosCliente {
         return true;
     }
 
-    /** Una partícula de la capa (la número k de n). */
+    /** Una partícula de Minecraft de la capa (la número k de n). */
     private static void una(Minecraft mc, Activo a, ParticleOptions p, int k, int n) {
+        double[] l = lugar(a, k, n);
+        mc.level.addParticle(p, l[0], l[1], l[2], l[3], l[4], l[5]);
+    }
+
+    /** Una partícula del Core que brilla ({@link Brillos}): color, color2, tam, tam2, vida, gravedad, friccion y brillo del JSON. */
+    private static void unaPropia(Activo a, int tipo, int k, int n) {
+        JsonObject c = a.capa;
+        double[] l = lugar(a, k, n);
+        float esc = Math.max(0.2F, a.escala);
+        // valores de fábrica de cada tipo
+        float tam, tam2, grav, fric, brillo;
+        int vida, gris = 0xFFFFFF;
+        switch (tipo) {
+            case Brillos.FUEGO -> {
+                tam = 0.35F; tam2 = 0.08F; vida = 16; grav = -0.004F; fric = 0.94F; brillo = 1F; gris = 0xFFB040;
+            }
+            case Brillos.CHISPA -> {
+                tam = 0.12F; tam2 = 0.12F; vida = 18; grav = 0.03F; fric = 0.96F; brillo = 1F; gris = 0xFFE7A0;
+            }
+            case Brillos.DESTELLO -> {
+                tam = 0.45F; tam2 = 0.45F; vida = 12; grav = 0F; fric = 0.9F; brillo = 1F;
+            }
+            case Brillos.ONDA, Brillos.ONDA_SUELO -> {
+                tam = 0.2F; tam2 = 2.5F; vida = 12; grav = 0F; fric = 1F; brillo = 0.8F;
+            }
+            case Brillos.RAYO -> {
+                tam = 0.4F; tam2 = 3F; vida = 20; grav = 0F; fric = 1F; brillo = 0.7F;
+            }
+            case Brillos.HUMO -> {
+                tam = 0.5F; tam2 = 1.4F; vida = 40; grav = -0.004F; fric = 0.95F; brillo = 0.5F; gris = 0x8A8A8A;
+            }
+            default -> {
+                tam = 0.5F; tam2 = 0.2F; vida = 14; grav = 0F; fric = 0.92F; brillo = 0.9F;
+            }
+        }
+        int c1 = color(c, "color", gris), c2 = c != null && c.has("color2") ? color(c, "color2", c1) : c1;
+        tam = f(c, "tam", tam) * esc;
+        tam2 = (c != null && c.has("tam2") ? f(c, "tam2", tam2) : tipo == Brillos.CHISPA || tipo == Brillos.DESTELLO ? tam / esc : tam2) * esc;
+        vida = i(c, "vida", vida) + R.nextInt(Math.max(1, vida / 4));
+        Brillos.add(tipo, l[0], l[1], l[2], l[3], l[4], l[5], c1, c2, tam, tam2, vida, f(c, "gravedad", grav), f(c, "friccion", fric),
+                f(c, "brillo", brillo));
+    }
+
+    /** Dónde sale la partícula k de n y con qué velocidad: {x, y, z, vx, vy, vz}. */
+    private static double[] lugar(Activo a, int k, int n) {
         JsonObject c = a.capa;
         float esc = a.escala;
         double radio = f(c, "radio", 0.5F) * esc, alto = f(c, "alto", 0) * esc, vel = f(c, "velocidad", 0.05F) * esc;
@@ -327,8 +377,8 @@ public final class EfectosCliente {
             }
         }
         double jit = f(c, "dispersion", 0.02F);
-        mc.level.addParticle(p, a.pos.x + x + R.nextGaussian() * jit, a.pos.y + y + R.nextGaussian() * jit, a.pos.z + z + R.nextGaussian() * jit,
-                vx, vy, vz);
+        return new double[] {a.pos.x + x + R.nextGaussian() * jit, a.pos.y + y + R.nextGaussian() * jit, a.pos.z + z + R.nextGaussian() * jit,
+                vx, vy, vz};
     }
 
     private static Vec3 desviar(Vec3 d, double ab) {

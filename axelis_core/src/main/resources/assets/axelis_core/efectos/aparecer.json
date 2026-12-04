@@ -4,45 +4,78 @@
   "tono": 1.0,
   "capas": [
     {
-      "particula": "nube",
+      "particula": "rayo",
+      "color": "#8FE0FF",
+      "color2": "#FFFFFF",
+      "tam": 1.4,
+      "tam2": 3.2,
+      "vida": 18,
+      "brillo": 0.9,
+      "forma": "punto",
+      "cuantas": 1,
+      "velocidad": 0
+    },
+    {
+      "particula": "onda_suelo",
+      "color": "#5FD0FF",
+      "tam": 0.2,
+      "tam2": 2.4,
+      "vida": 14,
+      "brillo": 0.9,
+      "forma": "punto",
+      "cuantas": 1,
+      "velocidad": 0
+    },
+    {
+      "particula": "luz",
+      "color": "#5FD0FF",
+      "color2": "#FFFFFF",
+      "tam": 0.25,
+      "tam2": 0.1,
+      "vida": 16,
+      "forma": "espiral",
+      "radio": 0.9,
+      "alto": 2.2,
+      "vueltas": 3,
+      "cuantas": 40,
+      "duracion": 10,
+      "velocidad": 0,
+      "hacia": "nada"
+    },
+    {
+      "particula": "humo_suave",
+      "color": "#B0C8D8",
+      "tam": 0.7,
+      "tam2": 1.8,
+      "vida": 30,
+      "brillo": 0.4,
       "forma": "anillo",
       "radio": 0.5,
-      "cuantas": 24,
-      "velocidad": 0.18,
+      "cuantas": 12,
+      "velocidad": 0.12,
       "hacia": "afuera"
+    },
+    {
+      "particula": "destello",
+      "color": "#FFFFFF",
+      "tam": 0.45,
+      "vida": 12,
+      "forma": "columna",
+      "radio": 0.5,
+      "alto": 2.0,
+      "cuantas": 8,
+      "velocidad": 0,
+      "hacia": "nada",
+      "retraso": 6
     },
     {
       "particula": "portal",
       "forma": "columna",
       "radio": 0.6,
       "alto": 2.0,
-      "cuantas": 60,
+      "cuantas": 40,
       "velocidad": 0.4,
       "hacia": "adentro"
-    },
-    {
-      "particula": "polvo",
-      "color": "#5FD0FF",
-      "color2": "#FFFFFF",
-      "tam": 1.2,
-      "forma": "espiral",
-      "radio": 0.9,
-      "alto": 2.2,
-      "vueltas": 3,
-      "cuantas": 50,
-      "duracion": 10,
-      "velocidad": 0,
-      "hacia": "nada"
-    },
-    {
-      "particula": "vara",
-      "forma": "columna",
-      "radio": 0.3,
-      "alto": 2.0,
-      "cuantas": 6,
-      "velocidad": 0.05,
-      "hacia": "arriba",
-      "retraso": 8
     }
   ]
 }

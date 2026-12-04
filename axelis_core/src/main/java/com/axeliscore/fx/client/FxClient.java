@@ -14,7 +14,87 @@ public final class FxClient {
     private static long flashStart, flashEnd, vigStart, vigEnd, titleStart, titleEnd;
     private static Component title = Component.empty(), sub = Component.empty();
 
+    private static final net.minecraft.resources.ResourceLocation VINETA = com.axeliscore.plat.Ids.core("textures/fx/vineta.png");
+    private static final net.minecraft.resources.ResourceLocation DESTELLO = com.axeliscore.plat.Ids.core("textures/fx/destello_pantalla.png");
+    private static final net.minecraft.resources.ResourceLocation RAYOS = com.axeliscore.plat.Ids.core("textures/fx/rayos.png");
+    private static final net.minecraft.resources.ResourceLocation LUZ = com.axeliscore.plat.Ids.core("textures/fx/luz.png");
+
+    /** Rayos de luz que salen de un punto del mundo. */
+    private static final class Rayo {
+        double x, y, z;
+        int color;
+        long start, end;
+        float vis = -1;
+    }
+
+    private static final java.util.List<Rayo> RAYITOS = new java.util.ArrayList<>();
+    /** Para las pruebas: rayos que se dibujaron en el último cuadro. */
+    public static int rayosVistos;
+
     private FxClient() {
+    }
+
+    /** Rayos de luz desde un punto del mundo (el sol de un jefe, un portal, un tesoro): se ven cuando el punto está a la vista. */
+    public static void rayos(double x, double y, double z, int argb, int ticks) {
+        Rayo r = new Rayo();
+        r.x = x;
+        r.y = y;
+        r.z = z;
+        r.color = argb;
+        r.start = System.currentTimeMillis();
+        r.end = r.start + ticks * 50L;
+        RAYITOS.add(r);
+        if (RAYITOS.size() > 8) {
+            RAYITOS.remove(0);
+        }
+    }
+
+    private static void rayos(G g, int w, int h, long now) {
+        RAYITOS.removeIf(r -> now >= r.end);
+        int n = 0;
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+        for (Rayo r : RAYITOS) {
+            float[] p = com.axeliscore.combat.client.Proyeccion.aPantalla(r.x, r.y, r.z, w, h);
+            // ¿se ve el punto? (si algo lo tapa, los rayos se apagan suave)
+            boolean ve = p != null && p[0] > -w * 0.3F && p[0] < w * 1.3F && p[1] > -h * 0.3F && p[1] < h * 1.3F;
+            if (ve && mc.level != null && mc.player != null) {
+                net.minecraft.world.phys.Vec3 cam = com.axeliscore.plat.client.Draw.camPos(), to = new net.minecraft.world.phys.Vec3(r.x, r.y, r.z);
+                var hit = mc.level.clip(new net.minecraft.world.level.ClipContext(cam, to, net.minecraft.world.level.ClipContext.Block.VISUAL,
+                        net.minecraft.world.level.ClipContext.Fluid.NONE, mc.player));
+                ve = hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK || hit.getLocation().distanceToSqr(to) < 1.5;
+            }
+            float quiere = ve ? 1F : 0F;
+            r.vis = r.vis < 0 ? quiere : r.vis + (quiere - r.vis) * 0.12F;
+            if (p == null || r.vis < 0.01F) {
+                continue;
+            }
+            float t = (now - r.start) / (float) Math.max(1, r.end - r.start);
+            float vida = Math.min(1F, (now - r.start) / 350F) * (1 - suave(0.7F, 1F, t));
+            // más fuerte cuando el punto está cerca del centro de la pantalla
+            float dx = (p[0] - w / 2F) / (w / 2F), dy = (p[1] - h / 2F) / (h / 2F);
+            float centro = 1 - Math.min(1F, (float) Math.sqrt(dx * dx + dy * dy) * 0.55F);
+            float a0 = (r.color >>> 24) == 0 ? 0.6F : (r.color >>> 24) / 255F;
+            float a = a0 * vida * r.vis * (0.45F + 0.55F * centro);
+            int size = (int) (Math.max(w, h) * 1.25F);
+            float giro = (float) ((now % 120_000L) / 1000.0 * 0.05);
+            g.push();
+            g.translate(p[0], p[1], 0);
+            g.rotate(giro);
+            g.blitTint(RAYOS, -size / 2, -size / 2, size, size, 0, 0, 256, 256, 256, 256, Ui.alpha(r.color | 0xFF000000, a * 0.75F));
+            g.rotate(-giro * 2.3F);
+            int s2 = (int) (size * 0.7F);
+            g.blitTint(RAYOS, -s2 / 2, -s2 / 2, s2, s2, 0, 0, 256, 256, 256, 256, Ui.alpha(r.color | 0xFF000000, a * 0.45F));
+            g.pop();
+            int s3 = (int) (Math.min(w, h) * 0.45F);
+            g.blitTint(LUZ, (int) p[0] - s3 / 2, (int) p[1] - s3 / 2, s3, s3, 0, 0, 64, 64, 64, 64, Ui.alpha(0xFFFFFFFF, a * 0.8F));
+            n++;
+        }
+        rayosVistos = n;
+    }
+
+    private static float suave(float a, float b, float x) {
+        float k = Math.max(0F, Math.min(1F, (x - a) / (b - a)));
+        return k * k * (3 - 2 * k);
     }
 
     public static void fx(int kind, int color, float strength, int ticks) {
@@ -61,15 +141,29 @@ public final class FxClient {
         return shake * k * k;
     }
 
-    /** Giro extra de la cámara {yaw, pitch, roll} en grados (lo pide el evento de la cámara cada cuadro). */
+    /**
+     * Giro extra de la cámara {yaw, pitch, roll} en grados (lo pide el evento de la cámara cada cuadro). Es un temblor "de cine": ruido
+     * suave (no un zigzag), un golpe más fuerte al empezar y que se calma poco a poco; los temblores largos son más lentos (retumban) y
+     * los cortos más rápidos (golpe).
+     */
     public static float[] cameraShake() {
         float s = currentShake();
         if (s <= 0.001F) {
             return null;
         }
-        double t = System.currentTimeMillis() / 1000.0;
-        return new float[] {(float) (Math.sin(t * 47) * 1.6 + Math.sin(t * 91) * 0.7) * s, (float) (Math.sin(t * 53 + 1) * 1.4 + Math.sin(t * 83) * 0.6) * s,
-                (float) Math.sin(t * 37 + 2) * 1.2F * s};
+        long now = System.currentTimeMillis();
+        double t = (now - shakeStart) / 1000.0;
+        double largo = Math.max(0.05, (shakeEnd - shakeStart) / 1000.0);
+        double vel = 1.0 + 1.4 * Math.max(0, 1 - largo / 2.0);          // 1 (retumbo) .. 2.4 (golpe)
+        double golpe = 1 + 0.8 * Math.exp(-t * 14);                    // el primer instante pega más
+        double k = s * golpe;
+        return new float[] {(float) (ruido(t * vel, 0) * 2.3 * k), (float) (ruido(t * vel, 1) * 1.9 * k), (float) (ruido(t * vel, 2) * 1.5 * k)};
+    }
+
+    /** Ruido suave entre -1 y 1 (suma de ondas que no se repiten). */
+    private static double ruido(double t, int canal) {
+        double a = canal * 1.7 + shakeStart % 997 * 0.01;
+        return (Math.sin(t * 9.3 + a) * 0.5 + Math.sin(t * 17.1 + a * 2.3) * 0.3 + Math.sin(t * 31.7 + a * 3.1) * 0.2);
     }
 
     /** Dibuja destello, viñeta, título y avisos encima de todo. */
@@ -77,22 +171,27 @@ public final class FxClient {
         com.axeliscore.ui.client.LookInfo.render(g, w, h);
         Hud.renderAll(g, w, h);
         long now = System.currentTimeMillis();
+        rayos(g, w, h, now);
         if (now < vigEnd) {
-            float k = 1 - (now - vigStart) / (float) Math.max(1, vigEnd - vigStart);
-            int c = Ui.alpha(vigColor | 0xFF000000, k * ((vigColor >>> 24) / 255F == 0 ? 0.7F : (vigColor >>> 24) / 255F));
-            int band = Math.max(20, h / 5);
-            g.fillGradient(0, 0, w, band, c, c & 0xFFFFFF);
-            g.fillGradient(0, h - band, w, h, c & 0xFFFFFF, c);
-            for (int i = 0; i < band; i += 2) {
-                int a = Ui.alpha(c, 1 - i / (float) band);
-                g.fill(i, 0, i + 2, h, a);
-                g.fill(w - i - 2, 0, w - i, h, a);
-            }
+            // orillas con degradado suave del color (entra rápido, late un poquito y se va despacio)
+            float t = (now - vigStart) / (float) Math.max(1, vigEnd - vigStart);
+            float entra = Math.min(1F, (now - vigStart) / 150F);
+            float k = entra * (1 - suave(0.55F, 1F, t)) * (1 + 0.06F * (float) Math.sin(t * 7.5F));
+            float a0 = (vigColor >>> 24) == 0 ? 0.75F : (vigColor >>> 24) / 255F;
+            int c = Ui.alpha(vigColor | 0xFF000000, Math.min(1F, a0 * k));
+            int mx = w / 16, my = h / 16;
+            g.blitTint(VINETA, -mx, -my, w + mx * 2, h + my * 2, 0, 0, 128, 128, 128, 128, c);
         }
         if (now < flashEnd) {
-            float k = 1 - (now - flashStart) / (float) Math.max(1, flashEnd - flashStart);
+            // destello: sube en un instante y se apaga como una luz de verdad (rápido al principio, lento al final); el centro más fuerte
+            float t = (now - flashStart) / (float) Math.max(1, flashEnd - flashStart);
+            float sube = Math.min(1F, (now - flashStart) / 45F);
+            float k = sube * (float) Math.exp(-t * 3.6) * (1 - t * t);
             float a0 = (flashColor >>> 24) == 0 ? 0.85F : (flashColor >>> 24) / 255F;
-            g.fill(0, 0, w, h, Ui.alpha(flashColor | 0xFF000000, a0 * k * k));
+            g.blitTint(DESTELLO, 0, 0, w, h, 0, 0, 128, 128, 128, 128, Ui.alpha(flashColor | 0xFF000000, Math.min(1F, a0 * k * 1.1F)));
+            // resplandor que se queda un poquito más
+            float k2 = sube * (float) Math.exp(-t * 1.6) * (1 - t);
+            g.fill(0, 0, w, h, Ui.alpha(flashColor | 0xFF000000, a0 * k2 * 0.18F));
         }
         if (now < titleEnd) {
             float age = (now - titleStart) / 1000F;

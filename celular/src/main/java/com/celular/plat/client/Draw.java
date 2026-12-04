@@ -45,9 +45,9 @@ public final class Draw {
     //$$     batches.clear();
     //$$ }
     //$$
-    //$$ /** Luz que se suma (sin sombra, brilla en la oscuridad). */
+    //$$ /** Luz que se suma (brilla en la oscuridad). Desde 1.21.2 los "ojos" ya no suman: se usa el brillo del creeper cargado. */
     //$$ public VB glow(ResourceLocation tex) {
-    //$$     return rec(RenderTypes.eyes(tex));
+    //$$     return rec(RenderTypes.energySwirl(tex, 0F, 0F));
     //$$ }
     //#else
     private final MultiBufferSource buf;
@@ -59,11 +59,26 @@ public final class Draw {
     public void flush() {
     }
 
-    /** Luz que se suma (sin sombra, brilla en la oscuridad). OJO: pedir el pincel justo antes de usarlo (Minecraft termina el anterior). */
+    /**
+     * Luz que se suma (brilla en la oscuridad). Hasta 1.21.1 con los "ojos"; desde 1.21.2 los ojos ya no suman (se veía negro) y se usa
+     * el brillo del creeper cargado. OJO: pedir el pincel justo antes de usarlo (Minecraft termina el anterior).
+     */
     public VB glow(ResourceLocation tex) {
+        //#if MC >= 1.21.2
+        //$$ return new VB(buf.getBuffer(RenderType.energySwirl(tex, 0F, 0F)));
+        //#else
         return new VB(buf.getBuffer(RenderType.eyes(tex)));
+        //#endif
     }
     //#endif
+
+    /** ¿El pincel de luz dibuja las dos caras? (el del creeper sí: entonces no hay que repetir cada cuadrito al revés). */
+    public static final boolean LUZ_DOS_CARAS =
+            //#if MC >= 1.21.2
+            //$$ true;
+            //#else
+            false;
+            //#endif
 
     /** Giro de la cámara (para cosas que siempre miran al jugador). */
     public static org.joml.Quaternionf camRot() {

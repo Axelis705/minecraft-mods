@@ -12,7 +12,7 @@ import java.util.List;
  * Mensajes del propio Core (efectos de pantalla, avisos, títulos y diálogos). Cada mod tiene su propio canal con {@link Net}.
  */
 public final class CoreNet {
-    public static final Net NET = new Net(AxelisCore.MODID, "main", 1);
+    public static final Net NET = new Net(AxelisCore.MODID, "main", 2);
 
     private CoreNet() {
     }
@@ -163,6 +163,21 @@ public final class CoreNet {
         }
     }
 
+    /** Rayos de luz desde un punto del mundo ({@link com.axeliscore.fx.Fx#rayos}). */
+    public record RayosMsg(double x, double y, double z, int color, int ticks) {
+        void write(FriendlyByteBuf b) {
+            b.writeDouble(x);
+            b.writeDouble(y);
+            b.writeDouble(z);
+            b.writeInt(color);
+            b.writeVarInt(ticks);
+        }
+
+        static RayosMsg read(FriendlyByteBuf b) {
+            return new RayosMsg(b.readDouble(), b.readDouble(), b.readDouble(), b.readInt(), b.readVarInt());
+        }
+    }
+
     /** Un efecto de partículas ({@link com.axeliscore.fx.Efectos}): en un punto o en un hueso de una entidad (ent >= 0). */
     public record EfectoMsg(String id, double x, double y, double z, float dx, float dy, float dz, float escala, int ent, String hueso) {
         void write(FriendlyByteBuf b) {
@@ -204,6 +219,7 @@ public final class CoreNet {
         });
         NET.register(EstadosMsg.class, EstadosMsg::write, EstadosMsg::read, (m, sender) -> Net.onClient(() -> ClientSide.estados(m)));
         NET.register(EfectoMsg.class, EfectoMsg::write, EfectoMsg::read, (m, sender) -> Net.onClient(() -> ClientSide.efecto(m)));
+        NET.register(RayosMsg.class, RayosMsg::write, RayosMsg::read, (m, sender) -> Net.onClient(() -> ClientSide.rayos(m)));
         NET.done();
     }
 
@@ -215,6 +231,10 @@ public final class CoreNet {
 
         static void title(TitleMsg m) {
             com.axeliscore.fx.client.FxClient.title(Txt.unpack(m.title()), Txt.unpack(m.sub()), m.color(), m.ticks());
+        }
+
+        static void rayos(RayosMsg m) {
+            com.axeliscore.fx.client.FxClient.rayos(m.x(), m.y(), m.z(), m.color(), m.ticks());
         }
 
         static void efecto(EfectoMsg m) {
