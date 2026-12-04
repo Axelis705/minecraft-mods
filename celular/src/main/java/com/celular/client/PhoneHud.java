@@ -142,6 +142,7 @@ public final class PhoneHud {
         keys(mc);
         Music.frame();
         Actividad.frame(mc);
+        PcMusica.frame(mc);
         CompassApp.watchDeath();
         CallState st = ClientHooks.call;
         // tono de "está sonando" para quien llama

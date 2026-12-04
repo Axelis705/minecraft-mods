@@ -798,6 +798,15 @@ public final class Letras {
         return s == null && p == null ? null : new String[]{s, p};
     }
 
+    /** Lee un JSON (objetos como Map, listas como List, números como Double); null si no se entiende. */
+    public static Object json(String s) {
+        try {
+            return Json.parse(s);
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
     // ------------------------------------------------------------------ un lector de JSON pequeño (sin Gson, para las pruebas)
 
     static final class Json {

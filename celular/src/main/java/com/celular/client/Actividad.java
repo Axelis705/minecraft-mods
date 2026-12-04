@@ -67,6 +67,7 @@ public final class Actividad {
         if (p == null || mc.level == null || mc.getConnection() == null) {
             return;
         }
+        Prefs.load();
         Diario d = diario();
         long now = System.currentTimeMillis();
         // minutos activos: una vez por tick del juego
@@ -76,7 +77,7 @@ public final class Actividad {
             lastGt = gt;
             double dx = p.getX() - p.xo, dy = p.getY() - p.yo, dz = p.getZ() - p.zo;
             boolean mueve = !p.isPassenger() && dx * dx + dz * dz + dy * dy * 0.5 > 0.0016;
-            if (mueve || p.swinging) {
+            if (mueve || mc.options.keyAttack.isDown()) {
                 activos += (int) dt;
             }
         }

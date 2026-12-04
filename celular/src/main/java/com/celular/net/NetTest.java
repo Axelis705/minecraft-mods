@@ -76,6 +76,14 @@ public final class NetTest {
                     && sp2.playing && sp2.block == 123456789L && off2.song == null && off2.block == RadioNet.SpeakerState.NO_BLOCK
                     && b.readableBytes() == 0 && b2.readableBytes() == 0);
 
+            String largo = "x".repeat(200);
+            PcNet.State pc = new PcNet.State(u, "Axelis", new PcNet.Now(true, "Canción ñ " + largo, "Artista", "Spotify", 215000, 61000, true));
+            b = buf(pc::write);
+            PcNet.State pc2 = PcNet.State.read(b);
+            bad += check(log, "musica_pc", pc2.owner.equals(u) && pc2.name.equals("Axelis") && pc2.now.on && pc2.now.playing
+                    && pc2.now.title.startsWith("Canción ñ") && pc2.now.title.length() == 120 && pc2.now.durMs == 215000
+                    && pc2.now.posMs == 61000 && pc2.now.app.equals("Spotify") && b.readableBytes() == 0);
+
             byte[] data = new byte[RadioNet.DOWN_CHUNK];
             data[0] = 1;
             data[data.length - 1] = 2;

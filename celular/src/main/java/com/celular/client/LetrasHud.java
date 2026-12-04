@@ -202,8 +202,47 @@ public final class LetrasHud {
                 out.add(f);
             }
         }
+        // lo que suena en mi PC (Spotify u otro reproductor), si no estoy oyendo mis canciones del celular
+        if (Prefs.lyricsMine && !MusicPlayer.playing && PcMusica.sonando()) {
+            Letras.Pedido pp = PcMusica.pedido();
+            Letras.internet = Prefs.lyricsNet;
+            Letra l = pp == null ? null : Letras.get(pp);
+            if (l != null) {
+                Fuente f = new Fuente();
+                f.letra = l;
+                f.seg = PcMusica.segundos();
+                f.mia = true;
+                f.hue = Math.floorMod(pp.titulo.hashCode(), 360);
+                f.clave = "mia-pc";
+                f.entity = mc.player;
+                out.add(f);
+            }
+        }
         if (Prefs.lyricsOthers) {
             Letras.internet = Prefs.lyricsNet;
+            // lo que escuchan los demás en su PC (si lo comparten)
+            for (PcMusica.Otro o : PcMusica.OTROS.values()) {
+                if (!o.st.now.playing) {
+                    continue;
+                }
+                Entity who = mc.level.getPlayerByUUID(o.st.owner);
+                if (who == null || who.distanceTo(mc.player) > 24) {
+                    continue;
+                }
+                Letra l = Letras.get(PcMusica.pedido(o.st.now.title, o.st.now.artist, o.st.now.durMs / 1000));
+                if (l == null) {
+                    continue;
+                }
+                Fuente f = new Fuente();
+                f.letra = l;
+                f.seg = o.segundos();
+                f.entity = who;
+                f.quien = o.st.name;
+                f.oir = 24;
+                f.hue = Math.floorMod(o.st.now.title.hashCode(), 360);
+                f.clave = "pc:" + o.st.name;
+                out.add(f);
+            }
             for (Radio.Oido o : Radio.oidos(mc)) {
                 Letra l = Letras.get(pedido(o.song));
                 if (l == null) {
@@ -262,12 +301,52 @@ public final class LetrasHud {
         return c[0];
     }
 
+    /** Arriba de la cabeza de quien comparte lo que escucha en su PC: "♪ Canción · Artista". */
+    private static void chips(G g, Minecraft mc, float pt) {
+        Font font = mc.font;
+        for (PcMusica.Otro o : PcMusica.OTROS.values()) {
+            Entity who = mc.level.getPlayerByUUID(o.st.owner);
+            if (who == null || who == mc.player || !(who instanceof net.minecraft.world.entity.LivingEntity le)) {
+                continue;
+            }
+            double dist = who.distanceTo(mc.player);
+            if (dist > 32 || !mc.player.hasLineOfSight(le)) {
+                continue;
+            }
+            Vec3 p = pos(who, pt).add(0, who.getBbHeight() + 0.95, 0);
+            float[] sp = proyectar(p);
+            if (sp == null) {
+                continue;
+            }
+            String t = o.st.now.title + (o.st.now.artist.isEmpty() ? "" : " · " + o.st.now.artist);
+            t = D.cut(font, t, 150);
+            float sc = (float) Mth.clamp(6.0 / Math.max(1.0, sp[2]), 0.45, 1.0);
+            float a = (float) Mth.clamp((32 - dist) / 6.0, 0, 1) * (o.st.now.playing ? 1F : 0.6F);
+            if (a < 0.05F) {
+                continue;
+            }
+            int w = font.width(t) + 16;
+            g.push();
+            g.translate(sp[0], sp[1], 0);
+            g.scale(sc, sc, 1F);
+            D.rr(g, -w / 2, -6, w / 2, 7, 6, D.alpha(0xD0101014, a));
+            int hue = Math.floorMod(o.st.now.title.hashCode(), 360);
+            D.icon(g, D.NOTE, -w / 2 + 3, -4, 9, D.alpha(D.hsv(hue, 0.55F, 1F), a));
+            g.drawString(font, t, -w / 2 + 13, -3, D.alpha(0xFFFFFFFF, a), false);
+            g.pop();
+        }
+    }
+
     public static void render(G g, int sw, int sh) {
         Minecraft mc = Minecraft.getInstance();
         palabras = 0;
         linea = "";
         if (mc.player == null || mc.level == null) {
             return;
+        }
+        if (!PcMusica.OTROS.isEmpty()) {
+            vista(mc, sw, sh);
+            chips(g, mc, pt(mc));
         }
         List<Fuente> fs = fuentes(mc);
         if (fs.isEmpty()) {

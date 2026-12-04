@@ -348,6 +348,9 @@ public final class AutoTest {
         });
         add("letras (de otro, comprobar)", 300, () -> check(LetrasHud.palabras > 0, "letras alrededor del otro jugador (" + LetrasHud.palabras + ")"));
         photo("9_letras_de_otro", 200, () -> { });
+        // lo que escucha otro jugador en su PC (Spotify): la canción arriba de su cabeza
+        photo("9_pc_cancion_del_otro", 800, () -> PcMusica.otro(new com.celular.net.PcNet.State(fake.getUUID(), "Odette",
+                new com.celular.net.PcNet.Now(true, "Canción de prueba", "Artista Inventado", "Spotify", 200_000, 30_000, true))));
         add("letras (fin)", 300, () -> {
             LetrasHud.debugOtro = null;
             LetrasHud.debugLetraOtro = null;
@@ -374,6 +377,44 @@ public final class AutoTest {
                 && ps.boxValue().length() > 0, "la caja de búsqueda trae el nombre de la canción (" + (ClientHooks.screen() instanceof PhoneScreen ps
                 ? ps.boxValue() : "") + ")"));
         add("cerrar música", 600, AutoTest::close);
+        // ---- la música de la PC (como si fuera Windows con Spotify sonando; en la nube no hay Spotify)
+        add("pc (preparar)", 600, () -> {
+            PcMusica.prueba = true;
+            Prefs.pcMusic = true;
+            PcMusica.Ahora a = new PcMusica.Ahora();
+            a.has = true;
+            a.app = "Spotify.exe";
+            a.title = "Canción de prueba";
+            a.artist = "Artista Inventado";
+            a.status = 4;
+            a.dur = 200_000;
+            a.pos = 12_500;
+            a.upd = System.currentTimeMillis();
+            PcMusica.ahora = a;
+            com.celular.music.Letras.Pedido pp = PcMusica.pedido();
+            check(pp != null, "la canción de la PC tiene pedido de letra");
+            if (pp != null) {
+                com.celular.music.Letras.elegir(pp, new com.celular.music.Letras.Opcion(a.title, a.artist, "", 200, "[00:05.00]Primera línea de prueba\n"
+                        + "[00:10.00]Esta es la que suena ahora\n[00:20.00]Y esta viene después\n[00:30.00]La última línea", null));
+            }
+            MusicApp.tab = 3;
+        });
+        photo("9_pc_pestana", 1800, () -> ClientHooks.open(new PhoneScreen(0, "music")));
+        photo("9_pc_letra", 900, () -> {
+            if (ClientHooks.screen() instanceof PhoneScreen ps && ps.app instanceof MusicApp m) {
+                m.testPc();
+            }
+        });
+        add("pc (comprobar)", 200, () -> check(PcMusica.sonando() && PcMusica.segundos() > 12, "la canción de la PC avanza sola ("
+                + PcMusica.segundos() + " s)"));
+        add("pc (fin)", 600, () -> {
+            close();
+            PcMusica.prueba = false;
+            PcMusica.ahora = null;
+            PcMusica.OTROS.clear();
+            Prefs.pcMusic = false;
+            MusicApp.tab = 0;
+        });
         // ---- Actividad: las estadísticas llegan del servidor y la app con datos de prueba (hoy, la semana y los logros)
         add("actividad (estadísticas)", 300, () -> check(Actividad.diario().listo(), "llegan las estadísticas del servidor a la app de Actividad"));
         add("actividad (datos de prueba)", 300, () -> {

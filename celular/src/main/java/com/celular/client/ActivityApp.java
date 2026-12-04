@@ -147,7 +147,7 @@ final class ActivityApp extends App {
         for (int i = 0; i < 3; i++) {
             int rowY = y + i * 14;
             D.circle(g, s.dx0 + 10, rowY + 5, 3, RING[i]);
-            String label = Component.translatable("celular.activity." + RING_KEY[i]).getString();
+            String label = Component.translatable("celular.activity.ring_" + RING_KEY[i]).getString();
             small(g, D.cut(f, label, (int) ((s.dw() - 70) / 0.75F)), s.dx0 + 16, rowY + 2, 0xFFFFFFFF, 0.75F);
             if (editing) {
                 int bx = s.dx1 - 52;
@@ -231,7 +231,7 @@ final class ActivityApp extends App {
             int sx = x0 + i * w, ex = i == 2 ? x1 : sx + w;
             boolean sel = metric == i;
             D.rr(g, sx + 1, y, ex - 1, y + 12, 6, sel ? RING[i] : 0xFF1C1C1E);
-            String t = D.cut(f, Component.translatable("celular.activity." + RING_KEY[i]).getString(), (int) ((ex - sx - 6) / 0.65F));
+            String t = D.cut(f, Component.translatable("celular.activity.ring_" + RING_KEY[i]).getString(), (int) ((ex - sx - 6) / 0.65F));
             int tw = (int) (f.width(t) * 0.65F);
             small(g, t, (sx + ex) / 2 - tw / 2, y + 4, sel ? 0xFF000000 : 0xFFB0B0B0, 0.65F);
             int mi = i;
@@ -280,13 +280,12 @@ final class ActivityApp extends App {
         }
         y += ch + 17;
         // resumen
-        String unit = Component.translatable("celular.activity.unit_" + RING_KEY[metric]).getString();
         LocalDate bd = hoy.minusDays(6 - best);
         String[][] rows = {
-                {Component.translatable("celular.activity.week_avg").getString(), num(sum / 7) + " " + unit},
-                {Component.translatable("celular.activity.week_total").getString(), num(sum) + " " + unit},
+                {Component.translatable("celular.activity.week_avg").getString(), num(sum / 7)},
+                {Component.translatable("celular.activity.week_total").getString(), num(sum)},
                 {Component.translatable("celular.activity.week_best").getString(),
-                        v[best] <= 0 ? "-" : Component.translatable("celular.day." + bd.getDayOfWeek().getValue()).getString() + " · " + num(v[best])}};
+                        v[best] <= 0 ? "-" : corto(Component.translatable("celular.day." + bd.getDayOfWeek().getValue()).getString()) + " · " + num(v[best])}};
         y = filas(g, rows, y, RING[metric]);
         y += 6;
         // desde siempre
@@ -469,6 +468,11 @@ final class ActivityApp extends App {
             double a = lim;
             D.circle(g, cx + (int) Math.round(Math.sin(a) * rm), cy - (int) Math.round(Math.cos(a) * rm), cap, color);
         }
+    }
+
+    /** "Miércoles" → "Mié". */
+    static String corto(String dia) {
+        return dia.length() <= 3 ? dia : dia.substring(0, 3);
     }
 
     static String num(long n) {

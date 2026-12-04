@@ -71,6 +71,9 @@ public final class CelularNet {
         Net.register(id++, AppNet.MsgNew.class, AppNet.MsgNew::write, AppNet.MsgNew::read, (m, p) -> Net.onClient(() -> com.celular.client.Chats.incoming(m)));
         Net.register(id++, AppNet.Friends.class, AppNet.Friends::write, AppNet.Friends::read, (m, p) -> Net.onClient(() -> com.celular.client.Chats.friends(m)));
         Net.register(id++, AppNet.WalletHist.class, AppNet.WalletHist::write, AppNet.WalletHist::read, (m, p) -> Net.onClient(() -> com.celular.client.Chats.walletHist(m)));
+        // ---- lo que escucho en mi PC (Spotify u otro reproductor): solo el nombre y el segundo, sin audio
+        Net.register(id++, PcNet.Now.class, PcNet.Now::write, PcNet.Now::read, (m, p) -> com.celular.radio.PcShare.now(p, m));
+        Net.register(id++, PcNet.State.class, PcNet.State::write, PcNet.State::read, (m, p) -> Net.onClient(() -> com.celular.client.PcMusica.otro(m)));
         Net.done();
     }
 

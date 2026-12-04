@@ -43,6 +43,8 @@ public final class Prefs {
     public static boolean msgToasts = true;
     /** Avisos de la app de Actividad (metas cumplidas y logros). */
     public static boolean activityToasts = true;
+    /** Leer la música de la PC (Spotify u otro reproductor de Windows) y compartir con los demás lo que suena. */
+    public static boolean pcMusic, pcShare = true;
     private static boolean loaded;
 
     private Prefs() {
@@ -87,6 +89,8 @@ public final class Prefs {
             lyricsNet = Boolean.parseBoolean(p.getProperty("letras_internet", "true"));
             msgToasts = Boolean.parseBoolean(p.getProperty("avisos_mensajes", "true"));
             activityToasts = Boolean.parseBoolean(p.getProperty("avisos_actividad", "true"));
+            pcMusic = Boolean.parseBoolean(p.getProperty("musica_pc", "false"));
+            pcShare = Boolean.parseBoolean(p.getProperty("musica_pc_compartir", "true"));
         } catch (Exception ignored) {
         }
     }
@@ -116,6 +120,8 @@ public final class Prefs {
         p.setProperty("letras_internet", Boolean.toString(lyricsNet));
         p.setProperty("avisos_mensajes", Boolean.toString(msgToasts));
         p.setProperty("avisos_actividad", Boolean.toString(activityToasts));
+        p.setProperty("musica_pc", Boolean.toString(pcMusic));
+        p.setProperty("musica_pc_compartir", Boolean.toString(pcShare));
         try {
             Files.createDirectories(file().getParent());
             try (Writer w = Files.newBufferedWriter(file(), StandardCharsets.UTF_8)) {
