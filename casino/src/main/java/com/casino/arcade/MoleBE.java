@@ -405,7 +405,7 @@ public class MoleBE extends ArcadeBE implements Seat {
         float[] m = mallet(pt);
         float l = lift(pt);
         // el mango sale hacia tu derecha: así tu brazo no tapa los agujeros
-        return new float[]{m[0] + 0.13F, m[1] + 0.12F + 0.05F * l, m[2] + 0.22F - 0.04F * l};
+        return new float[]{m[0] + 0.18F, m[1] + 0.12F + 0.05F * l, m[2] + 0.19F - 0.04F * l};
     }
 
     @Override

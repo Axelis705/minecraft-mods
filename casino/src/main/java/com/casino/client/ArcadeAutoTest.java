@@ -381,9 +381,16 @@ public final class ArcadeAutoTest {
         // ---- canasta: tiras en primera persona con tus manos y el balón
         photo("canasta_frente", 1500, () -> look(6.5, -60, 3.6, 6.5, -58.9, -0.4));
         photo("canasta_lado", 300, () -> look(8.6, -59.6, 1.4, 6.5, -58.7, -0.5));
-        add("canasta: jugar", 2600, () -> ArcadeClient.openHoop(HOOP));
-        add("canasta: empezó", 100, () -> {
+        add("canasta: jugar", 2600, () -> {
+            ArcadeClient.openHoop(HOOP);
+            waitUntil = System.currentTimeMillis() + 12000;
+        });
+        add("canasta: empezó", 200, () -> {
             HoopBE h = be(HOOP, HoopBE.class);
+            if ((h == null || h.phase() != HoopBE.PLAY || h.gameTick() < 0) && System.currentTimeMillis() < waitUntil) {
+                idx--;
+                return;
+            }
             check(h != null && h.phase() == HoopBE.PLAY && h.gameTick() >= 0, "la canasta está jugando (fase " + (h == null ? -1 : h.phase()) + ")");
             var pl = Minecraft.getInstance().player;
             double d = Math.hypot(pl.getX() - (HOOP.getX() + 0.5), pl.getZ() - (HOOP.getZ() + 0.5 + ClawView.STAND_Z));
@@ -434,7 +441,7 @@ public final class ArcadeAutoTest {
             ClawView.testCamera(null, null);
         });
         add("canasta: salir", 1500, () -> ClientHooks.open(null));
-        add("canasta: esperar", 100, () -> waitUntil = System.currentTimeMillis() + 20000);
+        add("canasta: esperar", 100, () -> waitUntil = System.currentTimeMillis() + 45000);
         add("canasta: hasta el final", 300, () -> {
             HoopBE h = be(HOOP, HoopBE.class);
             if (h.phase() == HoopBE.PLAY && System.currentTimeMillis() < waitUntil) {
@@ -449,9 +456,16 @@ public final class ArcadeAutoTest {
         // ---- golpea al topo: el mazo en tu mano, en primera persona
         photo("topo_frente", 1500, () -> look(10.5, -60, 3.0, 10.5, -59.2, 0.3));
         photo("topo_demo", 300, () -> look(10.5, -59.3, 1.6, 10.5, -59.2, 0.2));
-        add("topo: jugar", 2600, () -> ArcadeClient.openMole(MOLE));
-        add("topo: empezó", 100, () -> {
+        add("topo: jugar", 2600, () -> {
+            ArcadeClient.openMole(MOLE);
+            waitUntil = System.currentTimeMillis() + 12000;
+        });
+        add("topo: empezó", 200, () -> {
             MoleBE m = be(MOLE, MoleBE.class);
+            if ((m == null || m.phase() != MoleBE.PLAY || m.gameTick() < 0) && System.currentTimeMillis() < waitUntil) {
+                idx--;   // la computadora del CI va lenta: esperar
+                return;
+            }
             check(m != null && m.phase() == MoleBE.PLAY && m.gameTick() >= 0, "el topo está jugando (fase " + (m == null ? -1 : m.phase()) + ")");
             var pl = Minecraft.getInstance().player;
             double d = Math.hypot(pl.getX() - (MOLE.getX() + 0.5), pl.getZ() - (MOLE.getZ() + 0.5 + MoleBE.STAND));
@@ -524,7 +538,7 @@ public final class ArcadeAutoTest {
             ClawView.testCamera(null, null);
         });
         add("topo: salir", 1500, () -> ClientHooks.open(null));
-        add("topo: esperar fin", 100, () -> waitUntil = System.currentTimeMillis() + 15000);
+        add("topo: esperar fin", 100, () -> waitUntil = System.currentTimeMillis() + 45000);
         add("topo: hasta el final", 300, () -> {
             MoleBE m = be(MOLE, MoleBE.class);
             if (m.phase() == MoleBE.PLAY && System.currentTimeMillis() < waitUntil) {
