@@ -346,7 +346,7 @@ public class SkeeBE extends ArcadeBE implements Seat {
         float s = gameTime(pt) - lastRoll;
         float a = aim(pt), c = pull(pt);
         // con el brazo hacia atrás (al jalar) baja y se acerca a ti
-        float hx = 0.10F + a * 0.10F, hy = 1.02F - c * 0.10F, hz = 0.50F + c * 0.20F;
+        float hx = 0.10F + a * 0.10F, hy = 1.15F - c * 0.16F, hz = 0.48F + c * 0.18F;
         if (s >= SkeePhysics.RELOAD_TICKS || s < 0) {
             return new float[]{hx, hy, hz};
         }
@@ -392,12 +392,12 @@ public class SkeeBE extends ArcadeBE implements Seat {
 
     @Override
     public float[] look(float pt) {
-        return new float[]{aim(pt) * 0.08F, 1.00F, -1.0F};
+        return new float[]{aim(pt) * 0.08F, 0.90F, -0.80F};
     }
 
     @Override
     public float camAhead() {
-        return 0.15F;
+        return 0.06F;
     }
 
     /** Dónde va la bola i en el tick del juego g (null = ya se metió). */
@@ -411,7 +411,7 @@ public class SkeeBE extends ArcadeBE implements Seat {
         if (s < 3) {
             // sale de tu mano
             float k = 1 - s / 3F;
-            q[1] += (1.02F - q[1]) * k * 0.6F;
+            q[1] += (1.15F - q[1]) * k * 0.6F;
             q[2] += 0.18F * k;
         }
         return q;

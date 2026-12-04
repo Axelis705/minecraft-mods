@@ -559,7 +559,7 @@ public final class ArcadeAutoTest {
         add("topo: foto marcador", 600, () -> shot("topo_marcador"));
         // ---- skee-ball: la bola en tu mano, la jalas y la ruedas
         photo("skee_frente", 1500, () -> look(14.5, -60, 3.6, 14.5, -59.1, -0.4));
-        photo("skee_tablero", 300, () -> look(14.5, -59.1, 0.6, 14.5, -58.9, -1.0));
+        photo("skee_tablero", 300, () -> look(14.5, -59.3, 1.7, 14.5, -58.95, -0.9));
         add("skee: jugar", 1500, () -> {
             ArcadeClient.openSkee(SKEE);
             waitUntil = System.currentTimeMillis() + 12000;
