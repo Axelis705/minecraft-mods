@@ -277,7 +277,10 @@ public final class ClawView {
             Vec3 ahead = world(c, 0, 0, -0.17).subtract(world(c, 0, 0, 0));
             tCam = eye.add(ahead).add(0, 0.05, 0);
             k = 9F;
-            if (ph == ClawBE.DOWN || ph == ClawBE.GRAB || ph == ClawBE.UP) {
+            if (ph == ClawBE.DOWN && t < 9) {
+                // primero ves cómo tu mano aprieta el botón
+                tLook = world(c, (cx + BUTTON_X) * 0.5, 0.98, (cz + BUTTON_Z) * 0.5);
+            } else if (ph == ClawBE.DOWN || ph == ClawBE.GRAB || ph == ClawBE.UP) {
                 tLook = world(c, cx, headY - 0.12, cz);
             } else if (ph == ClawBE.CARRY || ph == ClawBE.RELEASE) {
                 tLook = world(c, (cx + ClawRules.CHUTE_X) / 2, 1.05, (cz + ClawRules.CHUTE_Z) / 2);
