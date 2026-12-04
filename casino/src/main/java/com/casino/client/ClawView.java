@@ -427,7 +427,9 @@ public final class ClawView {
     //$$         return;
     //$$     }
     //$$     float pt = s.ageInTicks - (float) Math.floor(s.ageInTicks);
-    //$$     poseArm(m, c, side == HumanoidArm.RIGHT, s.x, s.y, s.z, s.bodyRot, s.ageInTicks, pt, s.scale);
+    //$$     // los dos brazos a la vez: según la versión, Minecraft puede pedir la pose propia para uno solo de ellos
+    //$$     poseArm(m, c, true, s.x, s.y, s.z, s.bodyRot, s.ageInTicks, pt, s.scale);
+    //$$     poseArm(m, c, false, s.x, s.y, s.z, s.bodyRot, s.ageInTicks, pt, s.scale);
     //$$     var me = Minecraft.getInstance().player;
     //$$     if (me != null && me.getId() == s.id && firstPerson(me)) {
     //$$         // la cámara está en tus ojos: tu cabeza (y lo que lleva) no se dibuja; el modelo vuelve a su tamaño en el siguiente cuadro
