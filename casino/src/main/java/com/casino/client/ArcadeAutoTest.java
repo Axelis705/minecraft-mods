@@ -230,6 +230,7 @@ public final class ArcadeAutoTest {
             cmd("gamerule doDaylightCycle false");
             cmd("time set 6000");
             cmd("gamemode survival @a");
+            cmd("difficulty peaceful");   // en el mundo plano salen slimes: no queremos que maten al jugador a media prueba
             for (BlockPos p : new BlockPos[]{CLAW, PUSHER}) {
                 String id = p == CLAW ? "claw_machine" : "coin_pusher";
                 cmd(String.format("setblock %d %d %d casino:%s[facing=south,half=lower]", p.getX(), p.getY(), p.getZ(), id));
