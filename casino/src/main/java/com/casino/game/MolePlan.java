@@ -66,19 +66,18 @@ public final class MolePlan {
         return hole / 3 - 1;
     }
 
-    private static long next(long s) {
-        s ^= s << 13;
-        s ^= s >>> 7;
-        s ^= s << 17;
-        return s;
+    /** Números al azar (SplitMix64): st[0] avanza y se devuelve un número bien mezclado. */
+    private static long next(long[] st) {
+        long z = st[0] += 0x9E3779B97F4A7C15L;
+        z = (z ^ (z >>> 30)) * 0xBF58476D1CE4E5B9L;
+        z = (z ^ (z >>> 27)) * 0x94D049BB133111EBL;
+        return z ^ (z >>> 31);
     }
 
     /** Todos los topos de un juego. */
     public static Pop[] plan(long seed) {
-        long s = seed * 0x9E3779B97F4A7C15L + 0x2545F4914F6CDD1DL;
-        if (s == 0) {
-            s = 1;
-        }
+        long[] st = {seed};
+        long s;
         Pop[] out = new Pop[MAX];
         int n = 0;
         int[] busyUntil = new int[HOLES];
@@ -93,7 +92,7 @@ public final class MolePlan {
                 // un agujero libre (y distinto del anterior si se puede)
                 int hole = -1;
                 for (int tries = 0; tries < 12 && hole < 0; tries++) {
-                    s = next(s);
+                    s = next(st);
                     int h = (int) Long.remainderUnsigned(s, HOLES);
                     if (busyUntil[h] <= t) {
                         hole = h;
@@ -102,14 +101,14 @@ public final class MolePlan {
                 if (hole < 0) {
                     continue;
                 }
-                s = next(s);
+                s = next(st);
                 int r = (int) Long.remainderUnsigned(s, 100);
                 int kind = t > 60 && r < 11 ? HEDGEHOG : r >= 92 ? GOLD : MOLE;
                 int d = kind == GOLD ? Math.max(12, dur - 8) : kind == HEDGEHOG ? dur + 4 : dur;
                 out[n++] = new Pop(hole, t + k * 3, d, kind);
                 busyUntil[hole] = t + k * 3 + d + 6;
             }
-            s = next(s);
+            s = next(st);
             t += gap + (int) Long.remainderUnsigned(s, 5) - 2;
         }
         Pop[] r = new Pop[n];

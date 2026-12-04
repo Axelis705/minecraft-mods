@@ -404,7 +404,8 @@ public class MoleBE extends ArcadeBE implements Seat {
     public float[] grip(float pt) {
         float[] m = mallet(pt);
         float l = lift(pt);
-        return new float[]{m[0] + 0.04F, m[1] + 0.13F + 0.05F * l, m[2] + 0.26F - 0.04F * l};
+        // el mango sale hacia tu derecha: así tu brazo no tapa los agujeros
+        return new float[]{m[0] + 0.13F, m[1] + 0.12F + 0.05F * l, m[2] + 0.22F - 0.04F * l};
     }
 
     @Override
@@ -428,7 +429,7 @@ public class MoleBE extends ArcadeBE implements Seat {
             return grip(pt);
         }
         // la izquierda se apoya en la orilla de la mesa
-        return new float[]{-0.33F, TABLE + 0.07F, 0.46F};
+        return new float[]{-0.40F, TABLE + 0.07F, 0.46F};
     }
 
     @Override
@@ -438,7 +439,7 @@ public class MoleBE extends ArcadeBE implements Seat {
 
     @Override
     public float camAhead() {
-        return 0.12F;
+        return 0.22F;
     }
 
     @Override

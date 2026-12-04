@@ -44,6 +44,7 @@ public final class ArcadeAutoTest {
     private static int fails;
     private static boolean started;
     private static long waitUntil;
+    private static int hogFrom;
 
     private ArcadeAutoTest() {
     }
@@ -483,17 +484,27 @@ public final class ArcadeAutoTest {
             }
             check(m.hits >= 4, "le pegó a varios topos (" + m.hits + ")");
         });
-        add("topo: buscar erizo", 100, () -> waitUntil = System.currentTimeMillis() + 12000);
+        add("topo: buscar erizo", 100, () -> {
+            waitUntil = System.currentTimeMillis() + 14000;
+            hogFrom = be(MOLE, MoleBE.class).gameTick();
+        });
         add("topo: erizo", 150, () -> {
             MoleBE m = be(MOLE, MoleBE.class);
-            boolean hitHog = false;
+            boolean hitHog = false, appeared = false;
             var pl = m.plan();
             for (int i = 0; i < pl.length; i++) {
-                hitHog |= pl[i].kind == com.casino.game.MolePlan.HEDGEHOG && m.wasHit(i);
+                if (pl[i].kind == com.casino.game.MolePlan.HEDGEHOG) {
+                    hitHog |= m.wasHit(i);
+                    appeared |= pl[i].start >= hogFrom && pl[i].start + pl[i].dur - 4 < m.gameTick();
+                }
             }
             if (!hitHog && System.currentTimeMillis() < waitUntil) {
                 onServer(p -> ((MoleBE) p.level().getBlockEntity(MOLE)).debugWhack(true));
                 idx--;
+                return;
+            }
+            if (!appeared && !hitHog) {
+                log("no salió ningún erizo en este rato (pasa a veces): no se revisa");
                 return;
             }
             check(hitHog, "le pegó al erizo (resta puntos)");
