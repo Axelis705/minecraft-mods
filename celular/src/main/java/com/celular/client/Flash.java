@@ -147,7 +147,8 @@ public final class Flash {
             return;
         }
         int size = (int) (Math.max(sw, sh * 1.78F) * 1.3F);
-        int x = sw / 2 - size / 2, y = sh / 2 - size / 2;
+        sway(mc, sw, sh);
+        int x = sw / 2 - size / 2 + Math.round(swayX), y = sh / 2 - size / 2 + Math.round(swayY);
         int a = (int) (k * 0.6F * 255);
         g.blitTint(DARK, x, y, size, size, 0, 0, 128, 128, 128, 128, a << 24 | 0xFFFFFF);
         if (y > 0) {
@@ -160,6 +161,35 @@ public final class Flash {
         }
         int gs = (int) (size * 0.55F);
         int ga = (int) (k * 0.13F * 255);
-        g.blitTint(GLOW, sw / 2 - gs / 2, sh / 2 - gs / 2, gs, gs, 0, 0, 128, 128, 128, 128, ga << 24 | 0xFFFFFF);
+        g.blitTint(GLOW, sw / 2 - gs / 2 + Math.round(swayX * 1.2F), sh / 2 - gs / 2 + Math.round(swayY * 1.2F), gs, gs, 0, 0, 128, 128,
+                128, 128, ga << 24 | 0xFFFFFF);
+    }
+
+    private static float lastYaw = Float.NaN, lastPitch, swayX, swayY;
+    private static long swayAt;
+
+    /**
+     * El haz se queda un poquito atrás cuando giras la cabeza y vuelve solo (como una linterna en la mano). Se mide cuánto giró la
+     * vista desde el cuadro anterior.
+     */
+    private static void sway(Minecraft mc, int sw, int sh) {
+        long now = System.nanoTime();
+        float dt = swayAt == 0 ? 0 : Math.min(0.1F, (now - swayAt) / 1e9F);
+        swayAt = now;
+        float yaw = mc.player.getYRot(), pitch = mc.player.getXRot();
+        if (Float.isNaN(lastYaw) || dt == 0) {
+            lastYaw = yaw;
+            lastPitch = pitch;
+            return;
+        }
+        float dy = net.minecraft.util.Mth.wrapDegrees(yaw - lastYaw), dp = pitch - lastPitch;
+        lastYaw = yaw;
+        lastPitch = pitch;
+        float px = sw / 90F;                       // píxeles por grado (más o menos)
+        swayX = Math.max(-sw * 0.07F, Math.min(sw * 0.07F, swayX - dy * px * 0.35F));
+        swayY = Math.max(-sh * 0.07F, Math.min(sh * 0.07F, swayY - dp * px * 0.35F));
+        float back = (float) Math.exp(-7 * dt);    // vuelve al centro
+        swayX *= back;
+        swayY *= back;
     }
 }
