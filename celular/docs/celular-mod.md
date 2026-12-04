@@ -144,6 +144,13 @@ Axelis pidió tres cosas: que las letras salgan solas aunque el archivo tenga un
 - Protocolo de red subió a 4 (el servidor y los jugadores necesitan esta versión del mod).
 - En la nube no hay Windows ni Spotify: la prueba con el cliente lo simula (`PcMusica.prueba`) para las fotos de la pestaña, la letra y la canción arriba del otro jugador. El PowerShell solo se puede probar en una PC con Windows.
 
+### Resultado (4-dic)
+- Compila en 1.20.1, 1.21.1, 1.21.4 y 26.3. `LetrasTest`, `ActividadTest` y `NetTest` (`musica_pc`) bien; en el CI, LRCLIB de verdad encontró la letra con tiempos (25 líneas).
+- Prueba con el cliente: 0 fallos en 1.20.1 (63 fotos) y 26.3 (57 fotos). Comprueba: se abre la letra completa, la caja de búsqueda trae «Tono Celular», la canción de la PC tiene pedido de letra y avanza sola, y llegan las estadísticas del servidor a la app de Actividad.
+- En 26.3 no existe el campo `swinging`; los minutos activos usan la tecla de atacar (`options.keyAttack.isDown()`).
+- **Instalado** en la instancia «test» (juego cerrado: `latest.log` terminaba en «Stopping!»): `celular-1.0.0-mc1.20.1.jar` del commit `dfef4ffc`, 1 144 781 bytes, sha1 `892242ce87ae3942e5223c1202ca0a0f203302fa`.
+- Falta probar en Windows de verdad el lector de PowerShell con Spotify abierto (si falla, deja `.minecraft/celular/pc/musica_pc.log`).
+
 ## Llamadas y voz
 - `CallManager` (servidor): DIAL → el que recibe ve "Llamada entrante" y su celular **suena de verdad** (lo oyen los de cerca) cada 2.6 s; 30 s sin contestar = llamada perdida. Ocupado, sin celular, desconectado, rechazada: cada una con su mensaje.
 - Voz: `voice/VoicePlugin` es un complemento de **Simple Voice Chat** (`@ForgeVoicechatPlugin`, API 2.5.0 compileOnly desde `maven.maxhenkel.de`). Toma el audio del micrófono de quien habla, lo decodifica, le pone el **filtro de teléfono** (`PhoneFilter`: pasa 320–3300 Hz, un poco de saturación y siseo) y lo manda por un canal directo al otro, a cualquier distancia. Si SVC no está, la clase nunca se carga y la llamada funciona sin voz (la app lo dice).
