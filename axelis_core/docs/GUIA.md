@@ -204,6 +204,33 @@ cliente: `EfectosCliente.lanzar(...)`. En Blockbench, un cuadro de **partícula*
 (hueso) sale de ese hueso al animar. Muestras: `chispas`, `explosion_magica`, `curacion`, `aparecer`, `fuego_circulo`, `hojas`,
 `nevada`, `subir_nivel`, `golpe`, `portal` (`/axeliscore particulas <nombre>` para verlas).
 
+### Luces, partículas que brillan y efectos de cine (API 11, Core 1.8)
+
+- **Luces dinámicas** (`luz/Luces`): lo que alumbra se mueve con quien lo lleva. Automático: objetos de luz en la mano o tirados
+  (antorchas, linternas, piedra luminosa, lava, vara de blaze... cualquier bloque que dé luz), lo que está en llamas, blazes, cubos
+  de magma, calamares brillantes, bolas de fuego, cohetes, TNT encendida y relámpagos. Bajo el agua lo de fuego no alumbra. Funciona
+  con una luz invisible (`axelis_core:luz`, bloque `LuzBlock` con `nivel` 1-15 y `waterlogged`) que el servidor mueve cada 2 ticks a
+  la altura de los ojos; de día al aire libre no se pone (no se notaría). Se borra sola si se queda olvidada. API:
+  `Luces.entidad(e, nivel)` (una luz que sigue a la entidad; 0 = quitar), `Luces.punto(level, pos, nivel, ticks)` (destello de luz),
+  `Luces.objeto(item, nivel)`, `Luces.regla(e -> n)`, `Luces.nivelDe(e)`. Opciones en `config/axelis_core.json`
+  (`luces_dinamicas`, `luces_maximo`, `luces_objetos`, `luces_fuego`, `luces_criaturas`) y `/axeliscore luces [encender|apagar|punto f t]`.
+- **Partículas que brillan** (`fx/client/Brillos`): motor propio del Core que dibuja dentro del mundo (con profundidad) por una marca
+  invisible que solo existe en el cliente (`fx/Escena`, renderizador `EscenaRenderer`). Tipos para los efectos JSON: `luz` (brillo
+  suave con halo), `fuego_luz` (llama que sube y titila), `chispa_luz` (raya de luz que cae, rebota y se estira con la velocidad),
+  `destello` (estrellita que gira), `onda` / `onda_suelo` (anillo que se abre), `rayo` (columna de luz) y `humo_suave` (toma la luz
+  del lugar). Campos: `color`, `color2`, `tam`, `tam2` (en el rayo, el alto), `vida`, `gravedad`, `friccion`, `brillo`. Los 10
+  efectos del Core se rehicieron con ellas y además alumbran de verdad al lanzarse (`Efectos.luz(id, fuerza, ticks)` para los tuyos).
+- **Resplandor**: de noche o bajo tierra, lo que alumbra (antorcha en la mano, algo en llamas, un blaze) tiene un halo de su color
+  (azul las de alma, naranja las de fuego, que titilan).
+- **Efectos de pantalla**: temblor "de cine" (ruido suave, golpe al empezar; los largos retumban), destello que sube en un instante y
+  se apaga como una luz de verdad con el centro más fuerte, viñeta con degradado que late un poquito, y **rayos de luz** desde un punto
+  del mundo (`Fx.rayos(p, pos, argb, ticks)` / `Fx.rayosCerca(level, pos, radio, argb, ticks)`): se ven cuando el punto está a la vista
+  y se apagan suave si algo lo tapa. `/axeliscore efecto rayos`.
+- `Draw.luz(tex)`: pincel de luz que se suma en todas las versiones (hasta 1.21.1 los "ojos"; desde 1.21.2 los ojos ya no suman y se usa
+  el del creeper cargado, que dibuja las dos caras: `Draw.LUZ_DOS_CARAS`). Las texturas de luz van premultiplicadas (el color ya
+  trae la fuerza); se generan con `herramientas/luces.py`.
+- La red del Core subió a la versión 2 (mensaje nuevo de rayos).
+
 ## Ejemplos (`Ejemplos`)
 
 Mara e Iker, la Persona de muestra, las criaturas, el Coloso, la galería y los comandos que los usan son **solo para probar la
@@ -386,7 +413,7 @@ Se puede apagar en la configuración del cliente (`mareo_pantalla`, `mareo_contr
 ## Comandos de prueba
 
 `/axeliscore` (versión y quién lo usa), `galeria`, `criaturas`, `probar <animación>`, `ir x y z [velocidad]`,
-`efecto <temblor|destello|vineta|titulo|aviso|dialogo|demo>`, `datos`, `combate <estados|estado nombre [s] [nivel]|limpiar|avisos|proyectiles|jefe|fase n|ataque nombre|prueba|revisar>`,
+`efecto <temblor|destello|vineta|rayos|titulo|aviso|dialogo|demo>`, `luces [encender|apagar|punto f t]`, `datos`, `combate <estados|estado nombre [s] [nivel]|limpiar|avisos|proyectiles|jefe|fase n|ataque nombre|prueba|revisar>`,
 `npc <poner mod:nombre|casa|trabajo|lista|mision id|evento clave [n]|amistad npc puntos|reiniciar|prueba|revisar>`,
 `estudio` (editor de animaciones), `particulas <efecto>`. Los de ejemplos (galeria, criaturas, combate estados/jefe/prueba, npc
 prueba) solo con los ejemplos activos.
@@ -412,3 +439,5 @@ prueba) solo con los ejemplos activos.
   servidor usan `forceload`), la barra de jefe pide un UUID.
 - 1.21.1: los comandos se registran a mano (en el mundo de un jugador el registro automático no llegaba).
 - 1.20.1: es la versión principal para escribir y compilar rápido en la nube (`cac.sh`).
+- 26.x: la hora del día es `level.getDefaultClockTime()` (no hay `getDayTime`); el tick del cliente es `TickEvent.ClientTickEvent.Post.BUS`.
+- Desde 1.21.2 `RenderType.eyes` ya no suma la luz (se ve negro lo oscuro): para luz que se suma usar `Draw.luz`.

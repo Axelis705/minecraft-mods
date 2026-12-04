@@ -166,6 +166,27 @@ Axelis dejó usar su PC mientras dormía (CurseForge → instancia «test» → 
 - **Instalado** en la instancia «test» (juego cerrado: `latest.log` terminaba en «Stopping!»): commit `819f11c6`, 1 183 044 bytes, sha1 `ff8326b0a919f720777320a37c90dc162e0aaa62`. El mundo de prueba «Prueba celular» tiene una pasarela de piedra (x 62–64, y 104, z 37–160) y un cuarto oscuro (70–100, 150–160, 70–100) que hice para probar.
 - El servidor y los amigos necesitan esta versión del mod (protocolo 4).
 
+### Linterna realista (4-dic, tarde)
+Axelis pidió más realismo en la linterna. Eligió «haz visible + círculo».
+- **Círculo de luz proyectado** (`client/Haz`): cada tick, por cada linterna cercana (hasta 6), se buscan las caras de bloques que toca
+  el cono (14° de apertura, hasta 28 bloques): miran hacia la luz, están dentro del cono, no las tapa el vecino y **no quedan en sombra**
+  (un rayo desde los ojos hasta la cara). Cada cuadro se "proyecta" la textura del círculo (`textures/misc/linterna_spot.png`: centro
+  fuerte, meseta, orilla suave y un anillito del reflector) sobre esas caras, partidas en 4 para que quede redondo. Más débil lejos
+  (1/(1+(d/10)²)) y si la luz llega de lado. Sin hojas, vidrio ni flores (`canOcclude`). Solo se nota de noche o bajo tierra.
+- **Cono en el aire**: dos conos (ancho y suave, angosto y más fuerte) de la mano al punto, más brillantes donde se ven de frente
+  (así la orilla queda suave), salen suaves de la mano, se ven más con lluvia. El mío en primera persona casi no se ve (empieza a 1.4
+  bloques). **Polvito** que flota dentro del haz. **Brillo del celular** de los demás: chiquito siempre y grande si te apunta a la cara.
+- **Luz del servidor por distancia**: el bloque `flash_light` tiene el estado `nivel` (1-15): 15 hasta 9 bloques y luego uno menos
+  cada 3.5 bloques (10 a 28). Sus estados usan `multipart` (un solo modelo invisible).
+- Se dibuja dentro del mundo con una **marca invisible que solo existe en el cliente** (`HazEntity`, entidad `celular:haz`, renderizador
+  `HazRenderer` sobre `plat/client/MundoRenderer`, que sirve en 1.20.1, 1.21.1, 1.21.4 (estado) y 26.3 (entrega)). Las END_ROD de antes
+  se quitaron. El viñeteado de primera persona bajó a 0.5.
+- **Luz que se suma**: hasta 1.21.1 `RenderType.eyes`; desde 1.21.2 los "ojos" ya no suman (en 1.21.4 el haz salía negro) y se usa
+  `energySwirl` (el brillo del creeper cargado, que dibuja las dos caras: `Draw.LUZ_DOS_CARAS`).
+- Prueba con el cliente: pared de piedra de noche, fotos de otro jugador alumbrando (de lado, de frente que encandila, con lluvia) y la
+  mía (al piso, a la pared, en tercera persona); comprueba que se dibuja el haz y que hay caras iluminadas (`haz_otro`, `haz_mio`).
+- Protocolo de red 5 (entidad y estado de bloque nuevos: el servidor y los amigos necesitan esta versión).
+
 ## Llamadas y voz
 - `CallManager` (servidor): DIAL → el que recibe ve "Llamada entrante" y su celular **suena de verdad** (lo oyen los de cerca) cada 2.6 s; 30 s sin contestar = llamada perdida. Ocupado, sin celular, desconectado, rechazada: cada una con su mensaje.
 - Voz: `voice/VoicePlugin` es un complemento de **Simple Voice Chat** (`@ForgeVoicechatPlugin`, API 2.5.0 compileOnly desde `maven.maxhenkel.de`). Toma el audio del micrófono de quien habla, lo decodifica, le pone el **filtro de teléfono** (`PhoneFilter`: pasa 320–3300 Hz, un poco de saturación y siseo) y lo manda por un canal directo al otro, a cualquier distancia. Si SVC no está, la clase nunca se carga y la llamada funciona sin voz (la app lo dice).

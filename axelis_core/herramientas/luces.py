@@ -23,7 +23,8 @@ def guardar(val, nombre, premult=True, color=(255, 255, 255), blur=True, clamp=T
     img = np.zeros(val.shape + (4,), np.uint8)
     for i in range(3):
         img[..., i] = (val * color[i]).astype(np.uint8) if premult else color[i]
-    img[..., 3] = (val * 255).astype(np.uint8)
+    # las de luz, opacas: la fuerza va solo en el color (así suman igual si el pincel usa la opacidad, desde 1.21.2, o no)
+    img[..., 3] = 255 if premult else (val * 255).astype(np.uint8)
     p = os.path.join(FX, nombre)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     Image.fromarray(img, "RGBA").save(p, optimize=True)
@@ -128,6 +129,14 @@ def destello_pantalla():
     guardar(v, "destello_pantalla.png", premult=False)
 
 
+def brillo_pantalla():
+    # brillo redondo para la pantalla (centro de los rayos): blanco con transparencia
+    dx, dy, r = malla(128)
+    v = 0.9 * np.exp(-(r / 0.14) ** 2) + 0.4 * np.exp(-(r / 0.45) ** 2)
+    v *= 1 - smooth(0.9, 1.0, r)
+    guardar(v, "brillo_pantalla.png", premult=False)
+
+
 def rayos_pantalla():
     # rayos de luz que salen de un punto (se giran despacio al dibujarlos)
     dx, dy, r = malla(256)
@@ -154,5 +163,6 @@ if __name__ == "__main__":
     rayo()
     vineta()
     destello_pantalla()
+    brillo_pantalla()
     rayos_pantalla()
     print("luces: luz, chispa, destello, humo, onda, rayo, viñeta, destello de pantalla, rayos")

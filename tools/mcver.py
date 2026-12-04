@@ -86,7 +86,9 @@ REMAP = [
                (r"\bMobEffects\.DAMAGE_BOOST\b", "MobEffects.STRENGTH"), (r"\bMobEffects\.HEAL\b", "MobEffects.INSTANT_HEALTH"),
                (r"\bMobEffects\.HARM\b", "MobEffects.INSTANT_DAMAGE"), (r"\bMobEffects\.JUMP\b", "MobEffects.JUMP_BOOST"),
                (r"\bMobEffects\.CONFUSION\b", "MobEffects.NAUSEA"), (r"\bMobEffects\.DAMAGE_RESISTANCE\b", "MobEffects.RESISTANCE")]),
-    ((26, 3), [("PushReaction.BLOCK", "PushReaction.IMMOVEABLE"),
+    ((26, 3), [("PushReaction.BLOCK", "PushReaction.IMMOVEABLE"), ("PushReaction.DESTROY", "PushReaction.POPPED"),
+               (r"\bPushReaction\.NORMAL\b", "PushReaction.PUSH_PULL"), (r"\bPushReaction\.PUSH_ONLY\b", "PushReaction.PUSH"),
+               (r"\bPushReaction\.IGNORE\b", "PushReaction.IGNORE_ENTITY"),
                (r"\.mulPose\(", ".rotate(")]),
 ]
 

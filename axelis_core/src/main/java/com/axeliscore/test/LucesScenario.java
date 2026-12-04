@@ -71,12 +71,26 @@ final class LucesScenario {
             t.lookFrom(0.5, -60, z0, 2.5, -59, z0 - 5);
         });
         t.add("luz del blaze", 100, () -> t.check(luzCerca(2.5, -58.5, z0 - 5) >= 10, "el blaze alumbra"));
+        t.add("quitar el blaze", 1800, () -> t.cmd("tp @e[type=minecraft:blaze] 0 -200 0"));   // sin el humo de morir en la foto
         t.photo("40_luz_punto", 1200, () -> {
             t.cmd("kill @e[type=!player]");
             t.cmd("execute positioned -2.5 -59 " + (z0 - 6) + " run axeliscore luces punto 15 60");
             t.lookFrom(0.5, -60, z0, -2.5, -59.5, z0 - 6);
         });
         t.add("luces info", 300, () -> t.cmd("axeliscore luces"));
+        // resplandor de las luces puestas en el mundo (antorchas en la pared, farol, piedra luminosa)
+        t.photo("40_resplandor_mundo", 2600, () -> {
+            int zp = (int) (z0 - 7);
+            t.cmd("setblock -3 -58 " + zp + " minecraft:wall_torch[facing=south]");
+            t.cmd("setblock 3 -58 " + zp + " minecraft:soul_wall_torch[facing=south]");
+            t.cmd("setblock 0 -60 " + zp + " minecraft:lantern");
+            t.cmd("setblock 5 -60 " + zp + " minecraft:glowstone");
+            t.lookFrom(0.5, -60, z0, 0.5, -58.8, z0 - 7);
+        });
+        t.add("quitar luces puestas", 300, () -> {
+            int zp = (int) (z0 - 7);
+            t.cmd("fill -6 -60 " + zp + " 6 -56 " + zp + " minecraft:air");
+        });
         // ---- partículas que brillan, de noche
         String[][] efectos = {{"explosion_magica", "300"}, {"fuego_circulo", "900"}, {"subir_nivel", "550"}, {"aparecer", "400"}, {"portal", "1000"},
                 {"curacion", "700"}, {"chispas", "120"}, {"golpe", "100"}};
@@ -87,17 +101,24 @@ final class LucesScenario {
             });
         }
         t.add("partículas", 100, () -> t.check(Brillos.ultimasParticulas >= 0, "partículas del Core (" + Brillos.ultimasParticulas + ")"));
-        t.add("brillan", 50, () -> {
+        t.add("brillan", 450, () -> {
             t.cmd("execute positioned 0.5 -59.8 " + (z0 - 6) + " run axeliscore particulas explosion_magica");
         });
-        t.add("hay partículas", 400, () -> t.check(Brillos.ultimasParticulas > 10, "salen las partículas que brillan (" + Brillos.ultimasParticulas + ")"));
-        // ---- efectos de pantalla
+        t.add("hay partículas", 100, () -> t.check(Brillos.ultimasParticulas > 10, "salen las partículas que brillan (" + Brillos.ultimasParticulas + ")"));
+        // con la interfaz escondida (F1) siguen saliendo los efectos (antes, en 1.20.1, se paraban)
+        t.add("efecto con F1", 450, () -> t.cmd("execute positioned 0.5 -59.8 " + (z0 - 6) + " run axeliscore particulas chispas"));
+        t.add("salen con F1", 100, () -> t.check(Brillos.ultimasParticulas > 5, "con la interfaz escondida salen los efectos (" + Brillos.ultimasParticulas + ")"));
+        // ---- efectos de pantalla (con la interfaz a la vista: en 1.20.1 F1 también esconde lo que se dibuja en la pantalla)
         t.photo("42_fx_rayos", 1500, () -> {
-            t.lookFrom(0.5, -60, z0, 0.5, -53, z0 - 14);
+            t.hud(true);
+            t.lookFrom(0.5, -60, z0, 0.5, -53, z0 + 14);     // hacia el lado sin muro (detrás de un muro los rayos no se ven)
             t.cmd("execute as @p run axeliscore efecto rayos @s");
         });
         t.add("rayos", 100, () -> t.check(FxClient.rayosVistos >= 1, "se ven los rayos de luz (" + FxClient.rayosVistos + ")"));
-        t.photo("42_fx_vineta_noche", 500, () -> t.cmd("axeliscore efecto vineta"));
+        t.photo("42_fx_vineta_noche", 500, () -> {
+            t.lookFrom(0.5, -60, z0, 0.5, -59, z0 - 8);
+            t.cmd("axeliscore efecto vineta");
+        });
         t.photo("42_fx_destello_noche", 150, () -> t.cmd("axeliscore efecto destello"));
         t.add("luces: fin", 1500, () -> {
             t.cmd("kill @e[type=!player]");

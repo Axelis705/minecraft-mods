@@ -1979,7 +1979,8 @@ def linterna_mundo():
         img = np.zeros(val.shape + (4,), np.uint8)
         for i in range(3):
             img[..., i] = (val * tint[i]).astype(np.uint8)
-        img[..., 3] = (val * 255).astype(np.uint8)
+        # opaca: la fuerza va solo en el color. Así suma igual si el pincel usa la opacidad (1.21.2+) o no (hasta 1.21.1)
+        img[..., 3] = 255
         p = os.path.join(TEX, rel)
         os.makedirs(os.path.dirname(p), exist_ok=True)
         Image.fromarray(img, "RGBA").save(p, optimize=True)

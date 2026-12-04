@@ -17,7 +17,7 @@ public final class FxClient {
     private static final net.minecraft.resources.ResourceLocation VINETA = com.axeliscore.plat.Ids.core("textures/fx/vineta.png");
     private static final net.minecraft.resources.ResourceLocation DESTELLO = com.axeliscore.plat.Ids.core("textures/fx/destello_pantalla.png");
     private static final net.minecraft.resources.ResourceLocation RAYOS = com.axeliscore.plat.Ids.core("textures/fx/rayos.png");
-    private static final net.minecraft.resources.ResourceLocation LUZ = com.axeliscore.plat.Ids.core("textures/fx/luz.png");
+    private static final net.minecraft.resources.ResourceLocation BRILLO = com.axeliscore.plat.Ids.core("textures/fx/brillo_pantalla.png");
 
     /** Rayos de luz que salen de un punto del mundo. */
     private static final class Rayo {
@@ -86,7 +86,7 @@ public final class FxClient {
             g.blitTint(RAYOS, -s2 / 2, -s2 / 2, s2, s2, 0, 0, 256, 256, 256, 256, Ui.alpha(r.color | 0xFF000000, a * 0.45F));
             g.pop();
             int s3 = (int) (Math.min(w, h) * 0.45F);
-            g.blitTint(LUZ, (int) p[0] - s3 / 2, (int) p[1] - s3 / 2, s3, s3, 0, 0, 64, 64, 64, 64, Ui.alpha(0xFFFFFFFF, a * 0.8F));
+            g.blitTint(BRILLO, (int) p[0] - s3 / 2, (int) p[1] - s3 / 2, s3, s3, 0, 0, 128, 128, 128, 128, Ui.alpha(0xFFFFFFFF, a * 0.8F));
             n++;
         }
         rayosVistos = n;

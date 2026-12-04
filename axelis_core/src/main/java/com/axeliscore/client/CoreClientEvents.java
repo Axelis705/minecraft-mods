@@ -13,21 +13,31 @@ public final class CoreClientEvents {
         //#if MC >= 26.1
         //$$ ViewportEvent.ComputeCameraAngles.BUS.addListener(CoreClientEvents::onCamera);
         //$$ ViewportEvent.ComputeFov.BUS.addListener(CoreClientEvents::onFov);
-        //$$ net.minecraftforge.event.TickEvent.ClientTickEvent.Post.BUS.addListener(e -> com.axeliscore.fx.client.Brillos.tick());
+        //$$ net.minecraftforge.event.TickEvent.ClientTickEvent.Post.BUS.addListener(e -> tickCliente());
         //#elif MC >= 1.21
         //$$ net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CoreClientEvents::onCamera);
         //$$ net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CoreClientEvents::onFov);
         //$$ net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
-        //$$         (net.minecraftforge.event.TickEvent.ClientTickEvent.Post e) -> com.axeliscore.fx.client.Brillos.tick());
+        //$$         (net.minecraftforge.event.TickEvent.ClientTickEvent.Post e) -> tickCliente());
         //#else
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CoreClientEvents::onCamera);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CoreClientEvents::onFov);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ClientTickEvent e) -> {
             if (e.phase == net.minecraftforge.event.TickEvent.Phase.END) {
-                com.axeliscore.fx.client.Brillos.tick();
+                tickCliente();
             }
         });
         //#endif
+    }
+
+    /**
+     * Cada tick del cliente: los efectos (sus capas salen poco a poco), la música de los jefes y las partículas que brillan. Antes iban
+     * con el dibujo de la interfaz, y en 1.20.1 con la interfaz escondida (F1) los efectos dejaban de salir.
+     */
+    static void tickCliente() {
+        com.axeliscore.fx.client.EfectosCliente.tick();
+        com.axeliscore.combat.client.MusicaJefe.tick();
+        com.axeliscore.fx.client.Brillos.tick();
     }
 
     /** El campo de visión de este cuadro (para pasar puntos del mundo a la pantalla: barras de vida y números de daño). */

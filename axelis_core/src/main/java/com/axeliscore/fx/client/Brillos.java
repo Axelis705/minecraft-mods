@@ -45,6 +45,10 @@ public final class Brillos {
     }
 
     private static final List<P> PS = new ArrayList<>();
+    /** Luces puestas en el mundo cerca de la cámara: {posición, fuerza, tipo, ¿bloque lleno?}. Se buscan cada segundo. */
+    private static final List<long[]> FUENTES = new ArrayList<>();
+    private static int vueltaFuentes;
+    private static final int TIPO_FUEGO = 1, TIPO_ALMA = 2, TIPO_ROJO = 3, TIPO_MORADO = 4, TIPO_FRIO = 5;
     private static final java.util.Random R = new java.util.Random();
     private static Escena marca;
     private static boolean hayResplandor;
@@ -139,9 +143,12 @@ public final class Brillos {
             p.z = nz;
             p.rot += p.vrot;
         }
+        if (++vueltaFuentes % 20 == 0) {
+            buscarFuentes(mc);
+        }
         // ¿hay algo que alumbre cerca? (para su resplandor)
-        hayResplandor = false;
-        if (oscuridad(mc.level, BlockPos.containing(Draw.camPos())) > 0.08F) {
+        hayResplandor = !FUENTES.isEmpty();
+        if (!hayResplandor && oscuridad(mc.level, BlockPos.containing(Draw.camPos())) > 0.08F) {
             Vec3 c = Draw.camPos();
             for (Entity e : mc.level.entitiesForRendering()) {
                 if (e.distanceToSqr(c) < 32 * 32 && Luces.nivelDe(e) >= 7) {
@@ -168,6 +175,42 @@ public final class Brillos {
                 marca = null;
             }
         }
+    }
+
+    /** Las luces puestas en los bloques cercanos (antorchas, faroles, piedra luminosa...), sin los líquidos (la lava sería demasiado). */
+    private static void buscarFuentes(Minecraft mc) {
+        FUENTES.clear();
+        Vec3 cam = Draw.camPos();
+        if (oscuridad(mc.level, BlockPos.containing(cam)) < 0.08F) {
+            return;
+        }
+        int cx = (int) Math.floor(cam.x) >> 4, cz = (int) Math.floor(cam.z) >> 4;
+        List<long[]> todas = new ArrayList<>();
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                if (!mc.level.hasChunk(cx + dx, cz + dz)) {
+                    continue;
+                }
+                mc.level.getChunk(cx + dx, cz + dz).findBlockLightSources((pos, st) -> {
+                    if (todas.size() >= 600 || !st.getFluidState().isEmpty()) {
+                        return;
+                    }
+                    int em = st.getLightEmission();
+                    if (em < 10 || st.getBlock() instanceof com.axeliscore.luz.LuzBlock || pos.distToCenterSqr(cam) > 28 * 28) {
+                        return;
+                    }
+                    String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath();
+                    int tipo = id.contains("soul") ? TIPO_ALMA : id.contains("redstone") ? TIPO_ROJO
+                            : id.contains("amethyst") || id.contains("crying") || id.contains("portal") ? TIPO_MORADO
+                            : id.contains("sea_lantern") || id.contains("end_rod") || id.contains("beacon") || id.contains("conduit") ? TIPO_FRIO
+                            : id.contains("torch") || id.contains("lantern") || id.contains("fire") || id.contains("candle") || id.contains("jack_o")
+                            ? TIPO_FUEGO : 0;
+                    todas.add(new long[] {pos.asLong(), em, tipo, st.canOcclude() ? 1 : 0});
+                });
+            }
+        }
+        todas.sort((a, b) -> Double.compare(BlockPos.of(a[0]).distToCenterSqr(cam), BlockPos.of(b[0]).distToCenterSqr(cam)));
+        FUENTES.addAll(todas.subList(0, Math.min(64, todas.size())));
     }
 
     private static boolean solido(Level l, double x, double y, double z) {
@@ -298,11 +341,34 @@ public final class Brillos {
         return f;
     }
 
-    /** El halo de luz de lo que alumbra (antorchas en la mano, cosas en llamas, blazes...). */
+    /** El halo de luz de lo que alumbra (antorchas en la mano, cosas en llamas, blazes...) y de las luces puestas en el mundo. */
     private static void resplandores(Minecraft mc, Foto f, Vec3 base, Vec3 cam, float pt, double time, Vector3f cr, Vector3f cu) {
         int n = 0;
         if (hayResplandor) {
             float osc = oscuridad(mc.level, BlockPos.containing(cam));
+            for (long[] fu : FUENTES) {
+                BlockPos bp = BlockPos.of(fu[0]);
+                int em = (int) fu[1], tipo = (int) fu[2];
+                boolean lleno = fu[3] == 1;
+                float[] col = switch (tipo) {
+                    case TIPO_FUEGO -> new float[] {1F, 0.66F, 0.3F};
+                    case TIPO_ALMA -> new float[] {0.45F, 0.85F, 1F};
+                    case TIPO_ROJO -> new float[] {1F, 0.3F, 0.22F};
+                    case TIPO_MORADO -> new float[] {0.8F, 0.5F, 1F};
+                    case TIPO_FRIO -> new float[] {0.82F, 0.93F, 1F};
+                    default -> new float[] {1F, 0.9F, 0.7F};
+                };
+                long sem = fu[0];
+                float flick = tipo == TIPO_FUEGO || tipo == TIPO_ALMA
+                        ? (float) (0.84 + 0.09 * Math.sin(time * 8.3 + (sem & 63)) + 0.07 * Math.sin(time * 21.1 + (sem >> 6 & 63))) : 1F;
+                float b = (lleno ? 0.16F : 0.26F) * osc * em / 15F * flick;
+                double d = Math.sqrt(bp.distToCenterSqr(cam));
+                float lejos = (float) Math.max(0, 1 - Math.max(0, d - 16) / 12);  // se apagan suave a lo lejos
+                double tam = lleno ? 1.9 : 0.45 + em * 0.05;
+                frente(f.luz, bp.getX() + 0.5 - base.x, bp.getY() + (lleno ? 0.5 : 0.6) - base.y, bp.getZ() + 0.5 - base.z, (float) tam, 0, col,
+                        b * lejos, cr, cu);
+                n++;
+            }
             for (Entity e : mc.level.entitiesForRendering()) {
                 if (n >= 32) {
                     break;
@@ -353,10 +419,10 @@ public final class Brillos {
                     fuego = true;
                 }
                 float flick = fuego ? (float) (0.82 + 0.1 * Math.sin(time * 9.1 + e.getId()) + 0.08 * Math.sin(time * 23.7 + e.getId() * 3)) : 1F;
-                float b = 0.24F * osc * lv / 15F * flick;
-                double tam = 0.35 + lv * 0.065;
+                float b = 0.42F * osc * lv / 15F * flick;
+                double tam = 0.4 + lv * 0.07;
                 frente(f.luz, p.x - base.x, p.y - base.y, p.z - base.z, (float) tam, 0, col, b, cr, cu);
-                frente(f.luz, p.x - base.x, p.y - base.y, p.z - base.z, (float) tam * 0.32F, 0, new float[] {1F, 0.95F, 0.85F}, b * 1.3F, cr, cu);
+                frente(f.luz, p.x - base.x, p.y - base.y, p.z - base.z, (float) tam * 0.3F, 0, new float[] {1F, 0.95F, 0.85F}, b * 1.6F, cr, cu);
                 n++;
             }
         }

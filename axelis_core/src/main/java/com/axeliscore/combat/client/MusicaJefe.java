@@ -48,10 +48,11 @@ public final class MusicaJefe {
     }
 
     public static void init() {
-        com.axeliscore.fx.client.Hud.add((g, w, h) -> tick());
+        // su tick va con el del cliente (CoreClientEvents): así sigue aunque se esconda la interfaz (F1)
     }
 
-    private static void tick() {
+    /** Cada tick del cliente (lo llama CoreClientEvents). */
+    public static void tick() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) {
             cambiar("");

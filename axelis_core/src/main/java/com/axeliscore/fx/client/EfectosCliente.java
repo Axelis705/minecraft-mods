@@ -86,7 +86,7 @@ public final class EfectosCliente {
     }
 
     public static void init() {
-        Hud.add((g, w, h) -> tick());
+        // su tick va con el del cliente (CoreClientEvents), no con el dibujo de la interfaz: así sigue aunque se esconda (F1)
     }
 
     /** Olvida los efectos leídos (se vuelven a leer; lo llama la recarga del estudio). */
@@ -165,7 +165,8 @@ public final class EfectosCliente {
 
     // ------------------------------------------------------------------ cada tick
 
-    private static void tick() {
+    /** Cada tick del cliente (lo llama CoreClientEvents). */
+    public static void tick() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) {
             ACTIVOS.clear();

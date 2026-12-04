@@ -206,6 +206,7 @@ execute positioned 300 -60 0 run mundos estructura deshacer
 execute unless block 300 -60 44 minecraft:iron_door run say PRUEBA_SANTUARIO_DESHECHO_OK
 execute if entity @e[type=mundos_de_axelis:habitante,nbt={NpcState:1}] run say PRUEBA_RUDA_SIGUE_TRAS_DESHACER_OK
 forceload add 320 -40 345 -5
+#pausa 3
 execute positioned 330 -60 -30 rotated 0 0 run mundos vecinos plantar
 execute if block 330 -60 -29 minecraft:spruce_door run say PRUEBA_RUDA_CASA_PUERTA_OK
 execute if block 330 -56 -26 minecraft:lantern run say PRUEBA_RUDA_CASA_FAROL_OK
