@@ -61,6 +61,21 @@ final class FlashApp extends App {
         y += 16;
         boolean hand = Flash.inHand(Minecraft.getInstance());
         centered(g, Component.translatable(hand ? "celular.flash.hint" : "celular.flash.need_hand"), y, hand ? 0xFF8E8E93 : 0xFFFF9F0A);
+        // abajo, chiquito: la tecla para prenderla sin abrir el celular (o cómo ponerle una)
+        Component tip = PhoneHud.FLASHLIGHT.isUnbound() ? Component.translatable("celular.flash.key_tip")
+                : Component.translatable("celular.flash.key", PhoneHud.FLASHLIGHT.getTranslatedKeyMessage());
+        net.minecraft.client.gui.Font f = font();
+        float sc = 0.6F;
+        java.util.List<net.minecraft.util.FormattedCharSequence> lines = f.split(tip, (int) ((s.dw() - 16) / sc));
+        int ty = s.cy1 - 6 - Math.round(lines.size() * 9 * sc);
+        for (net.minecraft.util.FormattedCharSequence l : lines) {
+            g.push();
+            g.translate(cx - f.width(l) * sc / 2F, ty, 0);
+            g.scale(sc, sc, 1F);
+            g.drawString(f, l, 0, 0, 0xFF636366, false);
+            g.pop();
+            ty += Math.round(9 * sc);
+        }
     }
 
     @Override

@@ -398,12 +398,19 @@ final class ActivityApp extends App {
                 }
             }
             String name = Component.translatable("celular.activity.badge." + id).getString();
-            List<net.minecraft.util.FormattedCharSequence> lines = f.split(Component.literal(name), (int) ((cw - 2) / 0.55F));
+            // una palabra larga ("Cazamonstruos") se achica un poco en vez de partirse a la mitad
+            float sc = 0.55F;
+            for (String w : name.split(" ")) {
+                if (f.width(w) * sc > cw - 2) {
+                    sc = Math.max(0.42F, (cw - 2) / (float) f.width(w));
+                }
+            }
+            List<net.minecraft.util.FormattedCharSequence> lines = f.split(Component.literal(name), (int) Math.ceil((cw - 2) / sc) + 1);
             for (int k = 0; k < Math.min(2, lines.size()); k++) {
-                int lw = (int) (f.width(lines.get(k)) * 0.55F);
+                int lw = (int) (f.width(lines.get(k)) * sc);
                 g.push();
                 g.translate(ccx - lw / 2F, by + 26 + k * 6, 0);
-                g.scale(0.55F, 0.55F, 1F);
+                g.scale(sc, sc, 1F);
                 g.drawString(f, lines.get(k), 0, 0, got ? 0xFFFFFFFF : 0xFF8E8E93, false);
                 g.pop();
             }

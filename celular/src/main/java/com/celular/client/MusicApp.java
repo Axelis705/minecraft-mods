@@ -417,6 +417,11 @@ final class MusicApp extends App {
         }
         y += 6;
         y = texto(g, Component.translatable("celular.pc.note"), x0 + 2, y, x1 - x0 - 4, s.sub(), 0.6F);
+        if (Prefs.pcMusic) {
+            // las teclas de música del celular también pausan / pasan la canción de la PC
+            y += 4;
+            y = texto(g, Component.translatable("celular.pc.keys"), x0 + 2, y, x1 - x0 - 4, s.sub(), 0.6F);
+        }
         g.noScissor();
         scroll.update(y - y0 + 6, bottom - ctop);
     }
