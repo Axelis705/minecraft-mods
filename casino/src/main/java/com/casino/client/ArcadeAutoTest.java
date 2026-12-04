@@ -70,8 +70,8 @@ public final class ArcadeAutoTest {
 
     private static void tick() {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null && mc.screen != null) {
-            skipWarning(mc.screen);
+        if (mc.player == null && ClientScreens.current() != null) {
+            skipWarning(ClientScreens.current());
         }
         if (mc.player == null || mc.level == null || mc.getSingleplayerServer() == null) {
             return;
