@@ -72,6 +72,9 @@ public final class SelfTest {
                     lvl.setBlock(pos, Blocks.AIR.defaultBlockState(), 2);
                 }
                 bad += check(log, "luz_suave", gPlaced && gGone);
+                // la fuerza de la luz baja con la distancia (estado "nivel")
+                bad += check(log, "luz_por_distancia",
+                        CelularReg.FLASH_LIGHT.get().defaultBlockState().setValue(FlashLightBlock.NIVEL, 11).getLightEmission() == 11);
             }
         } catch (Throwable e) {
             bad += check(log, "luz " + e, false);

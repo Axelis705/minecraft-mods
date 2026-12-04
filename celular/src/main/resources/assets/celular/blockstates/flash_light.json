@@ -1,7 +1,9 @@
 {
-  "variants": {
-    "": {
-      "model": "celular:block/flash_light"
+  "multipart": [
+    {
+      "apply": {
+        "model": "celular:block/flash_light"
+      }
     }
-  }
+  ]
 }

@@ -466,21 +466,50 @@ public final class AutoTest {
         photo("5_bocinas", 2000, () -> lookFrom(7.5, -3.6, 7.5, GROUND + 0.5, -6.5));
         photo("5_bocina_cerca", 1500, () -> lookFrom(6.5, -4.4, 6.5, GROUND + 0.45, -6.5));
 
-        // ---- de noche: la linterna (la mía en la mano y la del otro jugador)
+        // ---- de noche: la linterna (la mía en la mano y la del otro jugador). Una pared de piedra delante del otro jugador para ver el
+        // círculo de luz sobre ella, el cono en el aire y el polvito.
+        add("pared", 600, () -> {
+            cmd("fill -5 -60 -7 6 -55 -7 minecraft:stone_bricks");
+            cmd("fill -5 -60 -6 -5 -58 -4 minecraft:stone_bricks");
+        });
         photo("6_noche_linterna_otro", 3000, () -> {
             cmd("time set 18000");
-            fakeUses(PhoneUse.FLASH, 20F);
-            lookFrom(FX + 3.5, FZ + 2.5, FX, GROUND + 1.0, FZ - 2);
+            fakeUses(PhoneUse.FLASH, 8F);
+            lookFrom(FX + 4.5, FZ + 2.5, FX - 0.5, GROUND + 1.2, FZ - 4);
+        });
+        add("haz del otro", 300, () -> check(Haz.ultimosHaces >= 1 && Haz.ultimasCaras > 0, "haz_otro " + Haz.ultimosHaces + " " + Haz.ultimasCaras));
+        photo("6_noche_linterna_lado", 2000, () -> lookFrom(FX + 6.5, FZ - 3.5, FX - 0.5, GROUND + 1.2, FZ - 3));
+        // me apunta a la cara: encandila
+        photo("6_noche_encandila", 2500, () -> {
+            fakeUses(PhoneUse.FLASH, -2F);
+            lookFrom(FX + 0.6, FZ - 5.5, FX, GROUND + 1.4, FZ);
+        });
+        photo("6_noche_lluvia", 3500, () -> {
+            cmd("weather rain");
+            fakeUses(PhoneUse.FLASH, 8F);
+            lookFrom(FX + 4.5, FZ + 2.5, FX - 0.5, GROUND + 1.2, FZ - 4);
         });
         photo("6_noche_mi_linterna", 3000, () -> {
+            cmd("weather clear");
             fakeUses(PhoneUse.OFF, 0F);
             ui(false);
             cmd("tp @a 0.5 -60 8.5 180 25");
             myScreen(PhoneUse.FLASH);
+            Flash.on = true;
+        });
+        add("mi haz", 300, () -> check(Haz.ultimosHaces >= 1 && Haz.ultimasCaras > 0, "haz_mio " + Haz.ultimosHaces + " " + Haz.ultimasCaras));
+        photo("6_noche_mi_linterna_pared", 3000, () -> cmd("tp @a 0.5 -60 1.5 180 4"));
+        photo("6_noche_mi_linterna_3p", 3000, () -> {
+            cmd("tp @a 2.5 -60 3.5 160 10");
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
         });
         add("de día", 1000, () -> {
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            Flash.on = false;
             myScreen(PhoneUse.OFF);
             cmd("time set 6000");
+            cmd("fill -5 -60 -7 6 -55 -7 minecraft:air");
+            cmd("fill -5 -60 -6 -5 -58 -4 minecraft:air");
         });
 
         // ---- otros tamaños de pantalla (solo en 1.20.1: el acomodo es el mismo código en todas las versiones)

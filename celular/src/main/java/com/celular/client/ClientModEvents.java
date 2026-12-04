@@ -31,6 +31,11 @@ public final class ClientModEvents {
         e.register(PhoneHud.FLASHLIGHT);
     }
 
+    @SubscribeEvent
+    public static void onRenderers(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers e) {
+        e.registerEntityRenderer(com.celular.CelularReg.HAZ.get(), HazRenderer::new);
+    }
+
     //#if MC >= 1.20.5
     //$$ @SubscribeEvent
     //$$ public static void onOverlays(AddGuiOverlayLayersEvent e) {

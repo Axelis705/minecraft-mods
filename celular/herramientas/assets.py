@@ -1965,6 +1965,68 @@ def linterna_hud():
     save(Image.fromarray(glow, "RGBA"), "gui/flash_glow.png", blur=True)
 
 
+def linterna_mundo():
+    """El haz de la linterna en el mundo: círculo de luz (centro fuerte, meseta, orilla suave y un anillito del reflector), vetas del
+    cono, polvito y el brillo del celular. Todo "premultiplicado" (el color ya trae la fuerza): la luz se suma sobre lo que hay."""
+    import numpy as np
+
+    def smooth(a, b, v):
+        k = np.clip((v - a) / (b - a), 0, 1)
+        return k * k * (3 - 2 * k)
+
+    def guardar(val, tint, rel, clamp=False):
+        val = np.clip(val, 0, 1)
+        img = np.zeros(val.shape + (4,), np.uint8)
+        for i in range(3):
+            img[..., i] = (val * tint[i]).astype(np.uint8)
+        img[..., 3] = (val * 255).astype(np.uint8)
+        p = os.path.join(TEX, rel)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        Image.fromarray(img, "RGBA").save(p, optimize=True)
+        with open(p + ".mcmeta", "w") as fh:
+            fh.write('{\n  "texture": {\n    "blur": true' + (',\n    "clamp": true' if clamp else '') + '\n  }\n}\n')
+
+    # círculo de luz (lo que cae sobre los bloques)
+    n = 128
+    y, x = np.mgrid[0:n, 0:n]
+    r = np.sqrt((x - n / 2 + 0.5) ** 2 + (y - n / 2 + 0.5) ** 2) / (n / 2 - 2)
+    centro = 0.55 * np.exp(-(r / 0.2) ** 2)
+    meseta = 0.47 * (1 - smooth(0.5, 0.97, r))
+    anillo = 0.07 * np.exp(-((r - 0.8) / 0.045) ** 2)
+    ondas = 1 + 0.025 * np.sin(r * 46)
+    spot = (centro + meseta + anillo) * ondas
+    spot[r >= 1] = 0
+    guardar(spot, (255, 250, 242), "misc/linterna_spot.png", clamp=True)
+
+    # vetas del cono: se repite de los dos lados (se mueve despacio a lo largo)
+    w, h = 64, 128
+    yy, xx = np.mgrid[0:h, 0:w]
+    u, v = xx / w, yy / h
+    t = 2 * np.pi
+    veta = (0.62 + 0.16 * np.sin(t * (u * 3 + 0.21 * np.sin(t * v * 2))) + 0.12 * np.sin(t * (u * 7 + v * 1 + 0.4))
+            + 0.08 * np.sin(t * (u * 13 - v * 2 + 2.1)) + 0.05 * np.sin(t * (v * 5 + u * 2)))
+    guardar(veta, (255, 255, 255), "misc/linterna_haz.png")
+
+    # polvito
+    m = 16
+    y, x = np.mgrid[0:m, 0:m]
+    r = np.sqrt((x - m / 2 + 0.5) ** 2 + (y - m / 2 + 0.5) ** 2) / (m / 2)
+    mota = np.exp(-(r / 0.45) ** 2)
+    mota[r >= 1] = 0
+    guardar(mota, (255, 255, 255), "misc/linterna_mota.png", clamp=True)
+
+    # brillo del celular: punto fuerte, resplandor y una estrellita de 4 puntas (como en una cámara)
+    n = 128
+    y, x = np.mgrid[0:n, 0:n]
+    dx, dy = (x - n / 2 + 0.5) / (n / 2), (y - n / 2 + 0.5) / (n / 2)
+    r = np.sqrt(dx ** 2 + dy ** 2)
+    halo = np.exp(-(r / 0.07) ** 2) + 0.42 * np.exp(-(r / 0.32) ** 2)
+    rayos = 0.28 * (np.exp(-(dy / 0.012) ** 2) + np.exp(-(dx / 0.012) ** 2)) * np.clip(1 - r, 0, 1) ** 2
+    halo = halo + rayos
+    halo[r >= 1] = 0
+    guardar(halo, (236, 243, 255), "misc/linterna_halo.png", clamp=True)
+
+
 def hsv_rgb(h, sat, v):
     import colorsys
     r, g, b = colorsys.hsv_to_rgb((h % 360) / 360.0, sat, v)
@@ -1978,6 +2040,7 @@ def main():
     headphones()
     speaker_block()
     linterna_hud()
+    linterna_mundo()
     apps = [icon_insta(), icon_camera(), icon_gallery(), icon_phone(), icon_patreon(), icon_settings(), icon_music(), icon_weather(),
             icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet(), icon_activity()]
     atlas = Image.new("RGBA", (S * len(apps), S), (0, 0, 0, 0))

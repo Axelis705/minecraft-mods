@@ -69,7 +69,7 @@ public final class Flash {
             ClientHooks.play(com.celular.CelularReg.FLASH_OFF.get(), 1.0F, 0.5F);
             com.celular.plat.Plat.msg(mc.player, Component.translatable("celular.flash.off_msg"), true);
         }
-        beams(mc);
+        Haz.frame(mc);                                     // el haz de luz (el mío y el de los demás) se dibuja en el mundo
         int want = screen(mc);
         if (sent == -1 && !Prefs.shareLocation) {
             // recién entró al mundo: el servidor no sabe que no quiere compartir su ubicación
@@ -81,38 +81,10 @@ public final class Flash {
         }
     }
 
-    private static long beamAt;
-    private static final java.util.Random RND = new java.util.Random();
-
-    /** El haz de la linterna se ve: motitas de luz flotando delante de quien alumbra (de cualquier jugador cerca). */
-    private static void beams(Minecraft mc) {
-        long now = System.currentTimeMillis();
-        if (now - beamAt < 70 || mc.isPaused()) {
-            return;
-        }
-        beamAt = now;
-        for (net.minecraft.world.entity.player.Player p : mc.level.players()) {
-            boolean lit = PhoneUse.get(p.getMainHandItem()) == PhoneUse.FLASH || PhoneUse.get(p.getOffhandItem()) == PhoneUse.FLASH;
-            if (!lit || p.distanceToSqr(mc.player) > 48 * 48) {
-                continue;
-            }
-            if (p == mc.player && (mc.options.getCameraType().isFirstPerson()
-                    || mc.options.getCameraType() == net.minecraft.client.CameraType.THIRD_PERSON_FRONT)) {
-                continue;               // la mía en primera persona (o viéndome de frente): las chispas tapaban la vista
-            }
-            net.minecraft.world.phys.Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
-            double d = 1.2 + RND.nextDouble() * 9.0;
-            double spread = 0.08 * d;
-            double x = eye.x + look.x * d + (RND.nextDouble() - 0.5) * spread;
-            double y = eye.y - 0.2 + look.y * d + (RND.nextDouble() - 0.5) * spread;
-            double z = eye.z + look.z * d + (RND.nextDouble() - 0.5) * spread;
-            mc.level.addParticle(net.minecraft.core.particles.ParticleTypes.END_ROD, x, y, z, 0.0, 0.002, 0.0);
-        }
-    }
-
     static void reset() {
         on = false;
         sent = -1;
+        Haz.reset();
     }
 
     // ------------------------------------------------------------------ cómo se ve en primera persona
@@ -149,7 +121,7 @@ public final class Flash {
         int size = (int) (Math.max(sw, sh * 1.78F) * 1.3F);
         sway(mc, sw, sh);
         int x = sw / 2 - size / 2 + Math.round(swayX), y = sh / 2 - size / 2 + Math.round(swayY);
-        int a = (int) (k * 0.6F * 255);
+        int a = (int) (k * 0.5F * 255);
         g.blitTint(DARK, x, y, size, size, 0, 0, 128, 128, 128, 128, a << 24 | 0xFFFFFF);
         if (y > 0) {
             g.fill(0, 0, sw, y, a << 24);

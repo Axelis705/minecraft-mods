@@ -225,8 +225,10 @@ public final class PhoneUse {
             spot = libre(level, bh.getBlockPos().relative(bh.getDirection()), look, 4);
             dist = hit.getLocation().distanceTo(eye);
         }
-        // apuntando al cielo no hay punto que alumbrar: solo la luz de cerca
-        place(s, level, p, LIGHTS, spot, CelularReg.FLASH_LIGHT.get());
+        // apuntando al cielo no hay punto que alumbrar: solo la luz de cerca. La fuerza baja con la distancia (15 hasta 9 bloques,
+        // después uno menos cada 3.5 bloques: a 28 bloques queda en 10), como una linterna de verdad
+        int nivel = dist <= 9 ? 15 : Math.max(9, 15 - (int) ((dist - 9) / 3.5));
+        place(s, level, p, LIGHTS, spot, CelularReg.FLASH_LIGHT.get().defaultBlockState().setValue(FlashLightBlock.NIVEL, nivel));
         // luz suave a unos pasos delante (si el punto está lejos); así no se queda oscuro alrededor
         BlockPos glow = null;
         if (dist > 6.5) {
@@ -235,7 +237,7 @@ public final class PhoneUse {
                 glow = null;
             }
         }
-        place(s, level, p, GLOWS, glow, CelularReg.FLASH_GLOW.get());
+        place(s, level, p, GLOWS, glow, CelularReg.FLASH_GLOW.get().defaultBlockState());
     }
 
     /** Un bloque libre (aire o ya una luz) en {@code b} o un poco más cerca del jugador; null si no hay. */
@@ -253,8 +255,8 @@ public final class PhoneUse {
     }
 
     /** Pone (o mueve) una luz de la linterna de este jugador; {@code want} null = apagarla. */
-    private static void place(MinecraftServer s, ServerLevel level, ServerPlayer p, Map<UUID, Light> map, BlockPos want,
-                              net.minecraft.world.level.block.Block block) {
+    private static void place(MinecraftServer s, ServerLevel level, ServerPlayer p, Map<UUID, Light> map, BlockPos want, BlockState luz) {
+        net.minecraft.world.level.block.Block block = luz.getBlock();
         Light old = map.get(p.getUUID());
         if (want == null) {
             if (old != null) {
@@ -263,16 +265,23 @@ public final class PhoneUse {
             }
             return;
         }
-        if (old != null && old.pos.equals(want) && old.dim == level.dimension() && level.getBlockState(want).getBlock() == block) {
-            return;                                        // sigue alumbrando lo mismo
+        if (old != null && old.pos.equals(want) && old.dim == level.dimension()) {
+            BlockState ya = level.getBlockState(want);
+            if (ya == luz) {
+                return;                                    // sigue alumbrando lo mismo
+            }
+            if (ya.getBlock() == block) {
+                level.setBlock(want, luz, 2);              // mismo lugar, otra distancia: solo cambia la fuerza
+                return;
+            }
         }
         map.put(p.getUUID(), new Light(level.dimension(), want));
         if (old != null) {
             remove(s, old);
         }
         BlockState now = level.getBlockState(want);
-        if (now.isAir() || esLuz(now) && now.getBlock() != block && !lightInUseOther(level, want, map)) {
-            level.setBlock(want, block.defaultBlockState(), 2);
+        if (now.isAir() || esLuz(now) && now != luz && !lightInUseOther(level, want, map)) {
+            level.setBlock(want, luz, 2);
         }
     }
 

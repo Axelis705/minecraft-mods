@@ -28,6 +28,7 @@ public class Celular {
         CelularReg.BLOCKS.register(bus);
         CelularReg.SOUNDS.register(bus);
         CelularReg.TABS.register(bus);
+        CelularReg.ENTITIES.register(bus);
         //#if MC >= 26.1
         //$$ FMLCommonSetupEvent.getBus(bus).addListener(this::commonSetup);
         //#else

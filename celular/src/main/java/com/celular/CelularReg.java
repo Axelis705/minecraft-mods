@@ -21,6 +21,13 @@ public final class CelularReg {
     public static final DeferredRegister<net.minecraft.world.level.block.Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Celular.MODID);
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, Celular.MODID);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Celular.MODID);
+    public static final DeferredRegister<net.minecraft.world.entity.EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES,
+            Celular.MODID);
+
+    /** Marca invisible que solo existe en cada cliente: dibuja el haz de las linternas (ver {@code client/Haz}). Nunca se crea en el servidor. */
+    public static final RegistryObject<net.minecraft.world.entity.EntityType<HazEntity>> HAZ = ENTITIES.register("haz",
+            () -> Reg.entity("haz", net.minecraft.world.entity.EntityType.Builder.<HazEntity>of(HazEntity::new,
+                    net.minecraft.world.entity.MobCategory.MISC).sized(0.1F, 0.1F).noSave().noSummon().clientTrackingRange(4)));
 
     /** Colores de la carcasa (el primero es el celular "normal"). */
     public static final String[] COLORS = {"black", "white", "pink", "blue", "green", "purple", "gold", "red"};
@@ -55,11 +62,11 @@ public final class CelularReg {
     /** La luz invisible de la linterna (no tiene objeto). */
     public static final RegistryObject<net.minecraft.world.level.block.Block> FLASH_LIGHT = BLOCKS.register("flash_light",
             () -> new FlashLightBlock(Reg.block("flash_light").noCollission().replaceable().noLootTable().randomTicks()
-                    .lightLevel(st -> 15)));
+                    .lightLevel(st -> st.getValue(FlashLightBlock.NIVEL)), 15));
     /** La luz suave de la linterna, unos pasos delante de quien alumbra. */
     public static final RegistryObject<net.minecraft.world.level.block.Block> FLASH_GLOW = BLOCKS.register("flash_glow",
             () -> new FlashLightBlock(Reg.block("flash_glow").noCollission().replaceable().noLootTable().randomTicks()
-                    .lightLevel(st -> 10)));
+                    .lightLevel(st -> st.getValue(FlashLightBlock.NIVEL)), 10));
 
     public static final RegistryObject<SoundEvent> SHUTTER = sound("shutter");
     public static final RegistryObject<SoundEvent> RINGTONE = sound("ringtone");
