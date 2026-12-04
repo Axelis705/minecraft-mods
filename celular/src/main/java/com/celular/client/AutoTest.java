@@ -278,6 +278,17 @@ public final class AutoTest {
             photo("2_app_" + a, a.equals("map") ? 3500 : 1800, () -> ClientHooks.open(new PhoneScreen(0, a)));
         }
         photo("2_app_camera", 2500, () -> ClientHooks.open(new CameraScreen(0)));
+        photo("2_app_camera_zoom", 2500, () -> {
+            CameraScreen c = new CameraScreen(0);
+            ClientHooks.open(c);
+            c.prueba(false, 2F);
+        });
+        add("zoom", 200, () -> check(CameraScreen.zoomActual > 1.8F, "camara_zoom " + CameraScreen.zoomActual));
+        photo("2_app_camera_selfie", 2500, () -> {
+            CameraScreen c = new CameraScreen(0);
+            ClientHooks.open(c);
+            c.prueba(true, 1F);
+        });
         add("cerrar", 800, AutoTest::close);
 
         // ---- el celular en la mano (primera persona)

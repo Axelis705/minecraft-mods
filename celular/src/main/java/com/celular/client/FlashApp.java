@@ -67,7 +67,7 @@ final class FlashApp extends App {
         net.minecraft.client.gui.Font f = font();
         float sc = 0.6F;
         java.util.List<net.minecraft.util.FormattedCharSequence> lines = f.split(tip, (int) ((s.dw() - 16) / sc));
-        int ty = s.cy1 - 6 - Math.round(lines.size() * 9 * sc);
+        int ty = s.cy1 - 11 - Math.round(lines.size() * 9 * sc);
         for (net.minecraft.util.FormattedCharSequence l : lines) {
             g.push();
             g.translate(cx - f.width(l) * sc / 2F, ty, 0);

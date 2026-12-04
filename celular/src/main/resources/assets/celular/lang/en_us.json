@@ -38,7 +38,7 @@
   "celular.time.day": "%sd ago",
   "celular.camera.photo": "PHOTO",
   "celular.camera.selfie": "SELFIE",
-  "celular.camera.help": "Drag to look · Space: photo · Tab: selfie · Esc: exit",
+  "celular.camera.help": "Drag to look · Wheel: zoom · Space: photo · Tab: selfie · Esc: exit",
   "celular.gallery.pick": "Pick a photo",
   "celular.gallery.empty": "No photos yet. Take one with the Camera.",
   "celular.gallery.open_camera": "Open camera",

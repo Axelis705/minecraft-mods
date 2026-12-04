@@ -38,6 +38,14 @@ public class CameraScreen extends BaseScreen {
     private double dragged;
     private boolean pressingShutter;
     private long openedAt;
+    /** Zoom elegido en modo foto (1 = normal; rueda del mouse o los botones 1x / 2x / 5x). */
+    private float zoom = 1F;
+    /** El zoom que se ve ahora (va suave hacia el elegido); lo usa {@link ClientGameEvents} para achicar el campo de visión. */
+    static float zoomActual = 1F;
+    private static final float[] LENTES = {1F, 2F, 5F};
+    private static final float ZOOM_MAX = 8F;
+    /** En selfie la cámara queda a 4 bloques (la de Minecraft): con zoom se ve como una selfie de cerca. */
+    private static final float ZOOM_SELFIE = 2.4F;
 
     public CameraScreen(int color) {
         super(Component.translatable("celular.app.camera"));
@@ -81,6 +89,8 @@ public class CameraScreen extends BaseScreen {
         //#elif MC >= 26.3
         //$$ hud(hudBefore);
         //#endif
+        zoomActual = 1F;
+        Anim.forget("camara:zoom");
         super.removed();
     }
 
@@ -210,6 +220,11 @@ public class CameraScreen extends BaseScreen {
         D.rr(g, width / 2 - mw / 2, vy - 22, width / 2 + mw / 2, vy - 8, 7, 0xB0000000);
         D.circle(g, width / 2 - mw / 2 + 8, vy - 15, 3, (now / 500) % 2 == 0 ? 0xFFFF3B30 : 0xFF7A1A16);
         g.drawString(font, mode, width / 2 - mw / 2 + 15, vy - 19, 0xFFFFD60A, false);
+        // zoom: va suave hacia el elegido
+        zoomActual = Anim.ease("camara:zoom", selfie ? ZOOM_SELFIE : zoom, 10F);
+        if (!selfie) {
+            drawLentes(g, font, mx, my, vy + side - 16);
+        }
         // botón de disparo
         int sx = shutterX(), sy = shutterY();
         boolean hov = Math.hypot(mx - sx, my - sy) < 15;
@@ -242,6 +257,43 @@ public class CameraScreen extends BaseScreen {
         }
     }
 
+    /** Los botones de zoom dentro del visor, abajo: 1x, 2x y 5x (el elegido muestra el zoom exacto, como en el iPhone). */
+    private void drawLentes(G g, Font font, int mx, int my, int cy) {
+        int n = LENTES.length, gap = 22, x0 = width / 2 - (n - 1) * gap / 2;
+        D.rr(g, x0 - 14, cy - 10, x0 + (n - 1) * gap + 14, cy + 10, 10, 0x70000000);
+        int sel = lente();
+        for (int i = 0; i < n; i++) {
+            int cx = x0 + i * gap;
+            boolean on = i == sel;
+            boolean h = Math.hypot(mx - cx, my - cy) < 9;
+            D.circle(g, cx, cy, on ? 9 : 7, on ? 0xE0202020 : h ? 0xC0404040 : 0xA0303030);
+            String t = on ? zoomTexto(zoom) : zoomTexto(LENTES[i]);
+            float sc = on ? 0.6F : 0.5F;
+            int tw = (int) (font.width(t) * sc);
+            g.push();
+            g.translate(cx - tw / 2F, cy - 2.5F, 0);
+            g.scale(sc, sc, 1F);
+            g.drawString(font, t, 0, 0, on ? 0xFFFFD60A : 0xFFFFFFFF, false);
+            g.pop();
+        }
+    }
+
+    /** Qué botón de zoom corresponde al zoom de ahora (el más grande que no lo pasa). */
+    private int lente() {
+        int sel = 0;
+        for (int i = 0; i < LENTES.length; i++) {
+            if (zoom >= LENTES[i] - 0.01F) {
+                sel = i;
+            }
+        }
+        return sel;
+    }
+
+    static String zoomTexto(float z) {
+        float r = Math.round(z * 10) / 10F;
+        return (r == (int) r ? String.valueOf((int) r) : String.format(java.util.Locale.ROOT, "%.1f", r)) + "x";
+    }
+
     // ------------------------------------------------------------------ entrada
 
     @Override
@@ -255,6 +307,16 @@ public class CameraScreen extends BaseScreen {
         if (b == 0 && Math.hypot(x - (sx + 48), y - sy) < 13) {
             toggle();
             return true;
+        }
+        if (b == 0 && !selfie) {
+            int gap = 22, x0 = width / 2 - (LENTES.length - 1) * gap / 2, cy = vy() + side() - 16;
+            for (int i = 0; i < LENTES.length; i++) {
+                if (Math.hypot(x - (x0 + i * gap), y - cy) < 10) {
+                    zoom = LENTES[i];
+                    ClientHooks.tap();
+                    return true;
+                }
+            }
         }
         if (b == 0 && x >= sx - 61 && x <= sx - 35 && Math.abs(y - sy) <= 13) {
             ClientHooks.tap();
@@ -285,9 +347,29 @@ public class CameraScreen extends BaseScreen {
         if (mc.player != null && !pressingShutter) {
             dragged += Math.abs(dx) + Math.abs(dy);
             double k = selfie ? -1 : 1;
-            mc.player.turn(dx * 4 * k, dy * 4);
+            double z = Math.max(1F, zoomActual);       // con zoom se mueve más despacio (si no, salta mucho)
+            mc.player.turn(dx * 4 * k / z, dy * 4 / z);
         }
         return true;
+    }
+
+    @Override
+    protected boolean onScroll(double x, double y, double delta) {
+        if (!selfie && delta != 0) {
+            zoom = (float) Math.max(1F, Math.min(ZOOM_MAX, zoom * (delta > 0 ? 1.15F : 1 / 1.15F)));
+            if (zoom < 1.04F) {
+                zoom = 1F;
+            }
+        }
+        return true;
+    }
+
+    /** Para la prueba automática: selfie o foto, y el zoom. */
+    void prueba(boolean self, float z) {
+        if (self != selfie) {
+            toggle();
+        }
+        zoom = z;
     }
 
     private void toggle() {

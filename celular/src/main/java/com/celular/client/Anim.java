@@ -43,6 +43,11 @@ final class Anim {
         return v.v;
     }
 
+    /** Olvida un valor: la próxima vez empieza directo en su objetivo. */
+    static void forget(Object key) {
+        VALS.remove(key);
+    }
+
     /** Interruptor (20 × 11) con la bolita que se desliza y el color que cambia. */
     static void toggle(G g, int sx, int sy, boolean on, Object key) {
         float k = ease(key, on ? 1F : 0F, 16F);

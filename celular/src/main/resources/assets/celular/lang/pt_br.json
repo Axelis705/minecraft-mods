@@ -38,7 +38,7 @@
   "celular.time.day": "há %s d",
   "celular.camera.photo": "FOTO",
   "celular.camera.selfie": "SELFIE",
-  "celular.camera.help": "Arraste para olhar · Espaço: foto · Tab: selfie · Esc: sair",
+  "celular.camera.help": "Arraste para olhar · Roda: zoom · Espaço: foto · Tab: selfie · Esc: sair",
   "celular.gallery.pick": "Escolha uma foto",
   "celular.gallery.empty": "Ainda não há fotos. Tire uma com a Câmera.",
   "celular.gallery.open_camera": "Abrir a câmera",
