@@ -452,7 +452,7 @@ public class HoopBE extends ArcadeBE {
 
     /** Hacia dónde mira la cámara del que juega. */
     public float[] look(float pt) {
-        return new float[]{hoopX(pt) * 0.5F + aim(pt) * 0.12F, 1.40F, -0.85F};
+        return new float[]{hoopX(pt) * 0.5F + aim(pt) * 0.12F, 1.30F, -0.85F};
     }
 
     /** La rampa por donde regresan los balones: altura (centro del balón) en z. */
@@ -550,16 +550,16 @@ public class HoopBE extends ArcadeBE {
                 level.playLocalSound(w[0], w[1], w[2], ModSounds.GALLERY_DING.get(), SoundSource.BLOCKS, 0.7F, 1.2F, false);
                 float hx = HoopPhysics.hoopX(tAt[i] + s);
                 boolean fire = (tFlags[i] & F_FIRE) != 0;
-                for (int k = 0; k < (fire ? 10 : 5); k++) {
-                    particle(fire ? ParticleTypes.FLAME : ParticleTypes.FIREWORK, hx + (r.nextFloat() - 0.5F) * 0.2F, HoopPhysics.HOOP_Y - 0.05F,
+                for (int k = 0; k < 5; k++) {
+                    particle(fire ? ParticleTypes.SMALL_FLAME : ParticleTypes.FIREWORK, hx + (r.nextFloat() - 0.5F) * 0.2F, HoopPhysics.HOOP_Y - 0.05F,
                             HoopPhysics.HOOP_Z + (r.nextFloat() - 0.5F) * 0.2F, (r.nextFloat() - 0.5F) * 0.06F, 0.02F + r.nextFloat() * 0.05F,
                             (r.nextFloat() - 0.5F) * 0.06F);
                 }
             }
             // el balón "en llamas" deja fuego al volar
-            if ((tFlags[i] & F_FIRE) != 0 && s < pa.ticks) {
+            if ((tFlags[i] & F_FIRE) != 0 && s < pa.ticks && s % 2 == 0) {
                 float[] q = pa.at(s);
-                particle(ParticleTypes.FLAME, q[0], q[1], q[2], 0, 0.01F, 0);
+                particle(ParticleTypes.SMALL_FLAME, q[0], q[1], q[2], 0, 0.005F, 0);
             }
             // rebota en la rampa al caer
             if (s == pa.ticks - 1) {
