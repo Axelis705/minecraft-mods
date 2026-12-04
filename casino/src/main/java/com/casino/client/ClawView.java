@@ -115,9 +115,28 @@ public final class ClawView {
         mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
         if (!hidGui) {
             hidGui = true;
-            guiWas = mc.options.hideGui;
-            mc.options.hideGui = true;   // sin la barra de abajo: no tapa tus manos
+            guiWas = hud(true);   // sin la barra de abajo: no tapa tus manos
         }
+    }
+
+    /** Esconde o muestra la barra de abajo (el HUD); devuelve cómo estaba. */
+    private static boolean hud(boolean hidden) {
+        Minecraft mc = Minecraft.getInstance();
+        //#if MC >= 26.3
+        //$$ boolean was = mc.gui.hud.isHidden();
+        //$$ try {
+        //$$     net.minecraftforge.fml.util.ObfuscationReflectionHelper.setPrivateValue(net.minecraft.client.gui.Hud.class, mc.gui.hud, hidden, "isHidden");
+        //$$ } catch (Exception ex) {
+        //$$     Casino.LOGGER.debug("No se pudo ocultar el HUD", ex);
+        //$$ }
+        //$$ return was;
+        //#elif MC >= 26.1
+        //$$ return false;
+        //#else
+        boolean was = mc.options.hideGui;
+        mc.options.hideGui = hidden;
+        return was;
+        //#endif
     }
 
     private static boolean hidGui, guiWas;
@@ -143,7 +162,7 @@ public final class ClawView {
         prev = null;
         if (hidGui) {
             hidGui = false;
-            mc.options.hideGui = guiWas;
+            hud(guiWas);
         }
     }
 
