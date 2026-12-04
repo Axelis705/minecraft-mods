@@ -334,6 +334,7 @@ public final class ClientHooks {
         Notes.reset();
         MapApp.reset();
         WalletApp.reset();
+        Actividad.reset();
         com.celular.music.MusicPlayer.stop();          // al salir del mundo se calla la música
     }
 }

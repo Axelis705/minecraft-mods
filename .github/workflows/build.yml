@@ -97,6 +97,8 @@ jobs:
           java -cp out MusicTest celular/tests/fixtures/tono.mp3
           javac -encoding UTF-8 -d out celular/src/main/java/com/celular/music/Meta.java celular/src/main/java/com/celular/music/Letra.java celular/src/main/java/com/celular/music/Letras.java celular/src/main/java/com/celular/music/NombreLimpio.java celular/tests/LetrasTest.java
           java -cp out LetrasTest --internet
+          javac -encoding UTF-8 -d out celular/src/main/java/com/celular/fit/Diario.java celular/tests/ActividadTest.java
+          java -cp out ActividadTest
       - name: Compilar ${{ matrix.mod }}
         working-directory: ${{ matrix.mod }}
         run: |

@@ -225,7 +225,7 @@ public final class AutoTest {
     }
 
     private static final String[] APPS = {"insta", "gallery", "phone", "patreon", "settings", "music", "weather", "compass", "calc", "flash",
-            "messages", "notes", "map", "wallet"};
+            "messages", "notes", "map", "wallet", "activity"};
 
     private static void build() {
         Minecraft mc = Minecraft.getInstance();
@@ -359,21 +359,55 @@ public final class AutoTest {
         // ---- la letra completa en la app de Música y "Buscar otra letra" (con resultados de prueba, sin internet)
         add("música (abrir)", 1500, () -> ClientHooks.open(new PhoneScreen(0, "music")));
         photo("9_musica_letra", 800, () -> {
-            if (mc.screen instanceof PhoneScreen ps && ps.app instanceof MusicApp m) {
+            if (ClientHooks.screen() instanceof PhoneScreen ps && ps.app instanceof MusicApp m) {
                 m.testLetra();
             }
         });
-        add("letra (comprobar)", 200, () -> check(mc.screen instanceof PhoneScreen ps && ps.app instanceof MusicApp m && m.testModo() == 1,
+        add("letra (comprobar)", 200, () -> check(ClientHooks.screen() instanceof PhoneScreen ps && ps.app instanceof MusicApp m && m.testModo() == 1,
                 "se abre la letra completa"));
         photo("9_musica_buscar_letra", 800, () -> {
-            if (mc.screen instanceof PhoneScreen ps && ps.app instanceof MusicApp m) {
+            if (ClientHooks.screen() instanceof PhoneScreen ps && ps.app instanceof MusicApp m) {
                 m.testBuscar();
             }
         });
-        add("buscar (comprobar)", 200, () -> check(mc.screen instanceof PhoneScreen ps && ps.app instanceof MusicApp m && m.testModo() == 2
-                && ps.boxValue().length() > 0, "la caja de búsqueda trae el nombre de la canción (" + (mc.screen instanceof PhoneScreen ps
+        add("buscar (comprobar)", 200, () -> check(ClientHooks.screen() instanceof PhoneScreen ps && ps.app instanceof MusicApp m && m.testModo() == 2
+                && ps.boxValue().length() > 0, "la caja de búsqueda trae el nombre de la canción (" + (ClientHooks.screen() instanceof PhoneScreen ps
                 ? ps.boxValue() : "") + ")"));
         add("cerrar música", 600, AutoTest::close);
+        // ---- Actividad: las estadísticas llegan del servidor y la app con datos de prueba (hoy, la semana y los logros)
+        add("actividad (estadísticas)", 300, () -> check(Actividad.diario().listo(), "llegan las estadísticas del servidor a la app de Actividad"));
+        add("actividad (datos de prueba)", 300, () -> {
+            com.celular.fit.Diario d = Actividad.diario();
+            java.time.LocalDate hoy = java.time.LocalDate.now();
+            long[][] sem = {{3200, 40, 12}, {6100, 130, 35}, {5400, 110, 41}, {800, 20, 6}, {7300, 160, 52}, {2600, 95, 25}, {4100, 72, 22}};
+            for (int i = 0; i < 7; i++) {
+                com.celular.fit.Diario.Dia x = d.dia(hoy.minusDays(6 - i));
+                x.v[com.celular.fit.Diario.PIE] = sem[i][0] * com.celular.fit.Diario.CM_PASO;
+                x.v[com.celular.fit.Diario.CORRE] = sem[i][0] * 30L;
+                x.v[com.celular.fit.Diario.BLOQUES] = sem[i][1];
+                x.v[com.celular.fit.Diario.ACTIVO] = sem[i][2] * 1200L;
+                x.v[com.celular.fit.Diario.SALTOS] = sem[i][0] / 9;
+                x.v[com.celular.fit.Diario.MONSTRUOS] = i + 2;
+                x.v[com.celular.fit.Diario.NADA] = 4500L * i;
+                x.v[com.celular.fit.Diario.VUELA] = i == 6 ? 120_000L : 0;
+            }
+            d.logros.put("pasos_1k", hoy.minusDays(5).toString());
+            d.logros.put("minero", hoy.minusDays(2).toString());
+            d.logros.put("anillos", hoy.minusDays(2).toString());
+            ActivityApp.tab = 0;
+        });
+        photo("9_actividad_hoy", 2500, () -> ClientHooks.open(new PhoneScreen(0, "activity")));
+        photo("9_actividad_semana", 1500, () -> ActivityApp.tab = 1);
+        photo("9_actividad_logros", 1200, () -> {
+            ActivityApp.tab = 2;
+            if (ClientHooks.screen() instanceof PhoneScreen ps && ps.app instanceof ActivityApp a) {
+                a.selBadge = "pasos_10k";
+            }
+        });
+        add("cerrar actividad", 600, () -> {
+            ActivityApp.tab = 0;
+            close();
+        });
 
         // ---- la bocina (encendida y apagada)
         photo("5_bocinas", 2000, () -> lookFrom(7.5, -3.6, 7.5, GROUND + 0.5, -6.5));

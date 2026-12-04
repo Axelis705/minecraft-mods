@@ -267,6 +267,24 @@ def icon_music():
     return finish(big)
 
 
+def icon_activity():
+    # fondo negro con tres anillos (pasos, bloques, minutos) casi cerrados
+    big = app_base([(0, hexc("#1c1c1e")), (1, hexc("#000000"))])
+    d = ImageDraw.Draw(big)
+    for r, w, col, frac in ((23, 6.2, "#ff9f0a", 0.78), (16, 6.2, "#2bd46b", 0.62), (9, 6.2, "#b07cff", 0.86)):
+        box = (U(32 - r), U(32 - r), U(32 + r), U(32 + r))
+        dim = tuple(int(c * 0.28) for c in hexc(col)[:3]) + (255,)
+        d.ellipse(box, outline=dim, width=U(w))
+        d.arc(box, -90, -90 + 360 * frac, fill=hexc(col), width=U(w))
+        # puntas redondas
+        for ang in (-90, -90 + 360 * frac):
+            a = math.radians(ang)
+            rr = r - w / 2
+            cx, cy = 32 + math.cos(a) * rr, 32 + math.sin(a) * rr
+            d.ellipse((U(cx - w / 2), U(cy - w / 2), U(cx + w / 2), U(cy + w / 2)), fill=hexc(col))
+    return finish(big)
+
+
 def cloud(d, x, y, s, fill):
     d.ellipse((x, y + s * 0.30, x + s * 0.50, y + s * 0.80), fill=fill)
     d.ellipse((x + s * 0.22, y, x + s * 0.80, y + s * 0.62), fill=fill)
@@ -1904,7 +1922,7 @@ def main():
     headphones()
     speaker_block()
     apps = [icon_insta(), icon_camera(), icon_gallery(), icon_phone(), icon_patreon(), icon_settings(), icon_music(), icon_weather(),
-            icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet()]
+            icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet(), icon_activity()]
     atlas = Image.new("RGBA", (S * len(apps), S), (0, 0, 0, 0))
     for i, a in enumerate(apps):
         atlas.paste(a, (i * S, 0))

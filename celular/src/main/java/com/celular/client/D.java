@@ -34,8 +34,9 @@ public final class D {
     private static final int UI_ROWS = 10;
     // apps de apps.png (64 × 64 cada una)
     public static final int APP_INSTA = 0, APP_CAMERA = 1, APP_GALLERY = 2, APP_PHONE = 3, APP_PATREON = 4, APP_SETTINGS = 5, APP_MUSIC = 6,
-            APP_WEATHER = 7, APP_COMPASS = 8, APP_CALC = 9, APP_FLASH = 10, APP_MESSAGES = 11, APP_NOTES = 12, APP_MAP = 13, APP_WALLET = 14;
-    private static final int APP_COUNT = 15;
+            APP_WEATHER = 7, APP_COMPASS = 8, APP_CALC = 9, APP_FLASH = 10, APP_MESSAGES = 11, APP_NOTES = 12, APP_MAP = 13, APP_WALLET = 14,
+            APP_ACTIVITY = 15;
+    private static final int APP_COUNT = 16;
 
     private D() {
     }

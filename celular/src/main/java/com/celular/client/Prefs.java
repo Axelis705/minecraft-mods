@@ -41,6 +41,8 @@ public final class Prefs {
     public static boolean lyricsMine = true, lyricsOthers = true, lyricsSubs = true, lyricsNet = true;
     /** Avisos de mensajes nuevos. */
     public static boolean msgToasts = true;
+    /** Avisos de la app de Actividad (metas cumplidas y logros). */
+    public static boolean activityToasts = true;
     private static boolean loaded;
 
     private Prefs() {
@@ -84,6 +86,7 @@ public final class Prefs {
             lyricsSubs = Boolean.parseBoolean(p.getProperty("letras_subtitulo", "true"));
             lyricsNet = Boolean.parseBoolean(p.getProperty("letras_internet", "true"));
             msgToasts = Boolean.parseBoolean(p.getProperty("avisos_mensajes", "true"));
+            activityToasts = Boolean.parseBoolean(p.getProperty("avisos_actividad", "true"));
         } catch (Exception ignored) {
         }
     }
@@ -112,6 +115,7 @@ public final class Prefs {
         p.setProperty("letras_subtitulo", Boolean.toString(lyricsSubs));
         p.setProperty("letras_internet", Boolean.toString(lyricsNet));
         p.setProperty("avisos_mensajes", Boolean.toString(msgToasts));
+        p.setProperty("avisos_actividad", Boolean.toString(activityToasts));
         try {
             Files.createDirectories(file().getParent());
             try (Writer w = Files.newBufferedWriter(file(), StandardCharsets.UTF_8)) {
