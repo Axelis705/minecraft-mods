@@ -113,7 +113,7 @@
   "celular.settings.shutter": "Camera sound",
   "celular.settings.grid": "Camera grid",
   "celular.settings.about": "About",
-  "celular.settings.about_text": "Phone · A mod by Axelis. K key: take out your phone. Speaker: right-click it to pair your phone. Headphones: your music just for you. Photos are in .minecraft/celular/fotos and your music in .minecraft/celular/musica. Lyrics: a .lrc with the same name as the song, lyrics stored in the MP3, or found online (LRCLIB). If something breaks, an admin can run /celular prueba",
+  "celular.settings.about_text": "Phone · A mod by Axelis. K key: take out your phone. Speaker: right-click it to pair your phone. Headphones: your music just for you. Photos are in .minecraft/celular/fotos and your music in .minecraft/celular/musica. Lyrics: a .lrc with the same name as the song, lyrics stored in the MP3, or found online (LRCLIB); if the wrong ones show up, tap «Other lyrics» in the full lyrics. Spotify: in Music, PC tab (Windows), see what's playing on your computer with its lyrics. Activity: your steps, blocks broken and active minutes each day. If something breaks, an admin can run /celular prueba",
   "celular.settings.wallpaper_photo": "You can also use a photo: Gallery → Wallpaper",
   "celular.cmd.patreon_added": "%s added to Patreon",
   "celular.cmd.patreon_exists": "%s was already listed (or the name is invalid)",

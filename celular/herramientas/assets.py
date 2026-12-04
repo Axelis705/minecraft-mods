@@ -1722,12 +1722,21 @@ def phone3d():
     ear["display"]["thirdperson_righthand"] = {"rotation": [-180, -100, 155], "translation": [-2.21, 2.07, 5.18], "scale": [0.45, 0.45, 0.45]}
     with open(os.path.join(models, "phone3d", "base_ear.json"), "w") as fh:
         json.dump(ear, fh, indent=2)
+    # con una app abierta la pantalla tiene luz propia (se ve de noche); apagado (bloqueo) no
+    lit = json.loads(json.dumps(base))
+    for el in lit["elements"]:
+        if el.get("name") == "pantalla":
+            el["forge_data"] = {"block_light": 15, "sky_light": 15}
+            el["light_emission"] = 15
+            el["shade"] = False
+    with open(os.path.join(models, "phone3d", "base_lit.json"), "w") as fh:
+        json.dump(lit, fh, indent=2)
     for case in CASES:
         overrides, entries = [], []
         for i, n in enumerate(SCREENS, 1):
             m = f"celular:item/phone3d/{case}_{n}"
             with open(os.path.join(models, "phone3d", f"{case}_{n}.json"), "w") as fh:
-                json.dump({"parent": "celular:item/phone3d/" + ("base_ear" if n == "ear" else "base"),
+                json.dump({"parent": "celular:item/phone3d/" + ("base_ear" if n == "ear" else "base" if n == "lock" else "base_lit"),
                            "textures": {"case": f"celular:item/phone3d/{case}", "screen": f"celular:item/phone3d/screen/{n}"}}, fh,
                           indent=2)
             overrides.append({"predicate": {"custom_model_data": i}, "model": m})
