@@ -1,0 +1,10 @@
+38	minecraft:sounds/item/book/open_flip1.ogg	2.000	0.600	-0.50	-59.50	-22.50	false	LINEAR	1.40	-58.30	-24.90	35.8	32.0	block
+38	minecraft:sounds/step/cloth3.ogg	1.000	1.200	-0.50	-59.50	-22.50	false	LINEAR	1.40	-58.30	-24.90	35.8	16.0	block
+43	minecraft:sounds/step/cloth4.ogg	0.800	1.600	-0.50	-59.50	-22.50	false	LINEAR	1.40	-58.30	-24.90	35.8	16.0	block
+49	minecraft:sounds/step/cloth1.ogg	0.800	1.800	-0.50	-59.50	-22.50	false	LINEAR	1.40	-58.30	-24.90	35.8	16.0	block
+54	minecraft:sounds/block/chest/open.ogg	0.600	1.700	-0.50	-59.50	-22.50	false	LINEAR	1.40	-58.30	-24.90	35.8	16.0	block
+54	navidad:sounds/regalo_abre.ogg	1.000	1.000	-0.50	-59.50	-22.50	false	LINEAR	1.40	-58.30	-24.90	35.8	16.0	block
+58	minecraft:sounds/ui/toast/challenge_complete.ogg	0.420	1.200	-0.50	-59.50	-22.50	false	LINEAR	1.40	-58.30	-24.90	35.8	16.0	block
+85	minecraft:sounds/fireworks/twinkle1.ogg	0.800	1.200	-0.50	-59.20	-22.50	false	LINEAR	1.40	-58.30	-24.90	35.8	16.0	neutral
+85	minecraft:sounds/random/levelup.ogg	0.600	1.500	-0.50	-59.50	-22.50	false	LINEAR	1.40	-58.30	-24.90	35.8	16.0	block
+85	minecraft:sounds/random/click_stereo.ogg	0.250	1.800	0.00	0.00	0.00	true	NONE	1.40	-58.30	-24.90	35.8	16.0	master
