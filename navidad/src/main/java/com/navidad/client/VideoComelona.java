@@ -230,9 +230,9 @@ final class VideoComelona {
             float lado = k == 0 ? 1F : -1F;
             Supplier<Vec3[]> cam = () -> {
                 Vec3 p1 = VideoGloton.centro(0, 0.7), pino = VideoGloton.centro(0, -1.0);
-                Vec3 medio = p1.scale(0.45).add(pino.scale(0.55)).add(0, 1.7, 0);
-                return new Vec3[]{VideoGloton.centro(4.7 * lado, -2.05).add(0, k == 0 ? 1.9 : 2.35, 0),
-                        VideoGloton.centro(4.4 * lado, -1.85).add(0, k == 0 ? 1.85 : 2.25, 0), medio, medio.add(0, 0.04, 0)};
+                Vec3 medio = p1.scale(0.38).add(pino.scale(0.62)).add(0, 1.7, 0);
+                return new Vec3[]{VideoGloton.centro(5.1 * lado, -2.35).add(0, k == 0 ? 1.9 : 2.35, 0),
+                        VideoGloton.centro(4.8 * lado, -2.15).add(0, k == 0 ? 1.85 : 2.25, 0), medio, medio.add(0, 0.04, 0)};
             };
             return toma(ab("T-02v2", k), 7F, moverLuego(cam, 7F), true)
                     .en(0.3F, () -> Protagonista.get().volteo(200).mirarCamara())
@@ -289,7 +289,7 @@ final class VideoComelona {
             p1En(t, v(0.5, -60, 40.5), 180F);
             p2En(v(-1.0, -60, 40.6), 180F);
         }, 1800, k -> toma(ab("T-04v2", k), 8F,
-                Camarografo.dosDetras(YO, ELLA).distancia(3.6F).altura(k == 0 ? 0.8F : 1.2F).mira(k == 0 ? 4.6F : 3.6F).adelante(6F).suave(0.8F)
+                Camarografo.dosDetras(YO, ELLA).distancia(k == 0 ? 5.0F : 5.3F).altura(k == 0 ? 0.8F : 1.2F).mira(k == 0 ? 4.6F : 3.6F).adelante(6F).suave(0.8F)
                         .rumboFijo(), true)
                 // A: viene de atrás de la cámara y se aleja por el centro; B: viene de enfrente, hacia ellos
                 .en(0.1F, () -> VideoGloton.trineoPor(v(-0.25, -60, 40.6), k == 0 ? -Math.PI / 2 : Math.PI / 2, k == 0 ? 17 : 34, 9))
@@ -519,11 +519,11 @@ final class VideoComelona {
             p1En(t, FUERA, 180F);
             p2En(v(0.5, -60, -15.85), 180F);
         }, 2500, k -> toma(ab("T-07v2", k), 8F, camaraBarra(k, ELLA), false)
-                .en(0.05F, () -> P2[0].puerta(PUERTA, true).esperar(0.4F).ir(v(0.5, -60, -17.7), 2.0F)
-                        .mirar(v(-4.5, -59.3, -21.0)).esperar(0.35F).mirar(v(5.0, -59.3, -20.0)).esperar(0.35F)
-                        .agacharse(true).mirar(v(4.5, -59.1, -22.7)).ir(v(3.4, -60, -21.6), 6F)
-                        .comer(new ItemStack(Items.COOKIE), 1.3F).hacer(VideoGloton::migajas).agacharse(false)
-                        .esperar(0.15F).volteo(220).mirarCamara().esperar(0.3F).gesto(k == 0 ? Gestos.NEGAR : Gestos.ENCOGERSE)));
+                .en(0.05F, () -> P2[0].puerta(PUERTA, true).esperar(0.3F).agacharse(true).ir(v(0.5, -60, -17.6), 6.5F)
+                        .mirar(v(-4.5, -59.6, -21.0)).esperar(0.3F).mirar(v(5.0, -59.6, -20.0)).esperar(0.3F)
+                        .mirar(v(4.5, -59.1, -22.7)).ir(v(3.3, -60, -21.7), 6.8F)
+                        .comer(new ItemStack(Items.COOKIE), 1.15F).hacer(VideoGloton::migajas).agacharse(false)
+                        .volteo(240).mirarCamara().esperar(0.2F).gesto(k == 0 ? Gestos.NEGAR : Gestos.ENCOGERSE)));
 
         // T-09v2 · la mañana de los regalos: entran uno detrás del otro (con espacio); los regalos solo del lado de P1. Desde enfrente no
         // caben los dos en la franja del centro (el pino queda en medio), así que es una toma para cada uno:
@@ -544,7 +544,7 @@ final class VideoComelona {
                 p2En(v(0.5, -60, -13.3), 180F);
             }, 3500, k -> toma(ab(num, k), 8F, (esP1
                     ? Camarografo.tripode(k == 0 ? v(1.6, -58.35, -24.5) : v(2.4, -58.0, -24.6), YO).mira(1.1F)
-                    : Camarografo.tripode(k == 0 ? v(-4.7, -58.35, -25.2) : v(-4.1, -57.9, -25.3), ELLA).mira(1.05F))
+                    : Camarografo.tripode(k == 0 ? v(-4.6, -58.3, -18.5) : v(-3.3, -57.9, -18.4), ELLA).mira(1.05F))
                     .suave(0.9F).limites(VideoGloton.CUARTO_MIN, VideoGloton.CUARTO_MAX), true)
                     .en(0.1F, () -> {
                         Protagonista.get().caminar(v(-0.4, -60, -21.9)).mirar(v(-0.5, -59.6, -23.6)).esperar(0.6F).volteo(220)
@@ -568,9 +568,9 @@ final class VideoComelona {
                 ServerLevel l = sp.serverLevel();
                 HombreJengibre hj = ModRegistry.HOMBRE_JENGIBRE.get().create(l);
                 if (hj != null) {
-                    hj.moveTo(1.5, -60, -20.5, 90F, 0F);
-                    hj.setYHeadRot(90F);
-                    hj.yBodyRot = 90F;
+                    hj.moveTo(1.5, -60, -20.5, 97F, 0F);
+                    hj.setYHeadRot(97F);
+                    hj.yBodyRot = 97F;
                     hj.setPersistenceRequired();
                     l.addFreshEntity(hj);
                     hj.goalSelector.removeAllGoals(g -> true);
@@ -582,11 +582,7 @@ final class VideoComelona {
                 : Camarografo.tripode(v(-2.2, -58.9, -18.1), ELLA, jengibre)).mira(0.9F).suave(0.8F)
                 .limites(VideoGloton.CUARTO_MIN, VideoGloton.CUARTO_MAX), false)
                 .en(0.2F, () -> P2[0].gesto(Gestos.TRISTE))
-                .en(0.35F, () -> Prueba.sv(sp -> {
-                    if (animal instanceof HombreJengibre hj) {
-                        hj.getNavigation().moveTo(-3.0, -60, -21.1, 1.1);
-                    }
-                }))
+                .en(0.35F, () -> llevarAnimal(v(-3.05, -60, -21.2), 2.7, v(-4.2, -60, -21.4)))
                 .en(2.5F, () -> jengibre("laugh", v(-4.2, -58.4, -21.4)))
                 .en(3.0F, () -> P2[0].volteo(230).mirar(jengibre))
                 .en(4.3F, () -> jengibre("cheer", v(-4.2, -58.4, -21.4)))
@@ -608,9 +604,9 @@ final class VideoComelona {
                 ServerLevel l = sp.serverLevel();
                 Pinguino pg = ModRegistry.PINGUINO.get().create(l);
                 if (pg != null) {
-                    pg.moveTo(5.5, -60, 48.5, 135F, 0F);
-                    pg.setYHeadRot(135F);
-                    pg.yBodyRot = 135F;
+                    pg.moveTo(5.5, -60, 48.5, 128F, 0F);
+                    pg.setYHeadRot(128F);
+                    pg.yBodyRot = 128F;
                     pg.tame(sp);
                     pg.setPersistenceRequired();
                     l.addFreshEntity(pg);
@@ -622,11 +618,7 @@ final class VideoComelona {
                 .mira(0.8F).suave(0.8F), true)
                 .en(0.2F, () -> P2[0].gesto(Gestos.TRISTE))
                 .en(0.4F, () -> Protagonista.get().volteo(200).mirar(pinguino))
-                .en(0.5F, () -> Prueba.sv(sp -> {
-                    if (animal instanceof Pinguino pg) {
-                        pg.getNavigation().moveTo(1.4, -60, 45.6, 1.0);
-                    }
-                }))
+                .en(0.5F, () -> llevarAnimal(v(1.35, -60, 45.4), 1.9, v(0.5, -60, 44.5)))
                 .en(2.7F, VideoComelona::pescado)
                 .en(3.0F, () -> Protagonista.get().agacharse(true))
                 .en(3.8F, () -> Protagonista.get().agacharse(false).volteo(220).mirarCamara())
@@ -639,15 +631,6 @@ final class VideoComelona {
     private static void jengibre(String accion, Vec3 ella) {
         Prueba.sv(sp -> {
             if (animal instanceof HombreJengibre hj) {
-                // si ya llegó a su lado, se para a burlarse (si no, se burla caminando)
-                if (Math.hypot(ella.x - hj.getX(), ella.z - hj.getZ()) < 1.8) {
-                    hj.getNavigation().stop();
-                }
-                double dx = ella.x - hj.getX(), dz = ella.z - hj.getZ();
-                float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
-                hj.setYRot(yaw);
-                hj.setYHeadRot(yaw);
-                hj.yBodyRot = yaw;
                 hj.playAction(accion);
                 hj.playSound(SoundEvents.VILLAGER_CELEBRATE, 0.7F, 1.9F);
             }
@@ -819,6 +802,77 @@ final class VideoComelona {
         }
         double vx = 0.33 + 0.02 * Math.sin(n * 0.07), vy = 0.03 * Math.cos(n * 0.16);
         r.setDeltaMovement(vx, vy, 0.004 * Math.sin(n * 0.05));
+    }
+
+    /**
+     * (Servidor) Un mob que camina justo a un lugar sin su buscador de rutas (que se para antes o se desvía): acelera y frena poco a poco,
+     * voltea a lo más 12° por tick y, al llegar, se voltea despacio hacia lo que tiene que ver.
+     */
+    private static final class Titere {
+        final Entity e;
+        final Vec3 a;
+        final double max;
+        double v;
+        Vec3 ver;
+
+        Titere(Entity e, Vec3 a, double bloquesPorSeg) {
+            this.e = e;
+            this.a = a;
+            this.max = bloquesPorSeg / 20.0;
+        }
+
+        void tick() {
+            if (!e.isAlive()) {
+                return;
+            }
+            Vec3 d = new Vec3(a.x - e.getX(), 0, a.z - e.getZ());
+            double l = d.length();
+            double quiere = l < 0.06 ? 0 : Math.min(max, l * 0.22 + 0.015);
+            v += net.minecraft.util.Mth.clamp(quiere - v, -max * 0.2, max * 0.12);
+            float yaw = e.getYRot();
+            if (l > 0.06 && v > 1e-3) {
+                Vec3 dir = d.scale(1 / l);
+                e.setDeltaMovement(dir.x * Math.min(v, l), e.getDeltaMovement().y, dir.z * Math.min(v, l));
+                yaw = girar(yaw, (float) Math.toDegrees(Math.atan2(-dir.x, dir.z)));
+            } else {
+                e.setDeltaMovement(0, e.getDeltaMovement().y, 0);
+                if (ver != null) {
+                    yaw = girar(yaw, (float) Math.toDegrees(Math.atan2(-(ver.x - e.getX()), ver.z - e.getZ())));
+                }
+            }
+            e.setYRot(yaw);
+            if (e instanceof net.minecraft.world.entity.LivingEntity le) {
+                le.yBodyRot = yaw;
+                le.setYHeadRot(yaw);
+            }
+        }
+
+        private static float girar(float de, float a) {
+            return de + net.minecraft.util.Mth.clamp(net.minecraft.util.Mth.wrapDegrees(a - de), -12F, 12F);
+        }
+
+        boolean llego() {
+            return Math.hypot(a.x - e.getX(), a.z - e.getZ()) < 0.15;
+        }
+    }
+
+    /** (Servidor) El títere de la toma (o null). */
+    private static Titere titere;
+
+    /** (Servidor) Empieza a llevar al animal de la toma a un lugar (y que cada tick del servidor lo mueva). */
+    private static void llevarAnimal(Vec3 a, double bps, Vec3 ver) {
+        Prueba.sv(sp -> {
+            if (animal != null) {
+                titere = new Titere(animal, a, bps);
+                titere.ver = ver;
+            }
+        });
+        cadaTickServidor = () -> {
+            Titere ti = titere;
+            if (ti != null) {
+                ti.tick();
+            }
+        };
     }
 
     /** (Servidor) El mundo de la partida (para lo que se hace cada tick). */
