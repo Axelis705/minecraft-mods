@@ -1,0 +1,300 @@
+[12:27:10] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Loading configs type SERVER
+[12:27:10] [Server thread/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Built TOML config for ./saves/prueba/serverconfig/forge-server.toml
+[12:27:10] [Server thread/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Loaded TOML config file ./saves/prueba/serverconfig/forge-server.toml
+[12:27:10] [Server thread/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Watching TOML config file ./saves/prueba/serverconfig/forge-server.toml for changes
+[12:27:10] [Server thread/DEBUG] [ne.mi.co.ForgeConfig/FORGEMOD]: Loaded forge config file forge-server.toml
+[12:27:10] [Thread-3/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Config file forge-server.toml changed, sending notifies
+[12:27:10] [Thread-3/DEBUG] [ne.mi.co.ForgeConfig/FORGEMOD]: Forge config just got changed on the file system!
+[12:27:10] [Thread-3/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Config file forge-server.toml changed, sending notifies
+[12:27:10] [Thread-3/DEBUG] [ne.mi.co.ForgeConfig/FORGEMOD]: Forge config just got changed on the file system!
+[12:27:10] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/levelgen/PhantomSpawner
+[12:27:10] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/levelgen/PatrolSpawner
+[12:27:10] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/npc/CatSpawner
+[12:27:10] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/ai/village/VillageSiege
+[12:27:10] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[12:27:13] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de aparición: 0 %
+[12:27:13] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de aparición: 0 %
+[12:27:13] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de aparición: 0 %
+[12:27:13] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de aparición: 0 %
+[12:27:13] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de aparición: 0 %
+[12:27:13] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de aparición: 0 %
+[12:27:13] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de aparición: 10 %
+[12:27:14] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparando área de aparición: 83 %
+[12:27:14] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[12:27:14] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 3719 ms
+[12:27:14] [Server thread/DEBUG] [io.ne.bu.AbstractByteBuf/]: -Dio.netty.buffer.checkAccessible: true
+[12:27:14] [Server thread/DEBUG] [io.ne.bu.AbstractByteBuf/]: -Dio.netty.buffer.checkBounds: true
+[12:27:14] [Server thread/DEBUG] [io.ne.ut.ResourceLeakDetectorFactory/]: Loaded default ResourceLeakDetector: io.netty.util.ResourceLeakDetector@7ebe270f
+[12:27:14] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/NaturalSpawner
+[12:27:14] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 8, from 10
+[12:27:14] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 6, from 0
+[12:27:14] [Render thread/DEBUG] [io.ne.ch.MultithreadEventLoopGroup/]: -Dio.netty.eventLoopThreads: 8
+[12:27:14] [Render thread/DEBUG] [io.ne.ut.in.InternalThreadLocalMap/]: -Dio.netty.threadLocalMap.stringBuilder.initialSize: 1024
+[12:27:14] [Render thread/DEBUG] [io.ne.ut.in.InternalThreadLocalMap/]: -Dio.netty.threadLocalMap.stringBuilder.maxSize: 4096
+[12:27:14] [Render thread/DEBUG] [io.ne.ch.ni.NioEventLoop/]: -Dio.netty.noKeySetOptimization: false
+[12:27:14] [Render thread/DEBUG] [io.ne.ch.ni.NioEventLoop/]: -Dio.netty.selectorAutoRebuildThreshold: 512
+[12:27:14] [Render thread/DEBUG] [io.ne.ut.in.PlatformDependent/]: org.jctools-core.MpscChunkedArrayQueue: available
+[12:27:14] [Render thread/DEBUG] [io.ne.ch.DefaultChannelId/]: -Dio.netty.processId: 4556 (auto-detected)
+[12:27:14] [Render thread/WARN] [io.ne.ut.in.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[12:27:14] [Render thread/DEBUG] [io.ne.ut.NetUtil/]: -Djava.net.preferIPv4Stack: false
+[12:27:14] [Render thread/DEBUG] [io.ne.ut.NetUtil/]: -Djava.net.preferIPv6Addresses: false
+[12:27:14] [Render thread/DEBUG] [io.ne.ut.NetUtilInitializations/]: Loopback interface: lo (lo, 0:0:0:0:0:0:0:1%lo)
+[12:27:14] [Render thread/DEBUG] [io.ne.ut.NetUtil/]: /proc/sys/net/core/somaxconn: 4096
+[12:27:14] [Render thread/DEBUG] [io.ne.ch.DefaultChannelId/]: -Dio.netty.machineId: e4:fa:de:ff:fe:31:e4:bb (auto-detected)
+[12:27:14] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.numHeapArenas: 8
+[12:27:14] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.numDirectArenas: 8
+[12:27:14] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.pageSize: 8192
+[12:27:14] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.maxOrder: 9
+[12:27:14] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.chunkSize: 4194304
+[12:27:14] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.smallCacheSize: 256
+[12:27:14] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.normalCacheSize: 64
+[12:27:14] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.maxCachedBufferCapacity: 32768
+[12:27:14] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.cacheTrimInterval: 8192
+[12:27:14] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.cacheTrimIntervalMillis: 0
+[12:27:14] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.useCacheForAllThreads: false
+[12:27:14] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.maxCachedByteBuffersPerChunk: 1023
+[12:27:14] [Render thread/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.allocator.type: pooled
+[12:27:14] [Render thread/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.threadLocalDirectBufferSize: 0
+[12:27:14] [Render thread/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.maxThreadLocalCharBufferSize: 16384
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Starting local connection.
+[12:27:14] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.maxCapacityPerThread: 4096
+[12:27:14] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.ratio: 8
+[12:27:14] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.chunkSize: 32
+[12:27:14] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.blocking: false
+[12:27:14] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Starting local connection.
+[12:27:14] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Sending ticking packet info 'net.minecraftforge.network.HandshakeMessages$S2CModData' to 'fml:handshake' sequence 0
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 0
+[12:27:14] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Sending ticking packet info 'net.minecraftforge.network.HandshakeMessages$S2CModList' to 'fml:handshake' sequence 1
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 1
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Logging into server with mod list [minecraft, forge, axelis_core, navidad]
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:loginwrapper' : Version test of 'FML3' from server : ACCEPTED
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:tier_sorting' : Version test of '1.0' from server : ACCEPTED
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:handshake' : Version test of 'FML3' from server : ACCEPTED
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'axelis_core:main' : Version test of '2' from server : ACCEPTED
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:unregister' : Version test of 'FML3' from server : ACCEPTED
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:play' : Version test of 'FML3' from server : ACCEPTED
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:register' : Version test of 'FML3' from server : ACCEPTED
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'navidad:main' : Version test of '3' from server : ACCEPTED
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:split' : Version test of '1.1' from server : ACCEPTED
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Accepting channel list from server
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Dispatching wrapped packet reply for channel fml:handshake with index 1
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Accepted server connection
+[12:27:14] [Netty Server IO #1/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 1
+[12:27:14] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received client indexed reply 1 of type net.minecraftforge.network.HandshakeMessages$C2SModListReply
+[12:27:14] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received client connection with modlist [minecraft, forge, axelis_core, navidad]
+[12:27:14] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:loginwrapper' : Version test of 'FML3' from client : ACCEPTED
+[12:27:14] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:tier_sorting' : Version test of '1.0' from client : ACCEPTED
+[12:27:14] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:handshake' : Version test of 'FML3' from client : ACCEPTED
+[12:27:14] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'axelis_core:main' : Version test of '2' from client : ACCEPTED
+[12:27:14] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:unregister' : Version test of 'FML3' from client : ACCEPTED
+[12:27:14] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:play' : Version test of 'FML3' from client : ACCEPTED
+[12:27:14] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:register' : Version test of 'FML3' from client : ACCEPTED
+[12:27:14] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'navidad:main' : Version test of '3' from client : ACCEPTED
+[12:27:14] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:split' : Version test of '1.1' from client : ACCEPTED
+[12:27:14] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Accepting channel list from client
+[12:27:14] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Accepted client connection mod list
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/REGISTRIES]: Expecting 19 registries: [minecraft:command_argument_type, minecraft:recipe_serializer, minecraft:sound_event, minecraft:particle_type, minecraft:villager_profession, minecraft:item, minecraft:potion, minecraft:painting_variant, forge:fluid_type, minecraft:block_entity_type, forge:display_contexts, minecraft:block, forge:entity_data_serializers, minecraft:mob_effect, minecraft:stat_type, minecraft:menu, minecraft:enchantment, minecraft:fluid, minecraft:entity_type]
+[12:27:14] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Sending ticking packet info 'Config forge-server.toml' to 'fml:handshake' sequence 2
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 2
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received config sync from server
+[12:27:14] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Dispatching wrapped packet reply for channel fml:handshake with index 2
+[12:27:14] [Netty Server IO #1/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 2
+[12:27:14] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received client indexed reply 2 of type net.minecraftforge.network.HandshakeMessages$C2SAcknowledge
+[12:27:14] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received acknowledgement from client
+[12:27:14] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Handshake complete!
+[12:27:14] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
+[12:27:14] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:f245b0fb] logged in with entity id 12 at (7.5, -60.0, 7.5)
+[12:27:15] [Server thread/INFO] [minecraft/MinecraftServer]: Dev se conectó
+[12:27:15] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_BIENVENIDA Dev
+[12:27:15] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LIBRO libro para Dev
+[12:27:15] [Server thread/DEBUG] [io.ne.ut.in.ThreadLocalRandom/]: -Dio.netty.initialSeedUniquifier: 0x5648e1c1f264819b
+[12:27:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=82
+[12:27:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎄 ¡Faltan 20 días para Navidad!
+[12:27:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ★ ¡Feliz Navidad! ★
+[12:27:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] • Pon tu Pino de Navidad y cuélgale adornos: entre más bonito, mejores regalos te deja Santa cada Nochebuena (hay una cada pocos días). Tu Libro de Navidad te dice qué hacer.
+[12:27:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] • En Nochebuena sale la aurora y Santa cruza el cielo con su trineo soltando regalos en paracaídas. ¡Atrápalos!
+[12:27:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] • En la nieve hay pingüinos, renitos, búhos nivales y focas bebé: algunos se vuelven tuyos (pescado, zanahorias, carne cruda).
+[12:27:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] • Busca los puestos de árboles de Navidad y al duende viajero: venden cosas navideñas por esmeraldas.
+[12:27:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ★ Santa te mandó tu Libro de Navidad: ábrelo (clic derecho) para ver tus tareas y cómo va tu árbol.
+[12:27:15] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 31 advancements
+[12:27:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Axelis705 (brazos normales)
+[12:27:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[12:27:25] [Server thread/INFO] [minecraft/MinecraftServer]: Modo de juego de Dev cambiado a Creativo
+[12:27:25] [Server thread/INFO] [minecraft/MinecraftServer]: 3 ítem(s) eliminado(s) de Dev
+[12:27:25] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[12:27:25] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[12:27:25] [Server thread/INFO] [minecraft/MinecraftServer]: La regla doDaylightCycle cambió a "false"
+[12:27:25] [Server thread/INFO] [minecraft/MinecraftServer]: La regla doMobSpawning cambió a "false"
+[12:27:25] [Server thread/INFO] [minecraft/MinecraftServer]: La regla doWeatherCycle cambió a "false"
+[12:27:25] [Server thread/INFO] [minecraft/MinecraftServer]: La regla sendCommandFeedback cambió a "false"
+[12:27:25] [Server thread/INFO] [minecraft/MinecraftServer]: Temporada navideña: si
+[12:27:25] [Server thread/INFO] [minecraft/MinecraftServer]: El Krampus ya no viene de visita (solo si lo llaman).
+[12:27:25] [Server thread/INFO] [minecraft/MinecraftServer]: Ahora hay Nochebuena cada 4 días.
+[12:27:25] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Npc['Don Abeto, el del puesto de árboles'/10, l='ServerLevel[world]', x=-203.49, y=-58.75, z=40.07] died: Don Abeto, el del puesto de árboles murió
+[12:27:25] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_KRAMPUS vencido (robados=0, peleadores=0)
+[12:27:25] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 79 entidades
+[12:27:25] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[12:27:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Modo de juego cambiado a Creativo
+[12:27:26] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_PUESTO llega Don Abeto a -200, -60, 38
+[12:27:28] [Server thread/INFO] [minecraft/MinecraftServer]: 🎄 ¡La aldea de Santa está lista! (105744 bloques en 303 ms)
+[12:27:36] [Server thread/INFO] [minecraft/MinecraftServer]: 3 bloque(s) llenado(s) con éxito
+[12:27:36] [Server thread/INFO] [minecraft/MinecraftServer]: 2 bloque(s) llenado(s) con éxito
+[12:27:36] [Server thread/INFO] [minecraft/MinecraftServer]: 3 bloque(s) llenado(s) con éxito
+[12:27:36] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -2.500000, -60.000000, -19.500000
+[12:27:36] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Pino de Navidad para decorar]
+[12:27:37] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LIBRO Dev completó la tarea poner_arbol
+[12:27:37] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LIBRO Dev completó la tarea nivel_3
+[12:27:37] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ARBOL Dev puso su árbol en -3, -60, -24
+[12:27:37] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ★ ¡Este es tu árbol de Navidad! Cada Nochebuena Santa te dejará regalos debajo. Entre más adornado, mejores regalos.
+[12:27:38] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Esfera roja para el árbol]
+[12:27:39] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_PINO Dev subió su árbol a nivel 3 (27 puntos)
+[12:27:39] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Esfera azul nevada]
+[12:27:39] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Esfera dorada]
+[12:27:40] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Bastoncito de caramelo]
+[12:27:40] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Moño rojo]
+[12:27:40] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LIBRO Dev completó la tarea colgar
+[12:27:41] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Campanita dorada]
+[12:27:41] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Copo de nieve brillante]
+[12:27:42] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Galletita de jengibre]
+[12:27:42] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Piña nevada]
+[12:27:42] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_PINO Dev subió su árbol a nivel 4 (47 puntos)
+[12:27:43] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Esfera de cristal con nieve]
+[12:27:43] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Pajarito rojo]
+[12:27:43] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Pingüinito de adorno]
+[12:27:44] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LIBRO Dev completó la tarea variedad
+[12:27:44] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Renito de adorno]
+[12:27:44] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Esfera roja para el árbol]
+[12:27:45] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Esfera dorada]
+[12:27:45] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Copo de nieve brillante]
+[12:27:46] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LIBRO Dev completó la tarea nivel_5
+[12:27:46] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_PINO Dev subió su árbol a nivel 5 (71 puntos)
+[12:27:46] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Campanita dorada]
+[12:27:46] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Esfera azul nevada]
+[12:27:47] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Bastoncito de caramelo]
+[12:27:47] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Esfera de cristal con nieve]
+[12:27:48] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Galletita de jengibre]
+[12:27:48] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Esfera roja para el árbol]
+[12:27:49] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Tira de luces de colores]
+[12:27:49] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Tira de luces de colores]
+[12:27:50] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Guirnalda dorada]
+[12:27:51] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Guirnalda dorada]
+[12:27:51] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Estrella para la punta]
+[12:27:52] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_PINO Dev subió su árbol a nivel 6 (101 puntos)
+[12:27:52] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[12:27:53] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[12:27:53] [Server thread/INFO] [minecraft/MinecraftServer]: La regla doMobSpawning cambió a "false"
+[12:27:53] [Server thread/INFO] [minecraft/MinecraftServer]: La dificultad cambió a Pacífico
+[12:27:53] [Server thread/INFO] [minecraft/MinecraftServer]: ★ Hoy es Nochebuena (y ya atardece).
+[12:27:54] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CICLO nochebuena numero=2 dia=0
+[12:27:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ★ ¡Es Nochebuena! Sal al aire libre: el cielo se llena de luces y Santa pasa con su trineo. A medianoche llena los calcetines y se come las galletas; mañana tu árbol tendrá regalos.
+[12:27:56] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 17500
+[12:28:01] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 16500
+[12:28:01] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[12:28:01] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[12:28:01] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 24 entidades
+[12:28:01] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[12:28:01] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Galletas y leche para Santa]
+[12:28:01] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, -15.000000
+[12:28:03] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza T-06v2A (480 cuadros)
+[12:28:28] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_GALLETAS puestas Dev en 4, -59, -23
+[12:28:29] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[12:28:57] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista T-06v2A cuadros=480 sonidos=13
+[12:28:58] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-06v2A
+[12:28:58] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 16500
+[12:28:58] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[12:28:58] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[12:28:58] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[12:28:58] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 4, -59, -23 cambiado
+[12:28:58] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Galletas y leche para Santa]
+[12:28:58] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, -15.000000
+[12:29:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza T-06v2B (480 cuadros)
+[12:29:25] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_GALLETAS puestas Dev en 4, -59, -23
+[12:29:26] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[12:29:53] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista T-06v2B cuadros=480 sonidos=12
+[12:29:53] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-06v2B
+[12:29:54] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 16500
+[12:29:54] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[12:29:54] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 22.500000, -60.000000, -8.500000
+[12:29:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Odette (brazos delgados)
+[12:29:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Odette en (0.5, -60.0, -15.85) (skin Odette)
+[12:29:56] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza T-07v2A (480 cuadros)
+[12:30:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista T-07v2A cuadros=480 sonidos=2
+[12:30:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-07v2A
+[12:30:51] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 16500
+[12:30:51] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[12:30:51] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Odette en (0.5, -60.0, -15.85) (skin Odette)
+[12:30:51] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 22.500000, -60.000000, -8.500000
+[12:30:53] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza T-07v2B (480 cuadros)
+[12:31:45] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista T-07v2B cuadros=480 sonidos=2
+[12:31:45] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-07v2B
+[12:31:46] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[12:31:46] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 30.500000
+[12:31:47] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=0 fallos=0
+[12:31:47] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[12:31:47] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Desconectado/a
+[12:31:47] [Server thread/INFO] [minecraft/MinecraftServer]: Dev se desconectó
+[12:31:47] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[12:31:47] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[12:31:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[12:31:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[12:31:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[12:31:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[12:31:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[12:31:48] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[12:31:48] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[12:31:48] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[12:31:48] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12:31:48] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12:31:48] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: Reverting to FROZEN data state.
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:fluid Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:enchantment Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block_entity_type Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:particle_type Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:menu Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:painting_variant Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_type Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_serializer Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:attribute Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:stat_type Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:command_argument_type Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:villager_profession Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:point_of_interest_type Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:memory_module_type Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sensor_type Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:schedule Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:activity Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/carver Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/feature Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:chunk_status Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/block_state_provider_type Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/foliage_placer_type Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/tree_decorator_type Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/biome Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:entity_data_serializers Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:global_loot_modifier_serializers Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:biome_modifier_serializers Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:fluid_type Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:structure_modifier_serializers Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:holder_set_type Sync: ACTIVE -> FROZEN
+[12:31:48] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:display_contexts Sync: ACTIVE -> FROZEN
+[12:31:49] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Applying holder lookups
+[12:31:49] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Holder lookups applied
+[12:31:49] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: FROZEN state restored.
+[12:31:49] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Unloading configs type SERVER
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1796473606873.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 5m 5s
+10 actionable tasks: 3 executed, 7 up-to-date

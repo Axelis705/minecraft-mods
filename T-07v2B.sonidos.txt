@@ -1,0 +1,2 @@
+156	minecraft:sounds/step/wood1.ogg	0.150	1.000	0.50	-60.00	-17.55	false	LINEAR	4.70	-58.25	-25.00	31.7	16.0	player
+477	minecraft:sounds/random/eat1.ogg	0.500	1.052	3.40	-60.00	-21.56	false	LINEAR	4.70	-58.25	-25.00	21.1	16.0	player

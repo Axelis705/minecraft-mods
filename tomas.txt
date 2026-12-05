@@ -1,0 +1,4 @@
+T-06v2A 480 cuadros a 60 fps 24M
+T-06v2B 480 cuadros a 60 fps 20M
+T-07v2A 480 cuadros a 60 fps 16M
+T-07v2B 480 cuadros a 60 fps 13M
