@@ -1,0 +1,5 @@
+95	minecraft:sounds/mob/chicken/step2.ogg	0.150	1.400	4.00	-60.00	47.38	false	LINEAR	2.60	-58.90	49.40	179.9	16.0	neutral
+146	minecraft:sounds/mob/chicken/step1.ogg	0.150	1.400	2.75	-60.00	46.38	false	LINEAR	2.60	-58.90	49.40	169.0	16.0	neutral
+163	navidad:sounds/pinguino_feliz.ogg	1.000	1.000	2.38	-60.00	46.13	false	LINEAR	2.60	-58.90	49.40	166.3	16.0	neutral
+200	minecraft:sounds/mob/chicken/step2.ogg	0.150	1.400	1.38	-60.00	45.38	false	LINEAR	2.60	-58.90	49.40	161.5	16.0	neutral
+203	minecraft:sounds/random/pop.ogg	0.200	1.667	0.73	-60.00	44.71	false	LINEAR	2.60	-58.90	49.40	161.2	16.0	player
