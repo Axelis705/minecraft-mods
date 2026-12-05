@@ -116,6 +116,7 @@ public final class ModClient {
         PlacaNombre.init();
         MunicionHud.init();
         KrampusCliente.init();
+        CieloNavidad.init();
         e.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(ModRegistry.TANQUE_MENU.get(), TanquePantalla::new));
         Prueba.registrar();
     }

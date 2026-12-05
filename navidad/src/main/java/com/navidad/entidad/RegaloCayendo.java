@@ -99,6 +99,8 @@ public class RegaloCayendo extends Entity {
         boolean abre = abierto();
         if (!level().isClientSide && !abre && vida > 14) {
             this.entityData.set(ABIERTO, true);
+            // de noche alumbra el suelo mientras baja (luz de verdad del Core)
+            com.axeliscore.luz.Luces.entidad(this, 11);
             level().playSound(null, blockPosition(), SoundEvents.WOOL_PLACE, SoundSource.AMBIENT, 1.5F, 0.6F);
             abre = true;
         }
@@ -120,6 +122,9 @@ public class RegaloCayendo extends Entity {
         setDeltaMovement(vx, vy, vz);
         move(MoverType.SELF, getDeltaMovement());
         if (level().isClientSide) {
+            if (abre) {
+                com.navidad.client.EstelaNavidad.regalo(this);
+            }
             if (abre && tickCount % 6 == 0) {
                 level().addParticle(ParticleTypes.END_ROD, getX() + (random.nextDouble() - 0.5) * 0.6, getY() - 0.1,
                         getZ() + (random.nextDouble() - 0.5) * 0.6, 0, -0.03, 0);
@@ -154,7 +159,8 @@ public class RegaloCayendo extends Entity {
         }
         double x = base.getX() + 0.5, y = base.getY() + 0.3, z = base.getZ() + 0.5;
         l.sendParticles(ParticleTypes.SNOWFLAKE, x, y + 0.4, z, 24, 0.5, 0.3, 0.5, 0.04);
-        l.sendParticles(ParticleTypes.HAPPY_VILLAGER, x, y + 0.3, z, 8, 0.4, 0.3, 0.4, 0.02);
+        com.axeliscore.fx.Efectos.lanzar(l, com.navidad.Navidad.MODID + ":regalo_santa", new net.minecraft.world.phys.Vec3(x, base.getY(), z));
+        com.axeliscore.luz.Luces.quitar(this);
         l.playSound(null, base, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 1F, 0.8F);
         l.playSound(null, base, ModRegistry.CASCABEL.get(), SoundSource.BLOCKS, 0.7F, 1.4F);
         ServerPlayer p = l.getServer().getPlayerList().getPlayerByName(para);

@@ -34,7 +34,6 @@ import java.util.List;
  */
 public final class Calcetines {
     private static final String[] IDS = {"calcetin_rojo", "calcetin_verde", "calcetin_rayas"};
-    private static final long ESPERA_REAL = 20L * 60L * 60L * 1000L;
     /** Lo último que sacó alguien (para la prueba con fotos). */
     public static ItemStack ultimo = ItemStack.EMPTY;
 
@@ -77,7 +76,8 @@ public final class Calcetines {
         CompoundTag yo = w.player(p.getUUID());
         long dia = s.overworld().getDayTime() / 24000L;
         long ahora = System.currentTimeMillis();
-        boolean nuevo = !yo.contains("calcetinDia") || dia > yo.getLong("calcetinDia") || ahora - yo.getLong("calcetinCuando") > ESPERA_REAL;
+        // Santa los llena en Nochebuena, a medianoche (ver Ciclo); el primer calcetín de cada quien ya trae algo
+        boolean nuevo = !yo.contains("calcetinNb") || Ciclo.yaPasoSanta(s) && yo.getInt("calcetinNb") < Ciclo.numero(s);
         if (!nuevo) {
             p.displayClientMessage(Component.translatable("navidad.calcetin.vacio").withStyle(ChatFormatting.GRAY), true);
             return false;
@@ -85,6 +85,7 @@ public final class Calcetines {
         int malos = Cartas.malos(p);
         boolean carbon = yo.contains("calcetinMalos") && malos > yo.getInt("calcetinMalos");
         yo.putLong("calcetinDia", dia);
+        yo.putInt("calcetinNb", Ciclo.yaPasoSanta(s) ? Ciclo.numero(s) : Ciclo.numero(s) - 1);
         yo.putLong("calcetinCuando", ahora);
         yo.putInt("calcetinMalos", malos);
         w.dirty();

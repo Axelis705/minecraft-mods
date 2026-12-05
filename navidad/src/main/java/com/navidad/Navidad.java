@@ -19,7 +19,7 @@ public class Navidad {
     public static final String MODID = "navidad";
     public static final Logger LOGGER = LogUtils.getLogger();
     /** Canal de mensajes del mod: si cambias qué mensajes hay, sube el número. */
-    public static final Net NET = new Net(MODID, "main", 2);
+    public static final Net NET = new Net(MODID, "main", 3);
 
     public Navidad(FMLJavaModLoadingContext context) {
         AxelisCore.use(MODID);
@@ -33,6 +33,7 @@ public class Navidad {
         com.navidad.registry.ModRegistry.register(bus);
         com.navidad.entidad.Proyectiles.init();
         com.navidad.gente.Gente.init();
+        Ciclo.init();
         Fiestas.init();
         Invierno.init();
         AnioNuevo.init();
@@ -54,6 +55,7 @@ public class Navidad {
         event.enqueueWork(() -> {
             // los mensajes de red (si cambian, sube el número del canal)
             com.navidad.krampus.KrampusMsg.registrar();
+            Ciclo.registrar();
             NET.done();
         });
     }

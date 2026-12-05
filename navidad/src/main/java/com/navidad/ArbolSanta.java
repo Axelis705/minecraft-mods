@@ -115,9 +115,8 @@ public final class ArbolSanta {
         c.putInt("x", e.getPos().getX());
         c.putInt("y", e.getPos().getY());
         c.putInt("z", e.getPos().getZ());
-        // Santa pasa la próxima mañana (si lo pones de madrugada, esta misma)
-        long hora = l.getDayTime() % 24000L, dia = l.getDayTime() / 24000L;
-        c.putLong("visto", hora < 4000 ? dia - 1 : dia);
+        // Santa le deja regalos en la próxima Nochebuena (si ya pasó la de esta noche, en la siguiente)
+        c.putInt("nb", Ciclo.yaPasoSanta(p.server) ? Ciclo.numero(p.server) : Ciclo.numero(p.server) - 1);
         c.putInt("malos", Cartas.malos(p));
         ls.add(c);
         WorldStore.get(p.server, Navidad.MODID).dirty();
@@ -199,15 +198,15 @@ public final class ArbolSanta {
                 continue;
             }
             BlockPos arbol = pos(c);
-            long dia = l.getDayTime() / 24000L, hora = l.getDayTime() % 24000L;
-            boolean toca = ya || hora < 4000 && c.getLong("visto") < dia;
+            // una vez por Nochebuena, después de la medianoche (ver Ciclo)
+            boolean toca = ya || Ciclo.yaPasoSanta(s) && c.getInt("nb") < Ciclo.numero(s);
             if (!toca || !l.isLoaded(arbol)) {
                 continue;
             }
             if (!esArbol(l.getBlockState(arbol).getBlock())) {
                 continue;
             }
-            c.putLong("visto", dia);
+            c.putInt("nb", Ciclo.numero(s));
             entregar(s, l, arbol, c);
             hechos++;
         }
@@ -241,7 +240,8 @@ public final class ArbolSanta {
         if (p != null) {
             recordar(p, arbol, es);
         }
-        boolean navidad = Temporada.diaDiciembre() == 25;
+        // llegan cada Nochebuena (no diario): siempre con el de más y el épico de Navidad
+        boolean navidad = true;
         List<ItemStack> regalos = new ArrayList<>();
         if (malo) {
             regalos.add(new ItemStack(Items.COAL, 2 + r.nextInt(3)));
@@ -267,8 +267,7 @@ public final class ArbolSanta {
             for (BlockPos q : lugares) {
                 Direction mira = Direction.Plane.HORIZONTAL.getRandomDirection(r);
                 if (CajaRegalo.poner(l, q, mira, st, "Santa", nombre)) {
-                    l.sendParticles(ParticleTypes.SNOWFLAKE, q.getX() + 0.5, q.getY() + 0.6, q.getZ() + 0.5, 12, 0.3, 0.3, 0.3, 0.02);
-                    l.sendParticles(ParticleTypes.END_ROD, q.getX() + 0.5, q.getY() + 0.8, q.getZ() + 0.5, 4, 0.2, 0.2, 0.2, 0.01);
+                    com.axeliscore.fx.Efectos.lanzar(l, Navidad.MODID + ":regalo_santa", net.minecraft.world.phys.Vec3.atBottomCenterOf(q));
                     puestos++;
                     break;
                 }
@@ -402,7 +401,8 @@ public final class ArbolSanta {
                 continue;
             }
             long dia = l.getDayTime() / 24000L, hora = l.getDayTime() % 24000L;
-            if (hora < 13500 || hora > 22000 || c.getLong("ladronDia") == dia) {
+            // de noche, nunca en Nochebuena y a lo más una vez por ciclo
+            if (hora < 13500 || hora > 22000 || c.getLong("ladronDia") == dia || Ciclo.nochebuena(s) || c.getInt("ladronNb") > Ciclo.numero(s)) {
                 continue;
             }
             ServerPlayer p = s.getPlayerList().getPlayer(c.getUUID("quien"));
@@ -414,6 +414,7 @@ public final class ArbolSanta {
             if (l.random.nextInt(3) != 0) {
                 continue;
             }
+            c.putInt("ladronNb", Ciclo.numero(s) + 1);
             List<BlockPos> cajas = cajasCerca(l, arbol);
             if (cajas.isEmpty()) {
                 continue;

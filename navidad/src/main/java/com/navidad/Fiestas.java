@@ -129,8 +129,8 @@ public final class Fiestas {
     // ------------------------------------------------------------------ el trineo de noche
 
     /**
-     * Santa pasa <b>una vez al día del juego</b> por cada quien (en Nochebuena, tres): a una hora al azar entre el mediodía y la madrugada,
-     * pero solo cuando estás afuera (si estás en una cueva, espera a que salgas). Así lo ves aunque duermas en cuanto anochece.
+     * Santa pasa <b>solo en Nochebuena</b> (ver {@link Ciclo}): dos veces por cada quien esa noche (tres si además es 24 de diciembre de
+     * verdad), a una hora al azar, pero solo cuando estás afuera (si estás en una cueva, espera a que salgas).
      */
     static void cadaTick(MinecraftServer s) {
         ServerLevel l = s.overworld();
@@ -140,14 +140,18 @@ public final class Fiestas {
         if (l.getGameTime() % 20 != 7 || !automatico || !Temporada.activa(s) || l.players().isEmpty()) {
             return;
         }
+        if (!Ciclo.nochebuena(s)) {
+            return;
+        }
         long dia = l.getDayTime() / 24000L, hora = l.getDayTime() % 24000L;
         WorldStore w = WorldStore.get(s, Navidad.MODID);
-        int veces = Temporada.diaDiciembre() == 24 ? 3 : 1;
+        int veces = Temporada.diaDiciembre() == 24 ? 3 : 2;
         for (ServerPlayer p : l.players()) {
             CompoundTag yo = w.player(p.getUUID());
             if (yo.getLong("santaDia") != dia || !yo.contains("santaHora")) {
                 yo.putLong("santaDia", dia);
-                yo.putLong("santaHora", 6000 + l.random.nextInt(15000));
+                // la primera pasada al anochecer (para que se vea con la aurora), la otra después
+                yo.putLong("santaHora", 12600 + l.random.nextInt(2400));
                 yo.putInt("santaVino", 0);
                 w.dirty();
             }
@@ -162,7 +166,7 @@ public final class Fiestas {
                     CompoundTag c = w.player(q.getUUID());
                     c.putLong("santaDia", dia);
                     c.putInt("santaVino", c.getInt("santaVino") + 1);
-                    c.putLong("santaHora", hora + 3000);
+                    c.putLong("santaHora", hora + 2500 + l.random.nextInt(2500));
                 }
             }
             w.dirty();

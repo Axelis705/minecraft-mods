@@ -110,7 +110,8 @@ public final class NocheKrampus {
                 continue;
             }
             long hora = l.getDayTime() % 24000L, dia = l.getDayTime() / 24000L;
-            if (hora < 13500 || hora > 20000) {
+            // nunca en Nochebuena; a los traviesos, en la noche de la mitad del ciclo (ver Ciclo)
+            if (hora < 13500 || hora > 20000 || com.navidad.Ciclo.nochebuena(s)) {
                 continue;
             }
             CompoundTag yo = WorldStore.get(s, Navidad.MODID).player(p.getUUID());
@@ -122,9 +123,13 @@ public final class NocheKrampus {
             boolean travieso = yo.contains("krampusMalos") && malos > yo.getInt("krampusMalos");
             yo.putInt("krampusMalos", malos);
             WorldStore.get(s, Navidad.MODID).dirty();
-            if (Temporada.diaDiciembre() == 5 || travieso) {
+            boolean mitad = com.navidad.Ciclo.nocheDelKrampus(s);
+            if (Temporada.diaDiciembre() == 5 || travieso && mitad) {
                 empezar(p);
-            } else if (l.random.nextInt(10) == 0) {
+            } else if (travieso) {
+                // se queda como travieso hasta la noche del Krampus
+                yo.putInt("krampusMalos", malos - 1);
+            } else if (l.random.nextInt(8) == 0) {
                 diablitosAlArbol(p);
             }
         }

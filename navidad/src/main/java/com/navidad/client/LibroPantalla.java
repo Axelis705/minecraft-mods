@@ -357,6 +357,19 @@ public class LibroPantalla extends Screen {
     private void miArbol(GuiGraphics g, CompoundTag d, int mx, int my, long ahora) {
         int lx = x0 + 16, ly = y0 + 14, ancho = 124;
         titulo(g, Component.translatable("navidad.libro.mi_arbol"), lx, ly, oscuro(0x2E8A48, 0.75F), 1.35F);
+        // cuánto falta para Nochebuena (el ciclo navideño)
+        com.navidad.Ciclo.Estado ce = com.navidad.Ciclo.cliente;
+        if (ce.faltan() >= 0) {
+            Component cuenta = ce.nochebuena() ? Component.translatable("navidad.libro.es_nochebuena")
+                    : ce.faltan() == 0 ? Component.translatable("navidad.libro.nochebuena_hoy")
+                    : ce.faltan() == 1 ? Component.translatable("navidad.libro.nochebuena_manana")
+                    : Component.translatable("navidad.libro.nochebuena_en", ce.faltan());
+            g.pose().pushPose();
+            g.pose().translate(lx + ancho - font.width(cuenta) * 0.75F, ly + 3, 0);
+            g.pose().scale(0.75F, 0.75F, 1);
+            g.drawString(font, cuenta, 0, 0, ce.nochebuena() || ce.faltan() == 0 ? 0xFFC81E2A : 0xFF2E6A8A, false);
+            g.pose().popPose();
+        }
         CompoundTag a = d.getCompound("arbol");
         if (!a.getBoolean("tiene")) {
             texto(g, Component.translatable("navidad.libro.sin_arbol"), lx, ly + 22, ancho, TINTA);

@@ -78,6 +78,24 @@ public final class Comandos {
                                     com.navidad.gente.Gente.poner(c.getSource().getLevel(), def, net.minecraft.core.BlockPos.containing(c.getSource().getPosition()));
                                     return 1;
                                 })))
+                .then(Commands.literal("ciclo").executes(c -> {
+                            var sv = c.getSource().getServer();
+                            int f = Ciclo.faltan(sv);
+                            c.getSource().sendSuccess(() -> Component.translatable("navidad.ciclo.info", Ciclo.dias(sv), f, Ciclo.numero(sv)), false);
+                            return f;
+                        })
+                        .then(Commands.literal("dias").requires(s -> s.hasPermission(2))
+                                .then(Commands.argument("dias", IntegerArgumentType.integer(1, Ciclo.DIAS_MAX)).executes(c -> {
+                                    int nd = IntegerArgumentType.getInteger(c, "dias");
+                                    Ciclo.dias(c.getSource().getServer(), nd);
+                                    c.getSource().sendSuccess(() -> Component.translatable("navidad.ciclo.cambiado", nd), true);
+                                    return nd;
+                                }))))
+                .then(Commands.literal("nochebuena").requires(s -> s.hasPermission(2)).executes(c -> {
+                    Ciclo.forzar(c.getSource().getServer());
+                    c.getSource().sendSuccess(() -> Component.translatable("navidad.ciclo.forzada"), true);
+                    return 1;
+                }))
                 .then(Commands.literal("trineo").requires(s -> s.hasPermission(2)).executes(c -> {
                     Fiestas.trineo(c.getSource().getLevel(), c.getSource().getPlayerOrException());
                     return 1;

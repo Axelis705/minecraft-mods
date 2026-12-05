@@ -84,6 +84,7 @@ public class TrineoSanta extends Entity implements Animated {
         Vec3 v = getDeltaMovement();
         setPos(getX() + v.x, getY() + Math.sin(tickCount * 0.08) * 0.03, getZ() + v.z);
         if (level().isClientSide) {
+            com.navidad.client.EstelaNavidad.trineo(this, dir);
             // la estela mágica: polvito dorado detrás del trineo y de las patas de los renos
             if (tickCount % 2 == 0) {
                 level().addParticle(ParticleTypes.END_ROD, getX() - dir.x * 2.2, getY() + 0.6, getZ() - dir.z * 2.2, 0, -0.02, 0);

@@ -1,0 +1,13 @@
+{
+  "sonido": "minecraft:block.amethyst_block.chime",
+  "volumen": 0.8,
+  "tono": 1.3,
+  "capas": [
+    {"particula": "luz", "color": "#FFF4C8", "color2": "#FFB040", "tam": 2.6, "tam2": 0.6, "vida": 16, "brillo": 1.1, "forma": "punto", "cuantas": 1, "velocidad": 0},
+    {"particula": "rayo", "color": "#FFE7A0", "color2": "#FFFFFF", "tam": 0.7, "tam2": 1.8, "vida": 18, "brillo": 0.8, "forma": "punto", "cuantas": 1, "velocidad": 0},
+    {"particula": "onda_suelo", "color": "#FFE08A", "color2": "#FF9A3A", "tam": 0.2, "tam2": 1.8, "vida": 14, "brillo": 0.9, "forma": "punto", "cuantas": 1, "velocidad": 0},
+    {"particula": "chispa_luz", "color": "#FFFFFF", "color2": "#FFC24A", "tam": 0.08, "vida": 22, "gravedad": 0.02, "friccion": 0.94, "forma": "esfera", "radio": 0.25, "cuantas": 18, "velocidad": 0.28, "hacia": "afuera"},
+    {"particula": "destello", "color": "#FFFFFF", "tam": 0.35, "vida": 12, "forma": "esfera", "radio": 0.6, "cuantas": 5, "velocidad": 0.01, "hacia": "arriba", "retraso": 2, "duracion": 8},
+    {"particula": "nieve", "forma": "esfera", "radio": 0.5, "cuantas": 10, "velocidad": 0.05, "hacia": "afuera"}
+  ]
+}

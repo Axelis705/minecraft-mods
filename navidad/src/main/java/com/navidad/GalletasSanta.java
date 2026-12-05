@@ -39,7 +39,6 @@ import java.util.UUID;
  * nombre. Una vez por noche por persona.
  */
 public final class GalletasSanta {
-    private static final long ESPERA_REAL = 30L * 60L * 1000L;
 
     private GalletasSanta() {
     }
@@ -65,8 +64,7 @@ public final class GalletasSanta {
         WorldStore w = WorldStore.get(s, Navidad.MODID);
         // Santa pasa una vez por noche: si ya se comió tus galletas hace poco (medio día del juego y media hora de verdad), espera
         CompoundTag yo = w.player(p.getUUID());
-        if (yo.contains("galletasCuando") && l.getDayTime() - yo.getLong("galletasTick") < 12000L
-                && System.currentTimeMillis() - yo.getLong("galletasCuando") < ESPERA_REAL) {
+        if (yo.contains("galletasNb") && yo.getInt("galletasNb") >= Ciclo.numero(s) && Ciclo.yaPasoSanta(s)) {
             p.displayClientMessage(Component.translatable("navidad.galletas.manana").withStyle(ChatFormatting.GRAY), true);
             return;
         }
@@ -87,6 +85,7 @@ public final class GalletasSanta {
         c.putLong("dia", l.getDayTime() / 24000L);
         c.putLong("puesto", l.getDayTime());
         c.putLong("cuando", System.currentTimeMillis());
+        c.putInt("nb", Ciclo.yaPasoSanta(s) ? Ciclo.numero(s) : Ciclo.numero(s) - 1);
         lista.add(c);
         w.global().put("galletas", lista);
         w.dirty();
@@ -120,10 +119,9 @@ public final class GalletasSanta {
                 continue;
             }
             long hora = l.getDayTime() % 24000L;
-            // pasa ya de noche (de medianoche al amanecer, o si ya amaneció otro día), y no enfrente de ti recién puestas
-            boolean noche = l.getDayTime() - c.getLong("puesto") >= 1000L && (l.getDayTime() / 24000L > c.getLong("dia") || hora >= 18000L);
-            boolean tarde = System.currentTimeMillis() - c.getLong("cuando") > ESPERA_REAL;
-            if (!ya && !noche && !tarde) {
+            // Santa se las come en Nochebuena, a medianoche (y no enfrente de ti recién puestas)
+            boolean noche = l.getDayTime() - c.getLong("puesto") >= 1000L && Ciclo.yaPasoSanta(s) && c.getInt("nb") < Ciclo.numero(s);
+            if (!ya && !noche) {
                 continue;
             }
             comer(l, pos, st, c);
@@ -161,6 +159,7 @@ public final class GalletasSanta {
         CompoundTag yo = WorldStore.get(l.getServer(), Navidad.MODID).player(c.getUUID("quien"));
         yo.putLong("galletasTick", l.getDayTime());
         yo.putLong("galletasCuando", System.currentTimeMillis());
+        yo.putInt("galletasNb", Ciclo.numero(l.getServer()));
         if (caja != null) {
             l.setBlock(caja, ModRegistry.CAJA_REGALO.get().defaultBlockState().setValue(CajaRegalo.LLENA, true), 3);
             BlockEntity be = l.getBlockEntity(caja);

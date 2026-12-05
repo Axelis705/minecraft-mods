@@ -46,7 +46,7 @@ public final class Reinicio {
         yo.putInt("santaVino", 0);
         // en unos segundos (si ya es muy noche, apenas le da tiempo: que sea ya)
         yo.putLong("santaHora", Math.min(hora + 200, 23000));
-        for (String k : new String[]{"calcetinDia", "calcetinCuando", "cartaDia", "galletasTick", "galletasCuando"}) {
+        for (String k : new String[]{"calcetinDia", "calcetinCuando", "calcetinNb", "cartaDia", "galletasTick", "galletasCuando", "galletasNb", "feliz"}) {
             yo.remove(k);
         }
         w.dirty();
