@@ -518,7 +518,7 @@ final class VideoComelona {
             VideoGloton.ponerGalletas(t);
             p1En(t, FUERA, 180F);
             p2En(v(0.5, -60, -15.85), 180F);
-        }, 2500, k -> toma(ab("T-07v2", k), 8F, camaraBarra(k, ELLA), false)
+        }, 2500, k -> toma(ab("T-07v2", k), 8.6F, camaraBarra(k, ELLA), false)
                 // (se asoma viendo a un lado mientras entra, ve al otro en la puerta y va directo a la barra: así alcanza todo en 8 s)
                 .en(0.05F, () -> P2[0].puerta(PUERTA, true).esperar(0.2F).agacharse(true).mirar(v(-4.5, -59.6, -21.0))
                         .ir(v(0.5, -60, -17.6), 7F).mirar(v(5.0, -59.6, -20.0)).esperar(0.25F)
