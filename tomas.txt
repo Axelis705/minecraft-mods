@@ -1,0 +1,6 @@
+AN-1A 450 cuadros a 60 fps 22M
+AN-1B 450 cuadros a 60 fps 22M
+AN-2A 420 cuadros a 60 fps 27M
+AN-2B 420 cuadros a 60 fps 27M
+AN-3A 420 cuadros a 60 fps 21M
+AN-3B 420 cuadros a 60 fps 21M
