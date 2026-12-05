@@ -32,7 +32,7 @@ public final class Camarografo implements Grabadora.Camara {
     private boolean mundo, chocar = true, rumboFijo;
     private Vec3 fijo;
     // lo que lleva (para moverse suave)
-    private Vec3 ojo, mira, vOjo = Vec3.ZERO, vMira = Vec3.ZERO;
+    private Vec3 ojo, mira, vOjo = Vec3.ZERO, vMira = Vec3.ZERO, baseAntes, velBase = Vec3.ZERO;
     private float rumbo = Float.NaN, ultimo = -1;
 
     private Camarografo(Supplier<? extends Entity> a, Supplier<? extends Entity> b) {
@@ -96,6 +96,13 @@ public final class Camarografo implements Grabadora.Camara {
     /** Dos personas por detrás (por ejemplo, viendo algo en el cielo): cámara baja. */
     public static Camarografo dosDetras(Supplier<? extends Entity> uno, Supplier<? extends Entity> otro) {
         return new Camarografo(uno, otro).angulo(0).distancia(3.4F).altura(0.9F).mira(2.2F).adelante(2F).suave(0.6F);
+    }
+
+    /** Cámara quieta que sigue con la mirada a dos personas (al punto medio). */
+    public static Camarografo tripode(Vec3 donde, Supplier<? extends Entity> uno, Supplier<? extends Entity> otro) {
+        Camarografo c = new Camarografo(uno, otro).mira(1.2F).suave(0.5F);
+        c.fijo = donde;
+        return c;
     }
 
     /** Cámara quieta en un lugar que solo gira (suave) para seguir a alguien. */
@@ -263,6 +270,14 @@ public final class Camarografo implements Grabadora.Camara {
                 r = (float) Math.toDegrees(Math.atan2(-n.x, n.z));
             }
         }
+        // qué tan rápido va (para que la cámara no se quede atrás cuando corre: se adelanta lo que tardaría en alcanzarlo)
+        if (salto || baseAntes == null) {
+            velBase = Vec3.ZERO;
+        } else if (dt > 1e-4F) {
+            Vec3 v = base.subtract(baseAntes).scale(1.0 / dt);
+            velBase = velBase.add(v.subtract(velBase).scale(filtro(dt, 0.25F)));
+        }
+        baseAntes = base;
         if (Float.isNaN(rumbo) || salto) {
             rumbo = r;
         } else if (!rumboFijo) {
@@ -301,6 +316,11 @@ public final class Camarografo implements Grabadora.Camara {
                 quiereOjo = desdeCuerpo.add(v.normalize().scale(l));
             }
         }
+        Vec3 vh = new Vec3(velBase.x, velBase.y * 0.3, velBase.z);
+        if (fijo == null) {
+            quiereOjo = quiereOjo.add(vh.scale(suave));
+        }
+        quiereMira = quiereMira.add(vh.scale(suave * 0.6F));
         if (salto) {
             ojo = quiereOjo;
             mira = quiereMira;

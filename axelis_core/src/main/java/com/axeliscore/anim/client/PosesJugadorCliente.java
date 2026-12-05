@@ -300,6 +300,9 @@ public final class PosesJugadorCliente {
     private static void antes(net.minecraftforge.client.event.RenderPlayerEvent.Pre e) {
         net.minecraft.world.entity.player.Player p = e.getEntity();
         HumanoidModel<?> m = e.getRenderer().getModel();
+        // Minecraft nunca regresa a cero el ladeo de la cabeza (z) y el modelo es el mismo para todos los jugadores: sin esto el ladeo de
+        // un gesto se iba sumando cuadro tras cuadro y se pasaba a los demás
+        m.head.zRot = 0F;
         if (ACTIVAS.containsKey(p.getId())) {
             m.rightArmPose = pose();
             m.leftArmPose = pose();

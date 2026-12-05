@@ -123,5 +123,6 @@ public final class ModClient {
         Prueba.registrar();
         PruebaGran.registrar();
         VideoNavidad.registrar();
+        VideoGloton.registrar();
     }
 }

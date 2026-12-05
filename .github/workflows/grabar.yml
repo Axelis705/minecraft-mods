@@ -4,7 +4,7 @@ name: Grabar tomas (videos para redes)
 # prendida (-Daxcore.grabar=si): el mundo avanza exactamente 1/30 de segundo por cuadro, así las tomas salen fluidas aunque la
 # computadora dibuje despacio. Cada toma queda en su propio .mp4 (30 cuadros por segundo) con su audio armado con los sonidos del juego
 # (la computadora no tiene bocinas: el juego apunta qué sonó y cuándo, y tools/grabar_audio.py lo mezcla). Todo queda en la rama
-# tomas-<mod>. Por ahora solo 1.20.1.
+# tomas-<escenario> (o tomas-<escenario>-<tomas> si se pidieron solo algunas). Por ahora solo 1.20.1.
 on:
   workflow_dispatch:
     inputs:
@@ -151,7 +151,7 @@ jobs:
           echo "salida del juego: $?"
           grep -E "NAVIDAD_GRABAR|AXCORE_GRABAR|AXCORE_AUTOTEST|OpenAL|Sound engine" run/logs/latest.log | sed 's/^.*\] //' | head -150
           ls run/screenshots/grabar || true
-      - name: Juntar cada toma en un video con su audio y subirlas a tomas-<mod>
+      - name: Juntar cada toma en un video con su audio y subirlas a tomas-<escenario>
         if: always()
         run: |
           d=$(mktemp -d)
@@ -180,7 +180,10 @@ jobs:
           tail -300 $P/cliente.log > "$d/cliente_tail.log" 2>/dev/null || true
           cd "$d"
           echo "${{ github.sha }} ${{ github.event.inputs.escenario }}" > LEEME.txt
-          b="tomas-${{ github.event.inputs.mod }}"
+          # una rama por escenario (y por lista de tomas, para grabar en paralelo sin pisarse)
+          b="tomas-${{ github.event.inputs.escenario }}"
+          sel="${{ github.event.inputs.tomas }}"
+          [ -n "$sel" ] && b="$b-$(printf '%s' "$sel" | tr -c 'A-Za-z0-9-' '_' | cut -c1-40)"
           git init -q -b "$b"
           git config user.name ci; git config user.email ci@example.com
           git add -A; git commit -qm "tomas ${{ github.sha }} ${{ github.event.inputs.escenario }}"
