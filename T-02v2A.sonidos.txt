@@ -1,0 +1,12 @@
+24	minecraft:sounds/mob/sheep/step2.ogg	0.150	1.000	408.50	-60.00	392.13	false	LINEAR	405.60	-58.10	398.15	68.6	16.0	neutral
+39	minecraft:sounds/mob/cow/step4.ogg	0.150	1.000	393.75	-60.00	388.50	false	LINEAR	405.60	-58.10	398.15	68.6	16.0	neutral
+99	minecraft:sounds/mob/cow/step3.ogg	0.150	1.000	395.50	-60.00	388.50	false	LINEAR	405.57	-58.10	398.17	68.7	16.0	neutral
+116	minecraft:sounds/block/azalea_leaves/break7.ogg	0.850	0.736	400.50	-59.50	399.50	false	LINEAR	405.56	-58.11	398.18	68.7	16.0	block
+117	minecraft:sounds/random/click_stereo.ogg	0.250	1.800	0.00	0.00	0.00	true	NONE	405.56	-58.11	398.18	68.7	16.0	master
+117	minecraft:sounds/item/book/open_flip3.ogg	2.000	1.000	400.50	-60.00	401.13	false	LINEAR	405.56	-58.11	398.18	68.7	32.0	player
+117	navidad:sounds/cascabel.ogg	0.800	1.500	400.50	-60.00	401.13	false	LINEAR	405.56	-58.11	398.18	68.7	16.0	player
+156	minecraft:sounds/mob/cow/step2.ogg	0.150	1.000	397.13	-60.00	388.50	false	LINEAR	405.52	-58.11	398.20	68.8	16.0	neutral
+213	minecraft:sounds/mob/cow/step1.ogg	0.150	1.000	398.75	-60.00	388.25	false	LINEAR	405.45	-58.13	398.25	69.0	16.0	neutral
+336	minecraft:sounds/mob/sheep/say2.ogg	1.000	1.141	408.50	-60.00	393.63	false	LINEAR	405.32	-58.15	398.34	69.4	16.0	neutral
+393	minecraft:sounds/mob/cow/say1.ogg	0.400	1.022	399.50	-60.00	387.50	false	LINEAR	405.30	-58.15	398.35	69.5	16.0	neutral
+399	minecraft:sounds/mob/cow/say3.ogg	0.400	0.951	413.50	-60.00	403.50	false	LINEAR	405.30	-58.15	398.35	69.5	16.0	neutral

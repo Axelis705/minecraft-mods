@@ -1,0 +1,16 @@
+59	minecraft:sounds/mob/bee/loop5.ogg	0.000	1.000	308.50	-58.80	357.40	false	LINEAR	395.41	-57.65	398.15	-68.6	6.0	neutral
+113	minecraft:sounds/block/azalea_leaves/break5.ogg	0.850	0.736	400.50	-59.50	399.50	false	LINEAR	395.44	-57.66	398.17	-68.7	16.0	block
+162	minecraft:sounds/mob/sheep/step3.ogg	0.150	1.000	408.50	-60.00	393.50	false	LINEAR	395.49	-57.68	398.21	-68.9	16.0	neutral
+207	minecraft:sounds/mob/sheep/step2.ogg	0.150	1.000	408.50	-60.00	391.88	false	LINEAR	395.54	-57.70	398.25	-69.0	16.0	neutral
+222	minecraft:sounds/mob/cow/step2.ogg	0.150	1.000	412.25	-60.00	404.63	false	LINEAR	395.56	-57.70	398.26	-69.1	16.0	neutral
+252	minecraft:sounds/mob/sheep/step3.ogg	0.150	1.000	408.50	-60.00	390.13	false	LINEAR	395.60	-57.72	398.29	-69.2	16.0	neutral
+282	minecraft:sounds/mob/cow/step1.ogg	0.150	1.000	411.38	-60.00	406.00	false	LINEAR	395.64	-57.73	398.31	-69.3	16.0	neutral
+285	minecraft:sounds/mob/cow/say1.ogg	0.400	1.047	411.38	-60.00	406.00	false	LINEAR	395.64	-57.73	398.31	-69.3	16.0	neutral
+291	minecraft:sounds/mob/sheep/say1.ogg	1.000	1.109	408.50	-60.00	388.75	false	LINEAR	395.65	-57.73	398.31	-69.3	16.0	neutral
+294	minecraft:sounds/mob/sheep/step5.ogg	0.150	1.000	408.50	-60.00	388.50	false	LINEAR	395.65	-57.73	398.32	-69.3	16.0	neutral
+297	minecraft:sounds/mob/cow/step3.ogg	0.150	1.000	399.50	-60.00	387.75	false	LINEAR	395.65	-57.73	398.32	-69.3	16.0	neutral
+339	minecraft:sounds/mob/cow/step2.ogg	0.150	1.000	411.50	-60.00	407.63	false	LINEAR	395.68	-57.74	398.34	-69.4	16.0	neutral
+342	minecraft:sounds/mob/cow/say2.ogg	0.400	0.902	399.38	-60.00	389.00	false	LINEAR	395.69	-57.75	398.34	-69.4	16.0	neutral
+354	minecraft:sounds/mob/cow/step4.ogg	0.150	1.000	399.38	-60.00	389.38	false	LINEAR	395.69	-57.75	398.34	-69.5	16.0	neutral
+396	minecraft:sounds/mob/cow/step4.ogg	0.150	1.000	410.88	-60.00	409.00	false	LINEAR	395.70	-57.75	398.35	-69.5	16.0	neutral
+414	minecraft:sounds/mob/cow/step1.ogg	0.150	1.000	399.38	-60.00	391.13	false	LINEAR	395.70	-57.75	398.35	-69.5	16.0	neutral
