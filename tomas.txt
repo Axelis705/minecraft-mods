@@ -1,0 +1,4 @@
+T-15A 240 cuadros a 60 fps 7.2M
+T-15B 240 cuadros a 60 fps 5.2M
+T-16A 240 cuadros a 60 fps 14M
+T-16B 240 cuadros a 60 fps 17M
