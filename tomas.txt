@@ -1,0 +1,4 @@
+T-09v2-P1A 480 cuadros a 60 fps 20M
+T-09v2-P1B 480 cuadros a 60 fps 22M
+T-09v2-P2A 480 cuadros a 60 fps 19M
+T-09v2-P2B 480 cuadros a 60 fps 20M
