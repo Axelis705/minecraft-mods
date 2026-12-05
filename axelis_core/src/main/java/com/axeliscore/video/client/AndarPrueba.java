@@ -77,8 +77,8 @@ final class AndarPrueba {
             t.add("AN-2" + ab + " soltar", 300, Grabadora::soltar);
             // AN-3 · de cerca: camina despacio, corre, frena y salta dos veces en su lugar
             t.add("AN-3" + ab + " lugar", 800, () -> Protagonista.get().cortar().natural().ponerEn(v(0.5, 0.5), -90F).mirarAdelante());
-            Grabadora.grabar(t, new Grabadora.Toma("AN-3" + ab, 7F, Camarografo.lado(Protagonista::entidadJugador).angulo(110).distancia(2.8F)
-                    .altura(1.25F).mira(0.95F)).conJugador()
+            Grabadora.grabar(t, new Grabadora.Toma("AN-3" + ab, 7F, Camarografo.lado(Protagonista::entidadJugador).angulo(150).distancia(3.2F)
+                    .altura(1.15F).mira(0.9F)).conJugador()
                     .en(0.3F, () -> Protagonista.get().caminar(v(4.5, 0.5)).correr(v(12.5, 0.5)).esperar(0.6F).saltar(2).esperar(1F)));
             t.add("AN-3" + ab + " soltar", 300, Grabadora::soltar);
         }

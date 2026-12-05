@@ -91,7 +91,8 @@ public final class AndarCliente {
     }
 
     private static float amplitudPierna(Estado st) {
-        return mezcla(st.corre, 1.05F, 1.32F) * st.s;
+        // sin rodillas, abrir mucho las piernas se ve como "split" y los pies se despegan del piso: menos que Minecraft (1.4)
+        return mezcla(st.corre, 0.85F, 1.1F) * st.s;
     }
 
     /**
