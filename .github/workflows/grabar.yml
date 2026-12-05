@@ -23,6 +23,12 @@ on:
       tomas:
         description: 'Solo estas tomas (separadas por coma; vacío = todas)'
         default: ''
+      naturaleza:
+        description: 'Pasto, flores y árboles del bioma en el mundo plano (si/no)'
+        default: 'no'
+      nubes:
+        description: 'Nubes en el cielo (true/false)'
+        default: 'false'
 
 jobs:
   grabar:
@@ -66,7 +72,7 @@ jobs:
           mkdir -p $P/run
           cat > $P/run/server.properties <<'EOF'
           level-type=minecraft\:flat
-          generator-settings={"layers"\:[{"block"\:"minecraft\:bedrock","height"\:1},{"block"\:"minecraft\:dirt","height"\:2},{"block"\:"minecraft\:${{ github.event.inputs.piso }}","height"\:1}],"biome"\:"minecraft\:${{ github.event.inputs.bioma }}"}
+          generator-settings={"layers"\:[{"block"\:"minecraft\:bedrock","height"\:1},{"block"\:"minecraft\:dirt","height"\:2},{"block"\:"minecraft\:${{ github.event.inputs.piso }}","height"\:1}],"biome"\:"minecraft\:${{ github.event.inputs.bioma }}"${{ github.event.inputs.naturaleza == 'si' && ',"features"\:true' || '' }}}
           generate-structures=false
           spawn-protection=0
           online-mode=false
@@ -89,7 +95,7 @@ jobs:
           renderDistance:8
           simulationDistance:6
           guiScale:0
-          renderClouds:"false"
+          renderClouds:"${{ github.event.inputs.nubes }}"
           soundCategory_master:1.0
           soundCategory_music:0.0
           skipMultiplayerWarning:true

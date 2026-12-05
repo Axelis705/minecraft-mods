@@ -68,6 +68,7 @@ final class VideoNavidad {
 
     static void registrar() {
         ClientTest.scenario(Navidad.MODID + "_video1", VideoNavidad::video1);
+        ClientTest.scenario(Navidad.MODID + "_video1_antes", VideoNavidad::antes);
     }
 
     // ------------------------------------------------------------------ el set: la aldea, tu pino y la mesa de las galletas
@@ -281,5 +282,111 @@ final class VideoNavidad {
             }
         }
         return mejor;
+    }
+
+    // ------------------------------------------------------------------ Video 1 · el "antes": un mundo normal, sin Navidad
+
+    /** El lugar de las tomas del "antes" (lo busca el servidor: pasto sin árboles cerca). */
+    static volatile BlockPos LUGAR = new BlockPos(400, -60, 400);
+
+    /** ¿Hay un árbol (tronco u hojas) cerca de este lugar? */
+    static boolean arbolCerca(net.minecraft.server.level.ServerLevel l, BlockPos p, int r) {
+        for (BlockPos q : BlockPos.betweenClosed(p.offset(-r, 0, -r), p.offset(r, 9, r))) {
+            var st = l.getBlockState(q);
+            if (st.is(net.minecraft.tags.BlockTags.LOGS) || st.is(net.minecraft.tags.BlockTags.LEAVES)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * 1-09 "ANTES" (4 s): una llanura normal de día, sin nada del mod (sin temporada: ni nieve ni gorros), cámara quieta desde arriba como
+     * en la 1-01. 1-10 "EL CAMBIO" (5 s): en primera persona, en ese mismo lugar, pone una caja de regalo en el pasto y casi en seguida
+     * se corta. 1-10b: lo mismo con el árbol de Navidad de adorno (por si prefieren el pino). Se graba en un mundo plano de llanura con
+     * pasto, flores y árboles (flujo "Grabar tomas" con bioma plains, piso grass_block y naturaleza si).
+     */
+    static void antes(ClientTest.Script t) {
+        t.add("preparar", 2500, () -> {
+            com.navidad.Fiestas.automatico = false;
+            t.cmd("gamemode creative @a");
+            t.cmd("clear @a");
+            t.cmd("navidad temporada no");
+            t.cmd("navidad krampus visitas no");
+            t.cmd("gamerule doDaylightCycle false");
+            t.cmd("gamerule doMobSpawning false");
+            t.cmd("gamerule doWeatherCycle false");
+            t.cmd("gamerule sendCommandFeedback false");
+            t.cmd("weather clear");
+            t.cmd("time set 124000");
+            t.cmd("kill @e[type=!player]");
+            t.cmd("tp @a 400.5 -60 400.5 180 30");
+        });
+        t.add("hud", 6000, () -> t.hud(false));
+        t.add("buscar lugar", 1500, () -> Prueba.sv(sp -> {
+            var l = sp.serverLevel();
+            BlockPos mejor = null;
+            for (int r = 0; r <= 64 && mejor == null; r += 8) {
+                for (int dx = -r; dx <= r && mejor == null; dx += 8) {
+                    for (int dz = -r; dz <= r && mejor == null; dz += 8) {
+                        BlockPos p = new BlockPos(400 + dx, -60, 400 + dz);
+                        // pasto debajo, el lugar libre y sin árboles cerca (la cámara de la 1-09 queda al suroeste)
+                        if (l.getBlockState(p.below()).is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK) && !arbolCerca(l, p, 5)
+                                && !arbolCerca(l, p.offset(-10, 0, 14), 6)) {
+                            mejor = p;
+                        }
+                    }
+                }
+            }
+            LUGAR = mejor != null ? mejor : new BlockPos(400, -60, 400);
+            Navidad.LOGGER.info("NAVIDAD_GRABAR lugar del antes {}", LUGAR);
+        }));
+        t.add("sin pasto alto en el lugar", 600, () -> {
+            BlockPos p = LUGAR;
+            t.cmd("setblock " + p.getX() + " " + p.getY() + " " + p.getZ() + " minecraft:air");
+            t.cmd("tp @a " + (p.getX() + 0.5) + " -60 " + (p.getZ() + 2.6) + " 180 40");
+        });
+        // 1-09 · ANTES: quieta, desde arriba hacia el centro (como la 1-01)
+        grabar(t, new Toma("1-09", 4F, s -> {
+            Vec3 c = Vec3.atBottomCenterOf(LUGAR);
+            return new Vista(c.add(-13.5, 11.5, 21), c.add(0, 0.6, -1.5));
+        }));
+        t.add("soltar 9", 300, Grabadora::soltar);
+        // 1-10 · EL CAMBIO: pone una caja de regalo en el pasto y se corta enseguida
+        t.add("con el regalo", 1200, () -> {
+            t.cmd("item replace entity @p weapon.mainhand with navidad:caja_regalo");
+            BlockPos p = LUGAR;
+            t.cmd("tp @a " + (p.getX() + 0.5) + " -60 " + (p.getZ() + 2.6) + " 180 40");
+        });
+        grabar(t, cambio("1-10"));
+        t.add("soltar 10", 300, Grabadora::soltar);
+        // 1-10b · lo mismo con el árbol de Navidad de adorno
+        t.add("quitar el regalo", 600, () -> {
+            BlockPos p = LUGAR;
+            t.cmd("setblock " + p.getX() + " " + p.getY() + " " + p.getZ() + " minecraft:air");
+            t.cmd("item replace entity @p weapon.mainhand with navidad:arbol_navidad");
+        });
+        t.add("en su lugar", 1200, () -> {
+            BlockPos p = LUGAR;
+            t.cmd("tp @a " + (p.getX() + 0.5) + " -60 " + (p.getZ() + 2.6) + " 180 40");
+        });
+        grabar(t, cambio("1-10b"));
+        t.add("soltar 10b", 300, Grabadora::soltar);
+    }
+
+    /** Primera persona: mira el pasto, baja la vista al lugar y pone lo que trae en la mano a los 4.2 s (la toma dura 5 s). */
+    static Toma cambio(String nombre) {
+        return new Toma(nombre, 5F, s -> {
+            Vec3 c = Vec3.atBottomCenterOf(LUGAR);
+            float k = Math.min(1F, s / 3.8F);
+            k = k * k * (3 - 2 * k);
+            Vec3 ojo = c.add(0, 1.62, 2.1);
+            Vec3 mira = c.add(0.35 - 0.35 * k, 0.9 - 0.9 * k, -2.5 + 2.5 * k);
+            return new Vista(ojo, mira);
+        }).primeraPersona().en(4.2F, () -> {
+            BlockPos p = LUGAR;
+            clicBloque(p.below(), Direction.UP, v(p.getX() + 0.5, p.getY(), p.getZ() + 0.5));
+            Navidad.LOGGER.info("NAVIDAD_GRABAR puesto en {}", p);
+        });
     }
 }
