@@ -341,6 +341,17 @@ final class VideoNavidad {
             LUGAR = mejor != null ? mejor : new BlockPos(400, -60, 400);
             Navidad.LOGGER.info("NAVIDAD_GRABAR lugar del antes {}", LUGAR);
         }));
+        t.add("unos robles y animales (como una llanura de verdad)", 1500, () -> {
+            BlockPos p = LUGAR;
+            int[][] robles = {{9, -13}, {-7, -21}, {21, -7}, {15, -31}, {-16, -6}, {30, -24}, {-3, -38}};
+            for (int[] r : robles) {
+                t.cmd("place feature minecraft:oak " + (p.getX() + r[0]) + " -60 " + (p.getZ() + r[1]));
+            }
+            t.cmd("summon minecraft:sheep " + (p.getX() + 9.5) + " -60 " + (p.getZ() - 8.5));
+            t.cmd("summon minecraft:cow " + (p.getX() - 8.5) + " -60 " + (p.getZ() - 12.5));
+            t.cmd("summon minecraft:cow " + (p.getX() + 14.5) + " -60 " + (p.getZ() - 2.5));
+            t.cmd("summon minecraft:sheep " + (p.getX() + 3.5) + " -60 " + (p.getZ() - 17.5));
+        });
         t.add("sin pasto alto en el lugar", 600, () -> {
             BlockPos p = LUGAR;
             t.cmd("setblock " + p.getX() + " " + p.getY() + " " + p.getZ() + " minecraft:air");
@@ -358,7 +369,7 @@ final class VideoNavidad {
             BlockPos p = LUGAR;
             t.cmd("tp @a " + (p.getX() + 0.5) + " -60 " + (p.getZ() + 2.6) + " 180 40");
         });
-        grabar(t, cambio("1-10"));
+        grabar(t, cambio("1-10", 0F));
         t.add("soltar 10", 300, Grabadora::soltar);
         // 1-10b · lo mismo con el árbol de Navidad de adorno
         t.add("quitar el regalo", 600, () -> {
@@ -370,20 +381,24 @@ final class VideoNavidad {
             BlockPos p = LUGAR;
             t.cmd("tp @a " + (p.getX() + 0.5) + " -60 " + (p.getZ() + 2.6) + " 180 40");
         });
-        grabar(t, cambio("1-10b"));
+        grabar(t, cambio("1-10b", 0.9F));
         t.add("soltar 10b", 300, Grabadora::soltar);
     }
 
-    /** Primera persona: mira el pasto, baja la vista al lugar y pone lo que trae en la mano a los 4.2 s (la toma dura 5 s). */
-    static Toma cambio(String nombre) {
+    /**
+     * Primera persona: mira el pasto, baja la vista al lugar y pone lo que trae en la mano a los 4.2 s (la toma dura 5 s). Con la
+     * interfaz "a la vista" pero filtrada (sin barra, mira ni nombres): con F1 Minecraft tampoco dibuja la mano. {@code alto}: a qué
+     * altura del objeto mira al final (para que el árbol quepa).
+     */
+    static Toma cambio(String nombre, float alto) {
         return new Toma(nombre, 5F, s -> {
             Vec3 c = Vec3.atBottomCenterOf(LUGAR);
             float k = Math.min(1F, s / 3.8F);
             k = k * k * (3 - 2 * k);
             Vec3 ojo = c.add(0, 1.62, 2.1);
-            Vec3 mira = c.add(0.35 - 0.35 * k, 0.9 - 0.9 * k, -2.5 + 2.5 * k);
+            Vec3 mira = c.add(0.35 - 0.35 * k, 0.9 - (0.9 - alto) * k, -2.5 + 2.5 * k);
             return new Vista(ojo, mira);
-        }).primeraPersona().en(4.2F, () -> {
+        }).primeraPersona().conTextos().sinAvisos().en(4.2F, () -> {
             BlockPos p = LUGAR;
             clicBloque(p.below(), Direction.UP, v(p.getX() + 0.5, p.getY(), p.getZ() + 0.5));
             Navidad.LOGGER.info("NAVIDAD_GRABAR puesto en {}", p);
