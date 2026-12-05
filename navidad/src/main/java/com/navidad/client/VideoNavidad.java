@@ -2,8 +2,9 @@ package com.navidad.client;
 
 import com.axeliscore.test.ClientTest;
 import com.navidad.Navidad;
-import com.navidad.client.Grabadora.Toma;
-import com.navidad.client.Grabadora.Vista;
+import com.axeliscore.video.client.Grabadora;
+import com.axeliscore.video.client.Grabadora.Toma;
+import com.axeliscore.video.client.Grabadora.Vista;
 import com.navidad.entidad.RegaloCayendo;
 import com.navidad.entidad.TrineoSanta;
 import net.minecraft.ChatFormatting;
@@ -39,13 +40,7 @@ final class VideoNavidad {
     }
 
     static void grabar(ClientTest.Script t, Toma toma) {
-        if (!Grabadora.quiere(toma.nombre)) {
-            t.add("sin grabar " + toma.nombre, 50, () -> {
-            });
-            return;
-        }
-        t.add("grabar " + toma.nombre, 100, () -> Grabadora.grabar(toma));
-        t.waitFor("grabó " + toma.nombre, 40 * 60 * 1000L, () -> !Grabadora.ocupada());
+        Grabadora.grabar(t, toma);
     }
 
     static <T extends Entity> T cerca(Class<T> c, Vec3 de) {

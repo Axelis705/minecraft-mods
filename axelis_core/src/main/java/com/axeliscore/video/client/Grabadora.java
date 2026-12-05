@@ -1,9 +1,10 @@
-package com.navidad.client;
+//#if MC < 1.20.5
+package com.axeliscore.video.client;
 
+import com.axeliscore.AxelisCore;
 import com.axeliscore.plat.Reloj;
 import com.axeliscore.test.ClientTest;
 import com.mojang.blaze3d.platform.NativeImage;
-import com.navidad.Navidad;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
@@ -17,6 +18,7 @@ import net.minecraftforge.client.event.RenderGuiOverlayEvent;
 import net.minecraftforge.client.event.RenderHandEvent;
 import net.minecraftforge.client.event.RenderLivingEvent;
 import net.minecraftforge.client.event.RenderNameTagEvent;
+import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.client.event.sound.PlaySoundEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
@@ -33,6 +35,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -40,16 +44,23 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.locks.LockSupport;
+import java.util.function.Supplier;
 
 /**
- * (Cliente, solo para grabar videos en el CI con {@code -Daxcore.grabar=si}) Graba tomas del juego de verdad, cuadro por cuadro, a 30
- * cuadros por segundo <b>con el mundo en movimiento</b>, aunque la computadora dibuje despacio: detiene el reloj del juego
+ * (Cliente, solo para grabar videos en el CI con {@code -Daxcore.grabar=si}; 1.20.1) Graba tomas del juego de verdad, cuadro por cuadro,
+ * a 30 cuadros por segundo <b>con el mundo en movimiento</b>, aunque la computadora dibuje despacio: detiene el reloj del juego
  * ({@code Util.timeSource}, que usan el cliente y el servidor) y del Core ({@link Reloj}) y lo adelanta exactamente 1/30 de segundo por
  * cuadro; antes de dibujar el siguiente espera a que el servidor termine sus ticks. Cada toma queda como JPEG en
  * {@code screenshots/grabar/<toma>/0001.jpg...} con su lista de sonidos ({@code sonidos.txt}: qué sonó, en qué cuadro, dónde y con qué
- * volumen) para armar después el audio. Entre tomas el mundo se queda detenido hasta {@link #soltar()}.
- * <p>La cámara: una función del tiempo de la toma que dice dónde está el ojo y a dónde mira. En primera persona es el jugador (se ve su
- * mano); si no, una cámara invisible (y el jugador no se dibuja).
+ * volumen; {@code tools/grabar_audio.py} arma el audio). Entre tomas el mundo se queda detenido hasta {@link #soltar()}.
+ * <p>La cámara es una función del tiempo de la toma que dice dónde está el ojo y a dónde mira ({@link Camara}). En primera persona es el
+ * jugador (se ve su mano); si no, una cámara invisible. Para grabar al jugador en tercera persona (con su skin, ver {@link Pieles}) se
+ * usa {@link Toma#conJugador()} con un {@link Camarografo}; los demás personajes son {@link Actor}es y al jugador se le dirige con
+ * {@link Protagonista}.
+ * <pre>
+ * Grabadora.grabar(new Grabadora.Toma("2-01", 8F, Camarografo.frente(Protagonista::entidad).distancia(3.2F)).conJugador()
+ *         .en(1F, () -&gt; Protagonista.get().gesto(Gestos.SALUDAR)));
+ * </pre>
  */
 public final class Grabadora {
     public static final boolean ACTIVA = "si".equals(System.getProperty("axcore.grabar", ""));
@@ -60,7 +71,7 @@ public final class Grabadora {
     public record Vista(Vec3 ojo, Vec3 mira) {
     }
 
-    /** La cámara según los segundos que van de la toma (0..duración). */
+    /** La cámara según los segundos que van de la toma (0..duración). Se llama una vez por cuadro, en orden. */
     public interface Camara {
         Vista en(float seg);
     }
@@ -70,18 +81,29 @@ public final class Grabadora {
         final String nombre;
         final float seg;
         final Camara cam;
-        boolean primera, textos, calentar = true, sinAvisos, sinMano;
+        boolean primera, textos, calentar = true, sinAvisos, sinMano, conJugador;
+        float fov;
         final List<Object[]> eventos = new ArrayList<>();
 
-        Toma(String nombre, float seg, Camara cam) {
+        public Toma(String nombre, float seg, Camara cam) {
             this.nombre = nombre;
             this.seg = seg;
             this.cam = cam;
         }
 
+        public String nombre() {
+            return nombre;
+        }
+
         /** En primera persona (el jugador es la cámara y se ve su mano). */
         public Toma primeraPersona() {
             primera = true;
+            return this;
+        }
+
+        /** Que se vea al jugador (tercera persona: la cámara es aparte y el jugador sale en la toma, con su skin). */
+        public Toma conJugador() {
+            conJugador = true;
             return this;
         }
 
@@ -109,6 +131,15 @@ public final class Grabadora {
             return this;
         }
 
+        /**
+         * Campo de visión de la toma, en grados (Minecraft usa 70; 40-55 se ve "de cine": menos deformado, más cerca; 80-90 abarca
+         * más). 0 = el normal.
+         */
+        public Toma fov(float grados) {
+            fov = grados;
+            return this;
+        }
+
         /** Algo que pasa a los {@code s} segundos de la toma (en el cliente; para el servidor usar {@link ClientTest.Script#cmd}). */
         public Toma en(float s, Runnable r) {
             eventos.add(new Object[]{s, r, false});
@@ -119,7 +150,6 @@ public final class Grabadora {
     private static Toma toma;
     private static boolean grabando;
     private static int cuadro, total, espera;
-    private static double segBase;
     private static Path dir;
     private static final List<String> SONIDOS = new ArrayList<>();
     private static ArmorStand cam;
@@ -133,14 +163,18 @@ public final class Grabadora {
     private static final AtomicInteger PENDIENTES = new AtomicInteger();
     /** Las capas de la interfaz de Minecraft que sí se ven con {@link Toma#conTextos()}. */
     private static final Set<String> TEXTOS = Set.of("title_text", "record_overlay", "vignette", "boss_event_progress");
+    private static boolean iniciada;
 
     private Grabadora() {
     }
 
+    /** (Lo llama el Core al arrancar el cliente) Si se pidió grabar, toma el reloj del juego y escucha lo que hace falta. */
     public static void init() {
-        if (!ACTIVA) {
+        ClientTest.scenario(VideoPrueba.ESCENARIO, VideoPrueba::escenario);
+        if (!ACTIVA || iniciada) {
             return;
         }
+        iniciada = true;
         // el reloj del juego (cliente y servidor) es el del Core: así se puede detener y adelantar
         Reloj.continuarDesde(Util.getNanos());
         Util.timeSource = Reloj::nanos;
@@ -149,6 +183,11 @@ public final class Grabadora {
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent e) -> {
             if (e.phase == TickEvent.Phase.END) {
                 finTick = e.getServer().getTickCount();
+            }
+        });
+        MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent e) -> {
+            if (e.phase == TickEvent.Phase.START) {
+                Pieles.tick();
             }
         });
         MinecraftForge.EVENT_BUS.addListener((RenderGuiOverlayEvent.Pre e) -> {
@@ -165,7 +204,7 @@ public final class Grabadora {
             }
         });
         MinecraftForge.EVENT_BUS.addListener((RenderLivingEvent.Pre<?, ?> e) -> {
-            if (grabando && toma != null && !toma.primera && e.getEntity() == Minecraft.getInstance().player) {
+            if (grabando && toma != null && !toma.primera && !toma.conJugador && e.getEntity() == Minecraft.getInstance().player) {
                 e.setCanceled(true);
             }
         });
@@ -180,13 +219,17 @@ public final class Grabadora {
                 e.setResult(Event.Result.DENY);
             }
         });
+        MinecraftForge.EVENT_BUS.addListener((ViewportEvent.ComputeFov e) -> {
+            if (grabando && toma != null && toma.fov > 0 && e.usedConfiguredFov()) {
+                e.setFOV(toma.fov);
+            }
+        });
         MinecraftForge.EVENT_BUS.addListener(Grabadora::sonido);
-        Navidad.LOGGER.info("NAVIDAD_GRABAR lista (30 cuadros por segundo)");
+        AxelisCore.LOGGER.info("AXCORE_GRABAR lista (30 cuadros por segundo)");
     }
 
     /** Las tomas que se quieren ({@code -Daxcore.tomas=1-00,1-07}); vacío = todas. */
-    private static final java.util.Set<String> SOLO = new java.util.HashSet<>(java.util.Arrays.asList(
-            System.getProperty("axcore.tomas", "").replace(" ", "").split(",")));
+    private static final Set<String> SOLO = new HashSet<>(Arrays.asList(System.getProperty("axcore.tomas", "").replace(" ", "").split(",")));
 
     public static boolean quiere(String nombre) {
         return SOLO.isEmpty() || SOLO.contains("") && SOLO.size() == 1 || SOLO.contains(nombre);
@@ -195,6 +238,35 @@ public final class Grabadora {
     /** ¿Está grabando (o terminando de guardar cuadros)? */
     public static boolean ocupada() {
         return grabando || PENDIENTES.get() > 0;
+    }
+
+    /** ¿Está grabando una toma ahora mismo? */
+    public static boolean grabando() {
+        return grabando;
+    }
+
+    /** Segundos que van de la toma que se graba (-1 si no hay). */
+    public static float segundo() {
+        return grabando ? cuadro / (float) FPS : -1;
+    }
+
+    /** Dónde está la cámara de la toma (o la del juego si no se graba). */
+    public static Vec3 ojo() {
+        return Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+    }
+
+    /**
+     * Para los escenarios de prueba: graba la toma (si se pidió con {@code axcore.tomas}) y espera a que termine. Si no se graba, solo
+     * sigue (los pasos de la toma no corren).
+     */
+    public static void grabar(ClientTest.Script t, Toma toma) {
+        if (!quiere(toma.nombre)) {
+            t.add("sin grabar " + toma.nombre, 50, () -> {
+            });
+            return;
+        }
+        t.add("grabar " + toma.nombre, 100, () -> grabar(toma));
+        t.waitFor("grabó " + toma.nombre, 40 * 60 * 1000L, () -> !ocupada());
     }
 
     /** Empieza una toma (el mundo queda detenido al terminar, hasta {@link #soltar()}). */
@@ -207,7 +279,6 @@ public final class Grabadora {
         total = Math.max(2, Math.round(t.seg * FPS));
         cuadro = 0;
         espera = t.calentar ? 45 : 2;
-        segBase = 0;
         SONIDOS.clear();
         for (Object[] ev : t.eventos) {
             ev[2] = false;
@@ -216,7 +287,7 @@ public final class Grabadora {
         try {
             Files.createDirectories(dir);
         } catch (Exception e) {
-            Navidad.LOGGER.warn("NAVIDAD_GRABAR no se pudo crear {}", dir);
+            AxelisCore.LOGGER.warn("AXCORE_GRABAR no se pudo crear {}", dir);
         }
         if (cam == null || cam.level() != mc.level) {
             cam = new ArmorStand(EntityType.ARMOR_STAND, mc.level);
@@ -229,7 +300,7 @@ public final class Grabadora {
         poner(0);
         mc.setCameraEntity(t.primera ? mc.player : cam);
         grabando = true;
-        Navidad.LOGGER.info("NAVIDAD_GRABAR empieza {} ({} cuadros)", t.nombre, total);
+        AxelisCore.LOGGER.info("AXCORE_GRABAR empieza {} ({} cuadros)", t.nombre, total);
     }
 
     /** El mundo vuelve a correr solo. */
@@ -297,7 +368,7 @@ public final class Grabadora {
                         try {
                             ((Runnable) ev[1]).run();
                         } catch (Throwable ex) {
-                            Navidad.LOGGER.warn("NAVIDAD_GRABAR evento: {}", ex.toString());
+                            AxelisCore.LOGGER.warn("AXCORE_GRABAR evento: {}", ex.toString());
                         }
                     }
                 }
@@ -337,7 +408,7 @@ public final class Grabadora {
             }
             LockSupport.parkNanos(150_000L);
         }
-        Navidad.LOGGER.warn("NAVIDAD_GRABAR el servidor tardó en el cuadro {}", cuadro);
+        AxelisCore.LOGGER.warn("AXCORE_GRABAR el servidor tardó en el cuadro {}", cuadro);
     }
 
     private static void guardar(int i) {
@@ -367,7 +438,7 @@ public final class Grabadora {
                 }
                 wr.dispose();
             } catch (Exception ex) {
-                Navidad.LOGGER.warn("NAVIDAD_GRABAR no se pudo guardar {}: {}", f, ex.toString());
+                AxelisCore.LOGGER.warn("AXCORE_GRABAR no se pudo guardar {}: {}", f, ex.toString());
             } finally {
                 PENDIENTES.decrementAndGet();
             }
@@ -385,9 +456,9 @@ public final class Grabadora {
             Files.write(dir.resolve("sonidos.txt"), SONIDOS, StandardCharsets.UTF_8);
             Files.writeString(dir.resolve("toma.txt"), "cuadros=" + cuadro + "\nfps=" + FPS + "\n", StandardCharsets.UTF_8);
         } catch (Exception e) {
-            Navidad.LOGGER.warn("NAVIDAD_GRABAR no se pudieron guardar los sonidos de {}", toma.nombre);
+            AxelisCore.LOGGER.warn("AXCORE_GRABAR no se pudieron guardar los sonidos de {}", toma.nombre);
         }
-        Navidad.LOGGER.info("NAVIDAD_GRABAR lista {} cuadros={} sonidos={}", toma.nombre, cuadro, SONIDOS.size());
+        AxelisCore.LOGGER.info("AXCORE_GRABAR lista {} cuadros={} sonidos={}", toma.nombre, cuadro, SONIDOS.size());
     }
 
     /** Apunta cada sonido que suena mientras se graba (para armar el audio de la toma después). */
@@ -413,13 +484,13 @@ public final class Grabadora {
                     cuadro, snd.getPath(), s.getVolume(), s.getPitch(), s.getX(), s.getY(), s.getZ(), s.isRelative(),
                     s.getAttenuation(), ojo.x, ojo.y, ojo.z, yaw, max, s.getSource().getName()));
         } catch (Throwable ex) {
-            Navidad.LOGGER.warn("NAVIDAD_GRABAR sonido: {}", ex.toString());
+            AxelisCore.LOGGER.warn("AXCORE_GRABAR sonido: {}", ex.toString());
         }
     }
 
-    // ------------------------------------------------------------------ cámaras de ayuda
+    // ------------------------------------------------------------------ cámaras sencillas (las de seguir a alguien: Camarografo)
 
-    private static float suave(float x) {
+    static float suave(float x) {
         x = Math.max(0, Math.min(1, x));
         return x * x * (3 - 2 * x);
     }
@@ -438,7 +509,7 @@ public final class Grabadora {
     }
 
     /** Sigue a algo que se mueve: el ojo a un lado (desplazado), mirando a lo que sigue (más un ajuste). */
-    public static Camara sigue(java.util.function.Supplier<net.minecraft.world.entity.Entity> quien, Vec3 desde, Vec3 ajuste, Camara siNo) {
+    public static Camara sigue(Supplier<net.minecraft.world.entity.Entity> quien, Vec3 desde, Vec3 ajuste, Camara siNo) {
         return s -> {
             var e = quien.get();
             if (e == null) {
@@ -450,3 +521,4 @@ public final class Grabadora {
         };
     }
 }
+//#endif

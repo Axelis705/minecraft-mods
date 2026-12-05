@@ -1,0 +1,98 @@
+//#if MC < 1.20.5
+package com.axeliscore.video.client;
+
+import com.axeliscore.test.ClientTest;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Prueba de las tomas en tercera persona (escenario {@code axcore_video}, flujo "Grabar tomas" con cualquier mod del Core): dos jugadores
+ * en un mundo plano, el propio con su skin ({@code axcore.piel} o la de muestra) y un {@link Actor}; saludan de frente, corren y saltan
+ * de lado, la cámara sube como grúa; y una foto de cada gesto.
+ */
+final class VideoPrueba {
+    static final String ESCENARIO = "axcore_video";
+
+    private VideoPrueba() {
+    }
+
+    private static Vec3 v(double x, double y, double z) {
+        return new Vec3(x, y, z);
+    }
+
+    /** La skin que hay en la carpeta o, si no, una de muestra del Core. */
+    private static String piel(String quiero, String muestra) {
+        return Pieles.cargar(quiero) != null ? quiero : "axelis_core:textures/entity/persona/" + muestra + ".png";
+    }
+
+    static void escenario(ClientTest.Script t) {
+        Actor[] p2 = new Actor[1];
+        t.add("preparar", 2500, () -> {
+            t.cmd("gamemode creative @a");
+            t.cmd("time set 6000");
+            t.cmd("weather clear");
+            t.cmd("gamerule doDaylightCycle false");
+            t.cmd("gamerule doMobSpawning false");
+            t.cmd("gamerule sendCommandFeedback false");
+            t.cmd("kill @e[type=!player]");
+            t.cmd("tp @a 0.5 -60 0.5 180 0");
+        });
+        t.add("hud", 1500, () -> t.hud(false));
+        t.add("skins y actor", 1500, () -> {
+            String yo = piel(System.getProperty("axcore.piel", "Axelis705"), "iker");
+            t.check(Pieles.ponerJugador(yo), "skin del jugador: " + yo);
+            p2[0] = Actor.crear("P2", piel("Odette", "mara"), v(-1.5, -60, -0.5), 180F);
+            t.check(p2[0] != null, "actor creado");
+            Protagonista.get().ponerEn(v(0.5, -60, 0.5), 180F);
+        });
+        t.add("de frente", 800, () -> {
+            Protagonista.get().mirarCamara();
+            p2[0].mirarCamara();
+        });
+        // V-01 · los dos de frente saludando a la cámara
+        Grabadora.grabar(t, new Grabadora.Toma("V-01", 4F, Camarografo.dos(Protagonista::entidadJugador, () -> p2[0] == null ? null : p2[0].entidad())
+                .distancia(3.4F))
+                .conJugador().fov(55F)
+                .en(0.6F, () -> Protagonista.get().gesto(Gestos.SALUDAR))
+                .en(1.0F, () -> p2[0].gesto(Gestos.SALUDAR_DOS)));
+        t.add("soltar 1", 300, Grabadora::soltar);
+        // V-02 · de lado: corren y saltan
+        t.add("a correr", 400, () -> {
+            Protagonista.get().mirarAdelante().ponerEn(v(0.5, -60, 0.5), -90F);
+            p2[0].mirarAdelante().ponerEn(v(0.5, -60, 2.0), -90F);
+        });
+        Grabadora.grabar(t, new Grabadora.Toma("V-02", 5F, Camarografo.lado(Protagonista::entidadJugador).distancia(6F)).conJugador()
+                .en(0.3F, () -> {
+                    Protagonista.get().correr(v(20.5, -60, 0.5));
+                    p2[0].correr(v(20.5, -60, 2.0));
+                })
+                .en(1.6F, () -> p2[0].saltar(2))
+                .en(2.2F, () -> Protagonista.get().saltar())
+                .en(3.6F, () -> Protagonista.get().gesto(Gestos.FESTEJAR)));
+        t.add("soltar 2", 300, Grabadora::soltar);
+        // V-03 · grúa: de cerca a lo alto
+        t.add("quietos", 600, () -> {
+            Protagonista.get().cortar();
+            p2[0].cortar().mirar(Protagonista::entidadJugador);
+        });
+        Grabadora.grabar(t, new Grabadora.Toma("V-03", 5F, Camarografo.grua(Protagonista::entidadJugador).angulo(150).hasta(10F, 8F).durante(5F))
+                .conJugador()
+                .en(1F, () -> p2[0].gesto(Gestos.APLAUDIR)));
+        t.add("soltar 3", 300, Grabadora::soltar);
+        // fotos de cada gesto (el actor de frente)
+        t.add("posar", 800, () -> {
+            Protagonista.soltar();
+            p2[0].cortar().ponerEn(v(0.5, -60, -3.5), 0F);
+            t.lookFrom(0.5, -60.2, -0.6, 0.5, -58.9, -3.5);
+        });
+        for (String g : Gestos.TODOS) {
+            t.add("gesto " + g, 650, () -> com.axeliscore.anim.client.PosesJugadorCliente.tocar(p2[0].entidad().getId(), Gestos.ARCHIVO, g, 1F));
+            t.add("foto " + g, 400, () -> t.shot("gesto_" + g));
+        }
+        t.add("fin", 500, () -> {
+            Actor.quitarTodos();
+            Minecraft.getInstance().options.hideGui = false;
+        });
+    }
+}
+//#endif

@@ -29,6 +29,9 @@ on:
       nubes:
         description: 'Nubes en el cielo (true/false)'
         default: 'false'
+      piel:
+        description: 'Skin del jugador (de las pieles guardadas en el secreto PIELES; vacío = la de Minecraft)'
+        default: 'Axelis705'
 
 jobs:
   grabar:
@@ -85,6 +88,16 @@ jobs:
           rm -rf $P/run/saves/prueba
           cp -r $P/run/world $P/run/saves/prueba
           rm -f $P/run/saves/prueba/session.lock
+      - name: Skins de las tomas (del secreto PIELES; el repositorio es público y no las tiene)
+        env:
+          PIELES: ${{ secrets.PIELES }}
+        run: |
+          mkdir -p $P/run/axelis_estudio/pieles
+          if [ -n "$PIELES" ]; then
+            echo "$PIELES" | base64 -d | tar xz -C $P/run/axelis_estudio/pieles && echo "skins: $(ls $P/run/axelis_estudio/pieles | wc -l)"
+          else
+            echo "sin el secreto PIELES: se usan las skins de muestra del Core"
+          fi
       - name: Opciones del juego y de la grabación
         run: |
           mkdir -p $P/run/config
@@ -113,6 +126,7 @@ jobs:
                       property 'axcore.autotest', '${{ github.event.inputs.escenario }}'
                       property 'axcore.grabar', 'si'
                       property 'axcore.tomas', '${{ github.event.inputs.tomas }}'
+                      property 'axcore.piel', '${{ github.event.inputs.piel }}'
                       args '--quickPlaySingleplayer', 'prueba', '--width', '1920', '--height', '1080'
                   }
               }
@@ -128,7 +142,7 @@ jobs:
           cd $P
           timeout 8400 xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClient --no-daemon > cliente.log 2>&1
           echo "salida del juego: $?"
-          grep -E "NAVIDAD_GRABAR|AXCORE_AUTOTEST|OpenAL|Sound engine" run/logs/latest.log | sed 's/^.*\] //' | head -150
+          grep -E "NAVIDAD_GRABAR|AXCORE_GRABAR|AXCORE_AUTOTEST|OpenAL|Sound engine" run/logs/latest.log | sed 's/^.*\] //' | head -150
           ls run/screenshots/grabar || true
       - name: Juntar cada toma en un video con su audio y subirlas a tomas-<mod>
         if: always()
@@ -152,6 +166,10 @@ jobs:
             echo "$n $c cuadros $(du -h "$d/$n.mp4" | cut -f1)" >> "$d/tomas.txt"
           done
           cp $P/run/logs/latest.log "$d"/ 2>/dev/null || true
+          # fotos de prueba (por ejemplo, los gestos del escenario axcore_video), chiquitas
+          mkdir -p "$d/fotos"
+          for f in $P/run/screenshots/*.png; do [ -f "$f" ] && ffmpeg -v error -y -i "$f" -vf scale=960:-1 -q:v 4 "$d/fotos/$(basename "${f%.png}").jpg"; done
+          rmdir "$d/fotos" 2>/dev/null || true
           tail -300 $P/cliente.log > "$d/cliente_tail.log" 2>/dev/null || true
           cd "$d"
           echo "${{ github.sha }} ${{ github.event.inputs.escenario }}" > LEEME.txt

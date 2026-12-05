@@ -99,6 +99,10 @@ public final class CoreClient {
         com.axeliscore.fx.client.Hud.add((g, w, h) -> com.axeliscore.anim.client.EstudioArchivos.revisar());
         com.axeliscore.ui.ScreenRegistry.register(AxelisCore.MODID + ":demo", com.axeliscore.ui.DemoScreen::new);
         com.axeliscore.ui.ScreenRegistry.register(com.axeliscore.anim.mc.EstudioServidor.PANTALLA, com.axeliscore.anim.client.EstudioScreen::new);
+        //#if MC < 1.20.5
+        // grabar videos (tomas cuadro por cuadro, tercera persona, actores): solo con -Daxcore.grabar=si
+        com.axeliscore.video.client.Grabadora.init();
+        //#endif
         com.axeliscore.test.ClientTest.startIfEnabled();
     }
 
