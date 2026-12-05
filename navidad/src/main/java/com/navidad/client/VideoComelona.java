@@ -519,11 +519,12 @@ final class VideoComelona {
             p1En(t, FUERA, 180F);
             p2En(v(0.5, -60, -15.85), 180F);
         }, 2500, k -> toma(ab("T-07v2", k), 8F, camaraBarra(k, ELLA), false)
-                .en(0.05F, () -> P2[0].puerta(PUERTA, true).esperar(0.3F).agacharse(true).ir(v(0.5, -60, -17.6), 6.5F)
-                        .mirar(v(-4.5, -59.6, -21.0)).esperar(0.3F).mirar(v(5.0, -59.6, -20.0)).esperar(0.3F)
-                        .mirar(v(4.5, -59.1, -22.7)).ir(v(3.3, -60, -21.7), 6.8F)
-                        .comer(new ItemStack(Items.COOKIE), 1.15F).hacer(VideoGloton::migajas).agacharse(false)
-                        .volteo(240).mirarCamara().esperar(0.2F).gesto(k == 0 ? Gestos.NEGAR : Gestos.ENCOGERSE)));
+                // (se asoma viendo a un lado mientras entra, ve al otro en la puerta y va directo a la barra: así alcanza todo en 8 s)
+                .en(0.05F, () -> P2[0].puerta(PUERTA, true).esperar(0.2F).agacharse(true).mirar(v(-4.5, -59.6, -21.0))
+                        .ir(v(0.5, -60, -17.6), 7F).mirar(v(5.0, -59.6, -20.0)).esperar(0.25F)
+                        .mirar(v(4.5, -59.1, -22.7)).ir(v(3.3, -60, -21.7), 7.5F)
+                        .comer(new ItemStack(Items.COOKIE), 1.0F).hacer(VideoGloton::migajas).agacharse(false)
+                        .volteo(260).mirarCamara().esperar(0.1F).gesto(k == 0 ? Gestos.NEGAR : Gestos.ENCOGERSE)));
 
         // T-09v2 · la mañana de los regalos: entran uno detrás del otro (con espacio); los regalos solo del lado de P1. Desde enfrente no
         // caben los dos en la franja del centro (el pino queda en medio), así que es una toma para cada uno:
