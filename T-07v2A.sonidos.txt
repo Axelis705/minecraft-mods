@@ -1,0 +1,1 @@
+161	minecraft:sounds/step/wood2.ogg	0.150	1.000	0.50	-60.00	-17.55	false	LINEAR	5.20	-57.20	-25.30	33.5	16.0	player

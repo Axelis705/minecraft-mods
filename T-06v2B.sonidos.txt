@@ -1,0 +1,16 @@
+71	minecraft:sounds/step/stone6.ogg	0.150	1.000	0.50	-60.00	-14.23	false	LINEAR	4.70	-58.25	-25.00	31.7	16.0	player
+78	minecraft:sounds/block/wooden_door/open1.ogg	0.900	0.933	0.50	-59.50	-16.50	false	LINEAR	4.70	-58.25	-25.00	31.7	16.0	block
+104	minecraft:sounds/step/stone1.ogg	0.150	1.000	0.50	-60.00	-15.96	false	LINEAR	4.70	-58.25	-25.00	31.7	16.0	player
+125	minecraft:sounds/step/wood6.ogg	0.150	1.000	0.64	-60.00	-17.49	false	LINEAR	4.70	-58.25	-25.00	31.7	16.0	player
+149	minecraft:sounds/step/wood5.ogg	0.150	1.000	1.76	-59.94	-18.78	false	LINEAR	4.70	-58.25	-25.00	29.2	16.0	player
+150	minecraft:sounds/mob/slime/big4.ogg	0.800	1.370	-1.75	-60.00	-34.13	false	LINEAR	4.70	-58.25	-25.00	29.0	16.0	neutral
+173	minecraft:sounds/step/wood2.ogg	0.150	1.000	2.99	-59.94	-19.99	false	LINEAR	4.70	-58.25	-25.00	23.1	16.0	player
+212	minecraft:sounds/step/wood3.ogg	0.150	1.000	3.44	-60.00	-21.38	false	LINEAR	4.70	-58.25	-25.00	13.1	16.0	player
+254	minecraft:sounds/dig/stone3.ogg	1.000	0.800	4.50	-58.50	-22.50	false	LINEAR	4.70	-58.25	-25.00	18.8	16.0	block
+321	minecraft:sounds/mob/slime/big3.ogg	0.800	0.776	-1.75	-60.00	-34.00	false	LINEAR	4.70	-58.25	-25.00	21.0	16.0	neutral
+332	minecraft:sounds/step/wood6.ogg	0.150	1.000	2.31	-59.94	-20.32	false	LINEAR	4.70	-58.25	-25.00	22.9	16.0	player
+354	minecraft:sounds/step/snow3.ogg	0.150	1.000	-2.63	-60.00	-34.38	false	LINEAR	4.70	-58.25	-25.00	28.3	16.0	neutral
+354	minecraft:sounds/mob/slime/big2.ogg	0.800	1.262	-2.63	-60.00	-34.38	false	LINEAR	4.70	-58.25	-25.00	28.3	16.0	neutral
+356	minecraft:sounds/step/wood2.ogg	0.150	1.000	1.12	-59.94	-19.08	false	LINEAR	4.70	-58.25	-25.00	28.7	16.0	player
+398	minecraft:sounds/step/wood5.ogg	0.150	1.000	0.50	-60.00	-17.60	false	LINEAR	4.70	-58.25	-25.00	32.7	16.0	player
+422	minecraft:sounds/step/wood4.ogg	0.150	1.000	0.50	-60.00	-16.05	false	LINEAR	4.70	-58.25	-25.00	32.2	16.0	player
