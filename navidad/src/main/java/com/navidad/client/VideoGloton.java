@@ -101,6 +101,12 @@ final class VideoGloton {
     // ------------------------------------------------------------------ T-01 y T-02: la llanura normal (antes de la Navidad)
 
     static void antes(ClientTest.Script t) {
+        prepararLlanura(t);
+        tomasLlanura(t);
+    }
+
+    /** La llanura normal (sin nada navideño): busca un lugar con pasto, pone robles y animales y quita el pasto alto de cerca. */
+    static void prepararLlanura(ClientTest.Script t) {
         t.add("preparar", 2500, () -> {
             com.navidad.Fiestas.automatico = false;
             t.cmd("gamemode creative @a");
@@ -147,7 +153,9 @@ final class VideoGloton {
             t.cmd("fill " + (p.getX() - 6) + " -60 " + (p.getZ() - 6) + " " + (p.getX() + 6) + " -60 " + (p.getZ() + 6)
                     + " minecraft:air replace minecraft:grass");
         });
+    }
 
+    private static void tomasLlanura(ClientTest.Script t) {
         // T-01 · aburrido en la llanura: cámara detrás y arriba; mira a un lado y al otro
         ab(t, "T-01", q -> p1En(t, centro(0, 1.5), 180F), 1500, k -> toma("T-01" + (k == 0 ? "A" : "B"), 7F,
                 k == 0 ? Camarografo.detras(YO).distancia(5.2F).altura(4.4F).mira(1.0F).adelante(0.6F).suave(0.9F).rumboFijo()
@@ -181,21 +189,21 @@ final class VideoGloton {
         t.add("fin", 500, () -> Protagonista.soltar());
     }
 
-    private static Vec3 centro(double dx, double dz) {
+    static Vec3 centro(double dx, double dz) {
         return Vec3.atBottomCenterOf(VideoNavidad.LUGAR).add(dx, 0, dz);
     }
 
-    private static String setAire(BlockPos p) {
+    static String setAire(BlockPos p) {
         return "setblock " + p.getX() + " " + p.getY() + " " + p.getZ() + " minecraft:air";
     }
 
     // ------------------------------------------------------------------ T-03 a T-12: la aldea
 
     /** Lugares de la aldea ({@code /navidad aldea} en 0,-60,0): la casa de Santa va de x -6..6, z -27..-17, puerta en (0, -17). */
-    private static final BlockPos REGALOS_P1_1 = new BlockPos(-1, -60, -23), REGALOS_P1_2 = new BlockPos(-1, -60, -24),
+    static final BlockPos REGALOS_P1_1 = new BlockPos(-1, -60, -23), REGALOS_P1_2 = new BlockPos(-1, -60, -24),
             REGALOS_P1_3 = new BlockPos(-1, -60, -25);
     /** Adentro de la casa de Santa (para que la cámara no voltee a la pared cuando alguien sale). */
-    private static final Vec3 CUARTO_MIN = new Vec3(-4.5, -61, -25.5), CUARTO_MAX = new Vec3(4.5, -50, -18.2);
+    static final Vec3 CUARTO_MIN = new Vec3(-4.5, -61, -25.5), CUARTO_MAX = new Vec3(4.5, -50, -18.2);
 
     static void aldea(ClientTest.Script t) {
         VideoNavidad.set(t);
@@ -428,7 +436,7 @@ final class VideoGloton {
     }
 
     /** Sin trineos, regalos cayendo ni cosas sueltas. */
-    private static void limpiarCielo(ClientTest.Script t) {
+    static void limpiarCielo(ClientTest.Script t) {
         t.cmd("kill @e[type=navidad:trineo_santa]");
         t.cmd("kill @e[type=navidad:regalo_cayendo]");
         t.cmd("kill @e[type=minecraft:item]");
@@ -436,7 +444,7 @@ final class VideoGloton {
     }
 
     /** El trineo de Santa pasando por encima de un punto (sin avisos): sale a {@code dist} bloques en la dirección {@code ang}. */
-    private static void trineoPor(Vec3 centro, double ang, double dist, double alto) {
+    static void trineoPor(Vec3 centro, double ang, double dist, double alto) {
         Prueba.sv(sp -> {
             ServerLevel l = sp.serverLevel();
             Vec3 dir = new Vec3(Math.cos(ang), 0, Math.sin(ang));
@@ -464,13 +472,13 @@ final class VideoGloton {
     }
 
     /** Las galletas con leche en la barra (como las puso P1). */
-    private static void ponerGalletas(ClientTest.Script t) {
+    static void ponerGalletas(ClientTest.Script t) {
         BlockPos g = VideoNavidad.GALLETAS;
         t.cmd("setblock " + g.getX() + " " + g.getY() + " " + g.getZ() + " navidad:galletas_leche[facing=south]");
     }
 
     /** P2 se las comió: el plato con migajas (como cuando las come Santa, sin la caja). */
-    private static void migajas() {
+    static void migajas() {
         Prueba.sv(sp -> {
             BlockPos g = VideoNavidad.GALLETAS;
             var l = sp.serverLevel();
@@ -487,7 +495,7 @@ final class VideoGloton {
     }
 
     /** Los regalos de P1 junto a su pino (del lado derecho), llenos y a su nombre. */
-    private static void regalosP1(ClientTest.Script t) {
+    static void regalosP1(ClientTest.Script t) {
         Prueba.sv(sp -> {
             var l = sp.serverLevel();
             String yo = sp.getGameProfile().getName();

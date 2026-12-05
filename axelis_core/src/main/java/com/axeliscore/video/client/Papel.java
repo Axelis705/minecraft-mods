@@ -673,7 +673,7 @@ public abstract class Papel<T extends Papel<T>> {
             tp = 0F;
         }
         // como un jugador: la cabeza ni muy arriba ni muy abajo (y sin ver al suelo de más: la cara a la cámara o a lo importante)
-        tp = Mth.clamp(tp, -35F, m != null ? 38F : 12F);
+        tp = Mth.clamp(tp, m != null ? -60F : -12F, m != null ? 38F : 12F);
         if (natural) {
             boolean gesto = PosesJugadorCliente.animando(e);
             if (tick < miradaHasta) {

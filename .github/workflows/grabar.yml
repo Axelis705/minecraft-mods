@@ -1,8 +1,8 @@
 name: Grabar tomas (videos para redes)
 
 # Abre el juego de verdad (sin pantalla, 1920x1080, en español) con un mod del Core y corre su escenario de video con la grabadora
-# prendida (-Daxcore.grabar=si): el mundo avanza exactamente 1/30 de segundo por cuadro, así las tomas salen fluidas aunque la
-# computadora dibuje despacio. Cada toma queda en su propio .mp4 (30 cuadros por segundo) con su audio armado con los sonidos del juego
+# prendida (-Daxcore.grabar=si): el mundo avanza exactamente 1/60 de segundo por cuadro, así las tomas salen fluidas aunque la
+# computadora dibuje despacio. Cada toma queda en su propio .mp4 (60 cuadros por segundo) con su audio armado con los sonidos del juego
 # (la computadora no tiene bocinas: el juego apunta qué sonó y cuándo, y tools/grabar_audio.py lo mezcla). Todo queda en la rama
 # tomas-<escenario> (o tomas-<escenario>-<tomas> si se pidieron solo algunas). Por ahora solo 1.20.1.
 on:
