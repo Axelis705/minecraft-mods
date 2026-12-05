@@ -1,0 +1,23 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:netherite_sword"
+  },
+  "title": {
+   "translate": "advancement.navidad.krampus_juntos"
+  },
+  "description": {
+   "translate": "advancement.navidad.krampus_juntos.desc"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "hecho": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "navidad:navidad/krampus"
+}

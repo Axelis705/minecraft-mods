@@ -40,7 +40,7 @@ import java.util.Random;
  */
 public class LibroPantalla extends Screen {
     public static final ResourceLocation TEX = new ResourceLocation(Navidad.MODID, "textures/gui/libro.png");
-    private static final int TW = 1024, TH = 512, BW = 300, BH = 190, ARBOL = 4;
+    private static final int TW = 1024, TH = 512, BW = 300, BH = 190, ARBOL = 5;   // ARBOL = la cinta después del último capítulo
     private static final int TINTA = 0xFF4A2E1A, TINTA_SUAVE = 0xFF8A6A4A;
     private static int tabGuardado;
     /** Solo para la prueba con fotos: la pestaña que abre. */
@@ -168,7 +168,7 @@ public class LibroPantalla extends Screen {
     }
 
     private int tabY(int i) {
-        return y0 + 14 + i * 32;
+        return y0 + 12 + i * 29;
     }
 
     /** Las cintas de la derecha: cada una con el dibujo de su capítulo. */

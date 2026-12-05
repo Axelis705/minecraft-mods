@@ -244,7 +244,28 @@ def pinguino():
     a.rot('root', {0: [0, 0, 0], 0.6: ([0, 0, 90], 'easeInQuad')})
     a.pos('root', {0: [0, 0, 0], 0.6: ([1.5, 1.5, 0], S)})
     an.append(a)
-    save_anims('pinguino', an, os.path.join(A, 'animations', 'pinguino.animation.json'))
+    ruta = os.path.join(A, 'animations', 'pinguino.animation.json')
+    save_anims('pinguino', an, ruta)
+    aletas_hacia_afuera(ruta)
+
+
+def aletas_hacia_afuera(ruta):
+    """En el motor del Core, una aleta del lado +x (la izquierda) se abre con giro z NEGATIVO. Las animaciones de arriba están escritas al
+    revés (y las aletas se metían en la panza al aletear), así que aquí se voltea el giro z de las dos aletas."""
+    import json
+    d = json.load(open(ruta))
+    for a in d['animations'].values():
+        for b in ('flipper_r', 'flipper_l'):
+            rot = a.get('bones', {}).get(b, {}).get('rotation')
+            if rot is None:
+                continue
+            frames = rot.values() if isinstance(rot, dict) else [rot]
+            for f in frames:
+                v = f if isinstance(f, list) else (f.get('vector') or f.get('post'))
+                if isinstance(v, list) and len(v) == 3:
+                    v[2] = -v[2]
+    with open(ruta, 'w') as f:
+        json.dump(d, f, indent=1)
 
 
 if __name__ == '__main__':

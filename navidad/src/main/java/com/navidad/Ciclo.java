@@ -193,6 +193,7 @@ public final class Ciclo {
         Vec3 f = Vec3.directionFromRotation(0, p.getYRot()).scale(2.5);
         Premios.confeti(p.serverLevel(), p.getX() + f.x, p.getY() + 1.8, p.getZ() + f.z, true);
         com.navidad.libro.Libro.evento(p, "feliz_navidad", 1);
+        Logros.dar(p, "nochebuena");
     }
 
     // ------------------------------------------------------------------ al cliente

@@ -319,5 +319,37 @@
    "navidad:noche_krampus"
   ],
   "subtitle": "navidad.sub.noche_krampus"
+ },
+ "buho_ulula": {
+  "sounds": [
+   "navidad:buho_ulula1",
+   "navidad:buho_ulula2"
+  ],
+  "subtitle": "navidad.sub.buho_ulula"
+ },
+ "buho_dolor": {
+  "sounds": [
+   "navidad:buho_dolor"
+  ],
+  "subtitle": "navidad.sub.buho_dolor"
+ },
+ "foca_hola": {
+  "sounds": [
+   "navidad:foca_hola1",
+   "navidad:foca_hola2"
+  ],
+  "subtitle": "navidad.sub.foca_hola"
+ },
+ "foca_feliz": {
+  "sounds": [
+   "navidad:foca_feliz"
+  ],
+  "subtitle": "navidad.sub.foca_feliz"
+ },
+ "foca_dolor": {
+  "sounds": [
+   "navidad:foca_dolor"
+  ],
+  "subtitle": "navidad.sub.foca_dolor"
  }
 }

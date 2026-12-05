@@ -25,6 +25,8 @@ public final class Eventos {
         e.put(ModRegistry.HOMBRE_JENGIBRE.get(), HombreJengibre.createAttributes().build());
         e.put(ModRegistry.KRAMPUS.get(), Krampus.createAttributes().build());
         e.put(ModRegistry.PINGUINO.get(), com.navidad.entidad.Pinguino.createAttributes().build());
+        e.put(ModRegistry.BUHO.get(), com.navidad.entidad.Buho.createAttributes().build());
+        e.put(ModRegistry.FOCA.get(), com.navidad.entidad.Foca.createAttributes().build());
         e.put(ModRegistry.CASCANUECES.get(), com.navidad.entidad.Cascanueces.createAttributes().build());
         e.put(ModRegistry.RENITO.get(), com.navidad.entidad.Renito.createAttributes().build());
         e.put(ModRegistry.DUENDE_LADRON.get(), com.navidad.entidad.DuendeLadron.createAttributes().build());
@@ -43,5 +45,9 @@ public final class Eventos {
                 com.navidad.entidad.Pinguino::puedeSalir, SpawnPlacementRegisterEvent.Operation.REPLACE);
         e.register(ModRegistry.RENITO.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 com.navidad.entidad.Renito::puedeSalir, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        e.register(ModRegistry.BUHO.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING,
+                com.navidad.entidad.Buho::puedeSalir, SpawnPlacementRegisterEvent.Operation.REPLACE);
+        e.register(ModRegistry.FOCA.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                com.navidad.entidad.Foca::puedeSalir, SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 }

@@ -18,7 +18,7 @@ public final class Tareas {
     public record Premio(String id, int n) {
     }
 
-    /** Una tarea: id, capítulo (0..3), qué la mueve ("adorno", "logro:pinguino", "nivel_arbol"...), meta, ícono y premios. */
+    /** Una tarea: id, capítulo (0..4), qué la mueve ("adorno", "logro:pinguino", "nivel_arbol"...), meta, ícono y premios. */
     public record Tarea(String id, int cap, String evento, Modo modo, int meta, String icono, List<Premio> premios) {
     }
 
@@ -31,7 +31,9 @@ public final class Tareas {
                     p("navidad:lanzanieves", 1))),
             new Capitulo("santa", "navidad:caja_regalo", 0x2E8A48, List.of(p("navidad:punta_angel", 1), p("navidad:adorno_guirnalda", 1),
                     p("navidad:adorno_cristal", 2))),
-            new Capitulo("nochebuena", "navidad:punta_polar", 0xB8860B, List.of(p("navidad:punta_polar", 1), p("minecraft:diamond", 5))));
+            new Capitulo("nochebuena", "navidad:punta_polar", 0xB8860B, List.of(p("navidad:punta_polar", 1), p("minecraft:diamond", 5))),
+            new Capitulo("aurora", "navidad:huevo_buho", 0x18A892, List.of(p("minecraft:netherite_ingot", 1), p("navidad:adorno_cristal", 3),
+                    p("navidad:adorno_luces", 2))));
 
     public static final List<Tarea> TODAS = new ArrayList<>();
 
@@ -76,6 +78,13 @@ public final class Tareas {
         t("munecos", 3, "muneco", 10, "navidad:huevo_muneco_malvado", p("navidad:adorno_pinguino", 1));
         t("viajero", 3, "logro:viajero", 1, "navidad:gorro_santa", p("navidad:adorno_renito", 1), p("navidad:adorno_pajarito", 1));
         t("krampus", 3, "logro:krampus", 1, "navidad:cuerno_krampus", p("navidad:adorno_cristal", 2), p("minecraft:diamond", 3));
+        // 5. Bajo la aurora: la Navidad que vuelve cada pocos días, los animales nuevos y el Krampus desatado
+        t("feliz", 4, "feliz_navidad", 1, "minecraft:nether_star", p("navidad:adorno_luces", 1), p("navidad:adorno_esfera_dorada", 2));
+        t("buho", 4, "logro:buho", 1, "minecraft:rabbit", p("navidad:adorno_pajarito", 2));
+        t("foca", 4, "foca", 3, "minecraft:cod", p("navidad:adorno_copo", 2), p("navidad:adorno_pinguino", 1));
+        t("tres_nochebuenas", 4, "feliz_navidad", 3, "navidad:caja_regalo", p("navidad:adorno_cristal", 2), p("minecraft:emerald", 8));
+        t("juntos", 4, "logro:krampus_juntos", 1, "minecraft:netherite_sword", p("minecraft:diamond", 4), p("navidad:adorno_cristal", 1));
+        t("krampus_dos", 4, "krampus_vencido", 2, "navidad:cuerno_krampus", p("minecraft:netherite_scrap", 2), p("navidad:adorno_luces", 1));
     }
 
     private Tareas() {

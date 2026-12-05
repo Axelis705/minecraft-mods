@@ -722,7 +722,7 @@ final class Prueba {
                     .getBoolean("poner_arbol"), "se reclamó la tarea del libro"));
             t.add("libro mi arbol", 900, () -> {
                 Minecraft.getInstance().setScreen(null);
-                LibroPantalla.tabPrueba = 4;
+                LibroPantalla.tabPrueba = 5;
                 LibroPantalla.abrir();
             });
             t.photo("libro_mi_arbol", 1500, () -> {

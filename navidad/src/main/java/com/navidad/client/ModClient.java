@@ -49,6 +49,8 @@ public final class ModClient {
                 return p.isBaby() ? 0.55F : 1F;
             }
         });
+        e.registerEntityRenderer(ModRegistry.BUHO.get(), c -> new SimpleGeoRenderer<>(c, Navidad.MODID, "buho", 0.3F, 0.85F));
+        e.registerEntityRenderer(ModRegistry.FOCA.get(), c -> new SimpleGeoRenderer<>(c, Navidad.MODID, "foca", 0.4F, 1F));
         // el Krampus (más grande): normal, furioso (_f2), la sombra del apagón (_f3) y desatado en brasas (_f4)
         e.registerEntityRenderer(ModRegistry.KRAMPUS.get(), c -> new JefeRenderer<>(c, Navidad.MODID, "krampus", 1.7F, com.navidad.entidad.Krampus.ESCALA, 4));
         e.registerEntityRenderer(ModRegistry.KRAMPUSILLO.get(), c -> new SimpleGeoRenderer<>(c, Navidad.MODID, "krampusillo", 0.4F, 1F));

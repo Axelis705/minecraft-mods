@@ -954,7 +954,8 @@ public class Krampus extends Jefe {
             embisteDir = d.lengthSqr() < 0.01 ? Vec3.directionFromRotation(0, getYRot()) : d.normalize();
         }
         embestidos.clear();
-        Aviso.linea(level(), position(), Combate.giro(position(), position().add(embisteDir)), 20F, 2.8F, 16).color(Aviso.ROJO).lanzar();
+        Aviso.linea(level(), position(), Combate.giro(position(), position().add(embisteDir)), 20F, 2.8F, 16).color(Aviso.ROJO)
+                .particulas("").sonido("", 0F, 1F).lanzar();
         efecto("embestida_carga", position());
     }
 
@@ -1014,7 +1015,12 @@ public class Krampus extends Jefe {
         Fx.shakeNear(this, 30, 0.5F, 20);
         efecto("lluvia_cielo", position().add(0, 4 * ESCALA, 0));
         List<Vec3> lugares = new ArrayList<>();
-        for (Player p : enLaPelea(34)) {
+        List<LivingEntity> blancos = new ArrayList<>(enLaPelea(34));
+        // también a lo que esté peleando con él aunque no sea jugador (un gólem, una mascota)
+        if (getTarget() != null && getTarget().isAlive() && !(getTarget() instanceof Player) && getTarget().distanceTo(this) < 34) {
+            blancos.add(getTarget());
+        }
+        for (LivingEntity p : blancos) {
             lugares.add(p.position());
             for (int i = 0; i < (fase() >= 3 ? 3 : 2); i++) {
                 double a = random.nextDouble() * Math.PI * 2, r = 3 + random.nextDouble() * 5;
@@ -1031,7 +1037,7 @@ public class Krampus extends Jefe {
             Vec3 lugar = Combate.alSuelo(sl, lugares.get(i).add(0, 2, 0));
             int cuando = i * 4;
             despues(cuando, () -> {
-                Aviso.circulo(sl, lugar, 2.4F, 24).color(Aviso.NARANJA).dano(this, dano(METEORO_DMG) * (1 - PERFORA))
+                Aviso.circulo(sl, lugar, 2.4F, 24).color(Aviso.NARANJA).particulas("").sonido("", 0F, 1F).dano(this, dano(METEORO_DMG) * (1 - PERFORA))
                         .alPegar((av, v) -> perforar(v, dano(METEORO_DMG))).empuje(0.7, 0.5).temblor(0.3F)
                         .alTerminar(av -> {
                             efecto("meteoro", lugar);
@@ -1057,7 +1063,7 @@ public class Krampus extends Jefe {
         for (int i = 0; i < n; i++) {
             float g = base + i * (360F / n);
             Vec3 dir = Vec3.directionFromRotation(0, g);
-            Aviso.linea(sl, position(), g, largo, 2.2F, 20).color(Aviso.MORADO).dano(this, dano(CADENAS_DMG) * (1 - PERFORA))
+            Aviso.linea(sl, position(), g, largo, 2.2F, 20).color(Aviso.MORADO).particulas("").sonido("", 0F, 1F).dano(this, dano(CADENAS_DMG) * (1 - PERFORA))
                     .alPegar((av, v) -> perforar(v, dano(CADENAS_DMG))).estado(com.axeliscore.combat.Estados.ATURDIDO, 16, 0).empuje(0.3, 0.6)
                     .alTerminar(av -> {
                         for (double d = 1.8; d <= largo; d += 2.4) {
@@ -1084,7 +1090,7 @@ public class Krampus extends Jefe {
         mirarA(t);
         saltoA = Combate.alSuelo(sl, t.position().add(0, 2, 0));
         Vec3 donde = saltoA;
-        Aviso.circulo(sl, donde, 3.6F, 22).color(Aviso.ROJO).dano(this, dano(SALTO_DMG) * (1 - PERFORA))
+        Aviso.circulo(sl, donde, 3.6F, 22).color(Aviso.ROJO).particulas("").sonido("", 0F, 1F).dano(this, dano(SALTO_DMG) * (1 - PERFORA))
                 .alPegar((av, v) -> perforar(v, dano(SALTO_DMG))).empuje(1.4, 0.7).temblor(0.9F)
                 .alTerminar(av -> {
                     efecto("salto_impacto", donde);
@@ -1092,7 +1098,7 @@ public class Krampus extends Jefe {
                     // dos ondas por el suelo: brinca para que no te alcancen
                     for (int k = 0; k < 2; k++) {
                         float afuera = 7.5F + k * 4.5F, adentro = afuera - 2.2F;
-                        despues(3 + k * 7, () -> Aviso.anillo(sl, donde, afuera, adentro, 6).alto(0.9).color(Aviso.AMARILLO)
+                        despues(3 + k * 7, () -> Aviso.anillo(sl, donde, afuera, adentro, 6).alto(0.9).color(Aviso.AMARILLO).particulas("").sonido("", 0F, 1F)
                                 .dano(this, dano(ONDA_DMG) * (1 - PERFORA)).alPegar((av2, v) -> perforar(v, dano(ONDA_DMG))).empuje(0.9, 0.5)
                                 .alTerminar(av2 -> efecto("onda_sismica", donde)).lanzar());
                     }
@@ -1284,6 +1290,11 @@ public class Krampus extends Jefe {
                 Premios.dar(p, botin(p), Premios.Rareza.EPICO, "navidad.krampus.botin");
                 com.axeliscore.npc.Misiones.evento(p, Navidad.MODID + ":krampus", 1);
                 Logros.dar(p, "krampus");
+                // entre dos o más: "hombro con hombro"
+                if (peleadores.size() >= 2 && peleadores.contains(p.getUUID())) {
+                    Logros.dar(p, "krampus_juntos");
+                }
+                com.navidad.libro.Libro.evento(p, "krampus_vencido", 1);
             }
         }
         Navidad.LOGGER.info("NAVIDAD_KRAMPUS vencido (robados={}, peleadores={})", robados.size(), peleadores.size());

@@ -89,6 +89,14 @@ L = [
     ('casita', 'nacimiento', 'navidad:ladrillo_jengibre', 'goal', 'Toc, toc, duende', 'Knock knock, elf',
      'Encuentra una casita de duende en la nieve y abre su cofre', "Find an elf cottage in the snow and open its chest",
      {'hecho': {'trigger': 'minecraft:player_generates_container_loot', 'conditions': {'loot_table': 'navidad:chests/casita_duende'}}}, False),
+    ('krampus_juntos', 'krampus', 'minecraft:netherite_sword', 'challenge', 'Hombro con hombro', 'Side by side',
+     'Vence al Krampus peleando junto con al menos un amigo', 'Defeat the Krampus fighting alongside at least one friend', IMPOSIBLE, False),
+    ('nochebuena', 'raiz', 'minecraft:nether_star', 'task', '¡Feliz Navidad!', 'Merry Christmas!',
+     'Vive una Nochebuena y despierta con regalos bajo el árbol', 'Live through a Christmas Eve and wake up to gifts under the tree', IMPOSIBLE, False),
+    ('buho', 'reno', 'navidad:huevo_buho', 'goal', 'Vigía nocturno', 'Night watch',
+     'Hazte amigo de un búho nival dándole conejo o pollo crudo', 'Befriend a snowy owl by feeding it raw rabbit or chicken', IMPOSIBLE, False),
+    ('foca', 'reno', 'navidad:huevo_foca', 'task', '¡Plap, plap!', 'Clap, clap!',
+     'Dale pescado a una foca bebé para que aplauda', 'Give a fish to a baby seal so it claps', IMPOSIBLE, False),
 ]
 
 

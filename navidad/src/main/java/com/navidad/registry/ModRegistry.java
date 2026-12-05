@@ -116,6 +116,11 @@ public final class ModRegistry {
     public static final RegistryObject<SoundEvent> PINGUINO_HOLA = sonido("pinguino_hola");
     public static final RegistryObject<SoundEvent> PINGUINO_LASTIMA = sonido("pinguino_lastima");
     public static final RegistryObject<SoundEvent> PINGUINO_FELIZ = sonido("pinguino_feliz");
+    public static final RegistryObject<SoundEvent> BUHO_ULULA = sonido("buho_ulula");
+    public static final RegistryObject<SoundEvent> BUHO_DOLOR = sonido("buho_dolor");
+    public static final RegistryObject<SoundEvent> FOCA_HOLA = sonido("foca_hola");
+    public static final RegistryObject<SoundEvent> FOCA_FELIZ = sonido("foca_feliz");
+    public static final RegistryObject<SoundEvent> FOCA_DOLOR = sonido("foca_dolor");
     public static final RegistryObject<SoundEvent> JINGLE_BELLS = sonido("villancico_campanas");
     public static final RegistryObject<SoundEvent> WE_WISH = sonido("villancico_navidad");
     public static final RegistryObject<SoundEvent> NOCHE_PAZ = sonido("villancico_noche_paz");
@@ -323,6 +328,14 @@ public final class ModRegistry {
     public static final RegistryObject<EntityType<com.navidad.entidad.Pinguino>> PINGUINO = ENTITIES.register("pinguino",
             () -> EntityType.Builder.<com.navidad.entidad.Pinguino>of(com.navidad.entidad.Pinguino::new, MobCategory.CREATURE).sized(0.55F, 0.95F)
                     .clientTrackingRange(10).build("navidad:pinguino"));
+    /** El búho nival: duerme de día y de noche vuela; el tuyo es tu vigía. */
+    public static final RegistryObject<EntityType<com.navidad.entidad.Buho>> BUHO = ENTITIES.register("buho",
+            () -> EntityType.Builder.<com.navidad.entidad.Buho>of(com.navidad.entidad.Buho::new, MobCategory.CREATURE).sized(0.55F, 0.85F)
+                    .clientTrackingRange(10).build("navidad:buho"));
+    /** La foca bebé de las playas nevadas: aplaude si le das pescado. */
+    public static final RegistryObject<EntityType<com.navidad.entidad.Foca>> FOCA = ENTITIES.register("foca",
+            () -> EntityType.Builder.<com.navidad.entidad.Foca>of(com.navidad.entidad.Foca::new, MobCategory.CREATURE).sized(0.7F, 0.6F)
+                    .clientTrackingRange(10).build("navidad:foca"));
     /** La otra mascota: el renito de nariz roja. */
     public static final RegistryObject<EntityType<com.navidad.entidad.Renito>> RENITO = ENTITIES.register("renito",
             () -> EntityType.Builder.<com.navidad.entidad.Renito>of(com.navidad.entidad.Renito::new, MobCategory.CREATURE).sized(0.6F, 0.9F)
@@ -375,6 +388,8 @@ public final class ModRegistry {
             0x58301F, 0xFFDE28, props()));
     public static final RegistryObject<Item> HUEVO_RENITO = item("huevo_renito", () -> new ForgeSpawnEggItem(RENITO, 0xA6744A, 0xEC2830, props()));
     public static final RegistryObject<Item> HUEVO_PINGUINO = item("huevo_pinguino", () -> new ForgeSpawnEggItem(PINGUINO, 0x1A1C26, 0xF69424, props()));
+    public static final RegistryObject<Item> HUEVO_BUHO = item("huevo_buho", () -> new ForgeSpawnEggItem(BUHO, 0xF2F4F8, 0xFCD628, props()));
+    public static final RegistryObject<Item> HUEVO_FOCA = item("huevo_foca", () -> new ForgeSpawnEggItem(FOCA, 0xF8F8F2, 0x1C1C24, props()));
 
     // ------------------------------------------------------------------ la pestaña
 

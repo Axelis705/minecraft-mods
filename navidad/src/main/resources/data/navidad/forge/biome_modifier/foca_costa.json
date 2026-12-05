@@ -1,0 +1,17 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "minecraft:snowy_beach",
+  "minecraft:frozen_river",
+  "minecraft:frozen_ocean",
+  "minecraft:deep_frozen_ocean"
+ ],
+ "spawners": [
+  {
+   "type": "navidad:foca",
+   "weight": 10,
+   "minCount": 2,
+   "maxCount": 4
+  }
+ ]
+}
