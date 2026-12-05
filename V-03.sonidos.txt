@@ -1,0 +1,16 @@
+14	minecraft:sounds/mob/slime/small1.ogg	0.400	1.315	32.00	-60.00	7.88	false	LINEAR	19.32	-58.10	2.58	-150.1	16.0	neutral
+23	minecraft:sounds/mob/slime/small2.ogg	0.400	1.274	31.00	-60.00	8.38	false	LINEAR	19.32	-58.09	2.58	-150.3	16.0	neutral
+47	minecraft:sounds/step/grass3.ogg	0.150	1.000	32.63	-60.00	7.88	false	LINEAR	19.28	-58.03	2.66	-150.4	16.0	neutral
+47	minecraft:sounds/mob/slime/small3.ogg	0.400	1.292	32.63	-60.00	7.88	false	LINEAR	19.28	-58.03	2.66	-150.4	16.0	neutral
+56	minecraft:sounds/mob/slime/small5.ogg	0.400	1.270	30.63	-60.00	8.00	false	LINEAR	19.24	-57.96	2.73	-150.3	16.0	neutral
+56	minecraft:sounds/mob/slime/small3.ogg	0.400	1.508	32.88	-60.00	8.63	false	LINEAR	19.24	-57.96	2.73	-150.3	16.0	neutral
+89	minecraft:sounds/mob/slime/small3.ogg	0.400	1.266	32.25	-60.00	8.50	false	LINEAR	18.94	-57.49	3.24	-150.1	16.0	neutral
+98	minecraft:sounds/step/grass6.ogg	0.150	1.000	32.25	-60.00	8.50	false	LINEAR	18.81	-57.28	3.46	-150.0	16.0	neutral
+110	minecraft:sounds/mob/slime/small3.ogg	0.400	1.534	32.75	-60.00	7.88	false	LINEAR	18.62	-56.97	3.80	-150.0	16.0	neutral
+143	minecraft:sounds/mob/slime/small1.ogg	0.400	1.075	33.00	-60.00	8.38	false	LINEAR	17.95	-55.89	4.96	-150.0	16.0	neutral
+170	minecraft:sounds/mob/slime/small5.ogg	0.400	1.499	32.13	-60.00	8.50	false	LINEAR	17.32	-54.88	6.05	-149.9	16.0	neutral
+185	minecraft:sounds/mob/slime/small1.ogg	0.400	1.532	30.50	-60.00	8.00	false	LINEAR	16.96	-54.32	6.66	-149.9	16.0	neutral
+203	minecraft:sounds/mob/slime/small2.ogg	0.400	1.218	31.63	-60.00	8.38	false	LINEAR	16.57	-53.69	7.34	-149.9	16.0	neutral
+218	minecraft:sounds/mob/slime/small2.ogg	0.400	1.280	31.00	-60.00	7.75	false	LINEAR	16.28	-53.22	7.84	-149.9	16.0	neutral
+224	minecraft:sounds/step/grass5.ogg	0.150	1.000	31.13	-60.00	7.75	false	LINEAR	16.17	-53.05	8.03	-149.9	16.0	neutral
+272	minecraft:sounds/mob/slime/small2.ogg	0.400	1.400	33.00	-60.00	8.50	false	LINEAR	15.63	-52.17	8.98	-150.0	16.0	neutral
