@@ -2,8 +2,8 @@ package com.axeliscore.plat;
 
 /**
  * El reloj de las cosas que se ven (títulos, destellos, rayos, poses, la cámara de cine...). En el juego normal es el reloj de la
- * computadora. Para grabar videos cuadro por cuadro, la grabadora lo puede <b>detener</b> y <b>avanzar</b> exactamente 1/30 de segundo
- * por cuadro, así todo se ve a la velocidad de verdad aunque la computadora dibuje despacio.
+ * computadora. Para grabar videos cuadro por cuadro, la grabadora lo puede <b>detener</b> y <b>avanzar</b> exactamente un cuadro
+ * (1/60 de segundo) cada vez, así todo se ve a la velocidad de verdad aunque la computadora dibuje despacio.
  * <p>Solo sirve para medir cuánto tiempo pasó (restar dos lecturas); no es la hora del día.
  */
 public final class Reloj {

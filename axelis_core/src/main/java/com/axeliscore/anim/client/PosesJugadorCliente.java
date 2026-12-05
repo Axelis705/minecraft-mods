@@ -213,6 +213,8 @@ public final class PosesJugadorCliente {
                     p.xRot += rx * w;
                     p.yRot += ry * w;
                     p.zRot += rz * w;
+                    // lo que ya veía + el gesto: sin quedar viendo al suelo o al cielo de más
+                    p.xRot = net.minecraft.util.Mth.clamp(p.xRot, -50F * deg, 58F * deg);
                 } else {
                     p.xRot += (rx - p.xRot) * w;
                     p.yRot += (ry - p.yRot) * w;

@@ -53,12 +53,12 @@ G["saludar"] = gesto(1.9,
     head=pista((0, [0, 0, 0]), (0.4, [-4, 0, 6]), (1.5, [-4, 0, 6]), (1.9, [0, 0, 0])))
 
 # los dos brazos arriba de lado a lado (para llamar la atención)
-G["saludar_dos"] = gesto(2.0,
-    right_arm=pista((0, REPOSO_D), (0.3, [-8, 0, 150], "easeOutBack"), (0.55, [-8, 0, 172]), (0.8, [-8, 0, 138]), (1.05, [-8, 0, 172]),
-                    (1.3, [-8, 0, 138]), (1.55, [-8, 0, 160]), (2.0, REPOSO_D)),
-    left_arm=pista((0, REPOSO_I), (0.3, [-8, 0, -150], "easeOutBack"), (0.55, [-8, 0, -138]), (0.8, [-8, 0, -172]), (1.05, [-8, 0, -138]),
-                   (1.3, [-8, 0, -172]), (1.55, [-8, 0, -160]), (2.0, REPOSO_I)),
-    head=pista((0, [0, 0, 0]), (0.4, [-8, 0, 0]), (1.6, [-8, 0, 0]), (2.0, [0, 0, 0])))
+G["saludar_dos"] = gesto(1.6,
+    right_arm=pista((0, REPOSO_D), (0.3, [-8, 0, 145]), (0.55, [-8, 0, 162]), (0.8, [-8, 0, 140]), (1.05, [-8, 0, 160]),
+                    (1.25, [-8, 0, 148]), (1.6, REPOSO_D)),
+    left_arm=pista((0, REPOSO_I), (0.3, [-8, 0, -145]), (0.55, [-8, 0, -140]), (0.8, [-8, 0, -162]), (1.05, [-8, 0, -140]),
+                   (1.25, [-8, 0, -150]), (1.6, REPOSO_I)),
+    head=pista((0, [0, 0, 0]), (0.4, [-6, 0, 0]), (1.25, [-6, 0, 0]), (1.6, [0, 0, 0])))
 
 # aplaude: brazos al frente, las manos se juntan y se separan
 cuadros_d = [(0, REPOSO_D), (0.2, [-68, -8, 0])]
@@ -73,13 +73,12 @@ cuadros_i.append((1.6, REPOSO_I))
 G["aplaudir"] = gesto(1.6, right_arm=pista(*cuadros_d), left_arm=pista(*cuadros_i),
                       head=pista((0, [0, 0, 0]), (0.3, [4, 0, 0]), (1.3, [4, 0, 0]), (1.6, [0, 0, 0])))
 
-# festeja: los dos brazos arriba, empujando
-G["festejar"] = gesto(1.6,
-    right_arm=pista((0, REPOSO_D), (0.25, [-10, 0, 150], "easeOutBack"), (0.45, [-10, 0, 168]), (0.65, [-10, 0, 140]), (0.85, [-10, 0, 168]),
-                    (1.05, [-10, 0, 140]), (1.25, [-10, 0, 160]), (1.6, REPOSO_D)),
-    left_arm=pista((0, REPOSO_I), (0.25, [-10, 0, -150], "easeOutBack"), (0.45, [-10, 0, -168]), (0.65, [-10, 0, -140]), (0.85, [-10, 0, -168]),
-                   (1.05, [-10, 0, -140]), (1.25, [-10, 0, -160]), (1.6, REPOSO_I)),
-    head=pista((0, [0, 0, 0]), (0.3, [-15, 0, 0]), (1.25, [-15, 0, 0]), (1.6, [0, 0, 0])))
+# festeja: los dos brazos arriba, un par de empujones (corto y sutil)
+G["festejar"] = gesto(1.15,
+    right_arm=pista((0, REPOSO_D), (0.22, [-12, 0, 124]), (0.42, [-12, 0, 136]), (0.6, [-12, 0, 122]), (0.78, [-12, 0, 132]), (1.15, REPOSO_D)),
+    left_arm=pista((0, REPOSO_I), (0.22, [-12, 0, -124]), (0.42, [-12, 0, -136]), (0.6, [-12, 0, -122]), (0.78, [-12, 0, -132]),
+                   (1.15, REPOSO_I)),
+    head=pista((0, [0, 0, 0]), (0.25, [-8, 0, 0]), (0.8, [-8, 0, 0]), (1.15, [0, 0, 0])))
 
 # señala al frente
 G["senalar"] = gesto(1.6,
@@ -90,11 +89,11 @@ G["senalar_arriba"] = gesto(2.0,
     right_arm=pista((0, REPOSO_D), (0.3, [-162, -6, 12], "easeOutBack"), (1.6, [-160, -6, 12]), (2.0, REPOSO_D)),
     head=pista((0, [0, 0, 0]), (0.35, [-30, 0, 0]), (1.6, [-30, 0, 0]), (2.0, [0, 0, 0])))
 
-# se encoge de hombros con las manos vacías
-G["encogerse"] = gesto(1.6,
-    right_arm=pista((0, REPOSO_D), (0.25, [-38, 18, 28]), (1.2, [-38, 18, 28]), (1.6, REPOSO_D)),
-    left_arm=pista((0, REPOSO_I), (0.25, [-38, -18, -28]), (1.2, [-38, -18, -28]), (1.6, REPOSO_I)),
-    head=pista((0, [0, 0, 0]), (0.3, [6, 0, 12]), (1.2, [6, 0, 12]), (1.6, [0, 0, 0])))
+# se encoge de hombros con las manos vacías (corto y sutil)
+G["encogerse"] = gesto(1.05,
+    right_arm=pista((0, REPOSO_D), (0.22, [-26, 12, 18]), (0.7, [-26, 12, 18]), (1.05, REPOSO_D)),
+    left_arm=pista((0, REPOSO_I), (0.22, [-26, -12, -18]), (0.7, [-26, -12, -18]), (1.05, REPOSO_I)),
+    head=pista((0, [0, 0, 0]), (0.25, [4, 0, 7]), (0.7, [4, 0, 7]), (1.05, [0, 0, 0])))
 
 # sí con la cabeza
 G["asentir"] = gesto(1.0, head=pista((0, [0, 0, 0]), (0.18, [18, 0, 0]), (0.38, [-2, 0, 0]), (0.58, [18, 0, 0]), (0.8, [0, 0, 0]), (1.0, [0, 0, 0])))
@@ -115,14 +114,14 @@ G["mirar_lados"] = gesto(4.0,
     left_arm=pista((0, REPOSO_I), (2.0, [4, 0, -3]), (4.0, REPOSO_I)))
 
 # sorprendido
-G["sorpresa"] = gesto(1.4,
-    right_arm=pista((0, REPOSO_D), (0.14, [-50, 25, 38], "easeOutBack"), (1.0, [-46, 22, 34]), (1.4, REPOSO_D)),
-    left_arm=pista((0, REPOSO_I), (0.14, [-50, -25, -38], "easeOutBack"), (1.0, [-46, -22, -34]), (1.4, REPOSO_I)),
-    head=pista((0, [0, 0, 0]), (0.14, [-16, 0, 0], "easeOutBack"), (1.0, [-12, 0, 0]), (1.4, [0, 0, 0])))
+G["sorpresa"] = gesto(1.1,
+    right_arm=pista((0, REPOSO_D), (0.16, [-38, 18, 26]), (0.75, [-34, 16, 24]), (1.1, REPOSO_D)),
+    left_arm=pista((0, REPOSO_I), (0.16, [-38, -18, -26]), (0.75, [-34, -16, -24]), (1.1, REPOSO_I)),
+    head=pista((0, [0, 0, 0]), (0.16, [-10, 0, 0]), (0.75, [-8, 0, 0]), (1.1, [0, 0, 0])))
 
 # triste: cabeza abajo, brazos caídos
 G["triste"] = gesto(2.4, loop=True,
-    head=pista((0, [32, 0, -3]), (1.2, [34, 0, 3]), (2.4, [32, 0, -3])),
+    head=pista((0, [22, 0, -2]), (1.2, [24, 0, 2]), (2.4, [22, 0, -2])),
     right_arm=pista((0, [-6, 0, 1]), (2.4, [-6, 0, 1])),
     left_arm=pista((0, [-6, 0, -1]), (2.4, [-6, 0, -1])))
 

@@ -39,6 +39,7 @@ public class Actor extends Papel<Actor> {
     private final String nombre;
 
     private Actor(Cuerpo c, String nombre) {
+        super(nombre);
         this.cuerpo = c;
         this.nombre = nombre;
         c.papel = this;
@@ -73,6 +74,7 @@ public class Actor extends Papel<Actor> {
     /** Lo quita del mundo. */
     public void quitar() {
         TODOS.remove(this);
+        ACTIVOS.remove(this);
         ClientLevel l = Minecraft.getInstance().level;
         if (l != null && l.getEntity(cuerpo.getId()) == cuerpo) {
             l.removeEntity(cuerpo.getId(), Entity.RemovalReason.DISCARDED);
@@ -102,8 +104,7 @@ public class Actor extends Papel<Actor> {
 
     @Override
     public Actor ponerEn(Vec3 donde, float mirando) {
-        destino = null;
-        saltosPendientes = 0;
+        reiniciarMovimiento();
         cuerpo.moveTo(donde.x, donde.y, donde.z, mirando, 0F);
         cuerpo.setOldPosAndRot();
         cuerpo.setYHeadRot(mirando);
@@ -178,21 +179,12 @@ public class Actor extends Papel<Actor> {
             }
             papel.tickGuion();
             setShiftKeyDown(papel.agachado);
-            // a dónde ve
-            Vec3 m = papel.quiereMirar();
+            // a dónde ve (vueltas suaves de 0.3 a 0.5 s; el cuerpo lo sigue solo, como en Minecraft)
             Vec3 ir = papel.quiereIr();
-            float[] quiere = null;
-            if (m != null) {
-                quiere = angulos(this, m);
-            } else if (ir.lengthSqr() > 1e-6) {
-                quiere = new float[]{(float) Math.toDegrees(Math.atan2(-ir.x, ir.z)), 0F};
-            }
-            if (quiere != null) {
-                float[] r = papel.voltear(getYRot(), getXRot(), quiere[0], quiere[1]);
-                setYRot(r[0]);
-                setXRot(r[1]);
-                setYHeadRot(r[0]);
-            }
+            float[] r = papel.mirada(this, getYRot(), getXRot(), ir);
+            setYRot(r[0]);
+            setXRot(r[1]);
+            setYHeadRot(r[0]);
             // moverse como un jugador: arranca y frena rápido, en el aire sigue de largo
             double vy = getDeltaMovement().y;
             if (onGround()) {

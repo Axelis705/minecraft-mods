@@ -6,6 +6,7 @@ import net.minecraft.client.player.Input;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.BlockHitResult;
@@ -29,6 +30,7 @@ public final class Protagonista extends Papel<Protagonista> {
     private Guiado guiado;
 
     private Protagonista() {
+        super("protagonista");
     }
 
     /** El jugador propio (empieza a moverlo su guion). */
@@ -126,8 +128,7 @@ public final class Protagonista extends Papel<Protagonista> {
 
     @Override
     public Protagonista ponerEn(Vec3 donde, float mirando) {
-        destino = null;
-        saltosPendientes = 0;
+        reiniciarMovimiento();
         LocalPlayer p = Minecraft.getInstance().player;
         if (p != null) {
             p.moveTo(donde.x, donde.y, donde.z, mirando, 0F);
@@ -153,34 +154,27 @@ public final class Protagonista extends Papel<Protagonista> {
             }
             tickGuion();
             shiftKeyDown = agachado;
-            // a dónde ve (la vista del jugador = su cabeza)
-            Vec3 m = quiereMirar();
+            // a dónde ve (la vista del jugador = su cabeza; vueltas suaves de 0.3 a 0.5 s)
             Vec3 ir = quiereIr();
-            float[] quiere = null;
-            if (m != null) {
-                quiere = angulos(p, m);
-            } else if (ir.lengthSqr() > 1e-6) {
-                quiere = new float[]{(float) Math.toDegrees(Math.atan2(-ir.x, ir.z)), 0F};
-            }
-            if (quiere != null) {
-                float[] r = voltear(p.getYRot(), p.getXRot(), quiere[0], quiere[1]);
-                p.setYRot(r[0]);
-                p.setXRot(r[1]);
-            }
+            float[] r = mirada(p, p.getYRot(), p.getXRot(), ir);
+            p.setYRot(r[0]);
+            p.setXRot(r[1]);
             // las teclas para ir hacia allá, aunque vea a otro lado
             if (ir.lengthSqr() > 1e-6) {
                 double yaw = Math.toRadians(p.getYRot());
                 Vec3 f = new Vec3(-Math.sin(yaw), 0, Math.cos(yaw)), izq = new Vec3(Math.cos(yaw), 0, Math.sin(yaw));
                 Vec3 d = ir.normalize();
-                // cerca del lugar, más despacio (para no pasarse)
-                double cerca = Math.min(1, ir.length() / (velocidad / 20F) + 0.15);
-                forwardImpulse = (float) (d.dot(f) * cerca);
-                leftImpulse = (float) (d.dot(izq) * cerca);
+                // la fuerza de la "tecla" sale de la velocidad que lleva su guion (que ya acelera y frena poco a poco):
+                // así arranca, camina despacio o frena igual que alguien soltando la tecla, sin deslizarse
+                double quiere = ir.length() * 20.0;
+                boolean correr = velocidad > CAMINAR + 0.1F && quiere > CAMINAR * 0.97 && d.dot(f) > 0.8;
+                double k = Mth.clamp(quiere / (correr ? CORRER : CAMINAR), 0.0, 1.0);
+                forwardImpulse = (float) (d.dot(f) * k);
+                leftImpulse = (float) (d.dot(izq) * k);
                 up = forwardImpulse > 0.1F;
                 down = forwardImpulse < -0.1F;
                 left = leftImpulse > 0.1F;
                 right = leftImpulse < -0.1F;
-                boolean correr = velocidad > CAMINAR + 0.1F && forwardImpulse > 0.8F;
                 p.setSprinting(correr);
             } else if (p.isSprinting()) {
                 p.setSprinting(false);

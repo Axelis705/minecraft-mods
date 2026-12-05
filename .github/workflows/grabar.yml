@@ -161,7 +161,14 @@ jobs:
             n=$(basename "$t")
             c=$(ls "$t"/*.jpg 2>/dev/null | wc -l)
             [ "$c" -lt 2 ] && continue
-            ffmpeg -v error -y -framerate 30 -i "$t/%04d.jpg" -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p -movflags +faststart "$d/$n.solo.mp4"
+            # los cuadros por segundo con los que se grabó (toma.txt; 60 por defecto desde el Core 1.9.1)
+            fps=$(grep -oP '^fps=\K[0-9]+' "$t/toma.txt" 2>/dev/null || echo 30)
+            # GitHub no acepta archivos de más de 100 MB: si queda muy grande, otra vez con un poco más de compresión
+            for crf in 16 19 22 25; do
+              ffmpeg -v error -y -framerate "$fps" -i "$t/%04d.jpg" -c:v libx264 -crf $crf -preset medium -pix_fmt yuv420p -movflags +faststart "$d/$n.solo.mp4"
+              [ $(stat -c %s "$d/$n.solo.mp4") -lt 88000000 ] && break
+              echo "$n quedó de $(du -h "$d/$n.solo.mp4" | cut -f1) con crf $crf; se comprime más"
+            done
             if [ -f "$t/audio.wav" ]; then
               ffmpeg -v error -y -i "$d/$n.solo.mp4" -i "$t/audio.wav" -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart "$d/$n.mp4" && rm "$d/$n.solo.mp4"
             else
@@ -170,7 +177,7 @@ jobs:
             m=$(printf "%04d" $(( (c + 1) / 2 )))
             cp "$t/$m.jpg" "$d/$n.jpg" 2>/dev/null || true
             cp "$t/sonidos.txt" "$d/$n.sonidos.txt" 2>/dev/null || true
-            echo "$n $c cuadros $(du -h "$d/$n.mp4" | cut -f1)" >> "$d/tomas.txt"
+            echo "$n $c cuadros a $fps fps $(du -h "$d/$n.mp4" | cut -f1)" >> "$d/tomas.txt"
           done
           cp $P/run/logs/latest.log "$d"/ 2>/dev/null || true
           # fotos de prueba (por ejemplo, los gestos del escenario axcore_video), chiquitas

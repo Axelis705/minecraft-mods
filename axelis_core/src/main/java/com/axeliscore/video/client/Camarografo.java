@@ -24,16 +24,24 @@ import java.util.function.Supplier;
  * </pre>
  * Ángulos: 0 = detrás de la persona, 180 = de frente, 90 = a su derecha, -90 = a su izquierda (con {@link #mundo()} el ángulo es fijo en
  * el mundo y no gira con la persona). Alturas desde los pies. La cámara no atraviesa bloques: si algo tapa, se acerca.
+ * <p>Como un camarógrafo de verdad: todo arranca y frena suave (nada a velocidad constante), sigue a la persona con un poquito de retraso
+ * ({@link #retraso}), no brinca cuando la persona salta y, en los planos que la siguen, lleva un balanceo de mano casi invisible
+ * ({@link #temblor}; los trípodes no).
  */
 public final class Camarografo implements Grabadora.Camara {
     private final Supplier<? extends Entity> a, b;
-    private float dist = 4F, alt = 2.2F, ang, lado, altMira = 1.4F, adelante, suave = 0.45F, suaveGiro = 0.7F, giro, encuadre, temblor;
+    private float dist = 4F, alt = 2.2F, ang, lado, altMira = 1.4F, adelante, suave = 0.45F, suaveGiro = 0.7F, giro, encuadre, temblor,
+            retraso = 0.15F;
     private float distF = Float.NaN, altF = Float.NaN, angF = Float.NaN, altMiraF = Float.NaN, dura = 6F, desde;
     private boolean mundo, chocar = true, rumboFijo;
     private Vec3 fijo, limMin, limMax;
     // lo que lleva (para moverse suave)
     private Vec3 ojo, mira, vOjo = Vec3.ZERO, vMira = Vec3.ZERO, baseAntes, velBase = Vec3.ZERO;
     private float rumbo = Float.NaN, ultimo = -1;
+    private double sueloA = Double.NaN, sueloB = Double.NaN;
+    private boolean estable = true;
+    /** Balanceo de mano de los planos que siguen a alguien (casi invisible). */
+    private static final float MANO = 0.016F;
 
     private Camarografo(Supplier<? extends Entity> a, Supplier<? extends Entity> b) {
         this.a = a;
@@ -49,53 +57,57 @@ public final class Camarografo implements Grabadora.Camara {
 
     /** Detrás y un poco arriba, viendo hacia donde va. */
     public static Camarografo detras(Supplier<? extends Entity> quien) {
-        return new Camarografo(quien, null).distancia(4.4F).altura(2.6F).mira(1.4F).adelante(1.5F).suave(0.5F);
+        return new Camarografo(quien, null).distancia(4.4F).altura(2.6F).mira(1.4F).adelante(1.5F).suave(0.5F).temblor(MANO);
     }
 
     /** Sobre el hombro derecho, viendo lo que tiene enfrente (para cuando usa o pone algo). */
     public static Camarografo hombro(Supplier<? extends Entity> quien) {
-        return new Camarografo(quien, null).distancia(2.6F).altura(2.05F).lado(0.85F).mira(1.25F).adelante(3F).suave(0.3F);
+        return new Camarografo(quien, null).distancia(2.6F).altura(2.05F).lado(0.85F).mira(1.25F).adelante(3F).suave(0.35F).temblor(MANO);
     }
 
     /** De frente, a la altura de la cara (para saludar a la cámara, reaccionar). */
     public static Camarografo frente(Supplier<? extends Entity> quien) {
-        return new Camarografo(quien, null).angulo(180).distancia(3.6F).altura(1.75F).mira(1.3F).suave(0.55F);
+        return new Camarografo(quien, null).angulo(180).distancia(3.6F).altura(1.75F).mira(1.3F).suave(0.55F).temblor(MANO);
     }
 
     /** De lado (perfil), siguiéndolo: para caminar, correr y saltar. */
     public static Camarografo lado(Supplier<? extends Entity> quien) {
-        return new Camarografo(quien, null).angulo(90).distancia(5F).altura(1.6F).mira(1.05F).suave(0.5F).suaveGiro(2.5F);
+        return new Camarografo(quien, null).angulo(90).distancia(5F).altura(1.6F).mira(1.05F).suave(0.5F).suaveGiro(2.5F).temblor(MANO);
     }
 
-    /** Da vueltas alrededor ({@code gradosPorSeg} positivo = hacia su derecha). */
+    /**
+     * Da vueltas alrededor ({@code gradosPorSeg} positivo = hacia su derecha): en total {@code gradosPorSeg × durante}, arrancando y
+     * frenando suave.
+     */
     public static Camarografo orbita(Supplier<? extends Entity> quien, float gradosPorSeg) {
-        return new Camarografo(quien, null).mundo().distancia(4.2F).altura(2.2F).mira(1.1F).giro(gradosPorSeg).suave(0.3F);
+        return new Camarografo(quien, null).mundo().distancia(4.2F).altura(2.2F).mira(1.1F).giro(gradosPorSeg).suave(0.3F).temblor(MANO);
     }
 
     /** Desde arriba, un poco atrás (se ve el lugar alrededor). */
     public static Camarografo arriba(Supplier<? extends Entity> quien) {
-        return new Camarografo(quien, null).angulo(25).distancia(5.5F).altura(7.5F).mira(0.6F).suave(0.6F);
+        return new Camarografo(quien, null).angulo(25).distancia(5.5F).altura(7.5F).mira(0.6F).suave(0.6F).temblor(MANO);
     }
 
     /** Toma aérea: empieza pegada a la persona y sube despacio alejándose hasta enseñar todo (ajustar con {@link #hasta}). */
     public static Camarografo grua(Supplier<? extends Entity> quien) {
         return new Camarografo(quien, null).mundo().distancia(2.4F).altura(1.9F).mira(1.3F).hasta(18F, 14F).mirarHasta(0.4F).durante(7F)
-                .suave(0.25F);
+                .suave(0.25F).temblor(MANO * 0.6F);
     }
 
     /** Se acerca despacio desde lejos (de frente por defecto). */
     public static Camarografo acercar(Supplier<? extends Entity> quien) {
-        return new Camarografo(quien, null).angulo(170).distancia(8F).altura(2.2F).mira(1.3F).hasta(2.8F, 1.75F).durante(6F).suave(0.3F);
+        return new Camarografo(quien, null).angulo(170).distancia(8F).altura(2.2F).mira(1.3F).hasta(2.8F, 1.75F).durante(6F).suave(0.3F)
+                .temblor(MANO);
     }
 
     /** Dos personas de frente, las dos en cuadro (la cámara se aleja si se separan). */
     public static Camarografo dos(Supplier<? extends Entity> uno, Supplier<? extends Entity> otro) {
-        return new Camarografo(uno, otro).angulo(180).distancia(3.2F).altura(1.8F).mira(1.25F).suave(0.6F);
+        return new Camarografo(uno, otro).angulo(180).distancia(3.2F).altura(1.8F).mira(1.25F).suave(0.6F).temblor(MANO);
     }
 
     /** Dos personas por detrás (por ejemplo, viendo algo en el cielo): cámara baja. */
     public static Camarografo dosDetras(Supplier<? extends Entity> uno, Supplier<? extends Entity> otro) {
-        return new Camarografo(uno, otro).angulo(0).distancia(3.4F).altura(0.9F).mira(2.2F).adelante(2F).suave(0.6F);
+        return new Camarografo(uno, otro).angulo(0).distancia(3.4F).altura(0.9F).mira(2.2F).adelante(2F).suave(0.6F).temblor(MANO);
     }
 
     /** Cámara quieta que sigue con la mirada a dos personas (al punto medio). */
@@ -162,7 +174,7 @@ public final class Camarografo implements Grabadora.Camara {
         return this;
     }
 
-    /** Gira alrededor tantos grados por segundo. */
+    /** Gira alrededor: en total {@code gradosPorSeg × durante} grados, arrancando y frenando suave (nunca a velocidad constante). */
     public Camarografo giro(float gradosPorSeg) {
         giro = gradosPorSeg;
         return this;
@@ -189,9 +201,27 @@ public final class Camarografo implements Grabadora.Camara {
         return this;
     }
 
-    /** Un poquito de movimiento de "cámara en mano" (bloques; 0.02-0.05 se ve natural). */
+    /**
+     * Balanceo de "cámara en mano" (bloques; 0 = nada). Los planos que siguen a alguien ya traen uno casi invisible (0.016); 0.03-0.05 ya se
+     * nota.
+     */
     public Camarografo temblor(float f) {
         temblor = f;
+        return this;
+    }
+
+    /**
+     * Cuánto se tarda en reaccionar cuando la persona arranca, frena o cambia de rumbo (segundos; 0.15 por defecto). Como un camarógrafo:
+     * la persona se adelanta un poquito y la cámara la alcanza. 0 = la cámara se adelanta a lo que va a hacer.
+     */
+    public Camarografo retraso(float seg) {
+        retraso = Math.max(0F, seg);
+        return this;
+    }
+
+    /** Que la cámara suba y baje con la persona cuando salta (por defecto no: se queda a la altura del suelo, como un camarógrafo). */
+    public Camarografo conSaltos() {
+        estable = false;
         return this;
     }
 
@@ -261,13 +291,16 @@ public final class Camarografo implements Grabadora.Camara {
         boolean salto = dt < 0 || dt > 0.6F || ojo == null;
         ultimo = s;
 
-        // hacia dónde va (o ven) la persona; con dos, el promedio
+        // hacia dónde va (o ven) la persona; con dos, el promedio. La altura, la del suelo que pisa: si salta, la cámara no brinca con ella
         float r = rumbo(e1, pt);
-        Vec3 base = e1.getPosition(pt);
+        sueloA = suelo(e1, sueloA, pt, salto);
+        Vec3 p1 = alSuelo(e1.getPosition(pt), sueloA);
+        Vec3 base = p1;
         if (e2 != null) {
             float r2 = rumbo(e2, pt);
             r = r + Mth.wrapDegrees(r2 - r) / 2F;
-            Vec3 p1 = e1.getPosition(pt), p2 = e2.getPosition(pt);
+            sueloB = suelo(e2, sueloB, pt, salto);
+            Vec3 p2 = alSuelo(e2.getPosition(pt), sueloB);
             base = p1.add(p2).scale(0.5);
             // de frente a los dos: la cámara en la línea que corta por la mitad lo que los separa (así quedan del mismo tamaño), del lado
             // hacia el que ven
@@ -296,9 +329,10 @@ public final class Camarografo implements Grabadora.Camara {
         } else if (!rumboFijo) {
             rumbo += Mth.wrapDegrees(r - rumbo) * filtro(dt, suaveGiro);
         }
+        // los cambios de la toma (acercarse, subir, girar alrededor): arrancan y frenan suave
         float k = Grabadora.suave((s - desde) / dura);
         float d = mezcla(dist, distF, k), h = mezcla(alt, altF, k), am = mezcla(altMira, altMiraF, k);
-        float an = mezcla(ang, angF, k) + giro * s;
+        float an = mezcla(ang, angF, k) + giro * dura * k;
         if (e2 != null) {
             // que quepan los dos: más lejos si están separados
             d = Math.max(d, (float) e1.getPosition(pt).distanceTo(e2.getPosition(pt)) * 1.15F + 1.6F);
@@ -329,11 +363,12 @@ public final class Camarografo implements Grabadora.Camara {
                 quiereOjo = desdeCuerpo.add(v.normalize().scale(l));
             }
         }
+        // se adelanta casi todo lo que tardaría en alcanzarla, menos un poquito: así va un pelo atrás, como alguien siguiéndola con la cámara
         Vec3 vh = new Vec3(velBase.x, velBase.y * 0.3, velBase.z);
         if (fijo == null) {
-            quiereOjo = quiereOjo.add(vh.scale(suave));
+            quiereOjo = quiereOjo.add(vh.scale(Math.max(0F, suave - retraso)));
         }
-        quiereMira = quiereMira.add(vh.scale(suave * 0.6F));
+        quiereMira = quiereMira.add(vh.scale(Math.max(0F, suave * 0.6F - retraso * 0.5F)));
         if (salto) {
             ojo = quiereOjo;
             mira = quiereMira;
@@ -349,11 +384,28 @@ public final class Camarografo implements Grabadora.Camara {
         }
         Vec3 o = ojo, m = mira;
         if (temblor > 0) {
-            double t = s;
-            o = o.add(Math.sin(t * 1.3) * 0.6 * temblor + Math.sin(t * 2.9 + 1) * 0.4 * temblor, Math.sin(t * 1.7 + 2) * 0.5 * temblor, 0);
-            m = m.add(Math.sin(t * 1.1 + 4) * temblor, Math.sin(t * 2.3 + 3) * 0.7 * temblor, Math.sin(t * 0.9 + 5) * temblor);
+            // el pulso de quien la carga: lento, de pocos centímetros, y entra poco a poco (el primer cuadro no se mueve de golpe)
+            double t = s, w = temblor * Grabadora.suave(s / 0.6F);
+            o = o.add(Math.sin(t * 1.3) * 0.6 * w + Math.sin(t * 2.9 + 1) * 0.4 * w, Math.sin(t * 1.7 + 2) * 0.5 * w + Math.sin(t * 3.7) * 0.15 * w,
+                    Math.sin(t * 1.05 + 3) * 0.4 * w);
+            m = m.add(Math.sin(t * 1.1 + 4) * w + Math.sin(t * 3.1 + 2) * 0.2 * w, Math.sin(t * 2.3 + 3) * 0.7 * w, Math.sin(t * 0.9 + 5) * w);
         }
         return new Grabadora.Vista(o, m);
+    }
+
+    /** La altura del suelo que pisa (si está en el aire por un salto, la de antes; si cae, va, monta o vuela, la de verdad). */
+    private double suelo(Entity e, double antes, float pt, boolean salto) {
+        double y = e.getPosition(pt).y;
+        if (!estable || salto || Double.isNaN(antes) || e.onGround() || e.isPassenger() || e.isVehicle() || e.isInWater() || y < antes
+                || y > antes + 1.6 || e instanceof net.minecraft.world.entity.player.Player pl && pl.getAbilities().flying) {
+            return y;
+        }
+        return antes;
+    }
+
+    /** La posición, con la altura del suelo (un cuarto del salto sí se nota, para que no quede rígido). */
+    private static Vec3 alSuelo(Vec3 p, double suelo) {
+        return Double.isNaN(suelo) ? p : new Vec3(p.x, suelo + (p.y - suelo) * 0.25, p.z);
     }
 
     private static float rumbo(Entity e, float pt) {

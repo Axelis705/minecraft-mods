@@ -48,8 +48,8 @@ import java.util.function.Supplier;
 
 /**
  * (Cliente, solo para grabar videos en el CI con {@code -Daxcore.grabar=si}; 1.20.1) Graba tomas del juego de verdad, cuadro por cuadro,
- * a 30 cuadros por segundo <b>con el mundo en movimiento</b>, aunque la computadora dibuje despacio: detiene el reloj del juego
- * ({@code Util.timeSource}, que usan el cliente y el servidor) y del Core ({@link Reloj}) y lo adelanta exactamente 1/30 de segundo por
+ * a 60 cuadros por segundo (o los de {@code axcore.fps}) <b>con el mundo en movimiento</b>, aunque la computadora dibuje despacio: detiene el reloj del juego
+ * ({@code Util.timeSource}, que usan el cliente y el servidor) y del Core ({@link Reloj}) y lo adelanta exactamente 1/60 de segundo por
  * cuadro; antes de dibujar el siguiente espera a que el servidor termine sus ticks. Cada toma queda como JPEG en
  * {@code screenshots/grabar/<toma>/0001.jpg...} con su lista de sonidos ({@code sonidos.txt}: qué sonó, en qué cuadro, dónde y con qué
  * volumen; {@code tools/grabar_audio.py} arma el audio). Entre tomas el mundo se queda detenido hasta {@link #soltar()}.
@@ -64,8 +64,8 @@ import java.util.function.Supplier;
  */
 public final class Grabadora {
     public static final boolean ACTIVA = "si".equals(System.getProperty("axcore.grabar", ""));
-    public static final int FPS = 30;
-    private static final long CUADRO_NS = 1_000_000_000L / FPS;
+    /** Cuadros por segundo de las tomas (60 por defecto; se cambia con {@code -Daxcore.fps=30}). */
+    public static final int FPS = Math.max(20, Math.min(120, Integer.getInteger("axcore.fps", 60)));
 
     /** Dónde está el ojo y a dónde mira. */
     public record Vista(Vec3 ojo, Vec3 mira) {
@@ -241,7 +241,7 @@ public final class Grabadora {
         });
         MinecraftForge.EVENT_BUS.addListener(Grabadora::sonido);
         MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, Grabadora::camara);
-        AxelisCore.LOGGER.info("AXCORE_GRABAR lista (30 cuadros por segundo)");
+        AxelisCore.LOGGER.info("AXCORE_GRABAR lista ({} cuadros por segundo)", FPS);
     }
 
     /** Las tomas que se quieren ({@code -Daxcore.tomas=1-00,1-07}); vacío = todas. */
@@ -418,8 +418,9 @@ public final class Grabadora {
             terminar();
             return;
         }
-        // el siguiente cuadro, 1/30 de segundo después: el servidor hace sus ticks antes de dibujar
-        Reloj.avanzar(CUADRO_NS);
+        // el siguiente cuadro, 1/FPS de segundo después (contado desde el inicio, sin que se acumule el redondeo): el servidor hace sus
+        // ticks antes de dibujar
+        Reloj.avanzar(cuadro * 1_000_000_000L / FPS - (cuadro - 1) * 1_000_000_000L / FPS);
         esperarServidor();
     }
 
@@ -555,7 +556,8 @@ public final class Grabadora {
 
     static float suave(float x) {
         x = Math.max(0, Math.min(1, x));
-        return x * x * (3 - 2 * x);
+        // arranca y frena sin tirón (ni la velocidad ni la aceleración cambian de golpe)
+        return x * x * x * (x * (x * 6 - 15) + 10);
     }
 
     /** Quieta. */

@@ -8,7 +8,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Prueba de las tomas en tercera persona (escenario {@code axcore_video}, flujo "Grabar tomas" con cualquier mod del Core): dos jugadores
  * en un mundo plano, el propio con su skin ({@code axcore.piel} o la de muestra) y un {@link Actor}; saludan de frente, corren y saltan
- * de lado, la cámara sube como grúa; y una foto de cada gesto.
+ * de lado, la cámara sube como grúa; entran a un cuarto por la puerta rodeando los muebles; y una foto de cada gesto.
  */
 final class VideoPrueba {
     static final String ESCENARIO = "axcore_video";
@@ -82,6 +82,36 @@ final class VideoPrueba {
                 .conJugador()
                 .en(1F, () -> p2[0].gesto(Gestos.APLAUDIR)));
         t.add("soltar 3", 300, Grabadora::soltar);
+        // V-04 · un cuarto con puerta y muebles: entran uno detrás del otro (abren la puerta, rodean la mesa, sin encimarse)
+        t.add("cuarto", 1500, () -> {
+            t.cmd("fill 1 -61 3 9 -57 11 minecraft:oak_planks hollow");
+            t.cmd("fill 2 -57 4 8 -57 10 minecraft:air");
+            t.cmd("setblock 5 -59 3 minecraft:oak_door[half=upper,facing=south]");
+            t.cmd("setblock 5 -60 3 minecraft:oak_door[half=lower,facing=south]");
+            t.cmd("fill 4 -60 6 6 -60 6 minecraft:crafting_table");
+            t.cmd("setblock 5 -60 7 minecraft:barrel");
+            t.cmd("setblock 2 -60 10 minecraft:chest");
+        });
+        t.add("a la puerta", 800, () -> {
+            Protagonista.get().cortar().natural().ponerEn(v(5.5, -60, 1.2), 0F).mirarAdelante();
+            p2[0].cortar().natural().ponerEn(v(4.5, -60, -0.6), 0F).mirarAdelante();
+        });
+        Grabadora.grabar(t, new Grabadora.Toma("V-04", 7F, Camarografo.tripode(v(8.1, -58.3, 10.1), Protagonista::entidadJugador,
+                () -> p2[0] == null ? null : p2[0].entidad())).conJugador().fov(62F)
+                .en(0.3F, () -> {
+                    Protagonista.get().caminar(v(5.5, -60, 9.3));
+                    p2[0].caminar(v(3.6, -60, 8.6));
+                })
+                .en(5.6F, () -> Protagonista.get().mirarCamara())
+                .en(6.0F, () -> p2[0].mirar(Protagonista::entidadJugador)));
+        t.add("revisar cuarto", 300, () -> {
+            var a = Protagonista.entidadJugador();
+            var b = p2[0].entidad();
+            t.check(a != null && a.getZ() > 4, "P1 entró al cuarto: " + (a == null ? "?" : a.position()));
+            t.check(b != null && b.getZ() > 4, "P2 entró al cuarto: " + (b == null ? "?" : b.position()));
+            t.check(a != null && b != null && a.distanceTo(b) >= 0.95, "1 bloque entre los dos: " + (a == null || b == null ? "?" : a.distanceTo(b)));
+        });
+        t.add("soltar 4", 300, Grabadora::soltar);
         // fotos de cada gesto (el actor de frente)
         t.add("posar", 800, () -> {
             Protagonista.soltar();
