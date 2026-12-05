@@ -253,6 +253,8 @@ public final class Grabadora {
             return;
         }
         if (e.phase == TickEvent.Phase.START) {
+            // sin los avisos de logros de Minecraft (tapan la toma)
+            mc.getToasts().clear();
             Object quiere = toma.primera ? mc.player : cam;
             if (mc.getCameraEntity() != quiere) {
                 mc.setCameraEntity((net.minecraft.world.entity.Entity) quiere);

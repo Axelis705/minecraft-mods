@@ -84,7 +84,7 @@ final class VideoNavidad {
             t.cmd("kill @e[type=!player]");
             t.cmd("tp @a 0.5 -60 0.5 0 0");
         });
-        t.add("aldea", 8000, () -> t.cmd("navidad aldea"));
+        t.add("aldea", 8000, () -> t.cmd("navidad aldea sin_gente"));
         t.add("casa de santa", 1500, () -> {
             // fuera el pino de adorno y sus regalos; la mesa de galletas se vuelve una barra de madera (para que la caja quepa junto)
             t.cmd("fill -5 -60 -25 -2 -57 -24 minecraft:air");
@@ -153,10 +153,10 @@ final class VideoNavidad {
         t.add("trineo gancho", 300, () -> {
             t.cmd("kill @e[type=navidad:trineo_santa]");
             t.cmd("kill @e[type=navidad:regalo_cayendo]");
-            t.cmd("tp @a 0.5 -60 0.5 0 0");
+            t.cmd("tp @a 0.5 -60 38.5 0 0");
         });
         t.add("viene", 50, () -> Prueba.sv(sp -> com.navidad.Fiestas.trineoDesde(sp.serverLevel(), sp, 0, 70)));
-        grabar(t, new Toma("1-00", 12F, Grabadora.mover(v(0.5, -58.6, 30.5), v(2.5, -58.2, 28.5), v(-6, -40, 0), v(10, -38, 0), 12F)));
+        grabar(t, new Toma("1-00", 12F, Grabadora.mover(v(-2.5, -59.2, 74), v(3.5, -59.0, 72), v(-4, -45, 30), v(6, -44, 30), 12F)));
         t.add("soltar 3", 300, Grabadora::soltar);
 
         // 1-03 · el trineo con los 8 renos, de cerca (la cámara va a su lado) · 1-04 · un regalo en paracaídas que se atrapa en el aire
@@ -164,12 +164,13 @@ final class VideoNavidad {
             t.cmd("kill @e[type=navidad:trineo_santa]");
             t.cmd("kill @e[type=navidad:regalo_cayendo]");
             t.cmd("kill @e[type=minecraft:item]");
-            t.cmd("tp @a 0.5 -60 4.5 180 -40");
+            t.cmd("tp @a 0.5 -60 38.5 180 -40");
         });
         t.add("viene otra vez", 50, () -> Prueba.sv(sp -> com.navidad.Fiestas.trineoDesde(sp.serverLevel(), sp, 0, 46)));
         grabar(t, new Toma("1-03", 10F, Grabadora.sigue(() -> cerca(TrineoSanta.class, Minecraft.getInstance().player.position()),
-                v(-5.5, -1.8, 11.5), v(5, 0.6, 0), Grabadora.fija(v(0.5, -57, 16), v(-20, -38, 4)))));
+                v(-5.5, -1.8, 11.5), v(5, 0.6, 0), Grabadora.fija(v(0.5, -57, 50), v(-20, -38, 38)))));
         Vec3[] ini = new Vec3[1];
+        Vista[] ultima = new Vista[1];
         grabar(t, new Toma("1-04", 9F, s -> {
             Minecraft mc = Minecraft.getInstance();
             if (ini[0] == null) {
@@ -178,7 +179,7 @@ final class VideoNavidad {
             RegaloCayendo r = cerca(RegaloCayendo.class, ini[0]);
             TrineoSanta tr = cerca(TrineoSanta.class, ini[0]);
             if (r == null) {
-                return new Vista(ini[0], tr != null ? tr.position() : ini[0].add(0, 10, -2));
+                return ultima[0] != null ? ultima[0] : new Vista(ini[0], tr != null ? tr.position() : ini[0].add(0, 10, -2));
             }
             Vec3 g = r.getPosition(mc.getFrameTime());
             Vec3 hacia = new Vec3(g.x - ini[0].x, 0, g.z - ini[0].z);
@@ -187,7 +188,8 @@ final class VideoNavidad {
             float k = Math.max(0, Math.min(1, (s - 1.5F) / 4F));
             k = k * k * (3 - 2 * k);
             Vec3 cerca = g.subtract(h.scale(2.0)).add(0, -0.6, 0);
-            return new Vista(ini[0].lerp(cerca, k), g.add(0, 0.2, 0));
+            ultima[0] = new Vista(ini[0].lerp(cerca, k), g.add(0, 0.2, 0));
+            return ultima[0];
         }).primeraPersona().seguida().en(0.1F, () -> {
             Minecraft.getInstance().player.getAbilities().flying = true;
         }).en(5.8F, () -> {
@@ -219,7 +221,7 @@ final class VideoNavidad {
         // 1-06 · medianoche: Santa se come las galletas (plato con migajas y una caja) y deja regalos bajo tu pino
         t.add("medianoche", 2500, () -> {
             t.cmd("item replace entity @p weapon.mainhand with minecraft:air");
-            t.cmd("time set 18000");
+            t.cmd("time set 17000");
             t.cmd("tp @a 0.5 -60 -19.5 180 10");
         });
         grabar(t, new Toma("1-06", 12F, Grabadora.mover(v(0.6, -57.6, -18.4), v(0.4, -57.9, -19.6), v(0.6, -59.2, -24.5), v(0.4, -59.4, -24.5), 12F))
@@ -248,9 +250,9 @@ final class VideoNavidad {
         t.add("mañana", 3000, () -> {
             t.cmd("time set 23600");
             t.cmd("gamerule doDaylightCycle true");
-            t.cmd("tp @a 0.5 -60 9.5 180 -12");
+            t.cmd("tp @a 0.5 -60 17.5 180 -12");
         });
-        grabar(t, new Toma("1-07", 8F, Grabadora.mover(v(0.5, -58.4, 9.5), v(0.5, -58.3, 8.7), v(0.5, -53.5, 0.5), v(0.5, -53, 0.5), 8F))
+        grabar(t, new Toma("1-07", 8F, Grabadora.mover(v(0.5, -58.4, 17.5), v(0.5, -58.3, 16.2), v(0.5, -52.5, 0.5), v(0.5, -52, 0.5), 8F))
                 .primeraPersona().conTextos()
                 .en(1.0F, () -> Prueba.sv(com.navidad.Ciclo::felizNavidad)));
         t.add("soltar 7", 300, Grabadora::soltar);
