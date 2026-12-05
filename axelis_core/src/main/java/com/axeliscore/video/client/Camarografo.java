@@ -30,7 +30,7 @@ public final class Camarografo implements Grabadora.Camara {
     private float dist = 4F, alt = 2.2F, ang, lado, altMira = 1.4F, adelante, suave = 0.45F, suaveGiro = 0.7F, giro, encuadre, temblor;
     private float distF = Float.NaN, altF = Float.NaN, angF = Float.NaN, altMiraF = Float.NaN, dura = 6F, desde;
     private boolean mundo, chocar = true, rumboFijo;
-    private Vec3 fijo;
+    private Vec3 fijo, limMin, limMax;
     // lo que lleva (para moverse suave)
     private Vec3 ojo, mira, vOjo = Vec3.ZERO, vMira = Vec3.ZERO, baseAntes, velBase = Vec3.ZERO;
     private float rumbo = Float.NaN, ultimo = -1;
@@ -195,6 +195,16 @@ public final class Camarografo implements Grabadora.Camara {
         return this;
     }
 
+    /**
+     * Solo sigue a la persona dentro de esta caja (por ejemplo, un cuarto): si sale, la cámara se queda viendo la orilla (la puerta) en
+     * vez de voltear a la pared.
+     */
+    public Camarografo limites(Vec3 min, Vec3 max) {
+        limMin = new Vec3(Math.min(min.x, max.x), Math.min(min.y, max.y), Math.min(min.z, max.z));
+        limMax = new Vec3(Math.max(min.x, max.x), Math.max(min.y, max.y), Math.max(min.z, max.z));
+        return this;
+    }
+
     /** Que la cámara pueda quedar detrás de bloques (sin acercarse). */
     public Camarografo sinChoques() {
         chocar = false;
@@ -269,6 +279,9 @@ public final class Camarografo implements Grabadora.Camara {
                 }
                 r = (float) Math.toDegrees(Math.atan2(-n.x, n.z));
             }
+        }
+        if (limMin != null) {
+            base = new Vec3(Mth.clamp(base.x, limMin.x, limMax.x), Mth.clamp(base.y, limMin.y, limMax.y), Mth.clamp(base.z, limMin.z, limMax.z));
         }
         // qué tan rápido va (para que la cámara no se quede atrás cuando corre: se adelanta lo que tardaría en alcanzarlo)
         if (salto || baseAntes == null) {

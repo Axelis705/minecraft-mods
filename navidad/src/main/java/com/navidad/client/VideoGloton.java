@@ -192,8 +192,10 @@ final class VideoGloton {
     // ------------------------------------------------------------------ T-03 a T-12: la aldea
 
     /** Lugares de la aldea ({@code /navidad aldea} en 0,-60,0): la casa de Santa va de x -6..6, z -27..-17, puerta en (0, -17). */
-    private static final BlockPos REGALOS_P1_1 = new BlockPos(-1, -60, -23), REGALOS_P1_2 = new BlockPos(-1, -60, -25),
-            REGALOS_P1_3 = new BlockPos(-2, -60, -22);
+    private static final BlockPos REGALOS_P1_1 = new BlockPos(-1, -60, -23), REGALOS_P1_2 = new BlockPos(-1, -60, -24),
+            REGALOS_P1_3 = new BlockPos(-1, -60, -25);
+    /** Adentro de la casa de Santa (para que la cámara no voltee a la pared cuando alguien sale). */
+    private static final Vec3 CUARTO_MIN = new Vec3(-4.5, -61, -25.5), CUARTO_MAX = new Vec3(4.5, -50, -18.2);
 
     static void aldea(ClientTest.Script t) {
         VideoNavidad.set(t);
@@ -223,12 +225,12 @@ final class VideoGloton {
         // T-04 · cámara baja detrás de P1 y P2, que ven al cielo: pasa Santa con el trineo y caen regalos en paracaídas
         ab(t, "T-04", q -> {
             limpiarCielo(t);
-            p1En(t, v(0.5, -60, 30.5), 180F);
-            p2En(v(-1.0, -60, 30.7), 180F);
+            p1En(t, v(0.5, -60, 40.5), 180F);
+            p2En(v(-1.0, -60, 40.7), 180F);
         }, 1800, k -> toma("T-04" + (k == 0 ? "A" : "B"), 8F,
                 Camarografo.dosDetras(YO, ELLA).distancia(3.6F).altura(k == 0 ? 0.8F : 1.3F).mira(k == 0 ? 4.6F : 4.0F).adelante(6F)
                         .suave(0.8F).rumboFijo(), true)
-                .en(0.1F, () -> trineoPor(v(0.5, -60, 8.5), k == 0 ? 0.0 : Math.PI, 58))
+                .en(0.1F, () -> trineoPor(v(0.5, -60, 8.5), k == 0 ? 0.0 : Math.PI, 58, 22))
                 .en(0.3F, () -> {
                     Vec3 viene = v(k == 0 ? -14 : 15, -40, 10);
                     Protagonista.get().volteo(90).mirar(viene);
@@ -249,8 +251,8 @@ final class VideoGloton {
             p1En(t, v(-6.5, -60, 40.5), -90F);
             p2En(v(-6.5, -60, 39.2), -90F);
         }, 1800, k -> toma("T-05" + (k == 0 ? "A" : "B"), 7.5F,
-                k == 0 ? Camarografo.lado(YO).distancia(7.5F).altura(2.0F).mira(1.4F).suave(0.7F).rumboFijo()
-                        : Camarografo.tripode(v(0.5, -57.8, 48.5), YO, ELLA).mira(1.6F).suave(0.7F), true)
+                k == 0 ? Camarografo.lado(YO).distancia(5.5F).altura(1.8F).mira(1.5F).suave(0.7F).rumboFijo()
+                        : Camarografo.tripode(v(0.5, -58.2, 46.0), YO, ELLA).mira(1.7F).suave(0.7F), true)
                 .en(0.05F, () -> regaloEn(v(1.0, -46.0, 40.0)))
                 .en(0.2F, () -> {
                     Supplier<Entity> r = () -> cerca(RegaloCayendo.class, v(1, -55, 40));
@@ -306,10 +308,10 @@ final class VideoGloton {
             limpiarCielo(t);
             sinActores();
             p1En(t, v(0.5, -60, -21.5), 180F);
-            trineoPor(v(0.5, -60, -22), q == 0 ? -0.6 : 0.9, 62 + 27);
         }, 2500, k -> toma("T-08" + (k == 0 ? "A" : "B"), 8F,
-                k == 0 ? Camarografo.tripode(v(15.5, -40.0, 2.5), () -> cerca(TrineoSanta.class, v(0.5, -40, -22))).mira(-1.2F).suave(1.1F)
-                        : Grabadora.mover(v(-14.5, -38.5, 3.5), v(-10.5, -40.5, -2.5), v(0.5, -54.5, -22.5), v(0.5, -51, -22.5), 8F), false));
+                k == 0 ? Grabadora.mover(v(14.5, -43.0, -3.5), v(12.0, -44.0, -7.0), v(0.5, -51.5, -22.0), v(0.5, -50.5, -22.0), 8F)
+                        : Grabadora.mover(v(-13.5, -42.5, -4.5), v(-11.0, -43.5, -8.0), v(0.5, -51.5, -22.0), v(0.5, -50.5, -22.0), 8F), false)
+                .en(0.15F, () -> trineoPor(v(0.5, -60, -22), k == 0 ? 0.0 : Math.PI, 46, 14)));
 
         // T-09 · en la mañana, de frente: P1 y P2 llegan al pino; los regalos están solo del lado de P1
         ab(t, "T-09", q -> {
@@ -322,13 +324,13 @@ final class VideoGloton {
             p1En(t, v(0.5, -60, -15.0), 180F);
             p2En(v(0.5, -60, -13.4), 180F);
         }, 3500, k -> toma("T-09" + (k == 0 ? "A" : "B"), 8F,
-                k == 0 ? Camarografo.tripode(v(-0.2, -57.0, -25.0), YO, ELLA).mira(1.15F).suave(0.9F)
-                        : Camarografo.tripode(v(2.0, -57.4, -24.6), YO, ELLA).mira(1.1F).suave(0.9F), true)
+                (k == 0 ? Camarografo.tripode(v(-2.5, -58.2, -18.6), YO, ELLA).mira(1.0F)
+                        : Camarografo.tripode(v(2.4, -58.6, -19.2), YO, ELLA).mira(1.0F)).suave(0.9F).limites(CUARTO_MIN, CUARTO_MAX), true)
                 .en(0.2F, () -> {
-                    Protagonista.get().caminar(v(0.5, -60, -19.5)).caminar(v(-0.6, -60, -21.6)).mirar(Vec3.atCenterOf(REGALOS_P1_1))
-                            .esperar(0.4F).gesto(Gestos.FESTEJAR);
-                    P2[0].caminar(v(0.5, -60, -19.0)).caminar(v(-4.3, -60, -21.4)).mirar(v(-4.5, -60, -24.0)).esperar(0.6F)
-                            .mirar(Vec3.atCenterOf(REGALOS_P1_1)).esperar(0.5F).gesto(Gestos.TRISTE);
+                    Protagonista.get().caminar(v(0.5, -60, -19.3)).caminar(v(-0.4, -60, -21.9)).mirar(v(-0.5, -59.6, -23.5))
+                            .esperar(0.6F).mirarCamara().gesto(Gestos.FESTEJAR);
+                    P2[0].caminar(v(0.5, -60, -19.0)).caminar(v(-1.0, -60, -20.8)).caminar(v(-4.4, -60, -22.0))
+                            .mirar(v(-4.3, -60, -23.4)).esperar(0.6F).mirar(v(-0.5, -59.6, -23.5)).esperar(0.5F).gesto(Gestos.TRISTE);
                 }));
 
         // T-10 · de cerca: P1 abre su regalo (luz y confeti) mientras P2 mira
@@ -336,11 +338,11 @@ final class VideoGloton {
             limpiarCielo(t);
             sinActores();
             regalosP1(t);
-            p1En(t, v(-0.9, -60, -21.2), 197F);
-            p2En(v(-3.9, -60, -20.9), -150F);
+            p1En(t, v(-0.4, -60, -21.9), 180F);
+            p2En(v(-2.2, -60, -20.4), 180F);
         }, 2500, k -> toma("T-10" + (k == 0 ? "A" : "B"), 7F,
-                k == 0 ? Camarografo.tripode(v(1.3, -58.0, -24.4), YO, ELLA).mira(0.9F).suave(0.9F)
-                        : Camarografo.hombro(YO).lado(-0.75F).distancia(2.4F).altura(1.95F).mira(0.6F).adelante(1.2F).suave(0.6F).rumboFijo(), true)
+                k == 0 ? Camarografo.tripode(v(1.4, -58.3, -24.9), YO, ELLA).mira(0.9F).suave(0.9F).limites(CUARTO_MIN, CUARTO_MAX)
+                        : Camarografo.hombro(YO).lado(-0.75F).distancia(2.2F).altura(1.9F).mira(0.5F).adelante(1.0F).suave(0.6F).rumboFijo(), true)
                 .en(0.2F, () -> {
                     Protagonista.get().mirar(Vec3.atCenterOf(REGALOS_P1_1)).agacharse(true);
                     P2[0].mirar(Vec3.atCenterOf(REGALOS_P1_1));
@@ -361,12 +363,12 @@ final class VideoGloton {
             t.cmd("gamemode survival @a");
             t.cmd("effect give @a minecraft:resistance 60 4 true");
             Pieles.ponerJugador(P2_PIEL);
-            p1En(t, v(0.5, -60, 31.5), 180F);
+            p1En(t, v(0.5, -60, 14.5), 180F);
         }, 2500, k -> toma("T-11" + (k == 0 ? "A" : "B"), 7F,
-                Camarografo.detras(YO).angulo(k == 0 ? 26 : -32).distancia(k == 0 ? 8F : 7F).altura(k == 0 ? 3.2F : 2.4F).mira(1.4F)
-                        .adelante(0.5F).suave(0.8F).rumboFijo(), true)
-                .en(0.2F, () -> Protagonista.get().ir(v(0.5, -60, 9.5), 3.0F))
-                .en(3.6F, () -> Prueba.sv(sp -> {
+                Camarografo.detras(YO).angulo(k == 0 ? 8 : -12).distancia(k == 0 ? 9F : 8F).altura(k == 0 ? 6F : 4.5F).mira(1.0F)
+                        .suave(0.8F).rumboFijo(), true)
+                .en(0.2F, () -> Protagonista.get().ir(v(0.5, -60, 4.0), 1.6F))
+                .en(3.4F, () -> Prueba.sv(sp -> {
                     Vec3 atras = sp.position().add(0, 0, 4.6);
                     Krampus.llamar(sp.serverLevel(), atras, sp);
                     Navidad.LOGGER.info("NAVIDAD_GRABAR krampus atrás de P2 en {}", atras);
@@ -405,8 +407,12 @@ final class VideoGloton {
             float pt = Minecraft.getInstance().getFrameTime();
             Vec3 c = kr.getPosition(pt);
             Vec3 ojo = c.add(0, kr.getBbHeight() * 0.86, 0);
+            // enfrente de su cara: hacia donde ve su cabeza (suave), así aunque voltee la cámara lo sigue viendo de frente
+            Vec3 cara = Vec3.directionFromRotation(0, net.minecraft.util.Mth.rotLerp(pt, kr.yHeadRotO, kr.yHeadRot));
             if (hacia[0] == null || s <= 0.01F) {
-                hacia[0] = Minecraft.getInstance().player.position().subtract(c).multiply(1, 0, 1).normalize();
+                hacia[0] = cara;
+            } else {
+                hacia[0] = hacia[0].add(cara.subtract(hacia[0]).scale(0.08)).normalize();
             }
             double d = (k == 0 ? 3.0 : 2.6) - s * 0.12;
             return new Grabadora.Vista(ojo.add(hacia[0].scale(d)).add(0, k == 0 ? -0.1 : -0.9, 0), ojo.add(0, -0.15, 0));
@@ -415,8 +421,8 @@ final class VideoGloton {
 
     /** La cámara dentro de la casa para T-06 y T-07 (A: esquina de la ventana, B: atrás de la barra), siguiendo a quien entra. */
     private static Grabadora.Camara camaraCasa(int k, Supplier<Entity> quien) {
-        return k == 0 ? Camarografo.tripode(v(-4.6, -57.3, -19.1), quien).mira(1.05F).suave(0.9F)
-                : Camarografo.tripode(v(5.2, -57.2, -25.3), quien).mira(1.0F).suave(0.9F);
+        return (k == 0 ? Camarografo.tripode(v(-4.4, -57.4, -19.3), quien).mira(1.05F)
+                : Camarografo.tripode(v(5.2, -57.2, -25.3), quien).mira(1.0F)).suave(0.9F).limites(CUARTO_MIN, CUARTO_MAX);
     }
 
     /** Sin trineos, regalos cayendo ni cosas sueltas. */
@@ -428,11 +434,11 @@ final class VideoGloton {
     }
 
     /** El trineo de Santa pasando por encima de un punto (sin avisos): sale a {@code dist} bloques en la dirección {@code ang}. */
-    private static void trineoPor(Vec3 centro, double ang, double dist) {
+    private static void trineoPor(Vec3 centro, double ang, double dist, double alto) {
         Prueba.sv(sp -> {
             ServerLevel l = sp.serverLevel();
             Vec3 dir = new Vec3(Math.cos(ang), 0, Math.sin(ang));
-            Vec3 desde = centro.add(dir.scale(-dist)).add(0, 22, 0);
+            Vec3 desde = centro.add(dir.scale(-dist)).add(0, alto, 0);
             TrineoSanta tr = ModRegistry.TRINEO.get().create(l);
             if (tr == null) {
                 return;
@@ -483,6 +489,9 @@ final class VideoGloton {
         Prueba.sv(sp -> {
             var l = sp.serverLevel();
             String yo = sp.getGameProfile().getName();
+            for (BlockPos b : new BlockPos[]{REGALOS_P1_1, REGALOS_P1_2, REGALOS_P1_3}) {
+                l.setBlock(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+            }
             com.navidad.bloque.CajaRegalo.poner(l, REGALOS_P1_1, Direction.SOUTH, new ItemStack(Items.DIAMOND, 3), "Santa", yo, 0);
             com.navidad.bloque.CajaRegalo.poner(l, REGALOS_P1_2, Direction.EAST, new ItemStack(Items.EMERALD, 5), "Santa", yo, 2);
             com.navidad.bloque.CajaRegalo.poner(l, REGALOS_P1_3, Direction.SOUTH, new ItemStack(Items.GOLD_INGOT, 4), "Santa", yo, 3);
