@@ -132,9 +132,9 @@ final class PruebaGran {
             t.cmd("gamemode creative @a");
             t.cmd("time set 6000");
             t.cmd("kill @e[type=!player]");
-            t.cmd("setblock -6 -60 -6 minecraft:spruce_fence");
-            t.cmd("setblock -6 -59 -6 minecraft:spruce_fence");
-            t.cmd("summon navidad:buho -5.5 -57.4 -5.5 {Rotation:[200f,0f]}");
+            t.cmd("setblock -6 -60 -6 minecraft:stripped_spruce_log");
+            t.cmd("setblock -6 -59 -6 minecraft:stripped_spruce_log");
+            t.cmd("summon navidad:buho -5.5 -58 -5.5 {Rotation:[200f,0f]}");
             t.cmd("summon navidad:foca 6.5 -60 -5.5 {NoAI:1b,Rotation:[180f,0f]}");
             t.cmd("summon navidad:foca 8.5 -60 -4.5 {NoAI:1b,Rotation:[160f,0f]}");
             t.cmd("summon navidad:pinguino 3.5 -60 -5.5 {NoAI:1b,Rotation:[180f,0f]}");
@@ -145,9 +145,9 @@ final class PruebaGran {
             var b = primero(com.navidad.entidad.Buho.class);
             t.check(b != null && b.durmiendo(), "el búho duerme de día" + (b == null ? " (no hay búho)" : ""));
         });
-        t.photo("buho_duerme", 300, () -> t.lookFrom(-3.9, -58.2, -7.9, -5.5, -57.1, -5.5));
+        t.photo("buho_duerme", 300, () -> t.lookFrom(-4.6, -59.4, -7.3, -5.5, -57.5, -5.5));
         t.add("aplauden", 100, () -> todos(com.navidad.entidad.Foca.class, (f, sp) -> f.aplaudir()));
-        t.photo("foca_aplaude", 330, () -> t.lookFrom(7.2, -59.4, -9.0, 7.5, -59.7, -5.0));
+        t.photo("foca_aplaude", 330, () -> t.lookFrom(7.1, -60.3, -7.6, 7.4, -59.7, -5.0));
         t.photo("foca_aplaude_2", 120, () -> {
         });
         t.add("aplaudió?", 1500, () -> t.check(com.navidad.entidad.Foca.aplausos >= 2, "las focas aplauden (" + com.navidad.entidad.Foca.aplausos + ")"));
@@ -156,9 +156,10 @@ final class PruebaGran {
             f.mobInteract(sp, net.minecraft.world.InteractionHand.MAIN_HAND);
         }));
         t.add("rueda", 100, () -> todos(com.navidad.entidad.Foca.class, (f, sp) -> f.gesto("roll")));
-        t.photo("foca_rueda", 520, () -> t.lookFrom(7.2, -59.4, -9.0, 7.5, -59.7, -5.0));
-        t.add("aletea", 1200, () -> todos(com.navidad.entidad.Pinguino.class, (p, sp) -> p.gesto("happy")));
-        t.photo("pinguino_aletea", 150, () -> t.lookFrom(3.5, -59.3, -8.6, 3.5, -59.4, -5.5));
+        t.photo("foca_rueda", 520, () -> t.lookFrom(7.1, -60.3, -7.6, 7.4, -59.7, -5.0));
+        t.add("antes de aletear", 1200, () -> t.lookFrom(3.5, -60.2, -8.0, 3.5, -59.4, -5.5));
+        t.add("aletea", 100, () -> todos(com.navidad.entidad.Pinguino.class, (p, sp) -> p.gesto("happy")));
+        t.photo("pinguino_aletea", 180, () -> t.lookFrom(3.5, -60.2, -8.0, 3.5, -59.4, -5.5));
         // de noche: el búho se despierta, vuela y, si es tuyo, vigila
         t.add("de noche", 2500, () -> {
             t.cmd("time set 18000");
@@ -170,10 +171,19 @@ final class PruebaGran {
             var b = primero(com.navidad.entidad.Buho.class);
             t.check(b != null && !b.durmiendo(), "de noche el búho está despierto");
         });
-        t.photo("buho_vuela", 300, () -> {
-            var b = primero(com.navidad.entidad.Buho.class);
+        t.photo("buho_posado_noche", 300, () -> t.lookFrom(-4.6, -59.4, -7.3, -5.5, -57.5, -5.5));
+        // uno que vuela: sale en el aire, de noche
+        t.add("búho en el aire", 700, () -> t.cmd("summon navidad:buho 0.5 -52 -6.5 {Rotation:[90f,0f]}"));
+        t.photo("buho_vuela", 200, () -> {
+            // el que va más alto (el que acaba de salir en el aire)
+            com.navidad.entidad.Buho b = null;
+            for (var e : Minecraft.getInstance().level.entitiesForRendering()) {
+                if (e instanceof com.navidad.entidad.Buho o && (b == null || o.getY() > b.getY())) {
+                    b = o;
+                }
+            }
             if (b != null) {
-                t.lookFrom(b.getX() + 3.5, b.getY() - 0.4, b.getZ() + 3.5, b.getX(), b.getY() + 0.4, b.getZ());
+                t.lookFrom(b.getX() + 2.6, b.getY() - 1.0, b.getZ() + 2.2, b.getX(), b.getY() + 0.4, b.getZ());
             }
         });
         t.add("domar búho", 300, () -> todos(com.navidad.entidad.Buho.class, (b, sp) -> b.domar(sp)));
@@ -246,6 +256,7 @@ final class PruebaGran {
     static void krampus(ClientTest.Script t) {
         t.add("krampus: arena", 2500, () -> {
             t.cmd("gamemode spectator @a");
+            t.cmd("effect give @a minecraft:night_vision 9999 0 true");
             t.cmd("time set 16000");
             t.cmd("kill @e[type=!player]");
             t.cmd("tp @a 0.5 -58 22.5 180 10");

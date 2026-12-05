@@ -37,7 +37,20 @@ public final class NieveCliente {
             return;
         }
         int copos = temp < 0.3F ? 6 : temp < 0.7F ? 3 : 2;
+        // en Nochebuena nieva más (también en lo templado) y entre los copos bajan chispitas doradas
+        boolean nochebuena = com.navidad.Ciclo.cliente.nochebuena();
+        if (nochebuena) {
+            copos = copos * 2 + 2;
+        }
         RandomSource r = mc.level.random;
+        if (nochebuena && r.nextInt(3) == 0) {
+            double x = mc.player.getX() + (r.nextDouble() - 0.5) * 22, y = mc.player.getEyeY() + 2 + r.nextDouble() * 6;
+            double z = mc.player.getZ() + (r.nextDouble() - 0.5) * 22;
+            if (mc.level.canSeeSky(BlockPos.containing(x, y, z))) {
+                com.axeliscore.fx.client.Brillos.add(com.axeliscore.fx.client.Brillos.CHISPA, x, y, z, (r.nextDouble() - 0.5) * 0.01, -0.025, (r.nextDouble() - 0.5) * 0.01,
+                        0xFFE6A0, 0xFFB040, 0.09F, 0.05F, 90 + r.nextInt(60), 0F, 1F, 1F);
+            }
+        }
         double px = mc.player.getX(), py = mc.player.getEyeY(), pz = mc.player.getZ();
         for (int i = 0; i < copos; i++) {
             double x = px + (r.nextDouble() - 0.5) * 28, y = py + 4 + r.nextDouble() * 10, z = pz + (r.nextDouble() - 0.5) * 28;

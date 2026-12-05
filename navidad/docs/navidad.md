@@ -1,7 +1,7 @@
 # Navidad de Axelis
 
 Una Navidad enorme para Minecraft 1.20.1 (Forge 47.4.10), hecha para **jugar en Survival**: Santa pasa solo con su trineo y te avienta
-regalos en paracaídas, decoras **tu propio pino** colgándole adornos y entre más bonito esté mejores regalos te deja cada mañana, un
+regalos en paracaídas, decoras **tu propio pino** colgándole adornos y entre más bonito esté mejores regalos te deja en cada Nochebuena, un
 **Libro de Navidad** te va dando tareas que te dan adornos, hay pingüinos y renitos que puedes hacer tuyos, un **lanzanieves** con tanque
 en la espalda, un **cascanueces guardián** que cuida tu árbol, un duende ladrón, un puesto de árboles con su vendedor, un duende viajero...
 y además decoraciones, posadas con piñatas, comida navideña, renos que se montan, muñecos de nieve malvados, el Krampus de jefe,
@@ -9,13 +9,32 @@ villancicos y la aldea de Santa.
 
 Usa Axelis Core (va dentro del jar).
 
+## El ciclo navideño: Nochebuena cada pocos días
+
+La Navidad **se repite cada cierto tiempo** (no depende de la fecha): por defecto hay una **Nochebuena cada 4 días del juego** (unos 80
+minutos de juego; la primera, pasado mañana). Así los regalos se esperan y el mod se puede jugar todo el año.
+
+- **Cada amanecer** la barra de acción dice cuántas noches faltan ("❄ Faltan 2 noches para Nochebuena"); el Libro también lo dice
+  arriba a la derecha.
+- **Al atardecer del día de Nochebuena**: título grande, cascabeles y campanas. Esa noche el cielo se llena de **aurora boreal** (tres
+  cortinas verdes y moradas que se mueven), sale la **estrella de Navidad** y caen **estrellas fugaces**; nieva más (también en lo
+  templado) y bajan **chispitas doradas** entre los copos.
+- Esa noche **Santa cruza el cielo** (dos o tres veces por persona, espaciadas) con su trineo: la nariz de Rudolph brilla roja, el farol
+  alumbra y deja una **estela de luz dorada**. Los regalos bajan en paracaídas **con su propia luz**.
+- **A medianoche** Santa llena los calcetines, se come las galletas y deja regalos bajo **tu árbol**.
+- **A la mañana siguiente**: "¡Feliz Navidad!" con confeti (y el logro).
+- **A la mitad del ciclo** está la **Noche del Krampus** para los que se portaron mal.
+- Nada se entrega dos veces: aunque cambies la hora con `/time set`, cada Nochebuena tiene su número.
+- `/navidad ciclo` dice cómo va; `/navidad ciclo dias <1..30>` cambia cada cuántos días hay Nochebuena; `/navidad nochebuena` hace que
+  hoy sea Nochebuena (y que ya atardezca), para verla o grabarla.
+
 ## En Survival, sin comandos
 
 Todo esto pasa solo mientras juegas:
 
 - **La primera vez que entras**, Santa te da la bienvenida y te manda tu **Pino de Navidad** para decorar, unas esferas y tu **Libro de
   Navidad** (a los que ya jugaban antes también les llega el libro).
-- **Santa pasa una vez al día** (en Nochebuena, tres), cuando estás afuera. Primero baja un **aviso animado** arriba de la pantalla
+- **Santa pasa en Nochebuena** (dos o tres veces esa noche), cuando estás afuera. Primero baja un **aviso animado** arriba de la pantalla
   ("¡Santa Claus se acerca!", a cuántos bloques viene y una **flecha dorada** que señala hacia dónde mirar). Se oyen los cascabeles, el
   trineo **baja la velocidad encima de ti**, Santa **se ríe** ("¡JO, JO, JO!" grande en la pantalla, con las letras brincando y confeti),
   te **saluda con la mano** y **saca regalos de su costal y te los avienta**: bajan en paracaídas y al tocar el suelo quedan como una caja
@@ -39,7 +58,7 @@ Todo esto pasa solo mientras juegas:
   estrella polar 15), **+1 por cada adorno distinto**, y **los adornos navideños de tu casa** cerca del árbol suman hasta 25. Niveles:
   Arbolito (0), Adornado (10), Bonito (25), Precioso (45), Espectacular (70) y Legendario (100). Al subir de nivel hay fiesta (título,
   confeti y sonido).
-- **Cada mañana** Santa te deja regalos debajo **según el nivel**: 1 sencillo al principio y hasta 3 o 4 con más raros y épicos; desde
+- **Cada Nochebuena, a medianoche,** Santa te deja regalos debajo **según el nivel**: 1 sencillo al principio y hasta 3 o 4 con más raros y épicos; desde
   "Bonito" a veces un **adorno**, desde "Espectacular" siempre uno. El 25 de diciembre, uno épico de más. Si lastimaste aldeanos, gólems,
   gatos o renos: carbón. Si ya hay 4 regalos sin abrir, espera a que los abras.
 - **18 adornos** con modelo 3D: esferas roja, azul nevada y dorada, bastoncito, moño (comunes); campanita, copo de nieve, galletita de
@@ -50,11 +69,13 @@ Todo esto pasa solo mientras juegas:
 
 ### El Libro de Navidad
 
-Clic derecho para abrirlo: un libro con cintas de colores. **Cuatro capítulos** (Preparativos, Espíritu de invierno, La magia de Santa y
-Nochebuena) con **seis tareas** de survival cada uno (poner tu pino, colgar adornos, cortar abetos, adornar tu casa, tomar algo
+Clic derecho para abrirlo: un libro con cintas de colores. **Cinco capítulos** (Preparativos, Espíritu de invierno, La magia de Santa,
+Nochebuena y **Bajo la aurora**) con **seis tareas** de survival cada uno (poner tu pino, colgar adornos, cortar abetos, adornar tu casa, tomar algo
 calientito, visitar a Don Abeto, hacer tuyo un pingüino, armar un gólem de nieve, pescar, hacer un ángel de nieve, lanzar bolas de nieve,
 hacer tuyo un renito, atrapar un regalo en el aire, abrir regalos, galletas para Santa, la carta, el calcetín, atrapar al duende ladrón,
-llevar tu árbol a "Bonito" y a "Espectacular", 12 adornos distintos, vencer muñecos malvados, encontrar a Ramiro y vencer a Krampus).
+llevar tu árbol a "Bonito" y a "Espectacular", 12 adornos distintos, vencer muñecos malvados, encontrar a Ramiro y vencer a Krampus;
+y en "Bajo la aurora": despertar en Navidad, hacer tuyo un búho nival, hacer aplaudir a una foca 3 veces, vivir 3 Nochebuenas, vencer al
+Krampus con un amigo y vencerlo 2 veces; su premio: un lingote de netherite, esferas de cristal y luces).
 Cuando una tarea queda lista te sale un aviso; en el libro aprietas **Reclamar** (cae un sello de cera, saltan chispas y los premios vuelan
 a tu inventario). Al terminar un capítulo, su premio grande: **la estrella**, **el lanzanieves**, **el ángel** y **la estrella polar de
 cristal**. La cinta **Mi árbol** muestra tu árbol de verdad girando en 3D, su nivel, sus puntos y qué regalos da cada nivel. Si lo pierdes:
@@ -85,7 +106,14 @@ su figura para volverlo a poner; se cura solo.
   vez** y se rinde (o tu cascanueces lo atrapa).
 - **Pingüinos** (en la nieve y costas heladas, en grupitos con bebés): con **pescado** a veces se hacen tuyos (bufanda y gorrito de Santa).
   Te siguen, se sientan con un clic con la mano vacía (de noche se duermen), nadan rapidísimo y en hielo o nieve **se avientan de panza**.
-  A veces te traen un pescado.
+  A veces te traen un pescado. Cuando están felices **aletean**.
+- **Búho nival** (bosques y llanuras nevadas): blanco con motitas negras y ojos amarillos. **De día duerme** posado (esponjado, con la
+  cabeza de lado) y **de noche vuela** y ulula; voltea la cabeza casi para atrás. Con **conejo o pollo crudo** a veces se hace tuyo: te
+  sigue volando, se posa donde le digas (clic con la mano vacía) y de noche es tu **vigía**: a los monstruos que se acercan (20 bloques)
+  les da **brillo** para que los veas a través de las paredes, y ulula para avisarte.
+- **Foca bebé** (playas nevadas, ríos y mares helados): una bolita de pelo blanco con ojazos. Se arrastra a saltitos, nada rapidísimo,
+  se da vueltas para jugar y de noche se duerme. Si le das **pescado aplaude** (¡plap, plap!) y una vez al día cada foca puede
+  **regalarte una cajita**.
 - **Renito de nariz roja**: un reno bebé con manchitas y nariz que brilla. Con zanahorias a veces se hace tuyo, con una **zanahoria
   dorada** siempre; entonces lleva collar con cascabel y de noche su nariz deja una estelita de brillos.
 - **Puesto de árboles de Navidad** (praderas, bosques, taigas y nieve) con **Don Abeto**: vende el Pino de Navidad, adornos, luces,
@@ -95,7 +123,7 @@ su figura para volverlo a poner; se cura solo.
   farolito, ollita y banderín) y, como toda la gente de Navidad, su nombre en un **listón rojo con acebo** en lugar del letrerito negro.
 - **Los aldeanos** venden galletas, bastones, pavo, gorros, suéteres y el calendario de Adviento; el comerciante errante, adornos y a
   veces una esfera de cristal para tu árbol.
-- La **nieve que cae** depende del lugar. Y lo de siempre: calcetines que Santa llena, galletas y leche para Santa, carta a Santa, pinos
+- La **nieve que cae** depende del lugar (en Nochebuena, más). Y lo de siempre: calcetines que Santa llena, galletas y leche para Santa, carta a Santa, pinos
   adornados y casitas de duende en la nieve, gorros en los mobs.
 
 ## La temporada
@@ -108,7 +136,7 @@ van con la fecha de verdad.
 - Al entrar: "Faltan N días para Navidad" (desde 30 días antes); el 24 avisa que es Nochebuena.
 - **25 de diciembre**: al entrar, Santa deja una caja de regalo envuelta a tu nombre con un premio épico.
 - **6 de enero**: rosca de Reyes. Al comerla, a veces sale el muñequito (y te toca invitar los tamales).
-- **Una vez al día**: el trineo de Santa cruza el cielo y suelta regalos en paracaídas (en Nochebuena, tres veces).
+- **En cada Nochebuena del ciclo**: el trineo de Santa cruza el cielo y suelta regalos en paracaídas (ver "El ciclo navideño").
 - Muñecos de nieve malvados (de noche, en la nieve) y hombres de jengibre (de día, en praderas y bosques) solo salen solos en temporada.
 
 ## Cosas
@@ -178,16 +206,15 @@ poquito de regeneración (una vez por minuto por pareja).
 
 ## Calcetines de Santa
 
-Los **calcetines navideños** (rojo, verde y de rayas) se cuelgan en la pared. En temporada, Santa los llena cada noche: clic derecho y
-sacas lo de hoy (dulces, bastones de caramelo, galletas o fruta, y a veces un adorno para tu árbol). Una vez por día del juego (o cada 20 horas
-de verdad si el tiempo está detenido). Si desde la última vez lastimaste aldeanos, gólems, gatos o renos... solo hay carbón. Agachado,
+Los **calcetines navideños** (rojo, verde y de rayas) se cuelgan en la pared. En temporada, Santa los llena **en cada Nochebuena, a
+medianoche**: clic derecho y sacas lo que dejó (dulces, bastones de caramelo, galletas o fruta, y a veces un adorno para tu árbol). Si desde la última vez lastimaste aldeanos, gólems, gatos o renos... solo hay carbón. Agachado,
 el clic derecho pone bloques normales junto al calcetín.
 
 ## Galletas y leche para Santa
 
-En temporada, pon el adorno de **galletas y leche para Santa** (de la caja de adornos). Esa noche, Santa pasa: se come las galletas (queda
-el plato con migajas y una notita) y te deja junto una **caja de regalo a tu nombre** (algo raro, y a veces épico). Si duermes, en la mañana
-ya pasó. Una vez por noche por persona; si el tiempo está detenido, llega a la media hora.
+En temporada, pon el adorno de **galletas y leche para Santa** (de la caja de adornos). En la próxima **Nochebuena, a medianoche**, Santa
+pasa: se come las galletas (queda el plato con migajas y una notita) y te deja junto una **caja de regalo a tu nombre** (algo raro, y a
+veces épico). Una vez por Nochebuena por persona.
 
 ## Carta a Santa
 
@@ -227,29 +254,37 @@ esmeraldas y, con suerte, patines, un trineo, un gorro de duende, un calendario 
 
 ## Criaturas
 
-- **Pingüino** y **renito de nariz roja** (mascotas): ver arriba. Huevos generadores en la pestaña creativa.
+- **Pingüino**, **renito de nariz roja**, **búho nival** y **foca bebé**: ver arriba. Huevos generadores en la pestaña creativa.
 - **Duende ladrón**: ver arriba. Nunca muere ni lastima: se rinde al primer golpe.
 
 - **Muñeco de nieve malvado**: avienta bolas de nieve que congelan. Suelta nieve, carbón, dulces y a veces la campana del Krampus.
 - **Reno**: con 3 zanahorias (o manzanas, trigo) se hace tu amigo; con la mano vacía lo montas. Corre rápido, salta alto y de noche en
   temporada cae despacito, como si volara.
 - **Hombre de jengibre**: corre y se burla. Si lo alcanzas, suelta galletas.
-- **Krampus** (jefe, 400 de vida, modelo hecho a mano: encorvado, peludo, patas de cabra, cuernos enormes, lengua larga, cadena con
-  cascabeles, saco en la espalda y vara de abedul). Da miedo de verdad: se oyen sus cadenas y pezuñas, y trae niebla. Tres fases:
+- **Krampus** (jefe **nivel netherite**: hecho para pelear entre dos o más con armadura de netherite). Mide más de 5 bloques; 1000 de
+  vida con una persona y 450 más por cada otra que pelee; armadura 14 y dureza 8; parte de cada golpe **atraviesa la armadura**. Modelo
+  hecho a mano: encorvado, peludo, patas de cabra, cuernos enormes, lengua larga, cadena con cascabeles, saco en la espalda y vara de
+  abedul. Llega con un título de cine ("KRAMPUS · El castigo de Navidad"), rayos rojos y temblor. Da miedo de verdad: se oyen sus cadenas
+  y pezuñas, y trae niebla. Ataques nuevos: **embestida** (una franja roja en el piso y se lanza galopando; si choca con un muro se
+  aturde), **lluvia de carbón** (círculos naranjas y bolas de fuego que caen del cielo sobre todos), **cadenas del infierno** (líneas
+  moradas que salen de él y luego brotan cadenas del suelo que aturden) y **salto sísmico** (cae donde estás y manda dos ondas por el
+  suelo: brinca para esquivarlas). Cuatro fases:
   - **La visita** (100 a 65 %): varazos (tres golpes en cono), la **cadena con gancho** (avisa con una línea morada: hazte a un lado;
     si te agarra te jala hacia él), pisotón (salta), carbones encendidos y un rugido que llama **krampusillos**.
   - **¡Al saco!** (65 a 30 %): se enfurece (ojos rojos). Brinca y **te mete en su saco** (dos a la vez): vas en su espalda viendo
     desde adentro del costal; cada segundo te aprieta. Sales **machacando la tecla de saltar** (12 veces) o si tus amigos **le pegan
     al saco por la espalda** (se rompe: te suelta, se aturde y se le caen regalos). Si nadie hace nada, a los 9 segundos te avienta.
     También gira con la cadena y avienta cascabeles malditos que persiguen.
-  - **Apagón** (30 a 0 %): todo se oscurece (un golpe de oscuridad y niebla negra) y, si no hay, pone cuatro **faroles de Nochebuena**.
+  - **Apagón** (30 a 12 %): todo se oscurece (un golpe de oscuridad y niebla negra) y, si no hay, pone cuatro **faroles de Nochebuena**.
     Lejos de la luz está **oculto**: es una sombra negra con los ojos rojos brillando, se oyen sus cascabeles y casi no le haces
     daño (40 %). Cerca de un farol
     encendido se le ve y le haces más daño (125 %). Aparece detrás de alguien (**emboscada**) y va a **apagar los faroles de un soplido**;
     vuélvelos a encender con clic derecho (si lo enciendes junto a él, se deslumbra). La **campanita de Santa** lo revela y lo aturde.
+  - **¡Desatado!** (12 a 0 %): explota en brasas, se le encienden los cuernos y ya no se esconde: más rápido y más fuerte, con todos
+    sus ataques (embestida, lluvia, cadenas, salto, giro, carbones y agarre).
   - Pegarle **por la espalda** en cualquier fase le rompe el saco (suelta regalos; tarda 25 segundos en tener saco otra vez).
   - Al vencerlo revienta el saco con **todos los regalos que robaron los krampusillos**, y cada quien recibe 2 regalos épicos y una
-    pieza de su botín; además suelta su cuerno y diamantes. Si vino de visita (o con la campana o el altar) y amanece al aire libre, o si
+    pieza de su botín; además suelta su cuerno y diamantes. Al morir: explosión dorada, rayos y destello. Si vino de visita (o con la campana o el altar) y amanece al aire libre, o si
     se queda solo, se va riéndose.
 - **Krampusillo**: diablito de cabra (16 de vida). Viene con el Krampus, en la Noche del Krampus o a robarse los regalos de tu árbol:
   se lleva una caja y huye riéndose. Si lo matas suelta el regalo; si se escapa, el regalo se va al saco del Krampus. Araña a la gente,
@@ -292,8 +327,9 @@ Hay una **pestaña de logros navideños** (tecla L): galleta de jengibre, gorro 
 abrir un regalo, el calcetín, las galletas para Santa, romper una piñata, el muñequito de la rosca, las 12 uvas, un ángel de nieve, el
 abrazo bajo el muérdago, patinar, bajar la colina con cronómetro, romper el récord, hacerte amigo de un reno,
 vencer al Krampus, poner el pesebre, encontrar una casita de duende, un regalo caído del cielo, los regalos bajo tu árbol, atrapar al
-duende ladrón, hacerte amigo de un pingüino y de un renito, encontrar un puesto de árboles y al duende viajero, escapar del saco del
-Krampus, romperle el saco, sobrevivir a la Noche del Krampus, atrapar un krampusillo y encontrar su guarida (33 en total). Los textos y archivos salen de `herramientas/logros.py`.
+duende ladrón, hacerte amigo de un pingüino, de un renito y de un búho nival, hacer aplaudir a una foca, vivir una Nochebuena, encontrar un puesto de
+árboles y al duende viajero, escapar del saco del Krampus, romperle el saco, vencerlo con un amigo, sobrevivir a la Noche del Krampus,
+atrapar un krampusillo y encontrar su guarida (37 en total). Los textos y archivos salen de `herramientas/logros.py`.
 
 ## Comandos (operadores)
 
@@ -310,7 +346,10 @@ Krampus, romperle el saco, sobrevivir a la Noche del Krampus, atrapar un krampus
 | `/navidad posada` | Posada: piñata, palo y venda para todos, la canción y confeti |
 | `/navidad intercambio` | Amigo secreto: a cada quien le llega en secreto a quién le regala |
 | `/navidad trineo` | Mandar el trineo de Santa sobre ti (con sus regalos en paracaídas) |
-| `/navidad arbol` | Que Santa pase ya por todos los árboles (regalos de la mañana) |
+| `/navidad arbol` | Que Santa pase ya por todos los árboles (los regalos de Nochebuena) |
+| `/navidad ciclo` | Cómo va el ciclo: cada cuántos días hay Nochebuena y cuántas noches faltan |
+| `/navidad ciclo dias <1..30>` | Cambiar cada cuántos días del juego hay Nochebuena (por defecto 4) |
+| `/navidad nochebuena` | Que hoy sea Nochebuena (y que ya atardezca): aurora, estrella, Santa, y regalos a medianoche |
 | `/navidad ladron` | Mandar ya al duende ladrón a tu árbol (si tiene regalos sin abrir) |
 | `/navidad viajero` | Que llegue ya el duende viajero |
 | `/navidad krampus` | Llamar al Krampus |

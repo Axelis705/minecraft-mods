@@ -1193,6 +1193,10 @@ public class Krampus extends Jefe {
                 break;
             }
         }
+        // si está peleando con algo (un gólem, una mascota) tampoco se va
+        if (!alguien && getTarget() != null && getTarget().isAlive() && getTarget().distanceTo(this) < 64) {
+            alguien = true;
+        }
         sinNadie = alguien ? 0 : sinNadie + 20;
         long hora = sl.getDayTime() % 24000L;
         boolean dia = hora > 300 && hora < 12500;
