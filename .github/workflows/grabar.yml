@@ -20,6 +20,9 @@ on:
       piso:
         description: 'Bloque de arriba del mundo plano'
         default: 'snow_block'
+      tomas:
+        description: 'Solo estas tomas (separadas por coma; vacío = todas)'
+        default: ''
 
 jobs:
   grabar:
@@ -103,6 +106,7 @@ jobs:
                   client {
                       property 'axcore.autotest', '${{ github.event.inputs.escenario }}'
                       property 'axcore.grabar', 'si'
+                      property 'axcore.tomas', '${{ github.event.inputs.tomas }}'
                       args '--quickPlaySingleplayer', 'prueba', '--width', '1920', '--height', '1080'
                   }
               }

@@ -31,6 +31,11 @@ public final class Toasts {
     private Toasts() {
     }
 
+    /** Quita los avisos que se ven ahora (la grabadora de videos lo usa para tomas limpias). */
+    public static void limpiar() {
+        LIST.clear();
+    }
+
     public static void add(Item icon, Component title, Component text, int color) {
         synchronized (LIST) {
             LIST.add(new T(icon, title, text, color));

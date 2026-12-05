@@ -39,6 +39,11 @@ final class VideoNavidad {
     }
 
     static void grabar(ClientTest.Script t, Toma toma) {
+        if (!Grabadora.quiere(toma.nombre)) {
+            t.add("sin grabar " + toma.nombre, 50, () -> {
+            });
+            return;
+        }
         t.add("grabar " + toma.nombre, 100, () -> Grabadora.grabar(toma));
         t.waitFor("grabó " + toma.nombre, 40 * 60 * 1000L, () -> !Grabadora.ocupada());
     }
@@ -156,7 +161,7 @@ final class VideoNavidad {
             t.cmd("tp @a 0.5 -60 38.5 0 0");
         });
         t.add("viene", 50, () -> Prueba.sv(sp -> com.navidad.Fiestas.trineoDesde(sp.serverLevel(), sp, 0, 70)));
-        grabar(t, new Toma("1-00", 12F, Grabadora.mover(v(-2.5, -59.2, 74), v(3.5, -59.0, 72), v(-4, -45, 30), v(6, -44, 30), 12F)));
+        grabar(t, new Toma("1-00", 12F, Grabadora.mover(v(-2.5, -59.3, 63), v(2.5, -59.1, 61.5), v(-3, -46, 30), v(4, -45.5, 30), 12F)));
         t.add("soltar 3", 300, Grabadora::soltar);
 
         // 1-03 · el trineo con los 8 renos, de cerca (la cámara va a su lado) · 1-04 · un regalo en paracaídas que se atrapa en el aire
@@ -249,11 +254,12 @@ final class VideoNavidad {
         // 1-07 · a la mañana siguiente: "¡Feliz Navidad!" con confeti, frente al pino gigante de la plaza
         t.add("mañana", 3000, () -> {
             t.cmd("time set 23600");
+            t.cmd("clear @a");
             t.cmd("gamerule doDaylightCycle true");
             t.cmd("tp @a 0.5 -60 17.5 180 -12");
         });
         grabar(t, new Toma("1-07", 8F, Grabadora.mover(v(0.5, -58.4, 17.5), v(0.5, -58.3, 16.2), v(0.5, -52.5, 0.5), v(0.5, -52, 0.5), 8F))
-                .primeraPersona().conTextos()
+                .primeraPersona().conTextos().sinAvisos()
                 .en(1.0F, () -> Prueba.sv(com.navidad.Ciclo::felizNavidad)));
         t.add("soltar 7", 300, Grabadora::soltar);
         t.add("fin video 1", 500, () -> t.cmd("gamerule doDaylightCycle false"));

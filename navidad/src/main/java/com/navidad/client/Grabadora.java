@@ -70,7 +70,7 @@ public final class Grabadora {
         final String nombre;
         final float seg;
         final Camara cam;
-        boolean primera, textos, calentar = true;
+        boolean primera, textos, calentar = true, sinAvisos;
         final List<Object[]> eventos = new ArrayList<>();
 
         Toma(String nombre, float seg, Camara cam) {
@@ -88,6 +88,12 @@ public final class Grabadora {
         /** Que se vean los títulos y los mensajes de la barra (lo demás de la interfaz no). */
         public Toma conTextos() {
             textos = true;
+            return this;
+        }
+
+        /** Sin los avisos del Core (tareas cumplidas, regalos) encima de la toma. */
+        public Toma sinAvisos() {
+            sinAvisos = true;
             return this;
         }
 
@@ -164,6 +170,14 @@ public final class Grabadora {
         });
         MinecraftForge.EVENT_BUS.addListener(Grabadora::sonido);
         Navidad.LOGGER.info("NAVIDAD_GRABAR lista (30 cuadros por segundo)");
+    }
+
+    /** Las tomas que se quieren ({@code -Daxcore.tomas=1-00,1-07}); vacío = todas. */
+    private static final java.util.Set<String> SOLO = new java.util.HashSet<>(java.util.Arrays.asList(
+            System.getProperty("axcore.tomas", "").replace(" ", "").split(",")));
+
+    public static boolean quiere(String nombre) {
+        return SOLO.isEmpty() || SOLO.contains("") && SOLO.size() == 1 || SOLO.contains(nombre);
     }
 
     /** ¿Está grabando (o terminando de guardar cuadros)? */
@@ -255,6 +269,9 @@ public final class Grabadora {
         if (e.phase == TickEvent.Phase.START) {
             // sin los avisos de logros de Minecraft (tapan la toma)
             mc.getToasts().clear();
+            if (toma.sinAvisos) {
+                com.axeliscore.ui.Toasts.limpiar();
+            }
             Object quiere = toma.primera ? mc.player : cam;
             if (mc.getCameraEntity() != quiere) {
                 mc.setCameraEntity((net.minecraft.world.entity.Entity) quiere);
