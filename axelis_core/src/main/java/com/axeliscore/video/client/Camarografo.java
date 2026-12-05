@@ -334,8 +334,9 @@ public final class Camarografo implements Grabadora.Camara {
         float d = mezcla(dist, distF, k), h = mezcla(alt, altF, k), am = mezcla(altMira, altMiraF, k);
         float an = mezcla(ang, angF, k) + giro * dura * k;
         if (e2 != null) {
-            // que quepan los dos: más lejos si están separados
-            d = Math.max(d, (float) e1.getPosition(pt).distanceTo(e2.getPosition(pt)) * 1.15F + 1.6F);
+            // que quepan los dos en la franja del centro (los videos se recortan a vertical, 9:16): más lejos si están separados
+            double sep = Math.hypot(e1.getX() - e2.getX(), e1.getZ() - e2.getZ());
+            d = Math.max(d, (float) ((sep * 0.5 + 0.45) / 0.3));
         }
         float rb = mundo ? 0 : rumbo;
         Vec3 frente = dir(rb), derecha = new Vec3(-frente.z, 0, frente.x);

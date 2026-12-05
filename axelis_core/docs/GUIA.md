@@ -417,11 +417,12 @@ Se puede apagar en la configuración del cliente (`mareo_pantalla`, `mareo_contr
   `viaje(...)` y `soltar()` toman la cámara con entrada y salida suaves (servidor: `Cine`).
 - `Asientos.sentar(jugador, pos, altura)` sienta al jugador en un bloque (taburetes, sillas); se levanta con Shift.
 
-## Grabar videos: tomas en tercera persona (`video/client/`, API 13, Core 1.9, solo 1.20.1)
+## Grabar videos: tomas en tercera persona (`video/client/`, API 14, Core 1.9.1, solo 1.20.1)
 Para las tomas de los videos de redes (las graba Claude en la nube con el flujo "Grabar tomas"; solo se graba, la edición es aparte).
 Todo vive en `video/client/` y solo existe en 1.20.1 (en 1.21.1 y 26.3 los archivos quedan vacíos: se graba en 1.20.1).
-- **Grabadora** (`-Daxcore.grabar=si`): detiene el reloj del juego y lo adelanta 1/30 s por cuadro, así el video sale fluido aunque la
-  computadora dibuje despacio. `Grabadora.grabar(script, new Grabadora.Toma("T-01", 8F, camara))` con `.conJugador()` (se ve el
+- **Grabadora** (`-Daxcore.grabar=si`): detiene el reloj del juego y lo adelanta un cuadro a la vez (60 por segundo; otro número con
+  `-Daxcore.fps=30`), así el video sale fluido aunque la computadora dibuje despacio. Todo lo planeado arranca y frena suave
+  (sin tirones: ni la velocidad ni la aceleración cambian de golpe). `Grabadora.grabar(script, new Grabadora.Toma("T-01", 8F, camara))` con `.conJugador()` (se ve el
   jugador propio), `.primeraPersona()`, `.conTextos()`, `.sinMano()`, `.sinAvisos()`, `.sinDestellos()` (sin fogonazos blancos),
   `.fov(50)`, `.seguida()` y `.en(seg, acción)`. Entre tomas el mundo queda detenido hasta `Grabadora.soltar()`. Con
   `-Daxcore.tomas=T-01,T-03` solo esas. Los sonidos se apuntan y `tools/grabar_audio.py` arma el audio.
@@ -431,6 +432,9 @@ Todo vive en `video/client/` y solo existe en 1.20.1 (en 1.21.1 y 26.3 los archi
   `lado`, `suave`, `suaveGiro`, `giro`, `mundo()`, `rumboFijo()`, `encuadre(-1..1)`, `temblor`, `hasta(dist, alto)`, `girarHasta`,
   `mirarHasta`, `durante`, `desde`, `sinChoques()`, `limites(min, max)` (solo sigue a la persona dentro de un cuarto: si sale, la
   cámara ve la puerta y no la pared). `tripode(lugar, uno, otro)` sigue a dos personas.
+  Como un camarógrafo de verdad: va un poquito atrás de la persona (`retraso(seg)`, 0.15 por defecto), no brinca cuando la persona
+  salta (`conSaltos()` si sí se quiere), las vueltas de `giro`/`orbita` arrancan y frenan suave (en total `grados/s × durante`) y los
+  planos que siguen a alguien traen un balanceo de mano casi invisible (`temblor(0.016)`; `temblor(0)` lo quita; los trípodes no).
 - **Pieles**: skins desde `<juego>/axelis_estudio/pieles/<Nombre>.png` (o una textura de un mod `"mod:textures/..."`); nota sola si
   son de brazos delgados. `Pieles.ponerJugador("Axelis705")` viste al jugador propio (en la nube es "Dev"); `-Daxcore.piel=Nombre`
   lo hace al entrar. En la nube (flujo "Grabar tomas") las skins salen de `tools/pieles/` (Axelis705, Odette y Rafa; Axelis dijo que
@@ -441,12 +445,21 @@ Todo vive en `video/client/` y solo existe en 1.20.1 (en 1.21.1 y 26.3 los archi
   `usarEn(bloque, cara)`, `usar()`, `atacar(entidad)`, `comando("...")`. `Protagonista.soltar()` le regresa el teclado.
 - **Papel** (lo que comparten actor y protagonista): `caminar`, `correr`, `ir`, `saltar(n)`, `correrYSaltar`, `esperar`, `esperarA`,
   `comer(cosa, seg)` (gesto, migajas, sonido y eructo), `mirar(punto|alguien)`, `mirarCamara`, `mirarAdelante`, `volteo`, `gesto`,
-  `pararGesto`, `golpear`, `agacharse`, `sostener`, `ponerEn`, `cortar`. Los que tardan esperan su turno; los demás son al instante.
+  `pararGesto`, `golpear`, `agacharse`, `sostener`, `puerta(lugar, abrir)` (abrir despacito o cerrar al salir), `ponerEn`, `cortar`.
+  Los que tardan esperan su turno; los demás son al instante.
+  Se mueven como jugadores de verdad (para que no parezca IA): buscan el camino con el buscador de los mobs (rodean muebles, suben
+  escalones y abren solas las puertas de madera que hay en el camino), aceleran y frenan poco a poco (también al `cortar`), dan las
+  vueltas en curva, siempre quedan a 1 bloque de los demás, voltean la cabeza en 0.3 a 0.5 s con un pulso leve, miran a los lados de
+  vez en cuando, no ven al suelo de más, y cada orden nueva tiene un tiempo de reacción desfasado 0.2 a 0.6 s del de los demás.
+  `exacto()` lo apaga (todo justo en el segundo pedido) y `natural()` lo regresa.
 - **Gestos** (`animations/gestos.animation.json`): saludar, saludar_dos, aplaudir, festejar, senalar, senalar_arriba, encogerse,
   asentir, negar, pensar, mirar_lados, sorpresa, triste, bailar, comer, atrapar, cargar. Se generan con `herramientas/gestos.py` y se
   revisan sin abrir el juego con `herramientas/ver_gestos.py [skin.png] [hoja.png] [gesto...]` (dibuja el modelo de jugador con la
   skin en varios momentos de cada gesto).
-- Prueba: escenario `axcore_video` (dos jugadores saludan, corren y saltan, grúa, y una foto de cada gesto).
+- Gestos cortos y sutiles (encogerse, festejar, sorpresa, saludar con los dos brazos, triste); la cabeza nunca queda viendo al suelo
+  o al cielo de más aunque se sume el gesto.
+- Prueba: escenario `axcore_video` (dos jugadores saludan, corren y saltan, grúa, entran a un cuarto por la puerta rodeando los
+  muebles, y una foto de cada gesto).
 
 ## Comandos de prueba
 

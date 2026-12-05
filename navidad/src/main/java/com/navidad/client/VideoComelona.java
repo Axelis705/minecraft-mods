@@ -48,7 +48,8 @@ import java.util.function.Supplier;
  * <ul>
  *     <li>{@code navidad_comelona_antes} (la llanura normal; flujo "Grabar tomas" con bioma plains, piso grass_block y naturaleza si):
  *     T-02v2.</li>
- *     <li>{@code navidad_comelona} (la aldea de Santa en el mundo nevado): T-04v2, T-05v2, T-06v2, T-07v2, T-09v2 y las nuevas T-13 a
+ *     <li>{@code navidad_comelona} (la aldea de Santa en el mundo nevado): T-04v2, T-05v2, T-06v2, T-07v2, T-09v2-P1 y -P2, y las
+ *     nuevas T-13 a
  *     T-19.</li>
  * </ul>
  */
@@ -166,10 +167,30 @@ final class VideoComelona {
         P2[0] = null;
     }
 
-    /** La puerta de la casa de Santa cerrada (como la pone la aldea). */
+    /**
+     * La puerta de la casa de Santa cerrada (como la pone la aldea). Se cierra en el servidor: con {@code setblock} no se puede (cada mitad
+     * copia si está abierta de la otra al ponerse).
+     */
     private static void puertaCerrada(ClientTest.Script t) {
-        t.cmd("setblock 0 -59 -17 minecraft:spruce_door[facing=south,hinge=left,half=upper,open=false]");
-        t.cmd("setblock 0 -60 -17 minecraft:spruce_door[facing=south,hinge=left,half=lower,open=false]");
+        Prueba.sv(sp -> {
+            ServerLevel l = sp.serverLevel();
+            var st = l.getBlockState(PUERTA);
+            if (st.getBlock() instanceof net.minecraft.world.level.block.DoorBlock d) {
+                d.setOpen(null, l, st, PUERTA, false);
+            } else {
+                var b = net.minecraft.world.level.block.Blocks.SPRUCE_DOOR.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.DoorBlock.FACING, Direction.SOUTH);
+                l.setBlock(PUERTA, b.setValue(net.minecraft.world.level.block.DoorBlock.HALF,
+                        net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER), 18);
+                l.setBlock(PUERTA.above(), b.setValue(net.minecraft.world.level.block.DoorBlock.HALF,
+                        net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER), 18);
+            }
+        });
+    }
+
+    /** Sin las cajas de regalo que cayeron en las tomas de antes (afuera, donde se graba). */
+    private static void sinCajas(ClientTest.Script t) {
+        t.cmd("fill -14 -60 28 14 -59 54 minecraft:air replace navidad:caja_regalo");
     }
 
     /** Un sonido en donde está alguien (lo toca el servidor, así suena en la toma). */
@@ -209,9 +230,9 @@ final class VideoComelona {
             float lado = k == 0 ? 1F : -1F;
             Supplier<Vec3[]> cam = () -> {
                 Vec3 p1 = VideoGloton.centro(0, 0.7), pino = VideoGloton.centro(0, -1.0);
-                Vec3 medio = p1.add(pino).scale(0.5).add(0, 1.75, 0);
-                return new Vec3[]{VideoGloton.centro(5.9 * lado, -2.75).add(0, k == 0 ? 1.95 : 2.45, 0),
-                        VideoGloton.centro(5.4 * lado, -2.5).add(0, k == 0 ? 1.9 : 2.35, 0), medio, medio.add(0, 0.05, 0)};
+                Vec3 medio = p1.scale(0.45).add(pino.scale(0.55)).add(0, 1.7, 0);
+                return new Vec3[]{VideoGloton.centro(4.7 * lado, -2.05).add(0, k == 0 ? 1.9 : 2.35, 0),
+                        VideoGloton.centro(4.4 * lado, -1.85).add(0, k == 0 ? 1.85 : 2.25, 0), medio, medio.add(0, 0.04, 0)};
             };
             return toma(ab("T-02v2", k), 7F, moverLuego(cam, 7F), true)
                     .en(0.3F, () -> Protagonista.get().volteo(200).mirarCamara())
@@ -233,9 +254,11 @@ final class VideoComelona {
     static void aldea(ClientTest.Script t) {
         VideoNavidad.set(t);
         t.add("hud", 200, () -> t.hud(false));
-        t.add("nada en la mano", 600, () -> {
+        t.add("nada en la mano y sin slimes", 600, () -> {
             t.cmd("item replace entity @p weapon.mainhand with minecraft:air");
             t.cmd("gamerule doMobSpawning false");
+            // (los slimes del mundo plano se parten al matarlos: en pacífico se van todos los monstruos)
+            t.cmd("difficulty peaceful");
         });
         t.add("nochebuena", 2500, () -> t.cmd("navidad nochebuena"));
         t.add("de noche", 5000, () -> t.cmd("time set 17500"));
@@ -285,12 +308,13 @@ final class VideoComelona {
             t.cmd("time set 17500");
             CieloNavidad.forzar = -1F;
             VideoGloton.limpiarCielo(t);
+            sinCajas(t);
             t.cmd("clear @a");
             p1En(t, REGALO.add(-7, 0, 0), -90F);
             p2En(REGALO.add(7, 0, 0), 90F);
         }, 1800, k -> toma(ab("T-05v2", k), 7.5F, k == 0
-                ? Camarografo.tripode(REGALO.add(0, 1.7, 7.1), YO, ELLA).mira(1.9F).suave(0.7F)
-                : Camarografo.tripode(REGALO.add(-0.3, 2.1, -7.0), YO, ELLA).mira(2.0F).suave(0.7F), true)
+                ? Camarografo.tripode(REGALO.add(0, 1.6, 5.4), YO, ELLA).mira(1.8F).suave(0.7F)
+                : Camarografo.tripode(REGALO.add(2.7, 1.1, 5.0), YO, ELLA).mira(1.9F).suave(0.7F), true)
                 .en(0F, () -> {
                     salto = false;
                     atrapo = false;
@@ -324,12 +348,13 @@ final class VideoComelona {
             CieloNavidad.forzar = -1F;
             VideoGloton.limpiarCielo(t);
             t.cmd("kill @e[type=minecraft:snowball]");
+            sinCajas(t);
             t.cmd("clear @a");
             t.cmd("item replace entity @p weapon.mainhand with navidad:caja_regalo");
             p1En(t, REGALO.add(-0.62, 0, 0), 90F);
             p2En(REGALO.add(0.68, 0, 0), 90F).mirar(YO);
         }, 1800, k -> toma(ab("T-17", k), 7F, k == 0
-                ? Camarografo.tripode(REGALO.add(-1.0, 1.65, 7.6), YO, ELLA).mira(1.3F).suave(0.7F)
+                ? Camarografo.tripode(REGALO.add(-1.0, 1.6, 5.6), YO, ELLA).mira(1.25F).suave(0.7F)
                 : Camarografo.hombro(ELLA).lado(0.95F).distancia(2.5F).altura(1.95F).mira(1.25F).adelante(3.2F).suave(0.6F).rumboFijo(), true)
                 .en(0.2F, () -> Protagonista.get().gesto(Gestos.CARGAR).ir(REGALO.add(-2.9, 0, 0), 1.5F))
                 .en(0.9F, () -> P2[0].sostener(new ItemStack(ModRegistry.LANZANIEVES.get())).golpear())
@@ -472,15 +497,16 @@ final class VideoComelona {
             puertaCerrada(t);
             t.cmd(VideoGloton.setAire(VideoNavidad.GALLETAS));
             t.cmd("item replace entity @p weapon.mainhand with navidad:galletas_leche");
-            p1En(t, v(0.5, -60, -13.6), 180F);
+            p1En(t, v(0.5, -60, -15.0), 180F);
         }, 2500, k -> toma(ab("T-06v2", k), 8F, camaraBarra(k, YO), true)
-                .en(0.3F, () -> Protagonista.get().caminar(v(3.4, -60, -21.5))
-                        .mirar(v(4.5, -59.05, -22.6)).esperar(0.3F).usarEn(VideoNavidad.GALLETAS.below(), Direction.UP)
-                        .comando("item replace entity @p weapon.mainhand with minecraft:air")
-                        .esperar(0.4F).mirar(v(4.3, -59.0, -22.45)).golpear().esperar(0.35F)
-                        .mirarAdelante().caminar(v(0.5, -60, -18.4)).caminar(v(0.5, -60, -15.3))
-                        .volteo(240).mirar(v(0.5, -59.0, -17.0)).esperar(0.2F).puerta(PUERTA, false).esperar(0.3F)
-                        .volteo(280).mirarAdelante().caminar(v(0.5, -60, -9.5))));
+                .en(0.1F, () -> Protagonista.get().caminar(v(3.4, -60, -21.5))
+                        .mirar(v(4.5, -59.05, -22.6)).esperar(0.25F).usarEn(VideoNavidad.GALLETAS.below(), Direction.UP)
+                        // (lo de la mano se quita después: si no, el servidor lo quita antes de ponerlas)
+                        .esperar(0.3F).comando("item replace entity @p weapon.mainhand with minecraft:air")
+                        .mirar(v(4.3, -59.0, -22.45)).golpear().esperar(0.3F)
+                        .mirarAdelante().caminar(v(0.5, -60, -18.4)).caminar(v(0.5, -60, -15.6))
+                        .volteo(260).mirar(v(0.5, -59.0, -17.0)).esperar(0.15F).puerta(PUERTA, false).esperar(0.25F)
+                        .volteo(280).mirarAdelante().caminar(v(0.5, -60, -10.5))));
 
         // T-07v2 · P2 abre la puerta despacito, se asoma, voltea a los lados, camina agachada hasta la barra, se come las galletas (migajas
         // y sonido), eructa y voltea a la cámara: "yo no fui"
@@ -493,33 +519,40 @@ final class VideoComelona {
             p1En(t, FUERA, 180F);
             p2En(v(0.5, -60, -15.85), 180F);
         }, 2500, k -> toma(ab("T-07v2", k), 8F, camaraBarra(k, ELLA), false)
-                .en(0.1F, () -> P2[0].esperar(0.1F).puerta(PUERTA, true).esperar(0.4F).ir(v(0.5, -60, -17.7), 2.0F)
-                        .mirar(v(-4.5, -59.3, -21.0)).esperar(0.4F).mirar(v(5.0, -59.3, -20.0)).esperar(0.4F)
+                .en(0.05F, () -> P2[0].puerta(PUERTA, true).esperar(0.4F).ir(v(0.5, -60, -17.7), 2.0F)
+                        .mirar(v(-4.5, -59.3, -21.0)).esperar(0.35F).mirar(v(5.0, -59.3, -20.0)).esperar(0.35F)
                         .agacharse(true).mirar(v(4.5, -59.1, -22.7)).ir(v(3.4, -60, -21.6), 6F)
                         .comer(new ItemStack(Items.COOKIE), 1.3F).hacer(VideoGloton::migajas).agacharse(false)
                         .esperar(0.15F).volteo(220).mirarCamara().esperar(0.3F).gesto(k == 0 ? Gestos.NEGAR : Gestos.ENCOGERSE)));
 
-        // T-09v2 · la mañana de los regalos: entran uno detrás del otro (con espacio); P1 llega a su pila y festeja; P2 llega a su lado vacío,
-        // mira los regalos de P1 y baja la cabeza. Cámara de frente desde la esquina (caben los dos al centro)
-        ab(t, "T-09v2", q -> {
-            t.cmd("time set 25000");
-            CieloNavidad.forzar = -1F;
-            VideoGloton.limpiarCielo(t);
-            sinActores();
-            puertaCerrada(t);
-            t.cmd("item replace entity @p weapon.mainhand with minecraft:air");
-            VideoGloton.regalosP1(t);
-            p1En(t, v(0.5, -60, -14.6), 180F);
-            p2En(v(0.5, -60, -12.6), 180F);
-        }, 3500, k -> toma(ab("T-09v2", k), 8F, (k == 0 ? Camarografo.tripode(v(4.6, -57.3, -25.4), YO, ELLA).mira(1.1F)
-                : Camarografo.tripode(v(4.2, -58.1, -24.9), YO, ELLA).mira(1.0F)).suave(0.9F)
-                .limites(VideoGloton.CUARTO_MIN, VideoGloton.CUARTO_MAX), true)
-                .en(0.2F, () -> {
-                    Protagonista.get().caminar(v(-0.4, -60, -21.9)).mirar(v(-0.5, -59.6, -23.6)).esperar(0.6F).volteo(220).mirarCamara()
-                            .esperar(0.15F).gesto(Gestos.FESTEJAR);
-                    P2[0].esperar(0.45F).caminar(v(-4.4, -60, -21.6)).mirar(v(-4.4, -60, -23.3)).esperar(0.5F)
-                            .mirar(v(-0.5, -59.6, -23.6)).esperar(0.6F).gesto(Gestos.TRISTE);
-                }));
+        // T-09v2 · la mañana de los regalos: entran uno detrás del otro (con espacio); los regalos solo del lado de P1. Desde enfrente no
+        // caben los dos en la franja del centro (el pino queda en medio), así que es una toma para cada uno:
+        // T-09v2-P1: cámara junto a su pila (entre el pino y la chimenea): llega, ve sus regalos, voltea a la cámara y festeja.
+        // T-09v2-P2: cámara en la esquina de su lado: llega a su lado vacío, mira los regalos de P1 y baja la cabeza.
+        for (int quien = 0; quien < 2; quien++) {
+            final boolean esP1 = quien == 0;
+            String num = esP1 ? "T-09v2-P1" : "T-09v2-P2";
+            ab(t, num, q -> {
+                t.cmd("time set 25000");
+                CieloNavidad.forzar = -1F;
+                VideoGloton.limpiarCielo(t);
+                sinActores();
+                puertaCerrada(t);
+                t.cmd("item replace entity @p weapon.mainhand with minecraft:air");
+                VideoGloton.regalosP1(t);
+                p1En(t, v(0.5, -60, -15.3), 180F);
+                p2En(v(0.5, -60, -13.3), 180F);
+            }, 3500, k -> toma(ab(num, k), 8F, (esP1
+                    ? Camarografo.tripode(k == 0 ? v(1.6, -58.35, -24.5) : v(2.4, -58.0, -24.6), YO).mira(1.1F)
+                    : Camarografo.tripode(k == 0 ? v(-4.7, -58.35, -25.2) : v(-4.1, -57.9, -25.3), ELLA).mira(1.05F))
+                    .suave(0.9F).limites(VideoGloton.CUARTO_MIN, VideoGloton.CUARTO_MAX), true)
+                    .en(0.1F, () -> {
+                        Protagonista.get().caminar(v(-0.4, -60, -21.9)).mirar(v(-0.5, -59.6, -23.6)).esperar(0.6F).volteo(220)
+                                .mirarCamara().esperar(0.15F).gesto(Gestos.FESTEJAR);
+                        P2[0].esperar(0.4F).caminar(v(-4.3, -60, -22.1)).mirar(v(-4.3, -60, -23.6)).esperar(0.5F)
+                                .mirar(v(-0.5, -59.6, -23.8)).esperar(0.6F).gesto(Gestos.TRISTE);
+                    }));
+        }
 
         // T-18 · la burla: en la mañana, frente al pino, P2 sin regalos; el hombre de jengibre llega y se burla de ella; P2 lo voltea a ver
         Supplier<Entity> jengibre = () -> VideoGloton.cerca(HombreJengibre.class, v(-3, -60, -21));
@@ -530,12 +563,12 @@ final class VideoComelona {
             VideoGloton.regalosP1(t);
             t.cmd("kill @e[type=navidad:hombre_jengibre]");
             p1En(t, FUERA, 180F);
-            p2En(v(-4.2, -60, -22.2), 0F).mirar(v(-3.6, -60.4, -20.6));
+            p2En(v(-4.2, -60, -21.4), 0F).mirar(v(-3.9, -60.2, -19.6));
             Prueba.sv(sp -> {
                 ServerLevel l = sp.serverLevel();
                 HombreJengibre hj = ModRegistry.HOMBRE_JENGIBRE.get().create(l);
                 if (hj != null) {
-                    hj.moveTo(2.5, -60, -19.5, 90F, 0F);
+                    hj.moveTo(1.5, -60, -20.5, 90F, 0F);
                     hj.setYHeadRot(90F);
                     hj.yBodyRot = 90F;
                     hj.setPersistenceRequired();
@@ -545,36 +578,37 @@ final class VideoComelona {
                     animal = hj;
                 }
             });
-        }, 2500, k -> toma(ab("T-18", k), 7F, (k == 0 ? Camarografo.tripode(v(-3.6, -58.5, -18.3), ELLA, jengibre)
-                : Camarografo.tripode(v(-1.0, -58.7, -18.6), ELLA, jengibre)).mira(0.9F).suave(0.8F)
+        }, 2500, k -> toma(ab("T-18", k), 7F, (k == 0 ? Camarografo.tripode(v(-3.5, -58.6, -17.9), ELLA, jengibre)
+                : Camarografo.tripode(v(-2.2, -58.9, -18.1), ELLA, jengibre)).mira(0.9F).suave(0.8F)
                 .limites(VideoGloton.CUARTO_MIN, VideoGloton.CUARTO_MAX), false)
                 .en(0.2F, () -> P2[0].gesto(Gestos.TRISTE))
-                .en(0.4F, () -> Prueba.sv(sp -> {
+                .en(0.35F, () -> Prueba.sv(sp -> {
                     if (animal instanceof HombreJengibre hj) {
-                        hj.getNavigation().moveTo(-2.9, -60, -21.7, 0.6);
+                        hj.getNavigation().moveTo(-3.0, -60, -21.1, 1.1);
                     }
                 }))
-                .en(2.4F, () -> jengibre("laugh", v(-4.2, -58.4, -22.2)))
+                .en(2.5F, () -> jengibre("laugh", v(-4.2, -58.4, -21.4)))
                 .en(3.0F, () -> P2[0].volteo(230).mirar(jengibre))
-                .en(4.3F, () -> jengibre("cheer", v(-4.2, -58.4, -22.2)))
+                .en(4.3F, () -> jengibre("cheer", v(-4.2, -58.4, -21.4)))
                 .en(5.2F, () -> P2[0].gesto(k == 0 ? Gestos.NEGAR : Gestos.ENCOGERSE)));
 
         // T-19 (opcional) · P1 con su pingüino (bufanda y gorrito), que le trae un pescado; P2 al fondo, triste
-        Supplier<Entity> pinguino = () -> VideoGloton.cerca(Pinguino.class, v(1.5, -60, 31.5));
+        Supplier<Entity> pinguino = () -> VideoGloton.cerca(Pinguino.class, v(1.5, -60, 45.5));
         ab(t, "T-19", q -> {
             t.cmd("time set 30000");
             CieloNavidad.forzar = -1F;
             VideoGloton.limpiarCielo(t);
             sinActores();
             t.cmd("kill @e[type=navidad:pinguino]");
+            sinCajas(t);
             t.cmd("clear @a");
-            p1En(t, v(0.5, -60, 30.5), 0F);
-            p2En(v(-1.0, -60, 26.9), 0F);
+            p1En(t, v(0.5, -60, 44.5), 0F);
+            p2En(v(-0.9, -60, 41.2), 0F);
             Prueba.sv(sp -> {
                 ServerLevel l = sp.serverLevel();
                 Pinguino pg = ModRegistry.PINGUINO.get().create(l);
                 if (pg != null) {
-                    pg.moveTo(5.5, -60, 34.5, 135F, 0F);
+                    pg.moveTo(5.5, -60, 48.5, 135F, 0F);
                     pg.setYHeadRot(135F);
                     pg.yBodyRot = 135F;
                     pg.tame(sp);
@@ -584,13 +618,13 @@ final class VideoComelona {
                     animal = pg;
                 }
             });
-        }, 2500, k -> toma(ab("T-19", k), 7F, Camarografo.tripode(k == 0 ? v(0.7, -58.6, 36.3) : v(2.8, -58.9, 35.7), YO, pinguino)
+        }, 2500, k -> toma(ab("T-19", k), 7F, Camarografo.tripode(k == 0 ? v(0.9, -58.6, 49.9) : v(2.6, -58.9, 49.4), YO, pinguino)
                 .mira(0.8F).suave(0.8F), true)
                 .en(0.2F, () -> P2[0].gesto(Gestos.TRISTE))
                 .en(0.4F, () -> Protagonista.get().volteo(200).mirar(pinguino))
                 .en(0.5F, () -> Prueba.sv(sp -> {
                     if (animal instanceof Pinguino pg) {
-                        pg.getNavigation().moveTo(1.4, -60, 31.6, 1.0);
+                        pg.getNavigation().moveTo(1.4, -60, 45.6, 1.0);
                     }
                 }))
                 .en(2.7F, VideoComelona::pescado)
@@ -605,7 +639,10 @@ final class VideoComelona {
     private static void jengibre(String accion, Vec3 ella) {
         Prueba.sv(sp -> {
             if (animal instanceof HombreJengibre hj) {
-                hj.getNavigation().stop();
+                // si ya llegó a su lado, se para a burlarse (si no, se burla caminando)
+                if (Math.hypot(ella.x - hj.getX(), ella.z - hj.getZ()) < 1.8) {
+                    hj.getNavigation().stop();
+                }
                 double dx = ella.x - hj.getX(), dz = ella.z - hj.getZ();
                 float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
                 hj.setYRot(yaw);
@@ -661,7 +698,7 @@ final class VideoComelona {
                 }
             });
         }, 2000, k -> toma(ab("T-13", k), 4F, Camarografo.lado(ping).angulo(k == 0 ? 90 : 62).distancia(k == 0 ? 3.3F : 4.2F)
-                .altura(k == 0 ? 0.45F : 0.9F).mira(0.35F).suave(0.35F).rumboFijo(), false)
+                .altura(k == 0 ? 0.45F : 0.9F).mira(0.35F).suave(0.25F).retraso(0.03F).rumboFijo(), false)
                 .en(0.25F, () -> Prueba.sv(sp -> {
                     if (animal instanceof Pinguino pg) {
                         pg.setTarget(sp);
@@ -706,8 +743,8 @@ final class VideoComelona {
                     animal = b;
                 }
             });
-        }, 2500, k -> toma(ab("T-15", k), 4F, Camarografo.lado(buho).angulo(k == 0 ? 90 : 118).distancia(k == 0 ? 4.2F : 5.4F)
-                .altura(k == 0 ? -0.7F : -1.7F).mira(0.35F).suave(0.35F).rumboFijo(), false)
+        }, 2500, k -> toma(ab("T-15", k), 4F, Camarografo.lado(buho).angulo(k == 0 ? 90 : 118).distancia(k == 0 ? 3.2F : 4.2F)
+                .altura(k == 0 ? -0.6F : -1.4F).mira(0.35F).suave(0.3F).retraso(0.05F).rumboFijo(), false)
                 .en(0F, () -> {
                     int[] n = {0};
                     cadaTickServidor = () -> volarBuho(n[0]++);
@@ -740,7 +777,7 @@ final class VideoComelona {
                 }
             });
         }, 3000, k -> toma(ab("T-16", k), 4F, k == 0
-                ? Camarografo.lado(YO).angulo(80).distancia(5.6F).altura(1.3F).mira(0.7F).suave(0.45F).rumboFijo()
+                ? Camarografo.lado(YO).angulo(80).distancia(4.4F).altura(1.7F).mira(1.0F).suave(0.4F).retraso(0.06F).rumboFijo()
                 : Camarografo.lado(YO).angulo(55).distancia(7.0F).altura(3.4F).mira(0.5F).suave(0.5F).rumboFijo(), true)
                 .en(0F, () -> {
                     int[] n = {0};

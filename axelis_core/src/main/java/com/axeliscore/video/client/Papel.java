@@ -465,10 +465,10 @@ public abstract class Papel<T extends Papel<T>> {
                 } else {
                     quieto = 0;
                 }
-                // escalón de un bloque en el camino: saltar
+                // escalón de un bloque entero en el camino (terreno): saltar como jugador (las escaleras y losas se suben caminando)
                 if (camino != null && idxCamino < camino.size() && enSuelo()) {
                     Vec3 sig = camino.get(idxCamino);
-                    if (sig.y > e.getY() + 0.7 && horizontal(pos, sig) < 1.4) {
+                    if (sig.y > e.getY() + 0.7 && horizontal(pos, sig) < 1.4 && Camino.hayQueSaltar(e.level(), sig)) {
                         saltarAhora = true;
                     }
                 }
