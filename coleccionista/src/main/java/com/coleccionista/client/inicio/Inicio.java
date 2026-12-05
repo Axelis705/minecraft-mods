@@ -33,15 +33,18 @@ import java.util.Properties;
  * Salir), su pausa sencilla ({@link PausaScreen}) y la interfaz siempre en tamaño 3.
  * <p>
  * Se configura con {@code config/coleccionista-inicio.properties} (lo escribe el launcher): {@code servidor} (la dirección a la que entra
- * "Jugar"), {@code nombre} y {@code activo} (false = el menú de siempre). El organizador tiene un atajo escondido, <b>Ctrl + Shift + O</b>
- * en cualquier menú: cambia entre los menús del evento y los de Minecraft (para entrar a un mundo, ver los mods, etc.).
+ * "Jugar"; vacío = {@link #SERVIDOR_EVENTO}), {@code nombre} y {@code activo} (false = el menú de siempre). Los jugadores nunca ven la
+ * lista de servidores. El organizador tiene un atajo escondido, <b>Ctrl + Shift + O</b> en cualquier menú: cambia entre los menús del
+ * evento y los de Minecraft (para entrar a un mundo, ver los mods, etc.).
  */
 public final class Inicio {
     private static final String MOD = Coleccionista.MODID;
     public static final int ESCALA = 3;
     private static final Path ARCHIVO = FMLPaths.CONFIGDIR.get().resolve("coleccionista-inicio.properties");
 
-    public static String servidor = "", nombre = "El Coleccionista";
+    /** El servidor del evento (exaroton): "Jugar" entra aquí si el archivo de configuración no dice otro. */
+    public static final String SERVIDOR_EVENTO = "Elcoleccionista.exaroton.me:39266";
+    public static String servidor = SERVIDOR_EVENTO, nombre = "El Coleccionista";
     public static boolean activo = true;
     /** Con el atajo del organizador: los menús de Minecraft de siempre (hasta que lo vuelva a apretar). */
     public static boolean organizador;
@@ -68,7 +71,8 @@ public final class Inicio {
             return;
         }
         Screen s = e.getNewScreen();
-        if (s instanceof TitleScreen) {
+        if (s instanceof TitleScreen || s instanceof net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen) {
+            // la lista de servidores tampoco: los jugadores solo entran con "Jugar" (al servidor del evento)
             e.setNewScreen(new InicioScreen());
         } else if (s instanceof PauseScreen && !InputConstantsF3.abajo()) {
             // (con F3 + Esc se pausa sin menú: eso se respeta)
@@ -118,6 +122,9 @@ public final class Inicio {
             }
         }
         servidor = p.getProperty("servidor", "").trim();
+        if (servidor.isEmpty()) {
+            servidor = SERVIDOR_EVENTO;
+        }
         nombre = p.getProperty("nombre", "El Coleccionista").trim();
         activo = !"false".equalsIgnoreCase(p.getProperty("activo", "true").trim());
         if (!Files.exists(ARCHIVO)) {

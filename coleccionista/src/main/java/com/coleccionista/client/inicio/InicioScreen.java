@@ -7,7 +7,6 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.client.resources.sounds.SoundInstance;
@@ -74,10 +73,9 @@ public class InicioScreen extends Screen {
         Inicio.leer();
         String dir = Inicio.servidor;
         if (dir.isEmpty() || !ServerAddress.isValidAddress(dir)) {
-            // todavía no hay servidor: se dice y se abre la lista de servidores de siempre
+            // todavía no hay servidor: solo se dice (nunca se abre la lista de servidores de Minecraft)
             aviso = Component.translatable(MOD + ".inicio.sin_servidor").getString();
             avisoHasta = System.currentTimeMillis() + 4000;
-            minecraft.setScreen(new JoinMultiplayerScreen(this));
             return;
         }
         ServerData sd = new ServerData(Inicio.nombre, dir, false);
