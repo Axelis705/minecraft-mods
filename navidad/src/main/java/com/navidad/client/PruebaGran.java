@@ -146,9 +146,12 @@ final class PruebaGran {
             t.check(b != null && b.durmiendo(), "el búho duerme de día" + (b == null ? " (no hay búho)" : ""));
         });
         t.photo("buho_duerme", 300, () -> t.lookFrom(-4.6, -59.4, -7.3, -5.5, -57.5, -5.5));
-        t.add("aplauden", 100, () -> todos(com.navidad.entidad.Foca.class, (f, sp) -> f.aplaudir()));
-        t.photo("foca_aplaude", 330, () -> t.lookFrom(7.1, -60.3, -7.6, 7.4, -59.7, -5.0));
-        t.photo("foca_aplaude_2", 120, () -> {
+        // (la animación empieza cuando se ve: primero la cámara, luego el aplauso)
+        t.add("ver focas", 600, () -> t.lookFrom(7.1, -60.3, -7.6, 7.4, -59.7, -5.0));
+        t.add("aplauden", 250, () -> todos(com.navidad.entidad.Foca.class, (f, sp) -> f.aplaudir()));
+        t.photo("foca_aplaude", 60, () -> {
+        });
+        t.photo("foca_aplaude_2", 100, () -> {
         });
         t.add("aplaudió?", 1500, () -> t.check(com.navidad.entidad.Foca.aplausos >= 2, "las focas aplauden (" + com.navidad.entidad.Foca.aplausos + ")"));
         t.add("pescado a la foca", 400, () -> todos(com.navidad.entidad.Foca.class, (f, sp) -> {
@@ -158,8 +161,9 @@ final class PruebaGran {
         t.add("rueda", 100, () -> todos(com.navidad.entidad.Foca.class, (f, sp) -> f.gesto("roll")));
         t.photo("foca_rueda", 520, () -> t.lookFrom(7.1, -60.3, -7.6, 7.4, -59.7, -5.0));
         t.add("antes de aletear", 1200, () -> t.lookFrom(3.5, -60.2, -8.0, 3.5, -59.4, -5.5));
-        t.add("aletea", 100, () -> todos(com.navidad.entidad.Pinguino.class, (p, sp) -> p.gesto("happy")));
-        t.photo("pinguino_aletea", 180, () -> t.lookFrom(3.5, -60.2, -8.0, 3.5, -59.4, -5.5));
+        t.add("aletea", 250, () -> todos(com.navidad.entidad.Pinguino.class, (p, sp) -> p.gesto("flap")));
+        t.photo("pinguino_aletea", 30, () -> {
+        });
         // de noche: el búho se despierta, vuela y, si es tuyo, vigila
         t.add("de noche", 2500, () -> {
             t.cmd("time set 18000");
