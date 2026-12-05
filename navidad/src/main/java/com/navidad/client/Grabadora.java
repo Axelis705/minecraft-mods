@@ -169,6 +169,12 @@ public final class Grabadora {
                 e.setCanceled(true);
             }
         });
+        // sin el contorno negro del bloque que se mira (con F1 tampoco sale)
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.RenderHighlightEvent.Block e) -> {
+            if (grabando) {
+                e.setCanceled(true);
+            }
+        });
         MinecraftForge.EVENT_BUS.addListener((RenderNameTagEvent e) -> {
             if (grabando) {
                 e.setResult(Event.Result.DENY);
