@@ -1,0 +1,8 @@
+T-13A 240 cuadros a 60 fps 5.9M
+T-13B 240 cuadros a 60 fps 5.6M
+T-14A 210 cuadros a 60 fps 3.5M
+T-14B 210 cuadros a 60 fps 4.0M
+T-18A 420 cuadros a 60 fps 15M
+T-18B 420 cuadros a 60 fps 14M
+T-19A 420 cuadros a 60 fps 9.0M
+T-19B 420 cuadros a 60 fps 7.9M
