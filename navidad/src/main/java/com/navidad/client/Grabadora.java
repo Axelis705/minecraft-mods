@@ -70,7 +70,7 @@ public final class Grabadora {
         final String nombre;
         final float seg;
         final Camara cam;
-        boolean primera, textos, calentar = true, sinAvisos;
+        boolean primera, textos, calentar = true, sinAvisos, sinMano;
         final List<Object[]> eventos = new ArrayList<>();
 
         Toma(String nombre, float seg, Camara cam) {
@@ -88,6 +88,12 @@ public final class Grabadora {
         /** Que se vean los títulos y los mensajes de la barra (lo demás de la interfaz no). */
         public Toma conTextos() {
             textos = true;
+            return this;
+        }
+
+        /** En primera persona, pero sin que se vea la mano. */
+        public Toma sinMano() {
+            sinMano = true;
             return this;
         }
 
@@ -154,7 +160,7 @@ public final class Grabadora {
             }
         });
         MinecraftForge.EVENT_BUS.addListener((RenderHandEvent e) -> {
-            if (grabando && toma != null && !toma.primera) {
+            if (grabando && toma != null && (!toma.primera || toma.sinMano)) {
                 e.setCanceled(true);
             }
         });

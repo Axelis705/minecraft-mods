@@ -255,11 +255,15 @@ final class VideoNavidad {
         t.add("mañana", 3000, () -> {
             t.cmd("time set 23600");
             t.cmd("clear @a");
+            t.cmd("kill @e[type=navidad:trineo_santa]");
+            t.cmd("kill @e[type=navidad:regalo_cayendo]");
+            SantaAviso.limpiar();
             t.cmd("gamerule doDaylightCycle true");
             t.cmd("tp @a 0.5 -60 17.5 180 -12");
         });
+        t.add("sin aviso de santa", 200, SantaAviso::limpiar);
         grabar(t, new Toma("1-07", 8F, Grabadora.mover(v(0.5, -58.4, 17.5), v(0.5, -58.3, 16.2), v(0.5, -52.5, 0.5), v(0.5, -52, 0.5), 8F))
-                .primeraPersona().conTextos().sinAvisos()
+                .primeraPersona().sinMano().conTextos().sinAvisos()
                 .en(1.0F, () -> Prueba.sv(com.navidad.Ciclo::felizNavidad)));
         t.add("soltar 7", 300, Grabadora::soltar);
         t.add("fin video 1", 500, () -> t.cmd("gamerule doDaylightCycle false"));

@@ -44,6 +44,13 @@ public final class SantaAviso {
     private SantaAviso() {
     }
 
+    /** Quita el aviso que se esté viendo (para grabar videos). */
+    public static void limpiar() {
+        fase = "";
+        jojoDesde = -1;
+        confeti.clear();
+    }
+
     public static void init() {
         ClientData.listen(TrineoSanta.AVISO, SantaAviso::recibir);
         Hud.add(SantaAviso::render);
