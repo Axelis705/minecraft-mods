@@ -186,6 +186,7 @@ public final class Grabadora {
     /** (Lo llama el Core al arrancar el cliente) Si se pidió grabar, toma el reloj del juego y escucha lo que hace falta. */
     public static void init() {
         ClientTest.scenario(VideoPrueba.ESCENARIO, VideoPrueba::escenario);
+        ClientTest.scenario(AndarPrueba.ESCENARIO, AndarPrueba::escenario);
         if (!ACTIVA || iniciada) {
             return;
         }

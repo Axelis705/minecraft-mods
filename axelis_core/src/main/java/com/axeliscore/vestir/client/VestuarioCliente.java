@@ -128,8 +128,17 @@ public final class VestuarioCliente {
                 desdeParte(ps, partes[i], piv[i], o[i], on[i]);
             }
         }
-        dibujar(l, id, e, delgado, o, on, ps, d, luz, overlay, alfa, primeraPersona);
+        // las piernas de este cuadro, para la tela (el muslo que va adelante empuja el faldón)
+        piernas = partes[4] != null && partes[5] != null ? new float[] {partes[4].xRot, partes[5].xRot} : null;
+        try {
+            dibujar(l, id, e, delgado, o, on, ps, d, luz, overlay, alfa, primeraPersona);
+        } finally {
+            piernas = null;
+        }
     }
+
+    /** El giro de las piernas del jugador que se está dibujando (para {@link TelaCliente}); null si no se sabe. */
+    private static float[] piernas;
 
     /** Dibuja lo que lleva un personaje del Core hecho con el modelo de persona (huesos head, body, right_arm...). */
     public static void dibujarEnGeo(UUID id, Entity e, Geo geo, GeoRenderer.Frame f, PoseStack ps, Draw d, int luz, int overlay) {
@@ -185,6 +194,9 @@ public final class VestuarioCliente {
             FRAMES.clear();
         }
         pose.reset();
+        if (!c.primeraPersona()) {
+            TelaCliente.aplicar(geo, pose, c.entidad(), piernas);
+        }
         Matrix4f[] base = new Matrix4f[geo.roots.length];
         Matrix3f[] baseN = new Matrix3f[geo.roots.length];
         boolean alguna = false;

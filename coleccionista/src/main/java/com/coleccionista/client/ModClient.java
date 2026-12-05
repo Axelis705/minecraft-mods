@@ -50,6 +50,8 @@ public final class ModClient {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent e) {
+        // todos caminan y corren con más naturalidad (torso, rebote, inclinación, saltos) y la ropa se mueve con ellos
+        com.axeliscore.anim.client.AndarCliente.activar(true);
         EventoCliente.init();
         EventoHud.init();
         EscenaAviso.init();

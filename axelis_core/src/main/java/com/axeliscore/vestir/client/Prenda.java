@@ -54,6 +54,8 @@ public final class Prenda {
     Decorador decorador;
     float inflar = 0.3F;
     boolean segundaCapa, primeraPersona = true, translucida;
+    /** Faldón (tipo piel): dónde termina la tela en la textura, cuánto mide y cuánto cuelga; alto 0 = sin faldón. */
+    float faldonFin, faldonAlto, faldonCuelga;
     final EnumSet<Parte> partes = EnumSet.allOf(Parte.class);
 
     private Prenda(ResourceLocation geo, ResourceLocation geoDelgado, ResourceLocation textura) {
@@ -120,6 +122,22 @@ public final class Prenda {
         return this;
     }
 
+    /**
+     * (Tipo piel) Un faldón que se mueve con el cuerpo ({@link TelaCliente}): el borde de abajo de la tela del torso, en cuatro pedazos
+     * (enfrente, atrás y los lados) colgados de arriba, un poco por fuera de la prenda. Al caminar y correr lo empujan los muslos y el
+     * aire, al saltar se levanta y al frenar se va hacia adelante.
+     *
+     * @param fin    píxeles desde abajo del torso donde termina la tela pintada (0 = hasta abajo; 3 = metida en un pantalón de 3 px)
+     * @param alto   cuánto mide el faldón (píxeles; toma esa franja de la textura, justo arriba de {@code fin})
+     * @param cuelga cuánto más abajo cuelga que donde está pintada (píxeles; así tapa un poco el pantalón, como camisa medio salida)
+     */
+    public Prenda faldon(float fin, float alto, float cuelga) {
+        this.faldonFin = fin;
+        this.faldonAlto = Math.max(0F, alto);
+        this.faldonCuelga = cuelga;
+        return this;
+    }
+
     /** No se dibuja en la mano de primera persona. */
     public Prenda sinPrimeraPersona() {
         this.primeraPersona = false;
@@ -155,8 +173,9 @@ public final class Prenda {
         for (Parte p : partes) {
             mascara |= 1 << p.ordinal();
         }
-        String k = inflar + "|" + segundaCapa + "|" + delgado + "|" + mascara;
-        return PIELES.computeIfAbsent(k, x -> GeoLoader.parse(pielJson(inflar, segundaCapa, delgado, partes)));
+        String k = inflar + "|" + segundaCapa + "|" + delgado + "|" + mascara + "|" + faldonFin + "|" + faldonAlto + "|" + faldonCuelga;
+        return PIELES.computeIfAbsent(k, x -> GeoLoader.parse(pielJson(inflar, segundaCapa, delgado, partes, faldonFin, faldonAlto,
+                faldonCuelga)));
     }
 
     private static final Map<String, Geo> PIELES = new HashMap<>();
@@ -180,6 +199,11 @@ public final class Prenda {
      * inflada, con las coordenadas de textura de una skin de 64x64.
      */
     static String pielJson(float inflar, boolean segunda, boolean delgado, EnumSet<Parte> partes) {
+        return pielJson(inflar, segunda, delgado, partes, 0F, 0F, 0F);
+    }
+
+    /** Lo mismo, con faldón ({@link #faldon}) si {@code alto > 0}. */
+    static String pielJson(float inflar, boolean segunda, boolean delgado, EnumSet<Parte> partes, float fin, float alto, float cuelga) {
         StringBuilder b = new StringBuilder();
         b.append("{\"format_version\":\"1.12.0\",\"minecraft:geometry\":[{\"description\":{\"identifier\":\"geometry.axelis_core.prenda\",")
                 .append("\"texture_width\":64,\"texture_height\":64},\"bones\":[");
@@ -217,8 +241,54 @@ public final class Prenda {
             }
             b.append("]}");
         }
+        if (alto > 0 && partes.contains(Parte.CUERPO)) {
+            b.append(faldones(inflar, fin, alto, cuelga));
+        }
         b.append("]}]}");
         return b.toString();
+    }
+
+    /**
+     * Los cuatro pedazos del faldón, hijos del cuerpo: tablitas de 0.2 px un poco por fuera de la prenda, colgadas de su borde de arriba
+     * (ahí está su punto de giro), con la franja de la textura del torso que les toca (enfrente, atrás, derecha e izquierda).
+     */
+    private static String faldones(float inflar, float fin, float alto, float cuelga) {
+        float grosor = 0.2F, sep = 0.05F;
+        float afuera = inflar + sep; // del cuerpo a la cara de adentro del faldón
+        float abajo = 12F + fin - cuelga, arriba = abajo + alto;
+        float fila = 32F - fin - alto; // dónde empieza su franja en la textura (64x64)
+        float zIn = 2F + afuera, zOut = zIn + grosor, xIn = 4F + afuera, xOut = xIn + grosor;
+        float medio = (zIn + zOut) / 2F, medioX = (xIn + xOut) / 2F;
+        StringBuilder b = new StringBuilder();
+        // enfrente y atrás: lo ancho del cuerpo (más lo que sobresalen los de los lados)
+        b.append(tabla("faldon_frente", new float[] {0, arriba, -medio}, new float[] {-xOut, abajo, -zOut}, new float[] {2 * xOut, alto, grosor},
+                "north", 20, fila, 8, alto, "south"));
+        b.append(tabla("faldon_atras", new float[] {0, arriba, medio}, new float[] {-xOut, abajo, zIn}, new float[] {2 * xOut, alto, grosor},
+                "south", 32, fila, 8, alto, "north"));
+        // los lados (la derecha de quien lo lleva es x negativo; en Blockbench su cara de afuera se llama "east")
+        b.append(tabla("faldon_der", new float[] {-medioX, arriba, 0}, new float[] {-xOut, abajo, -zIn}, new float[] {grosor, alto, 2 * zIn},
+                "east", 16, fila, 4, alto, "west"));
+        b.append(tabla("faldon_izq", new float[] {medioX, arriba, 0}, new float[] {xIn, abajo, -zIn}, new float[] {grosor, alto, 2 * zIn},
+                "west", 28, fila, 4, alto, "east"));
+        return b.toString();
+    }
+
+    /** Un pedazo de faldón: su cara de afuera y la de adentro con la misma franja; los bordes con una tirita de la orilla. */
+    private static String tabla(String nombre, float[] pivote, float[] origen, float[] tam, String fuera, float u, float fv, float w, float h,
+            String dentro) {
+        String franja = "{\"uv\":[" + u + "," + fv + "],\"uv_size\":[" + w + "," + h + "]}";
+        String orilla = "{\"uv\":[" + u + "," + (fv + h - 0.2F) + "],\"uv_size\":[" + w + ",0.2]}";
+        String lado = "{\"uv\":[" + u + "," + fv + "],\"uv_size\":[0.2," + h + "]}";
+        StringBuilder caras = new StringBuilder();
+        for (String c : new String[] {"north", "south", "east", "west"}) {
+            if (caras.length() > 0) {
+                caras.append(',');
+            }
+            caras.append('"').append(c).append("\":").append(c.equals(fuera) || c.equals(dentro) ? franja : lado);
+        }
+        caras.append(",\"up\":").append(orilla).append(",\"down\":").append(orilla);
+        return ",{\"name\":\"" + nombre + "\",\"parent\":\"cuerpo\",\"pivot\":" + v(pivote) + ",\"cubes\":[{\"origin\":" + v(origen)
+                + ",\"size\":" + v(tam) + ",\"uv\":{" + caras + "}}]}";
     }
 
     private static String cubo(float[] o, float[] s, int[] uv, float inf) {

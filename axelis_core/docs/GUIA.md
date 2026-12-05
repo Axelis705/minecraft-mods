@@ -360,6 +360,13 @@ VestuarioCliente.registrar(Ids.rl("mimod", "sombrero"), Prenda.modelo(Ids.rl("mi
 - Se ve sobre los jugadores (capa en los dos modelos), en la mano de primera persona (`sinPrimeraPersona()` lo apaga), en los
   personajes del Core (`PersonaRenderer`/`GeoEntityRenderer`) y donde un mod llame a `VestuarioCliente.dibujarJugador` (por ejemplo,
   un cuerpo en el suelo hecho con `PlayerModel`).
+- **Tela que se mueve (API 15, Core 1.10.0):** `Prenda.piel(...).faldon(fin, alto, cuelga)` agrega el borde de la tela del torso en
+  cuatro pedazos (enfrente, atrás, lados) colgados de arriba: `fin` = píxeles desde abajo del torso donde termina la tela pintada (3 si
+  va metida en un pantalón de 3 px), `alto` = cuánto mide, `cuelga` = cuánto más abajo cuelga (tapa un poco el pantalón). Se mueven
+  solos (`TelaCliente`): el muslo que va adelante empuja el de enfrente, el aire levanta el de atrás al correr y todos al caer, al frenar
+  se va hacia adelante, al dar vuelta se abren los lados, y rebotan antes de quedarse quietos. En un modelo de Blockbench: huesos
+  `faldon_frente/faldon_atras/faldon_der/faldon_izq` (o `tela_...`) colgados de su borde de arriba. `TelaCliente.activar(false)` los deja
+  quietos.
 - Se guarda con el mundo y les llega a todos al entrar. Probar: `/axeliscore vestir <quién> <prenda> [numero=07,otra=x]` y
   `/axeliscore desvestir <quién> [prenda]`. Muestras (solo en pruebas): `axelis_core:overol` y `axelis_core:sombrero`
   (`herramientas/prendas.py`).
@@ -416,6 +423,13 @@ Se puede apagar en la configuración del cliente (`mareo_pantalla`, `mareo_contr
 - `CamaraCine.orbitar(entidad, radio, altura, gradosPorSegundo, desde, segundos)`, `fija(desde, hacia, segundos)`,
   `viaje(...)` y `soltar()` toman la cámara con entrada y salida suaves (servidor: `Cine`).
 - `Asientos.sentar(jugador, pos, altura)` sienta al jugador en un bloque (taburetes, sillas); se levanta con Shift.
+- **Caminar y correr naturales (API 15, Core 1.10.0; 1.20.1 y 1.21.1):** `AndarCliente.activar(true)` en el cliente (o
+  `-Daxcore.andar=si`). Para todos los jugadores que se ven: zancada y braceo según la velocidad (corriendo más largos, brazos más
+  adelante y codos afuera), el torso gira un poco con cada paso, el cuerpo sube y baja, se inclina hacia adelante al correr y hacia
+  adentro en las vueltas, piernas y brazos en el aire al saltar y un "aplastón" al caer; todo entra y sale suave. No toca los brazos con
+  arco, ballesta, escudo, catalejo, etc.; nada montado, nadando, planeando o durmiendo; con un gesto de `PosesJugador` las piernas
+  siguen caminando debajo. El nombre sobre la cabeza no se inclina. La ropa del Vestuario lo sigue sola. Antes y después en video:
+  escenario `axcore_andar` del flujo "Grabar tomas".
 
 ## Grabar videos: tomas en tercera persona (`video/client/`, API 14, Core 1.9.1, solo 1.20.1)
 Para las tomas de los videos de redes (las graba Claude en la nube con el flujo "Grabar tomas"; solo se graba, la edición es aparte).

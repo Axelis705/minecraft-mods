@@ -60,6 +60,7 @@ public final class PosesJugadorCliente {
 
     public static void init() {
         pose();
+        AndarCliente.init();
         ClientData.listen(PosesJugador.KEY, t -> {
             int e = com.axeliscore.plat.Nbt.i(t, "e");
             String a = com.axeliscore.plat.Nbt.s(t, "anim");
@@ -164,6 +165,8 @@ public final class PosesJugadorCliente {
     }
 
     static void aplicar(HumanoidModel<?> m, int id, HumanoidArm brazo) {
+        // debajo del gesto, el caminar (si está prendido): las partes que el gesto no mueve siguen caminando
+        AndarCliente.aplicar(m, id, brazo);
         Activa a = ACTIVAS.get(id);
         if (a == null) {
             return;
@@ -305,6 +308,7 @@ public final class PosesJugadorCliente {
         // Minecraft nunca regresa a cero el ladeo de la cabeza (z) y el modelo es el mismo para todos los jugadores: sin esto el ladeo de
         // un gesto se iba sumando cuadro tras cuadro y se pasaba a los demás
         m.head.zRot = 0F;
+        AndarCliente.antes(e, ACTIVAS.containsKey(p.getId()));
         if (ACTIVAS.containsKey(p.getId())) {
             m.rightArmPose = pose();
             m.leftArmPose = pose();
@@ -332,6 +336,7 @@ public final class PosesJugadorCliente {
     }
 
     private static void despues(net.minecraftforge.client.event.RenderPlayerEvent.Post e) {
+        AndarCliente.despues(e);
         if (girado != null && girado == e.getEntity()) {
             e.getPoseStack().popPose();
             girado = null;

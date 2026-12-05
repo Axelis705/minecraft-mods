@@ -10,6 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 /**
  * (Cliente) Cómo se ve el uniforme de las piezas: textura tipo skin (sin cabeza: cada quien conserva su cara), una de seis variantes de
  * manchas según quién lo lleva, más gastado con cada prueba que sobrevive (4 niveles), y su número en la tela del pecho y de la espalda.
+ * El borde de la camisa va medio salido y se mueve con el cuerpo (faldón del Core).
  */
 public final class UniformeCliente {
     private static final int VARIANTES = 6, NIVELES = 4;
@@ -43,6 +44,8 @@ public final class UniformeCliente {
 
     public static void registrar() {
         Prenda p = Prenda.piel(ANCHO[0][0]).delgada(DELGADO[0][0]).sin(Prenda.Parte.CABEZA)
+                // el borde de la camisa medio salido del pantalón: se mueve al caminar, correr y saltar (Core 1.10.0)
+                .faldon(3F, 2.8F, 1.4F)
                 .textura(c -> {
                     int v = Math.floorMod(c.semilla(), VARIANTES);
                     int n = Math.min(NIVELES - 1, (c.datos().getInt("pruebas") + 1) / 2);
