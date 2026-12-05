@@ -41,7 +41,7 @@ public final class FxClient {
         r.y = y;
         r.z = z;
         r.color = argb;
-        r.start = System.currentTimeMillis();
+        r.start = com.axeliscore.plat.Reloj.ms();
         r.end = r.start + ticks * 50L;
         RAYITOS.add(r);
         if (RAYITOS.size() > 8) {
@@ -98,7 +98,7 @@ public final class FxClient {
     }
 
     public static void fx(int kind, int color, float strength, int ticks) {
-        long now = System.currentTimeMillis();
+        long now = com.axeliscore.plat.Reloj.ms();
         long end = now + ticks * 50L;
         switch (kind) {
             case Fx.SHAKE -> {
@@ -128,12 +128,12 @@ public final class FxClient {
         title = t;
         sub = s;
         titleColor = rgb | 0xFF000000;
-        titleStart = System.currentTimeMillis();
+        titleStart = com.axeliscore.plat.Reloj.ms();
         titleEnd = titleStart + ticks * 50L;
     }
 
     private static float currentShake() {
-        long now = System.currentTimeMillis();
+        long now = com.axeliscore.plat.Reloj.ms();
         if (now >= shakeEnd) {
             return 0;
         }
@@ -151,7 +151,7 @@ public final class FxClient {
         if (s <= 0.001F) {
             return null;
         }
-        long now = System.currentTimeMillis();
+        long now = com.axeliscore.plat.Reloj.ms();
         double t = (now - shakeStart) / 1000.0;
         double largo = Math.max(0.05, (shakeEnd - shakeStart) / 1000.0);
         double vel = 1.0 + 1.4 * Math.max(0, 1 - largo / 2.0);          // 1 (retumbo) .. 2.4 (golpe)
@@ -170,7 +170,7 @@ public final class FxClient {
     public static void render(G g, int w, int h) {
         com.axeliscore.ui.client.LookInfo.render(g, w, h);
         Hud.renderAll(g, w, h);
-        long now = System.currentTimeMillis();
+        long now = com.axeliscore.plat.Reloj.ms();
         rayos(g, w, h, now);
         if (now < vigEnd) {
             // orillas con degradado suave del color (entra rápido, late un poquito y se va despacio)

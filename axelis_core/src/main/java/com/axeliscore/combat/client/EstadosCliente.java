@@ -16,7 +16,7 @@ public final class EstadosCliente {
         public final Estado estado;
         public final int nivel, max;
         final int ticks;
-        final long llego = System.currentTimeMillis();
+        final long llego = com.axeliscore.plat.Reloj.ms();
 
         Visto(Estado estado, int ticks, int max, int nivel) {
             this.estado = estado;
@@ -27,7 +27,7 @@ public final class EstadosCliente {
 
         /** Ticks que le quedan (contando desde que llegó el aviso). */
         public float resta() {
-            return ticks - (System.currentTimeMillis() - llego) / 50F;
+            return ticks - (com.axeliscore.plat.Reloj.ms() - llego) / 50F;
         }
 
         /** Cuánto le queda (1 = recién puesto, 0 = se acaba). */

@@ -30,9 +30,9 @@ public final class MareoCliente {
         ClientData.listen(Mareo.KEY, t -> {
             String tipo = com.axeliscore.plat.Nbt.s(t, "tipo");
             switch (tipo) {
-                case "hipo" -> hipoMs = System.currentTimeMillis();
+                case "hipo" -> hipoMs = com.axeliscore.plat.Reloj.ms();
                 case "desmayo" -> {
-                    desmayoIni = System.currentTimeMillis();
+                    desmayoIni = com.axeliscore.plat.Reloj.ms();
                     desmayoFin = desmayoIni + com.axeliscore.plat.Nbt.i(t, "t") * 50L;
                 }
                 default -> objetivo = com.axeliscore.plat.Nbt.f(t, "n");
@@ -58,7 +58,7 @@ public final class MareoCliente {
 
     /** ¿Está desmayado ahora? */
     public static boolean desmayado() {
-        return System.currentTimeMillis() < desmayoFin;
+        return com.axeliscore.plat.Reloj.ms() < desmayoFin;
     }
 
     private static void opciones() {
@@ -71,12 +71,12 @@ public final class MareoCliente {
     }
 
     private static double seg() {
-        return (System.currentTimeMillis() % 3_600_000L) / 1000.0;
+        return (com.axeliscore.plat.Reloj.ms() % 3_600_000L) / 1000.0;
     }
 
     /** Cada cuadro: el nivel se acerca suave al pedido y la vista se va sola un poco. */
     private static void cuadro() {
-        long ahora = System.currentTimeMillis();
+        long ahora = com.axeliscore.plat.Reloj.ms();
         float dt = ultimoMs == 0 ? 0 : Math.min(0.1F, (ahora - ultimoMs) / 1000F);
         ultimoMs = ahora;
         opciones();
@@ -109,7 +109,7 @@ public final class MareoCliente {
     public static void camara(ViewportEvent.ComputeCameraAngles e) {
         cuadro();
         double t = seg();
-        long ahora = System.currentTimeMillis();
+        long ahora = com.axeliscore.plat.Reloj.ms();
         float n = nivel;
         if (n > 0.01F) {
             float roll = (float) (Math.sin(t * 0.9) * 0.75 + Math.sin(t * 2.3 + 1) * 0.25) * 14F * (float) Math.pow(n, 1.2);
@@ -205,7 +205,7 @@ public final class MareoCliente {
 
     /** Bordes oscuros que respiran y el negro del desmayo. */
     private static void hud(G g, int w, int h) {
-        long ahora = System.currentTimeMillis();
+        long ahora = com.axeliscore.plat.Reloj.ms();
         float n = nivel;
         if (n > 0.25F) {
             double t = seg();

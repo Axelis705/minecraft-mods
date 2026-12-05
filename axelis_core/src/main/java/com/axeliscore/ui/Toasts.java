@@ -15,7 +15,7 @@ public final class Toasts {
         final ItemStack icon;
         final Component title, text;
         final int color;
-        final long born = System.currentTimeMillis();
+        final long born = com.axeliscore.plat.Reloj.ms();
 
         T(Item icon, Component title, Component text, int color) {
             this.icon = icon == null || icon == Items.AIR ? ItemStack.EMPTY : new ItemStack(icon);
@@ -42,7 +42,7 @@ public final class Toasts {
     }
 
     public static void render(G g, int sw, int sh) {
-        long now = System.currentTimeMillis();
+        long now = com.axeliscore.plat.Reloj.ms();
         synchronized (LIST) {
             LIST.removeIf(t -> now - t.born > LIFE);
             int y = 8;

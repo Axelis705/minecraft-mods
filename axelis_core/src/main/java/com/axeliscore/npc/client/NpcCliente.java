@@ -187,7 +187,7 @@ public final class NpcCliente {
 
     private static void marcas(G g, int w, int h, Minecraft mc) {
         float pt = Proyeccion.partial();
-        long ms = System.currentTimeMillis();
+        long ms = com.axeliscore.plat.Reloj.ms();
         for (Npc n : mc.level.getEntitiesOfClass(Npc.class, mc.player.getBoundingBox().inflate(24))) {
             NpcDef d = n.def();
             if (d == null || n.isInvisible()) {

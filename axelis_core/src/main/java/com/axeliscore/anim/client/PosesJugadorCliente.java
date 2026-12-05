@@ -45,7 +45,7 @@ public final class PosesJugadorCliente {
             this.archivo = archivo;
             this.anim = anim;
             this.vel = vel;
-            this.inicio = System.currentTimeMillis();
+            this.inicio = com.axeliscore.plat.Reloj.ms();
         }
     }
 
@@ -102,7 +102,7 @@ public final class PosesJugadorCliente {
     public static void parar(int entidad) {
         Activa a = ACTIVAS.get(entidad);
         if (a != null && a.fin < 0) {
-            a.fin = System.currentTimeMillis();
+            a.fin = com.axeliscore.plat.Reloj.ms();
         }
     }
 
@@ -114,7 +114,7 @@ public final class PosesJugadorCliente {
     /** Segundos desde que empezó la animación de esa entidad (-1 si no hay). */
     public static float tiempo(int entidad) {
         Activa a = ACTIVAS.get(entidad);
-        return a == null ? -1 : (System.currentTimeMillis() - a.inicio) / 1000F * a.vel;
+        return a == null ? -1 : (com.axeliscore.plat.Reloj.ms() - a.inicio) / 1000F * a.vel;
     }
 
     /** Dibujar cosas pegadas al cuerpo de los jugadores (botellas que vuelan, chispas en la mano...). */
@@ -131,7 +131,7 @@ public final class PosesJugadorCliente {
     /** ¿Está escondida esa mano ahora? */
     public static boolean manoOculta(int entidad, boolean derecha) {
         long[] v = SIN_MANO.get(entidad);
-        return v != null && System.currentTimeMillis() < v[derecha ? 0 : 1];
+        return v != null && com.axeliscore.plat.Reloj.ms() < v[derecha ? 0 : 1];
     }
 
     /** Para objetos con su propia extensión de cliente: la pose que deben pedir mientras se anima (o null). */
@@ -169,7 +169,7 @@ public final class PosesJugadorCliente {
             return;
         }
         Clip c = clip(a);
-        long ahora = System.currentTimeMillis();
+        long ahora = com.axeliscore.plat.Reloj.ms();
         float w = peso(a, c, ahora);
         if (w < 0) {
             ACTIVAS.remove(id, a);
@@ -247,11 +247,11 @@ public final class PosesJugadorCliente {
         if (c == null) {
             return 0;
         }
-        float w = peso(a, c, System.currentTimeMillis());
+        float w = peso(a, c, com.axeliscore.plat.Reloj.ms());
         if (w <= 0) {
             return 0;
         }
-        float t = (System.currentTimeMillis() - a.inicio) / 1000F * a.vel;
+        float t = (com.axeliscore.plat.Reloj.ms() - a.inicio) / 1000F * a.vel;
         t = c.loop == Clip.Loop.LOOP && c.length > 0 ? t % c.length : Math.min(t, c.length);
         float[] v = new float[3];
         for (Clip.Track tr : c.tracks) {

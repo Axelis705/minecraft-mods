@@ -48,7 +48,7 @@ public final class CombateHud {
         final String txt;
         final int color;
         final float tam, dx;
-        final long nace = System.currentTimeMillis();
+        final long nace = com.axeliscore.plat.Reloj.ms();
 
         Numero(double x, double y, double z, String txt, int color, float tam, float dx) {
             this.x = x;
@@ -96,7 +96,7 @@ public final class CombateHud {
         }
         float pt = Proyeccion.partial();
         Entity mira = mc.hitResult instanceof EntityHitResult ehr ? ehr.getEntity() : null;
-        long now = System.currentTimeMillis();
+        long now = com.axeliscore.plat.Reloj.ms();
         if (barras) {
             for (Map.Entry<Integer, Seguido> en : SEGUIDOS.entrySet()) {
                 Entity ent = mc.level.getEntity(en.getKey());
@@ -120,7 +120,7 @@ public final class CombateHud {
             barras = c.bool("barras_vida", true, "Barra de vida sobre las criaturas heridas");
             numeros = c.bool("numeros_dano", true, "Números de daño que saltan al pegar");
         }
-        long now = System.currentTimeMillis();
+        long now = com.axeliscore.plat.Reloj.ms();
         Player yo = mc.player;
         for (LivingEntity e : mc.level.getEntitiesOfClass(LivingEntity.class, yo.getBoundingBox().inflate(32))) {
             if (e == yo || !(e instanceof Mob || e instanceof Player)) {
@@ -352,7 +352,7 @@ public final class CombateHud {
         }
         int n = l.size(), sz = 16, gap = 4;
         int x0 = w / 2 - (n * sz + (n - 1) * gap) / 2, y = h - 66;
-        long now = System.currentTimeMillis();
+        long now = com.axeliscore.plat.Reloj.ms();
         for (int i = 0; i < n; i++) {
             EstadosCliente.Visto v = l.get(i);
             int x = x0 + i * (sz + gap);

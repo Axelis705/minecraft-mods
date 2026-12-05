@@ -30,6 +30,8 @@ public final class ClientTest {
     private static Script running;
     private static boolean started;
     private static volatile boolean pending;
+    /** Mientras esto diga que sí, los pasos esperan (lo usa la grabadora de videos mientras graba una toma). */
+    public static volatile java.util.function.BooleanSupplier pausa = () -> false;
 
     private ClientTest() {
     }
@@ -68,7 +70,7 @@ public final class ClientTest {
         pending = false;
         try {
             Minecraft mc = Minecraft.getInstance();
-            if (mc.player == null || mc.level == null || mc.getSingleplayerServer() == null) {
+            if (mc.player == null || mc.level == null || mc.getSingleplayerServer() == null || pausa.getAsBoolean()) {
                 return;
             }
             if (running == null) {

@@ -66,7 +66,7 @@ public final class CamaraCine {
 
     /** Segundos desde que empezó la toma (o -1). */
     public static float tiempo() {
-        return toma == null ? -1 : (System.currentTimeMillis() - inicio) / 1000F;
+        return toma == null ? -1 : (com.axeliscore.plat.Reloj.ms() - inicio) / 1000F;
     }
 
     /** Empieza una toma propia de tantos segundos. */
@@ -79,7 +79,7 @@ public final class CamaraCine {
             antes = mc.options.getCameraType();
         }
         toma = t;
-        inicio = System.currentTimeMillis();
+        inicio = com.axeliscore.plat.Reloj.ms();
         dur = Math.max(0.5F, segundos);
         saliendo = -1;
         if (cam == null || cam.level() != mc.level) {
@@ -136,7 +136,7 @@ public final class CamaraCine {
     /** Termina la toma (sale suave hacia los ojos del jugador). */
     public static void soltar() {
         if (toma != null && saliendo < 0) {
-            saliendo = System.currentTimeMillis();
+            saliendo = com.axeliscore.plat.Reloj.ms();
         }
     }
 
@@ -224,7 +224,7 @@ public final class CamaraCine {
             cortar();
             return;
         }
-        long ahora = System.currentTimeMillis();
+        long ahora = com.axeliscore.plat.Reloj.ms();
         float t = (ahora - inicio) / 1000F;
         if (t >= dur && saliendo < 0) {
             saliendo = ahora;

@@ -60,12 +60,12 @@ public final class SantaAviso {
             vistos++;
             if (f.equals("viene")) {
                 fase = "viene";
-                desde = System.currentTimeMillis();
+                desde = com.axeliscore.plat.Reloj.ms();
                 jojoDesde = -1;
                 mc.getSoundManager().play(SimpleSoundInstance.forUI(ModRegistry.CASCABELES.get(), 1.0F, 0.7F));
                 mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_CHIME, 1.4F, 0.9F));
             } else if (f.equals("jojo")) {
-                jojoDesde = System.currentTimeMillis();
+                jojoDesde = com.axeliscore.plat.Reloj.ms();
                 if (!fase.equals("viene")) {
                     fase = "viene";
                     desde = jojoDesde - 1000;
@@ -95,7 +95,7 @@ public final class SantaAviso {
             return;
         }
         GuiGraphics g = gg.raw;
-        long ahora = System.currentTimeMillis();
+        long ahora = com.axeliscore.plat.Reloj.ms();
         float dt = Math.min(0.1F, (ahora - ultimo) / 1000F);
         ultimo = ahora;
         long t = ahora - desde;

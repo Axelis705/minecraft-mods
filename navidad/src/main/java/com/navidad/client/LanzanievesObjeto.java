@@ -100,8 +100,8 @@ public final class LanzanievesObjeto extends BlockEntityWithoutLevelRenderer {
     /** El giro de los cañones de alguien (sube de velocidad al apretar, frena al soltar). */
     private static float giro(LivingEntity e) {
         Minecraft mc = Minecraft.getInstance();
-        float[] g = GIROS.computeIfAbsent(e == null ? -1 : e.getId(), k -> new float[]{0, 0, System.nanoTime() / 1e9F});
-        float ahora = System.nanoTime() / 1e9F;
+        float[] g = GIROS.computeIfAbsent(e == null ? -1 : e.getId(), k -> new float[]{0, 0, com.axeliscore.plat.Reloj.nanos() / 1e9F});
+        float ahora = com.axeliscore.plat.Reloj.nanos() / 1e9F;
         float dt = Math.min(0.1F, ahora - g[2]);
         g[2] = ahora;
         float objetivo = 0;

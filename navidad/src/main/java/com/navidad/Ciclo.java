@@ -187,7 +187,8 @@ public final class Ciclo {
         p.sendSystemMessage(Component.translatable("navidad.ciclo.chat").withStyle(ChatFormatting.GOLD));
     }
 
-    private static void felizNavidad(ServerPlayer p) {
+    /** "¡Feliz Navidad!" para alguien (título, cascabeles y confeti); también lo usa la grabación de videos. */
+    public static void felizNavidad(ServerPlayer p) {
         Fx.title(p, Component.translatable("navidad.ciclo.feliz"), Component.translatable("navidad.ciclo.feliz_sub"), 0xFF5A4A);
         p.playNotifySound(ModRegistry.CASCABELES.get(), SoundSource.AMBIENT, 1F, 1.1F);
         Vec3 f = Vec3.directionFromRotation(0, p.getYRot()).scale(2.5);

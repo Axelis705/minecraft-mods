@@ -157,7 +157,7 @@ public final class Brillos {
                 }
             }
         }
-        long now = System.currentTimeMillis();
+        long now = com.axeliscore.plat.Reloj.ms();
         if (!PS.isEmpty() || hayResplandor) {
             vacioDesde = 0;
             asegurarMarca();
@@ -292,7 +292,7 @@ public final class Brillos {
         Vec3 cam = Draw.camPos();
         Quaternionf q = Draw.camRot();
         Vector3f cr = q.transform(new Vector3f(1, 0, 0)), cu = q.transform(new Vector3f(0, 1, 0));
-        double time = (System.currentTimeMillis() % 3_600_000L) / 1000.0;
+        double time = (com.axeliscore.plat.Reloj.ms() % 3_600_000L) / 1000.0;
         // el humo de atrás hacia adelante (es transparente)
         List<P> humos = new ArrayList<>();
         for (P p : PS) {
