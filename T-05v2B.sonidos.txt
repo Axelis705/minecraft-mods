@@ -1,0 +1,12 @@
+105	minecraft:sounds/dig/cloth3.ogg	1.500	0.600	0.50	-50.50	40.50	false	LINEAR	3.20	-58.90	45.50	151.6	24.0	ambient
+132	minecraft:sounds/step/snow3.ogg	0.150	1.000	7.38	-60.00	40.50	false	LINEAR	3.20	-58.90	45.50	151.6	16.0	player
+162	minecraft:sounds/step/snow4.ogg	0.150	1.000	5.60	-60.00	40.50	false	LINEAR	3.20	-58.90	45.50	148.3	16.0	player
+180	minecraft:sounds/step/snow4.ogg	0.150	1.000	3.95	-60.00	40.50	false	LINEAR	3.20	-58.90	45.50	142.7	16.0	player
+189	minecraft:sounds/step/snow4.ogg	0.150	1.000	-5.44	-60.00	40.50	false	LINEAR	3.20	-58.90	45.50	140.3	16.0	player
+198	minecraft:sounds/step/snow1.ogg	0.150	1.000	2.27	-60.00	40.50	false	LINEAR	3.20	-58.90	45.50	138.5	16.0	player
+207	minecraft:sounds/step/snow1.ogg	0.150	1.000	-3.86	-60.00	40.50	false	LINEAR	3.20	-58.90	45.50	137.6	16.0	player
+225	minecraft:sounds/step/snow1.ogg	0.150	1.000	-2.18	-60.00	40.50	false	LINEAR	3.20	-58.90	45.50	138.4	16.0	player
+246	minecraft:sounds/step/snow4.ogg	0.150	1.000	-0.47	-60.00	40.50	false	LINEAR	3.20	-58.90	45.50	144.5	16.0	player
+291	minecraft:sounds/random/pop.ogg	1.000	0.800	0.50	-57.50	40.50	false	LINEAR	3.20	-58.90	45.50	152.7	16.0	player
+291	navidad:sounds/cascabel.ogg	0.800	1.500	0.50	-57.50	40.50	false	LINEAR	3.20	-58.90	45.50	152.7	16.0	player
+291	minecraft:sounds/entity/player/attack/strong6.ogg	0.700	1.000	-0.13	-58.75	40.38	false	LINEAR	3.20	-58.90	45.50	152.7	16.0	player

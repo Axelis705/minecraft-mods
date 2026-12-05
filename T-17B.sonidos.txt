@@ -1,0 +1,8 @@
+87	navidad:sounds/lanzanieves_gira.ogg	0.700	1.000	1.13	-59.00	40.50	false	LINEAR	3.68	-58.06	39.54	80.5	16.0	player
+105	navidad:sounds/lanzanieves_dispara2.ogg	0.600	1.104	0.38	-58.75	40.50	false	LINEAR	3.69	-58.06	39.54	80.4	16.0	player
+107	minecraft:sounds/step/snow1.ogg	0.150	1.000	-1.48	-60.00	40.50	false	LINEAR	3.69	-58.06	39.54	80.4	16.0	player
+114	navidad:sounds/lanzanieves_dispara3.ogg	0.600	1.037	0.38	-58.75	40.50	false	LINEAR	3.69	-58.06	39.54	80.4	16.0	player
+114	navidad:sounds/lanzanieves_impacto.ogg	0.800	1.000	-1.25	-58.75	40.38	false	LINEAR	3.69	-58.06	39.54	80.4	16.0	player
+124	navidad:sounds/lanzanieves_dispara4.ogg	0.600	1.124	0.38	-58.75	40.50	false	LINEAR	3.69	-58.05	39.54	80.4	16.0	player
+129	navidad:sounds/lanzanieves_impacto.ogg	0.800	1.000	-1.38	-58.75	40.38	false	LINEAR	3.69	-58.05	39.54	80.4	16.0	player
+132	navidad:sounds/lanzanieves_dispara4.ogg	0.600	1.001	0.38	-58.75	40.50	false	LINEAR	3.69	-58.05	39.54	80.4	16.0	player

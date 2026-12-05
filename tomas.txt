@@ -1,0 +1,6 @@
+T-04v2A 480 cuadros a 60 fps 14M
+T-04v2B 480 cuadros a 60 fps 14M
+T-05v2A 450 cuadros a 60 fps 8.4M
+T-05v2B 450 cuadros a 60 fps 7.0M
+T-17A 420 cuadros a 60 fps 5.9M
+T-17B 420 cuadros a 60 fps 4.1M

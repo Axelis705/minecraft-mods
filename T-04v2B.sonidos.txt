@@ -1,0 +1,11 @@
+52	navidad:sounds/risa_santa2.ogg	6.000	1.000	-0.50	-50.50	14.50	false	LINEAR	0.02	-58.80	44.54	176.0	384.0	ambient
+124	navidad:sounds/cascabeles.ogg	6.000	1.000	-0.50	-50.50	23.50	false	LINEAR	0.02	-58.80	44.54	176.1	96.0	ambient
+223	minecraft:sounds/dig/cloth3.ogg	1.500	0.600	-2.50	-51.50	29.50	false	LINEAR	0.00	-58.79	44.55	176.4	24.0	ambient
+244	navidad:sounds/cascabeles.ogg	6.000	1.000	-0.50	-50.50	33.50	false	LINEAR	0.01	-58.79	44.55	176.3	96.0	ambient
+265	minecraft:sounds/dig/cloth2.ogg	1.500	0.600	2.50	-51.50	32.50	false	LINEAR	0.02	-58.80	44.55	176.2	24.0	ambient
+364	navidad:sounds/cascabeles.ogg	6.000	1.000	-0.50	-50.50	41.50	false	LINEAR	0.02	-58.80	44.55	176.1	96.0	ambient
+421	minecraft:sounds/dig/cloth4.ogg	1.500	0.600	-2.50	-50.50	43.50	false	LINEAR	0.02	-58.79	44.54	176.1	24.0	ambient
+430	minecraft:sounds/step/wood1.ogg	0.150	1.000	-2.13	-58.50	28.25	false	LINEAR	0.02	-58.79	44.54	176.1	16.0	neutral
+430	minecraft:sounds/block/amethyst/shimmer.ogg	0.160	1.300	-2.50	-59.00	28.50	false	LINEAR	0.02	-58.79	44.54	176.1	16.0	neutral
+430	minecraft:sounds/dig/cloth1.ogg	1.000	0.800	-2.50	-58.50	28.50	false	LINEAR	0.02	-58.79	44.54	176.1	16.0	block
+430	navidad:sounds/cascabel.ogg	0.700	1.400	-2.50	-58.50	28.50	false	LINEAR	0.02	-58.79	44.54	176.1	16.0	block
