@@ -1,0 +1,377 @@
+[05Dec2026 04:09:47.791] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientuserdev, --version, MOD_DEV, --assetIndex, 5, --assetsDir, /home/runner/.gradle/caches/forge_gradle/assets, --gameDir, ., --fml.forgeVersion, 47.4.10, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[05Dec2026 04:09:47.794] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
+[05Dec2026 04:09:47.865] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/navidad/run/config/fml.toml is not correct. Correcting
+[05Dec2026 04:09:47.867] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[05Dec2026 04:09:47.867] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
+[05Dec2026 04:09:47.867] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[05Dec2026 04:09:47.868] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[05Dec2026 04:09:47.868] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[05Dec2026 04:09:47.868] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[05Dec2026 04:09:47.868] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[05Dec2026 04:09:47.869] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[05Dec2026 04:09:47.869] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[05Dec2026 04:09:47.869] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[05Dec2026 04:09:47.869] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[05Dec2026 04:09:47.870] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[05Dec2026 04:09:47.870] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[05Dec2026 04:09:47.884] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[05Dec2026 04:09:47.924] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar%23116!/ Service=ModLauncher Env=CLIENT
+[05Dec2026 04:09:48.147] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/javafmllanguage/1.20.1-47.4.10/ccc533c7dd67e0983217197d7549c8b49e7ab453/javafmllanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[05Dec2026 04:09:48.148] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/lowcodelanguage/1.20.1-47.4.10/e9a2879fe3612ea34b9728ec2633304a1e67d480/lowcodelanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[05Dec2026 04:09:48.149] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/mclanguage/1.20.1-47.4.10/ec5cefbbc65c67302b8fac317010faab85fa14b9/mclanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[05Dec2026 04:09:48.150] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlcore/1.20.1-47.4.10/94dae566be650566ea9115a1414ab76bfcf5a804/fmlcore-1.20.1-47.4.10.jar is missing mods.toml file
+[05Dec2026 04:09:48.206] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[05Dec2026 04:09:49.315] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientuserdev' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.gradle/caches/forge_gradle/assets, --assetIndex, 5, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[05Dec2026 04:09:52.218] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 188 Datafixer optimizations took 213 milliseconds
+[05Dec2026 04:09:53.522] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.10_mapped_official_1.20.1/forge-1.20.1-47.4.10_mapped_official_1.20.1.jar%23181!/assets/.mcassetsroot' uses unexpected schema
+[05Dec2026 04:09:53.522] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.10_mapped_official_1.20.1/forge-1.20.1-47.4.10_mapped_official_1.20.1.jar%23181!/data/.mcassetsroot' uses unexpected schema
+[05Dec2026 04:09:53.535] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[05Dec2026 04:09:53.540] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[05Dec2026 04:09:53.665] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.1 build 7
+[05Dec2026 04:09:54.909] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: navidad usa Axelis Core 1.8.0 (API 11)
+[05Dec2026 04:09:54.935] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.10, for MC 1.20.1 with MCP 20230612.114412
+[05Dec2026 04:09:54.935] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v47.4.10 Initialized
+[05Dec2026 04:09:54.997] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: Axelis Core 1.8.0 (API 11)
+[05Dec2026 04:09:55.936] [Render thread/INFO] [net.minecraftforge.gametest.ForgeGameTestHooks/]: Enabled Gametest Namespaces: [navidad]
+[05Dec2026 04:09:56.154] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources
+[05Dec2026 04:09:56.179] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/navidad/run/config/forge-client.toml is not correct. Correcting
+[05Dec2026 04:09:56.181] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SimpleCommentedConfig:{}. 
+[05Dec2026 04:09:56.181] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.alwaysSetupTerrainOffThread was corrected from null to its default, false. 
+[05Dec2026 04:09:56.181] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.experimentalForgeLightPipelineEnabled was corrected from null to its default, false. 
+[05Dec2026 04:09:56.181] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[05Dec2026 04:09:56.181] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.useCombinedDepthStencilAttachment was corrected from null to its default, false. 
+[05Dec2026 04:09:56.182] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.compressLanIPv6Addresses was corrected from null to its default, true. 
+[05Dec2026 04:09:56.182] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.calculateAllNormals was corrected from null to its default, false. 
+[05Dec2026 04:09:56.182] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.stabilizeDirectionGetNearest was corrected from null to its default, true. 
+[05Dec2026 04:09:56.182] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[05Dec2026 04:09:56.333] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.0.06.hex, loading
+[05Dec2026 04:09:57.139] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[05Dec2026 04:09:57.423] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.4.10 Target: 47.4.28
+[05Dec2026 04:09:59.410] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[05Dec2026 04:09:59.410] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[05Dec2026 04:09:59.462] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:283) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at com.mojang.blaze3d.audio.Library.init(Library.java:153) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:104) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:96) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:125) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:40) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:13) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:69) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:156) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:130) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:115) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.Minecraft.runTick(Minecraft.java:1106) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.Minecraft.run(Minecraft.java:718) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.ForgeClientUserdevLaunchHandler.devService(ForgeClientUserdevLaunchHandler.java:19) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonDevLaunchHandler.lambda$makeService$7(CommonDevLaunchHandler.java:135) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?]
+[05Dec2026 04:09:59.575] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 2048x1024x4 minecraft:textures/atlas/blocks.png-atlas
+[05Dec2026 04:09:59.592] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[05Dec2026 04:09:59.593] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[05Dec2026 04:09:59.594] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[05Dec2026 04:09:59.595] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[05Dec2026 04:09:59.600] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[05Dec2026 04:09:59.600] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[05Dec2026 04:09:59.600] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[05Dec2026 04:09:59.601] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[05Dec2026 04:09:59.669] [Render thread/INFO] [com.navidad.Navidad/]: NAVIDAD_GORROS capas=38
+[05Dec2026 04:09:59.751] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[05Dec2026 04:09:59.900] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[05Dec2026 04:09:59.902] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[05Dec2026 04:09:59.902] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[05Dec2026 04:10:00.037] [Render thread/INFO] [net.minecraftforge.registries.GameData/REGISTRIES]: Injecting existing registry data into this CLIENT instance
+[05Dec2026 04:10:01.225] [Render thread/INFO] [com.axeliscore.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[05Dec2026 04:10:01.233] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[05Dec2026 04:10:01.684] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 7 recipes
+[05Dec2026 04:10:01.803] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 1308 advancements
+[05Dec2026 04:10:02.208] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.20.1
+[05Dec2026 04:10:02.209] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[05Dec2026 04:10:02.496] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[05Dec2026 04:10:04.753] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[05Dec2026 04:10:04.753] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[05Dec2026 04:10:04.753] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[05Dec2026 04:10:04.753] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[05Dec2026 04:10:04.754] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[05Dec2026 04:10:05.030] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[05Dec2026 04:10:05.563] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[05Dec2026 04:10:05.591] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 3069 ms
+[05Dec2026 04:10:05.666] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 6, from 10
+[05Dec2026 04:10:05.670] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 5, from 0
+[05Dec2026 04:10:05.759] [Render thread/WARN] [io.netty.util.internal.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[05Dec2026 04:10:06.126] [Netty Local Client IO #0/INFO] [net.minecraftforge.network.NetworkHooks/]: Connected to a modded server.
+[05Dec2026 04:10:06.165] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:96756eb8] logged in with entity id 13 at (-6.5, -60.0, -7.5)
+[05Dec2026 04:10:06.205] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev joined the game
+[05Dec2026 04:10:06.261] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_BIENVENIDA Dev
+[05Dec2026 04:10:06.264] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_LIBRO libro para Dev
+[05Dec2026 04:10:06.626] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=142
+[05Dec2026 04:10:06.649] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🎄 21 days until Christmas!
+[05Dec2026 04:10:06.659] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ★ Merry Christmas! ★
+[05Dec2026 04:10:06.660] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] • Place your Christmas pine and hang ornaments on it: the prettier it is, the better the gifts Santa leaves every Christmas Eve (there is one every few days). Your Christmas Book tells you what to do.
+[05Dec2026 04:10:06.662] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] • On Christmas Eve the northern lights come out and Santa crosses the sky in his sleigh, dropping gifts on parachutes. Catch them!
+[05Dec2026 04:10:06.663] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] • In the snow there are penguins, baby reindeer, snowy owls and baby seals: some become yours (fish, carrots, raw meat).
+[05Dec2026 04:10:06.666] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] • Look for Christmas tree lots and the traveling elf: they sell Christmas things for emeralds.
+[05Dec2026 04:10:06.672] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ★ Santa sent you your Christmas Book: open it (right click) to see your tasks and how your tree is doing.
+[05Dec2026 04:10:06.677] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 31 advancements
+[05Dec2026 04:10:07.218] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[05Dec2026 04:10:16.653] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Creative Mode
+[05Dec2026 04:10:16.664] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Removed 3 item(s) from player Dev
+[05Dec2026 04:10:16.668] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 6000
+[05Dec2026 04:10:16.668] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the weather to clear
+[05Dec2026 04:10:16.669] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gamerule doDaylightCycle is now set to: false
+[05Dec2026 04:10:16.669] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gamerule doMobSpawning is now set to: false
+[05Dec2026 04:10:16.669] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gamerule doWeatherCycle is now set to: false
+[05Dec2026 04:10:16.669] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Christmas season: si
+[05Dec2026 04:10:16.675] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[05Dec2026 04:10:16.676] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Npc['Mr. Fir, the Christmas tree seller'/10, l='ServerLevel[world]', x=-203.71, y=-59.00, z=39.96] died: Mr. Fir, the Christmas tree seller was killed
+[05Dec2026 04:10:16.682] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_KRAMPUS vencido (robados=0, peleadores=0)
+[05Dec2026 04:10:16.691] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 80 entities
+[05Dec2026 04:10:16.797] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 3721 block(s)
+[05Dec2026 04:10:16.817] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Too many blocks in the specified area (maximum 32768, specified 40931)
+[05Dec2026 04:10:17.728] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_PUESTO llega Don Abeto a -200, -60, 38
+[05Dec2026 04:10:19.399] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Christmas Eve now comes every 4 days.
+[05Dec2026 04:10:19.399] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Christmas Eve every 4 days. 0 left. Christmas Eves so far: 1.
+[05Dec2026 04:10:20.232] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el cliente sabe cuánto falta (Estado[faltan=0, dias=4, nochebuena=true, numero=1])
+[05Dec2026 04:10:20.592] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 18000
+[05Dec2026 04:10:21.794] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -59.000000, 0.500000
+[05Dec2026 04:10:23.943] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_cielo_aurora
+[05Dec2026 04:10:24.282] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se dibuja la aurora (1080)
+[05Dec2026 04:10:24.383] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -59.000000, 0.500000
+[05Dec2026 04:10:25.978] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_cielo_aurora_este
+[05Dec2026 04:10:26.284] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -59.000000, 0.500000
+[05Dec2026 04:10:27.832] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_cielo_estrella
+[05Dec2026 04:10:28.141] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 20.000000
+[05Dec2026 04:10:29.724] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_cielo_amplio
+[05Dec2026 04:10:30.598] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 6000
+[05Dec2026 04:10:30.598] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ★ Today is Christmas Eve (and the sun is setting).
+[05Dec2026 04:10:30.667] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_CICLO nochebuena numero=2 dia=0
+[05Dec2026 04:10:30.673] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ★ It's Christmas Eve! Go outside: the sky fills with lights and Santa flies by in his sleigh. At midnight he fills the stockings and eats the cookies; tomorrow your tree will have gifts.
+[05Dec2026 04:10:33.136] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -59.000000, 0.500000
+[05Dec2026 04:10:33.469] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_nochebuena_titulo
+[05Dec2026 04:10:33.791] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: llegó la Nochebuena al cliente (Estado[faltan=0, dias=4, nochebuena=true, numero=2])
+[05Dec2026 04:10:34.382] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 17000
+[05Dec2026 04:10:38.396] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: en Nochebuena sale sola la aurora (0.8508678)
+[05Dec2026 04:10:38.734] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Spectator Mode
+[05Dec2026 04:10:38.737] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Santa's sleigh
+[05Dec2026 04:10:38.750] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Spectator Mode
+[05Dec2026 04:10:40.121] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_SANTA saluda a Dev
+[05Dec2026 04:10:41.236] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -20.614000, -46.892000, 3.500000
+[05Dec2026 04:10:41.638] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_trineo_estela
+[05Dec2026 04:10:41.991] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -26.488000, -46.814000, -1.500000
+[05Dec2026 04:10:43.275] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_trineo_estela_atras
+[05Dec2026 04:10:43.588] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 4.888000, -48.145000, -0.500000
+[05Dec2026 04:10:44.475] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_trineo_nariz
+[05Dec2026 04:10:44.792] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed Santa's sleigh
+[05Dec2026 04:10:45.145] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Gift from Santa
+[05Dec2026 04:10:48.385] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 5.500000, -56.000000, -1.500000
+[05Dec2026 04:10:48.625] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_regalo_luz
+[05Dec2026 04:10:54.917] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_REGALO_CAYO 1, -60, -10 caja=true para=
+[05Dec2026 04:10:57.486] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 3.500000, -58.500000, -4.500000
+[05Dec2026 04:10:57.924] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_regalo_aterrizo_luz
+[05Dec2026 04:10:58.241] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Creative Mode
+[05Dec2026 04:10:58.241] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 6000
+[05Dec2026 04:10:58.251] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Npc['Mr. Fir, the Christmas tree seller'/366, l='ServerLevel[world]', x=-200.52, y=-59.00, z=38.22] died: Mr. Fir, the Christmas tree seller was killed
+[05Dec2026 04:10:58.251] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 116 entities
+[05Dec2026 04:10:58.256] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -6, -60, -6
+[05Dec2026 04:10:58.256] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -6, -59, -6
+[05Dec2026 04:10:58.259] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[05Dec2026 04:10:58.275] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Snowy Owl
+[05Dec2026 04:10:58.302] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Baby Seal
+[05Dec2026 04:10:58.302] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Baby Seal
+[05Dec2026 04:10:58.303] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Penguin
+[05Dec2026 04:11:02.290] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el búho duerme de día
+[05Dec2026 04:11:02.495] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -4.600000, -59.400000, -7.300000
+[05Dec2026 04:11:02.823] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_buho_duerme
+[05Dec2026 04:11:03.154] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 7.100000, -60.300000, -7.600000
+[05Dec2026 04:11:04.162] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_foca_aplaude
+[05Dec2026 04:11:04.614] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_foca_aplaude_2
+[05Dec2026 04:11:04.932] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las focas aplauden (2)
+[05Dec2026 04:11:06.440] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev has made the advancement [Clap, clap!]
+[05Dec2026 04:11:06.440] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_LOGRO Dev foca
+[05Dec2026 04:11:06.444] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_FOCA regalo para Dev
+[05Dec2026 04:11:06.457] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has made the advancement [Clap, clap!]
+[05Dec2026 04:11:06.490] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 34 advancements
+[05Dec2026 04:11:06.982] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 7.100000, -60.300000, -7.600000
+[05Dec2026 04:11:07.559] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_foca_rueda
+[05Dec2026 04:11:07.719] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_PUESTO llega Don Abeto a -200, -60, 38
+[05Dec2026 04:11:07.895] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 3.500000, -60.200000, -8.000000
+[05Dec2026 04:11:09.465] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_pinguino_aletea
+[05Dec2026 04:11:09.785] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 18000
+[05Dec2026 04:11:09.793] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Air]
+[05Dec2026 04:11:12.294] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: de noche el búho está despierto
+[05Dec2026 04:11:15.833] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -4.600000, -59.400000, -7.300000
+[05Dec2026 04:11:16.212] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_buho_posado_noche
+[05Dec2026 04:11:16.534] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Snowy Owl
+[05Dec2026 04:11:17.244] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 3.100000, -53.866000, -4.300000
+[05Dec2026 04:11:17.517] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_buho_vuela
+[05Dec2026 04:11:17.855] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev has made the advancement [Best Friends Forever]
+[05Dec2026 04:11:17.856] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev has reached the goal [Night watch]
+[05Dec2026 04:11:17.856] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_LOGRO Dev buho
+[05Dec2026 04:11:17.856] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_LIBRO Dev completó la tarea buho
+[05Dec2026 04:11:17.857] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_BUHO domado por Dev
+[05Dec2026 04:11:17.857] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_BUHO domado por Dev
+[05Dec2026 04:11:17.874] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has made the advancement [Best Friends Forever]
+[05Dec2026 04:11:17.875] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has reached the goal [Night watch]
+[05Dec2026 04:11:17.876] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 37 advancements
+[05Dec2026 04:11:18.187] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Zombie
+[05Dec2026 04:11:21.707] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el búho vigía ve al monstruo (1)
+[05Dec2026 04:11:21.910] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -58.400000, -4.500000
+[05Dec2026 04:11:22.289] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_buho_vigia
+[05Dec2026 04:11:22.609] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Npc['Mr. Fir, the Christmas tree seller'/762, l='ServerLevel[world]', x=-202.73, y=-60.00, z=38.50] died: Mr. Fir, the Christmas tree seller was killed
+[05Dec2026 04:11:22.610] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 188 entities
+[05Dec2026 04:11:22.611] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -6, -60, -6
+[05Dec2026 04:11:22.611] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -6, -59, -6
+[05Dec2026 04:11:22.646] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Snowy Owl was killed
+[05Dec2026 04:11:22.649] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Snowy Owl was killed
+[05Dec2026 04:11:22.906] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Spectator Mode
+[05Dec2026 04:11:22.908] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Night Vision to Dev
+[05Dec2026 04:11:22.908] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 16000
+[05Dec2026 04:11:22.910] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 104 entities
+[05Dec2026 04:11:22.911] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -58.000000, 22.500000
+[05Dec2026 04:11:22.943] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Spectator Mode
+[05Dec2026 04:11:25.436] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Axelis
+[05Dec2026 04:11:25.437] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Amigo
+[05Dec2026 04:11:25.438] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Resistance to 2 targets
+[05Dec2026 04:11:25.438] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Fire Resistance to 2 targets
+[05Dec2026 04:11:26.275] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Chains rattle in the dark... the Krampus has come for the naughty ones.
+[05Dec2026 04:11:26.389] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -58.200000, 19.500000
+[05Dec2026 04:11:27.334] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_llega
+[05Dec2026 04:11:27.715] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_PUESTO llega Don Abeto a -200, -60, 38
+[05Dec2026 04:11:27.894] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_PRUEBA krampus vida=1000.0 para=1
+[05Dec2026 04:11:28.241] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 13.500000, -58.500000, 9.500000
+[05Dec2026 04:11:29.165] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_GANCHO enganchó a Axelis (de Krampus)
+[05Dec2026 04:11:30.928] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_grande
+[05Dec2026 04:11:31.236] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -4.918000, -57.800000, 16.795000
+[05Dec2026 04:11:31.736] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_frente
+[05Dec2026 04:11:32.038] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Krampus to 0.500000, -60.000000, 0.500000
+[05Dec2026 04:11:32.038] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Axelis to -1.500000, -60.000000, 13.500000
+[05Dec2026 04:11:32.039] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Amigo to 2.500000, -60.000000, 14.500000
+[05Dec2026 04:11:32.039] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Resistance to 2 targets
+[05Dec2026 04:11:32.039] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Fire Resistance to 2 targets
+[05Dec2026 04:11:32.987] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 11.500000, -54.500000, 2.500000
+[05Dec2026 04:11:33.472] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_embestida_aviso
+[05Dec2026 04:11:33.783] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -6.925000, -57.500000, 2.891000
+[05Dec2026 04:11:34.357] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_embestida
+[05Dec2026 04:11:34.681] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: embistió (1)
+[05Dec2026 04:11:36.188] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Krampus to 0.500000, -60.000000, 0.500000
+[05Dec2026 04:11:36.188] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Axelis to -1.500000, -60.000000, 13.500000
+[05Dec2026 04:11:36.188] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Amigo to 2.500000, -60.000000, 14.500000
+[05Dec2026 04:11:36.189] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Resistance to 2 targets
+[05Dec2026 04:11:36.189] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Fire Resistance to 2 targets
+[05Dec2026 04:11:37.736] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_JEFE_FASE Krampus fase=1
+[05Dec2026 04:11:40.584] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Krampus to 0.500000, -60.000000, 0.500000
+[05Dec2026 04:11:40.585] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Axelis to -1.500000, -60.000000, 13.500000
+[05Dec2026 04:11:40.586] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Amigo to 2.500000, -60.000000, 14.500000
+[05Dec2026 04:11:40.587] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Resistance to 2 targets
+[05Dec2026 04:11:40.587] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Fire Resistance to 2 targets
+[05Dec2026 04:11:40.988] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -0.561000, -58.200000, 11.458000
+[05Dec2026 04:11:42.025] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_lluvia_ruge
+[05Dec2026 04:11:42.335] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -11.500000, -54.000000, 22.500000
+[05Dec2026 04:11:43.312] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_lluvia
+[05Dec2026 04:11:43.637] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 12.500000, -56.000000, 20.500000
+[05Dec2026 04:11:44.375] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_lluvia_2
+[05Dec2026 04:11:44.687] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: cayeron carbones (6)
+[05Dec2026 04:11:45.297] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Krampus to 0.500000, -60.000000, 0.500000
+[05Dec2026 04:11:45.297] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Axelis to -1.500000, -60.000000, 13.500000
+[05Dec2026 04:11:45.298] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Amigo to 2.500000, -60.000000, 14.500000
+[05Dec2026 04:11:45.298] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Resistance to 2 targets
+[05Dec2026 04:11:45.298] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Fire Resistance to 2 targets
+[05Dec2026 04:11:47.934] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 14.500000, -49.000000, 16.500000
+[05Dec2026 04:11:48.619] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_cadenas_aviso
+[05Dec2026 04:11:48.938] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 14.500000, -49.000000, 16.500000
+[05Dec2026 04:11:49.748] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_cadenas
+[05Dec2026 04:11:50.090] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: brotaron cadenas
+[05Dec2026 04:11:50.736] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Krampus to 0.500000, -60.000000, 0.500000
+[05Dec2026 04:11:50.737] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Axelis to -1.500000, -60.000000, 13.500000
+[05Dec2026 04:11:50.737] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Amigo to 2.500000, -60.000000, 14.500000
+[05Dec2026 04:11:50.738] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Resistance to 2 targets
+[05Dec2026 04:11:50.738] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Fire Resistance to 2 targets
+[05Dec2026 04:11:53.407] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 15.500000, -57.000000, 6.500000
+[05Dec2026 04:11:54.217] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_salto_aire
+[05Dec2026 04:11:54.536] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 15.500000, -57.000000, 6.500000
+[05Dec2026 04:11:55.127] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_salto_cae
+[05Dec2026 04:11:55.443] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 16.500000, -52.000000, 26.500000
+[05Dec2026 04:11:55.966] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_salto_ondas
+[05Dec2026 04:11:56.286] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: saltó
+[05Dec2026 04:11:57.487] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Krampus to 0.500000, -60.000000, 0.500000
+[05Dec2026 04:11:57.488] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Axelis to -1.500000, -60.000000, 13.500000
+[05Dec2026 04:11:57.488] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Amigo to 2.500000, -60.000000, 14.500000
+[05Dec2026 04:11:57.489] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Resistance to 2 targets
+[05Dec2026 04:11:57.489] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Fire Resistance to 2 targets
+[05Dec2026 04:12:00.238] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_KRAMPUS desatado (vida 1000.0/1000.0)
+[05Dec2026 04:12:00.239] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_JEFE_FASE Krampus fase=3
+[05Dec2026 04:12:00.380] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -2.686000, -58.400000, 14.505000
+[05Dec2026 04:12:01.827] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_desatado_carga
+[05Dec2026 04:12:02.132] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -2.686000, -58.400000, 14.505000
+[05Dec2026 04:12:02.960] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_desatado_explota
+[05Dec2026 04:12:03.544] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -6.866000, -58.400000, -1.263000
+[05Dec2026 04:12:06.122] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_desatado
+[05Dec2026 04:12:06.443] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se desató
+[05Dec2026 04:12:06.746] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -5.246000, -56.800000, 10.937000
+[05Dec2026 04:12:08.029] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_desatado_cerca
+[05Dec2026 04:12:08.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Krampus to 0.500000, -60.000000, 0.500000
+[05Dec2026 04:12:08.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Axelis to -1.500000, -60.000000, 13.500000
+[05Dec2026 04:12:08.343] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Amigo to 2.500000, -60.000000, 14.500000
+[05Dec2026 04:12:08.343] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Resistance to 2 targets
+[05Dec2026 04:12:08.343] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Fire Resistance to 2 targets
+[05Dec2026 04:12:09.083] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -6.940000, -57.500000, 6.013000
+[05Dec2026 04:12:09.822] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_desatado_giro
+[05Dec2026 04:12:10.139] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Krampus to 0.500000, -60.000000, 0.500000
+[05Dec2026 04:12:10.140] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Axelis to -1.500000, -60.000000, 13.500000
+[05Dec2026 04:12:10.140] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Amigo to 2.500000, -60.000000, 14.500000
+[05Dec2026 04:12:10.140] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Resistance to 2 targets
+[05Dec2026 04:12:10.141] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Fire Resistance to 2 targets
+[05Dec2026 04:12:11.689] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev has completed the challenge [Christmas saved!]
+[05Dec2026 04:12:11.689] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_LOGRO Dev krampus
+[05Dec2026 04:12:11.689] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_LIBRO Dev completó la tarea krampus
+[05Dec2026 04:12:11.690] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_KRAMPUS vencido (robados=0, peleadores=0)
+[05Dec2026 04:12:11.705] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The Krampus is defeated! Christmas is saved!
+[05Dec2026 04:12:11.705] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🎁 You got 1× Music disc!
+[05Dec2026 04:12:11.706] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🎁 You got 1× Golden Christmas tree!
+[05Dec2026 04:12:11.706] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] From the Krampus's loot: 1× Birch switch
+[05Dec2026 04:12:11.706] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has completed the challenge [Christmas saved!]
+[05Dec2026 04:12:11.726] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 40 advancements
+[05Dec2026 04:12:11.806] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -4.320000, -58.000000, 15.845000
+[05Dec2026 04:12:12.381] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_muere
+[05Dec2026 04:12:12.685] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 10.500000, -57.000000, 14.500000
+[05Dec2026 04:12:13.927] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto navidad_gran_krampus_muere_2
+[05Dec2026 04:12:14.238] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Zombie['Axelis'/969, l='ServerLevel[world]', x=-1.50, y=-60.00, z=13.50] died: Axelis was killed
+[05Dec2026 04:12:14.238] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Zombie['Amigo'/970, l='ServerLevel[world]', x=2.50, y=-60.00, z=14.50] died: Amigo was killed
+[05Dec2026 04:12:14.239] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Npc['Mr. Fir, the Christmas tree seller'/975, l='ServerLevel[world]', x=-199.86, y=-58.67, z=36.83] died: Mr. Fir, the Christmas tree seller was killed
+[05Dec2026 04:12:14.239] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 7 entities
+[05Dec2026 04:12:14.239] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Removed every effect from Dev
+[05Dec2026 04:12:14.240] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Creative Mode
+[05Dec2026 04:12:14.254] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[05Dec2026 04:12:16.300] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=38 fallos=0
+[05Dec2026 04:12:16.321] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[05Dec2026 04:12:16.365] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[05Dec2026 04:12:16.366] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev left the game
+[05Dec2026 04:12:16.374] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Stopping singleplayer server as player logged out
+[05Dec2026 04:12:16.413] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[05Dec2026 04:12:16.413] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[05Dec2026 04:12:16.413] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[05Dec2026 04:12:16.822] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[05Dec2026 04:12:16.954] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[05Dec2026 04:12:16.956] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[05Dec2026 04:12:16.971] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[05Dec2026 04:12:16.972] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[05Dec2026 04:12:16.972] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[05Dec2026 04:12:16.972] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
