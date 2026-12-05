@@ -119,5 +119,6 @@ public final class ModClient {
         CieloNavidad.init();
         e.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(ModRegistry.TANQUE_MENU.get(), TanquePantalla::new));
         Prueba.registrar();
+        PruebaGran.registrar();
     }
 }
