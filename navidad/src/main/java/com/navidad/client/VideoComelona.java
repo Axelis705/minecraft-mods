@@ -615,7 +615,7 @@ final class VideoComelona {
                     animal = pg;
                 }
             });
-        }, 2500, k -> toma(ab("T-19", k), 7F, Camarografo.tripode(k == 0 ? v(0.9, -58.6, 49.9) : v(2.6, -58.9, 49.4), YO, pinguino)
+        }, 2500, k -> toma(ab("T-19", k), 7F, Camarografo.tripode(k == 0 ? v(0.9, -58.6, 49.9) : v(-0.4, -58.3, 49.7), YO, pinguino)
                 .mira(0.8F).suave(0.8F), true)
                 .en(0.2F, () -> P2[0].gesto(Gestos.TRISTE))
                 .en(0.4F, () -> Protagonista.get().volteo(200).mirar(pinguino))
