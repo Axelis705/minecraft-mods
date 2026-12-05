@@ -1,0 +1,8 @@
+4	minecraft:sounds/mob/cow/step1.ogg	0.150	1.000	398.00	-60.00	387.88	false	LINEAR	403.32	-54.80	407.30	157.5	16.0	neutral
+33	minecraft:sounds/mob/cow/step3.ogg	0.150	1.000	399.13	-60.00	386.75	false	LINEAR	403.30	-54.80	407.31	157.6	16.0	neutral
+129	minecraft:sounds/mob/sheep/say2.ogg	1.000	0.852	411.50	-60.00	398.50	false	LINEAR	402.68	-54.80	407.59	162.9	16.0	neutral
+141	minecraft:sounds/mob/cow/step3.ogg	0.150	1.000	406.38	-60.00	403.50	false	LINEAR	402.57	-54.80	407.63	163.8	16.0	neutral
+154	minecraft:sounds/step/grass2.ogg	0.150	1.000	400.50	-60.00	400.32	false	LINEAR	402.45	-54.80	407.27	165.3	16.0	player
+169	minecraft:sounds/mob/cow/step3.ogg	0.150	1.000	407.63	-60.00	402.25	false	LINEAR	402.31	-54.80	405.80	166.5	16.0	neutral
+193	minecraft:sounds/mob/cow/say1.ogg	0.400	1.103	408.50	-60.00	401.38	false	LINEAR	402.13	-54.80	405.44	167.0	16.0	neutral
+199	minecraft:sounds/mob/cow/step4.ogg	0.150	1.000	408.75	-60.00	401.13	false	LINEAR	402.10	-54.80	405.51	167.3	16.0	neutral

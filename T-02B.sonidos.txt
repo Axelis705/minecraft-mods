@@ -1,0 +1,10 @@
+4	minecraft:sounds/mob/sheep/say1.ogg	1.000	1.064	408.88	-60.00	395.75	false	LINEAR	395.05	-57.60	403.98	-117.9	16.0	neutral
+19	minecraft:sounds/mob/sheep/step1.ogg	0.150	1.000	407.88	-60.00	394.88	false	LINEAR	395.05	-57.60	403.98	-117.9	16.0	neutral
+40	minecraft:sounds/mob/sheep/step5.ogg	0.150	1.000	406.75	-60.00	393.75	false	LINEAR	395.05	-57.60	403.98	-117.9	16.0	neutral
+50	minecraft:sounds/block/azalea_leaves/break4.ogg	0.850	0.736	400.50	-59.50	398.50	false	LINEAR	395.05	-57.60	403.98	-117.9	16.0	block
+62	minecraft:sounds/mob/sheep/step4.ogg	0.150	1.000	405.50	-60.00	392.50	false	LINEAR	395.05	-57.60	403.98	-117.9	16.0	neutral
+83	minecraft:sounds/mob/sheep/step2.ogg	0.150	1.000	404.38	-60.00	391.38	false	LINEAR	395.05	-57.60	403.98	-117.9	16.0	neutral
+106	minecraft:sounds/mob/sheep/step5.ogg	0.150	1.000	403.25	-60.00	390.25	false	LINEAR	395.05	-57.60	403.98	-117.9	16.0	neutral
+160	minecraft:sounds/mob/sheep/step1.ogg	0.150	1.000	404.63	-60.00	390.38	false	LINEAR	395.05	-57.60	403.98	-117.9	16.0	neutral
+164	minecraft:sounds/mob/cow/say4.ogg	0.400	1.102	408.75	-60.00	397.13	false	LINEAR	395.05	-57.60	403.98	-117.9	16.0	neutral
+182	minecraft:sounds/mob/sheep/step1.ogg	0.150	1.000	406.13	-60.00	391.00	false	LINEAR	395.05	-57.60	403.98	-117.9	16.0	neutral
