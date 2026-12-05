@@ -1,0 +1,39 @@
+{
+ "capas": [
+  {
+   "particula": "onda",
+   "color": "#FF7A5A",
+   "color2": "#801010",
+   "tam": 1.0,
+   "tam2": 7.0,
+   "vida": 10,
+   "brillo": 0.8,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "chispa_luz",
+   "color": "#FFE0A0",
+   "color2": "#FF4020",
+   "tam": 0.08,
+   "vida": 16,
+   "gravedad": 0.02,
+   "friccion": 0.92,
+   "forma": "anillo",
+   "radio": 5.5,
+   "alto": 0.4,
+   "cuantas": 40,
+   "velocidad": 0.25,
+   "hacia": "afuera"
+  },
+  {
+   "particula": "critico",
+   "forma": "anillo",
+   "radio": 5.0,
+   "cuantas": 30,
+   "velocidad": 0.2,
+   "hacia": "afuera"
+  }
+ ]
+}

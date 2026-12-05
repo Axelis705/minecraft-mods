@@ -1,0 +1,98 @@
+{
+ "sonido": "minecraft:entity.firework_rocket.large_blast",
+ "volumen": 3.0,
+ "tono": 0.8,
+ "capas": [
+  {
+   "particula": "luz",
+   "color": "#FFFFFF",
+   "color2": "#FFD070",
+   "tam": 10.0,
+   "tam2": 3.0,
+   "vida": 24,
+   "brillo": 1.6,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "rayo",
+   "color": "#FFE8A0",
+   "color2": "#FFFFFF",
+   "tam": 3.0,
+   "tam2": 40.0,
+   "vida": 50,
+   "brillo": 1.2,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "onda_suelo",
+   "color": "#FFF0C0",
+   "color2": "#FFB040",
+   "tam": 1.0,
+   "tam2": 16.0,
+   "vida": 24,
+   "brillo": 1.2,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "onda",
+   "color": "#FFFFFF",
+   "color2": "#FFD070",
+   "tam": 1.0,
+   "tam2": 12.0,
+   "vida": 18,
+   "brillo": 0.9,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "chispa_luz",
+   "color": "#FFFFFF",
+   "color2": "#FFC040",
+   "tam": 0.12,
+   "vida": 50,
+   "gravedad": 0.02,
+   "friccion": 0.96,
+   "forma": "esfera",
+   "radio": 1.5,
+   "cuantas": 120,
+   "velocidad": 1.0,
+   "hacia": "afuera"
+  },
+  {
+   "particula": "destello",
+   "color": "#FFFFFF",
+   "color2": "#FFE0A0",
+   "tam": 0.8,
+   "vida": 30,
+   "forma": "esfera",
+   "radio": 5.0,
+   "cuantas": 30,
+   "duracion": 30,
+   "velocidad": 0.02,
+   "hacia": "arriba"
+  },
+  {
+   "particula": "nieve",
+   "forma": "esfera",
+   "radio": 3.0,
+   "cuantas": 80,
+   "velocidad": 0.6,
+   "hacia": "afuera"
+  },
+  {
+   "particula": "totem",
+   "forma": "esfera",
+   "radio": 1.0,
+   "cuantas": 60,
+   "velocidad": 0.8,
+   "hacia": "afuera"
+  }
+ ]
+}

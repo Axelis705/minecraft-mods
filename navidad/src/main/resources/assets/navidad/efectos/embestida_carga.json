@@ -1,0 +1,41 @@
+{
+ "sonido": "navidad:krampus_pezuna",
+ "volumen": 2.0,
+ "tono": 0.7,
+ "capas": [
+  {
+   "particula": "onda_suelo",
+   "color": "#FFB070",
+   "color2": "#802010",
+   "tam": 0.3,
+   "tam2": 3.4,
+   "vida": 12,
+   "brillo": 0.8,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "humo_suave",
+   "color": "#6A5A50",
+   "tam": 0.8,
+   "tam2": 2.2,
+   "vida": 26,
+   "brillo": 0.4,
+   "forma": "anillo",
+   "radio": 1.2,
+   "alto": 0.2,
+   "cuantas": 10,
+   "velocidad": 0.12,
+   "hacia": "afuera"
+  },
+  {
+   "particula": "nieve",
+   "forma": "disco",
+   "radio": 2.0,
+   "cuantas": 30,
+   "velocidad": 0.25,
+   "hacia": "arriba"
+  }
+ ]
+}

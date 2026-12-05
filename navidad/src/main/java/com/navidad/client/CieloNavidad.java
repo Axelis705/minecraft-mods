@@ -202,11 +202,12 @@ public final class CieloNavidad {
         float vx = cy * uz, vy = cz * ux - cx * uz, vz = -cy * ux;
         float lat = 0.85F + 0.15F * Mth.sin(t * 2.1F);
         RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
-        for (int capa = 0; capa < 2; capa++) {
+        for (int capa = 0; capa < 3; capa++) {
             RenderSystem.setShaderTexture(0, capa == 0 ? LUZ : ESTRELLA);
-            float tam = (capa == 0 ? 14F : 11F) * lat;
-            float[] col = capa == 0 ? new float[]{1F, 0.85F, 0.45F} : new float[]{1F, 0.97F, 0.85F};
-            float a = estrella * (capa == 0 ? 0.55F : 1F);
+            // halo grande, destello de cuatro puntas y otro más largo (las puntas de la estrella de Belén)
+            float tam = (capa == 0 ? 26F : capa == 1 ? 20F : 34F) * lat;
+            float[] col = capa == 0 ? new float[]{1F, 0.82F, 0.4F} : capa == 1 ? new float[]{1F, 0.97F, 0.85F} : new float[]{1F, 0.9F, 0.7F};
+            float a = estrella * (capa == 0 ? 0.5F : capa == 1 ? 1F : 0.45F);
             BufferBuilder b = Tesselator.getInstance().getBuilder();
             b.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
             float[][] esq = {{-1, -1, 0, 1}, {1, -1, 1, 1}, {1, 1, 1, 0}, {-1, 1, 0, 0}};

@@ -26,6 +26,11 @@ T = {
     'navidad.libro.nochebuena_manana': ('❄ ¡Nochebuena mañana!', '❄ Christmas Eve tomorrow!'),
     'navidad.libro.nochebuena_hoy': ('★ ¡Hoy es Nochebuena!', '★ Christmas Eve today!'),
     'navidad.libro.es_nochebuena': ('★ ¡Es Nochebuena!', '★ It\'s Christmas Eve!'),
+    # ---- el Krampus netherite
+    'navidad.krampus.titulo': ('KRAMPUS', 'KRAMPUS'),
+    'navidad.krampus.titulo_sub': ('El castigo de Navidad', 'The punishment of Christmas'),
+    'navidad.krampus.fase4': ('¡DESATADO!', 'UNLEASHED!'),
+    'navidad.krampus.fase4_sub': ('Sus cuernos arden: ya no se esconde', 'His horns are burning: no more hiding'),
     # ---- textos que decían "cada mañana" o "cada noche"
     'navidad.galletas.manana': ('Santa ya se comió tus galletas. Déjale otras para la próxima Nochebuena.',
                                 'Santa already ate your cookies. Leave more for the next Christmas Eve.'),

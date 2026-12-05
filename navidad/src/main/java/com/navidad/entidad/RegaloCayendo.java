@@ -161,6 +161,8 @@ public class RegaloCayendo extends Entity {
         l.sendParticles(ParticleTypes.SNOWFLAKE, x, y + 0.4, z, 24, 0.5, 0.3, 0.5, 0.04);
         com.axeliscore.fx.Efectos.lanzar(l, com.navidad.Navidad.MODID + ":regalo_santa", new net.minecraft.world.phys.Vec3(x, base.getY(), z));
         com.axeliscore.luz.Luces.quitar(this);
+        // la caja se queda brillando un ratito (para encontrarla de noche)
+        com.axeliscore.luz.Luces.punto(l, new net.minecraft.world.phys.Vec3(x, base.getY() + 1, z), 12, 160);
         l.playSound(null, base, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 1F, 0.8F);
         l.playSound(null, base, ModRegistry.CASCABEL.get(), SoundSource.BLOCKS, 0.7F, 1.4F);
         ServerPlayer p = l.getServer().getPlayerList().getPlayerByName(para);

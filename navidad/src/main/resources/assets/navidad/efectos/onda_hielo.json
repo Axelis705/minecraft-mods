@@ -1,0 +1,56 @@
+{
+ "sonido": "minecraft:block.glass.break",
+ "volumen": 0.8,
+ "tono": 0.6,
+ "capas": [
+  {
+   "particula": "onda_suelo",
+   "color": "#BFF0FF",
+   "color2": "#5AB8FF",
+   "tam": 0.5,
+   "tam2": 7.0,
+   "vida": 12,
+   "brillo": 1.0,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "chispa_luz",
+   "color": "#FFFFFF",
+   "color2": "#7FD8FF",
+   "tam": 0.08,
+   "vida": 20,
+   "gravedad": 0.03,
+   "friccion": 0.93,
+   "forma": "anillo",
+   "radio": 1.5,
+   "alto": 0.1,
+   "cuantas": 30,
+   "velocidad": 0.45,
+   "hacia": "afuera"
+  },
+  {
+   "particula": "nieve",
+   "forma": "anillo",
+   "radio": 2.0,
+   "cuantas": 40,
+   "velocidad": 0.3,
+   "hacia": "afuera"
+  },
+  {
+   "particula": "humo_suave",
+   "color": "#E8F6FF",
+   "tam": 0.9,
+   "tam2": 2.4,
+   "vida": 30,
+   "brillo": 0.5,
+   "forma": "anillo",
+   "radio": 2.5,
+   "alto": 0.2,
+   "cuantas": 12,
+   "velocidad": 0.15,
+   "hacia": "afuera"
+  }
+ ]
+}

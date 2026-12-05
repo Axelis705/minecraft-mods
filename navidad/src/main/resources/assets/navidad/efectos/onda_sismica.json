@@ -1,0 +1,27 @@
+{
+ "sonido": "minecraft:entity.warden.sonic_boom",
+ "volumen": 0.8,
+ "tono": 1.4,
+ "capas": [
+  {
+   "particula": "onda_suelo",
+   "color": "#FFE08A",
+   "color2": "#FF5A20",
+   "tam": 4.0,
+   "tam2": 12.0,
+   "vida": 10,
+   "brillo": 1.0,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "nieve",
+   "forma": "anillo",
+   "radio": 6.0,
+   "cuantas": 50,
+   "velocidad": 0.35,
+   "hacia": "afuera"
+  }
+ ]
+}

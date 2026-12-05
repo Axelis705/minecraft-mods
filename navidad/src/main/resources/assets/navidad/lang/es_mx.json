@@ -684,5 +684,9 @@
   "navidad.libro.nochebuena_en": "❄ Nochebuena en %s noches",
   "navidad.libro.nochebuena_manana": "❄ ¡Nochebuena mañana!",
   "navidad.libro.nochebuena_hoy": "★ ¡Hoy es Nochebuena!",
-  "navidad.libro.es_nochebuena": "★ ¡Es Nochebuena!"
+  "navidad.libro.es_nochebuena": "★ ¡Es Nochebuena!",
+  "navidad.krampus.titulo": "KRAMPUS",
+  "navidad.krampus.titulo_sub": "El castigo de Navidad",
+  "navidad.krampus.fase4": "¡DESATADO!",
+  "navidad.krampus.fase4_sub": "Sus cuernos arden: ya no se esconde"
 }

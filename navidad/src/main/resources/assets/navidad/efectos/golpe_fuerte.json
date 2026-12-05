@@ -1,0 +1,45 @@
+{
+ "sonido": "minecraft:entity.player.attack.crit",
+ "volumen": 1.5,
+ "tono": 0.6,
+ "capas": [
+  {
+   "particula": "luz",
+   "color": "#FFFFFF",
+   "color2": "#FF6A30",
+   "tam": 2.4,
+   "tam2": 0.4,
+   "vida": 7,
+   "brillo": 1.3,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "onda",
+   "color": "#FFE0C0",
+   "color2": "#FF4A20",
+   "tam": 0.3,
+   "tam2": 2.6,
+   "vida": 8,
+   "brillo": 0.8,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "chispa_luz",
+   "color": "#FFFFFF",
+   "color2": "#FF7A30",
+   "tam": 0.09,
+   "vida": 14,
+   "gravedad": 0.03,
+   "friccion": 0.9,
+   "forma": "esfera",
+   "radio": 0.3,
+   "cuantas": 18,
+   "velocidad": 0.5,
+   "hacia": "afuera"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "sonido": "minecraft:entity.wither.spawn",
+ "volumen": 1.4,
+ "tono": 0.7,
+ "capas": [
+  {
+   "particula": "rayo",
+   "color": "#801010",
+   "color2": "#FF3A2A",
+   "tam": 2.2,
+   "tam2": 22.0,
+   "vida": 40,
+   "brillo": 0.9,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "onda_suelo",
+   "color": "#FF3A2A",
+   "color2": "#300000",
+   "tam": 0.5,
+   "tam2": 9.0,
+   "vida": 26,
+   "brillo": 1.0,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "humo_suave",
+   "color": "#1A1010",
+   "tam": 1.4,
+   "tam2": 4.0,
+   "vida": 80,
+   "brillo": 0.4,
+   "forma": "anillo",
+   "radio": 2.0,
+   "alto": 0.4,
+   "cuantas": 30,
+   "velocidad": 0.12,
+   "hacia": "afuera"
+  },
+  {
+   "particula": "fuego_luz",
+   "color": "#FF7050",
+   "color2": "#800000",
+   "tam": 0.5,
+   "tam2": 0.1,
+   "vida": 30,
+   "gravedad": -0.02,
+   "forma": "disco",
+   "radio": 2.5,
+   "cuantas": 40,
+   "duracion": 20,
+   "velocidad": 0.05,
+   "hacia": "arriba"
+  },
+  {
+   "particula": "sculk",
+   "forma": "anillo",
+   "radio": 4.0,
+   "cuantas": 30,
+   "velocidad": 0.05,
+   "hacia": "arriba"
+  }
+ ]
+}

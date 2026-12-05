@@ -304,7 +304,7 @@ public final class ModRegistry {
             () -> EntityType.Builder.<HombreJengibre>of(HombreJengibre::new, MobCategory.CREATURE).sized(0.4F, 1.0F).clientTrackingRange(10)
                     .build("navidad:hombre_jengibre"));
     public static final RegistryObject<EntityType<Krampus>> KRAMPUS = ENTITIES.register("krampus",
-            () -> EntityType.Builder.<Krampus>of(Krampus::new, MobCategory.MONSTER).sized(1.6F, 3.0F).fireImmune().clientTrackingRange(12)
+            () -> EntityType.Builder.<Krampus>of(Krampus::new, MobCategory.MONSTER).sized(2.1F, 4.0F).fireImmune().clientTrackingRange(12)
                     .build("navidad:krampus"));
     /** Los diablitos del Krampus. */
     public static final RegistryObject<EntityType<com.navidad.entidad.Krampusillo>> KRAMPUSILLO = ENTITIES.register("krampusillo",

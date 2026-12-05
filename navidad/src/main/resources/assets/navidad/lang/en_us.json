@@ -684,5 +684,9 @@
   "navidad.libro.nochebuena_en": "❄ Christmas Eve in %s nights",
   "navidad.libro.nochebuena_manana": "❄ Christmas Eve tomorrow!",
   "navidad.libro.nochebuena_hoy": "★ Christmas Eve today!",
-  "navidad.libro.es_nochebuena": "★ It's Christmas Eve!"
+  "navidad.libro.es_nochebuena": "★ It's Christmas Eve!",
+  "navidad.krampus.titulo": "KRAMPUS",
+  "navidad.krampus.titulo_sub": "The punishment of Christmas",
+  "navidad.krampus.fase4": "UNLEASHED!",
+  "navidad.krampus.fase4_sub": "His horns are burning: no more hiding"
 }

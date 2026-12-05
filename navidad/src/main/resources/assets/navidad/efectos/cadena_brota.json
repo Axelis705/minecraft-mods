@@ -1,0 +1,61 @@
+{
+ "sonido": "minecraft:block.chain.break",
+ "volumen": 1.0,
+ "tono": 0.6,
+ "capas": [
+  {
+   "particula": "rayo",
+   "color": "#B040FF",
+   "color2": "#FF3A3A",
+   "tam": 0.45,
+   "tam2": 3.6,
+   "vida": 14,
+   "brillo": 0.9,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "onda_suelo",
+   "color": "#C060FF",
+   "color2": "#600020",
+   "tam": 0.2,
+   "tam2": 1.4,
+   "vida": 10,
+   "brillo": 0.8,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "humo_suave",
+   "color": "#301020",
+   "tam": 0.6,
+   "tam2": 1.6,
+   "vida": 22,
+   "brillo": 0.4,
+   "forma": "disco",
+   "radio": 0.5,
+   "cuantas": 3,
+   "velocidad": 0.08,
+   "hacia": "arriba"
+  },
+  {
+   "particula": "sculk",
+   "forma": "disco",
+   "radio": 0.6,
+   "cuantas": 4,
+   "velocidad": 0.05,
+   "hacia": "arriba"
+  },
+  {
+   "particula": "critico",
+   "forma": "columna",
+   "radio": 0.3,
+   "alto": 2.5,
+   "cuantas": 8,
+   "velocidad": 0.1,
+   "hacia": "afuera"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "capas": [
+  {
+   "particula": "rayo",
+   "color": "#FFB040",
+   "color2": "#FFFFFF",
+   "tam": 0.9,
+   "tam2": 26.0,
+   "vida": 10,
+   "brillo": 1.2,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "fuego_luz",
+   "color": "#FFE080",
+   "color2": "#FF3000",
+   "tam": 0.7,
+   "tam2": 0.2,
+   "vida": 12,
+   "gravedad": 0.0,
+   "forma": "columna",
+   "radio": 0.4,
+   "alto": 18.0,
+   "cuantas": 24,
+   "velocidad": 0.02,
+   "hacia": "abajo"
+  }
+ ]
+}

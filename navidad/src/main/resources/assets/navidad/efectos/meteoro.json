@@ -1,0 +1,93 @@
+{
+ "sonido": "minecraft:entity.generic.explode",
+ "volumen": 1.6,
+ "tono": 0.8,
+ "capas": [
+  {
+   "particula": "luz",
+   "color": "#FFFFFF",
+   "color2": "#FF7A20",
+   "tam": 4.5,
+   "tam2": 1.0,
+   "vida": 10,
+   "brillo": 1.5,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "onda_suelo",
+   "color": "#FFC060",
+   "color2": "#FF3000",
+   "tam": 0.4,
+   "tam2": 3.6,
+   "vida": 14,
+   "brillo": 1.1,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "onda",
+   "color": "#FFE0A0",
+   "color2": "#FF4000",
+   "tam": 0.3,
+   "tam2": 3.0,
+   "vida": 9,
+   "brillo": 0.8,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "chispa_luz",
+   "color": "#FFF0C0",
+   "color2": "#FF3A00",
+   "tam": 0.1,
+   "vida": 26,
+   "gravedad": 0.035,
+   "friccion": 0.94,
+   "forma": "esfera",
+   "radio": 0.4,
+   "cuantas": 36,
+   "velocidad": 0.6,
+   "hacia": "afuera"
+  },
+  {
+   "particula": "fuego_luz",
+   "color": "#FFD070",
+   "color2": "#FF2A00",
+   "tam": 0.6,
+   "tam2": 0.12,
+   "vida": 30,
+   "gravedad": -0.006,
+   "forma": "disco",
+   "radio": 1.6,
+   "cuantas": 14,
+   "duracion": 16,
+   "velocidad": 0.03,
+   "hacia": "arriba"
+  },
+  {
+   "particula": "humo_suave",
+   "color": "#3A3030",
+   "tam": 1.0,
+   "tam2": 3.0,
+   "vida": 50,
+   "brillo": 0.4,
+   "forma": "disco",
+   "radio": 1.2,
+   "cuantas": 10,
+   "velocidad": 0.06,
+   "hacia": "arriba",
+   "retraso": 3
+  },
+  {
+   "particula": "lava",
+   "forma": "disco",
+   "radio": 1.2,
+   "cuantas": 6,
+   "velocidad": 0.1
+  }
+ ]
+}

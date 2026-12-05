@@ -11,7 +11,9 @@ apagón: casi negro con un brillo morado y ojos rojos). Escondido en lo oscuro, 
 
 Animaciones (los tiempos coinciden con los golpes del código, en ticks): idle, walk, run, varazos (golpes 0.5/0.9/1.4 s), cadena
 (lanza a 0.7 s), pisoton (0.6), lanza (carbones, 0.75), rugido (0.4), agarre (agarra a 0.9 y lo mete al saco), giro (0.8), soplido
-(0.9), emboscada (0.6), fase (furia), apagon (apaga todo a 1.6), aturdido, risa, hurt, death.
+(0.9), emboscada (0.6), fase (furia), apagon (apaga todo a 1.6), aturdido, risa, hurt, death; y desde la gran actualización
+embestida (galopa 0.8-1.5), lluvia (1.0), golpe_suelo (1.0), salto (cae a 1.1) y desatado (fase 4, revienta a 2.0).
+krampus_f4.png: desatado, pelo de carbón con puntas de brasa y cuernos al rojo vivo.
 Uso: python3 herramientas/krampus.py"""
 import hashlib
 import os
@@ -47,6 +49,13 @@ BASE = dict(
     cadena=(124, 124, 132), cadena_d=(66, 66, 74), laton=(178, 138, 58), laton_d=(112, 84, 34),
     abedul=(232, 230, 220), abedul_d=(40, 38, 36), liston=(176, 24, 32), boca=(40, 10, 12))
 FURIA = dict(BASE, ojo=(255, 44, 30), ojo2=(255, 170, 140), fur=(42, 28, 23), fur_l=(80, 46, 36), lengua=(214, 30, 44))
+
+
+# desatado (fase 4): pelo de carbón con puntas de brasa, cuernos al rojo vivo, ojos blancos de fuego, cadena y latón calientes
+DESATADO = dict(FURIA, fur=(34, 20, 16), fur_d=(18, 10, 8), fur_l=(196, 74, 24), gris=(120, 60, 40),
+                piel=(70, 30, 22), piel_d=(40, 14, 10), cuerno_d=(150, 40, 10), cuerno=(240, 120, 30), cuerno_l=(255, 222, 120),
+                ojo=(255, 250, 210), ojo2=(255, 190, 80), cadena=(170, 70, 40), cadena_d=(90, 30, 20), laton=(255, 170, 60),
+                laton_d=(190, 90, 20), lengua=(255, 90, 40), boca=(120, 20, 0))
 
 
 def sombra(p):
@@ -346,7 +355,7 @@ def construir():
     global P
     geo = os.path.join(A, 'geo', 'krampus.geo.json')
     tex = os.path.join(A, 'textures', 'entity')
-    for nombre, pal in (('krampus', BASE), ('krampus_f2', FURIA), ('krampus_f3', sombra(FURIA))):
+    for nombre, pal in (('krampus', BASE), ('krampus_f2', FURIA), ('krampus_f3', sombra(FURIA)), ('krampus_f4', DESATADO)):
         P = dict(pal)
         modelo().build(geo, os.path.join(tex, nombre + '.png'))
 
@@ -606,6 +615,98 @@ def animaciones():
     a.rot('arm_l', {0: [0, 0, 0], 0.8: ([-20, 0, 30], S), 3.5: ([-80, 0, 40], S)})
     a.rot('vara', {0: [0, 0, 0], 0.6: ([60, 0, 40], S), 3.5: ([90, 0, 60], S)})
     a.sound(0.2, 'navidad:krampus_ruge').sound(3.2, 'navidad:krampus_cadenas')
+    an.append(a)
+
+    # embestida (34 ticks): escarba con la pezuña y baja los cuernos (0-0.75 s), galopa con la cabeza abajo (0.8-1.5) y frena
+    a = Anim('embestida', 1.7, False)
+    a.rot('head', {0: [0, 0, 0], 0.4: ([30, 0, 0], S), 0.75: ([42, 0, 0], S), 1.5: ([44, 0, 0], S), 1.7: [0, 0, 0]})
+    a.rot('torso', {0: [0, 0, 0], 0.4: ([14, 0, 0], S), 0.8: ([30, 0, 0], S), 1.5: ([32, 0, 0], S), 1.7: [0, 0, 0]})
+    a.rot('jaw', {0: [0, 0, 0], 0.7: ([30, 0, 0], S), 1.5: ([24, 0, 0], S), 1.7: [0, 0, 0]})
+    a.rot('leg_r', {0: [0, 0, 0], 0.15: ([-40, 0, 0], S), 0.3: ([10, 0, 0], 'easeInQuart'), 0.45: ([-40, 0, 0], S), 0.6: ([10, 0, 0], 'easeInQuart'),
+                    0.8: ([-40, 0, 0], S), 0.97: ([30, 0, 0], S), 1.15: ([-40, 0, 0], S), 1.32: ([30, 0, 0], S), 1.5: ([-20, 0, 0], S),
+                    1.7: [0, 0, 0]})
+    a.rot('leg_l', {0: [0, 0, 0], 0.8: ([30, 0, 0], S), 0.97: ([-40, 0, 0], S), 1.15: ([30, 0, 0], S), 1.32: ([-40, 0, 0], S),
+                    1.5: ([10, 0, 0], S), 1.7: [0, 0, 0]})
+    for lado in ('r', 'l'):
+        a.rot('leg_' + lado + '_low', {0: [0, 0, 0], 0.8: ([30, 0, 0], S), 1.0: ([50, 0, 0], S), 1.2: ([20, 0, 0], S), 1.4: ([50, 0, 0], S),
+                                       1.7: [0, 0, 0]})
+    for lado, s in (('r', -1), ('l', 1)):
+        a.rot('arm_' + lado, {0: [0, 0, 0], 0.75: ([40, 0, 20 * s], S), 1.5: ([46, 0, 24 * s], S), 1.7: [0, 0, 0]})
+    a.pos('hips', {0: [0, 0, 0], 0.75: ([0, -2, 0], S), 0.9: ([0, -0.5, 0], S), 1.05: ([0, -2, 0], S), 1.2: ([0, -0.5, 0], S),
+                   1.35: ([0, -2, 0], S), 1.7: [0, 0, 0]})
+    a.sound(0.3, 'navidad:krampus_pezuna').sound(0.6, 'navidad:krampus_pezuna').sound(0.75, 'navidad:krampus_ruge')
+    a.sound(1.0, 'navidad:krampus_pezuna').sound(1.35, 'navidad:krampus_pezuna')
+    an.append(a)
+
+    # lluvia de carbón (golpe a 1.0 s): alza los brazos al cielo rugiendo y los baja de golpe
+    a = Anim('lluvia', 2.2, False)
+    for lado, s in (('r', -1), ('l', 1)):
+        a.rot('arm_' + lado, {0: [0, 0, 0], 0.7: ([-175, 0, 30 * s], 'easeOutQuad'), 0.9: ([-180, 0, 34 * s], S),
+                              1.0: ([-60, 0, 10 * s], 'easeInQuart'), 1.8: ([-55, 0, 14 * s], S), 2.2: [0, 0, 0]})
+        a.rot('arm_' + lado + '_low', {0: [0, 0, 0], 0.7: ([-20, 0, 0], S), 1.0: ([-40, 0, 0], S), 2.2: [0, 0, 0]})
+    a.rot('torso', {0: [0, 0, 0], 0.7: ([-26, 0, 0], S), 1.0: ([16, 0, 0], 'easeInQuart'), 1.8: ([12, 0, 0], S), 2.2: [0, 0, 0]})
+    a.rot('head', {0: [0, 0, 0], 0.7: ([-40, 0, 0], S), 1.0: ([-20, 0, 0], S), 1.8: ([-30, 0, 0], S), 2.2: [0, 0, 0]})
+    a.rot('jaw', {0: [0, 0, 0], 0.6: ([40, 0, 0], 'easeOutBack'), 1.8: ([36, 0, 0], S), 2.2: [0, 0, 0]})
+    a.rot('vara', {0: [0, 0, 0], 0.7: ([-30, 0, 0], S), 1.0: ([20, 0, 0], S), 2.2: [0, 0, 0]})
+    a.sound(0.6, 'navidad:krampus_ruge').sound(1.0, 'minecraft:entity.blaze.shoot')
+    an.append(a)
+
+    # golpe al suelo (cadenas del infierno a 1.0 s): sube los dos puños y los clava en la nieve
+    a = Anim('golpe_suelo', 1.8, False)
+    for lado, s in (('r', -1), ('l', 1)):
+        a.rot('arm_' + lado, {0: [0, 0, 0], 0.7: ([-190, 0, 6 * s], 'easeOutQuad'), 0.85: ([-195, 0, 4 * s], S),
+                              1.0: ([-40, 0, 10 * s], 'easeInQuart'), 1.4: ([-38, 0, 12 * s], S), 1.8: [0, 0, 0]})
+        a.rot('arm_' + lado + '_low', {0: [0, 0, 0], 0.7: ([-30, 0, 0], S), 1.0: ([-10, 0, 0], S), 1.8: [0, 0, 0]})
+        a.rot('leg_' + lado, {0: [0, 0, 0], 1.0: ([-30, 0, 0], S), 1.4: ([-28, 0, 0], S), 1.8: [0, 0, 0]})
+        a.rot('leg_' + lado + '_low', {0: [0, 0, 0], 1.0: ([40, 0, 0], S), 1.4: ([38, 0, 0], S), 1.8: [0, 0, 0]})
+    a.rot('torso', {0: [0, 0, 0], 0.7: ([-20, 0, 0], S), 1.0: ([40, 0, 0], 'easeInQuart'), 1.4: ([38, 0, 0], S), 1.8: [0, 0, 0]})
+    a.pos('hips', {0: [0, 0, 0], 0.7: ([0, 1, 0], S), 1.0: ([0, -4, 0], 'easeInQuart'), 1.4: ([0, -4, 0], S), 1.8: [0, 0, 0]})
+    a.rot('head', {0: [0, 0, 0], 0.7: ([-24, 0, 0], S), 1.0: ([10, 0, 0], S), 1.8: [0, 0, 0]})
+    a.rot('jaw', {0: [0, 0, 0], 0.9: ([40, 0, 0], S), 1.4: ([30, 0, 0], S), 1.8: [0, 0, 0]})
+    a.sound(0.95, 'minecraft:entity.ravager.attack').sound(1.0, 'navidad:krampus_cadenas')
+    an.append(a)
+
+    # salto sísmico: se agacha (0-0.4), brinca (0.4), en el aire encoge las patas, cae a 1.1 s de golpe y se levanta
+    a = Anim('salto', 2.2, False)
+    a.pos('hips', {0: [0, 0, 0], 0.35: ([0, -5, 0], S), 0.45: ([0, 2, 0], 'easeOutQuad'), 1.0: ([0, 1, 0], S), 1.1: ([0, -7, 0], 'easeInQuart'),
+                   1.6: ([0, -6, 0], S), 2.2: [0, 0, 0]})
+    for lado, s in (('r', -1), ('l', 1)):
+        a.rot('leg_' + lado, {0: [0, 0, 0], 0.35: ([-50, 0, 0], S), 0.45: ([20, 0, 0], S), 0.7: ([-60, 0, 0], S), 1.0: ([-20, 0, 0], S),
+                              1.1: ([-60, 0, 0], S), 1.6: ([-55, 0, 0], S), 2.2: [0, 0, 0]})
+        a.rot('leg_' + lado + '_low', {0: [0, 0, 0], 0.35: ([70, 0, 0], S), 0.45: ([0, 0, 0], S), 0.7: ([80, 0, 0], S), 1.1: ([80, 0, 0], S),
+                                       1.6: ([70, 0, 0], S), 2.2: [0, 0, 0]})
+        a.rot('arm_' + lado, {0: [0, 0, 0], 0.35: ([40, 0, 30 * s], S), 0.5: ([-170, 0, 20 * s], 'easeOutQuad'), 1.0: ([-150, 0, 20 * s], S),
+                              1.1: ([-20, 0, 40 * s], 'easeInQuart'), 1.6: ([-20, 0, 40 * s], S), 2.2: [0, 0, 0]})
+    a.rot('torso', {0: [0, 0, 0], 0.35: ([24, 0, 0], S), 0.5: ([-14, 0, 0], S), 1.1: ([34, 0, 0], 'easeInQuart'), 1.6: ([30, 0, 0], S),
+                    2.2: [0, 0, 0]})
+    a.rot('head', {0: [0, 0, 0], 0.5: ([-20, 0, 0], S), 1.1: ([20, 0, 0], S), 1.6: ([-10, 0, 0], S), 2.2: [0, 0, 0]})
+    a.rot('jaw', {0: [0, 0, 0], 0.4: ([30, 0, 0], S), 1.1: ([44, 0, 0], S), 1.8: ([30, 0, 0], S), 2.2: [0, 0, 0]})
+    a.sound(0.4, 'navidad:krampus_ruge').sound(1.1, 'minecraft:entity.generic.explode')
+    an.append(a)
+
+    # desatado (fase 4, 3.2 s): se encoge temblando, y a los 2 s revienta en brasas con los brazos abiertos rugiendo al cielo
+    a = Anim('desatado', 3.2, False)
+    a.pos('hips', {0: [0, 0, 0], 0.8: ([0, -6, 0], S), 1.9: ([0, -6, 0], S), 2.05: ([0, 2, 0], 'easeOutBack'), 3.0: ([0, 1, 0], S), 3.2: [0, 0, 0]})
+    tor = {0: [0, 0, 0], 0.8: ([44, 0, 0], S)}
+    for i, t in enumerate([1.0, 1.15, 1.3, 1.45, 1.6, 1.75, 1.9]):
+        tor[t] = ([42 + (3 if i % 2 else -3), 0, 4 if i % 2 else -4], S)
+    tor[2.05] = ([-34, 0, 0], 'easeOutBack')
+    tor[3.0] = ([-30, 0, 0], S)
+    tor[3.2] = [0, 0, 0]
+    a.rot('torso', tor)
+    a.rot('head', {0: [0, 0, 0], 0.8: ([30, 0, 0], S), 1.9: ([34, 0, 0], S), 2.05: ([-44, 0, 0], 'easeOutBack'), 2.4: ([-40, 0, 8], S),
+                   2.7: ([-44, 0, -8], S), 3.0: ([-40, 0, 0], S), 3.2: [0, 0, 0]})
+    a.rot('jaw', {0: [0, 0, 0], 1.9: ([10, 0, 0], S), 2.05: ([46, 0, 0], 'easeOutBack'), 3.0: ([42, 0, 0], S), 3.2: [0, 0, 0]})
+    for lado, s in (('r', -1), ('l', 1)):
+        a.rot('arm_' + lado, {0: [0, 0, 0], 0.8: ([20, 0, 10 * s], S), 1.9: ([24, 0, 8 * s], S), 2.05: ([-130, 0, 80 * s], 'easeOutBack'),
+                              3.0: ([-125, 0, 76 * s], S), 3.2: [0, 0, 0]})
+        a.rot('arm_' + lado + '_low', {0: [0, 0, 0], 0.8: ([-60, 0, 0], S), 1.9: ([-60, 0, 0], S), 2.05: ([-20, 0, 0], S), 3.2: [0, 0, 0]})
+        a.rot('leg_' + lado, {0: [0, 0, 0], 0.8: ([-50, 0, 0], S), 1.9: ([-50, 0, 0], S), 2.05: ([-10, 0, 0], S), 3.2: [0, 0, 0]})
+        a.rot('leg_' + lado + '_low', {0: [0, 0, 0], 0.8: ([70, 0, 0], S), 1.9: ([70, 0, 0], S), 2.05: ([10, 0, 0], S), 3.2: [0, 0, 0]})
+    for i in (1, 2, 3):
+        a.rot(f'cascabel_{i}', {0: [0, 0, 0], 2.1: ([0, 0, 40], S), 2.3: ([0, 0, -40], S), 2.5: ([0, 0, 30], S), 2.8: ([0, 0, 0], S)})
+    a.sound(0.2, 'navidad:krampus_cadenas').sound(1.0, 'minecraft:entity.warden.heartbeat').sound(1.5, 'minecraft:entity.warden.heartbeat')
+    a.sound(2.0, 'navidad:krampus_ruge')
     an.append(a)
 
     save_anims('krampus', an, os.path.join(A, 'animations', 'krampus.animation.json'))

@@ -1,0 +1,39 @@
+{
+ "capas": [
+  {
+   "particula": "fuego_luz",
+   "color": "#FFD070",
+   "color2": "#FF3A00",
+   "tam": 0.45,
+   "tam2": 0.1,
+   "vida": 16,
+   "gravedad": -0.004,
+   "forma": "disco",
+   "radio": 1.0,
+   "cuantas": 4,
+   "velocidad": 0.04,
+   "hacia": "arriba"
+  },
+  {
+   "particula": "humo_suave",
+   "color": "#504540",
+   "tam": 0.9,
+   "tam2": 2.0,
+   "vida": 22,
+   "brillo": 0.35,
+   "forma": "disco",
+   "radio": 1.0,
+   "cuantas": 2,
+   "velocidad": 0.05,
+   "hacia": "arriba"
+  },
+  {
+   "particula": "nieve",
+   "forma": "disco",
+   "radio": 1.4,
+   "cuantas": 8,
+   "velocidad": 0.2,
+   "hacia": "arriba"
+  }
+ ]
+}

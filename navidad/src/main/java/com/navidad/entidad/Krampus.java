@@ -83,7 +83,18 @@ import java.util.UUID;
  * de su botín. Si viene de visita (o lo llamaron con la campana) y amanece al aire libre, o si se queda solo, se va riéndose.
  */
 public class Krampus extends Jefe {
-    static final float VARA_DMG = 5, CADENA_DMG = 4, PISOTON_DMG = 6, GIRO_DMG = 8, EMBOSCADA_DMG = 10, APRETON_DMG = 1.5F;
+    /**
+     * Pensado para pelear en netherite (dos jugadores con armadura de netherite y espadas encantadas): pega fuerte y una parte de cada
+     * golpe grande ({@link #PERFORA}) atraviesa la armadura como magia (la protección del encantamiento sí la baja).
+     */
+    static final float VARA_DMG = 12, CADENA_DMG = 8, PISOTON_DMG = 14, GIRO_DMG = 16, EMBOSCADA_DMG = 18, APRETON_DMG = 3F;
+    static final float EMBESTIDA_DMG = 18, METEORO_DMG = 13, CADENAS_DMG = 12, SALTO_DMG = 16, ONDA_DMG = 10;
+    /** Qué parte del golpe atraviesa la armadura. */
+    static final float PERFORA = 0.4F;
+    /** Vida: 1000 con un jugador y 450 más por cada uno de más que pelea (dos en netherite: 1450). */
+    static final float VIDA_BASE = 1000, VIDA_EXTRA = 450;
+    /** Se dibuja 1.35 veces más grande (lo que sale de sus manos va más arriba). */
+    public static final float ESCALA = 1.35F;
     /** Cuánto daño por la espalda aguanta el saco. */
     static final float SACO_MAX = 30F;
     static final int SACO_GENTE = 2, SACO_TIEMPO = 180, FORCEJEOS = 12, SACO_REGRESA = 500;
@@ -111,6 +122,14 @@ public class Krampus extends Jefe {
     private Vec3 apuntaGancho;
     /** Si vino de visita o con la campana: al amanecer al aire libre se va. */
     public boolean seVaDeDia;
+    /** Para cuántos jugadores tiene la vida (solo sube). */
+    private int vidaPara = 1;
+    /** Cosas que pasan unos ticks después (carbones que caen, ondas del salto...): {cuándo (tickCount), qué}. */
+    private final List<Object[]> luego = new ArrayList<>();
+    private Vec3 embisteDir, saltoA;
+    private final Set<UUID> embestidos = new HashSet<>();
+    /** Para la prueba con fotos y el registro. */
+    public static int embestidas, meteoros, cadenasBrotadas, saltos, desatados;
 
     // ------------------------------------------------------------------ ataques
 
@@ -131,13 +150,14 @@ public class Krampus extends Jefe {
             .alEmpezar((j, t) -> k(j).avisarGancho(t)).alGolpe((j, t) -> k(j).lanzarGancho());
     private static final Ataque PISOTON = new Ataque("pisoton").clip("pisoton").dura(22).golpe(12).distancia(2, 9).peso(2).espera(70)
             .despues(36).alEmpezar((j, t) -> Aviso.anillo(j.level(), j.position(), 7F, 1.8F, 12).alto(0.9).color(Aviso.AMARILLO)
-                    .dano(j, j.dano(PISOTON_DMG)).empuje(1.0, 0.45).particulas("snow").temblor(0.4F).lanzar());
+                    .dano(j, j.dano(PISOTON_DMG) * (1 - PERFORA)).alPegar((av, v) -> k(j).perforar(v, j.dano(PISOTON_DMG)))
+                    .empuje(1.0, 0.45).particulas("snow").temblor(0.4F).alTerminar(av -> k(j).efecto("onda_hielo", j.position())).lanzar());
     private static final Ataque CARBONES = new Ataque("carbones").clip("lanza").dura(28).golpe(15).distancia(6, 22).peso(2).espera(80)
             .despues(32).alGolpe((j, t) -> {
                 if (t == null) {
                     return;
                 }
-                Vec3 desde = j.position().add(0, 2.8, 0);
+                Vec3 desde = j.position().add(0, 2.8 * ESCALA, 0);
                 for (int i = -1; i <= 1; i++) {
                     Proyectil p = Proyectil.hacia(j.level(), Proyectiles.CARBON, j, desde, t, 0.85F);
                     if (i != 0) {
@@ -158,7 +178,9 @@ public class Krampus extends Jefe {
             });
     /** Fase 2: da vueltas con la cadena. */
     private static final Ataque GIRO = new Ataque("giro").clip("giro").dura(32).golpe(16).distancia(0, 6).peso(2).espera(140).despues(32)
-            .alEmpezar((j, t) -> Aviso.circulo(j.level(), j.position(), 6.5F, 16).color(Aviso.ROJO).dano(j, j.dano(GIRO_DMG)).empuje(1.3, 0.4)
+            .alEmpezar((j, t) -> Aviso.circulo(j.level(), j.position(), 6.5F, 16).color(Aviso.ROJO).dano(j, j.dano(GIRO_DMG) * (1 - PERFORA))
+                    .alPegar((av, v) -> k(j).perforar(v, j.dano(GIRO_DMG))).empuje(1.3, 0.4)
+                    .alTerminar(av -> k(j).efecto("giro_cadena", j.position().add(0, 1.6, 0)))
                     .particulas("crit").temblor(0.3F).lanzar());
     /** Fase 2: cascabeles malditos que persiguen a cada quien. */
     private static final Ataque CASCABELES = new Ataque("cascabeles").clip("risa").dura(32).golpe(8).distancia(4, 24).peso(2).espera(150)
@@ -166,7 +188,7 @@ public class Krampus extends Jefe {
                 int n = 0;
                 for (Player p : j.level().players()) {
                     if (n < 3 && (p.distanceTo(j) < 26 && Combate.blanco(j, p) || p == t)) {
-                        Proyectil.hacia(j.level(), Proyectiles.CASCABEL, j, j.position().add(0, 3.0, 0), p, 0.45F).persiguiendo(p);
+                        Proyectil.hacia(j.level(), Proyectiles.CASCABEL, j, j.position().add(0, 3.0 * ESCALA, 0), p, 0.45F).persiguiendo(p);
                         n++;
                     }
                 }
@@ -178,18 +200,38 @@ public class Krampus extends Jefe {
     private static final Ataque EMBOSCADA = new Ataque("emboscada").clip("emboscada").dura(24).golpe(99).distancia(0, 30).peso(3).espera(110)
             .despues(30).alEmpezar((j, t) -> k(j).emboscar(t));
 
+    /** Embestida: baja los cuernos, avisa con una franja y se lanza; al que alcanza lo avienta lejos. Si choca con un muro se aturde. */
+    private static final Ataque EMBESTIDA = new Ataque("embestida").clip("embestida").dura(34).golpe(99).distancia(6, 22).peso(3).espera(150)
+            .despues(28).alEmpezar((j, t) -> k(j).avisarEmbestida(t)).mientras((j, t, tick) -> k(j).embestir(tick));
+    /** Lluvia de carbón ardiente: ruge al cielo y caen carbones encendidos donde están todos (círculos de aviso). */
+    private static final Ataque LLUVIA = new Ataque("lluvia").clip("lluvia").dura(44).golpe(20).distancia(0, 30).peso(2).espera(280)
+            .despues(30).alGolpe((j, t) -> k(j).lluvia());
+    /** Cadenas del infierno: golpea el suelo y brotan cadenas en estrella (franjas de aviso); al que agarran lo aturden. */
+    private static final Ataque CADENAS_SUELO = new Ataque("cadenas_suelo").clip("golpe_suelo").dura(36).golpe(99).distancia(0, 18).peso(2)
+            .espera(220).despues(30).alEmpezar((j, t) -> k(j).cadenasDelSuelo(t));
+    /** Salto sísmico: brinca hasta alguien y al caer manda dos ondas por el suelo (hay que saltarlas). */
+    private static final Ataque SALTO = new Ataque("salto").clip("salto").dura(44).golpe(99).distancia(5, 22).peso(2).espera(200)
+            .despues(30).alEmpezar((j, t) -> k(j).avisarSalto(t)).mientras((j, t, tick) -> k(j).saltar(tick));
+
     private static final List<Fase> FASES = List.of(
             new Fase(1F).color(BossEvent.BossBarColor.PURPLE).musica(Navidad.MODID + ":krampus_musica")
-                    .ataque(VARAZOS).ataque(CADENA).ataque(PISOTON).ataque(CARBONES).ataque(RUGIDO),
+                    .ataque(VARAZOS).ataque(CADENA).ataque(PISOTON).ataque(CARBONES).ataque(RUGIDO).ataque(EMBESTIDA),
             new Fase(0.65F).color(BossEvent.BossBarColor.RED).titulo(Component.translatable("navidad.krampus.fase2"), 0xFF3A2A)
                     .subtitulo(Component.translatable("navidad.krampus.fase2_sub")).entrada("fase", 52).dano(1.2F).rapidez(1.3F)
                     .caminar(1.15F).aspecto(1).musica(Navidad.MODID + ":krampus_musica")
                     .ataque(VARAZOS).ataque(CADENA).ataque(AGARRE).ataque(GIRO).ataque(PISOTON).ataque(CARBONES).ataque(CASCABELES)
-                    .ataque(RUGIDO),
+                    .ataque(RUGIDO).ataque(EMBESTIDA).ataque(LLUVIA).ataque(CADENAS_SUELO),
             new Fase(0.3F).color(BossEvent.BossBarColor.WHITE).titulo(Component.translatable("navidad.krampus.fase3"), 0xB8B0FF)
                     .subtitulo(Component.translatable("navidad.krampus.fase3_sub")).entrada("apagon", 52).dano(1.3F).rapidez(1.4F)
                     .caminar(1.3F).aspecto(2).musica(Navidad.MODID + ":krampus_apagon_musica").alEntrar(j -> k(j).apagon())
-                    .ataque(VARAZOS).ataque(CADENA).ataque(AGARRE).ataque(SOPLIDO).ataque(EMBOSCADA).ataque(GIRO));
+                    .ataque(VARAZOS).ataque(CADENA).ataque(AGARRE).ataque(SOPLIDO).ataque(EMBOSCADA).ataque(GIRO).ataque(SALTO)
+                    .ataque(CADENAS_SUELO),
+            // fase 4: se le prenden los cuernos y el pelo en brasas; ya no se esconde, pega con todo
+            new Fase(0.12F).color(BossEvent.BossBarColor.RED).titulo(Component.translatable("navidad.krampus.fase4"), 0xFF5A1E)
+                    .subtitulo(Component.translatable("navidad.krampus.fase4_sub")).entrada("desatado", 64).dano(1.5F).rapidez(1.6F)
+                    .caminar(1.45F).aspecto(3).musica(Navidad.MODID + ":krampus_musica").alEntrar(j -> k(j).desatar())
+                    .ataque(VARAZOS).ataque(EMBESTIDA).ataque(LLUVIA).ataque(CADENAS_SUELO).ataque(SALTO).ataque(GIRO).ataque(CARBONES)
+                    .ataque(AGARRE));
 
     public Krampus(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -197,8 +239,9 @@ public class Krampus extends Jefe {
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 400.0).add(Attributes.ARMOR, 8.0).add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.25).add(Attributes.ATTACK_DAMAGE, 10.0).add(Attributes.FOLLOW_RANGE, 48.0);
+        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, VIDA_BASE).add(Attributes.ARMOR, 14.0).add(Attributes.ARMOR_TOUGHNESS, 8.0)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 1.0).add(Attributes.MOVEMENT_SPEED, 0.27).add(Attributes.ATTACK_DAMAGE, 14.0)
+                .add(Attributes.FOLLOW_RANGE, 64.0);
     }
 
     @Override
@@ -281,14 +324,15 @@ public class Krampus extends Jefe {
 
     void varazo(LivingEntity t, boolean ultimo) {
         mirarA(t);
-        Aviso.cono(level(), position(), getYRot(), 5.4F, 110, 8).color(Aviso.NARANJA).dano(this, dano(VARA_DMG))
+        Aviso.cono(level(), position(), getYRot(), 5.4F * ESCALA, 110, 8).color(Aviso.NARANJA).dano(this, dano(VARA_DMG) * (1 - PERFORA))
+                .alPegar((av, v) -> perforar(v, dano(VARA_DMG)))
                 .empuje(ultimo ? 1.2 : 0.35, ultimo ? 0.4 : 0.1).particulas("crit").lanzar();
     }
 
     /** Dónde sale el gancho: su mano izquierda, un poco al frente. */
     private Vec3 manoGancho() {
-        Vec3 lado = Vec3.directionFromRotation(0, yBodyRot - 90F).scale(0.8);
-        return position().add(lado).add(0, 1.8, 0).add(Vec3.directionFromRotation(0, yBodyRot).scale(0.6));
+        Vec3 lado = Vec3.directionFromRotation(0, yBodyRot - 90F).scale(0.8 * ESCALA);
+        return position().add(lado).add(0, 1.8 * ESCALA, 0).add(Vec3.directionFromRotation(0, yBodyRot).scale(0.6 * ESCALA));
     }
 
     /** Avisa con una línea desde su mano hasta donde estás AHORA: ahí va a llegar el gancho (hazte a un lado). */
@@ -592,9 +636,9 @@ public class Krampus extends Jefe {
             return;
         }
         int i = getPassengers().indexOf(p);
-        Vec3 atras = Vec3.directionFromRotation(0, yBodyRot).scale(-0.85);
-        Vec3 lado = Vec3.directionFromRotation(0, yBodyRot + 90F).scale(i == 0 ? 0 : 0.25);
-        f.accept(p, getX() + atras.x + lado.x, getY() + 1.05, getZ() + atras.z + lado.z);
+        Vec3 atras = Vec3.directionFromRotation(0, yBodyRot).scale(-0.85 * ESCALA);
+        Vec3 lado = Vec3.directionFromRotation(0, yBodyRot + 90F).scale(i == 0 ? 0 : 0.3);
+        f.accept(p, getX() + atras.x + lado.x, getY() + 1.05 * ESCALA, getZ() + atras.z + lado.z);
     }
 
     // ------------------------------------------------------------------ el apagón
@@ -785,7 +829,8 @@ public class Krampus extends Jefe {
         yBodyRot = getYRot();
         yHeadRot = getYRot();
         sl.playSound(null, BlockPos.containing(donde), ModRegistry.KRAMPUS_CASCABELES.get(), SoundSource.HOSTILE, 1.6F, 1.0F);
-        Aviso.circulo(sl, v.position(), 2.4F, 12).color(Aviso.ROJO).dano(this, dano(EMBOSCADA_DMG)).empuje(1.2, 0.45).lanzar();
+        Aviso.circulo(sl, v.position(), 2.4F, 12).color(Aviso.ROJO).dano(this, dano(EMBOSCADA_DMG) * (1 - PERFORA))
+                .alPegar((av, w) -> perforar(w, dano(EMBOSCADA_DMG))).empuje(1.2, 0.45).lanzar();
         oscurecer(sl);
         emboscadas++;
         Navidad.LOGGER.info("NAVIDAD_KRAMPUS_EMBOSCADA detrás de {}", v.getName().getString());
@@ -793,7 +838,7 @@ public class Krampus extends Jefe {
 
     /** (Lo llama el farol) Alguien encendió un farol: si está junto a él, lo deslumbra. */
     public void alEncenderFarol(BlockPos p, Player quien) {
-        if (fase() < 2 || distanceToSqr(Vec3.atCenterOf(p)) > (LUZ + 1.5) * (LUZ + 1.5)) {
+        if (fase() != 2 || distanceToSqr(Vec3.atCenterOf(p)) > (LUZ + 1.5) * (LUZ + 1.5)) {
             return;
         }
         deslumbrar(60);
@@ -827,17 +872,294 @@ public class Krampus extends Jefe {
         }
     }
 
+    // ------------------------------------------------------------------ netherite: vida, daño que perfora, efectos
+
+    /** La parte del golpe que atraviesa la armadura (como magia; la protección del encantamiento sí la baja). */
+    void perforar(LivingEntity v, float total) {
+        if (v == null || !v.isAlive() || v == this || level().isClientSide) {
+            return;
+        }
+        com.axeliscore.plat.Plat.sinInvulnerable(v);
+        v.hurt(damageSources().indirectMagic(this, this), total * PERFORA);
+    }
+
+    /** Lanza un efecto del mod (navidad:...) donde se pide. */
+    void efecto(String id, Vec3 donde) {
+        if (level() instanceof ServerLevel sl) {
+            Efectos.lanzar(sl, Navidad.MODID + ":" + id, donde);
+        }
+    }
+
+    /** Pone la vida para {@code jugadores} (solo sube; lo que sube se suma también a la vida que le queda). */
+    public void ajustarVida(int jugadores) {
+        jugadores = Math.max(1, Math.min(6, jugadores));
+        if (jugadores <= vidaPara && getMaxHealth() >= VIDA_BASE) {
+            return;
+        }
+        float antes = getMaxHealth();
+        float max = VIDA_BASE + VIDA_EXTRA * (jugadores - 1);
+        var at = getAttribute(Attributes.MAX_HEALTH);
+        if (at != null && max > antes) {
+            at.setBaseValue(max);
+            setHealth(getHealth() + (max - antes));
+        }
+        vidaPara = Math.max(vidaPara, jugadores);
+        Navidad.LOGGER.info("NAVIDAD_KRAMPUS vida para {} jugador(es): {}", vidaPara, getMaxHealth());
+    }
+
+    public int vidaPara() {
+        return vidaPara;
+    }
+
+    private void despues(int ticks, Runnable r) {
+        luego.add(new Object[]{tickCount + ticks, r});
+    }
+
+    private void tickLuego() {
+        if (luego.isEmpty() || deathTime > 0) {
+            luego.clear();
+            return;
+        }
+        for (int i = 0; i < luego.size(); i++) {
+            Object[] o = luego.get(i);
+            if (tickCount >= (Integer) o[0]) {
+                luego.remove(i--);
+                try {
+                    ((Runnable) o[1]).run();
+                } catch (RuntimeException ex) {
+                    Navidad.LOGGER.warn("NAVIDAD_KRAMPUS luego: {}", ex.toString());
+                }
+            }
+        }
+    }
+
+    private List<Player> enLaPelea(double radio) {
+        List<Player> out = new ArrayList<>();
+        for (Player p : level().players()) {
+            if (p.isAlive() && !p.isSpectator() && p.distanceTo(this) < radio && Combate.blanco(this, p) && !ensacado(p.getUUID())) {
+                out.add(p);
+            }
+        }
+        return out;
+    }
+
+    // ------------------------------------------------------------------ embestida
+
+    void avisarEmbestida(LivingEntity t) {
+        if (t == null) {
+            embisteDir = Vec3.directionFromRotation(0, getYRot());
+        } else {
+            mirarA(t);
+            Vec3 d = new Vec3(t.getX() - getX(), 0, t.getZ() - getZ());
+            embisteDir = d.lengthSqr() < 0.01 ? Vec3.directionFromRotation(0, getYRot()) : d.normalize();
+        }
+        embestidos.clear();
+        Aviso.linea(level(), position(), Combate.giro(position(), position().add(embisteDir)), 20F, 2.8F, 16).color(Aviso.ROJO).lanzar();
+        efecto("embestida_carga", position());
+    }
+
+    void embestir(int tick) {
+        if (embisteDir == null) {
+            return;
+        }
+        float giro = Combate.giro(position(), position().add(embisteDir));
+        setYRot(giro);
+        yBodyRot = giro;
+        yHeadRot = giro;
+        if (tick < 16 || tick > 30) {
+            if (tick < 16) {
+                getNavigation().stop();
+            }
+            return;
+        }
+        if (tick == 16) {
+            embestidas++;
+            Fx.shakeNear(this, 20, 0.4F, 14);
+        }
+        getNavigation().stop();
+        setDeltaMovement(embisteDir.x * 1.15, getDeltaMovement().y, embisteDir.z * 1.15);
+        hasImpulse = true;
+        if (tick % 2 == 0) {
+            efecto("embestida_estela", position());
+        }
+        for (Player p : enLaPelea(4)) {
+            if (!embestidos.contains(p.getUUID()) && p.getBoundingBox().intersects(getBoundingBox().inflate(0.8))) {
+                embestidos.add(p.getUUID());
+                Combate.danar(p, Combate.fuente(level(), this), dano(EMBESTIDA_DMG) * (1 - PERFORA));
+                perforar(p, dano(EMBESTIDA_DMG));
+                Combate.empujarDesde(p, position().subtract(embisteDir), 2.4, 0.7);
+                efecto("golpe_fuerte", p.position().add(0, 1, 0));
+                if (p instanceof ServerPlayer sp) {
+                    Fx.shake(sp, 0.8F, 16);
+                }
+            }
+        }
+        // se estrella contra un muro: se aturde un momento (¡aprovecha!)
+        if (horizontalCollision && tick > 18) {
+            efecto("golpe_fuerte", position().add(embisteDir.scale(1.2 * ESCALA)).add(0, 1.5, 0));
+            Fx.shakeNear(this, 16, 0.7F, 16);
+            com.axeliscore.combat.Estados.aplicar(this, com.axeliscore.combat.Estados.ATURDIDO, 70);
+            playAction("aturdido", 0);
+            embisteDir = null;
+            setDeltaMovement(Vec3.ZERO);
+        }
+    }
+
+    // ------------------------------------------------------------------ lluvia de carbón
+
+    void lluvia() {
+        if (!(level() instanceof ServerLevel sl)) {
+            return;
+        }
+        Fx.shakeNear(this, 30, 0.5F, 20);
+        efecto("lluvia_cielo", position().add(0, 4 * ESCALA, 0));
+        List<Vec3> lugares = new ArrayList<>();
+        for (Player p : enLaPelea(34)) {
+            lugares.add(p.position());
+            for (int i = 0; i < (fase() >= 3 ? 3 : 2); i++) {
+                double a = random.nextDouble() * Math.PI * 2, r = 3 + random.nextDouble() * 5;
+                lugares.add(p.position().add(Math.cos(a) * r, 0, Math.sin(a) * r));
+            }
+        }
+        for (int i = 0; i < 3; i++) {
+            double a = random.nextDouble() * Math.PI * 2, r = 4 + random.nextDouble() * 8;
+            lugares.add(position().add(Math.cos(a) * r, 0, Math.sin(a) * r));
+        }
+        java.util.Collections.shuffle(lugares, new java.util.Random(random.nextLong()));
+        int n = Math.min(16, lugares.size());
+        for (int i = 0; i < n; i++) {
+            Vec3 lugar = Combate.alSuelo(sl, lugares.get(i).add(0, 2, 0));
+            int cuando = i * 4;
+            despues(cuando, () -> {
+                Aviso.circulo(sl, lugar, 2.4F, 24).color(Aviso.NARANJA).dano(this, dano(METEORO_DMG) * (1 - PERFORA))
+                        .alPegar((av, v) -> perforar(v, dano(METEORO_DMG))).empuje(0.7, 0.5).temblor(0.3F)
+                        .alTerminar(av -> {
+                            efecto("meteoro", lugar);
+                            com.axeliscore.luz.Luces.punto(sl, lugar.add(0, 1, 0), 15, 16);
+                        }).lanzar();
+            });
+            // el carbón que cae (una columna de fuego del cielo) justo antes de pegar
+            despues(cuando + 14, () -> efecto("meteoro_cae", lugar));
+            meteoros++;
+        }
+    }
+
+    // ------------------------------------------------------------------ cadenas del infierno
+
+    void cadenasDelSuelo(LivingEntity t) {
+        if (!(level() instanceof ServerLevel sl)) {
+            return;
+        }
+        mirarA(t);
+        float base = t == null ? getYRot() : Combate.giro(position(), t.position());
+        int n = fase() >= 3 ? 8 : 5;
+        float largo = 18F;
+        for (int i = 0; i < n; i++) {
+            float g = base + i * (360F / n);
+            Vec3 dir = Vec3.directionFromRotation(0, g);
+            Aviso.linea(sl, position(), g, largo, 2.2F, 20).color(Aviso.MORADO).dano(this, dano(CADENAS_DMG) * (1 - PERFORA))
+                    .alPegar((av, v) -> perforar(v, dano(CADENAS_DMG))).estado(com.axeliscore.combat.Estados.ATURDIDO, 16, 0).empuje(0.3, 0.6)
+                    .alTerminar(av -> {
+                        for (double d = 1.8; d <= largo; d += 2.4) {
+                            Vec3 q = Combate.alSuelo(sl, position().add(dir.scale(d)).add(0, 2, 0));
+                            int k = (int) (d / 2.4);
+                            despues(k, () -> efecto("cadena_brota", q));
+                        }
+                    }).lanzar();
+        }
+        despues(20, () -> {
+            Fx.shakeNear(this, 24, 0.6F, 18);
+            sl.playSound(null, blockPosition(), ModRegistry.KRAMPUS_CADENAS.get(), net.minecraft.sounds.SoundSource.HOSTILE, 3F, 0.6F);
+        });
+        cadenasBrotadas++;
+    }
+
+    // ------------------------------------------------------------------ salto sísmico
+
+    void avisarSalto(LivingEntity t) {
+        if (!(level() instanceof ServerLevel sl) || t == null) {
+            saltoA = null;
+            return;
+        }
+        mirarA(t);
+        saltoA = Combate.alSuelo(sl, t.position().add(0, 2, 0));
+        Vec3 donde = saltoA;
+        Aviso.circulo(sl, donde, 3.6F, 22).color(Aviso.ROJO).dano(this, dano(SALTO_DMG) * (1 - PERFORA))
+                .alPegar((av, v) -> perforar(v, dano(SALTO_DMG))).empuje(1.4, 0.7).temblor(0.9F)
+                .alTerminar(av -> {
+                    efecto("salto_impacto", donde);
+                    com.axeliscore.luz.Luces.punto(sl, donde.add(0, 1, 0), 13, 12);
+                    // dos ondas por el suelo: brinca para que no te alcancen
+                    for (int k = 0; k < 2; k++) {
+                        float afuera = 7.5F + k * 4.5F, adentro = afuera - 2.2F;
+                        despues(3 + k * 7, () -> Aviso.anillo(sl, donde, afuera, adentro, 6).alto(0.9).color(Aviso.AMARILLO)
+                                .dano(this, dano(ONDA_DMG) * (1 - PERFORA)).alPegar((av2, v) -> perforar(v, dano(ONDA_DMG))).empuje(0.9, 0.5)
+                                .alTerminar(av2 -> efecto("onda_sismica", donde)).lanzar());
+                    }
+                }).lanzar();
+    }
+
+    void saltar(int tick) {
+        getNavigation().stop();
+        if (saltoA == null) {
+            return;
+        }
+        if (tick == 8) {
+            // llega en ~14 ticks: en el aire la vuelta horizontal se frena (0.91 por tick)
+            double dx = saltoA.x - getX(), dz = saltoA.z - getZ(), dy = saltoA.y - getY();
+            setDeltaMovement(dx / 8.1, 0.62 + dy / 14.0, dz / 8.1);
+            hasImpulse = true;
+            efecto("embestida_carga", position());
+            saltos++;
+        }
+    }
+
+    // ------------------------------------------------------------------ fase 4: desatado
+
+    void desatar() {
+        if (!(level() instanceof ServerLevel sl)) {
+            return;
+        }
+        desatados++;
+        entityData.set(OCULTO, false);
+        revelado = 0;
+        setGlowingTag(false);
+        Vec3 c = position().add(0, 2 * ESCALA, 0);
+        despues(40, () -> {
+            efecto("krampus_desatado", position());
+            Fx.rayosCerca(sl, position().add(0, 2.5 * ESCALA, 0), 48, 0xC0FF5A1E, 90);
+            Fx.shakeNear(this, 40, 1.0F, 30);
+            com.axeliscore.luz.Luces.entidad(this, 14);
+            for (ServerPlayer p : sl.players()) {
+                if (p.distanceTo(this) < 48) {
+                    p.removeEffect(MobEffects.DARKNESS);
+                    com.navidad.krampus.KrampusMsg.niebla(p, 0F);
+                    Fx.flash(p, 0x70FF4A10, 14);
+                    if (p.distanceTo(this) < 7) {
+                        Combate.empujarDesde(p, position(), 1.8, 0.6);
+                    }
+                }
+            }
+        });
+        efecto("krampus_carga", c);
+        Navidad.LOGGER.info("NAVIDAD_KRAMPUS desatado (vida {}/{})", getHealth(), getMaxHealth());
+    }
+
     // ------------------------------------------------------------------ cada tick, daño, morir, irse
 
     @Override
     public void aiStep() {
         super.aiStep();
         if (level().isClientSide) {
+            if (fase() == 3 && deathTime <= 0) {
+                com.navidad.client.EstelaNavidad.brasas(this);
+            }
             return;
         }
         ServerLevel sl = (ServerLevel) level();
         tickSaco(sl);
-        if (fase() >= 2 && deathTime <= 0) {
+        tickLuego();
+        if (fase() == 2 && deathTime <= 0) {
             tickApagon(sl);
         } else {
             if (oculto()) {
@@ -905,12 +1227,15 @@ public class Krampus extends Jefe {
             Entity quien = src.getEntity();
             if (quien instanceof ServerPlayer sp) {
                 peleadores.add(sp.getUUID());
+                if (peleadores.size() > vidaPara) {
+                    ajustarVida(peleadores.size());
+                }
             }
             Vec3 desde = src.getSourcePosition();
             if (desde != null && quien != null && sinSaco() == 0 && porLaEspalda(desde)) {
                 golpeSaco(amount, quien);
             }
-            if (fase() >= 2) {
+            if (fase() == 2) {
                 if (oculto()) {
                     amount *= 0.4F;
                 } else if (enLaLuz) {
@@ -930,7 +1255,17 @@ public class Krampus extends Jefe {
         liberarTodos();
         quitarFaroles(sl);
         entityData.set(OCULTO, false);
+        com.axeliscore.luz.Luces.quitar(this);
         Premios.confeti(sl, getX(), getY() + 2, getZ(), true);
+        efecto("krampus_muere", position());
+        Fx.rayosCerca(sl, position().add(0, 2 * ESCALA, 0), 48, 0xC0FFE6A0, 100);
+        for (ServerPlayer p : sl.players()) {
+            if (p.distanceTo(this) < 48) {
+                Fx.flash(p, 0x90FFF4D0, 18);
+                Fx.shake(p, 0.6F, 24);
+                p.removeEffect(MobEffects.DARKNESS);
+            }
+        }
         // revienta el saco: todos los regalos robados
         List<ItemStack> robados = SacoDelKrampus.vaciar(sl.getServer());
         if (!robados.isEmpty()) {
@@ -991,6 +1326,7 @@ public class Krampus extends Jefe {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("SeVaDeDia", seVaDeDia);
         tag.putFloat("SacoVida", sacoVida);
+        tag.putInt("VidaPara", vidaPara);
         ListTag l = new ListTag();
         for (BlockPos p : farolesPuestos) {
             l.add(LongTag.valueOf(p.asLong()));
@@ -1005,6 +1341,7 @@ public class Krampus extends Jefe {
         if (tag.contains("SacoVida")) {
             sacoVida = tag.getFloat("SacoVida");
         }
+        vidaPara = Math.max(1, tag.getInt("VidaPara"));
         farolesPuestos.clear();
         for (Tag t : tag.getList("Faroles", Tag.TAG_LONG)) {
             farolesPuestos.add(BlockPos.of(((LongTag) t).getAsLong()));
@@ -1106,9 +1443,25 @@ public class Krampus extends Jefe {
         if (quien != null && quien != k) {
             k.setTarget(quien);
         }
+        // la vida según cuántos están cerca para pelear
+        int cerca = 0;
+        for (ServerPlayer p : l.players()) {
+            if (p.distanceToSqr(donde) < 48 * 48 && !p.isSpectator()) {
+                cerca++;
+            }
+        }
+        k.ajustarVida(cerca);
         l.addFreshEntity(k);
         k.playAction("rugido", 0);
         Efectos.lanzar(l, Navidad.MODID + ":humo_krampus", donde.add(0, 1, 0));
+        Efectos.lanzar(l, Navidad.MODID + ":krampus_llega", donde);
+        Fx.rayosCerca(l, donde.add(0, 3, 0), 40, 0xB0FF2A1A, 60);
+        for (ServerPlayer p : l.players()) {
+            if (p.distanceToSqr(donde) < 48 * 48) {
+                Fx.title(p, Component.translatable("navidad.krampus.titulo"), Component.translatable("navidad.krampus.titulo_sub"), 0xC81E1E);
+                Fx.shake(p, 0.7F, 30);
+            }
+        }
         l.playSound(null, k.blockPosition(), ModRegistry.KRAMPUS_RUGE.get(), SoundSource.HOSTILE, 3F, 0.8F);
         l.playSound(null, k.blockPosition(), ModRegistry.KRAMPUS_CADENAS.get(), SoundSource.HOSTILE, 3F, 0.8F);
         for (ServerPlayer p : l.players()) {

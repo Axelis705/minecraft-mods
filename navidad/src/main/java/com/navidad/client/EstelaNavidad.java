@@ -1,6 +1,7 @@
 package com.navidad.client;
 
 import com.axeliscore.fx.client.Brillos;
+import com.navidad.entidad.Krampus;
 import com.navidad.entidad.RegaloCayendo;
 import com.navidad.entidad.TrineoSanta;
 import net.minecraft.util.RandomSource;
@@ -66,12 +67,37 @@ public final class EstelaNavidad {
         tipos();
         if (g.tickCount % 2 == 0) {
             Vec3 v = g.getDeltaMovement();
-            Brillos.add(luz, g.getX(), g.getY() + 0.35, g.getZ(), v.x, v.y, v.z, 0xFFF0C0, 0xFFC060, 1.3F, 1.2F, 3, 0, 1, 0.55F);
+            Brillos.add(luz, g.getX(), g.getY() + 0.35, g.getZ(), v.x, v.y, v.z, 0xFFF0C0, 0xFFC060, 2.4F, 2.2F, 3, 0, 1, 0.7F);
+            Brillos.add(luz, g.getX(), g.getY() + 0.35, g.getZ(), v.x, v.y, v.z, 0xFFFFFF, 0xFFE0A0, 0.7F, 0.6F, 3, 0, 1, 1.2F);
         }
         if (g.tickCount % 5 == 0) {
             RandomSource r = g.level().random;
             Brillos.add(chispa, g.getX() + (r.nextDouble() - 0.5) * 0.5, g.getY(), g.getZ() + (r.nextDouble() - 0.5) * 0.5, 0, -0.03, 0,
                     0xFFFFFF, 0xFFC24A, 0.06F, 0.02F, 26, 0.001F, 0.98F, 1F);
+        }
+    }
+
+    /** El Krampus desatado (fase 4): brasas que le salen del pelo y suben, fuego en las puntas de los cuernos y un resplandor rojo. */
+    public static void brasas(Krampus k) {
+        tipos();
+        RandomSource r = k.level().random;
+        float e = Krampus.ESCALA;
+        double w = k.getBbWidth() * 0.5, h = k.getBbHeight();
+        for (int i = 0; i < 3; i++) {
+            Brillos.add(chispa, k.getX() + (r.nextDouble() - 0.5) * w * 2, k.getY() + r.nextDouble() * h * 0.9, k.getZ() + (r.nextDouble() - 0.5) * w * 2,
+                    (r.nextDouble() - 0.5) * 0.03, 0.04 + r.nextDouble() * 0.05, (r.nextDouble() - 0.5) * 0.03, 0xFFE070, 0xFF3A00,
+                    0.08F, 0.02F, 24 + r.nextInt(20), -0.002F, 0.97F, 1.3F);
+        }
+        // los cuernos: a cada lado de la cabeza, arriba
+        double yaw = Math.toRadians(k.yBodyRot);
+        double fx = -Math.sin(yaw), fz = Math.cos(yaw), lx = Math.cos(yaw), lz = Math.sin(yaw);
+        for (int s = -1; s <= 1; s += 2) {
+            double cx = k.getX() + fx * 0.45 * e + lx * s * 0.55 * e, cz = k.getZ() + fz * 0.45 * e + lz * s * 0.55 * e, cy = k.getY() + 3.25 * e;
+            Brillos.add(Brillos.tipo("fuego_luz"), cx + (r.nextDouble() - 0.5) * 0.2, cy, cz + (r.nextDouble() - 0.5) * 0.2, 0, 0.05, 0,
+                    0xFFD070, 0xFF3000, 0.35F, 0.1F, 14, -0.004F, 0.95F, 1.2F);
+        }
+        if (k.tickCount % 2 == 0) {
+            Brillos.add(luz, k.getX(), k.getY() + h * 0.55, k.getZ(), 0, 0, 0, 0xFF6A20, 0xFF2A00, 4.5F, 4.2F, 3, 0, 1, 0.35F);
         }
     }
 }

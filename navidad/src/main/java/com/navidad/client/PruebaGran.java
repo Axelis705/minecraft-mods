@@ -101,7 +101,103 @@ final class PruebaGran {
             t.add("regalo aterriza", 8500, () -> {
             });
             t.photo("regalo_aterrizo_luz", 400, () -> t.lookFrom(3.5, -58.5, -4.5, 0.5, -60, -8.5));
+            krampus(t);
             t.add("fin", 500, () -> t.cmd("gamemode creative @a"));
+        });
+    }
+
+    private static void k(java.util.function.BiConsumer<com.navidad.entidad.Krampus, net.minecraft.server.level.ServerPlayer> c) {
+        Prueba.sv(sp -> {
+            var k = Prueba.krampusDe(sp);
+            if (k != null) {
+                k.setTarget(sp);
+                c.accept(k, sp);
+            }
+        });
+    }
+
+    /** El Krampus netherite: llegada de cine, vida según jugadores, embestida, lluvia de carbón, cadenas del suelo, salto y fase 4. */
+    static void krampus(ClientTest.Script t) {
+        t.add("krampus: arena", 2500, () -> {
+            t.cmd("gamemode survival @a");
+            t.cmd("effect give @a minecraft:resistance 9999 4 true");
+            t.cmd("effect give @a minecraft:regeneration 9999 4 true");
+            t.cmd("effect give @a minecraft:saturation 9999 4 true");
+            t.cmd("time set 16000");
+            t.cmd("tp @a 0.5 -60 14.5 180 0");
+            t.cmd("kill @e[type=!player]");
+        });
+        t.add("hud krampus", 200, () -> t.hud(true));
+        t.add("llega", 100, () -> Prueba.sv(sp -> com.navidad.entidad.Krampus.llamar(sp.serverLevel(), new net.minecraft.world.phys.Vec3(0.5, -60, 0.5), sp)));
+        t.photo("krampus_llega", 900, () -> t.lookFrom(0.5, -58.4, 14.5, 0.5, -57, 0.5));
+        t.add("hud krampus fin", 200, () -> t.hud(false));
+        t.add("vida", 300, () -> k((k, sp) -> com.navidad.Navidad.LOGGER.info("NAVIDAD_PRUEBA krampus vida={} para={}", k.getMaxHealth(), k.vidaPara())));
+        t.photo("krampus_grande", 2500, () -> t.lookFrom(7.5, -59, 9.5, 0.5, -57.5, 0.5));
+        // embestida: la franja roja y después se lanza hacia la cámara
+        t.add("embestida", 100, () -> k((k, sp) -> k.probar("embestida", sp)));
+        t.photo("krampus_embestida_aviso", 500, () -> t.lookFrom(9.5, -57, 12.5, 0.5, -59, 6.5));
+        t.photo("krampus_embestida", 450, () -> {
+        });
+        t.add("embistió?", 1500, () -> t.check(com.navidad.entidad.Krampus.embestidas > 0, "embistió (" + com.navidad.entidad.Krampus.embestidas + ")"));
+        t.add("acomodar 1", 1500, () -> {
+            t.cmd("tp @e[type=navidad:krampus] 0.5 -60 0.5");
+            t.cmd("tp @a 0.5 -60 14.5 180 0");
+        });
+        // lluvia de carbón
+        t.add("lluvia", 100, () -> k((k, sp) -> {
+            k.forzarFase(1);
+        }));
+        t.add("lluvia ya", 2800, () -> k((k, sp) -> k.probar("lluvia", sp)));
+        t.photo("krampus_lluvia_ruge", 1000, () -> t.lookFrom(10.5, -57.5, 16.5, 0.5, -55, 3.5));
+        t.photo("krampus_lluvia", 1000, () -> t.lookFrom(-6.5, -55, 22.5, 0.5, -60, 12.5));
+        t.photo("krampus_lluvia_2", 900, () -> {
+        });
+        t.add("cayeron?", 600, () -> t.check(com.navidad.entidad.Krampus.meteoros > 3, "cayeron carbones (" + com.navidad.entidad.Krampus.meteoros + ")"));
+        // cadenas del infierno
+        t.add("acomodar 2", 2500, () -> {
+            t.cmd("tp @e[type=navidad:krampus] 0.5 -60 0.5");
+            t.cmd("tp @a 0.5 -60 12.5 180 0");
+        });
+        t.add("cadenas", 100, () -> k((k, sp) -> k.probar("cadenas_suelo", sp)));
+        t.photo("krampus_cadenas_aviso", 600, () -> t.lookFrom(12.5, -52, 14.5, 0.5, -60, 2.5));
+        t.photo("krampus_cadenas", 700, () -> {
+        });
+        t.add("brotaron?", 600, () -> t.check(com.navidad.entidad.Krampus.cadenasBrotadas > 0, "brotaron cadenas"));
+        // salto sísmico
+        t.add("acomodar 3", 2500, () -> {
+            t.cmd("tp @e[type=navidad:krampus] 0.5 -60 0.5");
+            t.cmd("tp @a 0.5 -60 14.5 180 0");
+        });
+        t.add("salto", 100, () -> k((k, sp) -> k.probar("salto", sp)));
+        t.photo("krampus_salto_aire", 750, () -> t.lookFrom(11.5, -58, 18.5, 0.5, -56, 8.5));
+        t.photo("krampus_salto_cae", 600, () -> {
+        });
+        t.photo("krampus_salto_ondas", 450, () -> {
+        });
+        t.add("saltó?", 1200, () -> t.check(com.navidad.entidad.Krampus.saltos > 0, "saltó"));
+        // fase 4: desatado
+        t.add("acomodar 4", 2500, () -> {
+            t.cmd("tp @e[type=navidad:krampus] 0.5 -60 0.5");
+            t.cmd("tp @a 0.5 -60 13.5 180 0");
+        });
+        t.add("hud fase", 200, () -> t.hud(true));
+        t.add("desatar", 100, () -> k((k, sp) -> k.forzarFase(3)));
+        t.photo("krampus_desatado_carga", 1400, () -> t.lookFrom(0.5, -58.5, 12.5, 0.5, -57, 0.5));
+        t.photo("krampus_desatado_explota", 750, () -> {
+        });
+        t.add("hud fase fin", 200, () -> t.hud(false));
+        t.photo("krampus_desatado", 2500, () -> t.lookFrom(6.5, -58.5, 9.5, 0.5, -57.5, 0.5));
+        t.add("desató?", 300, () -> t.check(com.navidad.entidad.Krampus.desatados > 0, "se desató"));
+        t.photo("krampus_desatado_cerca", 1500, () -> t.lookFrom(3.5, -57.5, 5.5, 0.5, -56.5, 0.5));
+        // vencido: la gran explosión dorada
+        t.add("vencerlo", 100, () -> k((k, sp) -> k.kill()));
+        t.photo("krampus_muere", 500, () -> t.lookFrom(0.5, -58, 14.5, 0.5, -56, 0.5));
+        t.photo("krampus_muere_2", 1200, () -> {
+        });
+        t.add("limpiar krampus", 1500, () -> {
+            t.cmd("kill @e[type=!player]");
+            t.cmd("effect clear @a");
+            t.cmd("gamemode creative @a");
         });
     }
 }

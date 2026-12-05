@@ -28,6 +28,8 @@ import net.minecraftforge.event.TickEvent;
 public final class KrampusCliente {
     private static final ResourceLocation COSTAL = new ResourceLocation(Navidad.MODID, "textures/gui/saco_dentro.png");
     private static float nieblaNoche, niebla;
+    /** El Krampus desatado está cerca: la niebla se pone roja de brasas. */
+    private static boolean rojo;
     private static boolean enSaco;
     private static int forcejeos, tiempoSaco, pendientes;
 
@@ -58,9 +60,11 @@ public final class KrampusCliente {
             return;
         }
         float quiere = nieblaNoche;
+        rojo = false;
         for (Krampus k : mc.level.getEntitiesOfClass(Krampus.class, mc.player.getBoundingBox().inflate(48))) {
             if (k.isAlive()) {
-                quiere = Math.max(quiere, k.fase() >= 2 ? 0.92F : 0.32F);
+                quiere = Math.max(quiere, k.fase() == 2 ? 0.92F : k.fase() == 3 ? 0.25F : 0.32F);
+                rojo |= k.fase() == 3;
             }
         }
         niebla += (quiere - niebla) * 0.04F;
@@ -113,9 +117,9 @@ public final class KrampusCliente {
             return;
         }
         float k = niebla * 0.9F;
-        e.setRed(Mth.lerp(k, e.getRed(), 0.035F));
-        e.setGreen(Mth.lerp(k, e.getGreen(), 0.03F));
-        e.setBlue(Mth.lerp(k, e.getBlue(), 0.06F));
+        e.setRed(Mth.lerp(k, e.getRed(), rojo ? 0.32F : 0.035F));
+        e.setGreen(Mth.lerp(k, e.getGreen(), rojo ? 0.06F : 0.03F));
+        e.setBlue(Mth.lerp(k, e.getBlue(), rojo ? 0.03F : 0.06F));
     }
 
     static void alDibujarJugador(RenderPlayerEvent.Pre e) {
