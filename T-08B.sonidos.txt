@@ -1,0 +1,5 @@
+62	navidad:sounds/risa_santa3.ogg	6.000	1.000	26.50	-45.50	-22.50	false	LINEAR	-13.10	-42.66	-5.06	-141.2	384.0	ambient
+65	navidad:sounds/cascabeles.ogg	6.000	1.000	25.50	-45.50	-22.50	false	LINEAR	-13.06	-42.68	-5.11	-141.2	96.0	ambient
+125	navidad:sounds/cascabeles.ogg	6.000	1.000	12.50	-45.50	-22.50	false	LINEAR	-12.19	-43.02	-6.34	-141.0	96.0	ambient
+185	navidad:sounds/cascabeles.ogg	6.000	1.000	3.50	-45.50	-22.50	false	LINEAR	-11.34	-43.36	-7.52	-140.7	96.0	ambient
+213	minecraft:sounds/dig/cloth2.ogg	1.500	0.600	1.50	-45.50	-24.50	false	LINEAR	-11.09	-43.46	-7.87	-140.6	24.0	ambient

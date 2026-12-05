@@ -1,0 +1,3 @@
+62	navidad:sounds/cascabeles.ogg	6.000	1.000	36.50	-37.50	8.50	false	LINEAR	0.23	-58.70	44.17	172.4	96.0	ambient
+122	navidad:sounds/cascabeles.ogg	6.000	1.000	14.50	-37.50	8.50	false	LINEAR	0.23	-58.70	44.17	172.4	96.0	ambient
+182	navidad:sounds/cascabeles.ogg	6.000	1.000	-7.50	-37.50	8.50	false	LINEAR	0.23	-58.70	44.17	172.4	96.0	ambient

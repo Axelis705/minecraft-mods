@@ -1,0 +1,11 @@
+20	minecraft:sounds/step/stone6.ogg	0.150	1.000	0.50	-60.00	-15.23	false	LINEAR	2.40	-58.60	-19.20	62.2	16.0	player
+25	minecraft:sounds/step/wood6.ogg	0.150	1.000	0.50	-60.00	-16.51	false	LINEAR	2.40	-58.60	-19.20	62.2	16.0	player
+32	minecraft:sounds/step/wood3.ogg	0.150	1.000	0.50	-60.00	-16.95	false	LINEAR	2.40	-58.60	-19.20	62.2	16.0	player
+37	minecraft:sounds/step/wood1.ogg	0.150	1.000	0.50	-60.00	-18.25	false	LINEAR	2.40	-58.60	-19.20	62.2	16.0	player
+44	minecraft:sounds/step/wood3.ogg	0.150	1.000	0.50	-60.00	-18.68	false	LINEAR	2.40	-58.60	-19.20	63.6	16.0	player
+49	minecraft:sounds/step/wood1.ogg	0.150	1.000	0.41	-59.94	-19.78	false	LINEAR	2.40	-58.60	-19.20	72.7	16.0	player
+56	minecraft:sounds/step/wood6.ogg	0.150	1.000	-0.19	-59.94	-20.10	false	LINEAR	2.40	-58.60	-19.20	98.2	16.0	player
+61	minecraft:sounds/step/wood6.ogg	0.150	1.000	-0.19	-59.94	-21.36	false	LINEAR	2.40	-58.60	-19.20	114.4	16.0	player
+68	minecraft:sounds/step/wood2.ogg	0.150	1.000	-1.53	-59.94	-21.12	false	LINEAR	2.40	-58.60	-19.20	125.9	16.0	player
+80	minecraft:sounds/step/wood2.ogg	0.150	1.000	-3.15	-60.00	-21.65	false	LINEAR	2.40	-58.60	-19.20	127.4	16.0	player
+92	minecraft:sounds/step/wood4.ogg	0.150	1.000	-4.58	-60.00	-22.05	false	LINEAR	2.40	-58.60	-19.20	122.7	16.0	player

@@ -1,0 +1,11 @@
+19	navidad:sounds/krampus_pezuna3.ogg	1.000	0.953	2.14	-60.00	8.69	false	LINEAR	-0.37	-57.46	8.44	-84.4	16.0	neutral
+42	navidad:sounds/krampus_cadenas1.ogg	1.000	1.033	2.14	-60.00	8.69	false	LINEAR	-0.28	-57.46	8.45	-84.4	16.0	neutral
+57	navidad:sounds/gancho.ogg	1.400	1.048	1.50	-57.50	9.50	false	LINEAR	-0.22	-57.46	8.46	-84.4	22.4	hostile
+57	minecraft:sounds/random/explode2.ogg	1.000	1.000	1.13	-60.00	9.63	false	LINEAR	-0.22	-57.46	8.46	-84.4	16.0	hostile
+58	navidad:sounds/krampus_cadenas1.ogg	1.000	0.955	2.14	-60.00	8.69	false	LINEAR	-0.21	-57.46	8.46	-84.4	16.0	neutral
+65	minecraft:sounds/damage/hit2.ogg	1.000	1.004	-6.07	-59.46	7.31	false	LINEAR	-0.36	-57.36	8.41	-84.4	16.0	player
+65	navidad:sounds/krampus_cadenas3.ogg	1.400	1.100	-6.50	-59.50	7.50	false	LINEAR	-0.36	-57.36	8.41	-84.4	22.4	hostile
+65	navidad:sounds/krampus_pezuna1.ogg	1.000	1.024	1.49	-59.62	8.51	false	LINEAR	-0.57	-57.24	8.36	-84.4	16.0	neutral
+67	navidad:sounds/krampus_pezuna2.ogg	1.000	0.970	1.16	-59.44	8.42	false	LINEAR	-1.01	-56.99	8.24	-84.4	16.0	neutral
+69	minecraft:sounds/step/cloth2.ogg	0.150	1.000	0.13	-60.00	8.13	false	LINEAR	-1.20	-56.90	8.19	-84.4	16.0	neutral
+75	navidad:sounds/krampus_pezuna2.ogg	1.000	1.033	0.26	-59.86	8.18	false	LINEAR	-2.01	-57.30	7.98	-84.9	16.0	neutral

@@ -1,0 +1,7 @@
+T-04B 240 cuadros 6.2M
+T-05B 225 cuadros 7.1M
+T-08B 240 cuadros 15M
+T-09B 240 cuadros 15M
+T-10B 210 cuadros 5.3M
+T-11B 210 cuadros 26M
+T-12B 90 cuadros 4.3M
