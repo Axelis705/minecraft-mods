@@ -196,9 +196,9 @@ public class Actor extends Papel<Actor> {
                     vy = 0.42;
                     if (isSprinting() || ir.lengthSqr() > 0.06) {
                         // el empujón de saltar corriendo
-                        float r = (float) Math.toRadians(getYRot());
-                        vx += -Math.sin(r) * 0.2;
-                        vz += Math.cos(r) * 0.2;
+                        float yaw = (float) Math.toRadians(getYRot());
+                        vx += -Math.sin(yaw) * 0.2;
+                        vz += Math.cos(yaw) * 0.2;
                     }
                 }
             } else {

@@ -3,6 +3,7 @@ package com.axeliscore.video.client;
 
 import com.axeliscore.anim.client.PosesJugadorCliente;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
@@ -351,6 +352,14 @@ public abstract class Papel<T extends Papel<T>> {
         });
     }
 
+    /**
+     * Abre ({@code true}) o cierra una puerta con la mano, en este punto del guion (con su sonido). Las puertas de madera que hay en su
+     * camino las abre solo; esto es para abrirla despacito antes de entrar o cerrarla al salir.
+     */
+    public T puerta(BlockPos puerta, boolean abrir) {
+        return hacer(() -> ponerPuerta(puerta, abrir));
+    }
+
     /** Mueve el brazo como para golpear o tomar algo. */
     public T golpear() {
         return hacer(() -> {
@@ -585,13 +594,13 @@ public abstract class Papel<T extends Papel<T>> {
             if (puerta != null && !(puerta.equals(ultimaPuerta) && tick - puertaTick < 30)) {
                 ultimaPuerta = puerta;
                 puertaTick = tick;
-                abrirPuerta(puerta);
+                ponerPuerta(puerta, true);
             }
         }
     }
 
-    /** Abre una puerta (la abre el servidor de este mundo, con su sonido) moviendo el brazo. */
-    protected void abrirPuerta(BlockPos p) {
+    /** Abre o cierra una puerta (lo hace el servidor de este mundo, con su sonido) moviendo el brazo. */
+    protected void ponerPuerta(BlockPos p, boolean abrir) {
         Minecraft mc = Minecraft.getInstance();
         var s = mc.getSingleplayerServer();
         if (s != null && mc.level != null) {
@@ -602,8 +611,8 @@ public abstract class Papel<T extends Papel<T>> {
                     return;
                 }
                 var st = sl.getBlockState(p);
-                if (st.getBlock() instanceof net.minecraft.world.level.block.DoorBlock d && !st.getValue(net.minecraft.world.level.block.DoorBlock.OPEN)) {
-                    d.setOpen(null, sl, st, p, true);
+                if (st.getBlock() instanceof net.minecraft.world.level.block.DoorBlock d && st.getValue(net.minecraft.world.level.block.DoorBlock.OPEN) != abrir) {
+                    d.setOpen(null, sl, st, p, abrir);
                 }
             });
         }
