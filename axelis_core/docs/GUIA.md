@@ -429,7 +429,8 @@ Todo vive en `video/client/` y solo existe en 1.20.1 (en 1.21.1 y 26.3 los archi
   `hombro`, `frente`, `lado`, `orbita`, `arriba`, `grua` (de cerca hasta lo alto), `acercar`, `dos` (dos personas de frente),
   `dosDetras` y `tripode`. Ajustes: `distancia`, `altura`, `mira`, `adelante`, `angulo` (0 detrás, 180 de frente, 90 a su derecha),
   `lado`, `suave`, `suaveGiro`, `giro`, `mundo()`, `rumboFijo()`, `encuadre(-1..1)`, `temblor`, `hasta(dist, alto)`, `girarHasta`,
-  `mirarHasta`, `durante`, `desde`, `sinChoques()`.
+  `mirarHasta`, `durante`, `desde`, `sinChoques()`, `limites(min, max)` (solo sigue a la persona dentro de un cuarto: si sale, la
+  cámara ve la puerta y no la pared). `tripode(lugar, uno, otro)` sigue a dos personas.
 - **Pieles**: skins desde `<juego>/axelis_estudio/pieles/<Nombre>.png` (o una textura de un mod `"mod:textures/..."`); nota sola si
   son de brazos delgados. `Pieles.ponerJugador("Axelis705")` viste al jugador propio (en la nube es "Dev"); `-Daxcore.piel=Nombre`
   lo hace al entrar. En la nube (flujo "Grabar tomas") las skins salen de `tools/pieles/` (Axelis705, Odette y Rafa; Axelis dijo que
