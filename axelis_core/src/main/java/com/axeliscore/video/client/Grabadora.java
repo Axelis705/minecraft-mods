@@ -81,7 +81,7 @@ public final class Grabadora {
         final String nombre;
         final float seg;
         final Camara cam;
-        boolean primera, textos, calentar = true, sinAvisos, sinMano, conJugador;
+        boolean primera, textos, calentar = true, sinAvisos, sinMano, conJugador, sinDestellos;
         float fov;
         final List<Object[]> eventos = new ArrayList<>();
 
@@ -125,6 +125,12 @@ public final class Grabadora {
             return this;
         }
 
+        /** Sin destellos de pantalla (fogonazos blancos de los efectos del Core); los rayos de luz, el confeti y lo demás sí. */
+        public Toma sinDestellos() {
+            sinDestellos = true;
+            return this;
+        }
+
         /** Sigue justo donde se quedó la anterior (sin cuadros de espera). */
         public Toma seguida() {
             calentar = false;
@@ -153,6 +159,15 @@ public final class Grabadora {
     private static Path dir;
     private static final List<String> SONIDOS = new ArrayList<>();
     private static ArmorStand cam;
+    /**
+     * Tercera persona ({@link Toma#conJugador()}): la cámara de Minecraft sigue siendo el jugador (así puede caminar y usar cosas; con
+     * otra entidad de cámara Minecraft no lo mueve) en vista de tercera persona, y en cada cuadro se pone donde dice la toma.
+     */
+    private static boolean tercera;
+    private static Vista vista;
+    private static net.minecraft.client.CameraType tipoAntes;
+    private static java.lang.reflect.Method ponerPos;
+    private static boolean sinMover;
     private static boolean guiAntes;
     private static volatile int finTick = -1;
     private static final ExecutorService ESCRIBIR = Executors.newSingleThreadExecutor(r -> {
@@ -225,6 +240,7 @@ public final class Grabadora {
             }
         });
         MinecraftForge.EVENT_BUS.addListener(Grabadora::sonido);
+        MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, Grabadora::camara);
         AxelisCore.LOGGER.info("AXCORE_GRABAR lista (30 cuadros por segundo)");
     }
 
@@ -296,9 +312,16 @@ public final class Grabadora {
         }
         guiAntes = mc.options.hideGui;
         mc.options.hideGui = !t.textos;
+        com.axeliscore.fx.client.FxClient.sinDestellos = t.sinDestellos;
         Reloj.detener();
+        tercera = t.conJugador && !t.primera;
+        vista = null;
+        if (tercera) {
+            tipoAntes = mc.options.getCameraType();
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+        }
         poner(0);
-        mc.setCameraEntity(t.primera ? mc.player : cam);
+        mc.setCameraEntity(t.primera || tercera ? mc.player : cam);
         grabando = true;
         AxelisCore.LOGGER.info("AXCORE_GRABAR empieza {} ({} cuadros)", t.nombre, total);
     }
@@ -313,6 +336,10 @@ public final class Grabadora {
         Minecraft mc = Minecraft.getInstance();
         Vista v = toma.cam == null ? null : toma.cam.en(i / (float) FPS);
         if (v == null) {
+            return;
+        }
+        if (tercera) {
+            vista = v;
             return;
         }
         Vec3 d = v.mira().subtract(v.ojo());
@@ -355,7 +382,7 @@ public final class Grabadora {
             if (toma.sinAvisos) {
                 com.axeliscore.ui.Toasts.limpiar();
             }
-            Object quiere = toma.primera ? mc.player : cam;
+            Object quiere = toma.primera || tercera ? mc.player : cam;
             if (mc.getCameraEntity() != quiere) {
                 mc.setCameraEntity((net.minecraft.world.entity.Entity) quiere);
             }
@@ -394,6 +421,36 @@ public final class Grabadora {
         // el siguiente cuadro, 1/30 de segundo después: el servidor hace sus ticks antes de dibujar
         Reloj.avanzar(CUADRO_NS);
         esperarServidor();
+    }
+
+    /** En tercera persona: la cámara de Minecraft (que sigue al jugador) se pone donde dice la toma, mirando a donde dice. */
+    private static void camara(ViewportEvent.ComputeCameraAngles e) {
+        if (!grabando || !tercera || vista == null || sinMover) {
+            return;
+        }
+        Vec3 d = vista.mira().subtract(vista.ojo());
+        e.setYaw((float) Math.toDegrees(Math.atan2(-d.x, d.z)));
+        e.setPitch((float) Math.toDegrees(-Math.atan2(d.y, Math.hypot(d.x, d.z))));
+        e.setRoll(0F);
+        try {
+            if (ponerPos == null) {
+                // Camera.setPosition(Vec3) es protegido (y en el juego de verdad no se llama así): el único método void con un Vec3
+                for (java.lang.reflect.Method m : net.minecraft.client.Camera.class.getDeclaredMethods()) {
+                    if (m.getReturnType() == void.class && m.getParameterCount() == 1 && m.getParameterTypes()[0] == Vec3.class) {
+                        m.setAccessible(true);
+                        ponerPos = m;
+                        break;
+                    }
+                }
+                if (ponerPos == null) {
+                    throw new NoSuchMethodException("Camera.setPosition(Vec3)");
+                }
+            }
+            ponerPos.invoke(e.getCamera(), vista.ojo());
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            AxelisCore.LOGGER.warn("AXCORE_GRABAR no se pudo mover la cámara: {}", ex.toString());
+            sinMover = true;
+        }
     }
 
     private static void esperarServidor() {
@@ -451,7 +508,13 @@ public final class Grabadora {
         if (mc.player != null) {
             mc.setCameraEntity(mc.player);
         }
+        if (tercera && tipoAntes != null) {
+            mc.options.setCameraType(tipoAntes);
+        }
+        tercera = false;
+        vista = null;
         mc.options.hideGui = guiAntes;
+        com.axeliscore.fx.client.FxClient.sinDestellos = false;
         try {
             Files.write(dir.resolve("sonidos.txt"), SONIDOS, StandardCharsets.UTF_8);
             Files.writeString(dir.resolve("toma.txt"), "cuadros=" + cuadro + "\nfps=" + FPS + "\n", StandardCharsets.UTF_8);

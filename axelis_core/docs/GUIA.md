@@ -417,6 +417,36 @@ Se puede apagar en la configuración del cliente (`mareo_pantalla`, `mareo_contr
   `viaje(...)` y `soltar()` toman la cámara con entrada y salida suaves (servidor: `Cine`).
 - `Asientos.sentar(jugador, pos, altura)` sienta al jugador en un bloque (taburetes, sillas); se levanta con Shift.
 
+## Grabar videos: tomas en tercera persona (`video/client/`, API 13, Core 1.9, solo 1.20.1)
+Para las tomas de los videos de redes (las graba Claude en la nube con el flujo "Grabar tomas"; solo se graba, la edición es aparte).
+Todo vive en `video/client/` y solo existe en 1.20.1 (en 1.21.1 y 26.3 los archivos quedan vacíos: se graba en 1.20.1).
+- **Grabadora** (`-Daxcore.grabar=si`): detiene el reloj del juego y lo adelanta 1/30 s por cuadro, así el video sale fluido aunque la
+  computadora dibuje despacio. `Grabadora.grabar(script, new Grabadora.Toma("T-01", 8F, camara))` con `.conJugador()` (se ve el
+  jugador propio), `.primeraPersona()`, `.conTextos()`, `.sinMano()`, `.sinAvisos()`, `.sinDestellos()` (sin fogonazos blancos),
+  `.fov(50)`, `.seguida()` y `.en(seg, acción)`. Entre tomas el mundo queda detenido hasta `Grabadora.soltar()`. Con
+  `-Daxcore.tomas=T-01,T-03` solo esas. Los sonidos se apuntan y `tools/grabar_audio.py` arma el audio.
+- **Camarografo** (una `Grabadora.Camara`): sigue a alguien suave, como cámara de cine, sin atravesar bloques. Planos: `detras`,
+  `hombro`, `frente`, `lado`, `orbita`, `arriba`, `grua` (de cerca hasta lo alto), `acercar`, `dos` (dos personas de frente),
+  `dosDetras` y `tripode`. Ajustes: `distancia`, `altura`, `mira`, `adelante`, `angulo` (0 detrás, 180 de frente, 90 a su derecha),
+  `lado`, `suave`, `suaveGiro`, `giro`, `mundo()`, `rumboFijo()`, `encuadre(-1..1)`, `temblor`, `hasta(dist, alto)`, `girarHasta`,
+  `mirarHasta`, `durante`, `desde`, `sinChoques()`.
+- **Pieles**: skins desde `<juego>/axelis_estudio/pieles/<Nombre>.png` (o una textura de un mod `"mod:textures/..."`); nota sola si
+  son de brazos delgados. `Pieles.ponerJugador("Axelis705")` viste al jugador propio (en la nube es "Dev"); `-Daxcore.piel=Nombre`
+  lo hace al entrar. En la nube (flujo "Grabar tomas") las skins salen de `tools/pieles/` (Axelis705, Odette y Rafa; Axelis dijo que
+  pueden ser públicas) y, si hay, del secreto `PIELES` o de la entrada `pieles` (base64 de un .tgz con los .png).
+- **Actor**: otro jugador que solo existe en esta computadora (modelo y animaciones de jugador, la skin que se le dé, ropa del
+  Vestuario con `vestir`). `Actor.crear("P2", "Odette", lugar, giro)`, `Actor.quitarTodos()`.
+- **Protagonista**: el jugador propio con guion (camina con sus piernas, choca, se oyen sus pasos) y además usa las cosas del mod:
+  `usarEn(bloque, cara)`, `usar()`, `atacar(entidad)`, `comando("...")`. `Protagonista.soltar()` le regresa el teclado.
+- **Papel** (lo que comparten actor y protagonista): `caminar`, `correr`, `ir`, `saltar(n)`, `correrYSaltar`, `esperar`, `esperarA`,
+  `comer(cosa, seg)` (gesto, migajas, sonido y eructo), `mirar(punto|alguien)`, `mirarCamara`, `mirarAdelante`, `volteo`, `gesto`,
+  `pararGesto`, `golpear`, `agacharse`, `sostener`, `ponerEn`, `cortar`. Los que tardan esperan su turno; los demás son al instante.
+- **Gestos** (`animations/gestos.animation.json`): saludar, saludar_dos, aplaudir, festejar, senalar, senalar_arriba, encogerse,
+  asentir, negar, pensar, mirar_lados, sorpresa, triste, bailar, comer, atrapar, cargar. Se generan con `herramientas/gestos.py` y se
+  revisan sin abrir el juego con `herramientas/ver_gestos.py [skin.png] [hoja.png] [gesto...]` (dibuja el modelo de jugador con la
+  skin en varios momentos de cada gesto).
+- Prueba: escenario `axcore_video` (dos jugadores saludan, corren y saltan, grúa, y una foto de cada gesto).
+
 ## Comandos de prueba
 
 `/axeliscore` (versión y quién lo usa), `galeria`, `criaturas`, `probar <animación>`, `ir x y z [velocidad]`,

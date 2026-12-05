@@ -126,7 +126,8 @@ public final class Protagonista extends Papel<Protagonista> {
 
     @Override
     public Protagonista ponerEn(Vec3 donde, float mirando) {
-        cortar();
+        destino = null;
+        saltosPendientes = 0;
         LocalPlayer p = Minecraft.getInstance().player;
         if (p != null) {
             p.moveTo(donde.x, donde.y, donde.z, mirando, 0F);

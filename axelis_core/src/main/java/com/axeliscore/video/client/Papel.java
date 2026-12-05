@@ -55,7 +55,10 @@ public abstract class Papel<T extends Papel<T>> {
     /** La entidad (el jugador o el actor). */
     public abstract Entity entidad();
 
-    /** Lo pone en un lugar de golpe (sin caminar), viendo hacia {@code mirando} (giro de Minecraft: 0 = sur, 180 = norte). */
+    /**
+     * Lo pone en un lugar de golpe (sin caminar), viendo hacia {@code mirando} (giro de Minecraft: 0 = sur, 180 = norte). Deja de ir a
+     * donde iba, pero lo demás de su guion sigue.
+     */
     public abstract T ponerEn(Vec3 donde, float mirando);
 
     @SuppressWarnings("unchecked")

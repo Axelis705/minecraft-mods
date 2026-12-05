@@ -30,8 +30,11 @@ on:
         description: 'Nubes en el cielo (true/false)'
         default: 'false'
       piel:
-        description: 'Skin del jugador (de las pieles guardadas en el secreto PIELES; vacío = la de Minecraft)'
+        description: 'Skin del jugador (de las pieles del secreto PIELES o de la entrada pieles; vacío = la de Minecraft)'
         default: 'Axelis705'
+      pieles:
+        description: 'Las skins (base64 de un .tgz con los .png). Se leen sin escribirlas en el registro; si hay secreto PIELES, gana el secreto'
+        default: ''
 
 jobs:
   grabar:
@@ -88,15 +91,19 @@ jobs:
           rm -rf $P/run/saves/prueba
           cp -r $P/run/world $P/run/saves/prueba
           rm -f $P/run/saves/prueba/session.lock
-      - name: Skins de las tomas (del secreto PIELES; el repositorio es público y no las tiene)
+      - name: Skins de las tomas (tools/pieles, y si hay, el secreto PIELES o la entrada pieles)
         env:
           PIELES: ${{ secrets.PIELES }}
         run: |
           mkdir -p $P/run/axelis_estudio/pieles
+          # las del repositorio (tools/pieles: Axelis705, Odette, Rafa; Axelis dijo que pueden ser públicas)
+          cp tools/pieles/*.png $P/run/axelis_estudio/pieles/ 2>/dev/null || true
+          # más (o encima) del secreto o de la entrada; la entrada se lee del evento (no se pone en el texto del paso, que sale en el registro)
+          [ -z "$PIELES" ] && PIELES=$(jq -r '.inputs.pieles // ""' "$GITHUB_EVENT_PATH")
           if [ -n "$PIELES" ]; then
             echo "$PIELES" | base64 -d | tar xz -C $P/run/axelis_estudio/pieles && echo "skins: $(ls $P/run/axelis_estudio/pieles | wc -l)"
           else
-            echo "sin el secreto PIELES: se usan las skins de muestra del Core"
+            echo "skins del repositorio: $(ls $P/run/axelis_estudio/pieles | tr '\n' ' ')"
           fi
       - name: Opciones del juego y de la grabación
         run: |

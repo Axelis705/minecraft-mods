@@ -97,6 +97,9 @@ public final class FxClient {
         return k * k * (3 - 2 * k);
     }
 
+    /** Mientras sea true no hay destellos de pantalla (lo usa la grabadora de videos: tomas sin fogonazos blancos). */
+    public static volatile boolean sinDestellos;
+
     public static void fx(int kind, int color, float strength, int ticks) {
         long now = com.axeliscore.plat.Reloj.ms();
         long end = now + ticks * 50L;
@@ -110,6 +113,9 @@ public final class FxClient {
                 }
             }
             case Fx.FLASH -> {
+                if (sinDestellos) {
+                    return;
+                }
                 flashColor = color;
                 flashStart = now;
                 flashEnd = end;

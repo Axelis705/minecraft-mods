@@ -102,7 +102,8 @@ public class Actor extends Papel<Actor> {
 
     @Override
     public Actor ponerEn(Vec3 donde, float mirando) {
-        cortar();
+        destino = null;
+        saltosPendientes = 0;
         cuerpo.moveTo(donde.x, donde.y, donde.z, mirando, 0F);
         cuerpo.setOldPosAndRot();
         cuerpo.setYHeadRot(mirando);

@@ -250,7 +250,18 @@ public final class Camarografo implements Grabadora.Camara {
         if (e2 != null) {
             float r2 = rumbo(e2, pt);
             r = r + Mth.wrapDegrees(r2 - r) / 2F;
-            base = base.add(e2.getPosition(pt)).scale(0.5);
+            Vec3 p1 = e1.getPosition(pt), p2 = e2.getPosition(pt);
+            base = p1.add(p2).scale(0.5);
+            // de frente a los dos: la cámara en la línea que corta por la mitad lo que los separa (así quedan del mismo tamaño), del lado
+            // hacia el que ven
+            Vec3 ab = new Vec3(p2.x - p1.x, 0, p2.z - p1.z);
+            if (ab.lengthSqr() > 0.09) {
+                Vec3 n = new Vec3(-ab.z, 0, ab.x).normalize();
+                if (n.dot(dir(r)) < 0) {
+                    n = n.scale(-1);
+                }
+                r = (float) Math.toDegrees(Math.atan2(-n.x, n.z));
+            }
         }
         if (Float.isNaN(rumbo) || salto) {
             rumbo = r;

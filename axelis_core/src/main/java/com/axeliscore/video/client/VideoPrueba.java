@@ -29,6 +29,7 @@ final class VideoPrueba {
         Actor[] p2 = new Actor[1];
         t.add("preparar", 2500, () -> {
             t.cmd("gamemode creative @a");
+            t.cmd("clear @a");
             t.cmd("time set 6000");
             t.cmd("weather clear");
             t.cmd("gamerule doDaylightCycle false");
@@ -37,6 +38,8 @@ final class VideoPrueba {
             t.cmd("kill @e[type=!player]");
             t.cmd("tp @a 0.5 -60 0.5 180 0");
         });
+        // sin pasto alto donde se graba (tapa a los personajes)
+        t.add("despejar", 1000, () -> t.cmd("fill -12 -60 -10 26 -58 10 minecraft:air"));
         t.add("hud", 1500, () -> t.hud(false));
         t.add("skins y actor", 1500, () -> {
             String yo = piel(System.getProperty("axcore.piel", "Axelis705"), "iker");
@@ -58,8 +61,8 @@ final class VideoPrueba {
         t.add("soltar 1", 300, Grabadora::soltar);
         // V-02 · de lado: corren y saltan
         t.add("a correr", 400, () -> {
-            Protagonista.get().mirarAdelante().ponerEn(v(0.5, -60, 0.5), -90F);
-            p2[0].mirarAdelante().ponerEn(v(0.5, -60, 2.0), -90F);
+            Protagonista.get().ponerEn(v(0.5, -60, 0.5), -90F).mirarAdelante();
+            p2[0].ponerEn(v(0.5, -60, 2.0), -90F).mirarAdelante();
         });
         Grabadora.grabar(t, new Grabadora.Toma("V-02", 5F, Camarografo.lado(Protagonista::entidadJugador).distancia(6F)).conJugador()
                 .en(0.3F, () -> {
@@ -83,7 +86,7 @@ final class VideoPrueba {
         t.add("posar", 800, () -> {
             Protagonista.soltar();
             p2[0].cortar().ponerEn(v(0.5, -60, -3.5), 0F);
-            t.lookFrom(0.5, -60.2, -0.6, 0.5, -58.9, -3.5);
+            t.lookFrom(0.5, -60, 0.4, 0.5, -59.1, -3.5);
         });
         for (String g : Gestos.TODOS) {
             t.add("gesto " + g, 650, () -> com.axeliscore.anim.client.PosesJugadorCliente.tocar(p2[0].entidad().getId(), Gestos.ARCHIVO, g, 1F));
