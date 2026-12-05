@@ -367,7 +367,7 @@ final class VideoGloton {
         }, 2500, k -> toma("T-11" + (k == 0 ? "A" : "B"), 7F,
                 Camarografo.detras(YO).angulo(k == 0 ? 8 : -12).distancia(k == 0 ? 9F : 8F).altura(k == 0 ? 6F : 4.5F).mira(1.0F)
                         .suave(0.8F).rumboFijo(), true)
-                .en(0.2F, () -> Protagonista.get().ir(v(0.5, -60, 4.0), 1.6F))
+                .en(0.2F, () -> Protagonista.get().ir(v(0.5, -60, 8.6), 1.0F))
                 .en(3.4F, () -> Prueba.sv(sp -> {
                     Vec3 atras = sp.position().add(0, 0, 4.6);
                     Krampus.llamar(sp.serverLevel(), atras, sp);
@@ -376,17 +376,21 @@ final class VideoGloton {
 
         // T-12 (opcional) · primer plano del Krampus viendo a la cámara
         ab(t, "T-12", q -> {
-            t.cmd("effect give @e[type=navidad:krampus] minecraft:slowness 30 255 true");
+            t.cmd("kill @e[type=navidad:krampus]");
+            t.cmd("gamemode creative @a");
+            p1En(t, v(0.5, -60, 18.5), 180F);
             Prueba.sv(sp -> {
-                Krampus kr = Prueba.krampusDe(sp);
-                if (kr == null) {
-                    kr = Krampus.llamar(sp.serverLevel(), sp.position().add(0, 0, -6), sp);
+                // quieto (sin IA), viendo al sur, hacia donde va la cámara: así ve a la cámara todo el tiempo
+                Krampus kr = ModRegistry.KRAMPUS.get().create(sp.serverLevel());
+                if (kr != null) {
+                    kr.moveTo(0.5, -60, 11.5, 0F, 0F);
+                    kr.setYHeadRot(0F);
+                    kr.yBodyRot = 0F;
+                    kr.setNoAi(true);
+                    sp.serverLevel().addFreshEntity(kr);
                 }
-                // el jugador (que no sale) se para donde va la cámara: el Krampus lo ve a él, o sea a la cámara
-                Vec3 frente = Vec3.directionFromRotation(0, kr.getYRot()).scale(3.4);
-                sp.teleportTo(kr.getX() + frente.x, kr.getY(), kr.getZ() + frente.z);
             });
-        }, 2500, k -> toma("T-12" + (k == 0 ? "A" : "B"), 3F, primerPlano(k), false));
+        }, 3000, k -> toma("T-12" + (k == 0 ? "A" : "B"), 3F, primerPlano(k), false));
 
         t.add("fin", 800, () -> {
             Pieles.ponerJugador(P1_PIEL);
@@ -407,15 +411,13 @@ final class VideoGloton {
             float pt = Minecraft.getInstance().getFrameTime();
             Vec3 c = kr.getPosition(pt);
             Vec3 ojo = c.add(0, kr.getBbHeight() * 0.86, 0);
-            // enfrente de su cara: hacia donde ve su cabeza (suave), así aunque voltee la cámara lo sigue viendo de frente
-            Vec3 cara = Vec3.directionFromRotation(0, net.minecraft.util.Mth.rotLerp(pt, kr.yHeadRotO, kr.yHeadRot));
+            // enfrente de su cara (hacia donde ve al empezar), acercándose muy despacio; B: un poco desde abajo y de lado
             if (hacia[0] == null || s <= 0.01F) {
-                hacia[0] = cara;
-            } else {
-                hacia[0] = hacia[0].add(cara.subtract(hacia[0]).scale(0.08)).normalize();
+                hacia[0] = Vec3.directionFromRotation(0, kr.yBodyRot);
             }
-            double d = (k == 0 ? 3.0 : 2.6) - s * 0.12;
-            return new Grabadora.Vista(ojo.add(hacia[0].scale(d)).add(0, k == 0 ? -0.1 : -0.9, 0), ojo.add(0, -0.15, 0));
+            Vec3 h = k == 0 ? hacia[0] : hacia[0].yRot((float) Math.toRadians(14 - s * 6));
+            double d = (k == 0 ? 3.1 : 2.7) - s * 0.15;
+            return new Grabadora.Vista(ojo.add(h.scale(d)).add(0, k == 0 ? -0.15 : -1.0, 0), ojo.add(0, -0.2, 0));
         };
     }
 
