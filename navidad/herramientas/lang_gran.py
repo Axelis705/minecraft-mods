@@ -53,6 +53,7 @@ T = {
                                'In season, Santa fills it every Christmas Eve at midnight: right-click to take what he left.'),
     'navidad.libro.sin_arbol': ('Todavía no pones tu Pino de Navidad. Ponlo en tu casa y cuélgale adornos: entre más bonito esté, mejores regalos te deja Santa en Nochebuena.',
                                 "You haven't placed your Christmas pine yet. Put it in your house and hang ornaments on it: the prettier it is, the better the gifts Santa leaves on Christmas Eve."),
+    'navidad.libro.da.5': ('3 regalos + 1 adorno siempre', '3 gifts + 1 ornament every time'),
     'navidad.libro.regalos_nivel': ('Lo que deja Santa en Nochebuena', 'What Santa leaves on Christmas Eve'),
     # ---- el búho nival y la foca bebé
     'entity.navidad.buho': ('Búho nival', 'Snowy Owl'),

@@ -390,6 +390,10 @@ atrapar un krampusillo y encontrar su guarida (37 en total). Los textos y archiv
   listón del nombre de la gente.
 - `herramientas/iconos2.py`: íconos, modelos y recetas de lo nuevo; `herramientas/lang_libro.py`: sus textos.
 - El trineo de madera y el buzón salen de `herramientas/deco/build.py` (modelos sueltos y especiales); los patines, de `ropa.py`.
+- `herramientas/animales_nuevos.py`: el búho nival y la foca bebé (modelos, texturas, animaciones y sonidos). En el motor, un hueso del
+  lado +x se abre hacia afuera con giro z negativo (`pinguino.py` voltea así las aletas del pingüino).
+- `herramientas/krampus.py` también pinta la textura de brasas de la fase 4 (`krampus_f4.png`) y las animaciones de los ataques nuevos;
+  `herramientas/lang_gran.py`: los textos del ciclo navideño, el Krampus netherite, los animales nuevos y el capítulo 5.
 
 ## Recetas nuevas
 
