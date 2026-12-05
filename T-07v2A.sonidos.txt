@@ -1,0 +1,7 @@
+58	minecraft:sounds/block/amethyst/shimmer.ogg	0.160	1.300	2.50	-60.00	41.50	false	LINEAR	5.20	-57.20	-25.30	33.5	16.0	neutral
+67	navidad:sounds/cascabeles.ogg	6.000	1.000	-0.50	-50.50	83.50	false	LINEAR	5.20	-57.20	-25.30	33.5	96.0	ambient
+115	minecraft:sounds/block/amethyst/shimmer.ogg	0.160	1.300	1.50	-60.00	41.50	false	LINEAR	5.20	-57.20	-25.30	33.5	16.0	neutral
+427	minecraft:sounds/random/eat3.ogg	0.500	1.047	3.30	-60.00	-21.67	false	LINEAR	5.20	-57.20	-25.30	28.3	16.0	player
+439	minecraft:sounds/random/eat2.ogg	0.500	0.922	3.30	-60.00	-21.67	false	LINEAR	5.20	-57.20	-25.30	28.2	16.0	player
+451	minecraft:sounds/random/eat3.ogg	1.000	0.811	3.30	-60.00	-21.67	false	LINEAR	5.20	-57.20	-25.30	28.1	16.0	player
+463	minecraft:sounds/random/eat3.ogg	1.000	1.078	3.30	-60.00	-21.67	false	LINEAR	5.20	-57.20	-25.30	27.9	16.0	player

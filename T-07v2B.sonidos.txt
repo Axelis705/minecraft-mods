@@ -1,0 +1,4 @@
+429	minecraft:sounds/random/eat2.ogg	0.500	1.068	3.30	-60.00	-21.67	false	LINEAR	4.70	-58.25	-25.00	23.3	16.0	player
+441	minecraft:sounds/random/eat2.ogg	1.000	1.053	3.30	-60.00	-21.67	false	LINEAR	4.70	-58.25	-25.00	23.3	16.0	player
+453	minecraft:sounds/random/eat1.ogg	0.500	0.979	3.30	-60.00	-21.67	false	LINEAR	4.70	-58.25	-25.00	23.2	16.0	player
+465	minecraft:sounds/random/eat2.ogg	1.000	1.043	3.30	-60.00	-21.67	false	LINEAR	4.70	-58.25	-25.00	23.1	16.0	player

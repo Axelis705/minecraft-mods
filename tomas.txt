@@ -1,0 +1,4 @@
+T-04v2A 480 cuadros a 60 fps 14M
+T-04v2B 480 cuadros a 60 fps 13M
+T-07v2A 480 cuadros a 60 fps 17M
+T-07v2B 480 cuadros a 60 fps 14M
