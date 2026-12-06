@@ -93,6 +93,7 @@ public final class ModClient {
         PianoCliente.init();
         VeintiunoCliente.init();
         SoloPrimera.init();
+        SoloCaminar.init();
         ViajeCliente.init();
         CeraCliente.init();
         Ambiente.init();

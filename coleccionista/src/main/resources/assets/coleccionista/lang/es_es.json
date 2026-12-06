@@ -45,6 +45,8 @@
   "coleccionista.cmd.sin_equipos": "Se quitaron los equipos.",
   "coleccionista.cmd.equipos": "Se armaron %s equipos al azar.",
   "coleccionista.cmd.pocos": "Modo para probar con pocos: %s",
+  "coleccionista.cmd.correr_si": "Las piezas pueden correr.",
+  "coleccionista.cmd.correr_no": "Las piezas solo caminan (no pueden correr).",
   "coleccionista.cmd.reloj": "Reloj: %s:%s",
   "coleccionista.cmd.prueba": "Prueba en pantalla: %s",
   "coleccionista.cmd.pausado": "Evento en pausa.",

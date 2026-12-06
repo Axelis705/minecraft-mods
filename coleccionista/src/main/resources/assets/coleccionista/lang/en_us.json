@@ -45,6 +45,8 @@
   "coleccionista.cmd.sin_equipos": "Teams removed.",
   "coleccionista.cmd.equipos": "%s random teams made.",
   "coleccionista.cmd.pocos": "Few-players test mode: %s",
+  "coleccionista.cmd.correr_si": "Pieces can sprint.",
+  "coleccionista.cmd.correr_no": "Pieces can only walk (no sprinting).",
   "coleccionista.cmd.reloj": "Clock: %s:%s",
   "coleccionista.cmd.prueba": "Trial on screen: %s",
   "coleccionista.cmd.pausado": "Event paused.",

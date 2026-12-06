@@ -64,7 +64,10 @@ public class ConfigurarScreen extends Screen {
         teclas.add(new Object[] {o.keyLeft, "izquierda"});
         teclas.add(new Object[] {o.keyRight, "derecha"});
         teclas.add(new Object[] {o.keyJump, "saltar"});
-        teclas.add(new Object[] {o.keySprint, "correr"});
+        if (com.coleccionista.client.EventoCliente.correr()) {
+            // (6-dic) en el evento no se corre: la tecla solo aparece si el organizador lo permite
+            teclas.add(new Object[] {o.keySprint, "correr"});
+        }
         teclas.add(new Object[] {o.keyShift, "agacharse"});
         KeyMapping voz = hablar();
         if (voz != null) {

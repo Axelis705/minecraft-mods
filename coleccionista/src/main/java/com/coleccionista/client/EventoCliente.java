@@ -74,6 +74,11 @@ public final class EventoCliente {
         return estado.getBoolean("pocos");
     }
 
+    /** ¿Las piezas pueden correr? (por defecto no: solo caminan; {@code /evento correr si|no}) */
+    public static boolean correr() {
+        return estado.getBoolean("correr");
+    }
+
     public static boolean autoInscribir() {
         return !estado.contains("autoInscribir") || estado.getBoolean("autoInscribir");
     }

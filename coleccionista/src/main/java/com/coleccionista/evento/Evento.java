@@ -73,6 +73,8 @@ public final class Evento {
     public boolean pocos = false;
     /** Chat cerrado: solo el organizador, los organizadores y los operadores pueden escribir. */
     public boolean chatCerrado;
+    /** (6-dic, Axelis) ¿Las piezas pueden correr? Por defecto no: solo caminan. Se cambia con {@code /evento correr si|no}. */
+    public boolean correr;
     /** Quién está disfrazado del Coleccionista (el organizador cuando aparece). */
     final Set<UUID> disfraz = new LinkedHashSet<>();
 
@@ -541,6 +543,7 @@ public final class Evento {
         t.putBoolean("chatCerrado", chatCerrado);
         t.putBoolean("autoInscribir", autoInscribir);
         t.putBoolean("pocos", pocos);
+        t.putBoolean("correr", correr);
         ListTag dz = new ListTag();
         for (UUID id : disfraz) {
             CompoundTag x = new CompoundTag();
@@ -574,6 +577,7 @@ public final class Evento {
         chatCerrado = t.getBoolean("chatCerrado");
         autoInscribir = !t.contains("autoInscribir") || t.getBoolean("autoInscribir");
         pocos = t.getBoolean("pocos");
+        correr = t.getBoolean("correr");
         for (Tag x : t.getList("disfraz", Tag.TAG_COMPOUND)) {
             disfraz.add(((CompoundTag) x).getUUID("id"));
         }
@@ -590,6 +594,7 @@ public final class Evento {
         t.putBoolean("chatCerrado", chatCerrado);
         t.putBoolean("autoInscribir", autoInscribir);
         t.putBoolean("pocos", pocos);
+        t.putBoolean("correr", correr);
         t.putBoolean("fiesta", fiesta);
         ListTag l = new ListTag();
         int vivos = 0;

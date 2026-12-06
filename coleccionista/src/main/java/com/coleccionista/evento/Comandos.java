@@ -221,6 +221,9 @@ public final class Comandos {
                         }))
                         .then(Commands.literal("bajar").executes(c -> Capitulo1.bajar(c.getSource().getServer(), true)
                                 ? ok(c, Component.translatable(MOD + ".cmd.cap1_bajan")) : error(c, Component.translatable(MOD + ".cap1.no_bajan")))))
+                .then(Commands.literal("correr")
+                        .then(Commands.literal("si").executes(c -> correr(c, true)))
+                        .then(Commands.literal("no").executes(c -> correr(c, false))))
                 .then(Commands.literal("pocos").then(Commands.argument("si", com.mojang.brigadier.arguments.BoolArgumentType.bool())
                         .executes(c -> {
                             Evento ev = Evento.get(c.getSource().getServer());
@@ -453,6 +456,14 @@ public final class Comandos {
                     return ok(c, Component.translatable(MOD + ".cmd.cuerpos", n));
                 }))));
         com.coleccionista.prueba.ComandosCaja.registrarBala(d, vivas);
+    }
+
+    /** {@code /evento correr si|no}: si las piezas pueden correr (por defecto no, solo caminan). */
+    private static int correr(CommandContext<CommandSourceStack> c, boolean si) {
+        Evento ev = Evento.get(c.getSource().getServer());
+        ev.correr = si;
+        ev.cambio(c.getSource().getServer());
+        return ok(c, Component.translatable(MOD + (si ? ".cmd.correr_si" : ".cmd.correr_no")));
     }
 
     private static int ok(CommandContext<CommandSourceStack> c, Component m) {
