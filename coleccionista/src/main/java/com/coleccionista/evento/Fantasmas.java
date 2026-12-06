@@ -34,6 +34,65 @@ public final class Fantasmas {
         MinecraftForge.EVENT_BUS.addListener(Fantasmas::chat);
         MinecraftForge.EVENT_BUS.addListener(Fantasmas::comando);
         com.axeliscore.AxelisCore.onServerTick(Fantasmas::rondar);
+        com.axeliscore.data.Actions.on(IR, Fantasmas::ir);
+    }
+
+    // ------------------------------------------------------------------ ir con un jugador (6-dic, Axelis)
+
+    /** (Del cliente) Un fantasma pide ir con una pieza: {@code {a: uuid}}. */
+    public static final String IR = MOD + ":fantasma_ir";
+    private static final java.util.Map<java.util.UUID, Long> ULTIMO_IR = new java.util.HashMap<>();
+
+    /**
+     * Un fantasma va con cualquier pieza (viva o fantasma; nunca con el organizador ni con quien no juega): aparece detrás de ella, un poco
+     * más alto, viendo hacia donde ve. Uno por segundo como mucho.
+     */
+    private static void ir(ServerPlayer sp, net.minecraft.nbt.CompoundTag d) {
+        MinecraftServer s = sp.server;
+        Evento ev = Evento.get(s);
+        Pieza yo = ev.pieza(sp);
+        if (yo == null || yo.vivo() || !sp.isSpectator() || !d.hasUUID("a")) {
+            return;
+        }
+        long now = s.overworld().getGameTime();
+        Long antes = ULTIMO_IR.get(sp.getUUID());
+        if (antes != null && now - antes < 20) {
+            return;
+        }
+        java.util.UUID a = d.getUUID("a");
+        Pieza p = ev.piezas.get(a);
+        Entity e = p == null || a.equals(sp.getUUID()) ? null : Evento.entidad(s, p);
+        if (e == null || !(e.level() instanceof ServerLevel l)) {
+            Plat.msg(sp, Component.translatable(MOD + ".fantasma.ir_no").withStyle(ChatFormatting.GRAY), true);
+            return;
+        }
+        ULTIMO_IR.put(sp.getUUID(), now);
+        if (sp.getCamera() != sp) {
+            sp.setCamera(sp);
+        }
+        double r = Math.toRadians(e.getYRot());
+        net.minecraft.world.phys.Vec3 dest = e.position().add(Math.sin(r) * 2, 0.4, -Math.cos(r) * 2);
+        if (metido(l, sp, dest) || cruza(l, sp, e.position(), dest)) {
+            dest = e.position().add(0, 0.1, 0);
+        }
+        sp.teleportTo(l, dest.x, dest.y, dest.z, e.getYRot(), 10F);
+        sp.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        BUENO.put(sp.getUUID(), dest);
+        Plat.msg(sp, Component.translatable(MOD + ".fantasma.ir_ok", p.nombre).withStyle(ChatFormatting.DARK_AQUA), true);
+        Coleccionista.LOGGER.info("COLECCIONISTA_FANTASMA ir {} -> {}", yo.nombre, p.nombre);
+    }
+
+    /**
+     * ¿Ese fantasma acaba de saltar justo encima de alguien que no juega (el organizador u otro operador)? Es lo que hace el menú de
+     * espectador de Minecraft (teclas 1-9): con el organizador no se vale.
+     */
+    private static boolean conOrganizador(MinecraftServer s, Evento ev, ServerPlayer sp) {
+        for (ServerPlayer o : s.getPlayerList().getPlayers()) {
+            if (o != sp && ev.pieza(o) == null && o.level() == sp.level() && o.distanceToSqr(sp) < 0.6 * 0.6) {
+                return true;
+            }
+        }
+        return false;
     }
 
     // ------------------------------------------------------------------ los fantasmas no se salen del mapa
@@ -67,7 +126,7 @@ public final class Fantasmas {
             if (antes != null) {
                 boolean salto = aqui.distanceTo(antes) > 6;
                 boolean cruzo = !salto && cruza(l, sp, antes, aqui);
-                if (dentro || cruzo) {
+                if (dentro || cruzo || salto && conOrganizador(s, ev, sp)) {
                     sp.teleportTo(l, antes.x, antes.y, antes.z, sp.getYRot(), sp.getXRot());
                     sp.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
                     continue;

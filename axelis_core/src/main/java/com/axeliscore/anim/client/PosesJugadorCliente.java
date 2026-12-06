@@ -76,7 +76,10 @@ public final class PosesJugadorCliente {
         //#if MC >= 26.1
         //$$ net.minecraftforge.client.event.RenderAvatarEvent.Pre.BUS.addListener(PosesJugadorCliente::antes);
         //#else
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(PosesJugadorCliente::antes);
+        // al final de todos (y sin escuchar los cancelados): si otro mod cancela el dibujo del jugador (un disfraz, un fantasma, una
+        // escena), Minecraft ya no manda el "después" y lo que se empujó al dibujo nunca se sacaría (todo lo demás saldría movido)
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, false,
+                net.minecraftforge.client.event.RenderPlayerEvent.Pre.class, PosesJugadorCliente::antes);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(PosesJugadorCliente::despues);
         //#endif
     }

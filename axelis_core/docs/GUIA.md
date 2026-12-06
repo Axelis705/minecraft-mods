@@ -430,6 +430,8 @@ Se puede apagar en la configuración del cliente (`mareo_pantalla`, `mareo_contr
   arco, ballesta, escudo, catalejo, etc.; nada montado, nadando, planeando o durmiendo; con un gesto de `PosesJugador` las piernas
   siguen caminando debajo. El nombre sobre la cabeza no se inclina. La ropa del Vestuario lo sigue sola. Antes y después en video:
   escenario `axcore_andar` del flujo "Grabar tomas".
+  (1.10.1) Las poses y el caminar escuchan `RenderPlayerEvent.Pre` al final (`LOWEST`, sin cancelados): si otro mod cancela el dibujo
+  de un jugador (disfraz, fantasma, escena), no queda nada empujado en el dibujo.
 
 ## Grabar videos: tomas en tercera persona (`video/client/`, API 14, Core 1.9.1, solo 1.20.1)
 Para las tomas de los videos de redes (las graba Claude en la nube con el flujo "Grabar tomas"; solo se graba, la edición es aparte).

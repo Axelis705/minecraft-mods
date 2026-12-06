@@ -175,7 +175,8 @@ public final class EventoHud {
         String l2 = vivo ? Component.translatable(MOD + ".hud.una_vida").getString()
                 : Component.translatable(MOD + ".hud.coleccion", Nbt.i(yo, "orden")).getString();
         List<CompoundTag> comp = vivo ? EventoCliente.companeros() : List.of();
-        String l3 = "";
+        // (6-dic) de fantasma: cómo ir con alguien
+        String l3 = vivo ? "" : Component.translatable(MOD + ".hud.fantasma_ir", Atajos.teclaIr()).getString();
         if (!comp.isEmpty()) {
             StringBuilder sb = new StringBuilder();
             for (CompoundTag p : comp) {

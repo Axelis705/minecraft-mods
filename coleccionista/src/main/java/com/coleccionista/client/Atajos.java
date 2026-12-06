@@ -9,6 +9,23 @@ public final class Atajos {
     private Atajos() {
     }
 
+    /** Tecla J: si soy fantasma, la lista para ir con cualquier pieza ({@link FantasmaIrScreen}). */
+    public static void irFantasma() {
+        if (FantasmaIrScreen.puedo() && Minecraft.getInstance().screen == null) {
+            com.axeliscore.plat.client.Screens.open(new FantasmaIrScreen());
+        }
+    }
+
+    /** La letra de la tecla para ir con alguien, como la tenga puesta el jugador. */
+    public static String teclaIr() {
+        for (com.axeliscore.ui.Teclas.Tecla k : com.axeliscore.ui.Teclas.TODAS) {
+            if (k.modid.equals(com.coleccionista.Coleccionista.MODID) && k.nombre.equals("ir") && k.mapping instanceof net.minecraft.client.KeyMapping m) {
+                return m.getTranslatedKeyMessage().getString();
+            }
+        }
+        return "J";
+    }
+
     /** Tecla O: el panel del organizador (solo operadores u organizadores). */
     public static void panel() {
         Minecraft mc = Minecraft.getInstance();
