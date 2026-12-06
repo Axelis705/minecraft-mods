@@ -2,7 +2,7 @@
   "version": 3,
   "launcher": "1.0.0",
   "nombre": "El Coleccionista",
-  "servidor": "",
+  "servidor": "Elcoleccionista.exaroton.me:39266",
   "forge": {
     "version": "1.20.1-forge-47.4.10",
     "instalador": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.10/forge-1.20.1-47.4.10-installer.jar",
@@ -19,6 +19,12 @@
       "archivo": "voicechat-forge-1.20.1-2.6.27.jar",
       "url": "https://edge.forgecdn.net/files/9350/450/voicechat-forge-1.20.1-2.6.27.jar",
       "sha1": "5eb3ace18a6b7cdb56e80f12bb763d9f593183d0"
+    },
+    {
+      "archivo": "CustomSkinLoader_ForgeV2-14.28.jar",
+      "url": "https://cdn.modrinth.com/data/idMHQ4n2/versions/Rcbx2QhV/CustomSkinLoader_ForgeV2-14.28.jar",
+      "sha1": "c7e87169bd8b59a9414620dd0fd63ca5a17c235d",
+      "tam": 153877
     }
   ],
   "opciones": {
@@ -33,5 +39,40 @@
     "simulationDistance": "8",
     "soundCategory_music": "0.6",
     "soundCategory_voice": "1.0"
+  },
+  "skins": {
+    "delgados": "https://raw.githubusercontent.com/Axelis705/minecraft-mods/main/skins/delgados/{USERNAME}.png",
+    "normales": "https://raw.githubusercontent.com/Axelis705/minecraft-mods/main/skins/normales/{USERNAME}.png"
+  },
+  "nombres_minecraft": {
+    "axelis": "Axelis705",
+    "odette": "Odette",
+    "scardax": "Scardax",
+    "round_me": "Round_me",
+    "pavi223": "Pavi223",
+    "marizux": "Marizux",
+    "jadiell": "Jadiell",
+    "asht": "Asht",
+    "ushio": "Ushio",
+    "roier": "Roier",
+    "xavierduckyy": "Xavierduckyy",
+    "hnamiya": "Hnamiya",
+    "ender_theghost": "Ender_TheGhost",
+    "sofizy": "sofizy",
+    "fueguso": "fueguso",
+    "evicruz": "Evicruz",
+    "rustydcoy": "rustyDcoy",
+    "ivodarkcamera": "IvoDarkCamera",
+    "anyael": "Anyael",
+    "shy1y1": "Shy1y1",
+    "angel": "Angel",
+    "the_rocko": "The_Rocko",
+    "kn0wl3ss": "Kn0wl3ss",
+    "habamutux": "Habamutux",
+    "dani_waton": "Dani_Waton",
+    "pollitotk": "PollitoTK",
+    "chrisjrequiem": "ChrisJRequiem",
+    "mr.loles": "Mr.loles",
+    "midasvt": "MidasVT"
   }
 }
