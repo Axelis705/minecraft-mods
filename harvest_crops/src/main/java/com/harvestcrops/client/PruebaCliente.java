@@ -196,7 +196,12 @@ public final class PruebaCliente {
             t.photo("oleada_llegan", 7000, () -> t.lookFrom(6.5, OY + 3, 9.5, 0.5, OY + 2, 0.5));
             t.photo("oleada_comen", 7000, () -> t.lookFrom(-3.5, OY + 0.2, 5.5, 0.5, OY, -1.5));
             t.photo("oleada_torretas", 2500, () -> t.lookFrom(7.5, OY + 1.5, 7.5, 2.5, OY + 1.5, 2.5));
-            t.add("hay_cuervos", 200, () -> t.check(plagasCerca() > 0, "llegaron los cuervos de la oleada (" + plagasCerca() + ")"));
+            // (con las torretas puestas a veces ya no queda ninguno vivo: cuenta la oleada que llegó)
+            t.add("hay_cuervos", 200, () -> {
+                var m = HudGranja.actual();
+                t.check(plagasCerca() > 0 || m != null && m.total() > 0, "llegaron los cuervos de la oleada (" + plagasCerca() + " vivos, "
+                        + (m == null ? 0 : m.total()) + " en total)");
+            });
             t.add("estado", 400, () -> t.cmd(M + " estado"));
             // ---------------------------------------------------------------- si se comen todo: se pierde dinero y se vuelve a empezar
             t.add("pierde", 100, () -> t.cmd(M + " comerse_todo"));
