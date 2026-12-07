@@ -9,6 +9,7 @@ on:
       - 'axelis_core/**'
       - 'core_prueba/**'
       - 'renacer/**'
+      - '.github/workflows/renacer.yml'
       - 'axelis_cocktails/**'
       - 'navidad/**'
       - 'coleccionista/**'
