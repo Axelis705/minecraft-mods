@@ -82,8 +82,13 @@ public class FantasmaIrScreen extends Screen {
         return Math.max(1, (height - 90) / FILA);
     }
 
+    /** (Para la prueba) Las piezas de la lista, en orden. */
+    List<CompoundTag> lista() {
+        return lista;
+    }
+
     /** El rectángulo de la casilla i (o null si no se ve). */
-    private int[] casilla(int i) {
+    int[] casilla(int i) {
         int cols = columnas();
         int fila = i / cols - scroll, col = i % cols;
         if (fila < 0 || fila >= filasVisibles()) {

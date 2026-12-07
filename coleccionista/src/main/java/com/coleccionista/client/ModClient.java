@@ -106,5 +106,6 @@ public final class ModClient {
         ClientTest.scenario(Coleccionista.MODID, PruebaCliente::escenario);
         // solo el hotel: escenario=coleccionista_hotel
         ClientTest.scenario(Coleccionista.MODID + "_hotel", PruebaHotel::escenario);
+        ClientTest.scenario(Coleccionista.MODID + "_nuevo", PruebaNuevo::escenario);
     }
 }
