@@ -20,7 +20,7 @@ mision Nadie todos
 #expect RENACER_PRUEBA ok el cuerpo se deshizo
 #expect RENACER_PRUEBA ok recupera su inventario
 #expect RENACER_PRUEBA ok sigue sin experiencia
-#expect RENACER_PRUEBA ok aparece sobre el altar
+#expect RENACER_PRUEBA ok aparece sobre el altar (
 #expect RENACER_PRUEBA_FIN fallos=0
 #expect RENACER_MODO cercania
 #expect RENACER_MODO todos

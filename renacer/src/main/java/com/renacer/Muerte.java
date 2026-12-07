@@ -163,7 +163,8 @@ public final class Muerte {
     /** Dónde dejar el cuerpo: en el suelo bajo donde murió, arriba de la lava, fuera de los bloques y, si cayó al vacío, donde pisó por última vez. */
     private static Object[] lugarDelCuerpo(ServerPlayerEntity p) {
         ServerWorld w = p.getLevel();
-        Vector3d v = p.position();
+        // getX/Y/Z y no position(): los jugadores de mentira de Forge dicen estar en 0,0,0
+        Vector3d v = new Vector3d(p.getX(), p.getY(), p.getZ());
         if (v.y < 1) {
             Object[] s = SEGURO.get(p.getUUID());
             if (s != null && p.getServer() != null) {
@@ -319,7 +320,7 @@ public final class Muerte {
                 p.setGameMode(GameType.SPECTATOR);
             }
             if (!muerto && p.isAlive() && p.isOnGround() && !p.isSpectator() && !p.isInLava() && p.getY() > 1) {
-                SEGURO.put(p.getUUID(), new Object[] {p.getLevel().dimension().location().toString(), p.position()});
+                SEGURO.put(p.getUUID(), new Object[] {p.getLevel().dimension().location().toString(), new Vector3d(p.getX(), p.getY(), p.getZ())});
             }
         }
         // cuánto tiempo pasan juntos (modo cercanía)

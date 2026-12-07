@@ -190,7 +190,8 @@ public final class Prueba {
                 ok(almas.de(MUERTO) == null, "ya no es alma");
                 ok(muerto.inventory.countItem(Items.DIAMOND) == 5 && muerto.inventory.countItem(Items.STONE) == 32, "recupera su inventario");
                 ok(muerto.experienceLevel == 0, "sigue sin experiencia");
-                ok(muerto.blockPosition().distSqr(altarPos.above()) <= 2, "aparece sobre el altar");
+                ok(new BlockPos(muerto.getX(), muerto.getY(), muerto.getZ()).distSqr(altarPos.above()) <= 2,
+                        "aparece sobre el altar (" + (int) muerto.getX() + " " + (int) muerto.getY() + " " + (int) muerto.getZ() + ")");
                 Renacer.LOGGER.info("RENACER_PRUEBA_FIN fallos={}", fallos);
                 paso = -1;
                 break;

@@ -41,7 +41,7 @@ public final class PruebaCliente {
 
     private static final List<Paso> PASOS = new ArrayList<>();
     private static final List<String> NOMBRES = new ArrayList<>();
-    private static int i, espera, intentos, fotos, fallos;
+    private static int i, espera, intentos, fotos, fallos, sinJugador;
     private static final BlockPos ALTAR = new BlockPos(0, 4, 6);
     private static final BlockPos CUERPO = new BlockPos(6, 4, -2);
 
@@ -212,6 +212,18 @@ public final class PruebaCliente {
     // ------------------------------------------------------------------ piezas
 
     private static void entrar() {
+        // en 1.16.5 de desarrollo "--server" no siempre conecta: desde el menú se abre la conexión al servidor de prueba
+        paso("conectar", mc -> {
+            if (mc.player != null) {
+                return true;
+            }
+            if (mc.screen instanceof net.minecraft.client.gui.screen.MainMenuScreen) {
+                Renacer.LOGGER.info("RENACER_AUTOTEST conectando a 127.0.0.1:25565");
+                mc.setScreen(new net.minecraft.client.gui.screen.ConnectingScreen(new net.minecraft.client.gui.screen.MainMenuScreen(), mc, "127.0.0.1", 25565));
+                return true;
+            }
+            return false;
+        });
         hasta("entra al mundo", 2400, () -> Minecraft.getInstance().player != null && Minecraft.getInstance().level != null);
         esperar("carga", 100);
     }
@@ -332,10 +344,18 @@ public final class PruebaCliente {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
-        boolean necesitaJugador = i > 0;
+        boolean necesitaJugador = i > 2;
         if (necesitaJugador && mc.player == null) {
+            // sin jugador mucho tiempo (se desconectó o no entró): se termina la prueba
+            if (++sinJugador > 1200) {
+                Renacer.LOGGER.info("RENACER_AUTOTEST FALLO sin jugador en el paso '{}'", NOMBRES.get(i));
+                Renacer.LOGGER.info("RENACER_AUTOTEST_FIN fotos={} fallos={}", fotos, fallos + 1);
+                i = PASOS.size();
+                mc.stop();
+            }
             return;
         }
+        sinJugador = 0;
         try {
             if (PASOS.get(i).hacer(mc)) {
                 i++;
