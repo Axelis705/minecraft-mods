@@ -147,6 +147,7 @@ jobs:
           grep -nE "Exception|/ERROR\]|/FATAL\]" run/logs/latest.log | grep -viE "realms|telemetry|OpenAL|sound|narrator|authlib|Failed to fetch|profile" | head -40
           echo "----- servidor -----"
           grep -E "RENACER_|Exception|ERROR" ../srv/srv.log | tail -40
+          mkdir -p run/screenshots
           ls -la run/screenshots
           if [ "$ESC" = "video" ]; then
             python3 - <<'PY'

@@ -72,7 +72,7 @@ public final class HudMision {
         return panel(ms, f, yo, e, lineas, y, 0xFFFFD25A, 0xFFFFF1C2, parcial);
     }
 
-    private static String donde(MsgAlmas.Entrada e, boolean soyYo) {
+    static String donde(MsgAlmas.Entrada e, boolean soyYo) {
         String yo = Minecraft.getInstance().player.getScoreboardName();
         switch (e.estado) {
             case Alma.CUERPO:
@@ -136,7 +136,7 @@ public final class HudMision {
     }
 
     /** Una flechita que apunta hacia el objetivo (arriba = de frente). */
-    private static void flecha(MatrixStack ms, float cx, float cy, float ang, int argb) {
+    static void flecha(MatrixStack ms, float cx, float cy, float ang, int argb) {
         ms.pushPose();
         ms.translate(cx, cy, 0);
         ms.mulPose(net.minecraft.util.math.vector.Vector3f.ZP.rotation(ang));

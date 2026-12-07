@@ -3,15 +3,11 @@ package com.renacer.cliente;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.renacer.cuerpo.CuerpoEntity;
-import com.renacer.reliquia.ReliquiaItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.IRenderTypeBuffer;
 import net.minecraft.client.renderer.culling.ClippingHelper;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererManager;
-import net.minecraft.client.renderer.model.ItemCameraTransforms;
-import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.vector.Matrix4f;
@@ -25,8 +21,6 @@ import net.minecraft.util.text.TranslationTextComponent;
  * cielo (para encontrarlo de lejos). Al deshacerse se vuelve luz y desaparece.
  */
 public class CuerpoRenderer extends EntityRenderer<CuerpoEntity> {
-    private ItemStack reliquia;
-
     public CuerpoRenderer(EntityRendererManager m) {
         super(m);
         shadowRadius = 0.6F;
@@ -75,9 +69,6 @@ public class CuerpoRenderer extends EntityRenderer<CuerpoEntity> {
     }
 
     private void reliquia(CuerpoEntity e, float t, MatrixStack ms, IRenderTypeBuffer buf) {
-        if (reliquia == null) {
-            reliquia = ReliquiaItem.crear(java.util.UUID.randomUUID(), "");
-        }
         float y = 1.05F + MathHelper.sin(t * 0.1F) * 0.08F;
         Quaternion cam = entityRenderDispatcher.cameraOrientation();
         // halo
@@ -92,13 +83,10 @@ public class CuerpoRenderer extends EntityRenderer<CuerpoEntity> {
         IVertexBuilder rayo = Pincel.luz(buf, Pincel.RAYO);
         Pincel.columna(ms, rayo, 0.2F, 90F, 0.5F + 0.9F * lejos, dx, dz, t * 0.02F, 0.10F, 0.42F, 0.5F);
         Pincel.columna(ms, rayo, 0.2F, 90F, 0.18F + 0.3F * lejos, dx, dz, t * 0.035F, 0.25F, 0.6F, 0.7F);
-        // la reliquia girando
+        // la reliquia (el alma) flotando
         ms.pushPose();
-        ms.translate(0, y - 0.1, 0);
-        ms.mulPose(Vector3f.YP.rotationDegrees(t * 3F));
-        ms.scale(0.8F, 0.8F, 0.8F);
-        Minecraft.getInstance().getItemRenderer().renderStatic(reliquia, ItemCameraTransforms.TransformType.GROUND, Pincel.LUZ, OverlayTexture.NO_OVERLAY, ms,
-                buf);
+        ms.translate(0, y, 0);
+        Reliquia3D.dibujar(ms, buf, cam, t, 0.95F, 0.55F + 0.25F * late);
         ms.popPose();
     }
 

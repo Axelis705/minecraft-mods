@@ -31,8 +31,17 @@ public final class Herramientas {
 
     /** Un alma de muestra ("Alma_Demo") que muere en {@code pos}: deja su cuerpo con la reliquia y la misión es de todos. */
     public static boolean cuerpo(ServerWorld w, BlockPos pos) {
+        return cuerpo(w, pos, "");
+    }
+
+    /** Igual, con la piel que se le pase (la propiedad "textures"; vacía = la de siempre). */
+    public static boolean cuerpo(ServerWorld w, BlockPos pos, String piel) {
         Almas.get(w.getServer()).almas.remove(DEMO);
         FakePlayer fp = FakePlayerFactory.get(w, new GameProfile(DEMO, "Alma_Demo"));
+        fp.getGameProfile().getProperties().removeAll("textures");
+        if (piel != null && !piel.isEmpty()) {
+            fp.getGameProfile().getProperties().put("textures", new com.mojang.authlib.properties.Property("textures", piel));
+        }
         fp.setGameMode(GameType.SURVIVAL);
         fp.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 30F, 0F);
         fp.inventory.clearContent();

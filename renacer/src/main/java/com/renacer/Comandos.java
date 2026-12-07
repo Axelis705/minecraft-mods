@@ -61,9 +61,15 @@ public final class Comandos {
                         .then(Commands.literal(Almas.MANUAL).executes(c -> modo(c, Almas.MANUAL))))
                 .then(Commands.literal("revivir").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("muerto", StringArgumentType.word()).suggests(MUERTOS).executes(Comandos::revivir)))
-                .then(Commands.literal("probar").requires(s -> s.hasPermission(2)).executes(c -> probar(c, null))
+                .then(Commands.literal("probar").requires(s -> s.hasPermission(2)).executes(c -> probar(c, null, false))
+                        // el ritual de muestra en el altar más cercano (si no hay, pone uno frente a ti)
+                        .then(Commands.literal("ritual").executes(c -> probar(c, null, false)))
+                        // igual, pero lo ves como lo vería el que renace: tu cámara da vueltas y al final apareces sobre el altar
+                        .then(Commands.literal("pelicula").executes(c -> probar(c, null, true)))
+                        // un alma de prueba muere frente a ti (con tu piel): toma su reliquia y haz todo el rescate tú solo
+                        .then(Commands.literal("cuerpo").executes(Comandos::probarCuerpo))
                         .then(Commands.argument("altar", BlockPosArgument.blockPos())
-                                .executes(c -> probar(c, BlockPosArgument.getLoadedBlockPos(c, "altar")))))
+                                .executes(c -> probar(c, BlockPosArgument.getLoadedBlockPos(c, "altar"), false))))
                 .then(Commands.literal("dev").requires(s -> s.hasPermission(2))
                         .then(Commands.literal("cuerpo").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(c -> {
                             boolean ok = Herramientas.cuerpo(c.getSource().getLevel(), BlockPosArgument.getLoadedBlockPos(c, "pos"));
@@ -160,8 +166,8 @@ public final class Comandos {
         return 1;
     }
 
-    /** Un ritual de muestra en el altar que mira (o el más cercano): se ve todo, nadie renace. */
-    private static int probar(CommandContext<CommandSource> c, BlockPos donde) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+    /** Un ritual de muestra en el altar que mira (o el más cercano; si no hay, pone uno frente a él): se ve todo, nadie renace. */
+    private static int probar(CommandContext<CommandSource> c, BlockPos donde, boolean pelicula) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayerEntity p = c.getSource().getPlayerOrException();
         ServerWorld w = p.getLevel();
         AltarTile altar = null;
@@ -176,30 +182,92 @@ public final class Comandos {
             }
         }
         if (altar == null) {
-            BlockPos b = p.blockPosition();
-            for (BlockPos q : BlockPos.betweenClosed(b.offset(-6, -3, -6), b.offset(6, 3, 6))) {
+            BlockPos b = new BlockPos(p.getX(), p.getY(), p.getZ());
+            double mejor = Double.MAX_VALUE;
+            for (BlockPos q : BlockPos.betweenClosed(b.offset(-8, -4, -8), b.offset(8, 4, 8))) {
                 TileEntity te = w.getBlockEntity(q);
-                if (te instanceof AltarTile) {
+                if (te instanceof AltarTile && q.distSqr(b) < mejor) {
                     altar = (AltarTile) te;
-                    break;
+                    mejor = q.distSqr(b);
                 }
             }
         }
         if (altar == null) {
-            c.getSource().sendFailure(new TranslationTextComponent("renacer.cmd.sin_altar"));
-            return 0;
+            // no hay: pone uno frente a él
+            BlockPos q = frente(p, 3);
+            if (q == null) {
+                c.getSource().sendFailure(new TranslationTextComponent("renacer.cmd.sin_altar"));
+                return 0;
+            }
+            w.setBlockAndUpdate(q, Registros.ALTAR.get().defaultBlockState());
+            TileEntity te = w.getBlockEntity(q);
+            if (!(te instanceof AltarTile)) {
+                c.getSource().sendFailure(new TranslationTextComponent("renacer.cmd.sin_altar"));
+                return 0;
+            }
+            altar = (AltarTile) te;
+            c.getSource().sendSuccess(new TranslationTextComponent("renacer.cmd.puse_altar").withStyle(TextFormatting.GRAY), false);
         }
         if (altar.enRitual()) {
             c.getSource().sendFailure(new TranslationTextComponent("renacer.altar.ocupado"));
             return 0;
         }
+        altar.empezar(p.getUUID(), p.getScoreboardName(), piel(p), true);
+        Renacer.LOGGER.info("RENACER_DEMO empieza en {}{}", altar.getBlockPos(), pelicula ? " (pelicula)" : "");
+        if (pelicula) {
+            Muerte.empezarPelicula(p, altar);
+            c.getSource().sendSuccess(new TranslationTextComponent("renacer.cmd.pelicula").withStyle(TextFormatting.LIGHT_PURPLE), false);
+        } else {
+            c.getSource().sendSuccess(new TranslationTextComponent("renacer.cmd.probar"), false);
+        }
+        return 1;
+    }
+
+    /** Un alma de prueba muere frente al jugador (con su piel): su cuerpo queda ahí con la reliquia para hacer el rescate completo. */
+    private static int probarCuerpo(CommandContext<CommandSource> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayerEntity p = c.getSource().getPlayerOrException();
+        BlockPos q = frente(p, 3);
+        if (q == null) {
+            q = new BlockPos(p.getX(), p.getY(), p.getZ());
+        }
+        if (!Herramientas.cuerpo(p.getLevel(), q, piel(p))) {
+            c.getSource().sendFailure(new StringTextComponent("No se pudo crear el alma de prueba"));
+            return 0;
+        }
+        c.getSource().sendSuccess(new TranslationTextComponent("renacer.cmd.probar_cuerpo").withStyle(TextFormatting.AQUA), false);
+        c.getSource().sendSuccess(new TranslationTextComponent("renacer.cmd.probar_cuerpo2").withStyle(TextFormatting.GRAY), false);
+        return 1;
+    }
+
+    /** La piel del jugador (la propiedad "textures" de su perfil), para que el cuerpo que sale de la grieta sea él. */
+    static String piel(ServerPlayerEntity p) {
         String piel = "";
         for (com.mojang.authlib.properties.Property pr : p.getGameProfile().getProperties().get("textures")) {
             piel = pr.getValue();
         }
-        altar.empezar(p.getUUID(), p.getScoreboardName(), piel, true);
-        Renacer.LOGGER.info("RENACER_DEMO empieza en {}", altar.getBlockPos());
-        c.getSource().sendSuccess(new TranslationTextComponent("renacer.cmd.probar"), false);
-        return 1;
+        return piel;
+    }
+
+    /** Un lugar libre en el suelo a {@code n} bloques frente al jugador (con 3 de aire encima), o null. */
+    private static BlockPos frente(ServerPlayerEntity p, int n) {
+        ServerWorld w = p.getLevel();
+        double ang = Math.toRadians(p.yRot);
+        double x = p.getX() - Math.sin(ang) * n, z = p.getZ() + Math.cos(ang) * n;
+        BlockPos base = new BlockPos(x, p.getY(), z);
+        for (int dy = 2; dy >= -4; dy--) {
+            BlockPos q = base.above(dy);
+            boolean suelo = !w.getBlockState(q.below()).getCollisionShape(w, q.below()).isEmpty();
+            boolean libre = true;
+            for (int i = 0; i < 3; i++) {
+                BlockPos k = q.above(i);
+                if (!w.getBlockState(k).getCollisionShape(w, k).isEmpty() || !w.getFluidState(k).isEmpty()) {
+                    libre = false;
+                }
+            }
+            if (suelo && libre) {
+                return q;
+            }
+        }
+        return null;
     }
 }

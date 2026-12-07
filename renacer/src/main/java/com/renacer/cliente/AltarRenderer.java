@@ -4,14 +4,10 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.vertex.IVertexBuilder;
 import com.renacer.altar.AltarTile;
 import com.renacer.altar.Ritual;
-import com.renacer.reliquia.ReliquiaItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.IRenderTypeBuffer;
-import net.minecraft.client.renderer.model.ItemCameraTransforms;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.tileentity.TileEntityRenderer;
 import net.minecraft.client.renderer.tileentity.TileEntityRendererDispatcher;
-import net.minecraft.item.ItemStack;
 import net.minecraft.particles.ParticleTypes;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.vector.Quaternion;
@@ -24,18 +20,18 @@ import java.util.Random;
 /**
  * (Cliente) El Altar del Renacer y su ritual, todo a partir del tiempo del ritual ({@link Ritual}):
  * <ol>
- * <li>la reliquia sube del cuenco girando y las runas del altar se encienden;</li>
- * <li>un círculo de runas se abre en el suelo y gira (con otro más chico al revés);</li>
- * <li>llegan almas en espiral desde lejos, con su estela;</li>
- * <li>baja un rayo de luz del cielo sobre el altar;</li>
- * <li>se abre un portal que da vueltas;</li>
- * <li>el cuerpo sale del altar hecho de luz, con los brazos abiertos, y la luz se vuelve su piel;</li>
- * <li>¡renace!: destello, onda que barre el suelo y todo se apaga despacio.</li>
+ * <li>sin ritual: las runas laten y un anillo de runas flota sobre el cuenco con chispas que le dan vueltas;</li>
+ * <li>la reliquia (el alma) sube del cuenco y las runas se encienden;</li>
+ * <li>un círculo de runas se abre en el suelo y llegan almas en espiral;</li>
+ * <li>baja un rayo de luz del cielo;</li>
+ * <li>el aire se agrieta y se abre una grieta a otra dimensión ({@link Grieta});</li>
+ * <li>el alma vuela y entra en la grieta;</li>
+ * <li>de la grieta sale el cuerpo nuevo, primero pequeño y hecho de luz, y se acerca hasta pararse sobre el altar mientras la luz se vuelve
+ * su piel y los hilos de alma lo llenan;</li>
+ * <li>la grieta se cierra de golpe y ¡renace!: destello, onda que barre el suelo y todo se apaga despacio.</li>
  * </ol>
  */
 public class AltarRenderer extends TileEntityRenderer<AltarTile> {
-    private ItemStack reliquia;
-
     public AltarRenderer(TileEntityRendererDispatcher d) {
         super(d);
     }
@@ -57,29 +53,44 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
         // fuerza de las runas: laten despacio sin ritual; con ritual se encienden y al final se apagan
         float runas = ritual ? Math.max(0.3F, Ritual.entre(t, 0, 25) * (1 - 0.7F * Ritual.entre(t, Ritual.RENACE + 10, Ritual.FIN)))
                 : 0.28F + 0.12F * MathHelper.sin(reloj * 0.06F);
-        float oro = ritual ? Ritual.entre(t, Ritual.CUERPO, Ritual.RENACE) : 0F;
-        float rr = MathHelper.lerp(oro, 0.35F, 1.0F), rg = MathHelper.lerp(oro, 0.9F, 0.8F), rb = MathHelper.lerp(oro, 1.0F, 0.35F);
+        // las runas se vuelven violetas con la grieta y doradas al renacer
+        float violeta = ritual ? Grieta.abierta(t) * 0.8F : 0F;
+        float oro = ritual ? Ritual.entre(t, Ritual.CIERRA - 10, Ritual.RENACE) : 0F;
+        float rr = mezcla(0.35F, 0.62F, 1.0F, violeta, oro), rg = mezcla(0.9F, 0.42F, 0.8F, violeta, oro), rb = mezcla(1.0F, 1.0F, 0.35F, violeta, oro);
         runas(ms, buf, runas, rr, rg, rb);
-        if (!ritual) {
-            return;
-        }
         Quaternion cam = Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation();
         Vector3d c = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
         double cx = c.x - (a.getBlockPos().getX() + 0.5), cz = c.z - (a.getBlockPos().getZ() + 0.5);
         ms.pushPose();
         ms.translate(0.5, 0, 0.5);
-        float apaga = 1 - Ritual.entre(t, Ritual.RENACE + 5, Ritual.FIN);
-        circulo(ms, buf, t, apaga, oro);
-        almas(ms, buf, cam, t, a.getBlockPos().asLong());
-        rayo(ms, buf, cam, t, cx, cz);
-        portal(ms, buf, cam, t);
-        cuerpo(a, ms, buf, cam, t);
-        reliquia(ms, buf, cam, t);
-        renace(ms, buf, cam, t);
+        if (!ritual || t > Ritual.FIN - 20) {
+            float vuelve = ritual ? Ritual.entre(t, Ritual.FIN - 20, Ritual.FIN) : 1F;
+            reposo(ms, buf, cam, reloj, vuelve);
+        }
+        if (ritual) {
+            long semilla = a.getBlockPos().asLong();
+            float apaga = 1 - Ritual.entre(t, Ritual.RENACE + 5, Ritual.FIN);
+            circulo(ms, buf, t, apaga, violeta, oro);
+            almas(ms, buf, cam, t, semilla);
+            rayo(ms, buf, cam, t, cx, cz);
+            Grieta.dibujar(ms, buf, cam, t, cx, cz, semilla);
+            cuerpo(a, ms, buf, cam, t, cx, cz);
+            hilos(ms, buf, cam, t, cx, cz, semilla);
+            reliquia(ms, buf, cam, t, cx, cz);
+            renace(ms, buf, cam, t);
+        }
         ms.popPose();
-        particulas(a, w, t);
-        Pantalla.cercaDeRitual(a.getBlockPos(), t);
+        if (ritual) {
+            particulas(a, w, t, cx, cz);
+            Pantalla.cercaDeRitual(a.getBlockPos(), t);
+        }
     }
+
+    private static float mezcla(float base, float violeta, float oro, float kv, float ko) {
+        return MathHelper.lerp(ko, MathHelper.lerp(kv, base, violeta), oro);
+    }
+
+    // ------------------------------------------------------------------ el altar
 
     /** Las runas talladas del altar, que brillan. */
     private void runas(MatrixStack ms, IRenderTypeBuffer buf, float f, float r, float g, float b) {
@@ -111,8 +122,30 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
         ms.popPose();
     }
 
+    /** Sin ritual: un anillo de runas flota sobre el cuenco, girando, con chispas que le dan vueltas. */
+    private void reposo(MatrixStack ms, IRenderTypeBuffer buf, Quaternion cam, float reloj, float f) {
+        if (f <= 0.01F) {
+            return;
+        }
+        float late = (0.75F + 0.25F * MathHelper.sin(reloj * 0.07F)) * f;
+        float y = 1.32F + 0.05F * MathHelper.sin(reloj * 0.05F);
+        IVertexBuilder anillo = Pincel.luz(buf, Pincel.CIRCULO);
+        Pincel.suelo(ms, anillo, 0.62F, y, reloj * 1.1F, 0.16F * late, 0.5F * late, 0.62F * late);
+        Pincel.suelo(ms, anillo, 0.38F, y + 0.18F, -reloj * 1.8F, 0.1F * late, 0.35F * late, 0.45F * late);
+        IVertexBuilder chispa = Pincel.luz(buf, Pincel.CHISPA);
+        for (int i = 0; i < 3; i++) {
+            double ang = reloj * 0.06 + i * Math.PI * 2 / 3;
+            double yy = 1.15 + 0.25 * Math.sin(reloj * 0.04 + i * 2.1);
+            Pincel.cartel(ms, chispa, cam, Math.cos(ang) * 0.5, yy, Math.sin(ang) * 0.5, 0.28F, reloj * 6F, 0.35F * late, 0.85F * late, late);
+        }
+        IVertexBuilder halo = Pincel.luz(buf, Pincel.HALO);
+        Pincel.cartel(ms, halo, cam, 0, 1.25, 0, 1.6F, 0, 0.06F * late, 0.2F * late, 0.25F * late);
+    }
+
+    // ------------------------------------------------------------------ el ritual
+
     /** El círculo de runas que se abre en el suelo. */
-    private void circulo(MatrixStack ms, IRenderTypeBuffer buf, float t, float apaga, float oro) {
+    private void circulo(MatrixStack ms, IRenderTypeBuffer buf, float t, float apaga, float violeta, float oro) {
         float abre = Ritual.entre(t, Ritual.CIRCULO, Ritual.CIRCULO_FIN);
         if (abre <= 0) {
             return;
@@ -121,10 +154,12 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
         float f = abre * apaga * late;
         // al renacer el círculo se abre más y se apaga
         float extra = 1 + 0.35F * Ritual.entre(t, Ritual.RENACE, Ritual.RENACE + 20);
-        float r = MathHelper.lerp(oro, 0.25F, 1.0F) * f, g = MathHelper.lerp(oro, 0.75F, 0.78F) * f, b = MathHelper.lerp(oro, 1.0F, 0.3F) * f;
+        float r = mezcla(0.25F, 0.55F, 1.0F, violeta, oro) * f, g = mezcla(0.75F, 0.3F, 0.78F, violeta, oro) * f, b = mezcla(1.0F, 1.0F, 0.3F, violeta, oro) * f;
+        // gira más rápido mientras la grieta está abierta
+        float vel = 1 + 2.5F * violeta;
         IVertexBuilder vb = Pincel.luz(buf, Pincel.CIRCULO);
-        Pincel.suelo(ms, vb, 3.4F * abre * extra, 0.03F, t * 0.6F, r, g, b);
-        Pincel.suelo(ms, vb, 1.7F * abre * extra, 0.04F, -t * 1.4F, r * 0.8F, g * 0.8F, b * 0.8F);
+        Pincel.suelo(ms, vb, 3.4F * abre * extra, 0.03F, t * 0.6F * vel, r, g, b);
+        Pincel.suelo(ms, vb, 1.7F * abre * extra, 0.04F, -t * 1.4F * vel, r * 0.8F, g * 0.8F, b * 0.8F);
         IVertexBuilder halo = Pincel.luz(buf, Pincel.HALO);
         Pincel.suelo(ms, halo, 4.4F * abre, 0.02F, 0, r * 0.35F, g * 0.35F, b * 0.35F);
     }
@@ -162,7 +197,7 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
         }
     }
 
-    /** El rayo de luz que baja del cielo. */
+    /** El rayo de luz que baja del cielo (se adelgaza mientras la grieta está abierta y se va al renacer). */
     private void rayo(MatrixStack ms, IRenderTypeBuffer buf, Quaternion cam, float t, double cx, double cz) {
         if (t < Ritual.RAYO) {
             return;
@@ -176,80 +211,146 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
         }
         float late = 0.85F + 0.15F * MathHelper.sin(t * 0.4F);
         float golpe = 1 + 1.2F * (1 - Ritual.entre(t, Ritual.RAYO + 20, Ritual.RAYO + 40)) * Ritual.entre(t, Ritual.RAYO + 15, Ritual.RAYO + 22);
-        float ancho = (0.7F + 0.5F * Ritual.entre(t, Ritual.CUERPO, Ritual.RENACE)) * golpe;
+        float delgado = 1 - 0.6F * Grieta.abierta(t);
+        float ancho = (0.7F + 0.6F * Ritual.entre(t, Ritual.CIERRA, Ritual.RENACE)) * golpe * delgado;
         IVertexBuilder vb = Pincel.luz(buf, Pincel.RAYO);
         Pincel.columna(ms, vb, abajo, arriba, ancho * 2.2F, cx, cz, t * 0.05F, 0.12F * late, 0.40F * late, 0.55F * late);
         Pincel.columna(ms, vb, abajo, arriba, ancho, cx, cz, t * 0.09F, 0.55F * late, 0.85F * late, 1.0F * late);
-        // donde pega
-        if (baja > 0.9F && sube < 0.5F) {
+        // donde pega (antes de que se abra la grieta)
+        float pega = (1 - Ritual.entre(t, Ritual.GRIETA, Ritual.ABRE)) * (baja > 0.9F ? 1 : 0);
+        if (pega > 0.01F) {
             IVertexBuilder halo = Pincel.luz(buf, Pincel.HALO);
-            Pincel.cartel(ms, halo, cam, 0, 1.3, 0, 3.5F * golpe, 0, 0.25F * late, 0.6F * late, 0.75F * late);
+            Pincel.cartel(ms, halo, cam, 0, 1.3, 0, 3.5F * golpe, 0, 0.25F * late * pega, 0.6F * late * pega, 0.75F * late * pega);
         }
     }
 
-    /** El portal que gira detrás de donde sale el cuerpo. */
-    private void portal(MatrixStack ms, IRenderTypeBuffer buf, Quaternion cam, float t) {
-        float abre = Ritual.entre(t, Ritual.PORTAL, Ritual.PORTAL + 30) * (1 - Ritual.entre(t, Ritual.RENACE, Ritual.RENACE + 12));
-        if (abre <= 0) {
-            return;
-        }
-        IVertexBuilder vb = Pincel.luz(buf, Pincel.PORTAL);
-        float tam = 3.3F * abre;
-        float f = abre;
-        Pincel.cartel(ms, vb, cam, 0, 1.95, 0, tam, -t * 7F, 0.45F * f, 0.25F * f, 0.85F * f);
-        Pincel.cartel(ms, vb, cam, 0, 1.95, 0, tam * 0.72F, t * 11F, 0.25F * f, 0.75F * f, 1.0F * f);
-        IVertexBuilder halo = Pincel.luz(buf, Pincel.ONDA);
-        Pincel.cartel(ms, halo, cam, 0, 1.95, 0, tam * 1.12F, 0, 0.5F * f, 0.8F * f, 1.0F * f);
+    /** Dónde queda (respecto al centro del altar) un punto del marco de la grieta: x a lo ancho, y alto, z hacia la cámara. */
+    private static Vector3d enGrieta(double cx, double cz, double x, double y, double z) {
+        double g = Math.toRadians(Grieta.giro(cx, cz));
+        double cos = Math.cos(g), sin = Math.sin(g);
+        double zz = z - Grieta.ATRAS;
+        return new Vector3d(x * cos + zz * sin, y, -x * sin + zz * cos);
     }
 
-    /** El cuerpo que sale del altar hecho de luz y se vuelve piel. */
-    private void cuerpo(AltarTile a, MatrixStack ms, IRenderTypeBuffer buf, Quaternion cam, float t) {
+    /** Qué tanto ha salido el cuerpo (0..1) y su tamaño. */
+    private static float sale(float t) {
+        return Ritual.frena(t, Ritual.CUERPO, Ritual.CUERPO + 46);
+    }
+
+    private static float tamCuerpo(float t) {
+        return 0.16F + 0.84F * sale(t);
+    }
+
+    /** Qué tanto se acerca el cuerpo desde la grieta hasta pararse sobre el altar (0..1). */
+    private static float baja(float t) {
+        return Ritual.entre(t, Ritual.CUERPO + 18, Ritual.CUERPO + 58);
+    }
+
+    /** Altura de los pies del cuerpo. */
+    private static float pies(float t) {
+        float s = tamCuerpo(t);
+        return MathHelper.lerp(baja(t), Grieta.ALTO - 0.95F * s, 0.95F) + 0.04F * MathHelper.sin(t * 0.2F) * (1 - Ritual.entre(t, Ritual.CIERRA, Ritual.RENACE));
+    }
+
+    /** Qué tan adelante de la grieta va (en el marco de la grieta, z hacia la cámara). */
+    private static float adelante(float t) {
+        return 0.07F + (Grieta.ATRAS - 0.07F) * baja(t);
+    }
+
+    /** El cuerpo que sale de la grieta: primero pequeño, hecho de luz y lejos (en el infinito); se acerca, crece y la luz se vuelve su piel. */
+    private void cuerpo(AltarTile a, MatrixStack ms, IRenderTypeBuffer buf, Quaternion cam, float t, double cx, double cz) {
         if (t < Ritual.CUERPO || t > Ritual.RENACE + 1) {
             return;
         }
-        float sube = Ritual.entre(t, Ritual.CUERPO, Ritual.CUERPO + 50);
-        float piel = Ritual.entre(t, Ritual.CUERPO + 35, Ritual.RENACE - 6);
-        float luz = 1.0F - 0.75F * piel + 0.4F * Ritual.entre(t, Ritual.RENACE - 8, Ritual.RENACE);
-        float brazos = Ritual.entre(t, Ritual.RENACE - 30, Ritual.RENACE);
+        float s = tamCuerpo(t);
+        float aparece = Ritual.entre(t, Ritual.CUERPO, Ritual.CUERPO + 8);
+        float piel = Ritual.entre(t, Ritual.CUERPO + 26, Ritual.RENACE - 10);
+        float luz = (1.15F - 0.85F * piel + 0.6F * Ritual.entre(t, Ritual.RENACE - 8, Ritual.RENACE)) * aparece;
+        float brazos = Ritual.entre(t, Ritual.RENACE - 34, Ritual.RENACE - 2);
         ms.pushPose();
-        // de dentro del altar hasta parado sobre el cuenco (lo de abajo queda tapado por el altar)
-        ms.translate(0, -0.95 + 1.9 * sube, 0);
-        // gira despacio para que se vea de todos lados y queda de frente a la cámara
-        ms.mulPose(Vector3f.YP.rotationDegrees(180F + (1 - sube) * 140F));
+        ms.mulPose(Vector3f.YP.rotationDegrees(Grieta.giro(cx, cz)));
+        ms.translate(0, pies(t), -Grieta.ATRAS + adelante(t));
+        // de frente a la cámara; al principio viene un poco inclinado hacia atrás, como si flotara
+        ms.mulPose(Vector3f.YP.rotationDegrees(180F));
+        ms.mulPose(Vector3f.XP.rotationDegrees(-14F * (1 - baja(t))));
+        ms.scale(s, s, s);
         ModeloJugador.dibujar(ms, buf, Pieles.piel(a.dueno, a.nombre, a.piel), Pieles.delgada(a.dueno), ModeloJugador.Postura.RENACE, t, brazos, 0, 0,
-                Pincel.LUZ, 1, 1, 1, piel, 1F, luz, 0.55F, 0.92F, 1.0F);
+                Pincel.LUZ, 1, 1, 1, piel, 1F, luz, MathHelper.lerp(piel, 0.75F, 0.55F), MathHelper.lerp(piel, 0.7F, 0.92F), 1.0F);
         ms.popPose();
         // un halo de luz alrededor del cuerpo
+        Vector3d centro = enGrieta(cx, cz, 0, pies(t) + 0.95F * s, adelante(t));
         IVertexBuilder halo = Pincel.luz(buf, Pincel.HALO);
-        float f = sube * (0.6F + 0.2F * MathHelper.sin(t * 0.3F));
-        Pincel.cartel(ms, halo, cam, 0, 0.9 + 1.9 * sube * 0.5, 0, 3.2F, 0, 0.18F * f, 0.45F * f, 0.55F * f);
+        float f = aparece * (0.55F + 0.2F * MathHelper.sin(t * 0.3F));
+        Pincel.cartel(ms, halo, cam, centro.x, centro.y, centro.z, 3.4F * s, 0, 0.2F * f, 0.42F * f, 0.6F * f);
     }
 
-    /** La reliquia: sube del cuenco girando y, al final, entra al pecho del cuerpo. */
-    private void reliquia(MatrixStack ms, IRenderTypeBuffer buf, Quaternion cam, float t) {
-        if (t > Ritual.RENACE) {
+    /** Hilos de alma: chispas que salen de las orillas de la grieta y entran al cuerpo mientras se forma. */
+    private void hilos(MatrixStack ms, IRenderTypeBuffer buf, Quaternion cam, float t, double cx, double cz, long semilla) {
+        if (t < Ritual.CUERPO || t > Ritual.RENACE - 2) {
             return;
         }
-        if (reliquia == null) {
-            reliquia = ReliquiaItem.crear(java.util.UUID.randomUUID(), "");
+        float fuerza = Ritual.entre(t, Ritual.CUERPO, Ritual.CUERPO + 10) * (1 - Ritual.entre(t, Ritual.RENACE - 12, Ritual.RENACE - 2));
+        float s = tamCuerpo(t);
+        Vector3d destino = enGrieta(cx, cz, 0, pies(t) + 0.95F * s, adelante(t));
+        IVertexBuilder vb = Pincel.luz(buf, Pincel.HALO);
+        Random r = new Random(semilla * 7 + 3);
+        for (int i = 0; i < 14; i++) {
+            float desfase = r.nextFloat();
+            float lado = r.nextBoolean() ? 1 : -1;
+            float yy = (r.nextFloat() - 0.5F) * 2.8F;
+            float vel = 0.018F + r.nextFloat() * 0.014F;
+            for (int k = 0; k < 4; k++) {
+                float p = ((t - k * 1.2F - Ritual.CUERPO) * vel + desfase) % 1F;
+                if (p < 0) {
+                    continue;
+                }
+                // de la orilla hacia el cuerpo, en curva
+                float q = p * p;
+                Vector3d desde = enGrieta(cx, cz, lado * (0.55 + 0.2 * Math.sin(i)), Grieta.ALTO + yy, 0.02);
+                double x = MathHelper.lerp(q, desde.x, destino.x) + Math.sin(p * Math.PI) * lado * 0.35 * Math.cos(Math.toRadians(Grieta.giro(cx, cz)));
+                double y = MathHelper.lerp(q, desde.y, destino.y) + Math.sin(p * Math.PI * 2) * 0.15;
+                double z = MathHelper.lerp(q, desde.z, destino.z);
+                float f = fuerza * Math.min(1F, p * 6F) * (1 - k / 4F) * (p > 0.9F ? (1 - p) * 10 : 1);
+                Pincel.cartel(ms, vb, cam, x, y, z, 0.32F * (1 - k * 0.15F), 0, 0.45F * f, 0.8F * f, f);
+            }
         }
-        float sube = Ritual.entre(t, 0, 30);
-        float entra = Ritual.entre(t, Ritual.CUERPO + 30, Ritual.RENACE - 4);
-        double y = 1.0 + 1.6 * sube + 0.1 * MathHelper.sin(t * 0.12F);
-        y = MathHelper.lerp(entra, (float) y, 2.15F);
-        float tam = 0.9F * (1 - entra * 0.85F);
-        IVertexBuilder halo = Pincel.luz(buf, Pincel.HALO);
-        float late = 0.8F + 0.2F * MathHelper.sin(t * 0.5F);
-        Pincel.cartel(ms, halo, cam, 0, y, 0, 1.6F * late * (1 - entra * 0.6F), 0, 0.25F, 0.75F, 0.9F);
-        IVertexBuilder chispa = Pincel.luz(buf, Pincel.CHISPA);
-        Pincel.cartel(ms, chispa, cam, 0, y, 0, 1.2F * late, t * 4F, 0.6F, 0.9F, 1F);
-        ms.pushPose();
-        ms.translate(0, y - 0.12, 0);
-        ms.mulPose(Vector3f.YP.rotationDegrees(t * (4F + t * 0.06F)));
-        ms.scale(tam, tam, tam);
-        Minecraft.getInstance().getItemRenderer().renderStatic(reliquia, ItemCameraTransforms.TransformType.GROUND, Pincel.LUZ, OverlayTexture.NO_OVERLAY, ms,
-                buf);
-        ms.popPose();
+    }
+
+    /** La reliquia (el alma): sube del cuenco, flota frente a la grieta y vuela hacia adentro. */
+    private void reliquia(MatrixStack ms, IRenderTypeBuffer buf, Quaternion cam, float t, double cx, double cz) {
+        if (t > Ritual.ABSORBE_FIN + 14) {
+            return;
+        }
+        if (t <= Ritual.ABSORBE_FIN) {
+            float sube = Ritual.entre(t, 0, 34);
+            double y = 1.0 + 1.25 * sube + 0.09 * MathHelper.sin(t * 0.12F);
+            float entra = Ritual.entre(t, Ritual.ABSORBE, Ritual.ABSORBE_FIN);
+            double x = 0, z = 0;
+            if (entra > 0) {
+                // en espiral hacia el centro de la grieta
+                Vector3d g = enGrieta(cx, cz, 0.25 * Math.sin(entra * 9) * (1 - entra), Grieta.ALTO, -0.15);
+                x = MathHelper.lerp(entra, 0, (float) g.x);
+                y = MathHelper.lerp(entra, (float) y, (float) g.y);
+                z = MathHelper.lerp(entra, 0, (float) g.z);
+            }
+            float tam = 1.05F * (1 - entra * 0.9F) * (0.25F + 0.75F * sube);
+            float brillo = 0.4F + 0.6F * Ritual.entre(t, Ritual.GRIETA, Ritual.ABSORBE) + entra;
+            ms.pushPose();
+            ms.translate(x, y, z);
+            ms.mulPose(Vector3f.YP.rotationDegrees(t * entra * 12F));
+            Reliquia3D.dibujar(ms, buf, cam, t * (1 + entra * 3), tam, Math.min(1.5F, brillo));
+            ms.popPose();
+        }
+        // al entrar, la grieta se ilumina de golpe
+        float destello = Ritual.entre(t, Ritual.ABSORBE_FIN - 3, Ritual.ABSORBE_FIN) * (1 - Ritual.lineal(t, Ritual.ABSORBE_FIN, Ritual.ABSORBE_FIN + 14));
+        if (destello > 0.01F) {
+            Vector3d g = enGrieta(cx, cz, 0, Grieta.ALTO, 0.05);
+            IVertexBuilder halo = Pincel.luz(buf, Pincel.HALO);
+            Pincel.cartel(ms, halo, cam, g.x, g.y, g.z, 6.5F * destello, 0, 0.75F * destello, 0.55F * destello, destello);
+            IVertexBuilder onda = Pincel.luz(buf, Pincel.ONDA);
+            float p = Ritual.lineal(t, Ritual.ABSORBE_FIN - 2, Ritual.ABSORBE_FIN + 14);
+            Pincel.cartel(ms, onda, cam, g.x, g.y, g.z, 0.5F + 6F * p, 0, 0.6F * (1 - p), 0.5F * (1 - p), 1 - p);
+        }
     }
 
     /** ¡Renace!: destello y una onda que barre el suelo. */
@@ -261,15 +362,15 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
         float f = 1 - p;
         IVertexBuilder onda = Pincel.luz(buf, Pincel.ONDA);
         Pincel.suelo(ms, onda, 0.5F + 11F * p, 0.06F, 0, 0.9F * f, 0.85F * f, 0.55F * f);
-        Pincel.suelo(ms, onda, 0.5F + 6F * p, 0.07F, 0, 0.5F * f, 0.9F * f, 1F * f);
+        Pincel.suelo(ms, onda, 0.5F + 6F * p, 0.07F, 0, 0.6F * f, 0.45F * f, 1F * f);
         IVertexBuilder halo = Pincel.luz(buf, Pincel.HALO);
         float d = 1 - Ritual.lineal(t, Ritual.RENACE, Ritual.RENACE + 10);
-        Pincel.cartel(ms, halo, cam, 0, 1.2, 0, 7F * d + 1, 0, d, d, d * 0.9F);
-        Pincel.cartel(ms, onda, cam, 0, 1.2, 0, 1 + 7F * p, 0, 0.8F * f, 0.9F * f, f);
+        Pincel.cartel(ms, halo, cam, 0, 1.9, 0, 7F * d + 1, 0, d, d, d * 0.9F);
+        Pincel.cartel(ms, onda, cam, 0, 1.9, 0, 1 + 7F * p, 0, 0.8F * f, 0.9F * f, f);
     }
 
-    /** Partículas de verdad (chispas que suben, fuego de alma en el círculo, polvo del suelo que se agrieta). */
-    private void particulas(AltarTile a, World w, float t) {
+    /** Partículas de verdad: fuego de alma en el círculo, chispas en el rayo, la grieta que chupa y escupe luz, almas alrededor del cuerpo. */
+    private void particulas(AltarTile a, World w, float t, double cx, double cz) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.isPaused() || mc.level == null) {
             return;
@@ -280,14 +381,9 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
             double ang = r.nextDouble() * Math.PI * 2, rad = 3.2 * Ritual.entre(t, Ritual.CIRCULO, Ritual.CIRCULO_FIN);
             w.addParticle(ParticleTypes.SOUL_FIRE_FLAME, x + Math.cos(ang) * rad, y + 0.1, z + Math.sin(ang) * rad, 0, 0.03, 0);
         }
-        if (t > Ritual.RAYO + 18 && t < Ritual.RENACE && r.nextFloat() < 0.5F) {
+        if (t > Ritual.RAYO + 18 && t < Ritual.GRIETA && r.nextFloat() < 0.5F) {
             w.addParticle(ParticleTypes.END_ROD, x + (r.nextDouble() - 0.5) * 0.8, y + 1 + r.nextDouble() * 2, z + (r.nextDouble() - 0.5) * 0.8,
                     (r.nextDouble() - 0.5) * 0.05, 0.05 + r.nextDouble() * 0.08, (r.nextDouble() - 0.5) * 0.05);
-        }
-        if (t > Ritual.CUERPO && t < Ritual.RENACE && r.nextFloat() < 0.3F) {
-            double ang = r.nextDouble() * Math.PI * 2;
-            w.addParticle(ParticleTypes.SOUL, x + Math.cos(ang) * 0.9, y + 1 + r.nextDouble() * 1.6, z + Math.sin(ang) * 0.9, -Math.cos(ang) * 0.03, 0.02,
-                    -Math.sin(ang) * 0.03);
         }
         if (t > Ritual.RAYO + 15 && t < Ritual.RAYO + 25 && r.nextFloat() < 0.8F) {
             for (int i = 0; i < 3; i++) {
@@ -295,6 +391,34 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
                 w.addParticle(ParticleTypes.CLOUD, x + Math.cos(ang) * rad, y + 0.1, z + Math.sin(ang) * rad, Math.cos(ang) * 0.08, 0.02,
                         Math.sin(ang) * 0.08);
             }
+        }
+        // la grieta: al partirse salta luz; abierta, chupa partículas de portal y escupe partículas moradas
+        float abierta = Grieta.abierta(t);
+        if (t > Ritual.GRIETA && t < Ritual.GRIETA + 14) {
+            for (int i = 0; i < 2; i++) {
+                Vector3d p = enGrieta(cx, cz, (r.nextDouble() - 0.5) * 0.2, Grieta.ALTO + (r.nextDouble() - 0.5) * 3.4 * Grieta.largo(t), 0.05);
+                w.addParticle(ParticleTypes.END_ROD, x + p.x, y + p.y, z + p.z, (r.nextDouble() - 0.5) * 0.12, (r.nextDouble() - 0.5) * 0.06,
+                        (r.nextDouble() - 0.5) * 0.12);
+            }
+        }
+        if (abierta > 0.1F && t < Ritual.RENACE) {
+            Vector3d centro = enGrieta(cx, cz, 0, Grieta.ALTO, 0);
+            if (r.nextFloat() < 0.9F) {
+                // el portal "chupa": la partícula va de afuera hacia el centro
+                double ang = r.nextDouble() * Math.PI * 2;
+                double d = 1.5 + r.nextDouble() * 1.5;
+                w.addParticle(ParticleTypes.PORTAL, x + centro.x, y + centro.y, z + centro.z, Math.cos(ang) * d, (r.nextDouble() - 0.5) * 3,
+                        Math.sin(ang) * d);
+            }
+            if (r.nextFloat() < 0.6F) {
+                Vector3d p = enGrieta(cx, cz, (r.nextDouble() - 0.5) * 1.2 * abierta, Grieta.ALTO + (r.nextDouble() - 0.5) * 3.0, 0.05);
+                w.addParticle(ParticleTypes.REVERSE_PORTAL, x + p.x, y + p.y, z + p.z, (r.nextDouble() - 0.5) * 0.04, 0.02, (r.nextDouble() - 0.5) * 0.04);
+            }
+        }
+        if (t > Ritual.CUERPO + 20 && t < Ritual.RENACE && r.nextFloat() < 0.3F) {
+            double ang = r.nextDouble() * Math.PI * 2;
+            w.addParticle(ParticleTypes.SOUL, x + Math.cos(ang) * 0.9, y + 1 + r.nextDouble() * 1.6, z + Math.sin(ang) * 0.9, -Math.cos(ang) * 0.03, 0.02,
+                    -Math.sin(ang) * 0.03);
         }
     }
 }

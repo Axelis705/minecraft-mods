@@ -12,6 +12,8 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemGroup;
 import net.minecraft.item.Rarity;
 import net.minecraft.tileentity.TileEntityType;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.SoundEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.RegistryObject;
 import net.minecraftforge.registries.DeferredRegister;
@@ -23,6 +25,7 @@ public final class Registros {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Renacer.MODID);
     public static final DeferredRegister<TileEntityType<?>> TILES = DeferredRegister.create(ForgeRegistries.TILE_ENTITIES, Renacer.MODID);
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITIES, Renacer.MODID);
+    public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, Renacer.MODID);
 
     public static final RegistryObject<Block> ALTAR = BLOCKS.register("altar", AltarBlock::new);
     public static final RegistryObject<Item> ALTAR_ITEM = ITEMS.register("altar",
@@ -37,6 +40,19 @@ public final class Registros {
             () -> EntityType.Builder.<CuerpoEntity>of(CuerpoEntity::new, EntityClassification.MISC)
                     .sized(1.6F, 0.5F).fireImmune().clientTrackingRange(12).updateInterval(10).build(Renacer.MODID + ":cuerpo"));
 
+    // los sonidos propios del ritual (hechos con herramientas/sonidos.py)
+    public static final RegistryObject<SoundEvent> SONIDO_GRIETA_ABRE = sonido("grieta_abre");
+    public static final RegistryObject<SoundEvent> SONIDO_VACIO = sonido("vacio");
+    public static final RegistryObject<SoundEvent> SONIDO_CORO = sonido("coro");
+    public static final RegistryObject<SoundEvent> SONIDO_LATIDO = sonido("latido");
+    public static final RegistryObject<SoundEvent> SONIDO_RENACE = sonido("renace");
+    public static final RegistryObject<SoundEvent> SONIDO_GRIETA_CIERRA = sonido("grieta_cierra");
+    public static final RegistryObject<SoundEvent> SONIDO_ALMA = sonido("alma");
+
+    private static RegistryObject<SoundEvent> sonido(String n) {
+        return SOUNDS.register(n, () -> new SoundEvent(new ResourceLocation(Renacer.MODID, n)));
+    }
+
     private Registros() {
     }
 
@@ -45,5 +61,6 @@ public final class Registros {
         ITEMS.register(bus);
         TILES.register(bus);
         ENTITIES.register(bus);
+        SOUNDS.register(bus);
     }
 }

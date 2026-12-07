@@ -5,6 +5,8 @@ import com.renacer.Registros;
 import net.minecraft.block.BlockState;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.network.NetworkManager;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.network.play.server.SStopSoundPacket;
 import net.minecraft.network.play.server.SUpdateTileEntityPacket;
 import net.minecraft.particles.ParticleTypes;
 import net.minecraft.tileentity.ITickableTileEntity;
@@ -70,6 +72,9 @@ public class AltarTile extends TileEntity implements ITickableTileEntity {
         if (enRitual() && !renacio && !demo && level instanceof ServerWorld) {
             Muerte.ritualInterrumpido((ServerWorld) level, worldPosition, dueno);
         }
+        if (enRitual() && demo && !renacio && level instanceof ServerWorld) {
+            Muerte.cortarPelicula(((ServerWorld) level).getServer(), dueno);
+        }
     }
 
     private void cambio() {
@@ -88,11 +93,12 @@ public class AltarTile extends TileEntity implements ITickableTileEntity {
         long t = level.getGameTime() - inicio;
         ServerWorld w = (ServerWorld) level;
         double x = worldPosition.getX() + 0.5, y = worldPosition.getY() + 1.0, z = worldPosition.getZ() + 0.5;
-        // los sonidos de la ceremonia
+        // los sonidos de la ceremonia (los de la grieta, el coro, el latido y el renacer son propios del mod)
         switch ((int) t) {
             case 0:
                 sonar(SoundEvents.RESPAWN_ANCHOR_CHARGE, 1.2F, 0.7F);
                 sonar(SoundEvents.BEACON_ACTIVATE, 1.0F, 0.8F);
+                sonar(Registros.SONIDO_ALMA.get(), 1.2F, 1.1F);
                 break;
             case Ritual.CIRCULO:
                 sonar(SoundEvents.ENCHANTMENT_TABLE_USE, 1.2F, 0.5F);
@@ -105,24 +111,40 @@ public class AltarTile extends TileEntity implements ITickableTileEntity {
                 sonar(SoundEvents.BEACON_POWER_SELECT, 1.6F, 0.5F);
                 sonar(SoundEvents.LIGHTNING_BOLT_THUNDER, 0.45F, 1.7F);
                 break;
-            case Ritual.PORTAL:
-                sonar(SoundEvents.PORTAL_TRIGGER, 0.9F, 1.3F);
-                sonar(SoundEvents.EVOKER_PREPARE_SUMMON, 1.0F, 0.7F);
+            case Ritual.GRIETA:
+                sonar(Registros.SONIDO_GRIETA_ABRE.get(), 2.2F, 1.0F);
                 break;
-            case Ritual.CUERPO:
-                sonar(SoundEvents.ILLUSIONER_PREPARE_MIRROR, 1.2F, 0.6F);
+            case Ritual.ABRE:
+                sonar(Registros.SONIDO_VACIO.get(), 2.0F, 1.0F);
                 break;
-            case Ritual.CUERPO + 35:
-                sonar(SoundEvents.CONDUIT_ACTIVATE, 1.3F, 0.9F);
+            case Ritual.ABSORBE:
+                sonar(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 0.5F);
+                break;
+            case Ritual.ABSORBE_FIN:
+                sonar(SoundEvents.EVOKER_CAST_SPELL, 1.5F, 0.6F);
+                sonar(SoundEvents.RESPAWN_ANCHOR_SET_SPAWN, 1.2F, 0.8F);
+                break;
+            case Ritual.ABSORBE_FIN - 10:
+                // el coro crece hasta llegar a lo más alto justo al renacer
+                sonar(Registros.SONIDO_CORO.get(), 2.0F, 1.0F);
+                break;
+            case Ritual.RENACE - 40:
+                // tres latidos que se aceleran: el último justo antes de renacer
+                sonar(Registros.SONIDO_LATIDO.get(), 2.0F, 1.0F);
+                break;
+            case Ritual.RENACE - 15:
+                // succión y portazo: el golpe cae justo al renacer
+                sonar(Registros.SONIDO_GRIETA_CIERRA.get(), 2.2F, 1.0F);
                 break;
             case Ritual.RENACE:
-                sonar(SoundEvents.TOTEM_USE, 1.4F, 0.9F);
-                sonar(SoundEvents.GENERIC_EXPLODE, 0.6F, 1.5F);
-                sonar(SoundEvents.BELL_RESONATE, 1.2F, 1.0F);
-                sonar(SoundEvents.END_PORTAL_FRAME_FILL, 1.2F, 0.7F);
+                callar(Registros.SONIDO_VACIO.getId());
+                sonar(Registros.SONIDO_RENACE.get(), 2.4F, 1.0F);
+                sonar(SoundEvents.TOTEM_USE, 1.2F, 0.9F);
+                sonar(SoundEvents.BELL_RESONATE, 1.0F, 1.0F);
                 w.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, x, y + 1, z, 140, 0.4, 0.8, 0.4, 0.7);
                 w.sendParticles(ParticleTypes.END_ROD, x, y + 1, z, 60, 0.3, 0.6, 0.3, 0.25);
                 w.sendParticles(ParticleTypes.SOUL, x, y + 0.2, z, 50, 1.5, 0.1, 1.5, 0.05);
+                w.sendParticles(ParticleTypes.REVERSE_PORTAL, x, y + 1, z, 80, 0.3, 0.9, 0.3, 0.4);
                 w.sendParticles(ParticleTypes.FLASH, x, y + 1, z, 1, 0, 0, 0, 0);
                 break;
             case Ritual.RENACE + 14:
@@ -135,8 +157,12 @@ public class AltarTile extends TileEntity implements ITickableTileEntity {
         if (t > Ritual.ALMAS && t < Ritual.ALMAS_FIN && t % 18 == 0) {
             sonar(SoundEvents.SOUL_ESCAPE, 1.0F, 0.5F + level.random.nextFloat() * 0.8F);
         }
-        if (t > Ritual.RAYO && t < Ritual.RENACE && t % 40 == 10) {
+        if (t > Ritual.RAYO && t < Ritual.GRIETA && t % 40 == 10) {
             sonar(SoundEvents.BEACON_AMBIENT, 1.4F, 0.6F + (t - Ritual.RAYO) / 300F);
+        }
+        // la grieta abierta cruje
+        if (t > Ritual.ABRE + 10 && t < Ritual.CIERRA && t % 23 == 0) {
+            sonar(SoundEvents.GLASS_BREAK, 0.3F, 0.5F + level.random.nextFloat() * 0.3F);
         }
         if (t == Ritual.RENACE && !renacio) {
             renacio = true;
@@ -155,6 +181,15 @@ public class AltarTile extends TileEntity implements ITickableTileEntity {
         }
         if (t >= Ritual.FIN) {
             terminar();
+        }
+    }
+
+    /** Corta un sonido largo para los que están cerca (el zumbido de la grieta se acaba cuando se cierra). */
+    private void callar(net.minecraft.util.ResourceLocation id) {
+        for (ServerPlayerEntity p : ((ServerWorld) level).players()) {
+            if (p.distanceToSqr(worldPosition.getX() + 0.5, worldPosition.getY(), worldPosition.getZ() + 0.5) < 96 * 96) {
+                p.connection.send(new SStopSoundPacket(id, SoundCategory.BLOCKS));
+            }
         }
     }
 

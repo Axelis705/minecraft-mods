@@ -1,0 +1,69 @@
+{
+  "grieta_abre": {
+    "subtitle": "renacer.sub.grieta_abre",
+    "sounds": [
+      {
+        "name": "renacer:grieta_abre",
+        "attenuation_distance": 40,
+        "stream": true
+      }
+    ]
+  },
+  "vacio": {
+    "subtitle": "renacer.sub.vacio",
+    "sounds": [
+      {
+        "name": "renacer:vacio",
+        "attenuation_distance": 40,
+        "stream": true
+      }
+    ]
+  },
+  "coro": {
+    "subtitle": "renacer.sub.coro",
+    "sounds": [
+      {
+        "name": "renacer:coro",
+        "attenuation_distance": 40,
+        "stream": true
+      }
+    ]
+  },
+  "latido": {
+    "subtitle": "renacer.sub.latido",
+    "sounds": [
+      {
+        "name": "renacer:latido",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "renace": {
+    "subtitle": "renacer.sub.renace",
+    "sounds": [
+      {
+        "name": "renacer:renace",
+        "attenuation_distance": 40,
+        "stream": true
+      }
+    ]
+  },
+  "grieta_cierra": {
+    "subtitle": "renacer.sub.grieta_cierra",
+    "sounds": [
+      {
+        "name": "renacer:grieta_cierra",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "alma": {
+    "subtitle": "renacer.sub.alma",
+    "sounds": [
+      {
+        "name": "renacer:alma",
+        "attenuation_distance": 40
+      }
+    ]
+  }
+}

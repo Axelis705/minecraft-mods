@@ -150,7 +150,8 @@ public final class Muerte {
         Renacer.LOGGER.info("RENACER_MUERTE {} en {} {} {} {} modo={} asignados={}", a.nombre, a.dim, (int) a.x, (int) a.y, (int) a.z, almas.modo,
                 a.todos ? "todos" : String.join(",", a.asignadosNombres));
         // avisos
-        cw.playSound(null, v.x, v.y, v.z, SoundEvents.SOUL_ESCAPE, SoundCategory.PLAYERS, 2.0F, 0.6F);
+        cw.playSound(null, v.x, v.y, v.z, Registros.SONIDO_ALMA.get(), SoundCategory.PLAYERS, 2.0F, 1.0F);
+        cw.playSound(null, v.x, v.y, v.z, SoundEvents.SOUL_ESCAPE, SoundCategory.PLAYERS, 1.5F, 0.6F);
         cw.playSound(null, v.x, v.y, v.z, SoundEvents.RESPAWN_ANCHOR_DEPLETE, SoundCategory.PLAYERS, 1.0F, 0.7F);
         cw.sendParticles(ParticleTypes.SOUL, v.x, v.y + 0.5, v.z, 30, 0.6, 0.4, 0.6, 0.04);
         todos(s, new TranslationTextComponent("renacer.chat.murio", a.nombre, (int) a.x, (int) a.y, (int) a.z, dimNombre(a.dim))
@@ -298,6 +299,9 @@ public final class Muerte {
     private static void alSalir(PlayerEvent.PlayerLoggedOutEvent e) {
         if (e.getPlayer().getServer() != null) {
             SEGURO.remove(e.getPlayer().getUUID());
+            if (e.getPlayer() instanceof ServerPlayerEntity) {
+                terminarPelicula((ServerPlayerEntity) e.getPlayer(), null, null);
+            }
         }
     }
 
@@ -509,6 +513,9 @@ public final class Muerte {
         if (p != null && !(p instanceof FakePlayer)) {
             almas.almas.remove(dueno);
             aplicarRenacer(p, w, sobre(altar), a);
+        } else if (Herramientas.DEMO.equals(dueno)) {
+            // el alma de prueba (/renacer probar cuerpo) no es nadie: se olvida
+            almas.almas.remove(dueno);
         } else {
             a.estado = Alma.PENDIENTE;
             a.altarDim = w.dimension().location().toString();
@@ -554,12 +561,131 @@ public final class Muerte {
                         : new TranslationTextComponent("renacer.titulo.renaciste2", a.portadorNombre).withStyle(TextFormatting.GRAY));
     }
 
-    /** El ritual de muestra (/renacer probar) llegó al final: solo un aviso. */
+    /** El ritual de muestra (/renacer probar) llegó al final: un aviso (y si lo veía como película, aparece sobre el altar). */
     public static void renacerDemo(ServerWorld w, BlockPos altar, UUID dueno, String nombre) {
         Renacer.LOGGER.info("RENACER_DEMO fin en {} {} {}", altar.getX(), altar.getY(), altar.getZ());
         ServerPlayerEntity p = dueno == null ? null : w.getServer().getPlayerList().getPlayer(dueno);
         if (p != null) {
-            p.displayClientMessage(new TranslationTextComponent("renacer.chat.demo_fin").withStyle(TextFormatting.GOLD), true);
+            if (PELICULAS.containsKey(p.getUUID())) {
+                terminarPelicula(p, w, altar);
+            } else {
+                p.displayClientMessage(new TranslationTextComponent("renacer.chat.demo_fin").withStyle(TextFormatting.GOLD), true);
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ Registro de almas (lo que piden los jugadores)
+
+    /** Cuándo pidió ayuda cada alma por última vez (para que no llene el chat). */
+    private static final Map<UUID, Long> AYUDA = new HashMap<>();
+
+    /** Lo que pide un jugador desde el Registro de almas. */
+    public static void accion(ServerPlayerEntity p, int accion, UUID id) {
+        MinecraftServer s = p.getServer();
+        Almas almas = Almas.get(s);
+        Alma a = id == null ? null : almas.de(id);
+        if (a == null || a.estado == Alma.PENDIENTE) {
+            return;
+        }
+        boolean soyYo = a.id.equals(p.getUUID());
+        switch (accion) {
+            case com.renacer.red.MsgAccion.TOMAR:
+                if (soyYo || a.todos || a.asignados.contains(p.getUUID()) || almas.de(p.getUUID()) != null) {
+                    return;
+                }
+                a.asignados.add(p.getUUID());
+                a.asignadosNombres.add(p.getScoreboardName());
+                almas.setDirty();
+                Renacer.LOGGER.info("RENACER_ACCION {} toma la mision de {}", p.getScoreboardName(), a.nombre);
+                p.displayClientMessage(new TranslationTextComponent("renacer.accion.tomaste", a.nombre).withStyle(TextFormatting.GOLD), false);
+                ServerPlayerEntity muerto = s.getPlayerList().getPlayer(a.id);
+                if (muerto != null) {
+                    muerto.displayClientMessage(new TranslationTextComponent("renacer.accion.tomo", p.getScoreboardName()).withStyle(TextFormatting.AQUA), false);
+                }
+                titulo(p, new TranslationTextComponent("renacer.titulo.mision").withStyle(TextFormatting.AQUA),
+                        new TranslationTextComponent("renacer.titulo.mision2", a.nombre).withStyle(TextFormatting.GRAY));
+                break;
+            case com.renacer.red.MsgAccion.TODOS:
+                if (a.todos) {
+                    return;
+                }
+                asignar(s, a, java.util.Collections.emptyList(), true);
+                Renacer.LOGGER.info("RENACER_ACCION {} da a todos la mision de {}", p.getScoreboardName(), a.nombre);
+                break;
+            case com.renacer.red.MsgAccion.AYUDA:
+                if (!soyYo) {
+                    return;
+                }
+                long ahora = p.getLevel().getGameTime();
+                Long antes = AYUDA.get(a.id);
+                if (antes != null && ahora - antes < 600 && ahora >= antes) {
+                    p.displayClientMessage(new TranslationTextComponent("renacer.accion.espera").withStyle(TextFormatting.GRAY), true);
+                    return;
+                }
+                AYUDA.put(a.id, ahora);
+                double x = a.estado == Alma.CUERPO ? a.x : a.rx, y = a.estado == Alma.CUERPO ? a.y : a.ry, z = a.estado == Alma.CUERPO ? a.z : a.rz;
+                String dim = a.estado == Alma.CUERPO || a.rdim == null ? a.dim : a.rdim;
+                todos(s, new TranslationTextComponent("renacer.accion.ayuda", a.nombre, (int) x, (int) y, (int) z, dimNombre(dim))
+                        .withStyle(TextFormatting.LIGHT_PURPLE));
+                for (ServerPlayerEntity o : s.getPlayerList().getPlayers()) {
+                    if (o != p && (a.todos || a.asignados.contains(o.getUUID()))) {
+                        o.playNotifySound(Registros.SONIDO_ALMA.get(), SoundCategory.PLAYERS, 0.8F, 1.2F);
+                    }
+                }
+                Renacer.LOGGER.info("RENACER_ACCION {} pide ayuda", a.nombre);
+                break;
+            default:
+                return;
+        }
+        sync(s);
+    }
+
+    // ------------------------------------------------------------------ /renacer probar pelicula
+
+    /** Quiénes están viendo el ritual de muestra como si fueran el alma (y en qué modo de juego estaban). */
+    private static final Map<UUID, GameType> PELICULAS = new HashMap<>();
+
+    /** El jugador ve el ritual de muestra como lo vería el que renace: queda de espectador y su cámara da vueltas al altar. */
+    public static void empezarPelicula(ServerPlayerEntity p, AltarTile altar) {
+        if (!PELICULAS.containsKey(p.getUUID())) {
+            PELICULAS.put(p.getUUID(), p.gameMode.getGameModeForPlayer());
+        }
+        BlockPos pos = altar.getBlockPos();
+        p.setGameMode(GameType.SPECTATOR);
+        p.teleportTo(p.getLevel(), pos.getX() + 0.5, pos.getY() + 3.0, pos.getZ() + 5.0, 180F, 20F);
+        Red.a(p, new MsgDestello(30, 0xE0204060));
+        Red.a(p, new MsgRitual(pos, altar.inicio));
+        titulo(p, new TranslationTextComponent("renacer.titulo.ritual").withStyle(TextFormatting.LIGHT_PURPLE),
+                new TranslationTextComponent("renacer.titulo.pelicula").withStyle(TextFormatting.GRAY));
+    }
+
+    /** Termina la película: vuelve a su modo de juego; si se da el altar, aparece sobre él con el destello, como al renacer de verdad. */
+    public static void terminarPelicula(ServerPlayerEntity p, ServerWorld w, BlockPos altar) {
+        GameType antes = PELICULAS.remove(p.getUUID());
+        if (antes == null) {
+            return;
+        }
+        p.setCamera(p);
+        if (altar != null && w != null) {
+            Vector3d v = sobre(altar);
+            p.teleportTo(w, v.x, v.y, v.z, p.yRot, 0F);
+        }
+        p.setGameMode(antes == GameType.NOT_SET ? GameType.SURVIVAL : antes);
+        p.fallDistance = 0F;
+        if (altar != null) {
+            p.addEffect(new EffectInstance(Effects.SLOW_FALLING, 60, 0, false, false));
+            Red.a(p, new MsgDestello(40, 0xFFFFFFFF));
+            titulo(p, new TranslationTextComponent("renacer.titulo.renaciste").withStyle(TextFormatting.GOLD),
+                    new TranslationTextComponent("renacer.titulo.demo").withStyle(TextFormatting.GRAY));
+        }
+        Renacer.LOGGER.info("RENACER_PELICULA fin {} modo={}", p.getScoreboardName(), p.gameMode.getGameModeForPlayer());
+    }
+
+    /** Si el altar de una película se rompe o el jugador se va, que no se quede de espectador. */
+    public static void cortarPelicula(MinecraftServer s, UUID quien) {
+        ServerPlayerEntity p = quien == null || s == null ? null : s.getPlayerList().getPlayer(quien);
+        if (p != null) {
+            terminarPelicula(p, null, null);
         }
     }
 

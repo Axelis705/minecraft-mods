@@ -429,6 +429,32 @@ def chispa(tam=16):
     return Image.merge("RGBA", (im, im, im, Image.new("L", (tam, tam), 255)))
 
 
+def sombra(tam=64):
+    """Negro con transparencia redonda (oscurece el espacio alrededor de la grieta)."""
+    a = Image.new("L", (tam, tam), 0)
+    px = a.load()
+    for y in range(tam):
+        for x in range(tam):
+            d = math.hypot(x - tam / 2 + 0.5, y - tam / 2 + 0.5) / (tam / 2)
+            px[x, y] = int(255 * max(0.0, 1 - d) ** 1.4)
+    negro = Image.new("L", (tam, tam), 0)
+    return Image.merge("RGBA", (negro, negro, negro, a))
+
+
+def fragmento(tam=32):
+    """Astilla de luz (un rombo largo y delgado que brilla)."""
+    im = Image.new("L", (tam, tam), 0)
+    px = im.load()
+    for y in range(tam):
+        for x in range(tam):
+            dx = abs(x - tam / 2 + 0.5) / (tam / 2)
+            dy = abs(y - tam / 2 + 0.5) / (tam / 2)
+            v = max(0.0, 1 - (dx / 0.28 + dy))
+            v = v ** 0.8 + 0.25 * max(0.0, 1 - math.hypot(dx, dy) * 1.6) ** 2
+            px[x, y] = min(255, int(255 * v))
+    return Image.merge("RGBA", (im, im, im, Image.new("L", (tam, tam), 255)))
+
+
 def main():
     out = []
     out.append(guardar(altar_base_lado(), "block", "altar_base_lado.png"))
@@ -454,6 +480,8 @@ def main():
     out.append(guardar(rayo(), "efectos", "rayo.png"))
     out.append(guardar(chispa(), "efectos", "chispa.png"))
     out.append(guardar(Image.new("RGBA", (64, 64), (255, 255, 255, 255)), "efectos", "blanco.png"))
+    out.append(guardar(sombra(), "efectos", "sombra.png"))
+    out.append(guardar(fragmento(), "efectos", "fragmento.png"))
     for p in out:
         print("  ", os.path.relpath(p, os.path.join(AQUI, "..")))
     if "--vista" in sys.argv:

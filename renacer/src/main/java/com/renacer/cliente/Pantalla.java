@@ -14,6 +14,7 @@ import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.GameType;
 import net.minecraftforge.client.event.EntityViewRenderEvent;
+import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.client.event.GuiScreenEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.event.TickEvent;
@@ -45,8 +46,14 @@ public final class Pantalla {
         double d = Math.sqrt(c.distanceToSqr(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5));
         float cerca = (float) MathHelper.clamp(1 - d / 28.0, 0, 1);
         float tiembla = Ritual.entre(t, Ritual.RAYO + 14, Ritual.RAYO + 20) * (1 - Ritual.entre(t, Ritual.RAYO + 24, Ritual.RAYO + 50)) * 0.6F
-                + Ritual.entre(t, Ritual.RENACE - 2, Ritual.RENACE) * (1 - Ritual.entre(t, Ritual.RENACE + 4, Ritual.RENACE + 30))
-                + 0.12F * Ritual.entre(t, Ritual.CUERPO, Ritual.RENACE);
+                // el aire se parte
+                + Ritual.entre(t, Ritual.GRIETA, Ritual.GRIETA + 3) * (1 - Ritual.entre(t, Ritual.GRIETA + 6, Ritual.GRIETA + 22)) * 0.85F
+                // la grieta abierta retumba
+                + 0.22F * Grieta.abierta(t)
+                // el alma entra
+                + Ritual.entre(t, Ritual.ABSORBE_FIN - 2, Ritual.ABSORBE_FIN) * (1 - Ritual.entre(t, Ritual.ABSORBE_FIN + 2, Ritual.ABSORBE_FIN + 16)) * 0.5F
+                // se cierra de golpe y renace
+                + Ritual.entre(t, Ritual.RENACE - 2, Ritual.RENACE) * (1 - Ritual.entre(t, Ritual.RENACE + 4, Ritual.RENACE + 30));
         float luz = (1 - Ritual.lineal(t, Ritual.RENACE, Ritual.RENACE + 16)) * (t >= Ritual.RENACE ? 1 : 0);
         temblor = Math.max(temblor, tiembla * cerca);
         luzRitual = Math.max(luzRitual, luz * cerca * 0.85F);
@@ -109,6 +116,13 @@ public final class Pantalla {
         Minecraft mc = Minecraft.getInstance();
         return DatosCliente.conMod && mc.gameMode != null && (mc.gameMode.getPlayerMode() == GameType.SURVIVAL
                 || mc.gameMode.getPlayerMode() == GameType.ADVENTURE);
+    }
+
+    /** Cuando mueres como alma, la pantalla de muerte de siempre se cambia por la del Renacer. */
+    public static void abrirPantalla(GuiOpenEvent e) {
+        if (e.getGui() instanceof DeathScreen && mueroComoAlma()) {
+            e.setGui(new PantallaMuerte(PantallaMuerte.causa((DeathScreen) e.getGui())));
+        }
     }
 
     public static void muerteInit(GuiScreenEvent.InitGuiEvent.Post e) {

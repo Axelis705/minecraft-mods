@@ -64,9 +64,39 @@ public final class PruebaCliente {
     private static void fotos() {
         entrar();
         preparar();
+        // en modo manual, para probar el Registro de almas: nadie tiene la misión y se toma desde ahí
+        cmd("renacer modo manual");
         cmd("renacer dev cuerpo " + CUERPO.getX() + " " + CUERPO.getY() + " " + CUERPO.getZ());
         esperar("cuerpo", 30);
         hasta("llega el alma de muestra", 100, () -> DatosCliente.almas().size() == 1);
+        ir(2.5, 5.4, -6.5, CUERPO.getX() + 0.5, 4.4, CUERPO.getZ() + 0.5);
+        paso("abre el registro", mc -> {
+            mc.setScreen(new RegistroAlmas());
+            return true;
+        });
+        esperar("registro", 30);
+        foto("r00a_registro");
+        paso("toma la misión desde el registro", mc -> {
+            check(mc.screen instanceof RegistroAlmas, "se abrió el Registro de almas");
+            boolean boton = false;
+            for (net.minecraft.client.gui.IGuiEventListener g : mc.screen.children()) {
+                if (g instanceof Widget && ((Widget) g).active && ((Widget) g).getMessage().getString().toLowerCase(java.util.Locale.ROOT).contains("mis")) {
+                    ((Widget) g).onClick(((Widget) g).x + 2, ((Widget) g).y + 2);
+                    boton = true;
+                    break;
+                }
+            }
+            check(boton, "hay botón para tomar la misión");
+            return true;
+        });
+        hasta("la misión es mía", 80, () -> !DatosCliente.almas().isEmpty() && DatosCliente.almas().get(0).mia);
+        esperar("registro2", 10);
+        foto("r00b_registro_mision_tomada");
+        paso("cierra el registro", mc -> {
+            mc.setScreen(null);
+            return true;
+        });
+        cmd("renacer modo todos");
         ir(2.5, 5.4, -6.5, CUERPO.getX() + 0.5, 4.4, CUERPO.getZ() + 0.5);
         esperar("ver", 40);
         foto("r01_cuerpo_y_mision");
@@ -96,12 +126,20 @@ public final class PruebaCliente {
             return true;
         });
         hasta("empieza el ritual", 60, () -> tiempo() >= 0);
-        int[] tiempos = {12, 40, 70, 100, 125, 150, 180, 205, 225, Ritual.RENACE + 1, 250, 280};
-        String[] nombres = {"runas", "circulo", "almas", "rayo", "rayo2", "portal", "cuerpo", "cuerpo_piel", "casi", "renace", "despues", "fin"};
+        int[] tiempos = {12, 40, 70, 100, 124, 142, 157, 172, 192, 212, 230, Ritual.RENACE + 1, 250, 280};
+        String[] nombres = {"runas", "circulo", "almas", "rayo", "se_agrieta", "grieta_abierta", "alma_entra", "sale_de_la_grieta", "se_acerca",
+                "piel", "se_cierra", "renace", "despues", "fin"};
         for (int k = 0; k < tiempos.length; k++) {
             int tt = tiempos[k];
             hasta("ritual t=" + tt, 400, () -> tiempo() >= tt || tiempo() < 0);
             foto(String.format("r%02d_t%03d_%s", 5 + k, tt, nombres[k]));
+            if (tt == 157) {
+                // una toma de cerca, de frente a la grieta
+                paso("acerca", mc -> {
+                    mc.player.chat(String.format(java.util.Locale.ROOT, "/tp @s %.2f %.2f %.2f %.1f %.1f", 0.5, 5.0, 1.8, 0F, -8F));
+                    return true;
+                });
+            }
         }
         hasta("termina el ritual", 200, () -> tiempo() < 0);
         hasta("la misión se cumplió", 60, () -> DatosCliente.almas().isEmpty());
@@ -113,9 +151,13 @@ public final class PruebaCliente {
         cmd("tp @s 2.5 4 2.5");
         esperar("antes de morir", 40);
         cmd("kill @s");
-        hasta("pantalla de muerte", 100, () -> Minecraft.getInstance().screen instanceof DeathScreen);
-        esperar("muerte", 30);
-        foto("r17_pantalla_muerte");
+        hasta("pantalla de muerte", 100, () -> Minecraft.getInstance().screen instanceof PantallaMuerte || Minecraft.getInstance().screen instanceof DeathScreen);
+        paso("es la del Renacer", mc -> {
+            check(mc.screen instanceof PantallaMuerte, "sale la pantalla de muerte del Renacer");
+            return true;
+        });
+        esperar("muerte", 50);
+        foto("r20_pantalla_muerte");
         paso("botón de alma", mc -> {
             boolean ok = false;
             for (net.minecraft.client.gui.IGuiEventListener g : mc.screen.children()) {
@@ -135,20 +177,41 @@ public final class PruebaCliente {
             check(mc.player.inventory.countItem(Items.DIAMOND) == 0, "no trae nada encima (se guardó)");
             return true;
         });
-        foto("r18_alma_hud");
+        foto("r21_alma_hud");
         paso("tercera persona", mc -> {
             mc.options.setCameraType(PointOfView.THIRD_PERSON_BACK);
             return true;
         });
         cmd("tp @s 2.5 5 -1.5 0 25");
         esperar("tercera", 30);
-        foto("r19_fantasma_espalda");
+        foto("r22_fantasma_espalda");
         paso("de frente", mc -> {
             mc.options.setCameraType(PointOfView.THIRD_PERSON_FRONT);
             return true;
         });
         esperar("frente", 20);
-        foto("r20_fantasma_frente");
+        foto("r23_fantasma_frente");
+        paso("abre el registro siendo alma", mc -> {
+            mc.options.setCameraType(PointOfView.FIRST_PERSON);
+            mc.setScreen(new RegistroAlmas());
+            return true;
+        });
+        esperar("registro alma", 25);
+        foto("r24_registro_alma");
+        paso("pide ayuda", mc -> {
+            boolean boton = false;
+            for (net.minecraft.client.gui.IGuiEventListener g : mc.screen.children()) {
+                if (g instanceof Widget && ((Widget) g).getMessage().getString().toLowerCase(java.util.Locale.ROOT).contains("ayuda")
+                        || g instanceof Widget && ((Widget) g).getMessage().getString().toLowerCase(java.util.Locale.ROOT).contains("help")) {
+                    ((Widget) g).onClick(((Widget) g).x + 2, ((Widget) g).y + 2);
+                    boton = true;
+                    break;
+                }
+            }
+            check(boton, "el alma tiene botón de pedir ayuda");
+            mc.setScreen(null);
+            return true;
+        });
         paso("primera persona", mc -> {
             mc.options.setCameraType(PointOfView.FIRST_PERSON);
             return true;
@@ -156,15 +219,17 @@ public final class PruebaCliente {
         // lo rescatan
         cmd("renacer dev rescatar Dev " + ALTAR.getX() + " " + ALTAR.getY() + " " + ALTAR.getZ());
         hasta("su ritual empieza", 80, () -> tiempo() >= 0);
-        hasta("cámara t=70", 200, () -> tiempo() >= 70);
-        foto("r21_camara_alma_t070");
-        hasta("cámara t=150", 200, () -> tiempo() >= 150);
-        foto("r22_camara_alma_t150");
-        hasta("cámara t=215", 200, () -> tiempo() >= 215);
-        foto("r23_camara_alma_t215");
+        hasta("cámara t=100", 200, () -> tiempo() >= 100);
+        foto("r25_camara_alma_t100");
+        hasta("cámara t=145", 200, () -> tiempo() >= 145);
+        foto("r26_camara_alma_t145");
+        hasta("cámara t=185", 200, () -> tiempo() >= 185);
+        foto("r27_camara_alma_t185");
+        hasta("cámara t=222", 200, () -> tiempo() >= 222);
+        foto("r28_camara_alma_t222");
         hasta("renace", 200, () -> Minecraft.getInstance().player != null && !Minecraft.getInstance().player.isSpectator());
         esperar("renació", 6);
-        foto("r24_renacio");
+        foto("r29_renacio");
         esperar("después", 40);
         paso("revisa al renacer", mc -> {
             check(mc.gameMode.getPlayerMode() == GameType.SURVIVAL, "vuelve a survival");
@@ -174,7 +239,49 @@ public final class PruebaCliente {
             check(!DatosCliente.esAlma(mc.player.getUUID()), "ya no es alma");
             return true;
         });
-        foto("r25_despues");
+        foto("r30_despues");
+        // los comandos de prueba: /renacer probar cuerpo (un alma de prueba con tu piel) y el rescate completo
+        ir(0.5, 4, 0.5, 0.5, 4.2, -4.5);
+        esperar("mira", 10);
+        cmd("renacer probar cuerpo");
+        hasta("aparece el alma de prueba", 100, () -> DatosCliente.almas().size() == 1 && "Alma_Demo".equals(DatosCliente.almas().get(0).nombre));
+        esperar("alma de prueba", 30);
+        foto("r31_probar_cuerpo");
+        paso("le quita la reliquia", mc -> {
+            List<CuerpoEntity> l = mc.level.getEntitiesOfClass(CuerpoEntity.class, mc.player.getBoundingBox().inflate(8), e -> true);
+            check(!l.isEmpty(), "el cuerpo de prueba está frente a él");
+            if (!l.isEmpty()) {
+                mc.gameMode.interact(mc.player, l.get(0), Hand.MAIN_HAND);
+            }
+            return true;
+        });
+        hasta("trae la reliquia de prueba", 60, () -> ReliquiaItem.esReliquia(Minecraft.getInstance().player.getMainHandItem()));
+        ir(0.5, 4, 3.5, ALTAR.getX() + 0.5, 4.9, ALTAR.getZ() + 0.5);
+        esperar("al altar", 15);
+        paso("la pone en el altar", mc -> {
+            mc.gameMode.useItemOn(mc.player, mc.level, Hand.MAIN_HAND,
+                    new BlockRayTraceResult(new Vector3d(ALTAR.getX() + 0.5, ALTAR.getY() + 0.9, ALTAR.getZ() + 0.5), Direction.UP, ALTAR, false));
+            return true;
+        });
+        hasta("empieza su ritual", 60, () -> tiempo() >= 0);
+        hasta("termina su ritual", 400, () -> tiempo() < 0);
+        hasta("el alma de prueba se olvida", 60, () -> DatosCliente.almas().isEmpty());
+        // /renacer probar pelicula: lo ves como el que renace y vuelves a tu modo de juego
+        cmd("gamemode creative");
+        ir(0.5, 4, 2.5, ALTAR.getX() + 0.5, 4.9, ALTAR.getZ() + 0.5);
+        esperar("antes de la película", 10);
+        cmd("renacer probar pelicula");
+        hasta("película: queda de espectador", 60, () -> Minecraft.getInstance().player.isSpectator());
+        hasta("película t=175", 300, () -> tiempo() >= 175);
+        foto("r32_pelicula_t175");
+        hasta("película: vuelve", 300, () -> !Minecraft.getInstance().player.isSpectator());
+        esperar("vuelve", 8);
+        foto("r33_pelicula_fin");
+        paso("revisa la película", mc -> {
+            check(mc.gameMode.getPlayerMode() == GameType.CREATIVE, "después de la película vuelve a creativo");
+            check(mc.player.blockPosition().distSqr(ALTAR.above()) <= 3, "aparece sobre el altar al final de la película");
+            return true;
+        });
         fin();
     }
 

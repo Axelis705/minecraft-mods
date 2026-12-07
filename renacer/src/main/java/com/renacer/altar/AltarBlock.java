@@ -6,6 +6,8 @@ import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockState;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.material.MaterialColor;
@@ -66,7 +68,15 @@ public class AltarBlock extends Block {
     public ActionResultType use(BlockState s, World w, BlockPos pos, PlayerEntity p, Hand mano, BlockRayTraceResult hit) {
         ItemStack st = p.getItemInHand(mano);
         if (w.isClientSide) {
-            return ReliquiaItem.esReliquia(st) ? ActionResultType.SUCCESS : ActionResultType.PASS;
+            if (ReliquiaItem.esReliquia(st)) {
+                return ActionResultType.SUCCESS;
+            }
+            // con la mano vacía: abre el Registro de almas
+            if (mano == Hand.MAIN_HAND && st.isEmpty() && !p.isShiftKeyDown() && !ReliquiaItem.esReliquia(p.getOffhandItem())) {
+                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.renacer.cliente.RegistroAlmas.abrir());
+                return ActionResultType.SUCCESS;
+            }
+            return ActionResultType.PASS;
         }
         TileEntity te = w.getBlockEntity(pos);
         if (!(te instanceof AltarTile) || !(p instanceof ServerPlayerEntity)) {
@@ -78,7 +88,7 @@ public class AltarBlock extends Block {
             return ActionResultType.CONSUME;
         }
         if (!ReliquiaItem.esReliquia(st)) {
-            if (mano == Hand.MAIN_HAND && st.isEmpty() && !ReliquiaItem.esReliquia(p.getOffhandItem())) {
+            if (mano == Hand.MAIN_HAND && st.isEmpty() && !p.isShiftKeyDown() && !ReliquiaItem.esReliquia(p.getOffhandItem())) {
                 p.displayClientMessage(new TranslationTextComponent("renacer.altar.ayuda"), true);
                 return ActionResultType.CONSUME;
             }

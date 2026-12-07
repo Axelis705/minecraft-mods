@@ -45,7 +45,8 @@ public final class CamaraRitual {
         float k = Ritual.entre(t, Ritual.CAMARA, Ritual.RENACE) - 0.25F * Ritual.entre(t, Ritual.RENACE + 5, Ritual.FIN);
         double rad = MathHelper.lerp(k, 7.0F, 4.2F);
         double alto = MathHelper.lerp(k, 3.6F, 1.9F);
-        double ang = Math.toRadians(giro0 + t * 0.9);
+        // da vueltas más despacio mientras la grieta está abierta (para verla bien)
+        double ang = Math.toRadians(giro0 + t * 0.9 - 0.55 * Math.max(0, t - Ritual.GRIETA));
         return new Vector3d(altar.getX() + 0.5 + Math.cos(ang) * rad, altar.getY() + alto, altar.getZ() + 0.5 + Math.sin(ang) * rad);
     }
 
@@ -85,7 +86,9 @@ public final class CamaraRitual {
             return;
         }
         Vector3d c = e.getInfo().getPosition();
-        double mx = altar.getX() + 0.5, my = altar.getY() + 1.1 + 0.9 * Ritual.entre(t, Ritual.CUERPO, Ritual.RENACE), mz = altar.getZ() + 0.5;
+        // mira a la reliquia, luego al centro de la grieta y al final a la cara del que renace
+        double my = altar.getY() + 1.4 + 0.65 * Ritual.entre(t, Ritual.GRIETA, Ritual.ABRE) - 0.25 * Ritual.entre(t, Ritual.CUERPO + 20, Ritual.RENACE);
+        double mx = altar.getX() + 0.5, mz = altar.getZ() + 0.5;
         double dx = mx - c.x, dy = my - c.y, dz = mz - c.z;
         float yaw = (float) Math.toDegrees(Math.atan2(dz, dx)) - 90F;
         float pitch = (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)));

@@ -12,7 +12,7 @@ import java.util.Optional;
 
 /** El canal del mod: lo que el servidor le cuenta a cada jugador (almas y misiones, cámara del ritual, destello al renacer). */
 public final class Red {
-    private static final String VERSION = "1";
+    private static final String VERSION = "2";
     public static final SimpleChannel CANAL = NetworkRegistry.newSimpleChannel(new ResourceLocation(Renacer.MODID, "main"), () -> VERSION,
             VERSION::equals, VERSION::equals);
 
@@ -27,6 +27,8 @@ public final class Red {
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CANAL.registerMessage(i++, MsgDestello.class, MsgDestello::escribir, MsgDestello::leer, MsgDestello::manejar,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CANAL.registerMessage(i++, MsgAccion.class, MsgAccion::escribir, MsgAccion::leer, MsgAccion::manejar,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 
     public static void a(ServerPlayerEntity p, Object msg) {
