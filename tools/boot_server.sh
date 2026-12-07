@@ -76,11 +76,24 @@ if [ -f ci_commands.txt ]; then
   echo "----- registro de las pruebas de comandos -----"
   grep -E "construida|sin apoyo|DIAG_|has the following|PRUEBA_" "$log" | sed 's/^.*\] \[/[/' | cut -c1-400 | head -150
   echo "-----"
-  miss=""
+  miss=""; faltan=()
   while IFS= read -r line; do
-    case "$line" in '#expect '*) want="${line#\#expect }"; grep -qF "$want" "$log" || miss="$miss $want";; esac
+    case "$line" in '#expect '*) want="${line#\#expect }"; grep -qF "$want" "$log" || { miss="$miss $want"; faltan+=("$want"); };; esac
   done < ci_commands.txt
   if [ -n "$miss" ]; then
+    # lo que sí salió de cada marca que falta (con la hora), para saber qué pasó sin volver a correr la prueba
+    vistos=""
+    for want in "${faltan[@]}"; do
+      m="${want%% *}"; case " $vistos " in *" $m "*) continue;; esac; vistos="$vistos $m"
+      echo "----- lo que salió de $m (para '$want') -----"
+      grep -F "]: $m " "$log" | sed -E 's/^\[[0-9A-Za-z]+ ([0-9:.]+)\] \[[^]]*\] \[[^]]*\]: /\1 /' | cut -c1-220 | head -60
+      # "X_DECISION sorpresa ..." -> también lo de X_SORPRESA (el juego del que habla)
+      w2="${want#* }"; w2="${w2%% *}"
+      if [[ "$w2" =~ ^[a-z]+$ ]] && grep -qF "]: ${m%%_*}_${w2^^} " "$log"; then
+        echo "----- y lo de ${m%%_*}_${w2^^} -----"
+        grep -F "]: ${m%%_*}_${w2^^} " "$log" | sed -E 's/^\[[0-9A-Za-z]+ ([0-9:.]+)\] \[[^]]*\] \[[^]]*\]: /\1 /' | cut -c1-220 | head -80
+      fi
+    done
     echo "----- marcas del mod en el registro (las ultimas 150) -----"
     grep -E "\]: [A-Z][A-Z0-9]+_[A-Z0-9_]+ " "$log" | sed 's/^.*\] \[/[/' | cut -c1-260 | tail -150
     echo "ERROR: faltan en el registro:$miss"
