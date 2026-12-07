@@ -1,0 +1,250 @@
+package com.harvestcrops;
+
+import com.axeliscore.AxelisCore;
+import com.axeliscore.arma.ArmaDef;
+import com.axeliscore.data.PlayerStore;
+import com.axeliscore.plat.Plat;
+import com.harvestcrops.arma.ArmasGranja;
+import com.harvestcrops.economia.Dinero;
+import com.harvestcrops.enemigo.Cuervo;
+import com.harvestcrops.enemigo.Plaga;
+import com.harvestcrops.granja.Granja;
+import com.harvestcrops.granja.Granjas;
+import com.harvestcrops.oleada.Oleadas;
+import com.harvestcrops.registry.ModRegistry;
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.ArrayList;
+import java.util.UUID;
+
+/**
+ * {@code /harvest_crops} y sus comandos de prueba (operadores): una granja de prueba con cultivos, empezar la oleada ya, dinero, todas
+ * las armas, un cuervo de un tipo y forzar el final de una oleada.
+ */
+public final class Comandos {
+    private static final String M = HarvestCrops.MODID;
+
+    private Comandos() {
+    }
+
+    public static void registrar(CommandDispatcher<CommandSourceStack> d) {
+        d.register(Commands.literal(M).executes(c -> {
+                    c.getSource().sendSuccess(() -> Component.translatable(M + ".hola", AxelisCore.version()), false);
+                    LOGGER_OK();
+                    return 1;
+                })
+                .then(Commands.literal("campo").requires(Plat::isOp)
+                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                .executes(c -> campo(c.getSource(), BlockPosArgument.getBlockPos(c, "pos"), 8))
+                                .then(Commands.argument("radio", IntegerArgumentType.integer(3, 20))
+                                        .executes(c -> campo(c.getSource(), BlockPosArgument.getBlockPos(c, "pos"), IntegerArgumentType.getInteger(c,
+                                                "radio"))))))
+                .then(Commands.literal("temporada").requires(Plat::isOp).executes(c -> conGranja(c.getSource(), (l, g) -> {
+                    Granjas.empezarTemporada(l, g);
+                    return 1;
+                })))
+                .then(Commands.literal("oleada").requires(Plat::isOp).executes(c -> conGranja(c.getSource(), (l, g) -> {
+                    if (g.estado == Granja.Estado.OLEADA) {
+                        return 0;
+                    }
+                    if (g.estado == Granja.Estado.QUIETA) {
+                        Granjas.empezarTemporada(l, g);
+                    }
+                    Granjas.empezarOleada(l, g);
+                    return 1;
+                }))
+                        .then(Commands.argument("numero", IntegerArgumentType.integer(1, 10)).executes(c -> conGranja(c.getSource(), (l, g) -> {
+                            g.oleada = IntegerArgumentType.getInteger(c, "numero");
+                            if (g.estado == Granja.Estado.QUIETA) {
+                                Granjas.empezarTemporada(l, g);
+                            }
+                            if (g.estado != Granja.Estado.OLEADA) {
+                                Granjas.empezarOleada(l, g);
+                            }
+                            return 1;
+                        }))))
+                .then(Commands.literal("calma").requires(Plat::isOp)
+                        .then(Commands.argument("segundos", IntegerArgumentType.integer(0, 3600)).executes(c -> {
+                            Granjas.prueba = IntegerArgumentType.getInteger(c, "segundos");
+                            c.getSource().sendSuccess(() -> Component.literal("calma=" + Granjas.prueba + " s"), true);
+                            return 1;
+                        })))
+                .then(Commands.literal("tiempo").requires(Plat::isOp)
+                        .then(Commands.argument("segundos", IntegerArgumentType.integer(1, 3600)).executes(c -> conGranja(c.getSource(), (l, g) -> {
+                            g.falta = IntegerArgumentType.getInteger(c, "segundos") * 20;
+                            return 1;
+                        }))))
+                .then(Commands.literal("matar").requires(Plat::isOp).executes(c -> conGranja(c.getSource(), (l, g) -> {
+                    int n = 0;
+                    for (UUID id : new ArrayList<>(g.enemigos)) {
+                        Entity e = l.getEntity(id);
+                        if (e instanceof Plaga p) {
+                            Plat.hurt(p, l.damageSources().genericKill(), 1000F);
+                            n++;
+                        }
+                    }
+                    g.cola.clear();
+                    g.porSalir = 0;
+                    HarvestCrops.LOGGER.info("HARVEST_PRUEBA matados {}", n);
+                    return n;
+                })))
+                .then(Commands.literal("comerse_todo").requires(Plat::isOp).executes(c -> conGranja(c.getSource(), (l, g) -> {
+                    for (BlockPos p : new ArrayList<>(g.cultivos)) {
+                        Granjas.perder(l, g, p);
+                    }
+                    return 1;
+                })))
+                .then(Commands.literal("estado").executes(c -> conGranja(c.getSource(), (l, g) -> {
+                    String s = "estado=" + g.estado + " oleada=" + g.oleada + " falta=" + g.falta / 20 + "s enemigos=" + g.enemigos.size() + " porSalir="
+                            + g.porSalir + " cultivos=" + g.cultivos.size() + " jugadores=" + g.jugadoresAhora + " temporadas=" + g.temporadas;
+                    HarvestCrops.LOGGER.info("HARVEST_ESTADO {}", s);
+                    c.getSource().sendSuccess(() -> Component.literal(s), false);
+                    return 1;
+                })))
+                .then(Commands.literal("cuervo").requires(Plat::isOp)
+                        .then(Commands.argument("tipo", StringArgumentType.word()).suggests((c, b) -> {
+                            for (Cuervo.Tipo t : Cuervo.Tipo.values()) {
+                                b.suggest(t.name().toLowerCase(java.util.Locale.ROOT));
+                            }
+                            return b.buildFuture();
+                        }).then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                .executes(c -> cuervo(c.getSource(), StringArgumentType.getString(c, "tipo"), BlockPosArgument.getBlockPos(c, "pos"), -1))
+                                .then(Commands.argument("quieto_mirando", IntegerArgumentType.integer(0, 359))
+                                        .executes(c -> cuervo(c.getSource(), StringArgumentType.getString(c, "tipo"), BlockPosArgument.getBlockPos(c, "pos"),
+                                                IntegerArgumentType.getInteger(c, "quieto_mirando")))))))
+                .then(Commands.literal("dinero").requires(Plat::isOp)
+                        .then(Commands.argument("cuanto", IntegerArgumentType.integer(-1000000, 1000000))
+                                .executes(c -> dinero(c.getSource().getPlayerOrException(), IntegerArgumentType.getInteger(c, "cuanto")))
+                                .then(Commands.argument("jugador", EntityArgument.player())
+                                        .executes(c -> dinero(EntityArgument.getPlayer(c, "jugador"), IntegerArgumentType.getInteger(c, "cuanto"))))))
+                .then(Commands.literal("armas").requires(Plat::isOp).executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    for (ArmaDef a : ArmasGranja.TODAS) {
+                        Dinero.datos(p).putBoolean("tiene_" + a.id.getPath(), true);
+                        Plat.give(p, new ItemStack(ModRegistry.get(a.id.getPath())));
+                    }
+                    PlayerStore.save(p, M);
+                    return 1;
+                })));
+    }
+
+    private static void LOGGER_OK() {
+        HarvestCrops.LOGGER.info("PRUEBA_HARVEST_CROPS_OK {}", AxelisCore.version());
+    }
+
+    private interface ConGranja {
+        int hacer(ServerLevel l, Granja g);
+    }
+
+    private static int conGranja(CommandSourceStack src, ConGranja f) {
+        ServerLevel l = src.getLevel();
+        Granja g = null;
+        double md = Double.MAX_VALUE;
+        for (Granja o : Granjas.todas(l.getServer())) {
+            if (!o.dim.equals(Granjas.dim(l))) {
+                continue;
+            }
+            double dd = src.getPosition().distanceToSqr(o.pos.getX() + 0.5, o.pos.getY(), o.pos.getZ() + 0.5);
+            if (dd < md) {
+                md = dd;
+                g = o;
+            }
+        }
+        if (g == null) {
+            src.sendFailure(Component.translatable(M + ".cmd.sin_granja"));
+            return 0;
+        }
+        return f.hacer(l, g);
+    }
+
+    /** Suelta un cuervo de un tipo en la granja más cercana. {@code quieto} >= 0: se queda en el aire mirando hacia esos grados (fotos). */
+    private static int cuervo(CommandSourceStack src, String tipo, BlockPos p, int quieto) {
+        return conGranja(src, (l, g) -> {
+            Cuervo.Tipo t;
+            try {
+                t = Cuervo.Tipo.valueOf(tipo.toUpperCase(java.util.Locale.ROOT));
+            } catch (IllegalArgumentException ex) {
+                return 0;
+            }
+            if (g.estado != Granja.Estado.OLEADA) {
+                // fuera de una oleada se van: para verlos se pone la granja en oleada sin cola
+                g.estado = Granja.Estado.OLEADA;
+                g.cultivosInicio = g.cultivos.size();
+                g.ticksOleada = 0;
+            }
+            Plaga e = Oleadas.uno(l, g, t, p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
+            if (e != null && quieto >= 0) {
+                e.setNoAi(true);
+                e.setYRot(quieto);
+                e.setYHeadRot(quieto);
+                e.setYBodyRot(quieto);
+            }
+            return 1;
+        });
+    }
+
+    private static int dinero(ServerPlayer p, int n) {
+        Dinero.sumar(p, n, "comando");
+        return 1;
+    }
+
+    /** Una granja de prueba: tierra arada con agua en cruz, trigo, zanahorias y papas de varias edades, y la campana en medio. */
+    private static int campo(CommandSourceStack src, BlockPos c, int r) {
+        ServerLevel l = src.getLevel();
+        java.util.Random rnd = new java.util.Random(c.asLong());
+        BlockState[] plantas = {Blocks.WHEAT.defaultBlockState(), Blocks.CARROTS.defaultBlockState(), Blocks.POTATOES.defaultBlockState(),
+                Blocks.BEETROOTS.defaultBlockState()};
+        for (int dx = -r; dx <= r; dx++) {
+            for (int dz = -r; dz <= r; dz++) {
+                BlockPos p = c.offset(dx, -1, dz);
+                if (dx * dx + dz * dz > r * r) {
+                    continue;
+                }
+                for (int up = 0; up <= 4; up++) {
+                    l.setBlock(p.above(up + 1), Blocks.AIR.defaultBlockState(), 2);
+                }
+                boolean agua = (dx == 0 || dz == 0) && (Math.abs(dx) + Math.abs(dz)) % 4 == 2;
+                if (agua) {
+                    l.setBlock(p, Blocks.WATER.defaultBlockState(), 3);
+                    continue;
+                }
+                if (Math.abs(dx) <= 1 && Math.abs(dz) <= 1) {
+                    l.setBlock(p, Blocks.GRASS_BLOCK.defaultBlockState(), 3);
+                    continue;
+                }
+                l.setBlock(p, Blocks.FARMLAND.defaultBlockState(), 3);
+                BlockState pl = plantas[Math.floorMod(dx / 3 + dz / 3 * 7, plantas.length)];
+                if (pl.getBlock() instanceof CropBlock cb) {
+                    pl = cb.getStateForAge(Math.min(cb.getMaxAge(), 2 + rnd.nextInt(cb.getMaxAge())));
+                }
+                l.setBlock(p.above(), pl, 3);
+            }
+        }
+        l.setBlock(c, ModRegistry.CAMPANA.get().defaultBlockState(), 3);
+        Granja g = Granjas.deCampana(l, c);
+        if (g == null) {
+            g = Granjas.crear(l, c, src.getEntity() instanceof ServerPlayer sp ? sp : null);
+        }
+        if (g != null) {
+            g.radio = Math.max(g.radio, r + 2);
+            Granjas.contar(l, g);
+            HarvestCrops.LOGGER.info("HARVEST_PRUEBA campo en {} cultivos={}", c, g.cultivos.size());
+        }
+        return g == null ? 0 : 1;
+    }
+}

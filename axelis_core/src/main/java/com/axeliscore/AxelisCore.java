@@ -21,12 +21,12 @@ import org.slf4j.Logger;
 public class AxelisCore {
     public static final String MODID = "axelis_core";
     /** Versión del Core (la misma que la del jar). */
-    public static final String VERSION = "1.10.1";
+    public static final String VERSION = "1.11.0";
     /**
      * Nivel de la API: sube cada vez que se agrega algo público. Un mod puede comprobar {@code AxelisCore.API >= n} si necesita algo
      * nuevo (Forge ya se encarga de cargar la versión más alta que haya).
      */
-    public static final int API = 15;
+    public static final int API = 16;
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public AxelisCore(FMLJavaModLoadingContext context) {
@@ -56,6 +56,9 @@ public class AxelisCore {
         }
         com.axeliscore.ui.Teclas.nueva(MODID, "diario", 'N', () -> com.axeliscore.ui.ScreenRegistry.open(com.axeliscore.npc.NpcAcciones.DIARIO));
         com.axeliscore.luz.Luces.init();
+        // armas (API 16): disparar, apuntar, recargar con R
+        com.axeliscore.arma.Armas.init();
+        com.axeliscore.ui.Teclas.nueva(MODID, "recargar", 'R', () -> com.axeliscore.arma.client.ArmasCliente.teclaRecargar());
         com.axeliscore.registry.CoreEntities.ENTITIES.register(bus);
         com.axeliscore.registry.CoreBlocks.BLOCKS.register(bus);
         com.axeliscore.registry.CoreItems.ITEMS.register(bus);
@@ -65,7 +68,10 @@ public class AxelisCore {
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
-        event.enqueueWork(com.axeliscore.net.CoreNet::register);
+        event.enqueueWork(() -> {
+            com.axeliscore.net.CoreNet.register();
+            com.axeliscore.arma.Armas.red();
+        });
     }
 
     /**

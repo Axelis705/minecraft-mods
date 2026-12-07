@@ -158,5 +158,12 @@
   "axelis_core.juego.ayuda.barra": "Espacio o clic: parar · Esc: salir",
   "axelis_core.juego.ayuda.ritmo": "Espacio o clic: al compás · Esc: salir",
   "axelis_core.juego.ayuda.aguja": "Mantén Espacio o clic: subir · E: cortar · Esc: salir",
-  "axelis_core.juego.ayuda.secuencia": "Aprieta cada tecla cuando el anillo la toque · Esc: salir"
+  "axelis_core.juego.ayuda.secuencia": "Aprieta cada tecla cuando el anillo la toque · Esc: salir",
+  "axelis_core.arma.dano": "Daño: %s",
+  "axelis_core.arma.cadencia": "Disparos por segundo: %s",
+  "axelis_core.arma.cargador": "Cargador: %s",
+  "axelis_core.arma.teclas": "Clic izq.: disparar · Clic der.: apuntar · R: recargar",
+  "axelis_core.arma.recargando": "Recargando…",
+  "axelis_core.arma.vacia": "Sin balas (R)",
+  "key.axelis_core.recargar": "Recargar arma"
 }

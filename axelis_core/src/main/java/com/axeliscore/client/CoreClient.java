@@ -92,6 +92,7 @@ public final class CoreClient {
                     .modelo(Ids.core("geo/sombrero.geo.json"), Ids.core("textures/prenda/sombrero.png")));
         }
         CoreClientEvents.register();
+        com.axeliscore.arma.client.ArmasCliente.init();
         com.axeliscore.combat.client.CombateHud.init();
         com.axeliscore.combat.client.MusicaJefe.init();
         com.axeliscore.npc.client.NpcCliente.init();
@@ -111,6 +112,15 @@ public final class CoreClient {
     //$$ @SubscribeEvent
     //$$ public static void onOverlays(AddGuiOverlayLayersEvent e) {
     //$$     e.getLayeredDraw().add(Ids.core("fx"), (gg, delta) -> com.axeliscore.fx.client.FxClient.render(new G(gg), gg.guiWidth(), gg.guiHeight()));
+    //$$     // (API 16) con un arma en la mano no se dibuja la cruz de Minecraft (el arma dibuja la suya)
+    //$$     try {
+    //$$         var raiz = e.getLayeredDraw();
+    //$$         var pila = raiz.locateStack(net.minecraftforge.client.gui.overlay.ForgeLayeredDraw.CROSSHAIR).orElse(raiz);
+    //$$         pila.addConditionTo(net.minecraftforge.client.gui.overlay.ForgeLayeredDraw.CROSSHAIR,
+    //$$                 () -> com.axeliscore.arma.client.ArmasCliente.enMano() == null);
+    //$$     } catch (RuntimeException ex) {
+    //$$         com.axeliscore.AxelisCore.LOGGER.warn("Axelis Core: no se pudo esconder la cruz con las armas", ex);
+    //$$     }
     //$$ }
     //#else
     @SubscribeEvent

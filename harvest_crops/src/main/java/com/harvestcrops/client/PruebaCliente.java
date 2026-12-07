@@ -1,0 +1,172 @@
+package com.harvestcrops.client;
+
+import com.axeliscore.arma.ArmaDef;
+import com.axeliscore.arma.client.ArmasCliente;
+import com.axeliscore.cine.client.CamaraCine;
+import com.axeliscore.data.client.ClientData;
+import com.axeliscore.plat.Nbt;
+import com.axeliscore.plat.client.Screens;
+import com.axeliscore.test.ClientTest;
+import com.harvestcrops.HarvestCrops;
+import com.harvestcrops.arma.ArmasGranja;
+import com.harvestcrops.enemigo.Plaga;
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * (Cliente) La prueba con fotos (cliente-core.yml con mod=harvest_crops): arma una granja, fotografía la campana, el panel con el
+ * contador, la pantalla con sus pestañas, los cuatro cuervos de cerca, cada arma en primera persona (y algunas apuntando, disparando y
+ * recargando), una oleada de verdad, un cuervo derribado a tiros (y las monedas que da) y lo que pasa si se comen todo.
+ */
+public final class PruebaCliente {
+    private static final String M = HarvestCrops.MODID;
+    private static final double OY = -60;
+    private static int dineroAntes;
+
+    private PruebaCliente() {
+    }
+
+    private static int dinero() {
+        return Nbt.i(ClientData.player(M), "dinero");
+    }
+
+    private static int plagasCerca() {
+        var mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null) {
+            return 0;
+        }
+        double x = mc.player.getX(), y = mc.player.getY(), z = mc.player.getZ();
+        return mc.level.getEntitiesOfClass(Plaga.class, new AABB(x - 40, y - 40, z - 40, x + 40, y + 40, z + 40), e -> e.isAlive()).size();
+    }
+
+    public static void registrar() {
+        ClientTest.scenario(M, t -> {
+            t.add("preparar", 2500, () -> {
+                t.cmd("gamemode survival @a");
+                t.cmd("difficulty easy");
+                t.cmd("time set 6000");
+                t.cmd("weather clear");
+                t.cmd("gamerule doDaylightCycle false");
+                t.cmd("gamerule doWeatherCycle false");
+                t.cmd("gamerule doMobSpawning false");
+                t.cmd("kill @e[type=!player]");
+                t.cmd("effect give @a resistance 99999 4 true");
+                t.cmd("effect give @a saturation 99999 1 true");
+                t.cmd("reload");
+            });
+            t.add("comando", 1500, () -> {
+                t.cmd(M);
+                t.cmd(M + " campo 0 -60 0 8");
+                t.cmd(M + " calma 300");
+            });
+            t.add("hud", 300, () -> t.hud(false));
+            // ---------------------------------------------------------------- la granja y la campana
+            t.photo("granja", 2500, () -> t.lookFrom(0.5, OY + 5, 14.5, 0.5, OY, 0.5));
+            t.photo("campana", 1500, () -> t.lookFrom(0.5, OY - 0.6, 2.6, 0.5, OY + 0.7, 0.5));
+            t.photo("campana_lado", 900, () -> t.lookFrom(2.4, OY - 0.4, 1.6, 0.5, OY + 0.7, 0.5));
+            // ---------------------------------------------------------------- la temporada empieza: el panel con el contador
+            t.add("temporada", 400, () -> {
+                t.hud(true);
+                t.cmd(M + " temporada");
+            });
+            t.photo("hud_calma", 2200, () -> t.lookFrom(3.5, OY, 3.5, 0.5, OY + 0.5, -4));
+            t.photo("campana_toque", 400, () -> t.lookFrom(0.5, OY - 0.6, 2.6, 0.5, OY + 0.7, 0.5));
+            t.photo("borde_zona", 1800, () -> t.lookFrom(0.5, OY, 6.5, 0.5, OY, 12));
+            // ---------------------------------------------------------------- la pantalla de la campana
+            t.photo("pantalla_granja", 1400, () -> {
+                CampanaScreen s = new CampanaScreen();
+                Screens.open(s);
+                s.pestana(0, null);
+            });
+            t.photo("pantalla_armeria", 900, () -> {
+                if (Screens.current() instanceof CampanaScreen s) {
+                    s.pestana(1, "pistola");
+                }
+            });
+            t.photo("pantalla_armeria_2", 700, () -> {
+                if (Screens.current() instanceof CampanaScreen s) {
+                    s.pestana(1, "tirachinas");
+                }
+            });
+            t.photo("pantalla_mejoras", 900, () -> {
+                if (Screens.current() instanceof CampanaScreen s) {
+                    s.pestana(2, "tirachinas");
+                }
+            });
+            t.add("cerrar", 500, Screens::close);
+            // ---------------------------------------------------------------- los cuervos, quietos en el aire, de cerca
+            t.add("cuervos", 1500, () -> {
+                t.hud(false);
+                t.cmd(M + " cuervo comun -3 -58 -5 0");
+                t.cmd(M + " cuervo ladron -1 -58 -5 0");
+                t.cmd(M + " cuervo blindado 1 -58 -5 0");
+                t.cmd(M + " cuervo cuervito 3 -58 -5 0");
+            });
+            t.photo("cuervos", 1200, () -> t.lookFrom(0.5, OY + 0.6, -1.2, 0.5, OY + 2.2, -4.5));
+            t.photo("cuervo_comun", 900, () -> t.lookFrom(-2.5, OY + 0.7, -3.2, -2.5, OY + 2.3, -4.5));
+            t.photo("cuervo_ladron", 900, () -> t.lookFrom(-0.5, OY + 0.7, -3.2, -0.5, OY + 2.3, -4.5));
+            t.photo("cuervo_blindado", 900, () -> t.lookFrom(1.5, OY + 0.7, -3.2, 1.5, OY + 2.3, -4.5));
+            t.photo("cuervito", 900, () -> t.lookFrom(3.5, OY + 0.7, -3.4, 3.5, OY + 2.3, -4.5));
+            t.photo("cuervos_lado", 900, () -> t.lookFrom(-5.5, OY + 0.6, -3.0, 1.5, OY + 2.2, -4.5));
+            t.add("quitar", 600, () -> t.cmd(M + " matar"));
+            // ---------------------------------------------------------------- cada arma en primera persona
+            t.add("con_hud", 300, () -> {
+                t.hud(true);
+                t.lookFrom(0.5, OY, 4.5, 0.5, OY + 1.2, -6);
+            });
+            for (ArmaDef a : ArmasGranja.TODAS) {
+                String id = a.id.getPath();
+                t.photo("arma_" + id, 1300, () -> t.cmd("item replace entity @p weapon.mainhand with " + M + ":" + id));
+            }
+            // apuntar, disparar y recargar con algunas
+            for (String id : new String[] {"pistola", "revolver", "escopeta_doble", "francotirador", "lanzacohetes", "tirachinas"}) {
+                t.add("sacar_" + id, 1300, () -> t.cmd("item replace entity @p weapon.mainhand with " + M + ":" + id));
+                t.photo("apunta_" + id, 700, () -> ArmasCliente.pruebaApuntar = true);
+                t.add("suelta_" + id, 500, () -> ArmasCliente.pruebaApuntar = false);
+                t.add("dispara_" + id, 70, ArmasCliente::pruebaDisparar);
+                t.add("foto_disparo_" + id, 300, () -> t.shot("disparo_" + id));
+                t.add("recarga_" + id, 900, ArmasCliente::teclaRecargar);
+                t.add("foto_recarga_" + id, 1600, () -> t.shot("recarga_" + id));
+            }
+            // en tercera persona (cómo lo agarra el jugador)
+            for (String id : new String[] {"pistola", "fusil", "lanzacohetes", "arco"}) {
+                t.add("tercera_" + id, 900, () -> {
+                    t.cmd("item replace entity @p weapon.mainhand with " + M + ":" + id);
+                    var p = Minecraft.getInstance().player;
+                    Vec3 lado = p.position().add(p.getLookAngle().multiply(1.8, 0, 1.8)).add(p.getLookAngle().yRot((float) Math.PI / 2).multiply(1.3, 0,
+                            1.3)).add(0, 1.4, 0);
+                    CamaraCine.fija(lado, p.position().add(0, 1.2, 0), 6F);
+                });
+                t.add("foto_tercera_" + id, 700, () -> t.shot("tercera_" + id));
+                t.add("soltar_" + id, 400, CamaraCine::cortar);
+            }
+            // ---------------------------------------------------------------- derribar un cuervo a tiros (en supervivencia) y cobrar
+            t.add("blanco", 1200, () -> {
+                t.cmd("item replace entity @p weapon.mainhand with " + M + ":rifle_palanca");
+                t.cmd(M + " cuervo comun 0 -58 -4 0");
+                t.lookFrom(0.5, OY, 3.5, 0.5, OY + 2.3, -3.5);
+                dineroAntes = dinero();
+            });
+            for (int i = 0; i < 6; i++) {
+                t.add("tiro_" + i, 1000, ArmasCliente::pruebaDisparar);
+            }
+            t.waitFor("cuervo derribado", 6000, () -> plagasCerca() == 0);
+            t.add("cobro", 800, () -> t.check(dinero() > dineroAntes, "el cuervo derribado dio monedas (" + dineroAntes + " -> " + dinero() + ")"));
+            // ---------------------------------------------------------------- una oleada de verdad
+            t.add("oleada", 300, () -> {
+                t.cmd("item replace entity @p weapon.mainhand with " + M + ":escopeta_doble");
+                t.cmd(M + " oleada 3");
+            });
+            t.photo("oleada_llegan", 7000, () -> t.lookFrom(6.5, OY + 3, 9.5, 0.5, OY + 2, 0.5));
+            t.photo("oleada_comen", 7000, () -> t.lookFrom(-3.5, OY + 0.2, 5.5, 0.5, OY, -1.5));
+            t.add("hay_cuervos", 200, () -> t.check(plagasCerca() > 0, "llegaron los cuervos de la oleada (" + plagasCerca() + ")"));
+            t.add("estado", 400, () -> t.cmd(M + " estado"));
+            // ---------------------------------------------------------------- si se comen todo: se pierde dinero y se vuelve a empezar
+            t.add("pierde", 100, () -> t.cmd(M + " comerse_todo"));
+            t.photo("perdida", 1500, () -> {
+            });
+            t.add("fin", 1000, () -> t.cmd(M + " matar"));
+        });
+    }
+}

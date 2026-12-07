@@ -33,6 +33,9 @@ public class Proyectil extends Entity {
     private static final EntityDataAccessor<String> TIPO = SynchedEntityData.defineId(Proyectil.class, EntityDataSerializers.STRING);
 
     private Entity dueno, objetivo;
+    /** (API 16) Daño propio de este proyectil (-1 = el del tipo) y a quién puede dañar (null = a cualquiera). */
+    private float danoPropio = -1;
+    private java.util.function.Predicate<Entity> filtro;
 
     public Proyectil(EntityType<? extends Proyectil> type, Level level) {
         super(type, level);
@@ -72,6 +75,13 @@ public class Proyectil extends Entity {
     /** Que persiga a alguien (la fuerza la dice el tipo con {@link ProyectilTipo#persigue}). */
     public Proyectil persiguiendo(Entity e) {
         this.objetivo = e;
+        return this;
+    }
+
+    /** (API 16) Este proyectil daña {@code dano} (en vez del daño del tipo) y solo a los que cumplan {@code filtro} (null = a todos). */
+    public Proyectil con(float dano, java.util.function.Predicate<Entity> filtro) {
+        this.danoPropio = dano;
+        this.filtro = filtro;
         return this;
     }
 
@@ -165,7 +175,8 @@ public class Proyectil extends Entity {
     }
 
     private boolean puedePegar(Entity e) {
-        return e != dueno && e instanceof LivingEntity && !e.isSpectator() && e.isPickable() && Combate.blanco(dueno, e);
+        return e != dueno && e instanceof LivingEntity && !e.isSpectator() && e.isPickable() && Combate.blanco(dueno, e)
+                && (filtro == null || filtro.test(e));
     }
 
     private void impacto(Vec3 at, Entity golpeado) {
@@ -175,7 +186,7 @@ public class Proyectil extends Entity {
         if (t.area > 0) {
             double r = t.area;
             for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, new AABB(at.x - r, at.y - r, at.z - r, at.x + r, at.y + r, at.z + r))) {
-                if (!Combate.blanco(dueno, e)) {
+                if (!Combate.blanco(dueno, e) || filtro != null && !filtro.test(e)) {
                     continue;
                 }
                 double d = Math.sqrt(e.distanceToSqr(at.x, Math.max(e.getY(), Math.min(at.y, e.getY() + e.getBbHeight())), at.z));
@@ -184,15 +195,15 @@ public class Proyectil extends Entity {
                 }
                 float k = (float) Math.max(0.6, 1 - d / Math.max(0.1, r) * 0.4);
                 com.axeliscore.plat.Plat.sinInvulnerable(e);
-                Combate.danar(e, src, t.dano * k);
+                Combate.danar(e, src, (danoPropio >= 0 ? danoPropio : t.dano) * k);
                 Combate.empujarDesde(e, at, t.empuje, t.empuje * 0.6);
                 if (t.estado != null) {
                     Estados.aplicar(e, t.estado, t.estadoTicks, t.estadoNivel, dueno);
                 }
             }
-        } else if (golpeado instanceof LivingEntity le && Combate.blanco(dueno, le)) {
+        } else if (golpeado instanceof LivingEntity le && Combate.blanco(dueno, le) && (filtro == null || filtro.test(le))) {
             com.axeliscore.plat.Plat.sinInvulnerable(le);
-            Combate.danar(le, src, t.dano);
+            Combate.danar(le, src, danoPropio >= 0 ? danoPropio : t.dano);
             Vec3 v = getDeltaMovement().normalize();
             Plat.push(le, v.x * t.empuje, 0.15 + t.empuje * 0.3, v.z * t.empuje);
             if (t.estado != null) {

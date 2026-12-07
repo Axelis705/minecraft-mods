@@ -1,0 +1,149 @@
+package com.harvestcrops.oleada;
+
+import com.axeliscore.plat.Plat;
+import com.harvestcrops.enemigo.Cuervo;
+import com.harvestcrops.enemigo.Plaga;
+import com.harvestcrops.granja.Granja;
+import com.harvestcrops.registry.ModRegistry;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntityType;
+
+/**
+ * Qué trae cada oleada: cuántos enemigos (más con más jugadores en la zona y en cada temporada), de qué tipos (aparecen nuevos conforme
+ * avanza la temporada) y cada cuánto salen. Las rondas 5 y 10 son de jefe.
+ */
+public final class Oleadas {
+    public static final int RONDAS = 10;
+    /** Tipos (posiciones en la cola). */
+    public static final int COMUN = 0, CUERVITO = 1, LADRON = 2, BLINDADO = 3;
+
+    private Oleadas() {
+    }
+
+    public static boolean esJefe(int oleada) {
+        return oleada == 5 || oleada == 10;
+    }
+
+    /** Tiempo máximo de una oleada (ticks): después los que queden se van. */
+    public static int limite(Granja g) {
+        return (120 + 15 * g.oleada) * 20;
+    }
+
+    /** Cuánta vida más traen (por jugadores en la zona, por la ronda y por las temporadas terminadas). */
+    public static float multVida(Granja g) {
+        int n = Math.max(1, g.jugadoresAhora);
+        return (1 + 0.6F * (n - 1)) * (1 + 0.12F * (g.oleada - 1)) * (1 + 0.25F * g.temporadas);
+    }
+
+    /** Arma la cola de la oleada. */
+    public static void preparar(ServerLevel l, Granja g) {
+        g.cola.clear();
+        int n = Math.max(1, g.jugadoresAhora);
+        int o = g.oleada;
+        float k = (1 + 0.4F * (n - 1)) * (1 + 0.2F * g.temporadas);
+        int total = Math.round((5 + 2 * (o - 1)) * k);
+        // reparto por tipo según la ronda
+        float[] pct = switch (Math.min(o, 9)) {
+            case 1 -> new float[] {1F, 0, 0, 0};
+            case 2 -> new float[] {0.7F, 0.3F, 0, 0};
+            case 3 -> new float[] {0.6F, 0.2F, 0.2F, 0};
+            case 4 -> new float[] {0.5F, 0.2F, 0.15F, 0.15F};
+            case 5 -> new float[] {0.45F, 0.3F, 0.1F, 0.15F};
+            default -> new float[] {0.35F, 0.25F, 0.2F, 0.2F};
+        };
+        int puestos = 0;
+        int[] cuantos = new int[4];
+        for (int t = 1; t < 4; t++) {
+            cuantos[t] = Math.round(total * pct[t]);
+            puestos += cuantos[t];
+        }
+        cuantos[COMUN] = Math.max(1, total - puestos);
+        if (esJefe(o)) {
+            // (los jefes llegan en la siguiente etapa) por ahora: una gran bandada con escolta blindada
+            cuantos[BLINDADO] += 2 + n;
+            cuantos[CUERVITO] += 6;
+        }
+        // la cola mezclada: grupos chicos de un tipo
+        RandomSource r = l.getRandom();
+        int quedan = 0;
+        for (int c : cuantos) {
+            quedan += c;
+        }
+        while (quedan > 0) {
+            int t;
+            do {
+                t = r.nextInt(4);
+            } while (cuantos[t] <= 0);
+            int grupo = Math.min(cuantos[t], t == CUERVITO ? 3 : 1 + r.nextInt(2));
+            g.cola.add(new int[] {t, grupo});
+            cuantos[t] -= grupo;
+            quedan -= grupo;
+        }
+        g.porSalir = 0;
+        for (int[] c : g.cola) {
+            g.porSalir += c[1];
+        }
+        g.totalOleada = g.porSalir;
+        g.siguienteSalida = 20;
+    }
+
+    /** Suelta el siguiente grupo cuando le toca. */
+    public static void soltar(ServerLevel l, Granja g) {
+        if (g.cola.isEmpty() || g.ticksOleada < g.siguienteSalida) {
+            return;
+        }
+        int[] c = g.cola.remove(0);
+        RandomSource r = l.getRandom();
+        double ang = r.nextDouble() * Math.PI * 2;
+        for (int i = 0; i < c[1]; i++) {
+            double a = ang + (r.nextDouble() - 0.5) * 0.5;
+            double d = g.radio + 14 + r.nextDouble() * 6;
+            double x = g.pos.getX() + 0.5 + Math.cos(a) * d, z = g.pos.getZ() + 0.5 + Math.sin(a) * d;
+            double y = g.pos.getY() + 10 + r.nextDouble() * 6;
+            BlockPos bp = BlockPos.containing(x, y, z);
+            int tope = 0;
+            while (!l.isEmptyBlock(bp) && tope++ < 24) {
+                bp = bp.above();
+            }
+            Plaga p = Plat.create(tipo(c[0]), l);
+            if (p == null) {
+                continue;
+            }
+            p.moveTo(x, bp.getY() + 0.1, z, (float) Math.toDegrees(Math.atan2(-(g.pos.getX() - x), g.pos.getZ() - z)), 0);
+            p.unirse(g, multVida(g));
+            l.addFreshEntity(p);
+            g.enemigos.add(p.getUUID());
+            g.porSalir--;
+        }
+        g.siguienteSalida = g.ticksOleada + 12 + r.nextInt(20) + (c[0] == BLINDADO ? 10 : 0);
+    }
+
+    private static EntityType<? extends Plaga> tipo(int t) {
+        return switch (t) {
+            case CUERVITO -> ModRegistry.CUERVITO.get();
+            case LADRON -> ModRegistry.CUERVO_LADRON.get();
+            case BLINDADO -> ModRegistry.CUERVO_BLINDADO.get();
+            default -> ModRegistry.CUERVO.get();
+        };
+    }
+
+    /** Para pruebas: suelta un enemigo de un tipo en la granja. */
+    public static Plaga uno(ServerLevel l, Granja g, Cuervo.Tipo t, double x, double y, double z) {
+        EntityType<? extends Plaga> et = switch (t) {
+            case CUERVITO -> ModRegistry.CUERVITO.get();
+            case LADRON -> ModRegistry.CUERVO_LADRON.get();
+            case BLINDADO -> ModRegistry.CUERVO_BLINDADO.get();
+            default -> ModRegistry.CUERVO.get();
+        };
+        Plaga p = Plat.create(et, l);
+        p.moveTo(x, y, z, 0, 0);
+        if (g != null) {
+            p.unirse(g, multVida(g));
+            g.enemigos.add(p.getUUID());
+        }
+        l.addFreshEntity(p);
+        return p;
+    }
+}

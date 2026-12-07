@@ -1,0 +1,11 @@
+{
+ "model": {
+  "type": "minecraft:special",
+  "base": "harvest_crops:item/fusil_base",
+  "model": {
+   "type": "axelis_core:geo",
+   "geo": "harvest_crops:geo/arma/fusil.geo.json",
+   "textura": "harvest_crops:textures/arma/fusil.png"
+  }
+ }
+}

@@ -1,0 +1,598 @@
+package com.harvestcrops.granja;
+
+import com.axeliscore.data.Config;
+import com.axeliscore.data.WorldStore;
+import com.axeliscore.fx.Fx;
+import com.harvestcrops.HarvestCrops;
+import com.harvestcrops.economia.Dinero;
+import com.harvestcrops.enemigo.Plaga;
+import com.harvestcrops.net.MsgGranja;
+import com.harvestcrops.oleada.Oleadas;
+import com.harvestcrops.registry.ModSounds;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.AttachedStemBlock;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.StemBlock;
+import net.minecraft.world.level.block.SweetBerryBushBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.Property;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * (Servidor) Todas las granjas del mundo: las guarda, las cuenta y hace avanzar cada una (calma → aviso → oleada → resumen). Las
+ * oleadas solo cuentan a la gente y los cultivos de su zona: cada grupo juega su granja.
+ */
+public final class Granjas {
+    private static final String M = HarvestCrops.MODID;
+    private static final List<Granja> LISTA = new ArrayList<>();
+    private static MinecraftServer cargadas;
+    private static int reloj;
+    /** Opciones (config/harvest_crops.json). */
+    public static final Config CFG = Config.of(M);
+
+    private Granjas() {
+    }
+
+    // ------------------------------------------------------------------ guardar y buscar
+
+    private static void cargar(MinecraftServer s) {
+        if (cargadas == s) {
+            return;
+        }
+        cargadas = s;
+        LISTA.clear();
+        LISTA.addAll(Granja.deLista(WorldStore.get(s, M).global()));
+    }
+
+    public static void guardar(MinecraftServer s) {
+        WorldStore w = WorldStore.get(s, M);
+        w.global().put("granjas", Granja.lista(LISTA));
+        w.dirty();
+    }
+
+    public static List<Granja> todas(MinecraftServer s) {
+        cargar(s);
+        return LISTA;
+    }
+
+    public static String dim(Level l) {
+        return l.dimension().toString();
+    }
+
+    public static ServerLevel mundo(MinecraftServer s, Granja g) {
+        for (ServerLevel l : s.getAllLevels()) {
+            if (dim(l).equals(g.dim)) {
+                return l;
+            }
+        }
+        return null;
+    }
+
+    public static Granja porId(MinecraftServer s, UUID id) {
+        if (id == null) {
+            return null;
+        }
+        for (Granja g : todas(s)) {
+            if (g.id.equals(id)) {
+                return g;
+            }
+        }
+        return null;
+    }
+
+    public static Granja deCampana(Level l, BlockPos pos) {
+        MinecraftServer s = l.getServer();
+        if (s == null) {
+            return null;
+        }
+        for (Granja g : todas(s)) {
+            if (g.pos.equals(pos) && g.dim.equals(dim(l))) {
+                return g;
+            }
+        }
+        return null;
+    }
+
+    /** La granja en cuya zona está ese punto (o null). */
+    public static Granja en(Level l, double x, double y, double z, double extra) {
+        MinecraftServer s = l.getServer();
+        if (s == null) {
+            return null;
+        }
+        String d = dim(l);
+        for (Granja g : todas(s)) {
+            if (g.dim.equals(d) && g.dentro(x, y, z, extra)) {
+                return g;
+            }
+        }
+        return null;
+    }
+
+    /** Se puso una campana: nace una granja (si no choca con otra). Devuelve null si choca. */
+    public static Granja crear(ServerLevel l, BlockPos pos, ServerPlayer quien) {
+        for (Granja o : todas(l.getServer())) {
+            if (o.dim.equals(dim(l)) && o.pos.distSqr(pos) < (double) (o.radio * 2 + 2) * (o.radio * 2 + 2)) {
+                return null;
+            }
+        }
+        Granja g = new Granja();
+        g.dim = dim(l);
+        g.pos = pos.immutable();
+        g.radio = CFG.num("radio_inicial", 12, 6, 32, "Radio de la zona de una granja nueva (bloques)");
+        if (quien != null) {
+            g.dueno = quien.getUUID();
+            g.duenoNombre = quien.getGameProfile().getName();
+        }
+        LISTA.add(g);
+        contar(l, g);
+        guardar(l.getServer());
+        HarvestCrops.LOGGER.info("HARVEST_GRANJA nueva en {} de {}", pos, g.duenoNombre);
+        return g;
+    }
+
+    /** Se quitó la campana: la granja desaparece (y sus enemigos se van). */
+    public static void quitar(ServerLevel l, BlockPos pos) {
+        Granja g = deCampana(l, pos);
+        if (g == null) {
+            return;
+        }
+        despedir(l, g);
+        LISTA.remove(g);
+        guardar(l.getServer());
+        HarvestCrops.LOGGER.info("HARVEST_GRANJA quitada en {}", pos);
+    }
+
+    // ------------------------------------------------------------------ cultivos
+
+    /** ¿Es una planta que defender? (los cultivos de Minecraft y los de cualquier mod que crezcan por edad). */
+    public static boolean esCultivo(BlockState st) {
+        if (st.getBlock() instanceof CropBlock || st.getBlock() instanceof StemBlock || st.getBlock() instanceof AttachedStemBlock
+                || st.getBlock() instanceof SweetBerryBushBlock) {
+            return true;
+        }
+        return st.is(com.harvestcrops.registry.ModTags.CULTIVOS);
+    }
+
+    private static IntegerProperty edad(BlockState st) {
+        for (Property<?> p : st.getProperties()) {
+            if (p instanceof IntegerProperty ip && p.getName().equals("age")) {
+                return ip;
+            }
+        }
+        return null;
+    }
+
+    /** ¿Ya está listo para cosechar? */
+    public static boolean maduro(BlockState st) {
+        if (st.getBlock() instanceof AttachedStemBlock) {
+            return true;
+        }
+        IntegerProperty a = edad(st);
+        if (a == null) {
+            return true;
+        }
+        int max = 0;
+        for (Integer v : a.getPossibleValues()) {
+            max = Math.max(max, v);
+        }
+        return st.getValue(a) >= max;
+    }
+
+    /** Cuenta los cultivos de la zona (y cuántos están maduros). */
+    public static void contar(ServerLevel l, Granja g) {
+        g.cultivos.clear();
+        g.maduros = 0;
+        int r = g.radio;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int dx = -r; dx <= r; dx++) {
+            for (int dz = -r; dz <= r; dz++) {
+                if (dx * dx + dz * dz > (r + 0.5) * (r + 0.5)) {
+                    continue;
+                }
+                for (int dy = -5; dy <= 8; dy++) {
+                    m.set(g.pos.getX() + dx, g.pos.getY() + dy, g.pos.getZ() + dz);
+                    if (!l.isLoaded(m)) {
+                        continue;
+                    }
+                    BlockState st = l.getBlockState(m);
+                    if (esCultivo(st)) {
+                        g.cultivos.add(m.immutable());
+                        if (maduro(st)) {
+                            g.maduros++;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * Un enemigo se come un cultivo: le quita {@code fuerza} etapas de crecimiento; si ya estaba chiquito, se lo acaba (se pierde).
+     * Devuelve true si se perdió del todo.
+     */
+    public static boolean comer(ServerLevel l, Granja g, BlockPos pos, int fuerza) {
+        BlockState st = l.getBlockState(pos);
+        if (!esCultivo(st)) {
+            return false;
+        }
+        IntegerProperty a = edad(st);
+        if (a != null && st.getValue(a) > 0 && !(st.getBlock() instanceof AttachedStemBlock)) {
+            int nueva = Math.max(0, st.getValue(a) - fuerza);
+            l.setBlock(pos, st.setValue(a, nueva), 3);
+            l.levelEvent(2001, pos, net.minecraft.world.level.block.Block.getId(st));
+            return false;
+        }
+        perder(l, g, pos);
+        return true;
+    }
+
+    /** El cultivo se pierde del todo (comido o robado). */
+    public static void perder(ServerLevel l, Granja g, BlockPos pos) {
+        BlockState st = l.getBlockState(pos);
+        if (esCultivo(st)) {
+            l.destroyBlock(pos, false);
+            if (g != null) {
+                g.perdidos++;
+                g.cultivos.remove(pos);
+            }
+        }
+    }
+
+    /** Un cultivo de la zona al azar para ir a comérselo (de los más cercanos a {@code cerca}); {@code maduros}: solo los listos. */
+    public static BlockPos cultivoAl(Granja g, net.minecraft.util.RandomSource r, Entity cerca, boolean maduros, ServerLevel l) {
+        if (g.cultivos.isEmpty()) {
+            return null;
+        }
+        BlockPos mejor = null;
+        double md = Double.MAX_VALUE;
+        for (int i = 0; i < 6; i++) {
+            BlockPos p = g.cultivos.get(r.nextInt(g.cultivos.size()));
+            if (maduros && !maduro(l.getBlockState(p))) {
+                continue;
+            }
+            double d = cerca.distanceToSqr(p.getX() + 0.5, p.getY(), p.getZ() + 0.5) * (0.6 + r.nextFloat() * 0.8);
+            if (d < md) {
+                md = d;
+                mejor = p;
+            }
+        }
+        return mejor != null ? mejor : maduros ? cultivoAl(g, r, cerca, false, l) : g.cultivos.get(r.nextInt(g.cultivos.size()));
+    }
+
+    // ------------------------------------------------------------------ jugadores
+
+    /** ¿Cuenta para la granja? (vivo, en supervivencia o aventura: en creativo o espectador no cuenta ni puede dañar). */
+    public static boolean valido(ServerPlayer p) {
+        return p.isAlive() && !p.isSpectator() && !p.isCreative();
+    }
+
+    public static List<ServerPlayer> enZona(ServerLevel l, Granja g, double extra) {
+        List<ServerPlayer> out = new ArrayList<>();
+        for (ServerPlayer p : l.players()) {
+            if (valido(p) && g.dentro(p.getX(), p.getY(), p.getZ(), extra)) {
+                out.add(p);
+            }
+        }
+        return out;
+    }
+
+    // ------------------------------------------------------------------ cada tick
+
+    public static void tick(MinecraftServer s) {
+        cargar(s);
+        reloj++;
+        boolean cambio = false;
+        for (Granja g : new ArrayList<>(LISTA)) {
+            ServerLevel l = mundo(s, g);
+            if (l == null || !l.isLoaded(g.pos)) {
+                continue;
+            }
+            if (!(l.getBlockState(g.pos).getBlock() instanceof CampanaBlock)) {
+                // la campana ya no está (la quitaron sin romperla, por ejemplo con comandos)
+                despedir(l, g);
+                LISTA.remove(g);
+                cambio = true;
+                continue;
+            }
+            if (reloj % 40 == (Math.abs(g.id.hashCode()) % 40)) {
+                contar(l, g);
+            }
+            cambio |= avanzar(l, g);
+            if (reloj % 10 == 0) {
+                MsgGranja.mandar(l, g);
+            }
+        }
+        if (cambio || reloj % 1200 == 0) {
+            guardar(s);
+        }
+    }
+
+    /** Un tick de una granja. Devuelve true si cambió algo que se guarda. */
+    private static boolean avanzar(ServerLevel l, Granja g) {
+        List<ServerPlayer> zona = enZona(l, g, 6);
+        int n = Math.max(1, zona.size());
+        if (n != g.jugadoresAhora) {
+            int antes = g.jugadoresAhora;
+            g.jugadoresAhora = n;
+            if (g.estado == Granja.Estado.OLEADA) {
+                reescalar(l, g);
+                if (n > antes) {
+                    avisar(l, g, Component.translatable(M + ".aviso.refuerzo", n), 0xFFE0A0);
+                }
+            }
+        }
+        switch (g.estado) {
+            case CALMA -> {
+                boolean alguien = !enZona(l, g, 24).isEmpty();
+                if (!alguien) {
+                    return false;
+                }
+                g.falta--;
+                if (g.falta == 30 * 20) {
+                    avisar(l, g, Component.translatable(M + ".aviso.30s"), 0xFFB060);
+                    sonar(l, g, ModSounds.BANDADA_LEJOS.get(), 1.6F, 1F);
+                } else if (g.falta > 0 && g.falta <= 10 * 20 && g.falta % 20 == 0) {
+                    sonar(l, g, ModSounds.CUENTA.get(), 1F, g.falta <= 3 * 20 ? 1.3F : 1F);
+                }
+                if (g.falta <= 0) {
+                    if (g.cultivos.isEmpty()) {
+                        g.falta = 10 * 20;
+                        avisar(l, g, Component.translatable(M + ".aviso.sin_cultivos"), 0xFF8080);
+                    } else {
+                        empezarOleada(l, g);
+                    }
+                }
+                return false;
+            }
+            case OLEADA -> {
+                g.ticksOleada++;
+                for (ServerPlayer p : zona) {
+                    g.participantes.add(p.getUUID());
+                }
+                Oleadas.soltar(l, g);
+                g.enemigos.removeIf(id -> {
+                    Entity e = l.getEntity(id);
+                    return e == null || !e.isAlive();
+                });
+                if (g.cultivosInicio > 0 && g.cultivos.isEmpty()) {
+                    contar(l, g);
+                    if (g.cultivos.isEmpty()) {
+                        terminar(l, g, false);
+                        return true;
+                    }
+                }
+                if (g.porSalir <= 0 && g.enemigos.isEmpty()) {
+                    terminar(l, g, true);
+                    return true;
+                }
+                if (g.ticksOleada > Oleadas.limite(g)) {
+                    // se acabó el tiempo: los que quedan se van (lo que se comieron, se lo comieron)
+                    despedir(l, g);
+                    g.porSalir = 0;
+                    terminar(l, g, true);
+                    return true;
+                }
+                return false;
+            }
+            case RESUMEN -> {
+                if (--g.ticksResumen <= 0) {
+                    g.estado = Granja.Estado.CALMA;
+                    g.falta = calma(g);
+                    return true;
+                }
+                return false;
+            }
+            default -> {
+                return false;
+            }
+        }
+    }
+
+    /** Cuánto dura la calma antes de la siguiente oleada (ticks). */
+    public static int calma(Granja g) {
+        int seg = CFG.num("calma_segundos", 360, 10, 3600, "Segundos de calma entre oleadas (los cuervos llegan cuando se acaban)");
+        return Math.max(10, prueba > 0 ? prueba : seg) * 20;
+    }
+
+    /** Para las pruebas: segundos de calma (0 = lo de la configuración). */
+    public static int prueba;
+
+    /** Empieza la temporada (desde la campana). */
+    public static void empezarTemporada(ServerLevel l, Granja g) {
+        if (g.estado != Granja.Estado.QUIETA) {
+            return;
+        }
+        g.estado = Granja.Estado.CALMA;
+        g.falta = calma(g);
+        contar(l, g);
+        avisar(l, g, Component.translatable(M + ".aviso.temporada", g.oleada), 0xA0FF90);
+        sonar(l, g, ModSounds.CAMPANA.get(), 2F, 1F);
+        tocar(l, g, 1);
+        guardar(l.getServer());
+    }
+
+    /** Pausa la temporada (vuelve a quieta; la oleada que venía se queda). */
+    public static void pausar(ServerLevel l, Granja g) {
+        if (g.estado == Granja.Estado.OLEADA) {
+            return;
+        }
+        g.estado = Granja.Estado.QUIETA;
+        guardar(l.getServer());
+    }
+
+    public static void empezarOleada(ServerLevel l, Granja g) {
+        contar(l, g);
+        g.estado = Granja.Estado.OLEADA;
+        g.ticksOleada = 0;
+        g.perdidos = 0;
+        g.derrotados = 0;
+        g.cultivosInicio = g.cultivos.size();
+        g.participantes.clear();
+        g.enemigos.clear();
+        for (ServerPlayer p : enZona(l, g, 6)) {
+            g.participantes.add(p.getUUID());
+            com.axeliscore.arma.Armas.llenar(p);
+        }
+        g.jugadoresAhora = Math.max(1, g.participantes.size());
+        Oleadas.preparar(l, g);
+        boolean jefe = Oleadas.esJefe(g.oleada);
+        avisar(l, g, Component.translatable(jefe ? M + ".aviso.jefe" : M + ".aviso.oleada", g.oleada), jefe ? 0xFF5050 : 0xFFD060);
+        sonar(l, g, ModSounds.CAMPANA.get(), 2.5F, 0.8F);
+        sonar(l, g, ModSounds.BANDADA.get(), 2.2F, 1F);
+        tocar(l, g, 2);
+        for (ServerPlayer p : enZona(l, g, 24)) {
+            Fx.shake(p, 0.25F, 14);
+        }
+        HarvestCrops.LOGGER.info("HARVEST_OLEADA empieza {} en {} jugadores={} enemigos={} cultivos={}", g.oleada, g.pos, g.jugadoresAhora,
+                g.porSalir, g.cultivosInicio);
+    }
+
+    /** La campana se mueve (1 normal, 2 fuerte). */
+    public static void tocar(ServerLevel l, Granja g, int fuerza) {
+        if (l.getBlockEntity(g.pos) instanceof CampanaBE be) {
+            be.tocar(fuerza);
+        }
+    }
+
+    /** Se acabó la oleada: ganada (se salvó algo) o perdida (se comieron todo). */
+    public static void terminar(ServerLevel l, Granja g, boolean ganada) {
+        contar(l, g);
+        tocar(l, g, 1);
+        g.estado = Granja.Estado.RESUMEN;
+        g.ticksResumen = 8 * 20;
+        g.resultado = ganada ? 1 : 2;
+        HarvestCrops.LOGGER.info("HARVEST_FIN ganada={} oleada={} cultivos={}/{} participantes={}", ganada, g.oleada, g.cultivos.size(), g.cultivosInicio,
+                g.participantes.size());
+        int salvados = Math.max(0, g.cultivosInicio - g.perdidos);
+        float k = g.cultivosInicio <= 0 ? 1F : salvados / (float) g.cultivosInicio;
+        if (ganada) {
+            g.premio = Math.round((15 + 10 * g.oleada) * (0.4F + 0.6F * k) * (1 + 0.25F * g.temporadas));
+            for (UUID u : g.participantes) {
+                ServerPlayer p = l.getServer().getPlayerList().getPlayer(u);
+                if (p != null) {
+                    Dinero.sumar(p, g.premio, "oleada");
+                    Fx.title(p, Component.translatable(M + ".titulo.ganada", g.oleada), Component.translatable(M + ".titulo.ganada_sub",
+                            Math.round(k * 100), g.premio), 0x9CFF7A);
+                }
+            }
+            sonar(l, g, ModSounds.VICTORIA.get(), 1.6F, 1F);
+            g.record = Math.max(g.record, g.oleada);
+            if (g.oleada >= Oleadas.RONDAS) {
+                // temporada completa: premio grande y vuelve a empezar (más difícil)
+                for (UUID u : g.participantes) {
+                    ServerPlayer p = l.getServer().getPlayerList().getPlayer(u);
+                    if (p != null) {
+                        int bono = 250 + 100 * g.temporadas;
+                        Dinero.sumar(p, bono, "temporada");
+                        Fx.title(p, Component.translatable(M + ".titulo.temporada"), Component.translatable(M + ".titulo.temporada_sub", bono),
+                                0xFFD84A);
+                    }
+                }
+                g.temporadas++;
+                g.oleada = 1;
+            } else {
+                g.oleada++;
+            }
+        } else {
+            // se comieron todo: cada uno pierde dinero según la oleada y la temporada vuelve a empezar
+            // una buena mordida (más en oleadas altas), pero nunca todo: es más tranquilo que un roguelike
+            g.premio = -(40 * g.oleada);
+            for (UUID u : g.participantes) {
+                ServerPlayer p = l.getServer().getPlayerList().getPlayer(u);
+                if (p != null) {
+                    int quita = Math.min(Dinero.de(p), 40 * g.oleada + Dinero.de(p) / 4);
+                    Dinero.sumar(p, -quita, "derrota");
+                    Fx.title(p, Component.translatable(M + ".titulo.perdida"), Component.translatable(M + ".titulo.perdida_sub", quita), 0xFF6060);
+                    Fx.vignette(p, 0xA0FF2020, 40);
+                }
+            }
+            sonar(l, g, ModSounds.DERROTA.get(), 1.6F, 1F);
+            despedir(l, g);
+            g.oleada = 1;
+        }
+        HarvestCrops.LOGGER.info("HARVEST_OLEADA termina ganada={} salvados={}/{} premio={} siguiente={}", ganada, salvados, g.cultivosInicio, g.premio,
+                g.oleada);
+    }
+
+    /** Los enemigos de la granja se van volando (y desaparecen). */
+    public static void despedir(ServerLevel l, Granja g) {
+        for (UUID id : new ArrayList<>(g.enemigos)) {
+            Entity e = l.getEntity(id);
+            if (e instanceof Plaga p) {
+                p.irse();
+            } else if (e != null) {
+                e.discard();
+            }
+        }
+        g.enemigos.clear();
+        g.cola.clear();
+        g.porSalir = 0;
+    }
+
+    /** Llegó o se fue alguien a media oleada: la vida de los enemigos se ajusta (los que ya están heridos conservan su parte). */
+    private static void reescalar(ServerLevel l, Granja g) {
+        float k = Oleadas.multVida(g);
+        for (UUID id : g.enemigos) {
+            if (l.getEntity(id) instanceof Plaga p) {
+                p.escalar(k);
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ avisos
+
+    public static void avisar(ServerLevel l, Granja g, Component c, int color) {
+        for (ServerPlayer p : enZona(l, g, 32)) {
+            Fx.title(p, c, Component.empty(), color);
+        }
+        for (ServerPlayer p : l.players()) {
+            if (!Granjas.valido(p) && g.dentro(p.getX(), p.getY(), p.getZ(), 32)) {
+                Fx.title(p, c, Component.empty(), color);
+            }
+        }
+    }
+
+    public static void sonar(ServerLevel l, Granja g, net.minecraft.sounds.SoundEvent s, float vol, float pitch) {
+        l.playSound(null, g.pos.getX() + 0.5, g.pos.getY() + 1, g.pos.getZ() + 0.5, s, SoundSource.HOSTILE, vol, pitch);
+    }
+
+    /** Un enemigo de la granja murió: cuenta y le paga al que lo derrotó. */
+    public static void derrotado(ServerLevel l, Plaga e, ServerPlayer quien, int monedas) {
+        Granja g = porId(l.getServer(), e.granja());
+        if (g != null) {
+            g.enemigos.remove(e.getUUID());
+            g.derrotados++;
+        }
+        if (quien != null && valido(quien)) {
+            Dinero.sumar(quien, monedas, "enemigo");
+        }
+    }
+
+    /** Para pruebas: la granja más cercana a un jugador. */
+    public static Granja cercana(ServerPlayer p) {
+        Granja mejor = null;
+        double md = Double.MAX_VALUE;
+        for (Granja g : todas(p.getServer())) {
+            if (!g.dim.equals(dim(p.level()))) {
+                continue;
+            }
+            double d = p.distanceToSqr(g.pos.getX() + 0.5, g.pos.getY(), g.pos.getZ() + 0.5);
+            if (d < md) {
+                md = d;
+                mejor = g;
+            }
+        }
+        return mejor;
+    }
+}

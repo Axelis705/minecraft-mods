@@ -35,6 +35,11 @@ import java.util.List;
  */
 public final class Brillos {
     public static final int LUZ = 0, CHISPA = 1, DESTELLO = 2, HUMO = 3, ONDA = 4, RAYO = 5, FUEGO = 6, ONDA_SUELO = 7;
+    /**
+     * (API 16) Raya de una bala: va de (x, y, z) a (x + vx, y + vy, z + vz) en {@code vida} ticks; {@code tam} es el ancho y {@code tam2}
+     * el largo de la raya (no se mueve con la velocidad: la velocidad es el camino completo).
+     */
+    public static final int TRAZO = 8;
     private static final int MAX = 2500;
 
     /** Una partícula. */
@@ -70,6 +75,7 @@ public final class Brillos {
             case "onda_suelo" -> ONDA_SUELO;
             case "rayo", "rayo_luz" -> RAYO;
             case "fuego_luz" -> FUEGO;
+            case "trazo" -> TRAZO;
             default -> -1;
         };
     }
@@ -127,6 +133,9 @@ public final class Brillos {
             p.oy = p.y;
             p.oz = p.z;
             p.orot = p.rot;
+            if (p.tipo == TRAZO) {
+                continue;   // la raya no se mueve: se dibuja según su edad
+            }
             p.vy -= p.grav;
             p.vx *= p.fric;
             p.vy *= p.fric;
@@ -324,6 +333,7 @@ public final class Brillos {
                     suelo(f.onda, x, y, z, lerp(p.tam, p.tam2, 1 - (1 - t) * (1 - t)), col, b);
                 }
                 case RAYO -> rayo(f.rayo, x, y, z, base, cam, p.tam, p.tam2, col, p.brillo * (float) Math.pow(Math.sin(Math.PI * t), 0.7));
+                case TRAZO -> trazo(f.chispa, p, x, y, z, base, cam, col, t);
                 case HUMO -> humos.add(p);
                 default -> {
                 }
@@ -498,6 +508,40 @@ public final class Brillos {
         c.add(x + hx - wsx, y + hy - wsy, z + hz - wsz, 1, 1, r, g, bl, 1, FULL);
         c.add(x + hx + wsx, y + hy + wsy, z + hz + wsz, 1, 0, r, g, bl, 1, FULL);
         c.add(x - hx + wsx, y - hy + wsy, z - hz + wsz, 0, 0, r, g, bl, 1, FULL);
+    }
+
+    /** (API 16) La raya de una bala: un pedazo de largo {@code tam2} que corre por el camino y se apaga al llegar. */
+    private static void trazo(Capa c, P p, double x, double y, double z, Vec3 base, Vec3 cam, float[] col, float t) {
+        double len = Math.sqrt(p.vx * p.vx + p.vy * p.vy + p.vz * p.vz);
+        if (len < 1e-3) {
+            return;
+        }
+        double dx = p.vx / len, dy = p.vy / len, dz = p.vz / len;
+        // la cabeza corre de 0 a 1.25 del camino; la cola va tam2 atrás (sin pasar del inicio ni del final)
+        double cab = Math.min(len, len * t * 1.25 + 0.6), col0 = Math.max(0, cab - p.tam2);
+        if (cab - col0 < 1e-3) {
+            return;
+        }
+        double ax = x + dx * col0, ay = y + dy * col0, az = z + dz * col0;
+        double bx = x + dx * cab, by = y + dy * cab, bz = z + dz * cab;
+        double mx = (ax + bx) / 2 + base.x - cam.x, my = (ay + by) / 2 + base.y - cam.y, mz = (az + bz) / 2 + base.z - cam.z;
+        double ml = Math.max(1e-4, Math.sqrt(mx * mx + my * my + mz * mz));
+        // de lado: perpendicular al camino y a la vista
+        double sx = dy * mz / ml - dz * my / ml, sy = dz * mx / ml - dx * mz / ml, sz = dx * my / ml - dy * mx / ml;
+        double sl = Math.max(1e-4, Math.sqrt(sx * sx + sy * sy + sz * sz));
+        double w = p.tam / 2;
+        sx = sx / sl * w;
+        sy = sy / sl * w;
+        sz = sz / sl * w;
+        float k = Math.min(1F, p.brillo * (1 - t * t));
+        if (k <= 0.003F) {
+            return;
+        }
+        float r = col[0] * k, g = col[1] * k, bl = col[2] * k;
+        c.add(ax - sx, ay - sy, az - sz, 0, 1, r, g, bl, 1, FULL);
+        c.add(bx - sx, by - sy, bz - sz, 1, 1, r, g, bl, 1, FULL);
+        c.add(bx + sx, by + sy, bz + sz, 1, 0, r, g, bl, 1, FULL);
+        c.add(ax + sx, ay + sy, az + sz, 0, 0, r, g, bl, 1, FULL);
     }
 
     /** Columna de luz parada, siempre de frente a la cámara (gira solo de lado). */

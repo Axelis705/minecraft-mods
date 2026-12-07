@@ -1,0 +1,138 @@
+package com.harvestcrops.granja;
+
+import com.axeliscore.plat.Nbt;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * Una granja: la zona alrededor de una campana. Cuenta sus cultivos y a la gente que está adentro, lleva el contador hasta la siguiente
+ * oleada y la ronda de la temporada. Se guarda con el mundo ({@link Granjas}).
+ */
+public final class Granja {
+    /** Cómo está la granja. */
+    public enum Estado {
+        /** Puesta, sin temporada (no llegan cuervos). */
+        QUIETA,
+        /** Contando hasta la siguiente oleada. */
+        CALMA,
+        /** Llegaron los enemigos. */
+        OLEADA,
+        /** Unos segundos para ver cómo salió la oleada. */
+        RESUMEN
+    }
+
+    public UUID id = UUID.randomUUID();
+    public UUID dueno;
+    public String duenoNombre = "";
+    /** El mundo (texto de su ResourceKey) y dónde está la campana. */
+    public String dim = "";
+    public BlockPos pos = BlockPos.ZERO;
+    public int radio = 12;
+    public Estado estado = Estado.QUIETA;
+    /** Ticks que faltan para la siguiente oleada (solo bajan si hay alguien en la granja). */
+    public int falta;
+    /** La oleada que viene o la que va (1..10) y cuántas temporadas se han terminado. */
+    public int oleada = 1, temporadas;
+    /** Ticks de la oleada que va y de la pantalla de resumen. */
+    public int ticksOleada, ticksResumen;
+    /** Enemigos de la oleada (vivos) y cuántos faltan por salir. */
+    public final Set<UUID> enemigos = new HashSet<>();
+    public int porSalir, totalOleada, derrotados;
+    /** Cultivos al empezar la oleada y cuántos se perdieron (comidos del todo o robados). */
+    public int cultivosInicio, perdidos;
+    /** Los que pelean (en la zona durante la oleada) y cuántos hay ahora. */
+    public final Set<UUID> participantes = new HashSet<>();
+    public int jugadoresAhora = 1;
+    /** Lo que se sabe de los cultivos (se cuenta cada pocos segundos). */
+    public final List<BlockPos> cultivos = new ArrayList<>();
+    public int maduros;
+    /** Resultado de la última oleada: 1 ganada, 2 perdida (se comieron todo), 0 nada. Y lo que ganó cada uno. */
+    public int resultado, premio;
+    /** Récord: la oleada más alta a la que se ha llegado. */
+    public int record;
+    /** Para el plan de la oleada: qué falta por salir (tipo, cuántos). */
+    public final List<int[]> cola = new ArrayList<>();
+    public int siguienteSalida;
+
+    public boolean dentro(BlockPos p) {
+        double dx = p.getX() + 0.5 - (pos.getX() + 0.5), dz = p.getZ() + 0.5 - (pos.getZ() + 0.5);
+        return dx * dx + dz * dz <= (radio + 0.5) * (radio + 0.5) && p.getY() >= pos.getY() - 5 && p.getY() <= pos.getY() + 8;
+    }
+
+    public boolean dentro(double x, double y, double z, double extra) {
+        double dx = x - (pos.getX() + 0.5), dz = z - (pos.getZ() + 0.5);
+        double r = radio + extra;
+        return dx * dx + dz * dz <= r * r && y >= pos.getY() - 8 - extra && y <= pos.getY() + 16 + extra;
+    }
+
+    public CompoundTag guardar() {
+        CompoundTag t = new CompoundTag();
+        t.putString("id", id.toString());
+        if (dueno != null) {
+            t.putString("dueno", dueno.toString());
+        }
+        t.putString("duenoNombre", duenoNombre);
+        t.putString("dim", dim);
+        t.putInt("x", pos.getX());
+        t.putInt("y", pos.getY());
+        t.putInt("z", pos.getZ());
+        t.putInt("radio", radio);
+        // una oleada a medias se guarda como "calma" con 20 s (al volver a entrar no hay enemigos sueltos)
+        Estado e = estado == Estado.OLEADA || estado == Estado.RESUMEN ? Estado.CALMA : estado;
+        t.putString("estado", e.name());
+        t.putInt("falta", estado == Estado.OLEADA || estado == Estado.RESUMEN ? 400 : falta);
+        t.putInt("oleada", oleada);
+        t.putInt("temporadas", temporadas);
+        t.putInt("record", record);
+        return t;
+    }
+
+    public static Granja leer(CompoundTag t) {
+        Granja g = new Granja();
+        try {
+            g.id = UUID.fromString(Nbt.s(t, "id"));
+        } catch (IllegalArgumentException ex) {
+            g.id = UUID.randomUUID();
+        }
+        String d = Nbt.s(t, "dueno");
+        g.dueno = d.isEmpty() ? null : UUID.fromString(d);
+        g.duenoNombre = Nbt.s(t, "duenoNombre");
+        g.dim = Nbt.s(t, "dim");
+        g.pos = new BlockPos(Nbt.i(t, "x"), Nbt.i(t, "y"), Nbt.i(t, "z"));
+        g.radio = Math.max(6, Nbt.i(t, "radio"));
+        try {
+            g.estado = Estado.valueOf(Nbt.s(t, "estado"));
+        } catch (IllegalArgumentException ex) {
+            g.estado = Estado.QUIETA;
+        }
+        g.falta = Nbt.i(t, "falta");
+        g.oleada = Math.max(1, Nbt.i(t, "oleada"));
+        g.temporadas = Nbt.i(t, "temporadas");
+        g.record = Nbt.i(t, "record");
+        return g;
+    }
+
+    static ListTag lista(List<Granja> l) {
+        ListTag out = new ListTag();
+        for (Granja g : l) {
+            out.add(g.guardar());
+        }
+        return out;
+    }
+
+    static List<Granja> deLista(CompoundTag raiz) {
+        List<Granja> l = new ArrayList<>();
+        ListTag t = Nbt.list(raiz, "granjas");
+        for (int i = 0; i < t.size(); i++) {
+            l.add(leer(Nbt.at(t, i)));
+        }
+        return l;
+    }
+}

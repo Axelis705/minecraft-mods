@@ -1,0 +1,11 @@
+{
+ "model": {
+  "type": "minecraft:special",
+  "base": "harvest_crops:item/ballesta_base",
+  "model": {
+   "type": "axelis_core:geo",
+   "geo": "harvest_crops:geo/arma/ballesta.geo.json",
+   "textura": "harvest_crops:textures/arma/ballesta.png"
+  }
+ }
+}

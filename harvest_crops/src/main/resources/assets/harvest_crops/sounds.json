@@ -1,0 +1,343 @@
+{
+ "arma.tirachinas": {
+  "sounds": [
+   "harvest_crops:arma/tirachinas_1",
+   "harvest_crops:arma/tirachinas_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.tirachinas"
+ },
+ "arma.tirachinas_tensar": {
+  "sounds": [
+   "harvest_crops:arma/tirachinas_tensar"
+  ],
+  "subtitle": "harvest_crops.subtitle.tensar"
+ },
+ "arma.piedra_golpe": {
+  "sounds": [
+   "harvest_crops:arma/piedra_golpe_1",
+   "harvest_crops:arma/piedra_golpe_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.golpe"
+ },
+ "arma.arco": {
+  "sounds": [
+   "harvest_crops:arma/arco_1",
+   "harvest_crops:arma/arco_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.arco"
+ },
+ "arma.arco_tensar": {
+  "sounds": [
+   "harvest_crops:arma/arco_tensar"
+  ],
+  "subtitle": "harvest_crops.subtitle.tensar"
+ },
+ "arma.ballesta": {
+  "sounds": [
+   "harvest_crops:arma/ballesta_1",
+   "harvest_crops:arma/ballesta_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.ballesta"
+ },
+ "arma.ballesta_tensar": {
+  "sounds": [
+   "harvest_crops:arma/ballesta_tensar"
+  ],
+  "subtitle": "harvest_crops.subtitle.tensar"
+ },
+ "arma.ballesta_lista": {
+  "sounds": [
+   "harvest_crops:arma/ballesta_lista"
+  ],
+  "subtitle": "harvest_crops.subtitle.lista"
+ },
+ "arma.pistola": {
+  "sounds": [
+   "harvest_crops:arma/pistola_1",
+   "harvest_crops:arma/pistola_2",
+   "harvest_crops:arma/pistola_3"
+  ],
+  "subtitle": "harvest_crops.subtitle.disparo"
+ },
+ "arma.pistola_recarga": {
+  "sounds": [
+   "harvest_crops:arma/pistola_recarga"
+  ],
+  "subtitle": "harvest_crops.subtitle.recarga"
+ },
+ "arma.pistola_lista": {
+  "sounds": [
+   "harvest_crops:arma/pistola_lista"
+  ],
+  "subtitle": "harvest_crops.subtitle.lista"
+ },
+ "arma.revolver": {
+  "sounds": [
+   "harvest_crops:arma/revolver_1",
+   "harvest_crops:arma/revolver_2",
+   "harvest_crops:arma/revolver_3"
+  ],
+  "subtitle": "harvest_crops.subtitle.disparo"
+ },
+ "arma.revolver_recarga": {
+  "sounds": [
+   "harvest_crops:arma/revolver_recarga"
+  ],
+  "subtitle": "harvest_crops.subtitle.recarga"
+ },
+ "arma.revolver_lista": {
+  "sounds": [
+   "harvest_crops:arma/revolver_lista"
+  ],
+  "subtitle": "harvest_crops.subtitle.lista"
+ },
+ "arma.escopeta": {
+  "sounds": [
+   "harvest_crops:arma/escopeta_1",
+   "harvest_crops:arma/escopeta_2",
+   "harvest_crops:arma/escopeta_3"
+  ],
+  "subtitle": "harvest_crops.subtitle.escopeta"
+ },
+ "arma.escopeta_quiebre": {
+  "sounds": [
+   "harvest_crops:arma/escopeta_quiebre"
+  ],
+  "subtitle": "harvest_crops.subtitle.quiebre"
+ },
+ "arma.escopeta_cierra": {
+  "sounds": [
+   "harvest_crops:arma/escopeta_cierra"
+  ],
+  "subtitle": "harvest_crops.subtitle.cierra"
+ },
+ "arma.subfusil": {
+  "sounds": [
+   "harvest_crops:arma/subfusil_1",
+   "harvest_crops:arma/subfusil_2",
+   "harvest_crops:arma/subfusil_3"
+  ],
+  "subtitle": "harvest_crops.subtitle.subfusil"
+ },
+ "arma.rifle_recarga": {
+  "sounds": [
+   "harvest_crops:arma/rifle_recarga"
+  ],
+  "subtitle": "harvest_crops.subtitle.recarga"
+ },
+ "arma.rifle_lista": {
+  "sounds": [
+   "harvest_crops:arma/rifle_lista"
+  ],
+  "subtitle": "harvest_crops.subtitle.lista"
+ },
+ "arma.escopeta_bomba": {
+  "sounds": [
+   "harvest_crops:arma/escopeta_bomba_1",
+   "harvest_crops:arma/escopeta_bomba_2",
+   "harvest_crops:arma/escopeta_bomba_3"
+  ],
+  "subtitle": "harvest_crops.subtitle.escopeta"
+ },
+ "arma.escopeta_bomba_rack": {
+  "sounds": [
+   "harvest_crops:arma/escopeta_bomba_rack"
+  ],
+  "subtitle": "harvest_crops.subtitle.bomba"
+ },
+ "arma.escopeta_cartucho": {
+  "sounds": [
+   "harvest_crops:arma/escopeta_cartucho_1",
+   "harvest_crops:arma/escopeta_cartucho_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.cartucho"
+ },
+ "arma.rifle": {
+  "sounds": [
+   "harvest_crops:arma/rifle_1",
+   "harvest_crops:arma/rifle_2",
+   "harvest_crops:arma/rifle_3"
+  ],
+  "subtitle": "harvest_crops.subtitle.disparo"
+ },
+ "arma.rifle_palanca": {
+  "sounds": [
+   "harvest_crops:arma/rifle_palanca"
+  ],
+  "subtitle": "harvest_crops.subtitle.palanca"
+ },
+ "arma.rifle_cartucho": {
+  "sounds": [
+   "harvest_crops:arma/rifle_cartucho_1",
+   "harvest_crops:arma/rifle_cartucho_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.cartucho"
+ },
+ "arma.fusil": {
+  "sounds": [
+   "harvest_crops:arma/fusil_1",
+   "harvest_crops:arma/fusil_2",
+   "harvest_crops:arma/fusil_3"
+  ],
+  "subtitle": "harvest_crops.subtitle.fusil"
+ },
+ "arma.francotirador": {
+  "sounds": [
+   "harvest_crops:arma/francotirador_1",
+   "harvest_crops:arma/francotirador_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.francotirador"
+ },
+ "arma.francotirador_cerrojo": {
+  "sounds": [
+   "harvest_crops:arma/francotirador_cerrojo"
+  ],
+  "subtitle": "harvest_crops.subtitle.cerrojo"
+ },
+ "arma.lanzapapas": {
+  "sounds": [
+   "harvest_crops:arma/lanzapapas_1",
+   "harvest_crops:arma/lanzapapas_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.lanzapapas"
+ },
+ "arma.lanzapapas_recarga": {
+  "sounds": [
+   "harvest_crops:arma/lanzapapas_recarga"
+  ],
+  "subtitle": "harvest_crops.subtitle.recarga"
+ },
+ "arma.papa_golpe": {
+  "sounds": [
+   "harvest_crops:arma/papa_golpe_1",
+   "harvest_crops:arma/papa_golpe_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.papa"
+ },
+ "arma.lanzagranadas": {
+  "sounds": [
+   "harvest_crops:arma/lanzagranadas_1",
+   "harvest_crops:arma/lanzagranadas_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.granada"
+ },
+ "arma.explosion": {
+  "sounds": [
+   "harvest_crops:arma/explosion_1",
+   "harvest_crops:arma/explosion_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.explosion"
+ },
+ "arma.ametralladora": {
+  "sounds": [
+   "harvest_crops:arma/ametralladora_1",
+   "harvest_crops:arma/ametralladora_2",
+   "harvest_crops:arma/ametralladora_3"
+  ],
+  "subtitle": "harvest_crops.subtitle.ametralladora"
+ },
+ "arma.lanzacohetes": {
+  "sounds": [
+   "harvest_crops:arma/lanzacohetes"
+  ],
+  "subtitle": "harvest_crops.subtitle.cohete"
+ },
+ "arma.lanzacohetes_recarga": {
+  "sounds": [
+   "harvest_crops:arma/lanzacohetes_recarga"
+  ],
+  "subtitle": "harvest_crops.subtitle.recarga"
+ },
+ "arma.explosion_grande": {
+  "sounds": [
+   "harvest_crops:arma/explosion_grande"
+  ],
+  "subtitle": "harvest_crops.subtitle.explosion"
+ },
+ "graznido": {
+  "sounds": [
+   "harvest_crops:graznido_1",
+   "harvest_crops:graznido_2",
+   "harvest_crops:graznido_3",
+   "harvest_crops:graznido_4"
+  ],
+  "subtitle": "harvest_crops.subtitle.graznido"
+ },
+ "picoteo": {
+  "sounds": [
+   "harvest_crops:picoteo_1",
+   "harvest_crops:picoteo_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.picoteo"
+ },
+ "cuervo_herido": {
+  "sounds": [
+   "harvest_crops:cuervo_herido_1",
+   "harvest_crops:cuervo_herido_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.herido"
+ },
+ "cuervo_muere": {
+  "sounds": [
+   "harvest_crops:cuervo_muere_1",
+   "harvest_crops:cuervo_muere_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.muere"
+ },
+ "casco": {
+  "sounds": [
+   "harvest_crops:casco"
+  ],
+  "subtitle": "harvest_crops.subtitle.casco"
+ },
+ "bandada": {
+  "sounds": [
+   "harvest_crops:bandada"
+  ],
+  "subtitle": "harvest_crops.subtitle.bandada"
+ },
+ "bandada_lejos": {
+  "sounds": [
+   "harvest_crops:bandada_lejos"
+  ],
+  "subtitle": "harvest_crops.subtitle.bandada_lejos"
+ },
+ "campana": {
+  "sounds": [
+   "harvest_crops:campana_1",
+   "harvest_crops:campana_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.campana"
+ },
+ "cuenta": {
+  "sounds": [
+   "harvest_crops:cuenta"
+  ],
+  "subtitle": "harvest_crops.subtitle.cuenta"
+ },
+ "monedas": {
+  "sounds": [
+   "harvest_crops:monedas_1",
+   "harvest_crops:monedas_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.monedas"
+ },
+ "compra": {
+  "sounds": [
+   "harvest_crops:compra"
+  ],
+  "subtitle": "harvest_crops.subtitle.compra"
+ },
+ "victoria": {
+  "sounds": [
+   "harvest_crops:victoria"
+  ],
+  "subtitle": "harvest_crops.subtitle.victoria"
+ },
+ "derrota": {
+  "sounds": [
+   "harvest_crops:derrota"
+  ],
+  "subtitle": "harvest_crops.subtitle.derrota"
+ }
+}

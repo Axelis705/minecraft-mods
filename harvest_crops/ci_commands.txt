@@ -1,0 +1,30 @@
+axeliscore
+harvest_crops
+#expect PRUEBA_HARVEST_CROPS_OK Axelis Core
+#expect usuarios=[harvest_crops]
+forceload add -24 -24 24 24
+#pausa 3
+harvest_crops campo 0 -60 0 8
+#expect HARVEST_PRUEBA campo en
+harvest_crops temporada
+harvest_crops estado
+#expect HARVEST_ESTADO estado=CALMA oleada=1
+harvest_crops oleada 5
+#expect HARVEST_OLEADA empieza 5
+#pausa 5
+harvest_crops estado
+#expect estado=OLEADA oleada=5
+harvest_crops matar
+#expect HARVEST_PRUEBA matados
+#pausa 3
+#expect HARVEST_FIN ganada=true oleada=5
+harvest_crops estado
+#expect estado=RESUMEN oleada=6
+harvest_crops oleada 3
+#pausa 2
+harvest_crops comerse_todo
+#pausa 3
+#expect HARVEST_FIN ganada=false oleada=3
+harvest_crops estado
+#expect estado=RESUMEN oleada=1
+harvest_crops matar

@@ -1,0 +1,35 @@
+package com.harvestcrops.client;
+
+import com.axeliscore.ui.ScreenRegistry;
+import com.harvestcrops.HarvestCrops;
+import com.harvestcrops.enemigo.Cuervo;
+import com.harvestcrops.granja.CampanaBlock;
+import com.harvestcrops.registry.ModRegistry;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+
+/** Lo del cliente: los cuervos, la campana que se mece, su pantalla, el panel de la granja y el escenario de la prueba con fotos. */
+@Mod.EventBusSubscriber(modid = HarvestCrops.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public final class ModClient {
+    private ModClient() {
+    }
+
+    @SubscribeEvent
+    public static void onRenderers(EntityRenderersEvent.RegisterRenderers e) {
+        e.registerEntityRenderer(ModRegistry.CUERVO.get(), c -> new CuervoRenderer(c, Cuervo.Tipo.COMUN));
+        e.registerEntityRenderer(ModRegistry.CUERVO_LADRON.get(), c -> new CuervoRenderer(c, Cuervo.Tipo.LADRON));
+        e.registerEntityRenderer(ModRegistry.CUERVO_BLINDADO.get(), c -> new CuervoRenderer(c, Cuervo.Tipo.BLINDADO));
+        e.registerEntityRenderer(ModRegistry.CUERVITO.get(), c -> new CuervoRenderer(c, Cuervo.Tipo.CUERVITO));
+        e.registerBlockEntityRenderer(ModRegistry.CAMPANA_BE.get(), CampanaRenderer::new);
+    }
+
+    @SubscribeEvent
+    public static void onClientSetup(FMLClientSetupEvent e) {
+        ScreenRegistry.register(CampanaBlock.PANTALLA, CampanaScreen::new);
+        HudGranja.init();
+        PruebaCliente.registrar();
+    }
+}

@@ -1,0 +1,11 @@
+{
+ "model": {
+  "type": "minecraft:special",
+  "base": "harvest_crops:item/escopeta_bomba_base",
+  "model": {
+   "type": "axelis_core:geo",
+   "geo": "harvest_crops:geo/arma/escopeta_bomba.geo.json",
+   "textura": "harvest_crops:textures/arma/escopeta_bomba.png"
+  }
+ }
+}

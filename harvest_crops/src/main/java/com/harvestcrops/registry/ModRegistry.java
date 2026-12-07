@@ -1,0 +1,115 @@
+package com.harvestcrops.registry;
+
+import com.axeliscore.arma.ArmaDef;
+import com.axeliscore.arma.ArmaItem;
+import com.axeliscore.plat.Ids;
+import com.axeliscore.plat.Reg;
+import com.harvestcrops.HarvestCrops;
+import com.harvestcrops.arma.ArmasGranja;
+import com.harvestcrops.enemigo.Cuervo;
+import com.harvestcrops.granja.CampanaBE;
+import com.harvestcrops.granja.CampanaBlock;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.material.MapColor;
+//#if MC >= 26.1
+//$$ import net.minecraftforge.eventbus.api.bus.BusGroup;
+//#else
+import net.minecraftforge.eventbus.api.IEventBus;
+//#endif
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/** Registros del mod: la campana de la granja, las armas, los cuervos, los sonidos y la pestaña del modo creativo. */
+public final class ModRegistry {
+    private static final String M = HarvestCrops.MODID;
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, M);
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, M);
+    public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, M);
+    public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, M);
+    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, M);
+    public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, M);
+
+    public static final Map<String, RegistryObject<Item>> ITEM = new LinkedHashMap<>();
+
+    // ------------------------------------------------------------------ la campana de la granja
+    public static final RegistryObject<Block> CAMPANA = BLOCKS.register("campana_granja", () -> new CampanaBlock(Reg.block(M, "campana_granja")
+            .strength(2.5F, 6F).sound(SoundType.WOOD).noOcclusion().mapColor(MapColor.WOOD)));
+    public static final RegistryObject<Item> CAMPANA_ITEM = item("campana_granja", () -> new BlockItem(CAMPANA.get(), Reg.blockItem(M,
+            "campana_granja")));
+    public static final RegistryObject<BlockEntityType<CampanaBE>> CAMPANA_BE = BLOCK_ENTITIES.register("campana_granja",
+            () -> Reg.blockEntity(CampanaBE::new, CAMPANA.get()));
+
+    // ------------------------------------------------------------------ las armas (una por cada definición de ArmasGranja)
+    static {
+        for (ArmaDef d : ArmasGranja.TODAS) {
+            String id = d.id.getPath();
+            item(id, () -> new ArmaItem(Reg.item(M, id), d).modeloMano(Ids.rl(M, "geo/arma/" + id + "_mano.geo.json"))
+                    .modelo3d(Ids.rl(M, "geo/arma/" + id + ".geo.json"), Ids.rl(M, "textures/arma/" + id + ".png")));
+        }
+    }
+
+    // ------------------------------------------------------------------ los enemigos
+    public static final RegistryObject<EntityType<Cuervo>> CUERVO = ENTITIES.register("cuervo", () -> Reg.entity(M, "cuervo",
+            EntityType.Builder.<Cuervo>of((t, l) -> new Cuervo(t, l, Cuervo.Tipo.COMUN), MobCategory.MONSTER).sized(0.55F, 0.55F).clientTrackingRange(10)));
+    public static final RegistryObject<EntityType<Cuervo>> CUERVO_LADRON = ENTITIES.register("cuervo_ladron", () -> Reg.entity(M, "cuervo_ladron",
+            EntityType.Builder.<Cuervo>of((t, l) -> new Cuervo(t, l, Cuervo.Tipo.LADRON), MobCategory.MONSTER).sized(0.55F, 0.55F).clientTrackingRange(10)));
+    public static final RegistryObject<EntityType<Cuervo>> CUERVO_BLINDADO = ENTITIES.register("cuervo_blindado", () -> Reg.entity(M,
+            "cuervo_blindado", EntityType.Builder.<Cuervo>of((t, l) -> new Cuervo(t, l, Cuervo.Tipo.BLINDADO), MobCategory.MONSTER).sized(0.65F, 0.65F)
+                    .clientTrackingRange(10)));
+    public static final RegistryObject<EntityType<Cuervo>> CUERVITO = ENTITIES.register("cuervito", () -> Reg.entity(M, "cuervito",
+            EntityType.Builder.<Cuervo>of((t, l) -> new Cuervo(t, l, Cuervo.Tipo.CUERVITO), MobCategory.MONSTER).sized(0.4F, 0.4F).clientTrackingRange(10)));
+
+    // ------------------------------------------------------------------ pestaña
+    public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + M))
+            .icon(() -> new ItemStack(CAMPANA_ITEM.get()))
+            .displayItems((params, out) -> {
+                for (RegistryObject<Item> it : ITEM.values()) {
+                    out.accept(it.get());
+                }
+            }).build());
+
+    private ModRegistry() {
+    }
+
+    private static RegistryObject<Item> item(String id, java.util.function.Supplier<Item> s) {
+        RegistryObject<Item> r = ITEMS.register(id, s);
+        ITEM.put(id, r);
+        return r;
+    }
+
+    /** Un objeto del mod por su nombre (o aire si no existe). */
+    public static Item get(String id) {
+        RegistryObject<Item> r = ITEM.get(id);
+        return r == null ? net.minecraft.world.item.Items.AIR : r.get();
+    }
+
+    //#if MC >= 26.1
+    //$$ public static void register(BusGroup bus) {
+    //#else
+    public static void register(IEventBus bus) {
+    //#endif
+        ModSounds.init();
+        ITEMS.register(bus);
+        BLOCKS.register(bus);
+        ENTITIES.register(bus);
+        SOUNDS.register(bus);
+        BLOCK_ENTITIES.register(bus);
+        TABS.register(bus);
+    }
+}

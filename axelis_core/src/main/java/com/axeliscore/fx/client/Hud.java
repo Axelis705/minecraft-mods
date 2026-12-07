@@ -24,6 +24,15 @@ public final class Hud {
     private Hud() {
     }
 
+    /** ¿La interfaz está escondida (F1)? (En 26.x no se sabe desde aquí: false.) */
+    public static boolean oculto() {
+        //#if MC >= 26.1
+        //$$ return false;
+        //#else
+        return net.minecraft.client.Minecraft.getInstance().options.hideGui;
+        //#endif
+    }
+
     public static void add(Layer l) {
         LAYERS.add(l);
     }

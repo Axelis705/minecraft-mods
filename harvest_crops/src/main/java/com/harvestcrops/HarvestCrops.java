@@ -1,0 +1,181 @@
+package com.harvestcrops;
+
+import com.axeliscore.AxelisCore;
+import com.axeliscore.arma.ArmaDef;
+import com.axeliscore.data.Actions;
+import com.axeliscore.data.PlayerStore;
+import com.axeliscore.plat.Nbt;
+import com.axeliscore.plat.Net;
+import com.axeliscore.plat.Plat;
+import com.harvestcrops.arma.ArmasGranja;
+import com.harvestcrops.economia.Dinero;
+import com.harvestcrops.economia.Mejoras;
+import com.harvestcrops.granja.Granja;
+import com.harvestcrops.granja.Granjas;
+import com.harvestcrops.net.MsgGranja;
+import com.harvestcrops.registry.ModRegistry;
+import com.harvestcrops.registry.ModSounds;
+import com.mojang.logging.LogUtils;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
+//#if MC >= 26.1
+//$$ import net.minecraftforge.eventbus.api.bus.BusGroup;
+//#else
+import net.minecraftforge.eventbus.api.IEventBus;
+//#endif
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import org.slf4j.Logger;
+
+/**
+ * Harvest Crops Axelis: defiende tus cultivos de cuervos, plagas y jefes gigantes. Cada grupo pone su campana de la granja; un contador
+ * avisa cuándo llega la siguiente oleada; con el dinero de cada quien se compran armas, mejoras y torretas. Usa Axelis Core.
+ */
+@Mod(HarvestCrops.MODID)
+public class HarvestCrops {
+    public static final String MODID = "harvest_crops";
+    public static final Logger LOGGER = LogUtils.getLogger();
+    /** Canal de mensajes del mod: si cambias qué mensajes hay, sube el número. */
+    public static final Net NET = new Net(MODID, "main", 1);
+    /** Acciones de la pantalla de la campana (el servidor siempre comprueba). */
+    public static final String EMPEZAR = MODID + ":empezar", PAUSAR = MODID + ":pausar", COMPRAR = MODID + ":comprar", SACAR = MODID + ":sacar",
+            MEJORAR = MODID + ":mejorar";
+
+    public HarvestCrops(FMLJavaModLoadingContext context) {
+        AxelisCore.use(MODID);
+        //#if MC >= 26.1
+        //$$ BusGroup bus = context.getModBusGroup();
+        //$$ FMLCommonSetupEvent.getBus(bus).addListener(this::commonSetup);
+        //#else
+        IEventBus bus = context.getModEventBus();
+        bus.addListener(this::commonSetup);
+        //#endif
+        ArmasGranja.init();
+        ModRegistry.register(bus);
+        Mejoras.init();
+        PlayerStore.syncOnLogin(MODID);
+        AxelisCore.onServerTick(Granjas::tick);
+        AxelisCore.onLogin(HarvestCrops::primeraVez);
+        AxelisCore.commands(Comandos::registrar);
+        acciones();
+    }
+
+    private void commonSetup(final FMLCommonSetupEvent event) {
+        event.enqueueWork(() -> {
+            NET.register(MsgGranja.class, MsgGranja::write, MsgGranja::read, (m, p) -> Net.onClient(() -> MsgGranja.recibir(m)));
+            NET.done();
+        });
+    }
+
+    /** La primera vez: la campana y la resortera (gratis). */
+    private static void primeraVez(ServerPlayer p) {
+        CompoundTag d = PlayerStore.of(p, MODID);
+        if (!Nbt.b(d, "bienvenida")) {
+            d.putBoolean("bienvenida", true);
+            d.putBoolean("tiene_" + ArmasGranja.TIRACHINAS.id.getPath(), true);
+            PlayerStore.save(p, MODID);
+            Plat.give(p, new ItemStack(ModRegistry.CAMPANA_ITEM.get()));
+            Plat.give(p, new ItemStack(ModRegistry.get(ArmasGranja.TIRACHINAS.id.getPath())));
+            Plat.msg(p, Component.translatable(MODID + ".bienvenida"), false);
+        }
+    }
+
+    private static Granja granjaDe(ServerPlayer p, CompoundTag d) {
+        BlockPos pos = new BlockPos(Nbt.i(d, "x"), Nbt.i(d, "y"), Nbt.i(d, "z"));
+        if (p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) > 64) {
+            return null;
+        }
+        return Granjas.deCampana(p.level(), pos);
+    }
+
+    /** ¿Puede ser dueño? El que puso la campana, o cualquiera si el dueño no está conectado. */
+    private static boolean manda(ServerPlayer p, Granja g) {
+        return g.dueno == null || g.dueno.equals(p.getUUID()) || p.getServer().getPlayerList().getPlayer(g.dueno) == null || Plat.isOp(p);
+    }
+
+    private static void acciones() {
+        Actions.on(EMPEZAR, (p, d) -> {
+            Granja g = granjaDe(p, d);
+            if (g != null && manda(p, g)) {
+                Granjas.empezarTemporada((ServerLevel) p.level(), g);
+            }
+        });
+        Actions.on(PAUSAR, (p, d) -> {
+            Granja g = granjaDe(p, d);
+            if (g != null && manda(p, g)) {
+                Granjas.pausar((ServerLevel) p.level(), g);
+            }
+        });
+        Actions.on(COMPRAR, (p, d) -> comprar(p, Nbt.s(d, "arma")));
+        Actions.on(SACAR, (p, d) -> sacar(p, Nbt.s(d, "arma")));
+        Actions.on(MEJORAR, (p, d) -> mejorar(p, Nbt.s(d, "arma"), Nbt.s(d, "que")));
+    }
+
+    public static boolean tiene(ServerPlayer p, ArmaDef a) {
+        return a == ArmasGranja.TIRACHINAS || Nbt.b(Dinero.datos(p), "tiene_" + a.id.getPath());
+    }
+
+    /** Compra la siguiente arma (pide tener la anterior). */
+    public static void comprar(ServerPlayer p, String nombre) {
+        ArmaDef a = ArmasGranja.porNombre(nombre);
+        if (a == null || tiene(p, a)) {
+            return;
+        }
+        int i = ArmasGranja.indice(a);
+        if (i > 0 && !tiene(p, ArmasGranja.TODAS.get(i - 1))) {
+            Plat.msg(p, Component.translatable(MODID + ".tienda.antes"), true);
+            return;
+        }
+        int precio = ArmasGranja.PRECIOS[i];
+        if (!Dinero.pagar(p, precio)) {
+            Plat.msg(p, Component.translatable(MODID + ".tienda.falta", precio - Dinero.de(p)), true);
+            return;
+        }
+        Dinero.datos(p).putBoolean("tiene_" + a.id.getPath(), true);
+        PlayerStore.save(p, MODID);
+        Plat.give(p, new ItemStack(ModRegistry.get(a.id.getPath())));
+        p.level().playSound(null, p.getX(), p.getY(), p.getZ(), ModSounds.COMPRA.get(), SoundSource.PLAYERS, 1F, 1F);
+        LOGGER.info("HARVEST_COMPRA {} {} por {}", p.getGameProfile().getName(), a.id.getPath(), precio);
+    }
+
+    /** Saca otra vez un arma que ya es suya (si la perdió). */
+    public static void sacar(ServerPlayer p, String nombre) {
+        ArmaDef a = ArmasGranja.porNombre(nombre);
+        if (a == null || !tiene(p, a)) {
+            return;
+        }
+        for (ItemStack st : Plat.mainAndOffhand(p.getInventory())) {
+            if (st.getItem() == ModRegistry.get(a.id.getPath())) {
+                return; // ya la trae
+            }
+        }
+        Plat.give(p, new ItemStack(ModRegistry.get(a.id.getPath())));
+    }
+
+    /** Sube una mejora de un arma (daño, cargador o recarga). */
+    public static void mejorar(ServerPlayer p, String nombre, String que) {
+        ArmaDef a = ArmasGranja.porNombre(nombre);
+        if (a == null || !tiene(p, a) || !java.util.List.of(Mejoras.DE_ARMA).contains(que)) {
+            return;
+        }
+        int n = Mejoras.nivel(p, a, que);
+        if (n >= Mejoras.MAX) {
+            return;
+        }
+        int precio = Mejoras.precio(ArmasGranja.indice(a), n);
+        if (!Dinero.pagar(p, precio)) {
+            Plat.msg(p, Component.translatable(MODID + ".tienda.falta", precio - Dinero.de(p)), true);
+            return;
+        }
+        Mejoras.subir(p, a, que);
+        PlayerStore.save(p, MODID);
+        p.level().playSound(null, p.getX(), p.getY(), p.getZ(), ModSounds.COMPRA.get(), SoundSource.PLAYERS, 1F, 1.2F);
+        LOGGER.info("HARVEST_MEJORA {} {} {} -> {}", p.getGameProfile().getName(), a.id.getPath(), que, n + 1);
+    }
+}
