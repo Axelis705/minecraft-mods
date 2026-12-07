@@ -1,0 +1,2223 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.rey_cuervo.fly": {
+   "loop": true,
+   "animation_length": 0.7,
+   "bones": {
+    "wing_r": {
+     "rotation": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        44
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.175": {
+       "post": [
+        0,
+        0,
+        6
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.35": {
+       "post": [
+        0,
+        0,
+        -40
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.525": {
+       "post": [
+        0,
+        0,
+        -6
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.7": {
+       "post": [
+        0,
+        0,
+        44
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "wing_l": {
+     "rotation": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        -44
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.175": {
+       "post": [
+        0,
+        0,
+        -6
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.35": {
+       "post": [
+        0,
+        0,
+        40
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.525": {
+       "post": [
+        0,
+        0,
+        6
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.7": {
+       "post": [
+        0,
+        0,
+        -44
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "wing_r_tip": {
+     "rotation": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        -14
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.175": {
+       "post": [
+        0,
+        0,
+        20
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.35": {
+       "post": [
+        0,
+        0,
+        18
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.525": {
+       "post": [
+        0,
+        0,
+        -16
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.7": {
+       "post": [
+        0,
+        0,
+        -14
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "wing_l_tip": {
+     "rotation": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        14
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.175": {
+       "post": [
+        0,
+        0,
+        -20
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.35": {
+       "post": [
+        0,
+        0,
+        -18
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.525": {
+       "post": [
+        0,
+        0,
+        16
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.7": {
+       "post": [
+        0,
+        0,
+        14
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "body": {
+     "position": {
+      "0.0": {
+       "post": [
+        0,
+        1.4,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.175": {
+       "post": [
+        0,
+        -1.4,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.525": {
+       "post": [
+        0,
+        1.4,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.7": {
+       "post": [
+        0,
+        1.4,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "capa": {
+     "rotation": {
+      "0.0": {
+       "post": [
+        18,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.28": {
+       "post": [
+        8,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.63": {
+       "post": [
+        18,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.7": {
+       "post": [
+        18,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "capa_bajo": {
+     "rotation": {
+      "0.0": {
+       "post": [
+        26,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.035": {
+       "post": [
+        26,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.385": {
+       "post": [
+        10,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.7": {
+       "post": [
+        26,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "tail": {
+     "rotation": {
+      "0.0": {
+       "post": [
+        -6,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.35": {
+       "post": [
+        6,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.7": {
+       "post": [
+        -6,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "leg_r": {
+     "rotation": [
+      70,
+      0,
+      0
+     ]
+    },
+    "leg_l": {
+     "rotation": [
+      70,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.rey_cuervo.glide": {
+   "loop": true,
+   "animation_length": 3.0,
+   "bones": {
+    "wing_r": {
+     "rotation": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        5
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.5": {
+       "post": [
+        0,
+        0,
+        -3
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.0": {
+       "post": [
+        0,
+        0,
+        5
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "wing_l": {
+     "rotation": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        -5
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.5": {
+       "post": [
+        0,
+        0,
+        3
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.0": {
+       "post": [
+        0,
+        0,
+        -5
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "wing_r_tip": {
+     "rotation": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        8
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.5": {
+       "post": [
+        0,
+        0,
+        2
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.0": {
+       "post": [
+        0,
+        0,
+        8
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "wing_l_tip": {
+     "rotation": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        -8
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.5": {
+       "post": [
+        0,
+        0,
+        -2
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.0": {
+       "post": [
+        0,
+        0,
+        -8
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "body": {
+     "rotation": {
+      "0.0": {
+       "post": [
+        4,
+        0,
+        -6
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.5": {
+       "post": [
+        4,
+        0,
+        6
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "3.0": {
+       "post": [
+        4,
+        0,
+        -6
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "capa": {
+     "rotation": {
+      "0.0": {
+       "post": [
+        24,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.75": {
+       "post": [
+        30,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.5": {
+       "post": [
+        24,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "capa_bajo": {
+     "rotation": {
+      "0.0": {
+       "post": [
+        44,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "0.45": {
+       "post": [
+        34,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.2": {
+       "post": [
+        44,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.5": {
+       "post": [
+        44,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "leg_r": {
+     "rotation": [
+      76,
+      0,
+      0
+     ]
+    },
+    "leg_l": {
+     "rotation": [
+      76,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.rey_cuervo.idle": {
+   "loop": true,
+   "animation_length": 4.0,
+   "bones": {
+    "body": {
+     "rotation": [
+      -14,
+      0,
+      0
+     ]
+    },
+    "head": {
+     "rotation": {
+      "0.0": {
+       "post": [
+        14,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.2": {
+       "post": [
+        10,
+        30,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.4": {
+       "post": [
+        12,
+        -26,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "4.0": {
+       "post": [
+        14,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "wing_r": {
+     "rotation": [
+      0,
+      80,
+      -8
+     ]
+    },
+    "wing_l": {
+     "rotation": [
+      0,
+      -80,
+      8
+     ]
+    },
+    "wing_r_tip": {
+     "rotation": [
+      0,
+      12,
+      -4
+     ]
+    },
+    "wing_l_tip": {
+     "rotation": [
+      0,
+      -12,
+      4
+     ]
+    },
+    "capa": {
+     "rotation": {
+      "0.0": {
+       "post": [
+        -6,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.0": {
+       "post": [
+        -2,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "4.0": {
+       "post": [
+        -6,
+        0,
+        0
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "capa_bajo": {
+     "rotation": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        2
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "1.0": {
+       "post": [
+        0,
+        0,
+        -2
+       ],
+       "lerp_mode": "catmullrom"
+      },
+      "2.0": {
+       "post": [
+        0,
+        0,
+        2
+       ],
+       "lerp_mode": "catmullrom"
+      }
+     }
+    },
+    "leg_r": {
+     "rotation": [
+      14,
+      0,
+      0
+     ]
+    },
+    "leg_l": {
+     "rotation": [
+      14,
+      0,
+      0
+     ]
+    },
+    "tail": {
+     "rotation": [
+      18,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.rey_cuervo.caw": {
+   "loop": false,
+   "animation_length": 1.2,
+   "bones": {
+    "head": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.2": {
+       "vector": [
+        -34,
+        0,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.9": {
+       "vector": [
+        -28,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.2": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pico_bajo": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.18": {
+       "vector": [
+        38,
+        0,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.9": {
+       "vector": [
+        30,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.2": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "collar": {
+     "scale": {
+      "0.0": [
+       1,
+       1,
+       1
+      ],
+      "0.25": {
+       "vector": [
+        1.15,
+        1.2,
+        1.1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.0": {
+       "vector": [
+        1.1,
+        1.15,
+        1.05
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.2": [
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    "wing_r": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.3": {
+       "vector": [
+        0,
+        0,
+        25
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.2": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "wing_l": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.3": {
+       "vector": [
+        0,
+        0,
+        -25
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.2": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "sound_effects": {
+    "0.15": {
+     "effect": "harvest_crops:rey.graznido"
+    }
+   }
+  },
+  "animation.rey_cuervo.entrada": {
+   "loop": false,
+   "animation_length": 3.0,
+   "bones": {
+    "root": {
+     "position": {
+      "0.0": [
+       0,
+       30,
+       0
+      ],
+      "1.0": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "3.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "body": {
+     "rotation": {
+      "0.0": [
+       30,
+       0,
+       0
+      ],
+      "1.0": {
+       "vector": [
+        -20,
+        0,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "2.2": {
+       "vector": [
+        -24,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "3.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "wing_r": {
+     "rotation": {
+      "0.0": [
+       0,
+       60,
+       -10
+      ],
+      "1.0": {
+       "vector": [
+        0,
+        0,
+        10
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.4": {
+       "vector": [
+        0,
+        -10,
+        70
+       ],
+       "easing": "easeOutQuad"
+      },
+      "2.4": {
+       "vector": [
+        0,
+        -10,
+        64
+       ],
+       "easing": "easeInOutSine"
+      },
+      "3.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "wing_l": {
+     "rotation": {
+      "0.0": [
+       0,
+       -60,
+       10
+      ],
+      "1.0": {
+       "vector": [
+        0,
+        0,
+        -10
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.4": {
+       "vector": [
+        0,
+        10,
+        -70
+       ],
+       "easing": "easeOutQuad"
+      },
+      "2.4": {
+       "vector": [
+        0,
+        10,
+        -64
+       ],
+       "easing": "easeInOutSine"
+      },
+      "3.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "head": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "1.4": {
+       "vector": [
+        -10,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.6": {
+       "vector": [
+        -40,
+        0,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "2.6": {
+       "vector": [
+        -36,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "3.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pico_bajo": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "1.55": [
+       0,
+       0,
+       0
+      ],
+      "1.7": {
+       "vector": [
+        40,
+        0,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "2.5": {
+       "vector": [
+        34,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.8": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "capa": {
+     "rotation": {
+      "0.0": [
+       60,
+       0,
+       0
+      ],
+      "1.0": {
+       "vector": [
+        20,
+        0,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "3.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "corona": {
+     "scale": {
+      "0.0": [
+       1,
+       1,
+       1
+      ],
+      "1.5": [
+       1,
+       1,
+       1
+      ],
+      "1.65": {
+       "vector": [
+        1.3,
+        1.3,
+        1.3
+       ],
+       "easing": "easeOutQuad"
+      },
+      "2.0": [
+       1,
+       1,
+       1
+      ]
+     }
+    }
+   },
+   "sound_effects": {
+    "1.6": {
+     "effect": "harvest_crops:rey.graznido"
+    }
+   }
+  },
+  "animation.rey_cuervo.picada": {
+   "loop": false,
+   "animation_length": 1.6,
+   "bones": {
+    "body": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": {
+       "vector": [
+        -30,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.7": {
+       "vector": [
+        55,
+        0,
+        0
+       ],
+       "easing": "easeInQuad"
+      },
+      "1.3": {
+       "vector": [
+        50,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.6": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "wing_r": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": {
+       "vector": [
+        0,
+        0,
+        60
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.7": {
+       "vector": [
+        0,
+        70,
+        -10
+       ],
+       "easing": "easeInQuad"
+      },
+      "1.3": {
+       "vector": [
+        0,
+        70,
+        -10
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.6": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "wing_l": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": {
+       "vector": [
+        0,
+        0,
+        -60
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.7": {
+       "vector": [
+        0,
+        -70,
+        10
+       ],
+       "easing": "easeInQuad"
+      },
+      "1.3": {
+       "vector": [
+        0,
+        -70,
+        10
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.6": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "leg_r": {
+     "rotation": {
+      "0.0": [
+       70,
+       0,
+       0
+      ],
+      "0.9": {
+       "vector": [
+        -60,
+        0,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.3": {
+       "vector": [
+        -50,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.6": [
+       70,
+       0,
+       0
+      ]
+     }
+    },
+    "leg_l": {
+     "rotation": {
+      "0.0": [
+       70,
+       0,
+       0
+      ],
+      "0.9": {
+       "vector": [
+        -60,
+        0,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.3": {
+       "vector": [
+        -50,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.6": [
+       70,
+       0,
+       0
+      ]
+     }
+    },
+    "capa": {
+     "rotation": {
+      "0.0": [
+       10,
+       0,
+       0
+      ],
+      "0.8": {
+       "vector": [
+        70,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.6": [
+       10,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "sound_effects": {
+    "0.6": {
+     "effect": "harvest_crops:rey.picada"
+    }
+   }
+  },
+  "animation.rey_cuervo.invocar": {
+   "loop": false,
+   "animation_length": 2.0,
+   "bones": {
+    "wing_r": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.5": {
+       "vector": [
+        0,
+        0,
+        80
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.6": {
+       "vector": [
+        0,
+        0,
+        74
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "wing_l": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.5": {
+       "vector": [
+        0,
+        0,
+        -80
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.6": {
+       "vector": [
+        0,
+        0,
+        -74
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "wing_r_tip": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.5": {
+       "vector": [
+        0,
+        0,
+        30
+       ],
+       "easing": "easeOutQuad"
+      },
+      "2.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "wing_l_tip": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.5": {
+       "vector": [
+        0,
+        0,
+        -30
+       ],
+       "easing": "easeOutQuad"
+      },
+      "2.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "head": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.5": {
+       "vector": [
+        -55,
+        0,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.6": {
+       "vector": [
+        -50,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.0": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "pico_bajo": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.55": {
+       "vector": [
+        40,
+        0,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.5": {
+       "vector": [
+        35,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.8": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "corona": {
+     "scale": {
+      "0.0": [
+       1,
+       1,
+       1
+      ],
+      "0.5": {
+       "vector": [
+        1.2,
+        1.2,
+        1.2
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.6": {
+       "vector": [
+        1.15,
+        1.15,
+        1.15
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.0": [
+       1,
+       1,
+       1
+      ]
+     }
+    }
+   },
+   "sound_effects": {
+    "0.5": {
+     "effect": "harvest_crops:rey.graznido"
+    }
+   },
+   "timeline": {
+    "0.6": "invocar"
+   }
+  },
+  "animation.rey_cuervo.plumas": {
+   "loop": false,
+   "animation_length": 1.2,
+   "bones": {
+    "wing_r": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.35": {
+       "vector": [
+        0,
+        50,
+        40
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.55": {
+       "vector": [
+        0,
+        -60,
+        -10
+       ],
+       "easing": "easeInQuad"
+      },
+      "0.8": {
+       "vector": [
+        0,
+        -50,
+        -5
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.2": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "wing_l": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.35": {
+       "vector": [
+        0,
+        -50,
+        -40
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.55": {
+       "vector": [
+        0,
+        60,
+        10
+       ],
+       "easing": "easeInQuad"
+      },
+      "0.8": {
+       "vector": [
+        0,
+        50,
+        5
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.2": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "body": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.35": {
+       "vector": [
+        -15,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.55": {
+       "vector": [
+        15,
+        0,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.2": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "timeline": {
+    "0.55": "plumas"
+   }
+  },
+  "animation.rey_cuervo.tormenta": {
+   "loop": false,
+   "animation_length": 2.4,
+   "bones": {
+    "root": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": {
+       "vector": [
+        0,
+        90,
+        0
+       ],
+       "easing": "easeInQuad"
+      },
+      "2.0": [
+       0,
+       990,
+       0
+      ],
+      "2.4": {
+       "vector": [
+        0,
+        1080,
+        0
+       ],
+       "easing": "easeOutQuad"
+      }
+     }
+    },
+    "wing_r": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": {
+       "vector": [
+        0,
+        0,
+        10
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.0": [
+       0,
+       0,
+       10
+      ],
+      "2.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "wing_l": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": {
+       "vector": [
+        0,
+        0,
+        -10
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.0": [
+       0,
+       0,
+       -10
+      ],
+      "2.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "capa": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.6": {
+       "vector": [
+        80,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.0": [
+       80,
+       0,
+       0
+      ],
+      "2.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "timeline": {
+    "0.6": "tormenta"
+   }
+  },
+  "animation.rey_cuervo.robo": {
+   "loop": false,
+   "animation_length": 1.4,
+   "bones": {
+    "body": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": {
+       "vector": [
+        -35,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.0": {
+       "vector": [
+        -25,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "leg_r": {
+     "rotation": {
+      "0.0": [
+       70,
+       0,
+       0
+      ],
+      "0.4": {
+       "vector": [
+        -80,
+        0,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.7": {
+       "vector": [
+        -20,
+        0,
+        0
+       ],
+       "easing": "easeInQuad"
+      },
+      "1.4": [
+       70,
+       0,
+       0
+      ]
+     }
+    },
+    "leg_l": {
+     "rotation": {
+      "0.0": [
+       70,
+       0,
+       0
+      ],
+      "0.45": {
+       "vector": [
+        -80,
+        0,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.75": {
+       "vector": [
+        -20,
+        0,
+        0
+       ],
+       "easing": "easeInQuad"
+      },
+      "1.4": [
+       70,
+       0,
+       0
+      ]
+     }
+    },
+    "wing_r": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": {
+       "vector": [
+        0,
+        0,
+        55
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.0": {
+       "vector": [
+        0,
+        0,
+        -30
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "wing_l": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.4": {
+       "vector": [
+        0,
+        0,
+        -55
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.0": {
+       "vector": [
+        0,
+        0,
+        30
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   "timeline": {
+    "0.7": "robo"
+   }
+  },
+  "animation.rey_cuervo.hurt": {
+   "loop": false,
+   "animation_length": 0.4,
+   "bones": {
+    "body": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.08": {
+       "vector": [
+        -10,
+        0,
+        10
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    },
+    "head": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.08": {
+       "vector": [
+        -18,
+        12,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.4": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.rey_cuervo.death": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 2.4,
+   "bones": {
+    "head": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.3": {
+       "vector": [
+        -50,
+        0,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.9": {
+       "vector": [
+        -45,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.0": {
+       "vector": [
+        40,
+        0,
+        30
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.4": [
+       40,
+       0,
+       30
+      ]
+     }
+    },
+    "pico_bajo": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.3": {
+       "vector": [
+        40,
+        0,
+        0
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.0": {
+       "vector": [
+        30,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.6": [
+       10,
+       0,
+       0
+      ]
+     }
+    },
+    "wing_r": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.3": {
+       "vector": [
+        0,
+        0,
+        70
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.2": {
+       "vector": [
+        0,
+        0,
+        40
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.4": [
+       0,
+       0,
+       20
+      ]
+     }
+    },
+    "wing_l": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.3": {
+       "vector": [
+        0,
+        0,
+        -70
+       ],
+       "easing": "easeOutQuad"
+      },
+      "1.2": {
+       "vector": [
+        0,
+        0,
+        -40
+       ],
+       "easing": "easeInOutSine"
+      },
+      "2.4": [
+       0,
+       0,
+       -20
+      ]
+     }
+    },
+    "root": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "1.0": [
+       0,
+       0,
+       0
+      ],
+      "2.0": {
+       "vector": [
+        0,
+        30,
+        90
+       ],
+       "easing": "easeInQuad"
+      },
+      "2.4": [
+       0,
+       30,
+       90
+      ]
+     },
+     "position": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "1.0": [
+       0,
+       0,
+       0
+      ],
+      "2.0": {
+       "vector": [
+        0,
+        5,
+        0
+       ],
+       "easing": "easeInQuad"
+      },
+      "2.4": [
+       0,
+       5,
+       0
+      ]
+     }
+    },
+    "corona": {
+     "position": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "1.8": [
+       0,
+       0,
+       0
+      ],
+      "2.2": {
+       "vector": [
+        3,
+        -6,
+        -2
+       ],
+       "easing": "easeInQuad"
+      },
+      "2.4": [
+       3,
+       -6,
+       -2
+      ]
+     },
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "1.8": [
+       0,
+       0,
+       0
+      ],
+      "2.2": {
+       "vector": [
+        0,
+        0,
+        70
+       ],
+       "easing": "easeInQuad"
+      },
+      "2.4": [
+       0,
+       0,
+       70
+      ]
+     }
+    }
+   },
+   "sound_effects": {
+    "0.2": {
+     "effect": "harvest_crops:rey.muere"
+    }
+   }
+  }
+ }
+}

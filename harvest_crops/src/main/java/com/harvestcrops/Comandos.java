@@ -93,7 +93,7 @@ public final class Comandos {
                     int n = 0;
                     for (UUID id : new ArrayList<>(g.enemigos)) {
                         Entity e = l.getEntity(id);
-                        if (e instanceof Plaga p) {
+                        if (e instanceof net.minecraft.world.entity.LivingEntity p && e instanceof com.harvestcrops.enemigo.Enemigo) {
                             Plat.hurt(p, l.damageSources().genericKill(), 1000F);
                             n++;
                         }

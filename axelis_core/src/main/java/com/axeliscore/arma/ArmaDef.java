@@ -78,8 +78,11 @@ public final class ArmaDef {
     public int colorRastro = 0xFFE7B0;
     /** Quién puede recibir daño de esta arma (además de no ser aliado ni el que dispara). null = cualquier criatura. */
     public Predicate<Entity> blancos;
-    /** Dónde va en primera persona: {x, y, z} en bloques (normal y apuntando). */
-    public float[] enMano = {0.56F, -0.52F, -0.72F}, apuntando = {0F, -0.33F, -0.55F};
+    /**
+     * Dónde va la empuñadura (y = 0 del modelo) en primera persona: {x, y, z} en bloques desde el ojo (normal y apuntando). Para que
+     * las miras queden en el centro al apuntar: apuntando y = -(altura de la mira en píxeles × escalaMano / 16).
+     */
+    public float[] enMano = {0.3F, -0.32F, -0.62F}, apuntando = {0F, -0.2F, -0.5F};
     /**
      * Tamaño en primera persona (el modelo se hace en píxeles de Blockbench; 0.45 = como un objeto en la mano). Igual en todas las
      * versiones: el "display" de primera persona del modelo del objeto va en cero (sin giro, sin mover y escala 1).

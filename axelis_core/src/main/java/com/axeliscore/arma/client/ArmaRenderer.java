@@ -224,6 +224,9 @@ public final class ArmaRenderer {
             ps.scale(0.001F, 0.001F, 0.001F);
         }
         ps.scale(d.escalaMano, d.escalaMano, d.escalaMano);
+        // Minecraft corre el objeto medio bloque abajo (y a la izquierda y atrás) antes de dibujarlo: en y se devuelve, así la
+        // empuñadura (y = 0 del modelo) queda justo en el punto de la mano
+        ps.translate(0F, 0.5F, 0F);
         return true;
     }
 
@@ -274,10 +277,11 @@ public final class ArmaRenderer {
                 @Override
                 public net.minecraft.client.model.HumanoidModel.ArmPose getArmPose(net.minecraft.world.entity.LivingEntity e,
                         net.minecraft.world.InteractionHand hand, ItemStack st) {
-                    if (st.getItem() instanceof ArmaItem ai && ai.def().agarre != ArmaDef.Agarre.UNA_MANO) {
-                        return net.minecraft.client.model.HumanoidModel.ArmPose.CROSSBOW_HOLD;
+                    // apuntando al frente con las dos manos (el arco, como arco); así el cañón (-z del modelo) va hacia adelante
+                    if (st.getItem() instanceof ArmaItem ai && ai.def().agarre == ArmaDef.Agarre.ARCO) {
+                        return net.minecraft.client.model.HumanoidModel.ArmPose.BOW_AND_ARROW;
                     }
-                    return net.minecraft.client.model.HumanoidModel.ArmPose.ITEM;
+                    return net.minecraft.client.model.HumanoidModel.ArmPose.CROSSBOW_HOLD;
                 }
             };
         }

@@ -5,7 +5,6 @@ import com.axeliscore.data.WorldStore;
 import com.axeliscore.fx.Fx;
 import com.harvestcrops.HarvestCrops;
 import com.harvestcrops.economia.Dinero;
-import com.harvestcrops.enemigo.Plaga;
 import com.harvestcrops.net.MsgGranja;
 import com.harvestcrops.oleada.Oleadas;
 import com.harvestcrops.registry.ModSounds;
@@ -529,7 +528,7 @@ public final class Granjas {
     public static void despedir(ServerLevel l, Granja g) {
         for (UUID id : new ArrayList<>(g.enemigos)) {
             Entity e = l.getEntity(id);
-            if (e instanceof Plaga p) {
+            if (e instanceof com.harvestcrops.enemigo.Enemigo p) {
                 p.irse();
             } else if (e != null) {
                 e.discard();
@@ -544,7 +543,7 @@ public final class Granjas {
     private static void reescalar(ServerLevel l, Granja g) {
         float k = Oleadas.multVida(g);
         for (UUID id : g.enemigos) {
-            if (l.getEntity(id) instanceof Plaga p) {
+            if (l.getEntity(id) instanceof com.harvestcrops.enemigo.Enemigo p) {
                 p.escalar(k);
             }
         }
@@ -568,8 +567,8 @@ public final class Granjas {
     }
 
     /** Un enemigo de la granja murió: cuenta y le paga al que lo derrotó. */
-    public static void derrotado(ServerLevel l, Plaga e, ServerPlayer quien, int monedas) {
-        Granja g = porId(l.getServer(), e.granja());
+    public static void derrotado(ServerLevel l, Entity e, ServerPlayer quien, int monedas) {
+        Granja g = e instanceof com.harvestcrops.enemigo.Enemigo en ? porId(l.getServer(), en.granja()) : null;
         if (g != null) {
             g.enemigos.remove(e.getUUID());
             g.derrotados++;
@@ -583,7 +582,7 @@ public final class Granjas {
     public static Granja cercana(ServerPlayer p) {
         Granja mejor = null;
         double md = Double.MAX_VALUE;
-        for (Granja g : todas(p.getServer())) {
+        for (Granja g : todas(com.axeliscore.plat.Plat.server(p))) {
             if (!g.dim.equals(dim(p.level()))) {
                 continue;
             }

@@ -18,7 +18,7 @@ import java.util.UUID;
  * Un enemigo de la granja (cuervos, topos, langostas y jefes). Sabe de qué granja es, trae más vida según los jugadores de esa zona, y
  * solo le hacen daño los que juegan limpio: en creativo o espectador los golpes no cuentan. Las armas del mod solo dañan a estos.
  */
-public abstract class Plaga extends CoreMob {
+public abstract class Plaga extends CoreMob implements Enemigo {
     private UUID granja;
     /** La vida de este tipo sin escalar (para reescalar cuando llega o se va alguien). */
     protected float vidaBase = -1;
@@ -30,11 +30,13 @@ public abstract class Plaga extends CoreMob {
         this.xpReward = 0;
     }
 
+    @Override
     public UUID granja() {
         return granja;
     }
 
     /** (Servidor) Se une a una granja con este multiplicador de vida. */
+    @Override
     public void unirse(Granja g, float multVida) {
         this.granja = g.id;
         escalar(multVida);
@@ -42,6 +44,7 @@ public abstract class Plaga extends CoreMob {
     }
 
     /** (Servidor) Cambia la vida máxima (conserva la parte de vida que le queda). */
+    @Override
     public void escalar(float k) {
         var at = getAttribute(Attributes.MAX_HEALTH);
         if (at == null) {
@@ -56,6 +59,7 @@ public abstract class Plaga extends CoreMob {
     }
 
     /** (Servidor) Se va volando (se acabó la oleada o se rompió la campana). */
+    @Override
     public void irse() {
         if (yendose < 0) {
             yendose = 0;

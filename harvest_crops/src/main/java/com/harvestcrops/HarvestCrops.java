@@ -96,7 +96,7 @@ public class HarvestCrops {
 
     /** ¿Puede ser dueño? El que puso la campana, o cualquiera si el dueño no está conectado. */
     private static boolean manda(ServerPlayer p, Granja g) {
-        return g.dueno == null || g.dueno.equals(p.getUUID()) || p.getServer().getPlayerList().getPlayer(g.dueno) == null || Plat.isOp(p);
+        return g.dueno == null || g.dueno.equals(p.getUUID()) || Plat.server(p).getPlayerList().getPlayer(g.dueno) == null || Plat.isOp(p);
     }
 
     private static void acciones() {

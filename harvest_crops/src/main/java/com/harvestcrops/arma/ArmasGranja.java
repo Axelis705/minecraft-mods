@@ -6,7 +6,6 @@ import com.axeliscore.arma.ArmaDef.Recarga;
 import com.axeliscore.arma.Armas;
 import com.axeliscore.combat.ProyectilTipo;
 import com.harvestcrops.HarvestCrops;
-import com.harvestcrops.enemigo.Plaga;
 
 import java.util.List;
 
@@ -22,7 +21,7 @@ public final class ArmasGranja {
 
     /** Solo los enemigos de la granja reciben daño de estas armas. */
     private static ArmaDef base(String nombre) {
-        return new ArmaDef(M, nombre).solo(e -> e instanceof Plaga);
+        return new ArmaDef(M, nombre).solo(e -> e instanceof com.harvestcrops.enemigo.Enemigo);
     }
 
     private static String s(String n) {
@@ -97,6 +96,34 @@ public final class ArmasGranja {
             .recarga(60, Recarga.TUBO).proyectil(M + ":cohete", 1.1F).dispersion(0.8F, 0.2F).retroceso(9F, 1.5F).zoom(0.78F, false)
             .sonidos(s("lanzacohetes"), s("lanzacohetes_recarga")).fogonazo(0xFFB060).casquillos(false).rastro(0).culatazo(0.16F, 6F)
             .enMano(0.45F, -0.45F, -0.55F).apuntando(0.12F, -0.32F, -0.45F));
+
+    /**
+     * Dónde va cada una en primera persona: la altura de su mira (píxeles del modelo) y su tamaño. Al apuntar, la mira queda justo en el
+     * centro de la pantalla; sin apuntar, a la derecha y un poco más abajo.
+     */
+    private static void enMano(ArmaDef d, float mira, float escala, boolean hombro) {
+        float alto = mira * escala / 16F;
+        d.escalaMano(escala).enMano(hombro ? 0.26F : 0.3F, -alto - (hombro ? 0.1F : 0.16F), hombro ? -0.5F : -0.62F).apuntando(0F, -alto,
+                hombro ? -0.42F : -0.5F);
+    }
+
+    static {
+        enMano(TIRACHINAS, 10.0F, 0.55F, false);
+        enMano(ARCO, 9.2F, 0.45F, false);
+        enMano(BALLESTA, 5.9F, 0.45F, false);
+        enMano(PISTOLA, 7.4F, 0.55F, false);
+        enMano(REVOLVER, 7.3F, 0.5F, false);
+        enMano(ESCOPETA_DOBLE, 6.5F, 0.45F, false);
+        enMano(SUBFUSIL, 7.0F, 0.45F, false);
+        enMano(ESCOPETA_BOMBA, 6.6F, 0.45F, false);
+        enMano(RIFLE_PALANCA, 7.1F, 0.45F, false);
+        enMano(FUSIL, 7.2F, 0.45F, false);
+        enMano(FRANCOTIRADOR, 9.0F, 0.42F, false);
+        enMano(LANZAPAPAS, 7.2F, 0.42F, true);
+        enMano(LANZAGRANADAS, 10.6F, 0.45F, false);
+        enMano(AMETRALLADORA, 8.2F, 0.42F, true);
+        enMano(LANZACOHETES, 8.6F, 0.42F, true);
+    }
 
     /** Todas, en orden de desbloqueo. */
     public static final List<ArmaDef> TODAS = List.of(TIRACHINAS, ARCO, BALLESTA, PISTOLA, REVOLVER, ESCOPETA_DOBLE, SUBFUSIL, ESCOPETA_BOMBA,

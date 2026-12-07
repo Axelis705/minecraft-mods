@@ -614,7 +614,7 @@ def lanzacohetes():
         a.caja('municion', [s * 1.0 - 0.05, 5.0, -21.6], [0.1, 2.8, 2.2], m.liso(m.ACERO_CLARO))   # aletas
     a.mano('mano_der', 'arma', (0, 2.0, -2.2), rot=(-30, 8, 0))
     a.mano('mano_izq', 'arma', (0, 2.6, -9.6), rot=(-26, -24, 0), der=False)
-    a.fogonazo((0, 6.4, 16.4), 1.8)
+    a.fogonazo((0, 6.4, -19.2), 1.3)
     a.agarre = (0, 2.0, -2.2)
     return a
 

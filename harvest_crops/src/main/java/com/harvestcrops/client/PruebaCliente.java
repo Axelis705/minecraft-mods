@@ -63,15 +63,15 @@ public final class PruebaCliente {
             t.add("hud", 300, () -> t.hud(false));
             // ---------------------------------------------------------------- la granja y la campana
             t.photo("granja", 2500, () -> t.lookFrom(0.5, OY + 5, 14.5, 0.5, OY, 0.5));
-            t.photo("campana", 1500, () -> t.lookFrom(0.5, OY - 0.6, 2.6, 0.5, OY + 0.7, 0.5));
-            t.photo("campana_lado", 900, () -> t.lookFrom(2.4, OY - 0.4, 1.6, 0.5, OY + 0.7, 0.5));
+            t.photo("campana", 1500, () -> t.lookFrom(0.5, OY, 3.0, 0.5, OY + 0.7, 0.5));
+            t.photo("campana_lado", 900, () -> t.lookFrom(2.6, OY, 2.4, 0.5, OY + 0.6, 0.5));
             // ---------------------------------------------------------------- la temporada empieza: el panel con el contador
             t.add("temporada", 400, () -> {
                 t.hud(true);
                 t.cmd(M + " temporada");
             });
             t.photo("hud_calma", 2200, () -> t.lookFrom(3.5, OY, 3.5, 0.5, OY + 0.5, -4));
-            t.photo("campana_toque", 400, () -> t.lookFrom(0.5, OY - 0.6, 2.6, 0.5, OY + 0.7, 0.5));
+            t.photo("campana_toque", 400, () -> t.lookFrom(0.5, OY, 3.0, 0.5, OY + 0.7, 0.5));
             t.photo("borde_zona", 1800, () -> t.lookFrom(0.5, OY, 6.5, 0.5, OY, 12));
             // ---------------------------------------------------------------- la pantalla de la campana
             t.photo("pantalla_granja", 1400, () -> {
@@ -103,12 +103,12 @@ public final class PruebaCliente {
                 t.cmd(M + " cuervo blindado 1 -58 -5 0");
                 t.cmd(M + " cuervo cuervito 3 -58 -5 0");
             });
-            t.photo("cuervos", 1200, () -> t.lookFrom(0.5, OY + 0.6, -1.2, 0.5, OY + 2.2, -4.5));
-            t.photo("cuervo_comun", 900, () -> t.lookFrom(-2.5, OY + 0.7, -3.2, -2.5, OY + 2.3, -4.5));
-            t.photo("cuervo_ladron", 900, () -> t.lookFrom(-0.5, OY + 0.7, -3.2, -0.5, OY + 2.3, -4.5));
-            t.photo("cuervo_blindado", 900, () -> t.lookFrom(1.5, OY + 0.7, -3.2, 1.5, OY + 2.3, -4.5));
-            t.photo("cuervito", 900, () -> t.lookFrom(3.5, OY + 0.7, -3.4, 3.5, OY + 2.3, -4.5));
-            t.photo("cuervos_lado", 900, () -> t.lookFrom(-5.5, OY + 0.6, -3.0, 1.5, OY + 2.2, -4.5));
+            t.photo("cuervos", 1200, () -> t.lookFrom(0.5, OY, -0.8, 0.5, OY + 2.2, -5));
+            t.photo("cuervo_comun", 900, () -> t.lookFrom(-2.5, OY, -3.0, -2.5, OY + 2.25, -5));
+            t.photo("cuervo_ladron", 900, () -> t.lookFrom(-0.5, OY, -3.0, -0.5, OY + 2.25, -5));
+            t.photo("cuervo_blindado", 900, () -> t.lookFrom(1.5, OY, -3.0, 1.5, OY + 2.25, -5));
+            t.photo("cuervito", 900, () -> t.lookFrom(3.5, OY, -3.4, 3.5, OY + 2.2, -5));
+            t.photo("cuervos_lado", 900, () -> t.lookFrom(-6.5, OY, -2.5, 0.5, OY + 2.2, -5));
             t.add("quitar", 600, () -> t.cmd(M + " matar"));
             // ---------------------------------------------------------------- cada arma en primera persona
             t.add("con_hud", 300, () -> {
