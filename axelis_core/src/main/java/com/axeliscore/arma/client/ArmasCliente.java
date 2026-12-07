@@ -91,14 +91,18 @@ public final class ArmasCliente {
         });
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(ArmasCliente::fov);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(ArmasCliente::clic);
+        //#if MC < 1.20.5
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(ArmasCliente::mira);
+        //#endif
         //#endif
     }
 
     /** La parte del cuadro entre dos ticks (para que todo se mueva suave). */
     static float pt() {
-        //#if MC >= 1.21
+        //#if MC >= 1.21.2
         //$$ return Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(true);
+        //#elif MC >= 1.21
+        //$$ return Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(true);
         //#else
         return Minecraft.getInstance().getFrameTime();
         //#endif
@@ -128,12 +132,14 @@ public final class ArmasCliente {
         }
     }
 
+    //#if MC < 1.20.5
     /** Sin la cruz de Minecraft (se dibuja la del arma). */
     private static void mira(net.minecraftforge.client.event.RenderGuiOverlayEvent.Pre e) {
         if (e.getOverlay().id().equals(net.minecraftforge.client.gui.overlay.VanillaGuiOverlay.CROSSHAIR.id()) && enMano() != null) {
             e.setCanceled(true);
         }
     }
+    //#endif
     //#endif
 
     private static void fov(net.minecraftforge.client.event.ComputeFovModifierEvent e) {
@@ -226,7 +232,7 @@ public final class ArmasCliente {
             recargaInicio = -1;
             antesAbajo = true;
         }
-        boolean libre = mc.screen == null && !p.isSpectator();
+        boolean libre = com.axeliscore.plat.client.Screens.current() == null && !p.isSpectator();
         boolean recargando = recargando();
         float meta = libre && (mc.options.keyUse.isDown() || pruebaApuntar) && !recargando && !p.isSprinting() ? 1F : 0F;
         apunta += (meta - apunta) * 0.35F;
