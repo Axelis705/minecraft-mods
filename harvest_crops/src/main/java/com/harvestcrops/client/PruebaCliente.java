@@ -59,6 +59,8 @@ public final class PruebaCliente {
                 t.cmd(M);
                 t.cmd("execute as @p run " + M + " campo 0 -60 0 8");   // como el jugador: queda de la granja (le llegan los avisos)
                 t.cmd(M + " calma 300");
+                // Odelín llega solo a los que ya tienen granja: para las fotos de la granja todavía no (luego se le llama)
+                t.cmd("execute as @p run " + M + " historia 5");
             });
             t.add("hud", 300, () -> t.hud(false));
             // ---------------------------------------------------------------- la granja y la campana
@@ -92,7 +94,30 @@ public final class PruebaCliente {
             });
             t.photo("aviso_inventario", 1200, () -> Screens.open(new net.minecraft.client.gui.screens.inventory.InventoryScreen(Minecraft.getInstance().player)));
             t.add("cerrar_inventario", 400, Screens::close);
+            // ---------------------------------------------------------------- Odelín: llega corriendo, saluda y grita
+            t.add("odelin_llama", 300, () -> {
+                t.cmd("execute as @p run " + M + " historia 0");
+                t.lookFrom(-6.5, OY, 6.5, 0.5, OY + 1, 0.5);
+            });
+            t.add("odelin_viene", 400, () -> t.cmd("execute as @p run " + M + " odelin"));
+            t.photo("odelin_llega", 2200, () -> {
+            });
+            t.waitFor("odelin saluda", 15000, () -> Screens.current() != null);
+            t.photo("odelin_dialogo", 900, () -> {
+            });
+            t.add("odelin_cierra", 400, Screens::close);
+            t.add("odelin_cerca", 900, () -> {
+                t.cmd("tp @e[type=" + M + ":odelin] 0.5 -60 3.5 180 0");
+                t.lookFrom(0.5, OY, 6.2, 0.5, OY + 1.4, 3.5);
+            });
+            t.photo("odelin", 1200, () -> {
+            });
+            t.add("odelin_grita", 300, () -> t.cmd("execute as @p run " + M + " grito odelin.grito.atacan.1"));
+            t.photo("odelin_grito", 1500, () -> {
+            });
+            t.add("odelin_checa", 200, () -> t.check(com.harvestcrops.client.Gritos.activo(), "salió el grito de Odelín"));
             t.add("volver", 2000, () -> {
+                t.cmd("execute as @p run " + M + " historia 5");   // (que ya no salgan diálogos en las fotos que siguen)
                 t.cmd(M + " tiempo 300");
                 t.lookFrom(3.5, OY, 3.5, 0.5, OY + 0.5, -4);
             });

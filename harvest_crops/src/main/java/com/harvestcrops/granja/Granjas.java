@@ -145,6 +145,7 @@ public final class Granjas {
         contar(l, g);
         guardar(l.getServer());
         HarvestCrops.LOGGER.info("HARVEST_GRANJA nueva en {} de {}", pos, g.duenoNombre);
+        com.harvestcrops.odelin.Historia.granjaNueva(l, g, quien);
         return g;
     }
 
@@ -427,7 +428,10 @@ public final class Granjas {
             case RESUMEN -> {
                 if (--g.ticksResumen <= 0) {
                     g.estado = Granja.Estado.CALMA;
-                    g.falta = calma(g);
+                    g.falta = com.harvestcrops.odelin.Historia.calmaPrimera(g, calma(g));
+                    if (Oleadas.esJefe(g.oleada)) {
+                        com.harvestcrops.odelin.Historia.antesDelJefe(l, g);
+                    }
                     return true;
                 }
                 return false;
@@ -529,7 +533,7 @@ public final class Granjas {
         }
         g.pausada = false;
         g.estado = Granja.Estado.CALMA;
-        g.falta = calma(g);
+        g.falta = com.harvestcrops.odelin.Historia.calmaPrimera(g, calma(g));
         contar(l, g);
         avisar(l, g, Component.translatable(M + ".aviso.temporada", g.oleada), 0xA0FF90);
         sonar(l, g, ModSounds.CAMPANA.get(), 2F, 1F);
@@ -573,6 +577,7 @@ public final class Granjas {
         }
         HarvestCrops.LOGGER.info("HARVEST_OLEADA empieza {} en {} jugadores={} enemigos={} cultivos={}", g.oleada, g.pos, g.jugadoresAhora,
                 g.porSalir, g.cultivosInicio);
+        com.harvestcrops.odelin.Historia.oleadaEmpieza(l, g);
     }
 
     /** La campana se mueve (1 normal, 2 fuerte). */
@@ -584,6 +589,13 @@ public final class Granjas {
 
     /** Se acabó la oleada: ganada (se salvó algo) o perdida (se comieron todo). */
     public static void terminar(ServerLevel l, Granja g, boolean ganada) {
+        int cual = g.oleada;
+        boolean completa = ganada && g.oleada >= Oleadas.RONDAS;
+        terminar0(l, g, ganada);
+        com.harvestcrops.odelin.Historia.oleadaTermina(l, g, ganada, completa, cual);
+    }
+
+    private static void terminar0(ServerLevel l, Granja g, boolean ganada) {
         contar(l, g);
         tocar(l, g, 1);
         g.estado = Granja.Estado.RESUMEN;

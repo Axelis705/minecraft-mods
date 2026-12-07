@@ -327,6 +327,13 @@ def main():
         en[f'item.{M}.{k}'] = nen
         es[f'item.{M}.{k}.desc'] = des
         en[f'item.{M}.{k}.desc'] = den
+    import odelin_textos
+    for k, v in odelin_textos.ES.items():
+        es[f'{M}.{k}'] = v
+    for k, v in odelin_textos.EN.items():
+        en[f'{M}.{k}'] = v
+    es[f'entity.{M}.odelin'] = 'Odelín'
+    en[f'entity.{M}.odelin'] = 'Odelín'
     for k, (s_es, s_en) in SUBS.items():
         es[f'{M}.subtitle.{k}'] = s_es
         en[f'{M}.subtitle.{k}'] = s_en

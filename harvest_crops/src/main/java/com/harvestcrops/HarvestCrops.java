@@ -56,7 +56,7 @@ public class HarvestCrops {
         }
     }
     /** Canal de mensajes del mod: si cambias qué mensajes hay, sube el número. */
-    public static final Net NET = new Net(MODID, "main", 1);
+    public static final Net NET = new Net(MODID, "main", 2);
     /** Acciones de la pantalla de la campana (el servidor siempre comprueba). */
     public static final String EMPEZAR = MODID + ":empezar", PAUSAR = MODID + ":pausar", COMPRAR = MODID + ":comprar", SACAR = MODID + ":sacar",
             MEJORAR = MODID + ":mejorar", DEFENSA = MODID + ":defensa", INTERVALO = MODID + ":intervalo", AVISOS = MODID + ":avisos";
@@ -78,28 +78,42 @@ public class HarvestCrops {
         Mejoras.init();
         PlayerStore.syncOnLogin(MODID);
         AxelisCore.onServerTick(Granjas::tick);
+        AxelisCore.onServerTick(com.harvestcrops.odelin.Historia::tick);
         AxelisCore.onLogin(HarvestCrops::primeraVez);
         AxelisCore.commands(Comandos::registrar);
+        // al sembrar (para que llegue Odelín)
+        //#if MC >= 26.1
+        //$$ net.minecraftforge.event.level.BlockEvent.EntityPlaceEvent.BUS.addListener(HarvestCrops::alPoner);
+        //#else
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(HarvestCrops::alPoner);
+        //#endif
         acciones();
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             NET.register(MsgGranja.class, MsgGranja::write, MsgGranja::read, (m, p) -> Net.onClient(() -> MsgGranja.recibir(m)));
+            NET.register(com.harvestcrops.net.MsgGrito.class, com.harvestcrops.net.MsgGrito::write, com.harvestcrops.net.MsgGrito::read,
+                    (m, p) -> Net.onClient(() -> com.harvestcrops.net.MsgGrito.recibir(m)));
             NET.done();
         });
     }
 
-    /** La primera vez: la campana y la resortera (gratis). */
+    /**
+     * La primera vez: nada en las manos (todo empieza solo: al sembrar llega Odelín y da la campana y la resortera). Con
+     * {@code regalo_al_entrar} en la configuración se dan al entrar, como antes.
+     */
     private static void primeraVez(ServerPlayer p) {
         CompoundTag d = PlayerStore.of(p, MODID);
         if (!Nbt.b(d, "bienvenida")) {
             d.putBoolean("bienvenida", true);
             d.putBoolean("tiene_" + ArmasGranja.TIRACHINAS.id.getPath(), true);
             PlayerStore.save(p, MODID);
-            Plat.give(p, new ItemStack(ModRegistry.CAMPANA_ITEM.get()));
-            Plat.give(p, new ItemStack(ModRegistry.get(ArmasGranja.TIRACHINAS.id.getPath())));
-            Plat.msg(p, Component.translatable(MODID + ".bienvenida"), false);
+            if (Granjas.CFG.bool("regalo_al_entrar", false, "Dar la campana y la resortera al entrar (sin esperar a Odelín)")) {
+                Plat.give(p, new ItemStack(ModRegistry.CAMPANA_ITEM.get()));
+                Plat.give(p, new ItemStack(ModRegistry.get(ArmasGranja.TIRACHINAS.id.getPath())));
+                Plat.msg(p, Component.translatable(MODID + ".bienvenida"), false);
+            }
         }
         // versión de prueba: una vez, dinero para probar armas y torretas (también en un mundo donde ya jugabas)
         if (PRUEBA && !Nbt.b(d, "prueba_dinero")) {
@@ -107,6 +121,12 @@ public class HarvestCrops {
             Dinero.sumar(p, 3000, "prueba");
             PlayerStore.save(p, MODID);
             Plat.msg(p, Component.translatable(MODID + ".prueba.bienvenida"), false);
+        }
+    }
+
+    private static void alPoner(net.minecraftforge.event.level.BlockEvent.EntityPlaceEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && e.getLevel() instanceof ServerLevel l) {
+            com.harvestcrops.odelin.Historia.sembro(p, l, e.getPos(), e.getPlacedBlock());
         }
     }
 
@@ -193,6 +213,7 @@ public class HarvestCrops {
         Plat.give(p, new ItemStack(ModRegistry.get(a.id.getPath())));
         p.level().playSound(null, p.getX(), p.getY(), p.getZ(), ModSounds.COMPRA.get(), SoundSource.PLAYERS, 1F, 1F);
         LOGGER.info("HARVEST_COMPRA {} {} por {}", p.getGameProfile().getName(), a.id.getPath(), precio);
+        com.harvestcrops.odelin.Historia.compro(p);
     }
 
     /** Compra una defensa (torreta o espantapájaros): llega al inventario para ponerla en la granja. */

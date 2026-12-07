@@ -45,6 +45,8 @@ public final class Granja {
     /** Minutos entre oleadas que eligió la granja (0 = lo de la configuración). Y si la pausaron (entonces no empieza sola). */
     /** (No se guarda) La oleada está en pausa porque los de la granja se desconectaron. */
     public transient boolean espera;
+    /** (No se guarda) La primera calma de la historia con Odelín es corta. */
+    public transient boolean primeraVez;
     public int calmaMin;
     public boolean pausada;
     /** (No se guarda) Los chunks que la granja tiene cargados para que la oleada pase aunque nadie esté cerca. */

@@ -70,6 +70,9 @@ public class DefensaBlock extends CoreBlock implements EntityBlock {
         g.defensas.add(pos.immutable());
         Granjas.guardar(sl.getServer());
         HarvestCrops.LOGGER.info("HARVEST_DEFENSA {} en {}", tipo.id, pos);
+        if (quien instanceof ServerPlayer sp) {
+            com.harvestcrops.odelin.Historia.pusoDefensa(sp);
+        }
     }
 
     @Override

@@ -54,6 +54,27 @@ public final class Comandos {
                                 .then(Commands.argument("radio", IntegerArgumentType.integer(3, 20))
                                         .executes(c -> campo(c.getSource(), BlockPosArgument.getBlockPos(c, "pos"), IntegerArgumentType.getInteger(c,
                                                 "radio"))))))
+                // Odelín (pruebas): que llegue con el que lo pide, cambiar su paso en la historia o que grite algo
+                .then(Commands.literal("odelin").requires(Plat::isOp).executes(c -> {
+                    com.harvestcrops.odelin.Historia.llamar(c.getSource().getPlayerOrException());
+                    return 1;
+                }))
+                .then(Commands.literal("historia").requires(Plat::isOp).then(Commands.argument("paso", IntegerArgumentType.integer(0, 7)).executes(c -> {
+                    var p = c.getSource().getPlayerOrException();
+                    com.harvestcrops.economia.Dinero.datos(p).putInt("historia", IntegerArgumentType.getInteger(c, "paso"));
+                    if (IntegerArgumentType.getInteger(c, "paso") == 0) {
+                        com.harvestcrops.economia.Dinero.datos(p).remove("odelin_viene");
+                        com.harvestcrops.economia.Dinero.datos(p).remove("sembrados");
+                    }
+                    com.axeliscore.data.PlayerStore.save(p, M);
+                    return 1;
+                })))
+                .then(Commands.literal("grito").requires(Plat::isOp).then(Commands.argument("clave", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .executes(c -> {
+                            HarvestCrops.NET.toPlayer(c.getSource().getPlayerOrException(), new com.harvestcrops.net.MsgGrito(M + "."
+                                    + com.mojang.brigadier.arguments.StringArgumentType.getString(c, "clave"), ""));
+                            return 1;
+                        })))
                 .then(Commands.literal("temporada").requires(Plat::isOp).executes(c -> conGranja(c.getSource(), (l, g) -> {
                     Granjas.empezarTemporada(l, g);
                     return 1;
