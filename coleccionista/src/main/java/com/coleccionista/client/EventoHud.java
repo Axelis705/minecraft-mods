@@ -207,7 +207,10 @@ public final class EventoHud {
         }
         int anchoTexto = Math.max((int) (f.width(num) * 1.3F), (int) (f.width(nombre) * escNombre));
         int ancho = Math.min(max, Math.max(128, Math.max(tx - x + anchoTexto + 10, Math.max(f.width(l2) + 30, f.width(l3) + 20))));
-        int alto = l3.isEmpty() ? 58 : 70;
+        // (7-dic) si la tarjeta no puede ser más ancha (no debe llegar a la placa del centro), el renglón del estado se parte en dos
+        int l2x = vivo ? x + 21 : x + 9;
+        List<String> l2s = partir(f, l2, x + ancho - 6 - l2x, 2);
+        int alto = (l3.isEmpty() ? 58 : 70) + 11 * (l2s.size() - 1);
         fondo(g, x, y, ancho, alto, acento);
         tarjetaDer = x + ancho;
         tarjetaAbajo = y + alto;
@@ -231,12 +234,12 @@ public final class EventoHud {
         g.fill(x + 8, ly - 3, x + ancho - 8, ly - 2, Ui.alpha(PORCELANA, 0.16F));
         if (vivo) {
             corazon(g, f, x + 12, ly + 4);
-            g.drawString(f, l2, x + 21, ly, 0xFFB8ACA6, false);
-        } else {
-            g.drawString(f, l2, x + 9, ly, FANTASMA, false);
+        }
+        for (int i = 0; i < l2s.size(); i++) {
+            g.drawString(f, l2s.get(i), l2x, ly + 11 * i, vivo ? 0xFFB8ACA6 : FANTASMA, false);
         }
         if (!l3.isEmpty()) {
-            g.drawString(f, l3, x + 9, ly + 12, 0xFF8FD8E8, false);
+            g.drawString(f, l3, x + 9, ly + 12 + 11 * (l2s.size() - 1), 0xFF8FD8E8, false);
         }
     }
 
@@ -323,6 +326,36 @@ public final class EventoHud {
     }
 
     /** Texto alineado a la izquierda en (x, y) con escala. */
+    /** Parte {@code s} en renglones de hasta {@code max} de ancho (por palabras), a lo mucho {@code renglones}; lo que sobre se corta con "…". */
+    static List<String> partir(Font f, String s, int max, int renglones) {
+        List<String> r = new java.util.ArrayList<>();
+        String resto = s;
+        while (!resto.isEmpty() && r.size() < renglones) {
+            if (f.width(resto) <= max) {
+                r.add(resto);
+                return r;
+            }
+            if (r.size() == renglones - 1) {
+                r.add(f.plainSubstrByWidth(resto, Math.max(10, max - f.width("…"))) + "…");
+                return r;
+            }
+            String cabe = f.plainSubstrByWidth(resto, max);
+            int sp = cabe.lastIndexOf(' ');
+            if (sp > 0) {
+                cabe = cabe.substring(0, sp);
+            }
+            if (cabe.isEmpty()) {
+                cabe = resto.substring(0, 1);
+            }
+            r.add(cabe);
+            resto = resto.substring(cabe.length()).stripLeading();
+        }
+        if (r.isEmpty()) {
+            r.add(s);
+        }
+        return r;
+    }
+
     private static void izq(G g, Font f, String s, int x, int y, float escala, int color, boolean sombra) {
         g.push();
         g.translate(x, y, 0);

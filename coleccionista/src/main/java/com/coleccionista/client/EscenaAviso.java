@@ -69,7 +69,13 @@ public final class EscenaAviso {
 
     /** ¿Se está viendo la escena de pantalla completa del propio eliminado? (el HUD se esconde mientras) */
     public static boolean pantallaCompleta() {
-        return propia != null;
+        // (7-dic) por tiempo: si el HUD está escondido (F1) no se dibuja y la escena no se quitaba sola
+        Aviso a = propia;
+        if (a != null && (System.currentTimeMillis() - a.inicio[0]) / 1000F > a.dur) {
+            propia = null;
+            return false;
+        }
+        return a != null;
     }
 
     private static void render(G g, int w, int h) {
