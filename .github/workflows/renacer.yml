@@ -84,6 +84,8 @@ jobs:
           mkdir -p run
           echo "eula=true" > run/eula.txt
           cp ci_server.properties run/server.properties
+          # mundo plano para las fotos (1.16.5 avisa "Not a registry ops" y usa el plano de siempre: pasto en y=3)
+          echo "level-type=flat" >> run/server.properties
           python3 - <<'PY'
           import hashlib, json, uuid
           u = uuid.UUID(bytes=hashlib.md5(b"OfflinePlayer:Dev").digest(), version=3)
