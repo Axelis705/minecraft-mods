@@ -499,7 +499,7 @@ public final class Granjas {
         if (!si) {
             if (!g.forzados.isEmpty()) {
                 for (long c : g.forzados) {
-                    l.setChunkForced(net.minecraft.world.level.ChunkPos.getX(c), net.minecraft.world.level.ChunkPos.getZ(c), false);
+                    l.setChunkForced((int) c, (int) (c >>> 32), false);
                 }
                 g.forzados.clear();
             }
@@ -514,7 +514,7 @@ public final class Granjas {
         for (int x = x0; x <= x1; x++) {
             for (int z = z0; z <= z1; z++) {
                 l.setChunkForced(x, z, true);
-                g.forzados.add(net.minecraft.world.level.ChunkPos.asLong(x, z));
+                g.forzados.add((x & 0xFFFFFFFFL) | (long) z << 32); // (x, z) del chunk en un long
             }
         }
     }
