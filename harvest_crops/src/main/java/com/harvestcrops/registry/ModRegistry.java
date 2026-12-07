@@ -95,7 +95,7 @@ public final class ModRegistry {
             () -> Reg.entity(M, "rey_cuervo", EntityType.Builder.<com.harvestcrops.enemigo.ReyCuervo>of(com.harvestcrops.enemigo.ReyCuervo::new,
                     MobCategory.MONSTER).sized(2.2F, 1.8F).clientTrackingRange(16)));
 
-    /** Odelín, el granjero miedoso que guía la historia. */
+    /** Odelín, la granjera joven y miedosa que guía la historia. */
     public static final RegistryObject<EntityType<com.harvestcrops.odelin.Odelin>> ODELIN = ENTITIES.register("odelin",
             () -> Reg.entity(M, "odelin", EntityType.Builder.<com.harvestcrops.odelin.Odelin>of(com.harvestcrops.odelin.Odelin::new,
                     MobCategory.CREATURE).sized(0.6F, 1.8F).clientTrackingRange(10)));

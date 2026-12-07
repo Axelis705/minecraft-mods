@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""La piel de Odelín (64x64, formato de jugador, con las casillas de expresiones del Core): granjero viejito y miedoso, piel quemada por
-el sol, bigote canoso y cejas pobladas, gorra de paja con visera, paliacate rojo, camisa de cuadros verde y overol de mezclilla con
-tirantes, bolsa con un lápiz y botas de trabajo.
+"""La piel de Odelín (64x64, formato de jugador, con las casillas de expresiones del Core): granjera joven y miedosa, pelo cobrizo largo
+con fleco, pecas, gorra de paja con visera y cinta roja, paliacate rojo, camisa de cuadros verde y overol de mezclilla con tirantes,
+bolsa con un lápiz y botas de trabajo.
 
 Uso: python3 harvest_crops/herramientas/odelin.py"""
 import os
@@ -13,8 +13,8 @@ from pieles import persona, sh  # noqa: E402
 
 SALIDA = os.path.join(AQUI, '..', 'src', 'main', 'resources', 'assets', 'harvest_crops', 'textures', 'entity', 'odelin.png')
 
-PIEL = (206, 148, 104)
-CANAS = (214, 210, 202)
+PIEL = (232, 182, 142)
+PELO = (168, 80, 38)
 CUADRO_A, CUADRO_B, CUADRO_C = (62, 120, 70), (34, 74, 44), (200, 196, 160)
 MEZCLILLA, MEZCLILLA_OSC = (66, 98, 150), (44, 66, 106)
 PAJA, PAJA_OSC = (222, 190, 112), (176, 140, 70)
@@ -28,32 +28,18 @@ def cuadros(x, y):
 
 
 def main():
-    s = persona(1701, dict(piel=2, pelo=CANAS, ojos=(70, 50, 34), ropa=CUADRO_A, ropa2=MEZCLILLA, pantalon=MEZCLILLA, zapatos=(92, 62, 38),
-                           gorro=PAJA, visera=True, manga=8, cinturon=MEZCLILLA_OSC))
+    s = persona(1701, dict(piel=1, pelo=PELO, ojos=(64, 120, 70), ropa=CUADRO_A, ropa2=MEZCLILLA, pantalon=MEZCLILLA, zapatos=(92, 62, 38),
+                           gorro=PAJA, visera=True, manga=8, cinturon=MEZCLILLA_OSC, largo=True, flequillo=True))
     im = s.im
     px = s.px
-    # ---- la cara: piel quemada, cejotas, nariz roja de sol y bigote canoso
-    for y in range(8):
-        for x in range(8):
-            c = im.getpixel((8 + x, 8 + y))
-            if c[:3] == sh(c, 1)[:3] and abs(c[0] - 200) < 30 and abs(c[1] - 150) < 30:
-                px(8 + x, 8 + y, PIEL, 4)
-    for x in (1, 2, 5, 6):
-        px(8 + x, 8 + 3, sh(CANAS, 0.95), 3)
-    px(8 + 0, 8 + 3, sh(CANAS, 0.9), 3)
-    px(8 + 7, 8 + 3, sh(CANAS, 0.9), 3)
-    for x in (3, 4):
-        px(8 + x, 8 + 5, (214, 120, 96), 3)          # nariz roja de sol
-    for x in range(1, 7):
-        px(8 + x, 8 + 6, sh(CANAS, 0.92 if x in (1, 6) else 1.0), 3)   # bigote
-    px(8 + 3, 8 + 7, (120, 70, 56), 0)
-    px(8 + 4, 8 + 7, (120, 70, 56), 0)
-    # expresiones con bigote: la boca abierta y la sonrisa van debajo del bigote
-    for (u, cols) in ((24, [(60, 24, 28)] * 2), (56, [(240, 240, 236)] * 2)):
-        for x in range(1, 7):
-            px(u + x, 6, sh(CANAS, 1.0), 0)
-        px(u + 3, 7, cols[0], 0)
-        px(u + 4, 7, cols[1], 0)
+    # ---- la cara: pecas, pestañas y labios
+    for (x, y) in ((1, 5), (2, 5), (5, 5), (6, 5), (0, 5), (7, 5)):
+        if 0 < x < 7:
+            px(8 + x, 8 + y, (206, 140, 100), 2)          # pecas
+    for x in (1, 6):
+        px(8 + x, 8 + 3, (110, 52, 26), 2)                 # pestañas (las orillas de las cejas)
+    px(8 + 3, 8 + 6, (200, 104, 100), 0)                   # labios
+    px(8 + 4, 8 + 6, (200, 104, 100), 0)
     # ---- la gorra de paja (capa de sombrero): tejido y una cinta roja
     for y in range(8):
         for x in range(8):

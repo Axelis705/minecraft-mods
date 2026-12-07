@@ -25,7 +25,7 @@ import net.minecraft.world.phys.Vec3;
 import java.util.UUID;
 
 /**
- * Odelín, el granjero miedoso: llega corriendo la primera vez que alguien siembra (o ya tiene campana), le explica lo de los cuervos y le
+ * Odelín, la granjera joven y miedosa: llega corriendo la primera vez que alguien siembra (o ya tiene campana), le explica lo de los cuervos y le
  * da la campana y la resortera. Después vive junto a la campana: en la calma pasea y platica, en las oleadas se esconde detrás de la
  * campana y grita consejos (y "¡ay, mamá!"), y cuando ganan hace fiesta. Lo que dice y regala lo lleva {@link Historia}.
  */

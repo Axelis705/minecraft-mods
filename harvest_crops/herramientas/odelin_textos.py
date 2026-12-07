@@ -9,15 +9,15 @@ ES = {
     'odelin.r.quien': '¿Y usted quién es?',
     'odelin.si_cuervos': 'Sembró en tierra de cuervos. Grandes. Muchos. Con hambre. Huelen la siembra desde lejos... y ya vienen para acá. '
                          'Yo perdí tres cosechas y un sombrero.',
-    'odelin.soy': 'Me llamo Odelín, granjero de toda la vida. Valiente no soy, pero de cuervos sé mucho: vienen por la siembra y ya olieron '
-                  'la suya.',
+    'odelin.soy': 'Me llamo Odelín, soy granjera desde chiquita. Valiente no soy, pero de cuervos sé mucho: vienen por la siembra y ya '
+                  'olieron la suya.',
     'odelin.r.y_ahora': '¿Y ahora qué hago?',
     'odelin.campana': 'Tenga: la campana de mi abuelo. Póngala a la orilla de sus cultivos, mirando hacia ellos: la zona queda enfrente. '
                       'Cuando suene, ¡vienen los cuervos! Y esta resortera... yo no la uso, me da nervios.',
     'odelin.r.va': '¡Va!',
     'odelin.r.miedo': '¿Y usted me va a ayudar?',
-    'odelin.ya_tiene': '¡Ah, caray! ¡Ya tiene campana! Me presento: soy Odelín, su vecino. Los cuervos de por aquí son bravos... yo me quedo '
-                       'cerca, escondido. Digo, vigilando.',
+    'odelin.ya_tiene': '¡Ah, caray! ¡Ya tiene campana! Me presento: soy Odelín, su vecina. Los cuervos de por aquí son bravos... yo me quedo '
+                       'cerca, escondida. Digo, vigilando.',
     'odelin.r.gracias': 'Gracias, Odelín',
     'odelin.primera': '¡LO LOGRAMOOOS! Bueno, lo logró usted. Yo le eché porras. Tome estas monedas que tenía guardadas: vaya a la campana y '
                       'cómprese un arma mejor. El arco está bonito.',
@@ -71,7 +71,7 @@ ES = {
     'odelin.grito.consejo.4': '¡Los del casco aguantan más, dele varias veces!',
     'odelin.grito.consejo.5': '¡Túmbelos antes de que bajen a comer!',
     'odelin.grito.consejo.6': '¡Los chiquitos vienen en bola, no se confíe!',
-    'odelin.grito.consejo.7': '¡Muévase, muévase! ¡Yo aquí sigo... escondido!',
+    'odelin.grito.consejo.7': '¡Muévase, muévase! ¡Yo aquí sigo... escondida!',
     'odelin.grito.consejo.8': '¡Con las monedas compre armas mejores en la campana!',
     'odelin.grito.quedan_pocos': '¡Se están acabando los cultivos! ¡Ánimo, que ya casi!',
     'odelin.grito.perdimos': 'Se comieron todo... No pasa nada, vecino. Bueno, sí pasó. Pero volvemos a sembrar.',
@@ -79,7 +79,7 @@ ES = {
     'odelin.grito.ganamos.2': '¡Eso! ¡Ya se fueron!',
     'odelin.grito.ganamos.3': '¡Así se defiende una milpa!',
     'odelin.grito.ganamos.4': '¡Ni una zanahoria menos! Bueno, unas cuantas.',
-    'odelin.grito.compro': '¡Uy, qué arma! Ya me siento más seguro... tantito. Tome, un espantapájaros: póngalo en la granja.',
+    'odelin.grito.compro': '¡Uy, qué arma! Ya me siento más segura... tantito. Tome, un espantapájaros: póngalo en la granja.',
     'odelin.grito.defensa': '¡Qué feo quedó! Perfecto: así no se acercan. Ya sabe todo lo que yo sé. Que es poquito.',
     'odelin.grito.antes_rey': 'Oiga... la que sigue es la oleada 5. Dicen que viene EL REY. Le dejé pan. Yo voy a revisar algo... lejos.',
     'odelin.grito.antes_final': 'La oleada 10... la última. Ahora sí viene lo peor. Le dejé pan. ¡Usted puede!',
@@ -93,7 +93,7 @@ EN = {
     'odelin.r.quien': 'And who are you?',
     'odelin.si_cuervos': 'You planted in crow country. Big ones. Lots of them. Hungry. They smell crops from miles away... and they are on '
                          'their way. I lost three harvests and a hat.',
-    'odelin.soy': 'Name is Odelín, farmer all my life. Not brave, but I know crows: they come for the crops, and they already smelled yours.',
+    'odelin.soy': 'Name is Odelín, farmer since I was little. Not brave, but I know crows: they come for the crops, and they already smelled yours.',
     'odelin.r.y_ahora': 'So what do I do?',
     'odelin.campana': "Here: my grandpa's bell. Put it at the edge of your crops, facing them: the zone is in front of it. When it rings, "
                       "the crows are coming! And this slingshot... I don't use it, it makes me nervous.",
