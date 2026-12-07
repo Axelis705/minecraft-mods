@@ -474,8 +474,11 @@ def main():
     evento('compra', [compra()], 'compra')
     evento('victoria', [victoria()], 'victoria')
     evento('derrota', [derrota()], 'derrota')
-    with open(os.path.join(OUT, '..', 'sounds.json'), 'w', encoding='utf-8') as fh:
-        json.dump(REGISTRO, fh, indent=1, ensure_ascii=False)
+    ruta = os.path.join(OUT, '..', 'sounds.json')
+    todo = json.load(open(ruta, encoding='utf-8')) if os.path.exists(ruta) else {}
+    todo.update(REGISTRO)      # lo de otros generadores (la música de los jefes) se queda
+    with open(ruta, 'w', encoding='utf-8') as fh:
+        json.dump(todo, fh, indent=1, ensure_ascii=False)
     print(len(REGISTRO), 'sonidos')
 
 

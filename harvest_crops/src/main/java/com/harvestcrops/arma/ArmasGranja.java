@@ -102,9 +102,14 @@ public final class ArmasGranja {
      * centro de la pantalla; sin apuntar, a la derecha y un poco más abajo.
      */
     private static void enMano(ArmaDef d, float mira, float escala, boolean hombro) {
+        enMano(d, mira, escala, hombro, 0F);
+    }
+
+    /** {@code lado}: cuánto se corre a la derecha al apuntar (para mirar por una mira que va de lado, como la del lanzacohetes). */
+    private static void enMano(ArmaDef d, float mira, float escala, boolean hombro, float lado) {
         float alto = mira * escala / 16F;
-        d.escalaMano(escala).enMano(hombro ? 0.26F : 0.3F, -alto - (hombro ? 0.1F : 0.16F), hombro ? -0.5F : -0.62F).apuntando(0F, -alto,
-                hombro ? -0.42F : -0.5F);
+        d.escalaMano(escala).enMano(hombro ? 0.22F : 0.26F, -alto - (hombro ? 0.07F : 0.1F), hombro ? -0.7F : -0.6F).apuntando(lado, -alto,
+                hombro ? -0.62F : -0.5F);
     }
 
     static {
@@ -122,7 +127,7 @@ public final class ArmasGranja {
         enMano(LANZAPAPAS, 7.2F, 0.42F, true);
         enMano(LANZAGRANADAS, 10.6F, 0.45F, false);
         enMano(AMETRALLADORA, 8.2F, 0.42F, true);
-        enMano(LANZACOHETES, 8.6F, 0.42F, true);
+        enMano(LANZACOHETES, 7.9F, 0.42F, true, 0.065F);
     }
 
     /** Todas, en orden de desbloqueo. */

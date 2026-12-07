@@ -129,6 +129,11 @@ ES = {
     'entity.' + M + '.cuervo_ladron': 'Cuervo ladrón',
     'entity.' + M + '.cuervo_blindado': 'Cuervo blindado',
     'entity.' + M + '.cuervito': 'Cuervito',
+    'entity.' + M + '.rey_cuervo': 'El Rey Cuervo',
+    M + '.rey.fase2': '¡El Rey está furioso!',
+    M + '.rey.fase2_sub': 'Sus plumas ahora giran como tormenta',
+    M + '.rey.fase3': '¡Último vuelo!',
+    M + '.rey.fase3_sub': 'La corona arde: ¡no lo dejes escapar!',
 }
 EN = {
     'itemGroup.' + M: 'Harvest Crops Axelis',
@@ -220,6 +225,11 @@ EN = {
     'entity.' + M + '.cuervo_ladron': 'Thief Crow',
     'entity.' + M + '.cuervo_blindado': 'Armored Crow',
     'entity.' + M + '.cuervito': 'Crowling',
+    'entity.' + M + '.rey_cuervo': 'The Crow King',
+    M + '.rey.fase2': 'The King is furious!',
+    M + '.rey.fase2_sub': 'His feathers now spin like a storm',
+    M + '.rey.fase3': 'Last flight!',
+    M + '.rey.fase3_sub': 'The crown is burning: don\'t let him escape!',
 }
 
 SUBS = {
@@ -236,6 +246,8 @@ SUBS = {
     'bandada': ('¡Bandada!', 'Flock arrives'), 'bandada_lejos': ('Bandada a lo lejos', 'Distant flock'), 'campana': ('Campana', 'Bell rings'),
     'cuenta': ('Cuenta regresiva', 'Countdown'), 'monedas': ('Monedas', 'Coins'), 'compra': ('Compra', 'Purchase'),
     'victoria': ('¡Oleada superada!', 'Wave cleared'), 'derrota': ('Cosecha perdida', 'Harvest lost'),
+    'rey': ('El Rey Cuervo grazna', 'Crow King caws'), 'rey_picada': ('El Rey se lanza en picada', 'Crow King dives'),
+    'rey_muere': ('El Rey Cuervo cae', 'Crow King falls'),
 }
 
 

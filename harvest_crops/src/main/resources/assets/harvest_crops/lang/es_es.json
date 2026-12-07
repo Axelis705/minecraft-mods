@@ -85,6 +85,11 @@
   "entity.harvest_crops.cuervo_ladron": "Cuervo ladrón",
   "entity.harvest_crops.cuervo_blindado": "Cuervo blindado",
   "entity.harvest_crops.cuervito": "Cuervito",
+  "entity.harvest_crops.rey_cuervo": "El Rey Cuervo",
+  "harvest_crops.rey.fase2": "¡El Rey está furioso!",
+  "harvest_crops.rey.fase2_sub": "Sus plumas ahora giran como tormenta",
+  "harvest_crops.rey.fase3": "¡Último vuelo!",
+  "harvest_crops.rey.fase3_sub": "La corona arde: ¡no lo dejes escapar!",
   "item.harvest_crops.tirachinas": "Resortera",
   "item.harvest_crops.tirachinas.desc": "Horqueta de roble y liga roja. Gratis, silenciosa y más útil de lo que parece.",
   "item.harvest_crops.arco": "Arco recurvo",
@@ -151,5 +156,8 @@
   "harvest_crops.subtitle.monedas": "Monedas",
   "harvest_crops.subtitle.compra": "Compra",
   "harvest_crops.subtitle.victoria": "¡Oleada superada!",
-  "harvest_crops.subtitle.derrota": "Cosecha perdida"
+  "harvest_crops.subtitle.derrota": "Cosecha perdida",
+  "harvest_crops.subtitle.rey": "El Rey Cuervo grazna",
+  "harvest_crops.subtitle.rey_picada": "El Rey se lanza en picada",
+  "harvest_crops.subtitle.rey_muere": "El Rey Cuervo cae"
 }

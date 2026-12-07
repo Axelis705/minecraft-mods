@@ -127,6 +127,10 @@ public final class Comandos {
                                 .then(Commands.argument("quieto_mirando", IntegerArgumentType.integer(0, 359))
                                         .executes(c -> cuervo(c.getSource(), StringArgumentType.getString(c, "tipo"), BlockPosArgument.getBlockPos(c, "pos"),
                                                 IntegerArgumentType.getInteger(c, "quieto_mirando")))))))
+                .then(Commands.literal("jefe").requires(Plat::isOp)
+                        .executes(c -> jefe(c.getSource(), -1))
+                        .then(Commands.argument("quieto_mirando", IntegerArgumentType.integer(0, 359))
+                                .executes(c -> jefe(c.getSource(), IntegerArgumentType.getInteger(c, "quieto_mirando")))))
                 .then(Commands.literal("dinero").requires(Plat::isOp)
                         .then(Commands.argument("cuanto", IntegerArgumentType.integer(-1000000, 1000000))
                                 .executes(c -> dinero(c.getSource().getPlayerOrException(), IntegerArgumentType.getInteger(c, "cuanto")))
@@ -194,6 +198,32 @@ public final class Comandos {
                 e.setYHeadRot(quieto);
                 e.setYBodyRot(quieto);
             }
+            return 1;
+        });
+    }
+
+    /** El Rey Cuervo sobre la granja más cercana. {@code quieto} >= 0: se queda en el aire mirando hacia esos grados (fotos). */
+    private static int jefe(CommandSourceStack src, int quieto) {
+        return conGranja(src, (l, g) -> {
+            if (g.estado != Granja.Estado.OLEADA) {
+                g.estado = Granja.Estado.OLEADA;
+                g.cultivosInicio = g.cultivos.size();
+                g.ticksOleada = 0;
+            }
+            com.harvestcrops.enemigo.ReyCuervo r = Plat.create(ModRegistry.REY_CUERVO.get(), l);
+            if (r == null) {
+                return 0;
+            }
+            r.moveTo(g.pos.getX() + 0.5, g.pos.getY() + 6, g.pos.getZ() - 6.5, quieto >= 0 ? quieto : 0, 0);
+            r.unirse(g, Oleadas.multVida(g));
+            if (quieto >= 0) {
+                r.setNoAi(true);
+                r.setYHeadRot(quieto);
+                r.setYBodyRot(quieto);
+            }
+            l.addFreshEntity(r);
+            g.enemigos.add(r.getUUID());
+            HarvestCrops.LOGGER.info("HARVEST_JEFE rey_cuervo llega a {}", g.pos);
             return 1;
         });
     }

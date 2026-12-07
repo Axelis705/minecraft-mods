@@ -12,10 +12,12 @@ harvest_crops estado
 harvest_crops oleada 5
 #expect HARVEST_OLEADA empieza 5
 #pausa 5
+#expect HARVEST_JEFE rey_cuervo llega
 harvest_crops estado
 #expect estado=OLEADA oleada=5
 harvest_crops matar
 #expect HARVEST_PRUEBA matados
+#expect HARVEST_JEFE rey_cuervo derrotado
 #pausa 3
 #expect HARVEST_FIN ganada=true oleada=5
 harvest_crops estado

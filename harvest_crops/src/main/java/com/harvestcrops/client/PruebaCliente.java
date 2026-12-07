@@ -103,13 +103,29 @@ public final class PruebaCliente {
                 t.cmd(M + " cuervo blindado 1 -58 -5 0");
                 t.cmd(M + " cuervo cuervito 3 -58 -5 0");
             });
-            t.photo("cuervos", 1200, () -> t.lookFrom(0.5, OY, -0.8, 0.5, OY + 2.2, -5));
-            t.photo("cuervo_comun", 900, () -> t.lookFrom(-2.5, OY, -3.0, -2.5, OY + 2.25, -5));
-            t.photo("cuervo_ladron", 900, () -> t.lookFrom(-0.5, OY, -3.0, -0.5, OY + 2.25, -5));
-            t.photo("cuervo_blindado", 900, () -> t.lookFrom(1.5, OY, -3.0, 1.5, OY + 2.25, -5));
-            t.photo("cuervito", 900, () -> t.lookFrom(3.5, OY, -3.4, 3.5, OY + 2.2, -5));
+            t.photo("cuervos", 1200, () -> t.lookFrom(0.5, OY, 1.5, 0.5, OY + 2.3, -4.5));
+            t.photo("cuervo_comun", 900, () -> t.lookFrom(-2.5, OY, -1.0, -2.5, OY + 2.4, -4.5));
+            t.photo("cuervo_ladron", 900, () -> t.lookFrom(-0.5, OY, -1.0, -0.5, OY + 2.4, -4.5));
+            t.photo("cuervo_blindado", 900, () -> t.lookFrom(1.5, OY, -1.0, 1.5, OY + 2.4, -4.5));
+            t.photo("cuervito", 900, () -> t.lookFrom(3.5, OY, -1.6, 3.5, OY + 2.3, -4.5));
             t.photo("cuervos_lado", 900, () -> t.lookFrom(-6.5, OY, -2.5, 0.5, OY + 2.2, -5));
             t.add("quitar", 600, () -> t.cmd(M + " matar"));
+            // ---------------------------------------------------------------- el Rey Cuervo (quieto para la foto y luego peleando)
+            t.add("rey", 1500, () -> t.cmd(M + " jefe 0"));
+            t.photo("rey_cuervo", 1500, () -> t.lookFrom(0.5, OY, 2.5, 0.5, OY + 6.8, -6.5));
+            t.photo("rey_cuervo_lado", 900, () -> t.lookFrom(-7.5, OY, -2.5, 0.5, OY + 6.8, -6.5));
+            t.add("rey_quitar", 900, () -> t.cmd(M + " matar"));
+            t.add("rey_pelea", 3500, () -> {
+                t.hud(true);
+                t.cmd(M + " jefe");
+                t.lookFrom(0.5, OY, 6.5, 0.5, OY + 5, -4);
+            });
+            t.photo("rey_pelea", 2500, () -> {
+            });
+            t.photo("rey_pelea_2", 3000, () -> {
+            });
+            t.add("rey_fin", 1500, () -> t.cmd(M + " matar"));
+            t.add("sin_hud_otra_vez", 300, () -> t.hud(false));
             // ---------------------------------------------------------------- cada arma en primera persona
             t.add("con_hud", 300, () -> {
                 t.hud(true);

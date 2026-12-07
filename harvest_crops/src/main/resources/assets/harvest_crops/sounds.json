@@ -339,5 +339,48 @@
    "harvest_crops:derrota"
   ],
   "subtitle": "harvest_crops.subtitle.derrota"
+ },
+ "musica.rey_1": {
+  "sounds": [
+   {
+    "name": "harvest_crops:musica/rey_1",
+    "stream": true
+   }
+  ]
+ },
+ "musica.rey_2": {
+  "sounds": [
+   {
+    "name": "harvest_crops:musica/rey_2",
+    "stream": true
+   }
+  ]
+ },
+ "musica.rey_3": {
+  "sounds": [
+   {
+    "name": "harvest_crops:musica/rey_3",
+    "stream": true
+   }
+  ]
+ },
+ "rey.graznido": {
+  "sounds": [
+   "harvest_crops:rey/graznido_1",
+   "harvest_crops:rey/graznido_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.rey"
+ },
+ "rey.picada": {
+  "sounds": [
+   "harvest_crops:rey/picada"
+  ],
+  "subtitle": "harvest_crops.subtitle.rey_picada"
+ },
+ "rey.muere": {
+  "sounds": [
+   "harvest_crops:rey/muere"
+  ],
+  "subtitle": "harvest_crops.subtitle.rey_muere"
  }
 }

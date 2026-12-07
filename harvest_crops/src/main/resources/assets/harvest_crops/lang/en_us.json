@@ -85,6 +85,11 @@
   "entity.harvest_crops.cuervo_ladron": "Thief Crow",
   "entity.harvest_crops.cuervo_blindado": "Armored Crow",
   "entity.harvest_crops.cuervito": "Crowling",
+  "entity.harvest_crops.rey_cuervo": "The Crow King",
+  "harvest_crops.rey.fase2": "The King is furious!",
+  "harvest_crops.rey.fase2_sub": "His feathers now spin like a storm",
+  "harvest_crops.rey.fase3": "Last flight!",
+  "harvest_crops.rey.fase3_sub": "The crown is burning: don't let him escape!",
   "item.harvest_crops.tirachinas": "Slingshot",
   "item.harvest_crops.tirachinas.desc": "Oak fork and a red rubber band. Free, quiet and more useful than it looks.",
   "item.harvest_crops.arco": "Recurve Bow",
@@ -151,5 +156,8 @@
   "harvest_crops.subtitle.monedas": "Coins",
   "harvest_crops.subtitle.compra": "Purchase",
   "harvest_crops.subtitle.victoria": "Wave cleared",
-  "harvest_crops.subtitle.derrota": "Harvest lost"
+  "harvest_crops.subtitle.derrota": "Harvest lost",
+  "harvest_crops.subtitle.rey": "Crow King caws",
+  "harvest_crops.subtitle.rey_picada": "Crow King dives",
+  "harvest_crops.subtitle.rey_muere": "Crow King falls"
 }

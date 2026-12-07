@@ -101,9 +101,9 @@ jobs:
           spawn-npcs=false
           EOF
           # solo crear el mundo, sin los comandos de prueba del mod, si así se pidió
-          if [ "${{ github.event.inputs.comandos }}" = "no" ] && [ -f $P/ci_commands.txt ]; then mv $P/ci_commands.txt /tmp/ci_commands_$P.txt; fi
+          if [ "${{ github.event.inputs.comandos }}" = "no" ] && [ -f $P/ci_commands.txt ]; then mv $P/ci_commands.txt /tmp/ci_commands_$(basename $P).txt; fi
           bash tools/boot_server.sh $P
-          if [ -f /tmp/ci_commands_$P.txt ]; then mv /tmp/ci_commands_$P.txt $P/ci_commands.txt; fi
+          if [ -f /tmp/ci_commands_$(basename $P).txt ]; then mv /tmp/ci_commands_$(basename $P).txt $P/ci_commands.txt; fi
           mkdir -p $P/run/saves
           rm -rf $P/run/saves/prueba
           cp -r $P/run/world $P/run/saves/prueba

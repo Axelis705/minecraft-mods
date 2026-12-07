@@ -2,12 +2,14 @@ package com.harvestcrops.oleada;
 
 import com.axeliscore.plat.Plat;
 import com.harvestcrops.enemigo.Cuervo;
+import com.harvestcrops.enemigo.Enemigo;
 import com.harvestcrops.enemigo.Plaga;
 import com.harvestcrops.granja.Granja;
 import com.harvestcrops.registry.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 
 /**
@@ -17,7 +19,7 @@ import net.minecraft.world.entity.EntityType;
 public final class Oleadas {
     public static final int RONDAS = 10;
     /** Tipos (posiciones en la cola). */
-    public static final int COMUN = 0, CUERVITO = 1, LADRON = 2, BLINDADO = 3;
+    public static final int COMUN = 0, CUERVITO = 1, LADRON = 2, BLINDADO = 3, REY = 4;
 
     private Oleadas() {
     }
@@ -28,7 +30,7 @@ public final class Oleadas {
 
     /** Tiempo máximo de una oleada (ticks): después los que queden se van. */
     public static int limite(Granja g) {
-        return (120 + 15 * g.oleada) * 20;
+        return (120 + 15 * g.oleada + (esJefe(g.oleada) ? 240 : 0)) * 20;
     }
 
     /** Cuánta vida más traen (por jugadores en la zona, por la ronda y por las temporadas terminadas). */
@@ -61,9 +63,10 @@ public final class Oleadas {
         }
         cuantos[COMUN] = Math.max(1, total - puestos);
         if (esJefe(o)) {
-            // (los jefes llegan en la siguiente etapa) por ahora: una gran bandada con escolta blindada
-            cuantos[BLINDADO] += 2 + n;
-            cuantos[CUERVITO] += 6;
+            // oleada de jefe: menos cuervos sueltos (el jefe invoca los suyos)
+            for (int t = 0; t < 4; t++) {
+                cuantos[t] = Math.max(t == COMUN ? 2 : 0, cuantos[t] / 2);
+            }
         }
         // la cola mezclada: grupos chicos de un tipo
         RandomSource r = l.getRandom();
@@ -80,6 +83,10 @@ public final class Oleadas {
             g.cola.add(new int[] {t, grupo});
             cuantos[t] -= grupo;
             quedan -= grupo;
+        }
+        if (esJefe(o)) {
+            // el jefe llega primero
+            g.cola.add(0, new int[] {REY, 1});
         }
         g.porSalir = 0;
         for (int[] c : g.cola) {
@@ -99,7 +106,7 @@ public final class Oleadas {
         double ang = r.nextDouble() * Math.PI * 2;
         for (int i = 0; i < c[1]; i++) {
             double a = ang + (r.nextDouble() - 0.5) * 0.5;
-            double d = g.radio + 14 + r.nextDouble() * 6;
+            double d = c[0] == REY ? g.radio + 6 : g.radio + 14 + r.nextDouble() * 6;
             double x = g.pos.getX() + 0.5 + Math.cos(a) * d, z = g.pos.getZ() + 0.5 + Math.sin(a) * d;
             double y = g.pos.getY() + 10 + r.nextDouble() * 6;
             BlockPos bp = BlockPos.containing(x, y, z);
@@ -107,21 +114,25 @@ public final class Oleadas {
             while (!l.isEmptyBlock(bp) && tope++ < 24) {
                 bp = bp.above();
             }
-            Plaga p = Plat.create(tipo(c[0]), l);
-            if (p == null) {
+            Entity p = Plat.create(tipo(c[0]), l);
+            if (!(p instanceof Enemigo en)) {
                 continue;
             }
             p.moveTo(x, bp.getY() + 0.1, z, (float) Math.toDegrees(Math.atan2(-(g.pos.getX() - x), g.pos.getZ() - z)), 0);
-            p.unirse(g, multVida(g));
+            en.unirse(g, multVida(g));
             l.addFreshEntity(p);
             g.enemigos.add(p.getUUID());
             g.porSalir--;
+            if (c[0] == REY) {
+                com.harvestcrops.HarvestCrops.LOGGER.info("HARVEST_JEFE rey_cuervo llega a {}", g.pos);
+            }
         }
-        g.siguienteSalida = g.ticksOleada + 12 + r.nextInt(20) + (c[0] == BLINDADO ? 10 : 0);
+        g.siguienteSalida = g.ticksOleada + 12 + r.nextInt(20) + (c[0] == BLINDADO ? 10 : 0) + (c[0] == REY ? 120 : 0);
     }
 
-    private static EntityType<? extends Plaga> tipo(int t) {
+    private static EntityType<?> tipo(int t) {
         return switch (t) {
+            case REY -> ModRegistry.REY_CUERVO.get();
             case CUERVITO -> ModRegistry.CUERVITO.get();
             case LADRON -> ModRegistry.CUERVO_LADRON.get();
             case BLINDADO -> ModRegistry.CUERVO_BLINDADO.get();

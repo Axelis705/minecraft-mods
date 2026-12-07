@@ -39,12 +39,15 @@ def cyc(vals, length, phase=0.0, ease=C):
 
 
 def paleta(furia):
+    """furia: 0 normal, 1 furioso (brillo rojo), 2 último vuelo (brillo de brasa y capa negra con oro)."""
+    brillo = [(70, 44, 110), (120, 30, 40), (200, 110, 30)][furia]
+    brillo2 = [(46, 60, 120), (160, 60, 30), (255, 180, 60)][furia]
+    capa = [(96, 30, 120), (130, 20, 30), (30, 20, 24)][furia]
+    capa_osc = [(64, 18, 84), (90, 12, 20), (16, 10, 12)][furia]
     return dict(
-        cuerpo=(22, 20, 30), brillo=(70, 44, 110) if not furia else (120, 30, 40), brillo2=(46, 60, 120) if not furia else (160, 60, 30),
-        pecho=(16, 14, 22), ala=(20, 18, 28), punta=(12, 10, 16), pico=(52, 50, 54), pico2=(90, 86, 90),
-        ojo=(255, 40, 30) if not furia else (255, 150, 40),
-        oro=(230, 180, 60), oro_osc=(170, 118, 30), oro_claro=(255, 230, 140),
-        capa=(96, 30, 120) if not furia else (130, 20, 30), capa_osc=(64, 18, 84) if not furia else (90, 12, 20),
+        cuerpo=(22, 20, 30), brillo=brillo, brillo2=brillo2, pecho=(16, 14, 22), ala=(20, 18, 28), punta=(12, 10, 16), pico=(52, 50, 54),
+        pico2=(90, 86, 90), ojo=[(255, 40, 30), (255, 150, 40), (255, 240, 120)][furia],
+        oro=(230, 180, 60), oro_osc=(170, 118, 30), oro_claro=(255, 230, 140), capa=capa, capa_osc=capa_osc,
         armino=(244, 240, 232), gema_r=(230, 30, 50), gema_a=(60, 120, 255),
     )
 
@@ -213,8 +216,28 @@ def modelo(furia):
     return c
 
 
+def pluma():
+    """La pluma filosa que lanza el rey (proyectil): cañón claro y barbas negras con brillo morado, punta de acero."""
+    c = Creature('geometry.harvest_crops.pluma', 32, 32, seed=9)
+    c.bone('pluma', [0, 0, 0])
+
+    def barbas(face, x, y, w, h):
+        if face in ('top', 'bottom'):
+            if (x == 0 or x == w - 1) and (y + x) % 2 == 0:
+                return None
+            if y <= 1 and (x == 0 or x == w - 1):
+                return None
+            return (26, 22, 36) if (x + y) % 3 else (80, 50, 120)
+        return (20, 18, 26)
+    c.part('pluma', [-1.5, 0.45, -3.5], [3, 0.1, 8], barbas)
+    c.part('pluma', [-0.25, 0.3, -4.5], [0.5, 0.4, 10], lambda f, x, y, w, h: (200, 196, 190))
+    c.part('pluma', [-0.4, 0.25, -5.4], [0.8, 0.5, 1.2], lambda f, x, y, w, h: (170, 176, 186))
+    c.build(os.path.join(A, 'geo', 'pluma.geo.json'), os.path.join(A, 'textures', 'entity', 'pluma.png'))
+
+
 def construir():
-    for furia, nombre in ((False, 'rey_cuervo'), (True, 'rey_cuervo_furia')):
+    pluma()
+    for furia, nombre in ((0, 'rey_cuervo'), (1, 'rey_cuervo_f2'), (2, 'rey_cuervo_f3')):
         c = modelo(furia)
         c.build(os.path.join(A, 'geo', 'rey_cuervo.geo.json'), os.path.join(A, 'textures', 'entity', nombre + '.png'))
     an = []

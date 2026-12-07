@@ -74,6 +74,11 @@ public final class ModRegistry {
     public static final RegistryObject<EntityType<Cuervo>> CUERVITO = ENTITIES.register("cuervito", () -> Reg.entity(M, "cuervito",
             EntityType.Builder.<Cuervo>of((t, l) -> new Cuervo(t, l, Cuervo.Tipo.CUERVITO), MobCategory.MONSTER).sized(0.4F, 0.4F).clientTrackingRange(10)));
 
+    // ------------------------------------------------------------------ jefes
+    public static final RegistryObject<EntityType<com.harvestcrops.enemigo.ReyCuervo>> REY_CUERVO = ENTITIES.register("rey_cuervo",
+            () -> Reg.entity(M, "rey_cuervo", EntityType.Builder.<com.harvestcrops.enemigo.ReyCuervo>of(com.harvestcrops.enemigo.ReyCuervo::new,
+                    MobCategory.MONSTER).sized(2.2F, 1.8F).clientTrackingRange(16)));
+
     // ------------------------------------------------------------------ pestaña
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + M))
