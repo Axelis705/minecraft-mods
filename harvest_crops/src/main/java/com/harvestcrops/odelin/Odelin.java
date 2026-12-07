@@ -124,7 +124,7 @@ public class Odelin extends Persona {
             }
             // se atoró: aparece a un lado del jugador
             Vec3 v = p.position().add(p.getLookAngle().multiply(2.5, 0, 2.5));
-            moveTo(v.x, p.getY(), v.z, getYRot(), getXRot());
+            this.moveTo(v.x, p.getY(), v.z, getYRot(), getXRot());
         }
         getNavigation().stop();
         getLookControl().setLookAt(p, 60F, 60F);
@@ -148,7 +148,7 @@ public class Odelin extends Persona {
         if (d > 40 * 40) {
             // se quedó muy atrás: llega solito (como los perros)
             Vec3 v = p.position().add(p.getLookAngle().multiply(-3, 0, -3));
-            moveTo(v.x, p.getY(), v.z, getYRot(), getXRot());
+            this.moveTo(v.x, p.getY(), v.z, getYRot(), getXRot());
         } else if (d > 6 * 6 && t % 20 == 0) {
             Plat.walkTo(this, p, d > 14 * 14 ? 1.0 : 0.7);
         }
