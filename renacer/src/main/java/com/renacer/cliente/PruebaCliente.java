@@ -119,7 +119,7 @@ public final class PruebaCliente {
         paso("botón de alma", mc -> {
             boolean ok = false;
             for (net.minecraft.client.gui.IGuiEventListener g : mc.screen.children()) {
-                if (g instanceof Widget && ((Widget) g).getMessage().getString().contains("alma")) {
+                if (g instanceof Widget && (((Widget) g).getMessage().getString().contains("alma") || ((Widget) g).getMessage().getString().contains("soul"))) {
                     ok = true;
                 }
             }

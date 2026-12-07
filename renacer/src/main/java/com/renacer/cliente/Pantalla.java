@@ -99,6 +99,8 @@ public final class Pantalla {
             int a = (int) (MathHelper.clamp(luzRitual, 0, 1) * 235);
             AbstractGui.fill(ms, 0, 0, w, h, (a << 24) | 0xFFF6E0);
         }
+        // el altar la vuelve a pedir en el siguiente cuadro (si no, se quedaba prendida)
+        luzRitual = 0;
     }
 
     // ------------------------------------------------------------------ pantalla de muerte

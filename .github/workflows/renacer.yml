@@ -168,7 +168,7 @@ jobs:
           fi
           grep -q "RENACER_AUTOTEST_FIN" run/logs/latest.log || { echo "::error title=Prueba con el cliente::no llegó al final"; tail -80 cliente.log; exit 1; }
           grep -q "RENACER_AUTOTEST_FIN fotos=[0-9]* fallos=0" run/logs/latest.log || { echo "::error title=Prueba con el cliente::hubo fallos"; exit 1; }
-      - name: Subir fotos a la rama fotos-renacer-1.16.5
+      - name: Subir fotos (o el video) a su rama
         if: always() && env.TAREA == 'cliente'
         run: |
           d=$(mktemp -d)
@@ -179,8 +179,10 @@ jobs:
           tail -300 renacer/cliente.log > "$d/cliente_tail.log" 2>/dev/null || true
           cd "$d"
           echo "${{ github.sha }} ${{ github.event.inputs.escenario }}" > LEEME.txt
-          git init -q -b fotos-renacer-1.16.5
+          b=fotos-renacer-1.16.5
+          [ "${{ github.event.inputs.escenario }}" = "video" ] && b=videos-renacer-1.16.5
+          git init -q -b "$b"
           git config user.name ci; git config user.email ci@example.com
           git add -A; git commit -qm "fotos renacer ${{ github.sha }}"
-          git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" fotos-renacer-1.16.5
+          git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" "$b"
           ls -la

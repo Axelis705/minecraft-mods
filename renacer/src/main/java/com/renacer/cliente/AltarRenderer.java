@@ -292,8 +292,8 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
         if (t > Ritual.RAYO + 15 && t < Ritual.RAYO + 25 && r.nextFloat() < 0.8F) {
             for (int i = 0; i < 3; i++) {
                 double ang = r.nextDouble() * Math.PI * 2, rad = 0.5 + r.nextDouble() * 2.5;
-                w.addParticle(ParticleTypes.LARGE_SMOKE, x + Math.cos(ang) * rad, y + 0.1, z + Math.sin(ang) * rad, Math.cos(ang) * 0.05, 0.02,
-                        Math.sin(ang) * 0.05);
+                w.addParticle(ParticleTypes.CLOUD, x + Math.cos(ang) * rad, y + 0.1, z + Math.sin(ang) * rad, Math.cos(ang) * 0.08, 0.02,
+                        Math.sin(ang) * 0.08);
             }
         }
     }
