@@ -1,0 +1,26 @@
+forceload add 0 0 31 31
+#pausa 3
+renacer estado
+renacer prueba
+#wait RENACER_PRUEBA_FIN 60
+renacer modo cercania
+renacer modo manual
+renacer modo todos
+renacer estado
+mision Nadie todos
+#expect RENACER_OK cargado
+#expect RENACER_PRUEBA ok muere y queda como alma
+#expect RENACER_PRUEBA ok su inventario se guarda
+#expect RENACER_PRUEBA ok pierde la experiencia
+#expect RENACER_PRUEBA ok el cuerpo existe
+#expect RENACER_PRUEBA ok se le saca la reliquia
+#expect RENACER_PRUEBA ok /mision se la da a Rescate_Prueba
+#expect RENACER_PRUEBA ok empieza el ritual
+#expect RENACER_PRUEBA ok renace (pendiente hasta que entre)
+#expect RENACER_PRUEBA ok el cuerpo se deshizo
+#expect RENACER_PRUEBA ok recupera su inventario
+#expect RENACER_PRUEBA ok sigue sin experiencia
+#expect RENACER_PRUEBA ok aparece sobre el altar
+#expect RENACER_PRUEBA_FIN fallos=0
+#expect RENACER_MODO cercania
+#expect RENACER_MODO todos

@@ -69,3 +69,116 @@ jobs:
       - name: Subir el jar
         if: env.TAREA == 'build' && github.ref == 'refs/heads/main'
         run: bash tools/push_jar.sh renacer 1.16.5 renacer/build/libs "${{ secrets.GITHUB_TOKEN }}" "${{ github.repository }}" "${{ github.sha }}"
+
+      # ---------------------------------------------------------------- prueba con el juego de verdad (tarea=cliente)
+      - name: Paquetes para dibujar sin pantalla
+        if: env.TAREA == 'cliente'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils ffmpeg
+      - name: Servidor de prueba (mundo plano, Dev es operador)
+        if: env.TAREA == 'cliente'
+        run: |
+          cp -r renacer srv
+          cd srv
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          cp ci_server.properties run/server.properties
+          python3 - <<'PY'
+          import hashlib, json, uuid
+          u = uuid.UUID(bytes=hashlib.md5(b"OfflinePlayer:Dev").digest(), version=3)
+          json.dump([{"uuid": str(u), "name": "Dev", "level": 4, "bypassesPlayerLimit": False}], open("run/ops.json", "w"))
+          print("Dev =", u)
+          PY
+          mkfifo entrada
+          (tail -f /dev/null > entrada &) 
+          nohup bash -c './gradlew runServer --no-daemon < entrada > srv.log 2>&1' &
+          for i in $(seq 1 200); do grep -q 'Done (' srv.log 2>/dev/null && break; sleep 3; done
+          grep -E 'Done \(|RENACER_OK' srv.log | tail -3
+      - name: Abrir el juego y hacer la prueba
+        if: env.TAREA == 'cliente'
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          ESC: ${{ github.event.inputs.escenario }}
+        run: |
+          set +e
+          cd renacer
+          mkdir -p run/config
+          cat > run/options.txt <<'EOF'
+          tutorialStep:none
+          pauseOnLostFocus:false
+          renderDistance:8
+          guiScale:2
+          renderClouds:"false"
+          soundCategory_master:0.0
+          skipMultiplayerWarning:true
+          joinedFirstServer:true
+          narrator:0
+          maxFps:60
+          fov:0.25
+          EOF
+          cat >> build.gradle <<EOF
+
+          minecraft {
+              runs {
+                  client {
+                      property 'renacer.autotest', '$ESC'
+                      args '--server', '127.0.0.1', '--port', '25565', '--username', 'Dev', '--width', '1280', '--height', '720'
+                  }
+              }
+          }
+          EOF
+          Xvfb :99 -screen 0 1280x720x24 &
+          sleep 2
+          export DISPLAY=:99
+          if [ "$ESC" = "video" ]; then
+            ffmpeg -loglevel error -f x11grab -draw_mouse 0 -framerate 30 -video_size 1280x720 -i :99 -c:v libx264 -preset ultrafast -crf 16 -pix_fmt yuv420p grabacion.mkv < /dev/null > ffmpeg.log 2>&1 &
+            fp=$!
+            date +%s%3N > grab_inicio.txt
+          fi
+          timeout 1500 ./gradlew runClient --no-daemon > cliente.log 2>&1
+          echo "salida del juego: $?"
+          [ -n "$fp" ] && { kill -INT $fp; sleep 4; }
+          echo "----- AUTOTEST -----"
+          grep -E "RENACER_" run/logs/latest.log | sed 's/^.*RENACER_/RENACER_/' | head -150
+          echo "----- errores -----"
+          grep -nE "Exception|/ERROR\]|/FATAL\]" run/logs/latest.log | grep -viE "realms|telemetry|OpenAL|sound|narrator|authlib|Failed to fetch|profile" | head -40
+          echo "----- servidor -----"
+          grep -E "RENACER_|Exception|ERROR" ../srv/srv.log | tail -40
+          ls -la run/screenshots
+          if [ "$ESC" = "video" ]; then
+            python3 - <<'PY'
+          import re, subprocess
+          start = int(open("grab_inicio.txt").read().strip())
+          a = b = None
+          for line in open("run/logs/latest.log", errors="ignore"):
+              m = re.search(r"RENACER_VIDEO (empieza|termina) t=(\d+)", line)
+              if m:
+                  if m.group(1) == "empieza": a = int(m.group(2))
+                  else: b = int(m.group(2))
+          if a and b:
+              ini = max(0, (a - start) / 1000)
+              dur = (b - a) / 1000
+              subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{ini:.2f}", "-i", "grabacion.mkv", "-t", f"{dur:.2f}", "-c:v", "libx264",
+                              "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", "run/screenshots/ritual.mp4"], check=False)
+              print("video", ini, dur)
+          PY
+          fi
+          grep -q "RENACER_AUTOTEST_FIN" run/logs/latest.log || { echo "::error title=Prueba con el cliente::no llegó al final"; tail -80 cliente.log; exit 1; }
+          grep -q "RENACER_AUTOTEST_FIN fotos=[0-9]* fallos=0" run/logs/latest.log || { echo "::error title=Prueba con el cliente::hubo fallos"; exit 1; }
+      - name: Subir fotos a la rama fotos-renacer-1.16.5
+        if: always() && env.TAREA == 'cliente'
+        run: |
+          d=$(mktemp -d)
+          cp renacer/run/screenshots/* "$d"/ 2>/dev/null || true
+          cp renacer/run/logs/latest.log "$d"/cliente_latest.log 2>/dev/null || true
+          cp srv/srv.log "$d"/servidor.log 2>/dev/null || true
+          ls renacer/run/crash-reports/*.txt >/dev/null 2>&1 && cp renacer/run/crash-reports/*.txt "$d"/ || true
+          tail -300 renacer/cliente.log > "$d/cliente_tail.log" 2>/dev/null || true
+          cd "$d"
+          echo "${{ github.sha }} ${{ github.event.inputs.escenario }}" > LEEME.txt
+          git init -q -b fotos-renacer-1.16.5
+          git config user.name ci; git config user.email ci@example.com
+          git add -A; git commit -qm "fotos renacer ${{ github.sha }}"
+          git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" fotos-renacer-1.16.5
+          ls -la

@@ -1,0 +1,111 @@
+{
+  "parent": "block/block",
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "renacer:block/altar_base_arriba",
+    "lado": "renacer:block/altar_base_lado",
+    "arriba": "renacer:block/altar_base_arriba",
+    "columna": "renacer:block/altar_columna",
+    "tapa_lado": "renacer:block/altar_tapa_lado",
+    "tapa": "renacer:block/altar_tapa_arriba",
+    "oro": "renacer:block/altar_oro",
+    "llama": "renacer:block/altar_llama"
+  },
+  "elements": [
+    { "__comment": "zoclo de oro",
+      "from": [0, 0, 0], "to": [16, 2, 16],
+      "faces": {
+        "down":  { "uv": [0, 0, 16, 16], "texture": "#arriba", "cullface": "down" },
+        "up":    { "uv": [0, 0, 16, 16], "texture": "#arriba" },
+        "north": { "uv": [0, 14, 16, 16], "texture": "#lado", "cullface": "north" },
+        "south": { "uv": [0, 14, 16, 16], "texture": "#lado", "cullface": "south" },
+        "west":  { "uv": [0, 14, 16, 16], "texture": "#lado", "cullface": "west" },
+        "east":  { "uv": [0, 14, 16, 16], "texture": "#lado", "cullface": "east" }
+      }
+    },
+    { "__comment": "cuerpo de obsidiana llorona",
+      "from": [1, 2, 1], "to": [15, 5, 15],
+      "faces": {
+        "north": { "uv": [1, 2, 15, 5], "texture": "#lado" },
+        "south": { "uv": [1, 2, 15, 5], "texture": "#lado" },
+        "west":  { "uv": [1, 2, 15, 5], "texture": "#lado" },
+        "east":  { "uv": [1, 2, 15, 5], "texture": "#lado" }
+      }
+    },
+    { "__comment": "moldura de oro",
+      "from": [1, 5, 1], "to": [15, 6, 15],
+      "faces": {
+        "up":    { "uv": [1, 1, 15, 15], "texture": "#arriba" },
+        "north": { "uv": [1, 0, 15, 1], "texture": "#lado" },
+        "south": { "uv": [1, 0, 15, 1], "texture": "#lado" },
+        "west":  { "uv": [1, 0, 15, 1], "texture": "#lado" },
+        "east":  { "uv": [1, 0, 15, 1], "texture": "#lado" }
+      }
+    },
+    { "__comment": "columna con la runa",
+      "from": [4.5, 6, 4.5], "to": [11.5, 12, 11.5],
+      "faces": {
+        "north": { "uv": [4.5, 5, 11.5, 11], "texture": "#columna" },
+        "south": { "uv": [4.5, 5, 11.5, 11], "texture": "#columna" },
+        "west":  { "uv": [4.5, 5, 11.5, 11], "texture": "#columna" },
+        "east":  { "uv": [4.5, 5, 11.5, 11], "texture": "#columna" }
+      }
+    },
+    { "__comment": "cuenco de oro",
+      "from": [2, 12, 2], "to": [14, 15, 14],
+      "faces": {
+        "down":  { "uv": [2, 2, 14, 14], "texture": "#tapa_lado" },
+        "up":    { "uv": [2, 2, 14, 14], "texture": "#tapa" },
+        "north": { "uv": [2, 0, 14, 3], "texture": "#tapa_lado" },
+        "south": { "uv": [2, 0, 14, 3], "texture": "#tapa_lado" },
+        "west":  { "uv": [2, 0, 14, 3], "texture": "#tapa_lado" },
+        "east":  { "uv": [2, 0, 14, 3], "texture": "#tapa_lado" }
+      }
+    },
+    { "from": [1.5, 6, 1.5], "to": [3.5, 10, 3.5],
+      "faces": {
+        "up":    { "uv": [0, 0, 2, 2], "texture": "#oro" },
+        "north": { "uv": [0, 0, 2, 4], "texture": "#oro" }, "south": { "uv": [2, 0, 4, 4], "texture": "#oro" },
+        "west":  { "uv": [4, 0, 6, 4], "texture": "#oro" }, "east":  { "uv": [6, 0, 8, 4], "texture": "#oro" }
+      }
+    },
+    { "from": [12.5, 6, 1.5], "to": [14.5, 10, 3.5],
+      "faces": {
+        "up":    { "uv": [0, 0, 2, 2], "texture": "#oro" },
+        "north": { "uv": [0, 0, 2, 4], "texture": "#oro" }, "south": { "uv": [2, 0, 4, 4], "texture": "#oro" },
+        "west":  { "uv": [4, 0, 6, 4], "texture": "#oro" }, "east":  { "uv": [6, 0, 8, 4], "texture": "#oro" }
+      }
+    },
+    { "from": [1.5, 6, 12.5], "to": [3.5, 10, 14.5],
+      "faces": {
+        "up":    { "uv": [0, 0, 2, 2], "texture": "#oro" },
+        "north": { "uv": [0, 0, 2, 4], "texture": "#oro" }, "south": { "uv": [2, 0, 4, 4], "texture": "#oro" },
+        "west":  { "uv": [4, 0, 6, 4], "texture": "#oro" }, "east":  { "uv": [6, 0, 8, 4], "texture": "#oro" }
+      }
+    },
+    { "from": [12.5, 6, 12.5], "to": [14.5, 10, 14.5],
+      "faces": {
+        "up":    { "uv": [0, 0, 2, 2], "texture": "#oro" },
+        "north": { "uv": [0, 0, 2, 4], "texture": "#oro" }, "south": { "uv": [2, 0, 4, 4], "texture": "#oro" },
+        "west":  { "uv": [4, 0, 6, 4], "texture": "#oro" }, "east":  { "uv": [6, 0, 8, 4], "texture": "#oro" }
+      }
+    },
+    { "__comment": "llamitas de alma en los pilares (planos en cruz)",
+      "from": [1.5, 10, 2.5], "to": [3.5, 13, 2.5], "shade": false,
+      "faces": { "north": { "uv": [4, 4, 12, 16], "texture": "#llama" }, "south": { "uv": [4, 4, 12, 16], "texture": "#llama" } } },
+    { "from": [2.5, 10, 1.5], "to": [2.5, 13, 3.5], "shade": false,
+      "faces": { "west": { "uv": [4, 4, 12, 16], "texture": "#llama" }, "east": { "uv": [4, 4, 12, 16], "texture": "#llama" } } },
+    { "from": [12.5, 10, 2.5], "to": [14.5, 13, 2.5], "shade": false,
+      "faces": { "north": { "uv": [4, 4, 12, 16], "texture": "#llama" }, "south": { "uv": [4, 4, 12, 16], "texture": "#llama" } } },
+    { "from": [13.5, 10, 1.5], "to": [13.5, 13, 3.5], "shade": false,
+      "faces": { "west": { "uv": [4, 4, 12, 16], "texture": "#llama" }, "east": { "uv": [4, 4, 12, 16], "texture": "#llama" } } },
+    { "from": [1.5, 10, 13.5], "to": [3.5, 13, 13.5], "shade": false,
+      "faces": { "north": { "uv": [4, 4, 12, 16], "texture": "#llama" }, "south": { "uv": [4, 4, 12, 16], "texture": "#llama" } } },
+    { "from": [2.5, 10, 12.5], "to": [2.5, 13, 14.5], "shade": false,
+      "faces": { "west": { "uv": [4, 4, 12, 16], "texture": "#llama" }, "east": { "uv": [4, 4, 12, 16], "texture": "#llama" } } },
+    { "from": [12.5, 10, 13.5], "to": [14.5, 13, 13.5], "shade": false,
+      "faces": { "north": { "uv": [4, 4, 12, 16], "texture": "#llama" }, "south": { "uv": [4, 4, 12, 16], "texture": "#llama" } } },
+    { "from": [13.5, 10, 12.5], "to": [13.5, 13, 14.5], "shade": false,
+      "faces": { "west": { "uv": [4, 4, 12, 16], "texture": "#llama" }, "east": { "uv": [4, 4, 12, 16], "texture": "#llama" } } }
+  ]
+}

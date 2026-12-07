@@ -1,0 +1,349 @@
+package com.renacer.cliente;
+
+import com.renacer.Renacer;
+import com.renacer.altar.AltarTile;
+import com.renacer.altar.Ritual;
+import com.renacer.cuerpo.CuerpoEntity;
+import com.renacer.reliquia.ReliquiaItem;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screen.DeathScreen;
+import net.minecraft.client.gui.widget.Widget;
+import net.minecraft.client.settings.PointOfView;
+import net.minecraft.item.Items;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.Direction;
+import net.minecraft.util.Hand;
+import net.minecraft.util.ScreenShotHelper;
+import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.BlockRayTraceResult;
+import net.minecraft.util.math.vector.Vector3d;
+import net.minecraft.world.GameType;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.BooleanSupplier;
+
+/**
+ * (Cliente, solo en la nube) La prueba con fotos: con {@code -Drenacer.autotest=fotos} (o {@code video}) el juego, ya conectado al servidor de
+ * prueba, hace todo solo: un alma de muestra con su cuerpo, recoger la reliquia, el ritual completo foto por foto, morir de verdad, verse
+ * como fantasma y renacer con la cámara de cine. Escribe RENACER_AUTOTEST ok/FALLO y al final cierra el juego.
+ */
+public final class PruebaCliente {
+    private PruebaCliente() {
+    }
+
+    private interface Paso {
+        boolean hacer(Minecraft mc);
+    }
+
+    private static final List<Paso> PASOS = new ArrayList<>();
+    private static final List<String> NOMBRES = new ArrayList<>();
+    private static int i, espera, intentos, fotos, fallos;
+    private static final BlockPos ALTAR = new BlockPos(0, 4, 6);
+    private static final BlockPos CUERPO = new BlockPos(6, 4, -2);
+
+    public static void init() {
+        String esc = System.getProperty("renacer.autotest", "");
+        if (esc.isEmpty()) {
+            return;
+        }
+        if (esc.equals("video")) {
+            video();
+        } else {
+            fotos();
+        }
+        MinecraftForge.EVENT_BUS.addListener(PruebaCliente::tick);
+        Renacer.LOGGER.info("RENACER_AUTOTEST escenario {} con {} pasos", esc, PASOS.size());
+    }
+
+    // ------------------------------------------------------------------ escenarios
+
+    private static void fotos() {
+        entrar();
+        preparar();
+        cmd("renacer dev cuerpo " + CUERPO.getX() + " " + CUERPO.getY() + " " + CUERPO.getZ());
+        esperar("cuerpo", 30);
+        hasta("llega el alma de muestra", 100, () -> DatosCliente.almas().size() == 1);
+        ir(2.5, 5.4, -6.5, CUERPO.getX() + 0.5, 4.4, CUERPO.getZ() + 0.5);
+        esperar("ver", 40);
+        foto("r01_cuerpo_y_mision");
+        ir(-22.5, 9, -24.5, CUERPO.getX() + 0.5, 12, CUERPO.getZ() + 0.5);
+        esperar("lejos", 50);
+        foto("r02_rayo_de_lejos");
+        ir(6.5, 4.0, 0.2, CUERPO.getX() + 0.5, 4.2, CUERPO.getZ() + 0.5);
+        esperar("cerca", 30);
+        paso("saca la reliquia", mc -> {
+            CuerpoEntity c = cuerpo(mc);
+            if (c == null) {
+                fallo("no se ve el cuerpo");
+                return true;
+            }
+            mc.gameMode.interact(mc.player, c, Hand.MAIN_HAND);
+            return true;
+        });
+        hasta("trae la reliquia", 60, () -> ReliquiaItem.esReliquia(Minecraft.getInstance().player.getMainHandItem()));
+        esperar("reliquia", 20);
+        foto("r03_reliquia_en_mano");
+        ir(0.5, 5.5, -1.2, ALTAR.getX() + 0.5, 5.0, ALTAR.getZ() + 0.5);
+        esperar("altar", 30);
+        foto("r04_altar");
+        paso("pone la reliquia en el altar", mc -> {
+            mc.gameMode.useItemOn(mc.player, mc.level, Hand.MAIN_HAND,
+                    new BlockRayTraceResult(new Vector3d(ALTAR.getX() + 0.5, ALTAR.getY() + 0.9, ALTAR.getZ() + 0.5), Direction.UP, ALTAR, false));
+            return true;
+        });
+        hasta("empieza el ritual", 60, () -> tiempo() >= 0);
+        int[] tiempos = {12, 40, 70, 100, 125, 150, 180, 205, 225, Ritual.RENACE + 1, 250, 280};
+        String[] nombres = {"runas", "circulo", "almas", "rayo", "rayo2", "portal", "cuerpo", "cuerpo_piel", "casi", "renace", "despues", "fin"};
+        for (int k = 0; k < tiempos.length; k++) {
+            int tt = tiempos[k];
+            hasta("ritual t=" + tt, 400, () -> tiempo() >= tt || tiempo() < 0);
+            foto(String.format("r%02d_t%03d_%s", 5 + k, tt, nombres[k]));
+        }
+        hasta("termina el ritual", 200, () -> tiempo() < 0);
+        hasta("la misión se cumplió", 60, () -> DatosCliente.almas().isEmpty());
+        // ahora muere de verdad
+        cmd("gamemode survival");
+        cmd("clear @s");
+        cmd("give @s minecraft:diamond 3");
+        cmd("xp add @s 7 levels");
+        cmd("tp @s 2.5 4 2.5");
+        esperar("antes de morir", 40);
+        cmd("kill @s");
+        hasta("pantalla de muerte", 100, () -> Minecraft.getInstance().screen instanceof DeathScreen);
+        esperar("muerte", 30);
+        foto("r17_pantalla_muerte");
+        paso("botón de alma", mc -> {
+            boolean ok = false;
+            for (net.minecraft.client.gui.IGuiEventListener g : mc.screen.children()) {
+                if (g instanceof Widget && ((Widget) g).getMessage().getString().contains("alma")) {
+                    ok = true;
+                }
+            }
+            check(ok, "el botón dice 'Continuar como alma'");
+            mc.player.respawn();
+            mc.setScreen(null);
+            return true;
+        });
+        hasta("queda como alma", 120, () -> Minecraft.getInstance().player != null && Minecraft.getInstance().player.isSpectator());
+        esperar("alma", 40);
+        paso("revisa", mc -> {
+            check(DatosCliente.esAlma(mc.player.getUUID()), "el servidor dice que es alma");
+            check(mc.player.inventory.countItem(Items.DIAMOND) == 0, "no trae nada encima (se guardó)");
+            return true;
+        });
+        foto("r18_alma_hud");
+        paso("tercera persona", mc -> {
+            mc.options.setCameraType(PointOfView.THIRD_PERSON_BACK);
+            return true;
+        });
+        cmd("tp @s 2.5 5 -1.5 0 25");
+        esperar("tercera", 30);
+        foto("r19_fantasma_espalda");
+        paso("de frente", mc -> {
+            mc.options.setCameraType(PointOfView.THIRD_PERSON_FRONT);
+            return true;
+        });
+        esperar("frente", 20);
+        foto("r20_fantasma_frente");
+        paso("primera persona", mc -> {
+            mc.options.setCameraType(PointOfView.FIRST_PERSON);
+            return true;
+        });
+        // lo rescatan
+        cmd("renacer dev rescatar Dev " + ALTAR.getX() + " " + ALTAR.getY() + " " + ALTAR.getZ());
+        hasta("su ritual empieza", 80, () -> tiempo() >= 0);
+        hasta("cámara t=70", 200, () -> tiempo() >= 70);
+        foto("r21_camara_alma_t070");
+        hasta("cámara t=150", 200, () -> tiempo() >= 150);
+        foto("r22_camara_alma_t150");
+        hasta("cámara t=215", 200, () -> tiempo() >= 215);
+        foto("r23_camara_alma_t215");
+        hasta("renace", 200, () -> Minecraft.getInstance().player != null && !Minecraft.getInstance().player.isSpectator());
+        esperar("renació", 6);
+        foto("r24_renacio");
+        esperar("después", 40);
+        paso("revisa al renacer", mc -> {
+            check(mc.gameMode.getPlayerMode() == GameType.SURVIVAL, "vuelve a survival");
+            check(mc.player.inventory.countItem(Items.DIAMOND) == 3, "recupera su inventario (3 diamantes: " + mc.player.inventory.countItem(Items.DIAMOND) + ")");
+            check(mc.player.experienceLevel == 0, "sin experiencia (nivel " + mc.player.experienceLevel + ")");
+            check(mc.player.blockPosition().distSqr(ALTAR.above()) <= 3, "aparece sobre el altar");
+            check(!DatosCliente.esAlma(mc.player.getUUID()), "ya no es alma");
+            return true;
+        });
+        foto("r25_despues");
+        fin();
+    }
+
+    /** El ritual de muestra para el video: la cámara da vueltas al altar de noche, sin interfaz. */
+    private static void video() {
+        entrar();
+        preparar();
+        cmd("gamemode spectator");
+        cmd("tp @s 6.5 7 0 45 20");
+        esperar("listo", 60);
+        paso("sin interfaz", mc -> {
+            mc.options.hideGui = true;
+            Renacer.LOGGER.info("RENACER_VIDEO empieza t={}", System.currentTimeMillis());
+            return true;
+        });
+        esperar("toma", 40);
+        cmd("renacer probar " + ALTAR.getX() + " " + ALTAR.getY() + " " + ALTAR.getZ());
+        hasta("empieza el ritual", 60, () -> tiempo() >= 0);
+        paso("cámara", mc -> {
+            TileEntity te = mc.level.getBlockEntity(ALTAR);
+            if (te instanceof AltarTile) {
+                CamaraRitual.empezar(ALTAR, ((AltarTile) te).inicio, Ritual.FIN);
+            }
+            return true;
+        });
+        hasta("termina", 500, () -> tiempo() < 0);
+        esperar("final", 30);
+        paso("fin del video", mc -> {
+            Renacer.LOGGER.info("RENACER_VIDEO termina t={}", System.currentTimeMillis());
+            return true;
+        });
+        fin();
+    }
+
+    // ------------------------------------------------------------------ piezas
+
+    private static void entrar() {
+        hasta("entra al mundo", 2400, () -> Minecraft.getInstance().player != null && Minecraft.getInstance().level != null);
+        esperar("carga", 100);
+    }
+
+    private static void preparar() {
+        cmd("gamerule doDaylightCycle false");
+        cmd("gamerule doMobSpawning false");
+        cmd("time set 18000");
+        cmd("weather clear");
+        cmd("gamemode creative");
+        cmd("renacer modo todos");
+        cmd("fill -16 4 -16 16 16 16 air");
+        cmd("fill -16 3 -16 16 3 16 grass_block");
+        cmd("setblock " + ALTAR.getX() + " " + ALTAR.getY() + " " + ALTAR.getZ() + " renacer:altar");
+        cmd("setblock 4 4 4 lantern");
+        esperar("preparar", 20);
+    }
+
+    private static float tiempo() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) {
+            return -1;
+        }
+        TileEntity te = mc.level.getBlockEntity(ALTAR);
+        return te instanceof AltarTile ? ((AltarTile) te).tiempo(0) : -1;
+    }
+
+    private static CuerpoEntity cuerpo(Minecraft mc) {
+        List<CuerpoEntity> l = mc.level.getEntitiesOfClass(CuerpoEntity.class, new AxisAlignedBB(CUERPO).inflate(4), e -> true);
+        return l.isEmpty() ? null : l.get(0);
+    }
+
+    private static void paso(String nombre, Paso p) {
+        NOMBRES.add(nombre);
+        PASOS.add(p);
+    }
+
+    private static void cmd(String c) {
+        paso("/" + c, mc -> {
+            mc.player.chat("/" + c);
+            espera = 4;
+            return true;
+        });
+    }
+
+    private static void esperar(String nombre, int ticks) {
+        paso("esperar " + nombre, mc -> {
+            espera = ticks;
+            return true;
+        });
+    }
+
+    /** Pone la cámara (al jugador) en un lugar mirando a un punto. */
+    private static void ir(double x, double y, double z, double mx, double my, double mz) {
+        double dx = mx - x, dy = my - (y + 1.62), dz = mz - z;
+        float yaw = (float) Math.toDegrees(Math.atan2(dz, dx)) - 90F;
+        float pitch = (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)));
+        cmd(String.format(java.util.Locale.ROOT, "tp @s %.2f %.2f %.2f %.1f %.1f", x, y, z, yaw, pitch));
+    }
+
+    private static void hasta(String nombre, int max, BooleanSupplier cond) {
+        paso(nombre, mc -> {
+            if (cond.getAsBoolean()) {
+                intentos = 0;
+                return true;
+            }
+            if (++intentos > max) {
+                intentos = 0;
+                fallo("no pasó a tiempo: " + nombre);
+                return true;
+            }
+            return false;
+        });
+    }
+
+    private static void foto(String nombre) {
+        paso("foto " + nombre, mc -> {
+            ScreenShotHelper.grab(mc.gameDirectory, nombre + ".png", mc.getWindow().getWidth(), mc.getWindow().getHeight(), mc.getMainRenderTarget(),
+                    t -> { });
+            fotos++;
+            Renacer.LOGGER.info("RENACER_AUTOTEST foto {}", nombre);
+            espera = 3;
+            return true;
+        });
+    }
+
+    private static void check(boolean ok, String que) {
+        if (ok) {
+            Renacer.LOGGER.info("RENACER_AUTOTEST ok {}", que);
+        } else {
+            fallo(que);
+        }
+    }
+
+    private static void fallo(String que) {
+        fallos++;
+        Renacer.LOGGER.info("RENACER_AUTOTEST FALLO {}", que);
+    }
+
+    private static void fin() {
+        paso("fin", mc -> {
+            Renacer.LOGGER.info("RENACER_AUTOTEST_FIN fotos={} fallos={}", fotos, fallos);
+            espera = 20;
+            return true;
+        });
+        paso("cerrar", mc -> {
+            mc.stop();
+            return true;
+        });
+    }
+
+    private static void tick(TickEvent.ClientTickEvent e) {
+        if (e.phase != TickEvent.Phase.END || i >= PASOS.size()) {
+            return;
+        }
+        if (espera > 0) {
+            espera--;
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        boolean necesitaJugador = i > 0;
+        if (necesitaJugador && mc.player == null) {
+            return;
+        }
+        try {
+            if (PASOS.get(i).hacer(mc)) {
+                i++;
+            }
+        } catch (RuntimeException ex) {
+            Renacer.LOGGER.error("RENACER_AUTOTEST FALLO excepción en '{}'", NOMBRES.get(i), ex);
+            fallos++;
+            i++;
+        }
+    }
+}
