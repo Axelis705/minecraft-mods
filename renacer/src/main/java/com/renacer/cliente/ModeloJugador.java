@@ -118,20 +118,20 @@ public final class ModeloJugador {
         if (alfa > 0.01F) {
             IVertexBuilder vb = buf.getBuffer(RenderType.entityTranslucent(piel));
             for (ModelRenderer q : arriba) {
-                q.render(ms, vb, luz, OverlayTexture.NO_OVERLAY, r, g, b, alfa);
+                q.render(ms, vb, luz, OverlayTexture.NO_OVERLAY, Pincel.c(r), Pincel.c(g), Pincel.c(b), Pincel.c(alfa));
             }
             for (ModelRenderer q : abajo) {
-                q.render(ms, vb, luz, OverlayTexture.NO_OVERLAY, r, g, b, alfa * piernas);
+                q.render(ms, vb, luz, OverlayTexture.NO_OVERLAY, Pincel.c(r), Pincel.c(g), Pincel.c(b), Pincel.c(alfa * piernas));
             }
         }
         if (brillo > 0.01F) {
             IVertexBuilder vb = buf.getBuffer(RenderType.eyes(Pincel.BLANCO));
             for (ModelRenderer q : arriba) {
-                q.render(ms, vb, Pincel.LUZ, OverlayTexture.NO_OVERLAY, br * brillo, bg * brillo, bb * brillo, 1);
+                q.render(ms, vb, Pincel.LUZ, OverlayTexture.NO_OVERLAY, Pincel.c(br * brillo), Pincel.c(bg * brillo), Pincel.c(bb * brillo), 1);
             }
             for (ModelRenderer q : abajo) {
                 float f = brillo * piernas;
-                q.render(ms, vb, Pincel.LUZ, OverlayTexture.NO_OVERLAY, br * f, bg * f, bb * f, 1);
+                q.render(ms, vb, Pincel.LUZ, OverlayTexture.NO_OVERLAY, Pincel.c(br * f), Pincel.c(bg * f), Pincel.c(bb * f), 1);
             }
         }
         ms.popPose();

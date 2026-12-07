@@ -56,7 +56,7 @@ public final class Reliquia3D {
 
     private static void v(IVertexBuilder vb, Matrix4f m, Matrix3f n, float x, float y, float z, float u, float w, float r, float g, float b, float a,
             int luz) {
-        vb.vertex(m, x, y, z).color(r, g, b, a).uv(u, w).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(luz).normal(n, 0, 1, 0).endVertex();
+        vb.vertex(m, x, y, z).color(Pincel.c(r), Pincel.c(g), Pincel.c(b), Pincel.c(a)).uv(u, w).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(luz).normal(n, 0, 1, 0).endVertex();
     }
 
     /** Un cristal de ocho caras (punta arriba y abajo de alto h, ancho w). */

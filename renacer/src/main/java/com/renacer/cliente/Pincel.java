@@ -36,7 +36,12 @@ public final class Pincel {
     }
 
     public static void v(IVertexBuilder vb, Matrix4f m, Matrix3f n, float x, float y, float z, float u, float w, float r, float g, float b, float a) {
-        vb.vertex(m, x, y, z).color(r, g, b, a).uv(u, w).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LUZ).normal(n, 0, 1, 0).endVertex();
+        vb.vertex(m, x, y, z).color(c(r), c(g), c(b), c(a)).uv(u, w).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(LUZ).normal(n, 0, 1, 0).endVertex();
+    }
+
+    /** Un color entre 0 y 1 (si pasa de 1, el juego le da la vuelta al byte y el color sale cambiado: azul de más se volvía amarillo). */
+    public static float c(float x) {
+        return x < 0 ? 0 : x > 1 ? 1 : x;
     }
 
     /** Un cuadro acostado en el suelo (a la altura y), de radio r, girado {@code grados}; se ve de arriba y de abajo. */
