@@ -204,7 +204,8 @@ def tirachinas():
     a.hueso('municion', [0, 9.8, 2], 'cuerda')
     a.caja('municion', [-0.7, 9.6, 1.3], [1.4, 1.4, 1.4], m.metal((128, 126, 120), (90, 88, 84), (170, 168, 160)))
     a.mano('mano_der', 'arma', (0, 2.6, -2.0), rot=(-38, 12, 0))
-    a.mano('mano_izq', 'cuerda', (0, 10.0, 2.8), rot=(-25, -18, 0), der=False)
+    # la mano que estira la liga: la manga baja hacia la izquierda (si no, al apuntar tapa la vista)
+    a.mano('mano_izq', 'cuerda', (0, 10.0, 2.8), rot=(-48, 34, 0), der=False)
     a.agarre = (0, 2.5, -2)
     return a
 

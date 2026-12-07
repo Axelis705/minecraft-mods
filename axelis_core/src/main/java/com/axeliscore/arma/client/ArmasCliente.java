@@ -50,6 +50,9 @@ public final class ArmasCliente {
     private static float subePendiente, ladoPendiente, bajaPendiente;
     /** Para la mira: qué tan abierta (sube al disparar y al moverse). */
     private static float abierta, abiertaO;
+    /** La marca de impacto en la cruz (ticks que le quedan) y si fue en la cabeza. */
+    private static int marca;
+    private static boolean marcaCabeza;
     /** Para mover el arma al caminar y al girar (se lleva aquí: los campos del jugador cambian de versión a versión). */
     static float paso, pasoO, bob, bobO, swayX, swayXO, swayY, swayYO;
     private static float yawAntes, pitchAntes;
@@ -201,6 +204,9 @@ public final class ArmasCliente {
         apuntaO = apunta;
         kickO = kick;
         abiertaO = abierta;
+        if (marca > 0) {
+            marca--;
+        }
         kick *= 0.55F;
         fogonazo = Math.max(0, fogonazo - 1);
         pasoO = paso;
@@ -336,12 +342,24 @@ public final class ArmasCliente {
         Random rnd = new Random(seq * 341873128712L + p.getId() * 132897987541L);
         int perd = Math.max(1, ESTADOS.containsKey(d.id.toString()) ? ESTADOS.get(d.id.toString()).perdigones() : d.perdigones);
         float disp = apuntando ? d.dispersionApuntando : d.dispersion;
+        int pego = 0;
+        boolean cabeza = false;
         for (int i = 0; i < perd; i++) {
             Vec3 r = desviar(dir, disp, rnd);
             Object[] h = rayo(p, d, ojo, r, d.alcance);
             Vec3 f = (Vec3) h[0];
             rastro(d, boca, f);
             impacto(f, (int) h[1], r);
+            if ((int) h[1] >= 2) {
+                pego++;
+                cabeza |= (int) h[1] == 3;
+            }
+        }
+        // le pegaste: la marca en la cruz y el "¡tac!" (uno solo aunque peguen varios perdigones)
+        if (pego > 0) {
+            marca = 6;
+            marcaCabeza = cabeza;
+            sonido(ojo, d.sonidoImpacto, 0.55F + Math.min(0.35F, pego * 0.05F), cabeza ? 1.3F : 0.95F + p.getRandom().nextFloat() * 0.1F);
         }
     }
 
@@ -483,7 +501,21 @@ public final class ArmasCliente {
             barra(g, cx, cy - gap - largo, cx + 1, cy - gap, col, sombra);
             barra(g, cx, cy + gap + 1, cx + 1, cy + gap + 1 + largo, col, sombra);
             g.fill(cx, cy, cx + 1, cy + 1, col);
-            // marca roja al pegar (se apaga sola)
+        }
+        // la marca al pegar: cuatro rayitas en diagonal (amarillas en la cabeza) que se apagan solas
+        if (marca > 0) {
+            float m = (marca - pt) / 6F;
+            int a = (int) (255 * Mth.clamp(m * 1.4F, 0, 1));
+            int col = (a << 24) | (marcaCabeza ? 0xFFD838 : 0xFFFFFF), sombra = (a / 2 << 24);
+            int r0 = 4 + (int) ((1 - m) * 3);
+            for (int k = 0; k < 4; k++) {
+                int sx = (k & 1) == 0 ? -1 : 1, sy = k < 2 ? -1 : 1;
+                for (int s = 0; s < 4; s++) {
+                    int px = cx + sx * (r0 + s), py = cy + sy * (r0 + s);
+                    g.fill(px + 1, py + 1, px + 2, py + 2, sombra);
+                    g.fill(px, py, px + 1, py + 1, col);
+                }
+            }
         }
         // las balas: abajo a la derecha
         int bal = balas(d), cap = cargador(d);

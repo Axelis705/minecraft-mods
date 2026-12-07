@@ -85,6 +85,13 @@ public abstract class Plaga extends CoreMob implements Enemigo {
     protected float danoRecibido(DamageSource src, float amount) {
         if (src.getEntity() instanceof ServerPlayer p) {
             amount *= com.harvestcrops.economia.Mejoras.danoContraPlagas(p);
+            // con resortera, arco, ballesta o lanzadores (proyectiles), el "¡tac!" de que le pegaste se oye donde está el que tiró
+            // (las balas ya lo traen en el juego del que dispara)
+            if (src.getDirectEntity() != null && src.getDirectEntity() != p
+                    && !src.getDirectEntity().getTags().contains(com.harvestcrops.defensa.Defensas.TORRETA)) {
+                p.level().playSound(null, p.getX(), p.getY(), p.getZ(), com.harvestcrops.registry.ModSounds.TODOS.get("arma.impacto").get(), net.minecraft.sounds.SoundSource.PLAYERS,
+                        0.5F, 0.95F + getRandom().nextFloat() * 0.1F);
+            }
         }
         return amount;
     }

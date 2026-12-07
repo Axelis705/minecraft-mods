@@ -206,8 +206,8 @@ public final class PruebaCliente {
                 t.lookFrom(0.5, OY, 3.5, 0.5, OY + 2.3, -3.5);
                 dineroAntes = dinero();
             });
-            for (int i = 0; i < 6; i++) {
-                t.add("tiro_" + i, 1000, ArmasCliente::pruebaDisparar);
+            for (int i = 0; i < 9; i++) {
+                t.add("tiro_" + i, 900, ArmasCliente::pruebaDisparar);
             }
             t.waitFor("cuervo derribado", 6000, () -> plagasCerca() == 0);
             t.add("cobro", 800, () -> t.check(dinero() > dineroAntes, "el cuervo derribado dio monedas (" + dineroAntes + " -> " + dinero() + ")"));

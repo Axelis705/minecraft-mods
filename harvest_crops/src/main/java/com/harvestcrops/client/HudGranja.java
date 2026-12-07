@@ -164,7 +164,7 @@ public final class HudGranja {
         Font f = Ui.font();
         float a = Ui.ease(aparece);
         boolean grande = m.dentro() && !m.lejos();
-        int pw = grande ? 132 : m.lejos() ? 116 : 104;
+        int pw = grande ? 132 : m.lejos() ? 132 : 104;
         int x = w - pw - 6 + Math.round((1 - a) * (pw + 10));
         int y = h / 2 - (grande ? 62 : 26);
         // fondo: madera oscura con borde de color según cómo va
@@ -174,12 +174,18 @@ public final class HudGranja {
             case RESUMEN -> m.resultado() == 1 ? 0xFF8AD86A : 0xFFE05A5A;
             default -> 0xFF9BE08A;
         };
-        int alto = grande ? 124 : 52;
+        int alto = grande ? 124 : m.lejos() && m.estado() == CALMA ? 60 : 52;
         Ui.round(g, x - 1, y - 1, pw + 2, alto + 2, Ui.alpha(0xFF000000, 0.55F * a));
         g.fillGradient(x, y, x + pw, y + alto, Ui.alpha(0xF0302216, 0.92F * a), Ui.alpha(0xF01A120B, 0.92F * a));
         g.fill(x, y, x + 2, y + alto, Ui.alpha(acento, a));
         // título: la granja de quién
         String titulo = Component.translatable(M + ".hud.granja", m.dueno().isEmpty() ? "?" : m.dueno()).getString();
+        if (HarvestCrops.PRUEBA) {
+            // la versión de prueba se nota
+            String pr = Component.translatable(M + ".prueba.tag").getString();
+            g.drawString(f, pr, x + pw - 5 - f.width(pr), y + 4, Ui.alpha(0xFFFF9A3A, a), true);
+            titulo = Ui.fit(titulo, pw - 14 - f.width(pr));
+        }
         g.drawString(f, Ui.fit(titulo, pw - 10), x + 6, y + 4, Ui.alpha(0xFFF0E2C8, a), true);
         int yy = y + 16;
         // lo principal: el contador o la oleada

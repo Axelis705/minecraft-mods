@@ -21,7 +21,8 @@ public final class ArmasGranja {
 
     /** Solo los enemigos de la granja reciben daño de estas armas. */
     private static ArmaDef base(String nombre) {
-        return new ArmaDef(M, nombre).solo(e -> e instanceof com.harvestcrops.enemigo.Enemigo);
+        // al pegarle a la plaga: la marca en la cruz y el "¡tac!"
+        return new ArmaDef(M, nombre).solo(e -> e instanceof com.harvestcrops.enemigo.Enemigo).sonidoImpacto(s("impacto"));
     }
 
     private static String s(String n) {

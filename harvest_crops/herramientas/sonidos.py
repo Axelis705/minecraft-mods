@@ -87,25 +87,88 @@ def mezclar(*partes):
 
 
 # ================================================================================ disparos
-def disparo(d=0.9, grave=90, cuerpo=1.0, chasquido=1.0, cola=0.5, brillo=3500, mecanismo=0.3, eco_s=0.18, var=0.0):
+# Un disparo que "pega" se arma en capas (como en los juegos): 1) el chasquido (2-3 ms, muy agudo), 2) el golpe grave que se siente en el
+# pecho (un "bombo" de 50-90 Hz que cae rapidísimo, sin que se oiga como "piu"), 3) el cuerpo (ruido medio que se apaga en 30-80 ms),
+# 4) el soplido de los gases, todo apretado con saturación suave (suena fuerte sin tronar), y luego 5) los rebotes del campo (tres ecos
+# cortos y apagados), 6) la cola del aire libre (reverberación oscura) y 7) el mecanismo del arma y el casquillo que cae.
+def ping(t, frecs, caida, ini=0.0, nivel=1.0):
+    """Golpecito metálico: varias resonancias que se apagan."""
+    x = np.zeros(len(t))
+    for k, f in enumerate(frecs):
+        x += tono(t, f, k * 1.3) * env(t, 0.0003, caida / (1 + 0.35 * k), ini) / (1 + 0.6 * k)
+    return x * nivel
+
+
+def clac(t, ini, nivel=1.0, lo=1200, hi=6500, metal=(1900, 3400, 5200), caida=0.012):
+    """Un clac de mecanismo: ruido seco + un poco de metal."""
+    n = len(t)
+    return (banda(ruido(n), lo, hi) * env(t, 0.0003, 0.004, ini) * 1.3 + ping(t, metal, caida, ini, 0.5)) * nivel
+
+
+def reverb(x, largo=0.8, oscuro=2200, nivel=0.2):
+    """Cola de aire libre: ruido que se apaga y se oscurece (convolución)."""
+    from scipy.signal import fftconvolve
+    m = int(largo * SR)
+    tt = np.arange(m) / SR
+    ir = banda(ruido(m), 250, oscuro) * np.exp(-tt / (largo / 5.5)) + banda(ruido(m), 180, oscuro / 2.5) * np.exp(-tt / (largo / 3.5)) * 0.5
+    ir[: int(0.012 * SR)] *= np.linspace(0, 1, int(0.012 * SR))       # sin sonido directo (ya está)
+    ir /= np.sqrt(np.sum(ir ** 2)) + 1e-9
+    return fftconvolve(x, ir)[: len(x) + m] * nivel * 6
+
+
+def disparo(d=1.0, cal=1.0, golpe=1.0, chasquido=1.0, cuerpo_ms=45, cola=1.0, cola_s=0.7, brillo=7000, mec=(), casquillo=False,
+            lejos=(), var=1.0):
     t = t_(d)
     n = len(t)
-    k = 1 + var * (rng.random() - 0.5) * 0.12
-    # chasquido de la boca (muy corto, muy agudo)
-    cr = altos(ruido(n), 1800) * env(t, 0.0002, 0.004) * 1.6 * chasquido
-    # el estampido: grave que baja rapidito
-    f = (grave * 2.4 * k) * np.exp(-t / 0.035) + grave * k
-    boom = tono(t, f) * env(t, 0.001, 0.07) * 1.4 * cuerpo
-    boom += bajos(ruido(n), 260) * env(t, 0.001, 0.09) * 1.8 * cuerpo
-    # el aire / gases (ruido medio que se apaga)
-    gas = banda(ruido(n), 400, brillo) * env(t, 0.001, 0.05) * 1.1
-    # cola del eco al aire libre (ruido grave que retumba)
-    col = bajos(ruido(n), 900) * env(t, 0.02, 0.22 * cola + 0.05, 0.02) * 0.55 * cola
-    # el mecanismo (clic metálico)
-    mec = altos(ruido(n), 3000) * env(t, 0.0003, 0.006, 0.045) * mecanismo
-    x = sat(cr + boom + gas + col + mec, 1.8)
-    x = eco(x, eco_s, 0.22 * cola, 1800)
-    return norm(x[:int(d * SR)], 0.95)
+    k = 1 + var * (rng.random() - 0.5) * 0.08          # cada variante un poquito distinta
+    # 1) el chasquido supersónico
+    cr = altos(ruido(n), 2600) * env(t, 0.00008, 0.0022) * 2.2 * chasquido
+    cr += altos(ruido(n), 6000) * env(t, 0.00005, 0.0009) * 1.4 * chasquido
+    # 2) el golpe grave: cae de ~2.6x a su tono en 7 ms (se siente, no se oye "piu")
+    f0 = 78.0 / np.sqrt(cal) * k
+    f = f0 + f0 * 1.6 * np.exp(-t / 0.007)
+    bombo = tono(t, f) * env(t, 0.0006, 0.028 * cal) * 1.5 * golpe
+    bombo += tono(t, 2 * f, 0.7) * env(t, 0.0004, 0.014 * cal) * 0.6 * golpe     # el armónico (que se oiga en bocinas chicas)
+    # 3) el cuerpo (lo que más se oye: medio, apretado)
+    cu = banda(ruido(n), 260 / cal, 3200) * env(t, 0.0004, cuerpo_ms / 1000 * k) * 2.2
+    cu += banda(ruido(n), 90, 380) * env(t, 0.0008, 0.035 * cal) * 1.2 * golpe
+    # 4) el soplido de los gases
+    gas = bajos(ruido(n), brillo) * env(t, 0.0002, 0.011) * 1.3
+    seco = sat(cr + bombo + cu + gas, 1.5)
+    # 5) los rebotes del campo (cortos, apagados y sin retumbo grave)
+    reb = np.zeros(n)
+    for (r, g, c) in ((0.043, 0.16, 3200), (0.081, 0.11, 2400), (0.137, 0.07, 1600)):
+        a = int(r * k * SR)
+        reb[a:] += banda(seco, 220, c)[: n - a] * g * cola
+    # 6) la cola del aire libre
+    x = seco + reb
+    x = x + pad(reverb(seco, cola_s, 2000, 0.065 * cola), n)
+    # ecos lejanos (cerros), para el francotirador
+    for (r, g) in lejos:
+        a = int(r * SR)
+        if a < n:
+            x[a:] += bajos(seco, 700)[: n - a] * g
+    # 7) el mecanismo y el casquillo
+    for (ti, nv) in mec:
+        x += clac(t, ti * k, nv)
+    if casquillo:
+        c0 = 0.34 + rng.random() * 0.12
+        x += ping(t, (3100, 5300, 7400), 0.05, c0, 0.10) + ping(t, (3150, 5400), 0.03, c0 + 0.09 + rng.random() * 0.04, 0.05)
+    x = altos(x, 45)                                    # nada de retumbo debajo de lo que se oye
+    x = norm(x, 1.0)
+    return norm(sat(x * 1.15, 1.1), 0.97)             # un poco más fuerte sin tronar
+
+
+def impacto(cabeza=False):
+    """El "¡tac!" de la marca al pegar: seco y corto (en la cabeza, con un tintineo)."""
+    t = t_(0.18 if not cabeza else 0.35)
+    n = len(t)
+    tac = banda(ruido(n), 1800, 7000) * env(t, 0.0002, 0.003) * 1.4
+    tac += tono(t, 170 * (1 + np.exp(-t / 0.004))) * env(t, 0.0004, 0.02) * 0.9
+    tac += banda(ruido(n), 300, 1400) * env(t, 0.0004, 0.012) * 0.7         # lo blando (pluma y carne)
+    if cabeza:
+        tac += ping(t, (2400, 4100, 6200), 0.09, 0.0, 0.55)
+    return norm(sat(tac, 1.6), 0.8)
 
 
 def tirachinas():
@@ -188,8 +251,12 @@ def explosion(d=2.2, grande=False):
         g = ruido(m) * np.hanning(m) * rng.uniform(0.2, 0.7) * np.exp(-a / SR / 0.6)
         escombros[a:a + m] += g[:max(0, n - a)]
     escombros = banda(escombros, 1000, 6000) * 0.8
-    x = sat(golpe + rafaga + retumbo + escombros, 2.2)
-    return norm(eco(x, 0.35, 0.25, 800)[:n], 0.97)
+    # el golpe de pecho (como el de los disparos, más grave)
+    pecho = tono(t, 42 + 70 * np.exp(-t / 0.012)) * env(t, 0.001, 0.12 if grande else 0.09) * 1.6
+    cr = altos(ruido(n), 2000) * env(t, 0.0001, 0.004) * 1.5
+    x = sat(golpe + rafaga + retumbo + escombros + pecho + cr, 2.4)
+    x = x + pad(reverb(x, 1.6 if grande else 1.1, 900, 0.14), n)
+    return norm(eco(x, 0.35, 0.2, 700)[:n], 0.97)
 
 
 def papa_golpe():
@@ -418,47 +485,51 @@ def main():
     evento('arma.ballesta_tensar', [norm(mezclar(estirar(1.2, 70, 150, 1500), mecanismo([(0.3, 1500, 5000, 0.4, 0), (0.6, 1500, 5000, 0.5, 0),
                                                                                          (0.9, 1500, 5000, 0.6, 0)], 1.3)), 0.7)], 'tensar')
     evento('arma.ballesta_lista', [mecanismo([(0.0, 1800, 7000, 1.0, 1400)], 0.2)], 'lista')
-    evento('arma.pistola', [D(0.8, 110, 0.9, 1.1, 0.45, 4200, 0.5, 0.16, 1) for _ in range(3)], 'disparo')
+    evento('arma.pistola', [D(0.85, 0.85, 1.0, 1.15, 34, 0.75, 0.6, 7500, [(0.028, 0.7), (0.06, 0.45)], True) for _ in range(3)], 'disparo')
     evento('arma.pistola_recarga', [mecanismo([(0.0, 1500, 5000, 0.6, 0), (0.15, 900, 3000, 0.5, 0), (0.55, 1600, 6000, 1.0, 1800)], 0.8)],
            'recarga')
     evento('arma.pistola_lista', [mecanismo([(0.0, 2000, 7000, 0.9, 1500), (0.08, 2500, 8000, 0.8, 2200)], 0.25)], 'lista')
-    evento('arma.revolver', [D(1.0, 85, 1.2, 1.0, 0.6, 3600, 0.25, 0.2, 1) for _ in range(3)], 'disparo')
+    evento('arma.revolver', [D(1.1, 1.2, 1.25, 1.0, 52, 0.95, 0.85, 6500, [(0.035, 0.35)]) for _ in range(3)], 'disparo')
     evento('arma.revolver_recarga', [mecanismo([(0.0, 1200, 4000, 0.7, 0)] + [(0.18 + i * 0.12, 2500, 7000, 0.5, 2600) for i in range(6)] +
                                                 [(1.0, 1500, 5000, 0.8, 0)], 1.2)], 'recarga')
     evento('arma.revolver_lista', [mecanismo([(0.0, 1500, 6000, 1.0, 1200), (0.1, 3000, 9000, 0.6, 3000)], 0.3)], 'lista')
-    evento('arma.escopeta', [D(1.3, 70, 1.6, 0.9, 0.9, 3000, 0.2, 0.24, 1) for _ in range(3)], 'escopeta')
+    evento('arma.escopeta', [D(1.3, 1.6, 1.45, 0.75, 78, 1.1, 1.0, 5000) for _ in range(3)], 'escopeta')
     evento('arma.escopeta_quiebre', [mecanismo([(0.0, 800, 3000, 1.0, 600), (0.05, 2000, 6000, 0.4, 0)], 0.4)], 'quiebre')
     evento('arma.escopeta_cierra', [mecanismo([(0.0, 700, 2500, 1.0, 500), (0.03, 2500, 8000, 0.6, 0)], 0.3)], 'cierra')
-    evento('arma.subfusil', [D(0.45, 100, 0.8, 1.0, 0.3, 4000, 0.4, 0.12, 1) for _ in range(3)], 'subfusil')
+    evento('arma.subfusil', [D(0.42, 0.72, 0.85, 1.0, 26, 0.45, 0.32, 7500, [(0.022, 0.4)]) for _ in range(3)], 'subfusil')
     evento('arma.rifle_recarga', [mecanismo([(0.0, 1400, 4500, 0.7, 0), (0.12, 800, 2500, 0.5, 0), (0.55, 1500, 5000, 1.0, 1200),
                                              (0.62, 2000, 6000, 0.5, 0)], 0.85)], 'recarga')
     evento('arma.rifle_lista', [mecanismo([(0.0, 1500, 5000, 0.9, 900), (0.12, 2000, 7000, 1.0, 1500)], 0.3)], 'lista')
-    evento('arma.escopeta_bomba', [D(1.3, 68, 1.7, 0.9, 0.9, 2800, 0.15, 0.24, 1) for _ in range(3)], 'escopeta')
+    evento('arma.escopeta_bomba', [D(1.3, 1.65, 1.5, 0.75, 80, 1.1, 1.0, 4800) for _ in range(3)], 'escopeta')
     evento('arma.escopeta_bomba_rack', [mecanismo([(0.0, 600, 2500, 1.0, 400), (0.04, 2000, 6000, 0.5, 0), (0.2, 600, 2500, 1.0, 450),
                                                    (0.23, 2500, 7000, 0.6, 0)], 0.4)], 'bomba')
     evento('arma.escopeta_cartucho', [cartucho() for _ in range(2)], 'cartucho')
-    evento('arma.rifle', [D(1.2, 80, 1.3, 1.3, 0.8, 3800, 0.2, 0.26, 1) for _ in range(3)], 'disparo')
+    evento('arma.rifle', [D(1.2, 1.2, 1.2, 1.4, 50, 1.0, 0.95, 7500, (), True) for _ in range(3)], 'disparo')
     evento('arma.rifle_palanca', [mecanismo([(0.0, 900, 3500, 0.9, 700), (0.03, 2500, 7000, 0.5, 0), (0.2, 900, 3500, 1.0, 800),
                                              (0.22, 2500, 8000, 0.6, 1600)], 0.35)], 'palanca')
     evento('arma.rifle_cartucho', [cartucho() for _ in range(2)], 'cartucho')
-    evento('arma.fusil', [D(0.6, 90, 1.0, 1.4, 0.45, 4500, 0.3, 0.16, 1) for _ in range(3)], 'fusil')
-    evento('arma.francotirador', [D(1.9, 70, 1.5, 1.8, 1.4, 4000, 0.15, 0.42, 1) for _ in range(2)], 'francotirador')
+    evento('arma.fusil', [D(0.55, 1.0, 1.05, 1.45, 34, 0.55, 0.4, 8000, [(0.02, 0.45)], True) for _ in range(3)], 'fusil')
+    evento('arma.francotirador', [D(2.2, 1.45, 1.35, 1.9, 60, 1.3, 1.5, 8000, (), False, ((0.42, 0.22), (0.78, 0.12), (1.2, 0.06)))
+                                  for _ in range(2)], 'francotirador')
     evento('arma.francotirador_cerrojo', [mecanismo([(0.0, 1000, 3500, 0.8, 0), (0.12, 1500, 5000, 0.7, 0), (0.32, 1500, 5000, 0.8, 0),
                                                      (0.42, 1000, 3500, 1.0, 900)], 0.55)], 'cerrojo')
-    evento('arma.lanzapapas', [norm(mezclar(D(0.9, 55, 1.3, 0.3, 0.6, 1500, 0.0, 0.2, 1), bajos(ruido(int(0.5 * SR)), 500)
-                                            * env(t_(0.5), 0.005, 0.12) * 0.8), 0.9) for _ in range(2)], 'lanzapapas')
+    evento('arma.lanzapapas', [norm(mezclar(D(0.9, 2.0, 1.4, 0.0, 70, 0.6, 0.6, 1400),
+                                            banda(ruido(int(0.6 * SR)), 500, 3500) * env(t_(0.6), 0.004, 0.09) * 0.6,
+                                            tono(t_(0.6), 95 + 60 * np.exp(-t_(0.6) / 0.02)) * env(t_(0.6), 0.002, 0.08) * 0.8), 0.92)
+                               for _ in range(2)], 'lanzapapas')
     evento('arma.lanzapapas_recarga', [norm(mezclar(mecanismo([(0.0, 400, 1500, 0.8, 0), (0.6, 2000, 6000, 0.6, 1800)], 0.9),
                                                     pad(papa_golpe() * 0.3, int(0.9 * SR))), 0.7)], 'recarga')
     evento('arma.papa_golpe', [papa_golpe() for _ in range(2)], 'papa')
-    evento('arma.lanzagranadas', [norm(mezclar(D(0.7, 60, 1.4, 0.4, 0.4, 1800, 0.3, 0.2, 1),
-                                               tono(t_(0.3), 140 * np.exp(-t_(0.3) / 0.05) + 70) * env(t_(0.3), 0.001, 0.06)), 0.9)
-                                  for _ in range(2)], 'granada')
+    evento('arma.lanzagranadas', [norm(mezclar(D(0.8, 1.7, 1.5, 0.25, 40, 0.6, 0.6, 2500, [(0.05, 0.4)]),
+                                               ping(t_(0.8), (310, 620, 930), 0.12, 0.0, 0.35)), 0.92) for _ in range(2)], 'granada')
     evento('arma.explosion', [explosion(2.0) for _ in range(2)], 'explosion')
-    evento('arma.ametralladora', [D(0.5, 85, 1.1, 1.3, 0.35, 3800, 0.3, 0.12, 1) for _ in range(3)], 'ametralladora')
-    evento('arma.lanzacohetes', [norm(mezclar(D(1.2, 50, 1.6, 0.6, 0.9, 2200, 0.0, 0.3, 1),
-                                              banda(ruido(int(1.2 * SR)), 300, 3000) * env(t_(1.2), 0.02, 0.35) * 1.2), 0.95)], 'cohete')
+    evento('arma.ametralladora', [D(0.5, 1.15, 1.2, 1.35, 40, 0.5, 0.38, 7000, [(0.018, 0.35)]) for _ in range(3)], 'ametralladora')
+    evento('arma.lanzacohetes', [norm(mezclar(D(1.4, 2.2, 1.5, 0.8, 60, 1.0, 1.0, 3000),
+                                              banda(ruido(int(1.4 * SR)), 250, 3200) * env(t_(1.4), 0.015, 0.4, 0.01) * 1.0,
+                                              altos(ruido(int(1.4 * SR)), 3000) * env(t_(1.4), 0.03, 0.25, 0.02) * 0.35), 0.95)], 'cohete')
     evento('arma.lanzacohetes_recarga', [mecanismo([(0.0, 500, 1800, 0.8, 0), (0.4, 600, 2200, 0.7, 0), (0.75, 1200, 5000, 1.0, 900)], 1.0)],
            'recarga')
+    evento('arma.impacto', [impacto() for _ in range(3)], 'impacto')
     evento('arma.explosion_grande', [explosion(3.0, True)], 'explosion')
     # cuervos y granja
     evento('graznido', [graznido(rng.uniform(640, 820), rng.uniform(0.3, 0.4)) for _ in range(3)] + [craa_doble()], 'graznido')

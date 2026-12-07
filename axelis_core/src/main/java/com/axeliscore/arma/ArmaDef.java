@@ -71,6 +71,8 @@ public final class ArmaDef {
     public String proyectil;
     public float rapidezProyectil = 2.5F;
     public String sonidoDisparo = "", sonidoRecarga = "", sonidoVacio = "minecraft:block.dispenser.fail", sonidoListo = "", sonidoCartucho = "";
+    /** (Core 1.11.1) Lo que oye el que dispara cuando su bala le pega a algo vivo (con la marca en la cruz). Vacío = solo la marca. */
+    public String sonidoImpacto = "";
     /** Color del fogonazo (0 = sin fogonazo: arcos y resorteras). */
     public int colorFogonazo = 0xFFD08A;
     public boolean casquillos = true;
@@ -188,6 +190,12 @@ public final class ArmaDef {
     public ArmaDef sonidosRecarga(String listo, String cartucho) {
         this.sonidoListo = listo;
         this.sonidoCartucho = cartucho;
+        return this;
+    }
+
+    /** (Core 1.11.1) El "¡tac!" que oye el que dispara al pegarle a algo vivo (en la cabeza suena más agudo). */
+    public ArmaDef sonidoImpacto(String s) {
+        this.sonidoImpacto = s;
         return this;
     }
 

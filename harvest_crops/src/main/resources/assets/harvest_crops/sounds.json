@@ -382,5 +382,13 @@
    "harvest_crops:rey/muere"
   ],
   "subtitle": "harvest_crops.subtitle.rey_muere"
+ },
+ "arma.impacto": {
+  "sounds": [
+   "harvest_crops:arma/impacto_1",
+   "harvest_crops:arma/impacto_2",
+   "harvest_crops:arma/impacto_3"
+  ],
+  "subtitle": "harvest_crops.subtitle.impacto"
  }
 }

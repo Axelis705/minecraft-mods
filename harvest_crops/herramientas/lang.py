@@ -47,6 +47,8 @@ ES = {
     M + '.campana.puesta': 'Granja nueva: su zona es el círculo enfrente de la campana (%s bloques de radio). Con cultivos adentro, la '
                            'temporada empieza sola.',
     M + '.aviso.1min': '¡Tu granja: los cuervos llegan en 1 minuto!',
+    M + '.prueba.tag': 'PRUEBA',
+    M + '.prueba.bienvenida': '§6Versión de prueba:§r los cuervos llegan cada minuto (en la campana: 1, 2, 5 o 20) y te di 3000 monedas para probar armas y torretas.',
     M + '.aviso.30s_lejos': '¡Tu granja: se oyen cuervos! Llegan en 30 segundos',
     M + '.aviso.atacan': '¡Los cuervos atacan tu granja!',
     M + '.aviso.donde': 'Ve a defenderla: está en %s, %s',
@@ -177,6 +179,8 @@ EN = {
     M + '.campana.puesta': 'New farm: its zone is the circle in front of the bell (%s blocks radius). With crops inside, the season '
                            'starts on its own.',
     M + '.aviso.1min': 'Your farm: the crows arrive in 1 minute!',
+    M + '.prueba.tag': 'TEST',
+    M + '.prueba.bienvenida': '§6Test version:§r crows come every minute (at the bell: 1, 2, 5 or 20) and you got 3000 coins to try weapons and turrets.',
     M + '.aviso.30s_lejos': 'Your farm: crows can be heard! 30 seconds left',
     M + '.aviso.atacan': 'Crows are attacking your farm!',
     M + '.aviso.donde': 'Go defend it: it is at %s, %s',
@@ -297,6 +301,7 @@ EN = {
 }
 
 SUBS = {
+    'impacto': ('Le pegaste', 'Hit'),
     'tirachinas': ('Resortera', 'Slingshot fires'), 'tensar': ('Se tensa', 'Drawn'), 'golpe': ('Piedra golpea', 'Stone hits'),
     'arco': ('Flecha', 'Arrow loosed'), 'ballesta': ('Ballesta dispara', 'Crossbow fires'), 'lista': ('Arma lista', 'Weapon ready'),
     'disparo': ('Disparo', 'Gunshot'), 'recarga': ('Recarga', 'Reloading'), 'escopeta': ('Escopetazo', 'Shotgun blast'),

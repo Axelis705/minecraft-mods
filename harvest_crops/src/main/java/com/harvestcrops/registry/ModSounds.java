@@ -30,7 +30,7 @@ public final class ModSounds {
             "escopeta_quiebre", "escopeta_cierra", "subfusil", "rifle_recarga", "rifle_lista", "escopeta_bomba", "escopeta_bomba_rack",
             "escopeta_cartucho", "rifle", "rifle_palanca", "rifle_cartucho", "fusil", "francotirador", "francotirador_cerrojo", "lanzapapas",
             "lanzapapas_recarga", "papa_golpe", "lanzagranadas", "explosion", "ametralladora", "lanzacohetes", "lanzacohetes_recarga",
-            "explosion_grande"};
+            "explosion_grande", "impacto"};
 
     static {
         for (String a : ARMAS) {

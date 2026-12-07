@@ -41,10 +41,10 @@ import net.minecraft.world.phys.Vec3;
  */
 public class Cuervo extends Plaga {
     public enum Tipo {
-        COMUN(8, 70, 2, 3, 1.0F, 1.0F),
-        LADRON(10, 46, 0, 6, 1.0F, 1.25F),
-        BLINDADO(24, 80, 3, 8, 1.15F, 0.8F),
-        CUERVITO(3, 40, 1, 1, 0.62F, 1.45F);
+        COMUN(12, 62, 2, 3, 1.0F, 1.0F),
+        LADRON(14, 42, 0, 6, 1.0F, 1.25F),
+        BLINDADO(34, 72, 3, 8, 1.15F, 0.8F),
+        CUERVITO(5, 36, 1, 1, 0.62F, 1.45F);
 
         public final float vida, escala, rapidez;
         public final int comer, fuerza, monedas;
@@ -272,7 +272,9 @@ public class Cuervo extends Plaga {
                     0.15, 0.05);
             playSound(ModSounds.PICOTEO.get(), 0.7F, 0.9F + getRandom().nextFloat() * 0.3F);
         }
-        if (t >= tipo.comer) {
+        // en las oleadas de más adelante (y en cada temporada) comen más rápido
+        int dura = Math.max(tipo.comer / 2, Math.round(tipo.comer * (1 - 0.05F * (g.oleada - 1)) * (1 - 0.06F * Math.min(4, g.temporadas))));
+        if (t >= dura) {
             if (tipo == Tipo.LADRON) {
                 botin = new ItemStack(st.getBlock().asItem());
                 Granjas.perder(l, g, objetivo);

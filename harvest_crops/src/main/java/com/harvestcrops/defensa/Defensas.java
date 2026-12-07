@@ -22,6 +22,9 @@ import java.util.UUID;
 
 /** (Servidor) Lo que hacen las defensas durante una oleada: apuntar a la plaga más cercana que ven y disparar; el espantapájaros asusta. */
 public final class Defensas {
+    /** Etiqueta de los proyectiles de las torretas. */
+    public static final String TORRETA = "harvest_torreta";
+
     /** Cuándo puede volver a disparar cada una (tiempo del mundo). */
     private static final Map<BlockPos, Long> LISTA = new HashMap<>();
 
@@ -60,6 +63,7 @@ public final class Defensas {
             Entity quien = dueno != null && Granjas.valido(dueno) ? dueno : null;
             Proyectil pr = Proyectil.hacia(l, d.tipoProyectil(), quien, boca, blanco, d.rapidez());
             pr.con(d.dano, e -> e instanceof Enemigo);
+            pr.addTag(TORRETA);   // (para no hacer el "¡tac!" del jugador cuando pega la torreta)
             Vec3 v = pr.getDeltaMovement();
             if (d == Defensa.AMETRALLADORA) {
                 // un poco de dispersión

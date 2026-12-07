@@ -440,13 +440,13 @@ public final class Granjas {
 
     /** Cuánto dura la calma antes de la siguiente oleada (ticks). */
     public static int calma(Granja g) {
-        int min = CFG.num("calma_minutos", 20, 1, 240, "Minutos entre oleadas (cada granja puede elegir otro en su campana)");
+        int min = HarvestCrops.PRUEBA ? 1 : CFG.num("calma_minutos", 20, 1, 240, "Minutos entre oleadas (cada granja puede elegir otro en su campana)");
         int seg = g.calmaMin > 0 ? g.calmaMin * 60 : min * 60;
         return Math.max(10, prueba > 0 ? prueba : seg) * 20;
     }
 
     /** Lo que se puede elegir en la campana (minutos entre oleadas). */
-    public static final int[] INTERVALOS = {10, 20, 30, 60};
+    public static final int[] INTERVALOS = HarvestCrops.PRUEBA ? new int[] {1, 2, 5, 20} : new int[] {10, 20, 30, 60};
 
     /** ¿Hay alguien de la granja conectado (donde sea)? */
     public static boolean conectado(MinecraftServer s, Granja g) {

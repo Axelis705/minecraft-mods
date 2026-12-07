@@ -32,13 +32,18 @@ public final class Oleadas {
 
     /** Tiempo máximo de una oleada (ticks): después los que queden se van. */
     public static int limite(Granja g) {
-        return (120 + 15 * g.oleada + (esJefe(g.oleada) ? 240 : 0)) * 20;
+        return (150 + 22 * g.oleada + (esJefe(g.oleada) ? 240 : 0)) * 20;
+    }
+
+    /** Cuántos pueden estar volando a la vez (los demás esperan su turno): más en las oleadas de más adelante. */
+    public static int alMismoTiempo(Granja g) {
+        return Math.min(40, 14 + 2 * g.oleada + 4 * (Math.max(1, g.jugadoresAhora) - 1));
     }
 
     /** Cuánta vida más traen (por jugadores en la zona, por la ronda y por las temporadas terminadas). */
     public static float multVida(Granja g) {
         int n = Math.max(1, g.jugadoresAhora);
-        return (1 + 0.6F * (n - 1)) * (1 + 0.12F * (g.oleada - 1)) * (1 + 0.25F * g.temporadas);
+        return (1 + 0.6F * (n - 1)) * (1 + 0.2F * (g.oleada - 1)) * (1 + 0.3F * g.temporadas);
     }
 
     /** Arma la cola de la oleada. */
@@ -46,8 +51,9 @@ public final class Oleadas {
         g.cola.clear();
         int n = Math.max(1, g.jugadoresAhora);
         int o = g.oleada;
-        float k = (1 + 0.4F * (n - 1)) * (1 + 0.2F * g.temporadas);
-        int total = Math.round((5 + 2 * (o - 1)) * k);
+        float k = (1 + 0.45F * (n - 1)) * (1 + 0.2F * g.temporadas);
+        // cada oleada trae bastantes más que la anterior: 10, 14, 19, 24, ..., 58 en la 9 (jugando solo)
+        int total = Math.round((10 + 4 * (o - 1) + 0.25F * (o - 1) * (o - 1)) * k);
         // reparto por tipo según la ronda
         float[] pct = switch (Math.min(o, 9)) {
             case 1 -> new float[] {1F, 0, 0, 0};
@@ -81,7 +87,8 @@ public final class Oleadas {
             do {
                 t = r.nextInt(4);
             } while (cuantos[t] <= 0);
-            int grupo = Math.min(cuantos[t], t == CUERVITO ? 3 : 1 + r.nextInt(2));
+            // grupos más grandes conforme avanza la temporada
+            int grupo = Math.min(cuantos[t], t == CUERVITO ? 3 + r.nextInt(2) : 1 + r.nextInt(2 + Math.min(2, o / 3)));
             g.cola.add(new int[] {t, grupo});
             cuantos[t] -= grupo;
             quedan -= grupo;
@@ -100,7 +107,7 @@ public final class Oleadas {
 
     /** Suelta el siguiente grupo cuando le toca. */
     public static void soltar(ServerLevel l, Granja g) {
-        if (g.cola.isEmpty() || g.ticksOleada < g.siguienteSalida) {
+        if (g.cola.isEmpty() || g.ticksOleada < g.siguienteSalida || g.enemigos.size() >= alMismoTiempo(g)) {
             return;
         }
         int[] c = g.cola.remove(0);
@@ -130,7 +137,13 @@ public final class Oleadas {
                 com.harvestcrops.HarvestCrops.LOGGER.info("HARVEST_JEFE rey_cuervo llega a {}", g.pos);
             }
         }
-        g.siguienteSalida = g.ticksOleada + 12 + r.nextInt(20) + (c[0] == BLINDADO ? 10 : 0) + (c[0] == REY ? 120 : 0);
+        // salen más seguido en las oleadas de más adelante
+        int espera = Math.max(5, 12 - o(g)) + r.nextInt(Math.max(6, 18 - o(g)));
+        g.siguienteSalida = g.ticksOleada + espera + (c[0] == BLINDADO ? 8 : 0) + (c[0] == REY ? 120 : 0);
+    }
+
+    private static int o(Granja g) {
+        return g.oleada;
     }
 
     private static EntityType<?> tipo(int t) {

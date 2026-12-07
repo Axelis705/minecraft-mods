@@ -41,6 +41,20 @@ import org.slf4j.Logger;
 public class HarvestCrops {
     public static final String MODID = "harvest_crops";
     public static final Logger LOGGER = LogUtils.getLogger();
+    /**
+     * La versión de prueba (para probar rápido): los cuervos llegan cada minuto y empiezas con dinero. Es el mismo jar con el archivo
+     * {@code com/harvestcrops/prueba.txt} adentro (lo agrega la herramienta que arma el jar de prueba).
+     */
+    public static final boolean PRUEBA = esPrueba();
+
+    private static boolean esPrueba() {
+        try {
+            return HarvestCrops.class.getResource("prueba.txt") != null
+                    || HarvestCrops.class.getClassLoader().getResource("com/harvestcrops/prueba.txt") != null;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
     /** Canal de mensajes del mod: si cambias qué mensajes hay, sube el número. */
     public static final Net NET = new Net(MODID, "main", 1);
     /** Acciones de la pantalla de la campana (el servidor siempre comprueba). */
@@ -49,6 +63,9 @@ public class HarvestCrops {
 
     public HarvestCrops(FMLJavaModLoadingContext context) {
         AxelisCore.use(MODID);
+        if (PRUEBA) {
+            LOGGER.info("HARVEST_MODO prueba: los cuervos llegan cada minuto y se empieza con dinero");
+        }
         //#if MC >= 26.1
         //$$ BusGroup bus = context.getModBusGroup();
         //$$ FMLCommonSetupEvent.getBus(bus).addListener(this::commonSetup);
@@ -83,6 +100,13 @@ public class HarvestCrops {
             Plat.give(p, new ItemStack(ModRegistry.CAMPANA_ITEM.get()));
             Plat.give(p, new ItemStack(ModRegistry.get(ArmasGranja.TIRACHINAS.id.getPath())));
             Plat.msg(p, Component.translatable(MODID + ".bienvenida"), false);
+        }
+        // versión de prueba: una vez, dinero para probar armas y torretas (también en un mundo donde ya jugabas)
+        if (PRUEBA && !Nbt.b(d, "prueba_dinero")) {
+            d.putBoolean("prueba_dinero", true);
+            Dinero.sumar(p, 3000, "prueba");
+            PlayerStore.save(p, MODID);
+            Plat.msg(p, Component.translatable(MODID + ".prueba.bienvenida"), false);
         }
     }
 

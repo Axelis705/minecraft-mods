@@ -32,7 +32,7 @@ AxelisCore.onBreak((jugador, mundo, pos, bloque) -> ...);  // un jugador rompe u
 AxelisCore.onServerTick(servidor -> ...);    // al final de cada tick del servidor (20 por segundo)
 ```
 
-Versión actual: **1.11.0 (API 16)**. Un mod que necesita algo nuevo lo pide en su `mods.toml` (`versionRange="[1.7.0,)"`).
+Versión actual: **1.11.1 (API 16)**. Un mod que necesita algo nuevo lo pide en su `mods.toml` (`versionRange="[1.7.0,)"`).
 
 | API | Qué se agregó |
 |---|---|
@@ -312,6 +312,8 @@ public static final ArmaDef REVOLVER = Armas.registrar(new ArmaDef(MODID, "revol
   servidor lo comprueba (cadencia, balas, alcance). `.proyectil("mod:tipo", rapidez)` dispara un `ProyectilTipo` en vez de balas.
   `.perdigones(n)` para escopetas, `.atraviesa(n)`, `.alcance`, `.dispersion(cadera, apuntando)`, `.critico`, `.empuje`, `.automatica()`.
 - **Solo a quien debe**: `.solo(predicado)`: las balas atraviesan a todo lo demás (no rompen el juego normal).
+- **Al pegar** (Core 1.11.1): el que dispara ve una marca en la cruz (amarilla en la cabeza) y oye `.sonidoImpacto("mod:arma.impacto")`
+  (si no se pone, solo la marca). Solo con balas; los proyectiles no.
 - **Recarga** con R (o al quedarse sin balas): `Recarga.CARGADOR | TAMBOR | QUIEBRE | UNO_A_UNO | TENSAR | TUBO`.
 - **Mejoras**: `Armas.mejora((jugador, def, que, valor) -> ...)` cambia `Armas.DANO`, `CADENCIA`, `CARGADOR`, `RECARGA`... por jugador.
 - **Primera persona**: clic derecho apunta (`.zoom(fov, telescopica)`), `.enMano(x, y, z)`, `.apuntando(x, y, z)`, `.escalaMano(s)`,
