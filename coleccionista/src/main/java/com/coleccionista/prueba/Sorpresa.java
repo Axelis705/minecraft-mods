@@ -207,6 +207,11 @@ public final class Sorpresa {
 
     /** Los vivos pasan (sin que se note) del pasillo de la caja de música al del teatrito y se abren las puertas al salón. */
     public static Component llegar(MinecraftServer s) {
+        // (6-dic-2026) "Llegar ya" es para la llegada: con el juego ya empezado no lo vuelve a empezar (en el ensayo un "llegar" a destiempo
+        // reinició la sorpresa a medias y se saltó la decisión del organizador)
+        if (fase != Fase.NADA && fase != Fase.PASILLO && fase != Fase.LLEGANDO) {
+            return Component.translatable(MOD + ".sor.cmd.no");
+        }
         // (2-dic-2026) las parejas o equipos de la sala anterior ya no cuentan aquí (si no, siguen saliendo en la tarjeta)
         Evento.get(s).sinEquipos(s);
         if (!Complejo.construido(s, "sorpresa")) {

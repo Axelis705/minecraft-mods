@@ -189,6 +189,10 @@ public final class Veintiuno {
     }
 
     public static Component llegar(MinecraftServer s) {
+        // (6-dic-2026) "Llegar ya" es para la llegada: con el juego ya empezado no lo vuelve a empezar
+        if (fase != Fase.NADA && fase != Fase.PASILLO && fase != Fase.LLEGANDO) {
+            return Component.translatable(MOD + ".v21.cmd.no");
+        }
         // (2-dic-2026) las parejas o equipos de la sala anterior ya no cuentan aquí (si no, siguen saliendo en la tarjeta)
         Evento.get(s).sinEquipos(s);
         if (!Complejo.construido(s, "veintiuno")) {

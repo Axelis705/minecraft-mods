@@ -159,6 +159,8 @@ public final class PruebaNuevo {
             }
             Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON);
         });
+        // la escena de "te agregaron a la colección" tapa el HUD unos 7 segundos: la foto va cuando ya se ve la tarjeta de fantasma
+        t.waitFor("nuevo: terminó la escena de mi eliminación", 15000, () -> !EscenaAviso.pantallaCompleta());
         t.photo("n05_fantasma_hud", 2000, () -> {
             t.hud(true);
             t.lookFrom(8.5, G, 0.5, 20, G + 1, 6);
