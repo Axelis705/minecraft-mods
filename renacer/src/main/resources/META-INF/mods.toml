@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="renacer"
+version="${file.jarVersion}"
+displayName="Renacer"
+authors="Axelis"
+description='''
+Si mueres en survival no reapareces: quedas como alma, tu cuerpo y tu reliquia se quedan donde caíste
+y tus amigos tienen la misión de recuperarla y revivirte en el Altar del Renacer.
+'''
+
+[[dependencies.renacer]]
+    modId="forge"
+    mandatory=true
+    versionRange="[36,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.renacer]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.16.5,1.17)"
+    ordering="NONE"
+    side="BOTH"
