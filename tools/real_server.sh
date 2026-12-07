@@ -3,7 +3,7 @@
 # comandos y comprueba lo que sale en el registro. Sirve para probar lo que el entorno de desarrollo no prueba: que un mod que lleva
 # Axelis Core dentro (Jar-in-Jar) lo cargue de verdad.
 # Uso: tools/real_server.sh <mc> <forge> <carpeta> <comandos.txt> <jar>...
-#   comandos.txt: un comando por línea; "#expect TEXTO" exige que TEXTO salga en el registro; "#wait N" espera N segundos.
+#   comandos.txt: un comando por línea; "#expect TEXTO" exige que TEXTO salga en el registro; "#wait N" espera N segundos; "#wait TEXTO N" espera a que TEXTO salga (máx. N s).
 set -u
 mc=$1; forge=$2; dir=$3; cmds=$(realpath "$4"); shift 4
 jars=(); for j in "$@"; do jars+=("$(realpath "$j")"); done
@@ -35,7 +35,17 @@ if [ $ok -eq 1 ]; then
   while IFS= read -r line; do
     case "$line" in
       ''|'#expect '*) continue;;
-      '#wait '*) sleep "${line#\#wait }"; continue;;
+      '#wait '*)
+        # "#wait N": esperar N segundos; "#wait TEXTO N": esperar a que TEXTO salga en el registro (a lo mucho N segundos)
+        w="${line#\#wait }"
+        if [[ "$w" =~ ^[0-9]+$ ]]; then sleep "$w"; continue; fi
+        txt="${w% *}"; secs="${w##* }"
+        for i in $(seq 1 "$secs"); do
+          if grep -qF "$txt" "$log" 2>/dev/null || grep -qF "$txt" logs/latest.log 2>/dev/null; then break; fi
+          if grep -q '^exit=' "$log"; then break; fi
+          sleep 1
+        done
+        continue;;
       '#pausa '*) sleep "${line#\#pausa }"; continue;;
     esac
     echo "$line" >&3; sleep 1

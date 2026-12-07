@@ -251,7 +251,7 @@ evento caja roles
 evento caja
 #pausa 60
 evento caja
-#pausa 200
+#wait COLECCIONISTA_CAPITULO3 fin 320
 evento caja
 evento piano encadenar false
 evento sorpresa comer 2
