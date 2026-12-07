@@ -109,7 +109,7 @@ public final class ArmasGranja {
     private static void enMano(ArmaDef d, float mira, float escala, boolean hombro, float lado) {
         float alto = mira * escala / 16F;
         // sin apuntar: abajo a la derecha, donde Minecraft pone las cosas en la mano (no a media pantalla)
-        d.escalaMano(escala).enMano(hombro ? 0.3F : 0.34F, -alto - (hombro ? 0.16F : 0.2F), hombro ? -0.72F : -0.64F).apuntando(lado, -alto,
+        d.escalaMano(escala).enMano(hombro ? 0.27F : 0.3F, -alto - (hombro ? 0.16F : 0.2F), hombro ? -0.72F : -0.64F).apuntando(lado, -alto,
                 hombro ? -0.62F : -0.5F);
     }
 
@@ -131,7 +131,7 @@ public final class ArmasGranja {
         enMano(LANZACOHETES, 8.8F, 0.42F, true);
         LANZACOHETES.apuntando(0F, -8.8F * 0.42F / 16F, -0.95F);   // más adelante: el tubo largo no tapa la vista
         // la resortera: al apuntar, la horqueta y la mano que estira la liga quedan justo debajo de la cruz (si no, tapan todo)
-        TIRACHINAS.apuntando(0F, -11.6F * 0.55F / 16F, -0.56F);
+        TIRACHINAS.apuntando(0F, -11.4F * 0.55F / 16F, -0.85F);
     }
 
     /** Todas, en orden de desbloqueo. */

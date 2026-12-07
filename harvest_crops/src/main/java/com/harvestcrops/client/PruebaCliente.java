@@ -57,7 +57,7 @@ public final class PruebaCliente {
             });
             t.add("comando", 1500, () -> {
                 t.cmd(M);
-                t.cmd(M + " campo 0 -60 0 8");
+                t.cmd("execute as @p run " + M + " campo 0 -60 0 8");   // como el jugador: queda de la granja (le llegan los avisos)
                 t.cmd(M + " calma 300");
             });
             t.add("hud", 300, () -> t.hud(false));
