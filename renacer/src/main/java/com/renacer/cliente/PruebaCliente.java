@@ -243,6 +243,11 @@ public final class PruebaCliente {
         // los comandos de prueba: /renacer probar cuerpo (un alma de prueba con tu piel) y el rescate completo
         ir(0.5, 4, 0.5, 0.5, 4.2, -4.5);
         esperar("mira", 10);
+        cmd("clear @s");
+        paso("mano 1", mc -> {
+            mc.player.inventory.selected = 0;
+            return true;
+        });
         cmd("renacer probar cuerpo");
         hasta("aparece el alma de prueba", 100, () -> DatosCliente.almas().size() == 1 && "Alma_Demo".equals(DatosCliente.almas().get(0).nombre));
         esperar("alma de prueba", 30);
