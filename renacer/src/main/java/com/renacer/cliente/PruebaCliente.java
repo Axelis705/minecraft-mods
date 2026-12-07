@@ -336,6 +336,11 @@ public final class PruebaCliente {
     }
 
     private static void preparar() {
+        // el punto de aparición del mundo plano puede quedar lejos: primero se va al centro y se dejan cargados los chunks
+        cmd("gamemode creative");
+        cmd("tp @s 0.5 5 0.5");
+        cmd("forceload add -32 -32 32 32");
+        esperar("chunks", 60);
         cmd("gamerule doDaylightCycle false");
         cmd("gamerule doMobSpawning false");
         cmd("time set 18000");
