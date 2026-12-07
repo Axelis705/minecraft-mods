@@ -1,5 +1,7 @@
 package com.harvestcrops.granja;
 
+import com.axeliscore.plat.Nbt;
+import com.axeliscore.plat.Plat;
 import com.axeliscore.data.Config;
 import com.axeliscore.data.WorldStore;
 import com.axeliscore.fx.Fx;
@@ -120,18 +122,24 @@ public final class Granjas {
 
     /** Se puso una campana: nace una granja (si no choca con otra). Devuelve null si choca. */
     public static Granja crear(ServerLevel l, BlockPos pos, ServerPlayer quien) {
-        for (Granja o : todas(l.getServer())) {
-            if (o.dim.equals(dim(l)) && o.pos.distSqr(pos) < (double) (o.radio * 2 + 2) * (o.radio * 2 + 2)) {
-                return null;
-            }
-        }
         Granja g = new Granja();
         g.dim = dim(l);
         g.pos = pos.immutable();
-        g.radio = CFG.num("radio_inicial", 12, 6, 32, "Radio de la zona de una granja nueva (bloques)");
+        g.radio = CFG.num("radio_inicial", 16, 6, 32, "Radio de la zona de una granja nueva (bloques)");
+        BlockState st = l.getBlockState(pos);
+        if (st.getBlock() instanceof CampanaBlock) {
+            g.dir = st.getValue(CampanaBlock.FRENTE).get2DDataValue();
+        }
+        BlockPos c = g.centro();
+        for (Granja o : todas(l.getServer())) {
+            if (o.dim.equals(dim(l)) && o.centro().distSqr(c) < (double) (o.radio + g.radio + 2) * (o.radio + g.radio + 2)) {
+                return null;
+            }
+        }
         if (quien != null) {
             g.dueno = quien.getUUID();
             g.duenoNombre = quien.getGameProfile().getName();
+            g.miembros.add(quien.getUUID());
         }
         LISTA.add(g);
         contar(l, g);
@@ -147,6 +155,7 @@ public final class Granjas {
             return;
         }
         despedir(l, g);
+        forzar(l, g, false);
         LISTA.remove(g);
         guardar(l.getServer());
         HarvestCrops.LOGGER.info("HARVEST_GRANJA quitada en {}", pos);
@@ -193,6 +202,7 @@ public final class Granjas {
         g.cultivos.clear();
         g.maduros = 0;
         int r = g.radio;
+        BlockPos c = g.centro();
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (int dx = -r; dx <= r; dx++) {
             for (int dz = -r; dz <= r; dz++) {
@@ -200,7 +210,7 @@ public final class Granjas {
                     continue;
                 }
                 for (int dy = -5; dy <= 8; dy++) {
-                    m.set(g.pos.getX() + dx, g.pos.getY() + dy, g.pos.getZ() + dz);
+                    m.set(c.getX() + dx, g.pos.getY() + dy, c.getZ() + dz);
                     if (!l.isLoaded(m)) {
                         continue;
                     }
@@ -221,6 +231,9 @@ public final class Granjas {
      * Devuelve true si se perdió del todo.
      */
     public static boolean comer(ServerLevel l, Granja g, BlockPos pos, int fuerza) {
+        if (g.espera) {
+            return false;
+        }
         BlockState st = l.getBlockState(pos);
         if (!esCultivo(st)) {
             return false;
@@ -297,18 +310,34 @@ public final class Granjas {
         boolean cambio = false;
         for (Granja g : new ArrayList<>(LISTA)) {
             ServerLevel l = mundo(s, g);
-            if (l == null || !l.isLoaded(g.pos)) {
+            if (l == null) {
+                continue;
+            }
+            // con la temporada andando y alguien de la granja conectado, la granja sigue cargada aunque estén lejos (en una mina...)
+            boolean conectado = conectado(s, g);
+            boolean activa = g.estado != Granja.Estado.QUIETA && conectado;
+            forzar(l, g, activa && CFG.bool("cargar_granja", true, "Mantener cargada la granja durante la temporada (los cuervos llegan aunque no estés)"));
+            if (!l.isLoaded(g.pos)) {
+                if (reloj % 10 == 0) {
+                    MsgGranja.mandar(l, g);
+                }
                 continue;
             }
             if (!(l.getBlockState(g.pos).getBlock() instanceof CampanaBlock)) {
                 // la campana ya no está (la quitaron sin romperla, por ejemplo con comandos)
                 despedir(l, g);
+                forzar(l, g, false);
                 LISTA.remove(g);
                 cambio = true;
                 continue;
             }
             if (reloj % 40 == (Math.abs(g.id.hashCode()) % 40)) {
                 contar(l, g);
+                // la temporada empieza sola en cuanto hay cultivos (si no la pausaron)
+                if (g.estado == Granja.Estado.QUIETA && !g.pausada && !g.cultivos.isEmpty() && conectado) {
+                    empezarTemporada(l, g);
+                    cambio = true;
+                }
             }
             cambio |= avanzar(l, g);
             if (reloj % 10 == 0) {
@@ -336,14 +365,17 @@ public final class Granjas {
         }
         switch (g.estado) {
             case CALMA -> {
-                boolean alguien = !enZona(l, g, 24).isEmpty();
+                boolean alguien = conectado(l.getServer(), g) || !enZona(l, g, 24).isEmpty();
                 if (!alguien) {
                     return false;
                 }
                 g.falta--;
-                if (g.falta == 30 * 20) {
+                if (g.falta == 60 * 20) {
+                    avisarMiembros(l, g, Component.translatable(M + ".aviso.1min"), false);
+                } else if (g.falta == 30 * 20) {
                     avisar(l, g, Component.translatable(M + ".aviso.30s"), 0xFFB060);
                     sonar(l, g, ModSounds.BANDADA_LEJOS.get(), 1.6F, 1F);
+                    avisarMiembros(l, g, Component.translatable(M + ".aviso.30s_lejos"), false);
                 } else if (g.falta > 0 && g.falta <= 10 * 20 && g.falta % 20 == 0) {
                     sonar(l, g, ModSounds.CUENTA.get(), 1F, g.falta <= 3 * 20 ? 1.3F : 1F);
                 }
@@ -358,6 +390,10 @@ public final class Granjas {
                 return false;
             }
             case OLEADA -> {
+                g.espera = !conectado(l.getServer(), g) && enZona(l, g, 24).isEmpty();
+                if (g.espera) {
+                    return false; // los de la granja se desconectaron: la oleada espera a que vuelvan (y nadie come)
+                }
                 g.ticksOleada++;
                 com.harvestcrops.defensa.Defensas.tick(l, g);
                 for (ServerPlayer p : zona) {
@@ -404,8 +440,83 @@ public final class Granjas {
 
     /** Cuánto dura la calma antes de la siguiente oleada (ticks). */
     public static int calma(Granja g) {
-        int seg = CFG.num("calma_segundos", 360, 10, 3600, "Segundos de calma entre oleadas (los cuervos llegan cuando se acaban)");
+        int min = CFG.num("calma_minutos", 20, 1, 240, "Minutos entre oleadas (cada granja puede elegir otro en su campana)");
+        int seg = g.calmaMin > 0 ? g.calmaMin * 60 : min * 60;
         return Math.max(10, prueba > 0 ? prueba : seg) * 20;
+    }
+
+    /** Lo que se puede elegir en la campana (minutos entre oleadas). */
+    public static final int[] INTERVALOS = {10, 20, 30, 60};
+
+    /** ¿Hay alguien de la granja conectado (donde sea)? */
+    public static boolean conectado(MinecraftServer s, Granja g) {
+        if (g.miembros.isEmpty()) {
+            return true; // una granja hecha con comandos (sin nadie): siempre cuenta
+        }
+        for (UUID u : g.miembros) {
+            if (s.getPlayerList().getPlayer(u) != null) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Los de la granja que están conectados. */
+    public static List<ServerPlayer> miembros(MinecraftServer s, Granja g) {
+        List<ServerPlayer> out = new ArrayList<>();
+        for (UUID u : g.miembros) {
+            ServerPlayer p = s.getPlayerList().getPlayer(u);
+            if (p != null) {
+                out.add(p);
+            }
+        }
+        return out;
+    }
+
+    /** ¿A este jugador le llegan los avisos de su granja cuando está lejos? (se apaga en la campana) */
+    public static boolean avisos(ServerPlayer p) {
+        return !Nbt.b(Dinero.datos(p), "sin_avisos");
+    }
+
+    /** Avisa a los de la granja que están lejos (en una mina, en otro mundo...): arriba de la barra o en grande, con la campana. */
+    public static void avisarMiembros(ServerLevel l, Granja g, Component c, boolean grande) {
+        for (ServerPlayer p : miembros(l.getServer(), g)) {
+            if (!avisos(p) || p.level() == l && g.dentro(p.getX(), p.getY(), p.getZ(), 32)) {
+                continue;
+            }
+            if (grande) {
+                Fx.title(p, c, Component.translatable(M + ".aviso.donde", g.centro().getX(), g.centro().getZ()), 0xFF7050);
+            } else {
+                Plat.msg(p, c, true);
+            }
+            // la campana suena donde estés (en tu mina, en tu casa...)
+            p.level().playSound(null, p.getX(), p.getY(), p.getZ(), ModSounds.CAMPANA.get(), SoundSource.PLAYERS, grande ? 0.9F : 0.6F, 1.1F);
+        }
+    }
+
+    /** Mantiene cargados (o suelta) los chunks de la granja y de alrededor (donde salen los cuervos). */
+    public static void forzar(ServerLevel l, Granja g, boolean si) {
+        if (!si) {
+            if (!g.forzados.isEmpty()) {
+                for (long c : g.forzados) {
+                    l.setChunkForced(net.minecraft.world.level.ChunkPos.getX(c), net.minecraft.world.level.ChunkPos.getZ(c), false);
+                }
+                g.forzados.clear();
+            }
+            return;
+        }
+        if (!g.forzados.isEmpty()) {
+            return;
+        }
+        BlockPos c = g.centro();
+        int r = g.radio + Oleadas.LEJOS + 4;
+        int x0 = (c.getX() - r) >> 4, x1 = (c.getX() + r) >> 4, z0 = (c.getZ() - r) >> 4, z1 = (c.getZ() + r) >> 4;
+        for (int x = x0; x <= x1; x++) {
+            for (int z = z0; z <= z1; z++) {
+                l.setChunkForced(x, z, true);
+                g.forzados.add(net.minecraft.world.level.ChunkPos.asLong(x, z));
+            }
+        }
     }
 
     /** Para las pruebas: segundos de calma (0 = lo de la configuración). */
@@ -416,6 +527,7 @@ public final class Granjas {
         if (g.estado != Granja.Estado.QUIETA) {
             return;
         }
+        g.pausada = false;
         g.estado = Granja.Estado.CALMA;
         g.falta = calma(g);
         contar(l, g);
@@ -431,6 +543,7 @@ public final class Granjas {
             return;
         }
         g.estado = Granja.Estado.QUIETA;
+        g.pausada = true;
         guardar(l.getServer());
     }
 
@@ -451,6 +564,7 @@ public final class Granjas {
         Oleadas.preparar(l, g);
         boolean jefe = Oleadas.esJefe(g.oleada);
         avisar(l, g, Component.translatable(jefe ? M + ".aviso.jefe" : M + ".aviso.oleada", g.oleada), jefe ? 0xFF5050 : 0xFFD060);
+        avisarMiembros(l, g, Component.translatable(M + ".aviso.atacan"), true);
         sonar(l, g, ModSounds.CAMPANA.get(), 2.5F, 0.8F);
         sonar(l, g, ModSounds.BANDADA.get(), 2.2F, 1F);
         tocar(l, g, 2);

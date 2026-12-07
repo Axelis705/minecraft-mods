@@ -40,10 +40,28 @@ ARMAS = {
 ES = {
     'itemGroup.' + M: 'Harvest Crops Axelis',
     M + '.hola': 'Harvest Crops Axelis funciona con %s',
-    M + '.bienvenida': '§6¡Bienvenido a Harvest Crops Axelis!§r Pon la §ecampana§r en medio de tus cultivos y tócala para empezar la temporada. '
-                       'Los cuervos vienen por tu cosecha: defiéndela con la resortera y compra mejores armas con lo que ganes.',
+    M + '.bienvenida': '§6¡Bienvenido a Harvest Crops Axelis!§r Pon la §ecampana§r a la orilla de tus cultivos, mirando hacia ellos: la zona queda enfrente. '
+                       'En cuanto haya cultivos, los cuervos vienen cada 20 minutos (aunque estés lejos): defiende tu cosecha con la resortera y '
+                       'compra mejores armas con lo que ganes.',
     M + '.campana.cerca': 'Hay otra granja muy cerca: pon la campana más lejos.',
-    M + '.campana.puesta': 'Granja nueva: su zona llega a %s bloques de la campana. Tócala para empezar.',
+    M + '.campana.puesta': 'Granja nueva: su zona es el círculo enfrente de la campana (%s bloques de radio). Con cultivos adentro, la '
+                           'temporada empieza sola.',
+    M + '.aviso.1min': '¡Tu granja: los cuervos llegan en 1 minuto!',
+    M + '.aviso.30s_lejos': '¡Tu granja: se oyen cuervos! Llegan en 30 segundos',
+    M + '.aviso.atacan': '¡Los cuervos atacan tu granja!',
+    M + '.aviso.donde': 'Ve a defenderla: está en %s, %s',
+    M + '.hud.lejos': 'Tu granja: %s, %s',
+    M + '.hud.lejos_regresa': '¡Regresa a tu granja!',
+    M + '.hud.lejos_atacan': '¡Están atacando tu granja!',
+    M + '.hud.banner_llegan': 'Tu granja: los cuervos llegan en %s',
+    M + '.hud.banner_atacan': '¡Oleada %s en tu granja!',
+    M + '.pantalla.intervalo': 'Cada %s min',
+    M + '.pantalla.intervalo_ayuda': 'Cada cuánto llegan los cuervos: 10, 20, 30 o 60 minutos. El reloj solo corre si alguien de la granja '
+                                     'está conectado.',
+    M + '.pantalla.avisos_si': 'Avisos: Sí',
+    M + '.pantalla.avisos_no': 'Avisos: No',
+    M + '.pantalla.avisos_ayuda': 'Si estás lejos de tu granja (en una mina, abriendo cofres...), te avisa cuando faltan 30 segundos y '
+                                  'cuando atacan, y te muestra el contador chiquito.',
     M + '.cmd.sin_granja': 'No hay ninguna granja en este mundo.',
     M + '.aviso.temporada': '¡Empieza la temporada! Oleada %s',
     M + '.aviso.30s': '¡Se oyen cuervos a lo lejos!',
@@ -103,9 +121,9 @@ ES = {
     M + '.pantalla.record': 'Oleada más alta',
     M + '.pantalla.temporadas': 'Temporadas completas',
     M + '.pantalla.como': 'Cómo se juega',
-    M + '.pantalla.como_texto': 'Cada temporada tiene 10 oleadas; la 5 y la 10 traen algo grande. Entre oleadas hay unos minutos de calma: '
-                                'el panel de la derecha te dice cuánto falta. Las armas de la granja solo dañan a la plaga. Más gente en la '
-                                'zona = enemigos con más vida. Si se comen todo, pierdes dinero y la temporada vuelve a empezar.',
+    M + '.pantalla.como_texto': 'Cada temporada tiene 10 oleadas; la 5 y la 10 traen algo grande. Entre oleadas hay calma (20 minutos, '
+                                'tú eliges): puedes irte a hacer lo tuyo y te avisa cuando vuelvan. Si no llegas, se comen tus cultivos. '
+                                'Si se comen todo, pierdes dinero y vuelve a empezar.',
     M + '.pantalla.tuya': 'Ya es tuya',
     M + '.pantalla.precio': 'Precio: %s monedas',
     M + '.pantalla.maximo': '¡Al máximo!',
@@ -152,10 +170,28 @@ ES = {
 EN = {
     'itemGroup.' + M: 'Harvest Crops Axelis',
     M + '.hola': 'Harvest Crops Axelis runs on %s',
-    M + '.bienvenida': '§6Welcome to Harvest Crops Axelis!§r Place the §efarm bell§r in the middle of your crops and ring it to start the season. '
-                       'Crows are coming for your harvest: defend it with the slingshot and buy better weapons with what you earn.',
+    M + '.bienvenida': '§6Welcome to Harvest Crops Axelis!§r Place the §efarm bell§r at the edge of your crops, facing them: the zone is in front of it. '
+                       'Once there are crops, crows come every 20 minutes (even if you are away): defend your harvest with the slingshot and '
+                       'buy better weapons with what you earn.',
     M + '.campana.cerca': 'Another farm is too close: place the bell further away.',
-    M + '.campana.puesta': 'New farm: its zone reaches %s blocks from the bell. Ring it to start.',
+    M + '.campana.puesta': 'New farm: its zone is the circle in front of the bell (%s blocks radius). With crops inside, the season '
+                           'starts on its own.',
+    M + '.aviso.1min': 'Your farm: the crows arrive in 1 minute!',
+    M + '.aviso.30s_lejos': 'Your farm: crows can be heard! 30 seconds left',
+    M + '.aviso.atacan': 'Crows are attacking your farm!',
+    M + '.aviso.donde': 'Go defend it: it is at %s, %s',
+    M + '.hud.lejos': 'Your farm: %s, %s',
+    M + '.hud.lejos_regresa': 'Head back to your farm!',
+    M + '.hud.lejos_atacan': 'Your farm is under attack!',
+    M + '.hud.banner_llegan': 'Your farm: crows arrive in %s',
+    M + '.hud.banner_atacan': 'Wave %s at your farm!',
+    M + '.pantalla.intervalo': 'Every %s min',
+    M + '.pantalla.intervalo_ayuda': 'How often the crows come: 10, 20, 30 or 60 minutes. The clock only runs while someone from the farm '
+                                     'is online.',
+    M + '.pantalla.avisos_si': 'Alerts: On',
+    M + '.pantalla.avisos_no': 'Alerts: Off',
+    M + '.pantalla.avisos_ayuda': 'When you are away from your farm (in a mine, looting chests...), it warns you 30 seconds before and when '
+                                  'they attack, and shows the small timer.',
     M + '.cmd.sin_granja': 'There are no farms in this world.',
     M + '.aviso.temporada': 'The season begins! Wave %s',
     M + '.aviso.30s': 'You can hear crows in the distance!',
@@ -213,9 +249,9 @@ EN = {
     M + '.pantalla.record': 'Highest wave',
     M + '.pantalla.temporadas': 'Seasons completed',
     M + '.pantalla.como': 'How to play',
-    M + '.pantalla.como_texto': 'Each season has 10 waves; waves 5 and 10 bring something big. Between waves there are a few calm minutes: the '
-                                'panel on the right tells you how long. Farm weapons only hurt the pests. More people in the zone = enemies with '
-                                'more health. If they eat everything, you lose money and the season starts over.',
+    M + '.pantalla.como_texto': 'Each season has 10 waves; waves 5 and 10 bring something big. Between waves it is calm (20 minutes, '
+                                'your choice): go do your thing and you will be warned when they come back. If you do not show up, they eat '
+                                'your crops. If they eat everything, you lose money and it starts over.',
     M + '.pantalla.tuya': 'Already yours',
     M + '.pantalla.precio': 'Price: %s coins',
     M + '.pantalla.maximo': 'Maxed out!',

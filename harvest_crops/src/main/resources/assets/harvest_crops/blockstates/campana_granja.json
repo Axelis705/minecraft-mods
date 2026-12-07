@@ -1,7 +1,19 @@
 {
  "variants": {
-  "": {
+  "facing=south": {
    "model": "harvest_crops:block/campana_granja"
+  },
+  "facing=west": {
+   "model": "harvest_crops:block/campana_granja",
+   "y": 90
+  },
+  "facing=north": {
+   "model": "harvest_crops:block/campana_granja",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "harvest_crops:block/campana_granja",
+   "y": 270
   }
  }
 }

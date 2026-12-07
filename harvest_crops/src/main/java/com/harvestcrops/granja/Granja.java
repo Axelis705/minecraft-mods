@@ -34,7 +34,21 @@ public final class Granja {
     /** El mundo (texto de su ResourceKey) y dónde está la campana. */
     public String dim = "";
     public BlockPos pos = BlockPos.ZERO;
-    public int radio = 12;
+    public int radio = 16;
+    /**
+     * Hacia dónde mira la campana (0 sur, 1 oeste, 2 norte, 3 este; -1 = zona alrededor de la campana, las granjas viejas). La zona queda
+     * enfrente: la campana va a la orilla del campo.
+     */
+    public int dir = -1;
+    /** Los de esta granja (el dueño y los que han usado la campana): les corre el contador y les llegan los avisos donde estén. */
+    public final Set<UUID> miembros = new HashSet<>();
+    /** Minutos entre oleadas que eligió la granja (0 = lo de la configuración). Y si la pausaron (entonces no empieza sola). */
+    /** (No se guarda) La oleada está en pausa porque los de la granja se desconectaron. */
+    public transient boolean espera;
+    public int calmaMin;
+    public boolean pausada;
+    /** (No se guarda) Los chunks que la granja tiene cargados para que la oleada pase aunque nadie esté cerca. */
+    public final List<Long> forzados = new ArrayList<>();
     public Estado estado = Estado.QUIETA;
     /** Ticks que faltan para la siguiente oleada (solo bajan si hay alguien en la granja). */
     public int falta;
@@ -63,13 +77,24 @@ public final class Granja {
     public final List<int[]> cola = new ArrayList<>();
     public int siguienteSalida;
 
+    /** El centro de la zona: enfrente de la campana (o la campana misma en las granjas viejas). */
+    public BlockPos centro() {
+        if (dir < 0) {
+            return pos;
+        }
+        net.minecraft.core.Direction d = net.minecraft.core.Direction.from2DDataValue(dir);
+        return pos.relative(d, radio);
+    }
+
     public boolean dentro(BlockPos p) {
-        double dx = p.getX() + 0.5 - (pos.getX() + 0.5), dz = p.getZ() + 0.5 - (pos.getZ() + 0.5);
+        BlockPos c = centro();
+        double dx = p.getX() + 0.5 - (c.getX() + 0.5), dz = p.getZ() + 0.5 - (c.getZ() + 0.5);
         return dx * dx + dz * dz <= (radio + 0.5) * (radio + 0.5) && p.getY() >= pos.getY() - 5 && p.getY() <= pos.getY() + 8;
     }
 
     public boolean dentro(double x, double y, double z, double extra) {
-        double dx = x - (pos.getX() + 0.5), dz = z - (pos.getZ() + 0.5);
+        BlockPos c = centro();
+        double dx = x - (c.getX() + 0.5), dz = z - (c.getZ() + 0.5);
         double r = radio + extra;
         return dx * dx + dz * dz <= r * r && y >= pos.getY() - 8 - extra && y <= pos.getY() + 16 + extra;
     }
@@ -102,6 +127,16 @@ public final class Granja {
             def.add(d);
         }
         t.put("defensas", def);
+        t.putInt("dir", dir);
+        t.putInt("calmaMin", calmaMin);
+        t.putBoolean("pausada", pausada);
+        ListTag mi = new ListTag();
+        for (UUID u : miembros) {
+            CompoundTag m = new CompoundTag();
+            m.putString("u", u.toString());
+            mi.add(m);
+        }
+        t.put("miembros", mi);
         return t;
     }
 
@@ -131,6 +166,20 @@ public final class Granja {
         for (int i = 0; i < def.size(); i++) {
             CompoundTag dt = Nbt.at(def, i);
             g.defensas.add(new BlockPos(Nbt.i(dt, "x"), Nbt.i(dt, "y"), Nbt.i(dt, "z")));
+        }
+        g.dir = Nbt.has(t, "dir") ? Nbt.i(t, "dir") : -1;
+        g.calmaMin = Nbt.i(t, "calmaMin");
+        g.pausada = Nbt.b(t, "pausada");
+        ListTag mi = Nbt.list(t, "miembros");
+        for (int i = 0; i < mi.size(); i++) {
+            try {
+                g.miembros.add(UUID.fromString(Nbt.s(Nbt.at(mi, i), "u")));
+            } catch (IllegalArgumentException ignored) {
+                // uno roto: se salta
+            }
+        }
+        if (g.dueno != null) {
+            g.miembros.add(g.dueno);
         }
         return g;
     }

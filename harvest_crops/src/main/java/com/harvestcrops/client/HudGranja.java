@@ -39,6 +39,14 @@ public final class HudGranja {
 
     public static void init() {
         com.axeliscore.fx.client.Hud.add(HudGranja::dibujar);
+        // el aviso de arriba también encima de las pantallas (cofres, inventario...)
+        //#if MC >= 26.1
+        //$$ net.minecraftforge.client.event.ScreenEvent.Render.Post.BUS.addListener(e ->
+        //$$         sobrePantalla(new G(e.getGuiGraphics()), e.getScreen(), e.getScreen().width));
+        //#else
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.ScreenEvent.Render.Post e) ->
+                sobrePantalla(new G(e.getGuiGraphics()), e.getScreen(), e.getScreen().width));
+        //#endif
         //#if MC >= 26.1
         //$$ net.minecraftforge.event.TickEvent.ClientTickEvent.Post.BUS.addListener(e -> tick());
         //#else
@@ -50,8 +58,43 @@ public final class HudGranja {
         //#endif
     }
 
+    /**
+     * Encima de cualquier pantalla abierta (un cofre, el inventario, un horno...): un aviso chiquito arriba si los cuervos están por
+     * llegar o ya están en tu granja, para que no te tome por sorpresa mientras acomodas cosas.
+     */
+    static void sobrePantalla(G g, net.minecraft.client.gui.screens.Screen pantalla, int w) {
+        MsgGranja m = actual();
+        if (m == null || pantalla instanceof CampanaScreen || pantalla instanceof net.minecraft.client.gui.screens.ChatScreen) {
+            return;
+        }
+        int seg = Math.max(0, (m.falta() + 19) / 20);
+        boolean llegan = m.estado() == CALMA && seg <= 60, atacan = m.estado() == OLEADA;
+        if (!llegan && !atacan) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        Font f = Ui.font();
+        String s = atacan ? Component.translatable(M + ".hud.banner_atacan", m.oleada()).getString()
+                : Component.translatable(M + ".hud.banner_llegan", String.format("%d:%02d", seg / 60, seg % 60)).getString();
+        int bw = f.width(s) + 26, bh = 16, x = (w - bw) / 2, y = 3;
+        int borde = atacan ? Ui.mix(0xFFE04848, 0xFFFFB070, 0.5F + 0.5F * (float) Math.sin(now / 140.0)) : 0xFFE8B84A;
+        Ui.round(g, x - 1, y - 1, bw + 2, bh + 2, borde);
+        g.fillGradient(x, y, x + bw, y + bh, 0xF0302216, 0xF01A120B);
+        // una campanita que se mece
+        float mece = (float) Math.sin(now / (atacan ? 70.0 : 160.0)) * 1.5F;
+        int cx = x + 9 + Math.round(mece);
+        g.fill(cx - 3, y + 4, cx + 3, y + 10, 0xFFE8B84A);
+        g.fill(cx - 4, y + 10, cx + 4, y + 11, 0xFFC89A3A);
+        g.fill(cx - 1, y + 11, cx + 1, y + 13, 0xFF6A4A2A);
+        g.drawString(f, s, x + 18, y + 4, atacan ? 0xFFFFC8A8 : 0xFFFFE7A0, true);
+    }
+
     /** (Cliente) Llega cómo va la granja cercana. */
     public static void recibir(MsgGranja m) {
+        // si estás junto a una granja, manda esa; la tuya lejana solo se ve cuando no hay otra cerca
+        if (m.lejos() && ultimo != null && !ultimo.lejos() && System.currentTimeMillis() - recibido < 2500) {
+            return;
+        }
         if (ultimo == null || m.estado() != ultimo.estado()) {
             cambioEstado = System.currentTimeMillis();
         }
@@ -73,11 +116,11 @@ public final class HudGranja {
     private static void tick() {
         Minecraft mc = Minecraft.getInstance();
         MsgGranja m = actual();
-        if (m == null || mc.player == null || mc.level == null || mc.isPaused()) {
+        if (m == null || m.lejos() || mc.player == null || mc.level == null || mc.isPaused()) {
             return;
         }
-        // lucecitas en el borde, solo la parte cercana al jugador
-        double cx = m.x() + 0.5, cz = m.z() + 0.5;
+        // lucecitas en el borde (alrededor del centro de la zona, enfrente de la campana), solo la parte cercana al jugador
+        double cx = m.cx() + 0.5, cz = m.cz() + 0.5;
         double ang = Math.atan2(mc.player.getZ() - cz, mc.player.getX() - cx);
         double dist = Math.sqrt(mc.player.distanceToSqr(cx, mc.player.getY(), cz));
         if (Math.abs(dist - m.radio()) > 14) {
@@ -120,8 +163,8 @@ public final class HudGranja {
         }
         Font f = Ui.font();
         float a = Ui.ease(aparece);
-        boolean grande = m.dentro();
-        int pw = grande ? 132 : 104;
+        boolean grande = m.dentro() && !m.lejos();
+        int pw = grande ? 132 : m.lejos() ? 116 : 104;
         int x = w - pw - 6 + Math.round((1 - a) * (pw + 10));
         int y = h / 2 - (grande ? 62 : 26);
         // fondo: madera oscura con borde de color según cómo va
@@ -193,7 +236,16 @@ public final class HudGranja {
         }
         if (!grande) {
             String fuera = Component.translatable(M + ".hud.fuera").getString();
-            g.drawString(f, Ui.fit(fuera, pw - 10), x + 6, y + alto - 11, Ui.alpha(0xFF9A8E78, a), true);
+            int colFuera = 0xFF9A8E78;
+            if (m.lejos()) {
+                // lejos de tu granja: te dice dónde está y, si ya llegan, que regreses
+                int seg = (m.falta() + 19) / 20;
+                boolean urge = m.estado() == OLEADA || m.estado() == CALMA && seg <= 60;
+                fuera = urge ? Component.translatable(m.estado() == OLEADA ? M + ".hud.lejos_atacan" : M + ".hud.lejos_regresa").getString()
+                        : Component.translatable(M + ".hud.lejos", m.cx(), m.cz()).getString();
+                colFuera = urge ? Ui.mix(0xFFFF6A4A, 0xFFFFD27A, 0.5F + 0.5F * (float) Math.sin(now / 160.0)) : 0xFFB8A888;
+            }
+            g.drawString(f, Ui.fit(fuera, pw - 10), x + 6, y + alto - 11, Ui.alpha(colFuera, a), true);
             dinero(g, f, x, y + alto + 4, pw, a, now);
             return;
         }

@@ -18,6 +18,8 @@ import net.minecraft.world.entity.EntityType;
  */
 public final class Oleadas {
     public static final int RONDAS = 10;
+    /** Qué tan lejos de la orilla de la zona salen los cuervos (bloques). */
+    public static final int LEJOS = 14;
     /** Tipos (posiciones en la cola). */
     public static final int COMUN = 0, CUERVITO = 1, LADRON = 2, BLINDADO = 3, REY = 4;
 
@@ -106,8 +108,9 @@ public final class Oleadas {
         double ang = r.nextDouble() * Math.PI * 2;
         for (int i = 0; i < c[1]; i++) {
             double a = ang + (r.nextDouble() - 0.5) * 0.5;
-            double d = c[0] == REY ? g.radio + 6 : g.radio + 14 + r.nextDouble() * 6;
-            double x = g.pos.getX() + 0.5 + Math.cos(a) * d, z = g.pos.getZ() + 0.5 + Math.sin(a) * d;
+            BlockPos cen = g.centro();
+            double d = c[0] == REY ? g.radio + 6 : g.radio + LEJOS - 4 + r.nextDouble() * 4;
+            double x = cen.getX() + 0.5 + Math.cos(a) * d, z = cen.getZ() + 0.5 + Math.sin(a) * d;
             double y = g.pos.getY() + 10 + r.nextDouble() * 6;
             BlockPos bp = BlockPos.containing(x, y, z);
             int tope = 0;
@@ -118,7 +121,7 @@ public final class Oleadas {
             if (!(p instanceof Enemigo en)) {
                 continue;
             }
-            p.moveTo(x, bp.getY() + 0.1, z, (float) Math.toDegrees(Math.atan2(-(g.pos.getX() - x), g.pos.getZ() - z)), 0);
+            p.moveTo(x, bp.getY() + 0.1, z, (float) Math.toDegrees(Math.atan2(-(cen.getX() - x), cen.getZ() - z)), 0);
             en.unirse(g, multVida(g));
             l.addFreshEntity(p);
             g.enemigos.add(p.getUUID());

@@ -62,17 +62,40 @@ public final class PruebaCliente {
             });
             t.add("hud", 300, () -> t.hud(false));
             // ---------------------------------------------------------------- la granja y la campana
-            t.photo("granja", 2500, () -> t.lookFrom(0.5, OY + 5, 14.5, 0.5, OY, 0.5));
-            t.photo("campana", 1500, () -> t.lookFrom(0.5, OY, 3.0, 0.5, OY + 0.7, 0.5));
-            t.photo("campana_lado", 900, () -> t.lookFrom(2.6, OY, 2.4, 0.5, OY + 0.6, 0.5));
+            // la campana está a la orilla del campo (al norte, en 0 -60 -10), mirando hacia los cultivos
+            t.photo("granja", 2500, () -> t.lookFrom(7.5, OY + 6, 15.5, 0.5, OY, -3));
+            t.photo("campana", 1500, () -> t.lookFrom(0.5, OY, -7.0, 0.5, OY + 0.7, -9.5));
+            t.photo("campana_lado", 900, () -> t.lookFrom(2.6, OY, -7.6, 0.5, OY + 0.6, -9.5));
+            // las cuatro orientaciones (campanas sueltas, solo para verlas)
+            t.add("orientaciones", 900, () -> {
+                t.cmd("setblock -9 -60 -16 " + M + ":campana_granja[facing=north]");
+                t.cmd("setblock -6 -60 -16 " + M + ":campana_granja[facing=east]");
+                t.cmd("setblock -3 -60 -16 " + M + ":campana_granja[facing=south]");
+                t.cmd("setblock 0 -60 -16 " + M + ":campana_granja[facing=west]");
+            });
+            t.photo("campana_orientaciones", 1200, () -> t.lookFrom(-4.5, OY + 1.5, -11.0, -4.5, OY + 0.6, -16));
+            t.add("quitar_orientaciones", 400, () -> t.cmd("fill -9 -60 -16 0 -60 -16 air"));
             // ---------------------------------------------------------------- la temporada empieza: el panel con el contador
             t.add("temporada", 400, () -> {
                 t.hud(true);
                 t.cmd(M + " temporada");
             });
             t.photo("hud_calma", 2200, () -> t.lookFrom(3.5, OY, 3.5, 0.5, OY + 0.5, -4));
-            t.photo("campana_toque", 400, () -> t.lookFrom(0.5, OY, 3.0, 0.5, OY + 0.7, 0.5));
+            t.photo("campana_toque", 400, () -> t.lookFrom(0.5, OY, -7.0, 0.5, OY + 0.7, -9.5));
             t.photo("borde_zona", 1800, () -> t.lookFrom(0.5, OY, 6.5, 0.5, OY, 12));
+            // ---------------------------------------------------------------- lejos de la granja: el panel chiquito y el aviso encima de un cofre
+            t.add("lejos", 2500, () -> {
+                t.cmd(M + " tiempo 50");
+                t.lookFrom(90.5, OY, 0.5, 110, OY + 1, 0.5);
+            });
+            t.photo("hud_lejos", 1200, () -> {
+            });
+            t.photo("aviso_inventario", 1200, () -> Screens.open(new net.minecraft.client.gui.screens.inventory.InventoryScreen(Minecraft.getInstance().player)));
+            t.add("cerrar_inventario", 400, Screens::close);
+            t.add("volver", 2000, () -> {
+                t.cmd(M + " tiempo 300");
+                t.lookFrom(3.5, OY, 3.5, 0.5, OY + 0.5, -4);
+            });
             // ---------------------------------------------------------------- la pantalla de la campana
             t.photo("pantalla_granja", 1400, () -> {
                 CampanaScreen s = new CampanaScreen();

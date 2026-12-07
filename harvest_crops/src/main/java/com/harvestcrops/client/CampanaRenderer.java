@@ -74,6 +74,10 @@ public class CampanaRenderer extends CoreBER<CampanaBE> {
         }
         ps.pushPose();
         ps.translate(0.5F, 0F, 0.5F);
+        // mira hacia su zona (igual que el armazón del bloque)
+        net.minecraft.core.Direction frente = be.getBlockState().hasProperty(com.harvestcrops.granja.CampanaBlock.FRENTE)
+                ? be.getBlockState().getValue(com.harvestcrops.granja.CampanaBlock.FRENTE) : net.minecraft.core.Direction.SOUTH;
+        ps.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-frente.toYRot()));
         ps.scale(-1F, -1F, 1F);
         ps.translate(0F, -1.501F, 0F);
         GeoRenderer.compute(geo, pose, ps, frame);

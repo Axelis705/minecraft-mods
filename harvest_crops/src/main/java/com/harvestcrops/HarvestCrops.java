@@ -45,7 +45,7 @@ public class HarvestCrops {
     public static final Net NET = new Net(MODID, "main", 1);
     /** Acciones de la pantalla de la campana (el servidor siempre comprueba). */
     public static final String EMPEZAR = MODID + ":empezar", PAUSAR = MODID + ":pausar", COMPRAR = MODID + ":comprar", SACAR = MODID + ":sacar",
-            MEJORAR = MODID + ":mejorar", DEFENSA = MODID + ":defensa";
+            MEJORAR = MODID + ":mejorar", DEFENSA = MODID + ":defensa", INTERVALO = MODID + ":intervalo", AVISOS = MODID + ":avisos";
 
     public HarvestCrops(FMLJavaModLoadingContext context) {
         AxelisCore.use(MODID);
@@ -116,6 +116,32 @@ public class HarvestCrops {
         Actions.on(SACAR, (p, d) -> sacar(p, Nbt.s(d, "arma")));
         Actions.on(MEJORAR, (p, d) -> mejorar(p, Nbt.s(d, "arma"), Nbt.s(d, "que")));
         Actions.on(DEFENSA, (p, d) -> comprarDefensa(p, Nbt.s(d, "defensa")));
+        // cada cuánto llegan los cuervos (10, 20, 30 o 60 minutos): el que manda en la granja lo cambia
+        Actions.on(INTERVALO, (p, d) -> {
+            Granja g = granjaDe(p, d);
+            if (g == null || !manda(p, g)) {
+                return;
+            }
+            int actual = g.calmaMin > 0 ? g.calmaMin : Granjas.calma(g) / 1200;
+            int sig = Granjas.INTERVALOS[0];
+            for (int i = 0; i < Granjas.INTERVALOS.length; i++) {
+                if (Granjas.INTERVALOS[i] == actual) {
+                    sig = Granjas.INTERVALOS[(i + 1) % Granjas.INTERVALOS.length];
+                }
+            }
+            g.calmaMin = sig;
+            if (g.estado == Granja.Estado.CALMA) {
+                g.falta = Math.min(g.falta, Granjas.calma(g));
+            }
+            Granjas.guardar(Plat.server(p));
+            MsgGranja.mandar((ServerLevel) p.level(), g);
+        });
+        // los avisos cuando estás lejos de tu granja: prender o apagar
+        Actions.on(AVISOS, (p, d) -> {
+            CompoundTag datos = Dinero.datos(p);
+            datos.putBoolean("sin_avisos", !Nbt.b(datos, "sin_avisos"));
+            PlayerStore.save(p, MODID);
+        });
     }
 
     public static boolean tiene(ServerPlayer p, ArmaDef a) {

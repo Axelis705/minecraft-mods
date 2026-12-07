@@ -184,7 +184,7 @@ public class Cuervo extends Plaga {
         t++;
         if (yendose >= 0) {
             Granja g = miGranja();
-            Vec3 c = g != null ? Vec3.atCenterOf(g.pos) : position();
+            Vec3 c = g != null ? Vec3.atCenterOf(g.centro()) : position();
             Vec3 fuera = position().subtract(c);
             fuera = fuera.lengthSqr() < 0.01 ? new Vec3(1, 0, 0) : fuera.normalize();
             ir(getX() + fuera.x * 10, getY() + 6, getZ() + fuera.z * 10, 1.5);
@@ -223,7 +223,7 @@ public class Cuervo extends Plaga {
         if (objetivo == null) {
             // nada que comer: da vueltas sobre la granja
             ang += 0.05;
-            ir(g.pos.getX() + 0.5 + Math.cos(ang) * 6, g.pos.getY() + 7, g.pos.getZ() + 0.5 + Math.sin(ang) * 6, 1.0);
+            ir(g.centro().getX() + 0.5 + Math.cos(ang) * 6, g.pos.getY() + 7, g.centro().getZ() + 0.5 + Math.sin(ang) * 6, 1.0);
             return;
         }
         double cx = objetivo.getX() + 0.5, cz = objetivo.getZ() + 0.5;
@@ -289,7 +289,7 @@ public class Cuervo extends Plaga {
     }
 
     private void llevar(Granja g) {
-        Vec3 c = Vec3.atCenterOf(g.pos);
+        Vec3 c = Vec3.atCenterOf(g.centro());
         Vec3 fuera = position().subtract(c).multiply(1, 0, 1);
         fuera = fuera.lengthSqr() < 0.01 ? new Vec3(0, 0, 1) : fuera.normalize();
         Vec3 meta = c.add(fuera.scale(g.radio + 26)).add(0, 12, 0);

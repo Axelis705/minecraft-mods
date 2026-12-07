@@ -57,9 +57,11 @@ class Arma:
             self.caja(nombre, [x - 1.9 * s - 0.4, y + 0.5, z - 2.0], [0.8, 0.8, 2.2], m.guante)     # pulgar
         else:
             self.caja(nombre, [x - 1.4, y + 0.6, z - 3.4], [2.8, 0.8, 2.2], m.dedos)                 # dedos extendidos
+        # la manga corta y bajando (si llega hasta la cámara tapa la vista al apuntar)
         rot = list(rot)
+        rot[0] -= 12
         self.caja(nombre, [x - 1.6, y - 1.6, z + 1.3], [3.2, 3.2, 1.4], m.puno, rot=rot, piv=[x, y, z])
-        self.caja(nombre, [x - 1.8, y - 1.8, z + 2.6], [3.6, 3.6, 10], m.franela, rot=rot, piv=[x, y, z])
+        self.caja(nombre, [x - 1.8, y - 1.8, z + 2.6], [3.6, 3.6, 5], m.franela, rot=rot, piv=[x, y, z])
 
     def fogonazo(self, p, tam=1.0):
         x, y, z = p
@@ -153,7 +155,8 @@ class Arma:
         # tercera persona: la empuñadura en la mano, hacia adelante
         tp = 0.62
         ag = self.agarre
-        tp_t = [round(-ag[0] * tp, 2), round(-(ag[1] - 8) * tp + 1.0, 2), round(-ag[2] * tp - 1.0, 2)]
+        # (calculado con la cadena de transformaciones del jugador: así la empuñadura queda dentro del puño, no encima del brazo)
+        tp_t = [round(-ag[0] * tp, 2), round(-(ag[1] - 8) * tp - 2.0, 2), round(-ag[2] * tp - 0.5, 2)]
         display = {
             'thirdperson_righthand': {'rotation': [0, 0, 0], 'translation': tp_t, 'scale': [tp] * 3},
             'thirdperson_lefthand': {'rotation': [0, 0, 0], 'translation': tp_t, 'scale': [tp] * 3},

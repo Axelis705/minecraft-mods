@@ -237,7 +237,7 @@ public final class Comandos {
             if (r == null) {
                 return 0;
             }
-            r.moveTo(g.pos.getX() + 0.5, g.pos.getY() + 6, g.pos.getZ() - 6.5, quieto >= 0 ? quieto : 0, 0);
+            r.moveTo(g.centro().getX() + 0.5, g.pos.getY() + 6, g.centro().getZ() - 6.5, quieto >= 0 ? quieto : 0, 0);
             r.unirse(g, Oleadas.multVida(g));
             if (quieto >= 0) {
                 r.setNoAi(true);
@@ -288,15 +288,20 @@ public final class Comandos {
                 l.setBlock(p.above(), pl, 3);
             }
         }
-        l.setBlock(c, ModRegistry.CAMPANA.get().defaultBlockState(), 3);
-        Granja g = Granjas.deCampana(l, c);
+        // la campana va a la orilla (al norte del campo), mirando al sur: la zona queda enfrente, con el campo en medio
+        BlockPos b = c.offset(0, 0, -(r + 2));
+        l.setBlock(b.below(), Blocks.GRASS_BLOCK.defaultBlockState(), 3);
+        l.setBlock(b.above(), Blocks.AIR.defaultBlockState(), 3);
+        l.setBlock(b, ModRegistry.CAMPANA.get().defaultBlockState().setValue(com.harvestcrops.granja.CampanaBlock.FRENTE,
+                net.minecraft.core.Direction.SOUTH), 3);
+        Granja g = Granjas.deCampana(l, b);
         if (g == null) {
-            g = Granjas.crear(l, c, src.getEntity() instanceof ServerPlayer sp ? sp : null);
+            g = Granjas.crear(l, b, src.getEntity() instanceof ServerPlayer sp ? sp : null);
         }
         if (g != null) {
-            g.radio = Math.max(g.radio, r + 2);
+            g.radio = r + 2;
             Granjas.contar(l, g);
-            HarvestCrops.LOGGER.info("HARVEST_PRUEBA campo en {} cultivos={}", c, g.cultivos.size());
+            HarvestCrops.LOGGER.info("HARVEST_PRUEBA campo en {} campana {} cultivos={}", c, b, g.cultivos.size());
         }
         return g == null ? 0 : 1;
     }

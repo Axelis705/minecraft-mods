@@ -257,7 +257,7 @@ public class ReyCuervo extends Jefe implements Enemigo {
         }
         // en círculos sobre el objetivo (o sobre la granja), alto y amenazante
         LivingEntity t = getTarget();
-        Vec3 c = t != null && t.isAlive() ? t.position() : g != null ? Vec3.atBottomCenterOf(g.pos) : position();
+        Vec3 c = t != null && t.isAlive() ? t.position() : g != null ? Vec3.atBottomCenterOf(g.centro()) : position();
         ang += 0.035 * (1 + 0.25F * fase());
         double r = 8.5;
         double suelo = Combate.suelo(level(), c);

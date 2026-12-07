@@ -110,8 +110,10 @@ public class CampanaScreen extends UiScreen {
         rebuild();
     }
 
+    /** Cambia si cambian tus datos o la granja (para rehacer los botones). */
     private static int huella() {
-        return datos().toString().hashCode();
+        MsgGranja m = HudGranja.actual();
+        return datos().toString().hashCode() * 31 + (m == null ? -1 : m.estado() * 1000 + m.intervalo());
     }
 
     private void rebuild() {
@@ -182,6 +184,19 @@ public class CampanaScreen extends UiScreen {
                 Ui.click(1.1F);
             })).help(Component.translatable(M + ".pantalla.pausar_ayuda"));
         }
+        // cada cuánto llegan (10, 20, 30 o 60 minutos) y los avisos cuando estás lejos
+        int cw = (pw / 2 - 24) / 2, cx = px + pw / 2 + 4, cy = by - 24;
+        String cada = Component.translatable(M + ".pantalla.intervalo", m == null ? "?" : String.valueOf(m.intervalo())).getString();
+        add(new Button(cx, cy, cw, 20, cada, () -> {
+            ClientData.send(HarvestCrops.INTERVALO, conCampana());
+            Ui.click(1.0F);
+        })).help(Component.translatable(M + ".pantalla.intervalo_ayuda"));
+        boolean avisos = !Nbt.b(datos(), "sin_avisos");
+        add(new Button(cx + cw + 4, cy, cw, 20, Component.translatable(avisos ? M + ".pantalla.avisos_si" : M + ".pantalla.avisos_no").getString(),
+                () -> {
+                    ClientData.send(HarvestCrops.AVISOS, new CompoundTag());
+                    Ui.click(avisos ? 0.8F : 1.2F);
+                })).help(Component.translatable(M + ".pantalla.avisos_ayuda"));
     }
 
     private void armeria() {

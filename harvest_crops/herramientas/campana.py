@@ -118,7 +118,10 @@ def armazon():
     bs = os.path.join(A, 'blockstates')
     os.makedirs(bs, exist_ok=True)
     with open(os.path.join(bs, 'campana_granja.json'), 'w', encoding='utf-8') as fh:
-        json.dump({'variants': {'': {'model': 'harvest_crops:block/campana_granja'}}}, fh, indent=1)
+        # mira hacia su zona: el armazón tal cual mira al sur (la zona queda enfrente)
+        giros = {'south': 0, 'west': 90, 'north': 180, 'east': 270}
+        json.dump({'variants': {'facing=' + k: ({'model': 'harvest_crops:block/campana_granja', 'y': v} if v else
+                                                {'model': 'harvest_crops:block/campana_granja'}) for k, v in giros.items()}}, fh, indent=1)
 
 
 if __name__ == '__main__':
