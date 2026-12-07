@@ -63,3 +63,8 @@ task copiarLibs(type: Copy) {
     from configurations.compileClasspath
     into "$buildDir/libs_compilar"
 }
+
+// la consola del servidor de prueba recibe los comandos de ci_commands.txt por la entrada estándar
+tasks.matching { it.name == 'runServer' }.configureEach {
+    standardInput = System.in
+}
