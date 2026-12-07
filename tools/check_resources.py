@@ -24,8 +24,12 @@ assets = os.path.join(res, "assets")
 if not os.path.isdir(assets):
     print("sin assets, nada que revisar"); sys.exit(0)
 
-def exists_tex(ns, path): return os.path.isfile(os.path.join(assets, ns, "textures", path + ".png"))
-def exists_model(ns, path): return os.path.isfile(os.path.join(assets, ns, "models", path + ".json"))
+# los recursos de Axelis Core van dentro del mod (Jar-in-Jar): también cuentan
+CORE_ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "axelis_core", "src/main/resources/assets")
+def exists_tex(ns, path):
+    return any(os.path.isfile(os.path.join(a, ns, "textures", path + ".png")) for a in (assets, CORE_ASSETS))
+def exists_model(ns, path):
+    return any(os.path.isfile(os.path.join(a, ns, "models", path + ".json")) for a in (assets, CORE_ASSETS))
 def split(r, d):
     return r.split(":", 1) if ":" in r else (d, r)
 

@@ -32,7 +32,7 @@ AxelisCore.onBreak((jugador, mundo, pos, bloque) -> ...);  // un jugador rompe u
 AxelisCore.onServerTick(servidor -> ...);    // al final de cada tick del servidor (20 por segundo)
 ```
 
-Versión actual: **1.7.0 (API 10)**. Un mod que necesita algo nuevo lo pide en su `mods.toml` (`versionRange="[1.7.0,)"`).
+Versión actual: **1.11.0 (API 16)**. Un mod que necesita algo nuevo lo pide en su `mods.toml` (`versionRange="[1.7.0,)"`).
 
 | API | Qué se agregó |
 |---|---|
@@ -45,6 +45,7 @@ Versión actual: **1.7.0 (API 10)**. Un mod que necesita algo nuevo lo pide en s
 | 7 | Formas (`forma/`): transformar a un jugador en otra criatura |
 | 8 | `NpcCliente.nombrePropio` (el mod dibuja el nombre de sus NPC) |
 | 10 | Minijuegos de habilidad (`juego/client/`: `BarraPunto`, `Ritmo`, `Aguja`, `Secuencia`), mareo/borrachera (`fx/Mareo`), poses del jugador desde animaciones (`anim/mc/PosesJugador`), cámara de cine (`cine/Cine`, `CamaraCine`) y asientos (`mundo/Asientos`) |
+| 16 | Armas (`arma/`): `ArmaDef`, `Armas`, `ArmaItem`; primera persona animada con guantes, mira, recarga (tecla R), mejoras por jugador (`Armas.mejora`), proyectiles con daño y blancos propios (`Proyectil.con`), brillo `TRAZO`, `Hud.oculto()` |
 
 ## Personajes
 
@@ -295,6 +296,31 @@ tam)` + `.estela .gravedad .arrastre .persigue .vida .dano .area .estado .impact
 recibe daño mientras entra a una fase, resiste estados y pone música a los que estén cerca (sounds.json con `"stream": true`).
 Renderizador: `new JefeRenderer<>(ctx, mod, nombre, sombra, escala, aspectos)` (texturas `nombre.png`, `nombre_f2.png`...).
 Ejemplo completo: `character/Coloso.java` (música hecha con `herramientas/musica.py`).
+
+## Armas (`arma/`, API 16, Core 1.11.0)
+
+Armas de fuego (y resorteras, arcos, ballestas, lanzacohetes...) que se ven y se sienten de verdad, iguales en 1.20.1 y 26.x:
+
+```java
+public static final ArmaDef REVOLVER = Armas.registrar(new ArmaDef(MODID, "revolver").agarre(Agarre.UNA_MANO).dano(8).cadencia(9)
+        .cargador(6).recarga(46, Recarga.TAMBOR).critico(1.8F).sonidos("mod:arma.revolver", "mod:arma.revolver_recarga")
+        .solo(e -> e instanceof MiPlaga).escalaMano(0.5F));
+// el objeto: new ArmaItem(props, REVOLVER).modeloMano(geo_con_guantes).modelo3d(geo, textura)
+```
+
+- **Disparo**: el cliente lo ve y lo oye al instante (fogonazo, raya de la bala, casquillo, retroceso de la cámara y del arma) y el
+  servidor lo comprueba (cadencia, balas, alcance). `.proyectil("mod:tipo", rapidez)` dispara un `ProyectilTipo` en vez de balas.
+  `.perdigones(n)` para escopetas, `.atraviesa(n)`, `.alcance`, `.dispersion(cadera, apuntando)`, `.critico`, `.empuje`, `.automatica()`.
+- **Solo a quien debe**: `.solo(predicado)`: las balas atraviesan a todo lo demás (no rompen el juego normal).
+- **Recarga** con R (o al quedarse sin balas): `Recarga.CARGADOR | TAMBOR | QUIEBRE | UNO_A_UNO | TENSAR | TUBO`.
+- **Mejoras**: `Armas.mejora((jugador, def, que, valor) -> ...)` cambia `Armas.DANO`, `CADENCIA`, `CARGADOR`, `RECARGA`... por jugador.
+- **Primera persona**: clic derecho apunta (`.zoom(fov, telescopica)`), `.enMano(x, y, z)`, `.apuntando(x, y, z)`, `.escalaMano(s)`,
+  `.culatazo(atras, grados)`. Huesos del modelo que se mueven solos: `corredera`, `martillo`, `tambor`, `bomba`, `cerrojo`, `palanca`,
+  `cargador`, `canones`, `cuerda`, `municion` (se esconde sin balas), `mano_izq`, `mano_der` y `fogonazo` (brilla). El "display" de
+  primera persona del modelo del objeto va en cero (sin giro, sin mover, escala 1).
+- **Modelos del objeto**: 1.20.1 `{"parent": "axelis_core:item/modelo_3d", "display": {...}}`; 26.x `items/N.json` tipo
+  `minecraft:special` con `axelis_core:geo` (ver `harvest_crops/herramientas/armas.py`, que hace las 15 armas de Harvest Crops).
+- **Pruebas**: `ArmasCliente.pruebaApuntar = true`, `ArmasCliente.pruebaDisparar()`, `ArmasCliente.teclaRecargar()`.
 
 ## NPC, misiones y tiendas (`npc/`)
 
