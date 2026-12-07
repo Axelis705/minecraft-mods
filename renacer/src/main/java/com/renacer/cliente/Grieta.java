@@ -60,8 +60,8 @@ public final class Grieta {
             return;
         }
         float abierta = abierta(t);
-        float alto = 3.7F * largo;
-        float ancho = 0.95F * abierta;
+        float alto = 4.1F * largo;
+        float ancho = 1.3F * abierta;
         // la forma: filas de arriba a abajo, cada una con su orilla izquierda y derecha (en zigzag, como algo roto)
         float[] ys = new float[FILAS + 1], izq = new float[FILAS + 1], der = new float[FILAS + 1], cen = new float[FILAS + 1];
         Random r = new Random(semilla);
@@ -92,15 +92,36 @@ public final class Grieta {
             for (int capa = 0; capa < 15; capa++) {
                 float brillo = capa == 0 ? 0.15F : 2.0F / (18 - capa);
                 float rr = (c.nextFloat() * 0.5F + 0.1F) * brillo, gg = (c.nextFloat() * 0.5F + 0.4F) * brillo, bb = (c.nextFloat() * 0.5F + 0.5F) * brillo;
-                // más violeta y cian que el End
-                rr = Math.min(1, rr * 1.35F + 0.02F);
-                gg = Math.min(1, gg * 0.95F);
-                bb = Math.min(1, bb * 1.15F);
+                // más violeta y cian que el End, y más brillante (que se note el infinito)
+                float mas = capa == 0 ? 1F : 2.1F;
+                rr = Math.min(1, (rr * 1.35F + 0.02F) * mas);
+                gg = Math.min(1, gg * 0.95F * mas);
+                bb = Math.min(1, bb * 1.15F * mas);
                 IVertexBuilder vb = buf.getBuffer(RenderType.endPortal(capa + 1));
                 Matrix4f m = ms.last().pose();
                 for (int k = 0; k < FILAS; k++) {
                     vacio(vb, m, izq[k], ys[k], der[k], ys[k], der[k + 1], ys[k + 1], izq[k + 1], ys[k + 1], rr, gg, bb);
                 }
+            }
+        }
+        // estrellas que vienen del fondo del infinito hacia ti (crecen y se abren desde el centro)
+        if (abierta > 0.05F) {
+            IVertexBuilder est = Pincel.luz(buf, Pincel.CHISPA);
+            Random re = new Random(semilla ^ 0xA11CE);
+            for (int i = 0; i < 34; i++) {
+                float fase = re.nextFloat(), vel = 0.012F + re.nextFloat() * 0.02F;
+                float ang = re.nextFloat() * 6.2832F;
+                float p = (t * vel + fase) % 1F;
+                float d = p * p;
+                float fy = 0.5F + 0.5F * MathHelper.sin(ang) * d * 0.95F;
+                int k = Math.min(FILAS - 1, Math.max(0, (int) (fy * FILAS)));
+                float mitad = (der[k] - izq[k]) * 0.5F, centro = (der[k] + izq[k]) * 0.5F;
+                float x = centro + MathHelper.cos(ang) * d * mitad * 0.9F;
+                float y = (fy - 0.5F) * alto;
+                float tam = (0.05F + 0.22F * d) * (0.6F + re.nextFloat() * 0.8F);
+                float f = Math.min(1F, p * 4F) * (1 - p) * 1.6F * abierta;
+                boolean violeta = re.nextInt(3) == 0;
+                cuadroLuz(ms, est, x - tam, y - tam, x + tam, y + tam, 0.006F, (violeta ? 0.8F : 0.55F) * f, (violeta ? 0.45F : 0.9F) * f, f);
             }
         }
         // las orillas que brillan (una ancha violeta y una delgada blanca), o la línea de luz cuando apenas se agrieta
@@ -155,7 +176,7 @@ public final class Grieta {
             return;
         }
         float f = (1 - p) * (1 - p);
-        float alto = 3.7F * (1 - p * 0.85F);
+        float alto = 4.1F * (1 - p * 0.85F);
         ms.pushPose();
         ms.translate(0, ALTO, 0);
         ms.mulPose(Vector3f.YP.rotationDegrees(giro(cx, cz)));

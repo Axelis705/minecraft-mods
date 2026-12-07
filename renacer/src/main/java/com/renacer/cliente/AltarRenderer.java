@@ -238,7 +238,9 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
     }
 
     private static float tamCuerpo(float t) {
-        return 0.16F + 0.84F * sale(t);
+        // empieza pequeño, lejos en el infinito, y se acerca cada vez más rápido
+        float k = Ritual.entre(t, Ritual.CUERPO, Ritual.CUERPO + 52);
+        return 0.1F + 0.9F * k;
     }
 
     /** Qué tanto se acerca el cuerpo desde la grieta hasta pararse sobre el altar (0..1). */
@@ -265,7 +267,8 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
         float s = tamCuerpo(t);
         float aparece = Ritual.entre(t, Ritual.CUERPO, Ritual.CUERPO + 8);
         float piel = Ritual.entre(t, Ritual.CUERPO + 26, Ritual.RENACE - 10);
-        float luz = (1.15F - 0.85F * piel + 0.6F * Ritual.entre(t, Ritual.RENACE - 8, Ritual.RENACE)) * aparece;
+        // hecho de luz de alma (cian), más tenue mientras está lejos; al final brilla de nuevo justo antes de renacer
+        float luz = (0.62F - 0.5F * piel + 0.45F * Ritual.entre(t, Ritual.RENACE - 8, Ritual.RENACE)) * aparece * (0.45F + 0.55F * s);
         float brazos = Ritual.entre(t, Ritual.RENACE - 34, Ritual.RENACE - 2);
         ms.pushPose();
         ms.mulPose(Vector3f.YP.rotationDegrees(Grieta.giro(cx, cz)));
@@ -275,7 +278,7 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
         ms.mulPose(Vector3f.XP.rotationDegrees(-14F * (1 - baja(t))));
         ms.scale(s, s, s);
         ModeloJugador.dibujar(ms, buf, Pieles.piel(a.dueno, a.nombre, a.piel), Pieles.delgada(a.dueno), ModeloJugador.Postura.RENACE, t, brazos, 0, 0,
-                Pincel.LUZ, 1, 1, 1, piel, 1F, luz, MathHelper.lerp(piel, 0.75F, 0.55F), MathHelper.lerp(piel, 0.7F, 0.92F), 1.0F);
+                Pincel.LUZ, 1, 1, 1, piel, 1F, luz, 0.4F, 0.8F, 1.0F);
         ms.popPose();
         // un halo de luz alrededor del cuerpo
         Vector3d centro = enGrieta(cx, cz, 0, pies(t) + 0.95F * s, adelante(t));
@@ -417,8 +420,9 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
         }
         if (t > Ritual.CUERPO + 20 && t < Ritual.RENACE && r.nextFloat() < 0.3F) {
             double ang = r.nextDouble() * Math.PI * 2;
-            w.addParticle(ParticleTypes.SOUL, x + Math.cos(ang) * 0.9, y + 1 + r.nextDouble() * 1.6, z + Math.sin(ang) * 0.9, -Math.cos(ang) * 0.03, 0.02,
-                    -Math.sin(ang) * 0.03);
+            // (las partículas de alma normales se ven oscuras de noche: estas brillan solas)
+            w.addParticle(ParticleTypes.SOUL_FIRE_FLAME, x + Math.cos(ang) * 0.9, y + 1 + r.nextDouble() * 1.6, z + Math.sin(ang) * 0.9, -Math.cos(ang) * 0.03,
+                    0.02, -Math.sin(ang) * 0.03);
         }
     }
 }

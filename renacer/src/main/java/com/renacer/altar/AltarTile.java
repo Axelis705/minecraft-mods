@@ -141,9 +141,9 @@ public class AltarTile extends TileEntity implements ITickableTileEntity {
                 sonar(Registros.SONIDO_RENACE.get(), 2.4F, 1.0F);
                 sonar(SoundEvents.TOTEM_USE, 1.2F, 0.9F);
                 sonar(SoundEvents.BELL_RESONATE, 1.0F, 1.0F);
-                w.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, x, y + 1, z, 140, 0.4, 0.8, 0.4, 0.7);
-                w.sendParticles(ParticleTypes.END_ROD, x, y + 1, z, 60, 0.3, 0.6, 0.3, 0.25);
-                w.sendParticles(ParticleTypes.SOUL, x, y + 0.2, z, 50, 1.5, 0.1, 1.5, 0.05);
+                w.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, x, y + 1, z, 70, 0.4, 0.8, 0.4, 0.6);
+                w.sendParticles(ParticleTypes.END_ROD, x, y + 1, z, 90, 0.3, 0.7, 0.3, 0.3);
+                w.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, x, y + 0.2, z, 60, 1.5, 0.1, 1.5, 0.06);
                 w.sendParticles(ParticleTypes.REVERSE_PORTAL, x, y + 1, z, 80, 0.3, 0.9, 0.3, 0.4);
                 w.sendParticles(ParticleTypes.FLASH, x, y + 1, z, 1, 0, 0, 0, 0);
                 break;
