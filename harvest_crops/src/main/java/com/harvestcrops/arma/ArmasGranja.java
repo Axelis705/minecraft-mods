@@ -131,8 +131,8 @@ public final class ArmasGranja {
         enMano(AMETRALLADORA, 8.2F, 0.42F, true);
         enMano(LANZACOHETES, 8.8F, 0.42F, true);
         LANZACOHETES.apuntando(0F, -8.8F * 0.42F / 16F, -0.95F);   // más adelante: el tubo largo no tapa la vista
-        // la resortera: al apuntar, la horqueta y la mano que estira la liga quedan justo debajo de la cruz (si no, tapan todo)
-        TIRACHINAS.apuntando(0F, -11.4F * 0.55F / 16F, -0.85F);
+        // la resortera: al apuntar se acerca un poco al centro pero se queda abajo (la mano que estira la liga tapaba la vista)
+        TIRACHINAS.apuntando(0.16F, -10F * 0.55F / 16F - 0.17F, -0.62F);
     }
 
     /** Todas, en orden de desbloqueo. */
