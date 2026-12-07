@@ -126,6 +126,25 @@ public final class PruebaCliente {
             });
             t.add("rey_fin", 1500, () -> t.cmd(M + " matar"));
             t.add("sin_hud_otra_vez", 300, () -> t.hud(false));
+            // ---------------------------------------------------------------- las defensas
+            t.add("defensas", 1500, () -> {
+                t.cmd(M + " defensa espantapajaros 3 -60 -3");
+                t.cmd(M + " defensa torreta_resortera -3 -60 -3");
+                t.cmd(M + " defensa torreta_ballesta -3 -60 3");
+                t.cmd(M + " defensa torreta_ametralladora 3 -60 3");
+                t.cmd(M + " defensa mortero_papas 0 -60 5");
+            });
+            t.photo("defensas", 1500, () -> t.lookFrom(0.5, OY + 3, 10.5, 0.5, OY, 0.5));
+            t.photo("espantapajaros", 900, () -> t.lookFrom(3.5, OY, -0.6, 3.5, OY + 1.2, -2.5));
+            t.photo("torreta_ametralladora", 900, () -> t.lookFrom(5.4, OY, 5.4, 3.5, OY + 0.6, 3.5));
+            t.photo("torretas_lado", 900, () -> t.lookFrom(-6.5, OY + 1, 0.5, -2.5, OY + 0.5, 0.5));
+            t.photo("pantalla_defensas", 1200, () -> {
+                t.hud(true);
+                CampanaScreen s = new CampanaScreen();
+                Screens.open(s);
+                s.pestana(3, null);
+            });
+            t.add("cerrar_defensas", 400, Screens::close);
             // ---------------------------------------------------------------- cada arma en primera persona
             t.add("con_hud", 300, () -> {
                 t.hud(true);
@@ -176,6 +195,7 @@ public final class PruebaCliente {
             });
             t.photo("oleada_llegan", 7000, () -> t.lookFrom(6.5, OY + 3, 9.5, 0.5, OY + 2, 0.5));
             t.photo("oleada_comen", 7000, () -> t.lookFrom(-3.5, OY + 0.2, 5.5, 0.5, OY, -1.5));
+            t.photo("oleada_torretas", 2500, () -> t.lookFrom(7.5, OY + 1.5, 7.5, 2.5, OY + 1.5, 2.5));
             t.add("hay_cuervos", 200, () -> t.check(plagasCerca() > 0, "llegaron los cuervos de la oleada (" + plagasCerca() + ")"));
             t.add("estado", 400, () -> t.cmd(M + " estado"));
             // ---------------------------------------------------------------- si se comen todo: se pierde dinero y se vuelve a empezar

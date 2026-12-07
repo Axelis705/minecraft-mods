@@ -127,7 +127,8 @@ public final class ArmasGranja {
         enMano(LANZAPAPAS, 7.2F, 0.42F, true);
         enMano(LANZAGRANADAS, 10.6F, 0.45F, false);
         enMano(AMETRALLADORA, 8.2F, 0.42F, true);
-        enMano(LANZACOHETES, 7.9F, 0.42F, true, 0.065F);
+        enMano(LANZACOHETES, 8.8F, 0.42F, true);
+        LANZACOHETES.apuntando(0F, -8.8F * 0.42F / 16F, -0.95F);   // más adelante: el tubo largo no tapa la vista
     }
 
     /** Todas, en orden de desbloqueo. */

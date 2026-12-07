@@ -52,6 +52,8 @@ public final class Granja {
     public int jugadoresAhora = 1;
     /** Lo que se sabe de los cultivos (se cuenta cada pocos segundos). */
     public final List<BlockPos> cultivos = new ArrayList<>();
+    /** Las defensas puestas en la zona (torretas y espantapájaros). */
+    public final List<BlockPos> defensas = new ArrayList<>();
     public int maduros;
     /** Resultado de la última oleada: 1 ganada, 2 perdida (se comieron todo), 0 nada. Y lo que ganó cada uno. */
     public int resultado, premio;
@@ -91,6 +93,15 @@ public final class Granja {
         t.putInt("oleada", oleada);
         t.putInt("temporadas", temporadas);
         t.putInt("record", record);
+        ListTag def = new ListTag();
+        for (BlockPos p : defensas) {
+            CompoundTag d = new CompoundTag();
+            d.putInt("x", p.getX());
+            d.putInt("y", p.getY());
+            d.putInt("z", p.getZ());
+            def.add(d);
+        }
+        t.put("defensas", def);
         return t;
     }
 
@@ -116,6 +127,11 @@ public final class Granja {
         g.oleada = Math.max(1, Nbt.i(t, "oleada"));
         g.temporadas = Nbt.i(t, "temporadas");
         g.record = Nbt.i(t, "record");
+        ListTag def = Nbt.list(t, "defensas");
+        for (int i = 0; i < def.size(); i++) {
+            CompoundTag dt = Nbt.at(def, i);
+            g.defensas.add(new BlockPos(Nbt.i(dt, "x"), Nbt.i(dt, "y"), Nbt.i(dt, "z")));
+        }
         return g;
     }
 

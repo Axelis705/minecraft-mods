@@ -122,6 +122,24 @@ public class Cuervo extends Plaga {
         return entityData.get(ESTADO);
     }
 
+    /** (Servidor) Un espantapájaros cerca: si estaba bajando o comiendo, sale volando lejos de él. */
+    public void asustar(Vec3 desde) {
+        byte e = estado();
+        if (e != COME && e != RODEA) {
+            return;
+        }
+        estado(HUYE);
+        objetivo = null;
+        Vec3 fuera = position().subtract(desde);
+        fuera = fuera.lengthSqr() < 0.01 ? new Vec3(1, 0, 0) : fuera.normalize();
+        setDeltaMovement(getDeltaMovement().add(fuera.x * 0.3, 0.5, fuera.z * 0.3));
+        ir(getX() + fuera.x * 7, getY() + 4, getZ() + fuera.z * 7, 1.5);
+        if (getRandom().nextInt(3) == 0) {
+            playAction("caw");
+            playSound(ModSounds.GRAZNIDO.get(), 1.1F, 1.3F);
+        }
+    }
+
     private void estado(byte e) {
         entityData.set(ESTADO, e);
         t = 0;

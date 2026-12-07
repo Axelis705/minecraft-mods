@@ -105,7 +105,7 @@ public class CampanaScreen extends UiScreen {
             tab = i;
             rebuild();
         }, Component.translatable(M + ".pantalla.granja").getString(), Component.translatable(M + ".pantalla.armeria").getString(),
-                Component.translatable(M + ".pantalla.mejoras").getString()));
+                Component.translatable(M + ".pantalla.mejoras").getString(), Component.translatable(M + ".pantalla.defensas").getString()));
         t.active = tab;
         rebuild();
     }
@@ -120,9 +120,52 @@ public class CampanaScreen extends UiScreen {
             granja();
         } else if (tab == 1) {
             armeria();
-        } else {
+        } else if (tab == 2) {
             mejoras();
+        } else {
+            defensas();
         }
+    }
+
+    private static com.harvestcrops.defensa.Defensa defensaElegida = com.harvestcrops.defensa.Defensa.ESPANTAPAJAROS;
+
+    private void defensas() {
+        CardGrid<com.harvestcrops.defensa.Defensa> grid = add(new CardGrid<>(px + 12, py + 52, 176, ph - 62, 30, 30, 4,
+                (g, d, cx, cy, cw, ch, hov, sel, th) -> {
+                    CardGrid.slot(g, cx, cy, cw, ch, new ItemStack(ModRegistry.get(d.id)), null, Rareza.values()[Math.min(4, d.ordinal())], false,
+                            hov, sel || d == defensaElegida, th);
+                    g.fill(cx + cw - 6, cy + 2, cx + cw - 2, cy + 6, dinero() >= d.precio ? 0xFFFFD866 : 0xFF8A6A30);
+                }, d -> new InfoCard(Component.translatable("block." + M + "." + d.id)).icon(new ItemStack(ModRegistry.get(d.id)))
+                .text(Component.translatable(M + ".defensa." + d.id)), d -> {
+                    defensaElegida = d;
+                    Ui.click(1.2F);
+                    rebuild();
+                }));
+        grid.items.addAll(java.util.List.of(com.harvestcrops.defensa.Defensa.values()));
+        com.harvestcrops.defensa.Defensa d = defensaElegida;
+        Button b = add(new Button(px + 200, py + ph - 32, pw - 212, 20, Component.translatable(M + ".pantalla.comprar", d.precio).getString(), () -> {
+            CompoundTag t = new CompoundTag();
+            t.putString("defensa", d.id);
+            ClientData.send(HarvestCrops.DEFENSA, t);
+            Ui.click(0.9F);
+        }));
+        b.enabled = dinero() >= d.precio;
+        b.help(Component.translatable(M + ".pantalla.defensa_ayuda", com.harvestcrops.defensa.Defensa.MAX_POR_GRANJA));
+    }
+
+    private void dibujarDefensa(G g, Font f) {
+        com.harvestcrops.defensa.Defensa d = defensaElegida;
+        int x = px + 200, y = py + 54, w = pw - 212;
+        Ui.inset(g, x - 4, y - 2, w + 8, ph - 92, theme);
+        g.renderItem(new ItemStack(ModRegistry.get(d.id)), x, y + 1);
+        g.drawString(f, Ui.fit(Component.translatable("block." + M + "." + d.id).getString(), w - 22), x + 20, y + 1, theme.accent, false);
+        g.drawString(f, Component.translatable(M + ".pantalla.precio", d.precio).getString(), x + 20, y + 10, 0xFFFFD866, false);
+        int yy = Ui.text(g, Component.translatable(M + ".defensa." + d.id).getString(), x, y + 24, w, theme.text, 10) + 4;
+        if (d.dispara()) {
+            yy = barra(g, f, x, yy, w, M + ".stat.dano", d.dano / 12F, fmt(d.dano));
+            yy = barra(g, f, x, yy, w, M + ".stat.cadencia", Math.min(1F, (20F / d.cadencia) / 5F), fmt(20F / d.cadencia) + "/s");
+        }
+        barra(g, f, x, yy, w, M + ".stat.alcance", Math.min(1F, d.alcance / 24F), Math.round(d.alcance) + "m");
     }
 
     private void granja() {
@@ -277,8 +320,10 @@ public class CampanaScreen extends UiScreen {
             dibujarGranja(g, f);
         } else if (tab == 1) {
             dibujarArma(g, f, elegida, px + 200, py + 54, pw - 212);
-        } else {
+        } else if (tab == 2) {
             dibujarMejoras(g, f);
+        } else {
+            dibujarDefensa(g, f);
         }
     }
 

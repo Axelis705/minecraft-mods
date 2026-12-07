@@ -127,6 +127,29 @@ public final class Comandos {
                                 .then(Commands.argument("quieto_mirando", IntegerArgumentType.integer(0, 359))
                                         .executes(c -> cuervo(c.getSource(), StringArgumentType.getString(c, "tipo"), BlockPosArgument.getBlockPos(c, "pos"),
                                                 IntegerArgumentType.getInteger(c, "quieto_mirando")))))))
+                .then(Commands.literal("defensa").requires(Plat::isOp)
+                        .then(Commands.argument("tipo", StringArgumentType.word()).suggests((c, b) -> {
+                            for (com.harvestcrops.defensa.Defensa df : com.harvestcrops.defensa.Defensa.values()) {
+                                b.suggest(df.id);
+                            }
+                            return b.buildFuture();
+                        }).then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(c -> conGranja(c.getSource(), (l, g) -> {
+                            com.harvestcrops.defensa.Defensa df = com.harvestcrops.defensa.Defensa.porId(StringArgumentType.getString(c, "tipo"));
+                            BlockPos p = BlockPosArgument.getBlockPos(c, "pos");
+                            if (df == null || !g.dentro(p)) {
+                                return 0;
+                            }
+                            l.setBlock(p, ModRegistry.DEFENSAS.get(df).get().defaultBlockState(), 3);
+                            if (l.getBlockEntity(p) instanceof com.harvestcrops.defensa.DefensaBE be && c.getSource().getEntity() instanceof ServerPlayer sp) {
+                                be.dueno = sp.getUUID();
+                                be.changed();
+                            }
+                            if (!g.defensas.contains(p)) {
+                                g.defensas.add(p.immutable());
+                            }
+                            HarvestCrops.LOGGER.info("HARVEST_DEFENSA {} en {}", df.id, p);
+                            return 1;
+                        })))))
                 .then(Commands.literal("jefe").requires(Plat::isOp)
                         .executes(c -> jefe(c.getSource(), -1))
                         .then(Commands.argument("quieto_mirando", IntegerArgumentType.integer(0, 359))

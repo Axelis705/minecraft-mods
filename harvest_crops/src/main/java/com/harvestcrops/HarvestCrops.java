@@ -45,7 +45,7 @@ public class HarvestCrops {
     public static final Net NET = new Net(MODID, "main", 1);
     /** Acciones de la pantalla de la campana (el servidor siempre comprueba). */
     public static final String EMPEZAR = MODID + ":empezar", PAUSAR = MODID + ":pausar", COMPRAR = MODID + ":comprar", SACAR = MODID + ":sacar",
-            MEJORAR = MODID + ":mejorar";
+            MEJORAR = MODID + ":mejorar", DEFENSA = MODID + ":defensa";
 
     public HarvestCrops(FMLJavaModLoadingContext context) {
         AxelisCore.use(MODID);
@@ -115,6 +115,7 @@ public class HarvestCrops {
         Actions.on(COMPRAR, (p, d) -> comprar(p, Nbt.s(d, "arma")));
         Actions.on(SACAR, (p, d) -> sacar(p, Nbt.s(d, "arma")));
         Actions.on(MEJORAR, (p, d) -> mejorar(p, Nbt.s(d, "arma"), Nbt.s(d, "que")));
+        Actions.on(DEFENSA, (p, d) -> comprarDefensa(p, Nbt.s(d, "defensa")));
     }
 
     public static boolean tiene(ServerPlayer p, ArmaDef a) {
@@ -142,6 +143,22 @@ public class HarvestCrops {
         Plat.give(p, new ItemStack(ModRegistry.get(a.id.getPath())));
         p.level().playSound(null, p.getX(), p.getY(), p.getZ(), ModSounds.COMPRA.get(), SoundSource.PLAYERS, 1F, 1F);
         LOGGER.info("HARVEST_COMPRA {} {} por {}", p.getGameProfile().getName(), a.id.getPath(), precio);
+    }
+
+    /** Compra una defensa (torreta o espantapájaros): llega al inventario para ponerla en la granja. */
+    public static void comprarDefensa(ServerPlayer p, String id) {
+        com.harvestcrops.defensa.Defensa d = com.harvestcrops.defensa.Defensa.porId(id);
+        if (d == null) {
+            return;
+        }
+        if (!Dinero.pagar(p, d.precio)) {
+            Plat.msg(p, Component.translatable(MODID + ".tienda.falta", d.precio - Dinero.de(p)), true);
+            return;
+        }
+        PlayerStore.save(p, MODID);
+        Plat.give(p, new ItemStack(ModRegistry.get(d.id)));
+        p.level().playSound(null, p.getX(), p.getY(), p.getZ(), ModSounds.COMPRA.get(), SoundSource.PLAYERS, 1F, 0.9F);
+        LOGGER.info("HARVEST_COMPRA {} {} por {}", p.getGameProfile().getName(), d.id, d.precio);
     }
 
     /** Saca otra vez un arma que ya es suya (si la perdió). */

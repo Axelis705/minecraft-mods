@@ -6,6 +6,9 @@ forceload add -24 -24 24 24
 #pausa 3
 harvest_crops campo 0 -60 0 8
 #expect HARVEST_PRUEBA campo en
+harvest_crops defensa torreta_ametralladora 3 -60 3
+#expect HARVEST_DEFENSA torreta_ametralladora
+harvest_crops defensa espantapajaros 3 -60 -3
 harvest_crops temporada
 harvest_crops estado
 #expect HARVEST_ESTADO estado=CALMA oleada=1

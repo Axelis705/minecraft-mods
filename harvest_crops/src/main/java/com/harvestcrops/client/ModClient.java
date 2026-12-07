@@ -26,6 +26,7 @@ public final class ModClient {
         e.registerEntityRenderer(ModRegistry.REY_CUERVO.get(), c -> new com.axeliscore.combat.client.JefeRenderer<>(c, HarvestCrops.MODID, "rey_cuervo",
                 1.4F, 2.4F, 3));
         e.registerBlockEntityRenderer(ModRegistry.CAMPANA_BE.get(), CampanaRenderer::new);
+        e.registerBlockEntityRenderer(ModRegistry.DEFENSA_BE.get(), DefensaRenderer::new);
     }
 
     @SubscribeEvent

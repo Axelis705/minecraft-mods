@@ -260,6 +260,9 @@ public final class Granjas {
             if (maduros && !maduro(l.getBlockState(p))) {
                 continue;
             }
+            if (i < 5 && com.harvestcrops.defensa.Defensas.cuidado(l, g, p)) {
+                continue; // lo cuida un espantapájaros
+            }
             double d = cerca.distanceToSqr(p.getX() + 0.5, p.getY(), p.getZ() + 0.5) * (0.6 + r.nextFloat() * 0.8);
             if (d < md) {
                 md = d;
@@ -356,6 +359,7 @@ public final class Granjas {
             }
             case OLEADA -> {
                 g.ticksOleada++;
+                com.harvestcrops.defensa.Defensas.tick(l, g);
                 for (ServerPlayer p : zona) {
                     g.participantes.add(p.getUUID());
                 }

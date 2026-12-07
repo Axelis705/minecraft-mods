@@ -54,6 +54,22 @@ public final class ModRegistry {
     public static final RegistryObject<BlockEntityType<CampanaBE>> CAMPANA_BE = BLOCK_ENTITIES.register("campana_granja",
             () -> Reg.blockEntity(CampanaBE::new, CAMPANA.get()));
 
+    // ------------------------------------------------------------------ las defensas (torretas y espantapájaros)
+    public static final Map<com.harvestcrops.defensa.Defensa, RegistryObject<Block>> DEFENSAS = new LinkedHashMap<>();
+
+    static {
+        for (com.harvestcrops.defensa.Defensa d : com.harvestcrops.defensa.Defensa.values()) {
+            RegistryObject<Block> b = BLOCKS.register(d.id, () -> new com.harvestcrops.defensa.DefensaBlock(Reg.block(M, d.id).strength(2F, 6F)
+                    .sound(d == com.harvestcrops.defensa.Defensa.ESPANTAPAJAROS ? SoundType.WOOL : SoundType.METAL).noOcclusion()
+                    .mapColor(MapColor.WOOD), d));
+            DEFENSAS.put(d, b);
+            item(d.id, () -> new BlockItem(b.get(), Reg.blockItem(M, d.id)));
+        }
+    }
+
+    public static final RegistryObject<BlockEntityType<com.harvestcrops.defensa.DefensaBE>> DEFENSA_BE = BLOCK_ENTITIES.register("defensa",
+            () -> Reg.blockEntity(com.harvestcrops.defensa.DefensaBE::new, DEFENSAS.values().stream().map(RegistryObject::get).toArray(Block[]::new)));
+
     // ------------------------------------------------------------------ las armas (una por cada definición de ArmasGranja)
     static {
         for (ArmaDef d : ArmasGranja.TODAS) {
