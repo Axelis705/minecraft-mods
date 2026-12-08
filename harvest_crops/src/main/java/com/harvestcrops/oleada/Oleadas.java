@@ -129,6 +129,11 @@ public final class Oleadas {
                 continue;
             }
             p.moveTo(x, bp.getY() + 0.1, z, (float) Math.toDegrees(Math.atan2(-(cen.getX() - x), cen.getZ() - z)), 0);
+            // desde la oleada 3 salen furiosos (cada vez más): más grandes, rojizos y bravos
+            if (p instanceof Cuervo cu && cu.tipo != Cuervo.Tipo.CUERVITO && g.oleada >= 3
+                    && r.nextFloat() < Math.min(0.35F, 0.03F * g.oleada + 0.06F * g.temporadas)) {
+                cu.hacerFurioso();
+            }
             en.unirse(g, multVida(g));
             l.addFreshEntity(p);
             g.enemigos.add(p.getUUID());

@@ -77,6 +77,12 @@ public class Odelin extends Persona {
         }
     }
 
+    /** Ahora es de esta granja (la contrataron aquí). */
+    void ponerGranja(Granja g) {
+        granja = g.id;
+        estado = GRANJA;
+    }
+
     Granja miGranja() {
         return granja == null || !(level() instanceof ServerLevel sl) ? null : Granjas.porId(sl.getServer(), granja);
     }
@@ -201,16 +207,24 @@ public class Odelin extends Persona {
             return;
         }
         if (oleada) {
+            // contratada: tira desde donde vaya (también mientras corre a esconderse)
+            boolean tira = trabajando && g.contrato != null;
+            if (tira) {
+                tirar(sl, g);
+            }
             // a esconderse (corriendo)
             if (d > 1.5) {
                 if (t % 10 == 0) {
                     Plat.walkTo(this, c.x, c.y, c.z, 1.05);
                 }
+                if (d > 1.5 && t % 200 == 0 && getNavigation().isDone()) {
+                    this.moveTo(c.x, c.y, c.z, getYRot(), getXRot());   // no hay cómo llegar: aparece ahí
+                }
                 return;
             }
             getNavigation().stop();
-            if (trabajando && g.contrato != null) {
-                tirar(sl, g);
+            if (tira) {
+                return;
             } else if (t - lastActionTick > 70) {
                 playAction(getRandom().nextInt(4) == 0 ? "look_around" : "sit", 80);
             }
@@ -236,11 +250,11 @@ public class Odelin extends Persona {
         if (t < siguienteTiro) {
             return;
         }
-        siguienteTiro = t + 26 + getRandom().nextInt(10);
+        siguienteTiro = t + 20 + getRandom().nextInt(8);
         net.minecraft.world.entity.LivingEntity blanco = null;
-        double md = 22 * 22;
+        double md = 28 * 28;
         for (net.minecraft.world.entity.LivingEntity e : sl.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
-                getBoundingBox().inflate(22), e -> e.isAlive() && e instanceof com.harvestcrops.enemigo.Enemigo)) {
+                getBoundingBox().inflate(28), e -> e.isAlive() && e instanceof com.harvestcrops.enemigo.Enemigo)) {
             double d = distanceToSqr(e);
             if (d < md && hasLineOfSight(e)) {
                 md = d;
@@ -255,7 +269,7 @@ public class Odelin extends Persona {
         net.minecraft.server.level.ServerPlayer paga = sl.getServer().getPlayerList().getPlayer(g.contrato);
         com.axeliscore.combat.Proyectil pr = com.axeliscore.combat.Proyectil.hacia(sl, com.harvestcrops.arma.ArmasGranja.PIEDRA,
                 paga != null ? paga : this, getEyePosition(), blanco, 1.7F);
-        pr.con(3, e -> e instanceof com.harvestcrops.enemigo.Enemigo);
+        pr.con(4, e -> e instanceof com.harvestcrops.enemigo.Enemigo);
         pr.addTag(com.harvestcrops.defensa.Defensas.TORRETA);
         sl.playSound(null, getX(), getY(), getZ(), com.harvestcrops.registry.ModSounds.TODOS.get("arma.tirachinas").get(),
                 net.minecraft.sounds.SoundSource.NEUTRAL, 0.8F, 1.1F);

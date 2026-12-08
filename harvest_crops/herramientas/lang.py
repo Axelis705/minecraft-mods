@@ -40,15 +40,15 @@ ARMAS = {
 ES = {
     'itemGroup.' + M: 'Harvest Crops Axelis',
     M + '.hola': 'Harvest Crops Axelis funciona con %s',
-    M + '.bienvenida': '§6¡Bienvenido a Harvest Crops Axelis!§r Pon la §ecampana§r a la orilla de tus cultivos, mirando hacia ellos: la zona queda enfrente. '
-                       'En cuanto haya cultivos, los cuervos vienen cada 20 minutos (aunque estés lejos): defiende tu cosecha con la resortera y '
+    M + '.bienvenida': '§6¡Bienvenido a Harvest Crops Axelis!§r Siembra al menos 5 cultivos juntos y se vuelven tu §egranja§r: '
+                       'la zona crece con lo que siembres. Desde ahí los cuervos vienen cada 20 minutos (aunque estés lejos): defiende tu cosecha con la resortera y '
                        'compra mejores armas con lo que ganes.',
     M + '.campana.cerca': 'Hay otra granja muy cerca: pon la campana más lejos.',
     M + '.campana.puesta': 'Granja nueva: su zona es el círculo enfrente de la campana (%s bloques de radio). Con cultivos adentro, la '
                            'temporada empieza sola.',
     M + '.aviso.1min': '¡Tu granja: los cuervos llegan en 1 minuto!',
     M + '.prueba.tag': 'PRUEBA',
-    M + '.prueba.bienvenida': '§6Versión de prueba:§r los cuervos llegan cada minuto (en la campana: 1, 2, 5 o 20) y te di 3000 monedas para probar armas y torretas.',
+    M + '.prueba.bienvenida': '§6Versión de prueba:§r los cuervos llegan cada 3 minutos (en el puesto de ???: 3, 5, 10 o 20) y te di 3000 monedas para probar armas y torretas.',
     M + '.aviso.30s_lejos': '¡Tu granja: se oyen cuervos! Llegan en 30 segundos',
     M + '.aviso.atacan': '¡Los cuervos atacan tu granja!',
     M + '.aviso.donde': 'Ve a defenderla: está en %s, %s',
@@ -173,15 +173,15 @@ ES = {
 EN = {
     'itemGroup.' + M: 'Harvest Crops Axelis',
     M + '.hola': 'Harvest Crops Axelis runs on %s',
-    M + '.bienvenida': '§6Welcome to Harvest Crops Axelis!§r Place the §efarm bell§r at the edge of your crops, facing them: the zone is in front of it. '
-                       'Once there are crops, crows come every 20 minutes (even if you are away): defend your harvest with the slingshot and '
+    M + '.bienvenida': '§6Welcome to Harvest Crops Axelis!§r Plant at least 5 crops together and they become your §efarm§r: '
+                       'the zone grows with what you plant. From then on crows come every 20 minutes (even if you are away): defend your harvest with the slingshot and '
                        'buy better weapons with what you earn.',
     M + '.campana.cerca': 'Another farm is too close: place the bell further away.',
     M + '.campana.puesta': 'New farm: its zone is the circle in front of the bell (%s blocks radius). With crops inside, the season '
                            'starts on its own.',
     M + '.aviso.1min': 'Your farm: the crows arrive in 1 minute!',
     M + '.prueba.tag': 'TEST',
-    M + '.prueba.bienvenida': '§6Test version:§r crows come every minute (at the bell: 1, 2, 5 or 20) and you got 3000 coins to try weapons and turrets.',
+    M + '.prueba.bienvenida': '§6Test version:§r crows come every 3 minutes (at the ??? stall: 3, 5, 10 or 20) and you got 3000 coins to try weapons and turrets.',
     M + '.aviso.30s_lejos': 'Your farm: crows can be heard! 30 seconds left',
     M + '.aviso.atacan': 'Crows are attacking your farm!',
     M + '.aviso.donde': 'Go defend it: it is at %s, %s',

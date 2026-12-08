@@ -43,7 +43,7 @@ public class Cuervo extends Plaga {
     public enum Tipo {
         COMUN(12, 62, 2, 3, 1.0F, 1.0F),
         LADRON(14, 42, 0, 6, 1.0F, 1.25F),
-        BLINDADO(34, 72, 3, 8, 1.15F, 0.8F),
+        BLINDADO(34, 72, 3, 8, 1.45F, 0.8F),
         CUERVITO(5, 36, 1, 1, 0.62F, 1.45F);
 
         public final float vida, escala, rapidez;
@@ -172,9 +172,20 @@ public class Cuervo extends Plaga {
         return (entityData.get(COSAS) & 2) != 0;
     }
 
+    /** Furioso: más grande, rojizo, con chispas rojas; aguanta más del doble, come más rápido y da el triple de monedas. */
+    public boolean furioso() {
+        return (entityData.get(COSAS) & 4) != 0;
+    }
+
+    /** (Servidor) Lo vuelve furioso (antes de unirse a la granja). */
+    public void hacerFurioso() {
+        entityData.set(COSAS, (byte) (entityData.get(COSAS) | 4));
+        extraVida = 2.2F;
+    }
+
     @Override
     protected int monedas() {
-        return tipo.monedas;
+        return tipo.monedas * (furioso() ? 3 : 1);
     }
 
     @Override
@@ -292,7 +303,8 @@ public class Cuervo extends Plaga {
             playSound(ModSounds.PICOTEO.get(), 0.7F, 0.9F + getRandom().nextFloat() * 0.3F);
         }
         // en las oleadas de más adelante (y en cada temporada) comen más rápido
-        int dura = Math.max(tipo.comer / 2, Math.round(tipo.comer * (1 - 0.05F * (g.oleada - 1)) * (1 - 0.06F * Math.min(4, g.temporadas))));
+        int dura = Math.max(tipo.comer / 2, Math.round(tipo.comer * (1 - 0.05F * (g.oleada - 1)) * (1 - 0.06F * Math.min(4, g.temporadas))
+                * (furioso() ? 0.7F : 1F)));
         if (t >= dura) {
             if (tipo == Tipo.LADRON) {
                 botin = new ItemStack(st.getBlock().asItem());

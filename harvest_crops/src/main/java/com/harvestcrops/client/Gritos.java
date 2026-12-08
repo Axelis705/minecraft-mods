@@ -27,11 +27,34 @@ public final class Gritos {
         com.axeliscore.fx.client.Hud.add(Gritos::dibujar);
     }
 
+    /** Los que esperan su turno (uno a la vez, con tiempo para leer). */
+    private static final java.util.ArrayDeque<String[]> COLA = new java.util.ArrayDeque<>();
+
     public static void recibir(String clave, String quien) {
-        vendedor = "vendedor".equals(quien);
-        texto = Component.translatable(clave).getString();
+        String t = Component.translatable(clave).getString();
+        // el mismo texto que ya está o que ya espera: no se repite
+        if (t.equals(texto) && activo() || COLA.stream().anyMatch(c -> c[0].equals(t))) {
+            return;
+        }
+        COLA.addLast(new String[] {t, quien});
+        while (COLA.size() > 3) {
+            COLA.pollFirst();
+        }
+        if (!activo()) {
+            siguiente();
+        }
+    }
+
+    private static void siguiente() {
+        String[] c = COLA.pollFirst();
+        if (c == null) {
+            return;
+        }
+        vendedor = "vendedor".equals(c[1]);
+        texto = c[0];
         desde = System.currentTimeMillis();
-        hasta = desde + 2200 + texto.length() * 55L;
+        // tiempo para leer con calma: lo que tarda en escribirse y luego un rato más según lo largo
+        hasta = desde + texto.length() * 35L + 2600 + texto.length() * 45L;
     }
 
     /** (Pruebas) ¿Hay un grito en pantalla? */
@@ -41,6 +64,9 @@ public final class Gritos {
 
     private static void dibujar(G g, int w, int h) {
         long now = System.currentTimeMillis();
+        if (now >= hasta && !COLA.isEmpty()) {
+            siguiente();
+        }
         if (now >= hasta || texto.isEmpty() || com.axeliscore.fx.client.Hud.oculto() || Minecraft.getInstance().player == null) {
             return;
         }
@@ -49,7 +75,7 @@ public final class Gritos {
         Font f = Ui.font();
         int ancho = Math.min(220, w / 2 - 20);
         // se va escribiendo
-        int letras = (int) Math.min(texto.length(), (now - desde) / 28);
+        int letras = (int) Math.min(texto.length(), (now - desde) / 35);
         List<String> lineas = Ui.wrap(texto.substring(0, letras), ancho - 40);
         int alto = Math.max(34, 16 + lineas.size() * 10);
         int x = 8 + Math.round((1 - a) * -40), y = h - 58 - alto;

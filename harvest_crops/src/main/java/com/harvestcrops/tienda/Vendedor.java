@@ -35,14 +35,13 @@ public class Vendedor extends Persona {
         super(type, level);
         setPersistenceRequired();
         Plat.invulnerable(this);
-        setNoGravity(true);
-        this.noPhysics = true;
         setCustomName(Component.translatable(HarvestCrops.MODID + ".vendedor.nombre"));
         setCustomNameVisible(true);
     }
 
     @Override
     protected void registerGoals() {
+        // quieto en su lugar: solo voltea a ver a quien se acerca
         this.goalSelector.addGoal(6, new net.minecraft.world.entity.ai.goal.LookAtPlayerGoal(this, Player.class, 8.0F));
     }
 
@@ -58,14 +57,14 @@ public class Vendedor extends Persona {
 
     @Override
     public void aiStep() {
-        this.noPhysics = true;
         setDeltaMovement(Vec3.ZERO);
         super.aiStep();
         if (level().isClientSide() || !(level() instanceof ServerLevel sl)) {
             return;
         }
         t++;
-        if (lugar != null) {
+        getNavigation().stop();
+        if (lugar != null && position().distanceToSqr(lugar) > 0.04) {
             setPos(lugar.x, lugar.y, lugar.z);
         }
         if (t % 40 == 0) {

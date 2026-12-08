@@ -50,7 +50,7 @@ public final class Historia {
     public static final int NADA = 0, LLEGO = 1, CAMPANA = 2, PRIMERA = 3, ARMA = 4, DEFENSA = 5, JEFE = 6, TEMPORADA = 7;
     /** Cultivos que hay que sembrar para que llegue. */
     public static final int SIEMBRA = 5;
-    private static final int CONSEJOS = 12, CHISTES = 8, ESPERA_PRIMERA = 2 * 60 * 20;
+    private static final int CONSEJOS = 12, CHISTES = 8, ESPERA_PRIMERA = 3 * 60 * 20;
     /** Lo que cobra Odelín por cada oleada en que ayuda. */
     public static final int SUELDO = 35;
 
@@ -326,8 +326,15 @@ public final class Historia {
                     gritarA(p, o, "odelin.grito.ya_contratada", false);
                 } else {
                     g.contrato = p.getUUID();
+                    o.ponerGranja(g);
                     o.playAction("cheer", 40);
                     gritarA(p, o, "odelin.grito.contratada", true);
+                    // si ya hay oleada, cobra esta y se pone a trabajar de una vez
+                    if (g.estado == Granja.Estado.OLEADA && Dinero.pagar(p, SUELDO)) {
+                        o.trabajando = true;
+                        PlayerStore.save(p, M);
+                        Plat.msg(p, t("odelin.cobro", SUELDO), true);
+                    }
                 }
                 Granjas.guardar(Plat.server(p));
                 return;
@@ -495,6 +502,12 @@ public final class Historia {
     /** El Odelín de esta granja (si está cargado). */
     private static Odelin suyo(ServerLevel l, Granja g) {
         Odelin o = buscar(l.getServer());
-        return o != null && o.level() == l && g.id.equals(o.miGranja() == null ? null : o.miGranja().id) ? o : null;
+        if (o == null || o.level() != l) {
+            return null;
+        }
+        if (o.miGranja() == null || g.contrato != null && !g.id.equals(o.miGranja().id)) {
+            o.ponerGranja(g);   // sin granja (o la contrató esta): es de esta
+        }
+        return g.id.equals(o.miGranja() == null ? null : o.miGranja().id) ? o : null;
     }
 }

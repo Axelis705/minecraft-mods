@@ -22,7 +22,8 @@ public final class ArmasGranja {
     /** Solo los enemigos de la granja reciben daño de estas armas. */
     private static ArmaDef base(String nombre) {
         // al pegarle a la plaga: la marca en la cruz y el "¡tac!"
-        return new ArmaDef(M, nombre).solo(e -> e instanceof com.harvestcrops.enemigo.Enemigo).sonidoImpacto(s("impacto"));
+        // sin humo en la boca (tapaba a los cuervos)
+        return new ArmaDef(M, nombre).solo(e -> e instanceof com.harvestcrops.enemigo.Enemigo).sonidoImpacto(s("impacto")).humo(false);
     }
 
     private static String s(String n) {
@@ -117,6 +118,7 @@ public final class ArmasGranja {
 
     /** {@code lado}: cuánto se corre a la derecha al apuntar (para mirar por una mira que va de lado, como la del lanzacohetes). */
     private static void enMano(ArmaDef d, float mira, float escala, boolean hombro, float lado) {
+        escala *= 0.8F;   // más chicas: tapaban mucho la pantalla
         float alto = mira * escala / 16F;
         // sin apuntar: abajo a la derecha, donde Minecraft pone las cosas en la mano (no a media pantalla)
         d.escalaMano(escala).enMano(hombro ? 0.27F : 0.3F, -alto - (hombro ? 0.16F : 0.2F), hombro ? -0.72F : -0.64F).apuntando(lado, -alto,
@@ -139,16 +141,17 @@ public final class ArmasGranja {
         enMano(LANZAGRANADAS, 10.6F, 0.45F, false);
         enMano(AMETRALLADORA, 8.2F, 0.42F, true);
         enMano(LANZACOHETES, 8.8F, 0.42F, true);
-        LANZACOHETES.apuntando(0F, -8.8F * 0.42F / 16F, -0.95F);   // más adelante: el tubo largo no tapa la vista
+        LANZACOHETES.apuntando(0F, -8.8F * 0.42F * 0.8F / 16F, -0.95F);   // más adelante: el tubo largo no tapa la vista
         // la resortera: al apuntar se acerca un poco al centro pero se queda abajo (la mano que estira la liga tapaba la vista)
-        TIRACHINAS.apuntando(0.16F, -10F * 0.55F / 16F - 0.17F, -0.62F);
+        TIRACHINAS.apuntando(0.16F, -10F * 0.55F * 0.8F / 16F - 0.17F, -0.62F);
     }
 
     /** Todas, en orden de desbloqueo. */
     public static final List<ArmaDef> TODAS = List.of(TIRACHINAS, ARCO, BALLESTA, PISTOLA, REVOLVER, ESCOPETA_DOBLE, SUBFUSIL, ESCOPETA_BOMBA,
             RIFLE_PALANCA, FUSIL, FRANCOTIRADOR, LANZAPAPAS, LANZAGRANADAS, AMETRALLADORA, LANZACOHETES);
     /** Precio de cada una (monedas), en el mismo orden. La primera es gratis. */
-    public static final int[] PRECIOS = {0, 60, 140, 220, 350, 500, 700, 950, 1250, 1600, 2100, 2600, 3300, 4200, 5500};
+    /** (Caras a propósito: así mejorar el arma que ya tienes es buena opción antes de comprar la siguiente.) */
+    public static final int[] PRECIOS = {0, 120, 300, 480, 750, 1050, 1450, 1950, 2550, 3250, 4200, 5200, 6500, 8200, 10500};
 
     public static int indice(ArmaDef d) {
         return TODAS.indexOf(d);

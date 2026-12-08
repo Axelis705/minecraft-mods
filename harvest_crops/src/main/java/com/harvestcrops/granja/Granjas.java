@@ -123,7 +123,7 @@ public final class Granjas {
     /** Cultivos juntos que hacen falta para que nazca una granja. */
     public static final int MINIMO = 5;
     /** El radio más chico y el más grande de una zona. */
-    public static final int RADIO_MIN = 5, RADIO_MAX = 32;
+    public static final int RADIO_MIN = 10, RADIO_MAX = 40;
 
     /** Nace una granja en {@code centro} (la de quien sembró). */
     public static Granja nueva(ServerLevel l, BlockPos centro, int radio, ServerPlayer quien) {
@@ -173,7 +173,12 @@ public final class Granjas {
             return null;
         }
         int[] ajuste = ajuste(juntos);
-        return nueva(l, new BlockPos(ajuste[0], ajuste[1], ajuste[2]), ajuste[3], p);
+        return nueva(l, new BlockPos(ajuste[0], ajuste[1], ajuste[2]), ajuste[3] + orilla(juntos.size()), p);
+    }
+
+    /** Cuánta orilla de más lleva la zona alrededor de lo sembrado: más cultivos, más espacio. */
+    public static int orilla(int cultivos) {
+        return (int) Math.round(4 + Math.sqrt(Math.max(0, cultivos)) * 0.8);
     }
 
     /** El centro (x, y, z) y el radio que abarcan estos cultivos (con un poquito de orilla). */
@@ -250,7 +255,7 @@ public final class Granjas {
         g.cultivos.clear();
         g.maduros = 0;
         boolean ajustar = g.estado != Granja.Estado.OLEADA && g.estado != Granja.Estado.RESUMEN;
-        int r = Math.min(RADIO_MAX + 6, g.radio + (ajustar ? 6 : 0));
+        int r = Math.min(RADIO_MAX + 6, g.radio + (ajustar ? 4 : 0));
         BlockPos c = g.centro();
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (int dx = -r; dx <= r; dx++) {
@@ -276,7 +281,8 @@ public final class Granjas {
         if (ajustar && !g.cultivos.isEmpty()) {
             int[] a = ajuste(g.cultivos);
             BlockPos nuevo = new BlockPos(a[0], a[1], a[2]);
-            int radio = Math.max(RADIO_MIN, Math.min(a[3], RADIO_MAX));
+            // la zona es más grande que lo sembrado (para moverse, apuntar y alejarse sin salirse) y crece con los cultivos
+            int radio = Math.max(RADIO_MIN, Math.min(a[3] + orilla(g.cultivos.size()), RADIO_MAX));
             if (nuevo.distSqr(g.pos) > 2.5 || radio != g.radio) {
                 g.pos = nuevo;
                 g.radio = radio;
@@ -499,13 +505,13 @@ public final class Granjas {
 
     /** Cuánto dura la calma antes de la siguiente oleada (ticks). */
     public static int calma(Granja g) {
-        int min = HarvestCrops.PRUEBA ? 1 : CFG.num("calma_minutos", 20, 1, 240, "Minutos entre oleadas (cada granja puede elegir otro en su campana)");
+        int min = HarvestCrops.PRUEBA ? 3 : CFG.num("calma_minutos", 20, 1, 240, "Minutos entre oleadas (cada granja puede elegir otro en su campana)");
         int seg = g.calmaMin > 0 ? g.calmaMin * 60 : min * 60;
         return Math.max(10, prueba > 0 ? prueba : seg) * 20;
     }
 
     /** Lo que se puede elegir en la campana (minutos entre oleadas). */
-    public static final int[] INTERVALOS = HarvestCrops.PRUEBA ? new int[] {1, 2, 5, 20} : new int[] {10, 20, 30, 60};
+    public static final int[] INTERVALOS = HarvestCrops.PRUEBA ? new int[] {3, 5, 10, 20} : new int[] {10, 20, 30, 60};
 
     /** ¿Hay alguien de la granja conectado (donde sea)? */
     public static boolean conectado(MinecraftServer s, Granja g) {
@@ -662,7 +668,7 @@ public final class Granjas {
         int salvados = Math.max(0, g.cultivosInicio - g.perdidos);
         float k = g.cultivosInicio <= 0 ? 1F : salvados / (float) g.cultivosInicio;
         if (ganada) {
-            g.premio = Math.round((15 + 10 * g.oleada) * (0.4F + 0.6F * k) * (1 + 0.25F * g.temporadas));
+            g.premio = Math.round((25 + 15 * g.oleada) * (0.4F + 0.6F * k) * (1 + 0.25F * g.temporadas));
             for (UUID u : g.participantes) {
                 ServerPlayer p = l.getServer().getPlayerList().getPlayer(u);
                 if (p != null) {
@@ -760,7 +766,7 @@ public final class Granjas {
             g.derrotados++;
         }
         if (quien != null && valido(quien)) {
-            Dinero.sumar(quien, monedas, "enemigo");
+            Dinero.sumar(quien, Math.round(monedas * 1.5F), "enemigo");   // (más dinero: que las mejoras sean opción)
         }
     }
 

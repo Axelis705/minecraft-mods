@@ -24,6 +24,8 @@ public abstract class Plaga extends CoreMob implements Enemigo {
     protected float vidaBase = -1;
     /** Se está yendo (se acabó la oleada): vuela lejos y desaparece. */
     protected int yendose = -1;
+    /** Vida de más por ser furioso (se respeta al reescalar). */
+    protected float extraVida = 1F;
 
     protected Plaga(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -54,7 +56,7 @@ public abstract class Plaga extends CoreMob implements Enemigo {
             vidaBase = (float) at.getBaseValue();
         }
         float parte = getMaxHealth() > 0 ? getHealth() / getMaxHealth() : 1;
-        at.setBaseValue(Math.max(1, vidaBase * k));
+        at.setBaseValue(Math.max(1, vidaBase * k * extraVida));
         setHealth(Math.max(1, getMaxHealth() * parte));
     }
 

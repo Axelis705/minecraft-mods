@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Arma la versión de prueba de Harvest Crops a partir de un jar ya compilado: el mismo jar con com/harvestcrops/prueba.txt adentro
-(con eso el mod sabe que es de prueba: los cuervos llegan cada minuto y se empieza con dinero).
+(con eso el mod sabe que es de prueba: los cuervos llegan cada 3 minutos y se empieza con dinero).
 
 Uso: python3 harvest_crops/herramientas/jar_prueba.py HarvestCropsAxelis-1.0.0-1.20.1.jar [salida.jar]"""
 import sys
@@ -18,7 +18,7 @@ def main():
             if it.filename == 'com/harvestcrops/prueba.txt':
                 continue
             zo.writestr(it, zi.read(it.filename))
-        zo.writestr('com/harvestcrops/prueba.txt', 'Versión de prueba de Harvest Crops Axelis: los cuervos llegan cada minuto.\n')
+        zo.writestr('com/harvestcrops/prueba.txt', 'Versión de prueba de Harvest Crops Axelis: los cuervos llegan cada 3 minutos.\n')
     print('listo:', destino)
 
 

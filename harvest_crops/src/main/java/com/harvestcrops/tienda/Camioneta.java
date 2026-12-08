@@ -170,7 +170,7 @@ public class Camioneta extends CoreMob {
                 if (t % 30 == 0) {
                     sonar("camioneta.motor", 0.8F, 1F);
                 }
-                if (ir(previo, 0.34, false) || atorada()) {
+                if (ir(previo, 0.16, false) || atorada()) {
                     estado(REVERSA);
                 }
             }
@@ -178,7 +178,7 @@ public class Camioneta extends CoreMob {
                 if (t % 8 == 0) {
                     sonar("camioneta.reversa", 0.7F, 1F);
                 }
-                if (ir(destino, 0.12, true) || t > 200) {
+                if (ir(destino, 0.07, true) || t > 400) {
                     setPos(destino.x, suelo(level(), destino.x, destino.z), destino.z);
                     setYRot(yawFinal);
                     estado(ABIERTA);
@@ -204,8 +204,8 @@ public class Camioneta extends CoreMob {
                     sonar("camioneta.motor", 0.8F, 1F);
                 }
                 Vec3 lejos = position().add(Vec3.directionFromRotation(0, getYRot()).scale(10));
-                ir(lejos, 0.36, false);
-                if (t > 220) {
+                ir(lejos, 0.2, false);
+                if (t > 300) {
                     discard();
                 }
             }
@@ -220,7 +220,7 @@ public class Camioneta extends CoreMob {
             sinAvanzar = 0;
         }
         antes = position();
-        if (sinAvanzar > 60 || t > 900) {
+        if (sinAvanzar > 60 || t > 1600) {
             setPos(previo.x, suelo(level(), previo.x, previo.z), previo.z);
             return true;
         }

@@ -31,7 +31,7 @@ public final class Tiendas {
     private static final String M = HarvestCrops.MODID;
     public static final ResourceLocation PIEL = Ids.rl(M, "textures/entity/vendedor.png");
     /** Cuánto tarda en llegar la camioneta después de que nace la granja (ticks). */
-    private static final int TARDA = 25 * 20;
+    private static final int TARDA = 80 * 20;   // (con calma: que dé tiempo de platicar con Odelín y leer)
     private static int reloj;
 
     private Tiendas() {
@@ -191,8 +191,12 @@ public final class Tiendas {
     /** Que "???" esté en su lugar (si se perdió, vuelve). */
     static void revisar(ServerLevel l, Camioneta c) {
         Entity v = c.vendedor == null ? null : l.getEntity(c.vendedor);
-        Vec3 atras = Vec3.directionFromRotation(0, c.yawFinal).scale(-1.15);
-        Vec3 donde = c.position().add(atras).add(0, 0.75, 0);
+        // en el suelo, atrás de la camioneta a un lado de la compuerta (mirando hacia los cultivos)
+        Vec3 adelante = Vec3.directionFromRotation(0, c.yawFinal);
+        Vec3 lado = new Vec3(-adelante.z, 0, adelante.x);
+        Vec3 donde = c.position().add(adelante.scale(-3.4)).add(lado.scale(1.6));
+        donde = new Vec3(donde.x, l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(donde.x), (int) Math.floor(donde.z)),
+                donde.z);
         if (v instanceof Vendedor ve && ve.isAlive()) {
             ve.lugar = donde;
             return;

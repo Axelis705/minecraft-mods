@@ -37,7 +37,23 @@ public class CuervoRenderer extends GeoEntityRenderer<Cuervo> {
 
     @Override
     protected float modelScale(Cuervo e) {
-        return escala;
+        return escala * (e.furioso() ? 1.25F : 1F);
+    }
+
+    @Override
+    protected int tint(Cuervo e) {
+        return e.furioso() ? 0xFFFF9C8C : 0xFFFFFFFF;
+    }
+
+    @Override
+    protected void fill(Cuervo e, float pt, GeoEntityRenderer.Snap s) {
+        super.fill(e, pt, s);
+        // el furioso suelta chispitas rojas (que se note de lejos)
+        if (e.furioso() && e.isAlive() && Math.random() < 0.25) {
+            double a = Math.random() * Math.PI * 2, r = 0.4 * escala;
+            com.axeliscore.fx.client.Brillos.add(com.axeliscore.fx.client.Brillos.LUZ, e.getX() + Math.cos(a) * r, e.getY() + 0.3 + Math.random() * 0.5,
+                    e.getZ() + Math.sin(a) * r, 0, 0.01, 0, 0xFF4030, 0xFF9020, 0.1F, 0.02F, 14, 0, 0.95F, 0.9F);
+        }
     }
 
     @Override

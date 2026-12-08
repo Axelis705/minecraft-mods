@@ -43,7 +43,7 @@ public class CampanaScreen extends UiScreen {
     private int huella;
 
     public CampanaScreen() {
-        super(Component.translatable(M + ".pantalla.titulo"), 380, 230, Theme.MADERA);
+        super(Component.translatable(M + ".pantalla.titulo"), 420, 250, Theme.MADERA);
     }
 
     /** Para las pruebas: abre una pestaña con un arma elegida. */
@@ -328,9 +328,15 @@ public class CampanaScreen extends UiScreen {
             rebuild();
         }
         Font f = Ui.font();
-        // el dinero arriba a la derecha
-        String din = Component.translatable(M + ".pantalla.dinero", dinero()).getString();
-        g.drawString(f, din, px + pw - 14 - f.width(din), py + 9, 0xFFFFD866, true);
+        // "???" en la esquina (su capucha), y el dinero arriba a la derecha con su moneda
+        int rx = px + 10, ry = py + 5;
+        g.fill(rx - 1, ry - 1, rx + 19, ry + 19, 0xFF15100A);
+        g.blit(com.harvestcrops.tienda.Tiendas.PIEL, rx, ry, 18, 18, 8, 8, 8, 8, 64, 64);
+        g.blit(com.harvestcrops.tienda.Tiendas.PIEL, rx, ry, 18, 18, 40, 8, 8, 8, 64, 64);
+        String din = String.valueOf(dinero());
+        int dx = px + pw - 14 - f.width(din);
+        g.drawString(f, din, dx, py + 10, 0xFFFFD866, true);
+        moneda(g, dx - 13, py + 9);
         if (tab == 0) {
             dibujarGranja(g, f);
         } else if (tab == 1) {
@@ -371,6 +377,14 @@ public class CampanaScreen extends UiScreen {
         Ui.text(g, Component.translatable(M + ".pantalla.como_texto").getString(), gx, gy + 12, gw, theme.text, 10);
     }
 
+    /** Una moneda de oro (dibujada con rectángulos). */
+    private static void moneda(G g, int x, int y) {
+        g.fill(x + 1, y, x + 9, y + 10, 0xFFE8A82A);
+        g.fill(x, y + 1, x + 10, y + 9, 0xFFE8A82A);
+        g.fill(x + 2, y + 2, x + 8, y + 8, 0xFFFFD866);
+        g.fill(x + 4, y + 3, x + 6, y + 7, 0xFFB8781A);
+    }
+
     private int fila(G g, Font f, int x, int y, int w, String clave, String valor) {
         g.drawString(f, Component.translatable(clave).getString(), x, y, theme.textDim, false);
         g.drawString(f, valor, x + w - f.width(valor), y, theme.text, false);
@@ -384,17 +398,39 @@ public class CampanaScreen extends UiScreen {
         }
         boolean ab = abierta(a);
         Ui.inset(g, x - 4, y - 2, w + 8, ph - 92, theme);
-        g.renderItem(ab ? icono(a) : ItemStack.EMPTY, x, y + 1);
-        g.drawString(f, Ui.fit(ab ? nombre(a).getString() : "???", w - 22), x + 20, y + 1, ab ? rareza(a).light : theme.textDim, false);
-        String sub = tiene(a) ? Component.translatable(M + ".pantalla.tuya").getString()
-                : Component.translatable(M + ".pantalla.precio", precio(a)).getString();
-        g.drawString(f, sub, x + 20, y + 10, tiene(a) ? 0xFF8AD86A : 0xFFFFD866, false);
+        // la vitrina: el arma en grande con su luz del color de su rareza
+        int vx = x, vy = y, vw = 56, vh = 50;
+        int luz = ab ? rareza(a).light : 0xFF404040;
+        g.fillGradient(vx, vy, vx + vw, vy + vh, Ui.alpha(luz, 0.35F), Ui.alpha(0xFF000000, 0.25F));
+        g.fill(vx, vy + vh - 2, vx + vw, vy + vh, Ui.alpha(luz, 0.8F));
+        float bote = (float) Math.sin(time * 2.2F) * 1.5F;
+        if (ab) {
+            g.push();
+            g.translate(vx + vw / 2F - 24, vy + 2 + bote, 0);
+            g.scale(3F, 3F, 1F);
+            g.renderItem(icono(a), 0, 0);
+            g.pop();
+        } else {   // todavía no se vende: solo un signo
+            g.push();
+            g.translate(vx + vw / 2F - 8, vy + vh / 2F - 12, 0);
+            g.scale(3F, 3F, 1F);
+            g.drawString(f, "?", 0, 0, 0xFF8A7A60, false);
+            g.pop();
+        }
+        int tx = vx + vw + 6, tw = w - vw - 6;
+        g.drawString(f, Ui.fit(ab ? nombre(a).getString() : "???", tw), tx, y + 2, ab ? rareza(a).light : theme.textDim, false);
+        if (tiene(a)) {
+            g.drawString(f, Component.translatable(M + ".pantalla.tuya").getString(), tx, y + 13, 0xFF8AD86A, false);
+        } else {
+            moneda(g, tx, y + 12);
+            g.drawString(f, String.valueOf(precio(a)), tx + 13, y + 13, dinero() >= precio(a) ? 0xFFFFD866 : 0xFFE06A50, false);
+        }
         if (!ab) {
-            Ui.text(g, Component.translatable(M + ".tienda.antes").getString(), x, y + 26, w, theme.textDim, 10);
+            Ui.text(g, Component.translatable(M + ".tienda.antes").getString(), tx, y + 26, tw, theme.textDim, 10);
             return;
         }
-        int yy = y + 24;
-        yy = Ui.text(g, Component.translatable("item." + M + "." + a.id.getPath() + ".desc").getString(), x, yy, w, theme.text, 10) + 4;
+        int fin = Ui.text(g, Component.translatable("item." + M + "." + a.id.getPath() + ".desc").getString(), tx, y + 25, tw, theme.textDim, 9);
+        int yy = Math.max(y + vh + 5, fin + 3);
         float dano = a.dano * a.perdigones;
         yy = barra(g, f, x, yy, w, M + ".stat.dano", dano / 40F, a.perdigones > 1 ? a.perdigones + "×" + fmt(a.dano) : fmt(dano));
         yy = barra(g, f, x, yy, w, M + ".stat.cadencia", Math.min(1F, (20F / a.cadencia) / 10F), fmt(20F / a.cadencia) + "/s");
@@ -407,7 +443,7 @@ public class CampanaScreen extends UiScreen {
         g.drawString(f, Component.translatable(clave).getString(), x, y, theme.textDim, false);
         g.drawString(f, valor, x + w - f.width(valor), y, theme.text, false);
         Ui.bar(g, x, y + 9, w, 3, Math.max(0.03F, Math.min(1F, frac)), 0xFF8A5A20, 0xFFF0C060, time);
-        return y + 15;
+        return y + 14;
     }
 
     private static String fmt(float v) {
@@ -429,7 +465,8 @@ public class CampanaScreen extends UiScreen {
             int y = py + 82 + i * 40;
             Ui.inset(g, x - 2, y - 2, w + 4, 34, theme);
             g.drawString(f, Component.translatable(M + ".mejora." + que).getString(), x + 2, y + 2, theme.text, false);
-            String ef = Component.translatable(M + ".mejora." + que + ".efecto", efecto(a, que, n)).getString();
+            String ef = Component.translatable(M + ".mejora." + que + ".efecto", efecto(a, que, n)).getString()
+                    + (n < Mejoras.MAX ? "  →  " + efecto(a, que, n + 1) : "");
             g.drawString(f, Ui.fit(ef, w - 96), x + 2, y + 13, theme.textDim, false);
             // cinco cuadritos de nivel
             for (int k = 0; k < Mejoras.MAX; k++) {
