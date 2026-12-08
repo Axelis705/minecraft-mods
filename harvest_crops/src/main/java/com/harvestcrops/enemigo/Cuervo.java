@@ -122,7 +122,26 @@ public class Cuervo extends Plaga {
         return entityData.get(ESTADO);
     }
 
-    /** (Servidor) Un espantapájaros cerca: si estaba bajando o comiendo, sale volando lejos de él. */
+    /** Ya lo "probó" un espantapájaros en esta bajada (para que el susto sea una sola tirada de dado). */
+    private boolean probado;
+
+    /** (Servidor) Un espantapájaros cerca: con esa probabilidad se asusta (una tirada por cada bajada). */
+    public void intentarAsustar(Vec3 desde, float prob) {
+        byte e = estado();
+        if (e != COME && e != RODEA) {
+            probado = false;
+            return;
+        }
+        if (probado) {
+            return;
+        }
+        probado = true;
+        if (getRandom().nextFloat() < prob) {
+            asustar(desde);
+        }
+    }
+
+    /** (Servidor) Sale volando lejos de {@code desde} (si estaba bajando o comiendo). */
     public void asustar(Vec3 desde) {
         byte e = estado();
         if (e != COME && e != RODEA) {

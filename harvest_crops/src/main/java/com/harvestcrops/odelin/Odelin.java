@@ -39,6 +39,9 @@ public class Odelin extends Persona {
     private UUID granja;
     private int siguienteGrito = 200, fiestaHasta, charlaHasta;
     private int estadoGranjaAntes = -1;
+    /** Contratada y pagada esta oleada: tira piedras con su resortera. */
+    boolean trabajando;
+    private int siguienteTiro;
 
     public Odelin(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -130,8 +133,8 @@ public class Odelin extends Persona {
         getLookControl().setLookAt(p, 60F, 60F);
         playAction("wave", 30);
         estado = SIGUE;
-        charlaHasta = t + 120;
-        Historia.saludo(p, this);
+        charlaHasta = t + 60;
+        Historia.llegoCon(p, this);
     }
 
     private void sigue(ServerLevel sl) {
@@ -145,6 +148,11 @@ public class Odelin extends Persona {
             return;
         }
         double d = distanceToSqr(p);
+        // todavía no le hablan: le recuerda (de vez en cuando) que venga a platicar
+        if (t % 500 == 250 && d < 16 * 16 && Historia.paso(p) == Historia.NADA) {
+            playAction("wave", 30);
+            Historia.gritarA(p, this, "odelin.grito.platica", false);
+        }
         if (d > 40 * 40) {
             // se quedó muy atrás: llega solito (como los perros)
             Vec3 v = p.position().add(p.getLookAngle().multiply(-3, 0, -3));
@@ -154,13 +162,13 @@ public class Odelin extends Persona {
         }
     }
 
-    /** Dónde se queda: atrás de la campana (fuera de la zona), que ahí no llegan los cuervos... según él. */
+    /** Dónde se queda: atrás de la camioneta de "???" (que ahí no llegan los cuervos... según ella), o a la orilla de la zona. */
     private BlockPos escondite(Granja g) {
-        if (g.dir < 0) {
-            return g.pos.offset(2, 0, 2);
+        if (g.tienda != null) {
+            Direction d = Direction.from2DDataValue(Math.floorMod(g.tiendaDir, 4));
+            return g.tienda.relative(d, 4).relative(d.getClockWise(), 2);
         }
-        Direction d = Direction.from2DDataValue(g.dir);
-        return g.pos.relative(d.getOpposite(), 3).relative(d.getClockWise(), 1);
+        return g.pos.offset(g.radio + 3, 0, 0);
     }
 
     private void enGranja(ServerLevel sl) {
@@ -169,6 +177,13 @@ public class Odelin extends Persona {
             granja = null;
             estado = SIGUE;
             return;
+        }
+        // con contrato trae su resortera en la mano
+        boolean contratada = g.contrato != null;
+        if (contratada != !getMainHandItem().isEmpty()) {
+            setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, contratada ? new net.minecraft.world.item.ItemStack(
+                    com.harvestcrops.registry.ModRegistry.get(com.harvestcrops.arma.ArmasGranja.TIRACHINAS.id.getPath()))
+                    : net.minecraft.world.item.ItemStack.EMPTY);
         }
         int est = g.estado.ordinal();
         if (est != estadoGranjaAntes) {
@@ -194,7 +209,9 @@ public class Odelin extends Persona {
                 return;
             }
             getNavigation().stop();
-            if (t - lastActionTick > 70) {
+            if (trabajando && g.contrato != null) {
+                tirar(sl, g);
+            } else if (t - lastActionTick > 70) {
                 playAction(getRandom().nextInt(4) == 0 ? "look_around" : "sit", 80);
             }
             if (t >= siguienteGrito) {
@@ -212,6 +229,36 @@ public class Odelin extends Persona {
             double a = getRandom().nextDouble() * Math.PI * 2, r = 1 + getRandom().nextDouble() * 3;
             Plat.walkTo(this, c.x + Math.cos(a) * r, c.y, c.z + Math.sin(a) * r, 0.5);
         }
+    }
+
+    /** Contratada: tira una piedra al cuervo más cercano que vea (pega poquito, pero ayuda). */
+    private void tirar(ServerLevel sl, Granja g) {
+        if (t < siguienteTiro) {
+            return;
+        }
+        siguienteTiro = t + 26 + getRandom().nextInt(10);
+        net.minecraft.world.entity.LivingEntity blanco = null;
+        double md = 22 * 22;
+        for (net.minecraft.world.entity.LivingEntity e : sl.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                getBoundingBox().inflate(22), e -> e.isAlive() && e instanceof com.harvestcrops.enemigo.Enemigo)) {
+            double d = distanceToSqr(e);
+            if (d < md && hasLineOfSight(e)) {
+                md = d;
+                blanco = e;
+            }
+        }
+        if (blanco == null) {
+            return;
+        }
+        getLookControl().setLookAt(blanco, 60F, 60F);
+        playAction("attack");
+        net.minecraft.server.level.ServerPlayer paga = sl.getServer().getPlayerList().getPlayer(g.contrato);
+        com.axeliscore.combat.Proyectil pr = com.axeliscore.combat.Proyectil.hacia(sl, com.harvestcrops.arma.ArmasGranja.PIEDRA,
+                paga != null ? paga : this, getEyePosition(), blanco, 1.7F);
+        pr.con(3, e -> e instanceof com.harvestcrops.enemigo.Enemigo);
+        pr.addTag(com.harvestcrops.defensa.Defensas.TORRETA);
+        sl.playSound(null, getX(), getY(), getZ(), com.harvestcrops.registry.ModSounds.TODOS.get("arma.tirachinas").get(),
+                net.minecraft.sounds.SoundSource.NEUTRAL, 0.8F, 1.1F);
     }
 
     // ------------------------------------------------------------------ hablar

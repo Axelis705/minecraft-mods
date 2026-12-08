@@ -29,19 +29,28 @@ public final class ArmasGranja {
         return M + ":arma." + n;
     }
 
+    /** Los proyectiles en 3D (herramientas/proyectiles.py). */
+    public static net.minecraft.resources.ResourceLocation geo(String n) {
+        return com.axeliscore.plat.Ids.rl(M, "geo/proyectil/" + n + ".geo.json");
+    }
+
+    public static net.minecraft.resources.ResourceLocation tex(String n) {
+        return com.axeliscore.plat.Ids.rl(M, "textures/entity/proyectil/" + n + ".png");
+    }
+
     // ------------------------------------------------------------------ proyectiles
-    public static final ProyectilTipo PIEDRA = ProyectilTipo.registrar(new ProyectilTipo(M, "piedra").objeto("minecraft:cobblestone").tam(0.22F)
+    public static final ProyectilTipo PIEDRA = ProyectilTipo.registrar(new ProyectilTipo(M, "piedra").modelo(geo("piedra"), tex("piedra"), 1.3F)
             .gravedad(0.035F).arrastre(0.99F).vida(60).dano(4).empuje(0.25F).impacto(s("piedra_golpe"), "crit").gira(25));
-    public static final ProyectilTipo FLECHA = ProyectilTipo.registrar(new ProyectilTipo(M, "flecha").objeto("minecraft:arrow").tam(0.55F)
+    public static final ProyectilTipo FLECHA = ProyectilTipo.registrar(new ProyectilTipo(M, "flecha").modelo(geo("flecha"), tex("flecha"), 1.0F)
             .gravedad(0.03F).arrastre(0.995F).vida(80).dano(6).empuje(0.3F).impacto("minecraft:entity.arrow.hit", "crit"));
-    public static final ProyectilTipo VIROTE = ProyectilTipo.registrar(new ProyectilTipo(M, "virote").objeto("minecraft:arrow").tam(0.5F)
+    public static final ProyectilTipo VIROTE = ProyectilTipo.registrar(new ProyectilTipo(M, "virote").modelo(geo("virote"), tex("virote"), 1.1F)
             .gravedad(0.012F).arrastre(0.998F).vida(80).dano(10).empuje(0.45F).impacto("minecraft:entity.arrow.hit", "crit"));
-    public static final ProyectilTipo PAPA = ProyectilTipo.registrar(new ProyectilTipo(M, "papa").objeto("minecraft:baked_potato").tam(0.5F)
+    public static final ProyectilTipo PAPA = ProyectilTipo.registrar(new ProyectilTipo(M, "papa").modelo(geo("papa"), tex("papa"), 1.6F)
             .gravedad(0.04F).arrastre(0.99F).vida(80).dano(9).area(2.2F).empuje(0.6F).temblor(0.15F).impacto(s("papa_golpe"), "cloud").gira(18));
-    public static final ProyectilTipo GRANADA = ProyectilTipo.registrar(new ProyectilTipo(M, "granada").objeto("minecraft:fire_charge").tam(0.4F)
+    public static final ProyectilTipo GRANADA = ProyectilTipo.registrar(new ProyectilTipo(M, "granada").modelo(geo("granada"), tex("granada"), 1.4F)
             .gravedad(0.045F).arrastre(0.99F).vida(70).dano(16).area(3.5F).empuje(0.8F).temblor(0.35F).impacto(s("explosion"), "explosion")
             .estela("smoke").gira(20));
-    public static final ProyectilTipo COHETE = ProyectilTipo.registrar(new ProyectilTipo(M, "cohete").objeto("minecraft:firework_rocket").tam(0.7F)
+    public static final ProyectilTipo COHETE = ProyectilTipo.registrar(new ProyectilTipo(M, "cohete").modelo(geo("cohete"), tex("cohete"), 1.0F)
             .gravedad(0.002F).arrastre(1.02F).vida(80).dano(30).area(4.5F).empuje(1.1F).temblor(0.6F).impacto(s("explosion_grande"), "explosion")
             .estela("flame"));
 

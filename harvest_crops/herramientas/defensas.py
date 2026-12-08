@@ -211,8 +211,9 @@ def ballesta():
     d.hueso('canon', [0, 11.2, 0], 'cabeza')
     d.caja('canon', [-1.0, 10.4, -7], [2.0, 1.6, 14], m.nogal)                          # cureña
     d.caja('canon', [-7.5, 10.8, -7.2], [15, 1.0, 1.2], m.acero)                        # arco de acero
-    d.caja('canon', [-7.6, 10.95, -6.2], [0.3, 0.3, 6.4], m.liso(m.CUERDA), rot=[0, 48, 0], piv=[-7.4, 11.1, -6.6])
-    d.caja('canon', [7.3, 10.95, -6.2], [0.3, 0.3, 6.4], m.liso(m.CUERDA), rot=[0, -48, 0], piv=[7.4, 11.1, -6.6])
+    # la cuerda: de cada punta del arco hasta la nuez de atrás (donde descansa el virote)
+    d.caja('canon', [-7.55, 10.95, -6.6], [0.3, 0.3, 9.3], m.liso(m.CUERDA), rot=[0, 52.9, 0], piv=[-7.4, 11.1, -6.6])
+    d.caja('canon', [7.25, 10.95, -6.6], [0.3, 0.3, 9.3], m.liso(m.CUERDA), rot=[0, -52.9, 0], piv=[7.4, 11.1, -6.6])
     d.caja('canon', [-0.3, 12.0, -12], [0.6, 0.6, 12], m.roble)                         # virote
     d.caja('canon', [-0.6, 11.7, -13.4], [1.2, 1.2, 1.6], m.acero)
     d.caja('canon', [-1.2, 9.8, 5.0], [2.4, 2.4, 1.4], m.acero)                         # manivela
@@ -222,20 +223,31 @@ def ballesta():
 def ametralladora():
     d = Defensa('torreta_ametralladora')
     d.hueso('base', [0, 0, 0])
-    for x, z in ((-4, 3.5), (4, 3.5), (0, -5)):
-        d.caja('base', [x - 0.5, 0, z - 0.5], [1, 8, 1], m.negro, rot=[(-1 if z > 0 else 1) * 14, 0, x * 3.5], piv=[x, 7.5, z])
-    d.caja('base', [-1.2, 6.6, -1.2], [2.4, 2.4, 2.4], m.negro)
-    d.hueso('cabeza', [0, 9, 0], 'base')
-    d.caja('cabeza', [-1.6, 9, -1.6], [3.2, 1.2, 3.2], m.negro)
-    d.hueso('canon', [0, 11.6, 0], 'cabeza')
-    d.caja('canon', [-1.8, 10.2, -3.0], [3.6, 3.4, 7.0], m.metal((54, 58, 50), (30, 32, 28), (90, 96, 84)))   # cajón
-    d.tubo('canon', 0, 11.9, -14, 11, 2.6, m.estriado(m.negro, 2))                     # camisa
-    d.tubo('canon', 0, 11.9, -15.6, 1.8, 1.4, m.negro, hueca=True)
-    d.caja('canon', [-4.6, 9.6, -2.6], [2.8, 3.0, 4.0], m.oliva)                         # caja de balas
-    d.caja('canon', [-1.9, 11.4, -1.8], [0.4, 1.0, 2.0], m.estriado(m.laton, 1))
-    d.caja('canon', [-4.4, 9.0, -6.8], [8.8, 6.4, 0.6], m.oliva)                         # escudo
-    d.caja('canon', [-0.5, 13.6, 2.0], [1.0, 0.8, 3.0], m.negro)                         # asas de atrás
-    d.fogonazo('canon', (0, 11.9, -15.8), 1.1)
+    # el nido: una tarima de madera con costales alrededor (como el mortero) y una caja de balas
+    d.caja('base', [-6.5, 0, -6.5], [13, 1.4, 13], m.roble)
+    for k in range(7):
+        import math
+        a = math.pi * (0.15 + k * 0.7 / 6)                    # de un lado al otro por enfrente (-z)
+        x, z = math.cos(a) * 6.6, -math.sin(a) * 6.6
+        d.caja('base', [x - 2, 1.4, z - 1.3], [4, 2.6, 2.6], costal, rot=[0, math.degrees(a) - 90, 0], piv=[x, 1.4, z])
+    d.caja('base', [3.2, 1.4, 2.6], [3.4, 2.6, 2.4], m.oliva)                             # caja de balas
+    d.caja('base', [3.6, 4.0, 2.9], [2.6, 0.4, 1.8], m.estriado(m.laton, 1))
+    # el tripié bien parado, con sus patas en la tarima
+    for x, z in ((-3.4, 2.8), (3.4, 2.8), (0, -3.8)):
+        d.caja('base', [x - 0.5, 1.4, z - 0.5], [1, 6.4, 1], m.negro, rot=[(-1 if z > 0 else 1) * 12, 0, x * 3.2], piv=[x, 7.6, z])
+        d.caja('base', [x - 0.9, 1.4, z - 0.9], [1.8, 0.6, 1.8], m.negro)                # pies
+    d.caja('base', [-1.3, 6.8, -1.3], [2.6, 2.6, 2.6], m.negro)
+    d.hueso('cabeza', [0, 9.4, 0], 'base')
+    d.caja('cabeza', [-1.6, 9.4, -1.6], [3.2, 1.2, 3.2], m.negro)
+    d.hueso('canon', [0, 12.0, 0], 'cabeza')
+    d.caja('canon', [-1.8, 10.6, -3.0], [3.6, 3.4, 7.0], m.metal((54, 58, 50), (30, 32, 28), (90, 96, 84)))   # cajón
+    d.tubo('canon', 0, 12.3, -14, 11, 2.6, m.estriado(m.negro, 2))                     # camisa
+    d.tubo('canon', 0, 12.3, -15.6, 1.8, 1.4, m.negro, hueca=True)
+    d.caja('canon', [-4.6, 10.0, -2.6], [2.8, 3.0, 4.0], m.oliva)                        # caja de balas puesta
+    d.caja('canon', [-1.9, 11.8, -1.8], [0.4, 1.0, 2.0], m.estriado(m.laton, 1))
+    d.caja('canon', [-4.4, 9.4, -6.8], [8.8, 6.4, 0.6], m.oliva)                         # escudo
+    d.caja('canon', [-0.5, 14.0, 2.0], [1.0, 0.8, 3.0], m.negro)                         # asas de atrás
+    d.fogonazo('canon', (0, 12.3, -15.8), 1.1)
     d.guardar()
 
 

@@ -43,7 +43,7 @@ public enum Defensa {
     }
 
     /** La bala de la torreta de ametralladora: una chispa amarilla rápida y recta. */
-    public static final ProyectilTipo BALA = ProyectilTipo.registrar(new ProyectilTipo(HarvestCrops.MODID, "bala").orbe(0xFFFFE08A, 0.12F)
+    public static final ProyectilTipo BALA = ProyectilTipo.registrar(new ProyectilTipo(HarvestCrops.MODID, "bala").modelo(ArmasGranja.geo("bala"), ArmasGranja.tex("bala"), 1.0F)
             .gravedad(0F).arrastre(1F).vida(24).dano(2).empuje(0.1F).impacto("minecraft:entity.arrow.hit", "crit"));
 
     public ProyectilTipo tipoProyectil() {

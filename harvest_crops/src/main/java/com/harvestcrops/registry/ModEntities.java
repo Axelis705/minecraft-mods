@@ -20,5 +20,7 @@ public final class ModEntities {
         e.put(ModRegistry.CUERVITO.get(), Cuervo.atributos().build());
         e.put(ModRegistry.REY_CUERVO.get(), com.harvestcrops.enemigo.ReyCuervo.atributos().build());
         e.put(ModRegistry.ODELIN.get(), com.harvestcrops.odelin.Odelin.createAttributes().build());
+        e.put(ModRegistry.CAMIONETA.get(), com.harvestcrops.tienda.Camioneta.atributos().build());
+        e.put(ModRegistry.VENDEDOR.get(), com.harvestcrops.tienda.Vendedor.createAttributes().build());
     }
 }

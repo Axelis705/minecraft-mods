@@ -79,6 +79,7 @@ public class HarvestCrops {
         PlayerStore.syncOnLogin(MODID);
         AxelisCore.onServerTick(Granjas::tick);
         AxelisCore.onServerTick(com.harvestcrops.odelin.Historia::tick);
+        AxelisCore.onServerTick(com.harvestcrops.tienda.Tiendas::tick);
         AxelisCore.onLogin(HarvestCrops::primeraVez);
         AxelisCore.commands(Comandos::registrar);
         // al sembrar (para que llegue Odelín)
@@ -125,17 +126,16 @@ public class HarvestCrops {
     }
 
     private static void alPoner(net.minecraftforge.event.level.BlockEvent.EntityPlaceEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p && e.getLevel() instanceof ServerLevel l) {
+        if (e.getEntity() instanceof ServerPlayer p && e.getLevel() instanceof ServerLevel l && Granjas.esCultivo(e.getPlacedBlock())) {
+            // la granja nace sola con los cultivos (y crece con ellos)
+            Granjas.sembro(l, e.getPos(), p);
             com.harvestcrops.odelin.Historia.sembro(p, l, e.getPos(), e.getPlacedBlock());
         }
     }
 
+    /** La granja del que usa la tienda (en la que está o la más cercana de las suyas). */
     private static Granja granjaDe(ServerPlayer p, CompoundTag d) {
-        BlockPos pos = new BlockPos(Nbt.i(d, "x"), Nbt.i(d, "y"), Nbt.i(d, "z"));
-        if (p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) > 64) {
-            return null;
-        }
-        return Granjas.deCampana(p.level(), pos);
+        return com.harvestcrops.tienda.Tiendas.granjaDe(p);
     }
 
     /** ¿Puede ser dueño? El que puso la campana, o cualquiera si el dueño no está conectado. */

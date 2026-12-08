@@ -98,24 +98,35 @@ public final class Defensas {
         return mejor;
     }
 
-    /** El espantapájaros: los cuervos que comen o bajan cerca salen volando. */
+    /**
+     * El espantapájaros: a cada cuervo que baja o come cerca le da un susto... a veces (30 %: si no se asusta esa vez, ya no le hace caso
+     * hasta que vuelva a bajar). No los detiene a todos (si no, la granja sería imposible de perder).
+     */
     private static void asustar(ServerLevel l, Granja g, BlockPos p, Defensa d) {
         Vec3 c = Vec3.atBottomCenterOf(p);
         AABB caja = new AABB(c.x - d.alcance, c.y - 3, c.z - d.alcance, c.x + d.alcance, c.y + 4, c.z + d.alcance);
         for (Cuervo cu : l.getEntitiesOfClass(Cuervo.class, caja, Entity::isAlive)) {
-            cu.asustar(c);
+            cu.intentarAsustar(c, 0.3F);
         }
     }
 
-    /** ¿Hay un espantapájaros que cuide ese cultivo? */
-    public static boolean cuidado(ServerLevel l, Granja g, BlockPos cultivo) {
-        for (BlockPos p : g.defensas) {
-            if (p.distSqr(cultivo) <= Defensa.ESPANTAPAJAROS.alcance * Defensa.ESPANTAPAJAROS.alcance && l.isLoaded(p)
-                    && l.getBlockState(p).getBlock() instanceof DefensaBlock b && b.tipo == Defensa.ESPANTAPAJAROS) {
-                return true;
+    /** Terminó una oleada: los espantapájaros se van gastando (a las 3 oleadas se desbaratan). */
+    public static void finOleada(ServerLevel l, Granja g) {
+        for (BlockPos p : new java.util.ArrayList<>(g.defensas)) {
+            if (l.isLoaded(p) && l.getBlockEntity(p) instanceof DefensaBE be && be.tipo() == Defensa.ESPANTAPAJAROS) {
+                be.usos++;
+                be.changed();
+                if (be.usos >= 3) {
+                    l.destroyBlock(p, false);
+                    g.defensas.remove(p);
+                    LISTA.remove(p);
+                    for (net.minecraft.server.level.ServerPlayer pl : Granjas.enZona(l, g, 16)) {
+                        com.axeliscore.plat.Plat.msg(pl, net.minecraft.network.chat.Component.translatable(com.harvestcrops.HarvestCrops.MODID
+                                + ".defensa.desbaratado"), true);
+                    }
+                }
             }
         }
-        return false;
     }
 
     /** Se quitó una defensa. */

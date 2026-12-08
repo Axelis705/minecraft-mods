@@ -120,22 +120,17 @@ public final class Granjas {
         return null;
     }
 
-    /** Se puso una campana: nace una granja (si no choca con otra). Devuelve null si choca. */
-    public static Granja crear(ServerLevel l, BlockPos pos, ServerPlayer quien) {
+    /** Cultivos juntos que hacen falta para que nazca una granja. */
+    public static final int MINIMO = 5;
+    /** El radio más chico y el más grande de una zona. */
+    public static final int RADIO_MIN = 5, RADIO_MAX = 32;
+
+    /** Nace una granja en {@code centro} (la de quien sembró). */
+    public static Granja nueva(ServerLevel l, BlockPos centro, int radio, ServerPlayer quien) {
         Granja g = new Granja();
         g.dim = dim(l);
-        g.pos = pos.immutable();
-        g.radio = CFG.num("radio_inicial", 16, 6, 32, "Radio de la zona de una granja nueva (bloques)");
-        BlockState st = l.getBlockState(pos);
-        if (st.getBlock() instanceof CampanaBlock) {
-            g.dir = st.getValue(CampanaBlock.FRENTE).get2DDataValue();
-        }
-        BlockPos c = g.centro();
-        for (Granja o : todas(l.getServer())) {
-            if (o.dim.equals(dim(l)) && o.centro().distSqr(c) < (double) (o.radio + g.radio + 2) * (o.radio + g.radio + 2)) {
-                return null;
-            }
-        }
+        g.pos = centro.immutable();
+        g.radio = Math.max(RADIO_MIN, Math.min(radio, RADIO_MAX));
         if (quien != null) {
             g.dueno = quien.getUUID();
             g.duenoNombre = quien.getGameProfile().getName();
@@ -144,22 +139,71 @@ public final class Granjas {
         LISTA.add(g);
         contar(l, g);
         guardar(l.getServer());
-        HarvestCrops.LOGGER.info("HARVEST_GRANJA nueva en {} de {}", pos, g.duenoNombre);
+        HarvestCrops.LOGGER.info("HARVEST_GRANJA nueva en {} radio {} de {}", g.pos, g.radio, g.duenoNombre);
         com.harvestcrops.odelin.Historia.granjaNueva(l, g, quien);
+        com.harvestcrops.tienda.Tiendas.granjaNueva(l, g);
         return g;
     }
 
-    /** Se quitó la campana: la granja desaparece (y sus enemigos se van). */
-    public static void quitar(ServerLevel l, BlockPos pos) {
-        Granja g = deCampana(l, pos);
-        if (g == null) {
-            return;
+    /**
+     * Alguien sembró: si cae en una granja, ahora es de ella; si no, y ya hay unos cuantos cultivos juntos, nace una granja nueva con
+     * esos cultivos en medio (sin campana: la zona es del tamaño de lo sembrado y crece con ello).
+     */
+    public static Granja sembro(ServerLevel l, BlockPos pos, ServerPlayer p) {
+        Granja g = en(l, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 6);
+        if (g != null) {
+            if (p != null && g.miembros.add(p.getUUID())) {
+                guardar(l.getServer());
+            }
+            return g;
         }
+        List<BlockPos> juntos = new ArrayList<>();
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int dx = -8; dx <= 8; dx++) {
+            for (int dz = -8; dz <= 8; dz++) {
+                for (int dy = -3; dy <= 3; dy++) {
+                    m.set(pos.getX() + dx, pos.getY() + dy, pos.getZ() + dz);
+                    if (esCultivo(l.getBlockState(m))) {
+                        juntos.add(m.immutable());
+                    }
+                }
+            }
+        }
+        if (juntos.size() < MINIMO) {
+            return null;
+        }
+        int[] ajuste = ajuste(juntos);
+        return nueva(l, new BlockPos(ajuste[0], ajuste[1], ajuste[2]), ajuste[3], p);
+    }
+
+    /** El centro (x, y, z) y el radio que abarcan estos cultivos (con un poquito de orilla). */
+    static int[] ajuste(List<BlockPos> cs) {
+        int x0 = Integer.MAX_VALUE, x1 = Integer.MIN_VALUE, z0 = Integer.MAX_VALUE, z1 = Integer.MIN_VALUE;
+        List<Integer> ys = new ArrayList<>();
+        for (BlockPos c : cs) {
+            x0 = Math.min(x0, c.getX());
+            x1 = Math.max(x1, c.getX());
+            z0 = Math.min(z0, c.getZ());
+            z1 = Math.max(z1, c.getZ());
+            ys.add(c.getY());
+        }
+        java.util.Collections.sort(ys);
+        int cx = Math.floorDiv(x0 + x1, 2), cz = Math.floorDiv(z0 + z1, 2), cy = ys.get(ys.size() / 2);
+        double r = 0;
+        for (BlockPos c : cs) {
+            r = Math.max(r, Math.sqrt((c.getX() - cx) * (c.getX() - cx) + (c.getZ() - cz) * (c.getZ() - cz)));
+        }
+        return new int[] {cx, cy, cz, (int) Math.ceil(r + 2.5)};
+    }
+
+    /** La granja ya no tiene cultivos desde hace rato: desaparece (y sus enemigos se van). */
+    public static void quitar(ServerLevel l, Granja g) {
         despedir(l, g);
         forzar(l, g, false);
         LISTA.remove(g);
         guardar(l.getServer());
-        HarvestCrops.LOGGER.info("HARVEST_GRANJA quitada en {}", pos);
+        com.harvestcrops.tienda.Tiendas.granjaQuitada(l, g);
+        HarvestCrops.LOGGER.info("HARVEST_GRANJA quitada en {}", g.pos);
     }
 
     // ------------------------------------------------------------------ cultivos
@@ -198,11 +242,15 @@ public final class Granjas {
         return st.getValue(a) >= max;
     }
 
-    /** Cuenta los cultivos de la zona (y cuántos están maduros). */
+    /**
+     * Cuenta los cultivos de la zona (y cuántos están maduros). Busca un poco más allá de la orilla: si sembraron más, la zona crece
+     * (y si cosecharon, se encoge), salvo en plena oleada.
+     */
     public static void contar(ServerLevel l, Granja g) {
         g.cultivos.clear();
         g.maduros = 0;
-        int r = g.radio;
+        boolean ajustar = g.estado != Granja.Estado.OLEADA && g.estado != Granja.Estado.RESUMEN;
+        int r = Math.min(RADIO_MAX + 6, g.radio + (ajustar ? 6 : 0));
         BlockPos c = g.centro();
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (int dx = -r; dx <= r; dx++) {
@@ -224,6 +272,17 @@ public final class Granjas {
                     }
                 }
             }
+        }
+        if (ajustar && !g.cultivos.isEmpty()) {
+            int[] a = ajuste(g.cultivos);
+            BlockPos nuevo = new BlockPos(a[0], a[1], a[2]);
+            int radio = Math.max(RADIO_MIN, Math.min(a[3], RADIO_MAX));
+            if (nuevo.distSqr(g.pos) > 2.5 || radio != g.radio) {
+                g.pos = nuevo;
+                g.radio = radio;
+            }
+            // lo que quedó afuera de la zona ya no es de esta granja
+            g.cultivos.removeIf(p -> !g.dentro(p));
         }
     }
 
@@ -274,9 +333,6 @@ public final class Granjas {
             if (maduros && !maduro(l.getBlockState(p))) {
                 continue;
             }
-            if (i < 5 && com.harvestcrops.defensa.Defensas.cuidado(l, g, p)) {
-                continue; // lo cuida un espantapájaros
-            }
             double d = cerca.distanceToSqr(p.getX() + 0.5, p.getY(), p.getZ() + 0.5) * (0.6 + r.nextFloat() * 0.8);
             if (d < md) {
                 md = d;
@@ -324,16 +380,15 @@ public final class Granjas {
                 }
                 continue;
             }
-            if (!(l.getBlockState(g.pos).getBlock() instanceof CampanaBlock)) {
-                // la campana ya no está (la quitaron sin romperla, por ejemplo con comandos)
-                despedir(l, g);
-                forzar(l, g, false);
-                LISTA.remove(g);
-                cambio = true;
-                continue;
-            }
             if (reloj % 40 == (Math.abs(g.id.hashCode()) % 40)) {
                 contar(l, g);
+                // sin cultivos por 5 minutos (y sin oleada): la abandonaron
+                g.vacia = g.cultivos.isEmpty() && g.estado != Granja.Estado.OLEADA ? g.vacia + 1 : 0;
+                if (g.vacia > 150) {
+                    quitar(l, g);
+                    cambio = true;
+                    continue;
+                }
                 // la temporada empieza sola en cuanto hay cultivos (si no la pausaron)
                 if (g.estado == Granja.Estado.QUIETA && !g.pausada && !g.cultivos.isEmpty() && conectado) {
                     empezarTemporada(l, g);
@@ -596,6 +651,7 @@ public final class Granjas {
     }
 
     private static void terminar0(ServerLevel l, Granja g, boolean ganada) {
+        com.harvestcrops.defensa.Defensas.finOleada(l, g);
         contar(l, g);
         tocar(l, g, 1);
         g.estado = Granja.Estado.RESUMEN;

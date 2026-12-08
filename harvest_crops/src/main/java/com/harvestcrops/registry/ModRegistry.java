@@ -100,6 +100,14 @@ public final class ModRegistry {
             () -> Reg.entity(M, "odelin", EntityType.Builder.<com.harvestcrops.odelin.Odelin>of(com.harvestcrops.odelin.Odelin::new,
                     MobCategory.CREATURE).sized(0.6F, 1.8F).clientTrackingRange(10)));
 
+    /** La camioneta de la tienda y quien atiende ("???"). */
+    public static final RegistryObject<EntityType<com.harvestcrops.tienda.Camioneta>> CAMIONETA = ENTITIES.register("camioneta",
+            () -> Reg.entity(M, "camioneta", EntityType.Builder.<com.harvestcrops.tienda.Camioneta>of(com.harvestcrops.tienda.Camioneta::new,
+                    MobCategory.MISC).sized(2.6F, 2.4F).clientTrackingRange(12)));
+    public static final RegistryObject<EntityType<com.harvestcrops.tienda.Vendedor>> VENDEDOR = ENTITIES.register("vendedor",
+            () -> Reg.entity(M, "vendedor", EntityType.Builder.<com.harvestcrops.tienda.Vendedor>of(com.harvestcrops.tienda.Vendedor::new,
+                    MobCategory.MISC).sized(0.6F, 1.8F).clientTrackingRange(10)));
+
     // ------------------------------------------------------------------ pestaña
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + M))

@@ -32,9 +32,15 @@ public final class ModSounds {
             "lanzapapas_recarga", "papa_golpe", "lanzagranadas", "explosion", "ametralladora", "lanzacohetes", "lanzacohetes_recarga",
             "explosion_grande", "impacto"};
 
+    /** La camioneta y "???" (herramientas/sonidos.py). */
+    public static final String[] OTROS = {"camioneta.motor", "camioneta.reversa", "camioneta.claxon", "camioneta.toldo", "vendedor.voz"};
+
     static {
         for (String a : ARMAS) {
             s("arma." + a);
+        }
+        for (String a : OTROS) {
+            s(a);
         }
     }
 

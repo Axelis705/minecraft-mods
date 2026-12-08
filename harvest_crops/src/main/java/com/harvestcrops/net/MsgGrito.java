@@ -16,6 +16,6 @@ public record MsgGrito(String clave, String extra) {
 
     /** (Cliente) */
     public static void recibir(MsgGrito m) {
-        com.harvestcrops.client.Gritos.recibir(m.clave());
+        com.harvestcrops.client.Gritos.recibir(m.clave(), m.extra());
     }
 }

@@ -17,6 +17,8 @@ public class DefensaBE extends CoreBlockEntity {
     public UUID dueno;
     /** Tiempo del mundo del último disparo y hacia dónde (grados). */
     public long disparo = -1;
+    /** (Espantapájaros) Oleadas que ha aguantado: a las 3 se desbarata. */
+    public int usos;
     public float giroDisparo, alturaDisparo;
     /** (Cliente) Lo que se ve. */
     public float giro, giroAntes, altura, alturaAntes;
@@ -48,6 +50,7 @@ public class DefensaBE extends CoreBlockEntity {
         tag.putLong("disparo", disparo);
         tag.putFloat("giro", giroDisparo);
         tag.putFloat("altura", alturaDisparo);
+        tag.putInt("usos", usos);
     }
 
     @Override
@@ -59,6 +62,7 @@ public class DefensaBE extends CoreBlockEntity {
             dueno = null;
         }
         disparo = Nbt.has(tag, "disparo") ? Nbt.l(tag, "disparo") : -1;
+        usos = Nbt.i(tag, "usos");
         giroDisparo = Nbt.f(tag, "giro");
         alturaDisparo = Nbt.f(tag, "altura");
     }

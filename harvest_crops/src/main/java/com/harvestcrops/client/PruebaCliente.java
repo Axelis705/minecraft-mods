@@ -40,6 +40,18 @@ public final class PruebaCliente {
         return mc.level.getEntitiesOfClass(Plaga.class, new AABB(x - 40, y - 40, z - 40, x + 40, y + 40, z + 40), e -> e.isAlive()).size();
     }
 
+    private static com.harvestcrops.tienda.Camioneta camioneta() {
+        var mc = Minecraft.getInstance();
+        var l = mc.level.getEntitiesOfClass(com.harvestcrops.tienda.Camioneta.class, mc.player.getBoundingBox().inflate(120), e -> e.isAlive());
+        return l.isEmpty() ? null : l.get(0);
+    }
+
+    private static com.harvestcrops.tienda.Vendedor vendedor() {
+        var mc = Minecraft.getInstance();
+        var l = mc.level.getEntitiesOfClass(com.harvestcrops.tienda.Vendedor.class, mc.player.getBoundingBox().inflate(120), e -> e.isAlive());
+        return l.isEmpty() ? null : l.get(0);
+    }
+
     public static void registrar() {
         ClientTest.scenario(M, t -> {
             t.add("preparar", 2500, () -> {
@@ -64,26 +76,14 @@ public final class PruebaCliente {
             });
             t.add("hud", 300, () -> t.hud(false));
             // ---------------------------------------------------------------- la granja y la campana
-            // la campana está a la orilla del campo (al norte, en 0 -60 -10), mirando hacia los cultivos
+            // la granja nace sola con los cultivos (sin campana): la zona se marca con lucecitas
             t.photo("granja", 2500, () -> t.lookFrom(7.5, OY + 6, 15.5, 0.5, OY, -3));
-            t.photo("campana", 1500, () -> t.lookFrom(0.5, OY, -7.0, 0.5, OY + 0.7, -9.5));
-            t.photo("campana_lado", 900, () -> t.lookFrom(2.6, OY, -7.6, 0.5, OY + 0.6, -9.5));
-            // las cuatro orientaciones (campanas sueltas, solo para verlas)
-            t.add("orientaciones", 900, () -> {
-                t.cmd("setblock -9 -60 -16 " + M + ":campana_granja[facing=north]");
-                t.cmd("setblock -6 -60 -16 " + M + ":campana_granja[facing=east]");
-                t.cmd("setblock -3 -60 -16 " + M + ":campana_granja[facing=south]");
-                t.cmd("setblock 0 -60 -16 " + M + ":campana_granja[facing=west]");
-            });
-            t.photo("campana_orientaciones", 1200, () -> t.lookFrom(-4.5, OY + 1.5, -11.0, -4.5, OY + 0.6, -16));
-            t.add("quitar_orientaciones", 400, () -> t.cmd("fill -9 -60 -16 0 -60 -16 air"));
             // ---------------------------------------------------------------- la temporada empieza: el panel con el contador
             t.add("temporada", 400, () -> {
                 t.hud(true);
                 t.cmd(M + " temporada");
             });
             t.photo("hud_calma", 2200, () -> t.lookFrom(3.5, OY, 3.5, 0.5, OY + 0.5, -4));
-            t.photo("campana_toque", 400, () -> t.lookFrom(0.5, OY, -7.0, 0.5, OY + 0.7, -9.5));
             t.photo("borde_zona", 1800, () -> t.lookFrom(0.5, OY, 6.5, 0.5, OY, 12));
             // ---------------------------------------------------------------- lejos de la granja: el panel chiquito y el aviso encima de un cofre
             t.add("lejos", 2500, () -> {
@@ -102,7 +102,10 @@ public final class PruebaCliente {
             t.add("odelin_viene", 400, () -> t.cmd("execute as @p run " + M + " odelin"));
             t.photo("odelin_llega", 2200, () -> {
             });
-            t.waitFor("odelin saluda", 15000, () -> Screens.current() != null);
+            // llega y grita (sin abrir nada); el cuadro sale cuando le hablan
+            t.waitFor("odelin llega y grita", 15000, () -> com.harvestcrops.client.Gritos.activo() && Screens.current() == null);
+            t.add("odelin_habla", 2500, () -> t.cmd("execute as @p run " + M + " odelin hablar"));
+            t.waitFor("odelin platica", 8000, () -> Screens.current() != null);
             t.photo("odelin_dialogo", 900, () -> {
             });
             t.add("odelin_cierra", 400, Screens::close);
@@ -121,6 +124,39 @@ public final class PruebaCliente {
                 t.cmd(M + " tiempo 300");
                 t.lookFrom(3.5, OY, 3.5, 0.5, OY + 0.5, -4);
             });
+            // ---------------------------------------------------------------- la camioneta de "???": llega, se estaciona y abre su puesto
+            t.waitFor("llega la camioneta", 90000, () -> camioneta() != null);
+            t.add("camioneta_viene", 100, () -> {
+                var c = camioneta();
+                t.lookFrom(c.getX() + 12, OY + 3, c.getZ() + 12, c.getX(), OY + 1, c.getZ());
+            });
+            t.photo("camioneta_llega", 2500, () -> {
+            });
+            t.waitFor("se estaciona y abre", 40000, () -> vendedor() != null);
+            t.add("camioneta_ver", 2200, () -> {
+                var c = camioneta();
+                Vec3 atras = Vec3.directionFromRotation(0, c.getYRot()).scale(-8);
+                Vec3 lado = new Vec3(-atras.z, 0, atras.x).normalize().scale(4);
+                t.lookFrom(c.getX() + atras.x + lado.x, OY + 1, c.getZ() + atras.z + lado.z, c.getX(), OY + 1.6, c.getZ());
+            });
+            t.photo("camioneta", 1200, () -> {
+            });
+            t.add("puesto_ver", 1500, () -> {
+                var v = vendedor();
+                Vec3 f = Vec3.directionFromRotation(0, v.getYRot()).scale(3.2);
+                t.lookFrom(v.getX() + f.x, OY, v.getZ() + f.z, v.getX(), v.getY() + 1.5, v.getZ());
+            });
+            t.photo("vendedor", 1200, () -> {
+            });
+            t.add("camioneta_lado", 1500, () -> {
+                var c = camioneta();
+                Vec3 f = Vec3.directionFromRotation(0, c.getYRot());
+                Vec3 lado = new Vec3(-f.z, 0, f.x).scale(9);
+                t.lookFrom(c.getX() + lado.x + f.x * 2, OY + 2, c.getZ() + lado.z + f.z * 2, c.getX(), OY + 1.2, c.getZ());
+            });
+            t.photo("camioneta_lado", 1200, () -> {
+            });
+            t.add("volver_campo", 1200, () -> t.lookFrom(3.5, OY, 3.5, 0.5, OY + 0.5, -4));
             // ---------------------------------------------------------------- la pantalla de la campana
             t.photo("pantalla_granja", 1400, () -> {
                 CampanaScreen s = new CampanaScreen();

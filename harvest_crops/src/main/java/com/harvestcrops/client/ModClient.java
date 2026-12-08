@@ -23,6 +23,8 @@ public final class ModClient {
         e.registerEntityRenderer(ModRegistry.CUERVO_LADRON.get(), c -> new CuervoRenderer(c, Cuervo.Tipo.LADRON));
         e.registerEntityRenderer(ModRegistry.CUERVO_BLINDADO.get(), c -> new CuervoRenderer(c, Cuervo.Tipo.BLINDADO));
         e.registerEntityRenderer(ModRegistry.CUERVITO.get(), c -> new CuervoRenderer(c, Cuervo.Tipo.CUERVITO));
+        e.registerEntityRenderer(ModRegistry.VENDEDOR.get(), com.axeliscore.client.PersonaRenderer.with(com.harvestcrops.tienda.Tiendas.PIEL));
+        e.registerEntityRenderer(ModRegistry.CAMIONETA.get(), CamionetaRenderer::new);
         e.registerEntityRenderer(ModRegistry.ODELIN.get(), com.axeliscore.client.PersonaRenderer.with(com.harvestcrops.odelin.Historia.PIEL));
         e.registerEntityRenderer(ModRegistry.REY_CUERVO.get(), c -> new com.axeliscore.combat.client.JefeRenderer<>(c, HarvestCrops.MODID, "rey_cuervo",
                 1.4F, 2.4F, 3));

@@ -16,6 +16,8 @@ import java.util.List;
  */
 public final class Gritos {
     private static String texto = "";
+    /** Quién habla: Odelín o "???" (la de la camioneta). */
+    private static boolean vendedor;
     private static long desde, hasta;
 
     private Gritos() {
@@ -25,7 +27,8 @@ public final class Gritos {
         com.axeliscore.fx.client.Hud.add(Gritos::dibujar);
     }
 
-    public static void recibir(String clave) {
+    public static void recibir(String clave, String quien) {
+        vendedor = "vendedor".equals(quien);
         texto = Component.translatable(clave).getString();
         desde = System.currentTimeMillis();
         hasta = desde + 2200 + texto.length() * 55L;
@@ -56,10 +59,11 @@ public final class Gritos {
         // su cara (se mueve un poquito mientras habla)
         int bob = letras < texto.length() ? (int) (Math.sin(now / 70.0) * 1.2) : 0;
         g.fill(x + 5, y + 5 + bob, x + 31, y + 31 + bob, Ui.alpha(0xFF15100A, a));
-        g.blit(Historia.PIEL, x + 6, y + 6 + bob, 24, 24, 8, 8, 8, 8, 64, 64);
-        g.blit(Historia.PIEL, x + 6, y + 6 + bob, 24, 24, 40, 8, 8, 8, 64, 64);
-        String n = Component.translatable(HarvestCrops.MODID + ".odelin.nombre").getString();
-        g.drawString(f, n, x + 36, y + 4, Ui.alpha(0xFF9BE08A, a), true);
+        net.minecraft.resources.ResourceLocation piel = vendedor ? com.harvestcrops.tienda.Tiendas.PIEL : Historia.PIEL;
+        g.blit(piel, x + 6, y + 6 + bob, 24, 24, 8, 8, 8, 8, 64, 64);
+        g.blit(piel, x + 6, y + 6 + bob, 24, 24, 40, 8, 8, 8, 64, 64);
+        String n = Component.translatable(HarvestCrops.MODID + (vendedor ? ".vendedor.nombre" : ".odelin.nombre")).getString();
+        g.drawString(f, n, x + 36, y + 4, Ui.alpha(vendedor ? 0xFFE8C04A : 0xFF9BE08A, a), true);
         int yy = y + 15;
         for (String l : lineas) {
             g.drawString(f, l, x + 36, yy, Ui.alpha(0xFFF0E6D0, a), true);

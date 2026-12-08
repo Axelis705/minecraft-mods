@@ -81,7 +81,7 @@ ES = {
     M + '.tienda.falta': 'Te faltan %s monedas.',
     # panel
     M + '.hud.granja': 'Granja de %s',
-    M + '.hud.quieta': 'Toca la campana para empezar la temporada',
+    M + '.hud.quieta': 'Siembra unos cultivos más (juntitos) y empieza la temporada',
     M + '.hud.llegan': 'Los cuervos llegan en',
     M + '.hud.oleada': 'Oleada %s',
     M + '.hud.oleada_jefe': 'Oleada %s ☠',
@@ -94,7 +94,7 @@ ES = {
     M + '.hud.jugadores': 'Defienden: %s',
     M + '.hud.record': 'Récord: oleada %s · temporadas: %s',
     # pantalla
-    M + '.pantalla.titulo': 'Campana de la granja',
+    M + '.pantalla.titulo': 'El puesto de ???',
     M + '.pantalla.granja': 'Granja',
     M + '.pantalla.armeria': 'Armería',
     M + '.pantalla.mejoras': 'Mejoras',
@@ -154,7 +154,8 @@ ES = {
     'block.' + M + '.torreta_ballesta': 'Torreta de ballesta',
     'block.' + M + '.torreta_ametralladora': 'Torreta de ametralladora',
     'block.' + M + '.mortero_papas': 'Mortero de papas',
-    M + '.defensa.espantapajaros': 'No dispara, pero los cuervos no se atreven a bajar a 4 bloques de él y los que comen cerca salen volando.',
+    M + '.defensa.espantapajaros': 'No dispara. A veces asusta a los cuervos que bajan cerca (no a todos). Se desbarata después de 3 oleadas.',
+    M + '.defensa.desbaratado': 'El espantapájaros se desbarató (aguantó 3 oleadas).',
     M + '.defensa.torreta_resortera': 'Lanza piedras a la plaga más cercana. Lenta, pero barata.',
     M + '.defensa.torreta_ballesta': 'Virotes que pegan fuerte y llegan lejos.',
     M + '.defensa.torreta_ametralladora': 'Ráfagas rapidísimas: ideal contra bandadas de cuervitos.',
@@ -212,7 +213,7 @@ EN = {
     M + '.tienda.antes': 'Buy the previous weapon first.',
     M + '.tienda.falta': 'You need %s more coins.',
     M + '.hud.granja': '%s\'s farm',
-    M + '.hud.quieta': 'Ring the bell to start the season',
+    M + '.hud.quieta': 'Plant a few more crops (close together) and the season starts',
     M + '.hud.llegan': 'Crows arrive in',
     M + '.hud.oleada': 'Wave %s',
     M + '.hud.oleada_jefe': 'Wave %s ☠',
@@ -224,7 +225,7 @@ EN = {
     M + '.hud.cultivos': 'Crops: %s (%s ripe)',
     M + '.hud.jugadores': 'Defenders: %s',
     M + '.hud.record': 'Best: wave %s · seasons: %s',
-    M + '.pantalla.titulo': 'Farm Bell',
+    M + '.pantalla.titulo': "???'s stall",
     M + '.pantalla.granja': 'Farm',
     M + '.pantalla.armeria': 'Armory',
     M + '.pantalla.mejoras': 'Upgrades',
@@ -284,7 +285,8 @@ EN = {
     'block.' + M + '.torreta_ballesta': 'Ballista Turret',
     'block.' + M + '.torreta_ametralladora': 'Machine Gun Turret',
     'block.' + M + '.mortero_papas': 'Potato Mortar',
-    M + '.defensa.espantapajaros': 'It does not shoot, but crows will not land within 4 blocks of it and those eating nearby fly away.',
+    M + '.defensa.espantapajaros': 'It does not shoot. Sometimes it scares crows landing nearby (not all). Falls apart after 3 waves.',
+    M + '.defensa.desbaratado': 'The scarecrow fell apart (it lasted 3 waves).',
     M + '.defensa.torreta_resortera': 'Throws stones at the nearest pest. Slow, but cheap.',
     M + '.defensa.torreta_ballesta': 'Hard-hitting bolts with long range.',
     M + '.defensa.torreta_ametralladora': 'Super fast bursts: great against flocks of crowlings.',
@@ -301,6 +303,8 @@ EN = {
 }
 
 SUBS = {
+    'motor': ('Motor de camioneta', 'Truck engine'), 'reversa': ('Pip de reversa', 'Reverse beeping'), 'claxon': ('Claxon', 'Horn'),
+    'toldo': ('Se abre el puesto', 'Stall opens'), 'vendedor': ('???: jejeje', '???: heh heh'),
     'impacto': ('Le pegaste', 'Hit'),
     'tirachinas': ('Resortera', 'Slingshot fires'), 'tensar': ('Se tensa', 'Drawn'), 'golpe': ('Piedra golpea', 'Stone hits'),
     'arco': ('Flecha', 'Arrow loosed'), 'ballesta': ('Ballesta dispara', 'Crossbow fires'), 'lista': ('Arma lista', 'Weapon ready'),
@@ -334,6 +338,10 @@ def main():
         en[f'{M}.{k}'] = v
     es[f'entity.{M}.odelin'] = 'Odelín'
     en[f'entity.{M}.odelin'] = 'Odelín'
+    es[f'entity.{M}.camioneta'] = 'La camioneta de ???'
+    en[f'entity.{M}.camioneta'] = "???'s truck"
+    es[f'entity.{M}.vendedor'] = '???'
+    en[f'entity.{M}.vendedor'] = '???'
     for k, (s_es, s_en) in SUBS.items():
         es[f'{M}.subtitle.{k}'] = s_es
         en[f'{M}.subtitle.{k}'] = s_en

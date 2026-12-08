@@ -72,55 +72,17 @@ public class CampanaBlock extends CoreBlock implements EntityBlock {
         return s.getValue(FRENTE).getAxis() == Direction.Axis.X ? FORMA_LADO : FORMA;
     }
 
-    @Override
-    public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity quien, ItemStack stack) {
-        super.setPlacedBy(level, pos, state, quien, stack);
-        if (level instanceof ServerLevel sl) {
-            Granja g = Granjas.crear(sl, pos, quien instanceof ServerPlayer sp ? sp : null);
-            if (g == null) {
-                // choca con otra granja: no se pone
-                sl.destroyBlock(pos, true);
-                if (quien instanceof ServerPlayer sp) {
-                    Plat.msg(sp, Component.translatable(HarvestCrops.MODID + ".campana.cerca"), true);
-                }
-            } else if (quien instanceof ServerPlayer sp) {
-                Plat.msg(sp, Component.translatable(HarvestCrops.MODID + ".campana.puesta", g.radio), false);
-            }
-        }
-    }
+    // (Ya no hay campana: la granja nace sola con los cultivos. El bloque se queda solo para no romper los mundos donde ya estaba;
+    // ahora es de adorno y, al usarlo, abre la tienda como el puesto de la camioneta.)
 
     @Override
     protected InteractionResult onUse(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (level instanceof ServerLevel sl && player instanceof ServerPlayer sp) {
-            Granja g = Granjas.deCampana(sl, pos);
-            if (g == null) {
-                g = Granjas.crear(sl, pos, sp);
+            if (sl.getBlockEntity(pos) instanceof CampanaBE be && (be.toque < 0 || sl.getGameTime() - be.toque > 60)) {
+                be.tocar(0);
             }
-            if (g != null) {
-                // quien usa la campana es de la granja: le corre el contador y le llegan los avisos donde esté
-                if (g.miembros.add(sp.getUUID())) {
-                    Granjas.guardar(sl.getServer());
-                }
-                // la pantalla sabe de qué campana es por los datos del jugador
-                CompoundTag d = PlayerStore.of(sp, HarvestCrops.MODID);
-                d.putInt("cx", pos.getX());
-                d.putInt("cy", pos.getY());
-                d.putInt("cz", pos.getZ());
-                PlayerStore.save(sp, HarvestCrops.MODID);
-                MsgGranja.mandar(sl, g);
-                if (sl.getBlockEntity(pos) instanceof CampanaBE be && (be.toque < 0 || sl.getGameTime() - be.toque > 60)) {
-                    be.tocar(0); // se mece tantito al usarla
-                }
-                CoreScreens.open(sp, PANTALLA);
-            }
+            com.harvestcrops.tienda.Tiendas.abrir(sp);
         }
         return Plat.ok(level.isClientSide());
-    }
-
-    @Override
-    protected void onPlayerBreak(Level level, BlockPos pos, BlockState state, Player player) {
-        if (level instanceof ServerLevel sl) {
-            Granjas.quitar(sl, pos);
-        }
     }
 }

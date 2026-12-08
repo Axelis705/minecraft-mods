@@ -12,8 +12,8 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Una granja: la zona alrededor de una campana. Cuenta sus cultivos y a la gente que está adentro, lleva el contador hasta la siguiente
- * oleada y la ronda de la temporada. Se guarda con el mundo ({@link Granjas}).
+ * Una granja: la zona de unos cultivos (nace sola al sembrar y crece con ellos). Cuenta sus cultivos y a la gente que está adentro,
+ * lleva el contador hasta la siguiente oleada y la ronda de la temporada. Se guarda con el mundo ({@link Granjas}).
  */
 public final class Granja {
     /** Cómo está la granja. */
@@ -52,6 +52,16 @@ public final class Granja {
     /** (No se guarda) Los chunks que la granja tiene cargados para que la oleada pase aunque nadie esté cerca. */
     public final List<Long> forzados = new ArrayList<>();
     public Estado estado = Estado.QUIETA;
+    /** (No se guarda) Cuántas cuentas seguidas lleva sin cultivos (para que desaparezca si la abandonan). */
+    public transient int vacia;
+    /** Dónde se estacionó la camioneta de la tienda (o null) y hacia dónde mira (0 sur, 1 oeste, 2 norte, 3 este). */
+    public BlockPos tienda;
+    public int tiendaDir;
+    /** La camioneta (su entidad) y cuándo llega (tiempo del mundo; no se guarda). */
+    public UUID camioneta;
+    public transient long llegaTienda;
+    /** Si contrataron a Odelín (quién paga) y cuántas oleadas lleva. */
+    public UUID contrato;
     /** Ticks que faltan para la siguiente oleada (solo bajan si hay alguien en la granja). */
     public int falta;
     /** La oleada que viene o la que va (1..10) y cuántas temporadas se han terminado. */
@@ -130,6 +140,16 @@ public final class Granja {
         }
         t.put("defensas", def);
         t.putInt("dir", dir);
+        if (tienda != null) {
+            t.putLong("tienda", tienda.asLong());
+            t.putInt("tiendaDir", tiendaDir);
+        }
+        if (contrato != null) {
+            t.putString("contrato", contrato.toString());
+        }
+        if (camioneta != null) {
+            t.putString("camioneta", camioneta.toString());
+        }
         t.putInt("calmaMin", calmaMin);
         t.putBoolean("pausada", pausada);
         ListTag mi = new ListTag();
@@ -170,6 +190,23 @@ public final class Granja {
             g.defensas.add(new BlockPos(Nbt.i(dt, "x"), Nbt.i(dt, "y"), Nbt.i(dt, "z")));
         }
         g.dir = Nbt.has(t, "dir") ? Nbt.i(t, "dir") : -1;
+        if (g.dir >= 0) {
+            // las granjas de campana (versión anterior): la zona queda donde estaba, ya sin campana
+            g.pos = g.centro();
+            g.dir = -1;
+        }
+        if (Nbt.has(t, "tienda")) {
+            g.tienda = BlockPos.of(Nbt.l(t, "tienda"));
+            g.tiendaDir = Nbt.i(t, "tiendaDir");
+        }
+        try {
+            String c = Nbt.s(t, "contrato");
+            g.contrato = c.isEmpty() ? null : UUID.fromString(c);
+            String cam = Nbt.s(t, "camioneta");
+            g.camioneta = cam.isEmpty() ? null : UUID.fromString(cam);
+        } catch (IllegalArgumentException ex) {
+            g.contrato = null;
+        }
         g.calmaMin = Nbt.i(t, "calmaMin");
         g.pausada = Nbt.b(t, "pausada");
         ListTag mi = Nbt.list(t, "miembros");

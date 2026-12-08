@@ -58,7 +58,23 @@ public final class Comandos {
                 .then(Commands.literal("odelin").requires(Plat::isOp).executes(c -> {
                     com.harvestcrops.odelin.Historia.llamar(c.getSource().getPlayerOrException());
                     return 1;
-                }))
+                }).then(Commands.literal("hablar").executes(c -> {
+                    var p = c.getSource().getPlayerOrException();
+                    var o = com.harvestcrops.odelin.Historia.buscar(c.getSource().getServer());
+                    if (o == null) {
+                        return 0;
+                    }
+                    com.harvestcrops.odelin.Historia.hablarCon(p, o);
+                    return 1;
+                })))
+                .then(Commands.literal("tienda").requires(Plat::isOp).executes(c -> conGranja(c.getSource(), (l, g) -> {
+                    var cam = com.harvestcrops.tienda.Tiendas.camioneta(l, g);
+                    if (cam != null) {
+                        return 0;
+                    }
+                    g.tienda = null;
+                    return com.harvestcrops.tienda.Tiendas.traer(l, g, false) != null ? 1 : 0;
+                })))
                 .then(Commands.literal("historia").requires(Plat::isOp).then(Commands.argument("paso", IntegerArgumentType.integer(0, 7)).executes(c -> {
                     var p = c.getSource().getPlayerOrException();
                     com.harvestcrops.economia.Dinero.datos(p).putInt("historia", IntegerArgumentType.getInteger(c, "paso"));
@@ -309,21 +325,15 @@ public final class Comandos {
                 l.setBlock(p.above(), pl, 3);
             }
         }
-        // la campana va a la orilla (al norte del campo), mirando al sur: la zona queda enfrente, con el campo en medio
-        BlockPos b = c.offset(0, 0, -(r + 2));
-        l.setBlock(b.below(), Blocks.GRASS_BLOCK.defaultBlockState(), 3);
-        l.setBlock(b.above(), Blocks.AIR.defaultBlockState(), 3);
-        l.setBlock(b, ModRegistry.CAMPANA.get().defaultBlockState().setValue(com.harvestcrops.granja.CampanaBlock.FRENTE,
-                net.minecraft.core.Direction.SOUTH), 3);
-        Granja g = Granjas.deCampana(l, b);
+        // la granja nace sola con los cultivos (sin campana): la zona abarca el campo
+        Granja g = Granjas.en(l, c.getX() + 0.5, c.getY(), c.getZ() + 0.5, 0);
         if (g == null) {
-            g = Granjas.crear(l, b, src.getEntity() instanceof ServerPlayer sp ? sp : null);
+            g = Granjas.nueva(l, c, r + 2, src.getEntity() instanceof ServerPlayer sp ? sp : null);
+        } else if (src.getEntity() instanceof ServerPlayer sp) {
+            g.miembros.add(sp.getUUID());
         }
-        if (g != null) {
-            g.radio = r + 2;
-            Granjas.contar(l, g);
-            HarvestCrops.LOGGER.info("HARVEST_PRUEBA campo en {} campana {} cultivos={}", c, b, g.cultivos.size());
-        }
+        Granjas.contar(l, g);
+        HarvestCrops.LOGGER.info("HARVEST_PRUEBA campo en {} radio {} cultivos={}", c, g.radio, g.cultivos.size());
         return g == null ? 0 : 1;
     }
 }

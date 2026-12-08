@@ -390,5 +390,37 @@
    "harvest_crops:arma/impacto_3"
   ],
   "subtitle": "harvest_crops.subtitle.impacto"
+ },
+ "camioneta.motor": {
+  "sounds": [
+   "harvest_crops:camioneta/motor_1",
+   "harvest_crops:camioneta/motor_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.motor"
+ },
+ "camioneta.reversa": {
+  "sounds": [
+   "harvest_crops:camioneta/reversa"
+  ],
+  "subtitle": "harvest_crops.subtitle.reversa"
+ },
+ "camioneta.claxon": {
+  "sounds": [
+   "harvest_crops:camioneta/claxon"
+  ],
+  "subtitle": "harvest_crops.subtitle.claxon"
+ },
+ "camioneta.toldo": {
+  "sounds": [
+   "harvest_crops:camioneta/toldo"
+  ],
+  "subtitle": "harvest_crops.subtitle.toldo"
+ },
+ "vendedor.voz": {
+  "sounds": [
+   "harvest_crops:vendedor/voz_1",
+   "harvest_crops:vendedor/voz_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.vendedor"
  }
 }

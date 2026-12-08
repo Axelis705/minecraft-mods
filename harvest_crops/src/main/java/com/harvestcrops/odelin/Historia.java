@@ -51,6 +51,8 @@ public final class Historia {
     /** Cultivos que hay que sembrar para que llegue. */
     public static final int SIEMBRA = 5;
     private static final int CONSEJOS = 12, CHISTES = 8, ESPERA_PRIMERA = 2 * 60 * 20;
+    /** Lo que cobra Odelín por cada oleada en que ayuda. */
+    public static final int SUELDO = 35;
 
     private static int reloj;
 
@@ -229,58 +231,107 @@ public final class Historia {
 
     // ------------------------------------------------------------------ lo que dice
 
-    /** Llegó: se presenta, cuenta lo de los cuervos y regala la campana y la resortera. */
+    /** Llegó corriendo: no abre nada, solo grita para que le hablen (clic derecho). */
+    static void llegoCon(ServerPlayer p, Odelin o) {
+        gritarA(p, o, "odelin.grito.venga", false);
+    }
+
+    /** Le hablaron por primera vez: se presenta, cuenta lo de los cuervos y regala la resortera (los cuadros salen al hablarle). */
     static void saludo(ServerPlayer p, Odelin o) {
         Granja g = granjaDe(p);
-        if (g != null) {
-            // ya tenía granja (la puso antes de conocerlo)
+        if (g != null && (g.temporadas > 0 || g.oleada > 1)) {
+            // ya tenía granja (y hasta oleadas): se presenta corto
             o.granja(g);
             Dialogs.show(p, nombre(), PIEL, t("odelin.ya_tiene"), List.of(t("odelin.r.gracias")), c -> {
             });
-            paso(p, Math.max(paso(p), g.temporadas > 0 || g.oleada > 1 ? DEFENSA : CAMPANA));
+            darResortera(p);
+            paso(p, Math.max(paso(p), DEFENSA));
             return;
         }
         Dialogs.show(p, nombre(), PIEL, t("odelin.hola"), List.of(t("odelin.r.cuervos"), t("odelin.r.quien")), c -> {
             Component antes = c == 1 ? t("odelin.soy") : t("odelin.si_cuervos");
             Dialogs.show(p, nombre(), PIEL, antes, List.of(t("odelin.r.y_ahora")), c2 -> {
-                regalarCampana(p, o);
-                Dialogs.show(p, nombre(), PIEL, t("odelin.campana"), List.of(t("odelin.r.va"), t("odelin.r.miedo")), c3 -> {
+                darResortera(p);
+                o.playAction("point", 40);
+                Dialogs.show(p, nombre(), PIEL, t("odelin.zona"), List.of(t("odelin.r.va"), t("odelin.r.miedo")), c3 -> {
                     if (c3 == 1) {
                         gritarA(p, o, "odelin.grito.yo_tambien", false);
+                    }
+                    Granja gg = granjaDe(p);
+                    if (gg != null) {
+                        empezo(p, o, gg);
                     } else {
-                        gritarA(p, o, "odelin.grito.pon_campana", true);
+                        paso(p, LLEGO);
+                        gritarA(p, o, "odelin.grito.siembre", true);
                     }
                 });
             });
         });
     }
 
-    private static void regalarCampana(ServerPlayer p, Odelin o) {
-        if (paso(p) >= LLEGO) {
-            return;
-        }
-        Plat.give(p, new ItemStack(ModRegistry.CAMPANA_ITEM.get()));
+    private static void darResortera(ServerPlayer p) {
         if (!Nbt.b(Dinero.datos(p), "tiene_tirachinas_dada")) {
             Dinero.datos(p).putBoolean("tiene_tirachinas_dada", true);
             Plat.give(p, new ItemStack(ModRegistry.get(com.harvestcrops.arma.ArmasGranja.TIRACHINAS.id.getPath())));
+            PlayerStore.save(p, M);
         }
-        o.playAction("point", 40);
-        paso(p, LLEGO);
+    }
+
+    /** Ya hay granja y ya la conoce: la primera oleada llega pronto. */
+    private static void empezo(ServerPlayer p, Odelin o, Granja g) {
+        if (o != null) {
+            o.granja(g);
+        }
+        if (paso(p) < CAMPANA) {
+            paso(p, CAMPANA);
+            if (g.estado == Granja.Estado.CALMA && !HarvestCrops.PRUEBA) {
+                g.falta = Math.min(g.falta, ESPERA_PRIMERA);
+            } else {
+                g.primeraVez = true;
+            }
+            gritarA(p, o, "odelin.grito.zona_lista", true);
+        }
+    }
+
+    /** (Pruebas) Como si le dieran clic derecho. */
+    public static void hablarCon(ServerPlayer p, Odelin o) {
+        hablar(p, o);
     }
 
     /** Le hablan (clic derecho): qué hacer ahora, un chiste o nada. */
     static void hablar(ServerPlayer p, Odelin o) {
         int paso = paso(p);
         if (paso == NADA) {
-            o.llegar(p);
+            saludo(p, o);
             return;
         }
-        if (paso == LLEGO && !tieneCampana(p) && granjaDe(p) == null) {
-            // la perdió: otra
-            Plat.give(p, new ItemStack(ModRegistry.CAMPANA_ITEM.get()));
+        Granja g = granjaDe(p);
+        if (paso == LLEGO && g != null) {
+            empezo(p, o, g);
+            paso = paso(p);
         }
         Component que = t("odelin.ahora." + Math.min(paso, TEMPORADA));
-        Dialogs.show(p, nombre(), PIEL, que, List.of(t("odelin.r.consejo"), t("odelin.r.chiste"), t("odelin.r.nada")), c -> {
+        boolean contratada = g != null && p.getUUID().equals(g.contrato);
+        List<Component> ops = new java.util.ArrayList<>(List.of(t("odelin.r.consejo"), t("odelin.r.chiste")));
+        if (g != null) {
+            ops.add(contratada ? t("odelin.r.despedir") : t("odelin.r.contratar", SUELDO));
+        }
+        ops.add(t("odelin.r.nada"));
+        Dialogs.show(p, nombre(), PIEL, que, ops, c -> {
+            if (g != null && c == 2) {
+                if (contratada) {
+                    g.contrato = null;
+                    gritarA(p, o, "odelin.grito.despedida", false);
+                } else if (g.contrato != null) {
+                    gritarA(p, o, "odelin.grito.ya_contratada", false);
+                } else {
+                    g.contrato = p.getUUID();
+                    o.playAction("cheer", 40);
+                    gritarA(p, o, "odelin.grito.contratada", true);
+                }
+                Granjas.guardar(Plat.server(p));
+                return;
+            }
             if (c == 0) {
                 Dialogs.show(p, nombre(), PIEL, t("odelin.consejo." + (1 + p.getRandom().nextInt(CONSEJOS))), List.of(t("odelin.r.gracias")), x -> {
                 });
@@ -313,11 +364,8 @@ public final class Historia {
         if (o != null) {
             o.granja(g);
         }
-        if (paso(p) <= LLEGO) {
-            paso(p, CAMPANA);
-            // la primera vez no hay que esperar tanto: ¡que empiece la acción!
-            g.primeraVez = true;
-            gritarA(p, o, "odelin.grito.campana_puesta", true);
+        if (paso(p) == LLEGO) {
+            empezo(p, o, g);
         }
     }
 
@@ -335,6 +383,19 @@ public final class Historia {
         Odelin o = suyo(l, g);
         if (o == null) {
             return;
+        }
+        // contratada: cobra la oleada (si no hay con qué, se va)
+        o.trabajando = false;
+        if (g.contrato != null) {
+            ServerPlayer paga = l.getServer().getPlayerList().getPlayer(g.contrato);
+            if (paga != null && Dinero.pagar(paga, SUELDO)) {
+                o.trabajando = true;
+                PlayerStore.save(paga, M);
+                Plat.msg(paga, t("odelin.cobro", SUELDO), true);
+            } else if (paga != null) {
+                g.contrato = null;
+                gritarA(paga, o, "odelin.grito.sin_paga", false);
+            }
         }
         o.playAction("hurt", 20);
         gritar(l, g, o, Oleadas.esJefe(g.oleada) ? "odelin.grito.jefe" : "odelin.grito.atacan." + (1 + l.getRandom().nextInt(4)), false);
@@ -419,6 +480,16 @@ public final class Historia {
         paso(p, DEFENSA);
         Odelin o = buscar(Plat.server(p));
         gritarA(p, o != null && o.distanceToSqr(p) < 64 * 64 ? o : null, "odelin.grito.defensa", true);
+    }
+
+    /** Llegó la camioneta de "???": Odelín la presenta. */
+    public static void tiendaLlego(ServerLevel l, Granja g) {
+        Odelin o = suyo(l, g);
+        for (ServerPlayer p : Granjas.miembros(l.getServer(), g)) {
+            if (p.distanceToSqr(g.pos.getX(), g.pos.getY(), g.pos.getZ()) < 64 * 64 && paso(p) >= LLEGO) {
+                gritarA(p, o, "odelin.grito.tienda", false);
+            }
+        }
     }
 
     /** El Odelín de esta granja (si está cargado). */

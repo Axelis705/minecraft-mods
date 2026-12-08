@@ -450,6 +450,58 @@ def derrota():
 REGISTRO = {}
 
 
+# ================================================================================ la camioneta y "???"
+def motor(d=1.5):
+    """Motor viejo al ralentí que avanza: pulsos graves (los cilindros) y un zumbido."""
+    t = t_(d)
+    n = len(t)
+    f = 34 + 4 * np.sin(2 * np.pi * 0.7 * t)
+    pulsos = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.5 + tono(t, f) * 0.6
+    x = bajos(pulsos, 260) * 1.2 + banda(ruido(n), 80, 600) * 0.35 * (0.6 + 0.4 * np.abs(np.sin(2 * np.pi * f * t / 2)))
+    x *= np.minimum(1, t / 0.08) * np.minimum(1, (d - t) / 0.15)
+    return norm(sat(x, 1.4), 0.7)
+
+
+def pip(d=0.3, f=1150):
+    t = t_(d)
+    x = (np.sign(np.sin(2 * np.pi * f * t)) * 0.4 + tono(t, f) * 0.6) * np.where(t < 0.18, 1.0, 0.0)
+    x *= np.minimum(1, t / 0.005)
+    return norm(bajos(x, 4000), 0.55)
+
+
+def claxon():
+    """Dos bocinazos ("¡pa-páa!") de camioneta vieja: dos tonos juntos que suenan medio desafinados."""
+    out = []
+    for (d, k) in ((0.16, 1.0), (0.42, 1.0)):
+        t = t_(d)
+        x = sum(np.sign(np.sin(2 * np.pi * ff * t)) * 0.3 + tono(t, ff) * 0.4 for ff in (392 * k, 494 * k))
+        x = banda(x, 250, 3000) * np.minimum(1, t / 0.01) * np.minimum(1, (d - t) / 0.03)
+        out.append(x)
+        out.append(np.zeros(int(0.07 * SR)))
+    return norm(sat(np.concatenate(out), 1.6), 0.8)
+
+
+def toldo_abre():
+    """La compuerta que baja (clanc metálico) y la lona que se sacude."""
+    t = t_(1.4)
+    n = len(t)
+    lona = banda(ruido(n), 300, 2500) * env(t, 0.05, 0.15, 0.1) * 0.6 * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * t))
+    clanc = clac(t, 1.0, 1.2, 400, 3000, (620, 1130, 1870), 0.08)
+    return norm(lona + clanc, 0.75)
+
+
+def vendedor_voz():
+    """"???" murmura: un "mm-hm-hm" grave y misterioso (con vibrato)."""
+    t = t_(0.9)
+    out = np.zeros(len(t))
+    for (ini, dur, f0) in ((0.0, 0.28, 130), (0.32, 0.18, 150), (0.54, 0.3, 118)):
+        tt = t - ini
+        f = f0 * (1 + 0.03 * np.sin(2 * np.pi * 6 * t))
+        voz = tono(t, f) * 0.7 + tono(t, 2 * f, 0.3) * 0.25 + tono(t, 3 * f, 0.6) * 0.1
+        out += voz * np.where((tt >= 0) & (tt < dur), np.sin(np.pi * np.clip(tt / dur, 0, 1)), 0)
+    return norm(bajos(out, 1800), 0.6)
+
+
 def guardar(nombre, x, sub=None):
     os.makedirs(OUT, exist_ok=True)
     ruta = os.path.join(OUT, nombre + '.ogg')
@@ -531,6 +583,11 @@ def main():
            'recarga')
     evento('arma.impacto', [impacto() for _ in range(3)], 'impacto')
     evento('arma.explosion_grande', [explosion(3.0, True)], 'explosion')
+    evento('camioneta.motor', [motor() for _ in range(2)], 'motor')
+    evento('camioneta.reversa', [pip()], 'reversa')
+    evento('camioneta.claxon', [claxon()], 'claxon')
+    evento('camioneta.toldo', [toldo_abre()], 'toldo')
+    evento('vendedor.voz', [vendedor_voz() for _ in range(2)], 'vendedor')
     # cuervos y granja
     evento('graznido', [graznido(rng.uniform(640, 820), rng.uniform(0.3, 0.4)) for _ in range(3)] + [craa_doble()], 'graznido')
     evento('picoteo', [picoteo() for _ in range(2)], 'picoteo')
