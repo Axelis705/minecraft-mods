@@ -1,8 +1,8 @@
 package com.divinepacts.client;
 
 import com.axeliscore.data.client.ClientData;
+import com.axeliscore.plat.Ids;
 import com.axeliscore.plat.Nbt;
-import com.axeliscore.plat.Plat;
 import com.axeliscore.plat.client.G;
 import com.axeliscore.plat.client.Screens;
 import com.axeliscore.ui.Axelis;
@@ -10,25 +10,42 @@ import com.axeliscore.ui.Button;
 import com.axeliscore.ui.Theme;
 import com.axeliscore.ui.Ui;
 import com.axeliscore.ui.UiScreen;
+import com.divinepacts.DivinePacts;
 import com.divinepacts.pacto.Dios;
 import com.divinepacts.pacto.Dioses;
 import com.divinepacts.pacto.Pactos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.ItemStack;
+
+import java.util.List;
 
 /**
- * La ventana del pacto (tecla G; se abre sola al entrar sin dios). A la izquierda los dioses; a la derecha el elegido: su emblema, su
- * don, su poder, su carga y lo que le agrada y le ofende. Sin pacto, abajo está el botón para sellarlo; con pacto, el favor.
+ * La ventana del pacto (tecla G; se abre sola al entrar sin dios). Está pensada para los 25 dioses:
+ * <ul>
+ *     <li><b>Arriba</b>, una tira de bustos que se recorre de izquierda a derecha (flechas, clic o rueda del ratón).</li>
+ *     <li><b>A la izquierda</b>, la estatua del dios con su marca; con I, II y III se ve cómo crece (devoto, elegido, avatar).
+ *     Debajo, el botón para sellar el pacto (o el favor, si ya hay pacto).</li>
+ *     <li><b>A la derecha</b>, una tarjeta para cada cosa: el don (lo que te regala), el poder (tecla y espera), la carga (lo que te
+ *     cuesta) y lo que le agrada y le ofende. Cada tarjeta mide lo que mide su texto: nada se encima.</li>
+ * </ul>
  */
 public class PactoScreen extends UiScreen {
+    private static final int LADO = 30, PASO = 34;
+    /** (Pruebas) true si en el último dibujo las tarjetas no cupieron en la ventana. */
+    public static boolean desborde;
     private Dios visto;
+    private int nivelVisto = 3;
+    /** Primer dios que se ve en la tira. */
+    private int desde;
 
     public PactoScreen() {
-        super(Component.translatable("divine_pacts.titulo"), 404, 232, Theme.AXELIS);
+        super(Component.translatable("divine_pacts.titulo"), 420, 236, Theme.AXELIS);
+        cabecera = 0;
         visto = mio();
         if (visto == null) {
             visto = Dioses.TODOS.get(0);
+        } else {
+            nivelVisto = Pactos.nivel(Nbt.f(ClientData.player(Pactos.M), "favor"));
         }
     }
 
@@ -36,18 +53,44 @@ public class PactoScreen extends UiScreen {
         return Dioses.de(Nbt.s(ClientData.player(Pactos.M), "dios"));
     }
 
+    private int caben() {
+        return (pw - 56) / PASO;
+    }
+
+    private int tiraX() {
+        int n = Math.min(caben(), Dioses.TODOS.size());
+        return px + (pw - n * PASO + (PASO - LADO)) / 2;
+    }
+
+    /** Cambia el dios que se ve (y mueve la tira para que quede a la vista). */
+    public void ver(int i) {
+        int n = Dioses.TODOS.size();
+        i = Math.floorMod(i, n);
+        visto = Dioses.TODOS.get(i);
+        if (i < desde) {
+            desde = i;
+        } else if (i >= desde + caben()) {
+            desde = i - caben() + 1;
+        }
+        desde = Math.max(0, Math.min(desde, Math.max(0, n - caben())));
+        reconstruir();
+    }
+
     @Override
     protected void build() {
-        int x = px + 10, y = py + 30;
-        for (Dios d : Dioses.TODOS) {
-            add(new Button(x, y, 92, 18, Component.translatable(d.clave()).getString(), () -> {
-                visto = d;
+        int i = Dioses.TODOS.indexOf(visto);
+        add(new Button(px + 6, py + 13, 16, 20, "<", () -> ver(i - 1)));
+        add(new Button(px + pw - 22, py + 13, 16, 20, ">", () -> ver(i + 1)));
+        String[] romanos = {"I", "II", "III"};
+        for (int n = 1; n <= 3; n++) {
+            int nivel = n;
+            add(new Button(px + 10 + (n - 1) * 36, py + 181, 34, 14, romanos[n - 1], () -> {
+                nivelVisto = nivel;
                 reconstruir();
             }));
-            y += 21;
         }
         if (mio() == null) {
-            add(new Button(px + pw - 132, py + ph - 28, 120, 20, Component.translatable("divine_pacts.sellar").getString(), () -> {
+            add(new Button(px + 10, py + ph - 28, 106, 20, Component.translatable("divine_pacts.sellar").getString(), () -> {
                 CompoundTag t = new CompoundTag();
                 t.putString("dios", visto.id);
                 ClientData.send(Pactos.ELEGIR, t);
@@ -57,63 +100,119 @@ public class PactoScreen extends UiScreen {
     }
 
     @Override
+    protected boolean onClick(double x, double y, int b) {
+        int tx = tiraX(), n = Math.min(caben(), Dioses.TODOS.size());
+        if (y >= py + 8 && y < py + 8 + LADO && x >= tx && x < tx + n * PASO) {
+            int k = (int) ((x - tx) / PASO);
+            if (x - tx - k * PASO < LADO && desde + k < Dioses.TODOS.size()) {
+                ver(desde + k);
+                return true;
+            }
+        }
+        return super.onClick(x, y, b);
+    }
+
+    @Override
+    protected boolean onScroll(double x, double y, double delta) {
+        if (y < py + 46) {
+            ver(Dioses.TODOS.indexOf(visto) + (delta < 0 ? 1 : -1));
+            return true;
+        }
+        return super.onScroll(x, y, delta);
+    }
+
+    @Override
     protected void content(G g, int mx, int my, float pt) {
         Dios d = visto;
         Dios pacto = mio();
-        int x = px + 114, y = py + 30, w = pw - 114 - 12;
-        // la raya del dios que se está viendo, junto a su botón
-        int fila = Dioses.TODOS.indexOf(d);
-        Axelis.diamante(g, px + 106, py + 39 + fila * 21, 2, 0xFF000000 | d.color, 1F);
-        // emblema, nombre y título
-        g.push();
-        g.translate(x, y, 0);
-        g.scale(1.5F, 1.5F, 1F);
-        g.renderItem(new ItemStack(Plat.item(d.emblema)), 0, 0);
-        g.pop();
-        Axelis.negra(g, Component.translatable(d.clave()).getString(), x + 30, y + 2, 0xFF000000 | d.color);
-        Axelis.etiqueta(g, Component.translatable(d.clave() + ".titulo").getString(), x + 30, y + 15, Axelis.GRIS);
-        Axelis.guia(g, x, x + w, y + 28, 1F, false);
-        int ty = y + 34;
-        ty = parrafo(g, "don", d, x, ty, w, Axelis.VERDE);
-        ty = parrafo(g, "poder", d, x, ty, w, Axelis.ORO);
-        ty = parrafo(g, "carga", d, x, ty, w, Axelis.ROJO_CLARO);
-        ty = parrafo(g, "agrada", d, x, ty, w, Axelis.BLANCO);
-        parrafo(g, "ofende", d, x, ty, w, Axelis.BLANCO);
-        // abajo: mi favor, o el aviso de que el pacto queda sellado
-        int by = py + ph - 24;
-        if (pacto == null) {
-            int ty2 = by - 1;
-            for (String linea : Ui.wrap(Component.translatable("divine_pacts.aviso_sellar").getString(), pw - 160)) {
-                Axelis.texto(g, linea, px + 12, ty2, Axelis.TENUE);
-                ty2 += 9;
-            }
-        } else if (pacto == d) {
+        int color = 0xFF000000 | d.color;
+        tira(g, mx, my, pacto);
+        // ------------------------------------------------------------ izquierda: la estatua y cómo crece la marca
+        int lx = px + 10, ly = py + 48, lw = 106;
+        Axelis.hueco(g, lx, ly, lw, 130, 1F);
+        g.fill(lx + 1, ly + 108, lx + lw - 1, ly + 129, Ui.alpha(d.color | 0xFF000000, 0.10F));
+        g.blit(Ids.rl(DivinePacts.MODID, "textures/gui/estatua/" + d.id + "_" + nivelVisto + ".png"), lx + 5, ly + 1, 96, 128, 0, 0, 288, 384, 288, 384);
+        Axelis.etiqueta(g, Component.translatable("divine_pacts.nivel." + nivelVisto).getString(), lx + 4, ly + 4, color);
+        Axelis.diamante(g, lx + 17 + (nivelVisto - 1) * 36, py + 199, 2, color, 1F);
+        // ------------------------------------------------------------ derecha: nombre y tarjetas
+        int x = px + 126, w = pw - 126 - 10, y = py + 48;
+        Axelis.negra(g, Component.translatable(d.clave()).getString(), x, y, color);
+        Axelis.textoDer(g, (Dioses.TODOS.indexOf(d) + 1) + " / " + Dioses.TODOS.size(), x + w, y + 2, Axelis.TENUE);
+        Axelis.etiqueta(g, Component.translatable(d.clave() + ".titulo").getString(), x, y + 12, Axelis.GRIS);
+        y += 24;
+        y = tarjeta(g, x, y, w, "don", Component.translatable("divine_pacts.rotulo.don.sub").getString(), Axelis.VERDE,
+                Component.translatable(d.clave() + ".don").getString()) + 3;
+        y = tarjeta(g, x, y, w, Component.translatable(d.clave() + ".poder.nombre").getString(),
+                Component.translatable("divine_pacts.rotulo.poder.sub", d.espera).getString(), Axelis.ORO,
+                Component.translatable(d.clave() + ".poder").getString()) + 3;
+        y = tarjeta(g, x, y, w, "carga", Component.translatable("divine_pacts.rotulo.carga.sub").getString(), Axelis.ROJO_CLARO,
+                Component.translatable(d.clave() + ".carga").getString()) + 3;
+        int mitad = (w - 3) / 2;
+        int y1 = tarjeta(g, x, y, mitad, "agrada", "", Axelis.BLANCO, Component.translatable(d.clave() + ".agrada").getString());
+        int y2 = tarjeta(g, x + mitad + 3, y, w - mitad - 3, "ofende", "", Axelis.GRIS, Component.translatable(d.clave() + ".ofende").getString());
+        desborde = Math.max(y1, y2) > py + ph - 5;
+        // ------------------------------------------------------------ abajo a la izquierda: mi favor (con pacto)
+        int by = py + ph - 28;
+        if (pacto != null && pacto == d) {
             float favor = Nbt.f(ClientData.player(Pactos.M), "favor");
-            int nivel = Pactos.nivel(favor);
-            Axelis.etiqueta(g, Component.translatable("divine_pacts.favor").getString(), x, by, Axelis.GRIS);
-            Axelis.barra(g, x + 52, by + 2, w - 130, 4, favor / 100F, 0xFF000000 | d.color);
-            Axelis.textoDer(g, Component.translatable("divine_pacts.nivel." + nivel).getString(), x + w, by, 0xFF000000 | d.color);
+            Axelis.etiqueta(g, Component.translatable("divine_pacts.favor").getString(), lx, by + 2, Axelis.GRIS);
+            Axelis.textoDer(g, Math.round(favor) + " / 100", lx + lw, by + 2, color);
+            Axelis.barra(g, lx, by + 13, lw, 4, favor / 100F, color);
             for (int n = 1; n <= 2; n++) {
-                int mxp = x + 52 + (w - 130) * (n == 1 ? 34 : 67) / 100;
-                g.fill(mxp, by, mxp + 1, by + 8, Ui.alpha(Axelis.BLANCO, 0.5F));
+                int mxp = lx + lw * (n == 1 ? 34 : 67) / 100;
+                g.fill(mxp, by + 11, mxp + 1, by + 19, Ui.alpha(Axelis.BLANCO, 0.6F));
             }
-        } else {
-            Axelis.texto(g, Component.translatable("divine_pacts.otro_dios", Component.translatable(pacto.clave())).getString(), x, by + 3, Axelis.TENUE);
+        } else if (pacto != null) {
+            int ty = by;
+            for (String linea : Ui.wrap(Component.translatable("divine_pacts.otro_dios", Component.translatable(pacto.clave())).getString(), lw)) {
+                Axelis.texto(g, linea, lx, ty, Axelis.TENUE);
+                ty += 9;
+            }
         }
     }
 
-    /** Un renglón con su rótulo de color y su texto partido en líneas. Devuelve dónde sigue el siguiente. */
-    private static int parrafo(G g, String que, Dios d, int x, int y, int w, int color) {
-        Axelis.etiqueta(g, Component.translatable("divine_pacts.rotulo." + que).getString(), x, y, color);
-        String texto = Component.translatable(d.clave() + "." + que).getString();
-        if (que.equals("poder")) {
-            texto = Component.translatable(d.clave() + ".poder.nombre").getString() + " (" + d.espera + " s): " + texto;
+    /** La tira de arriba: un busto por dios; el que se ve lleva marco dorado, y el del pacto, un diamante. */
+    private void tira(G g, int mx, int my, Dios pacto) {
+        int tx = tiraX(), n = Math.min(caben(), Dioses.TODOS.size());
+        for (int k = 0; k < n && desde + k < Dioses.TODOS.size(); k++) {
+            Dios d = Dioses.TODOS.get(desde + k);
+            int x = tx + k * PASO, y = py + 8;
+            boolean elegido = d == visto, encima = mx >= x && mx < x + LADO && my >= y && my < y + LADO;
+            Axelis.cristal(g, x, y, LADO, LADO, Ui.alpha(elegido ? (0xFF000000 | d.color) : Axelis.NEGRO, elegido ? 0.22F : 0.35F));
+            Axelis.marco(g, x, y, LADO, LADO, elegido ? Axelis.ORO : Ui.alpha(Axelis.BLANCO, encima ? 0.6F : 0.2F));
+            g.blit(Ids.rl(DivinePacts.MODID, "textures/gui/busto/" + d.id + ".png"), x + 4, y + 4, 22, 22, 0, 0, 66, 66, 66, 66);
+            if (elegido) {
+                Axelis.diamante(g, x + LADO / 2, y + LADO + 4, 2, Axelis.ORO, 1F);
+            }
+            if (d == pacto) {
+                Axelis.diamante(g, x + LADO - 4, y + 4, 2, 0xFF000000 | d.color, 1F);
+            }
         }
-        int ty = y;
-        for (String linea : Ui.wrap(texto, w - 80)) {
-            Axelis.texto(g, linea, x + 80, ty, Axelis.BLANCO);
+        Axelis.guia(g, px + 8, px + pw - 8, py + 43, 1F, false);
+    }
+
+    /**
+     * Una tarjeta con borde, su raya de color a la izquierda, su rótulo (una clave de {@code divine_pacts.rotulo.*} o un texto ya
+     * hecho), una aclaración a la derecha y su texto partido en renglones. Devuelve dónde termina.
+     */
+    private static int tarjeta(G g, int x, int y, int w, String rotulo, String aclaracion, int color, String texto) {
+        List<String> lineas = Ui.wrap(texto, w - 14);
+        int h = 16 + lineas.size() * 9 + 3;
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, Ui.alpha(Axelis.NEGRO, 0.30F));
+        Axelis.marco(g, x, y, w, h, Ui.alpha(Axelis.BLANCO, 0.16F));
+        g.fill(x, y + 1, x + 2, y + h - 1, color);
+        String clave = "divine_pacts.rotulo." + rotulo;
+        String titulo = rotulo.matches("[a-z]+") ? Component.translatable(clave).getString() : rotulo;
+        Axelis.etiqueta(g, titulo, x + 8, y + 4, color);
+        if (!aclaracion.isEmpty()) {
+            Axelis.textoDer(g, aclaracion, x + w - 6, y + 4, Axelis.TENUE);
+        }
+        g.fill(x + 8, y + 13, x + w - 6, y + 14, Ui.alpha(Axelis.BLANCO, 0.10F));
+        int ty = y + 16;
+        for (String linea : lineas) {
+            Axelis.texto(g, linea, x + 8, ty, Axelis.BLANCO);
             ty += 9;
         }
-        return Math.max(ty, y + 9) + 3;
+        return y + h;
     }
 }

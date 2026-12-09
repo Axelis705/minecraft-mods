@@ -619,6 +619,8 @@ VestuarioCliente.registrar(Ids.rl("mimod", "sombrero"), Prenda.modelo(Ids.rl("mi
   se va hacia adelante, al dar vuelta se abren los lados, y rebotan antes de quedarse quietos. En un modelo de Blockbench: huesos
   `faldon_frente/faldon_atras/faldon_der/faldon_izq` (o `tela_...`) colgados de su borde de arriba. `TelaCliente.activar(false)` los deja
   quietos.
+- **Debajo de la armadura (Core 2.0):** `Prenda.modelo(...).bajoArmadura()`: con casco no se dibuja lo de la cabeza; con peto, lo del
+  cuerpo y los brazos; con pantalón o botas, lo de las piernas (los élitros no cuentan). Para marcas pegadas al cuerpo.
 - Se guarda con el mundo y les llega a todos al entrar. Probar: `/axeliscore vestir <quién> <prenda> [numero=07,otra=x]` y
   `/axeliscore desvestir <quién> [prenda]`. Muestras (solo en pruebas): `axelis_core:overol` y `axelis_core:sombrero`
   (`herramientas/prendas.py`).

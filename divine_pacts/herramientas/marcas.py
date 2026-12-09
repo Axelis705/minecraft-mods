@@ -93,15 +93,27 @@ class Marca:
 
     def guardar(self):
         if os.environ.get('MANIQUI'):
-            # vista previa sin juego: el mismo modelo con un maniquí gris debajo (python3 marcas.py con MANIQUI=carpeta)
-            gris, ropa = liso((196, 160, 132)), liso((84, 92, 110))
-            self.caja('head', [-4, 24, -4], [8, 8, 8], gris)
-            self.caja('head', [-2.5, 27, -4.05], [1.5, 1, 0.2], liso((40, 40, 50)))
-            self.caja('head', [1, 27, -4.05], [1.5, 1, 0.2], liso((40, 40, 50)))
-            self.caja('body', [-4, 12, -2], [8, 12, 4], ropa)
-            self.caja('right_arm', [-8, 12, -2], [4, 12, 4], gris)
-            self.caja('left_arm', [4, 12, -2], [4, 12, 4], gris)
-            self.caja('body', [-4, 0, -2], [8, 12, 4], liso((60, 64, 80)))
+            # la estatua: el mismo modelo sobre un cuerpo de piedra (python3 marcas.py estatuas). De ahí salen las imágenes de la
+            # ventana del pacto y sirve de vista previa sin abrir el juego.
+            p1, p2, p3 = (112, 116, 130), (92, 96, 110), (74, 78, 92)
+
+            def piedra(base):
+                def f(face, x, y, w, h):
+                    c = mix(base, (0, 0, 0), 0.22 * y / max(1, h - 1))
+                    if y == 0:
+                        c = mix(c, (255, 255, 255), 0.12)
+                    if (x * 5 + y * 3) % 11 == 0:
+                        c = mix(c, (0, 0, 0), 0.12)
+                    return c
+                return f
+            self.caja('head', [-4, 24, -4], [8, 8, 8], piedra(p1))
+            self.caja('head', [-2.6, 27, -4.05], [1.6, 1, 0.2], liso((44, 46, 58)))
+            self.caja('head', [1, 27, -4.05], [1.6, 1, 0.2], liso((44, 46, 58)))
+            self.caja('body', [-4, 12, -2], [8, 12, 4], piedra(p2))
+            self.caja('right_arm', [-8, 12, -2], [4, 12, 4], piedra(p1))
+            self.caja('left_arm', [4, 12, -2], [4, 12, 4], piedra(p1))
+            self.caja('body', [-4, 0, -2], [3.9, 12, 4], piedra(p3))
+            self.caja('body', [0.1, 0, -2], [3.9, 12, 4], piedra(p3))
             d = os.environ['MANIQUI']
             os.makedirs(os.path.join(d, 'geo'), exist_ok=True)
             os.makedirs(os.path.join(d, 'animations'), exist_ok=True)
@@ -266,8 +278,53 @@ def lithara(n):
 
 DIOSES = [poseidon, thor, anubis, quetzalcoatl, lithara]
 
+def estatuas():
+    """Las imágenes de la ventana: cada dios como estatua con su marca (3 niveles, textures/gui/estatua/<dios>_<n>.png, 288x384 con
+    fondo transparente) y su busto para la tira de arriba (textures/gui/busto/<dios>.png, 66x66). Usa el visor del Core
+    (/home/claude/visor.sh): si no está, no hace nada."""
+    import subprocess
+    import tempfile
+    from PIL import Image
+    visor = os.environ.get('VISOR', '/home/claude/visor.sh')
+    if not os.path.exists(visor):
+        print('sin visor: no se hicieron las estatuas')
+        return
+    d = tempfile.mkdtemp()
+    os.environ['MANIQUI'] = d
+    for dios in DIOSES:
+        for nivel in (1, 2, 3):
+            dios(nivel)
+    del os.environ['MANIQUI']
+    for sub in ('estatua', 'busto'):
+        os.makedirs(os.path.join(A, 'textures', 'gui', sub), exist_ok=True)
+    for dios in DIOSES:
+        for nivel in (1, 2, 3):
+            n = f'{dios.__name__}_{nivel}'
+            sal = os.path.join(d, n + '_v.png')
+            subprocess.run([visor, n, os.path.join(d, n + '.png'), sal, 'idle@0@22'], check=True, capture_output=True,
+                           env=dict(os.environ, R=d, W='288', H='384', ESC='118', CLAVE='si'))
+            img = Image.open(sal).convert('RGBA').crop((0, 0, 288, 384))
+            px = img.load()
+            for y in range(384):
+                for x in range(288):
+                    r, g, b, _ = px[x, y]
+                    if r > 200 and g < 60 and b > 200:
+                        px[x, y] = (0, 0, 0, 0)
+            img.save(os.path.join(A, 'textures', 'gui', 'estatua', n + '.png'))
+            if nivel == 3:
+                caja = img.getbbox()
+                cx = (caja[0] + caja[2]) // 2
+                lado = 132
+                arriba = max(0, caja[1] - 4)
+                img.crop((cx - lado // 2, arriba, cx + lado // 2, arriba + lado)).resize((66, 66), Image.LANCZOS).save(
+                    os.path.join(A, 'textures', 'gui', 'busto', dios.__name__ + '.png'))
+    print('estatuas listas:', len(DIOSES) * 3)
+
+
 if __name__ == '__main__':
     for d in DIOSES:
         for nivel in (1, 2, 3):
             d(nivel)
     print('marcas listas:', len(DIOSES) * 3)
+    if 'estatuas' in sys.argv:
+        estatuas()

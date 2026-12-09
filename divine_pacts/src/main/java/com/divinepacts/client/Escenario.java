@@ -23,6 +23,16 @@ final class Escenario {
         Minecraft.getInstance().options.setCameraType(c);
     }
 
+    /** En 1.20.1 la prueba pone el juego en español (en 26.3 se queda en inglés: así se ven los dos idiomas). */
+    private static void espanol() {
+        //#if MC < 1.20.5
+        Minecraft mc = Minecraft.getInstance();
+        mc.getLanguageManager().setSelected("es_mx");
+        mc.options.languageCode = "es_mx";
+        mc.reloadResourcePacks();
+        //#endif
+    }
+
     private static String dato(String k) {
         return Nbt.s(ClientData.player(Pactos.M), k);
     }
@@ -36,12 +46,20 @@ final class Escenario {
                 t.cmd("kill @e[type=!player]");
                 t.cmd(DivinePacts.MODID + " dios ninguno");
                 t.lookFrom(0.5, -60, 0.5, 0.5, -58.4, 8.5);
+                espanol();
             });
-            t.photo("1_elegir", 1200, () -> com.axeliscore.ui.ScreenRegistry.open(Pactos.PANTALLA));
-            t.add("sin pacto", 300, () -> {
-                t.check(Screens.current() instanceof PactoScreen && dato("dios").isEmpty(), "sin pacto se abre la ventana para elegir");
-                Screens.close();
+            // la ventana, dios por dios (en 1.20.1 en español, que es donde los textos salen más largos): nada se sale ni se encima
+            t.add("idioma", 6000, () -> {
             });
+            t.photo("1_elegir_" + Dioses.TODOS.get(0).id, 1200, () -> com.axeliscore.ui.ScreenRegistry.open(Pactos.PANTALLA));
+            t.add("sin pacto", 200, () -> t.check(Screens.current() instanceof PactoScreen && dato("dios").isEmpty() && !PactoScreen.desborde,
+                    "sin pacto se abre la ventana para elegir y todo cabe"));
+            for (int i = 1; i < Dioses.TODOS.size(); i++) {
+                int k = i;
+                t.photo("1_elegir_" + Dioses.TODOS.get(i).id, 500, () -> ((PactoScreen) Screens.current()).ver(k));
+                t.add("cabe " + i, 100, () -> t.check(!PactoScreen.desborde, "las tarjetas de " + Dioses.TODOS.get(k).id + " caben en la ventana"));
+            }
+            t.add("cerrar", 300, Screens::close);
             for (Dios d : Dioses.TODOS) {
                 t.add(d.id + ": pacto", 4200, () -> {
                     t.cmd("kill @e[type=!player]");
@@ -57,6 +75,16 @@ final class Escenario {
                 t.photo("3_" + d.id + "_poder", 450, () -> t.cmd(DivinePacts.MODID + " poder"));
                 t.add(d.id + ": espera", 1200, () -> t.check(Nbt.l(ClientData.player(Pactos.M), "cd") > 0, "el poder de " + d.id + " se usó y dejó su espera"));
             }
+            // con armadura puesta, la marca de esa parte se esconde (casco: cabeza; peto: cuerpo y brazos)
+            t.add("armadura", 800, () -> {
+                t.cmd("kill @e[type=!player]");
+                t.cmd("item replace entity @a armor.head with minecraft:iron_helmet");
+                t.cmd("item replace entity @a armor.chest with minecraft:iron_chestplate");
+                camara(CameraType.THIRD_PERSON_FRONT);
+            });
+            t.photo("3_con_armadura", 600, () -> {
+            });
+            t.add("sin armadura", 300, () -> t.cmd("clear @a"));
             t.add("primera persona", 300, () -> camara(CameraType.FIRST_PERSON));
             t.photo("4_mi_pacto", 1200, () -> com.axeliscore.ui.ScreenRegistry.open(Pactos.PANTALLA));
             t.add("fin", 300, () -> {

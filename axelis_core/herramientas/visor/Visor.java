@@ -113,7 +113,8 @@ public class Visor {
         java.util.Arrays.fill(zb, Float.NEGATIVE_INFINITY);
         // fondo
         for (int y = 0; y < H; y++) {
-            int c = new Color(70 + y / 12, 80 + y / 10, 96 + y / 9).getRGB();
+            // -Dclave=si: fondo magenta liso, para recortarlo después y sacar una imagen con fondo transparente
+            int c = System.getProperty("clave") != null ? 0xFFFF00FF : new Color(70 + y / 12, 80 + y / 10, 96 + y / 9).getRGB();
             for (int x = 0; x < W; x++) {
                 img.setRGB(x, y, c);
             }

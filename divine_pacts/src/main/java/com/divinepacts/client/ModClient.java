@@ -29,7 +29,7 @@ public final class ModClient {
                 String id = d.id + "_" + n;
                 com.axeliscore.vestir.client.VestuarioCliente.registrar(com.axeliscore.plat.Ids.rl(DivinePacts.MODID, id),
                         com.axeliscore.vestir.client.Prenda.modelo(com.axeliscore.plat.Ids.rl(DivinePacts.MODID, "geo/marca/" + id + ".geo.json"),
-                                com.axeliscore.plat.Ids.rl(DivinePacts.MODID, "textures/marca/" + id + ".png")));
+                                com.axeliscore.plat.Ids.rl(DivinePacts.MODID, "textures/marca/" + id + ".png")).bajoArmadura());
             }
         }
         Escenario.registrar();
