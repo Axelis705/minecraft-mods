@@ -94,6 +94,7 @@ public final class CoreClient {
         CoreClientEvents.register();
         com.axeliscore.arma.client.ArmasCliente.init();
         com.axeliscore.combat.client.CombateHud.init();
+        com.axeliscore.combat.client.BarraJefe.init();
         com.axeliscore.combat.client.MusicaJefe.init();
         com.axeliscore.npc.client.NpcCliente.init();
         com.axeliscore.fx.client.EfectosCliente.init();

@@ -32,7 +32,7 @@ AxelisCore.onBreak((jugador, mundo, pos, bloque) -> ...);  // un jugador rompe u
 AxelisCore.onServerTick(servidor -> ...);    // al final de cada tick del servidor (20 por segundo)
 ```
 
-Versión actual: **1.12.0 (API 17)**. Un mod que necesita algo nuevo lo pide en su `mods.toml` (`versionRange="[1.7.0,)"`).
+Versión actual: **2.0.0 (API 17)**, el Core del estilo Axelis. Vive en la rama `core-2.0` hasta que Axelis diga que se junta con `main`. Un mod que necesita algo nuevo lo pide en su `mods.toml` (`versionRange="[1.7.0,)"`).
 
 | API | Qué se agregó |
 |---|---|

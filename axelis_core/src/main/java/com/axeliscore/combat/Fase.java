@@ -21,7 +21,7 @@ public final class Fase {
     public final float desde;
     final List<Ataque> ataques = new ArrayList<>();
     BossEvent.BossBarColor color = BossEvent.BossBarColor.PURPLE;
-    Component titulo, subtitulo;
+    Component titulo, subtitulo, nombre;
     int colorTitulo = 0xFFD24A;
     String clipEntrada = "", sonidoEntrada = "";
     int duracionEntrada = 40;
@@ -49,6 +49,20 @@ public final class Fase {
         this.titulo = t;
         this.colorTitulo = rgb;
         return this;
+    }
+
+    /** Nombre corto de la fase, para la barra con el estilo Axelis ("FASE 2 · Tormenta"). */
+    public Fase nombre(Component n) {
+        this.nombre = n;
+        return this;
+    }
+
+    public Component nombre() {
+        return nombre;
+    }
+
+    public BossEvent.BossBarColor color() {
+        return color;
     }
 
     public Fase subtitulo(Component s) {

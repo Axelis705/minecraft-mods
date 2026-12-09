@@ -151,6 +151,19 @@ public final class Axelis {
         return x - sep;
     }
 
+    /** Etiqueta con contorno oscuro (para lo que va encima del mundo sin panel). */
+    public static int etiquetaContorno(G g, String s, int x, int y, int col, int sep, float a) {
+        int b = Ui.alpha(NEGRO, 0.70F * a);
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                if (dx != 0 || dy != 0) {
+                    etiqueta(g, s, x + dx, y + dy, b, sep);
+                }
+            }
+        }
+        return etiqueta(g, s, x, y, Ui.alpha(col, a), sep);
+    }
+
     public static int anchoEtiqueta(String s, int sep) {
         s = s.toUpperCase(Locale.ROOT);
         return ancho(s) + sep * Math.max(0, s.codePointCount(0, s.length()) - 1);

@@ -73,6 +73,11 @@ public final class Fx {
         CoreNet.NET.toPlayer(p, new CoreNet.TitleMsg(Txt.pack(title), Txt.pack(sub), rgb, 60));
     }
 
+    /** Título grande con el estilo Axelis (letra Negra entre dos guías, con el diamante arriba). */
+    public static void titleAxelis(ServerPlayer p, Component title, Component sub, int rgb) {
+        CoreNet.NET.toPlayer(p, new CoreNet.TitleMsg(Txt.pack(title), Txt.pack(sub), (rgb & 0xFFFFFF) | com.axeliscore.ui.Toasts.AXELIS << 24, 60));
+    }
+
     /** Aviso con el estilo Axelis (cristal, etiqueta espaciada, letra propia). {@code rgb}: color de la etiqueta (0 = dorado). */
     public static void toastAxelis(ServerPlayer p, ItemStack icon, Component title, Component text, int rgb) {
         toast(p, icon, title, text, ((rgb & 0xFFFFFF) == 0 ? com.axeliscore.ui.Axelis.ORO & 0xFFFFFF : rgb & 0xFFFFFF)

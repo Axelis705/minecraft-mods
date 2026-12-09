@@ -165,5 +165,9 @@
   "axelis_core.arma.teclas": "Left click: shoot · Right click: aim · R: reload",
   "axelis_core.arma.recargando": "Reloading…",
   "axelis_core.arma.vacia": "Empty (R)",
-  "key.axelis_core.recargar": "Reload weapon"
+  "key.axelis_core.recargar": "Reload weapon",
+  "axelis_core.jefe.fase": "Phase %s",
+  "axelis_core.coloso.nombre1": "Guardian",
+  "axelis_core.coloso.nombre2": "Crystals",
+  "axelis_core.coloso.nombre3": "Fury"
 }

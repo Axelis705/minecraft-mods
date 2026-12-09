@@ -130,7 +130,25 @@ final class AxelisScenario {
         }));
         t.photo("9_npc_hablar", 1500, () -> NpcScenario.conPantalla(s -> s.mostrar(0)));
         t.photo("9_npc_amistad", 700, () -> NpcScenario.conPantalla(s -> s.mostrar(3)));
+        // la barra de jefe del estilo (el Coloso de muestra): se llena al aparecer, cambia de fase con su título y marca el daño
+        t.add("axelis: jefe", 2600, () -> {
+            Screens.close();
+            UiScreen.fakeMouse = null;
+            t.cmd("kill @e[type=!player]");
+            t.cmd("execute positioned 0.5 -60 -2.5 rotated 0 0 run axeliscore combate jefe");
+            t.lookFrom(2.5, G + 1, 1.0, 0.5, G + 2.0, 7.5);
+        });
+        t.photo("10_jefe", 300, AxelisScenario::limpiarChat);
+        t.photo("10_jefe_fase2_titulo", 450, () -> t.cmd("axeliscore combate fase 1"));
+        t.add("axelis: termina la entrada", 2600, () -> {
+        });
+        t.photo("10_jefe_golpe", 250, () -> t.cmd("execute as @e[type=axelis_core:coloso] run damage @s 45"));
+        t.add("axelis: jefe en el cliente", 100, () -> {
+            var j = CoreScenario.jefe();
+            t.check(j != null && j.barraAxelis() && j.fase() == 1, "el Coloso usa la barra del estilo Axelis y está en la fase 2");
+        });
         t.add("axelis: fin", 300, () -> {
+            t.cmd("kill @e[type=!player]");
             Screens.close();
             com.axeliscore.npc.CoreNpcs.MARA.tema(com.axeliscore.ui.Theme.MADERA);
             hud = false;

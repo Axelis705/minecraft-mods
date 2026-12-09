@@ -68,6 +68,19 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
 
     // ------------------------------------------------------------------ lo que se puede preguntar
 
+    /**
+     * true: este jefe usa la barra del estilo Axelis ({@code combat/client/BarraJefe}: nombre en letra Negra, diamantes, marcas de
+     * fase) en vez de la de Minecraft, y los títulos de sus fases salen con ese estilo. Para los jefes de los mods nuevos.
+     */
+    public boolean barraAxelis() {
+        return false;
+    }
+
+    /** Las fases (para el cliente). */
+    public List<Fase> listaFases() {
+        return fases();
+    }
+
     /** Número de fase (0, 1, 2...), igual en el servidor y en el cliente. */
     public int fase() {
         return entityData.get(FASE);
@@ -289,7 +302,11 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
         for (Player p : level().players()) {
             if (p instanceof ServerPlayer sp && sp.distanceTo(this) < 40) {
                 if (f.titulo != null) {
-                    Fx.title(sp, f.titulo, f.subtitulo == null ? Component.empty() : f.subtitulo, f.colorTitulo);
+                    if (barraAxelis()) {
+                        Fx.titleAxelis(sp, f.titulo, f.subtitulo == null ? Component.empty() : f.subtitulo, f.colorTitulo);
+                    } else {
+                        Fx.title(sp, f.titulo, f.subtitulo == null ? Component.empty() : f.subtitulo, f.colorTitulo);
+                    }
                 }
                 Fx.shake(sp, 0.9F, 30);
                 Fx.flash(sp, 0x50000000 | (f.colorTitulo & 0xFFFFFF), 12);
@@ -336,7 +353,9 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
     @Override
     public void startSeenByPlayer(ServerPlayer p) {
         super.startSeenByPlayer(p);
-        barra.addPlayer(p);
+        if (!barraAxelis()) {
+            barra.addPlayer(p);
+        }
     }
 
     @Override

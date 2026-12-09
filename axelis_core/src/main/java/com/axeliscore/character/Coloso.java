@@ -119,16 +119,25 @@ public class Coloso extends Jefe {
             });
 
     private static final List<Fase> FASES = List.of(
-            new Fase(1F).color(BossEvent.BossBarColor.PURPLE).musica("axelis_core:musica.coloso_1")
+            new Fase(1F).color(BossEvent.BossBarColor.PURPLE).nombre(Component.translatable("axelis_core.coloso.nombre1"))
+                    .musica("axelis_core:musica.coloso_1")
                     .ataque(MARTILLAZO).ataque(BARRIDO).ataque(PISOTON).ataque(RUGIDO),
-            new Fase(0.6F).color(BossEvent.BossBarColor.RED).titulo(Component.translatable("axelis_core.coloso.fase2"), 0xFF5A4A)
+            new Fase(0.6F).color(BossEvent.BossBarColor.RED).nombre(Component.translatable("axelis_core.coloso.nombre2"))
+                    .titulo(Component.translatable("axelis_core.coloso.fase2"), 0xFF5A4A)
                     .subtitulo(Component.translatable("axelis_core.coloso.fase2_sub")).entrada("phase", PHASE_LEN).dano(1.2F).rapidez(1.2F)
                     .aspecto(1).musica("axelis_core:musica.coloso_2")
                     .ataque(MARTILLAZO).ataque(BARRIDO).ataque(PISOTON).ataque(RUGIDO).ataque(LLUVIA).ataque(FRAGMENTOS).ataque(CRISTAL),
-            new Fase(0.3F).color(BossEvent.BossBarColor.BLUE).titulo(Component.translatable("axelis_core.coloso.fase3"), 0x8FE3FF)
+            new Fase(0.3F).color(BossEvent.BossBarColor.BLUE).nombre(Component.translatable("axelis_core.coloso.nombre3"))
+                    .titulo(Component.translatable("axelis_core.coloso.fase3"), 0x8FE3FF)
                     .subtitulo(Component.translatable("axelis_core.coloso.fase3_sub")).entrada("phase", PHASE_LEN).dano(1.35F).rapidez(1.45F)
                     .caminar(1.15F).aspecto(2).musica("axelis_core:musica.coloso_3")
                     .ataque(MARTILLAZO).ataque(BARRIDO).ataque(ONDA).ataque(LLUVIA).ataque(ESCARCHA).ataque(CRISTAL));
+
+    /** El jefe de muestra usa la barra y los títulos del estilo Axelis (es la receta para los jefes de los mods nuevos). */
+    @Override
+    public boolean barraAxelis() {
+        return true;
+    }
 
     public Coloso(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
