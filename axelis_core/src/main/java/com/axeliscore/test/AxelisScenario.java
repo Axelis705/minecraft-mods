@@ -391,7 +391,7 @@ final class AxelisScenario {
         // la ventana de ajustes del Core (tecla F8)
         t.photo("17_ajustes", 900, () -> com.axeliscore.ui.ScreenRegistry.open(com.axeliscore.ui.AjustesScreen.ID));
         t.add("axelis: ajustes", 300, () -> {
-            t.check(net.minecraft.client.Minecraft.getInstance().screen instanceof com.axeliscore.ui.AjustesScreen, "se abre la ventana de ajustes");
+            t.check(Screens.current() instanceof com.axeliscore.ui.AjustesScreen, "se abre la ventana de ajustes");
             Screens.close();
         });
         t.add("axelis: fin", 300, () -> {
