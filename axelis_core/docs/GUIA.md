@@ -383,6 +383,25 @@ debe ser la MISMA postura con la que empieza `awaken` (ver `Coloso.axAnimate`). 
 estructuras o pruebas) y `despertarAhora()` lo despierta con todo. Comandos de prueba: `/axeliscore combate jefe dormido` y
 `/axeliscore combate despertar`. Se guarda con el mundo.
 
+**Daño proporcional** (Core 2.0, `combat/Proporcional`): para que el jefe sea un reto aunque el jugador traiga armadura exagerada
+o miles de corazones de otros mods. En el jefe: `@Override public Proporcional proporcional() { return REGLA; }` con
+`static final Proporcional REGLA = new Proporcional();`. El daño de cada ataque (el número de siempre) se lee como una parte de la
+vida del jugador (14 de 20 = 70 %); el equipo la baja, pero con tope (lo mejor posible deja el 30 % del golpe) y **nunca quita menos
+que eso**, tenga 20 de vida o un millón. Con equipo normal se siente casi igual; solo es un piso. Solo cuentan armadura y dureza
+(no encantamientos ni pociones); el escudo y esquivar siguen sirviendo. Y al revés: un solo golpe no le quita al jefe más del 10 %
+de su vida (`maxGolpe`), así una espada de otro mod no lo mata de un golpe. Todo se ajusta (`tope`, `proteccion(...)`, `maxGolpe`).
+Funciona con todo el daño que pasa por `Combate.danar` (avisos y proyectiles del jefe). El Coloso lo usa.
+
+**Muerte completa:** Minecraft borra a la criatura 1 segundo después de morir. Si la animación `death` del jefe dura más, devolver su
+duración en `ticksMuerte()` (el Coloso: 64). Con animación de morir, el rojo de "herido" solo dura el primer medio segundo.
+
+**Diálogos del estilo:** `Dialogs.show(..., Dialogs.THEME_AXELIS, respuesta)`: una franja de cristal abajo (no tapa el mundo), nombre
+en letra Negra, texto escribiéndose; clic, Espacio o Enter para seguir y 1, 2, 3... para responder. El **rastreador**, las **marcas
+sobre los NPC** y el **diario** salen con el estilo cuando el NPC tiene `tema(Theme.AXELIS)`.
+
+**Tamaño de la interfaz:** al abrir el juego el Core lo pone en 3 (para eso están hechas las interfaces). Se cambia en la
+configuración del Core: `escala_interfaz` (0 = no tocar).
+
 ### El Coloso de cristal: la receta de un jefe que se ve bien
 
 El jefe de muestra es **lo que hay que igualar** en cada jefe nuevo. Todo sale de un solo archivo, `herramientas/coloso.py` (modelo,

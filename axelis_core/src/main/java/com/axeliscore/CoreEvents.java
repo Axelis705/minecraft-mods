@@ -88,7 +88,7 @@ public final class CoreEvents {
         }
         float a = e.getAmount(), b = a;
         if (ent instanceof com.axeliscore.combat.Jefe j) {
-            b = j.alRecibirDano(b);
+            b = j.alRecibirDano(e.getSource(), b);
         }
         b = com.axeliscore.combat.Estados.alRecibirDano(ent, b);
         if (b != a) {

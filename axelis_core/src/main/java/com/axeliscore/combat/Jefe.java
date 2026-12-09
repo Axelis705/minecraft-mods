@@ -76,6 +76,34 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
         return null;
     }
 
+    /**
+     * Para que el daño de este jefe sea PROPORCIONAL (ver {@link Proporcional}): quita como mínimo una parte de la vida del jugador
+     * según su equipo, y un solo golpe no le quita al jefe más de una parte de la suya. Con {@code null} (lo normal) el daño es el de
+     * Minecraft de siempre. Mejor una constante {@code static final}.
+     */
+    public Proporcional proporcional() {
+        return null;
+    }
+
+    /** Cuántos ticks tarda en desaparecer al morir (20 = lo de Minecraft). Si su animación "death" dura más, devolver aquí su duración. */
+    protected int ticksMuerte() {
+        return 20;
+    }
+
+    @Override
+    protected void tickDeath() {
+        int dura = ticksMuerte();
+        if (dura <= 20) {
+            super.tickDeath();
+            return;
+        }
+        ++this.deathTime;
+        if (this.deathTime >= dura && !level().isClientSide() && !isRemoved()) {
+            level().broadcastEntityEvent(this, (byte) 60);
+            remove(RemovalReason.KILLED);
+        }
+    }
+
     /** ¿Está dormido? (no camina, no ataca, no recibe daño y no tiene barra). */
     public boolean dormido() {
         return entityData.get(DORMIDO);
@@ -413,6 +441,18 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
             return 0.25F;
         }
         return s == Estados.CONGELADO ? 0.5F : 1F;
+    }
+
+    /** (Lo llama el Core al recibir daño) mientras entra a una fase no recibe daño. */
+    public float alRecibirDano(net.minecraft.world.damagesource.DamageSource src, float amount) {
+        amount = alRecibirDano(amount);
+        Proporcional r = proporcional();
+        if (r != null && r.maxGolpe > 0F && amount > 0F && src != null
+                && !src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            // un solo golpe no le quita más de una parte de su vida (el /kill y el vacío sí lo matan)
+            amount = Math.min(amount, getMaxHealth() * r.maxGolpe);
+        }
+        return amount;
     }
 
     /** (Lo llama el Core al recibir daño) mientras entra a una fase no recibe daño. */

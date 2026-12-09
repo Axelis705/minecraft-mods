@@ -153,7 +153,8 @@ public abstract class GeoEntityRenderer<T extends Entity & Animated> extends Ent
         s.offHand = ItemStack.EMPTY;
         if (e instanceof LivingEntity le) {
             s.bodyYaw = Mth.rotLerp(pt, le.yBodyRotO, le.yBodyRot);
-            boolean hurt = le.hurtTime > 0 || le.deathTime > 0;
+            // rojo al recibir daño y al morir; si tiene animación de morir (puede ser larga), solo el primer medio segundo
+            boolean hurt = le.hurtTime > 0 || le.deathTime > 0 && (le.deathTime < 10 || h.clip("death") == null);
             s.overlay = OverlayTexture.pack(OverlayTexture.u(0F), OverlayTexture.v(hurt));
             if (le.deathTime > 0 && h.clip("death") == null) {
                 float f = (le.deathTime + pt - 1F) / 20F * 1.6F;

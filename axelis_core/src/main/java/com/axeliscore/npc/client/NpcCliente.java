@@ -212,6 +212,29 @@ public final class NpcCliente {
             }
             float k = Mth.clamp(1.6F - p[2] / 16F, 0.55F, 1.3F);
             var f = Ui.font();
+            if (d.tema().axelis) {
+                // estilo Axelis: nombre en letra Fina con contorno (sin caja) y la marca en letra Negra dorada con un diamante debajo
+                if (nombre) {
+                    Component c = com.axeliscore.ui.Axelis.fina(d.nombre().getString());
+                    g.push();
+                    g.translate(p[0], p[1], 0);
+                    g.scale(k, k, 1);
+                    com.axeliscore.ui.Axelis.contorno(g, c, -f.width(c) / 2, 0, com.axeliscore.ui.Axelis.BLANCO, 1F);
+                    g.pop();
+                }
+                if (m > 0) {
+                    int col = m == 2 ? com.axeliscore.ui.Axelis.VERDE : com.axeliscore.ui.Axelis.ORO;
+                    float bob = (float) Math.sin((ms + n.getId() * 137L) / 260.0) * 2F;
+                    Component c = com.axeliscore.ui.Axelis.negra(m == 2 ? "?" : "!");
+                    g.push();
+                    g.translate(p[0], p[1] - (nombre ? 9 * k : 0) - 4 + bob, 0);
+                    g.scale(k * 1.5F, k * 1.5F, 1);
+                    com.axeliscore.ui.Axelis.contorno(g, c, -f.width(c) / 2, -13, col, 1F);
+                    com.axeliscore.ui.Axelis.diamante(g, 0, 0, 1, col, 1F);
+                    g.pop();
+                }
+                continue;
+            }
             if (nombre) {
                 String s = d.nombre().getString();
                 int tw = f.width(s);
@@ -247,6 +270,15 @@ public final class NpcCliente {
         if (e != Misiones.Estado.ACTIVA && e != Misiones.Estado.LISTA) {
             return;
         }
+        if (axelisDe(m)) {
+            com.axeliscore.ui.Axelis.entrar();
+            try {
+                rastreadorAxelis(g, w, h, m, e);
+            } finally {
+                com.axeliscore.ui.Axelis.salir();
+            }
+            return;
+        }
         var f = Ui.font();
         int[] prog = progreso(m.id);
         List<Objetivo> objs = m.objetivos();
@@ -274,6 +306,56 @@ public final class NpcCliente {
             Component c = d == null ? Component.translatable("axelis_core.mision.lista")
                     : Component.translatable("axelis_core.mision.vuelve", d.nombre());
             g.drawString(f, Ui.fit("» " + c.getString(), ancho - 8), x + 4, yy, 0xFF7CFC9A, true);
+        }
+    }
+
+    /** ¿Esta misión va con el estilo Axelis? (su NPC tiene ese tema o, si no tiene NPC, su mod lo pidió). */
+    public static boolean axelisDe(Mision m) {
+        NpcDef d = m.npc().isEmpty() ? null : NpcDef.porId(m.npc());
+        if (d != null) {
+            return d.tema().axelis;
+        }
+        int i = m.id.indexOf(':');
+        return i > 0 && AxelisCore.esAxelis(m.id.substring(0, i));
+    }
+
+    /** El rastreador con el estilo Axelis: cristal ahumado, título en etiqueta dorada, un diamante por objetivo (lleno = hecho). */
+    private static void rastreadorAxelis(G g, int w, int h, Mision m, Misiones.Estado e) {
+        int[] prog = progreso(m.id);
+        List<Objetivo> objs = m.objetivos();
+        boolean vuelve = e == Misiones.Estado.LISTA && !m.npc().isEmpty();
+        int ancho = Math.min(150, w * 2 / 5);
+        int alto = 18 + objs.size() * 10 + (vuelve ? 12 : 0) + 3;
+        int x = w - ancho - 8, y = Math.max(56, h / 4);
+        g.fill(x, y, x + ancho, y + alto, Ui.alpha(com.axeliscore.ui.Axelis.TINTA, 0.62F));
+        com.axeliscore.ui.Axelis.guia(g, x, x + ancho, y, 1F, true);
+        com.axeliscore.ui.Axelis.diamante(g, x + 7, y + 8, 2, m.rareza().light | 0xFF000000, 1F);
+        com.axeliscore.ui.Axelis.texto(g, Ui.fit(m.titulo().getString(), ancho - 20), x + 14, y + 5, com.axeliscore.ui.Axelis.ORO);
+        int yy = y + 18;
+        for (int i = 0; i < objs.size(); i++) {
+            Objetivo o = objs.get(i);
+            int v = i < prog.length ? prog[i] : 0;
+            boolean hecho = v >= o.cantidad;
+            String cuenta = o.cantidad > 1 ? Math.min(v, o.cantidad) + "/" + o.cantidad : "";
+            int cw = cuenta.isEmpty() ? 0 : com.axeliscore.ui.Axelis.ancho(cuenta) + 6;
+            if (hecho) {
+                com.axeliscore.ui.Axelis.diamante(g, x + 7, yy + 3, 2, com.axeliscore.ui.Axelis.VERDE, 1F);
+            } else {
+                com.axeliscore.ui.Axelis.diamanteHueco(g, x + 7, yy + 3, 2, com.axeliscore.ui.Axelis.GRIS, 1F);
+            }
+            com.axeliscore.ui.Axelis.texto(g, Ui.fit(o.descripcion().getString(), ancho - 20 - cw), x + 14, yy,
+                    hecho ? com.axeliscore.ui.Axelis.GRIS : com.axeliscore.ui.Axelis.BLANCO);
+            if (!cuenta.isEmpty()) {
+                com.axeliscore.ui.Axelis.textoDer(g, cuenta, x + ancho - 5, yy, hecho ? com.axeliscore.ui.Axelis.VERDE : com.axeliscore.ui.Axelis.ORO);
+            }
+            yy += 10;
+        }
+        if (vuelve) {
+            NpcDef d = NpcDef.porId(m.npc());
+            Component c = d == null ? Component.translatable("axelis_core.mision.lista")
+                    : Component.translatable("axelis_core.mision.vuelve", d.nombre());
+            com.axeliscore.ui.Axelis.guia(g, x + 5, x + ancho - 5, yy, 0.6F, false);
+            com.axeliscore.ui.Axelis.texto(g, Ui.fit(c.getString(), ancho - 12), x + 6, yy + 3, com.axeliscore.ui.Axelis.VERDE);
         }
     }
 }

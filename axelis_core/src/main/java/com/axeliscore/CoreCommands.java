@@ -250,6 +250,11 @@ public final class CoreCommands {
                 case "aviso" -> com.axeliscore.fx.Fx.toast(p, new ItemStack(Items.TROPICAL_FISH), Component.literal("¡Pez nuevo!"),
                         Component.literal("Pez tropical · 31 cm"), 0x7FF0E0);
                 case "demo" -> com.axeliscore.ui.CoreScreens.open(p, AxelisCore.MODID + ":demo");
+                case "dialogo_axelis" -> com.axeliscore.ui.Dialogs.show(p, Component.translatable("axelis_core.persona.nilo"),
+                        com.axeliscore.plat.Ids.core("textures/entity/persona/nilo.png"),
+                        Component.translatable("axelis_core.dialog.muestra"),
+                        List.of(Component.translatable("axelis_core.dialog.si"), Component.translatable("axelis_core.dialog.no")),
+                        com.axeliscore.ui.Dialogs.THEME_AXELIS, choice -> AxelisCore.LOGGER.info("AXCORE_DIALOGO respuesta={}", choice));
                 case "dialogo" -> com.axeliscore.ui.Dialogs.show(p, Component.translatable("axelis_core.persona.nilo"),
                         com.axeliscore.plat.Ids.core("textures/entity/persona/nilo.png"),
                         Component.translatable("axelis_core.dialog.muestra"),

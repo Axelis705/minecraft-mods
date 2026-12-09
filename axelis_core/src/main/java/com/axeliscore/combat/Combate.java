@@ -64,7 +64,42 @@ public final class Combate {
 
     /** Daño de un ataque (con los estados del que lo recibe, como marcado, ya contados por el Core). Devuelve true si le hizo daño. */
     public static boolean danar(LivingEntity e, DamageSource src, float cantidad) {
+        if (e instanceof Player p && src.getEntity() instanceof Jefe j && j.proporcional() != null && !e.level().isClientSide()) {
+            return proporcional(p, src, cantidad, j.proporcional());
+        }
         return Plat.hurt(e, src, cantidad);
+    }
+
+    /**
+     * El golpe de un jefe con daño proporcional ({@link Proporcional}): primero el golpe normal (sonido, empujón, escudo, armadura) y,
+     * si con eso el jugador perdió menos de lo que marca la regla para su vida y su equipo, se le quita lo que falta.
+     */
+    private static boolean proporcional(Player p, DamageSource src, float base, Proporcional r) {
+        float antes = p.getHealth() + p.getAbsorptionAmount();
+        float piso = Math.max(p.getMaxHealth(), antes)
+                * r.parte(base, p.getArmorValue(), (float) p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS));
+        if (!Plat.hurt(p, src, base) || !p.isAlive()) {
+            return false; // no entró (escudo, invulnerable, otro mod lo canceló) o ya lo mató
+        }
+        float falta = piso - (antes - (p.getHealth() + p.getAbsorptionAmount()));
+        if (falta <= 0.01F) {
+            return true;
+        }
+        // lo que falta: primero los corazones dorados, luego la vida
+        float dorados = p.getAbsorptionAmount(), usa = Math.min(dorados, falta);
+        if (usa > 0) {
+            p.setAbsorptionAmount(dorados - usa);
+            falta -= usa;
+        }
+        if (falta >= p.getHealth()) {
+            // lo mata: con un golpe de verdad, para que salgan el tótem, el mensaje de muerte y lo demás
+            p.setHealth(0.5F);
+            Plat.sinInvulnerable(p);
+            Plat.hurt(p, src, 1.0e9F);
+        } else if (falta > 0) {
+            p.setHealth(p.getHealth() - falta);
+        }
+        return true;
     }
 
     /** Empuja desde un punto (horizontal {@code fuerza}, hacia arriba {@code arriba}). */

@@ -7,6 +7,7 @@ import com.axeliscore.combat.Aviso;
 import com.axeliscore.combat.Combate;
 import com.axeliscore.combat.CoreProyectiles;
 import com.axeliscore.combat.Despertar;
+import com.axeliscore.combat.Proporcional;
 import com.axeliscore.combat.Estados;
 import com.axeliscore.combat.Fase;
 import com.axeliscore.combat.Jefe;
@@ -151,6 +152,20 @@ public class Coloso extends Jefe {
     @Override
     protected Despertar despertar() {
         return DESPERTAR;
+    }
+
+    /** Daño proporcional: sigue siendo un reto con armaduras y vidas exageradas de otros mods, y no muere de un solo golpe. */
+    private static final Proporcional PROPORCIONAL = new Proporcional();
+
+    @Override
+    public Proporcional proporcional() {
+        return PROPORCIONAL;
+    }
+
+    /** Su animación de morir dura 3 segundos: no desaparece hasta que termina de caer. */
+    @Override
+    protected int ticksMuerte() {
+        return 64;
     }
 
     public Coloso(EntityType<? extends PathfinderMob> type, Level level) {

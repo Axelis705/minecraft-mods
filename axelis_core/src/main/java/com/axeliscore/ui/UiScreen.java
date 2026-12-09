@@ -16,7 +16,7 @@ public abstract class UiScreen extends CoreScreen {
     protected Theme theme;
     /** Solo para las pruebas automáticas: si no es null, la pantalla hace como si el mouse estuviera ahí. */
     public static int[] fakeMouse;
-    protected final int pw, ph;
+    protected int pw, ph;
     protected int px, py;
     protected final List<Widget> widgets = new ArrayList<>();
     private long opened = -1, last;
@@ -33,6 +33,8 @@ public abstract class UiScreen extends CoreScreen {
     protected int cabecera = 21;
     /** Solo en el estilo Axelis: false = la cabecera no lleva el logo ni el título (la pantalla dibuja ahí lo suyo, como la de los NPC). */
     protected boolean tituloEnCabecera = true;
+    /** Solo en el estilo Axelis: false = sin el velo ligero sobre el mundo (para franjas chicas, como los diálogos). */
+    protected boolean velo = true;
 
     protected UiScreen(Component title, int pw, int ph, Theme theme) {
         super(title);
@@ -44,13 +46,21 @@ public abstract class UiScreen extends CoreScreen {
     @Override
     protected void init() {
         super.init();
-        px = (width - pw) / 2;
-        py = (height - ph) / 2;
+        colocar();
         widgets.clear();
         build();
         if (opened < 0) {
             opened = System.currentTimeMillis();
         }
+    }
+
+    /**
+     * Dónde va el panel (se llama al abrir y al cambiar el tamaño de la ventana, antes de {@link #build}). Lo normal: al centro. Una
+     * pantalla puede cambiar aquí {@code px, py} (y {@code pw, ph}), por ejemplo para pegarse abajo como los diálogos del estilo Axelis.
+     */
+    protected void colocar() {
+        px = (width - pw) / 2;
+        py = (height - ph) / 2;
     }
 
     /** Agrega los componentes (se llama al abrir y al cambiar el tamaño de la ventana). */
@@ -110,7 +120,9 @@ public abstract class UiScreen extends CoreScreen {
         float dt = last == 0 ? 0 : Math.min(0.1F, (now - last) / 1000F);
         last = now;
         time += dt;
-        if (panelPrincipal && theme.axelis) {
+        if (panelPrincipal && theme.axelis && !velo) {
+            // nada: el mundo se ve tal cual
+        } else if (panelPrincipal && theme.axelis) {
             // el mundo se queda a la vista: solo un velo ligero (no el fondo oscuro de Minecraft)
             g.fill(0, 0, width, height, Ui.alpha(0xFF080810, 0.22F * Math.min(1F, openTime() / 0.15F)));
         } else if (panelPrincipal) {

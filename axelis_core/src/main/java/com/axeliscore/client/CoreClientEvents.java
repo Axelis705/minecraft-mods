@@ -35,6 +35,7 @@ public final class CoreClientEvents {
      * con el dibujo de la interfaz, y en 1.20.1 con la interfaz escondida (F1) los efectos dejaban de salir.
      */
     static void tickCliente() {
+        EscalaInterfaz.tick();
         com.axeliscore.fx.client.EfectosCliente.tick();
         com.axeliscore.combat.client.MusicaJefe.tick();
         com.axeliscore.fx.client.Brillos.tick();
