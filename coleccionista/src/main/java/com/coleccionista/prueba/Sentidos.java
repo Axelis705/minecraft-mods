@@ -2564,15 +2564,14 @@ public final class Sentidos {
     }
 
     /**
-     * Para probar: esa pieza, parada en la placa del recibidor, y los demás de su equipo frente a la palanca (a 3 bloques: la cadena
-     * alcanza; si se quedaran lejos, la cadena la jalaría fuera de la placa).
+     * Para probar: esa pieza, parada en la placa del recibidor, y los demás de su equipo a dos bloques de ella (junto a la palanca: la
+     * alcanzan, y la cadena también; si se quedaran lejos, la cadena la jalaría fuera de la placa).
      */
     public static boolean aLaPlaca(MinecraftServer s, Pieza p) {
         Equipo eq = equipoDe(p.id);
         BlockPos b = eq == null ? null : Complejo.pos(s, eq.pre() + "placa");
-        BlockPos q = eq == null ? null : Complejo.pos(s, eq.pre() + "palancaA");
         Entity e = ent(s, p.id);
-        if (b == null || q == null || e == null || fase != Fase.JUEGO) {
+        if (b == null || e == null || fase != Fase.JUEGO) {
             return false;
         }
         for (UUID id : eq.ids) {
@@ -2580,12 +2579,13 @@ public final class Sentidos {
             if (x == null) {
                 continue;
             }
-            // la palanca está en el muro de enfrente (al sur): los demás, parados justo antes de ella
-            double px = x == e ? b.getX() + 0.5 : q.getX() + 0.5, py = b.getY(), pz = x == e ? b.getZ() + 0.5 : q.getZ() - 0.3;
+            // la palanca está tres bloques al oeste de la placa: los demás, parados entre las dos (a dos de la placa), mirándola
+            double px = x == e ? b.getX() + 0.5 : b.getX() - 1.5, py = b.getY(), pz = b.getZ() + 0.5;
+            float yaw = x == e ? 90F : -90F;
             if (x instanceof ServerPlayer sp) {
-                sp.teleportTo(s.overworld(), px, py, pz, sp.getYRot(), sp.getXRot());
+                sp.teleportTo(s.overworld(), px, py, pz, yaw, 10F);
             } else {
-                x.moveTo(px, py, pz);
+                x.moveTo(px, py, pz, yaw, 0F);
             }
             x.setDeltaMovement(Vec3.ZERO);
         }

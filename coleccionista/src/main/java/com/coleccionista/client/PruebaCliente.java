@@ -78,24 +78,31 @@ final class PruebaCliente {
             t.cmd("time set 6000");
             t.cmd("gamemode adventure @a");
             CiegasCliente.verConVenda = true;
-            t.cmd("evento probar venda");
+            t.cmd("evento probar venda " + yo());
             // mirando al norte (el mapa queda lejos, atrás de mí)
             t.lookFrom(0.5, G, 8.5, 0.5, G + 1.62, -10);
             Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_FRONT);
         });
+        t.add("papeles: cuerpo derecho", 200, PruebaCliente::cuerpoDerecho);
         foto(t, "p_venda", 1200, () -> {
         });
         foto(t, "p_venda_atras", 1200, () -> Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK));
         foto(t, "p_cinta", 1200, () -> {
-            t.cmd("evento probar cinta");
+            t.cmd("evento probar cinta " + yo());
             Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_FRONT);
         });
-        foto(t, "p_esposas", 1500, () -> t.cmd("evento probar esposas"));
+        foto(t, "p_esposas", 1500, () -> t.cmd("evento probar esposas " + yo()));
         foto(t, "p_esposas_linterna", 1500, () -> t.cmd("item replace entity " + yo() + " weapon.mainhand with coleccionista:linterna"));
+        foto(t, "p_esposas_linterna_atras", 1200, () -> Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK));
+        // sin esposas, con la linterna: el brazo derecho apunta al frente
+        foto(t, "p_linterna", 1500, () -> {
+            t.cmd("evento probar nada " + yo());
+            Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+        });
         foto(t, "p_linterna_atras", 1200, () -> Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK));
         foto(t, "p_linterna_primera", 1200, () -> Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON));
         t.add("papeles: fin", 600, () -> {
-            t.cmd("evento probar nada");
+            t.cmd("evento probar nada " + yo());
             CiegasCliente.verConVenda = false;
             t.cmd("item replace entity " + yo() + " weapon.mainhand with air");
             t.cmd("time set 18000");
@@ -540,20 +547,30 @@ final class PruebaCliente {
         // el recibidor en primera persona (entrando): la placa al fondo, la palanca y la reja en el muro de la derecha
         foto(t, "c1_62_recibidor", 1500, () -> mirarLocal(t, 37.5, 1, 114.4, 41.5, 1.5, 118.5));
         // yo con la linterna, de frente (las manos juntas con las esposas, apuntando al frente) y de espaldas (el haz cruzando el cuarto)
-        foto(t, "c1_62a_esposas_linterna", 1500, () -> {
+        t.add("de frente", 600, () -> {
             Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_FRONT);
             mirarLocal(t, 35.5, 1, 116.5, 44, 2.6, 116.5);
+        });
+        t.add("cuerpo derecho", 100, PruebaCliente::cuerpoDerecho);
+        foto(t, "c1_62a_esposas_linterna", 1200, () -> {
         });
         t.add("primera persona", 300, () -> Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON));
         // la palanca sola no abre: se regresa
         t.add("palanca sola", 2600, () -> t.cmd("evento sentidos palanca " + yo() + " -1"));
         t.add("sigue cerrada", 100, () -> t.check("oscuro.0".equals(SentidosCliente.miDato("hud")), "la palanca sola no abre la reja ("
                 + SentidosCliente.miDato("hud") + ")"));
-        // uno en la placa (yo) y el otro frente a la palanca: se abre. Desde la placa miro hacia la palanca (tercera persona, de espaldas)
-        t.add("a la placa", 800, () -> t.cmd("evento sentidos placa " + yo()));
-        foto(t, "c1_62a4_placa_palanca", 1200, () -> {
+        // uno en la placa (mi compañero) y el otro junto a la palanca (yo, viéndolo; tercera persona, de espaldas): se abre
+        t.add("a la placa", 800, () -> {
+            String c = SentidosCliente.companero();
+            t.check(c != null, "sé quién es mi compañero (" + c + ")");
+            t.cmd("evento sentidos placa " + (c == null ? yo() : c));
+        });
+        t.add("hacia la placa", 500, () -> {
             Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK);
-            t.cmd("execute as " + yo() + " at @s run tp @s ~ ~ ~ 100 22");
+            t.cmd("execute as " + yo() + " at @s run tp @s ~ ~ ~ -90 22");
+        });
+        t.add("cuerpo derecho (placa)", 100, PruebaCliente::cuerpoDerecho);
+        foto(t, "c1_62a4_placa_palanca", 1000, () -> {
         });
         t.add("placa y palanca", 1200, () -> {
             Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON);
@@ -1358,6 +1375,18 @@ final class PruebaCliente {
     }
 
     /** Mira (sentado en el círculo) hacia un punto. */
+    /**
+     * (Para las fotos) el cuerpo viendo hacia donde ve la cabeza: después de un tp, Minecraft deja el cuerpo hasta 50 grados girado (y con
+     * él los brazos y lo que traigan), y la cámara de tercera persona sigue a la cabeza.
+     */
+    private static void cuerpoDerecho() {
+        var p = Minecraft.getInstance().player;
+        if (p != null) {
+            p.yBodyRot = p.getYRot();
+            p.yBodyRotO = p.getYRot();
+        }
+    }
+
     /** Como lookFrom, pero en las medidas del circuito de mi equipo (x, y, z locales: el piso en y = 1). */
     private static void mirarLocal(ClientTest.Script t, double x, double y, double z, double tx, double ty, double tz) {
         net.minecraft.core.BlockPos o = origen;
