@@ -170,5 +170,11 @@
   "axelis_core.coloso.nombre1": "Guardián",
   "axelis_core.coloso.nombre2": "Cristales",
   "axelis_core.coloso.nombre3": "Furia",
-  "axelis_core.coloso.lema": "El guardián despierta"
+  "axelis_core.coloso.lema": "El guardián despierta",
+  "npc.axelis_core.lu": "Lu",
+  "npc.axelis_core.lu.hola1": "¡Hola, %s! Estoy dibujando un mapa de todo esto. ¿Has visto algo raro por ahí?",
+  "npc.axelis_core.lu.hola2": "Si encuentras ruinas, cuéntame. Las apunto en mi cuaderno.",
+  "npc.axelis_core.nilo": "Nilo",
+  "npc.axelis_core.nilo.hola1": "Buenas, %s. Hoy el lago está tranquilo, buen día para pescar.",
+  "npc.axelis_core.nilo.hola2": "Cuarenta años pescando aquí y todavía me sorprende lo que sale."
 }

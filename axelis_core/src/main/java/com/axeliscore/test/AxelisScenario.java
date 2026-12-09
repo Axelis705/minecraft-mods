@@ -134,6 +134,24 @@ final class AxelisScenario {
         t.photo("9_cara_sorprendido", 1100, () -> emocion("sorprendido"));
         t.photo("9_cara_triste", 1100, () -> emocion("triste"));
         t.photo("9_cara_pensativo", 1100, () -> emocion("pensativo"));
+        // los cuatro personajes de muestra juntos y un gesto con el cuerpo (encogerse de hombros)
+        t.add("axelis: los cuatro personajes", 1500, () -> {
+            emocion("");
+            for (String[] q : new String[][] {{"lu", "-1.3"}, {"nilo", "2.3"}, {"iker", "4.1"}}) {
+                t.cmd("execute positioned " + q[1] + " -60 4.5 run axeliscore npc poner axelis_core:" + q[0]);
+            }
+        });
+        t.photo("9_personajes", 1500, () -> {
+            t.cmd("execute as @e[type=axelis_core:npc] run data merge entity @s {NoAI:1b}");
+            t.cmd("execute as @e[type=axelis_core:npc] at @s run tp @s ~ ~ ~ 180 0");
+            t.lookFrom(1.4, G, 0.4, 1.4, G + 2.3, 4.5);
+        });
+        t.photo("9_gesto", 700, () -> t.cmd("axeliscore probar shrug"));
+        t.add("axelis: quitar los otros personajes", 400, () -> {
+            for (String q : new String[] {"lu", "nilo", "iker"}) {
+                t.cmd("kill @e[type=axelis_core:npc,nbt={AxNpc:\"axelis_core:" + q + "\"}]");
+            }
+        });
         t.add("axelis: cara normal", 500, () -> {
             emocion("");
             t.cmd("execute as @e[type=axelis_core:npc] run data merge entity @s {NoAI:0b}");

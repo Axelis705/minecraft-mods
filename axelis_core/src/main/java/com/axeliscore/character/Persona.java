@@ -210,6 +210,27 @@ public class Persona extends CoreMob {
         }
     }
 
+    /**
+     * Además de la cara, el cuerpo acompaña a la emoción con su gesto (los personajes de modelo propio tienen esos gestos; a los de
+     * forma de jugador solo les cambia lo que ya tenían: triste y pensar).
+     */
+    @Override
+    public void emocion(String e) {
+        super.emocion(e);
+        if (level().isClientSide() || e == null) {
+            return;
+        }
+        switch (e) {
+            case "enojado" -> playAction("angry");
+            case "sorprendido" -> playAction("surprised");
+            case "asustado" -> playAction("scared", 60);
+            case "triste" -> playAction("sad", 60);
+            case "pensativo" -> playAction("think", 60);
+            default -> {
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ la cara que actúa (personajes con modelo propio)
 
     /** Una cara: qué boca, cuánto giran y suben las cejas, cuánto se cierra el párpado, hacia dónde va la pupila y si hay rubor. */

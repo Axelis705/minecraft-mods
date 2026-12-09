@@ -22,7 +22,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from geo import Creature  # noqa: E402
+from geo import Anim, Creature  # noqa: E402
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "resources", "assets", "axelis_core")
 
@@ -32,7 +32,13 @@ MARA = dict(nombre="mara", piel=(236, 188, 152), pelo=(134, 66, 40), peinado="co
 IKER = dict(nombre="iker", piel=(200, 146, 108), pelo=(46, 36, 32), peinado="corto", barba=True, ojos=(96, 72, 50),
             camisa=(206, 180, 132), mangas="largas", chaqueta=(98, 74, 54), pantalon=(64, 78, 104), zapatos=(44, 36, 32),
             cinturon=(40, 32, 28), bufanda=(176, 64, 54))
-PERSONAJES = (MARA, IKER)
+LU = dict(nombre="lu", piel=(246, 214, 186), pelo=(34, 30, 44), peinado="largo", ojos=(104, 86, 170), lentes=(40, 40, 52),
+          camisa=(142, 104, 190), mangas="largas", pantalon=(60, 56, 78), falda=(78, 66, 120), zapatos=(48, 40, 58), botas=True,
+          mochila=(206, 150, 70))
+NILO = dict(nombre="nilo", piel=(214, 164, 128), pelo=(206, 204, 198), peinado="corto", barba=True, ojos=(70, 110, 150),
+            camisa=(232, 226, 210), mangas="largas", chaqueta=(222, 184, 70), pantalon=(74, 84, 92), zapatos=(52, 58, 60), botas=True,
+            sombrero=(196, 160, 96), cinturon=(60, 44, 34))
+PERSONAJES = (MARA, IKER, LU, NILO)
 
 # Caras de muestra para las hojas de prueba (en el juego las arma character/Personaje con los mismos números):
 # boca, cejas (giro, subir), párpado (0 abierto .. 1 cerrado), pupila (corrimiento), rubor
@@ -159,9 +165,20 @@ def personaje(p, emocion=None, salida=None):
             return osc(base, 0.45)                                              # suela
         return cla(base, 0.12) if face == "top" else base
     par("shin", -3.8, 0, -2.9, 3.8, 1.8, 4.9, zapato)
+    if p.get("botas"):
+        par("shin", -3.75, 1.5, -1.85, 3.7, 3, 3.7, liso(p["zapatos"]))                     # caña de la bota
+        par("shin", -3.85, 4.2, -1.95, 3.9, 0.7, 3.9, liso(cla(p["zapatos"], 0.14)))
     # ---- cadera y torso (la cintura es más angosta que los hombros)
     caja("body", -3.8, 11, -2, 7.6, 3.2, 4, pant)
     caja("body", -3.6, 14, -1.9, 7.2, 4, 3.8, tela(p["camisa"], 5))
+    if p.get("falda"):
+        caja("body", -4.3, 6.6, -2.5, 8.6, 5.4, 5, tela(p["falda"], 18))
+        caja("body", -4.5, 6.2, -2.7, 9, 1, 5.4, tela(osc(p["falda"], 0.12), 19, pliegues=False))    # vuelo
+    if p.get("mochila"):
+        caja("chest", -3.2, 16.6, 2.2, 6.4, 7, 2.6, tela(p["mochila"], 20))
+        caja("chest", -2.4, 21.2, 2.4, 4.8, 2.4, 2.9, tela(cla(p["mochila"], 0.1), 20, pliegues=False))   # tapa
+        for sx in (-3.4, 2.4):
+            caja("chest", sx, 17.5, -2.45, 1, 6.6, 0.3, liso(osc(p["mochila"], 0.25)))                # correas
     if p.get("cinturon"):
         def hebilla(face, x, y, w, h):
             return (228, 190, 96) if face == "front" and abs(x - (w - 1) / 2) < 1 else liso(p["cinturon"])(face, x, y, w, h)
@@ -205,7 +222,13 @@ def personaje(p, emocion=None, salida=None):
         par("forearm", -7.05, 12.2, -1.65, 3.3, 1.1, 3.3, tela(cla(arriba, 0.14), 17, pliegues=False))   # puño
     else:
         par("arm", -7.15, 17.5, -1.75, 3.5, 1.1, 3.5, tela(osc(arriba, 0.1), 17, pliegues=False))        # orilla de la manga corta
-    par("forearm", -6.95, 10.2, -1.55, 3.1, 2.2, 3.1, sk)                                   # mano
+    def mano(face, x, y, w, h):
+        cc = sk(face, x, y, w, h)
+        if face in ("front", "back") and y == h - 1 and x in (1, 2):
+            cc = osc(cc, 0.16)                                                   # la raya entre los dedos
+        return cc
+    par("forearm", -6.95, 10.2, -1.55, 3.1, 2.2, 3.1, mano)                                 # mano
+    par("forearm", -5.2, 10.9, -2.3, 1, 1.5, 1.2, piel(osc(p["piel"], 0.04)))               # pulgar
     # ---- cabeza
     def cara(face, x, y, w, h):
         cc = sk(face, x, y, w, h)
@@ -230,8 +253,33 @@ def personaje(p, emocion=None, salida=None):
         caja("hair_tail", -1.4, 23.6, 4.4, 2.8, 6.6, 2.2, hair, [16, 0, 0], [0, 30, 5])
         caja("hair_tail", -1, 21.6, 4.7, 2, 2.4, 1.6, hair, [16, 0, 0], [0, 30, 5])
     elif p["peinado"] == "largo":
+        # melena: cae por la espalda (se mece) y dos mechones al frente
         c.bone("hair_tail", [0, 27, 3.8], "head")
-        caja("hair_tail", -4.4, 19.5, 3.1, 8.8, 7.5, 1.6, hair)
+        caja("hair_tail", -4.4, 18.5, 3.1, 8.8, 8.5, 1.7, hair)
+        caja("hair_tail", -3.6, 17, 3.3, 7.2, 1.6, 1.3, hair)
+        caja("head", -4.5, 23.2, -3.2, 1, 5.6, 2.2, hair)
+        caja("head", 3.5, 23.2, -3.2, 1, 5.6, 2.2, hair)
+    elif p["peinado"] == "mono":
+        caja("head", -2, 31.8, 2.2, 4, 3.2, 3.2, hair)                                       # chongo
+    elif p["peinado"] == "rizado":
+        for i, (x0, y0, z0) in enumerate(((-4.9, 30, -3), (2.9, 30.4, -2), (-3, 32.6, -4.6), (0.6, 32.9, 1), (-4.8, 28, 1.5), (2.8, 28.4, 2.4),
+                                         (-1.2, 33, -2), (-4.6, 31.6, 1.6), (2.4, 32.2, -4.4))):
+            caja("head", x0, y0, z0, 2.2, 2.2, 2.2, cabello(p["pelo"], i))
+    if p.get("sombrero"):
+        paja = tela(p["sombrero"], 21, pliegues=True, dobladillo=False)
+        caja("head", -6.5, 32.2, -6.5, 13, 0.8, 13, paja)                                   # ala
+        caja("head", -4, 33, -4, 8, 2.8, 8, paja)                                           # copa
+        caja("head", -4.15, 33, -4.15, 8.3, 0.9, 8.3, liso(osc(p["sombrero"], 0.45)))       # cinta
+    if p.get("gorro"):
+        caja("head", -4.6, 30.6, -4.6, 9.2, 3, 9.2, tela(p["gorro"], 22, dobladillo=False))
+        caja("head", -4.75, 30.2, -4.75, 9.5, 1.2, 9.5, tela(cla(p["gorro"], 0.15), 23, pliegues=False))
+    if p.get("lentes"):
+        def armazon(face, x, y, w, h):
+            marco = x in (0, 3, 4, 7) or y in (0, h - 1)
+            return p["lentes"] if marco and not (x in (3, 4) and y != 1) or (x in (3, 4) and y == 1) else None
+        c.plane("head", [-4, 27.2, -4.5], 8, 3, armazon)
+        caja("head", -4.3, 28.4, -4.5, 0.4, 0.5, 4, liso(p["lentes"]))                       # patillas
+        caja("head", 3.9, 28.4, -4.5, 0.4, 0.5, 4, liso(p["lentes"]))
     if p.get("barba"):
         barba = cabello(osc(p["pelo"], 0.05), 4)
         caja("head", -4.2, 24.2, -4.35, 8.4, 2.6, 1, barba)
@@ -336,6 +384,18 @@ def retrato(p):
         if p.get("panuelo") or p.get("bufanda"):
             for x in range(5, 11):
                 px(x, 14, p.get("panuelo") or p.get("bufanda"))
+        if p.get("lentes"):
+            for x in (3, 4, 5, 6, 7, 8, 9, 10, 11, 12):
+                if x in (3, 7, 8, 12):
+                    px(x, 7, p["lentes"])
+            for x in (4, 5, 6, 9, 10, 11):
+                px(x, 9, p["lentes"])
+        if p.get("sombrero"):
+            for x in range(0, 16):
+                px(x, 3, osc(p["sombrero"], 0.1))                                # ala
+            for y in (0, 1, 2):
+                for x in range(3, 13):
+                    px(x, y, osc(p["sombrero"], 0.45) if y == 2 else p["sombrero"])
     out = os.path.join(A, "textures", "entity", "personaje", p["nombre"] + "_cara.png")
     img.save(out)
     return out
@@ -372,8 +432,109 @@ def animaciones():
             b["chest"] = {"rotation": [1, f"-math.sin(q.anim_time*{f})*8", 0]}
             b["head"] = {"rotation": [-2, f"math.sin(q.anim_time*{f})*3", f"-math.sin(q.anim_time*{f})*1.5"]}
         out["animations"]["animation.personaje." + nombre] = v
+    # los gestos hechos para este modelo (solo de la cintura para arriba: se pueden hacer caminando)
+    for a in gestos():
+        j = a.json()
+        j["bones"]["hair_tail"] = {"rotation": ["math.sin(q.anim_time*200)*4", 0, "math.sin(q.anim_time*140)*2.5"]}
+        j["bones"]["scarf"] = {"rotation": ["math.sin(q.anim_time*200+40)*4", 0, "math.sin(q.anim_time*120)*2.5"]}
+        out["animations"]["animation.personaje." + a.name] = j
     with open(os.path.join(A, "animations", "personaje.animation.json"), "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1)
+
+
+def k(*pares):
+    """Claves: k(0, [0,0,0], 0.5, ([10,0,0], "easeOutBack"), ...)"""
+    return {pares[i]: pares[i + 1] for i in range(0, len(pares), 2)}
+
+
+def gestos():
+    """Gestos con intención: se preparan, llegan un poco de más y se acomodan; la cabeza y el pecho acompañan a las manos."""
+    S, OUT, BACK = "easeInOutSine", "easeOutQuad", "easeOutBack"
+    Z = [0, 0, 0]
+    g = []
+    # hablar: la mano derecha marca lo que dice, la izquierda entra a media frase, la cabeza asiente
+    a = Anim("talk", 3.2, True)
+    a.rot("right_arm", k(0, [-14, 0, 8], 0.5, ([-44, 0, 18], S), 1.0, ([-26, 0, 8], S), 1.6, ([-40, -10, 22], S), 2.2, ([-20, 0, 8], S),
+                         2.7, ([-34, 0, 14], S), 3.2, ([-14, 0, 8], S)))
+    a.rot("right_forearm", k(0, [-30, 0, 0], 0.5, ([-70, 0, -12], S), 1.0, ([-44, 0, 0], S), 1.6, ([-64, 0, 10], S), 2.2, ([-36, 0, 0], S),
+                             2.7, ([-58, 0, -6], S), 3.2, ([-30, 0, 0], S)))
+    a.rot("left_arm", k(0, [-6, 0, -5], 1.0, ([-10, 0, -6], S), 1.6, ([-38, 10, -20], S), 2.2, ([-16, 0, -8], S), 3.2, ([-6, 0, -5], S)))
+    a.rot("left_forearm", k(0, [-14, 0, 0], 1.0, ([-18, 0, 0], S), 1.6, ([-60, 0, -10], S), 2.2, ([-24, 0, 0], S), 3.2, ([-14, 0, 0], S)))
+    a.rot("head", k(0, Z, 0.5, ([5, -4, 2], S), 1.0, ([-2, 2, -1], S), 1.6, ([4, 5, 2], S), 2.2, ([-1, -2, 0], S), 2.7, ([4, 0, -2], S), 3.2, (Z, S)))
+    a.rot("chest", k(0, Z, 0.5, ([2, -6, 0], S), 1.6, ([2, 6, 0], S), 2.7, ([1, -3, 0], S), 3.2, (Z, S)))
+    g.append(a)
+    # saludar: el brazo sube de golpe, el cuerpo se inclina y la cabeza se ladea
+    a = Anim("wave", 1.9, False)
+    a.rot("right_arm", k(0, Z, 0.3, ([-14, 0, 154], BACK), 1.5, ([-14, 0, 150], S), 1.9, (Z, S)))
+    a.rot("right_forearm", k(0, Z, 0.3, ([-18, 0, 0], S), 0.5, ([-18, 0, 30], S), 0.7, ([-18, 0, -18], S), 0.9, ([-18, 0, 30], S),
+                             1.1, ([-18, 0, -18], S), 1.3, ([-18, 0, 24], S), 1.5, ([-18, 0, 0], S), 1.9, (Z, S)))
+    a.rot("left_arm", k(0, Z, 0.3, ([8, 0, -9], S), 1.5, ([8, 0, -9], S), 1.9, (Z, S)))
+    a.rot("chest", k(0, Z, 0.3, ([-3, 0, 6], BACK), 1.5, ([-2, 0, 5], S), 1.9, (Z, S)))
+    a.rot("head", k(0, Z, 0.35, ([-5, 0, 9], BACK), 1.5, ([-4, 0, 8], S), 1.9, (Z, S)))
+    g.append(a)
+    # pensar: mano a la barbilla, el otro brazo sostiene el codo, la cabeza se ladea
+    a = Anim("think", 0.8, "hold")
+    a.rot("right_arm", k(0, Z, 0.8, ([-58, 0, -20], OUT)))
+    a.rot("right_forearm", k(0, Z, 0.8, ([-112, 0, 0], OUT)))
+    a.rot("left_arm", k(0, Z, 0.8, ([-28, 0, 24], OUT)))
+    a.rot("left_forearm", k(0, Z, 0.8, ([-82, 0, 0], OUT)))
+    a.rot("head", k(0, Z, 0.8, ([9, -6, 8], S)))
+    a.rot("chest", k(0, Z, 0.8, ([-3, 0, -3], S)))
+    g.append(a)
+    # reír: cabeza atrás, los hombros brincan, una mano a la panza
+    a = Anim("laugh", 2.0, False)
+    brinco = {round(0.25 + i * 0.2, 2): ([-7 if i % 2 == 0 else -2, 0, 0], S) for i in range(8)}
+    a.rot("chest", {0: Z, **brinco, 2.0: (Z, S)})
+    a.rot("head", k(0, Z, 0.25, ([-16, 0, 4], OUT), 1.0, ([-12, 0, -4], S), 1.7, ([-14, 0, 3], S), 2.0, (Z, S)))
+    a.rot("right_arm", k(0, Z, 0.3, ([-30, 0, -12], OUT), 1.7, ([-28, 0, -12], S), 2.0, (Z, S)))
+    a.rot("right_forearm", k(0, Z, 0.3, ([-84, 0, -34], OUT), 1.7, ([-80, 0, -34], S), 2.0, (Z, S)))
+    a.rot("left_arm", k(0, Z, 0.3, ([-6, 0, -14], OUT), 1.7, ([-6, 0, -12], S), 2.0, (Z, S)))
+    g.append(a)
+    # triste: se encorva, la cabeza cae, los brazos cuelgan al frente
+    a = Anim("sad", 1.0, "hold")
+    a.rot("chest", k(0, Z, 1.0, ([11, 0, 0], S)))
+    a.rot("head", k(0, Z, 1.0, ([22, 0, 4], S)))
+    a.rot("right_arm", k(0, Z, 1.0, ([8, 0, 2], S)))
+    a.rot("left_arm", k(0, Z, 1.0, ([8, 0, -2], S)))
+    a.rot("right_forearm", k(0, Z, 1.0, ([-6, 0, 0], S)))
+    a.rot("left_forearm", k(0, Z, 1.0, ([-6, 0, 0], S)))
+    g.append(a)
+    # encogerse de hombros: hombros arriba, palmas afuera, cabeza de lado
+    a = Anim("shrug", 1.3, False)
+    for lado, sg in (("right", 1), ("left", -1)):
+        a.rot(f"{lado}_arm", k(0, Z, 0.35, ([-12, 0, 24 * sg], BACK), 0.9, ([-10, 0, 22 * sg], S), 1.3, (Z, S)))
+        a.rot(f"{lado}_forearm", k(0, Z, 0.35, ([-82, 0, 38 * sg], BACK), 0.9, ([-78, 0, 36 * sg], S), 1.3, (Z, S)))
+        a.pos(f"{lado}_arm", k(0, Z, 0.35, ([0, 1.2, 0], BACK), 0.9, ([0, 1, 0], S), 1.3, (Z, S)))
+    a.rot("head", k(0, Z, 0.35, ([-2, 0, 9], BACK), 0.9, ([-2, 0, 8], S), 1.3, (Z, S)))
+    a.rot("chest", k(0, Z, 0.35, ([-3, 0, 0], S), 0.9, ([-3, 0, 0], S), 1.3, (Z, S)))
+    g.append(a)
+    # enojo: puños abajo, se echa al frente y tiembla de coraje
+    a = Anim("angry", 1.4, False)
+    tiembla = "math.sin(q.anim_time*1900)*1.3"
+    for lado, sg in (("right", 1), ("left", -1)):
+        a.rot(f"{lado}_arm", k(0, Z, 0.25, ([16, 0, 12 * sg], BACK), 1.1, ([14, 0, 10 * sg], S), 1.4, (Z, S)))
+        a.rot(f"{lado}_forearm", k(0, Z, 0.25, ([-40, 0, 0], BACK), 1.1, ([-36, 0, 0], S), 1.4, (Z, S)))
+    a.rot("chest", k(0, Z, 0.25, [11, 0, tiembla], 1.1, [10, 0, tiembla], 1.4, Z))
+    a.rot("head", k(0, Z, 0.25, ([-7, 0, 0], BACK), 1.1, ([-6, 0, 0], S), 1.4, (Z, S)))
+    g.append(a)
+    # sorpresa: se echa atrás de golpe con las manos abiertas
+    a = Anim("surprised", 0.9, False)
+    for lado, sg in (("right", 1), ("left", -1)):
+        a.rot(f"{lado}_arm", k(0, Z, 0.14, ([-44, 0, 40 * sg], BACK), 0.55, ([-38, 0, 34 * sg], S), 0.9, (Z, S)))
+        a.rot(f"{lado}_forearm", k(0, Z, 0.14, ([-56, 0, 0], BACK), 0.55, ([-50, 0, 0], S), 0.9, (Z, S)))
+    a.rot("chest", k(0, Z, 0.14, ([-11, 0, 0], BACK), 0.55, ([-8, 0, 0], S), 0.9, (Z, S)))
+    a.rot("head", k(0, Z, 0.14, ([-12, 0, 0], BACK), 0.55, ([-9, 0, 0], S), 0.9, (Z, S)))
+    g.append(a)
+    # miedo: las manos a la cara, encogido y temblando (se repite)
+    a = Anim("scared", 1.0, True)
+    tm = "math.sin(q.anim_time*2200)*1.5"
+    for lado, sg in (("right", 1), ("left", -1)):
+        a.rot(f"{lado}_arm", [-72, 0, -18 * sg])
+        a.rot(f"{lado}_forearm", [-112, 0, 0])
+    a.rot("chest", [9, 0, tm])
+    a.rot("head", [10, tm, 0])
+    g.append(a)
+    return g
 
 
 def todo():

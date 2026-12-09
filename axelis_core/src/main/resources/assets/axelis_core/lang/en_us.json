@@ -170,5 +170,11 @@
   "axelis_core.coloso.nombre1": "Guardian",
   "axelis_core.coloso.nombre2": "Crystals",
   "axelis_core.coloso.nombre3": "Fury",
-  "axelis_core.coloso.lema": "The guardian awakens"
+  "axelis_core.coloso.lema": "The guardian awakens",
+  "npc.axelis_core.lu": "Lu",
+  "npc.axelis_core.lu.hola1": "Hi, %s! I'm mapping this whole place. Seen anything odd out there?",
+  "npc.axelis_core.lu.hola2": "If you find ruins, tell me. I write them down in my notebook.",
+  "npc.axelis_core.nilo": "Nilo",
+  "npc.axelis_core.nilo.hola1": "Morning, %s. The lake is calm today, a good day for fishing.",
+  "npc.axelis_core.nilo.hola2": "Forty years fishing here and it still surprises me."
 }

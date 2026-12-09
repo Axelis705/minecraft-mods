@@ -416,6 +416,12 @@ y `animations/personaje.animation.json` (las de la Persona más respiración, pe
 - **Emociones** (servidor): `personaje.emocion("feliz")` o `emocion("triste", 60)` (se quita sola): feliz, enojado, triste, sorprendido,
   asustado, pensativo, dormido, "" = normal. Cambian cejas, párpados, pupilas, boca y rubor, suaves. Más emociones:
   `Persona.cara("burlon", "smile", 12, 0.3F, 0.2F, 0.5F, false)`. Los NPC ya reaccionan solos (aceptar, entregar, comprar).
+- Lo que se puede pedir en la descripción: `peinado` (corto, coleta, largo, mono, rizado), `barba`, `lentes`, `sombrero`, `gorro`,
+  `mangas` (cortas/largas), `chaqueta`, `delantal`, `falda`, `botas`, `cinturon`, `panuelo`, `bufanda`, `mochila`. Muestras: Mara,
+  Iker, Lu y Nilo (`/axeliscore npc poner axelis_core:lu`).
+- **Gestos de este modelo** (clips nuevos, de la cintura para arriba): `talk`, `wave`, `think`, `laugh`, `sad`, `shrug`, `angry`,
+  `surprised`, `scared`. Al poner una emoción el cuerpo hace solo su gesto (enojado, sorprendido, asustado, triste, pensativo).
+  Para probar: `/axeliscore emocion feliz` (o `normal`) y `/axeliscore probar shrug`.
 - **Voz**: al hablar suena una sílaba por cada vez que abre la boca, con el tono del personaje (`voz`: 0.75 grave, 1.3 agudo, 0 = muda),
   y un sonido al cambiar de emoción (risa, sorpresa, suspiro, gruñido). Se hacen con `herramientas/voces.py` (no se graba nada).
 
