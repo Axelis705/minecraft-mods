@@ -317,8 +317,9 @@ public class Persona extends CoreMob {
         for (int lado = -1; lado <= 1; lado += 2) {
             String l = lado < 0 ? "r" : "l";
             int ceja = geo.bone("brow_" + l), tapa = geo.bone("lid_" + l), pupila = geo.bone("pupil_" + l);
-            pose.addRot(ceja, 0, 0, giro * lado * r);
-            pose.addPos(ceja, 0, sube * 0.5F, 0);
+            // (en la pose del juego el giro y la altura van al revés que en el modelo: comprobado con fotos)
+            pose.addRot(ceja, 0, 0, -giro * lado * r);
+            pose.addPos(ceja, 0, -sube * 0.5F, 0);
             if (lid < 0.06F) {
                 pose.hide(tapa, true);
             } else {
