@@ -26,7 +26,9 @@ import java.util.UUID;
  */
 public final class Pactos {
     public static final String M = DivinePacts.MODID;
-    public static final String PANTALLA = M + ":pacto", ELEGIR = M + ":elegir", PODER = M + ":poder";
+    public static final String PANTALLA = M + ":pacto", ELEGIR = M + ":elegir", PODER = M + ":poder", CAMBIAR = M + ":cambiar";
+    /** Cambiar de dios: cuesta estos niveles de experiencia, todo el favor, y no se puede repetir en 3 días del juego. */
+    public static final int COSTO_NIVELES = 30, ESPERA_CAMBIO = 72000;
     public static final float FAVOR_INICIAL = 12F;
     private static final Map<UUID, Estado> ESTADOS = new HashMap<>();
     private static int reloj;
@@ -75,6 +77,33 @@ public final class Pactos {
                     Component.translatable("divine_pacts.tecla_ayuda"), d.color);
             DivinePacts.LOGGER.info("DP_PACTO {} {}", p.getGameProfile().getName(), d.id);
         }
+    }
+
+    /**
+     * Romper el pacto y hacer otro (desde la ventana): cuesta {@link #COSTO_NIVELES} niveles, se pierde todo el favor y hay que esperar
+     * {@link #ESPERA_CAMBIO} ticks para volver a cambiar. En creativo no cuesta.
+     */
+    public static void cambiar(ServerPlayer p, Dios nuevo) {
+        Dios d = dios(p);
+        if (d == null || nuevo == null || nuevo == d) {
+            return;
+        }
+        CompoundTag t = PlayerStore.of(p, M);
+        long ahora = p.level().getGameTime(), hasta = Nbt.l(t, "cambio");
+        if (!p.isCreative()) {
+            if (ahora < hasta && hasta - ahora <= ESPERA_CAMBIO) {
+                Plat.msg(p, Component.translatable("divine_pacts.cambio.espera", (hasta - ahora) / 1200 + 1), true);
+                return;
+            }
+            if (p.experienceLevel < COSTO_NIVELES) {
+                Plat.msg(p, Component.translatable("divine_pacts.cambio.falta", COSTO_NIVELES), true);
+                return;
+            }
+            p.giveExperienceLevels(-COSTO_NIVELES);
+        }
+        t.putLong("cambio", ahora + ESPERA_CAMBIO);
+        com.axeliscore.combat.Combate.sonido(p.level(), p.position(), "minecraft:block.end_portal.spawn", 0.5F, 1.4F);
+        elegir(p, nuevo);
     }
 
     /** Suma (o resta) favor. Avisa al subir o bajar de nivel y cambia la marca. */

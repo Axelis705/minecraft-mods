@@ -89,6 +89,15 @@ public class PactoScreen extends UiScreen {
                 reconstruir();
             }));
         }
+        if (mio() != null && mio() != visto) {
+            // con pacto, viendo a otro dios: romperlo y pasarse a este (el servidor cobra y comprueba)
+            add(new Button(px + 10, py + ph - 28, 106, 20, Component.translatable("divine_pacts.cambiar").getString(), () -> {
+                CompoundTag t = new CompoundTag();
+                t.putString("dios", visto.id);
+                ClientData.send(Pactos.CAMBIAR, t);
+                Screens.close();
+            }).help(Component.translatable("divine_pacts.cambiar.ayuda1", Pactos.COSTO_NIVELES), Component.translatable("divine_pacts.cambiar.ayuda2")));
+        }
         if (mio() == null) {
             add(new Button(px + 10, py + ph - 28, 106, 20, Component.translatable("divine_pacts.sellar").getString(), () -> {
                 CompoundTag t = new CompoundTag();
@@ -161,12 +170,6 @@ public class PactoScreen extends UiScreen {
             for (int n = 1; n <= 2; n++) {
                 int mxp = lx + lw * (n == 1 ? 34 : 67) / 100;
                 g.fill(mxp, by + 11, mxp + 1, by + 19, Ui.alpha(Axelis.BLANCO, 0.6F));
-            }
-        } else if (pacto != null) {
-            int ty = by;
-            for (String linea : Ui.wrap(Component.translatable("divine_pacts.otro_dios", Component.translatable(pacto.clave())).getString(), lw)) {
-                Axelis.texto(g, linea, lx, ty, Axelis.TENUE);
-                ty += 9;
             }
         }
     }

@@ -37,6 +37,13 @@ public final class Dioses {
     public static final Dios LITHARA = nuevo(new Dios("lithara", 0xB98CFF, "minecraft:amethyst_cluster", 25, "", Dioses::lithara,
             Dioses::puas));
 
+    // segunda tanda
+    public static final Dios ZEUS = nuevo(new Dios("zeus", 0xF4E27A, "minecraft:nether_star", 75, "", Dioses::zeus, Dioses::tormenta));
+    public static final Dios HADES = nuevo(new Dios("hades", 0x6FC8FF, "minecraft:wither_skeleton_skull", 40, "", Dioses::hades, Dioses::yelmo));
+    public static final Dios ODIN = nuevo(new Dios("odin", 0x8FB4E8, "minecraft:ender_eye", 40, "", Dioses::odin, Dioses::ojo));
+    public static final Dios RA = nuevo(new Dios("ra", 0xFFB93A, "minecraft:sunflower", 25, "", Dioses::ra, Dioses::disco));
+    public static final Dios NIVARA = nuevo(new Dios("nivara", 0xA8E4FF, "minecraft:blue_ice", 25, "", Dioses::nivara, Dioses::ventisca));
+
     private Dioses() {
     }
 
@@ -110,6 +117,255 @@ public final class Dioses {
     private static void golpe(ServerPlayer p, LivingEntity e, float dano) {
         Plat.sinInvulnerable(e);
         Plat.hurt(e, Combate.fuente(p.level(), p), dano);
+    }
+
+    private static boolean superficie(ServerPlayer p) {
+        return p.level().dimension() == Level.OVERWORLD;
+    }
+
+    private static String suelo(ServerPlayer p) {
+        return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(p.level().getBlockState(p.blockPosition().below()).getBlock()).getPath();
+    }
+
+    // ------------------------------------------------------------------ Zeus (cielo)
+
+    /** Rey del cielo: a cielo abierto se cura solo y, con favor, es más rápido y fuerte. Sin cielo encima se debilita. */
+    private static void zeus(ServerPlayer p, int nivel, Estado e) {
+        boolean cielo = bajoCielo(p) && superficie(p);
+        if (cielo) {
+            if (e.mas("cura", 1) >= 6) {
+                e.poner("cura", 0);
+                p.heal(1F);
+            }
+            if (nivel >= 2) {
+                efecto(p, "speed", 0);
+            }
+            if (nivel >= 3 || p.level().isThundering()) {
+                efecto(p, "strength", 0);
+            }
+            if (p.level().isThundering()) {
+                Pactos.gota(p, e, 1F / 30F);
+            }
+        } else {
+            efecto(p, "weakness", 0);
+            if (p.getY() < 40) {
+                Pactos.gota(p, e, -1F / 40F);
+            }
+        }
+        Pactos.gota(p, e, Pactos.subio(p, e, Stats.MOB_KILLS) * (cielo ? 0.6F : 0.2F));
+        Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
+    }
+
+    /** La tormenta: el cielo se cierra un minuto y cae un rayo sobre cada enemigo cercano (hasta 3, 4 o 5). Solo a cielo abierto. */
+    private static boolean tormenta(ServerPlayer p, int nivel) {
+        if (!bajoCielo(p) || !superficie(p)) {
+            Plat.msg(p, net.minecraft.network.chat.Component.translatable("divine_pacts.sin_cielo"), true);
+            return false;
+        }
+        ServerLevel l = (ServerLevel) p.level();
+        var s = Plat.server(p);
+        if (s != null) {
+            s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "weather thunder 60");
+        }
+        int n = 0;
+        for (LivingEntity e : cerca(p, p.position(), 14)) {
+            if (n >= 2 + nivel || !l.canSeeSky(e.blockPosition().above())) {
+                continue;
+            }
+            if (Plat.create(Plat.tipo("minecraft:lightning_bolt"), l) instanceof LightningBolt rayo) {
+                rayo.setPos(e.getX(), e.getY(), e.getZ());
+                rayo.setVisualOnly(true);
+                l.addFreshEntity(rayo);
+            }
+            golpe(p, e, 5F + nivel * 2F);
+            Plat.efecto(e, "minecraft:slowness", 60, 1);
+            n++;
+        }
+        Combate.sonido(l, p.position(), "minecraft:entity.lightning_bolt.thunder", 2F, 0.8F);
+        Fx.shake(p, 0.5F, 12);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ Hades (inframundo)
+
+    /** Señor del inframundo: el fuego no lo quema y en el Nether es más fuerte. En la superficie, de día y a cielo abierto, va lento. */
+    private static void hades(ServerPlayer p, int nivel, Estado e) {
+        boolean abajo = nether(p);
+        efecto(p, "fire_resistance", 0);
+        if (abajo) {
+            efecto(p, "strength", nivel >= 3 ? 1 : 0);
+            if (nivel >= 2) {
+                efecto(p, "resistance", 0);
+            }
+            Pactos.gota(p, e, 1F / 40F);
+        } else if (deDia(p) && bajoCielo(p)) {
+            efecto(p, "slowness", 0);
+            Pactos.gota(p, e, -1F / 90F);
+        } else if (nivel >= 2) {
+            Plat.efecto(p, "minecraft:night_vision", LARGO, 0);
+        }
+        Pactos.gota(p, e, Pactos.subio(p, e, Stats.MOB_KILLS) * (abajo ? 1F : 0.4F));
+        Pactos.favor(p, 5F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
+    }
+
+    /** El yelmo de oscuridad: invisible y veloz unos segundos (8, 11 o 14); los monstruos que lo seguían lo pierden. */
+    private static boolean yelmo(ServerPlayer p, int nivel) {
+        int ticks = 100 + nivel * 60;
+        Plat.efecto(p, "minecraft:invisibility", ticks, 0);
+        Plat.efecto(p, "minecraft:speed", ticks, 1);
+        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(24), x -> x.getTarget() == p)) {
+            m.setTarget(null);
+        }
+        Combate.particulas(p.level(), "large_smoke", p.position().add(0, 1, 0), 40, 0.4, 0.8, 0.4, 0.02);
+        Combate.particulas(p.level(), "soul_fire_flame", p.position().add(0, 0.3, 0), 16, 0.5, 0.2, 0.5, 0.02);
+        Combate.sonido(p.level(), p.position(), "minecraft:entity.illusioner.mirror_move", 1F, 0.7F);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ Odín (sabiduría)
+
+    /** El viajero sabio: caminar le da experiencia; con favor ve en la oscuridad y tiene suerte. Su poder le cuesta vida. */
+    private static void odin(ServerPlayer p, int nivel, Estado e) {
+        int pasos = e.mas("camino", Pactos.subio(p, e, Stats.WALK_ONE_CM) + Pactos.subio(p, e, Stats.SPRINT_ONE_CM));
+        if (pasos >= 10000) {
+            e.poner("camino", pasos - 10000);
+            p.giveExperiencePoints(2 + nivel * 2);
+            Pactos.gota(p, e, 0.5F);
+        }
+        if (nivel >= 2) {
+            Plat.efecto(p, "minecraft:night_vision", LARGO, 0);
+        }
+        if (nivel >= 3) {
+            efecto(p, "luck", 1);
+        }
+        Pactos.favor(p, 3F * Pactos.subio(p, e, Stats.ENCHANT_ITEM));
+        Pactos.favor(p, Pactos.subio(p, e, Stats.TRADED_WITH_VILLAGER));
+        Pactos.gota(p, e, Pactos.subio(p, e, Stats.MOB_KILLS) * 0.3F);
+    }
+
+    /** El ojo de Odín: da 2 corazones de su vida y ve a todos los seres cercanos a través de las paredes (24, 32 o 40 bloques). */
+    private static boolean ojo(ServerPlayer p, int nivel) {
+        if (p.getHealth() <= 5F && !p.isCreative()) {
+            Plat.msg(p, net.minecraft.network.chat.Component.translatable("divine_pacts.sin_vida"), true);
+            return false;
+        }
+        if (!p.isCreative()) {
+            p.setHealth(p.getHealth() - 4F);
+        }
+        double radio = 16 + nivel * 8;
+        for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(radio), x -> x != p && x.isAlive())) {
+            Plat.efecto(e, "minecraft:glowing", 200 + nivel * 60, 0);
+            if (Combate.blanco(p, e)) {
+                Plat.efecto(e, "minecraft:weakness", 200, 0);
+            }
+        }
+        p.giveExperiencePoints(5);
+        Combate.particulas(p.level(), "enchant", p.position().add(0, 1.6, 0), 60, 0.6, 0.6, 0.6, 1.2);
+        Combate.sonido(p.level(), p.position(), "minecraft:block.beacon.activate", 1F, 1.4F);
+        Combate.sonido(p.level(), p.position(), "minecraft:entity.parrot.ambient", 0.6F, 0.5F);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ Ra (sol)
+
+    /** Hijo del sol: de día a cielo abierto se cura y, con favor, el fuego no lo quema y pega más. De noche se debilita. */
+    private static void ra(ServerPlayer p, int nivel, Estado e) {
+        boolean sol = deDia(p) && bajoCielo(p);
+        if (sol) {
+            efecto(p, "regeneration", 0);
+            if (nivel >= 3) {
+                efecto(p, "strength", 0);
+            }
+        } else if (superficie(p) && !deDia(p)) {
+            efecto(p, "weakness", 0);
+        }
+        if (nivel >= 2) {
+            efecto(p, "fire_resistance", 0);
+        }
+        int oscuros = 0;
+        for (String t : NO_MUERTOS) {
+            oscuros += Pactos.mato(p, e, Plat.tipo("minecraft:" + t));
+        }
+        Pactos.gota(p, e, oscuros + (Pactos.subio(p, e, Stats.MOB_KILLS) - oscuros) * (sol ? 0.5F : 0.2F));
+        Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
+        if (superficie(p) && !bajoCielo(p) && p.getY() < 40) {
+            Pactos.gota(p, e, -1F / 45F);
+        }
+    }
+
+    /** El disco solar: una llamarada al frente que quema, golpea y ciega; a los no-muertos les duele el doble. */
+    private static boolean disco(ServerPlayer p, int nivel) {
+        Vec3 mira = p.getLookAngle();
+        double largo = 6 + nivel;
+        Level l = p.level();
+        for (int i = 1; i <= (int) largo; i++) {
+            Vec3 c = p.getEyePosition().add(mira.scale(i));
+            Combate.particulas(l, "flame", c, 10, 0.35, 0.35, 0.35, 0.02);
+            Combate.particulas(l, "end_rod", c, 3, 0.2, 0.2, 0.2, 0.01);
+        }
+        Vec3 centro = p.getEyePosition().add(mira.scale(largo / 2));
+        for (LivingEntity e : cerca(p, centro, largo / 2 + 1)) {
+            Vec3 a = e.position().add(0, e.getBbHeight() / 2, 0).subtract(p.getEyePosition());
+            double t = a.dot(mira);
+            if (t < 0 || a.subtract(mira.scale(t)).length() > 1.8) {
+                continue;
+            }
+            boolean oscuro = e instanceof Mob m && noMuerto(m);
+            golpe(p, e, (3F + nivel * 1.5F) * (oscuro ? 2F : 1F));
+            e.setRemainingFireTicks(100 + nivel * 20);
+            Plat.efecto(e, "minecraft:blindness", 60, 0);
+        }
+        Combate.sonido(l, p.position(), "minecraft:entity.blaze.shoot", 1.2F, 0.7F);
+        Combate.sonido(l, p.position(), "minecraft:item.firecharge.use", 1F, 1.2F);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ Nivara (hielo)
+
+    /** Dama del hielo: el frío no la daña y sobre nieve o hielo corre y aguanta más. El calor la derrite: fuego y Nether la debilitan. */
+    private static void nivara(ServerPlayer p, int nivel, Estado e) {
+        String piso = suelo(p);
+        boolean frio = piso.contains("ice") || piso.contains("snow");
+        p.setTicksFrozen(0);
+        if (frio) {
+            efecto(p, "speed", nivel >= 2 ? 1 : 0);
+            efecto(p, "resistance", 0);
+            Pactos.gota(p, e, 1F / 45F);
+        }
+        if (nivel >= 3 && p.level().isRaining() && bajoCielo(p)) {
+            efecto(p, "strength", 0);
+        }
+        if (p.isOnFire() || nether(p)) {
+            efecto(p, "weakness", 0);
+            efecto(p, "slowness", 0);
+            if (p.isOnFire() && !p.isCreative()) {
+                Plat.hurt(p, p.level().damageSources().magic(), 1F);
+            }
+            if (nether(p)) {
+                Pactos.gota(p, e, -1F / 30F);
+            }
+        }
+        Pactos.gota(p, e, Pactos.subio(p, e, Stats.MOB_KILLS) * 0.5F);
+        Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
+    }
+
+    /** La ventisca: congela a todos los que tiene cerca (casi no se mueven) y los golpea; apaga el fuego de Nivara. */
+    private static boolean ventisca(ServerPlayer p, int nivel) {
+        double radio = 4 + nivel;
+        Level l = p.level();
+        Combate.particulas(l, "snowflake", p.position().add(0, 1, 0), 120, radio * 0.6, 0.8, radio * 0.6, 0.08);
+        Combate.particulas(l, "cloud", p.position().add(0, 0.4, 0), 20, radio * 0.5, 0.2, radio * 0.5, 0.02);
+        for (LivingEntity e : cerca(p, p.position(), radio)) {
+            golpe(p, e, 2F + nivel * 1.5F);
+            Plat.efecto(e, "minecraft:slowness", 80 + nivel * 20, 3);
+            Plat.efecto(e, "minecraft:mining_fatigue", 100, 1);
+            e.setTicksFrozen(300);
+            e.clearFire();
+        }
+        p.clearFire();
+        Combate.sonido(l, p.position(), "minecraft:block.glass.break", 1.2F, 0.6F);
+        Combate.sonido(l, p.position(), "minecraft:entity.player.hurt_freeze", 1F, 0.7F);
+        return true;
     }
 
     // ------------------------------------------------------------------ Poseidón (mar)

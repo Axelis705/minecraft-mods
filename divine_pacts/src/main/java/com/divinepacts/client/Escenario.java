@@ -63,6 +63,8 @@ final class Escenario {
             for (Dios d : Dioses.TODOS) {
                 t.add(d.id + ": pacto", 4200, () -> {
                     t.cmd("kill @e[type=!player]");
+                    t.cmd("weather clear");
+                    t.cmd("time set 6000");
                     t.cmd(DivinePacts.MODID + " dios " + d.id);
                     camara(CameraType.THIRD_PERSON_FRONT);
                 });

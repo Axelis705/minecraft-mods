@@ -28,7 +28,7 @@ public final class Comandos {
             String n = StringArgumentType.getString(c, "nombre");
             Dios dios = Dioses.de(n);
             if (p == null || dios == null && !n.equals("ninguno")) {
-                c.getSource().sendFailure(Component.literal("Dioses: poseidon, thor, anubis, quetzalcoatl, lithara, ninguno"));
+                c.getSource().sendFailure(Component.literal("Dioses: " + String.join(", ", Dioses.TODOS.stream().map(x -> x.id).toList()) + ", ninguno"));
                 return 0;
             }
             Pactos.elegir(p, dios);

@@ -49,6 +49,8 @@ public class DivinePacts {
                 com.divinepacts.pacto.Pactos.elegir(jugador, d);
             }
         });
+        com.axeliscore.data.Actions.on(com.divinepacts.pacto.Pactos.CAMBIAR, (jugador, datos) -> com.divinepacts.pacto.Pactos.cambiar(jugador,
+                com.divinepacts.pacto.Dioses.de(com.axeliscore.plat.Nbt.s(datos, "dios"))));
         // G: la ventana del pacto; V: el poder del dios
         com.axeliscore.ui.Teclas.nueva(MODID, "pacto", 'G', () -> com.axeliscore.ui.ScreenRegistry.open(com.divinepacts.pacto.Pactos.PANTALLA));
         com.axeliscore.ui.Teclas.nueva(MODID, "poder", 'V', () -> com.axeliscore.data.client.ClientData.send(com.divinepacts.pacto.Pactos.PODER));

@@ -276,7 +276,148 @@ def lithara(n):
     m.guardar()
 
 
-DIOSES = [poseidon, thor, anubis, quetzalcoatl, lithara]
+# ---------------------------------------------------------------------------------------------- Zeus
+def zeus(n):
+    m = Marca('zeus', n)
+    oro, blanco, nube, rayo, hoja = (236, 196, 84), (238, 238, 232), (214, 222, 236), (255, 250, 190), (196, 160, 60)
+    # 1: corona de laurel de oro
+    m.caja('head', [-4.3, 29.4, -4.3], [8.6, 1.0, 8.6], bisel(oro))
+    for x in (-3.6, -2.0, 1.2, 2.8):
+        m.caja('head', [x, 30.2, -4.45], [0.8, 1.6, 0.4], punta(hoja, oro), rot=[0, 0, 18 if x < 0 else -18], piv=[x + 0.4, 30.2, -4.3])
+    if n >= 2:
+        # 2: la banda de la toga cruzada al pecho, broche y brazaletes
+        m.caja('body', [-4.25, 17, -2.3], [8.5, 2.6, 4.6], bisel(blanco, 0.1), rot=[0, 0, -32], piv=[0, 18.3, 0])
+        m.caja('body', [2.6, 21.2, -2.7], [1.8, 1.8, 0.6], bisel(oro))
+        m.par('right_arm', [-8.3, 13, -2.3], [4.6, 1.6, 4.6], bisel(oro))
+    if n >= 3:
+        # 3: nubes de tormenta en los hombros y rayos que brillan
+        m.par('right_arm', [-9.4, 22.2, -3], [6, 2.6, 6], bisel(nube, 0.15))
+        m.par('right_arm', [-8.4, 24.4, -2], [4, 1.6, 4], liso(nube))
+        m.par('right_arm', [-8.9, 16.8, -0.3], [0.7, 5.4, 0.6], liso(rayo), rot=[0, 0, 14], piv=[-8.5, 22, 0], luz=True)
+        m.par('right_arm', [-9.9, 14.6, -0.3], [0.7, 3.6, 0.6], liso(rayo), rot=[0, 0, -22], piv=[-9.5, 18, 0], luz=True)
+        m.par('head', [-3.2, 27, -4.12], [2.0, 1.0, 0.2], liso((255, 255, 255)), luz=True)
+    m.guardar()
+
+
+# ---------------------------------------------------------------------------------------------- Hades
+def hades(n):
+    m = Marca('hades', n)
+    negro, gris, hueso, llama, llama2 = (30, 28, 38), (70, 66, 82), (214, 206, 184), (90, 200, 255), (200, 240, 255)
+    # 1: grilletes de hierro negro con un eslabón colgando
+    m.par('right_arm', [-8.3, 12.6, -2.3], [4.6, 1.8, 4.6], bisel(gris))
+    m.par('right_arm', [-8.6, 10.4, -0.5], [0.6, 2.4, 1.0], liso(negro))
+    if n >= 2:
+        # 2: corona de puntas negras y manto oscuro
+        m.caja('head', [-4.3, 30.4, -4.3], [8.6, 1.4, 8.6], bisel(negro, 0.15))
+        for x in (-3.6, -1.8, 0, 1.8, 3.6):
+            m.caja('head', [x - 0.45, 31.8, -4.2], [0.9, 2.4 + (1.2 if x == 0 else 0), 0.9], punta(negro, gris))
+        m.caja('body', [-4.2, 2.5, 2.1], [8.4, 21.5, 0.5], punta((16, 14, 22), (52, 44, 70)))
+        m.par('body', [-4.8, 21.8, -2.6], [2.0, 2.4, 5.2], bisel(negro, 0.15))
+    if n >= 3:
+        # 3: llamas azules en los hombros y una calavera en el cinto
+        for dx, alto in ((-7.4, 3.4), (-6.0, 4.8), (-4.8, 3.0)):
+            m.par('right_arm', [dx, 24, -0.6], [1.0, alto, 1.2], punta(llama, llama2), luz=True)
+        m.caja('body', [-4.3, 12, -2.3], [8.6, 1.6, 4.6], bisel(negro, 0.15))
+        m.caja('body', [-1.3, 11.4, -2.8], [2.6, 2.6, 0.7], bisel(hueso))
+        m.luz('body', [-0.9, 12.6, -2.9], [0.6, 0.6, 0.2], liso(llama))
+        m.luz('body', [0.3, 12.6, -2.9], [0.6, 0.6, 0.2], liso(llama))
+    m.guardar()
+
+
+# ---------------------------------------------------------------------------------------------- Odín
+def odin(n):
+    m = Marca('odin', n)
+    cuero, gris, azul, pluma_, runa = (60, 44, 34), (186, 190, 198), (44, 62, 108), (26, 26, 34), (150, 220, 255)
+    # 1: el parche del ojo que entregó
+    m.caja('head', [-3.4, 26.4, -4.25], [2.6, 2.2, 0.3], bisel(cuero))
+    m.caja('head', [-4.2, 28.2, -4.2], [8.4, 0.5, 8.4], liso(cuero))
+    if n >= 2:
+        # 2: sombrero de ala ancha y barba gris
+        m.caja('head', [-7, 31.2, -7], [14, 0.9, 14], bisel(azul, 0.12))
+        m.caja('head', [-4.2, 32, -4.2], [8.4, 3.2, 8.4], bisel(azul, 0.12))
+        m.caja('head', [-2.6, 34.8, -2.6], [5.2, 1.8, 5.2], liso(azul))
+        m.caja('head', [-3.2, 21.6, -4.5], [6.4, 3.0, 1.2], punta((150, 154, 162), gris))
+        m.caja('head', [-1.8, 19.6, -4.4], [3.6, 2.0, 1.0], liso(gris))
+    if n >= 3:
+        # 3: Hugin y Munin en los hombros, el manto y la runa del ojo encendida
+        for lado in (-1, 1):
+            hueso = 'right_arm' if lado < 0 else 'left_arm'
+            x = -7.4 if lado < 0 else 4.6
+            m.caja(hueso, [x, 24, -1.6], [2.8, 2.6, 3.6], bisel(pluma_, 0.2))
+            m.caja(hueso, [x + 0.5, 26.2, -2.6], [1.8, 1.8, 2.0], liso(pluma_))
+            m.caja(hueso, [x + 1.0, 26.6, -3.6], [0.8, 0.6, 1.0], liso((220, 180, 70)))
+            m.caja(hueso, [x + 0.6, 24.4, 2.0], [1.6, 0.8, 2.4], liso(pluma_), rot=[-20, 0, 0], piv=[x + 1.4, 25, 2])
+        m.caja('body', [-4.2, 3, 2.1], [8.4, 21, 0.5], punta((24, 34, 66), azul))
+        m.luz('head', [-2.5, 27.0, -4.45], [0.8, 1.2, 0.2], liso(runa))
+    m.guardar()
+
+
+# ---------------------------------------------------------------------------------------------- Ra
+def ra(n):
+    m = Marca('ra', n)
+    oro, azul, rojo, sol, sol2 = (236, 190, 70), (34, 84, 170), (206, 70, 40), (255, 214, 90), (255, 246, 190)
+    # 1: el ojo de Ra pintado y un brazal de oro
+    m.par('head', [-4.25, 26.2, -4.25], [1.2, 0.5, 0.3], liso(azul))
+    m.par('head', [-4.25, 24.8, -4.25], [0.5, 1.5, 0.3], liso(azul))
+    m.par('right_arm', [-8.3, 18.5, -2.3], [4.6, 2.0, 4.6], rayas(oro, rojo, 1))
+    if n >= 2:
+        # 2: el tocado de rayas (nemes) y el pectoral
+        m.caja('head', [-4.35, 28.6, -4.35], [8.7, 3.8, 8.7], rayas(oro, azul, 1, True))
+        m.par('head', [-5.0, 22.2, -2.4], [1.4, 7.0, 4.6], rayas(oro, azul, 1))
+        m.caja('body', [-4.4, 21.4, -2.5], [8.8, 2.8, 5.0], rayas(oro, rojo, 1, True))
+    if n >= 3:
+        # 3: el disco solar sobre la cabeza y alas de halcón de oro en los hombros
+        m.luz('head', [-2.4, 33.4, -0.4], [4.8, 4.8, 0.8], punta(sol, sol2))
+        m.caja('head', [-3.0, 32.6, -0.5], [1.0, 3.4, 1.0], bisel(oro), rot=[0, 0, 24], piv=[-2.5, 32.6, 0])
+        m.caja('head', [2.0, 32.6, -0.5], [1.0, 3.4, 1.0], bisel(oro), rot=[0, 0, -24], piv=[2.5, 32.6, 0])
+        for i, (largo, ang) in enumerate(((6.5, 24), (5.5, 4), (4.5, -16))):
+            m.par('right_arm', [-8 - largo, 22.4 - i * 0.2, 1.2 + i * 0.3], [largo, 1.8, 0.4], punta(rojo, oro) if i == 1 else punta(azul, oro),
+                  rot=[0, 0, ang], piv=[-8, 23, 1.4])
+        m.luz('body', [-0.9, 16.2, -2.6], [1.8, 1.8, 0.3], liso(sol2))
+    m.guardar()
+
+
+# ---------------------------------------------------------------------------------------------- Nivara
+def nivara(n):
+    m = Marca('nivara', n)
+    hielo, claro, osc, nieve, luz = (150, 214, 244), (232, 248, 255), (84, 150, 206), (240, 246, 252), (214, 244, 255)
+
+    def carambano(hueso, x, y, z, ancho, alto, rot, espejo=True, abajo=False):
+        piv = [x, y, z]
+        s = -1 if abajo else 1
+        o1 = [x - ancho / 2, y if not abajo else y - alto * 0.6, z - ancho / 2]
+        o2 = [x - ancho * 0.3, y + alto * 0.6 if not abajo else y - alto, z - ancho * 0.3]
+        s1, s2 = [ancho, alto * 0.6, ancho], [ancho * 0.6, alto * 0.4, ancho * 0.6]
+        f = m.par if espejo else m.caja
+        f(hueso, o1, s1, punta(osc, hielo) if s > 0 else punta(hielo, osc), rot=rot, piv=piv)
+        f(hueso, o2, s2, punta(hielo, claro) if s > 0 else punta(claro, hielo), rot=rot, piv=piv)
+
+    # 1: escarcha en los hombros y carámbanos chicos colgando
+    m.par('right_arm', [-8.3, 22.4, -2.3], [4.6, 1.9, 4.6], bisel(nieve, 0.1))
+    carambano('right_arm', -7.6, 22.4, 1.2, 0.9, 2.2, None, abajo=True)
+    carambano('right_arm', -6.0, 22.4, -1.4, 0.7, 1.6, None, abajo=True)
+    if n >= 2:
+        # 2: diadema de hielo y brazales congelados
+        m.caja('head', [-4.3, 29.6, -4.3], [8.6, 1.0, 8.6], bisel(hielo))
+        for x, alto in ((-2.6, 2.4), (0, 3.6), (2.6, 2.4)):
+            carambano('head', x, 30.4, -3.8, 1.0, alto, None, espejo=False)
+        m.par('right_arm', [-8.3, 12.6, -2.3], [4.6, 3.2, 4.6], bisel(hielo))
+        carambano('right_arm', -8.4, 14, 0, 0.9, 2.6, [0, 0, 60])
+    if n >= 3:
+        # 3: gran corona de hielo, capa de nieve y esquirlas que brillan en la espalda
+        for x, alto, rz in ((-3.6, 3.4, 22), (-1.8, 4.8, 10), (1.8, 4.8, -10), (3.6, 3.4, -22)):
+            carambano('head', x, 30.2, 2.6, 1.1, alto, [-10, 0, rz], espejo=False)
+        m.caja('body', [-4.2, 4, 2.1], [8.4, 20, 0.5], punta((170, 200, 226), nieve))
+        m.caja('body', [-4.6, 22, 1.6], [9.2, 2.2, 1.6], bisel(nieve, 0.1))
+        for x, alto, rz in ((-3.4, 6, 34), (-1.6, 8, 14)):
+            piv = [x, 17, 2.8]
+            m.par('body', [x - 0.5, 17, 2.6], [1.0, alto, 0.5], punta(hielo, luz), rot=[-24, 0, rz], piv=piv, luz=False)
+        m.luz('body', [-0.9, 17.4, -2.6], [1.8, 1.8, 0.3], liso(luz))
+        m.luz('head', [-0.5, 30.4, -4.5], [1.0, 1.0, 0.3], liso(luz))
+    m.guardar()
+
+
+DIOSES = [poseidon, thor, anubis, quetzalcoatl, lithara, zeus, hades, odin, ra, nivara]
 
 def estatuas():
     """Las imágenes de la ventana: cada dios como estatua con su marca (3 niveles, textures/gui/estatua/<dios>_<n>.png, 288x384 con
