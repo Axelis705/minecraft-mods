@@ -518,6 +518,10 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
     @Override
     public void axInfo(com.axeliscore.ui.InfoCard card, boolean detail) {
         card.rareza(com.axeliscore.ui.Rareza.LEGENDARIO).tag(Component.translatable("axelis_core.info.jefe"));
+        if (barraAxelis()) {
+            // el cuadro de "lo que miras" va con el mismo estilo que su barra
+            card.axelis();
+        }
         super.axInfo(card, detail);
         if (fases().size() > 1) {
             card.pair(Component.translatable("axelis_core.info.fase"), Component.literal((fase() + 1) + "/" + fases().size()));
