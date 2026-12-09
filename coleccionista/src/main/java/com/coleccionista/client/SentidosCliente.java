@@ -245,9 +245,12 @@ public final class SentidosCliente {
             Vec3 ancla = new Vec3(an[0], directo ? otro.getY() : me.getY(), an[1]);
             if (e.phase == TickEvent.Phase.START) {
                 me.setDeltaMovement(EncadenadosCliente.restringir(me.position(), me.getDeltaMovement(), ancla, an[2]));
-            } else {
+            } else if (Math.hypot(ancla.x - me.getX(), ancla.z - me.getZ()) < an[2] + 1.8) {
                 EncadenadosCliente.regresar(me, ancla, an[2] + 0.5, directo && otro instanceof net.minecraft.world.entity.player.Player ? 0.5 : 1.0);
             }
+            // (9-dic) más lejos que eso no se llega caminando: es un salto (el servidor movió al equipo y aquí el compañero todavía se ve
+            // donde estaba, o hay lag). No se jala: antes eso aventaba al jugador varios bloques hacia donde ya no estaba su compañero
+            // (fuera de la placa, lejos de la casilla a la que lo regresaron). Si de verdad alguien se escapa, el servidor lo junta.
         }
     }
 

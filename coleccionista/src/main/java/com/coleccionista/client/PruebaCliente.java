@@ -51,6 +51,7 @@ final class PruebaCliente {
             var srv = Minecraft.getInstance().getSingleplayerServer();
             return srv != null && com.coleccionista.evento.Complejo.construido(srv) && !com.coleccionista.evento.Complejo.construyendo();
         });
+        papeles(t);
         t.add("preparar", 2500, () -> {
             SoloPrimera.permitir = true;
             t.hud(true);
@@ -65,6 +66,40 @@ final class PruebaCliente {
         });
         t.add("inscritos", 100, () -> t.check(EventoCliente.total() == 8, "hay 8 piezas (yo y 7 bots): " + EventoCliente.total()));
         capitulo1(t);
+    }
+
+    /**
+     * (9-dic) Cómo se ven los papeles puestos (la venda, la cinta, las esposas y las esposas con la linterna), de frente y de espaldas: en
+     * el mundo plano (fuera del mapa) y de día, donde la cámara de tercera persona no choca con nada. Me los pongo de prueba
+     * ({@code /evento probar}); para la foto, la venda no me tapa la vista. En los bots no se dibujan (son de otro modelo).
+     */
+    private static void papeles(ClientTest.Script t) {
+        t.add("papeles: lugar", 1500, () -> {
+            t.cmd("time set 6000");
+            t.cmd("gamemode adventure @a");
+            CiegasCliente.verConVenda = true;
+            t.cmd("evento probar venda");
+            // mirando al norte (el mapa queda lejos, atrás de mí)
+            t.lookFrom(0.5, G, 8.5, 0.5, G + 1.62, -10);
+            Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+        });
+        foto(t, "p_venda", 1200, () -> {
+        });
+        foto(t, "p_venda_atras", 1200, () -> Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK));
+        foto(t, "p_cinta", 1200, () -> {
+            t.cmd("evento probar cinta");
+            Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+        });
+        foto(t, "p_esposas", 1500, () -> t.cmd("evento probar esposas"));
+        foto(t, "p_esposas_linterna", 1500, () -> t.cmd("item replace entity " + yo() + " weapon.mainhand with coleccionista:linterna"));
+        foto(t, "p_linterna_atras", 1200, () -> Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK));
+        foto(t, "p_linterna_primera", 1200, () -> Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON));
+        t.add("papeles: fin", 600, () -> {
+            t.cmd("evento probar nada");
+            CiegasCliente.verConVenda = false;
+            t.cmd("item replace entity " + yo() + " weapon.mainhand with air");
+            t.cmd("time set 18000");
+        });
     }
 
     static void escenario(ClientTest.Script t) {
@@ -475,32 +510,14 @@ final class PruebaCliente {
             t.check(enredado, "se pudo enredar la cadena en un poste");
             // (solo para la foto) visión nocturna: en los postes hay poca luz y la cadena no se distinguiría
             t.cmd("effect give " + yo() + " minecraft:night_vision 40 0 true");
-            Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK);
-            // yo quedé al noroeste del poste: lo miro (al sureste) desde arriba; la cámara queda atrás de mí
-            t.cmd("execute as " + yo() + " at @s run tp @s ~ ~ ~ -56 40");
+            // yo quedé al noroeste del poste: lo miro (al sureste) desde mis ojos, hacia abajo; la cadena le da la vuelta por el otro lado
+            // y llega a mi compañero, a mi izquierda (la cámara de tercera persona chocaba con los postes y los muros)
+            t.cmd("execute as " + yo() + " at @s run tp @s ~ ~ ~ -56 38");
         });
         foto(t, "c1_59b_cadena_enredada", 1500, () -> {
         });
-        foto(t, "c1_59c_cadena_enredada_arriba", 1200, () -> t.cmd("execute as " + yo() + " at @s run tp @s ~ ~ ~ -30 62"));
-        // (9-dic) la venda y la cinta puestas, de frente y de espaldas (en los bots no se dibujan: son de otro modelo). Me las pongo de
-        // prueba; para la foto, la venda no me tapa la vista
-        foto(t, "c1_59d_venda", 1500, () -> {
-            CiegasCliente.verConVenda = true;
-            t.cmd("evento probar venda");
-            Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_FRONT);
-            t.cmd("execute as " + yo() + " at @s run tp @s ~ ~ ~ 160 8");
-        });
-        foto(t, "c1_59e_venda_atras", 1200, () -> Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK));
-        foto(t, "c1_59f_cinta", 1500, () -> {
-            t.cmd("evento probar cinta");
-            Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_FRONT);
-        });
-        t.add("camara normal", 600, () -> {
-            t.cmd("evento probar nada");
-            CiegasCliente.verConVenda = false;
-            Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON);
-            t.cmd("effect clear " + yo() + " minecraft:night_vision");
-        });
+        foto(t, "c1_59c_cadena_enredada_arriba", 1200, () -> t.cmd("execute as " + yo() + " at @s run tp @s ~ ~ ~ -40 58"));
+        t.add("camara normal", 300, () -> t.cmd("effect clear " + yo() + " minecraft:night_vision"));
         // (9-dic) el cuarto de las muñecas: mi equipo pasa a la entrada; yo traigo las esposas, así que llevo la linterna (alumbra a donde
         // veo). Las fotos se encuadran con el origen del circuito de MI equipo (cambia según el ascensor) y las medidas de Circuito.
         t.add("al cuarto oscuro", 2500, () -> {
@@ -527,7 +544,6 @@ final class PruebaCliente {
             Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_FRONT);
             mirarLocal(t, 35.5, 1, 116.5, 44, 2.6, 116.5);
         });
-        foto(t, "c1_62a2_haz", 1200, () -> Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK));
         t.add("primera persona", 300, () -> Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON));
         // la palanca sola no abre: se regresa
         t.add("palanca sola", 2600, () -> t.cmd("evento sentidos palanca " + yo() + " -1"));

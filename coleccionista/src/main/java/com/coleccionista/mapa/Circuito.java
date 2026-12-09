@@ -615,7 +615,8 @@ public final class Circuito {
             p.set(x, 5, PALANCAS_C_Z, C + "muneca[facing=north]");
         }
         // el orden, escrito con crayón en el muro de enfrente (lo cambia el evento en cada equipo)
-        p.texto(23, 3, C_Z0, "rayon", "south", 0xC86A8A, "Despiértenlas", "en orden:", "? · ? · ?");
+        // (9-dic) más grande: con la linterna, desde las palancas, la letra normal apenas se leía
+        p.textoGrande(23, 3, C_Z0, "rayon", "south", 0xC86A8A, 1.7F, "Despiértenlas", "en orden:", "? · ? · ?");
         p.marca(pre + "orden", 23, 3, C_Z0, 0);
         p.set(C_X0, 1, C_Z1, C + "cuna[facing=east]");
         p.set(C_X1, 1, C_Z0, C + "caballito[facing=west]");
