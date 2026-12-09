@@ -164,7 +164,8 @@ public final class Combate {
 
     /**
      * Partículas por nombre: "explosion", "flame", "soul", "snow", "crit", "magic", "smoke", "cloud", "spark", "end_rod", "lava",
-     * "splash", "heart" o "" (ninguna).
+     * "splash", "heart" o "" (ninguna). Cualquier otro nombre se busca como id de partícula del juego ("angry_villager",
+     * "sculk_soul", "minecraft:squid_ink"...): sirven las simples (las que no piden color ni bloque); si no existe, ninguna.
      */
     public static ParticleOptions particula(String n) {
         return switch (n == null ? "" : n) {
@@ -181,8 +182,22 @@ public final class Combate {
             case "lava" -> ParticleTypes.LAVA;
             case "splash" -> ParticleTypes.SPLASH;
             case "heart" -> ParticleTypes.HEART;
-            default -> null;
+            case "" -> null;
+            default -> porId(n);
         };
+    }
+
+    private static ParticleOptions porId(String n) {
+        try {
+            //#if MC >= 1.21.2
+            //$$ Object t = net.minecraft.core.registries.BuiltInRegistries.PARTICLE_TYPE.getValue(com.axeliscore.plat.Ids.parse(n.contains(":") ? n : "minecraft:" + n));
+            //#else
+            Object t = net.minecraft.core.registries.BuiltInRegistries.PARTICLE_TYPE.get(com.axeliscore.plat.Ids.parse(n.contains(":") ? n : "minecraft:" + n));
+            //#endif
+            return t instanceof ParticleOptions o ? o : null;
+        } catch (RuntimeException e) {
+            return null;
+        }
     }
 
     /** Lanza partículas desde el servidor (las ven todos los que estén cerca). */

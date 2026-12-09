@@ -773,7 +773,292 @@ def hela(n):
     m.guardar()
 
 
-DIOSES = [poseidon, thor, anubis, quetzalcoatl, lithara, zeus, hades, odin, ra, nivara, atenea, ares, hermes, loki, hela]
+# ============================================================================================== piezas de la cuarta tanda
+def motas(c, mota):
+    return lambda face, x, y, w, h: mota if (x * 3 + y * 5) % 7 == 0 else c
+
+
+def faro(m, hueso, o, s, color):
+    """Una luz que también se ve en la estatua: la pieza de color y, encima, la misma un pelo más grande que brilla."""
+    m.caja(hueso, o, s, liso(color))
+    m.luz(hueso, [o[0] - 0.05, o[1] - 0.05, o[2] - 0.05], [s[0] + 0.1, s[1] + 0.1, s[2] + 0.1], liso(color))
+
+
+def seta(m, hueso, x, y, z, alto, ancho, sombrero, tallo, mota=None, luz=False):
+    """Un hongo: tallo y sombrero de dos capas (ala ancha y copa)."""
+    m.caja(hueso, [x - 0.4, y, z - 0.4], [0.8, alto, 0.8], punta(tallo, mix(tallo, (255, 255, 255), 0.3)))
+    pint = motas(sombrero, mota) if mota else bisel(sombrero, 0.2)
+    f = m.luz if luz else m.caja
+    f(hueso, [x - ancho / 2, y + alto, z - ancho / 2], [ancho, 0.9, ancho], pint)
+    f(hueso, [x - ancho * 0.32, y + alto + 0.9, z - ancho * 0.32], [ancho * 0.64, 0.7, ancho * 0.64], pint)
+
+
+def aro(m, hueso, c, r, g, pintar, alto=0.6, rot=None, luz=False):
+    """Aro cuadrado acostado (cuatro barras) de radio r y grosor g alrededor del punto c; gira entero con rot."""
+    x, y, z = c
+    f = m.luz if luz else m.caja
+    for o, t in (([x - r, y, z - r], [2 * r, alto, g]), ([x - r, y, z + r - g], [2 * r, alto, g]),
+                 ([x - r, y, z - r + g], [g, alto, 2 * r - 2 * g]), ([x + r - g, y, z - r + g], [g, alto, 2 * r - 2 * g])):
+        f(hueso, o, t, pintar, rot, [x, y, z])
+
+
+def aro8(m, hueso, c, r, g, pintar, alto=0.7, nodos=None):
+    """Aro de ocho lados acostado (se ve redondo); {@code nodos}: color de cuatro cuentas de luz repartidas en el aro."""
+    import math
+    x, y, z = c
+    largo = 2 * r * math.tan(math.radians(22.5)) + g * 0.8
+    for k in range(8):
+        m.caja(hueso, [x - largo / 2, y, z - r - g / 2], [largo, alto, g], pintar, [0, k * 45, 0], [x, y, z])
+    if nodos:
+        for k in range(4):
+            m.luz(hueso, [x - 0.7, y - 0.2, z - r - g / 2 - 0.2], [1.4, alto + 0.4, g + 0.4], liso(nodos), [0, k * 90 + 22.5, 0], [x, y, z])
+
+
+def aro_v(m, hueso, c, r, g, pintar, fondo=0.5, rot=None):
+    """Aro cuadrado de pie (mira al frente y atrás), para la esfera de un reloj o un monóculo."""
+    x, y, z = c
+    for o, t in (([x - r, y + r - g, z], [2 * r, g, fondo]), ([x - r, y - r, z], [2 * r, g, fondo]),
+                 ([x - r, y - r + g, z], [g, 2 * r - 2 * g, fondo]), ([x + r - g, y - r + g, z], [g, 2 * r - 2 * g, fondo])):
+        m.caja(hueso, o, t, pintar, rot, [x, y, z + fondo / 2])
+
+
+def brazo_curvo(m, base, z, angulos, largos, gruesos, pintar, punta_luz=None):
+    """Un tentáculo (los dos, en espejo) detrás del cuerpo: tramos que salen hacia afuera y se van curvando; cada ángulo es cuánto
+    sube (o baja, negativo) ese tramo respecto a la horizontal."""
+    import math
+    x, y = base
+    n = len(angulos)
+    for i, (a, largo, g) in enumerate(zip(angulos, largos, gruesos)):
+        ultimo = i == n - 1
+        m.par('body', [x - largo, y - g / 2, z], [largo, g, g], pintar, rot=[0, 0, a], piv=[x, y, z + g / 2])
+        if ultimo and punta_luz:
+            m.par('body', [x - largo - 0.05, y - g / 2 - 0.05, z - 0.05], [largo * 0.45, g + 0.1, g + 0.1], liso(punta_luz), rot=[0, 0, a], piv=[x, y, z + g / 2], luz=True)
+        x, y = x - (largo - 0.3) * math.cos(math.radians(a)), y + (largo - 0.3) * math.sin(math.radians(a))
+
+
+# ============================================================================================== Morvek (hongos)
+def morvek(n):
+    m = Marca('morvek', n)
+    rojo, crema, tallo, musgo, musgo2, luz = (176, 46, 62), (238, 228, 204), (214, 200, 172), (74, 98, 58), (52, 72, 44), (255, 140, 214)
+    naranja = (214, 138, 70)
+    # 1: tres honguitos en el hombro derecho y una mancha de musgo en el pecho
+    seta(m, 'right_arm', -6.4, 24, 0.5, 1.7, 2.6, rojo, tallo, crema)
+    seta(m, 'right_arm', -4.9, 24, -1.0, 1.0, 1.8, rojo, tallo, crema)
+    seta(m, 'right_arm', -7.4, 24, -1.0, 0.7, 1.4, naranja, tallo)
+    m.caja('body', [-3.7, 18.6, -2.3], [3.2, 3.6, 0.35], escamas(musgo, musgo2))
+    m.caja('body', [-1.2, 17.6, -2.3], [1.6, 1.6, 0.35], escamas(musgo, musgo2))
+    if n >= 2:
+        # 2: musgo en brazos y cintura, hongos de repisa en el brazo izquierdo, más hongos en el otro hombro y raíces en la pierna
+        m.par('right_arm', [-8.25, 15.6, -2.25], [4.5, 3.0, 4.5], escamas(musgo, musgo2))
+        m.caja('body', [-4.25, 12, -2.25], [8.5, 2.8, 4.5], escamas(musgo, musgo2))
+        m.caja('body', [0.6, 14.8, -2.3], [2.4, 2.2, 0.35], escamas(musgo, musgo2))
+        for y, largo, fondo in ((20.4, 2.0, 3.4), (18.0, 1.5, 2.8), (13.6, 1.2, 2.2)):
+            m.caja('left_arm', [7.9, y, -fondo / 2], [largo, 0.6, fondo], bisel(naranja, 0.3))
+            m.caja('left_arm', [7.9, y - 0.3, -fondo / 2 + 0.3], [largo - 0.4, 0.3, fondo - 0.6], liso(crema))
+        seta(m, 'left_arm', 6.2, 24, 0.2, 1.2, 2.2, rojo, tallo, crema)
+        seta(m, 'left_arm', 4.8, 24, -1.1, 0.7, 1.4, naranja, tallo)
+        m.caja('right_leg', [-4.2, 3.0, -2.2], [4.3, 2.6, 4.4], escamas(musgo, musgo2))
+        m.caja('right_leg', [-4.2, 5.6, -2.2], [2.0, 1.2, 0.3], escamas(musgo, musgo2))
+        m.caja('left_leg', [1.6, 8.0, -2.2], [2.5, 2.0, 0.3], escamas(musgo, musgo2))
+        if n == 2:
+            seta(m, 'head', 2.2, 32, 1.4, 1.0, 2.0, rojo, tallo, crema)
+            seta(m, 'head', -1.6, 32, -1.8, 0.6, 1.4, naranja, tallo)
+    if n >= 3:
+        # 3: el gran sombrero de hongo con motas que brillan, musgo colgando del ala, hongos de luz y los ojos encendidos
+        m.caja('head', [-6.4, 30.4, -6.4], [12.8, 0.6, 12.8], rayas(crema, tallo, 1, vertical=True))
+        m.caja('head', [-7, 31, -7], [14, 1.7, 14], motas(rojo, crema))
+        m.caja('head', [-5.6, 32.7, -5.6], [11.2, 1.6, 11.2], motas(rojo, crema))
+        m.caja('head', [-3.6, 34.3, -3.6], [7.2, 1.2, 7.2], motas(mix(rojo, (255, 255, 255), 0.08), crema))
+        for o, t in (([-7.1, 31.5, -4.0], [0.2, 0.8, 1.4]), ([-7.1, 31.4, 1.6], [0.2, 0.9, 1.8]), ([6.9, 31.5, -2.0], [0.2, 0.8, 1.6]),
+                     ([6.9, 31.4, 3.2], [0.2, 0.9, 1.4]), ([-3.4, 31.5, -7.1], [1.6, 0.8, 0.2]), ([2.2, 31.4, -7.1], [1.4, 0.9, 0.2]),
+                     ([-1.0, 31.5, 6.9], [1.8, 0.8, 0.2]), ([-2.0, 35.45, -1.0], [1.4, 0.15, 1.4]), ([1.2, 34.25, 3.2], [1.2, 0.15, 1.0])):
+            m.luz('head', o, t, liso(luz))
+        for x, z, largo in ((-6.6, -6.7, 2.8), (-3.0, -6.8, 1.6), (4.6, -6.7, 2.2), (6.5, -2.4, 3.0), (-6.7, 3.4, 2.4), (5.6, 6.4, 3.2), (-2.4, 6.5, 2.0)):
+            m.caja('head', [x, 30.6 - largo, z], [0.6, largo, 0.4], punta(musgo2, musgo))
+        seta(m, 'body', -2.6, 24, 2.6, 1.4, 2.0, luz, tallo, luz=True)
+        seta(m, 'body', 2.4, 24, 2.8, 0.9, 1.5, luz, tallo, luz=True)
+        m.par('head', [-3.2, 27, -4.15], [1.8, 0.9, 0.2], liso(luz), luz=True)
+    m.guardar()
+
+
+# ============================================================================================== Zumbra (enjambre)
+def zumbra(n):
+    m = Marca('zumbra', n)
+    quitina, quitina2, ambar, negro, ala, vena, luz = (66, 44, 30), (40, 26, 20), (236, 172, 40), (26, 22, 20), (214, 232, 238), (128, 156, 168), (206, 244, 84)
+    ojo, ojo2 = (150, 34, 30), (84, 16, 20)
+
+    def alas(face, x, y, w, h):
+        return vena if (y == 0 or (x + y * 2) % 6 == 0) else ala
+    # 1: dos antenas y brazaletes a rayas
+    m.par('head', [-2.0, 32, -3.2], [0.5, 3.6, 0.5], liso(quitina), rot=[0, 0, -14], piv=[-1.75, 32, -3])
+    m.par('head', [-2.2, 35.4, -3.4], [0.9, 0.9, 0.9], liso(ambar), rot=[0, 0, -14], piv=[-1.75, 32, -3])
+    m.par('right_arm', [-8.2, 13.4, -2.2], [4.4, 3.0, 4.4], rayas(ambar, negro, 1))
+    if n >= 2:
+        # 2: ojos compuestos, mandíbulas, hombreras de quitina y el torso a rayas
+        m.par('head', [-4.5, 26.0, -4.5], [2.7, 2.8, 1.8], escamas(ojo, ojo2))
+        m.par('head', [-1.9, 23.2, -4.7], [0.7, 1.9, 0.7], bisel(quitina2, 0.3), rot=[0, 0, 16], piv=[-1.5, 25, -4.4])
+        m.par('right_arm', [-8.7, 21.4, -2.7], [4.9, 3.2, 5.4], metal(quitina, 0.22))
+        m.par('right_arm', [-8.4, 24.4, -2.2], [3.6, 0.9, 4.4], metal(quitina, 0.22))
+        m.caja('body', [-4.25, 12, -2.25], [8.5, 5.2, 4.5], rayas(ambar, negro, 1))
+        m.caja('body', [-3.4, 17.6, -2.5], [6.8, 5.0, 0.5], metal(quitina, 0.22))
+        m.caja('body', [-0.4, 17.6, -2.6], [0.8, 5.0, 0.2], liso(quitina2))
+    if n >= 3:
+        # 3: cuatro alas de insecto, el abdomen con aguijón y el brillo en los ojos y el pecho
+        m.par('body', [-7.5, 18.4, 2.5], [6.0, 5.6, 0.3], alas, rot=[0, 0, 26], piv=[-1.5, 20.5, 2.6])
+        m.par('body', [-13.0, 19.6, 2.5], [5.6, 4.0, 0.3], alas, rot=[0, 0, 26], piv=[-1.5, 20.5, 2.6])
+        m.par('body', [-14.6, 20.6, 2.5], [1.8, 2.4, 0.3], alas, rot=[0, 0, 26], piv=[-1.5, 20.5, 2.6])
+        m.par('body', [-6.5, 13.6, 2.9], [5.0, 4.0, 0.3], alas, rot=[0, 0, -18], piv=[-1.5, 17, 3.0])
+        m.par('body', [-10.8, 14.0, 2.9], [4.4, 2.8, 0.3], alas, rot=[0, 0, -18], piv=[-1.5, 17, 3.0])
+        m.caja('body', [-2.3, 10.4, 2.0], [4.6, 4.4, 3.0], rayas(ambar, negro, 1, vertical=False))
+        m.caja('body', [-1.8, 9.4, 5.0], [3.6, 3.8, 2.6], rayas(negro, ambar, 1))
+        m.caja('body', [-1.2, 8.7, 7.6], [2.4, 2.8, 2.0], rayas(ambar, negro, 1))
+        m.caja('body', [-0.3, 9.4, 9.6], [0.6, 0.8, 2.0], liso(negro))
+        m.par('head', [-4.0, 27.5, -4.6], [1.1, 0.9, 0.15], liso(luz), luz=True)
+        for o in ([-1.2, 19.6, -2.75], [0.0, 20.6, -2.75], [-0.2, 18.4, -2.75]):
+            m.luz('body', o, [1.2, 1.0, 0.2], liso(luz))
+    m.guardar()
+
+
+# ============================================================================================== Oor (abismo marino)
+def oor(n):
+    m = Marca('oor', n)
+    piel, piel2, indigo, cian, violeta = (24, 26, 52), (40, 40, 86), (58, 50, 128), (96, 240, 255), (178, 128, 255)
+
+    def abismo(face, x, y, w, h):
+        return piel2 if (x * 7 + y * 3) % 9 == 0 else piel
+
+    def ventosas(face, x, y, w, h):
+        return (150, 140, 200) if y == h - 1 and x % 2 == 0 else (piel2 if y == 0 else piel)
+    # 1: los ojos que brillan y puntos de luz en las mejillas y los brazos
+    faro(m, 'head', [-3.5, 26.7, -4.15], [2.2, 1.5, 0.2], cian)
+    faro(m, 'head', [1.3, 26.7, -4.15], [2.2, 1.5, 0.2], cian)
+    m.par('head', [-3.2, 25.4, -4.1], [0.5, 0.5, 0.15], liso(cian), luz=True)
+    m.par('head', [-2.2, 24.7, -4.1], [0.5, 0.5, 0.15], liso(violeta), luz=True)
+    for y in (20.6, 18.0, 15.4):
+        m.par('right_arm', [-8.15, y, -0.4], [0.2, 0.8, 0.8], liso(cian), luz=True)
+    if n >= 2:
+        # 2: piel del abismo en brazos y pecho con hileras de luces, la cresta y el farol de pez abisal
+        m.par('right_arm', [-8.2, 12, -2.2], [4.4, 6.6, 4.4], abismo)
+        m.caja('body', [-4.2, 16.6, -2.3], [8.4, 7.4, 0.4], abismo)
+        m.caja('body', [-4.2, 16.6, 1.9], [8.4, 7.4, 0.4], abismo)
+        for i, x in enumerate((-3.2, -1.9, -0.6)):
+            m.par('body', [x, 22.0 - i * 1.5, -2.45], [0.6, 0.6, 0.2], liso(cian if i % 2 == 0 else violeta), luz=True)
+        m.caja('head', [-0.5, 32, -2.5], [1.0, 1.8, 6.0], punta(piel2, indigo))
+        m.caja('head', [-0.4, 33.8, -0.5], [0.8, 1.0, 3.6], punta(indigo, violeta))
+        m.caja('head', [-0.3, 32, -3.8], [0.6, 3.4, 0.6], liso(piel2))
+        m.caja('head', [-0.3, 34.8, -7.0], [0.6, 0.6, 3.8], liso(piel2))
+        m.caja('head', [-0.2, 33.4, -7.0], [0.4, 1.4, 0.4], liso(piel2))
+        faro(m, 'head', [-0.8, 31.8, -7.6], [1.6, 1.6, 1.6], (200, 250, 255))
+    if n >= 3:
+        # 3: cuatro tentáculos en la espalda con las puntas encendidas, barbas en el mentón y el ojo del abismo en el pecho
+        brazo_curvo(m, (-2.2, 21.5), 2.4, (28, 58, 96, 140), (4.6, 4.2, 3.4, 2.6), (3.2, 2.6, 2.0, 1.4), ventosas, cian)
+        brazo_curvo(m, (-2.2, 16.5), 3.0, (-18, -48, -84, -50), (5.0, 4.4, 3.6, 2.8), (3.2, 2.6, 2.0, 1.4), ventosas, violeta)
+        for x, largo in ((-2.6, 2.4), (-0.3, 3.2), (2.0, 2.4)):
+            m.caja('head', [x, 24 - largo, -4.3], [0.6, largo, 0.6], punta(indigo, piel))
+            m.luz('head', [x - 0.05, 24 - largo - 0.3, -4.35], [0.7, 0.5, 0.7], liso(cian))
+        m.caja('body', [-1.9, 17.6, -2.6], [3.8, 3.4, 0.3], liso(piel))
+        faro(m, 'body', [-1.3, 18.2, -2.75], [2.6, 2.2, 0.25], violeta)
+        m.caja('body', [-0.4, 18.5, -2.85], [0.8, 1.6, 0.15], liso(piel))
+    m.guardar()
+
+
+# ============================================================================================== Resonna (eco)
+def resonna(n):
+    m = Marca('resonna', n)
+    plata, pizarra, verde, luz = (224, 230, 240), (72, 82, 108), (36, 176, 190), (176, 250, 255)
+    # 1: marcas de onda en las sienes, un rombo en la frente, pulseras y el diapasón al cuello
+    for i, (z, alto) in enumerate(((-3.0, 1.2), (-1.9, 2.4), (-0.8, 3.6))):
+        m.par('head', [-4.2, 27.4 - alto / 2, z], [0.2, alto, 0.5], liso(verde))
+    m.caja('head', [-0.5, 29.6, -4.15], [1.0, 1.0, 0.15], liso(verde))
+    for y in (13.0, 14.6):
+        m.par('right_arm', [-8.2, y, -2.2], [4.4, 0.8, 4.4], metal(plata))
+    m.caja('body', [-0.25, 17.6, -2.4], [0.5, 2.2, 0.3], metal(plata))
+    m.caja('body', [-0.9, 19.6, -2.4], [1.8, 0.4, 0.3], metal(plata))
+    m.caja('body', [-0.9, 20.0, -2.4], [0.4, 2.0, 0.3], metal(plata))
+    m.caja('body', [0.5, 20.0, -2.4], [0.4, 2.0, 0.3], metal(plata))
+    if n >= 2:
+        # 2: orejas largas de aleta, la gargantilla que resuena y una bocina en cada hombro
+        m.par('head', [-9.0, 27.2, 0.2], [5.0, 2.0, 0.5], punta(verde, plata), rot=[0, 0, 32], piv=[-4, 28, 0.45])
+        m.par('head', [-7.4, 25.8, 0.2], [3.4, 1.3, 0.5], punta(pizarra, verde), rot=[0, 0, 12], piv=[-4, 26.4, 0.45])
+        aro(m, 'body', (0, 22.4, 0), 4.7, 0.7, metal(plata), alto=1.6)
+        m.caja('body', [-4.7, 22.4, -2.9], [9.4, 1.6, 0.7], metal(plata))
+        m.caja('body', [-4.7, 22.4, 2.2], [9.4, 1.6, 0.7], metal(plata))
+        faro(m, 'body', [-0.6, 22.7, -3.05], [1.2, 1.0, 0.2], verde)
+        for i, (lado, alto) in enumerate(((2.0, 24.0), (3.2, 24.8), (4.6, 25.6))):
+            m.par('right_arm', [-6.0 - lado / 2, alto, -lado / 2], [lado, 0.8, lado], metal(plata))
+        m.par('right_arm', [-7.7, 26.35, -1.7], [3.4, 0.1, 3.4], liso(pizarra))
+    if n >= 3:
+        # 3: tres anillos de sonido alrededor (cuerpo, cintura y cabeza), el resonador del pecho y los ojos encendidos
+        aro8(m, 'head', (0, 30.2, 0), 6.4, 0.8, metal(plata, 0.4), nodos=luz)
+        aro8(m, 'body', (0, 20.6, 0), 9.4, 0.9, metal(verde, 0.4), nodos=luz)
+        aro8(m, 'body', (0, 13.4, 0), 11.0, 0.9, metal(plata, 0.4), nodos=luz)
+        m.caja('body', [-2.0, 15.2, -2.6], [4.0, 4.0, 0.3], metal(pizarra))
+        faro(m, 'body', [-1.4, 15.8, -2.75], [2.8, 2.8, 0.25], verde)
+        m.caja('body', [-0.6, 16.6, -2.85], [1.2, 1.2, 0.15], liso(pizarra))
+        m.par('head', [-3.2, 27, -4.15], [1.8, 0.9, 0.2], liso(luz), luz=True)
+    m.guardar()
+
+
+# ============================================================================================== Aevum (tiempo)
+def aevum(n):
+    m = Marca('aevum', n)
+    bronce, bronce2, arena, arena2, vidrio, crema, luz = (198, 142, 72), (118, 78, 40), (236, 208, 150), (204, 170, 110), (190, 226, 236), (240, 232, 210), (255, 196, 96)
+
+    def granos(face, x, y, w, h):
+        return arena2 if (x * 5 + y * 3) % 7 == 0 else arena
+
+    def bulbo(lleno):
+        return lambda face, x, y, w, h: arena if y >= h * (1 - lleno) else vidrio
+
+    def engrane(hueso, x, y, z, lado, fondo=0.4):
+        d = lado / 3
+        m.caja(hueso, [x - lado / 2, y - lado / 2, z], [lado, lado, fondo], metal(bronce))
+        for o, t in (([x - d / 2, y + lado / 2, z], [d, d * 0.8, fondo]), ([x - d / 2, y - lado / 2 - d * 0.8, z], [d, d * 0.8, fondo]),
+                     ([x - lado / 2 - d * 0.8, y - d / 2, z], [d * 0.8, d, fondo]), ([x + lado / 2, y - d / 2, z], [d * 0.8, d, fondo])):
+            m.caja(hueso, o, t, metal(bronce))
+        m.caja(hueso, [x - d / 2, y - d / 2, z - 0.12], [d, d, fondo + 0.24], liso(bronce2))
+    # 1: arena en las manos y un reloj de bolsillo colgado del cinto
+    m.par('right_arm', [-8.2, 12, -2.2], [4.4, 4.2, 4.4], granos)
+    m.par('right_arm', [-8.15, 16.2, -2.15], [4.3, 0.8, 4.3], lambda face, x, y, w, h: arena if x % 2 == 0 else arena2)
+    m.caja('body', [-3.8, 13.2, -2.4], [3.0, 0.3, 0.3], liso(bronce2))
+    m.caja('body', [-1.2, 10.9, -2.6], [2.4, 2.4, 0.5], metal(bronce))
+    m.caja('body', [-0.8, 11.3, -2.75], [1.6, 1.6, 0.2], liso(crema))
+    m.caja('body', [-0.15, 12.0, -2.85], [0.3, 0.8, 0.12], liso(bronce2))
+    m.caja('body', [-0.15, 12.0, -2.85], [0.7, 0.3, 0.12], liso(bronce2))
+    if n >= 2:
+        # 2: brazales de bronce, el engrane del pecho, el monóculo y el reloj de arena que flota junto al hombro
+        m.par('right_arm', [-8.3, 16.8, -2.3], [4.6, 1.3, 4.6], metal(bronce))
+        engrane('body', 0, 19.2, -2.6, 3.0)
+        aro_v(m, 'head', (-2.3, 27.4, -4.5), 1.6, 0.45, metal(bronce), fondo=0.35)
+        m.caja('head', [-4.15, 23.6, -4.4], [0.25, 2.4, 0.25], liso(bronce2))
+        for x, z in ((5.5, -1.5), (8.2, 1.2)):
+            m.caja('body', [x, 27.1, z], [0.3, 6.0, 0.3], metal(bronce2))
+        m.caja('body', [5.3, 26.5, -1.7], [3.4, 0.6, 3.4], metal(bronce))
+        m.caja('body', [5.3, 33.1, -1.7], [3.4, 0.6, 3.4], metal(bronce))
+        m.caja('body', [5.8, 27.1, -1.2], [2.4, 1.7, 2.4], bulbo(0.75))
+        m.caja('body', [6.2, 28.8, -0.8], [1.6, 0.9, 1.6], liso(vidrio))
+        m.caja('body', [6.2, 30.4, -0.8], [1.6, 0.9, 1.6], liso(vidrio))
+        m.caja('body', [5.8, 31.3, -1.2], [2.4, 1.8, 2.4], bulbo(0.35))
+        faro(m, 'body', [6.75, 29.6, -0.25], [0.5, 0.9, 0.5], luz)
+    if n >= 3:
+        # 3: la gran esfera de reloj a la espalda con sus manecillas encendidas, engranes sueltos y el ojo del tiempo
+        aro_v(m, 'body', (0, 18, 2.6), 7.2, 1.1, metal(bronce), fondo=0.7)
+        aro_v(m, 'body', (0, 18, 2.75), 7.0, 0.7, metal(bronce2, 0.2), fondo=0.4, rot=[0, 0, 45])
+        for o, t in (([-0.4, 22.6, 2.7], [0.8, 1.5, 0.5]), ([-0.4, 11.9, 2.7], [0.8, 1.5, 0.5]), ([-6.1, 17.6, 2.7], [1.5, 0.8, 0.5]),
+                     ([4.6, 17.6, 2.7], [1.5, 0.8, 0.5])):
+            m.caja('body', o, t, liso(crema))
+        for largo, ancho, ang in ((4.4, 0.9, -38), (6.2, 0.6, 66)):
+            m.caja('body', [-ancho / 2, 18, 3.1], [ancho, largo, 0.4], liso(luz), rot=[0, 0, ang], piv=[0, 18, 3.3])
+            m.luz('body', [-ancho / 2 - 0.05, 18, 3.05], [ancho + 0.1, largo + 0.05, 0.5], liso(luz), [0, 0, ang], [0, 18, 3.3])
+        m.caja('body', [-0.8, 17.2, 2.9], [1.6, 1.6, 0.8], metal(bronce2))
+        engrane('body', -8.4, 27.6, 1.0, 2.1)
+        engrane('body', -6.6, 30.6, 1.6, 1.4)
+        m.luz('head', [-3.1, 27, -4.15], [1.6, 0.9, 0.15], liso(luz))
+    m.guardar()
+
+
+DIOSES = [poseidon, thor, anubis, quetzalcoatl, lithara, zeus, hades, odin, ra, nivara, atenea, ares, hermes, loki, hela,
+          morvek, zumbra, oor, resonna, aevum]
 
 
 def estatuas():

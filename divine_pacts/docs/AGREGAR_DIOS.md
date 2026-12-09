@@ -3,10 +3,9 @@
 Guía para quien continúe el mod (persona u otro modelo). Un dios nuevo son **cuatro pasos** y ninguno necesita eventos de Forge ni
 código distinto por versión. Antes de empezar: leer `axelis_core/docs/RECETAS.md`. El mod vive en la rama `core-2.0`.
 
-**Estado: 15 de 25 dioses.** Hechos: Poseidón, Thor, Anubis, Quetzalcóatl, Lithara, Zeus, Hades, Odín, Ra, Nivara, Atenea, Ares,
-Hermes, Loki, Hela. **Faltan** (de 5 en 5): 10 inventados (ideas: hongos, enjambre, abismo marino, sonido, tiempo,
-máquinas, espejos, sangre, vacío, magma; dos o tres inspirados en cosas populares de series o videojuegos, **sin copiar nombres ni
-diseños**).
+**Estado: 20 de 25 dioses.** Hechos: Poseidón, Thor, Anubis, Quetzalcóatl, Lithara, Zeus, Hades, Odín, Ra, Nivara, Atenea, Ares,
+Hermes, Loki, Hela y los inventados Morvek (hongos), Zumbra (enjambre), Oor (abismo), Resonna (eco) y Aevum (tiempo).
+**Faltan** 5 inventados (ideas: máquinas, espejos, sangre, vacío, magma).
 
 ## Lo que Axelis quiere (no cambiar sin preguntarle)
 - Cada dios: **un don, un poder (tecla V), una carga** y cosas que **le agradan y le ofenden**. La marca del cuerpo va **de menos a
@@ -33,6 +32,14 @@ Piezas listas (todas iguales en 1.20.1 y 26.3):
 - **Favor**: `Pactos.favor(p, n)` (entero) y `Pactos.gota(p, e, fracción)` (lo que es por tiempo). Lo que hace el jugador se lee de
   sus estadísticas: `Pactos.subio(p, e, Stats.MOB_KILLS)` (cuánto subió desde el segundo anterior) y
   `Pactos.mato(p, e, Plat.tipo("minecraft:zombie"))`. Romper bloques: `Dioses.alRomper`.
+- **Curar con el tiempo**: `sanar(p, e, cadaSegundos)`. OJO: el efecto de regeneración renovado cada segundo NUNCA cura (cura
+  cuando a su cuenta le falta un múltiplo de 50 ticks, y renovándolo no pasa por ahí); por eso se cura a mano.
+- **Quitar un efecto** (inmunidad al veneno): `limpiar(p, "poison")`. **Auras** (algo que afecta solo a enemigos de verdad, no a
+  vacas ni aldeanos): filtrar con `hostil(p, x)`.
+- **Partículas**: `Combate.particulas(mundo, "nombre", ...)` acepta los nombres cortos del Core y cualquier id de partícula simple del
+  juego ("sculk_soul", "squid_ink", "note"...). Si el nombre no existe no sale nada y no avisa: revisar que esté bien escrito.
+- **Marcas** (`herramientas/marcas.py`): `faro` (luz que también se ve en la estatua), `seta`, `aro8` (anillo redondo), `aro_v`
+  (marco de pie), `brazo_curvo` (tentáculos), además de `capa`, `faldellin`, `ala_hombro` y `punta_arma`.
 - **Vida máxima del pacto**: `.vida(14)` al final del `new Dios(...)` (20 = normal; Hermes 14, Hela 16).
 - **Compañeros** (su equipo, o todos si nadie tiene equipo): `companeros(p, radio)`. **Mover a alguien de lugar**: con el comando
   `execute as <uuid> at @s run tp @s x y z` (ver `trueque`).

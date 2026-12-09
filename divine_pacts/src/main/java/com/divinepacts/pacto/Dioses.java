@@ -51,6 +51,14 @@ public final class Dioses {
     public static final Dios LOKI = nuevo(new Dios("loki", 0x6FE07A, "minecraft:ender_pearl", 25, "", Dioses::loki, Dioses::trueque));
     public static final Dios HELA = nuevo(new Dios("hela", 0x8CF0D8, "minecraft:bone", 30, "", Dioses::hela, Dioses::cosecha).vida(16));
 
+    // cuarta tanda (inventados)
+    public static final Dios MORVEK = nuevo(new Dios("morvek", 0xE87AB8, "minecraft:red_mushroom", 30, "", Dioses::morvek, Dioses::esporas));
+    public static final Dios ZUMBRA = nuevo(new Dios("zumbra", 0xC6E03A, "minecraft:honeycomb", 25, "", Dioses::zumbra, Dioses::enjambre));
+    public static final Dios OOR = nuevo(new Dios("oor", 0x7A70FF, "minecraft:glow_ink_sac", 25, "divine_pacts.medidor.hondura", Dioses::oor,
+            Dioses::tentaculos));
+    public static final Dios RESONNA = nuevo(new Dios("resonna", 0xDDE6F5, "minecraft:echo_shard", 30, "", Dioses::resonna, Dioses::alarido));
+    public static final Dios AEVUM = nuevo(new Dios("aevum", 0xF08A4B, "minecraft:clock", 45, "", Dioses::aevum, Dioses::retorno));
+
     private Dioses() {
     }
 
@@ -142,6 +150,356 @@ public final class Dioses {
 
     private static boolean conEscudo(ServerPlayer p) {
         return Plat.itemId(p.getOffhandItem().getItem()).equals("minecraft:shield") || Plat.itemId(p.getMainHandItem().getItem()).equals("minecraft:shield");
+    }
+
+    /**
+     * Cura medio corazón cada {@code cada} segundos y enseña el icono de regeneración. (El efecto de regeneración solo, renovado
+     * cada segundo, nunca llega a curar: cura cuando a su cuenta le falta un múltiplo de 50 ticks, y renovándolo no pasa por ahí.)
+     */
+    private static void sanar(ServerPlayer p, Estado e, int cada) {
+        efecto(p, "regeneration", 0);
+        if (e.mas("sana", 1) >= cada) {
+            e.poner("sana", 0);
+            if (p.getHealth() < p.getMaxHealth()) {
+                p.heal(1F);
+            }
+        }
+    }
+
+    /** Le quita un efecto por su id (con el comando: igual en todas las versiones). */
+    private static void limpiar(ServerPlayer p, String efecto) {
+        var s = Plat.server(p);
+        if (s != null) {
+            s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "effect clear " + p.getStringUUID() + " minecraft:" + efecto);
+        }
+    }
+
+    /** ¿Es alguien con quien pelea? Un monstruo, algo que lo persigue o con quien acaba de cambiar golpes (para las auras). */
+    private static boolean hostil(ServerPlayer p, LivingEntity x) {
+        return x instanceof net.minecraft.world.entity.monster.Enemy || x instanceof Mob m && m.getTarget() == p || p.getLastHurtByMob() == x
+                || x.getLastHurtByMob() == p;
+    }
+
+    // ------------------------------------------------------------------ Morvek (hongos)
+
+    /** En la oscuridad se cura y el veneno no le hace nada; a plena luz (el sol o pegado a una antorcha) le da hambre. */
+    private static void morvek(ServerPlayer p, int nivel, Estado e) {
+        int luz = p.level().getMaxLocalRawBrightness(p.blockPosition());
+        limpiar(p, "poison");
+        if (luz <= 7) {
+            sanar(p, e, nivel >= 3 ? 2 : 3);
+            if (nivel >= 2) {
+                Plat.efecto(p, "minecraft:night_vision", LARGO, 0);
+            }
+            Pactos.gota(p, e, 1F / 60F);
+        } else if (luz >= 13) {
+            efecto(p, "hunger", 0);
+        }
+        if (nivel >= 3) {
+            // las esporas que lo rodean envenenan a quien se le pega
+            for (LivingEntity x : cerca(p, p.position(), 3)) {
+                if (hostil(p, x)) {
+                    Plat.efecto(x, "minecraft:poison", 60, 0);
+                }
+            }
+            Combate.particulas(p.level(), "spore_blossom_air", p.position().add(0, 1.2, 0), 3, 1.2, 0.8, 1.2, 0);
+        }
+        Pactos.gota(p, e, Pactos.subio(p, e, Stats.MOB_KILLS) * (luz <= 7 ? 0.8F : 0.4F));
+        Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
+    }
+
+    /** Las esporas: una nube que envenena, marea y frena a los enemigos que lo rodean. */
+    private static boolean esporas(ServerPlayer p, int nivel) {
+        double radio = 4 + nivel * 0.5;
+        for (LivingEntity x : cerca(p, p.position(), radio)) {
+            golpe(p, x, 2F + nivel);
+            Plat.efecto(x, "minecraft:poison", 100 + nivel * 40, 1);
+            Plat.efecto(x, "minecraft:nausea", 140, 0);
+            Plat.efecto(x, "minecraft:slowness", 80, 0);
+        }
+        Vec3 c = p.position().add(0, 1, 0);
+        Combate.particulas(p.level(), "spore_blossom_air", c, 120, radio * 0.5, 0.9, radio * 0.5, 0.01);
+        Combate.particulas(p.level(), "mycelium", c, 80, radio * 0.5, 0.9, radio * 0.5, 0.01);
+        Combate.particulas(p.level(), "sneeze", c, 40, radio * 0.4, 0.6, radio * 0.4, 0.04);
+        Combate.sonido(p.level(), p.position(), "minecraft:entity.puffer_fish.blow_up", 1.2F, 0.6F);
+        Combate.sonido(p.level(), p.position(), "minecraft:block.fungus.break", 1.4F, 0.7F);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ Zumbra (enjambre)
+
+    private static final String[] BICHOS = {"spider", "cave_spider", "bee", "silverfish", "endermite"};
+
+    /**
+     * El enjambre que la rodea pica cada 2 segundos a los enemigos cercanos, y arañas, abejas y demás bichos no la atacan. Bajo la
+     * lluvia, en el agua o en llamas el enjambre se dispersa: no pica y ella queda débil.
+     */
+    private static void zumbra(ServerPlayer p, int nivel, Estado e) {
+        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(16), x -> x.getTarget() == p)) {
+            String id = net.minecraft.world.entity.EntityType.getKey(m.getType()).getPath();
+            for (String b : BICHOS) {
+                if (b.equals(id)) {
+                    m.setTarget(null);
+                }
+            }
+        }
+        if (mojado(p) || p.isOnFire()) {
+            efecto(p, "weakness", 0);
+        } else {
+            Combate.particulas(p.level(), "falling_honey", p.position().add(0, 1.3, 0), 2, 0.7, 0.5, 0.7, 0);
+            if (e.mas("pica", 1) >= 2) {
+                e.poner("pica", 0);
+                for (LivingEntity x : cerca(p, p.position(), 2.5 + nivel * 0.5)) {
+                    if (hostil(p, x)) {
+                        golpe(p, x, nivel >= 3 ? 2F : 1F);
+                        if (nivel >= 2) {
+                            Plat.efecto(x, "minecraft:slowness", 40, 0);
+                        }
+                        Combate.particulas(p.level(), "crit", x.position().add(0, 1, 0), 4, 0.3, 0.4, 0.3, 0.1);
+                    }
+                }
+            }
+        }
+        Pactos.favor(p, -3F * Pactos.mato(p, e, Plat.tipo("minecraft:bee")));
+        Pactos.gota(p, e, Pactos.subio(p, e, Stats.MOB_KILLS) * 0.5F);
+        Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
+    }
+
+    /** El enjambre: lo lanza contra quien mira (y los que estén junto a él); sin nadie en la mira, estalla a su alrededor. */
+    private static boolean enjambre(ServerPlayer p, int nivel) {
+        LivingEntity t = mirado(p, 14 + nivel * 2);
+        Vec3 centro = t != null ? t.position() : p.position();
+        List<LivingEntity> todos = new ArrayList<>(cerca(p, centro, t != null ? 3.5 : 5));
+        if (t != null && !todos.contains(t)) {
+            todos.add(t);
+        }
+        for (LivingEntity x : todos) {
+            golpe(p, x, 3F + nivel);
+            Plat.efecto(x, "minecraft:poison", 100 + nivel * 40, 1);
+            Plat.efecto(x, "minecraft:blindness", 60, 0);
+            Plat.efecto(x, "minecraft:slowness", 80, 1);
+            Combate.particulas(p.level(), "crit", x.position().add(0, 1, 0), 20, 0.4, 0.7, 0.4, 0.3);
+        }
+        Vec3 desde = p.getEyePosition(), paso = centro.add(0, 1, 0).subtract(desde);
+        for (int i = 1; i <= 8 && t != null; i++) {
+            Combate.particulas(p.level(), "wax_on", desde.add(paso.scale(i / 8.0)), 6, 0.25, 0.25, 0.25, 2);
+        }
+        Combate.particulas(p.level(), "wax_on", centro.add(0, 1, 0), 50, 1.4, 0.9, 1.4, 4);
+        Combate.sonido(p.level(), centro, "minecraft:entity.bee.loop_aggressive", 1.6F, 1.3F);
+        Combate.sonido(p.level(), p.position(), "minecraft:entity.bee.sting", 1.2F, 0.8F);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ Oor (abismo)
+
+    /**
+     * Cuanto más hondo, más fuerte: la hondura va de 0 en la superficie (y 63) a 1 en lo más hondo (y -37); fuera del mundo normal
+     * cuenta como media. La luz del día lo debilita.
+     */
+    private static void oor(ServerPlayer p, int nivel, Estado e) {
+        float hondo = superficie(p) ? Math.max(0F, Math.min(1F, (63F - (float) p.getY()) / 100F)) : 0.5F;
+        e.medidor = hondo;
+        efecto(p, "water_breathing", 0);
+        if (hondo > 0.12F) {
+            Plat.efecto(p, "minecraft:night_vision", LARGO, 0);
+        }
+        if (hondo >= 0.3F) {
+            efecto(p, "resistance", 0);
+        }
+        if (hondo >= 0.6F && nivel >= 2) {
+            efecto(p, "strength", 0);
+        }
+        if (hondo >= 0.6F && nivel >= 3) {
+            efecto(p, "haste", 1);
+        }
+        boolean sol = deDia(p) && bajoCielo(p) && !p.isUnderWater();
+        if (sol) {
+            efecto(p, "weakness", 0);
+            Pactos.gota(p, e, -1F / 90F);
+        }
+        if (hondo >= 0.6F) {
+            Pactos.gota(p, e, 1F / 40F);
+        }
+        Pactos.gota(p, e, Pactos.subio(p, e, Stats.MOB_KILLS) * (hondo >= 0.3F ? 1F : 0.3F));
+        Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
+    }
+
+    /** Los tentáculos: jalan hacia él a quien mira (como avatar, también a los que estén junto) y lo dejan lento y a oscuras. */
+    private static boolean tentaculos(ServerPlayer p, int nivel) {
+        LivingEntity t = mirado(p, 12 + nivel * 4);
+        if (t == null) {
+            Plat.msg(p, net.minecraft.network.chat.Component.translatable("divine_pacts.sin_blanco"), true);
+            return false;
+        }
+        List<LivingEntity> todos = new ArrayList<>();
+        todos.add(t);
+        if (nivel >= 3) {
+            for (LivingEntity x : cerca(p, t.position(), 4)) {
+                if (x != t) {
+                    todos.add(x);
+                }
+            }
+        }
+        for (LivingEntity x : todos) {
+            Vec3 d = p.position().subtract(x.position());
+            double dist = d.length(), f = Math.min(2.6, 0.5 + dist * 0.17);
+            Vec3 n = dist < 0.1 ? Vec3.ZERO : d.scale(1 / dist);
+            golpe(p, x, 3F + nivel);
+            Plat.push(x, n.x * f, 0.3 + Math.max(0, n.y) * f, n.z * f);
+            Plat.efecto(x, "minecraft:slowness", 60 + nivel * 20, 2);
+            Plat.efecto(x, "minecraft:darkness", 100, 0);
+            for (int i = 0; i <= 10; i++) {
+                Combate.particulas(p.level(), "squid_ink", x.position().add(0, 1, 0).add(d.scale(i / 10.0)), 3, 0.15, 0.15, 0.15, 0.01);
+            }
+            Combate.particulas(p.level(), "glow_squid_ink", x.position().add(0, 1, 0), 14, 0.4, 0.6, 0.4, 0.03);
+        }
+        Combate.sonido(p.level(), p.position(), "minecraft:entity.squid.squirt", 1.4F, 0.6F);
+        Combate.sonido(p.level(), t.position(), "minecraft:entity.warden.tendril_clicks", 2F, 0.8F);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ Resonna (eco)
+
+    /**
+     * El eco: al agacharse oye a todo ser cercano (lo ve a través de las paredes); como avatar lo oye siempre, a media distancia. Hace
+     * ruido: cada tanto, un par de monstruos cercanos la encuentran aunque no la vean.
+     */
+    private static void resonna(ServerPlayer p, int nivel, Estado e) {
+        double radio = p.isShiftKeyDown() ? 10 + nivel * 4 : nivel >= 3 ? 9 : 0;
+        if (radio > 0) {
+            for (LivingEntity x : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(radio), x -> x != p && x.isAlive())) {
+                Plat.efecto(x, "minecraft:glowing", 50, 0);
+            }
+        }
+        if (!p.isCreative() && !p.isSpectator() && e.mas("ruido", 1) >= 6) {
+            e.poner("ruido", 0);
+            int n = 0;
+            for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(20), x -> x.isAlive() && x.getTarget() == null
+                    && x instanceof net.minecraft.world.entity.monster.Enemy && !(x instanceof net.minecraft.world.entity.NeutralMob))) {
+                m.setTarget(p);
+                if (++n >= 2) {
+                    break;
+                }
+            }
+        }
+        int musica = Pactos.subio(p, e, Stats.PLAY_NOTEBLOCK) + Pactos.subio(p, e, Stats.TUNE_NOTEBLOCK) + 3 * Pactos.subio(p, e, Stats.PLAY_RECORD)
+                + Pactos.subio(p, e, Stats.BELL_RING);
+        Pactos.gota(p, e, Math.min(4, musica) * 0.5F);
+        Pactos.gota(p, e, Pactos.subio(p, e, Stats.MOB_KILLS) * 0.5F);
+        Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
+    }
+
+    /** El alarido: un grito que golpea, aturde y aleja a los enemigos, y rompe el cristal cercano (si el jugador puede construir ahí). */
+    private static boolean alarido(ServerPlayer p, int nivel) {
+        double radio = 5 + nivel;
+        for (LivingEntity x : cerca(p, p.position(), radio)) {
+            golpe(p, x, 4F + nivel);
+            Combate.empujarDesde(x, p.position(), 1.5, 0.45);
+            Plat.efecto(x, "minecraft:slowness", 60, 3);
+            Plat.efecto(x, "minecraft:weakness", 100, 0);
+            Plat.efecto(x, "minecraft:nausea", 120, 0);
+        }
+        if (p.mayBuild()) {
+            List<net.minecraft.core.BlockPos> vidrios = new ArrayList<>();
+            for (net.minecraft.core.BlockPos b : net.minecraft.core.BlockPos.betweenClosed(p.blockPosition().offset(-3, -1, -3), p.blockPosition().offset(3, 3, 3))) {
+                if (net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(p.level().getBlockState(b).getBlock()).getPath().contains("glass")) {
+                    vidrios.add(b.immutable());
+                }
+            }
+            for (net.minecraft.core.BlockPos b : vidrios) {
+                p.level().destroyBlock(b, false);
+            }
+        }
+        Vec3 mira = p.getLookAngle();
+        for (int i = 1; i <= 3; i++) {
+            Combate.particulas(p.level(), "sonic_boom", p.getEyePosition().add(mira.scale(i * 1.6)), 1, 0, 0, 0, 0);
+        }
+        Combate.particulas(p.level(), "note", p.position().add(0, 1.2, 0), 24, radio * 0.45, 0.8, radio * 0.45, 1);
+        Combate.sonido(p.level(), p.position(), "minecraft:entity.warden.sonic_boom", 1.2F, 1.2F);
+        Combate.sonido(p.level(), p.position(), "minecraft:block.amethyst_block.resonate", 2F, 0.6F);
+        Fx.shakeNear(p, radio + 2, 0.5F, 12);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ Aevum (tiempo)
+
+    /** Un instante del pasado del jugador: dónde estaba y cuánta vida tenía. */
+    private record Momento(double x, double y, double z, float vida, Object mundo) {
+    }
+
+    private static final java.util.Map<java.util.UUID, java.util.ArrayDeque<Momento>> PASADO = new java.util.HashMap<>();
+
+    /**
+     * El tiempo corre a su favor: el hambre le baja más lento y, con favor, pica más rápido y corre. Pero los golpes fuertes (2
+     * corazones o más en un segundo) le traban el tiempo y queda lento. Guarda sus últimos segundos para el Retorno.
+     */
+    private static void aevum(ServerPlayer p, int nivel, Estado e) {
+        java.util.ArrayDeque<Momento> cola = PASADO.computeIfAbsent(p.getUUID(), k -> new java.util.ArrayDeque<>());
+        cola.addLast(new Momento(p.getX(), p.getY(), p.getZ(), p.getHealth(), p.level().dimension()));
+        while (cola.size() > 8) {
+            cola.removeFirst();
+        }
+        if (e.mas("ayuno", 1) >= 32 - nivel * 6) {
+            e.poner("ayuno", 0);
+            var comida = p.getFoodData();
+            if (comida.getFoodLevel() < 20) {
+                comida.setFoodLevel(comida.getFoodLevel() + 1);
+            }
+        }
+        if (nivel >= 2) {
+            efecto(p, "haste", 0);
+        }
+        if (nivel >= 3) {
+            efecto(p, "speed", 0);
+        }
+        int vida = Math.round(p.getHealth() * 10), antes = e.ver("vidaAntes");
+        if (antes - vida >= 40) {
+            Plat.efecto(p, "minecraft:slowness", 60, 1);
+            Combate.particulas(p.level(), "reverse_portal", p.position().add(0, 1, 0), 20, 0.4, 0.7, 0.4, 0.02);
+        }
+        e.poner("vidaAntes", vida);
+        Pactos.gota(p, e, 1F / 90F);
+        Pactos.favor(p, 3F * Pactos.subio(p, e, Stats.SLEEP_IN_BED));
+        Pactos.gota(p, e, Pactos.subio(p, e, Stats.MOB_KILLS) * 0.3F);
+        Pactos.favor(p, 3F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
+    }
+
+    /** El retorno: vuelve a donde estaba hace 5 segundos (6 y 7 con favor) y, si entonces tenía más vida, la recupera. */
+    private static boolean retorno(ServerPlayer p, int nivel) {
+        java.util.ArrayDeque<Momento> cola = PASADO.get(p.getUUID());
+        var s = Plat.server(p);
+        if (cola == null || cola.size() < 3 || s == null) {
+            Plat.msg(p, net.minecraft.network.chat.Component.translatable("divine_pacts.sin_pasado"), true);
+            return false;
+        }
+        Momento m = null;
+        int saltar = Math.max(0, cola.size() - (4 + nivel));
+        for (Momento x : cola) {
+            if (saltar-- <= 0) {
+                m = x;
+                break;
+            }
+        }
+        if (m == null || m.mundo() != p.level().dimension()) {
+            Plat.msg(p, net.minecraft.network.chat.Component.translatable("divine_pacts.sin_pasado"), true);
+            return false;
+        }
+        Vec3 antes = p.position(), alla = new Vec3(m.x(), m.y(), m.z());
+        s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(),
+                "execute as " + p.getStringUUID() + " at @s run tp @s " + m.x() + " " + m.y() + " " + m.z());
+        if (m.vida() > p.getHealth()) {
+            p.setHealth(Math.min(p.getMaxHealth(), m.vida()));
+        }
+        p.clearFire();
+        p.resetFallDistance();
+        cola.clear();
+        for (Vec3 c : new Vec3[] {antes, alla}) {
+            Combate.particulas(p.level(), "reverse_portal", c.add(0, 1, 0), 50, 0.3, 0.8, 0.3, 0.05);
+            Combate.particulas(p.level(), "end_rod", c.add(0, 1, 0), 12, 0.3, 0.8, 0.3, 0.02);
+        }
+        Combate.sonido(p.level(), alla, "minecraft:block.bell.resonate", 1.2F, 1.6F);
+        Combate.sonido(p.level(), alla, "minecraft:block.respawn_anchor.deplete", 1F, 1.4F);
+        return true;
     }
 
     // ------------------------------------------------------------------ Atenea (estrategia)
@@ -507,7 +865,7 @@ public final class Dioses {
     private static void ra(ServerPlayer p, int nivel, Estado e) {
         boolean sol = deDia(p) && bajoCielo(p);
         if (sol) {
-            efecto(p, "regeneration", 0);
+            sanar(p, e, 3);
             if (nivel >= 3) {
                 efecto(p, "strength", 0);
             }
