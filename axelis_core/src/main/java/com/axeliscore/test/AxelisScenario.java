@@ -137,7 +137,7 @@ final class AxelisScenario {
             t.cmd("kill @e[type=!player]");
             // el Coloso empieza dormido (una estatua): desde lejos no despierta
             t.cmd("execute positioned 0.5 -60 -2.5 rotated 0 0 run axeliscore combate jefe dormido");
-            t.lookFrom(3.0, G + 1.2, -3.2, 0.5, G + 1.8, 7.5);
+            t.lookFrom(3.0, G + 1.0, -3.2, 0.5, G + 4.4, 7.5);
         });
         t.photo("10_jefe_dormido", 300, AxelisScenario::limpiarChat);
         t.add("axelis: el jefe sigue dormido", 100, () -> {
@@ -146,7 +146,8 @@ final class AxelisScenario {
         });
         // despierta: se levanta, ruge, sale su nombre en la franja chica de arriba y aparece la barra
         t.photo("10_jefe_despierta", 2450, () -> t.cmd("axeliscore combate despertar"));
-        t.add("axelis: termina de despertar", 1500, () -> t.lookFrom(2.5, G + 1, 1.0, 0.5, G + 2.0, 7.5));
+        // mirando un poco por encima de su cabeza: así no sale la tarjeta de "lo que miras" y el jefe no tapa su barra
+        t.add("axelis: termina de despertar", 1500, () -> t.lookFrom(3.0, G + 1.0, -1.2, 0.5, G + 4.9, 7.5));
         t.photo("10_jefe", 300, AxelisScenario::limpiarChat);
         t.photo("10_jefe_martillazo", 1000, () -> t.cmd("axeliscore combate ataque martillazo"));
         t.add("axelis: termina el martillazo", 2200, () -> {
