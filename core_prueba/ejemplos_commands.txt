@@ -1,3 +1,5 @@
+forceload add ~-24 ~-24 ~24 ~24
+#pausa 5
 axeliscore combate prueba
 #pausa 4
 axeliscore combate revisar
