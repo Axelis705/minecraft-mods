@@ -47,8 +47,10 @@ def cyc(bone_vals, length, phase=0.0, ease=C):
 
 
 # ================================================================================================================ BESTIA
-def bestia():
-    fur, dark, belly, mane, ember = (128, 124, 120), (74, 70, 70), (176, 170, 160), (52, 48, 52), (255, 136, 48)
+def bestia(variante=None, colores=None):
+    """El lobo de ceniza. Con {@code variante} y {@code colores} (pelo, oscuro, panza, melena, brasa) solo pinta otra textura para el
+    mismo modelo (textures/entity/<variante>.png): así sale el acechador, el enemigo de muestra."""
+    fur, dark, belly, mane, ember = colores or ((128, 124, 120), (74, 70, 70), (176, 170, 160), (52, 48, 52), (255, 136, 48))
     c = Creature("geometry.axelis_core.bestia", 128, 64, seed=11)
 
     def body(face, x, y, w, h):
@@ -148,6 +150,10 @@ def bestia():
     c.bone("eyes", [0, 17, -14.5], "head")
     c.plane("eyes", [-3, 17, -14.53], 6, 1, eyes)
     c.glow("eyes")
+    if variante:
+        import tempfile
+        c.build(os.path.join(tempfile.mkdtemp(), "x.geo.json"), out(variante)[1])
+        return
     c.build(*out("bestia"))
 
     an = []
@@ -561,8 +567,14 @@ def chispa():
     save_anims("chispa", an, os.path.join(A, "animations", "chispa.animation.json"))
 
 
+def acechador():
+    """El enemigo de muestra (combat/Enemigo): el mismo lobo, de noche y con brasas de cristal. Solo cambia la textura."""
+    bestia("acechador", ((62, 66, 88), (30, 32, 48), (104, 110, 136), (22, 22, 36), (110, 224, 255)))
+
+
 if __name__ == "__main__":
     bestia()
+    acechador()
     alado()
     gelatina()
     coloso()

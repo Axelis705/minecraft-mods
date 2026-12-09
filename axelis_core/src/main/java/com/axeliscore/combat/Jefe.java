@@ -104,6 +104,14 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
         }
     }
 
+    /**
+     * false: pelea como jefe (ataques con aviso, fases si quiere) pero es un enemigo común: sin barra grande, sin música y sin
+     * letrero de jefe; lleva la barra de vida chica encima. Para eso está {@link Enemigo}.
+     */
+    public boolean esJefe() {
+        return true;
+    }
+
     /** ¿Está dormido? (no camina, no ataca, no recibe daño y no tiene barra). */
     public boolean dormido() {
         return entityData.get(DORMIDO);
@@ -186,7 +194,7 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
 
     /** Música de la fase actual ("" = ninguna). */
     public String musica() {
-        return dormido() ? "" : faseActual().musica;
+        return dormido() || !esJefe() ? "" : faseActual().musica;
     }
 
     /** ¿Está entrando a una fase? (no recibe daño). */
@@ -472,7 +480,7 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
     @Override
     public void startSeenByPlayer(ServerPlayer p) {
         super.startSeenByPlayer(p);
-        if (!barraAxelis()) {
+        if (esJefe() && !barraAxelis()) {
             barra.addPlayer(p);
         }
     }
@@ -557,8 +565,10 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
 
     @Override
     public void axInfo(com.axeliscore.ui.InfoCard card, boolean detail) {
-        card.rareza(com.axeliscore.ui.Rareza.LEGENDARIO).tag(Component.translatable("axelis_core.info.jefe"));
-        if (barraAxelis()) {
+        if (esJefe()) {
+            card.rareza(com.axeliscore.ui.Rareza.LEGENDARIO).tag(Component.translatable("axelis_core.info.jefe"));
+        }
+        if (esJefe() && barraAxelis()) {
             // el cuadro de "lo que miras" va con el mismo estilo que su barra
             card.axelis();
         }

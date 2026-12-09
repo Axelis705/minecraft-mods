@@ -466,6 +466,24 @@ Verlos con el jefe de muestra: `/axeliscore combate molde <nombre>`. `/axeliscor
 resultado `AXCORE_MOLDES ok=7/7` en el registro). La prueba de `combate prueba` ahora avisa sola en el registro en cuanto el blanco
 recibe el golpe (`AXCORE_COMBATE_GOLPES ok`, por ticks del juego: no depende de lo rápida que sea la máquina).
 
+### Enemigos comunes que pelean como jefes (`combat/Enemigo`, Core 2.0)
+
+`Enemigo` es un `Jefe` en chico: persigue al jugador y usa los mismos `Ataque` y `Moldes` (con aviso en el suelo, se esquivan), pero
+sin barra grande, sin música y sin letrero de jefe (`esJefe()` es false); lleva la barra de vida chica encima. Solo pide la lista de
+ataques; la animación ya viene (clips `idle`, `walk`, y si los tiene `run`, `hurt`, `death`):
+
+```java
+public class Acechador extends Enemigo {
+    static final List<Ataque> ATAQUES = List.of(
+            Moldes.cono("mordida", "attack", 14, 7, 2.8F, 110, 4F).distancia(0, 2.6F).peso(3).espera(20),
+            Moldes.salto("brinco", "attack", 22, 2, 12, 2.2F, 5F).distancia(4, 9).peso(2).espera(80));
+    protected List<Ataque> ataques() { return ATAQUES; }
+}
+```
+
+Muestra: `character/Acechador` (`/summon axelis_core:acechador`; es el modelo de la bestia con otra textura, pintada con
+`criaturas.acechador()`). No desaparece solo al alejarse (como los jefes); si el mod lo quiere, que sobrescriba `removeWhenFarAway`.
+
 ### El Coloso de cristal: la receta de un jefe que se ve bien
 
 El jefe de muestra es **lo que hay que igualar** en cada jefe nuevo. Todo sale de un solo archivo, `herramientas/coloso.py` (modelo,

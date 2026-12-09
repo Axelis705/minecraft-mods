@@ -67,7 +67,7 @@ public final class BarraJefe {
         antes = now;
         List<Jefe> jefes = new ArrayList<>();
         for (Jefe j : mc.level.getEntitiesOfClass(Jefe.class, mc.player.getBoundingBox().inflate(80))) {
-            if (j.barraAxelis() && !j.dormido()) {
+            if (j.esJefe() && j.barraAxelis() && !j.dormido()) {
                 jefes.add(j);
             }
         }

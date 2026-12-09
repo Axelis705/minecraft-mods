@@ -358,15 +358,33 @@ final class AxelisScenario {
                 "los siete moldes de ataques funcionan (" + com.axeliscore.combat.MoldesPrueba.resultado + ")"));
         for (String molde : new String[]{"embestida", "salto", "invocar"}) {
             t.add("axelis: molde " + molde, 2600, () -> {
+                // lejos y abajo antes de matarlos: así el jefe anterior no se queda muriendo junto a la cámara
+                t.cmd("tp @e[type=!player] 0.5 -400 0.5");
                 t.cmd("kill @e[type=!player]");
                 t.cmd("execute positioned 0.5 -60 -2.5 rotated 0 0 run axeliscore combate jefe");
                 t.lookFrom(3.0, G + 1.0, -3.2, 0.5, G + 3.0, 7.5);
             });
-            t.photo("15_molde_" + molde, molde.equals("invocar") ? 900 : molde.equals("salto") ? 420 : 620,
+            t.photo("15_molde_" + molde, molde.equals("invocar") ? 1500 : molde.equals("salto") ? 420 : 620,
                     () -> t.cmd("axeliscore combate molde " + molde));
             t.add("axelis: molde " + molde + " termina", 1600, () -> {
             });
         }
+        // el enemigo de muestra (combat/Enemigo): pelea como los jefes pero sin barra grande; su mordida avisa con un abanico
+        t.add("axelis: enemigo", 2200, () -> {
+            t.cmd("tp @e[type=!player] 0.5 -400 0.5");
+            t.cmd("kill @e[type=!player]");
+            t.cmd("summon axelis_core:acechador 0.5 -60 3.5 {Rotation:[180f,0f]}");
+            t.lookFrom(2.2, G + 0.4, -0.6, 0.5, G + 0.9, 3.5);
+        });
+        t.photo("16_enemigo", 500, () -> t.cmd("execute as @e[type=axelis_core:acechador] run damage @s 6"));
+        t.photo("16_enemigo_mordida", 300, () -> {
+            var j = CoreScenario.jefe();
+            t.check(j instanceof com.axeliscore.character.Acechador && !j.esJefe() && j.getHealth() < j.getMaxHealth(),
+                    "el enemigo de muestra está, no es jefe (sin barra grande) y recibe daño");
+            t.cmd("axeliscore combate ataque mordida");
+        });
+        t.add("axelis: enemigo termina", 1200, () -> {
+        });
         t.add("axelis: fin", 300, () -> {
             t.cmd("kill @e[type=!player]");
             Screens.close();

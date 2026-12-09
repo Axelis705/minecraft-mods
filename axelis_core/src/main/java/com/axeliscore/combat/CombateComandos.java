@@ -257,7 +257,8 @@ public final class CombateComandos {
         double bd = Double.MAX_VALUE;
         for (Jefe j : s.getLevel().getEntitiesOfClass(Jefe.class, new AABB(p.x - 48, p.y - 24, p.z - 48, p.x + 48, p.y + 24, p.z + 48))) {
             double d = j.distanceToSqr(p);
-            if (d < bd) {
+            // uno que se está muriendo no cuenta (su animación de muerte dura unos segundos)
+            if (j.isAlive() && d < bd) {
                 bd = d;
                 best = j;
             }

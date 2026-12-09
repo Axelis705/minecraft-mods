@@ -82,7 +82,12 @@ public class MiJefe extends Jefe {
   Un jefe bueno mezcla de los tres tipos: de cerca (círculo, cono), de lejos (abanico, lluvia) y de movimiento (embestida, salto).
 - Probar: `/axeliscore combate jefe`, `combate jefe dormido`, `combate despertar`, `combate molde <nombre>`.
 
-## 5. Una criatura
+## 5. Un enemigo común
+
+Copiar `character/Acechador.java`: hereda de `Enemigo`, que pelea como los jefes (mismos ataques con aviso, se esquivan) pero sin
+barra grande ni música. Solo se le da la lista de ataques (con `Moldes`) y sus atributos. Probar: `/summon axelis_core:acechador`.
+
+## 5b. Una criatura pacífica o mascota
 
 `Bestia` (cuatro patas), `Alado` (vuela), `Gelatina` (blanda), `Chispa` (mascota), `Persona` (humano). Heredar y registrar el
 dibujante con el modelo propio. Modelos y animaciones salen de `herramientas/criaturas.py` (clase `Creature` y `Anim` de `geo.py`).

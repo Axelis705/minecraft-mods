@@ -111,7 +111,7 @@ public final class Moldes {
             }
             if (tick >= golpe && tick < golpe + CARRERA) {
                 // corre por la línea y se queda un poco antes del final
-                double v = Math.max(0.2, (largo - 2.0) / CARRERA);
+                double v = Math.max(0.2, (largo - 2.0 - j.getBbWidth() / 2) / CARRERA);
                 j.setDeltaMovement(d[1].x * v, j.getDeltaMovement().y, d[1].z * v);
             } else if (tick == golpe + CARRERA) {
                 j.setDeltaMovement(0, j.getDeltaMovement().y, 0);
@@ -128,10 +128,10 @@ public final class Moldes {
         return new Ataque(id).clip(clip).dura(dura).golpe(golpe).distancia(5, 18).alEmpezar((j, t) -> {
             Vec3 desde = j.position(), hasta = desde;
             if (t != null) {
-                // cae un poco antes del objetivo: el círculo lo cubre, pero el jefe no queda encima de él
+                // cae antes del objetivo (según lo ancho que sea el jefe): el círculo lo cubre, pero el jefe no queda encima de él
                 Vec3 a = t.position().subtract(desde);
                 double largo = Math.sqrt(a.x * a.x + a.z * a.z);
-                double k = largo < 0.01 ? 0 : Math.max(0, largo - 1.2) / largo;
+                double k = largo < 0.01 ? 0 : Math.max(0, largo - (j.getBbWidth() / 2 + 1.0)) / largo;
                 hasta = Combate.alSuelo(j.level(), new Vec3(desde.x + a.x * k, t.getY() + 0.5, desde.z + a.z * k));
             }
             DATOS.put(j, new Vec3[]{desde, hasta});

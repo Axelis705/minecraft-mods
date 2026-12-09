@@ -237,7 +237,7 @@ public final class CombateHud {
 
     private static boolean esJefe(LivingEntity e) {
         String d = e.getType().getDescriptionId();
-        return e instanceof com.axeliscore.combat.Jefe || d.equals("entity.minecraft.ender_dragon") || d.equals("entity.minecraft.wither");
+        return e instanceof com.axeliscore.combat.Jefe j && j.esJefe() || d.equals("entity.minecraft.ender_dragon") || d.equals("entity.minecraft.wither");
     }
 
     private static void barra(G g, int w, int h, LivingEntity e, Seguido s, boolean mirando, float pt, long now) {
