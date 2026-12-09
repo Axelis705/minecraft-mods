@@ -30,6 +30,13 @@ public final class Dios {
     public final String medidor;
     final Cada cada;
     final Poder poder;
+    /** Vida máxima con este pacto (20 = los 10 corazones de siempre). Para dioses frágiles (Hermes) o resistentes. */
+    public int vida = 20;
+
+    Dios vida(int puntos) {
+        this.vida = puntos;
+        return this;
+    }
 
     Dios(String id, int color, String emblema, int espera, String medidor, Cada cada, Poder poder) {
         this.id = id;

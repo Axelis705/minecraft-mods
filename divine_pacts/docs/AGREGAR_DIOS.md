@@ -3,8 +3,8 @@
 Guía para quien continúe el mod (persona u otro modelo). Un dios nuevo son **cuatro pasos** y ninguno necesita eventos de Forge ni
 código distinto por versión. Antes de empezar: leer `axelis_core/docs/RECETAS.md`. El mod vive en la rama `core-2.0`.
 
-**Estado: 10 de 25 dioses.** Hechos: Poseidón, Thor, Anubis, Quetzalcóatl, Lithara, Zeus, Hades, Odín, Ra, Nivara.
-**Faltan** (de 5 en 5): Atenea, Ares, Hermes, Loki, Hela y 10 inventados (ideas: hongos, enjambre, abismo marino, sonido, tiempo,
+**Estado: 15 de 25 dioses.** Hechos: Poseidón, Thor, Anubis, Quetzalcóatl, Lithara, Zeus, Hades, Odín, Ra, Nivara, Atenea, Ares,
+Hermes, Loki, Hela. **Faltan** (de 5 en 5): 10 inventados (ideas: hongos, enjambre, abismo marino, sonido, tiempo,
 máquinas, espejos, sangre, vacío, magma; dos o tres inspirados en cosas populares de series o videojuegos, **sin copiar nombres ni
 diseños**).
 
@@ -33,6 +33,9 @@ Piezas listas (todas iguales en 1.20.1 y 26.3):
 - **Favor**: `Pactos.favor(p, n)` (entero) y `Pactos.gota(p, e, fracción)` (lo que es por tiempo). Lo que hace el jugador se lee de
   sus estadísticas: `Pactos.subio(p, e, Stats.MOB_KILLS)` (cuánto subió desde el segundo anterior) y
   `Pactos.mato(p, e, Plat.tipo("minecraft:zombie"))`. Romper bloques: `Dioses.alRomper`.
+- **Vida máxima del pacto**: `.vida(14)` al final del `new Dios(...)` (20 = normal; Hermes 14, Hela 16).
+- **Compañeros** (su equipo, o todos si nadie tiene equipo): `companeros(p, radio)`. **Mover a alguien de lugar**: con el comando
+  `execute as <uuid> at @s run tp @s x y z` (ver `trueque`).
 - **Contadores propios**: `e.mas("clave", 1)`, `e.ver`, `e.poner`. **Medidor** en pantalla (0 a 1): `e.medidor` y su texto en el `Dios`.
 - **Efectos visuales y sonido**: `Combate.particulas(level, "flame", pos, cuántas, dx, dy, dz, vel)`, `Combate.sonido(level, pos, id, vol,
   tono)`, `Efectos.lanzar`, `Fx.shake`.

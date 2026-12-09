@@ -44,6 +44,13 @@ public final class Dioses {
     public static final Dios RA = nuevo(new Dios("ra", 0xFFB93A, "minecraft:sunflower", 25, "", Dioses::ra, Dioses::disco));
     public static final Dios NIVARA = nuevo(new Dios("nivara", 0xA8E4FF, "minecraft:blue_ice", 25, "", Dioses::nivara, Dioses::ventisca));
 
+    // tercera tanda
+    public static final Dios ATENEA = nuevo(new Dios("atenea", 0xD9B36A, "minecraft:shield", 35, "", Dioses::atenea, Dioses::egida));
+    public static final Dios ARES = nuevo(new Dios("ares", 0xE0483C, "minecraft:iron_sword", 35, "", Dioses::ares, Dioses::grito));
+    public static final Dios HERMES = nuevo(new Dios("hermes", 0xF2E6A0, "minecraft:rabbit_foot", 12, "", Dioses::hermes, Dioses::impulso).vida(14));
+    public static final Dios LOKI = nuevo(new Dios("loki", 0x6FE07A, "minecraft:ender_pearl", 25, "", Dioses::loki, Dioses::trueque));
+    public static final Dios HELA = nuevo(new Dios("hela", 0x8CF0D8, "minecraft:bone", 30, "", Dioses::hela, Dioses::cosecha).vida(16));
+
     private Dioses() {
     }
 
@@ -125,6 +132,234 @@ public final class Dioses {
 
     private static String suelo(ServerPlayer p) {
         return net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(p.level().getBlockState(p.blockPosition().below()).getBlock()).getPath();
+    }
+
+    /** Los compañeros a {@code radio} bloques: jugadores de su mismo equipo (o, si ninguno tiene equipo, todos: partida cooperativa). */
+    private static List<ServerPlayer> companeros(ServerPlayer p, double radio) {
+        return p.level().getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(radio),
+                x -> x != p && x.isAlive() && !x.isSpectator() && (p.getTeam() == null ? x.getTeam() == null : p.isAlliedTo(x)));
+    }
+
+    private static boolean conEscudo(ServerPlayer p) {
+        return Plat.itemId(p.getOffhandItem().getItem()).equals("minecraft:shield") || Plat.itemId(p.getMainHandItem().getItem()).equals("minecraft:shield");
+    }
+
+    // ------------------------------------------------------------------ Atenea (estrategia)
+
+    /** Con escudo aguanta más y, con favor, protege a sus compañeros y aprende más de cada pelea. Sin escudo pega menos. */
+    private static void atenea(ServerPlayer p, int nivel, Estado e) {
+        boolean escudo = conEscudo(p);
+        int bajas = Pactos.subio(p, e, Stats.MOB_KILLS);
+        if (escudo) {
+            efecto(p, "resistance", 0);
+            if (nivel >= 3) {
+                for (ServerPlayer c : companeros(p, 8)) {
+                    Plat.efecto(c, "minecraft:resistance", CORTO, 0);
+                }
+            }
+            Pactos.gota(p, e, bajas * 0.6F);
+        } else {
+            efecto(p, "weakness", 0);
+        }
+        if (nivel >= 2 && bajas > 0) {
+            p.giveExperiencePoints(bajas * 3);
+        }
+        Pactos.gota(p, e, Pactos.subio(p, e, Stats.DAMAGE_BLOCKED_BY_SHIELD) / 300F);
+        Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
+    }
+
+    /** La égida: una barrera para ella y sus compañeros (absorbe golpes y aguantan más) que empuja a los enemigos cercanos. */
+    private static boolean egida(ServerPlayer p, int nivel) {
+        int ticks = 80 + nivel * 40;
+        List<ServerPlayer> todos = new ArrayList<>(companeros(p, 8));
+        todos.add(p);
+        for (ServerPlayer c : todos) {
+            Plat.efecto(c, "minecraft:absorption", ticks, 1);
+            Plat.efecto(c, "minecraft:resistance", ticks, 1);
+            Combate.particulas(c.level(), "enchanted_hit", c.position().add(0, 1, 0), 30, 0.6, 0.9, 0.6, 0.1);
+        }
+        for (LivingEntity x : cerca(p, p.position(), 4.5)) {
+            Combate.empujarDesde(x, p.position(), 1.2, 0.4);
+        }
+        Combate.sonido(p.level(), p.position(), "minecraft:item.shield.block", 1.4F, 0.7F);
+        Combate.sonido(p.level(), p.position(), "minecraft:block.beacon.power_select", 0.8F, 1.3F);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ Ares (guerra)
+
+    /** Cuanto más herido, más fuerte. Sin pelea se inquieta: tras 45 segundos sin golpear a nadie le da hambre. */
+    private static void ares(ServerPlayer p, int nivel, Estado e) {
+        float vida = p.getHealth() / Math.max(1F, p.getMaxHealth());
+        if (vida < 0.5F) {
+            efecto(p, "strength", vida < 0.25F && nivel >= 2 ? 1 : 0);
+            if (nivel >= 3) {
+                efecto(p, "speed", 0);
+            }
+        }
+        int dano = Pactos.subio(p, e, Stats.DAMAGE_DEALT);
+        int paz = dano > 0 ? 0 : e.mas("paz", 1);
+        if (dano > 0) {
+            e.poner("paz", 0);
+        }
+        if (paz > 45) {
+            efecto(p, "hunger", 0);
+        }
+        if (paz > 300) {
+            Pactos.gota(p, e, -1F / 60F);
+        }
+        Pactos.gota(p, e, dano / 1000F + Pactos.subio(p, e, Stats.MOB_KILLS) * 0.6F);
+        Pactos.favor(p, 5F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
+    }
+
+    /** El grito de guerra: él y sus compañeros pegan más y corren; los enemigos cercanos se acobardan (pegan menos) y quedan a la vista. */
+    private static boolean grito(ServerPlayer p, int nivel) {
+        int ticks = 120 + nivel * 40;
+        List<ServerPlayer> todos = new ArrayList<>(companeros(p, 10));
+        todos.add(p);
+        for (ServerPlayer c : todos) {
+            Plat.efecto(c, "minecraft:strength", ticks, 1);
+            Plat.efecto(c, "minecraft:speed", ticks, 0);
+        }
+        for (LivingEntity x : cerca(p, p.position(), 8)) {
+            Plat.efecto(x, "minecraft:weakness", ticks, 0);
+            Plat.efecto(x, "minecraft:glowing", ticks, 0);
+        }
+        Combate.particulas(p.level(), "angry_villager", p.position().add(0, 1.4, 0), 14, 1.2, 0.5, 1.2, 0);
+        Combate.sonido(p.level(), p.position(), "minecraft:entity.ravager.roar", 1.2F, 1.1F);
+        Combate.sonido(p.level(), p.position(), "minecraft:event.raid.horn", 3F, 1.2F);
+        Fx.shakeNear(p, 10, 0.4F, 10);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ Hermes (velocidad)
+
+    /** El mensajero: corre más y casi no sufre caídas; con favor, más rápido y salta más. Es frágil: tiene 7 corazones. */
+    private static void hermes(ServerPlayer p, int nivel, Estado e) {
+        efecto(p, "speed", nivel >= 2 ? 1 : 0);
+        if (nivel >= 3) {
+            efecto(p, "jump_boost", 0);
+        }
+        if (p.fallDistance > 4F && !p.isFallFlying()) {
+            Plat.efecto(p, "minecraft:slow_falling", 30, 0);
+        }
+        Pactos.gota(p, e, Pactos.subio(p, e, Stats.SPRINT_ONE_CM) / 40000F);
+        Pactos.favor(p, Pactos.subio(p, e, Stats.TRADED_WITH_VILLAGER));
+        Pactos.gota(p, e, Pactos.subio(p, e, Stats.MOB_KILLS) * 0.3F);
+        Pactos.favor(p, 3F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
+    }
+
+    /** El impulso: sale disparado hacia donde mira. Como avatar, golpea a los que atraviesa. */
+    private static boolean impulso(ServerPlayer p, int nivel) {
+        Vec3 mira = p.getLookAngle();
+        Vec3 plano = new Vec3(mira.x, 0, mira.z);
+        plano = plano.lengthSqr() < 0.01 ? Combate.adelante(p.getYRot()) : plano.normalize();
+        double f = 1.5 + nivel * 0.3;
+        Plat.push(p, plano.x * f, 0.28, plano.z * f);
+        p.resetFallDistance();
+        Plat.efecto(p, "minecraft:speed", 60, 2);
+        if (nivel >= 3) {
+            for (LivingEntity x : cerca(p, p.position().add(plano.scale(3.5)), 3.5)) {
+                golpe(p, x, 4F);
+                Plat.efecto(x, "minecraft:slowness", 40, 1);
+            }
+        }
+        Combate.particulas(p.level(), "cloud", p.position().add(0, 0.3, 0), 18, 0.3, 0.1, 0.3, 0.06);
+        Combate.particulas(p.level(), "end_rod", p.position().add(0, 1, 0), 10, 0.3, 0.5, 0.3, 0.03);
+        Combate.sonido(p.level(), p.position(), "minecraft:entity.phantom.flap", 1F, 1.3F);
+        Combate.sonido(p.level(), p.position(), "minecraft:entity.arrow.shoot", 1F, 1.6F);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ Loki (engaño)
+
+    /** El embustero: a los monstruos les cuesta seguirlo. Pero el caos también le toca: de vez en cuando le cae un efecto malo. */
+    private static void loki(ServerPlayer p, int nivel, Estado e) {
+        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(18), x -> x.getTarget() == p)) {
+            if (m.distanceTo(p) > 5 && m.getLastHurtByMob() != p && p.getRandom().nextFloat() < 0.15F + nivel * 0.07F) {
+                m.setTarget(null);
+            }
+        }
+        if (nivel >= 2 && p.isShiftKeyDown()) {
+            efecto(p, "speed", 1);
+        }
+        if (nivel >= 3) {
+            efecto(p, "luck", 1);
+        }
+        if (e.ver("malaEn") == 0) {
+            e.poner("malaEn", 70 + p.getRandom().nextInt(70));
+        }
+        if (e.mas("mala", 1) >= e.ver("malaEn")) {
+            e.poner("mala", 0);
+            e.poner("malaEn", 0);
+            String[] malas = {"nausea", "slowness", "weakness", "blindness", "mining_fatigue"};
+            Plat.efecto(p, "minecraft:" + malas[p.getRandom().nextInt(malas.length)], 100, 0);
+        }
+        Pactos.gota(p, e, Pactos.subio(p, e, Stats.MOB_KILLS) * 0.4F);
+        Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
+        Pactos.favor(p, Pactos.subio(p, e, Stats.TRADED_WITH_VILLAGER));
+    }
+
+    /** El trueque: cambia de lugar con a quien mira (16, 20 o 24 bloques) y lo deja mareado y a ciegas. A Loki le encanta. */
+    private static boolean trueque(ServerPlayer p, int nivel) {
+        LivingEntity t = mirado(p, 12 + nivel * 4);
+        var s = Plat.server(p);
+        if (t == null || s == null) {
+            Plat.msg(p, net.minecraft.network.chat.Component.translatable("divine_pacts.sin_blanco"), true);
+            return false;
+        }
+        Vec3 a = p.position(), b = t.position();
+        var consola = s.createCommandSourceStack().withSuppressedOutput();
+        // con comandos: igual en todas las versiones y en cualquier dimensión ("at @s" deja a cada uno en la suya)
+        s.getCommands().performPrefixedCommand(consola, "execute as " + p.getStringUUID() + " at @s run tp @s " + b.x + " " + b.y + " " + b.z);
+        s.getCommands().performPrefixedCommand(consola, "execute as " + t.getStringUUID() + " at @s run tp @s " + a.x + " " + a.y + " " + a.z);
+        Plat.efecto(t, "minecraft:nausea", 140, 0);
+        Plat.efecto(t, "minecraft:blindness", 60 + nivel * 20, 0);
+        Plat.efecto(t, "minecraft:slowness", 60, 1);
+        for (Vec3 c : new Vec3[] {a, b}) {
+            Combate.particulas(p.level(), "happy_villager", c.add(0, 1, 0), 24, 0.4, 0.8, 0.4, 0.02);
+            Combate.particulas(p.level(), "large_smoke", c.add(0, 1, 0), 12, 0.3, 0.6, 0.3, 0.01);
+        }
+        Combate.sonido(p.level(), b, "minecraft:entity.enderman.teleport", 1F, 1.4F);
+        Combate.sonido(p.level(), a, "minecraft:entity.witch.celebrate", 0.8F, 1.2F);
+        Pactos.favor(p, 1F);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ Hela (los muertos del norte)
+
+    /** Mitad viva, mitad muerta: tiene 8 corazones, pero al borde de la muerte el otro lado la sostiene (cada 2 minutos, menos con favor). */
+    private static void hela(ServerPlayer p, int nivel, Estado e) {
+        int falta = e.ver("sosten");
+        if (falta > 0) {
+            e.poner("sosten", falta - 1);
+        } else if (p.getHealth() <= 6F) {
+            e.poner("sosten", 150 - nivel * 30);
+            Plat.efecto(p, "minecraft:regeneration", 120, 1);
+            Plat.efecto(p, "minecraft:resistance", 120, 0);
+            Combate.particulas(p.level(), "soul", p.position().add(0, 1, 0), 24, 0.4, 0.8, 0.4, 0.03);
+            Combate.sonido(p.level(), p.position(), "minecraft:block.soul_sand.break", 1.2F, 0.6F);
+        }
+        if (nivel >= 2 && !deDia(p)) {
+            Plat.efecto(p, "minecraft:night_vision", LARGO, 0);
+        }
+        Pactos.gota(p, e, Pactos.subio(p, e, Stats.MOB_KILLS) * (deDia(p) ? 0.3F : 0.6F));
+        Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
+    }
+
+    /** La cosecha: arranca vida a todos los enemigos cercanos y se la queda. */
+    private static boolean cosecha(ServerPlayer p, int nivel) {
+        List<LivingEntity> todos = cerca(p, p.position(), 4.5 + nivel * 0.5);
+        for (LivingEntity x : todos) {
+            golpe(p, x, 2F + nivel);
+            Plat.efecto(x, "minecraft:wither", 60 + nivel * 20, 0);
+            Combate.particulas(p.level(), "soul", x.position().add(0, 1, 0), 10, 0.3, 0.6, 0.3, 0.04);
+        }
+        p.heal(Math.min(8F, todos.size() * 1.5F));
+        Combate.particulas(p.level(), "sculk_soul", p.position().add(0, 0.6, 0), 30, 1.6, 0.4, 1.6, 0.02);
+        Combate.sonido(p.level(), p.position(), "minecraft:entity.wither.ambient", 0.6F, 1.4F);
+        Combate.sonido(p.level(), p.position(), "minecraft:block.sculk_shrieker.shriek", 0.5F, 1.6F);
+        return true;
     }
 
     // ------------------------------------------------------------------ Zeus (cielo)

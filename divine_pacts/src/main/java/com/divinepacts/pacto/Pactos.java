@@ -70,6 +70,7 @@ public final class Pactos {
         e.medidor = -1F;
         e.migajas = 0;
         marca(p, d, d == null ? 0 : 1);
+        vida(p, d == null ? 20 : d.vida);
         guardar(p, e);
         if (d != null) {
             Fx.titleAxelis(p, Component.translatable(d.clave()), Component.translatable("divine_pacts.sellado"), d.color);
@@ -200,6 +201,7 @@ public final class Pactos {
             }
             Estado e = estado(p);
             float f = favor(p);
+            vida(p, d.vida);
             String quiere = d.id + "_" + nivel(f);
             if (!e.marca.equals(quiere)) {
                 marca(p, d, nivel(f));
@@ -217,6 +219,17 @@ public final class Pactos {
             int fav = Math.round(favor(p));
             if (fav != e.favorEnviado || Math.abs(e.medidor - e.medidorEnviado) >= 0.04F) {
                 guardar(p, e);
+            }
+        }
+    }
+
+    /** La vida máxima que da el pacto (se cambia la base del atributo; sin pacto, 20). */
+    private static void vida(ServerPlayer p, int puntos) {
+        var a = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+        if (a != null && Math.abs(a.getBaseValue() - puntos) > 0.01) {
+            a.setBaseValue(puntos);
+            if (p.getHealth() > p.getMaxHealth()) {
+                p.setHealth(p.getMaxHealth());
             }
         }
     }
