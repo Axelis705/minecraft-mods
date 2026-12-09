@@ -95,6 +95,23 @@ public final class Axelis {
         return Component.empty().withStyle(FINA_ST).append(c);
     }
 
+    /**
+     * ¿Esto es de un mod con el estilo Axelis ({@code AxelisCore.estiloAxelis(MODID)})? Se le pasa el nombre interno de una criatura,
+     * bloque u objeto ({@code getDescriptionId()}: "entity.mimod.jefe", "block.mimod.mesa"...).
+     */
+    public static boolean deId(String descriptionId) {
+        if (descriptionId == null) {
+            return false;
+        }
+        int a = descriptionId.indexOf('.'), b = descriptionId.indexOf('.', a + 1);
+        return a > 0 && b > a && com.axeliscore.AxelisCore.esAxelis(descriptionId.substring(a + 1, b));
+    }
+
+    /** ¿Esta criatura es de un mod con el estilo Axelis? */
+    public static boolean de(net.minecraft.world.entity.Entity e) {
+        return e != null && deId(e.getType().getDescriptionId());
+    }
+
     public static int ancho(String s) {
         return Ui.font().width(fina(s));
     }

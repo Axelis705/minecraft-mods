@@ -163,6 +163,13 @@ final class AxelisScenario {
         // la fase 3: grietas de hielo, fragmentos que flotan alrededor y cuchillas en los brazos
         t.add("axelis: jefe a la fase 3", 3200, () -> t.cmd("axeliscore combate fase 2"));
         t.photo("10_jefe_fase3", 300, AxelisScenario::limpiarChat);
+        // una criatura de un mod con el estilo (AxelisCore.estiloAxelis): barra de vida, número de daño y cuadro de "lo que miras"
+        t.add("axelis: criatura", 1800, () -> {
+            t.cmd("kill @e[type=!player]");
+            t.cmd("summon axelis_core:bestia 0.5 -60 4.5 {NoAI:1b}");
+            t.lookFrom(1.6, G + 0.3, 0.6, 0.5, G + 0.8, 4.5);
+        });
+        t.photo("11_criatura_golpe", 350, () -> t.cmd("damage @e[type=axelis_core:bestia,limit=1] 6"));
         t.add("axelis: fin", 300, () -> {
             t.cmd("kill @e[type=!player]");
             Screens.close();

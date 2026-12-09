@@ -44,6 +44,9 @@ public final class LookInfo {
             if (e instanceof InfoSource src && !e.isInvisible()) {
                 InfoCard c = new InfoCard(e.getDisplayName()).width(160);
                 src.axInfo(c, detail);
+                if (com.axeliscore.ui.Axelis.de(e)) {
+                    c.axelis();
+                }
                 return c.isEmpty() ? null : c;
             }
         } else if (hr instanceof BlockHitResult bhr) {
@@ -52,6 +55,9 @@ public final class LookInfo {
             if (st.getBlock() instanceof InfoBlock ib) {
                 InfoCard c = new InfoCard(st.getBlock().getName()).width(160);
                 ib.axInfo(mc.level, pos, st, c, detail);
+                if (com.axeliscore.ui.Axelis.deId(st.getBlock().getDescriptionId())) {
+                    c.axelis();
+                }
                 return c.isEmpty() ? null : c;
             }
         }

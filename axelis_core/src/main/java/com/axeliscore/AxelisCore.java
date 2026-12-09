@@ -83,6 +83,27 @@ public class AxelisCore {
         LOGGER.info("{} usa {}", modid, version());
     }
 
+    private static final java.util.Set<String> ESTILO_AXELIS = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    static {
+        // los ejemplos del Core (el Coloso, las criaturas...) enseñan el estilo de los mods nuevos
+        ESTILO_AXELIS.add(MODID);
+    }
+
+    /**
+     * Los mods NUEVOS lo llaman en su constructor, junto a {@link #use}: todo lo que el Core dibuja solo para las cosas de ese mod
+     * (el cuadro de "lo que miras", la barra de vida y los números de daño de sus criaturas) sale con el estilo Axelis. Los mods que
+     * no lo llaman se quedan con el estilo de siempre. (Las ventanas se eligen aparte, con {@code Theme.AXELIS}.)
+     */
+    public static void estiloAxelis(String modid) {
+        ESTILO_AXELIS.add(modid);
+    }
+
+    /** ¿Ese mod pidió el estilo Axelis? */
+    public static boolean esAxelis(String modid) {
+        return modid != null && ESTILO_AXELIS.contains(modid);
+    }
+
     /**
      * Comandos de un mod: el Core los registra junto con los suyos (en todas las versiones, sin que cada mod tenga que preocuparse por
      * cómo se registran en cada una).

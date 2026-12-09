@@ -50,6 +50,11 @@ Versión actual: **2.0.0 (API 17)**, el Core del estilo Axelis. Vive en la rama 
 
 ## Estilo Axelis: la interfaz de los mods nuevos (`ui/Axelis`, API 17)
 
+**Lo primero en un mod nuevo:** en su constructor, junto a `AxelisCore.use(MODID)`, llamar **`AxelisCore.estiloAxelis(MODID)`**.
+Con eso, lo que el Core dibuja solo para las cosas de ese mod sale con el estilo: el cuadro de "lo que miras" (criaturas y bloques),
+la barra de vida chica de sus criaturas (negra, con un diamante en cada punta) y los números de daño (letra Negra con contorno).
+Los mods que no lo llaman no cambian. Las ventanas se eligen aparte con `Theme.AXELIS` y los jefes con `barraAxelis()`.
+
 Es **el estilo que Axelis eligió para todos sus mods nuevos** (9-dic-2026). Sale de su logo: paneles de **cristal ahumado** que dejan
 ver el mundo, **guías punteadas** que se salen de las esquinas, el **diamante** como marca, dos **letras propias** y **iconos de pixel
 art**. El marco es blanco y dorado; el color lo ponen los objetos, los iconos y las rarezas. Los mods anteriores no cambian: es opcional.
