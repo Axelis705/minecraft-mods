@@ -39,7 +39,7 @@ public final class CoreEntities {
             () -> Reg.entity(AxelisCore.MODID, "gelatina", EntityType.Builder.<Gelatina>of(Gelatina::new, MobCategory.CREATURE).sized(0.8F, 0.75F)
                     .clientTrackingRange(10))) : null;
     public static final RegistryObject<EntityType<Coloso>> COLOSO = com.axeliscore.Ejemplos.activos() ? ENTITIES.register("coloso",
-            () -> Reg.entity(AxelisCore.MODID, "coloso", EntityType.Builder.<Coloso>of(Coloso::new, MobCategory.MONSTER).sized(1.9F, 2.9F)
+            () -> Reg.entity(AxelisCore.MODID, "coloso", EntityType.Builder.<Coloso>of(Coloso::new, MobCategory.MONSTER).sized(2.4F, 3.3F)
                     .clientTrackingRange(12))) : null;
     public static final RegistryObject<EntityType<Chispa>> CHISPA = com.axeliscore.Ejemplos.activos() ? ENTITIES.register("chispa",
             () -> Reg.entity(AxelisCore.MODID, "chispa", EntityType.Builder.<Chispa>of(Chispa::new, MobCategory.CREATURE).sized(0.5F, 0.65F)

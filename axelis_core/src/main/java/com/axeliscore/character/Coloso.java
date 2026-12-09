@@ -6,6 +6,7 @@ import com.axeliscore.combat.Ataque;
 import com.axeliscore.combat.Aviso;
 import com.axeliscore.combat.Combate;
 import com.axeliscore.combat.CoreProyectiles;
+import com.axeliscore.combat.Despertar;
 import com.axeliscore.combat.Estados;
 import com.axeliscore.combat.Fase;
 import com.axeliscore.combat.Jefe;
@@ -27,7 +28,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Coloso: jefe de muestra del Core (golem de piedra con cristales que brillan), hecho con {@link Jefe}. Tres fases:
+ * Coloso de cristal: el JEFE DE MUESTRA del Core, hecho con {@link Jefe}. Es la receta para los jefes de los mods nuevos: el modelo,
+ * las texturas y las animaciones salen de {@code herramientas/coloso.py} (ahí se explica qué lo hace verse bien) y aquí está lo que
+ * hace: empieza DORMIDO como una estatua arrodillada y despierta cuando alguien se acerca ({@link #despertar()}), usa la barra del
+ * estilo Axelis y tiene tres fases que también se VEN (la textura cambia: se le encienden las grietas, le salen fragmentos que
+ * flotan alrededor y, al final, cuchillas en los brazos):
  * <ol>
  *     <li><b>Piedra</b> (toda la vida): martillazo (círculo a su alrededor), barrido (cono al frente), pisotón (anillo: saltar lo
  *     esquiva) y rugido (empuja).</li>
@@ -41,7 +46,11 @@ import java.util.List;
 public class Coloso extends Jefe {
     static final float SLAM_DMG = 14, SWEEP_DMG = 10, STOMP_DMG = 7, LLUVIA_DMG = 8, ONDA_DMG = 6;
     /** Tiempos de impacto de cada animación (ticks), los mismos que el evento de la animación. */
-    static final int SLAM_HIT = 23, SWEEP_HIT = 15, STOMP_HIT = 12, ROAR_HIT = 8, PHASE_LEN = 52;
+    static final int SLAM_HIT = 23, SWEEP_HIT = 15, STOMP_HIT = 12, ROAR_HIT = 8, PHASE_LEN = 52, AWAKEN_LEN = 64;
+
+    /** Empieza dormido y despierta cuando un jugador llega a 9 bloques (o le pega): se levanta, ruge y sale su nombre. */
+    private static final Despertar DESPERTAR = new Despertar("sleep", "awaken", AWAKEN_LEN).distancia(9F)
+            .titulo(Component.translatable("entity.axelis_core.coloso"), Component.translatable("axelis_core.coloso.lema"), 0x8FE3FF);
 
     private static final Ataque MARTILLAZO = new Ataque("martillazo").clip("slam").dura(40).golpe(SLAM_HIT).distancia(0, 4.5F).peso(3).espera(50)
             .despues(50).alEmpezar((j, t) -> {
@@ -139,6 +148,11 @@ public class Coloso extends Jefe {
         return true;
     }
 
+    @Override
+    protected Despertar despertar() {
+        return DESPERTAR;
+    }
+
     public Coloso(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
         this.xpReward = 120;
@@ -188,6 +202,18 @@ public class Coloso extends Jefe {
         if (axDeath(h, "action")) {
             return;
         }
+        if (dormido()) {
+            // la estatua: la misma postura con la que empieza la animación de despertar (por eso no se nota el cambio)
+            com.axeliscore.anim.Clip quieto = h.clip("sleep");
+            if (quieto != null) {
+                h.animator().play("action", quieto, 0F, 1F, false);
+            }
+            h.data.put("dormia", true);
+            return;
+        }
+        if (h.data.remove("dormia") != null) {
+            h.animator().stop("action", 0.5F);
+        }
         axActions(h, n -> "action");
         axHurt(h, "action");
         axMove(h, 0.2F, 99F, 0.85F, 1F);
@@ -196,7 +222,7 @@ public class Coloso extends Jefe {
     @Override
     public void axPose(AnimHost h, Pose pose, float pt) {
         var act = h.animator().get("action");
-        if (deathTime <= 0 && (act == null || !act.playing())) {
+        if (deathTime <= 0 && !dormido() && (act == null || !act.playing())) {
             axLook(h, pose, pt, "head", "torso", 0.6F);
         }
     }

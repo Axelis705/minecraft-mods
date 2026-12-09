@@ -134,28 +134,27 @@ public final class FxClient {
     private static boolean titleAxelis;
 
     /** El título con el estilo Axelis: una banda de cristal entre dos guías, el diamante arriba, la letra Negra al doble. */
+    /**
+     * El letrero del estilo Axelis (cambio de fase, despertar de un jefe): una franja CHICA arriba, pegada debajo de la barra del
+     * jefe, para no tapar la pelea. El nombre en la letra Negra a su tamaño normal y el lema en etiqueta debajo.
+     */
     private static void tituloAxelis(G g, int w, int h, long now) {
         float age = (now - titleStart) / 1000F, left = (titleEnd - now) / 1000F;
         float a = Math.min(1, Math.min(age / 0.2F, left / 0.6F));
         float k = Ui.ease(Math.min(1, age / 0.45F));
         String ts = title.getString(), ss = sub.getString();
-        int esc = com.axeliscore.ui.Axelis.anchoNegra(ts) * 2 <= w - 48 ? 2 : 1;
-        int tw = com.axeliscore.ui.Axelis.anchoNegra(ts) * esc;
+        int tw = com.axeliscore.ui.Axelis.anchoNegra(ts);
         int sw = ss.isEmpty() ? 0 : com.axeliscore.ui.Axelis.anchoEtiqueta(ss, 1);
-        int half = Math.round((Math.max(Math.max(tw, sw), 110) / 2 + 22) * k);
-        int cy = (int) (h * 0.30F), top = cy - 8 - 5 * esc, bot = cy + 5 * esc + (ss.isEmpty() ? 7 : 20);
-        g.fill(w / 2 - half, top, w / 2 + half, bot, Ui.alpha(com.axeliscore.ui.Axelis.TINTA, 0.55F * a));
+        int half = Math.round((Math.max(Math.max(tw, sw), 70) / 2 + 14) * k);
+        int top = 60, bot = top + (ss.isEmpty() ? 19 : 31);
+        g.fill(w / 2 - half, top, w / 2 + half, bot, Ui.alpha(com.axeliscore.ui.Axelis.TINTA, 0.5F * a));
         com.axeliscore.ui.Axelis.guia(g, w / 2 - half, w / 2 + half, top, a * 2.2F, true);
         com.axeliscore.ui.Axelis.guia(g, w / 2 - half, w / 2 + half, bot, a * 2.2F, true);
-        com.axeliscore.ui.Axelis.diamante(g, w / 2, top, 3, titleColor, a);
-        g.push();
-        g.translate(w / 2F, cy - 5 * esc, 0);
-        g.scale(esc, esc, 1);
+        com.axeliscore.ui.Axelis.diamante(g, w / 2, top, 2, titleColor, a);
         Component c = com.axeliscore.ui.Axelis.negra(ts);
-        com.axeliscore.ui.Axelis.contorno(g, c, -Ui.font().width(c) / 2, 0, 0xFFF4F0E8, a);
-        g.pop();
+        com.axeliscore.ui.Axelis.contorno(g, c, w / 2 - Ui.font().width(c) / 2, top + 5, 0xFFF4F0E8, a * Math.min(1, age / 0.3F));
         if (!ss.isEmpty()) {
-            com.axeliscore.ui.Axelis.etiquetaCentro(g, ss, w / 2, cy + 5 * esc + 7, Ui.alpha(Ui.mix(titleColor, 0xFFFFFFFF, 0.45F), a), 1);
+            com.axeliscore.ui.Axelis.etiquetaCentro(g, ss, w / 2, top + 19, Ui.alpha(Ui.mix(titleColor, 0xFFFFFFFF, 0.45F), a), 1);
         }
     }
 

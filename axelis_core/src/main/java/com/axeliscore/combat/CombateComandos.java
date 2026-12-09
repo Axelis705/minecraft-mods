@@ -24,7 +24,7 @@ import net.minecraft.world.phys.Vec3;
  *     <li>{@code estado <nombre> [segundos] [nivel]}: un estado en uno mismo (en supervivencia).</li>
  *     <li>{@code avisos}: una figura de cada forma (sin daño) para verlas llenarse.</li>
  *     <li>{@code proyectiles}: los proyectiles de muestra, despacio.</li>
- *     <li>{@code jefe}: el Coloso enfrente; {@code fase <n>} y {@code ataque <nombre>} para el jefe más cercano.</li>
+ *     <li>{@code jefe}: el Coloso enfrente ({@code jefe dormido}: como estatua, hasta acercarse; {@code despertar} lo despierta); {@code fase <n>} y {@code ataque <nombre>} para el jefe más cercano.</li>
  * </ul>
  */
 public final class CombateComandos {
@@ -43,7 +43,8 @@ public final class CombateComandos {
                 .then(Commands.literal("limpiar").executes(CombateComandos::limpiar))
                 .then(Commands.literal("avisos").executes(CombateComandos::avisos))
                 .then(Commands.literal("proyectiles").executes(CombateComandos::proyectiles))
-                .then(Commands.literal("jefe").executes(CombateComandos::jefe))
+                .then(Commands.literal("jefe").executes(c -> jefe(c, false)).then(Commands.literal("dormido").executes(c -> jefe(c, true))))
+                .then(Commands.literal("despertar").executes(CombateComandos::despertar))
                 .then(Commands.literal("fase").then(Commands.argument("n", IntegerArgumentType.integer(0, 9)).executes(CombateComandos::fase)))
                 .then(Commands.literal("ataque").then(Commands.argument("nombre", StringArgumentType.word()).executes(CombateComandos::ataque)))
                 .then(Commands.literal("prueba").executes(CombateComandos::prueba))
@@ -78,6 +79,7 @@ public final class CombateComandos {
         Coloso col = Plat.create(CoreEntities.COLOSO.get(), l);
         Vec3 q = s.getPosition().add(-8, 0, -8);
         col.moveTo(q.x, Combate.suelo(l, q), q.z, 0, 0);
+        col.dormir(false);
         l.addFreshEntity(col);
         col.forzarFase(1);
         String r = "AXCORE_COMBATE estados=" + est + " marcado=" + String.format(java.util.Locale.ROOT, "%.2f", mult) + " jefe=" + col.fase()
@@ -192,7 +194,7 @@ public final class CombateComandos {
         return 1;
     }
 
-    private static int jefe(CommandContext<CommandSourceStack> c) {
+    private static int jefe(CommandContext<CommandSourceStack> c, boolean dormido) {
         if (!com.axeliscore.Ejemplos.activos()) {
             return com.axeliscore.Ejemplos.noEstan(c.getSource());
         }
@@ -204,8 +206,22 @@ public final class CombateComandos {
             return 0;
         }
         col.moveTo(p.x, Combate.suelo(l, p), p.z, s.getRotation().y + 180F, 0);
+        col.setYBodyRot(s.getRotation().y + 180F);
+        col.setYHeadRot(s.getRotation().y + 180F);
+        col.dormir(dormido);
         l.addFreshEntity(col);
-        s.sendSuccess(() -> Component.literal("¡Ahí viene el Coloso!"), false);
+        s.sendSuccess(() -> Component.literal(dormido ? "El Coloso duerme: acércate (o pégale) para despertarlo." : "¡Ahí viene el Coloso!"), false);
+        return 1;
+    }
+
+    /** Despierta al jefe más cercano (con su animación y su letrero). */
+    private static int despertar(CommandContext<CommandSourceStack> c) {
+        Jefe j = cercano(c.getSource());
+        if (j == null || !j.dormido()) {
+            c.getSource().sendFailure(Component.literal("No hay un jefe dormido cerca."));
+            return 0;
+        }
+        j.despertarAhora();
         return 1;
     }
 

@@ -417,170 +417,13 @@ def gelatina():
 
 
 # ================================================================================================================ COLOSO (jefe)
-def coloso(sufijo="", cry=(120, 230, 255), cry2=(190, 120, 255)):
-    """El Coloso; con sufijo ("_f2", "_f3") solo hace la textura de otra fase con otros cristales (el modelo es el mismo)."""
-    st, st2, moss = (104, 102, 112), (72, 70, 82), (78, 112, 62)
-    c = Creature("geometry.axelis_core.coloso", 256, 128, seed=41)
-
-    def stone(face, x, y, w, h):
-        if face == "top" and (x * 7 + y * 3) % 11 < 3:
-            return moss
-        crack = (x * 13 + y * 7) % 23 == 0 or (x + 2 * y) % 17 == 0
-        if crack:
-            return st2
-        return mix(st, st2, ((x // 3 + y // 4) % 3) / 5)
-
-    def plate(face, x, y, w, h):
-        edge = x in (0, w - 1) or y in (0, h - 1)
-        return st2 if edge else mix(st, (140, 138, 150), 0.3)
-
-    def fist(face, x, y, w, h):
-        if face == "front" and y in (2, 5) and 1 <= x <= w - 2:
-            return st2  # líneas de los dedos
-        if face == "front" and x in (3, 6) and 1 <= y <= 6:
-            return mix(st, st2, 0.6)
-        if face == "bottom":
-            return st2
-        return stone(face, x, y, w, h)
-
-    def crystal(face, x, y, w, h):
-        return (mix(cry, cry2, (x + y) / max(1, w + h)) + (255,))
-
-    def eyes(face, x, y, w, h):
-        return (cry + (255,)) if x in (0, 1, w - 2, w - 1) else None
-
-    def core(face, x, y, w, h):
-        d = abs(x - (w - 1) / 2) + abs(y - (h - 1) / 2)
-        return (mix(cry2, cry, d / 3) + (255,)) if d <= 3 else None
-
-    c.bone("root", [0, 0, 0])
-    c.bone("hips", [0, 20, 0], "root")
-    c.part("hips", [-7, 16, -4], [14, 6, 8], stone)
-    c.bone("torso", [0, 22, 0], "hips")
-    c.part("torso", [-10, 22, -6], [20, 14, 12], stone)
-    c.part("torso", [-8, 25, -7], [16, 9, 1], plate)
-    c.bone("core", [0, 29, -7.1], "torso")
-    c.plane("core", [-3.5, 26, -7.13], 7, 7, core)
-    for side, s in (("r", -1), ("l", 1)):
-        c.bone(f"crystal_{side}", [7 * s, 36, 2], "torso")
-        c.part(f"crystal_{side}", [7 * s - 1.5, 36, 0.5], [3, 6, 3], crystal, rotation=[-12, 0, 15 * -s], pivot=[7 * s, 36, 2])
-        c.part(f"crystal_{side}", [3 * s - 1, 36, 2.5], [2, 4, 2], crystal, rotation=[-20, 0, 8 * -s], pivot=[3 * s, 36, 3])
-    c.bone("head", [0, 36, -2], "torso")
-    c.part("head", [-4, 35, -9], [8, 8, 8], stone)
-    c.bone("eyes", [0, 39, -9.05], "head")
-    c.plane("eyes", [-3, 38.5, -9.08], 6, 1, eyes)
-    for side, s in (("r", -1), ("l", 1)):
-        arm = f"arm_{side}"
-        x0 = -17 if s < 0 else 10
-        c.bone(arm, [13.5 * s, 34, 0], "torso")
-        c.part(arm, [x0, 22, -4], [7, 14, 8], stone)
-        c.bone(arm + "_low", [13.5 * s, 29, 0], arm)
-        c.bend(arm, arm + "_low", 29)
-        c.part(arm + "_low", [x0 - 1, 13, -5], [9, 9, 10], fist)
-        leg = f"leg_{side}"
-        lx = -8.5 if s < 0 else 0.5
-        c.bone(leg, [4 * s, 17, 0], "hips")
-        c.part(leg, [lx, 0, -4.5], [8, 17, 9], stone)
-        c.bone(leg + "_low", [4 * s, 8.5, 0], leg)
-        c.bend(leg, leg + "_low", 8.5)
-    c.glow("core", "eyes", "crystal_r", "crystal_l")
-    geo_p, png_p = out("coloso")
-    if sufijo:
-        import tempfile
-        c.build(os.path.join(tempfile.gettempdir(), "coloso_fase.geo.json"), png_p[:-4] + sufijo + ".png")
-        return
-    c.build(geo_p, png_p)
-
-    an = []
-    a = Anim("idle", 4.0, True)
-    a.rot("torso", cyc([[0, 0, 0], [3, 0, 0]], 4.0))
-    a.pos("torso", cyc([[0, 0, 0], [0, 0.5, 0]], 4.0))
-    a.rot("arm_r", cyc([[0, 0, 4], [-3, 0, 6]], 4.0)).rot("arm_l", cyc([[0, 0, -4], [-3, 0, -6]], 4.0))
-    a.rot("arm_r_low", [-10, 0, 0]).rot("arm_l_low", [-10, 0, 0])
-    a.rot("head", cyc([[0, 0, 0], [-3, 6, 0], [0, 0, 0], [-2, -6, 0]], 4.0))
-    a.scale("core", cyc([[1, 1, 1], [1.15, 1.15, 1]], 4.0))
-    an.append(a)
-    L = 1.6
-    a = Anim("walk", L, True)
-    a.rot("leg_r", cyc([[-24, 0, 0], [0, 0, 0], [20, 0, 0], [0, 0, 0]], L)).rot("leg_l", cyc([[-24, 0, 0], [0, 0, 0], [20, 0, 0], [0, 0, 0]], L, 0.5))
-    a.rot("leg_r_low", cyc([[6, 0, 0], [6, 0, 0], [14, 0, 0], [40, 0, 0]], L)).rot("leg_l_low", cyc([[6, 0, 0], [6, 0, 0], [14, 0, 0], [40, 0, 0]], L, 0.5))
-    a.rot("arm_r", cyc([[18, 0, 6], [-18, 0, 6]], L)).rot("arm_l", cyc([[-18, 0, -6], [18, 0, -6]], L))
-    a.rot("arm_r_low", cyc([[-10, 0, 0], [-26, 0, 0]], L)).rot("arm_l_low", cyc([[-26, 0, 0], [-10, 0, 0]], L))
-    a.rot("hips", cyc([[0, 5, 3], [0, -5, -3]], L))
-    a.rot("torso", cyc([[4, -7, -2], [4, 7, 2]], L))
-    a.pos("hips", cyc([[0, -1, 0], [0, 0.6, 0], [0, -1, 0], [0, 0.6, 0]], L))
-    a.sound(0.02, "minecraft:entity.iron_golem.step").sound(L / 2, "minecraft:entity.iron_golem.step")
-    an.append(a)
-    a = Anim("slam", 2.0, False)
-    a.rot("arm_r", {0: [0, 0, 0], 0.7: ([-170, 0, -12], "easeOutQuad"), 0.95: ([-175, 0, -14], S), 1.15: ([-35, 0, -6], "easeInQuart"),
-                    1.6: ([-35, 0, -6], S), 2.0: [0, 0, 0]})
-    a.rot("arm_l", {0: [0, 0, 0], 0.7: ([-170, 0, 12], "easeOutQuad"), 0.95: ([-175, 0, 14], S), 1.15: ([-35, 0, 6], "easeInQuart"),
-                    1.6: ([-35, 0, 6], S), 2.0: [0, 0, 0]})
-    a.rot("arm_r_low", {0: [0, 0, 0], 0.7: ([-40, 0, 0], S), 1.15: ([-5, 0, 0], S), 2.0: [0, 0, 0]})
-    a.rot("arm_l_low", {0: [0, 0, 0], 0.7: ([-40, 0, 0], S), 1.15: ([-5, 0, 0], S), 2.0: [0, 0, 0]})
-    a.rot("torso", {0: [0, 0, 0], 0.7: ([-16, 0, 0], "easeOutQuad"), 0.95: ([-18, 0, 0], S), 1.15: ([30, 0, 0], "easeInQuart"),
-                    1.6: ([28, 0, 0], S), 2.0: [0, 0, 0]})
-    a.rot("head", {0: [0, 0, 0], 0.7: ([-14, 0, 0], S), 1.15: ([10, 0, 0], S), 2.0: [0, 0, 0]})
-    for leg_ in ("leg_r", "leg_l"):
-        a.rot(leg_, {0: [0, 0, 0], 1.15: ([-14, 0, 0], S), 1.6: ([-14, 0, 0], S), 2.0: [0, 0, 0]})
-        a.rot(leg_ + "_low", {0: [0, 0, 0], 1.15: ([26, 0, 0], S), 1.6: ([26, 0, 0], S), 2.0: [0, 0, 0]})
-    a.pos("hips", {0: [0, 0, 0], 1.15: ([0, -3, 0], S), 1.6: ([0, -3, 0], S), 2.0: [0, 0, 0]})
-    a.event(1.15, "impacto").sound(1.15, "minecraft:entity.generic.explode")
-    an.append(a)
-    a = Anim("sweep", 1.4, False)
-    a.rot("arm_r", {0: [0, 0, 0], 0.45: ([-80, 70, 0], "easeOutQuad"), 0.75: ([-80, -60, 0], "easeInQuart"), 1.0: ([-70, -70, 0], S), 1.4: [0, 0, 0]})
-    a.rot("torso", {0: [0, 0, 0], 0.45: ([0, 30, 0], S), 0.75: ([4, -34, 0], "easeInQuart"), 1.0: ([4, -38, 0], S), 1.4: [0, 0, 0]})
-    a.rot("arm_r_low", {0: [0, 0, 0], 0.45: ([-30, 0, 0], S), 0.75: ([-4, 0, 0], S), 1.4: [0, 0, 0]})
-    a.event(0.75, "barrido")
-    an.append(a)
-    a = Anim("roar", 2.2, False)
-    a.rot("torso", {0: [0, 0, 0], 0.4: ([-16, 0, 0], S), 1.8: ([-18, 0, 0], S), 2.2: [0, 0, 0]})
-    a.rot("head", {0: [0, 0, 0], 0.4: ([-26, 0, 0], S), 0.6: ([-22, 0, 3], S), 0.8: ([-26, 0, -3], S), 1.0: ([-22, 0, 3], S),
-                   1.2: ([-26, 0, -3], S), 1.8: ([-24, 0, 0], S), 2.2: [0, 0, 0]})
-    a.rot("arm_r", {0: [0, 0, 0], 0.4: ([-20, 0, 72], "easeOutBack"), 1.8: ([-18, 0, 70], S), 2.2: [0, 0, 0]})
-    a.rot("arm_l", {0: [0, 0, 0], 0.4: ([-20, 0, -72], "easeOutBack"), 1.8: ([-18, 0, -70], S), 2.2: [0, 0, 0]})
-    a.rot("arm_r_low", {0: [0, 0, 0], 0.4: ([-50, 0, 0], S), 1.8: ([-50, 0, 0], S), 2.2: [0, 0, 0]})
-    a.rot("arm_l_low", {0: [0, 0, 0], 0.4: ([-50, 0, 0], S), 1.8: ([-50, 0, 0], S), 2.2: [0, 0, 0]})
-    a.scale("core", {0: [1, 1, 1], 0.4: ([1.5, 1.5, 1], S), 1.8: ([1.5, 1.5, 1], S), 2.2: [1, 1, 1]})
-    a.event(0.4, "rugido").sound(0.4, "minecraft:entity.ravager.roar")
-    an.append(a)
-    a = Anim("stomp", 1.1, False)
-    a.rot("leg_r", {0: [0, 0, 0], 0.4: ([-60, 0, 0], "easeOutQuad"), 0.6: ([-8, 0, 0], "easeInQuart"), 1.1: [0, 0, 0]})
-    a.rot("leg_r_low", {0: [0, 0, 0], 0.4: ([60, 0, 0], S), 0.6: ([6, 0, 0], S), 1.1: [0, 0, 0]})
-    a.rot("torso", {0: [0, 0, 0], 0.4: ([-6, 0, 6], S), 0.6: ([10, 0, -3], S), 1.1: [0, 0, 0]})
-    a.event(0.6, "pisoton").sound(0.6, "minecraft:entity.generic.explode")
-    an.append(a)
-    a = Anim("hurt", 0.45, False)
-    a.rot("torso", {0: [0, 0, 0], 0.1: ([-8, 0, 4], "easeOutQuad"), 0.45: [0, 0, 0]})
-    a.rot("head", {0: [0, 0, 0], 0.1: ([-10, 0, 0], "easeOutQuad"), 0.45: [0, 0, 0]})
-    an.append(a)
-    a = Anim("death", 3.0, "hold")
-    for leg_ in ("leg_r", "leg_l"):
-        a.rot(leg_, {0: [0, 0, 0], 1.0: ([-70, 0, 0], S), 3.0: ([-80, 0, 0], S)})
-        a.rot(leg_ + "_low", {0: [0, 0, 0], 1.0: ([110, 0, 0], S), 3.0: ([100, 0, 0], S)})
-    a.pos("hips", {0: [0, 0, 0], 1.0: ([0, -9, -2], S), 2.4: ([0, -9, -2], S), 3.0: ([0, -12, -6], "easeInQuad")})
-    a.rot("torso", {0: [0, 0, 0], 1.0: ([16, 0, 0], S), 2.0: ([24, 0, 0], S), 3.0: ([80, 0, 0], "easeInQuad")})
-    a.rot("head", {0: [0, 0, 0], 1.0: ([20, 0, 0], S), 3.0: ([10, 0, 8], S)})
-    a.rot("arm_r", {0: [0, 0, 0], 1.0: ([-10, 0, 10], S), 3.0: ([-60, 0, 30], S)})
-    a.rot("arm_l", {0: [0, 0, 0], 1.0: ([-10, 0, -10], S), 3.0: ([-60, 0, -30], S)})
-    a.scale("core", {0: [1, 1, 1], 1.0: ([1.6, 1.6, 1], S), 3.0: ([0.1, 0.1, 1], S)})
-    an.append(a)
-    a = Anim("phase", 2.6, False)
-    for leg_ in ("leg_r", "leg_l"):
-        a.rot(leg_, {0: [0, 0, 0], 0.6: ([-55, 0, 0], S), 1.6: ([-55, 0, 0], S), 2.6: [0, 0, 0]})
-        a.rot(leg_ + "_low", {0: [0, 0, 0], 0.6: ([90, 0, 0], S), 1.6: ([90, 0, 0], S), 2.6: [0, 0, 0]})
-    a.pos("hips", {0: [0, 0, 0], 0.6: ([0, -7, 0], S), 1.6: ([0, -7, 0], S), 2.6: [0, 0, 0]})
-    a.rot("torso", {0: [0, 0, 0], 0.6: ([30, 0, 0], S), 1.6: ([-25, 0, 0], "easeOutBack"), 2.6: [0, 0, 0]})
-    a.rot("arm_r", {0: [0, 0, 0], 0.6: ([20, 0, 10], S), 1.6: ([-160, 0, 20], "easeOutBack"), 2.2: ([-150, 0, 20], S), 2.6: [0, 0, 0]})
-    a.rot("arm_l", {0: [0, 0, 0], 0.6: ([20, 0, -10], S), 1.6: ([-160, 0, -20], "easeOutBack"), 2.2: ([-150, 0, -20], S), 2.6: [0, 0, 0]})
-    a.scale("crystal_r", {0: [1, 1, 1], 1.6: ([1.4, 1.6, 1.4], "easeOutBack"), 2.6: ([1.2, 1.3, 1.2], S)})
-    a.scale("crystal_l", {0: [1, 1, 1], 1.6: ([1.4, 1.6, 1.4], "easeOutBack"), 2.6: ([1.2, 1.3, 1.2], S)})
-    a.event(1.6, "fase")
-    an.append(a)
-    save_anims("coloso", an, os.path.join(A, "animations", "coloso.animation.json"))
+def coloso():
+    """El Coloso de cristal (jefe de muestra) tiene su propio generador: herramientas/coloso.py."""
+    import coloso as _coloso
+    _coloso.todo()
 
 
-# ================================================================================================================ CHISPA (mascota)
+
 def chispa():
     orange, cream, dark, pink = (236, 132, 52), (252, 236, 210), (90, 50, 30), (246, 150, 160)
     c = Creature("geometry.axelis_core.chispa", 64, 64, seed=51)
@@ -723,7 +566,5 @@ if __name__ == "__main__":
     alado()
     gelatina()
     coloso()
-    coloso("_f2", (255, 128, 96), (255, 56, 150))
-    coloso("_f3", (226, 250, 255), (104, 170, 255))
     chispa()
     print("criaturas listas: bestia, alado, gelatina, coloso, chispa")

@@ -46,6 +46,8 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
     private static final EntityDataAccessor<Integer> FASE = SynchedEntityData.defineId(Jefe.class, EntityDataSerializers.INT);
     /** Ticks que le quedan a la entrada de una fase (sin recibir daño). */
     private static final EntityDataAccessor<Integer> ENTRADA = SynchedEntityData.defineId(Jefe.class, EntityDataSerializers.INT);
+    /** ¿Sigue dormido? (solo los jefes que dan {@link #despertar()}). */
+    private static final EntityDataAccessor<Boolean> DORMIDO = SynchedEntityData.defineId(Jefe.class, EntityDataSerializers.BOOLEAN);
 
     protected final ServerBossEvent barra;
     private int descanso = 40, ocupado, golpeEn = -1, desdeAtaque;
@@ -61,6 +63,64 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
         //#else
         this.barra = new ServerBossEvent(type.getDescription(), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_10);
         //#endif
+        if (!level.isClientSide() && despertar() != null) {
+            dormir(true);
+        }
+    }
+
+    /**
+     * Para que el jefe empiece DORMIDO (una estatua que despierta cuando un jugador se acerca o le pega): devuelve aquí cómo despierta.
+     * Con {@code null} (lo normal) aparece ya despierto. Mejor una constante {@code static final}: se pide seguido.
+     */
+    protected Despertar despertar() {
+        return null;
+    }
+
+    /** ¿Está dormido? (no camina, no ataca, no recibe daño y no tiene barra). */
+    public boolean dormido() {
+        return entityData.get(DORMIDO);
+    }
+
+    /** (Servidor) Lo duerme o lo despierta SIN la animación (para pruebas, comandos y estructuras). */
+    public void dormir(boolean si) {
+        entityData.set(DORMIDO, si);
+        barra.setVisible(!si);
+    }
+
+    /** (Servidor) Lo despierta con todo: animación, letrero con su nombre, temblor y la barra que aparece. */
+    public void despertarAhora() {
+        if (!dormido()) {
+            return;
+        }
+        dormir(false);
+        Despertar d = despertar();
+        if (d == null) {
+            return;
+        }
+        entityData.set(ENTRADA, d.ticks);
+        descanso = 20;
+        playAction(d.clip);
+        Combate.sonido(level(), position(), d.sonido, 2F, 0.8F);
+        for (Player p : level().players()) {
+            if (p instanceof ServerPlayer sp && sp.distanceTo(this) < 40) {
+                if (d.titulo != null) {
+                    Component sub = d.subtitulo == null ? Component.empty() : d.subtitulo;
+                    if (barraAxelis()) {
+                        Fx.titleAxelis(sp, d.titulo, sub, d.color);
+                    } else {
+                        Fx.title(sp, d.titulo, sub, d.color);
+                    }
+                }
+                Fx.shake(sp, 0.5F, d.ticks);
+            }
+        }
+        com.axeliscore.AxelisCore.LOGGER.info("AXCORE_JEFE_DESPIERTA {}", getType().getDescription().getString());
+    }
+
+    /** Dormido no se mueve ni piensa (pero sí cae si le quitan el suelo). */
+    @Override
+    protected boolean isImmobile() {
+        return super.isImmobile() || dormido();
     }
 
     /** Las fases en orden (la primera con {@code desde = 1}). Mejor una lista {@code static final}: se pide seguido. */
@@ -98,7 +158,7 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
 
     /** Música de la fase actual ("" = ninguna). */
     public String musica() {
-        return faseActual().musica;
+        return dormido() ? "" : faseActual().musica;
     }
 
     /** ¿Está entrando a una fase? (no recibe daño). */
@@ -148,6 +208,18 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
         }
         barra.setProgress(Math.max(0, getHealth() / getMaxHealth()));
         if (isNoAi() || deathTime > 0 || showcasing()) {
+            return;
+        }
+        if (dormido()) {
+            Despertar d = despertar();
+            if (d == null) {
+                dormir(false);
+            } else if (tickCount % 5 == 0) {
+                Player cerca = level().getNearestPlayer(this, d.distancia);
+                if (cerca != null && hasLineOfSight(cerca)) {
+                    despertarAhora();
+                }
+            }
             return;
         }
         int entrada = entityData.get(ENTRADA);
@@ -345,6 +417,13 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
 
     /** (Lo llama el Core al recibir daño) mientras entra a una fase no recibe daño. */
     public float alRecibirDano(float amount) {
+        if (dormido()) {
+            // pegarle a la estatua la despierta (y ese golpe no cuenta)
+            if (!level().isClientSide()) {
+                despertarAhora();
+            }
+            return 0F;
+        }
         return entrando() ? 0F : amount;
     }
 
@@ -385,6 +464,7 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
     //$$     super.defineSynchedData(b);
     //$$     b.define(FASE, 0);
     //$$     b.define(ENTRADA, 0);
+    //$$     b.define(DORMIDO, false);
     //$$ }
     //#else
     @Override
@@ -392,6 +472,7 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
         super.defineSynchedData();
         this.entityData.define(FASE, 0);
         this.entityData.define(ENTRADA, 0);
+        this.entityData.define(DORMIDO, false);
     }
     //#endif
 
@@ -400,12 +481,14 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
     //$$ protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
     //$$     super.addAdditionalSaveData(out);
     //$$     out.putInt("AxFase", fase());
+    //$$     out.putBoolean("AxDormido", dormido());
     //$$ }
     //$$
     //$$ @Override
     //$$ protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
     //$$     super.readAdditionalSaveData(in);
     //$$     entityData.set(FASE, in.getIntOr("AxFase", 0));
+    //$$     dormir(in.getBooleanOr("AxDormido", dormido()));
     //$$     barra.setColor(faseActual().color);
     //$$ }
     //#else
@@ -413,12 +496,16 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
     public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("AxFase", fase());
+        tag.putBoolean("AxDormido", dormido());
     }
 
     @Override
     public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         entityData.set(FASE, com.axeliscore.plat.Nbt.i(tag, "AxFase"));
+        if (tag.contains("AxDormido")) {
+            dormir(com.axeliscore.plat.Nbt.b(tag, "AxDormido"));
+        }
         barra.setColor(faseActual().color);
         if (hasCustomName()) {
             barra.setName(getDisplayName());

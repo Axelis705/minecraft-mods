@@ -46,7 +46,7 @@ Versión actual: **2.0.0 (API 17)**, el Core del estilo Axelis. Vive en la rama 
 | 8 | `NpcCliente.nombrePropio` (el mod dibuja el nombre de sus NPC) |
 | 10 | Minijuegos de habilidad (`juego/client/`: `BarraPunto`, `Ritmo`, `Aguja`, `Secuencia`), mareo/borrachera (`fx/Mareo`), poses del jugador desde animaciones (`anim/mc/PosesJugador`), cámara de cine (`cine/Cine`, `CamaraCine`) y asientos (`mundo/Asientos`) |
 | 16 | Armas (`arma/`): `ArmaDef`, `Armas`, `ArmaItem`; primera persona animada con guantes, mira, recarga (tecla R), mejoras por jugador (`Armas.mejora`), proyectiles con daño y blancos propios (`Proyectil.con`), brillo `TRAZO`, `Hud.oculto()` |
-| 17 | **Estilo Axelis** (`ui/Axelis`, `Theme.AXELIS`): la interfaz propia de los mods nuevos (cristal ahumado, guías, diamante, letras Fina y Negra, iconos), `Button.principal()`, `Fx.toastAxelis`, `InfoCard.axelis()`, `Ui.ancho`; barra de jefe y títulos de fase con el estilo (`Jefe.barraAxelis`, `Fase.nombre`, `Fx.titleAxelis`) |
+| 17 | **Estilo Axelis** (`ui/Axelis`, `Theme.AXELIS`): la interfaz propia de los mods nuevos (cristal ahumado, guías, diamante, letras Fina y Negra, iconos), `Button.principal()`, `Fx.toastAxelis`, `InfoCard.axelis()`, `Ui.ancho`; barra de jefe y títulos de fase con el estilo (`Jefe.barraAxelis`, `Fase.nombre`, `Fx.titleAxelis`); jefes que empiezan dormidos (`Jefe.despertar`, `Despertar`, `dormido()`, `dormir`, `despertarAhora`) y el Coloso de cristal nuevo como receta |
 
 ## Estilo Axelis: la interfaz de los mods nuevos (`ui/Axelis`, API 17)
 
@@ -111,7 +111,7 @@ bocetos en HTML. Las propuestas se enseñan en pixel art, al tamaño real del ju
 | `Bestia` | Cuadrúpedo (lobo de ceniza) | idle, walk, run, sit, sniff, howl, happy, attack, hurt, death |
 | `Alado` | Ave que vuela y planea | idle, fly, glide, attack, hurt, death |
 | `Gelatina` | Cuerpo blando que se estira y aplasta | idle, hop, jump, land, attack, hurt, death |
-| `Coloso` | Jefe grande con barra de jefe y ataques sincronizados con la animación | idle, walk, roar, slam, sweep, stomp, phase, hurt, death |
+| `Coloso` | El jefe de muestra (la receta de los jefes nuevos): empieza dormido, tres fases que se ven, ataques sincronizados con la animación | sleep, awaken, idle, walk, roar, slam, sweep, stomp, phase, hurt, death |
 | `Chispa` | Mascota pequeña | idle, walk, run, sit, beg, play, happy, sleep, hurt, death |
 
 Todas heredan de `CoreMob`:
@@ -357,8 +357,53 @@ Ejemplo completo: `character/Coloso.java` (música hecha con `herramientas/music
 Entonces no usa la barra de Minecraft sino `combat/client/BarraJefe`: el nombre en letra Negra, la barra con un diamante en cada punta
 y una marca donde cambia cada fase, y debajo un diamante por fase con "FASE 2 · nombre" (`new Fase(0.6F).nombre(texto corto)`). Se
 llena al aparecer, lo recién perdido se queda un momento en blanco, late mientras el jefe entra a una fase y se desvanece al morir. El
-color sale del `.color(...)` de la fase. Los títulos de fase (`.titulo`) salen entre dos guías con el diamante arriba
-(`Fx.titleAxelis` para usarlo suelto). El Coloso de muestra ya lo usa. **Todos los jefes de los mods nuevos van así.**
+color sale del `.color(...)` de la fase. Los títulos de fase (`.titulo`) salen en una franja CHICA debajo de la barra (entre dos
+guías, con el diamante arriba; no tapan la pelea) (`Fx.titleAxelis` para usarlo suelto). El Coloso de muestra ya lo usa. **Todos los
+jefes de los mods nuevos van así.**
+
+**Jefe dormido que despierta** (Core 2.0, `combat/Despertar`): para que el jefe empiece como una estatua y despierte cuando un jugador
+se acerca (o le pega):
+
+```java
+private static final Despertar DESPERTAR = new Despertar("sleep", "awaken", 64).distancia(9F)
+        .titulo(Component.translatable("entity.mimod.mijefe"), Component.translatable("mimod.mijefe.lema"), 0x8FE3FF);
+
+@Override protected Despertar despertar() { return DESPERTAR; }
+```
+
+Dormido no camina, no ataca, no recibe daño, no tiene barra ni música. Al despertar hace el clip `awaken` (esos ticks no recibe
+daño), sale su nombre en la franja y aparece la barra llenándose. En el cliente, mientras `dormido()`, se repite el clip `sleep`, que
+debe ser la MISMA postura con la que empieza `awaken` (ver `Coloso.axAnimate`). `dormir(false)` lo deja despierto sin animación (para
+estructuras o pruebas) y `despertarAhora()` lo despierta con todo. Comandos de prueba: `/axeliscore combate jefe dormido` y
+`/axeliscore combate despertar`. Se guarda con el mundo.
+
+### El Coloso de cristal: la receta de un jefe que se ve bien
+
+El jefe de muestra es **lo que hay que igualar** en cada jefe nuevo. Todo sale de un solo archivo, `herramientas/coloso.py` (modelo,
+tres texturas y animaciones; se ve sin abrir el juego con `herramientas/visor`), y de `character/Coloso.java`. Lo que lo hace verse
+bien (y lo que NO hay que hacer):
+
+1. **Silueta antes que detalle.** Brazos enormes hasta las rodillas, piernas cortas, cabeza chica hundida entre hombros como rocas,
+   joroba y una fila de cristales en la espalda. No es simétrico del todo (un hombro trae más cristales). *Mal: un cuerpo de cajas
+   parecidas, todas del mismo tamaño.*
+2. **Capas.** Encima de cada bloque grande hay placas, bandas, rodilleras, nudillos, orejeras y remates: unos 85 cubos (el viejo
+   tenía 16). Los cristales tienen punta (dos cubos girados juntos: base gruesa y punta delgada).
+3. **Textura pintada con reglas** (512x256, función `piedra`): cada cara más oscura hacia abajo, orilla clara arriba y oscura abajo
+   (bisel), grietas seguidas, pocas picaduras y musgo que escurre desde arriba. *Mal: colores planos o ruido parejo.*
+4. **Las fases se VEN.** Una textura por fase sobre el mismo modelo: las grietas oscuras de la fase 1 se encienden (rojo en la 2,
+   hielo en la 3) y hay piezas que en la fase 1 son transparentes y aparecen después (`solo_desde`): fragmentos que flotan girando
+   alrededor (fase 2) y cuchillas en los antebrazos (fase 3).
+5. **Brillo.** Núcleo, ojos, grietas del pecho y cristales van en `glow` (se ven de noche) y el núcleo y la espalda laten
+   (`axelis_pulse`).
+6. **Animaciones con peso.** Cada golpe tiene cuatro tiempos: preparación (se echa atrás), golpe rápido (`easeInQuart`), rebote y
+   recuperación. Las piezas van una tras otra: primero la cadera y el torso, luego el pecho, la cabeza, la quijada, los hombros y al
+   final los cristales (`cristales(a, ...)` les da el mismo movimiento con un pequeño retraso). Siempre hay algo vivo
+   (`vivos(a)`: respira, los fragmentos giran, el núcleo late). El momento del golpe de cada clip es el mismo número que usa el
+   ataque en Java (`SLAM_HIT`, etc.).
+7. **Efectos pegados a la animación.** Huesos vacíos en pies y puños (`foot_r`, `fist_r`...) y en el clip
+   `a.particles(1.15, "axelis_core:golpe_suelo", "fist_r")`: el polvo y las esquirlas salen justo donde pega (efectos por capas en
+   `assets/<mod>/efectos/`). Los sonidos también van en el clip.
+8. **Entrada de cine.** Empieza dormido y despierta (arriba), con su nombre en la franja y la barra que aparece.
 
 ## Armas (`arma/`, API 16, Core 1.11.0)
 
