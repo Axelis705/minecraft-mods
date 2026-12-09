@@ -130,6 +130,9 @@ final class AxelisScenario {
             var l = CoreScenario.cerca(com.axeliscore.npc.Npc.class);
             t.check(!l.isEmpty() && l.get(0).emocion().equals("feliz"), "la emoción del NPC llega al cliente");
         });
+        t.photo("9_cara_contento", 1100, () -> emocion("contento"));
+        t.photo("9_cara_alegre", 1100, () -> emocion("alegre"));
+        t.photo("9_cara_apenado", 1100, () -> emocion("apenado"));
         t.photo("9_cara_enojado", 1100, () -> emocion("enojado"));
         t.photo("9_cara_sorprendido", 1100, () -> emocion("sorprendido"));
         t.photo("9_cara_triste", 1100, () -> emocion("triste"));

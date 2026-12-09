@@ -413,9 +413,13 @@ que la recorre). Para dibujarlas a mano: `ArmasCliente.miraAxelis(...)` y `Armas
 `textures/entity/personaje/<nombre>.png` y su retrato `<nombre>_cara.png` para las ventanas (`Ui.retrato`). Todos comparten esqueleto
 y `animations/personaje.animation.json` (las de la Persona más respiración, peso del cuerpo, pelo y bufanda que cuelgan).
 - NPC: `new NpcDef(mod, "herrera").personaje(mod, "herrera").voz(0.9F)`. Persona propia: `PersonaRenderer.personaje(mod, "herrera")`.
-- **Emociones** (servidor): `personaje.emocion("feliz")` o `emocion("triste", 60)` (se quita sola): feliz, enojado, triste, sorprendido,
-  asustado, pensativo, dormido, "" = normal. Cambian cejas, párpados, pupilas, boca y rubor, suaves. Más emociones:
-  `Persona.cara("burlon", "smile", 12, 0.3F, 0.2F, 0.5F, false)`. Los NPC ya reaccionan solos (aceptar, entregar, comprar).
+- **Emociones** (servidor): `personaje.emocion("contento")` o `emocion("triste", 60)` (se quita sola). Hay quince: contento, feliz,
+  alegre, serio, aburrido, curioso, apenado, preocupado, pensativo, triste, enojado, sorprendido, asustado, dormido y "" = normal.
+  La cara NO son dibujos fijos: la boca tiene comisuras que giran (de sonrisa leve a carcajada, o hacia abajo), un hueco que se
+  estira al abrir, y los ojos tienen párpado de arriba y de abajo (la sonrisa de verdad se nota en los ojos: `mejilla`). Todo cambia
+  suave. Más emociones: `Persona.cara("burlon", 0.6F, 0F, false, 12, 0.1F, 0.2F, 0.4F, 0.5F, false)` (sonrisa, abierta, dientes,
+  giro y subida de cejas, párpado, mejilla, pupila, rubor). Para lo de todos los días usar **contento** (no «feliz»): es la que se ve
+  natural. Los NPC ya reaccionan solos (aceptar: contento; entregar: alegre; comprar: contento o preocupado).
 - Lo que se puede pedir en la descripción: `peinado` (corto, coleta, largo, mono, rizado), `barba`, `lentes`, `sombrero`, `gorro`,
   `mangas` (cortas/largas), `chaqueta`, `delantal`, `falda`, `botas`, `cinturon`, `panuelo`, `bufanda`, `mochila`. Muestras: Mara,
   Iker, Lu y Nilo (`/axeliscore npc poner axelis_core:lu`).

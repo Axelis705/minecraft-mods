@@ -79,7 +79,8 @@ public final class CoreCommands {
                                 .executes(c -> effect(c, net.minecraft.commands.arguments.EntityArgument.getPlayers(c, "jugadores")))));
         var probar = Commands.literal("probar").requires(Plat::isOp)
                 .then(Commands.argument("animacion", StringArgumentType.word()).executes(CoreCommands::tryClip));
-        // emocion <nombre>: feliz, enojado, triste, sorprendido, asustado, pensativo, dormido, normal (a los personajes cercanos)
+        // emocion <nombre>: contento, feliz, alegre, serio, aburrido, curioso, apenado, preocupado, pensativo, triste, enojado, sorprendido,
+        // asustado, dormido, normal (a los personajes cercanos)
         var emocion = Commands.literal("emocion").requires(Plat::isOp)
                 .then(Commands.argument("nombre", StringArgumentType.word()).executes(c -> {
                     String emo = StringArgumentType.getString(c, "nombre");
