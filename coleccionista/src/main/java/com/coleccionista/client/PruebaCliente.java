@@ -39,6 +39,18 @@ final class PruebaCliente {
      * los sentidos: cliente-core.yml con mod=coleccionista y escenario=coleccionista_sentidos (unos 10 minutos en vez de 35).
      */
     static void sentidos(ClientTest.Script t) {
+        // el mapa (en la prueba completa lo construye "mapa"): se construye y se espera a que termine (como un minuto)
+        t.add("mapa: construir", 3000, () -> {
+            t.cmd("evento reiniciar confirmar");
+            t.cmd("kill @e[type=!player]");
+            t.cmd("gamemode creative @a");
+            t.lookFrom(18, -50, 20, 18, -60, 41);
+            t.cmd("execute positioned 0 -60 30 run evento construir");
+        });
+        t.waitFor("mapa construido", 600000, () -> {
+            var srv = Minecraft.getInstance().getSingleplayerServer();
+            return srv != null && com.coleccionista.evento.Complejo.construido(srv) && !com.coleccionista.evento.Complejo.construyendo();
+        });
         t.add("preparar", 2500, () -> {
             SoloPrimera.permitir = true;
             t.hud(true);
