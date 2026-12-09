@@ -207,7 +207,7 @@ final class AxelisScenario {
         Axelis.texto(g, "¡Es el Rey! ¡Tírale a las alas!", ox + 30, oy + 17, Axelis.BLANCO);
 
         // --- el arma (abajo a la derecha): nombre, balas en Negra y un diamante por bala
-        int gw = 118, gh = 30, gx = w - gw - 12, gy = h - gh - 14 - sube;
+        int gw = 118, gh = 30, gx = w - gw - 12, gy = h - gh - 14;
         Axelis.panel(g, gx, gy, gw, gh, 0, 1F, 0.67F);
         Axelis.etiqueta(g, "Escopeta doble", gx + 8, gy + 6, Axelis.GRIS);
         int fin = Axelis.negra(g, "2", gx + 8, gy + 16, Axelis.BLANCO);
