@@ -32,7 +32,7 @@ AxelisCore.onBreak((jugador, mundo, pos, bloque) -> ...);  // un jugador rompe u
 AxelisCore.onServerTick(servidor -> ...);    // al final de cada tick del servidor (20 por segundo)
 ```
 
-Versión actual: **1.11.1 (API 16)**. Un mod que necesita algo nuevo lo pide en su `mods.toml` (`versionRange="[1.7.0,)"`).
+Versión actual: **1.12.0 (API 17)**. Un mod que necesita algo nuevo lo pide en su `mods.toml` (`versionRange="[1.7.0,)"`).
 
 | API | Qué se agregó |
 |---|---|
@@ -46,6 +46,62 @@ Versión actual: **1.11.1 (API 16)**. Un mod que necesita algo nuevo lo pide en 
 | 8 | `NpcCliente.nombrePropio` (el mod dibuja el nombre de sus NPC) |
 | 10 | Minijuegos de habilidad (`juego/client/`: `BarraPunto`, `Ritmo`, `Aguja`, `Secuencia`), mareo/borrachera (`fx/Mareo`), poses del jugador desde animaciones (`anim/mc/PosesJugador`), cámara de cine (`cine/Cine`, `CamaraCine`) y asientos (`mundo/Asientos`) |
 | 16 | Armas (`arma/`): `ArmaDef`, `Armas`, `ArmaItem`; primera persona animada con guantes, mira, recarga (tecla R), mejoras por jugador (`Armas.mejora`), proyectiles con daño y blancos propios (`Proyectil.con`), brillo `TRAZO`, `Hud.oculto()` |
+| 17 | **Estilo Axelis** (`ui/Axelis`, `Theme.AXELIS`): la interfaz propia de los mods nuevos (cristal ahumado, guías, diamante, letras Fina y Negra, iconos), `Button.principal()`, `Fx.toastAxelis`, `InfoCard.axelis()`, `Ui.ancho` |
+
+## Estilo Axelis: la interfaz de los mods nuevos (`ui/Axelis`, API 17)
+
+Es **el estilo que Axelis eligió para todos sus mods nuevos** (9-dic-2026). Sale de su logo: paneles de **cristal ahumado** que dejan
+ver el mundo, **guías punteadas** que se salen de las esquinas, el **diamante** como marca, dos **letras propias** y **iconos de pixel
+art**. El marco es blanco y dorado; el color lo ponen los objetos, los iconos y las rarezas. Los mods anteriores no cambian: es opcional.
+
+**En una pantalla** basta con el tema: `super(titulo, ancho, alto, Theme.AXELIS)` (o `Theme.axelis(0xFF7BD66A)` con otro acento). Todo
+lo que el Core dibuja ahí cambia solo: panel con cabecera (logo + título en letra Negra + guía; `cabecera = 0` si la pantalla dibuja la
+suya), botones (cristal con línea; con el mouse sale el diamante; `new Button(...).principal()` = dorado macizo, uno por pantalla),
+pestañas (palabras espaciadas y una raya dorada con diamante que se desliza), listas (la fila elegida se aclara y un diamante la
+señala), barras delgadas, deslizadores e interruptores con diamante, tarjetas (`CardGrid.slot`), cuadros de información y **toda la
+letra** (dentro de la pantalla `g.drawString(Ui.font(), ...)` ya sale con la Fina, sin sombra). Al abrir, el cristal aparece suave y
+las guías se dibujan hacia afuera; el mundo se queda a la vista con un velo ligero.
+
+Reglas para que no se descuadre:
+- **Medir siempre con `Ui.ancho(texto)`** (no con `Ui.font().width`): da el ancho con la letra que toca en cada estilo.
+- Título de algo en **Negra** (`Axelis.negra`, solo mayúsculas y números, 10 px de alto); rótulos cortos como **etiqueta**
+  (`Axelis.etiqueta`: mayúsculas con 2 px entre letras, como "AXELIS / STUDIO" del logo); lo demás en **Fina** (`Axelis.texto`).
+- El **diamante** es la marca: cursor de la fila elegida, pestaña activa, "nuevo", fases, balas, rareza. `Axelis.diamante(g, cx, cy,
+  radio, color, 1F)` (radios 1 a 4), `diamanteHueco` para lo apagado, `Axelis.gema(rareza)` para los tres tonos de una rareza.
+- Colores listos: `Axelis.BLANCO`, `GRIS` (texto secundario), `TENUE`, `ORO` (acento), `ROJO`, `VERDE`, `ROSA`, `AZUL`, `MORADO`
+  (con `_CLARO` / `_SOMBRA` los principales). No inventar otros: nada de colores de página web.
+- Iconos: `Axelis.icono(g, x, y, Axelis.Icono.MONEDA, 1F)` (MONEDA, CORAZON, ESCUDO, BROTE, CANDADO, ESPADA, ESTRELLA, CALAVERA,
+  PLUMA, RELOJ, PALOMITA, LOGO). Uno nuevo se dibuja en `herramientas/estilo_axelis.py` (9x9, con contorno `k`) y se agrega **al
+  final** de `ICONOS` y del enum.
+
+**En la pantalla de juego** (lo que un mod dibuja con `Hud.add`) se usan los pinceles directo; no hace falta `entrar()`:
+
+```java
+Axelis.panel(g, x, y, 140, 92, 17, 1F, 1F);                           // cristal; 17 = cabecera; opacidad; guías (0..1)
+Axelis.etiqueta(g, "Granja de Axelis", x + 8, y + 6, Axelis.GRIS);
+Axelis.icono(g, x + 8, y + 23, Axelis.Icono.CALAVERA, 1F);
+Axelis.negra(g, "Oleada 5", x + 22, y + 23, Axelis.BLANCO);
+Axelis.texto(g, "Cultivos", x + 20, y + 60, Axelis.GRIS);  Axelis.textoDer(g, "180", x + 132, y + 60, Axelis.BLANCO);
+Axelis.barra(g, x + 8, y + 70, 124, 2, 1F, Axelis.VERDE);              // delgada; con h de 4 o 5 lleva luz y sombra
+Axelis.contorno(g, Axelis.negra("Rey Cuervo"), cx, 12, Axelis.BLANCO, 1F);   // texto suelto encima del mundo: con contorno
+```
+
+Lo demás: `Axelis.guia` (línea con puntas), `puntos` ("Precio ..... 24"), `casilla`, `hueco`, `tecla` ("Shift"), `boton`/`cuerpo`,
+`logo`. Avisos: `Fx.toastAxelis(jugador, objeto, titulo, texto, 0)` (o `Toasts.addAxelis` en el cliente). Cuadros de información fuera
+de una pantalla con el estilo: `new InfoCard(...).axelis()`. Si un mod dibuja con piezas del Core fuera de una `UiScreen`, envuelve
+con `Axelis.entrar(); try { ... } finally { Axelis.salir(); }`.
+
+**Ejemplo completo de HUD** (barra de jefe con diamantes y fases, panel, monedas, personaje que habla, arma con un diamante por bala):
+`test/AxelisScenario.muestra`. Fotos: escenario `axelis` de "Prueba del Core con el cliente" (con `sufijo=-axelis` quedan en la rama
+`fotos-core-<versión>-axelis`).
+
+**Las letras** son de mapa de bits (`assets/axelis_core/font/fina.json` y `negra.json`), dibujadas a mano en
+`herramientas/estilo_axelis.py`: cada glifo son sus filas (`"..#..|.#.#.|#...#"`, `fila*3` repite). Traen acentos, ñ, ¿ ¡ y casi
+todo el teclado; lo que no tienen lo pone la letra de Minecraft. La parte de arriba de las mayúsculas queda donde la de Minecraft
+(los renglones de 9 o 10 px siguen sirviendo). Después de cambiar un glifo o un icono: `python3 axelis_core/herramientas/estilo_axelis.py`.
+
+**Qué no hacer** (lo que Axelis rechazó): cajas planas con cuadritos de color en vez de dibujos, brillos y colores de página web,
+bocetos en HTML. Las propuestas se enseñan en pixel art, al tamaño real del juego y encima de fotos reales.
 
 ## Personajes
 

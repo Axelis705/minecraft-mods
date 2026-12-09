@@ -114,8 +114,12 @@ public final class Toasts {
         try {
             String titulo = t.title.getString();
             int tx0 = t.icon.isEmpty() ? 20 : 28;
-            int sep = Axelis.anchoEtiqueta(titulo, 2) <= 150 ? 2 : 1;
-            int w = Math.max(150, Math.min(210, tx0 + Math.max(Axelis.anchoEtiqueta(titulo, sep), Axelis.ancho(t.text.getString())) + 10));
+            int sep = 2;
+            int tope = Math.max(120, Math.min(210, sw * 2 / 5));
+            int w = Math.max(Math.min(150, tope), Math.min(tope, tx0 + Math.max(Axelis.anchoEtiqueta(titulo, sep), Axelis.ancho(t.text.getString())) + 10));
+            if (Axelis.anchoEtiqueta(titulo, sep) > w - tx0 - 8) {
+                sep = Axelis.anchoEtiqueta(titulo, 1) > w - tx0 - 8 ? 0 : 1;
+            }
             int h = 30;
             int x = sw - Math.round((w + 12) * k);
             Axelis.panel(g, x, y, w, h, 0, 1F, 0.67F);

@@ -31,6 +31,8 @@ public abstract class UiScreen extends CoreScreen {
      * guía debajo). 0 = sin cabecera (la pantalla dibuja la suya).
      */
     protected int cabecera = 21;
+    /** Solo en el estilo Axelis: false = la cabecera no lleva el logo ni el título (la pantalla dibuja ahí lo suyo, como la de los NPC). */
+    protected boolean tituloEnCabecera = true;
 
     protected UiScreen(Component title, int pw, int ph, Theme theme) {
         super(title);
@@ -118,8 +120,10 @@ public abstract class UiScreen extends CoreScreen {
             float op = Math.min(1F, ot / 0.12F);
             Axelis.panel(g, px, py, pw, ph, cabecera, op, Ui.ease(Math.min(1F, Math.max(0F, (ot - 0.04F) / 0.28F))));
             if (cabecera > 0) {
-                Axelis.logo(g, px + 9, py + (cabecera - 10) / 2 + 1, Ui.alpha(theme.title, op));
-                Axelis.negra(g, getTitle().getString(), px + 25, py + (cabecera - 10) / 2 + 1, Ui.alpha(theme.title, op));
+                if (tituloEnCabecera) {
+                    Axelis.logo(g, px + 9, py + (cabecera - 10) / 2 + 1, Ui.alpha(theme.title, op));
+                    Axelis.negra(g, getTitle().getString(), px + 25, py + (cabecera - 10) / 2 + 1, Ui.alpha(theme.title, op));
+                }
                 Axelis.guia(g, px + 1, px + pw - 1, py + cabecera, op, true);
             }
         } else if (panelPrincipal) {

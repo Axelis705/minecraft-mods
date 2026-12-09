@@ -95,8 +95,13 @@ public class CardGrid<T> extends Widget {
         if (maxScroll() > 0) {
             int bh = Math.max(14, (int) (h * h / (h + maxScroll())));
             int by = y + (int) ((h - bh) * (scroll / maxScroll()));
-            g.fill(x + w - 5, y + 2, x + w - 2, y + h - 2, Ui.alpha(0xFF000000, 0.3F));
-            g.fill(x + w - 5, by + 1, x + w - 2, by + bh - 1, Ui.alpha(t.accent, 0.8F));
+            if (t.axelis) {
+                g.fill(x + w - 4, y + 2, x + w - 2, y + h - 2, Ui.alpha(Axelis.BLANCO, 0.10F));
+                g.fill(x + w - 4, by + 1, x + w - 2, by + bh - 1, Ui.alpha(Axelis.BLANCO, 0.55F));
+            } else {
+                g.fill(x + w - 5, y + 2, x + w - 2, y + h - 2, Ui.alpha(0xFF000000, 0.3F));
+                g.fill(x + w - 5, by + 1, x + w - 2, by + bh - 1, Ui.alpha(t.accent, 0.8F));
+            }
         }
     }
 

@@ -128,7 +128,7 @@ public class DiarioScreen extends UiScreen {
         }
         if (tab == 1) {
             String veces = Component.translatable("axelis_core.diario.veces", NpcCliente.hechas(m.id)).getString();
-            g.drawString(Ui.font(), veces, dx + dw - Ui.font().width(veces), y + 2, theme.good, false);
+            g.drawString(Ui.font(), veces, dx + dw - Ui.ancho(veces), y + 2, theme.good, false);
         }
         NpcScreen.detalle(g, m, dx, yy, dw, ph - (yy - py) - (tab == 0 ? 36 : 10), theme);
     }

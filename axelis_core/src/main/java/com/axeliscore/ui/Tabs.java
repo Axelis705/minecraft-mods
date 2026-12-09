@@ -30,6 +30,8 @@ public class Tabs extends Widget {
 
     /** ¿Se dibuja con el estilo Axelis? (cambia el ancho natural de cada pestaña) */
     private boolean ax;
+    /** Estilo Axelis: no cabían con las letras separadas y se dibujan juntas. */
+    private boolean juntas;
     private int[] bordes;
     private int bordesW = -1, bordesX;
 
@@ -46,6 +48,15 @@ public class Tabs extends Widget {
             for (int i = 0; i < n; i++) {
                 nat[i] = ax ? Axelis.anchoEtiqueta(names[i], 1) + 14 : Ui.font().width(names[i]) + 10;
                 suma += nat[i];
+            }
+            juntas = false;
+            if (ax && suma > w) {
+                juntas = true;
+                suma = 0;
+                for (int i = 0; i < n; i++) {
+                    nat[i] = Axelis.anchoEtiqueta(names[i], 0) + 8;
+                    suma += nat[i];
+                }
             }
             int acc = 0;
             for (int i = 0; i < n; i++) {
@@ -88,7 +99,7 @@ public class Tabs extends Widget {
             for (int i = 0; i < n; i++) {
                 hov[i] += ((i == over ? 1 : 0) - hov[i]) * 0.3F;
                 int tw = b[i + 1] - b[i];
-                int sep = Axelis.anchoEtiqueta(names[i], 1) <= tw - 4 ? 1 : 0;
+                int sep = !juntas && Axelis.anchoEtiqueta(names[i], 1) <= tw - 4 ? 1 : 0;
                 int col = i == active ? t.title : Ui.mix(Axelis.TENUE, Axelis.BLANCO, hov[i] * 0.6F);
                 Axelis.etiquetaCentro(g, names[i], b[i] + tw / 2, y + (h - 8) / 2, col, sep);
             }

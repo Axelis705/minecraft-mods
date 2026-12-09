@@ -381,7 +381,7 @@ public final class Ui {
     public static void bar(G g, int x, int y, int w, int h, float frac, int from, int to, float time) {
         frac = Math.max(0, Math.min(1, frac));
         if (Axelis.activo()) {
-            Axelis.barra(g, x, y + Math.max(0, (h - 4) / 2), w, Math.min(h, 4), frac, to);
+            Axelis.barra(g, x, y + Math.max(0, (h - 4) / 2), w, Math.min(h, 4), frac, from);
             return;
         }
         g.fill(x - 1, y - 1, x + w + 1, y + h + 1, 0xFF000000);

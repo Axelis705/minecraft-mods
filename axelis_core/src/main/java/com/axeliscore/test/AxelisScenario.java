@@ -36,6 +36,12 @@ final class AxelisScenario {
         ClientTest.scenario("axelis", AxelisScenario::pasos);
     }
 
+    private static void limpiarChat() {
+        //#if MC < 26.1
+        net.minecraft.client.Minecraft.getInstance().gui.getChat().clearMessages(false);
+        //#endif
+    }
+
     private static void demo(java.util.function.Consumer<DemoScreen> fn) {
         if (Screens.current() instanceof DemoScreen d) {
             fn.accept(d);
@@ -53,6 +59,7 @@ final class AxelisScenario {
             t.hud(true);
         });
         t.photo("1_botones", 1800, () -> {
+            limpiarChat();
             Screens.open(new DemoScreen());
             demo(d -> {
                 d.theme(5);
@@ -88,9 +95,44 @@ final class AxelisScenario {
         t.photo("8_juego", 1000, () -> {
             hud = true;
             t.lookFrom(0.5, G, -6.5, 0.5, G + 6, 3.5);
-            Toasts.addAxelis(Items.WHEAT, Component.literal("Misión completada"), Component.literal("La primera cosecha"), 0);
         });
+        t.photo("8_avisos", 900, () -> {
+            hud = false;
+            Toasts.addAxelis(Items.WHEAT, Component.literal("Misión completada"), Component.literal("La primera cosecha"), 0);
+            Toasts.addAxelis(Items.AIR, Component.literal("Oleada 4 superada"), Component.literal("+60 monedas"), Axelis.VERDE);
+        });
+        // la ventana de un NPC con el estilo (Mara, la de las pruebas, con el tema cambiado solo aquí)
+        t.add("axelis: npc", 1800, () -> {
+            hud = false;
+            Toasts.limpiar();
+            com.axeliscore.npc.CoreNpcs.MARA.tema(com.axeliscore.ui.Theme.AXELIS);
+            t.cmd("kill @e[type=!player]");
+            t.cmd("clear @a");
+            t.cmd("give @a minecraft:emerald 28");
+            t.cmd("execute as @p run axeliscore npc reiniciar");
+            t.cmd("execute positioned 0.5 -60 4.5 run axeliscore npc poner axelis_core:mara");
+            t.lookFrom(0.5, G, 1.0, 0.5, G + 1.5, 4.5);
+        });
+        t.photo("9_npc_tienda", 1600, () -> {
+            limpiarChat();
+            NpcScenario.hablarCon("axelis_core:mara");
+        });
+        t.add("axelis: tienda", 700, () -> NpcScenario.conPantalla(s -> {
+            s.mostrar(2);
+            s.elegir("", 1);
+            UiScreen.fakeMouse = s.fila(2);
+        }));
+        t.photo("9_npc_tienda_2", 900, () -> {
+        });
+        t.photo("9_npc_misiones", 800, () -> NpcScenario.conPantalla(s -> {
+            UiScreen.fakeMouse = null;
+            s.mostrar(1);
+        }));
+        t.photo("9_npc_hablar", 1500, () -> NpcScenario.conPantalla(s -> s.mostrar(0)));
+        t.photo("9_npc_amistad", 700, () -> NpcScenario.conPantalla(s -> s.mostrar(3)));
         t.add("axelis: fin", 300, () -> {
+            Screens.close();
+            com.axeliscore.npc.CoreNpcs.MARA.tema(com.axeliscore.ui.Theme.MADERA);
             hud = false;
             t.check(!Axelis.activo(), "el estilo Axelis no se queda encendido fuera de sus pantallas");
             t.check(Ui.font().width(Axelis.negra("REY")) > Ui.font().width("REY") + 6, "la letra Negra se cargó (es más ancha que la de Minecraft)");
@@ -106,7 +148,7 @@ final class AxelisScenario {
         // --- barra del jefe: nombre en Negra, barra con diamantes en las puntas, fase debajo
         Component nombre = Axelis.negra("Rey Cuervo");
         Axelis.contorno(g, nombre, (w - Ui.font().width(nombre)) / 2, 12, Axelis.BLANCO, 1F);
-        int bw = 236, bx = (w - bw) / 2, by = 29;
+        int bw = Math.min(236, w * 2 / 5), bx = (w - bw) / 2, by = 29;
         g.fill(bx - 1, by - 1, bx + bw + 1, by + 6, Ui.alpha(Axelis.NEGRO, 0.85F));
         Axelis.barra(g, bx, by, bw, 5, 0.58F, Axelis.ROJO, 0.05F, 1F);
         g.fill(bx + bw / 3, by, bx + bw / 3 + 1, by + 5, Ui.alpha(Axelis.NEGRO, 0.85F));
