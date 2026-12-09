@@ -11,9 +11,9 @@
   "mods": [
     {
       "archivo": "coleccionista-1.0.0.jar",
-      "url": "https://raw.githubusercontent.com/Axelis705/minecraft-mods/89dc12a33df2e93c0f1782a173d0c876b86f6bf7/coleccionista-1.0.0.jar",
-      "sha1": "1596001506f2c9834682ad8b2b8d2fb8c5c1d0d5",
-      "tam": 7014675
+      "url": "https://raw.githubusercontent.com/Axelis705/minecraft-mods/41f0ad2f5c827ee30442dc4cac5db73f4d7c76ff/coleccionista-1.0.0.jar",
+      "sha1": "83b4440743caaf9c68a8c36c9d4c430558ec8488",
+      "tam": 13980474
     },
     {
       "archivo": "voicechat-forge-1.20.1-2.6.27.jar",
