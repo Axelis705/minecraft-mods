@@ -18,6 +18,7 @@ A = os.path.join(AQUI, '..', 'src', 'main', 'resources', 'assets', 'harvest_crop
 S = 'easeInOutSine'
 C = 'catmullrom'
 OUT = 'easeOutQuad'
+IN = 'easeInQuad'
 
 
 def mix(a, b, t):
@@ -329,6 +330,39 @@ def construir():
     a.rot('wing_r', {0: [0, 0, 0], 0.4: ([0, 0, 55], S), 1.0: ([0, 0, -30], S), 1.4: [0, 0, 0]})
     a.rot('wing_l', {0: [0, 0, 0], 0.4: ([0, 0, -55], S), 1.0: ([0, 0, 30], S), 1.4: [0, 0, 0]})
     a.event(0.7, 'robo')
+    an.append(a)
+    # atorado: clavó el pico en la tierra después de la picada; patalea y aletea sin poder salir
+    a = Anim('atorado', 3.0, False)
+    a.pos('root', {0: [0, 0, 0], 0.15: ([0, -2, -3], OUT), 2.7: [0, -2, -3], 3.0: [0, 0, 0]})
+    a.rot('body', {0: [0, 0, 0], 0.15: ([62, 0, 0], OUT), 0.6: [58, 0, 6], 1.0: [62, 0, -6], 1.4: [58, 0, 6], 1.8: [62, 0, -6],
+                   2.2: [58, 0, 6], 2.6: ([60, 0, 0], S), 3.0: [0, 0, 0]})
+    aleteo_r = {0: [0, 0, 0]}
+    aleteo_l = {0: [0, 0, 0]}
+    for i in range(1, 14):
+        t = round(0.15 + i * 0.2, 3)
+        aleteo_r[t] = [0, 20, 55 if i % 2 else 10]
+        aleteo_l[t] = [0, -20, -55 if i % 2 else -10]
+    aleteo_r[3.0] = [0, 0, 0]
+    aleteo_l[3.0] = [0, 0, 0]
+    a.rot('wing_r', aleteo_r).rot('wing_l', aleteo_l)
+    a.rot('leg_r', cyc([[-40, 0, 0], [20, 0, 0]], 0.5)).rot('leg_l', cyc([[20, 0, 0], [-40, 0, 0]], 0.5))
+    a.rot('tail', {0: [0, 0, 0], 0.3: ([-35, 0, 0], OUT), 2.7: [-30, 0, 0], 3.0: [0, 0, 0]})
+    a.rot('corona', {0: [0, 0, 0], 0.2: ([0, 0, 25], OUT), 2.7: [0, 0, 20], 3.0: [0, 0, 0]})
+    a.rot('capa', {0: [0, 0, 0], 0.3: ([-40, 0, 0], OUT), 2.7: [-35, 0, 0], 3.0: [0, 0, 0]})
+    an.append(a)
+    # ventarrón: se echa para atrás y da tres aletazos enormes hacia adelante
+    a = Anim('ventarron', 1.8, False)
+    a.rot('body', {0: [0, 0, 0], 0.3: ([-30, 0, 0], S), 1.5: ([-26, 0, 0], S), 1.8: [0, 0, 0]})
+    for lado, s in (('r', 1), ('l', -1)):
+        k = {0: [0, 0, 0]}
+        for i, t0 in enumerate((0.3, 0.75, 1.2)):
+            k[round(t0, 3)] = ([0, -50 * s, 70 * s], S)
+            k[round(t0 + 0.22, 3)] = ([0, 60 * s, -25 * s], IN)
+        k[1.8] = [0, 0, 0]
+        a.rot(f'wing_{lado}', k)
+    a.rot('capa', {0: [0, 0, 0], 0.4: ([60, 0, 0], S), 1.5: [55, 0, 0], 1.8: [0, 0, 0]})
+    a.rot('head', {0: [0, 0, 0], 0.3: ([20, 0, 0], S), 1.5: [18, 0, 0], 1.8: [0, 0, 0]})
+    a.sound(0.5, 'harvest_crops:rey.ventarron')
     an.append(a)
     a = Anim('hurt', 0.4, False)
     a.rot('body', {0: [0, 0, 0], 0.08: ([-10, 0, 10], OUT), 0.4: [0, 0, 0]})
