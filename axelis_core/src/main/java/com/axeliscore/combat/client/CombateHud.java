@@ -275,7 +275,8 @@ public final class CombateHud {
             g.fill(-bw / 2, -1, -bw / 2 + Math.round(bw * frac), 0, Ui.alpha(com.axeliscore.ui.Axelis.ROJO_CLARO, a));
             com.axeliscore.ui.Axelis.diamante(g, -bw / 2 - 2, 0, 2, com.axeliscore.ui.Axelis.ORO, a);
             com.axeliscore.ui.Axelis.diamante(g, bw / 2 + 1, 0, 2, com.axeliscore.ui.Axelis.ORO, a);
-            if (mirando) {
+            if (mirando && !(e instanceof com.axeliscore.ui.InfoSource)) {
+                // (las criaturas con cuadro de "lo que miras" ya enseñan ahí su vida: no se repite)
                 String n = (int) Math.ceil(s.vida) + " / " + Math.round(s.max);
                 net.minecraft.network.chat.Component c = com.axeliscore.ui.Axelis.fina(n);
                 com.axeliscore.ui.Axelis.contorno(g, c, -Ui.font().width(c) / 2, 5, com.axeliscore.ui.Axelis.BLANCO, a);
