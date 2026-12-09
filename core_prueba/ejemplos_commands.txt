@@ -1,0 +1,6 @@
+axeliscore combate prueba
+#pausa 4
+axeliscore combate revisar
+#expect AXCORE_COMBATE estados=
+#expect AXCORE_JEFE_FASE
+#expect AXCORE_COMBATE_GOLPES ok

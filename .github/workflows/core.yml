@@ -109,6 +109,10 @@ jobs:
           unzip -p "$PJAR" META-INF/jarjar/metadata.json
       - name: Servidor Forge real solo con core_prueba (el Core va dentro)
         run: bash tools/real_server.sh ${{ matrix.mc }} ${{ matrix.forge }} srv-real core_prueba/real_commands.txt "$PJAR"
+      - name: Servidor Forge real con los ejemplos prendidos (config/axelis_core_ejemplos.txt), como en una instancia de prueba
+        run: |
+          mkdir -p srv-ej/config && touch srv-ej/config/axelis_core_ejemplos.txt
+          bash tools/real_server.sh ${{ matrix.mc }} ${{ matrix.forge }} srv-ej core_prueba/ejemplos_commands.txt "$PJAR"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -117,6 +121,7 @@ jobs:
             ${{ env.CORE }}/build/libs/*.jar
             ${{ env.PRUEBA }}/build/libs/*.jar
             srv-real/server_out.log
+            srv-ej/server_out.log
       - name: Guardar los jars en ramas
         if: github.ref == 'refs/heads/main'
         run: |
