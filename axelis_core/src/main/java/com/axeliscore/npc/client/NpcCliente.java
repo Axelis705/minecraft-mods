@@ -218,7 +218,7 @@ public final class NpcCliente {
                     Component c = com.axeliscore.ui.Axelis.fina(d.nombre().getString());
                     g.push();
                     g.translate(p[0], p[1], 0);
-                    g.scale(k, k, 1);
+                    g.scale(k * 0.85F, k * 0.85F, 1);
                     com.axeliscore.ui.Axelis.contorno(g, c, -f.width(c) / 2, 0, com.axeliscore.ui.Axelis.BLANCO, 1F);
                     g.pop();
                 }

@@ -33,12 +33,46 @@ public final class EscalaInterfaz {
             if (quiere <= 0 || tiene == quiere) {
                 return;
             }
-            mc.options.guiScale().set(quiere);
-            mc.options.save();
-            mc.resizeDisplay();
+            aplicar(quiere);
             AxelisCore.LOGGER.info("AXCORE_ESCALA interfaz de {} a {}", tiene, mc.options.guiScale().get());
         } catch (RuntimeException e) {
             AxelisCore.LOGGER.warn("No se pudo poner el tamaño de la interfaz", e);
         }
+    }
+
+    /** Pone el tamaño de la interfaz, lo guarda en las opciones y lo aplica en el momento. */
+    public static void aplicar(int escala) {
+        Minecraft mc = Minecraft.getInstance();
+        mc.options.guiScale().set(escala);
+        mc.options.save();
+        //#if MC >= 26.1
+        //$$ redimensionar(mc);
+        //#else
+        mc.resizeDisplay();
+        //#endif
+    }
+
+    /**
+     * (26.x) El método que vuelve a acomodar la interfaz cambió de nombre: se busca entre los de Minecraft. Si no aparece, el tamaño
+     * nuevo ya quedó guardado y se aplica al cambiar el tamaño de la ventana o al abrir el juego otra vez.
+     */
+    static void redimensionar(Minecraft mc) {
+        for (String nombre : new String[] {"resizeDisplay", "resizeGui", "resize"}) {
+            try {
+                java.lang.reflect.Method m = Minecraft.class.getDeclaredMethod(nombre);
+                m.setAccessible(true);
+                m.invoke(mc);
+                return;
+            } catch (ReflectiveOperationException | RuntimeException e) {
+                // probar el siguiente nombre
+            }
+        }
+        StringBuilder sb = new StringBuilder();
+        for (java.lang.reflect.Method m : Minecraft.class.getDeclaredMethods()) {
+            if (m.getParameterCount() == 0 && m.getName().toLowerCase(java.util.Locale.ROOT).contains("resiz")) {
+                sb.append(m.getName()).append(' ');
+            }
+        }
+        AxelisCore.LOGGER.warn("AXCORE_ESCALA no se encontró cómo aplicar el tamaño al momento (candidatos: {})", sb);
     }
 }

@@ -140,7 +140,9 @@ final class AxelisScenario {
         t.add("axelis: aceptar misión", 900, () -> NpcScenario.conPantalla(s -> s.pulsar("axelis_core.mision.aceptar")));
         t.photo("9_rastreador", 900, () -> {
             Screens.close();
-            t.lookFrom(2.0, G, -0.5, 2.0, G + 1.7, 4.5);
+            t.lookFrom(-1.2, G, 0.2, -0.6, G + 1.7, 4.5);
+        });
+        t.add("axelis: se va el aviso", 4200, () -> {
         });
         t.photo("9_diario", 900, () -> com.axeliscore.ui.ScreenRegistry.open(com.axeliscore.npc.NpcAcciones.DIARIO));
         t.add("axelis: diario con el estilo", 300, () -> {
@@ -181,15 +183,21 @@ final class AxelisScenario {
         t.add("axelis: jefe en el cliente", 100, () -> {
             var j = CoreScenario.jefe();
             t.check(j != null && j.barraAxelis() && j.fase() == 1, "el Coloso usa la barra del estilo Axelis y está en la fase 2");
-            t.check(net.minecraft.client.Minecraft.getInstance().options.guiScale().get() == 3, "el Core dejó la interfaz en tamaño 3");
+            // el tamaño de la interfaz: se cambia a 2 y el Core lo regresa a 3 al momento (la ventana de verdad queda en 3)
+            var mc = net.minecraft.client.Minecraft.getInstance();
+            com.axeliscore.client.EscalaInterfaz.aplicar(2);
+            boolean en2 = (int) mc.getWindow().getGuiScale() == 2;
+            com.axeliscore.client.EscalaInterfaz.aplicar(3);
+            t.check(en2 && mc.options.guiScale().get() == 3 && (int) mc.getWindow().getGuiScale() == 3,
+                    "el Core cambia el tamaño de la interfaz al momento (2 y de vuelta a 3)");
             // daño proporcional: la regla (sin armadura 70 %, diamante ~23 %, armadura exagerada 21 %, nunca más del 90 %)
             var r = new com.axeliscore.combat.Proporcional();
             t.check(Math.abs(r.parte(14, 0, 0) - 0.70F) < 0.001F && Math.abs(r.parte(14, 20, 8) - 0.2333F) < 0.001F
                     && Math.abs(r.parte(14, 5000, 5000) - 0.21F) < 0.001F && Math.abs(r.parte(500, 0, 0) - 0.9F) < 0.001F,
                     "la regla del daño proporcional da las partes esperadas");
         });
-        // daño proporcional de verdad: un jugador con 2000 de vida y armadura exagerada pierde el 21 % con un golpe de 14 del Coloso,
-        // y un golpe de 5000 al Coloso solo le quita el 10 % de su vida
+        // daño proporcional de verdad: un jugador con 1000 de vida y la mejor armadura posible pierde el 21 % con un golpe de 14 del
+        // Coloso, y un golpe de 5000 al Coloso le quita como mucho el 10 % de su vida (un poco menos: su armadura también cuenta)
         t.add("axelis: daño proporcional", 1500, () -> CoreScenario.onServer(l -> {
             var sp = l.getServer().getPlayerList().getPlayers().get(0);
             var j = l.getEntitiesOfClass(com.axeliscore.combat.Jefe.class, sp.getBoundingBox().inflate(40)).get(0);
@@ -197,10 +205,12 @@ final class AxelisScenario {
             sp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
             var vida = sp.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
             var arm = sp.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
-            double vida0 = vida.getBaseValue(), arm0 = arm.getBaseValue();
-            vida.setBaseValue(2000);
+            var dur = sp.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS);
+            double vida0 = vida.getBaseValue(), arm0 = arm.getBaseValue(), dur0 = dur.getBaseValue();
+            vida.setBaseValue(1000);
             arm.setBaseValue(30);
-            sp.setHealth(2000F);
+            dur.setBaseValue(20);
+            sp.setHealth(1000F);
             com.axeliscore.plat.Plat.sinInvulnerable(sp);
             com.axeliscore.combat.Combate.danar(sp, com.axeliscore.combat.Combate.fuente(l, j), 14F);
             float queda = sp.getHealth();
@@ -210,13 +220,14 @@ final class AxelisScenario {
             float jefe1 = j.getHealth();
             vida.setBaseValue(vida0);
             arm.setBaseValue(arm0);
+            dur.setBaseValue(dur0);
             sp.setHealth(sp.getMaxHealth());
             sp.setGameMode(modo);
             com.axeliscore.AxelisCore.LOGGER.info("AXCORE_PROPORCIONAL jugador={} jefe={}->{}", queda, jefe0, jefe1);
-            proporcional = queda > 1500F && queda < 1600F && jefe1 > 0F && Math.abs((jefe0 - jefe1) - j.getMaxHealth() * 0.1F) < 0.5F;
+            proporcional = Math.abs(queda - 790F) < 1F && jefe0 - jefe1 > 20F && jefe0 - jefe1 <= j.getMaxHealth() * 0.1F + 0.01F;
         }));
         t.add("axelis: daño proporcional (revisar)", 100, () -> t.check(proporcional,
-                "con 2000 de vida y armadura exagerada el Coloso quita el 21 %, y un golpe de 5000 solo le quita el 10 % al Coloso"));
+                "con 1000 de vida y la mejor armadura el Coloso quita el 21 %, y un golpe de 5000 le quita como mucho el 10 % al Coloso"));
         // la fase 3: grietas de hielo, fragmentos que flotan alrededor y cuchillas en los brazos
         t.add("axelis: jefe a la fase 3", 3200, () -> t.cmd("axeliscore combate fase 2"));
         t.photo("10_jefe_fase3", 300, AxelisScenario::limpiarChat);

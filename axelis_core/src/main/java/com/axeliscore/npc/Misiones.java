@@ -199,7 +199,7 @@ public final class Misiones {
         }
         revisar(p, m, false);
         guardar(p);
-        Fx.toast(p, iconoDe(m), Component.translatable("axelis_core.mision.nueva"), m.titulo(), m.rareza.light & 0xFFFFFF);
+        aviso(p, m, iconoDe(m), Component.translatable("axelis_core.mision.nueva"), m.titulo(), m.rareza.light & 0xFFFFFF);
         Combate.sonido(p.level(), p.position(), "minecraft:item.book.page_turn", 0.9F, 1.1F);
         AxelisCore.LOGGER.info("AXCORE_MISION aceptar {}", id);
         return true;
@@ -241,7 +241,7 @@ public final class Misiones {
         if (!m.npc.isEmpty() && m.amistad != 0) {
             Amistad.sumar(p, m.npc, m.amistad);
         }
-        Fx.toast(p, iconoDe(m), Component.translatable("axelis_core.mision.completada"), m.titulo(), 0xFFD166);
+        aviso(p, m, iconoDe(m), Component.translatable("axelis_core.mision.completada"), m.titulo(), 0xFFD166);
         Combate.sonido(p.level(), p.position(), "minecraft:entity.player.levelup", 0.7F, 1.2F);
         AxelisCore.LOGGER.info("AXCORE_MISION entregar {}", id);
         return true;
@@ -393,7 +393,7 @@ public final class Misiones {
             return;
         }
         NpcDef d = NpcDef.porId(m.npc);
-        Fx.toast(p, iconoDe(m), Component.translatable("axelis_core.mision.lista"),
+        aviso(p, m, iconoDe(m), Component.translatable("axelis_core.mision.lista"),
                 d == null ? m.titulo() : Component.translatable("axelis_core.mision.vuelve", d.nombre()), 0x7CFC9A);
         Combate.sonido(p.level(), p.position(), "minecraft:entity.experience_orb.pickup", 0.8F, 1.4F);
         AxelisCore.LOGGER.info("AXCORE_MISION lista {}", m.id);
@@ -471,5 +471,17 @@ public final class Misiones {
             return m.premios.get(0).icono();
         }
         return new ItemStack(Plat.item("minecraft:writable_book"));
+    }
+
+    /** El aviso de una misión: con el estilo Axelis si su NPC tiene ese tema (o, sin NPC, si su mod lo pidió). */
+    private static void aviso(ServerPlayer p, Mision m, net.minecraft.world.item.ItemStack icono, Component titulo, Component texto, int rgb) {
+        NpcDef d = m.npc.isEmpty() ? null : NpcDef.porId(m.npc);
+        int i = m.id.indexOf(':');
+        boolean axelis = d != null ? d.tema().axelis : i > 0 && AxelisCore.esAxelis(m.id.substring(0, i));
+        if (axelis) {
+            Fx.toastAxelis(p, icono, titulo, texto, rgb);
+        } else {
+            Fx.toast(p, icono, titulo, texto, rgb);
+        }
     }
 }

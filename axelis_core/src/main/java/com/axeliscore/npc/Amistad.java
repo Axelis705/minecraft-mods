@@ -47,8 +47,13 @@ public final class Amistad {
         }
         int na = d.nivelDe(antes), nn = d.nivelDe(ahora);
         for (int lv = na + 1; lv <= nn; lv++) {
-            Fx.toast(p, new ItemStack(Plat.item("minecraft:poppy")), Component.translatable("axelis_core.amistad.sube", d.nombre()),
-                    d.nombreNivel(lv), 0xFF7AB8);
+            if (d.tema().axelis) {
+                Fx.toastAxelis(p, new ItemStack(Plat.item("minecraft:poppy")), Component.translatable("axelis_core.amistad.sube", d.nombre()),
+                        d.nombreNivel(lv), 0xFF7AB8);
+            } else {
+                Fx.toast(p, new ItemStack(Plat.item("minecraft:poppy")), Component.translatable("axelis_core.amistad.sube", d.nombre()),
+                        d.nombreNivel(lv), 0xFF7AB8);
+            }
             var r = d.regalos.get(lv);
             if (r != null) {
                 r.accept(p);
