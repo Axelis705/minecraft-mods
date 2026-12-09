@@ -25,7 +25,7 @@ public class PactoScreen extends UiScreen {
     private Dios visto;
 
     public PactoScreen() {
-        super(Component.translatable("divine_pacts.titulo"), 372, 214, Theme.AXELIS);
+        super(Component.translatable("divine_pacts.titulo"), 404, 232, Theme.AXELIS);
         visto = mio();
         if (visto == null) {
             visto = Dioses.TODOS.get(0);
@@ -82,7 +82,11 @@ public class PactoScreen extends UiScreen {
         // abajo: mi favor, o el aviso de que el pacto queda sellado
         int by = py + ph - 24;
         if (pacto == null) {
-            Axelis.texto(g, Component.translatable("divine_pacts.aviso_sellar").getString(), px + 12, by + 3, Axelis.TENUE);
+            int ty2 = by - 1;
+            for (String linea : Ui.wrap(Component.translatable("divine_pacts.aviso_sellar").getString(), pw - 160)) {
+                Axelis.texto(g, linea, px + 12, ty2, Axelis.TENUE);
+                ty2 += 9;
+            }
         } else if (pacto == d) {
             float favor = Nbt.f(ClientData.player(Pactos.M), "favor");
             int nivel = Pactos.nivel(favor);
@@ -106,10 +110,10 @@ public class PactoScreen extends UiScreen {
             texto = Component.translatable(d.clave() + ".poder.nombre").getString() + " (" + d.espera + " s): " + texto;
         }
         int ty = y;
-        for (String linea : Ui.wrap(texto, w - 66)) {
-            Axelis.texto(g, linea, x + 66, ty, Axelis.BLANCO);
+        for (String linea : Ui.wrap(texto, w - 80)) {
+            Axelis.texto(g, linea, x + 80, ty, Axelis.BLANCO);
             ty += 9;
         }
-        return Math.max(ty, y + 9) + 4;
+        return Math.max(ty, y + 9) + 3;
     }
 }

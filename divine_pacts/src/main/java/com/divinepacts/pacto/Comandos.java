@@ -60,6 +60,11 @@ public final class Comandos {
     }
 
     private static ServerPlayer jugador(CommandSourceStack s) {
-        return s.getEntity() instanceof ServerPlayer sp ? sp : null;
+        if (s.getEntity() instanceof ServerPlayer sp) {
+            return sp;
+        }
+        // desde la consola (o las pruebas): el primer jugador conectado
+        var todos = s.getServer().getPlayerList().getPlayers();
+        return todos.isEmpty() ? null : todos.get(0);
     }
 }

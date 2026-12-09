@@ -215,6 +215,18 @@ public final class Plat {
         }
     }
 
+    /**
+     * Un tipo de criatura por su id ("minecraft:zombie"), igual en todas las versiones (en 26.x las constantes de {@code EntityType}
+     * ya no están ahí). Si no existe, el registro devuelve su valor por defecto (el cerdo).
+     */
+    public static net.minecraft.world.entity.EntityType<?> tipo(String id) {
+        //#if MC >= 1.21.2
+        //$$ return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(Ids.parse(id));
+        //#else
+        return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(Ids.parse(id));
+        //#endif
+    }
+
     /** El id de un objeto ("minecraft:fishing_rod"). */
     public static String itemId(net.minecraft.world.item.Item it) {
         return net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it).toString();

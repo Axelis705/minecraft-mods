@@ -6,15 +6,12 @@ import com.axeliscore.plat.Plat;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -87,9 +84,21 @@ public final class Dioses {
         if (pared.getType() != HitResult.Type.MISS) {
             fin = pared.getLocation();
         }
-        EntityHitResult hr = ProjectileUtil.getEntityHitResult(p.level(), p, ojo, fin, p.getBoundingBox().expandTowards(mira.scale(dist)).inflate(1.0),
-                e -> e instanceof LivingEntity && e.isAlive() && !e.isSpectator() && Combate.blanco(p, e));
-        return hr != null && hr.getEntity() instanceof LivingEntity le ? le : null;
+        // el más cercano cuya caja cruce la línea de la mirada (hecho a mano: igual en todas las versiones)
+        LivingEntity mejor = null;
+        double md = Double.MAX_VALUE;
+        for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().expandTowards(mira.scale(dist)).inflate(1.5),
+                x -> x != p && x.isAlive() && !x.isSpectator() && Combate.blanco(p, x))) {
+            java.util.Optional<Vec3> toque = e.getBoundingBox().inflate(0.35).clip(ojo, fin);
+            if (toque.isPresent()) {
+                double dd = toque.get().distanceToSqr(ojo);
+                if (dd < md) {
+                    md = dd;
+                    mejor = e;
+                }
+            }
+        }
+        return mejor;
     }
 
     /** Los enemigos a {@code radio} bloques de un punto. */
@@ -201,8 +210,7 @@ public final class Dioses {
         LivingEntity blanco = mirado(p, dist);
         Vec3 donde = blanco != null ? blanco.position() : p.pick(dist, 1F, false).getLocation();
         ServerLevel l = (ServerLevel) p.level();
-        LightningBolt rayo = Plat.create(EntityType.LIGHTNING_BOLT, l);
-        if (rayo == null) {
+        if (!(Plat.create(Plat.tipo("minecraft:lightning_bolt"), l) instanceof LightningBolt rayo)) {
             return false;
         }
         rayo.setPos(donde.x, donde.y, donde.z);
@@ -242,8 +250,8 @@ public final class Dioses {
             efecto(p, "weakness", 0);
         }
         int suyos = 0;
-        for (EntityType<?> t : NO_MUERTOS) {
-            suyos += Pactos.mato(p, e, t);
+        for (String t : NO_MUERTOS) {
+            suyos += Pactos.mato(p, e, Plat.tipo("minecraft:" + t));
         }
         int bajas = Pactos.subio(p, e, Stats.MOB_KILLS) - suyos;
         Pactos.favor(p, -2F * suyos);
@@ -254,15 +262,17 @@ public final class Dioses {
         }
     }
 
-    private static final EntityType<?>[] NO_MUERTOS = {EntityType.ZOMBIE, EntityType.SKELETON, EntityType.HUSK, EntityType.STRAY, EntityType.DROWNED,
-            EntityType.ZOMBIE_VILLAGER, EntityType.WITHER_SKELETON, EntityType.PHANTOM, EntityType.ZOMBIFIED_PIGLIN};
+    private static final String[] NO_MUERTOS = {"zombie", "skeleton", "husk", "stray", "drowned", "zombie_villager", "wither_skeleton", "phantom",
+            "zombified_piglin"};
 
     private static boolean noMuerto(Mob m) {
-        //#if MC >= 1.20.5
-        //$$ return m.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD);
-        //#else
-        return m.getMobType() == net.minecraft.world.entity.MobType.UNDEAD;
-        //#endif
+        String id = net.minecraft.world.entity.EntityType.getKey(m.getType()).getPath();
+        for (String t : NO_MUERTOS) {
+            if (t.equals(id)) {
+                return true;
+            }
+        }
+        return id.equals("bogged") || id.equals("zoglin") || id.equals("skeleton_horse") || id.equals("zombie_horse");
     }
 
     /** El juicio: pesa el corazón de a quien mira (12 bloques): lo marchita y lo frena, y Anubis se cura. En avatar alcanza a los de al lado. */
@@ -324,8 +334,8 @@ public final class Dioses {
     private static boolean vuelo(ServerPlayer p, int nivel) {
         Vec3 mira = p.getLookAngle();
         double f = 1.1 + nivel * 0.25;
-        p.setDeltaMovement(mira.x * f, Math.max(0.75, mira.y * f + 0.6), mira.z * f);
-        p.hurtMarked = true;
+        p.setDeltaMovement(Vec3.ZERO);
+        Plat.push(p, mira.x * f, Math.max(0.75, mira.y * f + 0.6), mira.z * f);
         p.resetFallDistance();
         Plat.efecto(p, "minecraft:slow_falling", 100 + nivel * 40, 0);
         Level l = p.level();
@@ -357,8 +367,7 @@ public final class Dioses {
             efecto(p, "slowness", 2);
             if (!p.onGround()) {
                 Vec3 v = p.getDeltaMovement();
-                p.setDeltaMovement(v.x * 0.6, Math.min(v.y, 0) - 0.08, v.z * 0.6);
-                p.hurtMarked = true;
+                Plat.push(p, -v.x * 0.4, Math.min(-v.y, 0) - 0.08, -v.z * 0.4);
             }
             Pactos.gota(p, e, -1F / 30F);
         } else if (!bajoCielo(p) && p.getY() < 50) {
