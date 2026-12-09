@@ -65,6 +65,8 @@ final class Escenario {
                     t.cmd("kill @e[type=!player]");
                     t.cmd("weather clear");
                     t.cmd("time set 6000");
+                    // sin los efectos del dios anterior (el Yelmo de Hades deja invisible al jugador unos segundos)
+                    t.cmd("effect clear @a");
                     t.cmd(DivinePacts.MODID + " dios " + d.id);
                     camara(CameraType.THIRD_PERSON_FRONT);
                 });

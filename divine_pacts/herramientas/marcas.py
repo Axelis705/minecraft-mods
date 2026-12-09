@@ -523,7 +523,9 @@ def ra(n):
         faldellin(m, lino, (208, 198, 170), oro, rojo)
     if n >= 3:
         # 3: el disco solar entre cuernos con la cobra al frente, alas de halcón en los hombros y el escarabajo del pecho
-        m.luz('head', [-2.8, 33.6, -0.5], [5.6, 5.6, 1.0], punta(sol, sol2))
+        m.caja('head', [-2.8, 33.6, -0.5], [5.6, 5.6, 1.0], metal(sol, 0.35))
+        m.caja('head', [-2.0, 34.4, -0.7], [4.0, 4.0, 1.4], metal((255, 226, 120), 0.3))
+        m.luz('head', [-1.0, 35.4, -0.85], [2.0, 2.0, 1.7], liso(sol2))
         m.caja('head', [-3.6, 32.4, -0.6], [1.1, 4.4, 1.2], metal(oro), rot=[0, 0, 26], piv=[-3.0, 32.4, 0])
         m.caja('head', [2.5, 32.4, -0.6], [1.1, 4.4, 1.2], metal(oro), rot=[0, 0, -26], piv=[3.0, 32.4, 0])
         m.caja('head', [-0.6, 31.8, -5.2], [1.2, 2.6, 0.9], metal(oro))
