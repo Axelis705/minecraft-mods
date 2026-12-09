@@ -21,6 +21,7 @@ import java.util.Set;
  * <pre>
  *   "axelis_bends": [{"bone": "right_arm", "child": "right_forearm", "at": 18}]   // codo: a la altura 18 (de Blockbench)
  *   "axelis_glow": ["eyes", "crystal"]                                         // huesos que brillan en la oscuridad
+ *   "axelis_luz": [{"bone": "spike", "fuerza": 0.5}]                           // sólidos de día y, encima, luz propia (cristales)
  * </pre>
  */
 public final class GeoLoader {
@@ -102,6 +103,16 @@ public final class GeoLoader {
                     geo.cuadros.add(new Geo.Cuadros(b, Math.max(1, o.has("frames") ? o.get("frames").getAsInt() : 2),
                             o.has("fps") ? o.get("fps").getAsFloat() : 8, o.has("du") ? o.get("du").getAsFloat() : 0,
                             o.has("dv") ? o.get("dv").getAsFloat() : 0));
+                }
+            }
+        }
+        if (g.has("axelis_luz")) {
+            // [{"bone": "crystal", "fuerza": 0.5}] o solo ["crystal"]: sólido de día y con luz propia de noche
+            for (JsonElement e : g.getAsJsonArray("axelis_luz")) {
+                boolean obj = e.isJsonObject();
+                int b = geo.bone(obj ? e.getAsJsonObject().get("bone").getAsString() : e.getAsString());
+                if (b >= 0) {
+                    geo.bones[b].luz = obj && e.getAsJsonObject().has("fuerza") ? e.getAsJsonObject().get("fuerza").getAsFloat() : 0.5F;
                 }
             }
         }

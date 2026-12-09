@@ -102,6 +102,11 @@ public final class Geo {
         public final List<Cube> cubes;
         /** Se dibuja con brillo propio (sin sombra, como los ojos de las arañas). */
         public final boolean glow;
+        /**
+         * Luz propia ENCIMA de su dibujo normal ("axelis_luz" en el geo; 0 = no tiene). A diferencia de {@link #glow}, el hueso se
+         * sigue viendo sólido y con su color a plena luz del día, y además brilla en la oscuridad con esta fuerza (0..1).
+         */
+        public float luz;
         /** Hijos (lo llena Geo). */
         public int[] children = new int[0];
 

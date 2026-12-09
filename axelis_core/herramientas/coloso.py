@@ -11,6 +11,8 @@ Hace el modelo (geo/coloso.geo.json), las tres texturas (una por fase: coloso.pn
   * CAPAS: encima de cada bloque grande hay placas, bandas, rodilleras y remates; unos 80 cubos en total (antes eran 16).
   * TEXTURA pintada con reglas (no colores planos): bisel claro arriba y oscuro abajo en cada cara, grietas, picaduras, musgo que
     escurre desde arriba y vetas de cristal que se encienden en las fases 2 y 3.
+  * BRILLO: el núcleo, los ojos y las grietas del pecho son luz pura ("glow"); los cristales son sólidos con luz propia
+    encima ("axelis_luz"), para que conserven su color de día y brillen de noche.
   * FASES que se ven: en la fase 1 hay piezas invisibles (textura transparente) que aparecen después: fragmentos que flotan girando
     alrededor, vetas brillantes en el pecho y cuchillas de cristal en los antebrazos.
   * ANIMACIONES con peso: cada golpe tiene preparación (se echa atrás), golpe rápido, rebote y recuperación; la cabeza, la quijada,
@@ -34,7 +36,7 @@ MUSGO, MUSGO_O = (92, 134, 74), (60, 98, 58)
 # cristales de cada fase: (base, punta, sombra)
 FASES = {"": ((96, 214, 255), (214, 246, 255), (104, 96, 226)),
          "_f2": ((255, 110, 84), (255, 214, 170), (196, 40, 110)),
-         "_f3": ((176, 226, 255), (255, 255, 255), (86, 150, 255))}
+         "_f3": ((120, 200, 255), (232, 248, 255), (58, 108, 232))}
 
 
 def mix(a, b, t):
@@ -214,11 +216,20 @@ def modelo(sufijo=""):
     c.bone("veins", [0, 37, -9.6], "chest")
 
     def vetas(face, x, y, w, h):
+        """Grietas de luz que salen del núcleo hacia afuera (4 cortas en la fase 2, 7 largas en la 3)."""
         if fase < 2:
             return None
-        d = abs(x - (w - 1) / 2)
-        if (int(d * 0.9 + y * 0.7) % 5 == 0 and ruido(x // 2, y // 2, 31) < 0.6 and d > 4) or (fase >= 3 and (x + y) % 9 == 0 and d > 5):
-            return mix(col, punta, ruido(x, y, 33)) + (255,)
+        dx, dy = x - (w - 1) / 2, (y - (h - 1) / 2) * 1.15
+        dist = math.hypot(dx, dy)
+        if dist < 5.2:
+            return None
+        ang = math.degrees(math.atan2(dy, dx))
+        rayos = ((-158, 9), (-22, 10), (24, 9), (160, 10)) if fase == 2 else ((-162, 13), (-128, 8), (-52, 8), (-14, 14), (20, 12), (160, 13))
+        for a0, largo in rayos:
+            a1 = a0 + 7 * math.sin(dist * 0.9 + a0)                       # zigzag
+            dif = abs((ang - a1 + 180) % 360 - 180)
+            if dist <= 5 + largo and dist * math.sin(math.radians(min(dif, 89))) < 0.55:
+                return mix(punta, col, min(1.0, (dist - 5) / largo + 0.15)) + (255,)
         return None
     c.plane("veins", [-14.5, 30.5, -9.62], 29, 14, vetas)
 
@@ -289,8 +300,11 @@ def modelo(sufijo=""):
         c.bone(f"orb_{i + 1}", [x0 + w / 2, y0 + h / 2, z0 + w / 2], "orbit")
         pico(f"orb_{i + 1}", x0, y0, z0, w, h, rot, [x0 + w / 2, y0 + h / 2, z0 + w / 2], f2 if i < 3 else f3)
 
-    c.glow("core", "eyes", "veins", "cry_sr", "cry_sl", "cry_ar", "cry_al", "back_1", "back_2", "back_3", "back_4", "back_5",
-           "orb_1", "orb_2", "orb_3", "orb_4", "orb_5")
+    # Lo que brilla. "glow": solo luz (núcleo, ojos, grietas del pecho). Los cristales NO van ahí: de día se verían blancos y
+    # transparentes. Van en "axelis_luz" (abajo): sólidos y con su color de día, y además con luz propia de noche.
+    c.glow("core", "eyes", "veins")
+    cristales_luz = ["cry_sr", "cry_sl", "cry_ar", "cry_al", "back_1", "back_2", "back_3", "back_4", "back_5", "orb_1", "orb_2", "orb_3",
+                     "orb_4", "orb_5"]
     geo_p = os.path.join(A, "geo", "coloso.geo.json")
     png_p = os.path.join(A, "textures", "entity", "coloso" + sufijo + ".png")
     if sufijo:
@@ -300,6 +314,7 @@ def modelo(sufijo=""):
     c.build(geo_p, png_p)
     # el núcleo y los cristales de la espalda laten de brillo
     g = json.load(open(geo_p, encoding="utf-8"))
+    g["minecraft:geometry"][0]["axelis_luz"] = [{"bone": b, "fuerza": 0.45} for b in cristales_luz]
     g["minecraft:geometry"][0]["axelis_pulse"] = [{"bone": "core", "min": 0.65, "max": 1, "speed": 1.1}] + [
         {"bone": f"back_{i}", "min": 0.7, "max": 1, "speed": 0.6 + i * 0.07} for i in range(1, 6)]
     json.dump(g, open(geo_p, "w", encoding="utf-8"), indent=1)

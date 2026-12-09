@@ -393,8 +393,10 @@ bien (y lo que NO hay que hacer):
 4. **Las fases se VEN.** Una textura por fase sobre el mismo modelo: las grietas oscuras de la fase 1 se encienden (rojo en la 2,
    hielo en la 3) y hay piezas que en la fase 1 son transparentes y aparecen después (`solo_desde`): fragmentos que flotan girando
    alrededor (fase 2) y cuchillas en los antebrazos (fase 3).
-5. **Brillo.** Núcleo, ojos, grietas del pecho y cristales van en `glow` (se ven de noche) y el núcleo y la espalda laten
-   (`axelis_pulse`).
+5. **Brillo, de dos clases.** `glow` (`axelis_glow` en el geo) es luz pura: para cosas chicas sobre el cuerpo (núcleo, ojos,
+   grietas del pecho). Para piezas grandes como los cristales se usa `axelis_luz` (`[{"bone": "...", "fuerza": 0.45}]`): se dibujan
+   sólidas con su color y ENCIMA se suma su luz, así de día no se ven blancas ni transparentes y de noche brillan. El núcleo y la
+   espalda además laten (`axelis_pulse`).
 6. **Animaciones con peso.** Cada golpe tiene cuatro tiempos: preparación (se echa atrás), golpe rápido (`easeInQuart`), rebote y
    recuperación. Las piezas van una tras otra: primero la cadera y el torso, luego el pecho, la cabeza, la quijada, los hombros y al
    final los cristales (`cristales(a, ...)` les da el mismo movimiento con un pequeño retraso). Siempre hay algo vivo

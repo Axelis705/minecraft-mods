@@ -3969,21 +3969,65 @@
    "axelis_glow": [
     "core",
     "eyes",
-    "veins",
-    "cry_sr",
-    "cry_sl",
-    "cry_ar",
-    "cry_al",
-    "back_1",
-    "back_2",
-    "back_3",
-    "back_4",
-    "back_5",
-    "orb_1",
-    "orb_2",
-    "orb_3",
-    "orb_4",
-    "orb_5"
+    "veins"
+   ],
+   "axelis_luz": [
+    {
+     "bone": "cry_sr",
+     "fuerza": 0.45
+    },
+    {
+     "bone": "cry_sl",
+     "fuerza": 0.45
+    },
+    {
+     "bone": "cry_ar",
+     "fuerza": 0.45
+    },
+    {
+     "bone": "cry_al",
+     "fuerza": 0.45
+    },
+    {
+     "bone": "back_1",
+     "fuerza": 0.45
+    },
+    {
+     "bone": "back_2",
+     "fuerza": 0.45
+    },
+    {
+     "bone": "back_3",
+     "fuerza": 0.45
+    },
+    {
+     "bone": "back_4",
+     "fuerza": 0.45
+    },
+    {
+     "bone": "back_5",
+     "fuerza": 0.45
+    },
+    {
+     "bone": "orb_1",
+     "fuerza": 0.45
+    },
+    {
+     "bone": "orb_2",
+     "fuerza": 0.45
+    },
+    {
+     "bone": "orb_3",
+     "fuerza": 0.45
+    },
+    {
+     "bone": "orb_4",
+     "fuerza": 0.45
+    },
+    {
+     "bone": "orb_5",
+     "fuerza": 0.45
+    }
    ],
    "axelis_pulse": [
     {

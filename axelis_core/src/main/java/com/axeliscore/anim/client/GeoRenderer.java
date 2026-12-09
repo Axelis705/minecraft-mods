@@ -30,7 +30,9 @@ public final class GeoRenderer {
         /** Solo los que brillan. */
         GLOW,
         /** Todos (por ejemplo, una silueta). */
-        ALL
+        ALL,
+        /** La luz propia de los huesos de "axelis_luz" (se suma encima de su dibujo normal, con su fuerza). */
+        LUZ
     }
 
     /** Matrices de cada hueso para un cuadro (se reusan para no crear objetos cada vez). */
@@ -160,11 +162,17 @@ public final class GeoRenderer {
             if (hiddenUp(geo, pose, b) || bone.cubes.isEmpty()) {
                 continue;
             }
-            if (pass == Pass.NORMAL && bone.glow || pass == Pass.GLOW && !bone.glow) {
+            if (pass == Pass.NORMAL && bone.glow || pass == Pass.GLOW && !bone.glow || pass == Pass.LUZ && bone.luz <= 0F) {
                 continue;
             }
             int tb = pose.tinte[b];
             int ra = r, ga = g, ba = bl, aa = a;
+            if (pass == Pass.LUZ) {
+                // sumar con menos fuerza: que el cristal conserve su color de día y brille de noche
+                ra = Math.round(r * bone.luz);
+                ga = Math.round(g * bone.luz);
+                ba = Math.round(bl * bone.luz);
+            }
             if (tb != 0xFFFFFFFF) {
                 aa = a * ((tb >>> 24) & 255) / 255;
                 ra = r * ((tb >> 16) & 255) / 255;
