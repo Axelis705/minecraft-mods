@@ -127,3 +127,8 @@ jobs:
         run: |
           bash tools/push_jar.sh axelis_core ${{ matrix.mc }} $CORE/build/libs ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.sha }}
           bash tools/push_jar.sh core_prueba ${{ matrix.mc }} $PRUEBA/build/libs ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.sha }}
+      - name: Guardar los jars del Core 2.0 en ramas aparte (jar-core2-... y jar-core2_prueba-...; no pisan los de main)
+        if: github.ref == 'refs/heads/core-2.0'
+        run: |
+          bash tools/push_jar.sh core2 ${{ matrix.mc }} $CORE/build/libs ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.sha }}
+          bash tools/push_jar.sh core2_prueba ${{ matrix.mc }} $PRUEBA/build/libs ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.sha }}
