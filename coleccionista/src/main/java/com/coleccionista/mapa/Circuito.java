@@ -378,8 +378,9 @@ public final class Circuito {
         }
         p.marca(pre + "baldosa.0.0", x0, 0, BALD_Z0, 0);
         p.marca(pre + "ck.baldosas", 27, 1, 85, 0);
-        p.letrero(23, 3, 84, "", "south", "white", "Mírenlo bien.", "Se ve un rato", "y vuelve a salir.");
-        p.letrero(32, 3, 87, "", "north", "red", "Ni en diagonal", "ni a ciegas.");
+        // (9-dic) los letreros a los lados de la orilla, viendo hacia donde llegan (antes quedaban a la espalda)
+        p.letrero(22, 3, 86, "", "east", "white", "Mírenlo bien.", "Se ve un rato", "y vuelve a salir.");
+        p.letrero(33, 3, 86, "", "west", "red", "Ni en diagonal", "ni a ciegas.");
         // la palanca para ver el camino otra vez (la jala quien tenga manos)
         p.set(31, 2, 84, C + "palanca[face=wall,facing=south,powered=false]");
         p.marca(pre + "ver", 31, 2, 84, 0);
@@ -548,7 +549,7 @@ public final class Circuito {
         repisa(p, A_X0 + 3, A_Z0 - 1, A_X0 + 3, A_Z0, "south");
         repisa(p, A_X1 - 3, A_Z0 - 1, A_X1 - 3, A_Z0, "south");
         p.letrero(38, 3, 109, "", "south", "white", "Solo uno lleva luz.", "No toquen", "a las muñecas.");
-        p.letrero(A_X0 + 5, 3, A_Z0, "", "south", "red", "Uno pisa.", "Otro jala.");
+        p.letrero(33, 3, A_Z1, "", "north", "red", "Uno pisa.", "Otro jala.");
         p.marca(pre + "ck.oscuro", 39, 1, A_Z0, 0);
         p.marca(pre + "oscuro", A_X0, 1, A_Z0, 0);
         // ---------------------------------------------------------------- el cuarto de juegos

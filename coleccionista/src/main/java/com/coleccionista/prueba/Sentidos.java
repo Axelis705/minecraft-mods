@@ -2459,6 +2459,11 @@ public final class Sentidos {
         if (eq == null || fase != Fase.JUEGO) {
             return false;
         }
+        if (eq.etapa == Etapa.SALIDA) {
+            // ya abrieron la última puerta (por ejemplo, con las palancas): solo se les lleva al cuarto de la salida
+            volver(s, eq, "salida");
+            return true;
+        }
         saltarA(s, eq, Etapa.SALIDA);
         return true;
     }
