@@ -1,0 +1,400 @@
+[10:45:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ↺ Pieza 04 · Bot_04 is back in the game.
+[10:45:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ↺ Pieza 06 · Bot_06 is back in the game.
+[10:45:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ↺ Pieza 08 · Bot_08 is back in the game.
+[10:45:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ↺ Pieza 01 · Dev is back in the game.
+[10:45:53] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [64, 26] chunks in minecraft:overworld from [64, 26] to [68, 30] to be force loaded
+[10:45:53] [Server thread/INFO] [minecraft/MinecraftServer]: Few-players test mode: true
+[10:45:53] [Server thread/INFO] [minecraft/MinecraftServer]: encadenar=false
+[10:45:53] [Server thread/INFO] [minecraft/MinecraftServer]: encadenar=false
+[10:45:53] [Server thread/INFO] [minecraft/MinecraftServer]: rapido=true
+[10:45:53] [Server thread/INFO] [minecraft/MinecraftServer]: caen=1
+[10:45:53] [Server thread/INFO] [minecraft/MinecraftServer]: There is no piece called Bot_01.
+[10:45:53] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_ELIMINADO 05 Bot_05 quedan=7
+[10:45:53] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CUERPO 05 Bot_05
+[10:45:53] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_05 was eliminated.
+[10:45:53] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_ELIMINADO 06 Bot_06 quedan=6
+[10:45:53] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CUERPO 06 Bot_06
+[10:45:53] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_06 was eliminated.
+[10:45:53] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_ELIMINADO 07 Bot_07 quedan=5
+[10:45:53] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CUERPO 07 Bot_07
+[10:45:53] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_07 was eliminated.
+[10:45:53] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_ELIMINADO 08 Bot_08 quedan=4
+[10:45:53] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CUERPO 08 Bot_08
+[10:45:53] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_08 was eliminated.
+[10:45:53] [Server thread/INFO] [minecraft/MinecraftServer]: fallar: Bot_02
+[10:45:53] [Server thread/INFO] [minecraft/MinecraftServer]: fallar: Bot_03
+[10:45:53] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Spectator Mode
+[10:45:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ☠ Pieza 05 · Bot_05 has been eliminated and is now part of the collection. 7 remain.
+[10:45:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ☠ Pieza 06 · Bot_06 has been eliminated and is now part of the collection. 6 remain.
+[10:45:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ☠ Pieza 07 · Bot_07 has been eliminated and is now part of the collection. 5 remain.
+[10:45:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ☠ Pieza 08 · Bot_08 has been eliminated and is now part of the collection. 4 remain.
+[10:45:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Spectator Mode
+[10:45:54] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PIANO llegan pasillo=0 fuera=4
+[10:45:54] [Server thread/INFO] [minecraft/MinecraftServer]: LLEGANDO ronda=0 notas=0 juegan=0 cayeron=0/1 desempate=false
+[10:45:55] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap6: llegando
+[10:45:55] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 1038.500000, -60.000000, 451.500000
+[10:45:56] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c6_01_pasillo
+[10:45:57] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_UNIFORME desgaste piezas=4 pruebas=6
+[10:45:57] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PRESENTACION VI
+[10:45:57] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DISCURSO piano
+[10:45:57] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PIANO habla
+[10:45:57] [Server thread/INFO] [minecraft/MinecraftServer]: HABLANDO ronda=0 notas=0 juegan=0 cayeron=0/1 desempate=false
+[10:45:57] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 1050.500000, -53.000000, 471.500000
+[10:46:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c6_02_salon
+[10:46:00] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 1069.500000, -59.000000, 442.500000
+[10:46:03] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c6_03_bailarina
+[10:46:03] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Adventure Mode
+[10:46:03] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PIANO pianos=4 extras=0 caen=1
+[10:46:03] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DISCURSO piano_pistas
+[10:46:03] [Server thread/INFO] [minecraft/MinecraftServer]: LUGARES ronda=0 notas=2 juegan=4 cayeron=0/1 desempate=false
+[10:46:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Adventure Mode
+[10:46:04] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap6: subiendo
+[10:46:04] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 1069.500000, -57.500000, 469.500000
+[10:46:06] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c6_03b_pistas
+[10:46:07] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 1059.500000, -59.500000, 463.500000
+[10:46:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c6_03c_escalera
+[10:46:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: todavía no subo a mi pista (la caja no me sube)
+[10:46:08] [Server thread/INFO] [minecraft/MinecraftServer]: LUGARES ronda=0 notas=2 juegan=4 cayeron=0/1 desempate=false
+[10:46:09] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PIANO arriba en=5s
+[10:46:11] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PIANO ronda 1 notas=3 juegan=4 desempate=false
+[10:46:11] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap6: muestra
+[10:46:11] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: me tocó un piano
+[10:46:11] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la melodía de la primera ronda tiene 3 notas
+[10:46:11] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 976.000000, -57.000000, 453.000000
+[10:46:13] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c6_04_muestra
+[10:46:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap6: toca
+[10:46:17] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PIANO mal Bot_03 nota=1
+[10:46:17] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PIANO mal Bot_02 nota=1
+[10:46:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c6_05_toca
+[10:46:18] [Server thread/INFO] [minecraft/MinecraftServer]: TOCA ronda=1 notas=3 juegan=4 cayeron=0/1 desempate=false
+[10:46:18] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c6_06_bien
+[10:46:18] [Server thread/INFO] [minecraft/MinecraftServer]: TOCA ronda=1 notas=3 juegan=4 cayeron=0/1 desempate=false
+[10:46:19] [Server thread/INFO] [minecraft/MinecraftServer]: TOCA ronda=1 notas=3 juegan=4 cayeron=0/1 desempate=false
+[10:46:19] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PIANO revisa ronda=1 mal=[Bot_03 Bot_02] desempate
+[10:46:20] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: toqué las 3 notas bien
+[10:46:20] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap6: revisa
+[10:46:20] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: dos se equivocaron: desempate
+[10:46:21] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c6_07_desempate
+[10:46:21] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Spectator Mode
+[10:46:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Spectator Mode
+[10:46:23] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PIANO ronda 2 notas=3 juegan=2 desempate=true
+[10:46:23] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap6: segunda ronda
+[10:46:23] [Server thread/INFO] [minecraft/MinecraftServer]: fallar: Bot_02
+[10:46:23] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 1069.500000, -49.000000, 466.500000
+[10:46:25] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c6_08_desde_arriba
+[10:46:29] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PIANO mal Bot_02 nota=1
+[10:46:30] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PIANO revisa ronda=2 mal=[Bot_02] cae
+[10:46:34] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap6: cae
+[10:46:34] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c6_09_se_abre
+[10:46:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap6: el cuerpo
+[10:46:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el que se equivocó quedó en el foso
+[10:46:35] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 1033.000000, -57.500000, 515.700000
+[10:46:36] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_ELIMINADO 02 Bot_02 quedan=3
+[10:46:36] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CUERPO 02 Bot_02
+[10:46:36] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PIANO cae 02 Bot_02 cayeron=1/1
+[10:46:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ☠ Pieza 02 · Bot_02 has been eliminated and is now part of the collection. (Hit the wrong note on the giant piano) 3 remain.
+[10:46:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c6_10_foso
+[10:46:39] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DECISION piano pregunta cayo=Bot_02 muertos=1 vivos=3 objetivo=1
+[10:46:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Organizador] Bot_02 fell (1 so far; 3 still playing). [ Another one ]  [ Stop, move on ]
+[10:47:04] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DECISION piano sin_respuesta para
+[10:47:04] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DISCURSO piano_fin
+[10:47:04] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PIANO fin cayeron=1 vivos=3
+[10:47:04] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Organizador] Nobody answered: moving on.
+[10:47:04] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap6: fin
+[10:47:04] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 1050.500000, -53.000000, 471.500000
+[10:47:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c6_11_fin
+[10:47:10] [Server thread/INFO] [minecraft/MinecraftServer]: NADA ronda=0 notas=0 juegan=0 cayeron=0/1 desempate=false
+[10:47:10] [Server thread/INFO] [minecraft/MinecraftServer]: rapido=false
+[10:47:10] [Server thread/INFO] [minecraft/MinecraftServer]: caen=auto
+[10:47:10] [Server thread/INFO] [minecraft/MinecraftServer]: encadenar=true
+[10:47:10] [Server thread/INFO] [minecraft/MinecraftServer]: Few-players test mode: false
+[10:47:10] [Server thread/INFO] [minecraft/MinecraftServer]: There is no piece called Bot_01.
+[10:47:10] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVIVIDO 02 Bot_02
+[10:47:10] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_02 is back in the game.
+[10:47:10] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_03 is still alive.
+[10:47:10] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_04 is still alive.
+[10:47:10] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVIVIDO 05 Bot_05
+[10:47:10] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_05 is back in the game.
+[10:47:10] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVIVIDO 06 Bot_06
+[10:47:10] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_06 is back in the game.
+[10:47:10] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVIVIDO 07 Bot_07
+[10:47:10] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_07 is back in the game.
+[10:47:10] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVIVIDO 08 Bot_08
+[10:47:10] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_08 is back in the game.
+[10:47:10] [Server thread/INFO] [minecraft/MinecraftServer]: Dev is still alive.
+[10:47:10] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Adventure Mode
+[10:47:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ↺ Pieza 02 · Bot_02 is back in the game.
+[10:47:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ↺ Pieza 05 · Bot_05 is back in the game.
+[10:47:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ↺ Pieza 06 · Bot_06 is back in the game.
+[10:47:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ↺ Pieza 07 · Bot_07 is back in the game.
+[10:47:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ↺ Pieza 08 · Bot_08 is back in the game.
+[10:47:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Adventure Mode
+[10:47:12] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [69, 26] chunks in minecraft:overworld from [69, 26] to [73, 30] to be force loaded
+[10:47:12] [Server thread/INFO] [minecraft/MinecraftServer]: Few-players test mode: true
+[10:47:12] [Server thread/INFO] [minecraft/MinecraftServer]: encadenar=false
+[10:47:12] [Server thread/INFO] [minecraft/MinecraftServer]: rapido=true
+[10:47:12] [Server thread/INFO] [minecraft/MinecraftServer]: golpes=2
+[10:47:12] [Server thread/INFO] [minecraft/MinecraftServer]: There is no piece called Bot_01.
+[10:47:12] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_ELIMINADO 03 Bot_03 quedan=7
+[10:47:12] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CUERPO 03 Bot_03
+[10:47:12] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_03 was eliminated.
+[10:47:12] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_ELIMINADO 04 Bot_04 quedan=6
+[10:47:12] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CUERPO 04 Bot_04
+[10:47:12] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_04 was eliminated.
+[10:47:12] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_ELIMINADO 05 Bot_05 quedan=5
+[10:47:12] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CUERPO 05 Bot_05
+[10:47:12] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_05 was eliminated.
+[10:47:12] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_ELIMINADO 06 Bot_06 quedan=4
+[10:47:12] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CUERPO 06 Bot_06
+[10:47:12] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_06 was eliminated.
+[10:47:12] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_ELIMINADO 07 Bot_07 quedan=3
+[10:47:12] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CUERPO 07 Bot_07
+[10:47:12] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_07 was eliminated.
+[10:47:12] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_ELIMINADO 08 Bot_08 quedan=2
+[10:47:12] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CUERPO 08 Bot_08
+[10:47:12] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_08 was eliminated.
+[10:47:12] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_02 is still alive.
+[10:47:12] [Server thread/INFO] [minecraft/MinecraftServer]: Dev is still alive.
+[10:47:12] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Spectator Mode
+[10:47:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ☠ Pieza 03 · Bot_03 has been eliminated and is now part of the collection. 7 remain.
+[10:47:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ☠ Pieza 04 · Bot_04 has been eliminated and is now part of the collection. 6 remain.
+[10:47:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ☠ Pieza 05 · Bot_05 has been eliminated and is now part of the collection. 5 remain.
+[10:47:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ☠ Pieza 06 · Bot_06 has been eliminated and is now part of the collection. 4 remain.
+[10:47:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ☠ Pieza 07 · Bot_07 has been eliminated and is now part of the collection. 3 remain.
+[10:47:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ☠ Pieza 08 · Bot_08 has been eliminated and is now part of the collection. 2 remain.
+[10:47:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Spectator Mode
+[10:47:13] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 llegan pasillo=0 fuera=2
+[10:47:13] [Server thread/INFO] [minecraft/MinecraftServer]: LLEGANDO duelo=0 ronda=0 turno=0 golpes=0/0 total=-/- mazo=0
+[10:47:13] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap7: llegando
+[10:47:13] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 1118.500000, -60.000000, 451.500000
+[10:47:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c7_01_pasillo
+[10:47:15] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_UNIFORME desgaste piezas=2 pruebas=7
+[10:47:15] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_PRESENTACION VIII
+[10:47:15] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DISCURSO veintiuno
+[10:47:15] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 habla
+[10:47:15] [Server thread/INFO] [minecraft/MinecraftServer]: HABLANDO duelo=0 ronda=0 turno=0 golpes=0/0 total=-/- mazo=0
+[10:47:15] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 1129.500000, -57.000000, 462.500000
+[10:47:19] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c7_02_cuarto
+[10:47:19] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 1143.000000, -58.200000, 447.600000
+[10:47:21] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c7_03_mesa
+[10:47:21] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Adventure Mode
+[10:47:21] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_APAGON jugadores=1 ticks=60
+[10:47:21] [Server thread/INFO] [minecraft/MinecraftServer]: SENTAR duelo=0 ronda=0 turno=0 golpes=0/0 total=-/- mazo=0
+[10:47:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Adventure Mode
+[10:47:22] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 sentados duelo=1 Dev contra Bot_02 esperan=0
+[10:47:24] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DISCURSO veintiuno_reglas
+[10:47:24] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 reglas
+[10:47:24] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap7: reglas
+[10:47:24] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: estoy sentado en la final
+[10:47:24] [Server thread/INFO] [minecraft/MinecraftServer]: mazo=[2, 10, 3, 9, 1, 4, 5]
+[10:47:27] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c7_04_sentado
+[10:47:27] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 ronda 1 Dev=2+3 Bot_02=10+9
+[10:47:27] [Server thread/INFO] [minecraft/MinecraftServer]: REPARTE duelo=1 ronda=1 turno=0 golpes=0/0 total=5/19 mazo=7
+[10:47:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap7: reparte
+[10:47:29] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c7_05_reparte
+[10:47:29] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap7: mi turno
+[10:47:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c7_06_mi_turno
+[10:47:31] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 planta Dev total=5
+[10:47:31] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 planta Bot_02 total=19
+[10:47:31] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 revela ronda=1 Dev=5 Bot_02=19 pierde Dev
+[10:47:31] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap7: revela
+[10:47:31] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la primera ronda la pierdo yo
+[10:47:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c7_07_revela
+[10:47:34] [Server thread/INFO] [minecraft/MinecraftServer]: mazo=[10, 1, 11, 2, 3, 4, 9]
+[10:47:35] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 castigo Dev golpes=1/2 aprieta
+[10:47:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap7: castigo
+[10:47:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c7_08_aprieta
+[10:47:39] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 ronda 2 Dev=10+11 Bot_02=1+2
+[10:47:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap7: ronda 2
+[10:47:42] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 pide Bot_02 carta=3 total=6
+[10:47:43] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c7_09_tercera
+[10:47:43] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 planta Dev total=21
+[10:47:43] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 pide Bot_02 carta=4 total=10
+[10:47:44] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 planta Dev total=21
+[10:47:44] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 pide Bot_02 carta=9 total=19
+[10:47:44] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 planta Dev total=21
+[10:47:44] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 planta Bot_02 total=19
+[10:47:44] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 revela ronda=2 Dev=21 Bot_02=19 pierde Bot_02
+[10:47:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap7: revela 2
+[10:47:48] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 castigo Bot_02 golpes=1/2 aprieta
+[10:47:53] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 ronda 3 Dev=10+11 Bot_02=1+2
+[10:47:55] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap7: ronda 3
+[10:47:55] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 planta Dev total=21
+[10:47:55] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 pide Bot_02 carta=3 total=6
+[10:47:55] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 planta Dev total=21
+[10:47:55] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 pide Bot_02 carta=4 total=10
+[10:47:56] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 planta Dev total=21
+[10:47:56] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 pide Bot_02 carta=9 total=19
+[10:47:56] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 planta Dev total=21
+[10:47:56] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 planta Bot_02 total=19
+[10:47:56] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 revela ronda=3 Dev=21 Bot_02=19 pierde Bot_02
+[10:48:00] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 castigo Bot_02 golpes=2/2 corta
+[10:48:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap7: castigo 3
+[10:48:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: a la segunda ronda perdida, la máquina corta
+[10:48:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c7_10_pum
+[10:48:03] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c7_11_sangre
+[10:48:06] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_ELIMINADO 02 Bot_02 quedan=1
+[10:48:06] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CUERPO manco 02 Bot_02
+[10:48:06] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_GANADOR 01 Dev
+[10:48:06] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DISCURSO veintiuno_fin
+[10:48:06] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 fin ganador=Dev duelos=1
+[10:48:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ☠ Pieza 02 · Bot_02 has been eliminated and is now part of the collection. (Lost the final (and the arm) at twenty-one) 1 remain.
+[10:48:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] El Coleccionista: Dev is the last piece. My collection is complete... for now.
+[10:48:06] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cap7: fin
+[10:48:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c7_12_fin
+[10:48:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el que perdió se quedó en su silla, sin el brazo
+[10:48:10] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Spectator Mode
+[10:48:10] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 1143.000000, -58.000000, 447.200000
+[10:48:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Spectator Mode
+[10:48:12] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_c7_13_la_mesa_al_final
+[10:48:13] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [74, 27] chunks in minecraft:overworld from [72, 27] to [83, 29] to be force loaded
+[10:48:22] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DISCURSO_FIN veintiuno_fin
+[10:48:22] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_CAPITULO7 fin vivos=1
+[10:48:22] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_V21 sueltan
+[10:48:22] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DESENLACE camina ganador=01 Dev
+[10:48:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: des: camina
+[10:48:22] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 1152.500000, -60.000000, 452.000000
+[10:48:25] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_d_01_puerta
+[10:48:25] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 1165.500000, -60.000000, 452.000000
+[10:48:25] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DESENLACE cruzo
+[10:48:27] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_d_02_casa
+[10:48:27] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 1190.500000, -60.000000, 452.000000
+[10:48:29] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_d_03_sotano
+[10:48:29] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 1226.500000, -60.000000, 452.000000
+[10:48:31] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_d_04_yeso
+[10:48:31] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 1262.500000, -60.000000, 452.000000
+[10:48:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_d_04b_yeso_lejos
+[10:48:33] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 1291.500000, -60.000000, 452.000000
+[10:48:33] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DESENLACE luz
+[10:48:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: des: luz
+[10:48:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_d_05_luz
+[10:48:37] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DESENLACE creditos piezas=8 dura=38s
+[10:48:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: des: créditos
+[10:48:45] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_d_06_creditos_titulo
+[10:48:52] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_d_07_creditos_coleccion
+[10:49:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_d_08_creditos_ganador
+[10:49:09] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_d_09_creditos_axelis
+[10:49:15] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DESENLACE post estatua=true
+[10:49:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: des: la vitrina
+[10:49:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: en la vitrina está mi estatua
+[10:49:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la cámara está frente a la vitrina
+[10:49:18] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DISCURSO desenlace
+[10:49:21] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_d_10_vitrina
+[10:49:35] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DISCURSO_FIN desenlace
+[10:49:35] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DESENLACE fin
+[10:49:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: des: fin
+[10:49:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_d_11_fin
+[10:49:40] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_VOZ mudos=0
+[10:49:40] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_DESENLACE despues todos=1
+[10:49:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] The collection is over. You can all hang out and talk here.
+[10:49:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: des: se acabó
+[10:49:40] [Server thread/INFO] [minecraft/MinecraftServer]: NADA duelo=0 ronda=0 turno=0 golpes=0/0 total=-/- mazo=0
+[10:49:40] [Server thread/INFO] [minecraft/MinecraftServer]: rapido=false
+[10:49:40] [Server thread/INFO] [minecraft/MinecraftServer]: golpes=3
+[10:49:40] [Server thread/INFO] [minecraft/MinecraftServer]: mazo=azar
+[10:49:40] [Server thread/INFO] [minecraft/MinecraftServer]: encadenar=true
+[10:49:40] [Server thread/INFO] [minecraft/MinecraftServer]: Few-players test mode: false
+[10:49:40] [Server thread/INFO] [minecraft/MinecraftServer]: There is no piece called Bot_01.
+[10:49:40] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVIVIDO 02 Bot_02
+[10:49:40] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_02 is back in the game.
+[10:49:40] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVIVIDO 03 Bot_03
+[10:49:40] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_03 is back in the game.
+[10:49:40] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVIVIDO 04 Bot_04
+[10:49:40] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_04 is back in the game.
+[10:49:40] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVIVIDO 05 Bot_05
+[10:49:40] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_05 is back in the game.
+[10:49:40] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVIVIDO 06 Bot_06
+[10:49:40] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_06 is back in the game.
+[10:49:40] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVIVIDO 07 Bot_07
+[10:49:40] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_07 is back in the game.
+[10:49:40] [Server thread/INFO] [co.co.Coleccionista/]: COLECCIONISTA_REVIVIDO 08 Bot_08
+[10:49:40] [Server thread/INFO] [minecraft/MinecraftServer]: Bot_08 is back in the game.
+[10:49:40] [Server thread/INFO] [minecraft/MinecraftServer]: Dev is still alive.
+[10:49:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ↺ Pieza 02 · Bot_02 is back in the game.
+[10:49:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ↺ Pieza 03 · Bot_03 is back in the game.
+[10:49:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ↺ Pieza 04 · Bot_04 is back in the game.
+[10:49:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ↺ Pieza 05 · Bot_05 is back in the game.
+[10:49:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ↺ Pieza 06 · Bot_06 is back in the game.
+[10:49:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ↺ Pieza 07 · Bot_07 is back in the game.
+[10:49:40] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ↺ Pieza 08 · Bot_08 is back in the game.
+[10:49:43] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_m_01_inicio_prende
+[10:49:47] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_m_02_inicio
+[10:49:48] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_m_02b_inicio_salir
+[10:49:49] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se abrió la pantalla de inicio
+[10:49:49] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[10:49:49] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[10:49:49] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[10:49:49] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[10:49:49] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[10:49:49] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[10:49:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_m_03_configurar
+[10:49:52] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto coleccionista_sentidos_m_04_pausa
+[10:49:52] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=205 fallos=1
+[10:49:52] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[10:49:52] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Disconnected
+[10:49:52] [Server thread/INFO] [minecraft/MinecraftServer]: Dev left the game
+[10:49:52] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[10:49:52] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[10:49:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[10:49:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[10:49:53] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[10:49:53] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[10:49:53] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[10:49:53] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[10:49:54] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[10:49:54] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[10:49:54] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[10:49:54] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[10:49:54] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: Reverting to FROZEN data state.
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:fluid Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:enchantment Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block_entity_type Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:particle_type Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:menu Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:painting_variant Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_type Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_serializer Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:attribute Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:stat_type Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:command_argument_type Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:villager_profession Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:point_of_interest_type Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:memory_module_type Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sensor_type Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:schedule Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:activity Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/carver Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/feature Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:chunk_status Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/block_state_provider_type Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/foliage_placer_type Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/tree_decorator_type Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/biome Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:entity_data_serializers Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:global_loot_modifier_serializers Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:biome_modifier_serializers Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:fluid_type Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:structure_modifier_serializers Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:holder_set_type Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:display_contexts Sync: ACTIVE -> FROZEN
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Applying holder lookups
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Holder lookups applied
+[10:49:54] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: FROZEN state restored.
+[10:49:54] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Unloading configs type SERVER
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1796812201163.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 19m 56s
+10 actionable tasks: 3 executed, 7 up-to-date
