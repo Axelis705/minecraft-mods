@@ -36,10 +36,12 @@ public final class HudPacto {
         float favor = Nbt.f(t, "favor"), med = Nbt.has(t, "med") ? Nbt.f(t, "med") : -1F;
         int nivel = Pactos.nivel(favor);
         boolean conMedidor = med >= 0 && !d.medidor.isEmpty();
-        int x = 6, y = 6, pw = 124, ph = conMedidor ? 47 : 37;
+        String nombreDios = Component.translatable(d.clave()).getString();
+        // el panel se ensancha si el nombre del dios es largo (Quetzalcóatl)
+        int x = 6, y = 6, pw = Math.max(124, 24 + Axelis.anchoEtiqueta(nombreDios, 2) + 34), ph = conMedidor ? 47 : 37;
         Axelis.panel(g, x, y, pw, ph, 0, 0.9F, 0.6F);
         g.renderItem(new ItemStack(Plat.item(d.emblema)), x + 4, y + 4);
-        Axelis.etiqueta(g, Component.translatable(d.clave()).getString(), x + 24, y + 5, color);
+        Axelis.etiqueta(g, nombreDios, x + 24, y + 5, color);
         // los tres niveles: un diamante por cada uno
         for (int n = 1; n <= 3; n++) {
             int dx = x + pw - 28 + n * 7;
