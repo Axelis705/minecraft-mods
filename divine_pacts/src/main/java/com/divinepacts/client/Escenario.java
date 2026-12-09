@@ -67,6 +67,8 @@ final class Escenario {
                     t.cmd("time set 6000");
                     // sin los efectos del dios anterior (el Yelmo de Hades deja invisible al jugador unos segundos)
                     t.cmd("effect clear @a");
+                    // de vuelta al punto de partida (el Vuelo y el Impulso se llevan al jugador lejos del blanco)
+                    t.lookFrom(0.5, -60, 0.5, 0.5, -58.4, 8.5);
                     t.cmd(DivinePacts.MODID + " dios " + d.id);
                     camara(CameraType.THIRD_PERSON_FRONT);
                 });
