@@ -190,8 +190,6 @@ public class NpcScreen extends UiScreen {
             String mk = marcaDe(e);
             if (th.axelis && (e == Misiones.Estado.HECHA || e == Misiones.Estado.BLOQUEADA)) {
                 Axelis.icono(g, rx - 1, ry + 4, e == Misiones.Estado.HECHA ? Axelis.Icono.PALOMITA : Axelis.Icono.CANDADO, 0.7F);
-            } else if (th.axelis) {
-                Axelis.diamante(g, rx + 3, ry + 8, 2, colorDe(e, th), 1F);
             } else {
                 g.drawString(Ui.font(), mk, rx + 1, ry + 5, colorDe(e, th), false);
             }

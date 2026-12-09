@@ -197,7 +197,8 @@ final class AxelisScenario {
         Axelis.negraDer(g, "155", px + pw - 8, my + 4, Axelis.BLANCO);
 
         // --- un personaje habla (abajo a la izquierda)
-        int ow = 206, oh = 30, ox = 12, oy = h - oh - 14;
+        int sube = w < 600 ? 26 : 0;   // en pantallas chicas, arriba de la barra de objetos
+        int ow = 206, oh = 30, ox = 12, oy = h - oh - 14 - sube;
         Axelis.panel(g, ox, oy, ow, oh, 0, 1F, 0.67F);
         g.blit(MARA, ox + 7, oy + 7, 16, 16, 8, 8, 8, 8, 64, 64);
         g.blit(MARA, ox + 7, oy + 7, 16, 16, 40, 8, 8, 8, 64, 64);
@@ -206,7 +207,7 @@ final class AxelisScenario {
         Axelis.texto(g, "¡Es el Rey! ¡Tírale a las alas!", ox + 30, oy + 17, Axelis.BLANCO);
 
         // --- el arma (abajo a la derecha): nombre, balas en Negra y un diamante por bala
-        int gw = 118, gh = 30, gx = w - gw - 12, gy = h - gh - 14;
+        int gw = 118, gh = 30, gx = w - gw - 12, gy = h - gh - 14 - sube;
         Axelis.panel(g, gx, gy, gw, gh, 0, 1F, 0.67F);
         Axelis.etiqueta(g, "Escopeta doble", gx + 8, gy + 6, Axelis.GRIS);
         int fin = Axelis.negra(g, "2", gx + 8, gy + 16, Axelis.BLANCO);

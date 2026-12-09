@@ -75,6 +75,10 @@ public abstract class UiScreen extends CoreScreen {
         init();
     }
 
+    public Theme tema() {
+        return theme;
+    }
+
     /** Cambia el tema (colores y marco) y vuelve a armar la pantalla. */
     public void setTheme(Theme t) {
         this.theme = t;

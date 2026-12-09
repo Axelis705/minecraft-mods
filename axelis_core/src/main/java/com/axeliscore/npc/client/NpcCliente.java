@@ -177,7 +177,10 @@ public final class NpcCliente {
             rastreador = c.bool("rastreador_misiones", true, "La misión que sigues, a la derecha de la pantalla");
             marcas = c.bool("marcas_npc", true, "El ! y el ? sobre la cabeza de los NPC con misiones");
         }
-        if (marcas) {
+        // con una pantalla de cristal (estilo Axelis) abierta no se dibujan: se verían a través del panel, encima de las letras
+        boolean cristal = com.axeliscore.plat.client.Screens.current() instanceof com.axeliscore.ui.UiScreen u && u.tema() != null
+                && u.tema().axelis;
+        if (marcas && !cristal) {
             marcas(g, w, h, mc);
         }
         if (rastreador && com.axeliscore.plat.client.Screens.current() == null) {
