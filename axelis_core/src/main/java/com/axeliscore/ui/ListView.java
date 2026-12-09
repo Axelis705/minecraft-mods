@@ -39,6 +39,10 @@ public class ListView<T> extends Widget {
     protected void draw(G g, int mx, int my, Theme t) {
         scrollTarget = Math.max(0, Math.min(maxScroll(), scrollTarget));
         scroll += (scrollTarget - scroll) * 0.35F;
+        if (t.axelis) {
+            drawAxelis(g, mx, my, t);
+            return;
+        }
         Ui.inset(g, x, y, w, h, t);
         boolean bar = maxScroll() > 0;
         int iw = w - (bar ? 6 : 0);
@@ -75,6 +79,53 @@ public class ListView<T> extends Widget {
             int by = y + (int) ((h - bh) * (scroll / maxScroll()));
             g.fill(x + w - 6, y + 1, x + w - 1, y + h - 1, Ui.alpha(0xFF000000, 0.35F));
             Ui.boton(g, x + w - 6, by, 6, bh, dragging ? 1F : 0F, false, true, t);
+        }
+    }
+
+    /** Dónde va el diamante que marca la fila elegida (se desliza de una fila a otra). */
+    private float cursorY = -1;
+
+    /** Estilo Axelis: sin caja; la fila elegida se aclara y un diamante en la orilla izquierda la señala. */
+    private void drawAxelis(G g, int mx, int my, Theme t) {
+        boolean bar = maxScroll() > 0;
+        int iw = w - (bar ? 6 : 0);
+        g.enableScissor(x, y, x + iw, y + h);
+        int first = (int) (scroll / rowH);
+        if (nacio < 0) {
+            nacio = Ui.tiempo();
+        }
+        float edad = Ui.tiempo() - nacio;
+        for (int i = first; i < items.size(); i++) {
+            int ry = y + i * rowH - (int) scroll;
+            if (ry > y + h) {
+                break;
+            }
+            float k = Ui.ease(Math.min(1, Math.max(0, (edad - (i - first) * 0.03F) / 0.18F)));
+            int ox = Math.round((1 - k) * 10);
+            boolean hov = inside(mx, my) && mx < x + iw && my >= ry && my < ry + rowH;
+            if (i == selected) {
+                g.fill(x + 1, ry, x + iw, ry + rowH, Ui.alpha(Axelis.BLANCO, 0.10F));
+                g.fill(x + 1, ry, x + iw, ry + 1, Ui.alpha(Axelis.BLANCO, 0.14F));
+                g.fill(x + 1, ry + rowH - 1, x + iw, ry + rowH, Ui.alpha(Axelis.BLANCO, 0.14F));
+            } else if (hov) {
+                g.fill(x + 1, ry, x + iw, ry + rowH, Ui.alpha(Axelis.BLANCO, 0.05F));
+            }
+            row.draw(g, items.get(i), x + 8 + ox, ry, iw - 12 - ox, rowH, i == selected, hov, t);
+        }
+        g.disableScissor();
+        if (selected >= 0) {
+            float target = y + selected * rowH - scroll + rowH / 2F;
+            cursorY = cursorY < 0 ? target : cursorY + (target - cursorY) * 0.35F;
+            if (cursorY > y + 3 && cursorY < y + h - 3) {
+                Axelis.diamante(g, x, Math.round(cursorY), 3, t.accent, 1F);
+            }
+        }
+        if (bar) {
+            float frac = h / (float) (items.size() * rowH);
+            int bh = Math.max(12, (int) (h * frac));
+            int by = y + (int) ((h - bh) * (scroll / maxScroll()));
+            g.fill(x + w - 3, y, x + w - 1, y + h, Ui.alpha(Axelis.BLANCO, 0.10F));
+            g.fill(x + w - 3, by, x + w - 1, by + bh, Ui.alpha(Axelis.BLANCO, dragging ? 0.9F : 0.55F));
         }
     }
 

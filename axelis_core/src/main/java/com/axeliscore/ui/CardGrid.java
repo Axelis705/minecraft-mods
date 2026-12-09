@@ -143,6 +143,29 @@ public class CardGrid<T> extends Widget {
             boolean hovered, boolean selected, Theme t) {
         int col = r != null ? r.light : t.accent;
         int dark = r != null ? r.dark : Ui.mix(t.accent, 0xFF000000, 0.5F);
+        if (t.axelis) {
+            // estilo Axelis: casilla oscura con línea; la rareza es una gema en la esquina y el color del nombre
+            g.fill(x, y, x + w, y + h, Ui.alpha(Axelis.NEGRO, 0.38F));
+            Axelis.marco(g, x, y, w, h, selected ? Ui.alpha(t.accent, 0.95F) : Ui.alpha(Axelis.BLANCO, hovered ? 0.70F : 0.20F));
+            boolean nombre = name != null && h >= 30;
+            int iy2 = y + (nombre ? (h - 10 - 16) / 2 : (h - 16) / 2);
+            if (locked) {
+                Axelis.icono(g, x + (w - 9) / 2, iy2 + 4, Axelis.Icono.CANDADO, 0.55F);
+            } else if (icon != null && !icon.isEmpty()) {
+                g.renderItem(icon, x + (w - 16) / 2, iy2);
+            }
+            if (r != null && !locked) {
+                Axelis.diamante(g, x + w - 1, y, 2, col | 0xFF000000, Ui.mix(col | 0xFF000000, 0xFFFFFFFF, 0.45F), dark | 0xFF000000, 1F);
+            }
+            if (nombre) {
+                String s2 = locked ? "???" : name;
+                while (Ui.ancho(s2) > w - 4 && s2.length() > 3) {
+                    s2 = s2.substring(0, s2.length() - 2) + "…";
+                }
+                g.drawString(Ui.font(), s2, x + (w - Ui.ancho(s2)) / 2, y + h - 11, locked ? Axelis.TENUE : Ui.mix(col | 0xFF000000, 0xFFFFFFFF, 0.35F), false);
+            }
+            return;
+        }
         g.fill(x - 1, y - 1, x + w + 1, y + h + 1, Ui.alpha(0xFF000000, 0.6F));
         g.fillGradient(x, y, x + w, y + h, Ui.alpha(Ui.mix(dark, 0xFF000000, 0.6F), 0.95F), Ui.alpha(Ui.mix(dark, 0xFF000000, 0.85F), 0.95F));
         // borde de rareza (más fuerte al pasar el mouse o si está elegida)
@@ -158,17 +181,17 @@ public class CardGrid<T> extends Widget {
         boolean label = name != null && h >= 30;
         int iy = y + (label ? (h - 10 - 16) / 2 : (h - 16) / 2);
         if (locked) {
-            g.drawString(Ui.font(), "?", x + (w - Ui.font().width("?")) / 2, iy + 4, Ui.alpha(0xFFFFFFFF, 0.35F), false);
+            g.drawString(Ui.font(), "?", x + (w - Ui.ancho("?")) / 2, iy + 4, Ui.alpha(0xFFFFFFFF, 0.35F), false);
         } else if (icon != null && !icon.isEmpty()) {
             g.renderItem(icon, x + (w - 16) / 2, iy);
         }
         if (label) {
             String s = locked ? "???" : name;
             net.minecraft.client.gui.Font f = Ui.font();
-            while (f.width(s) > w - 4 && s.length() > 3) {
+            while (Ui.ancho(s) > w - 4 && s.length() > 3) {
                 s = s.substring(0, s.length() - 2) + "…";
             }
-            g.drawString(f, s, x + (w - f.width(s)) / 2, y + h - 11, locked ? 0xFF7A7F8C : col, false);
+            g.drawString(f, s, x + (w - Ui.ancho(s)) / 2, y + h - 11, locked ? 0xFF7A7F8C : col, false);
         }
     }
 }

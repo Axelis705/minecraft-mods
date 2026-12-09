@@ -32,6 +32,19 @@ public class Toggle extends Widget {
             g.fill(x - 2, y - 1, x + w + 2, y + h + 1, Ui.alpha(0xFFFFFFFF, 0.05F * hover));
         }
         g.drawString(Ui.font(), label, x, y + 3, enabled ? t.text : t.textDim, false);
+        if (t.axelis) {
+            // estilo Axelis: un carril fino; el diamante va a la derecha y se llena de dorado al encender
+            int largo = 22, lx = x + w - largo - 4, cy = y + 7;
+            g.fill(lx, cy, lx + largo, cy + 1, Ui.alpha(Axelis.BLANCO, 0.25F));
+            g.fill(lx, cy, lx + Math.round(knob * largo), cy + 1, t.accent);
+            int kx = lx + Math.round(knob * largo);
+            if (knob > 0.5F) {
+                Axelis.diamante(g, kx, cy, 3, t.accent, 1F);
+            } else {
+                Axelis.diamanteHueco(g, kx, cy, 3, Ui.mix(Axelis.GRIS, Axelis.BLANCO, hover * 0.6F), 1F);
+            }
+            return;
+        }
         int sw = 26, sx = x + w - sw, sy = y + 1;
         int on = t.good, off = 0xFF4A4F5C;
         // carril hundido (como una ranura) que se llena de color, y una palanca con la textura de botón

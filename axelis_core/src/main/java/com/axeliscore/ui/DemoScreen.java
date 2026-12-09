@@ -86,6 +86,26 @@ public class DemoScreen extends UiScreen {
         return null;
     }
 
+    /** Para las pruebas: el centro del botón con texto número {@code i}. */
+    public int[] buttonCenter(int i) {
+        int n = 0;
+        for (Widget w : widgets) {
+            if (w instanceof Button b && n++ == i) {
+                return new int[] {b.x + b.w / 2, b.y + b.h / 2};
+            }
+        }
+        return null;
+    }
+
+    /** Para las pruebas: elegir un renglón de la lista. */
+    public void pickRow(int i) {
+        for (Widget w : widgets) {
+            if (w instanceof ListView<?> l) {
+                l.selected = i;
+            }
+        }
+    }
+
     /** Para las pruebas: el centro del renglón {@code i} de la lista. */
     public int[] rowCenter(int i) {
         for (Widget w : widgets) {
@@ -97,7 +117,7 @@ public class DemoScreen extends UiScreen {
     }
 
     public void theme(int i) {
-        Theme[] th = {Theme.NOCHE, Theme.MADERA, Theme.PERGAMINO, Theme.MAR, Theme.PIEDRA};
+        Theme[] th = {Theme.NOCHE, Theme.MADERA, Theme.PERGAMINO, Theme.MAR, Theme.PIEDRA, Theme.AXELIS};
         setTheme(th[Math.floorMod(i, th.length)]);
     }
 
@@ -117,7 +137,7 @@ public class DemoScreen extends UiScreen {
         if (tab == 0) {
             int bw = (iw - 8) / 2;
             add(new Button(x, y, bw, 20, "Aviso", () -> Toasts.add(Items.TROPICAL_FISH, Component.literal("¡Pez nuevo!"),
-                    Component.literal("Pez tropical · 31 cm"), 0x7FF0E0)).help(Component.literal("Aviso"),
+                    Component.literal("Pez tropical · 31 cm"), theme.axelis ? Axelis.ORO & 0xFFFFFF | Toasts.AXELIS << 24 : 0x7FF0E0)).principal().help(Component.literal("Aviso"),
                     Component.literal("Muestra un aviso arriba a la derecha con el dibujo de un objeto.")));
             add(new Button(x + bw + 8, y, bw, 20, "Título", () -> com.axeliscore.fx.client.FxClient.title(Component.literal("¡Récord!"),
                     Component.literal("Salmón de 54 cm"), 0xFFD166, 60)));
@@ -146,7 +166,7 @@ public class DemoScreen extends UiScreen {
                 g.renderItem(new ItemStack(it.item()), rx, ry + 2);
                 g.drawString(Ui.font(), it.name(), rx + 22, ry + 6, sel ? th.title : th.text, false);
                 String r = it.r().nombre().getString();
-                g.drawString(Ui.font(), r, rx + rw - Ui.font().width(r), ry + 6, it.r().light, false);
+                g.drawString(Ui.font(), r, rx + rw - Ui.ancho(r), ry + 6, it.r().light, false);
             }, it -> picked = it.name()));
             l.cards = Entry::card;
             for (Entry e : ENTRIES) {
@@ -172,10 +192,10 @@ public class DemoScreen extends UiScreen {
             add(new Slider(x, y + 74, iw, "Dificultad", 1, 5, 1, level, v -> lv[Math.round(v) - 1], v -> level = v)
                     .card(new InfoCard(Component.literal("Dificultad")).text(Component.literal("Deslizador por pasos (también con la rueda)."))));
         } else {
-            String[] names = {"Noche", "Madera", "Pergamino", "Mar", "Piedra"};
+            String[] names = {"Noche", "Madera", "Pergamino", "Mar", "Piedra", "Axelis"};
             for (int i = 0; i < names.length; i++) {
                 int fi = i;
-                add(new Button(x, y + i * 24, 110, 20, names[i], () -> theme(fi)));
+                add(new Button(x, y + i * 22, 110, 18, names[i], () -> theme(fi)));
             }
         }
     }

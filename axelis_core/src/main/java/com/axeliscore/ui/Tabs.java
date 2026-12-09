@@ -28,6 +28,8 @@ public class Tabs extends Widget {
         this.hov = new float[names.length];
     }
 
+    /** ¿Se dibuja con el estilo Axelis? (cambia el ancho natural de cada pestaña) */
+    private boolean ax;
     private int[] bordes;
     private int bordesW = -1, bordesX;
 
@@ -42,7 +44,7 @@ public class Tabs extends Widget {
             int[] nat = new int[n];
             int suma = 0;
             for (int i = 0; i < n; i++) {
-                nat[i] = Ui.font().width(names[i]) + 10;
+                nat[i] = ax ? Axelis.anchoEtiqueta(names[i], 1) + 14 : Ui.font().width(names[i]) + 10;
                 suma += nat[i];
             }
             int acc = 0;
@@ -70,6 +72,10 @@ public class Tabs extends Widget {
     @Override
     protected void draw(G g, int mx, int my, Theme t) {
         int n = names.length;
+        if (ax != t.axelis) {
+            ax = t.axelis;
+            bordes = null;
+        }
         int[] b = bordes();
         int over = inside(mx, my) ? tabAt(mx) : -1;
         if (sel < 0) {
@@ -77,6 +83,23 @@ public class Tabs extends Widget {
         }
         // la marca de la pestaña elegida se desliza de una a otra
         sel += (active - sel) * 0.25F;
+        if (t.axelis) {
+            // estilo Axelis: solo las palabras; debajo de la elegida, una raya dorada con el diamante, que se desliza de una a otra
+            for (int i = 0; i < n; i++) {
+                hov[i] += ((i == over ? 1 : 0) - hov[i]) * 0.3F;
+                int tw = b[i + 1] - b[i];
+                int sep = Axelis.anchoEtiqueta(names[i], 1) <= tw - 4 ? 1 : 0;
+                int col = i == active ? t.title : Ui.mix(Axelis.TENUE, Axelis.BLANCO, hov[i] * 0.6F);
+                Axelis.etiquetaCentro(g, names[i], b[i] + tw / 2, y + (h - 8) / 2, col, sep);
+            }
+            int a0 = Math.max(0, Math.min(n - 1, (int) Math.floor(sel))), a1 = Math.min(n - 1, a0 + 1);
+            float fr = sel - a0;
+            int l = Math.round(b[a0] + (b[a1] - b[a0]) * fr) + 3, r = Math.round(b[a0 + 1] + (b[a1 + 1] - b[a0 + 1]) * fr) - 3;
+            g.fill(x, y + h - 1, x + w, y + h, Ui.alpha(Axelis.BLANCO, 0.10F));
+            g.fill(l, y + h - 1, r, y + h, t.accent);
+            Axelis.diamante(g, (l + r) / 2, y + h - 1, 2, t.accent, 1F);
+            return;
+        }
         for (int i = 0; i < n; i++) {
             hov[i] += ((i == over ? 1 : 0) - hov[i]) * 0.3F;
             int tx = b[i], tw = b[i + 1] - b[i];

@@ -1,0 +1,175 @@
+package com.axeliscore.test;
+
+import com.axeliscore.fx.client.Hud;
+import com.axeliscore.plat.Ids;
+import com.axeliscore.plat.client.G;
+import com.axeliscore.plat.client.Screens;
+import com.axeliscore.ui.Axelis;
+import com.axeliscore.ui.DemoScreen;
+import com.axeliscore.ui.Toasts;
+import com.axeliscore.ui.Ui;
+import com.axeliscore.ui.UiScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Items;
+
+/**
+ * Prueba con cliente del estilo Axelis (escenario "axelis"): la pantalla de muestra con ese tema (botones, lista con su cuadro,
+ * barras, tarjetas, ajustes), los avisos y una pantalla de juego de ejemplo dibujada con los pinceles de {@link Axelis} (barra de
+ * jefe, panel, monedas, un personaje que habla y el arma). {@link #muestra} sirve de receta para el HUD de un mod.
+ */
+final class AxelisScenario {
+    private AxelisScenario() {
+    }
+
+    private static final double G = CoreScenario.G;
+    private static final ResourceLocation MARA = Ids.core("textures/entity/persona/mara.png");
+    /** Se dibuja el HUD de ejemplo. */
+    static boolean hud;
+
+    static void register() {
+        Hud.add((g, w, h) -> {
+            if (hud) {
+                muestra(g, w, h);
+            }
+        });
+        ClientTest.scenario("axelis", AxelisScenario::pasos);
+    }
+
+    private static void demo(java.util.function.Consumer<DemoScreen> fn) {
+        if (Screens.current() instanceof DemoScreen d) {
+            fn.accept(d);
+        }
+    }
+
+    private static void pasos(ClientTest.Script t) {
+        t.add("axelis: preparar", 6000, () -> {
+            t.cmd("gamemode creative @a");
+            t.cmd("time set 6000");
+            t.cmd("weather clear");
+            t.cmd("kill @e[type=!player]");
+            t.cmd("axeliscore galeria 0.5 -60 3.5 180");
+            t.lookFrom(0.5, G, -2.5, 0.5, G + 1.4, 3.5);
+            t.hud(true);
+        });
+        t.photo("1_botones", 1800, () -> {
+            Screens.open(new DemoScreen());
+            demo(d -> {
+                d.theme(5);
+                d.showTab(0);
+                UiScreen.fakeMouse = d.buttonCenter(2);
+            });
+        });
+        t.photo("2_lista", 900, () -> demo(d -> {
+            d.showTab(1);
+            d.pickRow(2);
+            UiScreen.fakeMouse = d.rowCenter(4);
+        }));
+        t.photo("3_barras", 900, () -> demo(d -> {
+            UiScreen.fakeMouse = null;
+            d.showTab(2);
+        }));
+        t.photo("4_tarjetas", 900, () -> demo(d -> {
+            d.showTab(3);
+            d.pick(8);
+            UiScreen.fakeMouse = d.cellCenter(9);
+        }));
+        t.photo("5_ajustes", 800, () -> demo(d -> {
+            UiScreen.fakeMouse = null;
+            d.showTab(4);
+        }));
+        t.photo("6_temas", 800, () -> demo(d -> d.showTab(5)));
+        t.photo("7_abriendo", 60, () -> {
+            Screens.close();
+            Screens.open(new DemoScreen());
+            demo(d -> d.theme(5));
+        });
+        t.add("axelis: cerrar", 500, Screens::close);
+        t.photo("8_juego", 1000, () -> {
+            hud = true;
+            t.lookFrom(0.5, G, -6.5, 0.5, G + 6, 3.5);
+            Toasts.addAxelis(Items.WHEAT, Component.literal("Misión completada"), Component.literal("La primera cosecha"), 0);
+        });
+        t.add("axelis: fin", 300, () -> {
+            hud = false;
+            t.check(!Axelis.activo(), "el estilo Axelis no se queda encendido fuera de sus pantallas");
+            t.check(Ui.font().width(Axelis.negra("REY")) > Ui.font().width("REY") + 6, "la letra Negra se cargó (es más ancha que la de Minecraft)");
+            t.check(Ui.font().width(Axelis.fina("Illi")) != Ui.font().width("Illi"), "la letra Fina se cargó (mide distinto que la de Minecraft)");
+        });
+    }
+
+    /**
+     * Una pantalla de juego de ejemplo con el estilo Axelis. Todo va encima del mundo, así que el texto suelto lleva contorno y lo
+     * demás va sobre cristal. Nada tapa el centro de la pantalla.
+     */
+    static void muestra(G g, int w, int h) {
+        // --- barra del jefe: nombre en Negra, barra con diamantes en las puntas, fase debajo
+        Component nombre = Axelis.negra("Rey Cuervo");
+        Axelis.contorno(g, nombre, (w - Ui.font().width(nombre)) / 2, 12, Axelis.BLANCO, 1F);
+        int bw = 236, bx = (w - bw) / 2, by = 29;
+        g.fill(bx - 1, by - 1, bx + bw + 1, by + 6, Ui.alpha(Axelis.NEGRO, 0.85F));
+        Axelis.barra(g, bx, by, bw, 5, 0.58F, Axelis.ROJO, 0.05F, 1F);
+        g.fill(bx + bw / 3, by, bx + bw / 3 + 1, by + 5, Ui.alpha(Axelis.NEGRO, 0.85F));
+        g.fill(bx + bw * 2 / 3, by, bx + bw * 2 / 3 + 1, by + 5, Ui.alpha(Axelis.NEGRO, 0.85F));
+        Axelis.diamante(g, bx - 2, by + 2, 4, Axelis.ORO, 1F);
+        Axelis.diamante(g, bx + bw + 1, by + 2, 4, Axelis.ORO, 1F);
+        String fase = "Fase 2 · Tormenta";
+        int fw = Axelis.anchoEtiqueta(fase, 2), fx = (w - fw) / 2 + 10;
+        Axelis.diamante(g, fx - 24, 44, 1, Axelis.ORO, 1F);
+        Axelis.diamante(g, fx - 17, 44, 1, Axelis.ORO, 1F);
+        Axelis.diamanteHueco(g, fx - 10, 44, 1, Axelis.GRIS, 1F);
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                if (dx != 0 || dy != 0) {
+                    Axelis.etiqueta(g, fase, fx + dx, 41 + dy, Ui.alpha(Axelis.NEGRO, 0.70F));
+                }
+            }
+        }
+        Axelis.etiqueta(g, fase, fx, 41, Axelis.ORO_CLARO);
+        // --- números de daño
+        Axelis.contorno(g, Axelis.negra("18"), w / 2 + 36, 92, Axelis.ORO, 1F);
+        Axelis.contorno(g, Axelis.fina("7"), w / 2 - 32, 150, Axelis.BLANCO, 1F);
+
+        // --- panel de la granja (a la derecha)
+        int pw = 140, ph = 92, px = w - pw - 12, py = 70;
+        Axelis.panel(g, px, py, pw, ph, 17, 1F, 1F);
+        Axelis.etiqueta(g, "Granja de Axelis", px + 8, py + 6, Axelis.GRIS);
+        Axelis.icono(g, px + 8, py + 23, Axelis.Icono.CALAVERA, 1F);
+        Axelis.negra(g, "Oleada 5", px + 22, py + 23, Axelis.BLANCO);
+        Axelis.etiquetaDer(g, "Jefe", px + pw - 8, py + 25, Axelis.ROJO_CLARO);
+        Axelis.texto(g, "Enemigos", px + 8, py + 41, Axelis.GRIS);
+        Axelis.textoDer(g, "4/19", px + pw - 8, py + 41, Axelis.BLANCO);
+        Axelis.barra(g, px + 8, py + 51, pw - 16, 2, 0.21F, Axelis.ROJO);
+        Axelis.icono(g, px + 7, py + 58, Axelis.Icono.BROTE, 1F);
+        Axelis.texto(g, "Cultivos", px + 20, py + 60, Axelis.GRIS);
+        Axelis.textoDer(g, "180", px + pw - 8, py + 60, Axelis.BLANCO);
+        Axelis.barra(g, px + 8, py + 70, pw - 16, 2, 1F, Axelis.VERDE);
+        Axelis.icono(g, px + 7, py + 76, Axelis.Icono.ESCUDO, 1F);
+        Axelis.texto(g, "Defensores", px + 20, py + 78, Axelis.GRIS);
+        Axelis.textoDer(g, "1", px + pw - 8, py + 78, Axelis.BLANCO);
+        // monedas
+        int my = py + ph + 6;
+        Axelis.panel(g, px, my, pw, 19, 0, 1F, 0F);
+        Axelis.icono(g, px + 8, my + 5, Axelis.Icono.MONEDA, 1F);
+        Axelis.etiqueta(g, "Monedas", px + 22, my + 6, Axelis.TENUE);
+        Axelis.negraDer(g, "155", px + pw - 8, my + 4, Axelis.BLANCO);
+
+        // --- un personaje habla (abajo a la izquierda)
+        int ow = 206, oh = 30, ox = 12, oy = h - oh - 14;
+        Axelis.panel(g, ox, oy, ow, oh, 0, 1F, 0.67F);
+        g.blit(MARA, ox + 7, oy + 7, 16, 16, 8, 8, 8, 8, 64, 64);
+        g.blit(MARA, ox + 7, oy + 7, 16, 16, 40, 8, 8, 8, 64, 64);
+        Axelis.marco(g, ox + 6, oy + 6, 18, 18, Ui.alpha(Axelis.BLANCO, 0.5F));
+        Axelis.etiqueta(g, "Mara", ox + 30, oy + 6, Axelis.ORO);
+        Axelis.texto(g, "¡Es el Rey! ¡Tírale a las alas!", ox + 30, oy + 17, Axelis.BLANCO);
+
+        // --- el arma (abajo a la derecha): nombre, balas en Negra y un diamante por bala
+        int gw = 118, gh = 30, gx = w - gw - 12, gy = h - gh - 14;
+        Axelis.panel(g, gx, gy, gw, gh, 0, 1F, 0.67F);
+        Axelis.etiqueta(g, "Escopeta doble", gx + 8, gy + 6, Axelis.GRIS);
+        int fin = Axelis.negra(g, "2", gx + 8, gy + 16, Axelis.BLANCO);
+        Axelis.texto(g, "/2", fin + 3, gy + 19, Axelis.TENUE);
+        Axelis.diamante(g, gx + gw - 12, gy + 21, 3, Axelis.ORO, 1F);
+        Axelis.diamante(g, gx + gw - 23, gy + 21, 3, Axelis.ORO, 1F);
+    }
+}

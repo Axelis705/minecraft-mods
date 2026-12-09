@@ -44,6 +44,9 @@ public final class G {
     }
 
     public int drawString(Font f, String s, int x, int y, int color, boolean shadow) {
+        if (com.axeliscore.ui.Axelis.activo()) {
+            return drawString(f, (Component) com.axeliscore.ui.Axelis.fina(s), x, y, color, false);
+        }
         //#if MC >= 26.1
         //$$ raw.text(f, s, x, y, argb(color), shadow);
         //$$ return x + f.width(s);
@@ -57,6 +60,11 @@ public final class G {
     }
 
     public int drawString(Font f, Component s, int x, int y, int color, boolean shadow) {
+        if (com.axeliscore.ui.Axelis.activo()) {
+            // la letra del estilo Axelis (lo que ya trae su propia letra, como los títulos en Negra, la conserva) y sin sombra dura
+            s = com.axeliscore.ui.Axelis.fina(s);
+            shadow = false;
+        }
         //#if MC >= 26.1
         //$$ raw.text(f, s, x, y, argb(color), shadow);
         //$$ return x + f.width(s);

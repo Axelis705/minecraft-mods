@@ -22,6 +22,15 @@ public final class Ui {
         return Minecraft.getInstance().font;
     }
 
+    /** Ancho de un texto con la letra que se está usando (la de Minecraft, o la Fina dentro del estilo Axelis). */
+    public static int ancho(String s) {
+        return Axelis.activo() ? Axelis.ancho(s) : font().width(s);
+    }
+
+    public static int ancho(net.minecraft.network.chat.Component c) {
+        return Axelis.activo() ? font().width(Axelis.fina(c)) : font().width(c);
+    }
+
     /** Mezcla dos colores ARGB (t = 0 el primero, 1 el segundo). */
     public static int mix(int a, int b, float t) {
         t = Math.max(0, Math.min(1, t));
@@ -38,11 +47,11 @@ public final class Ui {
     /** Rectángulo con las esquinas recortadas (se ve redondeado). */
     /** Recorta un texto para que quepa en {@code w} píxeles (con "…" al final si se cortó). */
     public static String fit(String s, int w) {
-        if (font().width(s) <= w) {
+        if (ancho(s) <= w) {
             return s;
         }
         RECORTADOS.add(s);
-        while (s.length() > 1 && font().width(s + "…") > w) {
+        while (s.length() > 1 && ancho(s + "…") > w) {
             s = s.substring(0, s.length() - 1);
         }
         return s.trim() + "…";
@@ -59,13 +68,13 @@ public final class Ui {
      */
     public static void textoQueCabe(G g, String s, int x, int y, int maxW, int alto, int col, boolean centrado, boolean grabado) {
         Font f = font();
-        int w = f.width(s);
+        int w = ancho(s);
         float k = w <= maxW ? 1F : Math.max(minEscala, maxW / (float) w);
         if (k < 1F) {
             APRETADOS.add(s);
         }
         String t = k <= minEscala && w * k > maxW ? fit(s, (int) (maxW / k)) : s;
-        int tw = f.width(t);
+        int tw = ancho(t);
         float dx = centrado ? (maxW - tw * k) / 2F : 0F, dy = (alto - 8 * k) / 2F;
         g.push();
         g.translate(x + dx, y + dy, 0);
@@ -92,6 +101,10 @@ public final class Ui {
      */
     public static void panel(G g, int x, int y, int w, int h, Theme t, float open) {
         float a = Math.max(0, Math.min(1, open));
+        if (t.axelis) {
+            Axelis.panel(g, x, y, w, h, 0, a, 1F);
+            return;
+        }
         if (t.frame != null) {
             // con marco de textura: sombra, fondo (pixel art + degradado), relieve y el marco por fuera (no tapa el contenido)
             round(g, x + 2, y + 5, w + 4, h + 2, alpha(t.shadow, a));
@@ -250,6 +263,10 @@ public final class Ui {
 
     /** Ranura de objeto como la del inventario (teñida un poco con el tema). */
     public static void ranura(G g, int x, int y, Theme t, boolean resaltada) {
+        if (t.axelis) {
+            Axelis.casilla(g, x, y, 18, resaltada, 1F);
+            return;
+        }
         g.blitTint(RANURA, x, y, 18, 18, 0, 0, 18, 18, 18, 18, mix(0xFFFFFFFF, t.bgTop | 0xFF000000, 0.25F));
         if (resaltada) {
             g.fill(x + 1, y + 1, x + 17, y + 17, 0x80FFFFFF);
@@ -258,6 +275,10 @@ public final class Ui {
 
     /** Un hueco hundido (para listas, retratos, ranuras). */
     public static void inset(G g, int x, int y, int w, int h, Theme t) {
+        if (t.axelis) {
+            Axelis.hueco(g, x, y, w, h, 1F);
+            return;
+        }
         // como las ranuras de Minecraft: hundido con sombra arriba e izquierda y luz abajo y derecha
         g.fill(x, y, x + w, y + h, alpha(0xFF000000, 0.38F));
         g.fill(x, y, x + w, y + 1, alpha(0xFF000000, 0.6F));
@@ -269,8 +290,12 @@ public final class Ui {
 
     /** Título centrado con sombra y una línea de adorno a cada lado. */
     public static void title(G g, String s, int cx, int y, Theme t) {
+        if (t.axelis) {
+            Axelis.negraCentro(g, s, cx, y - 1, t.title);
+            return;
+        }
         Font f = font();
-        int w = f.width(s);
+        int w = ancho(s);
         textoGrabado(g, s, cx - w / 2, y, t.title);
         int ly = y + 4;
         g.fill(cx - w / 2 - 22, ly, cx - w / 2 - 6, ly + 1, alpha(t.accent, 0.8F));
@@ -281,6 +306,16 @@ public final class Ui {
 
     /** Botón: degradado, brillo al pasar el mouse, se hunde al apretarlo, gris si está apagado. */
     public static void button(G g, int x, int y, int w, int h, String label, float hover, boolean pressed, boolean enabled, Theme t) {
+        button(g, x, y, w, h, label, hover, pressed, enabled, t, false);
+    }
+
+    /** Igual, diciendo si es el botón principal de la pantalla (en el estilo Axelis sale dorado macizo; en los demás, igual que siempre). */
+    public static void button(G g, int x, int y, int w, int h, String label, float hover, boolean pressed, boolean enabled, Theme t,
+            boolean principal) {
+        if (t.axelis) {
+            Axelis.boton(g, x, y, w, h, label, hover, pressed, enabled, principal, t.accent);
+            return;
+        }
         boton(g, x, y, w, h, hover, pressed, enabled, t);
         int dy = pressed ? 1 : 0;
         int col = enabled ? mix(t.buttonText, 0xFFFFFFA0, hover * 0.35F) : 0xFFA0A0A0;
@@ -312,6 +347,10 @@ public final class Ui {
      * brillo; al apretarlo se hunde. Sirve también para pestañas y botones con ícono.
      */
     public static void boton(G g, int x, int y, int w, int h, float hover, boolean pressed, boolean enabled, Theme t) {
+        if (t.axelis) {
+            Axelis.cuerpo(g, x, y, w, h, hover, pressed, enabled, false, t.accent);
+            return;
+        }
         int base = enabled ? mix(t.button, t.buttonHover, hover) : mix(t.button, 0xFF5A5A5A, 0.7F);
         if (pressed) {
             base = mix(base, 0xFF000000, 0.18F);
@@ -341,6 +380,10 @@ public final class Ui {
     /** Barra de progreso con brillo que la recorre; {@code frac} de 0 a 1. */
     public static void bar(G g, int x, int y, int w, int h, float frac, int from, int to, float time) {
         frac = Math.max(0, Math.min(1, frac));
+        if (Axelis.activo()) {
+            Axelis.barra(g, x, y + Math.max(0, (h - 4) / 2), w, Math.min(h, 4), frac, to);
+            return;
+        }
         g.fill(x - 1, y - 1, x + w + 1, y + h + 1, 0xFF000000);
         g.fill(x, y, x + w, y + h, 0xFF22252E);
         g.fill(x, y + h - 1, x + w, y + h, 0xFF2E323C);
@@ -379,7 +422,7 @@ public final class Ui {
             StringBuilder line = new StringBuilder();
             for (String w : para.split(" ")) {
                 String probe = line.length() == 0 ? w : line + " " + w;
-                if (line.length() > 0 && f.width(probe) > width) {
+                if (line.length() > 0 && ancho(probe) > width) {
                     out.add(line.toString());
                     line = new StringBuilder(w);
                 } else {

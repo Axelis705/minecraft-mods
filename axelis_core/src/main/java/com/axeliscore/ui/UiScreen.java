@@ -26,6 +26,11 @@ public abstract class UiScreen extends CoreScreen {
      * detrás, como el editor de animaciones).
      */
     protected boolean panelPrincipal = true;
+    /**
+     * Solo en el estilo Axelis: alto de la cabecera del panel (más oscura, con el logo y el título en letra Negra a la izquierda y una
+     * guía debajo). 0 = sin cabecera (la pantalla dibuja la suya).
+     */
+    protected int cabecera = 21;
 
     protected UiScreen(Component title, int pw, int ph, Theme theme) {
         super(title);
@@ -76,6 +81,21 @@ public abstract class UiScreen extends CoreScreen {
 
     @Override
     protected void draw(G g, int mx, int my, float pt) {
+        // estilo Axelis: mientras se dibuja esta pantalla, todo el texto del Core sale con sus letras
+        boolean ax = theme != null && theme.axelis;
+        if (ax) {
+            Axelis.entrar();
+        }
+        try {
+            dibujar(g, mx, my, pt);
+        } finally {
+            if (ax) {
+                Axelis.salir();
+            }
+        }
+    }
+
+    private void dibujar(G g, int mx, int my, float pt) {
         if (fakeMouse != null) {
             mx = fakeMouse[0];
             my = fakeMouse[1];
@@ -84,12 +104,25 @@ public abstract class UiScreen extends CoreScreen {
         float dt = last == 0 ? 0 : Math.min(0.1F, (now - last) / 1000F);
         last = now;
         time += dt;
-        if (panelPrincipal) {
+        if (panelPrincipal && theme.axelis) {
+            // el mundo se queda a la vista: solo un velo ligero (no el fondo oscuro de Minecraft)
+            g.fill(0, 0, width, height, Ui.alpha(0xFF080810, 0.22F * Math.min(1F, openTime() / 0.15F)));
+        } else if (panelPrincipal) {
             drawBackground(g, mx, my, pt);
         }
         float a = Ui.pop(Math.min(1F, openTime() / 0.22F));
         g.push();
-        if (panelPrincipal) {
+        if (panelPrincipal && theme.axelis) {
+            // el cristal aparece suave y las guías de las esquinas se dibujan hacia afuera
+            float ot = openTime();
+            float op = Math.min(1F, ot / 0.12F);
+            Axelis.panel(g, px, py, pw, ph, cabecera, op, Ui.ease(Math.min(1F, Math.max(0F, (ot - 0.04F) / 0.28F))));
+            if (cabecera > 0) {
+                Axelis.logo(g, px + 9, py + (cabecera - 10) / 2 + 1, Ui.alpha(theme.title, op));
+                Axelis.negra(g, getTitle().getString(), px + 25, py + (cabecera - 10) / 2 + 1, Ui.alpha(theme.title, op));
+                Axelis.guia(g, px + 1, px + pw - 1, py + cabecera, op, true);
+            }
+        } else if (panelPrincipal) {
             float s = 0.9F + 0.1F * a;
             g.translate(width / 2F, height / 2F, 0);
             g.scale(s, s, 1);
