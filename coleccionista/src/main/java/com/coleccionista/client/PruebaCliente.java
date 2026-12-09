@@ -470,7 +470,22 @@ final class PruebaCliente {
         foto(t, "c1_59b_cadena_enredada", 1500, () -> {
         });
         foto(t, "c1_59c_cadena_enredada_arriba", 1200, () -> t.cmd("execute as " + yo() + " at @s run tp @s ~ ~ ~ -30 62"));
-        t.add("camara normal", 300, () -> {
+        // (9-dic) la venda y la cinta puestas, de frente y de espaldas (en los bots no se dibujan: son de otro modelo). Me las pongo de
+        // prueba; para la foto, la venda no me tapa la vista
+        foto(t, "c1_59d_venda", 1500, () -> {
+            CiegasCliente.verConVenda = true;
+            t.cmd("evento probar venda");
+            Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+            t.cmd("execute as " + yo() + " at @s run tp @s ~ ~ ~ 160 8");
+        });
+        foto(t, "c1_59e_venda_atras", 1200, () -> Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK));
+        foto(t, "c1_59f_cinta", 1500, () -> {
+            t.cmd("evento probar cinta");
+            Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+        });
+        t.add("camara normal", 600, () -> {
+            t.cmd("evento probar nada");
+            CiegasCliente.verConVenda = false;
             Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON);
             t.cmd("effect clear " + yo() + " minecraft:night_vision");
         });

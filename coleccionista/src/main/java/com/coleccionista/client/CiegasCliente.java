@@ -114,8 +114,14 @@ public final class CiegasCliente {
         return null;
     }
 
+    /** (Solo para las fotos de la prueba automática) no tapar mi vista aunque traiga la venda: así se fotografía la venda puesta. */
+    public static boolean verConVenda;
+
     /** ¿Tengo la venda puesta? (camino en el laberinto, en juego, sin haber salido) */
     public static boolean vendado() {
+        if (verConVenda) {
+            return false;
+        }
         CompoundTag e = miEquipo();
         Minecraft mc = Minecraft.getInstance();
         return e != null && "JUEGO".equals(fase()) && !soyGuia(e) && !sali(e) && mc.player != null && EventoCliente.vivo(EventoCliente.yo())
