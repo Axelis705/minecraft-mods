@@ -442,6 +442,9 @@ y `animations/personaje.animation.json` (las de la Persona más respiración, pe
 **Tamaño de la interfaz:** al abrir el juego el Core lo pone en 3 (para eso están hechas las interfaces). Se cambia en la
 configuración del Core: `escala_interfaz` (0 = no tocar).
 
+**Ajustes del jugador** (Core 2.0): tecla **F8** (`ui/AjustesScreen`, se cambia en Controles): barra de vida de las criaturas,
+números de daño y «interfaz en tamaño 3». Se guardan en `config/axelis_core.json` (`barras_vida`, `numeros_dano`, `escala_interfaz`).
+
 ### Moldes de ataques (`combat/Moldes`, Core 2.0)
 
 Los ataques de jefe más usados ya hechos: cada molde devuelve un `Ataque` con su aviso en el suelo, daño, empujón y efectos; solo se

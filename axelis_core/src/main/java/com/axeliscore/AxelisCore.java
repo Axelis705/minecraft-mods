@@ -58,6 +58,8 @@ public class AxelisCore {
         com.axeliscore.luz.Luces.init();
         // armas (API 16): disparar, apuntar, recargar con R
         com.axeliscore.arma.Armas.init();
+        // F8: los ajustes del Core para el jugador (barra de vida de las criaturas, números de daño, tamaño de la interfaz)
+        com.axeliscore.ui.Teclas.nueva(MODID, "ajustes", 297, () -> com.axeliscore.ui.ScreenRegistry.open(MODID + ":ajustes"));
         com.axeliscore.ui.Teclas.nueva(MODID, "recargar", 'R', () -> com.axeliscore.arma.client.ArmasCliente.teclaRecargar());
         com.axeliscore.registry.CoreEntities.ENTITIES.register(bus);
         com.axeliscore.registry.CoreBlocks.BLOCKS.register(bus);

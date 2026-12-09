@@ -72,6 +72,11 @@ public final class CombateHud {
     private static boolean barras = true, numeros = true;
     private static int leer;
 
+    /** Volver a leer la configuración ya (la ventana de ajustes cambió algo). */
+    public static void releer() {
+        leer = 0;
+    }
+
     private CombateHud() {
     }
 

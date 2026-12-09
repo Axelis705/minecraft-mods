@@ -48,6 +48,7 @@ public final class NpcCliente {
     public static void init() {
         ScreenRegistry.register(NpcAcciones.PANTALLA, NpcScreen::new);
         ScreenRegistry.register(NpcAcciones.DIARIO, DiarioScreen::new);
+        ScreenRegistry.register(com.axeliscore.ui.AjustesScreen.ID, com.axeliscore.ui.AjustesScreen::new);
         Npc.INFO = NpcCliente::info;
         com.axeliscore.fx.client.Hud.add(NpcCliente::render);
     }
