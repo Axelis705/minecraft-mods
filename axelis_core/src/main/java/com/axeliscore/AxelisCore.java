@@ -99,6 +99,14 @@ public class AxelisCore {
         ESTILO_AXELIS.add(modid);
     }
 
+    /**
+     * ¿Hay algún mod con el estilo Axelis instalado (o están prendidos los ejemplos del Core)? Lo usa lo que es del jugador y no de
+     * un mod en particular, como los íconos de sus estados arriba de los corazones.
+     */
+    public static boolean hayEstiloAxelis() {
+        return ESTILO_AXELIS.size() > 1 || Ejemplos.activos();
+    }
+
     /** ¿Ese mod pidió el estilo Axelis? */
     public static boolean esAxelis(String modid) {
         return modid != null && ESTILO_AXELIS.contains(modid);

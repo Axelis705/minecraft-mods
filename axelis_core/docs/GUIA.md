@@ -399,6 +399,10 @@ duración en `ticksMuerte()` (el Coloso: 64). Con animación de morir, el rojo d
 en letra Negra, texto escribiéndose; clic, Espacio o Enter para seguir y 1, 2, 3... para responder. El **rastreador**, las **marcas
 sobre los NPC** y el **diario** salen con el estilo cuando el NPC tiene `tema(Theme.AXELIS)`.
 
+**Minijuegos del estilo:** `minijuego.tema(Theme.AXELIS)`: panel de cristal, nombre en letra Negra, avance como una línea con un
+diamante, cuenta y letreros en Negra con contorno, teclas de cristal y la calificación en diamantes. **Estados del jugador** (las
+fichas arriba de la barra de objetos): salen con el estilo si hay algún mod con `estiloAxelis` instalado.
+
 **Tamaño de la interfaz:** al abrir el juego el Core lo pone en 3 (para eso están hechas las interfaces). Se cambia en la
 configuración del Core: `escala_interfaz` (0 = no tocar).
 

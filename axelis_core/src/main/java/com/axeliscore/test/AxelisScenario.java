@@ -238,6 +238,29 @@ final class AxelisScenario {
             t.lookFrom(1.6, G + 0.3, 0.6, 0.5, G + 0.8, 4.5);
         });
         t.photo("11_criatura_golpe", 350, () -> t.cmd("damage @e[type=axelis_core:bestia,limit=1] 6"));
+        // los estados del propio jugador (fichas arriba de la barra de objetos)
+        t.photo("12_estados", 700, () -> {
+            t.cmd("kill @e[type=!player]");
+            t.cmd("execute as @p run axeliscore combate estado quemado 30 2");
+            t.cmd("execute as @p run axeliscore combate estado congelado 20");
+            t.cmd("execute as @p run axeliscore combate estado sangrado 12");
+            t.lookFrom(0.5, G, 0.5, 0.5, G + 1.2, 6.5);
+        });
+        t.add("axelis: quitar estados", 200, () -> t.cmd("execute as @p run axeliscore combate limpiar"));
+        // los minijuegos con el tema Axelis (se juegan solos)
+        t.photo("13_juego_barra", 3000, () -> juego(new com.axeliscore.juego.client.BarraPunto().intentos(3).velocidad(1.1F)
+                .zonas(0.20F, 0.06F), "Vendimia", "Detén la barra en la zona verde con Espacio"));
+        t.photo("13_juego_resultado", 6500, () -> {
+        });
+        t.photo("13_juego_aguja", 3200, () -> juego(new com.axeliscore.juego.client.Aguja().duracion(14).zona(0.24F).cortes(4.5F, 11F),
+                "Destilar", "Mantén la aguja en la zona verde"));
+        t.photo("13_juego_ritmo", 3200, () -> juego(new com.axeliscore.juego.client.Ritmo().bpm(104).golpes(12).ventanas(0.06F, 0.14F),
+                "Machacar", "Pulsa Espacio al ritmo"));
+        t.photo("13_juego_secuencia", 3000, () -> juego(new com.axeliscore.juego.client.Secuencia()
+                .paso(com.axeliscore.juego.client.Minijuego.TECLA_W, 1.0F, "lanzar")
+                .paso(com.axeliscore.juego.client.Minijuego.ESPACIO, 1.8F, "atrapar")
+                .paso(com.axeliscore.juego.client.Minijuego.TECLA_D, 2.6F, "girar"), "Show", "Pulsa cada tecla cuando llegue al centro"));
+        t.add("axelis: cerrar minijuego", 300, Screens::close);
         t.add("axelis: fin", 300, () -> {
             t.cmd("kill @e[type=!player]");
             Screens.close();
@@ -323,5 +346,15 @@ final class AxelisScenario {
         Axelis.texto(g, "/2", fin + 3, gy + 19, Axelis.TENUE);
         Axelis.diamante(g, gx + gw - 12, gy + 21, 3, Axelis.ORO, 1F);
         Axelis.diamante(g, gx + gw - 23, gy + 21, 3, Axelis.ORO, 1F);
+    }
+
+    /** Abre un minijuego con el tema Axelis jugándose solo. */
+    private static void juego(com.axeliscore.juego.client.Minijuego m, String nombre, String ayuda) {
+        Screens.close();
+        m.tema(com.axeliscore.ui.Theme.AXELIS);
+        m.nombre(Component.literal(nombre));
+        m.ayuda(Component.literal(ayuda));
+        m.demo(true);
+        com.axeliscore.juego.client.Minijuego.abrir(m);
     }
 }

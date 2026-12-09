@@ -381,9 +381,30 @@ public final class CombateHud {
         int n = l.size(), sz = 16, gap = 4;
         int x0 = w / 2 - (n * sz + (n - 1) * gap) / 2, y = h - 66;
         long now = com.axeliscore.plat.Reloj.ms();
+        boolean ax = com.axeliscore.AxelisCore.hayEstiloAxelis();
         for (int i = 0; i < n; i++) {
             EstadosCliente.Visto v = l.get(i);
             int x = x0 + i * (sz + gap);
+            if (ax) {
+                // estilo Axelis: una ficha de cristal con línea fina, el tiempo que queda como una raya de su color y los segundos
+                // en letra Fina con contorno
+                int c = 0xFF000000 | v.estado.color;
+                g.fill(x - 2, y - 2, x + sz + 2, y + sz + 2, Ui.alpha(com.axeliscore.ui.Axelis.TINTA, 0.72F));
+                com.axeliscore.ui.Axelis.marco(g, x - 2, y - 2, sz + 4, sz + 4, Ui.alpha(com.axeliscore.ui.Axelis.BLANCO, 0.45F));
+                g.fill(x - 1, y + sz, x - 1 + Math.round((sz + 2) * v.frac()), y + sz + 1, c);
+                icono(g, v.estado, x, y, sz, v.frac() < 0.2F ? 0.5F + 0.5F * (float) Math.abs(Math.sin(now / 120.0)) : 1F);
+                net.minecraft.network.chat.Component t = com.axeliscore.ui.Axelis.fina(Math.max(1, Math.round(v.resta() / 20F)) + "s");
+                g.push();
+                g.translate(x + sz / 2F, y + sz + 5, 0);
+                g.scale(0.75F, 0.75F, 1);
+                com.axeliscore.ui.Axelis.contorno(g, t, -Ui.font().width(t) / 2, 0, com.axeliscore.ui.Axelis.BLANCO, 1F);
+                g.pop();
+                if (v.nivel > 1) {
+                    net.minecraft.network.chat.Component nv = com.axeliscore.ui.Axelis.fina(String.valueOf(v.nivel));
+                    com.axeliscore.ui.Axelis.contorno(g, nv, x + sz - 3, y - 4, com.axeliscore.ui.Axelis.ORO, 1F);
+                }
+                continue;
+            }
             g.fill(x - 2, y - 2, x + sz + 2, y + sz + 2, 0x900B0D12);
             int c = 0xFF000000 | v.estado.color;
             g.fill(x - 2, y + sz + 1, x - 2 + Math.round((sz + 4) * v.frac()), y + sz + 2, c);

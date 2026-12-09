@@ -278,6 +278,15 @@ public abstract class Minijuego extends CoreScreen {
         g.push();
         g.translate(cx, cy, 0);
         g.scale(escala, escala, 1);
+        if (com.axeliscore.ui.Axelis.activo()) {
+            // estilo Axelis: tecla de cristal con línea fina, del color que pida el juego
+            int tw = com.axeliscore.ui.Axelis.ancho(s) + 8;
+            g.fill(-tw / 2, -7, tw / 2, 7, Ui.alpha(com.axeliscore.ui.Axelis.TINTA, 0.85F));
+            com.axeliscore.ui.Axelis.marco(g, -tw / 2, -7, tw, 14, color | 0xFF000000);
+            com.axeliscore.ui.Axelis.texto(g, s, -com.axeliscore.ui.Axelis.ancho(s) / 2, -3, color | 0xFF000000);
+            g.pop();
+            return;
+        }
         Ui.round(g, -w / 2 - 1, -8, w + 2, 16, 0xFF000000);
         Ui.round(g, -w / 2, -7, w, 14, color);
         g.fill(-w / 2 + 1, -6, w / 2 - 1, -5, 0x55FFFFFF);
@@ -295,6 +304,21 @@ public abstract class Minijuego extends CoreScreen {
 
     @Override
     protected void draw(G g, int mx, int my, float pt) {
+        // estilo Axelis (tema(Theme.AXELIS)): mientras se dibuja, todo el texto sale con las letras propias
+        boolean ax = tema != null && tema.axelis;
+        if (ax) {
+            com.axeliscore.ui.Axelis.entrar();
+        }
+        try {
+            dibujar(g, ax);
+        } finally {
+            if (ax) {
+                com.axeliscore.ui.Axelis.salir();
+            }
+        }
+    }
+
+    private void dibujar(G g, boolean ax) {
         long ahora = System.currentTimeMillis();
         if (inicio == 0) {
             inicio = ahora;
@@ -322,24 +346,41 @@ public abstract class Minijuego extends CoreScreen {
             g.renderItem(icono, px + 6, py + 6);
             hx = px + 26;
         }
-        g.drawString(Ui.font(), nombre, hx, py + 9, tema.title, true);
+        if (ax) {
+            com.axeliscore.ui.Axelis.negra(g, nombre.getString(), hx, py + 7, tema.title);
+        } else {
+            g.drawString(Ui.font(), nombre, hx, py + 9, tema.title, true);
+        }
         if (racha >= 2) {
             String r = Component.translatable("axelis_core.juego.racha_corta", racha).getString();
             g.drawString(Ui.font(), r, px + pw - 10 - Ui.font().width(r), py + 9, Ui.mix(tema.accent, 0xFFFFFFFF,
                     0.3F + 0.3F * (float) Math.sin(ahora / 120.0)), true);
         }
         int bx0 = px + 8, bx1 = px + pw - 8;
-        g.fill(bx0, py + 20, bx1, py + 22, 0x66000000);
-        g.fill(bx0, py + 20, bx0 + (int) ((bx1 - bx0) * Math.max(0, Math.min(1, avance()))), py + 22, tema.accent);
+        int bx = bx0 + (int) ((bx1 - bx0) * Math.max(0, Math.min(1, avance())));
+        if (ax) {
+            // el avance: una línea fina y un diamante que la recorre
+            g.fill(bx0, py + 21, bx1, py + 22, Ui.alpha(com.axeliscore.ui.Axelis.BLANCO, 0.25F));
+            g.fill(bx0, py + 21, bx, py + 22, com.axeliscore.ui.Axelis.ORO);
+            com.axeliscore.ui.Axelis.diamante(g, bx, py + 21, 2, com.axeliscore.ui.Axelis.ORO, 1F);
+        } else {
+            g.fill(bx0, py + 20, bx1, py + 22, 0x66000000);
+            g.fill(bx0, py + 20, bx, py + 22, tema.accent);
+        }
         dibujarJuego(g, t, px + 8, py + 26, pw - 16, ph - 32);
         g.pop();
         // ayuda debajo (en compacto, arriba del panel y solo al empezar), partida en renglones si no cabe
         if (!ayuda.getString().isEmpty() && (!compacto || t < 2.5F)) {
-            var lineas = Ui.font().split(ayuda, Math.min(width - 16, Math.max(pw + 80, 320)));
+            var lineas = Ui.font().split(ax ? com.axeliscore.ui.Axelis.fina(ayuda) : ayuda, Math.min(width - 16, Math.max(pw + 80, 320)));
             int ly = compacto ? py - 4 - lineas.size() * 10 + dy : py + ph + 6 + dy;
             int a = compacto ? (int) (0xCC * Math.max(0, Math.min(1, (2.5F - t) / 0.6F))) : 0xCC;
             if (a > 4) {
                 for (var l : lineas) {
+                    if (ax) {
+                        // va sobre el mundo: una franja oscura detrás para que se lea
+                        int lw = Ui.font().width(l);
+                        g.fill((width - lw) / 2 - 4, ly - 1, (width + lw) / 2 + 4, ly + 9, Ui.alpha(com.axeliscore.ui.Axelis.TINTA, 0.55F * a / 204F));
+                    }
                     g.drawString(Ui.font(), l, (width - Ui.font().width(l)) / 2, ly, (a << 24) | 0xFFFFFF, true);
                     ly += 10;
                 }
@@ -377,7 +418,14 @@ public abstract class Minijuego extends CoreScreen {
         if (resultado != null) {
             float e = (ahora - resultadoEn) / 1000F;
             int cx = width / 2, cy = py - 30;
-            g.fill(px, cy - 16, px + pw, cy + 18, Ui.alpha(0xFF000000, Math.min(0.6F, e * 2)));
+            float fa = Math.min(1F, e * 3);
+            if (ax) {
+                g.fill(px, cy - 16, px + pw, cy + 18, Ui.alpha(com.axeliscore.ui.Axelis.TINTA, 0.72F * fa));
+                com.axeliscore.ui.Axelis.guia(g, px, px + pw, cy - 16, fa, true);
+                com.axeliscore.ui.Axelis.guia(g, px, px + pw, cy + 18, fa, true);
+            } else {
+                g.fill(px, cy - 16, px + pw, cy + 18, Ui.alpha(0xFF000000, Math.min(0.6F, e * 2)));
+            }
             for (int i = 0; i < 5; i++) {
                 float ei = (e - i * 0.12F) / 0.25F;
                 if (ei <= 0) {
@@ -385,7 +433,17 @@ public abstract class Minijuego extends CoreScreen {
                 }
                 boolean llena = i < resultado.estrellas();
                 float s = 1.8F * Ui.pop(Math.min(1, ei));
-                grande(g, "★", cx + (i - 2) * 22, cy - 4, llena ? 0xFFFFD35A : 0xFF4A4A4A, s, 1);
+                if (ax) {
+                    // la calificación en diamantes: dorado el ganado, hueco el que faltó
+                    int r = Math.round(5 * Ui.pop(Math.min(1, ei)));
+                    if (llena) {
+                        com.axeliscore.ui.Axelis.diamante(g, cx + (i - 2) * 22, cy - 4, r, com.axeliscore.ui.Axelis.ORO, 1F);
+                    } else {
+                        com.axeliscore.ui.Axelis.diamanteHueco(g, cx + (i - 2) * 22, cy - 4, r, com.axeliscore.ui.Axelis.GRIS, 1F);
+                    }
+                } else {
+                    grande(g, "★", cx + (i - 2) * 22, cy - 4, llena ? 0xFFFFD35A : 0xFF4A4A4A, s, 1);
+                }
             }
             String q = Component.translatable("axelis_core.juego.estrellas." + resultado.estrellas()).getString();
             if (e > 0.7F) {
@@ -405,6 +463,14 @@ public abstract class Minijuego extends CoreScreen {
         }
         g.push();
         g.translate(cx, cy, 0);
+        if (com.axeliscore.ui.Axelis.activo()) {
+            // estilo Axelis: letra Negra con contorno (es más gruesa: un poco más chica)
+            g.scale(escala * 0.8F, escala * 0.8F, 1);
+            Component c = com.axeliscore.ui.Axelis.negra(s);
+            com.axeliscore.ui.Axelis.contorno(g, c, -Ui.font().width(c) / 2, -5, color | 0xFF000000, Math.min(1, alfa));
+            g.pop();
+            return;
+        }
         g.scale(escala, escala, 1);
         int w = Ui.font().width(s);
         g.drawString(Ui.font(), s, -w / 2, -4, Ui.alpha(color, Math.min(1, alfa)), true);
