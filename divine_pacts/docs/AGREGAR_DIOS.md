@@ -3,9 +3,9 @@
 Guía para quien continúe el mod (persona u otro modelo). Un dios nuevo son **cuatro pasos** y ninguno necesita eventos de Forge ni
 código distinto por versión. Antes de empezar: leer `axelis_core/docs/RECETAS.md`. El mod vive en la rama `core-2.0`.
 
-**Estado: 20 de 25 dioses.** Hechos: Poseidón, Thor, Anubis, Quetzalcóatl, Lithara, Zeus, Hades, Odín, Ra, Nivara, Atenea, Ares,
-Hermes, Loki, Hela y los inventados Morvek (hongos), Zumbra (enjambre), Oor (abismo), Resonna (eco) y Aevum (tiempo).
-**Faltan** 5 inventados (ideas: máquinas, espejos, sangre, vacío, magma).
+**Estado: 25 de 25 dioses (completo).** Poseidón, Thor, Anubis, Quetzalcóatl, Lithara, Zeus, Hades, Odín, Ra, Nivara, Atenea,
+Ares, Hermes, Loki, Hela y los inventados Morvek (hongos), Zumbra (enjambre), Oor (abismo), Resonna (eco), Aevum (tiempo), Ferrox
+(máquinas), Mirelle (espejos), Sangrel (sangre), Nulo (vacío) e Ignar (magma). Esta guía queda para agregar más después.
 
 ## Lo que Axelis quiere (no cambiar sin preguntarle)
 - Cada dios: **un don, un poder (tecla V), una carga** y cosas que **le agradan y le ofenden**. La marca del cuerpo va **de menos a
@@ -40,6 +40,10 @@ Piezas listas (todas iguales en 1.20.1 y 26.3):
   juego ("sculk_soul", "squid_ink", "note"...). Si el nombre no existe no sale nada y no avisa: revisar que esté bien escrito.
 - **Marcas** (`herramientas/marcas.py`): `faro` (luz que también se ve en la estatua), `seta`, `aro8` (anillo redondo), `aro_v`
   (marco de pie), `brazo_curvo` (tentáculos), además de `capa`, `faldellin`, `ala_hombro` y `punta_arma`.
+- **Sin ganchos de daño**: lo que depende de pegar o recibir golpes se hace cada segundo con las estadísticas
+  (`Pactos.subio(p, e, Stats.DAMAGE_DEALT)` y `DAMAGE_TAKEN`, en décimas de punto de vida) y `p.getLastHurtByMob()`: así curan
+  Sangrel (al pegar) y devuelve daño Mirelle.
+- **Cosas que duran unos segundos en el mundo** (el doble de Mirelle): mapa `DOBLES` + `limpieza()`, que `Pactos.tick` llama cada segundo.
 - **Vida máxima del pacto**: `.vida(14)` al final del `new Dios(...)` (20 = normal; Hermes 14, Hela 16).
 - **Compañeros** (su equipo, o todos si nadie tiene equipo): `companeros(p, radio)`. **Mover a alguien de lugar**: con el comando
   `execute as <uuid> at @s run tp @s x y z` (ver `trueque`).

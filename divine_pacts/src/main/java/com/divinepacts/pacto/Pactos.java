@@ -194,6 +194,7 @@ public final class Pactos {
         if (++reloj % 20 != 0) {
             return;
         }
+        Dioses.limpieza();
         for (ServerPlayer p : s.getPlayerList().getPlayers()) {
             Dios d = dios(p);
             if (d == null || p.isSpectator() || !p.isAlive()) {

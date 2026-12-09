@@ -1011,12 +1011,7 @@ def aevum(n):
         return lambda face, x, y, w, h: arena if y >= h * (1 - lleno) else vidrio
 
     def engrane(hueso, x, y, z, lado, fondo=0.4):
-        d = lado / 3
-        m.caja(hueso, [x - lado / 2, y - lado / 2, z], [lado, lado, fondo], metal(bronce))
-        for o, t in (([x - d / 2, y + lado / 2, z], [d, d * 0.8, fondo]), ([x - d / 2, y - lado / 2 - d * 0.8, z], [d, d * 0.8, fondo]),
-                     ([x - lado / 2 - d * 0.8, y - d / 2, z], [d * 0.8, d, fondo]), ([x + lado / 2, y - d / 2, z], [d * 0.8, d, fondo])):
-            m.caja(hueso, o, t, metal(bronce))
-        m.caja(hueso, [x - d / 2, y - d / 2, z - 0.12], [d, d, fondo + 0.24], liso(bronce2))
+        engrane_m(m, hueso, x, y, z, lado, bronce, bronce2, fondo)
     # 1: arena en las manos y un reloj de bolsillo colgado del cinto
     m.par('right_arm', [-8.2, 12, -2.2], [4.4, 4.2, 4.4], granos)
     m.par('right_arm', [-8.15, 16.2, -2.15], [4.3, 0.8, 4.3], lambda face, x, y, w, h: arena if x % 2 == 0 else arena2)
@@ -1057,8 +1052,265 @@ def aevum(n):
     m.guardar()
 
 
+# ============================================================================================== Ferrox (máquinas)
+def engrane_m(m, hueso, x, y, z, lado, color, centro, fondo=0.4):
+    """Un engrane de frente: cuadro con cuatro dientes y su eje."""
+    d = lado / 3
+    m.caja(hueso, [x - lado / 2, y - lado / 2, z], [lado, lado, fondo], metal(color))
+    for o, t in (([x - d / 2, y + lado / 2, z], [d, d * 0.8, fondo]), ([x - d / 2, y - lado / 2 - d * 0.8, z], [d, d * 0.8, fondo]),
+                 ([x - lado / 2 - d * 0.8, y - d / 2, z], [d * 0.8, d, fondo]), ([x + lado / 2, y - d / 2, z], [d * 0.8, d, fondo])):
+        m.caja(hueso, o, t, metal(color))
+    m.caja(hueso, [x - d / 2, y - d / 2, z - 0.12], [d, d, fondo + 0.24], liso(centro))
+
+
+def ferrox(n):
+    m = Marca('ferrox', n)
+    acero, acero2, oxido, laton, rojo, negro, brasa = (186, 196, 208), (96, 104, 118), (176, 98, 52), (204, 160, 80), (255, 70, 50), (30, 30, 36), (255, 150, 40)
+    base = metal(acero)
+
+    def placa(face, x, y, w, h):
+        if x in (0, w - 1) and y % 3 == 1:
+            return acero2
+        if (x * 5 + y * 7) % 13 == 0:
+            return oxido
+        return base(face, x, y, w, h)
+    # 1: el antebrazo y la mano derecha de metal, con su tornillo
+    m.caja('right_arm', [-8.25, 12, -2.25], [4.5, 6.2, 4.5], placa)
+    m.caja('right_arm', [-8.35, 12.0, -2.35], [4.7, 1.0, 4.7], metal(acero2, 0.2))
+    m.caja('right_arm', [-8.55, 16.4, -1.0], [0.4, 1.8, 2.0], metal(laton))
+    if n >= 2:
+        # 2: el brazo entero mecánico (junta en el hombro y pistón), cinturón de metal, engrane y dos tubos de escape en la espalda
+        m.caja('right_arm', [-8.25, 18.4, -2.25], [4.5, 5.6, 4.5], placa)
+        m.caja('right_arm', [-8.9, 21.2, -2.9], [5.2, 3.6, 5.8], metal(acero2, 0.25))
+        m.caja('right_arm', [-9.25, 22.0, -1.2], [0.5, 2.2, 2.4], metal(laton))
+        m.caja('right_arm', [-8.75, 13.5, 0.7], [0.6, 7.6, 0.9], metal(laton))
+        m.caja('right_arm', [-8.85, 15.6, 0.6], [0.8, 2.2, 1.1], metal(acero2))
+        m.caja('body', [-4.25, 12, -2.25], [8.5, 1.6, 4.5], metal(acero2, 0.25))
+        m.caja('body', [-1.0, 11.8, -2.5], [2.0, 2.0, 0.4], metal(laton))
+        for x in (-6.4, 5.2):
+            m.caja('body', [x, 16.5, 2.1], [1.2, 12.5, 1.2], metal(laton, 0.25))
+            m.caja('body', [x - 0.2, 28.8, 1.9], [1.6, 0.9, 1.6], metal(oxido, 0.2))
+            m.caja('body', [x - 0.15, 20.0, 1.95], [1.5, 0.6, 1.5], metal(acero2, 0.2))
+        m.caja('body', [-5.4, 17.4, 2.3], [10.8, 0.8, 0.8], metal(acero2, 0.25))
+        m.caja('right_arm', [-8.3, 18.2, -2.3], [4.6, 0.7, 4.6], metal(laton))
+        m.caja('right_arm', [-7.2, 12.4, -2.4], [0.4, 5.6, 0.2], liso(rojo))
+        engrane_m(m, 'body', 0, 17, 2.1, 3.0, acero, acero2)
+    if n >= 3:
+        # 3: media cara de metal con el ojo de linterna, el horno del pecho encendido, lumbre en los escapes y la antena
+        m.caja('head', [-4.3, 24.0, -4.3], [4.4, 8.2, 0.5], placa)
+        m.caja('head', [-4.3, 24.0, -3.8], [0.5, 8.2, 4.2], placa)
+        m.caja('head', [-4.3, 31.9, -4.3], [4.4, 0.4, 4.7], placa)
+        m.caja('head', [-3.9, 26.1, -4.55], [2.9, 2.9, 0.3], metal(laton))
+        faro(m, 'head', [-3.4, 26.6, -4.7], [1.9, 1.9, 0.25], rojo)
+        m.caja('head', [-0.5, 24.6, -4.45], [0.6, 0.6, 0.3], liso(acero2))
+        m.caja('head', [-0.5, 30.6, -4.45], [0.6, 0.6, 0.3], liso(acero2))
+        m.caja('head', [-3.2, 32.2, 1.0], [0.3, 3.0, 0.3], liso(acero2))
+        faro(m, 'head', [-3.45, 35.2, 0.75], [0.8, 0.8, 0.8], rojo)
+        m.caja('body', [-2.7, 16.4, -2.75], [5.4, 5.4, 0.5], metal(acero2, 0.25))
+        faro(m, 'body', [-2.0, 17.1, -2.9], [4.0, 4.0, 0.25], brasa)
+        for x in (-1.3, -0.2, 0.9):
+            m.caja('body', [x, 17.1, -3.0], [0.4, 4.0, 0.15], liso(negro))
+        for x in (-6.4, 5.2):
+            punta_arma(m, 'body', x + 0.6, 29.7, 2.7, 1.0, 2.8, rojo, brasa, (255, 236, 190), luz=True)
+        m.caja('left_arm', [3.75, 12, -2.25], [4.5, 3.4, 4.5], placa)
+    m.guardar()
+
+
+# ============================================================================================== Mirelle (espejos)
+def mirelle(n):
+    m = Marca('mirelle', n)
+    plata, claro, azul, lila, marco, luz = (206, 220, 236), (246, 250, 255), (150, 186, 226), (200, 160, 255), (84, 66, 128), (236, 220, 255)
+
+    def espejo(face, x, y, w, h):
+        if (x + y) % 5 == 0:
+            return claro
+        return mix(plata, azul, y / max(1, h - 1))
+
+    def esquirla(hueso, x, y, z, ancho, alto, ang=0, brilla=False):
+        f = m.luz if brilla else m.caja
+        piv = [x, y, z]
+        f(hueso, [x - ancho / 2, y, z - 0.15], [ancho, alto * 0.55, 0.3], espejo, [0, 0, ang], piv)
+        f(hueso, [x - ancho * 0.3, y + alto * 0.55, z - 0.15], [ancho * 0.6, alto * 0.3, 0.3], espejo, [0, 0, ang], piv)
+        f(hueso, [x - ancho * 0.12, y + alto * 0.85, z - 0.15], [ancho * 0.24, alto * 0.15, 0.3], espejo, [0, 0, ang], piv)
+    # 1: esquirlas de espejo en la mejilla, el hombro y el brazo, y un espejo de mano colgado del cinto
+    m.caja('head', [-3.9, 25.0, -4.15], [1.5, 1.1, 0.2], espejo)
+    m.caja('head', [-2.8, 24.1, -4.15], [0.9, 0.9, 0.2], espejo)
+    esquirla('left_arm', 6.2, 24, 0.2, 1.7, 3.2, -14)
+    esquirla('left_arm', 4.9, 24, -0.9, 1.2, 2.0, 10)
+    m.caja('right_arm', [-8.25, 14.0, -1.4], [0.25, 3.4, 2.4], espejo)
+    m.caja('right_arm', [-8.25, 18.6, -0.4], [0.25, 1.8, 1.4], espejo)
+    m.caja('body', [-4.25, 12.6, -2.3], [8.5, 0.5, 4.6], liso(lila))
+    m.caja('body', [2.2, 9.4, -2.5], [0.5, 2.4, 0.4], liso(marco))
+    m.caja('body', [1.2, 11.6, -2.6], [2.5, 2.9, 0.5], metal(marco, 0.2))
+    m.caja('body', [1.5, 11.9, -2.75], [1.9, 2.3, 0.2], espejo)
+    if n >= 2:
+        # 2: tiara de esquirlas, hombrera de espejo, el broche del pecho y fragmentos flotando alrededor
+        m.caja('head', [-4.2, 30.4, -4.3], [8.4, 0.9, 0.4], metal(marco, 0.2))
+        m.par('head', [-4.3, 30.4, -4.3], [0.4, 0.9, 5.0], metal(marco, 0.2))
+        for x, alto in ((-3.0, 2.0), (-1.5, 2.6), (0, 3.6), (1.5, 2.6), (3.0, 2.0)):
+            esquirla('head', x, 31.2, -4.1, 1.2, alto)
+        m.caja('left_arm', [3.6, 21.6, -2.7], [5.0, 3.2, 5.4], espejo)
+        m.caja('left_arm', [3.5, 21.3, -2.8], [5.2, 0.5, 5.6], metal(marco, 0.2))
+        m.caja('body', [-1.6, 18.4, -2.5], [3.2, 3.2, 0.3], metal(marco, 0.2), rot=[0, 0, 45], piv=[0, 20, -2.35])
+        m.caja('body', [-1.1, 18.9, -2.65], [2.2, 2.2, 0.3], espejo, rot=[0, 0, 45], piv=[0, 20, -2.5])
+        esquirla('body', -8.2, 26.4, 1.5, 1.7, 3.4, 22)
+        esquirla('body', 8.6, 28.2, 0.5, 1.4, 2.8, -26)
+        esquirla('body', -10.0, 19.5, 0.5, 1.3, 2.6, 40)
+        esquirla('body', 10.2, 21.5, 1.5, 1.5, 3.0, -12)
+    if n >= 3:
+        # 3: la cara de espejo, el gran espejo en rombo a la espalda y más fragmentos, estos de luz
+        m.caja('head', [-4.25, 24, -4.45], [8.5, 6.6, 0.45], espejo)
+        m.caja('head', [-0.15, 24, -4.55], [0.2, 4.2, 0.12], liso(marco), rot=[0, 0, 24], piv=[0, 26, -4.5])
+        m.caja('head', [1.2, 26.5, -4.55], [0.2, 3.2, 0.12], liso(marco), rot=[0, 0, -38], piv=[1.3, 28, -4.5])
+        m.luz('head', [-3.4, 28.6, -4.6], [2.6, 0.4, 0.12], liso(luz), [0, 0, -40], [-2.1, 28.8, -4.5])
+        aro_v(m, 'body', (0, 23, 3.2), 6.6, 1.0, metal(lila, 0.35), fondo=0.6, rot=[0, 0, 45])
+        m.caja('body', [-5.6, 17.4, 3.35], [11.2, 11.2, 0.3], espejo, rot=[0, 0, 45], piv=[0, 23, 3.5])
+        for x, y in ((-0.5, 32.0), (-0.5, 13.2), (-9.6, 22.5), (8.6, 22.5)):
+            faro(m, 'body', [x, y, 3.1], [1.0, 1.0, 0.9], luz)
+        esquirla('body', -11.6, 27.5, -0.5, 1.2, 2.4, 30, brilla=True)
+        esquirla('body', 11.8, 25.5, -0.8, 1.1, 2.2, -34, brilla=True)
+        esquirla('body', -7.0, 31.5, 2.0, 1.0, 2.0, 12, brilla=True)
+        esquirla('body', 7.2, 32.2, 2.0, 1.0, 2.0, -16, brilla=True)
+    m.guardar()
+
+
+# ============================================================================================== Sangrel (sangre)
+def sangrel(n):
+    m = Marca('sangrel', n)
+    sangre, oscuro, vivo, palido, luz = (150, 16, 32), (86, 8, 20), (222, 40, 60), (232, 216, 216), (255, 70, 90)
+
+    def gotea(face, x, y, w, h):
+        return mix(vivo, oscuro, y / max(1, h - 1))
+    # 1: las venas marcadas en brazos y cuello y una lágrima de sangre
+    for o, t in (([-6.6, 12.6, -2.15], [0.4, 9.0, 0.2]), ([-7.6, 16.0, -2.15], [1.0, 0.4, 0.2]), ([-7.6, 13.4, -2.15], [0.4, 2.6, 0.2]),
+                 ([-6.2, 19.0, -2.15], [1.2, 0.4, 0.2]), ([-5.4, 19.0, -2.15], [0.4, 3.0, 0.2])):
+        m.par('right_arm', o, t, liso(sangre))
+    for o, t in (([-1.9, 22.2, -2.15], [0.4, 1.8, 0.2]), ([1.3, 21.4, -2.15], [0.4, 2.6, 0.2]), ([-0.2, 20.6, -2.15], [0.4, 1.6, 0.2])):
+        m.caja('body', o, t, liso(sangre))
+    m.caja('head', [-2.5, 24.1, -4.12], [0.4, 2.8, 0.15], liso(vivo))
+    m.caja('head', [1.9, 25.4, -4.12], [0.4, 1.5, 0.15], liso(vivo))
+    if n >= 2:
+        # 2: ojos rojos, colmillos, el corazón a la vista con sus venas y espinas de sangre cuajada en los hombros
+        faro(m, 'head', [-3.2, 27, -4.15], [1.8, 0.9, 0.2], luz)
+        faro(m, 'head', [1.4, 27, -4.15], [1.8, 0.9, 0.2], luz)
+        m.caja('head', [-1.5, 24.2, -4.25], [0.5, 1.1, 0.3], liso(palido))
+        m.caja('head', [1.0, 24.2, -4.25], [0.5, 1.1, 0.3], liso(palido))
+        m.caja('body', [-1.7, 17.4, -2.6], [3.4, 2.8, 0.45], bisel(sangre, 0.25))
+        m.caja('body', [-2.0, 20.0, -2.6], [1.7, 1.1, 0.45], bisel(sangre, 0.25))
+        m.caja('body', [0.3, 20.0, -2.6], [1.7, 1.1, 0.45], bisel(sangre, 0.25))
+        m.caja('body', [-0.8, 16.4, -2.6], [1.6, 1.0, 0.45], liso(oscuro))
+        faro(m, 'body', [-0.7, 18.0, -2.8], [1.4, 1.6, 0.2], luz)
+        for o, t in (([1.7, 19.0, -2.45], [2.5, 0.4, 0.2]), ([-4.2, 18.2, -2.45], [2.5, 0.4, 0.2]), ([-0.2, 12.8, -2.45], [0.4, 3.6, 0.2]),
+                     ([2.6, 15.0, -2.45], [0.4, 4.0, 0.2]), ([-3.0, 14.4, -2.45], [0.4, 3.8, 0.2])):
+            m.caja('body', o, t, liso(sangre))
+        punta_arma(m, 'right_arm', -6.0, 24, 0.2, 1.5, 3.8, oscuro, sangre, vivo, rot=[0, 0, -12], espejo=True)
+        punta_arma(m, 'right_arm', -7.5, 23.6, -1.2, 1.0, 2.6, oscuro, sangre, vivo, rot=[0, 0, -30], espejo=True)
+        punta_arma(m, 'right_arm', -4.9, 24, 1.2, 0.9, 2.0, oscuro, sangre, vivo, espejo=True)
+    if n >= 3:
+        # 3: alas de sangre que gotean y la corona de espinas
+        piv, rot = [-1.5, 21, 2.8], [0, 0, 36]
+        m.par('body', [-13.0, 20.4, 2.5], [11.5, 1.3, 0.6], bisel(oscuro, 0.3), rot=rot, piv=piv)
+        for x, largo in ((-3.6, 5.0), (-5.6, 7.6), (-7.6, 6.2), (-9.6, 8.8), (-11.6, 6.4), (-13.0, 3.6)):
+            m.par('body', [x, 20.5 - largo, 2.65], [2.0 if x > -13 else 1.4, largo, 0.3], gotea, rot=rot, piv=piv)
+        piv2, rot2 = [-1.5, 17.5, 3.1], [0, 0, 4]
+        m.par('body', [-10.5, 17.0, 2.9], [9.0, 1.1, 0.5], bisel(oscuro, 0.3), rot=rot2, piv=piv2)
+        for x, largo in ((-3.6, 3.6), (-5.4, 5.4), (-7.2, 4.4), (-9.0, 6.0), (-10.5, 3.2)):
+            m.par('body', [x, 17.1 - largo, 3.0], [1.8 if x > -10 else 1.5, largo, 0.3], gotea, rot=rot2, piv=piv2)
+        for x, z, alto in ((-3.2, -3.4, 2.2), (-1.1, -3.6, 3.0), (1.1, -3.6, 3.0), (3.2, -3.4, 2.2), (-3.5, 0, 2.6), (3.5, 0, 2.6), (-2.0, 3.4, 2.0),
+                           (2.0, 3.4, 2.0)):
+            punta_arma(m, 'head', x, 31.8, z, 0.9, alto, oscuro, sangre, vivo)
+        m.caja('head', [-4.3, 31.2, -4.3], [8.6, 0.8, 8.6], liso(oscuro))
+        for o, t in (([-4.35, 28.6, -1.4], [0.2, 2.6, 0.5]), ([4.15, 29.4, 1.0], [0.2, 1.8, 0.5]), ([-1.2, 29.0, -4.4], [0.5, 2.2, 0.2]),
+                     ([2.6, 29.8, -4.4], [0.5, 1.4, 0.2])):
+            m.caja('head', o, t, liso(vivo))
+    m.guardar()
+
+
+# ============================================================================================== Nulo (vacío)
+def nulo(n):
+    m = Marca('nulo', n)
+    vacio, morado, estrella, luz, ojos = (12, 10, 24), (52, 22, 96), (240, 236, 255), (206, 110, 255), (240, 214, 255)
+
+    def noche(face, x, y, w, h):
+        if (x * 7 + y * 13) % 23 == 0:
+            return estrella
+        if (x * 5 + y * 3) % 17 == 0:
+            return (150, 110, 230)
+        return mix(vacio, morado, 0.6 * y / max(1, h - 1))
+    # 1: manos de vacío y motas moradas flotando alrededor
+    m.par('right_arm', [-8.2, 12, -2.2], [4.4, 3.6, 4.4], noche)
+    for x, y, z, t in ((-9.8, 20, -1, 0.7), (-10.4, 26, 1, 0.5), (9.9, 23, 0.5, 0.6), (9.2, 28.5, -1, 0.5), (-6.8, 31, 2.5, 0.5), (6.5, 17, 2.8, 0.6)):
+        faro(m, 'body', [x, y, z], [t, t, t], luz)
+    if n >= 2:
+        # 2: piel de noche estrellada en brazos, torso y piernas, y pedazos de vacío flotando sobre los hombros
+        m.par('right_arm', [-8.2, 15.6, -2.2], [4.4, 8.6, 4.4], noche)
+        m.caja('body', [-4.2, 12, -2.2], [8.4, 12.2, 4.4], noche)
+        m.par('right_leg', [-4.15, 0, -2.15], [4.2, 5.4, 4.3], noche)
+        m.caja('body', [-8.8, 26.6, -0.9], [1.8, 1.8, 1.8], noche, rot=[20, 30, 45], piv=[-7.9, 27.5, 0])
+        m.caja('body', [7.2, 27.8, -0.4], [1.4, 1.4, 1.4], noche, rot=[40, 10, 30], piv=[7.9, 28.5, 0.3])
+        m.caja('body', [-7.0, 30.2, 1.2], [1.0, 1.0, 1.0], noche, rot=[10, 45, 20], piv=[-6.5, 30.7, 1.7])
+    if n >= 3:
+        # 3: sin cara: la cabeza es vacío con dos rendijas de luz; un aro roto de pedazos sobre ella y la capa hecha jirones
+        import math
+        m.caja('head', [-4.3, 23.8, -4.3], [8.6, 8.6, 8.6], noche)
+        faro(m, 'head', [-2.9, 26.0, -4.45], [1.0, 2.8, 0.2], ojos)
+        faro(m, 'head', [1.9, 26.0, -4.45], [1.0, 2.8, 0.2], ojos)
+        for k in range(7):
+            a = math.radians(k * 51.4 + 12)
+            x, z, t = 6.4 * math.cos(a), 6.4 * math.sin(a), (1.5, 0.9, 1.2)[k % 3]
+            y = 33.2 + (k % 2) * 0.9
+            m.caja('head', [x - t / 2, y, z - t / 2], [t, t, t], noche, rot=[k * 17, k * 40, 45], piv=[x, y + t / 2, z])
+            if k % 2 == 0:
+                m.luz('head', [x * 0.82 - 0.25, y + 1.4, z * 0.82 - 0.25], [0.5, 0.5, 0.5], liso(luz))
+        capa(m, (44, 20, 86), vacio, tiras=(19, 13, 21, 11, 18, 15))
+    m.guardar()
+
+
+# ============================================================================================== Ignar (magma)
+def ignar(n):
+    m = Marca('ignar', n)
+    roca, roca2, naranja, amarillo, rojo = (60, 46, 46), (36, 28, 30), (255, 122, 24), (255, 212, 84), (206, 52, 20)
+
+    def grietas(face, x, y, w, h):
+        if (x * 3 + y * 5) % 11 == 0 or (x + y * 2) % 9 == 0:
+            return naranja if (x + y) % 2 == 0 else rojo
+        return roca if (x * 7 + y) % 5 else roca2
+    # 1: brasas en el pelo y chispas en los hombros
+    m.caja('head', [-3.2, 31.9, -3.2], [6.4, 0.35, 6.4], liso(roca2))
+    for x, z, alto in ((-2.2, -1.6, 1.6), (0.5, 0.9, 2.3), (2.2, -2.0, 1.4), (-0.8, -2.8, 1.2)):
+        punta_arma(m, 'head', x, 32.1, z, 1.1, alto, rojo, naranja, amarillo, luz=True)
+    m.par('right_arm', [-7.0, 24, -1.2], [1.0, 0.5, 1.0], liso(naranja), luz=True)
+    m.par('right_arm', [-5.4, 24, 0.6], [0.7, 0.4, 0.7], liso(amarillo), luz=True)
+    if n >= 2:
+        # 2: piel de roca caliente: antebrazos, hombros y pecho de piedra con grietas de magma que brillan
+        m.par('right_arm', [-8.25, 12, -2.25], [4.5, 6.4, 4.5], grietas)
+        m.par('right_arm', [-8.8, 21.2, -2.8], [5.0, 3.6, 5.6], grietas)
+        m.par('right_arm', [-8.4, 24.7, -1.8], [2.6, 1.3, 3.4], liso(roca2))
+        m.par('right_arm', [-8.4, 13.0, -0.3], [0.2, 4.6, 0.6], liso(naranja), luz=True)
+        m.caja('body', [-4.25, 16, -2.45], [8.5, 8.1, 0.5], grietas)
+        m.caja('body', [-4.25, 16, 1.95], [8.5, 8.1, 0.5], grietas)
+        for o, t in (([-0.3, 16.6, -2.6], [0.6, 6.6, 0.15]), ([-2.8, 20.4, -2.6], [2.6, 0.5, 0.15]), ([0.3, 18.2, -2.6], [2.8, 0.5, 0.15]),
+                     ([-3.4, 17.2, -2.6], [0.5, 3.2, 0.15])):
+            m.luz('body', o, t, liso(naranja))
+        faro(m, 'body', [-1.0, 20.6, -2.65], [2.0, 2.0, 0.2], amarillo)
+    if n >= 3:
+        # 3: cuernos de magma, ceño de roca, ojos encendidos, llama entre los cuernos y picos al rojo en la espalda
+        m.par('head', [-6.8, 29.2, -1.3], [2.8, 2.4, 2.6], grietas)
+        m.par('head', [-7.6, 31.0, -1.0], [2.0, 3.6, 2.0], punta(roca, rojo), rot=[0, 0, 8], piv=[-6.6, 31, 0])
+        m.par('head', [-7.0, 34.2, -0.7], [1.4, 3.0, 1.4], punta(rojo, naranja), rot=[0, 0, 24], piv=[-6.3, 34.2, 0])
+        m.par('head', [-7.05, 35.6, -0.75], [1.5, 1.7, 1.5], liso(amarillo), rot=[0, 0, 24], piv=[-6.3, 34.2, 0], luz=True)
+        m.caja('head', [-4.35, 28.8, -4.6], [8.7, 1.5, 1.0], grietas)
+        m.par('head', [-3.2, 27, -4.15], [1.8, 0.9, 0.2], liso(amarillo), luz=True)
+        punta_arma(m, 'head', 0, 32.1, -0.4, 1.8, 3.8, rojo, naranja, amarillo, luz=True)
+        for y, largo in ((22.4, 3.4), (19.4, 4.4), (16.4, 3.6), (13.6, 2.4)):
+            m.caja('body', [-0.9, y, 2.2], [1.8, 1.8, largo * 0.6], grietas)
+            m.caja('body', [-0.5, y + 0.4, 2.2 + largo * 0.6], [1.0, 1.0, largo * 0.4], liso(naranja))
+            m.luz('body', [-0.55, y + 0.35, 2.2 + largo * 0.6], [1.1, 1.1, largo * 0.4 + 0.05], liso(naranja))
+    m.guardar()
+
+
 DIOSES = [poseidon, thor, anubis, quetzalcoatl, lithara, zeus, hades, odin, ra, nivara, atenea, ares, hermes, loki, hela,
-          morvek, zumbra, oor, resonna, aevum]
+          morvek, zumbra, oor, resonna, aevum, ferrox, mirelle, sangrel, nulo, ignar]
 
 
 def estatuas():

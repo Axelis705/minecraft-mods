@@ -59,6 +59,13 @@ public final class Dioses {
     public static final Dios RESONNA = nuevo(new Dios("resonna", 0xDDE6F5, "minecraft:echo_shard", 30, "", Dioses::resonna, Dioses::alarido));
     public static final Dios AEVUM = nuevo(new Dios("aevum", 0xF08A4B, "minecraft:clock", 45, "", Dioses::aevum, Dioses::retorno));
 
+    // quinta tanda (inventados)
+    public static final Dios FERROX = nuevo(new Dios("ferrox", 0xA9B7C4, "minecraft:piston", 20, "", Dioses::ferrox, Dioses::gancho).vida(24));
+    public static final Dios MIRELLE = nuevo(new Dios("mirelle", 0xD8B4FF, "minecraft:spyglass", 35, "", Dioses::mirelle, Dioses::doble));
+    public static final Dios SANGREL = nuevo(new Dios("sangrel", 0xC2143C, "minecraft:redstone", 30, "", Dioses::sangrel, Dioses::sacrificio));
+    public static final Dios NULO = nuevo(new Dios("nulo", 0xC23DFF, "minecraft:ender_eye", 18, "", Dioses::nulo, Dioses::paso));
+    public static final Dios IGNAR = nuevo(new Dios("ignar", 0xFF6A1A, "minecraft:magma_cream", 30, "", Dioses::ignar, Dioses::erupcion));
+
     private Dioses() {
     }
 
@@ -178,6 +185,339 @@ public final class Dioses {
     private static boolean hostil(ServerPlayer p, LivingEntity x) {
         return x instanceof net.minecraft.world.entity.monster.Enemy || x instanceof Mob m && m.getTarget() == p || p.getLastHurtByMob() == x
                 || x.getLastHurtByMob() == p;
+    }
+
+    // ------------------------------------------------------------------ Ferrox (máquinas)
+
+    /** Cuerpo de máquina: 12 corazones y, con favor, pica más rápido. Pero gasta más: el hambre le baja más rápido. */
+    private static void ferrox(ServerPlayer p, int nivel, Estado e) {
+        if (nivel >= 2) {
+            efecto(p, "haste", nivel - 2);
+        }
+        if (!p.isCreative()) {
+            p.causeFoodExhaustion(0.08F);
+        }
+        int taller = Pactos.subio(p, e, Stats.INTERACT_WITH_ANVIL) + Pactos.subio(p, e, Stats.INTERACT_WITH_FURNACE)
+                + Pactos.subio(p, e, Stats.INTERACT_WITH_BLAST_FURNACE) + Pactos.subio(p, e, Stats.INTERACT_WITH_SMITHING_TABLE)
+                + Pactos.subio(p, e, Stats.INTERACT_WITH_GRINDSTONE);
+        Pactos.gota(p, e, Math.min(3, taller) * 0.3F);
+        Pactos.gota(p, e, Pactos.subio(p, e, Stats.MOB_KILLS) * 0.4F);
+        Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
+    }
+
+    /** El gancho: el brazo mecánico se clava donde mira y lo jala hasta ahí. Si engancha a alguien, lo golpea y lo frena. */
+    private static boolean gancho(ServerPlayer p, int nivel) {
+        double dist = 16 + nivel * 6;
+        LivingEntity t = mirado(p, dist);
+        Vec3 destino;
+        if (t != null) {
+            destino = t.position().add(0, t.getBbHeight() * 0.5, 0);
+        } else {
+            HitResult h = p.pick(dist, 1F, false);
+            if (h.getType() == HitResult.Type.MISS) {
+                Plat.msg(p, net.minecraft.network.chat.Component.translatable("divine_pacts.sin_agarre"), true);
+                return false;
+            }
+            destino = h.getLocation();
+        }
+        Vec3 d = destino.subtract(p.position());
+        double largo = Math.max(0.1, d.length()), f = Math.min(3.2, 0.9 + largo * 0.13);
+        Vec3 n = d.scale(1 / largo);
+        Plat.push(p, n.x * f, n.y * f * 0.8 + 0.35, n.z * f);
+        p.resetFallDistance();
+        Plat.efecto(p, "minecraft:slow_falling", 60, 0);
+        if (t != null) {
+            golpe(p, t, 3F + nivel);
+            Plat.efecto(t, "minecraft:slowness", 50, 3);
+        }
+        for (int i = 1; i <= 12; i++) {
+            Combate.particulas(p.level(), "crit", p.getEyePosition().add(d.scale(i / 12.0)), 2, 0.05, 0.05, 0.05, 0);
+        }
+        Combate.particulas(p.level(), "electric_spark", destino, 16, 0.3, 0.3, 0.3, 0.2);
+        Combate.sonido(p.level(), p.position(), "minecraft:block.piston.extend", 1.2F, 1.3F);
+        Combate.sonido(p.level(), destino, "minecraft:block.chain.place", 1.6F, 0.7F);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ Mirelle (espejos)
+
+    /** Los dobles que hay en el mundo y cuándo se rompen (hora del mundo). */
+    private static final java.util.Map<net.minecraft.world.entity.Entity, Long> DOBLES = new java.util.HashMap<>();
+    private static final String DOBLE = "dp_doble";
+    private static final String[] PESADA = {"diamond", "netherite"};
+
+    /** Cada segundo: rompe los dobles a los que se les acabó el tiempo. */
+    static void limpieza() {
+        DOBLES.entrySet().removeIf(x -> {
+            net.minecraft.world.entity.Entity d = x.getKey();
+            if (d.isRemoved() || !d.isAlive()) {
+                return true;
+            }
+            if (d.level().getGameTime() >= x.getValue()) {
+                Combate.particulas(d.level(), "enchanted_hit", d.position().add(0, 1, 0), 30, 0.3, 0.8, 0.3, 0.2);
+                Combate.sonido(d.level(), d.position(), "minecraft:block.glass.break", 1F, 1.4F);
+                d.discard();
+                return true;
+            }
+            return false;
+        });
+    }
+
+    /**
+     * El reflejo: devuelve a quien la golpea parte del daño (30, 40 o 50 %). No aguanta la armadura pesada: con una pieza de diamante o
+     * netherita va lenta.
+     */
+    private static void mirelle(ServerPlayer p, int nivel, Estado e) {
+        int recibido = Pactos.subio(p, e, Stats.DAMAGE_TAKEN);
+        LivingEntity quien = p.getLastHurtByMob();
+        if (recibido > 0 && quien != null && quien.isAlive() && quien.distanceToSqr(p) < 144 && Combate.blanco(p, quien)) {
+            golpe(p, quien, Math.min(8F, recibido / 10F * (0.2F + nivel * 0.1F)));
+            Combate.particulas(p.level(), "enchanted_hit", quien.position().add(0, 1, 0), 12, 0.3, 0.5, 0.3, 0.2);
+            Combate.sonido(p.level(), p.position(), "minecraft:block.amethyst_block.hit", 1F, 1.6F);
+            Pactos.gota(p, e, 0.2F);
+        }
+        boolean pesada = false;
+        for (net.minecraft.world.entity.EquipmentSlot s : new net.minecraft.world.entity.EquipmentSlot[] {net.minecraft.world.entity.EquipmentSlot.HEAD,
+                net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET}) {
+            String id = Plat.itemId(p.getItemBySlot(s).getItem());
+            for (String m : PESADA) {
+                pesada |= id.contains(m);
+            }
+        }
+        if (pesada) {
+            efecto(p, "slowness", 0);
+        }
+        // dobles que quedaron de antes (se cerró el mundo con uno puesto): fuera
+        for (LivingEntity x : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(24), x -> x.getTags().contains(DOBLE))) {
+            if (!DOBLES.containsKey(x)) {
+                x.discard();
+            }
+        }
+        Pactos.gota(p, e, Pactos.subio(p, e, Stats.MOB_KILLS) * 0.4F);
+        Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
+    }
+
+    /** El doble: deja un doble suyo donde está (los monstruos que la seguían van por él) y se vuelve invisible y veloz unos segundos. */
+    private static boolean doble(ServerPlayer p, int nivel) {
+        var s = Plat.server(p);
+        if (s == null) {
+            return false;
+        }
+        s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "execute as " + p.getStringUUID()
+                + " at @s run summon minecraft:armor_stand ~ ~ ~ {ShowArms:1b,NoBasePlate:1b,Tags:[\"" + DOBLE + "\"],Rotation:[" + p.getYRot() + "f,0f]}");
+        LivingEntity doble = null;
+        for (LivingEntity x : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(2), x -> x.getTags().contains(DOBLE))) {
+            if (!DOBLES.containsKey(x)) {
+                doble = x;
+                x.setCustomName(p.getName());
+                x.setCustomNameVisible(true);
+                DOBLES.put(x, p.level().getGameTime() + 140 + nivel * 40);
+            }
+        }
+        int ticks = 80 + nivel * 40;
+        Plat.efecto(p, "minecraft:invisibility", ticks, 0);
+        Plat.efecto(p, "minecraft:speed", ticks, 0);
+        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(24), x -> x.getTarget() == p)) {
+            m.setTarget(doble);
+        }
+        Combate.particulas(p.level(), "enchanted_hit", p.position().add(0, 1, 0), 40, 0.4, 0.8, 0.4, 0.3);
+        Combate.particulas(p.level(), "end_rod", p.position().add(0, 1, 0), 14, 0.3, 0.7, 0.3, 0.05);
+        Combate.sonido(p.level(), p.position(), "minecraft:block.glass.break", 0.8F, 1.7F);
+        Combate.sonido(p.level(), p.position(), "minecraft:entity.illusioner.mirror_move", 1F, 1.3F);
+        Pactos.favor(p, 0.5F);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ Sangrel (sangre)
+
+    /**
+     * Se cura al hacer daño (15, 20 o 25 % de lo que pega). A cambio su cuerpo no se cura solo: la comida le quita el hambre pero no le
+     * devuelve vida (el hambre nunca pasa de 8 muslos y medio, justo debajo de lo que hace falta para curarse).
+     */
+    private static void sangrel(ServerPlayer p, int nivel, Estado e) {
+        int dano = Pactos.subio(p, e, Stats.DAMAGE_DEALT);
+        if (dano > 0 && p.getHealth() < p.getMaxHealth()) {
+            p.heal(Math.min(4F, dano / 10F * (0.1F + nivel * 0.05F)));
+            Combate.particulas(p.level(), "heart", p.position().add(0, 1.9, 0), 1, 0.2, 0.1, 0.2, 0);
+        }
+        var comida = p.getFoodData();
+        if (comida.getFoodLevel() > 17) {
+            comida.setFoodLevel(17);
+        }
+        if (nivel >= 3 && p.getHealth() < p.getMaxHealth() * 0.4F) {
+            efecto(p, "speed", 0);
+        }
+        Pactos.gota(p, e, dano / 800F + Pactos.subio(p, e, Stats.MOB_KILLS) * 0.5F);
+        Pactos.favor(p, 5F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
+    }
+
+    /** El sacrificio: da 3 corazones de su vida por un golpe enorme a quien mira (a 6 bloques) o, sin nadie en la mira, a los que lo rodean. */
+    private static boolean sacrificio(ServerPlayer p, int nivel) {
+        if (p.getHealth() <= 8F && !p.isCreative()) {
+            Plat.msg(p, net.minecraft.network.chat.Component.translatable("divine_pacts.sin_vida"), true);
+            return false;
+        }
+        if (!p.isCreative()) {
+            p.setHealth(p.getHealth() - 6F);
+        }
+        LivingEntity t = mirado(p, 6);
+        List<LivingEntity> todos = new ArrayList<>();
+        if (t != null) {
+            todos.add(t);
+        } else {
+            todos.addAll(cerca(p, p.position(), 3.5));
+        }
+        for (LivingEntity x : todos) {
+            golpe(p, x, t != null ? 9F + nivel * 3F : 5F + nivel * 2F);
+            Plat.efecto(x, "minecraft:wither", 80, 0);
+            Combate.particulas(p.level(), "damage_indicator", x.position().add(0, 1, 0), 16, 0.3, 0.5, 0.3, 0.3);
+            Combate.particulas(p.level(), "falling_lava", x.position().add(0, 1.4, 0), 20, 0.4, 0.5, 0.4, 0);
+        }
+        Plat.efecto(p, "minecraft:strength", 100, 0);
+        Combate.particulas(p.level(), "crimson_spore", p.position().add(0, 1, 0), 60, 1.2, 0.8, 1.2, 0.02);
+        Combate.sonido(p.level(), p.position(), "minecraft:entity.player.attack.crit", 1.2F, 0.6F);
+        Combate.sonido(p.level(), p.position(), "minecraft:entity.wither.hurt", 0.6F, 0.6F);
+        Fx.shakeNear(p, 8, 0.4F, 8);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ Nulo (vacío)
+
+    /**
+     * Hijo del vacío: los endermen no lo persiguen y, si cae al vacío, el vacío lo devuelve al último suelo que pisó. Con favor las
+     * caídas largas no lo lastiman. El agua lo quema (dentro del agua pierde vida) y la lluvia lo debilita.
+     */
+    private static void nulo(ServerPlayer p, int nivel, Estado e) {
+        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(32), x -> x.getTarget() == p)) {
+            if (net.minecraft.world.entity.EntityType.getKey(m.getType()).getPath().equals("enderman")) {
+                m.setTarget(null);
+            }
+        }
+        int mundo = p.level().dimension().hashCode();
+        if (p.onGround() && !p.isInWater()) {
+            e.poner("sx", (int) Math.floor(p.getX() * 10));
+            e.poner("sy", (int) Math.ceil(p.getY() * 10));
+            e.poner("sz", (int) Math.floor(p.getZ() * 10));
+            e.poner("smundo", mundo);
+            e.poner("suelo", 1);
+        } else if (p.getY() < Plat.minY(p.level()) - 6 && e.ver("suelo") == 1 && e.ver("smundo") == mundo) {
+            var s = Plat.server(p);
+            if (s != null) {
+                s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "execute as " + p.getStringUUID()
+                        + " at @s run tp @s " + e.ver("sx") / 10.0 + " " + (e.ver("sy") / 10.0 + 0.2) + " " + e.ver("sz") / 10.0);
+                p.setDeltaMovement(Vec3.ZERO);
+                Plat.push(p, 0, 0, 0);
+                p.resetFallDistance();
+                Plat.efecto(p, "minecraft:slow_falling", 60, 0);
+                Combate.particulas(p.level(), "reverse_portal", p.position().add(0, 1, 0), 60, 0.4, 0.8, 0.4, 0.05);
+                Combate.sonido(p.level(), p.position(), "minecraft:entity.shulker.teleport", 1F, 0.7F);
+            }
+        }
+        if (nivel >= 2 && p.fallDistance > 5F && !p.isFallFlying()) {
+            Plat.efecto(p, "minecraft:slow_falling", 30, 0);
+        }
+        if (p.isInWater()) {
+            Plat.hurt(p, Combate.fuente(p.level(), null), 1F);
+        } else if (mojado(p)) {
+            efecto(p, "weakness", 0);
+        }
+        Pactos.favor(p, -2F * Pactos.mato(p, e, Plat.tipo("minecraft:enderman")));
+        Pactos.gota(p, e, Pactos.subio(p, e, Stats.MOB_KILLS) * (p.level().dimension() == Level.END ? 1F : 0.4F));
+        Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
+    }
+
+    /** El paso del vacío: aparece donde mira (18, 24 o 30 bloques). Como avatar, golpea y ciega a los que estén donde llega. */
+    private static boolean paso(ServerPlayer p, int nivel) {
+        var s = Plat.server(p);
+        if (s == null) {
+            return false;
+        }
+        double dist = 12 + nivel * 6;
+        HitResult h = p.pick(dist, 1F, false);
+        Vec3 antes = p.position(), destino;
+        if (h instanceof net.minecraft.world.phys.BlockHitResult b && h.getType() == HitResult.Type.BLOCK) {
+            net.minecraft.core.BlockPos pos = b.getBlockPos().relative(b.getDirection());
+            destino = new Vec3(pos.getX() + 0.5, pos.getY() - (b.getDirection() == net.minecraft.core.Direction.DOWN ? 1 : 0), pos.getZ() + 0.5);
+        } else {
+            destino = p.getEyePosition().add(p.getLookAngle().scale(dist)).add(0, -1, 0);
+        }
+        s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(),
+                "execute as " + p.getStringUUID() + " at @s run tp @s " + destino.x + " " + destino.y + " " + destino.z);
+        p.resetFallDistance();
+        Plat.efecto(p, "minecraft:slow_falling", 60, 0);
+        if (nivel >= 3) {
+            for (LivingEntity x : cerca(p, destino, 3)) {
+                golpe(p, x, 5F);
+                Plat.efecto(x, "minecraft:blindness", 60, 0);
+            }
+        }
+        for (Vec3 c : new Vec3[] {antes, destino}) {
+            Combate.particulas(p.level(), "reverse_portal", c.add(0, 1, 0), 50, 0.3, 0.8, 0.3, 0.06);
+            Combate.particulas(p.level(), "portal", c.add(0, 1, 0), 30, 0.3, 0.8, 0.3, 0.4);
+        }
+        Combate.sonido(p.level(), antes, "minecraft:entity.shulker.teleport", 1F, 0.6F);
+        Combate.sonido(p.level(), destino, "minecraft:entity.shulker.teleport", 1F, 0.9F);
+        return true;
+    }
+
+    // ------------------------------------------------------------------ Ignar (magma)
+
+    /**
+     * Cuerpo de magma: el fuego y la lava no lo queman, y quien lo golpea se prende. Con favor se cura dentro del fuego o la lava y,
+     * como avatar, prende a los enemigos que se le pegan. El agua lo apaga: mojado queda débil, lento y sin su calor.
+     */
+    private static void ignar(ServerPlayer p, int nivel, Estado e) {
+        efecto(p, "fire_resistance", 0);
+        int vida = Math.round(p.getHealth() * 10), antes = e.ver("vidaAntes");
+        e.poner("vidaAntes", vida);
+        if (mojado(p)) {
+            efecto(p, "weakness", 0);
+            efecto(p, "slowness", 0);
+            Combate.particulas(p.level(), "smoke", p.position().add(0, 1.2, 0), 3, 0.3, 0.5, 0.3, 0.01);
+            Pactos.gota(p, e, -1F / 60F);
+        } else {
+            LivingEntity quien = p.getLastHurtByMob();
+            if (antes - vida > 0 && quien != null && quien.isAlive() && quien.distanceToSqr(p) < 30) {
+                quien.setRemainingFireTicks(80 + nivel * 20);
+            }
+            if (nivel >= 2 && (p.isInLava() || p.isOnFire())) {
+                sanar(p, e, 2);
+            }
+            if (nivel >= 3) {
+                for (LivingEntity x : cerca(p, p.position(), 2.5)) {
+                    if (hostil(p, x)) {
+                        x.setRemainingFireTicks(60);
+                    }
+                }
+                Combate.particulas(p.level(), "flame", p.position().add(0, 0.9, 0), 3, 0.4, 0.6, 0.4, 0.01);
+            }
+        }
+        if (p.isInLava()) {
+            Pactos.gota(p, e, 1F / 30F);
+        }
+        Pactos.gota(p, e, Pactos.subio(p, e, Stats.MOB_KILLS) * (nether(p) ? 0.8F : 0.5F));
+        Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
+    }
+
+    /** La erupción: el suelo estalla a su alrededor; golpea, prende y lanza por los aires a los enemigos cercanos. */
+    private static boolean erupcion(ServerPlayer p, int nivel) {
+        double radio = 4 + nivel * 0.7;
+        for (LivingEntity x : cerca(p, p.position(), radio)) {
+            golpe(p, x, 4F + nivel * 1.5F);
+            x.setRemainingFireTicks(120);
+            Vec3 d = x.position().subtract(p.position());
+            Vec3 n = d.lengthSqr() < 0.01 ? Vec3.ZERO : d.normalize();
+            Plat.push(x, n.x * 0.5, 0.75, n.z * 0.5);
+        }
+        Combate.particulas(p.level(), "lava", p.position().add(0, 0.3, 0), 70, radio * 0.5, 0.2, radio * 0.5, 0);
+        Combate.particulas(p.level(), "flame", p.position().add(0, 0.6, 0), 90, radio * 0.5, 0.5, radio * 0.5, 0.08);
+        Combate.particulas(p.level(), "smoke", p.position().add(0, 1.2, 0), 30, radio * 0.4, 0.8, radio * 0.4, 0.03);
+        Combate.anillo(p.level(), "flame", p.position(), radio, 40);
+        Combate.sonido(p.level(), p.position(), "minecraft:entity.generic.explode", 1F, 0.7F);
+        Combate.sonido(p.level(), p.position(), "minecraft:block.lava.pop", 2F, 0.6F);
+        Combate.sonido(p.level(), p.position(), "minecraft:item.firecharge.use", 1.4F, 0.6F);
+        Fx.shakeNear(p, radio + 3, 0.6F, 14);
+        return true;
     }
 
     // ------------------------------------------------------------------ Morvek (hongos)
@@ -1228,10 +1568,14 @@ public final class Dioses {
 
     /** Picar minerales y amatista le agrada a Lithara (lo avisa el Core cada vez que un jugador rompe un bloque). */
     public static void alRomper(ServerPlayer p, BlockState st) {
+        String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath();
+        if (Pactos.dios(p) == FERROX && (id.contains("iron") || id.contains("copper") || id.contains("redstone"))) {
+            // a Ferrox le agrada sacar metal y redstone
+            Pactos.gota(p, Pactos.estado(p), 0.4F);
+        }
         if (Pactos.dios(p) != LITHARA) {
             return;
         }
-        String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath();
         if (id.endsWith("_ore") || id.contains("amethyst") || id.equals("ancient_debris")) {
             Pactos.gota(p, Pactos.estado(p), id.contains("diamond") || id.contains("emerald") || id.equals("ancient_debris") ? 2F : 0.5F);
         }
