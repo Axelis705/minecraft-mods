@@ -38,7 +38,10 @@ public final class HudPacto {
         boolean conMedidor = med >= 0 && !d.medidor.isEmpty();
         String nombreDios = Component.translatable(d.clave()).getString();
         // el panel se ensancha si el nombre del dios es largo (Quetzalcóatl)
-        int x = 6, y = 6, pw = Math.max(124, 24 + Axelis.anchoEtiqueta(nombreDios, 2) + 34), ph = conMedidor ? 47 : 37;
+        String nombre = Component.translatable(d.clave() + ".poder.nombre").getString();
+        // ...y también si lo es el de su poder ("Grito de guerra"), para que no pise la cuenta de la espera
+        int x = 6, y = 6, ph = conMedidor ? 47 : 37;
+        int pw = Math.max(Math.max(124, 24 + Axelis.anchoEtiqueta(nombreDios, 2) + 34), 24 + Axelis.ancho(nombre) + 8 + Axelis.ancho("000 s") + 6);
         Axelis.panel(g, x, y, pw, ph, 0, 0.9F, 0.6F);
         g.renderItem(new ItemStack(Plat.item(d.emblema)), x + 4, y + 4);
         Axelis.etiqueta(g, nombreDios, x + 24, y + 5, color);
@@ -57,7 +60,6 @@ public final class HudPacto {
         int max = Math.max(1, Nbt.i(t, "cdMax"));
         float falta = hasta > ahora && hasta - ahora <= max ? (hasta - ahora) / (float) max : 0F;
         int fin = Axelis.tecla(g, x + 5, y + 23, "V");
-        String nombre = Component.translatable(d.clave() + ".poder.nombre").getString();
         if (falta > 0) {
             Axelis.texto(g, nombre, fin + 4, y + 24, Axelis.TENUE);
             Axelis.textoDer(g, ((hasta - ahora + 19) / 20) + " s", x + pw - 6, y + 24, Axelis.GRIS);
