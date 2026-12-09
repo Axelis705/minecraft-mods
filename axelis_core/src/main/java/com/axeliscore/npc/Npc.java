@@ -264,4 +264,11 @@ public class Npc extends Persona {
         trabajo = tag.contains("AxTrabajo") ? BlockPos.of(com.axeliscore.plat.Nbt.l(tag, "AxTrabajo")) : null;
     }
     //#endif
+
+    /** La voz de este NPC (el tono que dice su definición). */
+    @Override
+    protected float voz() {
+        NpcDef d = def();
+        return d == null ? 1F : d.voz();
+    }
 }

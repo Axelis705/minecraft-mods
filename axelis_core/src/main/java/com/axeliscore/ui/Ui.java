@@ -31,6 +31,30 @@ public final class Ui {
         return Axelis.activo() ? font().width(Axelis.fina(c)) : font().width(c);
     }
 
+    /**
+     * El retrato de un personaje, en un cuadro de {@code lado} píxeles. Con una piel de jugador (64x64) dibuja su cara y su sombrero;
+     * con un personaje de modelo propio ({@code .../personaje/nombre.png}) dibuja su retrato ({@code nombre_cara.png}: 16x32, la boca
+     * cerrada arriba y abierta abajo). {@code hablando}: con la boca abierta.
+     */
+    public static void retrato(com.axeliscore.plat.client.G g, net.minecraft.resources.ResourceLocation piel, int x, int y, int lado,
+            boolean hablando) {
+        if (piel == null) {
+            return;
+        }
+        String ruta = piel.getPath();
+        if (ruta.contains("/personaje/") && ruta.endsWith(".png")) {
+            net.minecraft.resources.ResourceLocation cara = com.axeliscore.plat.Ids.rl(piel.getNamespace(),
+                    ruta.substring(0, ruta.length() - 4) + "_cara.png");
+            g.blit(cara, x, y, lado, lado, 0, hablando ? 16 : 0, 16, 16, 16, 32);
+            return;
+        }
+        g.blit(piel, x, y, lado, lado, 8, 8, 8, 8, 64, 64);
+        g.blit(piel, x, y, lado, lado, 40, 8, 8, 8, 64, 64);
+        if (hablando) {
+            g.blit(piel, x, y, lado, lado, 24, 0, 8, 8, 64, 64);
+        }
+    }
+
     /** Mezcla dos colores ARGB (t = 0 el primero, 1 el segundo). */
     public static int mix(int a, int b, float t) {
         t = Math.max(0, Math.min(1, t));

@@ -18,6 +18,9 @@ import net.minecraft.world.level.Level;
  */
 public abstract class CoreMob extends PathfinderMob implements Animated, com.axeliscore.ui.InfoSource {
     private static final EntityDataAccessor<String> ACTION = SynchedEntityData.defineId(CoreMob.class, EntityDataSerializers.STRING);
+    /** La emoción de ahora ("" = normal): la ven los clientes para poner la cara (personajes del Core 2.0). */
+    private static final EntityDataAccessor<String> EMOCION = SynchedEntityData.defineId(CoreMob.class, EntityDataSerializers.STRING);
+    private int emocionHasta;
     private static final EntityDataAccessor<Integer> VARIANT = SynchedEntityData.defineId(CoreMob.class, EntityDataSerializers.INT);
     private final AnimHost anim = new AnimHost();
     private int actionSeq;
@@ -37,6 +40,7 @@ public abstract class CoreMob extends PathfinderMob implements Animated, com.axe
     //$$     super.defineSynchedData(b);
     //$$     b.define(ACTION, "");
     //$$     b.define(VARIANT, 0);
+    //$$     b.define(EMOCION, "");
     //$$ }
     //#else
     @Override
@@ -44,6 +48,7 @@ public abstract class CoreMob extends PathfinderMob implements Animated, com.axe
         super.defineSynchedData();
         this.entityData.define(ACTION, "");
         this.entityData.define(VARIANT, 0);
+        this.entityData.define(EMOCION, "");
     }
     //#endif
 
@@ -84,6 +89,31 @@ public abstract class CoreMob extends PathfinderMob implements Animated, com.axe
         if (!level().isClientSide() && showcase != null && tickCount - lastActionTick >= showcaseTicks) {
             playAction(showcase, showcaseTicks);
         }
+        if (!level().isClientSide() && emocionHasta > 0 && tickCount >= emocionHasta) {
+            emocionHasta = 0;
+            this.entityData.set(EMOCION, "");
+        }
+    }
+
+    /**
+     * (Servidor) Pone una emoción: "feliz", "enojado", "triste", "sorprendido", "asustado", "pensativo", "dormido" o "" (normal). Los
+     * personajes con cara que actúa (los del Core 2.0) cambian cejas, párpados, boca y rubor, y hacen su sonido. Se queda hasta que
+     * se ponga otra.
+     */
+    public void emocion(String e) {
+        emocionHasta = 0;
+        this.entityData.set(EMOCION, e == null ? "" : e);
+    }
+
+    /** (Servidor) Una emoción que se quita sola después de {@code ticks}. */
+    public void emocion(String e, int ticks) {
+        emocion(e);
+        emocionHasta = tickCount + Math.max(1, ticks);
+    }
+
+    /** La emoción de ahora ("" = normal). */
+    public String emocion() {
+        return this.entityData.get(EMOCION);
     }
 
     public int variant() {

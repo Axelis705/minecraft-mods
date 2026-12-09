@@ -490,8 +490,7 @@ public class NpcScreen extends UiScreen {
     private void cabeceraAxelis(G g) {
         ResourceLocation skin = NpcCliente.piel(def);
         int rx = px + 11, ry = py + 11;
-        g.blit(skin, rx, ry, 32, 32, 8, 8, 8, 8, 64, 64);
-        g.blit(skin, rx, ry, 32, 32, 40, 8, 8, 8, 64, 64);
+        Ui.retrato(g, skin, rx, ry, 32, false);
         Axelis.marco(g, rx - 1, ry - 1, 34, 34, Ui.alpha(Axelis.BLANCO, 0.55F));
         Axelis.diamante(g, rx + 32, ry + 32, 2, Axelis.ROSA, 1F);
         Axelis.negra(g, def.nombre().getString(), rx + 42, ry + 3, theme.title);
@@ -515,8 +514,7 @@ public class NpcScreen extends UiScreen {
         ResourceLocation skin = NpcCliente.piel(def);
         int rx = px + 12, ry = py + 20;
         Ui.inset(g, rx - 1, ry - 1, 34, 34, theme);
-        g.blit(skin, rx, ry, 32, 32, 8, 8, 8, 8, 64, 64);
-        g.blit(skin, rx, ry, 32, 32, 40, 8, 8, 8, 64, 64);
+        Ui.retrato(g, skin, rx, ry, 32, false);
         int pts = NpcCliente.puntos(def.id);
         int lv = def.nivelDe(pts);
         g.drawString(f, "♥ " + def.nombreNivel(lv).getString(), rx + 40, ry + 4, 0xFFFF7AB8, true);

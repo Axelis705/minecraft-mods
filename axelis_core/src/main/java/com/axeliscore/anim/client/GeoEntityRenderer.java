@@ -79,6 +79,16 @@ public abstract class GeoEntityRenderer<T extends Entity & Animated> extends Ent
     /** La textura de esta entidad. */
     protected abstract ResourceLocation texture(T e);
 
+    /** El modelo de esta entidad (lo normal: el del renderizador; se puede cambiar por entidad, como los NPC con modelo propio). */
+    protected ResourceLocation geoDe(T e) {
+        return geoId;
+    }
+
+    /** Las animaciones de esta entidad (lo normal: las del renderizador). */
+    protected ResourceLocation[] animsDe(T e) {
+        return animIds;
+    }
+
     /** El modelo que usa (para el editor de animaciones). */
     public ResourceLocation geoId() {
         return geoId;
@@ -127,7 +137,7 @@ public abstract class GeoEntityRenderer<T extends Entity & Animated> extends Ent
         if (frames.size() > 16) {
             frames.clear(); // modelos viejos (recargados desde el estudio)
         }
-        if (h.bind(GeoAssets.geo(geoId), GeoAssets.clips(animIds))) {
+        if (h.bind(GeoAssets.geo(geoDe(e)), GeoAssets.clips(animsDe(e)))) {
             setupLayers(h);
             h.animator().listen((layer, clip, ev) -> onEvent(e, h, layer, clip, ev));
         }

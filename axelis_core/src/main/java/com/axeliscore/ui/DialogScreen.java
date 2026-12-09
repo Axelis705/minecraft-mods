@@ -129,11 +129,7 @@ public class DialogScreen extends UiScreen {
         int tx = textX();
         if (skin != null) {
             Axelis.hueco(g, px + 9, py + 9, 46, 46, op);
-            g.blit(skin, px + 12, py + 12, 40, 40, 8, 8, 8, 8, 64, 64);
-            g.blit(skin, px + 12, py + 12, 40, 40, 40, 8, 8, 8, 64, 64);
-            if (!done() && ((int) (openTime() * 8)) % 2 == 0) {
-                g.blit(skin, px + 12, py + 12, 40, 40, 24, 0, 8, 8, 64, 64);
-            }
+            Ui.retrato(g, skin, px + 12, py + 12, 40, !done() && ((int) (openTime() * 8)) % 2 == 0);
         }
         Axelis.diamante(g, tx + 3, py + 13, 2, Axelis.ORO, op);
         Axelis.negra(g, speaker.getString(), tx + 10, py + 8, Ui.alpha(Axelis.ORO, op));
@@ -182,12 +178,7 @@ public class DialogScreen extends UiScreen {
         }
         if (skin != null) {
             Ui.inset(g, px + 10, py + 22, 46, 46, theme);
-            g.blit(skin, px + 13, py + 25, 40, 40, 8, 8, 8, 8, 64, 64);
-            g.blit(skin, px + 13, py + 25, 40, 40, 40, 8, 8, 8, 64, 64);
-            // la boca se mueve mientras escribe
-            if (!done() && ((int) (openTime() * 8)) % 2 == 0) {
-                g.blit(skin, px + 13, py + 25, 40, 40, 24, 0, 8, 8, 64, 64);
-            }
+            Ui.retrato(g, skin, px + 13, py + 25, 40, !done() && ((int) (openTime() * 8)) % 2 == 0);
         }
         String s = text.getString();
         int n = shown();

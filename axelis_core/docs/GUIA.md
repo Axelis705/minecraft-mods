@@ -408,6 +408,17 @@ al pegar, la marca en diagonal, dorada con diamante si fue en la cabeza), la fic
 balas en letra Negra, un diamante por bala o una línea por tramos si el cargador es grande) y la recarga (una línea con un diamante
 que la recorre). Para dibujarlas a mano: `ArmasCliente.miraAxelis(...)` y `ArmasCliente.municionAxelis(...)`.
 
+**Personajes con modelo propio** (Core 2.0; los mods nuevos ya no usan pieles de jugador): cada personaje se describe en
+`herramientas/personaje.py` (piel, pelo, peinado, ojos, ropa, accesorios) y de ahí salen `geo/personaje_<nombre>.geo.json`,
+`textures/entity/personaje/<nombre>.png` y su retrato `<nombre>_cara.png` para las ventanas (`Ui.retrato`). Todos comparten esqueleto
+y `animations/personaje.animation.json` (las de la Persona más respiración, peso del cuerpo, pelo y bufanda que cuelgan).
+- NPC: `new NpcDef(mod, "herrera").personaje(mod, "herrera").voz(0.9F)`. Persona propia: `PersonaRenderer.personaje(mod, "herrera")`.
+- **Emociones** (servidor): `personaje.emocion("feliz")` o `emocion("triste", 60)` (se quita sola): feliz, enojado, triste, sorprendido,
+  asustado, pensativo, dormido, "" = normal. Cambian cejas, párpados, pupilas, boca y rubor, suaves. Más emociones:
+  `Persona.cara("burlon", "smile", 12, 0.3F, 0.2F, 0.5F, false)`. Los NPC ya reaccionan solos (aceptar, entregar, comprar).
+- **Voz**: al hablar suena una sílaba por cada vez que abre la boca, con el tono del personaje (`voz`: 0.75 grave, 1.3 agudo, 0 = muda),
+  y un sonido al cambiar de emoción (risa, sorpresa, suspiro, gruñido). Se hacen con `herramientas/voces.py` (no se graba nada).
+
 **Tamaño de la interfaz:** al abrir el juego el Core lo pone en 3 (para eso están hechas las interfaces). Se cambia en la
 configuración del Core: `escala_interfaz` (0 = no tocar).
 

@@ -32,7 +32,8 @@ public final class CoreClient {
             e.registerEntityRenderer(CoreEntities.COLOSO.get(), c -> new com.axeliscore.combat.client.JefeRenderer<>(c, ns, "coloso", 2.0F, 1.2F, 3));
             e.registerEntityRenderer(CoreEntities.CHISPA.get(), c -> new SimpleGeoRenderer<>(c, ns, "chispa", 0.3F, 1F));
         }
-        e.registerEntityRenderer(CoreEntities.NPC.get(), c -> new PersonaRenderer<>(c, com.axeliscore.npc.client.NpcCliente::piel));
+        e.registerEntityRenderer(CoreEntities.NPC.get(), c -> new PersonaRenderer<com.axeliscore.npc.Npc>(c, com.axeliscore.npc.client.NpcCliente::piel)
+                .conModelo(n -> n.def() == null ? null : n.def().modelo()));
         e.registerEntityRenderer(CoreEntities.AVISO.get(), com.axeliscore.combat.client.AvisoRenderer::new);
         e.registerEntityRenderer(CoreEntities.PROYECTIL.get(), com.axeliscore.combat.client.ProyectilRenderer::new);
         e.registerEntityRenderer(CoreEntities.ASIENTO.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);

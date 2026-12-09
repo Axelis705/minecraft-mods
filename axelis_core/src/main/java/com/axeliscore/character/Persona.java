@@ -173,6 +173,11 @@ public class Persona extends CoreMob {
             pose.addRot(geo.bone("head"), pitch * 0.85F * r, headYaw * 0.7F * r, 0);
             pose.addRot(geo.bone("chest"), 0, headYaw * 0.3F * r, 0);
         }
+        if (geo.bone("brow_r") >= 0) {
+            // personajes del Core 2.0 (modelo propio): la cara que actúa
+            cara(h, pose, geo, pt, headYaw);
+            return;
+        }
         // cara: parpadeo y boca
         for (String f : new String[] {"face_eyes", "face_mouth", "face_happy", "face_smile"}) {
             pose.hide(geo.bone(f), true);
@@ -202,6 +207,138 @@ public class Persona extends CoreMob {
             int syl = (int) (now / 2.6F);
             boolean open = ((syl * 7919) % 5) < 3;
             pose.hide(geo.bone("face_mouth"), !open);
+        }
+    }
+
+    // ------------------------------------------------------------------ la cara que actúa (personajes con modelo propio)
+
+    /** Una cara: qué boca, cuánto giran y suben las cejas, cuánto se cierra el párpado, hacia dónde va la pupila y si hay rubor. */
+    public record Cara(String boca, float giroCejas, float subeCejas, float parpado, float pupila, boolean rubor) {
+    }
+
+    private static final java.util.Map<String, Cara> CARAS = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final String[] BOCAS = {"neutral", "smile", "sad", "open", "o", "grin"};
+
+    static {
+        // los mismos números que herramientas/personaje.py (EMOCIONES)
+        cara("", "neutral", 0, 0, 0, 0, false);
+        cara("feliz", "smile", -6, 0.5F, 0, 0, true);
+        cara("enojado", "grin", 22, -0.7F, 0.3F, 0, false);
+        cara("triste", "sad", -20, 0.2F, 0.35F, 0, false);
+        cara("sorprendido", "o", 0, 1.2F, 0, 0, false);
+        cara("asustado", "open", -16, 1.0F, 0, 0, false);
+        cara("pensativo", "neutral", 10, 0.3F, 0.2F, 0.7F, false);
+        cara("dormido", "neutral", -4, -0.2F, 1F, 0, false);
+    }
+
+    /**
+     * Registra (o cambia) una emoción para {@link #emocion(String)}. boca: neutral, smile, sad, open, o, grin. giroCejas en grados
+     * (positivo = ceño fruncido, negativo = cejas de tristeza), subeCejas en píxeles, parpado de 0 (abierto) a 1 (cerrado), pupila de
+     * -1 a 1 (mirar de lado).
+     */
+    public static void cara(String emocion, String boca, float giroCejas, float subeCejas, float parpado, float pupila, boolean rubor) {
+        CARAS.put(emocion, new Cara(boca, giroCejas, subeCejas, parpado, pupila, rubor));
+    }
+
+    /** Tono de la voz al hablar (1 normal; 0 = sin voz). Los NPC lo toman de su definición. */
+    protected float voz() {
+        return 1F;
+    }
+
+    private static float hacia(AnimHost h, String clave, float objetivo, float paso) {
+        Object o = h.data.get(clave);
+        float v = o instanceof Float f ? f : objetivo;
+        v += (objetivo - v) * Math.min(1F, paso);
+        h.data.put(clave, v);
+        return v;
+    }
+
+    private void cara(AnimHost h, Pose pose, Geo geo, float pt, float headYaw) {
+        float now = tickCount + pt;
+        Object antes = h.data.get("caraT");
+        float dt = antes instanceof Float f ? Mth.clamp(now - f, 0F, 4F) : 1F;
+        h.data.put("caraT", now);
+        // qué emoción: la que puso el servidor; reír o festejar pone cara feliz; muerto, ojos cerrados
+        Clip upper = h.animator().get("upper") == null ? null : h.animator().get("upper").clip();
+        boolean riendo = upper != null && upper.name.endsWith("laugh") && h.animator().get("upper").playing();
+        boolean festeja = h.animator().get("full") != null && h.animator().get("full").playing() && h.animator().get("full").clip() != null
+                && h.animator().get("full").clip().name.endsWith("cheer");
+        String emo = deathTime > 0 ? "dormido" : emocion();
+        if (emo.isEmpty() && (riendo || festeja)) {
+            emo = "feliz";
+        }
+        Cara c = CARAS.getOrDefault(emo, CARAS.get(""));
+        // el sonido de la emoción, una vez al cambiar
+        Object ultima = h.data.put("caraEmo", emo);
+        if (ultima instanceof String u && !u.equals(emo) && voz() > 0F && deathTime <= 0) {
+            String snd = switch (emo) {
+                case "feliz" -> "voz.risa";
+                case "sorprendido", "asustado" -> "voz.sorpresa";
+                case "triste" -> "voz.suspiro";
+                case "enojado" -> "voz.grunido";
+                default -> "";
+            };
+            sonarVoz(snd, 0.8F);
+        }
+        // cejas y párpados van suaves hacia su sitio (no saltan)
+        float giro = hacia(h, "caraGiro", c.giroCejas, dt * 0.35F);
+        float sube = hacia(h, "caraSube", c.subeCejas, dt * 0.35F);
+        float lid = hacia(h, "caraLid", c.parpado, dt * 0.3F);
+        float pup = hacia(h, "caraPup", Mth.clamp(c.pupila + headYaw / 75F * 0.6F, -1F, 1F), dt * 0.4F);
+        // parpadeo
+        Object nb = h.data.get("blinkAt");
+        float blinkAt = nb instanceof Float b ? b : now + 40 + getRandom().nextInt(60);
+        if (now > blinkAt + 3) {
+            blinkAt = now + 50 + getRandom().nextInt(90);
+        }
+        h.data.put("blinkAt", blinkAt);
+        if (now >= blinkAt && now <= blinkAt + 3) {
+            lid = 1F;
+        }
+        // hablar: la boca se abre y se cierra por sílabas, con su voz
+        String boca = c.boca;
+        Object tu = h.data.get("talkUntil");
+        if (tu instanceof Integer hasta && tickCount < hasta && deathTime <= 0) {
+            int sil = (int) (now / 2.6F);
+            boolean abre = ((sil * 7919) % 5) < 3;
+            if (abre) {
+                boca = (sil & 1) == 0 ? "open" : "o";
+            }
+            Object us = h.data.put("caraSil", sil);
+            if (abre && (!(us instanceof Integer i) || i != sil)) {
+                sonarVoz("voz.silaba", 0.55F);
+            }
+        }
+        float r = (float) Math.PI / 180F;
+        for (String b : BOCAS) {
+            pose.hide(geo.bone("mouth_" + b), !b.equals(boca));
+        }
+        pose.hide(geo.bone("blush"), !c.rubor);
+        for (int lado = -1; lado <= 1; lado += 2) {
+            String l = lado < 0 ? "r" : "l";
+            int ceja = geo.bone("brow_" + l), tapa = geo.bone("lid_" + l), pupila = geo.bone("pupil_" + l);
+            pose.addRot(ceja, 0, 0, giro * lado * r);
+            pose.addPos(ceja, 0, sube * 0.5F, 0);
+            if (lid < 0.06F) {
+                pose.hide(tapa, true);
+            } else {
+                pose.mulScale(tapa, 1F, lid, 1F);
+            }
+            pose.addPos(pupila, pup * 0.5F, 0, 0);
+        }
+    }
+
+    /** Un sonido de voz de este personaje, con su tono. */
+    private void sonarVoz(String nombre, float volumen) {
+        if (nombre.isEmpty() || voz() <= 0F) {
+            return;
+        }
+        try {
+            net.minecraft.sounds.SoundEvent s = net.minecraft.sounds.SoundEvent.createVariableRangeEvent(com.axeliscore.plat.Ids.core(nombre));
+            level().playLocalSound(getX(), getY() + 1.5, getZ(), s, getSoundSource(), volumen, voz() * (0.94F + getRandom().nextFloat() * 0.12F),
+                    false);
+        } catch (RuntimeException e) {
+            // sin sonido: no pasa nada
         }
     }
 }

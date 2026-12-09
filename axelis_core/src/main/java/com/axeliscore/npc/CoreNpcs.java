@@ -35,6 +35,8 @@ public final class CoreNpcs {
         iniciado = true;
         MARA = NpcDef.registrar(new NpcDef(AxelisCore.MODID, "mara")
                 .piel(Ids.core("textures/entity/persona/mara.png")).tema(Theme.MADERA)
+                // personaje del Core 2.0: modelo propio (herramientas/personaje.py), cara que actúa y voz un poco aguda
+                .personaje(AxelisCore.MODID, "mara").voz(1.22F)
                 .saludos("npc.axelis_core.mara.hola1", "npc.axelis_core.mara.hola2", "npc.axelis_core.mara.hola3", "npc.axelis_core.mara.hola4")
                 .tienda(new Tienda()
                         .vende("minecraft:bread", 4, 1)
@@ -63,6 +65,7 @@ public final class CoreNpcs {
 
         IKER = NpcDef.registrar(new NpcDef(AxelisCore.MODID, "iker")
                 .piel(Ids.core("textures/entity/persona/iker.png")).tema(Theme.PIEDRA).rutina(NpcDef.Rutina.QUIETO)
+                .personaje(AxelisCore.MODID, "iker").voz(0.8F)
                 .saludos("npc.axelis_core.iker.hola1", "npc.axelis_core.iker.hola2", "npc.axelis_core.iker.hola3", "npc.axelis_core.iker.hola4")
                 .tienda(new Tienda()
                         .vende("minecraft:arrow", 16, 1)

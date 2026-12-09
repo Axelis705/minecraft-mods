@@ -115,6 +115,23 @@ final class AxelisScenario {
             t.cmd("execute positioned 0.5 -60 4.5 run axeliscore npc poner axelis_core:mara");
             t.lookFrom(0.5, G, 1.0, 0.5, G + 1.5, 4.5);
         });
+        // el personaje de modelo propio (Mara): de cuerpo entero y su cara en cuatro emociones
+        t.photo("9_personaje", 1500, () -> t.lookFrom(1.6, G, 2.4, 0.5, G + 1.0, 4.5));
+        t.photo("9_cara_feliz", 1000, () -> {
+            t.lookFrom(1.05, G + 0.15, 3.2, 0.5, G + 1.72, 4.5);
+            emocion("feliz");
+        });
+        t.add("axelis: la emoción llega al cliente", 100, () -> {
+            var l = CoreScenario.cerca(com.axeliscore.npc.Npc.class);
+            t.check(!l.isEmpty() && l.get(0).emocion().equals("feliz"), "la emoción del NPC llega al cliente");
+        });
+        t.photo("9_cara_enojado", 1000, () -> emocion("enojado"));
+        t.photo("9_cara_sorprendido", 1000, () -> emocion("sorprendido"));
+        t.photo("9_cara_triste", 1000, () -> emocion("triste"));
+        t.add("axelis: cara normal", 400, () -> {
+            emocion("");
+            t.lookFrom(0.5, G, 1.0, 0.5, G + 1.5, 4.5);
+        });
         t.photo("9_npc_tienda", 1600, () -> {
             limpiarChat();
             NpcScenario.hablarCon("axelis_core:mara");
@@ -358,5 +375,14 @@ final class AxelisScenario {
         m.ayuda(Component.literal(ayuda));
         m.demo(true);
         com.axeliscore.juego.client.Minijuego.abrir(m);
+    }
+
+    /** Pone una emoción a los NPC de la prueba (en el servidor). */
+    private static void emocion(String e) {
+        CoreScenario.onServer(l -> {
+            for (var n : l.getEntitiesOfClass(com.axeliscore.npc.Npc.class, new net.minecraft.world.phys.AABB(-24, -64, -24, 24, -40, 24))) {
+                n.emocion(e);
+            }
+        });
     }
 }

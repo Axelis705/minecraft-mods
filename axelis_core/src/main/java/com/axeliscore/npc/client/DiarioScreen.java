@@ -137,8 +137,7 @@ public class DiarioScreen extends UiScreen {
         NpcDef d = NpcDef.porId(m.npc());
         int yy = y;
         if (d != null) {
-            g.blit(NpcCliente.piel(d), dx, y, 12, 12, 8, 8, 8, 8, 64, 64);
-            g.blit(NpcCliente.piel(d), dx, y, 12, 12, 40, 8, 8, 8, 64, 64);
+            Ui.retrato(g, NpcCliente.piel(d), dx, y, 12, false);
             g.drawString(Ui.font(), d.nombre().getString(), dx + 16, y + 2, theme.textDim, false);
             yy += 16;
         }
