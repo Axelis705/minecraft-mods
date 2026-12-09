@@ -403,6 +403,12 @@ sobre los NPC** y el **diario** salen con el estilo cuando el NPC tiene `tema(Th
 diamante, cuenta y letreros en Negra con contorno, teclas de cristal y la calificación en diamantes. **Estados del jugador** (las
 fichas arriba de la barra de objetos): salen con el estilo si hay algún mod con `estiloAxelis` instalado.
 
+**Arma de muestra y herramienta** (Core 2.0): `herramientas/armas.py` trae la clase `Arma` (cuerpo, tubos, manos, fogonazo; guarda el
+modelo 3D, el de la mano, la textura y los modelos del objeto para 1.20.1 y 26.x) y `materiales.py` (madera, acero, latón, cuerda...).
+Desde otro mod: `import armas; armas.configurar("mimod", carpeta_assets)`. La muestra es la **ballesta de cristal**
+(`arma/CoreArmas`, objeto en `registry/CoreItems`; `/give @p axelis_core:ballesta_cristal` con los ejemplos prendidos). Al acertar,
+las armas de un mod con el estilo dan un golpecito de cámara.
+
 **Armas del estilo:** las armas (`ArmaDef`) de un mod con `estiloAxelis` sacan solas su mira (cuatro rayitas con un diamante hueco;
 al pegar, la marca en diagonal, dorada con diamante si fue en la cabeza), la ficha de balas abajo a la derecha (nombre en etiqueta,
 balas en letra Negra, un diamante por bala o una línea por tramos si el cargador es grande) y la recarga (una línea con un diamante

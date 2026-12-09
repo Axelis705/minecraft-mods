@@ -312,6 +312,18 @@ final class AxelisScenario {
                 .paso(com.axeliscore.juego.client.Minijuego.ESPACIO, 1.8F, "atrapar")
                 .paso(com.axeliscore.juego.client.Minijuego.TECLA_D, 2.6F, "girar"), "Show", "Pulsa cada tecla cuando llegue al centro"));
         t.add("axelis: cerrar minijuego", 300, Screens::close);
+        // el arma de muestra (ballesta de cristal): en la mano con su mira y sus balas del estilo, al disparar y al recargar
+        t.add("axelis: arma", 1600, () -> {
+            Screens.close();
+            t.cmd("kill @e[type=!player]");
+            t.cmd("clear @a");
+            t.cmd("give @p axelis_core:ballesta_cristal");
+            t.lookFrom(0.5, G, 0.5, 0.5, G + 1.6, 8.5);
+        });
+        t.photo("14_arma", 500, () -> t.check(com.axeliscore.arma.client.ArmasCliente.enMano() != null, "la ballesta de cristal está en la mano"));
+        t.photo("14_arma_disparo", 250, com.axeliscore.arma.client.ArmasCliente::pruebaDisparar);
+        t.photo("14_arma_recarga", 600, () -> {
+        });
         t.add("axelis: fin", 300, () -> {
             t.cmd("kill @e[type=!player]");
             Screens.close();

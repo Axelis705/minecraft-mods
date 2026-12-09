@@ -360,6 +360,10 @@ public final class ArmasCliente {
         if (pego > 0) {
             marca = 6;
             marcaCabeza = cabeza;
+            if (com.axeliscore.AxelisCore.esAxelis(d.id.getNamespace())) {
+                // que se sienta: un golpecito de cámara al acertar (más si fue en la cabeza)
+                com.axeliscore.fx.client.FxClient.fx(com.axeliscore.fx.Fx.SHAKE, 0, cabeza ? 0.22F : 0.12F, 4);
+            }
             sonido(ojo, d.sonidoImpacto, 0.55F + Math.min(0.35F, pego * 0.05F), cabeza ? 1.3F : 0.95F + p.getRandom().nextFloat() * 0.1F);
         }
     }

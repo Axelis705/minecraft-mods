@@ -1,0 +1,11 @@
+{
+ "model": {
+  "type": "minecraft:special",
+  "base": "axelis_core:item/ballesta_cristal_base",
+  "model": {
+   "type": "axelis_core:geo",
+   "geo": "axelis_core:geo/arma/ballesta_cristal.geo.json",
+   "textura": "axelis_core:textures/arma/ballesta_cristal.png"
+  }
+ }
+}
