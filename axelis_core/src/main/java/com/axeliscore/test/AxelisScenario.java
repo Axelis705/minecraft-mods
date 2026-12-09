@@ -116,20 +116,27 @@ final class AxelisScenario {
             t.lookFrom(0.5, G, 1.0, 0.5, G + 1.5, 4.5);
         });
         // el personaje de modelo propio (Mara): de cuerpo entero y su cara en cuatro emociones
-        t.photo("9_personaje", 1500, () -> t.lookFrom(1.6, G, 2.4, 0.5, G + 1.0, 4.5));
-        t.photo("9_cara_feliz", 1000, () -> {
-            t.lookFrom(1.05, G + 0.15, 3.2, 0.5, G + 1.72, 4.5);
+        t.add("axelis: personaje quieto", 1200, () -> {
+            // quieta y mirando a la cámara (si no, pasea y se sale de la foto)
+            t.cmd("execute as @e[type=axelis_core:npc] run data merge entity @s {NoAI:1b}");
+            t.cmd("tp @e[type=axelis_core:npc] 0.5 -60 4.5 180 0");
+        });
+        t.photo("9_personaje", 1200, () -> t.lookFrom(1.9, G, 1.9, 0.5, G + 2.3, 4.5));
+        t.photo("9_cara_feliz", 1100, () -> {
+            t.lookFrom(0.9, G, 2.9, 0.5, G + 2.25, 4.5);
             emocion("feliz");
         });
         t.add("axelis: la emoción llega al cliente", 100, () -> {
             var l = CoreScenario.cerca(com.axeliscore.npc.Npc.class);
             t.check(!l.isEmpty() && l.get(0).emocion().equals("feliz"), "la emoción del NPC llega al cliente");
         });
-        t.photo("9_cara_enojado", 1000, () -> emocion("enojado"));
-        t.photo("9_cara_sorprendido", 1000, () -> emocion("sorprendido"));
-        t.photo("9_cara_triste", 1000, () -> emocion("triste"));
-        t.add("axelis: cara normal", 400, () -> {
+        t.photo("9_cara_enojado", 1100, () -> emocion("enojado"));
+        t.photo("9_cara_sorprendido", 1100, () -> emocion("sorprendido"));
+        t.photo("9_cara_triste", 1100, () -> emocion("triste"));
+        t.photo("9_cara_pensativo", 1100, () -> emocion("pensativo"));
+        t.add("axelis: cara normal", 500, () -> {
             emocion("");
+            t.cmd("execute as @e[type=axelis_core:npc] run data merge entity @s {NoAI:0b}");
             t.lookFrom(0.5, G, 1.0, 0.5, G + 1.5, 4.5);
         });
         t.photo("9_npc_tienda", 1600, () -> {
