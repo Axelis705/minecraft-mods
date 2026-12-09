@@ -299,7 +299,8 @@ cliente: `EfectosCliente.lanzar(...)`. En Blockbench, un cuadro de **partícula*
 
 Mara e Iker, la Persona de muestra, las criaturas, el Coloso, la galería y los comandos que los usan son **solo para probar la
 librería**: en los mods que usan el Core no aparecen. Se activan solos en desarrollo (runClient, runServer), en las pruebas
-automáticas o con `-Daxcore.ejemplos=true` (en el servidor y en el cliente a la vez).
+automáticas, con `-Daxcore.ejemplos=true` o, en una instancia normal (CurseForge), con un archivo vacío
+`config/axelis_core_ejemplos.txt` en la carpeta del juego (en el servidor y en el cliente a la vez; borrarlo los apaga).
 
 ## Datos (`data/`)
 
