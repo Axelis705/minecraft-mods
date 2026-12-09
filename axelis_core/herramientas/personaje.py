@@ -283,10 +283,14 @@ def personaje(p, emocion=None, salida=None):
         caja("head", -4.6, 30.6, -4.6, 9.2, 3, 9.2, tela(p["gorro"], 22, dobladillo=False))
         caja("head", -4.75, 30.2, -4.75, 9.5, 1.2, 9.5, tela(cla(p["gorro"], 0.15), 23, pliegues=False))
     if p.get("lentes"):
-        def armazon(face, x, y, w, h):
-            marco = x in (0, 3, 4, 7) or y in (0, h - 1)
-            return p["lentes"] if marco and not (x in (3, 4) and y != 1) or (x in (3, 4) and y == 1) else None
-        c.plane("head", [-4, 27.2, -4.5], 8, 3, armazon)
+        # armazón fino (barritas delgadas alrededor de cada ojo: los ojos se siguen viendo) y puente
+        fino = liso(p["lentes"])
+        for x0 in (-3.3, 0.7):
+            caja("head", x0, 29.8, -4.62, 2.6, 0.3, 0.15, fino)
+            caja("head", x0, 27.3, -4.62, 2.6, 0.3, 0.15, fino)
+            caja("head", x0, 27.6, -4.62, 0.3, 2.2, 0.15, fino)
+            caja("head", x0 + 2.3, 27.6, -4.62, 0.3, 2.2, 0.15, fino)
+        caja("head", -0.7, 28.9, -4.62, 1.4, 0.3, 0.15, fino)
         caja("head", -4.3, 28.4, -4.5, 0.4, 0.5, 4, liso(p["lentes"]))                       # patillas
         caja("head", 3.9, 28.4, -4.5, 0.4, 0.5, 4, liso(p["lentes"]))
     if p.get("barba"):
@@ -322,26 +326,28 @@ def personaje(p, emocion=None, salida=None):
         caja(f"brow_{lado}", x0 - 0.2, 29.9 + (sube * 0.5 if emocion else 0), -4.45, 2.4, 0.7, 0.5,
              liso(osc(p["pelo"], 0.15)), [0, 0, -giro * s] if emocion else None, [x0 + (2 if s < 0 else 0), 30.2, -4.2])
 
-    # la boca viva: un labio al centro y dos comisuras que giran (sonrisa o tristeza, tan poco o tanto como se quiera), el hueco
-    # de la boca abierta (se estira hacia abajo al hablar o asombrarse) y los dientes apretados del enojo
-    oscuro, lengua, diente = (74, 34, 34), (206, 96, 96), (244, 240, 232)
-    labio = liso(osc(p["piel"], 0.4))
-    c.bone("mouth_c", [0, 26.1, -4], "head")
-    caja("mouth_c", -1, 25.8, -4.3, 2, 0.6, 0.35, labio)
+    # la boca viva: una línea FINA de labios rosados, bien separada de la nariz y casi al ras de la cara (gruesa, oscura y pegada a
+    # la nariz parece bigote), con dos comisuras que giran (sonrisa o tristeza, tan poco o tanto como se quiera); debajo, el hueco de
+    # la boca abierta (se estira al hablar o asombrarse) y los dientes apretados del enojo
+    oscuro, diente = (92, 40, 46), (244, 240, 232)
+    labio = liso(mix(p["piel"], p.get("labios", (198, 86, 94)), 0.5))
+    zb = -4.38 if p.get("barba") else -4.0                                       # la cara (o la barba) a esa altura
+    c.bone("mouth_c", [0, 25.62, zb], "head")
+    caja("mouth_c", -0.7, 25.45, zb - 0.1, 1.4, 0.35, 0.1, labio)
     for sg, lado in ((-1, "r"), (1, "l")):
-        c.bone(f"mouth_{lado}", [sg * 1.0, 26.1, -4.1], "head")
+        c.bone(f"mouth_{lado}", [sg * 0.7, 25.62, zb], "head")
         # (al abrir mucho la boca las comisuras se acortan: boca de "o")
-        largo = 1.3 * (1 - 0.7 * abierta) if emocion else 1.3
-        caja(f"mouth_{lado}", -1 - largo if sg < 0 else 1, 25.8, -4.28, largo, 0.6, 0.3, labio,
-             [0, 0, -sonrisa * 34 * sg] if emocion else None, [sg * 1.0, 26.1, -4.1])
-    c.bone("mouth_open", [0, 25.8, -4], "head")
+        largo = 0.8 * (1 - 0.7 * abierta) if emocion else 0.8
+        caja(f"mouth_{lado}", -0.7 - largo if sg < 0 else 0.7, 25.45, zb - 0.09, largo, 0.35, 0.09, labio,
+             [0, 0, -sonrisa * 40 * sg] if emocion else None, [sg * 0.7, 25.62, zb])
+    c.bone("mouth_open", [0, 25.5, zb], "head")
     if not emocion:
-        c.plane("mouth_open", [-1, 23.8, -4.035], 2, 2, lambda face, x, y, w, h: oscuro if y == 0 else lengua)
+        c.plane("mouth_open", [-1, 24.5, zb - 0.035], 2, 1, lambda face, x, y, w, h: oscuro)
     elif abierta > 0.05:
-        caja("mouth_open", -1, 25.8 - abierta * 2, -4.1, 2, abierta * 2, 0.05, liso(oscuro))
+        caja("mouth_open", -1, 25.5 - abierta, zb - 0.06, 2, abierta, 0.05, liso(oscuro))
     if not emocion or dientes:
-        c.bone("mouth_teeth", [0, 26, -4], "head")
-        c.plane("mouth_teeth", [-2, 25, -4.04], 4, 1, lambda face, x, y, w, h: diente if x % 2 == 0 else osc(diente, 0.12))
+        c.bone("mouth_teeth", [0, 25.2, zb], "head")
+        c.plane("mouth_teeth", [-1.5, 24.5, zb - 0.04], 3, 1, lambda face, x, y, w, h: diente if x != 1 else osc(diente, 0.1))
     if not emocion or rubor:
         c.bone("blush", [0, 27, -4], "head")
         rosa = mix(p["piel"], (236, 110, 110), 0.5)

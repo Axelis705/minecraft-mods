@@ -356,7 +356,7 @@ public class Persona extends CoreMob {
             int ceja = geo.bone("brow_" + l), tapa = geo.bone("lid_" + l), pupila = geo.bone("pupil_" + l);
             int comisura = geo.bone("mouth_" + l), abajo = geo.bone("cheek_" + l);
             // (mismos signos que herramientas/personaje.py; al abrir mucho la boca las comisuras se acortan: boca de "o")
-            pose.addRot(comisura, 0, 0, -sonrisa * 34F * lado * r);
+            pose.addRot(comisura, 0, 0, -sonrisa * 40F * lado * r);
             pose.mulScale(comisura, 1F - 0.7F * abierta, 1F, 1F);
             if (mejilla < 0.06F) {
                 pose.hide(abajo, true);
