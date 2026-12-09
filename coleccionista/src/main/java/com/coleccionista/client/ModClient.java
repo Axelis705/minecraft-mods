@@ -109,5 +109,7 @@ public final class ModClient {
         // solo el hotel: escenario=coleccionista_hotel
         ClientTest.scenario(Coleccionista.MODID + "_hotel", PruebaHotel::escenario);
         ClientTest.scenario(Coleccionista.MODID + "_nuevo", PruebaNuevo::escenario);
+        // solo el capítulo 1 (los sentidos): escenario=coleccionista_sentidos
+        ClientTest.scenario(Coleccionista.MODID + "_sentidos", PruebaCliente::sentidos);
     }
 }

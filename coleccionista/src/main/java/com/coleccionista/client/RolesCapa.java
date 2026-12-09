@@ -21,8 +21,8 @@ import net.minecraftforge.event.TickEvent;
 import org.joml.Matrix3f;
 import org.joml.Matrix4f;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * (Cliente) Lo que se ve de cada papel en la prueba de los sentidos, sobre el jugador (lo ven todos):
@@ -40,7 +40,8 @@ public class RolesCapa extends RenderLayer<AbstractClientPlayer, PlayerModel<Abs
     /** La pose de los brazos con esposas (las manos juntas al frente). */
     public static final ResourceLocation POSE = com.axeliscore.plat.Ids.rl(com.coleccionista.Coleccionista.MODID,
             "animations/jugador_roles.animation.json");
-    private static final Set<Integer> POSADOS = new HashSet<>();
+    /** A quién le está tocando qué pose (id de la entidad → animación). */
+    private static final Map<Integer, String> POSADOS = new HashMap<>();
 
     public RolesCapa(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> p) {
         super(p);
@@ -55,32 +56,47 @@ public class RolesCapa extends RenderLayer<AbstractClientPlayer, PlayerModel<Abs
         }
     }
 
-    /** Cada tick: a quien trae esposas, los brazos juntos al frente; a quien se las quitó, normal otra vez. */
+    /**
+     * Cada tick, la pose de los brazos: con esposas, las manos juntas al frente (y con la linterna, las manos juntas apuntando al
+     * frente); sin esposas pero con la linterna, el brazo derecho apuntando al frente. A quien ya no le toca, normal otra vez.
+     */
     public static void init() {
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent e) -> {
             if (e.phase != TickEvent.Phase.END) {
                 return;
             }
             Minecraft mc = Minecraft.getInstance();
-            Set<Integer> ahora = new HashSet<>();
+            Map<Integer, String> ahora = new HashMap<>();
             if (mc.level != null) {
                 for (Player p : mc.level.players()) {
-                    if ("ESPOSAS".equals(SentidosCliente.rolDe(p.getUUID())) && !p.isSpectator()) {
-                        ahora.add(p.getId());
-                        if (!POSADOS.contains(p.getId()) || !PosesJugadorCliente.animando(p)) {
-                            PosesJugadorCliente.tocar(p.getId(), POSE, "esposado", 1F);
-                        }
+                    if (p.isSpectator()) {
+                        continue;
+                    }
+                    boolean esposas = "ESPOSAS".equals(SentidosCliente.rolDe(p.getUUID())), luz = conLinterna(p);
+                    String anim = esposas ? (luz ? "esposado_linterna" : "esposado")
+                            : luz ? (p.getMainArm() == net.minecraft.world.entity.HumanoidArm.LEFT ? "linterna_izq" : "linterna") : null;
+                    if (anim == null) {
+                        continue;
+                    }
+                    ahora.put(p.getId(), anim);
+                    if (!anim.equals(POSADOS.get(p.getId())) || !PosesJugadorCliente.animando(p)) {
+                        PosesJugadorCliente.tocar(p.getId(), POSE, anim, 1F);
                     }
                 }
             }
-            for (Integer id : POSADOS) {
-                if (!ahora.contains(id)) {
+            for (Integer id : POSADOS.keySet()) {
+                if (!ahora.containsKey(id)) {
                     PosesJugadorCliente.parar(id);
                 }
             }
             POSADOS.clear();
-            POSADOS.addAll(ahora);
+            POSADOS.putAll(ahora);
         });
+    }
+
+    /** ¿Trae la linterna del cuarto de las muñecas en la mano principal? (la de la pose; el haz sale aunque la traiga en la otra) */
+    static boolean conLinterna(Player p) {
+        return p.getMainHandItem().is(com.coleccionista.registry.ModRegistry.LINTERNA.get());
     }
 
     @Override

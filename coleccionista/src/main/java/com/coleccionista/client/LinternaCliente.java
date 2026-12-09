@@ -63,15 +63,18 @@ public final class LinternaCliente {
             Vec3 up = der.cross(dir).normalize();
             Vec3 o;
             boolean primera = p == mc.player && mc.options.getCameraType().isFirstPerson();
+            int lado = p.getMainArm() == net.minecraft.world.entity.HumanoidArm.LEFT ? -1 : 1;
             if (primera) {
-                // en primera persona: de la mano (abajo a la derecha de la vista)
-                o = cam.add(dir.scale(0.55)).add(der.scale(0.22)).add(up.scale(-0.22));
+                // en primera persona: del vidrio de la linterna (abajo a la derecha de la vista: ver el "display" en linterna.py)
+                o = cam.add(dir.scale(0.66)).add(der.scale(0.26 * lado)).add(up.scale(-0.25));
             } else {
-                // en tercera persona: de las manos, al frente del pecho
+                // en tercera persona: del vidrio, con el brazo apuntando al frente (pose "linterna" de jugador_roles): a la altura del
+                // pecho alto, casi un bloque al frente y un poquito hacia el lado de la mano que la lleva
                 Vec3 pos = p.getPosition(pt);
                 float yaw = (float) Math.toRadians(net.minecraft.util.Mth.rotLerp(pt, p.yBodyRotO, p.yBodyRot));
                 Vec3 frente = new Vec3(-Math.sin(yaw), 0, Math.cos(yaw));
-                o = pos.add(0, p.getBbHeight() * (p.isCrouching() ? 0.5 : 0.58), 0).add(frente.scale(0.5));
+                Vec3 derecha = frente.cross(new Vec3(0, 1, 0));
+                o = pos.add(0, p.getBbHeight() * 0.667, 0).add(frente.scale(0.95)).add(derecha.scale(0.1 * lado));
             }
             // se corta en la primera pared
             var hit = mc.level.clip(new ClipContext(o, o.add(dir.scale(LARGO)), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, p));
