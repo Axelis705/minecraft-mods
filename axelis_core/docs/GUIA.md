@@ -403,6 +403,11 @@ sobre los NPC** y el **diario** salen con el estilo cuando el NPC tiene `tema(Th
 diamante, cuenta y letreros en Negra con contorno, teclas de cristal y la calificación en diamantes. **Estados del jugador** (las
 fichas arriba de la barra de objetos): salen con el estilo si hay algún mod con `estiloAxelis` instalado.
 
+**Armas del estilo:** las armas (`ArmaDef`) de un mod con `estiloAxelis` sacan solas su mira (cuatro rayitas con un diamante hueco;
+al pegar, la marca en diagonal, dorada con diamante si fue en la cabeza), la ficha de balas abajo a la derecha (nombre en etiqueta,
+balas en letra Negra, un diamante por bala o una línea por tramos si el cargador es grande) y la recarga (una línea con un diamante
+que la recorre). Para dibujarlas a mano: `ArmasCliente.miraAxelis(...)` y `ArmasCliente.municionAxelis(...)`.
+
 **Tamaño de la interfaz:** al abrir el juego el Core lo pone en 3 (para eso están hechas las interfaces). Se cambia en la
 configuración del Core: `escala_interfaz` (0 = no tocar).
 

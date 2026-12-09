@@ -345,13 +345,9 @@ final class AxelisScenario {
         Axelis.texto(g, "¡Es el Rey! ¡Tírale a las alas!", ox + 30, oy + 17, Axelis.BLANCO);
 
         // --- el arma (abajo a la derecha): nombre, balas en Negra y un diamante por bala
-        int gw = 118, gh = 30, gx = w - gw - 12, gy = h - gh - 14;
-        Axelis.panel(g, gx, gy, gw, gh, 0, 1F, 0.67F);
-        Axelis.etiqueta(g, "Escopeta doble", gx + 8, gy + 6, Axelis.GRIS);
-        int fin = Axelis.negra(g, "2", gx + 8, gy + 16, Axelis.BLANCO);
-        Axelis.texto(g, "/2", fin + 3, gy + 19, Axelis.TENUE);
-        Axelis.diamante(g, gx + gw - 12, gy + 21, 3, Axelis.ORO, 1F);
-        Axelis.diamante(g, gx + gw - 23, gy + 21, 3, Axelis.ORO, 1F);
+        // (lo dibuja el Core solo para las armas de los mods con el estilo: aquí se llama a mano, con la mira al pegar en la cabeza)
+        com.axeliscore.arma.client.ArmasCliente.municionAxelis(g, w, h, "Escopeta doble", 1, 2, 0.6F);
+        com.axeliscore.arma.client.ArmasCliente.miraAxelis(g, w, h, 2F, 0.3F, 0F, 0.8F, true);
     }
 
     /** Abre un minijuego con el tema Axelis jugándose solo. */
