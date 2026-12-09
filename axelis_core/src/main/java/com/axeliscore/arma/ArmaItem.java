@@ -47,6 +47,27 @@ public class ArmaItem extends CoreItem {
         return false;
     }
 
+    /**
+     * En un mod con el estilo Axelis el arma trae su cuadro: daño y cadencia en barras, cargador, recarga y las teclas. En los
+     * demás mods sigue la ayuda de siempre ({@link #tooltip}).
+     */
+    @Override
+    public com.axeliscore.ui.InfoCard card(ItemStack stack, boolean detail) {
+        if (!com.axeliscore.AxelisCore.esAxelis(def.id.getNamespace())) {
+            return null;
+        }
+        float golpe = def.dano * def.perdigones, porSeg = 20F / Math.max(1, def.cadencia);
+        com.axeliscore.ui.InfoCard c = new com.axeliscore.ui.InfoCard(stack.getHoverName()).axelis().icon(stack)
+                .subtitle(Component.translatable("axelis_core.arma.t.tipo"))
+                .bar(Component.translatable("axelis_core.arma.t.dano"), Math.min(1F, golpe / 20F), com.axeliscore.ui.Axelis.ORO, fmt(golpe))
+                .bar(Component.translatable("axelis_core.arma.t.cadencia"), Math.min(1F, porSeg / 10F), com.axeliscore.ui.Axelis.BLANCO,
+                        Component.translatable("axelis_core.arma.t.por_seg", fmt(porSeg)).getString())
+                .pair(Component.translatable("axelis_core.arma.t.cargador"), Component.literal(String.valueOf(def.cargador)))
+                .pair(Component.translatable("axelis_core.arma.t.recarga"),
+                        Component.translatable("axelis_core.arma.t.seg", fmt(def.recarga / 20F)));
+        return c.hint(Component.translatable("axelis_core.arma.teclas"));
+    }
+
     @Override
     protected void tooltip(ItemStack stack, Consumer<Component> add) {
         add.accept(Component.translatable("axelis_core.arma.dano", fmt(def.dano * def.perdigones)).withStyle(net.minecraft.ChatFormatting.GRAY));

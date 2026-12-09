@@ -13,7 +13,7 @@ public final class CoreArmas {
             .proyectil(AxelisCore.MODID + ":fragmento", 2.8F).dispersion(0.8F, 0.15F).retroceso(2.2F, 0.35F).zoom(0.8F, false)
             .sonidos("minecraft:item.crossbow.shoot", "minecraft:item.crossbow.loading_middle")
             .sonidosRecarga("minecraft:item.crossbow.loading_end", "").fogonazo(0).casquillos(false).rastro(0).humo(false)
-            .culatazo(0.06F, 3.5F));
+            .culatazo(0.06F, 3.5F).sonidoImpacto("minecraft:entity.arrow.hit_player"));
 
     private CoreArmas() {
     }

@@ -223,18 +223,24 @@ def ballesta_cristal():
     a.caja('arma', [-1.1, 2.9, -10.4], [2.2, 2.4, 1.6], m.acero)                          # cabeza de metal
     a.caja('arma', [-1.25, 3.2, -4], [2.5, 0.5, 0.8], m.laton)                            # abrazaderas de latón
     a.caja('arma', [-1.25, 3.2, 1.6], [2.5, 0.5, 0.8], m.laton)
-    # las palas: de cristal, con una grapa de acero donde nacen
+    # las palas: de cristal, con una grapa de acero donde nacen (cada pala y sus picos giran igual: mismo pivote y mismo ángulo)
     a.caja('arma', [-3, 3.8, -9.8], [6, 1.0, 1.2], m.acero)
-    a.caja('arma', [-8.6, 3.7, -9.7], [5.8, 1.1, 1.2], cristal, rot=[0, -14, 0], piv=[-3, 4.2, -9.2])
-    a.caja('arma', [2.8, 3.7, -9.7], [5.8, 1.1, 1.2], cristal, rot=[0, 14, 0], piv=[3, 4.2, -9.2])
-    a.caja('arma', [-9.6, 3.4, -8.4], [1.2, 1.7, 1.2], cristal, rot=[0, -14, 30], piv=[-9, 4.2, -7.8])   # puntas
-    a.caja('arma', [8.4, 3.4, -8.4], [1.2, 1.7, 1.2], cristal, rot=[0, 14, -30], piv=[9, 4.2, -7.8])
-    a.caja('arma', [-0.6, 5.3, -11.4], [1.2, 1.6, 1.2], cristal, rot=[35, 0, 0], piv=[0, 5.4, -10.6])    # mira de cristal
+    for s in (-1, 1):
+        giro, piv = [0, 12 * s, 0], [3 * s, 4.2, -9.2]
+
+        def pala(x, y, z, w, h, d):
+            a.caja('arma', [x if s > 0 else -x - w, y, z], [w, h, d], cristal, rot=giro, piv=piv)
+        pala(2.9, 3.7, -9.7, 5.6, 1.1, 1.2)                # la pala
+        pala(4.2, 4.8, -9.5, 0.8, 0.9, 0.8)                # picos que le crecen encima
+        pala(6.0, 4.8, -9.45, 0.7, 1.4, 0.7)
+        a.caja('arma', [7.8 * s - (0 if s > 0 else 1.0), 3.5, -8.6], [1.0, 1.5, 4.4], cristal)   # puntas (la cuerda se mete)
+    a.caja('arma', [-0.45, 5.3, -10.3], [0.9, 1.3, 0.9], cristal)                          # mira: un pico de cristal
     a.caja('arma', [-1.6, 1.2, -12.4], [3.2, 0.6, 0.6], m.acero)                          # estribo
     a.caja('arma', [-1.6, 1.2, -12.4], [0.6, 2.4, 0.6], m.acero)
     a.caja('arma', [1.0, 1.2, -12.4], [0.6, 2.4, 0.6], m.acero)
     a.caja('arma', [-0.3, 1.6, 2.4], [0.6, 1.4, 3.2], m.acero, rot=[10, 0, 0], piv=[0, 3, 2.4])   # disparador
     a.caja('arma', [-0.7, 5.2, -3.6], [1.4, 0.7, 1.4], m.laton)                           # nuez
+    a.caja('arma', [-1.3, 2.2, 8.4], [2.6, 1.6, 1.6], cristal)                            # gema en la culata
     a.hueso('cuerda', [0, 4.3, -8.5])
     a.caja('cuerda', [-8.4, 4.15, -8.6], [16.8, 0.3, 0.3], m.liso(m.CUERDA))
     a.hueso('municion', [0, 5.6, -8], 'cuerda')                                           # el fragmento cargado

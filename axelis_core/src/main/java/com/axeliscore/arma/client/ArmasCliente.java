@@ -74,6 +74,8 @@ public final class ArmasCliente {
     /** (Core) Al arrancar el cliente. */
     public static void init() {
         com.axeliscore.fx.client.Hud.add(ArmasCliente::hud);
+        // un proyectil mío le pegó a alguien (lo avisa el servidor): la misma marca en la mira que con las balas
+        com.axeliscore.data.client.ClientData.listen("axelis_core:arma_marca", tag -> marcar(1, com.axeliscore.plat.Nbt.b(tag, "cabeza")));
         //#if MC >= 26.1
         //$$ net.minecraftforge.event.TickEvent.ClientTickEvent.Post.BUS.addListener(e -> tick());
         //$$ net.minecraftforge.client.event.ComputeFovModifierEvent.BUS.addListener(ArmasCliente::fov);
@@ -118,6 +120,25 @@ public final class ArmasCliente {
     }
 
     /** El arma en la mano del jugador propio (null si no trae). */
+    /** Cuántas veces he acertado desde que abrí el juego (para las pruebas). */
+    public static int aciertos;
+
+    /** Le pegué a alguien (con balas, o con un proyectil que avisa el servidor): la marca en la mira, el "¡tac!" y, con el estilo, un golpecito de cámara. */
+    static void marcar(int pego, boolean cabeza) {
+        ArmaDef d = enMano();
+        LocalPlayer p = Minecraft.getInstance().player;
+        if (d == null || p == null) {
+            return;
+        }
+        marca = 6;
+        marcaCabeza = cabeza;
+        aciertos++;
+        if (com.axeliscore.AxelisCore.esAxelis(d.id.getNamespace())) {
+            com.axeliscore.fx.client.FxClient.fx(com.axeliscore.fx.Fx.SHAKE, 0, cabeza ? 0.22F : 0.12F, 4);
+        }
+        sonido(p.getEyePosition(), d.sonidoImpacto, 0.55F + Math.min(0.35F, pego * 0.05F), cabeza ? 1.3F : 0.95F + p.getRandom().nextFloat() * 0.1F);
+    }
+
     public static ArmaDef enMano() {
         LocalPlayer p = Minecraft.getInstance().player;
         if (p == null) {
@@ -358,13 +379,7 @@ public final class ArmasCliente {
         }
         // le pegaste: la marca en la cruz y el "¡tac!" (uno solo aunque peguen varios perdigones)
         if (pego > 0) {
-            marca = 6;
-            marcaCabeza = cabeza;
-            if (com.axeliscore.AxelisCore.esAxelis(d.id.getNamespace())) {
-                // que se sienta: un golpecito de cámara al acertar (más si fue en la cabeza)
-                com.axeliscore.fx.client.FxClient.fx(com.axeliscore.fx.Fx.SHAKE, 0, cabeza ? 0.22F : 0.12F, 4);
-            }
-            sonido(ojo, d.sonidoImpacto, 0.55F + Math.min(0.35F, pego * 0.05F), cabeza ? 1.3F : 0.95F + p.getRandom().nextFloat() * 0.1F);
+            marcar(pego, cabeza);
         }
     }
 
@@ -607,10 +622,11 @@ public final class ArmasCliente {
      * mira, la recarga: una línea con un diamante que la recorre. {@code recarga}: 0..1, o negativo si no está recargando.
      */
     public static void municionAxelis(G g, int w, int h, String nombre, int bal, int cap, float recarga) {
-        int gw = 118, gh = 30, gx = w - gw - 12, gy = h - gh - 14;
+        // el panel se ensancha para que quepa el nombre entero (hasta un tope); "pocas balas" solo cuenta en cargadores de 4 o más
+        int gw = Math.max(118, Math.min(176, com.axeliscore.ui.Axelis.anchoEtiqueta(nombre, 2) + 18)), gh = 30, gx = w - gw - 12, gy = h - gh - 14;
         com.axeliscore.ui.Axelis.panel(g, gx, gy, gw, gh, 0, 1F, 0.67F);
-        com.axeliscore.ui.Axelis.etiqueta(g, Ui.fit(nombre, gw - 30), gx + 8, gy + 6, com.axeliscore.ui.Axelis.GRIS);
-        int cn = bal == 0 ? com.axeliscore.ui.Axelis.ROJO_CLARO : bal <= Math.max(1, cap / 4) ? com.axeliscore.ui.Axelis.ORO
+        com.axeliscore.ui.Axelis.etiqueta(g, nombre, gx + 8, gy + 6, com.axeliscore.ui.Axelis.GRIS);
+        int cn = bal == 0 ? com.axeliscore.ui.Axelis.ROJO_CLARO : cap >= 4 && bal <= cap / 4 ? com.axeliscore.ui.Axelis.ORO
                 : com.axeliscore.ui.Axelis.BLANCO;
         int fin = com.axeliscore.ui.Axelis.negra(g, String.valueOf(bal), gx + 8, gy + 16, cn);
         com.axeliscore.ui.Axelis.texto(g, "/" + cap, fin + 3, gy + 19, com.axeliscore.ui.Axelis.TENUE);

@@ -9,6 +9,9 @@ celular, cartas…) no lo usan.
   distintas, Forge carga la más nueva. Por eso **nunca se quita ni se cambia** algo público: solo se agrega, y se sube
   `AxelisCore.API`.
 
+> **¿Vas a hacer un mod nuevo? Empieza por [`RECETAS.md`](RECETAS.md)**: una página con lo que hay que copiar para cada cosa (ventana,
+> personaje, jefe, arma, minijuego, efectos) y dónde está el ejemplo que ya funciona. Esta guía es el detalle.
+
 ## Hacer un mod nuevo (la Fábrica)
 
 ```
@@ -407,7 +410,8 @@ fichas arriba de la barra de objetos): salen con el estilo si hay algún mod con
 modelo 3D, el de la mano, la textura y los modelos del objeto para 1.20.1 y 26.x) y `materiales.py` (madera, acero, latón, cuerda...).
 Desde otro mod: `import armas; armas.configurar("mimod", carpeta_assets)`. La muestra es la **ballesta de cristal**
 (`arma/CoreArmas`, objeto en `registry/CoreItems`; `/give @p axelis_core:ballesta_cristal` con los ejemplos prendidos). Al acertar,
-las armas de un mod con el estilo dan un golpecito de cámara.
+las armas de un mod con el estilo dan un golpecito de cámara. Y en el inventario traen su **cuadro** solas (`ArmaItem.card`: daño y
+cadencia en barras, cargador, recarga, teclas). Cualquier `CoreItem.card` de un mod con el estilo sale con el estilo sin pedirlo.
 
 **Armas del estilo:** las armas (`ArmaDef`) de un mod con `estiloAxelis` sacan solas su mira (cuatro rayitas con un diamante hueco;
 al pegar, la marca en diagonal, dorada con diamante si fue en la cabeza), la ficha de balas abajo a la derecha (nombre en etiqueta,
@@ -484,7 +488,7 @@ public static final ArmaDef REVOLVER = Armas.registrar(new ArmaDef(MODID, "revol
   `.perdigones(n)` para escopetas, `.atraviesa(n)`, `.alcance`, `.dispersion(cadera, apuntando)`, `.critico`, `.empuje`, `.automatica()`.
 - **Solo a quien debe**: `.solo(predicado)`: las balas atraviesan a todo lo demás (no rompen el juego normal).
 - **Al pegar** (Core 1.11.1): el que dispara ve una marca en la cruz (amarilla en la cabeza) y oye `.sonidoImpacto("mod:arma.impacto")`
-  (si no se pone, solo la marca). Solo con balas; los proyectiles no.
+  (si no se pone, solo la marca). Con balas al instante; con proyectiles (Core 2.0) cuando el servidor avisa que pegó.
 - **Recarga** con R (o al quedarse sin balas): `Recarga.CARGADOR | TAMBOR | QUIEBRE | UNO_A_UNO | TENSAR | TUBO`.
 - **Mejoras**: `Armas.mejora((jugador, def, que, valor) -> ...)` cambia `Armas.DANO`, `CADENCIA`, `CARGADOR`, `RECARGA`... por jugador.
 - **Primera persona**: clic derecho apunta (`.zoom(fov, telescopica)`), `.enMano(x, y, z)`, `.apuntando(x, y, z)`, `.escalaMano(s)`,

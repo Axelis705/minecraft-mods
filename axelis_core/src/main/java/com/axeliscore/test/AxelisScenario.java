@@ -28,11 +28,22 @@ final class AxelisScenario {
     private static final ResourceLocation MARA = Ids.core("textures/entity/persona/mara.png");
     /** Se dibuja el HUD de ejemplo. */
     static boolean hud;
+    private static int aciertosAntes;
+    /** Se dibuja el cuadro del arma que hay en la mano. */
+    static boolean tarjetaArma;
 
     static void register() {
         Hud.add((g, w, h) -> {
             if (hud) {
                 muestra(g, w, h);
+            }
+            if (tarjetaArma) {
+                // el cuadro que sale al pasar el ratón por un arma de un mod con el estilo
+                net.minecraft.world.item.ItemStack st = net.minecraft.client.Minecraft.getInstance().player.getMainHandItem();
+                com.axeliscore.ui.InfoCard c = com.axeliscore.ui.client.Tooltips.cardFor(st, false);
+                if (c != null) {
+                    com.axeliscore.ui.client.Cards.draw(g, c, 24, 40, 1F);
+                }
             }
         });
         ClientTest.scenario("axelis", AxelisScenario::pasos);
@@ -321,9 +332,20 @@ final class AxelisScenario {
             t.lookFrom(0.5, G, 0.5, 0.5, G + 1.6, 8.5);
         });
         t.photo("14_arma", 500, () -> t.check(com.axeliscore.arma.client.ArmasCliente.enMano() != null, "la ballesta de cristal está en la mano"));
-        t.photo("14_arma_disparo", 250, com.axeliscore.arma.client.ArmasCliente::pruebaDisparar);
-        t.photo("14_arma_recarga", 600, () -> {
+        // un blanco quieto enfrente: el fragmento le pega y el servidor avisa (marca en la mira, sonido y golpecito de cámara)
+        t.add("axelis: arma blanco", 700, () -> {
+            t.cmd("summon minecraft:husk 0.5 -60 6.5 {NoAI:1b,Rotation:[180f,0f]}");
+            aciertosAntes = com.axeliscore.arma.client.ArmasCliente.aciertos;
         });
+        t.photo("14_arma_disparo", 250, com.axeliscore.arma.client.ArmasCliente::pruebaDisparar);
+        t.photo("14_arma_recarga", 600, () -> t.check(com.axeliscore.arma.client.ArmasCliente.aciertos > aciertosAntes,
+                "el proyectil del arma avisa al tirador que pegó (marca en la mira)"));
+        t.photo("14_arma_tarjeta", 1400, () -> {
+            tarjetaArma = true;
+            t.check(com.axeliscore.ui.client.Tooltips.cardFor(net.minecraft.client.Minecraft.getInstance().player.getMainHandItem(), false) != null,
+                    "el arma de un mod con el estilo trae su cuadro");
+        });
+        t.add("axelis: arma fuera", 100, () -> tarjetaArma = false);
         t.add("axelis: fin", 300, () -> {
             t.cmd("kill @e[type=!player]");
             Screens.close();
