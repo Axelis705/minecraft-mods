@@ -277,9 +277,9 @@ public final class Dioses {
             Pactos.gota(p, e, 0.2F);
         }
         boolean pesada = false;
-        for (net.minecraft.world.entity.EquipmentSlot s : new net.minecraft.world.entity.EquipmentSlot[] {net.minecraft.world.entity.EquipmentSlot.HEAD,
+        for (net.minecraft.world.entity.EquipmentSlot pieza : new net.minecraft.world.entity.EquipmentSlot[] {net.minecraft.world.entity.EquipmentSlot.HEAD,
                 net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET}) {
-            String id = Plat.itemId(p.getItemBySlot(s).getItem());
+            String id = Plat.itemId(p.getItemBySlot(pieza).getItem());
             for (String m : PESADA) {
                 pesada |= id.contains(m);
             }
@@ -287,11 +287,13 @@ public final class Dioses {
         if (pesada) {
             efecto(p, "slowness", 0);
         }
-        // dobles que quedaron de antes (se cerró el mundo con uno puesto): fuera
-        for (LivingEntity x : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(24), x -> x.getTags().contains(DOBLE))) {
-            if (!DOBLES.containsKey(x)) {
-                x.discard();
-            }
+        // dobles que quedaron de antes (se cerró el mundo con uno puesto): fuera, una vez al empezar (con el comando: las etiquetas
+        // de las entidades cambiaron de nombre entre versiones)
+        var s = Plat.server(p);
+        if (e.ver("limpio") == 0 && s != null) {
+            e.poner("limpio", 1);
+            s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "execute as " + p.getStringUUID()
+                    + " at @s run kill @e[type=minecraft:armor_stand,tag=" + DOBLE + ",distance=..48]");
         }
         Pactos.gota(p, e, Pactos.subio(p, e, Stats.MOB_KILLS) * 0.4F);
         Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
@@ -306,7 +308,9 @@ public final class Dioses {
         s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "execute as " + p.getStringUUID()
                 + " at @s run summon minecraft:armor_stand ~ ~ ~ {ShowArms:1b,NoBasePlate:1b,Tags:[\"" + DOBLE + "\"],Rotation:[" + p.getYRot() + "f,0f]}");
         LivingEntity doble = null;
-        for (LivingEntity x : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(2), x -> x.getTags().contains(DOBLE))) {
+        // el recién puesto: el soporte de armadura que acaba de nacer junto a ella
+        for (LivingEntity x : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(2),
+                x -> x.tickCount < 2 && net.minecraft.world.entity.EntityType.getKey(x.getType()).getPath().equals("armor_stand"))) {
             if (!DOBLES.containsKey(x)) {
                 doble = x;
                 x.setCustomName(p.getName());
