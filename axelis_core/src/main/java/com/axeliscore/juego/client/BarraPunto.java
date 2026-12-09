@@ -152,6 +152,10 @@ public class BarraPunto extends Minijuego {
         preparar();
         int k = Math.min(i, intentos - 1);
         int bx = x + 6, bw = w - 12, by = y + h / 2 - 7, bh = 14;
+        if (tema != null && tema.axelis) {
+            dibujarAxelis(g, t, x, y, w, h, k);
+            return;
+        }
         // fondo de la barra: rojo en las orillas que pasa a ámbar
         Ui.round(g, bx - 2, by - 2, bw + 4, bh + 4, 0xFF140C06);
         for (int s = 0; s < bw; s += 2) {
@@ -196,6 +200,51 @@ public class BarraPunto extends Minijuego {
             int c = d < i || (d == i && parada >= 0) ? (notas[d] >= 1 ? 0xFFFFD35A : notas[d] >= 0.5F ? 0xFF7FE07A : 0xFFE05A4A) : d == i ? tema.accent
                     : 0xFF4A3A2A;
             Ui.round(g, dx + d * 14, y + h - 9, 8, 6, c);
+        }
+    }
+
+    /** Lo mismo con el estilo Axelis: carril de cristal oscuro, zona buena en verde suave, la perfecta en dorado y la marca con diamantes. */
+    private void dibujarAxelis(G g, float t, int x, int y, int w, int h, int k) {
+        final int blanco = com.axeliscore.ui.Axelis.BLANCO, oro = com.axeliscore.ui.Axelis.ORO, verde = com.axeliscore.ui.Axelis.VERDE;
+        int bx = x + 8, bw = w - 16, by = y + h / 2 - 5, bh = 8;
+        g.fill(bx, by, bx + bw, by + bh, Ui.alpha(com.axeliscore.ui.Axelis.NEGRO, 0.55F));
+        g.fill(bx, by - 1, bx + bw, by, Ui.alpha(blanco, 0.28F));
+        g.fill(bx, by + bh, bx + bw, by + bh + 1, Ui.alpha(blanco, 0.28F));
+        for (int m = 0; m <= 10; m++) {
+            int mx = bx + (bw - 1) * m / 10;
+            g.fill(mx, by + bh + 2, mx + 1, by + bh + (m % 5 == 0 ? 5 : 3), Ui.alpha(blanco, 0.35F));
+        }
+        float lat = 0.8F + 0.2F * (float) Math.sin(t * 6);
+        int zb0 = bx + (int) ((centros[k] - zonaBien / 2) * bw), zb1 = bx + (int) ((centros[k] + zonaBien / 2) * bw);
+        g.fill(zb0, by, zb1, by + bh, Ui.alpha(verde, 0.45F * lat));
+        g.fill(zb0, by, zb0 + 1, by + bh, verde);
+        g.fill(zb1 - 1, by, zb1, by + bh, verde);
+        int zp0 = bx + (int) ((centros[k] - zonaPerfecta / 2) * bw), zp1 = Math.max(zp0 + 2, bx + (int) ((centros[k] + zonaPerfecta / 2) * bw));
+        g.fill(zp0, by - 1, zp1, by + bh + 1, oro);
+        float mx = parada >= 0 ? parada : marca();
+        int cx = bx + (int) (mx * bw);
+        float nota = notas[Math.min(i, intentos - 1)];
+        int col = parada >= 0 ? (nota >= 1 ? oro : nota >= 0.5F ? verde : com.axeliscore.ui.Axelis.ROJO_CLARO) : blanco;
+        if (parada < 0) {
+            for (int e = 1; e <= 4; e++) {
+                float pf = (float) (0.5 - 0.5 * Math.cos((fase - e * 0.02F * velocidad) * Math.PI));
+                int ex = bx + (int) (pf * bw);
+                g.fill(ex, by + 1, ex + 1, by + bh - 1, Ui.alpha(blanco, 0.35F - e * 0.07F));
+            }
+        }
+        g.fill(cx, by - 5, cx + 1, by + bh + 5, col);
+        com.axeliscore.ui.Axelis.diamante(g, cx, by - 8, 2, col, 1F);
+        com.axeliscore.ui.Axelis.diamante(g, cx, by + bh + 8, 2, col, 1F);
+        // los intentos: un diamante por cada uno (lleno con su nota; hueco el que toca y los que faltan)
+        int dx = x + w / 2 - (intentos - 1) * 6;
+        for (int d = 0; d < intentos; d++) {
+            boolean hecho = d < i || (d == i && parada >= 0);
+            if (hecho) {
+                com.axeliscore.ui.Axelis.diamante(g, dx + d * 12, y + h - 6, 3,
+                        notas[d] >= 1 ? oro : notas[d] >= 0.5F ? verde : com.axeliscore.ui.Axelis.ROJO_CLARO, 1F);
+            } else {
+                com.axeliscore.ui.Axelis.diamanteHueco(g, dx + d * 12, y + h - 6, 3, d == i ? blanco : com.axeliscore.ui.Axelis.TENUE, 1F);
+            }
         }
     }
 }

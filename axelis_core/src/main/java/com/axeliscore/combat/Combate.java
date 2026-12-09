@@ -110,22 +110,38 @@ public final class Combate {
         Plat.push(e, d.x * fuerza * k, arriba * k, d.z * fuerza * k);
     }
 
-    /** La altura del suelo bajo un punto (busca de 3 bloques arriba a 8 abajo); si no hay, la del punto. */
+    /**
+     * La altura del suelo en un punto. Si el punto está libre, es lo primero sólido hacia abajo (hasta 8 bloques): un techo bajo o
+     * la copa de un árbol encima NO cuentan. Si el punto quedó dentro del terreno (una cuesta), sube hasta 3 bloques a la superficie.
+     * Si no encuentra nada, la altura del punto.
+     */
     public static double suelo(Level l, Vec3 p) {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-        int bx = (int) Math.floor(p.x), bz = (int) Math.floor(p.z), by = (int) Math.floor(p.y);
-        for (int y = by + 3; y >= by - 8; y--) {
-            m.set(bx, y, bz);
-            BlockState st = l.getBlockState(m);
-            var shape = st.getCollisionShape(l, m);
-            if (!shape.isEmpty()) {
-                double top = y + shape.max(Direction.Axis.Y);
-                if (top <= p.y + 3.01) {
-                    return top;
+        int bx = (int) Math.floor(p.x), bz = (int) Math.floor(p.z), by = (int) Math.floor(p.y + 1.0E-4);
+        if (tope(l, m.set(bx, by, bz)) <= p.y - by + 0.01) {
+            // libre: hacia abajo hasta pisar algo
+            for (int y = by; y >= by - 8; y--) {
+                double t = tope(l, m.set(bx, y, bz));
+                if (t > 0) {
+                    return y + t;
                 }
+            }
+            return p.y;
+        }
+        // dentro del terreno: hacia arriba hasta salir
+        for (int y = by; y <= by + 3; y++) {
+            double t = tope(l, m.set(bx, y, bz));
+            if (tope(l, m.set(bx, y + 1, bz)) <= 0) {
+                return y + t;
             }
         }
         return p.y;
+    }
+
+    /** Hasta dónde llega (0 a 1) lo sólido de un bloque; 0 si se puede atravesar (aire, pasto, agua). */
+    private static double tope(Level l, BlockPos pos) {
+        var shape = l.getBlockState(pos).getCollisionShape(l, pos);
+        return shape.isEmpty() ? 0 : shape.max(Direction.Axis.Y);
     }
 
     /** El punto sobre el suelo. */

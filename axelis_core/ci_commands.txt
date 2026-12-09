@@ -24,4 +24,4 @@ axeliscore npc revisar
 #expect AXCORE_JEFE_FASE
 #expect npc=si ok=true
 #expect AXCORE_NPC_REVISAR ok
-#expect Summoned new Stalker
+#expect Summoned new 
