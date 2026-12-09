@@ -46,7 +46,7 @@ Versión actual: **2.0.0 (API 17)**, el Core del estilo Axelis. Vive en la rama 
 | 8 | `NpcCliente.nombrePropio` (el mod dibuja el nombre de sus NPC) |
 | 10 | Minijuegos de habilidad (`juego/client/`: `BarraPunto`, `Ritmo`, `Aguja`, `Secuencia`), mareo/borrachera (`fx/Mareo`), poses del jugador desde animaciones (`anim/mc/PosesJugador`), cámara de cine (`cine/Cine`, `CamaraCine`) y asientos (`mundo/Asientos`) |
 | 16 | Armas (`arma/`): `ArmaDef`, `Armas`, `ArmaItem`; primera persona animada con guantes, mira, recarga (tecla R), mejoras por jugador (`Armas.mejora`), proyectiles con daño y blancos propios (`Proyectil.con`), brillo `TRAZO`, `Hud.oculto()` |
-| 17 | **Estilo Axelis** (`ui/Axelis`, `Theme.AXELIS`): la interfaz propia de los mods nuevos (cristal ahumado, guías, diamante, letras Fina y Negra, iconos), `Button.principal()`, `Fx.toastAxelis`, `InfoCard.axelis()`, `Ui.ancho` |
+| 17 | **Estilo Axelis** (`ui/Axelis`, `Theme.AXELIS`): la interfaz propia de los mods nuevos (cristal ahumado, guías, diamante, letras Fina y Negra, iconos), `Button.principal()`, `Fx.toastAxelis`, `InfoCard.axelis()`, `Ui.ancho`; barra de jefe y títulos de fase con el estilo (`Jefe.barraAxelis`, `Fase.nombre`, `Fx.titleAxelis`) |
 
 ## Estilo Axelis: la interfaz de los mods nuevos (`ui/Axelis`, API 17)
 
@@ -352,6 +352,13 @@ tam)` + `.estela .gravedad .arrastre .persigue .vida .dano .area .estado .impact
 recibe daño mientras entra a una fase, resiste estados y pone música a los que estén cerca (sounds.json con `"stream": true`).
 Renderizador: `new JefeRenderer<>(ctx, mod, nombre, sombra, escala, aspectos)` (texturas `nombre.png`, `nombre_f2.png`...).
 Ejemplo completo: `character/Coloso.java` (música hecha con `herramientas/musica.py`).
+
+**Barra y títulos con el estilo Axelis** (Core 2.0): en la clase del jefe, `@Override public boolean barraAxelis() { return true; }`.
+Entonces no usa la barra de Minecraft sino `combat/client/BarraJefe`: el nombre en letra Negra, la barra con un diamante en cada punta
+y una marca donde cambia cada fase, y debajo un diamante por fase con "FASE 2 · nombre" (`new Fase(0.6F).nombre(texto corto)`). Se
+llena al aparecer, lo recién perdido se queda un momento en blanco, late mientras el jefe entra a una fase y se desvanece al morir. El
+color sale del `.color(...)` de la fase. Los títulos de fase (`.titulo`) salen entre dos guías con el diamante arriba
+(`Fx.titleAxelis` para usarlo suelto). El Coloso de muestra ya lo usa. **Todos los jefes de los mods nuevos van así.**
 
 ## Armas (`arma/`, API 16, Core 1.11.0)
 
