@@ -138,8 +138,8 @@ public class PactoScreen extends UiScreen {
         int x = px + 126, w = pw - 126 - 10, y = py + 48;
         Axelis.negra(g, Component.translatable(d.clave()).getString(), x, y, color);
         Axelis.textoDer(g, (Dioses.TODOS.indexOf(d) + 1) + " / " + Dioses.TODOS.size(), x + w, y + 2, Axelis.TENUE);
-        Axelis.etiqueta(g, Component.translatable(d.clave() + ".titulo").getString(), x, y + 12, Axelis.GRIS);
-        y += 24;
+        Axelis.etiqueta(g, Component.translatable(d.clave() + ".titulo").getString(), x, y + 13, Axelis.GRIS);
+        y += 23;
         y = tarjeta(g, x, y, w, "don", Component.translatable("divine_pacts.rotulo.don.sub").getString(), Axelis.VERDE,
                 Component.translatable(d.clave() + ".don").getString()) + 3;
         y = tarjeta(g, x, y, w, Component.translatable(d.clave() + ".poder.nombre").getString(),
@@ -197,7 +197,7 @@ public class PactoScreen extends UiScreen {
      */
     private static int tarjeta(G g, int x, int y, int w, String rotulo, String aclaracion, int color, String texto) {
         List<String> lineas = Ui.wrap(texto, w - 14);
-        int h = 16 + lineas.size() * 9 + 3;
+        int h = 15 + lineas.size() * 9 + 2;
         g.fill(x + 1, y + 1, x + w - 1, y + h - 1, Ui.alpha(Axelis.NEGRO, 0.30F));
         Axelis.marco(g, x, y, w, h, Ui.alpha(Axelis.BLANCO, 0.16F));
         g.fill(x, y + 1, x + 2, y + h - 1, color);
@@ -208,7 +208,7 @@ public class PactoScreen extends UiScreen {
             Axelis.textoDer(g, aclaracion, x + w - 6, y + 4, Axelis.TENUE);
         }
         g.fill(x + 8, y + 13, x + w - 6, y + 14, Ui.alpha(Axelis.BLANCO, 0.10F));
-        int ty = y + 16;
+        int ty = y + 15;
         for (String linea : lineas) {
             Axelis.texto(g, linea, x + 8, ty, Axelis.BLANCO);
             ty += 9;
