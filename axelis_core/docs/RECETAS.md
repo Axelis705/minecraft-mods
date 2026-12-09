@@ -85,7 +85,8 @@ public class MiJefe extends Jefe {
 ## 5. Un enemigo común
 
 Copiar `character/Acechador.java`: hereda de `Enemigo`, que pelea como los jefes (mismos ataques con aviso, se esquivan) pero sin
-barra grande ni música. Solo se le da la lista de ataques (con `Moldes`) y sus atributos. Probar: `/summon axelis_core:acechador`.
+barra grande ni música, y **sin marcas rojas en el suelo** (eso es de jefes; para un mini jefe `marcas()` true, para un solo
+ataque `.marca(true)`). Solo se le da la lista de ataques (con `Moldes`) y sus atributos. Probar: `/summon axelis_core:acechador`.
 
 ## 5b. Una criatura pacífica o mascota
 

@@ -39,6 +39,10 @@ public class AvisoRenderer extends CoreEntityRenderer<Aviso, AvisoRenderer.Snap>
 
     @Override
     protected void draw(Snap s, PoseStack ps, Draw d, int light) {
+        if ((s.color >>> 24) == 0) {
+            // aviso sin marca (Aviso.sinMarca): pega igual, pero no se dibuja nada en el suelo
+            return;
+        }
         VB vb = d.translucent(Draw.BLANCO);
         PoseStack.Pose pose = ps.last();
         int r = (s.color >> 16) & 255, g = (s.color >> 8) & 255, bl = s.color & 255;

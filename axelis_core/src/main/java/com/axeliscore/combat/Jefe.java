@@ -112,6 +112,17 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
         return true;
     }
 
+    /** ¿Sus ataques dibujan la marca en el suelo? Los jefes sí; los {@link Enemigo} comunes no (cada {@link Ataque#marca} puede cambiarlo). */
+    protected boolean marcas() {
+        return true;
+    }
+
+    /** (Core) ¿El ataque que está haciendo ahora dibuja su marca? */
+    public boolean marcaAtaque() {
+        Ataque a = actual;
+        return a != null && a.marca != null ? a.marca : marcas();
+    }
+
     /** ¿Está dormido? (no camina, no ataca, no recibe daño y no tiene barra). */
     public boolean dormido() {
         return entityData.get(DORMIDO);

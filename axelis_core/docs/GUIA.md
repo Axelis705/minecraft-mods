@@ -469,7 +469,10 @@ recibe el golpe (`AXCORE_COMBATE_GOLPES ok`, por ticks del juego: no depende de 
 ### Enemigos comunes que pelean como jefes (`combat/Enemigo`, Core 2.0)
 
 `Enemigo` es un `Jefe` en chico: persigue al jugador y usa los mismos `Ataque` y `Moldes` (con aviso en el suelo, se esquivan), pero
-sin barra grande, sin música y sin letrero de jefe (`esJefe()` es false); lleva la barra de vida chica encima. Solo pide la lista de
+sin barra grande, sin música y sin letrero de jefe (`esJefe()` es false); lleva la barra de vida chica encima. **No marca sus
+ataques en el suelo** (decisión de Axelis: un mob normal avisa con su animación, como en Minecraft; la marca roja es de jefes). Se
+prende para un mini jefe con `protected boolean marcas() { return true; }` o en un solo ataque con `.marca(true)`; al revés, un
+ataque de jefe puede ir sin marca con `.marca(false)`, y un aviso suelto con `Aviso...sinMarca()`. Solo pide la lista de
 ataques; la animación ya viene (clips `idle`, `walk`, y si los tiene `run`, `hurt`, `death`):
 
 ```java

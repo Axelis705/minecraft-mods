@@ -11,7 +11,8 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Un enemigo común que pelea como los jefes (Core 2.0): persigue al jugador y usa {@link Ataque}s con aviso en el suelo (los mismos
- * {@link Moldes}), pero sin barra grande, sin música y sin letrero de jefe. Lleva la barra de vida chica encima, como cualquier criatura.
+ * {@link Moldes}), pero sin barra grande, sin música, sin letrero de jefe y <b>sin marcas en el suelo</b> (se pueden prender:
+ * {@link #marcas()} o {@link Ataque#marca}). Lleva la barra de vida chica encima, como cualquier criatura.
  * <pre>
  * public class Acechador extends Enemigo {
  *     static final List&lt;Ataque&gt; ATAQUES = List.of(
@@ -33,6 +34,15 @@ public abstract class Enemigo extends Jefe {
 
     /** Sus ataques. Mejor una lista {@code static final}: se pide una sola vez por clase. */
     protected abstract List<Ataque> ataques();
+
+    /**
+     * Los enemigos comunes NO marcan sus ataques en el suelo: avisan con su animación, como los mobs de Minecraft (así lo quiere
+     * Axelis). Para un mini jefe, devolver true aquí; para un solo ataque fuerte, {@code .marca(true)} en ese {@link Ataque}.
+     */
+    @Override
+    protected boolean marcas() {
+        return false;
+    }
 
     /** Qué tan rápido persigue (1 = su velocidad normal). */
     protected float caminar() {

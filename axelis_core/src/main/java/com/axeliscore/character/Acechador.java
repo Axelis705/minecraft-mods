@@ -22,7 +22,8 @@ import java.util.List;
 public class Acechador extends Enemigo {
     private static final List<Ataque> ATAQUES = List.of(
             Moldes.cono("mordida", "attack", 14, 7, 2.8F, 110, 4F).distancia(0, 2.6F).peso(3).espera(20).despues(18),
-            Moldes.salto("brinco", "attack", 22, 2, 12, 2.2F, 5F).distancia(4, 9).peso(2).espera(80).despues(25));
+            // el brinco es su ataque fuerte: ese sí se marca (ejemplo de marca(true) en un solo ataque)
+            Moldes.salto("brinco", "attack", 22, 2, 12, 2.2F, 5F).distancia(4, 9).peso(2).espera(80).despues(25).marca(true));
 
     public Acechador(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);

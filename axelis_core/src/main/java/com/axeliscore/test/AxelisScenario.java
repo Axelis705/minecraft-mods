@@ -377,6 +377,9 @@ final class AxelisScenario {
             t.lookFrom(2.2, G + 0.4, -0.6, 0.5, G + 0.9, 3.5);
         });
         t.photo("16_enemigo", 500, () -> t.cmd("execute as @e[type=axelis_core:acechador] run damage @s 6"));
+        t.photo("16_enemigo_brinco", 300, () -> t.cmd("axeliscore combate ataque brinco"));
+        t.add("axelis: enemigo brinco termina", 1500, () -> {
+        });
         t.photo("16_enemigo_mordida", 300, () -> {
             var j = CoreScenario.jefe();
             t.check(j instanceof com.axeliscore.character.Acechador && !j.esJefe() && j.getHealth() < j.getMaxHealth(),

@@ -84,6 +84,17 @@ public final class Ataque {
         return this;
     }
 
+    /**
+     * ¿Este ataque dibuja su marca en el suelo? Sin llamarlo decide el dueño: los jefes sí, los {@link Enemigo} comunes no.
+     * {@code marca(true)} en el ataque fuerte de un enemigo, o {@code marca(false)} en un ataque de jefe que no deba avisar.
+     */
+    public Ataque marca(boolean si) {
+        this.marca = si;
+        return this;
+    }
+
+    Boolean marca;
+
     public Ataque alEmpezar(Accion a) {
         this.alEmpezar = a;
         return this;
