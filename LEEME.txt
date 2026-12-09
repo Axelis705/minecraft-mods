@@ -1,1 +1,2 @@
-coleccionista 1.20.1 79f51f437d3ca6deea86b031bee0f424a24f4cec
+Jar del evento (coleccionista-1.0.0.jar, Forge 1.20.1, incluye Axelis Core 1.11.1).
+Subido el 9 de diciembre de 2026 desde el jar que mandó Axelis. sha1 83b4440743caaf9c68a8c36c9d4c430558ec8488
