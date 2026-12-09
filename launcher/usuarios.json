@@ -33,10 +33,6 @@
       "hash": "bfb81ceb33ea1ef15a97f1b8fa698382fabdde7f012fa9fd9fd48edc11e9160e",
       "sal": "ceb8ca9c6e31cda4b29bd5463f464f21"
     },
-    "felipe": {
-      "hash": "c841446a957602acc3a0e97d1f7f9ed691ac07a57a2b82e2d943217255273c04",
-      "sal": "77ce2cb8cfe66c8d58cf8d38234e1df3"
-    },
     "fueguso": {
       "hash": "d57d90d1ba6150d031648e3b5efcaa29b4a8841074e3389f2d218db8b92a9cc0",
       "sal": "4c23777751346ed45a2347716e02198d"
@@ -112,6 +108,10 @@
     "the_rocko": {
       "hash": "c2182d55a8920faedeedb8568c746784f8712c7d775b10966278b0452369a205",
       "sal": "571ae9d23eede8f828a4069f8fe4760e"
+    },
+    "toroninja": {
+      "hash": "c841446a957602acc3a0e97d1f7f9ed691ac07a57a2b82e2d943217255273c04",
+      "sal": "77ce2cb8cfe66c8d58cf8d38234e1df3"
     },
     "ushio": {
       "hash": "5514b7f3208831cab32a5f23bc8c4aa80b86bca7d49922076bbabdaa872dbc88",
