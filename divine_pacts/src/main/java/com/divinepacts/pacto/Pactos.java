@@ -1,0 +1,230 @@
+package com.divinepacts.pacto;
+
+import com.axeliscore.data.PlayerStore;
+import com.axeliscore.fx.Fx;
+import com.axeliscore.plat.Ids;
+import com.axeliscore.plat.Nbt;
+import com.axeliscore.plat.Plat;
+import com.axeliscore.vestir.Vestuario;
+import com.divinepacts.DivinePacts;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Los pactos (servidor): qué dios tiene cada jugador, su favor (0 a 100), la espera de su poder y la marca que lleva puesta.
+ * Se guarda con el jugador ({@code PlayerStore} del Core: {@code dios}, {@code favor}, {@code cd}, {@code cdMax}, {@code med}) y el
+ * cliente recibe la copia para dibujar la ventana y el HUD.
+ */
+public final class Pactos {
+    public static final String M = DivinePacts.MODID;
+    public static final String PANTALLA = M + ":pacto", ELEGIR = M + ":elegir", PODER = M + ":poder";
+    public static final float FAVOR_INICIAL = 12F;
+    private static final Map<UUID, Estado> ESTADOS = new HashMap<>();
+    private static int reloj;
+
+    private Pactos() {
+    }
+
+    // ------------------------------------------------------------------ lectura
+
+    public static Dios dios(ServerPlayer p) {
+        return Dioses.de(Nbt.s(PlayerStore.of(p, M), "dios"));
+    }
+
+    public static float favor(ServerPlayer p) {
+        return Nbt.f(PlayerStore.of(p, M), "favor");
+    }
+
+    /** Nivel del pacto según el favor: 1 devoto, 2 elegido, 3 avatar. */
+    public static int nivel(float favor) {
+        return favor >= 67 ? 3 : favor >= 34 ? 2 : 1;
+    }
+
+    public static Estado estado(ServerPlayer p) {
+        return ESTADOS.computeIfAbsent(p.getUUID(), k -> new Estado());
+    }
+
+    // ------------------------------------------------------------------ cambios
+
+    /** Sella (o cambia) el pacto: dios nuevo, favor inicial, sin espera. */
+    public static void elegir(ServerPlayer p, Dios d) {
+        CompoundTag t = PlayerStore.of(p, M);
+        t.putString("dios", d == null ? "" : d.id);
+        t.putFloat("favor", d == null ? 0 : FAVOR_INICIAL);
+        t.putLong("cd", 0);
+        t.putFloat("med", -1F);
+        Estado e = estado(p);
+        e.cuenta.clear();
+        e.vistas.clear();
+        e.medidor = -1F;
+        e.migajas = 0;
+        marca(p, d, d == null ? 0 : 1);
+        guardar(p, e);
+        if (d != null) {
+            Fx.titleAxelis(p, Component.translatable(d.clave()), Component.translatable("divine_pacts.sellado"), d.color);
+            Fx.toastAxelis(p, new ItemStack(Plat.item(d.emblema)), Component.translatable("divine_pacts.pacto_con", Component.translatable(d.clave())),
+                    Component.translatable("divine_pacts.tecla_ayuda"), d.color);
+            DivinePacts.LOGGER.info("DP_PACTO {} {}", p.getGameProfile().getName(), d.id);
+        }
+    }
+
+    /** Suma (o resta) favor. Avisa al subir o bajar de nivel y cambia la marca. */
+    public static void favor(ServerPlayer p, float cuanto) {
+        Dios d = dios(p);
+        if (d == null || cuanto == 0) {
+            return;
+        }
+        CompoundTag t = PlayerStore.of(p, M);
+        float antes = Nbt.f(t, "favor"), ahora = Math.max(0, Math.min(100, antes + cuanto));
+        if (ahora == antes) {
+            return;
+        }
+        t.putFloat("favor", ahora);
+        int n0 = nivel(antes), n1 = nivel(ahora);
+        if (n1 != n0) {
+            marca(p, d, n1);
+            Component nombre = Component.translatable("divine_pacts.nivel." + n1);
+            if (n1 > n0) {
+                Fx.titleAxelis(p, nombre, Component.translatable("divine_pacts.sube", Component.translatable(d.clave())), d.color);
+                com.axeliscore.combat.Combate.sonido(p.level(), p.position(), "minecraft:ui.toast.challenge_complete", 0.8F, 1.1F);
+            } else {
+                Fx.toastAxelis(p, new ItemStack(Plat.item(d.emblema)), Component.translatable("divine_pacts.baja"), nombre, 0xE06A5A);
+            }
+            guardar(p, estado(p));
+        }
+    }
+
+    /** Favor en pedacitos (por segundo): se junta y se suma cuando llega a un punto entero. */
+    public static void gota(ServerPlayer p, Estado e, float cuanto) {
+        e.migajas += cuanto;
+        if (Math.abs(e.migajas) >= 1F) {
+            int entero = (int) e.migajas;
+            e.migajas -= entero;
+            favor(p, entero);
+        }
+    }
+
+    /** Cuánto subió una estadística general del jugador desde la última vez (0 la primera vez que se mira). */
+    public static int subio(ServerPlayer p, Estado e, net.minecraft.resources.ResourceLocation cual) {
+        return delta(e, "g:" + cual, p.getStats().getValue(Stats.CUSTOM.get(cual)));
+    }
+
+    /** Cuántos de ese tipo ha matado desde la última vez. */
+    public static int mato(ServerPlayer p, Estado e, EntityType<?> tipo) {
+        return delta(e, "k:" + EntityType.getKey(tipo), p.getStats().getValue(Stats.ENTITY_KILLED.get(tipo)));
+    }
+
+    private static int delta(Estado e, String clave, int ahora) {
+        Integer antes = e.vistas.put(clave, ahora);
+        return antes == null ? 0 : Math.max(0, ahora - antes);
+    }
+
+    // ------------------------------------------------------------------ el poder
+
+    /** El jugador pidió su poder (tecla). El servidor comprueba el pacto y la espera. */
+    public static void poder(ServerPlayer p) {
+        Dios d = dios(p);
+        if (d == null || p.isSpectator() || !p.isAlive()) {
+            return;
+        }
+        CompoundTag t = PlayerStore.of(p, M);
+        long ahora = p.level().getGameTime(), hasta = Nbt.l(t, "cd");
+        if (ahora < hasta && hasta - ahora <= d.espera * 20L) {
+            Plat.msg(p, Component.translatable("divine_pacts.espera", (hasta - ahora + 19) / 20), true);
+            return;
+        }
+        boolean ok;
+        try {
+            ok = d.poder.usar(p, nivel(Nbt.f(t, "favor")));
+        } catch (RuntimeException ex) {
+            DivinePacts.LOGGER.error("Divine Pacts: falló el poder de {}", d.id, ex);
+            ok = false;
+        }
+        if (ok) {
+            t.putLong("cd", ahora + d.espera * 20L);
+            t.putInt("cdMax", d.espera * 20);
+            PlayerStore.save(p, M);
+            DivinePacts.LOGGER.info("DP_PODER {} {}", p.getGameProfile().getName(), d.id);
+        }
+    }
+
+    // ------------------------------------------------------------------ cada tick
+
+    /** (Mod) Cada tick del servidor: una vez por segundo, el don, la carga y el favor de cada jugador. */
+    public static void tick(MinecraftServer s) {
+        if (++reloj % 20 != 0) {
+            return;
+        }
+        for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+            Dios d = dios(p);
+            if (d == null || p.isSpectator() || !p.isAlive()) {
+                continue;
+            }
+            Estado e = estado(p);
+            float f = favor(p);
+            String quiere = d.id + "_" + nivel(f);
+            if (!e.marca.equals(quiere)) {
+                marca(p, d, nivel(f));
+            }
+            try {
+                d.cada.segundo(p, nivel(f), e);
+            } catch (RuntimeException ex) {
+                DivinePacts.LOGGER.error("Divine Pacts: falló el don de {}", d.id, ex);
+            }
+            // morir ofende a cualquier dios
+            int muertes = subio(p, e, Stats.DEATHS);
+            if (muertes > 0) {
+                favor(p, -5F * muertes);
+            }
+            int fav = Math.round(favor(p));
+            if (fav != e.favorEnviado || Math.abs(e.medidor - e.medidorEnviado) >= 0.04F) {
+                guardar(p, e);
+            }
+        }
+    }
+
+    private static void guardar(ServerPlayer p, Estado e) {
+        PlayerStore.of(p, M).putFloat("med", e.medidor);
+        e.favorEnviado = Math.round(favor(p));
+        e.medidorEnviado = e.medidor;
+        PlayerStore.save(p, M);
+    }
+
+    /** Le pone la marca de ese nivel (y le quita las demás del mod). Nivel 0 = ninguna. */
+    private static void marca(ServerPlayer p, Dios d, int nivel) {
+        MinecraftServer s = Plat.server(p);
+        if (s == null) {
+            return;
+        }
+        String quiere = d == null || nivel <= 0 ? "" : d.id + "_" + nivel;
+        for (Dios x : Dioses.TODOS) {
+            for (int n = 1; n <= 3; n++) {
+                String id = x.id + "_" + n;
+                if (!id.equals(quiere) && Vestuario.tiene(s, p.getUUID(), Ids.rl(M, id))) {
+                    Vestuario.quitar(s, p.getUUID(), Ids.rl(M, id));
+                }
+            }
+        }
+        if (!quiere.isEmpty() && !Vestuario.tiene(s, p.getUUID(), Ids.rl(M, quiere))) {
+            Vestuario.poner(s, p.getUUID(), Ids.rl(M, quiere), new CompoundTag());
+        }
+        estado(p).marca = quiere;
+    }
+
+    /** Al entrar: sin pacto, se abre la ventana para elegir. */
+    public static void alEntrar(ServerPlayer p) {
+        ESTADOS.remove(p.getUUID());
+        if (dios(p) == null) {
+            com.axeliscore.ui.CoreScreens.open(p, PANTALLA);
+        }
+    }
+}

@@ -1,0 +1,196 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.divine_pacts.anubis_1",
+    "texture_width": 128,
+    "texture_height": 128
+   },
+   "bones": [
+    {
+     "name": "head",
+     "pivot": [
+      0,
+      24,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.5,
+        21.2,
+        -2.55
+       ],
+       "size": [
+        9,
+        2.9,
+        5.1
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          6,
+          0
+         ],
+         "uv_size": [
+          9,
+          6
+         ]
+        },
+        "down": {
+         "uv": [
+          15,
+          0
+         ],
+         "uv_size": [
+          9,
+          6
+         ]
+        },
+        "east": {
+         "uv": [
+          0,
+          6
+         ],
+         "uv_size": [
+          6,
+          3
+         ]
+        },
+        "north": {
+         "uv": [
+          6,
+          6
+         ],
+         "uv_size": [
+          9,
+          3
+         ]
+        },
+        "west": {
+         "uv": [
+          15,
+          6
+         ],
+         "uv_size": [
+          6,
+          3
+         ]
+        },
+        "south": {
+         "uv": [
+          21,
+          6
+         ],
+         "uv_size": [
+          9,
+          3
+         ]
+        }
+       }
+      },
+      {
+       "origin": [
+        -3.4,
+        19.9,
+        -2.5
+       ],
+       "size": [
+        6.8,
+        1.4,
+        0.5
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          31,
+          0
+         ],
+         "uv_size": [
+          7,
+          1
+         ]
+        },
+        "down": {
+         "uv": [
+          38,
+          0
+         ],
+         "uv_size": [
+          7,
+          1
+         ]
+        },
+        "east": {
+         "uv": [
+          30,
+          1
+         ],
+         "uv_size": [
+          1,
+          2
+         ]
+        },
+        "north": {
+         "uv": [
+          31,
+          1
+         ],
+         "uv_size": [
+          7,
+          2
+         ]
+        },
+        "west": {
+         "uv": [
+          38,
+          1
+         ],
+         "uv_size": [
+          1,
+          2
+         ]
+        },
+        "south": {
+         "uv": [
+          39,
+          1
+         ],
+         "uv_size": [
+          7,
+          2
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "right_arm",
+     "pivot": [
+      -5,
+      22,
+      0
+     ]
+    },
+    {
+     "name": "left_arm",
+     "pivot": [
+      5,
+      22,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

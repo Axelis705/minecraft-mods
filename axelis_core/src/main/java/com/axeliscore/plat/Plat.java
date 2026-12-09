@@ -187,6 +187,34 @@ public final class Plat {
         }
     }
 
+    /**
+     * Le pone un efecto de poción por su id ("minecraft:speed", "minecraft:water_breathing"...), igual en todas las versiones (los
+     * nombres de los campos de {@code MobEffects} cambiaron en 1.21.5; los ids no). Discreto: sin partículas, con su icono.
+     * {@code nivel} empieza en 0 (0 = I). Devuelve false si ese efecto no existe.
+     */
+    public static boolean efecto(net.minecraft.world.entity.LivingEntity e, String id, int ticks, int nivel) {
+        try {
+            //#if MC >= 1.21.2
+            //$$ var h = net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.get(Ids.parse(id));
+            //$$ if (h.isEmpty()) {
+            //$$     return false;
+            //$$ }
+            //$$ return e.addEffect(new net.minecraft.world.effect.MobEffectInstance(h.get(), ticks, nivel, true, false, true));
+            //#elif MC >= 1.20.5
+            //$$ var h = net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getHolder(Ids.parse(id));
+            //$$ if (h.isEmpty()) {
+            //$$     return false;
+            //$$ }
+            //$$ return e.addEffect(new net.minecraft.world.effect.MobEffectInstance(h.get(), ticks, nivel, true, false, true));
+            //#else
+            net.minecraft.world.effect.MobEffect m = net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.get(Ids.parse(id));
+            return m != null && e.addEffect(new net.minecraft.world.effect.MobEffectInstance(m, ticks, nivel, true, false, true));
+            //#endif
+        } catch (RuntimeException ex) {
+            return false;
+        }
+    }
+
     /** El id de un objeto ("minecraft:fishing_rod"). */
     public static String itemId(net.minecraft.world.item.Item it) {
         return net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it).toString();

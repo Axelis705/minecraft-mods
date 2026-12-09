@@ -8,6 +8,7 @@ on:
     paths-ignore:
       - 'axelis_core/**'
       - 'core_prueba/**'
+      - 'divine_pacts/**'
       - 'harvest_crops/**'
       - 'renacer/**'
       - '.github/workflows/renacer.yml'

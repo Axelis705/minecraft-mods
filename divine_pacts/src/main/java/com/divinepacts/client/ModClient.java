@@ -1,0 +1,37 @@
+package com.divinepacts.client;
+
+import com.divinepacts.DivinePacts;
+import com.axeliscore.test.ClientTest;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+
+/** Lo del cliente: renderizadores, pantallas y el escenario de la prueba con fotos. */
+@Mod.EventBusSubscriber(modid = DivinePacts.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public final class ModClient {
+    private ModClient() {
+    }
+
+    @SubscribeEvent
+    public static void onRenderers(EntityRenderersEvent.RegisterRenderers e) {
+        // e.registerEntityRenderer(ModRegistry.ALGO.get(), c -> new com.axeliscore.client.SimpleGeoRenderer<>(c, DivinePacts.MODID, "algo", 0.5F, 1F));
+    }
+
+    @SubscribeEvent
+    public static void onClientSetup(FMLClientSetupEvent e) {
+        com.axeliscore.ui.ScreenRegistry.register(com.divinepacts.pacto.Pactos.PANTALLA, PactoScreen::new);
+        com.axeliscore.fx.client.Hud.add(HudPacto::dibujar);
+        // las marcas: una prenda del Vestuario por dios y nivel (modelo sobre el cuerpo del jugador)
+        for (com.divinepacts.pacto.Dios d : com.divinepacts.pacto.Dioses.TODOS) {
+            for (int n = 1; n <= 3; n++) {
+                String id = d.id + "_" + n;
+                com.axeliscore.vestir.client.VestuarioCliente.registrar(com.axeliscore.plat.Ids.rl(DivinePacts.MODID, id),
+                        com.axeliscore.vestir.client.Prenda.modelo(com.axeliscore.plat.Ids.rl(DivinePacts.MODID, "geo/marca/" + id + ".geo.json"),
+                                com.axeliscore.plat.Ids.rl(DivinePacts.MODID, "textures/marca/" + id + ".png")));
+            }
+        }
+        Escenario.registrar();
+    }
+}
