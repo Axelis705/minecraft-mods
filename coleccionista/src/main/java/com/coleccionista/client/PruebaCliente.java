@@ -12,6 +12,8 @@ import net.minecraft.nbt.CompoundTag;
 final class PruebaCliente {
     /** Dónde me dejó el servidor al entrar al cuarto a oscuras de mi equipo. */
     private static double entradaX = 179.5, entradaZ = 543.5;
+    private static final int[] orden = {0, 1, 2};
+    private static volatile boolean enredado;
     private static final double G = -60;
 
     private PruebaCliente() {
@@ -423,33 +425,79 @@ final class PruebaCliente {
         foto(t, "c1_59_postes", 1200, () -> t.lookFrom(153.5, -58.5, 467, 161, -59.5, 476));
         foto(t, "c1_60_pasarela", 1200, () -> t.lookFrom(181.5, -57, 489.2, 181.5, -61.5, 496));
         foto(t, "c1_61_baldosas", 1200, () -> t.lookFrom(167, -55.5, 515, 166.5, -61, 523));
-        // el cuarto a oscuras: mi equipo pasa a la entrada; yo traigo las esposas, así que llevo el farol (la luz me sigue)
+        // (9-dic) la cadena enredada en un poste: mi equipo junto a un poste, uno a cada lado, y la cadena le da la vuelta por atrás
+        t.add("enredar", 1500, () -> {
+            t.cmd("gamemode adventure @a");
+            var srv = Minecraft.getInstance().getSingleplayerServer();
+            var me = Minecraft.getInstance().player.getUUID();
+            srv.execute(() -> {
+                var pz = com.coleccionista.evento.Evento.get(srv).pieza(me);
+                enredado = pz != null && com.coleccionista.prueba.Sentidos.enredar(srv, pz) != null;
+            });
+        });
+        t.add("de frente al poste", 800, () -> {
+            t.check(enredado, "se pudo enredar la cadena en un poste");
+            Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            t.cmd("execute as " + yo() + " at @s run tp @s ~ ~ ~ 0 32");
+        });
+        foto(t, "c1_59b_cadena_enredada", 1500, () -> {
+        });
+        foto(t, "c1_59c_cadena_enredada_lado", 1200, () -> t.cmd("execute as " + yo() + " at @s run tp @s ~ ~ ~ 60 25"));
+        t.add("camara normal", 300, () -> Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON));
+        // (9-dic) el cuarto de las muñecas: mi equipo pasa a la entrada; yo traigo las esposas, así que llevo la linterna (alumbra a donde veo)
         t.add("al cuarto oscuro", 2500, () -> {
             t.cmd("gamemode adventure @a");
             t.cmd("evento sentidos oscuro " + yo());
         });
-        t.add("con farol", 100, () -> {
-            // (3-dic) el cuarto a oscuras es el del circuito de MI equipo (cambia según el ascensor): todo lo que sigue va desde donde
-            // me dejó el servidor, no con coordenadas fijas (antes la prueba me llevaba al cuarto de otro equipo y sus muñecas no asustan)
+        t.add("con linterna", 100, () -> {
+            // el cuarto es el del circuito de MI equipo (cambia según el ascensor): todo lo que sigue va desde donde me dejó el servidor
             var me = Minecraft.getInstance().player;
             entradaX = me.getX();
             entradaZ = me.getZ();
-            t.check("OSCURO".equals(SentidosCliente.miEtapa()), "mi equipo va en el cuarto a oscuras (" + SentidosCliente.miEtapa() + ")");
-            t.check(Minecraft.getInstance().player.getMainHandItem().is(net.minecraft.world.item.Items.LANTERN), "llevo el farol en la mano");
+            t.check("OSCURO".equals(SentidosCliente.miEtapa()), "mi equipo va en el cuarto de las muñecas (" + SentidosCliente.miEtapa() + ")");
+            t.check(me.getMainHandItem().is(com.coleccionista.registry.ModRegistry.LINTERNA.get()), "llevo la linterna en la mano");
+            t.check("oscuro.0".equals(SentidosCliente.miDato("hud")), "el HUD dice lo del recibidor (" + SentidosCliente.miDato("hud") + ")");
         });
-        foto(t, "c1_62_oscuro", 1500, () -> t.lookFrom(entradaX + 1, -60, entradaZ, entradaX - 8.5, -59.4, entradaZ));
-        foto(t, "c1_62b_rincon", 1500, () -> t.lookFrom(entradaX + 2, -60, entradaZ, entradaX + 9.5, -59.6, entradaZ - 0.3));
-        // choco con una muñeca: su cara en mi pantalla y todo el equipo de regreso a la entrada del cuarto
+        foto(t, "c1_62_recibidor", 1500, () -> t.lookFrom(entradaX + 0.3, Minecraft.getInstance().player.getY(), entradaZ - 0.6, entradaX - 1.5,
+                Minecraft.getInstance().player.getY() + 0.6, entradaZ + 5));
+        // yo con la linterna, visto de frente (las manos juntas con las esposas) y de espaldas (el haz de luz)
+        foto(t, "c1_62a_esposas_linterna", 1500, () -> {
+            Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+            t.lookFrom(entradaX, Minecraft.getInstance().player.getY(), entradaZ, entradaX, Minecraft.getInstance().player.getY() + 1.4, entradaZ + 6);
+        });
+        foto(t, "c1_62a2_haz", 900, () -> Minecraft.getInstance().options.setCameraType(CameraType.THIRD_PERSON_BACK));
+        t.add("primera persona", 300, () -> Minecraft.getInstance().options.setCameraType(CameraType.FIRST_PERSON));
+        // la palanca sola no abre: se regresa
+        t.add("palanca sola", 2600, () -> t.cmd("evento sentidos palanca " + yo() + " -1"));
+        t.add("sigue cerrada", 100, () -> t.check("oscuro.0".equals(SentidosCliente.miDato("hud")), "la palanca sola no abre la reja ("
+                + SentidosCliente.miDato("hud") + ")"));
+        // uno en la placa y la palanca: se abre
+        t.add("a la placa", 800, () -> t.cmd("evento sentidos placa " + yo()));
+        t.add("placa y palanca", 1200, () -> t.cmd("evento sentidos palanca " + yo() + " -1"));
+        t.add("reja abierta", 100, () -> t.check("oscuro.1".equals(SentidosCliente.miDato("hud")), "con alguien en la placa, la palanca abre la reja ("
+                + SentidosCliente.miDato("hud") + ")"));
+        // el cuarto de juegos: las muñecas por todos lados
+        t.add("al cuarto de juegos", 2000, () -> t.cmd("evento sentidos munecas " + yo() + " 1"));
+        t.add("en el cuarto de juegos", 100, () -> {
+            var me = Minecraft.getInstance().player;
+            entradaX = me.getX();
+            entradaZ = me.getZ();
+        });
+        foto(t, "c1_62b_juegos", 1500, () -> t.lookFrom(entradaX + 0.5, Minecraft.getInstance().player.getY(), entradaZ - 0.4, entradaX - 7,
+                Minecraft.getInstance().player.getY() + 0.4, entradaZ + 6));
+        foto(t, "c1_62b2_juegos_otro", 1500, () -> t.lookFrom(entradaX + 0.5, Minecraft.getInstance().player.getY(), entradaZ - 0.4, entradaX + 8,
+                Minecraft.getInstance().player.getY() + 0.4, entradaZ + 6));
+        // choco con una muñeca: su cara en mi pantalla y todo el equipo de regreso a la entrada del cuarto de juegos
         foto(t, "c1_62c_susto", 300, () -> {
             var mc = Minecraft.getInstance();
             net.minecraft.core.BlockPos yo = mc.player.blockPosition(), mejor = null;
-            for (net.minecraft.core.BlockPos q : net.minecraft.core.BlockPos.betweenClosed(yo.offset(-12, -1, -2), yo.offset(12, 1, 14))) {
+            for (net.minecraft.core.BlockPos q : net.minecraft.core.BlockPos.betweenClosed(yo.offset(-14, -1, -2), yo.offset(14, 1, 18))) {
                 var id = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(mc.level.getBlockState(q).getBlock());
                 if (id != null && id.getPath().equals("muneca_grande") && (mejor == null || q.distSqr(yo) < mejor.distSqr(yo))) {
                     mejor = q.immutable();
                 }
             }
-            t.check(mejor != null, "hay muñecas en el cuarto a oscuras");
+            t.check(mejor != null, "hay muñecas en el cuarto de juegos");
             if (mejor != null) {
                 if (mc.level.getBlockState(mejor.below()).getBlock() == mc.level.getBlockState(mejor).getBlock()) {
                     mejor = mejor.below();
@@ -462,15 +510,48 @@ final class PruebaCliente {
         t.add("en la entrada", 100, () -> {
             var p = Minecraft.getInstance().player;
             t.check(Math.abs(p.getZ() - entradaZ) < 1.6 && Math.abs(p.getX() - entradaX) < 2.6,
-                    String.format(java.util.Locale.ROOT, "tras el susto, de vuelta a la entrada del cuarto (%.1f, %.1f)", p.getX(), p.getZ()));
+                    String.format(java.util.Locale.ROOT, "tras el susto, de vuelta a la entrada del cuarto de juegos (%.1f, %.1f)", p.getX(), p.getZ()));
         });
+        // las tres muñecas: una palanca equivocada (se bajan todas) y luego el orden bueno (se abre la puerta)
+        t.add("a las tres muñecas", 2000, () -> t.cmd("evento sentidos munecas " + yo() + " 2"));
+        t.add("en las tres", 100, () -> {
+            var me = Minecraft.getInstance().player;
+            entradaX = me.getX();
+            entradaZ = me.getZ();
+            var srv = Minecraft.getInstance().getSingleplayerServer();
+            var pz = com.coleccionista.evento.Evento.get(srv).pieza(me.getUUID());
+            String o = pz == null ? null : com.coleccionista.prueba.Sentidos.ordenDe(pz);
+            t.check(o != null, "sé el orden de las palancas (" + o + ")");
+            if (o != null) {
+                String[] x = o.split(" ");
+                for (int i = 0; i < 3; i++) {
+                    orden[i] = Integer.parseInt(x[i]);
+                }
+            }
+            t.check("oscuro.2".equals(SentidosCliente.miDato("hud")), "el HUD dice lo de las tres muñecas (" + SentidosCliente.miDato("hud") + ")");
+        });
+        foto(t, "c1_62d_tres_munecas", 1500, () -> t.lookFrom(entradaX + 2, Minecraft.getInstance().player.getY(), entradaZ, entradaX + 3,
+                Minecraft.getInstance().player.getY() + 0.8, entradaZ + 6));
+        foto(t, "c1_62e_orden_crayon", 1200, () -> t.lookFrom(entradaX + 4, Minecraft.getInstance().player.getY(), entradaZ + 3, entradaX + 4,
+                Minecraft.getInstance().player.getY() + 1.9, entradaZ - 1));
+        t.add("palanca equivocada", 1500, () -> t.cmd("evento sentidos palanca " + yo() + " " + orden[1]));
+        t.add("sigue en las tres", 100, () -> t.check("oscuro.2".equals(SentidosCliente.miDato("hud")) && "OSCURO".equals(SentidosCliente.miEtapa()),
+                "con la palanca equivocada no se abre (" + SentidosCliente.miDato("hud") + ")"));
+        t.add("orden 1", 700, () -> t.cmd("evento sentidos palanca " + yo() + " " + orden[0]));
+        t.add("orden 2", 700, () -> t.cmd("evento sentidos palanca " + yo() + " " + orden[1]));
+        t.add("orden 3", 1500, () -> t.cmd("evento sentidos palanca " + yo() + " " + orden[2]));
+        t.add("puerta abierta", 100, () -> t.check("SALIDA".equals(SentidosCliente.miEtapa()), "en orden se abre la última puerta ("
+                + SentidosCliente.miEtapa() + ")"));
         t.add("a la salida", 1500, () -> {
             t.cmd("gamemode adventure @a");
             t.cmd("evento sentidos salida " + yo());
         });
-        t.add("sin farol", 100, () -> t.check(!Minecraft.getInstance().player.getMainHandItem().is(net.minecraft.world.item.Items.LANTERN),
-                "al salir ya no traigo el farol"));
-        foto(t, "c1_63_salida_sillas", 1200, () -> t.lookFrom(166, -59.5, 565, 166, -60.3, 569));
+        t.add("sin linterna", 100, () -> t.check(!Minecraft.getInstance().player.getMainHandItem().is(com.coleccionista.registry.ModRegistry.LINTERNA.get()),
+                "al salir ya no traigo la linterna"));
+        foto(t, "c1_63_salida_sillas", 1200, () -> {
+            var me = Minecraft.getInstance().player;
+            t.lookFrom(me.getX(), me.getY() + 0.3, me.getZ() - 1.2, me.getX(), me.getY() - 0.3, me.getZ() + 3);
+        });
         t.add("sentarme", 2500, () -> t.cmd("execute as " + yo() + " at @s run ride @s mount @e[type=coleccionista:silla,sort=nearest,limit=1]"));
         t.add("sentado", 100, () -> t.check(Minecraft.getInstance().player.getVehicle() instanceof com.coleccionista.evento.Silla,
                 "estoy sentado en la silla de la salida"));

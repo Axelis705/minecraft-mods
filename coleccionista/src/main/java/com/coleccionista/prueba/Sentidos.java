@@ -31,6 +31,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
@@ -101,13 +102,31 @@ public final class Sentidos {
         Etapa etapa = Etapa.MESA;
         long termino = -1, verHasta = -1, trampaHasta = -1, botListo = -1;
         boolean perdio, avisoEspera;
+        /**
+         * (9-dic) La última parte a la que ya LLEGÓ el primero del equipo. El aviso, la línea del HUD, el camino de las baldosas y la
+         * linterna salen al llegar (antes salían al terminar la parte de antes, cuando todavía faltaba todo un pasillo). Si ya terminaron
+         * una parte ({@code etapa}) y no llegan a la siguiente, el HUD dice que sigan por el pasillo.
+         */
+        Etapa texto = Etapa.MESA;
         int[] trampa;
         /** El camino de las baldosas: qué baldosas son seguras [fila][columna] (nunca en diagonal). */
         final boolean[][] seguro = new boolean[Circuito.BALD_FILAS][Circuito.BALD_ANCHO];
-        /** El cuarto a oscuras: dónde quedaron las muñecas (x, z locales), dónde está la luz del farol y el susto en curso. */
+        /** Cuándo vuelve a salir solo el camino de las baldosas. */
+        long proximaVista = -1;
+        /** El cuarto de las muñecas: dónde están las muñecas grandes (x, z locales), las luces de la linterna y el susto en curso. */
         final List<int[]> munecas = new ArrayList<>();
-        BlockPos farol;
+        final List<BlockPos> luces = new ArrayList<>();
         long sustoHasta = -1;
+        /** En qué parte del cuarto de las muñecas van: 0 el recibidor, 1 el cuarto de juegos, 2 las tres muñecas, 3 ya salieron. */
+        int sala;
+        /** La palanca del recibidor jalada sin nadie en la placa (se regresa sola). */
+        long palancaSola = -1;
+        /** Cuándo se cambia de lugar una muñeca (donde no le da la luz). */
+        long proximaMuneca = -1;
+        /** El orden de las tres palancas del final (0..2) y cuántas van bien. */
+        final int[] orden = {0, 1, 2};
+        int ordenPaso;
+        final boolean[] palancas = new boolean[3];
         final List<Silla> sillas = new ArrayList<>();
 
         Equipo(int k) {
@@ -179,9 +198,9 @@ public final class Sentidos {
             }
         });
         Silla.permiso = Sentidos::puedeSentarse;
-        // el farol del cuarto a oscuras no se tira (si lo suelta, desaparece y al rato tiene otro en la mano)
+        // la linterna del cuarto de las muñecas no se tira (si la suelta, desaparece y al rato tiene otra en la mano)
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.item.ItemTossEvent e) -> {
-            if (esFarol(e.getEntity().getItem())) {
+            if (esLinterna(e.getEntity().getItem())) {
                 e.setCanceled(true);
             }
         });
@@ -342,23 +361,18 @@ public final class Sentidos {
         }
     }
 
-    /**
-     * Dónde van las muñecas del cuarto a oscuras: en cada tramo del camino, en columnas separadas (al menos 3 bloques), una por columna y
-     * en cualquiera de los carriles (siempre queda por dónde pasar); y una o dos en los rincones sin salida.
-     */
+    /** Las muñecas grandes del cuarto de juegos al azar (ver {@link Circuito#munecasAlAzar}) y el orden de las tres palancas del final. */
     static void munecasAlAzar(Equipo eq, Random r) {
         eq.munecas.clear();
-        for (int[] t : Circuito.OSC_TRAMOS) {
-            int x = t[2] + r.nextInt(2);
-            while (x <= t[3]) {
-                eq.munecas.add(new int[] {x, t[0] + r.nextInt(t[1] - t[0] + 1)});
-                x += 3 + r.nextInt(2);
-            }
-        }
-        for (int[] t : Circuito.OSC_RINCONES) {
-            eq.munecas.add(new int[] {t[2] + r.nextInt(t[3] - t[2] + 1), t[0] + r.nextInt(t[1] - t[0] + 1)});
+        eq.munecas.addAll(Circuito.munecasAlAzar(r));
+        List<Integer> o = new ArrayList<>(List.of(0, 1, 2));
+        java.util.Collections.shuffle(o, r);
+        for (int i = 0; i < 3; i++) {
+            eq.orden[i] = o.get(i);
         }
     }
+
+    private static final String[] ROMANO = {"I", "II", "III"};
 
     /** Deja el circuito (y el cuarto del teatro) del equipo como nuevos. */
     private static void reponer(MinecraftServer s, Equipo eq) {
@@ -371,7 +385,7 @@ public final class Sentidos {
                         : Complejo.estado(MOD + ":objeto_" + o.name().toLowerCase() + "[facing=north]"), 3);
             }
         }
-        for (String d : new String[] {"puerta1", "puerta3", "puerta4"}) {
+        for (String d : new String[] {"puerta1", "puerta3", "rejaA", "rejaB", "puerta4"}) {
             puerta(s, eq.pre() + d, false);
         }
         puerta(s, eq.cuarto() + ".entrada", true);
@@ -379,8 +393,43 @@ public final class Sentidos {
         puerta(s, eq.palco() + ".entrada", false);
         Cabina.puerta(s, eq.palco(), false);
         baldosas(s, eq, false, null);
-        apagarFarol(s, eq);
+        apagarLinterna(s, eq);
         ponerMunecas(s, eq);
+        // las palancas abajo, las muñequitas del final viendo al muro y el orden escrito con crayón
+        palanca(s, eq.pre() + "palancaA", false);
+        for (int i = 0; i < 3; i++) {
+            palanca(s, eq.pre() + "palancaC." + i, false);
+            eq.palancas[i] = false;
+            BlockPos q = Complejo.pos(s, eq.pre() + "palancaC." + i);
+            if (q != null && l.getBlockState(q.above(3)).getBlock() == Complejo.estado(MOD + ":muneca[facing=north]").getBlock()) {
+                l.setBlock(q.above(3), Complejo.estado(MOD + ":muneca[facing=south]"), 2 | 16);
+            }
+        }
+        eq.sala = 0;
+        eq.ordenPaso = 0;
+        BlockPos t = Complejo.pos(s, eq.pre() + "orden");
+        if (t != null && l.getBlockEntity(t) instanceof com.coleccionista.bloque.deco.TextoBE tb) {
+            tb.escribir(0xC86A8A, "Despiértenlas", "en orden:",
+                    ROMANO[eq.orden[0]] + " · " + ROMANO[eq.orden[1]] + " · " + ROMANO[eq.orden[2]]);
+        }
+    }
+
+    /** Pone una palanca del circuito arriba o abajo (si está ahí). */
+    private static void palanca(MinecraftServer s, String marca, boolean arriba) {
+        BlockPos p = Complejo.pos(s, marca);
+        if (p == null) {
+            return;
+        }
+        BlockState st = s.overworld().getBlockState(p);
+        if (st.hasProperty(BlockStateProperties.POWERED) && st.getValue(BlockStateProperties.POWERED) != arriba) {
+            s.overworld().setBlock(p, st.setValue(BlockStateProperties.POWERED, arriba), 3);
+        }
+    }
+
+    private static boolean palancaArriba(MinecraftServer s, String marca) {
+        BlockPos p = Complejo.pos(s, marca);
+        BlockState st = p == null ? null : s.overworld().getBlockState(p);
+        return st != null && st.hasProperty(BlockStateProperties.POWERED) && st.getValue(BlockStateProperties.POWERED);
     }
 
     /** Las dos hojas de una puerta ({@code marca.a} y {@code marca.b}). */
@@ -420,20 +469,20 @@ public final class Sentidos {
         }
     }
 
-    /** El bloque de la muñeca grande del cuarto a oscuras, mirando hacia algún lado (mitad de abajo o de arriba). */
+    /** El bloque de la muñeca grande, mirando hacia algún lado (mitad de abajo o de arriba). */
     private static BlockState muneca(String mira, boolean arriba) {
         return Complejo.estado(MOD + ":muneca_grande[facing=" + mira + ",half=" + (arriba ? "upper" : "lower") + "]");
     }
 
-    /** Quita las muñecas que haya en el cuarto a oscuras del equipo y pone las suyas (mirando a la entrada). */
+    /** Quita las muñecas grandes que haya en el cuarto de juegos del equipo y pone las suyas (viendo a la reja de entrada). */
     private static void ponerMunecas(MinecraftServer s, Equipo eq) {
         ServerLevel l = s.overworld();
         BlockPos o = Complejo.origen(s, "circ_" + eq.k);
         if (o == null) {
             return;
         }
-        for (int x = Circuito.OSC_X0; x <= Circuito.OSC_X1; x++) {
-            for (int z = Circuito.OSC_Z0; z <= Circuito.OSC_Z1; z++) {
+        for (int x = Circuito.B_X0; x <= Circuito.B_X1; x++) {
+            for (int z = Circuito.B_Z0; z <= Circuito.B_Z1; z++) {
                 for (int y = 1; y <= 2; y++) {
                     BlockPos q = o.offset(x, y, z);
                     if (l.getBlockState(q).getBlock() == muneca("north", false).getBlock()) {
@@ -443,16 +492,44 @@ public final class Sentidos {
             }
         }
         for (int[] m : eq.munecas) {
-            BlockPos q = o.offset(m[0], 1, m[1]);
-            if (l.getBlockState(q).isAir() && l.getBlockState(q.above()).isAir()) {
-                l.setBlock(q, muneca("north", false), 2 | 16);
-                l.setBlock(q.above(), muneca("north", true), 2 | 16);
+            ponerMuneca(l, o, m, "north");
+        }
+        // luces de linterna que hayan quedado (si el servidor se cerró a media prueba): el cuarto no tiene ninguna luz
+        int[][] cuartos = {{Circuito.A_X0, Circuito.A_Z0, Circuito.A_X1, Circuito.A_Z1}, {Circuito.B_X0, Circuito.B_Z0, Circuito.B_X1, Circuito.B_Z1},
+                {Circuito.C_X0, Circuito.C_Z0, Circuito.C_X1, Circuito.C_Z1}};
+        for (int[] c : cuartos) {
+            for (int x = c[0]; x <= c[2]; x++) {
+                for (int z = c[1]; z <= c[3]; z++) {
+                    for (int y = 1; y <= 5; y++) {
+                        BlockPos q = o.offset(x, y, z);
+                        if (l.getBlockState(q).is(Blocks.LIGHT)) {
+                            l.setBlock(q, Blocks.AIR.defaultBlockState(), 2);
+                        }
+                    }
+                }
             }
         }
     }
 
-    /** Quien lleva el farol: el de las esposas (ve y habla, pero no toca); si no está, cualquiera del equipo. */
-    private static Entity conFarol(MinecraftServer s, Equipo eq) {
+    private static void ponerMuneca(ServerLevel l, BlockPos o, int[] m, String mira) {
+        BlockPos q = o.offset(m[0], 1, m[1]);
+        if (l.getBlockState(q).isAir() && l.getBlockState(q.above()).isAir()) {
+            l.setBlock(q, muneca(mira, false), 2 | 16);
+            l.setBlock(q.above(), muneca(mira, true), 2 | 16);
+        }
+    }
+
+    private static void quitarMuneca(ServerLevel l, BlockPos o, int[] m) {
+        BlockPos q = o.offset(m[0], 1, m[1]);
+        for (BlockPos b : new BlockPos[] {q, q.above()}) {
+            if (l.getBlockState(b).getBlock() == muneca("north", false).getBlock()) {
+                l.setBlock(b, Blocks.AIR.defaultBlockState(), 2 | 16);
+            }
+        }
+    }
+
+    /** Quien lleva la linterna: el de las esposas (ve y habla, pero no toca); si no está, cualquiera del equipo. */
+    private static Entity conLinterna(MinecraftServer s, Equipo eq) {
         Entity otro = null;
         for (UUID id : eq.ids) {
             Entity e = ent(s, id);
@@ -469,20 +546,46 @@ public final class Sentidos {
         return otro;
     }
 
-    /** ¿Es el farol que da el evento? (para no tocar las cosas del jugador) */
-    private static boolean esFarol(net.minecraft.world.item.ItemStack st) {
-        return st.is(net.minecraft.world.item.Items.LANTERN) && st.hasTag() && st.getTag().getBoolean("coleccionista_farol");
+    /** ¿Es la linterna que da el evento? */
+    private static boolean esLinterna(net.minecraft.world.item.ItemStack st) {
+        return st.is(ModRegistry.LINTERNA.get());
     }
 
-    /** La luz que sigue al del farol (un bloque de luz invisible a la altura de su cabeza), el farol en su mano y la ceguera de los demás. */
-    private static void farol(MinecraftServer s, Equipo eq, List<Entity> ents, long now) {
+    /** Dónde alumbra la linterna (de los ojos hacia donde ve, hasta chocar): a 1.5, 3.5 y 6 bloques. */
+    private static List<BlockPos> haz(ServerLevel l, Entity f) {
+        List<BlockPos> r = new ArrayList<>();
+        Vec3 ojo = f.getEyePosition(), mira = f.getViewVector(1F);
+        var hit = l.clip(new net.minecraft.world.level.ClipContext(ojo, ojo.add(mira.scale(7)), net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, f));
+        double hasta = hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? 7 : hit.getLocation().distanceTo(ojo) - 0.4;
+        r.add(BlockPos.containing(ojo.x, ojo.y - 0.3, ojo.z));
+        for (double d : new double[] {1.5, 3.5, 6}) {
+            if (d <= hasta) {
+                Vec3 p = ojo.add(mira.scale(d));
+                r.add(BlockPos.containing(p.x, Math.max(p.y, f.getY() + 0.2), p.z));
+            }
+        }
+        return r;
+    }
+
+    private static final int[] LUZ_HAZ = {9, 15, 13, 11};
+
+    /** La luz de la linterna (bloques de luz invisibles a donde alumbra), la linterna en la mano y la ceguera de los demás. */
+    private static void linterna(MinecraftServer s, Equipo eq, List<Entity> ents, long now) {
         ServerLevel l = s.overworld();
-        Entity f = conFarol(s, eq);
-        BlockPos q = f == null ? null : BlockPos.containing(f.getX(), f.getY() + 1.2, f.getZ());
-        if (q != null && !q.equals(eq.farol) && l.getBlockState(q).isAir()) {
-            apagarFarol(s, eq);
-            l.setBlock(q, Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, 14), 2);
-            eq.farol = q;
+        Entity f = conLinterna(s, eq);
+        if (f != null && now % 2 == 0) {
+            List<BlockPos> haz = haz(l, f);
+            if (!haz.equals(eq.luces)) {
+                apagarLinterna(s, eq);
+                for (int i = 0; i < haz.size(); i++) {
+                    BlockPos q = haz.get(i);
+                    if (l.getBlockState(q).isAir()) {
+                        l.setBlock(q, Blocks.LIGHT.defaultBlockState().setValue(net.minecraft.world.level.block.LightBlock.LEVEL, LUZ_HAZ[i]), 2);
+                    }
+                }
+                eq.luces.addAll(haz);
+            }
         }
         if (now % 20 != 0) {
             return;
@@ -492,12 +595,12 @@ public final class Sentidos {
                 continue;
             }
             if (e == f) {
-                // el farol en la mano (si no trae otra cosa); si lo tiró, se le da otro
-                if (!esFarol(sp.getMainHandItem()) && sp.getMainHandItem().isEmpty()) {
-                    net.minecraft.world.item.ItemStack st = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.LANTERN);
-                    st.getOrCreateTag().putBoolean("coleccionista_farol", true);
-                    st.setHoverName(Component.translatable(MOD + ".sen.farol").withStyle(ChatFormatting.GOLD));
+                // la linterna en la mano (si no trae otra cosa); si la soltó, se le da otra
+                if (!esLinterna(sp.getMainHandItem()) && sp.getMainHandItem().isEmpty()) {
+                    net.minecraft.world.item.ItemStack st = new net.minecraft.world.item.ItemStack(ModRegistry.LINTERNA.get());
                     sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, st);
+                    sp.playNotifySound(SoundEvent.createVariableRangeEvent(com.axeliscore.plat.Ids.rl(MOD, "linterna_click")), SoundSource.PLAYERS,
+                            0.8F, 1F);
                 }
             } else if (juega(sp)) {
                 sp.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.BLINDNESS, 50, 0, false, false,
@@ -523,26 +626,26 @@ public final class Sentidos {
         }
     }
 
-    /** Quita la luz del farol (si sigue ahí). */
-    private static void apagarFarol(MinecraftServer s, Equipo eq) {
-        if (eq.farol != null) {
-            ServerLevel l = s.overworld();
-            if (l.getBlockState(eq.farol).is(Blocks.LIGHT)) {
-                l.setBlock(eq.farol, Blocks.AIR.defaultBlockState(), 2);
+    /** Quita la luz de la linterna (lo que siga ahí). */
+    private static void apagarLinterna(MinecraftServer s, Equipo eq) {
+        ServerLevel l = s.overworld();
+        for (BlockPos q : eq.luces) {
+            if (l.getBlockState(q).is(Blocks.LIGHT)) {
+                l.setBlock(q, Blocks.AIR.defaultBlockState(), 2);
             }
-            eq.farol = null;
         }
+        eq.luces.clear();
     }
 
-    /** Salieron del cuarto a oscuras (o se acabó la prueba): sin luz, sin farol en la mano y sin ceguera. */
+    /** Salieron del cuarto de las muñecas (o se acabó la prueba): sin luz, sin linterna en la mano y sin ceguera. */
     private static void salirOscuro(MinecraftServer s, Equipo eq) {
-        apagarFarol(s, eq);
+        apagarLinterna(s, eq);
         for (UUID id : eq.ids) {
             if (ent(s, id) instanceof ServerPlayer sp) {
                 sp.removeEffect(net.minecraft.world.effect.MobEffects.BLINDNESS);
                 var inv = sp.getInventory();
                 for (int i = 0; i < inv.getContainerSize(); i++) {
-                    if (esFarol(inv.getItem(i))) {
+                    if (esLinterna(inv.getItem(i))) {
                         inv.setItem(i, net.minecraft.world.item.ItemStack.EMPTY);
                     }
                 }
@@ -552,7 +655,7 @@ public final class Sentidos {
 
     private static int sustos;
 
-    /** Alguien chocó con una muñeca: la cara de la muñeca en su pantalla, un grito, y al rato todos a la entrada del cuarto. */
+    /** Alguien chocó con una muñeca: la cara de la muñeca en su pantalla, un grito, y al rato todos a la entrada del cuarto de juegos. */
     private static void susto(MinecraftServer s, Equipo eq, Entity quien, int[] m, long now) {
         eq.sustoHasta = now + 24;
         sustos++;
@@ -563,7 +666,7 @@ public final class Sentidos {
                 su.putLong("en", s.overworld().getGameTime());
                 su.putBoolean("cara", sp == quien);
                 PlayerStore.Sync.toPlayer(sp, KEY + "_susto", su);
-                sp.playNotifySound(net.minecraft.sounds.SoundEvent.createVariableRangeEvent(com.axeliscore.plat.Ids.rl(MOD, "sor_susto")),
+                sp.playNotifySound(SoundEvent.createVariableRangeEvent(com.axeliscore.plat.Ids.rl(MOD, "sor_susto")),
                         SoundSource.MASTER, sp == quien ? 1.3F : 0.7F, 1.25F);
                 Fx.shake(sp, 0.8F, 10);
             }
@@ -576,43 +679,238 @@ public final class Sentidos {
         Coleccionista.LOGGER.info("COLECCIONISTA_SENTIDOS muneca equipo={} x={} z={}", eq.k, m[0], m[1]);
     }
 
-    /** El cuarto a oscuras: el farol, las muñecas (quien choca con una: susto y todos a la entrada) y la salida. */
+    /** ¿Alguien del equipo está parado en la placa del recibidor? */
+    private static boolean enPlaca(Equipo eq, List<Entity> ents, BlockPos o) {
+        for (Entity e : ents) {
+            if (!juega(e)) {
+                continue;
+            }
+            double lx = e.getX() - o.getX(), lz = e.getZ() - o.getZ(), ly = e.getY() - o.getY();
+            if (ly > 0.8 && ly < 1.6 && Math.floor(lx) == Circuito.PLACA_X && Math.floor(lz) == Circuito.PLACA_Z) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** ¿Esa casilla le da la luz de la linterna? (a menos de 9 bloques y casi enfrente de donde ve) */
+    private static boolean alumbrada(Entity f, double x, double z) {
+        if (f == null) {
+            return false;
+        }
+        double dx = x - f.getX(), dz = z - f.getZ(), d = Math.sqrt(dx * dx + dz * dz);
+        if (d > 9) {
+            return false;
+        }
+        if (d < 1.5) {
+            return true;
+        }
+        Vec3 v = f.getViewVector(1F);
+        double h = Math.sqrt(v.x * v.x + v.z * v.z);
+        return h > 1e-3 && (dx * v.x + dz * v.z) / (d * h) > Math.cos(Math.toRadians(38));
+    }
+
+    /**
+     * De vez en cuando (cada 20 a 35 s), una muñeca del cuarto de juegos se cambia de lugar: una a la que no le da la luz y que está lejos
+     * de todos, a otra casilla igual (sin luz, lejos de todos y sin tapar el camino). Se oye un tintineo de porcelana.
+     */
+    private static void moverMuneca(MinecraftServer s, Equipo eq, List<Entity> ents, BlockPos o, Random r) {
+        Entity f = conLinterna(s, eq);
+        List<int[]> quietas = new ArrayList<>(eq.munecas);
+        java.util.Collections.shuffle(quietas, r);
+        for (int[] m : quietas) {
+            if (alumbrada(f, o.getX() + m[0] + 0.5, o.getZ() + m[1] + 0.5) || !lejos(ents, o, m[0], m[1], 4.5)) {
+                continue;
+            }
+            List<int[]> otras = new ArrayList<>(eq.munecas);
+            otras.remove(m);
+            for (int intento = 0; intento < 40; intento++) {
+                int x = Circuito.B_X0 + r.nextInt(Circuito.B_X1 - Circuito.B_X0 + 1), z = Circuito.B_Z0 + r.nextInt(Circuito.B_Z1 - Circuito.B_Z0 + 1);
+                if (!Circuito.casillaMuneca(x, z) || !Circuito.lejosDeTodas(otras, x, z, 2) || !lejos(ents, o, x, z, 4.5)
+                        || alumbrada(f, o.getX() + x + 0.5, o.getZ() + z + 0.5)) {
+                    continue;
+                }
+                BlockPos q = o.offset(x, 1, z);
+                if (!s.overworld().getBlockState(q).isAir() || !s.overworld().getBlockState(q.above()).isAir()) {
+                    continue;
+                }
+                List<int[]> prueba = new ArrayList<>(otras);
+                prueba.add(new int[] {x, z});
+                if (!Circuito.caminoLibre(prueba)) {
+                    continue;
+                }
+                quitarMuneca(s.overworld(), o, m);
+                eq.munecas.remove(m);
+                int[] n = {x, z};
+                eq.munecas.add(n);
+                String mira = f == null ? "north" : Math.abs(f.getX() - q.getX()) > Math.abs(f.getZ() - q.getZ())
+                        ? (f.getX() > q.getX() ? "east" : "west") : (f.getZ() > q.getZ() ? "south" : "north");
+                ponerMuneca(s.overworld(), o, n, mira);
+                s.overworld().playSound(null, q, SoundEvent.createVariableRangeEvent(com.axeliscore.plat.Ids.rl(MOD, "munecas_mueve")),
+                        SoundSource.BLOCKS, 0.7F, 0.9F + r.nextFloat() * 0.2F);
+                Coleccionista.LOGGER.info("COLECCIONISTA_SENTIDOS muneca_se_mueve equipo={} de={},{} a={},{}", eq.k, m[0], m[1], x, z);
+                return;
+            }
+        }
+    }
+
+    /** ¿Nadie del equipo está a menos de {@code d} bloques de esa casilla? */
+    private static boolean lejos(List<Entity> ents, BlockPos o, int x, int z, double d) {
+        for (Entity e : ents) {
+            double dx = e.getX() - (o.getX() + x + 0.5), dz = e.getZ() - (o.getZ() + z + 0.5);
+            if (dx * dx + dz * dz < d * d) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** El z local más adelantado del equipo (el primero que va llegando). */
+    private static double frente(List<Entity> ents, BlockPos o) {
+        double z = -1e9;
+        for (Entity e : ents) {
+            z = Math.max(z, e.getZ() - o.getZ());
+        }
+        return z;
+    }
+
+    /**
+     * El cuarto de las muñecas: al llegar, la linterna (y la ceguera de los demás); el recibidor (placa + palanca), el cuarto de juegos
+     * (quien choca con una muñeca: susto y todos a la entrada del cuarto de juegos) y las tres palancas en orden.
+     */
     private static void oscuroTick(MinecraftServer s, Equipo eq, List<Entity> ents, BlockPos o, long now) {
-        farol(s, eq, ents, now);
+        if (eq.texto != Etapa.OSCURO) {
+            return;
+        }
+        linterna(s, eq, ents, now);
         if (eq.sustoHasta > 0) {
             if (now >= eq.sustoHasta) {
                 eq.sustoHasta = -1;
-                cayo(s, eq, "ck.oscuro", MOD + ".sen.muneca");
+                cayo(s, eq, "ck.munecas", MOD + ".sen.muneca");
             }
             return;
         }
-        for (Entity e : ents) {
-            if (!juega(e) || acompanante(eq, e, ents) || e.getY() - o.getY() > 2.5) {
-                continue;
-            }
-            for (int[] m : eq.munecas) {
-                double dx = e.getX() - (o.getX() + m[0] + 0.5), dz = e.getZ() - (o.getZ() + m[1] + 0.5);
-                if (dx * dx + dz * dz < 0.36) {
-                    susto(s, eq, e, m, now);
-                    return;
+        switch (eq.sala) {
+            case 0 -> {
+                // el recibidor: uno en la placa y otro jala la palanca
+                if (palancaArriba(s, eq.pre() + "palancaA")) {
+                    if (enPlaca(eq, ents, o)) {
+                        eq.palancaSola = -1;
+                        puerta(s, eq.pre() + "rejaA", true);
+                        puerta(s, eq.pre() + "rejaB", true);
+                        eq.sala = 1;
+                        BlockPos r = Complejo.pos(s, eq.pre() + "rejaA.a");
+                        if (r != null) {
+                            s.overworld().playSound(null, r, SoundEvents.IRON_DOOR_OPEN, SoundSource.BLOCKS, 1F, 0.6F);
+                            s.overworld().playSound(null, r, SoundEvents.CHAIN_BREAK, SoundSource.BLOCKS, 0.8F, 0.6F);
+                        }
+                        avisar(s, eq, MOD + ".sen.reja");
+                        cambio = true;
+                        Coleccionista.LOGGER.info("COLECCIONISTA_SENTIDOS reja_abierta equipo={}", eq.k);
+                    } else if (eq.palancaSola < 0) {
+                        eq.palancaSola = now;
+                    } else if (now - eq.palancaSola > 30) {
+                        // la palanca sola no hace nada: se regresa
+                        eq.palancaSola = -1;
+                        palanca(s, eq.pre() + "palancaA", false);
+                        BlockPos q = Complejo.pos(s, eq.pre() + "palancaA");
+                        if (q != null) {
+                            s.overworld().playSound(null, q, SoundEvents.LEVER_CLICK, SoundSource.BLOCKS, 0.8F, 0.5F);
+                        }
+                        avisar(s, eq, MOD + ".sen.palanca_sola");
+                    }
+                } else {
+                    eq.palancaSola = -1;
                 }
             }
-            // (3-dic) para revisar en las pruebas: alguien casi encima de una muñeca que no asustó
-            if (now % 40 == 0 && e instanceof ServerPlayer) {
-                for (int[] m : eq.munecas) {
-                    double dx = e.getX() - (o.getX() + m[0] + 0.5), dz = e.getZ() - (o.getZ() + m[1] + 0.5);
-                    if (dx * dx + dz * dz < 4) {
-                        Coleccionista.LOGGER.info("COLECCIONISTA_SENTIDOS cerca muneca equipo={} d={} y={}", eq.k,
-                                String.format(java.util.Locale.ROOT, "%.2f", Math.sqrt(dx * dx + dz * dz)), String.format(java.util.Locale.ROOT, "%.1f", e.getY() - o.getY()));
+            case 1 -> {
+                // el cuarto de juegos: las muñecas
+                for (Entity e : ents) {
+                    if (!juega(e) || acompanante(eq, e, ents) || e.getY() - o.getY() > 2.5) {
+                        continue;
+                    }
+                    for (int[] m : eq.munecas) {
+                        double dx = e.getX() - (o.getX() + m[0] + 0.5), dz = e.getZ() - (o.getZ() + m[1] + 0.5);
+                        if (dx * dx + dz * dz < 0.36) {
+                            susto(s, eq, e, m, now);
+                            return;
+                        }
                     }
                 }
+                if (eq.proximaMuneca > 0 && now >= eq.proximaMuneca) {
+                    Random r = new Random(now * 31 + eq.k);
+                    eq.proximaMuneca = now + 400 + r.nextInt(300);
+                    moverMuneca(s, eq, ents, o, r);
+                }
+                if (frente(ents, o) >= Circuito.C_Z0 + 0.2) {
+                    eq.sala = 2;
+                    avisar(s, eq, MOD + ".sen.tres");
+                    cambio = true;
+                    Coleccionista.LOGGER.info("COLECCIONISTA_SENTIDOS tres equipo={}", eq.k);
+                }
+            }
+            case 2 -> palancasTres(s, eq);
+            default -> {
             }
         }
-        if (todosMas(ents, o, Circuito.Z_OSCURO_FIN)) {
-            puerta(s, eq.pre() + "puerta4", true);
-            sonar(s, eq, SoundEvents.PLAYER_LEVELUP, 0.6F, 0.6F);
-            sonar(s, eq, SoundEvents.IRON_DOOR_OPEN, 1F, 0.6F);
-            alaSalida(s, eq);
+    }
+
+    /** Las tres muñecas: cada palanca que se jala se revisa contra el orden; si se equivocan, se bajan todas y se empieza otra vez. */
+    private static void palancasTres(MinecraftServer s, Equipo eq) {
+        ServerLevel l = s.overworld();
+        for (int i = 0; i < 3; i++) {
+            boolean arriba = palancaArriba(s, eq.pre() + "palancaC." + i);
+            if (arriba == eq.palancas[i]) {
+                continue;
+            }
+            eq.palancas[i] = arriba;
+            if (!arriba) {
+                continue;
+            }
+            BlockPos q = Complejo.pos(s, eq.pre() + "palancaC." + i);
+            if (eq.orden[eq.ordenPaso] == i) {
+                eq.ordenPaso++;
+                // la muñequita de esa palanca "despierta" (voltea a ver al equipo) y suena una nota de caja de música
+                if (q != null) {
+                    if (l.getBlockState(q.above(3)).getBlock() == Complejo.estado(MOD + ":muneca[facing=north]").getBlock()) {
+                        l.setBlock(q.above(3), Complejo.estado(MOD + ":muneca[facing=north]"), 2 | 16);
+                    }
+                    l.playSound(null, q, SoundEvent.createVariableRangeEvent(com.axeliscore.plat.Ids.rl(MOD, "munecas_nota_" + eq.ordenPaso)),
+                            SoundSource.BLOCKS, 1F, 1F);
+                }
+                if (eq.ordenPaso >= 3) {
+                    puerta(s, eq.pre() + "puerta4", true);
+                    eq.sala = 3;
+                    sonar(s, eq, SoundEvents.IRON_DOOR_OPEN, 1F, 0.6F);
+                    avisar(s, eq, MOD + ".sen.tres_bien");
+                    alaSalida(s, eq);
+                    Coleccionista.LOGGER.info("COLECCIONISTA_SENTIDOS tres_bien equipo={}", eq.k);
+                    return;
+                }
+            } else {
+                // se equivocaron: se bajan todas, las muñequitas se voltean al muro y se oye la risa de la caja
+                for (int j = 0; j < 3; j++) {
+                    palanca(s, eq.pre() + "palancaC." + j, false);
+                    eq.palancas[j] = false;
+                    BlockPos qj = Complejo.pos(s, eq.pre() + "palancaC." + j);
+                    if (qj != null && l.getBlockState(qj.above(3)).getBlock() == Complejo.estado(MOD + ":muneca[facing=north]").getBlock()) {
+                        l.setBlock(qj.above(3), Complejo.estado(MOD + ":muneca[facing=south]"), 2 | 16);
+                    }
+                }
+                eq.ordenPaso = 0;
+                if (q != null) {
+                    l.playSound(null, q, SoundEvent.createVariableRangeEvent(com.axeliscore.plat.Ids.rl(MOD, "munecas_mal")), SoundSource.BLOCKS, 1F,
+                            1F);
+                }
+                for (UUID id : eq.ids) {
+                    if (ent(s, id) instanceof ServerPlayer sp) {
+                        Fx.shake(sp, 0.4F, 6);
+                    }
+                }
+                avisar(s, eq, MOD + ".sen.tres_mal");
+                Coleccionista.LOGGER.info("COLECCIONISTA_SENTIDOS tres_mal equipo={}", eq.k);
+                return;
+            }
         }
     }
 
@@ -826,6 +1124,7 @@ public final class Sentidos {
         for (Equipo eq : equipos) {
             puerta(s, eq.pre() + "puerta1", true);
             eq.etapa = Etapa.POSTES;
+            eq.texto = Etapa.POSTES;
             boolean soloBots = true;
             for (UUID id : eq.ids) {
                 Pieza p = ev.pieza(id);
@@ -1025,11 +1324,11 @@ public final class Sentidos {
         if (now % 2 != 0) {
             return;
         }
+        llegar(s, eq, ents, o, now);
         switch (eq.etapa) {
             case POSTES -> {
                 if (todosMas(ents, o, Circuito.Z_PASARELA)) {
                     eq.etapa = Etapa.PASARELA;
-                    avisar(s, eq, MOD + ".sen.pasarela");
                     cambio = true;
                     Coleccionista.LOGGER.info("COLECCIONISTA_SENTIDOS pasarela equipo={}", eq.k);
                 }
@@ -1048,11 +1347,8 @@ public final class Sentidos {
                     }
                 }
                 if (todosMas(ents, o, Circuito.Z_PASARELA_FIN)) {
+                    // (9-dic) el camino de las baldosas y su aviso salen al LLEGAR a la orilla (ver llegar), no aquí
                     eq.etapa = Etapa.BALDOSAS;
-                    eq.verHasta = now + 120;
-                    baldosas(s, eq, true, null);
-                    avisar(s, eq, MOD + ".sen.baldosas");
-                    sonar(s, eq, SoundEvents.BEACON_POWER_SELECT, 1F, 1.2F);
                     cambio = true;
                     Coleccionista.LOGGER.info("COLECCIONISTA_SENTIDOS baldosas equipo={}", eq.k);
                 }
@@ -1070,6 +1366,63 @@ public final class Sentidos {
             }
         }
     }
+
+    /** La parte que sigue a {@code e} en el recorrido (para los avisos al llegar), o null. */
+    private static Etapa siguiente(Etapa e) {
+        return switch (e) {
+            case POSTES -> Etapa.PASARELA;
+            case PASARELA -> Etapa.BALDOSAS;
+            case BALDOSAS -> Etapa.OSCURO;
+            case OSCURO -> Etapa.SALIDA;
+            default -> null;
+        };
+    }
+
+    /** Dónde se llega (z local) a cada parte. */
+    private static double llegada(Etapa e) {
+        return switch (e) {
+            case PASARELA -> Circuito.Z_LLEGA_PASARELA;
+            case BALDOSAS -> Circuito.Z_LLEGA_BALDOSAS;
+            case OSCURO -> Circuito.Z_LLEGA_MUNECAS;
+            case SALIDA -> Circuito.Z_LLEGA_SALIDA;
+            default -> Double.MAX_VALUE;
+        };
+    }
+
+    /**
+     * (9-dic, Axelis: "pasas el nivel 1 y te sale lo del camino y ni siquiera has llegado al camino") Cuando el primero del equipo entra a
+     * la parte que sigue, sale su aviso y empieza lo suyo (el camino de las baldosas, la linterna).
+     */
+    private static void llegar(MinecraftServer s, Equipo eq, List<Entity> ents, BlockPos o, long now) {
+        Etapa sig = siguiente(eq.texto);
+        if (sig == null || eq.etapa.ordinal() < sig.ordinal() - 1 || frente(ents, o) < llegada(sig)) {
+            return;
+        }
+        eq.texto = sig;
+        cambio = true;
+        switch (sig) {
+            case PASARELA -> avisar(s, eq, MOD + ".sen.pasarela");
+            case BALDOSAS -> {
+                eq.verHasta = now + 140;
+                eq.proximaVista = eq.verHasta + VISTA_CADA;
+                baldosas(s, eq, true, null);
+                avisar(s, eq, MOD + ".sen.baldosas");
+                sonar(s, eq, SoundEvents.BEACON_POWER_SELECT, 1F, 1.2F);
+            }
+            case OSCURO -> {
+                eq.proximaMuneca = now + 400 + s.overworld().getRandom().nextInt(300);
+                avisar(s, eq, MOD + ".sen.oscuro");
+                sonar(s, eq, SoundEvent.createVariableRangeEvent(com.axeliscore.plat.Ids.rl(MOD, "linterna_click")), 1F, 1F);
+            }
+            case SALIDA -> avisar(s, eq, MOD + ".sen.salida");
+            default -> {
+            }
+        }
+        Coleccionista.LOGGER.info("COLECCIONISTA_SENTIDOS llega equipo={} a={}", eq.k, sig);
+    }
+
+    /** Cada cuánto vuelve a salir solo el camino de las baldosas (ticks) y cuánto se ve. */
+    public static int VISTA_CADA = 360, VISTA_DURA = 70;
 
     /** Los bots del equipo se juntan con la persona más cercana del equipo (si hay alguna). */
     private static void seguirPersona(Equipo eq, List<Entity> ents) {
@@ -1121,7 +1474,7 @@ public final class Sentidos {
         return switch (eq.etapa) {
             case PASARELA -> "ck.pasarela";
             case BALDOSAS -> "ck.baldosas";
-            case OSCURO -> "ck.oscuro";
+            case OSCURO -> eq.sala >= 2 ? "ck.tres" : eq.sala == 1 ? "ck.munecas" : "ck.oscuro";
             case SALIDA -> "ck.salida";
             default -> "ck.postes";
         };
@@ -1180,6 +1533,17 @@ public final class Sentidos {
     }
 
     private static void baldosasTick(MinecraftServer s, Equipo eq, List<Entity> ents, BlockPos o, long now) {
+        if (eq.texto != Etapa.BALDOSAS) {
+            // todavía no llegan a la orilla (vienen por el pasillo)
+            return;
+        }
+        // (9-dic, Axelis) el camino vuelve a salir solo cada rato (un poco menos que la primera vez)
+        if (eq.verHasta < 0 && eq.trampaHasta < 0 && eq.proximaVista > 0 && now >= eq.proximaVista) {
+            eq.verHasta = now + VISTA_DURA;
+            eq.proximaVista = eq.verHasta + VISTA_CADA;
+            baldosas(s, eq, true, null);
+            sonar(s, eq, SoundEvents.BEACON_POWER_SELECT, 0.7F, 1.3F);
+        }
         if (eq.verHasta > 0 && now >= eq.verHasta) {
             eq.verHasta = -1;
             baldosas(s, eq, false, null);
@@ -1196,6 +1560,7 @@ public final class Sentidos {
         if (vs != null && vs.hasProperty(BlockStateProperties.POWERED) && vs.getValue(BlockStateProperties.POWERED)) {
             s.overworld().setBlock(ver, vs.setValue(BlockStateProperties.POWERED, false), 3);
             eq.verHasta = now + 80;
+            eq.proximaVista = eq.verHasta + VISTA_CADA;
             baldosas(s, eq, true, null);
             sonar(s, eq, SoundEvents.BEACON_POWER_SELECT, 0.8F, 1.3F);
         }
@@ -1224,11 +1589,14 @@ public final class Sentidos {
             }
         }
         if (todosMas(ents, o, Circuito.Z_BALD_FIN)) {
+            // se abre la reja; el aviso del cuarto de las muñecas y la linterna salen al llegar (ver llegar)
             puerta(s, eq.pre() + "puerta3", true);
             eq.etapa = Etapa.OSCURO;
+            eq.sala = 0;
+            eq.verHasta = -1;
+            eq.proximaVista = -1;
             baldosas(s, eq, false, null);
-            avisar(s, eq, MOD + ".sen.oscuro");
-            sonar(s, eq, SoundEvents.LANTERN_PLACE, 1F, 0.8F);
+            sonar(s, eq, SoundEvents.IRON_DOOR_OPEN, 0.8F, 0.7F);
             cambio = true;
             Coleccionista.LOGGER.info("COLECCIONISTA_SENTIDOS oscuro equipo={}", eq.k);
         }
@@ -1272,7 +1640,7 @@ public final class Sentidos {
             }
         }
         puerta(s, eq.cuarto() + ".entrada", true);
-        avisar(s, eq, MOD + ".sen.salida");
+        // (9-dic) el aviso de "tomen asiento" sale al llegar al cuarto (ver llegar)
         cambio = true;
         Coleccionista.LOGGER.info("COLECCIONISTA_SENTIDOS salida equipo={} sillas={}", eq.k, eq.sillas.size());
     }
@@ -1282,10 +1650,12 @@ public final class Sentidos {
         if (eq.etapa.ordinal() >= e.ordinal()) {
             return;
         }
-        for (String d : new String[] {"puerta1", "puerta3", "puerta4"}) {
+        for (String d : new String[] {"puerta1", "puerta3", "rejaA", "rejaB", "puerta4"}) {
             puerta(s, eq.pre() + d, true);
         }
         if (e == Etapa.SALIDA) {
+            // (los avisos de lo de en medio no salen: ya se lo saltaron)
+            eq.texto = Etapa.OSCURO;
             volver(s, eq, "salida");
             alaSalida(s, eq);
         }
@@ -2016,8 +2386,8 @@ public final class Sentidos {
             return m;
         }
         if (fase == Fase.JUEGO && eq.etapa.ordinal() >= Etapa.POSTES.ordinal() && eq.etapa.ordinal() < Etapa.SALIDA.ordinal()) {
-            // (2-dic) el camino solo lo ve el guía (el del farol: el de las esposas). Los demás no ven la señal: él los tiene que llevar
-            if (conFarol(s, eq) != sp) {
+            // (2-dic) el camino solo lo ve el guía (el de la linterna: el de las esposas). Los demás no ven la señal: él los tiene que llevar
+            if (conLinterna(s, eq) != sp) {
                 return null;
             }
             BlockPos o = Complejo.origen(s, "circ_" + eq.k);
@@ -2104,7 +2474,10 @@ public final class Sentidos {
         }
         baldosas(s, eq, false, null);
         eq.etapa = Etapa.OSCURO;
+        eq.texto = Etapa.OSCURO;
+        eq.sala = 0;
         eq.sustoHasta = -1;
+        eq.proximaMuneca = s.overworld().getGameTime() + 400;
         volver(s, eq, "ck.oscuro");
         avisar(s, eq, MOD + ".sen.oscuro");
         cambio = true;
@@ -2115,6 +2488,107 @@ public final class Sentidos {
         BlockPos o = Complejo.origen(s, "circ_" + eq.k);
         Coleccionista.LOGGER.info("COLECCIONISTA_SENTIDOS oscuro equipo={} (a mano) origen={} munecas:{}", eq.k, o, mm);
         return true;
+    }
+
+    /**
+     * Para probar: el equipo de esa pieza, directo a una parte del cuarto de las muñecas (1: el cuarto de juegos, con la reja abierta; 2: las
+     * tres muñecas). Devuelve el orden de las palancas (por ejemplo "2 0 1") o null.
+     */
+    public static String aSalaMunecas(MinecraftServer s, Pieza p, int sala) {
+        if (!alOscuro(s, p)) {
+            return null;
+        }
+        Equipo eq = equipoDe(p.id);
+        puerta(s, eq.pre() + "rejaA", true);
+        puerta(s, eq.pre() + "rejaB", true);
+        eq.sala = Math.max(1, Math.min(2, sala));
+        volver(s, eq, eq.sala == 2 ? "ck.tres" : "ck.munecas");
+        cambio = true;
+        return eq.orden[0] + " " + eq.orden[1] + " " + eq.orden[2];
+    }
+
+    /**
+     * Para probar (y para la foto): el equipo de esa pieza junto a un poste, los dos primeros uno a cada lado (al sur del poste) y su
+     * cadena enredada por el norte del poste. Devuelve la posición del poste (x, z del mundo) o null.
+     */
+    public static double[] enredar(MinecraftServer s, Pieza p) {
+        Equipo eq = equipoDe(p.id);
+        BlockPos o = Complejo.origen(s, "circ_" + (eq == null ? 0 : eq.k));
+        if (eq == null || o == null || fase != Fase.JUEGO || eq.cuerdas.isEmpty() || eq.ids.size() < 2) {
+            return null;
+        }
+        double[] q = Circuito.postes().get(5);
+        double px = o.getX() + q[0], pz = o.getZ() + q[1];
+        double[][] lugares = {{-1.2, -0.8}, {1.2, -0.8}, {2.2, -2.0}};
+        List<Entity> es = new ArrayList<>();
+        for (int i = 0; i < eq.ids.size() && i < 3; i++) {
+            Entity e = ent(s, eq.ids.get(i));
+            if (e == null) {
+                return null;
+            }
+            double x = px + lugares[i][0], z = pz + lugares[i][1];
+            if (e instanceof ServerPlayer sp) {
+                sp.teleportTo(s.overworld(), x, o.getY() + 1, z, 0F, 0F);
+            } else {
+                e.moveTo(x, o.getY() + 1, z, 0F, 0F);
+            }
+            e.setDeltaMovement(Vec3.ZERO);
+            es.add(e);
+        }
+        List<double[]> postes = new ArrayList<>();
+        for (double[] c : Circuito.postes()) {
+            postes.add(new double[] {c[0] + o.getX(), c[1] + o.getZ()});
+        }
+        for (int i = 0; i < eq.cuerdas.size() && i + 1 < es.size(); i++) {
+            Cuerda c = eq.cuerdas.get(i);
+            Entity a = es.get(i), b = es.get(i + 1);
+            c.pivotes.clear();
+            c.actualizar(a.getX() + 100, a.getZ(), b.getX(), b.getZ(), postes, 0.45);
+            c.actualizar(a.getX(), a.getZ(), b.getX(), b.getZ(), postes, 0.45);
+            if (i == 0) {
+                double ix = px - a.getX(), iz = pz - a.getZ(), ox = b.getX() - px, oz = b.getZ() - pz;
+                double giro = Math.signum(ix * oz - iz * ox);
+                double ang = Math.abs(Math.atan2(ix * oz - iz * ox, ix * ox + iz * oz));
+                c.pivotes.add(new Cuerda.Pivote(px, pz, giro >= 0 ? 1 : -1, ang));
+            }
+        }
+        cambio = true;
+        return new double[] {px, pz};
+    }
+
+    /** Para probar: esa pieza, parada en la placa del recibidor (los demás de su equipo junto a ella). */
+    public static boolean aLaPlaca(MinecraftServer s, Pieza p) {
+        Equipo eq = equipoDe(p.id);
+        BlockPos b = eq == null ? null : Complejo.pos(s, eq.pre() + "placa");
+        Entity e = ent(s, p.id);
+        if (b == null || e == null || fase != Fase.JUEGO) {
+            return false;
+        }
+        if (e instanceof ServerPlayer sp) {
+            sp.teleportTo(s.overworld(), b.getX() + 0.5, b.getY(), b.getZ() + 0.5, sp.getYRot(), sp.getXRot());
+        } else {
+            e.moveTo(b.getX() + 0.5, b.getY(), b.getZ() + 0.5);
+        }
+        for (Cuerda c : eq.cuerdas) {
+            c.pivotes.clear();
+        }
+        return true;
+    }
+
+    /** Para probar: jala una palanca del cuarto de las muñecas del equipo de esa pieza (-1: la del recibidor; 0..2: las del final). */
+    public static boolean jalar(MinecraftServer s, Pieza p, int cual) {
+        Equipo eq = equipoDe(p.id);
+        if (eq == null || fase != Fase.JUEGO) {
+            return false;
+        }
+        palanca(s, eq.pre() + (cual < 0 ? "palancaA" : "palancaC." + Math.min(2, cual)), true);
+        return true;
+    }
+
+    /** Para probar: el orden de las palancas del final del equipo de esa pieza ("2 0 1"), o null. */
+    public static String ordenDe(Pieza p) {
+        Equipo eq = equipoDe(p.id);
+        return eq == null ? null : eq.orden[0] + " " + eq.orden[1] + " " + eq.orden[2];
     }
 
     /** Para revisar (y para las fotos): enciende en todos los circuitos el camino de las baldosas (5 s si están ahí). */
@@ -2211,7 +2685,7 @@ public final class Sentidos {
     private static void limpiar(MinecraftServer s) {
         com.coleccionista.voz.Voz.juntar();
         com.coleccionista.voz.Voz.mudos(Set.of());
-        // todas las sillas fuera (también las del teatro y la vitrina): nadie se queda sentado para la siguiente prueba; sin farol ni ceguera
+        // todas las sillas fuera (también las del teatro y la vitrina): nadie se queda sentado para la siguiente prueba; sin linterna ni ceguera
         for (Equipo eq : equipos) {
             salirOscuro(s, eq);
             for (Silla si : eq.sillas) {
@@ -2261,6 +2735,16 @@ public final class Sentidos {
             CompoundTag x = new CompoundTag();
             x.putInt("k", eq.k);
             x.putString("etapa", eq.etapa.name());
+            // (9-dic) la línea del HUD: la de la parte a la que ya llegaron, o "sigan por el pasillo" si ya terminaron una y van a la otra
+            String hud;
+            if (eq.etapa.ordinal() > eq.texto.ordinal() && eq.etapa.ordinal() < Etapa.SENTADOS.ordinal()) {
+                hud = "camino";
+            } else if (eq.texto == Etapa.OSCURO) {
+                hud = "oscuro." + Math.min(2, eq.sala);
+            } else {
+                hud = eq.texto.name().toLowerCase(java.util.Locale.ROOT);
+            }
+            x.putString("hud", eq.etapa.ordinal() >= Etapa.SENTADOS.ordinal() ? eq.etapa.name().toLowerCase(java.util.Locale.ROOT) : hud);
             ListTag ms = new ListTag();
             for (UUID id : eq.ids) {
                 CompoundTag m = new CompoundTag();
@@ -2277,6 +2761,7 @@ public final class Sentidos {
                     q.putDouble("x", p.x());
                     q.putDouble("z", p.z());
                     q.putInt("g", p.giro());
+                    q.putFloat("a", (float) p.ang());
                     pv.add(q);
                 }
                 CompoundTag cc = new CompoundTag();

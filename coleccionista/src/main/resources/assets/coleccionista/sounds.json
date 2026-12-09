@@ -1711,5 +1711,65 @@
       }
     ],
     "subtitle": "coleccionista.sub.caida"
+  },
+  "linterna_click": {
+    "category": "players",
+    "subtitle": "coleccionista.sub.linterna_click",
+    "sounds": [
+      {
+        "name": "coleccionista:munecas/linterna_click",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "munecas_mueve": {
+    "category": "hostile",
+    "subtitle": "coleccionista.sub.munecas_mueve",
+    "sounds": [
+      {
+        "name": "coleccionista:munecas/munecas_mueve",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "munecas_nota_1": {
+    "category": "blocks",
+    "subtitle": "coleccionista.sub.munecas_nota",
+    "sounds": [
+      {
+        "name": "coleccionista:munecas/munecas_nota_1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "munecas_nota_2": {
+    "category": "blocks",
+    "subtitle": "coleccionista.sub.munecas_nota",
+    "sounds": [
+      {
+        "name": "coleccionista:munecas/munecas_nota_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "munecas_nota_3": {
+    "category": "blocks",
+    "subtitle": "coleccionista.sub.munecas_nota",
+    "sounds": [
+      {
+        "name": "coleccionista:munecas/munecas_nota_3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "munecas_mal": {
+    "category": "hostile",
+    "subtitle": "coleccionista.sub.munecas_mal",
+    "sounds": [
+      {
+        "name": "coleccionista:munecas/munecas_mal",
+        "attenuation_distance": 32
+      }
+    ]
   }
 }

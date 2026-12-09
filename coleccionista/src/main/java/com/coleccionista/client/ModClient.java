@@ -94,6 +94,8 @@ public final class ModClient {
         VeintiunoCliente.init();
         SoloPrimera.init();
         SoloCaminar.init();
+        LinternaCliente.init();
+        RolesCapa.init();
         ViajeCliente.init();
         CeraCliente.init();
         Ambiente.init();

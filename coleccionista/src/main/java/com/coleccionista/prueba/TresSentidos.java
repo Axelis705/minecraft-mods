@@ -802,6 +802,7 @@ public final class TresSentidos {
                     q.putDouble("x", p.x());
                     q.putDouble("z", p.z());
                     q.putInt("g", p.giro());
+                    q.putFloat("a", (float) p.ang());
                     pv.add(q);
                 }
                 CompoundTag cc = new CompoundTag();

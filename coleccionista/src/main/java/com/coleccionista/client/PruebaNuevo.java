@@ -73,7 +73,8 @@ public final class PruebaNuevo {
                 t.check(corrio && v > 5.0, "con /evento correr si, sí corre (la prueba aprieta de verdad la tecla): " + String.format("%.2f", v)
                         + " b/s, corriendo=" + corrio);
             } else {
-                t.check(!corrio && v > 3.0 && v < 4.9, "una pieza viva no corre aunque apriete correr: " + String.format("%.2f", v)
+                // (9-dic) correr poquito: más que caminar (4.3) y menos que correr normal (5.6)
+                t.check(v > 4.55 && v < 5.3, "una pieza viva corre poquito (entre caminar y correr): " + String.format("%.2f", v)
                         + " b/s, corriendo=" + corrio);
             }
         });
@@ -112,7 +113,7 @@ public final class PruebaNuevo {
                 && EventoCliente.piezas().size() >= 4);
         t.add("nuevo: correr está apagado", 100, () -> {
             t.check(!Evento.get(srv()).correr && !EventoCliente.correr(), "por defecto las piezas no corren");
-            t.check(SoloCaminar.aplica(), "a mí (pieza viva) me aplica solo caminar");
+            t.check(SoloCaminar.aplica(), "a mí (pieza viva) me aplica correr poquito");
         });
         t.photo("n01_configurar_sin_correr", 1500, () -> Minecraft.getInstance().setScreen(new com.coleccionista.client.inicio.ConfigurarScreen(null)));
         t.add("nuevo: cerrar configurar", 600, () -> Minecraft.getInstance().setScreen(null));
@@ -120,7 +121,7 @@ public final class PruebaNuevo {
         tramo(t, "n02 solo caminar", false);
         t.add("nuevo: permitir correr", 1500, () -> t.cmd("evento correr si"));
         t.add("nuevo: correr permitido", 100, () -> t.check(EventoCliente.correr() && !SoloCaminar.aplica(),
-                "con /evento correr si ya no aplica solo caminar"));
+                "con /evento correr si ya no aplica correr poquito"));
         tramo(t, "n03 correr permitido", true);
         t.add("nuevo: quitar correr", 1500, () -> t.cmd("evento correr no"));
         // con el guion del Core (corre con su "tecla" de correr): tampoco
@@ -142,7 +143,7 @@ public final class PruebaNuevo {
             double v = Math.hypot(p.getX() - MEDIDA[0], p.getZ() - MEDIDA[1]) / Math.max(0.1, System.nanoTime() / 1e9 - MEDIDA[2]);
             com.axeliscore.video.client.Protagonista.soltar();
             Coleccionista.LOGGER.info("COLECCIONISTA_PRUEBA_NUEVO guion velocidad={} corriendo={}", String.format("%.2f", v), corrio);
-            t.check(!corrio && v < 4.9, "aunque el guion quiera correr, la pieza camina: " + String.format("%.2f", v) + " b/s");
+            t.check(v < 5.3, "aunque el guion quiera correr, la pieza corre poquito: " + String.format("%.2f", v) + " b/s");
         });
         // ------------------------------------------------------------------ fantasma: ir con alguien
         t.add("nuevo: eliminarme", 1000, () -> {

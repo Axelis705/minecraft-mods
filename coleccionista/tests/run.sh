@@ -13,4 +13,6 @@ javac -encoding UTF-8 -nowarn -d "$d" src/main/java/com/coleccionista/mapa/*.jav
 # Todo junto y estricto (28-nov-2026: cualquier aviso es falla): la mansión, el hotel (los 20 pisos, el pasillo de los 40 ascensores, la sala
 # de los equipos y la sala de espera), el patio de las celdas, la ESTRUCTURA de todos los mapas (nada flotando, nada partido, escaleras que
 # sirven, bloques que existen), los caminos hacia adelante y las pantallas.
+# Las muñecas del cuarto de juegos (9-dic-2026): siempre todas, separadas y con camino de reja a reja.
+java -cp "$d" com.coleccionista.mapa.PruebaMunecas
 java -Djava.awt.headless=true -cp "$d:src/main/resources" com.coleccionista.mapa.RevisarMapas "$d/vistas" todo --estricto

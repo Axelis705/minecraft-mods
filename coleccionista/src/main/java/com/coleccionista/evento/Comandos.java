@@ -271,6 +271,37 @@ public final class Comandos {
                             return p != null && com.coleccionista.prueba.Sentidos.alOscuro(c.getSource().getServer(), p)
                                     ? ok(c, Component.literal(com.coleccionista.prueba.Sentidos.resumen())) : error(c, Component.translatable(MOD + ".sen.no"));
                         })))
+                        // (9-dic) para probar el cuarto de las muñecas: a una parte (1 juegos, 2 las tres), a la placa, jalar una palanca
+                        .then(Commands.literal("munecas").then(Commands.argument("pieza", StringArgumentType.word())
+                                .then(Commands.argument("sala", IntegerArgumentType.integer(1, 2)).executes(c -> {
+                                    Pieza p = Evento.get(c.getSource().getServer()).buscar(StringArgumentType.getString(c, "pieza"));
+                                    String o = p == null ? null
+                                            : com.coleccionista.prueba.Sentidos.aSalaMunecas(c.getSource().getServer(), p, IntegerArgumentType.getInteger(c, "sala"));
+                                    return o != null ? ok(c, Component.literal("orden " + o)) : error(c, Component.translatable(MOD + ".sen.no"));
+                                }))))
+                        .then(Commands.literal("enredar").then(Commands.argument("pieza", StringArgumentType.word()).executes(c -> {
+                            Pieza p = Evento.get(c.getSource().getServer()).buscar(StringArgumentType.getString(c, "pieza"));
+                            double[] q = p == null ? null : com.coleccionista.prueba.Sentidos.enredar(c.getSource().getServer(), p);
+                            return q != null ? ok(c, Component.literal(String.format(java.util.Locale.ROOT, "poste %.1f %.1f", q[0], q[1])))
+                                    : error(c, Component.translatable(MOD + ".sen.no"));
+                        })))
+                        .then(Commands.literal("placa").then(Commands.argument("pieza", StringArgumentType.word()).executes(c -> {
+                            Pieza p = Evento.get(c.getSource().getServer()).buscar(StringArgumentType.getString(c, "pieza"));
+                            return p != null && com.coleccionista.prueba.Sentidos.aLaPlaca(c.getSource().getServer(), p)
+                                    ? ok(c, Component.literal("placa")) : error(c, Component.translatable(MOD + ".sen.no"));
+                        })))
+                        .then(Commands.literal("palanca").then(Commands.argument("pieza", StringArgumentType.word())
+                                .then(Commands.argument("cual", IntegerArgumentType.integer(-1, 2)).executes(c -> {
+                                    Pieza p = Evento.get(c.getSource().getServer()).buscar(StringArgumentType.getString(c, "pieza"));
+                                    return p != null && com.coleccionista.prueba.Sentidos.jalar(c.getSource().getServer(), p,
+                                            IntegerArgumentType.getInteger(c, "cual")) ? ok(c, Component.literal("palanca"))
+                                            : error(c, Component.translatable(MOD + ".sen.no"));
+                                }))))
+                        .then(Commands.literal("orden").then(Commands.argument("pieza", StringArgumentType.word()).executes(c -> {
+                            Pieza p = Evento.get(c.getSource().getServer()).buscar(StringArgumentType.getString(c, "pieza"));
+                            String o = p == null ? null : com.coleccionista.prueba.Sentidos.ordenDe(p);
+                            return o != null ? ok(c, Component.literal("orden " + o)) : error(c, Component.translatable(MOD + ".sen.no"));
+                        })))
                         .then(Commands.literal("salida").then(Commands.argument("pieza", StringArgumentType.word()).executes(c -> {
                             Pieza p = Evento.get(c.getSource().getServer()).buscar(StringArgumentType.getString(c, "pieza"));
                             return p != null && com.coleccionista.prueba.Sentidos.aLaSalida(c.getSource().getServer(), p)

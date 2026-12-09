@@ -64,6 +64,14 @@ public final class ModRegistry {
     /** La llave del grillete de una pieza (Encadenados). */
     public static final net.minecraftforge.registries.RegistryObject<Item> LLAVE = ITEMS.register("llave_grillete",
             () -> new com.coleccionista.prueba.LlaveGrillete(com.axeliscore.plat.Reg.item(Coleccionista.MODID, "llave_grillete").stacksTo(1)));
+    /**
+     * (9-dic, Axelis: "no hagas que sea un farol, ponle una linterna") La linterna del cuarto de las muñecas: la lleva el de las esposas;
+     * alumbra hacia donde ve (luces invisibles del servidor) y se ve su haz de luz ({@code client.LinternaCliente}).
+     */
+    public static final net.minecraftforge.registries.RegistryObject<Item> LINTERNA = ITEMS.register("linterna",
+            () -> new com.axeliscore.item.CoreItem(com.axeliscore.plat.Reg.item(Coleccionista.MODID, "linterna").stacksTo(1))
+                    .modelo3d(com.axeliscore.plat.Ids.rl(Coleccionista.MODID, "geo/linterna.geo.json"),
+                            com.axeliscore.plat.Ids.rl(Coleccionista.MODID, "textures/item/linterna.png")));
     public static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Coleccionista.MODID);
     public static final net.minecraftforge.registries.RegistryObject<net.minecraft.world.level.block.entity.BlockEntityType<

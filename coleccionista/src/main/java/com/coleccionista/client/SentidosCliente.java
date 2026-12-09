@@ -36,7 +36,6 @@ import java.util.UUID;
  */
 public final class SentidosCliente {
     private static final String MOD = Coleccionista.MODID;
-    private static final ResourceLocation CADENA = new ResourceLocation("minecraft", "textures/block/chain.png");
     private static CompoundTag estado = new CompoundTag();
     /** Los tríos tal como llegan: miembros en orden y las cuerdas (con sus dobleces) entre cada par. */
     private static final List<Trio> trios = new ArrayList<>();
@@ -87,6 +86,11 @@ public final class SentidosCliente {
 
     /** En qué cuarto del circuito va mi equipo (capítulo 1), o vacío. */
     public static String miEtapa() {
+        return miDato("etapa");
+    }
+
+    /** Un dato del equipo en el que voy (capítulo 1), o vacío. */
+    public static String miDato(String clave) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) {
             return "";
@@ -95,7 +99,7 @@ public final class SentidosCliente {
             CompoundTag c = (CompoundTag) x;
             for (Tag y : c.getList("miembros", Tag.TAG_COMPOUND)) {
                 if (((CompoundTag) y).getUUID("id").equals(mc.player.getUUID())) {
-                    return Nbt.s(c, "etapa");
+                    return Nbt.s(c, clave);
                 }
             }
         }
@@ -119,7 +123,7 @@ public final class SentidosCliente {
                 Cuerda cu = new Cuerda();
                 for (Tag z : ((CompoundTag) y).getList("p", Tag.TAG_COMPOUND)) {
                     CompoundTag q = (CompoundTag) z;
-                    cu.pivotes.add(new Cuerda.Pivote(q.getDouble("x"), q.getDouble("z"), q.getInt("g")));
+                    cu.pivotes.add(new Cuerda.Pivote(q.getDouble("x"), q.getDouble("z"), q.getInt("g"), q.getFloat("a")));
                 }
                 cs.add(cu);
             }
@@ -260,7 +264,7 @@ public final class SentidosCliente {
         PoseStack ps = e.getPoseStack();
         ps.pushPose();
         ps.translate(-cam.x, -cam.y, -cam.z);
-        RenderType rt = RenderType.entityCutoutNoCull(CADENA);
+        RenderType rt = CadenaRender.tipo();
         VertexConsumer vc = buf.getBuffer(rt);
         for (Trio t : trios) {
             for (int j = 0; j < t.cuerdas().size(); j++) {
@@ -269,26 +273,107 @@ public final class SentidosCliente {
                     continue;
                 }
                 Vec3 pa = a.getPosition(pt).add(0, a.getBbHeight() * 0.48, 0), pb = b.getPosition(pt).add(0, b.getBbHeight() * 0.48, 0);
-                List<Vec3> puntos = new ArrayList<>();
-                puntos.add(pa);
-                Cuerda c = t.cuerdas().get(j);
-                for (int k = 0; k < c.pivotes.size(); k++) {
-                    double f = (k + 1.0) / (c.pivotes.size() + 1);
-                    Cuerda.Pivote p = c.pivotes.get(k);
-                    puntos.add(new Vec3(p.x(), pa.y + (pb.y - pa.y) * f, p.z()));
-                }
-                puntos.add(pb);
                 double piso = Math.min(a.getPosition(pt).y, b.getPosition(pt).y) + 0.06;
-                double total = c.largo(pa.x, pa.z, pb.x, pb.z);
-                double floja = Math.max(0, largo() - total);
-                for (int k = 0; k + 1 < puntos.size(); k++) {
-                    Vec3 p0 = puntos.get(k), p1 = puntos.get(k + 1);
-                    CadenaRender.cadena(vc, ps, p0, p1, p0.distanceTo(p1) + floja / (puntos.size() - 1), piso);
-                }
+                List<Vec3> linea = enredada(t.cuerdas().get(j), pa, pb, largo(), piso);
+                CadenaRender.eslabones(vc, ps, linea, -1, 1.0, t.k() * 7L + j);
             }
         }
         buf.endBatch(rt);
         ps.popPose();
+    }
+
+    /**
+     * (9-dic) La línea de la cadena entre dos personas, enredada en sus postes: los tramos libres cuelgan (con lo que sobra de cadena,
+     * repartido según su largo) y en cada poste la cadena le da la vuelta pegada a él (las vueltas de más, un poquito más arriba).
+     */
+    static List<Vec3> enredada(Cuerda c, Vec3 pa, Vec3 pb, double largo, double piso) {
+        List<Vec3> out = new ArrayList<>();
+        if (c.pivotes.isEmpty()) {
+            out.addAll(CadenaRender.curva(pa, pb, largo, piso));
+            return out;
+        }
+        int n = c.pivotes.size();
+        // los arcos en cada poste (en x/z; la altura se reparte después)
+        List<List<double[]>> arcos = new ArrayList<>();
+        double r = Cuerda.RADIO;
+        for (int k = 0; k < n; k++) {
+            Cuerda.Pivote p = c.pivotes.get(k);
+            double[] prev = k == 0 ? new double[] {pa.x, pa.z} : new double[] {c.pivotes.get(k - 1).x(), c.pivotes.get(k - 1).z()};
+            double[] next = k == n - 1 ? new double[] {pb.x, pb.z} : new double[] {c.pivotes.get(k + 1).x(), c.pivotes.get(k + 1).z()};
+            double ix = p.x() - prev[0], iz = p.z() - prev[1], ox = next[0] - p.x(), oz = next[1] - p.z();
+            double li = Math.max(1e-6, Math.hypot(ix, iz)), lo = Math.max(1e-6, Math.hypot(ox, oz));
+            ix /= li;
+            iz /= li;
+            ox /= lo;
+            oz /= lo;
+            int g = p.giro();
+            // la cadena pasa por fuera de la vuelta: si gira a la izquierda, el poste le queda a la izquierda y la cadena toca su lado
+            // derecho (el punto del poste donde toca al llegar y al salir)
+            double tinA = Math.atan2(-g * ix, g * iz), toutA = Math.atan2(-g * ox, g * oz);
+            double barrido = (toutA - tinA) * g;
+            while (barrido < 0) {
+                barrido += Math.PI * 2;
+            }
+            while (barrido >= Math.PI * 2) {
+                barrido -= Math.PI * 2;
+            }
+            int extra = (int) Math.max(0, Math.round((p.ang() - barrido) / (Math.PI * 2)));
+            double total = barrido + extra * Math.PI * 2;
+            int m = Math.max(1, (int) Math.ceil(total / 0.2));
+            List<double[]> arco = new ArrayList<>();
+            for (int i = 0; i <= m; i++) {
+                double ang = tinA + g * total * i / m;
+                arco.add(new double[] {p.x() + Math.cos(ang) * r, p.z() + Math.sin(ang) * r, i / (double) m * extra});
+            }
+            arcos.add(arco);
+        }
+        // lo que mide la línea tensa (tramos libres + arcos) y lo que sobra
+        List<double[]> extremos = new ArrayList<>();
+        extremos.add(new double[] {pa.x, pa.z});
+        double libres = 0, arcosLargo = 0;
+        double[] desde = {pa.x, pa.z};
+        double[] largosLibres = new double[n + 1];
+        for (int k = 0; k < n; k++) {
+            List<double[]> arco = arcos.get(k);
+            double[] ini = arco.get(0), fin = arco.get(arco.size() - 1);
+            largosLibres[k] = Math.hypot(ini[0] - desde[0], ini[1] - desde[1]);
+            libres += largosLibres[k];
+            for (int i = 1; i < arco.size(); i++) {
+                arcosLargo += Math.hypot(arco.get(i)[0] - arco.get(i - 1)[0], arco.get(i)[1] - arco.get(i - 1)[1]);
+            }
+            desde = fin;
+        }
+        largosLibres[n] = Math.hypot(pb.x - desde[0], pb.z - desde[1]);
+        libres += largosLibres[n];
+        double sobra = Math.max(0, largo - libres - arcosLargo);
+        double totalTenso = Math.max(1e-6, libres + arcosLargo);
+        // la altura: de la cintura de uno a la del otro, según lo que se avanza
+        double recorrido = 0;
+        Vec3 ant = pa;
+        for (int k = 0; k <= n; k++) {
+            List<double[]> arco = k < n ? arcos.get(k) : null;
+            double[] llega = k < n ? arco.get(0) : new double[] {pb.x, pb.z};
+            recorrido += largosLibres[k];
+            double y = pa.y + (pb.y - pa.y) * (recorrido / totalTenso);
+            Vec3 hasta = k < n ? new Vec3(llega[0], y, llega[1]) : pb;
+            double l = largosLibres[k] + sobra * largosLibres[k] / Math.max(1e-6, libres);
+            List<Vec3> tramo = CadenaRender.curva(ant, hasta, l, piso);
+            if (!out.isEmpty() && !tramo.isEmpty()) {
+                tramo.remove(0);
+            }
+            out.addAll(tramo);
+            if (k < n) {
+                double y0 = y;
+                for (int i = 1; i < arco.size(); i++) {
+                    recorrido += Math.hypot(arco.get(i)[0] - arco.get(i - 1)[0], arco.get(i)[1] - arco.get(i - 1)[1]);
+                    double yy = pa.y + (pb.y - pa.y) * (recorrido / totalTenso) + arco.get(i)[2] * 0.07;
+                    out.add(new Vec3(arco.get(i)[0], Math.max(yy, piso), arco.get(i)[1]));
+                }
+                double[] fin = arco.get(arco.size() - 1);
+                ant = new Vec3(fin[0], out.get(out.size() - 1).y, fin[1]);
+            }
+        }
+        return out;
     }
 
     // ------------------------------------------------------------------ HUD
@@ -367,9 +452,13 @@ public final class SentidosCliente {
             EventoHud.lado(g, s, 0xFFA89E94, false);
         }
         // capítulo 1: qué hay que hacer en el cuarto donde va el equipo
-        String et = miEtapa();
-        if ("JUEGO".equals(fase()) && !et.isEmpty() && !t.salio()) {
-            EventoHud.lado(g, Component.translatable(MOD + ".sen.etapa." + et.toLowerCase()).getString(), 0xFFE0B050, true);
+        // (9-dic) la línea de la parte a la que ya llegaron (o "sigan por el pasillo"); antes salía la de la siguiente sin haber llegado
+        String hd = miDato("hud");
+        if (hd.isEmpty()) {
+            hd = miEtapa().toLowerCase(java.util.Locale.ROOT);
+        }
+        if ("JUEGO".equals(fase()) && !hd.isEmpty() && !t.salio()) {
+            EventoHud.lado(g, Component.translatable(MOD + ".sen.etapa." + hd).getString(), 0xFFE0B050, true);
         }
     }
 }
