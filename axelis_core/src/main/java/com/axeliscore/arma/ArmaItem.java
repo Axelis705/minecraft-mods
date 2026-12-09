@@ -65,7 +65,7 @@ public class ArmaItem extends CoreItem {
                 .pair(Component.translatable("axelis_core.arma.t.cargador"), Component.literal(String.valueOf(def.cargador)))
                 .pair(Component.translatable("axelis_core.arma.t.recarga"),
                         Component.translatable("axelis_core.arma.t.seg", fmt(def.recarga / 20F)));
-        return c.hint(Component.translatable("axelis_core.arma.teclas"));
+        return c.hint(Component.translatable("axelis_core.arma.t.teclas1")).hint(Component.translatable("axelis_core.arma.t.teclas2"));
     }
 
     @Override

@@ -173,6 +173,8 @@
   "axelis_core.arma.t.recarga": "Reload",
   "axelis_core.arma.t.por_seg": "%s per sec.",
   "axelis_core.arma.t.seg": "%s s",
+  "axelis_core.arma.t.teclas1": "Left click: shoot · Right click: aim",
+  "axelis_core.arma.t.teclas2": "R: reload",
   "key.axelis_core.recargar": "Reload weapon",
   "axelis_core.jefe.fase": "Phase %s",
   "axelis_core.coloso.nombre1": "Guardian",

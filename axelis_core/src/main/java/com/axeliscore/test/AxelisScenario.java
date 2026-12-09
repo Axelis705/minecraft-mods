@@ -346,6 +346,27 @@ final class AxelisScenario {
                     "el arma de un mod con el estilo trae su cuadro");
         });
         t.add("axelis: arma fuera", 100, () -> tarjetaArma = false);
+        // los moldes de ataques (combat/Moldes): primero la prueba de los siete (cada uno le pega a un blanco quieto; la embestida y el
+        // salto mueven al jefe; invocar trae ayudantes) y luego fotos de tres de ellos contra el jugador
+        t.add("axelis: moldes", 33000, () -> {
+            t.cmd("kill @e[type=!player]");
+            t.cmd("clear @a");
+            t.cmd("execute positioned 20.5 -60 0.5 run axeliscore combate moldes");
+            t.lookFrom(31.0, G + 2.5, 5.5, 20.5, G + 1.5, 5.5);
+        });
+        t.add("axelis: moldes resultado", 100, () -> t.check(com.axeliscore.combat.MoldesPrueba.resultado.startsWith("7/7"),
+                "los siete moldes de ataques funcionan (" + com.axeliscore.combat.MoldesPrueba.resultado + ")"));
+        for (String molde : new String[]{"embestida", "salto", "invocar"}) {
+            t.add("axelis: molde " + molde, 2600, () -> {
+                t.cmd("kill @e[type=!player]");
+                t.cmd("execute positioned 0.5 -60 -2.5 rotated 0 0 run axeliscore combate jefe");
+                t.lookFrom(3.0, G + 1.0, -3.2, 0.5, G + 3.0, 7.5);
+            });
+            t.photo("15_molde_" + molde, molde.equals("invocar") ? 900 : molde.equals("salto") ? 420 : 620,
+                    () -> t.cmd("axeliscore combate molde " + molde));
+            t.add("axelis: molde " + molde + " termina", 1600, () -> {
+            });
+        }
         t.add("axelis: fin", 300, () -> {
             t.cmd("kill @e[type=!player]");
             Screens.close();

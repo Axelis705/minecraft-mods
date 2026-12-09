@@ -442,6 +442,30 @@ y `animations/personaje.animation.json` (las de la Persona más respiración, pe
 **Tamaño de la interfaz:** al abrir el juego el Core lo pone en 3 (para eso están hechas las interfaces). Se cambia en la
 configuración del Core: `escala_interfaz` (0 = no tocar).
 
+### Moldes de ataques (`combat/Moldes`, Core 2.0)
+
+Los ataques de jefe más usados ya hechos: cada molde devuelve un `Ataque` con su aviso en el suelo, daño, empujón y efectos; solo se
+le ponen `distancia`, `peso` y `espera`. En todos: `clip` (animación), `dura` (ticks), `golpe` (el tick en que pega) y el daño base.
+
+| Molde | Qué hace | Cómo se esquiva |
+|---|---|---|
+| `Moldes.circulo(id, clip, dura, golpe, radio, dano)` | Golpe alrededor del jefe | Alejarse |
+| `Moldes.cono(id, clip, dura, golpe, radio, angulo, dano)` | Barrido al frente | Ponerse detrás o lejos |
+| `Moldes.anillo(id, clip, dura, golpe, afuera, adentro, dano)` | Onda por el suelo | Saltar o pegarse al jefe |
+| `Moldes.abanico(id, clip, dura, golpe, tipo, cuantos, grados, rapidez, altura)` | Proyectiles en abanico | Moverse de lado |
+| `Moldes.lluvia(id, clip, dura, golpe, radio, ticksAviso, dano, maxJugadores)` | Un círculo persigue a cada jugador y cae | Salir del círculo cuando se fija |
+| `Moldes.embestida(id, clip, dura, golpe, largo, ancho, dano)` | Marca una línea y se lanza por ella | Salirse de la línea |
+| `Moldes.salto(id, clip, dura, despegue, golpe, radio, dano)` | Brinca hasta el objetivo y cae con un círculo | Salir del círculo |
+| `Moldes.invocar(id, clip, dura, golpe, tipo, cuantos, maxVivos)` | Trae ayudantes (sin pasarse de `maxVivos`) | Matarlos |
+
+```java
+static final Ataque CARGA = Moldes.embestida("carga", "charge", 40, 16, 12F, 3F, 9F).peso(2).espera(120);
+```
+
+Verlos con el jefe de muestra: `/axeliscore combate molde <nombre>`. `/axeliscore combate moldes` los prueba todos solos (unos 30 s;
+resultado `AXCORE_MOLDES ok=7/7` en el registro). La prueba de `combate prueba` ahora avisa sola en el registro en cuanto el blanco
+recibe el golpe (`AXCORE_COMBATE_GOLPES ok`, por ticks del juego: no depende de lo rápida que sea la máquina).
+
 ### El Coloso de cristal: la receta de un jefe que se ve bien
 
 El jefe de muestra es **lo que hay que igualar** en cada jefe nuevo. Todo sale de un solo archivo, `herramientas/coloso.py` (modelo,

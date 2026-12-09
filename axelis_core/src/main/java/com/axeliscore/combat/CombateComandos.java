@@ -47,6 +47,8 @@ public final class CombateComandos {
                 .then(Commands.literal("despertar").executes(CombateComandos::despertar))
                 .then(Commands.literal("fase").then(Commands.argument("n", IntegerArgumentType.integer(0, 9)).executes(CombateComandos::fase)))
                 .then(Commands.literal("ataque").then(Commands.argument("nombre", StringArgumentType.word()).executes(CombateComandos::ataque)))
+                .then(Commands.literal("molde").then(Commands.argument("nombre", StringArgumentType.word()).executes(CombateComandos::molde)))
+                .then(Commands.literal("moldes").executes(CombateComandos::moldes))
                 .then(Commands.literal("prueba").executes(CombateComandos::prueba))
                 .then(Commands.literal("revisar").executes(CombateComandos::revisar));
     }
@@ -74,6 +76,12 @@ public final class CombateComandos {
         float mult = Estados.multiplicadorDano(m);
         blancoPrueba = m;
         vidaPrueba = m.getHealth();
+        // el resultado sale solo cuando le pegan (o a los 15 segundos de juego si no): no depende de lo rápido que vaya la máquina
+        relojPrueba = 300;
+        if (!vigilando) {
+            vigilando = true;
+            com.axeliscore.AxelisCore.onServerTick(srv -> vigilar());
+        }
         Aviso.circulo(l, m.position(), 2F, 10).dano(null, 3).sonido("", 0, 0).particulas("crit").lanzar();
         Proyectil.hacia(l, CoreProyectiles.FUEGO, null, m.position().add(5, 1.5, 0), m, 0.6F);
         Coloso col = Plat.create(CoreEntities.COLOSO.get(), l);
@@ -87,6 +95,24 @@ public final class CombateComandos {
         com.axeliscore.AxelisCore.LOGGER.info(r);
         s.sendSuccess(() -> Component.literal(r), false);
         return 1;
+    }
+
+    private static int relojPrueba;
+    private static boolean vigilando;
+
+    /** (Pruebas) Cada tick del servidor después de {@code combate prueba}: avisa en el registro en cuanto el blanco recibe el golpe. */
+    private static void vigilar() {
+        if (relojPrueba <= 0 || blancoPrueba == null) {
+            return;
+        }
+        relojPrueba--;
+        boolean ok = blancoPrueba.getHealth() < vidaPrueba;
+        if (ok || relojPrueba == 0) {
+            com.axeliscore.AxelisCore.LOGGER.info("AXCORE_COMBATE_GOLPES {} vida={}/{} quemado={} ticks={} edad={} vivo={} en={}", ok ? "ok" : "MAL",
+                    blancoPrueba.getHealth(), vidaPrueba, Estados.tiene(blancoPrueba, Estados.QUEMADO), 300 - relojPrueba, blancoPrueba.tickCount,
+                    blancoPrueba.isAlive() && !blancoPrueba.isRemoved(), blancoPrueba.blockPosition().toShortString());
+            relojPrueba = 0;
+        }
     }
 
     private static int revisar(CommandContext<CommandSourceStack> c) {
@@ -266,6 +292,36 @@ public final class CombateComandos {
         }
         j.empezar(a, t);
         return 1;
+    }
+
+    /** El jefe más cercano hace un molde de {@link Moldes} (con los clips del Coloso) contra quien da el comando. */
+    private static int molde(CommandContext<CommandSourceStack> c) {
+        Jefe j = cercano(c.getSource());
+        if (j == null) {
+            c.getSource().sendFailure(Component.literal("No hay jefes cerca"));
+            return 0;
+        }
+        Ataque a = Moldes.muestra(StringArgumentType.getString(c, "nombre"));
+        if (a == null) {
+            c.getSource().sendFailure(Component.literal("Moldes: circulo, cono, anillo, abanico, lluvia, embestida, salto, invocar"));
+            return 0;
+        }
+        LivingEntity t = c.getSource().getEntity() instanceof LivingEntity le ? le : j.getTarget();
+        if (t == null && c.getSource().getEntity() == null) {
+            t = s(c);
+        }
+        j.empezar(a, t);
+        return 1;
+    }
+
+    /** Prueba todos los moldes uno por uno (tarda unos 30 segundos): el resultado sale en el registro como AXCORE_MOLDES. */
+    private static int moldes(CommandContext<CommandSourceStack> c) {
+        if (!com.axeliscore.Ejemplos.activos()) {
+            return com.axeliscore.Ejemplos.noEstan(c.getSource());
+        }
+        boolean ok = MoldesPrueba.empezar(c.getSource().getLevel(), c.getSource().getPosition());
+        c.getSource().sendSuccess(() -> Component.literal(ok ? "Probando los moldes de ataques (unos 30 segundos)..." : "Ya hay una prueba en marcha"), false);
+        return ok ? 1 : 0;
     }
 
     private static LivingEntity s(CommandContext<CommandSourceStack> c) {

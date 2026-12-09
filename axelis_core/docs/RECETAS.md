@@ -76,7 +76,11 @@ public class MiJefe extends Jefe {
 - **Daño proporcional**: cada golpe quita una parte de la vida del jugador, sin importar cuánta vida o qué armadura de otros mods
   traiga; la armadura solo la reduce hasta un tope (70 %). Además ningún golpe le quita al jefe más del 10 % de su vida.
 - Las 8 reglas para que un jefe se vea bien están en `GUIA.md`, "El Coloso de cristal: la receta". Las fases **se tienen que ver**.
-- Probar: `/axeliscore combate jefe`, `combate jefe dormido`, `combate despertar`.
+- **Ataques ya hechos** (`combat/Moldes`): no escribir cada ataque a mano. Hay círculo, cono, anillo, abanico de proyectiles,
+  lluvia, **embestida**, **salto** e **invocar ayudantes**:
+  `static final Ataque CARGA = Moldes.embestida("carga", "charge", 40, 16, 12F, 3F, 9F).peso(2).espera(120);`
+  Un jefe bueno mezcla de los tres tipos: de cerca (círculo, cono), de lejos (abanico, lluvia) y de movimiento (embestida, salto).
+- Probar: `/axeliscore combate jefe`, `combate jefe dormido`, `combate despertar`, `combate molde <nombre>`.
 
 ## 5. Una criatura
 

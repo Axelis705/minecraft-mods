@@ -173,6 +173,8 @@
   "axelis_core.arma.t.recarga": "Recarga",
   "axelis_core.arma.t.por_seg": "%s por seg.",
   "axelis_core.arma.t.seg": "%s s",
+  "axelis_core.arma.t.teclas1": "Clic izq.: disparar · Clic der.: apuntar",
+  "axelis_core.arma.t.teclas2": "R: recargar",
   "key.axelis_core.recargar": "Recargar arma",
   "axelis_core.jefe.fase": "Fase %s",
   "axelis_core.coloso.nombre1": "Guardián",

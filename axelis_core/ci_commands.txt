@@ -8,8 +8,7 @@ axeliscore probar slam
 axeliscore datos
 kill @e[type=!player]
 axeliscore combate prueba
-#pausa 4
-axeliscore combate revisar
+#wait AXCORE_COMBATE_GOLPES 60
 kill @e[type=!player]
 axeliscore npc prueba
 #pausa 2
