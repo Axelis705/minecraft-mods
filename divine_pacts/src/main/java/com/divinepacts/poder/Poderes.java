@@ -19,8 +19,9 @@ import java.util.UUID;
  * La puesta en escena de los poderes.
  *
  * <p>Los poderes hechos "a tiempo" (los de {@link Actos}) son una pequeña obra: cada cosa (el modelo, el golpe, el sonido, el
- * temblor) pasa en su tick con {@link #en}, para que el daño ocurra justo donde y cuando se ve. Los demás todavía usan la forma
- * vieja ({@link #mostrar}: un modelo y un gesto encima de un efecto instantáneo) hasta que se rehagan.
+ * temblor) pasa en su tick con {@link #en}, para que el daño ocurra justo donde y cuando se ve. Los 25 dioses están hechos así;
+ * la forma vieja ({@link #mostrar}: un modelo y un gesto encima de un efecto instantáneo) queda solo por si un dios nuevo no
+ * está en {@link #A_TIEMPO}, y no debería usarse.
  */
 public final class Poderes {
     /** A los pies del jugador, mirando hacia donde mira. */

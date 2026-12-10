@@ -107,7 +107,8 @@ final class Escenario {
                     t.add(d.id + ": modelo", 50, () -> {
                         boolean hay = false;
                         for (net.minecraft.world.entity.Entity x : Minecraft.getInstance().level.entitiesForRendering()) {
-                            hay |= x instanceof com.divinepacts.poder.Aparicion a && a.tipo().equals(d.id);
+                            // (su modelo, o uno de los suyos: "ferrox_garra", "nulo_llegada"...)
+                            hay |= x instanceof com.divinepacts.poder.Aparicion a && (a.tipo().equals(d.id) || a.tipo().startsWith(d.id + "_"));
                         }
                         t.check(hay, "al usar el poder de " + d.id + " aparece su modelo animado");
                     });

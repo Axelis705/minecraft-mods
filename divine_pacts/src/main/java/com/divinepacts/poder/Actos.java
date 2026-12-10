@@ -1384,7 +1384,6 @@ public final class Actos {
                 }
                 Dioses.golpe(p, e, 2F + nivel);
                 Plat.efecto(e, "minecraft:slowness", 60 + nivel * 20, 2);
-                Combate.particulas(l, "glow_squid_ink", e.position().add(0, 0.6, 0), 8, 0.3, 0.4, 0.3, 0.02);
             }
             son(l, llegada, "divine_pacts:k.impact_soft_heavy", 2.2F, 0.5F);
             son(l, llegada, "divine_pacts:k.low_frequency_explosion", 1.6F, 1.1F);
@@ -1615,8 +1614,9 @@ public final class Actos {
         });
         Poderes.en(p, vuelo + GANCHO_TIRA, () -> {
             Vec3 dd = mordida[0].subtract(p.position());
-            double lejos = Math.max(0.1, dd.length()), fuerza = Math.min(3.2, 0.9 + lejos * 0.13);
-            Vec3 n = dd.scale(1 / lejos);
+            // si enganchó a alguien, llega a un paso de él (no encima)
+            double lejos = Math.max(0.1, dd.length() - (t != null ? 1.5 : 0)), fuerza = Math.min(3.2, 0.9 + lejos * 0.13);
+            Vec3 n = dd.normalize();
             Plat.push(p, n.x * fuerza, n.y * fuerza * 0.8 + 0.35, n.z * fuerza);
             p.resetFallDistance();
             Plat.efecto(p, "minecraft:slow_falling", 60, 0);

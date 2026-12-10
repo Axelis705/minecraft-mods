@@ -58,13 +58,23 @@ Piezas listas (todas iguales en 1.20.1 y 26.3):
   de verdad** (a Axelis los fabricados le "suenan a IA"): las del propio juego y las **libres de Kenney** (CC0, bajadas de
   GitHub; son los sonidos `divine_pacts:k.<grupo>`, 42 grupos: impactos de metal, vidrio, campana, tela, cuchillos, campos de
   fuerza, explosiones... la lista está en `KENNEY` de `herramientas/sonidos.py`), mezcladas y cada una en su momento.
-  Hechos así: Poseidón, Thor, Anubis, Quetzalcóatl, Lithara, Zeus, Hades, Odín, Ra, Nivara, Atenea, Ares, Hermes, Loki, Hela. Los otros 10
-  siguen con la forma vieja (`Poderes.mostrar`, sonido
-  de `sonidos.py`, efectos de `efectos.py`) hasta rehacerlos.
+  **Los 25 dioses están hechos así** (10-dic). La forma vieja (`Poderes.mostrar`, un sonido fabricado por dios) ya no se usa:
+  un dios nuevo se hace a tiempo desde el principio.
+  5. **Claves de animación**: en el motor una clave `'step'` AGUANTA su valor hasta la clave siguiente y ahí salta. Para que algo
+     aparezca en un momento y desde ahí crezca o se mueva hace falta un *salto* (hasta ese momento vale lo de antes, ahí cambia y
+     sigue hacia la clave siguiente). En `poderes.py`, los modelos cuyo nombre está en `CON_SALTOS` lo hacen solos: una clave
+     `'step'` con un valor que se ve (no todo ceros) se escribe como salto. Un dios nuevo: añadir su nombre a `CON_SALTOS`.
+  6. **Lo que mueve a alguien** (arrastrar, traer, llevar): no con un empujón "a ojo" (se pasa de largo o se queda corto), sino
+     dándole cada tick la velocidad que falta para llegar a tiempo (ver el arrastre de Oor en `Actos.tentaculos`). Lo que
+     **persigue** a alguien (el enjambre, la lanza de Sangrel) es una `Aparicion` a la que se le hace `setPos` cada tick.
+  7. Nada grande encima de quien usa el poder ni a la altura de sus ojos: ni partículas, ni aros que nacen en él con barras altas,
+     ni un doble en su mismo sitio (el de Mirelle sale 1.4 bloques por delante).
 - **Revisar el poder JUGANDO, no en una foto**: añadirlo a `client/VideoPoderes.java` y grabarlo en el juego con
   `gh workflow run grabar.yml --ref core-2.0 -f mod=divine_pacts -f escenario=divine_pacts_video -f bioma=plains -f piso=grass_block
   -f naturaleza=no -f comandos=no -f fps=20 -f tomas="<dios>_1,<dios>_3"` (primera persona y desde atrás; ~8 min). Mirar la toma
   cuadro a cuadro (rama `tomas-divine_pacts_video-...`; `<toma>.sonidos.txt` dice qué sonó en cada cuadro) antes de entregar.
+  En las tomas `_1` la cámara solo coloca al jugador al empezar y luego lo deja libre: lo que lo mueve (gancho, retorno, paso del
+  vacío, empujones) se ve como jugando.
   Ojo en primera persona: las partículas que nacen a la altura de sus ojos le tapan la pantalla, y lo que queda a su espalda no lo ve.
 - **Vida máxima del pacto**: `.vida(14)` al final del `new Dios(...)` (20 = normal; Hermes 14, Hela 16).
 - **Compañeros** (su equipo, o todos si nadie tiene equipo): `companeros(p, radio)`. **Mover a alguien de lugar**: con el comando

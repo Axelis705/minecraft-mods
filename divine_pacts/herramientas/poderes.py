@@ -2349,11 +2349,12 @@ def _geiser(p, nombre, padre, x, z, alto, ancho):
             return BASALTO
         return LAVA_LUZ if (xx + yy * 2) % 7 == 0 else mix(LAVA, LAVA2, yy / max(1, hh - 1))
     p.caja(h, [x - ancho / 2, 0, z - ancho / 2], [ancho, alto * 0.62, ancho], funda)
-    p.caja(h, [x - ancho * 0.66, 0, z - ancho * 0.66], [ancho * 1.32, alto * 0.34, ancho * 1.32], funda)
-    p.caja(h, [x - ancho * 0.8, 0, z - ancho * 0.8], [ancho * 1.6, alto * 0.14, ancho * 1.6], funda)
+    p.caja(h, [x - ancho * 0.58, 0, z - ancho * 0.58], [ancho * 1.16, alto * 0.34, ancho * 1.16], funda)
+    p.caja(h, [x - ancho * 0.68, 0, z - ancho * 0.68], [ancho * 1.36, alto * 0.12, ancho * 1.36], funda)
     c = p.hueso(nombre + '_luz', (x, 0, z), h, brilla=True)
-    p.caja(c, [x - ancho * 0.3, alto * 0.6, z - ancho * 0.3], [ancho * 0.6, alto * 0.4, ancho * 0.6], punta(LAVA, LAVA_LUZ))
-    p.caja(c, [x - ancho * 0.16, alto, z - ancho * 0.16], [ancho * 0.32, alto * 0.16, ancho * 0.32], liso(LAVA_LUZ))
+    # (naranja, no amarillo claro: con el brillo lo claro se ve blanco)
+    p.caja(c, [x - ancho * 0.3, alto * 0.6, z - ancho * 0.3], [ancho * 0.6, alto * 0.4, ancho * 0.6], punta(LAVA2, (255, 150, 30)))
+    p.caja(c, [x - ancho * 0.16, alto, z - ancho * 0.16], [ancho * 0.32, alto * 0.16, ancho * 0.32], liso((255, 170, 40)))
     return h
 
 
@@ -2396,10 +2397,12 @@ def ignar():
                      2.42: ([0, 0, 0], 'step')})
     for k in range(9):
         ang = math.radians(40.0 * k + 28)
-        rad = R * (0.5 if k % 2 else 0.8)
+        # los de delante (el frente es -z: 270 grados), lejos: de cerca le taparían la vista a quien lo lanza
+        delante = abs((40.0 * k + 28 - 270 + 180) % 360 - 180) < 75
+        rad = R * (0.8 if delante or k % 2 == 0 else 0.5)
         x, z = math.cos(ang) * rad, math.sin(ang) * rad
         alto = r.uniform(44, 62)
-        g = _geiser(p, 'g%d' % k, 'raiz', x, z, alto, 8)
+        g = _geiser(p, 'g%d' % k, 'raiz', x, z, alto, 6.5)
         t0 = T + 0.02 * (k * 4 % 9)
         a.scale(g, {0: ([0, 0, 0], 'step'), t0: ([1.3, 0, 1.3], 'step'), t0 + 0.12: ([1, 1.15, 1], SALE), t0 + 0.25: ([1, 0.9, 1], SUAVE), t0 + 0.42: ([1.1, 1.05, 1.1], SUAVE),
                     t0 + 0.6: ([0.95, 0.85, 0.95], SUAVE), t0 + 0.78: ([1, 1, 1], SUAVE), 1.5: [1, 0.9, 1], 1.78: ([0.5, 0, 0.5], CAE), 1.8: ([0, 0, 0], 'step')})
@@ -2425,7 +2428,7 @@ def ignar_geiser():
     p.hueso('aviso', (0, 0, 0), 'raiz', brilla=True)
     aro(p, 'aviso', 9, 10, 5, 0.5, 1.4, liso(LAVA_LUZ), 0.15)
     p.caja('aviso', [-3, 0.12, -3], [6, 0.5, 6], liso(LAVA))
-    g = _geiser(p, 'chorro', 'raiz', 0, 0, 62, 10)
+    g = _geiser(p, 'chorro', 'raiz', 0, 0, 62, 8)
     a = p.a
     a.scale('aviso', {0: [0.3, 1, 0.3], T: ([1.1, 1, 1.1], SALE), 0.9: [1, 1, 1], 1.3: ([0.4, 0, 0.4], CAE), 1.32: ([0, 0, 0], 'step')})
     a.scale(g, {0: ([0, 0, 0], 'step'), T: ([1.3, 0, 1.3], 'step'), T + 0.12: ([1, 1.15, 1], SALE), T + 0.3: ([1, 0.9, 1], SUAVE), T + 0.5: ([1.1, 1.05, 1.1], SUAVE), 0.95: [1, 0.9, 1],
