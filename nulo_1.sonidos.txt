@@ -1,0 +1,10 @@
+11	minecraft:sounds/mob/endermen/portal2.ogg	1.400	0.500	0.50	-60.00	0.50	false	LINEAR	0.50	-58.40	0.50	-0.0	22.4	player
+11	divine_pacts:sounds/k/force_field_4.ogg	1.600	1.600	0.50	-60.00	0.50	false	LINEAR	0.50	-58.40	0.50	-0.0	51.2	player
+15	minecraft:sounds/mob/endermen/portal.ogg	1.600	0.900	0.50	-59.38	30.50	false	LINEAR	0.50	-58.40	0.50	-0.0	25.6	player
+15	divine_pacts:sounds/k/low_frequency_explosion_1.ogg	1.600	1.500	0.50	-59.38	30.50	false	LINEAR	0.50	-58.40	0.50	-0.0	51.2	player
+16	minecraft:sounds/mob/husk/hurt2.ogg	1.000	0.893	-1.50	-60.00	31.50	false	LINEAR	0.50	-58.40	0.50	-0.0	16.0	hostile
+16	minecraft:sounds/mob/husk/hurt1.ogg	1.000	0.956	1.75	-60.00	30.50	false	LINEAR	0.50	-58.40	0.50	-0.0	16.0	hostile
+16	minecraft:sounds/mob/husk/hurt2.ogg	1.000	1.102	0.50	-60.00	33.50	false	LINEAR	0.50	-58.40	0.50	-0.0	16.0	hostile
+32	minecraft:sounds/mob/husk/step4.ogg	0.150	1.000	7.38	-60.00	30.50	false	LINEAR	0.50	-58.40	0.50	-0.0	16.0	hostile
+32	minecraft:sounds/mob/husk/step4.ogg	0.150	1.000	-6.50	-60.00	34.00	false	LINEAR	0.50	-58.40	0.50	-0.0	16.0	hostile
+32	minecraft:sounds/mob/husk/step2.ogg	0.150	1.000	0.50	-60.00	39.00	false	LINEAR	0.50	-58.40	0.50	-0.0	16.0	hostile

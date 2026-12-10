@@ -1,0 +1,6 @@
+ignar_1 84 cuadros a 20 fps 4.2M
+ignar_3 84 cuadros a 20 fps 11M
+mirelle_1 300 cuadros a 20 fps 1.3M
+mirelle_3 300 cuadros a 20 fps 30M
+nulo_1 56 cuadros a 20 fps 824K
+nulo_3 56 cuadros a 20 fps 8.9M
