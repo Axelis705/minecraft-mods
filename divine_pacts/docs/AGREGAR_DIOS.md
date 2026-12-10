@@ -55,8 +55,11 @@ Piezas listas (todas iguales en 1.20.1 y 26.3):
   4. Pensar en **primera persona**: lo que pasa a los lados o detrás del jugador no lo ve quien usa el poder.
   Los modelos son `Aparicion.poner(level, tipo, pos, giro, ticks, sigue, escala)` (hechos en `herramientas/poderes.py`; si traen
   `ciclo` e `irse` además de `aparecer`, se encadenan solos). Sonidos: `Actos.son(level, pos, id, vol, tono)` con **grabaciones
-  de verdad** (a Axelis los fabricados le "suenan a IA"): por ahora las del propio juego, mezcladas y cada una en su momento.
-  Hechos así: Poseidón, Thor, Anubis, Quetzalcóatl, Lithara, Zeus, Hades, Odín, Ra, Nivara. Los otros 15 siguen con la forma vieja (`Poderes.mostrar`, sonido
+  de verdad** (a Axelis los fabricados le "suenan a IA"): las del propio juego y las **libres de Kenney** (CC0, bajadas de
+  GitHub; son los sonidos `divine_pacts:k.<grupo>`, 42 grupos: impactos de metal, vidrio, campana, tela, cuchillos, campos de
+  fuerza, explosiones... la lista está en `KENNEY` de `herramientas/sonidos.py`), mezcladas y cada una en su momento.
+  Hechos así: Poseidón, Thor, Anubis, Quetzalcóatl, Lithara, Zeus, Hades, Odín, Ra, Nivara, Atenea, Ares, Hermes, Loki, Hela. Los otros 10
+  siguen con la forma vieja (`Poderes.mostrar`, sonido
   de `sonidos.py`, efectos de `efectos.py`) hasta rehacerlos.
 - **Revisar el poder JUGANDO, no en una foto**: añadirlo a `client/VideoPoderes.java` y grabarlo en el juego con
   `gh workflow run grabar.yml --ref core-2.0 -f mod=divine_pacts -f escenario=divine_pacts_video -f bioma=plains -f piso=grass_block
