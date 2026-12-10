@@ -1,0 +1,16 @@
+11	minecraft:sounds/entity/endereye/dead2.ogg	2.600	0.500	0.50	-54.50	8.50	false	LINEAR	0.50	-58.40	0.50	-0.0	41.6	player
+11	minecraft:sounds/block/end_portal/eyeplace2.ogg	2.000	0.500	0.50	-54.50	8.50	false	LINEAR	0.50	-58.40	0.50	-0.0	32.0	player
+22	minecraft:sounds/block/conduit/activate.ogg	1.800	0.700	0.50	-54.50	8.50	false	LINEAR	0.50	-58.40	0.50	-0.0	28.8	player
+24	minecraft:sounds/mob/phantom/flap4.ogg	1.440	1.100	0.50	-54.50	8.50	false	LINEAR	0.50	-58.40	0.50	-0.0	23.0	player
+30	minecraft:sounds/mob/phantom/flap6.ogg	1.440	1.100	0.50	-54.50	8.50	false	LINEAR	0.50	-58.40	0.50	-0.0	23.0	player
+36	minecraft:sounds/mob/phantom/flap6.ogg	1.440	1.100	0.50	-54.50	8.50	false	LINEAR	0.50	-58.40	0.50	-0.0	23.0	player
+42	minecraft:sounds/mob/phantom/flap2.ogg	1.440	1.100	0.50	-54.50	8.50	false	LINEAR	0.50	-58.40	0.50	-0.0	23.0	player
+46	minecraft:sounds/mob/husk/idle3.ogg	1.000	1.035	3.50	-60.00	6.50	false	LINEAR	0.50	-58.40	0.50	-0.0	16.0	hostile
+51	minecraft:sounds/block/beacon/power1.ogg	2.400	0.600	0.50	-54.50	8.50	false	LINEAR	0.50	-58.40	0.50	-0.0	38.4	player
+51	minecraft:sounds/block/conduit/attack2.ogg	2.000	0.600	0.50	-54.50	8.50	false	LINEAR	0.50	-58.40	0.50	-0.0	32.0	player
+56	minecraft:sounds/mob/phantom/flap1.ogg	1.800	0.800	0.50	-54.50	8.50	false	LINEAR	0.50	-58.40	0.50	-0.0	28.8	player
+62	minecraft:sounds/mob/husk/idle3.ogg	1.000	0.918	-4.25	-60.00	10.25	false	LINEAR	0.50	-58.40	0.50	-0.0	16.0	hostile
+65	minecraft:sounds/mob/husk/step3.ogg	0.150	1.000	-4.63	-60.00	10.63	false	LINEAR	0.50	-58.40	0.50	-0.0	16.0	hostile
+76	minecraft:sounds/block/conduit/deactivate.ogg	1.400	0.700	0.50	-54.50	8.50	false	LINEAR	0.50	-58.40	0.50	-0.0	22.4	player
+80	minecraft:sounds/mob/husk/step4.ogg	0.150	1.000	-5.88	-60.00	11.88	false	LINEAR	0.50	-58.40	0.50	-0.0	16.0	hostile
+95	minecraft:sounds/mob/husk/step3.ogg	0.150	1.000	-7.00	-60.00	13.00	false	LINEAR	0.50	-58.40	0.50	-0.0	16.0	hostile

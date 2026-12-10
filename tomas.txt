@@ -1,0 +1,6 @@
+hades_1 60 cuadros a 20 fps 1.4M
+hades_3 60 cuadros a 20 fps 5.3M
+odin_1 96 cuadros a 20 fps 1.8M
+odin_3 96 cuadros a 20 fps 9.3M
+zeus_1 128 cuadros a 20 fps 15M
+zeus_3 128 cuadros a 20 fps 23M

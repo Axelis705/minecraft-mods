@@ -1,0 +1,5 @@
+11	minecraft:sounds/block/respawn_anchor/charge2.ogg	1.200	0.500	0.50	-60.00	0.50	false	LINEAR	0.51	-57.40	-4.50	0.2	19.2	player
+11	minecraft:sounds/enchant/soulspeed/soulspeed12.ogg	0.500	0.600	0.50	-60.00	0.50	false	LINEAR	0.51	-57.40	-4.50	0.2	12.0	player
+20	minecraft:sounds/block/soul_sand/break9.ogg	1.200	0.500	0.50	-60.00	0.50	false	LINEAR	0.51	-57.40	-4.50	0.2	19.2	player
+31	minecraft:sounds/item/armor/equip_netherite3.ogg	1.280	0.550	0.50	-60.00	0.50	false	LINEAR	0.50	-57.41	-4.51	0.1	20.5	player
+31	minecraft:sounds/mob/illusion_illager/mirror_move2.ogg	1.400	0.600	0.50	-60.00	0.50	false	LINEAR	0.50	-57.41	-4.51	0.1	22.4	player
