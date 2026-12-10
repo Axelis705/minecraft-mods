@@ -32,6 +32,11 @@ final class VideoPoderes {
         new Poder("anubis", 5.2F, 8F, 4F, "0.5 9.5 q", "2.5 10.5", "-6 9"),
         new Poder("quetzalcoatl", 6.5F, 8F, 3.5F, "3 2.5", "-3 3", "0.5 4.5", "7 6"),
         new Poder("lithara", 4.2F, 8F, 5F, "0.5 6", "4.5 4", "-5 5", "-2 8", "3 8.5", "8 10.5"),
+        new Poder("zeus", 6.4F, 10F, 5F, "0.5 7", "4 9", "-4 6", "-2 12", "6 13"),
+        new Poder("hades", 3.0F, 5F, 2.6F),
+        new Poder("odin", 4.8F, 9F, 3.5F, "3 6", "-4 9"),
+        new Poder("ra", 4.3F, 8F, 4.5F, "0.5 6", "0.5 10", "1.5 14", "-1 8"),
+        new Poder("nivara", 4.6F, 9F, 5F, "3 3", "-3 2", "0.5 5", "5 -2", "8 6"),
     };
 
     private static void escenario(ClientTest.Script t) {

@@ -93,7 +93,7 @@ public final class Dioses {
         return p.level().dimension() == Level.NETHER;
     }
 
-    private static boolean bajoCielo(ServerPlayer p) {
+    public static boolean bajoCielo(ServerPlayer p) {
         return p.level().canSeeSky(p.blockPosition().above());
     }
 
@@ -148,7 +148,7 @@ public final class Dioses {
         Plat.hurt(e, Combate.fuente(p.level(), p), dano);
     }
 
-    private static boolean superficie(ServerPlayer p) {
+    public static boolean superficie(ServerPlayer p) {
         return p.level().dimension() == Level.OVERWORLD;
     }
 
@@ -1098,34 +1098,9 @@ public final class Dioses {
         Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
     }
 
-    /** La tormenta: el cielo se cierra un minuto y cae un rayo sobre cada enemigo cercano (hasta 3, 4 o 5). Solo a cielo abierto. */
+    /** La tormenta: una nube se cierra al frente y descarga rayos uno tras otro; lastima donde cae cada rayo (ver {@code Actos.tormenta}). */
     private static boolean tormenta(ServerPlayer p, int nivel) {
-        if (!bajoCielo(p) || !superficie(p)) {
-            Plat.msg(p, net.minecraft.network.chat.Component.translatable("divine_pacts.sin_cielo"), true);
-            return false;
-        }
-        ServerLevel l = (ServerLevel) p.level();
-        var s = Plat.server(p);
-        if (s != null) {
-            s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "weather thunder 60");
-        }
-        int n = 0;
-        for (LivingEntity e : cerca(p, p.position(), 14)) {
-            if (n >= 2 + nivel || !l.canSeeSky(e.blockPosition().above())) {
-                continue;
-            }
-            if (Plat.create(Plat.tipo("minecraft:lightning_bolt"), l) instanceof LightningBolt rayo) {
-                rayo.setPos(e.getX(), e.getY(), e.getZ());
-                rayo.setVisualOnly(true);
-                l.addFreshEntity(rayo);
-            }
-            fx(p, "zeus_rayo", e.position());
-            golpe(p, e, 5F + nivel * 2F);
-            Plat.efecto(e, "minecraft:slowness", 60, 1);
-            n++;
-        }
-        Fx.shake(p, 0.5F, 12);
-        return true;
+        return com.divinepacts.poder.Actos.tormenta(p, nivel);
     }
 
     // ------------------------------------------------------------------ Hades (inframundo)
@@ -1150,17 +1125,9 @@ public final class Dioses {
         Pactos.favor(p, 5F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
     }
 
-    /** El yelmo de oscuridad: invisible y veloz unos segundos (8, 11 o 14); los monstruos que lo seguían lo pierden. */
+    /** El yelmo de oscuridad aparece frente a él, se lo pone y desaparece: invisible y veloz (ver {@code Actos.yelmo}). */
     private static boolean yelmo(ServerPlayer p, int nivel) {
-        int ticks = 100 + nivel * 60;
-        Plat.efecto(p, "minecraft:invisibility", ticks, 0);
-        Plat.efecto(p, "minecraft:speed", ticks, 1);
-        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(24), x -> x.getTarget() == p)) {
-            m.setTarget(null);
-        }
-        Combate.particulas(p.level(), "large_smoke", p.position().add(0, 1, 0), 40, 0.4, 0.8, 0.4, 0.02);
-        Combate.particulas(p.level(), "soul_fire_flame", p.position().add(0, 0.3, 0), 16, 0.5, 0.2, 0.5, 0.02);
-        return true;
+        return com.divinepacts.poder.Actos.yelmo(p, nivel);
     }
 
     // ------------------------------------------------------------------ Odín (sabiduría)
@@ -1184,25 +1151,9 @@ public final class Dioses {
         Pactos.gota(p, e, Pactos.subio(p, e, Stats.MOB_KILLS) * 0.3F);
     }
 
-    /** El ojo de Odín: da 2 corazones de su vida y ve a todos los seres cercanos a través de las paredes (24, 32 o 40 bloques). */
+    /** El ojo de Odín: el cielo se rasga, el ojo se abre y lo ve todo; le cuesta 2 corazones (ver {@code Actos.ojo}). */
     private static boolean ojo(ServerPlayer p, int nivel) {
-        if (p.getHealth() <= 5F && !p.isCreative()) {
-            Plat.msg(p, net.minecraft.network.chat.Component.translatable("divine_pacts.sin_vida"), true);
-            return false;
-        }
-        if (!p.isCreative()) {
-            p.setHealth(p.getHealth() - 4F);
-        }
-        double radio = 16 + nivel * 8;
-        for (LivingEntity e : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(radio), x -> x != p && x.isAlive())) {
-            Plat.efecto(e, "minecraft:glowing", 200 + nivel * 60, 0);
-            if (Combate.blanco(p, e)) {
-                Plat.efecto(e, "minecraft:weakness", 200, 0);
-            }
-        }
-        p.giveExperiencePoints(5);
-        Combate.particulas(p.level(), "enchant", p.position().add(0, 1.6, 0), 60, 0.6, 0.6, 0.6, 1.2);
-        return true;
+        return com.divinepacts.poder.Actos.ojo(p, nivel);
     }
 
     // ------------------------------------------------------------------ Ra (sol)
@@ -1232,29 +1183,9 @@ public final class Dioses {
         }
     }
 
-    /** El disco solar: una llamarada al frente que quema, golpea y ciega; a los no-muertos les duele el doble. */
+    /** El disco solar se alza a su espalda y su rayo baja al suelo y lo barre hacia el frente (ver {@code Actos.disco}). */
     private static boolean disco(ServerPlayer p, int nivel) {
-        Vec3 mira = p.getLookAngle();
-        double largo = 6 + nivel;
-        Level l = p.level();
-        for (int i = 1; i <= (int) largo; i++) {
-            Vec3 c = p.getEyePosition().add(mira.scale(i));
-            Combate.particulas(l, "flame", c, 10, 0.35, 0.35, 0.35, 0.02);
-            Combate.particulas(l, "end_rod", c, 3, 0.2, 0.2, 0.2, 0.01);
-        }
-        Vec3 centro = p.getEyePosition().add(mira.scale(largo / 2));
-        for (LivingEntity e : cerca(p, centro, largo / 2 + 1)) {
-            Vec3 a = e.position().add(0, e.getBbHeight() / 2, 0).subtract(p.getEyePosition());
-            double t = a.dot(mira);
-            if (t < 0 || a.subtract(mira.scale(t)).length() > 1.8) {
-                continue;
-            }
-            boolean oscuro = e instanceof Mob m && noMuerto(m);
-            golpe(p, e, (3F + nivel * 1.5F) * (oscuro ? 2F : 1F));
-            e.setRemainingFireTicks(100 + nivel * 20);
-            Plat.efecto(e, "minecraft:blindness", 60, 0);
-        }
-        return true;
+        return com.divinepacts.poder.Actos.disco(p, nivel);
     }
 
     // ------------------------------------------------------------------ Nivara (hielo)
@@ -1286,21 +1217,9 @@ public final class Dioses {
         Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
     }
 
-    /** La ventisca: congela a todos los que tiene cerca (casi no se mueven) y los golpea; apaga el fuego de Nivara. */
+    /** La ventisca: un remolino de nieve la rodea, golpea a los de dentro y al final los congela (ver {@code Actos.ventisca}). */
     private static boolean ventisca(ServerPlayer p, int nivel) {
-        double radio = 4 + nivel;
-        Level l = p.level();
-        Combate.particulas(l, "snowflake", p.position().add(0, 1, 0), 120, radio * 0.6, 0.8, radio * 0.6, 0.08);
-        Combate.particulas(l, "cloud", p.position().add(0, 0.4, 0), 20, radio * 0.5, 0.2, radio * 0.5, 0.02);
-        for (LivingEntity e : cerca(p, p.position(), radio)) {
-            golpe(p, e, 2F + nivel * 1.5F);
-            Plat.efecto(e, "minecraft:slowness", 80 + nivel * 20, 3);
-            Plat.efecto(e, "minecraft:mining_fatigue", 100, 1);
-            e.setTicksFrozen(300);
-            e.clearFire();
-        }
-        p.clearFire();
-        return true;
+        return com.divinepacts.poder.Actos.ventisca(p, nivel);
     }
 
     // ------------------------------------------------------------------ Poseidón (mar)
@@ -1412,7 +1331,7 @@ public final class Dioses {
     private static final String[] NO_MUERTOS = {"zombie", "skeleton", "husk", "stray", "drowned", "zombie_villager", "wither_skeleton", "phantom",
             "zombified_piglin"};
 
-    private static boolean noMuerto(Mob m) {
+    public static boolean noMuerto(Mob m) {
         String id = net.minecraft.world.entity.EntityType.getKey(m.getType()).getPath();
         for (String t : NO_MUERTOS) {
             if (t.equals(id)) {

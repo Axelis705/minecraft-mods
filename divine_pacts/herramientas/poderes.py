@@ -157,6 +157,17 @@ def poseidon():
         if k < 6:
             p.hueso(h, (0, 0, Z1 - 6), 'rompe')
         p.caja(h, [x - t / 2, r.uniform(0, 10), z - t / 2], [t, t, t], blanca if k % 3 else liso(claro))
+    # los chorros que saltan donde rompe
+    for k, x in enumerate((-50, -25, 0, 25, 50)):
+        h = 'chorro%d' % k
+        p.hueso(h, (x, 0, Z1 - 8), 'raiz')
+        alto = 44 - abs(x) * 0.3
+        p.caja(h, [x - 4.5, 0, Z1 - 12.5], [9, alto, 9], agua)
+        p.caja(h, [x - 3, alto, Z1 - 11], [6, 8, 6], lomo)
+        p.caja(h, [x - 6, alto + 4, Z1 - 14], [12, 5, 12], blanca)
+        d = abs(x) / 50 * 0.1
+        p.a.scale(h, {0: ([0, 0, 0], 'step'), 2.3 + d: ([0.7, 0.05, 0.7], 'step'), 2.5 + d: ([1, 1.2, 1], SALE), 2.62 + d: ([1.05, 1, 1.05], SUAVE), 2.9 + d: ([1.3, 0.05, 1.3], CAE),
+                      2.92 + d: ([0, 0, 0], 'step')})
     a = p.a
     a.scale('raiz', [K, K, K])
     # 0-0.6: se junta y se levanta
@@ -254,6 +265,14 @@ def thor():
         h = 'chispa%d' % n
         p.hueso(h, (x, 0, z), 'raiz', brilla=True)
         zigzag(p, h, x, z, 0, 30 + n % 2 * 34, 1.6, blanco if n % 2 else luz, 5 + n % 2 * 3, 5, semilla=40 + n)
+    for n, ang in enumerate((40, 160, 280)):
+        h = 'borde%d' % n
+        x, z = math.cos(math.radians(ang)) * R * 0.92, math.sin(math.radians(ang)) * R * 0.92
+        p.hueso(h, (x, 0, z), 'raiz', brilla=True)
+        zigzag(p, h, x, z, 0, 120, 2.0, luz, 6, 6, semilla=60 + n)
+    p.hueso('quemado', (0, 0, 0), 'raiz')
+    for (w, l) in ((R * 0.8, R * 1.6), (R * 1.3, R * 1.3), (R * 1.6, R * 0.8)):
+        p.caja('quemado', [-w / 2, 0.03, -l / 2], [w, 0.3, l], liso((30, 27, 30)))
     # la onda: un aro de luz que se abre hasta el borde del círculo
     p.hueso('onda', (0, 0, 0), 'raiz', brilla=True)
     aro(p, 'onda', R, 36, 2 * math.pi * R / 36 + 0.5, 2.6, 2.2, liso(blanco), 0.2)
@@ -287,6 +306,9 @@ def thor():
                      T + 0.42: ([0.7, 1, 0.7], 'step'), T + 0.5: ([0, 0, 0], 'step'), 2.8: ([1.2, 1, 1.2], 'step'), 2.9: ([0, 0, 0], 'step')})
     for n, cuando in enumerate(((T + 0.3, T + 0.72, T + 1.1), (T + 0.45, T + 0.9, T + 1.28), (T + 0.2, T + 0.6, T + 1.0, T + 1.36), (T + 0.52, T + 0.82, T + 1.2))):
         parpadeo(a, 'chispa%d' % n, cuando, 0.09)
+    for n in range(3):
+        parpadeo(a, 'borde%d' % n, (T + 0.02 + n * 0.09, T + 0.34 + n * 0.11), 0.08)
+    a.scale('quemado', {0: ([0, 0, 0], 'step'), T: ([0.4, 1, 0.4], 'step'), T + 0.15: ([1, 1, 1], SALE), 2.9: [1, 1, 1], 3.25: ([0.2, 1, 0.2], CAE), 3.27: ([0, 0, 0], 'step')})
     parpadeo(a, 'arcos0', (T, T + 0.22, T + 0.55, T + 0.95), 0.1)
     parpadeo(a, 'arcos1', (T + 0.1, T + 0.38, T + 0.75, T + 1.15), 0.1)
     a.scale('onda', {0: ([0, 0, 0], 'step'), T: ([0.2, 1, 0.2], 'step'), T + 0.2: ([1, 0.8, 1], SALE), T + 0.34: ([1.06, 0.1, 1.06], LINEAL), T + 0.36: ([0, 0, 0], 'step')})
@@ -329,6 +351,19 @@ def anubis():
         x, z = math.cos(ang) * R * 0.9, math.sin(ang) * R * 0.9
         w, l = ((0.8, 2.6), (2.2, 0.8), (1.4, 1.4))[k % 3]
         p.caja('circulo', [x - w / 2, 0.1, z - l / 2], [w, 0.5, l], liso(pluma_c), [0, -math.degrees(ang) + 90, 0], [x, 0.1, z])
+    # las cadenas: salen del círculo y sujetan al juzgado (por eso no puede moverse) hasta la sentencia
+    for k in range(4):
+        ang = math.radians(k * 90 + 45)
+        x0, z0 = math.cos(ang) * R * 0.94, math.sin(ang) * R * 0.94
+        h = 'cadena%d' % k
+        p.hueso(h, (x0, 0, z0), 'raiz')
+        for j in range(9):
+            u = (j + 0.5) / 9
+            x, y, z = x0 * (1 - u), 15 * u, z0 * (1 - u)
+            t = 2.6 if j % 2 == 0 else 1.8
+            p.caja(h, [x - t / 2, y - t / 2 + 1, z - t / 2], [t, t, t], metal(oro if j % 2 == 0 else oro2, 0.3), [0, -math.degrees(ang), 35], [x, y + 1, z])
+        p.a.scale(h, {0: ([0, 0, 0], 'step'), 0.12: ([0.1, 0.1, 0.1], 'step'), 0.42: ([1, 1, 1], SALE), V - 0.02: [1, 1, 1], V + 0.06: ([1.08, 1.3, 1.08], SALE), V + 0.2: ([0.3, 0, 0.3], CAE),
+                      V + 0.22: ([0, 0, 0], 'step')})
     # el pilar de la sentencia
     p.hueso('pilar', (0, 0, 0), 'raiz', brilla=True)
     for k in range(16):
@@ -635,252 +670,471 @@ def parpadeo(a, hueso, momentos, dura=0.1):
 
 # ============================================================================================== 6. Zeus: la tormenta
 def zeus():
-    """Un nubarrón enorme se cierra girando sobre él y descarga siete rayos gigantes que caen uno tras otro alrededor."""
+    """El nubarrón: se cierra girando 9 bloques arriba (0-0.9 s), hierve con relámpagos por dentro mientras caen los rayos
+    (los rayos son otro modelo: zeus_rayo) y se deshace (4.4-5.6 s). Cubre 12 bloques de radio (Actos.ZEUS_RADIO)."""
     import random
-    p = Poder('zeus', 2.3, 1024)
+    p = Poder('zeus', 5.6)
     r = random.Random(11)
-    gris, gris2, claro, luz, blanco = (54, 58, 76), (84, 90, 112), (140, 148, 172), (255, 240, 150), (255, 255, 255)
+    gris, gris2, claro, panza, luz = (58, 62, 82), (88, 94, 118), (146, 154, 180), (30, 32, 46), (255, 244, 170)
+    G = 3.0  # la nube se modela a un tercio y el hueso la agranda (así su textura cabe)
+    Y = 144  # 9 bloques
     p.hueso('raiz')
-    p.hueso('nube', (0, 66, 0), 'raiz')
-    for k in range(34):
-        ang, rad = r.uniform(0, 6.283), 100 * math.sqrt(r.uniform(0.02, 1))
-        w, h = r.uniform(26, 44), r.uniform(12, 20)
-        x, z, y = math.cos(ang) * rad, math.sin(ang) * rad, 62 + r.uniform(-6, 10)
-        c = (gris, gris2, claro)[k % 3]
-        p.caja('nube', [x - w / 2, y, z - w / 2], [w, h, w], lambda f, xx, yy, ww, hh, c=c: mix(claro, c, min(1, yy / max(1, hh - 1) + 0.25))
-               if f != 'bottom' else mix(c, (20, 20, 30), 0.5))
-    centro = [(0, 0, 7)] + [(math.cos(math.radians(a)) * 74, math.sin(math.radians(a)) * 74, 4.5) for a in range(20, 380, 60)]
-    for k, (x, z, g) in enumerate(centro):
-        h = 'rayo%d' % k
-        p.hueso(h, (x, 66, z), 'raiz', brilla=True)
-        zigzag(p, h, x, z, 0, 66, g, luz if k else blanco, 6, 10 if k else 13, semilla=20 + k)
-        p.caja(h, [x - g * 2, 0, z - g * 2], [g * 4, 1.2, g * 4], liso(luz))
-        p.hueso('quema%d' % k, (x, 0, z), 'raiz')
-        p.caja('quema%d' % k, [x - g * 2.6, 0.05, z - g * 2.6], [g * 5.2, 0.5, g * 5.2], liso((26, 24, 28)))
+    p.hueso('nube', (0, Y, 0), 'raiz')
+    for n in range(3):
+        h = 'capa%d' % n
+        p.hueso(h, (0, Y, 0), 'nube')
+        ra, rb = ((0, 26), (22, 46), (40, 64))[n]
+        for k in range((10, 16, 22)[n]):
+            ang, rad = r.uniform(0, 6.283), r.uniform(ra, rb)
+            w, alto = r.uniform(13, 22), r.uniform(5, 9)
+            x, z, y = math.cos(ang) * rad, math.sin(ang) * rad, Y + r.uniform(-3, 3) + (2 - n) * 1.5
+            c = (gris, gris2, claro)[k % 3]
+            p.caja(h, [x - w / 2, y, z - w / 2], [w, alto, w], lambda f, xx, yy, ww, hh, c=c: panza if f == 'bottom' else mix(claro, c, min(1, yy / max(1, hh - 1) + 0.3)))
+    # relámpagos por dentro: manchas de luz bajo la panza que parpadean
+    for n in range(5):
+        h = 'luz%d' % n
+        ang, rad = n * 1.257 + 0.4, 18 + n * 9
+        x, z = math.cos(ang) * rad, math.sin(ang) * rad
+        p.hueso(h, (x, Y - 3, z), 'nube', brilla=True)
+        for (dx, dz, w) in ((0, 0, 11), (6, 4, 6), (-5, 6, 5)):
+            p.caja(h, [x + dx - w / 2, Y - 3.6, z + dz - w / 2], [w, 0.8, w], liso(luz if w > 5 else (255, 255, 255)))
     a = p.a
-    a.scale('raiz', [2.4, 2.4, 2.4])
-    a.scale('nube', {0: [0.1, 0.3, 0.1], 0.4: ([1, 1, 1], REBOTE), 1.9: [1, 1, 1], 2.3: ([1.6, 0, 1.6], CAE)})
-    a.rot('nube', {0: [0, 0, 0], 2.3: [0, 150, 0]})
-    a.pos('nube', {0: [0, 60, 0], 0.4: ([0, 0, 0], SALE)})
-    cuando = [0.42, 0.62, 0.78, 0.94, 1.1, 1.26, 1.42]
-    for k, t in enumerate(cuando):
-        parpadeo(a, 'rayo%d' % k, (t, t + 0.16) if k else (t, t + 0.2, t + 0.9, t + 1.2), 0.1 if k else 0.14)
-        a.scale('quema%d' % k, {0: [0, 0, 0], t: ([0, 0, 0], 'step'), t + 0.01: ([1, 1, 1], 'step'), 2.0: [1, 1, 1], 2.3: [0, 0, 0]})
+    a.scale('nube', {0: [0.3, 0.6, 0.3], 0.9: ([G, G, G], SALE), 4.4: [G, G, G], 5.45: ([G * 1.5, 0.3, G * 1.5], CAE), 5.5: ([0, 0, 0], 'step')})
+    a.pos('nube', {0: [0, 50, 0], 0.9: ([0, 0, 0], SALE), 4.4: [0, 0, 0], 5.45: ([0, 26, 0], SUAVE)})
+    for n in range(3):
+        v = (200, -140, 90)[n]
+        a.rot('capa%d' % n, {0: [0, 0, 0], 0.9: ([0, v * 0.9, 0], SALE), 5.6: ([0, v * 0.9 + v * 0.5 * 4.7 / 2, 0], LINEAL)})
+    rr = random.Random(5)
+    for n in range(5):
+        parpadeo(a, 'luz%d' % n, sorted(rr.uniform(0.5, 4.3) for _ in range(7)), 0.08)
+    return p
+
+
+def zeus_rayo():
+    """Un rayo de la tormenta: la marca en el suelo se cierra (0-0.3 s: ahí va a caer, 1.8 bloques), cae el rayo con sus ramas
+    (0.3 s) y parpadea, y deja el suelo quemado con brasas."""
+    p = Poder('zeus_rayo', 2.6)
+    R = 28.8   # 1.8 bloques (Actos.RAYO_RADIO)
+    luz, blanco, quemado, brasa = (255, 240, 150), (255, 255, 255), (26, 24, 28), (255, 150, 40)
+    p.hueso('raiz')
+    p.hueso('marca', (0, 0, 0), 'raiz', brilla=True)
+    aro(p, 'marca', R, 20, 2 * math.pi * R / 20 + 0.4, 0.5, 1.8, liso(luz), 0.1)
+    for k in range(4):
+        ang = math.radians(k * 90 + 45)
+        p.caja('marca', [math.cos(ang) * R * 0.62 - 1, 0.1, math.sin(ang) * R * 0.62 - 4], [2, 0.5, 8], liso(blanco), [0, -math.degrees(ang) + 90, 0],
+               [math.cos(ang) * R * 0.62, 0.1, math.sin(ang) * R * 0.62])
+    p.hueso('rayo', (0, 0, 0), 'raiz', brilla=True)
+    zigzag(p, 'rayo', 0, 0, 0, 150, 5.5, blanco, 7, 11, semilla=31)
+    p.hueso('ramas', (0, 0, 0), 'raiz', brilla=True)
+    zigzag(p, 'ramas', -9, 3, 44, 104, 2.4, luz, 4, 9, semilla=7)
+    zigzag(p, 'ramas', 10, -4, 70, 126, 2.0, luz, 3, 8, semilla=9)
+    zigzag(p, 'ramas', 3, 7, 0, 40, 2.2, luz, 3, 10, semilla=12)
+    p.hueso('estallido', (0, 0, 0), 'raiz', brilla=True)
+    for k in range(8):
+        ang = math.radians(k * 45 + 10)
+        largo = R * (0.95 if k % 2 == 0 else 0.6)
+        p.caja('estallido', [-1.3, 0.3, -largo], [2.6, 2.2, largo], liso(blanco if k % 2 == 0 else luz), [0, k * 45 + 10, 0], [0, 0.3, 0])
+    p.hueso('quemado', (0, 0, 0), 'raiz')
+    for (w, l) in ((R * 0.7, R * 1.5), (R * 1.2, R * 1.2), (R * 1.5, R * 0.7)):
+        p.caja('quemado', [-w / 2, 0.04, -l / 2], [w, 0.35, l], liso(quemado))
+    p.hueso('brasas', (0, 0, 0), 'raiz', brilla=True)
+    import random
+    r = random.Random(3)
+    for k in range(10):
+        ang, rad = r.uniform(0, 6.283), r.uniform(3, R * 0.62)
+        p.caja('brasas', [math.cos(ang) * rad - 0.7, 0.3, math.sin(ang) * rad - 0.7], [1.4, 0.5, 1.4], liso(brasa if k % 2 else luz))
+    for k in range(5):
+        ang = math.radians(k * 72 + 20)
+        h = 'piedra%d' % k
+        x, z = math.cos(ang) * 8, math.sin(ang) * 8
+        t = 2.4 + k % 2
+        p.hueso(h, (x, 0, z), 'raiz')
+        p.caja(h, [x - t / 2, 0, z - t / 2], [t, t, t], bisel((70, 66, 70), 0.3))
+        p.a.scale(h, {0: ([0, 0, 0], 'step'), 0.3: ([1, 1, 1], 'step'), 0.85: [1, 1, 1], 1.0: [0, 0, 0]})
+        p.a.pos(h, {0.3: [0, 0, 0], 0.55: ([math.cos(ang) * 10, 16 + k * 4, math.sin(ang) * 10], SALE), 0.95: ([math.cos(ang) * 18, 0, math.sin(ang) * 18], CAE)})
+        p.a.rot(h, {0.3: [0, 0, 0], 0.95: ([200, 90, 140], LINEAL)})
+    a = p.a
+    a.scale('marca', {0: [1.9, 1, 1.9], 0.26: ([1, 1, 1], CAE), 0.3: [1.05, 1, 1.05], 0.4: ([1.3, 1, 1.3], SALE), 0.42: ([0, 0, 0], 'step')})
+    a.rot('marca', {0: [0, 0, 0], 0.3: ([0, 120, 0], CAE)})
+    a.scale('rayo', {0: ([0, 0, 0], 'step'), 0.3: ([1.5, 1, 1.5], 'step'), 0.38: ([0, 0, 0], 'step'), 0.43: ([1, 1, 1], 'step'), 0.53: ([0, 0, 0], 'step'),
+                     0.6: ([0.5, 1, 0.5], 'step'), 0.66: ([0, 0, 0], 'step')})
+    a.scale('ramas', {0: ([0, 0, 0], 'step'), 0.3: ([1, 1, 1], 'step'), 0.36: ([0, 0, 0], 'step'), 0.43: ([1.2, 1, 1.2], 'step'), 0.5: ([0, 0, 0], 'step')})
+    a.scale('estallido', {0: ([0, 0, 0], 'step'), 0.3: ([0.4, 1, 0.4], 'step'), 0.42: ([1, 1.4, 1], SALE), 0.56: ([1.15, 0.2, 1.15], LINEAL), 0.58: ([0, 0, 0], 'step')})
+    a.scale('quemado', {0: ([0, 0, 0], 'step'), 0.3: ([0.5, 1, 0.5], 'step'), 0.4: ([1, 1, 1], SALE), 2.1: [1, 1, 1], 2.55: ([0.1, 1, 0.1], CAE), 2.57: ([0, 0, 0], 'step')})
+    a.scale('brasas', {0: ([0, 0, 0], 'step'), 0.32: ([1, 1, 1], 'step'), 1.0: [1, 1, 1], 1.4: ([1, 2.4, 1], SUAVE), 1.9: [1, 1, 1], 2.3: ([0, 0, 0], CAE)})
     return p
 
 
 # ============================================================================================== 7. Hades: el yelmo
 def hades():
-    """El yelmo de la invisibilidad, negro y enorme, cae del cielo y se cierra sobre él entre llamas azules, mientras brazos de
-    hueso salen del suelo a su alrededor queriendo agarrar a los vivos."""
-    p = Poder('hades', 2.0, 1024)
-    negro, negro2, azul, luz, hueso_c, hueso2 = (22, 24, 34), (46, 50, 66), (60, 140, 226), (150, 220, 255), (224, 218, 198), (150, 142, 120)
+    """Va pegado a él. Llamas azules brotan a sus pies; el yelmo de la oscuridad se forma frente a su cara mirándolo (0-0.4 s),
+    gira y se le pone (0.5-1.0); se cierra, él desaparece, y el yelmo y sus ojos encendidos se desvanecen (1.0-1.7)."""
+    p = Poder('hades', 1.8)
+    negro, negro2, azul, luz = (20, 22, 32), (44, 48, 66), (60, 140, 226), (150, 220, 255)
 
     def hierro(face, x, y, w, h):
         if x in (0, w - 1) or y in (0, h - 1):
             return azul
         return negro2 if (x * 3 + y * 7) % 11 == 0 else negro
     p.hueso('raiz')
-    p.hueso('yelmo', (0, 0, 0), 'raiz')
-    p.hueso('ojos', (0, 24, -15), 'yelmo', brilla=True)
-    p.hueso('cresta', (0, 42, 0), 'yelmo', brilla=True)
+    CY = 28.0  # el centro de la cabeza del jugador
+    p.hueso('yelmo', (0, CY, 0), 'raiz')
+    p.hueso('ojos', (0, CY, -7.6), 'yelmo', brilla=True)
+    p.hueso('cresta', (0, CY + 10, 0), 'yelmo', brilla=True)
+
+    def pieza(hueso, o, t, pintar, rot=None, piv=None):
+        f = 0.5
+        oo = [o[0] * f, CY + o[1] * f - 10.5, o[2] * f]
+        pp = None if piv is None else [piv[0] * f, CY + piv[1] * f - 10.5, piv[2] * f]
+        p.caja(hueso, oo, [t[0] * f, t[1] * f, t[2] * f], pintar, rot, pp)
     for o, t in (([-15, 4, 11], [30, 34, 4]), ([-15, 4, -15], [4, 34, 26]), ([11, 4, -15], [4, 34, 26]), ([-15, 38, -15], [30, 4, 30]),
                  ([-11, 4, -15], [7, 26, 4]), ([4, 4, -15], [7, 26, 4]), ([-11, 30, -15], [22, 8, 4]), ([-1.5, 12, -16], [3, 18, 3]),
                  ([-17, 2, -17], [34, 3, 34])):
-        p.caja('yelmo', o, t, hierro)
+        pieza('yelmo', o, t, hierro)
     for sx in (-1, 1):
-        p.caja('yelmo', [sx * 15 - 2, 2, -19], [4, 18, 6], hierro, [0, 0, sx * 10], [sx * 15, 20, -16])
-        p.caja('ojos', [sx * 5.5 - 3.5, 21, -14.4], [7, 5, 0.6], liso(luz))
+        pieza('yelmo', [sx * 15 - 2, 2, -19], [4, 18, 6], hierro, [0, 0, sx * 10], [sx * 15, 20, -16])
+        pieza('ojos', [sx * 5.5 - 3.5, 21, -14.6], [7, 5, 0.8], liso(luz))
     for k in range(7):
         z = -13 + k * 4.2
         alto = 10 + (3 - abs(k - 3)) * 4
-        p.caja('cresta', [-2, 42, z], [4, alto, 3.6], punta(azul, luz))
-    for k in range(6):
-        ang = 60 * k + 30
-        x, z = math.cos(math.radians(ang)) * 46, math.sin(math.radians(ang)) * 46
-        b = 'brazo%d' % k
-        # inclinado hacia el centro: quiere agarrar
-        p.hueso(b, (x, 0, z), 'raiz', [-14 * math.sin(math.radians(ang)), 0, 14 * math.cos(math.radians(ang))])
-        p.caja(b, [x - 2, 0, z - 2], [4, 16, 4], bisel(hueso_c, 0.3))
-        p.caja(b, [x - 1.5, 16, z - 1.5], [3, 14, 3], bisel(hueso2, 0.3))
-        p.caja(b, [x - 4, 30, z - 2], [8, 6, 4], bisel(hueso_c, 0.3))
-        for d in (-3.2, -1.1, 1.0, 3.1):
-            p.caja(b, [x + d - 0.7, 36, z - 1.5], [1.4, 7 + abs(d), 1.6], liso(hueso_c))
-        t0 = 0.25 + 0.07 * k
-        p.a.pos(b, {0: [0, -60, 0], t0: [0, -60, 0], t0 + 0.3: ([0, 0, 0], REBOTE), 1.5: [0, 0, 0], 1.9: ([0, -60, 0], CAE)})
-        p.a.rot(b, {t0 + 0.3: [0, 0, 0], t0 + 0.6: ([10 * math.sin(math.radians(ang)), 0, -10 * math.cos(math.radians(ang))], SUAVE),
-                    t0 + 0.9: ([-12 * math.sin(math.radians(ang)), 0, 12 * math.cos(math.radians(ang))], SUAVE), 1.5: [0, 0, 0]})
-    p.hueso('llamas', (0, 0, 0), 'raiz', brilla=True)
-    for k in range(12):
-        ang = 30 * k
-        pico(p, 'llamas', math.cos(math.radians(ang)) * 30, 0, math.sin(math.radians(ang)) * 30, 6, 16 + (k % 3) * 6, (40, 90, 200), azul, luz)
+        pieza('cresta', [-2, 42, z], [4, alto, 3.6], punta(azul, luz))
+    # las llamas de alma a sus pies
+    for k in range(10):
+        ang = math.radians(k * 36)
+        h = 'llama%d' % k
+        x, z = math.cos(ang) * 19, math.sin(ang) * 19
+        p.hueso(h, (x, 0, z), 'raiz', brilla=True)
+        pico(p, h, x, 0, z, 4.5, 12 + (k % 3) * 5, (40, 90, 200), azul, luz)
+        t0 = 0.02 * k
+        p.a.scale(h, {0: [0.6, 0, 0.6], t0 + 0.18: ([1, 1, 1], REBOTE), 0.45: ([0.9, 1.25, 0.9], SUAVE), 0.7: ([1.05, 0.85, 1.05], SUAVE), 0.95: ([0.9, 1.5, 0.9], SUAVE),
+                      1.15: ([1, 1.1, 1], SUAVE), 1.4: ([0.4, 0, 0.4], CAE), 1.42: ([0, 0, 0], 'step')})
     a = p.a
-    a.scale('raiz', [2.4, 2.4, 2.4])
-    a.pos('yelmo', {0: [0, 300, 0], 0.42: ([0, 17, 0], CAE), 1.5: [0, 17, 0], 2.0: [0, 30, 0]})
-    a.rot('yelmo', {0: [0, -200, 0], 0.42: [0, 0, 0], 1.5: [0, 0, 0], 2.0: ([0, 260, 0], CAE)})
-    a.scale('yelmo', {0: [1, 1, 1], 0.42: [1, 1, 1], 0.47: [1.25, 0.7, 1.25], 0.66: ([1, 1, 1], REBOTE), 1.5: [1, 1, 1], 2.0: ([0, 0, 0], CAE)})
-    a.scale('llamas', {0: [0, 0, 0], 0.42: [0, 0, 0], 0.55: ([1, 1.6, 1], REBOTE), 0.8: [1, 0.9, 1], 1.0: [1, 1.4, 1], 1.2: [1, 0.8, 1], 1.4: [1, 1.3, 1],
-                       1.8: ([1.3, 0, 1.3], CAE)})
-    a.rot('llamas', {0: [0, 0, 0], 2.0: [0, -120, 0]})
+    # frente a su cara, mirándolo (giro 180) -> gira y se le pone -> se desvanece
+    a.pos('yelmo', {0: [0, 2, -34], 0.4: ([0, 4, -32], SUAVE), 0.55: ([0, 6, -30], SUAVE), 0.98: ([0, 0, 0], CAE), 1.8: [0, 0, 0]})
+    a.rot('yelmo', {0: [0, 180, 0], 0.5: ([8, 180, 0], SUAVE), 0.98: ([0, 540, 0], SUAVE), 1.8: [0, 540, 0]})
+    a.scale('yelmo', {0: [0, 0, 0], 0.32: ([2.0, 2.0, 2.0], REBOTE), 0.55: [2.0, 2.0, 2.0], 0.98: ([1.12, 1.12, 1.12], CAE), 1.04: [1.22, 1.0, 1.22], 1.12: ([1.12, 1.12, 1.12], REBOTE),
+                      1.4: [1.12, 1.12, 1.12], 1.58: ([0, 0, 0], CAE)})
+    a.scale('ojos', {0: [1, 1, 1], 0.98: [1, 1, 1], 1.06: [1.4, 1.8, 1], 1.4: [1.2, 1.4, 1]})
+    a.scale('cresta', {0: [1, 0.4, 1], 0.4: ([1, 1, 1], REBOTE), 0.98: [1, 1, 1], 1.08: ([1, 1.6, 1], SALE), 1.4: [1, 1, 1]})
     return p
 
 
 # ============================================================================================== 8. Odín: el ojo
 def odin():
-    """Un ojo gigante se abre en el cielo frente a él, mira a un lado y a otro mientras un aro de runas gira a su alrededor y dos
-    cuervos enormes vuelan en círculo."""
-    p = Poder('odin', 2.3, 1024)
-    blanco, azul, azul2, negro, noche, luz, pluma = (236, 240, 250), (90, 150, 240), (30, 60, 150), (10, 12, 24), (30, 36, 70), (190, 225, 255), (18, 18, 26)
+    """8 bloques delante de él y 5.5 arriba el cielo SE RASGA: una línea de luz (0-0.3 s) que se abre como un párpado (0.3-0.7);
+    dentro, el ojo de Odín se abre y mira a los lados; Hugin y Munin llegan desde los costados y lo rodean; a los 2 s el ojo se
+    abre del todo y lanza su mirada (un aro de runas corre por el suelo y los cuervos salen disparados); la grieta se cierra."""
+    p = Poder('odin', 4.3, 1024)
+    blanco, azul, azul2, negro, vacio, vacio2, luz, pluma_c = (236, 240, 250), (90, 150, 240), (30, 60, 150), (8, 8, 18), (12, 10, 34), (34, 26, 80), (170, 220, 255), \
+        (18, 18, 26)
+    CY, M = 88.0, 2.0   # centro del ojo (5.5 bloques); mirada a los 2.0 s (Actos.OJO_MIRA)
     p.hueso('raiz')
-    p.hueso('ojo', (0, 104, -34), 'raiz')
-    p.hueso('iris', (0, 104, -34), 'ojo', brilla=True)
-    p.hueso('parpado_a', (0, 124, -34), 'ojo')
-    p.hueso('parpado_b', (0, 84, -34), 'ojo')
-    p.hueso('runas', (0, 104, -34), 'raiz', brilla=True)
-    p.hueso('haces', (0, 104, -34), 'raiz', brilla=True)
-    for w, h, y in ((52, 8, 120), (72, 12, 108), (84, 8, 100), (72, 12, 88), (52, 8, 80)):
-        p.caja('ojo', [-w / 2, y, -38], [w, h, 8], bisel(blanco, 0.1))
-    for cara in (-39.2, -29.4):
-        for w, h, y in ((14, 6, 117), (24, 8, 109), (28, 10, 99), (24, 8, 91), (14, 6, 85)):
-            p.caja('iris', [-w / 2, y, cara], [w, h, 0.6], lambda f, x, yy, ww, hh: mix(azul, azul2, abs(x - ww / 2) / max(1, ww / 2)))
-        for w, h, y in ((6, 4, 108), (10, 8, 100), (6, 4, 96)):
-            p.caja('iris', [-w / 2, y, cara - 0.3 if cara < -34 else cara + 0.3], [w, h, 0.6], liso(negro))
-    p.caja('parpado_a', [-46, 104, -41], [92, 26, 14], bisel(noche, 0.3))
-    p.caja('parpado_b', [-46, 78, -41], [92, 26, 14], bisel(noche, 0.3))
-    for k in range(14):
-        ang = math.radians(k * 360 / 14)
-        x, y = math.cos(ang) * 62, 104 + math.sin(ang) * 62
-        p.caja('runas', [x - 3, y - 5, -36], [6, 10, 3], liso(luz), [0, 0, math.degrees(ang) - 90], [x, y, -34.5])
-        p.caja('runas', [x - 1, y - 2, -37], [2, 4, 5], liso(azul))
-    for k, x in enumerate((-40, -20, 0, 20, 40)):
-        p.caja('haces', [x - 2.5, 0, -36], [5, 84, 3], liso(luz), [0, 0, -x * 0.5], [x * 0.3, 104, -34.5])
-    p.hueso('orbita', (0, 0, 0), 'raiz')
-    for n, sx in (('a', 1), ('b', -1)):
-        c = 'cuervo_' + n
-        p.hueso(c, (sx * 52, 50, 0), 'orbita', [0, 0 if sx > 0 else 180, 0])
-        x = sx * 52
-        p.caja(c, [x - 3, 48, -8], [6, 5, 16], bisel(pluma, 0.3))
-        p.caja(c, [x - 2.5, 50, -13], [5, 5, 6], bisel(pluma, 0.3))
-        p.caja(c, [x - 1, 51, -17], [2, 2, 4], liso((60, 60, 70)))
-        p.caja(c, [x - 2.5, 49, 8], [5, 2, 8], liso(pluma))
+    # la grieta: una lente de vacío con el borde de luz quebrado
+    p.hueso('grieta', (0, CY, 0), 'raiz')
+    p.hueso('borde', (0, CY, 0), 'grieta', brilla=True)
+    import random
+    r = random.Random(6)
+    filas = ((110, 5), (98, 6), (82, 6), (62, 5), (38, 4))   # ancho y alto de cada franja, del centro hacia fuera
+    off = 0.0
+    for k, (w, h) in enumerate(filas):
+        w2 = filas[k + 1][0] if k + 1 < len(filas) else 0
+        for s in (1, -1):
+            y0 = CY - h / 2 if k == 0 else (CY + off if s > 0 else CY - off - h)
+            if k > 0 or s > 0:
+                p.caja('grieta', [-w / 2, y0, -1.5], [w, h, 3], lambda f, xx, yy, ww, hh: vacio2 if (xx * 5 + yy * 3) % 17 == 0 else vacio)
+            # el filo de luz en los escalones de esta franja con la siguiente, y sus dientes (la tela del cielo rota)
+            ye = y0 + h if s > 0 else y0 - 1.2
+            for sx in (-1, 1):
+                x0 = sx * w2 / 2 if sx > 0 else -w / 2
+                p.caja('borde', [x0, ye, -2], [(w - w2) / 2, 1.2, 4], liso(luz))
+                for d in range(2):
+                    xd = x0 + r.uniform(0.5, max(1, (w - w2) / 2 - 2))
+                    alto = r.uniform(3, 8)
+                    p.caja('borde', [xd, ye if s > 0 else ye - alto + 1.2, -1.6], [1.6, alto, 3.2], liso(azul if d else luz))
+        off = h / 2 if k == 0 else off + h
+    # el ojo, dentro
+    p.hueso('ojo', (0, CY, 2), 'raiz')
+    p.hueso('iris', (0, CY, 4), 'ojo', brilla=True)
+    for w, h, yy in ((30, 5, 10), (54, 6, 4), (66, 8, -4), (54, 6, -10), (30, 5, -15)):
+        p.caja('ojo', [-w / 2, CY + yy, 1], [w, h, 2.4], bisel(blanco, 0.1))
+    for w, h, yy in ((10, 4, 9), (18, 6, 3), (22, 6, -3), (18, 6, -9), (10, 4, -13)):
+        p.caja('iris', [-w / 2, CY + yy, 3.5], [w, h, 0.8], lambda f, xx, yv, ww, hh: mix(azul, azul2, abs(xx - ww / 2) / max(1, ww / 2)))
+    for w, h, yy in ((5, 3, 5), (8, 8, -3), (5, 3, -6)):
+        p.caja('iris', [-w / 2, CY + yy, 4.4], [w, h, 0.6], liso(negro))
+    # la mirada: haces que bajan del ojo y un aro de runas que corre por el suelo
+    p.hueso('haces', (0, CY, 2), 'raiz', brilla=True)
+    for k, x in enumerate((-30, -15, 0, 15, 30)):
+        p.caja('haces', [x - 1.6, CY - 86, 3], [3.2, 78, 2], liso(luz), [0, 0, -x * 0.6], [x * 0.3, CY, 4])
+    p.hueso('aro_runas', (0, 0, 0), 'raiz', brilla=True)
+    aro(p, 'aro_runas', 30, 24, 2 * math.pi * 30 / 24 * 0.55, 0.5, 1.6, liso(luz), 0.2)
+    for k in range(8):
+        ang = math.radians(k * 45 + 12)
+        x, z = math.cos(ang) * 25, math.sin(ang) * 25
+        w, l = ((0.8, 3.4), (2.4, 0.8), (1.6, 1.6))[k % 3]
+        p.caja('aro_runas', [x - w / 2, 0.2, z - l / 2], [w, 0.5, l], liso(blanco), [0, -math.degrees(ang) + 90, 0], [x, 0.2, z])
+    # Hugin y Munin: giran alrededor del ojo (en el plano que mira al jugador); llegan desde lejos y salen disparados
+    for n, fase in (('a', 0), ('b', 180)):
+        g, c = 'giro_' + n, 'cuervo_' + n
+        p.hueso(g, (0, CY, 6), 'raiz')
+        X = 62.0   # el radio de la vuelta
+        p.hueso(c, (X, CY, 6), g)
+        # el cuervo mira hacia +y en su sitio (con el giro, avanza en círculo)
+        p.caja(c, [X - 3, CY - 8, 4], [6, 16, 5], bisel(pluma_c, 0.3))
+        p.caja(c, [X - 2.5, CY + 8, 4.2], [5, 6, 5], bisel(pluma_c, 0.3))
+        p.caja(c, [X - 1, CY + 14, 5.5], [2, 4, 2], liso((70, 70, 80)))
+        p.caja(c, [X - 2.5, CY - 16, 5], [5, 8, 2], liso(pluma_c))
         for lado, sl in (('d', -1), ('i', 1)):
             al = c + '_ala_' + lado
-            p.hueso(al, (x + sl * 3, 51, 0), c)
-            p.caja(al, [x + sl * 3 if sl > 0 else x - 3 - 18, 50.5, -6], [18, 1.2, 12], liso(pluma))
-            p.caja(al, [x + sl * 21 if sl > 0 else x - 21 - 10, 50.5, -3], [10, 1, 8], liso((36, 36, 48)))
-            p.a.rot(al, {round(t * 0.14, 3): [0, 0, sl * (48 if t % 2 else -34)] for t in range(17)})
+            p.hueso(al, (X + sl * 3, CY, 6.5), c)
+            p.caja(al, [X + sl * 3 if sl > 0 else X - 3 - 18, CY - 6, 6], [18, 12, 1.2], liso(pluma_c))
+            p.caja(al, [X + sl * 21 if sl > 0 else X - 21 - 10, CY - 3, 6.1], [10, 8, 1], liso((38, 38, 52)))
+            p.a.rot(al, {round(t * 0.13, 3): [0, sl * (50 if t % 2 else -30), 0] for t in range(34)})
+        # llegan (0.4-1.0), dan vuelta y media (1.0-2.0) y salen (2.05-2.9)
+        p.a.rot(g, {0: [0, 0, fase], 0.4: [0, 0, fase], 1.0: ([0, 0, fase + 150], SALE), M: ([0, 0, fase + 150 + 420], LINEAL), 2.9: ([0, 0, fase + 150 + 420 + 200], SALE)})
+        p.a.pos(c, {0: [200, 0, 0], 0.4: [200, 0, 0], 1.0: ([0, 0, 0], SALE), M: [0, 0, 0], M + 0.1: [-10, 0, 0], 2.9: ([260, 0, -40], CAE)})
+        p.a.scale(c, {0: ([0, 0, 0], 'step'), 0.4: ([1.7, 1.7, 1.7], 'step'), 2.7: [1.7, 1.7, 1.7], 2.9: [0, 0, 0]})
     a = p.a
-    a.scale('raiz', [2.5, 2.5, 2.5])
-    for h in ('ojo', 'runas', 'haces'):
-        a.pos(h, [0, -50, -50])
-    a.scale('ojo', {0: [0, 0, 0], 0.3: ([1, 1, 1], REBOTE), 1.95: [1, 1, 1], 2.3: ([0, 0, 0], CAE)})
-    a.pos('parpado_a', {0: [0, 0, 0], 0.4: [0, 0, 0], 0.62: ([0, 24, 0], REBOTE), 1.2: [0, 24, 0], 1.27: [0, 0, 0], 1.36: ([0, 24, 0], SALE), 1.85: [0, 24, 0],
-                        2.0: [0, 0, 0]})
-    a.pos('parpado_b', {0: [0, 0, 0], 0.4: [0, 0, 0], 0.62: ([0, -24, 0], REBOTE), 1.2: [0, -24, 0], 1.27: [0, 0, 0], 1.36: ([0, -24, 0], SALE),
-                        1.85: [0, -24, 0], 2.0: [0, 0, 0]})
-    a.pos('iris', {0: [0, 0, 0], 0.7: [0, 0, 0], 0.9: ([-16, 2, 0], SUAVE), 1.15: ([16, -2, 0], SUAVE), 1.5: ([0, 0, 0], SUAVE)})
-    a.scale('iris', {0: [1, 1, 1], 1.4: [1, 1, 1], 1.55: ([1.3, 1.3, 1], REBOTE), 1.85: [1, 1, 1]})
-    a.rot('runas', {0: [0, 0, 0], 2.3: [0, 0, 300]})
-    a.scale('runas', {0: [0, 0, 0], 0.5: [0, 0, 0], 0.75: ([1, 1, 1], REBOTE), 1.9: [1, 1, 1], 2.2: ([1.5, 1.5, 1], CAE), 2.3: [0, 0, 0]})
-    a.scale('haces', {0: [1, 0, 1], 0.62: [1, 0, 1], 0.8: ([1, 1, 1], SALE), 1.2: [1, 1, 1], 1.27: [1, 0, 1], 1.36: [1, 1, 1], 1.85: [1, 1, 1], 2.0: [1, 0, 1]})
-    a.rot('orbita', {0: [0, 0, 0], 2.3: [0, -620, 0]})
-    a.scale('orbita', {0: [0, 0, 0], 0.25: ([1, 1, 1], REBOTE), 2.0: [1, 1, 1], 2.3: ([0, 0, 0], CAE)})
+    # se rasga: línea que crece -> se abre -> ... -> se cierra
+    a.scale('grieta', {0: [0, 0.04, 1], 0.3: ([1, 0.04, 1], SALE), 0.7: ([1, 1, 1], REBOTE), M - 0.05: [1, 1, 1], M + 0.08: ([1.06, 1.2, 1], SALE), M + 0.5: ([1, 1, 1], SUAVE),
+                       3.3: [1, 1, 1], 3.8: ([1, 0.04, 1], CAE), 4.2: ([0, 0.04, 1], CAE), 4.22: ([0, 0, 0], 'step')})
+    a.rot('grieta', {0: [0, 0, -4], 4.3: [0, 0, 3]})
+    a.scale('ojo', {0: ([0, 0, 0], 'step'), 0.6: ([1, 0.05, 1], 'step'), 0.95: ([1, 1, 1], REBOTE), 1.62: [1, 1, 1], 1.68: [1, 0.1, 1], 1.76: [1, 1, 1], M - 0.05: [1, 1, 1],
+                    M + 0.08: ([1.12, 1.25, 1], SALE), M + 0.6: ([1, 1, 1], SUAVE), 3.0: [1, 1, 1], 3.35: ([1, 0.05, 1], CAE), 3.37: ([0, 0, 0], 'step')})
+    a.pos('iris', {0: [0, 0, 0], 0.95: [0, 0, 0], 1.15: ([-14, 1, 0], SUAVE), 1.4: [-14, 1, 0], 1.6: ([14, 0, 0], SUAVE), 1.85: [14, 0, 0], M - 0.02: ([0, -3, 0], SUAVE),
+                   3.0: [0, -3, 0]})
+    a.scale('iris', {0: [1, 1, 1], M - 0.05: [1, 1, 1], M + 0.08: ([1.35, 1.35, 1], SALE), M + 0.7: ([1, 1, 1], SUAVE)})
+    a.scale('haces', {0: ([0, 0, 0], 'step'), M: ([1, 0.1, 1], 'step'), M + 0.12: ([1, 1, 1], SALE), M + 0.3: ([1.6, 1, 1], SUAVE), M + 0.5: ([2.2, 1, 0], CAE), M + 0.52: ([0, 0, 0], 'step')})
+    a.scale('aro_runas', {0: ([0, 0, 0], 'step'), M: ([0.3, 1, 0.3], 'step'), M + 0.7: ([9, 1, 9], SALE), M + 0.72: ([0, 0, 0], 'step')})
+    a.rot('aro_runas', {M: [0, 0, 0], M + 0.7: ([0, 120, 0], LINEAL)})
     return p
 
 
 # ============================================================================================== 9. Ra: el disco solar
 def ra():
-    """El disco del sol se alza a su espalda con las alas de halcón abiertas y la corona de rayos girando, se carga y dispara un
-    rayo colosal hacia donde mira."""
-    p = Poder('ra', 2.3, 1024)
-    oro, oro2, luz, blanco, azul, rojo = (255, 196, 60), (190, 120, 20), (255, 236, 150), (255, 255, 240), (40, 110, 200), (210, 60, 40)
+    """El disco alado del sol sube a su espalda (7 bloques arriba, 3 atrás) abriendo las alas (0-0.9 s); dispara: el rayo baja
+    por encima de su hombro, toca el suelo 3 bloques delante y lo barre hasta 16 (0.9-2.5; los mismos números de Actos.disco)
+    dejando un surco de brasas; el disco se apaga y se pone (2.5-3.6)."""
+    p = Poder('ra', 3.6, 1024)
+    oro, oro2, luz, blanco, azul, rojo, quemado, brasa = (255, 196, 60), (190, 120, 20), (255, 236, 150), (255, 255, 240), (40, 110, 200), (210, 60, 40), \
+        (30, 24, 22), (255, 140, 40)
+    DY, DZ = 112.0, 48.0          # el disco: 7 bloques arriba, 3 detrás (+z)
+    T0, T1 = 0.9, 2.5             # el barrido
+    D0, D1 = 3.0, 16.0            # de 3 a 16 bloques delante
     p.hueso('raiz')
-    p.hueso('disco', (0, 70, 20), 'raiz')
-    p.hueso('nucleo', (0, 70, 17), 'disco', brilla=True)
-    p.hueso('corona', (0, 70, 20), 'disco', brilla=True)
-    for w, h, y in ((24, 6, 93), (40, 8, 85), (52, 12, 73), (56, 10, 63), (52, 12, 51), (40, 8, 43), (24, 6, 37)):
-        p.caja('disco', [-w / 2, y, 18], [w, h, 5], metal(oro, 0.25))
-    for w, h, y in ((16, 6, 83), (28, 10, 73), (32, 8, 65), (28, 10, 55), (16, 6, 49)):
-        p.caja('nucleo', [-w / 2, y, 17], [w, h, 1.2], liso(luz))
+    p.hueso('disco', (0, DY, DZ), 'raiz')
+    p.hueso('nucleo', (0, DY, DZ - 3), 'disco', brilla=True)
+    p.hueso('corona', (0, DY, DZ), 'disco', brilla=True)
+    for w, h, y in ((20, 5, 19), (34, 7, 12), (44, 10, 2), (48, 8, -6), (44, 10, -16), (34, 7, -23), (20, 5, -28)):
+        p.caja('disco', [-w / 2, DY + y, DZ - 2], [w, h, 4.5], metal(oro, 0.25))
+    for w, h, y in ((14, 5, 11), (24, 8, 3), (28, 7, -4), (24, 8, -12), (14, 5, -17)):
+        p.caja('nucleo', [-w / 2, DY + y, DZ - 3.2], [w, h, 1.2], liso(luz))
     for k in range(12):
         ang = math.radians(k * 30)
-        x, y = math.cos(ang) * 34, 70 + math.sin(ang) * 34
-        largo = 22 if k % 2 == 0 else 13
-        p.caja('corona', [x - 2.5, y, 19], [5, largo * 0.6, 3], liso(luz), [0, 0, math.degrees(ang) - 90], [x, y, 20.5])
-        p.caja('corona', [x - 1.2, y + largo * 0.6, 19.6], [2.4, largo * 0.4, 1.8], liso(blanco), [0, 0, math.degrees(ang) - 90], [x, y, 20.5])
+        x, y = math.cos(ang) * 29, DY - 2 + math.sin(ang) * 29
+        largo = 19 if k % 2 == 0 else 11
+        p.caja('corona', [x - 2.2, y, DZ - 1], [4.4, largo * 0.6, 2.6], liso(luz), [0, 0, math.degrees(ang) - 90], [x, y, DZ + 0.3])
+        p.caja('corona', [x - 1.1, y + largo * 0.6, DZ - 0.5], [2.2, largo * 0.4, 1.6], liso(blanco), [0, 0, math.degrees(ang) - 90], [x, y, DZ + 0.3])
     for sx, ala in ((-1, 'ala_d'), (1, 'ala_i')):
-        p.hueso(ala, (sx * 26, 70, 21), 'disco')
-        for fila, (largo0, c) in enumerate(((30, oro), (40, azul), (48, rojo))):
-            for k in range(9):
-                x = sx * (30 + k * 8)
-                largo = largo0 - k * 2.2 + fila * 2
-                x0 = x - 3.6 if sx > 0 else x - 3.6
-                p.caja(ala, [x0, 74 - largo - fila * 3, 21 + fila * 0.9], [7.2, largo, 0.8], lambda f, xx, yy, ww, hh, c=c: mix(c, oro2, yy / max(1, hh - 1))
+        p.hueso(ala, (sx * 22, DY - 2, DZ + 1), 'disco')
+        for fila, (largo0, c) in enumerate(((26, oro), (34, azul), (41, rojo))):
+            for k in range(8):
+                x = sx * (26 + k * 7)
+                largo = largo0 - k * 2.0 + fila * 2
+                p.caja(ala, [x - 3.2, DY + 2 - largo - fila * 3, DZ + 1 + fila * 0.9], [6.4, largo, 0.8], lambda f, xx, yy, ww, hh, c=c: mix(c, oro2, yy / max(1, hh - 1))
                        if xx not in (0, ww - 1) else oro2)
-        p.caja(ala, [sx * 26 if sx > 0 else -26 - 76, 72, 20.5], [76, 4, 2.4], metal(oro, 0.3))
-    p.hueso('haz', (0, 70, 14), 'raiz', brilla=True)
-    # el haz se hace corto y la animación lo estira cuatro veces a lo largo (así su textura cabe)
-    p.caja('haz', [-9, 61, -94], [18, 18, 108], lambda f, x, y, w, h: luz if (x + y) % 3 else blanco)
-    p.hueso('haz_centro', (0, 70, 14), 'haz', brilla=True)
-    p.caja('haz_centro', [-4, 66, -95], [8, 8, 109], liso(blanco))
-    for k in range(5):
-        z = -6 - k * 19
-        p.hueso('aro%d' % k, (0, 70, z), 'haz', brilla=True)
-        for o, t in (([-16, 84, z - 0.5], [32, 3, 1]), ([-16, 53, z - 0.5], [32, 3, 1]), ([-16, 56, z - 0.5], [3, 28, 1]), ([13, 56, z - 0.5], [3, 28, 1])):
-            p.caja('aro%d' % k, o, t, liso(oro))
-        p.a.scale('aro%d' % k, {0: [0, 0, 1], 0.72 + k * 0.05: [0, 0, 1], 0.9 + k * 0.05: ([1.8, 1.8, 1], SALE), 1.3 + k * 0.05: ([0.6, 0.6, 1], CAE),
-                                1.7: [0, 0, 1]})
-        p.a.rot('aro%d' % k, {0: [0, 0, 0], 2.3: [0, 0, 200 * (1 if k % 2 else -1)]})
+        p.caja(ala, [sx * 22 if sx > 0 else -22 - 62, DY, DZ + 0.5], [62, 3.6, 2.2], metal(oro, 0.3))
+    # el rayo: cuelga del disco hacia abajo (100 px); la animación lo inclina hacia el frente y lo estira hasta el suelo
+    L0 = 100.0
+    p.hueso('rayo', (0, DY, DZ), 'raiz', brilla=True)
+    p.caja('rayo', [-5, DY - L0, DZ - 5], [10, L0, 10], lambda f, x, y, w, h: luz if (x + y) % 3 else oro)
+    p.hueso('rayo_centro', (0, DY, DZ), 'rayo', brilla=True)
+    p.caja('rayo_centro', [-2.4, DY - L0 - 0.4, DZ - 2.4], [4.8, L0 + 0.4, 4.8], liso(blanco))
+    # donde toca: un estallido que corre con él
+    p.hueso('toque', (0, 0, 0), 'raiz', brilla=True)
+    for k in range(8):
+        ang = k * 45
+        largo = 16 if k % 2 == 0 else 10
+        p.caja('toque', [-1.6, 0.3, -largo], [3.2, 2.6, largo], liso(blanco if k % 2 == 0 else luz), [0, ang, 0], [0, 0.3, 0])
+    for k in range(6):
+        ang = math.radians(k * 60 + 30)
+        pico(p, 'toque', math.cos(ang) * 8, 0, math.sin(ang) * 8, 4, 10 + (k % 3) * 5, rojo, brasa, luz)
+    # el surco de brasas
+    N = 9
+    import random
+    r = random.Random(13)
+    for k in range(N):
+        z = -(D0 + (D1 - D0) * (k + 0.5) / N) * 16
+        h = 'surco%d' % k
+        p.hueso(h, (0, 0, z), 'raiz')
+        for j in range(5):
+            w, l = r.uniform(5, 11), r.uniform(8, 14)
+            p.caja(h, [r.uniform(-9, 9 - w), 0.05 + j * 0.05, z + r.uniform(-12, 12 - l)], [w, 0.35, l], liso(quemado if j % 2 else (46, 34, 28)))
+        hb = 'brasa%d' % k
+        p.hueso(hb, (0, 0, z), h, brilla=True)
+        for j in range(6):
+            p.caja(hb, [r.uniform(-8, 8), 0.3, z + r.uniform(-11, 11)], [1.5, 0.6, 1.5], liso(brasa if j % 2 else luz))
+        t = T0 + (T1 - T0) * (k + 0.5) / N
+        p.a.scale(h, {0: ([0, 0, 0], 'step'), t: ([0.4, 1, 0.4], 'step'), t + 0.1: ([1, 1, 1], SALE), 3.1: [1, 1, 1], 3.5: ([0.2, 1, 0.2], CAE), 3.52: ([0, 0, 0], 'step')})
+        p.a.scale(hb, {t: [1, 3, 1], t + 0.4: ([1, 1, 1], SUAVE), t + 0.8: ([1, 2.2, 1], SUAVE), 3.0: ([1, 0.6, 1], SUAVE)})
     a = p.a
-    a.scale('raiz', [1.8, 1.8, 1.8])
-    a.pos('disco', {0: [0, -120, 0], 0.45: ([0, 0, 0], REBOTE), 1.9: [0, 0, 0], 2.3: ([0, -120, 0], CAE)})
-    a.scale('disco', {0: [1, 1, 1], 0.5: [1, 1, 1], 0.66: ([1.25, 1.25, 1], SALE), 0.74: ([0.9, 0.9, 1], CAE), 0.9: ([1, 1, 1], REBOTE)})
-    a.rot('corona', {0: [0, 0, 0], 0.7: ([0, 0, 200], CAE), 2.3: [0, 0, 420]})
+    # sube a su espalda y abre las alas; al final se pone
+    a.pos('disco', {0: [0, -96, 0], 0.6: ([0, 0, 0], SALE), 2.7: [0, 0, 0], 3.55: ([0, -110, 0], CAE)})
+    a.scale('disco', {0: [0.3, 0.3, 0.3], 0.6: ([1, 1, 1], REBOTE), 0.8: ([1.12, 1.12, 1.12], SUAVE), T0: [1, 1, 1], 2.7: [1, 1, 1], 3.55: ([0.3, 0.3, 0.3], CAE), 3.57: ([0, 0, 0], 'step')})
+    a.rot('corona', {0: [0, 0, 0], T0: ([0, 0, 200], CAE), T1: ([0, 0, 200 + 760], LINEAL), 3.6: ([0, 0, 200 + 760 + 180], SALE)})
+    a.scale('corona', {0: [0.5, 0.5, 1], 0.6: [1, 1, 1], T0 - 0.05: ([1.25, 1.25, 1], SUAVE), T0 + 0.1: [1.1, 1.1, 1], T1: [1.1, 1.1, 1], 2.9: ([0.7, 0.7, 1], SUAVE)})
+    a.scale('nucleo', {0: [1, 1, 1], T0 - 0.2: [1, 1, 1], T0: ([1.3, 1.3, 1], SALE), T1: [1.25, 1.25, 1], 2.8: ([0.8, 0.8, 1], SUAVE)})
     for sx, ala in ((1, 'ala_d'), (-1, 'ala_i')):
-        a.rot(ala, {0: [0, 0, 84 * sx], 0.4: [0, 0, 84 * sx], 0.62: ([0, 0, -12 * sx], REBOTE), 1.0: ([0, 0, 6 * sx], SUAVE), 1.4: ([0, 0, -8 * sx], SUAVE),
-                    1.9: [0, 0, 0], 2.2: [0, 0, 84 * sx]})
-    a.scale('haz', {0: [0, 0, 0], 0.7: [0, 0, 0], 0.76: ([1.5, 1.5, 4], SALE), 0.95: [1, 1, 4], 1.1: [1.3, 1.3, 4], 1.25: [1, 1, 4], 1.4: [1.2, 1.2, 4],
-                    1.55: [0.8, 0.8, 4], 1.75: ([0, 0, 4], CAE)})
+        a.rot(ala, {0: [0, 0, 80 * sx], 0.3: [0, 0, 80 * sx], 0.8: ([0, 0, -12 * sx], REBOTE), 1.3: ([0, 0, 4 * sx], SUAVE), 1.9: ([0, 0, -8 * sx], SUAVE), 2.6: ([0, 0, 2 * sx], SUAVE),
+                    3.3: ([0, 0, 80 * sx], CAE)})
+    # el barrido: en cada punto, el ángulo y el largo exactos para tocar el suelo a d bloques
+    rot, esc, toque = {0: [0, 0, 0]}, {0: ([0, 0, 0], 'step')}, {0: [0, 0, -D0 * 16]}
+    for i in range(9):
+        u = i / 8.0
+        t = T0 + (T1 - T0) * u
+        d = (D0 + (D1 - D0) * u) * 16 + DZ
+        ang, largo = math.degrees(math.atan2(d, DY)), math.hypot(d, DY)
+        rot[t] = ([ANG_RA * ang, 0, 0], LINEAL)
+        g = 0.3 if i == 0 else 1.0
+        esc[t] = ([g, largo / L0, g], 'step' if i == 0 else LINEAL)
+        toque[t] = ([0, 0, -(D0 + (D1 - D0) * u) * 16], LINEAL)
+    esc[T1 + 0.18] = ([0.05, math.hypot(D1 * 16 + DZ, DY) / L0, 0.05], CAE)
+    esc[T1 + 0.2] = ([0, 0, 0], 'step')
+    rot[0.0] = [ANG_RA * math.degrees(math.atan2(D0 * 16 + DZ, DY)), 0, 0]
+    a.rot('rayo', rot)
+    a.scale('rayo', esc)
+    a.pos('toque', toque)
+    a.scale('toque', {0: ([0, 0, 0], 'step'), T0: ([0.6, 1, 0.6], 'step'), T0 + 0.1: [1.3, 1.4, 1.3], T0 + 0.3: [0.9, 0.8, 0.9], T0 + 0.5: [1.25, 1.3, 1.25], T0 + 0.7: [0.9, 0.9, 0.9],
+                      T0 + 0.9: [1.3, 1.4, 1.3], T0 + 1.1: [0.95, 0.8, 0.95], T0 + 1.3: [1.25, 1.3, 1.25], T1: [1, 1, 1], T1 + 0.2: ([0, 0, 0], CAE)})
+    a.rot('toque', {T0: [0, 0, 0], T1 + 0.2: ([0, 500, 0], LINEAL)})
     return p
 
 
+# hacia dónde inclina el rayo un giro en X positivo (se comprueba con el marcador del visor: -1 = hacia el frente)
+ANG_RA = -1.0
+
+
 # ============================================================================================== 10. Nivara: la ventisca
+HIELO, HIELO2, HIELO3, NIEVE = (170, 222, 255), (116, 178, 240), (226, 244, 255), (250, 252, 255)
+
+
 def nivara():
-    """Un copo de nieve gigante se abre girando en el suelo y del cielo caen carámbanos enormes que se clavan en anillo."""
+    """El viento se arremolina a su alrededor levantando nieve: cuatro aros de rachas que giran, anchos abajo (6 bloques a
+    tamaño 1: es lo que alcanza) y cerrándose arriba, con trozos de hielo girando dentro (0-2.7 s); a los 2.6 s la escarcha
+    corre por el suelo desde ella hasta el borde y brotan carámbanos de esa escarcha; después se derrite."""
     import random
-    p = Poder('nivara', 2.0, 1024)
-    r = random.Random(5)
-    hielo, hielo2, claro, luz = (150, 214, 246), (86, 160, 220), (226, 246, 255), (255, 255, 255)
+    p = Poder('nivara', 3.9, 1024)
+    r = random.Random(21)
+    R = 96.0   # 6 bloques (Actos.ventisca: el modelo se pone a tamaño radio/6)
+    C = 2.6    # se congela (Actos.VENTISCA_CONGELA)
     p.hueso('raiz')
-    p.hueso('copo', (0, 2, 0), 'raiz')
-    p.hueso('copo_luz', (0, 2, 0), 'copo', brilla=True)
-    for k in range(6):
-        g = [0, 60 * k, 0]
-        p.caja('copo', [-3, 1, -84], [6, 3, 84], bisel(hielo, 0.3), g, [0, 2, 0])
-        p.caja('copo_luz', [-1, 3.6, -84], [2, 0.8, 84], liso(luz), g, [0, 2, 0])
-        for z, largo in ((-34, 22), (-56, 16), (-74, 10)):
-            for sx in (-1, 1):
-                p.caja('copo', [0 if sx > 0 else -largo, 1.2, z - 2.5], [largo, 2.6, 5], bisel(claro, 0.3), [0, 60 * k + sx * 0, 0], [0, 2, 0])
-        p.caja('copo', [-6, 0.8, -90], [12, 3.4, 8], bisel(claro, 0.3), g, [0, 2, 0])
-    p.caja('copo', [-9, 0.5, -9], [18, 4.5, 18], bisel(hielo2, 0.3), [0, 30, 0], [0, 2, 0])
-    p.caja('copo_luz', [-4, 5, -4], [8, 1.2, 8], liso(luz))
-    for k in range(16):
-        ang = math.radians(k * 360 / 16 + r.uniform(-8, 8))
-        rad = r.uniform(34, 88)
-        x, z, h, w = math.cos(ang) * rad, math.sin(ang) * rad, r.uniform(54, 100), r.uniform(9, 15)
-        b = 'c%d' % k
-        p.hueso(b, (x, 0, z), 'raiz', [r.uniform(-8, 8), 0, r.uniform(-8, 8)])
-        for a0, h0, h1, col in ((1.0, 0.5, 1.0, hielo2), (0.66, 0.2, 0.5, hielo), (0.34, 0.0, 0.2, claro)):
-            ww = w * a0
-            p.caja(b, [x - ww / 2, h * h0, z - ww / 2], [ww, h * (h1 - h0), ww], bisel(col, 0.25))
-        t0 = 0.3 + 0.045 * k
-        p.a.pos(b, {0: [0, 520, 0], t0: [0, 520, 0], t0 + 0.2: ([0, -4, 0], CAE), t0 + 0.3: ([0, 0, 0], REBOTE), 1.6: [0, 0, 0]})
-        p.a.scale(b, {0: [1, 1, 1], t0 + 0.2: [1, 1, 1], t0 + 0.24: [1.3, 0.8, 1.3], t0 + 0.4: ([1, 1, 1], REBOTE), 1.62: [1, 1, 1], 1.8: ([1.2, 0.3, 1.2], CAE),
-                      1.95: ([0, 0, 0], CAE)})
+    p.hueso('remolino', (0, 0, 0), 'raiz')
+    AROS = ((R, 3, 7, 300, 0), (R * 0.93, 18, 6, -360, 5), (R * 0.82, 34, 6, 420, -6), (R * 0.68, 50, 5, -500, 7), (R * 0.5, 66, 5, 580, -5), (R * 0.3, 80, 4, -680, 4),
+            (R * 0.34, 10, 5, 760, 8))
+    for n, (rad, y, alto, vel, inc) in enumerate(AROS):
+        h = 'viento%d' % n
+        p.hueso(h, (0, y, 0), 'remolino', [inc, 0, inc * 0.6])
+        cuantas = max(12, int(36 * rad / R))
+        for k in range(cuantas):
+            if k % 6 >= 4:
+                continue   # huecos: rachas sueltas, no un aro cerrado
+            ang = 360.0 / cuantas * k
+            ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+            ancho = 2 * math.pi * rad / cuantas + 0.5
+            g = 3.0 + (k % 3) * 1.0
+            p.caja(h, [ca * rad - g / 2, y + (k % 4) * 1.4, sa * rad - ancho / 2], [g, alto, ancho], liso(NIEVE if k % 2 else HIELO3), [0, -ang, 0], [ca * rad, y, sa * rad])
+        # nieve y hielo que arrastra
+        for k in range(max(4, 10 - n)):
+            ang = r.uniform(0, 6.283)
+            rr = rad * r.uniform(0.86, 1.05)
+            x, z = math.cos(ang) * rr, math.sin(ang) * rr
+            if k % 3 == 0:
+                cristal_hielo(p, h, x, y + r.uniform(-2, 8), z, r.uniform(2.5, 4), r.uniform(7, 12), r.uniform(0, 90))
+            else:
+                t = r.uniform(3, 6)
+                p.caja(h, [x - t / 2, y + r.uniform(-2, 9), z - t / 2], [t, t, t], liso(NIEVE if k % 2 else HIELO))
+        p.a.rot(h, {0: [inc, 0, inc * 0.6], 3.2: ([inc, vel * 2.4, inc * 0.6], LINEAL)})
+    # la escarcha: vetas finas que corren por el suelo desde ella hasta el borde
+    for k in range(12):
+        h = 'veta%d' % k
+        p.hueso(h, (0, 0, 0), 'raiz', [0, k * 30 + r.uniform(-8, 8), 0])
+        x, z = 0.0, -6.0
+        tramos = 8
+        for j in range(tramos):
+            largo = (R - 8) / tramos
+            nx = r.uniform(-5, 5) if j < tramos - 1 else 0.0
+            g = 2.6 - j * 0.2
+            p.caja(h, [min(x, nx) - g / 2, 0.06, z - largo], [abs(nx - x) + g, 0.4, g], liso(HIELO3))
+            p.caja(h, [nx - g / 2, 0.06, z - largo], [g, 0.4, largo], liso(NIEVE if j % 2 else HIELO))
+            if j % 2 == 1:
+                # una ramita de escarcha a un lado
+                s = 1 if (j // 2 + k) % 2 else -1
+                p.caja(h, [nx if s > 0 else nx - 7, 0.06, z - largo * 0.6], [7, 0.35, 1.2], liso(HIELO3))
+            x, z = nx, z - largo
+        p.a.scale(h, {0: ([0, 0, 0], 'step'), C - 0.4: ([1, 1, 0.04], 'step'), C + 0.05: ([1, 1, 1], SALE), 3.4: [1, 1, 1], 3.85: ([0.4, 1, 1], CAE), 3.87: ([0, 0, 0], 'step')})
+    # carámbanos que brotan de la escarcha
+    for k in range(18):
+        ang = r.uniform(0, 6.283)
+        rad = R * math.sqrt(r.uniform(0.08, 0.95))
+        h = 'caramb%d' % k
+        x, z = math.cos(ang) * rad, math.sin(ang) * rad
+        p.hueso(h, (x, 0, z), 'raiz', [r.uniform(-14, 14), 0, r.uniform(-14, 14)])
+        cristal_hielo(p, h, x, 0, z, r.uniform(3, 5.5), r.uniform(9, 20), r.uniform(0, 90))
+        t0 = C - 0.3 + rad / R * 0.35
+        p.a.scale(h, {0: ([0, 0, 0], 'step'), t0: ([0.6, 0, 0.6], 'step'), t0 + 0.12: ([1, 1.15, 1], SALE), t0 + 0.22: [1, 1, 1], 3.3: [1, 1, 1], 3.8: ([0.7, 0, 0.7], CAE),
+                      3.82: ([0, 0, 0], 'step')})
     a = p.a
-    a.scale('raiz', [2.3, 2.3, 2.3])
-    a.scale('copo', {0: [0, 1, 0], 0.4: ([1, 1, 1], REBOTE), 1.55: [1, 1, 1], 1.75: ([1.35, 1, 1.35], SALE), 1.95: ([0, 1, 0], CAE)})
-    a.rot('copo', {0: [0, 0, 0], 2.0: [0, 260, 0]})
+    a.scale('remolino', {0: [0.12, 0.3, 0.12], 0.8: ([1, 1, 1], SALE), 1.5: ([1.03, 1.06, 1.03], SUAVE), 2.2: ([1, 1, 1], SUAVE), C + 0.1: [1, 1, 1], 3.15: ([1.25, 1.5, 1.25], SALE),
+                         3.17: ([0, 0, 0], 'step')})
+    return p
+
+
+def cristal_hielo(p, hueso, x, y, z, ancho, alto, giro):
+    """Un carámbano: prisma de tres tramos que se afila."""
+    yy = y
+    for k, (a_, h_) in enumerate(((1.0, 0.5), (0.66, 0.3), (0.32, 0.2))):
+        w, t = ancho * a_, alto * h_
+        c1, c2 = (HIELO2, HIELO, HIELO3)[k], (HIELO, HIELO3, NIEVE)[k]
+        p.caja(hueso, [x - w / 2, yy, z - w / 2], [w, t + 0.2, w], lambda f, xx, yv, ww, hh, c1=c1, c2=c2: mix(c2, c1, yv / max(1, hh - 1)), [0, giro, 0], [x, yy, z])
+        yy += t
+
+
+def nivara_hielo():
+    """La prisión de hielo de un congelado: carámbanos gruesos que crecen del suelo a su alrededor dejándolo a la vista entre
+    ellos (0-0.25 s), destellan, y a los 2.3 s se hacen añicos."""
+    import random
+    p = Poder('nivara_hielo', 2.8)
+    r = random.Random(17)
+    p.hueso('raiz')
+    n = 0
+    for k in range(9):
+        ang = math.radians(k * 40 + r.uniform(-8, 8))
+        rad = r.uniform(8.5, 11)
+        x, z = math.cos(ang) * rad, math.sin(ang) * rad
+        h = 'pared%d' % k
+        # se inclinan un poco hacia dentro: lo encierran
+        p.hueso(h, (x, 0, z), 'raiz', [-9 * math.sin(ang), 0, 9 * math.cos(ang)])
+        cristal_hielo(p, h, x, 0, z, r.uniform(5, 7.5), (34, 22, 30, 18, 36, 24, 28, 20, 32)[k], r.uniform(0, 90))
+        t0 = 0.02 * k
+        p.a.scale(h, {0: [0.6, 0, 0.6], t0: [0.6, 0, 0.6], t0 + 0.14: ([1, 1.12, 1], SALE), t0 + 0.24: [1, 1, 1], 2.3: [1, 1, 1], 2.34: ([1.2, 0.7, 1.2], LINEAL),
+                      2.37: ([0, 0, 0], 'step')})
+    p.hueso('brillos', (0, 16, 0), 'raiz', brilla=True)
+    for k in range(10):
+        ang, y = r.uniform(0, 6.283), r.uniform(4, 30)
+        p.caja('brillos', [math.cos(ang) * 11.5 - 0.6, y, math.sin(ang) * 11.5 - 0.6], [1.2, 1.2, 1.2], liso(NIEVE))
+    p.a.scale('brillos', {0: [0, 0, 0], 0.25: [1, 1, 1], 0.6: [1.04, 1, 1.04], 1.0: [0, 0, 0], 1.3: [1, 1, 1], 1.7: [0, 0, 0], 2.0: [1.06, 1, 1.06], 2.3: [0, 0, 0]})
+    for k in range(14):
+        ang = math.radians(k * (360 / 14.0) + r.uniform(-10, 10))
+        h = 'trozo%d' % k
+        y0, rad0 = r.uniform(3, 30), r.uniform(7, 11)
+        x, z = math.cos(ang) * rad0, math.sin(ang) * rad0
+        t = r.uniform(2.5, 5)
+        p.hueso(h, (x, y0, z), 'raiz')
+        p.caja(h, [x - t / 2, y0 - t / 2, z - t / 2], [t, t * 1.4, t * 0.7], bisel((HIELO, HIELO2, HIELO3)[k % 3], 0.3))
+        lejos, sube = r.uniform(12, 26), r.uniform(4, 16)
+        p.a.scale(h, {0: ([0, 0, 0], 'step'), 2.34: ([1, 1, 1], 'step'), 2.6: [1, 1, 1], 2.78: [0, 0, 0]})
+        p.a.pos(h, {2.34: [0, 0, 0], 2.52: ([math.cos(ang) * lejos * 0.6, sube, math.sin(ang) * lejos * 0.6], SALE),
+                    2.76: ([math.cos(ang) * lejos, -y0, math.sin(ang) * lejos], CAE)})
+        p.a.rot(h, {2.34: [0, 0, 0], 2.76: ([r.uniform(150, 400), r.uniform(-200, 200), r.uniform(100, 300)], LINEAL)})
     return p
 
 
@@ -1365,7 +1619,7 @@ def aevum():
     return p
 
 
-PODERES = [poseidon, thor, anubis, quetzalcoatl, quetzal_rafaga, lithara, lithara_pua, zeus, hades, odin, ra, nivara, atenea, ares, hermes, hermes_aros, loki, loki_aro, hela,
+PODERES = [poseidon, thor, anubis, quetzalcoatl, quetzal_rafaga, lithara, lithara_pua, zeus, zeus_rayo, hades, odin, ra, nivara, nivara_hielo, atenea, ares, hermes, hermes_aros, loki, loki_aro, hela,
            morvek, zumbra, oor, resonna, aevum]
 
 
@@ -1422,43 +1676,47 @@ def gesto_lithara(a):
 
 
 def gesto_zeus(a):
-    """Alza los dos brazos al cielo, los sostiene mientras cae la tormenta y los baja de golpe."""
-    for brazo, s in (('right_arm', 1), ('left_arm', -1)):
-        a.rot(brazo, {0: [0, 0, 0], 0.3: ([-176, 0, 22 * s], REBOTE), 1.5: [-170, 0, 26 * s], 1.7: ([-40, 0, 6 * s], CAE), 2.0: ([0, 0, 0], SUAVE)})
-    a.rot('head', {0: [0, 0, 0], 0.3: [-34, 0, 0], 1.5: [-30, 0, 0], 1.7: [10, 0, 0], 2.0: [0, 0, 0]})
-    a.rot('body', {0: [0, 0, 0], 0.3: [-10, 0, 0], 1.5: [-8, 0, 0], 1.7: ([18, 0, 0], CAE), 2.0: [0, 0, 0]})
+    """Alza los dos brazos llamando a la nube y los sostiene; con cada tanda de rayos señala al frente; cierra los puños para el
+    rayo maestro (4.3 s)."""
+    for brazo, s_ in (('right_arm', 1), ('left_arm', -1)):
+        a.rot(brazo, {0: [0, 0, 0], 0.5: ([-170, 0, 22 * s_], SALE), 0.9: ([-176, 0, 16 * s_], SUAVE), 1.6: ([-164, 0, 26 * s_], SUAVE), 2.4: ([-176, 0, 14 * s_], SUAVE),
+                      3.2: ([-166, 0, 24 * s_], SUAVE), 4.0: ([-180, 0, 8 * s_], SUAVE), 4.32: ([-40, 0, 0], CAE), 4.7: [-36, 0, 0], 5.1: ([0, 0, 0], SUAVE)})
+    a.rot('body', {0: [0, 0, 0], 0.5: ([-8, 0, 0], SALE), 4.0: [-10, 0, 0], 4.32: ([16, 0, 0], CAE), 4.7: [14, 0, 0], 5.1: [0, 0, 0]})
+    a.rot('head', {0: [0, 0, 0], 0.5: ([-30, 0, 0], SALE), 4.0: [-28, 0, 0], 4.32: ([8, 0, 0], CAE), 5.1: [0, 0, 0]})
 
 
 def gesto_hades(a):
-    """Cruza los brazos sobre la cara y se encoge bajo el yelmo."""
-    a.rot('right_arm', {0: [0, 0, 0], 0.35: ([-118, 0, -34], SALE), 1.4: [-118, 0, -34], 1.8: ([0, 0, 0], SUAVE)})
-    a.rot('left_arm', {0: [0, 0, 0], 0.35: ([-118, 0, 34], SALE), 1.4: [-118, 0, 34], 1.8: ([0, 0, 0], SUAVE)})
-    a.rot('body', {0: [0, 0, 0], 0.42: ([22, 0, 0], CAE), 1.4: [18, 0, 0], 1.8: [0, 0, 0]})
-    a.rot('head', {0: [0, 0, 0], 0.42: [20, 0, 0], 1.4: [16, 0, 0], 1.8: [0, 0, 0]})
+    """Tiende las manos al yelmo que se forma frente a él, lo toma y se lo pone (1.0 s)."""
+    for brazo, s_ in (('right_arm', 1), ('left_arm', -1)):
+        a.rot(brazo, {0: [0, 0, 0], 0.35: ([-88, 0, -14 * s_], SALE), 0.55: [-92, 0, -16 * s_], 0.98: ([-158, 0, -22 * s_], CAE), 1.2: [-150, 0, -20 * s_], 1.6: ([0, 0, 0], SUAVE)})
+    a.rot('head', {0: [0, 0, 0], 0.35: [-6, 0, 0], 0.98: ([12, 0, 0], CAE), 1.2: [0, 0, 0]})
+    a.rot('body', {0: [0, 0, 0], 0.98: ([6, 0, 0], CAE), 1.6: [0, 0, 0]})
 
 
 def gesto_odin(a):
-    """Se tapa un ojo con la mano derecha y extiende la izquierda hacia delante."""
-    a.rot('right_arm', {0: [0, 0, 0], 0.3: ([-132, 0, -28], SALE), 1.8: [-132, 0, -28], 2.1: ([0, 0, 0], SUAVE)})
-    a.rot('left_arm', {0: [0, 0, 0], 0.4: ([-86, 0, -12], REBOTE), 1.8: [-86, 0, -12], 2.1: ([0, 0, 0], SUAVE)})
-    a.rot('head', {0: [0, 0, 0], 0.9: ([0, -24, 0], SUAVE), 1.15: ([0, 24, 0], SUAVE), 1.5: [0, 0, 0]})
+    """Se lleva la mano derecha al ojo (lo entrega) y con la izquierda señala la grieta; al lanzar la mirada (2.0 s) abre los dos brazos."""
+    a.rot('right_arm', {0: [0, 0, 0], 0.3: ([-128, -34, 0], SALE), 1.9: [-128, -34, 0], 2.06: ([-150, 0, 40], SALE), 2.7: [-140, 0, 34], 3.2: ([0, 0, 0], SUAVE)})
+    a.rot('left_arm', {0: [0, 0, 0], 0.5: ([-140, 0, -10], SALE), 1.9: [-144, 0, -8], 2.06: ([-150, 0, -40], SALE), 2.7: [-140, 0, -34], 3.2: ([0, 0, 0], SUAVE)})
+    a.rot('head', {0: [0, 0, 0], 0.4: ([-26, 0, 0], SUAVE), 2.7: [-26, 0, 0], 3.2: [0, 0, 0]})
+    a.rot('body', {0: [0, 0, 0], 0.4: [-6, 0, 0], 2.7: [-8, 0, 0], 3.2: [0, 0, 0]})
 
 
 def gesto_ra(a):
-    """Junta fuerzas con los brazos abiertos en alto y los lanza hacia delante con el rayo."""
-    for brazo, s in (('right_arm', 1), ('left_arm', -1)):
-        a.rot(brazo, {0: [0, 0, 0], 0.45: ([-150, 0, 60 * s], SALE), 0.66: [-160, 0, 66 * s], 0.76: ([-92, 0, -10 * s], CAE), 1.6: [-90, 0, -10 * s],
-                      1.95: ([0, 0, 0], SUAVE)})
-    a.rot('body', {0: [0, 0, 0], 0.66: [-14, 0, 0], 0.76: ([16, 0, 0], CAE), 1.6: [12, 0, 0], 1.95: [0, 0, 0]})
-    a.rot('head', {0: [0, 0, 0], 0.66: [-24, 0, 0], 0.76: [0, 0, 0]})
+    """Abre los brazos en cruz mientras el disco sube a su espalda; al disparar (0.9 s) los echa al frente y acompaña el barrido subiéndolos."""
+    for brazo, s_ in (('right_arm', 1), ('left_arm', -1)):
+        a.rot(brazo, {0: [0, 0, 0], 0.5: ([-20, 0, 96 * s_], SALE), 0.8: [-24, 0, 104 * s_], 0.92: ([-70, 0, 18 * s_], CAE), 2.5: ([-112, 0, 10 * s_], LINEAL), 2.8: [-108, 0, 12 * s_],
+                      3.2: ([0, 0, 0], SUAVE)})
+    a.rot('body', {0: [0, 0, 0], 0.5: [-8, 0, 0], 0.92: ([10, 0, 0], CAE), 2.5: [4, 0, 0], 3.2: [0, 0, 0]})
+    a.rot('head', {0: [0, 0, 0], 0.5: [-16, 0, 0], 0.92: ([8, 0, 0], CAE), 2.5: [-6, 0, 0], 3.2: [0, 0, 0]})
 
 
 def gesto_nivara(a):
-    """Abre los brazos del todo, echa la cabeza atrás y los cierra cuando el hielo se rompe."""
-    for brazo, s in (('right_arm', 1), ('left_arm', -1)):
-        a.rot(brazo, {0: [0, 0, 0], 0.35: ([-20, 0, 108 * s], REBOTE), 1.5: [-24, 0, 100 * s], 1.7: ([-60, 0, -20 * s], CAE), 1.95: ([0, 0, 0], SUAVE)})
-    a.rot('head', {0: [0, 0, 0], 0.35: [-30, 0, 0], 1.5: [-26, 0, 0], 1.7: [12, 0, 0], 1.95: [0, 0, 0]})
-    a.rot('body', {0: [0, 0, 0], 0.35: [-12, 0, 0], 1.5: [-10, 0, 0], 1.7: ([14, 0, 0], CAE), 1.95: [0, 0, 0]})
+    """Abre los brazos girándolos con el viento mientras el remolino crece y, al congelar (2.6 s), los cierra de golpe sobre el pecho."""
+    for brazo, s_ in (('right_arm', 1), ('left_arm', -1)):
+        a.rot(brazo, {0: [0, 0, 0], 0.5: ([-30, 0, 100 * s_], SALE), 1.1: ([-60, 0, 80 * s_], SUAVE), 1.7: ([-20, 0, 108 * s_], SUAVE), 2.3: ([-70, 0, 84 * s_], SUAVE),
+                      2.62: ([-76, 0, -26 * s_], CAE), 3.1: [-72, 0, -24 * s_], 3.5: ([0, 0, 0], SUAVE)})
+    a.rot('body', {0: [0, 0, 0], 0.5: [0, 20, 0], 1.1: [0, -20, 0], 1.7: [0, 20, 0], 2.3: [0, -14, 0], 2.62: ([8, 0, 0], CAE), 3.5: [0, 0, 0]})
+    a.rot('head', {0: [0, 0, 0], 0.5: [-14, 0, 0], 2.3: [-16, 0, 0], 2.62: ([10, 0, 0], CAE), 3.5: [0, 0, 0]})
 
 
 def gesto_atenea(a):
@@ -1543,8 +1801,8 @@ def gesto_aevum(a):
 
 
 GESTOS = {'poseidon': (gesto_poseidon, 2.4), 'thor': (gesto_thor, 2.4), 'anubis': (gesto_anubis, 3.4), 'quetzalcoatl': (gesto_quetzalcoatl, 1.3),
-          'lithara': (gesto_lithara, 1.6), 'zeus': (gesto_zeus, 2.0), 'hades': (gesto_hades, 1.8), 'odin': (gesto_odin, 2.1), 'ra': (gesto_ra, 1.95),
-          'nivara': (gesto_nivara, 1.95), 'atenea': (gesto_atenea, 1.85), 'ares': (gesto_ares, 1.8), 'hermes': (gesto_hermes, 1.15),
+          'lithara': (gesto_lithara, 1.6), 'zeus': (gesto_zeus, 5.1), 'hades': (gesto_hades, 1.6), 'odin': (gesto_odin, 3.2), 'ra': (gesto_ra, 3.2),
+          'nivara': (gesto_nivara, 3.5), 'atenea': (gesto_atenea, 1.85), 'ares': (gesto_ares, 1.8), 'hermes': (gesto_hermes, 1.15),
           'loki': (gesto_loki, 1.6), 'hela': (gesto_hela, 1.7), 'morvek': (gesto_morvek, 1.85), 'zumbra': (gesto_zumbra, 1.8), 'oor': (gesto_oor, 1.9),
           'resonna': (gesto_resonna, 1.85), 'aevum': (gesto_aevum, 1.5)}
 
