@@ -44,11 +44,24 @@ Piezas listas (todas iguales en 1.20.1 y 26.3):
   (`Pactos.subio(p, e, Stats.DAMAGE_DEALT)` y `DAMAGE_TAKEN`, en décimas de punto de vida) y `p.getLastHurtByMob()`: así curan
   Sangrel (al pegar) y devuelve daño Mirelle.
 - **Cosas que duran unos segundos en el mundo** (el doble de Mirelle): mapa `DOBLES` + `limpieza()`, que `Pactos.tick` llama cada segundo.
-- **Sonido y efecto propios del poder** (obligatorio para cada dios): una función con el nombre del dios en
-  `herramientas/sonidos.py` (lista `PODERES`; hace `sounds/poder/<dios>.ogg` por síntesis) y otra en `herramientas/efectos.py` (lista
-  `DIOSES`; hace `efectos/<dios>.json`, `_frente`, `_blanco` y `_llegada`). `Pactos.poder` los lanza solo al usarse el poder: no hay
-  que llamarlos desde el poder. Los poderes NO llevan sonidos del juego (Axelis reconoció el del Warden y pidió sonidos únicos).
-  Un efecto extra en otro punto: `fx(p, "zeus_rayo", pos)`. Después de cambiar: `python3 herramientas/sonidos.py` y `efectos.py`.
+- **El poder es una obra "a tiempo"** (así lo pidió Axelis el 10-dic, tras probar la primera versión: "en foto bonito, jugando
+  horrible"). Va en `poder/Actos.java` (una función por poder; `Dioses.java` solo la llama) y hay que sumar el dios a
+  `Poderes.A_TIEMPO`. Reglas, que no se negocian:
+  1. El daño ocurre **donde se ve** (bajo el martillo, en el frente de la ola, la púa que te toca). Nunca "en un círculo" con un
+     modelo encima. Lo que marca el área en el modelo mide lo mismo que el área en el código (`THOR_RADIO`, `JUICIO_RADIO`...).
+  2. Y **cuando se ve**: golpe, modelo, sonido y temblor en el mismo tick. Cada paso se programa con `Poderes.en(p, ticks, ...)`;
+     los ticks son los segundos de la animación × 20, y los golpes van 1 tick después.
+  3. Entrada, momento fuerte que se sostiene y salida (2.5 a 4 s). Que dé tiempo de ver qué es.
+  4. Pensar en **primera persona**: lo que pasa a los lados o detrás del jugador no lo ve quien usa el poder.
+  Los modelos son `Aparicion.poner(level, tipo, pos, giro, ticks, sigue, escala)` (hechos en `herramientas/poderes.py`; si traen
+  `ciclo` e `irse` además de `aparecer`, se encadenan solos). Sonidos: `Actos.son(level, pos, id, vol, tono)` con **grabaciones
+  de verdad** (a Axelis los fabricados le "suenan a IA"): por ahora las del propio juego, mezcladas y cada una en su momento.
+  Hechos así: Poseidón, Thor, Anubis, Quetzalcóatl, Lithara. Los otros 20 siguen con la forma vieja (`Poderes.mostrar`, sonido
+  de `sonidos.py`, efectos de `efectos.py`) hasta rehacerlos.
+- **Revisar el poder JUGANDO, no en una foto**: añadirlo a `client/VideoPoderes.java` y grabarlo en el juego con
+  `gh workflow run grabar.yml --ref core-2.0 -f mod=divine_pacts -f escenario=divine_pacts_video -f bioma=plains -f piso=grass_block
+  -f naturaleza=no -f comandos=no -f fps=20 -f tomas="<dios>_1,<dios>_3"` (primera persona y desde atrás; ~8 min). Mirar la toma
+  cuadro a cuadro (rama `tomas-divine_pacts_video-...`; `<toma>.sonidos.txt` dice qué sonó en cada cuadro) antes de entregar.
 - **Vida máxima del pacto**: `.vida(14)` al final del `new Dios(...)` (20 = normal; Hermes 14, Hela 16).
 - **Compañeros** (su equipo, o todos si nadie tiene equipo): `companeros(p, radio)`. **Mover a alguien de lugar**: con el comando
   `execute as <uuid> at @s run tp @s x y z` (ver `trueque`).

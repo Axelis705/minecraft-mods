@@ -162,7 +162,8 @@ def poseidon():
     # 0-0.6: se junta y se levanta
     a.scale('charco', {0: [1, 1, 0], 0.08: [1, 1, 0.1], 0.4: ([1, 1, 1], SALE), 0.55: [1, 1, 1], 0.72: ([0.9, 1, 0.1], CAE), 0.74: ([0, 0, 0], 'step')})
     a.pos('charco', {0: [0, 0, 30], 0.4: ([0, 0, 6], SALE), 0.72: ([0, 0, -8], CAE)})
-    a.scale('ola', {0: [1, 0, 1], 0.22: [1, 0, 1], 0.6: ([1, 1.1, 1], REBOTE), 0.8: [1, 1, 1], 2.2: [1, 1, 1], 2.45: ([1.15, 0.5, 1.5], CAE),
+    # (hasta que se levanta, escala 0 de verdad: aplastada en Y se vería como un piso de losas)
+    a.scale('ola', {0: ([0, 0, 0], 'step'), 0.24: ([1, 0.03, 1], 'step'), 0.6: ([1, 1.1, 1], REBOTE), 0.8: [1, 1, 1], 2.2: [1, 1, 1], 2.45: ([1.15, 0.5, 1.5], CAE),
                     2.75: ([1.25, 0.12, 1.9], SALE), 3.05: ([1.3, 0.02, 2], LINEAL), 3.07: ([0, 0, 0], 'step')})
     # 0.6-2.2: avanza a paso parejo (el mismo de Actos.olaPaso) y rompe un poco más allá
     a.pos('ola', {0: [0, 0, Z0], 0.6: [0, 0, Z0], 2.2: ([0, 0, Z1], LINEAL), 2.5: ([0, 0, Z1 - 10], SALE), 3.1: [0, 0, Z1 - 12]})
