@@ -1612,16 +1612,35 @@ public final class Actos {
             Combate.particulas(l, "electric_spark", mordida[0], 14, 0.25, 0.25, 0.25, 0.3);
             Fx.shakeNear(p, 6, 0.3F, 4);
         });
+        // el tirón, a paso medido: cada tick lleva justo la velocidad que falta para llegar (a un paso de quien enganchó, o al
+        // punto donde mordió), así ni se queda corto ni cae encima
+        final int viaje = Math.max(4, Math.min(22, (int) Math.ceil(largo / 1.5)));
         Poderes.en(p, vuelo + GANCHO_TIRA, () -> {
-            Vec3 dd = mordida[0].subtract(p.position());
-            // si enganchó a alguien, llega a un paso de él (no encima)
-            double lejos = Math.max(0.1, dd.length() - (t != null ? 1.5 : 0)), fuerza = Math.min(3.2, 0.9 + lejos * 0.13);
-            Vec3 n = dd.normalize();
-            Plat.push(p, n.x * fuerza, n.y * fuerza * 0.8 + 0.35, n.z * fuerza);
             p.resetFallDistance();
             Plat.efecto(p, "minecraft:slow_falling", 60, 0);
             son(l, p.position(), "minecraft:block.piston.contract", 1.4F, 1.2F);
             son(l, p.position(), "minecraft:entity.fishing_bobber.retrieve", 1.6F, 0.6F);
+        });
+        for (int k = 0; k < viaje; k++) {
+            final int faltan = viaje - k;
+            Poderes.en(p, vuelo + GANCHO_TIRA + k, () -> {
+                Vec3 meta = mordida[0].subtract(dir.scale(t != null ? 1.6 : 0.6));
+                if (t != null) {
+                    meta = new Vec3(meta.x, mordida[0].y - t.getBbHeight() * 0.5 + 0.1, meta.z);
+                }
+                Vec3 dd = meta.subtract(p.position()), v = p.getDeltaMovement();
+                Vec3 quiero = dd.scale(1.0 / faltan);
+                if (quiero.length() > 2.4) {
+                    quiero = quiero.normalize().scale(2.4);
+                }
+                // (un poco hacia arriba: entre un tick y otro la gravedad lo baja)
+                Plat.push(p, quiero.x - v.x, quiero.y + 0.08 - v.y, quiero.z - v.z);
+                p.resetFallDistance();
+            });
+        }
+        Poderes.en(p, vuelo + GANCHO_TIRA + viaje, () -> {
+            Vec3 v = p.getDeltaMovement();
+            Plat.push(p, dir.x * 0.12 - v.x, 0.1 - v.y, dir.z * 0.12 - v.z);
         });
         // la cadena se recoge conforme él avanza: los tramos que ya dejó atrás desaparecen
         for (int k = 1; k <= GANCHO_RECOGE; k++) {
