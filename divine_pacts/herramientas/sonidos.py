@@ -595,7 +595,7 @@ def guardar(x, ruta):
 # Los poderes rehechos "a tiempo" (poder/Actos.java) ya no usan un sonido fabricado: Actos toca, en cada momento de la obra,
 # grabaciones de verdad (por ahora las del propio juego). Tampoco la interfaz: a Axelis los fabricados le sonaban "a IA".
 A_TIEMPO = {'poseidon', 'thor', 'anubis', 'quetzalcoatl', 'lithara', 'zeus', 'hades', 'odin', 'ra', 'nivara', 'atenea', 'ares', 'hermes', 'loki', 'hela',
-            'morvek', 'zumbra', 'oor', 'resonna', 'aevum'}
+            'morvek', 'zumbra', 'oor', 'resonna', 'aevum', 'ferrox', 'mirelle', 'sangrel', 'nulo', 'ignar'}
 # Grabaciones libres (CC0, dominio público) de Kenney (www.kenney.nl), bajadas de GitHub el 10-dic-2026:
 #   Calinou/kenney-interface-sounds, Boyquotes/kenney-impact-sounds-for-godot, .../kenney-rpg-audio-for-godot y
 #   .../kenney-sci-fi-sounds-for-godot. No piden crédito. Aquí se pasan a mono (para que suenen "en su sitio" en el mundo) y quedan

@@ -51,6 +51,11 @@ final class VideoPoderes {
         new Poder("oor", 3.6F, 8F, 4F, "0.5 10 q", "1.9 10.6", "-6 9"),
         new Poder("resonna", 3.8F, 10F, 5.5F, "3 3", "-3 2", "0.5 5", "5 -2", "9 7"),
         new Poder("aevum", 3.6F, 9F, 5F, "2.5 2", "-2.5 1.5", "0.5 -3", "3 11"),
+        new Poder("ferrox", 3.4F, 8F, 4F, "0.5 14 q", "4 12"),
+        new Poder("mirelle", 15.0F, 8F, 4F, "2.5 7", "-2.5 8", "0.5 10"),
+        new Poder("sangrel", 3.8F, 8F, 4.5F, "0.5 6 q", "2 6.6", "-5 6"),
+        new Poder("nulo", 2.8F, 8F, 4F, "1.8 30.5", "-1.5 31", "0.5 33"),
+        new Poder("ignar", 4.2F, 10F, 5.5F, "3 3", "-3 2", "0.5 5", "4.5 -2", "8 6"),
     };
 
     private static void escenario(ClientTest.Script t) {

@@ -1,49 +1,4 @@
 {
-  "poder.ferrox": {
-    "subtitle": "divine_pacts.dios.ferrox.poder.nombre",
-    "sounds": [
-      {
-        "name": "divine_pacts:poder/ferrox",
-        "attenuation_distance": 32
-      }
-    ]
-  },
-  "poder.mirelle": {
-    "subtitle": "divine_pacts.dios.mirelle.poder.nombre",
-    "sounds": [
-      {
-        "name": "divine_pacts:poder/mirelle",
-        "attenuation_distance": 32
-      }
-    ]
-  },
-  "poder.sangrel": {
-    "subtitle": "divine_pacts.dios.sangrel.poder.nombre",
-    "sounds": [
-      {
-        "name": "divine_pacts:poder/sangrel",
-        "attenuation_distance": 32
-      }
-    ]
-  },
-  "poder.nulo": {
-    "subtitle": "divine_pacts.dios.nulo.poder.nombre",
-    "sounds": [
-      {
-        "name": "divine_pacts:poder/nulo",
-        "attenuation_distance": 32
-      }
-    ]
-  },
-  "poder.ignar": {
-    "subtitle": "divine_pacts.dios.ignar.poder.nombre",
-    "sounds": [
-      {
-        "name": "divine_pacts:poder/ignar",
-        "attenuation_distance": 32
-      }
-    ]
-  },
   "k.impact_bell_heavy": {
     "sounds": [
       {

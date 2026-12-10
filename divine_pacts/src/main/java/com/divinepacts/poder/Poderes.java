@@ -46,7 +46,8 @@ public final class Poderes {
     /** Los poderes que ya son una obra a tiempo: {@link Actos} pone sus modelos, sonidos y golpes; aquí no se les añade nada. */
     private static final Set<String> A_TIEMPO = Set.of("poseidon", "thor", "anubis", "quetzalcoatl", "lithara", "zeus", "hades", "odin", "ra", "nivara",
             "atenea", "ares", "hermes", "loki", "hela",
-            "morvek", "zumbra", "oor", "resonna", "aevum");
+            "morvek", "zumbra", "oor", "resonna", "aevum",
+            "ferrox", "mirelle", "sangrel", "nulo", "ignar");
 
     private Poderes() {
     }

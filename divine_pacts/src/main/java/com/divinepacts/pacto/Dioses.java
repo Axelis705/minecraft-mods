@@ -216,36 +216,9 @@ public final class Dioses {
         Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
     }
 
-    /** El gancho: el brazo mecánico se clava donde mira y lo jala hasta ahí. Si engancha a alguien, lo golpea y lo frena. */
+    /** El gancho: la garra vuela adonde mira tendiendo la cadena, muerde y tira de él hasta ahí (ver {@code Actos.gancho}). */
     private static boolean gancho(ServerPlayer p, int nivel) {
-        double dist = 16 + nivel * 6;
-        LivingEntity t = mirado(p, dist);
-        Vec3 destino;
-        if (t != null) {
-            destino = t.position().add(0, t.getBbHeight() * 0.5, 0);
-        } else {
-            HitResult h = p.pick(dist, 1F, false);
-            if (h.getType() == HitResult.Type.MISS) {
-                Plat.msg(p, net.minecraft.network.chat.Component.translatable("divine_pacts.sin_agarre"), true);
-                return false;
-            }
-            destino = h.getLocation();
-        }
-        Vec3 d = destino.subtract(p.position());
-        double largo = Math.max(0.1, d.length()), f = Math.min(3.2, 0.9 + largo * 0.13);
-        Vec3 n = d.scale(1 / largo);
-        Plat.push(p, n.x * f, n.y * f * 0.8 + 0.35, n.z * f);
-        p.resetFallDistance();
-        Plat.efecto(p, "minecraft:slow_falling", 60, 0);
-        if (t != null) {
-            golpe(p, t, 3F + nivel);
-            Plat.efecto(t, "minecraft:slowness", 50, 3);
-        }
-        for (int i = 1; i <= 12; i++) {
-            Combate.particulas(p.level(), "crit", p.getEyePosition().add(d.scale(i / 12.0)), 2, 0.05, 0.05, 0.05, 0);
-        }
-        Combate.particulas(p.level(), "electric_spark", destino, 16, 0.3, 0.3, 0.3, 0.2);
-        return true;
+        return com.divinepacts.poder.Actos.gancho(p, nivel);
     }
 
     // ------------------------------------------------------------------ Mirelle (espejos)
@@ -253,6 +226,8 @@ public final class Dioses {
     /** Los dobles que hay en el mundo y cuándo se rompen (hora del mundo). */
     private static final java.util.Map<net.minecraft.world.entity.Entity, Long> DOBLES = new java.util.HashMap<>();
     private static final String DOBLE = "dp_doble";
+    /** De quién es cada doble (para que al romperse corte en su nombre). */
+    private static final java.util.Map<net.minecraft.world.entity.Entity, java.util.UUID> DUENAS = new java.util.HashMap<>();
     private static final String[] PESADA = {"diamond", "netherite"};
 
     /** Cada segundo: rompe los dobles a los que se les acabó el tiempo. */
@@ -260,11 +235,14 @@ public final class Dioses {
         DOBLES.entrySet().removeIf(x -> {
             net.minecraft.world.entity.Entity d = x.getKey();
             if (d.isRemoved() || !d.isAlive()) {
+                DUENAS.remove(d);
                 return true;
             }
             if (d.level().getGameTime() >= x.getValue()) {
-                Combate.particulas(d.level(), "enchanted_hit", d.position().add(0, 1, 0), 30, 0.3, 0.8, 0.3, 0.2);
-                Combate.sonido(d.level(), d.position(), "minecraft:block.glass.break", 1F, 1.4F);
+                java.util.UUID quien = DUENAS.remove(d);
+                var s = d.level().getServer();
+                ServerPlayer duena = quien == null || s == null ? null : s.getPlayerList().getPlayer(quien);
+                com.divinepacts.poder.Actos.espejoRoto(d, duena != null && Pactos.dios(duena) == MIRELLE ? duena : null, duena == null ? 1 : Pactos.nivel(Pactos.favor(duena)));
                 d.discard();
                 return true;
             }
@@ -311,11 +289,19 @@ public final class Dioses {
         Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
     }
 
-    /** El doble: deja un doble suyo donde está (los monstruos que la seguían van por él) y se vuelve invisible y veloz unos segundos. */
+    /** El doble: un espejo se rompe y deja un doble suyo, y ella sale invisible y veloz (ver {@code Actos.doble}). */
     private static boolean doble(ServerPlayer p, int nivel) {
+        return com.divinepacts.poder.Actos.doble(p, nivel);
+    }
+
+    /**
+     * Pone el doble donde está ella: un soporte de armadura con su nombre, su armadura, lo que lleva en las manos y, si va sin
+     * casco, su cabeza. Dura 9, 11 o 13 segundos; al acabarse revienta ({@code Actos.espejoRoto}). Devuelve el doble (o null).
+     */
+    public static LivingEntity ponerDoble(ServerPlayer p, int nivel) {
         var s = Plat.server(p);
         if (s == null) {
-            return false;
+            return null;
         }
         s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "execute as " + p.getStringUUID()
                 + " at @s run summon minecraft:armor_stand ~ ~ ~ {ShowArms:1b,NoBasePlate:1b,Invulnerable:1b,Tags:[\"" + DOBLE + "\"],Rotation:[" + p.getYRot() + "f,0f]}");
@@ -328,18 +314,25 @@ public final class Dioses {
                 x.setCustomName(p.getName());
                 x.setCustomNameVisible(true);
                 DOBLES.put(x, p.level().getGameTime() + 140 + nivel * 40);
+                DUENAS.put(x, p.getUUID());
+                for (net.minecraft.world.entity.EquipmentSlot pieza : new net.minecraft.world.entity.EquipmentSlot[] {net.minecraft.world.entity.EquipmentSlot.HEAD,
+                        net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET,
+                        net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.entity.EquipmentSlot.OFFHAND}) {
+                    x.setItemSlot(pieza, p.getItemBySlot(pieza).copy());
+                }
+                if (p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).isEmpty()) {
+                    // su cabeza (con el comando: cómo se escribe el dueño de una cabeza cambió entre versiones)
+                    //#if MC >= 1.20.5
+                    //$$ String cabeza = "minecraft:player_head[minecraft:profile=\"" + p.getGameProfile().getName() + "\"]";
+                    //#else
+                    String cabeza = "minecraft:player_head{SkullOwner:\"" + p.getGameProfile().getName() + "\"}";
+                    //#endif
+                    s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(),
+                            "item replace entity " + x.getStringUUID() + " armor.head with " + cabeza);
+                }
             }
         }
-        int ticks = 80 + nivel * 40;
-        Plat.efecto(p, "minecraft:invisibility", ticks, 0);
-        Plat.efecto(p, "minecraft:speed", ticks, 0);
-        for (Mob m : p.level().getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(24), x -> x.getTarget() == p)) {
-            m.setTarget(doble);
-        }
-        Combate.particulas(p.level(), "enchanted_hit", p.position().add(0, 1, 0), 40, 0.4, 0.8, 0.4, 0.3);
-        Combate.particulas(p.level(), "end_rod", p.position().add(0, 1, 0), 14, 0.3, 0.7, 0.3, 0.05);
-        Pactos.favor(p, 0.5F);
-        return true;
+        return doble;
     }
 
     // ------------------------------------------------------------------ Sangrel (sangre)
@@ -368,32 +361,9 @@ public final class Dioses {
         Pactos.favor(p, 5F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
     }
 
-    /** El sacrificio: da 3 corazones de su vida por un golpe enorme a quien mira (a 6 bloques) o, sin nadie en la mira, a los que lo rodean. */
+    /** El sacrificio: da 3 corazones y su sangre cuaja en una lanza que cae sobre quien mira (ver {@code Actos.sacrificio}). */
     private static boolean sacrificio(ServerPlayer p, int nivel) {
-        if (p.getHealth() <= 8F && !p.isCreative()) {
-            Plat.msg(p, net.minecraft.network.chat.Component.translatable("divine_pacts.sin_vida"), true);
-            return false;
-        }
-        if (!p.isCreative()) {
-            p.setHealth(p.getHealth() - 6F);
-        }
-        LivingEntity t = mirado(p, 6);
-        List<LivingEntity> todos = new ArrayList<>();
-        if (t != null) {
-            todos.add(t);
-        } else {
-            todos.addAll(cerca(p, p.position(), 3.5));
-        }
-        for (LivingEntity x : todos) {
-            golpe(p, x, t != null ? 9F + nivel * 3F : 5F + nivel * 2F);
-            Plat.efecto(x, "minecraft:wither", 80, 0);
-            Combate.particulas(p.level(), "damage_indicator", x.position().add(0, 1, 0), 16, 0.3, 0.5, 0.3, 0.3);
-            Combate.particulas(p.level(), "falling_lava", x.position().add(0, 1.4, 0), 20, 0.4, 0.5, 0.4, 0);
-        }
-        Plat.efecto(p, "minecraft:strength", 100, 0);
-        Combate.particulas(p.level(), "crimson_spore", p.position().add(0, 1, 0), 60, 1.2, 0.8, 1.2, 0.02);
-        Fx.shakeNear(p, 8, 0.4F, 8);
-        return true;
+        return com.divinepacts.poder.Actos.sacrificio(p, nivel);
     }
 
     // ------------------------------------------------------------------ Nulo (vacío)
@@ -444,54 +414,9 @@ public final class Dioses {
         Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
     }
 
-    /** El paso del vacío: aparece donde mira (18, 24 o 30 bloques). Como avatar, golpea y ciega a los que estén donde llega. */
+    /** El paso del vacío: rasga una grieta, cruza y sale por otra donde mira; el vacío golpea a los que estén ahí (ver {@code Actos.paso}). */
     private static boolean paso(ServerPlayer p, int nivel) {
-        var s = Plat.server(p);
-        if (s == null) {
-            return false;
-        }
-        double dist = 12 + nivel * 6;
-        HitResult h = p.pick(dist, 1F, false);
-        Vec3 antes = p.position(), destino;
-        if (h instanceof net.minecraft.world.phys.BlockHitResult b && h.getType() == HitResult.Type.BLOCK) {
-            net.minecraft.core.BlockPos pos = b.getBlockPos().relative(b.getDirection());
-            destino = new Vec3(pos.getX() + 0.5, pos.getY() - (b.getDirection() == net.minecraft.core.Direction.DOWN ? 1 : 0), pos.getZ() + 0.5);
-        } else {
-            destino = p.getEyePosition().add(p.getLookAngle().scale(dist)).add(0, -1, 0);
-        }
-        // que quepa: si ahí no hay lugar prueba un bloque más arriba y luego va retrocediendo hacia él
-        Vec3 atras = p.getLookAngle().scale(-1);
-        boolean cabe = false;
-        for (int i = 0; i < 5 && !cabe; i++) {
-            for (Vec3 c : new Vec3[] {destino, destino.add(0, 1, 0)}) {
-                if (!cabe && p.level().noCollision(p.getBoundingBox().move(c.subtract(p.position())))) {
-                    destino = c;
-                    cabe = true;
-                }
-            }
-            if (!cabe) {
-                destino = destino.add(atras);
-            }
-        }
-        if (!cabe) {
-            Plat.msg(p, net.minecraft.network.chat.Component.translatable("divine_pacts.sin_paso"), true);
-            return false;
-        }
-        s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(),
-                "execute as " + p.getStringUUID() + " at @s run tp @s " + destino.x + " " + destino.y + " " + destino.z);
-        p.resetFallDistance();
-        Plat.efecto(p, "minecraft:slow_falling", 60, 0);
-        if (nivel >= 3) {
-            for (LivingEntity x : cerca(p, destino, 3)) {
-                golpe(p, x, 5F);
-                Plat.efecto(x, "minecraft:blindness", 60, 0);
-            }
-        }
-        for (Vec3 c : new Vec3[] {antes, destino}) {
-            Combate.particulas(p.level(), "reverse_portal", c.add(0, 1, 0), 50, 0.3, 0.8, 0.3, 0.06);
-            Combate.particulas(p.level(), "portal", c.add(0, 1, 0), 30, 0.3, 0.8, 0.3, 0.4);
-        }
-        return true;
+        return com.divinepacts.poder.Actos.paso(p, nivel);
     }
 
     // ------------------------------------------------------------------ Ignar (magma)
@@ -536,22 +461,9 @@ public final class Dioses {
         Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
     }
 
-    /** La erupción: el suelo estalla a su alrededor; golpea, prende y lanza por los aires a los enemigos cercanos. */
+    /** La erupción: las grietas corren desde él y el suelo estalla en chorros de lava (ver {@code Actos.erupcion}). */
     private static boolean erupcion(ServerPlayer p, int nivel) {
-        double radio = 4 + nivel * 0.7;
-        for (LivingEntity x : cerca(p, p.position(), radio)) {
-            golpe(p, x, 4F + nivel * 1.5F);
-            x.setRemainingFireTicks(120);
-            Vec3 d = x.position().subtract(p.position());
-            Vec3 n = d.lengthSqr() < 0.01 ? Vec3.ZERO : d.normalize();
-            Plat.push(x, n.x * 0.5, 0.75, n.z * 0.5);
-        }
-        Combate.particulas(p.level(), "lava", p.position().add(0, 0.3, 0), 70, radio * 0.5, 0.2, radio * 0.5, 0);
-        Combate.particulas(p.level(), "flame", p.position().add(0, 0.6, 0), 90, radio * 0.5, 0.5, radio * 0.5, 0.08);
-        Combate.particulas(p.level(), "smoke", p.position().add(0, 1.2, 0), 30, radio * 0.4, 0.8, radio * 0.4, 0.03);
-        Combate.anillo(p.level(), "flame", p.position(), radio, 40);
-        Fx.shakeNear(p, radio + 3, 0.6F, 14);
-        return true;
+        return com.divinepacts.poder.Actos.erupcion(p, nivel);
     }
 
     // ------------------------------------------------------------------ Morvek (hongos)

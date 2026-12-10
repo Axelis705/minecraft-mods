@@ -1304,7 +1304,7 @@ public final class Actos {
     // ================================================================== 18. Oor: los tentáculos
 
     /** Los tentáculos cierran en este tick, tiran en este y el del pozo de Oor aplasta en este. El pozo agarra este radio. */
-    private static final int OOR_AGARRA = 9, OOR_TIRA = 15, OOR_APLASTA = 27;
+    private static final int OOR_AGARRA = 9, OOR_TIRA = 15, OOR_ARRASTRE = 10, OOR_APLASTA = 27;
     private static final double OOR_POZO = 2.2, OOR_GOLPE = 2.6;
 
     /**
@@ -1346,15 +1346,33 @@ public final class Actos {
         });
         Poderes.en(p, OOR_TIRA, () -> {
             for (LivingEntity e : presos) {
-                Vec3 d = llegada.subtract(e.position());
-                double dist = Math.max(0.1, Math.sqrt(d.x * d.x + d.z * d.z)), fuerza = Math.min(3.2, 0.5 + dist * 0.2);
-                Plat.push(e, d.x / dist * fuerza, 0.42, d.z / dist * fuerza);
-                Combate.particulas(l, "squid_ink", e.position().add(0, 1, 0), 16, 0.4, 0.6, 0.4, 0.03);
+                Combate.particulas(l, "squid_ink", e.position().add(0, 0.8, 0), 6, 0.3, 0.4, 0.3, 0.02);
             }
             son(l, c, "minecraft:entity.fishing_bobber.retrieve", 2F, 0.5F);
             son(l, c, "minecraft:entity.generic.splash", 1.6F, 0.5F);
             Aparicion.poner(l, "oor_golpe", llegada, (float) Math.toDegrees(Math.atan2(-f.x, f.z)), 34, null);
             son(l, llegada, "divine_pacts:k.slime", 1.8F, 0.6F);
+        });
+        // el arrastre: cada tick se les da justo la velocidad que falta para llegar a los pies de Oor a tiempo (ni se quedan ni lo pasan)
+        for (int k = 0; k < OOR_ARRASTRE; k++) {
+            final int faltan = OOR_ARRASTRE - k;
+            final boolean primero = k == 0;
+            Poderes.en(p, OOR_TIRA + k, () -> {
+                for (LivingEntity e : presos) {
+                    if (!e.isAlive()) {
+                        continue;
+                    }
+                    Vec3 d = llegada.subtract(e.position()), v = e.getDeltaMovement();
+                    Plat.push(e, d.x / faltan - v.x, primero ? 0.38 - v.y : 0, d.z / faltan - v.z);
+                    e.resetFallDistance();
+                }
+            });
+        }
+        Poderes.en(p, OOR_TIRA + OOR_ARRASTRE, () -> {
+            for (LivingEntity e : presos) {
+                Vec3 v = e.getDeltaMovement();
+                Plat.push(e, -v.x, 0, -v.z);
+            }
         });
         Poderes.en(p, OOR_APLASTA, () -> {
             Set<UUID> ya = new HashSet<>();
@@ -1366,12 +1384,12 @@ public final class Actos {
                 }
                 Dioses.golpe(p, e, 2F + nivel);
                 Plat.efecto(e, "minecraft:slowness", 60 + nivel * 20, 2);
-                Combate.particulas(l, "glow_squid_ink", e.position().add(0, 1, 0), 16, 0.4, 0.6, 0.4, 0.03);
+                Combate.particulas(l, "glow_squid_ink", e.position().add(0, 0.6, 0), 8, 0.3, 0.4, 0.3, 0.02);
             }
             son(l, llegada, "divine_pacts:k.impact_soft_heavy", 2.2F, 0.5F);
             son(l, llegada, "divine_pacts:k.low_frequency_explosion", 1.6F, 1.1F);
             son(l, llegada, "minecraft:entity.generic.splash", 2F, 0.5F);
-            Combate.particulas(l, "squid_ink", llegada.add(0, 0.4, 0), 40, 1.4, 0.3, 1.4, 0.05);
+            Combate.particulas(l, "squid_ink", llegada.add(0, 0.2, 0), 10, 1.4, 0.1, 1.4, 0.02);
             Fx.shakeNear(p, 14, 0.7F, 10);
         });
         return true;
@@ -1481,9 +1499,18 @@ public final class Actos {
             Poderes.en(p, t, () -> son(l, antes, "divine_pacts:k.tick", 2F, 0.8F + (float) Math.random() * 0.1F));
         }
         // el camino desandado: un eco en cada sitio por donde pasó, del más reciente al más antiguo
-        int n = m.camino().size();
+        List<Vec3> ecos = new ArrayList<>();
+        Vec3 ultimo = antes;
+        for (Vec3 q : m.camino()) {
+            // ni amontonados ni encima de donde va a aparecer (los tendría en la cara)
+            if (q.distanceTo(ultimo) >= 0.8 && q.distanceTo(alla) >= 1.5) {
+                ecos.add(q);
+                ultimo = q;
+            }
+        }
+        int n = ecos.size();
         for (int i = 0; i < n; i++) {
-            final Vec3 q = m.camino().get(i);
+            final Vec3 q = ecos.get(i);
             Poderes.en(p, 1 + i * (RETORNO_VUELVE - 2) / Math.max(1, n), () -> Aparicion.poner(l, "aevum_eco", q, p.getYRot(), 20, null));
         }
         Poderes.en(p, RETORNO_VUELVE, () -> {
@@ -1497,10 +1524,10 @@ public final class Actos {
             Dioses.olvidar(p);
             Fx.flash(p, 0x40FFD9A0, 8);
             Aparicion.poner(l, "aevum_llegada", alla, p.getYRot(), 44, null);
-            for (Vec3 c : new Vec3[] {antes, alla}) {
-                Combate.particulas(l, "reverse_portal", c.add(0, 1, 0), 50, 0.3, 0.8, 0.3, 0.05);
-                Combate.particulas(l, "end_rod", c.add(0, 1, 0), 12, 0.3, 0.8, 0.3, 0.02);
-            }
+            // donde se fue, un remolino entero; donde llega, solo a ras de suelo (a la altura de los ojos le taparía la vista)
+            Combate.particulas(l, "reverse_portal", antes.add(0, 1, 0), 50, 0.3, 0.8, 0.3, 0.05);
+            Combate.particulas(l, "end_rod", antes.add(0, 1, 0), 12, 0.3, 0.8, 0.3, 0.02);
+            Combate.particulas(l, "reverse_portal", alla.add(0, 0.15, 0), 40, 1.6, 0.05, 1.6, 0.02);
             son(l, alla, "minecraft:entity.illusioner.mirror_move", 1.6F, 1.2F);
             son(l, alla, "divine_pacts:k.maximize", 1.8F, 0.7F);
         });
@@ -1516,6 +1543,372 @@ public final class Actos {
                 }
             }
         });
+        return true;
+    }
+
+    // ================================================================== 21. Ferrox: el gancho
+
+    /** La garra vuela a 3 bloques por tick, muerde al llegar y dos ticks después tira de él. */
+    private static final double GANCHO_PASO = 3.0;
+    private static final int GANCHO_TIRA = 2, GANCHO_RECOGE = 26;
+
+    /**
+     * Dispara la garra adonde mira (22, 28 o 34 bloques): vuela dejando la cadena tendida, <b>muerde</b> al llegar (a quien
+     * enganche lo golpea y lo frena) y dos ticks después la cadena <b>tira de él</b> hasta ahí, recogiéndose a su paso.
+     */
+    public static boolean gancho(ServerPlayer p, int nivel) {
+        double dist = 16 + nivel * 6;
+        final LivingEntity t = Dioses.mirado(p, dist);
+        Vec3 d0;
+        if (t != null) {
+            d0 = t.position().add(0, t.getBbHeight() * 0.5, 0);
+        } else {
+            var h = p.pick(dist, 1F, false);
+            if (h.getType() == net.minecraft.world.phys.HitResult.Type.MISS) {
+                Plat.msg(p, Component.translatable("divine_pacts.sin_agarre"), true);
+                return false;
+            }
+            d0 = h.getLocation();
+        }
+        final Vec3 destino = d0;
+        ServerLevel l = (ServerLevel) p.level();
+        Vec3 f = frente(p), der = new Vec3(-f.z, 0, f.x);
+        // sale de la mano derecha, un poco por delante
+        final Vec3 mano = p.position().add(0, 1.15, 0).add(der.scale(0.4)).add(f.scale(0.6));
+        final Vec3 d = destino.subtract(mano);
+        final double largo = Math.max(0.5, d.length());
+        final Vec3 dir = d.scale(1 / largo);
+        final int vuelo = Math.max(2, (int) Math.ceil(largo / GANCHO_PASO));
+        final float giro = Combate.giro(mano, destino);
+        PosesJugador.tocar(p, GESTOS, "ferrox");
+        son(l, mano, "minecraft:block.piston.extend", 1.4F, 1.3F);
+        son(l, mano, "divine_pacts:k.metal_latch", 1.8F, 0.8F);
+        final Aparicion garra = Aparicion.poner(l, "ferrox_garra", mano, giro, vuelo + 1, null);
+        final List<Aparicion> cadena = new ArrayList<>();
+        for (int k = 1; k <= vuelo; k++) {
+            final double hasta = largo * k / vuelo;
+            final boolean suena = k % 2 == 1;
+            Poderes.en(p, k, () -> {
+                Vec3 punta = mano.add(dir.scale(hasta));
+                garra.setPos(punta.x, punta.y, punta.z);
+                // la cadena se va tendiendo detrás de la garra: un tramo por bloque
+                while (cadena.size() + 1 <= hasta - 0.6) {
+                    Vec3 q = mano.add(dir.scale(cadena.size() + 0.5));
+                    cadena.add(Aparicion.poner(l, "ferrox_cadena", q, giro, vuelo + GANCHO_TIRA + GANCHO_RECOGE + 2, null));
+                }
+                if (suena) {
+                    son(l, punta, "minecraft:block.chain.place", 1.3F, 1.1F + (float) Math.random() * 0.3F);
+                }
+            });
+        }
+        final Vec3[] mordida = {destino};
+        Poderes.en(p, vuelo, () -> {
+            if (t != null && t.isAlive()) {
+                mordida[0] = t.position().add(0, t.getBbHeight() * 0.5, 0);
+                Dioses.golpe(p, t, 3F + nivel);
+                Plat.efecto(t, "minecraft:slowness", 50, 3);
+            }
+            Aparicion.poner(l, "ferrox_mordida", mordida[0], giro, 24, null);
+            son(l, mordida[0], "divine_pacts:k.impact_metal_heavy", 2F, 0.9F);
+            son(l, mordida[0], "minecraft:block.anvil.place", 0.7F, 1.5F);
+            son(l, mordida[0], "minecraft:block.chain.break", 1.6F, 0.7F);
+            Combate.particulas(l, "electric_spark", mordida[0], 14, 0.25, 0.25, 0.25, 0.3);
+            Fx.shakeNear(p, 6, 0.3F, 4);
+        });
+        Poderes.en(p, vuelo + GANCHO_TIRA, () -> {
+            Vec3 dd = mordida[0].subtract(p.position());
+            double lejos = Math.max(0.1, dd.length()), fuerza = Math.min(3.2, 0.9 + lejos * 0.13);
+            Vec3 n = dd.scale(1 / lejos);
+            Plat.push(p, n.x * fuerza, n.y * fuerza * 0.8 + 0.35, n.z * fuerza);
+            p.resetFallDistance();
+            Plat.efecto(p, "minecraft:slow_falling", 60, 0);
+            son(l, p.position(), "minecraft:block.piston.contract", 1.4F, 1.2F);
+            son(l, p.position(), "minecraft:entity.fishing_bobber.retrieve", 1.6F, 0.6F);
+        });
+        // la cadena se recoge conforme él avanza: los tramos que ya dejó atrás desaparecen
+        for (int k = 1; k <= GANCHO_RECOGE; k++) {
+            final boolean ultimo = k == GANCHO_RECOGE;
+            final boolean suena = k % 3 == 0;
+            Poderes.en(p, vuelo + GANCHO_TIRA + k, () -> {
+                double avance = p.position().add(0, 1, 0).subtract(mano).dot(dir);
+                boolean quedan = false;
+                for (int i = 0; i < cadena.size(); i++) {
+                    Aparicion a = cadena.get(i);
+                    if (a == null) {
+                        continue;
+                    }
+                    if (ultimo || i + 0.5 < avance + 1.2) {
+                        a.discard();
+                        cadena.set(i, null);
+                    } else {
+                        quedan = true;
+                    }
+                }
+                if (quedan && suena) {
+                    son(l, p.position(), "minecraft:block.chain.step", 1.2F, 1.3F);
+                }
+            });
+        }
+        return true;
+    }
+
+    // ================================================================== 22. Mirelle: el doble
+
+    /** El espejo se rompe (y nace el doble) en este tick; el doble, al acabarse, corta a este radio. */
+    private static final int ESPEJO_ROMPE = 6;
+    private static final double ESPEJO_RADIO = 3;
+
+    /**
+     * Un espejo se alza delante de ella y a los 0.3 s <b>se hace añicos</b>: en su sitio queda un doble con su cabeza y su
+     * armadura (los monstruos que la seguían van por él) y ella sale invisible y veloz. Cuando al doble se le acaba el tiempo
+     * <b>revienta en esquirlas</b> que cortan y ciegan a quien esté a 3 bloques ({@link #espejoRoto}).
+     */
+    public static boolean doble(ServerPlayer p, int nivel) {
+        if (Plat.server(p) == null) {
+            return false;
+        }
+        ServerLevel l = (ServerLevel) p.level();
+        final Vec3 o = p.position();
+        Aparicion.poner(l, "mirelle", o, p.getYRot(), 24, null);
+        PosesJugador.tocar(p, GESTOS, "mirelle");
+        son(l, o, "minecraft:block.amethyst_block.chime", 2F, 1.3F);
+        son(l, o, "minecraft:block.amethyst_block.resonate", 1.6F, 1.6F);
+        Poderes.en(p, ESPEJO_ROMPE, () -> {
+            LivingEntity doble = Dioses.ponerDoble(p, nivel);
+            int ticks = 80 + nivel * 40;
+            Plat.efecto(p, "minecraft:invisibility", ticks, 0);
+            Plat.efecto(p, "minecraft:speed", ticks, 0);
+            if (doble != null) {
+                for (Mob m : l.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(24), x -> x.getTarget() == p)) {
+                    m.setTarget(doble);
+                }
+            }
+            son(l, o, "divine_pacts:k.impact_glass_heavy", 2F, 1.1F);
+            son(l, o, "minecraft:block.glass.break", 1.6F, 1.3F);
+            son(l, o, "minecraft:entity.illusioner.mirror_move", 1.6F, 1.2F);
+            Fx.flash(p, 0x38FFFFFF, 6);
+            Pactos.favor(p, 0.5F);
+        });
+        return true;
+    }
+
+    /** El doble se rompe: esquirlas hacia todos lados; si su dueña sigue ahí, cortan (2, 3 o 4) y ciegan a los enemigos a 3 bloques. */
+    public static void espejoRoto(net.minecraft.world.entity.Entity doble, ServerPlayer duena, int nivel) {
+        if (!(doble.level() instanceof ServerLevel l)) {
+            return;
+        }
+        Vec3 c = doble.position();
+        Aparicion.poner(l, "mirelle_rota", c, doble.getYRot(), 16, null);
+        son(l, c, "divine_pacts:k.impact_glass_heavy", 2F, 0.9F);
+        son(l, c, "minecraft:block.glass.break", 1.6F, 1.1F);
+        if (duena == null) {
+            return;
+        }
+        for (LivingEntity e : enCaja(duena, c.add(0, 1, 0), ESPEJO_RADIO, 3)) {
+            if (plano(e.position(), c) <= ESPEJO_RADIO) {
+                Dioses.golpe(duena, e, 1F + nivel);
+                Plat.efecto(e, "minecraft:blindness", 50, 0);
+                Combate.particulas(l, "enchanted_hit", e.position().add(0, 1, 0), 8, 0.3, 0.5, 0.3, 0.2);
+            }
+        }
+    }
+
+    // ================================================================== 23. Sangrel: el sacrificio
+
+    /** La lanza cae en este tick (0.9 s) y su sangre alcanza este radio. */
+    private static final int LANZA_CAE = 18;
+    private static final double LANZA_RADIO = 2.5;
+
+    /**
+     * Da 3 corazones: su sangre sube y cuaja en una lanza sobre quien mira (hasta 8 bloques; lo sigue mientras se forma) o, sin
+     * nadie en la mira, 3 bloques por delante. A los 0.9 s <b>cae</b>: golpe enorme al blanco (12, 15 o 18), la mitad a los
+     * demás que estén a 2.5 bloques, y a todos los marchita. A él le da fuerza.
+     */
+    public static boolean sacrificio(ServerPlayer p, int nivel) {
+        if (p.getHealth() <= 8F && !p.isCreative()) {
+            Plat.msg(p, Component.translatable("divine_pacts.sin_vida"), true);
+            return false;
+        }
+        if (!p.isCreative()) {
+            p.setHealth(p.getHealth() - 6F);
+        }
+        ServerLevel l = (ServerLevel) p.level();
+        final LivingEntity t = Dioses.mirado(p, 8);
+        final Vec3[] c = {suelo(l, (t != null ? t.position() : p.position().add(frente(p).scale(3))).add(0, 0.5, 0))};
+        final Aparicion lanza = Aparicion.poner(l, "sangrel", c[0], Combate.giro(p.position(), c[0]), 44, null);
+        PosesJugador.tocar(p, GESTOS, "sangrel");
+        Fx.flash(p, 0x40C2143C, 10);
+        son(l, p.position(), "minecraft:entity.player.hurt", 1F, 0.7F);
+        son(l, c[0], "divine_pacts:k.slime", 1.4F, 0.6F);
+        // el corazón, cada vez más rápido
+        int latido = 0;
+        for (int tick : new int[] {0, 7, 12, 16}) {
+            final float tono = 0.9F + 0.15F * latido++;
+            Poderes.en(p, tick, () -> son(l, p.position(), "minecraft:entity.warden.heartbeat", 2.4F, tono));
+        }
+        // mientras cuaja sigue a su presa; dos ticks antes de caer queda fija (ahí es donde hay que apartarse)
+        for (int k = 1; k <= LANZA_CAE - 2 && t != null; k++) {
+            Poderes.en(p, k, () -> {
+                if (t.isAlive()) {
+                    c[0] = suelo(l, t.position().add(0, 0.5, 0));
+                    lanza.setPos(c[0].x, c[0].y, c[0].z);
+                }
+            });
+        }
+        Poderes.en(p, LANZA_CAE - 2, () -> son(l, c[0], "minecraft:item.trident.throw", 1.8F, 0.6F));
+        Poderes.en(p, LANZA_CAE, () -> {
+            float fuerte = t != null ? 9F + nivel * 3F : 5F + nivel * 2F;
+            for (LivingEntity e : enCaja(p, c[0].add(0, 1, 0), LANZA_RADIO, 3)) {
+                if (plano(e.position(), c[0]) > LANZA_RADIO) {
+                    continue;
+                }
+                Dioses.golpe(p, e, e == t || t == null ? fuerte : fuerte / 2);
+                Plat.efecto(e, "minecraft:wither", 80, 0);
+                Combate.particulas(l, "damage_indicator", e.position().add(0, 0.8, 0), 6, 0.3, 0.3, 0.3, 0.2);
+            }
+            Plat.efecto(p, "minecraft:strength", 100, 0);
+            son(l, c[0], "divine_pacts:k.impact_punch_heavy", 2.2F, 0.7F);
+            son(l, c[0], "divine_pacts:k.knife_slice", 1.8F, 0.6F);
+            son(l, c[0], "minecraft:item.trident.hit_ground", 1.8F, 0.6F);
+            son(l, c[0], "divine_pacts:k.slime", 1.6F, 0.9F);
+            Fx.shakeNear(p, 12, 0.6F, 8);
+        });
+        return true;
+    }
+
+    // ================================================================== 24. Nulo: el paso del vacío
+
+    /** Cruza la grieta en este tick (0.25 s); al salir, el vacío golpea a este radio. */
+    private static final int PASO_CRUZA = 5;
+    private static final double PASO_RADIO = 3;
+
+    /**
+     * Rasga el aire: una grieta se abre delante de él y otra donde mira (18, 24 o 30 bloques); a los 0.25 s <b>cruza</b> y sale
+     * por la otra, y el vacío que sale con él golpea (3, 4 o 5) a quien esté a 3 bloques; como avatar, además los ciega.
+     */
+    public static boolean paso(ServerPlayer p, int nivel) {
+        var s = Plat.server(p);
+        if (s == null) {
+            return false;
+        }
+        double dist = 12 + nivel * 6;
+        var h = p.pick(dist, 1F, false);
+        Vec3 d0;
+        if (h instanceof net.minecraft.world.phys.BlockHitResult b && h.getType() == net.minecraft.world.phys.HitResult.Type.BLOCK) {
+            net.minecraft.core.BlockPos pos = b.getBlockPos().relative(b.getDirection());
+            d0 = new Vec3(pos.getX() + 0.5, pos.getY() - (b.getDirection() == net.minecraft.core.Direction.DOWN ? 1 : 0), pos.getZ() + 0.5);
+        } else {
+            d0 = p.getEyePosition().add(p.getLookAngle().scale(dist)).add(0, -1, 0);
+        }
+        // que quepa: si ahí no hay lugar prueba un bloque más arriba y luego va retrocediendo hacia él
+        Vec3 atras = p.getLookAngle().scale(-1);
+        boolean cabe = false;
+        for (int i = 0; i < 5 && !cabe; i++) {
+            for (Vec3 c : new Vec3[] {d0, d0.add(0, 1, 0)}) {
+                if (!cabe && p.level().noCollision(p.getBoundingBox().move(c.subtract(p.position())))) {
+                    d0 = c;
+                    cabe = true;
+                }
+            }
+            if (!cabe) {
+                d0 = d0.add(atras);
+            }
+        }
+        if (!cabe) {
+            Plat.msg(p, Component.translatable("divine_pacts.sin_paso"), true);
+            return false;
+        }
+        final Vec3 destino = d0, antes = p.position(), f = frente(p);
+        ServerLevel l = (ServerLevel) p.level();
+        // la de entrada, delante de él; la de salida, justo detrás de donde va a aparecer (la ve abrirse a lo lejos y sale de ella)
+        Aparicion.poner(l, "nulo", antes.add(f.scale(1.3)), p.getYRot(), 16, null);
+        Aparicion.poner(l, "nulo", destino.subtract(f.scale(0.7)), p.getYRot(), 16, null);
+        PosesJugador.tocar(p, GESTOS, "nulo");
+        son(l, antes, "minecraft:entity.enderman.teleport", 1.4F, 0.5F);
+        son(l, antes, "divine_pacts:k.force_field", 1.6F, 1.6F);
+        son(l, destino, "divine_pacts:k.force_field", 1.6F, 1.4F);
+        Poderes.en(p, PASO_CRUZA, () -> {
+            s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(),
+                    "execute as " + p.getStringUUID() + " at @s run tp @s " + destino.x + " " + destino.y + " " + destino.z);
+            p.resetFallDistance();
+            Plat.efecto(p, "minecraft:slow_falling", 60, 0);
+            Fx.flash(p, 0x50C23DFF, 6);
+            Aparicion.poner(l, "nulo_llegada", suelo(l, destino.add(0, 0.5, 0)), p.getYRot(), 16, null);
+            son(l, antes, "minecraft:entity.enderman.teleport", 1.6F, 1.3F);
+            son(l, destino, "minecraft:entity.enderman.teleport", 1.6F, 0.9F);
+            son(l, destino, "divine_pacts:k.low_frequency_explosion", 1.6F, 1.5F);
+            Combate.particulas(l, "reverse_portal", antes.add(0, 1, 0), 40, 0.3, 0.8, 0.3, 0.06);
+            Combate.particulas(l, "portal", destino.add(0, 0.2, 0), 30, 1.4, 0.1, 1.4, 0.3);
+        });
+        Poderes.en(p, PASO_CRUZA + 1, () -> {
+            for (LivingEntity e : enCaja(p, destino.add(0, 1, 0), PASO_RADIO, 3)) {
+                if (plano(e.position(), destino) <= PASO_RADIO) {
+                    Dioses.golpe(p, e, 2F + nivel);
+                    Combate.empujarDesde(e, destino, 0.6, 0.25);
+                    if (nivel >= 3) {
+                        Plat.efecto(e, "minecraft:blindness", 60, 0);
+                    }
+                }
+            }
+        });
+        Poderes.en(p, PASO_CRUZA + 4, () -> son(l, antes, "minecraft:block.respawn_anchor.deplete", 1.2F, 1.6F));
+        return true;
+    }
+
+    // ================================================================== 25. Ignar: la erupción
+
+    /** El suelo estalla en este tick (0.6 s). */
+    private static final int ERUPCION_ESTALLA = 12;
+
+    /**
+     * Las grietas de lava corren por el suelo desde él (4.7, 5.4 o 6.1 bloques) mientras alza los puños; a los 0.6 s los estrella
+     * y <b>el suelo estalla</b>: chorros de lava por toda la zona y uno bajo cada enemigo (se le enciende el suelo 0.2 s antes),
+     * que sale golpeado, en llamas y por los aires.
+     */
+    public static boolean erupcion(ServerPlayer p, int nivel) {
+        ServerLevel l = (ServerLevel) p.level();
+        final double radio = 4 + nivel * 0.7;
+        final Vec3 o = suelo(l, p.position().add(0, 0.3, 0));
+        Aparicion.poner(l, "ignar", o, p.getYRot(), 52, null, (float) (radio / 6));
+        PosesJugador.tocar(p, GESTOS, "ignar");
+        son(l, o, "divine_pacts:k.low_frequency_explosion", 1.6F, 0.6F);
+        son(l, o, "minecraft:block.lava.ambient", 2F, 0.8F);
+        Fx.shakeNear(p, radio + 4, 0.2F, ERUPCION_ESTALLA);
+        for (int tick : new int[] {2, 5, 8, 10}) {
+            Poderes.en(p, tick, () -> {
+                son(l, o, "minecraft:block.lava.pop", 2F, 0.7F + (float) Math.random() * 0.3F);
+                son(l, o, "minecraft:block.basalt.break", 1.6F, 0.6F);
+            });
+        }
+        Poderes.en(p, ERUPCION_ESTALLA - 4, () -> {
+            for (LivingEntity e : enCaja(p, o.add(0, 2, 0), radio, 4)) {
+                if (plano(e.position(), o) <= radio) {
+                    Aparicion.poner(l, "ignar_geiser", suelo(l, e.position().add(0, 0.3, 0)), (float) (Math.random() * 360), 28, null);
+                }
+            }
+        });
+        Poderes.en(p, ERUPCION_ESTALLA, () -> {
+            son(l, o, "minecraft:entity.generic.explode", 1.6F, 0.7F);
+            son(l, o, "divine_pacts:k.explosion_crunch", 2.2F, 0.7F);
+            son(l, o, "minecraft:item.firecharge.use", 2F, 0.6F);
+            son(l, o, "minecraft:entity.blaze.shoot", 1.6F, 0.6F);
+            Combate.particulas(l, "lava", o.add(0, 0.2, 0), 40, radio * 0.5, 0.1, radio * 0.5, 0);
+            Combate.particulas(l, "large_smoke", o.add(0, 3.5, 0), 20, radio * 0.45, 0.6, radio * 0.45, 0.02);
+            Fx.shakeNear(p, radio + 6, 0.8F, 14);
+        });
+        Poderes.en(p, ERUPCION_ESTALLA + 1, () -> {
+            for (LivingEntity e : enCaja(p, o.add(0, 2, 0), radio, 4)) {
+                if (plano(e.position(), o) > radio) {
+                    continue;
+                }
+                Dioses.golpe(p, e, 4F + nivel * 1.5F);
+                e.setRemainingFireTicks(120);
+                Vec3 d = e.position().subtract(o);
+                Vec3 n = d.lengthSqr() < 0.01 ? Vec3.ZERO : d.normalize();
+                Plat.push(e, n.x * 0.5, 0.8, n.z * 0.5);
+            }
+        });
+        Poderes.en(p, ERUPCION_ESTALLA + 18, () -> son(l, o, "minecraft:block.lava.extinguish", 1.4F, 0.7F));
         return true;
     }
 }
