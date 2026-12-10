@@ -1,0 +1,723 @@
+[10Dec2026 22:05:15.750] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--gameDir, ., --launchTarget, forge_userdev_client, --version, MOD_DEV, --assetIndex, 34, --assetsDir, /home/runner/.minecraft/assets, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[10Dec2026 22:05:15.752] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS
+[10Dec2026 22:05:15.752] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.2.6 starting: java version 25.0.5.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[10Dec2026 22:05:15.790] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/divine_pacts-26.3/run/config/fml.toml is not correct. Correcting
+[10Dec2026 22:05:15.791] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[10Dec2026 22:05:15.791] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
+[10Dec2026 22:05:15.792] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[10Dec2026 22:05:15.792] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[10Dec2026 22:05:15.792] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[10Dec2026 22:05:15.792] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[10Dec2026 22:05:15.792] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[10Dec2026 22:05:15.792] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[10Dec2026 22:05:15.792] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[10Dec2026 22:05:15.793] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[10Dec2026 22:05:15.793] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[10Dec2026 22:05:15.793] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[10Dec2026 22:05:15.793] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[10Dec2026 22:05:15.801] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[10Dec2026 22:05:15.845] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.7/8ab114ac385e6dbdad5efafe28aba4df8120915f/mixin-0.8.7.jar!/ Service=ModLauncher Env=CLIENT
+[10Dec2026 22:05:16.478] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[10Dec2026 22:05:16.593] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forge_userdev_client' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.minecraft/assets, --assetIndex, 34, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[10Dec2026 22:05:17.909] [Datafixer Bootstrap #0/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 307 Datafixer optimizations took 338 milliseconds
+[10Dec2026 22:05:20.470] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/divine_pacts-26.3/.gradle/mavenizer/repo/net/minecraftforge/forge/26.3-66.1.5/forge-26.3-66.1.5.jar%230!/assets/.mcassetsroot' uses unexpected schema
+[10Dec2026 22:05:20.471] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/divine_pacts-26.3/.gradle/mavenizer/repo/net/minecraftforge/forge/26.3-66.1.5/forge-26.3-66.1.5.jar%230!/data/.mcassetsroot' uses unexpected schema
+[10Dec2026 22:05:20.493] [Render thread/INFO] [com.mojang.authlib.services.MinecraftServicesDiscoveryService/]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[10Dec2026 22:05:20.513] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[10Dec2026 22:05:20.632] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.4.3+4
+[10Dec2026 22:05:20.661] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App name: Minecraft
+[10Dec2026 22:05:20.661] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App version: 26.3
+[10Dec2026 22:05:20.661] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[10Dec2026 22:05:20.661] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: SDL revision: SDL-3.4.14--128-NOTFOUND
+[10Dec2026 22:05:23.439] [Render thread/ERROR] [net.minecraft.client.Minecraft/]: Failed to create backend OpenGL
+com.mojang.renderpearl.api.device.BackendCreationException: Failed to create window for OpenGL context: Couldn't find matching GLX visual
+	at TRANSFORMER/minecraft@26.3/com.mojang.renderpearl.backend.opengl.GlDevice.<init>(GlDevice.java:77) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.renderpearl.backend.opengl.GlBackend.createDevice(GlBackend.java:76) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.<init>(Minecraft.java:491) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:272) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[10Dec2026 22:05:23.464] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Enabling optional FeatureSet [EXT MultiDraw]
+[10Dec2026 22:05:23.464] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Optional FeatureSet [NV Diagnostic Checkpoint] not supported
+[10Dec2026 22:05:23.464] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Enabling optional FeatureSet [Calibrated Timestamps]
+[10Dec2026 22:05:23.464] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Enabling optional FeatureSet [Wireframe]
+[10Dec2026 22:05:23.464] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Optional FeatureSet [AMD Buffer Marker] not supported
+[10Dec2026 22:05:23.537] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics backend Vulkan, using drivers: 1.4.354 llvmpipe Mesa 26.2.4-1ubuntu1~26.04.1 (LLVM 22.1.2)
+[10Dec2026 22:05:23.538] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device: llvmpipe (LLVM 22.1.2, 256 bits) (0x10005)
+[10Dec2026 22:05:23.538] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_push_descriptor (D), VK_KHR_xlib_surface (I), VK_EXT_debug_utils (I), VK_KHR_dynamic_rendering (D)
+[10Dec2026 22:05:23.548] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: Created window using SDL video driver: x11
+[10Dec2026 22:05:23.623] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 66.1.5, for MC 26.3 with MCP 20260918.230105
+[10Dec2026 22:05:23.624] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v66.1.5 Initialized
+[10Dec2026 22:05:23.633] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Opening jdk.naming.dns/com.sun.jndi.dns to java.naming
+[10Dec2026 22:05:23.664] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: Axelis Core 2.0.0 (API 18)
+[10Dec2026 22:05:23.697] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: divine_pacts usa Axelis Core 2.0.0 (API 18)
+[10Dec2026 22:05:24.211] [Render thread/WARN] [net.minecraftforge.client.gui.overlay.ForgeLayeredDraw/]: Expected layer minecraft:crosshair was not found in stack minecraft:vanilla_root, no layer modifications have been made.
+[10Dec2026 22:05:24.304] [Download-1/INFO] [com.mojang.realmsclient.client.RealmsClient/]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[10Dec2026 22:05:24.304] [Download-1/ERROR] [com.mojang.realmsclient.client.RealmsClient/]: Failed to fetch Realms feature flags
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:622) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.fetchFeatureFlags(RealmsClient.java:177) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) [?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
+[10Dec2026 22:05:24.475] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, vanilla, mod:forge, mod:axelis_core, mod:divine_pacts
+[10Dec2026 22:05:24.499] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/divine_pacts-26.3/run/config/forge-client.toml is not correct. Correcting
+[10Dec2026 22:05:24.500] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[10Dec2026 22:05:24.501] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[10Dec2026 22:05:24.501] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[10Dec2026 22:05:24.865] [Worker-Main-3/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-17.0.01.hex, loading
+[10Dec2026 22:05:24.868] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_pua-17.0.01.hex, loading
+[10Dec2026 22:05:25.044] [Worker-Main-3/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-17.0.01.hex, loading
+[10Dec2026 22:05:25.404] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[10Dec2026 22:05:25.526] [Worker-Main-3/WARN] [net.minecraft.client.resources.model.ModelDiscovery/]: Missing block model: minecraft:builtin/entity
+[10Dec2026 22:05:25.904] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 66.1.5 Target: 66.1.11
+[10Dec2026 22:05:27.885] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:185) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.init(Library.java:66) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:112) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:103) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:120) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:43) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503) ~[?:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:75) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[10Dec2026 22:05:27.888] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[10Dec2026 22:05:27.909] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[10Dec2026 22:05:27.911] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[10Dec2026 22:05:27.912] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[10Dec2026 22:05:27.915] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[10Dec2026 22:05:27.917] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[10Dec2026 22:05:27.919] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[10Dec2026 22:05:27.970] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[10Dec2026 22:05:27.977] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[10Dec2026 22:05:27.981] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[10Dec2026 22:05:27.982] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[10Dec2026 22:05:27.982] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[10Dec2026 22:05:30.133] [Worker-Main-3/INFO] [com.axeliscore.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[10Dec2026 22:05:30.137] [Worker-Main-3/INFO] [com.axeliscore.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[10Dec2026 22:05:30.157] [Worker-Main-3/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1866 advancements
+[10Dec2026 22:05:30.480] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 26.3
+[10Dec2026 22:05:30.480] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[10Dec2026 22:05:30.742] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 0 persistent chunks...
+[10Dec2026 22:05:30.743] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[10Dec2026 22:05:30.753] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[10Dec2026 22:05:30.772] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[10Dec2026 22:05:30.782] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[10Dec2026 22:05:30.846] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[10Dec2026 22:05:32.072] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 48 chunks for player spawn...
+[10Dec2026 22:05:32.073] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[10Dec2026 22:05:32.102] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 18%
+[10Dec2026 22:05:32.252] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 58%
+[10Dec2026 22:05:32.302] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Time elapsed: 1560 ms
+[10Dec2026 22:05:32.547] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:5b419ce7] logged in with entity id 1 at (9.5, -60.0, -1.5)
+[10Dec2026 22:05:32.566] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev joined the game
+[10Dec2026 22:05:32.706] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 6, from 10
+[10Dec2026 22:05:32.712] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 5, from 0
+[10Dec2026 22:05:32.720] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[10Dec2026 22:05:32.762] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=430
+[10Dec2026 22:05:32.922] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[10Dec2026 22:05:32.963] [Render thread/WARN] [net.minecraft.client.renderer.ShaderManager/]: Requested post effect does not exist: minecraft:end_of_frame
+[10Dec2026 22:05:33.004] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[10Dec2026 22:05:33.296] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[10Dec2026 22:05:33.577] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[10Dec2026 22:05:33.616] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[10Dec2026 22:05:33.617] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[10Dec2026 22:05:33.914] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[10Dec2026 22:05:33.916] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[10Dec2026 22:05:34.009] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[10Dec2026 22:05:34.012] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[10Dec2026 22:05:34.250] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[10Dec2026 22:05:34.250] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[10Dec2026 22:05:42.821] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set Dev's game mode to Creative Mode
+[10Dec2026 22:05:42.822] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:05:42.823] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:05:42.848] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 70 entities
+[10Dec2026 22:05:42.849] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: No pact: choose a god
+[10Dec2026 22:05:42.853] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[10Dec2026 22:05:42.857] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:05:43.173] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[10Dec2026 22:05:43.174] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[10Dec2026 22:05:52.549] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_poseidon
+[10Dec2026 22:05:53.309] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: sin pacto se abre la ventana para elegir y todo cabe
+[10Dec2026 22:05:53.540] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: sin pacto la ventana no se cierra con Esc
+[10Dec2026 22:05:54.198] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_thor
+[10Dec2026 22:05:54.520] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de thor caben en la ventana
+[10Dec2026 22:05:55.203] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_anubis
+[10Dec2026 22:05:55.539] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de anubis caben en la ventana
+[10Dec2026 22:05:56.152] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_quetzalcoatl
+[10Dec2026 22:05:56.499] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de quetzalcoatl caben en la ventana
+[10Dec2026 22:05:57.185] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_lithara
+[10Dec2026 22:05:57.486] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de lithara caben en la ventana
+[10Dec2026 22:05:58.147] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_zeus
+[10Dec2026 22:05:58.463] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de zeus caben en la ventana
+[10Dec2026 22:05:59.102] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_hades
+[10Dec2026 22:05:59.443] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de hades caben en la ventana
+[10Dec2026 22:06:00.085] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_odin
+[10Dec2026 22:06:00.391] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de odin caben en la ventana
+[10Dec2026 22:06:01.049] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_ra
+[10Dec2026 22:06:01.393] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de ra caben en la ventana
+[10Dec2026 22:06:02.083] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_nivara
+[10Dec2026 22:06:02.394] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de nivara caben en la ventana
+[10Dec2026 22:06:03.053] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_atenea
+[10Dec2026 22:06:03.397] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de atenea caben en la ventana
+[10Dec2026 22:06:04.087] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_ares
+[10Dec2026 22:06:04.391] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de ares caben en la ventana
+[10Dec2026 22:06:05.064] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_hermes
+[10Dec2026 22:06:05.400] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de hermes caben en la ventana
+[10Dec2026 22:06:06.056] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_loki
+[10Dec2026 22:06:06.395] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de loki caben en la ventana
+[10Dec2026 22:06:07.054] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_hela
+[10Dec2026 22:06:07.389] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de hela caben en la ventana
+[10Dec2026 22:06:08.085] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_morvek
+[10Dec2026 22:06:08.391] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de morvek caben en la ventana
+[10Dec2026 22:06:09.043] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_zumbra
+[10Dec2026 22:06:09.345] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de zumbra caben en la ventana
+[10Dec2026 22:06:09.953] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_oor
+[10Dec2026 22:06:10.325] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de oor caben en la ventana
+[10Dec2026 22:06:10.944] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_resonna
+[10Dec2026 22:06:11.251] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de resonna caben en la ventana
+[10Dec2026 22:06:11.887] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_aevum
+[10Dec2026 22:06:12.246] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de aevum caben en la ventana
+[10Dec2026 22:06:12.941] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_ferrox
+[10Dec2026 22:06:13.248] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de ferrox caben en la ventana
+[10Dec2026 22:06:13.941] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_mirelle
+[10Dec2026 22:06:14.255] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de mirelle caben en la ventana
+[10Dec2026 22:06:14.939] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_sangrel
+[10Dec2026 22:06:15.302] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de sangrel caben en la ventana
+[10Dec2026 22:06:15.950] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_nulo
+[10Dec2026 22:06:16.302] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de nulo caben en la ventana
+[10Dec2026 22:06:16.946] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_elegir_ignar
+[10Dec2026 22:06:17.251] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas de ignar caben en la ventana
+[10Dec2026 22:06:20.242] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: sin pacto la ventana vuelve a abrirse sola
+[10Dec2026 22:06:21.109] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: un toque al botón no sella el pacto
+[10Dec2026 22:06:22.364] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_1_mantener
+[10Dec2026 22:06:23.276] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev poseidon
+[10Dec2026 22:06:24.556] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: mantener el botón dos segundos sella el pacto
+[10Dec2026 22:06:24.690] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev poseidon
+[10Dec2026 22:06:24.691] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Poseidon
+[10Dec2026 22:06:25.716] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 114 entities
+[10Dec2026 22:06:25.717] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:06:25.717] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:06:25.718] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:06:25.719] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:06:25.719] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev poseidon
+[10Dec2026 22:06:25.719] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Poseidon
+[10Dec2026 22:06:29.906] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con poseidon llega al cliente
+[10Dec2026 22:06:30.321] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_poseidon_1_devoto
+[10Dec2026 22:06:30.650] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:06:34.850] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: poseidon llega a avatar con 100 de favor
+[10Dec2026 22:06:35.284] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_poseidon_3_avatar
+[10Dec2026 22:06:36.200] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_poseidon_3_espalda
+[10Dec2026 22:06:36.580] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:06:37.530] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev poseidon
+[10Dec2026 22:06:38.011] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_poseidon_poder
+[10Dec2026 22:06:38.348] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de poseidon aparece su modelo animado
+[10Dec2026 22:06:38.448] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de poseidon se usó y dejó su espera
+[10Dec2026 22:06:39.675] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev has made the advancement [Monster Hunter]
+[10Dec2026 22:06:39.687] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 213 entities
+[10Dec2026 22:06:39.688] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has made the advancement [Monster Hunter]
+[10Dec2026 22:06:39.694] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:06:39.694] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:06:39.694] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:06:39.695] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:06:39.695] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev thor
+[10Dec2026 22:06:39.695] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Thor
+[10Dec2026 22:06:39.767] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 44 advancements
+[10Dec2026 22:06:43.862] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con thor llega al cliente
+[10Dec2026 22:06:44.312] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_thor_1_devoto
+[10Dec2026 22:06:44.651] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:06:48.903] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: thor llega a avatar con 100 de favor
+[10Dec2026 22:06:49.357] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_thor_3_avatar
+[10Dec2026 22:06:50.309] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_thor_3_espalda
+[10Dec2026 22:06:50.663] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:06:51.612] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev thor
+[10Dec2026 22:06:52.112] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_thor_poder
+[10Dec2026 22:06:52.461] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de thor aparece su modelo animado
+[10Dec2026 22:06:52.561] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de thor se usó y dejó su espera
+[10Dec2026 22:06:53.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 168 entities
+[10Dec2026 22:06:53.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:06:53.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:06:53.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:06:53.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:06:53.775] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev anubis
+[10Dec2026 22:06:53.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Anubis
+[10Dec2026 22:06:58.004] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con anubis llega al cliente
+[10Dec2026 22:06:58.404] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_anubis_1_devoto
+[10Dec2026 22:06:58.713] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:07:02.914] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: anubis llega a avatar con 100 de favor
+[10Dec2026 22:07:03.347] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_anubis_3_avatar
+[10Dec2026 22:07:04.261] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_anubis_3_espalda
+[10Dec2026 22:07:04.601] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:07:05.508] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev anubis
+[10Dec2026 22:07:05.998] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_anubis_poder
+[10Dec2026 22:07:06.313] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de anubis aparece su modelo animado
+[10Dec2026 22:07:06.413] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de anubis se usó y dejó su espera
+[10Dec2026 22:07:07.642] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 105 entities
+[10Dec2026 22:07:07.642] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:07:07.642] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:07:07.643] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:07:07.643] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:07:07.644] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev quetzalcoatl
+[10Dec2026 22:07:07.644] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Quetzalcoatl
+[10Dec2026 22:07:11.852] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con quetzalcoatl llega al cliente
+[10Dec2026 22:07:12.252] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_quetzalcoatl_1_devoto
+[10Dec2026 22:07:12.608] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:07:16.862] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: quetzalcoatl llega a avatar con 100 de favor
+[10Dec2026 22:07:17.262] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_quetzalcoatl_3_avatar
+[10Dec2026 22:07:18.211] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_quetzalcoatl_3_espalda
+[10Dec2026 22:07:18.551] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:07:19.466] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev quetzalcoatl
+[10Dec2026 22:07:19.945] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_quetzalcoatl_poder
+[10Dec2026 22:07:20.262] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de quetzalcoatl aparece su modelo animado
+[10Dec2026 22:07:20.361] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de quetzalcoatl se usó y dejó su espera
+[10Dec2026 22:07:21.593] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 145 entities
+[10Dec2026 22:07:21.593] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:07:21.593] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:07:21.594] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:07:21.594] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:07:21.595] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev lithara
+[10Dec2026 22:07:21.595] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Lithara
+[10Dec2026 22:07:25.788] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con lithara llega al cliente
+[10Dec2026 22:07:26.203] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_lithara_1_devoto
+[10Dec2026 22:07:26.509] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:07:30.732] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: lithara llega a avatar con 100 de favor
+[10Dec2026 22:07:31.132] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_lithara_3_avatar
+[10Dec2026 22:07:32.060] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_lithara_3_espalda
+[10Dec2026 22:07:32.415] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:07:33.336] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev lithara
+[10Dec2026 22:07:33.799] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_lithara_poder
+[10Dec2026 22:07:34.105] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de lithara aparece su modelo animado
+[10Dec2026 22:07:34.205] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de lithara se usó y dejó su espera
+[10Dec2026 22:07:35.466] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 134 entities
+[10Dec2026 22:07:35.466] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:07:35.466] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:07:35.466] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:07:35.467] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:07:35.467] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev zeus
+[10Dec2026 22:07:35.467] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Zeus
+[10Dec2026 22:07:39.694] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con zeus llega al cliente
+[10Dec2026 22:07:40.094] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_zeus_1_devoto
+[10Dec2026 22:07:40.412] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:07:44.662] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: zeus llega a avatar con 100 de favor
+[10Dec2026 22:07:45.104] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_zeus_3_avatar
+[10Dec2026 22:07:46.058] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_zeus_3_espalda
+[10Dec2026 22:07:46.362] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:07:47.309] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev zeus
+[10Dec2026 22:07:47.810] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_zeus_poder
+[10Dec2026 22:07:48.111] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de zeus aparece su modelo animado
+[10Dec2026 22:07:48.214] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de zeus se usó y dejó su espera
+[10Dec2026 22:07:49.443] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 81 entities
+[10Dec2026 22:07:49.443] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:07:49.443] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:07:49.443] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:07:49.444] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:07:49.444] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev hades
+[10Dec2026 22:07:49.445] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Hades
+[10Dec2026 22:07:53.701] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con hades llega al cliente
+[10Dec2026 22:07:54.101] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_hades_1_devoto
+[10Dec2026 22:07:54.459] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:07:58.685] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: hades llega a avatar con 100 de favor
+[10Dec2026 22:07:59.085] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_hades_3_avatar
+[10Dec2026 22:07:59.992] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_hades_3_espalda
+[10Dec2026 22:08:00.297] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:08:01.210] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev hades
+[10Dec2026 22:08:01.661] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_hades_poder
+[10Dec2026 22:08:01.964] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de hades aparece su modelo animado
+[10Dec2026 22:08:02.064] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de hades se usó y dejó su espera
+[10Dec2026 22:08:03.315] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 99 entities
+[10Dec2026 22:08:03.315] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:08:03.315] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:08:03.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:08:03.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:08:03.316] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev odin
+[10Dec2026 22:08:03.317] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Odin
+[10Dec2026 22:08:07.539] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con odin llega al cliente
+[10Dec2026 22:08:07.950] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_odin_1_devoto
+[10Dec2026 22:08:08.263] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:08:12.498] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: odin llega a avatar con 100 de favor
+[10Dec2026 22:08:12.898] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_odin_3_avatar
+[10Dec2026 22:08:13.804] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_odin_3_espalda
+[10Dec2026 22:08:14.107] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:08:15.060] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev odin
+[10Dec2026 22:08:15.540] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_odin_poder
+[10Dec2026 22:08:15.846] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de odin aparece su modelo animado
+[10Dec2026 22:08:15.912] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de odin se usó y dejó su espera
+[10Dec2026 22:08:17.138] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 81 entities
+[10Dec2026 22:08:17.139] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:08:17.139] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:08:17.139] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:08:17.140] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:08:17.140] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev ra
+[10Dec2026 22:08:17.140] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Ra
+[10Dec2026 22:08:21.347] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con ra llega al cliente
+[10Dec2026 22:08:21.756] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ra_1_devoto
+[10Dec2026 22:08:22.065] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:08:26.315] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: ra llega a avatar con 100 de favor
+[10Dec2026 22:08:26.748] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ra_3_avatar
+[10Dec2026 22:08:27.652] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ra_3_espalda
+[10Dec2026 22:08:28.011] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:08:28.967] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev ra
+[10Dec2026 22:08:29.461] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_ra_poder
+[10Dec2026 22:08:29.812] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de ra aparece su modelo animado
+[10Dec2026 22:08:29.914] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de ra se usó y dejó su espera
+[10Dec2026 22:08:31.135] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 67 entities
+[10Dec2026 22:08:31.135] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:08:31.136] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:08:31.136] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:08:31.136] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:08:31.137] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev nivara
+[10Dec2026 22:08:31.137] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Nivara
+[10Dec2026 22:08:35.341] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con nivara llega al cliente
+[10Dec2026 22:08:35.744] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_nivara_1_devoto
+[10Dec2026 22:08:36.114] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:08:40.339] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: nivara llega a avatar con 100 de favor
+[10Dec2026 22:08:40.753] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_nivara_3_avatar
+[10Dec2026 22:08:41.709] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_nivara_3_espalda
+[10Dec2026 22:08:42.012] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:08:42.965] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev nivara
+[10Dec2026 22:08:43.461] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_nivara_poder
+[10Dec2026 22:08:43.787] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de nivara aparece su modelo animado
+[10Dec2026 22:08:43.854] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de nivara se usó y dejó su espera
+[10Dec2026 22:08:45.104] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 89 entities
+[10Dec2026 22:08:45.104] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:08:45.105] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:08:45.105] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Target has no effects to remove
+[10Dec2026 22:08:45.105] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:08:45.105] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev atenea
+[10Dec2026 22:08:45.106] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Athena
+[10Dec2026 22:08:49.357] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con atenea llega al cliente
+[10Dec2026 22:08:49.757] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_atenea_1_devoto
+[10Dec2026 22:08:50.102] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:08:54.356] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: atenea llega a avatar con 100 de favor
+[10Dec2026 22:08:54.756] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_atenea_3_avatar
+[10Dec2026 22:08:55.700] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_atenea_3_espalda
+[10Dec2026 22:08:56.002] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:08:56.914] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev atenea
+[10Dec2026 22:08:57.388] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_atenea_poder
+[10Dec2026 22:08:57.692] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de atenea aparece su modelo animado
+[10Dec2026 22:08:57.758] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de atenea se usó y dejó su espera
+[10Dec2026 22:08:58.988] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 68 entities
+[10Dec2026 22:08:58.988] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:08:58.989] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:08:58.989] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:08:58.989] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:08:58.990] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev ares
+[10Dec2026 22:08:58.990] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Ares
+[10Dec2026 22:09:03.204] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con ares llega al cliente
+[10Dec2026 22:09:03.611] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ares_1_devoto
+[10Dec2026 22:09:03.956] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:09:08.206] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: ares llega a avatar con 100 de favor
+[10Dec2026 22:09:08.606] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ares_3_avatar
+[10Dec2026 22:09:09.552] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ares_3_espalda
+[10Dec2026 22:09:09.858] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:09:10.804] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev ares
+[10Dec2026 22:09:11.282] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_ares_poder
+[10Dec2026 22:09:11.588] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de ares aparece su modelo animado
+[10Dec2026 22:09:11.655] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de ares se usó y dejó su espera
+[10Dec2026 22:09:12.886] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 42 entities
+[10Dec2026 22:09:12.887] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:09:12.887] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:09:12.887] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:09:12.887] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:09:12.888] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev hermes
+[10Dec2026 22:09:12.888] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Hermes
+[10Dec2026 22:09:17.085] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con hermes llega al cliente
+[10Dec2026 22:09:17.498] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_hermes_1_devoto
+[10Dec2026 22:09:17.806] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:09:22.032] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: hermes llega a avatar con 100 de favor
+[10Dec2026 22:09:22.432] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_hermes_3_avatar
+[10Dec2026 22:09:23.346] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_hermes_3_espalda
+[10Dec2026 22:09:23.665] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:09:24.566] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev hermes
+[10Dec2026 22:09:25.046] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_hermes_poder
+[10Dec2026 22:09:25.351] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de hermes aparece su modelo animado
+[10Dec2026 22:09:25.458] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de hermes se usó y dejó su espera
+[10Dec2026 22:09:26.702] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 56 entities
+[10Dec2026 22:09:26.706] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:09:26.710] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:09:26.711] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:09:26.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:09:26.712] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev loki
+[10Dec2026 22:09:26.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Loki
+[10Dec2026 22:09:30.901] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con loki llega al cliente
+[10Dec2026 22:09:31.333] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_loki_1_devoto
+[10Dec2026 22:09:31.654] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:09:35.884] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: loki llega a avatar con 100 de favor
+[10Dec2026 22:09:36.304] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_loki_3_avatar
+[10Dec2026 22:09:37.209] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_loki_3_espalda
+[10Dec2026 22:09:37.550] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:09:38.501] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev loki
+[10Dec2026 22:09:38.999] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_loki_poder
+[10Dec2026 22:09:39.300] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de loki aparece su modelo animado
+[10Dec2026 22:09:39.399] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de loki se usó y dejó su espera
+[10Dec2026 22:09:40.615] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 64 entities
+[10Dec2026 22:09:40.615] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:09:40.616] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:09:40.616] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:09:40.616] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:09:40.617] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev hela
+[10Dec2026 22:09:40.617] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Hela
+[10Dec2026 22:09:44.813] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con hela llega al cliente
+[10Dec2026 22:09:45.213] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_hela_1_devoto
+[10Dec2026 22:09:45.549] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:09:49.781] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: hela llega a avatar con 100 de favor
+[10Dec2026 22:09:50.195] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_hela_3_avatar
+[10Dec2026 22:09:51.113] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_hela_3_espalda
+[10Dec2026 22:09:51.451] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:09:52.364] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev hela
+[10Dec2026 22:09:52.862] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_hela_poder
+[10Dec2026 22:09:53.211] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de hela aparece su modelo animado
+[10Dec2026 22:09:53.311] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de hela se usó y dejó su espera
+[10Dec2026 22:09:54.563] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 45 entities
+[10Dec2026 22:09:54.563] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:09:54.563] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:09:54.564] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Target has no effects to remove
+[10Dec2026 22:09:54.564] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:09:54.564] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev morvek
+[10Dec2026 22:09:54.564] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Morvek
+[10Dec2026 22:09:58.801] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con morvek llega al cliente
+[10Dec2026 22:09:59.235] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_morvek_1_devoto
+[10Dec2026 22:09:59.550] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:10:03.783] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: morvek llega a avatar con 100 de favor
+[10Dec2026 22:10:04.250] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_morvek_3_avatar
+[10Dec2026 22:10:05.157] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_morvek_3_espalda
+[10Dec2026 22:10:05.462] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:10:06.385] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev morvek
+[10Dec2026 22:10:06.861] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_morvek_poder
+[10Dec2026 22:10:07.198] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de morvek aparece su modelo animado
+[10Dec2026 22:10:07.298] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de morvek se usó y dejó su espera
+[10Dec2026 22:10:08.511] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 71 entities
+[10Dec2026 22:10:08.511] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:10:08.511] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:10:08.512] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:10:08.513] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:10:08.513] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev zumbra
+[10Dec2026 22:10:08.513] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Zumbra
+[10Dec2026 22:10:12.750] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con zumbra llega al cliente
+[10Dec2026 22:10:13.155] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_zumbra_1_devoto
+[10Dec2026 22:10:13.458] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:10:17.659] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: zumbra llega a avatar con 100 de favor
+[10Dec2026 22:10:18.059] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_zumbra_3_avatar
+[10Dec2026 22:10:18.986] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_zumbra_3_espalda
+[10Dec2026 22:10:19.296] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:10:20.197] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev zumbra
+[10Dec2026 22:10:20.645] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_zumbra_poder
+[10Dec2026 22:10:20.950] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de zumbra aparece su modelo animado
+[10Dec2026 22:10:21.050] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de zumbra se usó y dejó su espera
+[10Dec2026 22:10:22.302] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 60 entities
+[10Dec2026 22:10:22.302] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:10:22.302] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:10:22.303] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Target has no effects to remove
+[10Dec2026 22:10:22.303] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:10:22.304] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev oor
+[10Dec2026 22:10:22.304] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Oor
+[10Dec2026 22:10:26.578] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con oor llega al cliente
+[10Dec2026 22:10:27.011] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_oor_1_devoto
+[10Dec2026 22:10:27.314] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:10:31.553] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: oor llega a avatar con 100 de favor
+[10Dec2026 22:10:31.963] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_oor_3_avatar
+[10Dec2026 22:10:32.909] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_oor_3_espalda
+[10Dec2026 22:10:33.212] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:10:34.161] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev oor
+[10Dec2026 22:10:34.658] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_oor_poder
+[10Dec2026 22:10:34.976] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de oor aparece su modelo animado
+[10Dec2026 22:10:35.042] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de oor se usó y dejó su espera
+[10Dec2026 22:10:36.263] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 45 entities
+[10Dec2026 22:10:36.263] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:10:36.264] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:10:36.264] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:10:36.265] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:10:36.265] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev resonna
+[10Dec2026 22:10:36.265] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Resonna
+[10Dec2026 22:10:40.462] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con resonna llega al cliente
+[10Dec2026 22:10:40.862] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_resonna_1_devoto
+[10Dec2026 22:10:41.162] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:10:45.386] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: resonna llega a avatar con 100 de favor
+[10Dec2026 22:10:45.802] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_resonna_3_avatar
+[10Dec2026 22:10:46.759] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_resonna_3_espalda
+[10Dec2026 22:10:47.061] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:10:48.013] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev resonna
+[10Dec2026 22:10:48.461] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_resonna_poder
+[10Dec2026 22:10:48.806] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de resonna aparece su modelo animado
+[10Dec2026 22:10:48.906] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de resonna se usó y dejó su espera
+[10Dec2026 22:10:50.153] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 64 entities
+[10Dec2026 22:10:50.154] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:10:50.154] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:10:50.154] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Target has no effects to remove
+[10Dec2026 22:10:50.154] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:10:50.155] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev aevum
+[10Dec2026 22:10:50.155] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Aevum
+[10Dec2026 22:10:54.411] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con aevum llega al cliente
+[10Dec2026 22:10:54.811] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_aevum_1_devoto
+[10Dec2026 22:10:55.151] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:10:59.412] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: aevum llega a avatar con 100 de favor
+[10Dec2026 22:10:59.812] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_aevum_3_avatar
+[10Dec2026 22:11:00.761] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_aevum_3_espalda
+[10Dec2026 22:11:01.066] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:11:02.019] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev aevum
+[10Dec2026 22:11:02.491] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_aevum_poder
+[10Dec2026 22:11:02.802] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de aevum aparece su modelo animado
+[10Dec2026 22:11:02.902] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de aevum se usó y dejó su espera
+[10Dec2026 22:11:04.113] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 43 entities
+[10Dec2026 22:11:04.113] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:11:04.113] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:11:04.114] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:11:04.115] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:11:04.115] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev ferrox
+[10Dec2026 22:11:04.115] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Ferrox
+[10Dec2026 22:11:08.342] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con ferrox llega al cliente
+[10Dec2026 22:11:08.760] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ferrox_1_devoto
+[10Dec2026 22:11:09.062] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:11:13.261] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: ferrox llega a avatar con 100 de favor
+[10Dec2026 22:11:13.661] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ferrox_3_avatar
+[10Dec2026 22:11:14.562] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ferrox_3_espalda
+[10Dec2026 22:11:14.919] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:11:15.855] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev ferrox
+[10Dec2026 22:11:16.306] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_ferrox_poder
+[10Dec2026 22:11:16.648] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de ferrox aparece su modelo animado
+[10Dec2026 22:11:16.748] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de ferrox se usó y dejó su espera
+[10Dec2026 22:11:17.961] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 22 entities
+[10Dec2026 22:11:17.961] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:11:17.961] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:11:17.962] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:11:17.962] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:11:17.963] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev mirelle
+[10Dec2026 22:11:17.963] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Mirelle
+[10Dec2026 22:11:22.202] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con mirelle llega al cliente
+[10Dec2026 22:11:22.613] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_mirelle_1_devoto
+[10Dec2026 22:11:22.914] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:11:27.141] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: mirelle llega a avatar con 100 de favor
+[10Dec2026 22:11:27.560] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_mirelle_3_avatar
+[10Dec2026 22:11:28.568] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_mirelle_3_espalda
+[10Dec2026 22:11:28.904] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:11:29.854] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev mirelle
+[10Dec2026 22:11:30.302] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_mirelle_poder
+[10Dec2026 22:11:30.618] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de mirelle aparece su modelo animado
+[10Dec2026 22:11:30.683] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de mirelle se usó y dejó su espera
+[10Dec2026 22:11:31.903] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 42 entities
+[10Dec2026 22:11:31.903] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:11:31.903] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:11:31.904] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:11:31.904] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:11:31.905] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev sangrel
+[10Dec2026 22:11:31.905] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Sangrel
+[10Dec2026 22:11:36.134] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con sangrel llega al cliente
+[10Dec2026 22:11:36.534] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_sangrel_1_devoto
+[10Dec2026 22:11:36.838] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:11:41.062] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: sangrel llega a avatar con 100 de favor
+[10Dec2026 22:11:41.511] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_sangrel_3_avatar
+[10Dec2026 22:11:42.505] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_sangrel_3_espalda
+[10Dec2026 22:11:42.807] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:11:43.750] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev sangrel
+[10Dec2026 22:11:44.248] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_sangrel_poder
+[10Dec2026 22:11:44.562] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de sangrel aparece su modelo animado
+[10Dec2026 22:11:44.662] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de sangrel se usó y dejó su espera
+[10Dec2026 22:11:45.909] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 34 entities
+[10Dec2026 22:11:45.910] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:11:45.910] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:11:45.910] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:11:45.911] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:11:45.911] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev nulo
+[10Dec2026 22:11:45.911] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Nulo
+[10Dec2026 22:11:50.151] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con nulo llega al cliente
+[10Dec2026 22:11:50.551] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_nulo_1_devoto
+[10Dec2026 22:11:50.902] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:11:55.132] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: nulo llega a avatar con 100 de favor
+[10Dec2026 22:11:55.532] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_nulo_3_avatar
+[10Dec2026 22:11:56.504] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_nulo_3_espalda
+[10Dec2026 22:11:56.814] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:11:57.736] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev nulo
+[10Dec2026 22:11:58.203] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_nulo_poder
+[10Dec2026 22:11:58.510] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de nulo aparece su modelo animado
+[10Dec2026 22:11:58.610] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de nulo se usó y dejó su espera
+[10Dec2026 22:11:59.865] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 58 entities
+[10Dec2026 22:11:59.865] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[10Dec2026 22:11:59.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[10Dec2026 22:11:59.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed every effect from Dev
+[10Dec2026 22:11:59.867] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[10Dec2026 22:11:59.868] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PACTO Dev ignar
+[10Dec2026 22:11:59.868] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Pact with Ignar
+[10Dec2026 22:12:04.094] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con ignar llega al cliente
+[10Dec2026 22:12:04.514] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ignar_1_devoto
+[10Dec2026 22:12:04.852] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Favor: 100 of 100
+[10Dec2026 22:12:09.057] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: ignar llega a avatar con 100 de favor
+[10Dec2026 22:12:09.457] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ignar_3_avatar
+[10Dec2026 22:12:10.384] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ignar_3_espalda
+[10Dec2026 22:12:10.693] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Husk
+[10Dec2026 22:12:11.595] [Server thread/INFO] [com.divinepacts.DivinePacts/]: DP_PODER Dev ignar
+[10Dec2026 22:12:12.047] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_ignar_poder
+[10Dec2026 22:12:12.350] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de ignar aparece su modelo animado
+[10Dec2026 22:12:12.450] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de ignar se usó y dejó su espera
+[10Dec2026 22:12:13.665] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 80 entities
+[10Dec2026 22:12:13.667] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev has made the advancement [Suit Up]
+[10Dec2026 22:12:13.671] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Iron Helmet]
+[10Dec2026 22:12:13.672] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Iron Chestplate]
+[10Dec2026 22:12:13.696] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has made the advancement [Suit Up]
+[10Dec2026 22:12:13.791] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 52 advancements
+[10Dec2026 22:12:15.092] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_con_armadura
+[10Dec2026 22:12:15.404] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed 4 item(s) from player Dev
+[10Dec2026 22:12:17.264] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_4_mi_pacto
+[10Dec2026 22:12:17.603] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: con pacto la ventana sí se cierra con Esc
+[10Dec2026 22:12:17.708] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set Dev's game mode to Survival Mode
+[10Dec2026 22:12:17.737] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[10Dec2026 22:12:17.804] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[10Dec2026 22:12:19.311] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_5_inventario
+[10Dec2026 22:12:19.613] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el inventario trae el botón del pacto
+[10Dec2026 22:12:20.642] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_5_boton_abre
+[10Dec2026 22:12:20.948] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el botón del inventario abre la ventana del pacto
+[10Dec2026 22:12:21.049] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 41 entities
+[10Dec2026 22:12:21.358] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=130 fallos=0
+[10Dec2026 22:12:21.391] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[10Dec2026 22:12:21.405] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[10Dec2026 22:12:21.407] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[10Dec2026 22:12:21.416] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[10Dec2026 22:12:21.416] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev left the game
+[10Dec2026 22:12:21.433] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[10Dec2026 22:12:21.433] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[10Dec2026 22:12:21.606] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[10Dec2026 22:12:21.912] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[10Dec2026 22:12:21.916] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
