@@ -1,0 +1,5 @@
+hermes_1 48 cuadros a 20 fps 5.0M
+ignar_1 84 cuadros a 20 fps 4.8M
+ignar_3 84 cuadros a 20 fps 11M
+oor_1 72 cuadros a 20 fps 2.3M
+quetzalcoatl_1 130 cuadros a 20 fps 6.8M
