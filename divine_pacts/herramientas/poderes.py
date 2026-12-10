@@ -1209,11 +1209,12 @@ def atenea():
     p.hueso('gorgona', (0, EY, EZ), 'escudo', brilla=True)
     for cara in (EZ - 3.9, EZ + 3.3):
         for sx in (-1, 1):
-            p.caja('gorgona', [sx * 5 - 2, EY + 2, cara], [4, 3, 0.6], liso(verde))
+            p.caja('gorgona', [sx * 5 - 2.5, EY + 2, cara], [5, 2.4, 0.6], liso(verde), [0, 0, sx * 16], [sx * 5, EY + 3, cara + 0.3])
             p.caja('gorgona', [sx * 5 - 0.8, EY + 2.6, cara - 0.1 if cara < EZ else cara + 0.1], [1.6, 1.8, 0.6], liso((20, 40, 30)))
-        p.caja('gorgona', [-4.5, EY - 6, cara], [9, 2, 0.6], liso(blanco))
-        for k in range(4):
-            p.caja('gorgona', [-4 + k * 2.4, EY - 7.6, cara], [1, 1.6, 0.6], liso(blanco))
+        # la boca abierta con dos colmillos
+        p.caja('gorgona', [-3.5, EY - 8, cara], [7, 3, 0.6], liso((20, 40, 30)))
+        for sx in (-1, 1):
+            p.caja('gorgona', [sx * 2.4 - 0.6, EY - 8, cara - 0.1 if cara < EZ else cara + 0.1], [1.2, 2.4, 0.6], liso(blanco))
         # las serpientes del pelo
         for k in range(7):
             ang = math.radians(20 + k * 23.3)
@@ -1234,9 +1235,11 @@ def atenea():
         largo = 22 if k % 2 == 0 else 14
         p.caja('golpe', [-1.4, 0.2, EZ - largo], [2.8, 1.6, largo], liso(blanco if k % 2 == 0 else luz), [0, k * 36, 0], [0, 0.2, EZ])
     a = p.a
-    a.scale('escudo', {0: [0, 0, 0], 0.12: ([1, 1, 1], REBOTE), T: [1, 1, 1], T + 0.05: [1.25, 0.8, 1.25], T + 0.25: ([1, 1, 1], REBOTE), 3.4: [1, 1, 1], 3.85: ([0, 0, 0], CAE)})
-    a.pos('escudo', {0: [0, 230, 0], 0.12: [0, 230, 0], T: ([0, 0, 0], CAE), 4.0: [0, 0, 0]})
-    a.rot('escudo', {0: [0, 720, 0], 0.12: [0, 720, 0], T: ([0, 0, 0], LINEAL), T + 0.3: ([-8, 0, 0], SUAVE), 3.4: [-8, 0, 0]})
+    # tras clavarse se deshace en la cúpula: de pie le taparía la vista a quien la invocó
+    a.scale('escudo', {0: [0, 0, 0], 0.12: ([1, 1, 1], REBOTE), T: [1, 1, 1], T + 0.05: [1.25, 0.8, 1.25], T + 0.25: ([1, 1, 1], REBOTE), T + 0.45: [1.05, 1.05, 1.05],
+                       T + 0.75: ([2.2, 2.2, 0], CAE), T + 0.77: ([0, 0, 0], 'step')})
+    a.pos('escudo', {0: [0, 230, 0], 0.12: [0, 230, 0], T: ([0, 0, 0], CAE), T + 0.45: [0, 0, 0], T + 0.75: ([0, 30, 0], SALE)})
+    a.rot('escudo', {0: [0, 720, 0], 0.12: [0, 720, 0], T: ([0, 0, 0], LINEAL), T + 0.3: ([-8, 0, 0], SUAVE), T + 0.75: [-8, 0, 0]})
     a.scale('gorgona', {0: [1, 1, 1], T: [1, 1, 1], T + 0.1: [1.3, 1.3, 1], 1.2: ([1, 1, 1], SUAVE), 2.0: ([1.2, 1.2, 1], SUAVE), 2.8: ([1, 1, 1], SUAVE)})
     a.scale('golpe', {0: ([0, 0, 0], 'step'), T: ([0.4, 1, 0.4], 'step'), T + 0.14: ([1.4, 1.6, 1.4], SALE), T + 0.3: ([1.8, 0.2, 1.8], LINEAL), T + 0.32: ([0, 0, 0], 'step')})
     # se abre a paso parejo (el mismo de Actos.egida: 8 ticks), late y se deshace
@@ -1309,7 +1312,7 @@ def ares_armas():
     a 2.2 bloques mientras dura la furia ("ciclo") y se desvanecen ("irse"). Cortan a quien esté a su alcance (Actos.ARMAS_RADIO)."""
     p = Poder('ares_armas', 0.5)
     acero, filo, madera = (168, 176, 190), (255, 150, 90), (104, 66, 40)
-    X = 35.0
+    X = 30.0   # x G (1.45) = 2.7 bloques: lo que cortan (Actos.ARMAS_RADIO)
     p.hueso('raiz')
     p.hueso('orbita', (0, 16, 0), 'raiz')
     nombres = []
@@ -1332,12 +1335,15 @@ def ares_armas():
             pico(p, h + '_filo', X, 30, 0, 4.4, 12, filo, filo, (255, 240, 200))
         nombres.append(h)
     ciclo, irse = p.clip('ciclo', 1.6, loop=True), p.clip('irse', 0.5)
-    G = 1.5
-    p.a.scale('orbita', {0: [0, 0, 0], 0.3: ([1, 1, 1], REBOTE), 0.5: [1, 1, 1]})
+    G = 1.0
+    p.a.scale('orbita', {0: [0, 0, 0], 0.3: ([1.45, 1.15, 1.45], REBOTE), 0.5: [1.45, 1.15, 1.45]})
     p.a.rot('orbita', {0: [0, -200, 0], 0.5: ([0, 0, 0], SALE)})
     ciclo.rot('orbita', {0: [0, 0, 0], 1.6: ([0, 360, 0], LINEAL)})
-    ciclo.pos('orbita', {0: [0, 0, 0], 0.8: ([0, 3, 0], SUAVE), 1.6: ([0, 0, 0], SUAVE)})
-    irse.scale('orbita', {0: [1, 1, 1], 0.45: ([0, 0, 0], CAE), 0.5: [0, 0, 0]})
+    ciclo.pos('orbita', {0: [0, -6, 0], 0.8: ([0, -3, 0], SUAVE), 1.6: ([0, -6, 0], SUAVE)})
+    ciclo.scale('orbita', [1.45, 1.15, 1.45])
+    p.a.pos('orbita', {0: [0, 0, 0], 0.5: ([0, -6, 0], SALE)})
+    irse.pos('orbita', [0, -6, 0])
+    irse.scale('orbita', {0: [1.45, 1.15, 1.45], 0.45: ([0, 0, 0], CAE), 0.5: [0, 0, 0]})
     irse.rot('orbita', {0: [0, 0, 0], 0.5: ([0, 160, 0], CAE)})
     for k, h in enumerate(nombres):
         for an in (p.a, ciclo, irse):
@@ -1530,7 +1536,7 @@ def hela():
     p.hueso('guadana', (0, 0, 0), 'raiz')
     # el mango: del centro hacia el frente (-z), a la altura del pecho
     Y = 20.0
-    p.caja('guadana', [-1.5, Y - 1.5, -R + 4], [3, 3, R - 10], lambda f, x, y, w, h: hueso2 if (y // 4 if f in ('top', 'bottom') else x // 4) % 2 else hueso_c)
+    p.caja('guadana', [-1.5, Y - 1.5, -R + 4], [3, 3, R - 24], lambda f, x, y, w, h: hueso2 if (y // 4 if f in ('top', 'bottom') else x // 4) % 2 else hueso_c)
     p.caja('guadana', [-2.5, Y - 2.5, -R + 2], [5, 5, 5], metal(acero, 0.3))
     # la hoja: sale de la punta hacia su derecha (-x: hacia donde gira) y se curva hacia dentro
     p.hueso('filo', (0, Y, -R), 'guadana', brilla=True)
