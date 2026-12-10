@@ -1,49 +1,4 @@
 {
-  "poder.poseidon": {
-    "subtitle": "divine_pacts.dios.poseidon.poder.nombre",
-    "sounds": [
-      {
-        "name": "divine_pacts:poder/poseidon",
-        "attenuation_distance": 32
-      }
-    ]
-  },
-  "poder.thor": {
-    "subtitle": "divine_pacts.dios.thor.poder.nombre",
-    "sounds": [
-      {
-        "name": "divine_pacts:poder/thor",
-        "attenuation_distance": 32
-      }
-    ]
-  },
-  "poder.anubis": {
-    "subtitle": "divine_pacts.dios.anubis.poder.nombre",
-    "sounds": [
-      {
-        "name": "divine_pacts:poder/anubis",
-        "attenuation_distance": 32
-      }
-    ]
-  },
-  "poder.quetzalcoatl": {
-    "subtitle": "divine_pacts.dios.quetzalcoatl.poder.nombre",
-    "sounds": [
-      {
-        "name": "divine_pacts:poder/quetzalcoatl",
-        "attenuation_distance": 32
-      }
-    ]
-  },
-  "poder.lithara": {
-    "subtitle": "divine_pacts.dios.lithara.poder.nombre",
-    "sounds": [
-      {
-        "name": "divine_pacts:poder/lithara",
-        "attenuation_distance": 32
-      }
-    ]
-  },
   "poder.zeus": {
     "subtitle": "divine_pacts.dios.zeus.poder.nombre",
     "sounds": [
@@ -224,44 +179,84 @@
       }
     ]
   },
-  "ui.pacto": {
+  "ui.abrir": {
     "sounds": [
-      "divine_pacts:ui/pacto"
-    ]
-  },
-  "ui.nivel": {
-    "sounds": [
-      "divine_pacts:ui/nivel"
-    ]
-  },
-  "ui.baja": {
-    "sounds": [
-      "divine_pacts:ui/baja"
-    ]
-  },
-  "ui.listo": {
-    "sounds": [
-      "divine_pacts:ui/listo"
-    ]
-  },
-  "ui.no": {
-    "sounds": [
-      "divine_pacts:ui/no"
+      {
+        "name": "minecraft:block.enchantment_table.use",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.0
+      }
     ]
   },
   "ui.pasar": {
     "sounds": [
-      "divine_pacts:ui/pasar"
-    ]
-  },
-  "ui.abrir": {
-    "sounds": [
-      "divine_pacts:ui/abrir"
+      {
+        "name": "minecraft:item.book.page_turn",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 1.0
+      }
     ]
   },
   "ui.azar": {
     "sounds": [
-      "divine_pacts:ui/azar"
+      {
+        "name": "minecraft:block.wooden_button.click_on",
+        "type": "event",
+        "volume": 0.7,
+        "pitch": 1.3
+      }
+    ]
+  },
+  "ui.listo": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.experience_orb.pickup",
+        "type": "event",
+        "volume": 0.6,
+        "pitch": 0.6
+      }
+    ]
+  },
+  "ui.pacto": {
+    "sounds": [
+      {
+        "name": "minecraft:block.end_portal.spawn",
+        "type": "event",
+        "volume": 0.55,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "ui.nivel": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.levelup",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "ui.baja": {
+    "sounds": [
+      {
+        "name": "minecraft:block.beacon.deactivate",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "ui.no": {
+    "sounds": [
+      {
+        "name": "minecraft:block.dispenser.fail",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 0.7
+      }
     ]
   }
 }

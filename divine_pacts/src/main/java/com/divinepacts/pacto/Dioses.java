@@ -32,7 +32,7 @@ public final class Dioses {
             Dioses::poseidon, Dioses::ola));
     public static final Dios THOR = nuevo(new Dios("thor", 0xF2D34E, "minecraft:lightning_rod", 30, "", Dioses::thor, Dioses::trueno));
     public static final Dios ANUBIS = nuevo(new Dios("anubis", 0xD9A441, "minecraft:skeleton_skull", 30, "", Dioses::anubis, Dioses::juicio));
-    public static final Dios QUETZALCOATL = nuevo(new Dios("quetzalcoatl", 0x3FD68A, "minecraft:feather", 20, "", Dioses::quetzalcoatl,
+    public static final Dios QUETZALCOATL = nuevo(new Dios("quetzalcoatl", 0x3FD68A, "minecraft:feather", 32, "", Dioses::quetzalcoatl,
             Dioses::vuelo));
     public static final Dios LITHARA = nuevo(new Dios("lithara", 0xB98CFF, "minecraft:amethyst_cluster", 25, "", Dioses::lithara,
             Dioses::puas));
@@ -114,7 +114,7 @@ public final class Dioses {
         }
     }
 
-    static LivingEntity mirado(ServerPlayer p, double dist) {
+    public static LivingEntity mirado(ServerPlayer p, double dist) {
         Vec3 ojo = p.getEyePosition(), mira = p.getLookAngle(), fin = ojo.add(mira.scale(dist));
         HitResult pared = p.pick(dist, 1F, false);
         if (pared.getType() != HitResult.Type.MISS) {
@@ -138,12 +138,12 @@ public final class Dioses {
     }
 
     /** Los enemigos a {@code radio} bloques de un punto. */
-    private static List<LivingEntity> cerca(ServerPlayer p, Vec3 c, double radio) {
+    public static List<LivingEntity> cerca(ServerPlayer p, Vec3 c, double radio) {
         return p.level().getEntitiesOfClass(LivingEntity.class, new AABB(c.x - radio, c.y - radio, c.z - radio, c.x + radio, c.y + radio, c.z + radio),
                 e -> e != p && e.distanceToSqr(c) <= radio * radio && Combate.blanco(p, e));
     }
 
-    private static void golpe(ServerPlayer p, LivingEntity e, float dano) {
+    public static void golpe(ServerPlayer p, LivingEntity e, float dano) {
         Plat.sinInvulnerable(e);
         Plat.hurt(e, Combate.fuente(p.level(), p), dano);
     }
@@ -189,7 +189,7 @@ public final class Dioses {
     }
 
     /** ¿Es alguien con quien pelea? Un monstruo, algo que lo persigue o con quien acaba de cambiar golpes (para las auras). */
-    private static boolean hostil(ServerPlayer p, LivingEntity x) {
+    public static boolean hostil(ServerPlayer p, LivingEntity x) {
         return x instanceof net.minecraft.world.entity.monster.Enemy || x instanceof Mob m && m.getTarget() == p || p.getLastHurtByMob() == x
                 || x.getLastHurtByMob() == p;
     }
@@ -1339,34 +1339,9 @@ public final class Dioses {
         }
     }
 
-    /** La ola: empuja y golpea a todos los que tiene delante, y apaga el fuego de sus aliados. */
+    /** La ola: se levanta frente a él, avanza y arrastra a todos los que alcanza (ver {@code Actos.ola}). */
     private static boolean ola(ServerPlayer p, int nivel) {
-        Vec3 mira = p.getLookAngle(), plano = new Vec3(mira.x, 0, mira.z).normalize();
-        if (plano.lengthSqr() < 0.01) {
-            plano = Combate.adelante(p.getYRot());
-        }
-        double largo = 5 + nivel * 1.5;
-        Level l = p.level();
-        for (int i = 1; i <= (int) largo; i++) {
-            Vec3 c = p.position().add(plano.scale(i)).add(0, 0.6, 0);
-            Combate.particulas(l, "splash", c, 24, 0.9, 0.5, 0.9, 0.3);
-            Combate.particulas(l, "cloud", c, 3, 0.7, 0.3, 0.7, 0.02);
-        }
-        Vec3 centro = p.position().add(plano.scale(largo / 2));
-        for (LivingEntity e : cerca(p, centro, largo / 2 + 1.5)) {
-            Vec3 a = e.position().subtract(p.position());
-            if (a.x * plano.x + a.z * plano.z < 0) {
-                continue;
-            }
-            golpe(p, e, 3F + nivel * 2F);
-            Plat.push(e, plano.x * (1.1 + nivel * 0.25), 0.45, plano.z * (1.1 + nivel * 0.25));
-            e.clearFire();
-            Plat.efecto(e, "minecraft:slowness", 60, 1);
-        }
-        p.clearFire();
-        Estado es = Pactos.estado(p);
-        es.poner("seco", Math.max(0, es.ver("seco") - 120));
-        return true;
+        return com.divinepacts.poder.Actos.ola(p, nivel);
     }
 
     // ------------------------------------------------------------------ Thor (trueno)
@@ -1393,29 +1368,9 @@ public final class Dioses {
         Pactos.gota(p, e, Pactos.subio(p, e, Stats.DAMAGE_DEALT) / 1500F);
     }
 
-    /** Llama un rayo donde mira (hasta 20, 30 o 40 bloques). El rayo es suyo: no incendia ni lo daña a él. */
+    /** El martillo cae del cielo donde mira y el rayo revienta al tocar el suelo (ver {@code Actos.trueno}). */
     private static boolean trueno(ServerPlayer p, int nivel) {
-        double dist = 10 + nivel * 10;
-        LivingEntity blanco = mirado(p, dist);
-        Vec3 donde = blanco != null ? blanco.position() : p.pick(dist, 1F, false).getLocation();
-        ServerLevel l = (ServerLevel) p.level();
-        if (!(Plat.create(Plat.tipo("minecraft:lightning_bolt"), l) instanceof LightningBolt rayo)) {
-            return false;
-        }
-        rayo.setPos(donde.x, donde.y, donde.z);
-        rayo.setVisualOnly(true);
-        l.addFreshEntity(rayo);
-        for (LivingEntity e : cerca(p, donde, 3.2)) {
-            golpe(p, e, 4F + nivel * 2F + (l.isThundering() ? 2F : 0F));
-            Combate.empujarDesde(e, donde, 0.6, 0.35);
-            Plat.efecto(e, "minecraft:glowing", 100, 0);
-        }
-        Combate.particulas(l, "electric_spark", donde.add(0, 0.5, 0), 40, 1.2, 0.8, 1.2, 0.4);
-        if (blanco == null) {
-            fx(p, "thor_blanco", donde);
-        }
-        Fx.shakeNear(rayo, 12, 0.5F, 10);
-        return true;
+        return com.divinepacts.poder.Actos.trueno(p, nivel);
     }
 
     // ------------------------------------------------------------------ Anubis (los muertos)
@@ -1467,33 +1422,9 @@ public final class Dioses {
         return id.equals("bogged") || id.equals("zoglin") || id.equals("skeleton_horse") || id.equals("zombie_horse");
     }
 
-    /** El juicio: pesa el corazón de a quien mira (12 bloques): lo marchita y lo frena, y Anubis se cura. En avatar alcanza a los de al lado. */
+    /** El juicio: el chacal se alza tras el juzgado y pesa su corazón (ver {@code Actos.juicio}). */
     private static boolean juicio(ServerPlayer p, int nivel) {
-        LivingEntity blanco = mirado(p, 12 + nivel * 2);
-        if (blanco == null) {
-            Plat.msg(p, net.minecraft.network.chat.Component.translatable("divine_pacts.sin_blanco"), true);
-            return false;
-        }
-        List<LivingEntity> todos = new ArrayList<>();
-        todos.add(blanco);
-        if (nivel >= 3) {
-            for (LivingEntity e : cerca(p, blanco.position(), 3.5)) {
-                if (e != blanco) {
-                    todos.add(e);
-                }
-            }
-        }
-        Level l = p.level();
-        for (LivingEntity e : todos) {
-            golpe(p, e, 2F + nivel);
-            Plat.efecto(e, "minecraft:wither", 80 + nivel * 20, 1);
-            Plat.efecto(e, "minecraft:slowness", 80, 1);
-            Plat.efecto(e, "minecraft:weakness", 100, 0);
-            Combate.particulas(l, "soul", e.position().add(0, 1, 0), 18, 0.4, 0.7, 0.4, 0.03);
-        }
-        p.heal(3F + nivel);
-        Combate.particulas(l, "soul_fire_flame", p.position().add(0, 1, 0), 12, 0.4, 0.6, 0.4, 0.02);
-        return true;
+        return com.divinepacts.poder.Actos.juicio(p, nivel);
     }
 
     // ------------------------------------------------------------------ Quetzalcóatl (viento)
@@ -1520,23 +1451,9 @@ public final class Dioses {
         Pactos.gota(p, e, Pactos.subio(p, e, Stats.AVIATE_ONE_CM) / 8000F);
     }
 
-    /** El vuelo de la serpiente: se lanza hacia donde mira y planea; en avatar la ráfaga empuja a los que deja atrás. */
+    /** El vuelo de la serpiente: le salen alas y vuela de verdad unos segundos (ver {@code Actos.vuelo}). */
     private static boolean vuelo(ServerPlayer p, int nivel) {
-        Vec3 mira = p.getLookAngle();
-        double f = 1.1 + nivel * 0.25;
-        p.setDeltaMovement(Vec3.ZERO);
-        Plat.push(p, mira.x * f, Math.max(0.75, mira.y * f + 0.6), mira.z * f);
-        p.resetFallDistance();
-        Plat.efecto(p, "minecraft:slow_falling", 100 + nivel * 40, 0);
-        Level l = p.level();
-        Combate.particulas(l, "cloud", p.position().add(0, 0.2, 0), 30, 0.8, 0.2, 0.8, 0.08);
-        if (nivel >= 3) {
-            for (LivingEntity e : cerca(p, p.position(), 4.5)) {
-                Combate.empujarDesde(e, p.position(), 1.3, 0.5);
-                golpe(p, e, 3F);
-            }
-        }
-        return true;
+        return com.divinepacts.poder.Actos.vuelo(p, nivel);
     }
 
     // ------------------------------------------------------------------ Lithara (cristal)
@@ -1580,22 +1497,8 @@ public final class Dioses {
         }
     }
 
-    /** Púas de cristal: brotan a su alrededor, golpean y frenan a los que estén cerca. */
+    /** Púas de cristal: brotan a su alrededor y bajo cada enemigo; lastima la púa que te toca (ver {@code Actos.puas}). */
     private static boolean puas(ServerPlayer p, int nivel) {
-        double radio = 3.5 + nivel * 0.5;
-        ServerLevel l = (ServerLevel) p.level();
-        for (int i = 0; i < 10; i++) {
-            double a = Math.PI * 2 * i / 10;
-            Vec3 c = p.position().add(Math.cos(a) * radio * 0.75, 0.1, Math.sin(a) * radio * 0.75);
-            com.axeliscore.fx.Efectos.lanzar(l, "axelis_core:cristal_estalla", c);
-        }
-        for (LivingEntity e : cerca(p, p.position(), radio)) {
-            golpe(p, e, 3F + nivel * 2F);
-            Combate.empujarDesde(e, p.position(), 0.5, 0.5);
-            Plat.efecto(e, "minecraft:slowness", 80, 2);
-        }
-        Plat.efecto(p, "minecraft:resistance", 80, 1);
-        Fx.shakeNear(p, 8, 0.35F, 8);
-        return true;
+        return com.divinepacts.poder.Actos.puas(p, nivel);
     }
 }

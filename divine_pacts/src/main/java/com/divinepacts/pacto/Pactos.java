@@ -192,7 +192,7 @@ public final class Pactos {
         if (!ok) {
             suena(p, M + ":ui.no", 0.8F, 1F);
         }
-        if (ok && p.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+        if (ok && !com.divinepacts.poder.Poderes.aTiempo(d.id) && p.level() instanceof net.minecraft.server.level.ServerLevel sl) {
             // el sonido propio del poder y sus efectos: a sus pies, desde sus ojos, sobre a quien miraba y donde quedó si se movió
             suena(p, M + ":poder." + d.id, 1.6F, 1F);
             // el modelo animado del poder y el gesto del jugador
@@ -221,6 +221,7 @@ public final class Pactos {
 
     /** (Mod) Cada tick del servidor: una vez por segundo, el don, la carga y el favor de cada jugador. */
     public static void tick(MinecraftServer s) {
+        com.divinepacts.poder.Poderes.tick(s);
         if (++reloj % 20 != 0) {
             return;
         }
@@ -320,6 +321,8 @@ public final class Pactos {
 
     public static void alEntrar(ServerPlayer p) {
         ESTADOS.remove(p.getUUID());
+        // si se salió a medio vuelo de Quetzalcóatl, no se queda volando para siempre
+        com.divinepacts.poder.Actos.sinVuelo(p);
         PlayerStore.sync(p, M);
         if (dios(p) == null) {
             com.axeliscore.ui.CoreScreens.open(p, PANTALLA);

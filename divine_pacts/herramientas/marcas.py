@@ -303,7 +303,6 @@ def anubis(n):
         m.caja('head', [-1.2, 24.6, -8.2], [2.4, 2.2, 1.9], bisel(negro, 0.12))
         m.caja('head', [-0.6, 26.2, -8.4], [1.2, 0.7, 0.5], liso(gris))
         m.caja('head', [-4.4, 31.3, -4.4], [8.8, 0.7, 8.8], metal(oro))
-        m.par('head', [-3.3, 28.6, -4.45], [2.2, 0.7, 0.3], liso(luz), luz=True)
         m.par('head', [-4.5, 23.4, -1.2], [0.6, 5.0, 5.4], rayas(oro, azul, 1))
         m.caja('body', [-0.5, 8, 2.0], [1.0, 5.5, 1.0], punta(gris, negro), rot=[35, 0, 0], piv=[0, 13, 2.2])
         for o, s in (([-0.3, 13.8, -2.7], [0.6, 3.2, 0.3]), ([-1.4, 16.2, -2.7], [2.8, 0.6, 0.3]), ([-1.0, 17.2, -2.7], [0.5, 1.9, 0.3]),
@@ -420,7 +419,6 @@ def zeus(n):
             m.par('right_arm', o, s, bisel(col, 0.15))
         for (y, ang) in ((18.2, 24), (15.4, -24), (12.6, 24)):
             m.par('right_arm', [-9.0, y, -0.3], [0.6, 3.4, 0.6], liso(rayo), rot=[0, 0, ang], piv=[-8.7, y + 1.7, 0], luz=True)
-        m.par('head', [-3.3, 27, -4.12], [2.2, 1.0, 0.2], liso((255, 255, 255)), luz=True)
         piv = [0, 18, 3.2]
         for (y, dx) in ((24.5, 1.6), (20.5, -1.6), (16.5, 1.6), (12.5, -1.6)):
             m.luz('body', [-0.6 + dx * 0.5, y, 2.7], [1.2, 4.6, 0.9], punta(oro, rayo), rot=[0, 0, 22 * (1 if dx > 0 else -1) + 20], piv=[dx * 0.5, y + 2.3, 3.1])
@@ -647,7 +645,6 @@ def ares(n):
             m.caja('body', [x, 9.8, -2.9], [1.8, 2.0, 0.8], bisel(hueso))
             m.caja('body', [x + 0.3, 10.8, -2.95], [0.4, 0.5, 0.2], liso(negro))
             m.caja('body', [x + 1.1, 10.8, -2.95], [0.4, 0.5, 0.2], liso(negro))
-        m.par('head', [-3.2, 27, -4.5], [2.0, 1.0, 0.2], liso(fuego), luz=True)
     m.guardar()
 
 
@@ -728,7 +725,6 @@ def loki(n):
         m.luz('left_arm', [5.8, 24.4, -5.5], [0.5, 0.5, 0.3], liso((255, 230, 90)))
         for dx, alto, z in ((5.0, 3.2, -1.0), (6.2, 4.4, 0.2), (7.2, 2.8, 1.0)):
             punta_arma(m, 'left_arm', dx, 9.0, z, 1.1, alto, (30, 150, 70), llama, llama2, luz=True)
-        m.luz('head', [-3.2, 27, -4.4], [1.8, 0.8, 0.2], liso(llama))
     m.guardar()
 
 
@@ -768,7 +764,6 @@ def hela(n):
         m.caja('body', [-6.4, 26.6, 3.4], [6.8, 1.6, 0.7], bisel(hueso, 0.12), rot=r, piv=piv)
         m.caja('body', [-7.6, 24.2, 3.4], [1.6, 3.2, 0.7], bisel(hueso, 0.12), rot=r, piv=piv)
         m.caja('body', [-8.2, 22.2, 3.4], [1.0, 2.4, 0.7], bisel(hueso2, 0.12), rot=r, piv=piv)
-        m.luz('head', [1.4, 27.1, -4.55], [1.0, 0.9, 0.2], liso(luz))
         m.luz('body', [1.4, 17.6, -2.7], [1.4, 1.4, 0.3], liso(luz))
     m.guardar()
 
@@ -877,7 +872,6 @@ def morvek(n):
             m.caja('head', [x, 30.6 - largo, z], [0.6, largo, 0.4], punta(musgo2, musgo))
         seta(m, 'body', -2.6, 24, 2.6, 1.4, 2.0, luz, tallo, luz=True)
         seta(m, 'body', 2.4, 24, 2.8, 0.9, 1.5, luz, tallo, luz=True)
-        m.par('head', [-3.2, 27, -4.15], [1.8, 0.9, 0.2], liso(luz), luz=True)
     m.guardar()
 
 
@@ -913,7 +907,6 @@ def zumbra(n):
         m.caja('body', [-1.8, 9.4, 5.0], [3.6, 3.8, 2.6], rayas(negro, ambar, 1))
         m.caja('body', [-1.2, 8.7, 7.6], [2.4, 2.8, 2.0], rayas(ambar, negro, 1))
         m.caja('body', [-0.3, 9.4, 9.6], [0.6, 0.8, 2.0], liso(negro))
-        m.par('head', [-4.0, 27.5, -4.6], [1.1, 0.9, 0.15], liso(luz), luz=True)
         for o in ([-1.2, 19.6, -2.75], [0.0, 20.6, -2.75], [-0.2, 18.4, -2.75]):
             m.luz('body', o, [1.2, 1.0, 0.2], liso(luz))
     m.guardar()
@@ -929,9 +922,7 @@ def oor(n):
 
     def ventosas(face, x, y, w, h):
         return (150, 140, 200) if y == h - 1 and x % 2 == 0 else (piel2 if y == 0 else piel)
-    # 1: los ojos que brillan y puntos de luz en las mejillas y los brazos
-    faro(m, 'head', [-3.5, 26.7, -4.15], [2.2, 1.5, 0.2], cian)
-    faro(m, 'head', [1.3, 26.7, -4.15], [2.2, 1.5, 0.2], cian)
+    # 1: puntos de luz en las mejillas y los brazos (sin ojos que brillan: cada skin tiene los ojos en otro sitio)
     m.par('head', [-3.2, 25.4, -4.1], [0.5, 0.5, 0.15], liso(cian), luz=True)
     m.par('head', [-2.2, 24.7, -4.1], [0.5, 0.5, 0.15], liso(violeta), luz=True)
     for y in (20.6, 18.0, 15.4):
@@ -995,7 +986,6 @@ def resonna(n):
         m.caja('body', [-2.0, 15.2, -2.6], [4.0, 4.0, 0.3], metal(pizarra))
         faro(m, 'body', [-1.4, 15.8, -2.75], [2.8, 2.8, 0.25], verde)
         m.caja('body', [-0.6, 16.6, -2.85], [1.2, 1.2, 0.15], liso(pizarra))
-        m.par('head', [-3.2, 27, -4.15], [1.8, 0.9, 0.2], liso(luz), luz=True)
     m.guardar()
 
 
@@ -1048,7 +1038,6 @@ def aevum(n):
         m.caja('body', [-0.8, 17.2, 2.9], [1.6, 1.6, 0.8], metal(bronce2))
         engrane('body', -8.4, 27.6, 1.0, 2.1)
         engrane('body', -6.6, 30.6, 1.6, 1.4)
-        m.luz('head', [-3.1, 27, -4.15], [1.6, 0.9, 0.15], liso(luz))
     m.guardar()
 
 
@@ -1300,7 +1289,6 @@ def ignar(n):
         m.par('head', [-7.0, 34.2, -0.7], [1.4, 3.0, 1.4], punta(rojo, naranja), rot=[0, 0, 24], piv=[-6.3, 34.2, 0])
         m.par('head', [-7.05, 35.6, -0.75], [1.5, 1.7, 1.5], liso(amarillo), rot=[0, 0, 24], piv=[-6.3, 34.2, 0], luz=True)
         m.caja('head', [-4.35, 28.8, -4.6], [8.7, 1.5, 1.0], grietas)
-        m.par('head', [-3.2, 27, -4.15], [1.8, 0.9, 0.2], liso(amarillo), luz=True)
         punta_arma(m, 'head', 0, 32.1, -0.4, 1.8, 3.8, rojo, naranja, amarillo, luz=True)
         for y, largo in ((22.4, 3.4), (19.4, 4.4), (16.4, 3.6), (13.6, 2.4)):
             m.caja('body', [-0.9, y, 2.2], [1.8, 1.8, largo * 0.6], grietas)

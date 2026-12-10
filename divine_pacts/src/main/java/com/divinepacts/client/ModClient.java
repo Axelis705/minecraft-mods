@@ -43,5 +43,8 @@ public final class ModClient {
         }
         BotonPacto.registrar();
         Escenario.registrar();
+        //#if MC < 1.20.5
+        VideoPoderes.registrar();
+        //#endif
     }
 }

@@ -1,18 +1,6 @@
 {
  "capas": [
   {
-   "particula": "onda_suelo",
-   "forma": "punto",
-   "cuantas": 1,
-   "velocidad": 0,
-   "color": "#A8F4FF",
-   "color2": "#7A70FF",
-   "tam": 3.4,
-   "tam2": 0.3,
-   "vida": 14,
-   "brillo": 1.0
-  },
-  {
    "particula": "tinta",
    "forma": "columna",
    "cuantas": 40,

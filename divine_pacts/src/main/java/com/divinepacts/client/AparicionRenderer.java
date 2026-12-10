@@ -40,6 +40,11 @@ public class AparicionRenderer extends GeoEntityRenderer<Aparicion> {
     //#endif
 
     @Override
+    protected float modelScale(Aparicion e) {
+        return e.escala();
+    }
+
+    @Override
     protected ResourceLocation geoDe(Aparicion e) {
         return de(e)[0];
     }

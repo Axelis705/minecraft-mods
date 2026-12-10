@@ -22,6 +22,10 @@ public class Aparicion extends Entity implements Animated {
     private static final EntityDataAccessor<String> TIPO = SynchedEntityData.defineId(Aparicion.class, EntityDataSerializers.STRING);
     /** A quién sigue (su número de entidad; -1 = se queda donde apareció). La sigue cada cliente, para que no se quede atrás. */
     private static final EntityDataAccessor<Integer> DUENO = SynchedEntityData.defineId(Aparicion.class, EntityDataSerializers.INT);
+    /** Qué tan grande se dibuja (1 = como se modeló). */
+    private static final EntityDataAccessor<Float> ESCALA = SynchedEntityData.defineId(Aparicion.class, EntityDataSerializers.FLOAT);
+    /** Cuántos ticks vive (el cliente lo usa para saber cuándo empezar a irse). */
+    private static final EntityDataAccessor<Integer> VIDA = SynchedEntityData.defineId(Aparicion.class, EntityDataSerializers.INT);
     private final AnimHost anim = new AnimHost();
     /** (Servidor) Cuántos ticks vive. */
     private int vida = 40;
@@ -39,8 +43,15 @@ public class Aparicion extends Entity implements Animated {
      * @param sigue si no es null, la aparición se mueve y gira con esa entidad (alas, auras)
      */
     public static Aparicion poner(ServerLevel l, String tipo, Vec3 pos, float giro, int vida, Entity sigue) {
+        return poner(l, tipo, pos, giro, vida, sigue, 1F);
+    }
+
+    /** Igual, con su tamaño (1 = como se modeló). */
+    public static Aparicion poner(ServerLevel l, String tipo, Vec3 pos, float giro, int vida, Entity sigue, float escala) {
         Aparicion a = new Aparicion(ModRegistry.APARICION.get(), l);
         a.entityData.set(TIPO, tipo);
+        a.entityData.set(ESCALA, escala);
+        a.entityData.set(VIDA, vida);
         a.vida = vida;
         a.entityData.set(DUENO, sigue == null ? -1 : sigue.getId());
         a.setPos(pos.x, pos.y, pos.z);
@@ -52,6 +63,10 @@ public class Aparicion extends Entity implements Animated {
 
     public String tipo() {
         return entityData.get(TIPO);
+    }
+
+    public float escala() {
+        return entityData.get(ESCALA);
     }
 
     @Override
@@ -92,7 +107,21 @@ public class Aparicion extends Entity implements Animated {
 
     @Override
     public void axAnimate(AnimHost h, float partial) {
-        h.play("base", "aparecer", 0F);
+        // lo normal: una sola animación ("aparecer") que dura toda su vida. Los que duran lo que diga el poder (las alas) traen
+        // tres: "aparecer", "ciclo" (se repite) e "irse" (al final)
+        com.axeliscore.anim.Clip entra = h.clip("aparecer"), ciclo = h.clip("ciclo"), sale = h.clip("irse");
+        if (ciclo == null) {
+            h.play("base", "aparecer", 0F);
+            return;
+        }
+        float t = (tickCount + partial) / 20F, fin = entityData.get(VIDA) / 20F - (sale == null ? 0F : sale.length);
+        if (t >= fin && sale != null) {
+            h.play("base", "irse", 0.1F);
+        } else if (entra != null && t < entra.length) {
+            h.play("base", "aparecer", 0F);
+        } else {
+            h.play("base", "ciclo", 0.15F);
+        }
     }
 
     // ------------------------------------------------------------------ lo de siempre de una entidad
@@ -102,12 +131,16 @@ public class Aparicion extends Entity implements Animated {
     //$$ protected void defineSynchedData(SynchedEntityData.Builder b) {
     //$$     b.define(TIPO, "");
     //$$     b.define(DUENO, -1);
+    //$$     b.define(ESCALA, 1F);
+    //$$     b.define(VIDA, 40);
     //$$ }
     //#else
     @Override
     protected void defineSynchedData() {
         this.entityData.define(TIPO, "");
         this.entityData.define(DUENO, -1);
+        this.entityData.define(ESCALA, 1F);
+        this.entityData.define(VIDA, 40);
     }
     //#endif
 

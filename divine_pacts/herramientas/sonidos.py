@@ -592,19 +592,41 @@ def guardar(x, ruta):
     os.remove(raw)
 
 
+# Los poderes rehechos "a tiempo" (poder/Actos.java) ya no usan un sonido fabricado: Actos toca, en cada momento de la obra,
+# grabaciones de verdad (por ahora las del propio juego). Tampoco la interfaz: a Axelis los fabricados le sonaban "a IA".
+A_TIEMPO = {'poseidon', 'thor', 'anubis', 'quetzalcoatl', 'lithara'}
+# sonido de la interfaz -> (sonido del juego, volumen, tono)
+INTERFAZ_REAL = {
+    'abrir': ('minecraft:block.enchantment_table.use', 0.8, 1.0),
+    'pasar': ('minecraft:item.book.page_turn', 1.0, 1.0),
+    'azar': ('minecraft:block.wooden_button.click_on', 0.7, 1.3),
+    'listo': ('minecraft:entity.experience_orb.pickup', 0.6, 0.6),
+    'pacto': ('minecraft:block.end_portal.spawn', 0.55, 1.0),
+    'nivel': ('minecraft:entity.player.levelup', 0.8, 0.8),
+    'baja': ('minecraft:block.beacon.deactivate', 0.9, 0.8),
+    'no': ('minecraft:block.dispenser.fail', 0.9, 0.7),
+}
+
+
+def borrar(ruta):
+    if os.path.exists(ruta):
+        os.remove(ruta)
+
+
 if __name__ == '__main__':
     indice = {}
     for k, f in enumerate(PODERES):
+        if f.__name__ in A_TIEMPO:
+            borrar(os.path.join(ASSETS, 'sounds', 'poder', f.__name__ + '.ogg'))
+            continue
         x = f(np.random.default_rng(1000 + k))
         guardar(x, os.path.join(ASSETS, 'sounds', 'poder', f.__name__ + '.ogg'))
         indice['poder.' + f.__name__] = {'subtitle': 'divine_pacts.dios.' + f.__name__ + '.poder.nombre',
                                          'sounds': [{'name': 'divine_pacts:poder/' + f.__name__, 'attenuation_distance': 32}]}
         print('%-13s %.2f s  rms %.3f' % (f.__name__, len(x) / SR, float(np.sqrt(np.mean(x ** 2)))))
-    for k, (nombre, f) in enumerate(INTERFAZ.items()):
-        x = f(np.random.default_rng(2000 + k))
-        guardar(x, os.path.join(ASSETS, 'sounds', 'ui', nombre + '.ogg'))
-        indice['ui.' + nombre] = {'sounds': ['divine_pacts:ui/' + nombre]}
-        print('ui.%-10s %.2f s  rms %.3f' % (nombre, len(x) / SR, float(np.sqrt(np.mean(x ** 2)))))
+    for nombre, (real, vol, tono) in INTERFAZ_REAL.items():
+        borrar(os.path.join(ASSETS, 'sounds', 'ui', nombre + '.ogg'))
+        indice['ui.' + nombre] = {'sounds': [{'name': real, 'type': 'event', 'volume': vol, 'pitch': tono}]}
     with open(os.path.join(ASSETS, 'sounds.json'), 'w', encoding='utf-8') as fh:
         json.dump(indice, fh, ensure_ascii=False, indent=2)
     print('sonidos listos:', len(indice))

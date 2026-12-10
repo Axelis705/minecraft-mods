@@ -35,6 +35,9 @@ on:
       comandos:
         description: 'Correr los comandos de prueba del mod (ci_commands.txt) al crear el mundo (si/no; el Coleccionista arma su mapa: no)'
         default: 'si'
+      fps:
+        description: 'Cuadros por segundo (60 para videos; 20 para revisar poderes rápido: un cuadro por tick)'
+        default: '60'
       pieles:
         description: 'Las skins (base64 de un .tgz con los .png). Se leen sin escribirlas en el registro; si hay secreto PIELES, gana el secreto'
         default: ''
@@ -140,6 +143,7 @@ jobs:
                       property 'axcore.grabar', 'si'
                       property 'axcore.tomas', '${{ github.event.inputs.tomas }}'
                       property 'axcore.piel', '${{ github.event.inputs.piel }}'
+                      property 'axcore.fps', '${{ github.event.inputs.fps }}'
                       args '--quickPlaySingleplayer', 'prueba', '--width', '1920', '--height', '1080'
                   }
               }
