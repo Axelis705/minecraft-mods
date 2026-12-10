@@ -404,23 +404,29 @@ final class AxelisScenario {
             t.check(Ui.font().width(Axelis.fina("Illi")) != Ui.font().width("Illi"), "la letra Fina se cargó (mide distinto que la de Minecraft)");
         });
         // el modo de pantalla (al final: cambia el tamaño de la ventana): sin bordes del tamaño del monitor, y de vuelta a ventana
-        int[] ventana = new int[2];
-        t.add("pantalla: sin bordes", 900, () -> {
-            int[] ahora = com.axeliscore.client.ModoPantalla.tamano();
-            ventana[0] = ahora[0];
-            ventana[1] = ahora[1];
-            t.check(com.axeliscore.client.ModoPantalla.aplicar(com.axeliscore.client.ModoPantalla.SIN_BORDES),
-                    "se puede poner la pantalla completa en ventana");
-        });
-        t.add("pantalla: revisar", 700, () -> t.check(com.axeliscore.client.ModoPantalla.estaSinBordes(),
-                "la ventana queda sin bordes y del tamaño del monitor"));
-        t.add("pantalla: ventana", 700, () -> {
-            t.check(com.axeliscore.client.ModoPantalla.aplicar(com.axeliscore.client.ModoPantalla.VENTANA), "se puede volver a ventana");
-            t.check(!com.axeliscore.client.ModoPantalla.estaSinBordes(), "de vuelta en ventana ya no está sin bordes");
+        t.add("pantalla: de fábrica", 200, () -> {
             t.check(com.axeliscore.client.ModoPantalla.modo() == com.axeliscore.client.ModoPantalla.SIN_BORDES,
                     "de fábrica el modo guardado es pantalla completa en ventana");
+            t.check(com.axeliscore.client.ModoPantalla.hayOpcion(), "se encuentra la opción de pantalla completa de Minecraft");
         });
-        t.add("pantalla: como estaba", 600, () -> com.axeliscore.client.ModoPantalla.tamano(ventana[0], ventana[1]));
+        if (com.axeliscore.client.ModoPantalla.aMano()) {
+            // hasta 1.21 el Core maneja la ventana: sin bordes del tamaño del monitor, de vuelta a ventana, y se deja como estaba
+            int[] ventana = new int[2];
+            t.add("pantalla: sin bordes", 900, () -> {
+                int[] ahora = com.axeliscore.client.ModoPantalla.tamano();
+                ventana[0] = ahora[0];
+                ventana[1] = ahora[1];
+                t.check(com.axeliscore.client.ModoPantalla.aplicar(com.axeliscore.client.ModoPantalla.SIN_BORDES),
+                        "se puede poner la pantalla completa en ventana");
+            });
+            t.add("pantalla: revisar", 700, () -> t.check(com.axeliscore.client.ModoPantalla.estaSinBordes(),
+                    "la ventana queda sin bordes y del tamaño del monitor"));
+            t.add("pantalla: ventana", 700, () -> {
+                t.check(com.axeliscore.client.ModoPantalla.aplicar(com.axeliscore.client.ModoPantalla.VENTANA), "se puede volver a ventana");
+                t.check(!com.axeliscore.client.ModoPantalla.estaSinBordes(), "de vuelta en ventana ya no está sin bordes");
+            });
+            t.add("pantalla: como estaba", 600, () -> com.axeliscore.client.ModoPantalla.tamano(ventana[0], ventana[1]));
+        }
     }
 
     /**

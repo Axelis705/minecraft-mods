@@ -451,6 +451,9 @@ en ventana** (ventana sin bordes del tamaño del monitor) y la pone **de fábric
 «Pantalla» de los ajustes (F8) o con `modo_pantalla` en `config/axelis_core.json` (1 completa en ventana, 2 ventana, 3 pantalla
 completa, 0 = el Core no toca la ventana). F11 sigue siendo de Minecraft. En las pruebas automáticas y al grabar no se aplica sola
 (`axcore.autotest` / `axcore.grabar`); el escenario `axelis` la prueba al final y deja la ventana como estaba.
+Hasta 1.21 lo hace el Core a mano con GLFW (`client/VentanaGlfw`). **Desde 26.1 Minecraft ya no usa GLFW** (por eso `org.lwjgl.glfw`
+no compila ahí) y su pantalla completa ya es sin bordes salvo que se pida la «exclusiva»: en 26.x el Core solo enciende o apaga
+la opción de pantalla completa de Minecraft (1 = encendida, 2 = apagada, 3 = encendida y exclusiva, que pide reiniciar).
 
 ### Moldes de ataques (`combat/Moldes`, Core 2.0)
 

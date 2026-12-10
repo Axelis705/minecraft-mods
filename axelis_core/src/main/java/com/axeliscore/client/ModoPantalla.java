@@ -3,21 +3,21 @@ package com.axeliscore.client;
 import com.axeliscore.AxelisCore;
 import com.axeliscore.data.Config;
 import net.minecraft.client.Minecraft;
-import org.lwjgl.glfw.GLFW;
-import org.lwjgl.glfw.GLFWVidMode;
 
 /**
- * (Cliente) El modo de pantalla. Minecraft solo trae dos: pantalla completa y ventana. El Core añade el tercero, <b>pantalla
- * completa en ventana</b> (una ventana sin bordes del tamaño del monitor: se ve como pantalla completa pero se cambia a otro
- * programa al instante), y lo pone <b>de fábrica</b> al abrir el juego. Se cambia en los ajustes del Core (F8) y se guarda en la
- * configuración del Core ({@code modo_pantalla}: 1 completa en ventana, 2 ventana, 3 pantalla completa, 0 = el Core no toca nada).
- * F11 sigue siendo de Minecraft: entra y sale de la pantalla completa de siempre.
+ * (Cliente) El modo de pantalla. Hasta 1.21 Minecraft solo trae dos: pantalla completa y ventana; el Core añade el tercero,
+ * <b>pantalla completa en ventana</b> (una ventana sin bordes del tamaño del monitor: se ve como pantalla completa pero se cambia a
+ * otro programa al instante), y lo pone <b>de fábrica</b> al abrir el juego. Se cambia en los ajustes del Core (F8) y se guarda en
+ * la configuración del Core ({@code modo_pantalla}: 1 completa en ventana, 2 ventana, 3 pantalla completa, 0 = el Core no toca
+ * nada). F11 sigue siendo de Minecraft.
+ *
+ * <p>Desde 26.1 Minecraft cambió de sistema de ventanas y su pantalla completa <b>ya es</b> "en ventana" (sin bordes) salvo que se
+ * pida la exclusiva en sus opciones (y eso pide reiniciar). Ahí el Core solo enciende o apaga esa pantalla completa: 1 = encendida
+ * (sin bordes), 2 = apagada (ventana), 3 = encendida y exclusiva (se nota al volver a abrir el juego).
  */
 public final class ModoPantalla {
     public static final int NO_TOCAR = 0, SIN_BORDES = 1, VENTANA = 2, COMPLETA = 3;
     private static boolean hecho;
-    /** Dónde y de qué tamaño estaba la ventana antes de quitarle los bordes (para devolverla ahí). */
-    private static int[] antes;
 
     private ModoPantalla() {
     }
@@ -55,148 +55,91 @@ public final class ModoPantalla {
 
     /** Pone un modo (sin guardarlo). Devuelve si se pudo. */
     public static boolean aplicar(int modo) {
-        Minecraft mc = Minecraft.getInstance();
         try {
-            long v = ventana();
-            if (v == 0L) {
-                return false;
-            }
-            boolean completa = mc.getWindow().isFullscreen();
-            if (modo == COMPLETA) {
-                GLFW.glfwSetWindowAttrib(v, GLFW.GLFW_DECORATED, GLFW.GLFW_TRUE);
-                if (!completa) {
-                    mc.getWindow().toggleFullScreen();
-                }
-                mc.options.fullscreen().set(true);
-                mc.options.save();
-            } else {
-                if (completa) {
-                    mc.getWindow().toggleFullScreen();
-                }
-                if (mc.options.fullscreen().get()) {
-                    mc.options.fullscreen().set(false);
-                    mc.options.save();
-                }
-                if (modo == SIN_BORDES) {
-                    sinBordes(v);
-                } else if (modo == VENTANA) {
-                    conBordes(v);
-                }
-            }
-            AxelisCore.LOGGER.info("AXCORE_PANTALLA modo {}", modo);
-            return true;
+            //#if MC >= 26.1
+            //$$ boolean ok = opcion("fullscreen", modo != VENTANA);
+            //$$ opcion("exclusiveFullscreen", modo == COMPLETA);
+            //$$ Minecraft.getInstance().options.save();
+            //#else
+            boolean ok = VentanaGlfw.aplicar(modo);
+            //#endif
+            AxelisCore.LOGGER.info("AXCORE_PANTALLA modo {} {}", modo, ok ? "puesto" : "no se pudo");
+            return ok;
         } catch (RuntimeException | LinkageError e) {
             AxelisCore.LOGGER.warn("No se pudo cambiar el modo de pantalla", e);
             return false;
         }
     }
 
-    /** ¿La ventana está ahora sin bordes y del tamaño de su monitor? (Para las pruebas.) */
-    public static boolean estaSinBordes() {
-        long v = ventana();
-        long mon = monitorDe(v);
-        GLFWVidMode modo = mon == 0L ? null : GLFW.glfwGetVideoMode(mon);
-        if (v == 0L || modo == null) {
-            return false;
-        }
-        int[] w = new int[1], h = new int[1];
-        GLFW.glfwGetWindowSize(v, w, h);
-        return GLFW.glfwGetWindowAttrib(v, GLFW.GLFW_DECORATED) == GLFW.GLFW_FALSE && w[0] == modo.width() && h[0] == modo.height();
+    /** ¿En esta versión el Core puede cambiar el tamaño de la ventana a mano (y por tanto probarlo)? Desde 26.1 lo hace Minecraft. */
+    public static boolean aMano() {
+        //#if MC >= 26.1
+        //$$ return false;
+        //#else
+        return true;
+        //#endif
     }
 
-    /** El tamaño de la ventana ahora ({ancho, alto}); y para ponerle uno (las pruebas la dejan como estaba). */
+    /** (Desde 26.1) ¿Se encuentra la opción de pantalla completa de Minecraft? (Para las pruebas: sin cambiarla.) */
+    public static boolean hayOpcion() {
+        //#if MC >= 26.1
+        //$$ return buscar("fullscreen") != null;
+        //#else
+        return true;
+        //#endif
+    }
+
+    /** ¿La ventana está ahora sin bordes y del tamaño de su monitor? (Para las pruebas; solo antes de 26.1.) */
+    public static boolean estaSinBordes() {
+        //#if MC >= 26.1
+        //$$ return false;
+        //#else
+        return VentanaGlfw.estaSinBordes();
+        //#endif
+    }
+
+    /** El tamaño de la ventana ahora ({ancho, alto}); y para ponerle uno (las pruebas la dejan como estaba; solo antes de 26.1). */
     public static int[] tamano() {
-        int[] w = new int[1], h = new int[1];
-        GLFW.glfwGetWindowSize(ventana(), w, h);
-        return new int[] {w[0], h[0]};
+        //#if MC >= 26.1
+        //$$ return new int[] {0, 0};
+        //#else
+        return VentanaGlfw.tamano();
+        //#endif
     }
 
     public static void tamano(int ancho, int alto) {
-        GLFW.glfwSetWindowSize(ventana(), ancho, alto);
-    }
-
-    private static void sinBordes(long v) {
-        long mon = monitorDe(v);
-        GLFWVidMode modo = mon == 0L ? null : GLFW.glfwGetVideoMode(mon);
-        if (modo == null) {
-            return;
-        }
-        int[] x = new int[1], y = new int[1], w = new int[1], h = new int[1], mx = new int[1], my = new int[1];
-        GLFW.glfwGetWindowPos(v, x, y);
-        GLFW.glfwGetWindowSize(v, w, h);
-        GLFW.glfwGetMonitorPos(mon, mx, my);
-        if (GLFW.glfwGetWindowAttrib(v, GLFW.GLFW_DECORATED) == GLFW.GLFW_TRUE) {
-            antes = new int[] {x[0], y[0], w[0], h[0]};
-        }
-        // si estaba maximizada, primero se suelta: una ventana maximizada no se deja mover ni cambiar de tamaño
-        if (GLFW.glfwGetWindowAttrib(v, GLFW.GLFW_MAXIMIZED) == GLFW.GLFW_TRUE) {
-            GLFW.glfwRestoreWindow(v);
-        }
-        GLFW.glfwSetWindowAttrib(v, GLFW.GLFW_DECORATED, GLFW.GLFW_FALSE);
-        GLFW.glfwSetWindowPos(v, mx[0], my[0]);
-        GLFW.glfwSetWindowSize(v, modo.width(), modo.height());
-    }
-
-    private static void conBordes(long v) {
-        if (GLFW.glfwGetWindowAttrib(v, GLFW.GLFW_DECORATED) == GLFW.GLFW_TRUE) {
-            return; // ya es una ventana normal: se queda como la tenga el jugador
-        }
-        long mon = monitorDe(v);
-        GLFWVidMode modo = mon == 0L ? null : GLFW.glfwGetVideoMode(mon);
-        GLFW.glfwSetWindowAttrib(v, GLFW.GLFW_DECORATED, GLFW.GLFW_TRUE);
-        if (antes != null && modo != null && antes[2] < modo.width() && antes[3] < modo.height()) {
-            GLFW.glfwSetWindowSize(v, antes[2], antes[3]);
-            GLFW.glfwSetWindowPos(v, antes[0], antes[1]);
-        } else if (modo != null) {
-            // no se sabe cómo estaba: una ventana de tres cuartos del monitor, centrada
-            int[] mx = new int[1], my = new int[1];
-            GLFW.glfwGetMonitorPos(mon, mx, my);
-            int w = modo.width() * 3 / 4, h = modo.height() * 3 / 4;
-            GLFW.glfwSetWindowSize(v, w, h);
-            GLFW.glfwSetWindowPos(v, mx[0] + (modo.width() - w) / 2, my[0] + (modo.height() - h) / 2);
-        }
-    }
-
-    /** El monitor donde está el centro de la ventana (el principal si no se encuentra). */
-    private static long monitorDe(long v) {
-        if (v == 0L) {
-            return 0L;
-        }
-        int[] x = new int[1], y = new int[1], w = new int[1], h = new int[1], mx = new int[1], my = new int[1];
-        GLFW.glfwGetWindowPos(v, x, y);
-        GLFW.glfwGetWindowSize(v, w, h);
-        int cx = x[0] + w[0] / 2, cy = y[0] + h[0] / 2;
-        org.lwjgl.PointerBuffer todos = GLFW.glfwGetMonitors();
-        if (todos != null) {
-            for (int i = 0; i < todos.limit(); i++) {
-                long mon = todos.get(i);
-                GLFWVidMode modo = GLFW.glfwGetVideoMode(mon);
-                GLFW.glfwGetMonitorPos(mon, mx, my);
-                if (modo != null && cx >= mx[0] && cx < mx[0] + modo.width() && cy >= my[0] && cy < my[0] + modo.height()) {
-                    return mon;
-                }
-            }
-        }
-        return GLFW.glfwGetPrimaryMonitor();
-    }
-
-    /** La ventana del juego para GLFW. */
-    private static long ventana() {
-        //#if MC >= 26.1
-        //$$ Object w = Minecraft.getInstance().getWindow();
-        //$$ for (String nombre : new String[] {"handle", "getWindow", "getHandle"}) {
-        //$$     try {
-        //$$         java.lang.reflect.Method m = w.getClass().getMethod(nombre);
-        //$$         if (m.getReturnType() == long.class) {
-        //$$             return (long) m.invoke(w);
-        //$$         }
-        //$$     } catch (ReflectiveOperationException | RuntimeException e) {
-        //$$         // probar el siguiente nombre
-        //$$     }
-        //$$ }
-        //$$ return GLFW.glfwGetCurrentContext();
-        //#else
-        return Minecraft.getInstance().getWindow().getWindow();
+        //#if MC < 26.1
+        VentanaGlfw.tamano(ancho, alto);
         //#endif
     }
+
+    //#if MC >= 26.1
+    //$$ /** Una opción de Minecraft por el nombre de su método en Options (null si no existe en esta versión). */
+    //$$ private static Object buscar(String nombre) {
+    //$$     try {
+    //$$         Object o = Minecraft.getInstance().options;
+    //$$         return o.getClass().getMethod(nombre).invoke(o);
+    //$$     } catch (ReflectiveOperationException | RuntimeException e) {
+    //$$         return null;
+    //$$     }
+    //$$ }
+    //$$
+    //$$ /** Le pone un valor a una opción de sí/no (Minecraft la aplica al cambiarla). Devuelve si existía. */
+    //$$ private static boolean opcion(String nombre, boolean valor) {
+    //$$     Object op = buscar(nombre);
+    //$$     if (op == null) {
+    //$$         return false;
+    //$$     }
+    //$$     try {
+    //$$         Object tiene = op.getClass().getMethod("get").invoke(op);
+    //$$         if (!Boolean.valueOf(valor).equals(tiene)) {
+    //$$             op.getClass().getMethod("set", Object.class).invoke(op, valor);
+    //$$         }
+    //$$         return true;
+    //$$     } catch (ReflectiveOperationException | RuntimeException e) {
+    //$$         AxelisCore.LOGGER.warn("AXCORE_PANTALLA no se pudo cambiar la opción {}", nombre, e);
+    //$$         return false;
+    //$$     }
+    //$$ }
+    //#endif
 }
