@@ -1,0 +1,400 @@
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:85) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:69) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:77) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:97) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.run(Launcher.java:116) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.main(Launcher.java:75) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.4.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+Transformer Audit:
+  com.axeliscore.test.AxelisScenario
+    REASON: classloading
+  com.axeliscore.test.ClientTest
+    REASON: classloading
+  com.axeliscore.test.ClientTest$Script
+    REASON: classloading
+  net.minecraft.client.Minecraft
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.client.main.Main
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.util.thread.ReentrantBlockableEventLoop
+    REASON: classloading
+[12:43:51] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported 81 entities to 0.500000, -400.000000, 0.500000
+[12:43:51] [Server thread/INFO] [minecraft/MinecraftServer]: An unexpected error occurred trying to execute that command
+[12:43:51] [Server thread/INFO] [minecraft/MinecraftServer]: Incorrect argument for command
+[12:43:51] [Server thread/INFO] [minecraft/MinecraftServer]: ...d 0 0 run axeliscore combate jefe<--[HERE]
+[12:43:51] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 3.000000, -59.000000, -3.200000
+[12:43:51] [Server thread/WARN] [os.ut.FileUtil/]: Configuration conflict: there is more than one oshi.architecture.properties file on the classpath: [jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.architecture.properties, jar:file:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.architecture.properties, jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.architecture.properties, jar:file:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.architecture.properties]
+[12:43:52] [Server thread/ERROR] [minecraft/MinecraftServer]: Encountered an unexpected exception
+net.minecraft.ReportedException: Ticking entity
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1025) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:911) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.server.IntegratedServer.tickServer(IntegratedServer.java:109) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:701) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+Caused by: java.lang.IllegalStateException: Can not retrieve LootModifierManager until resources have loaded once.
+	at TRANSFORMER/net.minecraftforge.forge@52.1.20/net.minecraftforge.common.ForgeInternalHandler.getLootModifierManager(ForgeInternalHandler.java:110) ~[forge-1.21.1-52.1.20.jar%231!/:?]
+	at TRANSFORMER/net.minecraftforge.forge@52.1.20/net.minecraftforge.common.ForgeHooks.modifyLoot(ForgeHooks.java:794) ~[forge-1.21.1-52.1.20.jar%231!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.storage.loot.LootTable.getRandomItems(LootTable.java:127) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.storage.loot.LootTable.getRandomItems(LootTable.java:101) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.dropFromLootTable(LivingEntity.java:1480) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.dropFromLootTable(Mob.java:509) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.dropAllDeathLoot(LivingEntity.java:1425) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.die(LivingEntity.java:1389) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.hurt(LivingEntity.java:1235) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.onBelowWorld(LivingEntity.java:1934) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.checkBelowWorld(Entity.java:497) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.baseTick(Entity.java:478) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.baseTick(LivingEntity.java:384) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.baseTick(Mob.java:278) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.tick(Entity.java:424) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.tick(LivingEntity.java:2392) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.tick(Mob.java:351) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:753) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.guardEntityTick(Level.java:573) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.lambda$tick$2(ServerLevel.java:409) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:53) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:389) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1021) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	... 5 more
+Transformer Audit:
+  net.minecraft.client.server.IntegratedServer
+    REASON: classloading
+  net.minecraft.server.MinecraftServer
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.server.level.ServerLevel
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.world.entity.Entity
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.world.entity.LivingEntity
+    REASON: classloading
+  net.minecraft.world.entity.Mob
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.world.level.Level
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.world.level.entity.EntityTickList
+    REASON: classloading
+  net.minecraft.world.level.storage.loot.LootTable
+    REASON: classloading
+  net.minecraftforge.common.ForgeHooks
+    REASON: classloading
+  net.minecraftforge.common.ForgeInternalHandler
+    REASON: classloading
+[12:43:52] [Server thread/FATAL] [ne.mi.co.ForgeMod/]: Preparing crash report with UUID d43e1fd3-b891-495a-9ea0-b46e2d621c42
+[12:43:52] [Server thread/ERROR] [minecraft/MinecraftServer]: This crash report has been saved to: /home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-1.21.1/run/./crash-reports/crash-2026-12-10_12.43.52-server.txt
+[12:43:52] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[12:43:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[12:43:52] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Server closed
+[12:43:52] [Server thread/INFO] [minecraft/MinecraftServer]: Dev left the game
+[12:43:52] [Server thread/INFO] [minecraft/ServerCommonPacketListenerImpl]: Stopping singleplayer server as player logged out
+[12:43:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[12:43:52] [Render thread/FATAL] [ne.mi.co.ForgeMod/]: Preparing crash report with UUID 5672612b-72c2-44bb-86c9-557e3b774ecc
+---- Minecraft Crash Report ----
+// Hey, that tickles! Hehehe!
+
+Time: 2026-12-10 12:43:52
+Description: Ticking entity
+
+java.lang.IllegalStateException: Can not retrieve LootModifierManager until resources have loaded once.
+	at TRANSFORMER/net.minecraftforge.forge@52.1.20/net.minecraftforge.common.ForgeInternalHandler.getLootModifierManager(ForgeInternalHandler.java:110) ~[forge-1.21.1-52.1.20.jar%231!/:?]
+	at TRANSFORMER/net.minecraftforge.forge@52.1.20/net.minecraftforge.common.ForgeHooks.modifyLoot(ForgeHooks.java:794) ~[forge-1.21.1-52.1.20.jar%231!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.storage.loot.LootTable.getRandomItems(LootTable.java:127) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.storage.loot.LootTable.getRandomItems(LootTable.java:101) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.dropFromLootTable(LivingEntity.java:1480) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.dropFromLootTable(Mob.java:509) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.dropAllDeathLoot(LivingEntity.java:1425) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.die(LivingEntity.java:1389) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.hurt(LivingEntity.java:1235) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.onBelowWorld(LivingEntity.java:1934) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.checkBelowWorld(Entity.java:497) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.baseTick(Entity.java:478) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.baseTick(LivingEntity.java:384) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.baseTick(Mob.java:278) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.tick(Entity.java:424) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.tick(LivingEntity.java:2392) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.tick(Mob.java:351) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:753) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.guardEntityTick(Level.java:573) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.lambda$tick$2(ServerLevel.java:409) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:53) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:389) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1021) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:911) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.server.IntegratedServer.tickServer(IntegratedServer.java:109) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:701) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[?:?]
+Transformer Audit:
+  net.minecraft.client.server.IntegratedServer
+    REASON: classloading
+  net.minecraft.server.MinecraftServer
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.server.level.ServerLevel
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.world.entity.Entity
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.world.entity.LivingEntity
+    REASON: classloading
+  net.minecraft.world.entity.Mob
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.world.level.Level
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.world.level.entity.EntityTickList
+    REASON: classloading
+  net.minecraft.world.level.storage.loot.LootTable
+    REASON: classloading
+  net.minecraftforge.common.ForgeHooks
+    REASON: classloading
+  net.minecraftforge.common.ForgeInternalHandler
+    REASON: classloading
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Render thread
+Suspected Mods: NONE
+Stacktrace:
+	at TRANSFORMER/net.minecraftforge.forge@52.1.20/net.minecraftforge.common.ForgeInternalHandler.getLootModifierManager(ForgeInternalHandler.java:110) ~[forge-1.21.1-52.1.20.jar%231!/:?]
+	at TRANSFORMER/net.minecraftforge.forge@52.1.20/net.minecraftforge.common.ForgeHooks.modifyLoot(ForgeHooks.java:794) ~[forge-1.21.1-52.1.20.jar%231!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.storage.loot.LootTable.getRandomItems(LootTable.java:127) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.storage.loot.LootTable.getRandomItems(LootTable.java:101) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.dropFromLootTable(LivingEntity.java:1480) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.dropFromLootTable(Mob.java:509) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.dropAllDeathLoot(LivingEntity.java:1425) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.die(LivingEntity.java:1389) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.hurt(LivingEntity.java:1235) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.onBelowWorld(LivingEntity.java:1934) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.checkBelowWorld(Entity.java:497) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.baseTick(Entity.java:478) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.baseTick(LivingEntity.java:384) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.baseTick(Mob.java:278) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Entity.tick(Entity.java:424) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.LivingEntity.tick(LivingEntity.java:2392) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.entity.Mob.tick(Mob.java:351) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tickNonPassenger(ServerLevel.java:753) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.guardEntityTick(Level.java:573) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.lambda$tick$2(ServerLevel.java:409) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:53) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+Transformer Audit:
+  net.minecraft.server.level.ServerLevel
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.world.entity.Entity
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.world.entity.LivingEntity
+    REASON: classloading
+  net.minecraft.world.entity.Mob
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.world.level.Level
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.world.level.entity.EntityTickList
+    REASON: classloading
+  net.minecraft.world.level.storage.loot.LootTable
+    REASON: classloading
+  net.minecraftforge.common.ForgeHooks
+    REASON: classloading
+  net.minecraftforge.common.ForgeInternalHandler
+    REASON: classloading
+-- Entity being ticked --
+Details:
+	Entity Type: minecraft:chicken (net.minecraft.world.entity.animal.Chicken)
+	Entity ID: 147
+	Entity Name: Chicken
+	Entity's Exact location: 0.50, -400.00, 0.50
+	Entity's Block location: World: (0,-400,0), Section: (at 0,0,0 in 0,-25,0; chunk contains blocks 0,-64,0 to 15,319,15), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,-64,0 to 511,319,511)
+	Entity's Momentum: 0.00, -0.00, 0.00
+	Entity's Passengers: []
+	Entity's Vehicle: null
+Stacktrace:
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.Level.guardEntityTick(Level.java:573) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.lambda$tick$2(ServerLevel.java:409) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.entity.EntityTickList.forEach(EntityTickList.java:53) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.tick(ServerLevel.java:389) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1021) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:911) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.server.IntegratedServer.tickServer(IntegratedServer.java:109) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:701) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[?:?]
+Transformer Audit:
+  net.minecraft.client.server.IntegratedServer
+    REASON: classloading
+  net.minecraft.server.MinecraftServer
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.server.level.ServerLevel
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.world.level.Level
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.world.level.entity.EntityTickList
+    REASON: classloading
+
+
+-- Affected level --
+Details:
+	All players: 1 total; [ServerPlayer['Dev'/1, l='ServerLevel[world]', x=3.00, y=-59.00, z=-3.20]]
+	Chunk stats: 1521
+	Level dimension: minecraft:overworld
+	Level spawn location: World: (0,-60,0), Section: (at 0,4,0 in 0,-4,0; chunk contains blocks 0,-64,0 to 15,319,15), Region: (0,0; contains chunks 0,0 to 31,31, blocks 0,-64,0 to 511,319,511)
+	Level time: 3165 game time, 8908 day time
+	Level name: world
+	Level game mode: Game mode: survival (ID 0). Hardcore: false. Commands: false
+	Level weather: Rain time: 1 (now: false), thunder time: 1 (now: false)
+	Known server brands: forge
+	Removed feature flags: 
+	Level was modded: true
+	Level storage version: 0x04ABD - Anvil
+	Loaded entity count: 83
+Stacktrace:
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.level.ServerLevel.fillReportDetails(ServerLevel.java:1697) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1024) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:911) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.server.IntegratedServer.tickServer(IntegratedServer.java:109) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:701) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[forge-1.21.1-52.1.20.jar%230!/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[?:?]
+Transformer Audit:
+  net.minecraft.client.server.IntegratedServer
+    REASON: classloading
+  net.minecraft.server.MinecraftServer
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.server.level.ServerLevel
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+
+
+-- System Details --
+Details:
+	Minecraft Version: 1.21.1
+	Minecraft Version ID: 1.21.1
+	Operating System: Linux (amd64) version 7.0.0-1020-azure
+	Java Version: 21.0.13.1, Eclipse Adoptium
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Eclipse Adoptium
+	Memory: 270102344 bytes (257 MiB) / 1067450368 bytes (1018 MiB) up to 4190109696 bytes (3996 MiB)
+	CPUs: 4
+	Processor Vendor: GenuineIntel
+	Processor Name: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+	Identifier: Intel64 Family 6 Model 106 Stepping 6
+	Microarchitecture: Ice Lake (Server)
+	Frequency (GHz): 2.80
+	Number of physical packages: 1
+	Number of physical CPUs: 2
+	Number of logical CPUs: 4
+	Graphics card #0 name: hyperv_drmdrmfb
+	Graphics card #0 vendor: unknown
+	Graphics card #0 VRAM (MiB): 0.00
+	Graphics card #0 deviceId: unknown
+	Graphics card #0 versionInfo: unknown
+	Virtual memory max (MiB): 11063.02
+	Virtual memory used (MiB): 3217.03
+	Swap memory total (MiB): 3072.00
+	Swap memory used (MiB): 0.00
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 82182.22, total: 147813.48
+	Space in storage for workdir (MiB): available: 82182.22, total: 147813.48
+	JVM Flags: 0 total; 
+	Server Running: true
+	Player Count: 1 / 8; [ServerPlayer['Dev'/1, l='ServerLevel[world]', x=3.00, y=-59.00, z=-3.20]]
+	Active Data Packs: vanilla, mod:forge, mod:axelis_core (incompatible)
+	Available Data Packs: bundle, mod:axelis_core (incompatible), mod:forge, trade_rebalance, vanilla
+	Enabled Feature Flags: minecraft:vanilla
+	World Generation: Stable
+	World Seed: 6856926346888492924
+	Type: Integrated Server (map_client.txt)
+	Is Modded: Definitely; Client brand changed to 'forge'; Server brand changed to 'forge'
+	Launched Version: MOD_DEV
+	ModLauncher: 10.2.4
+	ModLauncher launch target: forge_userdev_client
+	ModLauncher naming: mcp
+	ModLauncher services: 
+		/ slf4jfixer PLUGINSERVICE 
+		/ runtimedistcleaner PLUGINSERVICE 
+		/ runtime_enum_extender PLUGINSERVICE 
+		/ object_holder_definalize PLUGINSERVICE 
+		/ capability_token_subclass PLUGINSERVICE 
+		/ accesstransformer PLUGINSERVICE 
+		/ eventbus PLUGINSERVICE 
+		/ mixin PLUGINSERVICE 
+		/ fml TRANSFORMATIONSERVICE 
+		/ mixin TRANSFORMATIONSERVICE 
+	FML Language Providers: 
+		minecraft@1.0
+		lowcodefml@52
+		javafml@52.1.20
+	Mod List: 
+		                                                  |Minecraft                     |minecraft                     |1.21.1              |DONE      |Manifest: NOSIGNATURE
+		                                                  |Forge                         |forge                         |52.1.20             |DONE      |Manifest: NOSIGNATURE
+		main                                              |Axelis Core                   |axelis_core                   |2.0.0+1.21.1        |DONE      |Manifest: NOSIGNATURE
+	Crash Report UUID: 5672612b-72c2-44bb-86c9-557e3b774ecc
+	FML: 0.0
+	Forge: net.minecraftforge:52.1.20
+#@!@# Game crashed! Crash report saved to: #@!@# /home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-1.21.1/run/./crash-reports/crash-2026-12-10_12.43.52-server.txt
+[12:43:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[12:43:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[12:43:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[12:43:52] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[12:43:52] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12:43:52] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12:43:52] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+Something went wrong! Here is some debug info.
+Args: [--main, net.minecraftforge.bootstrap.ForgeBootstrap, --cache, /home/runner/.gradle/caches/minecraftforge/forgegradle/slime-launcher/cache/net/minecraftforge/forge/1.21.1-52.1.20, --metadata, /home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-1.21.1/build/minecraftforge/forgegradle/slimeLauncherMetadataForForge/metadata, --to-srg, /home/runner/.gradle/caches/minecraftforge/forgegradle/mavenizer/caches/mcp/de/oceanlabs/mcp/mcp_config/1.21.1-20240808.132146/data/mapings/official/1.21.1/official-1.21.1-obf.tsrg.gz, --to-obf, /home/runner/.gradle/caches/minecraftforge/forgegradle/mavenizer/caches/mcp/de/oceanlabs/mcp/mcp_config/1.21.1-20240808.132146/data/mapings/official/1.21.1/official-1.21.1-srg.tsrg.gz, --, --launchTarget, forge_userdev_client, --version, MOD_DEV, --assetIndex, {asset_index}, --assetsDir, {assets_root}, --gameDir, ., --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+JVM Args: [-Djava.net.preferIPv6Addresses=system]
+Environment:
+	MCP_MAPPINGS: official_1.21.1
+System:
+	axcore.autotest: axelis
+	forge.enableGameTest: true
+Options: SlimeLauncherOptionsImpl{name=client, mainClass=net.minecraftforge.bootstrap.ForgeBootstrap, args=[--launchTarget, forge_userdev_client, --version, MOD_DEV, --assetIndex, {asset_index}, --assetsDir, {assets_root}, --gameDir, ., --quickPlaySingleplayer, prueba, --width, 1280, --height, 720], jvmArgs=[-Djava.net.preferIPv6Addresses=system], classpath=[], minHeapSize=null, maxHeapSize=null, systemProperties={forge.enableGameTest=true, axcore.autotest=axelis}, environment={MCP_MAPPINGS={mcp_mappings}}, workingDir=/home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-1.21.1/run, client=true}
+
+> Task :runClient FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1796906415191.json
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':runClient'.
+> Process 'command '/usr/lib/jvm/temurin-21-jdk-amd64/bin/java'' finished with non-zero exit value 255
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 3m 42s
+4 actionable tasks: 1 executed, 3 up-to-date
