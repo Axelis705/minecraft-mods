@@ -26,6 +26,7 @@ public final class HudPacto {
     }
 
     static void dibujar(G g, int w, int h) {
+        BotonPacto.acomodar();
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.level == null) {
             return;

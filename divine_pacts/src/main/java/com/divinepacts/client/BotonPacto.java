@@ -11,8 +11,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraftforge.client.event.ScreenEvent;
 
 /**
- * Un botoncito en el inventario que abre la ventana del pacto (favor, don, carga...). En el de supervivencia va debajo, a la derecha
- * (ahí no estorba ni con el libro de recetas abierto); en el de creativo, a la derecha del panel.
+ * Un botoncito en el inventario que abre la ventana del pacto (favor, don, carga...). En el de supervivencia va pegado al botón del
+ * libro de recetas (y lo sigue cuando el libro se abre y el inventario se recorre); en el de creativo, a la izquierda del panel.
  *
  * <p>Va en su propia clase y NO en {@link ModClient}: en 26.3, una clase con {@code @Mod.EventBusSubscriber} no puede tener métodos
  * que reciban un evento sin {@code @SubscribeEvent} (el juego no arranca).
@@ -40,9 +40,24 @@ public final class BotonPacto {
         if (!creativo && !(s instanceof InventoryScreen)) {
             return;
         }
-        int x = creativo ? s.width / 2 + 102 : s.width / 2 + 68, y = creativo ? (s.height - 136) / 2 : (s.height - 166) / 2 + 169;
-        ultimo = Button.builder(Component.literal("\u263C").withStyle(ChatFormatting.GOLD), b -> ABRIR.run()).bounds(x, y, 20, 20)
+        int x = creativo ? s.width / 2 - 98 - 24 : s.width / 2 + 39, y = creativo ? (s.height - 136) / 2 + 4 : s.height / 2 - 22;
+        ultimo = Button.builder(Component.literal("\u263C").withStyle(ChatFormatting.GOLD), b -> ABRIR.run()).bounds(x, y, 20, 18)
                 .tooltip(Tooltip.create(Component.translatable("divine_pacts.boton"))).build();
         e.addListener(ultimo);
+        acomodar();
+    }
+
+    /** Cada cuadro: en el inventario de supervivencia, el botón se queda pegado a la derecha del botón del libro de recetas. */
+    static void acomodar() {
+        Screen s = com.axeliscore.plat.client.Screens.current();
+        if (ultimo == null || !(s instanceof InventoryScreen) || !s.children().contains(ultimo)) {
+            return;
+        }
+        for (net.minecraft.client.gui.components.events.GuiEventListener c : s.children()) {
+            if (c instanceof net.minecraft.client.gui.components.ImageButton libro) {
+                ultimo.setPosition(libro.getX() + 23, libro.getY());
+                return;
+            }
+        }
     }
 }
