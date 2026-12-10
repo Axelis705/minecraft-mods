@@ -241,7 +241,7 @@ def anubis():
     p.caja('pluma', [26.5, 59, -0.4], [7, 9, 0.8], liso(pluma))
     p.caja('pluma', [27.5, 68, -0.4], [5, 3, 0.8], liso(pluma))
     a = p.a
-    a.scale('raiz', [2.7, 2.7, 2.7])
+    a.scale('raiz', [2.2, 2.2, 2.2])
     a.pos('chacal', {0: [0, -110, 0], 0.5: ([0, 0, 0], REBOTE), 1.6: [0, 0, 0], 2.0: ([0, -110, 0], CAE)})
     a.rot('cabeza', {0: [0, 0, 0], 0.9: [0, 0, 0], 1.15: ([-26, 0, 0], REBOTE), 1.55: [-26, 0, 0], 1.8: [0, 0, 0]})
     a.scale('ojos', {0: [1, 1, 1], 0.9: [1, 1, 1], 1.1: [1.4, 1.6, 1], 1.5: [1.4, 1.6, 1], 1.7: [1, 1, 1]})
@@ -366,19 +366,19 @@ def zeus():
     r = random.Random(11)
     gris, gris2, claro, luz, blanco = (54, 58, 76), (84, 90, 112), (140, 148, 172), (255, 240, 150), (255, 255, 255)
     p.hueso('raiz')
-    p.hueso('nube', (0, 150, 0), 'raiz')
+    p.hueso('nube', (0, 66, 0), 'raiz')
     for k in range(34):
         ang, rad = r.uniform(0, 6.283), 100 * math.sqrt(r.uniform(0.02, 1))
         w, h = r.uniform(26, 44), r.uniform(12, 20)
-        x, z, y = math.cos(ang) * rad, math.sin(ang) * rad, 146 + r.uniform(-6, 10)
+        x, z, y = math.cos(ang) * rad, math.sin(ang) * rad, 62 + r.uniform(-6, 10)
         c = (gris, gris2, claro)[k % 3]
         p.caja('nube', [x - w / 2, y, z - w / 2], [w, h, w], lambda f, xx, yy, ww, hh, c=c: mix(claro, c, min(1, yy / max(1, hh - 1) + 0.25))
                if f != 'bottom' else mix(c, (20, 20, 30), 0.5))
     centro = [(0, 0, 7)] + [(math.cos(math.radians(a)) * 74, math.sin(math.radians(a)) * 74, 4.5) for a in range(20, 380, 60)]
     for k, (x, z, g) in enumerate(centro):
         h = 'rayo%d' % k
-        p.hueso(h, (x, 150, z), 'raiz', brilla=True)
-        zigzag(p, h, x, z, 0, 150, g, luz if k else blanco, 9, 12 if k else 16, semilla=20 + k)
+        p.hueso(h, (x, 66, z), 'raiz', brilla=True)
+        zigzag(p, h, x, z, 0, 66, g, luz if k else blanco, 6, 10 if k else 13, semilla=20 + k)
         p.caja(h, [x - g * 2, 0, z - g * 2], [g * 4, 1.2, g * 4], liso(luz))
         p.hueso('quema%d' % k, (x, 0, z), 'raiz')
         p.caja('quema%d' % k, [x - g * 2.6, 0.05, z - g * 2.6], [g * 5.2, 0.5, g * 5.2], liso((26, 24, 28)))
@@ -441,7 +441,7 @@ def hades():
         pico(p, 'llamas', math.cos(math.radians(ang)) * 30, 0, math.sin(math.radians(ang)) * 30, 6, 16 + (k % 3) * 6, (40, 90, 200), azul, luz)
     a = p.a
     a.scale('raiz', [2.4, 2.4, 2.4])
-    a.pos('yelmo', {0: [0, 300, 0], 0.42: ([0, 0, 0], CAE), 1.5: [0, 0, 0], 2.0: [0, 12, 0]})
+    a.pos('yelmo', {0: [0, 300, 0], 0.42: ([0, 17, 0], CAE), 1.5: [0, 17, 0], 2.0: [0, 30, 0]})
     a.rot('yelmo', {0: [0, -200, 0], 0.42: [0, 0, 0], 1.5: [0, 0, 0], 2.0: ([0, 260, 0], CAE)})
     a.scale('yelmo', {0: [1, 1, 1], 0.42: [1, 1, 1], 0.47: [1.25, 0.7, 1.25], 0.66: ([1, 1, 1], REBOTE), 1.5: [1, 1, 1], 2.0: ([0, 0, 0], CAE)})
     a.scale('llamas', {0: [0, 0, 0], 0.42: [0, 0, 0], 0.55: ([1, 1.6, 1], REBOTE), 0.8: [1, 0.9, 1], 1.0: [1, 1.4, 1], 1.2: [1, 0.8, 1], 1.4: [1, 1.3, 1],
@@ -496,6 +496,8 @@ def odin():
             p.a.rot(al, {round(t * 0.14, 3): [0, 0, sl * (48 if t % 2 else -34)] for t in range(17)})
     a = p.a
     a.scale('raiz', [2.5, 2.5, 2.5])
+    for h in ('ojo', 'runas', 'haces'):
+        a.pos(h, [0, -50, -50])
     a.scale('ojo', {0: [0, 0, 0], 0.3: ([1, 1, 1], REBOTE), 1.95: [1, 1, 1], 2.3: ([0, 0, 0], CAE)})
     a.pos('parpado_a', {0: [0, 0, 0], 0.4: [0, 0, 0], 0.62: ([0, 24, 0], REBOTE), 1.2: [0, 24, 0], 1.27: [0, 0, 0], 1.36: ([0, 24, 0], SALE), 1.85: [0, 24, 0],
                         2.0: [0, 0, 0]})
@@ -555,7 +557,7 @@ def ra():
                                 1.7: [0, 0, 1]})
         p.a.rot('aro%d' % k, {0: [0, 0, 0], 2.3: [0, 0, 200 * (1 if k % 2 else -1)]})
     a = p.a
-    a.scale('raiz', [2.4, 2.4, 2.4])
+    a.scale('raiz', [1.8, 1.8, 1.8])
     a.pos('disco', {0: [0, -120, 0], 0.45: ([0, 0, 0], REBOTE), 1.9: [0, 0, 0], 2.3: ([0, -120, 0], CAE)})
     a.scale('disco', {0: [1, 1, 1], 0.5: [1, 1, 1], 0.66: ([1.25, 1.25, 1], SALE), 0.74: ([0.9, 0.9, 1], CAE), 0.9: ([1, 1, 1], REBOTE)})
     a.rot('corona', {0: [0, 0, 0], 0.7: ([0, 0, 200], CAE), 2.3: [0, 0, 420]})
