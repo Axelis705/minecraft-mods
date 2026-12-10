@@ -1,0 +1,12 @@
+3	minecraft:sounds/mob/husk/step4.ogg	0.150	1.000	0.50	-60.00	6.25	false	LINEAR	0.50	-58.40	0.50	-0.0	16.0	hostile
+3	minecraft:sounds/mob/husk/step4.ogg	0.150	1.000	0.50	-60.00	9.25	false	LINEAR	0.50	-58.40	0.50	-0.0	16.0	hostile
+3	minecraft:sounds/mob/husk/step2.ogg	0.150	1.000	0.88	-60.00	11.63	false	LINEAR	0.50	-58.40	0.50	-0.0	16.0	hostile
+3	minecraft:sounds/item/armor/equip_leather3.ogg	1.200	0.600	0.50	-60.00	0.50	false	LINEAR	0.50	-58.40	0.50	-0.0	19.2	player
+11	minecraft:sounds/item/trident/riptide1.ogg	1.600	1.500	0.50	-60.00	0.50	false	LINEAR	0.50	-58.40	0.50	-0.0	25.6	player
+11	divine_pacts:sounds/k/cloth_1.ogg	1.600	1.200	0.50	-60.00	0.50	false	LINEAR	0.50	-58.40	0.50	-0.0	51.2	player
+11	divine_pacts:sounds/k/thruster_fire_0.ogg	1.200	1.600	0.50	-60.00	0.50	false	LINEAR	0.50	-58.40	0.50	-0.0	38.4	player
+18	minecraft:sounds/mob/husk/step2.ogg	0.150	1.000	0.25	-60.00	11.50	false	LINEAR	0.50	-58.40	0.50	-0.0	16.0	hostile
+23	minecraft:sounds/mob/husk/step3.ogg	0.150	1.000	0.38	-60.00	7.88	false	LINEAR	0.50	-58.40	0.50	-0.0	16.0	hostile
+23	minecraft:sounds/mob/husk/step2.ogg	0.150	1.000	1.75	-60.00	9.50	false	LINEAR	0.50	-58.40	0.50	-0.0	16.0	hostile
+38	minecraft:sounds/mob/husk/step1.ogg	0.150	1.000	0.38	-60.00	9.50	false	LINEAR	0.50	-58.40	0.50	-0.0	16.0	hostile
+38	minecraft:sounds/mob/husk/step4.ogg	0.150	1.000	3.50	-60.00	9.50	false	LINEAR	0.50	-58.40	0.50	-0.0	16.0	hostile

@@ -1,0 +1,6 @@
+hela_1 60 cuadros a 20 fps 2.4M
+hela_3 60 cuadros a 20 fps 7.7M
+hermes_1 48 cuadros a 20 fps 1.4M
+loki_1 64 cuadros a 20 fps 716K
+loki_3 64 cuadros a 20 fps 8.3M
+quetzalcoatl_3 130 cuadros a 20 fps 24M

@@ -1,0 +1,9 @@
+10	minecraft:sounds/mob/illusion_illager/prepare_mirror.ogg	1.600	1.100	0.50	-60.00	0.50	false	LINEAR	0.51	-56.00	-7.50	0.2	25.6	player
+10	minecraft:sounds/mob/illusion_illager/prepare_mirror.ogg	1.600	0.900	0.50	-60.00	9.50	false	LINEAR	0.51	-56.00	-7.50	0.2	25.6	player
+10	divine_pacts:sounds/k/force_field_4.ogg	1.400	1.300	0.50	-60.00	0.50	false	LINEAR	0.51	-56.00	-7.50	0.2	44.8	player
+20	minecraft:sounds/mob/endermen/portal2.ogg	1.400	1.300	0.50	-60.00	0.50	false	LINEAR	0.51	-56.00	-7.50	0.1	22.4	player
+20	minecraft:sounds/mob/endermen/portal.ogg	1.400	1.300	0.50	-60.00	9.50	false	LINEAR	0.51	-56.00	-7.50	0.1	22.4	player
+20	minecraft:sounds/entity/witch/ambient1.ogg	2.000	0.800	0.50	-60.00	0.50	false	LINEAR	0.51	-56.00	-7.50	0.1	32.0	player
+20	divine_pacts:sounds/k/question_0.ogg	1.400	0.800	0.50	-60.00	0.50	false	LINEAR	0.51	-56.00	-7.50	0.1	44.8	player
+30	minecraft:sounds/mob/husk/idle3.ogg	1.000	1.020	0.50	-60.00	0.50	false	LINEAR	0.50	-56.01	1.24	0.1	16.0	hostile
+36	minecraft:sounds/entity/witch/ambient1.ogg	1.600	1.100	0.50	-60.00	0.50	false	LINEAR	0.51	-56.01	2.58	0.1	25.6	player
