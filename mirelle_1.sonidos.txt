@@ -1,0 +1,12 @@
+11	minecraft:sounds/block/amethyst/shimmer.ogg	0.400	1.300	0.50	-60.00	0.50	false	LINEAR	0.50	-58.38	0.50	0.0	16.0	player
+11	minecraft:sounds/block/amethyst/resonate1.ogg	1.600	1.600	0.50	-60.00	0.50	false	LINEAR	0.50	-58.38	0.50	0.0	76.8	player
+14	minecraft:sounds/mob/husk/idle1.ogg	1.000	1.018	0.50	-60.00	10.50	false	LINEAR	0.50	-58.38	0.50	0.0	16.0	hostile
+16	divine_pacts:sounds/k/impact_glass_heavy_1.ogg	2.000	1.100	0.50	-60.00	0.50	false	LINEAR	0.50	-58.38	0.50	0.0	64.0	player
+16	minecraft:sounds/random/glass1.ogg	1.600	1.300	0.50	-60.00	0.50	false	LINEAR	0.50	-58.38	0.50	0.0	25.6	player
+16	minecraft:sounds/mob/illusion_illager/mirror_move1.ogg	1.600	1.200	0.50	-60.00	0.50	false	LINEAR	0.50	-58.38	0.50	0.0	25.6	player
+18	minecraft:sounds/mob/husk/idle2.ogg	1.000	0.867	2.50	-60.00	7.50	false	LINEAR	0.50	-58.38	0.50	0.0	16.0	hostile
+49	minecraft:sounds/mob/husk/step2.ogg	0.150	1.000	3.63	-60.00	6.25	false	LINEAR	0.50	-58.38	0.50	0.0	16.0	hostile
+64	minecraft:sounds/mob/husk/step3.ogg	0.150	1.000	4.88	-60.00	5.00	false	LINEAR	0.50	-58.38	0.50	0.0	16.0	hostile
+78	minecraft:sounds/mob/husk/step5.ogg	0.150	1.000	6.00	-60.00	3.88	false	LINEAR	0.50	-58.38	0.50	0.0	16.0	hostile
+78	minecraft:sounds/mob/husk/idle2.ogg	1.000	1.042	-2.50	-60.00	8.50	false	LINEAR	0.50	-58.38	0.50	0.0	16.0	hostile
+93	minecraft:sounds/mob/husk/step3.ogg	0.150	1.000	7.13	-60.00	2.75	false	LINEAR	0.50	-58.38	0.50	0.0	16.0	hostile

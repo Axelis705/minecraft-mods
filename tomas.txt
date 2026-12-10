@@ -1,0 +1,5 @@
+aevum_1 72 cuadros a 20 fps 1.9M
+ferrox_1 68 cuadros a 20 fps 4.6M
+mirelle_1 100 cuadros a 20 fps 1.5M
+mirelle_3 100 cuadros a 20 fps 9.9M
+nulo_1 56 cuadros a 20 fps 2.4M
