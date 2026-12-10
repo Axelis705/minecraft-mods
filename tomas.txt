@@ -1,0 +1,5 @@
+anubis_1 104 cuadros a 20 fps 2.9M
+poseidon_1 92 cuadros a 20 fps 5.3M
+poseidon_3 92 cuadros a 20 fps 11M
+thor_1 92 cuadros a 20 fps 2.7M
+thor_3 92 cuadros a 20 fps 9.5M
