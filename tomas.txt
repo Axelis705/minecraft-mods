@@ -1,0 +1,5 @@
+lithara_1 84 cuadros a 20 fps 3.6M
+poseidon_1 92 cuadros a 20 fps 5.1M
+quetzalcoatl_1 130 cuadros a 20 fps 2.1M
+quetzalcoatl_3 130 cuadros a 20 fps 22M
+thor_1 92 cuadros a 20 fps 2.8M
