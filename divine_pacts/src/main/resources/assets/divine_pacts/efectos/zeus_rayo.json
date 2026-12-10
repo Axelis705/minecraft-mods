@@ -40,31 +40,6 @@
    "retraso": 2
   },
   {
-   "particula": "onda_suelo",
-   "forma": "punto",
-   "cuantas": 1,
-   "velocidad": 0,
-   "color": "#FFFFFF",
-   "color2": "#F4E27A",
-   "tam": 0.4,
-   "tam2": 6.0,
-   "vida": 12,
-   "brillo": 1.0
-  },
-  {
-   "particula": "onda_suelo",
-   "forma": "punto",
-   "cuantas": 1,
-   "velocidad": 0,
-   "color": "#9AD0FF",
-   "color2": "#F4E27A",
-   "tam": 0.3,
-   "tam2": 4.0,
-   "vida": 16,
-   "brillo": 1.0,
-   "retraso": 4
-  },
-  {
    "particula": "chispa_luz",
    "forma": "esfera",
    "cuantas": 60,

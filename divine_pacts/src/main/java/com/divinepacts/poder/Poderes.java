@@ -23,18 +23,24 @@ public final class Poderes {
     /** En el jugador, y va con él mientras dura (alas, auras). */
     public static final int SIGUE = 2;
 
-    private record Escena(int lugar, int ticks) {
+    /** Dónde aparece, cuántos ticks dura y qué tan fuerte tiembla la pantalla de los que están cerca (0 = nada). */
+    private record Escena(int lugar, int ticks, float temblor) {
     }
 
     private static final ResourceLocation GESTOS = Ids.rl(DivinePacts.MODID, "animations/jugador.animation.json");
     private static final Map<String, Escena> ESCENAS = new HashMap<>();
 
     static {
-        ESCENAS.put("poseidon", new Escena(PIES, 32));
-        ESCENAS.put("thor", new Escena(PUNTO, 32));
-        ESCENAS.put("anubis", new Escena(PUNTO, 40));
-        ESCENAS.put("quetzalcoatl", new Escena(SIGUE, 32));
-        ESCENAS.put("lithara", new Escena(PIES, 34));
+        ESCENAS.put("poseidon", new Escena(PIES, 32, 0.5F));
+        ESCENAS.put("thor", new Escena(PUNTO, 32, 0.9F));
+        ESCENAS.put("anubis", new Escena(PUNTO, 40, 0.5F));
+        ESCENAS.put("quetzalcoatl", new Escena(SIGUE, 32, 0F));
+        ESCENAS.put("lithara", new Escena(PIES, 34, 0.7F));
+        ESCENAS.put("zeus", new Escena(PIES, 46, 0.9F));
+        ESCENAS.put("hades", new Escena(PIES, 40, 0.6F));
+        ESCENAS.put("odin", new Escena(PIES, 46, 0.3F));
+        ESCENAS.put("ra", new Escena(PIES, 46, 0.6F));
+        ESCENAS.put("nivara", new Escena(PIES, 40, 0.7F));
     }
 
     private Poderes() {
@@ -59,5 +65,8 @@ public final class Poderes {
         Aparicion.poner(l, dios, e.lugar() == PUNTO ? punto : e.lugar() == SIGUE ? p.position() : antes, p.getYRot(), e.ticks(),
                 e.lugar() == SIGUE ? p : null);
         PosesJugador.tocar(p, GESTOS, dios);
+        if (e.temblor() > 0) {
+            com.axeliscore.fx.Fx.shakeNear(p, 24, e.temblor(), 14);
+        }
     }
 }
