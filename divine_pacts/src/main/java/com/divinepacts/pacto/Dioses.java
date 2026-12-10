@@ -197,6 +197,10 @@ public final class Dioses {
         if (!p.isCreative()) {
             p.causeFoodExhaustion(0.08F);
         }
+        if (nivel >= 2) {
+            Vec3 atras = Combate.adelante(p.getYRot()).scale(-0.35);
+            Combate.particulas(p.level(), "smoke", p.position().add(atras.x, 1.95, atras.z), 2, 0.3, 0.1, 0.3, 0.01);
+        }
         int taller = Pactos.subio(p, e, Stats.INTERACT_WITH_ANVIL) + Pactos.subio(p, e, Stats.INTERACT_WITH_FURNACE)
                 + Pactos.subio(p, e, Stats.INTERACT_WITH_BLAST_FURNACE) + Pactos.subio(p, e, Stats.INTERACT_WITH_SMITHING_TABLE)
                 + Pactos.subio(p, e, Stats.INTERACT_WITH_GRINDSTONE);
@@ -287,6 +291,9 @@ public final class Dioses {
         if (pesada) {
             efecto(p, "slowness", 0);
         }
+        if (nivel >= 2) {
+            Combate.particulas(p.level(), "wax_off", p.position().add(0, 1.2, 0), 2, 0.5, 0.6, 0.5, 1);
+        }
         // dobles que quedaron de antes (se cerró el mundo con uno puesto): fuera, una vez al empezar (con el comando: las etiquetas
         // de las entidades cambiaron de nombre entre versiones)
         var s = Plat.server(p);
@@ -306,7 +313,7 @@ public final class Dioses {
             return false;
         }
         s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "execute as " + p.getStringUUID()
-                + " at @s run summon minecraft:armor_stand ~ ~ ~ {ShowArms:1b,NoBasePlate:1b,Tags:[\"" + DOBLE + "\"],Rotation:[" + p.getYRot() + "f,0f]}");
+                + " at @s run summon minecraft:armor_stand ~ ~ ~ {ShowArms:1b,NoBasePlate:1b,Invulnerable:1b,Tags:[\"" + DOBLE + "\"],Rotation:[" + p.getYRot() + "f,0f]}");
         LivingEntity doble = null;
         // el recién puesto: el soporte de armadura que acaba de nacer junto a ella
         for (LivingEntity x : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(2),
@@ -350,6 +357,9 @@ public final class Dioses {
         }
         if (nivel >= 3 && p.getHealth() < p.getMaxHealth() * 0.4F) {
             efecto(p, "speed", 0);
+        }
+        if (nivel >= 2) {
+            Combate.particulas(p.level(), "crimson_spore", p.position().add(0, 1.2, 0), 2, 0.5, 0.6, 0.5, 0);
         }
         Pactos.gota(p, e, dano / 800F + Pactos.subio(p, e, Stats.MOB_KILLS) * 0.5F);
         Pactos.favor(p, 5F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
@@ -420,6 +430,9 @@ public final class Dioses {
         if (nivel >= 2 && p.fallDistance > 5F && !p.isFallFlying()) {
             Plat.efecto(p, "minecraft:slow_falling", 30, 0);
         }
+        if (nivel >= 2) {
+            Combate.particulas(p.level(), "reverse_portal", p.position().add(0, 1.1, 0), 3, 0.4, 0.7, 0.4, 0.01);
+        }
         if (p.isInWater()) {
             Plat.hurt(p, Combate.fuente(p.level(), null), 1F);
         } else if (mojado(p)) {
@@ -444,6 +457,24 @@ public final class Dioses {
             destino = new Vec3(pos.getX() + 0.5, pos.getY() - (b.getDirection() == net.minecraft.core.Direction.DOWN ? 1 : 0), pos.getZ() + 0.5);
         } else {
             destino = p.getEyePosition().add(p.getLookAngle().scale(dist)).add(0, -1, 0);
+        }
+        // que quepa: si ahí no hay lugar prueba un bloque más arriba y luego va retrocediendo hacia él
+        Vec3 atras = p.getLookAngle().scale(-1);
+        boolean cabe = false;
+        for (int i = 0; i < 5 && !cabe; i++) {
+            for (Vec3 c : new Vec3[] {destino, destino.add(0, 1, 0)}) {
+                if (!cabe && p.level().noCollision(p.getBoundingBox().move(c.subtract(p.position())))) {
+                    destino = c;
+                    cabe = true;
+                }
+            }
+            if (!cabe) {
+                destino = destino.add(atras);
+            }
+        }
+        if (!cabe) {
+            Plat.msg(p, net.minecraft.network.chat.Component.translatable("divine_pacts.sin_paso"), true);
+            return false;
         }
         s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(),
                 "execute as " + p.getStringUUID() + " at @s run tp @s " + destino.x + " " + destino.y + " " + destino.z);
@@ -486,6 +517,9 @@ public final class Dioses {
             }
             if (nivel >= 2 && (p.isInLava() || p.isOnFire())) {
                 sanar(p, e, 2);
+            }
+            if (nivel == 2) {
+                Combate.particulas(p.level(), "lava", p.position().add(0, 1.0, 0), 1, 0.3, 0.4, 0.3, 0);
             }
             if (nivel >= 3) {
                 for (LivingEntity x : cerca(p, p.position(), 2.5)) {
