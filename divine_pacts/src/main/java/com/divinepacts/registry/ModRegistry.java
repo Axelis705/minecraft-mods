@@ -25,6 +25,12 @@ public final class ModRegistry {
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, DivinePacts.MODID);
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, DivinePacts.MODID);
 
+    /** Lo que los poderes hacen aparecer en el mundo (modelos animados). */
+    public static final net.minecraftforge.registries.RegistryObject<EntityType<com.divinepacts.poder.Aparicion>> APARICION = ENTITIES.register(
+            "aparicion", () -> com.axeliscore.plat.Reg.entity(DivinePacts.MODID, "aparicion",
+                    EntityType.Builder.<com.divinepacts.poder.Aparicion>of(com.divinepacts.poder.Aparicion::new, net.minecraft.world.entity.MobCategory.MISC)
+                            .sized(0.5F, 0.5F).clientTrackingRange(10).updateInterval(1).fireImmune()));
+
     private ModRegistry() {
     }
 

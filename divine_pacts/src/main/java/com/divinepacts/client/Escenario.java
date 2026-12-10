@@ -103,6 +103,15 @@ final class Escenario {
                 t.photo("2_" + d.id + "_3_espalda", 600, () -> camara(CameraType.THIRD_PERSON_BACK));
                 t.add(d.id + ": blanco", 900, () -> t.cmd("summon minecraft:husk 0.5 -60 5.5 {NoAI:1b,Rotation:[180f,0f]}"));
                 t.photo("3_" + d.id + "_poder", 450, () -> t.cmd(DivinePacts.MODID + " poder"));
+                if (com.divinepacts.poder.Poderes.tiene(d.id)) {
+                    t.add(d.id + ": modelo", 50, () -> {
+                        boolean hay = false;
+                        for (net.minecraft.world.entity.Entity x : Minecraft.getInstance().level.entitiesForRendering()) {
+                            hay |= x instanceof com.divinepacts.poder.Aparicion a && a.tipo().equals(d.id);
+                        }
+                        t.check(hay, "al usar el poder de " + d.id + " aparece su modelo animado");
+                    });
+                }
                 t.add(d.id + ": espera", 1200, () -> t.check(Nbt.l(ClientData.player(Pactos.M), "cd") > 0, "el poder de " + d.id + " se usó y dejó su espera"));
             }
             // con armadura puesta, la marca de esa parte se esconde (casco: cabeza; peto: cuerpo y brazos)

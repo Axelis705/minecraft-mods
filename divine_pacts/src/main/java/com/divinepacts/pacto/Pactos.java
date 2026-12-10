@@ -181,6 +181,7 @@ public final class Pactos {
         net.minecraft.world.phys.Vec3 antes = p.position(), mira = p.getLookAngle();
         net.minecraft.world.entity.LivingEntity blanco = Dioses.mirado(p, 24);
         net.minecraft.world.phys.Vec3 dondeBlanco = blanco == null ? null : blanco.position();
+        net.minecraft.world.phys.Vec3 punto = dondeBlanco != null ? dondeBlanco : p.pick(24, 1F, false).getLocation();
         int nivel = nivel(Nbt.f(t, "favor"));
         try {
             ok = d.poder.usar(p, nivel);
@@ -194,6 +195,8 @@ public final class Pactos {
         if (ok && p.level() instanceof net.minecraft.server.level.ServerLevel sl) {
             // el sonido propio del poder y sus efectos: a sus pies, desde sus ojos, sobre a quien miraba y donde quedó si se movió
             suena(p, M + ":poder." + d.id, 1.6F, 1F);
+            // el modelo animado del poder y el gesto del jugador
+            com.divinepacts.poder.Poderes.mostrar(p, d.id, antes, punto);
             float tam = 0.9F + nivel * 0.1F;
             String id = M + ":" + d.id;
             com.axeliscore.fx.Efectos.lanzar(sl, id, antes, mira, tam);

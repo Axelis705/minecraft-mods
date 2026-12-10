@@ -81,19 +81,20 @@ def mc(nombre, forma, cuantas, **kw):
 # ============================================================================================== los 25
 def poseidon():
     a, b, c = '#DFF6FF', '#3FB6E8', '#1B5FA8'
-    return {'': [onda_suelo(a, b, 0.4, 6.0, 16), onda_suelo(b, c, 0.3, 4.5, 20, retraso=4),
-                 polvo(b, a, 'anillo', 44, 1.8, radio=0.8, alto=0.3, velocidad=0.5, subir=0.12),
-                 mc('salpicar', 'anillo', 50, radio=1.2, alto=0.2, velocidad=0.5, subir=0.3),
-                 mc('burbuja', 'disco', 30, radio=3.5, alto=0.3, velocidad=0.12, hacia='arriba', duracion=14),
-                 luces(a, b, 'anillo', 26, 0.45, 0.1, 16, radio=1.0, alto=0.5, velocidad=0.42, hacia='afuera'),
-                 humo('#BFE8FF', '#5FA8D8', 12, 1.2, 0.2, 0.9, 2.4, 30, 0.14)]}
+    camino = dict(largo=11.0, duracion=22, dispersion=1.6)
+    return {'': [capa('salpicar', 'linea', cuantas=90, velocidad=0.3, hacia='arriba', **camino),
+                 capa('burbuja', 'linea', cuantas=40, velocidad=0.15, hacia='arriba', **camino),
+                 capa('polvo', 'linea', color=a, color2=b, tam=1.6, cuantas=60, velocidad=0.25, hacia='arriba', **camino),
+                 capa('luz', 'linea', color=a, color2=b, tam=0.4, tam2=0.08, vida=14, brillo=0.9, cuantas=30, velocidad=0.2, hacia='arriba', **camino),
+                 capa('humo_suave', 'linea', color='#E8F8FF', color2='#7FC0E8', tam=0.9, tam2=2.6, vida=30, brillo=0.6, cuantas=14, velocidad=0.05,
+                      hacia='arriba', largo=11.0, duracion=22, dispersion=1.2, retraso=8)]}
 
 
 def thor():
     a, b = '#FFFFFF', '#F2D34E'
-    golpe = [flash(a, b, 4.0, 1.0, 7), rayo(a, b, 0.7, 9.0, 8), rayo(b, '#FF9A2E', 0.3, 7.0, 12, retraso=3),
-             onda_suelo(a, b, 0.3, 4.5, 12), chispas(a, b, 46, 0.7, 0.3, 0.3, 0.03, 24),
-             humo('#6A6A78', '#2A2A30', 8, 0.5, 0.2, 0.8, 2.0, 30, 0.08)]
+    golpe = [flash(a, b, 4.0, 1.0, 7, retraso=5), rayo(a, b, 0.7, 9.0, 8, retraso=5), rayo(b, '#FF9A2E', 0.3, 7.0, 12, retraso=8),
+             chispas(a, b, 60, 0.8, 0.5, 0.3, 0.03, 26, retraso=5), chispas(a, b, 30, 0.5, 2.0, 0.2, 0.03, 20, forma='disco', hacia='arriba', retraso=6),
+             humo('#6A6A78', '#2A2A30', 12, 1.6, 0.2, 0.9, 2.4, 34, 0.12, retraso=6)]
     return {'': [onda_suelo(b, '#FF9A2E', 0.3, 2.4, 10), chispas(a, b, 18, 0.4, 0.3, 1.2, 0.03, 16),
                  luces(a, b, 'espiral', 24, 0.3, 0.08, 12, radio=0.7, alto=2.0, vueltas=2, duracion=6)],
             'blanco': golpe}
@@ -354,6 +355,10 @@ def ignar():
                  polvo(b, c, 'anillo', 46, 2.0, radio=1.2, alto=0.2, velocidad=0.6)]}
 
 
+# Los dioses que ya tienen su modelo animado (herramientas/poderes.py): el modelo es lo principal, así que aquí no llevan los anillos de
+# luz que se abren en el suelo (Axelis: «se repite mucho el mismo ataque de una onda alrededor del personaje»).
+CON_MODELO = {'poseidon', 'thor', 'anubis', 'quetzalcoatl', 'lithara'}
+
 DIOSES = [poseidon, thor, anubis, quetzalcoatl, lithara, zeus, hades, odin, ra, nivara, atenea, ares, hermes, loki, hela, morvek, zumbra, oor,
           resonna, aevum, ferrox, mirelle, sangrel, nulo, ignar]
 PARTES = ('', 'frente', 'blanco', 'llegada')
@@ -365,6 +370,8 @@ if __name__ == '__main__':
         partes = f()
         for parte in list(PARTES) + [k for k in partes if k not in PARTES]:
             capas = partes.get(parte, [])
+            if f.__name__ in CON_MODELO:
+                capas = [c for c in capas if c['particula'] not in ('onda_suelo', 'onda')]
             nombre = f.__name__ + ('_' + parte if parte else '')
             with open(os.path.join(OUT, nombre + '.json'), 'w', encoding='utf-8') as fh:
                 json.dump({'capas': capas}, fh, ensure_ascii=False, indent=1)

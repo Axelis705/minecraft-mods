@@ -25,7 +25,7 @@ public final class ModClient {
 
     @SubscribeEvent
     public static void onRenderers(EntityRenderersEvent.RegisterRenderers e) {
-        // e.registerEntityRenderer(ModRegistry.ALGO.get(), c -> new com.axeliscore.client.SimpleGeoRenderer<>(c, DivinePacts.MODID, "algo", 0.5F, 1F));
+        e.registerEntityRenderer(com.divinepacts.registry.ModRegistry.APARICION.get(), AparicionRenderer::new);
     }
 
     @SubscribeEvent
