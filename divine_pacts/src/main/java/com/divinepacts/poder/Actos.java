@@ -1179,4 +1179,343 @@ public final class Actos {
         }
         return true;
     }
+
+    // ================================================================== 16. Morvek: las esporas
+
+    /** El hongo revienta en este tick (1.0 s); su nube llega a este radio en estos ticks. */
+    private static final int HONGO_REVIENTA = 21, HONGO_CORRE = 7;
+
+    /**
+     * Donde mira (hasta 10 bloques) brota un hongo enorme que se hincha latiendo durante un segundo (da tiempo de correr) y
+     * <b>revienta</b>: la nube de esporas se abre 5, 5.5 o 6 bloques y a cada enemigo que alcanza lo golpea, lo envenena, lo
+     * marea y lo frena; a sus pies le brotan hongos mientras dura el veneno.
+     */
+    public static boolean esporas(ServerPlayer p, int nivel) {
+        ServerLevel l = (ServerLevel) p.level();
+        final double radio = 4.5 + nivel * 0.5;
+        var mira = p.pick(10, 1F, false);
+        Vec3 punto = mira.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? p.position().add(frente(p).scale(5)) : mira.getLocation();
+        final Vec3 c = suelo(l, punto.add(0, 0.5, 0));
+        Aparicion.poner(l, "morvek", c, p.getYRot(), 64, null, (float) (radio / 5));
+        PosesJugador.tocar(p, GESTOS, "morvek");
+        son(l, c, "minecraft:block.fungus.place", 2F, 0.5F);
+        son(l, c, "divine_pacts:k.slime", 1.6F, 0.7F);
+        for (int t : new int[] {6, 11, 15, 18}) {
+            Poderes.en(p, t, () -> {
+                son(l, c, "minecraft:entity.puffer_fish.blow_up", 1.6F, 0.5F + 0.05F * (float) Math.random());
+                Combate.particulas(l, "spore_blossom_air", c.add(0, 3, 0), 10, 0.8, 0.5, 0.8, 0.01);
+            });
+        }
+        Set<UUID> dados = new HashSet<>();
+        Poderes.en(p, HONGO_REVIENTA, () -> {
+            son(l, c, "minecraft:entity.puffer_fish.blow_out", 2.2F, 0.5F);
+            son(l, c, "divine_pacts:k.explosion_crunch", 1.6F, 1.2F);
+            son(l, c, "divine_pacts:k.slime", 2F, 0.5F);
+            son(l, c, "minecraft:block.wart_block.break", 2F, 0.6F);
+            Fx.shakeNear(p, 16, 0.5F, 10);
+            Combate.particulas(l, "spore_blossom_air", c.add(0, 1.5, 0), 140, radio * 0.5, 1.2, radio * 0.5, 0.01);
+            Combate.particulas(l, "mycelium", c.add(0, 1, 0), 90, radio * 0.5, 0.9, radio * 0.5, 0.01);
+        });
+        for (int k = 1; k <= HONGO_CORRE; k++) {
+            final double r = radio * k / HONGO_CORRE;
+            Poderes.en(p, HONGO_REVIENTA + k, () -> {
+                for (LivingEntity e : enCaja(p, c.add(0, 2, 0), r, 4)) {
+                    if (plano(e.position(), c) > r || !dados.add(e.getUUID())) {
+                        continue;
+                    }
+                    int veneno = 100 + nivel * 40;
+                    Dioses.golpe(p, e, 2F + nivel);
+                    Plat.efecto(e, "minecraft:poison", veneno, 1);
+                    Plat.efecto(e, "minecraft:nausea", 140, 0);
+                    Plat.efecto(e, "minecraft:slowness", 80, 0);
+                    Aparicion.poner(l, "morvek_brote", suelo(l, e.position().add(0, 0.3, 0)), (float) (Math.random() * 360), Math.min(veneno, 120), null);
+                    son(l, e.position(), "minecraft:block.fungus.place", 1.2F, 1.2F);
+                }
+            });
+        }
+        return true;
+    }
+
+    // ================================================================== 17. Zumbra: el enjambre
+
+    /** El enjambre tarda esto en llegar, pica en estos ticks (contados desde que sale) y cubre este radio. */
+    private static final int ENJAMBRE_VIAJE = 10;
+    private static final int[] ENJAMBRE_PICA = {14, 24, 34, 44, 54};
+    private static final double ENJAMBRE_RADIO = 3.5;
+
+    /**
+     * El enjambre sale de él, <b>vuela hasta donde mira</b> (a quien mira, o al suelo, hasta 16, 18 o 20 bloques) y se
+     * arremolina ahí tres segundos: a todo enemigo dentro de la nube (3.5 bloques) lo pica cinco veces, lo envenena, lo ciega
+     * y lo frena. Si el que miraba se mueve, el enjambre lo persigue.
+     */
+    public static boolean enjambre(ServerPlayer p, int nivel) {
+        ServerLevel l = (ServerLevel) p.level();
+        double dist = 14 + nivel * 2;
+        final LivingEntity t = Dioses.mirado(p, dist);
+        var mira = p.pick(dist, 1F, false);
+        final Vec3 fijo = suelo(l, (mira.getType() == net.minecraft.world.phys.HitResult.Type.MISS ? p.position().add(frente(p).scale(8)) : mira.getLocation()).add(0, 0.5, 0));
+        // sale apretado y un poco por delante (encima taparía la vista de quien lo lanza)
+        final Vec3 sale = p.position().add(frente(p).scale(1.6)).add(0, 1, 0);
+        final Aparicion nube = Aparicion.poner(l, "zumbra", sale, p.getYRot(), 76, null);
+        PosesJugador.tocar(p, GESTOS, "zumbra");
+        son(l, sale, "minecraft:block.beehive.exit", 2F, 0.7F);
+        son(l, sale, "minecraft:entity.bee.loop_aggressive", 2F, 1.2F);
+        // dónde está el enjambre: vuela hacia su presa y luego la sigue (despacio)
+        final Vec3[] donde = {sale};
+        for (int k = 1; k <= 66; k++) {
+            final int kk = k;
+            Poderes.en(p, k, () -> {
+                Vec3 meta = t != null && t.isAlive() ? t.position().add(0, 1, 0) : fijo.add(0, 1, 0);
+                Vec3 d = meta.subtract(donde[0]);
+                double paso = kk <= ENJAMBRE_VIAJE ? d.length() / (ENJAMBRE_VIAJE - kk + 1) : Math.min(d.length(), 0.22);
+                if (d.length() > 0.01) {
+                    donde[0] = donde[0].add(d.normalize().scale(paso));
+                }
+                nube.setPos(donde[0].x, donde[0].y - 1, donde[0].z);
+                if (kk % 18 == 0) {
+                    son(l, donde[0], "minecraft:entity.bee.loop_aggressive", 1.8F, 0.9F + (float) Math.random() * 0.5F);
+                }
+            });
+        }
+        for (int tick : ENJAMBRE_PICA) {
+            Poderes.en(p, tick, () -> {
+                boolean pico = false;
+                for (LivingEntity e : enCaja(p, donde[0], ENJAMBRE_RADIO, 3)) {
+                    if (plano(e.position(), donde[0]) > ENJAMBRE_RADIO) {
+                        continue;
+                    }
+                    Dioses.golpe(p, e, (3F + nivel) / 3F);
+                    Plat.efecto(e, "minecraft:poison", 100 + nivel * 40, 1);
+                    Plat.efecto(e, "minecraft:blindness", 50, 0);
+                    Plat.efecto(e, "minecraft:slowness", 60, 1);
+                    Combate.particulas(l, "crit", e.position().add(0, 1, 0), 10, 0.4, 0.7, 0.4, 0.3);
+                    Combate.particulas(l, "wax_on", e.position().add(0, 1, 0), 8, 0.4, 0.6, 0.4, 2);
+                    pico = true;
+                }
+                if (pico) {
+                    son(l, donde[0], "minecraft:entity.bee.sting", 1.6F, 0.8F + (float) Math.random() * 0.4F);
+                    son(l, donde[0], "divine_pacts:k.knife_slice", 0.8F, 1.6F);
+                }
+            });
+        }
+        return true;
+    }
+
+    // ================================================================== 18. Oor: los tentáculos
+
+    /** Los tentáculos cierran en este tick, tiran en este y el del pozo de Oor aplasta en este. El pozo agarra este radio. */
+    private static final int OOR_AGARRA = 9, OOR_TIRA = 15, OOR_APLASTA = 27;
+    private static final double OOR_POZO = 2.2, OOR_GOLPE = 2.6;
+
+    /**
+     * Mira a alguien (16, 20 o 24 bloques): un pozo negro se abre bajo él y cinco tentáculos suben, lo envuelven (a él y a quien
+     * pise el pozo) y lo dejan a oscuras; de un tirón <b>lo arrastran hasta Oor</b>, y al llegar otro tentáculo, más grueso,
+     * sale del pozo que se abre a los pies de Oor y <b>los aplasta</b>.
+     */
+    public static boolean tentaculos(ServerPlayer p, int nivel) {
+        LivingEntity t = Dioses.mirado(p, 12 + nivel * 4);
+        if (t == null) {
+            Plat.msg(p, Component.translatable("divine_pacts.sin_blanco"), true);
+            return false;
+        }
+        ServerLevel l = (ServerLevel) p.level();
+        final Vec3 c = suelo(l, t.position().add(0, 0.3, 0)), f = frente(p);
+        final Vec3 llegada = suelo(l, p.position().add(f.scale(2.4)).add(0, 0.5, 0));
+        Aparicion.poner(l, "oor", c, Combate.giro(p.position(), c), 44, null);
+        PosesJugador.tocar(p, GESTOS, "oor");
+        son(l, c, "minecraft:entity.elder_guardian.curse", 1.2F, 0.6F);
+        son(l, c, "divine_pacts:k.slime", 2F, 0.5F);
+        son(l, c, "minecraft:entity.squid.squirt", 2F, 0.5F);
+        List<LivingEntity> presos = new ArrayList<>();
+        Poderes.en(p, OOR_AGARRA, () -> {
+            if (t.isAlive()) {
+                presos.add(t);
+            }
+            for (LivingEntity e : enCaja(p, c.add(0, 1, 0), OOR_POZO, 3)) {
+                if (e != t && plano(e.position(), c) <= OOR_POZO) {
+                    presos.add(e);
+                }
+            }
+            for (LivingEntity e : presos) {
+                Plat.efecto(e, "minecraft:slowness", OOR_TIRA - OOR_AGARRA + 2, 9);
+                Plat.efecto(e, "minecraft:darkness", 100, 0);
+                Dioses.golpe(p, e, 1F + nivel);
+            }
+            son(l, c, "divine_pacts:k.impact_soft_heavy", 1.8F, 0.6F);
+            son(l, c, "divine_pacts:k.slime", 2F, 0.8F);
+        });
+        Poderes.en(p, OOR_TIRA, () -> {
+            for (LivingEntity e : presos) {
+                Vec3 d = llegada.subtract(e.position());
+                double dist = Math.max(0.1, Math.sqrt(d.x * d.x + d.z * d.z)), fuerza = Math.min(3.2, 0.5 + dist * 0.2);
+                Plat.push(e, d.x / dist * fuerza, 0.42, d.z / dist * fuerza);
+                Combate.particulas(l, "squid_ink", e.position().add(0, 1, 0), 16, 0.4, 0.6, 0.4, 0.03);
+            }
+            son(l, c, "minecraft:entity.fishing_bobber.retrieve", 2F, 0.5F);
+            son(l, c, "minecraft:entity.generic.splash", 1.6F, 0.5F);
+            Aparicion.poner(l, "oor_golpe", llegada, (float) Math.toDegrees(Math.atan2(-f.x, f.z)), 34, null);
+            son(l, llegada, "divine_pacts:k.slime", 1.8F, 0.6F);
+        });
+        Poderes.en(p, OOR_APLASTA, () -> {
+            Set<UUID> ya = new HashSet<>();
+            List<LivingEntity> golpeados = new ArrayList<>(presos);
+            golpeados.addAll(enCaja(p, llegada.add(0, 1, 0), OOR_GOLPE, 3));
+            for (LivingEntity e : golpeados) {
+                if (!e.isAlive() || plano(e.position(), llegada) > OOR_GOLPE + 0.6 || !ya.add(e.getUUID())) {
+                    continue;
+                }
+                Dioses.golpe(p, e, 2F + nivel);
+                Plat.efecto(e, "minecraft:slowness", 60 + nivel * 20, 2);
+                Combate.particulas(l, "glow_squid_ink", e.position().add(0, 1, 0), 16, 0.4, 0.6, 0.4, 0.03);
+            }
+            son(l, llegada, "divine_pacts:k.impact_soft_heavy", 2.2F, 0.5F);
+            son(l, llegada, "divine_pacts:k.low_frequency_explosion", 1.6F, 1.1F);
+            son(l, llegada, "minecraft:entity.generic.splash", 2F, 0.5F);
+            Combate.particulas(l, "squid_ink", llegada.add(0, 0.4, 0), 40, 1.4, 0.3, 1.4, 0.05);
+            Fx.shakeNear(p, 14, 0.7F, 10);
+        });
+        return true;
+    }
+
+    // ================================================================== 19. Resonna: el alarido
+
+    /** Las tres ondas salen en estos ticks (0.45, 0.85 y 1.25 s) y cada una tarda esto en llegar al borde. */
+    private static final int[] ALARIDO_ONDAS = {10, 18, 26};
+    private static final int ALARIDO_CORRE = 8;
+
+    /**
+     * Toma aire (el sonido se recoge hacia ella) y grita: <b>tres ondas de sonido</b> corren 6, 7 u 8 bloques. La primera golpea
+     * y aleja a quien alcanza; la segunda lo deja casi quieto; la tercera lo debilita y lo marea. Rompe el cristal cercano (si
+     * puede construir ahí).
+     */
+    public static boolean alarido(ServerPlayer p, int nivel) {
+        ServerLevel l = (ServerLevel) p.level();
+        final double radio = 5 + nivel;
+        final Vec3 o = suelo(l, p.position().add(0, 0.3, 0));
+        Aparicion.poner(l, "resonna", o, p.getYRot(), 50, null, (float) (radio / 7));
+        PosesJugador.tocar(p, GESTOS, "resonna");
+        son(l, o, "minecraft:block.bell.resonate", 1.6F, 1.6F);
+        son(l, o, "divine_pacts:k.force_field", 1.4F, 1.4F);
+        for (int n = 0; n < ALARIDO_ONDAS.length; n++) {
+            final int onda = n;
+            Set<UUID> dados = new HashSet<>();
+            Poderes.en(p, ALARIDO_ONDAS[n], () -> {
+                son(l, o, "divine_pacts:k.low_frequency_explosion", 2F - onda * 0.3F, 1.3F - onda * 0.2F);
+                son(l, o, "minecraft:block.bell.resonate", 2F, 1.5F - onda * 0.3F);
+                if (onda == 0) {
+                    son(l, o, "minecraft:entity.ghast.scream", 1.6F, 1.5F);
+                    son(l, o, "minecraft:entity.allay.death", 1.6F, 0.6F);
+                    son(l, o, "divine_pacts:k.impact_glass_heavy", 1.8F, 0.9F);
+                    romperCristal(p);
+                }
+                Fx.shakeNear(p, radio + 4, 0.7F - onda * 0.15F, 8);
+                Combate.particulas(l, "note", o.add(0, 1.4, 0), 10, radio * 0.3, 0.6, radio * 0.3, 1);
+            });
+            for (int k = 1; k <= ALARIDO_CORRE; k++) {
+                final double r = radio * k / ALARIDO_CORRE;
+                Poderes.en(p, ALARIDO_ONDAS[n] + k, () -> {
+                    for (LivingEntity e : enCaja(p, o.add(0, 2, 0), r, 4)) {
+                        if (plano(e.position(), o) > r || !dados.add(e.getUUID())) {
+                            continue;
+                        }
+                        if (onda == 0) {
+                            Dioses.golpe(p, e, 2F + nivel * 0.5F);
+                            Combate.empujarDesde(e, o, 1.3, 0.4);
+                        } else if (onda == 1) {
+                            Dioses.golpe(p, e, 1F + nivel * 0.25F);
+                            Plat.efecto(e, "minecraft:slowness", 60, 3);
+                        } else {
+                            Dioses.golpe(p, e, 1F + nivel * 0.25F);
+                            Plat.efecto(e, "minecraft:weakness", 100, 0);
+                            Plat.efecto(e, "minecraft:nausea", 120, 0);
+                        }
+                        Combate.particulas(l, "note", e.position().add(0, 1.6, 0), 3, 0.3, 0.3, 0.3, 1);
+                    }
+                });
+            }
+        }
+        return true;
+    }
+
+    private static void romperCristal(ServerPlayer p) {
+        if (!p.mayBuild()) {
+            return;
+        }
+        List<net.minecraft.core.BlockPos> vidrios = new ArrayList<>();
+        for (net.minecraft.core.BlockPos b : net.minecraft.core.BlockPos.betweenClosed(p.blockPosition().offset(-3, -1, -3), p.blockPosition().offset(3, 3, 3))) {
+            if (net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(p.level().getBlockState(b).getBlock()).getPath().contains("glass")) {
+                vidrios.add(b.immutable());
+            }
+        }
+        for (net.minecraft.core.BlockPos b : vidrios) {
+            p.level().destroyBlock(b, false);
+        }
+    }
+
+    // ================================================================== 20. Aevum: el retorno
+
+    /** Vuelve en este tick (0.5 s); al llegar, el tiempo se frena en este radio. */
+    private static final int RETORNO_VUELVE = 10;
+    private static final double RETORNO_FRENA = 4;
+
+    /**
+     * Un reloj se abre a sus pies y sus manecillas giran al revés cada vez más rápido; el camino que anduvo se enciende hacia
+     * atrás y, a los 0.5 s, <b>vuelve a donde estaba</b> hace 5, 6 o 7 segundos, con la vida que tenía entonces si era más. Al
+     * llegar, el reloj da la hora y <b>el tiempo se frena</b> para los enemigos a 4 bloques.
+     */
+    public static boolean retorno(ServerPlayer p, int nivel) {
+        Dioses.Pasado m = Dioses.pasado(p, nivel);
+        var s = Plat.server(p);
+        if (m == null || s == null) {
+            Plat.msg(p, Component.translatable("divine_pacts.sin_pasado"), true);
+            return false;
+        }
+        ServerLevel l = (ServerLevel) p.level();
+        final Vec3 antes = suelo(l, p.position().add(0, 0.3, 0)), alla = m.donde();
+        Aparicion.poner(l, "aevum", antes, p.getYRot(), 30, null);
+        PosesJugador.tocar(p, GESTOS, "aevum");
+        son(l, antes, "divine_pacts:k.bong", 1.6F, 0.6F);
+        son(l, antes, "minecraft:block.conduit.activate", 1.4F, 1.4F);
+        // tic, tic, tic... cada vez más seguido
+        for (int t : new int[] {0, 3, 5, 7, 8, 9}) {
+            Poderes.en(p, t, () -> son(l, antes, "divine_pacts:k.tick", 2F, 0.8F + (float) Math.random() * 0.1F));
+        }
+        // el camino desandado: un eco en cada sitio por donde pasó, del más reciente al más antiguo
+        int n = m.camino().size();
+        for (int i = 0; i < n; i++) {
+            final Vec3 q = m.camino().get(i);
+            Poderes.en(p, 1 + i * (RETORNO_VUELVE - 2) / Math.max(1, n), () -> Aparicion.poner(l, "aevum_eco", q, p.getYRot(), 20, null));
+        }
+        Poderes.en(p, RETORNO_VUELVE, () -> {
+            s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(),
+                    "execute as " + p.getStringUUID() + " at @s run tp @s " + alla.x + " " + alla.y + " " + alla.z);
+            if (m.vida() > p.getHealth()) {
+                p.setHealth(Math.min(p.getMaxHealth(), m.vida()));
+            }
+            p.clearFire();
+            p.resetFallDistance();
+            Dioses.olvidar(p);
+            Fx.flash(p, 0x40FFD9A0, 8);
+            Aparicion.poner(l, "aevum_llegada", alla, p.getYRot(), 44, null);
+            for (Vec3 c : new Vec3[] {antes, alla}) {
+                Combate.particulas(l, "reverse_portal", c.add(0, 1, 0), 50, 0.3, 0.8, 0.3, 0.05);
+                Combate.particulas(l, "end_rod", c.add(0, 1, 0), 12, 0.3, 0.8, 0.3, 0.02);
+            }
+            son(l, alla, "minecraft:entity.illusioner.mirror_move", 1.6F, 1.2F);
+            son(l, alla, "divine_pacts:k.maximize", 1.8F, 0.7F);
+        });
+        // da la hora: el tiempo se frena alrededor (el aro de la llegada mide lo mismo)
+        Poderes.en(p, RETORNO_VUELVE + 7, () -> {
+            son(l, alla, "divine_pacts:k.impact_bell_heavy", 2F, 1.2F);
+            son(l, alla, "divine_pacts:k.bong", 2F, 0.5F);
+            for (LivingEntity e : enCaja(p, alla.add(0, 1, 0), RETORNO_FRENA, 3)) {
+                if (plano(e.position(), alla) <= RETORNO_FRENA) {
+                    Plat.efecto(e, "minecraft:slowness", 60 + nivel * 20, 3);
+                    Plat.efecto(e, "minecraft:mining_fatigue", 60 + nivel * 20, 1);
+                    Combate.particulas(l, "reverse_portal", e.position().add(0, 1, 0), 14, 0.3, 0.6, 0.3, 0.02);
+                }
+            }
+        });
+        return true;
+    }
 }

@@ -1,0 +1,131 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.poder_aevum_eco.aparecer": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 1.0,
+   "bones": {
+    "aro": {
+     "scale": {
+      "0.0": [
+       0.2,
+       1,
+       0.2
+      ],
+      "0.15": {
+       "vector": [
+        1.2,
+        1,
+        1.2
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.6": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.95": {
+       "vector": [
+        0,
+        1,
+        0
+       ],
+       "easing": "easeInQuad"
+      },
+      "0.97": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      }
+     },
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "1.0": {
+       "vector": [
+        0,
+        -360,
+        0
+       ],
+       "easing": "linear"
+      }
+     }
+    },
+    "briznas": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.1": {
+       "post": [
+        1,
+        0.2,
+        1
+       ],
+       "lerp_mode": "step"
+      },
+      "0.4": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.9": {
+       "vector": [
+        0.2,
+        1.4,
+        0.2
+       ],
+       "easing": "easeInQuad"
+      },
+      "0.92": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      }
+     },
+     "position": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.1": [
+       0,
+       0,
+       0
+      ],
+      "0.9": {
+       "vector": [
+        0,
+        16,
+        0
+       ],
+       "easing": "easeOutQuad"
+      }
+     }
+    }
+   }
+  }
+ }
+}

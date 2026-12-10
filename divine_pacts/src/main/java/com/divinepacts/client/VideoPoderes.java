@@ -24,6 +24,10 @@ final class VideoPoderes {
 
     /** Un poder: cuánto dura la toma, a qué distancia va la cámara de atrás y los enemigos que se ponen (x, z; "q" = quieto). */
     private record Poder(String dios, float seg, float lejos, float alto, String... husks) {
+        /** Cuántos bloques por delante del origen empieza (solo Aevum: su pasado queda en el origen). */
+        double adelante() {
+            return dios.equals("aevum") ? 9 : 0;
+        }
     }
 
     private static final Poder[] PODERES = {
@@ -42,6 +46,11 @@ final class VideoPoderes {
         new Poder("hermes", 2.4F, 7F, 3.5F, "0.5 4", "0.5 7", "1.5 9"),
         new Poder("loki", 3.2F, 8F, 4F, "0.5 9 q"),
         new Poder("hela", 3.0F, 9F, 5.5F, "3 0.5", "0.5 4", "-3 0.5", "0.5 -3", "2.5 2.5"),
+        new Poder("morvek", 4.6F, 9F, 5F, "0.5 5", "3.5 6.5", "-3 4", "1.5 8.5", "8 9"),
+        new Poder("zumbra", 5.0F, 9F, 4.5F, "0.5 9 q", "2.5 10", "-1.5 10.5", "7 6"),
+        new Poder("oor", 3.6F, 8F, 4F, "0.5 10 q", "1.9 10.6", "-6 9"),
+        new Poder("resonna", 3.8F, 10F, 5.5F, "3 3", "-3 2", "0.5 5", "5 -2", "9 7"),
+        new Poder("aevum", 3.6F, 9F, 5F, "2.5 2", "-2.5 1.5", "0.5 -3", "3 11"),
     };
 
     private static void escenario(ClientTest.Script t) {
@@ -74,10 +83,15 @@ final class VideoPoderes {
                     t.cmd(DivinePacts.MODID + " dios " + p.dios());
                     t.cmd(DivinePacts.MODID + " favor 100");
                 });
+                // quien vuelve atrás en el tiempo necesita un camino andado: tres pasos antes de la toma
+                for (int paso = 1; paso <= 2 && p.adelante() > 0; paso++) {
+                    final double z = 0.5 + p.adelante() * paso / 3.0;
+                    t.add(nombre + ": camino " + paso, 1000, () -> t.cmd("tp @a 0.5 -60 " + z + " 0 0"));
+                }
                 t.add(nombre + ": enemigos", 700, () -> {
                     // la ventana de elegir dios se abre sola al entrar sin pacto: fuera
                     com.axeliscore.plat.client.Screens.close();
-                    t.cmd("tp @a 0.5 -60 0.5 0 0");
+                    t.cmd("tp @a 0.5 -60 " + (0.5 + p.adelante()) + " 0 0");
                     for (String h : p.husks()) {
                         String[] q = h.split(" ");
                         t.cmd("summon minecraft:husk " + q[0] + " -60 " + q[1] + " {Rotation:[180f,0f],PersistenceRequired:1b" + (q.length > 2 ? ",NoAI:1b" : "") + "}");
@@ -85,7 +99,7 @@ final class VideoPoderes {
                 });
                 Grabadora.Toma toma;
                 if (vista == 1) {
-                    toma = new Grabadora.Toma(nombre, p.seg(), Grabadora.fija(new Vec3(0.5, -58.4, 0.5), new Vec3(0.5, -58.4, 10))).primeraPersona();
+                    toma = new Grabadora.Toma(nombre, p.seg(), Grabadora.fija(new Vec3(0.5, -58.4, 0.5 + p.adelante()), new Vec3(0.5, -58.4, 10 + p.adelante()))).primeraPersona();
                 } else {
                     toma = new Grabadora.Toma(nombre, p.seg(), Camarografo.detras(Camarografo.jugador()).distancia(p.lejos()).altura(p.alto())).conJugador();
                 }

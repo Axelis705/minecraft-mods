@@ -41,17 +41,12 @@ public final class Poderes {
     private static final Map<String, Escena> ESCENAS = new HashMap<>();
 
     static {
-        ESCENAS.put("morvek", new Escena(PIES, 40, 0.5F));
-        ESCENAS.put("zumbra", new Escena(PUNTO, 38, 0.3F));
-        ESCENAS.put("oor", new Escena(PUNTO, 42, 0.7F));
-        ESCENAS.put("resonna", new Escena(PIES, 40, 0.8F));
-        // el reloj aparece en los dos extremos del Retorno: de donde se fue y a donde volvió
-        ESCENAS.put("aevum", new Escena(SIGUE, 38, 0.3F, "aevum"));
     }
 
     /** Los poderes que ya son una obra a tiempo: {@link Actos} pone sus modelos, sonidos y golpes; aquí no se les añade nada. */
     private static final Set<String> A_TIEMPO = Set.of("poseidon", "thor", "anubis", "quetzalcoatl", "lithara", "zeus", "hades", "odin", "ra", "nivara",
-            "atenea", "ares", "hermes", "loki", "hela");
+            "atenea", "ares", "hermes", "loki", "hela",
+            "morvek", "zumbra", "oor", "resonna", "aevum");
 
     private Poderes() {
     }

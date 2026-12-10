@@ -582,19 +582,9 @@ public final class Dioses {
         Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
     }
 
-    /** Las esporas: una nube que envenena, marea y frena a los enemigos que lo rodean. */
+    /** Las esporas: un hongo enorme brota donde mira, se hincha y revienta en una nube que envenena a quien alcanza (ver {@code Actos.esporas}). */
     private static boolean esporas(ServerPlayer p, int nivel) {
-        double radio = 4 + nivel * 0.5;
-        for (LivingEntity x : cerca(p, p.position(), radio)) {
-            golpe(p, x, 2F + nivel);
-            Plat.efecto(x, "minecraft:poison", 100 + nivel * 40, 1);
-            Plat.efecto(x, "minecraft:nausea", 140, 0);
-            Plat.efecto(x, "minecraft:slowness", 80, 0);
-        }
-        Vec3 c = p.position().add(0, 1, 0);
-        Combate.particulas(p.level(), "spore_blossom_air", c, 120, radio * 0.5, 0.9, radio * 0.5, 0.01);
-        Combate.particulas(p.level(), "mycelium", c, 80, radio * 0.5, 0.9, radio * 0.5, 0.01);
-        return true;
+        return com.divinepacts.poder.Actos.esporas(p, nivel);
     }
 
     // ------------------------------------------------------------------ Zumbra (enjambre)
@@ -636,27 +626,9 @@ public final class Dioses {
         Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
     }
 
-    /** El enjambre: lo lanza contra quien mira (y los que estén junto a él); sin nadie en la mira, estalla a su alrededor. */
+    /** El enjambre vuela hasta donde mira y se arremolina ahí picando una y otra vez (ver {@code Actos.enjambre}). */
     private static boolean enjambre(ServerPlayer p, int nivel) {
-        LivingEntity t = mirado(p, 14 + nivel * 2);
-        Vec3 centro = t != null ? t.position() : p.position();
-        List<LivingEntity> todos = new ArrayList<>(cerca(p, centro, t != null ? 3.5 : 5));
-        if (t != null && !todos.contains(t)) {
-            todos.add(t);
-        }
-        for (LivingEntity x : todos) {
-            golpe(p, x, 3F + nivel);
-            Plat.efecto(x, "minecraft:poison", 100 + nivel * 40, 1);
-            Plat.efecto(x, "minecraft:blindness", 60, 0);
-            Plat.efecto(x, "minecraft:slowness", 80, 1);
-            Combate.particulas(p.level(), "crit", x.position().add(0, 1, 0), 20, 0.4, 0.7, 0.4, 0.3);
-        }
-        Vec3 desde = p.getEyePosition(), paso = centro.add(0, 1, 0).subtract(desde);
-        for (int i = 1; i <= 8 && t != null; i++) {
-            Combate.particulas(p.level(), "wax_on", desde.add(paso.scale(i / 8.0)), 6, 0.25, 0.25, 0.25, 2);
-        }
-        Combate.particulas(p.level(), "wax_on", centro.add(0, 1, 0), 50, 1.4, 0.9, 1.4, 4);
-        return true;
+        return com.divinepacts.poder.Actos.enjambre(p, nivel);
     }
 
     // ------------------------------------------------------------------ Oor (abismo)
@@ -693,36 +665,9 @@ public final class Dioses {
         Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
     }
 
-    /** Los tentáculos: jalan hacia él a quien mira (como avatar, también a los que estén junto) y lo dejan lento y a oscuras. */
+    /** Los tentáculos: un pozo se abre bajo a quien mira, lo agarran, lo arrastran hasta Oor y otro lo aplasta al llegar (ver {@code Actos.tentaculos}). */
     private static boolean tentaculos(ServerPlayer p, int nivel) {
-        LivingEntity t = mirado(p, 12 + nivel * 4);
-        if (t == null) {
-            Plat.msg(p, net.minecraft.network.chat.Component.translatable("divine_pacts.sin_blanco"), true);
-            return false;
-        }
-        List<LivingEntity> todos = new ArrayList<>();
-        todos.add(t);
-        if (nivel >= 3) {
-            for (LivingEntity x : cerca(p, t.position(), 4)) {
-                if (x != t) {
-                    todos.add(x);
-                }
-            }
-        }
-        for (LivingEntity x : todos) {
-            Vec3 d = p.position().subtract(x.position());
-            double dist = d.length(), f = Math.min(2.6, 0.5 + dist * 0.17);
-            Vec3 n = dist < 0.1 ? Vec3.ZERO : d.scale(1 / dist);
-            golpe(p, x, 3F + nivel);
-            Plat.push(x, n.x * f, 0.3 + Math.max(0, n.y) * f, n.z * f);
-            Plat.efecto(x, "minecraft:slowness", 60 + nivel * 20, 2);
-            Plat.efecto(x, "minecraft:darkness", 100, 0);
-            for (int i = 0; i <= 10; i++) {
-                Combate.particulas(p.level(), "squid_ink", x.position().add(0, 1, 0).add(d.scale(i / 10.0)), 3, 0.15, 0.15, 0.15, 0.01);
-            }
-            Combate.particulas(p.level(), "glow_squid_ink", x.position().add(0, 1, 0), 14, 0.4, 0.6, 0.4, 0.03);
-        }
-        return true;
+        return com.divinepacts.poder.Actos.tentaculos(p, nivel);
     }
 
     // ------------------------------------------------------------------ Resonna (eco)
@@ -756,30 +701,9 @@ public final class Dioses {
         Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
     }
 
-    /** El alarido: un grito que golpea, aturde y aleja a los enemigos, y rompe el cristal cercano (si el jugador puede construir ahí). */
+    /** El alarido: toma aire y grita tres ondas de sonido que golpean, aturden y debilitan a quien alcanzan (ver {@code Actos.alarido}). */
     private static boolean alarido(ServerPlayer p, int nivel) {
-        double radio = 5 + nivel;
-        for (LivingEntity x : cerca(p, p.position(), radio)) {
-            golpe(p, x, 4F + nivel);
-            Combate.empujarDesde(x, p.position(), 1.5, 0.45);
-            Plat.efecto(x, "minecraft:slowness", 60, 3);
-            Plat.efecto(x, "minecraft:weakness", 100, 0);
-            Plat.efecto(x, "minecraft:nausea", 120, 0);
-        }
-        if (p.mayBuild()) {
-            List<net.minecraft.core.BlockPos> vidrios = new ArrayList<>();
-            for (net.minecraft.core.BlockPos b : net.minecraft.core.BlockPos.betweenClosed(p.blockPosition().offset(-3, -1, -3), p.blockPosition().offset(3, 3, 3))) {
-                if (net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(p.level().getBlockState(b).getBlock()).getPath().contains("glass")) {
-                    vidrios.add(b.immutable());
-                }
-            }
-            for (net.minecraft.core.BlockPos b : vidrios) {
-                p.level().destroyBlock(b, false);
-            }
-        }
-        Combate.particulas(p.level(), "note", p.position().add(0, 1.2, 0), 24, radio * 0.45, 0.8, radio * 0.45, 1);
-        Fx.shakeNear(p, radio + 2, 0.5F, 12);
-        return true;
+        return com.divinepacts.poder.Actos.alarido(p, nivel);
     }
 
     // ------------------------------------------------------------------ Aevum (tiempo)
@@ -825,40 +749,42 @@ public final class Dioses {
         Pactos.favor(p, 3F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
     }
 
-    /** El retorno: vuelve a donde estaba hace 5 segundos (6 y 7 con favor) y, si entonces tenía más vida, la recupera. */
+    /** El retorno: el reloj gira al revés y vuelve a donde estaba hace unos segundos, con la vida de entonces (ver {@code Actos.retorno}). */
     private static boolean retorno(ServerPlayer p, int nivel) {
+        return com.divinepacts.poder.Actos.retorno(p, nivel);
+    }
+
+    /** Adónde volvería ahora con el retorno, con qué vida, y el camino que desanda (del presente hacia atrás). */
+    public record Pasado(Vec3 donde, float vida, List<Vec3> camino) {
+    }
+
+    /** El momento al que lo devolvería el retorno (5, 6 o 7 segundos atrás), o {@code null} si todavía no hay pasado al que volver. */
+    public static Pasado pasado(ServerPlayer p, int nivel) {
         java.util.ArrayDeque<Momento> cola = PASADO.get(p.getUUID());
-        var s = Plat.server(p);
-        if (cola == null || cola.size() < 3 || s == null) {
-            Plat.msg(p, net.minecraft.network.chat.Component.translatable("divine_pacts.sin_pasado"), true);
-            return false;
+        if (cola == null || cola.size() < 3) {
+            return null;
         }
-        Momento m = null;
-        int saltar = Math.max(0, cola.size() - (4 + nivel));
-        for (Momento x : cola) {
-            if (saltar-- <= 0) {
-                m = x;
-                break;
+        List<Momento> lista = new ArrayList<>(cola);
+        int desde = Math.max(0, lista.size() - (4 + nivel));
+        Momento m = lista.get(desde);
+        if (m.mundo() != p.level().dimension()) {
+            return null;
+        }
+        List<Vec3> camino = new ArrayList<>();
+        for (int i = lista.size() - 1; i > desde; i--) {
+            if (lista.get(i).mundo() == m.mundo()) {
+                camino.add(new Vec3(lista.get(i).x(), lista.get(i).y(), lista.get(i).z()));
             }
         }
-        if (m == null || m.mundo() != p.level().dimension()) {
-            Plat.msg(p, net.minecraft.network.chat.Component.translatable("divine_pacts.sin_pasado"), true);
-            return false;
+        return new Pasado(new Vec3(m.x(), m.y(), m.z()), m.vida(), camino);
+    }
+
+    /** Tras volver, lo recordado se borra (no puede encadenar retornos al mismo punto). */
+    public static void olvidar(ServerPlayer p) {
+        java.util.ArrayDeque<Momento> cola = PASADO.get(p.getUUID());
+        if (cola != null) {
+            cola.clear();
         }
-        Vec3 antes = p.position(), alla = new Vec3(m.x(), m.y(), m.z());
-        s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(),
-                "execute as " + p.getStringUUID() + " at @s run tp @s " + m.x() + " " + m.y() + " " + m.z());
-        if (m.vida() > p.getHealth()) {
-            p.setHealth(Math.min(p.getMaxHealth(), m.vida()));
-        }
-        p.clearFire();
-        p.resetFallDistance();
-        cola.clear();
-        for (Vec3 c : new Vec3[] {antes, alla}) {
-            Combate.particulas(p.level(), "reverse_portal", c.add(0, 1, 0), 50, 0.3, 0.8, 0.3, 0.05);
-            Combate.particulas(p.level(), "end_rod", c.add(0, 1, 0), 12, 0.3, 0.8, 0.3, 0.02);
-        }
-        return true;
     }
 
     // ------------------------------------------------------------------ Atenea (estrategia)
