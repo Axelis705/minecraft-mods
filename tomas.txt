@@ -1,0 +1,5 @@
+anubis_3 104 cuadros a 20 fps 11M
+lithara_1 84 cuadros a 20 fps 3.5M
+lithara_3 84 cuadros a 20 fps 11M
+quetzalcoatl_1 130 cuadros a 20 fps 3.9M
+quetzalcoatl_3 130 cuadros a 20 fps 21M
