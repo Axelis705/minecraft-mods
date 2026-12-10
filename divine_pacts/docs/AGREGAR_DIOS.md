@@ -56,12 +56,13 @@ Piezas listas (todas iguales en 1.20.1 y 26.3):
   Los modelos son `Aparicion.poner(level, tipo, pos, giro, ticks, sigue, escala)` (hechos en `herramientas/poderes.py`; si traen
   `ciclo` e `irse` además de `aparecer`, se encadenan solos). Sonidos: `Actos.son(level, pos, id, vol, tono)` con **grabaciones
   de verdad** (a Axelis los fabricados le "suenan a IA"): por ahora las del propio juego, mezcladas y cada una en su momento.
-  Hechos así: Poseidón, Thor, Anubis, Quetzalcóatl, Lithara. Los otros 20 siguen con la forma vieja (`Poderes.mostrar`, sonido
+  Hechos así: Poseidón, Thor, Anubis, Quetzalcóatl, Lithara, Zeus, Hades, Odín, Ra, Nivara. Los otros 15 siguen con la forma vieja (`Poderes.mostrar`, sonido
   de `sonidos.py`, efectos de `efectos.py`) hasta rehacerlos.
 - **Revisar el poder JUGANDO, no en una foto**: añadirlo a `client/VideoPoderes.java` y grabarlo en el juego con
   `gh workflow run grabar.yml --ref core-2.0 -f mod=divine_pacts -f escenario=divine_pacts_video -f bioma=plains -f piso=grass_block
   -f naturaleza=no -f comandos=no -f fps=20 -f tomas="<dios>_1,<dios>_3"` (primera persona y desde atrás; ~8 min). Mirar la toma
   cuadro a cuadro (rama `tomas-divine_pacts_video-...`; `<toma>.sonidos.txt` dice qué sonó en cada cuadro) antes de entregar.
+  Ojo en primera persona: las partículas que nacen a la altura de sus ojos le tapan la pantalla, y lo que queda a su espalda no lo ve.
 - **Vida máxima del pacto**: `.vida(14)` al final del `new Dios(...)` (20 = normal; Hermes 14, Hela 16).
 - **Compañeros** (su equipo, o todos si nadie tiene equipo): `companeros(p, radio)`. **Mover a alguien de lugar**: con el comando
   `execute as <uuid> at @s run tp @s x y z` (ver `trueque`).
