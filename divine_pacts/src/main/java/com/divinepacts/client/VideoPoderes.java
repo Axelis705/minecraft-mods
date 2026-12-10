@@ -65,6 +65,8 @@ final class VideoPoderes {
                     t.cmd(DivinePacts.MODID + " favor 100");
                 });
                 t.add(nombre + ": enemigos", 700, () -> {
+                    // la ventana de elegir dios se abre sola al entrar sin pacto: fuera
+                    com.axeliscore.plat.client.Screens.close();
                     t.cmd("tp @a 0.5 -60 0.5 0 0");
                     for (String h : p.husks()) {
                         String[] q = h.split(" ");

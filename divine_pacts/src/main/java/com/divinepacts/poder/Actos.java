@@ -154,7 +154,6 @@ public final class Actos {
             Vec3 v = e.getDeltaMovement();
             double vel = OLA_PASO * (1.02 + nivel * 0.04);
             Plat.push(e, f.x * vel - v.x, primero ? 0.42 : (e.onGround() ? 0.12 : 0), f.z * vel - v.z);
-            e.hurtMarked = true;
         }
         if (k % 2 == 0) {
             for (int i = -4; i <= 4; i++) {
@@ -490,7 +489,6 @@ public final class Actos {
             if (plano(e.position(), q) <= r && dados.add(e.getUUID())) {
                 Dioses.golpe(p, e, 3F + nivel * 2F);
                 Plat.push(e, 0, 0.55, 0);
-                e.hurtMarked = true;
                 Plat.efecto(e, "minecraft:slowness", 80, 2);
             }
         }
