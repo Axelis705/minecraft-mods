@@ -1,0 +1,8 @@
+morvek_1 92 cuadros a 20 fps 5.0M
+morvek_3 92 cuadros a 20 fps 11M
+oor_1 72 cuadros a 20 fps 2.1M
+oor_3 72 cuadros a 20 fps 7.2M
+resonna_1 76 cuadros a 20 fps 3.8M
+resonna_3 76 cuadros a 20 fps 9.3M
+zumbra_1 100 cuadros a 20 fps 2.9M
+zumbra_3 100 cuadros a 20 fps 11M
