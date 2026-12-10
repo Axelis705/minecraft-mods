@@ -3,12 +3,11 @@
   "divine_pacts.hola": "Divine Pacts funciona con %s",
   "key.categories.divine_pacts": "Divine Pacts",
   "key.divine_pacts.pacto": "Ver mi pacto",
-  "key.divine_pacts.poder": "Usar el poder de mi dios",
   "divine_pacts.titulo": "Divine Pacts",
   "divine_pacts.sellar": "Sellar el pacto",
   "divine_pacts.sellado": "El pacto está sellado",
   "divine_pacts.pacto_con": "Pacto con %s",
-  "divine_pacts.tecla_ayuda": "V: tu poder · G: tu pacto",
+  "divine_pacts.tecla_ayuda": "C: tu poder · G: tu pacto",
   "divine_pacts.favor": "Favor",
   "divine_pacts.nivel.1": "Devoto",
   "divine_pacts.nivel.2": "Elegido",
@@ -63,7 +62,7 @@
   "divine_pacts.dios.lithara.agrada": "Picar minerales y amatista. Lo profundo.",
   "divine_pacts.dios.lithara.ofende": "El agua.",
   "divine_pacts.rotulo.don.sub": "lo que te regala",
-  "divine_pacts.rotulo.poder.sub": "poder · tecla V · espera %s s",
+  "divine_pacts.rotulo.poder.sub": "poder · tecla %s · espera %s s",
   "divine_pacts.rotulo.carga.sub": "lo que te cuesta",
   "divine_pacts.sin_cielo": "Necesitas el cielo abierto",
   "divine_pacts.sin_vida": "No te queda vida que ofrecer",
@@ -241,5 +240,8 @@
   "divine_pacts.cmd.sin_dios": "Sin pacto: elige un dios",
   "divine_pacts.cmd.dios": "Pacto con %s",
   "divine_pacts.cmd.falta_dios": "Primero elige un dios (el favor es de un pacto)",
-  "divine_pacts.cmd.favor": "Favor: %s de 100"
+  "divine_pacts.cmd.favor": "Favor: %s de 100",
+  "key.divine_pacts.invocar": "Usar el poder de mi dios",
+  "divine_pacts.azar": "Al azar",
+  "divine_pacts.azar.ayuda": "Que el destino elija por ti"
 }

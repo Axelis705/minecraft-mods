@@ -1,0 +1,28 @@
+{
+ "capas": [
+  {
+   "particula": "onda_suelo",
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0,
+   "color": "#E8B020",
+   "color2": "#1A1408",
+   "tam": 0.3,
+   "tam2": 2.6,
+   "vida": 12,
+   "brillo": 1.0
+  },
+  {
+   "particula": "polvo",
+   "forma": "esfera",
+   "cuantas": 30,
+   "velocidad": 0.4,
+   "color": "#E8B020",
+   "color2": "#1A1408",
+   "tam": 1.0,
+   "radio": 1.0,
+   "alto": 1.2,
+   "hacia": "azar"
+  }
+ ]
+}

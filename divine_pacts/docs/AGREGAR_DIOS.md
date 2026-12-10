@@ -44,6 +44,11 @@ Piezas listas (todas iguales en 1.20.1 y 26.3):
   (`Pactos.subio(p, e, Stats.DAMAGE_DEALT)` y `DAMAGE_TAKEN`, en décimas de punto de vida) y `p.getLastHurtByMob()`: así curan
   Sangrel (al pegar) y devuelve daño Mirelle.
 - **Cosas que duran unos segundos en el mundo** (el doble de Mirelle): mapa `DOBLES` + `limpieza()`, que `Pactos.tick` llama cada segundo.
+- **Sonido y efecto propios del poder** (obligatorio para cada dios): una función con el nombre del dios en
+  `herramientas/sonidos.py` (lista `PODERES`; hace `sounds/poder/<dios>.ogg` por síntesis) y otra en `herramientas/efectos.py` (lista
+  `DIOSES`; hace `efectos/<dios>.json`, `_frente`, `_blanco` y `_llegada`). `Pactos.poder` los lanza solo al usarse el poder: no hay
+  que llamarlos desde el poder. Los poderes NO llevan sonidos del juego (Axelis reconoció el del Warden y pidió sonidos únicos).
+  Un efecto extra en otro punto: `fx(p, "zeus_rayo", pos)`. Después de cambiar: `python3 herramientas/sonidos.py` y `efectos.py`.
 - **Vida máxima del pacto**: `.vida(14)` al final del `new Dios(...)` (20 = normal; Hermes 14, Hela 16).
 - **Compañeros** (su equipo, o todos si nadie tiene equipo): `companeros(p, radio)`. **Mover a alguien de lugar**: con el comando
   `execute as <uuid> at @s run tp @s x y z` (ver `trueque`).

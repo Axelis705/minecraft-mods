@@ -1,0 +1,24 @@
+{
+ "capas": [
+  {
+   "particula": "nube",
+   "forma": "anillo",
+   "cuantas": 12,
+   "velocidad": 0.15,
+   "radio": 0.5,
+   "alto": 0.1
+  },
+  {
+   "particula": "destello",
+   "forma": "esfera",
+   "cuantas": 8,
+   "velocidad": 0.02,
+   "radio": 1.0,
+   "alto": 1.0,
+   "color": "#E8FFD0",
+   "tam": 0.45,
+   "vida": 14,
+   "hacia": "arriba"
+  }
+ ]
+}

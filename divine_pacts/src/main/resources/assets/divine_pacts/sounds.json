@@ -1,0 +1,267 @@
+{
+  "poder.poseidon": {
+    "subtitle": "divine_pacts.dios.poseidon.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/poseidon",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.thor": {
+    "subtitle": "divine_pacts.dios.thor.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/thor",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.anubis": {
+    "subtitle": "divine_pacts.dios.anubis.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/anubis",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.quetzalcoatl": {
+    "subtitle": "divine_pacts.dios.quetzalcoatl.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/quetzalcoatl",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.lithara": {
+    "subtitle": "divine_pacts.dios.lithara.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/lithara",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.zeus": {
+    "subtitle": "divine_pacts.dios.zeus.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/zeus",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.hades": {
+    "subtitle": "divine_pacts.dios.hades.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/hades",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.odin": {
+    "subtitle": "divine_pacts.dios.odin.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/odin",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.ra": {
+    "subtitle": "divine_pacts.dios.ra.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/ra",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.nivara": {
+    "subtitle": "divine_pacts.dios.nivara.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/nivara",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.atenea": {
+    "subtitle": "divine_pacts.dios.atenea.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/atenea",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.ares": {
+    "subtitle": "divine_pacts.dios.ares.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/ares",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.hermes": {
+    "subtitle": "divine_pacts.dios.hermes.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/hermes",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.loki": {
+    "subtitle": "divine_pacts.dios.loki.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/loki",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.hela": {
+    "subtitle": "divine_pacts.dios.hela.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/hela",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.morvek": {
+    "subtitle": "divine_pacts.dios.morvek.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/morvek",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.zumbra": {
+    "subtitle": "divine_pacts.dios.zumbra.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/zumbra",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.oor": {
+    "subtitle": "divine_pacts.dios.oor.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/oor",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.resonna": {
+    "subtitle": "divine_pacts.dios.resonna.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/resonna",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.aevum": {
+    "subtitle": "divine_pacts.dios.aevum.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/aevum",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.ferrox": {
+    "subtitle": "divine_pacts.dios.ferrox.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/ferrox",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.mirelle": {
+    "subtitle": "divine_pacts.dios.mirelle.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/mirelle",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.sangrel": {
+    "subtitle": "divine_pacts.dios.sangrel.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/sangrel",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.nulo": {
+    "subtitle": "divine_pacts.dios.nulo.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/nulo",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "poder.ignar": {
+    "subtitle": "divine_pacts.dios.ignar.poder.nombre",
+    "sounds": [
+      {
+        "name": "divine_pacts:poder/ignar",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "ui.pacto": {
+    "sounds": [
+      "divine_pacts:ui/pacto"
+    ]
+  },
+  "ui.nivel": {
+    "sounds": [
+      "divine_pacts:ui/nivel"
+    ]
+  },
+  "ui.baja": {
+    "sounds": [
+      "divine_pacts:ui/baja"
+    ]
+  },
+  "ui.listo": {
+    "sounds": [
+      "divine_pacts:ui/listo"
+    ]
+  },
+  "ui.no": {
+    "sounds": [
+      "divine_pacts:ui/no"
+    ]
+  },
+  "ui.pasar": {
+    "sounds": [
+      "divine_pacts:ui/pasar"
+    ]
+  },
+  "ui.abrir": {
+    "sounds": [
+      "divine_pacts:ui/abrir"
+    ]
+  },
+  "ui.azar": {
+    "sounds": [
+      "divine_pacts:ui/azar"
+    ]
+  }
+}

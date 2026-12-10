@@ -76,7 +76,7 @@ public final class HudPacto {
         long ahora = mc.level.getGameTime(), hasta = Nbt.l(t, "cd");
         int max = Math.max(1, Nbt.i(t, "cdMax"));
         float falta = hasta > ahora && hasta - ahora <= max ? (hasta - ahora) / (float) max : 0F;
-        int fin = Axelis.tecla(g, x + 5, y + 23, "V");
+        int fin = Axelis.tecla(g, x + 5, y + 23, ModClient.teclaPoder());
         if (falta > 0) {
             Axelis.texto(g, nombre, fin + 4, y + 24, Axelis.TENUE);
             Axelis.textoDer(g, ((hasta - ahora + 19) / 20) + " s", x + pw - 6, y + 24, Axelis.GRIS);

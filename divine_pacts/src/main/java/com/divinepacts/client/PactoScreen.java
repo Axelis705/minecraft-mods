@@ -37,16 +37,36 @@ public class PactoScreen extends UiScreen {
     private int nivelVisto = 3;
     /** Primer dios que se ve en la tira. */
     private int desde;
+    /** Vueltas que le quedan a la ruleta del dios al azar y ticks que faltan para la siguiente. */
+    private int ruleta, espera;
 
     public PactoScreen() {
         super(Component.translatable("divine_pacts.titulo"), 420, 236, Theme.AXELIS);
         cabecera = 0;
-        suena("minecraft:block.enchantment_table.use", 1.1F, 0.5F);
+        suena("divine_pacts:ui.abrir", 1F, 0.7F);
         visto = mio();
         if (visto == null) {
             visto = Dioses.TODOS.get(0);
         } else {
             nivelVisto = Pactos.nivel(Nbt.f(ClientData.player(Pactos.M), "favor"));
+        }
+    }
+
+    /** La ruleta del dios al azar: va pasando de dios cada vez más despacio hasta quedarse en uno. */
+    @Override
+    public void tick() {
+        super.tick();
+        if (ruleta > 0 && --espera <= 0) {
+            int n = Dioses.TODOS.size(), i = Dioses.TODOS.indexOf(visto), k = i;
+            while (n > 1 && k == i) {
+                k = (int) (Math.random() * n);
+            }
+            ver(k);
+            ruleta--;
+            espera = ruleta > 9 ? 1 : ruleta > 5 ? 2 : ruleta > 2 ? 3 : 5;
+            if (ruleta == 0) {
+                suena("divine_pacts:ui.listo", 1F, 1F);
+            }
         }
     }
 
@@ -84,8 +104,7 @@ public class PactoScreen extends UiScreen {
         int n = Dioses.TODOS.size();
         i = Math.floorMod(i, n);
         if (visto != Dioses.TODOS.get(i)) {
-            suena("minecraft:item.book.page_turn", 1.2F, 0.8F);
-            suena("minecraft:block.amethyst_block.chime", 0.8F + (i % 6) * 0.08F, 0.3F);
+            suena(ruleta > 0 ? "divine_pacts:ui.azar" : "divine_pacts:ui.pasar", ruleta > 0 ? 1F : 0.9F + (i % 5) * 0.06F, 0.8F);
         }
         visto = Dioses.TODOS.get(i);
         if (i < desde) {
@@ -120,13 +139,17 @@ public class PactoScreen extends UiScreen {
             }).help(Component.translatable("divine_pacts.cambiar.ayuda1", Pactos.COSTO_NIVELES), Component.translatable("divine_pacts.cambiar.ayuda2")));
         }
         if (mio() == null) {
-            add(new Button(px + 10, py + ph - 28, 106, 20, Component.translatable("divine_pacts.sellar").getString(), () -> {
+            add(new Button(px + 10, py + ph - 28, 84, 20, Component.translatable("divine_pacts.sellar").getString(), () -> {
                 CompoundTag t = new CompoundTag();
                 t.putString("dios", visto.id);
                 ClientData.send(Pactos.ELEGIR, t);
-                suena("minecraft:block.enchantment_table.use", 0.8F, 1F);
                 Screens.close();
             }).principal());
+            // que el destino elija: la ruleta pasa por varios dioses y se queda en uno (igual hay que sellar el pacto)
+            add(new Button(px + 96, py + ph - 28, 20, 20, "?", () -> {
+                ruleta = 16;
+                espera = 0;
+            }).help(Component.translatable("divine_pacts.azar"), Component.translatable("divine_pacts.azar.ayuda")));
         }
     }
 
@@ -174,7 +197,7 @@ public class PactoScreen extends UiScreen {
         y = tarjeta(g, x, y, w, "don", Component.translatable("divine_pacts.rotulo.don.sub").getString(), Axelis.VERDE,
                 Component.translatable(d.clave() + ".don").getString()) + 3;
         y = tarjeta(g, x, y, w, Component.translatable(d.clave() + ".poder.nombre").getString(),
-                Component.translatable("divine_pacts.rotulo.poder.sub", d.espera).getString(), Axelis.ORO,
+                Component.translatable("divine_pacts.rotulo.poder.sub", ModClient.teclaPoder(), d.espera).getString(), Axelis.ORO,
                 Component.translatable(d.clave() + ".poder").getString()) + 3;
         y = tarjeta(g, x, y, w, "carga", Component.translatable("divine_pacts.rotulo.carga.sub").getString(), Axelis.ROJO_CLARO,
                 Component.translatable(d.clave() + ".carga").getString()) + 3;

@@ -14,6 +14,15 @@ public final class ModClient {
     private ModClient() {
     }
 
+    /** La tecla del poder tal como la tiene puesta el jugador ("C" si no la cambió). */
+    public static String teclaPoder() {
+        if (DivinePacts.TECLA_PODER != null && DivinePacts.TECLA_PODER.mapping instanceof net.minecraft.client.KeyMapping k) {
+            String s = k.getTranslatedKeyMessage().getString();
+            return s.length() == 1 ? s.toUpperCase(java.util.Locale.ROOT) : s;
+        }
+        return "C";
+    }
+
     @SubscribeEvent
     public static void onRenderers(EntityRenderersEvent.RegisterRenderers e) {
         // e.registerEntityRenderer(ModRegistry.ALGO.get(), c -> new com.axeliscore.client.SimpleGeoRenderer<>(c, DivinePacts.MODID, "algo", 0.5F, 1F));

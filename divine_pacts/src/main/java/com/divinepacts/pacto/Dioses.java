@@ -107,7 +107,14 @@ public final class Dioses {
     }
 
     /** A quién mira el jugador (hasta {@code dist} bloques), o null. */
-    private static LivingEntity mirado(ServerPlayer p, double dist) {
+    /** Lanza un efecto del mod ({@code assets/divine_pacts/efectos/<nombre>.json}) en un punto, mirando hacia donde mira el jugador. */
+    static void fx(ServerPlayer p, String nombre, Vec3 pos) {
+        if (p.level() instanceof ServerLevel sl) {
+            com.axeliscore.fx.Efectos.lanzar(sl, "divine_pacts:" + nombre, pos, p.getLookAngle(), 1F);
+        }
+    }
+
+    static LivingEntity mirado(ServerPlayer p, double dist) {
         Vec3 ojo = p.getEyePosition(), mira = p.getLookAngle(), fin = ojo.add(mira.scale(dist));
         HitResult pared = p.pick(dist, 1F, false);
         if (pared.getType() != HitResult.Type.MISS) {
@@ -238,8 +245,6 @@ public final class Dioses {
             Combate.particulas(p.level(), "crit", p.getEyePosition().add(d.scale(i / 12.0)), 2, 0.05, 0.05, 0.05, 0);
         }
         Combate.particulas(p.level(), "electric_spark", destino, 16, 0.3, 0.3, 0.3, 0.2);
-        Combate.sonido(p.level(), p.position(), "minecraft:block.piston.extend", 1.2F, 1.3F);
-        Combate.sonido(p.level(), destino, "minecraft:block.chain.place", 1.6F, 0.7F);
         return true;
     }
 
@@ -333,8 +338,6 @@ public final class Dioses {
         }
         Combate.particulas(p.level(), "enchanted_hit", p.position().add(0, 1, 0), 40, 0.4, 0.8, 0.4, 0.3);
         Combate.particulas(p.level(), "end_rod", p.position().add(0, 1, 0), 14, 0.3, 0.7, 0.3, 0.05);
-        Combate.sonido(p.level(), p.position(), "minecraft:block.glass.break", 0.8F, 1.7F);
-        Combate.sonido(p.level(), p.position(), "minecraft:entity.illusioner.mirror_move", 1F, 1.3F);
         Pactos.favor(p, 0.5F);
         return true;
     }
@@ -389,8 +392,6 @@ public final class Dioses {
         }
         Plat.efecto(p, "minecraft:strength", 100, 0);
         Combate.particulas(p.level(), "crimson_spore", p.position().add(0, 1, 0), 60, 1.2, 0.8, 1.2, 0.02);
-        Combate.sonido(p.level(), p.position(), "minecraft:entity.player.attack.crit", 1.2F, 0.6F);
-        Combate.sonido(p.level(), p.position(), "minecraft:entity.wither.hurt", 0.6F, 0.6F);
         Fx.shakeNear(p, 8, 0.4F, 8);
         return true;
     }
@@ -490,8 +491,6 @@ public final class Dioses {
             Combate.particulas(p.level(), "reverse_portal", c.add(0, 1, 0), 50, 0.3, 0.8, 0.3, 0.06);
             Combate.particulas(p.level(), "portal", c.add(0, 1, 0), 30, 0.3, 0.8, 0.3, 0.4);
         }
-        Combate.sonido(p.level(), antes, "minecraft:entity.shulker.teleport", 1F, 0.6F);
-        Combate.sonido(p.level(), destino, "minecraft:entity.shulker.teleport", 1F, 0.9F);
         return true;
     }
 
@@ -551,9 +550,6 @@ public final class Dioses {
         Combate.particulas(p.level(), "flame", p.position().add(0, 0.6, 0), 90, radio * 0.5, 0.5, radio * 0.5, 0.08);
         Combate.particulas(p.level(), "smoke", p.position().add(0, 1.2, 0), 30, radio * 0.4, 0.8, radio * 0.4, 0.03);
         Combate.anillo(p.level(), "flame", p.position(), radio, 40);
-        Combate.sonido(p.level(), p.position(), "minecraft:entity.generic.explode", 1F, 0.7F);
-        Combate.sonido(p.level(), p.position(), "minecraft:block.lava.pop", 2F, 0.6F);
-        Combate.sonido(p.level(), p.position(), "minecraft:item.firecharge.use", 1.4F, 0.6F);
         Fx.shakeNear(p, radio + 3, 0.6F, 14);
         return true;
     }
@@ -599,8 +595,6 @@ public final class Dioses {
         Combate.particulas(p.level(), "spore_blossom_air", c, 120, radio * 0.5, 0.9, radio * 0.5, 0.01);
         Combate.particulas(p.level(), "mycelium", c, 80, radio * 0.5, 0.9, radio * 0.5, 0.01);
         Combate.particulas(p.level(), "sneeze", c, 40, radio * 0.4, 0.6, radio * 0.4, 0.04);
-        Combate.sonido(p.level(), p.position(), "minecraft:entity.puffer_fish.blow_up", 1.2F, 0.6F);
-        Combate.sonido(p.level(), p.position(), "minecraft:block.fungus.break", 1.4F, 0.7F);
         return true;
     }
 
@@ -663,8 +657,6 @@ public final class Dioses {
             Combate.particulas(p.level(), "wax_on", desde.add(paso.scale(i / 8.0)), 6, 0.25, 0.25, 0.25, 2);
         }
         Combate.particulas(p.level(), "wax_on", centro.add(0, 1, 0), 50, 1.4, 0.9, 1.4, 4);
-        Combate.sonido(p.level(), centro, "minecraft:entity.bee.loop_aggressive", 1.6F, 1.3F);
-        Combate.sonido(p.level(), p.position(), "minecraft:entity.bee.sting", 1.2F, 0.8F);
         return true;
     }
 
@@ -731,8 +723,6 @@ public final class Dioses {
             }
             Combate.particulas(p.level(), "glow_squid_ink", x.position().add(0, 1, 0), 14, 0.4, 0.6, 0.4, 0.03);
         }
-        Combate.sonido(p.level(), p.position(), "minecraft:entity.squid.squirt", 1.4F, 0.6F);
-        Combate.sonido(p.level(), t.position(), "minecraft:entity.warden.tendril_clicks", 2F, 0.8F);
         return true;
     }
 
@@ -788,13 +778,7 @@ public final class Dioses {
                 p.level().destroyBlock(b, false);
             }
         }
-        Vec3 mira = p.getLookAngle();
-        for (int i = 1; i <= 3; i++) {
-            Combate.particulas(p.level(), "sonic_boom", p.getEyePosition().add(mira.scale(i * 1.6)), 1, 0, 0, 0, 0);
-        }
         Combate.particulas(p.level(), "note", p.position().add(0, 1.2, 0), 24, radio * 0.45, 0.8, radio * 0.45, 1);
-        Combate.sonido(p.level(), p.position(), "minecraft:entity.warden.sonic_boom", 1.2F, 1.2F);
-        Combate.sonido(p.level(), p.position(), "minecraft:block.amethyst_block.resonate", 2F, 0.6F);
         Fx.shakeNear(p, radio + 2, 0.5F, 12);
         return true;
     }
@@ -875,8 +859,6 @@ public final class Dioses {
             Combate.particulas(p.level(), "reverse_portal", c.add(0, 1, 0), 50, 0.3, 0.8, 0.3, 0.05);
             Combate.particulas(p.level(), "end_rod", c.add(0, 1, 0), 12, 0.3, 0.8, 0.3, 0.02);
         }
-        Combate.sonido(p.level(), alla, "minecraft:block.bell.resonate", 1.2F, 1.6F);
-        Combate.sonido(p.level(), alla, "minecraft:block.respawn_anchor.deplete", 1F, 1.4F);
         return true;
     }
 
@@ -917,8 +899,6 @@ public final class Dioses {
         for (LivingEntity x : cerca(p, p.position(), 4.5)) {
             Combate.empujarDesde(x, p.position(), 1.2, 0.4);
         }
-        Combate.sonido(p.level(), p.position(), "minecraft:item.shield.block", 1.4F, 0.7F);
-        Combate.sonido(p.level(), p.position(), "minecraft:block.beacon.power_select", 0.8F, 1.3F);
         return true;
     }
 
@@ -962,8 +942,6 @@ public final class Dioses {
             Plat.efecto(x, "minecraft:glowing", ticks, 0);
         }
         Combate.particulas(p.level(), "angry_villager", p.position().add(0, 1.4, 0), 14, 1.2, 0.5, 1.2, 0);
-        Combate.sonido(p.level(), p.position(), "minecraft:entity.ravager.roar", 1.2F, 1.1F);
-        Combate.sonido(p.level(), p.position(), "minecraft:event.raid.horn", 3F, 1.2F);
         Fx.shakeNear(p, 10, 0.4F, 10);
         return true;
     }
@@ -1002,8 +980,6 @@ public final class Dioses {
         }
         Combate.particulas(p.level(), "cloud", p.position().add(0, 0.3, 0), 18, 0.3, 0.1, 0.3, 0.06);
         Combate.particulas(p.level(), "end_rod", p.position().add(0, 1, 0), 10, 0.3, 0.5, 0.3, 0.03);
-        Combate.sonido(p.level(), p.position(), "minecraft:entity.phantom.flap", 1F, 1.3F);
-        Combate.sonido(p.level(), p.position(), "minecraft:entity.arrow.shoot", 1F, 1.6F);
         return true;
     }
 
@@ -1056,8 +1032,6 @@ public final class Dioses {
             Combate.particulas(p.level(), "happy_villager", c.add(0, 1, 0), 24, 0.4, 0.8, 0.4, 0.02);
             Combate.particulas(p.level(), "large_smoke", c.add(0, 1, 0), 12, 0.3, 0.6, 0.3, 0.01);
         }
-        Combate.sonido(p.level(), b, "minecraft:entity.enderman.teleport", 1F, 1.4F);
-        Combate.sonido(p.level(), a, "minecraft:entity.witch.celebrate", 0.8F, 1.2F);
         Pactos.favor(p, 1F);
         return true;
     }
@@ -1093,8 +1067,6 @@ public final class Dioses {
         }
         p.heal(Math.min(8F, todos.size() * 1.5F));
         Combate.particulas(p.level(), "sculk_soul", p.position().add(0, 0.6, 0), 30, 1.6, 0.4, 1.6, 0.02);
-        Combate.sonido(p.level(), p.position(), "minecraft:entity.wither.ambient", 0.6F, 1.4F);
-        Combate.sonido(p.level(), p.position(), "minecraft:block.sculk_shrieker.shriek", 0.5F, 1.6F);
         return true;
     }
 
@@ -1148,11 +1120,11 @@ public final class Dioses {
                 rayo.setVisualOnly(true);
                 l.addFreshEntity(rayo);
             }
+            fx(p, "zeus_rayo", e.position());
             golpe(p, e, 5F + nivel * 2F);
             Plat.efecto(e, "minecraft:slowness", 60, 1);
             n++;
         }
-        Combate.sonido(l, p.position(), "minecraft:entity.lightning_bolt.thunder", 2F, 0.8F);
         Fx.shake(p, 0.5F, 12);
         return true;
     }
@@ -1189,7 +1161,6 @@ public final class Dioses {
         }
         Combate.particulas(p.level(), "large_smoke", p.position().add(0, 1, 0), 40, 0.4, 0.8, 0.4, 0.02);
         Combate.particulas(p.level(), "soul_fire_flame", p.position().add(0, 0.3, 0), 16, 0.5, 0.2, 0.5, 0.02);
-        Combate.sonido(p.level(), p.position(), "minecraft:entity.illusioner.mirror_move", 1F, 0.7F);
         return true;
     }
 
@@ -1232,8 +1203,6 @@ public final class Dioses {
         }
         p.giveExperiencePoints(5);
         Combate.particulas(p.level(), "enchant", p.position().add(0, 1.6, 0), 60, 0.6, 0.6, 0.6, 1.2);
-        Combate.sonido(p.level(), p.position(), "minecraft:block.beacon.activate", 1F, 1.4F);
-        Combate.sonido(p.level(), p.position(), "minecraft:entity.parrot.ambient", 0.6F, 0.5F);
         return true;
     }
 
@@ -1286,8 +1255,6 @@ public final class Dioses {
             e.setRemainingFireTicks(100 + nivel * 20);
             Plat.efecto(e, "minecraft:blindness", 60, 0);
         }
-        Combate.sonido(l, p.position(), "minecraft:entity.blaze.shoot", 1.2F, 0.7F);
-        Combate.sonido(l, p.position(), "minecraft:item.firecharge.use", 1F, 1.2F);
         return true;
     }
 
@@ -1334,8 +1301,6 @@ public final class Dioses {
             e.clearFire();
         }
         p.clearFire();
-        Combate.sonido(l, p.position(), "minecraft:block.glass.break", 1.2F, 0.6F);
-        Combate.sonido(l, p.position(), "minecraft:entity.player.hurt_freeze", 1F, 0.7F);
         return true;
     }
 
@@ -1402,8 +1367,6 @@ public final class Dioses {
         p.clearFire();
         Estado es = Pactos.estado(p);
         es.poner("seco", Math.max(0, es.ver("seco") - 120));
-        Combate.sonido(l, p.position(), "minecraft:entity.generic.splash", 1.4F, 0.7F);
-        Combate.sonido(l, p.position(), "minecraft:item.trident.riptide_3", 1F, 0.9F);
         return true;
     }
 
@@ -1449,6 +1412,9 @@ public final class Dioses {
             Plat.efecto(e, "minecraft:glowing", 100, 0);
         }
         Combate.particulas(l, "electric_spark", donde.add(0, 0.5, 0), 40, 1.2, 0.8, 1.2, 0.4);
+        if (blanco == null) {
+            fx(p, "thor_blanco", donde);
+        }
         Fx.shakeNear(rayo, 12, 0.5F, 10);
         return true;
     }
@@ -1528,8 +1494,6 @@ public final class Dioses {
         }
         p.heal(3F + nivel);
         Combate.particulas(l, "soul_fire_flame", p.position().add(0, 1, 0), 12, 0.4, 0.6, 0.4, 0.02);
-        Combate.sonido(l, blanco.position(), "minecraft:entity.wither.shoot", 0.7F, 0.6F);
-        Combate.sonido(l, p.position(), "minecraft:block.respawn_anchor.charge", 0.8F, 0.7F);
         return true;
     }
 
@@ -1573,8 +1537,6 @@ public final class Dioses {
                 golpe(p, e, 3F);
             }
         }
-        Combate.sonido(l, p.position(), "minecraft:entity.ender_dragon.flap", 1F, 1.3F);
-        Combate.sonido(l, p.position(), "minecraft:entity.phantom.flap", 1F, 0.8F);
         return true;
     }
 
@@ -1634,8 +1596,6 @@ public final class Dioses {
             Plat.efecto(e, "minecraft:slowness", 80, 2);
         }
         Plat.efecto(p, "minecraft:resistance", 80, 1);
-        Combate.sonido(l, p.position(), "minecraft:block.amethyst_cluster.break", 1.4F, 0.6F);
-        Combate.sonido(l, p.position(), "minecraft:block.amethyst_block.chime", 1.4F, 0.8F);
         Fx.shakeNear(p, 8, 0.35F, 8);
         return true;
     }

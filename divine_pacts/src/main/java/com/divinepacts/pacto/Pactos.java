@@ -73,9 +73,7 @@ public final class Pactos {
         vida(p, d == null ? 20 : d.vida);
         guardar(p, e);
         if (d != null) {
-            suena(p, "minecraft:block.beacon.activate", 1F, 1F);
-            suena(p, "minecraft:entity.player.levelup", 0.8F, 0.7F);
-            suena(p, "minecraft:block.amethyst_block.chime", 1F, 0.8F);
+            suena(p, M + ":ui.pacto", 1.2F, 1F);
             com.axeliscore.combat.Combate.particulas(p.level(), "totem_of_undying", p.position().add(0, 1, 0), 50, 0.4, 0.8, 0.4, 0.3);
             com.axeliscore.combat.Combate.particulas(p.level(), "enchant", p.position().add(0, 1.6, 0), 60, 0.6, 0.8, 0.6, 0.6);
             Fx.titleAxelis(p, Component.translatable(d.clave()), Component.translatable("divine_pacts.sellado"), d.color);
@@ -175,18 +173,37 @@ public final class Pactos {
         long ahora = p.level().getGameTime(), hasta = Nbt.l(t, "cd");
         if (ahora < hasta && hasta - ahora <= d.espera * 20L) {
             Plat.msg(p, Component.translatable("divine_pacts.espera", (hasta - ahora + 19) / 20), true);
-            suena(p, "minecraft:block.note_block.bass", 0.6F, 0.6F);
+            suena(p, M + ":ui.no", 0.8F, 1F);
             return;
         }
         boolean ok;
+        // para los efectos: dónde estaba, hacia dónde miraba y a quién
+        net.minecraft.world.phys.Vec3 antes = p.position(), mira = p.getLookAngle();
+        net.minecraft.world.entity.LivingEntity blanco = Dioses.mirado(p, 24);
+        net.minecraft.world.phys.Vec3 dondeBlanco = blanco == null ? null : blanco.position();
+        int nivel = nivel(Nbt.f(t, "favor"));
         try {
-            ok = d.poder.usar(p, nivel(Nbt.f(t, "favor")));
+            ok = d.poder.usar(p, nivel);
         } catch (RuntimeException ex) {
             DivinePacts.LOGGER.error("Divine Pacts: falló el poder de {}", d.id, ex);
             ok = false;
         }
         if (!ok) {
-            suena(p, "minecraft:block.note_block.bass", 0.6F, 0.6F);
+            suena(p, M + ":ui.no", 0.8F, 1F);
+        }
+        if (ok && p.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            // el sonido propio del poder y sus efectos: a sus pies, desde sus ojos, sobre a quien miraba y donde quedó si se movió
+            suena(p, M + ":poder." + d.id, 1.6F, 1F);
+            float tam = 0.9F + nivel * 0.1F;
+            String id = M + ":" + d.id;
+            com.axeliscore.fx.Efectos.lanzar(sl, id, antes, mira, tam);
+            com.axeliscore.fx.Efectos.lanzar(sl, id + "_frente", antes.add(0, p.getEyeHeight() * 0.85, 0).add(mira.scale(0.7)), mira, tam);
+            if (dondeBlanco != null) {
+                com.axeliscore.fx.Efectos.lanzar(sl, id + "_blanco", dondeBlanco, mira, tam);
+            }
+            if (p.position().distanceToSqr(antes) > 6.25) {
+                com.axeliscore.fx.Efectos.lanzar(sl, id + "_llegada", p.position(), mira, tam);
+            }
         }
         if (ok) {
             estado(p).poner("avisar", 1);
@@ -218,9 +235,8 @@ public final class Pactos {
                 // subir o bajar de nivel suena (al entrar al mundo no: ahí solo se le vuelve a poner la marca)
                 if (e.marca.startsWith(d.id + "_")) {
                     boolean sube = nivel(f) > e.marca.charAt(e.marca.length() - 1) - '0';
-                    suena(p, sube ? "minecraft:entity.player.levelup" : "minecraft:block.beacon.deactivate", 0.9F, sube ? 1.3F : 0.8F);
+                    suena(p, M + (sube ? ":ui.nivel" : ":ui.baja"), 1F, 1F);
                     if (sube) {
-                        suena(p, "minecraft:block.amethyst_block.chime", 1F, 1.2F);
                         com.axeliscore.combat.Combate.particulas(p.level(), "enchant", p.position().add(0, 1.6, 0), 40, 0.5, 0.8, 0.5, 0.6);
                     }
                 }
@@ -229,7 +245,7 @@ public final class Pactos {
             // el poder ya volvió: un aviso suave
             if (e.ver("avisar") == 1 && p.level().getGameTime() >= Nbt.l(PlayerStore.of(p, M), "cd")) {
                 e.poner("avisar", 0);
-                suena(p, "minecraft:block.note_block.chime", 0.6F, 1.6F);
+                suena(p, M + ":ui.listo", 0.8F, 1F);
                 Plat.msg(p, Component.translatable("divine_pacts.poder_listo", Component.translatable(d.clave() + ".poder.nombre")), true);
             }
             try {

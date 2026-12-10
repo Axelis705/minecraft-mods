@@ -1,0 +1,32 @@
+{
+ "capas": [
+  {
+   "particula": "destello",
+   "forma": "cono",
+   "cuantas": 30,
+   "velocidad": 0.3,
+   "radio": 7.0,
+   "abertura": 22,
+   "color": "#FFFFFF",
+   "tam": 0.5,
+   "vida": 12,
+   "hacia": "dir",
+   "duracion": 8
+  },
+  {
+   "particula": "luz",
+   "forma": "cono",
+   "cuantas": 40,
+   "velocidad": 0.4,
+   "radio": 7.0,
+   "abertura": 22,
+   "color": "#FFFFFF",
+   "color2": "#9AE8F4",
+   "tam": 0.4,
+   "tam2": 0.08,
+   "vida": 12,
+   "hacia": "dir",
+   "duracion": 8
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "capas": [
+  {
+   "particula": "polvo",
+   "forma": "linea",
+   "cuantas": 60,
+   "velocidad": 0.02,
+   "largo": 12.0,
+   "color": "#0A0A20",
+   "color2": "#7A70FF",
+   "tam": 2.2,
+   "hacia": "nada",
+   "duracion": 6,
+   "dispersion": 0.12
+  },
+  {
+   "particula": "luz",
+   "forma": "linea",
+   "cuantas": 20,
+   "velocidad": 0.0,
+   "largo": 12.0,
+   "color": "#A8F4FF",
+   "color2": "#7A70FF",
+   "tam": 0.3,
+   "tam2": 0.06,
+   "vida": 18,
+   "hacia": "nada",
+   "duracion": 6,
+   "dispersion": 0.18
+  }
+ ]
+}

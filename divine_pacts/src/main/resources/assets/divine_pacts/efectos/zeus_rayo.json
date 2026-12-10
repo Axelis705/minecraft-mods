@@ -1,0 +1,98 @@
+{
+ "capas": [
+  {
+   "particula": "luz",
+   "forma": "esfera",
+   "cuantas": 1,
+   "velocidad": 0,
+   "radio": 0.02,
+   "alto": 1.0,
+   "color": "#FFFFFF",
+   "color2": "#9AD0FF",
+   "tam": 5.0,
+   "tam2": 1.2,
+   "vida": 8,
+   "brillo": 1.3
+  },
+  {
+   "particula": "rayo",
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0,
+   "color": "#FFFFFF",
+   "color2": "#9AD0FF",
+   "tam": 1.0,
+   "tam2": 14.0,
+   "vida": 7,
+   "brillo": 1.0
+  },
+  {
+   "particula": "rayo",
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0,
+   "color": "#F4E27A",
+   "color2": "#FFFFFF",
+   "tam": 0.5,
+   "tam2": 12.0,
+   "vida": 12,
+   "brillo": 1.0,
+   "retraso": 2
+  },
+  {
+   "particula": "onda_suelo",
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0,
+   "color": "#FFFFFF",
+   "color2": "#F4E27A",
+   "tam": 0.4,
+   "tam2": 6.0,
+   "vida": 12,
+   "brillo": 1.0
+  },
+  {
+   "particula": "onda_suelo",
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0,
+   "color": "#9AD0FF",
+   "color2": "#F4E27A",
+   "tam": 0.3,
+   "tam2": 4.0,
+   "vida": 16,
+   "brillo": 1.0,
+   "retraso": 4
+  },
+  {
+   "particula": "chispa_luz",
+   "forma": "esfera",
+   "cuantas": 60,
+   "velocidad": 0.9,
+   "radio": 0.3,
+   "alto": 0.3,
+   "color": "#FFFFFF",
+   "color2": "#F4E27A",
+   "tam": 0.15,
+   "vida": 28,
+   "gravedad": 0.03,
+   "friccion": 0.94,
+   "hacia": "afuera"
+  },
+  {
+   "particula": "humo_suave",
+   "forma": "anillo",
+   "cuantas": 10,
+   "velocidad": 0.1,
+   "radio": 0.6,
+   "alto": 0.2,
+   "color": "#70707C",
+   "color2": "#2A2A30",
+   "tam": 0.9,
+   "tam2": 2.4,
+   "vida": 34,
+   "brillo": 0.45,
+   "hacia": "afuera"
+  }
+ ]
+}

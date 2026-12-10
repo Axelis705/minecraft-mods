@@ -18,6 +18,8 @@ import org.slf4j.Logger;
 /** Divine Pacts: Elige a tu dios: dones, cargas y una marca que crece con su favor */
 @Mod(DivinePacts.MODID)
 public class DivinePacts {
+    /** La tecla del poder (para enseñar en pantalla la que el jugador tenga puesta). */
+    public static com.axeliscore.ui.Teclas.Tecla TECLA_PODER;
     public static final String MODID = "divine_pacts";
     public static final Logger LOGGER = LogUtils.getLogger();
     /** Canal de mensajes del mod: si cambias qué mensajes hay, sube el número. */
@@ -51,9 +53,14 @@ public class DivinePacts {
         });
         com.axeliscore.data.Actions.on(com.divinepacts.pacto.Pactos.CAMBIAR, (jugador, datos) -> com.divinepacts.pacto.Pactos.cambiar(jugador,
                 com.divinepacts.pacto.Dioses.de(com.axeliscore.plat.Nbt.s(datos, "dios"))));
-        // G: la ventana del pacto; V: el poder del dios
+        // G: la ventana del pacto; C: el poder del dios (se puede cambiar en los controles)
         com.axeliscore.ui.Teclas.nueva(MODID, "pacto", 'G', () -> com.axeliscore.ui.ScreenRegistry.open(com.divinepacts.pacto.Pactos.PANTALLA));
-        com.axeliscore.ui.Teclas.nueva(MODID, "poder", 'V', () -> com.axeliscore.data.client.ClientData.send(com.divinepacts.pacto.Pactos.PODER));
+        TECLA_PODER = com.axeliscore.ui.Teclas.nueva(MODID, "invocar", 'C',
+                () -> com.axeliscore.data.client.ClientData.send(com.divinepacts.pacto.Pactos.PODER));
+        // los efectos de rayo, sol y fuego alumbran de verdad el lugar un instante
+        for (String luz : new String[] {"thor_blanco", "zeus", "zeus_rayo", "ra", "ignar", "atenea", "lithara"}) {
+            com.axeliscore.fx.Efectos.luz(MODID + ":" + luz, 14, 8);
+        }
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
