@@ -20,10 +20,11 @@ import net.minecraft.world.phys.Vec3;
  */
 public class Aparicion extends Entity implements Animated {
     private static final EntityDataAccessor<String> TIPO = SynchedEntityData.defineId(Aparicion.class, EntityDataSerializers.STRING);
+    /** A quién sigue (su número de entidad; -1 = se queda donde apareció). La sigue cada cliente, para que no se quede atrás. */
+    private static final EntityDataAccessor<Integer> DUENO = SynchedEntityData.defineId(Aparicion.class, EntityDataSerializers.INT);
     private final AnimHost anim = new AnimHost();
-    /** (Servidor) Cuántos ticks vive y a quién sigue (null = se queda donde apareció). */
+    /** (Servidor) Cuántos ticks vive. */
     private int vida = 40;
-    private Entity sigue;
 
     public Aparicion(EntityType<? extends Aparicion> type, Level level) {
         super(type, level);
@@ -41,7 +42,7 @@ public class Aparicion extends Entity implements Animated {
         Aparicion a = new Aparicion(ModRegistry.APARICION.get(), l);
         a.entityData.set(TIPO, tipo);
         a.vida = vida;
-        a.sigue = sigue;
+        a.entityData.set(DUENO, sigue == null ? -1 : sigue.getId());
         a.setPos(pos.x, pos.y, pos.z);
         a.setYRot(giro);
         a.yRotO = giro;
@@ -57,15 +58,31 @@ public class Aparicion extends Entity implements Animated {
     public void tick() {
         super.tick();
         if (level().isClientSide()) {
+            seguir();
             return;
-        }
-        if (sigue != null && sigue.isAlive()) {
-            setPos(sigue.getX(), sigue.getY(), sigue.getZ());
-            setYRot(sigue.getYRot());
         }
         if (tickCount >= vida) {
             discard();
         }
+    }
+
+    /** (Cliente) Se pone donde está su dueño, con su mismo movimiento entre un tick y otro (así va pegada a él aunque vuele). */
+    private void seguir() {
+        int id = entityData.get(DUENO);
+        Entity o = id < 0 ? null : level().getEntity(id);
+        if (o == null) {
+            return;
+        }
+        setPos(o.getX(), o.getY(), o.getZ());
+        xo = o.xo;
+        yo = o.yo;
+        zo = o.zo;
+        xOld = o.xOld;
+        yOld = o.yOld;
+        zOld = o.zOld;
+        boolean vivo = o instanceof net.minecraft.world.entity.LivingEntity;
+        setYRot(vivo ? ((net.minecraft.world.entity.LivingEntity) o).yBodyRot : o.getYRot());
+        yRotO = vivo ? ((net.minecraft.world.entity.LivingEntity) o).yBodyRotO : o.yRotO;
     }
 
     @Override
@@ -84,11 +101,13 @@ public class Aparicion extends Entity implements Animated {
     //$$ @Override
     //$$ protected void defineSynchedData(SynchedEntityData.Builder b) {
     //$$     b.define(TIPO, "");
+    //$$     b.define(DUENO, -1);
     //$$ }
     //#else
     @Override
     protected void defineSynchedData() {
         this.entityData.define(TIPO, "");
+        this.entityData.define(DUENO, -1);
     }
     //#endif
 
