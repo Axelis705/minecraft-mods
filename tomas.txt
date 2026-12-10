@@ -1,0 +1,4 @@
+aevum_1 72 cuadros a 20 fps 1.4M
+aevum_3 72 cuadros a 20 fps 12M
+resonna_1 76 cuadros a 20 fps 3.0M
+resonna_3 76 cuadros a 20 fps 8.7M
