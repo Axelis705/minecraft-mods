@@ -1,0 +1,17 @@
+11	minecraft:sounds/tile/piston/out.ogg	1.400	1.300	0.00	-58.75	1.00	false	LINEAR	0.50	-58.38	0.50	0.0	22.4	player
+11	divine_pacts:sounds/k/metal_latch_0.ogg	1.800	0.800	0.00	-58.75	1.00	false	LINEAR	0.50	-58.38	0.50	0.0	57.6	player
+11	minecraft:sounds/block/chain/break2.ogg	0.650	1.339	0.13	-58.88	3.75	false	LINEAR	0.50	-58.38	0.50	0.0	16.0	player
+12	minecraft:sounds/mob/husk/idle2.ogg	1.000	1.024	4.50	-60.00	12.50	false	LINEAR	0.50	-58.38	0.50	0.0	16.0	hostile
+13	minecraft:sounds/block/chain/break3.ogg	0.650	1.377	0.25	-58.88	9.13	false	LINEAR	0.50	-58.38	0.50	0.0	16.0	player
+15	minecraft:sounds/block/chain/break1.ogg	0.650	1.147	0.50	-59.00	14.50	false	LINEAR	0.50	-58.38	0.50	0.0	16.0	player
+15	minecraft:sounds/mob/husk/hurt1.ogg	1.000	0.937	0.50	-60.00	14.50	false	LINEAR	0.50	-58.38	0.50	0.0	16.0	hostile
+15	divine_pacts:sounds/k/impact_metal_heavy_4.ogg	2.000	0.900	0.50	-59.00	14.50	false	LINEAR	0.50	-58.38	0.50	0.0	64.0	player
+15	minecraft:sounds/random/anvil_land.ogg	0.700	1.500	0.50	-59.00	14.50	false	LINEAR	0.50	-58.38	0.50	0.0	16.0	player
+15	minecraft:sounds/block/chain/break3.ogg	0.800	0.700	0.50	-59.00	14.50	false	LINEAR	0.50	-58.38	0.50	0.0	16.0	player
+17	minecraft:sounds/tile/piston/in.ogg	1.400	1.200	0.50	-60.00	0.50	false	LINEAR	0.50	-58.38	0.50	0.0	22.4	player
+17	minecraft:sounds/entity/bobber/retrieve2.ogg	1.600	1.440	0.50	-60.00	0.50	false	LINEAR	0.50	-58.38	0.50	0.0	25.6	player
+20	minecraft:sounds/block/chain/step1.ogg	1.200	1.300	0.50	-59.00	5.63	false	LINEAR	0.50	-57.60	4.63	0.0	19.2	player
+23	minecraft:sounds/block/chain/step1.ogg	1.200	1.300	0.50	-58.75	8.75	false	LINEAR	0.50	-57.17	8.00	0.0	19.2	player
+26	minecraft:sounds/random/orb.ogg	0.100	0.798	0.24	-59.93	11.21	false	LINEAR	0.50	-57.22	10.55	0.0	16.0	player
+26	minecraft:sounds/block/chain/step2.ogg	1.200	1.300	0.50	-58.75	11.13	false	LINEAR	0.50	-57.22	10.55	0.0	19.2	player
+38	minecraft:sounds/step/grass1.ogg	0.150	1.000	0.50	-60.00	16.29	false	LINEAR	0.50	-58.19	15.86	0.0	16.0	player

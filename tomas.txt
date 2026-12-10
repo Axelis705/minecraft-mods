@@ -1,0 +1,4 @@
+ferrox_1 68 cuadros a 20 fps 5.4M
+ignar_1 84 cuadros a 20 fps 4.4M
+oor_1 72 cuadros a 20 fps 2.3M
+sangrel_1 76 cuadros a 20 fps 2.0M
