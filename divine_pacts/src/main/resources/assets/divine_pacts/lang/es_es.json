@@ -237,5 +237,9 @@
   "divine_pacts.dios.ignar.ofende": "Mojarte.",
   "divine_pacts.sin_paso": "No cabes ahí",
   "divine_pacts.boton": "Tu pacto: favor, don y carga",
-  "divine_pacts.poder_listo": "%s está listo"
+  "divine_pacts.poder_listo": "%s está listo",
+  "divine_pacts.cmd.sin_dios": "Sin pacto: elige un dios",
+  "divine_pacts.cmd.dios": "Pacto con %s",
+  "divine_pacts.cmd.falta_dios": "Primero elige un dios (el favor es de un pacto)",
+  "divine_pacts.cmd.favor": "Favor: %s de 100"
 }

@@ -237,5 +237,9 @@
   "divine_pacts.dios.ignar.ofende": "Getting wet.",
   "divine_pacts.sin_paso": "No room there",
   "divine_pacts.boton": "Your pact: favor, gift and burden",
-  "divine_pacts.poder_listo": "%s is ready"
+  "divine_pacts.poder_listo": "%s is ready",
+  "divine_pacts.cmd.sin_dios": "No pact: choose a god",
+  "divine_pacts.cmd.dios": "Pact with %s",
+  "divine_pacts.cmd.falta_dios": "Choose a god first (favor belongs to a pact)",
+  "divine_pacts.cmd.favor": "Favor: %s of 100"
 }
