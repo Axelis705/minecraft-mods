@@ -1,0 +1,5 @@
+hades_1 60 cuadros a 20 fps 1.3M
+hades_3 60 cuadros a 20 fps 5.4M
+nivara_1 92 cuadros a 20 fps 6.6M
+nivara_3 92 cuadros a 20 fps 15M
+odin_1 96 cuadros a 20 fps 1.9M
