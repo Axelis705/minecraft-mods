@@ -108,9 +108,9 @@ final class Escenario {
             });
             t.photo("5_inventario", 900, () -> Screens.open(new net.minecraft.client.gui.screens.inventory.InventoryScreen(Minecraft.getInstance().player)));
             t.add("boton", 100, () -> t.check(Screens.current() instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen
-                    && ModClient.botonInventario != null && Screens.current().children().contains(ModClient.botonInventario),
+                    && BotonPacto.ultimo != null && Screens.current().children().contains(BotonPacto.ultimo),
                     "el inventario trae el botón del pacto"));
-            t.photo("5_boton_abre", 900, ModClient.ABRIR::run);
+            t.photo("5_boton_abre", 900, BotonPacto.ABRIR::run);
             t.add("abre", 100, () -> t.check(Screens.current() instanceof PactoScreen, "el botón del inventario abre la ventana del pacto"));
             t.add("fin", 300, () -> {
                 Screens.close();

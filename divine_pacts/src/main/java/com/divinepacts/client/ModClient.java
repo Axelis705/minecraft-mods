@@ -32,34 +32,7 @@ public final class ModClient {
                                 com.axeliscore.plat.Ids.rl(DivinePacts.MODID, "textures/marca/" + id + ".png")).bajoArmadura());
             }
         }
-        //#if MC >= 26.1
-        //$$ net.minecraftforge.client.event.ScreenEvent.Init.Post.BUS.addListener(ModClient::alAbrirPantalla);
-        //#else
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(ModClient::alAbrirPantalla);
-        //#endif
+        BotonPacto.registrar();
         Escenario.registrar();
-    }
-
-    /** Lo que hace el botón del inventario: abrir la ventana del pacto. */
-    public static final Runnable ABRIR = () -> com.axeliscore.ui.ScreenRegistry.open(com.divinepacts.pacto.Pactos.PANTALLA);
-    /** (Pruebas) El último botón del pacto que se puso en un inventario. */
-    public static net.minecraft.client.gui.components.Button botonInventario;
-
-    /**
-     * Un botoncito en el inventario que abre la ventana del pacto (favor, don, carga...). En el de supervivencia va debajo, a la
-     * derecha (ahí no estorba ni con el libro de recetas abierto); en el de creativo, a la derecha del panel.
-     */
-    private static void alAbrirPantalla(net.minecraftforge.client.event.ScreenEvent.Init.Post e) {
-        net.minecraft.client.gui.screens.Screen s = e.getScreen();
-        boolean creativo = s instanceof net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
-        if (!creativo && !(s instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen)) {
-            return;
-        }
-        int x = creativo ? s.width / 2 + 102 : s.width / 2 + 68, y = creativo ? (s.height - 136) / 2 : (s.height - 166) / 2 + 169;
-        botonInventario = net.minecraft.client.gui.components.Button.builder(
-                net.minecraft.network.chat.Component.literal("\u263C").withStyle(net.minecraft.ChatFormatting.GOLD),
-                b -> ABRIR.run()).bounds(x, y, 20, 20)
-                .tooltip(net.minecraft.client.gui.components.Tooltip.create(net.minecraft.network.chat.Component.translatable("divine_pacts.boton"))).build();
-        e.addListener(botonInventario);
     }
 }
