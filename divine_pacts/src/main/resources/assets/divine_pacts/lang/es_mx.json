@@ -242,6 +242,8 @@
   "divine_pacts.cmd.falta_dios": "Primero elige un dios (el favor es de un pacto)",
   "divine_pacts.cmd.favor": "Favor: %s de 100",
   "key.divine_pacts.invocar": "Usar el poder de mi dios",
-  "divine_pacts.azar": "Al azar",
-  "divine_pacts.azar.ayuda": "Que el destino elija por ti"
+  "divine_pacts.azar": "Dios al azar",
+  "divine_pacts.azar.ayuda": "Vas a escoger un dios al azar.",
+  "divine_pacts.mantener": "Mantén presionado %s s para confirmar",
+  "divine_pacts.sellar.ayuda": "Sellar tu pacto con %s"
 }

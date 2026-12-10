@@ -37,6 +37,8 @@ public class PactoScreen extends UiScreen {
     private int nivelVisto = 3;
     /** Primer dios que se ve en la tira. */
     private int desde;
+    /** (Pruebas) El botón de sellar el pacto, cuando está. */
+    public BotonMantener sellar;
     /** Vueltas que le quedan a la ruleta del dios al azar y ticks que faltan para la siguiente. */
     private int ruleta, espera;
 
@@ -56,6 +58,14 @@ public class PactoScreen extends UiScreen {
     @Override
     public void tick() {
         super.tick();
+        for (com.axeliscore.ui.Widget w : new java.util.ArrayList<>(widgets)) {
+            if (w instanceof BotonMantener b && b.completo) {
+                b.completo = false;
+                com.axeliscore.ui.Ui.click(1F);
+                b.onClick.run();
+                break;
+            }
+        }
         if (ruleta > 0 && --espera <= 0) {
             int n = Dioses.TODOS.size(), i = Dioses.TODOS.indexOf(visto), k = i;
             while (n > 1 && k == i) {
@@ -131,25 +141,30 @@ public class PactoScreen extends UiScreen {
         }
         if (mio() != null && mio() != visto) {
             // con pacto, viendo a otro dios: romperlo y pasarse a este (el servidor cobra y comprueba)
-            add(new Button(px + 10, py + ph - 28, 106, 20, Component.translatable("divine_pacts.cambiar").getString(), () -> {
+            add(new BotonMantener(px + 10, py + ph - 28, 106, 20, Component.translatable("divine_pacts.cambiar").getString(), 2000, Axelis.ORO, () -> {
                 CompoundTag t = new CompoundTag();
                 t.putString("dios", visto.id);
                 ClientData.send(Pactos.CAMBIAR, t);
                 Screens.close();
-            }).help(Component.translatable("divine_pacts.cambiar.ayuda1", Pactos.COSTO_NIVELES), Component.translatable("divine_pacts.cambiar.ayuda2")));
+            }).help(Component.translatable("divine_pacts.cambiar.ayuda1", Pactos.COSTO_NIVELES), Component.translatable("divine_pacts.cambiar.ayuda2"),
+                    Component.translatable("divine_pacts.mantener", 2)));
         }
         if (mio() == null) {
-            add(new Button(px + 10, py + ph - 28, 84, 20, Component.translatable("divine_pacts.sellar").getString(), () -> {
+            // los botones que deciden (sellar, al azar, cambiar) se mantienen presionados: así no se aprietan sin querer
+            sellar = new BotonMantener(px + 10, py + ph - 28, 84, 20, Component.translatable("divine_pacts.sellar").getString(), 2000, 0xFFFFFFFF, () -> {
                 CompoundTag t = new CompoundTag();
                 t.putString("dios", visto.id);
                 ClientData.send(Pactos.ELEGIR, t);
                 Screens.close();
-            }).principal());
+            });
+            add(sellar.principal().help(Component.translatable("divine_pacts.sellar.ayuda", Component.translatable(visto.clave())),
+                    Component.translatable("divine_pacts.mantener", 2)));
             // que el destino elija: la ruleta pasa por varios dioses y se queda en uno (igual hay que sellar el pacto)
-            add(new Button(px + 96, py + ph - 28, 20, 20, "?", () -> {
+            add(new BotonMantener(px + 96, py + ph - 28, 20, 20, "?", 1000, Axelis.ORO, () -> {
                 ruleta = 16;
                 espera = 0;
-            }).help(Component.translatable("divine_pacts.azar"), Component.translatable("divine_pacts.azar.ayuda")));
+            }).help(Component.translatable("divine_pacts.azar"), Component.translatable("divine_pacts.azar.ayuda"),
+                    Component.translatable("divine_pacts.mantener", 1)));
         }
     }
 

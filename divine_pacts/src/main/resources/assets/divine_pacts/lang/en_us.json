@@ -242,6 +242,8 @@
   "divine_pacts.cmd.falta_dios": "Choose a god first (favor belongs to a pact)",
   "divine_pacts.cmd.favor": "Favor: %s of 100",
   "key.divine_pacts.invocar": "Use my god's power",
-  "divine_pacts.azar": "Random",
-  "divine_pacts.azar.ayuda": "Let fate choose for you"
+  "divine_pacts.azar": "Random god",
+  "divine_pacts.azar.ayuda": "You are about to pick a random god.",
+  "divine_pacts.mantener": "Hold for %s s to confirm",
+  "divine_pacts.sellar.ayuda": "Seal your pact with %s"
 }

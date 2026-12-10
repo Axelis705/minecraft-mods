@@ -64,6 +64,24 @@ final class Escenario {
             // si algo la cierra sin haber elegido, vuelve a abrirse sola
             t.add("cerrar sin elegir", 2800, Screens::close);
             t.add("vuelve", 100, () -> t.check(Screens.current() instanceof PactoScreen, "sin pacto la ventana vuelve a abrirse sola"));
+            // el botón de sellar hay que mantenerlo: un toque no sella, dos segundos sí
+            t.add("toque", 700, () -> {
+                BotonMantener b = ((PactoScreen) Screens.current()).sellar;
+                com.axeliscore.ui.UiScreen.fakeMouse = new int[] {b.x + b.w / 2, b.y + b.h / 2};
+                b.click(b.x + b.w / 2, b.y + b.h / 2, 0);
+                b.release(b.x + b.w / 2, b.y + b.h / 2, 0);
+            });
+            t.add("no sella", 100, () -> t.check(Screens.current() instanceof PactoScreen && dato("dios").isEmpty(), "un toque al botón no sella el pacto"));
+            t.photo("1_mantener", 1100, () -> {
+                BotonMantener b = ((PactoScreen) Screens.current()).sellar;
+                b.click(b.x + b.w / 2, b.y + b.h / 2, 0);
+            });
+            t.add("mantener", 1800, () -> {
+            });
+            t.add("sella", 100, () -> {
+                com.axeliscore.ui.UiScreen.fakeMouse = null;
+                t.check(!dato("dios").isEmpty() && !(Screens.current() instanceof PactoScreen), "mantener el botón dos segundos sella el pacto");
+            });
             t.add("elegir", 700, () -> t.cmd(DivinePacts.MODID + " dios " + Dioses.TODOS.get(0).id));
             t.add("cerrar", 300, Screens::close);
             for (Dios d : Dioses.TODOS) {
