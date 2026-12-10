@@ -287,17 +287,18 @@ public final class Actos {
         });
         // el alma sale del juzgado y vuela hasta Anubis
         final Vec3 sale = blanco.position().add(0, 1.2, 0);
-        for (int k = 1; k <= 10; k++) {
+        // (llega a la altura del vientre: a la de los ojos, en primera persona las partículas le tapaban la vista)
+        for (int k = 1; k <= 9; k++) {
             final double u = k / 10.0;
             Poderes.en(p, JUICIO_VEREDICTO + k, () -> {
-                Vec3 a = sale.lerp(p.position().add(0, 1.2, 0), u).add(0, Math.sin(u * Math.PI) * 1.2, 0);
+                Vec3 a = sale.lerp(p.position().add(0, 0.6, 0), u).add(0, Math.sin(u * Math.PI) * 1.2, 0);
                 Combate.particulas(l, "soul", a, 4, 0.12, 0.12, 0.12, 0.01);
                 Combate.particulas(l, "soul_fire_flame", a, 2, 0.08, 0.08, 0.08, 0.005);
             });
         }
         Poderes.en(p, JUICIO_VEREDICTO + 11, () -> {
             p.heal(3F + nivel);
-            Combate.particulas(l, "soul_fire_flame", p.position().add(0, 1, 0), 16, 0.4, 0.6, 0.4, 0.02);
+            Combate.particulas(l, "soul_fire_flame", p.position().add(0, 0.4, 0), 14, 0.5, 0.25, 0.5, 0.02);
             son(l, p.position(), "minecraft:block.respawn_anchor.charge", 0.9F, 1.5F);
         });
         Poderes.en(p, 62, () -> son(l, c, "minecraft:block.sand.break", 1.4F, 0.5F));
@@ -682,7 +683,7 @@ public final class Actos {
             Fx.flash(p, 0x389CC8FF, 10);
             son(l, ojo, "minecraft:block.beacon.power_select", 2.4F, 0.6F);
             son(l, ojo, "minecraft:block.conduit.attack.target", 2F, 0.6F);
-            Combate.particulas(l, "enchant", p.position().add(0, 1.6, 0), 60, 0.6, 0.6, 0.6, 1.2);
+            Combate.particulas(l, "enchant", ojo, 90, 2.2, 1.2, 2.2, 1.2);
             Combate.particulas(l, "end_rod", ojo, 40, 1.2, 0.8, 1.2, 0.25);
         });
         Poderes.en(p, 46, () -> son(l, ojo, "minecraft:entity.phantom.flap", 2F, 0.8F));

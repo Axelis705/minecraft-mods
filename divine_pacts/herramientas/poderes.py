@@ -412,7 +412,7 @@ def anubis():
             p.caja(nombre, [x + dx - 0.4, 48, dz - 0.4], [0.8, 16, 0.8], liso(oro2))
         p.caja(nombre, [x - 9, 46, -9], [18, 2, 18], metal(oro, 0.3))
         p.caja(nombre, [x - 7, 44.5, -7], [14, 1.5, 14], metal(oro2, 0.3))
-    p.hueso('corazon', (-26, 51, 0), 'plato_corazon', brilla=True)
+    p.hueso('corazon', (-26, 51, 0), 'plato_corazon')
     p.hueso('pluma', (26, 48, 0), 'plato_pluma', brilla=True)
     p.caja('corazon', [-32, 48, -4], [12, 9, 8], bisel((214, 24, 40), 0.3))
     p.caja('corazon', [-33.5, 55, -3.5], [7, 4.5, 7], liso((214, 24, 40)))
@@ -780,7 +780,7 @@ def hades():
     CY = 28.0  # el centro de la cabeza del jugador
     p.hueso('yelmo', (0, CY, 0), 'raiz')
     p.hueso('ojos', (0, CY, -7.6), 'yelmo', brilla=True)
-    p.hueso('cresta', (0, CY + 10, 0), 'yelmo', brilla=True)
+    p.hueso('cresta', (0, CY + 10, 0), 'yelmo')
 
     def pieza(hueso, o, t, pintar, rot=None, piv=None):
         f = 0.5
@@ -797,7 +797,7 @@ def hades():
     for k in range(7):
         z = -13 + k * 4.2
         alto = 10 + (3 - abs(k - 3)) * 4
-        pieza('cresta', [-2, 42, z], [4, alto, 3.6], punta(azul, luz))
+        pieza('cresta', [-3.5, 42, z], [7, alto, 3.6], punta((30, 70, 170), azul))
     # las llamas de alma a sus pies
     for k in range(10):
         ang = math.radians(k * 36)
@@ -810,9 +810,9 @@ def hades():
                       1.15: ([1, 1.1, 1], SUAVE), 1.4: ([0.4, 0, 0.4], CAE), 1.42: ([0, 0, 0], 'step')})
     a = p.a
     # frente a su cara, mirándolo (giro 180) -> gira y se le pone -> se desvanece
-    a.pos('yelmo', {0: [0, 2, -34], 0.4: ([0, 4, -32], SUAVE), 0.55: ([0, 6, -30], SUAVE), 0.98: ([0, 0, 0], CAE), 1.8: [0, 0, 0]})
+    a.pos('yelmo', {0: [0, -2, -42], 0.4: ([0, 1, -40], SUAVE), 0.55: ([0, 3, -38], SUAVE), 0.98: ([0, 0, 0], CAE), 1.8: [0, 0, 0]})
     a.rot('yelmo', {0: [0, 180, 0], 0.5: ([8, 180, 0], SUAVE), 0.98: ([0, 540, 0], SUAVE), 1.8: [0, 540, 0]})
-    a.scale('yelmo', {0: [0, 0, 0], 0.32: ([2.0, 2.0, 2.0], REBOTE), 0.55: [2.0, 2.0, 2.0], 0.98: ([1.12, 1.12, 1.12], CAE), 1.04: [1.22, 1.0, 1.22], 1.12: ([1.12, 1.12, 1.12], REBOTE),
+    a.scale('yelmo', {0: [0, 0, 0], 0.32: ([1.5, 1.5, 1.5], REBOTE), 0.55: [1.5, 1.5, 1.5], 0.98: ([1.12, 1.12, 1.12], CAE), 1.04: [1.22, 1.0, 1.22], 1.12: ([1.12, 1.12, 1.12], REBOTE),
                       1.4: [1.12, 1.12, 1.12], 1.58: ([0, 0, 0], CAE)})
     a.scale('ojos', {0: [1, 1, 1], 0.98: [1, 1, 1], 1.06: [1.4, 1.8, 1], 1.4: [1.2, 1.4, 1]})
     a.scale('cresta', {0: [1, 0.4, 1], 0.4: ([1, 1, 1], REBOTE), 0.98: [1, 1, 1], 1.08: ([1, 1.6, 1], SALE), 1.4: [1, 1, 1]})
@@ -882,12 +882,14 @@ def odin():
         p.caja(c, [X - 3, CY - 8, 4], [6, 16, 5], bisel(pluma_c, 0.3))
         p.caja(c, [X - 2.5, CY + 8, 4.2], [5, 6, 5], bisel(pluma_c, 0.3))
         p.caja(c, [X - 1, CY + 14, 5.5], [2, 4, 2], liso((70, 70, 80)))
-        p.caja(c, [X - 2.5, CY - 16, 5], [5, 8, 2], liso(pluma_c))
+        p.caja(c, [X - 2.5, CY - 15, 5], [5, 7, 2], liso(pluma_c))
+        p.caja(c, [X - 5, CY - 21, 5.2], [10, 6, 1.4], liso((30, 30, 42)))
+        p.caja(c, [X - 6.5, CY - 25, 5.3], [13, 4, 1.2], liso(pluma_c))
         for lado, sl in (('d', -1), ('i', 1)):
             al = c + '_ala_' + lado
             p.hueso(al, (X + sl * 3, CY, 6.5), c)
-            p.caja(al, [X + sl * 3 if sl > 0 else X - 3 - 18, CY - 6, 6], [18, 12, 1.2], liso(pluma_c))
-            p.caja(al, [X + sl * 21 if sl > 0 else X - 21 - 10, CY - 3, 6.1], [10, 8, 1], liso((38, 38, 52)))
+            for (x0, w, y0, h, c) in ((3, 12, -5, 12, pluma_c), (15, 9, -10, 10, (30, 30, 42)), (24, 7, -16, 8, pluma_c), (31, 4, -21, 6, (40, 40, 56))):
+                p.caja(al, [X + sl * x0 if sl > 0 else X - x0 - w, CY + y0, 6], [w, h, 1.2], liso(c))
             p.a.rot(al, {round(t * 0.13, 3): [0, sl * (50 if t % 2 else -30), 0] for t in range(34)})
         # llegan (0.4-1.0), dan vuelta y media (1.0-2.0) y salen (2.05-2.9)
         p.a.rot(g, {0: [0, 0, fase], 0.4: [0, 0, fase], 1.0: ([0, 0, fase + 150], SALE), M: ([0, 0, fase + 150 + 420], LINEAL), 2.9: ([0, 0, fase + 150 + 420 + 200], SALE)})
@@ -1028,8 +1030,8 @@ def nivara():
     C = 2.6    # se congela (Actos.VENTISCA_CONGELA)
     p.hueso('raiz')
     p.hueso('remolino', (0, 0, 0), 'raiz')
-    AROS = ((R, 3, 7, 300, 0), (R * 0.93, 18, 6, -360, 5), (R * 0.82, 34, 6, 420, -6), (R * 0.68, 50, 5, -500, 7), (R * 0.5, 66, 5, 580, -5), (R * 0.3, 80, 4, -680, 4),
-            (R * 0.34, 10, 5, 760, 8))
+    AROS = ((R, 3, 7, 300, 0), (R * 0.93, 18, 4, -360, 5), (R * 0.82, 34, 4, 420, -6), (R * 0.68, 50, 3.5, -500, 7), (R * 0.5, 66, 3.5, 580, -5), (R * 0.3, 80, 3, -680, 4),
+            (R * 0.34, 10, 3.5, 760, 8))
     for n, (rad, y, alto, vel, inc) in enumerate(AROS):
         h = 'viento%d' % n
         p.hueso(h, (0, y, 0), 'remolino', [inc, 0, inc * 0.6])
@@ -1040,7 +1042,7 @@ def nivara():
             ang = 360.0 / cuantas * k
             ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
             ancho = 2 * math.pi * rad / cuantas + 0.5
-            g = 3.0 + (k % 3) * 1.0
+            g = (3.0 if n == 0 else 1.8) + (k % 3) * 0.6
             p.caja(h, [ca * rad - g / 2, y + (k % 4) * 1.4, sa * rad - ancho / 2], [g, alto, ancho], liso(NIEVE if k % 2 else HIELO3), [0, -ang, 0], [ca * rad, y, sa * rad])
         # nieve y hielo que arrastra
         for k in range(max(4, 10 - n)):
