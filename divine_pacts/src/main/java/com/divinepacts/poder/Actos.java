@@ -1624,7 +1624,7 @@ public final class Actos {
         for (int k = 0; k < viaje; k++) {
             final int faltan = viaje - k;
             Poderes.en(p, vuelo + GANCHO_TIRA + k, () -> {
-                Vec3 meta = mordida[0].subtract(dir.scale(t != null ? 1.6 : 0.6));
+                Vec3 meta = mordida[0].subtract(dir.scale(t != null ? 2.1 : 0.6));
                 if (t != null) {
                     meta = new Vec3(meta.x, mordida[0].y - t.getBbHeight() * 0.5 + 0.1, meta.z);
                 }
