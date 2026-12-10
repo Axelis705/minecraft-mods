@@ -1,0 +1,2 @@
+quetzalcoatl_1 130 cuadros a 20 fps 2.2M
+quetzalcoatl_3 130 cuadros a 20 fps 24M
