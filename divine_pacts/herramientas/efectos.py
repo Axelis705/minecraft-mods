@@ -271,7 +271,7 @@ def resonna():
     return {'': [onda_suelo(a, b, 0.4, 8.0, 16), onda_suelo(a, b, 0.4, 8.0, 18, retraso=5), onda_suelo(b, '#5AA8C8', 0.4, 8.0, 20, retraso=10),
                  onda(a, b, 0.4, 5.0, 10, 1.5), onda(a, b, 0.4, 5.0, 12, 1.5, retraso=4), onda(a, b, 0.4, 5.0, 14, 1.5, retraso=8),
                  flash(a, b, 2.6, 0.6, 8, 1.5),
-                 mc('nota', 'anillo', 16, radio=1.4, alto=1.6, velocidad=1.0, hacia='azar'),
+                 mc('nota', 'anillo', 7, radio=1.6, alto=1.8, velocidad=1.0, hacia='azar'),
                  luces(a, b, 'anillo', 40, 0.3, 0.06, 16, radio=0.8, alto=1.2, velocidad=0.6, hacia='afuera')],
             'frente': [capa('destello', 'cono', radio=7.0, abertura=22, color=a, tam=0.5, vida=12, cuantas=30, velocidad=0.3, hacia='dir',
                             duracion=8),
@@ -350,7 +350,7 @@ def ignar():
                  fuego(a, b, 'disco', 70, 0.6, 0.12, 24, radio=4.2, alto=0.1, velocidad=0.5, hacia='arriba', duracion=6),
                  chispas(a, b, 60, 1.0, 2.5, 0.2, 0.04, 34, 0.16, forma='disco', hacia='arriba'),
                  mc('lava', 'disco', 30, radio=4.0, alto=0.2, velocidad=0.0, hacia='nada'),
-                 rayo(b, c, 1.4, 5.0, 12), humo('#3A2A28', '#0E0A0A', 18, 3.0, 0.6, 1.4, 3.4, 50, 0.12, forma='disco', hacia='arriba'),
+                 rayo(b, c, 0.8, 5.0, 12), humo('#3A2A28', '#0E0A0A', 8, 2.6, 1.4, 0.9, 2.2, 40, 0.1, forma='disco', hacia='arriba', retraso=6, brillo=0.3),
                  polvo(b, c, 'anillo', 46, 2.0, radio=1.2, alto=0.2, velocidad=0.6)]}
 
 

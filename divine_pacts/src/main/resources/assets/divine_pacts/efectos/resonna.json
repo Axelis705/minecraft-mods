@@ -99,10 +99,10 @@
   {
    "particula": "nota",
    "forma": "anillo",
-   "cuantas": 16,
+   "cuantas": 7,
    "velocidad": 1.0,
-   "radio": 1.4,
-   "alto": 1.6,
+   "radio": 1.6,
+   "alto": 1.8,
    "hacia": "azar"
   },
   {

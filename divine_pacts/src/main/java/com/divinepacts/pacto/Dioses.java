@@ -594,7 +594,6 @@ public final class Dioses {
         Vec3 c = p.position().add(0, 1, 0);
         Combate.particulas(p.level(), "spore_blossom_air", c, 120, radio * 0.5, 0.9, radio * 0.5, 0.01);
         Combate.particulas(p.level(), "mycelium", c, 80, radio * 0.5, 0.9, radio * 0.5, 0.01);
-        Combate.particulas(p.level(), "sneeze", c, 40, radio * 0.4, 0.6, radio * 0.4, 0.04);
         return true;
     }
 

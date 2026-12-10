@@ -85,7 +85,7 @@
    "velocidad": 0,
    "color": "#FF6A1A",
    "color2": "#8A1A08",
-   "tam": 1.4,
+   "tam": 0.8,
    "tam2": 5.0,
    "vida": 12,
    "brillo": 1.0
@@ -93,17 +93,18 @@
   {
    "particula": "humo_suave",
    "forma": "disco",
-   "cuantas": 18,
-   "velocidad": 0.12,
-   "radio": 3.0,
-   "alto": 0.6,
+   "cuantas": 8,
+   "velocidad": 0.1,
+   "radio": 2.6,
+   "alto": 1.4,
    "color": "#3A2A28",
    "color2": "#0E0A0A",
-   "tam": 1.4,
-   "tam2": 3.4,
-   "vida": 50,
-   "brillo": 0.45,
-   "hacia": "arriba"
+   "tam": 0.9,
+   "tam2": 2.2,
+   "vida": 40,
+   "brillo": 0.3,
+   "hacia": "arriba",
+   "retraso": 6
   },
   {
    "particula": "polvo",
