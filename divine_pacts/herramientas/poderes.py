@@ -888,8 +888,8 @@ def odin():
         for lado, sl in (('d', -1), ('i', 1)):
             al = c + '_ala_' + lado
             p.hueso(al, (X + sl * 3, CY, 6.5), c)
-            for (x0, w, y0, h, c) in ((3, 12, -5, 12, pluma_c), (15, 9, -10, 10, (30, 30, 42)), (24, 7, -16, 8, pluma_c), (31, 4, -21, 6, (40, 40, 56))):
-                p.caja(al, [X + sl * x0 if sl > 0 else X - x0 - w, CY + y0, 6], [w, h, 1.2], liso(c))
+            for (x0, w, y0, alto_p, col) in ((3, 12, -5, 12, pluma_c), (15, 9, -10, 10, (30, 30, 42)), (24, 7, -16, 8, pluma_c), (31, 4, -21, 6, (40, 40, 56))):
+                p.caja(al, [X + sl * x0 if sl > 0 else X - x0 - w, CY + y0, 6], [w, alto_p, 1.2], liso(col))
             p.a.rot(al, {round(t * 0.13, 3): [0, sl * (50 if t % 2 else -30), 0] for t in range(34)})
         # llegan (0.4-1.0), dan vuelta y media (1.0-2.0) y salen (2.05-2.9)
         p.a.rot(g, {0: [0, 0, fase], 0.4: [0, 0, fase], 1.0: ([0, 0, fase + 150], SALE), M: ([0, 0, fase + 150 + 420], LINEAL), 2.9: ([0, 0, fase + 150 + 420 + 200], SALE)})
