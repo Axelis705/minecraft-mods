@@ -1,0 +1,400 @@
+[22:08:20] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_odin_3_espalda
+[22:08:20] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[22:08:21] [Server thread/INFO] [co.di.DivinePacts/]: DP_PODER Dev odin
+[22:08:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_odin_poder
+[22:08:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de odin aparece su modelo animado
+[22:08:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de odin se usó y dejó su espera
+[22:08:23] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 257 entidades
+[22:08:23] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[22:08:23] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[22:08:23] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[22:08:23] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[22:08:23] [Server thread/INFO] [co.di.DivinePacts/]: DP_PACTO Dev ra
+[22:08:23] [Server thread/INFO] [minecraft/MinecraftServer]: Pacto con Ra
+[22:08:27] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con ra llega al cliente
+[22:08:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ra_1_devoto
+[22:08:28] [Server thread/INFO] [minecraft/MinecraftServer]: Favor: 100 de 100
+[22:08:32] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: ra llega a avatar con 100 de favor
+[22:08:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ra_3_avatar
+[22:08:34] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ra_3_espalda
+[22:08:34] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[22:08:35] [Server thread/INFO] [co.di.DivinePacts/]: DP_PODER Dev ra
+[22:08:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_ra_poder
+[22:08:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de ra aparece su modelo animado
+[22:08:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de ra se usó y dejó su espera
+[22:08:37] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 205 entidades
+[22:08:37] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[22:08:37] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[22:08:37] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[22:08:37] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[22:08:37] [Server thread/INFO] [co.di.DivinePacts/]: DP_PACTO Dev nivara
+[22:08:37] [Server thread/INFO] [minecraft/MinecraftServer]: Pacto con Nivara
+[22:08:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con nivara llega al cliente
+[22:08:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_nivara_1_devoto
+[22:08:42] [Server thread/INFO] [minecraft/MinecraftServer]: Favor: 100 de 100
+[22:08:47] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: nivara llega a avatar con 100 de favor
+[22:08:47] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_nivara_3_avatar
+[22:08:48] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_nivara_3_espalda
+[22:08:48] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[22:08:49] [Server thread/INFO] [co.di.DivinePacts/]: DP_PODER Dev nivara
+[22:08:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_nivara_poder
+[22:08:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de nivara aparece su modelo animado
+[22:08:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de nivara se usó y dejó su espera
+[22:08:51] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 300 entidades
+[22:08:51] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[22:08:51] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[22:08:51] [Server thread/INFO] [minecraft/MinecraftServer]: El objetivo no tiene efectos para borrar
+[22:08:51] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[22:08:51] [Server thread/INFO] [co.di.DivinePacts/]: DP_PACTO Dev atenea
+[22:08:51] [Server thread/INFO] [minecraft/MinecraftServer]: Pacto con Atenea
+[22:08:56] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con atenea llega al cliente
+[22:08:56] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_atenea_1_devoto
+[22:08:56] [Server thread/INFO] [minecraft/MinecraftServer]: Favor: 100 de 100
+[22:09:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: atenea llega a avatar con 100 de favor
+[22:09:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_atenea_3_avatar
+[22:09:02] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_atenea_3_espalda
+[22:09:02] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[22:09:03] [Server thread/INFO] [co.di.DivinePacts/]: DP_PODER Dev atenea
+[22:09:04] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_atenea_poder
+[22:09:04] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de atenea aparece su modelo animado
+[22:09:04] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de atenea se usó y dejó su espera
+[22:09:06] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 239 entidades
+[22:09:06] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[22:09:06] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[22:09:06] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[22:09:06] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[22:09:06] [Server thread/INFO] [co.di.DivinePacts/]: DP_PACTO Dev ares
+[22:09:06] [Server thread/INFO] [minecraft/MinecraftServer]: Pacto con Ares
+[22:09:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con ares llega al cliente
+[22:09:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ares_1_devoto
+[22:09:11] [Server thread/INFO] [minecraft/MinecraftServer]: Favor: 100 de 100
+[22:09:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: ares llega a avatar con 100 de favor
+[22:09:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ares_3_avatar
+[22:09:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ares_3_espalda
+[22:09:17] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[22:09:18] [Server thread/INFO] [co.di.DivinePacts/]: DP_PODER Dev ares
+[22:09:18] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_ares_poder
+[22:09:18] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de ares aparece su modelo animado
+[22:09:19] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de ares se usó y dejó su espera
+[22:09:20] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 193 entidades
+[22:09:20] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[22:09:20] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[22:09:20] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[22:09:20] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[22:09:20] [Server thread/INFO] [co.di.DivinePacts/]: DP_PACTO Dev hermes
+[22:09:20] [Server thread/INFO] [minecraft/MinecraftServer]: Pacto con Hermes
+[22:09:24] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con hermes llega al cliente
+[22:09:24] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_hermes_1_devoto
+[22:09:25] [Server thread/INFO] [minecraft/MinecraftServer]: Favor: 100 de 100
+[22:09:29] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: hermes llega a avatar con 100 de favor
+[22:09:29] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_hermes_3_avatar
+[22:09:31] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_hermes_3_espalda
+[22:09:31] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[22:09:32] [Server thread/INFO] [co.di.DivinePacts/]: DP_PODER Dev hermes
+[22:09:32] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_hermes_poder
+[22:09:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de hermes aparece su modelo animado
+[22:09:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de hermes se usó y dejó su espera
+[22:09:34] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 199 entidades
+[22:09:34] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[22:09:34] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[22:09:34] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[22:09:34] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[22:09:34] [Server thread/INFO] [co.di.DivinePacts/]: DP_PACTO Dev loki
+[22:09:34] [Server thread/INFO] [minecraft/MinecraftServer]: Pacto con Loki
+[22:09:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con loki llega al cliente
+[22:09:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_loki_1_devoto
+[22:09:39] [Server thread/INFO] [minecraft/MinecraftServer]: Favor: 100 de 100
+[22:09:43] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: loki llega a avatar con 100 de favor
+[22:09:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_loki_3_avatar
+[22:09:45] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_loki_3_espalda
+[22:09:45] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[22:09:46] [Server thread/INFO] [co.di.DivinePacts/]: DP_PODER Dev loki
+[22:09:46] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_loki_poder
+[22:09:47] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de loki aparece su modelo animado
+[22:09:47] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de loki se usó y dejó su espera
+[22:09:48] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 176 entidades
+[22:09:48] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[22:09:48] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[22:09:48] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[22:09:48] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[22:09:48] [Server thread/INFO] [co.di.DivinePacts/]: DP_PACTO Dev hela
+[22:09:48] [Server thread/INFO] [minecraft/MinecraftServer]: Pacto con Hela
+[22:09:52] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con hela llega al cliente
+[22:09:53] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_hela_1_devoto
+[22:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: Favor: 100 de 100
+[22:09:57] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: hela llega a avatar con 100 de favor
+[22:09:58] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_hela_3_avatar
+[22:09:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_hela_3_espalda
+[22:09:59] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[22:10:00] [Server thread/INFO] [co.di.DivinePacts/]: DP_PODER Dev hela
+[22:10:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_hela_poder
+[22:10:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de hela aparece su modelo animado
+[22:10:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de hela se usó y dejó su espera
+[22:10:02] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 200 entidades
+[22:10:02] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[22:10:02] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[22:10:02] [Server thread/INFO] [minecraft/MinecraftServer]: El objetivo no tiene efectos para borrar
+[22:10:02] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[22:10:02] [Server thread/INFO] [co.di.DivinePacts/]: DP_PACTO Dev morvek
+[22:10:02] [Server thread/INFO] [minecraft/MinecraftServer]: Pacto con Morvek
+[22:10:07] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con morvek llega al cliente
+[22:10:07] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_morvek_1_devoto
+[22:10:07] [Server thread/INFO] [minecraft/MinecraftServer]: Favor: 100 de 100
+[22:10:12] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: morvek llega a avatar con 100 de favor
+[22:10:12] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_morvek_3_avatar
+[22:10:13] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_morvek_3_espalda
+[22:10:13] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[22:10:14] [Server thread/INFO] [co.di.DivinePacts/]: DP_PODER Dev morvek
+[22:10:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_morvek_poder
+[22:10:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de morvek aparece su modelo animado
+[22:10:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de morvek se usó y dejó su espera
+[22:10:16] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 309 entidades
+[22:10:16] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[22:10:16] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[22:10:16] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[22:10:16] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[22:10:16] [Server thread/INFO] [co.di.DivinePacts/]: DP_PACTO Dev zumbra
+[22:10:16] [Server thread/INFO] [minecraft/MinecraftServer]: Pacto con Zumbra
+[22:10:21] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con zumbra llega al cliente
+[22:10:21] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_zumbra_1_devoto
+[22:10:22] [Server thread/INFO] [minecraft/MinecraftServer]: Favor: 100 de 100
+[22:10:26] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: zumbra llega a avatar con 100 de favor
+[22:10:26] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_zumbra_3_avatar
+[22:10:27] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_zumbra_3_espalda
+[22:10:28] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[22:10:28] [Server thread/INFO] [co.di.DivinePacts/]: DP_PODER Dev zumbra
+[22:10:29] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_zumbra_poder
+[22:10:29] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de zumbra aparece su modelo animado
+[22:10:29] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de zumbra se usó y dejó su espera
+[22:10:31] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 228 entidades
+[22:10:31] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[22:10:31] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[22:10:31] [Server thread/INFO] [minecraft/MinecraftServer]: El objetivo no tiene efectos para borrar
+[22:10:31] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[22:10:31] [Server thread/INFO] [co.di.DivinePacts/]: DP_PACTO Dev oor
+[22:10:31] [Server thread/INFO] [minecraft/MinecraftServer]: Pacto con Oor
+[22:10:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con oor llega al cliente
+[22:10:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_oor_1_devoto
+[22:10:36] [Server thread/INFO] [minecraft/MinecraftServer]: Favor: 100 de 100
+[22:10:39] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[22:10:39] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[22:10:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: oor llega a avatar con 100 de favor
+[22:10:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_oor_3_avatar
+[22:10:41] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_oor_3_espalda
+[22:10:42] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[22:10:43] [Server thread/INFO] [co.di.DivinePacts/]: DP_PODER Dev oor
+[22:10:43] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_oor_poder
+[22:10:43] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de oor aparece su modelo animado
+[22:10:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de oor se usó y dejó su espera
+[22:10:45] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 195 entidades
+[22:10:45] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[22:10:45] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[22:10:45] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[22:10:45] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[22:10:45] [Server thread/INFO] [co.di.DivinePacts/]: DP_PACTO Dev resonna
+[22:10:45] [Server thread/INFO] [minecraft/MinecraftServer]: Pacto con Resonna
+[22:10:49] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con resonna llega al cliente
+[22:10:49] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_resonna_1_devoto
+[22:10:50] [Server thread/INFO] [minecraft/MinecraftServer]: Favor: 100 de 100
+[22:10:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: resonna llega a avatar con 100 de favor
+[22:10:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_resonna_3_avatar
+[22:10:55] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_resonna_3_espalda
+[22:10:56] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[22:10:57] [Server thread/INFO] [co.di.DivinePacts/]: DP_PODER Dev resonna
+[22:10:57] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_resonna_poder
+[22:10:58] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de resonna aparece su modelo animado
+[22:10:58] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de resonna se usó y dejó su espera
+[22:10:59] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 279 entidades
+[22:10:59] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[22:10:59] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[22:10:59] [Server thread/INFO] [minecraft/MinecraftServer]: El objetivo no tiene efectos para borrar
+[22:10:59] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[22:10:59] [Server thread/INFO] [co.di.DivinePacts/]: DP_PACTO Dev aevum
+[22:10:59] [Server thread/INFO] [minecraft/MinecraftServer]: Pacto con Aevum
+[22:11:03] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con aevum llega al cliente
+[22:11:04] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_aevum_1_devoto
+[22:11:04] [Server thread/INFO] [minecraft/MinecraftServer]: Favor: 100 de 100
+[22:11:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: aevum llega a avatar con 100 de favor
+[22:11:09] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_aevum_3_avatar
+[22:11:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_aevum_3_espalda
+[22:11:10] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[22:11:11] [Server thread/INFO] [co.di.DivinePacts/]: DP_PODER Dev aevum
+[22:11:11] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_aevum_poder
+[22:11:12] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de aevum aparece su modelo animado
+[22:11:12] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de aevum se usó y dejó su espera
+[22:11:13] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 214 entidades
+[22:11:13] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[22:11:13] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[22:11:13] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[22:11:13] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[22:11:13] [Server thread/INFO] [co.di.DivinePacts/]: DP_PACTO Dev ferrox
+[22:11:13] [Server thread/INFO] [minecraft/MinecraftServer]: Pacto con Ferrox
+[22:11:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con ferrox llega al cliente
+[22:11:18] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ferrox_1_devoto
+[22:11:18] [Server thread/INFO] [minecraft/MinecraftServer]: Favor: 100 de 100
+[22:11:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: ferrox llega a avatar con 100 de favor
+[22:11:23] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ferrox_3_avatar
+[22:11:24] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ferrox_3_espalda
+[22:11:24] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[22:11:25] [Server thread/INFO] [co.di.DivinePacts/]: DP_PODER Dev ferrox
+[22:11:26] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_ferrox_poder
+[22:11:26] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de ferrox aparece su modelo animado
+[22:11:26] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de ferrox se usó y dejó su espera
+[22:11:27] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 162 entidades
+[22:11:27] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[22:11:27] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[22:11:27] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[22:11:27] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[22:11:27] [Server thread/INFO] [co.di.DivinePacts/]: DP_PACTO Dev mirelle
+[22:11:27] [Server thread/INFO] [minecraft/MinecraftServer]: Pacto con Mirelle
+[22:11:31] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con mirelle llega al cliente
+[22:11:32] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_mirelle_1_devoto
+[22:11:32] [Server thread/INFO] [minecraft/MinecraftServer]: Favor: 100 de 100
+[22:11:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: mirelle llega a avatar con 100 de favor
+[22:11:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_mirelle_3_avatar
+[22:11:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_mirelle_3_espalda
+[22:11:38] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[22:11:39] [Server thread/INFO] [co.di.DivinePacts/]: DP_PODER Dev mirelle
+[22:11:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_mirelle_poder
+[22:11:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de mirelle aparece su modelo animado
+[22:11:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de mirelle se usó y dejó su espera
+[22:11:41] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 243 entidades
+[22:11:41] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[22:11:41] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[22:11:41] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[22:11:41] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[22:11:41] [Server thread/INFO] [co.di.DivinePacts/]: DP_PACTO Dev sangrel
+[22:11:41] [Server thread/INFO] [minecraft/MinecraftServer]: Pacto con Sangrel
+[22:11:46] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con sangrel llega al cliente
+[22:11:46] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_sangrel_1_devoto
+[22:11:46] [Server thread/INFO] [minecraft/MinecraftServer]: Favor: 100 de 100
+[22:11:51] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: sangrel llega a avatar con 100 de favor
+[22:11:51] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_sangrel_3_avatar
+[22:11:52] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_sangrel_3_espalda
+[22:11:52] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[22:11:53] [Server thread/INFO] [co.di.DivinePacts/]: DP_PODER Dev sangrel
+[22:11:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_sangrel_poder
+[22:11:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de sangrel aparece su modelo animado
+[22:11:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de sangrel se usó y dejó su espera
+[22:11:55] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 186 entidades
+[22:11:55] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[22:11:55] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[22:11:55] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[22:11:55] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[22:11:55] [Server thread/INFO] [co.di.DivinePacts/]: DP_PACTO Dev nulo
+[22:11:55] [Server thread/INFO] [minecraft/MinecraftServer]: Pacto con Nulo
+[22:12:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con nulo llega al cliente
+[22:12:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_nulo_1_devoto
+[22:12:00] [Server thread/INFO] [minecraft/MinecraftServer]: Favor: 100 de 100
+[22:12:05] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: nulo llega a avatar con 100 de favor
+[22:12:05] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_nulo_3_avatar
+[22:12:06] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_nulo_3_espalda
+[22:12:06] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[22:12:07] [Server thread/INFO] [co.di.DivinePacts/]: DP_PODER Dev nulo
+[22:12:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_nulo_poder
+[22:12:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de nulo aparece su modelo animado
+[22:12:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de nulo se usó y dejó su espera
+[22:12:09] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 119 entidades
+[22:12:09] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[22:12:09] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[22:12:09] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[22:12:09] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[22:12:09] [Server thread/INFO] [co.di.DivinePacts/]: DP_PACTO Dev ignar
+[22:12:09] [Server thread/INFO] [minecraft/MinecraftServer]: Pacto con Ignar
+[22:12:14] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el pacto con ignar llega al cliente
+[22:12:14] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ignar_1_devoto
+[22:12:15] [Server thread/INFO] [minecraft/MinecraftServer]: Favor: 100 de 100
+[22:12:19] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: ignar llega a avatar con 100 de favor
+[22:12:19] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ignar_3_avatar
+[22:12:20] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_2_ignar_3_espalda
+[22:12:21] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[22:12:22] [Server thread/INFO] [co.di.DivinePacts/]: DP_PODER Dev ignar
+[22:12:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_ignar_poder
+[22:12:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al usar el poder de ignar aparece su modelo animado
+[22:12:23] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el poder de ignar se usó y dejó su espera
+[22:12:24] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 216 entidades
+[22:12:24] [Server thread/INFO] [minecraft/MinecraftServer]: Dev ha conseguido el progreso [A vestirse]
+[22:12:24] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Yelmo de hierro]
+[22:12:24] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Pechera de hierro]
+[22:12:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev ha conseguido el progreso [A vestirse]
+[22:12:24] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 41 advancements
+[22:12:25] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_3_con_armadura
+[22:12:26] [Server thread/INFO] [minecraft/MinecraftServer]: 4 ítem(s) eliminado(s) de Dev
+[22:12:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_4_mi_pacto
+[22:12:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: con pacto la ventana sí se cierra con Esc
+[22:12:28] [Server thread/INFO] [minecraft/MinecraftServer]: Modo de juego de Dev cambiado a Supervivencia
+[22:12:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Modo de juego cambiado a Supervivencia
+[22:12:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_5_inventario
+[22:12:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el inventario trae el botón del pacto
+[22:12:31] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto divine_pacts_5_boton_abre
+[22:12:31] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el botón del inventario abre la ventana del pacto
+[22:12:32] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 189 entidades
+[22:12:32] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=130 fallos=0
+[22:12:32] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[22:12:32] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Desconectado/a
+[22:12:32] [Server thread/INFO] [minecraft/MinecraftServer]: Dev se desconectó
+[22:12:32] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[22:12:32] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[22:12:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[22:12:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[22:12:33] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[22:12:33] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[22:12:33] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[22:12:33] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[22:12:33] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[22:12:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[22:12:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[22:12:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[22:12:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: Reverting to FROZEN data state.
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:fluid Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:enchantment Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block_entity_type Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:particle_type Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:menu Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:painting_variant Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_type Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_serializer Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:attribute Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:stat_type Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:command_argument_type Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:villager_profession Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:point_of_interest_type Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:memory_module_type Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sensor_type Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:schedule Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:activity Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/carver Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/feature Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:chunk_status Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/block_state_provider_type Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/foliage_placer_type Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/tree_decorator_type Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/biome Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:entity_data_serializers Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:global_loot_modifier_serializers Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:biome_modifier_serializers Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:fluid_type Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:structure_modifier_serializers Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:holder_set_type Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:display_contexts Sync: ACTIVE -> FROZEN
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Applying holder lookups
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Holder lookups applied
+[22:12:33] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: FROZEN state restored.
+[22:12:33] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Unloading configs type SERVER
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1796940300334.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 7m 37s
+10 actionable tasks: 3 executed, 7 up-to-date
