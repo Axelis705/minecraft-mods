@@ -1,0 +1,7 @@
+anubis_1 104 cuadros a 20 fps 2.6M
+nivara_1 92 cuadros a 20 fps 6.1M
+nivara_3 92 cuadros a 20 fps 15M
+poseidon_3 92 cuadros a 20 fps 11M
+ra_1 86 cuadros a 20 fps 4.9M
+ra_3 86 cuadros a 20 fps 12M
+thor_1 92 cuadros a 20 fps 2.8M
