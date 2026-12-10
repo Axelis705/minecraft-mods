@@ -1,0 +1,5 @@
+ares_1 100 cuadros a 20 fps 4.1M
+ares_3 100 cuadros a 20 fps 12M
+atenea_1 96 cuadros a 20 fps 3.0M
+atenea_3 96 cuadros a 20 fps 12M
+hermes_3 48 cuadros a 20 fps 6.8M
