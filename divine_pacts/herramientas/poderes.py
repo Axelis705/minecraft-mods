@@ -450,7 +450,8 @@ def quetzalcoatl():
     G = 2.0  # tamaño de las alas
     ciclo, irse = p.clip('ciclo', 0.8, loop=True), p.clip('irse', 0.6)
     for sx, ala, punta_h in ((1, 'ala_d', 'punta_d'), (-1, 'ala_i', 'punta_i')):
-        plegada, alzada, abajo = [10, -74 * sx, 16 * sx], [34, -10 * sx, 42 * sx], [58, 50 * sx, -4 * sx]
+        # (giro en Y: positivo x sx = hacia ATRÁS; negativo = hacia el frente. Comprobado con un marcador en el visor)
+        plegada, alzada, abajo = [10, 74 * sx, 16 * sx], [34, 10 * sx, 42 * sx], [58, -52 * sx, -4 * sx]
         # aparecer: brotan plegadas a la espalda, se abren y se alzan (listas para el primer aletazo, que es el despegue)
         p.a.rot(ala, {0: plegada, 0.12: plegada, 0.32: (alzada, REBOTE), 0.4: alzada})
         p.a.rot(punta_h, {0: [0, 0, -40 * sx], 0.14: [0, 0, -40 * sx], 0.36: ([0, 0, 34 * sx], SALE), 0.4: [0, 0, 30 * sx]})
