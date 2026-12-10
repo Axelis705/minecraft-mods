@@ -446,6 +446,12 @@ configuración del Core: `escala_interfaz` (0 = no tocar).
 **Ajustes del jugador** (Core 2.0): tecla **F8** (`ui/AjustesScreen`, se cambia en Controles): barra de vida de las criaturas,
 números de daño y «interfaz en tamaño 3». Se guardan en `config/axelis_core.json` (`barras_vida`, `numeros_dano`, `escala_interfaz`).
 
+**Modo de pantalla** (`client/ModoPantalla`, 10-dic): Minecraft trae pantalla completa y ventana; el Core añade **pantalla completa
+en ventana** (ventana sin bordes del tamaño del monitor) y la pone **de fábrica** al abrir el juego. Se cambia con el botón
+«Pantalla» de los ajustes (F8) o con `modo_pantalla` en `config/axelis_core.json` (1 completa en ventana, 2 ventana, 3 pantalla
+completa, 0 = el Core no toca la ventana). F11 sigue siendo de Minecraft. En las pruebas automáticas y al grabar no se aplica sola
+(`axcore.autotest` / `axcore.grabar`); el escenario `axelis` la prueba al final y deja la ventana como estaba.
+
 ### Moldes de ataques (`combat/Moldes`, Core 2.0)
 
 Los ataques de jefe más usados ya hechos: cada molde devuelve un `Ataque` con su aviso en el suelo, daño, empujón y efectos; solo se

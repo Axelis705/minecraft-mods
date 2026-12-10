@@ -195,5 +195,10 @@
   "npc.axelis_core.lu.hola2": "Si encuentras ruinas, cuéntame. Las apunto en mi cuaderno.",
   "npc.axelis_core.nilo": "Nilo",
   "npc.axelis_core.nilo.hola1": "Buenas, %s. Hoy el lago está tranquilo, buen día para pescar.",
-  "npc.axelis_core.nilo.hola2": "Cuarenta años pescando aquí y todavía me sorprende lo que sale."
+  "npc.axelis_core.nilo.hola2": "Cuarenta años pescando aquí y todavía me sorprende lo que sale.",
+  "axelis_core.ajustes.pantalla": "Pantalla: %s",
+  "axelis_core.ajustes.pantalla.1": "completa en ventana",
+  "axelis_core.ajustes.pantalla.2": "ventana",
+  "axelis_core.ajustes.pantalla.3": "pantalla completa",
+  "axelis_core.ajustes.pantalla.ayuda": "Completa en ventana: se ve como pantalla completa, pero cambias a otro programa al instante. Es la de fábrica. Clic para cambiar."
 }
