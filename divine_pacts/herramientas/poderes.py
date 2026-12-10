@@ -111,10 +111,14 @@ def poseidon():
     def blanca(face, x, y, w, h):
         return espuma if (x * 3 + y) % 5 else claro
     p.hueso('raiz')
-    # el agua que se junta: un charco que corre de sus pies al frente y se recoge en la ola
+    # el agua que se junta: hilos de agua que corren de sus pies hacia donde se levanta la ola
+    import random
+    rr = random.Random(2)
     p.hueso('charco', (0, 0, Z0), 'raiz')
-    for k, (w, l, c) in enumerate(((104, 30, medio), (84, 24, claro), (60, 16, espuma))):
-        p.caja('charco', [-w / 2, 0.2 + k * 0.5, Z0 - 4 + k * 3], [w, 0.8, l], lambda f, x, y, ww, hh, c=c: mix(c, espuma, 0.5) if (x + y * 2) % 6 == 0 else c)
+    for k in range(22):
+        x = -54 + k * 5 + rr.uniform(-1.5, 1.5)
+        largo, g = rr.uniform(14, 30), rr.uniform(0.9, 1.8)
+        p.caja('charco', [x, 0.15 + (k % 3) * 0.12, Z0 + rr.uniform(2, 10)], [g, 0.5, largo], liso((espuma, claro, medio)[k % 3]))
     p.hueso('ola', (0, 0, 0), 'raiz')
     p.hueso('c1', (0, 32, 0), 'ola', [24, 0, 0])
     p.hueso('c2', (0, 44, 0), 'c1', [34, 0, 0])
@@ -134,17 +138,18 @@ def poseidon():
     for k, (x, y, z, t) in enumerate(((-44, 58, -22, 4), (-24, 66, -30, 3), (-4, 72, -26, 5), (16, 64, -32, 3), (38, 60, -22, 4), (52, 50, -16, 3),
                                       (-56, 48, -14, 3), (6, 80, -18, 3), (-32, 76, -16, 2), (28, 76, -28, 2), (-14, 84, -24, 2), (46, 70, -20, 2))):
         p.caja('gotas', [x, y, z], [t, t, t], liso(espuma if k % 2 else claro))
-    # la estela: franjas de espuma en el suelo que aparecen cuando la ola pasa y se deshacen
+    # la estela: líneas finas de espuma (como las que deja una ola en la arena) que aparecen cuando la ola pasa y se deshacen
     N = 9
     for k in range(N):
         z = Z0 + (Z1 - Z0) * (k + 0.5) / N
         h = 'estela%d' % k
         p.hueso(h, (0, 0, z), 'raiz')
-        for j, (x, w, dz) in enumerate(((-52, 30, 2), (-18, 36, -3), (22, 30, 3), (-36, 16, -6), (8, 12, 7), (40, 14, -5))):
-            p.caja(h, [x, 0.15 + (j % 2) * 0.3, z + dz - 3], [w, 0.7, 6 + (j % 3) * 2], blanca if j % 2 == 0 else liso(claro))
+        for j in range(11):
+            w = rr.uniform(8, 26)
+            x = rr.uniform(-58, 58 - w)
+            p.caja(h, [x, 0.12 + (j % 3) * 0.1, z + rr.uniform(-9, 9)], [w, 0.45, rr.uniform(0.9, 1.7)], liso(espuma if j % 3 else claro))
     # la rompiente: un montón de espuma que revienta donde la ola cae
     p.hueso('rompe', (0, 0, Z1 - 6), 'raiz')
-    import random
     r = random.Random(4)
     for k in range(26):
         x, z, t = r.uniform(-60, 60), Z1 - 6 + r.uniform(-12, 12), r.uniform(5, 11)
@@ -155,8 +160,8 @@ def poseidon():
     a = p.a
     a.scale('raiz', [K, K, K])
     # 0-0.6: se junta y se levanta
-    a.scale('charco', {0: [0.2, 1, 0.2], 0.3: ([1, 1, 1], SALE), 0.5: [1, 1, 1], 0.7: ([1.1, 1, 0.2], CAE), 0.72: ([0, 0, 0], 'step')})
-    a.pos('charco', {0: [0, 0, 26], 0.35: ([0, 0, 0], SALE)})
+    a.scale('charco', {0: [1, 1, 0], 0.08: [1, 1, 0.1], 0.4: ([1, 1, 1], SALE), 0.55: [1, 1, 1], 0.72: ([0.9, 1, 0.1], CAE), 0.74: ([0, 0, 0], 'step')})
+    a.pos('charco', {0: [0, 0, 30], 0.4: ([0, 0, 6], SALE), 0.72: ([0, 0, -8], CAE)})
     a.scale('ola', {0: [1, 0, 1], 0.22: [1, 0, 1], 0.6: ([1, 1.1, 1], REBOTE), 0.8: [1, 1, 1], 2.2: [1, 1, 1], 2.45: ([1.15, 0.5, 1.5], CAE),
                     2.75: ([1.25, 0.12, 1.9], SALE), 3.05: ([1.3, 0.02, 2], LINEAL), 3.07: ([0, 0, 0], 'step')})
     # 0.6-2.2: avanza a paso parejo (el mismo de Actos.olaPaso) y rompe un poco más allá
@@ -243,6 +248,11 @@ def thor():
                 d = (3, -4, 3, -2)[k]
                 p.caja(h, [ca * r - sa * d - 1.5, 0.5 + (3 - k) * 2.2, sa * r + ca * d - 1.5], [3, 2.2, 3], liso(luz if k % 2 else blanco))
                 p.caja(h, [ca * (r + 3) - 1.2, 0.5 + (3 - k) * 1.2, sa * (r + 3) - 1.2], [2.4, 2, 2.4], liso(luz))
+    # las chispas: rayos que trepan por las caras del martillo mientras está clavado
+    for n, (x, z) in enumerate(((-21.5, 0), (21.5, 0), (0, -12.5), (0, 12.5))):
+        h = 'chispa%d' % n
+        p.hueso(h, (x, 0, z), 'raiz', brilla=True)
+        zigzag(p, h, x, z, 0, 30 + n % 2 * 34, 1.6, blanco if n % 2 else luz, 5 + n % 2 * 3, 5, semilla=40 + n)
     # la onda: un aro de luz que se abre hasta el borde del círculo
     p.hueso('onda', (0, 0, 0), 'raiz', brilla=True)
     aro(p, 'onda', R, 36, 2 * math.pi * R / 36 + 0.5, 2.6, 2.2, liso(blanco), 0.2)
@@ -267,12 +277,15 @@ def thor():
                       T + 0.06: ([1.12, 1, 1.12], SALE), T + 0.4: ([1.02, 1, 1.02], SUAVE), T + 0.7: ([0, 0, 0], CAE)})
     a.rot('aviso', {0: [0, 0, 0], T: ([0, 80, 0], LINEAL), T + 0.7: [0, 100, 0]})
     a.scale('hilo', {0: [0, 1, 0], 0.3: [0, 1, 0], 0.5: ([1, 8, 1], SALE), T - 0.05: [1.6, 8, 1.6], T: ([0, 8, 0], 'step')})
-    a.scale('martillo', {0: ([0, 0, 0], 'step'), 0.7: ([1, 1, 1], 'step'), T: [1, 1, 1], T + 0.05: [1.3, 0.62, 1.3], T + 0.24: ([1, 1, 1], REBOTE)})
-    a.pos('martillo', {0: [0, 520, 0], 0.7: [0, 520, 0], T: ([0, 0, 0], CAE), 2.55: [0, 0, 0], 2.72: ([0, 16, 0], SALE), 2.8: [0, 14, 0], 3.25: ([0, 600, 0], CAE)})
-    a.rot('martillo', {0: [-540, 0, 0], 0.7: [-540, 0, 0], T: ([0, 0, 0], LINEAL), 2.4: [0, 0, 0], 2.47: [0, 0, 5], 2.54: [0, 0, -5], 2.6: [0, 0, 3], 2.66: [0, 0, 0],
+    a.scale('martillo', {0: ([0, 0, 0], 'step'), 0.6: ([1, 1, 1], 'step'), T: [1, 1, 1], T + 0.05: [1.3, 0.62, 1.3], T + 0.24: ([1, 1, 1], REBOTE)})
+    a.pos('martillo', {0: [0, 300, 0], 0.6: [0, 300, 0], T: ([0, 0, 0], CAE), 2.55: [0, 0, 0], 2.72: ([0, 16, 0], SALE), 2.8: [0, 14, 0], 3.25: ([0, 600, 0], CAE)})
+    a.rot('martillo', {0: [-540, 0, 0], 0.6: [-540, 0, 0], T: ([0, 0, 0], LINEAL), 1.5: [0, 0, 0], 1.54: [0, 0, 1.6], 1.58: [0, 0, -1.6], 1.62: [0, 0, 0], 2.0: [0, 0, 0],
+                       2.04: [0, 0, -1.6], 2.08: [0, 0, 1.6], 2.12: [0, 0, 0], 2.4: [0, 0, 0], 2.47: [0, 0, 5], 2.54: [0, 0, -5], 2.6: [0, 0, 3], 2.66: [0, 0, 0],
                        2.8: [0, 0, 0], 3.25: ([720, 0, 0], CAE)})
     a.scale('rayo', {0: ([0, 0, 0], 'step'), T: ([1.3, 1, 1.3], 'step'), T + 0.1: ([0, 0, 0], 'step'), T + 0.16: ([1, 1, 1], 'step'), T + 0.26: ([0, 0, 0], 'step'),
                      T + 0.42: ([0.7, 1, 0.7], 'step'), T + 0.5: ([0, 0, 0], 'step'), 2.8: ([1.2, 1, 1.2], 'step'), 2.9: ([0, 0, 0], 'step')})
+    for n, cuando in enumerate(((T + 0.3, T + 0.72, T + 1.1), (T + 0.45, T + 0.9, T + 1.28), (T + 0.2, T + 0.6, T + 1.0, T + 1.36), (T + 0.52, T + 0.82, T + 1.2))):
+        parpadeo(a, 'chispa%d' % n, cuando, 0.09)
     parpadeo(a, 'arcos0', (T, T + 0.22, T + 0.55, T + 0.95), 0.1)
     parpadeo(a, 'arcos1', (T + 0.1, T + 0.38, T + 0.75, T + 1.15), 0.1)
     a.scale('onda', {0: ([0, 0, 0], 'step'), T: ([0.2, 1, 0.2], 'step'), T + 0.2: ([1, 0.8, 1], SALE), T + 0.34: ([1.06, 0.1, 1.06], LINEAL), T + 0.36: ([0, 0, 0], 'step')})
@@ -365,9 +378,9 @@ def anubis():
         p.caja(nombre, [x - 7, 44.5, -7], [14, 1.5, 14], metal(oro2, 0.3))
     p.hueso('corazon', (-26, 51, 0), 'plato_corazon', brilla=True)
     p.hueso('pluma', (26, 48, 0), 'plato_pluma', brilla=True)
-    p.caja('corazon', [-30, 48, -3], [8, 7, 6], bisel(rojo, 0.3))
-    p.caja('corazon', [-31, 53, -2.5], [4.5, 3, 5], liso(rojo))
-    p.caja('corazon', [-25.5, 53, -2.5], [4.5, 3, 5], liso(rojo))
+    p.caja('corazon', [-32, 48, -4], [12, 9, 8], bisel((214, 24, 40), 0.3))
+    p.caja('corazon', [-33.5, 55, -3.5], [7, 4.5, 7], liso((214, 24, 40)))
+    p.caja('corazon', [-25.5, 55, -3.5], [7, 4.5, 7], liso((170, 14, 30)))
     p.caja('pluma', [25.4, 48, -0.5], [1.2, 13, 1], liso((200, 200, 190)))
     p.caja('pluma', [22.5, 51, -0.4], [7, 9, 0.8], liso(pluma_c))
     p.caja('pluma', [23.5, 60, -0.4], [5, 3, 0.8], liso(pluma_c))
@@ -437,7 +450,7 @@ def quetzalcoatl():
     G = 2.0  # tamaño de las alas
     ciclo, irse = p.clip('ciclo', 0.8, loop=True), p.clip('irse', 0.6)
     for sx, ala, punta_h in ((1, 'ala_d', 'punta_d'), (-1, 'ala_i', 'punta_i')):
-        plegada, alzada, abajo = [10, -74 * sx, 16 * sx], [6, -12 * sx, 50 * sx], [10, 20 * sx, -14 * sx]
+        plegada, alzada, abajo = [10, -74 * sx, 16 * sx], [34, -10 * sx, 42 * sx], [58, 50 * sx, -4 * sx]
         # aparecer: brotan plegadas a la espalda, se abren y se alzan (listas para el primer aletazo, que es el despegue)
         p.a.rot(ala, {0: plegada, 0.12: plegada, 0.32: (alzada, REBOTE), 0.4: alzada})
         p.a.rot(punta_h, {0: [0, 0, -40 * sx], 0.14: [0, 0, -40 * sx], 0.36: ([0, 0, 34 * sx], SALE), 0.4: [0, 0, 30 * sx]})
@@ -506,7 +519,7 @@ def lithara():
     for k in range(8):
         t = 3 + k % 2
         ang = math.radians(k * 45)
-        p.caja('golpe', [math.cos(ang) * 5 - t / 2, 0, math.sin(ang) * 5 - t / 2], [t, 1.2, t], liso(MORADO_LUZ if k % 2 else MORADO3))
+        p.caja('golpe', [math.cos(ang) * 5 - t / 2, 0, math.sin(ang) * 5 - t / 2], [t, 1.2, t], liso(MORADO3 if k % 2 else MORADO2))
     import random
     r = random.Random(3)
     for k in range(8):
@@ -518,9 +531,9 @@ def lithara():
             largo = (R - 4) / 7
             nx = 0.0 if j == 6 else r.uniform(-3.2, 3.2)
             g = 3.6 - j * 0.3
-            p.caja(h, [min(x, nx) - g / 2, 0.08, z - largo], [abs(nx - x) + g, 0.6, g], liso(MORADO2))
-            p.caja(h, [nx - g / 2, 0.08, z - largo], [g, 0.6, largo], liso(MORADO3 if j % 2 else MORADO2))
-            p.caja(h, [nx - g * 0.2, 0.5, z - largo], [g * 0.4, 0.4, largo], liso(MORADO_LUZ))
+            p.caja(h, [min(x, nx) - g / 2, 0.08, z - largo], [abs(nx - x) + g, 0.6, g], liso((150, 96, 240)))
+            p.caja(h, [nx - g / 2, 0.08, z - largo], [g, 0.6, largo], liso(MORADO2 if j % 2 else (150, 96, 240)))
+            p.caja(h, [nx - g * 0.2, 0.5, z - largo], [g * 0.4, 0.4, largo], liso(MORADO3))
             x, z = nx, z - largo
         p.a.scale(h, {0: ([0, 0, 0], 'step'), 0.27: ([1, 1, 0.05], 'step'), 0.45: ([1, 1, 1], LINEAL), 0.7: ([1.15, 1.6, 1], SUAVE), 1.0: ([1, 1, 1], SUAVE),
                       1.5: [1, 1, 1], 1.95: ([0, 0, 1], CAE)})

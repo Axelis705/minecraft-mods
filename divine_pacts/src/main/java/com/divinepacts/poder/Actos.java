@@ -336,17 +336,22 @@ public final class Actos {
             son(l, o, "minecraft:entity.phantom.flap", 1.4F, 0.6F);
             Combate.particulas(l, "cloud", o.add(0, 0.2, 0), 40, 2.2, 0.15, 2.2, 0.12);
             Fx.shakeNear(p, 12, 0.4F, 8);
-            // a volar: en el aire, hacia donde mira
+            // el salto: sube de verdad (unos 5 bloques) y arriba se queda volando
             var ab = p.getAbilities();
             ab.mayfly = true;
-            ab.flying = true;
+            ab.flying = false;
             ab.setFlyingSpeed(0.085F);
             p.onUpdateAbilities();
             var t = PlayerStore.of(p, DivinePacts.MODID);
             t.putBoolean("vuelo", true);
             PlayerStore.save(p, DivinePacts.MODID);
             p.setDeltaMovement(Vec3.ZERO);
-            Plat.push(p, mira.x * 0.7, 1.05, mira.z * 0.7);
+            Plat.push(p, mira.x * 0.5, 1.1, mira.z * 0.5);
+            p.resetFallDistance();
+        });
+        Poderes.en(p, VUELO_SALTO + 11, () -> {
+            p.getAbilities().flying = true;
+            p.onUpdateAbilities();
             p.resetFallDistance();
         });
         // cada aletazo suena (el ciclo de las alas dura 0.8 s)
@@ -424,7 +429,8 @@ public final class Actos {
         double a0 = azar.nextDouble() * Math.PI;
         for (int i = 0; i < 8; i++) {
             double a = a0 + Math.PI * 2 * i / 8;
-            brotes.add(new Brote(suelo(l, o.add(Math.cos(a) * 2.7, 0.5, Math.sin(a) * 2.7)), PUAS_ANILLO + i % 2, 0.8F + azar.nextFloat() * 0.25F, null));
+            // el anillo es bajo (a la altura de los ojos): no le tapa las púas grandes que brotan bajo los enemigos
+            brotes.add(new Brote(suelo(l, o.add(Math.cos(a) * 2.7, 0.5, Math.sin(a) * 2.7)), PUAS_ANILLO + i % 2, 0.5F + azar.nextFloat() * 0.18F, null));
         }
         // una bajo cada enemigo (los más cercanos primero): brota donde esté un instante antes, así que quien corre la esquiva
         List<LivingEntity> enemigos = enCaja(p, o.add(0, 1, 0), PUAS_ALCANCE, 4);
