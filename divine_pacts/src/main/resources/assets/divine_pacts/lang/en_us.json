@@ -235,5 +235,7 @@
   "divine_pacts.dios.ignar.carga": "Water puts you out: wet, you are weak, slow and without your heat.",
   "divine_pacts.dios.ignar.agrada": "Defeating enemies. Bathing in lava.",
   "divine_pacts.dios.ignar.ofende": "Getting wet.",
-  "divine_pacts.sin_paso": "No room there"
+  "divine_pacts.sin_paso": "No room there",
+  "divine_pacts.boton": "Your pact: favor, gift and burden",
+  "divine_pacts.poder_listo": "%s is ready"
 }

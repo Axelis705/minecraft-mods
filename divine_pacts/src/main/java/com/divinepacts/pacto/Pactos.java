@@ -73,6 +73,11 @@ public final class Pactos {
         vida(p, d == null ? 20 : d.vida);
         guardar(p, e);
         if (d != null) {
+            suena(p, "minecraft:block.beacon.activate", 1F, 1F);
+            suena(p, "minecraft:entity.player.levelup", 0.8F, 0.7F);
+            suena(p, "minecraft:block.amethyst_block.chime", 1F, 0.8F);
+            com.axeliscore.combat.Combate.particulas(p.level(), "totem_of_undying", p.position().add(0, 1, 0), 50, 0.4, 0.8, 0.4, 0.3);
+            com.axeliscore.combat.Combate.particulas(p.level(), "enchant", p.position().add(0, 1.6, 0), 60, 0.6, 0.8, 0.6, 0.6);
             Fx.titleAxelis(p, Component.translatable(d.clave()), Component.translatable("divine_pacts.sellado"), d.color);
             Fx.toastAxelis(p, new ItemStack(Plat.item(d.emblema)), Component.translatable("divine_pacts.pacto_con", Component.translatable(d.clave())),
                     Component.translatable("divine_pacts.tecla_ayuda"), d.color);
@@ -170,6 +175,7 @@ public final class Pactos {
         long ahora = p.level().getGameTime(), hasta = Nbt.l(t, "cd");
         if (ahora < hasta && hasta - ahora <= d.espera * 20L) {
             Plat.msg(p, Component.translatable("divine_pacts.espera", (hasta - ahora + 19) / 20), true);
+            suena(p, "minecraft:block.note_block.bass", 0.6F, 0.6F);
             return;
         }
         boolean ok;
@@ -179,7 +185,11 @@ public final class Pactos {
             DivinePacts.LOGGER.error("Divine Pacts: falló el poder de {}", d.id, ex);
             ok = false;
         }
+        if (!ok) {
+            suena(p, "minecraft:block.note_block.bass", 0.6F, 0.6F);
+        }
         if (ok) {
+            estado(p).poner("avisar", 1);
             t.putLong("cd", ahora + d.espera * 20L);
             t.putInt("cdMax", d.espera * 20);
             PlayerStore.save(p, M);
@@ -205,7 +215,22 @@ public final class Pactos {
             vida(p, d.vida);
             String quiere = d.id + "_" + nivel(f);
             if (!e.marca.equals(quiere)) {
+                // subir o bajar de nivel suena (al entrar al mundo no: ahí solo se le vuelve a poner la marca)
+                if (e.marca.startsWith(d.id + "_")) {
+                    boolean sube = nivel(f) > e.marca.charAt(e.marca.length() - 1) - '0';
+                    suena(p, sube ? "minecraft:entity.player.levelup" : "minecraft:block.beacon.deactivate", 0.9F, sube ? 1.3F : 0.8F);
+                    if (sube) {
+                        suena(p, "minecraft:block.amethyst_block.chime", 1F, 1.2F);
+                        com.axeliscore.combat.Combate.particulas(p.level(), "enchant", p.position().add(0, 1.6, 0), 40, 0.5, 0.8, 0.5, 0.6);
+                    }
+                }
                 marca(p, d, nivel(f));
+            }
+            // el poder ya volvió: un aviso suave
+            if (e.ver("avisar") == 1 && p.level().getGameTime() >= Nbt.l(PlayerStore.of(p, M), "cd")) {
+                e.poner("avisar", 0);
+                suena(p, "minecraft:block.note_block.chime", 0.6F, 1.6F);
+                Plat.msg(p, Component.translatable("divine_pacts.poder_listo", Component.translatable(d.clave() + ".poder.nombre")), true);
             }
             try {
                 d.cada.segundo(p, nivel(f), e);
@@ -264,8 +289,19 @@ public final class Pactos {
     }
 
     /** Al entrar: sin pacto, se abre la ventana para elegir. */
+    /** Un sonido del pacto en el jugador (lo oyen también los que estén cerca), en el volumen de «Jugadores». */
+    static void suena(ServerPlayer p, String id, float vol, float tono) {
+        try {
+            p.level().playSound(null, p.getX(), p.getY(), p.getZ(), net.minecraft.sounds.SoundEvent.createVariableRangeEvent(Ids.parse(id)),
+                    net.minecraft.sounds.SoundSource.PLAYERS, vol, tono);
+        } catch (RuntimeException ignored) {
+            // un nombre mal escrito no debe tirar el juego
+        }
+    }
+
     public static void alEntrar(ServerPlayer p) {
         ESTADOS.remove(p.getUUID());
+        PlayerStore.sync(p, M);
         if (dios(p) == null) {
             com.axeliscore.ui.CoreScreens.open(p, PANTALLA);
         }

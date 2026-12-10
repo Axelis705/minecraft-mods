@@ -54,11 +54,17 @@ final class Escenario {
             t.photo("1_elegir_" + Dioses.TODOS.get(0).id, 1200, () -> com.axeliscore.ui.ScreenRegistry.open(Pactos.PANTALLA));
             t.add("sin pacto", 200, () -> t.check(Screens.current() instanceof PactoScreen && dato("dios").isEmpty() && !PactoScreen.desborde,
                     "sin pacto se abre la ventana para elegir y todo cabe"));
+            t.add("sin escape", 100, () -> t.check(Screens.current() instanceof PactoScreen p && !p.shouldCloseOnEsc(),
+                    "sin pacto la ventana no se cierra con Esc"));
             for (int i = 1; i < Dioses.TODOS.size(); i++) {
                 int k = i;
                 t.photo("1_elegir_" + Dioses.TODOS.get(i).id, 500, () -> ((PactoScreen) Screens.current()).ver(k));
                 t.add("cabe " + i, 100, () -> t.check(!PactoScreen.desborde, "las tarjetas de " + Dioses.TODOS.get(k).id + " caben en la ventana"));
             }
+            // si algo la cierra sin haber elegido, vuelve a abrirse sola
+            t.add("cerrar sin elegir", 2800, Screens::close);
+            t.add("vuelve", 100, () -> t.check(Screens.current() instanceof PactoScreen, "sin pacto la ventana vuelve a abrirse sola"));
+            t.add("elegir", 700, () -> t.cmd(DivinePacts.MODID + " dios " + Dioses.TODOS.get(0).id));
             t.add("cerrar", 300, Screens::close);
             for (Dios d : Dioses.TODOS) {
                 t.add(d.id + ": pacto", 4200, () -> {
@@ -93,6 +99,19 @@ final class Escenario {
             t.add("sin armadura", 300, () -> t.cmd("clear @a"));
             t.add("primera persona", 300, () -> camara(CameraType.FIRST_PERSON));
             t.photo("4_mi_pacto", 1200, () -> com.axeliscore.ui.ScreenRegistry.open(Pactos.PANTALLA));
+            t.add("con escape", 100, () -> t.check(Screens.current() instanceof PactoScreen p && p.shouldCloseOnEsc(),
+                    "con pacto la ventana sí se cierra con Esc"));
+            // el botoncito del inventario (supervivencia)
+            t.add("supervivencia", 600, () -> {
+                Screens.close();
+                t.cmd("gamemode survival @a");
+            });
+            t.photo("5_inventario", 900, () -> Screens.open(new net.minecraft.client.gui.screens.inventory.InventoryScreen(Minecraft.getInstance().player)));
+            t.add("boton", 100, () -> t.check(Screens.current() instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen
+                    && ModClient.botonInventario != null && Screens.current().children().contains(ModClient.botonInventario),
+                    "el inventario trae el botón del pacto"));
+            t.photo("5_boton_abre", 900, ModClient.ABRIR::run);
+            t.add("abre", 100, () -> t.check(Screens.current() instanceof PactoScreen, "el botón del inventario abre la ventana del pacto"));
             t.add("fin", 300, () -> {
                 Screens.close();
                 t.cmd("kill @e[type=!player]");

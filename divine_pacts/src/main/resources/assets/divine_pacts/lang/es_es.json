@@ -235,5 +235,7 @@
   "divine_pacts.dios.ignar.carga": "El agua te apaga: mojado quedas débil, lento y sin tu calor.",
   "divine_pacts.dios.ignar.agrada": "Vencer enemigos. Bañarte en lava.",
   "divine_pacts.dios.ignar.ofende": "Mojarte.",
-  "divine_pacts.sin_paso": "No cabes ahí"
+  "divine_pacts.sin_paso": "No cabes ahí",
+  "divine_pacts.boton": "Tu pacto: favor, don y carga",
+  "divine_pacts.poder_listo": "%s está listo"
 }

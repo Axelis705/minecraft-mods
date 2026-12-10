@@ -41,11 +41,28 @@ public class PactoScreen extends UiScreen {
     public PactoScreen() {
         super(Component.translatable("divine_pacts.titulo"), 420, 236, Theme.AXELIS);
         cabecera = 0;
+        suena("minecraft:block.enchantment_table.use", 1.1F, 0.5F);
         visto = mio();
         if (visto == null) {
             visto = Dioses.TODOS.get(0);
         } else {
             nivelVisto = Pactos.nivel(Nbt.f(ClientData.player(Pactos.M), "favor"));
+        }
+    }
+
+    /** Sin pacto no se puede cerrar con Esc: hay que elegir un dios. Con pacto se cierra como cualquier ventana. */
+    @Override
+    public boolean shouldCloseOnEsc() {
+        return mio() != null;
+    }
+
+    /** Un sonido de interfaz por su id (solo lo oye este jugador). */
+    static void suena(String id, float tono, float vol) {
+        try {
+            net.minecraft.client.Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
+                    net.minecraft.sounds.SoundEvent.createVariableRangeEvent(com.axeliscore.plat.Ids.parse(id)), tono, vol));
+        } catch (RuntimeException ignored) {
+            // un nombre mal escrito no debe tirar el juego
         }
     }
 
@@ -66,6 +83,10 @@ public class PactoScreen extends UiScreen {
     public void ver(int i) {
         int n = Dioses.TODOS.size();
         i = Math.floorMod(i, n);
+        if (visto != Dioses.TODOS.get(i)) {
+            suena("minecraft:item.book.page_turn", 1.2F, 0.8F);
+            suena("minecraft:block.amethyst_block.chime", 0.8F + (i % 6) * 0.08F, 0.3F);
+        }
         visto = Dioses.TODOS.get(i);
         if (i < desde) {
             desde = i;
@@ -103,6 +124,7 @@ public class PactoScreen extends UiScreen {
                 CompoundTag t = new CompoundTag();
                 t.putString("dios", visto.id);
                 ClientData.send(Pactos.ELEGIR, t);
+                suena("minecraft:block.enchantment_table.use", 0.8F, 1F);
                 Screens.close();
             }).principal());
         }

@@ -19,6 +19,9 @@ import net.minecraft.world.item.ItemStack;
  * el poder con su tecla y su espera, y el medidor propio del dios si tiene (la humedad de Poseidón).
  */
 public final class HudPacto {
+    /** Desde cuándo el jugador está sin pacto y sin la ventana de elegir abierta (0 = no lo está). */
+    private static long sinPacto;
+
     private HudPacto() {
     }
 
@@ -30,8 +33,21 @@ public final class HudPacto {
         CompoundTag t = ClientData.player(Pactos.M);
         Dios d = Dioses.de(Nbt.s(t, "dios"));
         if (d == null) {
+            // sin pacto no se juega: si la ventana de elegir no está (algo la cerró), vuelve a abrirse sola al segundo y medio
+            boolean falta = ClientData.has(com.axeliscore.data.PlayerStore.key(Pactos.M)) && com.axeliscore.plat.client.Screens.current() == null
+                    && !mc.player.isSpectator();
+            long ahora = System.currentTimeMillis();
+            if (!falta) {
+                sinPacto = 0;
+            } else if (sinPacto == 0) {
+                sinPacto = ahora;
+            } else if (ahora - sinPacto > 1500) {
+                sinPacto = 0;
+                com.axeliscore.ui.ScreenRegistry.open(Pactos.PANTALLA);
+            }
             return;
         }
+        sinPacto = 0;
         int color = 0xFF000000 | d.color;
         float favor = Nbt.f(t, "favor"), med = Nbt.has(t, "med") ? Nbt.f(t, "med") : -1F;
         int nivel = Pactos.nivel(favor);
