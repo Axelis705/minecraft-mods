@@ -1,0 +1,353 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.poder_ares_armas.aparecer": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.5,
+   "bones": {
+    "orbita": {
+     "scale": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.3": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeOutBack"
+      },
+      "0.5": [
+       1,
+       1,
+       1
+      ]
+     },
+     "rotation": {
+      "0.0": [
+       0,
+       -200,
+       0
+      ],
+      "0.5": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeOutQuad"
+      }
+     }
+    },
+    "arma0": {
+     "scale": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "rotation": [
+      0,
+      0,
+      -24
+     ]
+    },
+    "arma1": {
+     "scale": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "rotation": [
+      0,
+      0,
+      -24
+     ]
+    },
+    "arma2": {
+     "scale": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "rotation": [
+      0,
+      0,
+      -24
+     ]
+    },
+    "arma3": {
+     "scale": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "rotation": [
+      0,
+      0,
+      -24
+     ]
+    }
+   }
+  },
+  "animation.poder_ares_armas.ciclo": {
+   "loop": true,
+   "animation_length": 1.6,
+   "bones": {
+    "orbita": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "1.6": {
+       "vector": [
+        0,
+        360,
+        0
+       ],
+       "easing": "linear"
+      }
+     },
+     "position": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.8": {
+       "vector": [
+        0,
+        3,
+        0
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.6": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "arma0": {
+     "scale": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       -24
+      ],
+      "0.8": {
+       "vector": [
+        0,
+        180,
+        -30
+       ],
+       "easing": "linear"
+      },
+      "1.6": {
+       "vector": [
+        0,
+        360,
+        -24
+       ],
+       "easing": "linear"
+      }
+     }
+    },
+    "arma1": {
+     "scale": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       -24
+      ],
+      "0.8": {
+       "vector": [
+        0,
+        180,
+        -30
+       ],
+       "easing": "linear"
+      },
+      "1.6": {
+       "vector": [
+        0,
+        360,
+        -24
+       ],
+       "easing": "linear"
+      }
+     }
+    },
+    "arma2": {
+     "scale": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       -24
+      ],
+      "0.8": {
+       "vector": [
+        0,
+        180,
+        -30
+       ],
+       "easing": "linear"
+      },
+      "1.6": {
+       "vector": [
+        0,
+        360,
+        -24
+       ],
+       "easing": "linear"
+      }
+     }
+    },
+    "arma3": {
+     "scale": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       -24
+      ],
+      "0.8": {
+       "vector": [
+        0,
+        180,
+        -30
+       ],
+       "easing": "linear"
+      },
+      "1.6": {
+       "vector": [
+        0,
+        360,
+        -24
+       ],
+       "easing": "linear"
+      }
+     }
+    }
+   }
+  },
+  "animation.poder_ares_armas.irse": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.5,
+   "bones": {
+    "orbita": {
+     "scale": {
+      "0.0": [
+       1,
+       1,
+       1
+      ],
+      "0.45": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInQuad"
+      },
+      "0.5": [
+       0,
+       0,
+       0
+      ]
+     },
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.5": {
+       "vector": [
+        0,
+        160,
+        0
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "arma0": {
+     "scale": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "rotation": [
+      0,
+      0,
+      -24
+     ]
+    },
+    "arma1": {
+     "scale": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "rotation": [
+      0,
+      0,
+      -24
+     ]
+    },
+    "arma2": {
+     "scale": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "rotation": [
+      0,
+      0,
+      -24
+     ]
+    },
+    "arma3": {
+     "scale": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "rotation": [
+      0,
+      0,
+      -24
+     ]
+    }
+   }
+  }
+ }
+}

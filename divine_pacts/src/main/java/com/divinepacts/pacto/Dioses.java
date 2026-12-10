@@ -157,7 +157,7 @@ public final class Dioses {
     }
 
     /** Los compañeros a {@code radio} bloques: jugadores de su mismo equipo (o, si ninguno tiene equipo, todos: partida cooperativa). */
-    private static List<ServerPlayer> companeros(ServerPlayer p, double radio) {
+    public static List<ServerPlayer> companeros(ServerPlayer p, double radio) {
         return p.level().getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(radio),
                 x -> x != p && x.isAlive() && !x.isSpectator() && (p.getTeam() == null ? x.getTeam() == null : p.isAlliedTo(x)));
     }
@@ -885,20 +885,9 @@ public final class Dioses {
         Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
     }
 
-    /** La égida: una barrera para ella y sus compañeros (absorbe golpes y aguantan más) que empuja a los enemigos cercanos. */
+    /** La égida cae frente a ella y de ahí se abre una cúpula de placas que aparta a los enemigos y protege a los suyos (ver {@code Actos.egida}). */
     private static boolean egida(ServerPlayer p, int nivel) {
-        int ticks = 80 + nivel * 40;
-        List<ServerPlayer> todos = new ArrayList<>(companeros(p, 8));
-        todos.add(p);
-        for (ServerPlayer c : todos) {
-            Plat.efecto(c, "minecraft:absorption", ticks, 1);
-            Plat.efecto(c, "minecraft:resistance", ticks, 1);
-            Combate.particulas(c.level(), "enchanted_hit", c.position().add(0, 1, 0), 30, 0.6, 0.9, 0.6, 0.1);
-        }
-        for (LivingEntity x : cerca(p, p.position(), 4.5)) {
-            Combate.empujarDesde(x, p.position(), 1.2, 0.4);
-        }
-        return true;
+        return com.divinepacts.poder.Actos.egida(p, nivel);
     }
 
     // ------------------------------------------------------------------ Ares (guerra)
@@ -927,22 +916,9 @@ public final class Dioses {
         Pactos.favor(p, 5F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
     }
 
-    /** El grito de guerra: él y sus compañeros pegan más y corren; los enemigos cercanos se acobardan (pegan menos) y quedan a la vista. */
+    /** El grito de guerra: la onda roja acobarda a quien alcanza y las armas de Ares giran a su alrededor cortando (ver {@code Actos.grito}). */
     private static boolean grito(ServerPlayer p, int nivel) {
-        int ticks = 120 + nivel * 40;
-        List<ServerPlayer> todos = new ArrayList<>(companeros(p, 10));
-        todos.add(p);
-        for (ServerPlayer c : todos) {
-            Plat.efecto(c, "minecraft:strength", ticks, 1);
-            Plat.efecto(c, "minecraft:speed", ticks, 0);
-        }
-        for (LivingEntity x : cerca(p, p.position(), 8)) {
-            Plat.efecto(x, "minecraft:weakness", ticks, 0);
-            Plat.efecto(x, "minecraft:glowing", ticks, 0);
-        }
-        Combate.particulas(p.level(), "angry_villager", p.position().add(0, 1.4, 0), 14, 1.2, 0.5, 1.2, 0);
-        Fx.shakeNear(p, 10, 0.4F, 10);
-        return true;
+        return com.divinepacts.poder.Actos.grito(p, nivel);
     }
 
     // ------------------------------------------------------------------ Hermes (velocidad)
@@ -962,24 +938,9 @@ public final class Dioses {
         Pactos.favor(p, 3F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
     }
 
-    /** El impulso: sale disparado hacia donde mira. Como avatar, golpea a los que atraviesa. */
+    /** El impulso: sale disparado rompiendo aros de viento dorado y golpea a los que atraviesa (ver {@code Actos.impulso}). */
     private static boolean impulso(ServerPlayer p, int nivel) {
-        Vec3 mira = p.getLookAngle();
-        Vec3 plano = new Vec3(mira.x, 0, mira.z);
-        plano = plano.lengthSqr() < 0.01 ? Combate.adelante(p.getYRot()) : plano.normalize();
-        double f = 1.5 + nivel * 0.3;
-        Plat.push(p, plano.x * f, 0.28, plano.z * f);
-        p.resetFallDistance();
-        Plat.efecto(p, "minecraft:speed", 60, 2);
-        if (nivel >= 3) {
-            for (LivingEntity x : cerca(p, p.position().add(plano.scale(3.5)), 3.5)) {
-                golpe(p, x, 4F);
-                Plat.efecto(x, "minecraft:slowness", 40, 1);
-            }
-        }
-        Combate.particulas(p.level(), "cloud", p.position().add(0, 0.3, 0), 18, 0.3, 0.1, 0.3, 0.06);
-        Combate.particulas(p.level(), "end_rod", p.position().add(0, 1, 0), 10, 0.3, 0.5, 0.3, 0.03);
-        return true;
+        return com.divinepacts.poder.Actos.impulso(p, nivel);
     }
 
     // ------------------------------------------------------------------ Loki (engaño)
@@ -1011,28 +972,9 @@ public final class Dioses {
         Pactos.favor(p, Pactos.subio(p, e, Stats.TRADED_WITH_VILLAGER));
     }
 
-    /** El trueque: cambia de lugar con a quien mira (16, 20 o 24 bloques) y lo deja mareado y a ciegas. A Loki le encanta. */
+    /** El trueque: cambia de lugar con a quien mira; la máscara de Loki se ríe sobre el burlado (ver {@code Actos.trueque}). */
     private static boolean trueque(ServerPlayer p, int nivel) {
-        LivingEntity t = mirado(p, 12 + nivel * 4);
-        var s = Plat.server(p);
-        if (t == null || s == null) {
-            Plat.msg(p, net.minecraft.network.chat.Component.translatable("divine_pacts.sin_blanco"), true);
-            return false;
-        }
-        Vec3 a = p.position(), b = t.position();
-        var consola = s.createCommandSourceStack().withSuppressedOutput();
-        // con comandos: igual en todas las versiones y en cualquier dimensión ("at @s" deja a cada uno en la suya)
-        s.getCommands().performPrefixedCommand(consola, "execute as " + p.getStringUUID() + " at @s run tp @s " + b.x + " " + b.y + " " + b.z);
-        s.getCommands().performPrefixedCommand(consola, "execute as " + t.getStringUUID() + " at @s run tp @s " + a.x + " " + a.y + " " + a.z);
-        Plat.efecto(t, "minecraft:nausea", 140, 0);
-        Plat.efecto(t, "minecraft:blindness", 60 + nivel * 20, 0);
-        Plat.efecto(t, "minecraft:slowness", 60, 1);
-        for (Vec3 c : new Vec3[] {a, b}) {
-            Combate.particulas(p.level(), "happy_villager", c.add(0, 1, 0), 24, 0.4, 0.8, 0.4, 0.02);
-            Combate.particulas(p.level(), "large_smoke", c.add(0, 1, 0), 12, 0.3, 0.6, 0.3, 0.01);
-        }
-        Pactos.favor(p, 1F);
-        return true;
+        return com.divinepacts.poder.Actos.trueque(p, nivel);
     }
 
     // ------------------------------------------------------------------ Hela (los muertos del norte)
@@ -1056,17 +998,9 @@ public final class Dioses {
         Pactos.favor(p, 4F * Pactos.subio(p, e, Stats.PLAYER_KILLS));
     }
 
-    /** La cosecha: arranca vida a todos los enemigos cercanos y se la queda. */
+    /** La cosecha: la guadaña de Hela da una vuelta completa; siega a quien alcanza y sus almas la curan (ver {@code Actos.cosecha}). */
     private static boolean cosecha(ServerPlayer p, int nivel) {
-        List<LivingEntity> todos = cerca(p, p.position(), 4.5 + nivel * 0.5);
-        for (LivingEntity x : todos) {
-            golpe(p, x, 2F + nivel);
-            Plat.efecto(x, "minecraft:wither", 60 + nivel * 20, 0);
-            Combate.particulas(p.level(), "soul", x.position().add(0, 1, 0), 10, 0.3, 0.6, 0.3, 0.04);
-        }
-        p.heal(Math.min(8F, todos.size() * 1.5F));
-        Combate.particulas(p.level(), "sculk_soul", p.position().add(0, 0.6, 0), 30, 1.6, 0.4, 1.6, 0.02);
-        return true;
+        return com.divinepacts.poder.Actos.cosecha(p, nivel);
     }
 
     // ------------------------------------------------------------------ Zeus (cielo)

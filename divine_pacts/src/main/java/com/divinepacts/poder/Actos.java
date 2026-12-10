@@ -123,6 +123,7 @@ public final class Actos {
         Poderes.en(p, OLA_SALE + OLA_VIAJE + 2, () -> {
             Vec3 c = o.add(f.scale(OLA_DESDE + OLA_VIAJE * OLA_PASO));
             son(l, c, "minecraft:entity.player.splash.high_speed", 1.8F, 0.6F);
+            son(l, c, "divine_pacts:k.low_frequency_explosion", 1.3F, 1.2F);
             son(l, c, "minecraft:entity.generic.splash", 1.6F, 0.5F);
             Vec3 lado = new Vec3(-f.z, 0, f.x);
             for (int i = -4; i <= 4; i++) {
@@ -201,7 +202,8 @@ public final class Actos {
                 Combate.empujarDesde(e, donde, 0.9, 0.5);
                 Plat.efecto(e, "minecraft:glowing", 100, 0);
             }
-            son(l, donde, "minecraft:block.anvil.land", 1.6F, 0.5F);
+            son(l, donde, "divine_pacts:k.impact_metal_heavy", 2.4F, 0.55F);
+            son(l, donde, "divine_pacts:k.explosion_crunch", 1.8F, 0.8F);
             son(l, donde, "minecraft:entity.generic.explode", 1.4F, 0.7F);
             Combate.particulas(l, "electric_spark", donde.add(0, 0.6, 0), 70, 2.2, 0.8, 2.2, 0.6);
             Combate.particulas(l, "explosion", donde.add(0, 0.5, 0), 3, 1.2, 0.3, 1.2, 0);
@@ -249,7 +251,8 @@ public final class Actos {
                 }
             }
         }
-        son(l, c, "minecraft:block.bell.use", 1.8F, 0.5F);
+        son(l, c, "divine_pacts:k.impact_bell_heavy", 2.2F, 0.6F);
+        son(l, c, "divine_pacts:k.metal_latch", 1.6F, 0.6F);
         son(l, c, "minecraft:block.sand.break", 1.4F, 0.5F);
         for (int t : new int[] {5, 10, 15}) {
             Poderes.en(p, t, () -> {
@@ -264,7 +267,8 @@ public final class Actos {
         }
         Poderes.en(p, JUICIO_VEREDICTO, () -> {
             son(l, c, "minecraft:block.anvil.land", 1.2F, 0.55F);
-            son(l, c, "minecraft:block.bell.use", 2F, 0.4F);
+            son(l, c, "divine_pacts:k.impact_bell_heavy", 2.6F, 0.45F);
+            son(l, c, "divine_pacts:k.metal_click", 1.6F, 0.6F);
             son(l, c, "minecraft:particle.soul_escape", 2F, 0.7F);
             Fx.shakeNear(p, 24, 0.5F, 10);
             List<LivingEntity> todos = new ArrayList<>();
@@ -309,12 +313,16 @@ public final class Actos {
 
     /** Hasta qué tick del servidor vuela cada quien (si vuelve a usar el poder en pleno vuelo, manda el último). */
     private static final Map<UUID, Long> VUELOS = new HashMap<>();
+    /** Quién está en el aire por su poder y todavía no ha tocado el suelo (al tocarlo, golpe de viento), y hasta cuándo se le espera. */
+    private static final Map<UUID, Long> EN_EL_AIRE = new HashMap<>();
     private static final int VUELO_SALTO = 8;
-    private static final double VUELO_RAFAGA = 5;
+    private static final double VUELO_RAFAGA = 6, DARDOS_ALCANCE = 12, DARDOS_RADIO = 1.4;
 
     /**
-     * Le brotan las alas, se agacha y despega: la ráfaga del despegue golpea y avienta a los que estén a 5 bloques, y después
-     * <b>vuela de verdad</b> (como en creativo, más rápido) 8, 10 o 12 segundos con las alas batiendo. Al acabarse baja planeando.
+     * Le brotan las alas, se agacha y despega: la ráfaga del despegue golpea y avienta a los que estén a 6 bloques, y después
+     * <b>vuela de verdad</b> (como en creativo, más rápido) 8, 10 o 12 segundos. Con cada aletazo le llueven <b>plumas como
+     * dardos</b> a los tres enemigos más cercanos (12 bloques), y cuando vuelve a tocar el suelo cae con otro <b>golpe de
+     * viento</b>. Al acabarse el vuelo baja planeando.
      */
     public static boolean vuelo(ServerPlayer p, int nivel) {
         ServerLevel l = (ServerLevel) p.level();
@@ -323,25 +331,17 @@ public final class Actos {
         PosesJugador.tocar(p, GESTOS, "quetzalcoatl");
         son(l, p.position(), "minecraft:entity.parrot.fly", 1.6F, 0.5F);
         son(l, p.position(), "minecraft:item.armor.equip_elytra", 1.4F, 0.7F);
-        VUELOS.put(p.getUUID(), l.getGameTime() + VUELO_SALTO + dura);
+        son(l, p.position(), "divine_pacts:k.cloth", 1.8F, 0.6F);
+        final long fin = l.getGameTime() + VUELO_SALTO + dura;
+        VUELOS.put(p.getUUID(), fin);
         Poderes.en(p, VUELO_SALTO, () -> {
-            Vec3 o = p.position(), mira = p.getLookAngle();
-            Aparicion.poner(l, "quetzal_rafaga", suelo(l, o), p.getYRot(), 30, null);
-            for (LivingEntity e : enCaja(p, o.add(0, 1, 0), VUELO_RAFAGA, 3.5)) {
-                if (plano(e.position(), o) <= VUELO_RAFAGA) {
-                    Dioses.golpe(p, e, 2F + nivel);
-                    Combate.empujarDesde(e, o, 1.4, 0.55);
-                }
-            }
-            son(l, o, "minecraft:entity.ender_dragon.flap", 1.8F, 0.8F);
-            son(l, o, "minecraft:entity.phantom.flap", 1.4F, 0.6F);
-            Combate.particulas(l, "cloud", o.add(0, 0.2, 0), 40, 2.2, 0.15, 2.2, 0.12);
-            Fx.shakeNear(p, 12, 0.4F, 8);
+            Vec3 mira = p.getLookAngle();
+            rafaga(p, l, nivel, 4F + nivel * 2F);
             // el salto: sube de verdad (unos 5 bloques) y arriba se queda volando
             var ab = p.getAbilities();
             ab.mayfly = true;
             ab.flying = false;
-            ab.setFlyingSpeed(0.085F);
+            ab.setFlyingSpeed(0.1F);
             p.onUpdateAbilities();
             var t = PlayerStore.of(p, DivinePacts.MODID);
             t.putBoolean("vuelo", true);
@@ -354,13 +354,22 @@ public final class Actos {
             p.getAbilities().flying = true;
             p.onUpdateAbilities();
             p.resetFallDistance();
+            EN_EL_AIRE.put(p.getUUID(), fin + 240);
+            vigilar(p, l, nivel);
         });
-        // cada aletazo suena (el ciclo de las alas dura 0.8 s)
+        // cada aletazo (el ciclo de las alas dura 0.8 s) suena y le llueven plumas a los tres enemigos más cercanos
         for (int t = VUELO_SALTO + 16; t < VUELO_SALTO + dura; t += 16) {
             Poderes.en(p, t, () -> {
-                if (p.getAbilities().flying) {
-                    son(l, p.position(), "minecraft:entity.parrot.fly", 0.9F, 0.6F);
-                    son(l, p.position(), "minecraft:entity.phantom.flap", 0.5F, 0.8F);
+                if (!p.getAbilities().flying) {
+                    return;
+                }
+                son(l, p.position(), "minecraft:entity.parrot.fly", 0.9F, 0.6F);
+                son(l, p.position(), "minecraft:entity.phantom.flap", 0.5F, 0.8F);
+                List<LivingEntity> abajo = enCaja(p, p.position().add(0, -4, 0), DARDOS_ALCANCE, 12);
+                abajo.removeIf(e -> plano(e.position(), p.position()) > DARDOS_ALCANCE);
+                abajo.sort(Comparator.comparingDouble(e -> e.distanceToSqr(p)));
+                for (int i = 0; i < Math.min(3, abajo.size()); i++) {
+                    dardos(p, l, suelo(l, abajo.get(i).position().add(0, 0.3, 0)), nivel);
                 }
             });
         }
@@ -384,6 +393,57 @@ public final class Actos {
             }
         });
         return true;
+    }
+
+    /** El golpe de viento (al despegar y al aterrizar): el aro del modelo mide lo mismo que lo que avienta. */
+    private static void rafaga(ServerPlayer p, ServerLevel l, int nivel, float dano) {
+        Vec3 o = p.position();
+        Aparicion.poner(l, "quetzal_rafaga", suelo(l, o), p.getYRot(), 30, null);
+        for (LivingEntity e : enCaja(p, o.add(0, 1, 0), VUELO_RAFAGA, 3.5)) {
+            if (plano(e.position(), o) <= VUELO_RAFAGA) {
+                Dioses.golpe(p, e, dano);
+                Combate.empujarDesde(e, o, 1.5, 0.6);
+            }
+        }
+        son(l, o, "minecraft:entity.ender_dragon.flap", 1.8F, 0.8F);
+        son(l, o, "minecraft:entity.phantom.flap", 1.4F, 0.6F);
+        son(l, o, "divine_pacts:k.impact_soft_heavy", 1.8F, 0.6F);
+        Combate.particulas(l, "cloud", o.add(0, 0.2, 0), 46, 2.6, 0.15, 2.6, 0.12);
+        Fx.shakeNear(p, 12, 0.45F, 8);
+    }
+
+    /** Plumas que caen como dardos sobre un punto: se ven caer (0.25 s) y lastiman a quien esté ahí al clavarse. */
+    private static void dardos(ServerPlayer p, ServerLevel l, Vec3 donde, int nivel) {
+        Aparicion.poner(l, "quetzal_dardos", donde, (float) (Math.random() * 360), 26, null);
+        Poderes.en(p, 6, () -> {
+            for (LivingEntity e : enCaja(p, donde.add(0, 1, 0), DARDOS_RADIO, 2.5)) {
+                if (plano(e.position(), donde) <= DARDOS_RADIO) {
+                    Dioses.golpe(p, e, 2F + nivel);
+                    Plat.efecto(e, "minecraft:slowness", 30, 0);
+                }
+            }
+            son(l, donde, "minecraft:entity.arrow.hit", 1.1F, 1.3F);
+            son(l, donde, "divine_pacts:k.knife_slice", 1.1F, 1.2F);
+        });
+    }
+
+    /** Mira cada 3 ticks si ya tocó el suelo: entonces cae con un golpe de viento y se le acaba el vuelo. */
+    private static void vigilar(ServerPlayer p, ServerLevel l, int nivel) {
+        Poderes.en(p, 3, () -> {
+            Long hasta = EN_EL_AIRE.get(p.getUUID());
+            if (hasta == null || l.getGameTime() > hasta || p.level() != l) {
+                EN_EL_AIRE.remove(p.getUUID());
+                return;
+            }
+            if (!p.onGround()) {
+                vigilar(p, l, nivel);
+                return;
+            }
+            EN_EL_AIRE.remove(p.getUUID());
+            VUELOS.remove(p.getUUID());
+            sinVuelo(p);
+            rafaga(p, l, nivel, 3F + nivel);
+        });
     }
 
     /** Le quita el vuelo de Quetzalcóatl si lo tenía (al acabarse, y al entrar al mundo por si se salió volando). */
@@ -479,6 +539,7 @@ public final class Actos {
         Poderes.en(p, PUAS_ANILLO, () -> {
             Fx.shakeNear(p, 14, 0.6F, 12);
             son(l, o, "minecraft:block.amethyst_cluster.break", 2F, 0.5F);
+            son(l, o, "divine_pacts:k.impact_mining", 2F, 0.6F);
             son(l, o, "minecraft:entity.generic.explode", 0.7F, 1.3F);
             Plat.efecto(p, "minecraft:resistance", 80, 1);
         });
@@ -501,8 +562,8 @@ public final class Actos {
         }
         // se hace añicos cuando su animación se rompe (1.85 s)
         Poderes.en(p, 37, () -> {
-            if (azar.nextInt(3) == 0) {
-                son(l, q, "minecraft:block.glass.break", 0.9F, 1.1F + azar.nextFloat() * 0.4F);
+            if (azar.nextInt(2) == 0) {
+                son(l, q, "divine_pacts:k.impact_glass_heavy", 1F, 0.9F + azar.nextFloat() * 0.4F);
             }
             son(l, q, "minecraft:block.amethyst_cluster.break", 0.7F, 1.2F + azar.nextFloat() * 0.4F);
         });
@@ -534,6 +595,7 @@ public final class Actos {
         Aparicion.poner(l, "zeus", centro, p.getYRot(), 112, null);
         PosesJugador.tocar(p, GESTOS, "zeus");
         son(l, centro.add(0, 9, 0), "minecraft:entity.lightning_bolt.thunder", 1.2F, 0.5F);
+        son(l, centro.add(0, 9, 0), "divine_pacts:k.space_engine_low", 1.8F, 0.6F);
         son(l, p.position(), "minecraft:item.trident.thunder", 1.2F, 0.6F);
         java.util.Random azar = new java.util.Random(l.getGameTime() * 17 + p.getId());
         Map<UUID, Integer> veces = new HashMap<>();
@@ -591,6 +653,10 @@ public final class Actos {
             }
             son(l, donde, "minecraft:entity.lightning_bolt.impact", maestro ? 2.4F : 1.3F, 0.8F + azar.nextFloat() * 0.5F);
             son(l, donde, "minecraft:entity.lightning_bolt.thunder", maestro ? 3F : 1F, maestro ? 0.7F : 0.9F + azar.nextFloat() * 0.5F);
+            if (maestro) {
+                son(l, donde, "divine_pacts:k.explosion_crunch", 2.4F, 0.7F);
+                son(l, donde, "divine_pacts:k.low_frequency_explosion", 2F, 1F);
+            }
             Combate.particulas(l, "electric_spark", donde.add(0, 0.6, 0), maestro ? 60 : 24, r * 0.5, 0.6, r * 0.5, 0.5);
             Combate.particulas(l, "cloud", donde.add(0, 0.2, 0), maestro ? 16 : 5, r * 0.4, 0.1, r * 0.4, 0.05);
             Fx.shakeNear(marca, maestro ? 30 : 12, maestro ? 1.1F : 0.4F, maestro ? 16 : 6);
@@ -619,6 +685,7 @@ public final class Actos {
         PosesJugador.tocar(p, GESTOS, "hades");
         son(l, p.position(), "minecraft:block.respawn_anchor.charge", 1.2F, 0.5F);
         son(l, p.position(), "minecraft:particle.soul_escape", 2F, 0.6F);
+        son(l, p.position(), "divine_pacts:k.force_field", 1.4F, 0.5F);
         Combate.particulas(l, "soul_fire_flame", p.position().add(0, 0.2, 0), 24, 0.9, 0.1, 0.9, 0.03);
         Poderes.en(p, 10, () -> son(l, p.position(), "minecraft:block.soul_sand.break", 1.2F, 0.5F));
         Poderes.en(p, YELMO_PUESTO, () -> {
@@ -629,6 +696,8 @@ public final class Actos {
             }
             Fx.vignette(p, 0xD0020814, 30);
             son(l, p.position(), "minecraft:item.armor.equip_netherite", 1.6F, 0.55F);
+            son(l, p.position(), "divine_pacts:k.metal_latch", 1.8F, 0.6F);
+            son(l, p.position(), "divine_pacts:k.impact_plate_heavy", 1.4F, 0.6F);
             son(l, p.position(), "minecraft:entity.illusioner.mirror_move", 1.4F, 0.6F);
             Combate.particulas(l, "large_smoke", p.position().add(0, 1, 0), 46, 0.4, 0.8, 0.4, 0.02);
             Combate.particulas(l, "soul_fire_flame", p.position().add(0, 0.9, 0), 20, 0.4, 0.7, 0.4, 0.03);
@@ -667,6 +736,7 @@ public final class Actos {
         final Vec3 ojo = c.add(0, 5.5, 0);
         son(l, ojo, "minecraft:entity.ender_eye.death", 2F, 0.5F);
         son(l, ojo, "minecraft:block.end_portal_frame.fill", 2F, 0.5F);
+        son(l, ojo, "divine_pacts:k.force_field", 2.2F, 0.5F);
         Poderes.en(p, 12, () -> son(l, ojo, "minecraft:block.conduit.activate", 2F, 0.7F));
         for (int t : new int[] {14, 20, 26, 32}) {
             Poderes.en(p, t, () -> son(l, ojo, "minecraft:entity.phantom.flap", 1.6F, 1.1F));
@@ -683,6 +753,7 @@ public final class Actos {
             Fx.flash(p, 0x389CC8FF, 10);
             son(l, ojo, "minecraft:block.beacon.power_select", 2.4F, 0.6F);
             son(l, ojo, "minecraft:block.conduit.attack.target", 2F, 0.6F);
+            son(l, ojo, "divine_pacts:k.low_frequency_explosion", 1.6F, 1.4F);
             Combate.particulas(l, "enchant", ojo, 90, 2.2, 1.2, 2.2, 1.2);
             Combate.particulas(l, "end_rod", ojo, 40, 1.2, 0.8, 1.2, 0.25);
         });
@@ -713,6 +784,8 @@ public final class Actos {
         Poderes.en(p, RA_SALE, () -> {
             son(l, o, "minecraft:entity.blaze.shoot", 2F, 0.5F);
             son(l, o, "minecraft:item.firecharge.use", 2F, 0.6F);
+            son(l, o, "divine_pacts:k.thruster_fire", 2.2F, 0.6F);
+            son(l, o, "divine_pacts:k.laser_large", 1.4F, 0.45F);
             Fx.shakeNear(p, 14, 0.35F, RA_BARRE);
         });
         Set<UUID> dados = new HashSet<>();
@@ -735,6 +808,7 @@ public final class Actos {
                 if (kk % 5 == 0) {
                     son(l, c, "minecraft:entity.blaze.burn", 1.4F, 0.6F);
                     son(l, c, "minecraft:block.fire.ambient", 1.6F, 1.2F);
+                    son(l, c, "divine_pacts:k.thruster_fire", 1.3F, 0.8F);
                 }
             });
         }
@@ -788,6 +862,7 @@ public final class Actos {
         }
         Poderes.en(p, VENTISCA_CONGELA, () -> {
             son(l, o, "minecraft:block.glass.break", 1.8F, 0.5F);
+            son(l, o, "divine_pacts:k.impact_glass_heavy", 2F, 0.6F);
             son(l, o, "minecraft:block.powder_snow.place", 2F, 0.6F);
             Fx.shakeNear(p, 12, 0.3F, 8);
             for (LivingEntity e : enCaja(p, o.add(0, 2, 0), radio, 4)) {
@@ -802,9 +877,306 @@ public final class Actos {
                 final Vec3 q = e.position();
                 Aparicion.poner(l, "nivara_hielo", q, e.getYRot(), 56, null, Math.max(0.8F, e.getBbHeight() / 1.9F));
                 son(l, q, "minecraft:block.glass.place", 1.2F, 0.6F);
-                Poderes.en(p, 46, () -> son(l, q, "minecraft:block.glass.break", 1.2F, 1.1F));
+                Poderes.en(p, 46, () -> {
+                    son(l, q, "minecraft:block.glass.break", 1.2F, 1.1F);
+                    son(l, q, "divine_pacts:k.impact_glass_medium", 1.2F, 1F);
+                });
             }
         });
+        return true;
+    }
+
+    // ================================================================== 11. Atenea: la égida
+
+    /** El escudo toca el suelo en este tick (0.5 s); la cúpula se abre en 8 ticks hasta este radio y se queda hasta este tick. */
+    private static final int EGIDA_CAE = 11, EGIDA_ABRE = 8, EGIDA_FIN = 70;
+    private static final double EGIDA_RADIO = 5;
+
+    /**
+     * La égida cae del cielo frente a ella y se clava; de ahí se abre una cúpula de placas doradas de 5 bloques que <b>aparta
+     * (y golpea) a cada enemigo cuando su pared lo alcanza</b> y, mientras sigue en pie (3 s), no deja entrar a ninguno. Ella y
+     * sus compañeros de dentro quedan protegidos (absorben golpes y aguantan más) 6, 8 o 10 segundos.
+     */
+    public static boolean egida(ServerPlayer p, int nivel) {
+        ServerLevel l = (ServerLevel) p.level();
+        final Vec3 o = suelo(l, p.position().add(0, 0.3, 0));
+        int ticks = 80 + nivel * 40;
+        Aparicion.poner(l, "atenea", o, p.getYRot(), 80, null);
+        PosesJugador.tocar(p, GESTOS, "atenea");
+        son(l, o, "divine_pacts:k.force_field", 1.6F, 0.8F);
+        son(l, o, "minecraft:item.trident.throw", 1.6F, 0.5F);
+        Set<UUID> dados = new HashSet<>();
+        Poderes.en(p, EGIDA_CAE, () -> {
+            son(l, o, "divine_pacts:k.impact_metal_heavy", 2.4F, 0.7F);
+            son(l, o, "divine_pacts:k.impact_plate_heavy", 2F, 0.6F);
+            son(l, o, "minecraft:item.shield.block", 2F, 0.5F);
+            son(l, o, "minecraft:block.beacon.activate", 1.4F, 1.3F);
+            Fx.shakeNear(p, 16, 0.7F, 10);
+            List<ServerPlayer> suyos = new ArrayList<>(Dioses.companeros(p, EGIDA_RADIO));
+            suyos.add(p);
+            for (ServerPlayer c : suyos) {
+                Plat.efecto(c, "minecraft:absorption", ticks, 1);
+                Plat.efecto(c, "minecraft:resistance", ticks, 1);
+                Combate.particulas(l, "enchanted_hit", c.position().add(0, 1, 0), 24, 0.5, 0.8, 0.5, 0.1);
+            }
+        });
+        // la pared de la cúpula crece: aparta y golpea a cada uno cuando lo alcanza; después, mientras dure, nadie entra
+        for (int t = EGIDA_CAE + 1; t <= EGIDA_FIN; t += (t < EGIDA_CAE + EGIDA_ABRE ? 1 : 4)) {
+            final double r = EGIDA_RADIO * Math.min(1.0, (t - EGIDA_CAE) / (double) EGIDA_ABRE);
+            Poderes.en(p, t, () -> {
+                for (LivingEntity e : enCaja(p, o.add(0, 2, 0), r, 4)) {
+                    if (plano(e.position(), o) > r) {
+                        continue;
+                    }
+                    if (dados.add(e.getUUID())) {
+                        Dioses.golpe(p, e, 2F + nivel);
+                        son(l, e.position(), "minecraft:item.shield.block", 1.2F, 0.8F);
+                    }
+                    Combate.empujarDesde(e, o, 1.1, 0.35);
+                    Combate.particulas(l, "enchanted_hit", e.position().add(0, 1, 0), 8, 0.3, 0.5, 0.3, 0.1);
+                }
+            });
+        }
+        Poderes.en(p, EGIDA_FIN, () -> son(l, o, "minecraft:block.beacon.deactivate", 1.4F, 1.3F));
+        return true;
+    }
+
+    // ================================================================== 12. Ares: el grito de guerra
+
+    /** El grito sale en este tick; su onda llega a este radio en estos ticks. Las armas que giran cortan a esta distancia de él. */
+    private static final int GRITO_SALE = 8, GRITO_CORRE = 14;
+    private static final double GRITO_RADIO = 8, ARMAS_RADIO = 2.8;
+
+    /**
+     * Pisa y ruge: la onda roja corre 8 bloques y a cada enemigo que alcanza lo golpea, lo acobarda (pega menos) y lo deja a la
+     * vista. Él y sus compañeros pegan más y corren 8, 10 o 12 segundos, y todo ese tiempo <b>las armas de Ares giran a su
+     * alrededor</b> cortando a quien se le acerque.
+     */
+    public static boolean grito(ServerPlayer p, int nivel) {
+        ServerLevel l = (ServerLevel) p.level();
+        final Vec3 o = suelo(l, p.position().add(0, 0.3, 0));
+        int ticks = 120 + nivel * 40;
+        Aparicion.poner(l, "ares", o, p.getYRot(), 44, null);
+        PosesJugador.tocar(p, GESTOS, "ares");
+        son(l, o, "divine_pacts:k.draw_knife", 2F, 0.6F);
+        son(l, o, "minecraft:entity.ravager.step", 1.6F, 0.6F);
+        Set<UUID> dados = new HashSet<>();
+        Poderes.en(p, GRITO_SALE, () -> {
+            son(l, o, "minecraft:entity.ravager.roar", 2.4F, 0.7F);
+            son(l, o, "divine_pacts:k.explosion_crunch", 2F, 0.7F);
+            son(l, o, "minecraft:event.raid.horn", 3F, 1F);
+            Fx.shakeNear(p, 18, 0.9F, 14);
+            List<ServerPlayer> suyos = new ArrayList<>(Dioses.companeros(p, 10));
+            suyos.add(p);
+            for (ServerPlayer c : suyos) {
+                Plat.efecto(c, "minecraft:strength", ticks, 1);
+                Plat.efecto(c, "minecraft:speed", ticks, 0);
+                Combate.particulas(l, "angry_villager", c.position().add(0, 1.6, 0), 6, 0.4, 0.3, 0.4, 0);
+            }
+            Aparicion.poner(l, "ares_armas", p.position(), p.getYRot(), ticks, p);
+        });
+        for (int k = 1; k <= GRITO_CORRE; k++) {
+            final double r = GRITO_RADIO * k / GRITO_CORRE;
+            Poderes.en(p, GRITO_SALE + 1 + k, () -> {
+                for (LivingEntity e : enCaja(p, o.add(0, 2, 0), r, 4)) {
+                    if (plano(e.position(), o) <= r && dados.add(e.getUUID())) {
+                        Dioses.golpe(p, e, 2F + nivel);
+                        Plat.efecto(e, "minecraft:weakness", ticks, 0);
+                        Plat.efecto(e, "minecraft:glowing", ticks, 0);
+                        Combate.empujarDesde(e, o, 0.5, 0.25);
+                    }
+                }
+            });
+        }
+        // las armas que giran: cada medio segundo cortan a quien esté a su alcance
+        for (int t = GRITO_SALE + 10; t < GRITO_SALE + ticks; t += 10) {
+            Poderes.en(p, t, () -> {
+                boolean corto = false;
+                for (LivingEntity e : enCaja(p, p.position().add(0, 1, 0), ARMAS_RADIO, 2.5)) {
+                    if (plano(e.position(), p.position()) <= ARMAS_RADIO) {
+                        Dioses.golpe(p, e, 1.5F + nivel * 0.5F);
+                        Combate.particulas(p.level(), "sweep_attack", e.position().add(0, 1, 0), 1, 0.1, 0.1, 0.1, 0);
+                        corto = true;
+                    }
+                }
+                if (corto) {
+                    son(p.level(), p.position(), "minecraft:entity.player.attack.sweep", 1.2F, 0.8F);
+                    son(p.level(), p.position(), "divine_pacts:k.knife_slice", 1.4F, 0.8F);
+                }
+            });
+        }
+        return true;
+    }
+
+    // ================================================================== 13. Hermes: el impulso
+
+    /**
+     * Sale disparado hacia donde mira (sin espera: es un impulso) rompiendo tres aros de viento dorado, con las alas de sus
+     * sandalias batiendo. <b>Golpea y aparta a todos los que atraviesa</b>. Queda muy veloz 3 segundos.
+     */
+    public static boolean impulso(ServerPlayer p, int nivel) {
+        ServerLevel l = (ServerLevel) p.level();
+        final Vec3 f = frente(p), o = p.position();
+        double fuerza = 1.7 + nivel * 0.3;
+        Aparicion.poner(l, "hermes_estela", o, (float) Math.toDegrees(Math.atan2(-f.x, f.z)), 26, null);
+        Aparicion.poner(l, "hermes", o, p.getYRot(), 64, p);
+        PosesJugador.tocar(p, GESTOS, "hermes");
+        Plat.push(p, f.x * fuerza, 0.3, f.z * fuerza);
+        p.resetFallDistance();
+        Plat.efecto(p, "minecraft:speed", 60, 2);
+        son(l, o, "minecraft:item.trident.riptide_1", 1.6F, 1.5F);
+        son(l, o, "divine_pacts:k.cloth", 1.6F, 1.2F);
+        son(l, o, "divine_pacts:k.thruster_fire", 1.2F, 1.6F);
+        Combate.particulas(l, "cloud", o.add(0, 0.3, 0), 16, 0.3, 0.1, 0.3, 0.08);
+        Set<UUID> dados = new HashSet<>();
+        for (int k = 1; k <= 10; k++) {
+            Poderes.en(p, k, () -> {
+                Vec3 c = p.position();
+                for (LivingEntity e : enCaja(p, c.add(0, 1, 0), 1.8, 2)) {
+                    if (dados.add(e.getUUID())) {
+                        Dioses.golpe(p, e, 2F + nivel * 1.5F);
+                        Plat.efecto(e, "minecraft:slowness", 40, 1);
+                        // lo aparta hacia un lado de su carrera
+                        Vec3 d = e.position().subtract(c);
+                        double lado = (d.x * -f.z + d.z * f.x) >= 0 ? 1 : -1;
+                        Plat.push(e, -f.z * 0.7 * lado + f.x * 0.3, 0.4, f.x * 0.7 * lado + f.z * 0.3);
+                        son(l, e.position(), "divine_pacts:k.impact_punch_heavy", 1.4F, 1.1F);
+                        Combate.particulas(l, "crit", e.position().add(0, 1, 0), 12, 0.3, 0.5, 0.3, 0.3);
+                    }
+                }
+                Combate.particulas(l, "end_rod", c.add(0, 0.6, 0), 3, 0.2, 0.3, 0.2, 0.01);
+            });
+        }
+        return true;
+    }
+
+    // ================================================================== 14. Loki: el trueque
+
+    /** El cambio ocurre en este tick (0.45 s en la animación). */
+    private static final int TRUEQUE_CAMBIA = 10;
+
+    /**
+     * Mira a alguien (16, 20 o 24 bloques): un círculo de runas verdes se abre bajo los dos, un hilo de chispas los une y, a
+     * los 0.45 s, <b>cambian de lugar</b> en una nube verde. El burlado queda mareado, a ciegas y lento, y la máscara de Loki
+     * se ríe sobre él. A Loki le encanta.
+     */
+    public static boolean trueque(ServerPlayer p, int nivel) {
+        LivingEntity t = Dioses.mirado(p, 12 + nivel * 4);
+        var s = Plat.server(p);
+        if (t == null || s == null) {
+            Plat.msg(p, Component.translatable("divine_pacts.sin_blanco"), true);
+            return false;
+        }
+        ServerLevel l = (ServerLevel) p.level();
+        final Vec3 a = p.position(), b = t.position();
+        Aparicion.poner(l, "loki", a, p.getYRot(), 40, null);
+        Aparicion.poner(l, "loki", b, p.getYRot() + 180F, 40, null);
+        PosesJugador.tocar(p, GESTOS, "loki");
+        son(l, a, "minecraft:entity.illusioner.prepare_mirror", 1.6F, 1.1F);
+        son(l, b, "minecraft:entity.illusioner.prepare_mirror", 1.6F, 0.9F);
+        son(l, a, "divine_pacts:k.force_field", 1.4F, 1.3F);
+        // quedan clavados el instante que dura el truco
+        Plat.efecto(t, "minecraft:slowness", TRUEQUE_CAMBIA + 2, 9);
+        for (int k = 1; k < TRUEQUE_CAMBIA; k += 2) {
+            Poderes.en(p, k, () -> {
+                for (int i = 0; i <= 12; i++) {
+                    Vec3 c = a.lerp(b, i / 12.0).add(0, 1 + Math.sin(i / 12.0 * Math.PI) * 0.8, 0);
+                    Combate.particulas(l, "happy_villager", c, 1, 0.08, 0.08, 0.08, 0);
+                }
+            });
+        }
+        Poderes.en(p, TRUEQUE_CAMBIA, () -> {
+            if (!t.isAlive()) {
+                return;
+            }
+            var consola = s.createCommandSourceStack().withSuppressedOutput();
+            // con comandos: igual en todas las versiones y en cualquier dimensión ("at @s" deja a cada uno en la suya)
+            s.getCommands().performPrefixedCommand(consola, "execute as " + p.getStringUUID() + " at @s run tp @s " + b.x + " " + b.y + " " + b.z);
+            s.getCommands().performPrefixedCommand(consola, "execute as " + t.getStringUUID() + " at @s run tp @s " + a.x + " " + a.y + " " + a.z);
+            Plat.efecto(t, "minecraft:nausea", 140, 0);
+            Plat.efecto(t, "minecraft:blindness", 60 + nivel * 20, 0);
+            Plat.efecto(t, "minecraft:slowness", 60, 1);
+            Aparicion.poner(l, "loki_mascara", a, p.getYRot() + 180F, 44, null);
+            for (Vec3 c : new Vec3[] {a, b}) {
+                Combate.particulas(l, "happy_villager", c.add(0, 1, 0), 26, 0.4, 0.8, 0.4, 0.02);
+                Combate.particulas(l, "large_smoke", c.add(0, 1, 0), 14, 0.3, 0.6, 0.3, 0.01);
+                son(l, c, "minecraft:entity.enderman.teleport", 1.4F, 1.3F);
+            }
+            son(l, a, "minecraft:entity.witch.celebrate", 2F, 0.8F);
+            son(l, a, "divine_pacts:k.question", 1.4F, 0.8F);
+            Pactos.favor(p, 1F);
+        });
+        Poderes.en(p, TRUEQUE_CAMBIA + 16, () -> son(l, a, "minecraft:entity.witch.celebrate", 1.6F, 1.1F));
+        return true;
+    }
+
+    // ================================================================== 15. Hela: la cosecha
+
+    /** La guadaña empieza su vuelta en este tick (0.4 s) y la da entera en estos ticks. */
+    private static final int COSECHA_SALE = 8, COSECHA_VUELTA = 14;
+    /** Hacia dónde gira la guadaña vista desde arriba (lo dice la animación de herramientas/poderes.py: se comprobó en una toma). */
+    private static final int COSECHA_SENTIDO = -1;
+
+    /**
+     * La guadaña de Hela se alza a su lado y da <b>una vuelta completa</b> a su alrededor (5, 5.5 o 6 bloques): siega a cada
+     * enemigo en el momento en que la hoja pasa por él (lo golpea y lo marchita), y el alma de cada segado vuela hasta ella y la cura.
+     */
+    public static boolean cosecha(ServerPlayer p, int nivel) {
+        ServerLevel l = (ServerLevel) p.level();
+        final Vec3 o = suelo(l, p.position().add(0, 0.3, 0)), f = frente(p);
+        final double radio = 4.5 + nivel * 0.5;
+        Aparicion.poner(l, "hela", o, (float) Math.toDegrees(Math.atan2(-f.x, f.z)), 40, null, (float) (radio / 5));
+        PosesJugador.tocar(p, GESTOS, "hela");
+        son(l, o, "divine_pacts:k.draw_knife", 2F, 0.45F);
+        son(l, o, "minecraft:particle.soul_escape", 2F, 0.5F);
+        Poderes.en(p, COSECHA_SALE, () -> {
+            son(l, o, "minecraft:entity.player.attack.sweep", 2F, 0.5F);
+            son(l, o, "minecraft:item.trident.riptide_1", 1.4F, 0.6F);
+            Fx.shakeNear(p, 12, 0.4F, COSECHA_VUELTA);
+        });
+        // la hoja sale apuntando al frente y gira: a cada enemigo le toca cuando pasa por donde está
+        Set<UUID> dados = new HashSet<>();
+        int[] almas = {0};
+        for (int k = 0; k <= COSECHA_VUELTA; k++) {
+            final double hasta = 360.0 * (k + 0.5) / COSECHA_VUELTA;
+            Poderes.en(p, COSECHA_SALE + 1 + k, () -> {
+                for (LivingEntity e : enCaja(p, o.add(0, 1.5, 0), radio, 3)) {
+                    Vec3 d = e.position().subtract(o);
+                    if (plano(e.position(), o) > radio || dados.contains(e.getUUID())) {
+                        continue;
+                    }
+                    // el ángulo desde el frente, en el sentido en que gira la hoja
+                    double ang = Math.toDegrees(Math.atan2(d.x * f.z - d.z * f.x, d.x * f.x + d.z * f.z)) * COSECHA_SENTIDO;
+                    ang = (ang % 360 + 360) % 360;
+                    if (ang > hasta) {
+                        continue;
+                    }
+                    dados.add(e.getUUID());
+                    Dioses.golpe(p, e, 2F + nivel);
+                    Plat.efecto(e, "minecraft:wither", 60 + nivel * 20, 0);
+                    Combate.particulas(l, "soul", e.position().add(0, 1, 0), 12, 0.3, 0.6, 0.3, 0.04);
+                    Combate.particulas(l, "sweep_attack", e.position().add(0, 1, 0), 1, 0.1, 0.1, 0.1, 0);
+                    son(l, e.position(), "divine_pacts:k.knife_slice", 1.4F, 0.6F);
+                    // su alma vuela hasta ella (a la altura del vientre) y la cura
+                    final Vec3 sale = e.position().add(0, 1.2, 0);
+                    for (int i = 1; i <= 8; i++) {
+                        final double u = i / 9.0;
+                        Poderes.en(p, 2 + i, () -> {
+                            Vec3 c = sale.lerp(p.position().add(0, 0.6, 0), u).add(0, Math.sin(u * Math.PI) * 1.0, 0);
+                            Combate.particulas(l, "soul", c, 3, 0.1, 0.1, 0.1, 0.01);
+                            Combate.particulas(l, "soul_fire_flame", c, 1, 0.06, 0.06, 0.06, 0.004);
+                        });
+                    }
+                    Poderes.en(p, 11, () -> {
+                        if (almas[0] < 6) {
+                            almas[0]++;
+                            p.heal(1.5F);
+                            son(l, p.position(), "minecraft:block.respawn_anchor.charge", 0.7F, 1.6F);
+                        }
+                    });
+                }
+            });
+        }
         return true;
     }
 }

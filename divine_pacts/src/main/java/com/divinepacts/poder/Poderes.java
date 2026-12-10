@@ -41,12 +41,6 @@ public final class Poderes {
     private static final Map<String, Escena> ESCENAS = new HashMap<>();
 
     static {
-        ESCENAS.put("atenea", new Escena(PIES, 40, 0.7F));
-        ESCENAS.put("ares", new Escena(PIES, 40, 0.8F));
-        // "extra": un segundo modelo que se queda donde él estaba (los aros de la salida de Hermes, el círculo de runas de Loki)
-        ESCENAS.put("hermes", new Escena(SIGUE, 26, 0F, "hermes_aros"));
-        ESCENAS.put("loki", new Escena(PUNTO, 38, 0.3F, "loki_aro"));
-        ESCENAS.put("hela", new Escena(PIES, 38, 0.6F));
         ESCENAS.put("morvek", new Escena(PIES, 40, 0.5F));
         ESCENAS.put("zumbra", new Escena(PUNTO, 38, 0.3F));
         ESCENAS.put("oor", new Escena(PUNTO, 42, 0.7F));
@@ -56,7 +50,8 @@ public final class Poderes {
     }
 
     /** Los poderes que ya son una obra a tiempo: {@link Actos} pone sus modelos, sonidos y golpes; aquí no se les añade nada. */
-    private static final Set<String> A_TIEMPO = Set.of("poseidon", "thor", "anubis", "quetzalcoatl", "lithara", "zeus", "hades", "odin", "ra", "nivara");
+    private static final Set<String> A_TIEMPO = Set.of("poseidon", "thor", "anubis", "quetzalcoatl", "lithara", "zeus", "hades", "odin", "ra", "nivara",
+            "atenea", "ares", "hermes", "loki", "hela");
 
     private Poderes() {
     }

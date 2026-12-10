@@ -503,10 +503,10 @@ def quetzalcoatl():
 
 
 def quetzal_rafaga():
-    """La ráfaga del despegue: tres aros de viento se abren desde donde estaba hasta 5 bloques (lo que avienta) levantando polvo
+    """La ráfaga del despegue: tres aros de viento se abren desde donde estaba hasta 6 bloques (lo que avienta) levantando polvo
     y plumas."""
     p = Poder('quetzal_rafaga', 1.5)
-    R = 80.0   # 5 bloques (Actos.VUELO_RAFAGA)
+    R = 96.0   # 6 bloques (Actos.VUELO_RAFAGA)
     viento, viento2, verde, rojo, polvo = (236, 250, 240), (170, 226, 200), (40, 190, 120), (226, 60, 50), (196, 186, 160)
     p.hueso('raiz')
     for n, (r, c, alto) in enumerate(((R, viento, 3.0), (R * 0.78, viento2, 2.2), (R * 0.55, viento, 1.6))):
@@ -540,6 +540,33 @@ def quetzal_rafaga():
         a.scale('aro%d' % n, {0: ([0, 0, 0], 'step'), d + 0.01: ([0.12, 1, 0.12], 'step'), d + 0.36: ([1, 1, 1], SALE), d + 0.6: ([1.08, 0.1, 1.08], LINEAL), d + 0.62: ([0, 0, 0], 'step')})
         a.rot('aro%d' % n, {0: [0, 0, 0], 0.8: ([0, 70 + n * 30, 0], SALE)})
         a.pos('aro%d' % n, {0: [0, 0, 0], 0.6: ([0, 4 + n * 5, 0], SALE)})
+    return p
+
+
+def quetzal_dardos():
+    """La lluvia de plumas: siete plumas caen como dardos sobre un punto (1.4 bloques: Actos.DARDOS_RADIO), se clavan a los
+    0.25 s, vibran y se deshacen."""
+    import random
+    p = Poder('quetzal_dardos', 1.3)
+    r = random.Random(14)
+    verde, rojo, azul, blanco = (40, 190, 120), (226, 60, 50), (40, 140, 220), (240, 250, 235)
+    p.hueso('raiz')
+    for k in range(7):
+        ang = math.radians(k * 51.4 + r.uniform(-12, 12))
+        rad = 0 if k == 0 else r.uniform(7, 20)
+        x, z = math.cos(ang) * rad, math.sin(ang) * rad
+        h = 'dardo%d' % k
+        # clavada inclinada (venía de arriba y un poco de lado)
+        p.hueso(h, (x, 0, z), 'raiz', [r.uniform(-22, 22), 0, r.uniform(-22, 22)])
+        c = (verde, rojo, azul)[k % 3]
+        p.caja(h, [x - 0.5, 0, z - 0.5], [1, 15, 1], liso(blanco))
+        p.caja(h, [x - 2.4, 4, z - 0.35], [4.8, 10, 0.7], lambda f, xx, yy, ww, hh, c=c: mix(c, blanco, 0.5) if xx == ww // 2 else mix(c, verde, yy / max(1, hh - 1)))
+        p.caja(h, [x - 1.5, 14, z - 0.35], [3, 3, 0.7], liso(c))
+        t0 = 0.02 * k
+        alto = 120 + k * 14
+        p.a.pos(h, {0: [0, alto, 0], t0: [0, alto, 0], 0.22 + t0 * 0.5: ([0, 0, 0], CAE), 1.3: [0, 0, 0]})
+        p.a.scale(h, {0: ([0, 0, 0], 'step'), t0: ([1.3, 1.3, 1.3], 'step'), 0.95: [1.3, 1.3, 1.3], 1.25: ([0, 0, 0], CAE)})
+        p.a.rot(h, {0.22 + t0 * 0.5: [0, 0, 0], 0.28 + t0 * 0.5: [5, 0, -5], 0.34 + t0 * 0.5: [-4, 0, 4], 0.4 + t0 * 0.5: [2, 0, -2], 0.46 + t0 * 0.5: [0, 0, 0]})
     return p
 
 
@@ -1158,249 +1185,377 @@ def lanza(p, hueso, x, z, alto, asta, metal_c, punta_c):
 
 
 # ============================================================================================== 11. Atenea: la égida
-def atenea():
-    """La égida, un escudo redondo colosal con el búho en el centro, cae del cielo y se clava delante de ella de cara al enemigo,
-    mientras una falange de lanzas llueve en anillo a su alrededor."""
-    p = Poder('atenea', 2.0, 1024)
-    bronce, bronce2, oro, luz, azul, asta = (196, 138, 70), (120, 78, 36), (246, 206, 96), (255, 244, 190), (40, 80, 160), (110, 78, 46)
+def marco(p, hueso, x, y, z, ancho, alto, g, pintar, ang):
+    """Una placa hueca (solo el marco) de pie en (x, y, z), mirando hacia fuera del centro: se ve a través de ella."""
+    piv = [x, y, z]
+    for (dy, h, dz, w) in ((0, 1.3, -ancho / 2, ancho), (alto - 1.3, 1.3, -ancho / 2, ancho), (0, alto, -ancho / 2, 1.3), (0, alto, ancho / 2 - 1.3, 1.3)):
+        p.caja(hueso, [x - g / 2, y + dy, z + dz], [g, h, w], pintar, [0, -ang, 0], piv)
 
-    def cara(face, x, y, w, h):
-        return bronce2 if (x + y) % 7 == 0 else mix(bronce, oro, 0.25 if (x // 4 + y // 4) % 2 else 0)
+
+def atenea():
+    """La égida (el gran escudo redondo de Atenea, con la gorgona) cae girando 2.5 bloques frente a ella y se clava (0.5 s); de
+    ella se abre una cúpula de placas doradas huecas (se ve a través) hasta 5 bloques (0.5-0.9 s: Actos.EGIDA_RADIO), que gira
+    despacio y late mientras protege, y a los 3.4 s se deshace."""
+    p = Poder('atenea', 4.0, 1024)
+    oro, oro2, bronce, bronce2, luz, blanco, verde = (236, 196, 84), (170, 124, 40), (176, 118, 60), (120, 76, 36), (255, 228, 130), (255, 252, 230), (120, 220, 150)
+    R, T = 80.0, 0.5
     p.hueso('raiz')
-    p.hueso('escudo', (0, 0, -46), 'raiz')
-    p.hueso('emblema', (0, 40, -51), 'escudo', brilla=True)
-    disco(p, 'escudo', 0, 40, -48, 40, 5, cara, 11)
-    disco(p, 'escudo', 0, 40, -50, 33, 3, metal(oro, 0.3), 9)
-    disco(p, 'escudo', 0, 40, -51.2, 28, 2, cara, 9)
-    # el búho: cara redonda, dos ojos grandes y el pico
-    disco(p, 'emblema', 0, 42, -52, 15, 1, liso(azul), 7)
-    for sx in (-1, 1):
-        disco(p, 'emblema', sx * 6.5, 46, -52.8, 5, 1, liso(luz), 5)
-        p.caja('emblema', [sx * 6.5 - 1.5, 44.5, -53.2], [3, 3, 0.6], liso((20, 20, 40)))
-        p.caja('emblema', [sx * 11 - 2, 54, -52.6], [4, 6, 0.8], liso(oro), [0, 0, -sx * 20], [sx * 11, 54, -52])
-    p.caja('emblema', [-1.5, 36, -53], [3, 5, 1], liso(oro))
-    for k in range(12):
-        ang = 30 * k + 15
-        x, z = math.cos(math.radians(ang)) * 62, math.sin(math.radians(ang)) * 62
-        b = 'lanza%d' % k
-        p.hueso(b, (x, 0, z), 'raiz', [18 * math.sin(math.radians(ang)), 0, -18 * math.cos(math.radians(ang))])
-        lanza(p, b, x, z, 64, asta, oro, (230, 236, 246))
-        t0 = 0.5 + 0.05 * k
-        p.a.pos(b, {0: [0, 560, 0], t0: [0, 560, 0], t0 + 0.16: ([0, -6, 0], CAE), t0 + 0.26: ([0, 0, 0], REBOTE), 1.6: [0, 0, 0], 2.0: ([0, -90, 0], CAE)})
+    # el escudo, de pie; por las dos caras lleva el aro, el campo y la gorgona
+    EZ, EY, ER = -40.0, 27.0, 26.0
+    p.hueso('escudo', (0, 0, EZ), 'raiz')
+    disco(p, 'escudo', 0, EY, EZ - 2, ER, 4, metal(oro, 0.3), 13)
+    disco(p, 'escudo', 0, EY, EZ - 2.8, ER * 0.82, 5.6, lambda f, x, y, w, h: bronce2 if (x + y) % 9 == 0 else bronce, 11)
+    disco(p, 'escudo', 0, EY, EZ - 3.4, ER * 0.5, 6.8, metal(oro2, 0.3), 7)
+    p.hueso('gorgona', (0, EY, EZ), 'escudo', brilla=True)
+    for cara in (EZ - 3.9, EZ + 3.3):
+        for sx in (-1, 1):
+            p.caja('gorgona', [sx * 5 - 2, EY + 2, cara], [4, 3, 0.6], liso(verde))
+            p.caja('gorgona', [sx * 5 - 0.8, EY + 2.6, cara - 0.1 if cara < EZ else cara + 0.1], [1.6, 1.8, 0.6], liso((20, 40, 30)))
+        p.caja('gorgona', [-4.5, EY - 6, cara], [9, 2, 0.6], liso(blanco))
+        for k in range(4):
+            p.caja('gorgona', [-4 + k * 2.4, EY - 7.6, cara], [1, 1.6, 0.6], liso(blanco))
+        # las serpientes del pelo
+        for k in range(7):
+            ang = math.radians(20 + k * 23.3)
+            x, y = math.cos(ang) * 10, EY + 4 + math.sin(ang) * 9
+            p.caja('gorgona', [x - 1, y, cara], [2, 6, 0.6], liso(verde if k % 2 else luz), [0, 0, math.degrees(ang) - 90], [x, y, cara + 0.3])
+    # la cúpula: cuatro aros de placas huecas, cada uno más cerrado, y la clave de arriba
+    p.hueso('domo', (0, 0, 0), 'raiz', brilla=True)
+    for n, (y, rad, cuantas, alto) in enumerate(((2, R, 20, 26), (30, R * 0.92, 18, 24), (56, R * 0.72, 14, 20), (78, R * 0.42, 8, 14))):
+        for k in range(cuantas):
+            ang = 360.0 / cuantas * k + n * 9
+            ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+            marco(p, 'domo', ca * rad, y, sa * rad, 2 * math.pi * rad / cuantas - 1.5, alto, 1.2, liso(luz if (k + n) % 2 else oro), ang)
+    p.caja('domo', [-9, 92, -9], [18, 1.4, 18], liso(luz))
+    p.caja('domo', [-5, 93, -5], [10, 2, 10], liso(blanco))
+    # el golpe del escudo en el suelo
+    p.hueso('golpe', (0, 0, EZ), 'raiz', brilla=True)
+    for k in range(10):
+        largo = 22 if k % 2 == 0 else 14
+        p.caja('golpe', [-1.4, 0.2, EZ - largo], [2.8, 1.6, largo], liso(blanco if k % 2 == 0 else luz), [0, k * 36, 0], [0, 0.2, EZ])
     a = p.a
-    a.scale('raiz', [2.3, 2.3, 2.3])
-    a.pos('escudo', {0: [0, 520, 0], 0.3: ([0, -5, 0], CAE), 0.42: ([0, 0, 0], REBOTE), 1.65: [0, 0, 0], 2.0: ([0, -110, 0], CAE)})
-    a.rot('escudo', {0: [0, 540, 0], 0.3: [0, 0, 0]})
-    a.scale('escudo', {0: [1, 1, 1], 0.3: [1, 1, 1], 0.34: [1.2, 0.8, 1], 0.5: ([1, 1, 1], REBOTE)})
-    a.scale('emblema', {0: [1, 1, 1], 0.45: [1, 1, 1], 0.6: ([1.25, 1.25, 1], SALE), 0.8: [1, 1, 1], 1.0: ([1.2, 1.2, 1], SALE), 1.2: [1, 1, 1], 1.4: [1.15, 1.15, 1]})
+    a.scale('escudo', {0: [0, 0, 0], 0.12: ([1, 1, 1], REBOTE), T: [1, 1, 1], T + 0.05: [1.25, 0.8, 1.25], T + 0.25: ([1, 1, 1], REBOTE), 3.4: [1, 1, 1], 3.85: ([0, 0, 0], CAE)})
+    a.pos('escudo', {0: [0, 230, 0], 0.12: [0, 230, 0], T: ([0, 0, 0], CAE), 4.0: [0, 0, 0]})
+    a.rot('escudo', {0: [0, 720, 0], 0.12: [0, 720, 0], T: ([0, 0, 0], LINEAL), T + 0.3: ([-8, 0, 0], SUAVE), 3.4: [-8, 0, 0]})
+    a.scale('gorgona', {0: [1, 1, 1], T: [1, 1, 1], T + 0.1: [1.3, 1.3, 1], 1.2: ([1, 1, 1], SUAVE), 2.0: ([1.2, 1.2, 1], SUAVE), 2.8: ([1, 1, 1], SUAVE)})
+    a.scale('golpe', {0: ([0, 0, 0], 'step'), T: ([0.4, 1, 0.4], 'step'), T + 0.14: ([1.4, 1.6, 1.4], SALE), T + 0.3: ([1.8, 0.2, 1.8], LINEAL), T + 0.32: ([0, 0, 0], 'step')})
+    # se abre a paso parejo (el mismo de Actos.egida: 8 ticks), late y se deshace
+    a.scale('domo', {0: ([0, 0, 0], 'step'), T: ([0.05, 0.3, 0.05], 'step'), T + 0.4: ([1, 1, 1], LINEAL), 1.4: ([1.02, 1.03, 1.02], SUAVE), 1.9: ([1, 1, 1], SUAVE),
+                     2.4: ([1.02, 1.03, 1.02], SUAVE), 2.9: ([1, 1, 1], SUAVE), 3.4: [1, 1, 1], 3.9: ([1.12, 0.05, 1.12], CAE), 3.92: ([0, 0, 0], 'step')})
+    a.rot('domo', {T: [0, 0, 0], 4.0: ([0, 50, 0], LINEAL)})
     return p
 
 
 # ============================================================================================== 12. Ares: el grito de guerra
+ROJO, ROJO2, BRASA, FUEGO = (214, 40, 36), (120, 14, 18), (255, 120, 50), (255, 220, 120)
+
+
 def ares():
-    """Siete espadas colosales revientan el suelo en abanico delante de él, de izquierda a derecha, y dos estandartes de guerra rojos
-    se alzan y ondean a sus lados."""
-    p = Poder('ares', 2.0, 1024)
-    hierro, hierro2, rojo, rojo2, oro, luz, cuero = (150, 152, 162), (76, 78, 90), (200, 40, 36), (110, 14, 18), (226, 178, 70), (255, 120, 80), (70, 46, 34)
-
-    def hoja(face, x, y, w, h):
-        if x == w // 2:
-            return hierro2
-        return mix(hierro, (255, 255, 255), 0.3) if x in (0, w - 1) else hierro
-
-    def tela(face, x, y, w, h):
-        if y < 3 or x in (0, w - 1):
-            return oro
-        return rojo if (x // 6 + y // 6) % 2 else rojo2
+    """Pisa (0.3 s: el suelo se raja en rojo y saltan llamaradas) y ruge (0.4 s): tres ondas rojas con púas corren hasta 8
+    bloques (la primera llega a los 1.1 s, al paso de Actos.grito) y se apagan."""
+    import random
+    p = Poder('ares', 2.2, 1024)
+    r = random.Random(23)
+    R, T = 128.0, 0.4
     p.hueso('raiz')
-    for k in range(7):
-        ang = -60 + k * 20
-        x, z = math.sin(math.radians(ang)) * 58, -math.cos(math.radians(ang)) * 58
-        alto = 70 + (3 - abs(k - 3)) * 12
-        b = 'espada%d' % k
-        # inclinadas hacia fuera, como un abanico de hojas
-        p.hueso(b, (x, 0, z), 'raiz', [-14 * math.cos(math.radians(ang)), 0, -16 * math.sin(math.radians(ang))])
-        p.caja(b, [x - 5, 0, z - 1.2], [10, alto * 0.8, 2.4], hoja)
-        p.caja(b, [x - 3.4, alto * 0.8, z - 1], [6.8, alto * 0.12, 2], hoja)
-        p.caja(b, [x - 1.8, alto * 0.92, z - 0.8], [3.6, alto * 0.08, 1.6], hoja)
-        p.hueso(b + '_filo', (x, 0, z), b, brilla=True)
-        p.caja(b + '_filo', [x - 0.6, 2, z - 1.5], [1.2, alto * 0.9, 3], liso(luz))
-        t0 = 0.16 + 0.07 * k
-        p.a.pos(b, {0: [0, -130, 0], t0: [0, -130, 0], t0 + 0.14: ([0, 6, 0], SALE), t0 + 0.24: ([0, 0, 0], REBOTE), 1.55: [0, 0, 0], 1.95: ([0, -130, 0], CAE)})
-        p.a.scale(b + '_filo', {0: [0, 1, 0], t0 + 0.14: [0, 1, 0], t0 + 0.2: ([2.4, 1, 1.4], SALE), t0 + 0.5: [1, 1, 1], 1.2: [1.6, 1, 1.2], 1.5: [0, 1, 0]})
-    for sx, e in ((-1, 'estandarte_d'), (1, 'estandarte_i')):
-        x = sx * 40
-        p.hueso(e, (x, 0, 16), 'raiz')
-        p.hueso(e + '_tela', (x, 100, 16), e)
-        p.caja(e, [x - 1.5, 0, 14.5], [3, 108, 3], bisel(cuero, 0.3))
-        p.caja(e, [x - 14, 100, 14], [28, 3, 4], metal(oro, 0.3))
-        pico(p, e, x, 108, 16, 6, 14, oro, oro, (255, 240, 180))
-        p.caja(e + '_tela', [x - 13, 52, 15.4], [26, 48, 1.2], tela)
-        p.caja(e + '_tela', [x - 13, 44, 15.4], [8, 8, 1.2], tela)
-        p.caja(e + '_tela', [x + 5, 44, 15.4], [8, 8, 1.2], tela)
-        p.a.pos(e, {0: [0, -130, 0], 0.5: ([0, 0, 0], REBOTE), 1.6: [0, 0, 0], 2.0: ([0, -130, 0], CAE)})
-        p.a.scale(e + '_tela', {0: [1, 0, 1], 0.45: [1, 0, 1], 0.7: ([1, 1, 1], REBOTE)})
-        p.a.rot(e + '_tela', {0.7: [0, 0, 0], 0.95: ([14, 0, 5 * sx], SUAVE), 1.2: ([-10, 0, -4 * sx], SUAVE), 1.45: ([12, 0, 4 * sx], SUAVE), 1.7: [0, 0, 0]})
-    p.a.scale('raiz', [2.3, 2.3, 2.3])
+    for k in range(8):
+        h = 'raja%d' % k
+        p.hueso(h, (0, 0, 0), 'raiz', [0, k * 45 + 9, 0], brilla=True)
+        x, z = 0.0, -4.0
+        for j in range(6):
+            largo = 30 / 6
+            nx = 0.0 if j == 5 else r.uniform(-3, 3)
+            g = 3.4 - j * 0.35
+            p.caja(h, [min(x, nx) - g / 2, 0.08, z - largo], [abs(nx - x) + g, 0.6, g], liso(ROJO))
+            p.caja(h, [nx - g / 2, 0.08, z - largo], [g, 0.6, largo], liso(BRASA if j % 2 else ROJO))
+            x, z = nx, z - largo
+        p.a.scale(h, {0: ([0, 0, 0], 'step'), 0.3: ([1, 1, 0.05], 'step'), 0.42: ([1, 1, 1], LINEAL), 1.5: [1, 1, 1], 2.1: ([0, 0, 1], CAE), 2.12: ([0, 0, 0], 'step')})
+    for k in range(6):
+        ang = math.radians(k * 60 + 30)
+        h = 'llama%d' % k
+        x, z = math.cos(ang) * 26, math.sin(ang) * 26
+        p.hueso(h, (x, 0, z), 'raiz', brilla=True)
+        pico(p, h, x, 0, z, 7, 30 + (k % 3) * 8, ROJO, BRASA, FUEGO)
+        p.a.scale(h, {0: ([0, 0, 0], 'step'), T: ([0.7, 0, 0.7], 'step'), T + 0.14: ([1, 1.25, 1], SALE), T + 0.4: ([0.9, 0.9, 0.9], SUAVE), T + 0.7: ([1, 1.1, 1], SUAVE),
+                      T + 1.1: ([0.4, 0, 0.4], CAE), T + 1.12: ([0, 0, 0], 'step')})
+    for n in range(3):
+        h = 'onda%d' % n
+        p.hueso(h, (0, 0, 0), 'raiz', brilla=True)
+        aro(p, h, R, 48, 2 * math.pi * R / 48 + 0.6, 3.5 - n * 0.6, 3.2 - n * 0.6, liso((ROJO, BRASA, ROJO)[n]), 0.3)
+        for k in range(16):
+            ang = math.radians(k * 22.5 + n * 7)
+            x, z = math.cos(ang) * (R + 2), math.sin(ang) * (R + 2)
+            p.caja(h, [x - 2, 0.3, z - 2], [4, 8 - n * 2, 4], liso(FUEGO if k % 2 else BRASA), [0, -math.degrees(ang), 0], [x, 0.3, z])
+        d, tope = n * 0.14, (1.0, 0.8, 0.6)[n]
+        p.a.scale(h, {0: ([0, 0, 0], 'step'), T + d: ([0.04, 1, 0.04], 'step'), T + d + 0.7: ([tope, 1, tope], LINEAL), T + d + 0.95: ([tope * 1.06, 0.1, tope * 1.06], LINEAL),
+                      T + d + 0.97: ([0, 0, 0], 'step')})
+    return p
+
+
+def arma_espada(p, h, x, y, z, largo):
+    acero, filo, oro, cuero = (168, 176, 190), (255, 150, 90), (226, 184, 82), (96, 60, 38)
+    p.caja(h, [x - 2, y, z - 0.7], [4, largo, 1.4], metal(acero, 0.3))
+    p.caja(h, [x - 1, y + largo, z - 0.6], [2, 3, 1.2], liso(acero))
+    p.caja(h, [x - 5, y - 2, z - 1.2], [10, 2, 2.4], metal(oro, 0.3))
+    p.caja(h, [x - 1, y - 9, z - 1], [2, 7, 2], bisel(cuero, 0.3))
+    p.caja(h, [x - 1.6, y - 11.4, z - 1.6], [3.2, 2.6, 3.2], metal(oro, 0.3))
+    p.hueso(h + '_filo', (x, y, z), h, brilla=True)
+    for sx in (-1, 1):
+        p.caja(h + '_filo', [x + sx * 2 - 0.3, y + 1, z - 0.8], [0.6, largo - 1, 1.6], liso(filo))
+
+
+def ares_armas():
+    """Van pegadas a él: cuatro armas al rojo (dos espadas, un hacha y una lanza) salen de él ("aparecer"), giran a su alrededor
+    a 2.2 bloques mientras dura la furia ("ciclo") y se desvanecen ("irse"). Cortan a quien esté a su alcance (Actos.ARMAS_RADIO)."""
+    p = Poder('ares_armas', 0.5)
+    acero, filo, madera = (168, 176, 190), (255, 150, 90), (104, 66, 40)
+    X = 35.0
+    p.hueso('raiz')
+    p.hueso('orbita', (0, 16, 0), 'raiz')
+    nombres = []
+    for k, tipo in enumerate(('espada', 'hacha', 'espada', 'lanza')):
+        g, h = 'giro%d' % k, 'arma%d' % k
+        p.hueso(g, (0, 16, 0), 'orbita', [0, k * 90, 0])
+        p.hueso(h, (X, 16, 0), g)
+        if tipo == 'espada':
+            arma_espada(p, h, X, 8, 0, 26)
+        elif tipo == 'hacha':
+            p.caja(h, [X - 1, -4, -1], [2, 34, 2], bisel(madera, 0.3))
+            p.caja(h, [X - 1.2, 20, -9], [2.4, 12, 8], metal(acero, 0.3))
+            p.caja(h, [X - 1.2, 22, 1], [2.4, 8, 5], metal(acero, 0.3))
+            p.hueso(h + '_filo', (X, 26, -9), h, brilla=True)
+            p.caja(h + '_filo', [X - 1.4, 19, -9.8], [2.8, 14, 0.9], liso(filo))
+        else:
+            p.caja(h, [X - 0.9, -10, -0.9], [1.8, 40, 1.8], bisel(madera, 0.3))
+            p.caja(h, [X - 2.2, 28, -2.2], [4.4, 2, 4.4], metal((226, 184, 82), 0.3))
+            p.hueso(h + '_filo', (X, 30, 0), h, brilla=True)
+            pico(p, h + '_filo', X, 30, 0, 4.4, 12, filo, filo, (255, 240, 200))
+        nombres.append(h)
+    ciclo, irse = p.clip('ciclo', 1.6, loop=True), p.clip('irse', 0.5)
+    G = 1.5
+    p.a.scale('orbita', {0: [0, 0, 0], 0.3: ([1, 1, 1], REBOTE), 0.5: [1, 1, 1]})
+    p.a.rot('orbita', {0: [0, -200, 0], 0.5: ([0, 0, 0], SALE)})
+    ciclo.rot('orbita', {0: [0, 0, 0], 1.6: ([0, 360, 0], LINEAL)})
+    ciclo.pos('orbita', {0: [0, 0, 0], 0.8: ([0, 3, 0], SUAVE), 1.6: ([0, 0, 0], SUAVE)})
+    irse.scale('orbita', {0: [1, 1, 1], 0.45: ([0, 0, 0], CAE), 0.5: [0, 0, 0]})
+    irse.rot('orbita', {0: [0, 0, 0], 0.5: ([0, 160, 0], CAE)})
+    for k, h in enumerate(nombres):
+        for an in (p.a, ciclo, irse):
+            an.scale(h, [G, G, G])
+        # cada arma gira sobre sí misma y se inclina hacia fuera, apuntando
+        p.a.rot(h, [0, 0, -24])
+        ciclo.rot(h, {0: [0, 0, -24], 0.8: ([0, 180, -30], LINEAL), 1.6: ([0, 360, -24], LINEAL)})
+        irse.rot(h, [0, 0, -24])
     return p
 
 
 # ============================================================================================== 13. Hermes: el impulso
 def hermes():
-    """Dos alas doradas enormes le brotan de los tobillos y baten a toda velocidad mientras sale disparado (van con él)."""
-    p = Poder('hermes', 1.3)
-    oro, blanco, crema = (246, 206, 96), (255, 255, 250), (255, 240, 190)
+    """Van pegadas a él: las alas de sus sandalias. Dos alitas blancas y doradas en cada tobillo brotan ("aparecer"), baten
+    rapidísimo mientras dura la prisa ("ciclo") y se pliegan ("irse")."""
+    p = Poder('hermes', 0.2)
+    blanco, crema, oro = (250, 250, 244), (226, 220, 200), (240, 200, 90)
 
-    def pluma_p(face, x, y, w, h):
-        return oro if x in (0, w - 1) else mix(blanco, crema, y / max(1, h - 1))
+    def pluma_h(c2):
+        return lambda f, x, y, w, h: mix(blanco, c2, (x / max(1, w - 1)) ** 1.4)
     p.hueso('raiz')
-    for sx, ala in ((-1, 'ala_d'), (1, 'ala_i')):
-        p.hueso(ala, (sx * 3, 3, 1), 'raiz')
-        for k in range(8):
-            largo = 30 - abs(k - 2) * 3.4
-            x = sx * (3 + k * 3.2)
-            p.caja(ala, [x - 1.6, 3, 0.6], [3.2, largo, 0.8], pluma_p, [0, 0, -sx * (14 + k * 9)], [sx * 3, 3, 1])
-        p.caja(ala, [sx * 3 - 3, 1, 0], [6, 5, 2], metal(oro, 0.3))
-        p.a.rot(ala, {round(t * 0.08, 3): [-20, 0, sx * (26 if t % 2 else -30)] for t in range(17)})
-        p.a.scale(ala, {0: [0, 0, 0], 0.1: ([2.4, 2.4, 2.4], REBOTE), 1.1: [2.4, 2.4, 2.4], 1.3: ([0, 0, 0], CAE)})
+    alas = []
+    for sx in (-1, 1):
+        h = 'ala%s' % ('d' if sx < 0 else 'i')
+        p.hueso(h, (sx * 3.2, 3.5, 1.5), 'raiz')
+        for k, (largo, y, c2) in enumerate(((11, 4.6, oro), (9, 3.2, crema), (7, 1.9, oro), (5, 0.8, crema))):
+            x0 = sx * 3.2 if sx > 0 else -3.2 - largo
+            p.caja(h, [x0, y, 1.2 + k * 0.25], [largo, 1.5, 0.7], pluma_h(c2) if sx > 0 else (lambda f, x, yy, w, hh, c2=c2: mix(c2, blanco, (x / max(1, w - 1)) ** 0.7)))
+        p.caja(h, [sx * 3.2 - 0.8, 0.6, 0.9], [1.6, 5.6, 1.4], metal(oro, 0.3))
+        alas.append((h, sx))
+    ciclo, irse = p.clip('ciclo', 0.3, loop=True), p.clip('irse', 0.4)
+    G = 1.7
+    for h, sx in alas:
+        # (giro en Y: positivo x lado = hacia atrás) baten de atrás hacia delante y arriba
+        p.a.scale(h, {0: [0, 0, 0], 0.16: ([G, G, G], REBOTE), 0.2: [G, G, G]})
+        p.a.rot(h, {0: [0, 60 * sx, 0], 0.2: ([0, 30 * sx, 30 * sx], SALE)})
+        ciclo.scale(h, [G, G, G])
+        ciclo.rot(h, {0: [0, 30 * sx, 30 * sx], 0.15: ([0, 62 * sx, -8 * sx], SUAVE), 0.3: ([0, 30 * sx, 30 * sx], SUAVE)})
+        irse.scale(h, {0: [G, G, G], 0.38: ([0, 0, 0], CAE), 0.4: [0, 0, 0]})
+        irse.rot(h, {0: [0, 30 * sx, 30 * sx], 0.4: ([0, 70 * sx, 0], SUAVE)})
     return p
 
 
-def hermes_aros():
-    """Cinco aros de oro se encienden en fila delante de él, cada uno más grande: la pista por la que sale disparado."""
-    p = Poder('hermes_aros', 1.3)
-    oro, luz = (246, 206, 96), (255, 250, 200)
+def hermes_estela():
+    """Se queda donde arrancó, mirando hacia donde salió: tres aros de viento dorado a 2, 5 y 8 bloques que revientan cuando él
+    los cruza, y rayas de velocidad que se estiran y se adelgazan."""
+    import random
+    p = Poder('hermes_estela', 1.3)
+    r = random.Random(4)
+    oro, luz, blanco = (240, 200, 90), (255, 236, 150), (255, 255, 240)
     p.hueso('raiz')
-    for k in range(5):
-        z, r = -26 - k * 34, 16 + k * 3
-        h = 'aro%d' % k
+    for n, (z, t0) in enumerate(((-32, 0.03), (-80, 0.12), (-128, 0.22))):
+        h = 'aro%d' % n
         p.hueso(h, (0, 16, z), 'raiz', brilla=True)
-        for o, t in (([-r, 16 + r - 2, z - 1], [2 * r, 2, 2]), ([-r, 16 - r, z - 1], [2 * r, 2, 2]), ([-r, 16 - r + 2, z - 1], [2, 2 * r - 4, 2]),
-                     ([r - 2, 16 - r + 2, z - 1], [2, 2 * r - 4, 2])):
-            p.caja(h, o, t, liso(oro if k % 2 else luz), [0, 0, 45], [0, 16, z])
-            p.caja(h, o, t, liso(luz if k % 2 else oro))
-        t0 = 0.04 + k * 0.07
-        p.a.scale(h, {0: [0, 0, 1], t0: [0, 0, 1], t0 + 0.14: ([1.3, 1.3, 1], REBOTE), t0 + 0.5: ([1, 1, 1], SUAVE), t0 + 0.8: ([1.8, 1.8, 1], CAE), t0 + 0.9: [0, 0, 1]})
-        p.a.rot(h, {0: [0, 0, 0], 1.3: [0, 0, 260 * (1 if k % 2 else -1)]})
-    p.a.scale('raiz', [2.2, 2.2, 2.2])
+        for k in range(16):
+            ang = math.radians(k * 22.5)
+            x, y = math.cos(ang) * 13, 16 + math.sin(ang) * 13
+            p.caja(h, [x - 2.4, y - 1, z - 0.7], [4.8, 2, 1.4], liso(luz if k % 2 else oro), [0, 0, math.degrees(ang) + 90], [x, y, z])
+        p.a.scale(h, {0: ([0, 0, 0], 'step'), t0: ([0.3, 0.3, 1], 'step'), t0 + 0.14: ([1.7, 1.7, 1], SALE), t0 + 0.55: ([2.6, 2.6, 1], SUAVE), t0 + 0.9: ([3.0, 3.0, 0], LINEAL),
+                      t0 + 0.92: ([0, 0, 0], 'step')})
+        p.a.rot(h, {t0: [0, 0, 0], t0 + 0.9: ([0, 0, 120 * (1 if n % 2 else -1)], SALE)})
+    for k in range(12):
+        ang = r.uniform(0, 6.283)
+        rad = r.uniform(4, 14)
+        h = 'raya%d' % k
+        x, y = math.cos(ang) * rad, 16 + math.sin(ang) * rad
+        z0 = r.uniform(-4, -40)
+        p.hueso(h, (x, y, z0), 'raiz', brilla=True)
+        largo = r.uniform(50, 100)
+        p.caja(h, [x - 0.6, y - 0.6, z0 - largo], [1.2, 1.2, largo], liso(blanco if k % 3 == 0 else luz))
+        t0 = r.uniform(0.0, 0.12)
+        p.a.scale(h, {0: ([0, 0, 0], 'step'), t0: ([1, 1, 0.05], 'step'), t0 + 0.12: ([1, 1, 1], SALE), t0 + 0.5: ([0.5, 0.5, 1.1], SUAVE), t0 + 0.8: ([0, 0, 1.2], CAE)})
     return p
 
 
 # ============================================================================================== 14. Loki: el trueque
-def loki():
-    """Sobre la víctima aparece una máscara gigante de teatro, verde y oro, que se ríe a carcajadas mientras tres dagas giran a su
-    alrededor."""
-    p = Poder('loki', 1.9, 1024)
-    verde, verde2, oro, negro, luz = (60, 170, 90), (22, 90, 50), (240, 200, 90), (12, 16, 14), (170, 255, 150)
+VERDE, VERDE2, VERDE_LUZ, ORO_L = (60, 200, 110), (20, 110, 60), (170, 255, 190), (236, 196, 84)
 
-    def cara(face, x, y, w, h):
-        if x in (0, w - 1) or y in (0, h - 1):
-            return oro
-        return verde2 if (x * 3 + y * 5) % 13 == 0 else verde
+
+def loki():
+    """En cada uno de los dos sitios: un aro de runas verdes gira en el suelo y tres cintas de ilusión suben en espiral (0-0.45 s);
+    al cambiar (0.45 s: Actos.TRUEQUE_CAMBIA) todo revienta en esquirlas verdes."""
+    import random
+    p = Poder('loki', 2.0)
+    r = random.Random(31)
+    T = 0.45
     p.hueso('raiz')
-    p.hueso('mascara', (0, 78, 0), 'raiz')
-    p.hueso('quijada', (0, 62, 0), 'mascara')
-    p.hueso('ojos', (0, 88, 0), 'mascara', brilla=True)
-    for w, h, y in ((44, 8, 104), (60, 12, 92), (64, 14, 78), (60, 12, 66)):
-        p.caja('mascara', [-w / 2, y, -4], [w, h, 8], cara)
-    for w, h, y in ((52, 8, 54), (36, 8, 46)):
-        p.caja('quijada', [-w / 2, y, -4], [w, h, 8], cara)
-    for cara_z in (-4.8, 4.2):
-        for sx in (-1, 1):
-            # ojos rasgados y cejas pícaras
-            p.caja('ojos', [sx * 14 - 8, 86, cara_z], [16, 6, 0.6], liso(luz), [0, 0, sx * 16], [sx * 14, 89, cara_z])
-            p.caja('mascara', [sx * 14 - 9, 95, cara_z], [18, 3, 0.6], liso(oro), [0, 0, sx * 24], [sx * 14, 96, cara_z])
-        # la sonrisa: negra, de oreja a oreja, con dientes
-        p.caja('mascara', [-22, 62, cara_z], [44, 6, 0.6], liso(negro))
-        p.caja('quijada', [-20, 56, cara_z], [40, 6, 0.6], liso(negro))
-        for k in range(6):
-            p.caja('mascara', [-19 + k * 6.6, 62, cara_z - 0.1 if cara_z < 0 else cara_z + 0.1], [4.6, 3.4, 0.6], liso((240, 240, 220)))
-    p.hueso('dagas', (0, 78, 0), 'raiz')
-    for k in range(3):
-        ang = 120 * k
-        x, z = math.cos(math.radians(ang)) * 56, math.sin(math.radians(ang)) * 56
-        d = 'daga%d' % k
-        p.hueso(d, (x, 78, z), 'dagas')
-        p.caja(d, [x - 2, 62, z - 0.8], [4, 22, 1.6], lambda f, xx, yy, ww, hh: (236, 240, 246) if xx != ww // 2 else (130, 136, 150))
-        p.caja(d, [x - 5, 84, z - 1.2], [10, 2.4, 2.4], metal(oro, 0.3))
-        p.caja(d, [x - 1.4, 86, z - 1.4], [2.8, 9, 2.8], bisel(verde2, 0.3))
-        p.a.rot(d, {0: [0, 0, 0], 1.9: [0, 0, 720]})
+    p.hueso('aro', (0, 0, 0), 'raiz', brilla=True)
+    aro(p, 'aro', 18, 20, 2 * math.pi * 18 / 20 + 0.4, 0.5, 1.6, liso(VERDE_LUZ), 0.1)
+    aro(p, 'aro', 12, 14, 2 * math.pi * 12 / 14 * 0.5, 0.5, 1.0, liso(VERDE), 0.1)
+    for k in range(6):
+        ang = math.radians(k * 60 + 30)
+        x, z = math.cos(ang) * 15, math.sin(ang) * 15
+        w, largo = ((0.8, 3), (2.2, 0.8), (1.5, 1.5))[k % 3]
+        p.caja('aro', [x - w / 2, 0.1, z - largo / 2], [w, 0.5, largo], liso(ORO_L), [0, -math.degrees(ang) + 90, 0], [x, 0.1, z])
+    for n in range(3):
+        h = 'cinta%d' % n
+        p.hueso(h, (0, 0, 0), 'raiz', [0, n * 120, 0], brilla=True)
+        for j in range(14):
+            ang = math.radians(j * 34)
+            rad = 13 - j * 0.3
+            x, z, y = math.cos(ang) * rad, math.sin(ang) * rad, 2 + j * 2.9
+            p.caja(h, [x - 1.6, y, z - 0.5], [3.2, 2.4, 1.0], liso((VERDE, VERDE_LUZ, ORO_L)[(j + n) % 3]), [0, -math.degrees(ang) + 90, 0], [x, y, z])
+        p.a.scale(h, {0: [1, 0, 1], 0.05: [1, 0, 1], T - 0.05: ([1, 1, 1], SALE), T + 0.12: ([2.4, 1.15, 2.4], SALE), T + 0.3: ([3.0, 0.2, 3.0], LINEAL), T + 0.32: ([0, 0, 0], 'step')})
+        p.a.rot(h, {0: [0, n * 120, 0], T: ([0, n * 120 + 400, 0], CAE), T + 0.3: ([0, n * 120 + 520, 0], SALE)})
+    for k in range(12):
+        ang = math.radians(k * 30 + r.uniform(-10, 10))
+        h = 'esquirla%d' % k
+        y0 = r.uniform(6, 30)
+        t = r.uniform(2, 4)
+        p.hueso(h, (0, y0, 0), 'raiz', brilla=(k % 2 == 0))
+        p.caja(h, [-t / 2, y0 - t, -t * 0.35], [t, t * 2, t * 0.7], bisel((VERDE, VERDE2, VERDE_LUZ)[k % 3], 0.3), [0, 0, 45], [0, y0, 0])
+        lejos, sube = r.uniform(22, 44), r.uniform(4, 22)
+        p.a.scale(h, {0: ([0, 0, 0], 'step'), T: ([1, 1, 1], 'step'), T + 0.4: [1, 1, 1], T + 0.62: [0, 0, 0]})
+        p.a.pos(h, {T: [0, 0, 0], T + 0.25: ([math.cos(ang) * lejos * 0.7, sube, math.sin(ang) * lejos * 0.7], SALE),
+                    T + 0.6: ([math.cos(ang) * lejos, sube - 14, math.sin(ang) * lejos], CAE)})
+        p.a.rot(h, {T: [0, 0, 0], T + 0.6: ([r.uniform(200, 500), r.uniform(-200, 200), 200], LINEAL)})
     a = p.a
-    a.scale('raiz', [2.2, 2.2, 2.2])
-    a.scale('mascara', {0: [0, 0, 0], 0.3: ([1.15, 1.15, 1.15], REBOTE), 0.45: [1, 1, 1], 1.55: [1, 1, 1], 1.9: ([0, 0, 0], CAE)})
-    a.rot('mascara', {0: [0, 180, -20], 0.3: ([0, 0, 0], SALE), 0.6: ([0, 0, 8], SUAVE), 0.8: ([0, 0, -8], SUAVE), 1.0: ([0, 0, 8], SUAVE), 1.2: ([0, 0, -8], SUAVE),
-                      1.4: ([0, 0, 0], SUAVE), 1.9: [0, -180, 20]})
-    a.pos('quijada', {round(0.4 + t * 0.1, 2): [0, -9 if t % 2 else 0, 0] for t in range(12)})
-    a.rot('dagas', {0: [0, 0, 0], 1.9: [0, -500, 0]})
-    a.scale('dagas', {0: [0, 0, 0], 0.3: [0, 0, 0], 0.5: ([1, 1, 1], REBOTE), 1.5: [1, 1, 1], 1.8: ([0.2, 1, 0.2], CAE), 1.9: [0, 0, 0]})
+    a.scale('aro', {0: [0, 0, 0], 0.15: ([1, 1, 1], REBOTE), T - 0.02: [1, 1, 1], T + 0.1: ([1.9, 1, 1.9], SALE), 1.0: ([1.5, 1, 1.5], SUAVE), 1.5: ([0, 0, 0], CAE)})
+    a.rot('aro', {0: [0, 0, 0], T: ([0, 300, 0], CAE), 1.5: ([0, 520, 0], SALE)})
     return p
 
 
-def loki_aro():
-    """Donde él estaba queda un círculo de runas verdes girando en el suelo, con humo de espejo."""
-    p = Poder('loki_aro', 1.9)
-    verde, luz, oro = (60, 170, 90), (170, 255, 150), (240, 200, 90)
+def loki_mascara():
+    """La máscara de Loki (yelmo dorado de cuernos largos, cara verde con la sonrisa encendida) aparece de golpe sobre el burlado,
+    se sacude de risa un segundo y medio y se deshace girando. Lleva la cara por los dos lados."""
+    p = Poder('loki_mascara', 2.2)
+    oro, oro2, negro = ORO_L, (160, 116, 36), (16, 30, 22)
+    CY = 56.0
     p.hueso('raiz')
-    p.hueso('circulo', (0, 1, 0), 'raiz', brilla=True)
-    for k in range(16):
-        ang = math.radians(k * 22.5)
-        x, z = math.cos(ang) * 34, math.sin(ang) * 34
-        p.caja('circulo', [x - 4, 0.6, z - 1.5], [8, 1.2, 3], liso(luz if k % 2 else verde), [0, -math.degrees(ang) + 90, 0], [x, 1, z])
-    for k in range(8):
-        ang = math.radians(k * 45 + 10)
-        x, z = math.cos(ang) * 22, math.sin(ang) * 22
-        r = 'runa%d' % k
-        p.hueso(r, (x, 0, z), 'raiz', brilla=True)
-        p.caja(r, [x - 2.5, 2, z - 0.8], [5, 9, 1.6], liso(oro if k % 2 else luz), [0, -math.degrees(ang) + 90, 0], [x, 2, z])
-        p.a.pos(r, {0: [0, -14, 0], 0.2 + k * 0.04: [0, -14, 0], 0.5 + k * 0.04: ([0, 10, 0], REBOTE), 1.3: ([0, 26, 0], SUAVE), 1.7: ([0, 60, 0], CAE)})
-        p.a.scale(r, {0: [1, 1, 1], 1.3: [1, 1, 1], 1.7: [0, 0, 0]})
+    p.hueso('cara', (0, CY, 0), 'raiz')
+    p.caja('cara', [-9, CY - 10, -5], [18, 20, 10], lambda f, x, y, w, h: VERDE2 if (x + y * 2) % 7 == 0 else VERDE)
+    p.caja('cara', [-10, CY + 6, -6], [20, 7, 12], metal(oro, 0.3))
+    p.caja('cara', [-1.5, CY - 4, -6.4], [3, 12, 12.8], metal(oro, 0.3))
+    p.caja('cara', [-6, CY - 13, -4], [12, 4, 8], lambda f, x, y, w, h: VERDE2)
+    for sx in (-1, 1):
+        # los cuernos: tres tramos que se curvan hacia arriba y hacia fuera
+        p.caja('cara', [sx * 9 - 2.5, CY + 9, -2.5], [5, 10, 5], metal(oro, 0.3), [0, 0, -sx * 24], [sx * 9, CY + 9, 0])
+        p.caja('cara', [sx * 15 - 2, CY + 17, -2], [4, 12, 4], metal(oro, 0.3), [0, 0, -sx * 8], [sx * 15, CY + 17, 0])
+        p.caja('cara', [sx * 16.5 - 1.3, CY + 28, -1.3], [2.6, 10, 2.6], metal(oro2, 0.3), [0, 0, sx * 10], [sx * 16.5, CY + 28, 0])
+    p.hueso('risa', (0, CY, 0), 'cara', brilla=True)
+    for z in (-5.5, 4.9):
+        for sx in (-1, 1):
+            # ojos rasgados y la sonrisa que sube a los lados
+            p.caja('risa', [sx * 5 - 2.5, CY + 1, z], [5, 2.2, 0.6], liso(VERDE_LUZ), [0, 0, sx * 14], [sx * 5, CY + 2, z + 0.3])
+            p.caja('risa', [sx * 6 - 1.2, CY - 5, z], [2.4, 2.4, 0.6], liso(VERDE_LUZ))
+        p.caja('risa', [-5, CY - 7, z], [10, 2, 0.6], liso(VERDE_LUZ))
+        for k in range(4):
+            p.caja('risa', [-4.4 + k * 2.5, CY - 7.2, z - 0.1 if z < 0 else z + 0.1], [0.7, 2.4, 0.6], liso(negro))
     a = p.a
-    a.scale('raiz', [2.0, 2.0, 2.0])
-    a.rot('circulo', {0: [0, 0, 0], 1.9: [0, 420, 0]})
-    a.scale('circulo', {0: [0, 1, 0], 0.25: ([1, 1, 1], REBOTE), 1.5: [1, 1, 1], 1.9: ([1.6, 0, 1.6], CAE)})
+    G = 1.7
+    a.scale('cara', {0: [0, 0, 0], 0.16: ([G, G, G], REBOTE), 1.6: [G, G, G], 2.1: ([0, 0, 0], CAE)})
+    risa = {0: [0, 0, 0]}
+    t, k = 0.2, 0
+    while t < 1.55:
+        risa[round(t, 3)] = [(-6 if k % 2 else 5), 0, (8 if k % 2 else -8)]
+        t += 0.075
+        k += 1
+    risa[1.6] = [0, 0, 0]
+    risa[2.1] = ([0, 540, 0], CAE)
+    a.rot('cara', risa)
+    sube = {0: [0, -10, 0], 0.16: ([0, 0, 0], SALE)}
+    t, k = 0.2, 0
+    while t < 1.55:
+        sube[round(t, 3)] = [0, 3 if k % 2 else -2, 0]
+        t += 0.15
+        k += 1
+    sube[2.1] = ([0, 18, 0], SALE)
+    a.pos('cara', sube)
+    a.scale('risa', {0: [1, 1, 1], 0.2: [1, 1, 1], 0.5: ([1.2, 1.3, 1], SUAVE), 0.8: ([1, 1, 1], SUAVE), 1.1: ([1.2, 1.3, 1], SUAVE), 1.4: ([1, 1, 1], SUAVE)})
     return p
 
 
 # ============================================================================================== 15. Hela: la cosecha
 def hela():
-    """Una guadaña de hueso colosal siega un círculo completo a su alrededor, y las calaveras de los segados suben del suelo y son
-    arrastradas hacia ella."""
-    p = Poder('hela', 1.9, 1024)
-    hueso_c, hueso2, filo, luz, negro = (226, 220, 200), (150, 142, 122), (200, 236, 226), (150, 255, 226), (20, 26, 26)
+    """Un aro pálido marca hasta dónde llega (5 bloques a tamaño 1). La guadaña de Hela sale del suelo apuntando al frente
+    (0-0.4 s) y da una vuelta completa a su alrededor (0.4-1.1 s: del frente hacia su derecha; el mismo giro de Actos.cosecha)
+    dejando su estela; sigue un poco más y se deshace."""
+    p = Poder('hela', 2.0, 1024)
+    hueso_c, hueso2, acero, acero2, luz, blanco = (214, 206, 184), (150, 142, 120), (70, 80, 92), (36, 42, 52), (140, 240, 216), (236, 255, 250)
+    R, T0, T1 = 80.0, 0.4, 1.1
     p.hueso('raiz')
-    p.hueso('giro', (0, 0, 0), 'raiz')
-    p.hueso('guadana', (0, 22, 0), 'giro')
-    p.hueso('filo', (0, 22, -84), 'guadana', brilla=True)
-    # el mango: una columna de vértebras tendida hacia delante; la hoja curva al final, hacia la izquierda
-    for k in range(10):
-        z = -8 - k * 8
-        p.caja('guadana', [-2.5, 19.5, z - 6], [5, 5, 6], bisel(hueso_c if k % 2 else hueso2, 0.3))
-        p.caja('guadana', [-4, 20.5, z - 4.5], [8, 3, 3], liso(hueso2))
-    for k, (x, z, w, d) in enumerate(((0, -92, 16, 9), (-14, -96, 16, 8), (-28, -95, 15, 7), (-41, -90, 14, 6), (-52, -82, 12, 5), (-60, -72, 9, 4))):
-        p.caja('guadana', [x - w, 20, z], [w, 4, d], bisel(filo, 0.3), [0, k * 9, 0], [x, 22, z + d / 2])
-        p.caja('filo', [x - w, 21.4, z - 1.2], [w, 1.2, 1.6], liso(luz), [0, k * 9, 0], [x, 22, z + d / 2])
-    p.caja('guadana', [-5, 17, -96], [10, 10, 10], bisel(hueso2, 0.3))
-    for k in range(8):
-        ang = math.radians(k * 45 + 20)
-        x, z = math.cos(ang) * 66, math.sin(ang) * 66
-        c = 'calavera%d' % k
-        p.hueso(c, (x, 10, z), 'raiz', [0, -math.degrees(ang) - 90, 0])
-        p.caja(c, [x - 6, 6, z - 6], [12, 10, 12], bisel(hueso_c, 0.2))
-        p.caja(c, [x - 4, 2, z - 5], [8, 4, 9], bisel(hueso2, 0.2))
-        p.hueso(c + '_ojos', (x, 10, z), c, brilla=True)
-        for sx in (-1, 1):
-            p.caja(c + '_ojos', [x + sx * 2.8 - 1.6, 9, z - 6.4], [3.2, 3.2, 0.8], liso(luz))
-        p.caja(c, [x - 1, 6.5, z - 6.3], [2, 2.4, 0.6], liso(negro))
-        t0 = 0.25 + k * 0.1
-        p.a.pos(c, {0: [0, -30, 0], t0: [0, -30, 0], t0 + 0.25: ([0, 18, 0], REBOTE), 1.3: ([0, 26, 0], SUAVE),
-                    1.75: ([-x * 0.9, 8, z * 0.9], CAE)})
-        p.a.scale(c, {0: [1, 1, 1], 1.3: [1, 1, 1], 1.75: ([0.2, 0.2, 0.2], CAE), 1.85: [0, 0, 0]})
+    p.hueso('marca', (0, 0, 0), 'raiz', brilla=True)
+    for k in range(40):
+        if k % 4 == 3:
+            continue
+        ang = 9.0 * k
+        ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+        p.caja('marca', [ca * R - 0.8, 0.1, sa * R - 5.5], [1.6, 0.5, 11], liso(luz), [0, -ang, 0], [ca * R, 0.1, sa * R])
+    p.hueso('guadana', (0, 0, 0), 'raiz')
+    # el mango: del centro hacia el frente (-z), a la altura del pecho
+    Y = 20.0
+    p.caja('guadana', [-1.5, Y - 1.5, -R + 4], [3, 3, R - 10], lambda f, x, y, w, h: hueso2 if (y // 4 if f in ('top', 'bottom') else x // 4) % 2 else hueso_c)
+    p.caja('guadana', [-2.5, Y - 2.5, -R + 2], [5, 5, 5], metal(acero, 0.3))
+    # la hoja: sale de la punta hacia su derecha (-x: hacia donde gira) y se curva hacia dentro
+    p.hueso('filo', (0, Y, -R), 'guadana', brilla=True)
+    tramos = ((0, 0, 19, 16), (-18, 4, 18, 14), (-35, 11, 16, 11), (-49, 21, 14, 8), (-59, 33, 11, 5))
+    for k, (x, dz, w, alto) in enumerate(tramos):
+        ang = (0, 14, 28, 44, 60)[k]
+        piv = [x, Y, -R + 4 + dz]
+        p.caja('guadana', [x - w, Y - alto / 2, -R + 3 + dz], [w + 1, alto, 2], metal(acero if k % 2 == 0 else acero2, 0.35), [0, ang, 0], piv)
+        p.caja('filo', [x - w, Y - alto / 2 - 0.6, -R + 2.4 + dz], [w + 1, 1.4, 1.2], liso(luz if k % 2 else blanco), [0, ang, 0], piv)
+    # la estela: el arco que deja la hoja detrás (del lado contrario a donde va)
+    p.hueso('estela', (0, 0, 0), 'guadana', brilla=True)
+    for k in range(12):
+        ang = math.radians(-90 + 6 + k * 6.5)   # desde el frente (-z) hacia su izquierda (+x): por donde ya pasó
+        x, z = math.cos(ang) * (R - 3), math.sin(ang) * (R - 3)
+        g = 3.2 - k * 0.24
+        p.caja('estela', [x - 0.6, Y - g / 2, z - 4.8], [1.2, g, 9.6], liso(blanco if k < 3 else luz), [0, -math.degrees(ang), 0], [x, Y, z])
     a = p.a
-    a.scale('raiz', [2.3, 2.3, 2.3])
-    a.rot('giro', {0: [0, 60, 0], 0.2: ([0, 80, 0], SALE), 0.75: ([0, -330, 0], 'easeInOutQuad'), 1.3: ([0, -420, 0], SALE), 1.9: [0, -440, 0]})
-    a.scale('guadana', {0: [0, 0, 0], 0.18: ([1, 1, 1], REBOTE), 1.4: [1, 1, 1], 1.8: ([0, 0, 0], CAE)})
-    a.rot('guadana', {0: [0, 0, -20], 0.2: [0, 0, 0], 1.3: [0, 0, 0], 1.8: [0, 0, 60]})
-    a.scale('filo', {0: [1, 1, 1], 0.2: [1, 1, 1], 0.5: ([1.05, 2.4, 1.05], SALE), 1.2: [1, 1, 1]})
+    a.scale('marca', {0: [0.3, 1, 0.3], 0.3: ([1, 1, 1], SALE), 1.2: [1, 1, 1], 1.7: ([1.08, 1, 1.08], SUAVE), 1.72: ([0, 0, 0], 'step')})
+    a.rot('marca', {0: [0, 0, 0], 2.0: ([0, -60, 0], LINEAL)})
+    a.pos('guadana', {0: [0, -44, 0], 0.3: ([0, 0, 0], REBOTE), 2.0: [0, 0, 0]})
+    a.scale('guadana', {0: [0.4, 0.4, 0.4], 0.3: ([1, 1, 1], REBOTE), 1.35: [1, 1, 1], 1.7: ([0, 0, 0], CAE)})
+    # toma vuelo hacia atrás, da la vuelta entera a paso parejo y sigue frenando
+    a.rot('guadana', {0: [0, -10, 0], 0.3: ([0, -34, 0], SUAVE), T0: ([0, 0, 0], CAE), T1: ([0, 360, 0], LINEAL), 1.7: ([0, 440, 0], SALE)})
+    a.scale('estela', {0: ([0, 0, 0], 'step'), T0: ([1, 0.2, 1], 'step'), T0 + 0.12: ([1, 1.6, 1], SALE), T1: [1, 1.3, 1], 1.4: ([1, 0, 1], CAE), 1.42: ([0, 0, 0], 'step')})
+    a.scale('filo', {0: [1, 1, 1], T0: [1, 1.6, 1], T1: [1, 1.6, 1], 1.4: [1, 1, 1]})
     return p
 
 
@@ -1621,7 +1776,8 @@ def aevum():
     return p
 
 
-PODERES = [poseidon, thor, anubis, quetzalcoatl, quetzal_rafaga, lithara, lithara_pua, zeus, zeus_rayo, hades, odin, ra, nivara, nivara_hielo, atenea, ares, hermes, hermes_aros, loki, loki_aro, hela,
+PODERES = [poseidon, thor, anubis, quetzalcoatl, quetzal_rafaga, quetzal_dardos, lithara, lithara_pua, zeus, zeus_rayo, hades, odin, ra, nivara, nivara_hielo, atenea, ares, ares_armas, hermes, hermes_estela, loki,
+           loki_mascara, hela,
            morvek, zumbra, oor, resonna, aevum]
 
 
@@ -1722,45 +1878,48 @@ def gesto_nivara(a):
 
 
 def gesto_atenea(a):
-    """Planta el brazo del escudo al frente y alza la lanza con el otro."""
-    a.rot('left_arm', {0: [0, 0, 0], 0.28: ([-96, 0, 24], SALE), 1.5: [-96, 0, 24], 1.85: ([0, 0, 0], SUAVE)})
-    a.rot('right_arm', {0: [0, 0, 0], 0.3: ([-170, 0, 20], REBOTE), 0.5: [-170, 0, 20], 0.62: ([-110, 0, 0], CAE), 1.5: [-110, 0, 0], 1.85: ([0, 0, 0], SUAVE)})
-    a.rot('body', {0: [0, 0, 0], 0.3: [-6, 0, 0], 0.62: ([10, 0, 0], CAE), 1.5: [8, 0, 0], 1.85: [0, 0, 0]})
+    """Alza el brazo del escudo llamando a la égida y lo baja de golpe cuando se clava (0.5 s); se queda plantada, firme."""
+    a.rot('left_arm', {0: [0, 0, 0], 0.25: ([-170, 0, -14], SALE), 0.42: [-174, 0, -12], 0.52: ([-80, 0, -6], CAE), 1.6: [-78, 0, -6], 2.2: ([0, 0, 0], SUAVE)})
+    a.rot('right_arm', {0: [0, 0, 0], 0.3: ([20, 0, 16], SUAVE), 0.52: ([-30, 0, 20], CAE), 1.6: [-26, 0, 18], 2.2: ([0, 0, 0], SUAVE)})
+    a.rot('body', {0: [0, 0, 0], 0.25: [-8, 0, 0], 0.52: ([12, 0, 0], CAE), 1.6: [8, 0, 0], 2.2: [0, 0, 0]})
+    a.rot('head', {0: [0, 0, 0], 0.25: [-22, 0, 0], 0.52: ([6, 0, 0], CAE), 2.2: [0, 0, 0]})
 
 
 def gesto_ares(a):
-    """Saca el pecho con los puños en alto y ruge; luego los descarga hacia delante."""
-    for brazo, s in (('right_arm', 1), ('left_arm', -1)):
-        a.rot(brazo, {0: [0, 0, 0], 0.2: ([-150, 0, 46 * s], REBOTE), 0.9: [-146, 0, 50 * s], 1.05: ([-60, 0, 20 * s], CAE), 1.5: [-56, 0, 20 * s],
-                      1.8: ([0, 0, 0], SUAVE)})
-    a.rot('body', {0: [0, 0, 0], 0.2: ([-18, 0, 0], SALE), 0.9: [-16, 0, 0], 1.05: ([20, 0, 0], CAE), 1.5: [16, 0, 0], 1.8: [0, 0, 0]})
-    a.rot('head', {0: [0, 0, 0], 0.2: [-30, 0, 0], 0.9: [-26, 0, 0], 1.05: [8, 0, 0], 1.8: [0, 0, 0]})
+    """Levanta la pierna y pisa (0.3 s), y ruge abriendo los brazos con el pecho fuera (0.4 s)."""
+    a.rot('right_leg', {0: [0, 0, 0], 0.18: ([-50, 0, 0], SALE), 0.3: ([6, 0, 0], CAE), 0.5: [0, 0, 0]})
+    for brazo, s_ in (('right_arm', 1), ('left_arm', -1)):
+        a.rot(brazo, {0: [0, 0, 0], 0.2: ([-40, 0, 10 * s_], SUAVE), 0.4: ([30, 0, 70 * s_], REBOTE), 1.3: ([24, 0, 62 * s_], SUAVE), 2.0: ([0, 0, 0], SUAVE)})
+    a.rot('body', {0: [0, 0, 0], 0.2: ([14, 0, 0], SUAVE), 0.4: ([-16, 0, 0], REBOTE), 1.3: [-12, 0, 0], 2.0: [0, 0, 0]})
+    a.rot('head', {0: [0, 0, 0], 0.2: [10, 0, 0], 0.4: ([-30, 0, 0], REBOTE), 0.6: [-26, 0, 6], 0.8: [-28, 0, -6], 1.0: [-26, 0, 5], 1.3: [-24, 0, 0], 2.0: [0, 0, 0]})
 
 
 def gesto_hermes(a):
-    """Se lanza de cabeza: el cuerpo tendido hacia delante y los brazos atrás."""
-    a.rot('body', {0: [0, 0, 0], 0.12: ([46, 0, 0], SALE), 0.9: [42, 0, 0], 1.15: ([0, 0, 0], SUAVE)})
-    a.rot('head', {0: [0, 0, 0], 0.12: [-40, 0, 0], 0.9: [-36, 0, 0], 1.15: [0, 0, 0]})
-    for brazo, s in (('right_arm', 1), ('left_arm', -1)):
-        a.rot(brazo, {0: [0, 0, 0], 0.12: ([70, 0, 20 * s], SALE), 0.9: [66, 0, 20 * s], 1.15: ([0, 0, 0], SUAVE)})
-    a.rot('right_leg', {0: [0, 0, 0], 0.12: [40, 0, 0], 0.9: [36, 0, 0], 1.15: [0, 0, 0]})
-    a.rot('left_leg', {0: [0, 0, 0], 0.12: [10, 0, 0], 0.9: [14, 0, 0], 1.15: [0, 0, 0]})
+    """Se lanza: el cuerpo hacia delante, un brazo al frente y el otro atrás, las piernas en zancada."""
+    a.rot('body', {0: [0, 0, 0], 0.08: ([34, 0, 0], SALE), 0.5: [28, 0, 0], 0.8: ([0, 0, 0], SUAVE)})
+    a.rot('right_arm', {0: [0, 0, 0], 0.08: ([-110, 0, 0], SALE), 0.5: [-100, 0, 0], 0.8: ([0, 0, 0], SUAVE)})
+    a.rot('left_arm', {0: [0, 0, 0], 0.08: ([70, 0, -10], SALE), 0.5: [60, 0, -10], 0.8: ([0, 0, 0], SUAVE)})
+    a.rot('right_leg', {0: [0, 0, 0], 0.08: ([50, 0, 0], SALE), 0.3: ([-40, 0, 0], SUAVE), 0.55: ([36, 0, 0], SUAVE), 0.8: [0, 0, 0]})
+    a.rot('left_leg', {0: [0, 0, 0], 0.08: ([-50, 0, 0], SALE), 0.3: ([40, 0, 0], SUAVE), 0.55: ([-36, 0, 0], SUAVE), 0.8: [0, 0, 0]})
+    a.rot('head', {0: [0, 0, 0], 0.08: [-24, 0, 0], 0.5: [-20, 0, 0], 0.8: [0, 0, 0]})
 
 
 def gesto_loki(a):
-    """Una reverencia burlona con un brazo abierto y un chasquido de dedos en alto."""
-    a.rot('right_arm', {0: [0, 0, 0], 0.25: ([-160, 0, 30], REBOTE), 0.4: [-150, 0, 20], 0.48: ([-164, 0, 34], SALE), 1.2: [-160, 0, 30], 1.6: ([0, 0, 0], SUAVE)})
-    a.rot('left_arm', {0: [0, 0, 0], 0.3: ([-30, 0, -70], SALE), 1.2: [-30, 0, -70], 1.6: ([0, 0, 0], SUAVE)})
-    a.rot('body', {0: [0, 0, 0], 0.6: ([0, 0, 0], SUAVE), 0.85: ([28, 0, 0], SUAVE), 1.2: [26, 0, 0], 1.6: [0, 0, 0]})
-    a.rot('head', {0: [0, 0, 0], 0.3: [0, 0, 14], 0.85: [-20, 0, 14], 1.6: [0, 0, 0]})
+    """Señala al burlado, levanta la otra mano y chasquea los dedos (0.45 s); después hace una reverencia de burla."""
+    a.rot('left_arm', {0: [0, 0, 0], 0.15: ([-90, 0, 0], SALE), 0.6: [-90, 0, 0], 0.9: ([0, 0, 0], SUAVE)})
+    a.rot('right_arm', {0: [0, 0, 0], 0.3: ([-150, 0, 26], SALE), 0.42: [-156, 0, 22], 0.47: ([-140, 0, 34], 'step'), 0.7: [-140, 0, 34], 0.95: ([-40, 30, 0], SUAVE), 1.2: [-40, 30, 0],
+                        1.4: ([0, 0, 0], SUAVE)})
+    a.rot('body', {0: [0, 0, 0], 0.7: [0, 0, 0], 0.95: ([30, 0, 0], SUAVE), 1.2: [28, 0, 0], 1.4: ([0, 0, 0], SUAVE)})
+    a.rot('head', {0: [0, 0, 0], 0.3: [-6, 0, 8], 0.7: [-6, 0, 8], 0.95: ([-20, 0, 0], SUAVE), 1.4: [0, 0, 0]})
 
 
 def gesto_hela(a):
-    """Lleva los dos brazos a un lado y siega con todo el cuerpo hacia el otro."""
-    a.rot('right_arm', {0: [0, 0, 0], 0.2: ([-80, 50, 30], SALE), 0.75: ([-90, -70, -20], 'easeInOutQuad'), 1.3: [-84, -60, -16], 1.7: ([0, 0, 0], SUAVE)})
-    a.rot('left_arm', {0: [0, 0, 0], 0.2: ([-70, 60, 0], SALE), 0.75: ([-80, -50, -30], 'easeInOutQuad'), 1.3: [-76, -44, -26], 1.7: ([0, 0, 0], SUAVE)})
-    a.rot('body', {0: [0, 0, 0], 0.2: ([0, 30, 0], SALE), 0.75: ([8, -40, 0], 'easeInOutQuad'), 1.3: [6, -34, 0], 1.7: [0, 0, 0]})
-    a.rot('head', {0: [0, 0, 0], 0.75: [10, 0, 0], 1.7: [0, 0, 0]})
+    """Recoge los dos brazos a un lado tomando vuelo y los barre en redondo con la guadaña (0.4-1.1 s), girando el cuerpo."""
+    for brazo, s_ in (('right_arm', 1), ('left_arm', -1)):
+        a.rot(brazo, {0: [0, 0, 0], 0.3: ([-70, 50, 10 * s_], SUAVE), 0.4: [-74, 56, 10 * s_], 0.75: ([-90, -40, 0], LINEAL), 1.1: ([-70, -80, 0], LINEAL), 1.4: [-60, -60, 0],
+                      1.8: ([0, 0, 0], SUAVE)})
+    a.rot('body', {0: [0, 0, 0], 0.3: ([0, 36, 0], SUAVE), 0.4: [0, 40, 0], 1.1: ([0, -50, 0], LINEAL), 1.4: [0, -40, 0], 1.8: ([0, 0, 0], SUAVE)})
+    a.rot('head', {0: [0, 0, 0], 0.4: [6, 0, 0], 1.1: [-8, 0, 0], 1.8: [0, 0, 0]})
 
 
 def gesto_morvek(a):
@@ -1804,8 +1963,8 @@ def gesto_aevum(a):
 
 GESTOS = {'poseidon': (gesto_poseidon, 2.4), 'thor': (gesto_thor, 2.4), 'anubis': (gesto_anubis, 3.4), 'quetzalcoatl': (gesto_quetzalcoatl, 1.3),
           'lithara': (gesto_lithara, 1.6), 'zeus': (gesto_zeus, 5.1), 'hades': (gesto_hades, 1.6), 'odin': (gesto_odin, 3.2), 'ra': (gesto_ra, 3.2),
-          'nivara': (gesto_nivara, 3.5), 'atenea': (gesto_atenea, 1.85), 'ares': (gesto_ares, 1.8), 'hermes': (gesto_hermes, 1.15),
-          'loki': (gesto_loki, 1.6), 'hela': (gesto_hela, 1.7), 'morvek': (gesto_morvek, 1.85), 'zumbra': (gesto_zumbra, 1.8), 'oor': (gesto_oor, 1.9),
+          'nivara': (gesto_nivara, 3.5), 'atenea': (gesto_atenea, 2.2), 'ares': (gesto_ares, 2.0), 'hermes': (gesto_hermes, 0.8),
+          'loki': (gesto_loki, 1.4), 'hela': (gesto_hela, 1.8), 'morvek': (gesto_morvek, 1.85), 'zumbra': (gesto_zumbra, 1.8), 'oor': (gesto_oor, 1.9),
           'resonna': (gesto_resonna, 1.85), 'aevum': (gesto_aevum, 1.5)}
 
 

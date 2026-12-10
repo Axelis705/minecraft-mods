@@ -595,17 +595,50 @@ def guardar(x, ruta):
 # Los poderes rehechos "a tiempo" (poder/Actos.java) ya no usan un sonido fabricado: Actos toca, en cada momento de la obra,
 # grabaciones de verdad (por ahora las del propio juego). Tampoco la interfaz: a Axelis los fabricados le sonaban "a IA".
 A_TIEMPO = {'poseidon', 'thor', 'anubis', 'quetzalcoatl', 'lithara'}
-# sonido de la interfaz -> (sonido del juego, volumen, tono)
+# Grabaciones libres (CC0, dominio público) de Kenney (www.kenney.nl), bajadas de GitHub el 10-dic-2026:
+#   Calinou/kenney-interface-sounds, Boyquotes/kenney-impact-sounds-for-godot, .../kenney-rpg-audio-for-godot y
+#   .../kenney-sci-fi-sounds-for-godot. No piden crédito. Aquí se pasan a mono (para que suenen "en su sitio" en el mundo) y quedan
+#   en sounds/k/<grupo>_<n>.ogg; cada grupo es un sonido "divine_pacts:k.<grupo>" que elige una de sus variantes al azar.
+#   Si la carpeta de origen no está (otra sesión), se usan los .ogg que ya están guardados en el mod.
+KENNEY_DIR = '/home/claude/sonidos_libres'
+KENNEY = ['impact_bell_heavy', 'impact_glass_heavy', 'impact_glass_medium', 'impact_metal_heavy', 'impact_metal_medium', 'impact_mining', 'impact_plate_heavy',
+          'impact_punch_heavy', 'impact_soft_heavy', 'impact_wood_heavy',
+          'click', 'select', 'switch', 'tick', 'open', 'close', 'confirmation', 'error', 'maximize', 'minimize', 'bong', 'question', 'drop', 'toggle',
+          'draw_knife', 'metal_latch', 'metal_click', 'cloth', 'book_open', 'book_flip', 'chop', 'knife_slice', 'metal_pot',
+          'force_field', 'explosion_crunch', 'low_frequency_explosion', 'thruster_fire', 'laser_large', 'space_engine_low', 'space_engine_large', 'slime',
+          'engine_circular']
+# sonido de la interfaz -> (grabación, volumen, tono)
 INTERFAZ_REAL = {
-    'abrir': ('minecraft:block.enchantment_table.use', 0.8, 1.0),
-    'pasar': ('minecraft:item.book.page_turn', 1.0, 1.0),
-    'azar': ('minecraft:block.wooden_button.click_on', 0.7, 1.3),
-    'listo': ('minecraft:entity.experience_orb.pickup', 0.6, 0.6),
-    'pacto': ('minecraft:block.end_portal.spawn', 0.55, 1.0),
-    'nivel': ('minecraft:entity.player.levelup', 0.8, 0.8),
-    'baja': ('minecraft:block.beacon.deactivate', 0.9, 0.8),
-    'no': ('minecraft:block.dispenser.fail', 0.9, 0.7),
+    'abrir': ('divine_pacts:k.open', 0.9, 0.9),
+    'pasar': ('divine_pacts:k.select', 0.8, 1.0),
+    'azar': ('divine_pacts:k.tick', 0.9, 1.0),
+    'listo': ('divine_pacts:k.confirmation', 0.9, 1.0),
+    'pacto': ('divine_pacts:k.impact_bell_heavy', 1.0, 0.7),
+    'nivel': ('divine_pacts:k.maximize', 1.0, 0.9),
+    'baja': ('divine_pacts:k.minimize', 1.0, 0.8),
+    'no': ('divine_pacts:k.error', 0.8, 0.9),
 }
+
+
+def importar_kenney(indice):
+    import glob
+    import re
+    destino = os.path.join(ASSETS, 'sounds', 'k')
+    os.makedirs(destino, exist_ok=True)
+    for grupo in KENNEY:
+        if os.path.isdir(KENNEY_DIR):
+            origen = sorted(f for f in glob.glob(os.path.join(KENNEY_DIR, '**', grupo + '*'), recursive=True)
+                            if re.fullmatch(re.escape(grupo) + r'([_-]?\d+)?\.(ogg|wav)', os.path.basename(f)))
+            for n, f in enumerate(origen):
+                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f, '-ac', '1', '-ar', '44100', '-c:a', 'libvorbis', '-q:a', '4',
+                                os.path.join(destino, '%s_%d.ogg' % (grupo, n))], check=True)
+        hay = sorted(glob.glob(os.path.join(destino, grupo + '_[0-9]*.ogg')))
+        hay = [f for f in hay if re.fullmatch(re.escape(grupo) + r'_\d+\.ogg', os.path.basename(f))]
+        if not hay:
+            print('AVISO: no hay grabaciones de', grupo)
+            continue
+        indice['k.' + grupo] = {'sounds': [{'name': 'divine_pacts:k/' + os.path.basename(f)[:-4], 'attenuation_distance': 32} for f in hay]}
+    print('grabaciones libres:', sum(1 for k in indice if k.startswith('k.')), 'grupos')
 
 
 def borrar(ruta):
@@ -624,6 +657,7 @@ if __name__ == '__main__':
         indice['poder.' + f.__name__] = {'subtitle': 'divine_pacts.dios.' + f.__name__ + '.poder.nombre',
                                          'sounds': [{'name': 'divine_pacts:poder/' + f.__name__, 'attenuation_distance': 32}]}
         print('%-13s %.2f s  rms %.3f' % (f.__name__, len(x) / SR, float(np.sqrt(np.mean(x ** 2)))))
+    importar_kenney(indice)
     for nombre, (real, vol, tono) in INTERFAZ_REAL.items():
         borrar(os.path.join(ASSETS, 'sounds', 'ui', nombre + '.ogg'))
         indice['ui.' + nombre] = {'sounds': [{'name': real, 'type': 'event', 'volume': vol, 'pitch': tono}]}
