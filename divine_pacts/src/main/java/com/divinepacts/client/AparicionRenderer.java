@@ -26,6 +26,19 @@ public class AparicionRenderer extends GeoEntityRenderer<Aparicion> {
                 Ids.rl(DivinePacts.MODID, "animations/poder/" + k + ".animation.json"), Ids.rl(DivinePacts.MODID, "textures/poder/" + k + ".png")});
     }
 
+    // los modelos son mucho más grandes que la entidad (medio bloque): se dibujan aunque ese medio bloque no esté a la vista
+    //#if MC >= 26.1
+    //$$ @Override
+    //$$ protected boolean affectedByCulling(Aparicion e) {
+    //$$     return false;
+    //$$ }
+    //#else
+    @Override
+    public boolean shouldRender(Aparicion e, net.minecraft.client.renderer.culling.Frustum f, double x, double y, double z) {
+        return true;
+    }
+    //#endif
+
     @Override
     protected ResourceLocation geoDe(Aparicion e) {
         return de(e)[0];

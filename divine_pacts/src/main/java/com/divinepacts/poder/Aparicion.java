@@ -28,7 +28,6 @@ public class Aparicion extends Entity implements Animated {
     public Aparicion(EntityType<? extends Aparicion> type, Level level) {
         super(type, level);
         this.noPhysics = true;
-        this.noCulling = true;
     }
 
     /**
