@@ -1389,7 +1389,6 @@ public final class Actos {
             son(l, llegada, "divine_pacts:k.impact_soft_heavy", 2.2F, 0.5F);
             son(l, llegada, "divine_pacts:k.low_frequency_explosion", 1.6F, 1.1F);
             son(l, llegada, "minecraft:entity.generic.splash", 2F, 0.5F);
-            Combate.particulas(l, "squid_ink", llegada.add(0, 0.2, 0), 10, 1.4, 0.1, 1.4, 0.02);
             Fx.shakeNear(p, 14, 0.7F, 10);
         });
         return true;
@@ -1427,7 +1426,6 @@ public final class Actos {
                     romperCristal(p);
                 }
                 Fx.shakeNear(p, radio + 4, 0.7F - onda * 0.15F, 8);
-                Combate.particulas(l, "note", o.add(0, 1.4, 0), 10, radio * 0.3, 0.6, radio * 0.3, 1);
             });
             for (int k = 1; k <= ALARIDO_CORRE; k++) {
                 final double r = radio * k / ALARIDO_CORRE;
@@ -1669,12 +1667,16 @@ public final class Actos {
         }
         ServerLevel l = (ServerLevel) p.level();
         final Vec3 o = p.position();
+        // el doble sale del espejo: queda donde estaba el cristal, 1.4 bloques por delante (encima de ella le taparía la vista);
+        // si ahí no cabe, donde está ella
+        Vec3 delante = o.add(frente(p).scale(1.4));
+        final Vec3 sitio = l.noCollision(p.getBoundingBox().move(delante.subtract(o))) ? delante : o;
         Aparicion.poner(l, "mirelle", o, p.getYRot(), 24, null);
         PosesJugador.tocar(p, GESTOS, "mirelle");
         son(l, o, "minecraft:block.amethyst_block.chime", 2F, 1.3F);
         son(l, o, "minecraft:block.amethyst_block.resonate", 1.6F, 1.6F);
         Poderes.en(p, ESPEJO_ROMPE, () -> {
-            LivingEntity doble = Dioses.ponerDoble(p, nivel);
+            LivingEntity doble = Dioses.ponerDoble(p, nivel, sitio);
             int ticks = 80 + nivel * 40;
             Plat.efecto(p, "minecraft:invisibility", ticks, 0);
             Plat.efecto(p, "minecraft:speed", ticks, 0);

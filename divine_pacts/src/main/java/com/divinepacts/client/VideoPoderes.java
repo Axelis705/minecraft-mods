@@ -52,7 +52,7 @@ final class VideoPoderes {
         new Poder("resonna", 3.8F, 10F, 5.5F, "3 3", "-3 2", "0.5 5", "5 -2", "9 7"),
         new Poder("aevum", 3.6F, 9F, 5F, "2.5 2", "-2.5 1.5", "0.5 -3", "3 11"),
         new Poder("ferrox", 3.4F, 8F, 4F, "0.5 14 q", "4 12"),
-        new Poder("mirelle", 15.0F, 8F, 4F, "2.5 7", "-2.5 8", "0.5 10"),
+        new Poder("mirelle", 5.0F, 8F, 4F, "2.5 7", "-2.5 8", "0.5 10"),
         new Poder("sangrel", 3.8F, 8F, 4.5F, "0.5 6 q", "2 6.6", "-5 6"),
         new Poder("nulo", 2.8F, 8F, 4F, "1.8 30.5", "-1.5 31", "0.5 33"),
         new Poder("ignar", 4.2F, 10F, 5.5F, "3 3", "-3 2", "0.5 5", "4.5 -2", "8 6"),
@@ -104,7 +104,10 @@ final class VideoPoderes {
                 });
                 Grabadora.Toma toma;
                 if (vista == 1) {
-                    toma = new Grabadora.Toma(nombre, p.seg(), Grabadora.fija(new Vec3(0.5, -58.4, 0.5 + p.adelante()), new Vec3(0.5, -58.4, 10 + p.adelante()))).primeraPersona();
+                    // la cámara solo lo coloca al empezar: después queda libre, para que lo que lo mueve (un gancho, un salto en el
+                    // tiempo, un empujón) se vea como lo vería jugando (una cámara fija lo devolvería a su sitio en cada cuadro)
+                    final Grabadora.Vista inicio = new Grabadora.Vista(new Vec3(0.5, -58.4, 0.5 + p.adelante()), new Vec3(0.5, -58.4, 10 + p.adelante()));
+                    toma = new Grabadora.Toma(nombre, p.seg(), seg -> seg <= 0F ? inicio : null).primeraPersona();
                 } else {
                     toma = new Grabadora.Toma(nombre, p.seg(), Camarografo.detras(Camarografo.jugador()).distancia(p.lejos()).altura(p.alto())).conJugador();
                 }

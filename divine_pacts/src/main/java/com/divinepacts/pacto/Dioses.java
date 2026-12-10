@@ -295,19 +295,20 @@ public final class Dioses {
     }
 
     /**
-     * Pone el doble donde está ella: un soporte de armadura con su nombre, su armadura, lo que lleva en las manos y, si va sin
+     * Pone el doble en ese sitio: un soporte de armadura con su nombre, su armadura, lo que lleva en las manos y, si va sin
      * casco, su cabeza. Dura 9, 11 o 13 segundos; al acabarse revienta ({@code Actos.espejoRoto}). Devuelve el doble (o null).
      */
-    public static LivingEntity ponerDoble(ServerPlayer p, int nivel) {
+    public static LivingEntity ponerDoble(ServerPlayer p, int nivel, Vec3 sitio) {
         var s = Plat.server(p);
         if (s == null) {
             return null;
         }
         s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(), "execute as " + p.getStringUUID()
-                + " at @s run summon minecraft:armor_stand ~ ~ ~ {ShowArms:1b,NoBasePlate:1b,Invulnerable:1b,Tags:[\"" + DOBLE + "\"],Rotation:[" + p.getYRot() + "f,0f]}");
+                + " at @s run summon minecraft:armor_stand " + sitio.x + " " + sitio.y + " " + sitio.z + " {ShowArms:1b,NoBasePlate:1b,Invulnerable:1b,Tags:[\"" + DOBLE
+                + "\"],Rotation:[" + p.getYRot() + "f,0f]}");
         LivingEntity doble = null;
         // el recién puesto: el soporte de armadura que acaba de nacer junto a ella
-        for (LivingEntity x : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(2),
+        for (LivingEntity x : p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(3),
                 x -> x.tickCount < 2 && net.minecraft.world.entity.EntityType.getKey(x.getType()).getPath().equals("armor_stand"))) {
             if (!DOBLES.containsKey(x)) {
                 doble = x;

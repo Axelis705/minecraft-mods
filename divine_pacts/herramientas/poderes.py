@@ -1865,7 +1865,7 @@ def oor_golpe():
     (0.1-0.5 s) y cae de golpe hacia él a los 0.6 s (el tick en que Actos aplasta), con un aro que corre hasta 2.6 bloques."""
     p = Poder('oor_golpe', 1.7, 1024)
     piel, piel2, ventosa, cian, violeta, negro = (24, 26, 52), (46, 44, 100), (156, 146, 214), (96, 240, 255), (178, 128, 255), (6, 6, 16)
-    GOLPE, Z0 = 0.6, -40.0
+    GOLPE, Z0 = 0.6, -46.0
 
     def lomo(face, x, y, w, h):
         return piel2 if (x * 7 + y * 3) % 9 == 0 else piel
@@ -2340,13 +2340,20 @@ LAVA, LAVA2, LAVA_LUZ, BASALTO, BASALTO2 = (255, 110, 24), (214, 50, 10), (255, 
 
 
 def _geiser(p, nombre, padre, x, z, alto, ancho):
-    """Un chorro de lava en (x, 0, z): un corazón amarillo, su funda naranja y la copa que se abre arriba."""
-    h = p.hueso(nombre, (x, 0, z), padre, brilla=True)
-    p.caja(h, [x - ancho * 0.3, 0, z - ancho * 0.3], [ancho * 0.6, alto, ancho * 0.6], punta(LAVA, LAVA_LUZ))
-    p.caja(h, [x - ancho / 2, 0, z - ancho / 2], [ancho, alto * 0.62, ancho], punta(LAVA2, LAVA))
-    p.caja(h, [x - ancho * 0.8, 0, z - ancho * 0.8], [ancho * 1.6, alto * 0.14, ancho * 1.6], liso(LAVA2))
-    p.caja(h, [x - ancho * 0.16, alto, z - ancho * 0.16], [ancho * 0.32, alto * 0.16, ancho * 0.32], liso(LAVA_LUZ))
-    p.caja(h, [x - ancho * 0.66, 0, z - ancho * 0.66], [ancho * 1.32, alto * 0.34, ancho * 1.32], punta(LAVA2, LAVA))
+    """Un chorro de lava en (x, 0, z): el corazón encendido (brilla) dentro de una funda de lava espesa con costras oscuras (no
+    brilla: con brillo todo el chorro se ve blanco de cerca). Devuelve el hueso que lo hace salir y bajar."""
+    h = p.hueso(nombre, (x, 0, z), padre)
+
+    def funda(face, xx, yy, ww, hh):
+        if (xx * 5 + yy * 3) % 11 == 0:
+            return BASALTO
+        return LAVA_LUZ if (xx + yy * 2) % 7 == 0 else mix(LAVA, LAVA2, yy / max(1, hh - 1))
+    p.caja(h, [x - ancho / 2, 0, z - ancho / 2], [ancho, alto * 0.62, ancho], funda)
+    p.caja(h, [x - ancho * 0.66, 0, z - ancho * 0.66], [ancho * 1.32, alto * 0.34, ancho * 1.32], funda)
+    p.caja(h, [x - ancho * 0.8, 0, z - ancho * 0.8], [ancho * 1.6, alto * 0.14, ancho * 1.6], funda)
+    c = p.hueso(nombre + '_luz', (x, 0, z), h, brilla=True)
+    p.caja(c, [x - ancho * 0.3, alto * 0.6, z - ancho * 0.3], [ancho * 0.6, alto * 0.4, ancho * 0.6], punta(LAVA, LAVA_LUZ))
+    p.caja(c, [x - ancho * 0.16, alto, z - ancho * 0.16], [ancho * 0.32, alto * 0.16, ancho * 0.32], liso(LAVA_LUZ))
     return h
 
 
