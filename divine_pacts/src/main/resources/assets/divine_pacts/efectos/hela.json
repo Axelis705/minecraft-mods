@@ -1,31 +1,6 @@
 {
  "capas": [
   {
-   "particula": "onda_suelo",
-   "forma": "punto",
-   "cuantas": 1,
-   "velocidad": 0,
-   "color": "#8CF0D8",
-   "color2": "#0C1A18",
-   "tam": 5.5,
-   "tam2": 0.3,
-   "vida": 16,
-   "brillo": 1.0
-  },
-  {
-   "particula": "onda_suelo",
-   "forma": "punto",
-   "cuantas": 1,
-   "velocidad": 0,
-   "color": "#D8FFF4",
-   "color2": "#8CF0D8",
-   "tam": 5.5,
-   "tam2": 0.3,
-   "vida": 16,
-   "brillo": 1.0,
-   "retraso": 6
-  },
-  {
    "particula": "fuego_luz",
    "forma": "anillo",
    "cuantas": 40,

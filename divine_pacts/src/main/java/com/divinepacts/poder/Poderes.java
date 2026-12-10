@@ -24,7 +24,10 @@ public final class Poderes {
     public static final int SIGUE = 2;
 
     /** Dónde aparece, cuántos ticks dura y qué tan fuerte tiembla la pantalla de los que están cerca (0 = nada). */
-    private record Escena(int lugar, int ticks, float temblor) {
+    private record Escena(int lugar, int ticks, float temblor, String extra) {
+        Escena(int lugar, int ticks, float temblor) {
+            this(lugar, ticks, temblor, null);
+        }
     }
 
     private static final ResourceLocation GESTOS = Ids.rl(DivinePacts.MODID, "animations/jugador.animation.json");
@@ -41,6 +44,12 @@ public final class Poderes {
         ESCENAS.put("odin", new Escena(PIES, 46, 0.3F));
         ESCENAS.put("ra", new Escena(PIES, 46, 0.6F));
         ESCENAS.put("nivara", new Escena(PIES, 40, 0.7F));
+        ESCENAS.put("atenea", new Escena(PIES, 40, 0.7F));
+        ESCENAS.put("ares", new Escena(PIES, 40, 0.8F));
+        // "extra": un segundo modelo que se queda donde él estaba (los aros de la salida de Hermes, el círculo de runas de Loki)
+        ESCENAS.put("hermes", new Escena(SIGUE, 26, 0F, "hermes_aros"));
+        ESCENAS.put("loki", new Escena(PUNTO, 38, 0.3F, "loki_aro"));
+        ESCENAS.put("hela", new Escena(PIES, 38, 0.6F));
     }
 
     private Poderes() {
@@ -64,6 +73,9 @@ public final class Poderes {
         }
         Aparicion.poner(l, dios, e.lugar() == PUNTO ? punto : e.lugar() == SIGUE ? p.position() : antes, p.getYRot(), e.ticks(),
                 e.lugar() == SIGUE ? p : null);
+        if (e.extra() != null) {
+            Aparicion.poner(l, e.extra(), antes, p.getYRot(), e.ticks(), null);
+        }
         PosesJugador.tocar(p, GESTOS, dios);
         if (e.temblor() > 0) {
             com.axeliscore.fx.Fx.shakeNear(p, 24, e.temblor(), 14);

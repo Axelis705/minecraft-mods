@@ -357,7 +357,8 @@ def ignar():
 
 # Los dioses que ya tienen su modelo animado (herramientas/poderes.py): el modelo es lo principal, así que aquí no llevan los anillos de
 # luz que se abren en el suelo (Axelis: «se repite mucho el mismo ataque de una onda alrededor del personaje»).
-CON_MODELO = {'poseidon', 'thor', 'anubis', 'quetzalcoatl', 'lithara', 'zeus', 'hades', 'odin', 'ra', 'nivara'}
+CON_MODELO = {'poseidon', 'thor', 'anubis', 'quetzalcoatl', 'lithara', 'zeus', 'hades', 'odin', 'ra', 'nivara', 'atenea', 'ares', 'hermes', 'loki',
+              'hela'}
 
 DIOSES = [poseidon, thor, anubis, quetzalcoatl, lithara, zeus, hades, odin, ra, nivara, atenea, ares, hermes, loki, hela, morvek, zumbra, oor,
           resonna, aevum, ferrox, mirelle, sangrel, nulo, ignar]

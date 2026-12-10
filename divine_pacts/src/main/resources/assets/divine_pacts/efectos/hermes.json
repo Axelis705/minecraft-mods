@@ -9,18 +9,6 @@
    "alto": 0.1
   },
   {
-   "particula": "onda_suelo",
-   "forma": "punto",
-   "cuantas": 1,
-   "velocidad": 0,
-   "color": "#FFFFFF",
-   "color2": "#F2E6A0",
-   "tam": 0.3,
-   "tam2": 2.6,
-   "vida": 10,
-   "brillo": 1.0
-  },
-  {
    "particula": "chispa_luz",
    "forma": "esfera",
    "cuantas": 20,
