@@ -1,0 +1,24 @@
+{
+ "display": {
+  "icon": {
+   "item": "spiritlings:farol",
+   "id": "spiritlings:farol"
+  },
+  "title": {
+   "translate": "advancements.spiritlings.hogar.title"
+  },
+  "description": {
+   "translate": "advancements.spiritlings.hogar.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "hecho": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "spiritlings:spiritlings/amigo"
+}

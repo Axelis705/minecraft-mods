@@ -33,6 +33,7 @@ import net.minecraft.world.phys.Vec3;
  *     <li>Por elemento: {@code fuego.tiene}, {@code fuego.lazo} (puntos de lazo), {@code fuego.evo} (ya evolucionó) y
  *     {@code fuego.nombre} (si el jugador le puso uno) y {@code fuego.objeto} (lo que lleva en la manita).</li>
  *     <li>{@code cd} y {@code cdMax}: hasta cuándo espera el truco.</li>
+ *     <li>{@code farol}, {@code farol.x/y/z} y {@code farol.mundo}: dónde está su farol (el hogar donde descansan los demás).</li>
  * </ul>
  * El nivel sale del lazo ({@link #nivel(int)}): de 1 a 20, y en el 10 evoluciona.
  */
@@ -303,7 +304,14 @@ public final class Espiritus {
     /** Suma lazo al compañero de ahora. Avisa al subir de nivel y, al llegar al 10, evoluciona. */
     public static void lazo(ServerPlayer p, int cuanto) {
         Elemento e = activo(p);
-        if (e == null || cuanto <= 0) {
+        if (e != null) {
+            lazo(p, e, cuanto);
+        }
+    }
+
+    /** Suma lazo a ese espiritín (el que acompaña o uno que descansa en el farol). */
+    public static void lazo(ServerPlayer p, Elemento e, int cuanto) {
+        if (e == null || cuanto <= 0 || !tiene(p, e)) {
             return;
         }
         CompoundTag t = datos(p);
@@ -313,14 +321,15 @@ public final class Espiritus {
         }
         t.putInt(e.id + ".lazo", despues);
         int n0 = nivel(antes), n1 = nivel(despues);
-        Espiritin ent = afuera(p);
+        Espiritin ent = e == activo(p) ? afuera(p) : descansando(p, e);
+        boolean reposo = ent != null && ent.descansando();
         if (n1 > n0) {
             Vec3 donde = ent != null ? ent.position() : p.position().add(0, 1, 0);
             Combate.sonido(p.level(), donde, M + ":nivel", 1F, 1F);
             Efectos.lanzar((ServerLevel) p.level(), M + ":nivel", donde);
             Fx.toastAxelis(p, new ItemStack(ModRegistry.GOLOSINA.get()), Component.translatable("spiritlings.aviso.nivel", nombre(p, e), n1),
                     Component.translatable(n1 == NIVEL_MAX ? "spiritlings.aviso.nivel_max" : "spiritlings.aviso.nivel_sub"), e.color);
-            if (ent != null && !ent.evolucionando()) {
+            if (ent != null && !ent.evolucionando() && !reposo) {
                 ent.alHombro();
                 ent.alFrente(50);
                 ent.playAction("happy");
@@ -330,11 +339,19 @@ public final class Espiritus {
             }
             if (n1 >= NIVEL_EVO && !Nbt.b(t, e.id + ".evo")) {
                 t.putBoolean(e.id + ".evo", true);
-                if (ent != null) {
+                if (ent != null && !reposo) {
                     ent.evolucionar();
                 } else {
+                    // guardado o descansando en el farol: evoluciona sin la escena
+                    if (ent != null) {
+                        ent.setVariant(e.variante(true));
+                        Efectos.lanzar((ServerLevel) ent.level(), M + ":evolucion_" + e.id, ent.position().add(0, 0.4, 0));
+                        Combate.sonido(ent.level(), ent.position(), M + ":evolucion", 1.2F, 1F);
+                    }
                     Fx.toastAxelis(p, new ItemStack(ModRegistry.SEMILLA.get()), Component.translatable("spiritlings.evoluciono", nombre(p, e)),
                             Component.translatable("spiritlings.evoluciono.sub"), e.color);
+                    logro(p, "evolucion");
+                    evolucionados++;
                 }
             }
         }
@@ -382,6 +399,121 @@ public final class Espiritus {
         Combate.sonido(ent.level(), ent.position(), M + ":voz", 0.7F, base * tono);
     }
 
+    // ------------------------------------------------------------------ el farol: el hogar donde descansan
+
+    private static final Map<UUID, Map<Elemento, Espiritin>> REPOSO = new HashMap<>();
+
+    private static String mundo(net.minecraft.world.level.Level l) {
+        return String.valueOf(l.dimension());
+    }
+
+    /** El jugador puso un farol: ese es ahora el hogar de sus espiritines. */
+    public static void hogar(ServerPlayer p, BlockPos pos) {
+        CompoundTag t = datos(p);
+        t.putBoolean("farol", true);
+        t.putInt("farol.x", pos.getX());
+        t.putInt("farol.y", pos.getY());
+        t.putInt("farol.z", pos.getZ());
+        t.putString("farol.mundo", mundo(p.level()));
+        PlayerStore.save(p, M);
+        Vec3 c = Vec3.atCenterOf(pos);
+        Efectos.lanzar((ServerLevel) p.level(), M + ":nacer_luz", c);
+        Combate.sonido(p.level(), c, M + ":nacer", 1F, 0.8F);
+        Plat.msg(p, Component.translatable("spiritlings.farol.hogar"), true);
+        logro(p, "hogar");
+    }
+
+    /** El que descansa en el farol de ese elemento (null si no está). */
+    public static Espiritin descansando(ServerPlayer p, Elemento e) {
+        Map<Elemento, Espiritin> m = REPOSO.get(p.getUUID());
+        Espiritin ent = m == null ? null : m.get(e);
+        return ent != null && !ent.isRemoved() ? ent : null;
+    }
+
+    /** ¿Esa criatura es una de las que descansan en el farol de su dueño? (las demás se van solas) */
+    public static boolean descansa(Espiritin ent) {
+        Map<Elemento, Espiritin> m = ent.dueno() == null ? null : REPOSO.get(ent.dueno());
+        return m != null && m.get(ent.elemento()) == ent;
+    }
+
+    /** Cuántos descansan ahora en el farol de ese jugador. */
+    public static int enElFarol(ServerPlayer p) {
+        Map<Elemento, Espiritin> m = REPOSO.get(p.getUUID());
+        return m == null ? 0 : m.size();
+    }
+
+    private static void quitarJardin(UUID u) {
+        Map<Elemento, Espiritin> m = REPOSO.remove(u);
+        if (m != null) {
+            for (Espiritin ent : m.values()) {
+                if (!ent.isRemoved()) {
+                    ent.discard();
+                }
+            }
+        }
+    }
+
+    /** Cada segundo: los que no lo acompañan salen a flotar alrededor de su farol si el jugador anda cerca. */
+    private static void jardin(ServerPlayer p, CompoundTag t, Elemento activo, boolean fuera) {
+        BlockPos pos = new BlockPos(Nbt.i(t, "farol.x"), Nbt.i(t, "farol.y"), Nbt.i(t, "farol.z"));
+        ServerLevel l = (ServerLevel) p.level();
+        boolean hay = Nbt.b(t, "farol") && mundo(l).equals(Nbt.s(t, "farol.mundo")) && p.distanceToSqr(Vec3.atCenterOf(pos)) < 40 * 40
+                && l.isLoaded(pos) && l.getBlockState(pos).getBlock() == ModRegistry.FAROL.get();
+        if (!hay) {
+            quitarJardin(p.getUUID());
+            return;
+        }
+        Map<Elemento, Espiritin> m = REPOSO.computeIfAbsent(p.getUUID(), k -> new java.util.EnumMap<>(Elemento.class));
+        int cuantos = 0;
+        for (Elemento e : Elemento.values()) {
+            if (tiene(p, e) && !(e == activo && fuera)) {
+                cuantos++;
+            }
+        }
+        int i = 0;
+        for (Elemento e : Elemento.values()) {
+            boolean debe = tiene(p, e) && !(e == activo && fuera);
+            Espiritin ent = m.get(e);
+            if (!debe) {
+                if (ent != null) {
+                    m.remove(e);
+                    if (!ent.isRemoved()) {
+                        Efectos.lanzar(l, M + ":guardar", ent.position().add(0, 0.3, 0));
+                        ent.discard();
+                    }
+                }
+                continue;
+            }
+            if (ent == null || ent.isRemoved() || ent.level() != l) {
+                ent = Plat.create(ModRegistry.ESPIRITIN.get(), l);
+                if (ent == null) {
+                    continue;
+                }
+                Vec3 c = Vec3.atCenterOf(pos);
+                ent.setPos(c.x, c.y + 0.6, c.z);
+                ent.setVariant(e.variante(evolucionado(p, e)));
+                ent.dueno(p.getUUID());
+                ent.setCustomName(nombre(p, e));
+                ent.setLeftHanded(false);
+                ent.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, objeto(p, e));
+                ent.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0F);
+                m.put(e, ent);
+                ent.descansar(pos, i, cuantos);
+                l.addFreshEntity(ent);
+                Efectos.lanzar(l, M + ":llamar_" + e.id, c.add(0, 0.6, 0));
+            } else {
+                ent.descansar(pos, i, cuantos);
+            }
+            i++;
+        }
+        if (reloj % 1200 == 0) {
+            // mientras descansan en su hogar, su lazo sigue creciendo
+            for (Elemento e : new java.util.ArrayList<>(m.keySet())) {
+                lazo(p, e, 1);
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ el truco
 
     /** El jugador pidió el truco (tecla). */
@@ -422,6 +554,9 @@ public final class Espiritus {
             Elemento e = Elemento.de(Nbt.s(t, "activo"));
             Espiritin ent = FUERA.get(p.getUUID());
             boolean debe = e != null && Nbt.b(t, "fuera") && p.isAlive() && !p.isSpectator();
+            if (reloj % 20 == 0) {
+                jardin(p, t, e, debe);
+            }
             if (!debe) {
                 if (ent != null) {
                     quitar(p, false);
@@ -465,6 +600,11 @@ public final class Espiritus {
                     }
                     it.remove();
                     MUERTES.remove(en.getKey());
+                }
+            }
+            for (UUID u : new java.util.ArrayList<>(REPOSO.keySet())) {
+                if (s.getPlayerList().getPlayer(u) == null) {
+                    quitarJardin(u);
                 }
             }
         }

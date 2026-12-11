@@ -21,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * Comandos (solo operadores, para probar): {@code /spiritlings} dice que funciona; {@code dar <elemento>} hace nacer uno junto a ti;
  * {@code lazo <n>} le suma lazo al compañero; {@code truco} lo hace sin espera; {@code galeria} pone los diez en fila (las cinco
- * crías y los cinco evolucionados) y {@code galeria quitar} los quita; {@code limpiar} borra tus espiritines; {@code ver} lo cuenta.
+ * crías y los evolucionados) y {@code galeria quitar} los quita; {@code limpiar} borra tus espiritines; {@code ver} lo cuenta.
  */
 public final class Comandos {
     private Comandos() {
@@ -79,6 +79,16 @@ public final class Comandos {
             }
             ent.tocar(p, net.minecraft.world.InteractionHand.MAIN_HAND);
             return 1;
+        })).then(Commands.literal("hogar").requires(Plat::isOp).executes(c -> {
+            // pone un farol donde se ejecuta y lo hace el hogar del jugador (como si lo colocara él)
+            ServerPlayer p = jugador(c.getSource());
+            if (p == null) {
+                return 0;
+            }
+            net.minecraft.core.BlockPos pos = net.minecraft.core.BlockPos.containing(c.getSource().getPosition());
+            c.getSource().getLevel().setBlock(pos, ModRegistry.FAROL.get().defaultBlockState(), 3);
+            Espiritus.hogar(p, pos);
+            return 1;
         })).then(Commands.literal("llamar").requires(Plat::isOp).executes(c -> {
             ServerPlayer p = jugador(c.getSource());
             if (p == null) {
@@ -93,7 +103,7 @@ public final class Comandos {
                 return 0;
             }
             CompoundTag t = Espiritus.datos(p);
-            for (String k : new String[] {"activo", "fuera", "cd", "cdMax", "logro.amigo", "logro.golosina", "logro.regalo", "logro.cabeza", "logro.evolucion",
+            for (String k : new String[] {"activo", "fuera", "cd", "cdMax", "farol", "logro.amigo", "logro.hogar", "logro.golosina", "logro.regalo", "logro.cabeza", "logro.evolucion",
                 "logro.maximo", "logro.cinco", "logro.secreto"}) {
                 t.remove(k);
             }

@@ -36,6 +36,11 @@ final class Escenario {
         return e == null ? -1 : e.estado();
     }
 
+    private static int enElFarol() {
+        var servidor = Minecraft.getInstance().getSingleplayerServer();
+        return servidor == null || servidor.getPlayerList().getPlayers().isEmpty() ? -1 : Espiritus.enElFarol(servidor.getPlayerList().getPlayers().get(0));
+    }
+
     private static boolean llevaAlgo() {
         var servidor = Minecraft.getInstance().getSingleplayerServer();
         if (servidor == null || servidor.getPlayerList().getPlayers().isEmpty()) {
@@ -236,8 +241,17 @@ final class Escenario {
             });
             t.photo("72_ventana_evolucionado", 1200, () -> {
             });
-            t.add("fin", 500, () -> {
+            // ---------------------------------------------------------------- el farol: el hogar donde descansan los demás
+            t.add("farol", 4500, () -> {
                 Screens.close();
+                t.cmd("execute positioned 0 -60 -1 run spiritlings hogar");
+                t.lookFrom(0.5, -60, -6.5, 0.5, -59.2, -0.5);
+            });
+            t.photo("80_farol_de_dia", 500, () -> t.check(enElFarol() == 5, "los que no me acompañan descansan en el farol (" + enElFarol() + ")"));
+            t.photo("81_farol_de_noche", 4500, () -> t.cmd("time set 18000"));
+            t.photo("82_farol_tercera", 1500, () -> camara(CameraType.THIRD_PERSON_BACK));
+            t.add("fin", 500, () -> {
+                camara(CameraType.FIRST_PERSON);
                 t.cmd("spiritlings ver");
             });
         });

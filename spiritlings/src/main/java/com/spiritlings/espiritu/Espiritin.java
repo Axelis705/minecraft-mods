@@ -45,6 +45,10 @@ public class Espiritin extends CoreMob {
     /** Ticks que su dueño lleva quieto, y si hay música cerca (se mira cada 2 segundos). */
     private int quietud;
     private boolean musica;
+    /** Si descansa en el farol de su dueño: dónde está el farol, qué lugar de la ronda le toca y cuántos son. */
+    private net.minecraft.core.BlockPos hogar;
+    private int lugar, de = 1;
+    private boolean dormido;
     /** Ticks que se queda donde está (recién nacido) y ticks que le quedan de estar delante de su dueño (a la vista). */
     private int pausa, frente;
     private int paseo = 500;
@@ -106,6 +110,10 @@ public class Espiritin extends CoreMob {
             super.aiStep();
             return;
         }
+        if (hogar != null) {
+            reposar();
+            return;
+        }
         if (d == null || !d.isAlive() || !Espiritus.es(d, this)) {
             // sin dueño a la vista (salió del mundo, cambió de dimensión, o este es uno viejo que quedó guardado): se va
             discard();
@@ -145,6 +153,61 @@ public class Espiritin extends CoreMob {
             if (!n.equals(Espiritus.nombre(d, elemento()).getString())) {
                 Espiritus.nombrar(d, elemento(), n);
             }
+        }
+    }
+
+    /** (Servidor) Desde ahora descansa en ese farol, en ese lugar de la ronda. */
+    public void descansar(net.minecraft.core.BlockPos farol, int lugar, int de) {
+        this.hogar = farol;
+        this.lugar = lugar;
+        this.de = Math.max(1, de);
+    }
+
+    public boolean descansando() {
+        return hogar != null;
+    }
+
+    /**
+     * Descansando en el farol: de día dan vueltas despacio a su alrededor, subiendo y bajando; de noche se acurrucan pegaditos a su
+     * luz y duermen.
+     */
+    private void reposar() {
+        if (!Espiritus.descansa(this)) {
+            discard();
+            return;
+        }
+        vida++;
+        this.noPhysics = true;
+        long hora = Plat.dayTime(level()) % 24000L;
+        boolean noche = hora > 13000 && hora < 23000;
+        double a = lugar * Math.PI * 2 / de + (noche ? 0 : vida * 0.012);
+        double r = noche ? 1.05 : 1.8, alto = noche ? 0.05 : 0.7 + Math.sin(vida * 0.05 + lugar * 1.7) * 0.3;
+        Vec3 c = Vec3.atCenterOf(hogar);
+        Vec3 falta = c.add(Math.cos(a) * r, alto, Math.sin(a) * r).subtract(position());
+        Vec3 v = falta.scale(0.15);
+        if (v.length() > 0.5) {
+            v = v.normalize().scale(0.5);
+        }
+        setDeltaMovement(falta.length() < 0.02 ? Vec3.ZERO : v);
+        super.aiStep();
+        // de día miran hacia donde van (la ronda); de noche, al farol
+        float hacia = noche ? (float) (Mth.atan2(c.z - getZ(), c.x - getX()) * 180 / Math.PI) - 90F : (float) (a * 180 / Math.PI);
+        float giro = Mth.rotLerp(0.2F, getYRot(), hacia);
+        setYRot(giro);
+        setYHeadRot(giro);
+        setYBodyRot(giro);
+        setXRot(0);
+        if (noche != dormido) {
+            dormido = noche;
+            if (noche) {
+                playAction("dormir", 1000000);
+            } else {
+                playAction("happy");
+            }
+        } else if (!noche && --gesto <= 0) {
+            gesto = 200 + getRandom().nextInt(400);
+            playAction(getRandom().nextInt(3) == 0 ? "bailar" : getRandom().nextBoolean() ? "saludar" : "happy", 60);
+            Espiritus.voz(this, 1F);
         }
     }
 
@@ -327,6 +390,11 @@ public class Espiritin extends CoreMob {
      */
     public void tocar(ServerPlayer p, InteractionHand hand) {
         net.minecraft.world.item.ItemStack enMano = p.getItemInHand(hand), lleva = getMainHandItem().copy();
+        if (hogar != null) {
+            // uno que descansa en el farol: ahora me acompaña él
+            Espiritus.elegir(p, elemento());
+            return;
+        }
         if (enMano.getItem() == ModRegistry.GOLOSINA.get()) {
             Espiritus.golosina(p, this, enMano);
         } else if (!enMano.isEmpty()) {
