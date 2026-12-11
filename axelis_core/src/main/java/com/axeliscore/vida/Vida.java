@@ -368,7 +368,7 @@ public final class Vida {
                 net.minecraft.world.level.block.Block.popResource(level, pos, c);
             }
         }
-        p.swing(InteractionHand.MAIN_HAND, true);
+        Plat.swing(p);
         cosechas++;
         return true;
     }
@@ -397,7 +397,9 @@ public final class Vida {
         }
         for (net.minecraft.world.entity.item.ItemEntity ie : e.getDrops()) {
             ie.lifespan = 72000;
+            //#if MC < 26.1
             ie.setInvulnerable(true);
+            //#endif
             ie.setGlowingTag(true);
             guardadas++;
         }

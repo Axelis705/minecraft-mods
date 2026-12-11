@@ -108,7 +108,7 @@ public final class VidaCliente {
         for (int i = 0; i < lineas.size(); i++) {
             if (lineas.get(i).getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t
                     && t.getKey().startsWith("enchantment.") && !t.getKey().startsWith("enchantment.level.") && !t.getKey().endsWith(".desc")
-                    && net.minecraft.client.resources.language.I18n.exists(t.getKey() + ".desc")) {
+                    && net.minecraft.locale.Language.getInstance().has(t.getKey() + ".desc")) {
                 lineas.add(++i, net.minecraft.network.chat.Component.literal(" ")
                         .append(net.minecraft.network.chat.Component.translatable(t.getKey() + ".desc"))
                         .withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
