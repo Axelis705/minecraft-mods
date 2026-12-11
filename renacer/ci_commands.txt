@@ -2,12 +2,17 @@ forceload add 0 0 31 31
 #pausa 3
 renacer estado
 renacer prueba
-#wait RENACER_PRUEBA_FIN 60
+#wait RENACER_PRUEBA_FIN 120
 renacer modo cercania
 renacer modo manual
 renacer modo todos
 renacer estado
 mision Nadie todos
+renacer precio 2 10
+renacer precio
+renacer comprar no
+renacer comprar si
+renacer precio 1 0
 #expect RENACER_OK cargado
 #expect RENACER_PRUEBA ok muere y queda como alma
 #expect RENACER_PRUEBA ok su inventario se guarda
@@ -21,6 +26,23 @@ mision Nadie todos
 #expect RENACER_PRUEBA ok recupera su inventario
 #expect RENACER_PRUEBA ok sigue sin experiencia
 #expect RENACER_PRUEBA ok aparece sobre el altar (
+#expect RENACER_PRUEBA ok muere otra vez (para comprar su alma)
+#expect RENACER_PRUEBA ok compra: sin totem no se puede
+#expect RENACER_PRUEBA ok compra: con el totem pero sin los 5 niveles no se puede
+#expect RENACER_PRUEBA ok compra: lejos del altar no se puede
+#expect RENACER_PRUEBA ok compra: con el totem y los niveles, junto al altar, se compra (ok)
+#expect RENACER_PRUEBA ok compra: se gasta el totem
+#expect RENACER_PRUEBA ok compra: se gastan los 5 niveles
+#expect RENACER_PRUEBA ok compra: empieza el ritual en el altar
+#expect RENACER_PRUEBA ok compra: su cuerpo se queda sin la reliquia
+#expect RENACER_PRUEBA ok compra: no se compra dos veces
+#expect RENACER_PRUEBA ok compra: renace (pendiente hasta que entre)
+#expect RENACER_PRUEBA ok compra: vuelve con su inventario
+#expect RENACER_COMPRA Rescate_Prueba compra el alma de Muerto_Prueba
 #expect RENACER_PRUEBA_FIN fallos=0
+#expect RENACER_PRECIO 2 totems 10 niveles
+#expect RENACER_COMPRAR false
+#expect RENACER_COMPRAR true
+#expect RENACER_PRECIO 1 totems 0 niveles
 #expect RENACER_MODO cercania
 #expect RENACER_MODO todos

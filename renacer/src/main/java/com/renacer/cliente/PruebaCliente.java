@@ -4,6 +4,7 @@ import com.renacer.Renacer;
 import com.renacer.altar.AltarTile;
 import com.renacer.altar.Ritual;
 import com.renacer.cuerpo.CuerpoEntity;
+import com.renacer.datos.Alma;
 import com.renacer.reliquia.ReliquiaItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.DeathScreen;
@@ -29,7 +30,8 @@ import java.util.function.BooleanSupplier;
 /**
  * (Cliente, solo en la nube) La prueba con fotos: con {@code -Drenacer.autotest=fotos} (o {@code video}) el juego, ya conectado al servidor de
  * prueba, hace todo solo: un alma de muestra con su cuerpo, recoger la reliquia, el ritual completo foto por foto, morir de verdad, verse
- * como fantasma y renacer con la cámara de cine. Escribe RENACER_AUTOTEST ok/FALLO y al final cierra el juego.
+ * como fantasma y renacer con la cámara de cine. Con {@code fantasmas}: cómo ve un vivo a un alma (el fantasma de prueba, de noche y de
+ * día) y comprar un alma en el altar con un tótem. Escribe RENACER_AUTOTEST ok/FALLO y al final cierra el juego.
  */
 public final class PruebaCliente {
     private PruebaCliente() {
@@ -52,6 +54,8 @@ public final class PruebaCliente {
         }
         if (esc.equals("video")) {
             video();
+        } else if (esc.equals("fantasmas")) {
+            fantasmas();
         } else {
             fotos();
         }
@@ -287,6 +291,82 @@ public final class PruebaCliente {
             check(mc.player.blockPosition().distSqr(ALTAR.above()) <= 3, "aparece sobre el altar al final de la película");
             return true;
         });
+        fin();
+    }
+
+    /** Cómo ve un vivo a un alma (el fantasma de prueba con su piel) y comprar un alma en el altar con un tótem. */
+    private static void fantasmas() {
+        entrar();
+        preparar();
+        cmd("gamemode survival");
+        cmd("clear @s");
+        // 1) el fantasma: así ven los vivos a un alma (Minecraft no les manda a los que están en espectador)
+        ir(0.5, 4, -3.5, 0.5, 5.0, 1.5);
+        esperar("quieto", 20);
+        cmd("renacer probar fantasma");
+        hasta("llega el fantasma", 100, () -> Fantasmas.cuantos() >= 1);
+        esperar("aparece", 40);
+        paso("lo ve", mc -> {
+            check(Fantasmas.veo(mc.player.getScoreboardName()), "el vivo ve al fantasma (" + Fantasmas.cuantos() + ")");
+            return true;
+        });
+        foto("f01_fantasma_de_noche");
+        esperar("se mueve", 50);
+        foto("f02_fantasma_se_mueve");
+        cmd("time set 6000");
+        esperar("de día", 40);
+        foto("f03_fantasma_de_dia");
+        cmd("time set 18000");
+        // 2) comprar un alma: un alma de prueba muere y, con un tótem en la mano, se compra en el altar (su ritual empieza ahí)
+        cmd("renacer probar cuerpo");
+        hasta("aparece el alma de prueba", 100, () -> DatosCliente.almas().size() == 1);
+        cmd("give @s minecraft:totem_of_undying");
+        paso("mano 1", mc -> {
+            mc.player.inventory.selected = 0;
+            return true;
+        });
+        ir(0.5, 4, 3.0, ALTAR.getX() + 0.5, 4.9, ALTAR.getZ() + 0.5);
+        esperar("al altar", 25);
+        paso("trae el tótem", mc -> {
+            check(mc.player.getMainHandItem().getItem() == Items.TOTEM_OF_UNDYING, "trae el tótem en la mano");
+            return true;
+        });
+        paso("clic al altar con el tótem", mc -> {
+            mc.gameMode.useItemOn(mc.player, mc.level, Hand.MAIN_HAND,
+                    new BlockRayTraceResult(new Vector3d(ALTAR.getX() + 0.5, ALTAR.getY() + 0.9, ALTAR.getZ() + 0.5), Direction.UP, ALTAR, false));
+            return true;
+        });
+        hasta("se abre para comprar", 40, () -> Minecraft.getInstance().screen instanceof RegistroAlmas && ((RegistroAlmas) Minecraft.getInstance().screen).compra());
+        esperar("ventana", 15);
+        foto("f04_comprar_alma");
+        paso("compra", mc -> {
+            boolean boton = false;
+            if (mc.screen != null) {
+                for (net.minecraft.client.gui.IGuiEventListener g : mc.screen.children()) {
+                    String t = g instanceof Widget ? ((Widget) g).getMessage().getString().toLowerCase(java.util.Locale.ROOT) : "";
+                    if (g instanceof Widget && ((Widget) g).active && (t.contains("comprar") || t.contains("buy"))) {
+                        ((Widget) g).onClick(((Widget) g).x + 2, ((Widget) g).y + 2);
+                        boton = true;
+                        break;
+                    }
+                }
+            }
+            check(boton, "hay botón para comprar el alma");
+            return true;
+        });
+        hasta("empieza su ritual", 60, () -> tiempo() >= 0);
+        esperar("tótem", 6);
+        foto("f05_el_totem_se_rompe");
+        paso("revisa la compra", mc -> {
+            check(mc.player.inventory.countItem(Items.TOTEM_OF_UNDYING) == 0, "se gastó el tótem");
+            check(DatosCliente.almas().size() == 1 && DatosCliente.almas().get(0).estado == Alma.RITUAL, "el alma comprada está en su ritual");
+            check(mc.screen == null, "la ventana se cierra al comprar");
+            return true;
+        });
+        hasta("ritual t=150", 300, () -> tiempo() >= 150);
+        foto("f06_ritual_del_alma_comprada");
+        hasta("termina su ritual", 400, () -> tiempo() < 0);
+        hasta("el alma de prueba se olvida", 60, () -> DatosCliente.almas().isEmpty());
         fin();
     }
 

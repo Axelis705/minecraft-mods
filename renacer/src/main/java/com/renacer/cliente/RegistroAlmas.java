@@ -2,6 +2,8 @@ package com.renacer.cliente;
 
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.renacer.Muerte;
+import com.renacer.altar.AltarTile;
 import com.renacer.datos.Alma;
 import com.renacer.red.MsgAccion;
 import com.renacer.red.MsgAlmas;
@@ -10,8 +12,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.player.ClientPlayerEntity;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.button.Button;
+import net.minecraft.item.Items;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
+import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.text.TranslationTextComponent;
 
@@ -21,15 +27,25 @@ import java.util.List;
  * (Cliente) El Registro de almas (tecla K, o clic derecho con la mano vacía en un Altar del Renacer): todas las almas que vagan, con su
  * cara, dónde está su reliquia, a cuántos bloques y hacia dónde, y quién tiene su misión. Puedes tomar una misión, darla a todos y, si
  * eres un alma, pedir ayuda a los vivos.
+ * <p>
+ * Con un tótem en la mano, el clic derecho al altar lo abre para <b>comprar un alma</b> ({@link #altar}): cada alma tiene su botón
+ * "Comprar" con el precio, y al comprarla su ritual empieza en ese altar (por si murió muy lejos).
  */
 public class RegistroAlmas extends Screen {
     private static final int FILA = 38;
     private int desde;
     private String firma = "";
     private int ticks;
+    /** El altar donde se compra (null: el Registro de siempre). */
+    private final BlockPos altar;
 
     public RegistroAlmas() {
-        super(new TranslationTextComponent("renacer.registro.titulo"));
+        this(null);
+    }
+
+    public RegistroAlmas(BlockPos altar) {
+        super(new TranslationTextComponent(altar == null ? "renacer.registro.titulo" : "renacer.compra.titulo"));
+        this.altar = altar;
     }
 
     public static void abrir() {
@@ -37,6 +53,53 @@ public class RegistroAlmas extends Screen {
         if (mc.player != null && mc.screen == null) {
             mc.setScreen(new RegistroAlmas());
         }
+    }
+
+    /** Clic derecho a un altar con un tótem en la mano: para comprar un alma ahí. */
+    public static void abrirCompra(BlockPos altar) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player != null && mc.screen == null) {
+            mc.setScreen(new RegistroAlmas(altar.immutable()));
+        }
+    }
+
+    public boolean compra() {
+        return altar != null;
+    }
+
+    /** El precio en palabras ("1 tótem", "1 tótem y 10 niveles"). */
+    private static String precio() {
+        return Muerte.precio(DatosCliente.precioTotems, DatosCliente.precioNiveles).getString();
+    }
+
+    /** ¿Me alcanza para comprar? (en creativo no se paga). */
+    private boolean alcanza() {
+        ClientPlayerEntity yo = minecraft.player;
+        return yo != null && (yo.isCreative()
+                || yo.inventory.countItem(Items.TOTEM_OF_UNDYING) >= DatosCliente.precioTotems && yo.experienceLevel >= DatosCliente.precioNiveles);
+    }
+
+    private boolean altarOcupado() {
+        TileEntity te = minecraft.level == null || altar == null ? null : minecraft.level.getBlockEntity(altar);
+        return te instanceof AltarTile && ((AltarTile) te).enRitual();
+    }
+
+    /** Por qué no se puede comprar esta alma (texto del botón apagado), o null si sí se puede. */
+    private String noSePuede(MsgAlmas.Entrada e) {
+        if (!DatosCliente.comprar) {
+            return new TranslationTextComponent("renacer.compra.boton.apagado").getString();
+        }
+        if (e.estado == Alma.RITUAL) {
+            return new TranslationTextComponent("renacer.compra.boton.ritual").getString();
+        }
+        if (e.estado == Alma.LLEVADA && !e.portador.isEmpty() && minecraft.getConnection() != null
+                && minecraft.getConnection().getPlayerInfo(e.portador) != null) {
+            return new TranslationTextComponent("renacer.compra.boton.llevan").getString();
+        }
+        if (altarOcupado()) {
+            return new TranslationTextComponent("renacer.compra.boton.ocupado").getString();
+        }
+        return null;
     }
 
     private int ancho() {
@@ -76,6 +139,21 @@ public class RegistroAlmas extends Screen {
             int y = arriba() + i * FILA;
             boolean soyYo = yo != null && e.id.equals(yo.getUUID());
             if (e.estado == Alma.PENDIENTE) {
+                continue;
+            }
+            if (compra()) {
+                if (soyYo) {
+                    continue;
+                }
+                String no = noSePuede(e);
+                String txt = no != null ? no : new TranslationTextComponent("renacer.compra.boton", precio()).getString();
+                int w = MathHelper.clamp(font.width(txt) + 14, 90, 156);
+                Button b = addButton(new Button(x1 - w, y + 9, w, 20,
+                        no != null ? new StringTextComponent(txt) : new StringTextComponent(txt).withStyle(TextFormatting.GOLD), bt -> {
+                            Red.CANAL.sendToServer(new MsgAccion(MsgAccion.COMPRAR, e.id, altar));
+                            onClose();
+                        }));
+                b.active = no == null && alcanza();
                 continue;
             }
             if (soyYo) {
@@ -134,11 +212,21 @@ public class RegistroAlmas extends Screen {
         ms.pushPose();
         ms.translate(width / 2F, y0 + 7, 0);
         ms.scale(1.5F, 1.5F, 1.5F);
-        drawCenteredString(ms, font, new TranslationTextComponent("renacer.registro.titulo").withStyle(TextFormatting.BOLD), 0, 0,
-                ((int) (late * 255) << 24) | 0x9FE8FF);
+        drawCenteredString(ms, font, new TranslationTextComponent(compra() ? "renacer.compra.titulo" : "renacer.registro.titulo").withStyle(TextFormatting.BOLD), 0, 0,
+                ((int) (late * 255) << 24) | (compra() ? 0xFFE08A : 0x9FE8FF));
         ms.popPose();
-        String modo = new TranslationTextComponent("renacer.registro.modo." + DatosCliente.modo).getString();
-        drawCenteredString(ms, font, new TranslationTextComponent("renacer.registro.modo", modo), width / 2, y0 + 23, 0xFF9AA8B8);
+        if (compra()) {
+            // el precio, y si no alcanza, en rojo
+            if (!DatosCliente.comprar) {
+                drawCenteredString(ms, font, new TranslationTextComponent("renacer.compra.apagado"), width / 2, y0 + 23, 0xFFFF8080);
+            } else {
+                drawCenteredString(ms, font, new TranslationTextComponent(alcanza() ? "renacer.compra.precio" : "renacer.compra.falta", precio()), width / 2,
+                        y0 + 23, alcanza() ? 0xFFFFD25A : 0xFFFF8080);
+            }
+        } else {
+            String modo = new TranslationTextComponent("renacer.registro.modo." + DatosCliente.modo).getString();
+            drawCenteredString(ms, font, new TranslationTextComponent("renacer.registro.modo", modo), width / 2, y0 + 23, 0xFF9AA8B8);
+        }
         List<MsgAlmas.Entrada> l = DatosCliente.almas();
         ClientPlayerEntity yo = minecraft.player;
         if (l.isEmpty() || yo == null) {
@@ -149,9 +237,15 @@ public class RegistroAlmas extends Screen {
             for (int i = 0; i < caben() && desde + i < l.size(); i++) {
                 fila(ms, l.get(desde + i), yo, x0, arriba() + i * FILA, x1, t);
             }
+            int pagW = 0;
             if (l.size() > caben()) {
                 String pag = (desde + 1) + "-" + Math.min(l.size(), desde + caben()) + " / " + l.size();
+                pagW = font.width(pag) + 8;
                 font.draw(ms, pag, x1 - font.width(pag), y1 - 11, 0xFF708090);
+            }
+            if (!compra() && DatosCliente.comprar && !DatosCliente.esAlma(yo.getUUID())) {
+                String pista = new TranslationTextComponent("renacer.registro.comprar", precio()).getString();
+                font.draw(ms, recorta(pista, x1 - x0 - pagW), x0, y1 - 11, 0xFFB89A50);
             }
         }
         super.render(ms, mx, my, parcial);

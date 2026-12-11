@@ -16,6 +16,7 @@ import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.nbt.ListNBT;
 import net.minecraft.network.play.server.STitlePacket;
 import net.minecraft.particles.ParticleTypes;
@@ -449,16 +450,35 @@ public final class Muerte {
             p.displayClientMessage(new TranslationTextComponent("renacer.altar.ocupado"), true);
             return;
         }
+        if (!hayEspacio(altar)) {
+            p.displayClientMessage(new TranslationTextComponent("renacer.altar.espacio"), true);
+            return;
+        }
+        st.shrink(1);
+        empezarRitual(p, altar, a, new TranslationTextComponent("renacer.chat.ritual", p.getScoreboardName(), a.nombre));
+        Renacer.LOGGER.info("RENACER_RITUAL {} pone la reliquia de {} en {} {} {}", p.getScoreboardName(), a.nombre, altar.getBlockPos().getX(),
+                altar.getBlockPos().getY(), altar.getBlockPos().getZ());
+    }
+
+    /** ¿Hay lugar sobre el altar? (ahí aparece el que renace). */
+    private static boolean hayEspacio(AltarTile altar) {
         World w = altar.getLevel();
         BlockPos pos = altar.getBlockPos();
         for (int i = 1; i <= 2; i++) {
             BlockPos q = pos.above(i);
-            if (!w.getBlockState(q).getCollisionShape(w, q).isEmpty()) {
-                p.displayClientMessage(new TranslationTextComponent("renacer.altar.espacio"), true);
-                return;
+            if (w == null || !w.getBlockState(q).getCollisionShape(w, q).isEmpty()) {
+                return false;
             }
         }
-        st.shrink(1);
+        return true;
+    }
+
+    /** Empieza el ritual de {@code a} en el altar: lo trajo {@code p} (con su reliquia o comprando su alma). */
+    private static void empezarRitual(ServerPlayerEntity p, AltarTile altar, Alma a, TranslationTextComponent aviso) {
+        MinecraftServer s = p.getServer();
+        Almas almas = Almas.get(s);
+        World w = altar.getLevel();
+        BlockPos pos = altar.getBlockPos();
         a.estado = Alma.RITUAL;
         a.altarDim = w.dimension().location().toString();
         a.altar = pos;
@@ -466,8 +486,7 @@ public final class Muerte {
         a.portadorNombre = p.getScoreboardName();
         almas.setDirty();
         altar.empezar(a.id, a.nombre, a.piel, false);
-        Renacer.LOGGER.info("RENACER_RITUAL {} pone la reliquia de {} en {} {} {}", p.getScoreboardName(), a.nombre, pos.getX(), pos.getY(), pos.getZ());
-        todos(s, new TranslationTextComponent("renacer.chat.ritual", p.getScoreboardName(), a.nombre).withStyle(TextFormatting.LIGHT_PURPLE));
+        todos(s, aviso.withStyle(TextFormatting.LIGHT_PURPLE));
         // el alma va al altar a ver su ritual
         ServerPlayerEntity muerto = s.getPlayerList().getPlayer(a.id);
         if (muerto != null && muerto.isSpectator() && w instanceof ServerWorld) {
@@ -478,6 +497,172 @@ public final class Muerte {
                     new TranslationTextComponent("renacer.titulo.ritual2", p.getScoreboardName()).withStyle(TextFormatting.GRAY));
         }
         sync(s);
+    }
+
+    // ------------------------------------------------------------------ comprar un alma (por si murió muy lejos)
+
+    /** Cuánto se acerca uno al altar para comprar (bloques). */
+    public static final double CERCA_ALTAR = 8;
+
+    /**
+     * Comprar un alma: {@code p}, junto a un Altar del Renacer, paga el precio (tótems de la inmortalidad y, si se puso, niveles de
+     * experiencia) y el alma de {@code id} empieza su ritual ahí mismo, sin que nadie vaya por su reliquia. Su reliquia se va de donde
+     * estaba (el cuerpo se queda sin ella). Devuelve "ok" o por qué no se pudo (y se lo dice al jugador).
+     */
+    public static String comprar(ServerPlayerEntity p, UUID id, BlockPos pos) {
+        MinecraftServer s = p.getServer();
+        Almas almas = Almas.get(s);
+        Alma a = id == null ? null : almas.de(id);
+        String no = puedeComprar(p, almas, a, pos);
+        if (!"ok".equals(no)) {
+            TranslationTextComponent m;
+            switch (no) {
+                case "la_trae":
+                    m = new TranslationTextComponent("renacer.compra.la_trae", a.portadorNombre, a.nombre);
+                    break;
+                case "ritual":
+                    m = new TranslationTextComponent("renacer.compra.ritual", a.nombre);
+                    break;
+                case "totems":
+                case "niveles":
+                    m = new TranslationTextComponent("renacer.compra.falta", precio(almas.precioTotems, almas.precioNiveles));
+                    break;
+                case "ocupado":
+                    m = new TranslationTextComponent("renacer.altar.ocupado");
+                    break;
+                case "espacio":
+                    m = new TranslationTextComponent("renacer.altar.espacio");
+                    break;
+                default:
+                    m = new TranslationTextComponent("renacer.compra." + no);
+                    break;
+            }
+            p.displayClientMessage(m.withStyle(TextFormatting.RED), true);
+            Renacer.LOGGER.info("RENACER_COMPRA_NO {} {} ({})", p.getScoreboardName(), a == null ? "?" : a.nombre, no);
+            return no;
+        }
+        AltarTile altar = (AltarTile) p.level.getBlockEntity(pos);
+        // paga: los tótems (primero los de las manos) y los niveles; en creativo no paga
+        if (!p.isCreative()) {
+            quitarTotems(p, almas.precioTotems);
+            if (almas.precioNiveles > 0) {
+                p.giveExperienceLevels(-almas.precioNiveles);
+            }
+        }
+        // el tótem se rompe como cuando te salva de morir (lo ven todos los que estén cerca; a él le sale en la pantalla)
+        p.level.broadcastEntityEvent(p, (byte) 35);
+        // su reliquia se va de donde estaba
+        ServerWorld cw = mundo(s, a.dim);
+        if (a.estado == Alma.CUERPO) {
+            Entity c = cw == null || a.cuerpo == null ? null : cw.getEntity(a.cuerpo);
+            if (c instanceof CuerpoEntity) {
+                ((CuerpoEntity) c).ponerReliquia(false);
+                cw.sendParticles(ParticleTypes.SOUL, c.getX(), c.getY() + 0.6, c.getZ(), 30, 0.3, 0.6, 0.3, 0.06);
+                cw.sendParticles(ParticleTypes.END_ROD, c.getX(), c.getY() + 0.8, c.getZ(), 16, 0.15, 1.2, 0.15, 0.08);
+                cw.playSound(null, c.getX(), c.getY(), c.getZ(), SoundEvents.SOUL_ESCAPE, SoundCategory.PLAYERS, 1.5F, 0.8F);
+            }
+        } else if (a.estado == Alma.LLEVADA && a.rdim != null) {
+            // tirada en el suelo (o en el inventario de alguien que no está): si está cargada, se deshace; si no, se deshace sola al renacer
+            ServerWorld rw = mundo(s, a.rdim);
+            if (rw != null) {
+                net.minecraft.util.math.AxisAlignedBB caja = new net.minecraft.util.math.AxisAlignedBB(a.rx - 3, a.ry - 3, a.rz - 3, a.rx + 3, a.ry + 3, a.rz + 3);
+                for (ItemEntity ie : rw.getEntitiesOfClass(ItemEntity.class, caja,
+                        e -> ReliquiaItem.esReliquia(e.getItem()) && a.id.equals(ReliquiaItem.dueno(e.getItem())))) {
+                    rw.sendParticles(ParticleTypes.SOUL, ie.getX(), ie.getY() + 0.3, ie.getZ(), 20, 0.2, 0.4, 0.2, 0.05);
+                    ie.remove();
+                }
+            }
+        }
+        // el alma llega al altar
+        ServerWorld w = p.getLevel();
+        w.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, pos.getX() + 0.5, pos.getY() + 1.4, pos.getZ() + 0.5, 60, 0.3, 0.5, 0.3, 0.5);
+        w.playSound(null, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, Registros.SONIDO_ALMA.get(), SoundCategory.PLAYERS, 1.5F, 1.2F);
+        Renacer.LOGGER.info("RENACER_COMPRA {} compra el alma de {} en {} {} {} ({} totems, {} niveles)", p.getScoreboardName(), a.nombre, pos.getX(),
+                pos.getY(), pos.getZ(), p.isCreative() ? 0 : almas.precioTotems, p.isCreative() ? 0 : almas.precioNiveles);
+        empezarRitual(p, altar, a, new TranslationTextComponent("renacer.chat.compro", p.getScoreboardName(), a.nombre,
+                precio(almas.precioTotems, almas.precioNiveles)));
+        return "ok";
+    }
+
+    /** Si {@code p} puede comprar el alma {@code a} en el altar de {@code pos}: "ok" o por qué no. */
+    private static String puedeComprar(ServerPlayerEntity p, Almas almas, Alma a, BlockPos pos) {
+        if (!almas.comprar) {
+            return "apagado";
+        }
+        if (!p.isAlive() || p.isSpectator() || almas.muerto(p.getUUID())) {
+            return "alma";
+        }
+        if (a == null || a.estado == Alma.PENDIENTE || a.id.equals(p.getUUID())) {
+            return "nadie";
+        }
+        if (a.estado == Alma.RITUAL) {
+            return "ritual";
+        }
+        if (a.estado == Alma.LLEVADA && a.portador != null) {
+            if (a.portador.equals(p.getUUID())) {
+                return "la_tienes";
+            }
+            if (p.getServer().getPlayerList().getPlayer(a.portador) != null) {
+                return "la_trae";
+            }
+        }
+        if (pos == null || !(p.level.getBlockEntity(pos) instanceof AltarTile)
+                || p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) > CERCA_ALTAR * CERCA_ALTAR) {
+            return "lejos";
+        }
+        AltarTile altar = (AltarTile) p.level.getBlockEntity(pos);
+        if (altar.enRitual()) {
+            return "ocupado";
+        }
+        if (!hayEspacio(altar)) {
+            return "espacio";
+        }
+        if (!p.isCreative()) {
+            if (p.inventory.countItem(Items.TOTEM_OF_UNDYING) < almas.precioTotems) {
+                return "totems";
+            }
+            if (p.experienceLevel < almas.precioNiveles) {
+                return "niveles";
+            }
+        }
+        return "ok";
+    }
+
+    /** Quita {@code n} tótems: primero el de la mano, luego el de la otra mano y luego los del inventario. */
+    private static void quitarTotems(ServerPlayerEntity p, int n) {
+        int falta = n;
+        ItemStack[] manos = {p.getMainHandItem(), p.getOffhandItem()};
+        for (ItemStack st : manos) {
+            if (falta > 0 && st.getItem() == Items.TOTEM_OF_UNDYING) {
+                int k = Math.min(falta, st.getCount());
+                st.shrink(k);
+                falta -= k;
+            }
+        }
+        for (int i = 0; i < p.inventory.getContainerSize() && falta > 0; i++) {
+            ItemStack st = p.inventory.getItem(i);
+            if (st.getItem() == Items.TOTEM_OF_UNDYING) {
+                int k = Math.min(falta, st.getCount());
+                st.shrink(k);
+                falta -= k;
+            }
+        }
+        p.inventory.setChanged();
+    }
+
+    /** El precio en palabras: "1 tótem", "2 tótems y 10 niveles", "gratis". */
+    public static ITextComponent precio(int totems, int niveles) {
+        ITextComponent t = totems <= 0 ? null
+                : totems == 1 ? new TranslationTextComponent("renacer.precio.totem") : new TranslationTextComponent("renacer.precio.totems", totems);
+        ITextComponent n = niveles <= 0 ? null
+                : niveles == 1 ? new TranslationTextComponent("renacer.precio.nivel") : new TranslationTextComponent("renacer.precio.niveles", niveles);
+        if (t == null && n == null) {
+            return new TranslationTextComponent("renacer.precio.gratis");
+        }
+        if (t == null) {
+            return n;
+        }
+        return n == null ? t : new TranslationTextComponent("renacer.precio.y", t, n);
     }
 
     /** Se rompió el altar antes de renacer: la reliquia cae ahí mismo. */
@@ -808,7 +993,7 @@ public final class Muerte {
                 e.asignados = String.join(", ", a.asignadosNombres);
                 l.add(e);
             }
-            Red.a(p, new MsgAlmas(l, almas.modo));
+            Red.a(p, new MsgAlmas(l, almas.modo).precio(almas.comprar, almas.precioTotems, almas.precioNiveles));
         }
     }
 

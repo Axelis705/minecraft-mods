@@ -10,9 +10,12 @@ import net.minecraftforge.fml.network.simple.SimpleChannel;
 
 import java.util.Optional;
 
-/** El canal del mod: lo que el servidor le cuenta a cada jugador (almas y misiones, cámara del ritual, destello al renacer). */
+/**
+ * El canal del mod: lo que el servidor le cuenta a cada jugador (almas y misiones, cámara del ritual, destello al renacer, dónde andan los
+ * fantasmas) y lo que pide el jugador desde el Registro de almas (misiones, ayuda, comprar un alma).
+ */
 public final class Red {
-    private static final String VERSION = "2";
+    private static final String VERSION = "3";
     public static final SimpleChannel CANAL = NetworkRegistry.newSimpleChannel(new ResourceLocation(Renacer.MODID, "main"), () -> VERSION,
             VERSION::equals, VERSION::equals);
 
@@ -29,6 +32,8 @@ public final class Red {
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         CANAL.registerMessage(i++, MsgAccion.class, MsgAccion::escribir, MsgAccion::leer, MsgAccion::manejar,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CANAL.registerMessage(i++, MsgFantasmas.class, MsgFantasmas::escribir, MsgFantasmas::leer, MsgFantasmas::manejar,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     public static void a(ServerPlayerEntity p, Object msg) {
