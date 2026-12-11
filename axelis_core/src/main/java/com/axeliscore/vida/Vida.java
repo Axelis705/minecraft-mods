@@ -115,6 +115,8 @@ public final class Vida {
         //#if MC >= 26.1
         //$$ PlayerInteractEvent.RightClickBlock.BUS.addListener(Vida::alClicBloque);
         //$$ net.minecraftforge.event.entity.living.LivingDropsEvent.BUS.addListener(Vida::alSoltar);
+        //$$ net.minecraftforge.event.entity.item.ItemTossEvent.BUS.addListener(
+        //$$         (java.util.function.Consumer<net.minecraftforge.event.entity.item.ItemTossEvent>) Vida::alTirar);
         //$$ net.minecraftforge.event.entity.living.LivingAttackEvent.BUS.addListener(
         //$$         (java.util.function.Predicate<net.minecraftforge.event.entity.living.LivingAttackEvent>) e -> protege(e.getEntity(), e.getSource()));
         //#else
@@ -392,19 +394,40 @@ public final class Vida {
      * cactus ni las explosiones, y brilla para verlo de lejos y a través de las paredes.
      */
     private static void alSoltar(net.minecraftforge.event.entity.living.LivingDropsEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !quiere(p, TUMBA) || e.getDrops().isEmpty()) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !quiere(p, TUMBA) || e.getDrops() == null || e.getDrops().isEmpty()) {
             return;
         }
         for (net.minecraft.world.entity.item.ItemEntity ie : e.getDrops()) {
-            ie.lifespan = 72000;
-            //#if MC < 26.1
-            ie.setInvulnerable(true);
-            //#endif
-            ie.setGlowingTag(true);
-            guardadas++;
+            aSalvo(p, ie);
         }
-        Plat.msg(p, Component.translatable("axelis_core.vida.tumba").withStyle(ChatFormatting.GRAY), false);
     }
+
+    //#if MC >= 26.1
+    //$$ /**
+    //$$  * En 26.x lo que suelta un jugador al morir ya no pasa por el evento de "lo que suelta una criatura": cada objeto sale como si
+    //$$  * lo tirara. Se reconocen porque el jugador ya está muerto cuando salen.
+    //$$  */
+    //$$ private static void alTirar(net.minecraftforge.event.entity.item.ItemTossEvent e) {
+    //$$     if (e.getPlayer() instanceof ServerPlayer p && p.isDeadOrDying() && quiere(p, TUMBA) && e.getEntity() != null) {
+    //$$         aSalvo(p, e.getEntity());
+    //$$     }
+    //$$ }
+    //#endif
+
+    /** Deja a salvo un objeto que soltó al morir y le avisa al jugador (una vez por muerte). */
+    private static void aSalvo(ServerPlayer p, net.minecraft.world.entity.item.ItemEntity ie) {
+        ie.lifespan = 72000;
+        Plat.invulnerable(ie);
+        ie.setGlowingTag(true);
+        guardadas++;
+        long ahora = p.level().getGameTime();
+        Long antes = AVISO_TUMBA.put(p.getUUID(), ahora);
+        if (antes == null || ahora - antes > 40 || ahora < antes) {
+            Plat.msg(p, Component.translatable("axelis_core.vida.tumba").withStyle(ChatFormatting.GRAY), false);
+        }
+    }
+
+    private static final Map<UUID, Long> AVISO_TUMBA = new ConcurrentHashMap<>();
 
     // ---- sentarse en escaleras y losas
 
