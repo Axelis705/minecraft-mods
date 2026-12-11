@@ -33,6 +33,8 @@ public class Alma {
     public double rx, ry, rz;
     public UUID portador;
     public String portadorNombre = "";
+    /** Cuándo se vio la reliquia en el inventario de alguien por última vez (tiempo del mundo): si no se ve, la dejaron en un cofre o algo así. */
+    public long visto;
     /** El inventario que tenía al morir (se le regresa al renacer). */
     public ListNBT inventario = new ListNBT();
     /** A quién le toca la misión: a todos o solo a {@link #asignados}. */
@@ -77,6 +79,7 @@ public class Alma {
             t.putUUID("portador", portador);
         }
         t.putString("portadorNombre", portadorNombre);
+        t.putLong("visto", visto);
         t.put("inventario", inventario);
         t.putBoolean("todos", todos);
         ListNBT a = new ListNBT();
@@ -121,6 +124,7 @@ public class Alma {
             a.portador = t.getUUID("portador");
         }
         a.portadorNombre = t.getString("portadorNombre");
+        a.visto = t.getLong("visto");
         a.inventario = t.getList("inventario", Constants.NBT.TAG_COMPOUND);
         a.todos = t.getBoolean("todos");
         ListNBT as = t.getList("asignados", Constants.NBT.TAG_COMPOUND);

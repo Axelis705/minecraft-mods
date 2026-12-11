@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "renacer:altar"
+    },
+    "title": {
+      "translate": "advancements.renacer.raiz.title"
+    },
+    "description": {
+      "translate": "advancements.renacer.raiz.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "background": "minecraft:textures/block/crying_obsidian.png"
+  },
+  "criteria": {
+    "siempre": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

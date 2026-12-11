@@ -53,6 +53,9 @@ public final class HudMision {
         }
     }
 
+    /** Más allá de esto (o en otra dimensión) se le sugiere comprar el alma en un altar. */
+    private static final double LEJOS = 400;
+
     private static int panelAlma(MatrixStack ms, FontRenderer f, ClientPlayerEntity yo, MsgAlmas.Entrada e, int y, float parcial) {
         List<String> lineas = new ArrayList<>();
         lineas.add(new TranslationTextComponent("renacer.hud.alma").getString());
@@ -61,7 +64,13 @@ public final class HudMision {
                 : e.asignados.isEmpty() ? new TranslationTextComponent("renacer.hud.mision_nadie", e.nombre).getString()
                         : new TranslationTextComponent("renacer.hud.mision_de", e.asignados).getString();
         lineas.add(quien);
-        return panel(ms, f, yo, e, lineas, y, 0xFF6FE3FF, 0xFFBFF6FF, parcial);
+        // también le pueden comprar el alma (si quedó muy lejos)
+        String extra = null;
+        if (DatosCliente.comprar && (e.estado == Alma.CUERPO || e.estado == Alma.LLEVADA && e.portador.isEmpty())) {
+            extra = new TranslationTextComponent("renacer.hud.te_compran",
+                    com.renacer.Muerte.precio(DatosCliente.precioTotems, DatosCliente.precioNiveles).getString()).getString();
+        }
+        return panel(ms, f, yo, e, lineas, extra, y, 0xFF6FE3FF, 0xFFBFF6FF, parcial);
     }
 
     private static int panelMision(MatrixStack ms, FontRenderer f, ClientPlayerEntity yo, MsgAlmas.Entrada e, int y, float parcial) {
@@ -69,7 +78,15 @@ public final class HudMision {
         lineas.add(new TranslationTextComponent("renacer.hud.mision").getString());
         lineas.add(new TranslationTextComponent("renacer.hud.rescata", e.nombre).getString());
         lineas.add(donde(e, false));
-        return panel(ms, f, yo, e, lineas, y, 0xFFFFD25A, 0xFFFFF1C2, parcial);
+        // ¿muy lejos (o en otra dimensión)? se puede comprar su alma en un altar
+        String extra = null;
+        boolean libre = e.estado == Alma.CUERPO || e.estado == Alma.LLEVADA && e.portador.isEmpty();
+        boolean lejos = !yo.level.dimension().location().toString().equals(e.dim) || yo.distanceToSqr(e.x, e.y, e.z) > LEJOS * LEJOS;
+        if (DatosCliente.comprar && libre && lejos) {
+            extra = new TranslationTextComponent("renacer.hud.comprar",
+                    com.renacer.Muerte.precio(DatosCliente.precioTotems, DatosCliente.precioNiveles).getString()).getString();
+        }
+        return panel(ms, f, yo, e, lineas, extra, y, 0xFFFFD25A, 0xFFFFF1C2, parcial);
     }
 
     static String donde(MsgAlmas.Entrada e, boolean soyYo) {
@@ -92,9 +109,9 @@ public final class HudMision {
         }
     }
 
-    /** Un panel con barra de color a la izquierda; la última línea lleva la distancia y la flecha. */
-    private static int panel(MatrixStack ms, FontRenderer f, ClientPlayerEntity yo, MsgAlmas.Entrada e, List<String> lineas, int y, int acento, int claro,
-            float parcial) {
+    /** Un panel con barra de color a la izquierda; la última línea lleva la distancia y la flecha; {@code extra}, una pista abajo (dorada). */
+    private static int panel(MatrixStack ms, FontRenderer f, ClientPlayerEntity yo, MsgAlmas.Entrada e, List<String> lineas, String extra, int y, int acento,
+            int claro, float parcial) {
         String dim = yo.level.dimension().location().toString();
         boolean aqui = dim.equals(e.dim);
         boolean laTraigo = e.estado == Alma.LLEVADA && e.portador.equals(yo.getScoreboardName());
@@ -114,7 +131,10 @@ public final class HudMision {
         boolean flecha = aqui && !laTraigo && !dist.isEmpty();
         int wd = f.width(dist) + (flecha ? 14 : 0);
         w = Math.max(w, f.width(lineas.get(lineas.size() - 1)) + 8 + wd);
-        int x = 6, h = lineas.size() * 11 + 6;
+        if (extra != null) {
+            w = Math.max(w, f.width(extra));
+        }
+        int x = 6, h = (lineas.size() + (extra != null ? 1 : 0)) * 11 + 6;
         AbstractGui.fill(ms, x, y, x + w + 14, y + h, 0xA0101018);
         AbstractGui.fill(ms, x, y, x + 2, y + h, acento);
         float vida = 0.75F + 0.25F * MathHelper.sin((yo.tickCount + parcial) * 0.15F);
@@ -131,6 +151,9 @@ public final class HudMision {
                 double ang = Math.atan2(e.z - yo.getZ(), e.x - yo.getX()) - Math.toRadians(yo.yRot + 90);
                 flecha(ms, dx + 5, ly + 4, (float) ang, acento);
             }
+        }
+        if (extra != null) {
+            f.drawShadow(ms, extra, x + 7, y + 4 + lineas.size() * 11, 0xFFE8B850);
         }
         return y + h;
     }

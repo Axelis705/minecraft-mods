@@ -7,6 +7,7 @@ renacer modo cercania
 renacer modo manual
 renacer modo todos
 renacer estado
+renacer ayuda
 mision Nadie todos
 renacer precio 2 10
 renacer precio
@@ -26,7 +27,11 @@ renacer precio 1 0
 #expect RENACER_PRUEBA ok recupera su inventario
 #expect RENACER_PRUEBA ok sigue sin experiencia
 #expect RENACER_PRUEBA ok aparece sobre el altar (
+#expect RENACER_PRUEBA ok los logros y la receta del altar se cargaron
 #expect RENACER_PRUEBA ok muere otra vez (para comprar su alma)
+#expect RENACER_PRUEBA ok /kill no se lleva el cuerpo mientras su reliquia esta ahi
+#expect RENACER_CUERPO_NUEVO el cuerpo de Muerto_Prueba
+#expect RENACER_PRUEBA ok si el cuerpo se pierde, sale otro con su reliquia
 #expect RENACER_PRUEBA ok compra: sin totem no se puede
 #expect RENACER_PRUEBA ok compra: con el totem pero sin los 5 niveles no se puede
 #expect RENACER_PRUEBA ok compra: lejos del altar no se puede

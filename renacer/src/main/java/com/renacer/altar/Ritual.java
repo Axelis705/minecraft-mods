@@ -16,6 +16,8 @@ public final class Ritual {
     public static final int ENCIENDE = 0;
     /** El círculo de runas se abre en el suelo. */
     public static final int CIRCULO = 20, CIRCULO_FIN = 70;
+    /** Si el alma se compró: su reliquia baja del cielo y llega al cuenco en este tick. */
+    public static final int LLEGA = 30;
     /** Las almas llegan en espiral. */
     public static final int ALMAS = 45, ALMAS_FIN = 150;
     /** Baja el rayo de luz del cielo. */

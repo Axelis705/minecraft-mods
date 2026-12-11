@@ -109,6 +109,8 @@ public final class Apariciones {
             todos.add(en);
             dims.add(p.getLevel().dimension().location().toString());
         }
+        // hasta aquí, almas de verdad; de aquí en adelante, las de prueba
+        int deVerdad = todos.size();
         // los de prueba: una vuelta cada ~26 s, mirando hacia donde van
         Iterator<Prueba> it = PRUEBAS.iterator();
         while (it.hasNext()) {
@@ -140,8 +142,13 @@ public final class Apariciones {
                     continue;
                 }
                 double dx = en.x - v.getX(), dy = en.y - v.getY(), dz = en.z - v.getZ();
-                if (dx * dx + dy * dy + dz * dz <= ALCANCE * ALCANCE) {
+                double d2 = dx * dx + dy * dy + dz * dz;
+                if (d2 <= ALCANCE * ALCANCE) {
                     l.add(en);
+                }
+                // logro "¿Viste eso?": un vivo pasa junto a un alma de verdad
+                if (i < deVerdad && d2 < 8 * 8 && !v.isSpectator() && reloj % 20 == 0 && !Logros.tiene(v, Logros.FANTASMA)) {
+                    Logros.dar(v, Logros.FANTASMA);
                 }
             }
             Integer antes = ENVIADOS.get(v.getUUID());

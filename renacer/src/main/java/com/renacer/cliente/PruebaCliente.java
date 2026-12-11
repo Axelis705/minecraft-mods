@@ -317,9 +317,19 @@ public final class PruebaCliente {
         esperar("de día", 40);
         foto("f03_fantasma_de_dia");
         cmd("time set 18000");
-        // 2) comprar un alma: un alma de prueba muere y, con un tótem en la mano, se compra en el altar (su ritual empieza ahí)
-        cmd("renacer probar cuerpo");
-        hasta("aparece el alma de prueba", 100, () -> DatosCliente.almas().size() == 1);
+        // 2) un alma muere muy lejos (a 700 bloques): los vivos aprenden la receta del altar y su rastreador sugiere comprarla
+        cmd("forceload add 696 -4 704 4");
+        esperar("lejos cargado", 40);
+        cmd("renacer dev cuerpo 700 4 0");
+        hasta("aparece el alma lejana", 120, () -> DatosCliente.almas().size() == 1);
+        esperar("rastreador", 30);
+        paso("aprende la receta", mc -> {
+            check(mc.player.getRecipeBook().contains(new net.minecraft.util.ResourceLocation("renacer", "altar")),
+                    "al morir alguien, aprende la receta del Altar del Renacer");
+            return true;
+        });
+        foto("f04_rastreador_muy_lejos");
+        // 3) comprar su alma: con un tótem en la mano, clic derecho al altar
         cmd("give @s minecraft:totem_of_undying");
         paso("mano 1", mc -> {
             mc.player.inventory.selected = 0;
@@ -338,7 +348,7 @@ public final class PruebaCliente {
         });
         hasta("se abre para comprar", 40, () -> Minecraft.getInstance().screen instanceof RegistroAlmas && ((RegistroAlmas) Minecraft.getInstance().screen).compra());
         esperar("ventana", 15);
-        foto("f04_comprar_alma");
+        foto("f05_comprar_alma");
         paso("compra", mc -> {
             boolean boton = false;
             if (mc.screen != null) {
@@ -355,18 +365,44 @@ public final class PruebaCliente {
             return true;
         });
         hasta("empieza su ritual", 60, () -> tiempo() >= 0);
-        esperar("tótem", 6);
-        foto("f05_el_totem_se_rompe");
+        foto("f06_el_totem_se_rompe");
         paso("revisa la compra", mc -> {
             check(mc.player.inventory.countItem(Items.TOTEM_OF_UNDYING) == 0, "se gastó el tótem");
             check(DatosCliente.almas().size() == 1 && DatosCliente.almas().get(0).estado == Alma.RITUAL, "el alma comprada está en su ritual");
             check(mc.screen == null, "la ventana se cierra al comprar");
+            TileEntity te = mc.level.getBlockEntity(ALTAR);
+            check(te instanceof AltarTile && ((AltarTile) te).comprada, "el altar sabe que el alma se compró");
             return true;
         });
+        // su reliquia llega volando del cielo
+        ir(0.5, 4, -5, 0.5, 9, 6.5);
+        hasta("ritual t=10", 200, () -> tiempo() >= 10);
+        foto("f07_reliquia_baja_del_cielo");
+        hasta("ritual t=24", 200, () -> tiempo() >= 24);
+        foto("f08_reliquia_casi_llega");
+        hasta("ritual t=31", 200, () -> tiempo() >= Ritual.LLEGA + 1);
+        foto("f09_reliquia_llega");
         hasta("ritual t=150", 300, () -> tiempo() >= 150);
-        foto("f06_ritual_del_alma_comprada");
+        foto("f10_ritual_del_alma_comprada");
         hasta("termina su ritual", 400, () -> tiempo() < 0);
         hasta("el alma de prueba se olvida", 60, () -> DatosCliente.almas().isEmpty());
+        // 4) los logros de la pestaña Renacer
+        paso("abre los logros", mc -> {
+            net.minecraft.client.multiplayer.ClientAdvancementManager am = mc.player.connection.getAdvancements();
+            net.minecraft.advancements.Advancement raiz = am.getAdvancements().get(new net.minecraft.util.ResourceLocation("renacer", "raiz"));
+            check(raiz != null, "llega la pestaña de logros de Renacer");
+            if (raiz != null) {
+                am.setSelectedTab(raiz, true);
+            }
+            mc.setScreen(new net.minecraft.client.gui.advancements.AdvancementsScreen(am));
+            return true;
+        });
+        esperar("logros", 20);
+        foto("f11_logros");
+        paso("cierra los logros", mc -> {
+            mc.setScreen(null);
+            return true;
+        });
         fin();
     }
 

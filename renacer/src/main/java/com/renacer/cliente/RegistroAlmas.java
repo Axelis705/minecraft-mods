@@ -92,6 +92,9 @@ public class RegistroAlmas extends Screen {
         if (e.estado == Alma.RITUAL) {
             return new TranslationTextComponent("renacer.compra.boton.ritual").getString();
         }
+        if (e.estado == Alma.LLEVADA && !e.portador.isEmpty() && minecraft.player != null && e.portador.equals(minecraft.player.getScoreboardName())) {
+            return new TranslationTextComponent("renacer.compra.boton.tuya").getString();
+        }
         if (e.estado == Alma.LLEVADA && !e.portador.isEmpty() && minecraft.getConnection() != null
                 && minecraft.getConnection().getPlayerInfo(e.portador) != null) {
             return new TranslationTextComponent("renacer.compra.boton.llevan").getString();

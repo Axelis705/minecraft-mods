@@ -1,0 +1,22 @@
+{
+  "parent": "renacer:altar",
+  "display": {
+    "icon": {
+      "item": "minecraft:totem_of_undying"
+    },
+    "title": {
+      "translate": "advancements.renacer.trato.title"
+    },
+    "description": {
+      "translate": "advancements.renacer.trato.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

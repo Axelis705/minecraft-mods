@@ -76,7 +76,7 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
             Grieta.dibujar(ms, buf, cam, t, cx, cz, semilla);
             cuerpo(a, ms, buf, cam, t, cx, cz);
             hilos(ms, buf, cam, t, cx, cz, semilla);
-            reliquia(ms, buf, cam, t, cx, cz);
+            reliquia(ms, buf, cam, t, cx, cz, a.comprada);
             renace(ms, buf, cam, t);
         }
         ms.popPose();
@@ -319,13 +319,40 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
         }
     }
 
-    /** La reliquia (el alma): sube del cuenco, flota frente a la grieta y vuela hacia adentro. */
-    private void reliquia(MatrixStack ms, IRenderTypeBuffer buf, Quaternion cam, float t, double cx, double cz) {
+    /**
+     * La reliquia (el alma): sube del cuenco, flota frente a la grieta y vuela hacia adentro. Si el alma se compró ({@code comprada}), su
+     * reliquia llega volando del cielo, con una estela de luz, y se posa sobre el cuenco con un destello.
+     */
+    private void reliquia(MatrixStack ms, IRenderTypeBuffer buf, Quaternion cam, float t, double cx, double cz, boolean comprada) {
         if (t > Ritual.ABSORBE_FIN + 14) {
             return;
         }
+        if (comprada && t < Ritual.LLEGA + 10) {
+            // al llegar: un destello azul sobre el cuenco
+            float f = Ritual.entre(t, Ritual.LLEGA - 2, Ritual.LLEGA) * (1 - Ritual.lineal(t, Ritual.LLEGA, Ritual.LLEGA + 10));
+            if (f > 0.01F) {
+                IVertexBuilder halo = Pincel.luz(buf, Pincel.HALO);
+                Pincel.cartel(ms, halo, cam, 0, 2.25, 0, 3.2F * f, 0, 0.3F * f, 0.75F * f, f);
+            }
+        }
+        if (comprada && t < Ritual.LLEGA) {
+            // baja del cielo: rápido al principio y frenando al final, con su estela
+            float baja = Ritual.lineal(t, 0, Ritual.LLEGA);
+            float frena = 1 - (1 - baja) * (1 - baja) * (1 - baja);
+            float y = MathHelper.lerp(frena, 44F, 2.25F);
+            IVertexBuilder estela = Pincel.luz(buf, Pincel.RAYO);
+            float largo = 1.5F + 14F * (1 - frena);
+            Pincel.columna(ms, estela, y, y + largo, 0.55F, cx, cz, t * 0.2F, 0.12F, 0.35F, 0.6F);
+            Pincel.columna(ms, estela, y, y + largo * 0.7F, 0.22F, cx, cz, t * 0.3F, 0.5F, 0.85F, 1.0F);
+            ms.pushPose();
+            ms.translate(0, y, 0);
+            ms.mulPose(Vector3f.YP.rotationDegrees(t * 18F));
+            Reliquia3D.dibujar(ms, buf, cam, t * 2, 1.05F, 1.3F);
+            ms.popPose();
+            return;
+        }
         if (t <= Ritual.ABSORBE_FIN) {
-            float sube = Ritual.entre(t, 0, 34);
+            float sube = comprada ? 1F : Ritual.entre(t, 0, 34);
             double y = 1.0 + 1.25 * sube + 0.09 * MathHelper.sin(t * 0.12F);
             float entra = Ritual.entre(t, Ritual.ABSORBE, Ritual.ABSORBE_FIN);
             double x = 0, z = 0;

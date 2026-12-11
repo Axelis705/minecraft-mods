@@ -56,6 +56,7 @@ public final class Comandos {
         d.register(Commands.literal("renacer")
                 .executes(Comandos::estado)
                 .then(Commands.literal("estado").executes(Comandos::estado))
+                .then(Commands.literal("ayuda").executes(Comandos::ayuda))
                 .then(Commands.literal("modo").requires(s -> s.hasPermission(2))
                         .then(Commands.literal(Almas.TODOS).executes(c -> modo(c, Almas.TODOS)))
                         .then(Commands.literal(Almas.CERCANIA).executes(c -> modo(c, Almas.CERCANIA)))
@@ -143,7 +144,8 @@ public final class Comandos {
                     donde = new TranslationTextComponent("renacer.estado.cuerpo", (int) a.x, (int) a.y, (int) a.z).getString();
                     break;
                 case Alma.LLEVADA:
-                    donde = a.portadorNombre.isEmpty() ? new TranslationTextComponent("renacer.estado.suelo", (int) a.rx, (int) a.ry, (int) a.rz).getString()
+                    donde = Muerte.laTrae(c.getSource().getServer(), a) == null
+                            ? new TranslationTextComponent("renacer.estado.suelo", (int) a.rx, (int) a.ry, (int) a.rz).getString()
                             : new TranslationTextComponent("renacer.estado.llevada", a.portadorNombre).getString();
                     break;
                 case Alma.RITUAL:
@@ -170,6 +172,27 @@ public final class Comandos {
         Renacer.LOGGER.info("RENACER_MODO {}", modo);
         c.getSource().sendSuccess(new TranslationTextComponent("renacer.cmd.modo." + modo), true);
         Muerte.sync(c.getSource().getServer());
+        return 1;
+    }
+
+    /** {@code /renacer ayuda}: cómo se juega y los comandos (los de administrador, solo a quien puede usarlos). */
+    private static int ayuda(CommandContext<CommandSource> c) {
+        CommandSource s = c.getSource();
+        Almas almas = Almas.get(s.getServer());
+        s.sendSuccess(new TranslationTextComponent("renacer.ayuda.titulo").withStyle(TextFormatting.AQUA, TextFormatting.BOLD), false);
+        for (int i = 1; i <= 5; i++) {
+            if (i == 5 && !almas.comprar) {
+                continue;
+            }
+            s.sendSuccess(new TranslationTextComponent("renacer.ayuda." + i, Muerte.precio(almas.precioTotems, almas.precioNiveles))
+                    .withStyle(TextFormatting.GRAY), false);
+        }
+        if (s.hasPermission(2)) {
+            s.sendSuccess(new TranslationTextComponent("renacer.ayuda.ops").withStyle(TextFormatting.GOLD), false);
+            for (int i = 1; i <= 5; i++) {
+                s.sendSuccess(new TranslationTextComponent("renacer.ayuda.op" + i).withStyle(TextFormatting.GRAY), false);
+            }
+        }
         return 1;
     }
 

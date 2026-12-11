@@ -8,6 +8,8 @@ import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.WorldRenderer;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.particles.ParticleTypes;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.util.SoundEvents;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.vector.Matrix4f;
@@ -160,9 +162,16 @@ public final class Fantasmas {
                 it.remove();
                 continue;
             }
-            if (!f.fuera && mc.level.getPlayerByUUID(f.id) == null && mc.level.random.nextFloat() < 0.3F) {
-                mc.level.addParticle(ParticleTypes.SOUL, f.x1 + (mc.level.random.nextDouble() - 0.5) * 0.6, f.y1 + 0.2 + mc.level.random.nextDouble() * 1.4,
-                        f.z1 + (mc.level.random.nextDouble() - 0.5) * 0.6, 0, 0.01, 0);
+            if (!f.fuera && mc.level.getPlayerByUUID(f.id) == null) {
+                if (mc.level.random.nextFloat() < 0.3F) {
+                    mc.level.addParticle(ParticleTypes.SOUL, f.x1 + (mc.level.random.nextDouble() - 0.5) * 0.6, f.y1 + 0.2 + mc.level.random.nextDouble() * 1.4,
+                            f.z1 + (mc.level.random.nextDouble() - 0.5) * 0.6, 0, 0.01, 0);
+                }
+                // de cerca, de vez en cuando se oye un susurro (más o menos cada 8 segundos)
+                if (mc.player != null && f.alfa1 > 0.5F && mc.player.distanceToSqr(f.x1, f.y1, f.z1) < 10 * 10 && mc.level.random.nextInt(160) == 0) {
+                    mc.level.playLocalSound(f.x1, f.y1 + 1, f.z1, SoundEvents.SOUL_ESCAPE, SoundCategory.PLAYERS, 0.35F,
+                            0.55F + mc.level.random.nextFloat() * 0.35F, false);
+                }
             }
         }
     }

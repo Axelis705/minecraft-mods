@@ -32,6 +32,8 @@ public class AltarTile extends TileEntity implements ITickableTileEntity {
     public long inicio = -1;
     /** Ritual de muestra (/renacer probar): no hace renacer a nadie. */
     public boolean demo;
+    /** El alma se compró (con un tótem): su reliquia llega volando del cielo en vez de salir del cuenco. */
+    public boolean comprada;
     private boolean renacio;
 
     public AltarTile() {
@@ -48,6 +50,11 @@ public class AltarTile extends TileEntity implements ITickableTileEntity {
     }
 
     public void empezar(UUID dueno, String nombre, String piel, boolean demo) {
+        empezar(dueno, nombre, piel, demo, false);
+    }
+
+    public void empezar(UUID dueno, String nombre, String piel, boolean demo, boolean comprada) {
+        this.comprada = comprada;
         this.dueno = dueno;
         this.nombre = nombre;
         this.piel = piel == null ? "" : piel;
@@ -63,6 +70,7 @@ public class AltarTile extends TileEntity implements ITickableTileEntity {
         nombre = "";
         piel = "";
         demo = false;
+        comprada = false;
         renacio = false;
         cambio();
     }
@@ -94,6 +102,14 @@ public class AltarTile extends TileEntity implements ITickableTileEntity {
         ServerWorld w = (ServerWorld) level;
         double x = worldPosition.getX() + 0.5, y = worldPosition.getY() + 1.0, z = worldPosition.getZ() + 0.5;
         // los sonidos de la ceremonia (los de la grieta, el coro, el latido y el renacer son propios del mod)
+        if (comprada && t == 2) {
+            sonar(SoundEvents.TRIDENT_RIPTIDE_3, 1.4F, 0.55F);
+        }
+        if (comprada && t == Ritual.LLEGA) {
+            sonar(SoundEvents.RESPAWN_ANCHOR_SET_SPAWN, 1.3F, 1.5F);
+            w.sendParticles(ParticleTypes.SOUL, x, y + 0.4, z, 24, 0.3, 0.2, 0.3, 0.06);
+            w.sendParticles(ParticleTypes.END_ROD, x, y + 0.6, z, 16, 0.2, 0.2, 0.2, 0.12);
+        }
         switch ((int) t) {
             case 0:
                 sonar(SoundEvents.RESPAWN_ANCHOR_CHARGE, 1.2F, 0.7F);
@@ -209,6 +225,7 @@ public class AltarTile extends TileEntity implements ITickableTileEntity {
         piel = t.getString("piel");
         inicio = t.contains("inicio") ? t.getLong("inicio") : -1;
         demo = t.getBoolean("demo");
+        comprada = t.getBoolean("comprada");
         renacio = t.getBoolean("renacio");
     }
 
@@ -227,6 +244,7 @@ public class AltarTile extends TileEntity implements ITickableTileEntity {
         t.putString("piel", piel);
         t.putLong("inicio", inicio);
         t.putBoolean("demo", demo);
+        t.putBoolean("comprada", comprada);
         t.putBoolean("renacio", renacio);
     }
 
