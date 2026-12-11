@@ -745,14 +745,16 @@ Todo vive en `video/client/` y solo existe en 1.20.1 (en 1.21.1 y 26.3 los archi
 Calidad de vida para los cofres **de siempre** (no agrega bloques): sirve en cofres, cofres dobles, barriles, cofres de ender y cajas de
 shulker. Lo ve el jugador sin que ningún mod haga nada; se apaga en los ajustes (F8, "Mejoras de cofres") o con `cofres` en la configuración.
 
-- Los botones son **chicos (13 de alto), solo con su nombre, por fuera de la ventana y a la IZQUIERDA**, hechos como la propia
-  ventana de Minecraft (así los pidió Axelis: ni iconitos diminutos adentro, ni botones enormes; «uno chiquito a un lado que
-  solamente tenga el nombre»). Si la ventana del juego es tan chica que no caben a un lado, salen diminutos con dibujo, adentro.
-- **Junto al cofre**: *Ordenar* (junta pilas y acomoda en el orden del juego), *Guardar* (pasa del inventario lo que el cofre ya
-  tiene; con Shift, todo) y *Sacar*. **Junto al inventario**: *Ordenar* y *Repartir* (guardar en cofres cercanos).
-- **En el inventario**: *Ordenar* y *Repartir*, a la izquierda de sus casillas (con el libro de recetas abierto pasan a la
-  derecha). Repartir: cada cosa se va al cofre cercano que ya la tiene (`cofres_radio`, 6 bloques); el cofre que recibe se abre un
-  momento, suena y suelta chispas.
+- Los botones son **botoncitos de 11x11 con un dibujo** (al pasar el mouse dicen qué hacen), **pegados por fuera a la izquierda de
+  la ventana, uno por fila de casillas**. Así los eligió Axelis después de probar también botones con palabras (grandes a la derecha
+  y chicos a la izquierda: no le gustaron). Si la ventana del juego es tan chica que no caben a ese lado, van dentro, en los
+  renglones de los títulos.
+- **Junto a las filas del cofre**: *Ordenar* (junta pilas y acomoda en el orden del juego), *Guardar lo que ya hay* (pasa del
+  inventario lo que el cofre ya tiene; con Shift, todo) y *Sacar todo*. **Junto a las del inventario**: *Ordenar mi inventario* y
+  *Guardar en cofres cercanos*.
+- **En el inventario**: los mismos dos, junto a sus filas (con el libro de recetas abierto pasan a la derecha). Cofres cercanos:
+  cada cosa se va al cofre cercano que ya la tiene (`cofres_radio`, 6 bloques); el cofre que recibe se abre un momento, suena y
+  suelta chispas.
 - **Buscar**: la cajita arriba del cofre. Lo que coincide queda con marco dorado y lo demás se apaga; `@mod` busca por mod; clic
   derecho la borra; lo buscado se recuerda 45 s para ir de cofre en cofre.
 - **Espacios bloqueados**: Alt + clic en un espacio del inventario le pone candado: ni guardar ni ordenar lo tocan.
