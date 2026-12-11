@@ -44,7 +44,7 @@ public class Espiritin extends CoreMob {
     private int estado = HOMBRO;
     /** Ticks que su dueño lleva quieto, y si hay música cerca (se mira cada 2 segundos). */
     private int quietud;
-    private boolean musica, creeper;
+    private boolean musica, creeper, lluvia;
     /** Si descansa en el farol de su dueño: dónde está el farol, qué lugar de la ronda le toca y cuántos son. */
     private net.minecraft.core.BlockPos hogar;
     private int lugar, de = 1;
@@ -292,6 +292,9 @@ public class Espiritin extends CoreMob {
         if (vida % 40 == 1) {
             musica = hayMusica(d);
         }
+        if (vida % 20 == 3) {
+            lluvia = level().isRainingAt(d.blockPosition().above());
+        }
         if (vida % 5 == 0) {
             creeper = !level().getEntitiesOfClass(Mob.class, d.getBoundingBox().inflate(estado == ASUSTADO ? 7 : 5),
                     x -> x.isAlive() && EntityType.getKey(x.getType()).getPath().equals("creeper")).isEmpty();
@@ -301,7 +304,11 @@ public class Espiritin extends CoreMob {
             nuevo = DUERME;
         } else if (creeper) {
             nuevo = ASUSTADO;
-        } else if (musica) {
+        } else if (lluvia && elemento() == Elemento.FUEGO && !evolucionado()) {
+            // al de fuego, de cría, no le gusta mojarse: se resguarda detrás de su dueño
+            nuevo = ASUSTADO;
+        } else if (musica || lluvia && elemento() == Elemento.AGUA) {
+            // con música bailan todos; y el de agua, también bajo la lluvia
             nuevo = BAILA;
         } else if (estado == CABEZA ? !d.isSprinting() && !d.isSwimming() && !d.isFallFlying() && d.hurtTime == 0 : quietud > 160) {
             nuevo = CABEZA;

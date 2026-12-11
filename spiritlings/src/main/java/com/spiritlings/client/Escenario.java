@@ -140,7 +140,16 @@ final class Escenario {
             t.add("sin música", 2500, () -> {
                 t.cmd("setblock 2 -60 -5 minecraft:air");
                 t.cmd("kill @e[type=minecraft:item]");
+                t.cmd("weather rain");
             });
+            t.photo("35b_lluvia", 2500, () -> {
+            });
+            t.add("escampa", 2500, () -> {
+                t.check(estado() == Espiritin.ASUSTADO, "bajo la lluvia, Brasa de cría se resguarda detrás de mí (" + estado() + ")");
+                t.cmd("weather clear");
+                t.cmd("spiritlings nombre Chispita");
+            });
+            t.add("nombre", 300, () -> t.check("Chispita".equals(Nbt.s(datos(), "fuego.nombre")), "se le pone nombre con el comando"));
             // ---------------------------------------------------------------- lleva lo que le des en la manita
             t.add("flor", 1500, () -> {
                 t.cmd("item replace entity @a weapon.mainhand with minecraft:poppy");

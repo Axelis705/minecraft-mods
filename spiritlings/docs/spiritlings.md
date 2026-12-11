@@ -35,7 +35,8 @@ Usa Axelis Core 2.0.1 (va dentro del jar). Versiones: 1.20.1 y 26.3.
 7. **Nueve logros** en su propia pestaña (primer amigo, golosina, regalo, sombrero con vida, hogar, evolución, nivel 20, los cinco y
    el secreto). **Opciones** en `config/spiritlings.json`.
 8. Tiene vida propia: si te quedas quieto se te **sube a la cabeza**; se **esconde detrás de ti** si hay un creeper cerca; **baila** si
-   suena un tocadiscos; **duerme** contigo. Con una **etiqueta** (name tag) se le pone nombre.
+   suena un tocadiscos; **duerme** contigo; bajo la lluvia Brasa (de cría) se resguarda detrás de ti y Gota baila. Se le pone nombre con
+   `/spiritlings nombre <nombre>` o con una **etiqueta** (name tag).
 
 ## Para quien programa
 

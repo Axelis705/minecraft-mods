@@ -72,6 +72,8 @@
   "spiritlings.consejo.1": "· Agáchate y hazle clic derecho: con la mano vacía lo acaricias; con un objeto, lo carga por ti.",
   "spiritlings.consejo.2": "· Las golosinas de espíritu hacen crecer su lazo. En el nivel 10 evoluciona.",
   "spiritlings.consejo.3": "· Con un farol de espíritus, los que no te acompañan tienen hogar. Hay más por descubrir...",
+  "spiritlings.consejo.4": "· Ponle nombre: escribe /spiritlings nombre y el nombre que quieras (o usa una etiqueta).",
+  "spiritlings.nombre.puesto": "Ahora se llama %s",
   "spiritlings.sin_espiritu": "Todavía no tienes un espiritín: usa una semilla de espíritu",
   "spiritlings.guardado": "Tu espiritín está guardado: llámalo primero",
   "spiritlings.truco.espera": "El truco vuelve en %s s",

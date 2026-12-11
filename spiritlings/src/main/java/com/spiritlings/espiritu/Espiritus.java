@@ -184,9 +184,9 @@ public final class Espiritus {
         Fx.toastAxelis(p, new ItemStack(ModRegistry.SEMILLA.get()), Component.translatable("spiritlings.aviso.nuevo", Component.translatable(e.nombre())),
                 Component.translatable("spiritlings.aviso.teclas"), e.color);
         if (!Nbt.b(t, "consejos")) {
-            // la primera vez, tres consejos en el chat (lo que no se adivina solo)
+            // la primera vez, cuatro consejos en el chat (lo que no se adivina solo)
             t.putBoolean("consejos", true);
-            for (int k = 1; k <= 3; k++) {
+            for (int k = 1; k <= 4; k++) {
                 Plat.msg(p, Component.translatable("spiritlings.consejo." + k).withStyle(net.minecraft.ChatFormatting.GRAY), false);
             }
         }

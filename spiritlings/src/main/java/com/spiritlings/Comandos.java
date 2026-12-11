@@ -19,7 +19,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Comandos (solo operadores, para probar): {@code /spiritlings} dice que funciona; {@code dar <elemento>} hace nacer uno junto a ti;
+ * Comandos. Para cualquiera: {@code /spiritlings} dice que funciona y {@code nombre <texto>} le pone nombre a tu compañero. Solo
+ * operadores (para probar): {@code dar <elemento>} hace nacer uno junto a ti;
  * {@code lazo <n>} le suma lazo al compañero; {@code truco} lo hace sin espera; {@code galeria} pone a todos en fila (las
  * crías y los evolucionados) y {@code galeria quitar} los quita; {@code limpiar} borra tus espiritines; {@code ver} lo cuenta.
  */
@@ -98,7 +99,18 @@ public final class Comandos {
             }
             ent.calma();
             return 1;
-        })).then(Commands.literal("llamar").requires(Plat::isOp).executes(c -> {
+        })).then(Commands.literal("nombre").then(Commands.argument("texto", StringArgumentType.greedyString()).executes(c -> {
+            // cualquier jugador: le pone nombre a su compañero de ahora (hasta 16 letras)
+            ServerPlayer p = jugador(c.getSource());
+            Elemento e = p == null ? null : Espiritus.activo(p);
+            if (e == null) {
+                c.getSource().sendFailure(Component.translatable("spiritlings.sin_espiritu"));
+                return 0;
+            }
+            Espiritus.nombrar(p, e, StringArgumentType.getString(c, "texto"));
+            Plat.msg(p, Component.translatable("spiritlings.nombre.puesto", Espiritus.nombre(p, e)), true);
+            return 1;
+        }))).then(Commands.literal("llamar").requires(Plat::isOp).executes(c -> {
             ServerPlayer p = jugador(c.getSource());
             if (p == null) {
                 return 0;
