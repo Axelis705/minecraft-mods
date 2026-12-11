@@ -206,27 +206,72 @@ def idiomas():
         escribir(os.path.join(A, 'lang', n + '.json'), d)
 
 
-def icono():
-    im = Image.new('RGBA', (32, 32))
-    d = ImageDraw.Draw(im)
-    for y in range(32):
-        d.line([(0, y), (31, y)], fill=(int(70 + y * 3), int(110 + y * 3), int(170 + y * 2), 255))
-    # precipicio y personita con nieve
-    d.polygon([(0, 14), (13, 14), (13, 31), (0, 31)], fill=(110, 110, 120, 255))
-    d.line([(0, 14), (13, 14)], fill=(240, 246, 255, 255), width=2)
-    d.rectangle([7, 6, 10, 9], fill=(230, 180, 140, 255))
-    d.rectangle([7, 10, 10, 13], fill=(60, 140, 210, 255))
-    d.rectangle([7, 5, 10, 6], fill=(255, 255, 255, 255))
-    d.rectangle([6, 10, 6, 11], fill=(255, 255, 255, 255))
-    d.rectangle([11, 10, 11, 11], fill=(255, 255, 255, 255))
-    for (x, y) in ((18, 4), (24, 8), (28, 3), (21, 12), (27, 16), (16, 20)):
-        d.point((x, y), fill=(255, 255, 255, 255))
-    # ondas del eco
-    for r in (4, 7, 10):
-        d.arc([22 - r, 24 - r, 22 + r, 24 + r], 200, 340, fill=(255, 255, 255, 180 - r * 10))
-    im = im.resize((128, 128), Image.NEAREST)
-    im.save(os.path.join(R, 'icon.png'))
+def c(h, a=255):
+    h = h.lstrip('#')
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
 
+
+def mezcla(a, b, t):
+    return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(4))
+
+
+def dibujo_icono():
+    im = Image.new('RGBA', (32, 32))
+    px = im.load()
+    for y in range(32):
+        col = mezcla(c('1d2b45'), c('5f84ad'), y / 31)
+        for x in range(32):
+            px[x, y] = col
+    # copos
+    for (x, y) in ((2, 3), (7, 1), (27, 2), (30, 9), (1, 12), (29, 17), (4, 26), (26, 28), (14, 2), (21, 5)):
+        px[x, y] = c('ffffff')
+    # escarcha en las esquinas
+    for (cx, cy) in ((0, 0), (31, 0), (0, 31), (31, 31)):
+        for y in range(32):
+            for x in range(32):
+                d = abs(x - cx) + abs(y - cy)
+                if d < 6 and (x + y * 3) % 4 != 0:
+                    px[x, y] = mezcla(px[x, y], c('e6f4ff'), 0.85 if d < 4 else 0.5)
+    # la cabeza (cara de frente, pelo café)
+    piel, sombra = c('c99a76'), c('a97a58')
+    x0, y0 = 8, 10
+    for y in range(y0, y0 + 15):
+        for x in range(x0, x0 + 15):
+            px[x, y] = piel
+    for x in range(x0, x0 + 15):
+        for y in range(y0, y0 + 3):
+            px[x, y] = c('5b3a22')
+    for y in range(y0 + 3, y0 + 6):
+        px[x0, y] = c('5b3a22')
+        px[x0 + 14, y] = c('5b3a22')
+    for (ex, col) in ((x0 + 3, None), (x0 + 9, None)):
+        px[ex, y0 + 7] = c('ffffff')
+        px[ex + 1, y0 + 7] = c('3a6fd0')
+        px[ex + 2, y0 + 7] = c('ffffff') if ex > x0 + 5 else c('3a6fd0')
+    for x in range(x0 + 6, x0 + 9):
+        px[x, y0 + 9] = sombra
+    for x in range(x0 + 5, x0 + 10):
+        px[x, y0 + 11] = c('8a4b3c')
+    # mejillas rojas de frío
+    px[x0 + 2, y0 + 10] = c('e07a7a')
+    px[x0 + 12, y0 + 10] = c('e07a7a')
+    # nieve encima de la cabeza (con orilla irregular)
+    for x in range(x0 - 1, x0 + 16):
+        alto = 3 + ((x * 5) % 3)
+        for y in range(y0 - 3, y0 - 3 + alto):
+            px[x, y] = c('f6faff') if (x + y) % 5 else c('d9e8f7')
+    # el aliento (nubecitas a la derecha de la boca)
+    for (cx, cy, r) in ((25, 21, 2.2), (28, 19, 1.8), (30, 22, 1.2)):
+        for y in range(32):
+            for x in range(32):
+                if math.hypot(x - cx, y - cy) <= r:
+                    px[x, y] = mezcla(px[x, y], c('ffffff'), 0.75)
+    return im
+
+
+def icono():
+    """El ícono del mod (32x32 en pixel art, escalado a 128): una cara con nieve en el pelo, cachetes rojos de frío y su aliento."""
+    dibujo_icono().resize((128, 128), Image.NEAREST).save(os.path.join(R, 'icon.png'))
 
 if __name__ == '__main__':
     vineta()

@@ -2,6 +2,7 @@
 """Recursos de "Aldeanos con vida": la corona de flores (modelo 3D para la cabeza + ícono), idiomas, receta e ícono del mod.
 Uso: python3 aldeanos_vivos/herramientas/recursos.py"""
 import json
+import math
 import os
 
 from PIL import Image, ImageDraw
@@ -277,34 +278,105 @@ def idiomas():
         escribir(os.path.join(A, 'lang', n + '.json'), d)
 
 
-def icono_mod():
-    """Ícono provisional (128x128): un niño aldeano asomándose detrás de un arbusto al atardecer."""
-    im = Image.new('RGBA', (32, 32))
-    d = ImageDraw.Draw(im)
-    for y in range(32):
-        t = y / 31
-        d.line([(0, y), (31, y)], fill=(int(255 - 60 * t), int(170 - 70 * t), int(90 + 60 * t), 255))
-    d.ellipse([20, 14, 30, 24], fill=c('ffe082'))
-    d.rectangle([0, 24, 31, 31], fill=c('4f9a3c'))
-    # el niño (cabeza con nariz) asomándose
-    d.rectangle([9, 13, 16, 20], fill=c('bd8b6e'))
-    d.rectangle([11, 17, 13, 21], fill=c('a8735a'))
-    d.point((10, 15), fill=c('2e7d32'))
-    d.point((14, 15), fill=c('2e7d32'))
-    d.rectangle([9, 12, 16, 13], fill=c('6d4c41'))
-    # arbusto delante
-    for (x, y, r) in ((6, 24, 6), (13, 23, 6), (19, 25, 5)):
-        d.ellipse([x - r, y - r, x + r, y + r], fill=c('388e3c'))
-    for (x, y) in ((4, 21), (12, 19), (18, 22), (8, 26)):
-        d.point((x, y), fill=c('e53935'))
-    # globo "1, 2, 3…"
-    d.rounded_rectangle([17, 3, 30, 10], radius=2, fill=c('ffffff'))
-    d.polygon([(20, 10), (22, 10), (19, 13)], fill=c('ffffff'))
-    for i, x in enumerate((19, 23, 27)):
-        d.rectangle([x, 5, x + 1, 8], fill=c('4a3420'))
-    im = im.resize((128, 128), Image.NEAREST)
-    im.save(os.path.join(R, 'icon.png'))
+def mezcla(a, b, t):
+    return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(4))
 
+
+def dibujo_icono():
+    im = Image.new('RGBA', (32, 32))
+    px = im.load()
+    # cielo del atardecer
+    for y in range(32):
+        if y <= 13:
+            col = mezcla(c('3d3470'), c('d8708a'), y / 13)
+        else:
+            col = mezcla(c('d8708a'), c('ffb25e'), min(1, (y - 13) / 9))
+        for x in range(32):
+            px[x, y] = col
+    # estrellitas arriba
+    for (x, y) in ((3, 2), (9, 4), (17, 1), (28, 3), (23, 6)):
+        px[x, y] = c('fff2c8')
+    # el sol poniéndose (medio disco) y el mar con su reflejo
+    for y in range(14, 23):
+        for x in range(16, 32):
+            d = math.hypot(x - 24.5, y - 22.5)
+            if d <= 6.2:
+                px[x, y] = c('fff1a8') if d < 4.2 else c('ffd36b')
+    for y in range(23, 32):
+        for x in range(0, 32):
+            px[x, y] = mezcla(c('3c5f93'), c('2a3f6a'), (y - 23) / 8)
+    for (y, x0, x1) in ((24, 20, 29), (26, 21, 28), (28, 22, 27), (30, 23, 26)):
+        for x in range(x0, x1):
+            px[x, y] = c('ffd36b') if (x + y) % 3 else c('fff1a8')
+    # la orilla (barranco) a la izquierda: pasto y tierra
+    borde = 13
+    for y in range(19, 32):
+        for x in range(0, borde + 1):
+            if y <= 19:
+                px[x, y] = c('6cc24a') if (x % 3) else c('5aa83a')
+            elif y == 20:
+                px[x, y] = c('4f8f30') if x % 2 else c('6b4a2a')
+            else:
+                px[x, y] = c('7a5432') if (x * 7 + y * 3) % 5 else c('5f3f24')
+    # florecitas en el pasto
+    px[2, 18] = c('ff5a5a')
+    px[5, 18] = c('ffe066')
+    # el aldeano grande sentado en la orilla, de perfil, mirando al sol
+    piel, sombra, nariz = c('bd8a68'), c('9c6b4c'), c('8f5a40')
+    for y in range(7, 14):
+        for x in range(8, 14):
+            px[x, y] = piel
+    for x in range(8, 14):
+        px[x, 7] = c('5a3a26')  # pelo / gorro
+    px[8, 8] = c('5a3a26')
+    for x in range(10, 14):
+        px[x, 9] = c('3e2618')  # la ceja
+    px[12, 10] = c('ffffff')
+    px[13, 10] = c('2e7d32')  # el ojo verde
+    # la narizota de aldeano (sale dos pixeles y baja cuatro)
+    for y in range(10, 15):
+        px[14, y] = nariz
+    for y in range(11, 15):
+        px[15, y] = nariz
+    px[16, 13] = nariz
+    px[16, 14] = nariz
+    px[14, 10] = c('a8735a')
+    for y in range(12, 14):
+        px[8, y] = sombra
+    # la túnica (sentado): cuerpo y brazos cruzados
+    for y in range(14, 20):
+        for x in range(8, 14):
+            px[x, y] = c('6b4428') if x > 9 else c('573620')
+    for x in range(9, 14):
+        px[x, 16] = c('8a5c34')
+        px[x, 17] = c('8a5c34')
+    # las piernas colgando por fuera de la orilla
+    for y in range(19, 24):
+        for x in range(13, 16):
+            px[x, y] = c('4a3020') if x < 15 else c('3a2418')
+    # el niño, sentado a su lado (más chiquito)
+    for y in range(13, 18):
+        for x in range(3, 7):
+            px[x, y] = piel
+    for x in range(3, 7):
+        px[x, 13] = c('5a3a26')
+    px[5, 14] = c('3e2618')
+    px[6, 14] = c('3e2618')
+    px[6, 15] = c('2e7d32')
+    px[7, 15] = nariz
+    px[7, 16] = nariz
+    for y in range(18, 20):
+        for x in range(3, 7):
+            px[x, y] = c('3f6fb0')  # el niño trae túnica azul
+    # una notita (tararea)
+    for (x, y) in ((18, 3), (18, 4), (18, 5), (18, 6), (19, 3), (20, 4), (17, 6), (17, 7), (16, 7)):
+        px[x, y] = c('fff2c8')
+    return im
+
+
+def icono_mod():
+    """El ícono del mod (32x32 en pixel art, escalado a 128): un aldeano y un niño sentados en la orilla mirando el atardecer."""
+    dibujo_icono().resize((128, 128), Image.NEAREST).save(os.path.join(R, 'icon.png'))
 
 if __name__ == '__main__':
     textura_corona()
