@@ -104,7 +104,7 @@ public final class Apariciones {
             en.x = (float) p.getX();
             en.y = (float) p.getY();
             en.z = (float) p.getZ();
-            en.giro = p.yHeadRot;
+            en.giro = p.yRot;
             en.mira = p.xRot;
             todos.add(en);
             dims.add(p.getLevel().dimension().location().toString());
