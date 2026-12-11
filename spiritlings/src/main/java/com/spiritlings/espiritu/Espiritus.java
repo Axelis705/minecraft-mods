@@ -44,7 +44,7 @@ public final class Espiritus {
     public static final int NIVEL_EVO = 10, NIVEL_MAX = 20;
     private static final Map<UUID, Espiritin> FUERA = new HashMap<>();
     private static final Map<UUID, Integer> MUERTES = new HashMap<>();
-    private static final Map<UUID, Double> ALTURA = new HashMap<>();
+    private static final Map<UUID, Vec3> ALTURA = new HashMap<>();
     private static final java.util.Set<UUID> CAYENDO = new java.util.HashSet<>();
     private static int reloj;
     /** Opciones (config/spiritlings.json): cuánto tarda en volver el truco, cuánto lazo da una golosina y si hay ayudas de siempre. */
@@ -68,7 +68,7 @@ public final class Espiritus {
         c.save();
     }
     /** (Pruebas) Cuántos han nacido, evolucionado y hecho su truco. */
-    public static int nacidos, evolucionados, trucos, jardinCrecio, frenadas;
+    public static int nacidos, evolucionados, trucos, jardinCrecio, frenadas, salvadas;
 
     private Espiritus() {
     }
@@ -680,6 +680,16 @@ public final class Espiritus {
         }
     }
 
+    /** ¿Ese golpe no cuenta? Con Soplo acompañándote, los golpes de caída no te hacen nada. */
+    public static boolean sinCaida(net.minecraft.world.entity.LivingEntity quien, net.minecraft.world.damagesource.DamageSource golpe) {
+        if (quien instanceof ServerPlayer p && golpe.is(net.minecraft.tags.DamageTypeTags.IS_FALL)
+                && ayudas && activo(p) == Elemento.AIRE && afuera(p) != null) {
+            salvadas++;
+            return true;
+        }
+        return false;
+    }
+
     /** La ayuda de siempre mientras está afuera. */
     private static void pasivo(ServerPlayer p, Elemento e, boolean evo, boolean mayor) {
         boolean lento = reloj % 40 == 0;
@@ -716,17 +726,24 @@ public final class Espiritus {
                 }
             }
             case AIRE -> {
-                // si vas cayendo rápido te frena: no hay daño de caída
-                // (en el servidor la velocidad de un jugador no dice nada: se mide cuánto bajó desde el tick anterior)
-                Double antes = ALTURA.put(p.getUUID(), p.getY());
-                if (antes != null && p.getY() - antes < -0.55 && !p.onGround() && !p.isFallFlying() && !p.getAbilities().flying) {
+                // si vas cayendo rápido te atrapa con un soplo y bajas flotando (agachado caes normal); de daño de caída, nada (sinCaida)
+                // (en el servidor la velocidad de un jugador no dice nada: se mide cuánto se movió desde el tick anterior)
+                Vec3 antes = ALTURA.put(p.getUUID(), p.position());
+                if (antes != null && p.getY() - antes.y < -0.55 && p.getY() - antes.y > -4 && !p.onGround() && !p.isFallFlying()
+                        && !p.getAbilities().flying && !p.isShiftKeyDown() && !p.isInWater() && !p.isPassenger()) {
                     Plat.efecto(p, "minecraft:slow_falling", 60, 0);
+                    // el soplo: lo frena de golpe (conserva hacia dónde iba) y de ahí baja despacio
+                    p.setDeltaMovement(p.getX() - antes.x, -0.12, p.getZ() - antes.z);
+                    if (p.connection != null) {
+                        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(p));
+                    }
+                    Efectos.lanzar((ServerLevel) p.level(), M + ":llamar_aire", p.position(), new Vec3(0, 1, 0), 0.9F);
+                    Combate.sonido(p.level(), p.position(), "minecraft:entity.phantom.flap", 0.7F, 1.5F);
                     CAYENDO.add(p.getUUID());
                     frenadas++;
                 }
                 if (CAYENDO.contains(p.getUUID())) {
-                    // desde que empezó a caer fuerte y hasta que toque el suelo, la caída no cuenta (igual en todas las versiones;
-                    // no se hace siempre para no quitarle los golpes críticos, que necesitan ir cayendo un poquito)
+                    // desde que lo atrapó y hasta que toque el suelo, la caída no cuenta
                     if (p.onGround() || p.isInWater()) {
                         CAYENDO.remove(p.getUUID());
                     }

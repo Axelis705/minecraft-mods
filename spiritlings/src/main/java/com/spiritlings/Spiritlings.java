@@ -52,6 +52,17 @@ public class Spiritlings {
         PlayerStore.syncOnLogin(MODID);
         AxelisCore.onLogin(Espiritus::alEntrar);
         AxelisCore.onServerTick(Espiritus::tick);
+        // con Soplo a tu lado, caer no te lastima
+        //#if MC >= 26.1
+        //$$ net.minecraftforge.event.entity.living.LivingAttackEvent.BUS.addListener(
+        //$$         (java.util.function.Predicate<net.minecraftforge.event.entity.living.LivingAttackEvent>) e -> Espiritus.sinCaida(e.getEntity(), e.getSource()));
+        //#else
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.living.LivingAttackEvent e) -> {
+            if (Espiritus.sinCaida(e.getEntity(), e.getSource())) {
+                e.setCanceled(true);
+            }
+        });
+        //#endif
         Actions.on(Espiritus.TRUCO, (jugador, datos) -> Espiritus.truco(jugador));
         Actions.on(Espiritus.LLAMAR, (jugador, datos) -> Espiritus.alternar(jugador));
         Actions.on(Espiritus.ELEGIR, (jugador, datos) -> Espiritus.elegir(jugador, Elemento.de(Nbt.s(datos, "e"))));

@@ -13,7 +13,7 @@ Usa Axelis Core 2.0.1 (va dentro del jar). Versiones: 1.20.1 y 26.3.
    | Fuego | fogata, magma, horno | Brasa | alumbra (evolucionado: el fuego no te quema) | **Llamarada**: quema a los enemigos y cocina la comida tirada |
    | Agua | agua, hielo, prismarina | Gota | respiras bajo el agua (evo: nadas rápido) | **Marea**: te cura y hace crecer los cultivos |
    | Tierra | pasto, tierra, hojas, musgo | Brote | picas más rápido (evo: mucho más) | **Raíces**: atrae objetos y experiencia, enreda enemigos |
-   | Aire | lana, nieve o muy alto (Y 150+) | Soplo | no hay daño de caída (evo: saltas más) | **Ráfaga**: te lanza hacia donde miras |
+   | Aire | lana, nieve o muy alto (Y 150+) | Soplo | no hay daño de caída: te atrapa con un soplo y bajas flotando (agachado caes normal, igual sin daño; evo: saltas más) | **Ráfaga**: te lanza hacia donde miras |
    | Luz | piedra luminosa, linterna, antorcha | Lucero | ves en la oscuridad (evo: delata monstruos) | **Destello**: delata, debilita y quema no muertos |
 
    Hay un **sexto, secreto**: Umbra (sombra), que nace sobre obsidiana, sculk o arena de almas. No sale en la ayuda de la semilla
