@@ -102,7 +102,10 @@ final class Escenario {
                 });
             }
             t.add("repetido", 800, () -> t.cmd("execute positioned 6 -60 6 run spiritlings sembrar"));
-            t.add("repetido: no nace otro", 300, () -> t.check(Espiritus.nacidos == antes[0] + ids.length, "no nace dos veces el mismo elemento"));
+            t.add("repetido: no nace otro", 300, () -> {
+                t.check(Espiritus.nacidos == antes[0] + ids.length, "no nace dos veces el mismo elemento");
+                t.check(Nbt.b(datos(), "logro.amigo") && Nbt.b(datos(), "logro.cinco") && Nbt.b(datos(), "logro.secreto"), "se apuntan los logros de reunirlos");
+            });
             // ---------------------------------------------------------------- el compañero al hombro (en primera y tercera persona)
             t.add("a mi sitio", 1500, () -> {
                 t.lookFrom(0.5, -60, -6.5, 0.5, -59, 6.5);

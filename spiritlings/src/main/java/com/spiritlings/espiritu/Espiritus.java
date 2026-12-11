@@ -163,6 +163,17 @@ public final class Espiritus {
         Fx.titleAxelis(p, Component.translatable(e.nombre()), Component.translatable("spiritlings.nacio", Component.translatable(e.clave())), e.color);
         Fx.toastAxelis(p, new ItemStack(ModRegistry.SEMILLA.get()), Component.translatable("spiritlings.aviso.nuevo", Component.translatable(e.nombre())),
                 Component.translatable("spiritlings.aviso.teclas"), e.color);
+        logro(p, "amigo");
+        if (e.secreto()) {
+            logro(p, "secreto");
+        }
+        boolean todos = true;
+        for (Elemento x : Elemento.values()) {
+            todos &= x.secreto() || tiene(p, x);
+        }
+        if (todos) {
+            logro(p, "cinco");
+        }
         nacidos++;
         Spiritlings.LOGGER.info("SP_NACE {} {}", p.getGameProfile().getName(), e.id);
         return true;
@@ -271,6 +282,22 @@ public final class Espiritus {
         }
     }
 
+    /**
+     * Le da un logro (una sola vez; se apunta con el jugador para no repetir). Se otorga con el comando del juego, que es igual en
+     * todas las versiones.
+     */
+    public static void logro(ServerPlayer p, String id) {
+        CompoundTag t = datos(p);
+        if (Nbt.b(t, "logro." + id)) {
+            return;
+        }
+        t.putBoolean("logro." + id, true);
+        PlayerStore.save(p, M);
+        MinecraftServer s = ((ServerLevel) p.level()).getServer();
+        s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withSuppressedOutput(),
+                "advancement grant " + p.getScoreboardName() + " only " + M + ":spiritlings/" + id);
+    }
+
     // ------------------------------------------------------------------ lazo, niveles y evolución
 
     /** Suma lazo al compañero de ahora. Avisa al subir de nivel y, al llegar al 10, evoluciona. */
@@ -298,6 +325,9 @@ public final class Espiritus {
                 ent.alFrente(50);
                 ent.playAction("happy");
             }
+            if (n1 >= NIVEL_MAX) {
+                logro(p, "maximo");
+            }
             if (n1 >= NIVEL_EVO && !Nbt.b(t, e.id + ".evo")) {
                 t.putBoolean(e.id + ".evo", true);
                 if (ent != null) {
@@ -324,6 +354,7 @@ public final class Espiritus {
         Fx.flash(p, 0x55FFFFFF, 12);
         Fx.rayosCerca(l, donde, 24, 0xFF000000 | e.color, 40);
         Fx.titleAxelis(p, nombre(p, e), Component.translatable("spiritlings.evoluciono.sub"), e.color);
+        logro(p, "evolucion");
         evolucionados++;
         Spiritlings.LOGGER.info("SP_EVOLUCIONA {} {}", p.getGameProfile().getName(), e.id);
     }
@@ -341,6 +372,7 @@ public final class Espiritus {
         Combate.sonido(ent.level(), ent.position(), "minecraft:entity.generic.eat", 0.8F, 1.5F);
         Combate.particulas(ent.level(), "heart", ent.position().add(0, 0.7, 0), 5, 0.3, 0.25, 0.3, 0.02);
         voz(ent, 1.2F);
+        logro(p, "golosina");
         lazo(p, lazoGolosina);
     }
 

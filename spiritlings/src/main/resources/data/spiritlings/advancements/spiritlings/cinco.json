@@ -1,0 +1,24 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:amethyst_cluster",
+   "id": "minecraft:amethyst_cluster"
+  },
+  "title": {
+   "translate": "advancements.spiritlings.cinco.title"
+  },
+  "description": {
+   "translate": "advancements.spiritlings.cinco.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "hecho": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "spiritlings:spiritlings/amigo"
+}

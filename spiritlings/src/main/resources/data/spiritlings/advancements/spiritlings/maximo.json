@@ -1,0 +1,24 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:dragon_breath",
+   "id": "minecraft:dragon_breath"
+  },
+  "title": {
+   "translate": "advancements.spiritlings.maximo.title"
+  },
+  "description": {
+   "translate": "advancements.spiritlings.maximo.description"
+  },
+  "frame": "challenge",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "hecho": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "spiritlings:spiritlings/evolucion"
+}

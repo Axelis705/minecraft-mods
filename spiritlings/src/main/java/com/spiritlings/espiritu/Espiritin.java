@@ -245,7 +245,12 @@ public class Espiritin extends CoreMob {
         int antes = estado;
         estado = nuevo;
         switch (nuevo) {
-            case CABEZA -> playAction("sentado", 1000000);
+            case CABEZA -> {
+                playAction("sentado", 1000000);
+                if (dueno != null && level().getPlayerByUUID(dueno) instanceof ServerPlayer d) {
+                    Espiritus.logro(d, "cabeza");
+                }
+            }
             case ASUSTADO -> {
                 playAction("asustado", 1000000);
                 Espiritus.voz(this, 1.5F);
@@ -334,6 +339,7 @@ public class Espiritin extends CoreMob {
             if (!lleva.isEmpty()) {
                 Plat.give(p, lleva);
             }
+            Espiritus.logro(p, "regalo");
             // se pone delante a enseñar lo que le dieron
             alHombro();
             alFrente(60);
