@@ -181,7 +181,7 @@ public class Espiritin extends CoreMob {
         long hora = Plat.dayTime(level()) % 24000L;
         boolean noche = hora > 13000 && hora < 23000;
         double a = lugar * Math.PI * 2 / de + (noche ? 0 : vida * 0.012);
-        double r = noche ? 1.05 : 1.8, alto = noche ? 0.05 : 0.7 + Math.sin(vida * 0.05 + lugar * 1.7) * 0.3;
+        double r = noche ? 1.25 + de * 0.12 : 1.9, alto = noche ? -0.35 : 0.7 + Math.sin(vida * 0.05 + lugar * 1.7) * 0.3;
         Vec3 c = Vec3.atCenterOf(hogar);
         Vec3 falta = c.add(Math.cos(a) * r, alto, Math.sin(a) * r).subtract(position());
         Vec3 v = falta.scale(0.15);

@@ -24,6 +24,7 @@ import net.minecraft.world.phys.Vec3;
  *     <li>{@code E-11_susto}: se esconde detrás cuando aparece un creeper.</li>
  *     <li>{@code E-12_baile}: baila con el tocadiscos.</li>
  *     <li>{@code E-13_cabeza}: va sentado en la cabeza mientras su dueño camina.</li>
+ *     <li>{@code E-14_farol}: el farol al atardecer con todos alrededor; cae la noche y se duermen.</li>
  * </ul>
  */
 final class VideoEspiritus {
@@ -191,6 +192,21 @@ final class VideoEspiritus {
             });
             grabar(t, new Grabadora.Toma("E-13_cabeza", 7F, Camarografo.orbita(YO, 18F).distancia(3.6F).altura(2.3F)).conJugador()
                     .en(2.5F, () -> Protagonista.get().cortar().natural().caminar(new Vec3(0.5, -60, 9.5))));
+        }
+        // ---------------------------------------------------------------- E-14: el farol de noche, con todos alrededor
+        if (Grabadora.quiere("E-14_farol")) {
+            limpio(t, "E-14", 1500, 12800, null, () -> {
+                for (String e : elementos) {
+                    t.cmd(S + " dar " + e);
+                }
+                t.cmd("fill -3 -60 4 3 -58 10 minecraft:air");
+                t.cmd("execute positioned 0 -60 7 run " + S + " hogar");
+            });
+            t.add("E-14: llegan", 7000, () -> t.cmd("tp @a 0.5 -60 2.5 0 0"));
+            // empieza al atardecer con todos dando vueltas; a media toma cae la noche y se acurrucan a dormir
+            grabar(t, new Grabadora.Toma("E-14_farol", 10F,
+                    Grabadora.mover(new Vec3(4.5, -57.6, 2.5), new Vec3(-3.5, -58.6, 4.0), new Vec3(0.5, -59.0, 7.5), new Vec3(0.5, -59.2, 7.5), 10F)).conJugador()
+                    .en(4.5F, () -> t.cmd("time set 14500")));
         }
         t.add("fin", 500, () -> {
             Protagonista.soltar();

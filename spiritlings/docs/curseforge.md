@@ -24,9 +24,14 @@ Spiritlings are tiny elemental companions. They float by your shoulder, can't be
 
 **They feel alive.** Stand still and yours climbs onto your head. A creeper shows up and it hides behind you. Play a music disc and it dances. Go to bed and it sleeps too. Hand it any item and it carries it around. Name it with a name tag.
 
+**Give them a home.** Place a **Spirit Lantern** and the spiritlings that aren't following you float around it. At night they cuddle up to its light and sleep. Their bond keeps growing while they rest there. Sneak + right click one and it comes with you.
+
 **Recipes**
 - Spirit Seed: wheat seeds in the middle, amethyst shard above and below, glowstone dust left and right.
 - Spirit Treat (x2): sugar + sweet berries + wheat.
+- Spirit Lantern: lantern in the middle, amethyst shard above and on both sides, smooth stone slab below.
+
+**Nine advancements** in their own tab — including one for finding the secret sixth.
 
 **Keys** (rebindable): V trick · B your spiritlings · H call / store.
 
@@ -57,8 +62,13 @@ Los espiritines son compañeros elementales chiquitos. Flotan junto a tu hombro,
 
 **Tienen vida propia.** Si te quedas quieto se te sube a la cabeza. Si aparece un creeper se esconde detrás de ti. Con un disco de música, baila. Si duermes, duerme. Dale cualquier objeto y lo carga. Ponle nombre con una etiqueta.
 
+**Dales un hogar.** Pon un **Farol de espíritus** y los que no te acompañan flotan a su alrededor. De noche se acurrucan junto a su luz y duermen. Su lazo sigue creciendo mientras descansan ahí. Agachado + clic derecho en uno y se va contigo.
+
 **Recetas**
 - Semilla de espíritu: semillas de trigo al centro, fragmento de amatista arriba y abajo, polvo de piedra luminosa a los lados.
 - Golosina de espíritu (x2): azúcar + bayas dulces + trigo.
+- Farol de espíritus: linterna al centro, fragmento de amatista arriba y a los lados, losa de piedra lisa abajo.
+
+**Nueve logros** en su propia pestaña, incluido el de encontrar al sexto.
 
 **Teclas** (se pueden cambiar): V truco · B tus espiritines · H llamar / guardar.

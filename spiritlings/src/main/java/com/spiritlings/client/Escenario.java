@@ -245,7 +245,7 @@ final class Escenario {
             t.add("farol", 4500, () -> {
                 Screens.close();
                 t.cmd("execute positioned 0 -60 -1 run spiritlings hogar");
-                t.lookFrom(0.5, -60, -6.5, 0.5, -59.2, -0.5);
+                t.lookFrom(0.5, -60, -5.0, 0.5, -59.4, -0.5);
             });
             t.photo("80_farol_de_dia", 500, () -> t.check(enElFarol() == 5, "los que no me acompañan descansan en el farol (" + enElFarol() + ")"));
             t.photo("81_farol_de_noche", 4500, () -> t.cmd("time set 18000"));

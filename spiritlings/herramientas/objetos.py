@@ -72,25 +72,31 @@ def farol():
     piedra = Image.new("RGBA", (16, 16))
     for y in range(16):
         for x in range(16):
-            v = 92 + rnd.randint(-8, 8) - (10 if (x in (0, 15) or y in (0, 15)) else 0)
-            piedra.putpixel((x, y), (v, v + 2, v + 12, 255))
-    for x in range(16):  # filo dorado arriba y abajo
-        piedra.putpixel((x, 1), (236, 196, 92, 255))
-        piedra.putpixel((x, 14), (176, 132, 52, 255))
-    cristal = Image.new("RGBA", (16, 16))
+            v = rnd.randint(-6, 6) - (12 if (x in (0, 15) or y in (0, 15)) else 0)
+            piedra.putpixel((x, y), (58 + v, 62 + v, 88 + v, 255))
+    oro = Image.new("RGBA", (16, 16))
     for y in range(16):
         for x in range(16):
-            d = abs(x - 7.5) + abs(y - 7.5)
-            t = max(0.0, 1 - d / 11)
-            r, g, b = (int(150 + 105 * t), int(190 + 65 * t), int(255))
-            if (x + y) % 5 == 0:
-                r, g, b = min(255, r + 30), min(255, g + 20), 255
+            v = rnd.randint(-10, 10) + (22 if (x + y) % 7 == 0 else 0) - (26 if (x in (0, 15) or y in (0, 15)) else 0)
+            oro.putpixel((x, y), (max(0, min(255, 232 + v)), max(0, min(255, 186 + v)), max(0, min(255, 78 + v // 2)), 255))
+    cristal = Image.new("RGBA", (16, 16))
+    arriba, abajo = (150, 240, 255), (150, 110, 255)
+    for y in range(16):
+        for x in range(16):
+            t = y / 15
+            r, g, b = (int(arriba[i] + (abajo[i] - arriba[i]) * t) for i in range(3))
+            if (x - y) % 6 == 0:  # facetas: rayitas claras en diagonal
+                r, g, b = min(255, r + 70), min(255, g + 40), 255
+            elif (x + y) % 6 == 3:
+                r, g, b = int(r * 0.86), int(g * 0.86), int(b * 0.95)
+            if x in (0, 15) or y in (0, 15):
+                r, g, b = int(r * 0.62), int(g * 0.62), int(b * 0.85)
             cristal.putpixel((x, y), (r, g, b, 255))
-    for i in range(16):  # aristas más oscuras: se lee como cristal tallado
-        for x, y in ((i, 0), (i, 15), (0, i), (15, i)):
-            cristal.putpixel((x, y), (110, 140, 235, 255))
+    for x, y in ((4, 3), (5, 3), (4, 4), (10, 9), (11, 9)):  # destellos
+        cristal.putpixel((x, y), (255, 255, 255, 255))
     os.makedirs(os.path.join(A, "textures", "block"), exist_ok=True)
     piedra.save(os.path.join(A, "textures", "block", "farol_base.png"))
+    oro.save(os.path.join(A, "textures", "block", "farol_oro.png"))
     cristal.save(os.path.join(A, "textures", "block", "farol_cristal.png"))
 
     def caja(desde, hasta, tex, sombra=True, giro=None):
@@ -101,17 +107,27 @@ def farol():
             e["rotation"] = giro
         return e
 
+    elementos = [
+        caja([2, 0, 2], [14, 2, 14], "#base"),
+        caja([3, 2, 3], [13, 3, 13], "#oro"),
+        caja([6, 3, 6], [10, 4, 10], "#base"),
+        # el cristal: un cubo y otro girado 45 grados (se ve tallado)
+        caja([5.5, 4.5, 5.5], [10.5, 10.5, 10.5], "#cristal", False),
+        caja([5.5, 4.5, 5.5], [10.5, 10.5, 10.5], "#cristal", False, {"angle": 45, "axis": "y", "origin": [8, 8, 8]}),
+        caja([7, 10.5, 7], [9, 12, 9], "#cristal", False),
+        # techito
+        caja([3, 12, 3], [13, 13, 13], "#oro"),
+        caja([4.5, 13, 4.5], [11.5, 14, 11.5], "#base"),
+        caja([7, 14, 7], [9, 16, 9], "#oro"),
+    ]
+    for x in (3, 12):  # cuatro postes dorados
+        for z in (3, 12):
+            elementos.append(caja([x, 3, z], [x + 1, 12, z + 1], "#oro"))
     modelo = {
         "parent": "minecraft:block/block",
-        "textures": {"base": "spiritlings:block/farol_base", "cristal": "spiritlings:block/farol_cristal", "particle": "spiritlings:block/farol_cristal"},
-        "elements": [
-            caja([3, 0, 3], [13, 2, 13], "#base"),
-            caja([5, 2, 5], [11, 4, 11], "#base"),
-            caja([7, 4, 7], [9, 6, 9], "#base"),
-            caja([5.5, 6, 5.5], [10.5, 12, 10.5], "#cristal", False, {"angle": 45, "axis": "y", "origin": [8, 8, 8]}),
-            caja([6.5, 5, 6.5], [9.5, 13.5, 9.5], "#cristal", False),
-            caja([7, 13.5, 7], [9, 15, 9], "#base"),
-        ],
+        "textures": {"base": "spiritlings:block/farol_base", "oro": "spiritlings:block/farol_oro", "cristal": "spiritlings:block/farol_cristal",
+                     "particle": "spiritlings:block/farol_cristal"},
+        "elements": elementos,
     }
     os.makedirs(os.path.join(A, "models", "block"), exist_ok=True)
     os.makedirs(os.path.join(A, "blockstates"), exist_ok=True)

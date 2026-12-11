@@ -19,7 +19,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * descansan ahí su lazo sigue creciendo. Todo lo lleva {@link Espiritus} (el bloque no guarda nada).
  */
 public class FarolBlock extends CoreBlock {
-    private static final VoxelShape FORMA = Block.box(3, 0, 3, 13, 15, 13);
+    private static final VoxelShape FORMA = Block.box(2, 0, 2, 14, 16, 14);
 
     public FarolBlock(Properties props) {
         super(props);
