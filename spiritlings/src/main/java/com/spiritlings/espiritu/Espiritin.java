@@ -284,8 +284,13 @@ public class Espiritin extends CoreMob {
             return;
         }
         Vec3 v = falta.scale(pegado);
-        if (v.length() > 1.4) {
-            v = v.normalize().scale(1.4);
+        if (estado != CABEZA && paso.lengthSqr() < 16) {
+            // si su dueño sube o baja (salta, cae, lo atrapa Soplo), va con él: no se queda arriba en las caídas
+            v = v.add(0, paso.y, 0);
+        }
+        double tope = Math.max(1.4, paso.length() + 0.8);
+        if (v.length() > tope) {
+            v = v.normalize().scale(tope);
         }
         setDeltaMovement(lejos < 0.03 ? Vec3.ZERO : v);
     }
