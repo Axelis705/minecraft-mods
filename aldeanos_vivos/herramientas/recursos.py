@@ -201,7 +201,8 @@ def icono_corona():
 def modelos():
     B = os.path.join(A, 'models', 'item')
     escribir(os.path.join(B, 'corona_flores_3d.json'), modelo_corona())
-    icono = {"parent": "minecraft:item/generated", "textures": {"layer0": f"{M}:item/corona_flores"}}
+    escribir(os.path.join(B, 'corona_flores_icono.json'), {"parent": "minecraft:item/generated", "textures": {"layer0": f"{M}:item/corona_flores"}})
+    icono = {"parent": f"{M}:item/corona_flores_icono"}
     # 1.20.1: el mismo objeto con dos modelos (el ícono plano en el inventario, la corona 3D en la cabeza y en la mano)
     escribir(os.path.join(B, 'corona_flores.json'), {
         "loader": "forge:separate_transforms",
@@ -209,11 +210,14 @@ def modelos():
         "base": {"parent": f"{M}:item/corona_flores_3d"},
         "perspectives": {"gui": icono, "fixed": icono, "ground": icono},
     })
-    # 26.x: el modelo es el ícono, y la definición del objeto elige cuál usar (items/corona_flores.json)
-    escribir(os.path.join(B, 'corona_flores@1.21.4.json'), icono)
+    # 26.x: ese modelo no se copia (su "loader" es de Forge 1.20.1); la definición del objeto elige el ícono o la corona 3D
+    viejo = os.path.join(B, 'corona_flores@1.21.4.json')
+    if os.path.exists(viejo):
+        os.remove(viejo)
+    open(os.path.join(B, 'corona_flores.json@1.21.2.quitar'), 'w').close()
     escribir(os.path.join(A, 'items', 'corona_flores.json'), {"model": {
         "type": "minecraft:select", "property": "minecraft:display_context",
-        "cases": [{"when": ["gui", "ground", "fixed"], "model": {"type": "minecraft:model", "model": f"{M}:item/corona_flores"}}],
+        "cases": [{"when": ["gui", "ground", "fixed"], "model": {"type": "minecraft:model", "model": f"{M}:item/corona_flores_icono"}}],
         "fallback": {"type": "minecraft:model", "model": f"{M}:item/corona_flores_3d"}}})
 
 

@@ -6,22 +6,13 @@
   },
   "perspectives": {
     "gui": {
-      "parent": "minecraft:item/generated",
-      "textures": {
-        "layer0": "aldeanos_vivos:item/corona_flores"
-      }
+      "parent": "aldeanos_vivos:item/corona_flores_icono"
     },
     "fixed": {
-      "parent": "minecraft:item/generated",
-      "textures": {
-        "layer0": "aldeanos_vivos:item/corona_flores"
-      }
+      "parent": "aldeanos_vivos:item/corona_flores_icono"
     },
     "ground": {
-      "parent": "minecraft:item/generated",
-      "textures": {
-        "layer0": "aldeanos_vivos:item/corona_flores"
-      }
+      "parent": "aldeanos_vivos:item/corona_flores_icono"
     }
   }
 }

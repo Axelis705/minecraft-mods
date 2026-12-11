@@ -11,7 +11,7 @@
         ],
         "model": {
           "type": "minecraft:model",
-          "model": "aldeanos_vivos:item/corona_flores"
+          "model": "aldeanos_vivos:item/corona_flores_icono"
         }
       }
     ],
