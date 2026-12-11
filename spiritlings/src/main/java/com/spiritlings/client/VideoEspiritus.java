@@ -1,0 +1,210 @@
+//#if MC < 1.20.5
+package com.spiritlings.client;
+
+import com.axeliscore.test.ClientTest;
+import com.axeliscore.video.client.Camarografo;
+import com.axeliscore.video.client.Grabadora;
+import com.axeliscore.video.client.Pieles;
+import com.axeliscore.video.client.Protagonista;
+import com.spiritlings.Spiritlings;
+import java.util.function.Supplier;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Las tomas de Spiritlings para redes (flujo "Grabar tomas", {@code mod=spiritlings}, {@code escenario=spiritlings_video},
+ * {@code bioma=plains}, {@code piso=grass_block}, {@code naturaleza=si}). Cada toma en su archivo, horizontal, sin interfaz, con la
+ * acción al centro (se recorta a vertical):
+ * <ul>
+ *     <li>{@code E-01_nace}: usa la semilla en una fogata y nace Brasa.</li>
+ *     <li>{@code E-02_los_seis}: paseo de cámara por las seis crías y los seis evolucionados.</li>
+ *     <li>{@code E-03_paseo}: caminando con su compañero al hombro.</li>
+ *     <li>{@code E-04_truco_<elemento>} (seis): cada truco con enemigos alrededor.</li>
+ *     <li>{@code E-10_evolucion}: la evolución completa.</li>
+ *     <li>{@code E-11_susto}: se esconde detrás cuando aparece un creeper.</li>
+ *     <li>{@code E-12_baile}: baila con el tocadiscos.</li>
+ *     <li>{@code E-13_cabeza}: va sentado en la cabeza mientras su dueño camina.</li>
+ * </ul>
+ */
+final class VideoEspiritus {
+    private static final Supplier<Entity> YO = Protagonista::entidadJugador;
+    private static final String S = Spiritlings.MODID;
+
+    private VideoEspiritus() {
+    }
+
+    static void registrar() {
+        ClientTest.scenario(S + "_video", VideoEspiritus::escenario);
+    }
+
+    /** Deja el lugar limpio y al jugador en el origen mirando al sur, con ese compañero (o ninguno). */
+    private static void limpio(ClientTest.Script t, String nombre, long espera, int hora, String elemento, Runnable extra) {
+        t.add(nombre + ": preparar", espera, () -> {
+            Protagonista.soltar();
+            t.cmd("kill @e[type=!player]");
+            t.cmd("time set " + hora);
+            t.cmd("clear @a");
+            t.cmd("effect clear @a");
+            t.cmd("tp @a 0.5 -60 0.5 0 0");
+            if (elemento != null) {
+                t.cmd(S + " dar " + elemento);
+            }
+            extra.run();
+        });
+    }
+
+    private static void grabar(ClientTest.Script t, Grabadora.Toma toma) {
+        Grabadora.grabar(t, toma.sinAvisos().fov(62F));
+        t.add(toma.nombre() + ": soltar", 400, Grabadora::soltar);
+    }
+
+    private static void escenario(ClientTest.Script t) {
+        t.add("preparar", 2500, () -> {
+            t.cmd("gamemode creative @a");
+            t.cmd("weather clear");
+            t.cmd("gamerule doDaylightCycle false");
+            t.cmd("gamerule doMobSpawning false");
+            t.cmd("gamerule sendCommandFeedback false");
+            t.cmd("gamerule mobGriefing false");
+            t.cmd("gamerule doFireTick false");
+            t.cmd(S + " limpiar");
+        });
+        t.add("hud", 1200, () -> {
+            t.hud(false);
+            Pieles.ponerJugador(System.getProperty("axcore.piel", "Axelis705"));
+        });
+
+        // ---------------------------------------------------------------- E-01: nace de la semilla en una fogata (al atardecer)
+        if (Grabadora.quiere("E-01_nace")) {
+            limpio(t, "E-01", 3000, 12600, null, () -> {
+                t.cmd(S + " limpiar");
+                t.cmd("fill -1 -60 3 1 -60 5 minecraft:air");
+                t.cmd("setblock 0 -60 4 minecraft:campfire");
+                t.cmd("item replace entity @a weapon.mainhand with " + S + ":semilla");
+            });
+            grabar(t, new Grabadora.Toma("E-01_nace", 8F, Grabadora.fija(new Vec3(5.2, -58.5, 1.2), new Vec3(0.3, -58.9, 2.9))).conJugador()
+                    .en(0.2F, () -> Protagonista.get().cortar().natural().ponerEn(new Vec3(0.5, -60, 0.5), 0F).mirar(new Vec3(0.5, -59.4, 4.5)))
+                    .en(1.2F, () -> Protagonista.get().usarEn(new net.minecraft.core.BlockPos(0, -60, 4), net.minecraft.core.Direction.UP))
+                    // por si el clic no llegó: lo mismo por comando (si ya nació, no hace nada)
+                    .en(1.7F, () -> t.cmd("execute positioned 0 -60 4 run " + S + " sembrar"))
+                    .en(4.6F, () -> Protagonista.get().mirar(() -> espiritin())));
+        }
+
+        // ---------------------------------------------------------------- E-02: los doce, con la cámara paseando
+        if (Grabadora.quiere("E-02_los_seis")) {
+            limpio(t, "E-02", 3000, 12300, null, () -> {
+                t.cmd(S + " llamar");
+                t.cmd("tp @a 0.5 -60 -9.5 0 0");
+                t.cmd("fill -6 -60 1 6 -56 8 minecraft:air");
+                t.cmd("execute positioned 0.5 -60 0.5 run " + S + " galeria");
+            });
+            grabar(t, new Grabadora.Toma("E-02_los_seis", 9F,
+                    Grabadora.mover(new Vec3(-3.6, -58.2, 1.6), new Vec3(4.6, -58.2, 1.6), new Vec3(-3.4, -58.1, 4.6), new Vec3(4.4, -58.1, 4.6), 9F)));
+            t.add("E-02: quitar", 800, () -> {
+                t.cmd("execute positioned 0.5 -60 0.5 run " + S + " galeria quitar");
+                t.cmd(S + " llamar");
+            });
+        }
+
+        // ---------------------------------------------------------------- E-03: caminando con su compañero
+        if (Grabadora.quiere("E-03_paseo")) {
+            limpio(t, "E-03", 6000, 6000, "agua", () -> {
+            });
+            grabar(t, new Grabadora.Toma("E-03_paseo", 7.5F, Camarografo.frente(YO).distancia(4.2F).altura(1.9F)).conJugador()
+                    .en(0.1F, () -> Protagonista.get().cortar().natural().ponerEn(new Vec3(0.5, -60, 0.5), 0F).esperar(0.6F).caminar(new Vec3(0.5, -60, 16.5))));
+        }
+
+        // ---------------------------------------------------------------- E-04: los seis trucos
+        String[] elementos = {"fuego", "agua", "tierra", "aire", "luz", "sombra"};
+        int[] horas = {18000, 6000, 6000, 6000, 18000, 13200};
+        for (int i = 0; i < elementos.length; i++) {
+            String e = elementos[i], nombre = "E-04_truco_" + e;
+            if (!Grabadora.quiere(nombre)) {
+                continue;
+            }
+            limpio(t, nombre, 6500, horas[i], e, () -> {
+                t.cmd("fill -6 -61 1 6 -61 9 minecraft:grass_block");
+                t.cmd("fill -6 -60 1 6 -58 9 minecraft:air");
+                if (e.equals("agua")) {
+                    // un huerto recién sembrado alrededor: la marea lo hace crecer
+                    t.cmd("fill -3 -61 -2 3 -61 3 minecraft:farmland[moisture=7]");
+                    t.cmd("fill -3 -60 -2 3 -60 3 minecraft:wheat[age=1]");
+                    t.cmd("setblock 0 -61 0 minecraft:grass_block");
+                    t.cmd("setblock 0 -60 0 minecraft:air");
+                } else if (e.equals("tierra")) {
+                    String[] cosas = {"diamond", "emerald", "gold_ingot", "iron_ingot", "diamond", "emerald", "gold_ingot", "amethyst_shard"};
+                    for (int k = 0; k < cosas.length; k++) {
+                        double a = k * Math.PI * 2 / cosas.length;
+                        t.cmd("summon minecraft:item " + (0.5 + Math.cos(a) * 5.5) + " -59.5 " + (0.5 + Math.sin(a) * 5.5) + " {PickupDelay:32767,Item:{id:\"minecraft:"
+                                + cosas[k] + "\",Count:1b}}");
+                    }
+                }
+            });
+            t.add(nombre + ": enemigos", 900, () -> {
+                t.cmd("tp @a 0.5 -60 0.5 0 0");
+                if (!e.equals("agua")) {
+                    String[] husks = e.equals("aire") ? new String[] {"2.5 2.5", "-1.5 3", "0.5 -2.5"} : new String[] {"3 3.5", "-2.5 4", "0.5 5", "4 0.5", "-4 1"};
+                    for (String h : husks) {
+                        String[] q = h.split(" ");
+                        t.cmd("summon minecraft:husk " + q[0] + " -60 " + q[1] + " {PersistenceRequired:1b}");
+                    }
+                }
+            });
+            grabar(t, new Grabadora.Toma(nombre, e.equals("aire") ? 5F : 4.6F, Camarografo.detras(YO).distancia(7.5F).altura(3.8F)).conJugador()
+                    .en(0.8F, () -> t.cmd(S + " truco")));
+            if (e.equals("agua")) {
+                t.add(nombre + ": quitar huerto", 500, () -> {
+                    t.cmd("fill -3 -60 -2 3 -60 3 minecraft:air");
+                    t.cmd("fill -3 -61 -2 3 -61 3 minecraft:grass_block");
+                });
+            }
+        }
+
+        // ---------------------------------------------------------------- E-10: la evolución (de noche)
+        if (Grabadora.quiere("E-10_evolucion")) {
+            limpio(t, "E-10", 1500, 18000, null, () -> t.cmd(S + " limpiar"));
+            t.add("E-10: nace", 7000, () -> t.cmd(S + " dar fuego"));
+            grabar(t, new Grabadora.Toma("E-10_evolucion", 8F, Camarografo.frente(YO).distancia(4.6F).altura(2.0F).lado(-0.5F)).conJugador()
+                    .en(0.1F, () -> Protagonista.get().cortar().natural().ponerEn(new Vec3(0.5, -60, 0.5), 0F).mirar(() -> espiritin()))
+                    .en(0.8F, () -> t.cmd(S + " lazo 700")));
+        }
+
+        // ---------------------------------------------------------------- E-11: un creeper y se esconde
+        if (Grabadora.quiere("E-11_susto")) {
+            limpio(t, "E-11", 6000, 6000, "tierra", () -> {
+            });
+            grabar(t, new Grabadora.Toma("E-11_susto", 6F, Camarografo.detras(YO).distancia(4.6F).altura(2.2F).lado(1.4F)).conJugador()
+                    .en(1.0F, () -> t.cmd("summon minecraft:creeper 0.5 -60 6.5 {Rotation:[180f,0f],PersistenceRequired:1b}")));
+        }
+
+        // ---------------------------------------------------------------- E-12: baila con el tocadiscos
+        if (Grabadora.quiere("E-12_baile")) {
+            limpio(t, "E-12", 6000, 6000, "luz", () -> t.cmd("setblock 2 -60 2 minecraft:jukebox"));
+            grabar(t, new Grabadora.Toma("E-12_baile", 7F, Camarografo.frente(YO).distancia(3.4F).altura(1.9F)).conJugador()
+                    .en(0.3F, () -> t.cmd("setblock 2 -60 2 minecraft:jukebox[has_record=true]")));
+            t.add("E-12: quitar", 500, () -> t.cmd("setblock 2 -60 2 minecraft:air"));
+        }
+
+        // ---------------------------------------------------------------- E-13: sentado en la cabeza (hay que estar quieto 8 s antes)
+        if (Grabadora.quiere("E-13_cabeza")) {
+            limpio(t, "E-13", 16000, 6000, "aire", () -> {
+            });
+            grabar(t, new Grabadora.Toma("E-13_cabeza", 7F, Camarografo.orbita(YO, 18F).distancia(3.6F).altura(2.3F)).conJugador()
+                    .en(2.5F, () -> Protagonista.get().cortar().natural().caminar(new Vec3(0.5, -60, 9.5))));
+        }
+        t.add("fin", 500, () -> {
+            Protagonista.soltar();
+            t.cmd("kill @e[type=!player]");
+        });
+    }
+
+    /** El espiritín del jugador (en el servidor del propio juego), para que el protagonista lo mire. */
+    private static Entity espiritin() {
+        var servidor = net.minecraft.client.Minecraft.getInstance().getSingleplayerServer();
+        if (servidor == null || servidor.getPlayerList().getPlayers().isEmpty()) {
+            return null;
+        }
+        return com.spiritlings.espiritu.Espiritus.afuera(servidor.getPlayerList().getPlayers().get(0));
+    }
+}
+//#endif
