@@ -65,6 +65,7 @@ public final class Eventos {
             Globos.tick();
         }
         for (ServerLevel l : s.getAllLevels()) {
+            Golem.quietos(l);
             if (t % 5 == 0) {
                 Escondidas.tick(l);
                 Golem.tick(l);

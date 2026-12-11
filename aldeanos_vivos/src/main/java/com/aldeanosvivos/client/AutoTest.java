@@ -106,10 +106,10 @@ final class AutoTest {
         foto("01_atardecer_de_espaldas", 2500, () -> cmd("tp @p 4.5 " + (Y + 5) + " 0.6 90 4"));
         paso("camara abajo", 300, () -> {
             cmd("setblock -6 " + (Y + 2) + " 0 glass");
-            cmd("setblock -2 " + (Y + 4) + " 7 glass");
+            cmd("setblock -4 " + (Y + 4) + " 6 glass");
         });
         foto("02_orilla_de_frente", 1800, () -> cmd("tp @p -5.5 " + (Y + 3) + " 0.5 -90 -12"));
-        foto("03_orilla_de_lado", 1800, () -> cmd("tp @p -1.5 " + (Y + 5) + " 7.5 165 8"));
+        foto("03_orilla_de_lado", 1800, () -> cmd("tp @p -3.5 " + (Y + 5) + " 6.5 209 16"));
         paso("revisar sentados", 300, () -> srv((l, p) -> {
             List<Mob> s = l.getEntitiesOfClass(Mob.class, new AABB(-3, Y, -4, 3, Y + 8, 5), Entity::isPassenger);
             check(s.size() == 3, "siguen sentados mirando el horizonte (" + s.size() + ")");
@@ -186,13 +186,14 @@ final class AutoTest {
         paso("contar", 10500, () -> {
         });
         // el jugador los busca: va junto a cada uno (cuando lo ve de cerca, lo encontró)
-        for (int i = 0; i < 4; i++) {
+        // (juegan todos los niños libres de cerca: también el que buscaba antes)
+        for (int i = 0; i < 6; i++) {
             final int k = i;
             paso("buscar " + k, 1600, () -> srv((l, p) -> {
-                Mob n = NINOS.get(k);
-                if (Escondidas.jugando(n)) {
+                for (Mob n : l.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(30, 6, 30), Escondidas::escondido)) {
                     Vec3 v = n.position().add(n.getLookAngle().multiply(1.6, 0, 1.6));
                     p.teleportTo(v.x, n.getY(), v.z);
+                    return; // uno por paso
                 }
             }));
             if (i == 1) {

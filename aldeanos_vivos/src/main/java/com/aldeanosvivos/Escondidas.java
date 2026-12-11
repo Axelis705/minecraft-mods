@@ -114,6 +114,20 @@ public final class Escondidas {
         return QUIEN.containsKey(e.getUUID());
     }
 
+    /** ¿Está escondido ahorita (en un juego, todavía sin que lo encuentren)? */
+    public static boolean escondido(Entity e) {
+        Juego j = QUIEN.get(e.getUUID());
+        if (j == null) {
+            return false;
+        }
+        for (Escondido x : j.escondidos) {
+            if (x.id.equals(e.getUUID())) {
+                return x.estado == 1;
+            }
+        }
+        return false;
+    }
+
     public static int juegos() {
         return JUEGOS.size();
     }
@@ -405,7 +419,7 @@ public final class Escondidas {
         }
         if (buscador != null) {
             buscar(j, buscador, ahora);
-        } else if (jugador != null && ahora % 20 == 0) {
+        } else if (jugador != null && (ahora / 5) % 4 == 0) { // (se llama cada 5 ticks: así, una vez por segundo)
             long queda = Math.max(0, (j.fin - ahora) / 20);
             Plat.msg(jugador, Component.translatable(AldeanosVivos.MODID + ".escondidas.marcador", j.encontrados(), j.escondidos.size(),
                     String.format(java.util.Locale.ROOT, "%d:%02d", queda / 60, queda % 60)).withStyle(ChatFormatting.YELLOW), true);

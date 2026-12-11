@@ -138,7 +138,7 @@ public final class Golem {
             Mob cerca = null;
             for (UUID u : j.ninos) {
                 if (l.getEntity(u) instanceof Mob m && m.isAlive()) {
-                    if (ahora % 20 == 0) {
+                    if ((ahora / 5) % 4 == 0) {
                         Cerebro.ir(m, g, 0.7F, 1);
                     }
                     if (m.onGround() && m.distanceToSqr(g) < 2.9 * 2.9 && (cerca == null || m.distanceToSqr(g) < cerca.distanceToSqr(g))) {
@@ -163,6 +163,23 @@ public final class Golem {
                     m.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
                 }
                 it.remove();
+            }
+        }
+    }
+
+    /** Cada tick: el golem que juega o que ofrece una flor se queda quieto (sus metas de pasear lo harían irse). */
+    static void quietos(ServerLevel l) {
+        if (JUEGOS.isEmpty() && OFERTAS.isEmpty()) {
+            return;
+        }
+        for (UUID u : JUEGOS.keySet()) {
+            if (l.getEntity(u) instanceof IronGolem g) {
+                g.getNavigation().stop();
+            }
+        }
+        for (UUID u : OFERTAS.keySet()) {
+            if (l.getEntity(u) instanceof IronGolem g) {
+                g.getNavigation().stop();
             }
         }
     }
@@ -223,7 +240,7 @@ public final class Golem {
             }
         }
         // si nadie toma la flor (la de un jugador después de 10 segundos, o la que Minecraft le da a un aldeano), viene un niño por ella
-        if (ahora % 20 != 0) {
+        if ((ahora / 5) % 4 != 0) {
             return;
         }
         for (Entity e : l.getEntities(Tipos.IRON_GOLEM, Entity::isAlive)) {
