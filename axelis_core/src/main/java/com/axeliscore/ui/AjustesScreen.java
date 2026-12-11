@@ -15,7 +15,7 @@ public class AjustesScreen extends UiScreen {
     public static int pestana;
 
     public AjustesScreen() {
-        super(Component.translatable("axelis_core.ajustes.titulo"), 372, 190, Theme.AXELIS);
+        super(Component.translatable("axelis_core.ajustes.titulo"), 372, 208, Theme.AXELIS);
     }
 
     @Override
@@ -37,7 +37,7 @@ public class AjustesScreen extends UiScreen {
         if (pestana == 1) {
             // comodidades: cada una se guarda aquí; las del servidor se le avisan
             String[] vida = com.axeliscore.vida.Vida.CLAVES;
-            String[] mias = {"info", "encantos"};
+            String[] mias = {"info", "encantos", "shulker"};
             int total = vida.length + mias.length, porColumna = (total + 1) / 2;
             for (int i = 0; i < total; i++) {
                 String clave = i < vida.length ? vida[i] : mias[i - vida.length];

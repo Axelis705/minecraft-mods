@@ -79,6 +79,7 @@ public final class VidaCliente {
 
     /** (Core) Una vez, al arrancar el cliente. */
     public static void init() {
+        VistaShulker.init();
         //#if MC >= 26.1
         //$$ net.minecraftforge.event.entity.player.ItemTooltipEvent.BUS.addListener(VidaCliente::alVerObjeto);
         //#else

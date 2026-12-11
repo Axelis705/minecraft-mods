@@ -208,6 +208,33 @@ final class VidaScenario {
         }
         t.photo("75_soporte_brazos_arriba", 400, () -> t.check(Vida.poses == antes[12] + 3, "el soporte cambia de pose con cada clic (" + (Vida.poses - antes[12]) + ")"));
         t.add("vida: quitar el soporte", 400, () -> t.cmd("kill @e[type=minecraft:armor_stand]"));
+        // ver la shulker: sus 27 espacios junto al cursor, sin ponerla
+        int[] vistas = new int[1];
+        t.add("vida: una shulker con cosas", 1500, () -> {
+            t.cmd("setblock 3 -60 40 minecraft:purple_shulker_box");
+            t.cmd("item replace block 3 -60 40 container.0 with minecraft:diamond 12");
+            t.cmd("item replace block 3 -60 40 container.4 with minecraft:golden_apple 3");
+            t.cmd("item replace block 3 -60 40 container.13 with minecraft:ender_pearl 16");
+            t.cmd("item replace block 3 -60 40 container.26 with minecraft:netherite_ingot 2");
+            t.cmd("clear @a");
+            t.cmd("loot give @a mine 3 -60 40 minecraft:diamond_pickaxe");
+        });
+        t.add("vida: abrir el inventario", 1200, () -> {
+            vistas[0] = com.axeliscore.vida.client.VistaShulker.vistas;
+            com.axeliscore.vida.client.VistaShulker.forzada = mc().player.getInventory().getItem(0).copy();
+            com.axeliscore.plat.client.Screens.open(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc().player));
+        });
+        t.photo("76_ver_la_shulker", 600, () -> {
+            ItemStack caja = com.axeliscore.vida.client.VistaShulker.forzada;
+            t.check(caja != null && com.axeliscore.vida.client.VistaShulker.contenido(caja) != null, "la caja de shulker trae lo que se le guardó");
+            t.check(com.axeliscore.vida.client.VistaShulker.vistas > vistas[0], "se dibuja lo que guarda la shulker");
+        });
+        t.add("vida: cerrar el inventario", 500, () -> {
+            com.axeliscore.vida.client.VistaShulker.forzada = null;
+            com.axeliscore.plat.client.Screens.close();
+            t.cmd("setblock 3 -60 40 air");
+            t.cmd("clear @a");
+        });
         // mascotas a salvo: el golpe del dueño no le hace nada a su lobo
         t.add("vida: un lobo mío", 1000, () -> servidor(p -> {
             var lobo = (net.minecraft.world.entity.TamableAnimal) com.axeliscore.plat.Plat.create(com.axeliscore.plat.Plat.tipo("minecraft:wolf"), p.level());

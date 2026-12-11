@@ -324,5 +324,7 @@
   "axelis_core.ajustes.losa": "Media losa",
   "axelis_core.ajustes.losa.ayuda": "De una losa doble solo rompes la mitad que miras. Agachado, las dos.",
   "axelis_core.ajustes.soportes": "Soportes con poses",
-  "axelis_core.ajustes.soportes.ayuda": "Agachado y con la mano vacía, clic derecho a un soporte de armadura: cambia de pose."
+  "axelis_core.ajustes.soportes.ayuda": "Agachado y con la mano vacía, clic derecho a un soporte de armadura: cambia de pose.",
+  "axelis_core.ajustes.shulker": "Ver la shulker",
+  "axelis_core.ajustes.shulker.ayuda": "Al pasar el mouse por una caja de shulker, ves lo que guarda sin ponerla."
 }

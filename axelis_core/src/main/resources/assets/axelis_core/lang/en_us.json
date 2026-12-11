@@ -324,5 +324,7 @@
   "axelis_core.ajustes.losa": "Half slabs",
   "axelis_core.ajustes.losa.ayuda": "On a double slab you only break the half you look at. Sneaking, both.",
   "axelis_core.ajustes.soportes": "Armor stand poses",
-  "axelis_core.ajustes.soportes.ayuda": "Sneaking with an empty hand, right click an armor stand: it changes pose."
+  "axelis_core.ajustes.soportes.ayuda": "Sneaking with an empty hand, right click an armor stand: it changes pose.",
+  "axelis_core.ajustes.shulker": "Shulker preview",
+  "axelis_core.ajustes.shulker.ayuda": "Hover a shulker box to see what it holds without placing it."
 }
