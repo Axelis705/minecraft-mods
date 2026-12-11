@@ -136,18 +136,19 @@ final class Escenario {
             // ---------------------------------------------------------------- lleva lo que le des en la manita
             t.add("flor", 1500, () -> {
                 t.cmd("item replace entity @a weapon.mainhand with minecraft:poppy");
+                camara(CameraType.FIRST_PERSON);
                 t.cmd("spiritlings tocar");
-                camara(CameraType.THIRD_PERSON_FRONT);
             });
-            t.photo("36_lleva_una_flor", 2500, () -> {
+            t.photo("36_lleva_una_flor", 1300, () -> {
             });
             t.add("antorcha", 300, () -> {
                 t.check(llevaAlgo(), "toma en su manita lo que le doy");
                 t.cmd("item replace entity @a weapon.mainhand with minecraft:diamond_sword");
                 t.cmd("spiritlings tocar");
             });
-            t.photo("37_lleva_una_espada", 2000, () -> {
+            t.photo("37_lleva_una_espada", 1300, () -> {
             });
+            t.photo("38_lleva_de_lejos", 3500, () -> camara(CameraType.THIRD_PERSON_FRONT));
             t.add("devuelve", 800, () -> {
                 t.cmd("clear @a");
                 t.cmd("spiritlings tocar");

@@ -52,6 +52,26 @@ public class EspiritinRenderer extends GeoEntityRenderer<Espiritin> {
         return Math.max(e.evolucionado() ? 13 : 12, super.getBlockLightLevel(e, pos));
     }
 
+    /** Lo que lleva en la manita: de frente y derechito, a su lado (como quien enseña una flor), no tumbado como en una mano humana. */
+    @Override
+    protected void drawExtra(Snap s, com.axeliscore.anim.Geo geo, com.axeliscore.anim.client.GeoRenderer.Frame f, com.mojang.blaze3d.vertex.PoseStack ps,
+            com.axeliscore.plat.client.Draw d) {
+        if (s.mainHand.isEmpty() || s.invisible) {
+            return;
+        }
+        int b = geo.bone("objeto");
+        if (b < 0) {
+            return;
+        }
+        ps.pushPose();
+        atBone(f, b, ps);
+        // el modelo se dibuja de cabeza (como todos los de Minecraft): se endereza, y se achica al tamaño del espiritín
+        ps.mulPose(new org.joml.Quaternionf().rotationZ((float) Math.PI));
+        ps.scale(0.42F, 0.42F, 0.42F);
+        d.item(s.mainHand, net.minecraft.world.item.ItemDisplayContext.FIXED, ps, s.light, net.minecraft.client.Minecraft.getInstance().level, 0);
+        ps.popPose();
+    }
+
     @Override
     protected void setupLayers(AnimHost h) {
         h.animator().layer("base");

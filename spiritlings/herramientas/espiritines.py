@@ -132,8 +132,8 @@ def modelo(elemento, forma):
         c.bone(f"brazo_{lado}", [4 * s, 5.5, -0.5], "cuerpo")
         c.part(f"brazo_{lado}", [(4 if s > 0 else -5.5), 3.5, -1.5], [1.5, 2.5, 2], patita)
         if lado == "r":
-            # donde va lo que lleve en la manita (el Core dibuja ahí el objeto de su mano)
-            c.bone("right_item", [-4.75, 3.2, -2.0], "brazo_r")
+            # donde va lo que lleve en la manita (lo dibuja EspiritinRenderer, de frente y derechito)
+            c.bone("objeto", [-6.6, 5.0, -2.6], "brazo_r")
         c.bone(f"pie_{lado}", [2 * s, 2.5, -0.5], "cuerpo")
         c.part(f"pie_{lado}", [2 * s - 1.25, 1.0, -2.5], [2.5, 1.5, 3.5], patita)
     c.bone("cresta", [0, 9.5, 0], "cuerpo")

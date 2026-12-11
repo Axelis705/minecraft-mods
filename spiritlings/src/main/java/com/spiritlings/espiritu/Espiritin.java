@@ -334,6 +334,9 @@ public class Espiritin extends CoreMob {
             if (!lleva.isEmpty()) {
                 Plat.give(p, lleva);
             }
+            // se pone delante a enseñar lo que le dieron
+            alHombro();
+            alFrente(60);
             playAction("happy");
             Espiritus.voz(this, 1.1F);
             Combate.sonido(level(), position(), "minecraft:entity.item.pickup", 0.6F, 1.4F);
