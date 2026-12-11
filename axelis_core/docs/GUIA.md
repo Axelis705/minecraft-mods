@@ -775,7 +775,7 @@ netherita) con clic derecho y queda reforzado, sin vaciarlo y conservando su nom
 - **Filas por mitad**: normal 3 → hierro 4 → oro 5 → diamante 6 → netherita 8 (`CofreReforzadoBlock.filas`). Un doble guarda el doble.
 - **Reglas** (`Refuerzo`): solo el cofre normal de Minecraft (ni trampa ni cobre) o un reforzado con placa peor; un **doble pide 2
   placas**; al poner una mejor **devuelve la anterior**; no se puede con el cofre abierto; un cofre de botín sin abrir se llena antes.
-- **Al romperlo** suelta lo que guarda, un cofre normal y la placa (tabla de botín + `onRemove`/`preRemoveSideEffects`). No tiene objeto
+- **Al romperlo** suelta lo que guarda, un cofre normal y la placa (por código, en `CofreReforzadoBE.soltar`: sin tabla de botín, para que nunca se pierda nada). No tiene objeto
   propio: nace de un cofre normal. Se abre aunque tenga un bloque encima.
 - **Recetas**: `M M / (tabla) / M M` con 4 lingotes (o diamantes) y una tabla al centro; la de netherita: placa de diamante + lingote.
 - **Un solo bloque** (`axelis_core:cofre_reforzado`, propiedades `facing`, `type`, `nivel` 1-4, `waterlogged`). Cada mitad guarda lo

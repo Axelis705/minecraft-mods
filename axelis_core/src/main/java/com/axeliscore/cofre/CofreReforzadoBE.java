@@ -97,12 +97,28 @@ public class CofreReforzadoBE extends CoreBlockEntity implements Contenedor {
         }
     }
 
+    /** Lo rompió un jugador en creativo: solo cae lo que guarda (como con los cofres de Minecraft), no el cofre ni la placa. */
+    public boolean sinPiezas;
+
+    /**
+     * Al quitar el bloque (romperlo, una explosión, un comando): cae lo que guarda, un cofre normal y su placa. Se hace aquí y no con
+     * una tabla de botín para que nunca se pierda nada, pase lo que pase.
+     */
+    public void soltar(net.minecraft.world.level.Level l, BlockPos pos, BlockState state) {
+        net.minecraft.world.Containers.dropContents(l, pos, this);
+        if (!sinPiezas && state.getBlock() instanceof CofreReforzadoBlock) {
+            double x = pos.getX() + 0.5, y = pos.getY() + 0.5, z = pos.getZ() + 0.5;
+            net.minecraft.world.Containers.dropItemStack(l, x, y, z, new ItemStack(net.minecraft.world.item.Items.CHEST));
+            net.minecraft.world.Containers.dropItemStack(l, x, y, z,
+                    new ItemStack(com.axeliscore.registry.CoreItems.placa(state.getValue(CofreReforzadoBlock.NIVEL))));
+        }
+    }
+
     //#if MC >= 1.21.5
-    //$$ /** Al quitar el bloque: lo que guarda cae al suelo. */
     //$$ @Override
     //$$ public void preRemoveSideEffects(BlockPos pos, BlockState state) {
     //$$     if (level != null) {
-    //$$         net.minecraft.world.Containers.dropContents(level, pos, this);
+    //$$         soltar(level, pos, state);
     //$$     }
     //$$ }
     //#endif

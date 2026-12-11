@@ -172,12 +172,20 @@ public class CofreReforzadoBlock extends CoreBlock implements EntityBlock {
         return st;
     }
 
+    /** En creativo no cae ni el cofre ni la placa (lo que guarda, sí). */
+    @Override
+    protected void onPlayerBreak(Level level, BlockPos pos, BlockState st, Player player) {
+        if (player.getAbilities().instabuild && level.getBlockEntity(pos) instanceof CofreReforzadoBE be) {
+            be.sinPiezas = true;
+        }
+    }
+
     //#if MC < 1.21.5
-    /** Al quitar el bloque (romperlo, una explosión...): lo que guarda cae al suelo. Desde 1.21.5 lo hace {@link CofreReforzadoBE}. */
+    /** Al quitar el bloque (romperlo, una explosión...): cae lo que guarda, el cofre y la placa. Desde 1.21.5 lo avisa {@link CofreReforzadoBE}. */
     @Override
     public void onRemove(BlockState st, Level level, BlockPos pos, BlockState nuevo, boolean moviendo) {
         if (!st.is(nuevo.getBlock()) && level.getBlockEntity(pos) instanceof CofreReforzadoBE be) {
-            net.minecraft.world.Containers.dropContents(level, pos, be);
+            be.soltar(level, pos, st);
         }
         super.onRemove(st, level, pos, nuevo, moviendo);
     }

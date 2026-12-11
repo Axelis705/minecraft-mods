@@ -92,7 +92,8 @@ public class CofreRenderer extends CoreBER<CofreReforzadoBE> {
             cz += lado.getStepZ() * 0.5F;
         }
         ps.translate(cx, 0F, cz);
-        ps.mulPose(com.mojang.math.Axis.YP.rotationDegrees(-st.getValue(CofreReforzadoBlock.FRENTE).toYRot()));
+        // el frente del modelo (el broche) queda hacia donde mira el bloque
+        ps.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180F - st.getValue(CofreReforzadoBlock.FRENTE).toYRot()));
         ps.scale(-1F, -1F, 1F);
         ps.translate(0F, -1.501F, 0F);
         ResourceLocation tex = m.texturas[Math.max(1, Math.min(CofreReforzadoBlock.NIVELES, st.getValue(CofreReforzadoBlock.NIVEL))) - 1];

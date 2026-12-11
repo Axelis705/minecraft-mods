@@ -25,7 +25,7 @@ public final class CoreBlocks {
     /** El cofre reforzado (API 20): un cofre normal con una placa de refuerzo. Ver {@link com.axeliscore.cofre.CofreReforzadoBlock}. */
     public static final RegistryObject<Block> COFRE_REFORZADO = BLOCKS.register("cofre_reforzado",
             () -> new com.axeliscore.cofre.CofreReforzadoBlock(Reg.block(AxelisCore.MODID, "cofre_reforzado").strength(2.5F, 6F).sound(SoundType.WOOD)
-                    .noOcclusion().mapColor(MapColor.WOOD).pushReaction(PushReaction.BLOCK)));
+                    .noOcclusion().noLootTable().mapColor(MapColor.WOOD).pushReaction(PushReaction.BLOCK)));
     public static final RegistryObject<BlockEntityType<com.axeliscore.cofre.CofreReforzadoBE>> COFRE_REFORZADO_BE = BLOCK_ENTITIES.register(
             "cofre_reforzado", () -> Reg.blockEntity(com.axeliscore.cofre.CofreReforzadoBE::new, COFRE_REFORZADO.get()));
 
