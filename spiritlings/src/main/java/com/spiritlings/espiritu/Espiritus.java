@@ -45,6 +45,7 @@ public final class Espiritus {
     private static final Map<UUID, Espiritin> FUERA = new HashMap<>();
     private static final Map<UUID, Integer> MUERTES = new HashMap<>();
     private static final Map<UUID, Double> ALTURA = new HashMap<>();
+    private static final java.util.Set<UUID> CAYENDO = new java.util.HashSet<>();
     private static int reloj;
     /** Opciones (config/spiritlings.json): cuánto tarda en volver el truco, cuánto lazo da una golosina y si hay ayudas de siempre. */
     private static int esperaTruco = 30, esperaTrucoEvo = 20, esperaTrucoMayor = 15, lazoGolosina = 25;
@@ -668,6 +669,7 @@ public final class Espiritus {
                     it.remove();
                     MUERTES.remove(en.getKey());
                     ALTURA.remove(en.getKey());
+                    CAYENDO.remove(en.getKey());
                 }
             }
             for (UUID u : new java.util.ArrayList<>(REPOSO.keySet())) {
@@ -719,7 +721,16 @@ public final class Espiritus {
                 Double antes = ALTURA.put(p.getUUID(), p.getY());
                 if (antes != null && p.getY() - antes < -0.55 && !p.onGround() && !p.isFallFlying() && !p.getAbilities().flying) {
                     Plat.efecto(p, "minecraft:slow_falling", 60, 0);
+                    CAYENDO.add(p.getUUID());
                     frenadas++;
+                }
+                if (CAYENDO.contains(p.getUUID())) {
+                    // desde que empezó a caer fuerte y hasta que toque el suelo, la caída no cuenta (igual en todas las versiones;
+                    // no se hace siempre para no quitarle los golpes críticos, que necesitan ir cayendo un poquito)
+                    if (p.onGround() || p.isInWater()) {
+                        CAYENDO.remove(p.getUUID());
+                    }
+                    p.resetFallDistance();
                 }
                 if (lento && evo) {
                     Plat.efecto(p, "minecraft:jump_boost", 100, mayor ? 1 : 0);
