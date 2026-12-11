@@ -182,6 +182,8 @@ tasks.named('processResources', ProcessResources).configure {
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
         expand replaceProperties + [project: project]
     }
+    // las marcas "nombre.json@versión.quitar" son para tools/mcver.py (otras versiones): no van dentro del jar
+    exclude '**/*.quitar'
 }
 
 // Example for how to get properties into the manifest for reading at runtime.

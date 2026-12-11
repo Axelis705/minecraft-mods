@@ -201,14 +201,20 @@ final class AutoTest {
                 });
             }
         }
-        hasta("regalo", 8000, () -> !mc.level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
-                mc.player.getBoundingBox().inflate(16), e -> e.getItem().is(Registro.CORONA.get())).isEmpty());
+        // el regalo vuela hacia el jugador y casi siempre lo recoge solo: se busca en el suelo o en su inventario
+        hasta("regalo", 9000, () -> !mc.level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                mc.player.getBoundingBox().inflate(16), e -> e.getItem().is(Registro.CORONA.get())).isEmpty()
+                || mc.player.getInventory().contains(new net.minecraft.world.item.ItemStack(Registro.CORONA.get())));
         foto("10_regalo", 250, () -> {
         });
         paso("ponerse la corona", 1500, () -> {
+            boolean tiene = mc.player.getInventory().contains(new net.minecraft.world.item.ItemStack(Registro.CORONA.get()))
+                    || !mc.level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, mc.player.getBoundingBox().inflate(16),
+                    e -> e.getItem().is(Registro.CORONA.get())).isEmpty();
             cmd("kill @e[type=item]");
+            cmd("clear @p");
             cmd("item replace entity @p armor.head with aldeanos_vivos:corona_flores");
-            check(true, "regalo visto");
+            check(tiene, "los niños regalaron la corona de flores al encontrarlos a todos");
         });
         foto("11_corona", 1500, () -> {
             cmd("tp @p 0.5 " + Y + " 26.5 0 10");
@@ -220,6 +226,8 @@ final class AutoTest {
 
         // el golem juega con los niños y regala flores
         paso("golem", 1800, () -> {
+            // (en el mundo plano salen slimes: el golem los persigue y deja de jugar, como debe ser; para la prueba, fuera)
+            cmd("kill @e[type=slime]");
             srv((l, p) -> l.getEntitiesOfClass(Mob.class, new AABB(-20, Y - 2, 15, 20, Y + 12, 50)).forEach(Entity::discard));
             cmd("fill -10 " + Y + " -40 10 " + (Y + 8) + " -20 air");
             cmd("tp @p 0.5 " + Y + " -24.5 180 10");
