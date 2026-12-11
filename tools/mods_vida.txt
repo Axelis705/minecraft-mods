@@ -5,3 +5,4 @@ dia_de_playa
 animales_vivos
 calendario
 se_siente_real
+aldeanos_vivos

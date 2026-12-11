@@ -41,9 +41,12 @@ final class AutoTest {
             }
             cmd("tp @p 0.0 " + Y + " 0.2 180 8");
         });
-        foto("01_calendarios_pared", 1500, () -> {
+        // (al entrar sin cumpleaños se abre la pregunta; para las primeras fotos se cierra y se pregunta otra vez más adelante)
+        foto("01_calendarios_pared", 1500, () -> Cliente.abrir(null));
+        foto("02_calendario_cerca", 900, () -> {
+            Cliente.abrir(null);
+            cmd("tp @p -2.5 " + Y + " -1.6 180 25");
         });
-        foto("02_calendario_cerca", 900, () -> cmd("tp @p -2.5 " + Y + " -1.6 180 25"));
         // los cumpleaños de algunos amigos (uno hoy, uno mañana)
         paso("cumples", 600, () -> srv((l, p) -> {
             var s = l.getServer();

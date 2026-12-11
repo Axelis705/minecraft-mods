@@ -1,0 +1,23 @@
+{
+  "itemGroup.aldeanos_vivos": "Living Villagers",
+  "item.aldeanos_vivos.corona_flores": "Flower Crown",
+  "entity.aldeanos_vivos.asiento": "Seat",
+  "aldeanos_vivos.escondidas.listos": "Ready or not, here I come!",
+  "aldeanos_vivos.escondidas.donde": "Where are you?",
+  "aldeanos_vivos.escondidas.te_encontre": "Found you!",
+  "aldeanos_vivos.escondidas.me_encontraste": "Aw, you found me!",
+  "aldeanos_vivos.escondidas.todos": "I found everyone!",
+  "aldeanos_vivos.escondidas.aqui_estaba": "I was right here!",
+  "aldeanos_vivos.escondidas.no_nos_encontraste": "You didn't find us!",
+  "aldeanos_vivos.escondidas.tu_cuentas": "Yes! You count to ten",
+  "aldeanos_vivos.escondidas.ocupado": "Not right now…",
+  "aldeanos_vivos.escondidas.de_noche": "It's late… let's play tomorrow!",
+  "aldeanos_vivos.escondidas.sin_lugar": "There's nowhere to hide here…",
+  "aldeanos_vivos.escondidas.para_ti": "Here, this is for you!",
+  "aldeanos_vivos.escondidas.cuenta": "Counting… %s (no peeking!)",
+  "aldeanos_vivos.escondidas.a_buscar": "Go find them all!",
+  "aldeanos_vivos.escondidas.marcador": "Found: %s of %s · %s left",
+  "aldeanos_vivos.escondidas.ganaste": "You found everyone!",
+  "aldeanos_vivos.escondidas.perdiste": "Time's up… the kids win!",
+  "aldeanos_vivos.golem.flor": "The golem gave you a flower ♥"
+}

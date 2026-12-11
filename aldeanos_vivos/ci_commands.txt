@@ -1,0 +1,17 @@
+aldeanos_vivos prueba
+#wait PRUEBA_ALDEANOS fin 90
+#expect PRUEBA_ALDEANOS globo ok
+#expect PRUEBA_ALDEANOS globo_se_va ok
+#expect PRUEBA_ALDEANOS lugares_escondidos ok
+#expect PRUEBA_ALDEANOS orilla ok
+#expect PRUEBA_ALDEANOS sentado ok
+#expect PRUEBA_ALDEANOS sentado_en_la_orilla ok
+#expect PRUEBA_ALDEANOS se_levanta ok
+#expect PRUEBA_ALDEANOS golem_lanza ok
+#expect PRUEBA_ALDEANOS golem_ofrece ok
+#expect PRUEBA_ALDEANOS golem_flor_jugador ok
+#expect PRUEBA_ALDEANOS golem_flor_nino ok
+#expect PRUEBA_ALDEANOS escondidas_empieza ok
+#expect PRUEBA_ALDEANOS escondidas_jugador ok
+#expect PRUEBA_ALDEANOS regalo_corona ok
+#expect PRUEBA_ALDEANOS escondidas_ninos ok

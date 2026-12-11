@@ -255,8 +255,24 @@ public class PantallaCalendario extends BaseScreen {
         g.fill(x, y + 1, x + w, y + h + 1, 0x55000000);
         g.fill(x, y, x + w, y + h, encima ? 0xFFFFFFFF : color);
         marco(g, x, y, w, h, encima ? ROSA : BORDE);
-        String t = recortar(font, texto, w - 4);
-        g.drawString(font, t, x + w / 2 - font.width(t) / 2, y + (h - 8) / 2, TINTA, false);
+        int tw = font.width(texto);
+        if (tw <= w - 4) {
+            g.drawString(font, texto, x + w / 2 - tw / 2, y + (h - 8) / 2, TINTA, false);
+            return;
+        }
+        // si no cabe (por ejemplo "Today" en inglés), la letra se achica un poco en vez de cortarse
+        float s = (w - 4F) / tw;
+        if (s < 0.72F) {
+            String t = recortar(font, texto, (int) ((w - 4) / 0.72F));
+            tw = font.width(t);
+            texto = t;
+            s = 0.72F;
+        }
+        g.push();
+        g.translate(x + w / 2.0, y + h / 2.0, 0);
+        g.scale(s, s, 1F);
+        g.drawString(font, texto, -tw / 2, -4, TINTA, false);
+        g.pop();
     }
 
     static boolean dentro(double mx, double my, int x, int y, int w, int h) {

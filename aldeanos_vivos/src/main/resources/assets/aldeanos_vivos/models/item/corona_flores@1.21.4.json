@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aldeanos_vivos:item/corona_flores"
+  }
+}

@@ -1,0 +1,130 @@
+package com.aldeanosvivos;
+
+import com.aldeanosvivos.plat.Tipos;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Display;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.UUID;
+
+/**
+ * Globitos de diálogo (como en las historietas): un texto blanco con letras café que flota encima de la cabeza un ratito. Son entidades
+ * de texto de Minecraft (text_display), así todos los jugadores los ven sin nada extra; el texto va con claves de idioma, así cada quien
+ * lo lee en su idioma.
+ */
+public final class Globos {
+    public static final String TAG = AldeanosVivos.MODID + "_globo";
+    private static final int FONDO = 0xF2FFFFFF, BORDE_TEXTO = 0x4A3420;
+
+    private record Globo(ServerLevel level, UUID id, long hasta) {
+    }
+
+    private static final List<Globo> VIVOS = new ArrayList<>();
+    private static int contador;
+    /** Cuántos globos se han mostrado (para las pruebas). */
+    public static int mostrados;
+
+    private Globos() {
+    }
+
+    /** Un globo encima de la cabeza de una entidad durante {@code ticks}. {@code clave} es una clave de idioma (con sus datos). */
+    public static void decir(Entity e, int ticks, String clave, Object... datos) {
+        if (!(e.level() instanceof ServerLevel l)) {
+            return;
+        }
+        decir(l, new Vec3(e.getX(), e.getY() + e.getBbHeight() + (e.getBbHeight() < 1.2 ? 0.32 : 0.42), e.getZ()), ticks,
+                texto(true, clave, datos));
+    }
+
+    /** Un globo con un texto tal cual (números, signos). */
+    public static void decirTal(Entity e, int ticks, String literal) {
+        if (!(e.level() instanceof ServerLevel l)) {
+            return;
+        }
+        decir(l, new Vec3(e.getX(), e.getY() + e.getBbHeight() + (e.getBbHeight() < 1.2 ? 0.32 : 0.42), e.getZ()), ticks,
+                texto(false, literal));
+    }
+
+    static void decir(ServerLevel l, Vec3 pos, int ticks, String textoNbt) {
+        if (!Config.globos) {
+            return;
+        }
+        quitarCerca(l, pos);
+        String marca = "av_g" + (++contador);
+        String cmd = String.format(Locale.ROOT, "summon minecraft:text_display %.3f %.3f %.3f {Tags:[\"%s\",\"%s\"],billboard:\"center\","
+                        + "text:%s,background:%d,shadow:0b,see_through:0b,line_width:120,brightness:{sky:15,block:15},"
+                        + "transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[0.55f,0.55f,0.55f]}}",
+                pos.x, pos.y, pos.z, TAG, marca, textoNbt, FONDO);
+        MinecraftServer srv = l.getServer();
+        srv.getCommands().performPrefixedCommand(srv.createCommandSourceStack().withLevel(l).withSuppressedOutput(), cmd);
+        for (Display.TextDisplay d : l.getEntitiesOfClass(Display.TextDisplay.class, new AABB(pos, pos).inflate(0.5),
+                x -> Tipos.etiquetas(x).contains(marca))) {
+            VIVOS.add(new Globo(l, d.getUUID(), l.getGameTime() + ticks));
+            mostrados++;
+        }
+    }
+
+    /** Quita el globo que haya en ese mismo lugar (para que no se encimen, por ejemplo al contar). */
+    private static void quitarCerca(ServerLevel l, Vec3 pos) {
+        for (Display.TextDisplay d : l.getEntitiesOfClass(Display.TextDisplay.class, new AABB(pos, pos).inflate(0.4),
+                x -> Tipos.etiquetas(x).contains(TAG))) {
+            d.discard();
+        }
+    }
+
+    /** El texto como lo pide el comando: en 1.20.1 es JSON dentro de comillas; en 26.x es el texto en NBT. */
+    static String texto(boolean traducir, String clave, Object... datos) {
+        StringBuilder j = new StringBuilder("{\"").append(traducir ? "translate" : "text").append("\":\"").append(escapar(clave)).append('"');
+        if (datos.length > 0) {
+            j.append(",\"with\":[");
+            for (int i = 0; i < datos.length; i++) {
+                j.append(i > 0 ? "," : "").append('"').append(escapar(String.valueOf(datos[i]))).append('"');
+            }
+            j.append(']');
+        }
+        j.append(",\"color\":\"#").append(String.format(Locale.ROOT, "%06X", BORDE_TEXTO)).append("\"}");
+        //#if MC >= 1.21.5
+        //$$ return j.toString().replaceAll("\"(translate|text|with|color)\":", "$1:");
+        //#else
+        return "'" + j.toString().replace("\\", "\\\\").replace("'", "\\'") + "'";
+        //#endif
+    }
+
+    private static String escapar(String s) {
+        return s.replace("\\", "\\\\").replace("\"", "\\\"");
+    }
+
+    /** Cada 5 ticks: quita los globos que ya cumplieron su tiempo. */
+    static void tick() {
+        if (VIVOS.isEmpty()) {
+            return;
+        }
+        VIVOS.removeIf(g -> {
+            if (g.level.getGameTime() < g.hasta) {
+                return false;
+            }
+            Entity e = g.level.getEntity(g.id);
+            if (e != null) {
+                e.discard();
+            }
+            return true;
+        });
+    }
+
+    /** Los globos que quedaron de antes (por ejemplo, si se cerró el juego con uno en pantalla) se quitan al cargar. */
+    static void cargado(Entity e, boolean deDisco) {
+        if (deDisco && e.getType() == Tipos.TEXT_DISPLAY && Tipos.etiquetas(e).contains(TAG)) {
+            e.discard();
+        }
+    }
+
+    public static int vivos() {
+        return VIVOS.size();
+    }
+}

@@ -1,0 +1,23 @@
+{
+  "itemGroup.aldeanos_vivos": "Aldeanos con vida",
+  "item.aldeanos_vivos.corona_flores": "Corona de flores",
+  "entity.aldeanos_vivos.asiento": "Asiento",
+  "aldeanos_vivos.escondidas.listos": "¡Listos o no, allá voy!",
+  "aldeanos_vivos.escondidas.donde": "¿Dónde están?",
+  "aldeanos_vivos.escondidas.te_encontre": "¡Te encontré!",
+  "aldeanos_vivos.escondidas.me_encontraste": "¡Ay, me encontraste!",
+  "aldeanos_vivos.escondidas.todos": "¡Los encontré a todos!",
+  "aldeanos_vivos.escondidas.aqui_estaba": "¡Aquí estaba!",
+  "aldeanos_vivos.escondidas.no_nos_encontraste": "¡No nos encontraste!",
+  "aldeanos_vivos.escondidas.tu_cuentas": "¡Sí! Tú cuentas hasta diez",
+  "aldeanos_vivos.escondidas.ocupado": "Ahorita no puedo…",
+  "aldeanos_vivos.escondidas.de_noche": "Ya es tarde… ¡mañana jugamos!",
+  "aldeanos_vivos.escondidas.sin_lugar": "Aquí no hay dónde esconderse…",
+  "aldeanos_vivos.escondidas.para_ti": "¡Toma, es para ti!",
+  "aldeanos_vivos.escondidas.cuenta": "Cuenta… %s (¡no espíes!)",
+  "aldeanos_vivos.escondidas.a_buscar": "¡A buscar! Encuéntralos a todos",
+  "aldeanos_vivos.escondidas.marcador": "Encontrados: %s de %s · Quedan %s",
+  "aldeanos_vivos.escondidas.ganaste": "¡Los encontraste a todos!",
+  "aldeanos_vivos.escondidas.perdiste": "Se acabó el tiempo… ¡ganaron los niños!",
+  "aldeanos_vivos.golem.flor": "El golem te regaló una flor ♥"
+}
