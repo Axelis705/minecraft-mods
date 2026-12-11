@@ -101,7 +101,9 @@ public final class Pruebas {
         f.moveTo(b.getX() + 5, b.getY(), b.getZ() + 6, 0, 0);
         Bostezo.limpiarPrueba();
         int antes = Bostezo.cuenta;
+        Bostezo.siempreContagia = true;
         boolean yo = Bostezo.bostezar(f, true);
+        Bostezo.siempreContagia = false;
         Tareas.en(80, () -> {
             si(yo && Bostezo.cuenta - antes >= 2, "bostezo_contagioso", "bostezos=" + (Bostezo.cuenta - antes));
             aldeanos.forEach(Entity::discard);

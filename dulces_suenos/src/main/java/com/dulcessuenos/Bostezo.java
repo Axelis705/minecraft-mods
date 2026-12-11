@@ -67,7 +67,7 @@ public final class Bostezo {
                 if (o instanceof ServerPlayer sp && (sp.isSleeping() || sp.isSpectator())) {
                     continue;
                 }
-                if (level.getRandom().nextFloat() < 0.6F) {
+                if (siempreContagia || level.getRandom().nextFloat() < 0.6F) {
                     Tareas.en(25 + level.getRandom().nextInt(35), () -> bostezar(o, false));
                 }
             }
@@ -78,6 +78,9 @@ public final class Bostezo {
     static void salio(UUID u) {
         ULTIMO.remove(u);
     }
+
+    /** Solo para la prueba del servidor: que se le pegue a todos (para que no dependa de la suerte). */
+    static boolean siempreContagia;
 
     static void limpiarPrueba() {
         ULTIMO.clear();
