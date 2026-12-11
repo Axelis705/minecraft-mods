@@ -168,9 +168,10 @@ final class AutoTest {
                 "el que buscaba los encontró a todos (" + (Escondidas.encontradosTotal - encontradosAntes) + ")"));
 
         // ahora juega el jugador: agachado, mano vacía, clic derecho a un niño
+        // (junto al niño: el servidor no deja hacer clic a algo a más de 6 bloques)
         paso("invitar", 1500, () -> {
             cmd("clear @p");
-            cmd("tp @p 0.5 " + Y + " 28.0 0 20");
+            mirarA(NINOS.get(0), 2.2, 180, 0);
             mc.options.keyShift.setDown(true);
         });
         paso("clic al nino", 600, () -> {
