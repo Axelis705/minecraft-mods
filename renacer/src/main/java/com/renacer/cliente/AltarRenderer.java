@@ -340,14 +340,14 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
             float cae = Ritual.lineal(t, Ritual.CAE, Ritual.LLEGA);
             float y = MathHelper.lerp(cae * cae, 44F, 2.25F) + (cae <= 0 ? 0.3F * MathHelper.sin(t * 0.25F) : 0F);
             IVertexBuilder estela = Pincel.luz(buf, Pincel.RAYO);
-            float largo = 1.2F + 18F * cae;
-            Pincel.columna(ms, estela, y, y + largo, 0.55F, cx, cz, t * 0.2F, 0.12F, 0.35F, 0.6F);
-            Pincel.columna(ms, estela, y, y + largo * 0.7F, 0.22F, cx, cz, t * 0.3F, 0.5F, 0.85F, 1.0F);
-            if (cae <= 0) {
-                IVertexBuilder halo = Pincel.luz(buf, Pincel.HALO);
-                float late = 0.7F + 0.3F * MathHelper.sin(t * 0.4F);
-                Pincel.cartel(ms, halo, cam, 0, y, 0, 3.0F * late, t * 2F, 0.2F * late, 0.55F * late, 0.8F * late);
-            }
+            float largo = 1.2F + 22F * cae;
+            Pincel.columna(ms, estela, y, y + largo, 1.1F, cx, cz, t * 0.2F, 0.16F, 0.45F, 0.75F);
+            Pincel.columna(ms, estela, y, y + largo * 0.75F, 0.4F, cx, cz, t * 0.3F, 0.6F, 0.9F, 1.0F);
+            // brilla como una estrella: así se ve aunque esté muy arriba
+            IVertexBuilder halo = Pincel.luz(buf, Pincel.HALO);
+            float late = 0.75F + 0.25F * MathHelper.sin(t * 0.4F);
+            float tamHalo = (cae <= 0 ? 5.0F : 3.6F) * late;
+            Pincel.cartel(ms, halo, cam, 0, y, 0, tamHalo, t * 2F, 0.25F * late, 0.65F * late, 1.0F * late);
             ms.pushPose();
             ms.translate(0, y, 0);
             ms.mulPose(Vector3f.YP.rotationDegrees(t * 18F));
@@ -411,6 +411,13 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
         }
         Random r = w.random;
         double x = a.getBlockPos().getX() + 0.5, y = a.getBlockPos().getY(), z = a.getBlockPos().getZ() + 0.5;
+        // la reliquia comprada va dejando chispas al caer
+        if (a.comprada && t > Ritual.CAE && t < Ritual.LLEGA && r.nextFloat() < 0.6F) {
+            float cae = Ritual.lineal(t, Ritual.CAE, Ritual.LLEGA);
+            double ry = y + MathHelper.lerp(cae * cae, 44F, 2.25F);
+            w.addParticle(r.nextBoolean() ? ParticleTypes.END_ROD : ParticleTypes.SOUL_FIRE_FLAME, x + (r.nextDouble() - 0.5) * 0.5, ry + r.nextDouble() * 1.5,
+                    z + (r.nextDouble() - 0.5) * 0.5, 0, 0.02, 0);
+        }
         if (t > Ritual.CIRCULO && t < Ritual.RENACE && r.nextFloat() < 0.35F) {
             double ang = r.nextDouble() * Math.PI * 2, rad = 3.2 * Ritual.entre(t, Ritual.CIRCULO, Ritual.CIRCULO_FIN);
             w.addParticle(ParticleTypes.SOUL_FIRE_FLAME, x + Math.cos(ang) * rad, y + 0.1, z + Math.sin(ang) * rad, 0, 0.03, 0);
