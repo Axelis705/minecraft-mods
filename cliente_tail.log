@@ -1,0 +1,400 @@
+[07:06:38] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CALCETIN Dev carbon=false cosas=3
+[07:06:38] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [Stuffed stocking]
+[07:06:38] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LOGRO Dev calcetin
+[07:06:38] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LIBRO Dev completó la tarea calcetin
+[07:06:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Stuffed stocking]
+[07:06:38] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 82 advancements
+[07:06:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: Santa llenó el calcetín
+[07:06:40] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 260.500000, -58.400000, 3.500000
+[07:06:41] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_calcetin
+[07:06:42] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Cookies and milk for Santa]
+[07:06:43] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_GALLETAS puestas Dev en 262, -60, 2
+[07:06:44] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 264.500000, -58.800000, 5.500000
+[07:06:45] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_galletas_puestas
+[07:06:45] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [Santa was here]
+[07:06:45] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LOGRO Dev galletas
+[07:06:45] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LIBRO Dev completó la tarea galletas
+[07:06:45] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_GALLETAS comidas Dev caja=true
+[07:06:45] [Server thread/INFO] [minecraft/MinecraftServer]: Santa pasó por 1 platos de galletas
+[07:06:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Santa was here]
+[07:06:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ★ Santa ate your cookies and left you a gift next to the plate!
+[07:06:45] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 82 advancements
+[07:06:47] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: Santa se comió las galletas
+[07:06:47] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 264.500000, -58.800000, 5.500000
+[07:06:48] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_galletas_comidas
+[07:06:49] [Server thread/INFO] [minecraft/MinecraftServer]: Successfully filled 9 block(s)
+[07:06:49] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Survival Mode
+[07:06:49] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 265.500000, -60.000000, 7.500000
+[07:06:49] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[07:06:53] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [Snow angel]
+[07:06:53] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LOGRO Dev angel
+[07:06:53] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LIBRO Dev completó la tarea angel
+[07:06:53] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANGEL Dev 265, -60, 7
+[07:06:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Snow angel]
+[07:06:53] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 83 advancements
+[07:06:55] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: hice un ángel de nieve
+[07:06:55] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Creative Mode
+[07:06:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[07:06:55] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 265.500000, -57.200000, 9.600000
+[07:06:57] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_angel_nieve
+[07:06:57] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at 268, -60, 4
+[07:06:57] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 268.500000, -60.000000, 6.500000
+[07:06:58] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 268.500000, -59.000000, 5.900000
+[07:06:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_esfera_sacudida
+[07:06:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la esfera de nieve se sacudió
+[07:07:00] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 6000
+[07:07:00] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Spectator Mode
+[07:07:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Spectator Mode
+[07:07:01] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 309.000000, -50.000000, -9.000000
+[07:07:03] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_colina
+[07:07:04] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Wooden sled
+[07:07:05] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_colina_bajando
+[07:07:06] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_colina_bajando_2
+[07:07:07] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Creative Mode
+[07:07:07] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 3 entities
+[07:07:07] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Wooden sled
+[07:07:07] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 316.500000, -53.000000, -26.500000
+[07:07:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[07:07:09] [Server thread/INFO] [minecraft/MinecraftServer]: Dev started riding Wooden sled
+[07:07:10] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA trineo (16.50, 6.38, -25.64) carril=true antes=-25.640380859375
+[07:07:10] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA trineo (16.50, 6.38, -25.64) carril=true antes=-25.640380859375
+[07:07:11] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA trineo (16.50, 6.38, -25.64) carril=true antes=-25.640380859375
+[07:07:11] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: arriba del trineo
+[07:07:11] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA sale Dev
+[07:07:11] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA trineo (16.50, 6.38, -25.51) carril=true antes=-25.548248200175
+[07:07:12] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA trineo (16.50, 6.00, -25.05) carril=true antes=-25.20393605625974
+[07:07:12] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA trineo (16.50, 5.32, -23.18) carril=true antes=-23.336653333306806
+[07:07:13] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_trineo_montado
+[07:07:13] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA trineo (16.50, 4.42, -21.20) carril=true antes=-21.451690601119672
+[07:07:13] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA trineo (16.50, 2.32, -16.84) carril=true antes=-17.93113073104495
+[07:07:14] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA trineo (16.50, 0.94, -13.99) carril=true antes=-14.823974551396102
+[07:07:14] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [Downhill!]
+[07:07:14] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LOGRO Dev colina
+[07:07:14] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA Dev 2.90 s
+[07:07:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Downhill!]
+[07:07:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🛷 You reached the bottom in 2.90 seconds!
+[07:07:14] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🏆 New sled hill record: Dev, 2.90 seconds!
+[07:07:14] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 84 advancements
+[07:07:14] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA trineo (16.50, 0.00, -10.11) carril=true antes=-11.286942012991739
+[07:07:15] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA trineo (16.50, 0.00, -9.55) carril=true antes=-9.550000011920929
+[07:07:15] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA trineo (16.50, 0.00, -9.55) carril=true antes=-9.550000011920929
+[07:07:16] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA trineo (16.50, 0.00, -9.55) carril=true antes=-9.550000011920929
+[07:07:16] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA trineo (16.50, 0.00, -9.55) carril=true antes=-9.550000011920929
+[07:07:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST trineo: z=-9.630000011920929
+[07:07:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el trineo bajó la colina (z=-9.6)
+[07:07:17] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA trineo (16.50, 0.00, -9.55) carril=true antes=-9.550000011920929
+[07:07:17] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA trineo (16.50, 0.00, -9.55) carril=true antes=-9.550000011920929
+[07:07:18] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA trineo (16.50, 0.00, -9.55) carril=true antes=-9.550000011920929
+[07:07:18] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA trineo (16.50, 0.00, -9.55) carril=true antes=-9.550000011920929
+[07:07:18] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_trineo_abajo
+[07:07:19] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CARRERA trineo (16.50, 0.00, -9.55) carril=true antes=-9.550000011920929
+[07:07:19] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: carrera cronometrada (2.90 s)
+[07:07:19] [Server thread/INFO] [minecraft/MinecraftServer]: Dev stopped riding Wooden sled
+[07:07:20] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 317.500000, -60.000000, 19.500000
+[07:07:21] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 317.500000, -60.000000, 19.500000
+[07:07:23] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_patines_pista
+[07:07:24] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Spectator Mode
+[07:07:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Spectator Mode
+[07:07:24] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 321.000000, -46.000000, 33.000000
+[07:07:27] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_pista
+[07:07:27] [Server thread/INFO] [minecraft/MinecraftServer]: Successfully filled 567 block(s)
+[07:07:27] [Server thread/INFO] [minecraft/MinecraftServer]: Placed "navidad:pino_adornado" at 380, -60, 0
+[07:07:27] [Server thread/INFO] [minecraft/MinecraftServer]: Placed "navidad:pino_adornado" at 389, -60, 5
+[07:07:27] [Server thread/INFO] [minecraft/MinecraftServer]: Placed "navidad:pino_adornado" at 372, -60, 6
+[07:07:30] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 380.500000, -57.000000, 17.000000
+[07:07:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_pino_adornado
+[07:07:34] [Server thread/INFO] [minecraft/MinecraftServer]: Successfully filled 272 block(s)
+[07:07:34] [Server thread/INFO] [minecraft/MinecraftServer]: Placed "navidad:casita_duende" at 402, -60, -16
+[07:07:36] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 410.000000, -57.000000, -5.000000
+[07:07:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_casita_duende
+[07:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 402.500000, -59.500000, -15.500000
+[07:07:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_casita_duende_dentro
+[07:07:42] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 18000
+[07:07:46] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_pino_adornado_noche
+[07:07:46] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Creative Mode
+[07:07:46] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 6000
+[07:07:46] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[07:07:46] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 600.500000, -60.000000, 18.500000
+[07:07:46] [Server thread/INFO] [minecraft/MinecraftServer]: That position is not loaded
+[07:07:46] [Server thread/INFO] [minecraft/MinecraftServer]: That position is not loaded
+[07:07:48] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_GUARIDA en 600, -60, 0
+[07:07:48] [Server thread/INFO] [minecraft/MinecraftServer]: Krampus lair built
+[07:07:51] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se construyó la guarida
+[07:07:51] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 600.500000, -56.000000, 16.000000
+[07:07:53] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_guarida
+[07:07:53] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 600.500000, -59.400000, -10.500000
+[07:07:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_guarida_cabana
+[07:07:55] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Krampus
+[07:07:57] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 602.500000, -58.600000, 10.500000
+[07:07:57] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_frente
+[07:07:58] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 607.000000, -58.600000, 4.500000
+[07:07:58] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_lado
+[07:07:59] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 598.000000, -58.400000, -1.500000
+[07:07:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_espalda
+[07:08:00] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 603.500000, -58.600000, 10.500000
+[07:08:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_varazos
+[07:08:01] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 603.500000, -58.600000, 10.500000
+[07:08:02] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_agarre
+[07:08:02] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 603.500000, -58.600000, 10.500000
+[07:08:03] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_rugido
+[07:08:04] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 603.500000, -58.600000, 10.500000
+[07:08:04] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_cadena
+[07:08:05] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Survival Mode
+[07:08:05] [Server thread/INFO] [minecraft/MinecraftServer]: Applied effect Resistance to Dev
+[07:08:05] [Server thread/INFO] [minecraft/MinecraftServer]: Applied effect Regeneration to Dev
+[07:08:05] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 600.500000, -60.000000, 9.500000
+[07:08:05] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_KRAMPUS_SACO metió a Dev
+[07:08:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[07:08:06] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_saco_dentro
+[07:08:07] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: estoy en el saco
+[07:08:07] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has reached the goal [Let me out!]
+[07:08:07] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LOGRO Dev saco
+[07:08:07] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_KRAMPUS_SACO Dev se escapó
+[07:08:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has reached the goal [Let me out!]
+[07:08:07] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 84 advancements
+[07:08:07] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: me escapé del saco
+[07:08:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_saco_escape
+[07:08:08] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_KRAMPUS_SACO metió a Dev
+[07:08:09] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has reached the goal [From behind]
+[07:08:09] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LOGRO Dev saco_roto
+[07:08:09] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_KRAMPUS_SACO roto (por Dev)
+[07:08:09] [Server thread/INFO] [minecraft/MinecraftServer]: Applied 40.0 damage to Krampus
+[07:08:09] [Server thread/WARN] [minecraft/ServerGamePacketListenerImpl]: Dev moved wrongly!
+[07:08:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] The Krampus's sack ripped! Gifts fell out.
+[07:08:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has reached the goal [From behind]
+[07:08:09] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 84 advancements
+[07:08:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se rompió el saco
+[07:08:10] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 603.000000, -58.500000, 10.500000
+[07:08:11] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_saco_roto
+[07:08:11] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Creative Mode
+[07:08:11] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LIBRO Dev completó la tarea krampus_dos
+[07:08:11] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_KRAMPUS vencido (robados=0, peleadores=1)
+[07:08:11] [Server thread/INFO] [minecraft/MinecraftServer]: Killed Krampus
+[07:08:11] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 9 entities
+[07:08:11] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 18000
+[07:08:11] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Krampus
+[07:08:11] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 600.500000, -60.000000, 12.500000
+[07:08:11] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [Diamonds!]
+[07:08:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[07:08:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] The Krampus is defeated! Christmas is saved!
+[07:08:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 You got 6× Diamond!
+[07:08:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 You got 1× Totem of Undying!
+[07:08:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] From the Krampus's loot: 1× Krampus mask
+[07:08:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Diamonds!]
+[07:08:11] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 104 advancements
+[07:08:13] [Server thread/INFO] [minecraft/MinecraftServer]: Applied effect Slowness to Krampus
+[07:08:13] [Server thread/INFO] [co.ax.AxelisCore/]: AXCORE_JEFE_FASE Krampus fase=1
+[07:08:16] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 602.500000, -58.600000, 10.500000
+[07:08:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_furia
+[07:08:17] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_KRAMPUS_APAGON faroles puestos=0 cerca=4
+[07:08:17] [Server thread/INFO] [co.ax.AxelisCore/]: AXCORE_JEFE_FASE Krampus fase=2
+[07:08:21] [Server thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST krampus oculto=true niebla=0.89191383
+[07:08:21] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 600.500000, -60.000000, 12.000000
+[07:08:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_apagon
+[07:08:22] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 601.000000, -59.600000, 8.500000
+[07:08:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_oculto_cerca
+[07:08:23] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Krampus to 604.500000, -60.000000, 4.500000
+[07:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 600.500000, -59.400000, 11.000000
+[07:08:24] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_luz
+[07:08:25] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Krampus to 600.500000, -60.000000, 6.500000
+[07:08:26] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 600.500000, -60.000000, 12.500000
+[07:08:26] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CAMPANITA Dev krampus=1 krampusillos=0
+[07:08:27] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_campanita
+[07:08:27] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: sonó la campanita
+[07:08:27] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_KRAMPUS vencido (robados=0, peleadores=0)
+[07:08:27] [Server thread/INFO] [minecraft/MinecraftServer]: Killed Krampus
+[07:08:27] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 4 entities
+[07:08:27] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 6000
+[07:08:27] [Server thread/INFO] [minecraft/MinecraftServer]: Target doesn't have the requested effect
+[07:08:27] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Survival Mode
+[07:08:27] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 600.500000, -60.000000, 14.500000
+[07:08:27] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Krampus
+[07:08:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] The Krampus is defeated! Christmas is saved!
+[07:08:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 You got 2× Netherite Scrap!
+[07:08:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 You got 1× Santa suit!
+[07:08:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] From the Krampus's loot: 1× Krampus's sack
+[07:08:27] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[07:08:27] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 105 advancements
+[07:08:30] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_GANCHO enganchó a Dev (de Krampus)
+[07:08:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_cadena_lanza
+[07:08:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el gancho me agarró
+[07:08:31] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_jalon
+[07:08:31] [Server thread/INFO] [co.ax.AxelisCore/]: AXCORE_JEFE_FASE Krampus fase=1
+[07:08:35] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_KRAMPUS_SACO metió a Dev
+[07:08:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: me agarró al saco
+[07:08:36] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Creative Mode
+[07:08:36] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_KRAMPUS vencido (robados=0, peleadores=0)
+[07:08:36] [Server thread/INFO] [minecraft/MinecraftServer]: Killed Krampus
+[07:08:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[07:08:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] The Krampus is defeated! Christmas is saved!
+[07:08:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 You got 1× Netherite Scrap!
+[07:08:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 You got 9× Diamond!
+[07:08:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] From the Krampus's loot: 1× Birch switch
+[07:08:37] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 600.500000, -58.000000, 12.000000
+[07:08:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_vencido
+[07:08:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: ya no hay Krampus
+[07:08:41] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 3 entities
+[07:08:41] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at 596, -60, 10
+[07:08:41] [Server thread/INFO] [minecraft/MinecraftServer]: Modified block data of 596, -60, 10
+[07:08:41] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 600.500000, -60.000000, 20.500000
+[07:08:42] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_KRAMPUSILLO se robó un regalo en 596, -60, 10
+[07:08:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] A Krampus imp stole a gift from your tree! Catch it before it gets away.
+[07:08:42] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 600.500000, -58.600000, 19.000000
+[07:08:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampusillos
+[07:08:44] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Krampus imp
+[07:08:44] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 600.500000, -59.300000, 18.000000
+[07:08:45] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampusillo_cerca
+[07:08:46] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: un krampusillo se robó el regalo
+[07:08:46] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 3 entities
+[07:08:46] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 600.500000, -60.000000, 16.500000
+[07:08:46] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Krampus mask]
+[07:08:46] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Birch switch]
+[07:08:46] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Krampus's chain]
+[07:08:46] [Server thread/INFO] [minecraft/MinecraftServer]: Gave 1 [Krampus's sack] to Dev
+[07:08:46] [Server thread/INFO] [minecraft/MinecraftServer]: Gave 1 [Santa's little bell] to Dev
+[07:08:47] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 107 advancements
+[07:08:49] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_mascara
+[07:08:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_saco_espalda
+[07:08:51] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_gancho_jugador
+[07:08:52] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el gancho se clavó
+[07:08:53] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 600.500000, -58.300000, 13.000000
+[07:08:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_huellas_dia
+[07:08:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST huellas en el cliente: 6 y=-59.865 alfa=1.0
+[07:08:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: las huellas llegan al cliente
+[07:08:54] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Air]
+[07:08:54] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 3 entities
+[07:08:54] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[07:08:54] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Survival Mode
+[07:08:54] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 13800
+[07:08:54] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 600.500000, -60.000000, 6.500000
+[07:08:54] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_NOCHE_KRAMPUS empieza para Dev
+[07:08:54] [Server thread/INFO] [minecraft/MinecraftServer]: The Night of the Krampus started for 1 player(s)
+[07:08:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[07:08:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Chains rattle in the distance... and bells that don't sound like Christmas.
+[07:08:56] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: hay huellas
+[07:08:56] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 600.500000, -59.000000, 6.500000
+[07:08:57] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_noche_huellas
+[07:09:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Chains rattle in the dark... the Krampus has come for the naughty ones.
+[07:09:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] The Krampus has come for Dev!
+[07:09:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: llegó el Krampus
+[07:09:01] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 599.550000, -60.000000, 6.235000
+[07:09:02] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_krampus_noche_llega
+[07:09:03] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Creative Mode
+[07:09:03] [Server thread/INFO] [minecraft/MinecraftServer]: Removed every effect from Dev
+[07:09:03] [Server thread/INFO] [minecraft/MinecraftServer]: Removed 42 item(s) from player Dev
+[07:09:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[07:09:06] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_KRAMPUS vencido (robados=0, peleadores=0)
+[07:09:06] [Server thread/INFO] [minecraft/MinecraftServer]: Killed Krampus
+[07:09:06] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 2 entities
+[07:09:06] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 18000
+[07:09:06] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has reached the goal [Krampus Night]
+[07:09:06] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LOGRO Dev noche_krampus
+[07:09:06] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_NOCHE_KRAMPUS termina (sobrevivió=true)
+[07:09:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] The Krampus is defeated! Christmas is saved!
+[07:09:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 You got 1× Music disc!
+[07:09:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 You got 1× Music disc!
+[07:09:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] From the Krampus's loot: 1× Krampus's sack
+[07:09:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has reached the goal [Krampus Night]
+[07:09:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] You survived the Night of the Krampus.
+[07:09:06] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 107 advancements
+[07:09:07] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST KRAMPUS ensacados=3 escapados=1 sacosRotos=1 enganches=1 anclajes=1 huellas=19 robos=1
+[07:09:07] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 300.500000, -60.000000, 8.500000
+[07:09:07] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [New Year's grapes]
+[07:09:07] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO empieza cuenta=3 anio=2027
+[07:09:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🍇 It's almost New Year! Get your 12 grapes ready: one per bell toll.
+[07:09:09] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_anio_cuenta
+[07:09:10] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 121 advancements
+[07:09:10] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 1
+[07:09:12] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_anio_campanada
+[07:09:12] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 2
+[07:09:13] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 3
+[07:09:15] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 4
+[07:09:16] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 5
+[07:09:18] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 6
+[07:09:19] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 7
+[07:09:21] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 8
+[07:09:22] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 9
+[07:09:24] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 10
+[07:09:25] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 11
+[07:09:27] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 12
+[07:09:29] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has reached the goal [Twelve wishes]
+[07:09:29] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LOGRO Dev uvas
+[07:09:29] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO feliz anio=2027 uvas=[31]
+[07:09:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has reached the goal [Twelve wishes]
+[07:09:30] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🍇 You ate all 12 grapes in time! Your 12 wishes will come true (and you are very lucky for a while).
+[07:09:30] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 121 advancements
+[07:09:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_anio_feliz
+[07:09:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: doce uvas en las campanadas (31)
+[07:09:30] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 300.500000, -59.000000, 8.500000
+[07:09:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_anio_fuegos
+[07:09:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto navidad_anio_fuegos_2
+[07:09:37] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 6000
+[07:09:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=195 fallos=0
+[07:09:38] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[07:09:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Disconnected
+[07:09:38] [Server thread/INFO] [minecraft/MinecraftServer]: Dev left the game
+[07:09:38] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[07:09:38] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[07:09:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[07:09:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[07:09:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[07:09:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[07:09:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[07:09:39] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[07:09:39] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[07:09:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[07:09:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[07:09:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[07:09:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: Reverting to FROZEN data state.
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:fluid Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:enchantment Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block_entity_type Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:particle_type Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:menu Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:painting_variant Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_type Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_serializer Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:attribute Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:stat_type Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:command_argument_type Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:villager_profession Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:point_of_interest_type Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:memory_module_type Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sensor_type Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:schedule Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:activity Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/carver Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/feature Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:chunk_status Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/block_state_provider_type Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/foliage_placer_type Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/tree_decorator_type Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/biome Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:entity_data_serializers Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:global_loot_modifier_serializers Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:biome_modifier_serializers Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:fluid_type Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:structure_modifier_serializers Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:holder_set_type Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:display_contexts Sync: ACTIVE -> FROZEN
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Applying holder lookups
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Holder lookups applied
+[07:09:39] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: FROZEN state restored.
+[07:09:39] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Unloading configs type SERVER
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1796972360696.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 10m 22s
+10 actionable tasks: 3 executed, 7 up-to-date
