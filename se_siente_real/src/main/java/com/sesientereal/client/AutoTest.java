@@ -1,0 +1,115 @@
+package com.sesientereal.client;
+
+import com.sesientereal.Eco;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.Minecraft;
+
+import static com.sesientereal.client.Fotos.check;
+import static com.sesientereal.client.Fotos.cmd;
+import static com.sesientereal.client.Fotos.foto;
+import static com.sesientereal.client.Fotos.paso;
+import static com.sesientereal.client.Fotos.srv;
+
+/** Los pasos de la prueba con fotos (mundo plano: el piso está en y = -61). */
+final class AutoTest {
+    private AutoTest() {
+    }
+
+    private static final int Y = -60;
+    private static float antes;
+    private static int ecos;
+
+    private static void camara(CameraType t) {
+        Minecraft.getInstance().options.setCameraType(t);
+    }
+
+    static void pasos() {
+        Minecraft mc = Minecraft.getInstance();
+        paso("preparar", 2500, () -> {
+            cmd("gamerule doDaylightCycle false");
+            cmd("gamerule doMobSpawning false");
+            cmd("gamerule doWeatherCycle false");
+            cmd("weather clear");
+            cmd("time set 5000");
+            cmd("gamemode survival @p");
+            cmd("effect give @p minecraft:resistance 900 4 true");
+            cmd("clear @p");
+            cmd("kill @e[type=!player]");
+            cmd("fill -14 " + Y + " -14 14 " + (Y + 8) + " 14 air");
+            cmd("fill 0 " + Y + " 0 2 " + (Y + 39) + " 2 stone");
+            cmd("tp @p 1.5 " + (Y + 40) + " 1.5 0 8");
+        });
+        // vértigo: arriba de una columna de 40 bloques
+        foto("01_arriba_sin_vertigo", 2200, () -> {
+        });
+        paso("orilla", 300, () -> cmd("tp @p 1.5 " + (Y + 40) + " 2.72 0 72"));
+        foto("02_vertigo", 3200, () -> {
+        });
+        paso("revisar vertigo", 200, () -> check(Vertigo.nivel() > 0.5F, "vértigo al asomarse (" + String.format("%.2f", Vertigo.nivel()) + ")"));
+        foto("03_vertigo_lado", 1200, () -> mc.player.setYRot(25F));
+        // nieve: bioma nevado y a nevar
+        paso("nevada", 2500, () -> {
+            cmd("tp @p 0.5 " + Y + " 6.5 180 5");
+            cmd("fill 0 " + Y + " 0 2 " + (Y + 39) + " 2 air");
+            cmd("fillbiome -14 " + (Y - 4) + " -14 14 " + (Y + 40) + " 14 minecraft:snowy_plains");
+            cmd("fill -14 " + Y + " -14 14 " + Y + " 14 snow");
+            cmd("weather rain");
+        });
+        paso("quieto", 6500, () -> {
+        });
+        paso("revisar nieve", 200, () -> {
+            float n = Nieve.de(mc.player.getUUID());
+            check(n > 0.08F, "la nieve se juntó estando quieto (" + String.format("%.2f", n) + ")");
+        });
+        foto("04_nieve_poca", 1200, () -> {
+            camara(CameraType.THIRD_PERSON_FRONT);
+            Nieve.poner(mc.player.getUUID(), 0.45F);
+        });
+        foto("05_nieve_media", 900, () -> Nieve.poner(mc.player.getUUID(), 0.7F));
+        foto("06_nieve_mucha", 900, () -> Nieve.poner(mc.player.getUUID(), 1.0F));
+        foto("07_nieve_atras", 900, () -> {
+            camara(CameraType.THIRD_PERSON_BACK);
+            Nieve.poner(mc.player.getUUID(), 1.0F);
+        });
+        foto("08_escarcha", 900, () -> {
+            camara(CameraType.FIRST_PERSON);
+            Nieve.poner(mc.player.getUUID(), 1.0F);
+        });
+        paso("caminar", 200, () -> {
+            antes = Nieve.de(mc.player.getUUID());
+            camara(CameraType.THIRD_PERSON_FRONT);
+            mc.options.keyUp.setDown(true);
+        });
+        foto("09_sacudir", 500, () -> {
+        });
+        paso("parar", 500, () -> mc.options.keyUp.setDown(false));
+        paso("revisar sacudir", 200, () -> check(Nieve.de(mc.player.getUUID()) < antes, "al caminar se sacudió la nieve"));
+        // el aliento en el frío
+        foto("10_aliento", 1500, () -> {
+            Aliento.siempre = true;
+            Nieve.poner(mc.player.getUUID(), 0.5F);
+            cmd("tp @p 0.5 " + Y + " 2.5 180 0");
+            camara(CameraType.THIRD_PERSON_FRONT);
+        });
+        paso("sin aliento", 300, () -> {
+            Aliento.siempre = false;
+            camara(CameraType.FIRST_PERSON);
+            cmd("weather clear");
+        });
+        // el eco en una cueva grande (caja de piedra cerrada, con luz)
+        paso("cueva", 2500, () -> {
+            cmd("fill 20 " + Y + " -8 38 " + (Y + 10) + " 10 stone hollow");
+            cmd("setblock 29 " + (Y + 9) + " 1 shroomlight");
+            cmd("setblock 22 " + (Y + 3) + " 1 shroomlight");
+            cmd("setblock 36 " + (Y + 3) + " 1 shroomlight");
+            cmd("setblock 29 " + (Y + 3) + " -6 shroomlight");
+            cmd("tp @p 29.5 " + (Y + 1) + " 4.5 180 -5");
+            srv((l, p) -> ecos = Eco.ecos);
+        });
+        paso("hablar", 3200, () -> mc.player.connection.sendChat("¡Hola cueva!"));
+        foto("11_eco", 300, () -> {
+        });
+        paso("revisar eco", 300, () -> srv((l, p) -> check(Eco.ecos - ecos >= 2, "la cueva hizo eco (" + (Eco.ecos - ecos) + ")")));
+        Fotos.fin();
+    }
+}
