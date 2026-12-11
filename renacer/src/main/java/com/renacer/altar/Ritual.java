@@ -17,10 +17,13 @@ public final class Ritual {
     /** El círculo de runas se abre en el suelo. */
     public static final int CIRCULO = 20, CIRCULO_FIN = 70;
     /**
-     * Si el alma se compró: su reliquia aparece muy arriba (mientras al que pagó le sale la animación del tótem), en {@link #CAE} empieza a
-     * caer cada vez más rápido y llega al cuenco en {@link #LLEGA}.
+     * Si el alma se compró, antes del ritual va la ofrenda ({@link #OFRENDA} ticks, con el tiempo del ritual en negativo): el tótem sale
+     * volando de la mano de quien pagó, llega sobre el cuenco en {@link #OFRENDA_LLEGA}, flota brillando, se agrieta y en
+     * {@link #OFRENDA_ROMPE} se rompe en luz dorada que sube al cielo a llamar al alma.
      */
-    public static final int CAE = 28, LLEGA = 52;
+    public static final int OFRENDA = 40, OFRENDA_LLEGA = 18, OFRENDA_ROMPE = 34;
+    /** Ya en el ritual de un alma comprada: su reliquia aparece muy arriba, en {@link #CAE} empieza a caer y llega al cuenco en {@link #LLEGA}. */
+    public static final int CAE = 4, LLEGA = 28;
     /** Las almas llegan en espiral. */
     public static final int ALMAS = 45, ALMAS_FIN = 150;
     /** Baja el rayo de luz del cielo. */

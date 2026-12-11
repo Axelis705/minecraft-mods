@@ -97,6 +97,7 @@ public final class Pantalla {
         MatrixStack ms = e.getMatrixStack();
         int w = e.getWindow().getGuiScaledWidth(), h = e.getWindow().getGuiScaledHeight();
         HudMision.dibujar(ms, w, h, e.getPartialTicks());
+        Avisos.dibujar(ms, w, h, e.getPartialTicks());
         if (destello > 0) {
             float f = (destello - e.getPartialTicks()) / destelloMax;
             int a = (int) (MathHelper.clamp(f * f, 0, 1) * ((color >>> 24) & 255));

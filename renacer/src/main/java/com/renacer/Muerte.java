@@ -18,7 +18,6 @@ import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.nbt.ListNBT;
-import net.minecraft.network.play.server.STitlePacket;
 import net.minecraft.particles.ParticleTypes;
 import net.minecraft.potion.EffectInstance;
 import net.minecraft.potion.Effects;
@@ -617,8 +616,6 @@ public final class Muerte {
                 p.giveExperienceLevels(-almas.precioNiveles);
             }
         }
-        // el tótem se rompe como cuando te salva de morir (lo ven todos los que estén cerca; a él le sale en la pantalla)
-        p.level.broadcastEntityEvent(p, (byte) 35);
         // su reliquia se va de donde estaba
         ServerWorld cw = mundo(s, a.dim);
         if (a.estado == Alma.CUERPO) {
@@ -641,10 +638,9 @@ public final class Muerte {
                 }
             }
         }
-        // el alma llega al altar
-        ServerWorld w = p.getLevel();
-        w.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, pos.getX() + 0.5, pos.getY() + 1.4, pos.getZ() + 0.5, 60, 0.3, 0.5, 0.3, 0.5);
-        w.playSound(null, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, Registros.SONIDO_ALMA.get(), SoundCategory.PLAYERS, 1.5F, 1.2F);
+        // el tótem sale volando de su mano hacia el altar (la ofrenda la dibuja el altar)
+        Vector3d mano = p.getEyePosition(1F).add(p.getLookAngle().scale(0.6)).add(0, -0.45, 0);
+        altar.desde(mano.x - (pos.getX() + 0.5), mano.y - pos.getY(), mano.z - (pos.getZ() + 0.5));
         Renacer.LOGGER.info("RENACER_COMPRA {} compra el alma de {} en {} {} {} ({} totems, {} niveles)", p.getScoreboardName(), a.nombre, pos.getX(),
                 pos.getY(), pos.getZ(), p.isCreative() ? 0 : almas.precioTotems, p.isCreative() ? 0 : almas.precioNiveles);
         empezarRitual(p, altar, a, new TranslationTextComponent("renacer.chat.compro", p.getScoreboardName(), a.nombre,
@@ -1085,13 +1081,12 @@ public final class Muerte {
         s.getPlayerList().broadcastMessage(t, ChatType.SYSTEM, Util.NIL_UUID);
     }
 
+    /** Un aviso en medio de la pantalla (título y subtítulo), más chico que el título de Minecraft (lo dibuja {@code cliente/Avisos}). */
     public static void titulo(ServerPlayerEntity p, ITextComponent arriba, ITextComponent abajo) {
         if (p.connection == null) {
             return;
         }
-        p.connection.send(new STitlePacket(8, 60, 20));
-        p.connection.send(new STitlePacket(STitlePacket.Type.SUBTITLE, abajo));
-        p.connection.send(new STitlePacket(STitlePacket.Type.TITLE, arriba));
+        Red.a(p, new com.renacer.red.MsgAviso(arriba, abajo));
     }
 
     /** Para que el ritual sepa en qué tiempo va (usado por la prueba). */

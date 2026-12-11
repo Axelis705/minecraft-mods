@@ -15,7 +15,7 @@ import java.util.Optional;
  * fantasmas) y lo que pide el jugador desde el Registro de almas (misiones, ayuda, comprar un alma).
  */
 public final class Red {
-    private static final String VERSION = "3";
+    private static final String VERSION = "4";
     public static final SimpleChannel CANAL = NetworkRegistry.newSimpleChannel(new ResourceLocation(Renacer.MODID, "main"), () -> VERSION,
             VERSION::equals, VERSION::equals);
 
@@ -33,6 +33,8 @@ public final class Red {
         CANAL.registerMessage(i++, MsgAccion.class, MsgAccion::escribir, MsgAccion::leer, MsgAccion::manejar,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CANAL.registerMessage(i++, MsgFantasmas.class, MsgFantasmas::escribir, MsgFantasmas::leer, MsgFantasmas::manejar,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CANAL.registerMessage(i++, MsgAviso.class, MsgAviso::escribir, MsgAviso::leer, MsgAviso::manejar,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 

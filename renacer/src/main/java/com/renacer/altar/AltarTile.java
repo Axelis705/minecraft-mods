@@ -15,6 +15,7 @@ import net.minecraft.util.SoundCategory;
 import net.minecraft.util.SoundEvent;
 import net.minecraft.util.SoundEvents;
 import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.server.ServerWorld;
 
 import java.util.UUID;
@@ -32,8 +33,10 @@ public class AltarTile extends TileEntity implements ITickableTileEntity {
     public long inicio = -1;
     /** Ritual de muestra (/renacer probar): no hace renacer a nadie. */
     public boolean demo;
-    /** El alma se compró (con un tótem): su reliquia llega volando del cielo en vez de salir del cuenco. */
+    /** El alma se compró (con un tótem): antes va la ofrenda del tótem y su reliquia llega volando del cielo en vez de salir del cuenco. */
     public boolean comprada;
+    /** Desde dónde sale volando el tótem (la mano de quien pagó), respecto al centro de la base del altar. */
+    public float ox, oy = 1.4F, oz = 2F;
     private boolean renacio;
 
     public AltarTile() {
@@ -53,13 +56,21 @@ public class AltarTile extends TileEntity implements ITickableTileEntity {
         empezar(dueno, nombre, piel, demo, false);
     }
 
+    /** De dónde sale volando el tótem de la ofrenda (respecto al centro de la base del altar). */
+    public void desde(double x, double y, double z) {
+        ox = (float) MathHelper.clamp(x, -8, 8);
+        oy = (float) MathHelper.clamp(y, -4, 6);
+        oz = (float) MathHelper.clamp(z, -8, 8);
+    }
+
     public void empezar(UUID dueno, String nombre, String piel, boolean demo, boolean comprada) {
         this.comprada = comprada;
         this.dueno = dueno;
         this.nombre = nombre;
         this.piel = piel == null ? "" : piel;
         this.demo = demo;
-        this.inicio = level.getGameTime();
+        // si se compró, el ritual empieza después de la ofrenda del tótem (mientras, el tiempo del ritual va en negativo)
+        this.inicio = level.getGameTime() + (comprada ? Ritual.OFRENDA : 0);
         this.renacio = false;
         cambio();
     }
@@ -102,6 +113,28 @@ public class AltarTile extends TileEntity implements ITickableTileEntity {
         ServerWorld w = (ServerWorld) level;
         double x = worldPosition.getX() + 0.5, y = worldPosition.getY() + 1.0, z = worldPosition.getZ() + 0.5;
         // los sonidos de la ceremonia (los de la grieta, el coro, el latido y el renacer son propios del mod)
+        if (t < 0) {
+            // la ofrenda del tótem (solo si se compró el alma)
+            long o = t + Ritual.OFRENDA;
+            double hy = worldPosition.getY() + 1.9;
+            if (comprada && o == 0) {
+                sonar(SoundEvents.ENCHANTMENT_TABLE_USE, 1.2F, 1.3F);
+                sonar(SoundEvents.ITEM_PICKUP, 0.8F, 0.6F);
+            } else if (comprada && o == Ritual.OFRENDA_LLEGA) {
+                sonar(SoundEvents.BEACON_ACTIVATE, 1.0F, 1.6F);
+            } else if (comprada && (o == Ritual.OFRENDA_ROMPE - 6 || o == Ritual.OFRENDA_ROMPE - 3)) {
+                // se agrieta
+                sonar(SoundEvents.ITEM_BREAK, 1.0F, o == Ritual.OFRENDA_ROMPE - 6 ? 0.6F : 0.75F);
+            } else if (comprada && o == Ritual.OFRENDA_ROMPE) {
+                sonar(SoundEvents.TOTEM_USE, 1.4F, 1.0F);
+                w.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, x, hy, z, 90, 0.25, 0.35, 0.25, 0.75);
+                w.sendParticles(ParticleTypes.FLASH, x, hy, z, 1, 0, 0, 0, 0);
+            } else if (comprada && o == Ritual.OFRENDA_ROMPE + 2) {
+                // la luz dorada sube a llamar al alma
+                sonar(SoundEvents.BEACON_POWER_SELECT, 1.2F, 1.8F);
+            }
+            return;
+        }
         if (comprada && t == Ritual.CAE) {
             sonar(SoundEvents.TRIDENT_RIPTIDE_3, 1.4F, 0.55F);
         }
@@ -226,6 +259,9 @@ public class AltarTile extends TileEntity implements ITickableTileEntity {
         inicio = t.contains("inicio") ? t.getLong("inicio") : -1;
         demo = t.getBoolean("demo");
         comprada = t.getBoolean("comprada");
+        ox = t.getFloat("ox");
+        oy = t.getFloat("oy");
+        oz = t.getFloat("oz");
         renacio = t.getBoolean("renacio");
     }
 
@@ -245,6 +281,9 @@ public class AltarTile extends TileEntity implements ITickableTileEntity {
         t.putLong("inicio", inicio);
         t.putBoolean("demo", demo);
         t.putBoolean("comprada", comprada);
+        t.putFloat("ox", ox);
+        t.putFloat("oy", oy);
+        t.putFloat("oz", oz);
         t.putBoolean("renacio", renacio);
     }
 

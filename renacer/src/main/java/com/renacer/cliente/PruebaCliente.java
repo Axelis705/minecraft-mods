@@ -364,8 +364,14 @@ public final class PruebaCliente {
             check(boton, "hay botón para comprar el alma");
             return true;
         });
-        hasta("empieza su ritual", 60, () -> tiempo() >= 0);
-        foto("f06_el_totem_se_rompe");
+        // la ofrenda: el tótem vuela de la mano al altar, brilla, se agrieta y se rompe
+        hasta("empieza la ofrenda", 60, () -> ofrenda() >= 0);
+        hasta("ofrenda o=8", 100, () -> ofrenda() >= 8);
+        foto("f06_ofrenda_el_totem_vuela");
+        hasta("ofrenda o=27", 100, () -> ofrenda() >= 27);
+        foto("f07_ofrenda_el_totem_brilla");
+        hasta("ofrenda o=35", 100, () -> ofrenda() >= Ritual.OFRENDA_ROMPE + 1);
+        foto("f08_ofrenda_el_totem_se_rompe");
         paso("revisa la compra", mc -> {
             check(mc.player.inventory.countItem(Items.TOTEM_OF_UNDYING) == 0, "se gastó el tótem");
             check(DatosCliente.almas().size() == 1 && DatosCliente.almas().get(0).estado == Alma.RITUAL, "el alma comprada está en su ritual");
@@ -376,15 +382,15 @@ public final class PruebaCliente {
         });
         // su reliquia llega volando del cielo: primero se mira hacia arriba y luego al altar
         ir(0.5, 4, -5, 0.5, 22, 6.5);
-        hasta("ritual t=36", 200, () -> tiempo() >= 36);
-        foto("f07_reliquia_baja_del_cielo");
-        hasta("ritual t=46", 200, () -> tiempo() >= 46);
-        foto("f08_reliquia_casi_llega");
+        hasta("ritual t=12", 200, () -> tiempo() >= 12);
+        foto("f09_reliquia_baja_del_cielo");
+        hasta("ritual t=20", 200, () -> tiempo() >= 20);
+        foto("f10_reliquia_casi_llega");
         ir(0.5, 4, -1.0, 0.5, 5.2, 6.5);
-        hasta("ritual t=54", 200, () -> tiempo() >= Ritual.LLEGA + 2);
-        foto("f09_reliquia_llega");
+        hasta("ritual t=llega", 200, () -> tiempo() >= Ritual.LLEGA + 2);
+        foto("f11_reliquia_llega");
         hasta("ritual t=150", 300, () -> tiempo() >= 150);
-        foto("f10_ritual_del_alma_comprada");
+        foto("f12_ritual_del_alma_comprada");
         hasta("termina su ritual", 400, () -> tiempo() < 0);
         hasta("el alma de prueba se olvida", 60, () -> DatosCliente.almas().isEmpty());
         // 4) los logros de la pestaña Renacer
@@ -399,7 +405,7 @@ public final class PruebaCliente {
             return true;
         });
         esperar("logros", 20);
-        foto("f11_logros");
+        foto("f13_logros");
         paso("cierra los logros", mc -> {
             mc.setScreen(null);
             return true;
@@ -483,6 +489,16 @@ public final class PruebaCliente {
         }
         TileEntity te = mc.level.getBlockEntity(ALTAR);
         return te instanceof AltarTile ? ((AltarTile) te).tiempo(0) : -1;
+    }
+
+    /** En qué va la ofrenda del tótem (0..40, y más de 40 ya en el ritual); -1 si no hay alma comprada en el altar. */
+    private static float ofrenda() {
+        Minecraft mc = Minecraft.getInstance();
+        TileEntity te = mc.level == null ? null : mc.level.getBlockEntity(ALTAR);
+        if (!(te instanceof AltarTile) || !((AltarTile) te).enRitual() || !((AltarTile) te).comprada) {
+            return -1;
+        }
+        return ((AltarTile) te).tiempo(0) + Ritual.OFRENDA;
     }
 
     private static CuerpoEntity cuerpo(Minecraft mc) {

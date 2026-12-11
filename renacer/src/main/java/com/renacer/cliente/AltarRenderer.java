@@ -30,6 +30,7 @@ import java.util.Random;
  * su piel y los hilos de alma lo llenan;</li>
  * <li>la grieta se cierra de golpe y ¡renace!: destello, onda que barre el suelo y todo se apaga despacio.</li>
  * </ol>
+ * Si el alma se compró, antes va la ofrenda del tótem ({@link #ofrenda}) y su reliquia baja del cielo en vez de salir del cuenco.
  */
 public class AltarRenderer extends TileEntityRenderer<AltarTile> {
     public AltarRenderer(TileEntityRendererDispatcher d) {
@@ -50,12 +51,16 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
         float reloj = (w.getGameTime() % 24000L) + parcial;
         float t = a.tiempo(parcial);
         boolean ritual = t >= 0;
-        // fuerza de las runas: laten despacio sin ritual; con ritual se encienden y al final se apagan
+        // la ofrenda del tótem (alma comprada): el tiempo del ritual todavía va en negativo
+        boolean ofrenda = a.enRitual() && a.comprada && t < 0;
+        float o = ofrenda ? t + Ritual.OFRENDA : 0;
+        // fuerza de las runas: laten despacio sin ritual; con ritual se encienden y al final se apagan; con la ofrenda se encienden en oro
         float runas = ritual ? Math.max(0.3F, Ritual.entre(t, 0, 25) * (1 - 0.7F * Ritual.entre(t, Ritual.RENACE + 10, Ritual.FIN)))
-                : 0.28F + 0.12F * MathHelper.sin(reloj * 0.06F);
-        // las runas se vuelven violetas con la grieta y doradas al renacer
+                : ofrenda ? 0.3F + 0.7F * Ritual.entre(o, 0, Ritual.OFRENDA_ROMPE) : 0.28F + 0.12F * MathHelper.sin(reloj * 0.06F);
+        // las runas se vuelven violetas con la grieta y doradas al renacer (y con la ofrenda)
         float violeta = ritual ? Grieta.abierta(t) * 0.8F : 0F;
-        float oro = ritual ? Ritual.entre(t, Ritual.CIERRA - 10, Ritual.RENACE) : 0F;
+        float oro = ritual ? Math.max(Ritual.entre(t, Ritual.CIERRA - 10, Ritual.RENACE), a.comprada ? 1 - Ritual.entre(t, 0, 30) : 0)
+                : ofrenda ? Ritual.entre(o, 0, Ritual.OFRENDA_LLEGA) : 0F;
         float rr = mezcla(0.35F, 0.62F, 1.0F, violeta, oro), rg = mezcla(0.9F, 0.42F, 0.8F, violeta, oro), rb = mezcla(1.0F, 1.0F, 0.35F, violeta, oro);
         runas(ms, buf, runas, rr, rg, rb);
         Quaternion cam = Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation();
@@ -66,6 +71,9 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
         if (!ritual || t > Ritual.FIN - 20) {
             float vuelve = ritual ? Ritual.entre(t, Ritual.FIN - 20, Ritual.FIN) : 1F;
             reposo(ms, buf, cam, reloj, vuelve);
+        }
+        if (ofrenda) {
+            ofrenda(ms, buf, cam, o, a, cx, cz);
         }
         if (ritual) {
             long semilla = a.getBlockPos().asLong();
@@ -80,9 +88,99 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
             renace(ms, buf, cam, t);
         }
         ms.popPose();
+        if (ofrenda) {
+            particulasOfrenda(a, w, o);
+        }
         if (ritual) {
             particulas(a, w, t, cx, cz);
             Pantalla.cercaDeRitual(a.getBlockPos(), t);
+        }
+    }
+
+    // ------------------------------------------------------------------ la ofrenda del tótem (al comprar un alma)
+
+    private static net.minecraft.item.ItemStack totem;
+
+    /** El tótem (se crea la primera vez que se dibuja, no al cargar la clase). */
+    private static net.minecraft.item.ItemStack totem() {
+        if (totem == null) {
+            totem = new net.minecraft.item.ItemStack(net.minecraft.item.Items.TOTEM_OF_UNDYING);
+        }
+        return totem;
+    }
+
+    /** Dónde va el tótem en el tiempo {@code o} de la ofrenda (respecto al centro de la base del altar). */
+    private static Vector3d posTotem(AltarTile a, float o) {
+        float k = Ritual.entre(o, 0, Ritual.OFRENDA_LLEGA);
+        double x = MathHelper.lerp(k, a.ox, 0F), z = MathHelper.lerp(k, a.oz, 0F);
+        double y;
+        if (o < Ritual.OFRENDA_LLEGA) {
+            // vuela en arco de la mano al cuenco
+            y = MathHelper.lerp(k, a.oy, 1.9F) + Math.sin(Math.PI * Ritual.lineal(o, 0, Ritual.OFRENDA_LLEGA)) * 1.0;
+        } else {
+            y = 1.9 + 0.07 * Math.sin((o - Ritual.OFRENDA_LLEGA) * 0.35);
+        }
+        return new Vector3d(x, y, z);
+    }
+
+    /**
+     * Pagar con el tótem: sale volando de la mano de quien pagó, flota sobre el cuenco girando cada vez más rápido con un halo dorado, se
+     * agrieta (tiembla) y se rompe en un destello dorado; una luz dorada sube al cielo a llamar al alma.
+     */
+    private void ofrenda(MatrixStack ms, IRenderTypeBuffer buf, Quaternion cam, float o, AltarTile a, double cx, double cz) {
+        if (o < Ritual.OFRENDA_ROMPE) {
+            Vector3d p = posTotem(a, o);
+            double x = p.x, y = p.y, z = p.z;
+            float tiembla = Ritual.entre(o, Ritual.OFRENDA_ROMPE - 8, Ritual.OFRENDA_ROMPE);
+            if (tiembla > 0) {
+                Random r = new Random((long) (o * 7));
+                x += (r.nextFloat() - 0.5F) * 0.08F * tiembla;
+                y += (r.nextFloat() - 0.5F) * 0.08F * tiembla;
+                z += (r.nextFloat() - 0.5F) * 0.08F * tiembla;
+            }
+            float brillo = Ritual.entre(o, 6, Ritual.OFRENDA_ROMPE);
+            float late = 0.8F + 0.2F * MathHelper.sin(o * 0.6F);
+            IVertexBuilder halo = Pincel.luz(buf, Pincel.HALO);
+            Pincel.cartel(ms, halo, cam, x, y, z, (1.0F + 2.4F * brillo + 0.8F * tiembla) * late, o * 3F, 0.95F * brillo * late, 0.72F * brillo * late,
+                    0.25F * brillo * late);
+            // gira cada vez más rápido
+            float giro = o * 9F + 14F * Math.max(0, o - Ritual.OFRENDA_LLEGA) * Ritual.entre(o, Ritual.OFRENDA_LLEGA, Ritual.OFRENDA_ROMPE);
+            float esc = 0.85F + 0.15F * tiembla + 0.05F * MathHelper.sin(o * 0.8F) * brillo;
+            ms.pushPose();
+            ms.translate(x, y, z);
+            ms.mulPose(Vector3f.YP.rotationDegrees(giro));
+            ms.scale(esc, esc, esc);
+            Minecraft.getInstance().getItemRenderer().renderStatic(totem(), net.minecraft.client.renderer.model.ItemCameraTransforms.TransformType.FIXED,
+                    Pincel.LUZ, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, ms, buf);
+            ms.popPose();
+        }
+        if (o >= Ritual.OFRENDA_ROMPE - 1) {
+            // se rompe: destello y onda dorados, y la luz que sube al cielo
+            float p = Ritual.lineal(o, Ritual.OFRENDA_ROMPE, Ritual.OFRENDA);
+            float f = 1 - p;
+            IVertexBuilder halo = Pincel.luz(buf, Pincel.HALO);
+            Pincel.cartel(ms, halo, cam, 0, 1.9, 0, 1.5F + 7F * p, 0, 1.0F * f, 0.8F * f, 0.3F * f);
+            IVertexBuilder onda = Pincel.luz(buf, Pincel.ONDA);
+            Pincel.cartel(ms, onda, cam, 0, 1.9, 0, 0.5F + 5.5F * p, 0, 0.9F * f, 0.7F * f, 0.25F * f);
+            IVertexBuilder rayo = Pincel.luz(buf, Pincel.RAYO);
+            float arriba = 1.9F + 60F * Ritual.entre(o, Ritual.OFRENDA_ROMPE, Ritual.OFRENDA_ROMPE + 5);
+            float apaga = 1 - Ritual.lineal(o, Ritual.OFRENDA_ROMPE + 3, Ritual.OFRENDA);
+            Pincel.columna(ms, rayo, 1.9F, arriba, 0.6F, cx, cz, o * 0.2F, 1.0F * apaga, 0.8F * apaga, 0.3F * apaga);
+        }
+    }
+
+    /** Chispas doradas que va dejando el tótem. */
+    private void particulasOfrenda(AltarTile a, World w, float o) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.isPaused() || o >= Ritual.OFRENDA_ROMPE) {
+            return;
+        }
+        Random r = w.random;
+        if (r.nextFloat() < 0.5F) {
+            Vector3d p = posTotem(a, o);
+            double x = a.getBlockPos().getX() + 0.5 + p.x, y = a.getBlockPos().getY() + p.y, z = a.getBlockPos().getZ() + 0.5 + p.z;
+            w.addParticle(r.nextInt(3) == 0 ? ParticleTypes.TOTEM_OF_UNDYING : ParticleTypes.END_ROD, x + (r.nextDouble() - 0.5) * 0.4,
+                    y + (r.nextDouble() - 0.5) * 0.4, z + (r.nextDouble() - 0.5) * 0.4, 0, 0.02, 0);
         }
     }
 

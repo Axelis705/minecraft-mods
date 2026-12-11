@@ -41,6 +41,7 @@ renacer precio 1 0
 #expect RENACER_PRUEBA ok compra: empieza el ritual en el altar
 #expect RENACER_PRUEBA ok compra: su cuerpo se queda sin la reliquia
 #expect RENACER_PRUEBA ok compra: no se compra dos veces
+#expect RENACER_PRUEBA ok compra: antes del ritual va la ofrenda del totem
 #expect RENACER_PRUEBA ok compra: renace (pendiente hasta que entre)
 #expect RENACER_PRUEBA ok compra: vuelve con su inventario
 #expect RENACER_COMPRA Rescate_Prueba compra el alma de Muerto_Prueba

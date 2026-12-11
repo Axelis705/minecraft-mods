@@ -263,8 +263,9 @@ public final class Prueba {
                 ok(a.estado == Alma.RITUAL && "Rescate_Prueba".equals(a.portadorNombre), "compra: el alma esta en su ritual (gracias a Rescate_Prueba)");
                 ok(e instanceof CuerpoEntity && !((CuerpoEntity) e).conReliquia(), "compra: su cuerpo se queda sin la reliquia");
                 ok("ritual".equals(Muerte.comprar(rescate, MUERTO, altarPos)), "compra: no se compra dos veces");
+                ok(te instanceof AltarTile && ((AltarTile) te).comprada && ((AltarTile) te).tiempo(0) < 0, "compra: antes del ritual va la ofrenda del totem");
                 paso = 6;
-                espera = Ritual.RENACE + 10;
+                espera = Ritual.OFRENDA + Ritual.RENACE + 10;
                 break;
             }
             case 6: {
