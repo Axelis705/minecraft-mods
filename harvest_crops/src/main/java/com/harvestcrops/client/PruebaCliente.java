@@ -208,19 +208,23 @@ public final class PruebaCliente {
             });
             t.photo("rey_pelea_2", 3000, () -> {
             });
-            // sus ataques nuevos: el ventarrón (cono azul que avienta) y el pico atorado en la tierra
+            // sus ataques nuevos (con una cámara fija de lado): el ventarrón (cono azul que avienta) y el pico atorado en la tierra
+            t.add("rey_camara", 300, () -> CamaraCine.fija(new Vec3(14.5, OY + 6, 14.5), new Vec3(0.5, OY + 3, 0.5), 20F));
             t.add("rey_ventarron", 100, () -> t.cmd(M + " ataque ventarron"));
             t.photo("rey_ventarron", 800, () -> {
             });
             t.add("rey_atorado", 1800, () -> t.cmd(M + " ataque atorado"));
             t.photo("rey_atorado", 1000, () -> {
             });
+            t.add("rey_camara_fin", 300, CamaraCine::cortar);
             t.add("rey_fin", 1500, () -> t.cmd(M + " matar"));
             t.add("sin_hud_otra_vez", 300, () -> t.hud(false));
             // ---------------------------------------------------------------- el Espantapájaros Maldito (jefe de la oleada 10)
             // quieto (sin IA) en el centro, mirando al sur: de cerca y cada animación
             t.add("espantajo", 1500, () -> {
                 t.cmd(M + " espantajo quieto 0");
+                // sale en el centro de la zona; para las fotos, al centro del campo de prueba
+                t.cmd("tp @e[type=" + M + ":espantajo] 0.5 -60 0.5 0 0");
                 t.lookFrom(0.5, OY, 8.5, 0.5, OY + 2.2, 0.5);
             });
             t.photo("espantajo", 900, () -> {
@@ -239,6 +243,7 @@ public final class PruebaCliente {
                 t.hud(true);
                 t.lookFrom(0.5, OY, 11.5, 0.5, OY + 1.6, 0.5);
                 t.cmd(M + " espantajo");
+                t.cmd("tp @e[type=" + M + ":espantajo] 0.5 -60 0.5 0 0");
             });
             t.photo("espantajo_sale", 1300, () -> {
             });

@@ -142,7 +142,12 @@ public class ReyCuervo extends Jefe implements Enemigo {
     /** Un ataque por su nombre (también "atorado", que no está en las fases): para el comando de pruebas. */
     public Ataque ataquePrueba(String id) {
         if ("atorado".equals(id)) {
-            destino = Combate.alSuelo(level(), position()); // como si acabara de caer en picada aquí abajo
+            // como si acabara de caer en picada aquí abajo (el suelo puede estar a más de 8 bloques: se busca bloque por bloque)
+            BlockPos.MutableBlockPos m = blockPosition().mutable();
+            for (int i = 0; i < 48 && level().getBlockState(m).getCollisionShape(level(), m).isEmpty(); i++) {
+                m.move(0, -1, 0);
+            }
+            destino = Combate.alSuelo(level(), new Vec3(getX(), m.getY() + 1.5, getZ()));
             return ATORADO;
         }
         return buscarAtaque(id);

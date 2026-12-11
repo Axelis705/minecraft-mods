@@ -20,8 +20,8 @@ ES = {
     'odelin.primera': '¡LO LOGRAMOOOS! Bueno, lo logró usted. Yo le eché porras. Tome estas monedas que tenía guardadas: vaya con ??? a la camioneta y cómprese un arma mejor. El arco está bonito.',
     'odelin.rey_derrotado': '¡¿LO TUMBÓ?! ¡TUMBÓ AL REY CUERVO! Esto hay que celebrarlo. Tome: mis ahorros de toda la vida... bueno, de la '
                             'semana.',
-    'odelin.temporada': '¡Diez oleadas! ¡Una temporada entera! Usted ya es leyenda en este pueblo. Tome este premio. La próxima temporada '
-                        'vienen más bravos... pero usted ya sabe cómo.',
+    'odelin.temporada': '¡Diez oleadas! ¡Una temporada entera! ¡Y deshizo al espantapájaros maldito! Usted ya es leyenda en este pueblo. '
+                        'Tome este premio. La próxima temporada vienen más bravos... pero usted ya sabe cómo.',
     'odelin.ahora.1': 'Siembre unos cuantos cultivos más, juntitos: la zona se marca sola.',
     'odelin.ahora.2': 'Ya casi llegan. Tenga la resortera lista y no deje que bajen a comer.',
     'odelin.ahora.3': 'Vaya con ??? a la camioneta: con las monedas se compran armas mejores. El arco está bonito.',
@@ -121,8 +121,8 @@ EN = {
     'odelin.r.gracias': 'Thanks, Odelín',
     'odelin.primera': 'WE DID IIIT! Well, you did. I cheered. Take these coins I was saving: go see ??? at the truck and buy a better weapon. The bow is nice.',
     'odelin.rey_derrotado': 'YOU TOOK HIM DOWN?! THE CROW KING! We have to celebrate. Here: my life savings... well, this week\'s.',
-    'odelin.temporada': 'Ten waves! A whole season! You are a legend in this town. Take this prize. Next season they come back tougher... but '
-                        'you know how.',
+    'odelin.temporada': 'Ten waves! A whole season! And you tore that cursed scarecrow apart! You are a legend in this town. Take this '
+                        'prize. Next season they come back tougher... but you know how.',
     'odelin.ahora.1': 'Plant a few more crops, close together: the zone marks itself.',
     'odelin.ahora.2': "They're almost here. Keep the slingshot ready and don't let them land to eat.",
     'odelin.ahora.3': 'Go see ??? at the truck: coins buy better weapons. The bow is nice.',
