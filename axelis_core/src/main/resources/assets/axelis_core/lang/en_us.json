@@ -222,6 +222,6 @@
   "axelis_core.cofres.ordenar.corto": "Sort",
   "axelis_core.cofres.ordenar_inv.corto": "Sort",
   "axelis_core.cofres.guardar.corto": "Deposit",
-  "axelis_core.cofres.sacar.corto": "Take all",
-  "axelis_core.cofres.cercanos.corto": "To nearby chests"
+  "axelis_core.cofres.sacar.corto": "Take",
+  "axelis_core.cofres.cercanos.corto": "Stash"
 }

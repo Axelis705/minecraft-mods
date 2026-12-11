@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * (Cliente) Lo que se ve de las mejoras de cofres ({@link Cofres}): los botones con su palabra a un lado del cofre y del inventario, la cajita de
+ * (Cliente) Lo que se ve de las mejoras de cofres ({@link Cofres}): los botones chicos con su nombre a la izquierda del cofre y del inventario, la cajita de
  * buscar, el candado de los espacios bloqueados (Alt + clic) y el resaltado de lo que se busca. No cambia ninguna pantalla de
  * Minecraft: se dibuja encima con los eventos de Forge, así que también sale en cofres dobles, barriles, cofres de ender y cajas de
  * shulker. Se apaga con el interruptor "Mejoras de cofres" de los ajustes (F8).
@@ -42,17 +42,30 @@ public final class CofresCliente {
     /** Un botón: dónde va (contando desde la esquina de la ventana), qué dibujo lleva y qué le pide al servidor. */
     /**
      * Un botón: dónde va (contando desde la esquina de la ventana), su tamaño, qué le pide al servidor y qué dice. Los de siempre
-     * son grandes, con su palabra, por fuera de la ventana; si no hay lugar a los lados (ventana muy chica), salen chiquitos con
-     * un dibujo ({@code texto} null) dentro de la ventana.
+     * son chicos, solo con su nombre, por fuera de la ventana y a la izquierda ({@code fuera}); si no hay lugar a los lados (ventana
+     * muy chica), salen diminutos con un dibujo ({@code texto} null) dentro de la ventana.
      */
-    public record Boton(int x, int y, int w, int h, int dibujo, String que, String texto) {
-        boolean tiene(int mx, int my) {
-            return mx >= x && mx < x + w && my >= y && my < y + h;
-        }
+    public record Boton(int x, int y, int w, int h, int dibujo, String que, String texto, boolean fuera) {
     }
 
-    /** Alto de los botones con palabra y el hueco entre ellos. */
-    private static final int ALTO = 20, HUECO = 2;
+    /** Alto de los botones con nombre, el hueco entre ellos y lo que se separan de la ventana. */
+    private static final int ALTO = 13, HUECO = 2, SEPARA = 3;
+
+    /**
+     * Dónde queda un botón a lo ancho. Los de fuera van a la izquierda; en el inventario, si el libro de recetas está abierto (ocupa
+     * ese lado y recorre la ventana), pasan a la derecha.
+     */
+    public static int equis(Boton b, AbstractContainerScreen<?> s) {
+        if (b.fuera && s.getGuiLeft() != (s.width - s.getXSize()) / 2) {
+            return s.getXSize() + SEPARA;
+        }
+        return b.x;
+    }
+
+    private static boolean tiene(Boton b, AbstractContainerScreen<?> s, int mx, int my) {
+        int x = equis(b, s);
+        return mx >= x && mx < x + b.w && my >= b.y && my < b.y + b.h;
+    }
 
     private static Screen pantalla;
     private static List<Boton> botones = List.of();
@@ -123,35 +136,35 @@ public final class CofresCliente {
             return;
         }
         List<Boton> l = new ArrayList<>();
-        // los botones grandes van por fuera, a la derecha de la ventana, cada grupo a la altura de lo que mueve
+        // los botones con nombre van por fuera, a la izquierda de la ventana, cada grupo a la altura de lo que mueve
         String[] ques = almacen ? new String[] {"ordenar", "guardar", "sacar", "ordenar_inv", "cercanos"} : new String[] {"ordenar_inv", "cercanos"};
         int[] dibujos = almacen ? new int[] {0, 1, 2, 0, 3} : new int[] {0, 3};
         String[] textos = new String[ques.length];
-        int ancho = 58;
+        int ancho = 0;
         for (int i = 0; i < ques.length; i++) {
             textos[i] = Component.translatable("axelis_core.cofres." + ques[i] + ".corto").getString();
-            ancho = Math.max(ancho, mc.font.width(textos[i]) + 14);
+            ancho = Math.max(ancho, mc.font.width(textos[i]) + 8);
         }
-        int fuera = acs.getXSize() + 4;
-        boolean cabe = acs.getGuiLeft() + fuera + ancho + 2 <= s.width;
+        int fuera = -ancho - SEPARA;
+        boolean cabe = (s.width - acs.getXSize()) / 2 + fuera >= 2;
         if (almacen && cofreY != Integer.MAX_VALUE) {
             if (cabe) {
                 for (int i = 0; i < 3; i++) {
-                    l.add(new Boton(fuera, cofreY - 1 + i * (ALTO + HUECO), ancho, ALTO, dibujos[i], ques[i], textos[i]));
+                    l.add(new Boton(fuera, cofreY - 1 + i * (ALTO + HUECO), ancho, ALTO, dibujos[i], ques[i], textos[i], true));
                 }
                 // los del inventario: a su altura, sin encimarse con los del cofre
                 int y = Math.max(mioY - 1, cofreY - 1 + 3 * (ALTO + HUECO) + 4);
                 for (int i = 3; i < 5; i++) {
-                    l.add(new Boton(fuera, y + (i - 3) * (ALTO + HUECO), ancho, ALTO, dibujos[i], ques[i], textos[i]));
+                    l.add(new Boton(fuera, y + (i - 3) * (ALTO + HUECO), ancho, ALTO, dibujos[i], ques[i], textos[i], true));
                 }
             } else {
-                // sin lugar a los lados: chiquitos, en el renglón del título del cofre y en el de "Inventario"
+                // sin lugar a los lados: diminutos, en el renglón del título del cofre y en el de "Inventario"
                 int x = cofreX + 6, y = cofreY - 13;
-                l.add(new Boton(x - 24, y, LADO, LADO, 0, "ordenar", null));
-                l.add(new Boton(x - 12, y, LADO, LADO, 1, "guardar", null));
-                l.add(new Boton(x, y, LADO, LADO, 2, "sacar", null));
-                l.add(new Boton(mioX + 6, mioY - 12, LADO, LADO, 0, "ordenar_inv", null));
-                l.add(new Boton(mioX - 6, mioY - 12, LADO, LADO, 3, "cercanos", null));
+                l.add(new Boton(x - 24, y, LADO, LADO, 0, "ordenar", null, false));
+                l.add(new Boton(x - 12, y, LADO, LADO, 1, "guardar", null, false));
+                l.add(new Boton(x, y, LADO, LADO, 2, "sacar", null, false));
+                l.add(new Boton(mioX + 6, mioY - 12, LADO, LADO, 0, "ordenar_inv", null, false));
+                l.add(new Boton(mioX - 6, mioY - 12, LADO, LADO, 3, "cercanos", null, false));
             }
             // la cajita de buscar: arriba de la ventana, a la derecha
             int anchoCaja = 86;
@@ -165,13 +178,12 @@ public final class CofresCliente {
             e.addListener(caja);
         } else if (inventario) {
             if (cabe) {
-                // abajo a la derecha (arriba salen los efectos de pociones)
-                int y = acs.getYSize() - 2 * ALTO - HUECO - 4;
-                l.add(new Boton(fuera, y, ancho, ALTO, 0, "ordenar_inv", textos[0]));
-                l.add(new Boton(fuera, y + ALTO + HUECO, ancho, ALTO, 3, "cercanos", textos[1]));
+                // a la altura de las casillas del inventario
+                l.add(new Boton(fuera, mioY - 1, ancho, ALTO, 0, "ordenar_inv", textos[0], true));
+                l.add(new Boton(fuera, mioY - 1 + ALTO + HUECO, ancho, ALTO, 3, "cercanos", textos[1], true));
             } else {
-                l.add(new Boton(mioX + 7, mioY - 20, LADO, LADO, 0, "ordenar_inv", null));
-                l.add(new Boton(mioX - 4, mioY - 20, LADO, LADO, 3, "cercanos", null));
+                l.add(new Boton(mioX + 7, mioY - 20, LADO, LADO, 0, "ordenar_inv", null, false));
+                l.add(new Boton(mioX - 4, mioY - 20, LADO, LADO, 3, "cercanos", null, false));
             }
         }
         if (!candadosListos) {
@@ -223,14 +235,14 @@ public final class CofresCliente {
         }
         // los botones
         for (Boton b : botones) {
-            boolean aqui = b.tiene(mx, my);
+            boolean aqui = tiene(b, s, mx, my);
             if (aqui) {
                 encima = b;
             }
             if (b.texto == null) {
                 g.blit(TEX, b.x, b.y, LADO, LADO, b.dibujo * 12, aqui ? 12 : 0, LADO, LADO, 64, 32);
             } else {
-                conPalabra(g, b, aqui);
+                conPalabra(g, b, equis(b, s), aqui);
             }
         }
         //#if MC >= 26.1
@@ -251,18 +263,21 @@ public final class CofresCliente {
         g.renderTooltip(Minecraft.getInstance().font, lineas, x, y);
     }
 
-    /** Un botón grande con su palabra, con el aspecto de los botones de Minecraft: gris con filo negro; con el mouse, filo blanco. */
-    private static void conPalabra(G g, Boton b, boolean aqui) {
-        int x = b.x, y = b.y, w = b.w, h = b.h;
-        g.fill(x, y, x + w, y + h, aqui ? 0xFFFFFFFF : 0xFF000000);
-        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, aqui ? 0xFF7E88A8 : 0xFF6E6E6E);
-        // luz arriba y a la izquierda, sombra abajo (más gruesa) y a la derecha
-        int luz = aqui ? 0xFFBCC4E4 : 0xFFA8A8A8, sombra = aqui ? 0xFF596080 : 0xFF4C4C4C;
-        g.fill(x + 1, y + 1, x + w - 1, y + 2, luz);
-        g.fill(x + 1, y + 2, x + 2, y + h - 3, luz);
-        g.fill(x + 1, y + h - 3, x + w - 1, y + h - 1, sombra);
-        g.fill(x + w - 2, y + 2, x + w - 1, y + h - 3, sombra);
-        g.drawCenteredString(Minecraft.getInstance().font, b.texto, x + w / 2, y + (h - 9) / 2, aqui ? 0xFFFFFFA0 : 0xFFFFFFFF);
+    /**
+     * Un botón chico con su nombre, hecho como la propia ventana de Minecraft (gris claro, filo negro, luz arriba y sombra abajo) para
+     * que parezca una pestañita suya; con el mouse encima se aclara y la letra se oscurece.
+     */
+    private static void conPalabra(G g, Boton b, int x, boolean aqui) {
+        int y = b.y, w = b.w, h = b.h;
+        g.fill(x + 1, y, x + w - 1, y + h, 0xFF000000);
+        g.fill(x, y + 1, x + w, y + h - 1, 0xFF000000);
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, aqui ? 0xFFE4E9FF : 0xFFC6C6C6);
+        g.fill(x + 1, y + 1, x + w - 2, y + 2, 0xFFFFFFFF);
+        g.fill(x + 1, y + 2, x + 2, y + h - 2, 0xFFFFFFFF);
+        g.fill(x + 2, y + h - 2, x + w - 1, y + h - 1, aqui ? 0xFF8089B8 : 0xFF555555);
+        g.fill(x + w - 2, y + 2, x + w - 1, y + h - 2, aqui ? 0xFF8089B8 : 0xFF555555);
+        net.minecraft.client.gui.Font f = Minecraft.getInstance().font;
+        g.drawString(f, b.texto, x + (w - f.width(b.texto) + 1) / 2, y + (h - 8) / 2, aqui ? 0xFF202020 : 0xFF404040, false);
     }
 
     private static void marco(G g, int x, int y, int lado, int color) {
@@ -327,7 +342,7 @@ public final class CofresCliente {
         int mx = (int) Math.floor(x) - acs.getGuiLeft(), my = (int) Math.floor(y) - acs.getGuiTop();
         if (boton == 0) {
             for (Boton b : botones) {
-                if (b.tiene(mx, my)) {
+                if (tiene(b, acs, mx, my)) {
                     pulsar(b.que, shift);
                     return true;
                 }

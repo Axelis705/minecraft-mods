@@ -100,7 +100,7 @@ final class CofresScenario {
         }
         for (CofresCliente.Boton b : CofresCliente.botones()) {
             if (b.que().equals(que)) {
-                CofresCliente.raton = new int[] {acs.getGuiLeft() + b.x() + b.w() / 2, acs.getGuiTop() + b.y() + b.h() / 2};
+                CofresCliente.raton = new int[] {acs.getGuiLeft() + CofresCliente.equis(b, acs) + b.w() / 2, acs.getGuiTop() + b.y() + b.h() / 2};
             }
         }
     }

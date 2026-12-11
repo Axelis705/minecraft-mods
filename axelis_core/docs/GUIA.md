@@ -745,12 +745,14 @@ Todo vive en `video/client/` y solo existe en 1.20.1 (en 1.21.1 y 26.3 los archi
 Calidad de vida para los cofres **de siempre** (no agrega bloques): sirve en cofres, cofres dobles, barriles, cofres de ender y cajas de
 shulker. Lo ve el jugador sin que ningún mod haga nada; se apaga en los ajustes (F8, "Mejoras de cofres") o con `cofres` en la configuración.
 
-- Los botones son **grandes, con su palabra y por fuera de la ventana, a la derecha** (así los pidió Axelis: «que se vea con las
-  palabras, no con una imagen»). Si la ventana del juego es tan chica que no caben a un lado, salen chiquitos con dibujo, adentro.
+- Los botones son **chicos (13 de alto), solo con su nombre, por fuera de la ventana y a la IZQUIERDA**, hechos como la propia
+  ventana de Minecraft (así los pidió Axelis: ni iconitos diminutos adentro, ni botones enormes; «uno chiquito a un lado que
+  solamente tenga el nombre»). Si la ventana del juego es tan chica que no caben a un lado, salen diminutos con dibujo, adentro.
 - **Junto al cofre**: *Ordenar* (junta pilas y acomoda en el orden del juego), *Guardar* (pasa del inventario lo que el cofre ya
-  tiene; con Shift, todo) y *Sacar todo*. **Junto al inventario**: *Ordenar* y *A cofres cercanos*.
-- **En el inventario** (abajo a la derecha): *Ordenar* y *A cofres cercanos*: cada cosa se va al cofre cercano que ya la tiene
-  (`cofres_radio`, 6 bloques); el cofre que recibe se abre un momento, suena y suelta chispas.
+  tiene; con Shift, todo) y *Sacar*. **Junto al inventario**: *Ordenar* y *Repartir* (guardar en cofres cercanos).
+- **En el inventario**: *Ordenar* y *Repartir*, a la izquierda de sus casillas (con el libro de recetas abierto pasan a la
+  derecha). Repartir: cada cosa se va al cofre cercano que ya la tiene (`cofres_radio`, 6 bloques); el cofre que recibe se abre un
+  momento, suena y suelta chispas.
 - **Buscar**: la cajita arriba del cofre. Lo que coincide queda con marco dorado y lo demás se apaga; `@mod` busca por mod; clic
   derecho la borra; lo buscado se recuerda 45 s para ir de cofre en cofre.
 - **Espacios bloqueados**: Alt + clic en un espacio del inventario le pone candado: ni guardar ni ordenar lo tocan.

@@ -222,6 +222,6 @@
   "axelis_core.cofres.ordenar.corto": "Ordenar",
   "axelis_core.cofres.ordenar_inv.corto": "Ordenar",
   "axelis_core.cofres.guardar.corto": "Guardar",
-  "axelis_core.cofres.sacar.corto": "Sacar todo",
-  "axelis_core.cofres.cercanos.corto": "A cofres cercanos"
+  "axelis_core.cofres.sacar.corto": "Sacar",
+  "axelis_core.cofres.cercanos.corto": "Repartir"
 }
