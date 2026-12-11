@@ -789,19 +789,24 @@ netherita) con clic derecho y queda reforzado, sin vaciarlo y conservando su nom
 - Pestaña de creativo «Axelis: calidad de vida» con las placas. Prueba con fotos: escenario `placas`.
 - **Pendiente**: comparador de redstone, que los tubos de otros mods lo vean (capacidad de Forge), y arrastrar la barrita.
 
-## Calidad de vida del jugador (`vida/`, API 21, Core 2.0.1)
+## Calidad de vida del jugador (`vida/`, API 21-22, Core 2.0.1)
 
 Comodidades chicas que no agregan bloques ni objetos y que el jugador prende o apaga en F8 (cada una con su interruptor):
 
 - **Rellenar la mano** (`Vida`, en el servidor): al gastar lo último que llevas en la mano (el último bloque, la última comida) o
   romperse tu herramienta, pasa a tu mano otro igual de los 27 espacios de arriba (nunca de un espacio bloqueado con candado).
-  Solo cuenta «gastar»: quedaba 1, o era una herramienta con 3 usos o menos. Cambiar de espacio, pasar algo a la otra mano con F o
-  sacar una pila completa no rellena nada. Sirve en las dos manos.
-- **Aviso de herramienta**: una vez, cuando a lo que llevas en la mano le queda la décima parte de sus usos (12 como mucho).
+  Solo cuenta «gastar»: quedaba 1 (o era una herramienta con 3 usos o menos) **y el jugador lleva menos que antes**. Cambiar de
+  espacio, pasar algo a la otra mano con F, moverlo a mano a otro espacio o sacar una pila completa no rellena nada. Las dos manos.
+- **Avisos**: una vez, cuando a la herramienta de la mano o a una pieza de la armadura le queda la décima parte de sus usos (12 como
+  mucho), y cuando el inventario se llena.
 - **Dónde moriste**: al morir, las coordenadas y el mundo en el chat.
+- **Brújula y reloj**: con una brújula en cualquier mano, las coordenadas arriba de la barra; con un reloj, el día y la hora; con
+  los dos, todo. Sin nada nuevo en pantalla cuando no los llevas.
+- **Puertas dobles**: al abrir o cerrar a mano una puerta, su pareja (misma orientación, bisagra del otro lado) hace lo mismo. Se
+  mira un tick después del clic si la puerta de verdad cambió, así que respeta a los mods que lo impidan.
 - **Acercar la vista**: tecla Z (se cambia en Controles), suave, 4 veces (`vida/client/VidaCliente`, solo cliente).
-- Las preferencias son de cada jugador: su juego se las manda al servidor al entrar y al cambiarlas (acción `axelis_core:vida`);
-  mientras no llegue nada, están prendidas. Se guardan en `config/axelis_core.json` (`vida_relleno`, `vida_aviso`, `vida_muerte`).
+- Las preferencias son de cada jugador: su juego se las manda al servidor al entrar y al cambiarlas (acción `axelis_core:vida`,
+  claves de `Vida.CLAVES`); mientras no llegue nada, están prendidas. Se guardan en `config/axelis_core.json` (`vida_<clave>`).
 - Prueba con fotos: escenario `vida`.
 
 ## Comandos de prueba

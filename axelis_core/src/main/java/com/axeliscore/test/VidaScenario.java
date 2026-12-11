@@ -33,7 +33,7 @@ final class VidaScenario {
     }
 
     static void vida(ClientTest.Script t) {
-        int[] antes = new int[3];
+        int[] antes = new int[6];
         t.add("vida: preparar", 2500, () -> {
             t.hud(true);
             t.cmd("gamemode survival @a");
@@ -49,6 +49,15 @@ final class VidaScenario {
             antes[0] = Vida.rellenos;
             antes[1] = Vida.avisos;
             antes[2] = Vida.muertes;
+            antes[3] = Vida.llenos;
+            antes[4] = Vida.brujulas;
+            antes[5] = Vida.puertas;
+            // dos puertas juntas (mirando al sur: la de bisagra derecha al oeste, la de bisagra izquierda al este)
+            t.cmd("fill -3 -60 37 3 -58 39 air");
+            t.cmd("setblock 0 -60 38 oak_door[half=lower,facing=south,hinge=right]");
+            t.cmd("setblock 0 -59 38 oak_door[half=upper,facing=south,hinge=right]");
+            t.cmd("setblock 1 -60 38 oak_door[half=lower,facing=south,hinge=left]");
+            t.cmd("setblock 1 -59 38 oak_door[half=upper,facing=south,hinge=left]");
         });
         // se gasta el último bloque de la mano: llega la pila del inventario
         t.add("vida: gastar el bloque", 0, () -> servidor(p -> p.getMainHandItem().shrink(1)));
@@ -67,6 +76,51 @@ final class VidaScenario {
         t.add("vida: romper el pico", 0, () -> servidor(p -> p.getMainHandItem().shrink(1)));
         t.waitFor("al romperse el pico llega el otro del inventario", 6000, () -> mano().is(Items.IRON_PICKAXE) && mano().getDamageValue() == 0
                 && mc().player.getInventory().getItem(10).isEmpty() && Vida.rellenos == antes[0] + 2);
+        // mover a mano lo último de la mano a otro espacio no es gastarlo: no se rellena
+        t.add("vida: uno en la mano y más guardado", 1200, () -> {
+            t.cmd("item replace entity @a weapon.mainhand with torch 1");
+            t.cmd("item replace entity @a container.12 with torch 16");
+        });
+        t.add("vida: moverlo a otro espacio", 1200, () -> servidor(p -> {
+            ItemStack st = p.getMainHandItem().copy();
+            p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            p.getInventory().setItem(20, st);
+        }));
+        t.add("vida: la mano sigue vacía", 0, () -> t.check(mano().isEmpty() && Vida.rellenos == antes[0] + 2, "moverlo a otro espacio no rellena la mano"));
+        // puertas dobles: se abre una y la otra la sigue
+        t.add("vida: abrir una puerta", 0, () -> {
+            t.cmd("item replace entity @a weapon.mainhand with air");
+            servidor(p -> p.gameMode.useItemOn(p, p.level(), ItemStack.EMPTY, net.minecraft.world.InteractionHand.MAIN_HAND,
+                    new net.minecraft.world.phys.BlockHitResult(new net.minecraft.world.phys.Vec3(0.5, -59.5, 38.9), net.minecraft.core.Direction.SOUTH,
+                            new net.minecraft.core.BlockPos(0, -60, 38), false)));
+        });
+        t.waitFor("la puerta de al lado se abre también", 6000, () -> Vida.puertas == antes[5] + 1
+                && mc().level.getBlockState(new net.minecraft.core.BlockPos(0, -60, 38)).getValue(net.minecraft.world.level.block.DoorBlock.OPEN)
+                && mc().level.getBlockState(new net.minecraft.core.BlockPos(1, -60, 38)).getValue(net.minecraft.world.level.block.DoorBlock.OPEN)
+                && mc().level.getBlockState(new net.minecraft.core.BlockPos(1, -59, 38)).getValue(net.minecraft.world.level.block.DoorBlock.OPEN));
+        t.photo("65_puertas_dobles", 600, () -> t.cmd("tp @a 0.5 -60 42.5 180 5"));
+        // brújula y reloj en las manos: coordenadas, día y hora arriba de la barra
+        t.add("vida: brújula y reloj", 1500, () -> {
+            t.cmd("item replace entity @a weapon.mainhand with compass 1");
+            t.cmd("item replace entity @a weapon.offhand with clock 1");
+        });
+        t.photo("66_brujula_y_reloj", 300, () -> t.check(Vida.brujulas > antes[4], "con brújula y reloj se ven las coordenadas y la hora"));
+        // inventario lleno
+        t.add("vida: llenar el inventario", 1300, () -> {
+            for (int i = 0; i < 9; i++) {
+                t.cmd("item replace entity @a hotbar." + i + " with dirt 1");
+            }
+            for (int i = 9; i < 36; i++) {
+                t.cmd("item replace entity @a container." + i + " with dirt 1");
+            }
+            t.cmd("item replace entity @a weapon.offhand with air");
+        });
+        t.photo("67_inventario_lleno", 200, () -> t.check(Vida.llenos == antes[3] + 1, "avisa cuando el inventario se llena (" + (Vida.llenos - antes[3]) + ")"));
+        t.add("vida: vaciar", 800, () -> {
+            t.cmd("clear @a");
+            t.cmd("fill -3 -60 37 3 -58 39 air");
+            t.cmd("item replace entity @a weapon.mainhand with iron_pickaxe 1");
+        });
         // acercar la vista
         t.photo("61_vista_normal", 600, () -> t.cmd("tp @a 0.5 -60 41.5 180 0"));
         t.add("vida: acercar", 900, () -> VidaCliente.prueba = true);

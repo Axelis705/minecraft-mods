@@ -6,47 +6,78 @@ import com.axeliscore.data.Actions;
 import com.axeliscore.plat.Nbt;
 import com.axeliscore.plat.Plat;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.DoorHingeSide;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Calidad de vida para el jugador (Core 2.0.1, API 21), sin bloques ni objetos nuevos:
+ * Calidad de vida para el jugador (Core 2.0.1, API 21-22), sin bloques ni objetos nuevos:
  * <ul>
- * <li><b>Relleno de la mano</b>: al gastar lo último que llevabas en la mano (el último bloque, la última comida) o romperse tu
+ * <li><b>Rellenar la mano</b>: al gastar lo último que llevabas en la mano (el último bloque, la última comida) o romperse tu
  * herramienta, pasa a tu mano otro igual de tu inventario.</li>
- * <li><b>Aviso de herramienta</b>: un aviso corto cuando a lo que llevas en la mano le queda poco para romperse.</li>
+ * <li><b>Avisos</b>: cuando a tu herramienta o a una pieza de tu armadura le queda poco para romperse, y cuando el inventario se
+ * llena.</li>
  * <li><b>Dónde moriste</b>: al morir te dice las coordenadas en el chat.</li>
+ * <li><b>Brújula y reloj</b>: con una brújula en la mano ves tus coordenadas; con un reloj, el día y la hora.</li>
+ * <li><b>Puertas dobles</b>: al abrir o cerrar una puerta, su pareja de al lado hace lo mismo.</li>
  * </ul>
  * Cada jugador las prende o apaga en sus ajustes (F8): su juego le manda al servidor lo que eligió ({@link #PREF}); mientras no
  * llegue nada, están prendidas. El acercamiento con tecla va solo en el cliente ({@code vida/client/VidaCliente}).
  */
 public final class Vida {
-    /** Lo que el cliente manda con sus preferencias: {@code relleno}, {@code aviso} y {@code muerte} (sí o no). */
+    /** Lo que el cliente manda con sus preferencias: una clave por comodidad (sí o no). Las que falten cuentan como prendidas. */
     public static final String PREF = AxelisCore.MODID + ":vida";
-    public static final String[] CLAVES = {"relleno", "aviso", "muerte"};
+    public static final String[] CLAVES = {"relleno", "aviso", "muerte", "brujula", "puertas"};
+    private static final int RELLENO = 0, AVISO = 1, MUERTE = 2, BRUJULA = 3, PUERTAS = 4;
+    private static final EquipmentSlot[] ARMADURA = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
-    /** Lo que había en una mano el tick pasado. */
-    private record Mano(Item objeto, int cuantos, int usos, int espacio) {
+    /** Lo que había en una mano el tick pasado (y cuántos de eso llevaba el jugador en total). */
+    private record Mano(Item objeto, int cuantos, int usos, int espacio, int total) {
+    }
+
+    /** Lo que se recuerda de un jugador de un tick a otro. */
+    private static final class Estado {
+        final Mano[] manos = new Mano[2];
+        final int[] armadura = {-1, -1, -1, -1};
+        boolean lleno, llenoVisto;
+        /** Hasta este tick no se pisa lo que dice arriba de la barra (acaba de salir un aviso). */
+        long calla;
+    }
+
+    /** Una puerta a la que le hicieron clic: en el tick siguiente, si cambió, su pareja la sigue. */
+    private record Puerta(ServerLevel level, BlockPos pos, boolean abierta) {
     }
 
     private static final Map<UUID, boolean[]> PREFS = new ConcurrentHashMap<>();
-    private static final Map<UUID, Mano[]> MANOS = new ConcurrentHashMap<>();
+    private static final Map<UUID, Estado> ESTADOS = new ConcurrentHashMap<>();
+    private static final List<Puerta> PUERTAS_PENDIENTES = new ArrayList<>();
     /** La tecla de acercar la vista (la usa el cliente; se guarda aquí para no cargar clases del cliente en un servidor). */
     public static com.axeliscore.ui.Teclas.Tecla teclaAcercar;
-    /** (Pruebas) Cuántos rellenos, avisos y mensajes de muerte se han dado. */
-    public static int rellenos, avisos, muertes;
+    /** (Pruebas) Cuántas veces ha pasado cada cosa. */
+    public static int rellenos, avisos, muertes, llenos, brujulas, puertas;
 
     private Vida() {
     }
@@ -61,12 +92,16 @@ public final class Vida {
             PREFS.put(p.getUUID(), v);
         });
         AxelisCore.onServerTick(Vida::tick);
+        //#if MC >= 26.1
+        //$$ PlayerInteractEvent.RightClickBlock.BUS.addListener(Vida::alClicBloque);
+        //#else
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(Vida::alClicBloque);
+        //#endif
     }
 
-    /** ¿Este jugador tiene prendida esa comodidad? (0 relleno, 1 aviso, 2 muerte). */
     private static boolean quiere(ServerPlayer p, int cual) {
         boolean[] v = PREFS.get(p.getUUID());
-        return v == null || v[cual];
+        return v == null || cual >= v.length || v[cual];
     }
 
     private static int espacioElegido(Inventory inv) {
@@ -77,51 +112,79 @@ public final class Vida {
         //#endif
     }
 
-    /** Cuántos usos le quedan a una herramienta (0 si no se gasta). */
+    /** Cuántos usos le quedan a una herramienta o armadura (0 si no se gasta). */
     private static int usos(ItemStack st) {
         return st.isDamageableItem() ? st.getMaxDamage() - st.getDamageValue() : 0;
     }
 
+    /** Cuántos de ese objeto lleva el jugador, contando lo que trae agarrado con el mouse. */
+    private static int total(ServerPlayer p, Item objeto) {
+        ItemStack mouse = p.containerMenu.getCarried();
+        return p.getInventory().countItem(objeto) + (mouse.getItem() == objeto ? mouse.getCount() : 0);
+    }
+
     private static void tick(MinecraftServer s) {
+        puertasPendientes();
         for (ServerPlayer p : s.getPlayerList().getPlayers()) {
             try {
-                jugador(p);
+                jugador(p, s.getTickCount());
             } catch (RuntimeException e) {
                 AxelisCore.LOGGER.error("Axelis Core: falló la calidad de vida de {}", p.getGameProfile().getName(), e);
             }
         }
-        if (MANOS.size() > s.getPlayerList().getPlayerCount() + 8) {
-            MANOS.keySet().removeIf(u -> s.getPlayerList().getPlayer(u) == null);
+        if (ESTADOS.size() > s.getPlayerList().getPlayerCount() + 8) {
+            ESTADOS.keySet().removeIf(u -> s.getPlayerList().getPlayer(u) == null);
         }
     }
 
-    private static void jugador(ServerPlayer p) {
-        Mano[] antes = MANOS.computeIfAbsent(p.getUUID(), u -> new Mano[2]);
+    private static void jugador(ServerPlayer p, long ahora) {
+        Estado e = ESTADOS.computeIfAbsent(p.getUUID(), u -> new Estado());
         boolean libre = p.isAlive() && !p.isSpectator() && p.containerMenu == p.inventoryMenu;
         int elegido = espacioElegido(p.getInventory());
         for (int m = 0; m < 2; m++) {
             InteractionHand mano = m == 0 ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
             ItemStack st = p.getItemInHand(mano);
-            Mano a = antes[m];
+            Mano a = e.manos[m];
             int espacio = m == 0 ? elegido : -1;
             if (libre && a != null && a.espacio == espacio) {
-                // con F la cosa pasa a la otra mano: eso no es gastarla
-                ItemStack otra = p.getItemInHand(m == 0 ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
-                Mano otraAntes = antes[1 - m];
-                boolean cambioDeMano = !otra.isEmpty() && otra.getItem() == a.objeto && (otraAntes == null || otraAntes.objeto != a.objeto);
-                if (st.isEmpty() && quiere(p, 0) && seGasto(a) && !cambioDeMano) {
+                if (st.isEmpty() && quiere(p, RELLENO) && seGasto(a) && total(p, a.objeto) < a.total) {
                     st = rellenar(p, mano, a.objeto);
-                } else if (m == 0 && !st.isEmpty() && st.getItem() == a.objeto && quiere(p, 1)) {
-                    avisar(p, st, a.usos);
+                } else if (m == 0 && !st.isEmpty() && st.getItem() == a.objeto && quiere(p, AVISO) && porRomperse(st, a.usos)) {
+                    avisar(p, e, ahora, st);
                 }
             }
-            antes[m] = new Mano(st.getItem(), st.getCount(), usos(st), espacio);
+            e.manos[m] = new Mano(st.getItem(), st.getCount(), usos(st), espacio, st.isEmpty() ? 0 : total(p, st.getItem()));
+        }
+        if (ahora % 10 != p.getId() % 10 || !p.isAlive() || p.isSpectator()) {
+            return;
+        }
+        // dos veces por segundo: armadura, inventario lleno, brújula y reloj
+        boolean avisos = quiere(p, AVISO);
+        for (int i = 0; i < ARMADURA.length; i++) {
+            ItemStack st = p.getItemBySlot(ARMADURA[i]);
+            int u = st.isEmpty() ? -1 : usos(st);
+            if (avisos && u > 0 && e.armadura[i] > 0 && porRomperse(st, e.armadura[i])) {
+                avisar(p, e, ahora, st);
+            }
+            e.armadura[i] = u;
+        }
+        boolean lleno = p.getInventory().getFreeSlot() < 0 && !p.getAbilities().instabuild;
+        if (lleno && !e.lleno && e.llenoVisto && avisos) {
+            Plat.msg(p, Component.translatable("axelis_core.vida.lleno").withStyle(ChatFormatting.RED), true);
+            p.level().playSound(null, p.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.PLAYERS, 0.4F, 0.5F);
+            e.calla = ahora + 50;
+            llenos++;
+        }
+        e.lleno = lleno;
+        e.llenoVisto = true;
+        if (quiere(p, BRUJULA) && ahora >= e.calla) {
+            brujulaYReloj(p);
         }
     }
 
     /**
-     * ¿Lo de la mano se acabó usándolo? Quedaba uno solo (el último bloque, la última comida) o era una herramienta casi rota. Así no
-     * se confunde con cambiar de espacio ni con guardar una pila completa en otro lado.
+     * ¿Lo de la mano se acabó usándolo? Quedaba uno solo (el último bloque, la última comida) o era una herramienta casi rota. Además
+     * (se revisa aparte) el jugador tiene que llevar menos que antes: si solo lo movió a otro espacio o a la otra mano, no cuenta.
      */
     private static boolean seGasto(Mano a) {
         return a.cuantos == 1 && (a.usos == 0 || a.usos <= 3);
@@ -144,23 +207,92 @@ public final class Vida {
         return ItemStack.EMPTY;
     }
 
-    /** Avisa una vez, justo cuando a la herramienta le queda la décima parte (o 12 usos, lo que sea menos). */
-    private static void avisar(ServerPlayer p, ItemStack st, int usosAntes) {
+    /** ¿Acaba de llegar a "le queda poco"? (la décima parte de sus usos, 12 como mucho). Solo es cierto una vez por bajada. */
+    private static boolean porRomperse(ItemStack st, int usosAntes) {
         int quedan = usos(st);
-        if (quedan <= 0) {
+        int poco = Math.max(2, Math.min(12, st.getMaxDamage() / 10));
+        return quedan > 0 && quedan <= poco && usosAntes > poco;
+    }
+
+    private static void avisar(ServerPlayer p, Estado e, long ahora, ItemStack st) {
+        Plat.msg(p, Component.translatable("axelis_core.vida.aviso", st.getHoverName(), usos(st)).withStyle(ChatFormatting.GOLD), true);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.SMITHING_TABLE_USE, SoundSource.PLAYERS, 0.35F, 0.6F);
+        e.calla = ahora + 50;
+        avisos++;
+    }
+
+    /** Con una brújula en la mano: coordenadas. Con un reloj: día y hora. Con los dos: todo. Arriba de la barra, mientras se lleven. */
+    private static void brujulaYReloj(ServerPlayer p) {
+        boolean brujula = false, reloj = false;
+        for (InteractionHand h : InteractionHand.values()) {
+            Item it = p.getItemInHand(h).getItem();
+            brujula |= it == Items.COMPASS;
+            reloj |= it == Items.CLOCK;
+        }
+        if (!brujula && !reloj) {
             return;
         }
-        int poco = Math.max(2, Math.min(12, st.getMaxDamage() / 10));
-        if (quedan <= poco && usosAntes > poco) {
-            Plat.msg(p, Component.translatable("axelis_core.vida.aviso", st.getHoverName(), quedan).withStyle(ChatFormatting.GOLD), true);
-            p.level().playSound(null, p.blockPosition(), SoundEvents.SMITHING_TABLE_USE, SoundSource.PLAYERS, 0.35F, 0.6F);
-            avisos++;
+        Component coords = Component.translatable("axelis_core.vida.coords", p.blockPosition().getX(), p.blockPosition().getY(), p.blockPosition().getZ());
+        long t = Plat.dayTime(p.level());
+        long delDia = ((t % 24000) + 24000) % 24000;
+        Component hora = Component.translatable("axelis_core.vida.hora", t / 24000 + 1,
+                String.format(java.util.Locale.ROOT, "%02d:%02d", (delDia / 1000 + 6) % 24, delDia % 1000 * 60 / 1000));
+        Component c = brujula && reloj ? Component.translatable("axelis_core.vida.coords_hora", coords, hora) : brujula ? coords : hora;
+        Plat.msg(p, c, true);
+        brujulas++;
+    }
+
+    // ---- puertas dobles
+
+    /** Un jugador hizo clic derecho en un bloque: si es una puerta que se abre a mano, se apunta para ver en el tick siguiente si cambió. */
+    private static void alClicBloque(PlayerInteractEvent.RightClickBlock e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel level) || !quiere(p, PUERTAS)) {
+            return;
+        }
+        BlockState st = level.getBlockState(e.getPos());
+        if (st.getBlock() instanceof DoorBlock d && d.type().canOpenByHand()) {
+            BlockPos pos = e.getPos().immutable();
+            for (Puerta q : PUERTAS_PENDIENTES) {
+                if (q.level == level && q.pos.equals(pos)) {
+                    return;
+                }
+            }
+            PUERTAS_PENDIENTES.add(new Puerta(level, pos, st.getValue(DoorBlock.OPEN)));
+        }
+    }
+
+    private static void puertasPendientes() {
+        if (PUERTAS_PENDIENTES.isEmpty()) {
+            return;
+        }
+        for (Iterator<Puerta> it = PUERTAS_PENDIENTES.iterator(); it.hasNext(); ) {
+            Puerta q = it.next();
+            it.remove();
+            if (!q.level.isLoaded(q.pos)) {
+                continue;
+            }
+            BlockState st = q.level.getBlockState(q.pos);
+            if (!(st.getBlock() instanceof DoorBlock) || st.getValue(DoorBlock.OPEN) == q.abierta) {
+                continue;
+            }
+            // la pareja: la puerta de al lado, igual de orientada y con la bisagra del otro lado (las manijas quedan juntas)
+            Direction f = st.getValue(DoorBlock.FACING);
+            boolean derecha = st.getValue(DoorBlock.HINGE) == DoorHingeSide.RIGHT;
+            BlockPos otra = q.pos.relative(derecha ? f.getCounterClockWise() : f.getClockWise());
+            BlockState o = q.level.getBlockState(otra);
+            if (o.getBlock() instanceof DoorBlock od && od.type().canOpenByHand() && o.getValue(DoorBlock.FACING) == f
+                    && o.getValue(DoorBlock.HINGE) != st.getValue(DoorBlock.HINGE) && o.getValue(DoorBlock.HALF) == st.getValue(DoorBlock.HALF)
+                    && o.getValue(DoorBlock.OPEN) != st.getValue(DoorBlock.OPEN)) {
+                // 2 = avisar a los clientes, 8 = redibujar ya; la otra mitad de esa puerta se entera sola
+                q.level.setBlock(otra, o.setValue(DoorBlock.OPEN, st.getValue(DoorBlock.OPEN)), 10);
+                puertas++;
+            }
         }
     }
 
     /** (Core) Murió un jugador: le deja en el chat dónde fue. */
     public static void alMorir(ServerPlayer p) {
-        if (!quiere(p, 2)) {
+        if (!quiere(p, MUERTE)) {
             return;
         }
         // "ResourceKey[minecraft:dimension / minecraft:the_nether]" -> "the_nether" (el nombre del mundo no se lee igual en todas las versiones)
@@ -175,12 +307,12 @@ public final class Vida {
         muertes++;
     }
 
-    /** Lo que el cliente manda al servidor con las preferencias del jugador. */
-    public static CompoundTag paquete(boolean relleno, boolean aviso, boolean muerte) {
+    /** Lo que el cliente manda al servidor con las preferencias del jugador (una por cada clave de {@link #CLAVES}, en orden). */
+    public static CompoundTag paquete(boolean... prendidas) {
         CompoundTag t = new CompoundTag();
-        t.putBoolean(CLAVES[0], relleno);
-        t.putBoolean(CLAVES[1], aviso);
-        t.putBoolean(CLAVES[2], muerte);
+        for (int i = 0; i < CLAVES.length && i < prendidas.length; i++) {
+            t.putBoolean(CLAVES[i], prendidas[i]);
+        }
         return t;
     }
 }

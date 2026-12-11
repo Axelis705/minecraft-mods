@@ -26,7 +26,7 @@ public class AxelisCore {
      * Nivel de la API: sube cada vez que se agrega algo público. Un mod puede comprobar {@code AxelisCore.API >= n} si necesita algo
      * nuevo (Forge ya se encarga de cargar la versión más alta que haya).
      */
-    public static final int API = 21;
+    public static final int API = 22;
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public AxelisCore(FMLJavaModLoadingContext context) {
@@ -47,7 +47,7 @@ public class AxelisCore {
         com.axeliscore.combat.Estados.init();
         // mejoras de cofres (API 19): ordenar, guardar, sacar, cofres cercanos y espacios bloqueados
         com.axeliscore.cofre.Cofres.init();
-        // calidad de vida (API 21): relleno de la mano, aviso de herramienta, dónde moriste y acercar con Z
+        // calidad de vida (API 21-22): rellenar la mano, avisos, dónde moriste, brújula y reloj, puertas dobles y acercar con Z
         com.axeliscore.vida.Vida.init();
         com.axeliscore.vida.Vida.teclaAcercar = com.axeliscore.ui.Teclas.nueva(MODID, "acercar", 'Z', null);
         com.axeliscore.combat.CoreProyectiles.init();

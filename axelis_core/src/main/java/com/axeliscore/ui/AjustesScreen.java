@@ -6,13 +6,13 @@ import net.minecraft.network.chat.Component;
 
 /**
  * (Cliente) Los ajustes del Core para el jugador, con el estilo Axelis (tecla F8, se cambia en Controles): barra de vida sobre las
- * criaturas, números de daño, el tamaño de la interfaz, las mejoras de cofres, la calidad de vida (relleno de la mano, aviso de herramienta, dónde moriste) y el modo de pantalla (completa en ventana, ventana o completa). Cada interruptor se guarda al momento en {@code config/axelis_core.json}.
+ * criaturas, números de daño, el tamaño de la interfaz, las mejoras de cofres, la calidad de vida (rellenar la mano, avisos, dónde moriste, brújula y reloj, puertas dobles) y el modo de pantalla (completa en ventana, ventana o completa). Cada interruptor se guarda al momento en {@code config/axelis_core.json}.
  */
 public class AjustesScreen extends UiScreen {
     public static final String ID = AxelisCore.MODID + ":ajustes";
 
     public AjustesScreen() {
-        super(Component.translatable("axelis_core.ajustes.titulo"), 230, 192, Theme.AXELIS);
+        super(Component.translatable("axelis_core.ajustes.titulo"), 230, 228, Theme.AXELIS);
     }
 
     @Override
@@ -35,7 +35,7 @@ public class AjustesScreen extends UiScreen {
         }));
         add(interruptor(x, y + 54, w, "cofres", com.axeliscore.cofre.Cofres.activo(), v -> c.set("cofres", v)));
         // calidad de vida: cada una se guarda aquí y se le avisa al servidor
-        String[] vida = {"relleno", "aviso", "muerte"};
+        String[] vida = com.axeliscore.vida.Vida.CLAVES;
         for (int i = 0; i < vida.length; i++) {
             String clave = vida[i];
             add(interruptor(x, y + 72 + i * 18, w, clave, com.axeliscore.vida.client.VidaCliente.prendida(clave), v -> {
@@ -46,7 +46,7 @@ public class AjustesScreen extends UiScreen {
         // el modo de pantalla: cada clic pasa al siguiente (completa en ventana -> ventana -> pantalla completa)
         int modo = com.axeliscore.client.ModoPantalla.modo();
         int ahora = modo < 1 || modo > 3 ? 1 : modo;
-        add(new Button(x, y + 130, w, 18, Component.translatable("axelis_core.ajustes.pantalla",
+        add(new Button(x, y + 166, w, 18, Component.translatable("axelis_core.ajustes.pantalla",
                 Component.translatable("axelis_core.ajustes.pantalla." + ahora)).getString(), () -> {
             com.axeliscore.client.ModoPantalla.poner(ahora % 3 + 1);
             ScreenRegistry.open(ID);

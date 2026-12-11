@@ -33,7 +33,11 @@ public final class VidaCliente {
     /** Le manda al servidor las preferencias (al entrar a un mundo y cada vez que se cambia un interruptor). */
     public static void avisar() {
         if (Minecraft.getInstance().getConnection() != null) {
-            ClientData.send(Vida.PREF, Vida.paquete(prendida("relleno"), prendida("aviso"), prendida("muerte")));
+            boolean[] v = new boolean[Vida.CLAVES.length];
+            for (int i = 0; i < v.length; i++) {
+                v[i] = prendida(Vida.CLAVES[i]);
+            }
+            ClientData.send(Vida.PREF, Vida.paquete(v));
         }
     }
 
