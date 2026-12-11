@@ -53,7 +53,7 @@ public class Espiritin extends CoreMob {
     private int pausa, frente;
     private int paseo = 500;
     /** Dónde estaba su dueño el tick anterior (para adelantarse a su paso cuando va en su cabeza). */
-    private Vec3 antes;
+    private Vec3 antes, paso = Vec3.ZERO;
 
     public Espiritin(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -132,7 +132,10 @@ public class Espiritin extends CoreMob {
             return;
         }
         vida++;
-        boolean quieto = d.getDeltaMovement().horizontalDistanceSqr() < 0.0004 && distanceToSqr(d) < 9;
+        // lo que su dueño avanzó en este tick (en el servidor la velocidad de un jugador no dice nada: se mide por su posición)
+        paso = antes == null ? Vec3.ZERO : d.position().subtract(antes);
+        antes = d.position();
+        boolean quieto = paso.horizontalDistanceSqr() < 0.0004 && distanceToSqr(d) < 9;
         quietud = quieto && !d.isShiftKeyDown() ? quietud + 1 : 0;
         if (evoEn < 0) {
             decidir(d);
@@ -266,8 +269,6 @@ public class Espiritin extends CoreMob {
             alto = d.getBbHeight() + 0.25;
         }
         Vec3 lugar = d.position().add(-Mth.cos(yaw) * der + Mth.sin(yaw) * atras, alto, -Mth.sin(yaw) * der - Mth.cos(yaw) * atras);
-        Vec3 paso = antes == null ? Vec3.ZERO : d.position().subtract(antes);
-        antes = d.position();
         if (estado == CABEZA && paso.lengthSqr() < 4) {
             // en la cabeza va pegado de verdad: se adelanta lo que su dueño avanza (lo que tarda en verse su movimiento)
             lugar = lugar.add(paso.scale(3));

@@ -219,6 +219,23 @@ final class Escenario {
                     }
                 });
             }
+            // con Soplo de compañero, una caída larga no lastima
+            t.add("caer con Soplo", 1500, () -> {
+                t.cmd("kill @e[type=minecraft:zombie]");
+                t.cmd("spiritlings dar aire");
+                t.cmd("gamemode survival @a");
+                antes[3] = Espiritus.frenadas;
+            });
+            t.add("desde lo alto", 9000, () -> {
+                camara(CameraType.FIRST_PERSON);
+                t.cmd("tp @a 20.5 -20 -20.5 0 0");
+            });
+            t.add("cayó bien", 500, () -> {
+                t.check(Espiritus.frenadas > antes[3], "Soplo frena la caída (" + (Espiritus.frenadas - antes[3]) + ")");
+                t.check(Minecraft.getInstance().player.getHealth() >= 20F, "y la caída de 40 bloques no lastima (" + Minecraft.getInstance().player.getHealth() + ")");
+                t.cmd("gamemode creative @a");
+                camara(CameraType.THIRD_PERSON_BACK);
+            });
             t.add("cocinó", 300, () -> t.check(Trucos.cocinados > 0, "la llamarada cocinó la carne tirada (" + Trucos.cocinados + ")"));
             // ---------------------------------------------------------------- la evolución
             t.add("antes de evolucionar", 2500, () -> {

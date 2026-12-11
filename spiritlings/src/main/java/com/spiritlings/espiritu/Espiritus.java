@@ -44,6 +44,7 @@ public final class Espiritus {
     public static final int NIVEL_EVO = 10, NIVEL_MAX = 20;
     private static final Map<UUID, Espiritin> FUERA = new HashMap<>();
     private static final Map<UUID, Integer> MUERTES = new HashMap<>();
+    private static final Map<UUID, Double> ALTURA = new HashMap<>();
     private static int reloj;
     /** Opciones (config/spiritlings.json): cuánto tarda en volver el truco, cuánto lazo da una golosina y si hay ayudas de siempre. */
     private static int esperaTruco = 30, esperaTrucoEvo = 20, esperaTrucoMayor = 15, lazoGolosina = 25;
@@ -66,7 +67,7 @@ public final class Espiritus {
         c.save();
     }
     /** (Pruebas) Cuántos han nacido, evolucionado y hecho su truco. */
-    public static int nacidos, evolucionados, trucos, jardinCrecio;
+    public static int nacidos, evolucionados, trucos, jardinCrecio, frenadas;
 
     private Espiritus() {
     }
@@ -666,6 +667,7 @@ public final class Espiritus {
                     }
                     it.remove();
                     MUERTES.remove(en.getKey());
+                    ALTURA.remove(en.getKey());
                 }
             }
             for (UUID u : new java.util.ArrayList<>(REPOSO.keySet())) {
@@ -713,8 +715,11 @@ public final class Espiritus {
             }
             case AIRE -> {
                 // si vas cayendo rápido te frena: no hay daño de caída
-                if (p.getDeltaMovement().y < -0.55 && !p.onGround() && !p.isFallFlying() && !p.getAbilities().flying) {
+                // (en el servidor la velocidad de un jugador no dice nada: se mide cuánto bajó desde el tick anterior)
+                Double antes = ALTURA.put(p.getUUID(), p.getY());
+                if (antes != null && p.getY() - antes < -0.55 && !p.onGround() && !p.isFallFlying() && !p.getAbilities().flying) {
                     Plat.efecto(p, "minecraft:slow_falling", 60, 0);
+                    frenadas++;
                 }
                 if (lento && evo) {
                     Plat.efecto(p, "minecraft:jump_boost", 100, mayor ? 1 : 0);
