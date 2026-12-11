@@ -37,6 +37,8 @@ Usa Axelis Core 2.0.1 (va dentro del jar). Versiones: 1.20.1 y 26.3.
 8. Tiene vida propia: si te quedas quieto se te **sube a la cabeza**; se **esconde detrás de ti** si hay un creeper cerca; **baila** si
    suena un tocadiscos; **duerme** contigo; bajo la lluvia Brasa (de cría) se resguarda detrás de ti y Gota baila. Se le pone nombre con
    `/spiritlings nombre <nombre>` o con una **etiqueta** (name tag).
+9. **No estorba**: solo se le puede hacer clic agachado (o con una golosina o etiqueta en la mano), las flechas lo atraviesan, no pisa
+   placas y **no impide poner bloques** donde está flotando.
 
 ## Para quien programa
 
@@ -55,6 +57,17 @@ Usa Axelis Core 2.0.1 (va dentro del jar). Versiones: 1.20.1 y 26.3.
   `galeria [quitar]`, `limpiar`, `ver`.
 - Sonidos: la campana y las confirmaciones son grabaciones libres (Kenney, CC0); lo demás son sonidos del propio juego.
 
+## Cómo se prueba
+- `cliente-core.yml -f mod=spiritlings -f escenario=spiritlings`: 40 fotos del juego de verdad en 1.20.1 y 26.3. Usa **clics de
+  verdad** (los mismos paquetes que manda el ratón) para la semilla, la golosina, darle un objeto, poner el farol y elegir a uno en el
+  farol; lo demás con los comandos de prueba.
+- `mods-core.yml -f mods="spiritlings divine_pacts harvest_crops" -f juntos=si`: compila, arranca cada uno en un servidor Forge de
+  verdad y, al final, **los pone a todos juntos** en uno (con el jar de prueba del Core 2).
+- La caída con Soplo: en 1.21 en adelante el daño de caída se quita con un atributo del jugador (`fall_damage_multiplier`, cambio que
+  no se guarda); en 1.20.1, cancelando el golpe (`LivingAttackEvent`). En 26.x ese evento no avisa de las caídas del jugador.
+
 ## Etapas
 - 11-dic-2026: primera versión completa (5 espiritines y uno secreto, evolución, trucos, ventana, HUD, efectos, sonidos, vida
   propia, cargar objetos, farol, logros, opciones, tomas de video).
+- 11-dic-2026 (mediodía): Soplo te atrapa al caer (un soplo te frena y bajas flotando; agachado caes normal), el compañero no
+  estorba para poner bloques, pruebas con clics de verdad y toma E-15 (la caída desde la torre).
