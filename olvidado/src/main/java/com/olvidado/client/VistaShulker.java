@@ -1,0 +1,119 @@
+package com.olvidado.client;
+
+//#if MC < 26.1
+import com.mojang.datafixers.util.Either;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.inventory.tooltip.TooltipComponent;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ShulkerBoxBlock;
+import net.minecraftforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
+import net.minecraftforge.client.event.RenderTooltipEvent;
+
+import java.util.List;
+//#endif
+
+/**
+ * Ver la caja de shulker: al pasar el mouse sobre una caja de shulker se ve lo que trae adentro, con sus objetos y cantidades en una
+ * cuadrícula del color de la caja (en vez de la lista de texto de Minecraft). Por ahora en 1.20.1.
+ */
+public final class VistaShulker {
+    private VistaShulker() {
+    }
+
+    //#if MC < 26.1
+    /** Lo que se dibuja dentro del cuadro de información. */
+    public record Contenido(NonNullList<ItemStack> cosas, int color) implements TooltipComponent {
+    }
+
+    static NonNullList<ItemStack> cosas(ItemStack st) {
+        if (!(Block.byItem(st.getItem()) instanceof ShulkerBoxBlock)) {
+            return null;
+        }
+        CompoundTag t = BlockItem.getBlockEntityData(st);
+        if (t == null || !t.contains("Items", 9)) {
+            return null;
+        }
+        NonNullList<ItemStack> l = NonNullList.withSize(27, ItemStack.EMPTY);
+        ContainerHelper.loadAllItems(t, l);
+        return l.stream().allMatch(ItemStack::isEmpty) ? null : l;
+    }
+
+    static void registrar(RegisterClientTooltipComponentFactoriesEvent e) {
+        e.register(Contenido.class, Imagen::new);
+    }
+
+    /** Agrega la cuadrícula al cuadro de información. */
+    static void juntar(RenderTooltipEvent.GatherComponents e) {
+        NonNullList<ItemStack> l = cosas(e.getItemStack());
+        if (l == null) {
+            return;
+        }
+        DyeColor c = ShulkerBoxBlock.getColorFromItem(e.getItemStack().getItem());
+        int color = c == null ? 0x8B6B9A : c.getTextColor();
+        var el = e.getTooltipElements();
+        el.add(Math.min(1, el.size()), Either.right(new Contenido(l, color)));
+    }
+
+    /** Quita la lista de texto que pone Minecraft (ya se ve en la cuadrícula). */
+    static void quitarTexto(ItemStack st, List<Component> lineas) {
+        if (cosas(st) == null) {
+            return;
+        }
+        lineas.removeIf(c -> c.getContents() instanceof TranslatableContents t
+                && (t.getKey().equals("container.shulkerBox.itemCount") || t.getKey().equals("container.shulkerBox.more")));
+    }
+
+    static final class Imagen implements ClientTooltipComponent {
+        private final Contenido c;
+
+        Imagen(Contenido c) {
+            this.c = c;
+        }
+
+        @Override
+        public int getHeight() {
+            return 3 * 18 + 6;
+        }
+
+        @Override
+        public int getWidth(Font font) {
+            return 9 * 18 + 4;
+        }
+
+        @Override
+        public void renderImage(Font font, int x, int y, GuiGraphics g) {
+            int borde = 0xFF000000 | c.color;
+            int fondo = 0xFF000000 | mezcla(c.color, 0x1A1A1A, 0.75);
+            int hueco = 0xFF000000 | mezcla(c.color, 0x000000, 0.55);
+            g.fill(x, y, x + 9 * 18 + 2, y + 3 * 18 + 2, borde);
+            g.fill(x + 1, y + 1, x + 9 * 18 + 1, y + 3 * 18 + 1, fondo);
+            for (int i = 0; i < 27; i++) {
+                int sx = x + 1 + (i % 9) * 18, sy = y + 1 + (i / 9) * 18;
+                g.fill(sx + 1, sy + 1, sx + 17, sy + 17, hueco);
+                ItemStack s = c.cosas.get(i);
+                if (!s.isEmpty()) {
+                    g.renderItem(s, sx + 1, sy + 1);
+                    g.renderItemDecorations(font, s, sx + 1, sy + 1);
+                }
+            }
+        }
+
+        private static int mezcla(int a, int b, double t) {
+            int r = (int) (((a >> 16) & 255) * (1 - t) + ((b >> 16) & 255) * t);
+            int gg = (int) (((a >> 8) & 255) * (1 - t) + ((b >> 8) & 255) * t);
+            int bb = (int) ((a & 255) * (1 - t) + (b & 255) * t);
+            return r << 16 | gg << 8 | bb;
+        }
+    }
+    //#endif
+}

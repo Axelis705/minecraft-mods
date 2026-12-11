@@ -1,0 +1,228 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "olvidado:block/lapida",
+    "lapida": "olvidado:block/lapida",
+    "piedra": "minecraft:block/stone",
+    "tierra": "minecraft:block/coarse_dirt",
+    "pasto": "minecraft:block/moss_block"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        2,
+        15
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#pasto"
+        },
+        "down": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#tierra",
+          "cullface": "down"
+        },
+        "north": {
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "texture": "#tierra"
+        },
+        "south": {
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "texture": "#tierra"
+        },
+        "east": {
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "texture": "#tierra"
+        },
+        "west": {
+          "uv": [
+            1,
+            14,
+            15,
+            16
+          ],
+          "texture": "#tierra"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        2,
+        7
+      ],
+      "to": [
+        14,
+        13,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2,
+            3,
+            14,
+            14
+          ],
+          "texture": "#lapida"
+        },
+        "south": {
+          "uv": [
+            2,
+            3,
+            14,
+            14
+          ],
+          "texture": "#lapida"
+        },
+        "east": {
+          "uv": [
+            7,
+            3,
+            9,
+            14
+          ],
+          "texture": "#piedra"
+        },
+        "west": {
+          "uv": [
+            7,
+            3,
+            9,
+            14
+          ],
+          "texture": "#piedra"
+        },
+        "up": {
+          "uv": [
+            2,
+            7,
+            14,
+            9
+          ],
+          "texture": "#piedra"
+        }
+      }
+    },
+    {
+      "from": [
+        4,
+        13,
+        7
+      ],
+      "to": [
+        12,
+        15,
+        9
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4,
+            1,
+            12,
+            3
+          ],
+          "texture": "#lapida"
+        },
+        "south": {
+          "uv": [
+            4,
+            1,
+            12,
+            3
+          ],
+          "texture": "#lapida"
+        },
+        "east": {
+          "uv": [
+            7,
+            1,
+            9,
+            3
+          ],
+          "texture": "#piedra"
+        },
+        "west": {
+          "uv": [
+            7,
+            1,
+            9,
+            3
+          ],
+          "texture": "#piedra"
+        },
+        "up": {
+          "uv": [
+            4,
+            7,
+            12,
+            9
+          ],
+          "texture": "#piedra"
+        }
+      }
+    },
+    {
+      "from": [
+        3,
+        2,
+        9
+      ],
+      "to": [
+        6,
+        4,
+        12
+      ],
+      "faces": {
+        "north": {
+          "texture": "#piedra"
+        },
+        "south": {
+          "texture": "#piedra"
+        },
+        "east": {
+          "texture": "#piedra"
+        },
+        "west": {
+          "texture": "#piedra"
+        },
+        "up": {
+          "texture": "#piedra"
+        }
+      }
+    }
+  ]
+}

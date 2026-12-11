@@ -1,0 +1,26 @@
+{
+  "toc": {
+    "subtitle": "subtitles.olvidado.toc",
+    "sounds": [
+      {
+        "name": "olvidado:toc"
+      }
+    ]
+  },
+  "toc_metal": {
+    "subtitle": "subtitles.olvidado.toc_metal",
+    "sounds": [
+      {
+        "name": "olvidado:toc_metal"
+      }
+    ]
+  },
+  "tumba_abrir": {
+    "subtitle": "subtitles.olvidado.tumba_abrir",
+    "sounds": [
+      {
+        "name": "olvidado:tumba_abrir"
+      }
+    ]
+  }
+}

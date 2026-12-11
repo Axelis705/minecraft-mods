@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "olvidado:block/tumba"
+    },
+    "facing=east": {
+      "model": "olvidado:block/tumba",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "olvidado:block/tumba",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "olvidado:block/tumba",
+      "y": 270
+    }
+  }
+}

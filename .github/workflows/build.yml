@@ -21,6 +21,16 @@ on:
       - '.github/workflows/core.yml'
       - '.github/workflows/cliente-core.yml'
       - '.github/workflows/mods-core.yml'
+      # los mods de calidad de vida se prueban en vida.yml
+      - 'olvidado/**'
+      - 'dulces_suenos/**'
+      - 'dia_de_playa/**'
+      - 'animales_vivos/**'
+      - 'calendario/**'
+      - 'se_siente_real/**'
+      - 'aldeanos_vivos/**'
+      - 'tools/mods_vida.txt'
+      - '.github/workflows/vida.yml'
   pull_request:
   workflow_dispatch:
 

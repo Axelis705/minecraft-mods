@@ -1,0 +1,197 @@
+package com.olvidado.client;
+
+import com.olvidado.Olvidado;
+import com.mojang.blaze3d.platform.NativeImage;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.server.IntegratedServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+
+import java.awt.image.BufferedImage;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.BiConsumer;
+
+/**
+ * Prueba con el juego de verdad, solo para el CI (workflow "Prueba con el cliente"): se activa con {@code -Dolvidado.autotest=true}. Entra al
+ * mundo plano, corre los pasos que define {@link AutoTest}, toma las fotos (screenshots/olvidado_*.png), escribe "AUTOTEST ..." en el registro
+ * y cierra el juego. Sin esa opción no hace nada.
+ */
+public final class Fotos {
+    public static final boolean ON = Boolean.getBoolean("olvidado.autotest");
+
+    private record Paso(String nombre, long espera, Runnable r) {
+    }
+
+    private static final List<Paso> PASOS = new ArrayList<>();
+    private static int idx;
+    private static long sig, entro;
+    private static boolean listo, pendiente;
+    static int fotos;
+    static final AtomicInteger FALLOS = new AtomicInteger(), OKS = new AtomicInteger();
+
+    private Fotos() {
+    }
+
+    public static void log(String s) {
+        Olvidado.LOGGER.info("AUTOTEST " + s);
+    }
+
+    /** Arranca el reloj de la prueba (cada 50 ms en el hilo del juego). */
+    public static void empezar() {
+        if (!ON) {
+            return;
+        }
+        ScheduledExecutorService ex = Executors.newSingleThreadScheduledExecutor(r -> {
+            Thread t = new Thread(r, "olvidado-autotest");
+            t.setDaemon(true);
+            return t;
+        });
+        ex.scheduleAtFixedRate(() -> {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc != null && !pendiente) {
+                pendiente = true;
+                mc.execute(() -> {
+                    pendiente = false;
+                    try {
+                        tick();
+                    } catch (Throwable e) {
+                        FALLOS.incrementAndGet();
+                        log("FALLO reloj: " + e);
+                    }
+                });
+            }
+        }, 3000, 50, TimeUnit.MILLISECONDS);
+    }
+
+    private static void tick() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null || mc.getSingleplayerServer() == null) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (!listo) {
+            listo = true;
+            entro = now;
+            sig = now + 9000; // que carguen los chunks
+            AutoTest.pasos();
+            log("inicio pasos=" + PASOS.size());
+            return;
+        }
+        if (idx >= PASOS.size() || now < sig) {
+            return;
+        }
+        Paso p = PASOS.get(idx++);
+        try {
+            p.r.run();
+        } catch (Throwable e) {
+            FALLOS.incrementAndGet();
+            log("FALLO en " + p.nombre + ": " + e);
+            Olvidado.LOGGER.error("AUTOTEST", e);
+        }
+        sig = System.currentTimeMillis() + p.espera;
+    }
+
+    public static void paso(String nombre, long espera, Runnable r) {
+        PASOS.add(new Paso(nombre, espera, r));
+    }
+
+    /** Prepara la escena, espera a que se dibuje y toma la foto. */
+    public static void foto(String nombre, long espera, Runnable preparar) {
+        paso(nombre, espera, preparar);
+        paso(nombre + " (foto)", 300, () -> shot(nombre));
+    }
+
+    public static void fin() {
+        paso("fin", 2500, () -> log("AUTOTEST_FIN fotos=" + fotos + " ok=" + OKS.get() + " fallos=" + FALLOS.get()));
+        paso("salir", 1000, () -> Minecraft.getInstance().stop());
+    }
+
+    /** Un comando como operador en el servidor del mundo (también sirve "/tp", "setblock", etc.). */
+    public static void cmd(String c) {
+        IntegratedServer s = Minecraft.getInstance().getSingleplayerServer();
+        String cc = c.startsWith("/") ? c.substring(1) : c;
+        s.execute(() -> s.getCommands().performPrefixedCommand(s.createCommandSourceStack(), cc));
+    }
+
+    /** Algo en el hilo del servidor, con su mundo y el jugador de la prueba. */
+    public static void srv(BiConsumer<ServerLevel, ServerPlayer> r) {
+        Minecraft mc = Minecraft.getInstance();
+        IntegratedServer s = mc.getSingleplayerServer();
+        java.util.UUID u = mc.player.getUUID();
+        s.execute(() -> {
+            ServerPlayer sp = s.getPlayerList().getPlayer(u);
+            try {
+                r.accept(sp == null ? s.overworld() : (ServerLevel) sp.level(), sp);
+            } catch (Throwable e) {
+                FALLOS.incrementAndGet();
+                log("FALLO servidor: " + e);
+                Olvidado.LOGGER.error("AUTOTEST", e);
+            }
+        });
+    }
+
+    /** Una comprobación: cuenta como fallo si no se cumple (y queda en el registro). */
+    public static void check(boolean ok, String que) {
+        if (ok) {
+            OKS.incrementAndGet();
+            log("ok: " + que);
+        } else {
+            FALLOS.incrementAndGet();
+            log("FALLO: " + que);
+        }
+    }
+
+    public static void shot(String nombre) {
+        screenshot(img -> {
+            try (NativeImage n = img) {
+                int w = n.getWidth(), h = n.getHeight();
+                BufferedImage bi = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+                for (int y = 0; y < h; y++) {
+                    for (int x = 0; x < w; x++) {
+                        bi.setRGB(x, y, argb(n, x, y) & 0xFFFFFF);
+                    }
+                }
+                Path dir = net.minecraftforge.fml.loading.FMLPaths.GAMEDIR.get().resolve("screenshots");
+                Files.createDirectories(dir);
+                javax.imageio.ImageIO.write(bi, "png", dir.resolve("olvidado_" + nombre + ".png").toFile());
+            } catch (Exception e) {
+                FALLOS.incrementAndGet();
+                log("FALLO foto " + nombre + ": " + e);
+            }
+        });
+        fotos++;
+        log("foto " + nombre);
+    }
+
+    private static void screenshot(java.util.function.Consumer<NativeImage> cb) {
+        //#if MC >= 26.3
+        //$$ Screenshot.takeScreenshot(Minecraft.getInstance().gameRenderer.mainRenderTarget(), cb);
+        //#elif MC >= 1.21.5
+        //$$ Screenshot.takeScreenshot(Minecraft.getInstance().getMainRenderTarget(), cb);
+        //#else
+        cb.accept(Screenshot.takeScreenshot(Minecraft.getInstance().getMainRenderTarget()));
+        //#endif
+    }
+
+    private static int argb(NativeImage n, int x, int y) {
+        //#if MC >= 1.21.2
+        //$$ return n.getPixel(x, y);
+        //#else
+        int c = n.getPixelRGBA(x, y); // viene como ABGR
+        return (c & 0xFF00FF00) | (c & 0xFF) << 16 | (c >> 16 & 0xFF);
+        //#endif
+    }
+
+    /** Cuánto tiempo lleva la prueba (para el registro). */
+    public static long ms() {
+        return System.currentTimeMillis() - entro;
+    }
+}
