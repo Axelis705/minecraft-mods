@@ -131,7 +131,7 @@ public final class Comandos {
                     for (UUID id : new ArrayList<>(g.enemigos)) {
                         Entity e = l.getEntity(id);
                         if (e instanceof net.minecraft.world.entity.LivingEntity p && e instanceof com.harvestcrops.enemigo.Enemigo) {
-                            Plat.hurt(p, l.damageSources().genericKill(), 1000F);
+                            Plat.hurt(p, l.damageSources().genericKill(), Math.max(1000F, p.getMaxHealth() * 10F)); // los jefes de la oleada 10 traen más de 1000
                             n++;
                         }
                     }
