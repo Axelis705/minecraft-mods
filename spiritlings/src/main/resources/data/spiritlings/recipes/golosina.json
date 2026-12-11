@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:sugar"
+  },
+  {
+   "item": "minecraft:sweet_berries"
+  },
+  {
+   "item": "minecraft:wheat"
+  }
+ ],
+ "result": {
+  "item": "spiritlings:golosina",
+  "count": 2
+ }
+}

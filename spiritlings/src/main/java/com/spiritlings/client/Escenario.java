@@ -1,0 +1,177 @@
+package com.spiritlings.client;
+
+import com.axeliscore.data.client.ClientData;
+import com.axeliscore.plat.Nbt;
+import com.axeliscore.plat.client.Screens;
+import com.axeliscore.test.ClientTest;
+import com.spiritlings.Spiritlings;
+import com.spiritlings.espiritu.Elemento;
+import com.spiritlings.espiritu.Espiritus;
+import com.spiritlings.espiritu.Trucos;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.Minecraft;
+import net.minecraft.nbt.CompoundTag;
+
+/**
+ * La prueba con fotos del juego de verdad ({@code cliente-core.yml} con {@code mod=spiritlings} y {@code escenario=spiritlings}):
+ * la galería de los diez, nacer de la semilla en cada lugar, el compañero al hombro, los cinco trucos, la evolución, la ventana
+ * y el HUD.
+ */
+final class Escenario {
+    private Escenario() {
+    }
+
+    private static CompoundTag datos() {
+        return ClientData.player(Spiritlings.MODID);
+    }
+
+    private static void camara(CameraType c) {
+        Minecraft.getInstance().options.setCameraType(c);
+    }
+
+    static void registrar() {
+        ClientTest.scenario(Spiritlings.MODID, t -> {
+            int[] antes = new int[4];
+            t.add("preparar", 2500, () -> {
+                t.cmd("gamemode creative @a");
+                t.cmd("time set 6000");
+                t.cmd("weather clear");
+                t.cmd("gamerule doMobSpawning false");
+                t.cmd("kill @e[type=!player]");
+                t.cmd("spiritlings limpiar");
+                t.cmd(Spiritlings.MODID);
+                t.hud(false);
+            });
+            // ---------------------------------------------------------------- la galería: los diez
+            t.add("galeria", 2500, () -> {
+                t.cmd("execute positioned 0.5 -60 0.5 run spiritlings galeria");
+                t.lookFrom(0.5, -60, 0.2, 0.5, -58.3, 4.5);
+            });
+            t.photo("10_galeria_dia", 1200, () -> {
+            });
+            t.add("noche", 1500, () -> t.cmd("time set 18000"));
+            t.photo("11_galeria_noche", 1500, () -> {
+            });
+            t.photo("12_galeria_cerca", 1500, () -> t.lookFrom(-1.0, -60, 2.6, -1.0, -59.0, 4.5));
+            t.add("quitar galeria", 1000, () -> {
+                t.cmd("execute positioned 0.5 -60 0.5 run spiritlings galeria quitar");
+                t.cmd("time set 6000");
+            });
+            // ---------------------------------------------------------------- la semilla: el lugar decide quién nace
+            t.add("lugares", 1500, () -> {
+                t.cmd("setblock 6 -60 6 minecraft:campfire");
+                t.cmd("setblock 8 -60 6 minecraft:blue_ice");
+                t.cmd("setblock 10 -60 6 minecraft:moss_block");
+                t.cmd("setblock 12 -60 6 minecraft:white_wool");
+                t.cmd("setblock 14 -60 6 minecraft:glowstone");
+                t.cmd("setblock 16 -60 6 minecraft:stone");
+                t.lookFrom(10.5, -60, 1.5, 10.5, -59.5, 6.5);
+                antes[0] = Espiritus.nacidos;
+            });
+            t.add("sembrar piedra", 800, () -> t.cmd("execute positioned 16 -60 6 run spiritlings sembrar"));
+            t.add("piedra: no nace nada", 300, () -> t.check(Espiritus.nacidos == antes[0], "en la piedra no nace nada"));
+            String[] ids = {"fuego", "agua", "tierra", "aire", "luz"};
+            for (int i = 0; i < ids.length; i++) {
+                int x = 6 + i * 2, k = i;
+                t.add("sembrar " + ids[i], 500, () -> t.cmd("execute positioned " + x + " -60 6 run spiritlings sembrar"));
+                t.photo("2" + i + "_nace_" + ids[i], 700, () -> t.lookFrom(x + 0.5, -60, 2.8, x + 0.5, -59.2, 6.5));
+                t.add("nació " + ids[i], 1800, () -> {
+                    t.check(Espiritus.nacidos == antes[0] + k + 1, "nace el de " + ids[k] + " en su lugar");
+                    t.check(ids[k].equals(Nbt.s(datos(), "activo")), "el recién nacido queda de compañero (" + Nbt.s(datos(), "activo") + ")");
+                });
+            }
+            t.add("repetido", 800, () -> t.cmd("execute positioned 6 -60 6 run spiritlings sembrar"));
+            t.add("repetido: no nace otro", 300, () -> t.check(Espiritus.nacidos == antes[0] + 5, "no nace dos veces el mismo elemento"));
+            // ---------------------------------------------------------------- el compañero al hombro (en primera y tercera persona)
+            t.add("fuego de compañero", 2500, () -> {
+                t.cmd("spiritlings dar fuego");
+                t.lookFrom(0.5, -60, -6.5, 0.5, -59, 6.5);
+                t.hud(true);
+            });
+            t.photo("30_companero_primera", 1500, () -> {
+            });
+            t.photo("31_companero_tercera", 1500, () -> camara(CameraType.THIRD_PERSON_BACK));
+            t.photo("32_companero_frente", 1500, () -> camara(CameraType.THIRD_PERSON_FRONT));
+            // ---------------------------------------------------------------- la ventana
+            t.add("ventana", 1500, () -> {
+                camara(CameraType.FIRST_PERSON);
+                com.axeliscore.ui.ScreenRegistry.open(Espiritus.PANTALLA);
+            });
+            t.photo("40_ventana", 1200, () -> t.check(Screens.current() instanceof EspirituScreen, "se abre la ventana de los espiritines"));
+            t.photo("41_ventana_otro", 1200, () -> {
+                if (Screens.current() instanceof EspirituScreen s) {
+                    s.ver(Elemento.LUZ);
+                }
+            });
+            t.add("ventana: cabe", 300, () -> {
+                t.check(!EspirituScreen.desborde, "las tarjetas caben en la ventana");
+                Screens.close();
+            });
+            // ---------------------------------------------------------------- los trucos (de noche se ven mejor)
+            t.add("zombis", 2000, () -> {
+                t.cmd("time set 18000");
+                t.lookFrom(0.5, -60, -6.5, 0.5, -59.5, 0.5);
+                for (int i = 0; i < 4; i++) {
+                    t.cmd("summon minecraft:zombie " + (-1.5 + i) + " -60 -2.5 {NoAI:1b,PersistenceRequired:1b}");
+                }
+                t.cmd("summon minecraft:item 1.5 -60 -4.5 {Item:{id:\"minecraft:beef\",Count:3b}}");
+                camara(CameraType.THIRD_PERSON_BACK);
+            });
+            for (int i = 0; i < ids.length; i++) {
+                int k = i;
+                t.add("elegir " + ids[i], 1800, () -> {
+                    t.cmd("spiritlings dar " + ids[k]);
+                    antes[1] = Espiritus.trucos;
+                });
+                t.add("truco " + ids[i], 0, () -> t.cmd("spiritlings truco"));
+                t.photo("5" + i + "_truco_" + ids[i], 450, () -> {
+                });
+                t.add("truco hecho " + ids[i], 1500, () -> {
+                    t.check(Espiritus.trucos == antes[1] + 1, "el truco de " + ids[k] + " se hace");
+                    if (k != 1) {
+                        t.check(Trucos.tocados > 0, "el truco de " + ids[k] + " toca a los zombis (" + Trucos.tocados + ")");
+                    }
+                    if (k == 3) {
+                        // la ráfaga me lanzó: vuelvo a mi sitio
+                        t.lookFrom(0.5, -60, -6.5, 0.5, -59.5, 0.5);
+                    }
+                });
+            }
+            t.add("cocinó", 300, () -> t.check(Trucos.cocinados > 0, "la llamarada cocinó la carne tirada (" + Trucos.cocinados + ")"));
+            // ---------------------------------------------------------------- la evolución
+            t.add("antes de evolucionar", 2500, () -> {
+                t.cmd("kill @e[type=minecraft:zombie]");
+                t.cmd("kill @e[type=minecraft:item]");
+                t.cmd("spiritlings dar fuego");
+                t.lookFrom(0.5, -60, -6.5, 0.5, -59, 6.5);
+                camara(CameraType.THIRD_PERSON_FRONT);
+                antes[2] = Espiritus.evolucionados;
+            });
+            t.add("lazo", 0, () -> t.cmd("spiritlings lazo 700"));
+            t.photo("60_evolucion_girando", 1500, () -> {
+            });
+            t.photo("61_evolucion_estalla", 1250, () -> {
+            });
+            t.photo("62_evolucionado", 2500, () -> {
+                t.check(Espiritus.evolucionados == antes[2] + 1, "al llegar al nivel 10 evoluciona");
+                t.check(Nbt.b(datos(), "fuego.evo"), "queda guardado que evolucionó");
+            });
+            t.photo("63_evolucionado_dia", 1500, () -> t.cmd("time set 6000"));
+            // ---------------------------------------------------------------- guardarlo y llamarlo
+            t.add("guardar", 1200, () -> t.cmd("spiritlings llamar"));
+            t.photo("70_guardado", 800, () -> t.check(!Nbt.b(datos(), "fuera"), "se guarda"));
+            t.add("llamar", 1500, () -> t.cmd("spiritlings llamar"));
+            t.photo("71_llamado", 600, () -> t.check(Nbt.b(datos(), "fuera"), "vuelve al llamarlo"));
+            t.add("ventana evolucionado", 1500, () -> {
+                camara(CameraType.FIRST_PERSON);
+                com.axeliscore.ui.ScreenRegistry.open(Espiritus.PANTALLA);
+            });
+            t.photo("72_ventana_evolucionado", 1200, () -> {
+            });
+            t.add("fin", 500, () -> {
+                Screens.close();
+                t.cmd("spiritlings ver");
+            });
+        });
+    }
+}

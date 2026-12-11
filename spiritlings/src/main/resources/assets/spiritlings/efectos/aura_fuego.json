@@ -1,0 +1,32 @@
+{
+ "capas": [
+  {
+   "particula": "luz",
+   "color": "#FF8A3D",
+   "color2": "#FFE08A",
+   "tam": 0.12,
+   "tam2": 0.02,
+   "vida": 18,
+   "brillo": 0.9,
+   "forma": "esfera",
+   "radio": 0.22,
+   "alto": 0.3,
+   "cuantas": 1,
+   "velocidad": 0.012,
+   "hacia": "arriba"
+  },
+  {
+   "particula": "fuego_luz",
+   "color": "#FFE08A",
+   "color2": "#FF3A00",
+   "tam": 0.16,
+   "tam2": 0.04,
+   "vida": 12,
+   "gravedad": -0.004,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0.01,
+   "hacia": "arriba"
+  }
+ ]
+}

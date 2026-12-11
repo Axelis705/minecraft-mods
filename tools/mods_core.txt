@@ -6,3 +6,4 @@ navidad 1.20.1
 axelis_cocktails
 harvest_crops 1.20.1 26.3
 divine_pacts 1.20.1 26.3
+spiritlings 1.20.1 26.3

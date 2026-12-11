@@ -394,6 +394,9 @@ public final class Vida {
      * cactus ni las explosiones, y brilla para verlo de lejos y a través de las paredes.
      */
     private static void alSoltar(net.minecraftforge.event.entity.living.LivingDropsEvent e) {
+        if (e.getEntity() instanceof ServerPlayer) {
+            AxelisCore.LOGGER.info("AXCORE_VIDA al morir suelta {}", e.getDrops() == null ? "nada (null)" : String.valueOf(e.getDrops().size()));
+        }
         if (!(e.getEntity() instanceof ServerPlayer p) || !quiere(p, TUMBA) || e.getDrops() == null || e.getDrops().isEmpty()) {
             return;
         }
@@ -408,6 +411,9 @@ public final class Vida {
     //$$  * lo tirara. Se reconocen porque el jugador ya está muerto cuando salen.
     //$$  */
     //$$ private static void alTirar(net.minecraftforge.event.entity.item.ItemTossEvent e) {
+    //$$     if (e.getPlayer() != null && e.getPlayer().isDeadOrDying()) {
+    //$$         AxelisCore.LOGGER.info("AXCORE_VIDA un jugador muerto tira {}", e.getEntity());
+    //$$     }
     //$$     if (e.getPlayer() instanceof ServerPlayer p && p.isDeadOrDying() && quiere(p, TUMBA) && e.getEntity() != null) {
     //$$         aSalvo(p, e.getEntity());
     //$$     }

@@ -1,0 +1,142 @@
+{
+ "capas": [
+  {
+   "particula": "rayo",
+   "color": "#FF8A3D",
+   "color2": "#FFFFFF",
+   "tam": 1.6,
+   "tam2": 6.0,
+   "vida": 34,
+   "brillo": 1.0,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "luz",
+   "color": "#FFFFFF",
+   "color2": "#FF8A3D",
+   "tam": 4.0,
+   "tam2": 1.0,
+   "vida": 10,
+   "brillo": 1.4,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "luz",
+   "color": "#FFE08A",
+   "color2": "#C23A12",
+   "tam": 1.6,
+   "tam2": 4.6,
+   "vida": 16,
+   "brillo": 0.7,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "onda_suelo",
+   "color": "#FF8A3D",
+   "color2": "#C23A12",
+   "tam": 0.3,
+   "tam2": 4.4,
+   "vida": 18,
+   "brillo": 1.0,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "onda",
+   "color": "#FFFFFF",
+   "color2": "#FF8A3D",
+   "tam": 0.2,
+   "tam2": 3.2,
+   "vida": 11,
+   "brillo": 0.8,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "onda",
+   "color": "#FFE08A",
+   "color2": "#FF8A3D",
+   "tam": 0.2,
+   "tam2": 2.2,
+   "vida": 14,
+   "brillo": 0.7,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0,
+   "retraso": 5
+  },
+  {
+   "particula": "chispa_luz",
+   "color": "#FFFFFF",
+   "color2": "#FF8A3D",
+   "tam": 0.14,
+   "vida": 28,
+   "gravedad": 0.022,
+   "friccion": 0.94,
+   "forma": "esfera",
+   "radio": 0.3,
+   "cuantas": 60,
+   "velocidad": 0.6,
+   "hacia": "afuera"
+  },
+  {
+   "particula": "luz",
+   "color": "#FF8A3D",
+   "color2": "#FFE08A",
+   "tam": 0.3,
+   "tam2": 0.08,
+   "vida": 26,
+   "brillo": 0.9,
+   "forma": "esfera",
+   "radio": 0.4,
+   "cuantas": 40,
+   "velocidad": 0.3,
+   "hacia": "afuera"
+  },
+  {
+   "particula": "destello",
+   "color": "#FFE08A",
+   "tam": 0.5,
+   "vida": 16,
+   "forma": "esfera",
+   "radio": 1.6,
+   "cuantas": 26,
+   "velocidad": 0.02,
+   "hacia": "arriba",
+   "retraso": 3,
+   "duracion": 16
+  },
+  {
+   "particula": "totem",
+   "forma": "esfera",
+   "radio": 0.3,
+   "alto": 0.6,
+   "cuantas": 30,
+   "velocidad": 0.45,
+   "hacia": "afuera"
+  },
+  {
+   "forma": "esfera",
+   "radio": 0.4,
+   "alto": 0.6,
+   "cuantas": 30,
+   "velocidad": 0.3,
+   "hacia": "afuera",
+   "particula": "fuego_luz",
+   "color": "#FFE08A",
+   "color2": "#FF3A00",
+   "tam": 0.4,
+   "tam2": 0.1,
+   "vida": 18,
+   "gravedad": -0.006
+  }
+ ]
+}

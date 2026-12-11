@@ -1,0 +1,456 @@
+package com.spiritlings.espiritu;
+
+import com.axeliscore.combat.Combate;
+import com.axeliscore.data.PlayerStore;
+import com.axeliscore.fx.Efectos;
+import com.axeliscore.fx.Fx;
+import com.axeliscore.luz.Luces;
+import com.axeliscore.plat.Nbt;
+import com.axeliscore.plat.Plat;
+import com.spiritlings.Spiritlings;
+import com.spiritlings.registry.ModRegistry;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
+import net.minecraft.util.Mth;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.LightLayer;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Los espiritines de cada jugador (servidor). Se guardan con el jugador ({@code PlayerStore} del Core) y el cliente recibe la copia
+ * para su ventana y su HUD:
+ * <ul>
+ *     <li>{@code activo}: el elemento del que lo acompaña ("" = ninguno) y {@code fuera}: si está afuera o guardado.</li>
+ *     <li>Por elemento: {@code fuego.tiene}, {@code fuego.lazo} (puntos de lazo), {@code fuego.evo} (ya evolucionó) y
+ *     {@code fuego.nombre} (si el jugador le puso uno).</li>
+ *     <li>{@code cd} y {@code cdMax}: hasta cuándo espera el truco.</li>
+ * </ul>
+ * El nivel sale del lazo ({@link #nivel(int)}): de 1 a 20, y en el 10 evoluciona.
+ */
+public final class Espiritus {
+    public static final String M = Spiritlings.MODID;
+    public static final String PANTALLA = M + ":espiritu", TRUCO = M + ":truco", LLAMAR = M + ":llamar", ELEGIR = M + ":elegir", NOMBRE = M + ":nombre";
+    public static final int NIVEL_EVO = 10, NIVEL_MAX = 20;
+    private static final Map<UUID, Espiritin> FUERA = new HashMap<>();
+    private static final Map<UUID, Integer> MUERTES = new HashMap<>();
+    private static int reloj;
+    /** (Pruebas) Cuántos han nacido, evolucionado y hecho su truco. */
+    public static int nacidos, evolucionados, trucos;
+
+    private Espiritus() {
+    }
+
+    // ------------------------------------------------------------------ lectura
+
+    public static CompoundTag datos(ServerPlayer p) {
+        return PlayerStore.of(p, M);
+    }
+
+    /** Lazo que hace falta en total para llegar a ese nivel (el 1 es gratis; cada nivel pide 10 más que el anterior). */
+    public static int total(int nivel) {
+        int s = 0;
+        for (int k = 1; k < nivel; k++) {
+            s += 20 + 10 * k;
+        }
+        return s;
+    }
+
+    public static int nivel(int lazo) {
+        int n = 1;
+        while (n < NIVEL_MAX && lazo >= total(n + 1)) {
+            n++;
+        }
+        return n;
+    }
+
+    public static Elemento activo(ServerPlayer p) {
+        return Elemento.de(Nbt.s(datos(p), "activo"));
+    }
+
+    public static boolean tiene(ServerPlayer p, Elemento e) {
+        return Nbt.b(datos(p), e.id + ".tiene");
+    }
+
+    public static boolean evolucionado(ServerPlayer p, Elemento e) {
+        return Nbt.b(datos(p), e.id + ".evo");
+    }
+
+    public static int nivel(ServerPlayer p, Elemento e) {
+        return nivel(Nbt.i(datos(p), e.id + ".lazo"));
+    }
+
+    /** El espiritín que este jugador tiene afuera ahora (null si está guardado o no tiene). */
+    public static Espiritin afuera(ServerPlayer p) {
+        Espiritin e = FUERA.get(p.getUUID());
+        return e != null && !e.isRemoved() ? e : null;
+    }
+
+    /** ¿Esa criatura es la que el jugador tiene afuera? (las demás se van solas) */
+    public static boolean es(ServerPlayer p, Espiritin e) {
+        return FUERA.get(p.getUUID()) == e;
+    }
+
+    public static Component nombre(ServerPlayer p, Elemento e) {
+        String n = Nbt.s(datos(p), e.id + ".nombre");
+        return n.isEmpty() ? Component.translatable(e.nombre()) : Component.literal(n);
+    }
+
+    // ------------------------------------------------------------------ nacer, llamar, guardar, elegir
+
+    /** Nace un espiritín nuevo de ese elemento en ese lugar y se queda como compañero. false si el jugador ya lo tenía. */
+    public static boolean nacer(ServerPlayer p, Elemento e, Vec3 donde) {
+        if (tiene(p, e)) {
+            return false;
+        }
+        CompoundTag t = datos(p);
+        t.putBoolean(e.id + ".tiene", true);
+        t.putInt(e.id + ".lazo", 0);
+        t.putString("activo", e.id);
+        t.putBoolean("fuera", true);
+        PlayerStore.save(p, M);
+        quitar(p, false);
+        Espiritin ent = poner(p, e, donde);
+        if (ent != null) {
+            ent.playAction("nacer");
+        }
+        ServerLevel l = (ServerLevel) p.level();
+        Efectos.lanzar(l, M + ":nacer_" + e.id, donde);
+        Combate.sonido(l, donde, M + ":nacer", 1.2F, 1F);
+        Combate.sonido(l, donde, "minecraft:block.amethyst_block.chime", 1F, 1.2F);
+        Luces.punto(l, donde, 14, 30);
+        Fx.titleAxelis(p, Component.translatable(e.nombre()), Component.translatable("spiritlings.nacio", Component.translatable(e.clave())), e.color);
+        Fx.toastAxelis(p, new ItemStack(ModRegistry.SEMILLA.get()), Component.translatable("spiritlings.aviso.nuevo", Component.translatable(e.nombre())),
+                Component.translatable("spiritlings.aviso.teclas"), e.color);
+        nacidos++;
+        Spiritlings.LOGGER.info("SP_NACE {} {}", p.getGameProfile().getName(), e.id);
+        return true;
+    }
+
+    private static Espiritin poner(ServerPlayer p, Elemento e, Vec3 donde) {
+        ServerLevel l = (ServerLevel) p.level();
+        Espiritin ent = Plat.create(ModRegistry.ESPIRITIN.get(), l);
+        if (ent == null) {
+            return null;
+        }
+        ent.setPos(donde.x, donde.y, donde.z);
+        ent.setVariant(e.variante(evolucionado(p, e)));
+        ent.dueno(p.getUUID());
+        ent.setCustomName(nombre(p, e));
+        FUERA.put(p.getUUID(), ent);
+        l.addFreshEntity(ent);
+        Luces.entidad(ent, Math.min(15, e.luz + (evolucionado(p, e) ? 3 : 0)));
+        return ent;
+    }
+
+    private static void quitar(ServerPlayer p, boolean conHumo) {
+        Espiritin ent = FUERA.remove(p.getUUID());
+        if (ent != null && !ent.isRemoved()) {
+            if (conHumo) {
+                Efectos.lanzar((ServerLevel) ent.level(), M + ":guardar", ent.position().add(0, 0.3, 0));
+            }
+            Luces.quitar(ent);
+            ent.discard();
+        }
+    }
+
+    private static Vec3 juntoA(ServerPlayer p) {
+        float yaw = p.getYRot() * Mth.DEG_TO_RAD;
+        return p.position().add(-Mth.cos(yaw) * 0.8, p.getBbHeight() * 0.72, -Mth.sin(yaw) * 0.8);
+    }
+
+    /** Llamarlo o guardarlo (tecla o botón de la ventana). */
+    public static void alternar(ServerPlayer p) {
+        Elemento e = activo(p);
+        if (e == null) {
+            Plat.msg(p, Component.translatable("spiritlings.sin_espiritu"), true);
+            return;
+        }
+        CompoundTag t = datos(p);
+        boolean fuera = !Nbt.b(t, "fuera");
+        t.putBoolean("fuera", fuera);
+        PlayerStore.save(p, M);
+        if (fuera) {
+            llegar(p, e);
+        } else {
+            Combate.sonido(p.level(), p.position(), M + ":guardar", 0.9F, 1F);
+            quitar(p, true);
+        }
+    }
+
+    private static void llegar(ServerPlayer p, Elemento e) {
+        quitar(p, false);
+        Vec3 donde = juntoA(p);
+        Espiritin ent = poner(p, e, donde);
+        if (ent != null) {
+            ent.playAction("nacer");
+            Efectos.lanzar((ServerLevel) p.level(), M + ":llamar_" + e.id, donde);
+            Combate.sonido(p.level(), donde, M + ":llamar", 0.9F, 1F);
+            voz(ent, 1F);
+        }
+    }
+
+    /** Cambiar de compañero (desde la ventana): solo entre los que ya tiene. */
+    public static void elegir(ServerPlayer p, Elemento e) {
+        if (e == null || !tiene(p, e) || e == activo(p)) {
+            return;
+        }
+        Espiritin viejo = afuera(p);
+        if (viejo != null && viejo.evolucionando()) {
+            return;
+        }
+        CompoundTag t = datos(p);
+        t.putString("activo", e.id);
+        t.putBoolean("fuera", true);
+        PlayerStore.save(p, M);
+        if (viejo != null) {
+            Efectos.lanzar((ServerLevel) viejo.level(), M + ":guardar", viejo.position().add(0, 0.3, 0));
+        }
+        llegar(p, e);
+    }
+
+    /** Ponerle nombre (hasta 16 letras; vacío = el de fábrica). */
+    public static void nombrar(ServerPlayer p, Elemento e, String nombre) {
+        if (e == null || !tiene(p, e)) {
+            return;
+        }
+        String n = nombre == null ? "" : nombre.strip();
+        if (n.length() > 16) {
+            n = n.substring(0, 16);
+        }
+        datos(p).putString(e.id + ".nombre", n);
+        PlayerStore.save(p, M);
+        Espiritin ent = afuera(p);
+        if (ent != null && ent.elemento() == e) {
+            ent.setCustomName(nombre(p, e));
+        }
+    }
+
+    // ------------------------------------------------------------------ lazo, niveles y evolución
+
+    /** Suma lazo al compañero de ahora. Avisa al subir de nivel y, al llegar al 10, evoluciona. */
+    public static void lazo(ServerPlayer p, int cuanto) {
+        Elemento e = activo(p);
+        if (e == null || cuanto <= 0) {
+            return;
+        }
+        CompoundTag t = datos(p);
+        int antes = Nbt.i(t, e.id + ".lazo"), despues = Math.min(total(NIVEL_MAX), antes + cuanto);
+        if (despues == antes) {
+            return;
+        }
+        t.putInt(e.id + ".lazo", despues);
+        int n0 = nivel(antes), n1 = nivel(despues);
+        Espiritin ent = afuera(p);
+        if (n1 > n0) {
+            Vec3 donde = ent != null ? ent.position() : p.position().add(0, 1, 0);
+            Combate.sonido(p.level(), donde, M + ":nivel", 1F, 1F);
+            Efectos.lanzar((ServerLevel) p.level(), M + ":nivel", donde);
+            Fx.toastAxelis(p, new ItemStack(ModRegistry.GOLOSINA.get()), Component.translatable("spiritlings.aviso.nivel", nombre(p, e), n1),
+                    Component.translatable(n1 == NIVEL_MAX ? "spiritlings.aviso.nivel_max" : "spiritlings.aviso.nivel_sub"), e.color);
+            if (ent != null && !ent.evolucionando()) {
+                ent.playAction("happy");
+            }
+            if (n1 >= NIVEL_EVO && !Nbt.b(t, e.id + ".evo")) {
+                t.putBoolean(e.id + ".evo", true);
+                if (ent != null) {
+                    ent.evolucionar();
+                } else {
+                    Fx.toastAxelis(p, new ItemStack(ModRegistry.SEMILLA.get()), Component.translatable("spiritlings.evoluciono", nombre(p, e)),
+                            Component.translatable("spiritlings.evoluciono.sub"), e.color);
+                }
+            }
+        }
+        PlayerStore.save(p, M);
+    }
+
+    /** (La criatura avisa) Terminó de evolucionar: el estallido, el sonido y el título. */
+    static void evoluciono(ServerPlayer p, Espiritin ent) {
+        Elemento e = ent.elemento();
+        ServerLevel l = (ServerLevel) ent.level();
+        Vec3 donde = ent.position().add(0, 0.4, 0);
+        Efectos.lanzar(l, M + ":evolucion_" + e.id, donde);
+        Combate.sonido(l, donde, M + ":evolucion", 1.4F, 1F);
+        Combate.sonido(l, donde, "minecraft:ui.toast.challenge_complete", 0.7F, 1.2F);
+        Luces.punto(l, donde, 15, 40);
+        Luces.entidad(ent, Math.min(15, e.luz + 3));
+        Fx.flash(p, 0x55FFFFFF, 12);
+        Fx.rayosCerca(l, donde, 24, 0xFF000000 | e.color, 40);
+        Fx.titleAxelis(p, nombre(p, e), Component.translatable("spiritlings.evoluciono.sub"), e.color);
+        evolucionados++;
+        Spiritlings.LOGGER.info("SP_EVOLUCIONA {} {}", p.getGameProfile().getName(), e.id);
+    }
+
+    /** Darle una golosina: mucho lazo de un bocado. */
+    public static void golosina(ServerPlayer p, Espiritin ent, ItemStack st) {
+        if (nivel(p, ent.elemento()) >= NIVEL_MAX) {
+            Plat.msg(p, Component.translatable("spiritlings.lleno", nombre(p, ent.elemento())), true);
+            return;
+        }
+        if (!p.isCreative()) {
+            st.shrink(1);
+        }
+        ent.playAction("happy");
+        Combate.sonido(ent.level(), ent.position(), "minecraft:entity.generic.eat", 0.8F, 1.5F);
+        Combate.particulas(ent.level(), "heart", ent.position().add(0, 0.7, 0), 5, 0.3, 0.25, 0.3, 0.02);
+        voz(ent, 1.2F);
+        lazo(p, 25);
+    }
+
+    /** Su vocecita: más aguda de cría, y cada elemento con su tono. */
+    public static void voz(Espiritin ent, float tono) {
+        float base = (ent.evolucionado() ? 0.95F : 1.25F) + ent.elemento().ordinal() * 0.05F;
+        Combate.sonido(ent.level(), ent.position(), M + ":voz", 0.7F, base * tono);
+    }
+
+    // ------------------------------------------------------------------ el truco
+
+    /** El jugador pidió el truco (tecla). */
+    public static void truco(ServerPlayer p) {
+        Elemento e = activo(p);
+        Espiritin ent = afuera(p);
+        if (e == null || ent == null || ent.evolucionando()) {
+            Plat.msg(p, Component.translatable(e == null ? "spiritlings.sin_espiritu" : "spiritlings.guardado"), true);
+            return;
+        }
+        CompoundTag t = datos(p);
+        long ahora = p.level().getGameTime(), hasta = Nbt.l(t, "cd");
+        int max = Math.max(1, Nbt.i(t, "cdMax"));
+        if (hasta > ahora && hasta - ahora <= max) {
+            Plat.msg(p, Component.translatable("spiritlings.truco.espera", (hasta - ahora + 19) / 20), true);
+            return;
+        }
+        boolean evo = ent.evolucionado();
+        int espera = evo ? 400 : 600;
+        t.putLong("cd", ahora + espera);
+        t.putInt("cdMax", espera);
+        ent.playAction("truco");
+        voz(ent, 0.9F);
+        Trucos.hacer(p, ent, e, evo);
+        trucos++;
+        lazo(p, 3);
+        PlayerStore.save(p, M);
+    }
+
+    // ------------------------------------------------------------------ cada tick
+
+    public static void tick(MinecraftServer s) {
+        reloj++;
+        for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+            CompoundTag t = datos(p);
+            Elemento e = Elemento.de(Nbt.s(t, "activo"));
+            Espiritin ent = FUERA.get(p.getUUID());
+            boolean debe = e != null && Nbt.b(t, "fuera") && p.isAlive() && !p.isSpectator();
+            if (!debe) {
+                if (ent != null) {
+                    quitar(p, false);
+                }
+                continue;
+            }
+            if (ent == null || ent.isRemoved() || ent.level() != p.level()) {
+                // no está (acaba de entrar, revivió o cambió de dimensión): aparece junto a él
+                if (reloj % 10 == 0) {
+                    quitar(p, false);
+                    Vec3 donde = juntoA(p);
+                    ent = poner(p, e, donde);
+                    Efectos.lanzar((ServerLevel) p.level(), M + ":llamar_" + e.id, donde);
+                }
+                continue;
+            }
+            boolean evo = ent.evolucionado();
+            pasivo(p, e, evo);
+            if (reloj % 20 == 0) {
+                // matar criaturas juntos da lazo
+                int muertes = p.getStats().getValue(Stats.CUSTOM.get(Stats.MOB_KILLS));
+                Integer antes = MUERTES.put(p.getUUID(), muertes);
+                if (antes != null && muertes > antes) {
+                    lazo(p, Math.min(10, (muertes - antes) * 2));
+                }
+            }
+            if (reloj % 600 == 0) {
+                // y también el tiempo juntos
+                lazo(p, 1);
+            }
+        }
+        if (reloj % 100 == 0) {
+            // los de jugadores que ya salieron se van
+            for (Iterator<Map.Entry<UUID, Espiritin>> it = FUERA.entrySet().iterator(); it.hasNext();) {
+                Map.Entry<UUID, Espiritin> en = it.next();
+                if (s.getPlayerList().getPlayer(en.getKey()) == null) {
+                    if (!en.getValue().isRemoved()) {
+                        en.getValue().discard();
+                    }
+                    it.remove();
+                    MUERTES.remove(en.getKey());
+                }
+            }
+        }
+    }
+
+    /** La ayuda de siempre mientras está afuera. */
+    private static void pasivo(ServerPlayer p, Elemento e, boolean evo) {
+        boolean lento = reloj % 40 == 0;
+        switch (e) {
+            case FUEGO -> {
+                // evolucionado: el fuego y la lava no te queman
+                if (lento && evo) {
+                    Plat.efecto(p, "minecraft:fire_resistance", 100, 0);
+                }
+            }
+            case AGUA -> {
+                if (lento && p.isInWater()) {
+                    Plat.efecto(p, "minecraft:water_breathing", 100, 0);
+                    if (evo) {
+                        Plat.efecto(p, "minecraft:dolphins_grace", 100, 0);
+                    }
+                }
+            }
+            case TIERRA -> {
+                if (lento) {
+                    Plat.efecto(p, "minecraft:haste", 100, evo ? 1 : 0);
+                }
+            }
+            case AIRE -> {
+                // si vas cayendo rápido te frena: no hay daño de caída
+                if (p.getDeltaMovement().y < -0.55 && !p.onGround() && !p.isFallFlying() && !p.getAbilities().flying) {
+                    Plat.efecto(p, "minecraft:slow_falling", 60, 0);
+                }
+                if (lento && evo) {
+                    Plat.efecto(p, "minecraft:jump_boost", 100, 0);
+                }
+            }
+            case LUZ -> {
+                if (lento) {
+                    BlockPos pos = p.blockPosition();
+                    long hora = Plat.dayTime(p.level()) % 24000L;
+                    boolean oscuro = p.level().getBrightness(LightLayer.SKY, pos) < 6 || hora > 12800 && hora < 23200;
+                    if (oscuro) {
+                        Plat.efecto(p, "minecraft:night_vision", 320, 0);
+                    }
+                    if (evo) {
+                        // evolucionado: delata a los monstruos de alrededor
+                        for (net.minecraft.world.entity.LivingEntity m : p.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                                p.getBoundingBox().inflate(10), x -> x instanceof net.minecraft.world.entity.monster.Enemy && x.isAlive())) {
+                            Plat.efecto(m, "minecraft:glowing", 60, 0);
+                        }
+                    }
+                }
+            }
+            default -> {
+            }
+        }
+    }
+
+    public static void alEntrar(ServerPlayer p) {
+        MUERTES.remove(p.getUUID());
+        PlayerStore.sync(p, M);
+    }
+}

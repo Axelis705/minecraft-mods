@@ -1,0 +1,30 @@
+{
+ "capas": [
+  {
+   "particula": "luz",
+   "color": "#FFD94D",
+   "color2": "#FFFBE0",
+   "tam": 0.12,
+   "tam2": 0.02,
+   "vida": 18,
+   "brillo": 0.9,
+   "forma": "esfera",
+   "radio": 0.22,
+   "alto": 0.3,
+   "cuantas": 1,
+   "velocidad": 0.012,
+   "hacia": "arriba"
+  },
+  {
+   "particula": "destello",
+   "color": "#FFFBE0",
+   "tam": 0.16,
+   "vida": 12,
+   "forma": "esfera",
+   "radio": 0.35,
+   "cuantas": 1,
+   "velocidad": 0,
+   "hacia": "nada"
+  }
+ ]
+}

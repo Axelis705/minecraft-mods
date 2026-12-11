@@ -1,0 +1,53 @@
+package com.spiritlings.espiritu;
+
+/**
+ * Los cinco elementos. Cada uno tiene su espiritín (con nombre de fábrica), su color (para la interfaz y los efectos), la luz que da
+ * y lo que tarda en volver su truco.
+ */
+public enum Elemento {
+    FUEGO("fuego", 0xFF8A3D, 11),
+    AGUA("agua", 0x5FB4FF, 6),
+    TIERRA("tierra", 0x7BD45A, 5),
+    AIRE("aire", 0xC9D6FF, 6),
+    LUZ("luz", 0xFFD94D, 15);
+
+    public final String id;
+    public final int color;
+    /** Luz que da el espiritín (de 0 a 15); evolucionado da un poco más. */
+    public final int luz;
+
+    Elemento(String id, int color, int luz) {
+        this.id = id;
+        this.color = color;
+        this.luz = luz;
+    }
+
+    public static Elemento de(String id) {
+        for (Elemento e : values()) {
+            if (e.id.equals(id)) {
+                return e;
+            }
+        }
+        return null;
+    }
+
+    /** Clave de texto del elemento ("Fuego"). */
+    public String clave() {
+        return "spiritlings.elemento." + id;
+    }
+
+    /** Clave del nombre de fábrica del espiritín ("Brasa"). */
+    public String nombre() {
+        return "spiritlings.nombre." + id;
+    }
+
+    /** Clave del nombre de su truco. */
+    public String truco() {
+        return "spiritlings.truco." + id;
+    }
+
+    /** La forma (variante de la criatura): elemento y si ya evolucionó. */
+    public int variante(boolean evolucionado) {
+        return ordinal() * 2 + (evolucionado ? 1 : 0);
+    }
+}

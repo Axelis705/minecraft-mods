@@ -1,0 +1,92 @@
+{
+ "capas": [
+  {
+   "particula": "rayo",
+   "color": "#FFD94D",
+   "color2": "#FFFFFF",
+   "tam": 2.0,
+   "tam2": 7.0,
+   "vida": 30,
+   "brillo": 1.1,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "luz",
+   "color": "#FFFFFF",
+   "color2": "#FFD94D",
+   "tam": 5.0,
+   "tam2": 1.2,
+   "vida": 10,
+   "brillo": 1.5,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "onda_suelo",
+   "color": "#FFD94D",
+   "color2": "#E09A1E",
+   "tam": 0.4,
+   "tam2": 8.0,
+   "vida": 20,
+   "brillo": 1.0,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "onda",
+   "color": "#FFFFFF",
+   "color2": "#FFD94D",
+   "tam": 0.3,
+   "tam2": 5.0,
+   "vida": 12,
+   "brillo": 0.9,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "luz",
+   "color": "#FFD94D",
+   "color2": "#FFFBE0",
+   "tam": 0.3,
+   "tam2": 0.08,
+   "vida": 26,
+   "brillo": 1.0,
+   "forma": "esfera",
+   "radio": 0.4,
+   "cuantas": 50,
+   "velocidad": 0.6,
+   "hacia": "afuera"
+  },
+  {
+   "particula": "destello",
+   "color": "#FFFBE0",
+   "tam": 0.55,
+   "vida": 18,
+   "forma": "esfera",
+   "radio": 3.5,
+   "cuantas": 40,
+   "duracion": 14,
+   "velocidad": 0.01,
+   "hacia": "arriba"
+  },
+  {
+   "particula": "chispa_luz",
+   "color": "#FFFFFF",
+   "color2": "#FFD94D",
+   "tam": 0.12,
+   "vida": 26,
+   "gravedad": 0.02,
+   "friccion": 0.94,
+   "forma": "esfera",
+   "radio": 0.3,
+   "cuantas": 40,
+   "velocidad": 0.55,
+   "hacia": "afuera"
+  }
+ ]
+}

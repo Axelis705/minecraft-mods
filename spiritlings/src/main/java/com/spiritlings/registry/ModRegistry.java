@@ -1,0 +1,63 @@
+package com.spiritlings.registry;
+
+import com.axeliscore.plat.Reg;
+import com.spiritlings.Spiritlings;
+import com.spiritlings.espiritu.Espiritin;
+import com.spiritlings.objeto.GolosinaItem;
+import com.spiritlings.objeto.SemillaItem;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+//#if MC >= 26.1
+//$$ import net.minecraftforge.eventbus.api.bus.BusGroup;
+//#else
+import net.minecraftforge.eventbus.api.IEventBus;
+//#endif
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+/** Registros del mod: el espiritín (una sola criatura; su forma dice el elemento), la semilla, la golosina y la pestaña. */
+public final class ModRegistry {
+    private static final String M = Spiritlings.MODID;
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, M);
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, M);
+    public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, M);
+    public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, M);
+    public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, M);
+
+    public static final RegistryObject<EntityType<Espiritin>> ESPIRITIN = ENTITIES.register("espiritin", () -> Reg.entity(M, "espiritin",
+            EntityType.Builder.<Espiritin>of(Espiritin::new, MobCategory.MISC).sized(0.45F, 0.5F).clientTrackingRange(10).updateInterval(1)));
+
+    public static final RegistryObject<Item> SEMILLA = ITEMS.register("semilla", () -> new SemillaItem(Reg.item(M, "semilla").stacksTo(16)));
+    public static final RegistryObject<Item> GOLOSINA = ITEMS.register("golosina", () -> new GolosinaItem(Reg.item(M, "golosina")));
+
+    public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
+            .title(Component.translatable("itemGroup." + M))
+            .icon(() -> new ItemStack(SEMILLA.get()))
+            .displayItems((params, out) -> {
+                out.accept(SEMILLA.get());
+                out.accept(GOLOSINA.get());
+            }).build());
+
+    private ModRegistry() {
+    }
+
+    //#if MC >= 26.1
+    //$$ public static void register(BusGroup bus) {
+    //#else
+    public static void register(IEventBus bus) {
+    //#endif
+        ITEMS.register(bus);
+        BLOCKS.register(bus);
+        ENTITIES.register(bus);
+        SOUNDS.register(bus);
+        TABS.register(bus);
+    }
+}

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " A ",
+  "GSG",
+  " A "
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:amethyst_shard"
+  },
+  "G": {
+   "item": "minecraft:glowstone_dust"
+  },
+  "S": {
+   "item": "minecraft:wheat_seeds"
+  }
+ },
+ "result": {
+  "item": "spiritlings:semilla",
+  "count": 1
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "voz": {
+  "subtitle": "subtitles.spiritlings.voz",
+  "sounds": [
+   {
+    "name": "minecraft:entity.allay.ambient_without_item",
+    "type": "event"
+   }
+  ]
+ },
+ "nacer": {
+  "subtitle": "subtitles.spiritlings.nacer",
+  "sounds": [
+   {
+    "name": "spiritlings:k/impact_bell_heavy_0",
+    "pitch": 1.5,
+    "volume": 0.8,
+    "attenuation_distance": 24
+   },
+   {
+    "name": "spiritlings:k/impact_bell_heavy_1",
+    "pitch": 1.5,
+    "volume": 0.8,
+    "attenuation_distance": 24
+   },
+   {
+    "name": "spiritlings:k/impact_bell_heavy_2",
+    "pitch": 1.5,
+    "volume": 0.8,
+    "attenuation_distance": 24
+   },
+   {
+    "name": "spiritlings:k/impact_bell_heavy_3",
+    "pitch": 1.5,
+    "volume": 0.8,
+    "attenuation_distance": 24
+   },
+   {
+    "name": "spiritlings:k/impact_bell_heavy_4",
+    "pitch": 1.5,
+    "volume": 0.8,
+    "attenuation_distance": 24
+   }
+  ]
+ },
+ "evolucion": {
+  "subtitle": "subtitles.spiritlings.evolucion",
+  "sounds": [
+   {
+    "name": "spiritlings:k/impact_bell_heavy_0",
+    "pitch": 1.0,
+    "attenuation_distance": 32
+   },
+   {
+    "name": "spiritlings:k/impact_bell_heavy_1",
+    "pitch": 1.0,
+    "attenuation_distance": 32
+   },
+   {
+    "name": "spiritlings:k/impact_bell_heavy_2",
+    "pitch": 1.0,
+    "attenuation_distance": 32
+   },
+   {
+    "name": "spiritlings:k/impact_bell_heavy_3",
+    "pitch": 1.0,
+    "attenuation_distance": 32
+   },
+   {
+    "name": "spiritlings:k/impact_bell_heavy_4",
+    "pitch": 1.0,
+    "attenuation_distance": 32
+   }
+  ]
+ },
+ "nivel": {
+  "sounds": [
+   {
+    "name": "spiritlings:k/confirmation_0",
+    "pitch": 1.2,
+    "volume": 0.8
+   },
+   {
+    "name": "spiritlings:k/confirmation_1",
+    "pitch": 1.2,
+    "volume": 0.8
+   },
+   {
+    "name": "spiritlings:k/confirmation_2",
+    "pitch": 1.2,
+    "volume": 0.8
+   },
+   {
+    "name": "spiritlings:k/confirmation_3",
+    "pitch": 1.2,
+    "volume": 0.8
+   }
+  ]
+ },
+ "llamar": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.allay.item_given",
+    "type": "event"
+   }
+  ]
+ },
+ "guardar": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.allay.item_taken",
+    "type": "event"
+   }
+  ]
+ },
+ "truco": {
+  "subtitle": "subtitles.spiritlings.truco",
+  "sounds": [
+   {
+    "name": "minecraft:block.amethyst_block.chime",
+    "type": "event"
+   }
+  ]
+ }
+}

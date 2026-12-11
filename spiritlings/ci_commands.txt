@@ -1,0 +1,9 @@
+axeliscore
+spiritlings
+spiritlings galeria
+spiritlings galeria quitar
+spiritlings ver
+#expect PRUEBA_SPIRITLINGS_OK Axelis Core
+#expect usuarios=[spiritlings]
+#expect SP_GALERIA 10
+#expect SP_VER activo=ninguno
