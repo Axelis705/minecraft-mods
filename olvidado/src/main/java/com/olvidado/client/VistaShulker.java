@@ -82,10 +82,18 @@ public final class VistaShulker {
 
     /** Quita la lista de texto que pone Minecraft (ya se ve en la cuadrícula). */
     static void quitarTexto(ItemStack st, List<Component> lineas) {
-        if (cosas(st) == null) {
+        NonNullList<ItemStack> l = cosas(st);
+        if (l == null) {
             return;
         }
-        lineas.removeIf(c -> c.getContents() instanceof TranslatableContents t && LINEAS.contains(t.getKey()));
+        // en 1.20.1 cada renglón es "nombre x cantidad" armado a mano (sin clave): se reconocen por su texto
+        java.util.Set<String> textos = new java.util.HashSet<>();
+        for (ItemStack s : l) {
+            if (!s.isEmpty()) {
+                textos.add(s.getHoverName().getString() + " x" + s.getCount());
+            }
+        }
+        lineas.removeIf(c -> textos.contains(c.getString()) || c.getContents() instanceof TranslatableContents t && LINEAS.contains(t.getKey()));
     }
 
     static final class Imagen implements ClientTooltipComponent {
