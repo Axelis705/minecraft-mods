@@ -70,6 +70,9 @@ public final class VistaShulker {
 
     /** Agrega la cuadrícula al cuadro de información. */
     static void juntar(RenderTooltipEvent.GatherComponents e) {
+        if (com.olvidado.Olvidado.coreLoTrae()) {
+            return;
+        }
         NonNullList<ItemStack> l = cosas(e.getItemStack());
         if (l == null) {
             return;

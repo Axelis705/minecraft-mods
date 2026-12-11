@@ -23,6 +23,9 @@ public final class Descripciones {
     }
 
     static void tooltip(ItemTooltipEvent e) {
+        if (com.olvidado.Olvidado.coreLoTrae()) {
+            return;
+        }
         ItemStack st = e.getItemStack();
         List<Component> lineas = e.getToolTip();
         VistaShulker.quitarTexto(st, lineas);

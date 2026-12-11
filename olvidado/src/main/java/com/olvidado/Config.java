@@ -74,6 +74,11 @@ public final class Config {
         if (faltaba) {
             guardar(f);
         }
+        if (Olvidado.coreLoTrae()) {
+            // el Core ya las hace (con su propio interruptor por jugador): aquí todo apagado
+            puertasDobles = tocarPuertas = cosecha = cosechaAzada = noPisarCultivos = hojasRapidas = mediaLosa = tumba = false;
+            mascotasASalvo = soportesConBrazos = soportesPoses = false;
+        }
     }
 
     private static boolean b(String k) {
