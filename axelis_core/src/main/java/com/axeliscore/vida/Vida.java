@@ -56,9 +56,9 @@ public final class Vida {
     /** Lo que el cliente manda con sus preferencias: una clave por comodidad (sí o no). Las que falten cuentan como prendidas. */
     public static final String PREF = AxelisCore.MODID + ":vida";
     public static final String[] CLAVES = {"relleno", "aviso", "muerte", "brujula", "puertas", "hojas", "sentarse", "cosecha", "mascotas", "tumba", "losa",
-            "soportes"};
+            "soportes", "pisar"};
     private static final int RELLENO = 0, AVISO = 1, MUERTE = 2, BRUJULA = 3, PUERTAS = 4, HOJAS = 5, SENTARSE = 6, COSECHA = 7, MASCOTAS = 8,
-            TUMBA = 9, LOSA = 10, SOPORTES = 11;
+            TUMBA = 9, LOSA = 10, SOPORTES = 11, PISAR = 12;
     private static final EquipmentSlot[] ARMADURA = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
     /** Lo que había en una mano el tick pasado (y cuántos de eso llevaba el jugador en total). */
@@ -97,7 +97,7 @@ public final class Vida {
     /** La tecla de acercar la vista (la usa el cliente; se guarda aquí para no cargar clases del cliente en un servidor). */
     public static com.axeliscore.ui.Teclas.Tecla teclaAcercar;
     /** (Pruebas) Cuántas veces ha pasado cada cosa. */
-    public static int rellenos, avisos, muertes, llenos, brujulas, puertas, hojas, sentadas, cosechas, protegidas, guardadas, losas, poses;
+    public static int rellenos, avisos, muertes, llenos, brujulas, puertas, hojas, sentadas, cosechas, protegidas, guardadas, losas, poses, pisadas;
 
     private Vida() {
     }
@@ -115,12 +115,19 @@ public final class Vida {
         AxelisCore.onBreak(Vida::alRomper);
         //#if MC >= 26.1
         //$$ PlayerInteractEvent.RightClickBlock.BUS.addListener(Vida::alClicBloque);
+        //$$ net.minecraftforge.event.level.BlockEvent.FarmlandTrampleEvent.BUS.addListener(
+        //$$         (java.util.function.Predicate<net.minecraftforge.event.level.BlockEvent.FarmlandTrampleEvent>) e -> noPisa(e.getEntity()));
         //$$ PlayerInteractEvent.EntityInteractSpecific.BUS.addListener(
         //$$         (java.util.function.Predicate<PlayerInteractEvent.EntityInteractSpecific>) e -> posar(e.getEntity(), e.getTarget(), e.getHand()));
         //$$ net.minecraftforge.event.entity.living.LivingAttackEvent.BUS.addListener(
         //$$         (java.util.function.Predicate<net.minecraftforge.event.entity.living.LivingAttackEvent>) e -> protege(e.getEntity(), e.getSource()));
         //#else
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(Vida::alClicBloque);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.level.BlockEvent.FarmlandTrampleEvent e) -> {
+            if (noPisa(e.getEntity())) {
+                e.setCanceled(true);
+            }
+        });
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((PlayerInteractEvent.EntityInteractSpecific e) -> {
             if (posar(e.getEntity(), e.getTarget(), e.getHand())) {
                 e.setCanceled(true);
@@ -392,6 +399,18 @@ public final class Vida {
             return true;
         }
         return false;
+    }
+
+    // ---- no pisotear los cultivos
+
+    /** ¿Ese que cayó sobre tierra de cultivo NO la estropea? Los jugadores que lo quieran así, y las mascotas de alguien. */
+    private static boolean noPisa(net.minecraft.world.entity.Entity quien) {
+        boolean no = quien instanceof ServerPlayer p && quiere(p, PISAR)
+                || quien instanceof net.minecraft.world.entity.TamableAnimal mascota && mascota.isTame();
+        if (no) {
+            pisadas++;
+        }
+        return no;
     }
 
     // ---- media losa

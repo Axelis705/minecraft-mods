@@ -44,7 +44,7 @@ final class VidaScenario {
     }
 
     static void vida(ClientTest.Script t) {
-        int[] antes = new int[13];
+        int[] antes = new int[14];
         t.add("vida: preparar", 2500, () -> {
             t.hud(true);
             t.cmd("gamemode survival @a");
@@ -70,6 +70,7 @@ final class VidaScenario {
             antes[10] = Vida.guardadas;
             antes[11] = Vida.losas;
             antes[12] = Vida.poses;
+            antes[13] = Vida.pisadas;
             // dos puertas juntas (mirando al sur: la de bisagra derecha al oeste, la de bisagra izquierda al este)
             t.cmd("fill -3 -60 37 3 -58 39 air");
             t.cmd("setblock 0 -60 38 oak_door[half=lower,facing=south,hinge=right]");
@@ -208,6 +209,23 @@ final class VidaScenario {
         }
         t.photo("75_soporte_brazos_arriba", 400, () -> t.check(Vida.poses == antes[12] + 3, "el soporte cambia de pose con cada clic (" + (Vida.poses - antes[12]) + ")"));
         t.add("vida: quitar el soporte", 400, () -> t.cmd("kill @e[type=minecraft:armor_stand]"));
+        // no pisotear: caer sobre tierra de cultivo no la estropea
+        t.add("vida: tierra de cultivo", 800, () -> {
+            t.cmd("setblock 3 -61 40 farmland[moisture=7]");
+            t.cmd("setblock 3 -60 40 wheat[age=3]");
+        });
+        t.add("vida: caerle encima", 600, () -> servidor(p -> {
+            net.minecraft.core.BlockPos pos = new net.minecraft.core.BlockPos(3, -61, 40);
+            net.minecraft.world.level.block.state.BlockState st = p.level().getBlockState(pos);
+            st.getBlock().fallOn(p.level(), st, pos, p, 3F);
+        }));
+        t.add("vida: sigue sembrado", 300, () -> {
+            var st = mc().level.getBlockState(new net.minecraft.core.BlockPos(3, -61, 40));
+            t.check(st.getBlock() instanceof net.minecraft.world.level.block.FarmBlock && Vida.pisadas > antes[13], "caer sobre el cultivo no lo estropea");
+            t.cmd("setblock 3 -60 40 air");
+            t.cmd("setblock 3 -61 40 grass_block");
+            t.cmd("kill @e[type=item]");
+        });
         // ver la shulker: sus 27 espacios junto al cursor, sin ponerla
         int[] vistas = new int[1];
         t.add("vida: una shulker con cosas", 1500, () -> {

@@ -326,5 +326,7 @@
   "axelis_core.ajustes.soportes": "Armor stand poses",
   "axelis_core.ajustes.soportes.ayuda": "Sneaking with an empty hand, right click an armor stand: it changes pose.",
   "axelis_core.ajustes.shulker": "Shulker preview",
-  "axelis_core.ajustes.shulker.ayuda": "Hover a shulker box to see what it holds without placing it."
+  "axelis_core.ajustes.shulker.ayuda": "Hover a shulker box to see what it holds without placing it.",
+  "axelis_core.ajustes.pisar": "No crop trampling",
+  "axelis_core.ajustes.pisar.ayuda": "Jumping on farmland no longer ruins it (neither you nor pets)."
 }
