@@ -24,14 +24,13 @@ public class Olvidado {
 
     public static boolean coreLoTrae() {
         if (coreLoTrae == null) {
-            boolean si = false;
-            if (net.minecraftforge.fml.ModList.get().isLoaded("axelis_core")) {
-                try {
-                    Class.forName("com.axeliscore.vida.Vida", false, Olvidado.class.getClassLoader());
-                    si = true;
-                } catch (ClassNotFoundException | LinkageError e) {
-                    si = false;
-                }
+            // (sin ModList: en 26.x cambió; basta con ver si la clase del Core existe)
+            boolean si;
+            try {
+                Class.forName("com.axeliscore.vida.Vida", false, Olvidado.class.getClassLoader());
+                si = true;
+            } catch (ClassNotFoundException | LinkageError e) {
+                si = false;
             }
             coreLoTrae = si;
         }
