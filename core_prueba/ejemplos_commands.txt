@@ -1,0 +1,7 @@
+forceload add ~-24 ~-24 ~24 ~24
+#pausa 5
+axeliscore combate prueba
+#wait AXCORE_COMBATE_GOLPES 60
+#expect AXCORE_COMBATE estados=
+#expect AXCORE_JEFE_FASE
+#expect AXCORE_COMBATE_GOLPES ok

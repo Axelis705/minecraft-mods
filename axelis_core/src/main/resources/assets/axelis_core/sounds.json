@@ -22,5 +22,61 @@
         "stream": true
       }
     ]
+  },
+  "voz.silaba": {
+    "sounds": [
+      {
+        "name": "axelis_core:voz/silaba_1",
+        "volume": 0.8
+      },
+      {
+        "name": "axelis_core:voz/silaba_2",
+        "volume": 0.8
+      },
+      {
+        "name": "axelis_core:voz/silaba_3",
+        "volume": 0.8
+      },
+      {
+        "name": "axelis_core:voz/silaba_4",
+        "volume": 0.8
+      },
+      {
+        "name": "axelis_core:voz/silaba_5",
+        "volume": 0.8
+      },
+      {
+        "name": "axelis_core:voz/silaba_6",
+        "volume": 0.8
+      },
+      {
+        "name": "axelis_core:voz/silaba_7",
+        "volume": 0.8
+      },
+      {
+        "name": "axelis_core:voz/silaba_8",
+        "volume": 0.8
+      }
+    ]
+  },
+  "voz.risa": {
+    "sounds": [
+      "axelis_core:voz/risa"
+    ]
+  },
+  "voz.sorpresa": {
+    "sounds": [
+      "axelis_core:voz/sorpresa"
+    ]
+  },
+  "voz.suspiro": {
+    "sounds": [
+      "axelis_core:voz/suspiro"
+    ]
+  },
+  "voz.grunido": {
+    "sounds": [
+      "axelis_core:voz/grunido"
+    ]
   }
 }

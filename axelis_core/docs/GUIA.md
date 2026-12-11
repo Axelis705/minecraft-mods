@@ -9,6 +9,9 @@ celular, cartas…) no lo usan.
   distintas, Forge carga la más nueva. Por eso **nunca se quita ni se cambia** algo público: solo se agrega, y se sube
   `AxelisCore.API`.
 
+> **¿Vas a hacer un mod nuevo? Empieza por [`RECETAS.md`](RECETAS.md)**: una página con lo que hay que copiar para cada cosa (ventana,
+> personaje, jefe, arma, minijuego, efectos) y dónde está el ejemplo que ya funciona. Esta guía es el detalle.
+
 ## Hacer un mod nuevo (la Fábrica)
 
 ```
@@ -32,7 +35,7 @@ AxelisCore.onBreak((jugador, mundo, pos, bloque) -> ...);  // un jugador rompe u
 AxelisCore.onServerTick(servidor -> ...);    // al final de cada tick del servidor (20 por segundo)
 ```
 
-Versión actual: **1.11.1 (API 16)**. Un mod que necesita algo nuevo lo pide en su `mods.toml` (`versionRange="[1.7.0,)"`).
+Versión actual: **2.0.0 (API 18)**, el Core del estilo Axelis. Vive en la rama `core-2.0` hasta que Axelis diga que se junta con `main`. Un mod que necesita algo nuevo lo pide en su `mods.toml` (`versionRange="[1.7.0,)"`).
 
 | API | Qué se agregó |
 |---|---|
@@ -46,6 +49,68 @@ Versión actual: **1.11.1 (API 16)**. Un mod que necesita algo nuevo lo pide en 
 | 8 | `NpcCliente.nombrePropio` (el mod dibuja el nombre de sus NPC) |
 | 10 | Minijuegos de habilidad (`juego/client/`: `BarraPunto`, `Ritmo`, `Aguja`, `Secuencia`), mareo/borrachera (`fx/Mareo`), poses del jugador desde animaciones (`anim/mc/PosesJugador`), cámara de cine (`cine/Cine`, `CamaraCine`) y asientos (`mundo/Asientos`) |
 | 16 | Armas (`arma/`): `ArmaDef`, `Armas`, `ArmaItem`; primera persona animada con guantes, mira, recarga (tecla R), mejoras por jugador (`Armas.mejora`), proyectiles con daño y blancos propios (`Proyectil.con`), brillo `TRAZO`, `Hud.oculto()` |
+| 17 | **Estilo Axelis** (`ui/Axelis`, `Theme.AXELIS`): la interfaz propia de los mods nuevos (cristal ahumado, guías, diamante, letras Fina y Negra, iconos), `Button.principal()`, `Fx.toastAxelis`, `InfoCard.axelis()`, `Ui.ancho`; barra de jefe y títulos de fase con el estilo (`Jefe.barraAxelis`, `Fase.nombre`, `Fx.titleAxelis`); jefes que empiezan dormidos (`Jefe.despertar`, `Despertar`, `dormido()`, `dormir`, `despertarAhora`) y el Coloso de cristal nuevo como receta |
+| 18 | `Plat.efecto(entidad, "minecraft:speed", ticks, nivel)` (efectos de poción por id, igual en todas las versiones), moldes de ataques (`Moldes`), enemigos comunes (`Enemigo`, `Jefe.esJefe`, `marcas`, `Ataque.marca`, `Aviso.sinMarca`), arma de muestra y herramienta de armas, ajustes del jugador (F8) |
+
+## Estilo Axelis: la interfaz de los mods nuevos (`ui/Axelis`, API 17)
+
+**Lo primero en un mod nuevo:** en su constructor, junto a `AxelisCore.use(MODID)`, llamar **`AxelisCore.estiloAxelis(MODID)`**.
+Con eso, lo que el Core dibuja solo para las cosas de ese mod sale con el estilo: el cuadro de "lo que miras" (criaturas y bloques),
+la barra de vida chica de sus criaturas (negra, con un diamante en cada punta) y los números de daño (letra Negra con contorno).
+Los mods que no lo llaman no cambian. Las ventanas se eligen aparte con `Theme.AXELIS` y los jefes con `barraAxelis()`.
+
+Es **el estilo que Axelis eligió para todos sus mods nuevos** (9-dic-2026). Sale de su logo: paneles de **cristal ahumado** que dejan
+ver el mundo, **guías punteadas** que se salen de las esquinas, el **diamante** como marca, dos **letras propias** y **iconos de pixel
+art**. El marco es blanco y dorado; el color lo ponen los objetos, los iconos y las rarezas. Los mods anteriores no cambian: es opcional.
+
+**En una pantalla** basta con el tema: `super(titulo, ancho, alto, Theme.AXELIS)` (o `Theme.axelis(0xFF7BD66A)` con otro acento). Todo
+lo que el Core dibuja ahí cambia solo: panel con cabecera (logo + título en letra Negra + guía; `cabecera = 0` si la pantalla dibuja la
+suya), botones (cristal con línea; con el mouse sale el diamante; `new Button(...).principal()` = dorado macizo, uno por pantalla),
+pestañas (palabras espaciadas y una raya dorada con diamante que se desliza), listas (la fila elegida se aclara y un diamante la
+señala), barras delgadas, deslizadores e interruptores con diamante, tarjetas (`CardGrid.slot`), cuadros de información y **toda la
+letra** (dentro de la pantalla `g.drawString(Ui.font(), ...)` ya sale con la Fina, sin sombra). Al abrir, el cristal aparece suave y
+las guías se dibujan hacia afuera; el mundo se queda a la vista con un velo ligero.
+
+Reglas para que no se descuadre:
+- **Medir siempre con `Ui.ancho(texto)`** (no con `Ui.font().width`): da el ancho con la letra que toca en cada estilo.
+- Título de algo en **Negra** (`Axelis.negra`, solo mayúsculas y números, 10 px de alto); rótulos cortos como **etiqueta**
+  (`Axelis.etiqueta`: mayúsculas con 2 px entre letras, como "AXELIS / STUDIO" del logo); lo demás en **Fina** (`Axelis.texto`).
+- El **diamante** es la marca: cursor de la fila elegida, pestaña activa, "nuevo", fases, balas, rareza. `Axelis.diamante(g, cx, cy,
+  radio, color, 1F)` (radios 1 a 4), `diamanteHueco` para lo apagado, `Axelis.gema(rareza)` para los tres tonos de una rareza.
+- Colores listos: `Axelis.BLANCO`, `GRIS` (texto secundario), `TENUE`, `ORO` (acento), `ROJO`, `VERDE`, `ROSA`, `AZUL`, `MORADO`
+  (con `_CLARO` / `_SOMBRA` los principales). No inventar otros: nada de colores de página web.
+- Iconos: `Axelis.icono(g, x, y, Axelis.Icono.MONEDA, 1F)` (MONEDA, CORAZON, ESCUDO, BROTE, CANDADO, ESPADA, ESTRELLA, CALAVERA,
+  PLUMA, RELOJ, PALOMITA, LOGO). Uno nuevo se dibuja en `herramientas/estilo_axelis.py` (9x9, con contorno `k`) y se agrega **al
+  final** de `ICONOS` y del enum.
+
+**En la pantalla de juego** (lo que un mod dibuja con `Hud.add`) se usan los pinceles directo; no hace falta `entrar()`:
+
+```java
+Axelis.panel(g, x, y, 140, 92, 17, 1F, 1F);                           // cristal; 17 = cabecera; opacidad; guías (0..1)
+Axelis.etiqueta(g, "Granja de Axelis", x + 8, y + 6, Axelis.GRIS);
+Axelis.icono(g, x + 8, y + 23, Axelis.Icono.CALAVERA, 1F);
+Axelis.negra(g, "Oleada 5", x + 22, y + 23, Axelis.BLANCO);
+Axelis.texto(g, "Cultivos", x + 20, y + 60, Axelis.GRIS);  Axelis.textoDer(g, "180", x + 132, y + 60, Axelis.BLANCO);
+Axelis.barra(g, x + 8, y + 70, 124, 2, 1F, Axelis.VERDE);              // delgada; con h de 4 o 5 lleva luz y sombra
+Axelis.contorno(g, Axelis.negra("Rey Cuervo"), cx, 12, Axelis.BLANCO, 1F);   // texto suelto encima del mundo: con contorno
+```
+
+Lo demás: `Axelis.guia` (línea con puntas), `puntos` ("Precio ..... 24"), `casilla`, `hueco`, `tecla` ("Shift"), `boton`/`cuerpo`,
+`logo`. Avisos: `Fx.toastAxelis(jugador, objeto, titulo, texto, 0)` (o `Toasts.addAxelis` en el cliente). Cuadros de información fuera
+de una pantalla con el estilo: `new InfoCard(...).axelis()`. Si un mod dibuja con piezas del Core fuera de una `UiScreen`, envuelve
+con `Axelis.entrar(); try { ... } finally { Axelis.salir(); }`.
+
+**Ejemplo completo de HUD** (barra de jefe con diamantes y fases, panel, monedas, personaje que habla, arma con un diamante por bala):
+`test/AxelisScenario.muestra`. Fotos: escenario `axelis` de "Prueba del Core con el cliente" (con `sufijo=-axelis` quedan en la rama
+`fotos-core-<versión>-axelis`).
+
+**Las letras** son de mapa de bits (`assets/axelis_core/font/fina.json` y `negra.json`), dibujadas a mano en
+`herramientas/estilo_axelis.py`: cada glifo son sus filas (`"..#..|.#.#.|#...#"`, `fila*3` repite). Traen acentos, ñ, ¿ ¡ y casi
+todo el teclado; lo que no tienen lo pone la letra de Minecraft. La parte de arriba de las mayúsculas queda donde la de Minecraft
+(los renglones de 9 o 10 px siguen sirviendo). Después de cambiar un glifo o un icono: `python3 axelis_core/herramientas/estilo_axelis.py`.
+
+**Qué no hacer** (lo que Axelis rechazó): cajas planas con cuadritos de color en vez de dibujos, brillos y colores de página web,
+bocetos en HTML. Las propuestas se enseñan en pixel art, al tamaño real del juego y encima de fotos reales.
 
 ## Personajes
 
@@ -55,7 +120,7 @@ Versión actual: **1.11.1 (API 16)**. Un mod que necesita algo nuevo lo pide en 
 | `Bestia` | Cuadrúpedo (lobo de ceniza) | idle, walk, run, sit, sniff, howl, happy, attack, hurt, death |
 | `Alado` | Ave que vuela y planea | idle, fly, glide, attack, hurt, death |
 | `Gelatina` | Cuerpo blando que se estira y aplasta | idle, hop, jump, land, attack, hurt, death |
-| `Coloso` | Jefe grande con barra de jefe y ataques sincronizados con la animación | idle, walk, roar, slam, sweep, stomp, phase, hurt, death |
+| `Coloso` | El jefe de muestra (la receta de los jefes nuevos): empieza dormido, tres fases que se ven, ataques sincronizados con la animación | sleep, awaken, idle, walk, roar, slam, sweep, stomp, phase, hurt, death |
 | `Chispa` | Mascota pequeña | idle, walk, run, sit, beg, play, happy, sleep, hurt, death |
 
 Todas heredan de `CoreMob`:
@@ -243,7 +308,8 @@ cliente: `EfectosCliente.lanzar(...)`. En Blockbench, un cuadro de **partícula*
 
 Mara e Iker, la Persona de muestra, las criaturas, el Coloso, la galería y los comandos que los usan son **solo para probar la
 librería**: en los mods que usan el Core no aparecen. Se activan solos en desarrollo (runClient, runServer), en las pruebas
-automáticas o con `-Daxcore.ejemplos=true` (en el servidor y en el cliente a la vez).
+automáticas, con `-Daxcore.ejemplos=true` o, en una instancia normal (CurseForge), con un archivo vacío
+`config/axelis_core_ejemplos.txt` en la carpeta del juego (en el servidor y en el cliente a la vez; borrarlo los apaga).
 
 ## Datos (`data/`)
 
@@ -297,6 +363,173 @@ recibe daño mientras entra a una fase, resiste estados y pone música a los que
 Renderizador: `new JefeRenderer<>(ctx, mod, nombre, sombra, escala, aspectos)` (texturas `nombre.png`, `nombre_f2.png`...).
 Ejemplo completo: `character/Coloso.java` (música hecha con `herramientas/musica.py`).
 
+**Barra y títulos con el estilo Axelis** (Core 2.0): en la clase del jefe, `@Override public boolean barraAxelis() { return true; }`.
+Entonces no usa la barra de Minecraft sino `combat/client/BarraJefe`: el nombre en letra Negra, la barra con un diamante en cada punta
+y una marca donde cambia cada fase, y debajo un diamante por fase con "FASE 2 · nombre" (`new Fase(0.6F).nombre(texto corto)`). Se
+llena al aparecer, lo recién perdido se queda un momento en blanco, late mientras el jefe entra a una fase y se desvanece al morir. El
+color sale del `.color(...)` de la fase. Los títulos de fase (`.titulo`) salen en una franja CHICA debajo de la barra (entre dos
+guías, con el diamante arriba; no tapan la pelea) (`Fx.titleAxelis` para usarlo suelto). El Coloso de muestra ya lo usa. **Todos los
+jefes de los mods nuevos van así.**
+
+**Jefe dormido que despierta** (Core 2.0, `combat/Despertar`): para que el jefe empiece como una estatua y despierte cuando un jugador
+se acerca (o le pega):
+
+```java
+private static final Despertar DESPERTAR = new Despertar("sleep", "awaken", 64).distancia(9F)
+        .titulo(Component.translatable("entity.mimod.mijefe"), Component.translatable("mimod.mijefe.lema"), 0x8FE3FF);
+
+@Override protected Despertar despertar() { return DESPERTAR; }
+```
+
+Dormido no camina, no ataca, no recibe daño, no tiene barra ni música. Al despertar hace el clip `awaken` (esos ticks no recibe
+daño), sale su nombre en la franja y aparece la barra llenándose. En el cliente, mientras `dormido()`, se repite el clip `sleep`, que
+debe ser la MISMA postura con la que empieza `awaken` (ver `Coloso.axAnimate`). `dormir(false)` lo deja despierto sin animación (para
+estructuras o pruebas) y `despertarAhora()` lo despierta con todo. Comandos de prueba: `/axeliscore combate jefe dormido` y
+`/axeliscore combate despertar`. Se guarda con el mundo.
+
+**Daño proporcional** (Core 2.0, `combat/Proporcional`): para que el jefe sea un reto aunque el jugador traiga armadura exagerada
+o miles de corazones de otros mods. En el jefe: `@Override public Proporcional proporcional() { return REGLA; }` con
+`static final Proporcional REGLA = new Proporcional();`. El daño de cada ataque (el número de siempre) se lee como una parte de la
+vida del jugador (14 de 20 = 70 %); el equipo la baja, pero con tope (lo mejor posible deja el 30 % del golpe) y **nunca quita menos
+que eso**, tenga 20 de vida o un millón. Con equipo normal se siente casi igual; solo es un piso. Solo cuentan armadura y dureza
+(no encantamientos ni pociones); el escudo y esquivar siguen sirviendo. Y al revés: un solo golpe no le quita al jefe más del 10 %
+de su vida (`maxGolpe`), así una espada de otro mod no lo mata de un golpe. Todo se ajusta (`tope`, `proteccion(...)`, `maxGolpe`).
+Funciona con todo el daño que pasa por `Combate.danar` (avisos y proyectiles del jefe). El Coloso lo usa.
+
+**Muerte completa:** Minecraft borra a la criatura 1 segundo después de morir. Si la animación `death` del jefe dura más, devolver su
+duración en `ticksMuerte()` (el Coloso: 64). Con animación de morir, el rojo de "herido" solo dura el primer medio segundo.
+
+**Diálogos del estilo:** `Dialogs.show(..., Dialogs.THEME_AXELIS, respuesta)`: una franja de cristal abajo (no tapa el mundo), nombre
+en letra Negra, texto escribiéndose; clic, Espacio o Enter para seguir y 1, 2, 3... para responder. El **rastreador**, las **marcas
+sobre los NPC** y el **diario** salen con el estilo cuando el NPC tiene `tema(Theme.AXELIS)`.
+
+**Minijuegos del estilo:** `minijuego.tema(Theme.AXELIS)`: panel de cristal, nombre en letra Negra, avance como una línea con un
+diamante, cuenta y letreros en Negra con contorno, teclas de cristal y la calificación en diamantes. **Estados del jugador** (las
+fichas arriba de la barra de objetos): salen con el estilo si hay algún mod con `estiloAxelis` instalado.
+
+**Arma de muestra y herramienta** (Core 2.0): `herramientas/armas.py` trae la clase `Arma` (cuerpo, tubos, manos, fogonazo; guarda el
+modelo 3D, el de la mano, la textura y los modelos del objeto para 1.20.1 y 26.x) y `materiales.py` (madera, acero, latón, cuerda...).
+Desde otro mod: `import armas; armas.configurar("mimod", carpeta_assets)`. La muestra es la **ballesta de cristal**
+(`arma/CoreArmas`, objeto en `registry/CoreItems`; `/give @p axelis_core:ballesta_cristal` con los ejemplos prendidos). Al acertar,
+las armas de un mod con el estilo dan un golpecito de cámara. Y en el inventario traen su **cuadro** solas (`ArmaItem.card`: daño y
+cadencia en barras, cargador, recarga, teclas). Cualquier `CoreItem.card` de un mod con el estilo sale con el estilo sin pedirlo.
+
+**Armas del estilo:** las armas (`ArmaDef`) de un mod con `estiloAxelis` sacan solas su mira (cuatro rayitas con un diamante hueco;
+al pegar, la marca en diagonal, dorada con diamante si fue en la cabeza), la ficha de balas abajo a la derecha (nombre en etiqueta,
+balas en letra Negra, un diamante por bala o una línea por tramos si el cargador es grande) y la recarga (una línea con un diamante
+que la recorre). Para dibujarlas a mano: `ArmasCliente.miraAxelis(...)` y `ArmasCliente.municionAxelis(...)`.
+
+**Personajes con modelo propio** (Core 2.0; los mods nuevos ya no usan pieles de jugador): cada personaje se describe en
+`herramientas/personaje.py` (piel, pelo, peinado, ojos, ropa, accesorios) y de ahí salen `geo/personaje_<nombre>.geo.json`,
+`textures/entity/personaje/<nombre>.png` y su retrato `<nombre>_cara.png` para las ventanas (`Ui.retrato`). Todos comparten esqueleto
+y `animations/personaje.animation.json` (las de la Persona más respiración, peso del cuerpo, pelo y bufanda que cuelgan).
+- NPC: `new NpcDef(mod, "herrera").personaje(mod, "herrera").voz(0.9F)`. Persona propia: `PersonaRenderer.personaje(mod, "herrera")`.
+- **Emociones** (servidor): `personaje.emocion("contento")` o `emocion("triste", 60)` (se quita sola). Hay quince: contento, feliz,
+  alegre, serio, aburrido, curioso, apenado, preocupado, pensativo, triste, enojado, sorprendido, asustado, dormido y "" = normal.
+  La cara NO son dibujos fijos: la boca tiene comisuras que giran (de sonrisa leve a carcajada, o hacia abajo), un hueco que se
+  estira al abrir, y los ojos tienen párpado de arriba y de abajo (la sonrisa de verdad se nota en los ojos: `mejilla`). Todo cambia
+  suave. Más emociones: `Persona.cara("burlon", 0.6F, 0F, false, 12, 0.1F, 0.2F, 0.4F, 0.5F, false)` (sonrisa, abierta, dientes,
+  giro y subida de cejas, párpado, mejilla, pupila, rubor). Para lo de todos los días usar **contento** (no «feliz»): es la que se ve
+  natural. Los NPC ya reaccionan solos (aceptar: contento; entregar: alegre; comprar: contento o preocupado).
+- Lo que se puede pedir en la descripción: `peinado` (corto, coleta, largo, mono, rizado), `barba`, `lentes`, `sombrero`, `gorro`,
+  `mangas` (cortas/largas), `chaqueta`, `delantal`, `falda`, `botas`, `cinturon`, `panuelo`, `bufanda`, `mochila`. Muestras: Mara,
+  Iker, Lu y Nilo (`/axeliscore npc poner axelis_core:lu`).
+- **Gestos de este modelo** (clips nuevos, de la cintura para arriba): `talk`, `wave`, `think`, `laugh`, `sad`, `shrug`, `angry`,
+  `surprised`, `scared`. Al poner una emoción el cuerpo hace solo su gesto (enojado, sorprendido, asustado, triste, pensativo).
+  Para probar: `/axeliscore emocion feliz` (o `normal`) y `/axeliscore probar shrug`.
+- **Voz**: al hablar suena una sílaba por cada vez que abre la boca, con el tono del personaje (`voz`: 0.75 grave, 1.3 agudo, 0 = muda),
+  y un sonido al cambiar de emoción (risa, sorpresa, suspiro, gruñido). Se hacen con `herramientas/voces.py` (no se graba nada).
+
+**Tamaño de la interfaz:** al abrir el juego el Core lo pone en 3 (para eso están hechas las interfaces). Se cambia en la
+configuración del Core: `escala_interfaz` (0 = no tocar).
+
+**Ajustes del jugador** (Core 2.0): tecla **F8** (`ui/AjustesScreen`, se cambia en Controles): barra de vida de las criaturas,
+números de daño y «interfaz en tamaño 3». Se guardan en `config/axelis_core.json` (`barras_vida`, `numeros_dano`, `escala_interfaz`).
+
+**Modo de pantalla** (`client/ModoPantalla`, 10-dic): Minecraft trae pantalla completa y ventana; el Core añade **pantalla completa
+en ventana** (ventana sin bordes del tamaño del monitor) y la pone **de fábrica** al abrir el juego. Se cambia con el botón
+«Pantalla» de los ajustes (F8) o con `modo_pantalla` en `config/axelis_core.json` (1 completa en ventana, 2 ventana, 3 pantalla
+completa, 0 = el Core no toca la ventana). F11 sigue siendo de Minecraft. En las pruebas automáticas y al grabar no se aplica sola
+(`axcore.autotest` / `axcore.grabar`); el escenario `axelis` la prueba al final y deja la ventana como estaba.
+Hasta 1.21 lo hace el Core a mano con GLFW (`client/VentanaGlfw`). **Desde 26.1 Minecraft ya no usa GLFW** (por eso `org.lwjgl.glfw`
+no compila ahí) y su pantalla completa ya es sin bordes salvo que se pida la «exclusiva»: en 26.x el Core solo enciende o apaga
+la opción de pantalla completa de Minecraft (1 = encendida, 2 = apagada, 3 = encendida y exclusiva, que pide reiniciar).
+
+### Moldes de ataques (`combat/Moldes`, Core 2.0)
+
+Los ataques de jefe más usados ya hechos: cada molde devuelve un `Ataque` con su aviso en el suelo, daño, empujón y efectos; solo se
+le ponen `distancia`, `peso` y `espera`. En todos: `clip` (animación), `dura` (ticks), `golpe` (el tick en que pega) y el daño base.
+
+| Molde | Qué hace | Cómo se esquiva |
+|---|---|---|
+| `Moldes.circulo(id, clip, dura, golpe, radio, dano)` | Golpe alrededor del jefe | Alejarse |
+| `Moldes.cono(id, clip, dura, golpe, radio, angulo, dano)` | Barrido al frente | Ponerse detrás o lejos |
+| `Moldes.anillo(id, clip, dura, golpe, afuera, adentro, dano)` | Onda por el suelo | Saltar o pegarse al jefe |
+| `Moldes.abanico(id, clip, dura, golpe, tipo, cuantos, grados, rapidez, altura)` | Proyectiles en abanico | Moverse de lado |
+| `Moldes.lluvia(id, clip, dura, golpe, radio, ticksAviso, dano, maxJugadores)` | Un círculo persigue a cada jugador y cae | Salir del círculo cuando se fija |
+| `Moldes.embestida(id, clip, dura, golpe, largo, ancho, dano)` | Marca una línea y se lanza por ella | Salirse de la línea |
+| `Moldes.salto(id, clip, dura, despegue, golpe, radio, dano)` | Brinca hasta el objetivo y cae con un círculo | Salir del círculo |
+| `Moldes.invocar(id, clip, dura, golpe, tipo, cuantos, maxVivos)` | Trae ayudantes (sin pasarse de `maxVivos`) | Matarlos |
+
+```java
+static final Ataque CARGA = Moldes.embestida("carga", "charge", 40, 16, 12F, 3F, 9F).peso(2).espera(120);
+```
+
+Verlos con el jefe de muestra: `/axeliscore combate molde <nombre>`. `/axeliscore combate moldes` los prueba todos solos (unos 30 s;
+resultado `AXCORE_MOLDES ok=7/7` en el registro). La prueba de `combate prueba` ahora avisa sola en el registro en cuanto el blanco
+recibe el golpe (`AXCORE_COMBATE_GOLPES ok`, por ticks del juego: no depende de lo rápida que sea la máquina).
+
+### Enemigos comunes que pelean como jefes (`combat/Enemigo`, Core 2.0)
+
+`Enemigo` es un `Jefe` en chico: persigue al jugador y usa los mismos `Ataque` y `Moldes` (con aviso en el suelo, se esquivan), pero
+sin barra grande, sin música y sin letrero de jefe (`esJefe()` es false); lleva la barra de vida chica encima. **No marca sus
+ataques en el suelo** (decisión de Axelis: un mob normal avisa con su animación, como en Minecraft; la marca roja es de jefes). Se
+prende para un mini jefe con `protected boolean marcas() { return true; }` o en un solo ataque con `.marca(true)`; al revés, un
+ataque de jefe puede ir sin marca con `.marca(false)`, y un aviso suelto con `Aviso...sinMarca()`. Solo pide la lista de
+ataques; la animación ya viene (clips `idle`, `walk`, y si los tiene `run`, `hurt`, `death`):
+
+```java
+public class Acechador extends Enemigo {
+    static final List<Ataque> ATAQUES = List.of(
+            Moldes.cono("mordida", "attack", 14, 7, 2.8F, 110, 4F).distancia(0, 2.6F).peso(3).espera(20),
+            Moldes.salto("brinco", "attack", 22, 2, 12, 2.2F, 5F).distancia(4, 9).peso(2).espera(80));
+    protected List<Ataque> ataques() { return ATAQUES; }
+}
+```
+
+Muestra: `character/Acechador` (`/summon axelis_core:acechador`; es el modelo de la bestia con otra textura, pintada con
+`criaturas.acechador()`). No desaparece solo al alejarse (como los jefes); si el mod lo quiere, que sobrescriba `removeWhenFarAway`.
+
+### El Coloso de cristal: la receta de un jefe que se ve bien
+
+El jefe de muestra es **lo que hay que igualar** en cada jefe nuevo. Todo sale de un solo archivo, `herramientas/coloso.py` (modelo,
+tres texturas y animaciones; se ve sin abrir el juego con `herramientas/visor`), y de `character/Coloso.java`. Lo que lo hace verse
+bien (y lo que NO hay que hacer):
+
+1. **Silueta antes que detalle.** Brazos enormes hasta las rodillas, piernas cortas, cabeza chica hundida entre hombros como rocas,
+   joroba y una fila de cristales en la espalda. No es simétrico del todo (un hombro trae más cristales). *Mal: un cuerpo de cajas
+   parecidas, todas del mismo tamaño.*
+2. **Capas.** Encima de cada bloque grande hay placas, bandas, rodilleras, nudillos, orejeras y remates: unos 85 cubos (el viejo
+   tenía 16). Los cristales tienen punta (dos cubos girados juntos: base gruesa y punta delgada).
+3. **Textura pintada con reglas** (512x256, función `piedra`): cada cara más oscura hacia abajo, orilla clara arriba y oscura abajo
+   (bisel), grietas seguidas, pocas picaduras y musgo que escurre desde arriba. *Mal: colores planos o ruido parejo.*
+4. **Las fases se VEN.** Una textura por fase sobre el mismo modelo: las grietas oscuras de la fase 1 se encienden (rojo en la 2,
+   hielo en la 3) y hay piezas que en la fase 1 son transparentes y aparecen después (`solo_desde`): fragmentos que flotan girando
+   alrededor (fase 2) y cuchillas en los antebrazos (fase 3).
+5. **Brillo, de dos clases.** `glow` (`axelis_glow` en el geo) es luz pura: para cosas chicas sobre el cuerpo (núcleo, ojos,
+   grietas del pecho). Para piezas grandes como los cristales se usa `axelis_luz` (`[{"bone": "...", "fuerza": 0.45}]`): se dibujan
+   sólidas con su color y ENCIMA se suma su luz, así de día no se ven blancas ni transparentes y de noche brillan. El núcleo y la
+   espalda además laten (`axelis_pulse`).
+6. **Animaciones con peso.** Cada golpe tiene cuatro tiempos: preparación (se echa atrás), golpe rápido (`easeInQuart`), rebote y
+   recuperación. Las piezas van una tras otra: primero la cadera y el torso, luego el pecho, la cabeza, la quijada, los hombros y al
+   final los cristales (`cristales(a, ...)` les da el mismo movimiento con un pequeño retraso). Siempre hay algo vivo
+   (`vivos(a)`: respira, los fragmentos giran, el núcleo late). El momento del golpe de cada clip es el mismo número que usa el
+   ataque en Java (`SLAM_HIT`, etc.).
+7. **Efectos pegados a la animación.** Huesos vacíos en pies y puños (`foot_r`, `fist_r`...) y en el clip
+   `a.particles(1.15, "axelis_core:golpe_suelo", "fist_r")`: el polvo y las esquirlas salen justo donde pega (efectos por capas en
+   `assets/<mod>/efectos/`). Los sonidos también van en el clip.
+8. **Entrada de cine.** Empieza dormido y despierta (arriba), con su nombre en la franja y la barra que aparece.
+
 ## Armas (`arma/`, API 16, Core 1.11.0)
 
 Armas de fuego (y resorteras, arcos, ballestas, lanzacohetes...) que se ven y se sienten de verdad, iguales en 1.20.1 y 26.x:
@@ -313,7 +546,7 @@ public static final ArmaDef REVOLVER = Armas.registrar(new ArmaDef(MODID, "revol
   `.perdigones(n)` para escopetas, `.atraviesa(n)`, `.alcance`, `.dispersion(cadera, apuntando)`, `.critico`, `.empuje`, `.automatica()`.
 - **Solo a quien debe**: `.solo(predicado)`: las balas atraviesan a todo lo demás (no rompen el juego normal).
 - **Al pegar** (Core 1.11.1): el que dispara ve una marca en la cruz (amarilla en la cabeza) y oye `.sonidoImpacto("mod:arma.impacto")`
-  (si no se pone, solo la marca). Solo con balas; los proyectiles no.
+  (si no se pone, solo la marca). Con balas al instante; con proyectiles (Core 2.0) cuando el servidor avisa que pegó.
 - **Recarga** con R (o al quedarse sin balas): `Recarga.CARGADOR | TAMBOR | QUIEBRE | UNO_A_UNO | TENSAR | TUBO`.
 - **Mejoras**: `Armas.mejora((jugador, def, que, valor) -> ...)` cambia `Armas.DANO`, `CADENCIA`, `CARGADOR`, `RECARGA`... por jugador.
 - **Primera persona**: clic derecho apunta (`.zoom(fov, telescopica)`), `.enMano(x, y, z)`, `.apuntando(x, y, z)`, `.escalaMano(s)`,
@@ -395,6 +628,8 @@ VestuarioCliente.registrar(Ids.rl("mimod", "sombrero"), Prenda.modelo(Ids.rl("mi
   se va hacia adelante, al dar vuelta se abren los lados, y rebotan antes de quedarse quietos. En un modelo de Blockbench: huesos
   `faldon_frente/faldon_atras/faldon_der/faldon_izq` (o `tela_...`) colgados de su borde de arriba. `TelaCliente.activar(false)` los deja
   quietos.
+- **Debajo de la armadura (Core 2.0):** `Prenda.modelo(...).bajoArmadura()`: con casco no se dibuja lo de la cabeza; con peto, lo del
+  cuerpo y los brazos; con pantalón o botas, lo de las piernas (los élitros no cuentan). Para marcas pegadas al cuerpo.
 - Se guarda con el mundo y les llega a todos al entrar. Probar: `/axeliscore vestir <quién> <prenda> [numero=07,otra=x]` y
   `/axeliscore desvestir <quién> [prenda]`. Muestras (solo en pruebas): `axelis_core:overol` y `axelis_core:sombrero`
   (`herramientas/prendas.py`).

@@ -179,6 +179,19 @@ public class Proyectil extends Entity {
                 && (filtro == null || filtro.test(e));
     }
 
+    /** Le dice al jugador que lo lanzó que sí pegó: con un arma en la mano ve la marca en la mira (dorada si fue en la cabeza). */
+    private void avisarAlTirador(boolean cabeza) {
+        if (avisado || !(dueno instanceof net.minecraft.server.level.ServerPlayer sp)) {
+            return;
+        }
+        avisado = true;
+        net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+        tag.putBoolean("cabeza", cabeza);
+        com.axeliscore.net.CoreNet.NET.toPlayer(sp, new com.axeliscore.net.CoreNet.DataMsg("axelis_core:arma_marca", tag));
+    }
+
+    private boolean avisado;
+
     private void impacto(Vec3 at, Entity golpeado) {
         ProyectilTipo t = tipo();
         Level l = level();
@@ -196,6 +209,7 @@ public class Proyectil extends Entity {
                 float k = (float) Math.max(0.6, 1 - d / Math.max(0.1, r) * 0.4);
                 com.axeliscore.plat.Plat.sinInvulnerable(e);
                 Combate.danar(e, src, (danoPropio >= 0 ? danoPropio : t.dano) * k);
+                avisarAlTirador(false);
                 Combate.empujarDesde(e, at, t.empuje, t.empuje * 0.6);
                 if (t.estado != null) {
                     Estados.aplicar(e, t.estado, t.estadoTicks, t.estadoNivel, dueno);
@@ -204,6 +218,7 @@ public class Proyectil extends Entity {
         } else if (golpeado instanceof LivingEntity le && Combate.blanco(dueno, le) && (filtro == null || filtro.test(le))) {
             com.axeliscore.plat.Plat.sinInvulnerable(le);
             Combate.danar(le, src, danoPropio >= 0 ? danoPropio : t.dano);
+            avisarAlTirador(at.y >= le.getEyeY() - 0.3);
             Vec3 v = getDeltaMovement().normalize();
             Plat.push(le, v.x * t.empuje, 0.15 + t.empuje * 0.3, v.z * t.empuje);
             if (t.estado != null) {

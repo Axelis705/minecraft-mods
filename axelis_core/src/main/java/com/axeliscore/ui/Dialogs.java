@@ -24,6 +24,11 @@ import java.util.function.IntConsumer;
  */
 public final class Dialogs {
     public static final int THEME_PERGAMINO = 0, THEME_NOCHE = 1, THEME_MAR = 2;
+    /**
+     * El diálogo del estilo Axelis (para los mods nuevos): una franja de cristal abajo de la pantalla (no tapa el mundo), el nombre en
+     * letra Negra, el texto escribiéndose y las respuestas a la derecha. Se avanza con clic, Espacio o Enter y se responde con 1, 2, 3...
+     */
+    public static final int THEME_AXELIS = 3;
     private static final Map<UUID, Map<Integer, IntConsumer>> PENDING = new ConcurrentHashMap<>();
     private static int nextId = 1;
 

@@ -139,6 +139,35 @@ public final class Prenda {
     }
 
     /** No se dibuja en la mano de primera persona. */
+    /**
+     * Se esconde debajo de la armadura (Core 2.0): con casco no se dibuja lo de la cabeza; con peto, lo del cuerpo y los brazos; con
+     * pantalón o botas, lo de las piernas. Para marcas y adornos pegados al cuerpo (cuernos, branquias, hombreras), que si no se
+     * enciman con la armadura. Los élitros no cuentan como peto.
+     */
+    public Prenda bajoArmadura() {
+        this.bajoArmadura = true;
+        return this;
+    }
+
+    boolean bajoArmadura;
+
+    /** ¿Esa parte queda tapada por la armadura de quien la lleva? */
+    boolean tapada(Parte parte, net.minecraft.world.entity.Entity e) {
+        if (!bajoArmadura || !(e instanceof net.minecraft.world.entity.LivingEntity le)) {
+            return false;
+        }
+        return switch (parte) {
+            case CABEZA -> puesto(le, net.minecraft.world.entity.EquipmentSlot.HEAD);
+            case CUERPO, BRAZO_DER, BRAZO_IZQ -> puesto(le, net.minecraft.world.entity.EquipmentSlot.CHEST);
+            default -> puesto(le, net.minecraft.world.entity.EquipmentSlot.LEGS) || puesto(le, net.minecraft.world.entity.EquipmentSlot.FEET);
+        };
+    }
+
+    private static boolean puesto(net.minecraft.world.entity.LivingEntity le, net.minecraft.world.entity.EquipmentSlot s) {
+        net.minecraft.world.item.ItemStack st = le.getItemBySlot(s);
+        return !st.isEmpty() && !com.axeliscore.plat.Plat.itemId(st.getItem()).equals("minecraft:elytra");
+    }
+
     public Prenda sinPrimeraPersona() {
         this.primeraPersona = false;
         return this;

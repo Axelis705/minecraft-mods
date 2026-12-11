@@ -18,6 +18,9 @@ on:
       comandos:
         description: 'Correr los comandos de prueba del mod (ci_commands.txt) al crear el mundo (si/no; para probar solo el cliente: no)'
         default: 'si'
+      sufijo:
+        description: 'Se agrega al nombre de la rama de fotos (por ejemplo -axelis), para no pisar las fotos de la prueba completa'
+        default: ''
 
 jobs:
   preparar:
@@ -176,7 +179,7 @@ jobs:
           tail -400 $P/cliente.log > "$d/cliente_tail.log" 2>/dev/null || true
           cd "$d"
           echo "${{ github.sha }} ${{ matrix.mc }}" > LEEME.txt
-          b="fotos-${{ github.event.inputs.mod == 'axelis_core' && 'core' || github.event.inputs.mod }}-${{ matrix.mc }}"
+          b="fotos-${{ github.event.inputs.mod == 'axelis_core' && 'core' || github.event.inputs.mod }}-${{ matrix.mc }}${{ github.event.inputs.sufijo }}"
           git init -q -b "$b"
           git config user.name ci; git config user.email ci@example.com
           git add -A; git commit -qm "fotos ${{ github.sha }} ${{ matrix.mc }}"

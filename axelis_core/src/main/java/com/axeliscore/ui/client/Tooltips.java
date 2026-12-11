@@ -59,16 +59,18 @@ public final class Tooltips {
         if (st == null || st.isEmpty()) {
             return null;
         }
+        // los objetos de un mod con el estilo Axelis: su cuadro sale con el estilo sin pedirlo
+        boolean estilo = com.axeliscore.ui.Axelis.deId(st.getItem().getDescriptionId());
         if (st.getItem() instanceof CoreItem ci) {
             InfoCard c = ci.card(st, detail);
             if (c != null) {
-                return c;
+                return estilo ? c.axelis() : c;
             }
         }
         for (Provider p : PROVIDERS) {
             InfoCard c = p.card(st, detail);
             if (c != null) {
-                return c;
+                return estilo ? c.axelis() : c;
             }
         }
         return null;

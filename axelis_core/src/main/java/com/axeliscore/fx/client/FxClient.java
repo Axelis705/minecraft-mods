@@ -130,9 +130,38 @@ public final class FxClient {
         }
     }
 
+    /** El título que se ve ahora va con el estilo Axelis. */
+    private static boolean titleAxelis;
+
+    /** El título con el estilo Axelis: una banda de cristal entre dos guías, el diamante arriba, la letra Negra al doble. */
+    /**
+     * El letrero del estilo Axelis (cambio de fase, despertar de un jefe): una franja CHICA arriba, pegada debajo de la barra del
+     * jefe, para no tapar la pelea. El nombre en la letra Negra a su tamaño normal y el lema en etiqueta debajo.
+     */
+    private static void tituloAxelis(G g, int w, int h, long now) {
+        float age = (now - titleStart) / 1000F, left = (titleEnd - now) / 1000F;
+        float a = Math.min(1, Math.min(age / 0.2F, left / 0.6F));
+        float k = Ui.ease(Math.min(1, age / 0.45F));
+        String ts = title.getString(), ss = sub.getString();
+        int tw = com.axeliscore.ui.Axelis.anchoNegra(ts);
+        int sw = ss.isEmpty() ? 0 : com.axeliscore.ui.Axelis.anchoEtiqueta(ss, 1);
+        int half = Math.round((Math.max(Math.max(tw, sw), 70) / 2 + 14) * k);
+        int top = 60, bot = top + (ss.isEmpty() ? 19 : 31);
+        g.fill(w / 2 - half, top, w / 2 + half, bot, Ui.alpha(com.axeliscore.ui.Axelis.TINTA, 0.5F * a));
+        com.axeliscore.ui.Axelis.guia(g, w / 2 - half, w / 2 + half, top, a * 2.2F, true);
+        com.axeliscore.ui.Axelis.guia(g, w / 2 - half, w / 2 + half, bot, a * 2.2F, true);
+        com.axeliscore.ui.Axelis.diamante(g, w / 2, top, 2, titleColor, a);
+        Component c = com.axeliscore.ui.Axelis.negra(ts);
+        com.axeliscore.ui.Axelis.contorno(g, c, w / 2 - Ui.font().width(c) / 2, top + 5, 0xFFF4F0E8, a * Math.min(1, age / 0.3F));
+        if (!ss.isEmpty()) {
+            com.axeliscore.ui.Axelis.etiquetaCentro(g, ss, w / 2, top + 19, Ui.alpha(Ui.mix(titleColor, 0xFFFFFFFF, 0.45F), a), 1);
+        }
+    }
+
     public static void title(Component t, Component s, int rgb, int ticks) {
         title = t;
         sub = s;
+        titleAxelis = (rgb >>> 24) == com.axeliscore.ui.Toasts.AXELIS;
         titleColor = rgb | 0xFF000000;
         titleStart = com.axeliscore.plat.Reloj.ms();
         titleEnd = titleStart + ticks * 50L;
@@ -174,6 +203,7 @@ public final class FxClient {
 
     /** Dibuja destello, viñeta, título y avisos encima de todo. */
     public static void render(G g, int w, int h) {
+        com.axeliscore.ui.Axelis.reiniciar();
         com.axeliscore.ui.client.LookInfo.render(g, w, h);
         Hud.renderAll(g, w, h);
         long now = com.axeliscore.plat.Reloj.ms();
@@ -199,7 +229,9 @@ public final class FxClient {
             float k2 = sube * (float) Math.exp(-t * 1.6) * (1 - t);
             g.fill(0, 0, w, h, Ui.alpha(flashColor | 0xFF000000, a0 * k2 * 0.18F));
         }
-        if (now < titleEnd) {
+        if (now < titleEnd && titleAxelis) {
+            tituloAxelis(g, w, h, now);
+        } else if (now < titleEnd) {
             float age = (now - titleStart) / 1000F;
             float left = (titleEnd - now) / 1000F;
             float a = Math.min(1, Math.min(age / 0.25F, left / 0.6F));

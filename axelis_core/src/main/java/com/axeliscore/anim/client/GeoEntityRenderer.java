@@ -79,6 +79,16 @@ public abstract class GeoEntityRenderer<T extends Entity & Animated> extends Ent
     /** La textura de esta entidad. */
     protected abstract ResourceLocation texture(T e);
 
+    /** El modelo de esta entidad (lo normal: el del renderizador; se puede cambiar por entidad, como los NPC con modelo propio). */
+    protected ResourceLocation geoDe(T e) {
+        return geoId;
+    }
+
+    /** Las animaciones de esta entidad (lo normal: las del renderizador). */
+    protected ResourceLocation[] animsDe(T e) {
+        return animIds;
+    }
+
     /** El modelo que usa (para el editor de animaciones). */
     public ResourceLocation geoId() {
         return geoId;
@@ -127,7 +137,7 @@ public abstract class GeoEntityRenderer<T extends Entity & Animated> extends Ent
         if (frames.size() > 16) {
             frames.clear(); // modelos viejos (recargados desde el estudio)
         }
-        if (h.bind(GeoAssets.geo(geoId), GeoAssets.clips(animIds))) {
+        if (h.bind(GeoAssets.geo(geoDe(e)), GeoAssets.clips(animsDe(e)))) {
             setupLayers(h);
             h.animator().listen((layer, clip, ev) -> onEvent(e, h, layer, clip, ev));
         }
@@ -153,7 +163,8 @@ public abstract class GeoEntityRenderer<T extends Entity & Animated> extends Ent
         s.offHand = ItemStack.EMPTY;
         if (e instanceof LivingEntity le) {
             s.bodyYaw = Mth.rotLerp(pt, le.yBodyRotO, le.yBodyRot);
-            boolean hurt = le.hurtTime > 0 || le.deathTime > 0;
+            // rojo al recibir daño y al morir; si tiene animación de morir (puede ser larga), solo el primer medio segundo
+            boolean hurt = le.hurtTime > 0 || le.deathTime > 0 && (le.deathTime < 10 || h.clip("death") == null);
             s.overlay = OverlayTexture.pack(OverlayTexture.u(0F), OverlayTexture.v(hurt));
             if (le.deathTime > 0 && h.clip("death") == null) {
                 float f = (le.deathTime + pt - 1F) / 20F * 1.6F;
@@ -242,6 +253,10 @@ public abstract class GeoEntityRenderer<T extends Entity & Animated> extends Ent
                 VB g = d.glow(s.glowTexture != null ? s.glowTexture : s.texture);
                 GeoRenderer.draw(geo, h.pose(), f, g, GeoRenderer.Pass.GLOW, 0xF000F0, s.overlay, s.tint);
             }
+            if (hasLuz(geo)) {
+                VB l = d.luz(s.glowTexture != null ? s.glowTexture : s.texture);
+                GeoRenderer.draw(geo, h.pose(), f, l, GeoRenderer.Pass.LUZ, 0xF000F0, s.overlay, s.tint);
+            }
         }
         if (!s.invisible) {
             com.axeliscore.vestir.client.VestuarioCliente.dibujarEnGeo(s.uuid, null, geo, f, ps, d, s.light, s.overlay);
@@ -260,6 +275,15 @@ public abstract class GeoEntityRenderer<T extends Entity & Animated> extends Ent
     protected static void atBone(GeoRenderer.Frame f, int bone, PoseStack ps) {
         ps.last().pose().set(f.world[bone]);
         ps.last().normal().set(f.normal[bone]);
+    }
+
+    private static boolean hasLuz(Geo geo) {
+        for (Geo.Bone b : geo.bones) {
+            if (b.luz > 0F && !b.cubes.isEmpty()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean hasGlow(Geo geo) {

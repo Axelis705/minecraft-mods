@@ -1,0 +1,28 @@
+{
+ "providers": [
+  {
+   "type": "space",
+   "advances": {
+    " ": 6
+   }
+  },
+  {
+   "type": "bitmap",
+   "file": "axelis_core:font/negra.png",
+   "height": 14,
+   "ascent": 10,
+   "chars": [
+    "ABCDEFGHIJKLMNOP",
+    "QRSTUVWXYZ012345",
+    "6789:.!\u00a1-?+/\u00b7\u00d7,'",
+    "()\u00bf\u00c1\u00c9\u00cd\u00d3\u00da\u00d1\u00dcabcdef",
+    "ghijklmnopqrstuv",
+    "wxyz\u00e1\u00e9\u00ed\u00f3\u00fa\u00f1\u00fc\u0000\u0000\u0000\u0000\u0000"
+   ]
+  },
+  {
+   "type": "reference",
+   "id": "minecraft:default"
+  }
+ ]
+}

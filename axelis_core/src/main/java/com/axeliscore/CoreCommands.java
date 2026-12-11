@@ -79,6 +79,19 @@ public final class CoreCommands {
                                 .executes(c -> effect(c, net.minecraft.commands.arguments.EntityArgument.getPlayers(c, "jugadores")))));
         var probar = Commands.literal("probar").requires(Plat::isOp)
                 .then(Commands.argument("animacion", StringArgumentType.word()).executes(CoreCommands::tryClip));
+        // emocion <nombre>: contento, feliz, alegre, serio, aburrido, curioso, apenado, preocupado, pensativo, triste, enojado, sorprendido,
+        // asustado, dormido, normal (a los personajes cercanos)
+        var emocion = Commands.literal("emocion").requires(Plat::isOp)
+                .then(Commands.argument("nombre", StringArgumentType.word()).executes(c -> {
+                    String emo = StringArgumentType.getString(c, "nombre");
+                    int n = 0;
+                    for (CoreMob m : near(c, 40)) {
+                        m.emocion(emo.equals("normal") ? "" : emo);
+                        n++;
+                    }
+                    AxelisCore.LOGGER.info("AXCORE_EMOCION {} personajes={}", emo, n);
+                    return n;
+                }));
         var ir = Commands.literal("ir").requires(Plat::isOp)
                 .then(Commands.argument("x", DoubleArgumentType.doubleArg())
                         .then(Commands.argument("y", DoubleArgumentType.doubleArg())
@@ -90,7 +103,7 @@ public final class CoreCommands {
                 .executes(c -> dataTest(c, c.getSource().getEntity() instanceof net.minecraft.server.level.ServerPlayer sp ? List.of(sp) : List.of()))
                 .then(Commands.argument("jugadores", net.minecraft.commands.arguments.EntityArgument.players())
                         .executes(c -> dataTest(c, net.minecraft.commands.arguments.EntityArgument.getPlayers(c, "jugadores"))));
-        d.register(Commands.literal("axeliscore").executes(CoreCommands::info).then(galeria).then(criaturas).then(probar).then(ir).then(efecto)
+        d.register(Commands.literal("axeliscore").executes(CoreCommands::info).then(galeria).then(criaturas).then(probar).then(emocion).then(ir).then(efecto)
                 .then(datos).then(com.axeliscore.combat.CombateComandos.nodo()).then(com.axeliscore.npc.NpcComandos.nodo())
                 .then(com.axeliscore.anim.mc.EstudioServidor.nodo()).then(vestir()).then(desvestir()).then(com.axeliscore.luz.Luces.nodo())
                 .then(Commands.literal("particulas").requires(Plat::isOp).then(Commands.argument("efecto", StringArgumentType.greedyString())
@@ -250,6 +263,11 @@ public final class CoreCommands {
                 case "aviso" -> com.axeliscore.fx.Fx.toast(p, new ItemStack(Items.TROPICAL_FISH), Component.literal("¡Pez nuevo!"),
                         Component.literal("Pez tropical · 31 cm"), 0x7FF0E0);
                 case "demo" -> com.axeliscore.ui.CoreScreens.open(p, AxelisCore.MODID + ":demo");
+                case "dialogo_axelis" -> com.axeliscore.ui.Dialogs.show(p, Component.translatable("axelis_core.persona.nilo"),
+                        com.axeliscore.plat.Ids.core("textures/entity/personaje/nilo.png"),
+                        Component.translatable("axelis_core.dialog.muestra"),
+                        List.of(Component.translatable("axelis_core.dialog.si"), Component.translatable("axelis_core.dialog.no")),
+                        com.axeliscore.ui.Dialogs.THEME_AXELIS, choice -> AxelisCore.LOGGER.info("AXCORE_DIALOGO respuesta={}", choice));
                 case "dialogo" -> com.axeliscore.ui.Dialogs.show(p, Component.translatable("axelis_core.persona.nilo"),
                         com.axeliscore.plat.Ids.core("textures/entity/persona/nilo.png"),
                         Component.translatable("axelis_core.dialog.muestra"),

@@ -1,0 +1,40 @@
+{
+ "capas": [
+  {
+   "particula": "nube",
+   "forma": "anillo",
+   "cuantas": 12,
+   "velocidad": 0.12,
+   "radio": 0.4,
+   "alto": 0.1
+  },
+  {
+   "particula": "destello",
+   "forma": "esfera",
+   "cuantas": 8,
+   "velocidad": 0.02,
+   "radio": 0.9,
+   "alto": 1.0,
+   "color": "#F2E6A0",
+   "tam": 0.4,
+   "vida": 12,
+   "hacia": "arriba"
+  },
+  {
+   "particula": "luz",
+   "forma": "espiral",
+   "cuantas": 18,
+   "velocidad": 0,
+   "color": "#FFFFFF",
+   "color2": "#F2E6A0",
+   "tam": 0.3,
+   "tam2": 0.06,
+   "vida": 14,
+   "brillo": 0.9,
+   "radio": 0.6,
+   "alto": 1.8,
+   "vueltas": 2,
+   "duracion": 6
+  }
+ ]
+}

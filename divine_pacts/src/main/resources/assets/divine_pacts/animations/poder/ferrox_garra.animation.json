@@ -1,0 +1,90 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.poder_ferrox_garra.aparecer": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.6,
+   "bones": {
+    "f0": {
+     "rotation": [
+      -34,
+      0,
+      0
+     ]
+    },
+    "p0": {
+     "rotation": [
+      16,
+      0,
+      0
+     ]
+    },
+    "f1": {
+     "rotation": [
+      -34,
+      0,
+      0
+     ]
+    },
+    "p1": {
+     "rotation": [
+      16,
+      0,
+      0
+     ]
+    },
+    "f2": {
+     "rotation": [
+      -34,
+      0,
+      0
+     ]
+    },
+    "p2": {
+     "rotation": [
+      16,
+      0,
+      0
+     ]
+    },
+    "garra": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.6": {
+       "vector": [
+        0,
+        0,
+        540
+       ],
+       "easing": "linear"
+      }
+     },
+     "scale": {
+      "0.0": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "0.08": {
+       "vector": [
+        1.5,
+        1.5,
+        1.5
+       ],
+       "easing": "easeOutBack"
+      },
+      "0.6": [
+       1.5,
+       1.5,
+       1.5
+      ]
+     }
+    }
+   }
+  }
+ }
+}

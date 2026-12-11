@@ -1,5 +1,6 @@
 package com.axeliscore.arma.client;
 
+import com.axeliscore.ui.Ui;
 import com.axeliscore.arma.ArmaDef;
 import com.axeliscore.arma.ArmaItem;
 import com.axeliscore.arma.Armas;
@@ -73,6 +74,8 @@ public final class ArmasCliente {
     /** (Core) Al arrancar el cliente. */
     public static void init() {
         com.axeliscore.fx.client.Hud.add(ArmasCliente::hud);
+        // un proyectil mío le pegó a alguien (lo avisa el servidor): la misma marca en la mira que con las balas
+        com.axeliscore.data.client.ClientData.listen("axelis_core:arma_marca", tag -> marcar(1, com.axeliscore.plat.Nbt.b(tag, "cabeza")));
         //#if MC >= 26.1
         //$$ net.minecraftforge.event.TickEvent.ClientTickEvent.Post.BUS.addListener(e -> tick());
         //$$ net.minecraftforge.client.event.ComputeFovModifierEvent.BUS.addListener(ArmasCliente::fov);
@@ -117,6 +120,25 @@ public final class ArmasCliente {
     }
 
     /** El arma en la mano del jugador propio (null si no trae). */
+    /** Cuántas veces he acertado desde que abrí el juego (para las pruebas). */
+    public static int aciertos;
+
+    /** Le pegué a alguien (con balas, o con un proyectil que avisa el servidor): la marca en la mira, el "¡tac!" y, con el estilo, un golpecito de cámara. */
+    static void marcar(int pego, boolean cabeza) {
+        ArmaDef d = enMano();
+        LocalPlayer p = Minecraft.getInstance().player;
+        if (d == null || p == null) {
+            return;
+        }
+        marca = 6;
+        marcaCabeza = cabeza;
+        aciertos++;
+        if (com.axeliscore.AxelisCore.esAxelis(d.id.getNamespace())) {
+            com.axeliscore.fx.client.FxClient.fx(com.axeliscore.fx.Fx.SHAKE, 0, cabeza ? 0.22F : 0.12F, 4);
+        }
+        sonido(p.getEyePosition(), d.sonidoImpacto, 0.55F + Math.min(0.35F, pego * 0.05F), cabeza ? 1.3F : 0.95F + p.getRandom().nextFloat() * 0.1F);
+    }
+
     public static ArmaDef enMano() {
         LocalPlayer p = Minecraft.getInstance().player;
         if (p == null) {
@@ -357,9 +379,7 @@ public final class ArmasCliente {
         }
         // le pegaste: la marca en la cruz y el "¡tac!" (uno solo aunque peguen varios perdigones)
         if (pego > 0) {
-            marca = 6;
-            marcaCabeza = cabeza;
-            sonido(ojo, d.sonidoImpacto, 0.55F + Math.min(0.35F, pego * 0.05F), cabeza ? 1.3F : 0.95F + p.getRandom().nextFloat() * 0.1F);
+            marcar(pego, cabeza);
         }
     }
 
@@ -486,6 +506,18 @@ public final class ArmasCliente {
         float pt = pt();
         float ap = apuntaO + (apunta - apuntaO) * pt;
         int cx = w / 2, cy = h / 2;
+        if (com.axeliscore.AxelisCore.esAxelis(d.id.getNamespace())) {
+            // las armas de los mods con el estilo Axelis: mira, marca al pegar, balas y recarga con sus pinceles
+            if (d.miraTelescopica && ap > 0.85F) {
+                miraTelescopica(g, w, h);
+            } else {
+                miraAxelis(g, w, h, Mth.lerp(ap, d.dispersion, d.dispersionApuntando), abiertaO + (abierta - abiertaO) * pt, ap,
+                        marca > 0 ? (marca - pt) / 6F : 0F, marcaCabeza);
+            }
+            municionAxelis(g, w, h, new ItemStack(mc.player.getMainHandItem().getItem()).getHoverName().getString(), balas(d), cargador(d),
+                    recarga(pt));
+            return;
+        }
         if (d.miraTelescopica && ap > 0.85F) {
             miraTelescopica(g, w, h);
         } else if (ap < 0.9F || !d.miraTelescopica) {
@@ -546,6 +578,92 @@ public final class ArmasCliente {
         } else if (bal == 0) {
             g.drawCenteredString(mc.font, net.minecraft.network.chat.Component.translatable("axelis_core.arma.vacia").getString(), cx, cy + 20,
                     0xFFFF6060);
+        }
+    }
+
+    /**
+     * La mira del estilo Axelis: cuatro rayitas con contorno que se abren con la dispersión y un diamante hueco al centro; al pegar,
+     * cuatro rayitas en diagonal (doradas y con un diamante lleno si fue en la cabeza).
+     */
+    public static void miraAxelis(G g, int w, int h, float dispersion, float abierta, float apuntando, float marca, boolean cabeza) {
+        int cx = w / 2, cy = h / 2;
+        float a = 1 - apuntando * 0.6F;
+        int gap = (int) (4 + dispersion * 2.2F + abierta * 7);
+        int col = Ui.alpha(com.axeliscore.ui.Axelis.BLANCO, a), sombra = Ui.alpha(com.axeliscore.ui.Axelis.NEGRO, 0.6F * a);
+        int largo = 4;
+        barra(g, cx - gap - largo, cy, cx - gap, cy + 1, col, sombra);
+        barra(g, cx + gap + 1, cy, cx + gap + 1 + largo, cy + 1, col, sombra);
+        barra(g, cx, cy - gap - largo, cx + 1, cy - gap, col, sombra);
+        barra(g, cx, cy + gap + 1, cx + 1, cy + gap + 1 + largo, col, sombra);
+        com.axeliscore.ui.Axelis.diamanteHueco(g, cx, cy, 1, com.axeliscore.ui.Axelis.BLANCO, a);
+        if (marca > 0) {
+            float m = Mth.clamp(marca, 0, 1);
+            float am = Mth.clamp(m * 1.4F, 0, 1);
+            int cm = Ui.alpha(cabeza ? com.axeliscore.ui.Axelis.ORO : com.axeliscore.ui.Axelis.BLANCO, am);
+            int sm = Ui.alpha(com.axeliscore.ui.Axelis.NEGRO, 0.6F * am);
+            int r0 = 4 + (int) ((1 - m) * 3);
+            for (int k = 0; k < 4; k++) {
+                int sx = (k & 1) == 0 ? -1 : 1, sy = k < 2 ? -1 : 1;
+                for (int s = 0; s < 4; s++) {
+                    int px = cx + sx * (r0 + s), py = cy + sy * (r0 + s);
+                    g.fill(px + 1, py + 1, px + 2, py + 2, sm);
+                    g.fill(px, py, px + 1, py + 1, cm);
+                }
+            }
+            if (cabeza) {
+                com.axeliscore.ui.Axelis.diamante(g, cx, cy, 2, com.axeliscore.ui.Axelis.ORO, am);
+            }
+        }
+    }
+
+    /**
+     * Las balas del estilo Axelis (abajo a la derecha): ficha de cristal con el nombre del arma en etiqueta, las balas en letra Negra
+     * (doradas si quedan pocas, rojas si no hay) y un diamante por bala (una línea por tramos si el cargador es grande). Debajo de la
+     * mira, la recarga: una línea con un diamante que la recorre. {@code recarga}: 0..1, o negativo si no está recargando.
+     */
+    public static void municionAxelis(G g, int w, int h, String nombre, int bal, int cap, float recarga) {
+        // el panel se ensancha para que quepa el nombre entero (hasta un tope); "pocas balas" solo cuenta en cargadores de 4 o más
+        int gw = Math.max(118, Math.min(176, com.axeliscore.ui.Axelis.anchoEtiqueta(nombre, 2) + 18)), gh = 30, gx = w - gw - 12, gy = h - gh - 14;
+        com.axeliscore.ui.Axelis.panel(g, gx, gy, gw, gh, 0, 1F, 0.67F);
+        com.axeliscore.ui.Axelis.etiqueta(g, nombre, gx + 8, gy + 6, com.axeliscore.ui.Axelis.GRIS);
+        int cn = bal == 0 ? com.axeliscore.ui.Axelis.ROJO_CLARO : cap >= 4 && bal <= cap / 4 ? com.axeliscore.ui.Axelis.ORO
+                : com.axeliscore.ui.Axelis.BLANCO;
+        int fin = com.axeliscore.ui.Axelis.negra(g, String.valueOf(bal), gx + 8, gy + 16, cn);
+        com.axeliscore.ui.Axelis.texto(g, "/" + cap, fin + 3, gy + 19, com.axeliscore.ui.Axelis.TENUE);
+        int x1 = gx + gw - 9, sitio = x1 - (fin + 3 + com.axeliscore.ui.Axelis.ancho("/" + cap) + 8);
+        if (cap <= 12 && cap * 9 <= sitio) {
+            for (int i = 0; i < cap; i++) {
+                int dx = x1 - 3 - i * 9;
+                if (i < bal) {
+                    com.axeliscore.ui.Axelis.diamante(g, dx, gy + 21, 3, com.axeliscore.ui.Axelis.ORO, 1F);
+                } else {
+                    com.axeliscore.ui.Axelis.diamanteHueco(g, dx, gy + 21, 3, com.axeliscore.ui.Axelis.TENUE, 1F);
+                }
+            }
+        } else {
+            // cargador grande: una línea por tramos (cada tramo, una bala) hasta donde quepa
+            int n = Math.min(cap, Math.max(1, sitio / 3));
+            float porTramo = cap / (float) n;
+            for (int i = 0; i < n; i++) {
+                int bx = x1 - (i + 1) * 3;
+                g.fill(bx, gy + 18, bx + 2, gy + 24, i * porTramo < bal ? com.axeliscore.ui.Axelis.ORO : Ui.alpha(com.axeliscore.ui.Axelis.BLANCO, 0.22F));
+            }
+        }
+        int cx = w / 2, cy = h / 2;
+        if (recarga >= 0) {
+            int bw = 56, x0 = cx - bw / 2, px = x0 + Math.round(bw * Math.min(1F, recarga));
+            g.fill(x0 - 1, cy + 19, x0 + bw + 1, cy + 22, Ui.alpha(com.axeliscore.ui.Axelis.NEGRO, 0.6F));
+            g.fill(x0, cy + 20, x0 + bw, cy + 21, Ui.alpha(com.axeliscore.ui.Axelis.BLANCO, 0.3F));
+            g.fill(x0, cy + 20, px, cy + 21, com.axeliscore.ui.Axelis.ORO);
+            com.axeliscore.ui.Axelis.diamante(g, px, cy + 20, 2, com.axeliscore.ui.Axelis.ORO, 1F);
+            com.axeliscore.ui.Axelis.etiquetaContorno(g, net.minecraft.network.chat.Component.translatable("axelis_core.arma.recargando")
+                    .getString(), cx - com.axeliscore.ui.Axelis.anchoEtiqueta(net.minecraft.network.chat.Component
+                    .translatable("axelis_core.arma.recargando").getString(), 1) / 2, cy + 27, com.axeliscore.ui.Axelis.BLANCO, 1, 1F);
+        } else if (bal == 0) {
+            String t = net.minecraft.network.chat.Component.translatable("axelis_core.arma.vacia").getString();
+            float late = 0.6F + 0.4F * (float) Math.abs(Math.sin(com.axeliscore.plat.Reloj.ms() / 260.0));
+            com.axeliscore.ui.Axelis.etiquetaContorno(g, t, cx - com.axeliscore.ui.Axelis.anchoEtiqueta(t, 1) / 2, cy + 20,
+                    com.axeliscore.ui.Axelis.ROJO_CLARO, 1, late);
         }
     }
 

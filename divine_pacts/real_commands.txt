@@ -1,0 +1,4 @@
+axeliscore
+divine_pacts
+#expect PRUEBA_DIVINE_PACTS_OK Axelis Core
+#expect usuarios=[divine_pacts]

@@ -28,6 +28,10 @@ public class PersonaRenderer<T extends Persona> extends GeoEntityRenderer<T> {
     }
 
     private final Function<T, ResourceLocation> skin;
+    /** Modelo propio por personaje (null o que devuelva null = la forma de jugador de siempre). */
+    private Function<T, ResourceLocation> modelo;
+    /** Las animaciones de los personajes con modelo propio (mismo esqueleto, con respiración, pelo y bufanda que cuelgan). */
+    public static final ResourceLocation[] ANIMS_PERSONAJE = {Ids.core("animations/personaje.animation.json")};
 
     /** Con las pieles de muestra del Core (según la variante). */
     public PersonaRenderer(EntityRendererProvider.Context ctx) {
@@ -38,6 +42,33 @@ public class PersonaRenderer<T extends Persona> extends GeoEntityRenderer<T> {
     public PersonaRenderer(EntityRendererProvider.Context ctx, Function<T, ResourceLocation> skin) {
         super(ctx, Ids.core("geo/persona.geo.json"), 0.5F, Ids.core("animations/persona.animation.json"));
         this.skin = skin;
+    }
+
+    /**
+     * Para personajes con MODELO PROPIO (los del Core 2.0, hechos con herramientas/personaje.py): la función da el modelo de cada
+     * uno ({@code mod:geo/personaje_nombre.geo.json}) o null para la forma de jugador. Su textura la sigue dando {@code skin}.
+     */
+    public PersonaRenderer<T> conModelo(Function<T, ResourceLocation> modelo) {
+        this.modelo = modelo;
+        return this;
+    }
+
+    /** Fábrica para registrar un personaje con modelo propio: {@code PersonaRenderer.personaje("mimod", "herrera")}. */
+    public static <T extends Persona> EntityRendererProvider<T> personaje(String modid, String nombre) {
+        ResourceLocation geo = Ids.rl(modid, "geo/personaje_" + nombre + ".geo.json");
+        ResourceLocation tex = Ids.rl(modid, "textures/entity/personaje/" + nombre + ".png");
+        return ctx -> new PersonaRenderer<T>(ctx, e -> tex).conModelo(e -> geo);
+    }
+
+    @Override
+    protected ResourceLocation geoDe(T e) {
+        ResourceLocation m = modelo == null ? null : modelo.apply(e);
+        return m != null ? m : super.geoDe(e);
+    }
+
+    @Override
+    protected ResourceLocation[] animsDe(T e) {
+        return modelo != null && modelo.apply(e) != null ? ANIMS_PERSONAJE : super.animsDe(e);
     }
 
     /** Fábrica para registrar un personaje con una sola piel. */

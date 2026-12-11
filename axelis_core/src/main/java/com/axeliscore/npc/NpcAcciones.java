@@ -36,6 +36,7 @@ public final class NpcAcciones {
             Mision m = Misiones.porId(Nbt.s(d, "mision"));
             if (n != null && m != null && m.npc.equals(n.defId()) && Misiones.aceptar(p, m.id)) {
                 n.playAction("nod");
+                n.emocion("contento", 80);
             }
         });
         Actions.on(ENTREGAR, (p, d) -> {
@@ -44,8 +45,10 @@ public final class NpcAcciones {
             if (n != null && m != null && m.npc.equals(n.defId())) {
                 if (Misiones.entregar(p, m.id)) {
                     n.playAction("cheer");
+                    n.emocion("alegre", 100);
                 } else {
                     n.playAction("shake_head");
+                    n.emocion("pensativo", 50);
                 }
             }
         });
@@ -57,6 +60,7 @@ public final class NpcAcciones {
             }
             int hechas = def.tienda.usar(p, def.id, Nbt.i(d, "oferta"), Math.max(1, Math.min(64, Nbt.i(d, "veces"))));
             n.playAction(hechas > 0 ? "nod" : "shake_head");
+            n.emocion(hechas > 0 ? "contento" : "preocupado", 60);
         });
         Actions.on(SEGUIR, (p, d) -> Misiones.seguir(p, Nbt.s(d, "mision")));
         Actions.on(ABANDONAR, (p, d) -> Misiones.abandonar(p, Nbt.s(d, "mision")));

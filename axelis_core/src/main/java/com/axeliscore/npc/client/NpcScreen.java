@@ -1,5 +1,6 @@
 package com.axeliscore.npc.client;
 
+import com.axeliscore.ui.Axelis;
 import com.axeliscore.data.client.ClientData;
 import com.axeliscore.npc.Mision;
 import com.axeliscore.npc.Misiones;
@@ -57,6 +58,11 @@ public class NpcScreen extends UiScreen {
         this.def = def;
         this.ent = ent;
         this.saludo = saludo;
+        if (theme.axelis) {
+            // estilo Axelis: la cabecera lleva el retrato, el nombre en letra Negra, la amistad y las monedas
+            cabecera = 54;
+            tituloEnCabecera = false;
+        }
         List<Integer> l = new ArrayList<>(List.of(HABLAR, MISIONES));
         if (def != null && def.tienda() != null) {
             l.add(TIENDA);
@@ -182,7 +188,11 @@ public class NpcScreen extends UiScreen {
         ListView<Mision> lv = add(new ListView<>(x, y, lw, ph - 80 - 10, 18, (g, m, rx, ry, rw, rh, sel, hov, th) -> {
             Misiones.Estado e = NpcCliente.estado(m);
             String mk = marcaDe(e);
-            g.drawString(Ui.font(), mk, rx + 1, ry + 5, colorDe(e, th), false);
+            if (th.axelis && (e == Misiones.Estado.HECHA || e == Misiones.Estado.BLOQUEADA)) {
+                Axelis.icono(g, rx - 1, ry + 4, e == Misiones.Estado.HECHA ? Axelis.Icono.PALOMITA : Axelis.Icono.CANDADO, 0.7F);
+            } else {
+                g.drawString(Ui.font(), mk, rx + 1, ry + 5, colorDe(e, th), false);
+            }
             String n = e == Misiones.Estado.BLOQUEADA ? "???" : m.titulo().getString();
             g.drawString(Ui.font(), Ui.fit(n, rw - 14), rx + 12, ry + 5, e == Misiones.Estado.HECHA || e == Misiones.Estado.BLOQUEADA ? th.textDim
                     : sel ? th.title : th.text, false);
@@ -252,7 +262,7 @@ public class NpcScreen extends UiScreen {
         g.drawString(f, Ui.fit(m.titulo().getString(), w - 50), x, y, colorRareza(m.rareza(), theme), !claro(theme));
         String tipo = m.esDiaria() ? Component.translatable("axelis_core.mision.diaria").getString() : "";
         if (!tipo.isEmpty()) {
-            g.drawString(f, tipo, x + w - f.width(tipo), y, theme.accent2, false);
+            g.drawString(f, tipo, x + w - Ui.ancho(tipo), y, theme.accent2, false);
         }
         int yy = Ui.text(g, m.descripcion().getString(), x, y + 12, w, theme.text, 9) + 3;
         int[] prog = NpcCliente.progreso(m.id);
@@ -263,10 +273,16 @@ public class NpcScreen extends UiScreen {
             int v = i < prog.length ? prog[i] : 0;
             boolean hecho = activa && v >= o.cantidad;
             String cuenta = o.cantidad > 1 ? (activa ? v + "/" : "") + o.cantidad : "";
-            String s = (hecho ? "✔ " : "• ") + o.descripcion().getString();
-            g.drawString(f, Ui.fit(s, w - f.width(cuenta) - 6), x, yy, hecho ? theme.good : theme.text, false);
+            String s = (theme.axelis ? "" : hecho ? "✔ " : "• ") + o.descripcion().getString();
+            int sangria = theme.axelis ? 10 : 0;
+            if (theme.axelis && hecho) {
+                Axelis.icono(g, x - 1, yy - 1, Axelis.Icono.PALOMITA, 1F);
+            } else if (theme.axelis) {
+                Axelis.diamanteHueco(g, x + 3, yy + 3, 1, Axelis.GRIS, 1F);
+            }
+            g.drawString(f, Ui.fit(s, w - Ui.ancho(cuenta) - 6 - sangria), x + sangria, yy, hecho ? theme.good : theme.text, false);
             if (!cuenta.isEmpty()) {
-                g.drawString(f, cuenta, x + w - f.width(cuenta), yy, hecho ? theme.good : theme.textDim, false);
+                g.drawString(f, cuenta, x + w - Ui.ancho(cuenta), yy, hecho ? theme.good : theme.textDim, false);
             }
             yy += 10;
         }
@@ -275,7 +291,7 @@ public class NpcScreen extends UiScreen {
         if (!pr.isEmpty()) {
             int py2 = y + alto - 20;
             g.drawString(f, Component.translatable("axelis_core.mision.premios").getString(), x, py2 + 5, theme.textDim, false);
-            int ix = x + f.width(Component.translatable("axelis_core.mision.premios").getString()) + 4;
+            int ix = x + Ui.ancho(Component.translatable("axelis_core.mision.premios").getString()) + 4;
             for (Mision.Premio p : pr) {
                 ItemStack st = p.icono();
                 Ui.inset(g, ix, py2, 20, 20, theme);
@@ -308,7 +324,7 @@ public class NpcScreen extends UiScreen {
         }
         var f = Ui.font();
         int py2 = y + alto - 20;
-        int ix = x + f.width(Component.translatable("axelis_core.mision.premios").getString()) + 4;
+        int ix = x + Ui.ancho(Component.translatable("axelis_core.mision.premios").getString()) + 4;
         for (Mision.Premio p : m.premios()) {
             if (mx >= ix && mx < ix + 20 && my >= py2 && my < py2 + 20) {
                 return new InfoCard(p.texto()).icon(p.icono());
@@ -366,6 +382,7 @@ public class NpcScreen extends UiScreen {
                     ClientData.send(NpcAcciones.TIENDA, d);
                 }));
                 b.enabled = puede(t, oferta, 1);
+                b.principal = k == 0;
             }
         }
     }
@@ -398,12 +415,15 @@ public class NpcScreen extends UiScreen {
         int ex = rx + rw - 20;
         ItemStack mon = t.iconoMoneda(1);
         g.renderItem(mon, ex, ry + 3);
-        g.drawString(f, pr, ex - f.width(pr) - 2, ry + 7, o.vende ? th.accent : th.good, false);
-        String extra = bloqueada ? "✗ " + def.nombreNivel(o.nivel).getString() : o.limitada() ? Component.translatable(
+        g.drawString(f, pr, ex - Ui.ancho(pr) - 2, ry + 7, o.vende ? th.accent : th.good, false);
+        String extra = bloqueada ? (th.axelis ? "" : "✗ ") + def.nombreNivel(o.nivel).getString() : o.limitada() ? Component.translatable(
                 "axelis_core.tienda.quedan", quedan).getString() : "";
         if (!extra.isEmpty()) {
-            int w = f.width(extra);
-            g.drawString(f, extra, ex - f.width(pr) - 10 - w, ry + 7, quedan < 1 || bloqueada ? th.bad : th.textDim, false);
+            int w = Ui.ancho(extra);
+            if (th.axelis && bloqueada) {
+                Axelis.icono(g, ex - Ui.ancho(pr) - 10 - w - 12, ry + 6, Axelis.Icono.CANDADO, 1F);
+            }
+            g.drawString(f, extra, ex - Ui.ancho(pr) - 10 - w, ry + 7, quedan < 1 || bloqueada ? th.bad : th.textDim, false);
         }
     }
 
@@ -424,12 +444,77 @@ public class NpcScreen extends UiScreen {
             rehacer();
         }
         var f = Ui.font();
+        if (theme.axelis) {
+            cabeceraAxelis(g);
+        } else {
+            cabeceraClasica(g);
+        }
+        int x = px + 12, y = py + 80, iw = pw - 24;
+        switch (tab) {
+            case MISIONES -> {
+                if (def.misiones().isEmpty()) {
+                    Ui.text(g, Component.translatable("axelis_core.npc.sin_misiones").getString(), x, y + 4, iw, theme.textDim, 10);
+                } else {
+                    detalleMision(g, x + 132, y, iw - 132);
+                }
+            }
+            case TIENDA -> {
+            }
+            case AMISTAD -> amistad(g, x, y, iw);
+            default -> hablar(g, x, y, iw);
+        }
+    }
+
+    /** Puntos de amistad: {fracción hacia el siguiente nivel, texto "34/60"}. */
+    private Object[] amistadAhora() {
+        int pts = NpcCliente.puntos(def.id);
+        int lv = def.nivelDe(pts);
+        float frac = 1F;
+        String txt = pts + "";
+        if (lv + 1 < def.niveles()) {
+            int desde = def.umbral(lv), hasta = def.umbral(lv + 1);
+            frac = (pts - desde) / (float) Math.max(1, hasta - desde);
+            txt = pts + "/" + hasta;
+        }
+        if (mostrado < 0) {
+            mostrado = frac;
+        }
+        mostrado += (frac - mostrado) * 0.1F;
+        return new Object[] {lv, txt};
+    }
+
+    /**
+     * Cabecera con el estilo Axelis: retrato con su gema, el nombre en letra Negra, debajo la amistad (corazón, nivel, barra y puntos)
+     * y a la derecha las monedas en Negra.
+     */
+    private void cabeceraAxelis(G g) {
+        ResourceLocation skin = NpcCliente.piel(def);
+        int rx = px + 11, ry = py + 11;
+        Ui.retrato(g, skin, rx, ry, 32, false);
+        Axelis.marco(g, rx - 1, ry - 1, 34, 34, Ui.alpha(Axelis.BLANCO, 0.55F));
+        Axelis.diamante(g, rx + 32, ry + 32, 2, Axelis.ROSA, 1F);
+        Axelis.negra(g, def.nombre().getString(), rx + 42, ry + 3, theme.title);
+        Object[] am = amistadAhora();
+        Axelis.icono(g, rx + 42, ry + 19, Axelis.Icono.CORAZON, 1F);
+        int fin = Axelis.etiqueta(g, def.nombreNivel((Integer) am[0]).getString(), rx + 55, ry + 20, Axelis.ROSA, 1);
+        Axelis.barra(g, fin + 8, ry + 22, 44, 3, mostrado, Axelis.ROSA);
+        Axelis.texto(g, (String) am[1], fin + 57, ry + 20, Axelis.TENUE);
+        if (def.tienda() != null) {
+            String s = String.valueOf(NpcCliente.contar(def.tienda().moneda()));
+            int ex = px + pw - 29;
+            g.renderItem(def.tienda().iconoMoneda(1), ex, ry);
+            Axelis.negraDer(g, s, ex - 3, ry + 3, theme.title);
+            Axelis.etiquetaDer(g, def.tienda().iconoMoneda(1).getHoverName().getString(), px + pw - 12, ry + 20, Axelis.TENUE);
+        }
+    }
+
+    private void cabeceraClasica(G g) {
+        var f = Ui.font();
         // retrato y amistad
         ResourceLocation skin = NpcCliente.piel(def);
         int rx = px + 12, ry = py + 20;
         Ui.inset(g, rx - 1, ry - 1, 34, 34, theme);
-        g.blit(skin, rx, ry, 32, 32, 8, 8, 8, 8, 64, 64);
-        g.blit(skin, rx, ry, 32, 32, 40, 8, 8, 8, 64, 64);
+        Ui.retrato(g, skin, rx, ry, 32, false);
         int pts = NpcCliente.puntos(def.id);
         int lv = def.nivelDe(pts);
         g.drawString(f, "♥ " + def.nombreNivel(lv).getString(), rx + 40, ry + 4, 0xFFFF7AB8, true);
@@ -452,21 +537,7 @@ public class NpcScreen extends UiScreen {
             String s = String.valueOf(n);
             int ex = px + pw - 30;
             g.renderItem(def.tienda().iconoMoneda(1), ex, ry + 6);
-            Ui.textoGrabado(g, s, ex - f.width(s) - 3, ry + 10, theme.title);
-        }
-        int x = px + 12, y = py + 80, iw = pw - 24;
-        switch (tab) {
-            case MISIONES -> {
-                if (def.misiones().isEmpty()) {
-                    Ui.text(g, Component.translatable("axelis_core.npc.sin_misiones").getString(), x, y + 4, iw, theme.textDim, 10);
-                } else {
-                    detalleMision(g, x + 132, y, iw - 132);
-                }
-            }
-            case TIENDA -> {
-            }
-            case AMISTAD -> amistad(g, x, y, iw);
-            default -> hablar(g, x, y, iw);
+            Ui.textoGrabado(g, s, ex - Ui.ancho(s) - 3, ry + 10, theme.title);
         }
     }
 
@@ -474,11 +545,16 @@ public class NpcScreen extends UiScreen {
         String s = Component.translatable(saludo.isEmpty() ? "axelis_core.npc.hola" : saludo, Minecraft.getInstance().player.getName())
                 .getString();
         int alto = Math.max(40, Ui.wrap(s, w - 20).size() * 10 + 16);
-        Ui.round(g, x, y, w, alto, Ui.alpha(0xFFFFFFFF, 0.88F));
+        if (theme.axelis) {
+            Axelis.hueco(g, x, y, w, alto, 1F);
+            Axelis.diamante(g, x, y + 12, 2, theme.accent, 1F);
+        } else {
+            Ui.round(g, x, y, w, alto, Ui.alpha(0xFFFFFFFF, 0.88F));
+        }
         // el texto aparece letra por letra
         int letras = (int) (openTime() * 60);
         String vis = s.substring(0, Math.min(s.length(), letras));
-        Ui.text(g, vis, x + 10, y + 8, w - 20, 0xFF2A2018, 10);
+        Ui.text(g, vis, x + 10, y + 8, w - 20, theme.axelis ? theme.text : 0xFF2A2018, 10);
         int m = NpcCliente.marca(def);
         if (m > 0) {
             String aviso = Component.translatable(m == 2 ? "axelis_core.npc.tiene_lista" : "axelis_core.npc.tiene_mision").getString();
@@ -497,9 +573,14 @@ public class NpcScreen extends UiScreen {
             if (i == lv) {
                 g.fill(x + 1, yy + 1, x + w - 1, yy + 13, Ui.alpha(0xFFFF7AB8, 0.25F));
             }
-            g.drawString(f, (llego ? "♥ " : "♡ ") + def.nombreNivel(i).getString(), x + 4, yy + 3, llego ? 0xFFFF7AB8 : theme.textDim, false);
+            if (theme.axelis) {
+                Axelis.icono(g, x + 3, yy + 2, Axelis.Icono.CORAZON, llego ? 1F : 0.3F);
+                g.drawString(f, def.nombreNivel(i).getString(), x + 16, yy + 3, llego ? Axelis.ROSA : theme.textDim, false);
+            } else {
+                g.drawString(f, (llego ? "♥ " : "♡ ") + def.nombreNivel(i).getString(), x + 4, yy + 3, llego ? 0xFFFF7AB8 : theme.textDim, false);
+            }
             String pt = def.umbral(i) + " " + Component.translatable("axelis_core.npc.puntos").getString();
-            g.drawString(f, pt, x + w - f.width(pt) - 4, yy + 3, theme.textDim, false);
+            g.drawString(f, pt, x + w - Ui.ancho(pt) - 4, yy + 3, theme.textDim, false);
             if (def.tieneRegalo(i)) {
                 String r = Component.translatable(llego ? "axelis_core.npc.regalo_dado" : "axelis_core.npc.regalo").getString();
                 g.drawString(f, r, x + w / 2, yy + 3, llego ? theme.good : theme.accent, false);

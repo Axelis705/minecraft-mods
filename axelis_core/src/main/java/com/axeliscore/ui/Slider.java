@@ -42,9 +42,28 @@ public class Slider extends Widget {
         if (shown < 0) {
             shown = frac();
         }
-        g.drawString(Ui.font(), label, x, y, t.text, false);
         String v = fmt != null ? fmt.apply(value) : String.valueOf(value);
-        g.drawString(Ui.font(), v, x + w - Ui.font().width(v), y, t.accent, true);
+        if (t.axelis) {
+            // estilo Axelis: una raya fina que se llena de dorado y el diamante como perilla
+            Axelis.texto(g, label, x, y, enabled ? t.text : t.textDim);
+            Axelis.textoDer(g, v, x + w, y, t.accent);
+            int ry = y + 15;
+            shown += (frac() - shown) * 0.4F;
+            int n = Math.round((w - 1) * shown);
+            g.fill(x, ry, x + w, ry + 2, Ui.alpha(Axelis.BLANCO, 0.14F));
+            g.fill(x, ry, x + n, ry + 2, t.accent);
+            if (step > 0 && (max - min) / step <= 12) {
+                int pasos = Math.round((max - min) / step);
+                for (int i = 0; i <= pasos; i++) {
+                    int px2 = x + (w - 1) * i / pasos;
+                    g.fill(px2, ry + 4, px2 + 1, ry + 5, Ui.alpha(Axelis.BLANCO, 0.35F));
+                }
+            }
+            Axelis.diamante(g, x + n, ry + 1, 3, Ui.mix(t.accent, 0xFFFFFFFF, 0.25F * hover), 1F);
+            return;
+        }
+        g.drawString(Ui.font(), label, x, y, t.text, false);
+        g.drawString(Ui.font(), v, x + w - Ui.ancho(v), y, t.accent, true);
         int ty = y + 13;
         Ui.inset(g, x, ty, w, 6, t);
         shown += (frac() - shown) * 0.4F;

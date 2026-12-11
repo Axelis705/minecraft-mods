@@ -64,7 +64,42 @@ public final class Combate {
 
     /** Daño de un ataque (con los estados del que lo recibe, como marcado, ya contados por el Core). Devuelve true si le hizo daño. */
     public static boolean danar(LivingEntity e, DamageSource src, float cantidad) {
+        if (e instanceof Player p && src.getEntity() instanceof Jefe j && j.proporcional() != null && !e.level().isClientSide()) {
+            return proporcional(p, src, cantidad, j.proporcional());
+        }
         return Plat.hurt(e, src, cantidad);
+    }
+
+    /**
+     * El golpe de un jefe con daño proporcional ({@link Proporcional}): primero el golpe normal (sonido, empujón, escudo, armadura) y,
+     * si con eso el jugador perdió menos de lo que marca la regla para su vida y su equipo, se le quita lo que falta.
+     */
+    private static boolean proporcional(Player p, DamageSource src, float base, Proporcional r) {
+        float antes = p.getHealth() + p.getAbsorptionAmount();
+        float piso = Math.max(p.getMaxHealth(), antes)
+                * r.parte(base, p.getArmorValue(), (float) p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR_TOUGHNESS));
+        if (!Plat.hurt(p, src, base) || !p.isAlive()) {
+            return false; // no entró (escudo, invulnerable, otro mod lo canceló) o ya lo mató
+        }
+        float falta = piso - (antes - (p.getHealth() + p.getAbsorptionAmount()));
+        if (falta <= 0.01F) {
+            return true;
+        }
+        // lo que falta: primero los corazones dorados, luego la vida
+        float dorados = p.getAbsorptionAmount(), usa = Math.min(dorados, falta);
+        if (usa > 0) {
+            p.setAbsorptionAmount(dorados - usa);
+            falta -= usa;
+        }
+        if (falta >= p.getHealth()) {
+            // lo mata: con un golpe de verdad, para que salgan el tótem, el mensaje de muerte y lo demás
+            p.setHealth(0.5F);
+            Plat.sinInvulnerable(p);
+            Plat.hurt(p, src, 1.0e9F);
+        } else if (falta > 0) {
+            p.setHealth(p.getHealth() - falta);
+        }
+        return true;
     }
 
     /** Empuja desde un punto (horizontal {@code fuerza}, hacia arriba {@code arriba}). */
@@ -75,22 +110,38 @@ public final class Combate {
         Plat.push(e, d.x * fuerza * k, arriba * k, d.z * fuerza * k);
     }
 
-    /** La altura del suelo bajo un punto (busca de 3 bloques arriba a 8 abajo); si no hay, la del punto. */
+    /**
+     * La altura del suelo en un punto. Si el punto está libre, es lo primero sólido hacia abajo (hasta 8 bloques): un techo bajo o
+     * la copa de un árbol encima NO cuentan. Si el punto quedó dentro del terreno (una cuesta), sube hasta 3 bloques a la superficie.
+     * Si no encuentra nada, la altura del punto.
+     */
     public static double suelo(Level l, Vec3 p) {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-        int bx = (int) Math.floor(p.x), bz = (int) Math.floor(p.z), by = (int) Math.floor(p.y);
-        for (int y = by + 3; y >= by - 8; y--) {
-            m.set(bx, y, bz);
-            BlockState st = l.getBlockState(m);
-            var shape = st.getCollisionShape(l, m);
-            if (!shape.isEmpty()) {
-                double top = y + shape.max(Direction.Axis.Y);
-                if (top <= p.y + 3.01) {
-                    return top;
+        int bx = (int) Math.floor(p.x), bz = (int) Math.floor(p.z), by = (int) Math.floor(p.y + 1.0E-4);
+        if (tope(l, m.set(bx, by, bz)) <= p.y - by + 0.01) {
+            // libre: hacia abajo hasta pisar algo
+            for (int y = by; y >= by - 8; y--) {
+                double t = tope(l, m.set(bx, y, bz));
+                if (t > 0) {
+                    return y + t;
                 }
+            }
+            return p.y;
+        }
+        // dentro del terreno: hacia arriba hasta salir
+        for (int y = by; y <= by + 3; y++) {
+            double t = tope(l, m.set(bx, y, bz));
+            if (tope(l, m.set(bx, y + 1, bz)) <= 0) {
+                return y + t;
             }
         }
         return p.y;
+    }
+
+    /** Hasta dónde llega (0 a 1) lo sólido de un bloque; 0 si se puede atravesar (aire, pasto, agua). */
+    private static double tope(Level l, BlockPos pos) {
+        var shape = l.getBlockState(pos).getCollisionShape(l, pos);
+        return shape.isEmpty() ? 0 : shape.max(Direction.Axis.Y);
     }
 
     /** El punto sobre el suelo. */
@@ -113,7 +164,8 @@ public final class Combate {
 
     /**
      * Partículas por nombre: "explosion", "flame", "soul", "snow", "crit", "magic", "smoke", "cloud", "spark", "end_rod", "lava",
-     * "splash", "heart" o "" (ninguna).
+     * "splash", "heart" o "" (ninguna). Cualquier otro nombre se busca como id de partícula del juego ("angry_villager",
+     * "sculk_soul", "minecraft:squid_ink"...): sirven las simples (las que no piden color ni bloque); si no existe, ninguna.
      */
     public static ParticleOptions particula(String n) {
         return switch (n == null ? "" : n) {
@@ -130,8 +182,22 @@ public final class Combate {
             case "lava" -> ParticleTypes.LAVA;
             case "splash" -> ParticleTypes.SPLASH;
             case "heart" -> ParticleTypes.HEART;
-            default -> null;
+            case "" -> null;
+            default -> porId(n);
         };
+    }
+
+    private static ParticleOptions porId(String n) {
+        try {
+            //#if MC >= 1.21.2
+            //$$ Object t = net.minecraft.core.registries.BuiltInRegistries.PARTICLE_TYPE.getValue(com.axeliscore.plat.Ids.parse(n.contains(":") ? n : "minecraft:" + n));
+            //#else
+            Object t = net.minecraft.core.registries.BuiltInRegistries.PARTICLE_TYPE.get(com.axeliscore.plat.Ids.parse(n.contains(":") ? n : "minecraft:" + n));
+            //#endif
+            return t instanceof ParticleOptions o ? o : null;
+        } catch (RuntimeException e) {
+            return null;
+        }
     }
 
     /** Lanza partículas desde el servidor (las ven todos los que estén cerca). */

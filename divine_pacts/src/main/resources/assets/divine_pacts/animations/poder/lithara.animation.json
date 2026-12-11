@@ -1,0 +1,516 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.poder_lithara.aparecer": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 2.0,
+   "bones": {
+    "grieta0": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.27": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.45": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "linear"
+      },
+      "0.7": {
+       "vector": [
+        1.15,
+        1.6,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.0": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.5": [
+       1,
+       1,
+       1
+      ],
+      "1.95": {
+       "vector": [
+        0,
+        0,
+        1
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "grieta1": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.27": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.45": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "linear"
+      },
+      "0.7": {
+       "vector": [
+        1.15,
+        1.6,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.0": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.5": [
+       1,
+       1,
+       1
+      ],
+      "1.95": {
+       "vector": [
+        0,
+        0,
+        1
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "grieta2": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.27": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.45": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "linear"
+      },
+      "0.7": {
+       "vector": [
+        1.15,
+        1.6,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.0": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.5": [
+       1,
+       1,
+       1
+      ],
+      "1.95": {
+       "vector": [
+        0,
+        0,
+        1
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "grieta3": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.27": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.45": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "linear"
+      },
+      "0.7": {
+       "vector": [
+        1.15,
+        1.6,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.0": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.5": [
+       1,
+       1,
+       1
+      ],
+      "1.95": {
+       "vector": [
+        0,
+        0,
+        1
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "grieta4": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.27": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.45": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "linear"
+      },
+      "0.7": {
+       "vector": [
+        1.15,
+        1.6,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.0": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.5": [
+       1,
+       1,
+       1
+      ],
+      "1.95": {
+       "vector": [
+        0,
+        0,
+        1
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "grieta5": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.27": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.45": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "linear"
+      },
+      "0.7": {
+       "vector": [
+        1.15,
+        1.6,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.0": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.5": [
+       1,
+       1,
+       1
+      ],
+      "1.95": {
+       "vector": [
+        0,
+        0,
+        1
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "grieta6": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.27": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.45": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "linear"
+      },
+      "0.7": {
+       "vector": [
+        1.15,
+        1.6,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.0": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.5": [
+       1,
+       1,
+       1
+      ],
+      "1.95": {
+       "vector": [
+        0,
+        0,
+        1
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "grieta7": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.27": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.45": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "linear"
+      },
+      "0.7": {
+       "vector": [
+        1.15,
+        1.6,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.0": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.5": [
+       1,
+       1,
+       1
+      ],
+      "1.95": {
+       "vector": [
+        0,
+        0,
+        1
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "golpe": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.27": {
+       "post": [
+        0.4,
+        1,
+        0.4
+       ],
+       "lerp_mode": "step"
+      },
+      "0.4": {
+       "vector": [
+        1.8,
+        1.5,
+        1.8
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.8": {
+       "vector": [
+        1.2,
+        1,
+        1.2
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.5": [
+       1,
+       1,
+       1
+      ],
+      "1.9": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    }
+   }
+  }
+ }
+}

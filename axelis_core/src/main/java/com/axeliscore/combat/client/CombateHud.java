@@ -48,6 +48,8 @@ public final class CombateHud {
         final String txt;
         final int color;
         final float tam, dx;
+        /** Con el estilo Axelis (la criatura es de un mod nuevo): letra Negra con contorno. */
+        boolean axelis;
         final long nace = com.axeliscore.plat.Reloj.ms();
 
         Numero(double x, double y, double z, String txt, int color, float tam, float dx) {
@@ -69,6 +71,11 @@ public final class CombateHud {
     private static Object ultimoMundo;
     private static boolean barras = true, numeros = true;
     private static int leer;
+
+    /** Volver a leer la configuración ya (la ventana de ajustes cambió algo). */
+    public static void releer() {
+        leer = 0;
+    }
 
     private CombateHud() {
     }
@@ -184,8 +191,10 @@ public final class CombateHud {
             }
         }
         double r = e.getBbWidth() * 0.6;
-        NUMEROS.add(new Numero(e.getX() + (R.nextDouble() - 0.5) * r, e.getY() + e.getBbHeight() * 0.8, e.getZ() + (R.nextDouble() - 0.5) * r,
-                txt, color, tam, (R.nextFloat() - 0.5F) * 0.5F));
+        Numero num = new Numero(e.getX() + (R.nextDouble() - 0.5) * r, e.getY() + e.getBbHeight() * 0.8, e.getZ() + (R.nextDouble() - 0.5) * r,
+                txt, color, tam, (R.nextFloat() - 0.5F) * 0.5F);
+        num.axelis = com.axeliscore.ui.Axelis.de(e);
+        NUMEROS.add(num);
         if (NUMEROS.size() > 60) {
             NUMEROS.remove(0);
         }
@@ -233,7 +242,7 @@ public final class CombateHud {
 
     private static boolean esJefe(LivingEntity e) {
         String d = e.getType().getDescriptionId();
-        return e instanceof com.axeliscore.combat.Jefe || d.equals("entity.minecraft.ender_dragon") || d.equals("entity.minecraft.wither");
+        return e instanceof com.axeliscore.combat.Jefe j && j.esJefe() || d.equals("entity.minecraft.ender_dragon") || d.equals("entity.minecraft.wither");
     }
 
     private static void barra(G g, int w, int h, LivingEntity e, Seguido s, boolean mirando, float pt, long now) {
@@ -262,17 +271,34 @@ public final class CombateHud {
         g.scale(k, k, 1);
         int bw = 32, bh = 4;
         float frac = s.vida / s.max, lag = Mth.clamp(s.lag / s.max, frac, 1F);
-        g.fill(-bw / 2 - 1, -bh / 2 - 1, bw / 2 + 1, bh / 2 + 1, Ui.alpha(0xFF0B0D12, 0.75F * a));
-        g.fill(-bw / 2, -bh / 2, -bw / 2 + Math.round(bw * lag), bh / 2, Ui.alpha(0xFFF2E6D0, 0.85F * a));
-        int c = frac > 0.6F ? Ui.mix(0xFFE8D04A, 0xFF56D86A, (frac - 0.6F) / 0.4F) : Ui.mix(0xFFE04A3E, 0xFFE8D04A, frac / 0.6F);
-        g.fill(-bw / 2, -bh / 2, -bw / 2 + Math.round(bw * frac), bh / 2, Ui.alpha(c, a));
-        g.fill(-bw / 2, -bh / 2, -bw / 2 + Math.round(bw * frac), -bh / 2 + 1, Ui.alpha(0xFFFFFFFF, 0.35F * a));
-        if (mirando) {
-            String n = (int) Math.ceil(s.vida) + "/" + Math.round(s.max);
-            g.push();
-            g.scale(0.5F, 0.5F, 1);
-            g.drawString(Ui.font(), n, -Ui.font().width(n) / 2, 6, Ui.alpha(0xFFFFFFFF, a), true);
-            g.pop();
+        if (com.axeliscore.ui.Axelis.de(e)) {
+            // estilo Axelis: la misma barra del jefe en chiquito (negra, lo recién perdido en blanco, un diamante en cada punta)
+            bw = 36;
+            g.fill(-bw / 2 - 1, -2, bw / 2 + 1, 3, Ui.alpha(com.axeliscore.ui.Axelis.NEGRO, 0.85F * a));
+            g.fill(-bw / 2, -1, -bw / 2 + Math.round(bw * lag), 2, Ui.alpha(com.axeliscore.ui.Axelis.BLANCO, 0.9F * a));
+            g.fill(-bw / 2, -1, -bw / 2 + Math.round(bw * frac), 2, Ui.alpha(com.axeliscore.ui.Axelis.ROJO, a));
+            g.fill(-bw / 2, -1, -bw / 2 + Math.round(bw * frac), 0, Ui.alpha(com.axeliscore.ui.Axelis.ROJO_CLARO, a));
+            com.axeliscore.ui.Axelis.diamante(g, -bw / 2 - 2, 0, 2, com.axeliscore.ui.Axelis.ORO, a);
+            com.axeliscore.ui.Axelis.diamante(g, bw / 2 + 1, 0, 2, com.axeliscore.ui.Axelis.ORO, a);
+            if (mirando && !(e instanceof com.axeliscore.ui.InfoSource)) {
+                // (las criaturas con cuadro de "lo que miras" ya enseñan ahí su vida: no se repite)
+                String n = (int) Math.ceil(s.vida) + " / " + Math.round(s.max);
+                net.minecraft.network.chat.Component c = com.axeliscore.ui.Axelis.fina(n);
+                com.axeliscore.ui.Axelis.contorno(g, c, -Ui.font().width(c) / 2, 5, com.axeliscore.ui.Axelis.BLANCO, a);
+            }
+        } else {
+            g.fill(-bw / 2 - 1, -bh / 2 - 1, bw / 2 + 1, bh / 2 + 1, Ui.alpha(0xFF0B0D12, 0.75F * a));
+            g.fill(-bw / 2, -bh / 2, -bw / 2 + Math.round(bw * lag), bh / 2, Ui.alpha(0xFFF2E6D0, 0.85F * a));
+            int c = frac > 0.6F ? Ui.mix(0xFFE8D04A, 0xFF56D86A, (frac - 0.6F) / 0.4F) : Ui.mix(0xFFE04A3E, 0xFFE8D04A, frac / 0.6F);
+            g.fill(-bw / 2, -bh / 2, -bw / 2 + Math.round(bw * frac), bh / 2, Ui.alpha(c, a));
+            g.fill(-bw / 2, -bh / 2, -bw / 2 + Math.round(bw * frac), -bh / 2 + 1, Ui.alpha(0xFFFFFFFF, 0.35F * a));
+            if (mirando) {
+                String n = (int) Math.ceil(s.vida) + "/" + Math.round(s.max);
+                g.push();
+                g.scale(0.5F, 0.5F, 1);
+                g.drawString(Ui.font(), n, -Ui.font().width(n) / 2, 6, Ui.alpha(0xFFFFFFFF, a), true);
+                g.pop();
+            }
         }
         // íconos de los estados encima de la barra
         int n = est.size(), iw = 9, gap = 1;
@@ -339,7 +365,14 @@ public final class CombateHud {
             g.push();
             g.translate(p[0], p[1], 0);
             g.scale(k, k, 1);
-            g.drawString(Ui.font(), n.txt, -Ui.font().width(n.txt) / 2, -4, Ui.alpha(n.color, a), true);
+            if (n.axelis) {
+                // letra Negra con contorno, un poco más chica (es más gruesa que la de Minecraft)
+                g.scale(0.85F, 0.85F, 1);
+                net.minecraft.network.chat.Component c = com.axeliscore.ui.Axelis.negra(n.txt);
+                com.axeliscore.ui.Axelis.contorno(g, c, -Ui.font().width(c) / 2, -5, n.color | 0xFF000000, a);
+            } else {
+                g.drawString(Ui.font(), n.txt, -Ui.font().width(n.txt) / 2, -4, Ui.alpha(n.color, a), true);
+            }
             g.pop();
         }
     }
@@ -353,9 +386,30 @@ public final class CombateHud {
         int n = l.size(), sz = 16, gap = 4;
         int x0 = w / 2 - (n * sz + (n - 1) * gap) / 2, y = h - 66;
         long now = com.axeliscore.plat.Reloj.ms();
+        boolean ax = com.axeliscore.AxelisCore.hayEstiloAxelis();
         for (int i = 0; i < n; i++) {
             EstadosCliente.Visto v = l.get(i);
             int x = x0 + i * (sz + gap);
+            if (ax) {
+                // estilo Axelis: una ficha de cristal con línea fina, el tiempo que queda como una raya de su color y los segundos
+                // en letra Fina con contorno
+                int c = 0xFF000000 | v.estado.color;
+                g.fill(x - 2, y - 2, x + sz + 2, y + sz + 2, Ui.alpha(com.axeliscore.ui.Axelis.TINTA, 0.72F));
+                com.axeliscore.ui.Axelis.marco(g, x - 2, y - 2, sz + 4, sz + 4, Ui.alpha(com.axeliscore.ui.Axelis.BLANCO, 0.45F));
+                g.fill(x - 1, y + sz, x - 1 + Math.round((sz + 2) * v.frac()), y + sz + 1, c);
+                icono(g, v.estado, x, y, sz, v.frac() < 0.2F ? 0.5F + 0.5F * (float) Math.abs(Math.sin(now / 120.0)) : 1F);
+                net.minecraft.network.chat.Component t = com.axeliscore.ui.Axelis.fina(Math.max(1, Math.round(v.resta() / 20F)) + "s");
+                g.push();
+                g.translate(x + sz / 2F, y + sz + 5, 0);
+                g.scale(0.75F, 0.75F, 1);
+                com.axeliscore.ui.Axelis.contorno(g, t, -Ui.font().width(t) / 2, 0, com.axeliscore.ui.Axelis.BLANCO, 1F);
+                g.pop();
+                if (v.nivel > 1) {
+                    net.minecraft.network.chat.Component nv = com.axeliscore.ui.Axelis.fina(String.valueOf(v.nivel));
+                    com.axeliscore.ui.Axelis.contorno(g, nv, x + sz - 3, y - 4, com.axeliscore.ui.Axelis.ORO, 1F);
+                }
+                continue;
+            }
             g.fill(x - 2, y - 2, x + sz + 2, y + sz + 2, 0x900B0D12);
             int c = 0xFF000000 | v.estado.color;
             g.fill(x - 2, y + sz + 1, x - 2 + Math.round((sz + 4) * v.frac()), y + sz + 2, c);

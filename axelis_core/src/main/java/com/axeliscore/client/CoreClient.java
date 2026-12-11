@@ -29,10 +29,20 @@ public final class CoreClient {
             e.registerEntityRenderer(CoreEntities.BESTIA.get(), c -> new SimpleGeoRenderer<>(c, ns, "bestia", 0.6F, 1F));
             e.registerEntityRenderer(CoreEntities.ALADO.get(), c -> new SimpleGeoRenderer<>(c, ns, "alado", 0.4F, 1F));
             e.registerEntityRenderer(CoreEntities.GELATINA.get(), c -> new SimpleGeoRenderer<>(c, ns, "gelatina", 0.5F, 1F));
-            e.registerEntityRenderer(CoreEntities.COLOSO.get(), c -> new com.axeliscore.combat.client.JefeRenderer<>(c, ns, "coloso", 1.2F, 1F, 3));
+            e.registerEntityRenderer(CoreEntities.COLOSO.get(), c -> new com.axeliscore.combat.client.JefeRenderer<>(c, ns, "coloso", 2.0F, 1.2F, 3));
+            // el enemigo de muestra: el modelo y las animaciones de la bestia con su propia textura
+            e.registerEntityRenderer(CoreEntities.ACECHADOR.get(), c -> new SimpleGeoRenderer<com.axeliscore.character.Acechador>(c, ns, "bestia", 0.6F, 1.1F) {
+                private final net.minecraft.resources.ResourceLocation piel = com.axeliscore.plat.Ids.core("textures/entity/acechador.png");
+
+                @Override
+                protected net.minecraft.resources.ResourceLocation texture(com.axeliscore.character.Acechador a) {
+                    return piel;
+                }
+            });
             e.registerEntityRenderer(CoreEntities.CHISPA.get(), c -> new SimpleGeoRenderer<>(c, ns, "chispa", 0.3F, 1F));
         }
-        e.registerEntityRenderer(CoreEntities.NPC.get(), c -> new PersonaRenderer<>(c, com.axeliscore.npc.client.NpcCliente::piel));
+        e.registerEntityRenderer(CoreEntities.NPC.get(), c -> new PersonaRenderer<com.axeliscore.npc.Npc>(c, com.axeliscore.npc.client.NpcCliente::piel)
+                .conModelo(n -> n.def() == null ? null : n.def().modelo()));
         e.registerEntityRenderer(CoreEntities.AVISO.get(), com.axeliscore.combat.client.AvisoRenderer::new);
         e.registerEntityRenderer(CoreEntities.PROYECTIL.get(), com.axeliscore.combat.client.ProyectilRenderer::new);
         e.registerEntityRenderer(CoreEntities.ASIENTO.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
@@ -94,6 +104,7 @@ public final class CoreClient {
         CoreClientEvents.register();
         com.axeliscore.arma.client.ArmasCliente.init();
         com.axeliscore.combat.client.CombateHud.init();
+        com.axeliscore.combat.client.BarraJefe.init();
         com.axeliscore.combat.client.MusicaJefe.init();
         com.axeliscore.npc.client.NpcCliente.init();
         com.axeliscore.fx.client.EfectosCliente.init();

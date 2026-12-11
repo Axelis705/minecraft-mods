@@ -39,8 +39,13 @@ public final class CoreEntities {
             () -> Reg.entity(AxelisCore.MODID, "gelatina", EntityType.Builder.<Gelatina>of(Gelatina::new, MobCategory.CREATURE).sized(0.8F, 0.75F)
                     .clientTrackingRange(10))) : null;
     public static final RegistryObject<EntityType<Coloso>> COLOSO = com.axeliscore.Ejemplos.activos() ? ENTITIES.register("coloso",
-            () -> Reg.entity(AxelisCore.MODID, "coloso", EntityType.Builder.<Coloso>of(Coloso::new, MobCategory.MONSTER).sized(1.9F, 2.9F)
+            () -> Reg.entity(AxelisCore.MODID, "coloso", EntityType.Builder.<Coloso>of(Coloso::new, MobCategory.MONSTER).sized(2.7F, 3.9F)
                     .clientTrackingRange(12))) : null;
+    /** El enemigo de muestra ({@link com.axeliscore.combat.Enemigo}): pelea como los jefes, en chico. */
+    public static final RegistryObject<EntityType<com.axeliscore.character.Acechador>> ACECHADOR = com.axeliscore.Ejemplos.activos()
+            ? ENTITIES.register("acechador", () -> Reg.entity(AxelisCore.MODID, "acechador", EntityType.Builder
+                    .<com.axeliscore.character.Acechador>of(com.axeliscore.character.Acechador::new, MobCategory.MONSTER).sized(0.9F, 1.25F)
+                    .clientTrackingRange(10))) : null;
     public static final RegistryObject<EntityType<Chispa>> CHISPA = com.axeliscore.Ejemplos.activos() ? ENTITIES.register("chispa",
             () -> Reg.entity(AxelisCore.MODID, "chispa", EntityType.Builder.<Chispa>of(Chispa::new, MobCategory.CREATURE).sized(0.5F, 0.65F)
                     .clientTrackingRange(10))) : null;
@@ -83,6 +88,7 @@ public final class CoreEntities {
             e.put(GELATINA.get(), Gelatina.createAttributes().build());
             e.put(COLOSO.get(), Coloso.createAttributes().build());
             e.put(CHISPA.get(), Chispa.createAttributes().build());
+            e.put(ACECHADOR.get(), com.axeliscore.character.Acechador.createAttributes().build());
         }
         e.put(NPC.get(), Persona.createAttributes().build());
     }

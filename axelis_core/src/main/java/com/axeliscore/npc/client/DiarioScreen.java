@@ -29,8 +29,18 @@ public class DiarioScreen extends UiScreen {
     private CompoundTag visto;
 
     public DiarioScreen() {
-        super(Component.translatable("axelis_core.diario"), 330, 210, Theme.PERGAMINO);
+        super(Component.translatable("axelis_core.diario"), 330, 210, temaDiario());
         elegida = NpcCliente.sigue();
+    }
+
+    /** El diario sale con el estilo Axelis si alguna de las misiones es de un NPC o de un mod con ese estilo; si no, como siempre. */
+    private static Theme temaDiario() {
+        for (Mision m : Misiones.todas()) {
+            if (NpcCliente.axelisDe(m)) {
+                return Theme.AXELIS;
+            }
+        }
+        return Theme.PERGAMINO;
     }
 
     /** Para las pruebas. */
@@ -79,7 +89,13 @@ public class DiarioScreen extends UiScreen {
             Misiones.Estado e = NpcCliente.estado(m);
             boolean s = m.id.equals(sigue);
             String mk = tab == 1 ? "✔" : s ? "◆" : NpcScreen.marcaDe(e);
-            g.drawString(Ui.font(), mk, rx + 1, ry + 5, s ? th.accent : NpcScreen.colorDe(e, th), false);
+            if (th.axelis && (tab == 1 || s)) {
+                // las letras propias no traen esos signos: se dibujan con los iconos del estilo
+                com.axeliscore.ui.Axelis.icono(g, rx, ry + 4, tab == 1 ? com.axeliscore.ui.Axelis.Icono.PALOMITA
+                        : com.axeliscore.ui.Axelis.Icono.ESTRELLA, 1F);
+            } else {
+                g.drawString(Ui.font(), mk, rx + 1, ry + 5, s ? th.accent : NpcScreen.colorDe(e, th), false);
+            }
             g.drawString(Ui.font(), Ui.fit(m.titulo().getString(), rw - 14), rx + 12, ry + 5, sel ? th.title : th.text, false);
         }, m -> {
             elegida = m.id;
@@ -121,14 +137,13 @@ public class DiarioScreen extends UiScreen {
         NpcDef d = NpcDef.porId(m.npc());
         int yy = y;
         if (d != null) {
-            g.blit(NpcCliente.piel(d), dx, y, 12, 12, 8, 8, 8, 8, 64, 64);
-            g.blit(NpcCliente.piel(d), dx, y, 12, 12, 40, 8, 8, 8, 64, 64);
+            Ui.retrato(g, NpcCliente.piel(d), dx, y, 12, false);
             g.drawString(Ui.font(), d.nombre().getString(), dx + 16, y + 2, theme.textDim, false);
             yy += 16;
         }
         if (tab == 1) {
             String veces = Component.translatable("axelis_core.diario.veces", NpcCliente.hechas(m.id)).getString();
-            g.drawString(Ui.font(), veces, dx + dw - Ui.font().width(veces), y + 2, theme.good, false);
+            g.drawString(Ui.font(), veces, dx + dw - Ui.ancho(veces), y + 2, theme.good, false);
         }
         NpcScreen.detalle(g, m, dx, yy, dw, ph - (yy - py) - (tab == 0 ? 36 : 10), theme);
     }

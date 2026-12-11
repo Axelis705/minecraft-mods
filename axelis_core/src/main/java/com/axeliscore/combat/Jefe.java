@@ -46,6 +46,8 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
     private static final EntityDataAccessor<Integer> FASE = SynchedEntityData.defineId(Jefe.class, EntityDataSerializers.INT);
     /** Ticks que le quedan a la entrada de una fase (sin recibir daño). */
     private static final EntityDataAccessor<Integer> ENTRADA = SynchedEntityData.defineId(Jefe.class, EntityDataSerializers.INT);
+    /** ¿Sigue dormido? (solo los jefes que dan {@link #despertar()}). */
+    private static final EntityDataAccessor<Boolean> DORMIDO = SynchedEntityData.defineId(Jefe.class, EntityDataSerializers.BOOLEAN);
 
     protected final ServerBossEvent barra;
     private int descanso = 40, ocupado, golpeEn = -1, desdeAtaque;
@@ -61,12 +63,130 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
         //#else
         this.barra = new ServerBossEvent(type.getDescription(), BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.NOTCHED_10);
         //#endif
+        if (!level.isClientSide() && despertar() != null) {
+            dormir(true);
+        }
+    }
+
+    /**
+     * Para que el jefe empiece DORMIDO (una estatua que despierta cuando un jugador se acerca o le pega): devuelve aquí cómo despierta.
+     * Con {@code null} (lo normal) aparece ya despierto. Mejor una constante {@code static final}: se pide seguido.
+     */
+    protected Despertar despertar() {
+        return null;
+    }
+
+    /**
+     * Para que el daño de este jefe sea PROPORCIONAL (ver {@link Proporcional}): quita como mínimo una parte de la vida del jugador
+     * según su equipo, y un solo golpe no le quita al jefe más de una parte de la suya. Con {@code null} (lo normal) el daño es el de
+     * Minecraft de siempre. Mejor una constante {@code static final}.
+     */
+    public Proporcional proporcional() {
+        return null;
+    }
+
+    /** Cuántos ticks tarda en desaparecer al morir (20 = lo de Minecraft). Si su animación "death" dura más, devolver aquí su duración. */
+    protected int ticksMuerte() {
+        return 20;
+    }
+
+    @Override
+    protected void tickDeath() {
+        int dura = ticksMuerte();
+        if (dura <= 20) {
+            super.tickDeath();
+            return;
+        }
+        ++this.deathTime;
+        if (this.deathTime >= dura && !level().isClientSide() && !isRemoved()) {
+            level().broadcastEntityEvent(this, (byte) 60);
+            remove(RemovalReason.KILLED);
+        }
+    }
+
+    /**
+     * false: pelea como jefe (ataques con aviso, fases si quiere) pero es un enemigo común: sin barra grande, sin música y sin
+     * letrero de jefe; lleva la barra de vida chica encima. Para eso está {@link Enemigo}.
+     */
+    public boolean esJefe() {
+        return true;
+    }
+
+    /** ¿Sus ataques dibujan la marca en el suelo? Los jefes sí; los {@link Enemigo} comunes no (cada {@link Ataque#marca} puede cambiarlo). */
+    protected boolean marcas() {
+        return true;
+    }
+
+    /** (Core) ¿El ataque que está haciendo ahora dibuja su marca? */
+    public boolean marcaAtaque() {
+        Ataque a = actual;
+        return a != null && a.marca != null ? a.marca : marcas();
+    }
+
+    /** ¿Está dormido? (no camina, no ataca, no recibe daño y no tiene barra). */
+    public boolean dormido() {
+        return entityData.get(DORMIDO);
+    }
+
+    /** (Servidor) Lo duerme o lo despierta SIN la animación (para pruebas, comandos y estructuras). */
+    public void dormir(boolean si) {
+        entityData.set(DORMIDO, si);
+        barra.setVisible(!si);
+    }
+
+    /** (Servidor) Lo despierta con todo: animación, letrero con su nombre, temblor y la barra que aparece. */
+    public void despertarAhora() {
+        if (!dormido()) {
+            return;
+        }
+        dormir(false);
+        Despertar d = despertar();
+        if (d == null) {
+            return;
+        }
+        entityData.set(ENTRADA, d.ticks);
+        descanso = 20;
+        playAction(d.clip);
+        Combate.sonido(level(), position(), d.sonido, 2F, 0.8F);
+        for (Player p : level().players()) {
+            if (p instanceof ServerPlayer sp && sp.distanceTo(this) < 40) {
+                if (d.titulo != null) {
+                    Component sub = d.subtitulo == null ? Component.empty() : d.subtitulo;
+                    if (barraAxelis()) {
+                        Fx.titleAxelis(sp, d.titulo, sub, d.color);
+                    } else {
+                        Fx.title(sp, d.titulo, sub, d.color);
+                    }
+                }
+                Fx.shake(sp, 0.5F, d.ticks);
+            }
+        }
+        com.axeliscore.AxelisCore.LOGGER.info("AXCORE_JEFE_DESPIERTA {}", getType().getDescription().getString());
+    }
+
+    /** Dormido no se mueve ni piensa (pero sí cae si le quitan el suelo). */
+    @Override
+    protected boolean isImmobile() {
+        return super.isImmobile() || dormido();
     }
 
     /** Las fases en orden (la primera con {@code desde = 1}). Mejor una lista {@code static final}: se pide seguido. */
     protected abstract List<Fase> fases();
 
     // ------------------------------------------------------------------ lo que se puede preguntar
+
+    /**
+     * true: este jefe usa la barra del estilo Axelis ({@code combat/client/BarraJefe}: nombre en letra Negra, diamantes, marcas de
+     * fase) en vez de la de Minecraft, y los títulos de sus fases salen con ese estilo. Para los jefes de los mods nuevos.
+     */
+    public boolean barraAxelis() {
+        return false;
+    }
+
+    /** Las fases (para el cliente). */
+    public List<Fase> listaFases() {
+        return fases();
+    }
 
     /** Número de fase (0, 1, 2...), igual en el servidor y en el cliente. */
     public int fase() {
@@ -85,7 +205,7 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
 
     /** Música de la fase actual ("" = ninguna). */
     public String musica() {
-        return faseActual().musica;
+        return dormido() || !esJefe() ? "" : faseActual().musica;
     }
 
     /** ¿Está entrando a una fase? (no recibe daño). */
@@ -135,6 +255,18 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
         }
         barra.setProgress(Math.max(0, getHealth() / getMaxHealth()));
         if (isNoAi() || deathTime > 0 || showcasing()) {
+            return;
+        }
+        if (dormido()) {
+            Despertar d = despertar();
+            if (d == null) {
+                dormir(false);
+            } else if (tickCount % 5 == 0) {
+                Player cerca = level().getNearestPlayer(this, d.distancia);
+                if (cerca != null && hasLineOfSight(cerca)) {
+                    despertarAhora();
+                }
+            }
             return;
         }
         int entrada = entityData.get(ENTRADA);
@@ -289,7 +421,11 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
         for (Player p : level().players()) {
             if (p instanceof ServerPlayer sp && sp.distanceTo(this) < 40) {
                 if (f.titulo != null) {
-                    Fx.title(sp, f.titulo, f.subtitulo == null ? Component.empty() : f.subtitulo, f.colorTitulo);
+                    if (barraAxelis()) {
+                        Fx.titleAxelis(sp, f.titulo, f.subtitulo == null ? Component.empty() : f.subtitulo, f.colorTitulo);
+                    } else {
+                        Fx.title(sp, f.titulo, f.subtitulo == null ? Component.empty() : f.subtitulo, f.colorTitulo);
+                    }
                 }
                 Fx.shake(sp, 0.9F, 30);
                 Fx.flash(sp, 0x50000000 | (f.colorTitulo & 0xFFFFFF), 12);
@@ -327,7 +463,26 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
     }
 
     /** (Lo llama el Core al recibir daño) mientras entra a una fase no recibe daño. */
+    public float alRecibirDano(net.minecraft.world.damagesource.DamageSource src, float amount) {
+        amount = alRecibirDano(amount);
+        Proporcional r = proporcional();
+        if (r != null && r.maxGolpe > 0F && amount > 0F && src != null
+                && !src.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            // un solo golpe no le quita más de una parte de su vida (el /kill y el vacío sí lo matan)
+            amount = Math.min(amount, getMaxHealth() * r.maxGolpe);
+        }
+        return amount;
+    }
+
+    /** (Lo llama el Core al recibir daño) mientras entra a una fase no recibe daño. */
     public float alRecibirDano(float amount) {
+        if (dormido()) {
+            // pegarle a la estatua la despierta (y ese golpe no cuenta)
+            if (!level().isClientSide()) {
+                despertarAhora();
+            }
+            return 0F;
+        }
         return entrando() ? 0F : amount;
     }
 
@@ -336,7 +491,9 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
     @Override
     public void startSeenByPlayer(ServerPlayer p) {
         super.startSeenByPlayer(p);
-        barra.addPlayer(p);
+        if (esJefe() && !barraAxelis()) {
+            barra.addPlayer(p);
+        }
     }
 
     @Override
@@ -366,6 +523,7 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
     //$$     super.defineSynchedData(b);
     //$$     b.define(FASE, 0);
     //$$     b.define(ENTRADA, 0);
+    //$$     b.define(DORMIDO, false);
     //$$ }
     //#else
     @Override
@@ -373,6 +531,7 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
         super.defineSynchedData();
         this.entityData.define(FASE, 0);
         this.entityData.define(ENTRADA, 0);
+        this.entityData.define(DORMIDO, false);
     }
     //#endif
 
@@ -381,12 +540,14 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
     //$$ protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput out) {
     //$$     super.addAdditionalSaveData(out);
     //$$     out.putInt("AxFase", fase());
+    //$$     out.putBoolean("AxDormido", dormido());
     //$$ }
     //$$
     //$$ @Override
     //$$ protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput in) {
     //$$     super.readAdditionalSaveData(in);
     //$$     entityData.set(FASE, in.getIntOr("AxFase", 0));
+    //$$     dormir(in.getBooleanOr("AxDormido", dormido()));
     //$$     barra.setColor(faseActual().color);
     //$$ }
     //#else
@@ -394,12 +555,16 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
     public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("AxFase", fase());
+        tag.putBoolean("AxDormido", dormido());
     }
 
     @Override
     public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         entityData.set(FASE, com.axeliscore.plat.Nbt.i(tag, "AxFase"));
+        if (tag.contains("AxDormido")) {
+            dormir(com.axeliscore.plat.Nbt.b(tag, "AxDormido"));
+        }
         barra.setColor(faseActual().color);
         if (hasCustomName()) {
             barra.setName(getDisplayName());
@@ -411,7 +576,13 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
 
     @Override
     public void axInfo(com.axeliscore.ui.InfoCard card, boolean detail) {
-        card.rareza(com.axeliscore.ui.Rareza.LEGENDARIO).tag(Component.translatable("axelis_core.info.jefe"));
+        if (esJefe()) {
+            card.rareza(com.axeliscore.ui.Rareza.LEGENDARIO).tag(Component.translatable("axelis_core.info.jefe"));
+        }
+        if (esJefe() && barraAxelis()) {
+            // el cuadro de "lo que miras" va con el mismo estilo que su barra
+            card.axelis();
+        }
         super.axInfo(card, detail);
         if (fases().size() > 1) {
             card.pair(Component.translatable("axelis_core.info.fase"), Component.literal((fase() + 1) + "/" + fases().size()));

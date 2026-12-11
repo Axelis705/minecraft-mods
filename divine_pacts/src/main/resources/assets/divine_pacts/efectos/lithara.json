@@ -1,0 +1,74 @@
+{
+ "capas": [
+  {
+   "particula": "luz",
+   "forma": "esfera",
+   "cuantas": 1,
+   "velocidad": 0,
+   "radio": 0.02,
+   "alto": 0.4,
+   "color": "#F4E8FF",
+   "color2": "#B98CFF",
+   "tam": 2.6,
+   "tam2": 0.6,
+   "vida": 8,
+   "brillo": 1.3
+  },
+  {
+   "particula": "chispa_luz",
+   "forma": "disco",
+   "cuantas": 44,
+   "velocidad": 0.75,
+   "radio": 2.2,
+   "alto": 0.1,
+   "color": "#F4E8FF",
+   "color2": "#B98CFF",
+   "tam": 0.15,
+   "vida": 26,
+   "gravedad": 0.035,
+   "friccion": 0.94,
+   "hacia": "arriba"
+  },
+  {
+   "particula": "polvo",
+   "forma": "disco",
+   "cuantas": 50,
+   "velocidad": 0.5,
+   "color": "#B98CFF",
+   "color2": "#6A3FC0",
+   "tam": 1.8,
+   "radio": 3.6,
+   "alto": 0.1,
+   "hacia": "arriba"
+  },
+  {
+   "particula": "destello",
+   "forma": "esfera",
+   "cuantas": 18,
+   "velocidad": 0.02,
+   "radio": 3.0,
+   "alto": 0.8,
+   "color": "#F4E8FF",
+   "tam": 0.5,
+   "vida": 16,
+   "hacia": "arriba",
+   "retraso": 3,
+   "duracion": 8
+  },
+  {
+   "particula": "luz",
+   "forma": "anillo",
+   "cuantas": 22,
+   "velocidad": 0.25,
+   "color": "#F4E8FF",
+   "color2": "#6A3FC0",
+   "tam": 0.5,
+   "tam2": 0.1,
+   "vida": 14,
+   "brillo": 0.9,
+   "radio": 3.4,
+   "alto": 0.2,
+   "hacia": "arriba"
+  }
+ ]
+}

@@ -17,6 +17,11 @@ public final class Theme {
     public float fondoVelo = 0.45F;
     /** Animación del fondo: 0 nada, 1 estrellas que titilan, 2 agua que se mueve. */
     public int fondoAnim;
+    /**
+     * true: el estilo "Axelis" (cristal ahumado, guías, diamante y letras propias; ver {@link Axelis}). Todo lo que el Core dibuja con
+     * este tema cambia de aspecto solo.
+     */
+    public boolean axelis;
 
     public Theme(int bgTop, int bgBottom, int border, int borderLight, int accent, int accent2, int text, int textDim, int title, int shadow,
             int button, int buttonHover, int buttonText, int good, int bad) {
@@ -60,6 +65,20 @@ public final class Theme {
     public static final Theme PIEDRA = new Theme(0xF02E3034, 0xF01C1D20, 0xFF0C0C0E, 0xFF6A6C72, 0xFF9FD86E, 0xFFFFD166, 0xFFEDEEF0,
             0xFFA4A7AE, 0xFFD8F5B8, 0x80000000, 0xFF44474E, 0xFF585C66, 0xFFFFFFFF, 0xFF8EE07A, 0xFFFF7A6A, marco("piedra"));
 
+    /**
+     * Axelis (API 17): el estilo propio de los mods nuevos. Cristal ahumado que deja ver el mundo, blanco y dorado; el color lo ponen
+     * los objetos, los iconos y las rarezas.
+     */
+    public static final Theme AXELIS = axelis(Axelis.ORO);
+
+    /** El estilo Axelis con otro color de acento (cada mod puede tener el suyo). */
+    public static Theme axelis(int acento) {
+        Theme t = new Theme(0xB80B0C12, 0xB80B0C12, 0xFF07070B, 0x42F4F0E8, acento | 0xFF000000, Axelis.AZUL, Axelis.BLANCO, Axelis.GRIS,
+                Axelis.BLANCO, 0x5907070B, 0x14F4F0E8, 0x33F4F0E8, Axelis.BLANCO, Axelis.VERDE, Axelis.ROJO_CLARO, null);
+        t.axelis = true;
+        return t;
+    }
+
     static {
         NOCHE.fondo("noche", 0.35F, 1);
         PERGAMINO.fondo("pergamino", 0.15F, 0);
@@ -81,6 +100,7 @@ public final class Theme {
         t.fondo = f;
         t.fondoVelo = velo;
         t.fondoAnim = anim;
+        t.axelis = axelis;
         return t;
     }
 
@@ -95,6 +115,7 @@ public final class Theme {
         t.fondo = fondo;
         t.fondoVelo = fondoVelo;
         t.fondoAnim = fondoAnim;
+        t.axelis = axelis;
         return t;
     }
 

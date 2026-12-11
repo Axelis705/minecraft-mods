@@ -58,6 +58,13 @@ public final class InfoCard {
     public final List<Part> parts = new ArrayList<>();
     /** Ancho máximo del texto. */
     public int maxWidth = 200;
+    /** true: se dibuja con el estilo Axelis aunque salga fuera de una pantalla con ese estilo (al mirar algo, sobre un objeto). */
+    public boolean axelis;
+
+    public InfoCard axelis() {
+        this.axelis = true;
+        return this;
+    }
 
     public InfoCard(Component title) {
         this.title = title;

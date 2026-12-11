@@ -1,0 +1,19 @@
+{
+ "capas": [
+  {
+   "particula": "luz",
+   "forma": "anillo",
+   "cuantas": 16,
+   "velocidad": 0.06,
+   "color": "#FFE6A0",
+   "color2": "#D9A441",
+   "tam": 0.3,
+   "tam2": 0.06,
+   "vida": 18,
+   "brillo": 0.9,
+   "radio": 0.8,
+   "alto": 0.1,
+   "hacia": "arriba"
+  }
+ ]
+}

@@ -106,7 +106,22 @@ public class Aviso extends Entity {
     }
 
     /** Daño al terminar (y quién lo hace: no se pega a sí mismo ni a sus aliados). */
+    /**
+     * Sin marca en el suelo: el ataque pega igual (misma forma, mismo momento), pero no se dibuja nada. Para enemigos comunes, que
+     * avisan solo con su animación, como los mobs de Minecraft. Los ataques de un {@link Jefe} lo deciden solos
+     * ({@link Jefe#marcaAtaque()}).
+     */
+    public Aviso sinMarca() {
+        this.oculto = true;
+        return this;
+    }
+
+    private boolean oculto;
+
     public Aviso dano(Entity quien, float cantidad) {
+        if (quien instanceof Jefe j && !j.marcaAtaque()) {
+            this.oculto = true;
+        }
         this.dueno = quien;
         this.dano = cantidad;
         return this;
@@ -179,6 +194,9 @@ public class Aviso extends Entity {
 
     /** Lo pone en el mundo (desde ese momento empieza a llenarse). */
     public Aviso lanzar() {
+        if (oculto) {
+            entityData.set(COLOR, 0);
+        }
         level().addFreshEntity(this);
         return this;
     }

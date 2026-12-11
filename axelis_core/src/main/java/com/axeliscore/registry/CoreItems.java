@@ -17,6 +17,12 @@ public final class CoreItems {
             () -> new com.axeliscore.item.SombreroDemo(Reg.item(AxelisCore.MODID, "sombrero").stacksTo(1))
                     .modelo3d(Ids.core("geo/sombrero.geo.json"), Ids.core("textures/prenda/sombrero.png"))) : null;
 
+    /** El arma de muestra (ver arma/CoreArmas): la ballesta de cristal, con su modelo para la mano y para el suelo. */
+    public static final RegistryObject<Item> BALLESTA_CRISTAL = com.axeliscore.Ejemplos.activos() ? ITEMS.register("ballesta_cristal",
+            () -> new com.axeliscore.arma.ArmaItem(Reg.item(AxelisCore.MODID, "ballesta_cristal"), com.axeliscore.arma.CoreArmas.BALLESTA_CRISTAL)
+                    .modeloMano(Ids.core("geo/arma/ballesta_cristal_mano.geo.json"))
+                    .modelo3d(Ids.core("geo/arma/ballesta_cristal.geo.json"), Ids.core("textures/arma/ballesta_cristal.png"))) : null;
+
     private CoreItems() {
     }
 }

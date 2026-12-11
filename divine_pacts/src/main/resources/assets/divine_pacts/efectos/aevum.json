@@ -1,0 +1,47 @@
+{
+ "capas": [
+  {
+   "particula": "luz",
+   "forma": "esfera",
+   "cuantas": 1,
+   "velocidad": 0,
+   "radio": 0.02,
+   "alto": 1.0,
+   "color": "#FFF0C8",
+   "color2": "#F08A4B",
+   "tam": 2.4,
+   "tam2": 0.4,
+   "vida": 10,
+   "brillo": 1.3
+  },
+  {
+   "particula": "luz",
+   "forma": "espiral",
+   "cuantas": 50,
+   "velocidad": 0.12,
+   "color": "#FFF0C8",
+   "color2": "#F08A4B",
+   "tam": 0.36,
+   "tam2": 0.06,
+   "vida": 16,
+   "brillo": 0.9,
+   "radio": 1.6,
+   "alto": 2.2,
+   "vueltas": 4,
+   "duracion": 8,
+   "hacia": "adentro"
+  },
+  {
+   "particula": "polvo",
+   "forma": "esfera",
+   "cuantas": 40,
+   "velocidad": 0.25,
+   "color": "#F08A4B",
+   "color2": "#8A4A1E",
+   "tam": 1.4,
+   "radio": 1.8,
+   "alto": 1.0,
+   "hacia": "adentro"
+  }
+ ]
+}

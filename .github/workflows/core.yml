@@ -109,6 +109,10 @@ jobs:
           unzip -p "$PJAR" META-INF/jarjar/metadata.json
       - name: Servidor Forge real solo con core_prueba (el Core va dentro)
         run: bash tools/real_server.sh ${{ matrix.mc }} ${{ matrix.forge }} srv-real core_prueba/real_commands.txt "$PJAR"
+      - name: Servidor Forge real con los ejemplos prendidos (config/axelis_core_ejemplos.txt), como en una instancia de prueba
+        run: |
+          mkdir -p srv-ej/config && touch srv-ej/config/axelis_core_ejemplos.txt
+          bash tools/real_server.sh ${{ matrix.mc }} ${{ matrix.forge }} srv-ej core_prueba/ejemplos_commands.txt "$PJAR"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -117,8 +121,14 @@ jobs:
             ${{ env.CORE }}/build/libs/*.jar
             ${{ env.PRUEBA }}/build/libs/*.jar
             srv-real/server_out.log
+            srv-ej/server_out.log
       - name: Guardar los jars en ramas
         if: github.ref == 'refs/heads/main'
         run: |
           bash tools/push_jar.sh axelis_core ${{ matrix.mc }} $CORE/build/libs ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.sha }}
           bash tools/push_jar.sh core_prueba ${{ matrix.mc }} $PRUEBA/build/libs ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.sha }}
+      - name: Guardar los jars del Core 2.0 en ramas aparte (jar-core2-... y jar-core2_prueba-...; no pisan los de main)
+        if: github.ref == 'refs/heads/core-2.0'
+        run: |
+          bash tools/push_jar.sh core2 ${{ matrix.mc }} $CORE/build/libs ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.sha }}
+          bash tools/push_jar.sh core2_prueba ${{ matrix.mc }} $PRUEBA/build/libs ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.sha }}

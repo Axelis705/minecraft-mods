@@ -1,0 +1,32 @@
+{
+ "capas": [
+  {
+   "particula": "luz",
+   "forma": "linea",
+   "cuantas": 28,
+   "velocidad": 0.02,
+   "largo": 7.0,
+   "color": "#FFFFFF",
+   "color2": "#F2E6A0",
+   "tam": 0.5,
+   "tam2": 0.1,
+   "vida": 14,
+   "brillo": 1.0,
+   "hacia": "dir",
+   "duracion": 5
+  },
+  {
+   "particula": "destello",
+   "forma": "linea",
+   "cuantas": 10,
+   "velocidad": 0.0,
+   "largo": 7.0,
+   "color": "#FFFFFF",
+   "tam": 0.4,
+   "vida": 12,
+   "hacia": "nada",
+   "duracion": 5,
+   "dispersion": 0.3
+  }
+ ]
+}

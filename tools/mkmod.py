@@ -141,6 +141,8 @@ public class {cls} {{
 
     public {cls}(FMLJavaModLoadingContext context) {{
         AxelisCore.use(MODID);
+        // estilo Axelis: lo que el Core dibuja para las cosas de este mod sale con la interfaz propia (axelis_core/docs/RECETAS.md)
+        AxelisCore.estiloAxelis(MODID);
         //#if MC >= 26.1
         //$$ BusGroup bus = context.getModBusGroup();
         //$$ FMLCommonSetupEvent.getBus(bus).addListener(this::commonSetup);

@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
  * {@code /axeliscore npc poner axelis_core:mara}.
  */
 public final class CoreNpcs {
-    public static NpcDef MARA, IKER;
+    public static NpcDef MARA, IKER, LU, NILO;
     /** Misión suelta (sin NPC) para la prueba automática: se completa sola con un evento. */
     public static Mision PRUEBA;
     private static boolean iniciado;
@@ -35,6 +35,8 @@ public final class CoreNpcs {
         iniciado = true;
         MARA = NpcDef.registrar(new NpcDef(AxelisCore.MODID, "mara")
                 .piel(Ids.core("textures/entity/persona/mara.png")).tema(Theme.MADERA)
+                // personaje del Core 2.0: modelo propio (herramientas/personaje.py), cara que actúa y voz un poco aguda
+                .personaje(AxelisCore.MODID, "mara").voz(1.22F)
                 .saludos("npc.axelis_core.mara.hola1", "npc.axelis_core.mara.hola2", "npc.axelis_core.mara.hola3", "npc.axelis_core.mara.hola4")
                 .tienda(new Tienda()
                         .vende("minecraft:bread", 4, 1)
@@ -61,8 +63,16 @@ public final class CoreNpcs {
                 .regalo(2, p -> dar(p, "minecraft:golden_carrot", 6))
                 .regalo(4, p -> dar(p, "minecraft:golden_apple", 2)));
 
+        // dos personajes más de muestra (modelo propio): solo platican, cada uno con su voz
+        LU = NpcDef.registrar(new NpcDef(AxelisCore.MODID, "lu").tema(Theme.AXELIS).rutina(NpcDef.Rutina.QUIETO)
+                .personaje(AxelisCore.MODID, "lu").voz(1.38F)
+                .saludos("npc.axelis_core.lu.hola1", "npc.axelis_core.lu.hola2"));
+        NILO = NpcDef.registrar(new NpcDef(AxelisCore.MODID, "nilo").tema(Theme.AXELIS).rutina(NpcDef.Rutina.QUIETO)
+                .personaje(AxelisCore.MODID, "nilo").voz(0.68F)
+                .saludos("npc.axelis_core.nilo.hola1", "npc.axelis_core.nilo.hola2"));
         IKER = NpcDef.registrar(new NpcDef(AxelisCore.MODID, "iker")
                 .piel(Ids.core("textures/entity/persona/iker.png")).tema(Theme.PIEDRA).rutina(NpcDef.Rutina.QUIETO)
+                .personaje(AxelisCore.MODID, "iker").voz(0.8F)
                 .saludos("npc.axelis_core.iker.hola1", "npc.axelis_core.iker.hola2", "npc.axelis_core.iker.hola3", "npc.axelis_core.iker.hola4")
                 .tienda(new Tienda()
                         .vende("minecraft:arrow", 16, 1)

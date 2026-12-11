@@ -21,12 +21,12 @@ import org.slf4j.Logger;
 public class AxelisCore {
     public static final String MODID = "axelis_core";
     /** Versión del Core (la misma que la del jar). */
-    public static final String VERSION = "1.11.1";
+    public static final String VERSION = "2.0.0";
     /**
      * Nivel de la API: sube cada vez que se agrega algo público. Un mod puede comprobar {@code AxelisCore.API >= n} si necesita algo
      * nuevo (Forge ya se encarga de cargar la versión más alta que haya).
      */
-    public static final int API = 16;
+    public static final int API = 18;
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public AxelisCore(FMLJavaModLoadingContext context) {
@@ -58,6 +58,8 @@ public class AxelisCore {
         com.axeliscore.luz.Luces.init();
         // armas (API 16): disparar, apuntar, recargar con R
         com.axeliscore.arma.Armas.init();
+        // F8: los ajustes del Core para el jugador (barra de vida de las criaturas, números de daño, tamaño de la interfaz)
+        com.axeliscore.ui.Teclas.nueva(MODID, "ajustes", 297, () -> com.axeliscore.ui.ScreenRegistry.open(MODID + ":ajustes"));
         com.axeliscore.ui.Teclas.nueva(MODID, "recargar", 'R', () -> com.axeliscore.arma.client.ArmasCliente.teclaRecargar());
         com.axeliscore.registry.CoreEntities.ENTITIES.register(bus);
         com.axeliscore.registry.CoreBlocks.BLOCKS.register(bus);
@@ -81,6 +83,35 @@ public class AxelisCore {
     public static void use(String modid) {
         CoreUsers.add(modid);
         LOGGER.info("{} usa {}", modid, version());
+    }
+
+    private static final java.util.Set<String> ESTILO_AXELIS = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    static {
+        // los ejemplos del Core (el Coloso, las criaturas...) enseñan el estilo de los mods nuevos
+        ESTILO_AXELIS.add(MODID);
+    }
+
+    /**
+     * Los mods NUEVOS lo llaman en su constructor, junto a {@link #use}: todo lo que el Core dibuja solo para las cosas de ese mod
+     * (el cuadro de "lo que miras", la barra de vida y los números de daño de sus criaturas) sale con el estilo Axelis. Los mods que
+     * no lo llaman se quedan con el estilo de siempre. (Las ventanas se eligen aparte, con {@code Theme.AXELIS}.)
+     */
+    public static void estiloAxelis(String modid) {
+        ESTILO_AXELIS.add(modid);
+    }
+
+    /**
+     * ¿Hay algún mod con el estilo Axelis instalado (o están prendidos los ejemplos del Core)? Lo usa lo que es del jugador y no de
+     * un mod en particular, como los íconos de sus estados arriba de los corazones.
+     */
+    public static boolean hayEstiloAxelis() {
+        return ESTILO_AXELIS.size() > 1 || Ejemplos.activos();
+    }
+
+    /** ¿Ese mod pidió el estilo Axelis? */
+    public static boolean esAxelis(String modid) {
+        return modid != null && ESTILO_AXELIS.contains(modid);
     }
 
     /**

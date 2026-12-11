@@ -1,0 +1,118 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.poder_ferrox_cadena.aparecer": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.1,
+   "bones": {
+    "raiz": {
+     "scale": {
+      "0.0": [
+       0.3,
+       0.3,
+       1
+      ],
+      "0.1": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeOutBack"
+      }
+     }
+    }
+   }
+  },
+  "animation.poder_ferrox_cadena.ciclo": {
+   "loop": true,
+   "animation_length": 0.4,
+   "bones": {
+    "raiz": {
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "position": {
+      "0.0": [
+       0,
+       0.4,
+       0
+      ],
+      "0.1": [
+       0,
+       -0.4,
+       0
+      ],
+      "0.2": [
+       0,
+       0.4,
+       0
+      ],
+      "0.3": [
+       0,
+       -0.4,
+       0
+      ],
+      "0.4": [
+       0,
+       0.4,
+       0
+      ]
+     }
+    },
+    "a": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       8
+      ],
+      "0.2": {
+       "vector": [
+        0,
+        0,
+        -8
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.4": {
+       "vector": [
+        0,
+        0,
+        8
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "b": {
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       -10
+      ],
+      "0.2": {
+       "vector": [
+        0,
+        0,
+        10
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.4": {
+       "vector": [
+        0,
+        0,
+        -10
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    }
+   }
+  }
+ }
+}

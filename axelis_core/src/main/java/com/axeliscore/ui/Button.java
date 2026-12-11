@@ -25,7 +25,15 @@ public class Button extends Widget {
 
     @Override
     protected void draw(G g, int mx, int my, Theme t) {
-        Ui.button(g, x, y, w, h, label, hover, pressed && inside(mx, my), enabled, t);
+        Ui.button(g, x, y, w, h, label, hover, pressed && inside(mx, my), enabled, t, principal);
+    }
+
+    /** El botón principal de la pantalla (comprar, aceptar...). En el estilo Axelis sale dorado macizo; en los demás, igual. */
+    public boolean principal;
+
+    public Button principal() {
+        this.principal = true;
+        return this;
     }
 
     @Override

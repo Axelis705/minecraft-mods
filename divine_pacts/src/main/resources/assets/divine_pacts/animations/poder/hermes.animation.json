@@ -1,0 +1,231 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.poder_hermes.aparecer": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.2,
+   "bones": {
+    "alad": {
+     "scale": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.16": {
+       "vector": [
+        1.7,
+        1.7,
+        1.7
+       ],
+       "easing": "easeOutBack"
+      },
+      "0.2": [
+       1.7,
+       1.7,
+       1.7
+      ]
+     },
+     "rotation": {
+      "0.0": [
+       0,
+       -60,
+       0
+      ],
+      "0.2": {
+       "vector": [
+        0,
+        -30,
+        -30
+       ],
+       "easing": "easeOutQuad"
+      }
+     }
+    },
+    "alai": {
+     "scale": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.16": {
+       "vector": [
+        1.7,
+        1.7,
+        1.7
+       ],
+       "easing": "easeOutBack"
+      },
+      "0.2": [
+       1.7,
+       1.7,
+       1.7
+      ]
+     },
+     "rotation": {
+      "0.0": [
+       0,
+       60,
+       0
+      ],
+      "0.2": {
+       "vector": [
+        0,
+        30,
+        30
+       ],
+       "easing": "easeOutQuad"
+      }
+     }
+    }
+   }
+  },
+  "animation.poder_hermes.ciclo": {
+   "loop": true,
+   "animation_length": 0.3,
+   "bones": {
+    "alad": {
+     "scale": [
+      1.7,
+      1.7,
+      1.7
+     ],
+     "rotation": {
+      "0.0": [
+       0,
+       -30,
+       -30
+      ],
+      "0.15": {
+       "vector": [
+        0,
+        -62,
+        8
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.3": {
+       "vector": [
+        0,
+        -30,
+        -30
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "alai": {
+     "scale": [
+      1.7,
+      1.7,
+      1.7
+     ],
+     "rotation": {
+      "0.0": [
+       0,
+       30,
+       30
+      ],
+      "0.15": {
+       "vector": [
+        0,
+        62,
+        -8
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.3": {
+       "vector": [
+        0,
+        30,
+        30
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    }
+   }
+  },
+  "animation.poder_hermes.irse": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.4,
+   "bones": {
+    "alad": {
+     "scale": {
+      "0.0": [
+       1.7,
+       1.7,
+       1.7
+      ],
+      "0.38": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInQuad"
+      },
+      "0.4": [
+       0,
+       0,
+       0
+      ]
+     },
+     "rotation": {
+      "0.0": [
+       0,
+       -30,
+       -30
+      ],
+      "0.4": {
+       "vector": [
+        0,
+        -70,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "alai": {
+     "scale": {
+      "0.0": [
+       1.7,
+       1.7,
+       1.7
+      ],
+      "0.38": {
+       "vector": [
+        0,
+        0,
+        0
+       ],
+       "easing": "easeInQuad"
+      },
+      "0.4": [
+       0,
+       0,
+       0
+      ]
+     },
+     "rotation": {
+      "0.0": [
+       0,
+       30,
+       30
+      ],
+      "0.4": {
+       "vector": [
+        0,
+        70,
+        0
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    }
+   }
+  }
+ }
+}

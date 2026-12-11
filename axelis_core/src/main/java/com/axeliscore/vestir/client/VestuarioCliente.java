@@ -204,7 +204,8 @@ public final class VestuarioCliente {
             Prenda.Parte parte = Prenda.parteDe(geo.bones[geo.roots[i]].name);
             // un grupo que no es parte del cuerpo va con el cuerpo
             int k = (parte == null ? Prenda.Parte.CUERPO : parte).ordinal();
-            if (o[k] != null && (parte == null || p.partes.contains(parte))) {
+            if (o[k] != null && (parte == null || p.partes.contains(parte))
+                    && !p.tapada(parte == null ? Prenda.Parte.CUERPO : parte, c.entidad())) {
                 base[i] = o[k];
                 baseN[i] = on[k];
                 alguna = true;

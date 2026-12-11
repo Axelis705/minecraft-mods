@@ -1,0 +1,740 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.poder_hermes_estela.aparecer": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 1.3,
+   "bones": {
+    "aro0": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.03": {
+       "post": [
+        0.3,
+        0.3,
+        1
+       ],
+       "lerp_mode": "step"
+      },
+      "0.17": {
+       "vector": [
+        1.7,
+        1.7,
+        1
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.58": {
+       "vector": [
+        2.6,
+        2.6,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.93": {
+       "vector": [
+        3.0,
+        3.0,
+        0
+       ],
+       "easing": "linear"
+      },
+      "0.95": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      }
+     },
+     "rotation": {
+      "0.03": [
+       0,
+       0,
+       0
+      ],
+      "0.93": {
+       "vector": [
+        0,
+        0,
+        -120
+       ],
+       "easing": "easeOutQuad"
+      }
+     }
+    },
+    "aro1": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.12": {
+       "post": [
+        0.3,
+        0.3,
+        1
+       ],
+       "lerp_mode": "step"
+      },
+      "0.26": {
+       "vector": [
+        1.7,
+        1.7,
+        1
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.67": {
+       "vector": [
+        2.6,
+        2.6,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.02": {
+       "vector": [
+        3.0,
+        3.0,
+        0
+       ],
+       "easing": "linear"
+      },
+      "1.04": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      }
+     },
+     "rotation": {
+      "0.12": [
+       0,
+       0,
+       0
+      ],
+      "1.02": {
+       "vector": [
+        0,
+        0,
+        120
+       ],
+       "easing": "easeOutQuad"
+      }
+     }
+    },
+    "aro2": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.22": {
+       "post": [
+        0.3,
+        0.3,
+        1
+       ],
+       "lerp_mode": "step"
+      },
+      "0.36": {
+       "vector": [
+        1.7,
+        1.7,
+        1
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.77": {
+       "vector": [
+        2.6,
+        2.6,
+        1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.12": {
+       "vector": [
+        3.0,
+        3.0,
+        0
+       ],
+       "easing": "linear"
+      },
+      "1.14": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      }
+     },
+     "rotation": {
+      "0.22": [
+       0,
+       0,
+       0
+      ],
+      "1.12": {
+       "vector": [
+        0,
+        0,
+        -120
+       ],
+       "easing": "easeOutQuad"
+      }
+     }
+    },
+    "raya0": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.008": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.128": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.508": {
+       "vector": [
+        0.5,
+        0.5,
+        1.1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.808": {
+       "vector": [
+        0,
+        0,
+        1.2
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "raya1": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.0266": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.1466": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.5266": {
+       "vector": [
+        0.5,
+        0.5,
+        1.1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.8266": {
+       "vector": [
+        0,
+        0,
+        1.2
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "raya2": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.0257": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.1457": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.5257": {
+       "vector": [
+        0.5,
+        0.5,
+        1.1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.8257": {
+       "vector": [
+        0,
+        0,
+        1.2
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "raya3": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.0232": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.1432": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.5232": {
+       "vector": [
+        0.5,
+        0.5,
+        1.1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.8232": {
+       "vector": [
+        0,
+        0,
+        1.2
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "raya4": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.1056": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.2256": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.6056": {
+       "vector": [
+        0.5,
+        0.5,
+        1.1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.9056": {
+       "vector": [
+        0,
+        0,
+        1.2
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "raya5": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.0213": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.1413": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.5213": {
+       "vector": [
+        0.5,
+        0.5,
+        1.1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.8213": {
+       "vector": [
+        0,
+        0,
+        1.2
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "raya6": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.0657": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.1857": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.5657": {
+       "vector": [
+        0.5,
+        0.5,
+        1.1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.8657": {
+       "vector": [
+        0,
+        0,
+        1.2
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "raya7": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.1018": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.2218": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.6018": {
+       "vector": [
+        0.5,
+        0.5,
+        1.1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.9018": {
+       "vector": [
+        0,
+        0,
+        1.2
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "raya8": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.0194": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.1394": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.5194": {
+       "vector": [
+        0.5,
+        0.5,
+        1.1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.8194": {
+       "vector": [
+        0,
+        0,
+        1.2
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "raya9": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.0752": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.1952": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.5752": {
+       "vector": [
+        0.5,
+        0.5,
+        1.1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.8752": {
+       "vector": [
+        0,
+        0,
+        1.2
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "raya10": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.1197": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.2397": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.6197": {
+       "vector": [
+        0.5,
+        0.5,
+        1.1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.9197": {
+       "vector": [
+        0,
+        0,
+        1.2
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "raya11": {
+     "scale": {
+      "0.0": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      },
+      "0.0332": {
+       "post": [
+        1,
+        1,
+        0.05
+       ],
+       "lerp_mode": "step"
+      },
+      "0.1532": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeOutQuad"
+      },
+      "0.5332": {
+       "vector": [
+        0.5,
+        0.5,
+        1.1
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.8332": {
+       "vector": [
+        0,
+        0,
+        1.2
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    }
+   }
+  }
+ }
+}

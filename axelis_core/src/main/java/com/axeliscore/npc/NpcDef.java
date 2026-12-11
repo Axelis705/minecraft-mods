@@ -31,6 +31,10 @@ public final class NpcDef {
 
     public final String id;
     ResourceLocation piel;
+    /** Modelo propio (personajes del Core 2.0) o null = forma de jugador. */
+    ResourceLocation modelo;
+    /** Tono de su voz al hablar (1 = normal, 0.75 grave, 1.3 agudo; 0 = sin voz). */
+    float voz = 1F;
     Theme tema = Theme.PERGAMINO;
     final List<String> saludos = new ArrayList<>();
     Tienda tienda;
@@ -64,6 +68,33 @@ public final class NpcDef {
     public NpcDef piel(ResourceLocation tex) {
         this.piel = tex;
         return this;
+    }
+
+    /**
+     * Personaje con MODELO PROPIO (hecho con herramientas/personaje.py): usa {@code assets/<mod>/geo/personaje_<nombre>.geo.json} y
+     * {@code assets/<mod>/textures/entity/personaje/<nombre>.png} en vez de una piel de jugador. Su cara actúa (emociones).
+     */
+    public NpcDef personaje(String modid, String nombre) {
+        this.modelo = nombre == null ? null : com.axeliscore.plat.Ids.rl(modid, "geo/personaje_" + nombre + ".geo.json");
+        if (nombre != null) {
+            this.piel = com.axeliscore.plat.Ids.rl(modid, "textures/entity/personaje/" + nombre + ".png");
+        }
+        return this;
+    }
+
+    /** El modelo propio (null = forma de jugador). */
+    public ResourceLocation modelo() {
+        return modelo;
+    }
+
+    /** Tono de su voz al hablar: 1 normal, menos de 1 más grave, más de 1 más agudo; 0 = no suena. */
+    public NpcDef voz(float tono) {
+        this.voz = tono;
+        return this;
+    }
+
+    public float voz() {
+        return voz;
     }
 
     /** Colores de su ventana. */

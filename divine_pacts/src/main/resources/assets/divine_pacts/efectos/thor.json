@@ -1,0 +1,35 @@
+{
+ "capas": [
+  {
+   "particula": "chispa_luz",
+   "forma": "esfera",
+   "cuantas": 18,
+   "velocidad": 0.4,
+   "radio": 0.3,
+   "alto": 1.2,
+   "color": "#FFFFFF",
+   "color2": "#F2D34E",
+   "tam": 0.13,
+   "vida": 16,
+   "gravedad": 0.03,
+   "friccion": 0.94,
+   "hacia": "afuera"
+  },
+  {
+   "particula": "luz",
+   "forma": "espiral",
+   "cuantas": 24,
+   "velocidad": 0,
+   "color": "#FFFFFF",
+   "color2": "#F2D34E",
+   "tam": 0.3,
+   "tam2": 0.08,
+   "vida": 12,
+   "brillo": 0.9,
+   "radio": 0.7,
+   "alto": 2.0,
+   "vueltas": 2,
+   "duracion": 6
+  }
+ ]
+}

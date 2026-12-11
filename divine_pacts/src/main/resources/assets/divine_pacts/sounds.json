@@ -1,0 +1,978 @@
+{
+  "k.impact_bell_heavy": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/impact_bell_heavy_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_bell_heavy_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_bell_heavy_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_bell_heavy_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_bell_heavy_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.impact_glass_heavy": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/impact_glass_heavy_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_glass_heavy_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_glass_heavy_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_glass_heavy_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_glass_heavy_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.impact_glass_medium": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/impact_glass_medium_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_glass_medium_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_glass_medium_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_glass_medium_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_glass_medium_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.impact_metal_heavy": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/impact_metal_heavy_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_metal_heavy_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_metal_heavy_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_metal_heavy_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_metal_heavy_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.impact_metal_medium": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/impact_metal_medium_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_metal_medium_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_metal_medium_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_metal_medium_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_metal_medium_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.impact_mining": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/impact_mining_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_mining_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_mining_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_mining_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_mining_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.impact_plate_heavy": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/impact_plate_heavy_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_plate_heavy_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_plate_heavy_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_plate_heavy_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_plate_heavy_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.impact_punch_heavy": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/impact_punch_heavy_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_punch_heavy_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_punch_heavy_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_punch_heavy_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_punch_heavy_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.impact_soft_heavy": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/impact_soft_heavy_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_soft_heavy_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_soft_heavy_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_soft_heavy_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_soft_heavy_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.impact_wood_heavy": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/impact_wood_heavy_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_wood_heavy_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_wood_heavy_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_wood_heavy_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/impact_wood_heavy_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.click": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/click_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/click_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/click_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/click_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/click_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.select": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/select_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/select_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/select_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/select_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/select_4",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/select_5",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/select_6",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/select_7",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.switch": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/switch_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/switch_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/switch_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/switch_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/switch_4",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/switch_5",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/switch_6",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.tick": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/tick_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/tick_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/tick_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.open": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/open_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/open_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/open_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/open_3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.close": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/close_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/close_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/close_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/close_3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.confirmation": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/confirmation_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/confirmation_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/confirmation_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/confirmation_3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.error": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/error_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/error_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/error_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/error_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/error_4",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/error_5",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/error_6",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/error_7",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.maximize": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/maximize_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/maximize_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/maximize_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/maximize_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/maximize_4",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/maximize_5",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/maximize_6",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/maximize_7",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/maximize_8",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.minimize": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/minimize_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/minimize_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/minimize_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/minimize_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/minimize_4",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/minimize_5",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/minimize_6",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/minimize_7",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/minimize_8",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.bong": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/bong_0",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.question": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/question_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/question_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/question_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/question_3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.drop": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/drop_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/drop_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/drop_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/drop_3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.toggle": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/toggle_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/toggle_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/toggle_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/toggle_3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.draw_knife": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/draw_knife_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/draw_knife_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/draw_knife_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.metal_latch": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/metal_latch_0",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.metal_click": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/metal_click_0",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.cloth": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/cloth_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/cloth_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/cloth_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/cloth_3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.book_open": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/book_open_0",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.book_flip": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/book_flip_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/book_flip_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/book_flip_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.chop": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/chop_0",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.knife_slice": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/knife_slice_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/knife_slice_1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.metal_pot": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/metal_pot_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/metal_pot_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/metal_pot_2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.force_field": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/force_field_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/force_field_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/force_field_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/force_field_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/force_field_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.explosion_crunch": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/explosion_crunch_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/explosion_crunch_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/explosion_crunch_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/explosion_crunch_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/explosion_crunch_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.low_frequency_explosion": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/low_frequency_explosion_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/low_frequency_explosion_1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.thruster_fire": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/thruster_fire_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/thruster_fire_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/thruster_fire_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/thruster_fire_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/thruster_fire_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.laser_large": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/laser_large_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/laser_large_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/laser_large_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/laser_large_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/laser_large_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.space_engine_low": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/space_engine_low_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/space_engine_low_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/space_engine_low_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/space_engine_low_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/space_engine_low_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.space_engine_large": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/space_engine_large_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/space_engine_large_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/space_engine_large_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/space_engine_large_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/space_engine_large_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.slime": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/slime_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/slime_1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "k.engine_circular": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k/engine_circular_0",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/engine_circular_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/engine_circular_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/engine_circular_3",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "divine_pacts:k/engine_circular_4",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "ui.abrir": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k.open",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "ui.pasar": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k.select",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "ui.azar": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k.tick",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "ui.listo": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k.confirmation",
+        "type": "event",
+        "volume": 0.9,
+        "pitch": 1.0
+      }
+    ]
+  },
+  "ui.pacto": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k.impact_bell_heavy",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.7
+      }
+    ]
+  },
+  "ui.nivel": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k.maximize",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "ui.baja": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k.minimize",
+        "type": "event",
+        "volume": 1.0,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "ui.no": {
+    "sounds": [
+      {
+        "name": "divine_pacts:k.error",
+        "type": "event",
+        "volume": 0.8,
+        "pitch": 0.9
+      }
+    ]
+  }
+}

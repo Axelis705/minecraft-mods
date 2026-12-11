@@ -1,0 +1,318 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.poder_morvek_brote.aparecer": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.35,
+   "bones": {
+    "h0": {
+     "scale": {
+      "0.0": [
+       0.3,
+       0,
+       0.3
+      ],
+      "0.22": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeOutBack"
+      },
+      "0.35": [
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    "h1": {
+     "scale": {
+      "0.0": [
+       0.3,
+       0,
+       0.3
+      ],
+      "0.05": [
+       0.3,
+       0,
+       0.3
+      ],
+      "0.27": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeOutBack"
+      },
+      "0.35": [
+       1,
+       1,
+       1
+      ]
+     }
+    },
+    "h2": {
+     "scale": {
+      "0.0": [
+       0.3,
+       0,
+       0.3
+      ],
+      "0.1": [
+       0.3,
+       0,
+       0.3
+      ],
+      "0.32": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeOutBack"
+      },
+      "0.35": [
+       1,
+       1,
+       1
+      ]
+     }
+    }
+   }
+  },
+  "animation.poder_morvek_brote.ciclo": {
+   "loop": true,
+   "animation_length": 1.0,
+   "bones": {
+    "h0": {
+     "scale": {
+      "0.0": [
+       1,
+       1,
+       1
+      ],
+      "0.3": {
+       "vector": [
+        1.12,
+        0.9,
+        1.12
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.6": {
+       "vector": [
+        0.96,
+        1.08,
+        0.96
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.0": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "h1": {
+     "scale": {
+      "0.0": [
+       1,
+       1,
+       1
+      ],
+      "0.4": {
+       "vector": [
+        1.12,
+        0.9,
+        1.12
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.7": {
+       "vector": [
+        0.96,
+        1.08,
+        0.96
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.0": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    },
+    "h2": {
+     "scale": {
+      "0.0": [
+       1,
+       1,
+       1
+      ],
+      "0.5": {
+       "vector": [
+        1.12,
+        0.9,
+        1.12
+       ],
+       "easing": "easeInOutSine"
+      },
+      "0.8": {
+       "vector": [
+        0.96,
+        1.08,
+        0.96
+       ],
+       "easing": "easeInOutSine"
+      },
+      "1.0": {
+       "vector": [
+        1,
+        1,
+        1
+       ],
+       "easing": "easeInOutSine"
+      }
+     }
+    }
+   }
+  },
+  "animation.poder_morvek_brote.irse": {
+   "loop": "hold_on_last_frame",
+   "animation_length": 0.4,
+   "bones": {
+    "h0": {
+     "scale": {
+      "0.0": [
+       1,
+       1,
+       1
+      ],
+      "0.35": {
+       "vector": [
+        0.4,
+        0,
+        0.4
+       ],
+       "easing": "easeInQuad"
+      },
+      "0.4": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      }
+     },
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.35": {
+       "vector": [
+        0,
+        0,
+        -24
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "h1": {
+     "scale": {
+      "0.0": [
+       1,
+       1,
+       1
+      ],
+      "0.35": {
+       "vector": [
+        0.4,
+        0,
+        0.4
+       ],
+       "easing": "easeInQuad"
+      },
+      "0.4": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      }
+     },
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.35": {
+       "vector": [
+        0,
+        0,
+        18
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    },
+    "h2": {
+     "scale": {
+      "0.0": [
+       1,
+       1,
+       1
+      ],
+      "0.35": {
+       "vector": [
+        0.4,
+        0,
+        0.4
+       ],
+       "easing": "easeInQuad"
+      },
+      "0.4": {
+       "post": [
+        0,
+        0,
+        0
+       ],
+       "lerp_mode": "step"
+      }
+     },
+     "rotation": {
+      "0.0": [
+       0,
+       0,
+       0
+      ],
+      "0.35": {
+       "vector": [
+        0,
+        0,
+        28
+       ],
+       "easing": "easeInQuad"
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -24,7 +24,7 @@ import net.minecraft.world.phys.Vec3;
  *     <li>{@code estado <nombre> [segundos] [nivel]}: un estado en uno mismo (en supervivencia).</li>
  *     <li>{@code avisos}: una figura de cada forma (sin daño) para verlas llenarse.</li>
  *     <li>{@code proyectiles}: los proyectiles de muestra, despacio.</li>
- *     <li>{@code jefe}: el Coloso enfrente; {@code fase <n>} y {@code ataque <nombre>} para el jefe más cercano.</li>
+ *     <li>{@code jefe}: el Coloso enfrente ({@code jefe dormido}: como estatua, hasta acercarse; {@code despertar} lo despierta); {@code fase <n>} y {@code ataque <nombre>} para el jefe más cercano.</li>
  * </ul>
  */
 public final class CombateComandos {
@@ -43,9 +43,12 @@ public final class CombateComandos {
                 .then(Commands.literal("limpiar").executes(CombateComandos::limpiar))
                 .then(Commands.literal("avisos").executes(CombateComandos::avisos))
                 .then(Commands.literal("proyectiles").executes(CombateComandos::proyectiles))
-                .then(Commands.literal("jefe").executes(CombateComandos::jefe))
+                .then(Commands.literal("jefe").executes(c -> jefe(c, false)).then(Commands.literal("dormido").executes(c -> jefe(c, true))))
+                .then(Commands.literal("despertar").executes(CombateComandos::despertar))
                 .then(Commands.literal("fase").then(Commands.argument("n", IntegerArgumentType.integer(0, 9)).executes(CombateComandos::fase)))
                 .then(Commands.literal("ataque").then(Commands.argument("nombre", StringArgumentType.word()).executes(CombateComandos::ataque)))
+                .then(Commands.literal("molde").then(Commands.argument("nombre", StringArgumentType.word()).executes(CombateComandos::molde)))
+                .then(Commands.literal("moldes").executes(CombateComandos::moldes))
                 .then(Commands.literal("prueba").executes(CombateComandos::prueba))
                 .then(Commands.literal("revisar").executes(CombateComandos::revisar));
     }
@@ -73,11 +76,18 @@ public final class CombateComandos {
         float mult = Estados.multiplicadorDano(m);
         blancoPrueba = m;
         vidaPrueba = m.getHealth();
+        // el resultado sale solo cuando le pegan (o a los 15 segundos de juego si no): no depende de lo rápido que vaya la máquina
+        relojPrueba = 300;
+        if (!vigilando) {
+            vigilando = true;
+            com.axeliscore.AxelisCore.onServerTick(srv -> vigilar());
+        }
         Aviso.circulo(l, m.position(), 2F, 10).dano(null, 3).sonido("", 0, 0).particulas("crit").lanzar();
         Proyectil.hacia(l, CoreProyectiles.FUEGO, null, m.position().add(5, 1.5, 0), m, 0.6F);
         Coloso col = Plat.create(CoreEntities.COLOSO.get(), l);
         Vec3 q = s.getPosition().add(-8, 0, -8);
         col.moveTo(q.x, Combate.suelo(l, q), q.z, 0, 0);
+        col.dormir(false);
         l.addFreshEntity(col);
         col.forzarFase(1);
         String r = "AXCORE_COMBATE estados=" + est + " marcado=" + String.format(java.util.Locale.ROOT, "%.2f", mult) + " jefe=" + col.fase()
@@ -85,6 +95,24 @@ public final class CombateComandos {
         com.axeliscore.AxelisCore.LOGGER.info(r);
         s.sendSuccess(() -> Component.literal(r), false);
         return 1;
+    }
+
+    private static int relojPrueba;
+    private static boolean vigilando;
+
+    /** (Pruebas) Cada tick del servidor después de {@code combate prueba}: avisa en el registro en cuanto el blanco recibe el golpe. */
+    private static void vigilar() {
+        if (relojPrueba <= 0 || blancoPrueba == null) {
+            return;
+        }
+        relojPrueba--;
+        boolean ok = blancoPrueba.getHealth() < vidaPrueba;
+        if (ok || relojPrueba == 0) {
+            com.axeliscore.AxelisCore.LOGGER.info("AXCORE_COMBATE_GOLPES {} vida={}/{} quemado={} ticks={} edad={} vivo={} en={}", ok ? "ok" : "MAL",
+                    blancoPrueba.getHealth(), vidaPrueba, Estados.tiene(blancoPrueba, Estados.QUEMADO), 300 - relojPrueba, blancoPrueba.tickCount,
+                    blancoPrueba.isAlive() && !blancoPrueba.isRemoved(), blancoPrueba.blockPosition().toShortString());
+            relojPrueba = 0;
+        }
     }
 
     private static int revisar(CommandContext<CommandSourceStack> c) {
@@ -192,7 +220,7 @@ public final class CombateComandos {
         return 1;
     }
 
-    private static int jefe(CommandContext<CommandSourceStack> c) {
+    private static int jefe(CommandContext<CommandSourceStack> c, boolean dormido) {
         if (!com.axeliscore.Ejemplos.activos()) {
             return com.axeliscore.Ejemplos.noEstan(c.getSource());
         }
@@ -204,8 +232,22 @@ public final class CombateComandos {
             return 0;
         }
         col.moveTo(p.x, Combate.suelo(l, p), p.z, s.getRotation().y + 180F, 0);
+        col.setYBodyRot(s.getRotation().y + 180F);
+        col.setYHeadRot(s.getRotation().y + 180F);
+        col.dormir(dormido);
         l.addFreshEntity(col);
-        s.sendSuccess(() -> Component.literal("¡Ahí viene el Coloso!"), false);
+        s.sendSuccess(() -> Component.literal(dormido ? "El Coloso duerme: acércate (o pégale) para despertarlo." : "¡Ahí viene el Coloso!"), false);
+        return 1;
+    }
+
+    /** Despierta al jefe más cercano (con su animación y su letrero). */
+    private static int despertar(CommandContext<CommandSourceStack> c) {
+        Jefe j = cercano(c.getSource());
+        if (j == null || !j.dormido()) {
+            c.getSource().sendFailure(Component.literal("No hay un jefe dormido cerca."));
+            return 0;
+        }
+        j.despertarAhora();
         return 1;
     }
 
@@ -215,7 +257,8 @@ public final class CombateComandos {
         double bd = Double.MAX_VALUE;
         for (Jefe j : s.getLevel().getEntitiesOfClass(Jefe.class, new AABB(p.x - 48, p.y - 24, p.z - 48, p.x + 48, p.y + 24, p.z + 48))) {
             double d = j.distanceToSqr(p);
-            if (d < bd) {
+            // uno que se está muriendo no cuenta (su animación de muerte dura unos segundos)
+            if (j.isAlive() && d < bd) {
                 bd = d;
                 best = j;
             }
@@ -250,6 +293,36 @@ public final class CombateComandos {
         }
         j.empezar(a, t);
         return 1;
+    }
+
+    /** El jefe más cercano hace un molde de {@link Moldes} (con los clips del Coloso) contra quien da el comando. */
+    private static int molde(CommandContext<CommandSourceStack> c) {
+        Jefe j = cercano(c.getSource());
+        if (j == null) {
+            c.getSource().sendFailure(Component.literal("No hay jefes cerca"));
+            return 0;
+        }
+        Ataque a = Moldes.muestra(StringArgumentType.getString(c, "nombre"));
+        if (a == null) {
+            c.getSource().sendFailure(Component.literal("Moldes: circulo, cono, anillo, abanico, lluvia, embestida, salto, invocar"));
+            return 0;
+        }
+        LivingEntity t = c.getSource().getEntity() instanceof LivingEntity le ? le : j.getTarget();
+        if (t == null && c.getSource().getEntity() == null) {
+            t = s(c);
+        }
+        j.empezar(a, t);
+        return 1;
+    }
+
+    /** Prueba todos los moldes uno por uno (tarda unos 30 segundos): el resultado sale en el registro como AXCORE_MOLDES. */
+    private static int moldes(CommandContext<CommandSourceStack> c) {
+        if (!com.axeliscore.Ejemplos.activos()) {
+            return com.axeliscore.Ejemplos.noEstan(c.getSource());
+        }
+        boolean ok = MoldesPrueba.empezar(c.getSource().getLevel(), c.getSource().getPosition());
+        c.getSource().sendSuccess(() -> Component.literal(ok ? "Probando los moldes de ataques (unos 30 segundos)..." : "Ya hay una prueba en marcha"), false);
+        return ok ? 1 : 0;
     }
 
     private static LivingEntity s(CommandContext<CommandSourceStack> c) {
