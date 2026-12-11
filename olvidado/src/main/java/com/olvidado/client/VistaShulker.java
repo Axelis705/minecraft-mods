@@ -74,7 +74,7 @@ public final class VistaShulker {
         if (l == null) {
             return;
         }
-        DyeColor c = ShulkerBoxBlock.getColorFromItem(e.getItemStack().getItem());
+        DyeColor c = Block.byItem(e.getItemStack().getItem()) instanceof ShulkerBoxBlock sb ? sb.getColor() : null;
         int color = c == null ? 0x8B6B9A : c.getTextColor();
         var el = e.getTooltipElements();
         el.add(Math.min(1, el.size()), Either.right(new Contenido(l, color)));
