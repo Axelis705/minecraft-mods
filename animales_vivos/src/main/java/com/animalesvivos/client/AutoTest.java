@@ -58,16 +58,15 @@ final class AutoTest {
             check(cerca.size() >= 3, "los pollitos siguieron al jugador (" + cerca.size() + " cerca)");
         }));
         // caminando, con la cámara de frente (tercera persona): se ve al jugador con la fila de pollitos detrás
+        // de espaldas a los pollitos, con la cámara de frente y desde arriba: se ve al jugador con su fila de pollitos detrás
         foto("02_pollitos_lado", 1300, () -> {
             mc.player.setYRot(180F);
-            mc.player.setXRot(15F);
-            mc.options.keyUp.setDown(true);
+            mc.player.setXRot(-28F);
             mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
         });
-        paso("parar 2", 900, () -> {
-            mc.options.keyUp.setDown(false);
-            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
-        });
+        paso("camara normal", 300, () -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+        paso("caminar 2", 900, () -> mc.options.keyUp.setDown(true));
+        paso("parar 2", 900, () -> mc.options.keyUp.setDown(false));
         foto("03_pollitos_detras", 700, () -> {
             mc.player.setYRot(20F);
             mc.player.setXRot(35F);
