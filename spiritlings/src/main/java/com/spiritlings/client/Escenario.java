@@ -257,14 +257,17 @@ final class Escenario {
             // ---------------------------------------------------------------- el farol: el hogar donde descansan los demás
             t.add("farol", 4500, () -> {
                 Screens.close();
+                t.cmd("fill 1 -61 -3 3 -61 0 minecraft:farmland");
+                t.cmd("fill 1 -60 -3 3 -60 0 minecraft:wheat[age=0]");
                 t.cmd("execute positioned 0 -60 -1 run spiritlings hogar");
                 t.lookFrom(0.5, -60, -5.0, 0.5, -59.4, -0.5);
             });
             t.photo("80_farol_de_dia", 500, () -> t.check(enElFarol() == 5, "los que no me acompañan descansan en el farol (" + enElFarol() + ")"));
             t.photo("81_farol_de_noche", 4500, () -> t.cmd("time set 18000"));
             t.photo("82_farol_tercera", 1500, () -> camara(CameraType.THIRD_PERSON_BACK));
+            t.add("crecer", 6000, () -> camara(CameraType.FIRST_PERSON));
             t.add("fin", 500, () -> {
-                camara(CameraType.FIRST_PERSON);
+                t.check(Espiritus.jardinCrecio > 0, "con Brote descansando, crecen los cultivos junto al farol (" + Espiritus.jardinCrecio + ")");
                 t.cmd("spiritlings ver");
             });
         });

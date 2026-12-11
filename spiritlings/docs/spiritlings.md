@@ -28,7 +28,9 @@ Usa Axelis Core 2.0.1 (va dentro del jar). Versiones: 1.20.1 y 26.3.
 4. Teclas (se cambian en los controles): **V** truco, **B** ventana de tus espiritines, **H** llamarlo o guardarlo.
 5. **Farol de espíritus** (linterna al centro, amatista arriba y a los lados, losa de piedra lisa abajo): es su hogar. Los que no te
    acompañan salen a dar vueltas a su alrededor cuando andas cerca; de noche duermen pegados a su luz; ahí su lazo sigue creciendo
-   (1 punto por minuto). Agachado + clic en uno y ese pasa a acompañarte. Un farol por jugador (poner otro muda el hogar).
+   (1 punto por minuto). Mientras estás a menos de 10 bloques, cada uno de los que descansan te da su bendición (fuego: no te quemas;
+   agua: regeneración; tierra: prisa; aire: velocidad; luz: visión nocturna; sombra: resistencia) y, si descansa Brote, los
+   cultivos a 6 bloques del farol crecen más rápido. Agachado + clic en uno y ese pasa a acompañarte. Un farol por jugador (poner otro muda el hogar).
 6. **Carga lo que le des**: agachado + clic con un objeto en la mano y lo lleva en su manita (con la mano vacía te lo devuelve).
 7. **Nueve logros** en su propia pestaña (primer amigo, golosina, regalo, sombrero con vida, hogar, evolución, nivel 20, los cinco y
    el secreto). **Opciones** en `config/spiritlings.json`.

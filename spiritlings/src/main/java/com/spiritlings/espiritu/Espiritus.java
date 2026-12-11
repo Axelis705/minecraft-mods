@@ -66,7 +66,7 @@ public final class Espiritus {
         c.save();
     }
     /** (Pruebas) Cuántos han nacido, evolucionado y hecho su truco. */
-    public static int nacidos, evolucionados, trucos;
+    public static int nacidos, evolucionados, trucos, jardinCrecio;
 
     private Espiritus() {
     }
@@ -540,6 +540,38 @@ public final class Espiritus {
                 ent.descansar(pos, i, cuantos);
             }
             i++;
+        }
+        if (ayudas && reloj % 80 == 0 && p.distanceToSqr(Vec3.atCenterOf(pos)) < 10 * 10) {
+            // en casa, cada uno de los que descansan te da su bendición mientras andes cerca
+            for (Elemento e : m.keySet()) {
+                switch (e) {
+                    case FUEGO -> Plat.efecto(p, "minecraft:fire_resistance", 160, 0);
+                    case AGUA -> Plat.efecto(p, "minecraft:regeneration", 160, 0);
+                    case TIERRA -> Plat.efecto(p, "minecraft:haste", 160, 0);
+                    case AIRE -> Plat.efecto(p, "minecraft:speed", 160, 0);
+                    case LUZ -> Plat.efecto(p, "minecraft:night_vision", 320, 0);
+                    case SOMBRA -> Plat.efecto(p, "minecraft:resistance", 160, 0);
+                    default -> {
+                    }
+                }
+            }
+        }
+        if (reloj % 200 == 0 && m.containsKey(Elemento.TIERRA)) {
+            // y si descansa el de tierra, los cultivos de alrededor del farol crecen más rápido
+            java.util.List<BlockPos> verdes = new java.util.ArrayList<>();
+            for (BlockPos c : BlockPos.betweenClosed(pos.offset(-6, -1, -6), pos.offset(6, 1, 6))) {
+                if (l.getBlockState(c).getBlock() instanceof net.minecraft.world.level.block.CropBlock crop && !crop.isMaxAge(l.getBlockState(c))) {
+                    verdes.add(c.immutable());
+                }
+            }
+            if (!verdes.isEmpty()) {
+                BlockPos c = verdes.get(p.getRandom().nextInt(verdes.size()));
+                net.minecraft.world.level.block.state.BlockState st = l.getBlockState(c);
+                net.minecraft.world.level.block.CropBlock crop = (net.minecraft.world.level.block.CropBlock) st.getBlock();
+                l.setBlock(c, crop.getStateForAge(Math.min(crop.getMaxAge(), crop.getAge(st) + 1)), 2);
+                Combate.particulas(l, "minecraft:happy_villager", Vec3.atCenterOf(c), 3, 0.25, 0.25, 0.25, 0);
+                jardinCrecio++;
+            }
         }
         if (reloj % 1200 == 0) {
             // mientras descansan en su hogar, su lazo sigue creciendo
