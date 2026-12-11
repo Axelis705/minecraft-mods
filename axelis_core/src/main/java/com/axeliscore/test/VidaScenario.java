@@ -264,7 +264,7 @@ final class VidaScenario {
                 new net.minecraft.world.phys.BlockHitResult(new net.minecraft.world.phys.Vec3(3.5, -59.5, 41.1), net.minecraft.core.Direction.SOUTH,
                         new net.minecraft.core.BlockPos(3, -60, 41), false)));
         t.waitFor("el clic en el letrero de un cofre abre el cofre", 5000, () -> Vida.atravesados == atr[0] + 1
-                && mc().screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>);
+                && com.axeliscore.plat.client.Screens.current() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>);
         t.add("vida: cerrar el cofre", 700, () -> {
             mc().player.closeContainer();
             t.cmd("item replace entity @a weapon.mainhand with minecraft:diamond");
@@ -292,7 +292,7 @@ final class VidaScenario {
             });
         }
         t.add("vida: a través del marco", 500, () -> {
-            boolean abierto = mc().screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>;
+            boolean abierto = com.axeliscore.plat.client.Screens.current() instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>;
             int giro = 0;
             for (net.minecraft.world.entity.Entity e : mc().level.entitiesForRendering()) {
                 if (e instanceof net.minecraft.world.entity.decoration.ItemFrame f) {

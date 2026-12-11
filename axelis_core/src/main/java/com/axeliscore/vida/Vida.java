@@ -117,12 +117,12 @@ public final class Vida {
         //$$ PlayerInteractEvent.RightClickBlock.BUS.addListener(Vida::alClicBloque);
         //$$ PlayerInteractEvent.RightClickBlock.BUS.addListener(
         //$$         (java.util.function.Predicate<PlayerInteractEvent.RightClickBlock>) Vida::atravesLetrero);
-        //$$ PlayerInteractEvent.EntityInteract.BUS.addListener(
-        //$$         (java.util.function.Predicate<PlayerInteractEvent.EntityInteract>) e -> atravesMarco(e.getEntity(), e.getTarget(), e.getHand()));
         //$$ net.minecraftforge.event.level.BlockEvent.FarmlandTrampleEvent.BUS.addListener(
         //$$         (java.util.function.Predicate<net.minecraftforge.event.level.BlockEvent.FarmlandTrampleEvent>) e -> noPisa(e.getEntity()));
         //$$ PlayerInteractEvent.EntityInteractSpecific.BUS.addListener(
-        //$$         (java.util.function.Predicate<PlayerInteractEvent.EntityInteractSpecific>) e -> posar(e.getEntity(), e.getTarget(), e.getHand()));
+        //$$         (java.util.function.Predicate<PlayerInteractEvent.EntityInteractSpecific>) e -> posar(e.getEntity(), e.getTarget(), e.getHand())
+        //$$                 // (en 26.x el clic a una criatura es uno solo: no existe EntityInteract aparte)
+        //$$                 || atravesMarco(e.getEntity(), e.getTarget(), e.getHand()));
         //$$ net.minecraftforge.event.entity.living.LivingAttackEvent.BUS.addListener(
         //$$         (java.util.function.Predicate<net.minecraftforge.event.entity.living.LivingAttackEvent>) e -> protege(e.getEntity(), e.getSource()));
         //#else
