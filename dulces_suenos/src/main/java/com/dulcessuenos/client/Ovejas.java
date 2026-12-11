@@ -25,6 +25,18 @@ public final class Ovejas {
     private Ovejas() {
     }
 
+    /** Estrellitas alrededor (x, y respecto al centro de la nube). */
+    private static final int[] ESTRELLAS = {-88, -16, -60, -19, -30, -15, 44, -18, 70, -12, 92, -17, -95, 10, 96, 6, -70, 22, 64, 20};
+
+    /** Un recuadro de esquinas redondeadas (en escalones, como pixel art) sin rectángulos encimados (si no, se oscurece donde se juntan). */
+    private static void nube(G g, int cx, int cy, int c) {
+        g.fill(cx - 92, cy - 26, cx + 92, cy - 24, c);
+        g.fill(cx - 98, cy - 24, cx + 98, cy - 22, c);
+        g.fill(cx - 102, cy - 22, cx + 102, cy + 26, c);
+        g.fill(cx - 98, cy + 26, cx + 98, cy + 28, c);
+        g.fill(cx - 92, cy + 28, cx + 92, cy + 30, c);
+    }
+
     public static int contadas() {
         return contadas;
     }
@@ -46,6 +58,20 @@ public final class Ovejas {
         float aparecer = Math.min(1F, t / 600F);
         int alfa = (int) (aparecer * 255) << 24;
         int cx = w / 2, base = h / 2 + 34;
+        // la nube del sueño (un recuadro redondeado azul noche, transparente) con estrellitas que titilan
+        nube(g, cx, base - 14, (int) (aparecer * 0x78) << 24 | 0x141B3C);
+        for (int i = 0; i < ESTRELLAS.length; i += 2) {
+            double brillo = (Math.sin(t / 380.0 + i * 1.7) + 1) / 2;
+            int a = (int) (aparecer * (60 + brillo * 170)) << 24;
+            int sx = cx + ESTRELLAS[i], sy = base - 14 + ESTRELLAS[i + 1];
+            g.fill(sx, sy, sx + 1, sy + 1, a | 0xFFF6D8);
+            if (brillo > 0.75) {
+                g.fill(sx - 1, sy, sx, sy + 1, (a >>> 1 & 0xFF000000) | 0xFFF6D8);
+                g.fill(sx + 1, sy, sx + 2, sy + 1, (a >>> 1 & 0xFF000000) | 0xFFF6D8);
+                g.fill(sx, sy - 1, sx + 1, sy, (a >>> 1 & 0xFF000000) | 0xFFF6D8);
+                g.fill(sx, sy + 1, sx + 1, sy + 2, (a >>> 1 & 0xFF000000) | 0xFFF6D8);
+            }
+        }
         // la cerca en medio
         g.blitTint(CERCA, cx - 16, base - 24, 32, 24, 0, 0, 32, 24, 32, 24, alfa | 0xFFFFFF);
         // la oveja: entra por la izquierda, salta la cerca y sale por la derecha
