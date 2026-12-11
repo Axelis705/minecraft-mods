@@ -122,6 +122,7 @@ public final class ModClient {
         e.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(ModRegistry.TANQUE_MENU.get(), TanquePantalla::new));
         Prueba.registrar();
         PruebaGran.registrar();
+        PruebaRecetas.registrar();
         VideoNavidad.registrar();
         VideoGloton.registrar();
         VideoComelona.registrar();
