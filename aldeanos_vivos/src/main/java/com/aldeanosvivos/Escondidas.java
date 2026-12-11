@@ -213,7 +213,7 @@ public final class Escondidas {
                 if (!Horizonte.pasable(l, p) || !Horizonte.piso(l, p.below()) || !l.getFluidState(p).isEmpty()) {
                     continue;
                 }
-                if (visible(l, ojo, Vec3.atBottomCenterOf(p).add(0, 0.75, 0))) {
+                if (visible(l, ojo, Vec3.atBottomCenterOf(p).add(0, 0.75, 0), muestra)) {
                     break;
                 }
                 double pts = 2.0 - Math.abs(dist - 8) * 0.2 + r.nextDouble();
@@ -257,8 +257,9 @@ public final class Escondidas {
         return out;
     }
 
-    static boolean visible(ServerLevel l, Vec3 a, Vec3 b) {
-        return l.clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, (Entity) null)).getType() == HitResult.Type.MISS;
+    /** ¿Se ve de a hasta b? ({@code quien} solo sirve para el choque con los bloques; en 26.x no se puede pasar null) */
+    static boolean visible(ServerLevel l, Vec3 a, Vec3 b, Entity quien) {
+        return l.clip(new ClipContext(a, b, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, quien)).getType() == HitResult.Type.MISS;
     }
 
     // ------------------------------------------------------------------ cada 5 ticks

@@ -58,7 +58,7 @@ public final class Globos {
         quitarCerca(l, pos);
         String marca = "av_g" + (++contador);
         String cmd = String.format(Locale.ROOT, "summon minecraft:text_display %.3f %.3f %.3f {Tags:[\"%s\",\"%s\"],billboard:\"center\","
-                        + "text:%s,background:%d,shadow:0b,see_through:0b,line_width:120,brightness:{sky:15,block:15},"
+                        + "text:%s,background:%d,shadow:0b,see_through:0b,alignment:\"center\",line_width:120,brightness:{sky:15,block:15},"
                         + "transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[0.55f,0.55f,0.55f]}}",
                 pos.x, pos.y, pos.z, TAG, marca, textoNbt, FONDO);
         MinecraftServer srv = l.getServer();

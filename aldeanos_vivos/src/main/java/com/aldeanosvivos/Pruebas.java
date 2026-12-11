@@ -143,7 +143,7 @@ public final class Pruebas {
         Tareas.en(6, () -> {
             Vec3 ojo = Vec3.atBottomCenterOf(b).add(0, 0.85, 0);
             List<BlockPos> lugares = Escondidas.lugares(level, b, ojo, 3, k0);
-            boolean ocultos = lugares.stream().noneMatch(p -> Escondidas.visible(level, ojo, Vec3.atBottomCenterOf(p).add(0, 0.75, 0)));
+            boolean ocultos = lugares.stream().noneMatch(p -> Escondidas.visible(level, ojo, Vec3.atBottomCenterOf(p).add(0, 0.75, 0), k0));
             si(lugares.size() >= 2 && ocultos, "lugares_escondidos", lugares + " ocultos=" + ocultos);
             k0.discard();
         });
