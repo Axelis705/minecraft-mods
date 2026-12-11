@@ -257,5 +257,15 @@
   "axelis_core.vida.lleno": "Inventory full",
   "axelis_core.vida.coords": "X %s · Y %s · Z %s",
   "axelis_core.vida.hora": "Day %s · %s",
-  "axelis_core.vida.coords_hora": "%s    %s"
+  "axelis_core.vida.coords_hora": "%s    %s",
+  "axelis_core.ajustes.pestana.general": "General",
+  "axelis_core.ajustes.pestana.comodidades": "Comforts",
+  "axelis_core.ajustes.hojas": "Fast leaf decay",
+  "axelis_core.ajustes.hojas.ayuda": "When you chop a tree, its leaves fall apart in seconds and drop what they always do.",
+  "axelis_core.ajustes.sentarse": "Sit down",
+  "axelis_core.ajustes.sentarse.ayuda": "Right-click a stair or slab with empty hands to sit. Shift to get up.",
+  "axelis_core.ajustes.info": "Item details",
+  "axelis_core.ajustes.info.ayuda": "When hovering an item: how many uses it has left and how much food restores.",
+  "axelis_core.vida.usos": "Uses: %s / %s",
+  "axelis_core.vida.comida": "Restores %s drumsticks · saturation %s"
 }

@@ -77,6 +77,61 @@ public final class VidaCliente {
         }
     }
 
+    /** (Core) Una vez, al arrancar el cliente. */
+    public static void init() {
+        //#if MC >= 26.1
+        //$$ net.minecraftforge.event.entity.player.ItemTooltipEvent.BUS.addListener(VidaCliente::alVerObjeto);
+        //#else
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(VidaCliente::alVerObjeto);
+        //#endif
+    }
+
+    private static void alVerObjeto(net.minecraftforge.event.entity.player.ItemTooltipEvent e) {
+        if (prendida("info")) {
+            e.getToolTip().addAll(datos(e.getItemStack(), e.getFlags().isAdvanced()));
+        }
+    }
+
+    /**
+     * Lo que se agrega a la ayuda de un objeto: cuántos usos le quedan (si se gasta; con la ayuda avanzada de Minecraft, F3 + H, ya
+     * sale y no se repite) y cuánto llena si es comida (hambre y saturación).
+     */
+    public static java.util.List<net.minecraft.network.chat.Component> datos(net.minecraft.world.item.ItemStack st, boolean avanzada) {
+        java.util.List<net.minecraft.network.chat.Component> l = new java.util.ArrayList<>();
+        if (st.isEmpty()) {
+            return l;
+        }
+        if (st.isDamageableItem() && !avanzada) {
+            l.add(net.minecraft.network.chat.Component.translatable("axelis_core.vida.usos", st.getMaxDamage() - st.getDamageValue(), st.getMaxDamage())
+                    .withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+        }
+        int hambre = 0;
+        float saturacion = 0F;
+        //#if MC >= 1.20.5
+        //$$ net.minecraft.world.food.FoodProperties comida = st.get(net.minecraft.core.component.DataComponents.FOOD);
+        //$$ if (comida != null) {
+        //$$     hambre = comida.nutrition();
+        //$$     saturacion = comida.saturation();
+        //$$ }
+        //#else
+        net.minecraft.world.food.FoodProperties comida = st.getFoodProperties(null);
+        if (comida != null) {
+            hambre = comida.getNutrition();
+            saturacion = comida.getNutrition() * comida.getSaturationModifier() * 2F;
+        }
+        //#endif
+        if (hambre > 0) {
+            l.add(net.minecraft.network.chat.Component.translatable("axelis_core.vida.comida", medios(hambre),
+                    String.format(java.util.Locale.ROOT, "%.1f", saturacion / 2F)).withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+        }
+        return l;
+    }
+
+    /** Puntos de hambre en muslos: 6 puntos = 3 muslos; 5 = 2.5. */
+    private static String medios(int puntos) {
+        return puntos % 2 == 0 ? String.valueOf(puntos / 2) : puntos / 2 + ".5";
+    }
+
     /** (Pruebas) Cuánto está acercado ahora (0 a 1). */
     public static float nivel() {
         return nivel;

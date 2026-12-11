@@ -257,5 +257,15 @@
   "axelis_core.vida.lleno": "Inventario lleno",
   "axelis_core.vida.coords": "X %s · Y %s · Z %s",
   "axelis_core.vida.hora": "Día %s · %s",
-  "axelis_core.vida.coords_hora": "%s    %s"
+  "axelis_core.vida.coords_hora": "%s    %s",
+  "axelis_core.ajustes.pestana.general": "General",
+  "axelis_core.ajustes.pestana.comodidades": "Comodidades",
+  "axelis_core.ajustes.hojas": "Hojas que caen pronto",
+  "axelis_core.ajustes.hojas.ayuda": "Al talar un árbol, sus hojas se deshacen en segundos y sueltan lo de siempre.",
+  "axelis_core.ajustes.sentarse": "Sentarse",
+  "axelis_core.ajustes.sentarse.ayuda": "Clic derecho con las manos vacías en una escalera o una losa para sentarte. Shift para levantarte.",
+  "axelis_core.ajustes.info": "Datos de los objetos",
+  "axelis_core.ajustes.info.ayuda": "Al pasar el mouse por un objeto: cuántos usos le quedan y cuánto llena la comida.",
+  "axelis_core.vida.usos": "Usos: %s / %s",
+  "axelis_core.vida.comida": "Llena %s muslos · saturación %s"
 }

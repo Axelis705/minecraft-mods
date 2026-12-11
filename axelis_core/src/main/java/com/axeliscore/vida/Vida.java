@@ -43,6 +43,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * <li><b>Dónde moriste</b>: al morir te dice las coordenadas en el chat.</li>
  * <li><b>Brújula y reloj</b>: con una brújula en la mano ves tus coordenadas; con un reloj, el día y la hora.</li>
  * <li><b>Puertas dobles</b>: al abrir o cerrar una puerta, su pareja de al lado hace lo mismo.</li>
+ * <li><b>Hojas que caen pronto</b>: al talar un árbol, sus hojas se deshacen en segundos (y sueltan lo de siempre).</li>
+ * <li><b>Sentarse</b>: clic derecho con la mano vacía en una escalera o una losa para sentarte; Shift para levantarte.</li>
  * </ul>
  * Cada jugador las prende o apaga en sus ajustes (F8): su juego le manda al servidor lo que eligió ({@link #PREF}); mientras no
  * llegue nada, están prendidas. El acercamiento con tecla va solo en el cliente ({@code vida/client/VidaCliente}).
@@ -50,8 +52,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class Vida {
     /** Lo que el cliente manda con sus preferencias: una clave por comodidad (sí o no). Las que falten cuentan como prendidas. */
     public static final String PREF = AxelisCore.MODID + ":vida";
-    public static final String[] CLAVES = {"relleno", "aviso", "muerte", "brujula", "puertas"};
-    private static final int RELLENO = 0, AVISO = 1, MUERTE = 2, BRUJULA = 3, PUERTAS = 4;
+    public static final String[] CLAVES = {"relleno", "aviso", "muerte", "brujula", "puertas", "hojas", "sentarse"};
+    private static final int RELLENO = 0, AVISO = 1, MUERTE = 2, BRUJULA = 3, PUERTAS = 4, HOJAS = 5, SENTARSE = 6;
     private static final EquipmentSlot[] ARMADURA = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
     /** Lo que había en una mano el tick pasado (y cuántos de eso llevaba el jugador en total). */
@@ -71,13 +73,26 @@ public final class Vida {
     private record Puerta(ServerLevel level, BlockPos pos, boolean abierta) {
     }
 
+    /** Un árbol recién talado: alrededor de ahí, las hojas que ya no tocan tronco se deshacen pronto. */
+    private static final class Tala {
+        final ServerLevel level;
+        final BlockPos centro;
+        int edad, sinHojas;
+
+        Tala(ServerLevel level, BlockPos centro) {
+            this.level = level;
+            this.centro = centro;
+        }
+    }
+
+    private static final List<Tala> TALAS = new ArrayList<>();
     private static final Map<UUID, boolean[]> PREFS = new ConcurrentHashMap<>();
     private static final Map<UUID, Estado> ESTADOS = new ConcurrentHashMap<>();
     private static final List<Puerta> PUERTAS_PENDIENTES = new ArrayList<>();
     /** La tecla de acercar la vista (la usa el cliente; se guarda aquí para no cargar clases del cliente en un servidor). */
     public static com.axeliscore.ui.Teclas.Tecla teclaAcercar;
     /** (Pruebas) Cuántas veces ha pasado cada cosa. */
-    public static int rellenos, avisos, muertes, llenos, brujulas, puertas;
+    public static int rellenos, avisos, muertes, llenos, brujulas, puertas, hojas, sentadas;
 
     private Vida() {
     }
@@ -92,6 +107,7 @@ public final class Vida {
             PREFS.put(p.getUUID(), v);
         });
         AxelisCore.onServerTick(Vida::tick);
+        AxelisCore.onBreak(Vida::alRomper);
         //#if MC >= 26.1
         //$$ PlayerInteractEvent.RightClickBlock.BUS.addListener(Vida::alClicBloque);
         //#else
@@ -125,6 +141,7 @@ public final class Vida {
 
     private static void tick(MinecraftServer s) {
         puertasPendientes();
+        talas();
         for (ServerPlayer p : s.getPlayerList().getPlayers()) {
             try {
                 jugador(p, s.getTickCount());
@@ -246,11 +263,14 @@ public final class Vida {
 
     /** Un jugador hizo clic derecho en un bloque: si es una puerta que se abre a mano, se apunta para ver en el tick siguiente si cambió. */
     private static void alClicBloque(PlayerInteractEvent.RightClickBlock e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel level) || !quiere(p, PUERTAS)) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel level)) {
             return;
         }
         BlockState st = level.getBlockState(e.getPos());
-        if (st.getBlock() instanceof DoorBlock d && d.type().canOpenByHand()) {
+        if (e.getHand() == InteractionHand.MAIN_HAND && quiere(p, SENTARSE) && sentarse(p, level, e.getPos(), st)) {
+            return;
+        }
+        if (quiere(p, PUERTAS) && st.getBlock() instanceof DoorBlock d && d.type().canOpenByHand()) {
             BlockPos pos = e.getPos().immutable();
             for (Puerta q : PUERTAS_PENDIENTES) {
                 if (q.level == level && q.pos.equals(pos)) {
@@ -287,6 +307,91 @@ public final class Vida {
                 q.level.setBlock(otra, o.setValue(DoorBlock.OPEN, st.getValue(DoorBlock.OPEN)), 10);
                 puertas++;
             }
+        }
+    }
+
+    // ---- sentarse en escaleras y losas
+
+    /**
+     * Clic derecho con las dos manos vacías, sin agacharse, en una escalera derecha o una losa de abajo que tenga aire encima: el
+     * jugador se sienta ahí (se levanta con Shift). Con algo en la mano no pasa nada, para no estorbar al construir.
+     */
+    private static boolean sentarse(ServerPlayer p, ServerLevel level, BlockPos pos, BlockState st) {
+        if (!p.getMainHandItem().isEmpty() || !p.getOffhandItem().isEmpty() || p.isShiftKeyDown() || p.isPassenger() || p.isSpectator()) {
+            return false;
+        }
+        boolean escalera = st.getBlock() instanceof net.minecraft.world.level.block.StairBlock
+                && st.getValue(net.minecraft.world.level.block.StairBlock.HALF) == net.minecraft.world.level.block.state.properties.Half.BOTTOM;
+        boolean losa = st.getBlock() instanceof net.minecraft.world.level.block.SlabBlock
+                && st.getValue(net.minecraft.world.level.block.SlabBlock.TYPE) == net.minecraft.world.level.block.state.properties.SlabType.BOTTOM;
+        if (!escalera && !losa) {
+            return false;
+        }
+        if (!level.getBlockState(pos.above()).getCollisionShape(level, pos.above()).isEmpty()
+                || p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) > 9.0) {
+            return false;
+        }
+        if (com.axeliscore.mundo.Asientos.sentar(p, pos.immutable(), 0.5)) {
+            sentadas++;
+            return true;
+        }
+        return false;
+    }
+
+    // ---- hojas que caen pronto
+
+    /** Un jugador rompió un bloque: si era un tronco, se apunta el lugar para deshacer pronto las hojas que queden sueltas. */
+    private static void alRomper(ServerPlayer p, ServerLevel level, BlockPos pos, BlockState st) {
+        if (!st.is(net.minecraft.tags.BlockTags.LOGS) || !quiere(p, HOJAS)) {
+            return;
+        }
+        for (Tala t : TALAS) {
+            if (t.level == level && t.centro.distManhattan(pos) <= 4) {
+                // el mismo árbol: se le da más tiempo
+                t.edad = Math.min(t.edad, 20);
+                t.sinHojas = 0;
+                return;
+            }
+        }
+        if (TALAS.size() < 32) {
+            TALAS.add(new Tala(level, pos.immutable()));
+        }
+    }
+
+    /**
+     * Cada 4 ticks, alrededor de cada tala: a las hojas que ya no tocan tronco (las que Minecraft desharía solo, pero en minutos) se
+     * les adelanta su turno, unas cuantas cada vez para que se vea cómo se van. Sueltan lo de siempre. Las hojas que puso un jugador
+     * no se tocan. Termina cuando ya no quedan o a los 15 segundos.
+     */
+    private static void talas() {
+        if (TALAS.isEmpty()) {
+            return;
+        }
+        for (Iterator<Tala> it = TALAS.iterator(); it.hasNext(); ) {
+            Tala t = it.next();
+            t.edad++;
+            if (t.edad > 300 || t.sinHojas > 10 || !t.level.isLoaded(t.centro)) {
+                it.remove();
+                continue;
+            }
+            if (t.edad < 8 || t.edad % 4 != 0) {
+                continue;
+            }
+            int caen = 0, quedan = 0;
+            for (BlockPos q : BlockPos.betweenClosed(t.centro.offset(-6, -3, -6), t.centro.offset(6, 12, 6))) {
+                BlockState h = t.level.getBlockState(q);
+                if (h.getBlock() instanceof net.minecraft.world.level.block.LeavesBlock
+                        && !h.getValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT)
+                        && h.getValue(net.minecraft.world.level.block.LeavesBlock.DISTANCE) >= 7) {
+                    quedan++;
+                    if (caen < 10 && t.level.getRandom().nextInt(3) == 0) {
+                        h.randomTick(t.level, q.immutable(), t.level.getRandom());
+                        caen++;
+                        hojas++;
+                    }
+                }
+            }
+            t.sinHojas = quedan == 0 ? t.sinHojas + 1 : 0;
         }
     }
 

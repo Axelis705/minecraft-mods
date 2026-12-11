@@ -789,9 +789,10 @@ netherita) con clic derecho y queda reforzado, sin vaciarlo y conservando su nom
 - Pestaña de creativo «Axelis: calidad de vida» con las placas. Prueba con fotos: escenario `placas`.
 - **Pendiente**: comparador de redstone, que los tubos de otros mods lo vean (capacidad de Forge), y arrastrar la barrita.
 
-## Calidad de vida del jugador (`vida/`, API 21-22, Core 2.0.1)
+## Calidad de vida del jugador (`vida/`, API 21-23, Core 2.0.1)
 
-Comodidades chicas que no agregan bloques ni objetos y que el jugador prende o apaga en F8 (cada una con su interruptor):
+Comodidades chicas que no agregan bloques ni objetos y que el jugador prende o apaga en F8, pestaña «Comodidades» (cada una con su
+interruptor). Son ideas de mods conocidos, hechas a la manera del Core: discretas y sin estorbar.
 
 - **Rellenar la mano** (`Vida`, en el servidor): al gastar lo último que llevas en la mano (el último bloque, la última comida) o
   romperse tu herramienta, pasa a tu mano otro igual de los 27 espacios de arriba (nunca de un espacio bloqueado con candado).
@@ -804,6 +805,13 @@ Comodidades chicas que no agregan bloques ni objetos y que el jugador prende o a
   los dos, todo. Sin nada nuevo en pantalla cuando no los llevas.
 - **Puertas dobles**: al abrir o cerrar a mano una puerta, su pareja (misma orientación, bisagra del otro lado) hace lo mismo. Se
   mira un tick después del clic si la puerta de verdad cambió, así que respeta a los mods que lo impidan.
+- **Hojas que caen pronto**: al romper un tronco, durante 15 s las hojas de alrededor que ya no tocan tronco (distancia 7, no
+  puestas por un jugador) reciben su turno adelantado, unas 10 cada 4 ticks: se deshacen en segundos y sueltan lo de siempre.
+- **Sentarse**: clic derecho con las dos manos vacías y sin agacharse en una escalera derecha o una losa de abajo con aire encima
+  (usa `mundo/Asientos`). Shift para levantarse.
+- **Datos de los objetos** (solo cliente, `VidaCliente.datos`): en la ayuda de un objeto, «Usos: 120 / 250» si se gasta (no se
+  repite con F3 + H) y cuánto llena si es comida.
+- **Receta**: 8 troncos en anillo → 4 cofres (`recipes/cofres_de_troncos.json`).
 - **Acercar la vista**: tecla Z (se cambia en Controles), suave, 4 veces (`vida/client/VidaCliente`, solo cliente).
 - Las preferencias son de cada jugador: su juego se las manda al servidor al entrar y al cambiarlas (acción `axelis_core:vida`,
   claves de `Vida.CLAVES`); mientras no llegue nada, están prendidas. Se guardan en `config/axelis_core.json` (`vida_<clave>`).

@@ -32,8 +32,19 @@ final class VidaScenario {
         return mc().player.getMainHandItem();
     }
 
+    /** Cuántas hojas quedan en el árbol de la prueba. */
+    private static int hojasDelArbol() {
+        int n = 0;
+        for (net.minecraft.core.BlockPos q : net.minecraft.core.BlockPos.betweenClosed(2, -58, 33, 8, -55, 39)) {
+            if (mc().level.getBlockState(q).getBlock() instanceof net.minecraft.world.level.block.LeavesBlock) {
+                n++;
+            }
+        }
+        return n;
+    }
+
     static void vida(ClientTest.Script t) {
-        int[] antes = new int[6];
+        int[] antes = new int[8];
         t.add("vida: preparar", 2500, () -> {
             t.hud(true);
             t.cmd("gamemode survival @a");
@@ -52,6 +63,8 @@ final class VidaScenario {
             antes[3] = Vida.llenos;
             antes[4] = Vida.brujulas;
             antes[5] = Vida.puertas;
+            antes[6] = Vida.hojas;
+            antes[7] = Vida.sentadas;
             // dos puertas juntas (mirando al sur: la de bisagra derecha al oeste, la de bisagra izquierda al este)
             t.cmd("fill -3 -60 37 3 -58 39 air");
             t.cmd("setblock 0 -60 38 oak_door[half=lower,facing=south,hinge=right]");
@@ -99,6 +112,47 @@ final class VidaScenario {
                 && mc().level.getBlockState(new net.minecraft.core.BlockPos(1, -60, 38)).getValue(net.minecraft.world.level.block.DoorBlock.OPEN)
                 && mc().level.getBlockState(new net.minecraft.core.BlockPos(1, -59, 38)).getValue(net.minecraft.world.level.block.DoorBlock.OPEN));
         t.photo("65_puertas_dobles", 600, () -> t.cmd("tp @a 0.5 -60 42.5 180 5"));
+        // sentarse en una escalera con las manos vacías
+        t.add("vida: una escalera", 1200, () -> {
+            t.cmd("setblock 0 -60 40 oak_stairs[facing=north,half=bottom]");
+            t.cmd("tp @a 0.5 -60 41.5 180 30");
+        });
+        t.add("vida: sentarse", 0, () -> servidor(p -> p.gameMode.useItemOn(p, p.level(), ItemStack.EMPTY, net.minecraft.world.InteractionHand.MAIN_HAND,
+                new net.minecraft.world.phys.BlockHitResult(new net.minecraft.world.phys.Vec3(0.5, -59.5, 40.5), net.minecraft.core.Direction.UP,
+                        new net.minecraft.core.BlockPos(0, -60, 40), false))));
+        t.waitFor("se sienta en la escalera", 6000, () -> mc().player.isPassenger() && Vida.sentadas == antes[7] + 1);
+        t.photo("68_sentado", 900, () -> mc().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
+        t.add("vida: levantarse", 900, () -> {
+            mc().options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+            servidor(ServerPlayer::stopRiding);
+            t.cmd("setblock 0 -60 40 air");
+        });
+        // talar un árbol: las hojas se deshacen pronto
+        t.add("vida: un árbol", 3000, () -> {
+            t.cmd("fill 3 -57 34 7 -56 38 oak_leaves");
+            t.cmd("fill 5 -60 36 5 -57 36 oak_log");
+            t.cmd("tp @a 5.5 -60 42.5 180 -15");
+        });
+        t.add("vida: el árbol aguanta", 0, () -> t.check(hojasDelArbol() >= 40, "con el tronco puesto las hojas se quedan (" + hojasDelArbol() + ")"));
+        t.add("vida: talar", 1600, () -> servidor(p -> {
+            for (int y = -60; y <= -57; y++) {
+                p.gameMode.destroyBlock(new net.minecraft.core.BlockPos(5, y, 36));
+            }
+        }));
+        t.add("vida: hojas cayendo (foto)", 300, () -> t.shot("69_hojas_cayendo"));
+        t.waitFor("las hojas se deshacen en segundos", 14000, () -> hojasDelArbol() == 0 && Vida.hojas > antes[6]);
+        t.add("vida: recoger", 600, () -> {
+            t.cmd("kill @e[type=item]");
+            t.cmd("clear @a");
+            t.cmd("tp @a 0.5 -60 42.5 180 5");
+        });
+        // lo que dicen los objetos al pasarles el mouse
+        t.add("vida: datos de los objetos", 0, () -> {
+            t.check(VidaCliente.datos(new ItemStack(Items.IRON_PICKAXE), false).size() == 1, "una herramienta dice cuántos usos le quedan");
+            t.check(VidaCliente.datos(new ItemStack(Items.IRON_PICKAXE), true).isEmpty(), "con la ayuda avanzada no se repite");
+            t.check(VidaCliente.datos(new ItemStack(Items.BREAD), false).size() == 1, "la comida dice cuánto llena");
+            t.check(VidaCliente.datos(new ItemStack(Items.COBBLESTONE), false).isEmpty(), "un bloque cualquiera no dice nada de más");
+        });
         // brújula y reloj en las manos: coordenadas, día y hora arriba de la barra
         t.add("vida: brújula y reloj", 1500, () -> {
             t.cmd("item replace entity @a weapon.mainhand with compass 1");
@@ -128,8 +182,18 @@ final class VidaScenario {
         t.add("vida: soltar", 900, () -> VidaCliente.prueba = false);
         t.add("vida: vista normal", 0, () -> t.check(VidaCliente.nivel() < 0.05F, "la vista vuelve a lo normal (" + VidaCliente.nivel() + ")"));
         // los ajustes
-        t.photo("63_ajustes", 900, () -> com.axeliscore.ui.ScreenRegistry.open(com.axeliscore.ui.AjustesScreen.ID));
-        t.add("vida: cerrar ajustes", 500, () -> com.axeliscore.plat.client.Screens.close());
+        t.photo("63_ajustes", 900, () -> {
+            com.axeliscore.ui.AjustesScreen.pestana = 0;
+            com.axeliscore.ui.ScreenRegistry.open(com.axeliscore.ui.AjustesScreen.ID);
+        });
+        t.photo("63_ajustes_comodidades", 900, () -> {
+            com.axeliscore.ui.AjustesScreen.pestana = 1;
+            com.axeliscore.ui.ScreenRegistry.open(com.axeliscore.ui.AjustesScreen.ID);
+        });
+        t.add("vida: cerrar ajustes", 500, () -> {
+            com.axeliscore.ui.AjustesScreen.pestana = 0;
+            com.axeliscore.plat.client.Screens.close();
+        });
         // morir: el chat dice dónde
         t.add("vida: morir", 1500, () -> t.cmd("kill @a"));
         t.add("vida: revivir", 1500, () -> mc().player.respawn());
