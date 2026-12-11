@@ -318,7 +318,11 @@ final class CofresScenario {
         t.waitFor("el sencillo queda de netherita y devuelve la placa de hierro", 6000, () -> nivel(-1) == 4
                 && mc().player.getInventory().countItem(com.axeliscore.registry.CoreItems.placa(4)) == 0
                 && mc().player.getInventory().countItem(com.axeliscore.registry.CoreItems.placa(1)) == 1);
-        t.photo("51_cofres_reforzados", 800, CofresScenario::sinAvisos);
+        t.photo("51_cofres_reforzados", 800, () -> {
+            // la mano vacía: una placa en la mano tapa media foto
+            t.cmd("clear @a");
+            sinAvisos();
+        });
         t.photo("52_tapas_abiertas", 900, () -> {
             tapa(-1, 1);
             tapa(2, 1);
