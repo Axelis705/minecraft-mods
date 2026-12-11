@@ -320,5 +320,9 @@
   "enchantment.minecraft.density.desc": "The mace hits harder the farther you fall",
   "enchantment.minecraft.breach.desc": "Ignores part of the armor",
   "enchantment.minecraft.wind_burst.desc": "Launches you upward on a falling hit",
-  "enchantment.minecraft.lunge.desc": "The spear propels you forward"
+  "enchantment.minecraft.lunge.desc": "The spear propels you forward",
+  "axelis_core.ajustes.losa": "Half slabs",
+  "axelis_core.ajustes.losa.ayuda": "On a double slab you only break the half you look at. Sneaking, both.",
+  "axelis_core.ajustes.soportes": "Armor stand poses",
+  "axelis_core.ajustes.soportes.ayuda": "Sneaking with an empty hand, right click an armor stand: it changes pose."
 }

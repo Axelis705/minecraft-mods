@@ -320,5 +320,9 @@
   "enchantment.minecraft.density.desc": "La maza pega más fuerte al caer",
   "enchantment.minecraft.breach.desc": "Ignora parte de la armadura",
   "enchantment.minecraft.wind_burst.desc": "Te lanza hacia arriba al golpear cayendo",
-  "enchantment.minecraft.lunge.desc": "La lanza te impulsa hacia adelante"
+  "enchantment.minecraft.lunge.desc": "La lanza te impulsa hacia adelante",
+  "axelis_core.ajustes.losa": "Media losa",
+  "axelis_core.ajustes.losa.ayuda": "De una losa doble solo rompes la mitad que miras. Agachado, las dos.",
+  "axelis_core.ajustes.soportes": "Soportes con poses",
+  "axelis_core.ajustes.soportes.ayuda": "Agachado y con la mano vacía, clic derecho a un soporte de armadura: cambia de pose."
 }

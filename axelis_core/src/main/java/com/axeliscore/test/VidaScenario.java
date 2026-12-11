@@ -44,7 +44,7 @@ final class VidaScenario {
     }
 
     static void vida(ClientTest.Script t) {
-        int[] antes = new int[11];
+        int[] antes = new int[13];
         t.add("vida: preparar", 2500, () -> {
             t.hud(true);
             t.cmd("gamemode survival @a");
@@ -68,6 +68,8 @@ final class VidaScenario {
             antes[8] = Vida.cosechas;
             antes[9] = Vida.protegidas;
             antes[10] = Vida.guardadas;
+            antes[11] = Vida.losas;
+            antes[12] = Vida.poses;
             // dos puertas juntas (mirando al sur: la de bisagra derecha al oeste, la de bisagra izquierda al este)
             t.cmd("fill -3 -60 37 3 -58 39 air");
             t.cmd("setblock 0 -60 38 oak_door[half=lower,facing=south,hinge=right]");
@@ -170,6 +172,42 @@ final class VidaScenario {
             t.cmd("kill @e[type=item]");
             t.cmd("clear @a");
         });
+        // media losa: de una losa doble solo se rompe una mitad
+        t.add("vida: una losa doble", 1000, () -> {
+            t.cmd("setblock 3 -60 40 oak_slab[type=double]");
+            t.cmd("tp @a 3.5 -60 42.5 180 30");
+        });
+        t.add("vida: romper la losa", 0, () -> servidor(p -> p.gameMode.destroyBlock(new net.minecraft.core.BlockPos(3, -60, 40))));
+        t.waitFor("de la losa doble queda media", 5000, () -> {
+            var st = mc().level.getBlockState(new net.minecraft.core.BlockPos(3, -60, 40));
+            return Vida.losas == antes[11] + 1 && st.getBlock() instanceof net.minecraft.world.level.block.SlabBlock
+                    && st.getValue(net.minecraft.world.level.block.SlabBlock.TYPE) != net.minecraft.world.level.block.state.properties.SlabType.DOUBLE;
+        });
+        t.photo("73_media_losa", 500, () -> {
+        });
+        // soportes con poses: agachado y con la mano vacía, cada clic cambia la pose
+        t.add("vida: un soporte", 1200, () -> {
+            t.cmd("setblock 3 -60 40 air");
+            t.cmd("kill @e[type=item]");
+            t.cmd("summon minecraft:armor_stand 3.5 -60 40.5 {Rotation:[0f,0f]}");
+            t.cmd("tp @a 3.5 -60 43.5 180 5");
+        });
+        for (int k = 1; k <= 3; k++) {
+            int pose = k;
+            t.add("vida: posar " + k, 500, () -> servidor(p -> {
+                p.setShiftKeyDown(true);
+                for (var a : p.level().getEntitiesOfClass(net.minecraft.world.entity.decoration.ArmorStand.class, p.getBoundingBox().inflate(6))) {
+                    Vida.posar(p, a, net.minecraft.world.InteractionHand.MAIN_HAND);
+                }
+                p.setShiftKeyDown(false);
+            }));
+            if (pose == 2) {
+                t.photo("74_soporte_saludando", 400, () -> {
+                });
+            }
+        }
+        t.photo("75_soporte_brazos_arriba", 400, () -> t.check(Vida.poses == antes[12] + 3, "el soporte cambia de pose con cada clic (" + (Vida.poses - antes[12]) + ")"));
+        t.add("vida: quitar el soporte", 400, () -> t.cmd("kill @e[type=minecraft:armor_stand]"));
         // mascotas a salvo: el golpe del dueño no le hace nada a su lobo
         t.add("vida: un lobo mío", 1000, () -> servidor(p -> {
             var lobo = (net.minecraft.world.entity.TamableAnimal) com.axeliscore.plat.Plat.create(com.axeliscore.plat.Plat.tipo("minecraft:wolf"), p.level());

@@ -55,9 +55,10 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class Vida {
     /** Lo que el cliente manda con sus preferencias: una clave por comodidad (sí o no). Las que falten cuentan como prendidas. */
     public static final String PREF = AxelisCore.MODID + ":vida";
-    public static final String[] CLAVES = {"relleno", "aviso", "muerte", "brujula", "puertas", "hojas", "sentarse", "cosecha", "mascotas", "tumba"};
+    public static final String[] CLAVES = {"relleno", "aviso", "muerte", "brujula", "puertas", "hojas", "sentarse", "cosecha", "mascotas", "tumba", "losa",
+            "soportes"};
     private static final int RELLENO = 0, AVISO = 1, MUERTE = 2, BRUJULA = 3, PUERTAS = 4, HOJAS = 5, SENTARSE = 6, COSECHA = 7, MASCOTAS = 8,
-            TUMBA = 9;
+            TUMBA = 9, LOSA = 10, SOPORTES = 11;
     private static final EquipmentSlot[] ARMADURA = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
     /** Lo que había en una mano el tick pasado (y cuántos de eso llevaba el jugador en total). */
@@ -96,7 +97,7 @@ public final class Vida {
     /** La tecla de acercar la vista (la usa el cliente; se guarda aquí para no cargar clases del cliente en un servidor). */
     public static com.axeliscore.ui.Teclas.Tecla teclaAcercar;
     /** (Pruebas) Cuántas veces ha pasado cada cosa. */
-    public static int rellenos, avisos, muertes, llenos, brujulas, puertas, hojas, sentadas, cosechas, protegidas, guardadas;
+    public static int rellenos, avisos, muertes, llenos, brujulas, puertas, hojas, sentadas, cosechas, protegidas, guardadas, losas, poses;
 
     private Vida() {
     }
@@ -114,10 +115,18 @@ public final class Vida {
         AxelisCore.onBreak(Vida::alRomper);
         //#if MC >= 26.1
         //$$ PlayerInteractEvent.RightClickBlock.BUS.addListener(Vida::alClicBloque);
+        //$$ PlayerInteractEvent.EntityInteractSpecific.BUS.addListener(
+        //$$         (java.util.function.Predicate<PlayerInteractEvent.EntityInteractSpecific>) e -> posar(e.getEntity(), e.getTarget(), e.getHand()));
         //$$ net.minecraftforge.event.entity.living.LivingAttackEvent.BUS.addListener(
         //$$         (java.util.function.Predicate<net.minecraftforge.event.entity.living.LivingAttackEvent>) e -> protege(e.getEntity(), e.getSource()));
         //#else
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(Vida::alClicBloque);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((PlayerInteractEvent.EntityInteractSpecific e) -> {
+            if (posar(e.getEntity(), e.getTarget(), e.getHand())) {
+                e.setCanceled(true);
+                e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            }
+        });
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.living.LivingAttackEvent e) -> {
             if (protege(e.getEntity(), e.getSource())) {
                 e.setCanceled(true);
@@ -154,6 +163,7 @@ public final class Vida {
         puertasPendientes();
         talas();
         tumbas();
+        losas();
         for (ServerPlayer p : s.getPlayerList().getPlayers()) {
             try {
                 jugador(p, s.getTickCount());
@@ -384,6 +394,87 @@ public final class Vida {
         return false;
     }
 
+    // ---- media losa
+
+    /** Una losa doble recién rota: dónde y qué mitad se queda. */
+    private record Losa(ServerLevel level, BlockPos pos, BlockState resto) {
+    }
+
+    private static final List<Losa> LOSAS = new ArrayList<>();
+
+    private static void losas() {
+        if (LOSAS.isEmpty()) {
+            return;
+        }
+        for (Losa q : new ArrayList<>(LOSAS)) {
+            LOSAS.remove(q);
+            if (!q.level.isLoaded(q.pos) || !q.level.getBlockState(q.pos).isAir()) {
+                // no se rompió al final (otro mod lo impidió) o ya hay otra cosa
+                continue;
+            }
+            q.level.setBlock(q.pos, q.resto, 3);
+            // la losa doble suelta dos: una se queda puesta, así que sobra una
+            Item losa = q.resto.getBlock().asItem();
+            for (net.minecraft.world.entity.item.ItemEntity ie : q.level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                    new net.minecraft.world.phys.AABB(net.minecraft.world.phys.Vec3.atCenterOf(q.pos), net.minecraft.world.phys.Vec3.atCenterOf(q.pos)).inflate(2.0),
+                    x -> x.isAlive() && x.getAge() < 5 && x.getItem().getItem() == losa)) {
+                ItemStack st = ie.getItem().copy();
+                st.shrink(1);
+                if (st.isEmpty()) {
+                    ie.discard();
+                } else {
+                    ie.setItem(st);
+                }
+                break;
+            }
+            losas++;
+        }
+    }
+
+    // ---- soportes de armadura con poses
+
+    /** Cabeza, cuerpo, brazo izquierdo, brazo derecho, pierna izquierda, pierna derecha (x, y, z en grados) de cada pose. */
+    private static final float[][][] POSES = {
+        {{0, 0, 0}, {0, 0, 0}, {-10, 0, -10}, {-15, 0, 10}, {-1, 0, -1}, {1, 0, 1}},            // de pie, con brazos
+        {{0, 20, 0}, {0, 0, 0}, {-10, 0, -10}, {-110, 0, 30}, {-1, 0, -1}, {1, 0, 1}},          // saludando
+        {{-10, 0, 0}, {0, 0, 0}, {-150, 0, -25}, {-150, 0, 25}, {-1, 0, -1}, {1, 0, 1}},        // brazos arriba
+        {{0, 0, 0}, {0, 0, 0}, {25, 0, -8}, {-30, 0, 8}, {-25, 0, -1}, {25, 0, 1}},             // caminando
+        {{0, -15, 0}, {0, -10, 0}, {-10, 0, -10}, {-90, -20, 0}, {-1, 0, -1}, {1, 0, 1}},       // apuntando
+        {{15, 0, 0}, {0, 0, 0}, {-60, 20, 0}, {-60, -20, 0}, {-1, 0, -1}, {1, 0, 1}},           // pensando, manos al frente
+        {{0, 0, 0}, {0, 0, 0}, {-10, 0, -10}, {-15, 0, 10}, {-90, 12, 0}, {-90, -12, 0}},       // sentado
+        {{20, 0, 0}, {12, 0, 0}, {-20, 0, -10}, {-20, 0, 10}, {-1, 0, -1}, {1, 0, 1}},          // reverencia
+    };
+    private static final Map<UUID, Integer> POSE_DE = new ConcurrentHashMap<>();
+
+    /**
+     * Agachado y con la mano vacía, clic derecho a un soporte de armadura: le salen los brazos y cambia de pose (ocho; la novena
+     * vuelta lo deja como estaba, sin brazos). true si lo hizo (y entonces el clic no hace nada más).
+     */
+    public static boolean posar(net.minecraft.world.entity.player.Player quien, net.minecraft.world.entity.Entity cual, InteractionHand mano) {
+        if (!(quien instanceof ServerPlayer p) || !(cual instanceof net.minecraft.world.entity.decoration.ArmorStand a) || mano != InteractionHand.MAIN_HAND
+                || !p.isShiftKeyDown() || !p.getMainHandItem().isEmpty() || a.isMarker() || !quiere(p, SOPORTES)) {
+            return false;
+        }
+        int i = POSE_DE.merge(a.getUUID(), 1, Integer::sum) - 1;
+        if (i >= POSES.length) {
+            POSE_DE.remove(a.getUUID());
+            a.setShowArms(false);
+            i = 0;
+        } else {
+            a.setShowArms(true);
+        }
+        float[][] q = POSES[i];
+        a.setHeadPose(new net.minecraft.core.Rotations(q[0][0], q[0][1], q[0][2]));
+        a.setBodyPose(new net.minecraft.core.Rotations(q[1][0], q[1][1], q[1][2]));
+        a.setLeftArmPose(new net.minecraft.core.Rotations(q[2][0], q[2][1], q[2][2]));
+        a.setRightArmPose(new net.minecraft.core.Rotations(q[3][0], q[3][1], q[3][2]));
+        a.setLeftLegPose(new net.minecraft.core.Rotations(q[4][0], q[4][1], q[4][2]));
+        a.setRightLegPose(new net.minecraft.core.Rotations(q[5][0], q[5][1], q[5][2]));
+        com.axeliscore.combat.Combate.sonido(p.level(), a.position(), "minecraft:entity.armor_stand.hit", 0.6F, 1.3F);
+        poses++;
+        return true;
+    }
+
     // ---- tus cosas te esperan
 
     /**
@@ -457,6 +548,18 @@ public final class Vida {
 
     /** Un jugador rompió un bloque: si era un tronco, se apunta el lugar para deshacer pronto las hojas que queden sueltas. */
     private static void alRomper(ServerPlayer p, ServerLevel level, BlockPos pos, BlockState st) {
+        if (st.getBlock() instanceof net.minecraft.world.level.block.SlabBlock
+                && st.getValue(net.minecraft.world.level.block.SlabBlock.TYPE) == net.minecraft.world.level.block.state.properties.SlabType.DOUBLE
+                && !p.isShiftKeyDown() && quiere(p, LOSA) && LOSAS.size() < 64) {
+            // losa doble: solo se rompe la mitad que estás mirando (agachado, las dos). La otra mitad se repone un tick después.
+            boolean arriba = true;
+            if (p.pick(6.0, 1F, false) instanceof net.minecraft.world.phys.BlockHitResult hit && hit.getBlockPos().equals(pos)) {
+                arriba = hit.getLocation().y - pos.getY() >= 0.5;
+            }
+            LOSAS.add(new Losa(level, pos.immutable(), st.setValue(net.minecraft.world.level.block.SlabBlock.TYPE,
+                    arriba ? net.minecraft.world.level.block.state.properties.SlabType.BOTTOM : net.minecraft.world.level.block.state.properties.SlabType.TOP)));
+            return;
+        }
         if (!st.is(net.minecraft.tags.BlockTags.LOGS) || !quiere(p, HOJAS)) {
             return;
         }

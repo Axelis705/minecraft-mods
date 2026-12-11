@@ -816,7 +816,11 @@ interruptor). Son ideas de mods conocidos, hechas a la manera del Core: discreta
   (`CropBlock`, verruga del Nether y cacao; la herramienta de la mano cuenta para la fortuna). No dispara el evento de romper bloque.
 - **Mascotas a salvo**: el dueño no lastima a su mascota (`TamableAnimal`) si no va agachado (`LivingAttackEvent`).
 - **Tus cosas te esperan**: lo que suelta un jugador al morir dura una hora, es invulnerable (fuego, lava, cactus, explosiones) y
-  brilla (`LivingDropsEvent`). No hay bloque de tumba: nada nuevo que quede en el mundo.
+  brilla (un tick después de morir se dejan a salvo los objetos recién soltados junto al lugar). No hay bloque de tumba: nada nuevo que quede en el mundo.
+- **Media losa** (API 25): al romper una losa doble solo se rompe la mitad que miras (agachado, las dos). Sin cancelar nada: un tick
+  después de romperse se repone la otra mitad y se quita una de las dos losas que soltó.
+- **Soportes con poses** (API 25): agachado y con la mano vacía, clic derecho a un soporte de armadura → le salen los brazos y pasa
+  por ocho poses (`Vida.POSES`); la novena vuelta lo deja como estaba. Sin agacharte, el soporte funciona como siempre.
 - **Encantamientos explicados** (solo cliente, `VidaCliente.explicar`): debajo de cada encantamiento, qué hace
   (`enchantment.<mod>.<nombre>.desc`; el Core trae los de Minecraft). En libros siempre; en lo demás, con Shift.
 - **Acercar la vista**: tecla Z (se cambia en Controles), suave, 4 veces (`vida/client/VidaCliente`, solo cliente).
