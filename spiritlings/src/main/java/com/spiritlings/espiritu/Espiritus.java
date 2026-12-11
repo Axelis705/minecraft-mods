@@ -752,9 +752,10 @@ public final class Espiritus {
             }
             case AIRE -> {
                 // si vas cayendo rápido te atrapa con un soplo y bajas flotando (agachado caes normal); de daño de caída, nada (sinCaida)
+                // (solo en caídas de verdad, de unos 4 bloques o más: un escalón o un brinco no lo despiertan)
                 // (en el servidor la velocidad de un jugador no dice nada: se mide cuánto se movió desde el tick anterior)
                 Vec3 antes = ALTURA.put(p.getUUID(), p.position());
-                if (antes != null && p.getY() - antes.y < -0.55 && p.getY() - antes.y > -12 && !p.onGround() && !p.isFallFlying()
+                if (antes != null && p.getY() - antes.y < -0.72 && p.getY() - antes.y > -12 && !p.onGround() && !p.isFallFlying()
                         && !p.getAbilities().flying && !p.isShiftKeyDown() && !p.isInWater() && !p.isPassenger()
                         && reloj - SOPLO.getOrDefault(p.getUUID(), -100L) >= 55) {
                     // (mientras dura el soplo anterior ya baja flotando: un «bajón» ahí es solo un tirón de la conexión)
