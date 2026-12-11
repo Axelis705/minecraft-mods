@@ -127,30 +127,37 @@ public final class Horizonte {
 
     public static Lugar buscar(ServerLevel l, Mob v, boolean tarde) {
         BlockPos c = v.blockPosition();
-        RandomSource r = l.getRandom();
         Lugar mejor = null;
         double mejorP = 3.0;
-        for (int i = 0; i < 320; i++) {
-            int dx = r.nextInt(25) - 12, dy = r.nextInt(11) - 5, dz = r.nextInt(25) - 12;
-            BlockPos p = c.offset(dx, dy, dz);
-            if (!pasable(l, p) || !pasable(l, p.above()) || !piso(l, p.below()) || l.getFluidState(p).is(FluidTags.WATER)) {
-                continue;
-            }
-            for (Direction d : Direction.Plane.HORIZONTAL) {
-                double pts = puntos(l, p, d, tarde);
-                if (pts <= mejorP) {
-                    continue;
-                }
-                pts -= Math.sqrt(dx * dx + dz * dz) * 0.12 + Math.abs(dy) * 0.2;
-                Lugar lu = new Lugar(p.immutable(), d);
-                if (pts > mejorP && libreSitio(l, lu)) {
-                    mejorP = pts;
-                    mejor = lu;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        // se revisa todo alrededor (10 bloques a la redonda, 5 arriba y abajo): solo pasa cuando un aldeano decide ir a sentarse
+        for (int dx = -10; dx <= 10; dx++) {
+            for (int dz = -10; dz <= 10; dz++) {
+                for (int dy = 5; dy >= -5; dy--) {
+                    p.set(c.getX() + dx, c.getY() + dy, c.getZ() + dz);
+                    if (!pasable(l, p) || !pasable(l, p.above()) || !piso(l, p.below()) || !l.getFluidState(p).isEmpty()) {
+                        continue;
+                    }
+                    for (Direction d : Direction.Plane.HORIZONTAL) {
+                        double pts = puntos(l, p, d, tarde);
+                        if (pts <= mejorP) {
+                            continue;
+                        }
+                        pts -= Math.sqrt(dx * dx + dz * dz) * 0.12 + Math.abs(dy) * 0.2 + l.getRandom().nextDouble() * 0.5;
+                        Lugar lu = new Lugar(p.immutable(), d);
+                        if (pts > mejorP && libreSitio(l, lu)) {
+                            mejorP = pts;
+                            mejor = lu;
+                        }
+                    }
                 }
             }
         }
         if (mejor == null) {
             return null;
+        }
+        if (!v.onGround()) {
+            return mejor; // (sin piso no se puede calcular el camino; se intenta igual)
         }
         Path path = v.getNavigation().createPath(mejor.pie(), 0);
         return path != null && path.canReach() ? mejor : null;

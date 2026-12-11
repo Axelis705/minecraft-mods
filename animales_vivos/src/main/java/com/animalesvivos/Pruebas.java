@@ -93,7 +93,7 @@ public final class Pruebas {
         }
         Tareas.en(160, () -> {
             double cerca = pollitos.get(0).distanceTo(f);
-            si(cerca < 3.5 && cerca < lejos, "pollitos_siguen", String.format("%.1f -> %.1f", lejos, cerca));
+            si(cerca < 4.5 && cerca < lejos - 3, "pollitos_siguen", String.format("%.1f -> %.1f", lejos, cerca));
             double fila = pollitos.get(1).distanceTo(pollitos.get(0)) + pollitos.get(2).distanceTo(pollitos.get(1));
             si(fila < 6.0, "pollitos_fila", String.format("separación %.1f", fila));
             pollitos.forEach(Mob::discard);

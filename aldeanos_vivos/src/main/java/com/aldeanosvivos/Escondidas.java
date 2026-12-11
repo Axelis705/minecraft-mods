@@ -245,6 +245,10 @@ public final class Escondidas {
                 continue;
             }
             probados++;
+            if (!muestra.onGround()) {
+                out.add(c.p); // (en el aire no se puede calcular el camino: se confía en el lugar)
+                continue;
+            }
             Path path = muestra.getNavigation().createPath(c.p, 0);
             if (path != null && path.canReach()) {
                 out.add(c.p);
@@ -459,7 +463,6 @@ public final class Escondidas {
         l.sendParticles(ParticleTypes.HAPPY_VILLAGER, m.getX(), m.getY() + 0.8, m.getZ(), 8, 0.3, 0.3, 0.3, 0.0);
         if (m.onGround()) {
             m.setDeltaMovement(m.getDeltaMovement().add(0, 0.38, 0));
-            m.hurtMarked = true;
         }
     }
 
@@ -538,7 +541,6 @@ public final class Escondidas {
             }
             if (m.onGround()) {
                 m.setDeltaMovement(m.getDeltaMovement().add(0, 0.32, 0));
-                m.hurtMarked = true;
             }
             l.sendParticles(ParticleTypes.HAPPY_VILLAGER, m.getX(), m.getY() + 0.8, m.getZ(), 5, 0.3, 0.3, 0.3, 0.0);
             if (jugador != null && (cercano == null || m.distanceToSqr(jugador) < cercano.distanceToSqr(jugador))) {

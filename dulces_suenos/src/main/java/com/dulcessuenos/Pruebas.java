@@ -78,7 +78,7 @@ public final class Pruebas {
             si(Cama.revuelta(level, cabeza) && Cama.revuelta(level, pie), "cama_revuelta", Cama.sabanas(level, cabeza).size());
             Cama.revolver(level, cabeza); // otra vez: no se duplica
             Tareas.en(2, () -> {
-                si(Cama.sabanas(level, cabeza).size() == 1, "cama_una_sola", Cama.sabanas(level, cabeza).size());
+                si(Cama.sabanas(level, cabeza).size() == Cama.PIEZAS.size(), "cama_una_sola", Cama.sabanas(level, cabeza).size());
                 f.setShiftKeyDown(true);
                 f.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
                 boolean t = Cama.tender(f, pie);

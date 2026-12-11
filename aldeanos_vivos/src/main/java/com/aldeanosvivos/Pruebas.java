@@ -139,8 +139,8 @@ public final class Pruebas {
         });
 
         // 2) escondites: que no se vean desde la base
-        Tareas.en(4, () -> {
-            Mob k0 = nuevo(level, Tipos.VILLAGER, b.getX() + 0.5, b.getY(), b.getZ() + 0.5, true);
+        Mob k0 = nuevo(level, Tipos.VILLAGER, b.getX() + 0.5, b.getY(), b.getZ() + 0.5, true);
+        Tareas.en(6, () -> {
             Vec3 ojo = Vec3.atBottomCenterOf(b).add(0, 0.85, 0);
             List<BlockPos> lugares = Escondidas.lugares(level, b, ojo, 3, k0);
             boolean ocultos = lugares.stream().noneMatch(p -> Escondidas.visible(level, ojo, Vec3.atBottomCenterOf(p).add(0, 0.75, 0)));

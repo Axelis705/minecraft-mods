@@ -15,6 +15,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 
 import java.util.List;
 
@@ -44,8 +46,11 @@ public final class Cama {
                 Math.max(cabeza.getX(), pie.getX()) + 1, cabeza.getY() + 1.5, Math.max(cabeza.getZ(), pie.getZ()) + 1);
     }
 
+    static final String TAG = "dulces_suenos_cama";
+
+    /** Las piezas de la cama revuelta (también las de la versión anterior del mod, que eran una sola entidad de objeto). */
     static List<Entity> sabanas(ServerLevel level, BlockPos cabeza) {
-        return level.getEntities((Entity) null, caja(level, cabeza), e -> e.getType() == com.dulcessuenos.plat.Tipos.ITEM_DISPLAY);
+        return level.getEntities((Entity) null, caja(level, cabeza), e -> com.dulcessuenos.plat.Tipos.etiquetas(e).contains(TAG));
     }
 
     public static boolean revuelta(ServerLevel level, BlockPos pos) {
@@ -61,23 +66,54 @@ public final class Cama {
         p.getSleepingPos().ifPresent(pos -> revolver(level, pos));
     }
 
+    /**
+     * Una pieza de la cama revuelta: un bloque de lana encogido y girado (entidad de bloque, la ven todos sin nada extra). {@code u} va de
+     * la cabecera (-1) a los pies (+1), {@code v} de lado a lado; los tamaños son ancho (de lado a lado), alto y largo.
+     */
+    private record Pieza(boolean blanca, double u, double v, double alto, double ancho, double grueso, double largo, float giro, float inclina,
+                         float ladea) {
+    }
+
+    /** La cama revuelta: sábana blanca a la vista, el edredón (del color de la cama) hecho bola hacia los pies y la almohada chueca. */
+    static final List<Pieza> PIEZAS = List.of(
+            new Pieza(true, 0, 0, 0.004, 0.97, 0.02, 1.95, 0, 0, 0),             // la sábana (tapa la cobija de la cama)
+            new Pieza(false, 0.62, 0.02, 0.02, 0.96, 0.17, 0.58, 4, 7, 0),       // el edredón doblado a los pies
+            new Pieza(false, 0.22, 0.10, 0.03, 0.80, 0.22, 0.42, 14, -9, 6),     // un bulto
+            new Pieza(false, 0.42, -0.36, 0.02, 0.36, 0.13, 0.80, -18, 0, 38),   // la orilla que se cae por un lado
+            new Pieza(false, -0.08, 0.24, 0.02, 0.42, 0.10, 0.26, 32, 0, -8),    // un pliegue suelto
+            new Pieza(true, -0.70, 0.12, 0.03, 0.62, 0.15, 0.34, 17, 0, 9));     // la almohada, chueca
+
     public static void revolver(ServerLevel level, BlockPos pos) {
         BlockPos c = cabecera(level, pos);
         if (c == null || !sabanas(level, c).isEmpty()) {
             return;
         }
-        Direction f = level.getBlockState(c).getValue(BedBlock.FACING);
-        Vec3 centro = Vec3.atBottomCenterOf(c).add(-f.getStepX() * 0.5, 0, -f.getStepZ() * 0.5);
-        float yaw = f.toYRot();
-        //#if MC >= 1.20.5
-        //$$ String cosa = "{id:\"dulces_suenos:sabanas\",count:1}";
-        //#else
-        String cosa = "{id:\"dulces_suenos:sabanas\",Count:1b}";
-        //#endif
-        String cmd = String.format(java.util.Locale.ROOT, "summon minecraft:item_display %.3f %.4f %.3f {item:%s,Rotation:[%.1ff,0f],Tags:[\"dulces_suenos_cama\"]}",
-                centro.x, c.getY() + 1.0625, centro.z, cosa, yaw);
+        BlockState st = level.getBlockState(c);
+        Direction f = st.getValue(BedBlock.FACING);
+        String lana = "minecraft:" + ((BedBlock) st.getBlock()).getColor().getName() + "_wool";
+        // u: de la cabecera a los pies; v: de lado a lado
+        Vec3 u = new Vec3(-f.getStepX(), 0, -f.getStepZ());
+        double phi = Math.atan2(u.x, u.z);
+        Vec3 v = new Vec3(Math.cos(phi), 0, -Math.sin(phi));
+        Vec3 centro = Vec3.atBottomCenterOf(c).add(u.scale(0.5)).add(0, 9 / 16.0, 0);
         var srv = level.getServer();
-        srv.getCommands().performPrefixedCommand(srv.createCommandSourceStack().withLevel(level).withSuppressedOutput(), cmd);
+        for (Pieza p : PIEZAS) {
+            // giro total: el de la cama (alrededor de Y), luego inclinar (alrededor del ancho) y ladear (alrededor del largo)
+            Quaternionf q = new Quaternionf().rotateY((float) phi + (float) Math.toRadians(p.giro))
+                    .rotateX((float) Math.toRadians(p.inclina)).rotateZ((float) Math.toRadians(p.ladea));
+            Vector3f esc = new Vector3f((float) p.ancho, (float) p.grueso, (float) p.largo);
+            Vec3 pc = centro.add(u.scale(p.u)).add(v.scale(p.v)).add(0, p.alto + p.grueso / 2, 0);
+            // la entidad dibuja el bloque de (0,0,0) a (1,1,1): se mueve para que quede centrado en pc
+            Vector3f medio = q.transform(new Vector3f(esc).mul(0.5F));
+            Vec3 base = Vec3.atBottomCenterOf(c);
+            float tx = (float) (pc.x - base.x) - medio.x, ty = (float) (pc.y - base.y) - medio.y, tz = (float) (pc.z - base.z) - medio.z;
+            String bloque = p.blanca ? "minecraft:white_wool" : lana;
+            String cmd = String.format(java.util.Locale.ROOT, "summon minecraft:block_display %.4f %.4f %.4f {block_state:{Name:\"%s\",id:\"%s\"},"
+                            + "transformation:{translation:[%.4ff,%.4ff,%.4ff],left_rotation:[%.5ff,%.5ff,%.5ff,%.5ff],scale:[%.4ff,%.4ff,%.4ff],"
+                            + "right_rotation:[0f,0f,0f,1f]},Tags:[\"%s\"]}",
+                    base.x, base.y, base.z, bloque, bloque, tx, ty, tz, q.x, q.y, q.z, q.w, esc.x, esc.y, esc.z, TAG);
+            srv.getCommands().performPrefixedCommand(srv.createCommandSourceStack().withLevel(level).withSuppressedOutput(), cmd);
+        }
     }
 
     /** Agachado, mano vacía, clic derecho en la cama revuelta: la tiende. Devuelve true si la tendió. */

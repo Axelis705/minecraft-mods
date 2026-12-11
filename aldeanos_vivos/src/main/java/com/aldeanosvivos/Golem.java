@@ -181,7 +181,6 @@ public final class Golem {
         l.broadcastEntityEvent(g, (byte) 4); // la animación de los brazos del golem
         double dx = nino.getX() - g.getX(), dz = nino.getZ() - g.getZ(), n = Math.max(0.3, Math.sqrt(dx * dx + dz * dz));
         nino.setDeltaMovement(dx / n * 0.08, 0.62, dz / n * 0.08);
-        nino.hurtMarked = true;
         nino.resetFallDistance();
         l.playSound(null, nino.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 0.8F, 1.75F + l.getRandom().nextFloat() * 0.25F);
         l.sendParticles(ParticleTypes.HAPPY_VILLAGER, nino.getX(), nino.getY() + 0.5, nino.getZ(), 6, 0.3, 0.3, 0.3, 0.0);
