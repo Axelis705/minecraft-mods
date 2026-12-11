@@ -218,5 +218,10 @@
   "axelis_core.cofres.guardado": "%s items stored in %s chests",
   "axelis_core.cofres.guardado_uno": "%s items stored in one chest",
   "axelis_core.cofres.nada": "No nearby chest holds what you carry",
-  "axelis_core.cofres.sin_cofres": "No chests nearby"
+  "axelis_core.cofres.sin_cofres": "No chests nearby",
+  "axelis_core.cofres.ordenar.corto": "Sort",
+  "axelis_core.cofres.ordenar_inv.corto": "Sort",
+  "axelis_core.cofres.guardar.corto": "Deposit",
+  "axelis_core.cofres.sacar.corto": "Take all",
+  "axelis_core.cofres.cercanos.corto": "To nearby chests"
 }
