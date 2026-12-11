@@ -336,14 +336,18 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
             }
         }
         if (comprada && t < Ritual.LLEGA) {
-            // baja del cielo: rápido al principio y frenando al final, con su estela
-            float baja = Ritual.lineal(t, 0, Ritual.LLEGA);
-            float frena = 1 - (1 - baja) * (1 - baja) * (1 - baja);
-            float y = MathHelper.lerp(frena, 44F, 2.25F);
+            // muy arriba, como una estrella (mientras al que pagó le sale el tótem); luego cae cada vez más rápido, con su estela
+            float cae = Ritual.lineal(t, Ritual.CAE, Ritual.LLEGA);
+            float y = MathHelper.lerp(cae * cae, 44F, 2.25F) + (cae <= 0 ? 0.3F * MathHelper.sin(t * 0.25F) : 0F);
             IVertexBuilder estela = Pincel.luz(buf, Pincel.RAYO);
-            float largo = 1.5F + 14F * (1 - frena);
+            float largo = 1.2F + 18F * cae;
             Pincel.columna(ms, estela, y, y + largo, 0.55F, cx, cz, t * 0.2F, 0.12F, 0.35F, 0.6F);
             Pincel.columna(ms, estela, y, y + largo * 0.7F, 0.22F, cx, cz, t * 0.3F, 0.5F, 0.85F, 1.0F);
+            if (cae <= 0) {
+                IVertexBuilder halo = Pincel.luz(buf, Pincel.HALO);
+                float late = 0.7F + 0.3F * MathHelper.sin(t * 0.4F);
+                Pincel.cartel(ms, halo, cam, 0, y, 0, 3.0F * late, t * 2F, 0.2F * late, 0.55F * late, 0.8F * late);
+            }
             ms.pushPose();
             ms.translate(0, y, 0);
             ms.mulPose(Vector3f.YP.rotationDegrees(t * 18F));

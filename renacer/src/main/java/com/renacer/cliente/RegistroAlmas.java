@@ -276,12 +276,22 @@ public class RegistroAlmas extends Screen {
         // dónde está la reliquia
         String donde = HudMision.donde(e, soyYo);
         font.draw(ms, donde, tx, y + 15, 0xFFD8D8E0);
-        // quién tiene la misión
-        String quien = e.todos ? new TranslationTextComponent("renacer.registro.mision_todos").getString()
-                : e.asignados.isEmpty() ? new TranslationTextComponent("renacer.registro.mision_nadie").getString()
-                        : new TranslationTextComponent("renacer.registro.mision_de", e.asignados).getString();
+        // quién tiene la misión (al comprar importa más qué tan lejos quedó)
+        String quien;
+        if (compra()) {
+            quien = yo.level.dimension().location().toString().equals(e.dim)
+                    ? new TranslationTextComponent("renacer.compra.a", (int) Math.sqrt(yo.distanceToSqr(e.x, e.y, e.z))).getString()
+                    : new TranslationTextComponent("renacer.compra.en", Muerte.dimNombre(e.dim).getString()).getString();
+        } else {
+            quien = e.todos ? new TranslationTextComponent("renacer.registro.mision_todos").getString()
+                    : e.asignados.isEmpty() ? new TranslationTextComponent("renacer.registro.mision_nadie").getString()
+                            : new TranslationTextComponent("renacer.registro.mision_de", e.asignados).getString();
+        }
         int maxW = x1 - 8 - 160 - tx;
-        font.draw(ms, recorta(quien, maxW), tx, y + 25, 0xFF8090A0);
+        font.draw(ms, recorta(quien, maxW), tx, y + 25, compra() ? 0xFFE0C070 : 0xFF8090A0);
+        if (compra()) {
+            return;
+        }
         // distancia y flecha (si está en esta dimensión)
         String dim = yo.level.dimension().location().toString();
         String dist;

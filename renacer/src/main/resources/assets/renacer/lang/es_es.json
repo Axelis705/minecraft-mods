@@ -169,5 +169,7 @@
   "renacer.ayuda.op3": "• /renacer revivir <muerto> — revivirlo al instante, ahí donde está su reliquia",
   "renacer.ayuda.op4": "• /renacer probar [ritual|pelicula|cuerpo|fantasma] — ver todo sin que nadie muera",
   "renacer.ayuda.op5": "• /renacer prueba — prueba automática (escribe RENACER_PRUEBA en el registro)",
-  "renacer.chat.bienvenida": "✦ Este mundo tiene Renacer: si mueres no reapareces, tus amigos te traen de vuelta. Escribe /renacer ayuda para saber cómo."
+  "renacer.chat.bienvenida": "✦ Este mundo tiene Renacer: si mueres no reapareces, tus amigos te traen de vuelta. Escribe /renacer ayuda para saber cómo.",
+  "renacer.compra.a": "Está a %s m de aquí",
+  "renacer.compra.en": "Está en %s"
 }

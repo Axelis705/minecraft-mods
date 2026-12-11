@@ -102,7 +102,7 @@ public class AltarTile extends TileEntity implements ITickableTileEntity {
         ServerWorld w = (ServerWorld) level;
         double x = worldPosition.getX() + 0.5, y = worldPosition.getY() + 1.0, z = worldPosition.getZ() + 0.5;
         // los sonidos de la ceremonia (los de la grieta, el coro, el latido y el renacer son propios del mod)
-        if (comprada && t == 2) {
+        if (comprada && t == Ritual.CAE) {
             sonar(SoundEvents.TRIDENT_RIPTIDE_3, 1.4F, 0.55F);
         }
         if (comprada && t == Ritual.LLEGA) {

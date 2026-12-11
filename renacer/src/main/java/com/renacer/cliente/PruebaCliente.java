@@ -376,11 +376,11 @@ public final class PruebaCliente {
         });
         // su reliquia llega volando del cielo
         ir(0.5, 4, -5, 0.5, 9, 6.5);
-        hasta("ritual t=10", 200, () -> tiempo() >= 10);
+        hasta("ritual t=36", 200, () -> tiempo() >= 36);
         foto("f07_reliquia_baja_del_cielo");
-        hasta("ritual t=24", 200, () -> tiempo() >= 24);
+        hasta("ritual t=46", 200, () -> tiempo() >= 46);
         foto("f08_reliquia_casi_llega");
-        hasta("ritual t=31", 200, () -> tiempo() >= Ritual.LLEGA + 1);
+        hasta("ritual t=53", 200, () -> tiempo() >= Ritual.LLEGA + 1);
         foto("f09_reliquia_llega");
         hasta("ritual t=150", 300, () -> tiempo() >= 150);
         foto("f10_ritual_del_alma_comprada");

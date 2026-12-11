@@ -169,5 +169,7 @@
   "renacer.ayuda.op3": "• /renacer revivir <dead> — revive them instantly where their relic is",
   "renacer.ayuda.op4": "• /renacer probar [ritual|pelicula|cuerpo|fantasma] — see everything without anyone dying",
   "renacer.ayuda.op5": "• /renacer prueba — automatic test (writes RENACER_PRUEBA to the log)",
-  "renacer.chat.bienvenida": "✦ This world has Rebirth: if you die you don't respawn, your friends bring you back. Type /renacer ayuda to learn how."
+  "renacer.chat.bienvenida": "✦ This world has Rebirth: if you die you don't respawn, your friends bring you back. Type /renacer ayuda to learn how.",
+  "renacer.compra.a": "It is %s m from here",
+  "renacer.compra.en": "It is in %s"
 }
