@@ -31,8 +31,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.util.FakePlayer;
-import net.minecraftforge.common.util.FakePlayerFactory;
+import net.minecraft.server.level.ServerPlayer;
 
 import java.util.List;
 
@@ -72,7 +71,7 @@ public final class Pruebas {
         int x0 = sp.getX() + 6, z0 = sp.getZ() + 6;
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x0, z0);
         BlockPos b = new BlockPos(x0, y, z0);
-        FakePlayer f = FakePlayerFactory.getMinecraft(level);
+        ServerPlayer f = com.olvidado.plat.JugadorPrueba.de(level);
         Olvidado.LOGGER.info("PRUEBA_OLVIDADO inicio en {}", b);
         // un piso parejo para todo
         for (int dx = -2; dx < 26; dx++) {
@@ -93,7 +92,7 @@ public final class Pruebas {
         Tareas.en(30, Pruebas::descripciones);
     }
 
-    private static void usar(ServerLevel level, FakePlayer f, BlockPos pos, Direction cara) {
+    private static void usar(ServerLevel level, ServerPlayer f, BlockPos pos, Direction cara) {
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos).add(cara.getStepX() * 0.5, cara.getStepY() * 0.5, cara.getStepZ() * 0.5),
                 cara, pos, false);
         f.gameMode.useItemOn(f, level, f.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
@@ -105,7 +104,7 @@ public final class Pruebas {
         level.setBlock(pos.above(), d.setValue(DoorBlock.HALF, DoubleBlockHalf.UPPER), 2);
     }
 
-    private static void puertas(ServerLevel level, FakePlayer f, BlockPos b) {
+    private static void puertas(ServerLevel level, ServerPlayer f, BlockPos b) {
         f.setShiftKeyDown(false);
         f.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         // puerta doble mirando al norte: la de bisagra izquierda tiene su pareja al este
@@ -139,7 +138,7 @@ public final class Pruebas {
         });
     }
 
-    private static void cosecha(ServerLevel level, FakePlayer f, BlockPos b) {
+    private static void cosecha(ServerLevel level, ServerPlayer f, BlockPos b) {
         level.setBlock(b.below(), Blocks.FARMLAND.defaultBlockState(), 2);
         CropBlock trigo = (CropBlock) Blocks.WHEAT;
         level.setBlock(b, trigo.getStateForAge(trigo.getMaxAge()), 2);
@@ -154,7 +153,7 @@ public final class Pruebas {
         });
     }
 
-    private static void mirar(FakePlayer f, Vec3 ojo, Vec3 punto) {
+    private static void mirar(ServerPlayer f, Vec3 ojo, Vec3 punto) {
         double dx = punto.x - ojo.x, dy = punto.y - ojo.y, dz = punto.z - ojo.z;
         float yaw = (float) (Math.toDegrees(Math.atan2(dz, dx)) - 90.0);
         float pitch = (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)));
@@ -162,7 +161,7 @@ public final class Pruebas {
         f.setYHeadRot(yaw);
     }
 
-    private static void losas(ServerLevel level, FakePlayer f, BlockPos b) {
+    private static void losas(ServerLevel level, ServerPlayer f, BlockPos b) {
         BlockState doble = Blocks.STONE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.DOUBLE);
         BlockPos l1 = b, l2 = b.east(2);
         level.setBlock(l1, doble, 2);
@@ -186,7 +185,7 @@ public final class Pruebas {
         });
     }
 
-    private static void tumba(ServerLevel level, FakePlayer f, BlockPos b) {
+    private static void tumba(ServerLevel level, ServerPlayer f, BlockPos b) {
         List<TumbaBE.Cosa> cosas = List.of(new TumbaBE.Cosa(0, new ItemStack(Items.DIAMOND_SWORD)), new TumbaBE.Cosa(5, new ItemStack(Items.BREAD, 7)),
                 new TumbaBE.Cosa(36, new ItemStack(Items.IRON_BOOTS)), new TumbaBE.Cosa(-1, new ItemStack(Items.EMERALD, 3)));
         BlockPos pos = Tumba.crear(level, b, f.getUUID(), "Prueba", cosas, Direction.SOUTH);
@@ -201,7 +200,7 @@ public final class Pruebas {
         level.removeBlock(pos, false);
         var inv = f.getInventory();
         si(n == 4 && inv.getItem(0).is(Items.DIAMOND_SWORD) && inv.getItem(5).getCount() == 7 && inv.getItem(36).is(Items.IRON_BOOTS)
-                && inv.countItem(Items.EMERALD) == 3, "tumba_devolver", inv.getItem(0) + " " + inv.getItem(36));
+                && cuantos(inv, Items.EMERALD) == 3, "tumba_devolver", inv.getItem(0) + " " + inv.getItem(36));
         // si se quita sin abrir, las cosas caen (no se pierden)
         BlockPos p2 = Tumba.crear(level, b.east(2), f.getUUID(), "Prueba", List.of(new TumbaBE.Cosa(1, new ItemStack(Items.GOLD_INGOT, 2))),
                 Direction.NORTH);
@@ -212,7 +211,17 @@ public final class Pruebas {
         f.getInventory().clearContent();
     }
 
-    private static void mascotas(ServerLevel level, FakePlayer f, BlockPos b) {
+    private static int cuantos(net.minecraft.world.Container inv, net.minecraft.world.item.Item it) {
+        int n = 0;
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            if (inv.getItem(i).is(it)) {
+                n += inv.getItem(i).getCount();
+            }
+        }
+        return n;
+    }
+
+    private static void mascotas(ServerLevel level, ServerPlayer f, BlockPos b) {
         var w = Plat.create(EntityType.WOLF, level);
         if (w == null) {
             mal("mascotas", "sin lobo");
@@ -234,7 +243,7 @@ public final class Pruebas {
         w.discard();
     }
 
-    private static void soportes(ServerLevel level, FakePlayer f, BlockPos b) {
+    private static void soportes(ServerLevel level, ServerPlayer f, BlockPos b) {
         level.setBlock(b.below(), Blocks.STONE.defaultBlockState(), 2);
         f.setShiftKeyDown(false);
         f.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.ARMOR_STAND));
@@ -259,7 +268,7 @@ public final class Pruebas {
         });
     }
 
-    private static void hojas(ServerLevel level, FakePlayer f, BlockPos b) {
+    private static void hojas(ServerLevel level, ServerPlayer f, BlockPos b) {
         var srv = level.getServer();
         srv.getCommands().performPrefixedCommand(srv.createCommandSourceStack().withSuppressedOutput(),
                 "place feature minecraft:oak " + b.getX() + " " + b.getY() + " " + b.getZ());

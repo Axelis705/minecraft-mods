@@ -1,0 +1,6 @@
+dulces_suenos prueba
+#wait PRUEBA_SUENOS fin 20
+#expect PRUEBA_SUENOS cama_revuelta ok
+#expect PRUEBA_SUENOS cama_una_sola ok
+#expect PRUEBA_SUENOS cama_tendida ok
+#expect PRUEBA_SUENOS bostezo_contagioso ok

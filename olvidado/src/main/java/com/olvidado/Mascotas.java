@@ -8,8 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.animal.horse.AbstractHorse;
+import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.player.Player;
 
 import java.util.HashMap;
@@ -35,12 +34,11 @@ public final class Mascotas {
         if (!(e instanceof Player p) || p.isShiftKeyDown()) {
             return false;
         }
-        UUID dueno = null;
-        if (victima instanceof TamableAnimal t && t.isTame()) {
-            dueno = t.getOwnerUUID();
-        } else if (victima instanceof AbstractHorse h && h.isTamed()) {
-            dueno = h.getOwnerUUID();
+        // perros, gatos, loros, caballos, burros, llamas...: todos los que pueden tener dueño
+        if (!(victima instanceof OwnableEntity o)) {
+            return false;
         }
+        UUID dueno = dueno(o);
         if (dueno == null || !dueno.equals(p.getUUID())) {
             return false;
         }
@@ -55,6 +53,15 @@ public final class Mascotas {
             }
         }
         return true;
+    }
+
+    private static UUID dueno(OwnableEntity o) {
+        //#if MC >= 26.1
+        //$$ var r = o.getOwnerReference();
+        //$$ return r == null ? null : r.getUUID();
+        //#else
+        return o.getOwnerUUID();
+        //#endif
     }
 
     static void salio(UUID u) {

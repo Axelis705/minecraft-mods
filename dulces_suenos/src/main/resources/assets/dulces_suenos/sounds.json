@@ -1,0 +1,20 @@
+{
+  "bostezo": {
+    "subtitle": "subtitles.dulces_suenos.bostezo",
+    "sounds": [
+      {
+        "name": "minecraft:entity.villager.ambient",
+        "type": "event",
+        "pitch": 0.62
+      }
+    ]
+  },
+  "tender": {
+    "subtitle": "subtitles.dulces_suenos.tender",
+    "sounds": [
+      {
+        "name": "dulces_suenos:tender"
+      }
+    ]
+  }
+}

@@ -2,6 +2,7 @@ package com.olvidado.client;
 
 //#if MC >= 26.1
 //$$ import net.minecraftforge.eventbus.api.bus.BusGroup;
+//$$ import net.minecraftforge.eventbus.api.SubscribeEvent;
 //#else
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -11,18 +12,40 @@ import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
-/** (Cliente) El zoom, las explicaciones de los encantamientos, la vista de la caja de shulker y la prueba con fotos. */
+/**
+ * (Cliente) El zoom, las explicaciones de los encantamientos, la vista de la caja de shulker y la prueba con fotos. En 26.x cada evento
+ * va a su propio bus: ahí se suscriben con anotaciones (Forge elige el bus de cada uno).
+ */
+//#if MC >= 26.1
+//$$ @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = "olvidado", value = net.minecraftforge.api.distmarker.Dist.CLIENT)
+//#endif
 public final class Cliente {
     private Cliente() {
     }
 
     //#if MC >= 26.1
     //$$ public static void init(BusGroup bus) {
-    //$$     RegisterKeyMappingsEvent.getBus(bus).addListener(Zoom::registrar);
-    //$$     ViewportEvent.ComputeFov.BUS.addListener(Zoom::fov);
-    //$$     InputEvent.MouseScrollingEvent.BUS.addListener((java.util.function.Predicate<InputEvent.MouseScrollingEvent>) Zoom::rueda);
-    //$$     ItemTooltipEvent.BUS.addListener(Descripciones::tooltip);
     //$$     Fotos.empezar();
+    //$$ }
+    //$$
+    //$$ @SubscribeEvent
+    //$$ public static void teclas(RegisterKeyMappingsEvent e) {
+    //$$     Zoom.registrar(e);
+    //$$ }
+    //$$
+    //$$ @SubscribeEvent
+    //$$ public static void fov(ViewportEvent.ComputeFov e) {
+    //$$     Zoom.fov(e);
+    //$$ }
+    //$$
+    //$$ @SubscribeEvent
+    //$$ public static boolean rueda(InputEvent.MouseScrollingEvent e) {
+    //$$     return Zoom.rueda(e);
+    //$$ }
+    //$$
+    //$$ @SubscribeEvent
+    //$$ public static void tooltip(ItemTooltipEvent e) {
+    //$$     Descripciones.tooltip(e);
     //$$ }
     //#else
     public static void init(IEventBus bus) {
