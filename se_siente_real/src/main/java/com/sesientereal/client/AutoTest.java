@@ -51,7 +51,7 @@ final class AutoTest {
         paso("nevada", 2500, () -> {
             cmd("tp @p 0.5 " + Y + " 6.5 180 5");
             cmd("fill 0 " + Y + " 0 2 " + (Y + 39) + " 2 air");
-            cmd("fillbiome -14 " + (Y - 4) + " -14 14 " + (Y + 40) + " 14 minecraft:snowy_plains");
+            cmd("fillbiome -12 " + (Y - 2) + " -12 12 " + (Y + 40) + " 12 minecraft:snowy_plains"); // (máximo 32768 bloques)
             cmd("fill -14 " + Y + " -14 14 " + Y + " 14 snow");
             cmd("weather rain");
         });

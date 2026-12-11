@@ -25,9 +25,7 @@ public final class Descripciones {
     static void tooltip(ItemTooltipEvent e) {
         ItemStack st = e.getItemStack();
         List<Component> lineas = e.getToolTip();
-        //#if MC < 26.1
         VistaShulker.quitarTexto(st, lineas);
-        //#endif
         List<Ench> lista = encantamientos(st);
         if (lista.isEmpty()) {
             return;

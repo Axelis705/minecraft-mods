@@ -1,36 +1,44 @@
 package com.olvidado.client;
 
-//#if MC < 26.1
 import com.mojang.datafixers.util.Either;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.core.NonNullList;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
-import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ShulkerBoxBlock;
 import net.minecraftforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.minecraftforge.client.event.RenderTooltipEvent;
+//#if MC >= 26.1
+//$$ import net.minecraft.client.gui.GuiGraphicsExtractor;
+//$$ import net.minecraft.core.component.DataComponents;
+//$$ import net.minecraft.world.item.component.ItemContainerContents;
+//#else
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.item.BlockItem;
+//#endif
 
 import java.util.List;
-//#endif
+import java.util.Set;
 
 /**
  * Ver la caja de shulker: al pasar el mouse sobre una caja de shulker se ve lo que trae adentro, con sus objetos y cantidades en una
- * cuadrícula del color de la caja (en vez de la lista de texto de Minecraft). Por ahora en 1.20.1.
+ * cuadrícula del color de la caja (en vez de la lista de texto de Minecraft).
  */
 public final class VistaShulker {
+    /** Las líneas de texto con las que Minecraft lista lo de adentro (1.20.1 y 26.x): se quitan porque ya se ven en la cuadrícula. */
+    private static final Set<String> LINEAS = Set.of("container.shulkerBox.itemCount", "container.shulkerBox.more", "item.container.item_count",
+            "item.container.more_items");
+
     private VistaShulker() {
     }
 
-    //#if MC < 26.1
     /** Lo que se dibuja dentro del cuadro de información. */
     public record Contenido(NonNullList<ItemStack> cosas, int color) implements TooltipComponent {
     }
@@ -39,12 +47,20 @@ public final class VistaShulker {
         if (!(Block.byItem(st.getItem()) instanceof ShulkerBoxBlock)) {
             return null;
         }
+        NonNullList<ItemStack> l = NonNullList.withSize(27, ItemStack.EMPTY);
+        //#if MC >= 26.1
+        //$$ ItemContainerContents c = st.get(DataComponents.CONTAINER);
+        //$$ if (c == null) {
+        //$$     return null;
+        //$$ }
+        //$$ c.copyInto(l);
+        //#else
         CompoundTag t = BlockItem.getBlockEntityData(st);
         if (t == null || !t.contains("Items", 9)) {
             return null;
         }
-        NonNullList<ItemStack> l = NonNullList.withSize(27, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(t, l);
+        //#endif
         return l.stream().allMatch(ItemStack::isEmpty) ? null : l;
     }
 
@@ -69,8 +85,7 @@ public final class VistaShulker {
         if (cosas(st) == null) {
             return;
         }
-        lineas.removeIf(c -> c.getContents() instanceof TranslatableContents t
-                && (t.getKey().equals("container.shulkerBox.itemCount") || t.getKey().equals("container.shulkerBox.more")));
+        lineas.removeIf(c -> c.getContents() instanceof TranslatableContents t && LINEAS.contains(t.getKey()));
     }
 
     static final class Imagen implements ClientTooltipComponent {
@@ -80,18 +95,34 @@ public final class VistaShulker {
             this.c = c;
         }
 
+        //#if MC >= 26.1
+        //$$ @Override
+        //$$ public int getHeight(Font font) {
+        //$$     return 3 * 18 + 6;
+        //$$ }
+        //$$
+        //$$ @Override
+        //$$ public void extractImage(Font font, int x, int y, int w, int h, GuiGraphicsExtractor g) {
+        //$$     dibujar(new G(g), font, x, y);
+        //$$ }
+        //#else
         @Override
         public int getHeight() {
             return 3 * 18 + 6;
         }
 
         @Override
+        public void renderImage(Font font, int x, int y, GuiGraphics g) {
+            dibujar(new G(g), font, x, y);
+        }
+        //#endif
+
+        @Override
         public int getWidth(Font font) {
             return 9 * 18 + 4;
         }
 
-        @Override
-        public void renderImage(Font font, int x, int y, GuiGraphics g) {
+        private void dibujar(G g, Font font, int x, int y) {
             int borde = 0xFF000000 | c.color;
             int fondo = 0xFF000000 | mezcla(c.color, 0x1A1A1A, 0.75);
             int hueco = 0xFF000000 | mezcla(c.color, 0x000000, 0.55);
@@ -115,5 +146,4 @@ public final class VistaShulker {
             return r << 16 | gg << 8 | bb;
         }
     }
-    //#endif
 }

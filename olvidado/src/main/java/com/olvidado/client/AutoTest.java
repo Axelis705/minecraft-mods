@@ -169,8 +169,27 @@ final class AutoTest {
         foto("12_con_zoom", 1500, () -> Zoom.forzado = true);
         paso("quitar zoom", 800, () -> Zoom.forzado = false);
 
-        //#if MC < 26.1
         // 7. libro con explicaciones y caja de shulker por dentro
+        //#if MC >= 26.1
+        //$$ // (en 26.x los objetos se arman con comandos: los encantamientos ya son datos del mundo)
+        //$$ paso("cosas para ver", 1000, () -> {
+        //$$     cmd("clear @p");
+        //$$     cmd("item replace entity @p hotbar.0 with enchanted_book[stored_enchantments={\"minecraft:mending\":1,\"minecraft:sharpness\":5,\"minecraft:sweeping_edge\":3}]");
+        //$$     cmd("item replace entity @p hotbar.1 with diamond_sword[enchantments={\"minecraft:fire_aspect\":2,\"minecraft:unbreaking\":3}]");
+        //$$     cmd("item replace entity @p hotbar.2 with light_blue_shulker_box[container=[{slot:0,item:{id:\"minecraft:diamond\",count:12}},"
+        //$$             + "{slot:3,item:{id:\"minecraft:golden_apple\",count:3}},{slot:6,item:{id:\"minecraft:torch\",count:64}},"
+        //$$             + "{slot:9,item:{id:\"minecraft:ender_pearl\",count:16}},{slot:12,item:{id:\"minecraft:oak_log\",count:48}},"
+        //$$             + "{slot:15,item:{id:\"minecraft:iron_pickaxe\",count:1}},{slot:18,item:{id:\"minecraft:bread\",count:20}},"
+        //$$             + "{slot:21,item:{id:\"minecraft:redstone\",count:37}},{slot:24,item:{id:\"minecraft:emerald\",count:9}}]]");
+        //$$ });
+        //$$ foto("13_libro_explicado", 1500, () -> mc.gui.setScreen(new PruebaTooltip(mc.player.getInventory().getItem(0).copy())));
+        //$$ foto("14_espada_shift", 1200, () -> mc.gui.setScreen(new PruebaTooltip(mc.player.getInventory().getItem(1).copy())));
+        //$$ foto("15_caja_shulker", 1200, () -> mc.gui.setScreen(new PruebaTooltip(mc.player.getInventory().getItem(2).copy())));
+        //$$ paso("cerrar", 500, () -> {
+        //$$     mc.gui.setScreen(null);
+        //$$     check(VistaShulker.cosas(mc.player.getInventory().getItem(2)) != null, "la caja de shulker trae sus cosas (para verlas en la cuadrícula)");
+        //$$ });
+        //#else
         foto("13_libro_explicado", 1500, () -> mc.setScreen(new PruebaTooltip(PruebaTooltip.libro())));
         foto("14_espada_shift", 1200, () -> mc.setScreen(new PruebaTooltip(PruebaTooltip.espada())));
         foto("15_caja_shulker", 1200, () -> mc.setScreen(new PruebaTooltip(PruebaTooltip.shulker())));

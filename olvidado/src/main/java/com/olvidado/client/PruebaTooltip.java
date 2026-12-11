@@ -66,6 +66,30 @@ final class PruebaTooltip extends Screen {
     }
 }
 //#else
-//$$ final class PruebaTooltip {
+//$$ import net.minecraft.client.gui.GuiGraphicsExtractor;
+//$$ import net.minecraft.client.gui.screens.Screen;
+//$$ import net.minecraft.network.chat.Component;
+//$$ import net.minecraft.world.item.ItemStack;
+//$$
+//$$ /** (Solo la prueba con fotos) Una pantalla que muestra el cuadro de información de un objeto, como al pasar el mouse. */
+//$$ final class PruebaTooltip extends Screen {
+//$$     private final ItemStack st;
+//$$
+//$$     PruebaTooltip(ItemStack st) {
+//$$         super(Component.literal("prueba"));
+//$$         this.st = st;
+//$$     }
+//$$
+//$$     @Override
+//$$     public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float pt) {
+//$$         super.extractRenderState(g, mx, my, pt);
+//$$         g.item(st, width / 2 - 140, height / 2 - 60);
+//$$         g.setTooltipForNextFrame(font, st, width / 2 - 120, height / 2 - 50);
+//$$     }
+//$$
+//$$     @Override
+//$$     public boolean isPauseScreen() {
+//$$         return false;
+//$$     }
 //$$ }
 //#endif

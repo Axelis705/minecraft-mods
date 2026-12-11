@@ -47,6 +47,17 @@ public final class Cliente {
     //$$ public static void tooltip(ItemTooltipEvent e) {
     //$$     Descripciones.tooltip(e);
     //$$ }
+    //$$
+    //$$ @SubscribeEvent
+    //$$ public static void vistaRegistrar(net.minecraftforge.client.event.RegisterClientTooltipComponentFactoriesEvent e) {
+    //$$     VistaShulker.registrar(e);
+    //$$ }
+    //$$
+    //$$ @SubscribeEvent
+    //$$ public static boolean vistaJuntar(net.minecraftforge.client.event.RenderTooltipEvent.GatherComponents e) {
+    //$$     VistaShulker.juntar(e);
+    //$$     return false;
+    //$$ }
     //#else
     public static void init(IEventBus bus) {
         bus.addListener(Zoom::registrar);
