@@ -43,6 +43,8 @@ final class VideoEspiritus {
         t.add(nombre + ": preparar", espera, () -> {
             Protagonista.soltar();
             t.cmd("kill @e[type=!player]");
+            // el lugar, despejado (que no quede la fogata ni el tocadiscos de otra toma)
+            t.cmd("fill -8 -60 -8 8 -56 26 minecraft:air");
             t.cmd("time set " + hora);
             t.cmd("clear @a");
             t.cmd("effect clear @a");
@@ -189,7 +191,7 @@ final class VideoEspiritus {
             limpio(t, "E-11", 7000, 6000, "aire", () -> {
             });
             t.add("E-11: al hombro", 600, () -> t.cmd(S + " hombro"));
-            grabar(t, new Grabadora.Toma("E-11_susto", 6F, Camarografo.lado(YO).distancia(4.4F).altura(1.7F).adelante(1.2F)).conJugador()
+            grabar(t, new Grabadora.Toma("E-11_susto", 6F, Camarografo.lado(YO).distancia(5.4F).altura(1.7F).adelante(1.8F)).conJugador()
                     .en(1.2F, () -> t.cmd("summon minecraft:creeper 0.5 -60 4.0 {Rotation:[180f,0f],PersistenceRequired:1b,NoAI:1b}")));
         }
 
