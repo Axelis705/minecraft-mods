@@ -17,10 +17,10 @@ import net.minecraft.world.phys.Vec3;
  * acción al centro (se recorta a vertical):
  * <ul>
  *     <li>{@code E-01_nace}: usa la semilla en una fogata y nace Brasa.</li>
- *     <li>{@code E-02_los_seis}: paseo de cámara por las seis crías y los seis evolucionados.</li>
+ *     <li>{@code E-02_los_seis}: paseo de cámara por los seis en sus tres formas.</li>
  *     <li>{@code E-03_paseo}: caminando con su compañero al hombro.</li>
  *     <li>{@code E-04_truco_<elemento>} (seis): cada truco con enemigos alrededor.</li>
- *     <li>{@code E-10_evolucion}: la evolución completa.</li>
+ *     <li>{@code E-10_evolucion}: la evolución completa; {@code E-10b_forma_final}: la segunda, a su forma final.</li>
  *     <li>{@code E-11_susto}: se esconde detrás cuando aparece un creeper.</li>
  *     <li>{@code E-12_baile}: baila con el tocadiscos.</li>
  *     <li>{@code E-13_cabeza}: va sentado en la cabeza mientras su dueño camina.</li>
@@ -99,8 +99,8 @@ final class VideoEspiritus {
                 t.cmd("fill -6 -60 1 6 -56 8 minecraft:air");
                 t.cmd("execute positioned 0.5 -60 0.5 run " + S + " galeria");
             });
-            grabar(t, new Grabadora.Toma("E-02_los_seis", 9F,
-                    Grabadora.mover(new Vec3(-3.6, -58.2, 1.6), new Vec3(4.6, -58.2, 1.6), new Vec3(-3.4, -58.1, 4.6), new Vec3(4.4, -58.1, 4.6), 9F)));
+            grabar(t, new Grabadora.Toma("E-02_los_seis", 10F,
+                    Grabadora.mover(new Vec3(-4.6, -57.8, -0.4), new Vec3(5.6, -57.8, -0.4), new Vec3(-4.2, -57.7, 5.0), new Vec3(5.2, -57.7, 5.0), 10F)));
             t.add("E-02: quitar", 800, () -> {
                 t.cmd("execute positioned 0.5 -60 0.5 run " + S + " galeria quitar");
                 t.cmd(S + " llamar");
@@ -168,6 +168,16 @@ final class VideoEspiritus {
             grabar(t, new Grabadora.Toma("E-10_evolucion", 8F, Camarografo.frente(YO).distancia(4.6F).altura(2.0F).lado(-0.5F)).conJugador()
                     .en(0.1F, () -> Protagonista.get().cortar().natural().ponerEn(new Vec3(0.5, -60, 0.5), 0F).mirar(() -> espiritin()))
                     .en(0.8F, () -> t.cmd(S + " lazo 700")));
+        }
+
+        // ---------------------------------------------------------------- E-10b: la forma final (sigue de la toma anterior, o lo prepara)
+        if (Grabadora.quiere("E-10b_forma_final")) {
+            limpio(t, "E-10b", 1500, 18000, null, () -> t.cmd(S + " limpiar"));
+            t.add("E-10b: nace", 7000, () -> t.cmd(S + " dar luz"));
+            t.add("E-10b: evoluciona", 6000, () -> t.cmd(S + " lazo 700"));
+            grabar(t, new Grabadora.Toma("E-10b_forma_final", 8.5F, Camarografo.frente(YO).distancia(5.2F).altura(2.1F).lado(-0.5F)).conJugador()
+                    .en(0.1F, () -> Protagonista.get().cortar().natural().ponerEn(new Vec3(0.5, -60, 0.5), 0F).mirar(() -> espiritin()))
+                    .en(0.8F, () -> t.cmd(S + " lazo 2000")));
         }
 
         // ---------------------------------------------------------------- E-11: un creeper y se esconde

@@ -4,7 +4,7 @@
     python3 spiritlings/herramientas/espiritines.py
 
 Todos comparten esqueleto (los mismos nombres de hueso), así que comparten animaciones: `animations/spiritling.animation.json`.
-Salen 10 modelos `geo/spiritling_<elemento>_<forma>.geo.json` (forma 0 = cría, 1 = evolucionado) con su textura en
+Salen 18 modelos `geo/spiritling_<elemento>_<forma>.geo.json` (forma 0 = cría, 1 = evolucionado, 2 = forma final) con su textura en
 `textures/entity/`. El frente mira a -z. Huesos: root > flota > cuerpo > (ojo_r, ojo_l, brazo_r, brazo_l, pie_r, pie_l, cresta >
 cresta2, cola > cola2, ala_r, ala_l, halo).
 """
@@ -52,10 +52,11 @@ def cyc(vals, length, phase=0.0, ease=C):
 
 def modelo(elemento, forma):
     cuerpo_c, panza_c, oscuro, acento, brillo = PALETAS[elemento]
-    grande = forma == 1
+    grande = forma >= 1
+    mayor = forma == 2
     if grande:
-        # evolucionado: colores un poco más vivos y profundos
-        cuerpo_c = mix(cuerpo_c, oscuro, 0.12)
+        # evolucionado: colores un poco más vivos y profundos (y en la forma final, más)
+        cuerpo_c = mix(cuerpo_c, oscuro, 0.2 if mayor else 0.12)
     c = Creature(f"geometry.spiritlings.{elemento}_{forma}", 64, 64, seed=11 + ELEMENTOS.index(elemento) * 7 + forma)
 
     def marca(x, y, w, h):
@@ -85,6 +86,8 @@ def modelo(elemento, forma):
                 return mix(cuerpo_c, (255, 120, 150), 0.6)  # cachetes
             if grande and y == 0 and x in (3, 4):
                 return brillo + (254,)  # la gema de la frente
+            if mayor and (y == 0 and x in (2, 5) or (x, y) in ((3, h - 2), (4, h - 2), (3, h - 1), (4, h - 1))):
+                return brillo + (254,)  # forma final: gema más ancha y emblema en la panza
             return cuerpo_c
         base = cuerpo_c
         if face == "top":
@@ -92,7 +95,7 @@ def modelo(elemento, forma):
         elif y >= h - 2:
             base = mix(cuerpo_c, oscuro, 0.22)  # sombra abajo
         if marca(x, y, w, h):
-            return mix(base, oscuro if elemento != "aire" else acento, 0.35 if grande else 0.22)
+            return mix(base, oscuro if elemento != "aire" else acento, 0.5 if mayor else 0.35 if grande else 0.22)
         return base
 
     def ojo(face, x, y, w, h):
@@ -243,6 +246,26 @@ def modelo(elemento, forma):
                 c.part(f"ala_{lado}", [(4 if s > 0 else -7.5), 6.5, 1.5], [3.5, 3, 0.5], estrella)  # alitas de luz
                 c.part(f"ala_{lado}", [(6 if s > 0 else -9), 5, 1.5], [3, 1.5, 0.5], liso(brillo, (255, 255, 255)))
             c.part("cola2", [-2.5, 5, 6.5], [5, 1, 1], estrella)
+    if mayor:
+        # ---- forma final (igual para todos): una corona de seis gemas que gira sobre su cabeza, un segundo par de alas y la
+        # punta de la cola más larga
+        gema = liso(acento, brillo)
+        import math
+        for k in range(6):
+            a = k * math.pi / 3
+            x, z = math.cos(a) * 6.5, math.sin(a) * 6.5
+            c.part("halo", [x - 0.75, 12.8 + (k % 2) * 0.8, z - 0.75], [1.5, 1.5, 1.5], gema)
+        for s, lado in lados:
+            c.part(f"ala_{lado}", [(4.5 if s > 0 else -9.5), 2.6, 2.2], [5, 2.5, 0.5], liso(mix(acento, oscuro, 0.25), brillo))
+            c.part(f"ala_{lado}", [(8.5 if s > 0 else -12), 1.4, 2.2], [3.5, 1.8, 0.5], liso(mix(acento, oscuro, 0.4), acento))
+        c.part("cola2", [-0.75, 5.2, 8.6], [1.5, 1.5, 2], gema)
+        c.part("cresta2", [-0.5, 15.6, -0.5], [1, 1.6, 1], liso(brillo, (255, 255, 255)))
+        if elemento == "luz":
+            estrella = liso(acento, brillo)
+            for x0, z0, w0, d0 in ((-4.5, -4.5, 9, 1), (-4.5, 3.5, 9, 1), (-4.5, -3.5, 1, 7), (3.5, -3.5, 1, 7)):
+                c.part("halo", [x0, 17.6, z0], [w0, 0.5, d0], estrella)  # un segundo halo, más grande
+        elif elemento == "sombra":
+            c.part("cresta", [-0.75, 9.5, -0.75], [1.5, 2.5, 1.5], liso(mix(oscuro, acento, 0.35), brillo))  # tercer cuerno
     nombre = f"spiritling_{elemento}_{forma}"
     geo = os.path.join(A, "geo", nombre + ".geo.json")
     c.build(geo, os.path.join(A, "textures", "entity", nombre + ".png"))
@@ -374,10 +397,10 @@ def animaciones():
 
 def main():
     for e in ELEMENTOS:
-        for f in (0, 1):
+        for f in (0, 1, 2):
             modelo(e, f)
     animaciones()
-    print("espiritines listos: 12 modelos y 12 animaciones")
+    print("espiritines listos: 18 modelos y 12 animaciones")
 
 
 if __name__ == "__main__":

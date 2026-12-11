@@ -35,7 +35,8 @@ import net.minecraft.world.phys.Vec3;
  *     <li>{@code cd} y {@code cdMax}: hasta cuándo espera el truco.</li>
  *     <li>{@code farol}, {@code farol.x/y/z} y {@code farol.mundo}: dónde está su farol (el hogar donde descansan los demás).</li>
  * </ul>
- * El nivel sale del lazo ({@link #nivel(int)}): de 1 a 20, y en el 10 evoluciona.
+ * El nivel sale del lazo ({@link #nivel(int)}): de 1 a 20; en el 10 evoluciona ({@code fuego.evo}) y en el 20 llega a su forma
+ * final ({@code fuego.mayor}).
  */
 public final class Espiritus {
     public static final String M = Spiritlings.MODID;
@@ -45,7 +46,7 @@ public final class Espiritus {
     private static final Map<UUID, Integer> MUERTES = new HashMap<>();
     private static int reloj;
     /** Opciones (config/spiritlings.json): cuánto tarda en volver el truco, cuánto lazo da una golosina y si hay ayudas de siempre. */
-    private static int esperaTruco = 30, esperaTrucoEvo = 20, lazoGolosina = 25;
+    private static int esperaTruco = 30, esperaTrucoEvo = 20, esperaTrucoMayor = 15, lazoGolosina = 25;
     private static boolean ayudas = true;
 
     /** Lee las opciones (al arrancar el mod). */
@@ -53,6 +54,7 @@ public final class Espiritus {
         com.axeliscore.data.Config c = com.axeliscore.data.Config.of(M);
         esperaTruco = c.num("espera_truco", 30, 1, 600, "Segundos que tarda en volver el truco de un espiritín (cría)");
         esperaTrucoEvo = c.num("espera_truco_evolucionado", 20, 1, 600, "Segundos que tarda en volver el truco de un espiritín evolucionado");
+        esperaTrucoMayor = c.num("espera_truco_forma_final", 15, 1, 600, "Segundos que tarda en volver el truco de un espiritín en su forma final");
         lazoGolosina = c.num("lazo_por_golosina", 25, 1, 500, "Puntos de lazo que da una golosina de espíritu");
         ayudas = c.bool("ayudas", true, "Si los espiritines dan su ayuda de siempre (luz, respirar bajo el agua, picar rápido...)");
         c.save();
@@ -96,6 +98,17 @@ public final class Espiritus {
 
     public static boolean evolucionado(ServerPlayer p, Elemento e) {
         return Nbt.b(datos(p), e.id + ".evo");
+    }
+
+    /** La forma de ese espiritín: 0 cría, 1 evolucionado (nivel 10), 2 forma final (nivel 20). */
+    public static int forma(ServerPlayer p, Elemento e) {
+        CompoundTag t = datos(p);
+        return Nbt.b(t, e.id + ".mayor") ? 2 : Nbt.b(t, e.id + ".evo") ? 1 : 0;
+    }
+
+    /** La luz que da según su forma (los que no alumbran, como la sombra, nunca). */
+    private static int luz(Elemento e, int forma) {
+        return e.luz == 0 ? 0 : Math.min(15, e.luz + forma * 2 + (forma > 0 ? 1 : 0));
     }
 
     public static int nivel(ServerPlayer p, Elemento e) {
@@ -187,7 +200,7 @@ public final class Espiritus {
             return null;
         }
         ent.setPos(donde.x, donde.y, donde.z);
-        ent.setVariant(e.variante(evolucionado(p, e)));
+        ent.setVariant(e.variante(forma(p, e)));
         ent.dueno(p.getUUID());
         ent.setCustomName(nombre(p, e));
         ent.setLeftHanded(false);
@@ -195,7 +208,7 @@ public final class Espiritus {
         ent.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0F);
         FUERA.put(p.getUUID(), ent);
         l.addFreshEntity(ent);
-        Luces.entidad(ent, e.luz == 0 ? 0 : Math.min(15, e.luz + (evolucionado(p, e) ? 3 : 0)));
+        Luces.entidad(ent, luz(e, forma(p, e)));
         return ent;
     }
 
@@ -334,46 +347,55 @@ public final class Espiritus {
                 ent.alFrente(50);
                 ent.playAction("happy");
             }
-            if (n1 >= NIVEL_MAX) {
-                logro(p, "maximo");
-            }
-            if (n1 >= NIVEL_EVO && !Nbt.b(t, e.id + ".evo")) {
+            int meta = n1 >= NIVEL_MAX ? 2 : n1 >= NIVEL_EVO ? 1 : 0, tenia = forma(p, e);
+            if (meta > tenia) {
                 t.putBoolean(e.id + ".evo", true);
+                if (meta == 2) {
+                    t.putBoolean(e.id + ".mayor", true);
+                }
                 if (ent != null && !reposo) {
                     ent.evolucionar();
                 } else {
                     // guardado o descansando en el farol: evoluciona sin la escena
                     if (ent != null) {
-                        ent.setVariant(e.variante(true));
-                        Efectos.lanzar((ServerLevel) ent.level(), M + ":evolucion_" + e.id, ent.position().add(0, 0.4, 0));
+                        ent.setVariant(e.variante(meta));
+                        Efectos.lanzar((ServerLevel) ent.level(), M + ":evolucion_" + e.id, ent.position().add(0, 0.4, 0), new Vec3(0, 1, 0), meta == 2 ? 1.5F : 1F);
                         Combate.sonido(ent.level(), ent.position(), M + ":evolucion", 1.2F, 1F);
                     }
                     Fx.toastAxelis(p, new ItemStack(ModRegistry.SEMILLA.get()), Component.translatable("spiritlings.evoluciono", nombre(p, e)),
-                            Component.translatable("spiritlings.evoluciono.sub"), e.color);
+                            Component.translatable(meta == 2 ? "spiritlings.forma_final.sub" : "spiritlings.evoluciono.sub"), e.color);
                     logro(p, "evolucion");
-                    evolucionados++;
+                    if (meta == 2) {
+                        logro(p, "maximo");
+                    }
+                    evolucionados += meta - tenia;
                 }
             }
         }
         PlayerStore.save(p, M);
     }
 
-    /** (La criatura avisa) Terminó de evolucionar: el estallido, el sonido y el título. */
+    /** (La criatura avisa) Terminó de evolucionar: el estallido, el sonido y el título. La forma final es más grande todavía. */
     static void evoluciono(ServerPlayer p, Espiritin ent) {
         Elemento e = ent.elemento();
+        boolean fin = ent.mayor();
         ServerLevel l = (ServerLevel) ent.level();
         Vec3 donde = ent.position().add(0, 0.4, 0);
-        Efectos.lanzar(l, M + ":evolucion_" + e.id, donde);
-        Combate.sonido(l, donde, M + ":evolucion", 1.4F, 1F);
-        Combate.sonido(l, donde, "minecraft:ui.toast.challenge_complete", 0.7F, 1.2F);
-        Luces.punto(l, donde, 15, 40);
-        Luces.entidad(ent, e.luz == 0 ? 0 : Math.min(15, e.luz + 3));
-        Fx.flash(p, 0x55FFFFFF, 12);
-        Fx.rayosCerca(l, donde, 24, 0xFF000000 | e.color, 40);
-        Fx.titleAxelis(p, nombre(p, e), Component.translatable("spiritlings.evoluciono.sub"), e.color);
-        logro(p, "evolucion");
+        Efectos.lanzar(l, M + ":evolucion_" + e.id, donde, new Vec3(0, 1, 0), fin ? 1.7F : 1F);
+        Combate.sonido(l, donde, M + ":evolucion", 1.4F, fin ? 0.8F : 1F);
+        Combate.sonido(l, donde, "minecraft:ui.toast.challenge_complete", 0.7F, fin ? 1F : 1.2F);
+        Luces.punto(l, donde, 15, fin ? 60 : 40);
+        Luces.entidad(ent, luz(e, ent.forma()));
+        Fx.flash(p, fin ? 0x77FFFFFF : 0x55FFFFFF, fin ? 16 : 12);
+        Fx.rayosCerca(l, donde, 24, 0xFF000000 | e.color, fin ? 60 : 40);
+        if (fin) {
+            Combate.sonido(l, donde, "minecraft:entity.lightning_bolt.thunder", 0.5F, 1.6F);
+            Efectos.lanzar(l, M + ":forma_final", donde);
+        }
+        Fx.titleAxelis(p, nombre(p, e), Component.translatable(fin ? "spiritlings.forma_final.sub" : "spiritlings.evoluciono.sub"), e.color);
+        logro(p, fin ? "maximo" : "evolucion");
         evolucionados++;
-        Spiritlings.LOGGER.info("SP_EVOLUCIONA {} {}", p.getGameProfile().getName(), e.id);
+        Spiritlings.LOGGER.info("SP_EVOLUCIONA {} {} forma {}", p.getGameProfile().getName(), e.id, ent.forma());
     }
 
     /** Darle una golosina: mucho lazo de un bocado. */
@@ -395,7 +417,7 @@ public final class Espiritus {
 
     /** Su vocecita: más aguda de cría, y cada elemento con su tono. */
     public static void voz(Espiritin ent, float tono) {
-        float base = (ent.evolucionado() ? 0.95F : 1.25F) + ent.elemento().ordinal() * 0.05F;
+        float base = (ent.mayor() ? 0.8F : ent.evolucionado() ? 0.95F : 1.25F) + ent.elemento().ordinal() * 0.05F;
         Combate.sonido(ent.level(), ent.position(), M + ":voz", 0.7F, base * tono);
     }
 
@@ -491,7 +513,7 @@ public final class Espiritus {
                 }
                 Vec3 c = Vec3.atCenterOf(pos);
                 ent.setPos(c.x, c.y + 0.6, c.z);
-                ent.setVariant(e.variante(evolucionado(p, e)));
+                ent.setVariant(e.variante(forma(p, e)));
                 ent.dueno(p.getUUID());
                 ent.setCustomName(nombre(p, e));
                 ent.setLeftHanded(false);
@@ -531,15 +553,15 @@ public final class Espiritus {
             Plat.msg(p, Component.translatable("spiritlings.truco.espera", (hasta - ahora + 19) / 20), true);
             return;
         }
-        boolean evo = ent.evolucionado();
-        int espera = (evo ? esperaTrucoEvo : esperaTruco) * 20;
+        int forma = ent.forma();
+        int espera = (forma == 2 ? esperaTrucoMayor : forma == 1 ? esperaTrucoEvo : esperaTruco) * 20;
         t.putLong("cd", ahora + espera);
         t.putInt("cdMax", espera);
         ent.alHombro();
         ent.alFrente(45);
         ent.playAction("truco");
         voz(ent, 0.9F);
-        Trucos.hacer(p, ent, e, evo);
+        Trucos.hacer(p, ent, e, forma);
         trucos++;
         lazo(p, 3);
         PlayerStore.save(p, M);
@@ -573,9 +595,8 @@ public final class Espiritus {
                 }
                 continue;
             }
-            boolean evo = ent.evolucionado();
             if (ayudas) {
-                pasivo(p, e, evo);
+                pasivo(p, e, ent.evolucionado(), ent.mayor());
             }
             if (reloj % 20 == 0) {
                 // matar criaturas juntos da lazo
@@ -611,13 +632,17 @@ public final class Espiritus {
     }
 
     /** La ayuda de siempre mientras está afuera. */
-    private static void pasivo(ServerPlayer p, Elemento e, boolean evo) {
+    private static void pasivo(ServerPlayer p, Elemento e, boolean evo, boolean mayor) {
         boolean lento = reloj % 40 == 0;
         switch (e) {
             case FUEGO -> {
                 // evolucionado: el fuego y la lava no te queman
                 if (lento && evo) {
                     Plat.efecto(p, "minecraft:fire_resistance", 100, 0);
+                }
+                // forma final: su fuego te da fuerza
+                if (lento && mayor) {
+                    Plat.efecto(p, "minecraft:strength", 100, 0);
                 }
             }
             case AGUA -> {
@@ -626,11 +651,19 @@ public final class Espiritus {
                     if (evo) {
                         Plat.efecto(p, "minecraft:dolphins_grace", 100, 0);
                     }
+                    // forma final: en el agua te curas
+                    if (mayor) {
+                        Plat.efecto(p, "minecraft:regeneration", 100, 0);
+                    }
                 }
             }
             case TIERRA -> {
                 if (lento) {
                     Plat.efecto(p, "minecraft:haste", 100, evo ? 1 : 0);
+                    // forma final: además aguantas más
+                    if (mayor) {
+                        Plat.efecto(p, "minecraft:resistance", 100, 0);
+                    }
                 }
             }
             case AIRE -> {
@@ -639,7 +672,11 @@ public final class Espiritus {
                     Plat.efecto(p, "minecraft:slow_falling", 60, 0);
                 }
                 if (lento && evo) {
-                    Plat.efecto(p, "minecraft:jump_boost", 100, 0);
+                    Plat.efecto(p, "minecraft:jump_boost", 100, mayor ? 1 : 0);
+                }
+                // forma final: además corres más
+                if (lento && mayor) {
+                    Plat.efecto(p, "minecraft:speed", 100, 0);
                 }
             }
             case LUZ -> {
@@ -649,6 +686,10 @@ public final class Espiritus {
                     boolean oscuro = p.level().getBrightness(LightLayer.SKY, pos) < 6 || hora > 12800 && hora < 23200;
                     if (oscuro) {
                         Plat.efecto(p, "minecraft:night_vision", 320, 0);
+                    }
+                    if (mayor && p.getHealth() < p.getMaxHealth() * 0.5F) {
+                        // forma final: si estás malherido, su luz te cura
+                        Plat.efecto(p, "minecraft:regeneration", 100, 0);
                     }
                     if (evo) {
                         // evolucionado: delata a los monstruos de alrededor
@@ -668,6 +709,10 @@ public final class Espiritus {
                     long hora = Plat.dayTime(p.level()) % 24000L;
                     if (hora > 12800 && hora < 23200) {
                         Plat.efecto(p, "minecraft:speed", 100, 0);
+                        // forma final: de noche también pegas más fuerte
+                        if (mayor) {
+                            Plat.efecto(p, "minecraft:strength", 100, 0);
+                        }
                     }
                 }
             }

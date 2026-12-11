@@ -9,16 +9,16 @@ import com.spiritlings.espiritu.Espiritin;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 
-/** Dibuja al espiritín: un modelo y una textura por elemento y forma (cría o evolucionado); todos comparten animaciones. */
+/** Dibuja al espiritín: un modelo y una textura por elemento y forma (cría, evolucionado y forma final); todos comparten animaciones. */
 public class EspiritinRenderer extends GeoEntityRenderer<Espiritin> {
-    private static final ResourceLocation[] GEO = new ResourceLocation[Elemento.values().length * 2], TEX = new ResourceLocation[GEO.length];
+    private static final ResourceLocation[] GEO = new ResourceLocation[Elemento.values().length * Elemento.FORMAS], TEX = new ResourceLocation[GEO.length];
 
     static {
         for (Elemento e : Elemento.values()) {
-            for (int f = 0; f < 2; f++) {
+            for (int f = 0; f < Elemento.FORMAS; f++) {
                 String n = "spiritling_" + e.id + "_" + f;
-                GEO[e.ordinal() * 2 + f] = Ids.rl(Spiritlings.MODID, "geo/" + n + ".geo.json");
-                TEX[e.ordinal() * 2 + f] = Ids.rl(Spiritlings.MODID, "textures/entity/" + n + ".png");
+                GEO[e.variante(f)] = Ids.rl(Spiritlings.MODID, "geo/" + n + ".geo.json");
+                TEX[e.variante(f)] = Ids.rl(Spiritlings.MODID, "textures/entity/" + n + ".png");
             }
         }
     }
@@ -43,13 +43,13 @@ public class EspiritinRenderer extends GeoEntityRenderer<Espiritin> {
 
     @Override
     protected float modelScale(Espiritin e) {
-        return e.evolucionado() ? 1.4F : 1.05F;
+        return e.mayor() ? 1.7F : e.evolucionado() ? 1.4F : 1.05F;
     }
 
     /** Es un espíritu: tiene luz propia, así que de noche no se ve oscuro (y el de fuego y el de luz, más). */
     @Override
     protected int getBlockLightLevel(Espiritin e, net.minecraft.core.BlockPos pos) {
-        return Math.max(e.evolucionado() ? 13 : 12, super.getBlockLightLevel(e, pos));
+        return Math.max(12 + e.forma(), super.getBlockLightLevel(e, pos));
     }
 
     /** Lo que lleva en la manita: de frente y derechito, a su lado (como quien enseña una flor), no tumbado como en una mano humana. */

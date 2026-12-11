@@ -6,10 +6,10 @@ AQUI="$(cd "$(dirname "$0")" && pwd)"
 R="$AQUI/../src/main/resources/assets/spiritlings"
 mkdir -p "$R/textures/gui/retrato" /tmp/sp_retratos
 for e in fuego agua tierra aire luz sombra; do
-  for f in 0 1; do
+  for f in 0 1 2; do
     n=spiritling_${e}_$f
     cp "$R/animations/spiritling.animation.json" "$R/animations/$n.animation.json"
-    esc=$([ $f = 1 ] && echo 300 || echo 330)
+    esc=$([ $f = 0 ] && echo 330 || ([ $f = 1 ] && echo 300 || echo 250))
     R="$R" W=384 H=384 ESC=$esc CLAVE=1 /home/claude/visor.sh $n "$R/textures/entity/$n.png" /tmp/sp_retratos/$n.png "idle@0.4@28" >/dev/null 2>&1 || true
     rm "$R/animations/$n.animation.json"
     python3 - "$e" "$f" "$R" <<'P'

@@ -66,11 +66,21 @@ public class Espiritin extends CoreMob {
     }
 
     public Elemento elemento() {
-        return Elemento.values()[Mth.clamp(variant() / 2, 0, Elemento.values().length - 1)];
+        return Elemento.values()[Mth.clamp(variant() / Elemento.FORMAS, 0, Elemento.values().length - 1)];
+    }
+
+    /** 0 cría, 1 evolucionado, 2 forma final. */
+    public int forma() {
+        return Math.floorMod(variant(), Elemento.FORMAS);
     }
 
     public boolean evolucionado() {
-        return (variant() & 1) == 1;
+        return forma() >= 1;
+    }
+
+    /** ¿Ya está en su forma final? */
+    public boolean mayor() {
+        return forma() >= 2;
     }
 
     public void dueno(UUID u) {
@@ -88,7 +98,7 @@ public class Espiritin extends CoreMob {
 
     /** (Servidor) Empieza a evolucionar: gira y late 2 segundos y medio, y al final cambia de forma. */
     public void evolucionar() {
-        if (evoEn < 0 && !evolucionado()) {
+        if (evoEn < 0 && !mayor()) {
             alHombro();
             evoEn = 50;
             playAction("evolucionar");
@@ -365,9 +375,13 @@ public class Espiritin extends CoreMob {
             Combate.sonido(level(), position(), "minecraft:block.amethyst_block.chime", 1F, 0.8F + (50 - evoEn) * 0.02F);
         }
         if (--evoEn < 0) {
-            setVariant(variant() | 1);
+            setVariant(elemento().variante(forma() + 1));
             playAction("nacer");
             Espiritus.evoluciono(d, this);
+            if (forma() < Espiritus.forma(d, elemento())) {
+                // subió tanto de golpe que le toca evolucionar otra vez
+                evolucionar();
+            }
         }
     }
 
@@ -471,7 +485,7 @@ public class Espiritin extends CoreMob {
 
     @Override
     public void axInfo(com.axeliscore.ui.InfoCard card, boolean detail) {
-        card.rareza(evolucionado() ? com.axeliscore.ui.Rareza.MITICO : com.axeliscore.ui.Rareza.RARO).tag(Component.translatable(elemento().clave()));
+        card.rareza(mayor() ? com.axeliscore.ui.Rareza.MITICO : evolucionado() ? com.axeliscore.ui.Rareza.EPICO : com.axeliscore.ui.Rareza.RARO).tag(Component.translatable(elemento().clave()));
         super.axInfo(card, detail);
     }
 }

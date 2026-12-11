@@ -53,8 +53,11 @@ public enum Elemento {
         return this == SOMBRA;
     }
 
-    /** La forma (variante de la criatura): elemento y si ya evolucionó. */
-    public int variante(boolean evolucionado) {
-        return ordinal() * 2 + (evolucionado ? 1 : 0);
+    /** Cuántas formas tiene cada espiritín: cría (0), evolucionado (1) y forma final (2). */
+    public static final int FORMAS = 3;
+
+    /** La variante de la criatura: elemento y forma (0 cría, 1 evolucionado, 2 forma final). */
+    public int variante(int forma) {
+        return ordinal() * FORMAS + Math.max(0, Math.min(FORMAS - 1, forma));
     }
 }

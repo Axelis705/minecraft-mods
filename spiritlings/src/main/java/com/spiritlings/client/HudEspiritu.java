@@ -42,7 +42,7 @@ public final class HudEspiritu {
         if (e == null) {
             return;
         }
-        boolean fuera = Nbt.b(t, "fuera"), evo = Nbt.b(t, e.id + ".evo");
+        boolean fuera = Nbt.b(t, "fuera");
         int color = 0xFF000000 | e.color;
         int lazo = Nbt.i(t, e.id + ".lazo"), nivel = Espiritus.nivel(lazo);
         String nombre = ModClient.nombre(t, e), nv = Component.translatable("spiritlings.nv", nivel).getString();
@@ -52,7 +52,7 @@ public final class HudEspiritu {
         int ph = 32, x = 6, y = 6 + (DEBAJO ? 52 : 0);
         float a = fuera ? 1F : 0.55F;
         Axelis.panel(g, x, y, pw, ph, 0, 0.9F * a, 0.6F * a);
-        g.blitTint(ModClient.retrato(e, evo), x + 3, y + 4, 24, 24, 0, 0, 96, 96, 96, 96, fuera ? 0xFFFFFFFF : 0x88FFFFFF);
+        g.blitTint(ModClient.retrato(e, ModClient.forma(t, e)), x + 3, y + 4, 24, 24, 0, 0, 96, 96, 96, 96, fuera ? 0xFFFFFFFF : 0x88FFFFFF);
         Axelis.etiqueta(g, nombre, x + 30, y + 5, fuera ? color : Axelis.TENUE);
         Axelis.textoDer(g, nv, x + pw - 6, y + 5, Axelis.GRIS);
         int base = Espiritus.total(nivel), sig = Espiritus.total(nivel + 1);

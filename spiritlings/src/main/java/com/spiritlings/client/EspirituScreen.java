@@ -111,6 +111,7 @@ public class EspirituScreen extends UiScreen {
         Elemento e = visto;
         int color = 0xFF000000 | e.color;
         boolean tiene = Nbt.b(t, e.id + ".tiene"), evo = Nbt.b(t, e.id + ".evo");
+        int forma = ModClient.forma(t, e);
         String activo = Nbt.s(t, "activo");
         // ------------------------------------------------------------ arriba: los cinco
         int tx = tiraX(), ty = py + cabecera + 6;
@@ -120,7 +121,7 @@ public class EspirituScreen extends UiScreen {
             Axelis.cristal(g, sx, ty, LADO, LADO, Ui.alpha(elegido ? (0xFF000000 | x.color) : Axelis.NEGRO, elegido ? 0.22F : 0.35F));
             Axelis.marco(g, sx, ty, LADO, LADO, elegido ? Axelis.ORO : Ui.alpha(Axelis.BLANCO, encima ? 0.6F : 0.2F));
             if (mio || !x.secreto()) {
-                g.blitTint(ModClient.retrato(x, mio && Nbt.b(t, x.id + ".evo")), sx + 3, ty + 3, 24, 24, 0, 0, 96, 96, 96, 96, mio ? 0xFFFFFFFF : 0xFF0E0F16);
+                g.blitTint(ModClient.retrato(x, mio ? ModClient.forma(t, x) : 0), sx + 3, ty + 3, 24, 24, 0, 0, 96, 96, 96, 96, mio ? 0xFFFFFFFF : 0xFF0E0F16);
             }
             if (!mio) {
                 Axelis.textoCentro(g, "?", sx + LADO / 2, ty + 11, Axelis.TENUE);
@@ -143,7 +144,7 @@ public class EspirituScreen extends UiScreen {
         if (oculto) {
             Axelis.negraCentro(g, "?", lx + lw / 2, top + lh / 2 - 6, Axelis.TENUE);
         } else {
-            g.blitTint(ModClient.retrato(e, tiene && evo), lx + (lw - lado) / 2, top + (lh - lado) / 2, lado, lado, 0, 0, 96, 96, 96, 96,
+            g.blitTint(ModClient.retrato(e, tiene ? forma : 0), lx + (lw - lado) / 2, top + (lh - lado) / 2, lado, lado, 0, 0, 96, 96, 96, 96,
                     tiene ? 0xFFFFFFFF : 0xFF0E0F16);
         }
         Axelis.etiqueta(g, oculto ? "? ? ?" : Component.translatable(e.clave()).getString(), lx + 4, top + 4, oculto ? Axelis.TENUE : color);
@@ -164,19 +165,20 @@ public class EspirituScreen extends UiScreen {
         int lazo = Nbt.i(t, e.id + ".lazo"), nivel = Espiritus.nivel(lazo);
         Axelis.negra(g, ModClient.nombre(t, e), x, y, color);
         Axelis.textoDer(g, Component.translatable("spiritlings.nv", nivel).getString(), x + w, y + 2, Axelis.BLANCO);
-        Axelis.etiqueta(g, Component.translatable(evo ? "spiritlings.forma.evo" : "spiritlings.forma.cria").getString(), x, y + 13, Axelis.GRIS);
+        Axelis.etiqueta(g, Component.translatable(forma == 2 ? "spiritlings.forma.mayor" : evo ? "spiritlings.forma.evo" : "spiritlings.forma.cria").getString(), x, y + 13, Axelis.GRIS);
         int base = Espiritus.total(nivel), sig = Espiritus.total(nivel + 1);
         boolean tope = nivel >= Espiritus.NIVEL_MAX;
         Axelis.textoDer(g, tope ? Component.translatable("spiritlings.lazo.max").getString()
                 : Component.translatable("spiritlings.lazo", lazo - base, sig - base).getString(), x + w, y + 13, Axelis.TENUE);
         Axelis.barra(g, x, y + 24, w, 3, tope ? 1F : (lazo - base) / (float) Math.max(1, sig - base), color);
-        if (!evo) {
-            // la marca de la evolución en la barra de niveles
-            Axelis.texto(g, Component.translatable("spiritlings.evoluciona_en", Espiritus.NIVEL_EVO).getString(), x, y + 30, Axelis.TENUE);
+        if (forma < 2) {
+            // cuándo le toca su siguiente forma
+            Axelis.texto(g, Component.translatable(evo ? "spiritlings.forma_final_en" : "spiritlings.evoluciona_en", evo ? Espiritus.NIVEL_MAX : Espiritus.NIVEL_EVO)
+                    .getString(), x, y + 30, Axelis.TENUE);
         }
-        y += evo ? 32 : 41;
+        y += forma < 2 ? 41 : 32;
         y = tarjeta(g, x, y, w, Component.translatable("spiritlings.rotulo.ayuda").getString(), "", Axelis.VERDE,
-                Component.translatable("spiritlings.pasivo." + e.id + (evo ? ".evo" : "")).getString()) + 3;
+                Component.translatable("spiritlings.pasivo." + e.id + (forma == 2 ? ".mayor" : evo ? ".evo" : "")).getString()) + 3;
         y = tarjeta(g, x, y, w, Component.translatable(e.truco()).getString(),
                 Component.translatable("spiritlings.rotulo.tecla", ModClient.tecla(Spiritlings.TECLA_TRUCO, "V")).getString(), Axelis.ORO,
                 Component.translatable(e.truco() + ".desc").getString());

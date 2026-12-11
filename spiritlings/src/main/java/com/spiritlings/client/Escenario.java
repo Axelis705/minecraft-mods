@@ -70,14 +70,14 @@ final class Escenario {
             // ---------------------------------------------------------------- la galería: los diez
             t.add("galeria", 2500, () -> {
                 t.cmd("execute positioned 0.5 -60 0.5 run spiritlings galeria");
-                t.lookFrom(0.5, -60, 0.2, 0.5, -58.3, 4.5);
+                t.lookFrom(0.5, -60, -1.8, 0.5, -57.9, 5.0);
             });
             t.photo("10_galeria_dia", 1200, () -> {
             });
             t.add("noche", 1500, () -> t.cmd("time set 18000"));
             t.photo("11_galeria_noche", 1500, () -> {
             });
-            t.photo("12_galeria_cerca", 1500, () -> t.lookFrom(-1.0, -60, 2.6, -1.0, -59.0, 4.5));
+            t.photo("12_galeria_cerca", 1500, () -> t.lookFrom(-1.4, -60, 1.6, -1.4, -58.0, 5.2));
             t.add("quitar galeria", 1000, () -> {
                 t.cmd("execute positioned 0.5 -60 0.5 run spiritlings galeria quitar");
                 t.cmd("time set 6000");
@@ -230,6 +230,19 @@ final class Escenario {
                 t.check(Nbt.b(datos(), "fuego.evo"), "queda guardado que evolucionó");
             });
             t.photo("63_evolucionado_dia", 1500, () -> t.cmd("time set 6000"));
+            // ---------------------------------------------------------------- la forma final (nivel 20)
+            t.add("lazo final", 0, () -> {
+                antes[2] = Espiritus.evolucionados;
+                t.cmd("time set 18000");
+                t.cmd("spiritlings lazo 2000");
+            });
+            t.photo("64_forma_final_estalla", 2750, () -> {
+            });
+            t.photo("65_forma_final", 2500, () -> {
+                t.check(Espiritus.evolucionados == antes[2] + 1, "al llegar al nivel 20 toma su forma final");
+                t.check(Nbt.b(datos(), "fuego.mayor") && Nbt.b(datos(), "logro.maximo"), "queda guardada la forma final y su logro");
+            });
+            t.photo("66_forma_final_dia", 1500, () -> t.cmd("time set 6000"));
             // ---------------------------------------------------------------- guardarlo y llamarlo
             t.add("guardar", 1200, () -> t.cmd("spiritlings llamar"));
             t.photo("70_guardado", 800, () -> t.check(!Nbt.b(datos(), "fuera"), "se guarda"));

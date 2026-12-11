@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
 
 /**
  * Comandos (solo operadores, para probar): {@code /spiritlings} dice que funciona; {@code dar <elemento>} hace nacer uno junto a ti;
- * {@code lazo <n>} le suma lazo al compañero; {@code truco} lo hace sin espera; {@code galeria} pone los diez en fila (las cinco
+ * {@code lazo <n>} le suma lazo al compañero; {@code truco} lo hace sin espera; {@code galeria} pone a todos en fila (las
  * crías y los evolucionados) y {@code galeria quitar} los quita; {@code limpiar} borra tus espiritines; {@code ver} lo cuenta.
  */
 public final class Comandos {
@@ -108,7 +108,7 @@ public final class Comandos {
                 t.remove(k);
             }
             for (Elemento e : Elemento.values()) {
-                for (String k : new String[] {".tiene", ".lazo", ".evo", ".nombre", ".objeto"}) {
+                for (String k : new String[] {".tiene", ".lazo", ".evo", ".mayor", ".nombre", ".objeto"}) {
                     t.remove(e.id + k);
                 }
             }
@@ -118,7 +118,7 @@ public final class Comandos {
             ServerPlayer p = jugador(c.getSource());
             Elemento e = p == null ? null : Espiritus.activo(p);
             String r = "SP_VER activo=" + (e == null ? "ninguno" : e.id) + " nivel=" + (e == null ? 0 : Espiritus.nivel(p, e)) + " evo="
-                    + (e != null && Espiritus.evolucionado(p, e)) + " fuera=" + (p != null && Espiritus.afuera(p) != null);
+                    + (e != null && Espiritus.evolucionado(p, e)) + " forma=" + (e == null ? 0 : Espiritus.forma(p, e)) + " fuera=" + (p != null && Espiritus.afuera(p) != null);
             Spiritlings.LOGGER.info(r);
             c.getSource().sendSuccess(() -> Component.literal(r), false);
             return 1;
@@ -137,17 +137,17 @@ public final class Comandos {
         }
         int n = 0;
         for (Elemento e : Elemento.values()) {
-            for (int f = 0; f < 2; f++) {
+            for (int f = 0; f < Elemento.FORMAS; f++) {
                 Espiritin ent = Plat.create(ModRegistry.ESPIRITIN.get(), l);
                 if (ent == null) {
                     continue;
                 }
-                ent.setPos(c.x + (e.ordinal() - 2.5) * 1.5, c.y + 1.0 + f * 1.4, c.z + 4 + f * 0.6);
+                ent.setPos(c.x + (e.ordinal() - 2.5) * 1.7, c.y + 0.8 + f * 1.5 + (f == 2 ? 0.3 : 0), c.z + 4 + f * 0.8);
                 ent.setYRot(180);
                 ent.setYHeadRot(180);
                 ent.setYBodyRot(180);
-                ent.setVariant(e.variante(f == 1));
-                ent.showcase(f == 1 ? "happy" : "saludar", 70 + e.ordinal() * 6);
+                ent.setVariant(e.variante(f));
+                ent.showcase(f == 1 ? "happy" : f == 2 ? "truco" : "saludar", 70 + e.ordinal() * 6 + f * 9);
                 l.addFreshEntity(ent);
                 n++;
             }

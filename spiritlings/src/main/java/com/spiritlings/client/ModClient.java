@@ -21,13 +21,13 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 /** Lo del cliente: el dibujante del espiritín, su brillito, la ventana, el HUD y el escenario de la prueba con fotos. */
 @Mod.EventBusSubscriber(modid = Spiritlings.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ModClient {
-    private static final ResourceLocation[] RETRATOS = new ResourceLocation[Elemento.values().length * 2];
+    private static final ResourceLocation[] RETRATOS = new ResourceLocation[Elemento.values().length * Elemento.FORMAS];
     private static final Vec3 ARRIBA = new Vec3(0, 1, 0);
 
     static {
         for (Elemento e : Elemento.values()) {
-            for (int f = 0; f < 2; f++) {
-                RETRATOS[e.ordinal() * 2 + f] = Ids.rl(Spiritlings.MODID, "textures/gui/retrato/" + e.id + "_" + f + ".png");
+            for (int f = 0; f < Elemento.FORMAS; f++) {
+                RETRATOS[e.variante(f)] = Ids.rl(Spiritlings.MODID, "textures/gui/retrato/" + e.id + "_" + f + ".png");
             }
         }
     }
@@ -35,9 +35,14 @@ public final class ModClient {
     private ModClient() {
     }
 
-    /** El retrato (96x96) de ese espiritín, de cría o evolucionado. */
-    public static ResourceLocation retrato(Elemento e, boolean evo) {
-        return RETRATOS[e.ordinal() * 2 + (evo ? 1 : 0)];
+    /** El retrato (96x96) de ese espiritín en esa forma (0 cría, 1 evolucionado, 2 forma final). */
+    public static ResourceLocation retrato(Elemento e, int forma) {
+        return RETRATOS[e.variante(forma)];
+    }
+
+    /** La forma de ese espiritín según los datos del jugador. */
+    public static int forma(CompoundTag t, Elemento e) {
+        return Nbt.b(t, e.id + ".mayor") ? 2 : Nbt.b(t, e.id + ".evo") ? 1 : 0;
     }
 
     /** El nombre que le puso el jugador, o el de fábrica. */
@@ -72,9 +77,9 @@ public final class ModClient {
         };
         // el brillito que va soltando (más seguido el evolucionado)
         Espiritin.aura = ent -> {
-            if (ent.tickCount % (ent.evolucionado() ? 5 : 8) == 0) {
+            if (ent.tickCount % (ent.mayor() ? 3 : ent.evolucionado() ? 5 : 8) == 0) {
                 com.axeliscore.fx.client.EfectosCliente.lanzar(Spiritlings.MODID + ":aura_" + ent.elemento().id, ent.position().add(0, 0.3, 0), ARRIBA,
-                        ent.evolucionado() ? 1.25F : 1F);
+                        ent.mayor() ? 1.5F : ent.evolucionado() ? 1.25F : 1F);
             }
         };
         Escenario.registrar();
