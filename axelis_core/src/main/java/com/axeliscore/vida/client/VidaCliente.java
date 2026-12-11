@@ -87,9 +87,35 @@ public final class VidaCliente {
     }
 
     private static void alVerObjeto(net.minecraftforge.event.entity.player.ItemTooltipEvent e) {
+        if (prendida("encantos")) {
+            boolean libro = e.getItemStack().getItem() == net.minecraft.world.item.Items.ENCHANTED_BOOK;
+            if (libro || com.axeliscore.plat.client.CoreScreen.shift()) {
+                explicar(e.getToolTip());
+            }
+        }
         if (prendida("info")) {
             e.getToolTip().addAll(datos(e.getItemStack(), e.getFlags().isAdvanced()));
         }
+    }
+
+    /**
+     * Debajo de cada encantamiento de la ayuda de un objeto, una línea que dice qué hace. Se reconoce el renglón por su clave de
+     * texto ("enchantment.mod.nombre") y se busca su explicación en la misma clave con ".desc" (la costumbre de otros mods: si un
+     * mod trae la suya, sale). En los libros encantados sale siempre; en lo demás, con Shift. Devuelve cuántas agregó.
+     */
+    public static int explicar(java.util.List<net.minecraft.network.chat.Component> lineas) {
+        int n = 0;
+        for (int i = 0; i < lineas.size(); i++) {
+            if (lineas.get(i).getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t
+                    && t.getKey().startsWith("enchantment.") && !t.getKey().startsWith("enchantment.level.") && !t.getKey().endsWith(".desc")
+                    && net.minecraft.client.resources.language.I18n.exists(t.getKey() + ".desc")) {
+                lineas.add(++i, net.minecraft.network.chat.Component.literal(" ")
+                        .append(net.minecraft.network.chat.Component.translatable(t.getKey() + ".desc"))
+                        .withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+                n++;
+            }
+        }
+        return n;
     }
 
     /**

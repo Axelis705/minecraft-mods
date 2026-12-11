@@ -789,7 +789,7 @@ netherita) con clic derecho y queda reforzado, sin vaciarlo y conservando su nom
 - Pestaña de creativo «Axelis: calidad de vida» con las placas. Prueba con fotos: escenario `placas`.
 - **Pendiente**: comparador de redstone, que los tubos de otros mods lo vean (capacidad de Forge), y arrastrar la barrita.
 
-## Calidad de vida del jugador (`vida/`, API 21-23, Core 2.0.1)
+## Calidad de vida del jugador (`vida/`, API 21-24, Core 2.0.1)
 
 Comodidades chicas que no agregan bloques ni objetos y que el jugador prende o apaga en F8, pestaña «Comodidades» (cada una con su
 interruptor). Son ideas de mods conocidos, hechas a la manera del Core: discretas y sin estorbar.
@@ -812,6 +812,13 @@ interruptor). Son ideas de mods conocidos, hechas a la manera del Core: discreta
 - **Datos de los objetos** (solo cliente, `VidaCliente.datos`): en la ayuda de un objeto, «Usos: 120 / 250» si se gasta (no se
   repite con F3 + H) y cuánto llena si es comida.
 - **Receta**: 8 troncos en anillo → 4 cofres (`recipes/cofres_de_troncos.json`).
+- **Cosechar con clic**: clic derecho (sin agacharse) en un cultivo maduro: suelta su cosecha y queda resembrado gastando una semilla
+  (`CropBlock`, verruga del Nether y cacao; la herramienta de la mano cuenta para la fortuna). No dispara el evento de romper bloque.
+- **Mascotas a salvo**: el dueño no lastima a su mascota (`TamableAnimal`) si no va agachado (`LivingAttackEvent`).
+- **Tus cosas te esperan**: lo que suelta un jugador al morir dura una hora, es invulnerable (fuego, lava, cactus, explosiones) y
+  brilla (`LivingDropsEvent`). No hay bloque de tumba: nada nuevo que quede en el mundo.
+- **Encantamientos explicados** (solo cliente, `VidaCliente.explicar`): debajo de cada encantamiento, qué hace
+  (`enchantment.<mod>.<nombre>.desc`; el Core trae los de Minecraft). En libros siempre; en lo demás, con Shift.
 - **Acercar la vista**: tecla Z (se cambia en Controles), suave, 4 veces (`vida/client/VidaCliente`, solo cliente).
 - Las preferencias son de cada jugador: su juego se las manda al servidor al entrar y al cambiarlas (acción `axelis_core:vida`,
   claves de `Vida.CLAVES`); mientras no llegue nada, están prendidas. Se guardan en `config/axelis_core.json` (`vida_<clave>`).

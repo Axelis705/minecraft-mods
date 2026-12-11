@@ -45,6 +45,9 @@ import java.util.concurrent.ConcurrentHashMap;
  * <li><b>Puertas dobles</b>: al abrir o cerrar una puerta, su pareja de al lado hace lo mismo.</li>
  * <li><b>Hojas que caen pronto</b>: al talar un árbol, sus hojas se deshacen en segundos (y sueltan lo de siempre).</li>
  * <li><b>Sentarse</b>: clic derecho con la mano vacía en una escalera o una losa para sentarte; Shift para levantarte.</li>
+ * <li><b>Cosechar con clic</b>: clic derecho en un cultivo maduro lo cosecha y lo deja resembrado.</li>
+ * <li><b>Mascotas a salvo</b>: no puedes lastimar sin querer a tus mascotas (agachado sí).</li>
+ * <li><b>Tus cosas te esperan</b>: lo que sueltas al morir no desaparece en una hora, no se quema y brilla para encontrarlo.</li>
  * </ul>
  * Cada jugador las prende o apaga en sus ajustes (F8): su juego le manda al servidor lo que eligió ({@link #PREF}); mientras no
  * llegue nada, están prendidas. El acercamiento con tecla va solo en el cliente ({@code vida/client/VidaCliente}).
@@ -52,8 +55,9 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class Vida {
     /** Lo que el cliente manda con sus preferencias: una clave por comodidad (sí o no). Las que falten cuentan como prendidas. */
     public static final String PREF = AxelisCore.MODID + ":vida";
-    public static final String[] CLAVES = {"relleno", "aviso", "muerte", "brujula", "puertas", "hojas", "sentarse"};
-    private static final int RELLENO = 0, AVISO = 1, MUERTE = 2, BRUJULA = 3, PUERTAS = 4, HOJAS = 5, SENTARSE = 6;
+    public static final String[] CLAVES = {"relleno", "aviso", "muerte", "brujula", "puertas", "hojas", "sentarse", "cosecha", "mascotas", "tumba"};
+    private static final int RELLENO = 0, AVISO = 1, MUERTE = 2, BRUJULA = 3, PUERTAS = 4, HOJAS = 5, SENTARSE = 6, COSECHA = 7, MASCOTAS = 8,
+            TUMBA = 9;
     private static final EquipmentSlot[] ARMADURA = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
     /** Lo que había en una mano el tick pasado (y cuántos de eso llevaba el jugador en total). */
@@ -92,7 +96,7 @@ public final class Vida {
     /** La tecla de acercar la vista (la usa el cliente; se guarda aquí para no cargar clases del cliente en un servidor). */
     public static com.axeliscore.ui.Teclas.Tecla teclaAcercar;
     /** (Pruebas) Cuántas veces ha pasado cada cosa. */
-    public static int rellenos, avisos, muertes, llenos, brujulas, puertas, hojas, sentadas;
+    public static int rellenos, avisos, muertes, llenos, brujulas, puertas, hojas, sentadas, cosechas, protegidas, guardadas;
 
     private Vida() {
     }
@@ -110,8 +114,17 @@ public final class Vida {
         AxelisCore.onBreak(Vida::alRomper);
         //#if MC >= 26.1
         //$$ PlayerInteractEvent.RightClickBlock.BUS.addListener(Vida::alClicBloque);
+        //$$ net.minecraftforge.event.entity.living.LivingDropsEvent.BUS.addListener(Vida::alSoltar);
+        //$$ net.minecraftforge.event.entity.living.LivingAttackEvent.BUS.addListener(
+        //$$         (java.util.function.Predicate<net.minecraftforge.event.entity.living.LivingAttackEvent>) e -> protege(e.getEntity(), e.getSource()));
         //#else
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(Vida::alClicBloque);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(Vida::alSoltar);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.living.LivingAttackEvent e) -> {
+            if (protege(e.getEntity(), e.getSource())) {
+                e.setCanceled(true);
+            }
+        });
         //#endif
     }
 
@@ -270,6 +283,9 @@ public final class Vida {
         if (e.getHand() == InteractionHand.MAIN_HAND && quiere(p, SENTARSE) && sentarse(p, level, e.getPos(), st)) {
             return;
         }
+        if (e.getHand() == InteractionHand.MAIN_HAND && quiere(p, COSECHA) && cosechar(p, level, e.getPos().immutable(), st)) {
+            return;
+        }
         if (quiere(p, PUERTAS) && st.getBlock() instanceof DoorBlock d && d.type().canOpenByHand()) {
             BlockPos pos = e.getPos().immutable();
             for (Puerta q : PUERTAS_PENDIENTES) {
@@ -308,6 +324,84 @@ public final class Vida {
                 puertas++;
             }
         }
+    }
+
+    // ---- cosechar con clic derecho
+
+    /**
+     * Clic derecho (sin agacharse) en un cultivo maduro: suelta su cosecha y queda resembrado, gastando una de sus semillas. Sirve con
+     * trigo, zanahorias, papas, remolachas (y los cultivos de otros mods hechos igual), verrugas del Nether y cacao. La herramienta de
+     * la mano cuenta (fortuna).
+     */
+    private static boolean cosechar(ServerPlayer p, ServerLevel level, BlockPos pos, BlockState st) {
+        if (p.isShiftKeyDown() || p.isSpectator()) {
+            return false;
+        }
+        BlockState nuevo;
+        if (st.getBlock() instanceof net.minecraft.world.level.block.CropBlock c) {
+            if (!c.isMaxAge(st)) {
+                return false;
+            }
+            nuevo = c.getStateForAge(0);
+        } else if (st.getBlock() instanceof net.minecraft.world.level.block.NetherWartBlock
+                && st.getValue(net.minecraft.world.level.block.NetherWartBlock.AGE) >= 3) {
+            nuevo = st.setValue(net.minecraft.world.level.block.NetherWartBlock.AGE, 0);
+        } else if (st.getBlock() instanceof net.minecraft.world.level.block.CocoaBlock
+                && st.getValue(net.minecraft.world.level.block.CocoaBlock.AGE) >= 2) {
+            nuevo = st.setValue(net.minecraft.world.level.block.CocoaBlock.AGE, 0);
+        } else {
+            return false;
+        }
+        List<ItemStack> cosecha = net.minecraft.world.level.block.Block.getDrops(st, level, pos, null, p, p.getMainHandItem());
+        // una semilla se queda sembrada
+        for (ItemStack c : cosecha) {
+            if (c.getItem() instanceof net.minecraft.world.item.BlockItem bi && bi.getBlock() == st.getBlock() && !c.isEmpty()) {
+                c.shrink(1);
+                break;
+            }
+        }
+        // 2001 = el ruido y las partículas de romper ese bloque
+        level.levelEvent(2001, pos, net.minecraft.world.level.block.Block.getId(st));
+        level.setBlock(pos, nuevo, 3);
+        for (ItemStack c : cosecha) {
+            if (!c.isEmpty()) {
+                net.minecraft.world.level.block.Block.popResource(level, pos, c);
+            }
+        }
+        p.swing(InteractionHand.MAIN_HAND, true);
+        cosechas++;
+        return true;
+    }
+
+    // ---- mascotas a salvo
+
+    /** ¿Ese golpe no debe pasar? El dueño le pega a su propia mascota sin agacharse (agachado sí puede, por si de verdad quiere). */
+    private static boolean protege(net.minecraft.world.entity.LivingEntity quien, net.minecraft.world.damagesource.DamageSource golpe) {
+        if (quien instanceof net.minecraft.world.entity.TamableAnimal mascota && golpe.getEntity() instanceof ServerPlayer p
+                && mascota.isOwnedBy(p) && !p.isShiftKeyDown() && quiere(p, MASCOTAS)) {
+            protegidas++;
+            return true;
+        }
+        return false;
+    }
+
+    // ---- tus cosas te esperan
+
+    /**
+     * Lo que suelta un jugador al morir: no desaparece en una hora (en vez de 5 minutos), no lo destruyen el fuego, la lava, los
+     * cactus ni las explosiones, y brilla para verlo de lejos y a través de las paredes.
+     */
+    private static void alSoltar(net.minecraftforge.event.entity.living.LivingDropsEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !quiere(p, TUMBA) || e.getDrops().isEmpty()) {
+            return;
+        }
+        for (net.minecraft.world.entity.item.ItemEntity ie : e.getDrops()) {
+            ie.lifespan = 72000;
+            ie.setInvulnerable(true);
+            ie.setGlowingTag(true);
+            guardadas++;
+        }
+        Plat.msg(p, Component.translatable("axelis_core.vida.tumba").withStyle(ChatFormatting.GRAY), false);
     }
 
     // ---- sentarse en escaleras y losas

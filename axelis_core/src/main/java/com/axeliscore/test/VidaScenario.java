@@ -44,7 +44,7 @@ final class VidaScenario {
     }
 
     static void vida(ClientTest.Script t) {
-        int[] antes = new int[8];
+        int[] antes = new int[11];
         t.add("vida: preparar", 2500, () -> {
             t.hud(true);
             t.cmd("gamemode survival @a");
@@ -65,6 +65,9 @@ final class VidaScenario {
             antes[5] = Vida.puertas;
             antes[6] = Vida.hojas;
             antes[7] = Vida.sentadas;
+            antes[8] = Vida.cosechas;
+            antes[9] = Vida.protegidas;
+            antes[10] = Vida.guardadas;
             // dos puertas juntas (mirando al sur: la de bisagra derecha al oeste, la de bisagra izquierda al este)
             t.cmd("fill -3 -60 37 3 -58 39 air");
             t.cmd("setblock 0 -60 38 oak_door[half=lower,facing=south,hinge=right]");
@@ -146,6 +149,51 @@ final class VidaScenario {
             t.cmd("clear @a");
             t.cmd("tp @a 0.5 -60 42.5 180 5");
         });
+        // cosechar con clic derecho: el trigo maduro suelta su cosecha y queda resembrado
+        t.add("vida: un cultivo", 1200, () -> {
+            t.cmd("setblock 3 -61 40 farmland[moisture=7]");
+            t.cmd("setblock 3 -60 40 wheat[age=7]");
+            t.cmd("tp @a 3.5 -60 42.5 180 40");
+        });
+        t.add("vida: cosechar", 0, () -> servidor(p -> p.gameMode.useItemOn(p, p.level(), ItemStack.EMPTY, net.minecraft.world.InteractionHand.MAIN_HAND,
+                new net.minecraft.world.phys.BlockHitResult(new net.minecraft.world.phys.Vec3(3.5, -59.8, 40.5), net.minecraft.core.Direction.UP,
+                        new net.minecraft.core.BlockPos(3, -60, 40), false))));
+        t.waitFor("el trigo se cosecha y queda resembrado", 6000, () -> {
+            var st = mc().level.getBlockState(new net.minecraft.core.BlockPos(3, -60, 40));
+            return Vida.cosechas == antes[8] + 1 && st.getBlock() instanceof net.minecraft.world.level.block.CropBlock c && c.getAge(st) == 0;
+        });
+        t.photo("70_cosechado", 500, () -> {
+        });
+        t.add("vida: quitar el cultivo", 600, () -> {
+            t.cmd("setblock 3 -60 40 air");
+            t.cmd("setblock 3 -61 40 grass_block");
+            t.cmd("kill @e[type=item]");
+            t.cmd("clear @a");
+        });
+        // mascotas a salvo: el golpe del dueño no le hace nada a su lobo
+        t.add("vida: un lobo mío", 1000, () -> servidor(p -> {
+            var lobo = (net.minecraft.world.entity.TamableAnimal) com.axeliscore.plat.Plat.create(com.axeliscore.plat.Plat.tipo("minecraft:wolf"), p.level());
+            lobo.setPos(p.getX() + 1.5, p.getY(), p.getZ() - 1.5);
+            lobo.tame(p);
+            p.level().addFreshEntity(lobo);
+        }));
+        t.add("vida: pegarle", 800, () -> servidor(p -> {
+            for (var lobo : p.level().getEntitiesOfClass(net.minecraft.world.entity.TamableAnimal.class, p.getBoundingBox().inflate(6))) {
+                p.attack(lobo);
+            }
+        }));
+        t.add("vida: el lobo está bien", 300, () -> {
+            t.check(Vida.protegidas == antes[9] + 1, "el golpe a mi mascota no pasa (" + (Vida.protegidas - antes[9]) + ")");
+            t.cmd("kill @e[type=wolf]");
+        });
+        // encantamientos explicados
+        t.add("vida: encantamientos", 0, () -> {
+            java.util.List<net.minecraft.network.chat.Component> l = new java.util.ArrayList<>();
+            l.add(net.minecraft.network.chat.Component.literal("Espada"));
+            l.add(net.minecraft.network.chat.Component.translatable("enchantment.minecraft.sharpness"));
+            l.add(net.minecraft.network.chat.Component.translatable("enchantment.minecraft.unbreaking"));
+            t.check(VidaCliente.explicar(l) == 2 && l.size() == 5, "cada encantamiento lleva debajo qué hace (" + l.size() + ")");
+        });
         // lo que dicen los objetos al pasarles el mouse
         t.add("vida: datos de los objetos", 0, () -> {
             t.check(VidaCliente.datos(new ItemStack(Items.IRON_PICKAXE), false).size() == 1, "una herramienta dice cuántos usos le quedan");
@@ -195,11 +243,16 @@ final class VidaScenario {
             com.axeliscore.plat.client.Screens.close();
         });
         // morir: el chat dice dónde
+        t.add("vida: algo que soltar", 800, () -> {
+            t.cmd("gamerule keepInventory false");
+            t.cmd("item replace entity @a container.9 with diamond 3");
+        });
         t.add("vida: morir", 1500, () -> t.cmd("kill @a"));
         t.add("vida: revivir", 1500, () -> mc().player.respawn());
         t.photo("64_donde_moriste", 800, () -> {
             com.axeliscore.plat.client.Screens.close();
             t.check(Vida.muertes == antes[2] + 1, "al morir avisa dónde fue (" + (Vida.muertes - antes[2]) + ")");
+            t.check(Vida.guardadas > antes[10], "lo que solté al morir queda a salvo (" + (Vida.guardadas - antes[10]) + ")");
         });
         t.add("vida: limpiar", 800, () -> {
             t.cmd("clear @a");
