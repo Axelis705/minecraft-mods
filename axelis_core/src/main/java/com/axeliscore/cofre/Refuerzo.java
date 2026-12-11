@@ -43,6 +43,10 @@ public final class Refuerzo {
         if (player == null || (!normal && !reforzado)) {
             return InteractionResult.PASS;
         }
+        // si el cofre ya tiene esa placa o una mejor, la placa no hace nada: el cofre se abre como siempre
+        if (reforzado && st.getValue(CofreReforzadoBlock.NIVEL) >= nivel) {
+            return InteractionResult.PASS;
+        }
         if (level.isClientSide()) {
             // el servidor decide; aquí solo se evita que el cofre se abra
             return Plat.ok(true);
