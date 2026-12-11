@@ -740,6 +740,28 @@ Todo vive en `video/client/` y solo existe en 1.20.1 (en 1.21.1 y 26.3 los archi
 - Prueba: escenario `axcore_video` (dos jugadores saludan, corren y saltan, grúa, entran a un cuarto por la puerta rodeando los
   muebles, y una foto de cada gesto).
 
+## Mejoras de cofres (`cofre/`, API 19, Core 2.0)
+
+Calidad de vida para los cofres **de siempre** (no agrega bloques): sirve en cofres, cofres dobles, barriles, cofres de ender y cajas de
+shulker. Lo ve el jugador sin que ningún mod haga nada; se apaga en los ajustes (F8, "Mejoras de cofres") o con `cofres` en la configuración.
+
+- **En el cofre** (renglón del título, a la derecha): *Ordenar* (junta pilas y acomoda en el orden del juego), *Guardar lo que ya hay*
+  (pasa del inventario lo que el cofre ya tiene; con Shift, todo) y *Sacar todo*. En el renglón de "Inventario": *Ordenar mi
+  inventario* y *Guardar en cofres cercanos*.
+- **En el inventario** (junto al libro de recetas): *Ordenar mi inventario* y *Guardar en cofres cercanos*: cada cosa se va al cofre
+  cercano que ya la tiene (`cofres_radio`, 6 bloques); el cofre que recibe se abre un momento, suena y suelta chispas.
+- **Buscar**: la cajita arriba del cofre. Lo que coincide queda con marco dorado y lo demás se apaga; `@mod` busca por mod; clic
+  derecho la borra; lo buscado se recuerda 45 s para ir de cofre en cofre.
+- **Espacios bloqueados**: Alt + clic en un espacio del inventario le pone candado: ni guardar ni ordenar lo tocan.
+- Reglas que no se rompen: la barra de abajo nunca se toca; lo que no se apila (herramientas, armaduras) nunca se guarda solo; no se
+  abren cofres de botín sin tocar ni cofres tapados o con llave; antes de guardar en un cofre cercano se pregunta con el evento de
+  clic derecho de Forge (los mods de protección de terrenos lo pueden negar).
+- Todo lo hace el servidor (`Cofres`, acción `axelis_core:cofre`) sobre el contenedor que el jugador tiene abierto; el cliente
+  (`cofre/client/CofresCliente`) solo dibuja con los eventos de Forge, sin tocar las pantallas de Minecraft.
+- Un mod con su propio contenedor pide los mismos botones con `Cofres.permitir(MiMenu.class)` (sus casillas que no son del jugador se
+  tratan como el cofre).
+- Dibujos: `herramientas/cofres.py` → `textures/gui/cofres.png`. Prueba con fotos: escenario `cofres`.
+
 ## Comandos de prueba
 
 `/axeliscore` (versión y quién lo usa), `galeria`, `criaturas`, `probar <animación>`, `ir x y z [velocidad]`,

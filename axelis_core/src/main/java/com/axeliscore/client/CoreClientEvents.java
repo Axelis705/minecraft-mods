@@ -10,6 +10,7 @@ public final class CoreClientEvents {
 
     static void register() {
         com.axeliscore.ui.client.Tooltips.init();
+        com.axeliscore.cofre.client.CofresCliente.init();
         //#if MC >= 26.1
         //$$ ViewportEvent.ComputeCameraAngles.BUS.addListener(CoreClientEvents::onCamera);
         //$$ ViewportEvent.ComputeFov.BUS.addListener(CoreClientEvents::onFov);

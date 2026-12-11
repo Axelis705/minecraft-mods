@@ -6,13 +6,13 @@ import net.minecraft.network.chat.Component;
 
 /**
  * (Cliente) Los ajustes del Core para el jugador, con el estilo Axelis (tecla F8, se cambia en Controles): barra de vida sobre las
- * criaturas, números de daño, el tamaño de la interfaz y el modo de pantalla (completa en ventana, ventana o completa). Cada interruptor se guarda al momento en {@code config/axelis_core.json}.
+ * criaturas, números de daño, el tamaño de la interfaz, las mejoras de cofres y el modo de pantalla (completa en ventana, ventana o completa). Cada interruptor se guarda al momento en {@code config/axelis_core.json}.
  */
 public class AjustesScreen extends UiScreen {
     public static final String ID = AxelisCore.MODID + ":ajustes";
 
     public AjustesScreen() {
-        super(Component.translatable("axelis_core.ajustes.titulo"), 230, 140, Theme.AXELIS);
+        super(Component.translatable("axelis_core.ajustes.titulo"), 230, 162, Theme.AXELIS);
     }
 
     @Override
@@ -33,10 +33,11 @@ public class AjustesScreen extends UiScreen {
                 com.axeliscore.client.EscalaInterfaz.aplicar(3);
             }
         }));
+        add(interruptor(x, y + 66, w, "cofres", com.axeliscore.cofre.Cofres.activo(), v -> c.set("cofres", v)));
         // el modo de pantalla: cada clic pasa al siguiente (completa en ventana -> ventana -> pantalla completa)
         int modo = com.axeliscore.client.ModoPantalla.modo();
         int ahora = modo < 1 || modo > 3 ? 1 : modo;
-        add(new Button(x, y + 68, w, 18, Component.translatable("axelis_core.ajustes.pantalla",
+        add(new Button(x, y + 90, w, 18, Component.translatable("axelis_core.ajustes.pantalla",
                 Component.translatable("axelis_core.ajustes.pantalla." + ahora)).getString(), () -> {
             com.axeliscore.client.ModoPantalla.poner(ahora % 3 + 1);
             ScreenRegistry.open(ID);
