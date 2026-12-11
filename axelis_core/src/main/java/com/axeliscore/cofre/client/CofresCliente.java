@@ -136,8 +136,8 @@ public final class CofresCliente {
             e.addListener(caja);
         } else if (inventario) {
             // en el inventario: a la derecha del botón del libro de recetas, sobre las casillas
-            l.add(new Boton(mioX + 7, mioY - 20, 3, "cercanos"));
-            l.add(new Boton(mioX - 4, mioY - 20, 0, "ordenar_inv"));
+            l.add(new Boton(mioX + 7, mioY - 20, 0, "ordenar_inv"));
+            l.add(new Boton(mioX - 4, mioY - 20, 3, "cercanos"));
         }
         if (!candadosListos) {
             candados = Nbt.l(ClientData.player(Cofres.DATOS), "candados");
@@ -194,6 +194,22 @@ public final class CofresCliente {
             }
             g.blit(TEX, b.x, b.y, LADO, LADO, b.dibujo * 12, aqui ? 12 : 0, LADO, LADO, 64, 32);
         }
+        //#if MC >= 26.1
+        //$$ // en 26.x la ayuda se pide aquí (Minecraft la dibuja al final del cuadro); pedida después ya no sale
+        //$$ if (encima != null) {
+        //$$     ayuda(g, encima, mx + s.getGuiLeft(), my + s.getGuiTop());
+        //$$ }
+        //#endif
+    }
+
+    private static void ayuda(G g, Boton b, int x, int y) {
+        List<Component> lineas = new ArrayList<>();
+        lineas.add(Component.translatable("axelis_core.cofres." + b.que));
+        lineas.add(Component.translatable("axelis_core.cofres." + b.que + ".ayuda").withStyle(ChatFormatting.GRAY));
+        if (b.que.equals("guardar")) {
+            lineas.add(Component.translatable("axelis_core.cofres.guardar.shift").withStyle(ChatFormatting.DARK_GRAY));
+        }
+        g.renderTooltip(Minecraft.getInstance().font, lineas, x, y);
     }
 
     private static void marco(G g, int x, int y, int lado, int color) {
@@ -203,20 +219,16 @@ public final class CofresCliente {
         g.fill(x + lado - 1, y + 1, x + lado, y + lado - 1, color);
     }
 
-    /** Al final de todo: la ayuda del botón que tiene el mouse encima. */
+    /** Al final de todo (hasta 1.21): la ayuda del botón que tiene el mouse encima, arriba de lo demás. */
     private static void alFinal(ScreenEvent.Render.Post e) {
+        //#if MC < 26.1
         Boton b = encima;
         if (b == null || e.getScreen() != pantalla) {
             return;
         }
-        List<Component> lineas = new ArrayList<>();
-        lineas.add(Component.translatable("axelis_core.cofres." + b.que));
-        lineas.add(Component.translatable("axelis_core.cofres." + b.que + ".ayuda").withStyle(ChatFormatting.GRAY));
-        if (b.que.equals("guardar")) {
-            lineas.add(Component.translatable("axelis_core.cofres.guardar.shift").withStyle(ChatFormatting.DARK_GRAY));
-        }
         int[] r = raton;
-        new G(e.getGuiGraphics()).renderTooltip(Minecraft.getInstance().font, lineas, r != null ? r[0] : e.getMouseX(), r != null ? r[1] : e.getMouseY());
+        ayuda(new G(e.getGuiGraphics()), b, r != null ? r[0] : e.getMouseX(), r != null ? r[1] : e.getMouseY());
+        //#endif
     }
 
     // ---- clics
