@@ -318,6 +318,11 @@ final class CofresScenario {
         t.waitFor("el sencillo queda de netherita y devuelve la placa de hierro", 6000, () -> nivel(-1) == 4
                 && mc().player.getInventory().countItem(com.axeliscore.registry.CoreItems.placa(4)) == 0
                 && mc().player.getInventory().countItem(com.axeliscore.registry.CoreItems.placa(1)) == 1);
+        t.add("placas: etiquetas", 0, () -> {
+            var be = mc().level.getBlockEntity(new BlockPos(-1, Y, Z));
+            t.check(be instanceof com.axeliscore.cofre.CofreReforzadoBE c && c.etiqueta.is(Items.COBBLESTONE),
+                    "el cofre lleva en el frente lo que más guarda (piedra)");
+        });
         t.photo("51_cofres_reforzados", 800, () -> {
             // la mano vacía: una placa en la mano tapa media foto
             t.cmd("clear @a");

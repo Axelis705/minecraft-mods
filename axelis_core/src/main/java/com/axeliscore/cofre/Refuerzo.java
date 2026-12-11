@@ -149,6 +149,7 @@ public final class Refuerzo {
                 be.setItem(i, guarda.get(i));
             }
             be.nombre = nombre;
+            be.etiquetar();
             be.changed();
         } else {
             // no debería pasar; si pasa, nada se pierde: lo que guardaba cae al suelo

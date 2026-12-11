@@ -17,8 +17,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 /**
- * Una mitad (o un cofre sencillo) de cofre reforzado: guarda sus objetos, su nombre si se lo pusieron y cuántos lo tienen abierto
- * (para la tapa). El tamaño sale del nivel de su placa; al subir de placa crece sin perder nada.
+ * Una mitad (o un cofre sencillo) de cofre reforzado: guarda sus objetos, su nombre si se lo pusieron, su etiqueta (lo que más
+ * guarda, que se ve en el frente) y cuántos lo tienen abierto (para la tapa). El tamaño sale del nivel de su placa; al subir de placa crece sin perder nada.
  */
 public class CofreReforzadoBE extends CoreBlockEntity implements Contenedor {
     private NonNullList<ItemStack> objetos = NonNullList.create();
@@ -26,6 +26,8 @@ public class CofreReforzadoBE extends CoreBlockEntity implements Contenedor {
     public int abiertos;
     /** El nombre que traía el cofre (de un yunque), o null. */
     public Component nombre;
+    /** La etiqueta del frente: lo que más guarda esta mitad (vacío = sin etiqueta). Se actualiza al cerrarlo. */
+    public ItemStack etiqueta = ItemStack.EMPTY;
     /** (Cliente) Cuánto está abierta la tapa (0 a 1) y cuándo se calculó por última vez. */
     public float tapa;
     public float tapaCuando = -1;
@@ -91,10 +93,38 @@ public class CofreReforzadoBE extends CoreBlockEntity implements Contenedor {
     /** Sube o baja la cuenta de quienes lo tienen abierto, sin sonido (la tapa se mueve sola en los clientes). */
     public void asomar(int cuanto) {
         abiertos = Math.max(0, abiertos + cuanto);
+        if (abiertos == 0 && cuanto < 0) {
+            etiquetar();
+        }
         if (level != null && !level.isClientSide()) {
             BlockState st = getBlockState();
             level.sendBlockUpdated(worldPosition, st, st, 2);
         }
+    }
+
+    /** Decide la etiqueta: el objeto del que más hay aquí (si hay empate, el que está primero). Devuelve true si cambió. */
+    public boolean etiquetar() {
+        java.util.Map<net.minecraft.world.item.Item, Integer> cuenta = new java.util.LinkedHashMap<>();
+        for (ItemStack st : lista()) {
+            if (!st.isEmpty()) {
+                cuenta.merge(st.getItem(), st.getCount(), Integer::sum);
+            }
+        }
+        net.minecraft.world.item.Item mas = null;
+        int n = 0;
+        for (java.util.Map.Entry<net.minecraft.world.item.Item, Integer> e : cuenta.entrySet()) {
+            if (e.getValue() > n) {
+                n = e.getValue();
+                mas = e.getKey();
+            }
+        }
+        boolean igual = mas == null ? etiqueta.isEmpty() : !etiqueta.isEmpty() && etiqueta.getItem() == mas;
+        if (igual) {
+            return false;
+        }
+        etiqueta = mas == null ? ItemStack.EMPTY : new ItemStack(mas);
+        setChanged();
+        return true;
     }
 
     /** Lo rompió un jugador en creativo: solo cae lo que guarda (como con los cofres de Minecraft), no el cofre ni la placa. */
@@ -139,15 +169,20 @@ public class CofreReforzadoBE extends CoreBlockEntity implements Contenedor {
         if (nombre != null) {
             tag.put("nombre", Ser.text(nombre));
         }
+        if (!etiqueta.isEmpty()) {
+            tag.put("etiqueta", Ser.item(etiqueta));
+        }
     }
 
     @Override
     protected void readData(CompoundTag tag) {
         if (Nbt.has(tag, "abiertos")) {
-            // lo que llega a los clientes: solo la tapa
+            // lo que llega a los clientes: la tapa y la etiqueta
             abiertos = Nbt.i(tag, "abiertos");
+            etiqueta = Nbt.has(tag, "etiqueta") ? Ser.item(tag.get("etiqueta")) : ItemStack.EMPTY;
             return;
         }
+        etiqueta = Nbt.has(tag, "etiqueta") ? Ser.item(tag.get("etiqueta")) : ItemStack.EMPTY;
         NonNullList<ItemStack> o = lista();
         for (int i = 0; i < o.size(); i++) {
             o.set(i, ItemStack.EMPTY);
@@ -172,11 +207,14 @@ public class CofreReforzadoBE extends CoreBlockEntity implements Contenedor {
         nombre = Nbt.has(tag, "nombre") ? Ser.text(tag.get("nombre")) : null;
     }
 
-    /** A los clientes no se les mandan los objetos (los ven al abrirlo): solo cuántos lo tienen abierto. */
+    /** A los clientes no se les mandan los objetos (los ven al abrirlo): solo cuántos lo tienen abierto y la etiqueta. */
     @Override
     protected CompoundTag syncTag(CompoundTag full) {
         CompoundTag t = new CompoundTag();
         t.putInt("abiertos", abiertos);
+        if (!etiqueta.isEmpty()) {
+            t.put("etiqueta", Ser.item(etiqueta));
+        }
         return t;
     }
 

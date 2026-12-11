@@ -19,7 +19,8 @@ import net.minecraft.world.level.block.state.properties.ChestType;
 
 /**
  * (Cliente) Dibuja el cofre reforzado: el cofre de siempre con herrajes del metal de su placa, con la tapa que se abre cuando alguien
- * lo usa. Un cofre doble es un solo modelo de dos bloques que dibuja la mitad izquierda (la otra no dibuja nada).
+ * lo usa, y en el frente la etiqueta de lo que más guarda. Un cofre doble es un solo modelo de dos bloques que dibuja la mitad
+ * izquierda (la otra solo dibuja su etiqueta).
  */
 public class CofreRenderer extends CoreBER<CofreReforzadoBE> {
     /** Un modelo con lo que necesita para dibujarse (se arma una vez y se vuelve a armar si se recargan los recursos). */
@@ -60,6 +61,7 @@ public class CofreRenderer extends CoreBER<CofreReforzadoBE> {
         if (l == null || !(st.getBlock() instanceof CofreReforzadoBlock)) {
             return;
         }
+        etiqueta(be, st, l, ps, d, light);
         BlockPos otra = CofreReforzadoBlock.otra(l, be.getBlockPos(), st);
         CofreReforzadoBE ella = otra != null && l.getBlockEntity(otra) instanceof CofreReforzadoBE o ? o : null;
         if (ella != null && st.getValue(CofreReforzadoBlock.TIPO) == ChestType.RIGHT) {
@@ -99,6 +101,20 @@ public class CofreRenderer extends CoreBER<CofreReforzadoBE> {
         ResourceLocation tex = m.texturas[Math.max(1, Math.min(CofreReforzadoBlock.NIVELES, st.getValue(CofreReforzadoBlock.NIVEL))) - 1];
         GeoRenderer.compute(geo, m.pose, ps, m.frame);
         GeoRenderer.draw(geo, m.pose, m.frame, d.cutout(tex), GeoRenderer.Pass.NORMAL, light, overlay, 0xFFFFFFFF);
+        ps.popPose();
+    }
+
+    /** La etiqueta: el objeto que más guarda esta mitad, chiquito, pegado al frente (debajo del broche, entre los flejes). */
+    private static void etiqueta(CofreReforzadoBE be, BlockState st, Level l, PoseStack ps, Draw d, int light) {
+        if (be.etiqueta.isEmpty()) {
+            return;
+        }
+        Direction f = st.getValue(CofreReforzadoBlock.FRENTE);
+        ps.pushPose();
+        ps.translate(0.5F + f.getStepX() * 0.446F, 0.235F, 0.5F + f.getStepZ() * 0.446F);
+        ps.mulPose(com.mojang.math.Axis.YP.rotationDegrees(180F - f.toYRot()));
+        ps.scale(0.3F, 0.3F, 0.3F);
+        d.item(be.etiqueta, net.minecraft.world.item.ItemDisplayContext.FIXED, ps, light, l, (int) be.getBlockPos().asLong());
         ps.popPose();
     }
 }

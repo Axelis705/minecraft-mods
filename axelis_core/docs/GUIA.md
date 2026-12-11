@@ -785,6 +785,7 @@ netherita) con clic derecho y queda reforzado, sin vaciarlo y conservando su nom
   cuentan el cofre completo.
 - **Se ve** como el cofre de siempre con herrajes del metal (modelo y texturas: `herramientas/cofre_reforzado.py`; se dibuja con
   `cofre/client/CofreRenderer`; el doble es un solo modelo que dibuja la mitad izquierda).
+- **Etiqueta**: cada mitad muestra en su frente, chiquito, el objeto del que más guarda (`CofreReforzadoBE.etiquetar`, al cerrarlo).
 - Pestaña de creativo «Axelis: calidad de vida» con las placas. Prueba con fotos: escenario `placas`.
 - **Pendiente**: comparador de redstone, que los tubos de otros mods lo vean (capacidad de Forge), y arrastrar la barrita.
 
