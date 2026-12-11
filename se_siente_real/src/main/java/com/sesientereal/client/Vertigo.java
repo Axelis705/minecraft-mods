@@ -97,7 +97,7 @@ public final class Vertigo {
 
     private static boolean lleno(Level l, BlockPos q) {
         BlockState st = l.getBlockState(q);
-        return st.blocksMotion();
+        return !st.getCollisionShape(l, q).isEmpty();
     }
 
     private static double seg() {

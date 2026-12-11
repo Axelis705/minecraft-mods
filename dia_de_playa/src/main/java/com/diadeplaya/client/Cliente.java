@@ -31,17 +31,17 @@ public final class Cliente {
     //$$
     //$$ @SubscribeEvent
     //$$ public static void tooltip(ItemTooltipEvent e) {
-    //$$     ayuda(e);
+    //$$     ayuda(e.getItemStack(), e.getToolTip());
     //$$ }
     //#else
     public static void init(IEventBus bus) {
-        MinecraftForge.EVENT_BUS.addListener(Cliente::ayuda);
+        MinecraftForge.EVENT_BUS.addListener((ItemTooltipEvent e) -> ayuda(e.getItemStack(), e.getToolTip()));
         Fotos.empezar();
     }
     //#endif
 
-    static void ayuda(ItemTooltipEvent e) {
-        ItemStack st = e.getItemStack();
+    /** Sin el evento como parámetro: en 26.x una clase con @EventBusSubscriber no puede tener métodos que reciban un evento sin @SubscribeEvent. */
+    private static void ayuda(ItemStack st, java.util.List<Component> tip) {
         String clave = null;
         if (st.is(Registro.CUBETA.get())) {
             clave = "cubeta_playa";
@@ -57,7 +57,7 @@ public final class Cliente {
             clave = "palo";
         }
         if (clave != null) {
-            e.getToolTip().add(Component.translatable(DiaDePlaya.MODID + ".ayuda." + clave).withStyle(ChatFormatting.GRAY));
+            tip.add(Component.translatable(DiaDePlaya.MODID + ".ayuda." + clave).withStyle(ChatFormatting.GRAY));
         }
     }
 }

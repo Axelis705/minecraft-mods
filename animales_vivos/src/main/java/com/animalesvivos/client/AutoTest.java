@@ -13,6 +13,7 @@ import net.minecraft.world.phys.AABB;
 import static com.animalesvivos.client.Fotos.check;
 import static com.animalesvivos.client.Fotos.cmd;
 import static com.animalesvivos.client.Fotos.foto;
+import static com.animalesvivos.client.Fotos.hasta;
 import static com.animalesvivos.client.Fotos.paso;
 import static com.animalesvivos.client.Fotos.srv;
 
@@ -56,11 +57,17 @@ final class AutoTest {
             var cerca = l.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(5), m -> m.getType() == Tipos.CHICKEN && m.isBaby());
             check(cerca.size() >= 3, "los pollitos siguieron al jugador (" + cerca.size() + " cerca)");
         }));
-        foto("02_pollitos_lado", 900, () -> {
-            mc.options.keyUp.setDown(true);
+        // caminando, con la cámara de frente (tercera persona): se ve al jugador con la fila de pollitos detrás
+        foto("02_pollitos_lado", 1300, () -> {
             mc.player.setYRot(180F);
+            mc.player.setXRot(15F);
+            mc.options.keyUp.setDown(true);
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
         });
-        paso("parar 2", 900, () -> mc.options.keyUp.setDown(false));
+        paso("parar 2", 900, () -> {
+            mc.options.keyUp.setDown(false);
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+        });
         foto("03_pollitos_detras", 700, () -> {
             mc.player.setYRot(20F);
             mc.player.setXRot(35F);
@@ -88,10 +95,12 @@ final class AutoTest {
         });
         foto("05_oveja_mojada", 1500, () -> {
         });
-        paso("secar", 1900, () -> cmd("fill -9 " + Y + " -3 -7 " + Y + " -1 air"));
-        foto("06_oveja_sacude", 100, () -> {
+        paso("secar", 300, () -> cmd("fill -9 " + Y + " -3 -7 " + Y + " -1 air"));
+        // espera a que se sacuda (dos segundos de juego después de salir del agua; el servidor de la prueba puede ir más lento)
+        hasta("sacudida", 9000, () -> Ovejas.sacudidas > sacudidas);
+        foto("06_oveja_sacude", 120, () -> {
         });
-        paso("revisar oveja", 1500, () -> srv((l, p) -> check(Ovejas.sacudidas > sacudidas, "la oveja se sacudió al salir del agua")));
+        paso("revisar oveja", 300, () -> srv((l, p) -> check(Ovejas.sacudidas > sacudidas, "la oveja se sacudió al salir del agua")));
         // bienvenida de las mascotas sentadas
         paso("mascotas", 1200, () -> {
             cmd("kill @e[type=sheep]");

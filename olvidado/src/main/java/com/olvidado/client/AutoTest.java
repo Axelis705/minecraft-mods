@@ -134,9 +134,12 @@ final class AutoTest {
                 clic(new BlockPos(-6 + i, Y - 1, -5), Direction.UP);
             }
         });
-        paso("posar", 1500, () -> {
+        // agacharse de verdad (la tecla): el jugador del cliente lee "agachado" de las teclas, no de setShiftKeyDown
+        paso("agacharse", 400, () -> {
             cmd("clear @p");
-            mc.player.setShiftKeyDown(true);
+            mc.options.keyShift.setDown(true);
+        });
+        paso("posar", 1500, () -> {
             var st = mc.level.getEntitiesOfClass(ArmorStand.class, new AABB(-8, Y - 1, -8, -1, Y + 3, -3));
             st.sort((a, b) -> Double.compare(a.getX(), b.getX()));
             int[] veces = {2, 5, 8, 12};
@@ -152,7 +155,7 @@ final class AutoTest {
             }
         });
         foto("10_soportes_poses", 1500, () -> {
-            mc.player.setShiftKeyDown(false);
+            mc.options.keyShift.setDown(false);
             cmd("tp @p -4.0 " + Y + " -1.0 180 5");
         });
         paso("revisar soportes", 200, () -> srv((l, p) -> {

@@ -27,7 +27,11 @@ import java.util.function.BiConsumer;
 public final class Fotos {
     public static final boolean ON = Boolean.getBoolean("animales_vivos.autotest");
 
-    private record Paso(String nombre, long espera, Runnable r) {
+    /** Un paso: hace {@code r} y espera {@code espera} ms. Con {@code hasta}, primero espera (hasta {@code max} ms) a que se cumpla. */
+    private record Paso(String nombre, long espera, Runnable r, java.util.function.BooleanSupplier hasta, long max) {
+        Paso(String nombre, long espera, Runnable r) {
+            this(nombre, espera, r, null, 0);
+        }
     }
 
     private static final List<Paso> PASOS = new ArrayList<>();
@@ -88,7 +92,25 @@ public final class Fotos {
         if (idx >= PASOS.size() || now < sig) {
             return;
         }
-        Paso p = PASOS.get(idx++);
+        Paso p = PASOS.get(idx);
+        if (p.hasta != null) {
+            if (desde == 0) {
+                desde = now;
+            }
+            boolean ya;
+            try {
+                ya = p.hasta.getAsBoolean();
+            } catch (Throwable e) {
+                ya = false;
+            }
+            if (!ya && now - desde < p.max) {
+                sig = now + 100;
+                return;
+            }
+            log((ya ? "esperó " : "se cansó de esperar ") + p.nombre + " (" + (now - desde) + " ms)");
+            desde = 0;
+        }
+        idx++;
         try {
             p.r.run();
         } catch (Throwable e) {
@@ -97,6 +119,14 @@ public final class Fotos {
             AnimalesVivos.LOGGER.error("AUTOTEST", e);
         }
         sig = System.currentTimeMillis() + p.espera;
+    }
+
+    private static long desde;
+
+    /** Espera (hasta {@code max} ms) a que pase algo, por ejemplo algo del servidor; así la prueba no depende de lo rápido que vaya. */
+    public static void hasta(String nombre, long max, java.util.function.BooleanSupplier cond) {
+        PASOS.add(new Paso(nombre, 0, () -> {
+        }, cond, max));
     }
 
     public static void paso(String nombre, long espera, Runnable r) {

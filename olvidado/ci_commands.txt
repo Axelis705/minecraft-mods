@@ -11,6 +11,7 @@ olvidado prueba
 #expect PRUEBA_OLVIDADO tumba_crear ok
 #expect PRUEBA_OLVIDADO tumba_devolver ok
 #expect PRUEBA_OLVIDADO tumba_quitada ok
+#expect PRUEBA_OLVIDADO tumba_al_morir ok
 #expect PRUEBA_OLVIDADO mascotas ok
 #expect PRUEBA_OLVIDADO mascotas_agachado ok
 #expect PRUEBA_OLVIDADO soportes_brazos ok

@@ -218,6 +218,24 @@ public final class Pruebas {
         long oro = level.getEntitiesOfClass(ItemEntity.class, new AABB(p2).inflate(1.5)).stream().filter(ie -> ie.getItem().is(Items.GOLD_INGOT))
                 .count();
         si(oro > 0, "tumba_quitada", "oro=" + oro);
+        // al morir: el inventario (con la armadura) pasa a la tumba y queda vacío, así Minecraft ya no tira nada (en 26.x lo tira directo)
+        f.getInventory().clearContent();
+        f.getInventory().setItem(3, new ItemStack(Items.DIAMOND_PICKAXE));
+        f.getInventory().setItem(38, new ItemStack(Items.IRON_CHESTPLATE));
+        f.teleportTo(b.getX() + 4.5, b.getY(), b.getZ() + 0.5);
+        Tumba.conFalso = true;
+        try {
+            Tumba.murio(f);
+        } finally {
+            Tumba.conFalso = false;
+        }
+        BlockPos p3 = f.blockPosition();
+        boolean vacio = f.getInventory().getItem(3).isEmpty() && f.getInventory().getItem(38).isEmpty();
+        boolean guardada = level.getBlockEntity(p3) instanceof TumbaBE be3 && be3.cosas.size() == 2
+                && be3.cosas.stream().anyMatch(c -> c.lugar() == 38 && c.stack().is(Items.IRON_CHESTPLATE));
+        si(vacio && guardada, "tumba_al_morir", "vacio=" + vacio + " guardada=" + guardada + " en " + p3);
+        level.setBlock(p3, Blocks.AIR.defaultBlockState(), 3);
+        level.getEntitiesOfClass(ItemEntity.class, new AABB(p3).inflate(2)).forEach(net.minecraft.world.entity.Entity::discard);
         f.getInventory().clearContent();
     }
 

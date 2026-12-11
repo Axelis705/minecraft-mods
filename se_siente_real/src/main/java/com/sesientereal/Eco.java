@@ -76,7 +76,7 @@ public final class Eco {
         for (int t = 1; t <= max; t++) {
             BlockPos q = BlockPos.containing(c.x + d.x * t, c.y + d.y * t, c.z + d.z * t);
             BlockState st = l.getBlockState(q);
-            if (st.blocksMotion()) {
+            if (!st.getCollisionShape(l, q).isEmpty()) {
                 return t;
             }
         }

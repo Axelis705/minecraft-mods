@@ -31,49 +31,30 @@ import java.util.UUID;
  * inventario iba, la armadura incluida) junto con tu experiencia. Solo tú la abres; al abrirla, todo vuelve a su lugar.
  */
 public final class Tumba {
-    /** El inventario de cada jugador justo al morir (antes de que Minecraft lo tire), para saber dónde iba cada cosa. */
-    private static final Map<UUID, ItemStack[]> FOTO = new HashMap<>();
-    /** Dónde quedó la tumba de cada jugador que acaba de morir (la experiencia se tira un momento después). */
+    /** Dónde quedó la tumba de cada jugador que acaba de morir (la experiencia y lo que tiren otros mods llegan un momento después). */
     private static final Map<UUID, BlockPos> RECIENTE = new HashMap<>();
+    /** Solo para las pruebas del servidor: deja que el jugador de prueba tenga tumba. */
+    public static boolean conFalso;
 
     private Tumba() {
     }
 
-    /** Al morir (antes de tirar las cosas). */
+    /**
+     * Al morir (antes de que Minecraft tire las cosas): todo el inventario pasa a la tumba, cada cosa con el lugar donde iba, y el
+     * inventario queda vacío (así Minecraft ya no tira nada). En 26.x Minecraft tira el inventario directo al mundo, sin pasar por la
+     * lista de cosas del evento, por eso se guarda aquí y no al final.
+     */
     public static void murio(ServerPlayer p) {
-        if (!Config.tumba || com.olvidado.plat.JugadorPrueba.falso(p)) {
+        if (!Config.tumba || (!conFalso && com.olvidado.plat.JugadorPrueba.falso(p)) || guardaInventario((ServerLevel) p.level())) {
             return;
         }
         Inventory inv = p.getInventory();
-        ItemStack[] foto = new ItemStack[inv.getContainerSize()];
-        for (int i = 0; i < foto.length; i++) {
-            foto[i] = inv.getItem(i).copy();
-        }
-        FOTO.put(p.getUUID(), foto);
-    }
-
-    /** Lo que Minecraft va a tirar: se guarda en la tumba (y ya no cae al suelo). */
-    public static void cosas(ServerPlayer p, java.util.Collection<ItemEntity> drops) {
-        ItemStack[] foto = FOTO.remove(p.getUUID());
-        if (!Config.tumba || drops.isEmpty() || com.olvidado.plat.JugadorPrueba.falso(p)) {
-            return;
-        }
-        boolean[] usado = new boolean[foto == null ? 0 : foto.length];
         List<TumbaBE.Cosa> cosas = new ArrayList<>();
-        for (ItemEntity ie : drops) {
-            ItemStack s = ie.getItem().copy();
-            if (s.isEmpty()) {
-                continue;
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack s = inv.getItem(i);
+            if (!s.isEmpty() && !seDesvanece(s)) {
+                cosas.add(new TumbaBE.Cosa(i, s.copy()));
             }
-            int lugar = -1;
-            for (int i = 0; foto != null && i < foto.length; i++) {
-                if (!usado[i] && ItemStack.matches(foto[i], s)) {
-                    usado[i] = true;
-                    lugar = i;
-                    break;
-                }
-            }
-            cosas.add(new TumbaBE.Cosa(lugar, s));
         }
         if (cosas.isEmpty()) {
             return;
@@ -83,14 +64,50 @@ public final class Tumba {
         if (pos == null) {
             return; // no hubo lugar: las cosas caen como siempre
         }
-        drops.clear();
+        for (TumbaBE.Cosa c : cosas) {
+            inv.setItem(c.lugar(), ItemStack.EMPTY);
+        }
         RECIENTE.put(p.getUUID(), pos);
         Plat.msg(p, Component.translatable("olvidado.tumba.aqui", pos.getX(), pos.getY(), pos.getZ()).withStyle(ChatFormatting.GOLD), false);
     }
 
+    /** Lo que todavía se iba a tirar (por ejemplo, cosas de otros mods): también a la tumba recién hecha. */
+    public static void cosas(ServerPlayer p, java.util.Collection<ItemEntity> drops) {
+        BlockPos pos = RECIENTE.remove(p.getUUID()); // (lo último que pasa al morir: después ya no hace falta recordarla)
+        if (pos == null || drops.isEmpty() || !(p.level().getBlockEntity(pos) instanceof TumbaBE be)) {
+            return;
+        }
+        for (ItemEntity ie : drops) {
+            ItemStack s = ie.getItem().copy();
+            if (!s.isEmpty()) {
+                be.cosas.add(new TumbaBE.Cosa(-1, s));
+            }
+        }
+        be.changed();
+        drops.clear();
+    }
+
+    /** ¿Está activa la regla de conservar el inventario? (entonces no hace falta tumba). */
+    private static boolean guardaInventario(ServerLevel level) {
+        //#if MC >= 26.3
+        //$$ return Boolean.TRUE.equals(level.getGameRules().get(net.minecraft.world.level.gamerules.GameRules.KEEP_INVENTORY));
+        //#else
+        return level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_KEEPINVENTORY);
+        //#endif
+    }
+
+    /** ¿Tiene la maldición de desaparecer? (esas cosas se pierden al morir, como siempre). */
+    private static boolean seDesvanece(ItemStack s) {
+        //#if MC >= 26.1
+        //$$ return net.minecraft.world.item.enchantment.EnchantmentHelper.has(s, net.minecraft.world.item.enchantment.EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP);
+        //#else
+        return net.minecraft.world.item.enchantment.EnchantmentHelper.hasVanishingCurse(s);
+        //#endif
+    }
+
     /** La experiencia que iba a soltar: también a la tumba. Devuelve cuánta se queda afuera (0 si la guardó). */
     public static int experiencia(ServerPlayer p, int xp) {
-        BlockPos pos = RECIENTE.remove(p.getUUID());
+        BlockPos pos = RECIENTE.get(p.getUUID());
         if (pos == null || xp <= 0) {
             return xp;
         }
@@ -192,6 +209,6 @@ public final class Tumba {
     }
 
     public static void salio(UUID u) {
-        FOTO.remove(u);
+        RECIENTE.remove(u);
     }
 }

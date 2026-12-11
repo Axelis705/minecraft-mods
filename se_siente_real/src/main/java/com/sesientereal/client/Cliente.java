@@ -44,7 +44,7 @@ public final class Cliente {
     //$$ @SubscribeEvent
     //$$ public static void capas(EntityRenderersEvent.AddLayers e) {
     //$$     for (net.minecraft.world.entity.player.PlayerModelType t : e.getModelTypes()) {
-    //$$         var r = e.getPlayerRenderer(t);
+    //$$         net.minecraft.client.renderer.entity.player.AvatarRenderer<net.minecraft.client.player.AbstractClientPlayer> r = e.getPlayerRenderer(t);
     //$$         if (r != null) {
     //$$             r.addLayer(new CapaNieve(r));
     //$$         }
