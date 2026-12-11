@@ -1,0 +1,6 @@
+{
+  "parent": "calendario:block/calendario_base",
+  "textures": {
+    "hoja": "calendario:block/hoja_10"
+  }
+}

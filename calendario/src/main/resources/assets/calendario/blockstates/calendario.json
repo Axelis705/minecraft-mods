@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "facing=north,mes=1": {
+      "model": "calendario:block/calendario_1"
+    },
+    "facing=north,mes=2": {
+      "model": "calendario:block/calendario_2"
+    },
+    "facing=north,mes=3": {
+      "model": "calendario:block/calendario_3"
+    },
+    "facing=north,mes=4": {
+      "model": "calendario:block/calendario_4"
+    },
+    "facing=north,mes=5": {
+      "model": "calendario:block/calendario_5"
+    },
+    "facing=north,mes=6": {
+      "model": "calendario:block/calendario_6"
+    },
+    "facing=north,mes=7": {
+      "model": "calendario:block/calendario_7"
+    },
+    "facing=north,mes=8": {
+      "model": "calendario:block/calendario_8"
+    },
+    "facing=north,mes=9": {
+      "model": "calendario:block/calendario_9"
+    },
+    "facing=north,mes=10": {
+      "model": "calendario:block/calendario_10"
+    },
+    "facing=north,mes=11": {
+      "model": "calendario:block/calendario_11"
+    },
+    "facing=north,mes=12": {
+      "model": "calendario:block/calendario_12"
+    },
+    "facing=east,mes=1": {
+      "model": "calendario:block/calendario_1",
+      "y": 90
+    },
+    "facing=east,mes=2": {
+      "model": "calendario:block/calendario_2",
+      "y": 90
+    },
+    "facing=east,mes=3": {
+      "model": "calendario:block/calendario_3",
+      "y": 90
+    },
+    "facing=east,mes=4": {
+      "model": "calendario:block/calendario_4",
+      "y": 90
+    },
+    "facing=east,mes=5": {
+      "model": "calendario:block/calendario_5",
+      "y": 90
+    },
+    "facing=east,mes=6": {
+      "model": "calendario:block/calendario_6",
+      "y": 90
+    },
+    "facing=east,mes=7": {
+      "model": "calendario:block/calendario_7",
+      "y": 90
+    },
+    "facing=east,mes=8": {
+      "model": "calendario:block/calendario_8",
+      "y": 90
+    },
+    "facing=east,mes=9": {
+      "model": "calendario:block/calendario_9",
+      "y": 90
+    },
+    "facing=east,mes=10": {
+      "model": "calendario:block/calendario_10",
+      "y": 90
+    },
+    "facing=east,mes=11": {
+      "model": "calendario:block/calendario_11",
+      "y": 90
+    },
+    "facing=east,mes=12": {
+      "model": "calendario:block/calendario_12",
+      "y": 90
+    },
+    "facing=south,mes=1": {
+      "model": "calendario:block/calendario_1",
+      "y": 180
+    },
+    "facing=south,mes=2": {
+      "model": "calendario:block/calendario_2",
+      "y": 180
+    },
+    "facing=south,mes=3": {
+      "model": "calendario:block/calendario_3",
+      "y": 180
+    },
+    "facing=south,mes=4": {
+      "model": "calendario:block/calendario_4",
+      "y": 180
+    },
+    "facing=south,mes=5": {
+      "model": "calendario:block/calendario_5",
+      "y": 180
+    },
+    "facing=south,mes=6": {
+      "model": "calendario:block/calendario_6",
+      "y": 180
+    },
+    "facing=south,mes=7": {
+      "model": "calendario:block/calendario_7",
+      "y": 180
+    },
+    "facing=south,mes=8": {
+      "model": "calendario:block/calendario_8",
+      "y": 180
+    },
+    "facing=south,mes=9": {
+      "model": "calendario:block/calendario_9",
+      "y": 180
+    },
+    "facing=south,mes=10": {
+      "model": "calendario:block/calendario_10",
+      "y": 180
+    },
+    "facing=south,mes=11": {
+      "model": "calendario:block/calendario_11",
+      "y": 180
+    },
+    "facing=south,mes=12": {
+      "model": "calendario:block/calendario_12",
+      "y": 180
+    },
+    "facing=west,mes=1": {
+      "model": "calendario:block/calendario_1",
+      "y": 270
+    },
+    "facing=west,mes=2": {
+      "model": "calendario:block/calendario_2",
+      "y": 270
+    },
+    "facing=west,mes=3": {
+      "model": "calendario:block/calendario_3",
+      "y": 270
+    },
+    "facing=west,mes=4": {
+      "model": "calendario:block/calendario_4",
+      "y": 270
+    },
+    "facing=west,mes=5": {
+      "model": "calendario:block/calendario_5",
+      "y": 270
+    },
+    "facing=west,mes=6": {
+      "model": "calendario:block/calendario_6",
+      "y": 270
+    },
+    "facing=west,mes=7": {
+      "model": "calendario:block/calendario_7",
+      "y": 270
+    },
+    "facing=west,mes=8": {
+      "model": "calendario:block/calendario_8",
+      "y": 270
+    },
+    "facing=west,mes=9": {
+      "model": "calendario:block/calendario_9",
+      "y": 270
+    },
+    "facing=west,mes=10": {
+      "model": "calendario:block/calendario_10",
+      "y": 270
+    },
+    "facing=west,mes=11": {
+      "model": "calendario:block/calendario_11",
+      "y": 270
+    },
+    "facing=west,mes=12": {
+      "model": "calendario:block/calendario_12",
+      "y": 270
+    }
+  }
+}

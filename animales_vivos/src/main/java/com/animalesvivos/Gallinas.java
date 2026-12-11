@@ -78,6 +78,11 @@ public final class Gallinas {
             if (ahora % 5 == 0) {
                 Plat.walkTo(g, p, 1.5);
             }
+            // si no encuentra camino, se lanza aleteando hacia ti
+            if (ahora % 12 == 0 && g.onGround() && g.getNavigation().isDone()) {
+                double dx = p.getX() - g.getX(), dz = p.getZ() - g.getZ(), n = Math.max(0.01, Math.hypot(dx, dz));
+                g.setDeltaMovement(dx / n * 0.35, 0.32, dz / n * 0.35);
+            }
         } else if (ahora >= e.siguiente) {
             picar(g, p);
             e.picotazos++;

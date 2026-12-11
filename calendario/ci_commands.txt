@@ -1,0 +1,11 @@
+calendario prueba
+#wait PRUEBA_CALENDARIO fin 30
+#expect PRUEBA_CALENDARIO fechas ok
+#expect PRUEBA_CALENDARIO datos_guardar ok
+#expect PRUEBA_CALENDARIO red_datos ok
+#expect PRUEBA_CALENDARIO elegir_cumple ok
+#expect PRUEBA_CALENDARIO bloque_mes ok
+#expect PRUEBA_CALENDARIO bloque_se_cae ok
+#expect PRUEBA_CALENDARIO fiesta_cohetes ok
+#expect PRUEBA_CALENDARIO fiesta_regalos ok
+#expect PRUEBA_CALENDARIO fiesta_una_vez ok

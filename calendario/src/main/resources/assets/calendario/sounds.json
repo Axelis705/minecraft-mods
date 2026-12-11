@@ -1,0 +1,16 @@
+{
+  "cumple": {
+    "subtitle": "subtitles.calendario.cumple",
+    "sounds": [
+      "calendario:cumple"
+    ]
+  },
+  "pagina": {
+    "subtitle": "subtitles.calendario.pagina",
+    "sounds": [
+      "calendario:pagina0",
+      "calendario:pagina1",
+      "calendario:pagina2"
+    ]
+  }
+}
