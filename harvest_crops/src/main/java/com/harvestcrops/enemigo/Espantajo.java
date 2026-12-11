@@ -28,6 +28,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -64,7 +65,7 @@ import java.util.function.Predicate;
  *     <li><b>Calabaza gigante</b> (fase 3): la levanta sobre su cabeza y la avienta: un círculo enorme.</li>
  * </ul>
  * Al entrar a la fase 2 (y otra vez en la 3) planta <b>señuelos</b>: espantapájaros de paja que sueltan cuervitos y, mientras vivan,
- * lo protegen (recibe la mitad del daño; se ve un hilo de luz de cada uno hasta él). Como todos los de la granja: solo le hacen daño
+ * lo protegen (recibe la mitad del daño; un hilo de luz va de cada uno hasta él: lo dibuja {@code SenueloRenderer}). Como todos los de la granja: solo le hacen daño
  * los que juegan limpio, trae más vida con más gente en la zona y se mete a la tierra si se acaba la oleada.
  */
 public class Espantajo extends Jefe implements Enemigo {
@@ -234,9 +235,14 @@ public class Espantajo extends Jefe implements Enemigo {
         return !(src.getEntity() instanceof Enemigo);
     }
 
+    /** /kill, el vacío y los comandos de prueba: siempre cuentan (aunque esté dormido o bajo tierra). */
+    private static boolean siempre(DamageSource src) {
+        return src != null && (src.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || src.is(DamageTypes.GENERIC_KILL));
+    }
+
     /** Bajo tierra (no se ve): no recibe daño (salvo /kill). */
     private boolean protegido(DamageSource src) {
-        return isInvisible() && !src.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
+        return isInvisible() && !siempre(src);
     }
 
     //#if MC >= 1.21.2
@@ -268,7 +274,7 @@ public class Espantajo extends Jefe implements Enemigo {
     /** (Lo llama el Core al recibir daño) los señuelos lo protegen, aturdido recibe más, y si absorbe, cuenta cuánto le pegan. */
     @Override
     public float alRecibirDano(DamageSource src, float amount) {
-        if (src != null && src.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+        if (siempre(src)) {
             return amount; // /kill y las pruebas: sin escudo, aunque esté dormido
         }
         amount = super.alRecibirDano(src, amount);
@@ -384,9 +390,6 @@ public class Espantajo extends Jefe implements Enemigo {
             return;
         }
         vivos = contarSenuelos();
-        if (vivos > 0 && tickCount % 4 == 0) {
-            lazos();
-        }
         if (isInvisible() && ataqueActual() != BAJO_TIERRA) {
             setInvisible(false); // por si lo cortó otra cosa (cambio de fase)
         }
@@ -402,7 +405,12 @@ public class Espantajo extends Jefe implements Enemigo {
                 Fx.shakeNear(this, 24, 0.5F, 12);
             }
         }
+        if (onGround() && enElAire) {
+            enElAire = false;
+            aterriza();
+        }
         if (dormido() || entrando() || ataqueActual() != null) {
+            impulsoEn = -1;
             return;
         }
         LivingEntity t = getTarget();
@@ -418,10 +426,6 @@ public class Espantajo extends Jefe implements Enemigo {
         }
         // a brincos (tiene un solo palo)
         if (onGround()) {
-            if (enElAire) {
-                enElAire = false;
-                aterriza();
-            }
             if (impulsoEn < 0 && --brincoEn <= 0 && destinoBrinco(t, g) != null) {
                 playAction("brinco");
                 impulsoEn = 3;
@@ -431,6 +435,12 @@ public class Espantajo extends Jefe implements Enemigo {
             impulsoEn = -1;
             brincar(destinoBrinco(t, g));
         }
+    }
+
+    /** No empieza un ataque en el aire ni a punto de brincar (espera a caer). */
+    @Override
+    protected Ataque elegir(double d) {
+        return !onGround() || impulsoEn > 0 ? null : super.elegir(d);
     }
 
     /** Hacia dónde brinca: hacia su objetivo (hasta tenerlo cerca); si no hay o se fue lejos de la granja, de vuelta al centro. */
@@ -547,27 +557,6 @@ public class Espantajo extends Jefe implements Enemigo {
     /** Cuántos señuelos le quedan (servidor). */
     public int senuelosVivos() {
         return vivos;
-    }
-
-    /** Un hilo de luz de cada señuelo hasta él (así se sabe qué lo protege y dónde están). */
-    private void lazos() {
-        if (!(level() instanceof ServerLevel sl)) {
-            return;
-        }
-        String part = fase() >= 2 ? "minecraft:glow" : "minecraft:small_flame";
-        Vec3 a = position().add(0, 2.4, 0);
-        for (UUID id : senuelos) {
-            Entity e = sl.getEntity(id);
-            if (e == null) {
-                continue;
-            }
-            Vec3 b = e.position().add(0, 1.9, 0);
-            int n = Math.max(2, (int) (a.distanceTo(b) / 1.3));
-            int desde = (tickCount / 4) % 2;
-            for (int i = 1 + desde; i < n; i += 2) {
-                Combate.particulas(sl, part, b.add(a.subtract(b).scale(i / (double) n)), 1, 0.02, 0.02, 0.02, 0);
-            }
-        }
     }
 
     /** Le pegaron con señuelos vivos: el golpe rebota (la mitad). */
@@ -774,7 +763,7 @@ public class Espantajo extends Jefe implements Enemigo {
             }
         } else if (k == 56) {
             if (donde != null && libre(donde)) {
-                moveTo(donde.x, donde.y, donde.z, getYRot(), 0);
+                this.moveTo(donde.x, donde.y, donde.z, getYRot(), 0);
                 if (t != null) {
                     float giro = Combate.giro(position(), t.position());
                     setYRot(giro);

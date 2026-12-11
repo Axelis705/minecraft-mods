@@ -7,6 +7,9 @@ import com.harvestcrops.HarvestCrops;
 import com.harvestcrops.granja.Granja;
 import com.harvestcrops.oleada.Oleadas;
 import com.harvestcrops.registry.ModSounds;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -31,6 +34,8 @@ import java.util.UUID;
  */
 public class Senuelo extends Plaga {
     private static final String M = HarvestCrops.MODID;
+    /** El número de entidad de su jefe (para que el cliente dibuje el hilo de luz hasta él). */
+    private static final EntityDataAccessor<Integer> JEFE_ID = SynchedEntityData.defineId(Senuelo.class, EntityDataSerializers.INT);
     private UUID jefe;
     private int escupirEn = 100, salirEn = -1;
 
@@ -49,8 +54,28 @@ public class Senuelo extends Plaga {
         this.goalSelector.addGoal(1, new LookAtPlayerGoal(this, Player.class, 32F));
     }
 
+    //#if MC >= 1.20.5
+    //$$ @Override
+    //$$ protected void defineSynchedData(SynchedEntityData.Builder b) {
+    //$$     super.defineSynchedData(b);
+    //$$     b.define(JEFE_ID, 0);
+    //$$ }
+    //#else
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(JEFE_ID, 0);
+    }
+    //#endif
+
+    /** El número de entidad de su jefe (0 = ninguno). */
+    public int jefeId() {
+        return this.entityData.get(JEFE_ID);
+    }
+
     /** (Servidor) De qué jefe es. */
     void deJefe(Espantajo e) {
+        this.entityData.set(JEFE_ID, e.getId());
         this.jefe = e.getUUID();
         this.escupirEn = 60 + getRandom().nextInt(60);
     }
