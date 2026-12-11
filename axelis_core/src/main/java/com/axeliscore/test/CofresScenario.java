@@ -111,7 +111,8 @@ final class CofresScenario {
             t.cmd(m + "container.10 with iron_ingot 9");
             t.cmd(m + "container.11 with wheat 20");
             t.cmd(m + "container.12 with diamond_pickaxe 1");
-            t.cmd(m + "container.13 with redstone 15");
+            // el espacio 13 se queda vacío: ahí cae el mouse de verdad en las pruebas y su ayuda taparía las fotos
+            t.cmd(m + "container.16 with redstone 15");
             t.cmd(m + "container.14 with dirt 11");
             t.cmd(m + "container.15 with bread 4");
             t.cmd(m + "hotbar.0 with cobblestone 5");
@@ -153,14 +154,14 @@ final class CofresScenario {
             CofresCliente.candado(10);
             mc().player.closeContainer();
         });
-        t.add("cofres: inventario", 800, () -> mc().setScreen(new InventoryScreen(mc().player)));
+        t.add("cofres: inventario", 800, () -> com.axeliscore.plat.client.Screens.open(new InventoryScreen(mc().player)));
         t.photo("45_inventario", 500, () -> t.check(CofresCliente.botones().size() == 2, "el inventario lleva sus 2 botones (" + CofresCliente.botones().size() + ")"));
         t.photo("46_ayuda_cercanos", 500, () -> sobre("cercanos"));
         t.add("cofres: cercanos", 0, () -> {
             sobre(null);
             CofresCliente.pulsar("cercanos", false);
         });
-        t.waitFor("lo que llevo se reparte en los cofres cercanos", 6000, () -> mio(10).isEmpty() && mio(11).isEmpty() && mio(13).isEmpty() && mio(15).isEmpty());
+        t.waitFor("lo que llevo se reparte en los cofres cercanos", 6000, () -> mio(10).isEmpty() && mio(11).isEmpty() && mio(16).isEmpty() && mio(15).isEmpty());
         t.add("cofres: lo que se queda", 0, () -> {
             t.check(mio(12).is(Items.DIAMOND_PICKAXE), "el pico sigue conmigo");
             t.check(mio(14).is(Items.DIRT) && mio(14).getCount() == 11, "la tierra se queda: ningún cofre cercano tiene");

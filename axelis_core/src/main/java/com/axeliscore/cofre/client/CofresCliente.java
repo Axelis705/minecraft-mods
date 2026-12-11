@@ -175,7 +175,7 @@ public final class CofresCliente {
                 if (coincide(sl.getItem(), busca)) {
                     marco(g, sl.x - 1, sl.y - 1, 18, 0xFFECBE46);
                 } else {
-                    g.fill(sl.x, sl.y, sl.x + 16, sl.y + 16, 0xB4141414);
+                    g.fill(sl.x, sl.y, sl.x + 16, sl.y + 16, 0x96141414);
                 }
             }
             g.pop();
