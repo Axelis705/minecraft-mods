@@ -1,0 +1,400 @@
+  net.minecraft.client.main.Main
+    REASON: classloading
+  net.minecraft.client.sounds.SoundEngine
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.client.sounds.SoundManager
+    REASON: classloading
+  net.minecraft.server.packs.resources.SimplePreparableReloadListener
+    REASON: classloading
+  net.minecraft.server.packs.resources.SimpleReloadInstance
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.util.thread.ReentrantBlockableEventLoop
+    REASON: classloading
+[18:58:54] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[18:58:54] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[18:58:54] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[18:58:54] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[18:58:54] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[18:58:54] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[18:58:54] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[18:58:54] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[18:58:54] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[18:58:54] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[18:58:54] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[18:58:54] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[18:58:56] [Worker-Main-1/INFO] [co.ax.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[18:58:56] [Worker-Main-1/INFO] [co.ax.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[18:58:56] [Worker-Main-1/INFO] [minecraft/AdvancementTree]: Loaded 1866 advancements
+[18:58:57] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 26.3
+[18:58:57] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[18:58:57] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[18:58:57] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[18:58:57] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[18:58:57] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[18:58:57] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[18:58:58] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 48 chunks for player spawn...
+[18:58:58] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[18:58:58] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 18%
+[18:58:58] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 23%
+[18:58:59] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 1493 ms
+[18:58:59] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:e393cd01] logged in with entity id 1 at (5.5, -60.0, -9.5)
+[18:58:59] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev joined the game
+[18:58:59] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 6, from 10
+[18:58:59] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 5, from 0
+[18:58:59] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 2 advancements
+[18:58:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=181
+[18:58:59] [Render thread/WARN] [minecraft/ShaderManager]: Requested post effect does not exist: minecraft:end_of_frame
+[18:58:59] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[18:59:00] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[18:59:00] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[18:59:00] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[18:59:00] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[18:59:00] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[18:59:00] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[18:59:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[18:59:01] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[18:59:01] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[18:59:01] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[18:59:01] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[18:59:01] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[18:59:01] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[18:59:01] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[18:59:01] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[18:59:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The difficulty has been set to Peaceful
+[18:59:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set minecraft:overworld to time marker minecraft:noon
+[18:59:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 70 entities
+[18:59:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No items were found on player Dev
+[18:59:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Incorrect argument for command
+[18:59:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: gamerule keepInventory true<--[HERE]
+[18:59:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, 41.500000
+[18:59:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev has made the advancement [Stone Age]
+[18:59:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Cobblestone]
+[18:59:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Cobblestone]
+[18:59:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev has made the advancement [Isn't It Iron Pick?]
+[18:59:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Iron Pickaxe]
+[18:59:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No blocks were filled
+[18:59:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 0, -60, 38
+[18:59:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 0, -59, 38
+[18:59:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 1, -60, 38
+[18:59:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 1, -59, 38
+[18:59:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Stone Age]
+[18:59:09] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 21 advancements
+[18:59:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Isn't It Iron Pick?]
+[18:59:09] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 27 advancements
+[18:59:12] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la mano se rellena con la piedra del inventario
+[18:59:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Air]
+[18:59:13] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: quitar una pila completa no rellena la mano
+[18:59:13] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Iron Pickaxe]
+[18:59:14] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: avisa que el pico está por romperse
+[18:59:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto vida_60_aviso_herramienta
+[18:59:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al romperse el pico llega el otro del inventario
+[18:59:16] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Torch]
+[18:59:16] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Torch]
+[18:59:18] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: moverlo a otro espacio no rellena la mano
+[18:59:18] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Air]
+[18:59:19] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la puerta de al lado se abre también
+[18:59:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, 42.500000
+[18:59:19] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto vida_65_puertas_dobles
+[18:59:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 0, -60, 40
+[18:59:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, 41.500000
+[18:59:21] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se sienta en la escalera
+[18:59:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto vida_68_sentado
+[18:59:22] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 0, -60, 40
+[18:59:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 50 block(s)
+[18:59:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 4 block(s)
+[18:59:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 5.500000, -60.000000, 42.500000
+[18:59:26] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: con el tronco puesto las hojas se quedan (49)
+[18:59:26] [Server thread/INFO] [co.ax.AxelisCore/]: AXCORE_ROMPER primer bloque roto (mods que escuchan: 1)
+[18:59:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto vida_69_hojas_cayendo
+[18:59:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: las hojas se deshacen en segundos
+[18:59:28] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 24 entities
+[18:59:28] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Removed 17 item(s) from player Dev
+[18:59:28] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, 42.500000
+[18:59:29] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, -61, 40
+[18:59:29] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, -60, 40
+[18:59:29] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 3.500000, -60.000000, 42.500000
+[18:59:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el trigo se cosecha y queda resembrado
+[18:59:31] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto vida_70_cosechado
+[18:59:31] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, -60, 40
+[18:59:31] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, -61, 40
+[18:59:31] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 2 entities
+[18:59:31] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No items were found on player Dev
+[18:59:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, -60, 40
+[18:59:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 3.500000, -60.000000, 42.500000
+[18:59:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: de la losa doble queda media
+[18:59:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto vida_73_media_losa
+[18:59:34] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, -60, 40
+[18:59:34] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed Oak Slab
+[18:59:34] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 3.500000, -60.000000, 42.500000
+[18:59:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: mirando la mitad de abajo de la losa doble, queda la de arriba
+[18:59:35] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, -60, 40
+[18:59:35] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed Oak Slab
+[18:59:35] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No items were found on player Dev
+[18:59:35] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Armor Stand
+[18:59:35] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 3.500000, -60.000000, 43.500000
+[18:59:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto vida_74_soporte_saludando
+[18:59:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el soporte cambia de pose con cada clic (3)
+[18:59:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto vida_75_soporte_brazos_arriba
+[18:59:39] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No items were found on player Dev
+[18:59:41] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST nota: pose con clic de verdad = SI
+[18:59:41] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed Armor Stand
+[18:59:41] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, -60, 40
+[18:59:41] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, -60, 41
+[18:59:41] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 6, -60, 40
+[18:59:41] [Server thread/ERROR] [minecraft/BlockAttachedEntity]: Block-attached entity at invalid position: null
+[18:59:41] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Item Frame
+[18:59:41] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No items were found on player Dev
+[18:59:41] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 4.500000, -60.000000, 43.500000
+[18:59:43] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el clic en el letrero de un cofre abre el cofre
+[18:59:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev has made the advancement [Diamonds!]
+[18:59:43] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Diamond]
+[18:59:43] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Diamonds!]
+[18:59:43] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 39 advancements
+[18:59:45] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el marco vacío recibe su objeto como siempre
+[18:59:45] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el clic en el marco de un barril abre el barril (2)
+[18:59:45] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: y el objeto del marco no se gira (0)
+[18:59:45] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed Item Frame
+[18:59:45] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No entity was found
+[18:59:45] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, -60, 41
+[18:59:45] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, -60, 40
+[18:59:45] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 6, -60, 40
+[18:59:45] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No items were found on player Dev
+[18:59:46] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, -61, 40
+[18:59:46] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, -60, 40
+[18:59:47] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: caer sobre el cultivo no lo estropea
+[18:59:47] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, -60, 40
+[18:59:47] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, -61, 40
+[18:59:47] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No entity was found
+[18:59:47] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, -60, 40
+[18:59:47] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 3, -60, 40 with [Diamond]
+[18:59:47] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 3, -60, 40 with [Golden Apple]
+[18:59:47] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 3, -60, 40 with [Ender Pearl]
+[18:59:47] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 3, -60, 40 with [Netherite Ingot]
+[18:59:47] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No items were found on player Dev
+[18:59:47] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dropped 1 [Purple Shulker Box] from loot table minecraft:blocks/purple_shulker_box
+[18:59:48] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 55 advancements
+[18:59:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la caja de shulker trae lo que se le guardó
+[18:59:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se dibuja lo que guarda la shulker
+[18:59:51] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto vida_76_ver_la_shulker
+[18:59:51] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 3, -60, 40
+[18:59:51] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Removed 1 item(s) from player Dev
+[18:59:52] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev has made the advancement [Best Friends Forever]
+[18:59:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Best Friends Forever]
+[18:59:52] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 61 advancements
+[18:59:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el golpe a mi mascota no pasa (1)
+[18:59:54] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed Wolf
+[18:59:54] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Wolf was killed
+[18:59:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: cada encantamiento lleva debajo qué hace (5)
+[18:59:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: una herramienta dice cuántos usos le quedan
+[18:59:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: con la ayuda avanzada no se repite
+[18:59:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la comida dice cuánto llena
+[18:59:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: un bloque cualquiera no dice nada de más
+[18:59:54] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Compass]
+[18:59:54] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Clock]
+[18:59:54] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 62 advancements
+[18:59:55] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: con brújula y reloj se ven las coordenadas y la hora
+[18:59:56] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto vida_66_brujula_y_reloj
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[18:59:56] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Air]
+[18:59:56] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 63 advancements
+[18:59:57] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: avisa cuando el inventario se llena (1)
+[18:59:58] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto vida_67_inventario_lleno
+[18:59:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Removed 36 item(s) from player Dev
+[18:59:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 2 block(s)
+[18:59:58] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Iron Pickaxe]
+[18:59:59] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, 41.500000
+[18:59:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto vida_61_vista_normal
+[19:00:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la vista se acerca (1.0)
+[19:00:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto vida_62_vista_acercada
+[19:00:02] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la vista vuelve a lo normal (0.0)
+[19:00:03] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto vida_63_ajustes
+[19:00:04] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto vida_63_ajustes_comodidades
+[19:00:05] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Incorrect argument for command
+[19:00:05] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: gamerule keepInventory false<--[HERE]
+[19:00:05] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Diamond]
+[19:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev was killed
+[19:00:06] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed Dev
+[19:00:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] You died at 0, -60, 41 (Overworld)
+[19:00:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was killed
+[19:00:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your stuff waits there: it lasts an hour, doesn't burn and glows.
+[19:00:09] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al morir avisa dónde fue (1)
+[19:00:09] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: lo que solté al morir queda a salvo (2)
+[19:00:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto vida_64_donde_moriste
+[19:00:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No items were found on player Dev
+[19:00:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Incorrect argument for command
+[19:00:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: gamerule keepInventory false<--[HERE]
+[19:00:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set Dev's game mode to Creative Mode
+[19:00:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[19:00:11] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set Dev's game mode to Survival Mode
+[19:00:11] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The difficulty did not change; it is already set to Peaceful
+[19:00:11] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set minecraft:overworld to time marker minecraft:noon
+[19:00:11] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 17 entities
+[19:00:11] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No items were found on player Dev
+[19:00:11] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, 41.500000
+[19:00:11] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No blocks were filled
+[19:00:11] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at -1, -60, 38
+[19:00:11] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 2, -60, 38
+[19:00:11] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 1, -60, 38
+[19:00:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[19:00:13] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at -1, -60, 38 with [Cobblestone]
+[19:00:13] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at -1, -60, 38 with [Iron Ingot]
+[19:00:13] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 1, -60, 38 with [Oak Planks]
+[19:00:13] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 2, -60, 38 with [Diamond]
+[19:00:13] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Iron Plate]
+[19:00:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto placas_50_cofres_normales
+[19:00:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el cofre sencillo queda de hierro
+[19:00:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el cofre doble queda de hierro y pide dos placas
+[19:00:16] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Gold Plate]
+[19:00:18] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: una sola placa no alcanza para un cofre doble
+[19:00:18] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Netherite Plate]
+[19:00:19] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el sencillo queda de netherita y devuelve la placa de hierro
+[19:00:19] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el cofre lleva en el frente lo que más guarda (piedra)
+[19:00:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Removed 1 item(s) from player Dev
+[19:00:20] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto placas_51_cofres_reforzados
+[19:00:21] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto placas_52_tapas_abiertas
+[19:00:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se abre el cofre de netherita
+[19:00:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el cofre de netherita tiene 8 filas y se ven 6 (8, 6, 0)
+[19:00:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: conserva lo que guardaba
+[19:00:23] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto placas_53_netherita_abierto
+[19:00:23] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la vista baja dos filas
+[19:00:24] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto placas_54_netherita_recorrido
+[19:00:25] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: ordenar junta todo al principio del cofre
+[19:00:26] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se abre el cofre doble de hierro
+[19:00:26] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el doble de hierro tiene 8 filas (8)
+[19:00:26] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la primera mitad conserva lo suyo
+[19:00:27] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto placas_55_doble_abierto
+[19:00:27] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at -1, -60, 38
+[19:00:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: suelta la piedra que guardaba
+[19:00:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: suelta el cofre
+[19:00:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: suelta la placa de netherita
+[19:00:28] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 2 block(s)
+[19:00:28] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 28 entities
+[19:00:28] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No items were found on player Dev
+[19:00:28] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set Dev's game mode to Creative Mode
+[19:00:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[19:00:29] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set Dev's game mode to Survival Mode
+[19:00:29] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: The difficulty did not change; it is already set to Peaceful
+[19:00:29] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set minecraft:overworld to time marker minecraft:noon
+[19:00:29] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 13 entities
+[19:00:29] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No items were found on player Dev
+[19:00:29] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, 41.500000
+[19:00:29] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: No blocks were filled
+[19:00:29] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 0, -60, 38
+[19:00:29] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 2, -60, 38
+[19:00:29] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at -2, -60, 38
+[19:00:29] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 0, -60, 38 with [Cobblestone]
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 0, -60, 38 with [Torch]
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 0, -60, 38 with [Cobblestone]
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 0, -60, 38 with [Oak Planks]
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 0, -60, 38 with [Iron Ingot]
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 0, -60, 38 with [Cobblestone]
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 0, -60, 38 with [Diamond]
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 0, -60, 38 with [Iron Ingot]
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at 2, -60, 38 with [Wheat]
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at -2, -60, 38 with [Redstone Dust]
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) at -2, -60, 38 with [Bread]
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Cobblestone]
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev has made the advancement [Acquire Hardware]
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Iron Ingot]
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Wheat]
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Diamond Pickaxe]
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Redstone Dust]
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Dirt]
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Bread]
+[19:00:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Cobblestone]
+[19:00:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Acquire Hardware]
+[19:00:32] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 103 advancements
+[19:00:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se abre el cofre
+[19:00:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el cofre lleva sus 5 botones (5)
+[19:00:34] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto cofres_40_cofre_revuelto
+[19:00:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto cofres_41_ayuda_ordenar
+[19:00:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el cofre empieza con 127 objetos (127)
+[19:00:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el cofre queda ordenado
+[19:00:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: ordenar no crea ni pierde nada (127)
+[19:00:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto cofres_42_cofre_ordenado
+[19:00:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la piedra se guarda
+[19:00:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el espacio 10 quedó bloqueado
+[19:00:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el hierro del espacio bloqueado no se fue
+[19:00:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la barra de abajo no se toca
+[19:00:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el pico se queda (las herramientas no se guardan solas)
+[19:00:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto cofres_43_guardado_con_candado
+[19:00:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: buscar encuentra el hierro
+[19:00:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: buscar no confunde la piedra
+[19:00:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: buscar por mod con @
+[19:00:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto cofres_44_buscar
+[19:00:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el inventario lleva sus 2 botones (2)
+[19:00:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto cofres_45_inventario
+[19:00:41] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto cofres_46_ayuda_cercanos
+[19:00:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: lo que llevo se reparte en los cofres cercanos
+[19:00:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el pico sigue conmigo
+[19:00:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la tierra se queda: ningún cofre cercano tiene
+[19:00:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la barra de abajo sigue igual
+[19:00:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto cofres_47_cofres_cercanos
+[19:00:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se abre el cofre otra vez
+[19:00:43] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el hierro llegó a este cofre (200)
+[19:00:43] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 114 advancements
+[19:00:43] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el cofre queda vacío
+[19:00:43] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el inventario queda ordenado
+[19:00:43] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: ordenar el inventario no mueve la barra
+[19:00:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto cofres_48_sacado_y_ordenado
+[19:00:44] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 3 block(s)
+[19:00:44] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 18 entities
+[19:00:44] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Removed 217 item(s) from player Dev
+[19:00:44] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set Dev's game mode to Creative Mode
+[19:00:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[19:00:45] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=31 fallos=0
+[19:00:45] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[19:00:45] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[19:00:45] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[19:00:45] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Disconnected
+[19:00:45] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev left the game
+[19:00:45] [Server thread/INFO] [minecraft/ServerCommonPacketListenerImpl]: Stopping singleplayer server as player logged out
+[19:00:45] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[19:00:45] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[19:00:45] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[19:00:45] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1797015394607.json
+
+BUILD SUCCESSFUL in 4m 15s
+4 actionable tasks: 1 executed, 3 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html
