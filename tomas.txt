@@ -1,0 +1,4 @@
+E-01_nace 480 cuadros a 60 fps 5.5M
+E-03_paseo 510 cuadros a 60 fps 46M
+E-11_susto 360 cuadros a 60 fps 25M
+E-12_baile 420 cuadros a 60 fps 27M

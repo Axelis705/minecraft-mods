@@ -1,0 +1,4 @@
+85	spiritlings:sounds/k/impact_bell_heavy_2.ogg	0.960	1.500	0.50	-58.63	4.50	false	LINEAR	5.40	-58.60	3.40	90.0	24.0	hostile
+85	minecraft:sounds/block/amethyst/shimmer.ogg	0.200	1.200	0.50	-58.63	4.50	false	LINEAR	5.40	-58.60	3.40	90.0	16.0	hostile
+85	minecraft:sounds/random/click_stereo.ogg	0.250	1.800	0.00	0.00	0.00	true	NONE	5.40	-58.60	3.40	90.0	16.0	master
+213	minecraft:sounds/block/campfire/crackle3.ogg	0.596	1.172	0.50	-59.50	4.50	false	LINEAR	5.40	-58.60	3.40	90.0	16.0	block

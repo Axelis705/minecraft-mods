@@ -1,0 +1,16 @@
+51	minecraft:sounds/step/grass2.ogg	0.150	1.000	-0.19	-60.00	2.09	false	LINEAR	-2.84	-58.10	3.84	-128.2	16.0	player
+75	minecraft:sounds/step/grass6.ogg	0.150	1.000	-1.28	-60.00	3.40	false	LINEAR	-3.69	-58.11	5.15	-128.5	16.0	player
+75	minecraft:sounds/block/campfire/crackle4.ogg	1.356	1.107	0.50	-59.50	4.50	false	LINEAR	-3.69	-58.11	5.15	-128.5	21.7	block
+99	minecraft:sounds/step/grass5.ogg	0.150	1.000	-1.51	-60.00	5.08	false	LINEAR	-4.68	-58.11	6.71	-127.2	16.0	player
+120	minecraft:sounds/step/grass6.ogg	0.150	1.000	-1.50	-60.00	6.59	false	LINEAR	-4.92	-58.10	8.28	-124.9	16.0	player
+141	minecraft:sounds/mob/allay/idle_without_item4.ogg	0.175	1.300	-1.50	-58.63	7.88	false	LINEAR	-4.87	-58.10	9.87	-124.7	16.0	hostile
+144	minecraft:sounds/step/grass2.ogg	0.150	1.000	-1.50	-60.00	8.32	false	LINEAR	-4.86	-58.10	10.09	-124.8	16.0	player
+162	minecraft:sounds/block/campfire/crackle4.ogg	0.846	0.819	0.50	-59.50	4.50	false	LINEAR	-4.80	-58.10	11.43	-125.3	16.0	block
+168	minecraft:sounds/step/grass6.ogg	0.150	1.000	-1.50	-60.00	10.05	false	LINEAR	-4.79	-58.10	11.88	-125.4	16.0	player
+189	minecraft:sounds/step/grass4.ogg	0.150	1.000	-1.50	-60.00	11.56	false	LINEAR	-4.76	-58.10	13.41	-125.7	16.0	player
+213	minecraft:sounds/step/grass4.ogg	0.150	1.000	-1.50	-60.00	13.29	false	LINEAR	-4.74	-58.09	15.15	-125.9	16.0	player
+237	minecraft:sounds/step/grass5.ogg	0.150	1.000	-1.50	-60.00	15.01	false	LINEAR	-4.73	-58.09	16.88	-126.1	16.0	player
+261	minecraft:sounds/step/grass6.ogg	0.150	1.000	-1.21	-60.00	16.66	false	LINEAR	-4.71	-58.10	18.61	-126.2	16.0	player
+282	minecraft:sounds/step/grass4.ogg	0.150	1.000	-0.51	-60.00	17.94	false	LINEAR	-4.29	-58.11	19.99	-125.6	16.0	player
+306	minecraft:sounds/step/grass5.ogg	0.150	1.000	-0.48	-60.00	19.66	false	LINEAR	-3.67	-58.11	21.52	-126.0	16.0	player
+330	minecraft:sounds/step/grass2.ogg	0.150	1.000	0.19	-60.00	21.17	false	LINEAR	-3.48	-58.11	23.19	-126.5	16.0	player
