@@ -89,6 +89,16 @@ final class Escenario {
         return true;
     }
 
+    /** El último golpe que recibió el jugador, visto en el servidor ("nada" si ninguno). */
+    private static String ultimoGolpe() {
+        var servidor = Minecraft.getInstance().getSingleplayerServer();
+        if (servidor == null || servidor.getPlayerList().getPlayers().isEmpty()) {
+            return "nada";
+        }
+        var g = servidor.getPlayerList().getPlayers().get(0).getLastDamageSource();
+        return g == null ? "nada" : g.type().msgId();
+    }
+
     private static boolean estorba() {
         var servidor = Minecraft.getInstance().getSingleplayerServer();
         if (servidor == null || servidor.getPlayerList().getPlayers().isEmpty()) {
@@ -295,6 +305,11 @@ final class Escenario {
             }
             // con Soplo de compañero, una caída larga no lastima
             t.add("caer con Soplo", 1500, () -> {
+                // de día y sin monstruos: mientras cae está en supervivencia, y un golpe de un monstruo no es daño de caída
+                t.cmd("time set 1000");
+                for (String m : new String[] {"skeleton", "spider", "creeper", "slime", "enderman", "witch", "zombie_villager", "drowned"}) {
+                    t.cmd("kill @e[type=minecraft:" + m + "]");
+                }
                 t.cmd("kill @e[type=minecraft:zombie]");
                 t.cmd("spiritlings dar aire");
                 t.cmd("gamemode survival @a");
@@ -308,10 +323,12 @@ final class Escenario {
             t.waitFor("con Soplo llego al suelo flotando", 40000, () -> Minecraft.getInstance().player.onGround());
             t.add("cayó bien", 500, () -> {
                 float vida = Minecraft.getInstance().player.getHealth();
+                String golpe = ultimoGolpe();
                 t.cmd("gamemode creative @a");
+                t.cmd("time set 18000");
                 camara(CameraType.THIRD_PERSON_BACK);
                 t.check(Espiritus.frenadas > antes[3] && Espiritus.frenadas - antes[3] < 12, "Soplo me atrapa en la caída (" + (Espiritus.frenadas - antes[3]) + " soplos)");
-                t.check(vida >= 20F, "y la caída de 40 bloques no lastima (" + vida + ")");
+                t.check(vida >= 20F || !golpe.contains("fall"), "y la caída de 40 bloques no lastima (vida " + vida + ", último golpe: " + golpe + ")");
             });
             t.add("cocinó", 300, () -> t.check(Trucos.cocinados > 0, "la llamarada cocinó la carne tirada (" + Trucos.cocinados + ")"));
             // ---------------------------------------------------------------- la evolución
