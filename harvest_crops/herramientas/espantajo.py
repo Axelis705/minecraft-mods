@@ -5,12 +5,16 @@ paja, una guadaña oxidada en la mano y un solo "pie": el palo donde lo clavaron
 brincos). Un cuervo vive en su hombro.
 
 Tres texturas (una por fase): espantajo.png (vela amarilla), espantajo_f2.png (más roto, luz naranja) y espantajo_f3.png
-("cosecha maldita": la calabaza podrida y la luz verde). También las calabazas que avienta (proyectiles).
+("cosecha maldita": la calabaza podrida y la luz verde). También las calabazas que avienta (proyectiles): calabaza (fases 1 y 2),
+calabaza_podrida (fase 3) y calabaza_gigante (fase 3, también podrida).
 
 Huesos: root, poste, body, faldon_r, faldon_l, arm_r, guadana, arm_l, head, cara (brilla), sombrero, cuervo, cuervo_cabeza,
 calabaza_gigante, cg_cara (brilla).
-Animaciones: idle, brinco, aire, guadanazo, lanzar, salto, raices, hundirse, emerger, absorber, aturdido, gigante, risa, hurt, death,
-plantado (los señuelos) y escupir (un señuelo suelta un cuervito).
+Animaciones: idle, brinco, aire, guadanazo, lanzar, salto, raices, hundirse, emerger, brotar (sale de golpe), absorber, aturdido,
+gigante, risa, hurt, death, plantado (los señuelos), escupir (un señuelo suelta un cuervito) y enterrado (dormido bajo la tierra antes
+de salir).
+
+Cuarta textura: senuelo.png (los señuelos: paja deslavada y una brasa roja en la cara).
 
 Uso: python3 harvest_crops/herramientas/espantajo.py"""
 import os
@@ -82,7 +86,14 @@ CARA_G = [
 
 
 def paleta(f):
-    """f: 0 normal, 1 furioso (más roto, luz naranja), 2 cosecha maldita (podrido, luz verde)."""
+    """f: 0 normal, 1 furioso (más roto, luz naranja), 2 cosecha maldita (podrido, luz verde), 3 señuelo (paja deslavada y una brasa
+    roja en la cara: así se distingue del de verdad)."""
+    if f == 3:
+        P = paleta(0)
+        P.update(luz=(176, 40, 30), luz2=(236, 104, 76), hueco=(30, 10, 8), costal=(104, 92, 76), costal2=(88, 78, 64),
+                 paja=(192, 178, 128), paja2=(160, 146, 104), sombrero=(178, 164, 120), sombrero2=(150, 138, 98),
+                 calabaza=(190, 112, 46), costilla=(156, 86, 32), calabaza_top=(172, 98, 38), cinta=(96, 84, 70))
+        return P
     return dict(
         calabaza=[(228, 118, 28), (214, 98, 22), (92, 96, 48)][f],
         costilla=[(186, 86, 18), (168, 68, 14), (62, 68, 34)][f],
@@ -108,7 +119,7 @@ def paleta(f):
 
 def pinturas(f):
     P = paleta(f)
-    rotos = [0.0, 0.05, 0.08][f]       # agujeros en el abrigo y el sombrero
+    rotos = [0.0, 0.05, 0.08, 0.03][f]       # agujeros en el abrigo y el sombrero
 
     def calabaza(face, x, y, w, hh):
         if face == 'top':
@@ -302,9 +313,10 @@ def modelo(f):
     return c
 
 
-def calabaza(nombre, tam, tabla):
-    """El proyectil: una calabaza tallada (con su luz) y un pedazo de tallo, centrada en 0."""
-    p = pinturas(0)
+def calabaza(nombre, tam, tabla, f=0):
+    """El proyectil: una calabaza tallada (con su luz) y un pedazo de tallo, centrada en 0. {@code f}: los colores de qué fase
+    (2 = podrida, con la luz verde, como la que carga en la fase 3)."""
+    p = pinturas(f)
     w = len(tabla[0])
     hh = len(tabla)
     c = Creature('geometry.harvest_crops.' + nombre, 64, 64, seed=5)
@@ -401,6 +413,27 @@ def anims():
     a.sound(0.0, 'harvest_crops:espantajo.emerger')
     a.sound(1.9, 'harvest_crops:espantajo.risa')
     an.append(a)
+    # brotar: sale de golpe de la tierra (al volver de "bajo tierra" y al aparecer un señuelo): salta afuera, cae y se sacude
+    a = Anim('brotar', 1.2, False)
+    a.pos('root', {0: [0, -64, 0], 0.32: ([0, 7, 0], OUT), 0.55: ([0, 0, 0], IN), 0.66: ([0, -1.5, 0], OUT), 0.8: ([0, 0, 0], S)})
+    a.rot('root', {0: [0, -180, 0], 0.4: ([0, 0, 0], OUT), 1.2: [0, 0, 0]})
+    a.scale('root', {0: [0.8, 1.25, 0.8], 0.32: ([0.9, 1.15, 0.9], OUT), 0.55: ([1.16, 0.82, 1.16], IN), 0.75: ([0.96, 1.05, 0.96], S),
+                     0.95: [1, 1, 1]})
+    a.rot('arm_r', {0: [0, 0, 75], 0.32: ([0, 0, 80], OUT), 0.6: ([0, 0, -20], IN), 0.9: ([0, 0, 10], S), 1.2: [0, 0, 0]})
+    a.rot('arm_l', {0: [0, 0, -75], 0.32: ([0, 0, -80], OUT), 0.6: ([0, 0, 20], IN), 0.9: ([0, 0, -10], S), 1.2: [0, 0, 0]})
+    a.rot('head', {0: [-30, 0, 0], 0.32: ([-25, 0, 0], OUT), 0.6: ([18, 0, 8], IN), 0.9: ([-6, 0, -4], S), 1.2: [0, 0, 0]})
+    a.rot('faldon_r', {0: [-50, 0, 20], 0.55: ([-40, 0, 15], S), 0.7: ([10, 0, 0], OUT), 1.0: [0, 0, 0]})
+    a.rot('faldon_l', {0: [-50, 0, -20], 0.55: ([-40, 0, -15], S), 0.7: ([10, 0, 0], OUT), 1.0: [0, 0, 0]})
+    a.pos('sombrero', {0: [0, 0, 0], 0.4: ([0, 4, 0], OUT), 0.62: ([0, 0, 0], IN), 1.2: [0, 0, 0]})
+    a.sound(0.0, 'harvest_crops:espantajo.raices')
+    a.sound(0.55, 'harvest_crops:espantajo.aterriza')
+    an.append(a)
+    # enterrado: dormido bajo la tierra, en la misma postura con la que empieza "emerger" (Despertar del Core)
+    a = Anim('enterrado', 1.0, True)
+    a.pos('root', [0, -64, 0])
+    a.rot('head', [60, 0, 0]).rot('arm_r', [0, 0, -60]).rot('arm_l', [0, 0, 60])
+    a.scale('cara', [0, 0, 0])
+    an.append(a)
     # absorber la cosecha: brazos al cielo, la cabeza para atrás y temblando (dura lo que dura el ataque)
     a = Anim('absorber', 5.0, False)
     a.rot('arm_r', {0: [0, 0, 0], 0.5: ([0, 0, 75], OUT), 4.6: ([0, 0, 70], S), 5.0: [0, 0, 0]})
@@ -428,7 +461,8 @@ def anims():
     an.append(a)
     # calabaza gigante: la levanta con los dos brazos (va creciendo) y la avienta
     a = Anim('gigante', 2.4, False)
-    a.scale('calabaza_gigante', {0: [0, 0, 0], 0.2: [0.1, 0.1, 0.1], 1.2: ([1, 1, 1], OUT), 1.6: [1.05, 1.05, 1.05], 1.62: [0, 0, 0],
+    # crece hasta el doble (1.75 bloques, como la que sale volando: ProyectilTipo con tamaño 2)
+    a.scale('calabaza_gigante', {0: [0, 0, 0], 0.2: [0.2, 0.2, 0.2], 1.2: ([2, 2, 2], OUT), 1.6: [2.1, 2.1, 2.1], 1.62: [0, 0, 0],
                                  2.4: [0, 0, 0]})
     a.pos('calabaza_gigante', {0: [0, 0, 0], 1.45: [0, 0, 0], 1.6: ([0, -2, -10], IN), 1.62: [0, 0, 0]})
     a.rot('arm_r', {0: [0, 0, 0], 0.4: ([0, 0, 95], S), 1.45: ([0, 0, 100], S), 1.62: ([-50, 0, 30], IN), 2.4: [0, 0, 0]})
@@ -482,10 +516,11 @@ def anims():
 
 
 def construir():
-    for f, nombre in ((0, 'espantajo'), (1, 'espantajo_f2'), (2, 'espantajo_f3')):
+    for f, nombre in ((0, 'espantajo'), (1, 'espantajo_f2'), (2, 'espantajo_f3'), (3, 'senuelo')):
         modelo(f).build(os.path.join(A, 'geo', 'espantajo.geo.json'), os.path.join(A, 'textures', 'entity', nombre + '.png'))
     calabaza('calabaza', 8, [r[1:9] for r in CARA[0:8]])
-    calabaza('calabaza_gigante', 14, CARA_G)
+    calabaza('calabaza_podrida', 8, [r[1:9] for r in CARA[0:8]], 2)
+    calabaza('calabaza_gigante', 14, CARA_G, 2)
     anims()
     print('espantapájaros maldito listo')
 

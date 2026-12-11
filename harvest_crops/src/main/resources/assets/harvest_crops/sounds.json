@@ -422,5 +422,142 @@
    "harvest_crops:vendedor/voz_2"
   ],
   "subtitle": "harvest_crops.subtitle.vendedor"
+ },
+ "musica.espantajo_1": {
+  "sounds": [
+   {
+    "name": "harvest_crops:musica/espantajo_1",
+    "stream": true
+   }
+  ]
+ },
+ "musica.espantajo_2": {
+  "sounds": [
+   {
+    "name": "harvest_crops:musica/espantajo_2",
+    "stream": true
+   }
+  ]
+ },
+ "musica.espantajo_3": {
+  "sounds": [
+   {
+    "name": "harvest_crops:musica/espantajo_3",
+    "stream": true
+   }
+  ]
+ },
+ "espantajo.brinco": {
+  "sounds": [
+   "harvest_crops:espantajo/brinco_1",
+   "harvest_crops:espantajo/brinco_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.espantajo_brinco"
+ },
+ "espantajo.aterriza": {
+  "sounds": [
+   "harvest_crops:espantajo/aterriza_1",
+   "harvest_crops:espantajo/aterriza_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.espantajo_aterriza"
+ },
+ "espantajo.guadana": {
+  "sounds": [
+   "harvest_crops:espantajo/guadana_1",
+   "harvest_crops:espantajo/guadana_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.espantajo_guadana"
+ },
+ "espantajo.lanzar": {
+  "sounds": [
+   "harvest_crops:espantajo/lanzar_1",
+   "harvest_crops:espantajo/lanzar_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.espantajo_lanzar"
+ },
+ "espantajo.calabaza": {
+  "sounds": [
+   "harvest_crops:espantajo/calabaza_1",
+   "harvest_crops:espantajo/calabaza_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.espantajo_calabaza"
+ },
+ "espantajo.raices": {
+  "sounds": [
+   "harvest_crops:espantajo/raices_1",
+   "harvest_crops:espantajo/raices_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.espantajo_raices"
+ },
+ "espantajo.hundirse": {
+  "sounds": [
+   "harvest_crops:espantajo/hundirse"
+  ],
+  "subtitle": "harvest_crops.subtitle.espantajo_hundirse"
+ },
+ "espantajo.emerger": {
+  "sounds": [
+   "harvest_crops:espantajo/emerger"
+  ],
+  "subtitle": "harvest_crops.subtitle.espantajo_emerger"
+ },
+ "espantajo.absorber": {
+  "sounds": [
+   "harvest_crops:espantajo/absorber"
+  ],
+  "subtitle": "harvest_crops.subtitle.espantajo_absorber"
+ },
+ "espantajo.aturdido": {
+  "sounds": [
+   "harvest_crops:espantajo/aturdido"
+  ],
+  "subtitle": "harvest_crops.subtitle.espantajo_aturdido"
+ },
+ "espantajo.muere": {
+  "sounds": [
+   "harvest_crops:espantajo/muere"
+  ],
+  "subtitle": "harvest_crops.subtitle.espantajo_muere"
+ },
+ "espantajo.paja": {
+  "sounds": [
+   "harvest_crops:espantajo/paja_1",
+   "harvest_crops:espantajo/paja_2"
+  ],
+  "subtitle": "harvest_crops.subtitle.espantajo_paja"
+ },
+ "espantajo.risa": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.witch.celebrate",
+    "type": "event",
+    "pitch": 0.58,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:entity.witch.celebrate",
+    "type": "event",
+    "pitch": 0.52,
+    "volume": 1.0
+   }
+  ],
+  "subtitle": "harvest_crops.subtitle.espantajo_risa"
+ },
+ "rey.ventarron": {
+  "sounds": [
+   {
+    "name": "minecraft:entity.ender_dragon.flap",
+    "type": "event",
+    "pitch": 0.75,
+    "volume": 1.0
+   },
+   {
+    "name": "minecraft:entity.ender_dragon.flap",
+    "type": "event",
+    "pitch": 0.68,
+    "volume": 1.0
+   }
+  ],
+  "subtitle": "harvest_crops.subtitle.rey_ventarron"
  }
 }

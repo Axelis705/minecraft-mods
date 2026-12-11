@@ -35,7 +35,15 @@ public final class ModSounds {
     /** La camioneta y "???" (herramientas/sonidos.py). */
     public static final String[] OTROS = {"camioneta.motor", "camioneta.reversa", "camioneta.claxon", "camioneta.toldo", "vendedor.voz"};
 
+    /** Los del Espantapájaros Maldito y el ventarrón del Rey (herramientas/sonidos_jefes.py). */
+    public static final String[] JEFES = {"espantajo.brinco", "espantajo.aterriza", "espantajo.guadana", "espantajo.lanzar", "espantajo.calabaza",
+            "espantajo.raices", "espantajo.hundirse", "espantajo.emerger", "espantajo.absorber", "espantajo.aturdido", "espantajo.muere",
+            "espantajo.paja", "espantajo.risa", "rey.ventarron"};
+
     static {
+        for (String a : JEFES) {
+            s(a);
+        }
         for (String a : ARMAS) {
             s("arma." + a);
         }

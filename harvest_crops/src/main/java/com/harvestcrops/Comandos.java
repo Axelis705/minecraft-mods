@@ -191,6 +191,19 @@ public final class Comandos {
                         .executes(c -> jefe(c.getSource(), -1))
                         .then(Commands.argument("quieto_mirando", IntegerArgumentType.integer(0, 359))
                                 .executes(c -> jefe(c.getSource(), IntegerArgumentType.getInteger(c, "quieto_mirando")))))
+                // el Espantapájaros Maldito (pruebas): dormido en el centro, despierto, o quieto (sin IA) mirando hacia esos grados (fotos)
+                .then(Commands.literal("espantajo").requires(Plat::isOp)
+                        .executes(c -> espantajo(c.getSource(), "dormido", 0))
+                        .then(Commands.literal("despierto").executes(c -> espantajo(c.getSource(), "despierto", 0)))
+                        .then(Commands.literal("quieto").then(Commands.argument("mirando", IntegerArgumentType.integer(0, 359))
+                                .executes(c -> espantajo(c.getSource(), "quieto", IntegerArgumentType.getInteger(c, "mirando")))))
+                        .then(Commands.literal("pose").then(Commands.argument("clip", StringArgumentType.word())
+                                .executes(c -> pose(c.getSource(), StringArgumentType.getString(c, "clip"))))))
+                // el jefe más cercano hace ese ataque ya / pasa a esa fase (pruebas)
+                .then(Commands.literal("ataque").requires(Plat::isOp).then(Commands.argument("id", StringArgumentType.word())
+                        .executes(c -> ataque(c.getSource(), StringArgumentType.getString(c, "id")))))
+                .then(Commands.literal("fase").requires(Plat::isOp).then(Commands.argument("n", IntegerArgumentType.integer(0, 2))
+                        .executes(c -> fase(c.getSource(), IntegerArgumentType.getInteger(c, "n")))))
                 .then(Commands.literal("dinero").requires(Plat::isOp)
                         .then(Commands.argument("cuanto", IntegerArgumentType.integer(-1000000, 1000000))
                                 .executes(c -> dinero(c.getSource().getPlayerOrException(), IntegerArgumentType.getInteger(c, "cuanto")))
@@ -286,6 +299,77 @@ public final class Comandos {
             HarvestCrops.LOGGER.info("HARVEST_JEFE rey_cuervo llega a {}", g.pos);
             return 1;
         });
+    }
+
+    /** El Espantapájaros Maldito en la granja más cercana ({@code modo}: "dormido", "despierto" o "quieto"). */
+    private static int espantajo(CommandSourceStack src, String modo, int mirando) {
+        return conGranja(src, (l, g) -> {
+            if (g.estado != Granja.Estado.OLEADA) {
+                g.estado = Granja.Estado.OLEADA;
+                g.cultivosInicio = g.cultivos.size();
+                g.ticksOleada = 0;
+            }
+            com.harvestcrops.enemigo.Espantajo e = Oleadas.espantajo(l, g);
+            if (e == null) {
+                return 0;
+            }
+            if (!modo.equals("dormido")) {
+                e.despierto();
+            }
+            if (modo.equals("quieto")) {
+                e.setNoAi(true);
+                e.setYRot(mirando);
+                e.setYHeadRot(mirando);
+                e.setYBodyRot(mirando);
+            }
+            return 1;
+        });
+    }
+
+    /** El jefe del Core más cercano (Rey Cuervo o Espantapájaros), o null. */
+    private static com.axeliscore.combat.Jefe jefeCerca(CommandSourceStack src) {
+        net.minecraft.world.phys.Vec3 c = src.getPosition();
+        var lista = new ArrayList<>(src.getLevel().getEntitiesOfClass(com.axeliscore.combat.Jefe.class, new net.minecraft.world.phys.AABB(c.x - 64,
+                c.y - 64, c.z - 64, c.x + 64, c.y + 64, c.z + 64), e -> e.isAlive()));
+        lista.sort(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(c)));
+        return lista.isEmpty() ? null : lista.get(0);
+    }
+
+    /** El Espantapájaros más cercano hace esa animación (para las fotos). */
+    private static int pose(CommandSourceStack src, String clip) {
+        if (!(jefeCerca(src) instanceof com.harvestcrops.enemigo.Espantajo e)) {
+            return 0;
+        }
+        e.playAction(clip);
+        HarvestCrops.LOGGER.info("HARVEST_PRUEBA pose {}", clip);
+        return 1;
+    }
+
+    private static int ataque(CommandSourceStack src, String id) {
+        com.axeliscore.combat.Jefe j = jefeCerca(src);
+        if (j == null) {
+            return 0;
+        }
+        com.axeliscore.combat.Ataque a = j instanceof com.harvestcrops.enemigo.Espantajo e ? e.ataquePrueba(id)
+                : j instanceof com.harvestcrops.enemigo.ReyCuervo r ? r.ataquePrueba(id) : j.buscarAtaque(id);
+        if (a == null) {
+            src.sendFailure(Component.literal("?: " + id));
+            return 0;
+        }
+        net.minecraft.world.entity.LivingEntity t = j.getTarget() != null ? j.getTarget() : src.getLevel().getNearestPlayer(j, 64);
+        j.empezar(a, t);
+        HarvestCrops.LOGGER.info("HARVEST_PRUEBA ataque {}", id);
+        return 1;
+    }
+
+    private static int fase(CommandSourceStack src, int n) {
+        com.axeliscore.combat.Jefe j = jefeCerca(src);
+        if (j == null) {
+            return 0;
+        }
+        j.forzarFase(n);
+        HarvestCrops.LOGGER.info("HARVEST_PRUEBA fase {}", n);
+        return 1;
     }
 
     private static int dinero(ServerPlayer p, int n) {

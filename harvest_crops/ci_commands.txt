@@ -25,6 +25,19 @@ harvest_crops matar
 #expect HARVEST_FIN ganada=true oleada=5
 harvest_crops estado
 #expect estado=RESUMEN oleada=6
+harvest_crops oleada 10
+#expect HARVEST_OLEADA empieza 10
+#pausa 5
+#expect HARVEST_JEFE espantajo llega
+harvest_crops estado
+#expect estado=OLEADA oleada=10
+harvest_crops matar
+#expect HARVEST_PRUEBA matados
+#expect HARVEST_JEFE espantajo derrotado
+#pausa 3
+#expect HARVEST_FIN ganada=true oleada=10
+harvest_crops estado
+#expect estado=RESUMEN oleada=1
 harvest_crops oleada 3
 #pausa 2
 harvest_crops comerse_todo
