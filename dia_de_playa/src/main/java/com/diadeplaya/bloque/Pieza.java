@@ -8,6 +8,7 @@ import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.BlockGetter;
@@ -36,6 +37,10 @@ public abstract class Pieza extends UseBlock {
     @Override
     protected BlockState onNeighbor(BlockState st, Direction dir, BlockState neighbor, BlockGetter level, BlockPos pos, BlockPos neighborPos) {
         if (dir == Direction.DOWN && level instanceof LevelReader lr && !canSurvive(st, lr, pos)) {
+            return Blocks.AIR.defaultBlockState();
+        }
+        // le llega el agua (una ola, un balde, un río): se deshace
+        if (neighbor.getFluidState().is(FluidTags.WATER)) {
             return Blocks.AIR.defaultBlockState();
         }
         return st;

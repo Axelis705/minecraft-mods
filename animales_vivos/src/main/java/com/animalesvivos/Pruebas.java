@@ -75,6 +75,8 @@ public final class Pruebas {
                 }
             }
         }
+        // fuera los animales que aparecieron solos (en 1.20.1 la prueba corre con spawn-animals=true)
+        level.getEntitiesOfClass(Mob.class, new net.minecraft.world.phys.AABB(b).inflate(40, 10, 40)).forEach(Mob::discard);
         ServerPlayer f = JugadorPrueba.de(level);
         f.moveTo(b.getX() + 0.5, b.getY(), b.getZ() + 0.5, 0, 0);
         // 1) tres pollitos adoptados lejos: vienen hacia el jugador, en fila
