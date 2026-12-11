@@ -145,7 +145,7 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
                     0.25F * brillo * late);
             // gira cada vez más rápido
             float giro = o * 9F + 14F * Math.max(0, o - Ritual.OFRENDA_LLEGA) * Ritual.entre(o, Ritual.OFRENDA_LLEGA, Ritual.OFRENDA_ROMPE);
-            float esc = 0.85F + 0.15F * tiembla + 0.05F * MathHelper.sin(o * 0.8F) * brillo;
+            float esc = 1.15F + 0.15F * tiembla + 0.06F * MathHelper.sin(o * 0.8F) * brillo;
             ms.pushPose();
             ms.translate(x, y, z);
             ms.mulPose(Vector3f.YP.rotationDegrees(giro));
@@ -169,18 +169,21 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
         }
     }
 
-    /** Chispas doradas que va dejando el tótem. */
+    /** Chispas del tótem que va dejando al volar (no pegadas a la cámara: de cerca se ven enormes). */
     private void particulasOfrenda(AltarTile a, World w, float o) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.isPaused() || o >= Ritual.OFRENDA_ROMPE) {
             return;
         }
         Random r = w.random;
-        if (r.nextFloat() < 0.5F) {
-            Vector3d p = posTotem(a, o);
-            double x = a.getBlockPos().getX() + 0.5 + p.x, y = a.getBlockPos().getY() + p.y, z = a.getBlockPos().getZ() + 0.5 + p.z;
-            w.addParticle(r.nextInt(3) == 0 ? ParticleTypes.TOTEM_OF_UNDYING : ParticleTypes.END_ROD, x + (r.nextDouble() - 0.5) * 0.4,
-                    y + (r.nextDouble() - 0.5) * 0.4, z + (r.nextDouble() - 0.5) * 0.4, 0, 0.02, 0);
+        Vector3d p = posTotem(a, o);
+        double x = a.getBlockPos().getX() + 0.5 + p.x, y = a.getBlockPos().getY() + p.y, z = a.getBlockPos().getZ() + 0.5 + p.z;
+        if (mc.gameRenderer.getMainCamera().getPosition().distanceToSqr(x, y, z) < 2.5 * 2.5) {
+            return;
+        }
+        if (r.nextFloat() < 0.35F) {
+            w.addParticle(ParticleTypes.TOTEM_OF_UNDYING, x + (r.nextDouble() - 0.5) * 0.4, y + (r.nextDouble() - 0.5) * 0.4, z + (r.nextDouble() - 0.5) * 0.4,
+                    0, 0.01, 0);
         }
     }
 
@@ -444,12 +447,12 @@ public class AltarRenderer extends TileEntityRenderer<AltarTile> {
             // brilla como una estrella: así se ve aunque esté muy arriba
             IVertexBuilder halo = Pincel.luz(buf, Pincel.HALO);
             float late = 0.75F + 0.25F * MathHelper.sin(t * 0.4F);
-            float tamHalo = (cae <= 0 ? 5.0F : 3.6F) * late;
+            float tamHalo = (3.6F + 0.18F * y) * late;
             Pincel.cartel(ms, halo, cam, 0, y, 0, tamHalo, t * 2F, 0.25F * late, 0.65F * late, 1.0F * late);
             ms.pushPose();
             ms.translate(0, y, 0);
             ms.mulPose(Vector3f.YP.rotationDegrees(t * 18F));
-            Reliquia3D.dibujar(ms, buf, cam, t * 2, 1.05F, 1.3F);
+            Reliquia3D.dibujar(ms, buf, cam, t * 2, 1.05F + 0.035F * y, 1.3F);
             ms.popPose();
             return;
         }
