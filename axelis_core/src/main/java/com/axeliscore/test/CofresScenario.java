@@ -65,8 +65,18 @@ final class CofresScenario {
         return n;
     }
 
+    /** Quita los avisos de logros y recetas de la esquina (tapan los botones en las fotos). */
+    private static void sinAvisos() {
+        //#if MC >= 1.21.2
+        //$$ mc().getToastManager().clear();
+        //#else
+        mc().getToasts().clear();
+        //#endif
+    }
+
     /** Pone el mouse de mentira encima de un botón (o lo quita con null). */
     private static void sobre(String que) {
+        sinAvisos();
         CofresCliente.raton = null;
         Screen s = com.axeliscore.plat.client.Screens.current();
         if (que == null || !(s instanceof AbstractContainerScreen<?> acs)) {
@@ -120,7 +130,10 @@ final class CofresScenario {
         t.add("cofres: abrir", 0, () -> abrir(0));
         t.waitFor("se abre el cofre", 8000, () -> com.axeliscore.plat.client.Screens.current() instanceof AbstractContainerScreen<?>
                 && !(com.axeliscore.plat.client.Screens.current() instanceof InventoryScreen));
-        t.photo("40_cofre_revuelto", 700, () -> t.check(CofresCliente.botones().size() == 5, "el cofre lleva sus 5 botones (" + CofresCliente.botones().size() + ")"));
+        t.photo("40_cofre_revuelto", 700, () -> {
+            sinAvisos();
+            t.check(CofresCliente.botones().size() == 5, "el cofre lleva sus 5 botones (" + CofresCliente.botones().size() + ")");
+        });
         t.photo("41_ayuda_ordenar", 500, () -> sobre("ordenar"));
         t.add("cofres: ordenar", 0, () -> {
             sobre(null);
@@ -129,7 +142,10 @@ final class CofresScenario {
         });
         t.waitFor("el cofre queda ordenado", 6000, () -> casilla(0).is(Items.COBBLESTONE) && casilla(0).getCount() == 64
                 && casilla(1).is(Items.COBBLESTONE) && casilla(1).getCount() == 26 && ocupadas(0, 27) == 6 && ocupadas(0, 6) == 6);
-        t.photo("42_cofre_ordenado", 500, () -> t.check(total(0, 27) == 127, "ordenar no crea ni pierde nada (" + total(0, 27) + ")"));
+        t.photo("42_cofre_ordenado", 500, () -> {
+            sinAvisos();
+            t.check(total(0, 27) == 127, "ordenar no crea ni pierde nada (" + total(0, 27) + ")");
+        });
         // guardar lo que el cofre ya tiene: el hierro está en un espacio bloqueado y se queda
         t.add("cofres: candado y guardar", 0, () -> {
             CofresCliente.candado(10);
@@ -137,12 +153,14 @@ final class CofresScenario {
         });
         t.waitFor("la piedra se guarda", 6000, () -> mio(9).isEmpty() && total(0, 27) == 127 + 64);
         t.photo("43_guardado_con_candado", 600, () -> {
+            sinAvisos();
             t.check(CofresCliente.bloqueado(10), "el espacio 10 quedó bloqueado");
             t.check(mio(10).is(Items.IRON_INGOT) && mio(10).getCount() == 9, "el hierro del espacio bloqueado no se fue");
             t.check(mio(0).is(Items.COBBLESTONE) && mio(0).getCount() == 5, "la barra de abajo no se toca");
             t.check(mio(12).is(Items.DIAMOND_PICKAXE), "el pico se queda (las herramientas no se guardan solas)");
         });
         t.photo("44_buscar", 600, () -> {
+            sinAvisos();
             CofresCliente.buscar("iron");
             t.check(CofresCliente.coincide(new ItemStack(Items.IRON_INGOT), CofresCliente.limpio("IRON")), "buscar encuentra el hierro");
             t.check(!CofresCliente.coincide(new ItemStack(Items.COBBLESTONE), CofresCliente.limpio("iron")), "buscar no confunde la piedra");
@@ -155,7 +173,10 @@ final class CofresScenario {
             mc().player.closeContainer();
         });
         t.add("cofres: inventario", 800, () -> com.axeliscore.plat.client.Screens.open(new InventoryScreen(mc().player)));
-        t.photo("45_inventario", 500, () -> t.check(CofresCliente.botones().size() == 2, "el inventario lleva sus 2 botones (" + CofresCliente.botones().size() + ")"));
+        t.photo("45_inventario", 500, () -> {
+            sinAvisos();
+            t.check(CofresCliente.botones().size() == 2, "el inventario lleva sus 2 botones (" + CofresCliente.botones().size() + ")");
+        });
         t.photo("46_ayuda_cercanos", 500, () -> sobre("cercanos"));
         t.add("cofres: cercanos", 0, () -> {
             sobre(null);
@@ -183,7 +204,10 @@ final class CofresScenario {
         t.add("cofres: ordenar inventario", 0, () -> CofresCliente.pulsar("ordenar_inv", false));
         // en el orden del juego la tierra va antes que la piedra; al sacar, la piedra de la barra se completó (5 + 59)
         t.waitFor("el inventario queda ordenado", 6000, () -> mio(9).is(Items.DIRT) && mio(10).is(Items.COBBLESTONE) && mio(10).getCount() == 64);
-        t.photo("48_sacado_y_ordenado", 500, () -> t.check(mio(0).is(Items.COBBLESTONE) && mio(0).getCount() == 64, "ordenar el inventario no mueve la barra"));
+        t.photo("48_sacado_y_ordenado", 500, () -> {
+            sinAvisos();
+            t.check(mio(0).is(Items.COBBLESTONE) && mio(0).getCount() == 64, "ordenar el inventario no mueve la barra");
+        });
         t.add("cofres: limpiar", 800, () -> {
             mc().player.closeContainer();
             t.cmd("fill -3 -60 37 3 -58 39 air");
