@@ -202,6 +202,8 @@ final class VidaScenario {
         t.add("vida: un soporte", 1200, () -> {
             t.cmd("setblock 3 -60 40 air");
             t.cmd("kill @e[type=item]");
+            // (la mano vacía: pudo recoger la losa que soltó la prueba de antes)
+            t.cmd("clear @a");
             t.cmd("summon minecraft:armor_stand 3.5 -60 40.5 {Rotation:[0f,0f]}");
             t.cmd("tp @a 3.5 -60 43.5 180 5");
         });
