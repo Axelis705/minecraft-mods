@@ -1,0 +1,24 @@
+{
+  "picotazo": {
+    "subtitle": "subtitles.animales_vivos.picotazo",
+    "sounds": [
+      "animales_vivos:picotazo"
+    ]
+  },
+  "sacudida": {
+    "subtitle": "subtitles.animales_vivos.sacudida",
+    "sounds": [
+      "animales_vivos:sacudida"
+    ]
+  },
+  "cacareo": {
+    "subtitle": "subtitles.animales_vivos.cacareo",
+    "sounds": [
+      {
+        "name": "minecraft:entity.chicken.hurt",
+        "type": "event",
+        "pitch": 1.25
+      }
+    ]
+  }
+}

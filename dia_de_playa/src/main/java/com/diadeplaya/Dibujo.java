@@ -53,6 +53,11 @@ public final class Dibujo {
     private Dibujo() {
     }
 
+    /** ¿Esa entidad es un tramo de raya en la arena? */
+    static boolean esRaya(Entity e) {
+        return com.diadeplaya.plat.Tipos.etiquetas(e).contains(TAG);
+    }
+
     /** ¿Ese clic derecho es para dibujar? (palo en la mano principal, en la cara de arriba de la arena). */
     public static boolean esDibujo(net.minecraft.world.entity.player.Player p, BlockPos pos, Direction cara) {
         return Config.dibujos && p.getMainHandItem().is(Items.STICK) && cara == Direction.UP && Arena.es(p.level().getBlockState(pos))
@@ -119,7 +124,7 @@ public final class Dibujo {
         }
         AABB pie = new AABB(ahora.x - 0.4, aire.getY() - 0.1, ahora.z - 0.4, ahora.x + 0.4, aire.getY() + 0.2, ahora.z + 0.4);
         boolean algo = false;
-        for (Display.BlockDisplay e : level.getEntitiesOfClass(Display.BlockDisplay.class, pie, x -> x.getTags().contains(TAG))) {
+        for (Display.BlockDisplay e : level.getEntitiesOfClass(Display.BlockDisplay.class, pie, Dibujo::esRaya)) {
             if (level.getRandom().nextFloat() < 0.75F) {
                 e.discard();
                 algo = true;
@@ -172,7 +177,7 @@ public final class Dibujo {
 
     /** Un tramo recto de a hasta b sobre la arena del bloque b. */
     static void tramo(ServerLevel level, Vec3 a, Vec3 c, BlockPos b) {
-        if (level.getEntitiesOfClass(Display.BlockDisplay.class, new AABB(b.above()), e -> e.getTags().contains(TAG)).size() >= MAX_POR_BLOQUE) {
+        if (level.getEntitiesOfClass(Display.BlockDisplay.class, new AABB(b.above()), Dibujo::esRaya).size() >= MAX_POR_BLOQUE) {
             return;
         }
         double dx = c.x - a.x, dz = c.z - a.z;
@@ -200,7 +205,7 @@ public final class Dibujo {
     /** Agachado con el palo: alisar la arena (borra lo dibujado en ese bloque y los de al lado). */
     public static void alisar(ServerLevel level, BlockPos pos) {
         AABB zona = new AABB(pos.above()).inflate(1.0, 0.2, 1.0);
-        List<Display.BlockDisplay> l = level.getEntitiesOfClass(Display.BlockDisplay.class, zona, e -> e.getTags().contains(TAG));
+        List<Display.BlockDisplay> l = level.getEntitiesOfClass(Display.BlockDisplay.class, zona, Dibujo::esRaya);
         l.forEach(Entity::discard);
         level.playSound(null, pos.above(), Registro.RASCAR.get(), SoundSource.PLAYERS, 0.6F, 0.6F);
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SAND.defaultBlockState()), pos.getX() + 0.5, pos.getY() + 1.02,
@@ -209,7 +214,7 @@ public final class Dibujo {
 
     /** Lo que borra solo: arena quitada, el agua, la lluvia y los pasos. */
     static void borrarSolos(ServerLevel level) {
-        List<? extends Display.BlockDisplay> todos = level.getEntities(com.diadeplaya.plat.Tipos.BLOCK_DISPLAY, e -> e.getTags().contains(TAG));
+        List<? extends Display.BlockDisplay> todos = level.getEntities(com.diadeplaya.plat.Tipos.BLOCK_DISPLAY, Dibujo::esRaya);
         java.util.Set<BlockPos> vistos = new java.util.HashSet<>();
         for (Display.BlockDisplay e : todos) {
             BlockPos aire = BlockPos.containing(e.getX(), e.getY() + 0.1, e.getZ());
@@ -235,6 +240,6 @@ public final class Dibujo {
 
     /** Cuántas rayas hay alrededor de un punto (para las pruebas). */
     public static int cuantas(ServerLevel level, AABB zona) {
-        return level.getEntitiesOfClass(Display.BlockDisplay.class, zona, e -> e.getTags().contains(TAG)).size();
+        return level.getEntitiesOfClass(Display.BlockDisplay.class, zona, Dibujo::esRaya).size();
     }
 }

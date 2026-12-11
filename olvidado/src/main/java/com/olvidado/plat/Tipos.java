@@ -177,4 +177,13 @@ public final class Tipos {
             //#else
             EntityType.AXOLOTL;
             //#endif
+
+    /** Las etiquetas (tags) de una entidad: en 26.3 el método se llama entityTags(). */
+    public static java.util.Set<String> etiquetas(net.minecraft.world.entity.Entity e) {
+        //#if MC >= 26.3
+        //$$ return e.entityTags();
+        //#else
+        return e.getTags();
+        //#endif
+    }
 }

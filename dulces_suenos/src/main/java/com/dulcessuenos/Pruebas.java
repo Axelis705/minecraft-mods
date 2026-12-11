@@ -55,7 +55,18 @@ public final class Pruebas {
         }
     }
 
+    /**
+     * En 26.x ya no hay chunks de aparición siempre cargados: sin jugadores, lo que se pone ahí se descarga enseguida. Así que primero se
+     * carga la zona de la prueba a la fuerza y se espera un segundo.
+     */
     static void correr(ServerLevel level, BlockPos sp) {
+        var s = level.getServer();
+        s.getCommands().performPrefixedCommand(s.createCommandSourceStack().withLevel(level).withSuppressedOutput(),
+                String.format(java.util.Locale.ROOT, "forceload add %d %d %d %d", sp.getX() - 16, sp.getZ() - 16, sp.getX() + 48, sp.getZ() + 48));
+        Tareas.en(20, () -> correrYa(level, sp));
+    }
+
+    static void correrYa(ServerLevel level, BlockPos sp) {
         int x = sp.getX() + 5, z = sp.getZ() + 5;
         BlockPos b = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
         ServerPlayer f = com.dulcessuenos.plat.JugadorPrueba.de(level);
