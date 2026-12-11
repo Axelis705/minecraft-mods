@@ -46,6 +46,7 @@ public final class Espiritus {
     private static final Map<UUID, Integer> MUERTES = new HashMap<>();
     private static final Map<UUID, Vec3> ALTURA = new HashMap<>();
     private static final java.util.Set<UUID> CAYENDO = new java.util.HashSet<>();
+    private static final Map<UUID, Long> SOPLO = new HashMap<>();
     private static int reloj;
     /** Opciones (config/spiritlings.json): cuánto tarda en volver el truco, cuánto lazo da una golosina y si hay ayudas de siempre. */
     private static int esperaTruco = 30, esperaTrucoEvo = 20, esperaTrucoMayor = 15, lazoGolosina = 25;
@@ -670,6 +671,7 @@ public final class Espiritus {
                     MUERTES.remove(en.getKey());
                     ALTURA.remove(en.getKey());
                     CAYENDO.remove(en.getKey());
+                    SOPLO.remove(en.getKey());
                 }
             }
             for (UUID u : new java.util.ArrayList<>(REPOSO.keySet())) {
@@ -730,7 +732,10 @@ public final class Espiritus {
                 // (en el servidor la velocidad de un jugador no dice nada: se mide cuánto se movió desde el tick anterior)
                 Vec3 antes = ALTURA.put(p.getUUID(), p.position());
                 if (antes != null && p.getY() - antes.y < -0.55 && p.getY() - antes.y > -4 && !p.onGround() && !p.isFallFlying()
-                        && !p.getAbilities().flying && !p.isShiftKeyDown() && !p.isInWater() && !p.isPassenger()) {
+                        && !p.getAbilities().flying && !p.isShiftKeyDown() && !p.isInWater() && !p.isPassenger()
+                        && reloj - SOPLO.getOrDefault(p.getUUID(), -100L) >= 55) {
+                    // (mientras dura el soplo anterior ya baja flotando: un «bajón» ahí es solo un tirón de la conexión)
+                    SOPLO.put(p.getUUID(), (long) reloj);
                     Plat.efecto(p, "minecraft:slow_falling", 60, 0);
                     // el soplo: lo frena de golpe (conserva hacia dónde iba) y de ahí baja despacio
                     p.setDeltaMovement(p.getX() - antes.x, -0.12, p.getZ() - antes.z);

@@ -25,6 +25,7 @@ import net.minecraft.world.phys.Vec3;
  *     <li>{@code E-12_baile}: baila con el tocadiscos.</li>
  *     <li>{@code E-13_cabeza}: va sentado en la cabeza mientras su dueño camina.</li>
  *     <li>{@code E-14_farol}: el farol al atardecer con todos alrededor; cae la noche y se duermen.</li>
+ *     <li>{@code E-15_caida}: se tira de una torre de 30 bloques y Soplo lo atrapa: baja flotando.</li>
  * </ul>
  */
 final class VideoEspiritus {
@@ -225,6 +226,20 @@ final class VideoEspiritus {
             grabar(t, new Grabadora.Toma("E-14_farol", 10F,
                     Grabadora.mover(new Vec3(4.5, -57.6, 2.5), new Vec3(-3.5, -58.6, 4.0), new Vec3(0.5, -59.0, 7.5), new Vec3(0.5, -59.2, 7.5), 10F)).conJugador()
                     .en(4.5F, () -> t.cmd("time set 14500")));
+        }
+        // ---------------------------------------------------------------- E-15: se tira de una torre y Soplo lo atrapa
+        if (Grabadora.quiere("E-15_caida")) {
+            limpio(t, "E-15", 7000, 6000, "aire", () -> {
+                t.cmd("fill -2 -60 -5 2 -31 1 minecraft:stone_bricks");
+                t.cmd("tp @a 0.5 -30 -3.5 0 0");
+            });
+            t.add("E-15: al hombro", 600, () -> t.cmd(S + " hombro"));
+            grabar(t, new Grabadora.Toma("E-15_caida", 10F, Camarografo.frente(YO).distancia(5.5F).altura(1.6F).rumboFijo()).conJugador()
+                    .en(0.4F, () -> Protagonista.get().cortar().exacto().ponerEn(new Vec3(0.5, -30, -3.5), 0F).caminar(new Vec3(0.5, -60, 6.5))));
+            t.add("E-15: quitar la torre", 600, () -> {
+                t.cmd("tp @a 0.5 -60 12.5 0 0");
+                t.cmd("fill -2 -60 -5 2 -31 1 minecraft:air");
+            });
         }
         t.add("fin", 500, () -> {
             Protagonista.soltar();
