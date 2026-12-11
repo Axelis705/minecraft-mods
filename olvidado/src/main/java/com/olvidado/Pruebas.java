@@ -10,7 +10,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
@@ -222,7 +221,7 @@ public final class Pruebas {
     }
 
     private static void mascotas(ServerLevel level, ServerPlayer f, BlockPos b) {
-        var w = Plat.create(EntityType.WOLF, level);
+        var w = (net.minecraft.world.entity.TamableAnimal) Plat.create(com.olvidado.plat.Tipos.WOLF, level);
         if (w == null) {
             mal("mascotas", "sin lobo");
             return;
@@ -256,7 +255,7 @@ public final class Pruebas {
                 return;
             }
             ArmorStand s = st.get(0);
-            si(s.isShowArms(), "soportes_brazos", s.isShowArms());
+            si(Soportes.brazos(s), "soportes_brazos", Soportes.brazos(s));
             f.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             f.setShiftKeyDown(true);
             var antes = s.getRightArmPose();

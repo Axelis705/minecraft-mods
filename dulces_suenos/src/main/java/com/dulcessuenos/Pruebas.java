@@ -9,7 +9,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Blocks;
@@ -40,6 +39,14 @@ public final class Pruebas {
                 })));
     }
 
+    private static net.minecraft.world.level.block.state.BlockState cama() {
+        //#if MC >= 26.3
+        //$$ return Blocks.BED.red().defaultBlockState();
+        //#else
+        return Blocks.RED_BED.defaultBlockState();
+        //#endif
+    }
+
     private static void si(boolean b, String que, Object detalle) {
         if (b) {
             DulcesSuenos.LOGGER.info("PRUEBA_SUENOS {} ok", que);
@@ -53,8 +60,8 @@ public final class Pruebas {
         BlockPos b = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
         ServerPlayer f = com.dulcessuenos.plat.JugadorPrueba.de(level);
         BlockPos cabeza = b, pie = b.south();
-        level.setBlock(cabeza, Blocks.RED_BED.defaultBlockState().setValue(BedBlock.FACING, Direction.NORTH).setValue(BedBlock.PART, BedPart.HEAD), 3);
-        level.setBlock(pie, Blocks.RED_BED.defaultBlockState().setValue(BedBlock.FACING, Direction.NORTH).setValue(BedBlock.PART, BedPart.FOOT), 3);
+        level.setBlock(cabeza, cama().setValue(BedBlock.FACING, Direction.NORTH).setValue(BedBlock.PART, BedPart.HEAD), 3);
+        level.setBlock(pie, cama().setValue(BedBlock.FACING, Direction.NORTH).setValue(BedBlock.PART, BedPart.FOOT), 3);
         Cama.revolver(level, pie);
         Tareas.en(2, () -> {
             si(Cama.revuelta(level, cabeza) && Cama.revuelta(level, pie), "cama_revuelta", Cama.sabanas(level, cabeza).size());
@@ -72,7 +79,7 @@ public final class Pruebas {
         // bostezos: un jugador bosteza junto a cinco aldeanos; a alguno se le pega
         List<Entity> aldeanos = new ArrayList<>();
         for (int i = 0; i < 5; i++) {
-            var v = Plat.create(EntityType.VILLAGER, level);
+            var v = (net.minecraft.world.entity.Mob) Plat.create(com.dulcessuenos.plat.Tipos.VILLAGER, level);
             if (v != null) {
                 v.moveTo(b.getX() + 3 + i, b.getY(), b.getZ() + 4, 0, 0);
                 v.setNoAi(true);

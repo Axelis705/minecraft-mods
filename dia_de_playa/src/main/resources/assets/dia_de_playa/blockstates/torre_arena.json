@@ -1,0 +1,36 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "arriba": "false"
+      },
+      "apply": {
+        "model": "dia_de_playa:block/torre_tope"
+      }
+    },
+    {
+      "when": {
+        "arriba": "true"
+      },
+      "apply": {
+        "model": "dia_de_playa:block/torre_medio"
+      }
+    },
+    {
+      "when": {
+        "bandera": "true"
+      },
+      "apply": {
+        "model": "dia_de_playa:block/torre_bandera"
+      }
+    },
+    {
+      "when": {
+        "conchas": "true"
+      },
+      "apply": {
+        "model": "dia_de_playa:block/torre_conchas"
+      }
+    }
+  ]
+}

@@ -40,7 +40,7 @@ public final class Eventos {
         //$$ LivingDeathEvent.BUS.addListener(Eventos::muerte);
         //$$ LivingDropsEvent.BUS.addListener(Eventos::cosas);
         //$$ LivingExperienceDropEvent.BUS.addListener(Eventos::experiencia);
-        //$$ EntityJoinLevelEvent.BUS.addListener(e -> Soportes.aparecio(e.getEntity(), e.loadedFromDisk()));
+        //$$ EntityJoinLevelEvent.BUS.addListener((java.util.function.Consumer<EntityJoinLevelEvent>) e -> Soportes.aparecio(e.getEntity(), e.loadedFromDisk()));
         //$$ TickEvent.ServerTickEvent.Post.BUS.addListener(e -> tick());
         //$$ PlayerEvent.PlayerLoggedOutEvent.BUS.addListener(e -> salio(e.getEntity()));
         //$$ RegisterCommandsEvent.BUS.addListener(e -> Pruebas.registrar(e.getDispatcher()));

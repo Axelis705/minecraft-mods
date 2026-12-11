@@ -1,0 +1,56 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "dia_de_playa:block/muralla_poste"
+      }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "dia_de_playa:block/muralla_lado",
+        "uvlock": false
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "dia_de_playa:block/muralla_lado",
+        "uvlock": false,
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "dia_de_playa:block/muralla_lado",
+        "uvlock": false,
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "dia_de_playa:block/muralla_lado",
+        "uvlock": false,
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "conchas": "true"
+      },
+      "apply": {
+        "model": "dia_de_playa:block/muralla_conchas"
+      }
+    }
+  ]
+}

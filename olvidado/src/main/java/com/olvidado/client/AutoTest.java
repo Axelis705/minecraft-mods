@@ -143,7 +143,11 @@ final class AutoTest {
             for (int i = 0; i < st.size() && i < 4; i++) {
                 ArmorStand s = st.get(i);
                 for (int k = 0; k < veces[i]; k++) {
+                    //#if MC >= 26.1
+                    //$$ mc.gameMode.interact(mc.player, s, new EntityHitResult(s, s.position().add(0, 1, 0)), InteractionHand.MAIN_HAND);
+                    //#else
                     mc.gameMode.interactAt(mc.player, s, new EntityHitResult(s, s.position().add(0, 1, 0)), InteractionHand.MAIN_HAND);
+                    //#endif
                 }
             }
         });
@@ -153,7 +157,7 @@ final class AutoTest {
         });
         paso("revisar soportes", 200, () -> srv((l, p) -> {
             var st = l.getEntitiesOfClass(ArmorStand.class, new AABB(-8, Y - 1, -8, -1, Y + 3, -3));
-            check(st.size() == 4 && st.stream().allMatch(ArmorStand::isShowArms), "los soportes se pusieron con brazos (" + st.size() + ")");
+            check(st.size() == 4 && st.stream().allMatch(com.olvidado.Soportes::brazos), "los soportes se pusieron con brazos (" + st.size() + ")");
             check(st.stream().map(ArmorStand::getRightArmPose).distinct().count() >= 3, "los soportes tienen poses distintas");
         }));
 

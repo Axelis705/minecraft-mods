@@ -1,0 +1,28 @@
+{
+  "plop": {
+    "subtitle": "subtitles.dia_de_playa.plop",
+    "sounds": [
+      "dia_de_playa:plop"
+    ]
+  },
+  "derrumbe": {
+    "subtitle": "subtitles.dia_de_playa.derrumbe",
+    "sounds": [
+      "dia_de_playa:derrumbe"
+    ]
+  },
+  "rascar": {
+    "subtitle": "subtitles.dia_de_playa.rascar",
+    "sounds": [
+      "dia_de_playa:rascar0",
+      "dia_de_playa:rascar1",
+      "dia_de_playa:rascar2"
+    ]
+  },
+  "escarbar": {
+    "subtitle": "subtitles.dia_de_playa.escarbar",
+    "sounds": [
+      "dia_de_playa:escarbar"
+    ]
+  }
+}

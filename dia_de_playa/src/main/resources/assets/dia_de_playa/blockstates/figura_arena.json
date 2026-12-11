@@ -1,0 +1,79 @@
+{
+  "variants": {
+    "facing=north,forma=estrella": {
+      "model": "dia_de_playa:block/figura_estrella"
+    },
+    "facing=east,forma=estrella": {
+      "model": "dia_de_playa:block/figura_estrella",
+      "y": 90
+    },
+    "facing=south,forma=estrella": {
+      "model": "dia_de_playa:block/figura_estrella",
+      "y": 180
+    },
+    "facing=west,forma=estrella": {
+      "model": "dia_de_playa:block/figura_estrella",
+      "y": 270
+    },
+    "facing=north,forma=concha": {
+      "model": "dia_de_playa:block/figura_concha"
+    },
+    "facing=east,forma=concha": {
+      "model": "dia_de_playa:block/figura_concha",
+      "y": 90
+    },
+    "facing=south,forma=concha": {
+      "model": "dia_de_playa:block/figura_concha",
+      "y": 180
+    },
+    "facing=west,forma=concha": {
+      "model": "dia_de_playa:block/figura_concha",
+      "y": 270
+    },
+    "facing=north,forma=tortuga": {
+      "model": "dia_de_playa:block/figura_tortuga"
+    },
+    "facing=east,forma=tortuga": {
+      "model": "dia_de_playa:block/figura_tortuga",
+      "y": 90
+    },
+    "facing=south,forma=tortuga": {
+      "model": "dia_de_playa:block/figura_tortuga",
+      "y": 180
+    },
+    "facing=west,forma=tortuga": {
+      "model": "dia_de_playa:block/figura_tortuga",
+      "y": 270
+    },
+    "facing=north,forma=pez": {
+      "model": "dia_de_playa:block/figura_pez"
+    },
+    "facing=east,forma=pez": {
+      "model": "dia_de_playa:block/figura_pez",
+      "y": 90
+    },
+    "facing=south,forma=pez": {
+      "model": "dia_de_playa:block/figura_pez",
+      "y": 180
+    },
+    "facing=west,forma=pez": {
+      "model": "dia_de_playa:block/figura_pez",
+      "y": 270
+    },
+    "facing=north,forma=corazon": {
+      "model": "dia_de_playa:block/figura_corazon"
+    },
+    "facing=east,forma=corazon": {
+      "model": "dia_de_playa:block/figura_corazon",
+      "y": 90
+    },
+    "facing=south,forma=corazon": {
+      "model": "dia_de_playa:block/figura_corazon",
+      "y": 180
+    },
+    "facing=west,forma=corazon": {
+      "model": "dia_de_playa:block/figura_corazon",
+      "y": 270
+    }
+  }
+}

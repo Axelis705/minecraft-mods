@@ -1,0 +1,54 @@
+{
+  "textures": {
+    "c": "dia_de_playa:block/conchas_deco",
+    "particle": "dia_de_playa:block/conchas_deco"
+  },
+  "elements": [
+    {
+      "from": [
+        7,
+        5,
+        4.5
+      ],
+      "to": [
+        9,
+        7,
+        5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#c",
+          "uv": [
+            0,
+            0,
+            8,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7,
+        3,
+        11
+      ],
+      "to": [
+        9,
+        5,
+        11.5
+      ],
+      "faces": {
+        "south": {
+          "texture": "#c",
+          "uv": [
+            8,
+            8,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}

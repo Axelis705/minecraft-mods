@@ -38,7 +38,7 @@ public final class Descripciones {
             return;
         }
         for (Ench en : lista) {
-            if (!I18n.exists(en.clave)) {
+            if (!net.minecraft.locale.Language.getInstance().has(en.clave)) {
                 continue;
             }
             String nombre = en.nombre.getString();

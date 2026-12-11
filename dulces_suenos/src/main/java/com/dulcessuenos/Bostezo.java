@@ -8,7 +8,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -57,14 +56,14 @@ public final class Bostezo {
         }
         ULTIMO.put(e.getUUID(), ahora);
         cuenta++;
-        float tono = e.getType() == EntityType.VILLAGER ? 1.15F : 0.95F + e.getRandom().nextFloat() * 0.1F;
+        float tono = e.getType() == com.dulcessuenos.plat.Tipos.VILLAGER ? 1.15F : 0.95F + e.getRandom().nextFloat() * 0.1F;
         level.playSound(null, e.getX(), e.getEyeY(), e.getZ(), Registro.BOSTEZO.get(), e instanceof ServerPlayer ? SoundSource.PLAYERS
                 : SoundSource.NEUTRAL, 0.9F, tono);
         Vec3 boca = e.getEyePosition().add(e.getLookAngle().scale(0.35)).add(0, -0.1, 0);
         level.sendParticles(ParticleTypes.CLOUD, boca.x, boca.y, boca.z, 3, 0.05, 0.03, 0.05, 0.005);
         if (contagia) {
             for (LivingEntity o : level.getEntitiesOfClass(LivingEntity.class, new AABB(e.blockPosition()).inflate(10),
-                    x -> x != e && (x instanceof ServerPlayer || x.getType() == EntityType.VILLAGER) && x.isAlive())) {
+                    x -> x != e && (x instanceof ServerPlayer || x.getType() == com.dulcessuenos.plat.Tipos.VILLAGER) && x.isAlive())) {
                 if (o instanceof ServerPlayer sp && (sp.isSleeping() || sp.isSpectator())) {
                     continue;
                 }

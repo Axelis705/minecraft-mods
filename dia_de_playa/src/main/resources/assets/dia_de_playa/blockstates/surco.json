@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "tipo=arena": {
+      "model": "dia_de_playa:block/surco_arena"
+    },
+    "tipo=mojada": {
+      "model": "dia_de_playa:block/surco_mojada"
+    },
+    "tipo=roja": {
+      "model": "dia_de_playa:block/surco_roja"
+    },
+    "tipo=roja_mojada": {
+      "model": "dia_de_playa:block/surco_roja_mojada"
+    }
+  }
+}

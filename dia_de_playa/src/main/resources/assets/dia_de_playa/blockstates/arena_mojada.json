@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "dia_de_playa:block/arena_mojada"
+      },
+      {
+        "model": "dia_de_playa:block/arena_mojada",
+        "y": 90
+      },
+      {
+        "model": "dia_de_playa:block/arena_mojada",
+        "y": 180
+      },
+      {
+        "model": "dia_de_playa:block/arena_mojada",
+        "y": 270
+      }
+    ]
+  }
+}

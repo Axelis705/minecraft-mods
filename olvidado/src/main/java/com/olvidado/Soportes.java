@@ -101,14 +101,14 @@ public final class Soportes {
         }
         if (mano.is(Items.STICK) && Config.soportesConBrazos) {
             if (!p.level().isClientSide()) {
-                st.setShowArms(!st.isShowArms());
+                st.setShowArms(!brazos(st));
                 p.level().playSound(null, st.blockPosition(), SoundEvents.ARMOR_STAND_PLACE, SoundSource.PLAYERS, 0.6F, 1.2F);
             }
             return true;
         }
         if (mano.is(Items.SHEARS)) {
             if (!p.level().isClientSide()) {
-                st.setNoBasePlate(!st.isNoBasePlate());
+                st.setNoBasePlate(!sinBase(st));
                 p.level().playSound(null, st.blockPosition(), SoundEvents.SHEEP_SHEAR, SoundSource.PLAYERS, 0.6F, 1.2F);
             }
             return true;
@@ -127,5 +127,23 @@ public final class Soportes {
         if (i != 0 && Config.soportesConBrazos) {
             st.setShowArms(true);
         }
+    }
+
+    /** ¿Tiene brazos? (en 26.x el método se llama distinto). */
+    public static boolean brazos(ArmorStand s) {
+        //#if MC >= 26.1
+        //$$ return s.showArms();
+        //#else
+        return s.isShowArms();
+        //#endif
+    }
+
+    /** ¿Está sin la base de piedra? */
+    public static boolean sinBase(ArmorStand s) {
+        //#if MC >= 26.1
+        //$$ return !s.showBasePlate();
+        //#else
+        return s.isNoBasePlate();
+        //#endif
     }
 }

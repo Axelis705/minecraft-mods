@@ -41,7 +41,7 @@ public final class Tumba {
 
     /** Al morir (antes de tirar las cosas). */
     public static void murio(ServerPlayer p) {
-        if (!Config.tumba || p instanceof net.minecraftforge.common.util.FakePlayer) {
+        if (!Config.tumba || com.olvidado.plat.JugadorPrueba.falso(p)) {
             return;
         }
         Inventory inv = p.getInventory();
@@ -55,7 +55,7 @@ public final class Tumba {
     /** Lo que Minecraft va a tirar: se guarda en la tumba (y ya no cae al suelo). */
     public static void cosas(ServerPlayer p, java.util.Collection<ItemEntity> drops) {
         ItemStack[] foto = FOTO.remove(p.getUUID());
-        if (!Config.tumba || drops.isEmpty() || p instanceof net.minecraftforge.common.util.FakePlayer) {
+        if (!Config.tumba || drops.isEmpty() || com.olvidado.plat.JugadorPrueba.falso(p)) {
             return;
         }
         boolean[] usado = new boolean[foto == null ? 0 : foto.length];

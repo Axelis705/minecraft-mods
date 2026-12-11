@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "dia_de_playa:block/surco_roja"
+  }
+}

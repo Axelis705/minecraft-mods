@@ -24,6 +24,19 @@ public final class JugadorPrueba {
         //#endif
     }
 
+    /**
+     * ¿Es un jugador de mentira (de las pruebas o de otro mod, como los que rompen bloques solos)? Los de verdad están en la lista de
+     * jugadores del servidor.
+     */
+    public static boolean falso(net.minecraft.world.entity.player.Player p) {
+        //#if MC >= 26.1
+        //$$ return !(p instanceof ServerPlayer sp) || sp instanceof Falso || sp.connection == null
+        //$$         || !sp.level().getServer().getPlayerList().getPlayers().contains(sp);
+        //#else
+        return p instanceof net.minecraftforge.common.util.FakePlayer;
+        //#endif
+    }
+
     //#if MC >= 26.1
     //$$ private static final class Falso extends ServerPlayer {
     //$$     Falso(ServerLevel level) {

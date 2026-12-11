@@ -35,7 +35,7 @@ public final class Zoom {
 
     static boolean quiere() {
         Minecraft mc = Minecraft.getInstance();
-        return forzado || (tecla != null && tecla.isDown() && mc.screen == null && mc.player != null);
+        return forzado || (tecla != null && tecla.isDown() && mc.mouseHandler.isMouseGrabbed() && mc.player != null);
     }
 
     static void fov(ViewportEvent.ComputeFov e) {
@@ -49,7 +49,7 @@ public final class Zoom {
             factor = meta;
         }
         if (factor > 1.0001) {
-            e.setFOV(e.getFOV() / factor);
+            e.setFOV((float) (e.getFOV() / factor));
         }
         if (q != activo) {
             activo = q;
