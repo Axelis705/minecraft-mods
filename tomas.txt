@@ -1,0 +1,47 @@
+SPIRITLINGS · tomas para redes (grabadas en la nube el 11-dic-2026)
+Horizontal 1920x1080, 60 cuadros por segundo, sin interfaz, con la acción al centro (la franja vertical es el centro de la imagen).
+Skin: Axelis705. Mundo: pradera plana con pasto y flores. Con su audio (los sonidos del juego).
+
+E-01_nace.mp4 (8 s) · Atardecer. Axel frente a una fogata con la semilla en la mano.
+   1.2 s usa la semilla en la fogata · 1.2 a 3.5 s columna de luz y nace Brasa · 3.5 s vuela hacia él · 4.6 s él lo voltea a ver.
+
+E-02_los_seis.mp4 (10 s) · La cámara pasa de izquierda a derecha frente a los seis, en sus tres formas:
+   abajo las crías, en medio los evolucionados, arriba la forma final (con su corona de gemas girando).
+   Orden: Umbra (sombra), Lucero (luz), Soplo (aire), Brote (tierra), Gota (agua), Brasa (fuego).
+
+E-03_paseo.mp4 (8.5 s) · Axel camina hacia la cámara con Gota flotando junto a su hombro.
+
+E-04_truco_fuego.mp4 (4.6 s, de noche) · 0.8 s Llamarada: anillo de fuego, los zombis del desierto se prenden.
+E-04_truco_agua.mp4 (4.6 s) · 0.8 s Marea: onda de agua y el huerto de trigo de alrededor crece de golpe.
+E-04_truco_tierra.mp4 (4.6 s) · 0.8 s Raíces: anillo verde, los diamantes y esmeraldas tirados alrededor llegan a sus pies.
+E-04_truco_aire.mp4 (5 s) · 0.8 s Ráfaga: sale disparado hacia adelante y los enemigos salen volando.
+E-04_truco_luz.mp4 (4.6 s, de noche) · 0.8 s Destello: columna y rayos de luz, los enemigos brillan y se queman.
+E-04_truco_sombra.mp4 (4.6 s, anocheciendo) · 0.8 s Velo: nube oscura y Axel desaparece (se vuelve invisible).
+
+E-10_evolucion.mp4 (8 s, de noche) · 0.8 s Brasa empieza a girar con una espiral de luz · 3.3 s estallido y rayos ·
+   después se ve ya evolucionado (más grande, con alas de fuego).
+
+E-10b_forma_final.mp4 (8.5 s) · Lo mismo con Lucero, pero pasando a su FORMA FINAL (nivel 20):
+   0.8 s empieza · 3.3 s estallido más grande, columna blanca y lluvia de estrellas · queda con dos halos y doble ala.
+
+E-11_susto.mp4 (6 s) · De lado. 1.2 s aparece un creeper delante de Axel y Soplo corre a esconderse detrás de él, temblando.
+
+E-12_baile.mp4 (7 s) · 0.3 s se prende el tocadiscos · desde los 2 s Brote baila junto a su hombro.
+
+E-13_cabeza.mp4 (7 s) · Soplo va sentado en la cabeza de Axel; la cámara gira alrededor · a los 2.5 s Axel echa a andar y
+   Soplo sigue ahí arriba.
+
+E-14_farol.mp4 (10 s) · El farol de espíritus al atardecer, con cinco espiritines dando vueltas a su alrededor ·
+   a los 4.5 s cae la noche y se acurrucan pegados a su luz a dormir. La cámara baja y se acerca.
+
+E-15_caida.mp4 (10 s) · Axel camina por lo alto de una torre de 30 bloques y se tira al vacío ·
+   2.7 s Soplo lo atrapa con un soplo (nube blanca y anillo a sus pies, suena un aleteo) y empieza a bajar flotando ·
+   6.0 s segundo soplo · 7.3 s aterriza de pie, sin daño. Soplo baja pegado a su hombro todo el camino.
+   La cámara baja con él, con la torre de fondo.
+
+Ideas de gancho (por si sirven al armar el video):
+ - «En este mod, el lugar donde plantas la semilla decide qué mascota te toca» (E-01 + E-02).
+ - «Mi mascota evolucionó… dos veces» (E-10 + E-10b).
+ - «Le tiene miedo a los creepers» (E-11) / «se me sube a la cabeza» (E-13) / «baila» (E-12).
+ - «Me tiré de una torre de 30 bloques y mi mascota me atrapó» (E-15).
+ - «Hay una sexta que nadie te dice cómo conseguir» (E-04_truco_sombra, sin enseñar dónde nace).
