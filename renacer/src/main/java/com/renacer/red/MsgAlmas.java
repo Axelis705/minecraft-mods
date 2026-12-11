@@ -31,14 +31,27 @@ public class MsgAlmas {
     public final List<Entrada> lista;
     /** El modo de las misiones del servidor. */
     public final String modo;
+    /** Si se puede comprar un alma en el altar y cuánto cuesta. */
+    public boolean comprar = true;
+    public int precioTotems = 1, precioNiveles;
 
     public MsgAlmas(List<Entrada> lista, String modo) {
         this.lista = lista;
         this.modo = modo;
     }
 
+    public MsgAlmas precio(boolean comprar, int totems, int niveles) {
+        this.comprar = comprar;
+        this.precioTotems = totems;
+        this.precioNiveles = niveles;
+        return this;
+    }
+
     public static void escribir(MsgAlmas m, PacketBuffer b) {
         b.writeUtf(m.modo, 32);
+        b.writeBoolean(m.comprar);
+        b.writeVarInt(m.precioTotems);
+        b.writeVarInt(m.precioNiveles);
         b.writeVarInt(m.lista.size());
         for (Entrada e : m.lista) {
             b.writeUUID(e.id);
@@ -57,6 +70,8 @@ public class MsgAlmas {
 
     public static MsgAlmas leer(PacketBuffer b) {
         String modo = b.readUtf(32);
+        boolean comprar = b.readBoolean();
+        int totems = b.readVarInt(), niveles = b.readVarInt();
         int n = b.readVarInt();
         List<Entrada> l = new ArrayList<>();
         for (int i = 0; i < n; i++) {
@@ -74,7 +89,7 @@ public class MsgAlmas {
             e.asignados = b.readUtf(512);
             l.add(e);
         }
-        return new MsgAlmas(l, modo);
+        return new MsgAlmas(l, modo).precio(comprar, totems, niveles);
     }
 
     public static void manejar(MsgAlmas m, Supplier<NetworkEvent.Context> ctx) {

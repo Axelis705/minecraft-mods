@@ -1,0 +1,29 @@
+{
+  "parent": "renacer:reliquia",
+  "display": {
+    "icon": {
+      "item": "renacer:altar"
+    },
+    "title": {
+      "translate": "advancements.renacer.altar.title"
+    },
+    "description": {
+      "translate": "advancements.renacer.altar.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "tiene": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "renacer:altar"
+          }
+        ]
+      }
+    }
+  }
+}

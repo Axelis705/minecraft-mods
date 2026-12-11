@@ -1,0 +1,22 @@
+{
+  "parent": "renacer:raiz",
+  "display": {
+    "icon": {
+      "item": "minecraft:soul_torch"
+    },
+    "title": {
+      "translate": "advancements.renacer.fantasma.title"
+    },
+    "description": {
+      "translate": "advancements.renacer.fantasma.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

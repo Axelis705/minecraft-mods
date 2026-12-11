@@ -169,6 +169,15 @@ ES = {
     M + '.rey.fase2_sub': 'Sus plumas ahora giran como tormenta',
     M + '.rey.fase3': '¡Último vuelo!',
     M + '.rey.fase3_sub': 'La corona arde: ¡no lo dejes escapar!',
+    M + '.rey.atorado': '¡Se le atoró el pico! ¡Dale ahora!',
+    'entity.' + M + '.espantajo': 'El Espantapájaros Maldito',
+    'entity.' + M + '.senuelo': 'Señuelo de paja',
+    M + '.espantajo.lema': 'Alguien tenía que cuidar la cosecha...',
+    M + '.espantajo.fase2': '¡Brotan los señuelos!',
+    M + '.espantajo.fase2_sub': 'Mientras sigan en pie, apenas le haces daño',
+    M + '.espantajo.fase3': '¡Cosecha maldita!',
+    M + '.espantajo.fase3_sub': 'Cuidado con la calabaza gigante',
+    M + '.espantajo.interrumpido': '¡Lo interrumpiste! Está aturdido',
 }
 EN = {
     'itemGroup.' + M: 'Harvest Crops Axelis',
@@ -300,6 +309,15 @@ EN = {
     M + '.rey.fase2_sub': 'His feathers now spin like a storm',
     M + '.rey.fase3': 'Last flight!',
     M + '.rey.fase3_sub': 'The crown is burning: don\'t let him escape!',
+    M + '.rey.atorado': 'His beak is stuck! Hit him now!',
+    'entity.' + M + '.espantajo': 'The Cursed Scarecrow',
+    'entity.' + M + '.senuelo': 'Straw Decoy',
+    M + '.espantajo.lema': 'Someone had to guard the harvest...',
+    M + '.espantajo.fase2': 'The decoys sprout!',
+    M + '.espantajo.fase2_sub': 'While they stand, he barely takes damage',
+    M + '.espantajo.fase3': 'Cursed harvest!',
+    M + '.espantajo.fase3_sub': 'Watch out for the giant pumpkin',
+    M + '.espantajo.interrumpido': 'You interrupted him! He\'s stunned',
 }
 
 SUBS = {
@@ -320,7 +338,16 @@ SUBS = {
     'cuenta': ('Cuenta regresiva', 'Countdown'), 'monedas': ('Monedas', 'Coins'), 'compra': ('Compra', 'Purchase'),
     'victoria': ('¡Oleada superada!', 'Wave cleared'), 'derrota': ('Cosecha perdida', 'Harvest lost'),
     'rey': ('El Rey Cuervo grazna', 'Crow King caws'), 'rey_picada': ('El Rey se lanza en picada', 'Crow King dives'),
-    'rey_muere': ('El Rey Cuervo cae', 'Crow King falls'),
+    'rey_muere': ('El Rey Cuervo cae', 'Crow King falls'), 'rey_ventarron': ('Ventarrón', 'Gust of wind'),
+    'espantajo_brinco': ('Espantapájaros brinca', 'Scarecrow hops'), 'espantajo_aterriza': ('Espantapájaros cae', 'Scarecrow lands'),
+    'espantajo_guadana': ('Guadañazo', 'Scythe swings'), 'espantajo_lanzar': ('Avienta una calabaza', 'Pumpkin thrown'),
+    'espantajo_calabaza': ('Calabaza revienta', 'Pumpkin splats'), 'espantajo_raices': ('Brotan raíces', 'Roots burst out'),
+    'espantajo_hundirse': ('Se hunde en la tierra', 'Burrows underground'),
+    'espantajo_emerger': ('Algo sale de la tierra', 'Something rises from the ground'),
+    'espantajo_absorber': ('Le chupa la vida a la cosecha', 'Drains the harvest'),
+    'espantajo_aturdido': ('Espantapájaros aturdido', 'Scarecrow stunned'),
+    'espantajo_muere': ('El espantapájaros se deshace', 'Scarecrow falls apart'), 'espantajo_paja': ('Paja', 'Straw rustles'),
+    'espantajo_risa': ('Carcajada maldita', 'Cursed laughter'),
 }
 
 

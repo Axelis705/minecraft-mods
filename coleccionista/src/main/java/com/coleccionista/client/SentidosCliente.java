@@ -144,6 +144,22 @@ public final class SentidosCliente {
         return estado.contains("largo") ? estado.getDouble("largo") : TresSentidos.largo;
     }
 
+    /** Para la prueba automática: el nombre de alguien de mi equipo que no soy yo (null si no hay). */
+    public static String companero() {
+        Minecraft mc = Minecraft.getInstance();
+        Trio t = miTrio();
+        if (t == null || mc.player == null) {
+            return null;
+        }
+        for (UUID id : t.ids()) {
+            CompoundTag p = id.equals(mc.player.getUUID()) ? null : EventoCliente.pieza(id);
+            if (p != null) {
+                return Nbt.s(p, "nombre");
+            }
+        }
+        return null;
+    }
+
     private static Trio miTrio() {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) {
@@ -243,6 +259,12 @@ public final class SentidosCliente {
             Entity otro = j == i ? b : a;
             boolean directo = c.pivotes.isEmpty();
             Vec3 ancla = new Vec3(an[0], directo ? otro.getY() : me.getY(), an[1]);
+            // (9-dic) más lejos que esto no se llega caminando: es un salto (el servidor movió al equipo y aquí el compañero todavía se ve
+            // donde estaba, o hay lag). Ni se frena ni se jala: antes eso aventaba al jugador hacia donde ya no estaba su compañero (fuera
+            // de la placa, lejos de la casilla a la que lo regresaron). Si de verdad alguien se escapa, el servidor lo junta.
+            if (Math.hypot(ancla.x - me.getX(), ancla.z - me.getZ()) >= an[2] + 1.8) {
+                continue;
+            }
             if (e.phase == TickEvent.Phase.START) {
                 me.setDeltaMovement(EncadenadosCliente.restringir(me.position(), me.getDeltaMovement(), ancla, an[2]));
             } else {

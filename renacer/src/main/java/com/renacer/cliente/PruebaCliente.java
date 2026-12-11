@@ -4,6 +4,7 @@ import com.renacer.Renacer;
 import com.renacer.altar.AltarTile;
 import com.renacer.altar.Ritual;
 import com.renacer.cuerpo.CuerpoEntity;
+import com.renacer.datos.Alma;
 import com.renacer.reliquia.ReliquiaItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.DeathScreen;
@@ -29,7 +30,8 @@ import java.util.function.BooleanSupplier;
 /**
  * (Cliente, solo en la nube) La prueba con fotos: con {@code -Drenacer.autotest=fotos} (o {@code video}) el juego, ya conectado al servidor de
  * prueba, hace todo solo: un alma de muestra con su cuerpo, recoger la reliquia, el ritual completo foto por foto, morir de verdad, verse
- * como fantasma y renacer con la cámara de cine. Escribe RENACER_AUTOTEST ok/FALLO y al final cierra el juego.
+ * como fantasma y renacer con la cámara de cine. Con {@code fantasmas}: cómo ve un vivo a un alma (el fantasma de prueba, de noche y de
+ * día) y comprar un alma en el altar con un tótem. Escribe RENACER_AUTOTEST ok/FALLO y al final cierra el juego.
  */
 public final class PruebaCliente {
     private PruebaCliente() {
@@ -52,6 +54,8 @@ public final class PruebaCliente {
         }
         if (esc.equals("video")) {
             video();
+        } else if (esc.equals("fantasmas")) {
+            fantasmas();
         } else {
             fotos();
         }
@@ -290,6 +294,125 @@ public final class PruebaCliente {
         fin();
     }
 
+    /** Cómo ve un vivo a un alma (el fantasma de prueba con su piel) y comprar un alma en el altar con un tótem. */
+    private static void fantasmas() {
+        entrar();
+        preparar();
+        cmd("gamemode survival");
+        cmd("clear @s");
+        // 1) el fantasma: así ven los vivos a un alma (Minecraft no les manda a los que están en espectador)
+        ir(0.5, 4, -3.5, 0.5, 5.0, 1.5);
+        esperar("quieto", 20);
+        cmd("renacer probar fantasma");
+        hasta("llega el fantasma", 100, () -> Fantasmas.cuantos() >= 1);
+        esperar("aparece", 40);
+        paso("lo ve", mc -> {
+            check(Fantasmas.veo(mc.player.getScoreboardName()), "el vivo ve al fantasma (" + Fantasmas.cuantos() + ")");
+            return true;
+        });
+        foto("f01_fantasma_de_noche");
+        esperar("se mueve", 50);
+        foto("f02_fantasma_se_mueve");
+        cmd("time set 6000");
+        esperar("de día", 40);
+        foto("f03_fantasma_de_dia");
+        cmd("time set 18000");
+        // 2) un alma muere muy lejos (a 700 bloques): los vivos aprenden la receta del altar y su rastreador sugiere comprarla
+        cmd("forceload add 696 -4 704 4");
+        esperar("lejos cargado", 40);
+        cmd("renacer dev cuerpo 700 4 0");
+        hasta("aparece el alma lejana", 120, () -> DatosCliente.almas().size() == 1);
+        esperar("rastreador", 30);
+        paso("aprende la receta", mc -> {
+            check(mc.player.getRecipeBook().contains(new net.minecraft.util.ResourceLocation("renacer", "altar")),
+                    "al morir alguien, aprende la receta del Altar del Renacer");
+            return true;
+        });
+        foto("f04_rastreador_muy_lejos");
+        // 3) comprar su alma: con un tótem en la mano, clic derecho al altar
+        cmd("give @s minecraft:totem_of_undying");
+        paso("mano 1", mc -> {
+            mc.player.inventory.selected = 0;
+            return true;
+        });
+        ir(0.5, 4, 3.0, ALTAR.getX() + 0.5, 4.9, ALTAR.getZ() + 0.5);
+        esperar("al altar", 25);
+        paso("trae el tótem", mc -> {
+            check(mc.player.getMainHandItem().getItem() == Items.TOTEM_OF_UNDYING, "trae el tótem en la mano");
+            return true;
+        });
+        paso("clic al altar con el tótem", mc -> {
+            mc.gameMode.useItemOn(mc.player, mc.level, Hand.MAIN_HAND,
+                    new BlockRayTraceResult(new Vector3d(ALTAR.getX() + 0.5, ALTAR.getY() + 0.9, ALTAR.getZ() + 0.5), Direction.UP, ALTAR, false));
+            return true;
+        });
+        hasta("se abre para comprar", 40, () -> Minecraft.getInstance().screen instanceof RegistroAlmas && ((RegistroAlmas) Minecraft.getInstance().screen).compra());
+        esperar("ventana", 15);
+        foto("f05_comprar_alma");
+        paso("compra", mc -> {
+            boolean boton = false;
+            if (mc.screen != null) {
+                for (net.minecraft.client.gui.IGuiEventListener g : mc.screen.children()) {
+                    String t = g instanceof Widget ? ((Widget) g).getMessage().getString().toLowerCase(java.util.Locale.ROOT) : "";
+                    if (g instanceof Widget && ((Widget) g).active && (t.contains("comprar") || t.contains("buy"))) {
+                        ((Widget) g).onClick(((Widget) g).x + 2, ((Widget) g).y + 2);
+                        boton = true;
+                        break;
+                    }
+                }
+            }
+            check(boton, "hay botón para comprar el alma");
+            return true;
+        });
+        // la ofrenda: el tótem vuela de la mano al altar, brilla, se agrieta y se rompe
+        hasta("empieza la ofrenda", 60, () -> ofrenda() >= 0);
+        hasta("ofrenda o=8", 100, () -> ofrenda() >= 8);
+        foto("f06_ofrenda_el_totem_vuela");
+        hasta("ofrenda o=27", 100, () -> ofrenda() >= 27);
+        foto("f07_ofrenda_el_totem_brilla");
+        hasta("ofrenda o=35", 100, () -> ofrenda() >= Ritual.OFRENDA_ROMPE + 1);
+        foto("f08_ofrenda_el_totem_se_rompe");
+        paso("revisa la compra", mc -> {
+            check(mc.player.inventory.countItem(Items.TOTEM_OF_UNDYING) == 0, "se gastó el tótem");
+            check(DatosCliente.almas().size() == 1 && DatosCliente.almas().get(0).estado == Alma.RITUAL, "el alma comprada está en su ritual");
+            check(mc.screen == null, "la ventana se cierra al comprar");
+            TileEntity te = mc.level.getBlockEntity(ALTAR);
+            check(te instanceof AltarTile && ((AltarTile) te).comprada, "el altar sabe que el alma se compró");
+            return true;
+        });
+        // su reliquia llega volando del cielo: primero se mira hacia arriba y luego al altar
+        ir(0.5, 4, -5, 0.5, 22, 6.5);
+        hasta("ritual t=12", 200, () -> tiempo() >= 12);
+        foto("f09_reliquia_baja_del_cielo");
+        hasta("ritual t=20", 200, () -> tiempo() >= 20);
+        foto("f10_reliquia_casi_llega");
+        ir(0.5, 4, -1.0, 0.5, 5.2, 6.5);
+        hasta("ritual t=llega", 200, () -> tiempo() >= Ritual.LLEGA + 2);
+        foto("f11_reliquia_llega");
+        hasta("ritual t=150", 300, () -> tiempo() >= 150);
+        foto("f12_ritual_del_alma_comprada");
+        hasta("termina su ritual", 400, () -> tiempo() < 0);
+        hasta("el alma de prueba se olvida", 60, () -> DatosCliente.almas().isEmpty());
+        // 4) los logros de la pestaña Renacer
+        paso("abre los logros", mc -> {
+            net.minecraft.client.multiplayer.ClientAdvancementManager am = mc.player.connection.getAdvancements();
+            net.minecraft.advancements.Advancement raiz = am.getAdvancements().get(new net.minecraft.util.ResourceLocation("renacer", "raiz"));
+            check(raiz != null, "llega la pestaña de logros de Renacer");
+            if (raiz != null) {
+                am.setSelectedTab(raiz, true);
+            }
+            mc.setScreen(new net.minecraft.client.gui.advancements.AdvancementsScreen(am));
+            return true;
+        });
+        esperar("logros", 20);
+        foto("f13_logros");
+        paso("cierra los logros", mc -> {
+            mc.setScreen(null);
+            return true;
+        });
+        fin();
+    }
+
     /** El ritual de muestra para el video: la cámara da vueltas al altar de noche, sin interfaz. */
     private static void video() {
         entrar();
@@ -366,6 +489,16 @@ public final class PruebaCliente {
         }
         TileEntity te = mc.level.getBlockEntity(ALTAR);
         return te instanceof AltarTile ? ((AltarTile) te).tiempo(0) : -1;
+    }
+
+    /** En qué va la ofrenda del tótem (0..40, y más de 40 ya en el ritual); -1 si no hay alma comprada en el altar. */
+    private static float ofrenda() {
+        Minecraft mc = Minecraft.getInstance();
+        TileEntity te = mc.level == null ? null : mc.level.getBlockEntity(ALTAR);
+        if (!(te instanceof AltarTile) || !((AltarTile) te).enRitual() || !((AltarTile) te).comprada) {
+            return -1;
+        }
+        return ((AltarTile) te).tiempo(0) + Ritual.OFRENDA;
     }
 
     private static CuerpoEntity cuerpo(Minecraft mc) {

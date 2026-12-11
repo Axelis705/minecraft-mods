@@ -1,0 +1,152 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.harvest_crops.calabaza_gigante",
+    "texture_width": 64,
+    "texture_height": 64
+   },
+   "bones": [
+    {
+     "name": "cal",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -7.0,
+        -6.0,
+        -7.0
+       ],
+       "size": [
+        14,
+        12,
+        14
+       ],
+       "uv": [
+        0,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -0.75,
+        6.0,
+        -0.75
+       ],
+       "size": [
+        1.5,
+        2,
+        1.5
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          58,
+          0
+         ],
+         "uv_size": [
+          2,
+          2
+         ]
+        },
+        "down": {
+         "uv": [
+          60,
+          0
+         ],
+         "uv_size": [
+          2,
+          2
+         ]
+        },
+        "east": {
+         "uv": [
+          56,
+          2
+         ],
+         "uv_size": [
+          2,
+          2
+         ]
+        },
+        "north": {
+         "uv": [
+          58,
+          2
+         ],
+         "uv_size": [
+          2,
+          2
+         ]
+        },
+        "west": {
+         "uv": [
+          60,
+          2
+         ],
+         "uv_size": [
+          2,
+          2
+         ]
+        },
+        "south": {
+         "uv": [
+          62,
+          2
+         ],
+         "uv_size": [
+          2,
+          2
+         ]
+        }
+       }
+      }
+     ]
+    },
+    {
+     "name": "cal_cara",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "parent": "cal",
+     "cubes": [
+      {
+       "origin": [
+        -7.0,
+        -6.0,
+        -7.05
+       ],
+       "size": [
+        14,
+        12,
+        0
+       ],
+       "uv": {
+        "north": {
+         "uv": [
+          0,
+          26
+         ],
+         "uv_size": [
+          14,
+          12
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ],
+   "axelis_glow": [
+    "cal_cara"
+   ]
+  }
+ ]
+}

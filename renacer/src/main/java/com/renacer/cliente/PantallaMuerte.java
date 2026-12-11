@@ -130,7 +130,7 @@ public class PantallaMuerte extends Screen {
         int alfa = Math.max(4, (int) (aparece * 255)) << 24;
         ms.pushPose();
         ms.translate(cx, height * 0.13F, 0);
-        ms.scale(2.2F, 2.2F, 2.2F);
+        ms.scale(1.8F, 1.8F, 1.8F);
         drawCenteredString(ms, font, title.copy().withStyle(TextFormatting.BOLD), 0, 0, 0xFF5050 | alfa);
         ms.popPose();
         if (causa != null && !causa.getString().isEmpty()) {

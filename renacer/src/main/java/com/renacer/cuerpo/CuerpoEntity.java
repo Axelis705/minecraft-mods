@@ -153,6 +153,23 @@ public class CuerpoEntity extends Entity {
         return false;
     }
 
+    /**
+     * {@code /kill} y los que limpian entidades no se llevan un cuerpo mientras su alma vaga con la reliquia ahí (se perdería): solo suelta
+     * unas chispas. Si ya no hace falta (renació o es un cuerpo viejo), sí se va.
+     */
+    @Override
+    public void kill() {
+        if (level instanceof ServerWorld && deshacer() < 0) {
+            UUID u = dueno();
+            Alma a = u == null ? null : Almas.get(((ServerWorld) level).getServer()).de(u);
+            if (a != null && a.estado == Alma.CUERPO && getUUID().equals(a.cuerpo)) {
+                ((ServerWorld) level).sendParticles(ParticleTypes.SOUL, getX(), getY() + 0.4, getZ(), 12, 0.4, 0.2, 0.4, 0.02);
+                return;
+            }
+        }
+        super.kill();
+    }
+
     @Override
     public boolean isPickable() {
         return deshacer() < 0;

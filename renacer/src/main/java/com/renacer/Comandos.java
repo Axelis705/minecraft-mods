@@ -1,6 +1,7 @@
 package com.renacer;
 
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
@@ -29,7 +30,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Comandos: {@code /mision <muerto> <jugador|todos>} (cualquiera) y {@code /renacer estado|modo|revivir|probar|prueba}.
+ * Comandos: {@code /mision <muerto> <jugador|todos>} (cualquiera) y {@code /renacer estado|modo|revivir|precio|comprar|probar|prueba}.
  */
 public final class Comandos {
     private Comandos() {
@@ -55,12 +56,23 @@ public final class Comandos {
         d.register(Commands.literal("renacer")
                 .executes(Comandos::estado)
                 .then(Commands.literal("estado").executes(Comandos::estado))
+                .then(Commands.literal("ayuda").executes(Comandos::ayuda))
                 .then(Commands.literal("modo").requires(s -> s.hasPermission(2))
                         .then(Commands.literal(Almas.TODOS).executes(c -> modo(c, Almas.TODOS)))
                         .then(Commands.literal(Almas.CERCANIA).executes(c -> modo(c, Almas.CERCANIA)))
                         .then(Commands.literal(Almas.MANUAL).executes(c -> modo(c, Almas.MANUAL))))
                 .then(Commands.literal("revivir").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("muerto", StringArgumentType.word()).suggests(MUERTOS).executes(Comandos::revivir)))
+                // cuánto cuesta comprar un alma en el altar (tótems y niveles de quien la compra); sin números, lo dice
+                .then(Commands.literal("precio").executes(Comandos::verPrecio)
+                        .then(Commands.argument("totems", IntegerArgumentType.integer(0, 64)).requires(s -> s.hasPermission(2))
+                                .executes(c -> precio(c, IntegerArgumentType.getInteger(c, "totems"), 0))
+                                .then(Commands.argument("niveles", IntegerArgumentType.integer(0, 1000))
+                                        .executes(c -> precio(c, IntegerArgumentType.getInteger(c, "totems"), IntegerArgumentType.getInteger(c, "niveles"))))))
+                // si se pueden comprar almas o no (solo con su reliquia)
+                .then(Commands.literal("comprar").requires(s -> s.hasPermission(2))
+                        .then(Commands.literal("si").executes(c -> comprar(c, true)))
+                        .then(Commands.literal("no").executes(c -> comprar(c, false))))
                 .then(Commands.literal("probar").requires(s -> s.hasPermission(2)).executes(c -> probar(c, null, false))
                         // el ritual de muestra en el altar más cercano (si no hay, pone uno frente a ti)
                         .then(Commands.literal("ritual").executes(c -> probar(c, null, false)))
@@ -68,6 +80,12 @@ public final class Comandos {
                         .then(Commands.literal("pelicula").executes(c -> probar(c, null, true)))
                         // un alma de prueba muere frente a ti (con tu piel): toma su reliquia y haz todo el rescate tú solo
                         .then(Commands.literal("cuerpo").executes(Comandos::probarCuerpo))
+                        // un fantasma con tu piel da vueltas frente a ti: así te ven los vivos cuando eres alma
+                        .then(Commands.literal("fantasma").executes(c -> {
+                            Apariciones.probar(c.getSource().getPlayerOrException());
+                            c.getSource().sendSuccess(new TranslationTextComponent("renacer.cmd.fantasma").withStyle(TextFormatting.AQUA), false);
+                            return 1;
+                        }))
                         .then(Commands.argument("altar", BlockPosArgument.blockPos())
                                 .executes(c -> probar(c, BlockPosArgument.getLoadedBlockPos(c, "altar"), false))))
                 .then(Commands.literal("dev").requires(s -> s.hasPermission(2))
@@ -116,6 +134,8 @@ public final class Comandos {
         Almas almas = Almas.get(c.getSource().getServer());
         CommandSource s = c.getSource();
         s.sendSuccess(new TranslationTextComponent("renacer.cmd.estado", almas.modo).withStyle(TextFormatting.AQUA), false);
+        s.sendSuccess((almas.comprar ? new TranslationTextComponent("renacer.cmd.precio", Muerte.precio(almas.precioTotems, almas.precioNiveles))
+                : new TranslationTextComponent("renacer.cmd.comprar_apagado")).withStyle(TextFormatting.GRAY), false);
         int n = 0;
         for (Alma a : almas.almas.values()) {
             String donde;
@@ -124,7 +144,8 @@ public final class Comandos {
                     donde = new TranslationTextComponent("renacer.estado.cuerpo", (int) a.x, (int) a.y, (int) a.z).getString();
                     break;
                 case Alma.LLEVADA:
-                    donde = a.portadorNombre.isEmpty() ? new TranslationTextComponent("renacer.estado.suelo", (int) a.rx, (int) a.ry, (int) a.rz).getString()
+                    donde = Muerte.laTrae(c.getSource().getServer(), a) == null
+                            ? new TranslationTextComponent("renacer.estado.suelo", (int) a.rx, (int) a.ry, (int) a.rz).getString()
                             : new TranslationTextComponent("renacer.estado.llevada", a.portadorNombre).getString();
                     break;
                 case Alma.RITUAL:
@@ -150,6 +171,56 @@ public final class Comandos {
         almas.setDirty();
         Renacer.LOGGER.info("RENACER_MODO {}", modo);
         c.getSource().sendSuccess(new TranslationTextComponent("renacer.cmd.modo." + modo), true);
+        Muerte.sync(c.getSource().getServer());
+        return 1;
+    }
+
+    /** {@code /renacer ayuda}: cómo se juega y los comandos (los de administrador, solo a quien puede usarlos). */
+    private static int ayuda(CommandContext<CommandSource> c) {
+        CommandSource s = c.getSource();
+        Almas almas = Almas.get(s.getServer());
+        s.sendSuccess(new TranslationTextComponent("renacer.ayuda.titulo").withStyle(TextFormatting.AQUA, TextFormatting.BOLD), false);
+        for (int i = 1; i <= 5; i++) {
+            if (i == 5 && !almas.comprar) {
+                continue;
+            }
+            s.sendSuccess(new TranslationTextComponent("renacer.ayuda." + i, Muerte.precio(almas.precioTotems, almas.precioNiveles))
+                    .withStyle(TextFormatting.GRAY), false);
+        }
+        if (s.hasPermission(2)) {
+            s.sendSuccess(new TranslationTextComponent("renacer.ayuda.ops").withStyle(TextFormatting.GOLD), false);
+            for (int i = 1; i <= 5; i++) {
+                s.sendSuccess(new TranslationTextComponent("renacer.ayuda.op" + i).withStyle(TextFormatting.GRAY), false);
+            }
+        }
+        return 1;
+    }
+
+    private static int verPrecio(CommandContext<CommandSource> c) {
+        Almas almas = Almas.get(c.getSource().getServer());
+        c.getSource().sendSuccess(almas.comprar ? new TranslationTextComponent("renacer.cmd.precio", Muerte.precio(almas.precioTotems, almas.precioNiveles))
+                : new TranslationTextComponent("renacer.cmd.comprar_apagado"), false);
+        return 1;
+    }
+
+    private static int precio(CommandContext<CommandSource> c, int totems, int niveles) {
+        Almas almas = Almas.get(c.getSource().getServer());
+        almas.precioTotems = totems;
+        almas.precioNiveles = niveles;
+        almas.setDirty();
+        Renacer.LOGGER.info("RENACER_PRECIO {} totems {} niveles", totems, niveles);
+        c.getSource().sendSuccess(new TranslationTextComponent("renacer.cmd.precio_puesto", Muerte.precio(totems, niveles)).withStyle(TextFormatting.GOLD), true);
+        Muerte.sync(c.getSource().getServer());
+        return 1;
+    }
+
+    private static int comprar(CommandContext<CommandSource> c, boolean si) {
+        Almas almas = Almas.get(c.getSource().getServer());
+        almas.comprar = si;
+        almas.setDirty();
+        Renacer.LOGGER.info("RENACER_COMPRAR {}", si);
+        c.getSource().sendSuccess(si ? new TranslationTextComponent("renacer.cmd.comprar.si", Muerte.precio(almas.precioTotems, almas.precioNiveles))
+                : new TranslationTextComponent("renacer.cmd.comprar.no"), true);
         Muerte.sync(c.getSource().getServer());
         return 1;
     }

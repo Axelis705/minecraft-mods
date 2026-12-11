@@ -19,6 +19,9 @@ public final class DatosCliente {
     /** ¿El servidor tiene el mod? (ya mandó algo). */
     public static volatile boolean conMod;
     public static volatile String modo = "todos";
+    /** Si se puede comprar un alma en el altar y cuánto cuesta (tótems y niveles). */
+    public static volatile boolean comprar = true;
+    public static volatile int precioTotems = 1, precioNiveles;
 
     public static void recibir(MsgAlmas m) {
         almas = new ArrayList<>(m.lista);
@@ -28,6 +31,9 @@ public final class DatosCliente {
         }
         muertos = s;
         modo = m.modo;
+        comprar = m.comprar;
+        precioTotems = m.precioTotems;
+        precioNiveles = m.precioNiveles;
         conMod = true;
     }
 

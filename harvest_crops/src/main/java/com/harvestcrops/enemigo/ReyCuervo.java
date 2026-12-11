@@ -47,7 +47,9 @@ import java.util.UUID;
  *     <li><b>Invocar</b>: grazna al cielo y llegan cuervitos (y blindados en la furia).</li>
  *     <li><b>Robo</b>: baja sobre lo más maduro y se lleva un buen pedazo de la cosecha.</li>
  *     <li><b>Tormenta</b> (furioso): gira con las alas abiertas y suelta plumas a todos lados.</li>
+ *     <li><b>Ventarrón</b> (furioso): aletea con todo hacia alguien y avienta lejos a los que estén en el cono azul.</li>
  * </ul>
+ * A veces, después de una picada, se le <b>atora el pico</b> en la tierra: 3 segundos quieto en el suelo recibiendo más daño.
  * Tres fases con su música (furioso al 55 %, último vuelo al 20 %). Como todos los de la granja: solo le hacen daño los que juegan limpio,
  * trae más vida con más gente en la zona y se va si se acaba la oleada.
  */
@@ -74,16 +76,22 @@ public class ReyCuervo extends Jefe implements Enemigo {
                 }
             });
 
+    private static final Ataque VENTARRON = new Ataque("ventarron").clip("ventarron").dura(36).golpe(12).distancia(0, 16).peso(2).espera(140)
+            .despues(25).alEmpezar((j, t) -> ((ReyCuervo) j).empezarVentarron(t)).alGolpe((j, t) -> ((ReyCuervo) j).ventarron());
+    /** Se le atoró el pico en la tierra después de una picada (no se elige solo). Recibe 50 % más de daño. */
+    static final Ataque ATORADO = new Ataque("atorado").clip("atorado").dura(60).golpe(-1).espera(0).despues(20)
+            .mientras((j, t, k) -> ((ReyCuervo) j).atorado(k));
+
     private static final List<Fase> FASES = List.of(
             new Fase(1F).color(BossEvent.BossBarColor.PURPLE).musica(M + ":musica.rey_1").ataque(PICADA).ataque(PLUMAS).ataque(INVOCAR)
                     .ataque(ROBO),
             new Fase(0.55F).color(BossEvent.BossBarColor.RED).titulo(Component.translatable(M + ".rey.fase2"), 0xFF5A4A)
                     .subtitulo(Component.translatable(M + ".rey.fase2_sub")).entrada("caw", 30).dano(1.25F).rapidez(1.3F).aspecto(1)
-                    .musica(M + ":musica.rey_2").ataque(PICADA).ataque(PLUMAS).ataque(INVOCAR).ataque(ROBO).ataque(TORMENTA),
+                    .musica(M + ":musica.rey_2").ataque(PICADA).ataque(PLUMAS).ataque(INVOCAR).ataque(ROBO).ataque(TORMENTA).ataque(VENTARRON),
             new Fase(0.2F).color(BossEvent.BossBarColor.YELLOW).titulo(Component.translatable(M + ".rey.fase3"), 0xFFC040)
                     .subtitulo(Component.translatable(M + ".rey.fase3_sub")).entrada("invocar", 40).dano(1.4F).rapidez(1.55F).aspecto(2)
                     .musica(M + ":musica.rey_3").alEntrar(j -> ((ReyCuervo) j).invocar()).ataque(PICADA).ataque(TORMENTA).ataque(PLUMAS)
-                    .ataque(INVOCAR));
+                    .ataque(INVOCAR).ataque(VENTARRON));
 
     private UUID granja;
     private float vidaBase = -1;
@@ -92,6 +100,10 @@ public class ReyCuervo extends Jefe implements Enemigo {
     /** Picada: de dónde a dónde. Robo: qué cultivo. */
     private Vec3 destino;
     private BlockPos robado;
+    /** Esta picada termina con el pico atorado. */
+    private boolean atorar;
+    /** Ventarrón: desde dónde sopla (en el suelo). */
+    private Vec3 soplo;
 
     public ReyCuervo(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -125,6 +137,27 @@ public class ReyCuervo extends Jefe implements Enemigo {
     @Override
     protected double alcanceCaminar() {
         return 999; // no camina: vuela en círculos (aiStep)
+    }
+
+    /** Un ataque por su nombre (también "atorado", que no está en las fases): para el comando de pruebas. */
+    public Ataque ataquePrueba(String id) {
+        if ("atorado".equals(id)) {
+            // como si acabara de caer en picada aquí abajo (el suelo puede estar a más de 8 bloques: se busca bloque por bloque)
+            BlockPos.MutableBlockPos m = blockPosition().mutable();
+            for (int i = 0; i < 48 && level().getBlockState(m).getCollisionShape(level(), m).isEmpty(); i++) {
+                m.move(0, -1, 0);
+            }
+            destino = Combate.alSuelo(level(), new Vec3(getX(), m.getY() + 1.5, getZ()));
+            return ATORADO;
+        }
+        return buscarAtaque(id);
+    }
+
+    /** (Lo llama el Core al recibir daño) con el pico atorado recibe más. */
+    @Override
+    public float alRecibirDano(DamageSource src, float amount) {
+        amount = super.alRecibirDano(src, amount);
+        return ataqueActual() == ATORADO ? amount * 1.5F : amount;
     }
 
     // ------------------------------------------------------------------ granja (Enemigo)
@@ -274,11 +307,17 @@ public class ReyCuervo extends Jefe implements Enemigo {
         Vec3 donde = t != null ? t.position() : position().add(Combate.adelante(getYRot()).scale(8));
         destino = Combate.alSuelo(level(), donde);
         Aviso.circulo(level(), destino, 3.4F, 20).color(Aviso.ROJO).dano(this, dano(PICADA_DMG)).empuje(1.1, 0.6).particulas("cloud")
-                .temblor(0.5F).lanzar();
+                .temblor(0.5F).soloA(e -> !(e instanceof Enemigo)).lanzar();
     }
 
     void picada(int k) {
         if (destino == null) {
+            return;
+        }
+        if (k == 21 && atorar) {
+            // se le atoró el pico
+            atorar = false;
+            empezar(ATORADO, getTarget());
             return;
         }
         if (k < 8) {
@@ -312,6 +351,61 @@ public class ReyCuervo extends Jefe implements Enemigo {
         }
         Combate.anillo(sl, "cloud", destino.add(0, 0.2, 0), 2.4, 18);
         Fx.shakeNear(this, 18, 0.45F, 14);
+        atorar = getRandom().nextFloat() < (fase() >= 1 ? 0.45F : 0.3F);
+    }
+
+    /** Atorado: quieto en el suelo, aletea para zafarse; al final se suelta con un graznido. */
+    void atorado(int k) {
+        setDeltaMovement(Vec3.ZERO);
+        if (destino != null) {
+            setPos(destino.x, destino.y + 0.3, destino.z);
+        }
+        if (k == 1) {
+            if (level() instanceof ServerLevel sl) {
+                BlockPos b = BlockPos.containing(position()).below();
+                sl.levelEvent(2001, b.above(), net.minecraft.world.level.block.Block.getId(sl.getBlockState(b)));
+            }
+            for (Player p : level().players()) {
+                if (p.distanceTo(this) < 40) {
+                    com.axeliscore.plat.Plat.msg(p, Component.translatable(M + ".rey.atorado"), true);
+                }
+            }
+            HarvestCrops.LOGGER.info("HARVEST_JEFE rey_cuervo atorado");
+        }
+        if (k % 6 == 0) {
+            double a = k * 0.5;
+            Combate.particulas(level(), "crit", position().add(Math.cos(a) * 0.8, 1.6, Math.sin(a) * 0.8), 3, 0.1, 0.05, 0.1, 0.05);
+        }
+        if (k == 56) {
+            Combate.particulas(level(), "cloud", position().add(0, 0.5, 0), 14, 0.8, 0.2, 0.8, 0.05);
+            Combate.sonido(level(), position(), M + ":rey.graznido", 2F, 1.1F);
+        }
+    }
+
+    void empezarVentarron(LivingEntity t) {
+        if (t == null) {
+            return;
+        }
+        float giro = Combate.giro(position(), t.position());
+        soplo = Combate.alSuelo(level(), new Vec3(getX(), t.getY() + 1, getZ()));
+        Aviso.cono(level(), soplo, giro, 14F, 50F, 12).color(Aviso.AZUL).dano(this, dano(3)).empuje(2.4, 0.55)
+                .soloA(e -> !(e instanceof Enemigo)).lanzar();
+    }
+
+    /** El aletazo: una ráfaga de nubes que barre el cono. */
+    void ventarron() {
+        if (!(level() instanceof ServerLevel sl) || soplo == null) {
+            return;
+        }
+        float giro = getYRot();
+        Vec3 base = soplo;
+        for (int i = -2; i <= 2; i++) {
+            Vec3 f = Combate.adelante(giro + i * 10F);
+            for (double d = 2; d <= 13; d += 1.5) {
+                Combate.particulas(sl, "cloud", base.add(f.scale(d)).add(0, 0.8, 0), 1, 0.2, 0.3, 0.2, 0.15);
+            }
+        }
+        Fx.shakeNear(this, 16, 0.35F, 10);
     }
 
     void plumas(LivingEntity t, int n) {

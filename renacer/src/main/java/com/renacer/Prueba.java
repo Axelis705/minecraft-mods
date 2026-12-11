@@ -26,7 +26,8 @@ import java.util.UUID;
 
 /**
  * Prueba automática del servidor ({@code /renacer prueba}): un jugador de mentira muere, otro le saca la reliquia, se le da la misión, la
- * lleva al altar y, al terminar el ritual, renace con su inventario y sin experiencia. Escribe RENACER_PRUEBA ok/FALLO en el registro.
+ * lleva al altar y, al terminar el ritual, renace con su inventario y sin experiencia. Luego muere otra vez y el otro compra su alma en el
+ * altar (sin tótem no, sin niveles no, lejos no; con todo sí). Escribe RENACER_PRUEBA ok/FALLO en el registro.
  */
 public final class Prueba {
     private Prueba() {
@@ -39,6 +40,10 @@ public final class Prueba {
     private static int fallos;
     private static FakePlayer muerto, rescate;
     private static BlockPos altarPos;
+    private static UUID cuerpoViejo;
+    /** El precio que tenía el servidor (se regresa al terminar). */
+    private static int antesTotems = 1, antesNiveles;
+    private static boolean antesComprar = true;
 
     public static void empezar(MinecraftServer s) {
         if (!registrado) {
@@ -84,6 +89,7 @@ public final class Prueba {
         Almas almas = Almas.get(s);
         switch (paso) {
             case 0: {
+                ok(Logros.cargados(s), "los logros y la receta del altar se cargaron");
                 almas.almas.remove(MUERTO);
                 muerto = FakePlayerFactory.get(w, new GameProfile(MUERTO, "Muerto_Prueba"));
                 rescate = FakePlayerFactory.get(w, new GameProfile(RESCATE, "Rescate_Prueba"));
@@ -192,6 +198,90 @@ public final class Prueba {
                 ok(muerto.experienceLevel == 0, "sigue sin experiencia");
                 ok(new BlockPos(muerto.getX(), muerto.getY(), muerto.getZ()).distSqr(altarPos.above()) <= 2,
                         "aparece sobre el altar (" + (int) muerto.getX() + " " + (int) muerto.getY() + " " + (int) muerto.getZ() + ")");
+                paso = 5;
+                espera = 10;
+                break;
+            }
+            case 5: {
+                // comprar su alma (por si murió muy lejos): muere otra vez y Rescate_Prueba la compra en el altar
+                antesTotems = almas.precioTotems;
+                antesNiveles = almas.precioNiveles;
+                antesComprar = almas.comprar;
+                almas.comprar = true;
+                almas.precioTotems = 1;
+                almas.precioNiveles = 5;
+                muerto.setGameMode(GameType.SURVIVAL);
+                muerto.moveTo(8.5, 4, 8.5, 0, 0);
+                Alma a = Muerte.morir(muerto);
+                ok(a != null && a.estado == Alma.CUERPO, "muere otra vez (para comprar su alma)");
+                if (a == null) {
+                    paso = -1;
+                    return;
+                }
+                // su cuerpo no se va con /kill; y si algo lo borra, a los 3 segundos sale otro con su reliquia
+                Entity viejo = a.cuerpo == null ? null : w.getEntity(a.cuerpo);
+                ok(viejo instanceof CuerpoEntity, "su cuerpo esta ahi");
+                if (viejo == null) {
+                    paso = -1;
+                    return;
+                }
+                viejo.kill();
+                ok(viejo.isAlive(), "/kill no se lleva el cuerpo mientras su reliquia esta ahi");
+                viejo.remove();
+                cuerpoViejo = viejo.getUUID();
+                paso = 8;
+                espera = 90;
+                break;
+            }
+            case 8: {
+                Alma a = almas.de(MUERTO);
+                Entity nuevo = a == null || a.cuerpo == null ? null : w.getEntity(a.cuerpo);
+                ok(nuevo instanceof CuerpoEntity && nuevo.isAlive() && !nuevo.getUUID().equals(cuerpoViejo) && ((CuerpoEntity) nuevo).conReliquia(),
+                        "si el cuerpo se pierde, sale otro con su reliquia");
+                if (a == null) {
+                    paso = -1;
+                    return;
+                }
+                rescate.setGameMode(GameType.SURVIVAL);
+                rescate.inventory.clearContent();
+                rescate.experienceLevel = 3;
+                rescate.moveTo(6.5, 4, 8.5, 0, 0);
+                ok("totems".equals(Muerte.comprar(rescate, MUERTO, altarPos)), "compra: sin totem no se puede");
+                rescate.inventory.add(new ItemStack(Items.TOTEM_OF_UNDYING));
+                ok("niveles".equals(Muerte.comprar(rescate, MUERTO, altarPos)), "compra: con el totem pero sin los 5 niveles no se puede");
+                rescate.experienceLevel = 8;
+                rescate.moveTo(60.5, 4, 8.5, 0, 0);
+                ok("lejos".equals(Muerte.comprar(rescate, MUERTO, altarPos)), "compra: lejos del altar no se puede");
+                rescate.moveTo(6.5, 4, 8.5, 0, 0);
+                Entity e = a.cuerpo == null ? null : w.getEntity(a.cuerpo);
+                String r = Muerte.comprar(rescate, MUERTO, altarPos);
+                ok("ok".equals(r), "compra: con el totem y los niveles, junto al altar, se compra (" + r + ")");
+                ok(rescate.inventory.countItem(Items.TOTEM_OF_UNDYING) == 0, "compra: se gasta el totem");
+                ok(rescate.experienceLevel == 3, "compra: se gastan los 5 niveles (le quedan " + rescate.experienceLevel + ")");
+                TileEntity te = w.getBlockEntity(altarPos);
+                ok(te instanceof AltarTile && ((AltarTile) te).enRitual(), "compra: empieza el ritual en el altar");
+                ok(a.estado == Alma.RITUAL && "Rescate_Prueba".equals(a.portadorNombre), "compra: el alma esta en su ritual (gracias a Rescate_Prueba)");
+                ok(e instanceof CuerpoEntity && !((CuerpoEntity) e).conReliquia(), "compra: su cuerpo se queda sin la reliquia");
+                ok("ritual".equals(Muerte.comprar(rescate, MUERTO, altarPos)), "compra: no se compra dos veces");
+                ok(te instanceof AltarTile && ((AltarTile) te).comprada && ((AltarTile) te).tiempo(0) < 0, "compra: antes del ritual va la ofrenda del totem");
+                paso = 6;
+                espera = Ritual.OFRENDA + Ritual.RENACE + 10;
+                break;
+            }
+            case 6: {
+                Alma a = almas.de(MUERTO);
+                ok(a != null && a.estado == Alma.PENDIENTE, "compra: renace (pendiente hasta que entre)");
+                paso = 7;
+                espera = Ritual.FIN - Ritual.RENACE + 20;
+                break;
+            }
+            case 7: {
+                Muerte.entrar(muerto);
+                ok(almas.de(MUERTO) == null && muerto.inventory.countItem(Items.DIAMOND) == 5, "compra: vuelve con su inventario");
+                almas.precioTotems = antesTotems;
+                almas.precioNiveles = antesNiveles;
+                almas.comprar = antesComprar;
+                almas.setDirty();
                 Renacer.LOGGER.info("RENACER_PRUEBA_FIN fallos={}", fallos);
                 paso = -1;
                 break;

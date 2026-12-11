@@ -765,11 +765,13 @@ public final class Sentidos {
         return true;
     }
 
-    /** El z local más adelantado del equipo (el primero que va llegando). */
+    /** El z local más adelantado del equipo (el primero que va llegando; un espectador no cuenta: no va caminando con ellos). */
     private static double frente(List<Entity> ents, BlockPos o) {
         double z = -1e9;
         for (Entity e : ents) {
-            z = Math.max(z, e.getZ() - o.getZ());
+            if (juega(e)) {
+                z = Math.max(z, e.getZ() - o.getZ());
+            }
         }
         return z;
     }
@@ -2561,7 +2563,10 @@ public final class Sentidos {
         return new double[] {px, pz};
     }
 
-    /** Para probar: esa pieza, parada en la placa del recibidor (los demás de su equipo junto a ella). */
+    /**
+     * Para probar: esa pieza, parada en la placa del recibidor, y los demás de su equipo a dos bloques de ella (junto a la palanca: la
+     * alcanzan, y la cadena también; si se quedaran lejos, la cadena la jalaría fuera de la placa).
+     */
     public static boolean aLaPlaca(MinecraftServer s, Pieza p) {
         Equipo eq = equipoDe(p.id);
         BlockPos b = eq == null ? null : Complejo.pos(s, eq.pre() + "placa");
@@ -2569,15 +2574,32 @@ public final class Sentidos {
         if (b == null || e == null || fase != Fase.JUEGO) {
             return false;
         }
-        if (e instanceof ServerPlayer sp) {
-            sp.teleportTo(s.overworld(), b.getX() + 0.5, b.getY(), b.getZ() + 0.5, sp.getYRot(), sp.getXRot());
-        } else {
-            e.moveTo(b.getX() + 0.5, b.getY(), b.getZ() + 0.5);
+        for (UUID id : eq.ids) {
+            Entity x = ent(s, id);
+            if (x == null) {
+                continue;
+            }
+            // la palanca está tres bloques al oeste de la placa: los demás, parados entre las dos (a dos de la placa), mirándola
+            double px = x == e ? b.getX() + 0.5 : b.getX() - 1.5, py = b.getY(), pz = b.getZ() + 0.5;
+            float yaw = x == e ? 90F : -90F;
+            if (x instanceof ServerPlayer sp) {
+                sp.teleportTo(s.overworld(), px, py, pz, yaw, 10F);
+            } else {
+                x.moveTo(px, py, pz, yaw, 0F);
+            }
+            x.setDeltaMovement(Vec3.ZERO);
         }
         for (Cuerda c : eq.cuerdas) {
             c.pivotes.clear();
         }
+        cambio = true;
         return true;
+    }
+
+    /** Para probar (y encuadrar las fotos): dónde empieza el circuito del equipo de esa pieza (todo lo de Circuito va de ahí). */
+    public static BlockPos origenDe(MinecraftServer s, Pieza p) {
+        Equipo eq = equipoDe(p.id);
+        return eq == null ? null : Complejo.origen(s, "circ_" + eq.k);
     }
 
     /** Para probar: jala una palanca del cuarto de las muñecas del equipo de esa pieza (-1: la del recibidor; 0..2: las del final). */

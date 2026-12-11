@@ -44,6 +44,100 @@
      }
     }
    }
+  },
+  "animation.jugador.esposado_linterna": {
+   "loop": true,
+   "animation_length": 3.0,
+   "bones": {
+    "right_arm": {
+     "rotation": {
+      "0.0": [
+       -75,
+       -20,
+       0
+      ],
+      "1.5": [
+       -73,
+       -20,
+       0.6
+      ],
+      "3.0": [
+       -75,
+       -20,
+       0
+      ]
+     }
+    },
+    "left_arm": {
+     "rotation": {
+      "0.0": [
+       -75,
+       20,
+       0
+      ],
+      "1.5": [
+       -73,
+       20,
+       -0.6
+      ],
+      "3.0": [
+       -75,
+       20,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.jugador.linterna": {
+   "loop": true,
+   "animation_length": 3.0,
+   "bones": {
+    "right_arm": {
+     "rotation": {
+      "0.0": [
+       -75,
+       -20,
+       0
+      ],
+      "1.5": [
+       -73,
+       -20,
+       0.6
+      ],
+      "3.0": [
+       -75,
+       -20,
+       0
+      ]
+     }
+    }
+   }
+  },
+  "animation.jugador.linterna_izq": {
+   "loop": true,
+   "animation_length": 3.0,
+   "bones": {
+    "left_arm": {
+     "rotation": {
+      "0.0": [
+       -75,
+       20,
+       0
+      ],
+      "1.5": [
+       -73,
+       20,
+       -0.6
+      ],
+      "3.0": [
+       -75,
+       20,
+       0
+      ]
+     }
+    }
+   }
   }
  }
 }

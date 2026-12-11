@@ -131,17 +131,32 @@ def objeto():
         v = rot(off, *r)
         return [round(-v[i] * esc + extra[i], 2) for i in range(3)]
 
+    # Las cuentas van en el espacio del objeto (0..16, el centro en 8): el agarre y el vidrio están en x = 0, así que el espejo en x que
+    # hace el dibujante (ObjetoModelo) no les cambia nada. La mano izquierda usa los mismos números: Minecraft los voltea solo
+    # (ItemTransform.apply niega el giro en y y z y la x del movimiento).
+    #
+    # En tercera persona: el brazo que la lleva está a (-75, -20) (pose "linterna"/"esposado_linterna" de jugador_roles); con este
+    # giro la linterna apunta derecho al frente (las cuentas: la mano de Minecraft gira -90 en x y 180 en y antes del "display").
     tp = 0.6
     ag = (0.0, 1.5, 2.6)
-    tp_t = [round(-ag[0] * tp, 2), round(-(ag[1] - 8) * tp - 2.0, 2), round(-ag[2] * tp - 0.5, 2)]
+    r_tp = (15, -20, 0)
+    v = rot((ag[0], ag[1] - 8, ag[2]), *r_tp)
+    tp_t = [round(-v[0] * tp, 2), round(-v[1] * tp - 2.0, 2), round(-v[2] * tp - 0.5, 2)]
+    # En primera persona: el vidrio abajo a la derecha de la vista (a 0.26 a la derecha, 0.25 abajo y 0.66 al frente de los ojos) y la
+    # linterna apuntando casi al centro; Minecraft pone la mano derecha en (0.56, -0.52, -0.72) antes del "display".
+    fp = 0.7
+    r_fp = (2, 2, 0)
+    lente = (0.0, 1.5, -7.6)
+    mano, ojo = (0.56, -0.52, -0.72), (0.26, -0.25, -0.66)
+    v = rot((lente[0], lente[1] - 8, lente[2]), *r_fp)
+    fp_t = [round((ojo[i] - mano[i] - v[i] * fp / 16) * 16, 2) for i in range(3)]
     r_gui = (25, -135, 0)
     gui = 1.0
     display = {
-        'thirdperson_righthand': {'rotation': [0, 0, 0], 'translation': tp_t, 'scale': [tp] * 3},
-        'thirdperson_lefthand': {'rotation': [0, 0, 0], 'translation': tp_t, 'scale': [tp] * 3},
-        # en primera persona: abajo a la derecha, apuntando hacia adelante (un poquito hacia adentro)
-        'firstperson_righthand': {'rotation': [0, 6, 0], 'translation': [-1.0, 4.2, -1.5], 'scale': [0.8] * 3},
-        'firstperson_lefthand': {'rotation': [0, -6, 0], 'translation': [-1.0, 4.2, -1.5], 'scale': [0.8] * 3},
+        'thirdperson_righthand': {'rotation': list(r_tp), 'translation': tp_t, 'scale': [tp] * 3},
+        'thirdperson_lefthand': {'rotation': list(r_tp), 'translation': tp_t, 'scale': [tp] * 3},
+        'firstperson_righthand': {'rotation': list(r_fp), 'translation': fp_t, 'scale': [fp] * 3},
+        'firstperson_lefthand': {'rotation': list(r_fp), 'translation': fp_t, 'scale': [fp] * 3},
         'gui': {'rotation': list(r_gui), 'translation': centrar(r_gui, gui), 'scale': [gui] * 3},
         'ground': {'rotation': [0, 0, 0], 'translation': centrar((0, 0, 0), 0.6, (0, 2, 0)), 'scale': [0.6] * 3},
         'fixed': {'rotation': [0, -90, 0], 'translation': centrar((0, -90, 0), 0.9), 'scale': [0.9] * 3},

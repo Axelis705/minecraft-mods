@@ -25,6 +25,7 @@ public class Renacer {
         Registros.registrar(bus);
         bus.addListener(this::setup);
         Muerte.init();
+        Apariciones.init();
         MinecraftForge.EVENT_BUS.addListener(Comandos::registrar);
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.renacer.cliente.ClienteRenacer.init(bus));
         LOGGER.info("RENACER_OK cargado");

@@ -1,0 +1,22 @@
+{
+  "parent": "renacer:alma",
+  "display": {
+    "icon": {
+      "item": "minecraft:golden_apple"
+    },
+    "title": {
+      "translate": "advancements.renacer.renacido.title"
+    },
+    "description": {
+      "translate": "advancements.renacer.renacido.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "hecho": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

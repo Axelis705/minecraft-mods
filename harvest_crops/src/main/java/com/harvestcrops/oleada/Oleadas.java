@@ -20,8 +20,8 @@ public final class Oleadas {
     public static final int RONDAS = 10;
     /** Qué tan lejos de la orilla de la zona salen los cuervos (bloques). */
     public static final int LEJOS = 14;
-    /** Tipos (posiciones en la cola). */
-    public static final int COMUN = 0, CUERVITO = 1, LADRON = 2, BLINDADO = 3, REY = 4;
+    /** Tipos (posiciones en la cola). REY: jefe de la oleada 5; ESPANTAJO: jefe de la 10 (sale de la tierra en el centro). */
+    public static final int COMUN = 0, CUERVITO = 1, LADRON = 2, BLINDADO = 3, REY = 4, ESPANTAJO = 5;
 
     private Oleadas() {
     }
@@ -94,8 +94,8 @@ public final class Oleadas {
             quedan -= grupo;
         }
         if (esJefe(o)) {
-            // el jefe llega primero
-            g.cola.add(0, new int[] {REY, 1});
+            // el jefe llega primero: el Rey Cuervo en la 5, el Espantapájaros Maldito en la 10
+            g.cola.add(0, new int[] {o >= RONDAS ? ESPANTAJO : REY, 1});
         }
         g.porSalir = 0;
         for (int[] c : g.cola) {
@@ -112,6 +112,12 @@ public final class Oleadas {
         }
         int[] c = g.cola.remove(0);
         RandomSource r = l.getRandom();
+        if (c[0] == ESPANTAJO) {
+            espantajo(l, g);
+            g.porSalir--;
+            g.siguienteSalida = g.ticksOleada + 160;
+            return;
+        }
         double ang = r.nextDouble() * Math.PI * 2;
         for (int i = 0; i < c[1]; i++) {
             double a = ang + (r.nextDouble() - 0.5) * 0.5;
@@ -147,6 +153,23 @@ public final class Oleadas {
         g.siguienteSalida = g.ticksOleada + espera + (c[0] == BLINDADO ? 8 : 0) + (c[0] == REY ? 120 : 0);
     }
 
+    /** El Espantapájaros Maldito: enterrado (dormido) en el centro de la granja; sale cuando llega alguien. */
+    public static com.harvestcrops.enemigo.Espantajo espantajo(ServerLevel l, Granja g) {
+        com.harvestcrops.enemigo.Espantajo e = Plat.create(ModRegistry.ESPANTAJO.get(), l);
+        if (e == null) {
+            return null;
+        }
+        BlockPos cen = g.centro();
+        net.minecraft.world.phys.Vec3 p = com.axeliscore.combat.Combate.alSuelo(l, new net.minecraft.world.phys.Vec3(cen.getX() + 0.5, g.pos.getY() + 3,
+                cen.getZ() + 0.5));
+        e.moveTo(p.x, p.y, p.z, l.getRandom().nextFloat() * 360F, 0);
+        e.unirse(g, multVida(g));
+        l.addFreshEntity(e);
+        g.enemigos.add(e.getUUID());
+        com.harvestcrops.HarvestCrops.LOGGER.info("HARVEST_JEFE espantajo llega a {}", g.pos);
+        return e;
+    }
+
     private static int o(Granja g) {
         return g.oleada;
     }
@@ -154,6 +177,7 @@ public final class Oleadas {
     private static EntityType<?> tipo(int t) {
         return switch (t) {
             case REY -> ModRegistry.REY_CUERVO.get();
+            case ESPANTAJO -> ModRegistry.ESPANTAJO.get();
             case CUERVITO -> ModRegistry.CUERVITO.get();
             case LADRON -> ModRegistry.CUERVO_LADRON.get();
             case BLINDADO -> ModRegistry.CUERVO_BLINDADO.get();

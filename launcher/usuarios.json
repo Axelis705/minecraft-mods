@@ -66,8 +66,8 @@
       "sal": "6dbd51358ed950d4438489ad45b1bb61"
     },
     "mr.loles": {
-      "hash": "b69553e59edd94edd8111ef2ae17e8267e11e8a3733f42a89fcf9a6740094d9a",
-      "sal": "389866dfb60361670a2155c87e0dd6ef"
+      "hash": "0cb49c1f42e4871c4880ab24436d1b0f89022c77b055eee22d1153a7fb6a611b",
+      "sal": "7aee141e3e64c95fbf7712810179630d"
     },
     "odette": {
       "hash": "3f4f2d51955b07ed5454094f456c705ff67935c813c87615fd146d08cefacfc4",
@@ -108,6 +108,10 @@
     "the_rocko": {
       "hash": "c2182d55a8920faedeedb8568c746784f8712c7d775b10966278b0452369a205",
       "sal": "571ae9d23eede8f828a4069f8fe4760e"
+    },
+    "toroninja": {
+      "hash": "c841446a957602acc3a0e97d1f7f9ed691ac07a57a2b82e2d943217255273c04",
+      "sal": "77ce2cb8cfe66c8d58cf8d38234e1df3"
     },
     "ushio": {
       "hash": "5514b7f3208831cab32a5f23bc8c4aa80b86bca7d49922076bbabdaa872dbc88",

@@ -14,6 +14,7 @@ import net.minecraft.block.material.MaterialColor;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.particles.ParticleTypes;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ActionResultType;
@@ -30,7 +31,10 @@ import net.minecraftforge.common.ToolType;
 
 import java.util.Random;
 
-/** El Altar del Renacer: con clic derecho y la reliquia de alguien muerto empieza el ritual que lo hace renacer. */
+/**
+ * El Altar del Renacer: con clic derecho y la reliquia de alguien muerto empieza el ritual que lo hace renacer. Con un tótem de la
+ * inmortalidad en la mano se abre el Registro para comprar un alma (por si murió muy lejos); con la mano vacía, el Registro de almas.
+ */
 public class AltarBlock extends Block {
     private static final VoxelShape FORMA = VoxelShapes.or(
             box(0, 0, 0, 16, 6, 16),
@@ -71,6 +75,11 @@ public class AltarBlock extends Block {
             if (ReliquiaItem.esReliquia(st)) {
                 return ActionResultType.SUCCESS;
             }
+            // con un tótem: el Registro para comprar un alma en este altar
+            if (mano == Hand.MAIN_HAND && conTotem(p) && !p.isShiftKeyDown()) {
+                DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.renacer.cliente.RegistroAlmas.abrirCompra(pos));
+                return ActionResultType.SUCCESS;
+            }
             // con la mano vacía: abre el Registro de almas
             if (mano == Hand.MAIN_HAND && st.isEmpty() && !p.isShiftKeyDown() && !ReliquiaItem.esReliquia(p.getOffhandItem())) {
                 DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.renacer.cliente.RegistroAlmas.abrir());
@@ -88,6 +97,10 @@ public class AltarBlock extends Block {
             return ActionResultType.CONSUME;
         }
         if (!ReliquiaItem.esReliquia(st)) {
+            if (mano == Hand.MAIN_HAND && conTotem(p) && !p.isShiftKeyDown()) {
+                // la compra la pide su juego desde el Registro (MsgAccion.COMPRAR)
+                return ActionResultType.CONSUME;
+            }
             if (mano == Hand.MAIN_HAND && st.isEmpty() && !p.isShiftKeyDown() && !ReliquiaItem.esReliquia(p.getOffhandItem())) {
                 p.displayClientMessage(new TranslationTextComponent("renacer.altar.ayuda"), true);
                 return ActionResultType.CONSUME;
@@ -96,6 +109,12 @@ public class AltarBlock extends Block {
         }
         Muerte.usarAltar((ServerPlayerEntity) p, altar, st);
         return ActionResultType.CONSUME;
+    }
+
+    /** ¿Trae un tótem de la inmortalidad en la mano? (o en la otra mano, con la mano vacía). */
+    private static boolean conTotem(PlayerEntity p) {
+        ItemStack m = p.getMainHandItem();
+        return m.getItem() == Items.TOTEM_OF_UNDYING || m.isEmpty() && p.getOffhandItem().getItem() == Items.TOTEM_OF_UNDYING;
     }
 
     @Override

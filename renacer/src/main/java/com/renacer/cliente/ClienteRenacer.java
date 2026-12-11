@@ -21,6 +21,9 @@ public final class ClienteRenacer {
     public static void init(IEventBus bus) {
         bus.addListener(ClienteRenacer::setup);
         MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGH, Fantasmas::antes);
+        MinecraftForge.EVENT_BUS.addListener(Fantasmas::tick);
+        MinecraftForge.EVENT_BUS.addListener(Fantasmas::dibujar);
+        MinecraftForge.EVENT_BUS.addListener(Avisos::tick);
         MinecraftForge.EVENT_BUS.addListener(Pantalla::hud);
         MinecraftForge.EVENT_BUS.addListener(Pantalla::camara);
         MinecraftForge.EVENT_BUS.addListener(Pantalla::tick);

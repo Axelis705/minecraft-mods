@@ -61,7 +61,7 @@ public final class CamaraRitual {
             return;
         }
         float t = mc.level.getGameTime() - inicio;
-        if (t > hasta || t < -40) {
+        if (t > hasta || t < -Ritual.OFRENDA - 20) {
             activa = false;
             return;
         }
