@@ -131,7 +131,7 @@
   "renacer.compra.nadie": "Esa alma ya no vaga",
   "renacer.compra.alma": "Las almas no pueden comprar almas",
   "renacer.chat.compro": "✦ %s compró el alma de %s (%s): su ritual empieza en el altar…",
-  "renacer.registro.comprar": "¿Murió muy lejos? Con un tótem en la mano, clic derecho a un altar para comprar su alma (%s)",
+  "renacer.registro.comprar": "¿Murió lejos? Compra su alma: clic al altar con %s",
   "renacer.cmd.precio": "Comprar un alma en el altar cuesta: %s",
   "renacer.cmd.precio_puesto": "Ahora comprar un alma cuesta: %s",
   "renacer.cmd.comprar.si": "Ya se pueden comprar almas en el altar (%s)",

@@ -131,7 +131,7 @@
   "renacer.compra.nadie": "That soul no longer wanders",
   "renacer.compra.alma": "Souls can't buy souls",
   "renacer.chat.compro": "✦ %s bought %s's soul (%s): their ritual begins at the altar…",
-  "renacer.registro.comprar": "Died too far away? Right-click an altar holding a totem to buy their soul (%s)",
+  "renacer.registro.comprar": "Far away? Buy their soul: click an altar with %s",
   "renacer.cmd.precio": "Buying a soul at the altar costs: %s",
   "renacer.cmd.precio_puesto": "Buying a soul now costs: %s",
   "renacer.cmd.comprar.si": "Souls can now be bought at the altar (%s)",
