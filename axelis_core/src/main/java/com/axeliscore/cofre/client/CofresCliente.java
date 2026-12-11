@@ -76,6 +76,10 @@ public final class CofresCliente {
     /** Los candados como los ve este cliente (se adelanta al servidor para que el clic se sienta al instante). */
     private static long candados;
     private static boolean candadosListos;
+    /** Dónde empiezan las casillas del cofre abierto (para la barra de los cofres recorribles) y hasta dónde llegan a lo ancho. */
+    private static int cofreArriba, cofreDerecha;
+    /** La fila pedida al servidor que todavía no confirma (-1 = ninguna): así la rueda no se atora si se gira rápido. */
+    private static int filaPedida = -1;
     /** (Pruebas) Un mouse de mentira para las fotos: {x, y} en la pantalla, o null. */
     public static int[] raton;
 
@@ -88,6 +92,14 @@ public final class CofresCliente {
             candados = Nbt.l(t, "candados");
             candadosListos = true;
         });
+        ClientData.listen(Cofres.VENTANA, t -> filaPedida = -1);
+        //#if MC >= 26.1
+        //$$ ScreenEvent.MouseScrolled.Pre.BUS.addListener((java.util.function.Predicate<ScreenEvent.MouseScrolled.Pre>) CofresCliente::alRodar);
+        //$$ net.minecraftforge.event.entity.player.ItemTooltipEvent.BUS.addListener(CofresCliente::ayudaPlaca);
+        //#else
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CofresCliente::alRodar);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CofresCliente::ayudaPlaca);
+        //#endif
         //#if MC >= 26.1
         //$$ ScreenEvent.Init.Post.BUS.addListener(CofresCliente::alAbrir);
         //$$ ContainerScreenEvent.Render.Foreground.BUS.addListener(CofresCliente::alDibujar);
@@ -135,6 +147,9 @@ public final class CofresCliente {
         if (mioY == Integer.MAX_VALUE) {
             return;
         }
+        cofreArriba = cofreY;
+        cofreDerecha = cofreX + 17;
+        filaPedida = -1;
         List<Boton> l = new ArrayList<>();
         // los botones van pegados por fuera, a la izquierda de la ventana, uno por fila de casillas: los del cofre junto a las
         // filas del cofre y los del inventario junto a las del inventario
@@ -222,6 +237,11 @@ public final class CofresCliente {
                 g.blit(TEX, sl.x - 1, sl.y - 1, 7, 8, 48, 0, 7, 8, 64, 32);
             }
         }
+        // la barra de un cofre con más filas de las que caben
+        int[] v = vista(s);
+        if (v != null) {
+            barra(g, s, v, mx, my);
+        }
         // los botones
         for (Boton b : botones) {
             boolean aqui = tiene(b, s, mx, my);
@@ -246,6 +266,96 @@ public final class CofresCliente {
             lineas.add(Component.translatable("axelis_core.cofres.guardar.shift").withStyle(ChatFormatting.DARK_GRAY));
         }
         g.renderTooltip(Minecraft.getInstance().font, lineas, x, y);
+    }
+
+    // ---- cofres con más filas de las que caben en la ventana (los reforzados): una barra a la derecha y la rueda del mouse
+
+    private static final int BARRA_ANCHO = 6;
+
+    /** Cómo va la vista del cofre abierto: {filas en total, filas que se ven, primera fila}; null si el cofre cabe completo. */
+    private static int[] vista(AbstractContainerScreen<?> s) {
+        CompoundTag t = ClientData.get(Cofres.VENTANA);
+        int filas = Nbt.i(t, "filas"), ve = Nbt.i(t, "vista");
+        if (s != pantalla || Nbt.i(t, "id") != s.getMenu().containerId || ve <= 0 || filas <= ve) {
+            return null;
+        }
+        int fila = filaPedida >= 0 ? filaPedida : Nbt.i(t, "fila");
+        return new int[] {filas, ve, Math.max(0, Math.min(filas - ve, fila))};
+    }
+
+    /** Dónde va la barra: {x, y, alto} contando desde la esquina de la ventana (pegada por fuera, a la derecha de las filas del cofre). */
+    private static int[] dondeBarra(AbstractContainerScreen<?> s, int[] v) {
+        return new int[] {s.getXSize() + SEPARA, cofreArriba - 1, v[1] * FILA};
+    }
+
+    private static void barra(G g, AbstractContainerScreen<?> s, int[] v, int mx, int my) {
+        int[] b = dondeBarra(s, v);
+        int x = b[0], y = b[1], alto = b[2];
+        int mango = Math.max(10, alto * v[1] / v[0]), baja = (alto - mango) * v[2] / (v[0] - v[1]);
+        g.fill(x, y, x + BARRA_ANCHO, y + alto, 0xFF000000);
+        g.fill(x + 1, y + 1, x + BARRA_ANCHO - 1, y + alto - 1, 0xFF373737);
+        int my0 = y + baja;
+        g.fill(x + 1, my0 + 1, x + BARRA_ANCHO - 1, my0 + mango - 1, 0xFFC6C6C6);
+        g.fill(x + 1, my0 + 1, x + BARRA_ANCHO - 2, my0 + 2, 0xFFFFFFFF);
+        g.fill(x + 1, my0 + mango - 2, x + BARRA_ANCHO - 1, my0 + mango - 1, 0xFF555555);
+    }
+
+    /** Pide ver desde esa fila. */
+    public static void irAFila(int fila) {
+        Screen s = com.axeliscore.plat.client.Screens.current();
+        int[] v = s instanceof AbstractContainerScreen<?> acs ? vista(acs) : null;
+        if (v == null) {
+            return;
+        }
+        int f = Math.max(0, Math.min(v[0] - v[1], fila));
+        if (f == v[2]) {
+            return;
+        }
+        filaPedida = f;
+        CompoundTag t = new CompoundTag();
+        t.putString("que", "fila");
+        t.putInt("fila", f);
+        ClientData.send(Cofres.ACCION, t);
+    }
+
+    /** (Pruebas) {filas en total, filas que se ven, primera fila} del cofre abierto, o null. */
+    public static int[] vistaAbierta() {
+        return com.axeliscore.plat.client.Screens.current() instanceof AbstractContainerScreen<?> acs ? vista(acs) : null;
+    }
+
+    /** La rueda del mouse recorre el cofre de fila en fila. */
+    //#if MC >= 26.1
+    //$$ private static boolean alRodar(ScreenEvent.MouseScrolled.Pre e) {
+    //$$     return rodar(e.getScreen(), e.getDeltaY());
+    //$$ }
+    //#elif MC >= 1.20.2
+    //$$ private static void alRodar(ScreenEvent.MouseScrolled.Pre e) {
+    //$$     if (rodar(e.getScreen(), e.getDeltaY())) {
+    //$$         e.setCanceled(true);
+    //$$     }
+    //$$ }
+    //#else
+    private static void alRodar(ScreenEvent.MouseScrolled.Pre e) {
+        if (rodar(e.getScreen(), e.getScrollDelta())) {
+            e.setCanceled(true);
+        }
+    }
+    //#endif
+
+    private static boolean rodar(Screen s, double cuanto) {
+        int[] v = s instanceof AbstractContainerScreen<?> acs ? vista(acs) : null;
+        if (v == null || cuanto == 0) {
+            return false;
+        }
+        irAFila(v[2] + (cuanto > 0 ? -1 : 1));
+        return true;
+    }
+
+    /** Lo que dice una placa de refuerzo al pasarle el mouse. */
+    private static void ayudaPlaca(net.minecraftforge.event.entity.player.ItemTooltipEvent e) {
+        if (e.getItemStack().getItem() instanceof com.axeliscore.cofre.PlacaItem p) {
+            e.getToolTip().add(p.ayuda());
+        }
     }
 
     private static void marco(G g, int x, int y, int lado, int color) {
@@ -308,6 +418,17 @@ public final class CofresCliente {
             }
         }
         int mx = (int) Math.floor(x) - acs.getGuiLeft(), my = (int) Math.floor(y) - acs.getGuiTop();
+        int[] v = vista(acs);
+        if (v != null && boton == 0) {
+            int[] b = dondeBarra(acs, v);
+            if (mx >= b[0] - 1 && mx < b[0] + BARRA_ANCHO + 1 && my >= b[1] && my < b[1] + b[2]) {
+                // clic en la barra: la vista salta a esa altura
+                int mango = Math.max(10, b[2] * v[1] / v[0]);
+                irAFila(Math.round((my - b[1] - mango / 2F) * (v[0] - v[1]) / Math.max(1, b[2] - mango)));
+                Ui.click(1F);
+                return true;
+            }
+        }
         if (boton == 0) {
             for (Boton b : botones) {
                 if (tiene(b, acs, mx, my)) {

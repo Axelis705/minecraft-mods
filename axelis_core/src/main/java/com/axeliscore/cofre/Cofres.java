@@ -50,7 +50,7 @@ import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
- * Mejoras para los cofres de siempre (Core 2.0, API 19): ordenar, guardar lo que el cofre ya tiene, sacar todo, guardar en los cofres
+ * Mejoras para los cofres (Core 2.0, API 19): ordenar, guardar lo que el cofre ya tiene, sacar todo, guardar en los cofres
  * cercanos y bloquear espacios del inventario. Sirven en cofres, cofres dobles, barriles y cajas de shulker, sin cambiar ningún bloque.
  *
  * <p>Todo lo decide el servidor: el cliente solo dice qué botón apretó ({@link #ACCION}) y aquí se revisa el contenedor que ese
@@ -64,6 +64,9 @@ public final class Cofres {
     public static final String ACCION = AxelisCore.MODID + ":cofre";
     /** Los datos de cada jugador (los espacios bloqueados): {@code ClientData.player(Cofres.DATOS)} en el cliente. */
     public static final String DATOS = AxelisCore.MODID + "_cofres";
+
+    /** Lo que el servidor le cuenta al cliente de un cofre recorrible que tiene abierto: ventana, filas en total, las que ve y la primera. */
+    public static final String VENTANA = AxelisCore.MODID + ":ventana";
 
     private static final List<Class<? extends AbstractContainerMenu>> EXTRA = new CopyOnWriteArrayList<>();
     private static final List<Cierre> CIERRES = new ArrayList<>();
@@ -130,6 +133,14 @@ public final class Cofres {
             case "guardar_todo" -> guardar(p, true);
             case "sacar" -> sacar(p);
             case "cercanos" -> cercanos(p);
+            case "fila" -> {
+                Ventana v = ventana(p);
+                if (v != null && v.ir(Nbt.i(data, "fila"))) {
+                    // cambió todo lo que se ve: se manda completo de una vez
+                    p.containerMenu.sendAllDataToRemote();
+                    avisarVentana(p);
+                }
+            }
             case "candado" -> {
                 int n = Nbt.i(data, "espacio");
                 if (n >= 0 && n < 36) {
@@ -140,6 +151,26 @@ public final class Cofres {
             }
             default -> AxelisCore.LOGGER.warn("Cofres: acción desconocida '{}' de {}", que, p.getGameProfile().getName());
         }
+    }
+
+    // ---- cofres más grandes que la ventana (los reforzados): cada jugador recorre su vista
+
+    /** La vista recorrible del cofre que el jugador tiene abierto, o null si no es de esos. */
+    public static Ventana ventana(Player p) {
+        return p.containerMenu instanceof ChestMenu cm && cm.getContainer() instanceof Ventana v ? v : null;
+    }
+
+    /** Le cuenta al cliente cómo va la vista del cofre que tiene abierto (para dibujar la barra y saber hasta dónde recorrer). */
+    public static void avisarVentana(ServerPlayer p) {
+        Ventana v = ventana(p);
+        CompoundTag t = new CompoundTag();
+        if (v != null) {
+            t.putInt("id", p.containerMenu.containerId);
+            t.putInt("filas", v.filas());
+            t.putInt("vista", v.vista);
+            t.putInt("fila", v.fila());
+        }
+        PlayerStore.Sync.toPlayer(p, VENTANA, t);
     }
 
     // ---- huecos: una casilla de un menú o un espacio de un contenedor, con las mismas preguntas
@@ -212,9 +243,16 @@ public final class Cofres {
         }
     }
 
-    /** Las casillas del contenedor abierto que NO son del jugador. */
+    /** Los espacios del contenedor abierto que NO son del jugador. */
     private static List<Hueco> delCofre(AbstractContainerMenu m, Player p) {
         List<Hueco> l = new ArrayList<>();
+        // un cofre recorrible: cuenta el cofre completo, no solo las filas que se ven
+        if (m instanceof ChestMenu cm && cm.getContainer() instanceof Ventana v) {
+            for (int i = 0; i < v.base.getContainerSize(); i++) {
+                l.add(new DeContenedor(v.base, i));
+            }
+            return l;
+        }
         Inventory inv = p.getInventory();
         for (Slot s : m.slots) {
             if (s.container != inv) {
@@ -521,6 +559,13 @@ public final class Cofres {
             // null si el cofre está tapado (un bloque encima o un gato): tampoco se puede abrir a mano
             return conBotin(be) ? null : ChestBlock.getContainer(cb, st, level, pos, false);
         }
+        if (be instanceof CofreReforzadoBE) {
+            BlockPos otra = CofreReforzadoBlock.otra(level, pos, be.getBlockState());
+            if (otra != null) {
+                vistos.add(otra);
+            }
+            return CofreReforzadoBlock.contenedor(level, pos);
+        }
         if (be instanceof BarrelBlockEntity || be instanceof ShulkerBoxBlockEntity) {
             return conBotin(be) ? null : (Container) be;
         }
@@ -568,7 +613,10 @@ public final class Cofres {
         level.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5, 6, 0.3, 0.15, 0.3, 0.0);
         level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.35F, 1.3F + level.getRandom().nextFloat() * 0.3F);
         BlockState st = level.getBlockState(pos);
-        if (st.getBlock() instanceof ChestBlock) {
+        if (level.getBlockEntity(pos) instanceof CofreReforzadoBE be) {
+            be.asomar(1);
+            CIERRES.add(new Cierre(level, pos, level.getGameTime() + 12));
+        } else if (st.getBlock() instanceof ChestBlock) {
             if (ChestBlockEntity.getOpenCount(level, pos) == 0) {
                 level.blockEvent(pos, st.getBlock(), 1, 1);
                 CIERRES.add(new Cierre(level, pos, level.getGameTime() + 12));
@@ -593,7 +641,9 @@ public final class Cofres {
                 continue;
             }
             BlockState st = c.level.getBlockState(c.pos);
-            if (st.getBlock() instanceof ChestBlock) {
+            if (c.level.getBlockEntity(c.pos) instanceof CofreReforzadoBE be) {
+                be.asomar(-1);
+            } else if (st.getBlock() instanceof ChestBlock) {
                 // si alguien lo abrió mientras tanto, se queda abierto
                 if (ChestBlockEntity.getOpenCount(c.level, c.pos) == 0) {
                     c.level.blockEvent(c.pos, st.getBlock(), 1, 0);

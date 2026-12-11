@@ -1,0 +1,31 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.cofre_reforzado.cerrado": {
+   "loop": true,
+   "animation_length": 1,
+   "bones": {
+    "tapa": {
+     "rotation": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  "animation.cofre_reforzado.abierto": {
+   "loop": true,
+   "animation_length": 1,
+   "bones": {
+    "tapa": {
+     "rotation": [
+      -60,
+      0,
+      0
+     ]
+    }
+   }
+  }
+ }
+}

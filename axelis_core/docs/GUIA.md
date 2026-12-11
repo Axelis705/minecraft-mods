@@ -767,6 +767,27 @@ shulker. Lo ve el jugador sin que ningún mod haga nada; se apaga en los ajustes
   tratan como el cofre).
 - Dibujos: `herramientas/cofres.py` → `textures/gui/cofres.png`. Prueba con fotos: escenario `cofres`.
 
+## Cofres reforzados y placas (`cofre/`, API 20, Core 2.0)
+
+Más espacio para el cofre **normal** sin cambiarlo por otro: se le pone una **placa de refuerzo** (`PlacaItem`: hierro, oro, diamante,
+netherita) con clic derecho y queda reforzado, sin vaciarlo y conservando su nombre.
+
+- **Filas por mitad**: normal 3 → hierro 4 → oro 5 → diamante 6 → netherita 8 (`CofreReforzadoBlock.filas`). Un doble guarda el doble.
+- **Reglas** (`Refuerzo`): solo el cofre normal de Minecraft (ni trampa ni cobre) o un reforzado con placa peor; un **doble pide 2
+  placas**; al poner una mejor **devuelve la anterior**; no se puede con el cofre abierto; un cofre de botín sin abrir se llena antes.
+- **Al romperlo** suelta lo que guarda, un cofre normal y la placa (tabla de botín + `onRemove`/`preRemoveSideEffects`). No tiene objeto
+  propio: nace de un cofre normal. Se abre aunque tenga un bloque encima.
+- **Recetas**: `M M / (tabla) / M M` con 4 lingotes (o diamantes) y una tabla al centro; la de netherita: placa de diamante + lingote.
+- **Un solo bloque** (`axelis_core:cofre_reforzado`, propiedades `facing`, `type`, `nivel` 1-4, `waterlogged`). Cada mitad guarda lo
+  suyo (`CofreReforzadoBE`, que es un `Container`: las tolvas le meten y le sacan, a cada mitad por separado).
+- **Ventana**: la de cofres de Minecraft (`ChestMenu`), sin pantallas propias. Si tiene más de 6 filas, el jugador ve 6 y las recorre
+  con la rueda o con la barrita de la derecha (`Ventana`: cada jugador recorre la suya; acción `fila`). Ordenar, guardar y repartir
+  cuentan el cofre completo.
+- **Se ve** como el cofre de siempre con herrajes del metal (modelo y texturas: `herramientas/cofre_reforzado.py`; se dibuja con
+  `cofre/client/CofreRenderer`; el doble es un solo modelo que dibuja la mitad izquierda).
+- Pestaña de creativo «Axelis: calidad de vida» con las placas. Prueba con fotos: escenario `placas`.
+- **Pendiente**: comparador de redstone, que los tubos de otros mods lo vean (capacidad de Forge), y arrastrar la barrita.
+
 ## Comandos de prueba
 
 `/axeliscore` (versión y quién lo usa), `galeria`, `criaturas`, `probar <animación>`, `ir x y z [velocidad]`,

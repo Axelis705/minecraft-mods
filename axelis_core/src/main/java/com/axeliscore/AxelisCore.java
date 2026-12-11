@@ -26,7 +26,7 @@ public class AxelisCore {
      * Nivel de la API: sube cada vez que se agrega algo público. Un mod puede comprobar {@code AxelisCore.API >= n} si necesita algo
      * nuevo (Forge ya se encarga de cargar la versión más alta que haya).
      */
-    public static final int API = 19;
+    public static final int API = 20;
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public AxelisCore(FMLJavaModLoadingContext context) {
@@ -66,6 +66,8 @@ public class AxelisCore {
         com.axeliscore.registry.CoreEntities.ENTITIES.register(bus);
         com.axeliscore.registry.CoreBlocks.BLOCKS.register(bus);
         com.axeliscore.registry.CoreItems.ITEMS.register(bus);
+        com.axeliscore.registry.CoreBlocks.BLOCK_ENTITIES.register(bus);
+        com.axeliscore.registry.CoreItems.TABS.register(bus);
         // los objetos con modelo de Blockbench (en 26.x hay que avisarle a Minecraft antes de cargar los modelos)
         com.axeliscore.plat.Net.onClient(com.axeliscore.item.client.ObjetoModelo::registrar);
         LOGGER.info("Axelis Core {} (API {})", VERSION, API);

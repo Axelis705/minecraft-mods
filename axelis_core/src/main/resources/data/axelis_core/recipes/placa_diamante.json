@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "M M",
+  " P ",
+  "M M"
+ ],
+ "key": {
+  "M": {
+   "item": "minecraft:diamond"
+  },
+  "P": {
+   "tag": "minecraft:planks"
+  }
+ },
+ "result": {
+  "item": "axelis_core:placa_diamante",
+  "count": 1
+ }
+}

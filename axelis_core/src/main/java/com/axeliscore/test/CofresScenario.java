@@ -33,6 +33,10 @@ final class CofresScenario {
             ServerPlayer sp = s.getPlayerList().getPlayers().get(0);
             BlockPos pos = new BlockPos(x, Y, Z);
             ServerLevel l = (ServerLevel) sp.level();
+            if (l.getBlockState(pos).getBlock() instanceof com.axeliscore.cofre.CofreReforzadoBlock) {
+                com.axeliscore.cofre.CofreReforzadoBlock.abrir(sp, l, pos);
+                return;
+            }
             var prov = l.getBlockState(pos).getMenuProvider(l, pos);
             if (prov != null) {
                 sp.openMenu(prov);
@@ -226,6 +230,144 @@ final class CofresScenario {
         });
         t.add("cofres: limpiar", 800, () -> {
             mc().player.closeContainer();
+            t.cmd("fill -3 -60 37 3 -58 39 air");
+            t.cmd("kill @e[type=item]");
+            t.cmd("clear @a");
+            t.cmd("gamemode creative @a");
+        });
+    }
+
+    // ------------------------------------------------------------------------------------------------ placas de refuerzo
+
+    /** El jugador (en el servidor) usa lo que tiene en la mano sobre ese bloque, como con clic derecho. */
+    private static void usarPlaca(int x, int nivel) {
+        IntegratedServer s = mc().getSingleplayerServer();
+        s.execute(() -> {
+            ServerPlayer sp = s.getPlayerList().getPlayers().get(0);
+            com.axeliscore.cofre.Refuerzo.usar(sp, sp.level(), new BlockPos(x, Y, Z), sp.getMainHandItem(), nivel);
+        });
+    }
+
+    /** El nivel de la placa del cofre de ahí (0 = no es un cofre reforzado). */
+    private static int nivel(int x) {
+        var st = mc().level.getBlockState(new BlockPos(x, Y, Z));
+        return st.getBlock() instanceof com.axeliscore.cofre.CofreReforzadoBlock ? st.getValue(com.axeliscore.cofre.CofreReforzadoBlock.NIVEL) : 0;
+    }
+
+    private static int enMano() {
+        return mc().player.getMainHandItem().getCount();
+    }
+
+    /** Abre o cierra a mano la tapa de un cofre reforzado (para la foto). */
+    private static void tapa(int x, int cuanto) {
+        IntegratedServer s = mc().getSingleplayerServer();
+        s.execute(() -> {
+            ServerPlayer sp = s.getPlayerList().getPlayers().get(0);
+            if (sp.level().getBlockEntity(new BlockPos(x, Y, Z)) instanceof com.axeliscore.cofre.CofreReforzadoBE be) {
+                be.asomar(cuanto);
+            }
+        });
+    }
+
+    private static int tirados(net.minecraft.world.item.Item cual) {
+        int n = 0;
+        for (net.minecraft.world.entity.Entity e : mc().level.entitiesForRendering()) {
+            if (e instanceof net.minecraft.world.entity.item.ItemEntity ie && ie.getItem().is(cual)) {
+                n += ie.getItem().getCount();
+            }
+        }
+        return n;
+    }
+
+    static void placas(ClientTest.Script t) {
+        t.add("placas: preparar", 2500, () -> {
+            t.hud(true);
+            t.cmd("gamemode survival @a");
+            t.cmd("difficulty peaceful");
+            t.cmd("time set noon");
+            t.cmd("kill @e[type=!player]");
+            t.cmd("clear @a");
+            t.cmd("tp @a 0.5 -60 41.5 180 25");
+            t.cmd("fill -3 -60 37 3 -58 39 air");
+            // un cofre sencillo y uno doble (mirando al sur, la mitad izquierda queda al este)
+            t.cmd("setblock -1 -60 38 chest[facing=south]");
+            t.cmd("setblock 2 -60 38 chest[facing=south,type=left]");
+            t.cmd("setblock 1 -60 38 chest[facing=south,type=right]");
+        });
+        t.add("placas: llenar", 1500, () -> {
+            t.cmd("item replace block -1 -60 38 container.0 with cobblestone 20");
+            t.cmd("item replace block -1 -60 38 container.26 with iron_ingot 12");
+            t.cmd("item replace block 1 -60 38 container.0 with oak_planks 7");
+            t.cmd("item replace block 2 -60 38 container.26 with diamond 3");
+            t.cmd("item replace entity @a weapon.mainhand with axelis_core:placa_hierro 3");
+        });
+        t.photo("50_cofres_normales", 600, CofresScenario::sinAvisos);
+        // hierro al sencillo: gasta una
+        t.add("placas: hierro al sencillo", 0, () -> usarPlaca(-1, 1));
+        t.waitFor("el cofre sencillo queda de hierro", 6000, () -> nivel(-1) == 1 && enMano() == 2);
+        // hierro al doble: gasta dos y cambian las dos mitades
+        t.add("placas: hierro al doble", 0, () -> usarPlaca(1, 1));
+        t.waitFor("el cofre doble queda de hierro y pide dos placas", 6000, () -> nivel(1) == 1 && nivel(2) == 1 && enMano() == 0);
+        // con una sola placa de oro el doble no cambia
+        t.add("placas: una de oro", 800, () -> t.cmd("item replace entity @a weapon.mainhand with axelis_core:placa_oro 1"));
+        t.add("placas: oro al doble con una sola", 1200, () -> usarPlaca(2, 2));
+        t.add("placas: el doble sigue igual", 0, () -> t.check(nivel(1) == 1 && nivel(2) == 1 && enMano() == 1, "una sola placa no alcanza para un cofre doble"));
+        // netherita al sencillo: sube de placa y devuelve la de hierro
+        t.add("placas: una de netherita", 800, () -> t.cmd("item replace entity @a weapon.mainhand with axelis_core:placa_netherita 1"));
+        t.add("placas: netherita al sencillo", 0, () -> usarPlaca(-1, 4));
+        t.waitFor("el sencillo queda de netherita y devuelve la placa de hierro", 6000, () -> nivel(-1) == 4 && enMano() == 0
+                && mc().player.getInventory().countItem(com.axeliscore.registry.CoreItems.placa(1)) == 1);
+        t.photo("51_cofres_reforzados", 800, CofresScenario::sinAvisos);
+        t.photo("52_tapas_abiertas", 900, () -> {
+            tapa(-1, 1);
+            tapa(2, 1);
+        });
+        t.add("placas: cerrar tapas", 600, () -> {
+            tapa(-1, -1);
+            tapa(2, -1);
+        });
+        // el de netherita tiene 8 filas: se ven 6 y se recorre; lo que guardaba sigue ahí
+        t.add("placas: abrir el de netherita", 0, () -> abrir(-1));
+        t.waitFor("se abre el cofre de netherita", 8000, () -> com.axeliscore.plat.client.Screens.current() instanceof AbstractContainerScreen<?>
+                && CofresCliente.vistaAbierta() != null);
+        t.photo("53_netherita_abierto", 700, () -> {
+            sinAvisos();
+            int[] v = CofresCliente.vistaAbierta();
+            t.check(v[0] == 8 && v[1] == 6 && v[2] == 0, "el cofre de netherita tiene 8 filas y se ven 6 (" + v[0] + ", " + v[1] + ", " + v[2] + ")");
+            t.check(casilla(0).is(Items.COBBLESTONE) && casilla(0).getCount() == 20 && casilla(26).is(Items.IRON_INGOT), "conserva lo que guardaba");
+        });
+        t.add("placas: recorrer", 0, () -> CofresCliente.irAFila(2));
+        t.waitFor("la vista baja dos filas", 6000, () -> CofresCliente.vistaAbierta() != null && CofresCliente.vistaAbierta()[2] == 2
+                && casilla(8).is(Items.IRON_INGOT) && casilla(8).getCount() == 12 && casilla(0).isEmpty());
+        t.photo("54_netherita_recorrido", 600, CofresScenario::sinAvisos);
+        // ordenar cuenta el cofre completo, no solo lo que se ve
+        t.add("placas: ordenar", 0, () -> CofresCliente.pulsar("ordenar", false));
+        t.add("placas: volver arriba", 600, () -> CofresCliente.irAFila(0));
+        t.waitFor("ordenar junta todo al principio del cofre", 6000, () -> CofresCliente.vistaAbierta() != null && CofresCliente.vistaAbierta()[2] == 0
+                && casilla(0).is(Items.COBBLESTONE) && casilla(1).is(Items.IRON_INGOT) && casilla(2).isEmpty());
+        // el doble de hierro: 8 filas entre las dos mitades, con lo de las dos
+        t.add("placas: cerrar", 800, () -> mc().player.closeContainer());
+        t.add("placas: abrir el doble", 0, () -> abrir(2));
+        t.waitFor("se abre el cofre doble de hierro", 8000, () -> com.axeliscore.plat.client.Screens.current() instanceof AbstractContainerScreen<?>
+                && CofresCliente.vistaAbierta() != null);
+        t.photo("55_doble_abierto", 700, () -> {
+            sinAvisos();
+            int[] v = CofresCliente.vistaAbierta();
+            t.check(v[0] == 8 && v[1] == 6, "el doble de hierro tiene 8 filas (" + v[0] + ")");
+            t.check(casilla(0).is(Items.OAK_PLANKS) && casilla(0).getCount() == 7, "la primera mitad conserva lo suyo");
+        });
+        // romper el de netherita: suelta lo que guarda, el cofre y la placa
+        t.add("placas: romper", 1500, () -> {
+            mc().player.closeContainer();
+            t.cmd("setblock -1 -60 38 air destroy");
+        });
+        t.add("placas: lo que suelta", 0, () -> {
+            t.check(tirados(Items.COBBLESTONE) + mc().player.getInventory().countItem(Items.COBBLESTONE) == 20, "suelta la piedra que guardaba");
+            t.check(tirados(Items.CHEST) + mc().player.getInventory().countItem(Items.CHEST) == 1, "suelta el cofre");
+            t.check(tirados(com.axeliscore.registry.CoreItems.placa(4)) + mc().player.getInventory().countItem(com.axeliscore.registry.CoreItems.placa(4)) == 1,
+                    "suelta la placa de netherita");
+        });
+        t.add("placas: limpiar", 800, () -> {
             t.cmd("fill -3 -60 37 3 -58 39 air");
             t.cmd("kill @e[type=item]");
             t.cmd("clear @a");
