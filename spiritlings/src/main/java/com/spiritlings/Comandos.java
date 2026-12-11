@@ -89,6 +89,15 @@ public final class Comandos {
             c.getSource().getLevel().setBlock(pos, ModRegistry.FAROL.get().defaultBlockState(), 3);
             Espiritus.hogar(p, pos);
             return 1;
+        })).then(Commands.literal("hombro").requires(Plat::isOp).executes(c -> {
+            // para las tomas: el compañero vuelve al hombro ya mismo
+            ServerPlayer p = jugador(c.getSource());
+            Espiritin ent = p == null ? null : Espiritus.afuera(p);
+            if (ent == null) {
+                return 0;
+            }
+            ent.calma();
+            return 1;
         })).then(Commands.literal("llamar").requires(Plat::isOp).executes(c -> {
             ServerPlayer p = jugador(c.getSource());
             if (p == null) {

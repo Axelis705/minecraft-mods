@@ -148,6 +148,17 @@ public class EspirituScreen extends UiScreen {
                     tiene ? 0xFFFFFFFF : 0xFF0E0F16);
         }
         Axelis.etiqueta(g, oculto ? "? ? ?" : Component.translatable(e.clave()).getString(), lx + 4, top + 4, oculto ? Axelis.TENUE : color);
+        if (!oculto) {
+            // sus tres formas en chiquito: las que ya alcanzó a color, las que faltan en sombra, la de ahora con su rombo
+            for (int f = 0; f < Elemento.FORMAS; f++) {
+                int fx = lx + lw - 4 - (Elemento.FORMAS - f) * 17, fy = top + lh - 19;
+                boolean lograda = tiene && f <= forma;
+                g.blitTint(ModClient.retrato(e, f), fx, fy, 16, 16, 0, 0, 96, 96, 96, 96, lograda ? 0xFFFFFFFF : 0xFF0E0F16);
+                if (tiene && f == forma) {
+                    Axelis.diamante(g, fx + 8, fy - 2, 1, Axelis.ORO, 1F);
+                }
+            }
+        }
         // ------------------------------------------------------------ derecha: quién es
         int x = px + 118, w = pw - 118 - 10, y = top;
         if (!tiene) {

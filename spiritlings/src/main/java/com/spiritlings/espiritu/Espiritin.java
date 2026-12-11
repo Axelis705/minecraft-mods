@@ -44,7 +44,7 @@ public class Espiritin extends CoreMob {
     private int estado = HOMBRO;
     /** Ticks que su dueño lleva quieto, y si hay música cerca (se mira cada 2 segundos). */
     private int quietud;
-    private boolean musica;
+    private boolean musica, creeper;
     /** Si descansa en el farol de su dueño: dónde está el farol, qué lugar de la ronda le toca y cuántos son. */
     private net.minecraft.core.BlockPos hogar;
     private int lugar, de = 1;
@@ -52,6 +52,8 @@ public class Espiritin extends CoreMob {
     /** Ticks que se queda donde está (recién nacido) y ticks que le quedan de estar delante de su dueño (a la vista). */
     private int pausa, frente;
     private int paseo = 500;
+    /** Dónde estaba su dueño el tick anterior (para adelantarse a su paso cuando va en su cabeza). */
+    private Vec3 antes;
 
     public Espiritin(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -234,7 +236,7 @@ public class Espiritin extends CoreMob {
         }
         if (frente > 0) {
             frente--;
-        } else if (estado == HOMBRO && --paseo <= 0) {
+        } else if (estado == HOMBRO && Espiritus.vueltas() && --paseo <= 0) {
             // de vez en cuando se da una vuelta por delante, para que lo veas
             paseo = 500 + getRandom().nextInt(500);
             frente = 70;
@@ -264,6 +266,13 @@ public class Espiritin extends CoreMob {
             alto = d.getBbHeight() + 0.25;
         }
         Vec3 lugar = d.position().add(-Mth.cos(yaw) * der + Mth.sin(yaw) * atras, alto, -Mth.sin(yaw) * der - Mth.cos(yaw) * atras);
+        Vec3 paso = antes == null ? Vec3.ZERO : d.position().subtract(antes);
+        antes = d.position();
+        if (estado == CABEZA && paso.lengthSqr() < 4) {
+            // en la cabeza va pegado de verdad: se adelanta lo que su dueño avanza (lo que tarda en verse su movimiento)
+            lugar = lugar.add(paso.scale(3));
+            pegado = 1.0;
+        }
         Vec3 falta = lugar.subtract(position());
         double lejos = falta.length();
         if (lejos > 20) {
@@ -283,11 +292,14 @@ public class Espiritin extends CoreMob {
         if (vida % 40 == 1) {
             musica = hayMusica(d);
         }
+        if (vida % 5 == 0) {
+            creeper = !level().getEntitiesOfClass(Mob.class, d.getBoundingBox().inflate(estado == ASUSTADO ? 7 : 5),
+                    x -> x.isAlive() && EntityType.getKey(x.getType()).getPath().equals("creeper")).isEmpty();
+        }
         int nuevo;
         if (d.isSleeping()) {
             nuevo = DUERME;
-        } else if (!level().getEntitiesOfClass(Mob.class, d.getBoundingBox().inflate(estado == ASUSTADO ? 7 : 5),
-                x -> x.isAlive() && EntityType.getKey(x.getType()).getPath().equals("creeper")).isEmpty()) {
+        } else if (creeper) {
             nuevo = ASUSTADO;
         } else if (musica) {
             nuevo = BAILA;
@@ -352,6 +364,15 @@ public class Espiritin extends CoreMob {
             estado = HOMBRO;
             quietud = 0;
         }
+    }
+
+    /** (Tomas de video y pruebas) Vuelve al hombro ya mismo y se queda ahí: ni delante, ni quieto, ni de paseo. */
+    public void calma() {
+        alHombro();
+        quietud = 0;
+        frente = 0;
+        pausa = 0;
+        paseo = 1200;
     }
 
     /** Se queda donde está esos ticks (recién nacido, mientras dura su animación). */
@@ -452,6 +473,29 @@ public class Espiritin extends CoreMob {
 
     @Override
     public boolean isPushable() {
+        return false;
+    }
+
+    // No estorba: las flechas lo atraviesan, no se le puede pegar, los monstruos no lo buscan y no pisa placas ni cuerdas.
+    // (Sin @Override a propósito: alguno de estos no existe con ese nombre en todas las versiones.)
+
+    public boolean canBeHitByProjectile() {
+        return false;
+    }
+
+    public boolean isAttackable() {
+        return false;
+    }
+
+    public boolean canBeSeenAsEnemy() {
+        return false;
+    }
+
+    public boolean isIgnoringBlockTriggers() {
+        return true;
+    }
+
+    public boolean isPushedByFluid() {
         return false;
     }
 

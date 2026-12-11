@@ -47,7 +47,12 @@ public final class Espiritus {
     private static int reloj;
     /** Opciones (config/spiritlings.json): cuánto tarda en volver el truco, cuánto lazo da una golosina y si hay ayudas de siempre. */
     private static int esperaTruco = 30, esperaTrucoEvo = 20, esperaTrucoMayor = 15, lazoGolosina = 25;
-    private static boolean ayudas = true;
+    private static boolean ayudas = true, vueltas = true;
+
+    /** ¿De vez en cuando se da una vuelta por delante de su dueño? (opción) */
+    public static boolean vueltas() {
+        return vueltas;
+    }
 
     /** Lee las opciones (al arrancar el mod). */
     public static void opciones() {
@@ -57,6 +62,7 @@ public final class Espiritus {
         esperaTrucoMayor = c.num("espera_truco_forma_final", 15, 1, 600, "Segundos que tarda en volver el truco de un espiritín en su forma final");
         lazoGolosina = c.num("lazo_por_golosina", 25, 1, 500, "Puntos de lazo que da una golosina de espíritu");
         ayudas = c.bool("ayudas", true, "Si los espiritines dan su ayuda de siempre (luz, respirar bajo el agua, picar rápido...)");
+        vueltas = c.bool("vueltas_por_delante", true, "Si de vez en cuando el espiritín se da una vuelta por delante de ti para que lo veas");
         c.save();
     }
     /** (Pruebas) Cuántos han nacido, evolucionado y hecho su truco. */

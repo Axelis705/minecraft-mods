@@ -83,8 +83,8 @@ final class VideoEspiritus {
                 t.cmd("setblock 0 -60 4 minecraft:campfire");
                 t.cmd("item replace entity @a weapon.mainhand with " + S + ":semilla");
             });
-            grabar(t, new Grabadora.Toma("E-01_nace", 8F, Grabadora.fija(new Vec3(5.2, -58.5, 1.2), new Vec3(0.3, -58.9, 2.9))).conJugador()
-                    .en(0.2F, () -> Protagonista.get().cortar().natural().ponerEn(new Vec3(0.5, -60, 0.5), 0F).mirar(new Vec3(0.5, -59.4, 4.5)))
+            grabar(t, new Grabadora.Toma("E-01_nace", 8F, Grabadora.fija(new Vec3(7.2, -58.4, 3.4), new Vec3(0.5, -58.8, 3.4))).conJugador()
+                    .en(0.2F, () -> Protagonista.get().cortar().natural().ponerEn(new Vec3(0.5, -60, 2.2), 0F).mirar(new Vec3(0.5, -59.4, 4.5)))
                     .en(1.2F, () -> Protagonista.get().usarEn(new net.minecraft.core.BlockPos(0, -60, 4), net.minecraft.core.Direction.UP))
                     // por si el clic no llegó: lo mismo por comando (si ya nació, no hace nada)
                     .en(1.7F, () -> t.cmd("execute positioned 0 -60 4 run " + S + " sembrar"))
@@ -109,10 +109,11 @@ final class VideoEspiritus {
 
         // ---------------------------------------------------------------- E-03: caminando con su compañero
         if (Grabadora.quiere("E-03_paseo")) {
-            limpio(t, "E-03", 6000, 6000, "agua", () -> {
+            limpio(t, "E-03", 7000, 6000, "agua", () -> {
             });
+            t.add("E-03: al hombro", 600, () -> t.cmd(S + " hombro"));
             grabar(t, new Grabadora.Toma("E-03_paseo", 7.5F, Camarografo.frente(YO).distancia(4.2F).altura(1.9F)).conJugador()
-                    .en(0.1F, () -> Protagonista.get().cortar().natural().ponerEn(new Vec3(0.5, -60, 0.5), 0F).esperar(0.6F).caminar(new Vec3(0.5, -60, 16.5))));
+                    .en(0.1F, () -> Protagonista.get().cortar().exacto().ponerEn(new Vec3(0.5, -60, 0.5), 0F).caminar(new Vec3(0.5, -60, 18.5))));
         }
 
         // ---------------------------------------------------------------- E-04: los seis trucos
@@ -143,6 +144,7 @@ final class VideoEspiritus {
             });
             t.add(nombre + ": enemigos", 900, () -> {
                 t.cmd("tp @a 0.5 -60 0.5 0 0");
+                t.cmd(S + " hombro");
                 if (!e.equals("agua")) {
                     String[] husks = e.equals("aire") ? new String[] {"2.5 2.5", "-1.5 3", "0.5 -2.5"} : new String[] {"3 3.5", "-2.5 4", "0.5 5", "4 0.5", "-4 1"};
                     for (String h : husks) {
@@ -151,7 +153,7 @@ final class VideoEspiritus {
                     }
                 }
             });
-            grabar(t, new Grabadora.Toma(nombre, e.equals("aire") ? 5F : 4.6F, Camarografo.detras(YO).distancia(7.5F).altura(3.8F)).conJugador()
+            grabar(t, new Grabadora.Toma(nombre, e.equals("aire") ? 5F : 4.6F, Camarografo.detras(YO).distancia(6.2F).altura(3.4F)).conJugador()
                     .en(0.8F, () -> t.cmd(S + " truco")));
             if (e.equals("agua")) {
                 t.add(nombre + ": quitar huerto", 500, () -> {
@@ -165,6 +167,7 @@ final class VideoEspiritus {
         if (Grabadora.quiere("E-10_evolucion")) {
             limpio(t, "E-10", 1500, 18000, null, () -> t.cmd(S + " limpiar"));
             t.add("E-10: nace", 7000, () -> t.cmd(S + " dar fuego"));
+            t.add("E-10: al hombro", 600, () -> t.cmd(S + " hombro"));
             grabar(t, new Grabadora.Toma("E-10_evolucion", 8F, Camarografo.frente(YO).distancia(4.6F).altura(2.0F).lado(-0.5F)).conJugador()
                     .en(0.1F, () -> Protagonista.get().cortar().natural().ponerEn(new Vec3(0.5, -60, 0.5), 0F).mirar(() -> espiritin()))
                     .en(0.8F, () -> t.cmd(S + " lazo 700")));
@@ -175,6 +178,7 @@ final class VideoEspiritus {
             limpio(t, "E-10b", 1500, 18000, null, () -> t.cmd(S + " limpiar"));
             t.add("E-10b: nace", 7000, () -> t.cmd(S + " dar luz"));
             t.add("E-10b: evoluciona", 6000, () -> t.cmd(S + " lazo 700"));
+            t.add("E-10b: al hombro", 600, () -> t.cmd(S + " hombro"));
             grabar(t, new Grabadora.Toma("E-10b_forma_final", 8.5F, Camarografo.frente(YO).distancia(5.2F).altura(2.1F).lado(-0.5F)).conJugador()
                     .en(0.1F, () -> Protagonista.get().cortar().natural().ponerEn(new Vec3(0.5, -60, 0.5), 0F).mirar(() -> espiritin()))
                     .en(0.8F, () -> t.cmd(S + " lazo 2000")));
@@ -182,15 +186,17 @@ final class VideoEspiritus {
 
         // ---------------------------------------------------------------- E-11: un creeper y se esconde
         if (Grabadora.quiere("E-11_susto")) {
-            limpio(t, "E-11", 6000, 6000, "tierra", () -> {
+            limpio(t, "E-11", 7000, 6000, "tierra", () -> {
             });
-            grabar(t, new Grabadora.Toma("E-11_susto", 6F, Camarografo.detras(YO).distancia(4.6F).altura(2.2F).lado(1.4F)).conJugador()
+            t.add("E-11: al hombro", 600, () -> t.cmd(S + " hombro"));
+            grabar(t, new Grabadora.Toma("E-11_susto", 6F, Camarografo.detras(YO).distancia(3.6F).altura(2.1F).lado(1.2F)).conJugador()
                     .en(1.0F, () -> t.cmd("summon minecraft:creeper 0.5 -60 6.5 {Rotation:[180f,0f],PersistenceRequired:1b}")));
         }
 
         // ---------------------------------------------------------------- E-12: baila con el tocadiscos
         if (Grabadora.quiere("E-12_baile")) {
-            limpio(t, "E-12", 6000, 6000, "luz", () -> t.cmd("setblock 2 -60 2 minecraft:jukebox"));
+            limpio(t, "E-12", 7000, 6000, "luz", () -> t.cmd("setblock 2 -60 2 minecraft:jukebox"));
+            t.add("E-12: al hombro", 600, () -> t.cmd(S + " hombro"));
             grabar(t, new Grabadora.Toma("E-12_baile", 7F, Camarografo.frente(YO).distancia(3.4F).altura(1.9F)).conJugador()
                     .en(0.3F, () -> t.cmd("setblock 2 -60 2 minecraft:jukebox[has_record=true]")));
             t.add("E-12: quitar", 500, () -> t.cmd("setblock 2 -60 2 minecraft:air"));
@@ -201,7 +207,7 @@ final class VideoEspiritus {
             limpio(t, "E-13", 16000, 6000, "aire", () -> {
             });
             grabar(t, new Grabadora.Toma("E-13_cabeza", 7F, Camarografo.orbita(YO, 18F).distancia(3.6F).altura(2.3F)).conJugador()
-                    .en(2.5F, () -> Protagonista.get().cortar().natural().caminar(new Vec3(0.5, -60, 9.5))));
+                    .en(2.5F, () -> Protagonista.get().cortar().exacto().caminar(new Vec3(0.5, -60, 9.5))));
         }
         // ---------------------------------------------------------------- E-14: el farol de noche, con todos alrededor
         if (Grabadora.quiere("E-14_farol")) {

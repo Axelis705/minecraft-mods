@@ -20,7 +20,7 @@ Spiritlings are tiny elemental companions. They float by your shoulder, can't be
 | **Glim** (Light) | glowstone, lantern, torch | night vision | **Flash**: reveals and weakens monsters, burns the undead |
 | **???** | *they say it is born on the darkest things…* | ? | ? |
 
-**They grow with you.** Play together, pet them (sneak + right click), feed them Spirit Treats. At bond level 10 they **evolve**: bigger, winged, stronger help and a faster trick.
+**They grow with you.** Play together, pet them (sneak + right click), feed them Spirit Treats. At bond level 10 they **evolve**: bigger, winged, stronger help and a faster trick. At level 20 they reach their **final form**, with a spinning crown of gems and a second pair of wings.
 
 **They feel alive.** Stand still and yours climbs onto your head. A creeper shows up and it hides behind you. Play a music disc and it dances. Go to bed and it sleeps too. Hand it any item and it carries it around. Name it with a name tag.
 
@@ -58,7 +58,7 @@ Los espiritines son compañeros elementales chiquitos. Flotan junto a tu hombro,
 | **Lucero** (Luz) | piedra luminosa, linterna, antorcha | ver en la oscuridad | **Destello**: delata y debilita monstruos, quema no muertos |
 | **???** | *dicen que nace sobre lo más oscuro…* | ? | ? |
 
-**Crecen contigo.** Juega con ellos, acarícialos (agachado + clic derecho), dales Golosinas de espíritu. En el nivel 10 de lazo **evolucionan**: más grandes, con alas, ayudan mejor y su truco vuelve antes.
+**Crecen contigo.** Juega con ellos, acarícialos (agachado + clic derecho), dales Golosinas de espíritu. En el nivel 10 de lazo **evolucionan**: más grandes, con alas, ayudan mejor y su truco vuelve antes. En el nivel 20 llegan a su **forma final**, con una corona de gemas que gira y un segundo par de alas.
 
 **Tienen vida propia.** Si te quedas quieto se te sube a la cabeza. Si aparece un creeper se esconde detrás de ti. Con un disco de música, baila. Si duermes, duerme. Dale cualquier objeto y lo carga. Ponle nombre con una etiqueta.
 

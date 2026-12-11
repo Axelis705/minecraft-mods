@@ -23,7 +23,8 @@ Usa Axelis Core 2.0.1 (va dentro del jar). Versiones: 1.20.1 y 26.3.
 2. Cada jugador puede tener **uno de cada elemento** y lo acompaña uno a la vez. No se puede lastimar ni perder: vive con el jugador.
 3. **Lazo**: sube con el tiempo juntos, al matar criaturas, con caricias (agachado + clic derecho), con el truco y con **golosinas**
    (azúcar + bayas dulces + trigo = 2). Niveles del 1 al 20; **en el 10 evoluciona** (más grande, con alas, ayuda mejor y su truco
-   vuelve en 20 s en vez de 30).
+   vuelve en 20 s en vez de 30) y **en el 20 llega a su forma final** (corona de gemas que gira, doble par de alas, una ayuda más,
+   truco un tercio más fuerte y cada 15 s).
 4. Teclas (se cambian en los controles): **V** truco, **B** ventana de tus espiritines, **H** llamarlo o guardarlo.
 5. **Farol de espíritus** (linterna al centro, amatista arriba y a los lados, losa de piedra lisa abajo): es su hogar. Los que no te
    acompañan salen a dar vueltas a su alrededor cuando andas cerca; de noche duermen pegados a su luz; ahí su lazo sigue creciendo
@@ -37,10 +38,11 @@ Usa Axelis Core 2.0.1 (va dentro del jar). Versiones: 1.20.1 y 26.3.
 ## Para quien programa
 
 - `espiritu/Espiritus`: todo lo del servidor (datos en `PlayerStore`, nacer, llamar, lazo, niveles, evolución, ayudas de cada tick).
-- `espiritu/Espiritin`: la criatura (una sola; `variant()` = elemento × 2 + evolucionado). No se guarda en el mundo.
+- `espiritu/Espiritin`: la criatura (una sola; `variant()` = elemento × 3 + forma: 0 cría, 1 evolucionado, 2 forma final). No se
+  guarda en el mundo.
 - `espiritu/Trucos`: los cinco trucos. `objeto/SemillaItem.elemento(...)`: qué nace en cada bloque.
 - `client/`: dibujante (un modelo por forma, animaciones compartidas), ventana (`EspirituScreen`), HUD y escenario de fotos.
-- Recursos generados con `herramientas/`: `espiritines.py` (12 modelos, texturas y 12 animaciones), `efectos.py` (32 efectos de
+- Recursos generados con `herramientas/`: `espiritines.py` (18 modelos, texturas y 12 animaciones), `efectos.py` (33 efectos de
   partículas), `objetos.py` (objetos y farol), `logros.py`, `textos.py` (es_mx, es_es, en_us) y `retratos.sh` (retratos de la ventana con el visor del Core).
 - `bloque/FarolBlock`: el farol (no guarda nada: el hogar se apunta en los datos del jugador y `Espiritus.jardin` pone a los que
   descansan).
