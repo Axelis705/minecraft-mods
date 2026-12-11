@@ -1,0 +1,300 @@
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :downloadMcpConfig
+> Task :extractSrg UP-TO-DATE
+> Task :createSrgToMcp
+> Task :downloadMCMeta
+> Task :downloadAssets
+> Task :extractNatives
+> Task :makeSrcDirs
+> Task :prepareRuns
+> Task :prepareRunClient
+
+> Task :runClient
+2026-12-11 06:36:05,263 main WARN Advanced terminal features are not available in this environment
+[06:36:05] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--server, 127.0.0.1, --port, 25565, --username, Dev, --width, 1280, --height, 720, --gameDir, ., --launchTarget, fmluserdevclient, --fml.mcpVersion, 20210115.111550, --fml.mcVersion, 1.16.5, --fml.forgeGroup, net.minecraftforge, --fml.forgeVersion, 36.2.42, --assetIndex, 1.16, --assetsDir, /home/runner/.gradle/caches/forge_gradle/assets, --version, MOD_DEV, --accessToken, ❄❄❄❄❄❄❄❄, --userProperties, {}]
+[06:36:05] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 8.1.3+8.1.3+main-8.1.x.c94d18ec starting: java version 1.8.0_514 by Temurin
+[06:36:05] [main/INFO] [ne.mi.fm.lo.FixSSL/CORE]: Added Lets Encrypt root certificates as additional trust
+[06:36:05] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.4 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.4/4ec7d77d9ab32596ca0b78bb123956734767e3a/mixin-0.8.4.jar Service=ModLauncher Env=CLIENT
+[06:36:05] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/renacer/run/config/fml.toml is not correct. Correcting
+[06:36:05] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[06:36:05] [Thread-1/INFO] [STDERR/]: [com.electronwill.nightconfig.core.file.FileWatcher$WatcherThread:run:183]: com.electronwill.nightconfig.core.io.ParsingException: Invalid TOML data: entry "[maxThreads]" defined twice in its table.
+[06:36:05] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[06:36:05] [Thread-1/INFO] [STDERR/]: [com.electronwill.nightconfig.core.file.FileWatcher$WatcherThread:run:183]: 	at com.electronwill.nightconfig.toml.TableParser.checkDuplicateKey(TableParser.java:88)
+[06:36:05] [Thread-1/INFO] [STDERR/]: [com.electronwill.nightconfig.core.file.FileWatcher$WatcherThread:run:183]: 	at com.electronwill.nightconfig.toml.TableParser.parseNormal(TableParser.java:59)
+[06:36:05] [Thread-1/INFO] [STDERR/]: [com.electronwill.nightconfig.core.file.FileWatcher$WatcherThread:run:183]: 	at com.electronwill.nightconfig.toml.TomlParser.parse(TomlParser.java:44)
+[06:36:05] [Thread-1/INFO] [STDERR/]: [com.electronwill.nightconfig.core.file.FileWatcher$WatcherThread:run:183]: 	at com.electronwill.nightconfig.toml.TomlParser.parse(TomlParser.java:37)
+[06:36:05] [Thread-1/INFO] [STDERR/]: [com.electronwill.nightconfig.core.file.FileWatcher$WatcherThread:run:183]: 	at com.electronwill.nightconfig.core.io.ConfigParser.parse(ConfigParser.java:113)
+[06:36:05] [Thread-1/INFO] [STDERR/]: [com.electronwill.nightconfig.core.file.FileWatcher$WatcherThread:run:183]: 	at com.electronwill.nightconfig.core.io.ConfigParser.parse(ConfigParser.java:219)
+[06:36:05] [Thread-1/INFO] [STDERR/]: [com.electronwill.nightconfig.core.file.FileWatcher$WatcherThread:run:183]: 	at com.electronwill.nightconfig.core.io.ConfigParser.parse(ConfigParser.java:202)
+[06:36:05] [Thread-1/INFO] [STDERR/]: [com.electronwill.nightconfig.core.file.FileWatcher$WatcherThread:run:183]: 	at com.electronwill.nightconfig.core.file.WriteSyncFileConfig.load(WriteSyncFileConfig.java:73)
+[06:36:05] [Thread-1/INFO] [STDERR/]: [com.electronwill.nightconfig.core.file.FileWatcher$WatcherThread:run:183]: 	at com.electronwill.nightconfig.core.file.FileWatcher$WatcherThread.run(FileWatcher.java:181)
+[06:36:08] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'fmluserdevclient' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.gradle/caches/forge_gradle/assets, --server, 127.0.0.1, --port, 25565, --username, Dev, --width, 1280, --height, 720, --assetIndex, 1.16, --accessToken, ❄❄❄❄❄❄❄❄, --userProperties, {}]
+[06:36:14] [Render thread/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[06:36:15] [Render thread/INFO] [minecraft/Minecraft]: Setting user: Dev
+[06:36:15] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.2.2 build 10
+[06:36:16] [modloading-worker-3/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 36.2.42, for MC 1.16.5 with MCP 20210115.111550
+[06:36:16] [modloading-worker-3/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v36.2.42 Initialized
+[06:36:16] [modloading-worker-2/INFO] [co.re.Renacer/]: RENACER_AUTOTEST escenario fotos con 153 pasos
+[06:36:16] [modloading-worker-2/INFO] [co.re.Renacer/]: RENACER_OK cargado
+[06:36:18] [Render thread/INFO] [mojang/NarratorLinux]: Narrator library successfully loaded
+[06:36:18] [Render thread/INFO] [minecraft/SimpleReloadableResourceManager]: Reloading ResourceManager: Default, Mod Resources
+[06:36:18] [modloading-worker-2/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/renacer/run/config/forge-client.toml is not correct. Correcting
+[06:36:18] [modloading-worker-2/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SimpleCommentedConfig:{}. 
+[06:36:18] [modloading-worker-2/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.zoomInMissingModelTextInGui was corrected from null to its default, false. 
+[06:36:18] [modloading-worker-2/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.forgeCloudsEnabled was corrected from null to its default, true. 
+[06:36:18] [modloading-worker-2/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.disableStairSlabCulling was corrected from null to its default, false. 
+[06:36:18] [modloading-worker-2/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.alwaysSetupTerrainOffThread was corrected from null to its default, false. 
+[06:36:18] [modloading-worker-2/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.forgeLightPipelineEnabled was corrected from null to its default, true. 
+[06:36:18] [modloading-worker-2/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.experimentalForgeLightPipelineEnabled was corrected from null to its default, false. 
+[06:36:18] [modloading-worker-2/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.selectiveResourceReloadEnabled was corrected from null to its default, true. 
+[06:36:18] [modloading-worker-2/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[06:36:18] [modloading-worker-2/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key client.useCombinedDepthStencilAttachment was corrected from null to its default, false. 
+[06:36:18] [modloading-worker-2/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/renacer/run/config/forge-common.toml is not correct. Correcting
+[06:36:18] [modloading-worker-2/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key general was corrected from null to its default, SimpleCommentedConfig:{}. 
+[06:36:18] [modloading-worker-2/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key general.defaultWorldType was corrected from null to its default, default. 
+[06:36:24] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[06:36:25] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: AHEAD Current: 36.2.42 Target: null
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+AL lib: (EE) ALCplaybackAlsa_open: Could not open playback device 'default': No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+AL lib: (EE) ALCplaybackAlsa_open: Could not open playback device 'default': No such file or directory
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+AL lib: (EE) ALCplaybackAlsa_open: Could not open playback device 'default': No such file or directory
+[06:36:29] [Render thread/ERROR] [minecraft/SoundEngine]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at net.minecraft.client.audio.SoundSystem.tryOpenDevice(SoundSystem.java:211) ~[forge-1.16.5-36.2.42_mapped_official_1.16.5.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.audio.SoundSystem.init(SoundSystem.java:136) ~[forge-1.16.5-36.2.42_mapped_official_1.16.5.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.audio.SoundEngine.loadLibrary(SoundEngine.java:81) ~[forge-1.16.5-36.2.42_mapped_official_1.16.5.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.audio.SoundEngine.reload(SoundEngine.java:74) ~[forge-1.16.5-36.2.42_mapped_official_1.16.5.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.audio.SoundHandler.apply(SoundHandler.java:109) ~[forge-1.16.5-36.2.42_mapped_official_1.16.5.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.audio.SoundHandler.apply(SoundHandler.java:34) ~[forge-1.16.5-36.2.42_mapped_official_1.16.5.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.resources.ReloadListener.lambda$reload$1(ReloadListener.java:13) ~[forge-1.16.5-36.2.42_mapped_official_1.16.5.jar:?] {re:classloading}
+	at java.util.concurrent.CompletableFuture.uniAccept(CompletableFuture.java:670) ~[?:1.8.0_514] {}
+	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:646) ~[?:1.8.0_514] {}
+	at java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:456) ~[?:1.8.0_514] {}
+	at net.minecraft.resources.AsyncReloader.lambda$null$3(AsyncReloader.java:71) ~[forge-1.16.5-36.2.42_mapped_official_1.16.5.jar:?] {re:classloading}
+	at net.minecraft.util.concurrent.ThreadTaskExecutor.execute(ThreadTaskExecutor.java:94) ~[forge-1.16.5-36.2.42_mapped_official_1.16.5.jar:?] {re:classloading,pl:accesstransformer:B}
+	at net.minecraft.resources.AsyncReloader.lambda$new$4(AsyncReloader.java:70) ~[forge-1.16.5-36.2.42_mapped_official_1.16.5.jar:?] {re:classloading}
+	at java.util.concurrent.CompletableFuture$UniCompletion.claim(CompletableFuture.java:543) ~[?:1.8.0_514] {}
+	at java.util.concurrent.CompletableFuture.uniAccept(CompletableFuture.java:667) ~[?:1.8.0_514] {}
+	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:646) ~[?:1.8.0_514] {}
+	at java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:488) ~[?:1.8.0_514] {}
+	at java.util.concurrent.CompletableFuture.postFire(CompletableFuture.java:575) ~[?:1.8.0_514] {}
+	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:649) ~[?:1.8.0_514] {}
+	at java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:456) ~[?:1.8.0_514] {}
+	at com.mojang.blaze3d.systems.RenderSystem.replayQueue(RenderSystem.java:116) ~[forge-1.16.5-36.2.42_mapped_official_1.16.5.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at com.mojang.blaze3d.systems.RenderSystem.flipFrame(RenderSystem.java:103) ~[forge-1.16.5-36.2.42_mapped_official_1.16.5.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.MainWindow.updateDisplay(MainWindow.java:306) ~[forge-1.16.5-36.2.42_mapped_official_1.16.5.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at net.minecraft.client.Minecraft.runTick(Minecraft.java:997) ~[forge-1.16.5-36.2.42_mapped_official_1.16.5.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.Minecraft.run(Minecraft.java:607) ~[forge-1.16.5-36.2.42_mapped_official_1.16.5.jar:?] {re:classloading,pl:accesstransformer:B,pl:runtimedistcleaner:A}
+	at net.minecraft.client.main.Main.main(Main.java:184) ~[forge-1.16.5-36.2.42_mapped_official_1.16.5.jar:?] {re:classloading,pl:runtimedistcleaner:A}
+	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:1.8.0_514] {}
+	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) ~[?:1.8.0_514] {}
+	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:1.8.0_514] {}
+	at java.lang.reflect.Method.invoke(Method.java:498) ~[?:1.8.0_514] {}
+	at net.minecraftforge.userdev.FMLUserdevClientLaunchProvider.lambda$launchService$0(FMLUserdevClientLaunchProvider.java:38) ~[forge-1.16.5-36.2.42_mapped_official_1.16.5.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:37) [modlauncher-8.1.3.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:54) [modlauncher-8.1.3.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:72) [modlauncher-8.1.3.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:82) [modlauncher-8.1.3.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:66) [modlauncher-8.1.3.jar:?] {}
+	at net.minecraftforge.userdev.LaunchTesting.main(LaunchTesting.java:94) [forge-1.16.5-36.2.42_mapped_official_1.16.5.jar:?] {}
+[06:36:29] [Render thread/INFO] [minecraft/AtlasTexture]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[06:36:29] [Render thread/INFO] [minecraft/AtlasTexture]: Created: 256x128x4 minecraft:textures/atlas/signs.png-atlas
+[06:36:29] [Render thread/INFO] [minecraft/AtlasTexture]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[06:36:29] [Render thread/INFO] [minecraft/AtlasTexture]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[06:36:29] [Render thread/INFO] [minecraft/AtlasTexture]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[06:36:29] [Render thread/INFO] [minecraft/AtlasTexture]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[06:36:29] [Render thread/INFO] [minecraft/AtlasTexture]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[06:36:31] [Render thread/INFO] [minecraft/AtlasTexture]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[06:36:31] [Render thread/INFO] [minecraft/AtlasTexture]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[06:36:31] [Render thread/INFO] [minecraft/AtlasTexture]: Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[06:36:31] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST conectando a 127.0.0.1:25565
+[06:36:31] [Render thread/INFO] [minecraft/ConnectingScreen]: Connecting to 127.0.0.1, 25565
+[06:36:31] [Realms Notification Availability checker #1/INFO] [mojang/RealmsClient]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: DONT_CRASH
+[06:36:34] [Netty Epoll Client IO #0/INFO] [ne.mi.fm.ne.NetworkHooks/]: Connected to a modded server.
+[06:36:36] [Render thread/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[06:36:38] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ✦ This world has Rebirth: if you die you don't respawn, your friends bring you back. Type /renacer ayuda to learn how.
+[06:36:38] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 6 advancements
+[06:36:44] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Set own game mode to Creative Mode
+[06:36:44] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Teleported Dev to 0.5, 5.0, 0.5
+[06:36:45] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Marked 25 chunks in minecraft:overworld from [-2, -2] to [2, 2] to be force loaded
+[06:36:48] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Gamerule doDaylightCycle is now set to: false
+[06:36:48] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Gamerule doMobSpawning is now set to: false
+[06:36:48] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Set the time to 18000
+[06:36:49] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Set the weather to clear
+[06:36:49] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Missions now go to everyone
+[06:36:49] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] No blocks were filled
+[06:36:50] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] No blocks were filled
+[06:36:50] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Changed the block at 0, 4, 6
+[06:36:50] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Changed the block at 4, 4, 4
+[06:36:51] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Missions are now given by hand with /mision <dead> <player>
+[06:36:52] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ☠ Alma_Demo died. Their soul wanders… Their body and relic stayed at 6 4 -1 (the Overworld).
+[06:36:52] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Nobody is rescuing Alma_Demo: use /mision Alma_Demo <player>
+[06:36:52] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] alma de muestra: true
+[06:36:52] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 8 advancements
+[06:36:54] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Teleported Dev to 2.5, 5.4, -6.5
+[06:36:56] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r00a_registro
+[06:36:56] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST ok se abrió el Registro de almas
+[06:36:56] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST ok hay botón para tomar la misión
+[06:36:56] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ✦ You now have the mission to rescue Alma_Demo's soul
+[06:36:56] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r00b_registro_mision_tomada
+[06:36:57] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Missions now go to everyone
+[06:36:57] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Teleported Dev to 2.5, 5.4, -6.5
+[06:36:59] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r01_cuerpo_y_mision
+[06:36:59] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Teleported Dev to -22.5, 9.0, -24.5
+[06:37:02] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r02_rayo_de_lejos
+[06:37:03] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Teleported Dev to 6.5, 4.0, 0.2
+[06:37:04] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Dev has made the advancement [Rescuer]
+[06:37:04] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ✦ Dev recovered the relic of Alma_Demo
+[06:37:04] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 10 advancements
+[06:37:05] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r03_reliquia_en_mano
+[06:37:06] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Teleported Dev to 0.5, 5.5, -1.2
+[06:37:07] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r04_altar
+[06:37:08] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ✦ Dev placed the relic of Alma_Demo on an Altar of Rebirth…
+[06:37:08] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Dev has reached the goal [Guardian Angel]
+[06:37:08] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 10 advancements
+[06:37:08] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r05_t012_runas
+[06:37:10] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r06_t040_circulo
+[06:37:11] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r07_t070_almas
+[06:37:12] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r08_t100_rayo
+[06:37:14] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r09_t124_se_agrieta
+[06:37:15] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r10_t142_grieta_abierta
+[06:37:15] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r11_t157_alma_entra
+[06:37:16] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Teleported Dev to 0.5, 5.0, 1.8
+[06:37:16] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r12_t172_sale_de_la_grieta
+[06:37:17] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r13_t192_se_acerca
+[06:37:18] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r14_t212_piel
+[06:37:19] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r15_t230_se_cierra
+[06:37:19] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ✦ Alma_Demo has been reborn! ✦
+[06:37:19] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r16_t237_renace
+[06:37:20] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r17_t250_despues
+[06:37:22] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r18_t280_fin
+[06:37:22] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Set own game mode to Survival Mode
+[06:37:22] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] No items were found on player Dev
+[06:37:23] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Dev has made the advancement [Diamonds!]
+[06:37:23] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Gave 3 [Diamond] to Dev
+[06:37:23] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 29 advancements
+[06:37:23] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Gave 7 experience levels to Dev
+[06:37:23] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Teleported Dev to 2.5, 4.0, 2.5
+[06:37:25] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ☠ Dev died. Their soul wanders… Their body and relic stayed at 2 4 2 (the Overworld).
+[06:37:25] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Dev fell out of the world
+[06:37:25] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Killed Dev
+[06:37:26] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST ok sale la pantalla de muerte del Renacer
+[06:37:28] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r20_pantalla_muerte
+[06:37:29] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST ok el botón dice 'Continuar como alma'
+[06:37:29] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Dev has made the advancement [Beyond]
+[06:37:29] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] You are a soul: go anywhere you like and the living will see you pass by. To come back, someone must bring your relic to an Altar of Rebirth (or buy your soul at one).
+[06:37:29] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 29 advancements
+[06:37:31] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST ok el servidor dice que es alma
+[06:37:31] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST ok no trae nada encima (se guardó)
+[06:37:31] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r21_alma_hud
+[06:37:31] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Teleported Dev to 2.5, 5.0, -1.5
+[06:37:33] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r22_fantasma_espalda
+[06:37:34] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r23_fantasma_frente
+[06:37:36] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r24_registro_alma
+[06:37:36] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST ok el alma tiene botón de pedir ayuda
+[06:37:36] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ☠ Dev's soul asks for help: their relic is at 2 4 2 (the Overworld)
+[06:37:36] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ✦ Rescatista recovered the relic of Dev
+[06:37:36] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ✦ Rescatista has your relic
+[06:37:36] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ✦ Rescatista placed the relic of Dev on an Altar of Rebirth…
+[06:37:36] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] rescatar: ok
+[06:37:41] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r25_camara_alma_t100
+[06:37:43] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r26_camara_alma_t145
+[06:37:45] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r27_camara_alma_t185
+[06:37:47] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r28_camara_alma_t222
+[06:37:48] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Dev has reached the goal [Back Again]
+[06:37:48] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ✦ Dev has been reborn! ✦
+[06:37:48] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 29 advancements
+[06:37:48] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r29_renacio
+[06:37:51] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST ok vuelve a survival
+[06:37:51] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST ok recupera su inventario (3 diamantes: 3)
+[06:37:51] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST ok sin experiencia (nivel 0)
+[06:37:51] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST ok aparece sobre el altar
+[06:37:51] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST ok ya no es alma
+[06:37:51] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r30_despues
+[06:37:51] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Teleported Dev to 0.5, 4.0, 0.5
+[06:37:52] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Removed 3 items from player Dev
+[06:37:52] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ☠ Alma_Demo died. Their soul wanders… Their body and relic stayed at 0 4 -2 (the Overworld).
+[06:37:52] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] A test soul died in front of you (with your skin). Its body and relic are there.
+[06:37:52] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Take its relic (right-click the body) and use it on an Altar of Rebirth. No altar? /give @s renacer:altar
+[06:37:54] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r31_probar_cuerpo
+[06:37:54] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST ok el cuerpo de prueba está frente a él
+[06:37:54] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ✦ Dev recovered the relic of Alma_Demo
+[06:37:54] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Teleported Dev to 0.5, 4.0, 3.5
+[06:37:55] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ✦ Dev placed the relic of Alma_Demo on an Altar of Rebirth…
+[06:38:07] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ✦ Alma_Demo has been reborn! ✦
+[06:38:10] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Set own game mode to Creative Mode
+[06:38:10] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Teleported Dev to 0.5, 4.0, 2.5
+[06:38:11] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Demo ritual in movie mode: you'll see it as the reborn player would (you appear on the altar at the end).
+[06:38:20] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r32_pelicula_t175
+[06:38:23] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r33_pelicula_fin
+[06:38:23] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST ok después de la película vuelve a creativo
+[06:38:23] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST ok aparece sobre el altar al final de la película
+[06:38:23] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST_FIN fotos=34 fallos=0
+[06:38:24] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+
+The message received from the daemon indicates that the daemon has disappeared.
+Build request sent: Build{id=ee58dbc3-06c3-4f29-8da0-33663ec6771d, currentDir=/home/runner/work/minecraft-mods/minecraft-mods/renacer}
+Attempting to read last messages from the daemon log...
+Daemon pid: 4410
+  log file: /home/runner/.gradle/daemon/7.6.4/daemon-4410.out.log
+----- Last  20 lines from daemon log file - daemon-4410.out.log -----
+[06:37:52] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Removed 3 items from player Dev
+[06:37:52] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ☠ Alma_Demo died. Their soul wanders… Their body and relic stayed at 0 4 -2 (the Overworld).
+[06:37:52] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] A test soul died in front of you (with your skin). Its body and relic are there.
+[06:37:52] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Take its relic (right-click the body) and use it on an Altar of Rebirth. No altar? /give @s renacer:altar
+[06:37:54] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r31_probar_cuerpo
+[06:37:54] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST ok el cuerpo de prueba está frente a él
+[06:37:54] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ✦ Dev recovered the relic of Alma_Demo
+[06:37:54] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Teleported Dev to 0.5, 4.0, 3.5
+[06:37:55] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ✦ Dev placed the relic of Alma_Demo on an Altar of Rebirth…
+[06:38:07] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] ✦ Alma_Demo has been reborn! ✦
+[06:38:10] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Set own game mode to Creative Mode
+[06:38:10] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Teleported Dev to 0.5, 4.0, 2.5
+[06:38:11] [Render thread/INFO] [minecraft/NewChatGui]: [CHAT] Demo ritual in movie mode: you'll see it as the reborn player would (you appear on the altar at the end).
+[06:38:20] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r32_pelicula_t175
+[06:38:23] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST foto r33_pelicula_fin
+[06:38:23] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST ok después de la película vuelve a creativo
+[06:38:23] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST ok aparece sobre el altar al final de la película
+[06:38:23] [Render thread/INFO] [co.re.Renacer/]: RENACER_AUTOTEST_FIN fotos=34 fallos=0
+[06:38:24] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+Daemon vm is shutting down... The daemon has exited normally or was terminated in response to a user interrupt.
+----- End of the daemon log -----
+
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Gradle build daemon disappeared unexpectedly (it may have been killed or may have crashed)
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+
+* Get more help at https://help.gradle.org
