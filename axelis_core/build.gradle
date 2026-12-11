@@ -159,6 +159,25 @@ tasks.named('processResources', ProcessResources).configure {
             mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
             mod_authors: mod_authors, mod_description: mod_description,
     ]
+    // ACENTOS: Java lee gradle.properties como ISO-8859-1, así que lo escrito ahí con acentos (en UTF-8) llegaba roto a mods.toml
+    // ("colección" salía con símbolos raros en la lista de mods). Aquí se recompone; lo que ya viene bien se deja igual.
+    replaceProperties = replaceProperties.collectEntries { k, v ->
+        if (!(v instanceof CharSequence)) return [(k): v]
+        String s = v.toString()
+        boolean hayAcentos = false, yaVieneBien = false
+        for (char c : s.toCharArray()) { if (c > 127) hayAcentos = true; if (c > 255) yaVieneBien = true }
+        if (!hayAcentos || yaVieneBien) return [(k): s]
+        try {
+            return [(k): java.nio.charset.StandardCharsets.UTF_8.newDecoder()
+                    .onMalformedInput(java.nio.charset.CodingErrorAction.REPORT)
+                    .onUnmappableCharacter(java.nio.charset.CodingErrorAction.REPORT)
+                    .decode(java.nio.ByteBuffer.wrap(s.getBytes(java.nio.charset.StandardCharsets.ISO_8859_1))).toString()]
+        } catch (java.nio.charset.CharacterCodingException e) {
+            return [(k): s]     // no estaba roto: eran acentos de verdad
+        }
+    }
+    // y el propio mods.toml se lee y se escribe siempre en UTF-8, sea cual sea el idioma de la computadora que compila
+    filteringCharset = 'UTF-8'
     inputs.properties replaceProperties
     // las marcas de otras versiones (nombre.json@1.21.2.quitar) no van en el jar de 1.20.1
     exclude '**/*.quitar'

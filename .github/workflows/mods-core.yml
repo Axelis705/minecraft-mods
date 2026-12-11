@@ -112,6 +112,8 @@ jobs:
       - name: Compilar ${{ matrix.mod }} ${{ matrix.mc }}
         working-directory: ${{ env.MOD }}
         run: ./gradlew build --no-daemon --stacktrace
+      - name: Revisar los textos del jar (acentos)
+        run: python3 tools/check_jar.py $MOD/build/libs
       # para cuando hay prisa: el jar (con el Core dentro) a los pocos minutos, en la rama jar-<mod>-<versión>-sinprobar; el probado
       # sale al final en la rama de siempre
       - name: Guardar el jar sin probar (rápido)

@@ -108,6 +108,8 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew build --no-daemon --stacktrace
+      - name: Revisar los textos del jar (acentos)
+        run: python3 tools/check_jar.py ${{ matrix.mod }}/build/libs
       - name: Arrancar servidor con ${{ matrix.mod }}
         run: bash tools/boot_server.sh ${{ matrix.mod }}
       - uses: actions/upload-artifact@v4
