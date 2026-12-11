@@ -765,7 +765,7 @@ public final class Espiritus {
                     if (p.connection != null) {
                         p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(p));
                     }
-                    Efectos.lanzar((ServerLevel) p.level(), M + ":llamar_aire", p.position(), new Vec3(0, 1, 0), 0.9F);
+                    Efectos.lanzar((ServerLevel) p.level(), M + ":llamar_aire", p.position(), new Vec3(0, 1, 0), 1.5F);
                     Combate.sonido(p.level(), p.position(), "minecraft:entity.phantom.flap", 0.7F, 1.5F);
                     CAYENDO.add(p.getUUID());
                     frenadas++;

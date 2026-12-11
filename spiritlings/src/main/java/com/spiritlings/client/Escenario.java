@@ -300,16 +300,18 @@ final class Escenario {
                 t.cmd("gamemode survival @a");
                 antes[3] = Espiritus.frenadas;
             });
-            t.add("desde lo alto", 12000, () -> {
+            t.add("desde lo alto", 2500, () -> {
                 camara(CameraType.FIRST_PERSON);
                 t.cmd("tp @a 20.5 -20 -20.5 0 0");
             });
+            // (en la nube el juego a veces va lento: se espera a que de verdad toque el suelo)
+            t.waitFor("con Soplo llego al suelo flotando", 40000, () -> Minecraft.getInstance().player.onGround());
             t.add("cayó bien", 500, () -> {
-                t.check(Espiritus.frenadas > antes[3] && Espiritus.frenadas - antes[3] < 12, "Soplo me atrapa en la caída (" + (Espiritus.frenadas - antes[3]) + " soplos)");
-                t.check(Minecraft.getInstance().player.onGround(), "y llego al suelo");
-                t.check(Minecraft.getInstance().player.getHealth() >= 20F, "y la caída de 40 bloques no lastima (" + Minecraft.getInstance().player.getHealth() + ")");
+                float vida = Minecraft.getInstance().player.getHealth();
                 t.cmd("gamemode creative @a");
                 camara(CameraType.THIRD_PERSON_BACK);
+                t.check(Espiritus.frenadas > antes[3] && Espiritus.frenadas - antes[3] < 12, "Soplo me atrapa en la caída (" + (Espiritus.frenadas - antes[3]) + " soplos)");
+                t.check(vida >= 20F, "y la caída de 40 bloques no lastima (" + vida + ")");
             });
             t.add("cocinó", 300, () -> t.check(Trucos.cocinados > 0, "la llamarada cocinó la carne tirada (" + Trucos.cocinados + ")"));
             // ---------------------------------------------------------------- la evolución

@@ -10,6 +10,9 @@ on:
       mods:
         description: 'Mods separados por espacio (vacío = todos los de tools/mods_core.txt)'
         default: ''
+      juntos:
+        description: 'Al final, poner los jars de esos mods JUNTOS en un servidor Forge de verdad (si/no; solo en core-2.0)'
+        default: 'no'
 
 jobs:
   preparar:
@@ -161,3 +164,54 @@ jobs:
       - name: Guardar el jar en una rama (Core 2.0)
         if: github.ref == 'refs/heads/core-2.0'
         run: bash tools/push_jar.sh ${{ matrix.mod }} ${{ matrix.mc }}-core2 $MOD/build/libs ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.sha }}
+
+  # Lo que hará un jugador: todos los jars recién hechos (cada uno con el Core dentro) JUNTOS en un servidor Forge de verdad, más el
+  # jar de prueba del Core 2. Comprueba que arrancan a la vez y que el comando de cada mod responde.
+  # Uso: gh workflow run mods-core.yml --ref core-2.0 -f mods="spiritlings divine_pacts harvest_crops" -f juntos=si
+  juntos:
+    needs: mod
+    if: github.event.inputs.juntos == 'si' && github.ref == 'refs/heads/core-2.0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { mc: '1.20.1', java: '17', forge: '47.4.10' }
+          - { mc: '26.3', java: '25', forge: '66.1.5' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - name: Bajar los jars de sus ramas
+        run: |
+          mkdir -p jars
+          ramas="jar-core2_prueba-${{ matrix.mc }}"
+          for m in ${{ github.event.inputs.mods }}; do ramas="$ramas jar-$m-${{ matrix.mc }}-core2"; done
+          for r in $ramas; do
+            git fetch -q --depth 1 origin "$r" || { echo "::warning title=Juntos ${{ matrix.mc }}::no existe la rama $r"; continue; }
+            d=$(mktemp -d); git archive FETCH_HEAD | tar -x -C "$d"
+            echo "$r: $(cat "$d/LEEME.txt" 2>/dev/null)"
+            cp "$d"/*.jar jars/
+          done
+          ls -la jars
+      - name: Comandos de la prueba
+        run: |
+          {
+            echo "axeliscore"
+            for m in ${{ github.event.inputs.mods }}; do echo "$m"; done
+            for m in ${{ github.event.inputs.mods }}; do
+              M=$(echo "$m" | tr 'a-z' 'A-Z')
+              echo "#expect PRUEBA_${M}_OK Axelis Core"
+            done
+          } > juntos_commands.txt
+          cat juntos_commands.txt
+      - name: Servidor Forge de verdad con todos juntos
+        run: bash tools/real_server.sh ${{ matrix.mc }} ${{ matrix.forge }} srv-juntos juntos_commands.txt jars/*.jar
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: juntos-${{ matrix.mc }}
+          path: srv-juntos/server_out.log
