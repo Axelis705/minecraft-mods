@@ -112,7 +112,7 @@ public final class Comandos {
                 return 0;
             }
             CompoundTag t = Espiritus.datos(p);
-            for (String k : new String[] {"activo", "fuera", "cd", "cdMax", "farol", "logro.amigo", "logro.hogar", "logro.golosina", "logro.regalo", "logro.cabeza", "logro.evolucion",
+            for (String k : new String[] {"activo", "fuera", "cd", "cdMax", "farol", "consejos", "logro.amigo", "logro.hogar", "logro.golosina", "logro.regalo", "logro.cabeza", "logro.evolucion",
                 "logro.maximo", "logro.cinco", "logro.secreto"}) {
                 t.remove(k);
             }
