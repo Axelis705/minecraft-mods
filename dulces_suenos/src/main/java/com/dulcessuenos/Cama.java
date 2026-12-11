@@ -105,7 +105,8 @@ public final class Cama {
             Vec3 pc = centro.add(u.scale(p.u)).add(v.scale(p.v)).add(0, p.alto + p.grueso / 2, 0);
             // la entidad dibuja el bloque de (0,0,0) a (1,1,1): se mueve para que quede centrado en pc
             Vector3f medio = q.transform(new Vector3f(esc).mul(0.5F));
-            Vec3 base = Vec3.atBottomCenterOf(c);
+            // (la entidad va a la altura del colchón: si quedara justo en el piso del bloque, la caja que busca las piezas no la vería)
+            Vec3 base = Vec3.atBottomCenterOf(c).add(0, 0.5, 0);
             float tx = (float) (pc.x - base.x) - medio.x, ty = (float) (pc.y - base.y) - medio.y, tz = (float) (pc.z - base.z) - medio.z;
             String bloque = p.blanca ? "minecraft:white_wool" : lana;
             String cmd = String.format(java.util.Locale.ROOT, "summon minecraft:block_display %.4f %.4f %.4f {block_state:{Name:\"%s\",id:\"%s\"},"

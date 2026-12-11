@@ -102,11 +102,13 @@ public final class Pruebas {
         Mob gallina = nuevo(level, Tipos.CHICKEN, b.getX() + 2.5, b.getY(), b.getZ() + 8.5);
         ServerPlayer f2 = f;
         Tareas.en(170, () -> {
-            f2.moveTo(b.getX() + 4.5, b.getY(), b.getZ() + 8.5, 90, 0);
+            // la gallina pudo caminar un poco mientras tanto: el jugador se pone a su lado y recoge el huevo
+            f2.moveTo(gallina.getX() + 2.0, gallina.getY(), gallina.getZ(), 90, 0);
             int antes = Gallinas.picotazosTotal;
             Gallinas.recogio(f2, new ItemStack(Items.EGG));
-            Tareas.en(120, () -> {
-                si(Gallinas.picotazosTotal > antes, "gallina_picotea", "picotazos=" + (Gallinas.picotazosTotal - antes));
+            Tareas.en(125, () -> { // (antes de los 300 ticks: ahí la prueba de la bienvenida mueve al jugador)
+                si(Gallinas.picotazosTotal > antes, "gallina_picotea", "picotazos=" + (Gallinas.picotazosTotal - antes)
+                        + String.format(java.util.Locale.ROOT, " distancia=%.2f", gallina.distanceTo(f2)));
                 gallina.discard();
             });
         });

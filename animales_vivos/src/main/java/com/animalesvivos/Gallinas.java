@@ -74,7 +74,7 @@ public final class Gallinas {
             return false;
         }
         g.getLookControl().setLookAt(p, 40F, 40F);
-        if (g.distanceTo(p) > 1.4) {
+        if (g.distanceTo(p) > 1.5) {
             if (ahora % 5 == 0) {
                 Plat.walkTo(g, p, 1.5);
             }
