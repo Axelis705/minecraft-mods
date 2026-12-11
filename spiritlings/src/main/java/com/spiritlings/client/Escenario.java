@@ -81,7 +81,11 @@ final class Escenario {
         if (aqui == null) {
             return false;
         }
+        //#if MC >= 26.1
+        //$$ mc.gameMode.interact(mc.player, aqui, new net.minecraft.world.phys.EntityHitResult(aqui), net.minecraft.world.InteractionHand.MAIN_HAND);
+        //#else
         mc.gameMode.interact(mc.player, aqui, net.minecraft.world.InteractionHand.MAIN_HAND);
+        //#endif
         return true;
     }
 

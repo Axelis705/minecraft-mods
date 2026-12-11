@@ -220,6 +220,34 @@ final class VidaScenario {
             }
         }
         t.photo("75_soporte_brazos_arriba", 400, () -> t.check(Vida.poses == antes[12] + 3, "el soporte cambia de pose con cada clic (" + (Vida.poses - antes[12]) + ")"));
+        // lo mismo con el clic de verdad (agachado con la tecla y clic derecho al soporte): se anota, no cuenta como fallo,
+        // porque mantener la tecla desde una prueba no siempre se puede
+        int[] posesAntes = {0};
+        t.add("vida: agacharse de verdad", 600, () -> {
+            servidor(p -> p.setShiftKeyDown(false));
+            t.cmd("clear @a");
+            mc().options.keyShift.setDown(true);
+        });
+        t.add("vida: clic de verdad al soporte", 700, () -> {
+            posesAntes[0] = Vida.poses;
+            net.minecraft.world.entity.Entity cual = null;
+            for (net.minecraft.world.entity.Entity e : mc().level.entitiesForRendering()) {
+                if (e instanceof net.minecraft.world.entity.decoration.ArmorStand && (cual == null || e.distanceToSqr(mc().player) < cual.distanceToSqr(mc().player))) {
+                    cual = e;
+                }
+            }
+            if (cual != null) {
+                //#if MC >= 26.1
+                //$$ mc().gameMode.interact(mc().player, cual, new net.minecraft.world.phys.EntityHitResult(cual), net.minecraft.world.InteractionHand.MAIN_HAND);
+                //#else
+                mc().gameMode.interactAt(mc().player, cual, new net.minecraft.world.phys.EntityHitResult(cual), net.minecraft.world.InteractionHand.MAIN_HAND);
+                //#endif
+            }
+        });
+        t.add("vida: levantarse", 300, () -> {
+            mc().options.keyShift.setDown(false);
+            com.axeliscore.AxelisCore.LOGGER.info("AXCORE_AUTOTEST nota: pose con clic de verdad = {}", Vida.poses > posesAntes[0] ? "SI" : "NO");
+        });
         t.add("vida: quitar el soporte", 400, () -> t.cmd("kill @e[type=minecraft:armor_stand]"));
         // no pisotear: caer sobre tierra de cultivo no la estropea
         t.add("vida: tierra de cultivo", 800, () -> {
