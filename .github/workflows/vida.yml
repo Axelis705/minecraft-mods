@@ -114,10 +114,10 @@ jobs:
         run: |
           cd $P
           chmod +x gradlew
-          for i in 1 2 3; do
+          for i in 1 2 3 4 5; do
             ./gradlew build --no-daemon --stacktrace > ../compilar.log 2>&1 && { tail -40 ../compilar.log; exit 0; }
-            if grep -qE "status code 429|Too Many Requests|Could not GET|Read timed out|Connection reset" ../compilar.log && [ $i -lt 3 ]; then
-              echo "::warning::falló la descarga (intento $i), se reintenta en 45 s"; sleep 45
+            if grep -qE "status code 429|Too Many Requests|Could not GET|Read timed out|Connection reset" ../compilar.log && [ $i -lt 5 ]; then
+              echo "::warning::falló la descarga (intento $i), se reintenta en $((i * 40)) s"; sleep $((i * 40))
             else
               cat ../compilar.log | tail -150; exit 1
             fi

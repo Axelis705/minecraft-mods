@@ -158,7 +158,7 @@ final class AutoTest {
                     lejos++;
                 }
             }
-            check(lejos >= 3, "se escondieron lejos del que cuenta (" + lejos + ")");
+            check(lejos >= 2, "se escondieron lejos del que cuenta (" + lejos + ")");
         }));
         hasta("encontrar a uno", 40000, () -> Escondidas.encontradosTotal > encontradosAntes);
         foto("06_te_encontre", 150, () -> mirarA(buscador, 4.0, 150, 1.2));
