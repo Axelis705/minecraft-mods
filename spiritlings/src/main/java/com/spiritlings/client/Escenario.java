@@ -123,6 +123,14 @@ final class Escenario {
             t.photo("31_companero_tercera", 3500, () -> camara(CameraType.THIRD_PERSON_BACK));
             t.photo("32_companero_frente", 1500, () -> camara(CameraType.THIRD_PERSON_FRONT));
             // ---------------------------------------------------------------- vida propia: cabeza, susto y baile
+            // caminando NO se sube (nueve segundos avanzando a pasitos); quieto, sí
+            for (int k = 0; k < 45; k++) {
+                t.add("caminar " + k, 200, () -> t.cmd("execute as @a at @s run tp @s ~ ~ ~0.25"));
+            }
+            t.add("caminando no se sube", 300, () -> {
+                t.check(estado() == Espiritin.HOMBRO, "mientras camino sigue al hombro (" + estado() + ")");
+                t.lookFrom(0.5, -60, -6.5, 0.5, -59, 6.5);
+            });
             t.add("quieto", 9500, () -> {
             });
             t.photo("33_en_la_cabeza", 300, () -> t.check(estado() == Espiritin.CABEZA, "si me quedo quieto se me sube a la cabeza (" + estado() + ")"));

@@ -221,7 +221,8 @@ final class VidaScenario {
         }));
         t.add("vida: sigue sembrado", 300, () -> {
             var st = mc().level.getBlockState(new net.minecraft.core.BlockPos(3, -61, 40));
-            t.check(st.getBlock() instanceof net.minecraft.world.level.block.FarmBlock && Vida.pisadas > antes[13], "caer sobre el cultivo no lo estropea");
+            t.check("farmland".equals(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).getPath()) && Vida.pisadas > antes[13],
+                    "caer sobre el cultivo no lo estropea");
             t.cmd("setblock 3 -60 40 air");
             t.cmd("setblock 3 -61 40 grass_block");
             t.cmd("kill @e[type=item]");
