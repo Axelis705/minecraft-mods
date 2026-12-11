@@ -231,14 +231,17 @@ final class VideoEspiritus {
         if (Grabadora.quiere("E-15_caida")) {
             limpio(t, "E-15", 7000, 6000, "aire", () -> {
                 t.cmd("fill -2 -60 -5 2 -31 1 minecraft:stone_bricks");
+                // un puente que no se ve: el jugador busca un camino seguro y solo así sale de la torre (se quita antes de que llegue)
+                t.cmd("fill -1 -31 2 1 -31 7 minecraft:barrier");
                 t.cmd("tp @a 0.5 -30 -3.5 0 0");
             });
             t.add("E-15: al hombro", 600, () -> t.cmd(S + " hombro"));
             grabar(t, new Grabadora.Toma("E-15_caida", 10F, Camarografo.frente(YO).distancia(5.5F).altura(1.6F).rumboFijo()).conJugador()
-                    .en(0.4F, () -> Protagonista.get().cortar().exacto().ponerEn(new Vec3(0.5, -30, -3.5), 0F).caminar(new Vec3(0.5, -60, 6.5))));
+                    .en(0.4F, () -> Protagonista.get().cortar().exacto().ponerEn(new Vec3(0.5, -30, -3.5), 0F).caminar(new Vec3(0.5, -30, 6.5)))
+                    .en(1.1F, () -> t.cmd("fill -1 -31 2 1 -31 7 minecraft:air")));
             t.add("E-15: quitar la torre", 600, () -> {
                 t.cmd("tp @a 0.5 -60 12.5 0 0");
-                t.cmd("fill -2 -60 -5 2 -31 1 minecraft:air");
+                t.cmd("fill -2 -60 -5 2 -31 7 minecraft:air");
             });
         }
         t.add("fin", 500, () -> {
