@@ -1,0 +1,477 @@
+[11Dec2026 09:43:56.843] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--gameDir, ., --launchTarget, forge_userdev_client, --version, MOD_DEV, --assetIndex, 34, --assetsDir, /home/runner/.minecraft/assets, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[11Dec2026 09:43:56.844] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS
+[11Dec2026 09:43:56.845] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.2.6 starting: java version 25.0.5.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
+[11Dec2026 09:43:56.903] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/harvest_crops-26.3/run/config/fml.toml is not correct. Correcting
+[11Dec2026 09:43:56.904] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[11Dec2026 09:43:56.905] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
+[11Dec2026 09:43:56.905] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[11Dec2026 09:43:56.905] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[11Dec2026 09:43:56.905] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[11Dec2026 09:43:56.905] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[11Dec2026 09:43:56.906] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[11Dec2026 09:43:56.906] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[11Dec2026 09:43:56.906] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[11Dec2026 09:43:56.907] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[11Dec2026 09:43:56.907] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[11Dec2026 09:43:56.907] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[11Dec2026 09:43:56.907] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[11Dec2026 09:43:56.919] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[11Dec2026 09:43:56.987] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.7/8ab114ac385e6dbdad5efafe28aba4df8120915f/mixin-0.8.7.jar!/ Service=ModLauncher Env=CLIENT
+[11Dec2026 09:43:57.989] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[11Dec2026 09:43:58.166] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forge_userdev_client' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.minecraft/assets, --assetIndex, 34, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[11Dec2026 09:44:00.336] [Datafixer Bootstrap #0/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 307 Datafixer optimizations took 609 milliseconds
+[11Dec2026 09:44:04.417] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/harvest_crops-26.3/.gradle/mavenizer/repo/net/minecraftforge/forge/26.3-66.1.5/forge-26.3-66.1.5.jar%230!/assets/.mcassetsroot' uses unexpected schema
+[11Dec2026 09:44:04.419] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/harvest_crops-26.3/.gradle/mavenizer/repo/net/minecraftforge/forge/26.3-66.1.5/forge-26.3-66.1.5.jar%230!/data/.mcassetsroot' uses unexpected schema
+[11Dec2026 09:44:04.441] [Render thread/INFO] [com.mojang.authlib.services.MinecraftServicesDiscoveryService/]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[11Dec2026 09:44:04.464] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[11Dec2026 09:44:04.594] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.4.3+4
+[11Dec2026 09:44:04.618] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App name: Minecraft
+[11Dec2026 09:44:04.619] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App version: 26.3
+[11Dec2026 09:44:04.619] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[11Dec2026 09:44:04.619] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: SDL revision: SDL-3.4.14--128-NOTFOUND
+[11Dec2026 09:44:06.231] [Render thread/ERROR] [net.minecraft.client.Minecraft/]: Failed to create backend OpenGL
+com.mojang.renderpearl.api.device.BackendCreationException: Failed to create window for OpenGL context: Couldn't find matching GLX visual
+	at TRANSFORMER/minecraft@26.3/com.mojang.renderpearl.backend.opengl.GlDevice.<init>(GlDevice.java:77) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.renderpearl.backend.opengl.GlBackend.createDevice(GlBackend.java:76) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.<init>(Minecraft.java:491) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:272) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[11Dec2026 09:44:06.272] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Optional FeatureSet [NV Diagnostic Checkpoint] not supported
+[11Dec2026 09:44:06.272] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Enabling optional FeatureSet [Calibrated Timestamps]
+[11Dec2026 09:44:06.272] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Enabling optional FeatureSet [EXT MultiDraw]
+[11Dec2026 09:44:06.272] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Optional FeatureSet [AMD Buffer Marker] not supported
+[11Dec2026 09:44:06.273] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Enabling optional FeatureSet [Wireframe]
+[11Dec2026 09:44:06.375] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics backend Vulkan, using drivers: 1.4.354 llvmpipe Mesa 26.2.4-1ubuntu1~26.04.1 (LLVM 22.1.2)
+[11Dec2026 09:44:06.375] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device: llvmpipe (LLVM 22.1.2, 256 bits) (0x10005)
+[11Dec2026 09:44:06.375] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_push_descriptor (D), VK_KHR_xlib_surface (I), VK_EXT_debug_utils (I), VK_KHR_dynamic_rendering (D)
+[11Dec2026 09:44:06.396] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: Created window using SDL video driver: x11
+[11Dec2026 09:44:06.521] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 66.1.5, for MC 26.3 with MCP 20260918.230105
+[11Dec2026 09:44:06.526] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v66.1.5 Initialized
+[11Dec2026 09:44:06.542] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Opening jdk.naming.dns/com.sun.jndi.dns to java.naming
+[11Dec2026 09:44:06.587] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: Axelis Core 2.0.0 (API 18)
+[11Dec2026 09:44:06.622] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: harvest_crops usa Axelis Core 2.0.0 (API 18)
+[11Dec2026 09:44:07.200] [Render thread/WARN] [net.minecraftforge.client.gui.overlay.ForgeLayeredDraw/]: Expected layer minecraft:crosshair was not found in stack minecraft:vanilla_root, no layer modifications have been made.
+[11Dec2026 09:44:07.273] [Download-1/INFO] [com.mojang.realmsclient.client.RealmsClient/]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[11Dec2026 09:44:07.274] [Download-1/ERROR] [com.mojang.realmsclient.client.RealmsClient/]: Failed to fetch Realms feature flags
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:622) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.fetchFeatureFlags(RealmsClient.java:177) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) [?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
+[11Dec2026 09:44:07.487] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, vanilla, mod:forge, mod:axelis_core, mod:harvest_crops
+[11Dec2026 09:44:07.543] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/harvest_crops-26.3/run/config/forge-client.toml is not correct. Correcting
+[11Dec2026 09:44:07.544] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[11Dec2026 09:44:07.544] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[11Dec2026 09:44:07.544] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[11Dec2026 09:44:08.112] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-17.0.01.hex, loading
+[11Dec2026 09:44:08.119] [Worker-Main-1/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_pua-17.0.01.hex, loading
+[11Dec2026 09:44:08.322] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-17.0.01.hex, loading
+[11Dec2026 09:44:08.775] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[11Dec2026 09:44:09.226] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 66.1.5 Target: 66.1.11
+[11Dec2026 09:44:09.248] [Worker-Main-3/WARN] [net.minecraft.client.resources.model.ModelDiscovery/]: Missing block model: minecraft:builtin/entity
+[11Dec2026 09:44:12.566] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:185) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.init(Library.java:66) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:112) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:103) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:120) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:43) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503) ~[?:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:75) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[11Dec2026 09:44:12.569] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[11Dec2026 09:44:12.607] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[11Dec2026 09:44:12.609] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[11Dec2026 09:44:12.611] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[11Dec2026 09:44:12.616] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[11Dec2026 09:44:12.619] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[11Dec2026 09:44:12.622] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[11Dec2026 09:44:12.728] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[11Dec2026 09:44:12.746] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[11Dec2026 09:44:12.759] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[11Dec2026 09:44:12.760] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[11Dec2026 09:44:12.761] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[11Dec2026 09:44:16.044] [Worker-Main-1/INFO] [com.axeliscore.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[11Dec2026 09:44:16.053] [Worker-Main-1/INFO] [com.axeliscore.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[11Dec2026 09:44:16.119] [Worker-Main-1/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1866 advancements
+[11Dec2026 09:44:16.662] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 26.3
+[11Dec2026 09:44:16.663] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[11Dec2026 09:44:17.037] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 0 persistent chunks...
+[11Dec2026 09:44:17.048] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11Dec2026 09:44:17.074] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11Dec2026 09:44:17.081] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[11Dec2026 09:44:17.151] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[11Dec2026 09:44:18.844] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 48 chunks for player spawn...
+[11Dec2026 09:44:18.845] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[11Dec2026 09:44:18.854] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[11Dec2026 09:44:18.903] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 18%
+[11Dec2026 09:44:18.953] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 20%
+[11Dec2026 09:44:19.053] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 30%
+[11Dec2026 09:44:19.253] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Time elapsed: 2215 ms
+[11Dec2026 09:44:19.728] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:02e5a3fc] logged in with entity id 1 at (-4.5, -60.0, -7.5)
+[11Dec2026 09:44:19.756] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev joined the game
+[11Dec2026 09:44:19.933] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 6, from 10
+[11Dec2026 09:44:19.941] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 5, from 0
+[11Dec2026 09:44:20.065] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[11Dec2026 09:44:20.106] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=312
+[11Dec2026 09:44:20.215] [Render thread/WARN] [net.minecraft.client.renderer.ShaderManager/]: Requested post effect does not exist: minecraft:end_of_frame
+[11Dec2026 09:44:20.257] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[11Dec2026 09:44:20.798] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[11Dec2026 09:44:21.402] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[11Dec2026 09:44:21.748] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[11Dec2026 09:44:21.748] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[11Dec2026 09:44:22.272] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[11Dec2026 09:44:22.275] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[11Dec2026 09:44:22.275] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[11Dec2026 09:44:22.520] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[11Dec2026 09:44:22.520] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[11Dec2026 09:44:22.755] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[11Dec2026 09:44:22.756] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[11Dec2026 09:44:22.996] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[11Dec2026 09:44:22.996] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[11Dec2026 09:44:23.421] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[11Dec2026 09:44:23.421] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[11Dec2026 09:44:30.150] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: The difficulty did not change; it is already set to Easy
+[11Dec2026 09:44:30.151] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[11Dec2026 09:44:30.151] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[11Dec2026 09:44:30.152] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Incorrect argument for command
+[11Dec2026 09:44:30.152] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule doDaylightCycle false<--[HERE]
+[11Dec2026 09:44:30.152] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Incorrect argument for command
+[11Dec2026 09:44:30.152] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule doWeatherCycle false<--[HERE]
+[11Dec2026 09:44:30.152] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Incorrect argument for command
+[11Dec2026 09:44:30.152] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule doMobSpawning false<--[HERE]
+[11Dec2026 09:44:30.180] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 71 entities
+[11Dec2026 09:44:30.191] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Applied effect Resistance to Dev
+[11Dec2026 09:44:30.191] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Applied effect Saturation to Dev
+[11Dec2026 09:44:30.195] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Reloading!
+[11Dec2026 09:44:30.766] [Worker-Main-1/INFO] [com.axeliscore.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[11Dec2026 09:44:30.766] [Worker-Main-1/INFO] [com.axeliscore.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[11Dec2026 09:44:30.776] [Worker-Main-1/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1866 advancements
+[11Dec2026 09:44:30.927] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[11Dec2026 09:44:32.668] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Harvest Crops Axelis runs on Axelis Core 2.0.0 (API 18)
+[11Dec2026 09:44:32.668] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: PRUEBA_HARVEST_CROPS_OK Axelis Core 2.0.0 (API 18)
+[11Dec2026 09:44:32.738] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_GRANJA nueva en BlockPos{x=0, y=-60, z=0} radio 26 de Dev
+[11Dec2026 09:44:32.756] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA campo en BlockPos{x=0, y=-60, z=0} radio 26 cultivos=180
+[11Dec2026 09:44:32.772] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: calma=300 s
+[11Dec2026 09:44:34.533] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 7.500000, -54.000000, 15.500000
+[11Dec2026 09:44:35.355] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[11Dec2026 09:44:37.046] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_granja
+[11Dec2026 09:44:38.071] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 3.500000, -60.000000, 3.500000
+[11Dec2026 09:44:40.324] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_hud_calma
+[11Dec2026 09:44:40.703] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 6.500000
+[11Dec2026 09:44:41.051] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 13 advancements
+[11Dec2026 09:44:42.536] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_borde_zona
+[11Dec2026 09:44:42.862] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 90.500000, -60.000000, 0.500000
+[11Dec2026 09:44:46.620] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_hud_lejos
+[11Dec2026 09:44:48.177] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_aviso_inventario
+[11Dec2026 09:44:48.952] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -6.500000, -60.000000, 6.500000
+[11Dec2026 09:44:49.273] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_HISTORIA odelin llega con Dev
+[11Dec2026 09:44:51.908] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_odelin_llega
+[11Dec2026 09:44:52.267] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: odelin llega y grita
+[11Dec2026 09:44:55.017] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: odelin platica
+[11Dec2026 09:44:55.922] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_odelin_dialogo
+[11Dec2026 09:44:56.768] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Odelín to 0.500000, -60.000000, 3.500000
+[11Dec2026 09:44:56.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 6.200000
+[11Dec2026 09:44:58.891] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_odelin
+[11Dec2026 09:45:01.152] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_odelin_grito
+[11Dec2026 09:45:01.471] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: salió el grito de Odelín
+[11Dec2026 09:45:01.730] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 3.500000, -60.000000, 3.500000
+[11Dec2026 09:45:53.610] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_TIENDA camioneta llega a BlockPos{x=2, y=-60, z=-30}
+[11Dec2026 09:45:53.649] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: llega la camioneta
+[11Dec2026 09:45:53.651] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 48.500000, -57.000000, -23.500000
+[11Dec2026 09:45:54.203] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[11Dec2026 09:45:56.292] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_camioneta_llega
+[11Dec2026 09:46:08.474] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se estaciona y abre
+[11Dec2026 09:46:08.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -1.475000, -59.000000, -22.046000
+[11Dec2026 09:46:11.962] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_camioneta
+[11Dec2026 09:46:12.290] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 4.100000, -60.000000, -22.900000
+[11Dec2026 09:46:15.034] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_vendedor
+[11Dec2026 09:46:15.385] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 11.500000, -58.000000, -31.500000
+[11Dec2026 09:46:18.105] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_camioneta_lado
+[11Dec2026 09:46:18.418] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 3.500000, -60.000000, 3.500000
+[11Dec2026 09:46:21.143] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_pantalla_granja
+[11Dec2026 09:46:22.392] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_pantalla_armeria
+[11Dec2026 09:46:23.584] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_pantalla_armeria_2
+[11Dec2026 09:46:24.861] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_pantalla_mejoras
+[11Dec2026 09:46:27.244] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 1.500000
+[11Dec2026 09:46:28.477] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_cuervos
+[11Dec2026 09:46:28.787] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -2.500000, -60.000000, -1.000000
+[11Dec2026 09:46:29.747] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_cuervo_comun
+[11Dec2026 09:46:30.077] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -0.500000, -60.000000, -1.000000
+[11Dec2026 09:46:30.978] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_cuervo_ladron
+[11Dec2026 09:46:31.323] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 1.500000, -60.000000, -1.000000
+[11Dec2026 09:46:32.286] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_cuervo_blindado
+[11Dec2026 09:46:32.619] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 3.500000, -60.000000, -1.600000
+[11Dec2026 09:46:33.533] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_cuervito
+[11Dec2026 09:46:33.872] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -6.500000, -60.000000, -2.500000
+[11Dec2026 09:46:34.851] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_cuervos_lado
+[11Dec2026 09:46:35.199] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA matados 4
+[11Dec2026 09:46:35.210] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_FIN ganada=true oleada=1 cultivos=176/176 participantes=1
+[11Dec2026 09:46:35.210] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_DINERO Dev +40 (oleada) = 40
+[11Dec2026 09:46:35.210] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_OLEADA termina ganada=true salvados=176/176 premio=40 siguiente=2
+[11Dec2026 09:46:35.827] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_JEFE rey_cuervo llega a BlockPos{x=0, y=-60, z=0}
+[11Dec2026 09:46:37.370] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 2.500000
+[11Dec2026 09:46:38.885] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_rey_cuervo
+[11Dec2026 09:46:39.213] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -7.500000, -60.000000, -2.500000
+[11Dec2026 09:46:40.177] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_rey_cuervo_lado
+[11Dec2026 09:46:40.535] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_DINERO Dev +60 (jefe) = 100
+[11Dec2026 09:46:40.536] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_JEFE rey_cuervo derrotado
+[11Dec2026 09:46:40.536] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA matados 1
+[11Dec2026 09:46:40.560] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_FIN ganada=true oleada=2 cultivos=176/176 participantes=1
+[11Dec2026 09:46:40.560] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_DINERO Dev +55 (oleada) = 155
+[11Dec2026 09:46:40.560] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_OLEADA termina ganada=true salvados=176/176 premio=55 siguiente=3
+[11Dec2026 09:46:41.464] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_JEFE rey_cuervo llega a BlockPos{x=0, y=-60, z=0}
+[11Dec2026 09:46:41.465] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 6.500000
+[11Dec2026 09:46:41.855] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[11Dec2026 09:46:47.594] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_rey_pelea
+[11Dec2026 09:46:50.903] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_rey_pelea_2
+[11Dec2026 09:46:51.525] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA ataque ventarron
+[11Dec2026 09:46:52.466] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_rey_ventarron
+[11Dec2026 09:46:52.703] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[11Dec2026 09:46:52.812] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA ataque atorado
+[11Dec2026 09:46:52.865] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_JEFE rey_cuervo atorado
+[11Dec2026 09:46:55.649] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_rey_atorado
+[11Dec2026 09:46:56.321] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_DINERO Dev +60 (jefe) = 215
+[11Dec2026 09:46:56.321] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_JEFE rey_cuervo derrotado
+[11Dec2026 09:46:56.322] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA matados 4
+[11Dec2026 09:46:56.365] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_FIN ganada=true oleada=3 cultivos=168/176 participantes=1
+[11Dec2026 09:46:56.366] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_DINERO Dev +68 (oleada) = 283
+[11Dec2026 09:46:56.366] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_OLEADA termina ganada=true salvados=168/176 premio=68 siguiente=4
+[11Dec2026 09:46:58.194] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_JEFE espantajo llega a BlockPos{x=0, y=-60, z=0}
+[11Dec2026 09:46:58.194] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported The Cursed Scarecrow to 0.500000, -60.000000, 0.500000
+[11Dec2026 09:46:58.195] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 8.500000
+[11Dec2026 09:47:00.650] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo
+[11Dec2026 09:47:00.991] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -6.500000, -60.000000, 5.500000
+[11Dec2026 09:47:01.930] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_lado
+[11Dec2026 09:47:02.253] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 8.500000
+[11Dec2026 09:47:02.686] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA pose guadanazo
+[11Dec2026 09:47:03.425] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_guadanazo
+[11Dec2026 09:47:05.172] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA pose lanzar
+[11Dec2026 09:47:05.712] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_lanzar
+[11Dec2026 09:47:07.415] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA pose raices
+[11Dec2026 09:47:08.236] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_raices
+[11Dec2026 09:47:09.978] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA pose absorber
+[11Dec2026 09:47:11.506] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_absorber
+[11Dec2026 09:47:13.267] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA pose gigante
+[11Dec2026 09:47:14.630] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_gigante
+[11Dec2026 09:47:16.343] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA pose aturdido
+[11Dec2026 09:47:17.276] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_aturdido
+[11Dec2026 09:47:19.052] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA pose risa
+[11Dec2026 09:47:19.686] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_risa
+[11Dec2026 09:47:21.392] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA pose brotar
+[11Dec2026 09:47:21.764] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_brotar
+[11Dec2026 09:47:23.529] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA pose emerger
+[11Dec2026 09:47:25.082] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_emerger
+[11Dec2026 09:47:26.846] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA pose salto
+[11Dec2026 09:47:27.515] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_salto
+[11Dec2026 09:47:29.289] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_DINERO Dev +90 (jefe) = 373
+[11Dec2026 09:47:29.289] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_JEFE espantajo derrotado
+[11Dec2026 09:47:29.289] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA matados 1
+[11Dec2026 09:47:29.311] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_FIN ganada=true oleada=4 cultivos=168/168 participantes=1
+[11Dec2026 09:47:29.311] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_DINERO Dev +83 (oleada) = 456
+[11Dec2026 09:47:29.312] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_OLEADA termina ganada=true salvados=160/168 premio=83 siguiente=5
+[11Dec2026 09:47:30.494] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 11.500000
+[11Dec2026 09:47:30.495] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_JEFE espantajo llega a BlockPos{x=0, y=-60, z=0}
+[11Dec2026 09:47:30.495] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported The Cursed Scarecrow to 0.500000, -60.000000, 0.500000
+[11Dec2026 09:47:30.708] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_JEFE_DESPIERTA The Cursed Scarecrow
+[11Dec2026 09:47:32.138] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_sale
+[11Dec2026 09:47:33.389] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_titulo
+[11Dec2026 09:47:34.960] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA ataque lanzar
+[11Dec2026 09:47:35.830] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_ataque_lanzar
+[11Dec2026 09:47:37.687] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA ataque raices
+[11Dec2026 09:47:38.874] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_ataque_raices
+[11Dec2026 09:47:39.603] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[11Dec2026 09:47:40.718] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA ataque guadanazo
+[11Dec2026 09:47:41.538] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_ataque_guadanazo
+[11Dec2026 09:47:43.362] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA ataque salto
+[11Dec2026 09:47:44.499] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_ataque_salto
+[11Dec2026 09:47:46.383] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_JEFE espantajo senuelos=3
+[11Dec2026 09:47:46.384] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_JEFE_FASE The Cursed Scarecrow fase=1
+[11Dec2026 09:47:46.384] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA fase 1
+[11Dec2026 09:47:47.435] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_fase2
+[11Dec2026 09:47:49.616] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_senuelos
+[11Dec2026 09:47:49.940] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA ataque bajo_tierra
+[11Dec2026 09:47:51.983] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_bajo_tierra
+[11Dec2026 09:47:53.422] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_brota
+[11Dec2026 09:47:53.729] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA ataque absorber
+[11Dec2026 09:47:56.931] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_absorbe
+[11Dec2026 09:47:57.276] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA ataque aturdido
+[11Dec2026 09:47:58.187] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_aturdido
+[11Dec2026 09:47:58.518] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_JEFE espantajo senuelos=4
+[11Dec2026 09:47:58.518] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_JEFE_FASE The Cursed Scarecrow fase=2
+[11Dec2026 09:47:58.519] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA fase 2
+[11Dec2026 09:48:02.556] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_fase3
+[11Dec2026 09:48:02.889] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA ataque gigante
+[11Dec2026 09:48:04.533] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_gigante
+[11Dec2026 09:48:05.679] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_gigante_vuela
+[11Dec2026 09:48:07.053] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[11Dec2026 09:48:07.322] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_gigante_cae
+[11Dec2026 09:48:07.697] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_DINERO Dev +90 (jefe) = 546
+[11Dec2026 09:48:07.697] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_JEFE espantajo derrotado
+[11Dec2026 09:48:07.697] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA matados 11
+[11Dec2026 09:48:07.709] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_FIN ganada=true oleada=5 cultivos=168/168 participantes=1
+[11Dec2026 09:48:07.709] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_DINERO Dev +97 (oleada) = 643
+[11Dec2026 09:48:07.709] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_OLEADA termina ganada=true salvados=160/168 premio=97 siguiente=6
+[11Dec2026 09:48:07.709] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_HISTORIA Dev paso 6
+[11Dec2026 09:48:07.709] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_DINERO Dev +200 (odelin) = 843
+[11Dec2026 09:48:10.658] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantajo_cae
+[11Dec2026 09:48:13.883] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_DEFENSA espantapajaros en BlockPos{x=3, y=-60, z=-3}
+[11Dec2026 09:48:13.883] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_DEFENSA torreta_resortera en BlockPos{x=-3, y=-60, z=-3}
+[11Dec2026 09:48:13.884] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_DEFENSA torreta_ballesta en BlockPos{x=-3, y=-60, z=3}
+[11Dec2026 09:48:13.885] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_DEFENSA torreta_ametralladora en BlockPos{x=3, y=-60, z=3}
+[11Dec2026 09:48:13.885] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_DEFENSA mortero_papas en BlockPos{x=0, y=-60, z=5}
+[11Dec2026 09:48:15.417] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -57.000000, 10.500000
+[11Dec2026 09:48:17.042] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_defensas
+[11Dec2026 09:48:17.413] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 3.500000, -60.000000, -0.600000
+[11Dec2026 09:48:18.465] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_espantapajaros
+[11Dec2026 09:48:18.897] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 5.400000, -60.000000, 5.400000
+[11Dec2026 09:48:19.919] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_torreta_ametralladora
+[11Dec2026 09:48:20.225] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -6.500000, -59.000000, 0.500000
+[11Dec2026 09:48:20.603] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[11Dec2026 09:48:21.141] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_torretas_lado
+[11Dec2026 09:48:22.699] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_pantalla_defensas
+[11Dec2026 09:48:23.432] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 4.500000
+[11Dec2026 09:48:23.758] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Slingshot]
+[11Dec2026 09:48:25.092] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_arma_tirachinas
+[11Dec2026 09:48:25.415] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Recurve Bow]
+[11Dec2026 09:48:26.717] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_arma_arco
+[11Dec2026 09:48:27.042] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Crossbow]
+[11Dec2026 09:48:28.387] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_arma_ballesta
+[11Dec2026 09:48:28.714] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Pistol]
+[11Dec2026 09:48:30.028] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_arma_pistola
+[11Dec2026 09:48:30.345] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Revolver]
+[11Dec2026 09:48:31.689] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_arma_revolver
+[11Dec2026 09:48:32.003] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Double-Barrel Shotgun]
+[11Dec2026 09:48:33.326] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_arma_escopeta_doble
+[11Dec2026 09:48:33.651] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Submachine Gun]
+[11Dec2026 09:48:34.990] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_arma_subfusil
+[11Dec2026 09:48:35.314] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Pump Shotgun]
+[11Dec2026 09:48:36.638] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_arma_escopeta_bomba
+[11Dec2026 09:48:36.967] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Lever-Action Rifle]
+[11Dec2026 09:48:38.279] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_arma_rifle_palanca
+[11Dec2026 09:48:38.672] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Rifle]
+[11Dec2026 09:48:40.009] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_arma_fusil
+[11Dec2026 09:48:40.330] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Sniper Rifle]
+[11Dec2026 09:48:41.639] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_arma_francotirador
+[11Dec2026 09:48:41.943] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Potato Cannon]
+[11Dec2026 09:48:43.244] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_arma_lanzapapas
+[11Dec2026 09:48:43.570] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Grenade Launcher]
+[11Dec2026 09:48:44.903] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_arma_lanzagranadas
+[11Dec2026 09:48:45.252] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Machine Gun]
+[11Dec2026 09:48:46.583] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_arma_ametralladora
+[11Dec2026 09:48:46.912] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Rocket Launcher]
+[11Dec2026 09:48:48.217] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_arma_lanzacohetes
+[11Dec2026 09:48:48.552] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Pistol]
+[11Dec2026 09:48:50.633] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_apunta_pistola
+[11Dec2026 09:48:51.603] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_disparo_pistola
+[11Dec2026 09:48:52.852] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_recarga_pistola
+[11Dec2026 09:48:54.523] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Revolver]
+[11Dec2026 09:48:56.577] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_apunta_revolver
+[11Dec2026 09:48:57.532] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_disparo_revolver
+[11Dec2026 09:48:58.806] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_recarga_revolver
+[11Dec2026 09:49:00.431] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Double-Barrel Shotgun]
+[11Dec2026 09:49:02.483] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_apunta_escopeta_doble
+[11Dec2026 09:49:03.409] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_disparo_escopeta_doble
+[11Dec2026 09:49:04.647] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_recarga_escopeta_doble
+[11Dec2026 09:49:06.264] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Sniper Rifle]
+[11Dec2026 09:49:08.319] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_apunta_francotirador
+[11Dec2026 09:49:09.338] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_disparo_francotirador
+[11Dec2026 09:49:10.578] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_recarga_francotirador
+[11Dec2026 09:49:12.181] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Rocket Launcher]
+[11Dec2026 09:49:14.216] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_apunta_lanzacohetes
+[11Dec2026 09:49:15.138] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_disparo_lanzacohetes
+[11Dec2026 09:49:16.446] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_recarga_lanzacohetes
+[11Dec2026 09:49:18.096] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Slingshot]
+[11Dec2026 09:49:20.133] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_apunta_tirachinas
+[11Dec2026 09:49:21.074] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_disparo_tirachinas
+[11Dec2026 09:49:22.316] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_recarga_tirachinas
+[11Dec2026 09:49:23.950] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Pistol]
+[11Dec2026 09:49:24.856] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_tercera_pistola
+[11Dec2026 09:49:26.008] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Rifle]
+[11Dec2026 09:49:26.927] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_tercera_fusil
+[11Dec2026 09:49:28.064] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Rocket Launcher]
+[11Dec2026 09:49:28.996] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_tercera_lanzacohetes
+[11Dec2026 09:49:30.174] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Recurve Bow]
+[11Dec2026 09:49:31.087] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_tercera_arco
+[11Dec2026 09:49:32.276] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Lever-Action Rifle]
+[11Dec2026 09:49:32.278] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 3.500000
+[11Dec2026 09:49:33.560] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_FIN ganada=true oleada=6 cultivos=164/164 participantes=1
+[11Dec2026 09:49:33.560] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_DINERO Dev +112 (oleada) = 955
+[11Dec2026 09:49:33.560] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_OLEADA termina ganada=true salvados=156/164 premio=112 siguiente=7
+[11Dec2026 09:49:33.656] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 52 advancements
+[11Dec2026 09:49:41.968] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: cuervo derribado
+[11Dec2026 09:49:41.968] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el cuervo derribado dio monedas (843 -> 955)
+[11Dec2026 09:49:42.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Double-Barrel Shotgun]
+[11Dec2026 09:49:42.777] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_OLEADA empieza 3 en BlockPos{x=0, y=-60, z=0} jugadores=1 enemigos=19 cultivos=164
+[11Dec2026 09:49:43.140] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 6.500000, -57.000000, 9.500000
+[11Dec2026 09:49:50.164] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_oleada_llegan
+[11Dec2026 09:49:50.523] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -3.500000, -59.800000, 5.500000
+[11Dec2026 09:49:50.756] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[11Dec2026 09:49:57.574] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_oleada_comen
+[11Dec2026 09:49:57.883] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 7.500000, -58.500000, 7.500000
+[11Dec2026 09:50:00.402] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_oleada_torretas
+[11Dec2026 09:50:00.706] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: llegaron los cuervos de la oleada (14 vivos, 19 en total)
+[11Dec2026 09:50:00.928] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_ESTADO estado=OLEADA oleada=3 falta=298s enemigos=14 porSalir=0 cultivos=164 jugadores=1 temporadas=0
+[11Dec2026 09:50:00.928] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: estado=OLEADA oleada=3 falta=298s enemigos=14 porSalir=0 cultivos=164 jugadores=1 temporadas=0
+[11Dec2026 09:50:01.370] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_FIN ganada=false oleada=3 cultivos=0/164 participantes=1
+[11Dec2026 09:50:01.373] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_DINERO Dev -358 (derrota) = 597
+[11Dec2026 09:50:01.373] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_OLEADA termina ganada=false salvados=0/164 premio=-120 siguiente=1
+[11Dec2026 09:50:02.979] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto harvest_crops_perdida
+[11Dec2026 09:50:03.345] [Server thread/INFO] [com.harvestcrops.HarvestCrops/]: HARVEST_PRUEBA matados 0
+[11Dec2026 09:50:04.385] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=104 fallos=0
+[11Dec2026 09:50:04.439] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[11Dec2026 09:50:04.454] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[11Dec2026 09:50:04.454] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[11Dec2026 09:50:04.468] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[11Dec2026 09:50:04.468] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev left the game
+[11Dec2026 09:50:04.493] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[11Dec2026 09:50:04.494] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[11Dec2026 09:50:04.699] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11Dec2026 09:50:04.945] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11Dec2026 09:50:04.959] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
