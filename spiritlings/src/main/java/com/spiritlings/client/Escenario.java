@@ -50,13 +50,58 @@ final class Escenario {
         return e != null && !e.getMainHandItem().isEmpty();
     }
 
+    /** Un clic derecho DE VERDAD (como el del ratón) sobre esa cara de un bloque, con lo que tenga en la mano. */
+    private static void clicEn(int x, int y, int z) {
+        Minecraft mc = Minecraft.getInstance();
+        net.minecraft.core.BlockPos pos = new net.minecraft.core.BlockPos(x, y, z);
+        mc.gameMode.useItemOn(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(
+                net.minecraft.world.phys.Vec3.atCenterOf(pos).add(0, 0.5, 0), net.minecraft.core.Direction.UP, pos, false));
+    }
+
+    /** Un clic derecho DE VERDAD sobre mi compañero (o, si {@code delFarol}, sobre el más cercano de los que descansan en el farol). */
+    private static boolean clicA(boolean delFarol) {
+        Minecraft mc = Minecraft.getInstance();
+        var servidor = mc.getSingleplayerServer();
+        if (servidor == null || servidor.getPlayerList().getPlayers().isEmpty()) {
+            return false;
+        }
+        var sp = servidor.getPlayerList().getPlayers().get(0);
+        Espiritin cual = null;
+        if (!delFarol) {
+            cual = Espiritus.afuera(sp);
+        } else {
+            for (Elemento e : Elemento.values()) {
+                Espiritin d = Espiritus.descansando(sp, e);
+                if (d != null && (cual == null || d.distanceToSqr(sp) < cual.distanceToSqr(sp))) {
+                    cual = d;
+                }
+            }
+        }
+        net.minecraft.world.entity.Entity aqui = cual == null ? null : mc.level.getEntity(cual.getId());
+        if (aqui == null) {
+            return false;
+        }
+        mc.gameMode.interact(mc.player, aqui, net.minecraft.world.InteractionHand.MAIN_HAND);
+        return true;
+    }
+
+    private static boolean estorba() {
+        var servidor = Minecraft.getInstance().getSingleplayerServer();
+        if (servidor == null || servidor.getPlayerList().getPlayers().isEmpty()) {
+            return true;
+        }
+        Espiritin e = Espiritus.afuera(servidor.getPlayerList().getPlayers().get(0));
+        return e == null || e.blocksBuilding;
+    }
+
     private static void camara(CameraType c) {
         Minecraft.getInstance().options.setCameraType(c);
     }
 
     static void registrar() {
         ClientTest.scenario(Spiritlings.MODID, t -> {
-            int[] antes = new int[4];
+            int[] antes = new int[6];
+            String[] era = {""};
             t.add("preparar", 2500, () -> {
                 t.cmd("gamemode creative @a");
                 t.cmd("time set 6000");
@@ -94,12 +139,22 @@ final class Escenario {
                 t.lookFrom(10.5, -60, 1.5, 10.5, -59.5, 6.5);
                 antes[0] = Espiritus.nacidos;
             });
-            t.add("sembrar piedra", 800, () -> t.cmd("execute positioned 18 -60 6 run spiritlings sembrar"));
+            // con la semilla en la mano y un clic de verdad (lo demás nace con el comando, que hace lo mismo)
+            t.add("ir a la piedra", 800, () -> {
+                t.cmd("item replace entity @a weapon.mainhand with spiritlings:semilla");
+                t.lookFrom(18.5, -60, 2.8, 18.5, -59.2, 6.5);
+            });
+            t.add("semilla en la piedra (clic de verdad)", 800, () -> clicEn(18, -60, 6));
             t.add("piedra: no nace nada", 300, () -> t.check(Espiritus.nacidos == antes[0], "en la piedra no nace nada"));
             String[] ids = {"fuego", "agua", "tierra", "aire", "luz", "sombra"};
             for (int i = 0; i < ids.length; i++) {
                 int x = 6 + i * 2, k = i;
-                t.add("sembrar " + ids[i], 500, () -> t.cmd("execute positioned " + x + " -60 6 run spiritlings sembrar"));
+                if (i == 0) {
+                    t.add("ir a la fogata", 800, () -> t.lookFrom(x + 0.5, -60, 2.8, x + 0.5, -59.2, 6.5));
+                    t.add("sembrar fuego (clic de verdad con la semilla)", 500, () -> clicEn(x, -60, 6));
+                } else {
+                    t.add("sembrar " + ids[i], 500, () -> t.cmd("execute positioned " + x + " -60 6 run spiritlings sembrar"));
+                }
                 t.photo("2" + i + "_nace_" + ids[i], 1100, () -> t.lookFrom(x + 0.5, -60, 2.8, x + 0.5, -59.2, 6.5));
                 t.add("nació " + ids[i], 1800, () -> {
                     t.check(Espiritus.nacidos == antes[0] + k + 1, "nace el de " + ids[k] + " en su lugar");
@@ -110,6 +165,7 @@ final class Escenario {
             t.add("repetido: no nace otro", 300, () -> {
                 t.check(Espiritus.nacidos == antes[0] + ids.length, "no nace dos veces el mismo elemento");
                 t.check(Nbt.b(datos(), "logro.amigo") && Nbt.b(datos(), "logro.cinco") && Nbt.b(datos(), "logro.secreto"), "se apuntan los logros de reunirlos");
+                t.cmd("clear @a");
             });
             // ---------------------------------------------------------------- el compañero al hombro (en primera y tercera persona)
             t.add("a mi sitio", 1500, () -> {
@@ -159,11 +215,17 @@ final class Escenario {
             });
             t.add("nombre", 300, () -> t.check("Chispita".equals(Nbt.s(datos(), "fuego.nombre")), "se le pone nombre con el comando"));
             // ---------------------------------------------------------------- lleva lo que le des en la manita
-            t.add("flor", 1500, () -> {
-                t.cmd("item replace entity @a weapon.mainhand with minecraft:poppy");
+            t.add("golosina", 900, () -> {
+                t.cmd("item replace entity @a weapon.mainhand with spiritlings:golosina");
                 camara(CameraType.FIRST_PERSON);
-                t.cmd("spiritlings tocar");
+                antes[4] = Nbt.i(datos(), "fuego.lazo");
+                t.check(!estorba(), "el compañero no estorba para poner bloques donde flota");
             });
+            t.add("golosina (clic de verdad)", 1500, () -> t.check(clicA(false), "le hago clic con la golosina"));
+            t.add("comió", 300, () -> t.check(Nbt.i(datos(), "fuego.lazo") >= antes[4] + 20,
+                    "con un clic de verdad se come la golosina y sube su lazo (" + antes[4] + " → " + Nbt.i(datos(), "fuego.lazo") + ")"));
+            t.add("flor", 900, () -> t.cmd("item replace entity @a weapon.mainhand with minecraft:poppy"));
+            t.add("flor (clic de verdad)", 900, () -> clicA(false));
             t.photo("36_lleva_una_flor", 1300, () -> {
             });
             t.add("antorcha", 300, () -> {
@@ -290,19 +352,31 @@ final class Escenario {
             t.photo("72_ventana_evolucionado", 1200, () -> {
             });
             // ---------------------------------------------------------------- el farol: el hogar donde descansan los demás
-            t.add("farol", 4500, () -> {
+            t.add("farol", 1000, () -> {
                 Screens.close();
                 t.cmd("fill 1 -61 -3 3 -61 0 minecraft:farmland");
                 t.cmd("fill 1 -60 -3 3 -60 0 minecraft:wheat[age=0]");
-                t.cmd("execute positioned 0 -60 -1 run spiritlings hogar");
+                t.cmd("item replace entity @a weapon.mainhand with spiritlings:farol");
                 t.lookFrom(0.5, -60, -5.0, 0.5, -59.4, -0.5);
             });
-            t.photo("80_farol_de_dia", 500, () -> t.check(enElFarol() == 5, "los que no me acompañan descansan en el farol (" + enElFarol() + ")"));
+            // el farol se pone con un clic de verdad, como lo haría el jugador
+            t.add("poner el farol (clic de verdad)", 4500, () -> clicEn(0, -61, -1));
+            t.photo("80_farol_de_dia", 500, () -> {
+                t.check(Nbt.b(datos(), "farol"), "el farol que puse con un clic queda de hogar");
+                t.check(enElFarol() == 5, "los que no me acompañan descansan en el farol (" + enElFarol() + ")");
+            });
             t.photo("81_farol_de_noche", 4500, () -> t.cmd("time set 18000"));
             t.photo("82_farol_tercera", 1500, () -> camara(CameraType.THIRD_PERSON_BACK));
             t.add("crecer", 6000, () -> camara(CameraType.FIRST_PERSON));
-            t.add("fin", 500, () -> {
+            t.add("jardín", 900, () -> {
                 t.check(Espiritus.jardinCrecio > 0, "con Brote descansando, crecen los cultivos junto al farol (" + Espiritus.jardinCrecio + ")");
+                t.cmd("clear @a");
+                t.lookFrom(0.5, -60, -3.4, 0.5, -59.4, -0.5);
+                era[0] = Nbt.s(datos(), "activo");
+            });
+            t.add("elegir en el farol (clic de verdad)", 1800, () -> t.check(clicA(true), "le hago clic a uno de los que descansan"));
+            t.add("fin", 500, () -> {
+                t.check(!era[0].equals(Nbt.s(datos(), "activo")), "con un clic de verdad en el farol, ese se va conmigo (" + era[0] + " → " + Nbt.s(datos(), "activo") + ")");
                 t.cmd("spiritlings ver");
             });
         });

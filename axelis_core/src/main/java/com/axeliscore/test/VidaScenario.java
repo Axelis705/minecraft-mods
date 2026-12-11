@@ -182,9 +182,21 @@ final class VidaScenario {
         t.waitFor("de la losa doble queda media", 5000, () -> {
             var st = mc().level.getBlockState(new net.minecraft.core.BlockPos(3, -60, 40));
             return Vida.losas == antes[11] + 1 && st.getBlock() instanceof net.minecraft.world.level.block.SlabBlock
-                    && st.getValue(net.minecraft.world.level.block.SlabBlock.TYPE) != net.minecraft.world.level.block.state.properties.SlabType.DOUBLE;
+                    && st.getValue(net.minecraft.world.level.block.SlabBlock.TYPE) == net.minecraft.world.level.block.state.properties.SlabType.BOTTOM;
         });
         t.photo("73_media_losa", 500, () -> {
+        });
+        // y elige bien la mitad: mirando la de abajo, la que queda es la de arriba
+        t.add("vida: otra losa doble", 1000, () -> {
+            t.cmd("setblock 3 -60 40 oak_slab[type=double]");
+            t.cmd("kill @e[type=item]");
+            t.cmd("tp @a 3.5 -60 42.5 180 45");
+        });
+        t.add("vida: romper la mitad de abajo", 0, () -> servidor(p -> p.gameMode.destroyBlock(new net.minecraft.core.BlockPos(3, -60, 40))));
+        t.waitFor("mirando la mitad de abajo de la losa doble, queda la de arriba", 5000, () -> {
+            var st = mc().level.getBlockState(new net.minecraft.core.BlockPos(3, -60, 40));
+            return Vida.losas == antes[11] + 2 && st.getBlock() instanceof net.minecraft.world.level.block.SlabBlock
+                    && st.getValue(net.minecraft.world.level.block.SlabBlock.TYPE) == net.minecraft.world.level.block.state.properties.SlabType.TOP;
         });
         // soportes con poses: agachado y con la mano vacía, cada clic cambia la pose
         t.add("vida: un soporte", 1200, () -> {

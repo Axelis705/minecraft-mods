@@ -58,6 +58,8 @@ public class Espiritin extends CoreMob {
     public Espiritin(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
         setNoGravity(true);
+        // flota pegado a su dueño: que no le estorbe para poner bloques donde él está
+        this.blocksBuilding = false;
         if (!level.isClientSide()) {
             Plat.invulnerable(this);
         }
