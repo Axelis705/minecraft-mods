@@ -5,7 +5,7 @@ set -e
 AQUI="$(cd "$(dirname "$0")" && pwd)"
 R="$AQUI/../src/main/resources/assets/spiritlings"
 mkdir -p "$R/textures/gui/retrato" /tmp/sp_retratos
-for e in fuego agua tierra aire luz; do
+for e in fuego agua tierra aire luz sombra; do
   for f in 0 1; do
     n=spiritling_${e}_$f
     cp "$R/animations/spiritling.animation.json" "$R/animations/$n.animation.json"

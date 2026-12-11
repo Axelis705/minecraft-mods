@@ -36,7 +36,7 @@ public final class Comandos {
             ServerPlayer p = jugador(c.getSource());
             Elemento e = Elemento.de(StringArgumentType.getString(c, "elemento"));
             if (p == null || e == null) {
-                c.getSource().sendFailure(Component.literal("fuego, agua, tierra, aire, luz"));
+                c.getSource().sendFailure(Component.literal("fuego, agua, tierra, aire, luz, sombra"));
                 return 0;
             }
             float yaw = p.getYRot() * Mth.DEG_TO_RAD;
@@ -70,6 +70,15 @@ public final class Comandos {
                 return 0;
             }
             return Espiritus.nacer(p, e, Vec3.atCenterOf(pos.above()).add(0, -0.2, 0)) ? 1 : 0;
+        })).then(Commands.literal("tocar").requires(Plat::isOp).executes(c -> {
+            // como hacerle clic agachado con lo que tengas en la mano (darle un objeto, quitárselo o acariciarlo)
+            ServerPlayer p = jugador(c.getSource());
+            Espiritin ent = p == null ? null : Espiritus.afuera(p);
+            if (ent == null) {
+                return 0;
+            }
+            ent.tocar(p, net.minecraft.world.InteractionHand.MAIN_HAND);
+            return 1;
         })).then(Commands.literal("llamar").requires(Plat::isOp).executes(c -> {
             ServerPlayer p = jugador(c.getSource());
             if (p == null) {
@@ -88,7 +97,7 @@ public final class Comandos {
                 t.remove(k);
             }
             for (Elemento e : Elemento.values()) {
-                for (String k : new String[] {".tiene", ".lazo", ".evo", ".nombre"}) {
+                for (String k : new String[] {".tiene", ".lazo", ".evo", ".nombre", ".objeto"}) {
                     t.remove(e.id + k);
                 }
             }
@@ -122,7 +131,7 @@ public final class Comandos {
                 if (ent == null) {
                     continue;
                 }
-                ent.setPos(c.x + (e.ordinal() - 2) * 1.5, c.y + 1.0 + f * 1.4, c.z + 4 + f * 0.6);
+                ent.setPos(c.x + (e.ordinal() - 2.5) * 1.5, c.y + 1.0 + f * 1.4, c.z + 4 + f * 0.6);
                 ent.setYRot(180);
                 ent.setYHeadRot(180);
                 ent.setYBodyRot(180);

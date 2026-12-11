@@ -27,6 +27,7 @@ import net.minecraft.world.phys.Vec3;
  *     <li><b>Tierra, Raíces</b>: trae a tus pies los objetos y la experiencia de alrededor y enreda a los enemigos.</li>
  *     <li><b>Aire, Ráfaga</b>: te lanza hacia donde miras y aparta a los enemigos.</li>
  *     <li><b>Luz, Destello</b>: delata y debilita a los monstruos; a los no muertos los quema.</li>
+ *     <li><b>Sombra, Velo</b> (el secreto): te vuelve invisible y rápido; los que te seguían te pierden y quedan torpes.</li>
  * </ul>
  */
 public final class Trucos {
@@ -133,6 +134,26 @@ public final class Trucos {
                         Combate.danar(x, Combate.fuente(l, p), evo ? 10F : 6F);
                     }
                     tocados++;
+                }
+            }
+            case SOMBRA -> {
+                double r = evo ? 12 : 8;
+                Combate.sonido(l, aqui, "minecraft:entity.enderman.teleport", 0.9F, 0.6F);
+                Combate.sonido(l, aqui, "minecraft:entity.illusioner.mirror_move", 1F, 0.8F);
+                Plat.efecto(p, "minecraft:invisibility", evo ? 240 : 160, 0);
+                Plat.efecto(p, "minecraft:speed", evo ? 240 : 160, 0);
+                for (net.minecraft.world.entity.Mob m : l.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, p.getBoundingBox().inflate(r),
+                        x -> x.isAlive() && !(x instanceof Espiritin) && x.distanceToSqr(p) <= r * r)) {
+                    boolean meSeguia = m.getTarget() == p;
+                    if (meSeguia) {
+                        m.setTarget(null);
+                    }
+                    if (meSeguia || m instanceof Enemy) {
+                        Plat.efecto(m, "minecraft:slowness", evo ? 120 : 80, 1);
+                        Plat.efecto(m, "minecraft:weakness", evo ? 160 : 100, 0);
+                        Combate.particulas(l, "minecraft:squid_ink", m.position().add(0, m.getBbHeight() * 0.8, 0), 8, 0.2, 0.2, 0.2, 0.02);
+                        tocados++;
+                    }
                 }
             }
             default -> {

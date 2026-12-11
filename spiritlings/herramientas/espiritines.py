@@ -20,7 +20,7 @@ A = os.path.join(AQUI, "..", "src", "main", "resources", "assets", "spiritlings"
 S = "easeInOutSine"
 C = "catmullrom"
 
-ELEMENTOS = ["fuego", "agua", "tierra", "aire", "luz"]
+ELEMENTOS = ["fuego", "agua", "tierra", "aire", "luz", "sombra"]
 # cuerpo, panza, oscuro (contorno y patitas), acento (cresta y cola), brillo (lo que resplandece)
 PALETAS = {
     "fuego": ((240, 108, 48), (255, 222, 140), (150, 44, 28), (255, 170, 40), (255, 240, 150)),
@@ -28,6 +28,7 @@ PALETAS = {
     "tierra": ((112, 184, 84), (226, 244, 176), (52, 104, 48), (72, 150, 60), (255, 150, 190)),
     "aire": ((222, 228, 250), (255, 255, 255), (140, 150, 196), (188, 204, 250), (255, 255, 255)),
     "luz": ((255, 214, 86), (255, 246, 204), (196, 138, 30), (255, 236, 130), (255, 255, 220)),
+    "sombra": ((92, 62, 150), (190, 160, 235), (44, 26, 84), (160, 107, 255), (226, 208, 255)),
 }
 
 
@@ -67,6 +68,8 @@ def modelo(elemento, forma):
             return (x * 7 + y * 5) % 11 < 2
         if elemento == "aire":
             return y % 4 == 1 and 0 < x < w - 1
+        if elemento == "sombra":
+            return (x + 2 * y) % 5 == 0 and y > 0
         return (x * 5 + y * 3) % 13 == 0
 
     def cuerpo(face, x, y, w, h):
@@ -128,6 +131,9 @@ def modelo(elemento, forma):
         c.plane(f"ojo_{lado}", [2 * s - 1, 5.5, -3.56], 2, 3, ojo)
         c.bone(f"brazo_{lado}", [4 * s, 5.5, -0.5], "cuerpo")
         c.part(f"brazo_{lado}", [(4 if s > 0 else -5.5), 3.5, -1.5], [1.5, 2.5, 2], patita)
+        if lado == "r":
+            # donde va lo que lleve en la manita (el Core dibuja ahí el objeto de su mano)
+            c.bone("right_item", [-4.75, 3.2, -2.0], "brazo_r")
         c.bone(f"pie_{lado}", [2 * s, 2.5, -0.5], "cuerpo")
         c.part(f"pie_{lado}", [2 * s - 1.25, 1.0, -2.5], [2.5, 1.5, 3.5], patita)
     c.bone("cresta", [0, 9.5, 0], "cuerpo")
@@ -204,6 +210,22 @@ def modelo(elemento, forma):
                 c.part(f"ala_{lado}", [(6 if s > 0 else -10), 4.5, 1.5], [4, 2, 0.5], liso(acento, (255, 255, 255)))
                 c.part(f"ala_{lado}", [(8 if s > 0 else -11), 3, 1.5], [3, 1.5, 0.5], liso(mix(acento, oscuro, 0.3), (255, 255, 255)))
             c.part("cresta2", [-0.75, 13.5, -0.75], [1.5, 1, 1.5], nube)
+    elif elemento == "sombra":
+        # dos cuernitos, cola en punta y alas de murciélago (chiquitas de cría)
+        cuerno = liso(mix(oscuro, acento, 0.35), brillo)
+        membrana = liso(mix(oscuro, acento, 0.5), acento)
+        for s, lado in lados:
+            c.part("cresta", [2.2 * s - 0.75, 9.5, -0.75], [1.5, 1.5, 1.5], cuerno)
+            c.part("cresta2", [2.6 * s - 0.5, 11, -0.5], [1, 1.5 if not grande else 2.5, 1], cuerno)
+            c.part(f"ala_{lado}", [(4 if s > 0 else -6.5), 6.5, 1.5], [2.5, 2.5, 0.5], membrana)
+        c.part("cola", [-0.5, 4.5, 3.5], [1, 1, 3], liso(mix(cuerpo_c, oscuro, 0.3)))
+        c.part("cola2", [-1, 4, 6], [2, 2, 1.5], liso(acento, brillo))
+        c.part("cola2", [-0.5, 4.5, 7.5], [1, 1, 1.5], liso(brillo, (255, 255, 255)))
+        if grande:
+            for s, lado in lados:
+                c.part(f"ala_{lado}", [(6 if s > 0 else -10), 5.5, 1.5], [4, 4.5, 0.5], membrana)  # alas grandes
+                c.part(f"ala_{lado}", [(9.5 if s > 0 else -12.5), 7, 1.5], [3, 3.5, 0.5], liso(mix(oscuro, acento, 0.3), acento))
+            c.part("halo", [-1, 15.5, -1], [2, 2, 2], liso(acento, brillo))  # un orbe que flota sobre él
     else:  # luz
         # una estrella en la cabeza y otra en la cola; halo al evolucionar
         estrella = liso(acento, brillo)
@@ -228,7 +250,7 @@ def modelo(elemento, forma):
     # "glow": de día se vería blanco. Los ojos no brillan (son oscuros).
     with open(geo) as f:
         g = json.load(f)
-    fuerza = 0.6 if elemento in ("fuego", "luz") else 0.4
+    fuerza = 0.6 if elemento in ("fuego", "luz") else 0.3 if elemento == "sombra" else 0.4
     g["minecraft:geometry"][0]["axelis_luz"] = [{"bone": b, "fuerza": fuerza} for b in ("cresta", "cresta2", "cola2", "halo", "ala_r", "ala_l")]
     with open(geo, "w") as f:
         json.dump(g, f)
@@ -355,7 +377,7 @@ def main():
         for f in (0, 1):
             modelo(e, f)
     animaciones()
-    print("espiritines listos: 10 modelos y 12 animaciones")
+    print("espiritines listos: 12 modelos y 12 animaciones")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 package com.spiritlings.espiritu;
 
 /**
- * Los cinco elementos. Cada uno tiene su espiritín (con nombre de fábrica), su color (para la interfaz y los efectos), la luz que da
+ * Los elementos: los cinco de siempre y uno secreto (la sombra). Cada uno tiene su espiritín (con nombre de fábrica), su color (para la interfaz y los efectos), la luz que da
  * y lo que tarda en volver su truco.
  */
 public enum Elemento {
@@ -9,7 +9,9 @@ public enum Elemento {
     AGUA("agua", 0x5FB4FF, 6),
     TIERRA("tierra", 0x7BD45A, 5),
     AIRE("aire", 0xC9D6FF, 6),
-    LUZ("luz", 0xFFD94D, 15);
+    LUZ("luz", 0xFFD94D, 15),
+    /** El sexto, secreto: no sale en la ayuda de la semilla; nace sobre lo más oscuro (obsidiana, sculk, arena de almas). */
+    SOMBRA("sombra", 0xA06BFF, 0);
 
     public final String id;
     public final int color;
@@ -44,6 +46,11 @@ public enum Elemento {
     /** Clave del nombre de su truco. */
     public String truco() {
         return "spiritlings.truco." + id;
+    }
+
+    /** ¿Es el secreto? (no se anuncia: se descubre) */
+    public boolean secreto() {
+        return this == SOMBRA;
     }
 
     /** La forma (variante de la criatura): elemento y si ya evolucionó. */

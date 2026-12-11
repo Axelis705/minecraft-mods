@@ -309,20 +309,49 @@ public class Espiritin extends CoreMob {
             if (!p.getUUID().equals(dueno)) {
                 playAction("saludar");
                 Espiritus.voz(this, 1F);
-            } else if (p.getItemInHand(hand).getItem() == ModRegistry.GOLOSINA.get()) {
-                Espiritus.golosina(p, this, p.getItemInHand(hand));
             } else {
-                // caricia: se pone contento; da un poquito de lazo, pero no más de una vez por minuto
-                playAction("happy");
-                Espiritus.voz(this, 1.15F);
-                Combate.particulas(level(), "heart", position().add(0, 0.7, 0), 3, 0.25, 0.2, 0.25, 0.02);
-                if (mimo <= 0) {
-                    mimo = 1200;
-                    Espiritus.lazo(p, 2);
-                }
+                tocar(p, hand);
             }
         }
         return Plat.ok(level().isClientSide());
+    }
+
+    /**
+     * (Servidor) Su dueño le hace clic (agachado): con una golosina, se la come; con otro objeto, lo toma en su manita (y devuelve
+     * el que llevaba); con la mano vacía, devuelve lo que lleve o, si no lleva nada, es una caricia.
+     */
+    public void tocar(ServerPlayer p, InteractionHand hand) {
+        net.minecraft.world.item.ItemStack enMano = p.getItemInHand(hand), lleva = getMainHandItem().copy();
+        if (enMano.getItem() == ModRegistry.GOLOSINA.get()) {
+            Espiritus.golosina(p, this, enMano);
+        } else if (!enMano.isEmpty()) {
+            net.minecraft.world.item.ItemStack uno = enMano.copy();
+            uno.setCount(1);
+            if (!p.isCreative()) {
+                enMano.shrink(1);
+            }
+            Espiritus.objeto(p, this, uno);
+            if (!lleva.isEmpty()) {
+                Plat.give(p, lleva);
+            }
+            playAction("happy");
+            Espiritus.voz(this, 1.1F);
+            Combate.sonido(level(), position(), "minecraft:entity.item.pickup", 0.6F, 1.4F);
+        } else if (!lleva.isEmpty()) {
+            Espiritus.objeto(p, this, net.minecraft.world.item.ItemStack.EMPTY);
+            Plat.give(p, lleva);
+            playAction("saludar");
+            Combate.sonido(level(), position(), "minecraft:entity.item.pickup", 0.6F, 1F);
+        } else {
+            // caricia: se pone contento; da un poquito de lazo, pero no más de una vez por minuto
+            playAction("happy");
+            Espiritus.voz(this, 1.15F);
+            Combate.particulas(level(), "heart", position().add(0, 0.7, 0), 3, 0.25, 0.2, 0.25, 0.02);
+            if (mimo <= 0) {
+                mimo = 1200;
+                Espiritus.lazo(p, 2);
+            }
+        }
     }
 
     @Override

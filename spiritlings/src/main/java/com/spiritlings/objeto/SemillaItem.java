@@ -21,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 /**
  * La semilla de espíritu: se usa sobre un bloque y <b>el lugar decide quién nace</b>. Fuego (fogata, magma, horno), agua (agua,
  * hielo, prismarina), tierra (pasto, tierra, hojas, musgo), aire (lana, nieve o muy alto) y luz (piedra luminosa, linterna, antorcha).
- * Cada jugador puede tener uno de cada elemento.
+ * Hay un sexto, secreto: la sombra (obsidiana, sculk o arena de almas). Cada jugador puede tener uno de cada elemento.
  */
 public class SemillaItem extends CoreItem {
     public SemillaItem(Properties props) {
@@ -31,6 +31,10 @@ public class SemillaItem extends CoreItem {
     /** Qué elemento nace al usar la semilla en ese bloque, por esa cara (null = aquí no nace nada). */
     public static Elemento elemento(Level l, BlockPos pos, Direction cara) {
         String id = BuiltInRegistries.BLOCK.getKey(l.getBlockState(pos).getBlock()).getPath();
+        if (tiene(id, "obsidian", "sculk", "soul_sand", "soul_soil")) {
+            // el secreto: sobre lo más oscuro nace la sombra
+            return Elemento.SOMBRA;
+        }
         if (l.getFluidState(pos.relative(cara)).is(FluidTags.WATER) || l.getFluidState(pos).is(FluidTags.WATER) || l.getFluidState(pos.above()).is(FluidTags.WATER)) {
             return Elemento.AGUA;
         }
@@ -84,6 +88,9 @@ public class SemillaItem extends CoreItem {
     protected void tooltip(ItemStack stack, Consumer<Component> add) {
         add.accept(Component.translatable("item.spiritlings.semilla.ayuda").withStyle(ChatFormatting.GRAY));
         for (Elemento e : Elemento.values()) {
+            if (e.secreto()) {
+                continue;
+            }
             add.accept(Component.literal(" ").append(Component.translatable(e.clave()).withStyle(s -> s.withColor(e.color)))
                     .append(Component.literal(": ").withStyle(ChatFormatting.DARK_GRAY))
                     .append(Component.translatable("spiritlings.nace." + e.id).withStyle(ChatFormatting.GRAY)));

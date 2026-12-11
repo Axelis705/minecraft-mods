@@ -15,6 +15,7 @@ COLORES = {
     "tierra": ("#7BD45A", "#E4FFB0", "#2F8A3A"),
     "aire": ("#C9D6FF", "#FFFFFF", "#8E9CD8"),
     "luz": ("#FFD94D", "#FFFBE0", "#E09A1E"),
+    "sombra": ("#A06BFF", "#E2D0FF", "#4A2A8A"),
 }
 
 
@@ -40,6 +41,9 @@ def sabor(e, cuantas, radio, vel, hacia="afuera", forma="esfera"):
         return [dict(base, particula="hoja"), dict(base, particula="feliz", cuantas=max(2, cuantas // 2))]
     if e == "aire":
         return [dict(base, particula="humo_suave", color="#FFFFFF", color2=c, tam=0.5, tam2=1.4, vida=26, brillo=0.9, cuantas=max(3, cuantas // 2))]
+    if e == "sombra":
+        return [dict(base, particula="portal", cuantas=cuantas * 2), dict(base, particula="humo_suave", color="#2A1A4A", color2="#0E0818", tam=0.5, tam2=1.5,
+                                                                          vida=28, brillo=0.5, cuantas=max(3, cuantas // 2))]
     return [dict(base, particula="destello", color=c2, tam=0.4, vida=16)]
 
 
@@ -53,6 +57,8 @@ def main():
                          "cuantas": 1, "velocidad": 0.01, "hacia": "arriba"})
         elif e == "luz":
             aura.append({"particula": "destello", "color": c2, "tam": 0.16, "vida": 12, "forma": "esfera", "radio": 0.35, "cuantas": 1, "velocidad": 0, "hacia": "nada"})
+        elif e == "sombra":
+            aura.append({"particula": "portal", "forma": "esfera", "radio": 0.3, "cuantas": 1, "velocidad": 0.2, "hacia": "adentro"})
         elif e == "agua":
             aura.append({"particula": "chispa_luz", "color": c2, "color2": c, "tam": 0.05, "vida": 14, "gravedad": 0.03, "forma": "punto", "cuantas": 1,
                          "velocidad": 0.02, "hacia": "abajo"})
@@ -181,6 +187,22 @@ def main():
         {"particula": "destello", "color": c2, "tam": 0.55, "vida": 18, "forma": "esfera", "radio": 3.5, "cuantas": 40, "duracion": 14, "velocidad": 0.01, "hacia": "arriba"},
         {"particula": "chispa_luz", "color": "#FFFFFF", "color2": c, "tam": 0.12, "vida": 26, "gravedad": 0.02, "friccion": 0.94, "forma": "esfera", "radio": 0.3,
          "cuantas": 40, "velocidad": 0.55, "hacia": "afuera"},
+    ])
+    c, c2, c3 = COLORES["sombra"]
+    guardar("truco_sombra", [
+        {"particula": "luz", "color": c, "color2": c3, "tam": 3.0, "tam2": 0.6, "vida": 10, "brillo": 1.0, "forma": "punto", "cuantas": 1, "velocidad": 0},
+        {"particula": "onda_suelo", "color": c, "color2": "#12081E", "tam": 0.4, "tam2": 6.0, "vida": 18, "brillo": 0.9, "forma": "punto", "cuantas": 1, "velocidad": 0},
+        {"particula": "onda", "color": c2, "color2": c, "tam": 0.3, "tam2": 3.4, "vida": 11, "brillo": 0.7, "forma": "punto", "cuantas": 1, "velocidad": 0},
+        {"particula": "humo_suave", "color": "#2A1A4A", "color2": "#0E0818", "tam": 1.0, "tam2": 3.0, "vida": 44, "brillo": 0.5, "forma": "anillo", "radio": 0.5,
+         "alto": 0.8, "cuantas": 26, "velocidad": 0.22, "hacia": "afuera"},
+        {"particula": "humo_suave", "color": "#3A2466", "color2": "#12081E", "tam": 0.9, "tam2": 2.4, "vida": 36, "brillo": 0.5, "forma": "columna", "radio": 0.6,
+         "alto": 2.0, "cuantas": 14, "velocidad": 0.03, "hacia": "arriba"},
+        {"particula": "portal", "forma": "esfera", "radio": 2.5, "alto": 1.5, "cuantas": 90, "velocidad": 0.6, "hacia": "adentro"},
+        {"particula": "tinta", "forma": "anillo", "radio": 0.6, "alto": 0.6, "cuantas": 20, "velocidad": 0.25, "hacia": "afuera"},
+        {"particula": "chispa_luz", "color": c2, "color2": c, "tam": 0.1, "vida": 24, "gravedad": -0.01, "forma": "esfera", "radio": 0.4, "cuantas": 30,
+         "velocidad": 0.4, "hacia": "afuera"},
+        {"particula": "destello", "color": c2, "tam": 0.4, "vida": 16, "forma": "esfera", "radio": 2.2, "cuantas": 16, "duracion": 14, "velocidad": 0.01,
+         "hacia": "arriba", "retraso": 4},
     ])
     print("efectos listos:", len(os.listdir(A)))
 

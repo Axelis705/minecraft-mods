@@ -36,6 +36,15 @@ final class Escenario {
         return e == null ? -1 : e.estado();
     }
 
+    private static boolean llevaAlgo() {
+        var servidor = Minecraft.getInstance().getSingleplayerServer();
+        if (servidor == null || servidor.getPlayerList().getPlayers().isEmpty()) {
+            return false;
+        }
+        Espiritin e = Espiritus.afuera(servidor.getPlayerList().getPlayers().get(0));
+        return e != null && !e.getMainHandItem().isEmpty();
+    }
+
     private static void camara(CameraType c) {
         Minecraft.getInstance().options.setCameraType(c);
     }
@@ -75,13 +84,14 @@ final class Escenario {
                 t.cmd("setblock 10 -60 6 minecraft:moss_block");
                 t.cmd("setblock 12 -60 6 minecraft:white_wool");
                 t.cmd("setblock 14 -60 6 minecraft:glowstone");
-                t.cmd("setblock 16 -60 6 minecraft:stone");
+                t.cmd("setblock 16 -60 6 minecraft:obsidian");
+                t.cmd("setblock 18 -60 6 minecraft:stone");
                 t.lookFrom(10.5, -60, 1.5, 10.5, -59.5, 6.5);
                 antes[0] = Espiritus.nacidos;
             });
-            t.add("sembrar piedra", 800, () -> t.cmd("execute positioned 16 -60 6 run spiritlings sembrar"));
+            t.add("sembrar piedra", 800, () -> t.cmd("execute positioned 18 -60 6 run spiritlings sembrar"));
             t.add("piedra: no nace nada", 300, () -> t.check(Espiritus.nacidos == antes[0], "en la piedra no nace nada"));
-            String[] ids = {"fuego", "agua", "tierra", "aire", "luz"};
+            String[] ids = {"fuego", "agua", "tierra", "aire", "luz", "sombra"};
             for (int i = 0; i < ids.length; i++) {
                 int x = 6 + i * 2, k = i;
                 t.add("sembrar " + ids[i], 500, () -> t.cmd("execute positioned " + x + " -60 6 run spiritlings sembrar"));
@@ -92,7 +102,7 @@ final class Escenario {
                 });
             }
             t.add("repetido", 800, () -> t.cmd("execute positioned 6 -60 6 run spiritlings sembrar"));
-            t.add("repetido: no nace otro", 300, () -> t.check(Espiritus.nacidos == antes[0] + 5, "no nace dos veces el mismo elemento"));
+            t.add("repetido: no nace otro", 300, () -> t.check(Espiritus.nacidos == antes[0] + ids.length, "no nace dos veces el mismo elemento"));
             // ---------------------------------------------------------------- el compañero al hombro (en primera y tercera persona)
             t.add("a mi sitio", 1500, () -> {
                 t.lookFrom(0.5, -60, -6.5, 0.5, -59, 6.5);
@@ -123,6 +133,26 @@ final class Escenario {
                 t.cmd("setblock 2 -60 -5 minecraft:air");
                 t.cmd("kill @e[type=minecraft:item]");
             });
+            // ---------------------------------------------------------------- lleva lo que le des en la manita
+            t.add("flor", 1500, () -> {
+                t.cmd("item replace entity @a weapon.mainhand with minecraft:poppy");
+                t.cmd("spiritlings tocar");
+                camara(CameraType.THIRD_PERSON_FRONT);
+            });
+            t.photo("36_lleva_una_flor", 2500, () -> {
+            });
+            t.add("antorcha", 300, () -> {
+                t.check(llevaAlgo(), "toma en su manita lo que le doy");
+                t.cmd("item replace entity @a weapon.mainhand with minecraft:diamond_sword");
+                t.cmd("spiritlings tocar");
+            });
+            t.photo("37_lleva_una_espada", 2000, () -> {
+            });
+            t.add("devuelve", 800, () -> {
+                t.cmd("clear @a");
+                t.cmd("spiritlings tocar");
+            });
+            t.add("devolvió", 300, () -> t.check(!llevaAlgo(), "con la mano vacía me devuelve lo que llevaba"));
             // ---------------------------------------------------------------- la ventana
             t.add("ventana", 1500, () -> {
                 camara(CameraType.FIRST_PERSON);
@@ -139,18 +169,21 @@ final class Escenario {
                 Screens.close();
             });
             // ---------------------------------------------------------------- los trucos (de noche se ven mejor)
-            t.add("zombis", 2000, () -> {
+            t.add("noche", 1500, () -> {
                 t.cmd("time set 18000");
                 t.lookFrom(0.5, -60, -6.5, 0.5, -59.5, 0.5);
-                for (int i = 0; i < 4; i++) {
-                    t.cmd("summon minecraft:zombie " + (-1.5 + i) + " -60 -2.5 {NoAI:1b,PersistenceRequired:1b}");
-                }
                 t.cmd("summon minecraft:item 1.5 -60 -4.5 {Item:{id:\"minecraft:beef\",Count:3b}}");
                 camara(CameraType.THIRD_PERSON_BACK);
             });
             for (int i = 0; i < ids.length; i++) {
                 int k = i;
                 t.add("elegir " + ids[i], 1800, () -> {
+                    // zombis nuevos para cada truco (los de antes pueden haberse quemado)
+                    t.cmd("kill @e[type=minecraft:zombie]");
+                    for (int z = 0; z < 4; z++) {
+                        t.cmd("summon minecraft:zombie " + (-1.5 + z) + " -60 -2.5 {NoAI:1b,PersistenceRequired:1b}");
+                    }
+                    t.lookFrom(0.5, -60, -6.5, 0.5, -59.5, 0.5);
                     t.cmd("spiritlings dar " + ids[k]);
                     antes[1] = Espiritus.trucos;
                 });

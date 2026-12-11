@@ -17,7 +17,17 @@ import net.minecraft.network.chat.Component;
  * truco con su tecla y lo que le falta para volver.
  */
 public final class HudEspiritu {
-    private static final boolean DEBAJO = net.minecraftforge.fml.ModList.get().isLoaded("divine_pacts");
+    private static final boolean DEBAJO = hay("com.divinepacts.DivinePacts");
+
+    /** ¿Está ese mod? (por su clase: la lista de mods no se pregunta igual en todas las versiones) */
+    private static boolean hay(String clase) {
+        try {
+            Class.forName(clase, false, HudEspiritu.class.getClassLoader());
+            return true;
+        } catch (ClassNotFoundException | LinkageError e) {
+            return false;
+        }
+    }
 
     private HudEspiritu() {
     }

@@ -119,7 +119,9 @@ public class EspirituScreen extends UiScreen {
             boolean elegido = x == visto, encima = mx >= sx && mx < sx + LADO && my >= ty && my < ty + LADO, mio = Nbt.b(t, x.id + ".tiene");
             Axelis.cristal(g, sx, ty, LADO, LADO, Ui.alpha(elegido ? (0xFF000000 | x.color) : Axelis.NEGRO, elegido ? 0.22F : 0.35F));
             Axelis.marco(g, sx, ty, LADO, LADO, elegido ? Axelis.ORO : Ui.alpha(Axelis.BLANCO, encima ? 0.6F : 0.2F));
-            g.blitTint(ModClient.retrato(x, mio && Nbt.b(t, x.id + ".evo")), sx + 3, ty + 3, 24, 24, 0, 0, 96, 96, 96, 96, mio ? 0xFFFFFFFF : 0xFF0E0F16);
+            if (mio || !x.secreto()) {
+                g.blitTint(ModClient.retrato(x, mio && Nbt.b(t, x.id + ".evo")), sx + 3, ty + 3, 24, 24, 0, 0, 96, 96, 96, 96, mio ? 0xFFFFFFFF : 0xFF0E0F16);
+            }
             if (!mio) {
                 Axelis.textoCentro(g, "?", sx + LADO / 2, ty + 11, Axelis.TENUE);
             }
@@ -137,17 +139,25 @@ public class EspirituScreen extends UiScreen {
         Axelis.hueco(g, lx, top, lw, lh, 1F);
         g.fill(lx + 1, top + lh - 20, lx + lw - 1, top + lh - 1, Ui.alpha(color, 0.10F));
         int lado = Math.min(96, lh - 4);
-        g.blitTint(ModClient.retrato(e, tiene && evo), lx + (lw - lado) / 2, top + (lh - lado) / 2, lado, lado, 0, 0, 96, 96, 96, 96, tiene ? 0xFFFFFFFF : 0xFF0E0F16);
-        Axelis.etiqueta(g, Component.translatable(e.clave()).getString(), lx + 4, top + 4, color);
+        boolean oculto = !tiene && e.secreto();
+        if (oculto) {
+            Axelis.negraCentro(g, "?", lx + lw / 2, top + lh / 2 - 6, Axelis.TENUE);
+        } else {
+            g.blitTint(ModClient.retrato(e, tiene && evo), lx + (lw - lado) / 2, top + (lh - lado) / 2, lado, lado, 0, 0, 96, 96, 96, 96,
+                    tiene ? 0xFFFFFFFF : 0xFF0E0F16);
+        }
+        Axelis.etiqueta(g, oculto ? "? ? ?" : Component.translatable(e.clave()).getString(), lx + 4, top + 4, oculto ? Axelis.TENUE : color);
         // ------------------------------------------------------------ derecha: quién es
         int x = px + 118, w = pw - 118 - 10, y = top;
         if (!tiene) {
             Axelis.negra(g, "? ? ?", x, y, Axelis.GRIS);
             Axelis.etiqueta(g, Component.translatable("spiritlings.falta").getString(), x, y + 13, Axelis.TENUE);
             y += 25;
-            y = tarjeta(g, x, y, w, Component.translatable("spiritlings.rotulo.nace").getString(), "", color,
+            y = tarjeta(g, x, y, w, Component.translatable("spiritlings.rotulo.nace").getString(), "", oculto ? Axelis.GRIS : color,
                     Component.translatable("spiritlings.nace." + e.id + ".largo").getString()) + 3;
-            y = tarjeta(g, x, y, w, Component.translatable(e.truco()).getString(), "", Axelis.ORO, Component.translatable(e.truco() + ".desc").getString());
+            if (!oculto) {
+                y = tarjeta(g, x, y, w, Component.translatable(e.truco()).getString(), "", Axelis.ORO, Component.translatable(e.truco() + ".desc").getString());
+            }
             desborde = y > py + ph - 5;
             return;
         }
@@ -168,7 +178,7 @@ public class EspirituScreen extends UiScreen {
         y = tarjeta(g, x, y, w, Component.translatable("spiritlings.rotulo.ayuda").getString(), "", Axelis.VERDE,
                 Component.translatable("spiritlings.pasivo." + e.id + (evo ? ".evo" : "")).getString()) + 3;
         y = tarjeta(g, x, y, w, Component.translatable(e.truco()).getString(),
-                Component.translatable("spiritlings.rotulo.tecla", ModClient.tecla(Spiritlings.TECLA_TRUCO, "V"), evo ? 20 : 30).getString(), Axelis.ORO,
+                Component.translatable("spiritlings.rotulo.tecla", ModClient.tecla(Spiritlings.TECLA_TRUCO, "V")).getString(), Axelis.ORO,
                 Component.translatable(e.truco() + ".desc").getString());
         desborde = y > py + ph - 5;
     }

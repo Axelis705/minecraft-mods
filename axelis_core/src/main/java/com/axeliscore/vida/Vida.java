@@ -114,14 +114,10 @@ public final class Vida {
         AxelisCore.onBreak(Vida::alRomper);
         //#if MC >= 26.1
         //$$ PlayerInteractEvent.RightClickBlock.BUS.addListener(Vida::alClicBloque);
-        //$$ net.minecraftforge.event.entity.living.LivingDropsEvent.BUS.addListener(Vida::alSoltar);
-        //$$ net.minecraftforge.event.entity.item.ItemTossEvent.BUS.addListener(
-        //$$         (java.util.function.Consumer<net.minecraftforge.event.entity.item.ItemTossEvent>) Vida::alTirar);
         //$$ net.minecraftforge.event.entity.living.LivingAttackEvent.BUS.addListener(
         //$$         (java.util.function.Predicate<net.minecraftforge.event.entity.living.LivingAttackEvent>) e -> protege(e.getEntity(), e.getSource()));
         //#else
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(Vida::alClicBloque);
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(Vida::alSoltar);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.living.LivingAttackEvent e) -> {
             if (protege(e.getEntity(), e.getSource())) {
                 e.setCanceled(true);
@@ -157,6 +153,7 @@ public final class Vida {
     private static void tick(MinecraftServer s) {
         puertasPendientes();
         talas();
+        tumbas();
         for (ServerPlayer p : s.getPlayerList().getPlayers()) {
             try {
                 jugador(p, s.getTickCount());
@@ -393,32 +390,25 @@ public final class Vida {
      * Lo que suelta un jugador al morir: no desaparece en una hora (en vez de 5 minutos), no lo destruyen el fuego, la lava, los
      * cactus ni las explosiones, y brilla para verlo de lejos y a través de las paredes.
      */
-    private static void alSoltar(net.minecraftforge.event.entity.living.LivingDropsEvent e) {
-        if (e.getEntity() instanceof ServerPlayer) {
-            AxelisCore.LOGGER.info("AXCORE_VIDA al morir suelta {}", e.getDrops() == null ? "nada (null)" : String.valueOf(e.getDrops().size()));
-        }
-        if (!(e.getEntity() instanceof ServerPlayer p) || !quiere(p, TUMBA) || e.getDrops() == null || e.getDrops().isEmpty()) {
+    private static void tumbas() {
+        if (TUMBAS.isEmpty()) {
             return;
         }
-        for (net.minecraft.world.entity.item.ItemEntity ie : e.getDrops()) {
-            aSalvo(p, ie);
+        for (Tumba t : new ArrayList<>(TUMBAS)) {
+            TUMBAS.remove(t);
+            // lo recién soltado alrededor de donde murió (los objetos que ya estaban tirados tienen más edad y no se tocan)
+            for (net.minecraft.world.entity.item.ItemEntity ie : t.level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                    new net.minecraft.world.phys.AABB(t.pos, t.pos).inflate(3.5), x -> x.isAlive() && x.getAge() < 5)) {
+                aSalvo(t.p, ie);
+            }
         }
     }
 
-    //#if MC >= 26.1
-    //$$ /**
-    //$$  * En 26.x lo que suelta un jugador al morir ya no pasa por el evento de "lo que suelta una criatura": cada objeto sale como si
-    //$$  * lo tirara. Se reconocen porque el jugador ya está muerto cuando salen.
-    //$$  */
-    //$$ private static void alTirar(net.minecraftforge.event.entity.item.ItemTossEvent e) {
-    //$$     if (e.getPlayer() != null && e.getPlayer().isDeadOrDying()) {
-    //$$         AxelisCore.LOGGER.info("AXCORE_VIDA un jugador muerto tira {}", e.getEntity());
-    //$$     }
-    //$$     if (e.getPlayer() instanceof ServerPlayer p && p.isDeadOrDying() && quiere(p, TUMBA) && e.getEntity() != null) {
-    //$$         aSalvo(p, e.getEntity());
-    //$$     }
-    //$$ }
-    //#endif
+    /** Una muerte reciente: quién, en qué mundo y dónde (al tick siguiente se dejan a salvo sus cosas). */
+    private record Tumba(ServerPlayer p, ServerLevel level, net.minecraft.world.phys.Vec3 pos) {
+    }
+
+    private static final List<Tumba> TUMBAS = new ArrayList<>();
 
     /** Deja a salvo un objeto que soltó al morir y le avisa al jugador (una vez por muerte). */
     private static void aSalvo(ServerPlayer p, net.minecraft.world.entity.item.ItemEntity ie) {
@@ -522,6 +512,10 @@ public final class Vida {
 
     /** (Core) Murió un jugador: le deja en el chat dónde fue. */
     public static void alMorir(ServerPlayer p) {
+        if (quiere(p, TUMBA) && p.level() instanceof ServerLevel l) {
+            // sus cosas salen justo después de este aviso: al tick siguiente se dejan a salvo
+            TUMBAS.add(new Tumba(p, l, p.position()));
+        }
         if (!quiere(p, MUERTE)) {
             return;
         }

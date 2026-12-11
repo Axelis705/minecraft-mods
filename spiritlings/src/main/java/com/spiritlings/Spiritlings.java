@@ -47,6 +47,7 @@ public class Spiritlings {
         //#endif
         com.spiritlings.registry.ModRegistry.register(bus);
         Comandos.registrar();
+        Espiritus.opciones();
         // los datos del jugador se mandan solos al entrar; lo de cada tick; y lo que pide el cliente
         PlayerStore.syncOnLogin(MODID);
         AxelisCore.onLogin(Espiritus::alEntrar);

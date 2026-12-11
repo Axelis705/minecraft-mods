@@ -31,7 +31,7 @@ import net.minecraft.world.phys.Vec3;
  * <ul>
  *     <li>{@code activo}: el elemento del que lo acompaña ("" = ninguno) y {@code fuera}: si está afuera o guardado.</li>
  *     <li>Por elemento: {@code fuego.tiene}, {@code fuego.lazo} (puntos de lazo), {@code fuego.evo} (ya evolucionó) y
- *     {@code fuego.nombre} (si el jugador le puso uno).</li>
+ *     {@code fuego.nombre} (si el jugador le puso uno) y {@code fuego.objeto} (lo que lleva en la manita).</li>
  *     <li>{@code cd} y {@code cdMax}: hasta cuándo espera el truco.</li>
  * </ul>
  * El nivel sale del lazo ({@link #nivel(int)}): de 1 a 20, y en el 10 evoluciona.
@@ -43,6 +43,19 @@ public final class Espiritus {
     private static final Map<UUID, Espiritin> FUERA = new HashMap<>();
     private static final Map<UUID, Integer> MUERTES = new HashMap<>();
     private static int reloj;
+    /** Opciones (config/spiritlings.json): cuánto tarda en volver el truco, cuánto lazo da una golosina y si hay ayudas de siempre. */
+    private static int esperaTruco = 30, esperaTrucoEvo = 20, lazoGolosina = 25;
+    private static boolean ayudas = true;
+
+    /** Lee las opciones (al arrancar el mod). */
+    public static void opciones() {
+        com.axeliscore.data.Config c = com.axeliscore.data.Config.of(M);
+        esperaTruco = c.num("espera_truco", 30, 1, 600, "Segundos que tarda en volver el truco de un espiritín (cría)");
+        esperaTrucoEvo = c.num("espera_truco_evolucionado", 20, 1, 600, "Segundos que tarda en volver el truco de un espiritín evolucionado");
+        lazoGolosina = c.num("lazo_por_golosina", 25, 1, 500, "Puntos de lazo que da una golosina de espíritu");
+        ayudas = c.bool("ayudas", true, "Si los espiritines dan su ayuda de siempre (luz, respirar bajo el agua, picar rápido...)");
+        c.save();
+    }
     /** (Pruebas) Cuántos han nacido, evolucionado y hecho su truco. */
     public static int nacidos, evolucionados, trucos;
 
@@ -104,6 +117,24 @@ public final class Espiritus {
         return n.isEmpty() ? Component.translatable(e.nombre()) : Component.literal(n);
     }
 
+    /** Lo que ese espiritín lleva en la manita (vacío si nada). Se guarda con el jugador, entero (con su nombre y encantamientos). */
+    public static ItemStack objeto(ServerPlayer p, Elemento e) {
+        net.minecraft.nbt.Tag t = datos(p).get(e.id + ".objeto");
+        return t == null ? ItemStack.EMPTY : com.axeliscore.plat.Ser.item(t);
+    }
+
+    /** Le pone (o le quita, con vacío) lo que lleva en la manita. */
+    public static void objeto(ServerPlayer p, Espiritin ent, ItemStack nuevo) {
+        String k = ent.elemento().id + ".objeto";
+        if (nuevo.isEmpty()) {
+            datos(p).remove(k);
+        } else {
+            datos(p).put(k, com.axeliscore.plat.Ser.item(nuevo));
+        }
+        ent.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, nuevo.copy());
+        PlayerStore.save(p, M);
+    }
+
     // ------------------------------------------------------------------ nacer, llamar, guardar, elegir
 
     /** Nace un espiritín nuevo de ese elemento en ese lugar y se queda como compañero. false si el jugador ya lo tenía. */
@@ -147,9 +178,12 @@ public final class Espiritus {
         ent.setVariant(e.variante(evolucionado(p, e)));
         ent.dueno(p.getUUID());
         ent.setCustomName(nombre(p, e));
+        ent.setLeftHanded(false);
+        ent.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, objeto(p, e));
+        ent.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0F);
         FUERA.put(p.getUUID(), ent);
         l.addFreshEntity(ent);
-        Luces.entidad(ent, Math.min(15, e.luz + (evolucionado(p, e) ? 3 : 0)));
+        Luces.entidad(ent, e.luz == 0 ? 0 : Math.min(15, e.luz + (evolucionado(p, e) ? 3 : 0)));
         return ent;
     }
 
@@ -286,7 +320,7 @@ public final class Espiritus {
         Combate.sonido(l, donde, M + ":evolucion", 1.4F, 1F);
         Combate.sonido(l, donde, "minecraft:ui.toast.challenge_complete", 0.7F, 1.2F);
         Luces.punto(l, donde, 15, 40);
-        Luces.entidad(ent, Math.min(15, e.luz + 3));
+        Luces.entidad(ent, e.luz == 0 ? 0 : Math.min(15, e.luz + 3));
         Fx.flash(p, 0x55FFFFFF, 12);
         Fx.rayosCerca(l, donde, 24, 0xFF000000 | e.color, 40);
         Fx.titleAxelis(p, nombre(p, e), Component.translatable("spiritlings.evoluciono.sub"), e.color);
@@ -307,7 +341,7 @@ public final class Espiritus {
         Combate.sonido(ent.level(), ent.position(), "minecraft:entity.generic.eat", 0.8F, 1.5F);
         Combate.particulas(ent.level(), "heart", ent.position().add(0, 0.7, 0), 5, 0.3, 0.25, 0.3, 0.02);
         voz(ent, 1.2F);
-        lazo(p, 25);
+        lazo(p, lazoGolosina);
     }
 
     /** Su vocecita: más aguda de cría, y cada elemento con su tono. */
@@ -334,7 +368,7 @@ public final class Espiritus {
             return;
         }
         boolean evo = ent.evolucionado();
-        int espera = evo ? 400 : 600;
+        int espera = (evo ? esperaTrucoEvo : esperaTruco) * 20;
         t.putLong("cd", ahora + espera);
         t.putInt("cdMax", espera);
         ent.alHombro();
@@ -373,7 +407,9 @@ public final class Espiritus {
                 continue;
             }
             boolean evo = ent.evolucionado();
-            pasivo(p, e, evo);
+            if (ayudas) {
+                pasivo(p, e, evo);
+            }
             if (reloj % 20 == 0) {
                 // matar criaturas juntos da lazo
                 int muertes = p.getStats().getValue(Stats.CUSTOM.get(Stats.MOB_KILLS));
@@ -448,6 +484,18 @@ public final class Espiritus {
                                 p.getBoundingBox().inflate(10), x -> x instanceof net.minecraft.world.entity.monster.Enemy && x.isAlive())) {
                             Plat.efecto(m, "minecraft:glowing", 60, 0);
                         }
+                    }
+                }
+            }
+            case SOMBRA -> {
+                // agachado nadie te ve; evolucionado, además de noche corres más
+                if (p.isShiftKeyDown() && reloj % 10 == 0) {
+                    Plat.efecto(p, "minecraft:invisibility", 30, 0);
+                }
+                if (lento && evo) {
+                    long hora = Plat.dayTime(p.level()) % 24000L;
+                    if (hora > 12800 && hora < 23200) {
+                        Plat.efecto(p, "minecraft:speed", 100, 0);
                     }
                 }
             }
