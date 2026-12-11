@@ -328,5 +328,7 @@
   "axelis_core.ajustes.shulker": "Shulker preview",
   "axelis_core.ajustes.shulker.ayuda": "Hover a shulker box to see what it holds without placing it.",
   "axelis_core.ajustes.pisar": "No crop trampling",
-  "axelis_core.ajustes.pisar.ayuda": "Jumping on farmland no longer ruins it (neither you nor pets)."
+  "axelis_core.ajustes.pisar.ayuda": "Jumping on farmland no longer ruins it (neither you nor pets).",
+  "axelis_core.ajustes.atraves": "Click through signs",
+  "axelis_core.ajustes.atraves.ayuda": "Right-clicking a sign or item frame on a chest opens the chest. Sneak to use the sign or frame as usual."
 }

@@ -56,9 +56,9 @@ public final class Vida {
     /** Lo que el cliente manda con sus preferencias: una clave por comodidad (sí o no). Las que falten cuentan como prendidas. */
     public static final String PREF = AxelisCore.MODID + ":vida";
     public static final String[] CLAVES = {"relleno", "aviso", "muerte", "brujula", "puertas", "hojas", "sentarse", "cosecha", "mascotas", "tumba", "losa",
-            "soportes", "pisar"};
+            "soportes", "pisar", "atraves"};
     private static final int RELLENO = 0, AVISO = 1, MUERTE = 2, BRUJULA = 3, PUERTAS = 4, HOJAS = 5, SENTARSE = 6, COSECHA = 7, MASCOTAS = 8,
-            TUMBA = 9, LOSA = 10, SOPORTES = 11, PISAR = 12;
+            TUMBA = 9, LOSA = 10, SOPORTES = 11, PISAR = 12, ATRAVES = 13;
     private static final EquipmentSlot[] ARMADURA = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
 
     /** Lo que había en una mano el tick pasado (y cuántos de eso llevaba el jugador en total). */
@@ -115,6 +115,10 @@ public final class Vida {
         AxelisCore.onBreak(Vida::alRomper);
         //#if MC >= 26.1
         //$$ PlayerInteractEvent.RightClickBlock.BUS.addListener(Vida::alClicBloque);
+        //$$ PlayerInteractEvent.RightClickBlock.BUS.addListener(
+        //$$         (java.util.function.Predicate<PlayerInteractEvent.RightClickBlock>) Vida::atravesLetrero);
+        //$$ PlayerInteractEvent.EntityInteract.BUS.addListener(
+        //$$         (java.util.function.Predicate<PlayerInteractEvent.EntityInteract>) e -> atravesMarco(e.getEntity(), e.getTarget(), e.getHand()));
         //$$ net.minecraftforge.event.level.BlockEvent.FarmlandTrampleEvent.BUS.addListener(
         //$$         (java.util.function.Predicate<net.minecraftforge.event.level.BlockEvent.FarmlandTrampleEvent>) e -> noPisa(e.getEntity()));
         //$$ PlayerInteractEvent.EntityInteractSpecific.BUS.addListener(
@@ -123,6 +127,18 @@ public final class Vida {
         //$$         (java.util.function.Predicate<net.minecraftforge.event.entity.living.LivingAttackEvent>) e -> protege(e.getEntity(), e.getSource()));
         //#else
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(Vida::alClicBloque);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((PlayerInteractEvent.RightClickBlock e) -> {
+            if (atravesLetrero(e)) {
+                e.setCanceled(true);
+                e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            }
+        });
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((PlayerInteractEvent.EntityInteract e) -> {
+            if (atravesMarco(e.getEntity(), e.getTarget(), e.getHand())) {
+                e.setCanceled(true);
+                e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            }
+        });
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.level.BlockEvent.FarmlandTrampleEvent e) -> {
             if (noPisa(e.getEntity())) {
                 e.setCanceled(true);
@@ -399,6 +415,65 @@ public final class Vida {
             return true;
         }
         return false;
+    }
+
+    // ---- a través de letreros y marcos: clic derecho en el letrero o el marco pegado a un cofre abre el cofre
+
+    /** (Para las pruebas) Cuántas veces se abrió algo a través de un letrero o un marco. */
+    public static int atravesados;
+
+    /** ¿Ese bloque guarda cosas (cofre, barril, caja de shulker, horno, tolva, cofre de ender...)? */
+    private static boolean guarda(ServerLevel level, BlockPos pos) {
+        return level.isLoaded(pos) && (level.getBlockEntity(pos) instanceof net.minecraft.world.Container
+                || level.getBlockState(pos).getBlock() instanceof net.minecraft.world.level.block.EnderChestBlock);
+    }
+
+    /** Usa (con la mano vacía, como un clic derecho) el bloque que está detrás. */
+    private static void abrirDetras(ServerPlayer p, ServerLevel level, BlockPos detras, Direction cara) {
+        atravesados++;
+        p.gameMode.useItemOn(p, level, ItemStack.EMPTY, InteractionHand.MAIN_HAND,
+                new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(detras), cara, detras, false));
+    }
+
+    /**
+     * ¿Ese clic derecho en un letrero de pared va para lo que guarda cosas detrás? (Sin agacharse; agachado, o con un tinte, tinta o
+     * panal en la mano, es para el letrero, como siempre.) Si sí, se abre lo de atrás y el letrero no se edita.
+     */
+    private static boolean atravesLetrero(PlayerInteractEvent.RightClickBlock e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !(e.getLevel() instanceof ServerLevel level) || p.isShiftKeyDown() || !quiere(p, ATRAVES)) {
+            return false;
+        }
+        BlockState st = level.getBlockState(e.getPos());
+        if (!(st.getBlock() instanceof net.minecraft.world.level.block.WallSignBlock)
+                || p.getItemInHand(e.getHand()).getItem() instanceof net.minecraft.world.item.SignApplicator) {
+            return false;
+        }
+        Direction f = st.getValue(net.minecraft.world.level.block.WallSignBlock.FACING);
+        BlockPos detras = e.getPos().relative(f.getOpposite());
+        if (!guarda(level, detras)) {
+            return false;
+        }
+        if (e.getHand() == InteractionHand.MAIN_HAND) {
+            abrirDetras(p, level, detras, f);
+        }
+        return true;
+    }
+
+    /** Lo mismo con un marco que ya tiene su objeto (uno vacío recibe el objeto como siempre; agachado, se gira como siempre). */
+    private static boolean atravesMarco(net.minecraft.world.entity.player.Player quien, net.minecraft.world.entity.Entity cual, InteractionHand mano) {
+        if (!(quien instanceof ServerPlayer p) || p.isShiftKeyDown() || !quiere(p, ATRAVES) || !(p.level() instanceof ServerLevel level)
+                || !(cual instanceof net.minecraft.world.entity.decoration.ItemFrame marco) || marco.getItem().isEmpty()) {
+            return false;
+        }
+        Direction f = marco.getDirection();
+        BlockPos detras = marco.blockPosition().relative(f.getOpposite());
+        if (!guarda(level, detras)) {
+            return false;
+        }
+        if (mano == InteractionHand.MAIN_HAND) {
+            abrirDetras(p, level, detras, f);
+        }
+        return true;
     }
 
     // ---- no pisotear los cultivos

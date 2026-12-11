@@ -328,5 +328,7 @@
   "axelis_core.ajustes.shulker": "Ver la shulker",
   "axelis_core.ajustes.shulker.ayuda": "Al pasar el mouse por una caja de shulker, ves lo que guarda sin ponerla.",
   "axelis_core.ajustes.pisar": "No pisotear cultivos",
-  "axelis_core.ajustes.pisar.ayuda": "Saltar sobre tierra de cultivo ya no la estropea (ni tú ni las mascotas)."
+  "axelis_core.ajustes.pisar.ayuda": "Saltar sobre tierra de cultivo ya no la estropea (ni tú ni las mascotas).",
+  "axelis_core.ajustes.atraves": "A través de letreros",
+  "axelis_core.ajustes.atraves.ayuda": "Clic derecho en el letrero o el marco pegado a un cofre abre el cofre. Agachado, el letrero o el marco de siempre."
 }

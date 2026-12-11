@@ -249,6 +249,67 @@ final class VidaScenario {
             com.axeliscore.AxelisCore.LOGGER.info("AXCORE_AUTOTEST nota: pose con clic de verdad = {}", Vida.poses > posesAntes[0] ? "SI" : "NO");
         });
         t.add("vida: quitar el soporte", 400, () -> t.cmd("kill @e[type=minecraft:armor_stand]"));
+        // a través de letreros y marcos: el clic de verdad en el letrero (o el marco) de un cofre abre el cofre
+        int[] atr = {0, 0};
+        t.add("vida: cofre con letrero y cofre con marco", 1200, () -> {
+            t.cmd("setblock 3 -60 40 minecraft:chest[facing=south]");
+            t.cmd("setblock 3 -60 41 minecraft:oak_wall_sign[facing=south]");
+            t.cmd("setblock 6 -60 40 minecraft:barrel");
+            t.cmd("summon minecraft:item_frame 6.5 -59.5 41.03 {Facing:3b}");
+            t.cmd("clear @a");
+            t.cmd("tp @a 4.5 -60 43.5 180 10");
+            atr[0] = Vida.atravesados;
+        });
+        t.add("vida: clic de verdad al letrero", 0, () -> mc().gameMode.useItemOn(mc().player, net.minecraft.world.InteractionHand.MAIN_HAND,
+                new net.minecraft.world.phys.BlockHitResult(new net.minecraft.world.phys.Vec3(3.5, -59.5, 41.1), net.minecraft.core.Direction.SOUTH,
+                        new net.minecraft.core.BlockPos(3, -60, 41), false)));
+        t.waitFor("el clic en el letrero de un cofre abre el cofre", 5000, () -> Vida.atravesados == atr[0] + 1
+                && mc().screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>);
+        t.add("vida: cerrar el cofre", 700, () -> {
+            mc().player.closeContainer();
+            t.cmd("item replace entity @a weapon.mainhand with minecraft:diamond");
+        });
+        // el marco vacío recibe su objeto como siempre; ya con objeto, el clic abre el barril y el objeto no se gira
+        for (int k = 0; k < 2; k++) {
+            int vez = k;
+            t.add("vida: clic de verdad al marco " + k, 900, () -> {
+                net.minecraft.world.entity.Entity cual = null;
+                for (net.minecraft.world.entity.Entity e : mc().level.entitiesForRendering()) {
+                    if (e instanceof net.minecraft.world.entity.decoration.ItemFrame) {
+                        cual = e;
+                    }
+                }
+                if (cual != null) {
+                    if (vez == 1) {
+                        atr[1] = ((net.minecraft.world.entity.decoration.ItemFrame) cual).getItem().isEmpty() ? 0 : 1;
+                    }
+                    //#if MC >= 26.1
+                    //$$ mc().gameMode.interact(mc().player, cual, new net.minecraft.world.phys.EntityHitResult(cual), net.minecraft.world.InteractionHand.MAIN_HAND);
+                    //#else
+                    mc().gameMode.interact(mc().player, cual, net.minecraft.world.InteractionHand.MAIN_HAND);
+                    //#endif
+                }
+            });
+        }
+        t.add("vida: a través del marco", 500, () -> {
+            boolean abierto = mc().screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>;
+            int giro = 0;
+            for (net.minecraft.world.entity.Entity e : mc().level.entitiesForRendering()) {
+                if (e instanceof net.minecraft.world.entity.decoration.ItemFrame f) {
+                    giro = f.getRotation();
+                }
+            }
+            mc().player.closeContainer();
+            t.cmd("kill @e[type=minecraft:item_frame]");
+            t.cmd("kill @e[type=item]");
+            t.cmd("setblock 3 -60 41 air");
+            t.cmd("setblock 3 -60 40 air");
+            t.cmd("setblock 6 -60 40 air");
+            t.cmd("clear @a");
+            t.check(atr[1] == 1, "el marco vacío recibe su objeto como siempre");
+            t.check(Vida.atravesados == atr[0] + 2 && abierto, "el clic en el marco de un barril abre el barril (" + (Vida.atravesados - atr[0]) + ")");
+            t.check(giro == 0, "y el objeto del marco no se gira (" + giro + ")");
+        });
         // no pisotear: caer sobre tierra de cultivo no la estropea
         t.add("vida: tierra de cultivo", 800, () -> {
             t.cmd("setblock 3 -61 40 farmland[moisture=7]");

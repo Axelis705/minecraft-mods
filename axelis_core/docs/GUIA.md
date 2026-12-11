@@ -819,6 +819,11 @@ interruptor). Son ideas de mods conocidos, hechas a la manera del Core: discreta
   brilla (un tick después de morir se dejan a salvo los objetos recién soltados junto al lugar). No hay bloque de tumba: nada nuevo que quede en el mundo.
 - **Media losa** (API 25): al romper una losa doble solo se rompe la mitad que miras (agachado, las dos). Sin cancelar nada: un tick
   después de romperse se repone la otra mitad y se quita una de las dos losas que soltó.
+- **A través de letreros y marcos** (API 25): clic derecho en el letrero de pared o en el marco (con objeto) pegado a algo que guarda
+  cosas (cofre, barril, shulker, horno, tolva, cofre de ender) abre eso en vez de editar el letrero o girar el objeto. Agachado, o
+  con un tinte, tinta o panal en la mano, es para el letrero como siempre; un marco vacío recibe su objeto como siempre. Se apaga en
+  F8 → Comodidades («A través de letreros»). Hecho en el servidor: `Vida.atravesLetrero` (`RightClickBlock`) y `Vida.atravesMarco`
+  (`EntityInteract`), que usan el bloque de atrás con `gameMode.useItemOn` (así respeta todo lo que respeta un clic normal).
 - **No pisotear cultivos** (API 25): caer sobre tierra de cultivo no la estropea (jugadores que lo tengan prendido y mascotas
   domadas). `BlockEvent.FarmlandTrampleEvent` cancelado.
 - **Ver la shulker** (API 25, solo cliente, `vida/client/VistaShulker`): al pasar el mouse por una caja de shulker con cosas, sus 27

@@ -15,7 +15,7 @@ public class AjustesScreen extends UiScreen {
     public static int pestana;
 
     public AjustesScreen() {
-        super(Component.translatable("axelis_core.ajustes.titulo"), 372, 208, Theme.AXELIS);
+        super(Component.translatable("axelis_core.ajustes.titulo"), 372, 226, Theme.AXELIS);
     }
 
     @Override
