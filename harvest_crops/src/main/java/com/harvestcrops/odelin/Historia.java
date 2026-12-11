@@ -40,7 +40,7 @@ import java.util.UUID;
  *     <li>ganó la primera: le da monedas y le pide que compre un arma;</li>
  *     <li>compró: le regala un espantapájaros para que lo ponga;</li>
  *     <li>puso una defensa: ya sabe todo (lo que sigue: el Rey Cuervo);</li>
- *     <li>derrotó al Rey Cuervo;</li>
+ *     <li>derrotó al Rey Cuervo (oleada 5; en la 10 sale el Espantapájaros Maldito);</li>
  *     <li>terminó una temporada.</li>
  * </ol>
  */
@@ -405,7 +405,8 @@ public final class Historia {
             }
         }
         o.playAction("hurt", 20);
-        gritar(l, g, o, Oleadas.esJefe(g.oleada) ? "odelin.grito.jefe" : "odelin.grito.atacan." + (1 + l.getRandom().nextInt(4)), false);
+        gritar(l, g, o, Oleadas.esJefe(g.oleada) ? (g.oleada >= Oleadas.RONDAS ? "odelin.grito.jefe_final" : "odelin.grito.jefe")
+                : "odelin.grito.atacan." + (1 + l.getRandom().nextInt(4)), false);
     }
 
     /** Un consejo durante la oleada (desde su escondite). */

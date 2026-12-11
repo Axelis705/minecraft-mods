@@ -28,6 +28,9 @@ public final class ModClient {
         e.registerEntityRenderer(ModRegistry.ODELIN.get(), com.axeliscore.client.PersonaRenderer.with(com.harvestcrops.odelin.Historia.PIEL));
         e.registerEntityRenderer(ModRegistry.REY_CUERVO.get(), c -> new com.axeliscore.combat.client.JefeRenderer<>(c, HarvestCrops.MODID, "rey_cuervo",
                 1.4F, 2.4F, 3));
+        e.registerEntityRenderer(ModRegistry.ESPANTAJO.get(), c -> new com.axeliscore.combat.client.JefeRenderer<>(c, HarvestCrops.MODID, "espantajo",
+                1.0F, 1.0F, 3));
+        e.registerEntityRenderer(ModRegistry.SENUELO.get(), SenueloRenderer::new);
         e.registerBlockEntityRenderer(ModRegistry.CAMPANA_BE.get(), CampanaRenderer::new);
         e.registerBlockEntityRenderer(ModRegistry.DEFENSA_BE.get(), DefensaRenderer::new);
     }

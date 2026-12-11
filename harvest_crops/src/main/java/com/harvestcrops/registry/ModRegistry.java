@@ -94,6 +94,13 @@ public final class ModRegistry {
     public static final RegistryObject<EntityType<com.harvestcrops.enemigo.ReyCuervo>> REY_CUERVO = ENTITIES.register("rey_cuervo",
             () -> Reg.entity(M, "rey_cuervo", EntityType.Builder.<com.harvestcrops.enemigo.ReyCuervo>of(com.harvestcrops.enemigo.ReyCuervo::new,
                     MobCategory.MONSTER).sized(2.2F, 1.8F).clientTrackingRange(16)));
+    /** El Espantapájaros Maldito (jefe de la oleada 10) y sus señuelos. */
+    public static final RegistryObject<EntityType<com.harvestcrops.enemigo.Espantajo>> ESPANTAJO = ENTITIES.register("espantajo",
+            () -> Reg.entity(M, "espantajo", EntityType.Builder.<com.harvestcrops.enemigo.Espantajo>of(com.harvestcrops.enemigo.Espantajo::new,
+                    MobCategory.MONSTER).sized(1.6F, 3.4F).clientTrackingRange(16)));
+    public static final RegistryObject<EntityType<com.harvestcrops.enemigo.Senuelo>> SENUELO = ENTITIES.register("senuelo",
+            () -> Reg.entity(M, "senuelo", EntityType.Builder.<com.harvestcrops.enemigo.Senuelo>of(com.harvestcrops.enemigo.Senuelo::new,
+                    MobCategory.MONSTER).sized(0.9F, 2.5F).clientTrackingRange(12)));
 
     /** Odelín, la granjera joven y miedosa que guía la historia. */
     public static final RegistryObject<EntityType<com.harvestcrops.odelin.Odelin>> ODELIN = ENTITIES.register("odelin",

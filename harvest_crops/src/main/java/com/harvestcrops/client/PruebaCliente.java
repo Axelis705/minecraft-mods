@@ -208,8 +208,84 @@ public final class PruebaCliente {
             });
             t.photo("rey_pelea_2", 3000, () -> {
             });
+            // sus ataques nuevos: el ventarrón (cono azul que avienta) y el pico atorado en la tierra
+            t.add("rey_ventarron", 100, () -> t.cmd(M + " ataque ventarron"));
+            t.photo("rey_ventarron", 800, () -> {
+            });
+            t.add("rey_atorado", 1800, () -> t.cmd(M + " ataque atorado"));
+            t.photo("rey_atorado", 1000, () -> {
+            });
             t.add("rey_fin", 1500, () -> t.cmd(M + " matar"));
             t.add("sin_hud_otra_vez", 300, () -> t.hud(false));
+            // ---------------------------------------------------------------- el Espantapájaros Maldito (jefe de la oleada 10)
+            // quieto (sin IA) en el centro, mirando al sur: de cerca y cada animación
+            t.add("espantajo", 1500, () -> {
+                t.cmd(M + " espantajo quieto 0");
+                t.lookFrom(0.5, OY, 8.5, 0.5, OY + 2.2, 0.5);
+            });
+            t.photo("espantajo", 900, () -> {
+            });
+            t.photo("espantajo_lado", 900, () -> t.lookFrom(-6.5, OY, 5.5, 0.5, OY + 2.0, 0.5));
+            t.add("espantajo_frente", 400, () -> t.lookFrom(0.5, OY, 8.5, 0.5, OY + 2.2, 0.5));
+            for (String[] p : new String[][] {{"guadanazo", "700"}, {"lanzar", "520"}, {"raices", "800"}, {"absorber", "1500"}, {"gigante", "1350"},
+                    {"aturdido", "900"}, {"risa", "600"}, {"brotar", "350"}, {"emerger", "1500"}, {"salto", "650"}}) {
+                t.photo("espantajo_" + p[0], Long.parseLong(p[1]), () -> t.cmd(M + " espantajo pose " + p[0]));
+                t.add("espantajo_" + p[0] + "_termina", 1400, () -> {
+                });
+            }
+            t.add("espantajo_quitar", 1200, () -> t.cmd(M + " matar"));
+            // peleando de verdad: dormido en el centro, sale de la tierra al ver al jugador (letrero con su nombre)
+            t.add("espantajo_pelea", 300, () -> {
+                t.hud(true);
+                t.lookFrom(0.5, OY, 11.5, 0.5, OY + 1.6, 0.5);
+                t.cmd(M + " espantajo");
+            });
+            t.photo("espantajo_sale", 1300, () -> {
+            });
+            t.photo("espantajo_titulo", 900, () -> {
+            });
+            // cada ataque a la fuerza, visto desde arriba y de lado (el jugador sigue parado frente a él, con resistencia)
+            t.add("espantajo_camara", 1200, () -> CamaraCine.fija(new Vec3(11.5, OY + 7, 15.5), new Vec3(0.5, OY + 1, 4), 80F));
+            for (String[] a : new String[][] {{"lanzar", "750"}, {"raices", "1000"}, {"guadanazo", "700"}, {"salto", "1000"}}) {
+                t.add("ataque_" + a[0], 100, () -> t.cmd(M + " ataque " + a[0]));
+                t.photo("espantajo_ataque_" + a[0], Long.parseLong(a[1]), () -> {
+                });
+                t.add("ataque_" + a[0] + "_termina", 1500, () -> {
+                });
+            }
+            // fase 2: brotan los señuelos (y el hilo de luz de cada uno hasta él)
+            t.add("espantajo_fase2", 100, () -> t.cmd(M + " fase 1"));
+            t.photo("espantajo_fase2", 900, () -> {
+            });
+            t.photo("espantajo_senuelos", 1800, () -> {
+            });
+            t.add("ataque_bajo_tierra", 100, () -> t.cmd(M + " ataque bajo_tierra"));
+            t.photo("espantajo_bajo_tierra", 1900, () -> {
+            });
+            t.photo("espantajo_brota", 1100, () -> {
+            });
+            t.add("ataque_absorber", 1500, () -> t.cmd(M + " ataque absorber"));
+            t.photo("espantajo_absorbe", 1600, () -> {
+            });
+            t.add("ataque_aturdido", 100, () -> t.cmd(M + " ataque aturdido"));
+            t.photo("espantajo_aturdido", 800, () -> {
+            });
+            // fase 3: la calabaza gigante
+            t.add("espantajo_fase3", 2500, () -> t.cmd(M + " fase 2"));
+            t.photo("espantajo_fase3", 1500, () -> {
+            });
+            t.add("ataque_gigante", 300, () -> t.cmd(M + " ataque gigante"));
+            t.photo("espantajo_gigante", 1300, () -> {
+            });
+            t.photo("espantajo_gigante_vuela", 800, () -> {
+            });
+            t.photo("espantajo_gigante_cae", 1300, () -> {
+            });
+            t.add("espantajo_muere", 1500, () -> t.cmd(M + " matar"));
+            t.photo("espantajo_cae", 1300, () -> {
+            });
+            t.add("espantajo_fin", 2500, CamaraCine::cortar);
+            t.add("sin_hud_otra_vez_2", 300, () -> t.hud(false));
             // ---------------------------------------------------------------- las defensas
             t.add("defensas", 1500, () -> {
                 t.cmd(M + " defensa espantapajaros 3 -60 -3");
