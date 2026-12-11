@@ -64,10 +64,11 @@ public final class ModClient {
     public static void onClientSetup(FMLClientSetupEvent e) {
         com.axeliscore.ui.ScreenRegistry.register(Espiritus.PANTALLA, EspirituScreen::new);
         com.axeliscore.fx.client.Hud.add(HudEspiritu::dibujar);
-        // solo se le puede hacer clic agachado (o con una golosina en la mano): así no estorba al picar ni al pelear
+        // solo se le puede hacer clic agachado (o con una golosina o una etiqueta en la mano): así no estorba al picar ni al pelear
         Espiritin.tocable = () -> {
             var yo = Minecraft.getInstance().player;
-            return yo != null && (yo.isShiftKeyDown() || yo.getMainHandItem().getItem() == com.spiritlings.registry.ModRegistry.GOLOSINA.get());
+            return yo != null && (yo.isShiftKeyDown() || yo.getMainHandItem().getItem() == com.spiritlings.registry.ModRegistry.GOLOSINA.get()
+                    || "minecraft:name_tag".equals(com.axeliscore.plat.Plat.itemId(yo.getMainHandItem().getItem())));
         };
         // el brillito que va soltando (más seguido el evolucionado)
         Espiritin.aura = ent -> {

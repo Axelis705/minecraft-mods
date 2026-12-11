@@ -8,6 +8,7 @@ Salen 10 modelos `geo/spiritling_<elemento>_<forma>.geo.json` (forma 0 = cría, 
 `textures/entity/`. El frente mira a -z. Huesos: root > flota > cuerpo > (ojo_r, ojo_l, brazo_r, brazo_l, pie_r, pie_l, cresta >
 cresta2, cola > cola2, ala_r, ala_l, halo).
 """
+import json
 import os
 import sys
 
@@ -51,31 +52,52 @@ def cyc(vals, length, phase=0.0, ease=C):
 def modelo(elemento, forma):
     cuerpo_c, panza_c, oscuro, acento, brillo = PALETAS[elemento]
     grande = forma == 1
+    if grande:
+        # evolucionado: colores un poco más vivos y profundos
+        cuerpo_c = mix(cuerpo_c, oscuro, 0.12)
     c = Creature(f"geometry.spiritlings.{elemento}_{forma}", 64, 64, seed=11 + ELEMENTOS.index(elemento) * 7 + forma)
 
+    def marca(x, y, w, h):
+        """Las manchitas del lomo y los costados, distintas en cada elemento."""
+        if elemento == "fuego":
+            return (x + y) % 3 == 0 and y < h - 2
+        if elemento == "agua":
+            return y % 3 == 1 and (x + y // 3) % 2 == 0
+        if elemento == "tierra":
+            return (x * 7 + y * 5) % 11 < 2
+        if elemento == "aire":
+            return y % 4 == 1 and 0 < x < w - 1
+        return (x * 5 + y * 3) % 13 == 0
+
     def cuerpo(face, x, y, w, h):
-        # panza clara al frente y abajo; lomo un poco más oscuro; cachetes rosados
+        # panza clara al frente y abajo; lomo con sus marcas; cachetes rosados y boquita
         if face == "bottom":
             return panza_c
         if face == "front":
-            if y >= h - 3 and 1 <= x <= w - 2:
-                return panza_c
-            if y == h - 4 and x in (1, w - 2):
-                return mix(cuerpo_c, (255, 130, 150), 0.55)  # cachetes
             if y == h - 3 and x in (3, 4):
                 return oscuro  # boquita
+            if y >= h - 3 and 1 <= x <= w - 2:
+                return panza_c
+            if y == h - 3 and x in (0, w - 1):
+                return mix(cuerpo_c, (255, 120, 150), 0.6)  # cachetes
+            if grande and y == 0 and x in (3, 4):
+                return brillo + (254,)  # la gema de la frente
+            return cuerpo_c
+        base = cuerpo_c
         if face == "top":
-            return mix(cuerpo_c, oscuro, 0.12) if (x + y) % 4 == 0 else cuerpo_c
-        if face == "back":
-            return mix(cuerpo_c, oscuro, 0.18) if y < 2 else cuerpo_c
-        return cuerpo_c
+            base = mix(cuerpo_c, (255, 255, 255), 0.10)
+        elif y >= h - 2:
+            base = mix(cuerpo_c, oscuro, 0.22)  # sombra abajo
+        if marca(x, y, w, h):
+            return mix(base, oscuro if elemento != "aire" else acento, 0.35 if grande else 0.22)
+        return base
 
     def ojo(face, x, y, w, h):
         # ojo grande y oscuro con dos brillos
         if (x, y) == (0, 0):
             return (255, 255, 255, 254)
         if (x, y) == (w - 1, h - 1):
-            return mix((40, 40, 70), brillo, 0.45) + (254,)
+            return mix((40, 40, 70), brillo, 0.5) + (254,)
         return (26, 22, 40, 254)
 
     def patita(face, x, y, w, h):
@@ -83,7 +105,7 @@ def modelo(elemento, forma):
 
     def liso(col, punta=None):
         def f(face, x, y, w, h):
-            if punta is not None and y == 0 and face != "bottom":
+            if punta is not None and (face == "top" or y == 0 and face != "bottom"):
                 return punta + (254,)
             return col + (254,) if punta is not None else col
         return f
@@ -105,80 +127,111 @@ def modelo(elemento, forma):
         c.bone(f"ojo_{lado}", [2 * s, 6.5, -3.55], "cuerpo")
         c.plane(f"ojo_{lado}", [2 * s - 1, 5.5, -3.56], 2, 3, ojo)
         c.bone(f"brazo_{lado}", [4 * s, 5.5, -0.5], "cuerpo")
-        c.part(f"brazo_{lado}", [4 * s - (1 if s < 0 else 0) - (0.5 if s < 0 else -0.5) * 0, 3.5, -1.5], [1.5, 2.5, 2], patita) if False else None
         c.part(f"brazo_{lado}", [(4 if s > 0 else -5.5), 3.5, -1.5], [1.5, 2.5, 2], patita)
         c.bone(f"pie_{lado}", [2 * s, 2.5, -0.5], "cuerpo")
         c.part(f"pie_{lado}", [2 * s - 1.25, 1.0, -2.5], [2.5, 1.5, 3.5], patita)
     c.bone("cresta", [0, 9.5, 0], "cuerpo")
-    c.bone("cresta2", [0, 12, 0], "cresta")
+    c.bone("cresta2", [0, 11.5, 0], "cresta")
     c.bone("cola", [0, 5, 3.5], "cuerpo")
     c.bone("cola2", [0, 5.5, 6], "cola")
     c.bone("ala_r", [-4, 7.5, 1.5], "cuerpo")
     c.bone("ala_l", [4, 7.5, 1.5], "cuerpo")
     c.bone("halo", [0, 13.5, 0], "cuerpo")
+    lados = ((-1, "r"), (1, "l"))
 
     if elemento == "fuego":
-        # llama en la cabeza y cola de llama
-        c.part("cresta", [-1.5, 9.5, -1.5], [3, 2.5, 3], degradado((255, 140, 30), (255, 200, 60)))
-        c.part("cresta2", [-1, 12, -1], [2, 2.5 if not grande else 3.5, 2], degradado((255, 200, 60), (255, 246, 170)))
+        rojo, naranja, amarillo, claro = (255, 96, 24), (255, 150, 30), (255, 208, 70), (255, 246, 180)
+        # una llama en la cabeza (ancha abajo, punta arriba) y otra en la cola
+        c.part("cresta", [-1.5, 9.5, -1.5], [3, 2, 3], degradado(rojo, naranja))
+        c.part("cresta2", [-1, 11.5, -1], [2, 2, 2], degradado(naranja, amarillo))
+        c.part("cresta2", [-0.5, 13.5, -0.5], [1, 1.5 if not grande else 2.5, 1], degradado(amarillo, claro))
         c.part("cola", [-1, 4, 3.5], [2, 2, 2.5], liso(mix(cuerpo_c, oscuro, 0.2)))
-        c.part("cola2", [-1.5, 4.5, 6], [3, 3.5, 3], degradado((255, 130, 30), (255, 236, 130)))
+        c.part("cola2", [-1.5, 4.5, 6], [3, 3, 3], degradado(rojo, amarillo))
+        c.part("cola2", [-1, 7.5, 6.5], [2, 1.5, 2], degradado(amarillo, claro))
         if grande:
-            for s, lado in ((-1, "r"), (1, "l")):
-                c.part("cresta", [2.2 * s - 0.75, 9.5, -0.75], [1.5, 2.5, 1.5], degradado((255, 140, 30), (255, 220, 100)))  # dos llamitas
-                c.part(f"ala_{lado}", [(4 if s > 0 else -8), 6.5, 1.5], [4, 3, 0.5], degradado((255, 120, 30), (255, 220, 100)))
+            for s, lado in lados:
+                c.part("cresta", [2.4 * s - 0.75, 9.5, -0.75], [1.5, 2, 1.5], degradado(rojo, amarillo))  # dos llamitas a los lados
+                c.part("cresta", [2.4 * s - 0.5, 11.5, -0.5], [1, 1.5, 1], degradado(amarillo, claro))
+                c.part(f"ala_{lado}", [(4 if s > 0 else -8), 6.5, 1.5], [4, 3, 0.5], degradado(rojo, amarillo))  # alas de fuego
+                c.part(f"ala_{lado}", [(6.5 if s > 0 else -9.5), 5, 1.5], [3, 2, 0.5], degradado(naranja, claro))
     elif elemento == "agua":
-        # gota en la cabeza, cola de pez
-        c.part("cresta", [-1.5, 9.5, -1.5], [3, 2, 3], liso(acento, brillo))
-        c.part("cresta2", [-0.75, 11.5, -0.75], [1.5, 2 if not grande else 3, 1.5], liso(brillo, (255, 255, 255)))
+        # una gota en la cabeza, aletitas a los lados y cola de pez
+        c.part("cresta", [-1.5, 9.5, -1.5], [3, 1.5, 3], liso(acento, brillo))
+        c.part("cresta2", [-1, 11, -1], [2, 1.5, 2], liso(acento, brillo))
+        c.part("cresta2", [-0.5, 12.5, -0.5], [1, 1.5 if not grande else 2.5, 1], liso(brillo, (255, 255, 255)))
         c.part("cola", [-1, 4.5, 3.5], [2, 2, 3], liso(mix(cuerpo_c, oscuro, 0.2)))
         c.part("cola2", [-2.5, 3.5, 6], [5, 4, 0.5], liso(acento, brillo))
+        for s, lado in lados:
+            c.part(f"ala_{lado}", [(4 if s > 0 else -6), 6, 0.5], [2, 2.5, 0.5], liso(acento, brillo))  # aletitas
         if grande:
-            for s, lado in ((-1, "r"), (1, "l")):
-                c.part(f"ala_{lado}", [(4 if s > 0 else -7.5), 5, 0.5], [3.5, 4, 0.5], liso(acento, brillo))  # aletas
+            for s, lado in lados:
+                c.part(f"ala_{lado}", [(5.5 if s > 0 else -8.5), 4.5, 0.5], [3, 4.5, 0.5], liso(acento, brillo))  # aletas grandes
             c.part("cresta", [-0.5, 9.5, 1.5], [1, 3, 3], liso(acento, brillo))  # aleta del lomo
+            c.part("cola2", [-3.5, 2.5, 6.5], [7, 6, 0.5], liso(mix(acento, cuerpo_c, 0.4), brillo))
     elif elemento == "tierra":
-        # dos hojitas en la cabeza (y una flor al evolucionar), cola de hoja
+        # un brote con dos hojitas en la cabeza (y una flor al evolucionar), cola de hoja
         hoja = liso(acento, (150, 220, 110))
-        c.part("cresta", [-0.5, 9.5, -0.5], [1, 2, 1], liso((120, 86, 44)))  # tallito
-        c.part("cresta2", [-3, 11.5, -0.75], [3, 0.5, 1.5], hoja, rotation=[0, 0, 22], pivot=[0, 11.5, 0])
-        c.part("cresta2", [0, 11.5, -0.75], [3, 0.5, 1.5], hoja, rotation=[0, 0, -22], pivot=[0, 11.5, 0])
-        c.part("cola", [-0.5, 4.5, 3.5], [1, 1, 3], liso((120, 86, 44)))
+        tallo = liso((120, 86, 44))
+        c.part("cresta", [-0.5, 9.5, -0.5], [1, 2, 1], tallo)
+        c.part("cresta2", [-3.2, 11.5, -0.75], [3, 0.5, 1.5], hoja, rotation=[0, 0, 22], pivot=[0, 11.5, 0])
+        c.part("cresta2", [0.2, 11.5, -0.75], [3, 0.5, 1.5], hoja, rotation=[0, 0, -22], pivot=[0, 11.5, 0])
+        c.part("cola", [-0.5, 4.5, 3.5], [1, 1, 3], tallo)
         c.part("cola2", [-1.5, 4.5, 6], [3, 0.5, 3.5], hoja)
         if grande:
-            c.part("cresta2", [-1.25, 12, -1.25], [2.5, 1.5, 2.5], liso(brillo, (255, 220, 120)))  # flor
-            c.part("cresta2", [-0.5, 13.5, -0.5], [1, 0.75, 1], liso((255, 220, 120), (255, 240, 170)))
-            for s, lado in ((-1, "r"), (1, "l")):
-                c.part(f"ala_{lado}", [(4 if s > 0 else -7), 7, 1], [3, 0.5, 2.5], hoja)  # hojas como alitas
+            petalo = liso(brillo, (255, 200, 225))
+            c.part("cresta2", [-0.5, 11.5, -0.5], [1, 1.5, 1], tallo)
+            c.part("cresta2", [-2, 13, -2], [4, 1, 4], petalo)  # la flor
+            c.part("cresta2", [-1, 13.5, -1], [2, 1, 2], liso((255, 214, 90), (255, 240, 170)))
+            c.part("cresta2", [-0.75, 11.5, -3.2], [1.5, 0.5, 3], hoja, rotation=[-22, 0, 0], pivot=[0, 11.5, 0])
+            c.part("cresta2", [-0.75, 11.5, 0.2], [1.5, 0.5, 3], hoja, rotation=[22, 0, 0], pivot=[0, 11.5, 0])
+            for s, lado in lados:
+                c.part(f"ala_{lado}", [(4 if s > 0 else -7.5), 7, 0.5], [3.5, 0.5, 2.5], hoja)  # hojas como alitas
+                c.part(f"ala_{lado}", [(4 if s > 0 else -6.5), 5.5, 1], [2.5, 0.5, 2], hoja)
+            c.part("cola2", [-2, 4.5, 8], [4, 0.5, 3], hoja)
     elif elemento == "aire":
-        # copete de nube, cola de remolino
-        nube = liso((255, 255, 255), (255, 255, 255))
+        # copete de nube y cola de remolino
+        nube = liso((246, 248, 255), (255, 255, 255))
         c.part("cresta", [-2.5, 9.5, -2], [5, 1.5, 4], nube)
+        c.part("cresta", [-3.5, 9.5, -1], [1, 1, 2], nube)
+        c.part("cresta", [2.5, 9.5, -1], [1, 1, 2], nube)
         c.part("cresta2", [-1.5, 11, -1.5], [3, 1.5 if not grande else 2.5, 3], nube)
         c.part("cola", [-1, 4.5, 3.5], [2, 2, 2.5], liso(acento))
         c.part("cola2", [-1.5, 5, 6], [3, 3, 1.5], nube)
+        c.part("cola2", [-0.75, 6, 7.5], [1.5, 1.5, 1.5], liso(acento, (255, 255, 255)))
         if grande:
-            for s, lado in ((-1, "r"), (1, "l")):
-                c.part(f"ala_{lado}", [(4 if s > 0 else -9), 6.5, 1.5], [5, 3.5, 0.5], liso((250, 252, 255), (255, 255, 255)))  # alitas de pluma
-                c.part(f"ala_{lado}", [(6 if s > 0 else -9), 5, 1.5], [3, 1.5, 0.5], liso(acento, (255, 255, 255)))
+            for s, lado in lados:
+                c.part(f"ala_{lado}", [(4 if s > 0 else -9), 6.5, 1.5], [5, 3.5, 0.5], liso((250, 252, 255), (255, 255, 255)))  # alas de pluma
+                c.part(f"ala_{lado}", [(6 if s > 0 else -10), 4.5, 1.5], [4, 2, 0.5], liso(acento, (255, 255, 255)))
+                c.part(f"ala_{lado}", [(8 if s > 0 else -11), 3, 1.5], [3, 1.5, 0.5], liso(mix(acento, oscuro, 0.3), (255, 255, 255)))
+            c.part("cresta2", [-0.75, 13.5, -0.75], [1.5, 1, 1.5], nube)
     else:  # luz
-        # estrella en la cabeza, cola de estrella; halo al evolucionar
+        # una estrella en la cabeza y otra en la cola; halo al evolucionar
         estrella = liso(acento, brillo)
-        c.part("cresta", [-0.75, 9.5, -0.75], [1.5, 1.5, 1.5], estrella)
-        c.part("cresta2", [-2.5, 11, -0.5], [5, 1.5, 1], estrella)
-        c.part("cresta2", [-0.75, 9.75, -0.5], [1.5, 4 if not grande else 5, 1], estrella)
+        c.part("cresta", [-0.75, 9.5, -0.5], [1.5, 1.5, 1], estrella)
+        c.part("cresta2", [-2.5, 11.5, -0.5], [5, 1.5, 1], estrella)
+        c.part("cresta2", [-0.75, 10, -0.5], [1.5, 4.5 if not grande else 5.5, 1], estrella)
         c.part("cola", [-0.5, 4.5, 3.5], [1, 1, 3], liso(mix(cuerpo_c, oscuro, 0.3)))
         c.part("cola2", [-1.5, 4, 6], [3, 3, 1], estrella)
         if grande:
-            c.part("halo", [-3, 14.5, -3], [6, 0.5, 1], estrella)
-            c.part("halo", [-3, 14.5, 2], [6, 0.5, 1], estrella)
-            c.part("halo", [-3, 14.5, -2], [1, 0.5, 4], estrella)
-            c.part("halo", [2, 14.5, -2], [1, 0.5, 4], estrella)
-            for s, lado in ((-1, "r"), (1, "l")):
-                c.part(f"ala_{lado}", [(4 if s > 0 else -7.5), 6.5, 1.5], [3.5, 3, 0.5], estrella)
-    c.glow("ojo_r", "ojo_l", "cresta", "cresta2", "cola2", "halo", "ala_r", "ala_l")
+            c.part("halo", [-3, 16, -3], [6, 0.5, 1], estrella)
+            c.part("halo", [-3, 16, 2], [6, 0.5, 1], estrella)
+            c.part("halo", [-3, 16, -2], [1, 0.5, 4], estrella)
+            c.part("halo", [2, 16, -2], [1, 0.5, 4], estrella)
+            for s, lado in lados:
+                c.part(f"ala_{lado}", [(4 if s > 0 else -7.5), 6.5, 1.5], [3.5, 3, 0.5], estrella)  # alitas de luz
+                c.part(f"ala_{lado}", [(6 if s > 0 else -9), 5, 1.5], [3, 1.5, 0.5], liso(brillo, (255, 255, 255)))
+            c.part("cola2", [-2.5, 5, 6.5], [5, 1, 1], estrella)
     nombre = f"spiritling_{elemento}_{forma}"
-    c.build(os.path.join(A, "geo", nombre + ".geo.json"), os.path.join(A, "textures", "entity", nombre + ".png"))
+    geo = os.path.join(A, "geo", nombre + ".geo.json")
+    c.build(geo, os.path.join(A, "textures", "entity", nombre + ".png"))
+    # Lo que brilla (cresta, cola, alas, halo) va en "axelis_luz": sólido y con su color de día, y con luz propia de noche. No en
+    # "glow": de día se vería blanco. Los ojos no brillan (son oscuros).
+    with open(geo) as f:
+        g = json.load(f)
+    fuerza = 0.6 if elemento in ("fuego", "luz") else 0.4
+    g["minecraft:geometry"][0]["axelis_luz"] = [{"bone": b, "fuerza": fuerza} for b in ("cresta", "cresta2", "cola2", "halo", "ala_r", "ala_l")]
+    with open(geo, "w") as f:
+        json.dump(g, f)
 
 
 def animaciones():
@@ -263,6 +316,37 @@ def animaciones():
     a.scale("flota", {0: [1, 1, 1], 0.5: ([1.15, 1.15, 1.15], S), 0.9: ([0.95, 0.95, 0.95], S), 1.3: ([1.25, 1.25, 1.25], S), 1.7: ([0.95, 0.95, 0.95], S),
                       2.1: ([1.4, 1.4, 1.4], S), 2.5: ([0.2, 0.2, 0.2], "easeInQuad"), L: [0.2, 0.2, 0.2]})
     an.append(a)
+    # bailar: se mece de lado a lado con los brazos arriba, brinquitos al ritmo
+    L = 1.0
+    a = Anim("bailar", L, True)
+    a.pos("flota", cyc([[0, 0, 0], [0, 1.6, 0]], L / 2))
+    a.rot("cuerpo", cyc([[0, 0, -14], [0, 0, 14]], L))
+    a.rot("brazo_r", cyc([[0, 0, 120], [0, 0, 60]], L / 2)).rot("brazo_l", cyc([[0, 0, -60], [0, 0, -120]], L / 2))
+    a.rot("pie_r", cyc([[25, 0, 0], [-10, 0, 0]], L)).rot("pie_l", cyc([[-10, 0, 0], [25, 0, 0]], L))
+    a.rot("cresta", cyc([[0, 0, 10], [0, 0, -10]], L)).rot("cola", cyc([[0, -25, 0], [0, 25, 0]], L / 2))
+    a.rot("ala_r", cyc([[0, 30, 0], [0, -35, 0]], 0.25)).rot("ala_l", cyc([[0, -30, 0], [0, 35, 0]], 0.25))
+    an.append(a)
+    # asustado: encogido, tiembla y se tapa los ojos con las manitas
+    L = 0.3
+    a = Anim("asustado", L, True)
+    a.pos("flota", cyc([[0.15, -1.2, 0], [-0.15, -1.2, 0]], L, ease="linear"))
+    a.scale("cuerpo", [1.06, 0.9, 1.06])
+    a.rot("brazo_r", [-80, -35, 0]).rot("brazo_l", [-80, 35, 0])
+    a.rot("cresta", cyc([[20, 0, 6], [20, 0, -6]], L, ease="linear")).rot("cola", [35, 0, 0])
+    a.rot("ala_r", [0, 60, 0]).rot("ala_l", [0, -60, 0])
+    an.append(a)
+    # sentado (en la cabeza de su dueño): tranquilo, patitas colgando que se columpian
+    L = 2.4
+    a = Anim("sentado", L, True)
+    a.pos("flota", [0, -1.0, 0])
+    a.scale("cuerpo", cyc([[1.04, 0.96, 1.04], [1, 1.01, 1]], L))
+    a.rot("pie_r", cyc([[-50, 0, 0], [-25, 0, 0]], L / 2)).rot("pie_l", cyc([[-25, 0, 0], [-50, 0, 0]], L / 2))
+    a.rot("brazo_r", [0, 0, 12]).rot("brazo_l", [0, 0, -12])
+    a.rot("cresta2", cyc([[0, 0, -6], [0, 0, 6]], L)).rot("cola", cyc([[0, -18, 0], [0, 18, 0]], L))
+    a.rot("ala_r", [0, 40, 0]).rot("ala_l", [0, -40, 0])
+    for lado in ("r", "l"):
+        a.scale(f"ojo_{lado}", {0: [1, 1, 1], 1.9: [1, 1, 1], 1.98: ([1, 0.1, 1], S), 2.1: ([1, 1, 1], S), L: [1, 1, 1]})
+    an.append(a)
     save_anims("spiritling", an, os.path.join(A, "animations", "spiritling.animation.json"))
 
 
@@ -271,7 +355,7 @@ def main():
         for f in (0, 1):
             modelo(e, f)
     animaciones()
-    print("espiritines listos: 10 modelos y 9 animaciones")
+    print("espiritines listos: 10 modelos y 12 animaciones")
 
 
 if __name__ == "__main__":

@@ -13,10 +13,12 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 
 /**
- * Tu compañero en la pantalla de juego (abajo a la derecha, chiquito): su retrato, su nombre, su nivel con la barra de lazo, y el
+ * Tu compañero en la pantalla de juego (arriba a la izquierda, chiquito): su retrato, su nombre, su nivel con la barra de lazo, y el
  * truco con su tecla y lo que le falta para volver.
  */
 public final class HudEspiritu {
+    private static final boolean DEBAJO = net.minecraftforge.fml.ModList.get().isLoaded("divine_pacts");
+
     private HudEspiritu() {
     }
 
@@ -36,7 +38,8 @@ public final class HudEspiritu {
         String nombre = ModClient.nombre(t, e), nv = Component.translatable("spiritlings.nv", nivel).getString();
         String truco = Component.translatable(e.truco()).getString();
         int pw = Math.max(Math.max(104, 30 + Axelis.anchoEtiqueta(nombre, 2) + 8 + Axelis.ancho(nv) + 6), 44 + Axelis.ancho(truco) + Axelis.ancho("00 s") + 14);
-        int ph = 32, x = w - pw - 6, y = h - ph - 6;
+        // arriba a la izquierda; si está Divine Pacts (que pone ahí su panel), justo debajo
+        int ph = 32, x = 6, y = 6 + (DEBAJO ? 52 : 0);
         float a = fuera ? 1F : 0.55F;
         Axelis.panel(g, x, y, pw, ph, 0, 0.9F * a, 0.6F * a);
         g.blitTint(ModClient.retrato(e, evo), x + 3, y + 4, 24, 24, 0, 0, 96, 96, 96, 96, fuera ? 0xFFFFFFFF : 0x88FFFFFF);

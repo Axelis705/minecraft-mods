@@ -152,6 +152,11 @@ def main():
         {"particula": "destello", "color": c2, "tam": 0.4, "vida": 14, "forma": "columna", "radio": 0.6, "alto": 1.6, "cuantas": 10, "duracion": 16, "velocidad": 0,
          "hacia": "nada", "retraso": 10},
         {"particula": "rayo", "color": c, "color2": c2, "tam": 0.9, "tam2": 2.4, "vida": 20, "brillo": 0.5, "forma": "punto", "cuantas": 1, "velocidad": 0, "retraso": 10},
+        {"particula": "onda_suelo", "color": c2, "color2": c, "tam": 0.3, "tam2": 3.0, "vida": 16, "brillo": 0.9, "forma": "punto", "cuantas": 1, "velocidad": 0, "retraso": 10},
+        {"particula": "chispa_luz", "color": c2, "color2": c, "tam": 0.1, "vida": 24, "gravedad": 0.02, "forma": "anillo", "radio": 4.6, "alto": 0.2, "cuantas": 40,
+         "velocidad": 0.3, "hacia": "arriba"},
+        {"particula": "luz", "color": c, "color2": c2, "tam": 0.26, "tam2": 0.08, "vida": 22, "brillo": 0.9, "forma": "espiral", "radio": 4.0, "alto": 1.2, "vueltas": 1.5,
+         "cuantas": 44, "duracion": 10, "velocidad": 0.02, "hacia": "adentro"},
     ])
     c, c2, c3 = COLORES["aire"]
     guardar("truco_aire", [

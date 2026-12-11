@@ -121,6 +121,8 @@ public final class Espiritus {
         Espiritin ent = poner(p, e, donde);
         if (ent != null) {
             ent.playAction("nacer");
+            ent.quedarse(44);
+            ent.alFrente(110);
         }
         ServerLevel l = (ServerLevel) p.level();
         Efectos.lanzar(l, M + ":nacer_" + e.id, donde);
@@ -192,6 +194,7 @@ public final class Espiritus {
         Espiritin ent = poner(p, e, donde);
         if (ent != null) {
             ent.playAction("nacer");
+            ent.alFrente(60);
             Efectos.lanzar((ServerLevel) p.level(), M + ":llamar_" + e.id, donde);
             Combate.sonido(p.level(), donde, M + ":llamar", 0.9F, 1F);
             voz(ent, 1F);
@@ -257,6 +260,8 @@ public final class Espiritus {
             Fx.toastAxelis(p, new ItemStack(ModRegistry.GOLOSINA.get()), Component.translatable("spiritlings.aviso.nivel", nombre(p, e), n1),
                     Component.translatable(n1 == NIVEL_MAX ? "spiritlings.aviso.nivel_max" : "spiritlings.aviso.nivel_sub"), e.color);
             if (ent != null && !ent.evolucionando()) {
+                ent.alHombro();
+                ent.alFrente(50);
                 ent.playAction("happy");
             }
             if (n1 >= NIVEL_EVO && !Nbt.b(t, e.id + ".evo")) {
@@ -332,6 +337,8 @@ public final class Espiritus {
         int espera = evo ? 400 : 600;
         t.putLong("cd", ahora + espera);
         t.putInt("cdMax", espera);
+        ent.alHombro();
+        ent.alFrente(45);
         ent.playAction("truco");
         voz(ent, 0.9F);
         Trucos.hacer(p, ent, e, evo);

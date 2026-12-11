@@ -43,7 +43,13 @@ public class EspiritinRenderer extends GeoEntityRenderer<Espiritin> {
 
     @Override
     protected float modelScale(Espiritin e) {
-        return e.evolucionado() ? 1.3F : 0.95F;
+        return e.evolucionado() ? 1.4F : 1.05F;
+    }
+
+    /** Es un espíritu: tiene luz propia, así que de noche no se ve oscuro (y el de fuego y el de luz, más). */
+    @Override
+    protected int getBlockLightLevel(Espiritin e, net.minecraft.core.BlockPos pos) {
+        return Math.max(e.evolucionado() ? 13 : 12, super.getBlockLightLevel(e, pos));
     }
 
     @Override

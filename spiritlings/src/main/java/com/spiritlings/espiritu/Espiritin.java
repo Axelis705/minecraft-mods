@@ -39,6 +39,15 @@ public class Espiritin extends CoreMob {
     /** Ticks que faltan para terminar de evolucionar (-1 = no está evolucionando). */
     private int evoEn = -1;
     private int gesto = 200, mimo, vida;
+    /** Qué está haciendo: acompaña al hombro, va sentado en la cabeza, se esconde asustado, baila o duerme. */
+    public static final int HOMBRO = 0, CABEZA = 1, ASUSTADO = 2, BAILA = 3, DUERME = 4;
+    private int estado = HOMBRO;
+    /** Ticks que su dueño lleva quieto, y si hay música cerca (se mira cada 2 segundos). */
+    private int quietud;
+    private boolean musica;
+    /** Ticks que se queda donde está (recién nacido) y ticks que le quedan de estar delante de su dueño (a la vista). */
+    private int pausa, frente;
+    private int paseo = 500;
 
     public Espiritin(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -76,6 +85,7 @@ public class Espiritin extends CoreMob {
     /** (Servidor) Empieza a evolucionar: gira y late 2 segundos y medio, y al final cambia de forma. */
     public void evolucionar() {
         if (evoEn < 0 && !evolucionado()) {
+            alHombro();
             evoEn = 50;
             playAction("evolucionar");
             Combate.sonido(level(), position(), "minecraft:block.beacon.power_select", 1F, 0.8F);
@@ -102,11 +112,16 @@ public class Espiritin extends CoreMob {
             return;
         }
         vida++;
+        boolean quieto = d.getDeltaMovement().horizontalDistanceSqr() < 0.0004 && distanceToSqr(d) < 9;
+        quietud = quieto && !d.isShiftKeyDown() ? quietud + 1 : 0;
+        if (evoEn < 0) {
+            decidir(d);
+        }
         seguir(d);
         super.aiStep();
-        // de frente a donde mira su dueño; si el dueño está quieto, lo mira a él
-        boolean quieto = d.getDeltaMovement().horizontalDistanceSqr() < 0.0004 && distanceToSqr(d) < 9;
-        float hacia = quieto ? (float) (Mth.atan2(d.getZ() - getZ(), d.getX() - getX()) * 180 / Math.PI) - 90F : d.getYHeadRot();
+        // de frente a donde mira su dueño; si el dueño está quieto (y va al hombro), lo mira a él
+        boolean loMira = estado == HOMBRO && (quieto || frente > 0 || pausa > 0);
+        float hacia = loMira ? (float) (Mth.atan2(d.getZ() - getZ(), d.getX() - getX()) * 180 / Math.PI) - 90F : d.getYHeadRot();
         float giro = Mth.rotLerp(0.25F, getYRot(), hacia);
         setYRot(giro);
         setYHeadRot(giro);
@@ -116,7 +131,7 @@ public class Espiritin extends CoreMob {
             evolucion(d);
         } else if (--gesto <= 0) {
             gesto = 300 + getRandom().nextInt(500);
-            if (quieto) {
+            if (quieto && estado == HOMBRO) {
                 playAction(getRandom().nextBoolean() ? "saludar" : "happy");
                 Espiritus.voz(this, 1F);
             }
@@ -124,19 +139,57 @@ public class Espiritin extends CoreMob {
         if (mimo > 0) {
             mimo--;
         }
+        if (vida % 20 == 0 && hasCustomName()) {
+            // si le pusieron nombre con una etiqueta, se guarda con su dueño
+            String n = getCustomName().getString();
+            if (!n.equals(Espiritus.nombre(d, elemento()).getString())) {
+                Espiritus.nombrar(d, elemento(), n);
+            }
+        }
     }
 
     /** Vuela hacia su lugar: junto al hombro derecho de su dueño, un poco atrás. Si quedó muy lejos, llega de un salto. */
     private void seguir(ServerPlayer d) {
         this.noPhysics = true;
-        if (evoEn >= 0) {
-            // evolucionando: se queda en su sitio (la subida la hace la animación)
+        if (pausa > 0) {
+            pausa--;
+        }
+        if (evoEn >= 0 || pausa > 0) {
+            // evolucionando o recién nacido: se queda en su sitio (la subida la hace la animación)
             setDeltaMovement(Vec3.ZERO);
             return;
         }
+        if (frente > 0) {
+            frente--;
+        } else if (estado == HOMBRO && --paseo <= 0) {
+            // de vez en cuando se da una vuelta por delante, para que lo veas
+            paseo = 500 + getRandom().nextInt(500);
+            frente = 70;
+        }
         float yaw = d.getYRot() * Mth.DEG_TO_RAD;
-        // derecha y atrás según a dónde mira el dueño; sube y baja un poquito al respirar
-        double der = 0.8, atras = 0.35, alto = d.getBbHeight() * 0.72 + (d.isShiftKeyDown() ? -0.1 : 0);
+        // al hombro: a la derecha y un poco atrás; en la cabeza: encima; asustado: escondido detrás; dormido: sobre su dueño
+        double der = 0.8, atras = 0.35, alto = d.getBbHeight() * 0.72 + (d.isShiftKeyDown() ? -0.1 : 0), pegado = 0.22;
+        if (estado == HOMBRO && frente > 0) {
+            // delante de su dueño, a la altura de los ojos y un poco a la derecha
+            der = 0.55;
+            atras = -1.7;
+            alto = d.getEyeHeight() - 0.45;
+            pegado = 0.3;
+        } else if (estado == CABEZA) {
+            der = 0;
+            atras = 0;
+            alto = d.getBbHeight() + 0.02;
+            pegado = 0.7;
+        } else if (estado == ASUSTADO) {
+            der = 0;
+            atras = 0.7;
+            alto = d.getBbHeight() * 0.5;
+            pegado = 0.4;
+        } else if (estado == DUERME) {
+            der = 0.35;
+            atras = 0;
+            alto = d.getBbHeight() + 0.25;
+        }
         Vec3 lugar = d.position().add(-Mth.cos(yaw) * der + Mth.sin(yaw) * atras, alto, -Mth.sin(yaw) * der - Mth.cos(yaw) * atras);
         Vec3 falta = lugar.subtract(position());
         double lejos = falta.length();
@@ -145,11 +198,92 @@ public class Espiritin extends CoreMob {
             setDeltaMovement(Vec3.ZERO);
             return;
         }
-        Vec3 v = falta.scale(0.22);
+        Vec3 v = falta.scale(pegado);
         if (v.length() > 1.4) {
             v = v.normalize().scale(1.4);
         }
         setDeltaMovement(lejos < 0.03 ? Vec3.ZERO : v);
+    }
+
+    /** Qué le toca hacer ahora: dormir con su dueño, esconderse de un creeper, bailar si hay música, subirse a su cabeza o ir al hombro. */
+    private void decidir(ServerPlayer d) {
+        if (vida % 40 == 1) {
+            musica = hayMusica(d);
+        }
+        int nuevo;
+        if (d.isSleeping()) {
+            nuevo = DUERME;
+        } else if (!level().getEntitiesOfClass(Mob.class, d.getBoundingBox().inflate(estado == ASUSTADO ? 7 : 5),
+                x -> x.isAlive() && EntityType.getKey(x.getType()).getPath().equals("creeper")).isEmpty()) {
+            nuevo = ASUSTADO;
+        } else if (musica) {
+            nuevo = BAILA;
+        } else if (estado == CABEZA ? !d.isSprinting() && !d.isSwimming() && !d.isFallFlying() && d.hurtTime == 0 : quietud > 160) {
+            nuevo = CABEZA;
+        } else {
+            nuevo = HOMBRO;
+        }
+        if (nuevo != estado) {
+            cambiar(nuevo);
+        }
+    }
+
+    /** ¿Suena un tocadiscos cerca de su dueño? */
+    private boolean hayMusica(ServerPlayer d) {
+        net.minecraft.core.BlockPos c = d.blockPosition();
+        for (net.minecraft.core.BlockPos pos : net.minecraft.core.BlockPos.betweenClosed(c.offset(-5, -2, -5), c.offset(5, 3, 5))) {
+            net.minecraft.world.level.block.state.BlockState st = level().getBlockState(pos);
+            if (st.getBlock() instanceof net.minecraft.world.level.block.JukeboxBlock
+                    && st.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HAS_RECORD)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private void cambiar(int nuevo) {
+        int antes = estado;
+        estado = nuevo;
+        switch (nuevo) {
+            case CABEZA -> playAction("sentado", 1000000);
+            case ASUSTADO -> {
+                playAction("asustado", 1000000);
+                Espiritus.voz(this, 1.5F);
+            }
+            case BAILA -> playAction("bailar", 1000000);
+            case DUERME -> playAction("dormir", 1000000);
+            default -> {
+                // de vuelta al hombro: suelta lo que hacía (y si venía de un susto o de dormir, se alegra)
+                if (antes == ASUSTADO || antes == DUERME) {
+                    playAction("happy");
+                } else {
+                    playAction("idle", 2);
+                }
+            }
+        }
+    }
+
+    /** Qué está haciendo ({@link #HOMBRO}, {@link #CABEZA}, {@link #ASUSTADO}, {@link #BAILA}, {@link #DUERME}). */
+    public int estado() {
+        return estado;
+    }
+
+    /** (El truco y las caricias) Deja lo que hacía y vuelve al hombro. */
+    public void alHombro() {
+        if (estado != HOMBRO) {
+            estado = HOMBRO;
+            quietud = 0;
+        }
+    }
+
+    /** Se queda donde está esos ticks (recién nacido, mientras dura su animación). */
+    public void quedarse(int ticks) {
+        pausa = ticks;
+    }
+
+    /** Se pone delante de su dueño esos ticks, para que lo vea (el truco, subir de nivel, llegar). */
+    public void alFrente(int ticks) {
+        frente = Math.max(frente, ticks);
     }
 
     private void evolucion(ServerPlayer d) {

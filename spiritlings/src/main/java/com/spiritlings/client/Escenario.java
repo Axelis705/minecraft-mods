@@ -6,6 +6,7 @@ import com.axeliscore.plat.client.Screens;
 import com.axeliscore.test.ClientTest;
 import com.spiritlings.Spiritlings;
 import com.spiritlings.espiritu.Elemento;
+import com.spiritlings.espiritu.Espiritin;
 import com.spiritlings.espiritu.Espiritus;
 import com.spiritlings.espiritu.Trucos;
 import net.minecraft.client.CameraType;
@@ -23,6 +24,16 @@ final class Escenario {
 
     private static CompoundTag datos() {
         return ClientData.player(Spiritlings.MODID);
+    }
+
+    /** Qué está haciendo mi espiritín (se mira en el servidor del propio juego); -1 si no está afuera. */
+    private static int estado() {
+        var servidor = Minecraft.getInstance().getSingleplayerServer();
+        if (servidor == null || servidor.getPlayerList().getPlayers().isEmpty()) {
+            return -1;
+        }
+        Espiritin e = Espiritus.afuera(servidor.getPlayerList().getPlayers().get(0));
+        return e == null ? -1 : e.estado();
     }
 
     private static void camara(CameraType c) {
@@ -74,7 +85,7 @@ final class Escenario {
             for (int i = 0; i < ids.length; i++) {
                 int x = 6 + i * 2, k = i;
                 t.add("sembrar " + ids[i], 500, () -> t.cmd("execute positioned " + x + " -60 6 run spiritlings sembrar"));
-                t.photo("2" + i + "_nace_" + ids[i], 700, () -> t.lookFrom(x + 0.5, -60, 2.8, x + 0.5, -59.2, 6.5));
+                t.photo("2" + i + "_nace_" + ids[i], 1100, () -> t.lookFrom(x + 0.5, -60, 2.8, x + 0.5, -59.2, 6.5));
                 t.add("nació " + ids[i], 1800, () -> {
                     t.check(Espiritus.nacidos == antes[0] + k + 1, "nace el de " + ids[k] + " en su lugar");
                     t.check(ids[k].equals(Nbt.s(datos(), "activo")), "el recién nacido queda de compañero (" + Nbt.s(datos(), "activo") + ")");
@@ -83,15 +94,35 @@ final class Escenario {
             t.add("repetido", 800, () -> t.cmd("execute positioned 6 -60 6 run spiritlings sembrar"));
             t.add("repetido: no nace otro", 300, () -> t.check(Espiritus.nacidos == antes[0] + 5, "no nace dos veces el mismo elemento"));
             // ---------------------------------------------------------------- el compañero al hombro (en primera y tercera persona)
-            t.add("fuego de compañero", 2500, () -> {
-                t.cmd("spiritlings dar fuego");
+            t.add("a mi sitio", 1500, () -> {
                 t.lookFrom(0.5, -60, -6.5, 0.5, -59, 6.5);
                 t.hud(true);
             });
-            t.photo("30_companero_primera", 1500, () -> {
+            t.add("fuego de compañero", 0, () -> t.cmd("spiritlings dar fuego"));
+            // al llegar se pone delante un momento: se ve en primera persona
+            t.photo("30_companero_primera", 1400, () -> {
             });
-            t.photo("31_companero_tercera", 1500, () -> camara(CameraType.THIRD_PERSON_BACK));
+            t.photo("31_companero_tercera", 3500, () -> camara(CameraType.THIRD_PERSON_BACK));
             t.photo("32_companero_frente", 1500, () -> camara(CameraType.THIRD_PERSON_FRONT));
+            // ---------------------------------------------------------------- vida propia: cabeza, susto y baile
+            t.add("quieto", 9500, () -> {
+            });
+            t.photo("33_en_la_cabeza", 300, () -> t.check(estado() == Espiritin.CABEZA, "si me quedo quieto se me sube a la cabeza (" + estado() + ")"));
+            t.add("creeper", 2000, () -> {
+                t.cmd("summon minecraft:creeper 3.5 -60 -4.5 {NoAI:1b,PersistenceRequired:1b}");
+                camara(CameraType.THIRD_PERSON_BACK);
+            });
+            t.photo("34_asustado", 300, () -> t.check(estado() == Espiritin.ASUSTADO, "con un creeper cerca se esconde detrás de mí (" + estado() + ")"));
+            t.add("sin creeper", 3500, () -> {
+                t.cmd("kill @e[type=minecraft:creeper]");
+                t.cmd("setblock 2 -60 -5 minecraft:jukebox[has_record=true]");
+                camara(CameraType.THIRD_PERSON_FRONT);
+            });
+            t.photo("35_baila", 300, () -> t.check(estado() == Espiritin.BAILA, "con música baila (" + estado() + ")"));
+            t.add("sin música", 2500, () -> {
+                t.cmd("setblock 2 -60 -5 minecraft:air");
+                t.cmd("kill @e[type=minecraft:item]");
+            });
             // ---------------------------------------------------------------- la ventana
             t.add("ventana", 1500, () -> {
                 camara(CameraType.FIRST_PERSON);
