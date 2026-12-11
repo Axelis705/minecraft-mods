@@ -209,7 +209,12 @@ public final class PruebaCliente {
             t.photo("rey_pelea_2", 3000, () -> {
             });
             // sus ataques nuevos (con una cámara fija de lado): el ventarrón (cono azul que avienta) y el pico atorado en la tierra
-            t.add("rey_camara", 300, () -> CamaraCine.fija(new Vec3(14.5, OY + 6, 14.5), new Vec3(0.5, OY + 3, 0.5), 20F));
+            t.add("rey_camara", 300, () -> {
+                // en el mundo plano de la prueba a veces salen slimes que empujan al jugador: fuera
+                t.cmd("gamerule doMobSpawning false");
+                t.cmd("kill @e[type=minecraft:slime]");
+                CamaraCine.fija(new Vec3(14.5, OY + 6, 14.5), new Vec3(0.5, OY + 3, 0.5), 20F);
+            });
             t.add("rey_ventarron", 100, () -> t.cmd(M + " ataque ventarron"));
             t.photo("rey_ventarron", 800, () -> {
             });
@@ -222,6 +227,7 @@ public final class PruebaCliente {
             // ---------------------------------------------------------------- el Espantapájaros Maldito (jefe de la oleada 10)
             // quieto (sin IA) en el centro, mirando al sur: de cerca y cada animación
             t.add("espantajo", 1500, () -> {
+                t.cmd("kill @e[type=minecraft:slime]");
                 t.cmd(M + " espantajo quieto 0");
                 // sale en el centro de la zona; para las fotos, al centro del campo de prueba
                 t.cmd("tp @e[type=" + M + ":espantajo] 0.5 -60 0.5 0 0");
@@ -242,6 +248,7 @@ public final class PruebaCliente {
             t.add("espantajo_pelea", 300, () -> {
                 t.hud(true);
                 t.lookFrom(0.5, OY, 11.5, 0.5, OY + 1.6, 0.5);
+                t.cmd("kill @e[type=minecraft:slime]");
                 t.cmd(M + " espantajo");
                 t.cmd("tp @e[type=" + M + ":espantajo] 0.5 -60 0.5 0 0");
             });
