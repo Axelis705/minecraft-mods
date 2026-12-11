@@ -222,18 +222,29 @@ public final class Pruebas {
         f.getInventory().clearContent();
         f.getInventory().setItem(3, new ItemStack(Items.DIAMOND_PICKAXE));
         f.getInventory().setItem(38, new ItemStack(Items.IRON_CHESTPLATE));
-        f.teleportTo(b.getX() + 4.5, b.getY(), b.getZ() + 0.5);
+        f.moveTo(b.getX() + 4.5, b.getY(), b.getZ() + 0.5, 0, 0);
         Tumba.conFalso = true;
         try {
             Tumba.murio(f);
         } finally {
             Tumba.conFalso = false;
         }
-        BlockPos p3 = f.blockPosition();
+        // la tumba queda donde cayó o lo más cerca que se pueda: se busca alrededor
+        BlockPos p3 = null;
+        for (BlockPos q : BlockPos.betweenClosed(f.blockPosition().offset(-2, -2, -2), f.blockPosition().offset(2, 3, 2))) {
+            if (level.getBlockEntity(q) instanceof TumbaBE t3 && f.getUUID().equals(t3.dueno)) {
+                p3 = q.immutable();
+                break;
+            }
+        }
         boolean vacio = f.getInventory().getItem(3).isEmpty() && f.getInventory().getItem(38).isEmpty();
-        boolean guardada = level.getBlockEntity(p3) instanceof TumbaBE be3 && be3.cosas.size() == 2
+        boolean guardada = p3 != null && level.getBlockEntity(p3) instanceof TumbaBE be3 && be3.cosas.size() == 2
                 && be3.cosas.stream().anyMatch(c -> c.lugar() == 38 && c.stack().is(Items.IRON_CHESTPLATE));
-        si(vacio && guardada, "tumba_al_morir", "vacio=" + vacio + " guardada=" + guardada + " en " + p3);
+        si(vacio && guardada, "tumba_al_morir", "vacio=" + vacio + " guardada=" + guardada + " en " + p3 + " (jugador en " + f.blockPosition() + ")");
+        if (p3 == null) {
+            f.getInventory().clearContent();
+            return;
+        }
         level.setBlock(p3, Blocks.AIR.defaultBlockState(), 3);
         level.getEntitiesOfClass(ItemEntity.class, new AABB(p3).inflate(2)).forEach(net.minecraft.world.entity.Entity::discard);
         f.getInventory().clearContent();

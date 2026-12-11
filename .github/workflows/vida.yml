@@ -109,11 +109,19 @@ jobs:
         if: matrix.mc != '1.20.1'
         run: mkdir -p ~/.gradle && echo "org.gradle.java.installations.fromEnv=JAVA_HOME_8_X64" >> ~/.gradle/gradle.properties
       - uses: gradle/actions/setup-gradle@v4
+      # (Maven Central a veces contesta "429 Too Many Requests" al bajar algo: se reintenta un par de veces con una pausa)
       - name: Compilar ${{ matrix.mod }} ${{ matrix.mc }}
         run: |
           cd $P
           chmod +x gradlew
-          ./gradlew build --no-daemon --stacktrace
+          for i in 1 2 3; do
+            ./gradlew build --no-daemon --stacktrace > ../compilar.log 2>&1 && { tail -40 ../compilar.log; exit 0; }
+            if grep -qE "status code 429|Too Many Requests|Could not GET|Read timed out|Connection reset" ../compilar.log && [ $i -lt 3 ]; then
+              echo "::warning::falló la descarga (intento $i), se reintenta en 45 s"; sleep 45
+            else
+              cat ../compilar.log | tail -150; exit 1
+            fi
+          done
       - name: Revisar los textos del jar (acentos)
         run: python3 tools/check_jar.py $P/build/libs
       - name: Arrancar servidor ${{ matrix.mc }} con ${{ matrix.mod }} y sus pruebas
