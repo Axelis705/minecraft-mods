@@ -37,6 +37,7 @@ public final class CoreClientEvents {
      */
     static void tickCliente() {
         ModoPantalla.tick();
+        com.axeliscore.vida.client.VidaCliente.tick();
         EscalaInterfaz.tick();
         com.axeliscore.fx.client.EfectosCliente.tick();
         com.axeliscore.combat.client.MusicaJefe.tick();
@@ -46,6 +47,7 @@ public final class CoreClientEvents {
     /** El campo de visión de este cuadro (para pasar puntos del mundo a la pantalla: barras de vida y números de daño). */
     public static void onFov(ViewportEvent.ComputeFov e) {
         com.axeliscore.fx.client.MareoCliente.fov(e);
+        com.axeliscore.vida.client.VidaCliente.fov(e);
         if (e.usedConfiguredFov()) {
             com.axeliscore.combat.client.Proyeccion.fov(e.getFOV(), (float) e.getPartialTick());
         }

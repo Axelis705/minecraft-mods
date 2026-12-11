@@ -237,5 +237,17 @@
   "axelis_core.placa.igual": "Este cofre ya tiene una placa igual o mejor",
   "axelis_core.placa.dos": "Un cofre doble necesita 2 placas",
   "axelis_core.placa.abierto": "Alguien tiene abierto este cofre",
-  "axelis_core.placa.nada": "Ahí no hay un cofre"
+  "axelis_core.placa.nada": "Ahí no hay un cofre",
+  "key.axelis_core.acercar": "Acercar la vista",
+  "axelis_core.ajustes.relleno": "Rellenar la mano",
+  "axelis_core.ajustes.relleno.ayuda": "Al gastar lo último que llevas en la mano o romperse tu herramienta, toma otro igual de tu inventario.",
+  "axelis_core.ajustes.aviso": "Aviso de herramienta",
+  "axelis_core.ajustes.aviso.ayuda": "Te avisa cuando a la herramienta que llevas le queda poco para romperse.",
+  "axelis_core.ajustes.muerte": "Dónde moriste",
+  "axelis_core.ajustes.muerte.ayuda": "Al morir, te deja en el chat las coordenadas.",
+  "axelis_core.vida.aviso": "%s está por romperse: le quedan %s usos",
+  "axelis_core.vida.muerte": "Moriste en %s, %s, %s (%s)",
+  "axelis_core.vida.mundo.overworld": "superficie",
+  "axelis_core.vida.mundo.the_nether": "Nether",
+  "axelis_core.vida.mundo.the_end": "End"
 }

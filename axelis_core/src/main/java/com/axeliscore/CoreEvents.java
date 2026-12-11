@@ -102,7 +102,15 @@ public final class CoreEvents {
     //#endif
     public static void onDeath(net.minecraftforge.event.entity.living.LivingDeathEvent e) {
         net.minecraft.world.entity.LivingEntity ent = e.getEntity();
-        if (ent == null || ent.level().isClientSide() || ent instanceof ServerPlayer) {
+        if (ent instanceof ServerPlayer muerto && !ent.level().isClientSide()) {
+            try {
+                com.axeliscore.vida.Vida.alMorir(muerto);
+            } catch (RuntimeException ex) {
+                AxelisCore.LOGGER.error("Axelis Core: falló avisar dónde murió {}", muerto.getGameProfile().getName(), ex);
+            }
+            return;
+        }
+        if (ent == null || ent.level().isClientSide()) {
             return;
         }
         if (e.getSource().getEntity() instanceof ServerPlayer p) {

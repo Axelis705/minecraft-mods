@@ -1,0 +1,92 @@
+package com.axeliscore.test;
+
+import com.axeliscore.vida.Vida;
+import com.axeliscore.vida.client.VidaCliente;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.server.IntegratedServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+import java.util.function.Consumer;
+
+/**
+ * Prueba con cliente de la calidad de vida: la mano se rellena al gastar lo último (un bloque y una herramienta que se rompe), el
+ * aviso de herramienta, el mensaje de dónde moriste, el acercamiento con tecla y la ventana de ajustes.
+ */
+final class VidaScenario {
+    private VidaScenario() {
+    }
+
+    private static Minecraft mc() {
+        return Minecraft.getInstance();
+    }
+
+    /** Hace algo con el jugador en el servidor. */
+    private static void servidor(Consumer<ServerPlayer> que) {
+        IntegratedServer s = mc().getSingleplayerServer();
+        s.execute(() -> que.accept(s.getPlayerList().getPlayers().get(0)));
+    }
+
+    private static ItemStack mano() {
+        return mc().player.getMainHandItem();
+    }
+
+    static void vida(ClientTest.Script t) {
+        int[] antes = new int[3];
+        t.add("vida: preparar", 2500, () -> {
+            t.hud(true);
+            t.cmd("gamemode survival @a");
+            t.cmd("difficulty peaceful");
+            t.cmd("time set noon");
+            t.cmd("kill @e[type=!player]");
+            t.cmd("clear @a");
+            t.cmd("gamerule keepInventory true");
+            t.cmd("tp @a 0.5 -60 41.5 180 10");
+            t.cmd("item replace entity @a weapon.mainhand with cobblestone 1");
+            t.cmd("item replace entity @a container.9 with cobblestone 32");
+            t.cmd("item replace entity @a container.10 with iron_pickaxe 1");
+            antes[0] = Vida.rellenos;
+            antes[1] = Vida.avisos;
+            antes[2] = Vida.muertes;
+        });
+        // se gasta el último bloque de la mano: llega la pila del inventario
+        t.add("vida: gastar el bloque", 0, () -> servidor(p -> p.getMainHandItem().shrink(1)));
+        t.waitFor("la mano se rellena con la piedra del inventario", 6000, () -> mano().is(Items.COBBLESTONE) && mano().getCount() == 32
+                && mc().player.getInventory().getItem(9).isEmpty() && Vida.rellenos == antes[0] + 1);
+        // una pila completa que se va de la mano (guardarla, tirarla) no jala nada
+        t.add("vida: quitar la pila completa", 1200, () -> t.cmd("item replace entity @a weapon.mainhand with air"));
+        t.add("vida: la mano se queda vacía", 0, () -> t.check(mano().isEmpty() && Vida.rellenos == antes[0] + 1, "quitar una pila completa no rellena la mano"));
+        // herramienta: aviso cuando le queda poco, y al romperse llega la otra
+        t.add("vida: un pico", 1200, () -> t.cmd("item replace entity @a weapon.mainhand with iron_pickaxe 1"));
+        t.add("vida: gastar el pico", 0, () -> servidor(p -> p.getMainHandItem().setDamageValue(p.getMainHandItem().getMaxDamage() - 10)));
+        t.waitFor("avisa que el pico está por romperse", 6000, () -> Vida.avisos == antes[1] + 1);
+        t.photo("60_aviso_herramienta", 300, () -> {
+        });
+        t.add("vida: casi roto", 800, () -> servidor(p -> p.getMainHandItem().setDamageValue(p.getMainHandItem().getMaxDamage() - 1)));
+        t.add("vida: romper el pico", 0, () -> servidor(p -> p.getMainHandItem().shrink(1)));
+        t.waitFor("al romperse el pico llega el otro del inventario", 6000, () -> mano().is(Items.IRON_PICKAXE) && mano().getDamageValue() == 0
+                && mc().player.getInventory().getItem(10).isEmpty() && Vida.rellenos == antes[0] + 2);
+        // acercar la vista
+        t.photo("61_vista_normal", 600, () -> t.cmd("tp @a 0.5 -60 41.5 180 0"));
+        t.add("vida: acercar", 900, () -> VidaCliente.prueba = true);
+        t.photo("62_vista_acercada", 300, () -> t.check(VidaCliente.nivel() > 0.95F, "la vista se acerca (" + VidaCliente.nivel() + ")"));
+        t.add("vida: soltar", 900, () -> VidaCliente.prueba = false);
+        t.add("vida: vista normal", 0, () -> t.check(VidaCliente.nivel() < 0.05F, "la vista vuelve a lo normal (" + VidaCliente.nivel() + ")"));
+        // los ajustes
+        t.photo("63_ajustes", 900, () -> com.axeliscore.ui.ScreenRegistry.open(com.axeliscore.ui.AjustesScreen.ID));
+        t.add("vida: cerrar ajustes", 500, () -> com.axeliscore.plat.client.Screens.close());
+        // morir: el chat dice dónde
+        t.add("vida: morir", 1500, () -> t.cmd("kill @a"));
+        t.add("vida: revivir", 1500, () -> mc().player.respawn());
+        t.photo("64_donde_moriste", 800, () -> {
+            com.axeliscore.plat.client.Screens.close();
+            t.check(Vida.muertes == antes[2] + 1, "al morir avisa dónde fue (" + (Vida.muertes - antes[2]) + ")");
+        });
+        t.add("vida: limpiar", 800, () -> {
+            t.cmd("clear @a");
+            t.cmd("gamerule keepInventory false");
+            t.cmd("gamemode creative @a");
+        });
+    }
+}

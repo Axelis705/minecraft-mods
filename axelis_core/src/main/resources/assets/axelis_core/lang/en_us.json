@@ -237,5 +237,17 @@
   "axelis_core.placa.igual": "This chest already has the same or a better plate",
   "axelis_core.placa.dos": "A double chest takes 2 plates",
   "axelis_core.placa.abierto": "Someone has this chest open",
-  "axelis_core.placa.nada": "There is no chest there"
+  "axelis_core.placa.nada": "There is no chest there",
+  "key.axelis_core.acercar": "Zoom",
+  "axelis_core.ajustes.relleno": "Refill hand",
+  "axelis_core.ajustes.relleno.ayuda": "When you use up what you hold or your tool breaks, takes another one from your inventory.",
+  "axelis_core.ajustes.aviso": "Tool warning",
+  "axelis_core.ajustes.aviso.ayuda": "Warns you when the tool you hold is about to break.",
+  "axelis_core.ajustes.muerte": "Where you died",
+  "axelis_core.ajustes.muerte.ayuda": "When you die, leaves the coordinates in chat.",
+  "axelis_core.vida.aviso": "%s is about to break: %s uses left",
+  "axelis_core.vida.muerte": "You died at %s, %s, %s (%s)",
+  "axelis_core.vida.mundo.overworld": "Overworld",
+  "axelis_core.vida.mundo.the_nether": "Nether",
+  "axelis_core.vida.mundo.the_end": "End"
 }
