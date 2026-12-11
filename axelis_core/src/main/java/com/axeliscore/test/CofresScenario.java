@@ -68,7 +68,23 @@ final class CofresScenario {
     /** Quita los avisos de logros y recetas de la esquina (tapan los botones en las fotos). */
     private static void sinAvisos() {
         //#if MC >= 1.21.2
-        //$$ mc().getToastManager().clear();
+        //$$ // en las versiones nuevas el encargado de los avisos cambió de lugar y de nombre: se busca (es solo para las fotos)
+        //$$ try {
+        //$$     for (Object dueno : new Object[] {mc(), mc().gui}) {
+        //$$         for (Class<?> c = dueno == null ? null : dueno.getClass(); c != null && c != Object.class; c = c.getSuperclass()) {
+        //$$             for (java.lang.reflect.Field f : c.getDeclaredFields()) {
+        //$$                 if (f.getType().getSimpleName().contains("Toast")) {
+        //$$                     f.setAccessible(true);
+        //$$                     Object avisos = f.get(dueno);
+        //$$                     avisos.getClass().getMethod("clear").invoke(avisos);
+        //$$                     return;
+        //$$                 }
+        //$$             }
+        //$$         }
+        //$$     }
+        //$$ } catch (ReflectiveOperationException | RuntimeException e) {
+        //$$     // sin limpiar: las fotos salen con los avisos
+        //$$ }
         //#else
         mc().getToasts().clear();
         //#endif
