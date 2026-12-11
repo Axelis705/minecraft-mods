@@ -1,0 +1,400 @@
+[18:15:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: con música baila (3)
+[18:15:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_35_baila
+[18:15:42] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 2, -60, -5
+[18:15:42] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 17 entities
+[18:15:42] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set the weather to rain
+[18:15:47] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_35b_lluvia
+[18:15:48] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: bajo la lluvia, Brasa de cría se resguarda detrás de mí (2)
+[18:15:48] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set the weather to clear
+[18:15:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se le pone nombre con el comando
+[18:15:51] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el compañero no estorba para poner bloques donde flota
+[18:15:51] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Spirit Treat]
+[18:15:52] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: le hago clic con la golosina
+[18:15:52] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 11 advancements
+[18:15:53] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: con un clic de verdad se come la golosina y sube su lazo (3 → 28)
+[18:15:53] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Poppy]
+[18:15:53] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 13 advancements
+[18:15:54] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 13 advancements
+[18:15:57] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_36_lleva_una_flor
+[18:15:57] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: toma en su manita lo que le doy
+[18:15:57] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Diamond Sword]
+[18:15:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_37_lleva_una_espada
+[18:16:02] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_38_lleva_de_lejos
+[18:16:03] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Removed 2 item(s) from player Dev
+[18:16:04] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: con la mano vacía me devuelve lo que llevaba
+[18:16:05] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se abre la ventana de los espiritines
+[18:16:07] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_40_ventana
+[18:16:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_41_ventana_otro
+[18:16:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas caben en la ventana
+[18:16:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set minecraft:overworld to 18000 tick(s)
+[18:16:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[18:16:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Raw Beef
+[18:16:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 2 entities
+[18:16:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[18:16:13] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_50_truco_fuego
+[18:16:13] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de fuego se hace
+[18:16:13] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de fuego toca a los zombis (4)
+[18:16:15] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev has made the advancement [Monster Hunter]
+[18:16:15] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 4 entities
+[18:16:15] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:15] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:15] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:15] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:15] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[18:16:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Monster Hunter]
+[18:16:15] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 55 advancements
+[18:16:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_51_truco_agua
+[18:16:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de agua se hace
+[18:16:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 4 entities
+[18:16:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[18:16:21] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_52_truco_tierra
+[18:16:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de tierra se hace
+[18:16:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de tierra toca a los zombis (4)
+[18:16:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 4 entities
+[18:16:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[18:16:26] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_53_truco_aire
+[18:16:26] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de aire se hace
+[18:16:26] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de aire toca a los zombis (4)
+[18:16:26] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[18:16:27] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 4 entities
+[18:16:27] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:27] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:27] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:27] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:27] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[18:16:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_54_truco_luz
+[18:16:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de luz se hace
+[18:16:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de luz toca a los zombis (4)
+[18:16:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 6 entities
+[18:16:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Zombie
+[18:16:32] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[18:16:34] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_55_truco_sombra
+[18:16:34] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de sombra se hace
+[18:16:34] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de sombra toca a los zombis (4)
+[18:16:36] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 4 entities
+[18:16:36] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set Dev's game mode to Survival Mode
+[18:16:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[18:16:37] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 20.500000, -20.000000, -20.500000
+[18:16:49] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Player Dev standing on air - force-sending blocks below
+[18:16:49] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: Soplo me atrapa en la caída (3 soplos)
+[18:16:49] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO en cayó bien: java.lang.AssertionError: y llego al suelo
+[18:16:49] [Render thread/ERROR] [co.ax.AxelisCore/]: AXCORE_AUTOTEST
+java.lang.AssertionError: y llego al suelo
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest$Script.check(ClientTest.java:207) ~[axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/spiritlings@1.0.0+26.3/com.spiritlings.client.Escenario.lambda$registrar$58(Escenario.java:309) ~[main/:?]
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest$Script.lambda$add$0(ClientTest.java:162) ~[axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest$Script.step(ClientTest.java:144) [axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest.tick(ClientTest.java:96) [axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.6.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+Transformer Audit:
+  com.axeliscore.test.ClientTest
+    REASON: classloading
+  com.axeliscore.test.ClientTest$Script
+    REASON: classloading
+  com.spiritlings.client.Escenario
+    REASON: classloading
+  net.minecraft.client.Minecraft
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.client.main.Main
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.util.thread.ReentrantBlockableEventLoop
+    REASON: classloading
+[18:16:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la llamarada cocinó la carne tirada (1)
+[18:16:50] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 3 entities
+[18:16:50] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 14 entities
+[18:16:50] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[18:16:53] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev was slain by Spider
+[18:16:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] You died at 0, -60, -7 (Overworld)
+[18:16:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev was slain by Spider
+[18:16:53] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your stuff waits there: it lasts an hour, doesn't burn and glows.
+[18:16:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_60_evolucion_girando
+[18:16:56] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_61_evolucion_estalla
+[18:16:56] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO en 62_evolucionado: java.lang.AssertionError: al llegar al nivel 10 evoluciona
+[18:16:56] [Render thread/ERROR] [co.ax.AxelisCore/]: AXCORE_AUTOTEST
+java.lang.AssertionError: al llegar al nivel 10 evoluciona
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest$Script.check(ClientTest.java:207) ~[axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/spiritlings@1.0.0+26.3/com.spiritlings.client.Escenario.lambda$registrar$64(Escenario.java:330) ~[main/:?]
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest$Script.lambda$add$0(ClientTest.java:162) ~[axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest$Script.step(ClientTest.java:144) [axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest.tick(ClientTest.java:96) [axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.6.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+Transformer Audit:
+  com.axeliscore.test.ClientTest
+    REASON: classloading
+  com.axeliscore.test.ClientTest$Script
+    REASON: classloading
+  com.spiritlings.client.Escenario
+    REASON: classloading
+  net.minecraft.client.Minecraft
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.client.main.Main
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.util.thread.ReentrantBlockableEventLoop
+    REASON: classloading
+[18:16:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_62_evolucionado
+[18:16:59] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set minecraft:overworld to 6000 tick(s)
+[18:17:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_63_evolucionado_dia
+[18:17:01] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set minecraft:overworld to 18000 tick(s)
+[18:17:01] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev has reached the goal [It Evolved!]
+[18:17:01] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev has completed the challenge [Final Form]
+[18:17:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has reached the goal [It Evolved!]
+[18:17:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has completed the challenge [Final Form]
+[18:17:04] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_64_forma_final_estalla
+[18:17:04] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al llegar al nivel 20 toma su forma final
+[18:17:04] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: queda guardada la forma final y su logro
+[18:17:07] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_65_forma_final
+[18:17:07] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set minecraft:overworld to 6000 tick(s)
+[18:17:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_66_forma_final_dia
+[18:17:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se guarda
+[18:17:11] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_70_guardado
+[18:17:13] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: vuelve al llamarlo
+[18:17:13] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_71_llamado
+[18:17:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_72_ventana_evolucionado
+[18:17:17] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: That position is not loaded
+[18:17:17] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: That position is not loaded
+[18:17:17] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Replaced 1 slot(s) on Dev with [Spirit Lantern]
+[18:17:17] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, -5.000000
+[18:17:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO en 80_farol_de_dia: java.lang.AssertionError: el farol que puse con un clic queda de hogar
+[18:17:22] [Render thread/ERROR] [co.ax.AxelisCore/]: AXCORE_AUTOTEST
+java.lang.AssertionError: el farol que puse con un clic queda de hogar
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest$Script.check(ClientTest.java:207) ~[axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/spiritlings@1.0.0+26.3/com.spiritlings.client.Escenario.lambda$registrar$78(Escenario.java:369) ~[main/:?]
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest$Script.lambda$add$0(ClientTest.java:162) ~[axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest$Script.step(ClientTest.java:144) [axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest.tick(ClientTest.java:96) [axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.6.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+Transformer Audit:
+  com.axeliscore.test.ClientTest
+    REASON: classloading
+  com.axeliscore.test.ClientTest$Script
+    REASON: classloading
+  com.spiritlings.client.Escenario
+    REASON: classloading
+  net.minecraft.client.Minecraft
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.client.main.Main
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.util.thread.ReentrantBlockableEventLoop
+    REASON: classloading
+[18:17:23] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_80_farol_de_dia
+[18:17:23] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set minecraft:overworld to 18000 tick(s)
+[18:17:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_81_farol_de_noche
+[18:17:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_82_farol_tercera
+[18:17:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO en jardín: java.lang.AssertionError: con Brote descansando, crecen los cultivos junto al farol (0)
+[18:17:36] [Render thread/ERROR] [co.ax.AxelisCore/]: AXCORE_AUTOTEST
+java.lang.AssertionError: con Brote descansando, crecen los cultivos junto al farol (0)
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest$Script.check(ClientTest.java:207) ~[axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/spiritlings@1.0.0+26.3/com.spiritlings.client.Escenario.lambda$registrar$82(Escenario.java:376) ~[main/:?]
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest$Script.lambda$add$0(ClientTest.java:162) ~[axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest$Script.step(ClientTest.java:144) [axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest.tick(ClientTest.java:96) [axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.6.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+Transformer Audit:
+  com.axeliscore.test.ClientTest
+    REASON: classloading
+  com.axeliscore.test.ClientTest$Script
+    REASON: classloading
+  com.spiritlings.client.Escenario
+    REASON: classloading
+  net.minecraft.client.Minecraft
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.client.main.Main
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.util.thread.ReentrantBlockableEventLoop
+    REASON: classloading
+[18:17:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FALLO en elegir en el farol (clic de verdad): java.lang.AssertionError: le hago clic a uno de los que descansan
+[18:17:37] [Render thread/ERROR] [co.ax.AxelisCore/]: AXCORE_AUTOTEST
+java.lang.AssertionError: le hago clic a uno de los que descansan
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest$Script.check(ClientTest.java:207) ~[axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/spiritlings@1.0.0+26.3/com.spiritlings.client.Escenario.lambda$registrar$83(Escenario.java:381) ~[main/:?]
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest$Script.lambda$add$0(ClientTest.java:162) ~[axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest$Script.step(ClientTest.java:144) [axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/axelis_core@2.0.1+26.3/com.axeliscore.test.ClientTest.tick(ClientTest.java:96) [axelis_core-2.0.1+26.3.jar!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) [fmlloader-26.3-66.1.5.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) [modlauncher-10.2.6.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.6.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+Transformer Audit:
+  com.axeliscore.test.ClientTest
+    REASON: classloading
+  com.axeliscore.test.ClientTest$Script
+    REASON: classloading
+  com.spiritlings.client.Escenario
+    REASON: classloading
+  net.minecraft.client.Minecraft
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.client.main.Main
+    REASON: classloading
+  net.minecraft.util.thread.BlockableEventLoop
+    REASON: classloading
+    PLUGIN: accesstransformer:BEFORE
+  net.minecraft.util.thread.ReentrantBlockableEventLoop
+    REASON: classloading
+[18:17:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: con un clic de verdad en el farol, ese se va conmigo ( → fuego)
+[18:17:39] [Server thread/INFO] [co.sp.Spiritlings/]: SP_VER activo=fuego nivel=20 evo=true forma=2 fuera=false
+[18:17:39] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: SP_VER activo=fuego nivel=20 evo=true forma=2 fuera=false
+[18:17:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=40 fallos=5
+[18:17:39] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[18:17:39] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Disconnected
+[18:17:39] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev left the game
+[18:17:39] [Server thread/INFO] [minecraft/ServerCommonPacketListenerImpl]: Stopping singleplayer server as player logged out
+[18:17:39] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[18:17:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[18:17:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[18:17:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[18:17:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[18:17:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1797012805103.json
+
+BUILD SUCCESSFUL in 4m 19s
+4 actionable tasks: 1 executed, 3 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html
