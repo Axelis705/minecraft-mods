@@ -627,6 +627,9 @@ public final class Espiritus {
             if (reloj % 20 == 0) {
                 jardin(p, t, e, debe);
             }
+            if (reloj % 10 == 0) {
+                caidaSinDano(p, ayudas && debe && e == Elemento.AIRE);
+            }
             if (!debe) {
                 if (ent != null) {
                     quitar(p, false);
@@ -682,6 +685,26 @@ public final class Espiritus {
         }
     }
 
+    /**
+     * (1.21 en adelante) Con Soplo a tu lado, el daño de caída vale cero. Se hace con un atributo del jugador (un cambio que no se
+     * guarda: se va solo al salir), así no depende de eventos ni de tirones de la conexión. En 1.20.1 lo hace {@link #sinCaida}.
+     */
+    private static void caidaSinDano(ServerPlayer p, boolean si) {
+        //#if MC >= 1.21
+        //$$ var a = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.FALL_DAMAGE_MULTIPLIER);
+        //$$ if (a == null) {
+        //$$     return;
+        //$$ }
+        //$$ var id = com.axeliscore.plat.Ids.parse(M + ":soplo");
+        //$$ if (si) {
+        //$$     a.addOrUpdateTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(id, -1.0,
+        //$$             net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        //$$ } else {
+        //$$     a.removeModifier(id);
+        //$$ }
+        //#endif
+    }
+
     /** ¿Ese golpe no cuenta? Con Soplo acompañándote, los golpes de caída no te hacen nada. */
     public static boolean sinCaida(net.minecraft.world.entity.LivingEntity quien, net.minecraft.world.damagesource.DamageSource golpe) {
         if (quien instanceof ServerPlayer p && golpe.is(net.minecraft.tags.DamageTypeTags.IS_FALL)
@@ -731,7 +754,7 @@ public final class Espiritus {
                 // si vas cayendo rápido te atrapa con un soplo y bajas flotando (agachado caes normal); de daño de caída, nada (sinCaida)
                 // (en el servidor la velocidad de un jugador no dice nada: se mide cuánto se movió desde el tick anterior)
                 Vec3 antes = ALTURA.put(p.getUUID(), p.position());
-                if (antes != null && p.getY() - antes.y < -0.55 && p.getY() - antes.y > -4 && !p.onGround() && !p.isFallFlying()
+                if (antes != null && p.getY() - antes.y < -0.55 && p.getY() - antes.y > -12 && !p.onGround() && !p.isFallFlying()
                         && !p.getAbilities().flying && !p.isShiftKeyDown() && !p.isInWater() && !p.isPassenger()
                         && reloj - SOPLO.getOrDefault(p.getUUID(), -100L) >= 55) {
                     // (mientras dura el soplo anterior ya baja flotando: un «bajón» ahí es solo un tirón de la conexión)
