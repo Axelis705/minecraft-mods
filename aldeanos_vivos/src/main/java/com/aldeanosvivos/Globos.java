@@ -59,7 +59,7 @@ public final class Globos {
         String marca = "av_g" + (++contador);
         String cmd = String.format(Locale.ROOT, "summon minecraft:text_display %.3f %.3f %.3f {Tags:[\"%s\",\"%s\"],billboard:\"center\","
                         + "text:%s,background:%d,shadow:0b,see_through:0b,alignment:\"center\",line_width:120,brightness:{sky:15,block:15},"
-                        + "transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[0.75f,0.75f,0.75f]}}",
+                        + "transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[0.65f,0.65f,0.65f]}}",
                 pos.x, pos.y, pos.z, TAG, marca, textoNbt, FONDO);
         MinecraftServer srv = l.getServer();
         srv.getCommands().performPrefixedCommand(srv.createCommandSourceStack().withLevel(l).withSuppressedOutput(), cmd);

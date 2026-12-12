@@ -67,10 +67,9 @@ final class AutoTest {
     /** Un trazo con el palo de verdad: aprieta el clic derecho, recorre los puntos con la mirada y lo suelta. */
     private static void trazo(String nombre, double[][] puntos) {
         Minecraft mc = Minecraft.getInstance();
-        paso(nombre + " apoyar", 120, () -> {
-            apuntar(puntos[0][0], puntos[0][1]);
-            mc.options.keyUse.setDown(true);
-        });
+        // primero mirar al punto y después apoyar el palo (si llegan juntos, el servidor toma la mirada de antes y sale una raya de más)
+        paso(nombre + " apuntar", 200, () -> apuntar(puntos[0][0], puntos[0][1]));
+        paso(nombre + " apoyar", 120, () -> mc.options.keyUse.setDown(true));
         for (int i = 1; i < puntos.length; i++) {
             final double[] q = puntos[i];
             paso(nombre + " " + i, 110, () -> apuntar(q[0], q[1]));

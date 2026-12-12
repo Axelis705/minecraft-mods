@@ -95,14 +95,14 @@ final class AutoTest {
         mirarA(t, dist, lado, alto);
     }
 
-    /** Gira la cámara (sin moverla) hacia la cara de una entidad. */
+    /** Gira la cámara (sin moverla) hacia una entidad: un poco arriba de su cabeza, para que también entre su globito. */
     private static void mirarHacia(Entity e) {
         Minecraft mc = Minecraft.getInstance();
-        Vec3 d = new Vec3(e.getX(), e.getY() + e.getBbHeight() * 0.75, e.getZ()).subtract(mc.player.getEyePosition());
+        Vec3 d = new Vec3(e.getX(), e.getY() + e.getBbHeight() + 0.15, e.getZ()).subtract(mc.player.getEyePosition());
         float yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
         float pitch = (float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)));
         mc.player.setYRot(yaw);
-        mc.player.setXRot(Math.max(pitch, 8F)); // (un niño siempre queda abajo de los ojos: nunca mirar al cielo)
+        mc.player.setXRot(Math.max(pitch, 4F)); // (un niño siempre queda abajo de los ojos: nunca mirar al cielo)
         mc.player.setYHeadRot(yaw);
     }
 
@@ -111,7 +111,7 @@ final class AutoTest {
         Minecraft mc = Minecraft.getInstance();
         Mob mejor = null;
         for (Mob m : mc.level.getEntitiesOfClass(Mob.class, mc.player.getBoundingBox().inflate(10),
-                x -> x.isBaby() && Math.abs(x.getY() - mc.player.getY()) < 1.2)) {
+                x -> x.isBaby() && Math.abs(x.getY() - mc.player.getY()) < 1.2 && mc.player.hasLineOfSight(x))) {
             if (mejor == null || m.distanceToSqr(mc.player) < mejor.distanceToSqr(mc.player)) {
                 mejor = m;
             }
@@ -280,8 +280,8 @@ final class AutoTest {
             }));
             hasta("encontrado " + k, 5000, () -> Escondidas.encontradosTotal >= encontradosJugador + k + 1
                     || Escondidas.terminados > terminadosAntes);
-            if (i == 1) {
-                // recién encontrado: se le ve con su globito (y abajo, cuántos llevas y cuánto tiempo queda)
+            if (i == 0) {
+                // recién encontrado el primero: se le ve con su globito (y abajo, cuántos llevas y cuánto tiempo queda)
                 foto("09_me_encontraste", 100, () -> {
                     Mob n = ninoCerca();
                     if (n != null) {
