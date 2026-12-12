@@ -87,8 +87,8 @@ public final class Goteo {
             }
             MOJADO.put(id, quedan - 1);
             float f = quedan / (float) d; // 1 recién salido → 0 seco
-            float prob = 0.03F + 0.6F * f * f;
-            int n = r.nextFloat() < prob ? (f > 0.75F ? 2 : 1) : 0;
+            float prob = 0.05F + 0.7F * f * f;
+            int n = r.nextFloat() < prob ? (f > 0.85F ? 3 : f > 0.5F ? 2 : 1) : 0;
             for (int i = 0; i < n; i++) {
                 gota(mc, l, e, r);
             }

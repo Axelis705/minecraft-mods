@@ -44,13 +44,11 @@ final class AutoTest {
         mc.player.setYHeadRot(yaw);
     }
 
-    /** Se pone frente a la cara de la primera mascota de ese tipo (a bloque y medio), mirándola. */
+    /** Se pone frente a la cara de la primera mascota de ese tipo (a bloque y medio, del lado por donde llegaste), mirándola. */
     private static void cerca(net.minecraft.world.entity.EntityType<?> tipo) {
         Minecraft mc = Minecraft.getInstance();
         for (var e : mc.level.getEntitiesOfClass(TamableAnimal.class, mc.player.getBoundingBox().inflate(10), m -> m.getType() == tipo)) {
-            float yaw = e.getYHeadRot();
-            double dx = -Math.sin(Math.toRadians(yaw)), dz = Math.cos(Math.toRadians(yaw));
-            double x = e.getX() + dx * 1.35, z = e.getZ() + dz * 1.35;
+            double x = e.getX(), z = e.getZ() + 1.35;
             cmd(String.format(java.util.Locale.ROOT, "tp @p %.2f %d %.2f", x, Y, z));
             mc.player.setPos(x, Y, z);
             mirarHacia(e, e.getBbHeight() * 0.75);
@@ -162,6 +160,7 @@ final class AutoTest {
         // casi todos escurren al salir del agua: una vaca, un cerdo y un aldeano recién salidos de un charco
         paso("charco", 2200, () -> {
             cmd("kill @e[type=sheep]");
+            cmd("kill @e[type=item]");
             cmd("fill -9 " + (Y - 1) + " 3 -5 " + (Y - 1) + " 5 stone");
             cmd("fill -9 " + Y + " 3 -5 " + Y + " 5 water");
             cmd("summon cow -8 " + Y + " 4 {NoAI:1b,Rotation:[-60f,0f]}");
@@ -189,7 +188,7 @@ final class AutoTest {
                 for (int i = 0; i < 3; i++) {
                     net.minecraft.world.entity.EntityType<?> tipo = i == 1 ? Tipos.CAT : Tipos.WOLF;
                     var t = (TamableAnimal) Plat.create(tipo, l);
-                    t.moveTo(-1.5 + i * 1.6, Y, -5.0, 180, 0);
+                    t.moveTo(-1.5 + i * 1.6, Y, -5.0, 0, 0); // (de frente hacia donde llegas)
                     l.addFreshEntity(t);
                     t.tame(p);
                     t.setOrderedToSit(true);
