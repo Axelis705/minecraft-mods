@@ -1,0 +1,267 @@
+2026-12-12 04:33:44,297 main WARN Advanced terminal features are not available in this environment
+[04:33:44] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.10, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[04:33:44] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1018-aws
+[04:33:44] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/srv/config/fml.toml is not correct. Correcting
+[04:33:44] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[04:33:44] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[04:33:44] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[04:33:44] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[04:33:44] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[04:33:44] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/work/minecraft-mods/minecraft-mods/srv/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[04:33:44] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/work/minecraft-mods/minecraft-mods/srv/libraries/net/minecraftforge/fmlcore/1.20.1-47.4.10/fmlcore-1.20.1-47.4.10.jar is missing mods.toml file
+[04:33:44] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/work/minecraft-mods/minecraft-mods/srv/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.4.10/javafmllanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[04:33:44] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/work/minecraft-mods/minecraft-mods/srv/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.4.10/lowcodelanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[04:33:44] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/work/minecraft-mods/minecraft-mods/srv/libraries/net/minecraftforge/mclanguage/1.20.1-47.4.10/mclanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[04:33:44] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 1 dependencies adding them to mods collection
+[04:33:45] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[04:33:50] [modloading-worker-0/INFO] [co.ax.AxelisCore/]: navidad usa Axelis Core 1.11.1 (API 16)
+[04:33:50] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.10, for MC 1.20.1 with MCP 20230612.114412
+[04:33:50] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.4.10 Initialized
+[04:33:50] [modloading-worker-0/INFO] [co.ax.AxelisCore/]: Axelis Core 1.11.1 (API 16)
+[04:33:50] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[04:33:51] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.4.10 Target: 47.4.28
+[04:33:51] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[04:33:51] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/srv/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23103!/assets/.mcassetsroot' uses unexpected schema
+[04:33:51] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/srv/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23103!/data/.mcassetsroot' uses unexpected schema
+[04:33:52] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[04:33:52] [main/INFO] [co.ax.AxelisCore/]: DIAG_AXCORE_REGISTRO DEDICATED
+[04:33:52] [main/INFO] [co.ax.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[04:33:52] [main/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[04:33:52] [main/INFO] [minecraft/AdvancementList]: Loaded 1308 advancements
+[04:33:53] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[04:33:53] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[04:33:53] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[04:33:53] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[04:33:53] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[04:33:53] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[04:33:53] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[04:33:53] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[04:33:53] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[04:33:53] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[04:33:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./world/serverconfig/forge-server.toml is not correct. Correcting
+[04:33:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[04:33:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[04:33:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[04:33:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[04:33:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[04:33:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[04:33:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[04:33:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[04:33:53] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.useItemWithDurationZero was corrected from null to its default, false. 
+[04:33:53] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[04:33:53] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[04:33:54] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:33:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[04:33:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 14%
+[04:33:55] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 60%
+[04:33:55] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 1767 ms
+[04:33:55] [Server thread/INFO] [minecraft/DedicatedServer]: Done (2.292s)! For help, type "help"
+[04:33:55] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[04:33:56] [Server thread/INFO] [minecraft/MinecraftServer]: Axelis Core 1.11.1 (API 16) · usado por: navidad
+[04:33:56] [Server thread/INFO] [co.ax.AxelisCore/]: AXCORE_INFO Axelis Core 1.11.1 (API 16) usuarios=[navidad]
+[04:33:57] [Server thread/INFO] [minecraft/MinecraftServer]: Navidad de Axelis runs on Axelis Core 1.11.1 (API 16). It's Christmas season!
+[04:33:57] [Server thread/INFO] [co.na.Navidad/]: PRUEBA_NAVIDAD_OK Axelis Core 1.11.1 (API 16)
+[04:33:58] [Server thread/INFO] [minecraft/MinecraftServer]: Christmas season: si
+[04:33:59] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO empieza cuenta=0 anio=2027
+[04:33:59] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 1
+[04:34:01] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 2
+[04:34:02] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 3
+[04:34:04] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 4
+[04:34:05] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 5
+[04:34:07] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 6
+[04:34:08] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 7
+[04:34:10] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 8
+[04:34:11] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 9
+[04:34:13] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 10
+[04:34:14] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 11
+[04:34:16] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO campanada 12
+[04:34:18] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO feliz anio=2027 uvas=[]
+[04:34:24] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-14, -1] chunks in minecraft:overworld from [-14, -1] to [-11, 1] to be force loaded
+[04:34:27] [Server thread/INFO] [minecraft/MinecraftServer]: Successfully filled 81 block(s)
+[04:34:28] [Server thread/INFO] [minecraft/MinecraftServer]: No blocks were filled
+[04:34:29] [Server thread/INFO] [minecraft/MinecraftServer]: Placed "navidad:pino_adornado" at -200, -60, 0
+[04:34:30] [Server thread/INFO] [minecraft/MinecraftServer]: Successfully filled 121 block(s)
+[04:34:31] [Server thread/INFO] [minecraft/MinecraftServer]: No blocks were filled
+[04:34:32] [Server thread/INFO] [minecraft/MinecraftServer]: Placed "navidad:casita_duende" at -188, -60, 0
+[04:34:33] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Wooden sled
+[04:34:34] [Server thread/INFO] [minecraft/MinecraftServer]: Santa pasó por 0 platos de galletas
+[04:34:35] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Penguin
+[04:34:36] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Gift from Santa
+[04:34:37] [Server thread/INFO] [minecraft/MinecraftServer]: Santa pasó por 0 árboles
+[04:34:38] [Server thread/INFO] [minecraft/MinecraftServer]: Christmas Eve now comes every 4 days.
+[04:34:39] [Server thread/INFO] [minecraft/MinecraftServer]: ★ Today is Christmas Eve (and the sun is setting).
+[04:34:40] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_CICLO nochebuena numero=1 dia=0
+[04:34:43] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Santa's sleigh
+[04:34:44] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at -198, -60, 14
+[04:34:45] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at -206, -60, 12
+[04:34:46] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_REGALO_CAYO -195, -60, 13 caja=true para=
+[04:34:46] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot at -206, -60, 12 with [Music disc]
+[04:34:47] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] PRUEBA_NAVIDAD_DISCO_SUENA
+[04:34:48] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ANIO fin
+[04:34:48] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at -206, -60, 10
+[04:34:49] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] PRUEBA_NAVIDAD_CAJA_MUSICA
+[04:34:50] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at -194, -60, 14
+[04:34:51] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-14, 2] chunks in minecraft:overworld from [-14, 1] to [-12, 3] to be force loaded
+[04:34:54] [Server thread/INFO] [minecraft/MinecraftServer]: No blocks were filled
+[04:34:55] [Server thread/INFO] [minecraft/MinecraftServer]: No blocks were filled
+[04:34:56] [Server thread/INFO] [minecraft/MinecraftServer]: Placed "navidad:puesto_pinos" at -200, -60, 35
+[04:34:57] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_PUESTO llega Don Abeto a -197, -60, 35
+[04:34:57] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-16, -4] chunks in minecraft:overworld from [-16, -4] to [-12, -2] to be force loaded
+[04:35:00] [Server thread/INFO] [minecraft/MinecraftServer]: Successfully filled 1221 block(s)
+[04:35:01] [Server thread/INFO] [minecraft/MinecraftServer]: No blocks were filled
+[04:35:02] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_GUARIDA en -220, -60, -40
+[04:35:02] [Server thread/INFO] [minecraft/MinecraftServer]: Placed "navidad:guarida_krampus" at -220, -60, -40
+[04:35:03] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] PRUEBA_NAVIDAD_ALTAR_KRAMPUS
+[04:35:04] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] PRUEBA_NAVIDAD_FAROL
+[04:35:05] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Krampus imp
+[04:35:06] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Krampus
+[04:35:07] [Server thread/INFO] [minecraft/MinecraftServer]: No player was found
+[04:35:08] [Server thread/INFO] [minecraft/MinecraftServer]: No player was found
+[04:35:09] [Server thread/INFO] [minecraft/MinecraftServer]: The Krampus no longer visits (only if summoned).
+[04:35:10] [Server thread/INFO] [minecraft/MinecraftServer]: The Krampus may visit on nights during the season.
+[04:35:11] [Server thread/INFO] [minecraft/MinecraftServer]: Christmas season: auto
+[04:35:16] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[04:35:16] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[04:35:16] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[04:35:16] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[04:35:17] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[04:35:17] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[04:35:17] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[04:35:17] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[04:35:17] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[04:35:17] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[04:35:17] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+exit=0
+----- logs/latest.log -----
+[12Dec2026 04:33:44.518] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.10, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[12Dec2026 04:33:44.520] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1018-aws
+[12Dec2026 04:33:44.583] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/srv/config/fml.toml is not correct. Correcting
+[12Dec2026 04:33:44.584] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[12Dec2026 04:33:44.584] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[12Dec2026 04:33:44.584] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[12Dec2026 04:33:44.584] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[12Dec2026 04:33:44.601] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[12Dec2026 04:33:44.635] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/work/minecraft-mods/minecraft-mods/srv/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[12Dec2026 04:33:44.756] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/work/minecraft-mods/minecraft-mods/srv/libraries/net/minecraftforge/fmlcore/1.20.1-47.4.10/fmlcore-1.20.1-47.4.10.jar is missing mods.toml file
+[12Dec2026 04:33:44.757] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/work/minecraft-mods/minecraft-mods/srv/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.4.10/javafmllanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[12Dec2026 04:33:44.758] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/work/minecraft-mods/minecraft-mods/srv/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.4.10/lowcodelanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[12Dec2026 04:33:44.758] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/work/minecraft-mods/minecraft-mods/srv/libraries/net/minecraftforge/mclanguage/1.20.1-47.4.10/mclanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[12Dec2026 04:33:44.838] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: Found 1 dependencies adding them to mods collection
+[12Dec2026 04:33:45.796] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[12Dec2026 04:33:50.206] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: navidad usa Axelis Core 1.11.1 (API 16)
+[12Dec2026 04:33:50.231] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.10, for MC 1.20.1 with MCP 20230612.114412
+[12Dec2026 04:33:50.231] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v47.4.10 Initialized
+[12Dec2026 04:33:50.273] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: Axelis Core 1.11.1 (API 16)
+[12Dec2026 04:33:50.946] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[12Dec2026 04:33:51.227] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.4.10 Target: 47.4.28
+[12Dec2026 04:33:51.450] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[12Dec2026 04:33:51.503] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/srv/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23103!/assets/.mcassetsroot' uses unexpected schema
+[12Dec2026 04:33:51.503] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/srv/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23103!/data/.mcassetsroot' uses unexpected schema
+[12Dec2026 04:33:52.029] [main/ERROR] [net.minecraft.server.dedicated.DedicatedServerProperties/]: No key layers in MapLike[{}]
+[12Dec2026 04:33:52.312] [main/INFO] [com.axeliscore.AxelisCore/]: DIAG_AXCORE_REGISTRO DEDICATED
+[12Dec2026 04:33:52.317] [main/INFO] [com.axeliscore.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[12Dec2026 04:33:52.667] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 7 recipes
+[12Dec2026 04:33:52.765] [main/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 1308 advancements
+[12Dec2026 04:33:53.104] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting minecraft server version 1.20.1
+[12Dec2026 04:33:53.105] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Loading properties
+[12Dec2026 04:33:53.105] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Default game type: SURVIVAL
+[12Dec2026 04:33:53.105] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[12Dec2026 04:33:53.183] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting Minecraft server on *:25565
+[12Dec2026 04:33:53.202] [Server thread/INFO] [net.minecraft.server.network.ServerConnectionListener/]: Using epoll channel type
+[12Dec2026 04:33:53.259] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[12Dec2026 04:33:53.260] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: The server will make no attempt to authenticate usernames. Beware.
+[12Dec2026 04:33:53.260] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[12Dec2026 04:33:53.260] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: To change this, set "online-mode" to "true" in the server.properties file.
+[12Dec2026 04:33:53.282] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file ./world/serverconfig/forge-server.toml is not correct. Correcting
+[12Dec2026 04:33:53.282] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[12Dec2026 04:33:53.282] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[12Dec2026 04:33:53.283] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[12Dec2026 04:33:53.283] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[12Dec2026 04:33:53.283] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[12Dec2026 04:33:53.283] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[12Dec2026 04:33:53.283] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[12Dec2026 04:33:53.283] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[12Dec2026 04:33:53.283] [Server thread/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key server.useItemWithDurationZero was corrected from null to its default, false. 
+[12Dec2026 04:33:53.305] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Preparing level "world"
+[12Dec2026 04:33:53.798] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[12Dec2026 04:33:54.429] [Worker-Main-2/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[12Dec2026 04:33:54.430] [Worker-Main-1/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[12Dec2026 04:33:54.800] [Worker-Main-1/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 14%
+[12Dec2026 04:33:55.299] [Worker-Main-3/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 60%
+[12Dec2026 04:33:55.566] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 1767 ms
+[12Dec2026 04:33:55.566] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (2.292s)! For help, type "help"
+[12Dec2026 04:33:55.584] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[12Dec2026 04:33:56.743] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Axelis Core 1.11.1 (API 16) · usado por: navidad
+[12Dec2026 04:33:56.743] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_INFO Axelis Core 1.11.1 (API 16) usuarios=[navidad]
+[12Dec2026 04:33:57.734] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Navidad de Axelis runs on Axelis Core 1.11.1 (API 16). It's Christmas season!
+[12Dec2026 04:33:57.735] [Server thread/INFO] [com.navidad.Navidad/]: PRUEBA_NAVIDAD_OK Axelis Core 1.11.1 (API 16)
+[12Dec2026 04:33:58.736] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Christmas season: si
+[12Dec2026 04:33:59.735] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_ANIO empieza cuenta=0 anio=2027
+[12Dec2026 04:33:59.735] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_ANIO campanada 1
+[12Dec2026 04:34:01.234] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_ANIO campanada 2
+[12Dec2026 04:34:02.734] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_ANIO campanada 3
+[12Dec2026 04:34:04.234] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_ANIO campanada 4
+[12Dec2026 04:34:05.734] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_ANIO campanada 5
+[12Dec2026 04:34:07.234] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_ANIO campanada 6
+[12Dec2026 04:34:08.734] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_ANIO campanada 7
+[12Dec2026 04:34:10.234] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_ANIO campanada 8
+[12Dec2026 04:34:11.734] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_ANIO campanada 9
+[12Dec2026 04:34:13.234] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_ANIO campanada 10
+[12Dec2026 04:34:14.734] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_ANIO campanada 11
+[12Dec2026 04:34:16.234] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_ANIO campanada 12
+[12Dec2026 04:34:18.734] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_ANIO feliz anio=2027 uvas=[]
+[12Dec2026 04:34:24.782] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Marked [-14, -1] chunks in minecraft:overworld from [-14, -1] to [-11, 1] to be force loaded
+[12Dec2026 04:34:27.747] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 81 block(s)
+[12Dec2026 04:34:28.738] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No blocks were filled
+[12Dec2026 04:34:29.744] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Placed "navidad:pino_adornado" at -200, -60, 0
+[12Dec2026 04:34:30.735] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 121 block(s)
+[12Dec2026 04:34:31.735] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No blocks were filled
+[12Dec2026 04:34:32.743] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Placed "navidad:casita_duende" at -188, -60, 0
+[12Dec2026 04:34:33.745] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Wooden sled
+[12Dec2026 04:34:34.735] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Santa pasó por 0 platos de galletas
+[12Dec2026 04:34:35.755] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Penguin
+[12Dec2026 04:34:36.785] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Gift from Santa
+[12Dec2026 04:34:37.785] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Santa pasó por 0 árboles
+[12Dec2026 04:34:38.784] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Christmas Eve now comes every 4 days.
+[12Dec2026 04:34:39.785] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ★ Today is Christmas Eve (and the sun is setting).
+[12Dec2026 04:34:40.684] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_CICLO nochebuena numero=1 dia=0
+[12Dec2026 04:34:43.785] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Santa's sleigh
+[12Dec2026 04:34:44.786] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -198, -60, 14
+[12Dec2026 04:34:45.784] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -206, -60, 12
+[12Dec2026 04:34:46.590] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_REGALO_CAYO -195, -60, 13 caja=true para=
+[12Dec2026 04:34:46.789] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot at -206, -60, 12 with [Music disc]
+[12Dec2026 04:34:47.794] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Server] PRUEBA_NAVIDAD_DISCO_SUENA
+[12Dec2026 04:34:48.734] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_ANIO fin
+[12Dec2026 04:34:48.785] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -206, -60, 10
+[12Dec2026 04:34:49.784] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Server] PRUEBA_NAVIDAD_CAJA_MUSICA
+[12Dec2026 04:34:50.785] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -194, -60, 14
+[12Dec2026 04:34:51.784] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Marked [-14, 2] chunks in minecraft:overworld from [-14, 1] to [-12, 3] to be force loaded
+[12Dec2026 04:34:54.785] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No blocks were filled
+[12Dec2026 04:34:55.787] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No blocks were filled
+[12Dec2026 04:34:56.852] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Placed "navidad:puesto_pinos" at -200, -60, 35
+[12Dec2026 04:34:57.837] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_PUESTO llega Don Abeto a -197, -60, 35
+[12Dec2026 04:34:57.870] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Marked [-16, -4] chunks in minecraft:overworld from [-16, -4] to [-12, -2] to be force loaded
+[12Dec2026 04:35:00.848] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 1221 block(s)
+[12Dec2026 04:35:01.843] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No blocks were filled
+[12Dec2026 04:35:02.844] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_GUARIDA en -220, -60, -40
+[12Dec2026 04:35:02.845] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Placed "navidad:guarida_krampus" at -220, -60, -40
+[12Dec2026 04:35:03.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Server] PRUEBA_NAVIDAD_ALTAR_KRAMPUS
+[12Dec2026 04:35:04.852] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Server] PRUEBA_NAVIDAD_FAROL
+[12Dec2026 04:35:05.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Krampus imp
+[12Dec2026 04:35:06.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Krampus
+[12Dec2026 04:35:07.840] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No player was found
+[12Dec2026 04:35:08.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No player was found
+[12Dec2026 04:35:09.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: The Krampus no longer visits (only if summoned).
+[12Dec2026 04:35:10.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: The Krampus may visit on nights during the season.
+[12Dec2026 04:35:11.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Christmas season: auto
+[12Dec2026 04:35:16.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping the server
+[12Dec2026 04:35:16.883] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[12Dec2026 04:35:16.884] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[12Dec2026 04:35:16.884] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[12Dec2026 04:35:17.393] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[12Dec2026 04:35:17.698] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[12Dec2026 04:35:17.699] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[12Dec2026 04:35:17.718] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[12Dec2026 04:35:17.718] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12Dec2026 04:35:17.718] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12Dec2026 04:35:17.718] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
