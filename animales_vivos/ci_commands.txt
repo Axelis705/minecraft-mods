@@ -1,5 +1,5 @@
 animales_vivos prueba
-#wait PRUEBA_ANIMALES fin 40
+#wait PRUEBA_ANIMALES fin 60
 #expect PRUEBA_ANIMALES pollitos_siguen ok
 #expect PRUEBA_ANIMALES pollitos_fila ok
 #expect PRUEBA_ANIMALES gallina_picotea ok
@@ -7,3 +7,6 @@ animales_vivos prueba
 #expect PRUEBA_ANIMALES oveja_sacude ok
 #expect PRUEBA_ANIMALES bienvenida_una_vez ok
 #expect PRUEBA_ANIMALES bienvenida_sentado ok
+#expect PRUEBA_ANIMALES pollitos_se_cansan ok
+#expect PRUEBA_ANIMALES muchos_pollitos_llegan ok
+#expect PRUEBA_ANIMALES muchos_pollitos_sin_amontonarse ok

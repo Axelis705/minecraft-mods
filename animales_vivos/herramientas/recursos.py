@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recursos de "Animales con vida": sonidos (picotazo, sacudida), idiomas e ícono.
+"""Recursos de "Animales con vida": sonidos (picotazo), idiomas e ícono.
 Uso: python3 animales_vivos/herramientas/recursos.py"""
 import json
 import os
@@ -53,23 +53,8 @@ def sonidos():
         n = min(len(g), len(out) - i)
         out[i:i + n] += g[:n] * v
     guardar(out, 'picotazo')
-    # sacudida: agua que sale disparada mientras la oveja se sacude (ruido con vaivén)
-    rng = np.random.default_rng(4)
-    n = int(0.9 * SR)
-    t = np.arange(n) / SR
-    ruido = rng.normal(0, 1, n)
-    # filtro pasa-altos sencillo (agua, no viento)
-    ruido = np.diff(np.concatenate([[0], ruido]))
-    vaiven = 0.55 + 0.45 * np.sin(2 * np.pi * 9 * t) ** 2
-    env = np.clip(t / 0.05, 0, 1) * np.exp(-np.clip(t - 0.35, 0, None) * 6)
-    gotas = np.zeros(n)
-    for p in np.nonzero(rng.random(n) < 120 / SR)[0]:
-        kk = np.arange(min(int(0.01 * SR), n - p))
-        gotas[p:p + len(kk)] += np.sin(2 * np.pi * rng.uniform(900, 2400) * kk / SR) * np.exp(-kk / (0.002 * SR)) * rng.uniform(0.3, 1)
-    guardar(ruido * vaiven * env * 0.6 + gotas * env, 'sacudida', 0.8)
     sj = {
         "picotazo": {"subtitle": f"subtitles.{M}.picotazo", "sounds": [f"{M}:picotazo"]},
-        "sacudida": {"subtitle": f"subtitles.{M}.sacudida", "sounds": [f"{M}:sacudida"]},
         # el cacareo de la gallina enojada: el de Minecraft, más agudo
         "cacareo": {"subtitle": f"subtitles.{M}.cacareo", "sounds": [
             {"name": "minecraft:entity.chicken.hurt", "type": "event", "pitch": 1.25}]},
@@ -78,9 +63,9 @@ def sonidos():
 
 
 def idiomas():
-    en = {f'subtitles.{M}.picotazo': 'Hen pecks', f'subtitles.{M}.sacudida': 'Sheep shakes off water',
+    en = {f'subtitles.{M}.picotazo': 'Hen pecks',
           f'subtitles.{M}.cacareo': 'Angry hen'}
-    es = {f'subtitles.{M}.picotazo': 'Una gallina picotea', f'subtitles.{M}.sacudida': 'Una oveja se sacude el agua',
+    es = {f'subtitles.{M}.picotazo': 'Una gallina picotea',
           f'subtitles.{M}.cacareo': 'Una gallina enojada'}
     for n, d in (('en_us', en), ('es_es', es), ('es_mx', es), ('es_ar', es), ('es_cl', es), ('es_ec', es), ('es_uy', es), ('es_ve', es)):
         escribir(os.path.join(A, 'lang', n + '.json'), d)
@@ -119,7 +104,38 @@ def icono():
     im.save(os.path.join(R, 'icon.png'))
 
 
+def sonrisas():
+    """Las sonrisas de las mascotas: texturas del mismo tamaño que las de Minecraft (64x32), transparentes salvo la boca. Se dibujan encima
+    del modelo (como el collar), así siguen la cabeza en todo momento. Perro: boca abierta con la lengua en la punta del hocico y una
+    sonrisa por los lados que sube al final. Gato: una «w» con la lengüita (la nariz va arriba, la boca abajo)."""
+    os.makedirs(os.path.join(A, 'textures', 'entity'), exist_ok=True)
+    boca, lengua = (52, 30, 30, 255), (232, 112, 134, 255)
+    lobo = Image.new('RGBA', (64, 32), (0, 0, 0, 0))
+    px = lobo.load()
+    # hocico (caja 3x3x4 que empieza en 0,10): frente u 4..6, lados u 0..3 y 7..10, renglones v 14..16
+    px[4, 16] = boca
+    px[5, 16] = lengua
+    px[6, 16] = boca
+    for u in (3, 2):
+        px[u, 16] = boca
+    px[1, 15] = boca
+    for u in (7, 8):
+        px[u, 16] = boca
+    px[9, 15] = boca
+    lobo.save(os.path.join(A, 'textures', 'entity', 'sonrisa_lobo.png'))
+    gato = Image.new('RGBA', (64, 32), (0, 0, 0, 0))
+    px = gato.load()
+    # nariz (caja 3x2x2 que empieza en 0,24): frente u 2..4, lados u 0..1 y 5..6, renglones v 26..27
+    px[2, 27] = boca
+    px[3, 27] = lengua
+    px[4, 27] = boca
+    px[1, 27] = boca
+    px[5, 27] = boca
+    gato.save(os.path.join(A, 'textures', 'entity', 'sonrisa_gato.png'))
+
+
 if __name__ == '__main__':
+    sonrisas()
     sonidos()
     idiomas()
     icono()

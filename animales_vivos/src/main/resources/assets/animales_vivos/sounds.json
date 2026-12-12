@@ -5,12 +5,6 @@
       "animales_vivos:picotazo"
     ]
   },
-  "sacudida": {
-    "subtitle": "subtitles.animales_vivos.sacudida",
-    "sounds": [
-      "animales_vivos:sacudida"
-    ]
-  },
   "cacareo": {
     "subtitle": "subtitles.animales_vivos.cacareo",
     "sounds": [

@@ -141,8 +141,44 @@ public final class Pruebas {
                 si(Bienvenida.saludos - antes == 1, "bienvenida_una_vez", "saludos=" + (Bienvenida.saludos - antes));
                 si(perro.isInSittingPose() && perro.isOrderedToSit(), "bienvenida_sentado", perro.isInSittingPose());
                 perro.discard();
-                AnimalesVivos.LOGGER.info("PRUEBA_ANIMALES fin");
+                muchosPollitos(level, b, f);
             });
+        });
+        // 5) a los 3 minutos los pollitos se cansan de seguirte y hacen su vida
+        Mob cansado = nuevo(level, Tipos.CHICKEN, b.getX() + 3.5, b.getY(), b.getZ() + 16.5);
+        ((AgeableMob) cansado).setAge(-24000);
+        Pollitos.adoptar(cansado, f);
+        cansado.getPersistentData().putLong(Pollitos.DESDE, level.getGameTime() - Pollitos.dura - 5);
+        Pollitos.guiar(level, f);
+        si(!Pollitos.tieneMama(cansado), "pollitos_se_cansan", "mamá=" + Pollitos.tieneMama(cansado));
+        cansado.discard();
+    }
+
+    /** 6) muchos pollitos (ocho) que vienen de lejos: llegan todos, en fila, sin amontonarse unos encima de otros. */
+    static void muchosPollitos(ServerLevel level, BlockPos b, ServerPlayer f) {
+        f.moveTo(b.getX() + 0.5, b.getY(), b.getZ() + 4.5, 0, 0);
+        List<Mob> pollitos = new ArrayList<>();
+        for (int i = 0; i < 8; i++) {
+            Mob c = nuevo(level, Tipos.CHICKEN, b.getX() + 10.5 + (i % 4), b.getY(), b.getZ() + 3.5 + (i / 4));
+            ((AgeableMob) c).setAge(-24000);
+            Pollitos.adoptar(c, f);
+            pollitos.add(c);
+        }
+        for (int k = 1; k <= 40; k++) {
+            Tareas.en(k * 5, () -> Pollitos.guiar(level, f));
+        }
+        Tareas.en(205, () -> {
+            double lejos = 0, junto = 99;
+            for (int i = 0; i < pollitos.size(); i++) {
+                lejos = Math.max(lejos, pollitos.get(i).distanceTo(f));
+                for (int j = i + 1; j < pollitos.size(); j++) {
+                    junto = Math.min(junto, pollitos.get(i).distanceTo(pollitos.get(j)));
+                }
+            }
+            si(lejos < 11.0, "muchos_pollitos_llegan", String.format(java.util.Locale.ROOT, "el más lejos a %.1f", lejos));
+            si(junto > 0.2, "muchos_pollitos_sin_amontonarse", String.format(java.util.Locale.ROOT, "los más juntos a %.2f", junto));
+            pollitos.forEach(Mob::discard);
+            AnimalesVivos.LOGGER.info("PRUEBA_ANIMALES fin");
         });
     }
 }

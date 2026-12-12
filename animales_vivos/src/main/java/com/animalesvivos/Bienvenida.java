@@ -69,6 +69,7 @@ public final class Bienvenida {
 
     public static void saludar(ServerLevel l, Mob m, Player p) {
         saludos++;
+        Red.NET.toNear(m, 64, new Red.Sonrisa(m.getId(), 140));
         boolean sentado = m instanceof TamableAnimal t && t.isInSittingPose();
         boolean grande = m.getBbHeight() > 1.2F;
         if (!sentado && !m.isVehicle() && !m.isPassenger() && m.distanceTo(p) > 3) {

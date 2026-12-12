@@ -18,12 +18,15 @@ import java.util.List;
 
 /**
  * Pollitos en fila: el pollito que nace (de un huevo o de dos gallinas) cree que el jugador más cercano es su mamá y lo sigue; los
- * demás siguen al de adelante, así que van en fila. También se adopta uno dándole semillas. Al crecer ya hacen su vida.
+ * demás siguen al de adelante, así que van en fila. También se adopta uno dándole semillas. A los 3 minutos se cansan y hacen su vida
+ * (con semillas te vuelven a seguir); al crecer, también.
  */
 public final class Pollitos {
     static final String MAMA = AnimalesVivos.MODID + "_mama", DESDE = AnimalesVivos.MODID + "_desde";
     /** Cuántos pollitos se adoptaron (para las pruebas). */
     public static int adoptados;
+    /** Cuánto te siguen (ticks): 3 minutos. */
+    public static int dura = 20 * 60 * 3;
 
     private Pollitos() {
     }
@@ -88,30 +91,46 @@ public final class Pollitos {
         if (fila.isEmpty()) {
             return;
         }
-        // los que ya crecieron se sueltan (ya son gallinas grandes)
+        // los que ya crecieron (ya son gallinas grandes) o ya se cansaron de seguirte se sueltan
+        long ahora = l.getGameTime();
         fila.removeIf(m -> {
-            if (!m.isBaby()) {
-                m.getPersistentData().remove(MAMA);
-                m.getPersistentData().remove(DESDE);
+            if (!m.isBaby() || ahora - Nbt.l(m.getPersistentData(), DESDE) > dura) {
+                soltar(m);
                 return true;
             }
             return false;
         });
         fila.sort(Comparator.<Mob>comparingLong(m -> Nbt.l(m.getPersistentData(), DESDE)).thenComparingInt(Entity::getId));
         Entity guia = p;
+        double espacio = 1.5;
         for (Mob m : fila) {
-            seguir(m, guia);
+            seguir(m, guia, espacio);
             guia = m;
+            espacio = 0.85;
         }
     }
 
-    private static void seguir(Mob m, Entity guia) {
-        double d = m.distanceTo(guia);
+    /** Ya no te sigue: hace su vida. */
+    public static void soltar(Mob m) {
+        m.getPersistentData().remove(MAMA);
+        m.getPersistentData().remove(DESDE);
+        m.getNavigation().stop();
+    }
+
+    /**
+     * Como una cuerda: cada uno va al punto que queda a {@code espacio} del de adelante (del lado donde ya está). Así no se empujan entre
+     * ellos ni se amontonan cuando son muchos, y paran sin dar tirones.
+     */
+    private static void seguir(Mob m, Entity guia, double espacio) {
         m.getLookControl().setLookAt(guia, 30F, 30F);
-        if (d > 1.6) {
-            Plat.walkTo(m, guia, d > 6 ? 1.6 : 1.2);
-        } else if (d < 1.0) {
+        double dx = m.getX() - guia.getX(), dz = m.getZ() - guia.getZ();
+        double d = Math.sqrt(dx * dx + dz * dz);
+        if (d <= espacio + 0.3 && Math.abs(m.getY() - guia.getY()) < 1.5) {
             m.getNavigation().stop();
+            return;
         }
+        double k = d < 1.0E-3 ? 0 : espacio / d;
+        double falta = d - espacio;
+        Plat.walkTo(m, guia.getX() + dx * k, guia.getY(), guia.getZ() + dz * k, falta > 5 ? 1.6 : falta > 2 ? 1.35 : 1.1);
     }
 }

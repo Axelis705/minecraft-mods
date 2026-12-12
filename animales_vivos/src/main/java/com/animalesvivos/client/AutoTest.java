@@ -44,6 +44,20 @@ final class AutoTest {
         mc.player.setYHeadRot(yaw);
     }
 
+    /** Se pone frente a la cara de la primera mascota de ese tipo (a bloque y medio), mirándola. */
+    private static void cerca(net.minecraft.world.entity.EntityType<?> tipo) {
+        Minecraft mc = Minecraft.getInstance();
+        for (var e : mc.level.getEntitiesOfClass(TamableAnimal.class, mc.player.getBoundingBox().inflate(10), m -> m.getType() == tipo)) {
+            float yaw = e.getYHeadRot();
+            double dx = -Math.sin(Math.toRadians(yaw)), dz = Math.cos(Math.toRadians(yaw));
+            double x = e.getX() + dx * 1.35, z = e.getZ() + dz * 1.35;
+            cmd(String.format(java.util.Locale.ROOT, "tp @p %.2f %d %.2f", x, Y, z));
+            mc.player.setPos(x, Y, z);
+            mirarHacia(e, e.getBbHeight() * 0.75);
+            return;
+        }
+    }
+
     static void pasos() {
         Minecraft mc = Minecraft.getInstance();
         paso("preparar", 2500, () -> {
@@ -145,6 +159,27 @@ final class AutoTest {
         fotoSinHud("06_oveja_sacude", 60, () -> {
         });
         paso("revisar oveja", 300, () -> srv((l, p) -> check(Ovejas.sacudidas > sacudidas, "la oveja se sacudió al salir del agua")));
+        // casi todos escurren al salir del agua: una vaca, un cerdo y un aldeano recién salidos de un charco
+        paso("charco", 2200, () -> {
+            cmd("kill @e[type=sheep]");
+            cmd("fill -9 " + (Y - 1) + " 3 -5 " + (Y - 1) + " 5 stone");
+            cmd("fill -9 " + Y + " 3 -5 " + Y + " 5 water");
+            cmd("summon cow -8 " + Y + " 4 {NoAI:1b,Rotation:[-60f,0f]}");
+            cmd("summon pig -6.2 " + Y + " 4.6 {NoAI:1b,Rotation:[-120f,0f]}");
+            cmd("summon villager -7 " + Y + " 3.2 {NoAI:1b,Rotation:[180f,0f]}");
+            cmd("tp @p -3.2 " + Y + " 8.2 145 14");
+        });
+        paso("salir del charco", 1300, () -> cmd("fill -9 " + Y + " 3 -5 " + Y + " 5 air"));
+        fotoSinHud("07_todos_escurren", 300, () -> {
+        });
+        paso("revisar goteo", 300, () -> {
+            var mojados = mc.level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new AABB(-11, Y - 1, 1, -3, Y + 3, 7),
+                    e -> e != mc.player && Goteo.mojado(e));
+            check(mojados.size() >= 3, "la vaca, el cerdo y el aldeano escurren al salir del agua (" + mojados.size() + ")");
+            cmd("kill @e[type=cow]");
+            cmd("kill @e[type=pig]");
+            cmd("kill @e[type=villager]");
+        });
         // bienvenida de las mascotas sentadas
         paso("mascotas", 1200, () -> {
             cmd("kill @e[type=sheep]");
@@ -173,9 +208,18 @@ final class AutoTest {
         });
         // en cuanto te ven empiezan a saludar (tres saltitos con corazones): una foto de lejos y otra de cerca, mirándote
         hasta("saludo", 5000, () -> Bienvenida.saludos >= saludos + 3);
-        fotoSinHud("07_bienvenida", 150, () -> {
+        fotoSinHud("08_bienvenida", 150, () -> {
         });
-        fotoSinHud("08_bienvenida_2", 0, () -> cmd("tp @p 0.5 " + Y + " -3.0 180 24"));
+        // de cerca: sonríen mientras te saludan (la boca se dibuja encima del hocico, como el collar)
+        paso("sonrisas", 50, () -> {
+            int n = 0;
+            for (var e : mc.level.getEntitiesOfClass(TamableAnimal.class, mc.player.getBoundingBox().inflate(8))) {
+                n += Sonrisas.sonrie(e.getId()) ? 1 : 0;
+            }
+            check(n >= 3, "las mascotas sonríen al saludar (" + n + ")");
+        });
+        fotoSinHud("09_sonrisa_perro", 350, () -> cerca(Tipos.WOLF));
+        fotoSinHud("10_sonrisa_gato", 350, () -> cerca(Tipos.CAT));
         paso("revisar bienvenida", 1500, () -> srv((l, p) -> {
             check(Bienvenida.saludos - saludos >= 3, "las mascotas dieron la bienvenida (" + (Bienvenida.saludos - saludos) + ")");
             var sentadas = l.getEntitiesOfClass(TamableAnimal.class, new AABB(-6, Y - 1, -9, 6, Y + 3, -1), TamableAnimal::isInSittingPose);

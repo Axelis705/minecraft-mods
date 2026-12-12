@@ -24,6 +24,7 @@ public class AnimalesVivos {
         //#endif
         Config.cargar();
         Registro.SOUNDS.register(bus);
+        Red.registrar();
         Eventos.init();
         com.animalesvivos.plat.Net.onClient(() -> com.animalesvivos.client.Cliente.init(bus));
         LOGGER.info("Animales con vida listo");
