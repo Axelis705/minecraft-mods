@@ -200,7 +200,8 @@ public final class Poses {
 
     static void registrar(Object aldeano, Object golem) {
         //#if MC >= 26.1
-        //$$ aldeanos = cambiar(aldeano, net.minecraft.client.model.npc.VillagerModel.class, ModeloAldeano::new);
+        //$$ aldeanos = cambiar(aldeano, net.minecraft.client.model.npc.VillagerModel.class, ModeloAldeano::new)
+        //$$         + cambiar(aldeano, net.minecraft.client.model.npc.BabyVillagerModel.class, ModeloAldeanoBebe::new);
         //$$ golems = cambiar(golem, net.minecraft.client.model.animal.golem.IronGolemModel.class, ModeloGolem::new);
         //#else
         aldeanos = cambiar(aldeano, net.minecraft.client.model.VillagerModel.class, ModeloAldeano::new);
