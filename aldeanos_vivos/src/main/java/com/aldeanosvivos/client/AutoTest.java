@@ -321,8 +321,7 @@ final class AutoTest {
         // el golem juega con los niños y regala flores
         paso("golem", 1800, () -> {
             // (en el mundo plano salen slimes: el golem los persigue y deja de jugar, como debe ser; para la prueba, fuera)
-            cmd("kill @e[type=slime]");
-            cmd("kill @e[type=!player,type=!villager]");
+            Fotos.sinSlimes(); // (sin /kill: los partiría en slimes chicos)
             srv((l, p) -> l.getEntitiesOfClass(Mob.class, new AABB(-20, Y - 2, 15, 20, Y + 12, 50)).forEach(Entity::discard));
             cmd("fill -10 " + Y + " -40 10 " + (Y + 8) + " -20 air");
             cmd("tp @p 0.5 " + Y + " -24.5 180 10");

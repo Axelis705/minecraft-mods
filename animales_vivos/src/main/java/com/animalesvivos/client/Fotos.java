@@ -198,8 +198,22 @@ public final class Fotos {
         reglas(false);
     }
 
+    /**
+     * Quita los slimes del mundo plano sin matarlos ({@code /kill} los parte en slimes más chicos que se quedan ahí y distraen al
+     * golem o salen de fondo en las fotos).
+     */
+    public static void sinSlimes() {
+        srv((l, p) -> {
+            for (net.minecraft.world.entity.Entity e : l.getEntitiesOfClass(net.minecraft.world.entity.Entity.class,
+                    new net.minecraft.world.phys.AABB(-256, -80, -256, 256, 320, 256), x -> x.getType().getDescriptionId().endsWith(".slime"))) {
+                e.discard();
+            }
+        });
+    }
+
     /** Igual, pero con {@code correDia} el día sigue avanzando (por ejemplo, para dormir y que amanezca). */
     public static void reglas(boolean correDia) {
+        sinSlimes();
         srv((l, p) -> {
             net.minecraft.server.MinecraftServer s = l.getServer();
             //#if MC >= 26.3
