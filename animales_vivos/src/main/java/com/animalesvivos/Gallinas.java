@@ -79,7 +79,7 @@ public final class Gallinas {
             return false;
         }
         g.getLookControl().setLookAt(p, 40F, 40F);
-        if (ahora % 10 == 0) {
+        if (ahora % 6 == 0) { // (corre rápido: así la nubecita no se le queda muy atrás)
             e.level.sendParticles(ParticleTypes.ANGRY_VILLAGER, g.getX(), nube(g), g.getZ(), 1, 0.12, 0.05, 0.12, 0.0);
         }
         if (g.distanceTo(p) > 1.5) {

@@ -77,18 +77,18 @@ final class AutoTest {
             var cerca = l.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(5), m -> m.getType() == Tipos.CHICKEN && m.isBaby());
             check(cerca.size() >= 3, "los pollitos siguieron al jugador (" + cerca.size() + " cerca)");
         }));
-        // otro tramo, de costado: mirando al este y caminando hacia el norte (tecla izquierda), con la cámara de frente; se ve al
-        // jugador y, a un lado, la fila de pollitos que lo sigue
-        paso("caminar 2", 2200, () -> {
-            mc.player.setYRot(-90F);
-            mc.player.setXRot(-20F); // (la cámara de frente queda un poco alta, mirando hacia abajo)
+        // otro tramo caminando, con la cámara de frente y alta (el jugador mira hacia arriba, a ella): se le ve venir y detrás de él,
+        // la fila de pollitos
+        paso("caminar 2", 1800, () -> {
+            mc.player.setYRot(180F);
+            mc.player.setXRot(-55F);
             mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
-            mc.options.keyLeft.setDown(true);
+            mc.options.keyUp.setDown(true);
         });
         fotoSinHud("02_pollitos_siguen", 0, () -> {
         });
         paso("parar 2", 900, () -> {
-            mc.options.keyLeft.setDown(false);
+            mc.options.keyUp.setDown(false);
             mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
         });
         // otro tramito: al caminar se vuelven a formar en fila detrás
@@ -105,13 +105,14 @@ final class AutoTest {
         paso("gallina", 1200, () -> {
             cmd("kill @e[type=chicken]");
             cmd("tp @p 8.5 " + Y + " 0.5 90 15");
-            cmd("summon chicken 4.5 " + Y + " 0.5");
+            cmd("summon chicken 3.0 " + Y + " 0.5");
             srv((l, p) -> picotazos = Gallinas.picotazosTotal);
         });
         paso("huevo", 100, () -> cmd("summon item 8.5 " + (Y + 0.5) + " 0.5 {Item:{id:\"minecraft:egg\",Count:1b,count:1}}"));
         // cuando viene hacia ti, enojada (con su nubecita encima) y en tu mano el huevo que recogiste; la foto, antes del primer picotazo
-        hasta("gallina viene", 9000, () -> !mc.level.getEntitiesOfClass(Mob.class, mc.player.getBoundingBox().inflate(4),
-                m -> m.getType() == Tipos.CHICKEN && !m.isBaby() && m.distanceTo(mc.player) <= 2.9F).isEmpty());
+        // (corre rápido: en lo que se toma la foto se acerca más de un bloque)
+        hasta("gallina viene", 9000, () -> !mc.level.getEntitiesOfClass(Mob.class, mc.player.getBoundingBox().inflate(6),
+                m -> m.getType() == Tipos.CHICKEN && !m.isBaby() && m.distanceTo(mc.player) <= 4.3F).isEmpty());
         foto("04_gallina_enojada", 0, () -> {
             for (Mob g : mc.level.getEntitiesOfClass(Mob.class, mc.player.getBoundingBox().inflate(5), m -> m.getType() == Tipos.CHICKEN)) {
                 mirarHacia(g, 0.8); // un poco por encima de la cabeza: entran la gallina y su nubecita
