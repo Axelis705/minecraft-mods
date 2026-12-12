@@ -75,20 +75,14 @@ def texturas():
                 c = (150, 110, 226)  # pedacitos de amatista
             tierra.putpixel((x, y), c + (255,))
     tierra.save(os.path.join(A, "textures", "block", "maceta_tierra.png"))
-    # el globito y el "¿?"
-    globo = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    for y in range(1, 13):
-        for x in range(1, 15):
-            esquina = (x in (1, 14)) and (y in (1, 12))
-            if esquina:
-                continue
-            borde = x in (1, 14) or y in (1, 12) or ((x in (2, 13)) and (y in (2, 11)))
-            globo.putpixel((x, y), (60, 50, 80, 255) if borde else (252, 250, 255, 255))
-    for x, y in ((7, 13), (8, 13), (7, 14)):
-        globo.putpixel((x, y), (60, 50, 80, 255))
-    globo.save(os.path.join(A, "textures", "block", "burbuja.png"))
+    # el globito: un cartelito blanco con su borde y el dibujo de lo que pide (entero, sin partes transparentes: así se ve igual
+    # en todas las versiones sin depender de cómo se dibujan los bloques con huecos)
     for e, filas in ICONOS.items():
-        ic = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+        ic = Image.new("RGBA", (16, 16), (252, 250, 255, 255))
+        for y in range(16):
+            for x in range(16):
+                if x in (0, 15) or y in (0, 15):
+                    ic.putpixel((x, y), (60, 50, 80, 255))
         for y, fila in enumerate(filas):
             for x, ch in enumerate(fila):
                 if ch != ".":
@@ -206,13 +200,13 @@ def modelos():
                              caja([7.4, 16.2, 7.4], [8.6, 17.6, 8.6], "#c", BRILLO, sombra=False),
                              caja([3.6, 10.5, 7.2], [4.5, 12.5, 8.8], "#c", PIEL), caja([11.5, 10.5, 7.2], [12.4, 12.5, 8.8], "#c", PIEL)]
         guardar(f"maceta_4_{e}", tx, listo)
-        # el globito con lo que pide (en cruz, para que se vea desde los cuatro lados)
-        gl = {"g": "spiritlings:block/burbuja", "i": PIDE[e], "particle": "spiritlings:block/burbuja"}
+        # el globito con lo que pide: dos cartelitos en cruz (se ve desde los cuatro lados) y su piquito
+        gl = {"i": PIDE[e], "particle": PIDE[e]}
+        todo = (0, 0, 16, 16)
         guardar(f"maceta_pide_{e}", gl, [
-            caja([2.5, 18, 7.95], [13.5, 29, 8.05], "#g", caras=("north", "south"), sombra=False),
-            caja([4.5, 21, 7.8], [11.5, 28, 8.2], "#i", caras=("north", "south"), sombra=False),
-            caja([7.95, 18, 2.5], [8.05, 29, 13.5], "#g", caras=("east", "west"), sombra=False),
-            caja([7.8, 21, 4.5], [8.2, 28, 11.5], "#i", caras=("east", "west"), sombra=False),
+            caja([3.5, 19, 7.9], [12.5, 28, 8.1], "#i", {"*": (0, 0, 1, 1), "north": todo, "south": todo}, sombra=False),
+            caja([7.9, 19, 3.5], [8.1, 28, 12.5], "#i", {"*": (0, 0, 1, 1), "east": todo, "west": todo}, sombra=False),
+            caja([7.5, 17.6, 7.5], [8.5, 19, 8.5], "#i", (0, 0, 1, 1), sombra=False),
         ])
     os.makedirs(os.path.join(A, "models", "item"), exist_ok=True)
     with open(os.path.join(A, "models", "item", "maceta.json"), "w") as f:

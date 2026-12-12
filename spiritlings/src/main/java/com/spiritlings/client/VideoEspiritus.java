@@ -24,6 +24,7 @@ import net.minecraft.world.phys.Vec3;
  *     <li>{@code E-11_susto}: se esconde detrás cuando aparece un creeper.</li>
  *     <li>{@code E-12_baile}: baila con el tocadiscos.</li>
  *     <li>{@code E-13_cabeza}: va sentado en la cabeza mientras su dueño camina.</li>
+ *     <li>{@code E-16_tres_edades}: de bebé a joven y de joven a adulto, de corrido (Gota).</li>
  *     <li>{@code E-14_farol}: el farol al atardecer con todos alrededor; cae la noche y se duermen.</li>
  *     <li>{@code E-15_caida}: se tira de una torre de 30 bloques y Soplo lo atrapa: baja flotando.</li>
  * </ul>
@@ -189,6 +190,16 @@ final class VideoEspiritus {
         }
 
         // ---------------------------------------------------------------- E-10b: la forma final (sigue de la toma anterior, o lo prepara)
+        // ---------------------------------------------------------------- E-16: de bebé a adulto, de corrido
+        if (Grabadora.quiere("E-16_tres_edades")) {
+            limpio(t, "E-16", 1500, 6000, null, () -> t.cmd(S + " limpiar"));
+            t.add("E-16: nace", 7000, () -> t.cmd(S + " dar agua"));
+            t.add("E-16: al hombro", 600, () -> t.cmd(S + " hombro"));
+            grabar(t, new Grabadora.Toma("E-16_tres_edades", 15F, Camarografo.frente(YO).distancia(5.6F).altura(2.0F).lado(-0.9F)).conJugador()
+                    .en(0.1F, () -> Protagonista.get().cortar().natural().ponerEn(new Vec3(0.5, -60, 0.5), 0F).mirar(() -> espiritin()))
+                    .en(1.5F, () -> t.cmd(S + " lazo 700"))
+                    .en(8.0F, () -> t.cmd(S + " lazo 2000")));
+        }
         if (Grabadora.quiere("E-10b_forma_final")) {
             limpio(t, "E-10b", 1500, 18000, null, () -> t.cmd(S + " limpiar"));
             t.add("E-10b: nace", 7000, () -> t.cmd(S + " dar luz"));

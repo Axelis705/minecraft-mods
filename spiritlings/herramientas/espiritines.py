@@ -520,6 +520,24 @@ def animaciones():
     a.scale("flota", {0: [1, 1, 1], 0.5: ([1.15, 1.15, 1.15], S), 0.9: ([0.95, 0.95, 0.95], S), 1.3: ([1.25, 1.25, 1.25], S), 1.7: ([0.95, 0.95, 0.95], S),
                       2.1: ([1.4, 1.4, 1.4], S), 2.5: ([0.2, 0.2, 0.2], "easeInQuad"), L: [0.2, 0.2, 0.2]})
     an.append(a)
+    # creció: sale del destello ya con su cuerpo nuevo: crece de golpe, abre las alas, alza el cuello y sacude la cabeza (ruge)
+    L = 2.2
+    a = Anim("crecio", L)
+    a.scale("flota", {0: [0.2, 0.2, 0.2], 0.5: ([1.35, 1.35, 1.35], "easeOutBack"), 0.9: ([0.95, 0.95, 0.95], S), 1.3: ([1.08, 1.08, 1.08], S),
+                      1.8: ([1, 1, 1], S), L: [1, 1, 1]})
+    a.pos("flota", {0: [0, 6, 0], 0.5: ([0, 7, 0], S), 1.6: ([0, 2, 0], S), L: [0, 0, 0]})
+    a.rot("vuelo_r", {0: [0, 60, -30], 0.5: ([0, -15, 45], "easeOutBack"), 1.5: ([0, -15, 45], S), L: [0, 0, 0]})
+    a.rot("vuelo_l", {0: [0, -60, 30], 0.5: ([0, 15, -45], "easeOutBack"), 1.5: ([0, 15, -45], S), L: [0, 0, 0]})
+    a.rot("ala_r", {0: [0, 60, 0], 0.5: ([0, -45, 0], "easeOutBack"), 1.5: ([0, -45, 0], S), L: [0, 0, 0]})
+    a.rot("ala_l", {0: [0, -60, 0], 0.5: ([0, 45, 0], "easeOutBack"), 1.5: ([0, 45, 0], S), L: [0, 0, 0]})
+    a.rot("cuello", {0: [20, 0, 0], 0.6: ([-32, 0, 0], "easeOutBack"), 1.5: ([-32, 0, 0], S), L: [0, 0, 0]})
+    a.rot("cabeza", {0: [0, 0, 0], 0.6: ([-18, 0, 0], S), 0.8: ([-18, 0, 9], S), 1.0: ([-18, 0, -9], S), 1.2: ([-18, 0, 9], S), 1.5: ([-18, 0, 0], S),
+                     L: [0, 0, 0]})
+    a.rot("brazo_r", {0: [0, 0, 0], 0.6: ([-40, 0, 25], S), 1.5: ([-40, 0, 25], S), L: [0, 0, 0]})
+    a.rot("brazo_l", {0: [0, 0, 0], 0.6: ([-40, 0, -25], S), 1.5: ([-40, 0, -25], S), L: [0, 0, 0]})
+    a.scale("cresta", {0: [1, 1, 1], 0.6: ([1.5, 1.8, 1.5], "easeOutBack"), 1.5: ([1.2, 1.3, 1.2], S), L: [1, 1, 1]})
+    a.rot("cola", {0: [0, 0, 0], 0.6: ([-30, 0, 0], "easeOutBack"), 1.5: ([-30, 0, 0], S), L: [0, 0, 0]})
+    an.append(a)
     # bailar: se mece de lado a lado con los brazos arriba, brinquitos al ritmo
     L = 1.0
     a = Anim("bailar", L, True)
@@ -562,7 +580,7 @@ def main():
         for f in (0, 1, 2):
             modelo(e, f)
     animaciones()
-    print("espiritines listos: 18 modelos y 12 animaciones")
+    print("espiritines listos: 18 modelos y 13 animaciones")
 
 
 if __name__ == "__main__":

@@ -251,12 +251,12 @@ public class Espiritin extends CoreMob {
         // al hombro: a la derecha y un poco atrás; en la cabeza: encima; asustado: escondido detrás; dormido: sobre su dueño
         // (el bebé cabe junto al hombro; el joven va un poco más abajo y aparte; el adulto es grande: vuela a un lado y atrás)
         int edad = forma();
-        double der = edad == 2 ? 1.6 : edad == 1 ? 1.0 : 0.8, atras = edad == 2 ? 1.0 : edad == 1 ? 0.45 : 0.35;
+        double der = edad == 2 ? 1.9 : edad == 1 ? 1.0 : 0.8, atras = edad == 2 ? 1.2 : edad == 1 ? 0.45 : 0.35;
         double alto = d.getBbHeight() * (edad == 2 ? 0.5 : edad == 1 ? 0.6 : 0.72) + (d.isShiftKeyDown() ? -0.1 : 0), pegado = 0.22;
         if (estado == HOMBRO && frente > 0) {
             // delante de su dueño, a la altura de los ojos y un poco a la derecha
             der = edad == 2 ? 0.9 : 0.55;
-            atras = edad == 2 ? -3.2 : edad == 1 ? -2.2 : -1.7;
+            atras = edad == 2 ? -3.8 : edad == 1 ? -2.2 : -1.7;
             alto = d.getEyeHeight() - (edad == 2 ? 1.25 : edad == 1 ? 0.85 : 0.45);
             pegado = 0.3;
         } else if (estado == CABEZA) {
@@ -419,7 +419,10 @@ public class Espiritin extends CoreMob {
         }
         if (--evoEn < 0) {
             setVariant(elemento().variante(forma() + 1));
-            playAction("nacer");
+            // sale del destello ya con su cuerpo nuevo: crece de golpe, abre las alas y «ruge» (de adulto, con voz de dragón)
+            playAction("crecio");
+            Combate.sonido(level(), position(), mayor() ? "minecraft:entity.ender_dragon.growl" : "minecraft:entity.fox.screech", mayor() ? 0.6F : 0.5F,
+                    mayor() ? 1.5F : 1.7F);
             Espiritus.evoluciono(d, this);
             if (forma() < Espiritus.forma(d, elemento())) {
                 // subió tanto de golpe que le toca evolucionar otra vez
