@@ -800,6 +800,9 @@ def idiomas():
     for i in range(12):
         es[f'{M}.mes.{i + 1}'] = MESES_ES[i]
         en[f'{M}.mes.{i + 1}'] = MESES_EN[i]
+        # dentro de una frase ("27 de febrero") el mes va con minúscula en español
+        es[f'{M}.mes_frase.{i + 1}'] = MESES_ES[i].lower()
+        en[f'{M}.mes_frase.{i + 1}'] = MESES_EN[i]
     for i in range(7):
         es[f'{M}.dia.{i + 1}'] = dias_es[i]
         en[f'{M}.dia.{i + 1}'] = dias_en[i]

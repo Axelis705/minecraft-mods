@@ -65,6 +65,11 @@ public class PantallaCalendario extends BaseScreen {
         return I18n.get(Calendario.MODID + ".mes." + m);
     }
 
+    /** El mes dentro de una frase ("27 de febrero": en español con minúscula). */
+    static String mesEnFrase(int m) {
+        return I18n.get(Calendario.MODID + ".mes_frase." + m);
+    }
+
     /** Lo que hay en un día: [icono, texto]. */
     static List<String[]> cosasDe(LocalDate d) {
         List<String[]> l = new ArrayList<>();
@@ -85,7 +90,7 @@ public class PantallaCalendario extends BaseScreen {
     }
 
     static String fechaLarga(LocalDate d) {
-        return I18n.get(Calendario.MODID + ".dia_largo", d.getDayOfMonth(), nombreMes(d.getMonthValue()));
+        return I18n.get(Calendario.MODID + ".dia_largo", d.getDayOfMonth(), mesEnFrase(d.getMonthValue()));
     }
 
     private LocalDate inicio() {

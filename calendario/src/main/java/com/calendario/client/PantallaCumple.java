@@ -99,7 +99,7 @@ public class PantallaCumple extends BaseScreen {
         }
         // cómo queda
         boolean listo = mes > 0 && dia > 0 && Fechas.valida(dia, mes);
-        String vista = listo ? I18n.get(Calendario.MODID + ".pregunta.queda", I18n.get(Calendario.MODID + ".dia_largo", dia, nombreMes(mes)))
+        String vista = listo ? I18n.get(Calendario.MODID + ".pregunta.queda", I18n.get(Calendario.MODID + ".dia_largo", dia, PantallaCalendario.mesEnFrase(mes)))
                 : I18n.get(Calendario.MODID + ".pregunta.elige");
         g.drawString(font, vista, x0 + W / 2 - font.width(vista) / 2, y0 + 182, listo ? 0xFF2E7D32 : GRIS, false);
         // botones

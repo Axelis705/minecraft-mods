@@ -119,7 +119,7 @@ public final class Cumples {
             return;
         }
         Datos.ponerCumple(s, p.getUUID(), nombre(p), dia, mes);
-        Plat.msg(p, Component.translatable(Calendario.MODID + ".cumple.guardado", dia, Component.translatable(Calendario.MODID + ".mes." + mes))
+        Plat.msg(p, Component.translatable(Calendario.MODID + ".cumple.guardado", dia, Component.translatable(Calendario.MODID + ".mes_frase." + mes))
                 .withStyle(ChatFormatting.GREEN), false);
         if (!com.calendario.plat.JugadorPrueba.falso(p)) {
             Red.NET.toPlayer(p, datos(p, false, false)); // para que su calendario ya lo muestre

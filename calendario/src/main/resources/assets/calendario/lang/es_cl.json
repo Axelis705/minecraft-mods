@@ -74,5 +74,17 @@
   "calendario.fiesta.muertos": "Día de Muertos",
   "calendario.fiesta.nochebuena": "Nochebuena",
   "calendario.fiesta.navidad": "Navidad",
-  "calendario.fiesta.fin_de_ano": "Fin de Año"
+  "calendario.fiesta.fin_de_ano": "Fin de Año",
+  "calendario.mes_frase.1": "enero",
+  "calendario.mes_frase.2": "febrero",
+  "calendario.mes_frase.3": "marzo",
+  "calendario.mes_frase.4": "abril",
+  "calendario.mes_frase.5": "mayo",
+  "calendario.mes_frase.6": "junio",
+  "calendario.mes_frase.7": "julio",
+  "calendario.mes_frase.8": "agosto",
+  "calendario.mes_frase.9": "septiembre",
+  "calendario.mes_frase.10": "octubre",
+  "calendario.mes_frase.11": "noviembre",
+  "calendario.mes_frase.12": "diciembre"
 }

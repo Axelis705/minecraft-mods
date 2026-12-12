@@ -74,5 +74,17 @@
   "calendario.fiesta.muertos": "Day of the Dead",
   "calendario.fiesta.nochebuena": "Christmas Eve",
   "calendario.fiesta.navidad": "Christmas",
-  "calendario.fiesta.fin_de_ano": "New Year's Eve"
+  "calendario.fiesta.fin_de_ano": "New Year's Eve",
+  "calendario.mes_frase.1": "January",
+  "calendario.mes_frase.2": "February",
+  "calendario.mes_frase.3": "March",
+  "calendario.mes_frase.4": "April",
+  "calendario.mes_frase.5": "May",
+  "calendario.mes_frase.6": "June",
+  "calendario.mes_frase.7": "July",
+  "calendario.mes_frase.8": "August",
+  "calendario.mes_frase.9": "September",
+  "calendario.mes_frase.10": "October",
+  "calendario.mes_frase.11": "November",
+  "calendario.mes_frase.12": "December"
 }
