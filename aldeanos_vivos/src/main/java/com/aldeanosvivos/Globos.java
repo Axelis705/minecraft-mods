@@ -22,7 +22,8 @@ public final class Globos {
     public static final String TAG = AldeanosVivos.MODID + "_globo";
     private static final int FONDO = 0xF2FFFFFF, BORDE_TEXTO = 0x4A3420;
 
-    private record Globo(ServerLevel level, UUID id, long hasta) {
+    /** Un globo vivo; {@code quien} es quien lo dijo (el globo va encima de su cabeza, a {@code alto} de sus pies), o null si es fijo. */
+    private record Globo(ServerLevel level, UUID id, long hasta, UUID quien, double alto) {
     }
 
     private static final List<Globo> VIVOS = new ArrayList<>();
@@ -33,29 +34,43 @@ public final class Globos {
     private Globos() {
     }
 
-    /** Un globo encima de la cabeza de una entidad durante {@code ticks}. {@code clave} es una clave de idioma (con sus datos). */
+    /**
+     * Un globo encima de la cabeza de una entidad durante {@code ticks}; si camina o salta, el globo va con ella. {@code clave} es una clave
+     * de idioma (con sus datos).
+     */
     public static void decir(Entity e, int ticks, String clave, Object... datos) {
-        if (!(e.level() instanceof ServerLevel l)) {
-            return;
+        if (e.level() instanceof ServerLevel l) {
+            decir(l, e, ticks, texto(true, clave, datos));
         }
-        decir(l, new Vec3(e.getX(), e.getY() + e.getBbHeight() + (e.getBbHeight() < 1.2 ? 0.32 : 0.42), e.getZ()), ticks,
-                texto(true, clave, datos));
     }
 
     /** Un globo con un texto tal cual (números, signos). */
     public static void decirTal(Entity e, int ticks, String literal) {
-        if (!(e.level() instanceof ServerLevel l)) {
-            return;
+        if (e.level() instanceof ServerLevel l) {
+            decir(l, e, ticks, texto(false, literal));
         }
-        decir(l, new Vec3(e.getX(), e.getY() + e.getBbHeight() + (e.getBbHeight() < 1.2 ? 0.32 : 0.42), e.getZ()), ticks,
-                texto(false, literal));
     }
 
+    /** Lo nuevo que dice alguien reemplaza a su globo anterior. */
+    private static void decir(ServerLevel l, Entity e, int ticks, String textoNbt) {
+        if (!Config.globos) {
+            return;
+        }
+        callar(e.getUUID());
+        double alto = e.getBbHeight() + (e.getBbHeight() < 1.2 ? 0.32 : 0.42);
+        poner(l, new Vec3(e.getX(), e.getY() + alto, e.getZ()), ticks, textoNbt, e.getUUID(), alto);
+    }
+
+    /** Un globo fijo en un lugar. */
     static void decir(ServerLevel l, Vec3 pos, int ticks, String textoNbt) {
         if (!Config.globos) {
             return;
         }
         quitarCerca(l, pos);
+        poner(l, pos, ticks, textoNbt, null, 0);
+    }
+
+    private static void poner(ServerLevel l, Vec3 pos, int ticks, String textoNbt, UUID quien, double alto) {
         String marca = "av_g" + (++contador);
         String cmd = String.format(Locale.ROOT, "summon minecraft:text_display %.3f %.3f %.3f {Tags:[\"%s\",\"%s\"],billboard:\"center\","
                         + "text:%s,background:%d,shadow:0b,see_through:0b,alignment:\"center\",line_width:120,brightness:{sky:15,block:15},"
@@ -65,12 +80,26 @@ public final class Globos {
         srv.getCommands().performPrefixedCommand(srv.createCommandSourceStack().withLevel(l).withSuppressedOutput(), cmd);
         for (Display.TextDisplay d : l.getEntitiesOfClass(Display.TextDisplay.class, new AABB(pos, pos).inflate(0.5),
                 x -> Tipos.etiquetas(x).contains(marca))) {
-            VIVOS.add(new Globo(l, d.getUUID(), l.getGameTime() + ticks));
+            VIVOS.add(new Globo(l, d.getUUID(), l.getGameTime() + ticks, quien, alto));
             mostrados++;
         }
     }
 
-    /** Quita el globo que haya en ese mismo lugar (para que no se encimen, por ejemplo al contar). */
+    /** Quita el globo que tenga alguien (para que no se encimen, por ejemplo al contar). */
+    private static void callar(UUID quien) {
+        VIVOS.removeIf(g -> {
+            if (!quien.equals(g.quien)) {
+                return false;
+            }
+            Entity e = g.level.getEntity(g.id);
+            if (e != null) {
+                e.discard();
+            }
+            return true;
+        });
+    }
+
+    /** Quita el globo que haya en ese mismo lugar. */
     private static void quitarCerca(ServerLevel l, Vec3 pos) {
         for (Display.TextDisplay d : l.getEntitiesOfClass(Display.TextDisplay.class, new AABB(pos, pos).inflate(0.4),
                 x -> Tipos.etiquetas(x).contains(TAG))) {
@@ -98,6 +127,28 @@ public final class Globos {
 
     private static String escapar(String s) {
         return s.replace("\\", "\\\\").replace("\"", "\\\"");
+    }
+
+    /** Cada tick: cada globo sigue encima de la cabeza de quien lo dijo (si camina, salta o lo avientan, el globo va con él). */
+    static void seguir() {
+        for (Globo g : VIVOS) {
+            if (g.quien == null) {
+                continue;
+            }
+            Entity q = g.level.getEntity(g.quien), d = g.level.getEntity(g.id);
+            if (q == null || d == null || !q.isAlive() || q.level() != d.level()) {
+                continue;
+            }
+            double x = q.getX(), y = q.getY() + g.alto, z = q.getZ();
+            if (d.distanceToSqr(x, y, z) > 1.0E-6) {
+                d.setPos(x, y, z);
+            }
+        }
+    }
+
+    /** Otro mundo: los globos de antes ya no sirven. */
+    static void limpiar() {
+        VIVOS.clear();
     }
 
     /** Cada 5 ticks: quita los globos que ya cumplieron su tiempo. */

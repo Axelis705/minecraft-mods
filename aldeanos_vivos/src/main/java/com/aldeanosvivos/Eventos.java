@@ -58,9 +58,11 @@ public final class Eventos {
             Escondidas.limpiar();
             Horizonte.limpiar();
             Golem.limpiar();
+            Globos.limpiar();
         }
         t++;
         Tareas.tick(s);
+        Globos.seguir();
         if (t % 5 == 0) {
             Globos.tick();
         }

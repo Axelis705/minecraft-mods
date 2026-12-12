@@ -44,6 +44,8 @@ public final class Escondidas {
     public static int contar = 200, buscarNino = 1400, buscarJugador = 2400;
     /** Para las pruebas. */
     public static int empezados, encontradosTotal, terminados, ganados;
+    /** El último niño encontrado y el último que dio un regalo (su número de entidad; para las fotos de la prueba). */
+    public static volatile int ultimoEncontrado = -1, ultimoRegalo = -1;
 
     enum Fase { CONTANDO, BUSCANDO }
 
@@ -479,6 +481,7 @@ public final class Escondidas {
         ServerLevel l = j.level;
         e.estado = 2;
         encontradosTotal++;
+        ultimoEncontrado = m.getId();
         Globos.decir(m, 45, AldeanosVivos.MODID + ".escondidas.me_encontraste");
         if (buscador != null) {
             Globos.decir(buscador, 45, AldeanosVivos.MODID + ".escondidas.te_encontre");
@@ -600,6 +603,7 @@ public final class Escondidas {
                     : new ItemStack(r < 8 ? Items.POPPY : Items.DANDELION);
         }
         Globos.decir(nino, 60, AldeanosVivos.MODID + ".escondidas.para_ti");
+        ultimoRegalo = nino.getId();
         Vec3 d = p.position().subtract(nino.position());
         d = d.lengthSqr() > 0.01 ? d.normalize() : Vec3.ZERO;
         ItemEntity ie = new ItemEntity(l, nino.getX(), nino.getEyeY() - 0.2, nino.getZ(), cosa);
