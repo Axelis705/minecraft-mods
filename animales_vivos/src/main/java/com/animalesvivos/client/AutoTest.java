@@ -80,7 +80,7 @@ final class AutoTest {
         paso("parar 2", 1600, () -> mc.options.keyUp.setDown(false));
         fotoSinHud("02_pollitos_siguen", 700, () -> {
             mc.player.setYRot(180F);
-            mc.player.setXRot(34F);
+            mc.player.setXRot(52F); // (la cámara queda alta, detrás: se ven los pollitos entre ella y el jugador)
             mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
         });
         paso("camara normal", 300, () -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
