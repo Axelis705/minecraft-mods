@@ -83,6 +83,7 @@ def azar(u, v, s=0):
 # Signos de giro (calibrados con el visor): con estos, un ángulo positivo hace lo que dice su nombre.
 AFUERA = -1   # giro en z: la punta de una pieza del lado +x se abre hacia afuera
 ATRAS = -1    # giro en x: la punta de una pieza que sube se echa hacia atrás (+z)
+SUBE_Y = 1     # el segundo paño de un ala sigue subiendo donde terminó el primero
 GIRA = 1      # giro en y: la orilla de afuera de una pieza del lado +x se va hacia atrás (+z)
 
 OJO_BEBE = [".kkk.", "kwwkk", "kwkkk", "kkkkk", "kkiik", ".kkk."]
@@ -519,12 +520,23 @@ def modelo(elemento, forma):
             e.lamina(f"oreja_{lado}", [ox * s - w / 2, oy - 0.3, oz], [w, a, 0], arte(filas, colores, espejo=s < 0),
                      rotation=[ATRAS * atras, GIRA * gira * s, AFUERA * abre * s], pivot=[ox * s, oy, oz])
 
-    def alas(fmt, raiz, w, a, fn, ancla=0.5, sube=0, barre=28, borde=0.3):
-        """Un par de alas (láminas de frente). ancla: a qué altura de la lámina queda la raíz. sube: grados hacia arriba."""
+    def alas(fmt, raiz, w, a, fn, ancla=0.5, sube=0, barre=16, barre2=36, doblez=0.42, borde=0.3):
+        """Un par de alas, cada una en dos paños con un doblez: el de adentro barrido `barre` grados hacia atrás y el de afuera
+        `barre2` más (así el ala tiene cuerpo y nunca queda toda de canto). ancla: a qué altura de la lámina queda la raíz.
+        sube: grados hacia arriba."""
         x, y, z = raiz
+        b1, g = math.radians(barre), math.radians(sube)
         for s, lado in lados:
-            e.lamina(fmt.format(lado), [lx(s, x, w), y - a * ancla, z], [w, a, 0], silueta(fn, borde, inv=s < 0),
+            w1, w2 = w * doblez, w * (1 - doblez)
+            dentro = lambda u, v: fn(u * doblez, v)  # noqa: E731
+            fuera = lambda u, v: fn(doblez + u * (1 - doblez), v)  # noqa: E731
+            e.lamina(fmt.format(lado), [lx(s, x, w1), y - a * ancla, z], [w1, a, 0], silueta(dentro, borde, inv=s < 0),
                      rotation=[0, GIRA * barre * s, -AFUERA * sube * s], pivot=[x * s, y, z])
+            # dónde quedó la orilla del primer paño: ahí empieza el segundo
+            largo = w1 - 0.15
+            fx, fy, fz = x + largo * math.cos(b1) * math.cos(g), y + SUBE_Y * largo * math.cos(b1) * math.sin(g), z + largo * math.sin(b1)
+            e.lamina(fmt.format(lado), [lx(s, fx, w2), fy - a * ancla, fz], [w2, a, 0], silueta(fuera, borde, inv=s < 0),
+                     rotation=[0, GIRA * (barre + barre2) * s, -AFUERA * sube * s], pivot=[fx * s, fy, fz])
 
     def alitas(colores):
         """Las alitas del bebé, dibujadas píxel por píxel."""
@@ -571,7 +583,7 @@ def modelo(elemento, forma):
         elif joven:
             alas("ala_{}", (hx, hy, hz), 6.8, 5.4, f_ala_dragon(dedo, naranja, amarillo, brilla=True), ancla=0.62, sube=12)
         else:
-            alas("vuelo_{}", (vx, vy, vz), 17, 12.5, f_ala_dragon(dedo, rojo, amarillo, brilla=True), ancla=0.66, barre=38, sube=8)
+            alas("vuelo_{}", (vx, vy, vz), 17, 12.5, f_ala_dragon(dedo, rojo, amarillo, brilla=True), ancla=0.66, sube=8)
     elif elemento == "agua":
         rosa, rosa2 = (255, 128, 186), (255, 208, 230)
         linea = mix(acento, oscuro, 0.3)
@@ -606,7 +618,7 @@ def modelo(elemento, forma):
             alas("ala_{}", (hx, hy - 0.6, hz), 4.8, 4.8, f_aleta(acento, brillo, linea, n=4), ancla=0.5, sube=10)
         else:
             # alas de dragón marino: brazo y dedos con la tela entre ellos
-            alas("vuelo_{}", (vx, vy, vz), 16.5, 12.5, f_ala_dragon(mix(linea, oscuro, 0.3), mix(acento, cuerpo_c, 0.35), brillo, brilla=True), ancla=0.66, barre=38, sube=8)
+            alas("vuelo_{}", (vx, vy, vz), 16.5, 12.5, f_ala_dragon(mix(linea, oscuro, 0.3), mix(acento, cuerpo_c, 0.35), brillo, brilla=True), ancla=0.66, sube=8)
             alas("ala_{}", (hx, hy - 1.2, hz), 4.8, 4.2, f_aleta(acento, brillo, linea, n=4), ancla=0.5, sube=-25)
     elif elemento == "tierra":
         verde, verde2, nervio = acento, (158, 224, 114), mix(acento, oscuro, 0.55)
@@ -655,8 +667,8 @@ def modelo(elemento, forma):
             alas("ala_{}", (hx, hy, hz), 5.4, 3.2, hoja, ancla=0.5, sube=26)
             alas("ala_{}", (hx, hy - 0.6, hz + 0.3), 4.0, 2.6, f_hoja(mix(verde, oscuro, 0.15), verde2, nervio), ancla=0.5, sube=-14)
         else:
-            alas("vuelo_{}", (vx, vy, vz), 15.5, 9.5, f_hoja(verde, verde2, nervio, muescas=0.32), ancla=0.5, barre=38, sube=22)
-            alas("vuelo_{}", (vx, vy - 1.0, vz + 0.4), 11, 6.5, f_hoja(mix(verde, oscuro, 0.18), verde2, nervio, muescas=0.25), ancla=0.5, barre=38, sube=-16)
+            alas("vuelo_{}", (vx, vy, vz), 15.5, 9.5, f_hoja(verde, verde2, nervio, muescas=0.32), ancla=0.5, sube=22)
+            alas("vuelo_{}", (vx, vy - 1.0, vz + 0.4), 11, 6.5, f_hoja(mix(verde, oscuro, 0.18), verde2, nervio, muescas=0.25), ancla=0.5, sube=-16)
     elif elemento == "aire":
         nube_c, nube_s = (252, 253, 255), (200, 214, 250)
 
@@ -696,7 +708,7 @@ def modelo(elemento, forma):
                          arte(ALA_PLUMA, {"w": nube_c, "l": linea, "s": mix(nube_c, acento, 0.6)}, espejo=s < 0),
                          rotation=[0, GIRA * 20 * s, -AFUERA * 12 * s], pivot=[hx * s, hy, hz])
         else:
-            alas("vuelo_{}", (vx, vy, vz), 17.5, 13, f_ala_pluma(nube_c, mix(nube_c, acento, 0.45), acento, linea, n=8), ancla=0.64, barre=38, sube=8)
+            alas("vuelo_{}", (vx, vy, vz), 17.5, 13, f_ala_pluma(nube_c, mix(nube_c, acento, 0.45), acento, linea, n=8), ancla=0.64, sube=8)
     elif elemento == "luz":
         oro, oro2 = (255, 200, 60), (255, 244, 180)
         estrella = f_estrella(oro, (255, 252, 230))
@@ -741,7 +753,7 @@ def modelo(elemento, forma):
         elif joven:
             alas("ala_{}", (hx, hy, hz), 6.2, 6.6, f_ala_hada(oro, oro2, vena, BLANCO), ancla=0.46, sube=8)
         else:
-            alas("vuelo_{}", (vx, vy, vz), 15.5, 15, f_ala_hada(oro, oro2, vena, BLANCO), ancla=0.46, barre=38, sube=10)
+            alas("vuelo_{}", (vx, vy, vz), 15.5, 15, f_ala_hada(oro, oro2, vena, BLANCO), ancla=0.46, sube=10)
     else:  # sombra
         morado, lila = acento, brillo
         piel_o = mix(cuerpo_c, oscuro, 0.35)
@@ -778,7 +790,7 @@ def modelo(elemento, forma):
         elif joven:
             alas("ala_{}", (hx, hy, hz), 7.0, 5.6, f_ala_dragon(dedo, mix(morado, oscuro, 0.45), morado), ancla=0.62, sube=12)
         else:
-            alas("vuelo_{}", (vx, vy, vz), 17.5, 12.5, f_ala_dragon(dedo, mix(morado, oscuro, 0.5), mix(morado, lila, 0.4)), ancla=0.66, barre=38, sube=8)
+            alas("vuelo_{}", (vx, vy, vz), 17.5, 12.5, f_ala_dragon(dedo, mix(morado, oscuro, 0.5), mix(morado, lila, 0.4)), ancla=0.66, sube=8)
     if adulto:
         # la corona del adulto: seis gemas que giran sobre su cabeza
         for j in range(6):

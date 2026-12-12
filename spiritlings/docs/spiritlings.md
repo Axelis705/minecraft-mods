@@ -82,3 +82,10 @@ Usa Axelis Core 2.0.1 (va dentro del jar). Versiones: 1.20.1 y 26.3.
 - 12-dic-2026: **maceta de espíritu** (se planta la semilla y se cultiva regándola con lo suyo; ya no se usa la semilla sobre
   bloques) y **tres edades muy distintas** (bebé, joven y adulto con alas grandes), con animación de «creció». El bebé es el único
   que se sube a la cabeza; el adulto vuela a un lado y un poco atrás.
+- 12-dic-2026 (más tarde): **los 18 modelos rehechos «a mano»** (`herramientas/modelado.py` y `formas.py`): el doble de píxeles,
+  cabeza, cuerpo y muslos redondeados, hocico y mandíbula que abre, ojos que dan la vuelta a la esquina, cola en curva, y alas,
+  aletas, hojas, llamas y orejas con silueta recortada. Cada elemento tiene piezas propias: Brasa (melena y cola de fuego, cuernos),
+  Gota (branquias rosas, aleta en el lomo, cola de pez), Brote (musgo con flores, brote, astas con hojas, honguito, alas de hoja),
+  Soplo (copete y collar de nube, alas de plumas), Lucero (orejas largas, estrella, halo, alas de hada) y Umbra (orejas y alas de
+  murciélago, cuernos, púas, cola en pica, rayas que brillan). Comando de fotos: `/spiritlings galeria edades <elemento>`.
+  Logo nuevo (`herramientas/logo.sh`).
