@@ -62,8 +62,11 @@ import net.minecraft.world.inventory.InventoryMenu;
 //$$         if (st.px == null) {
 //$$             return;
 //$$         }
-//$$         TextureAtlasSprite s = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(TextureAtlas.LOCATION_BLOCKS)
-//$$                 .getSprite(com.diadeplaya.plat.Ids.rl("minecraft", st.roja ? "block/red_sand" : "block/sand"));
+//$$         TextureAtlas atlas = bloques();
+//$$         if (atlas == null) {
+//$$             return;
+//$$         }
+//$$         TextureAtlasSprite s = atlas.getSprite(com.diadeplaya.plat.Ids.rl("minecraft", st.roja ? "block/red_sand" : "block/sand"));
 //$$         int[] px = st.px;
 //$$         int[][] vec = st.vec;
 //$$         int luz = st.luz;
@@ -74,6 +77,17 @@ import net.minecraft.world.inventory.InventoryMenu;
 //$$     @Override
 //$$     public int getViewDistance() {
 //$$         return 128;
+//$$     }
+//$$
+//$$     /** El atlas de los bloques (en 26.x el administrador de atlas los guarda por su nombre, no por su textura: se busca por la textura). */
+//$$     static TextureAtlas bloques() {
+//$$         TextureAtlas[] r = new TextureAtlas[1];
+//$$         Minecraft.getInstance().getAtlasManager().forEach((id, at) -> {
+//$$             if (at.location().equals(TextureAtlas.LOCATION_BLOCKS)) {
+//$$                 r[0] = at;
+//$$             }
+//$$         });
+//$$         return r[0];
 //$$     }
 //#else
 public class DibujoRender implements BlockEntityRenderer<DibujoBE> {

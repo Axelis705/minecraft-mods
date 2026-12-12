@@ -191,12 +191,16 @@ public final class Pruebas {
         var cerdo = Plat.create(Plat.tipo("minecraft:pig"), level);
         cerdo.moveTo(c.getX() + 0.1, c.getY() + 1, c.getZ() + 0.5, 0, 0);
         level.addFreshEntity(cerdo);
-        // (un cerdo de verdad, que cae al piso solo; se le va moviendo a mano por encima de la raya)
+        // (el servidor de la prueba no tiene jugadores de verdad y a los 15 segundos deja de mover entidades y entidades de bloque: el cerdo
+        // se mueve a mano, se le dice que pisa el suelo y el dibujo revisa sus pasos como lo haría en cada tick)
         for (int k = 1; k <= 12; k++) {
             int kk = k;
             Tareas.en(4 + k * 2, () -> {
                 cerdo.moveTo(c.getX() + 0.1 + kk * 0.07, c.getY() + 1, c.getZ() + 0.5, 0, 0);
-                cerdo.setDeltaMovement(0, -0.1, 0);
+                cerdo.setOnGround(true);
+                if (level.getBlockEntity(c) instanceof com.diadeplaya.bloque.DibujoBE be) {
+                    com.diadeplaya.bloque.DibujoBE.pasos(level, c, be);
+                }
             });
         }
         Tareas.en(32, () -> {

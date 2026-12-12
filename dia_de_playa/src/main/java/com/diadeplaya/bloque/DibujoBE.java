@@ -99,6 +99,33 @@ public class DibujoBE extends BE {
         if (be.t % 2 != 0) {
             return;
         }
+        boolean cambio = pisar(l, pos, be);
+        RandomSource r = l.getRandom();
+        if (be.t % 40 == 0) {
+            be.pasos.clear();
+            if (l.isRainingAt(pos.above())) {
+                // la lluvia la va alisando
+                cambio |= be.borrar(r.nextInt(16), r.nextInt(16), 3, 0.7F, r) > 0;
+            }
+        }
+        if (be.vacio()) {
+            l.setBlock(pos, ArenaDibujada.arena(st), 3);
+            return;
+        }
+        if (cambio) {
+            be.changed();
+        }
+    }
+
+    /** Para las pruebas: revisa ya los pasos de quien está encima. */
+    public static void pasos(Level l, BlockPos pos, DibujoBE be) {
+        if (pisar(l, pos, be)) {
+            be.changed();
+        }
+    }
+
+    /** Quien camina encima deja su huella: se borran los pixeles alrededor de su pie. Devuelve true si borró algo. */
+    private static boolean pisar(Level l, BlockPos pos, DibujoBE be) {
         boolean cambio = false;
         RandomSource r = l.getRandom();
         for (LivingEntity e : l.getEntitiesOfClass(LivingEntity.class, new AABB(pos.above()).inflate(0.25, 0, 0.25))) {
@@ -115,19 +142,6 @@ public class DibujoBE extends BE {
                 cambio = true;
             }
         }
-        if (be.t % 40 == 0) {
-            be.pasos.clear();
-            if (l.isRainingAt(pos.above())) {
-                // la lluvia la va alisando
-                cambio |= be.borrar(r.nextInt(16), r.nextInt(16), 3, 0.7F, r) > 0;
-            }
-        }
-        if (be.vacio()) {
-            l.setBlock(pos, ArenaDibujada.arena(st), 3);
-            return;
-        }
-        if (cambio) {
-            be.changed();
-        }
+        return cambio;
     }
 }
