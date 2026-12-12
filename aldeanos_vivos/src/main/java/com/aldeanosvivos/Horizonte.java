@@ -23,13 +23,23 @@ import java.util.UUID;
 
 /**
  * Mirar el horizonte: de vez en cuando (y sobre todo al atardecer) un aldeano busca una orilla con vista (un barranco, el borde de una
- * pared, la orilla de un río o del pozo), camina hasta ahí y se sienta con las piernas colgando hacia afuera, mirando lejos. Si hay
- * otro aldeano sentado cerca, prefiere sentarse junto a él. Se levanta cuando se hace de noche, llueve o lo lastiman.
+ * pared, la orilla de un río o del pozo), camina hasta ahí y se sienta en el borde con las piernas colgando hacia afuera, mirando lejos.
+ * Si cerca no hay orillas (una aldea en el llano), al atardecer se sienta en el pasto con las piernas estiradas, de frente al sol que se
+ * pone. Si hay otro aldeano sentado cerca, prefiere sentarse junto a él. Se levanta cuando se hace de noche, llueve o lo lastiman.
  */
 public final class Horizonte {
-    /** Una orilla: dónde se para (el aire encima del borde) y hacia dónde mira (donde está la caída). */
-    public record Lugar(BlockPos pie, Direction dir) {
+    /**
+     * Un lugar para sentarse: dónde se para (el aire encima del borde, o el pasto) y hacia dónde mira (donde está la caída, o el sol).
+     * {@code suelo}: en el piso, con las piernas estiradas (no en una orilla).
+     */
+    public record Lugar(BlockPos pie, Direction dir, boolean suelo) {
+        public Lugar(BlockPos pie, Direction dir) {
+            this(pie, dir, false);
+        }
     }
+
+    /** El rato de la tarde en que se sientan a ver el atardecer (ticks del día): desde que el sol baja hasta que se pone. */
+    static final long DESDE = 10500, HASTA = 12200;
 
     private record Ida(Lugar lugar, long hasta, long sentarHasta) {
     }
@@ -57,8 +67,8 @@ public final class Horizonte {
             return;
         }
         long t = Hora.delDia(l);
-        boolean tarde = t >= Hora.TARDE && t < Hora.NOCHE - 400;
-        boolean dia = t >= 1000 && t < Hora.TARDE;
+        boolean tarde = t >= DESDE && t < HASTA;
+        boolean dia = t >= 1000 && t < DESDE;
         if (!tarde && !dia) {
             return;
         }
@@ -67,7 +77,7 @@ public final class Horizonte {
             if (!(e instanceof Mob v) || !libre(v)) {
                 continue;
             }
-            float prob = tarde ? 0.05F : 0.0015F;
+            float prob = tarde ? 0.06F : 0.0015F;
             if (v.isBaby()) {
                 prob *= 0.35F;
             }
@@ -75,8 +85,8 @@ public final class Horizonte {
                 continue;
             }
             Lugar lugar = buscar(l, v, tarde);
-            if (lugar == null) {
-                continue;
+            if (lugar == null || lugar.suelo() && (!tarde || r.nextInt(3) == 0)) {
+                continue; // (en el pasto solo al atardecer, y no todos: unos se van a su casa)
             }
             long ahora = l.getGameTime();
             long fin = tarde ? ahora + (Hora.NOCHE - t) : ahora + 900 + r.nextInt(900);
@@ -127,8 +137,8 @@ public final class Horizonte {
 
     public static Lugar buscar(ServerLevel l, Mob v, boolean tarde) {
         BlockPos c = v.blockPosition();
-        Lugar mejor = null;
-        double mejorP = 3.0;
+        java.util.List<Lugar> lugares = new java.util.ArrayList<>();
+        java.util.List<Double> puntajes = new java.util.ArrayList<>();
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         // se revisa todo alrededor (10 bloques a la redonda, 5 arriba y abajo): solo pasa cuando un aldeano decide ir a sentarse
         for (int dx = -10; dx <= 10; dx++) {
@@ -140,27 +150,101 @@ public final class Horizonte {
                     }
                     for (Direction d : Direction.Plane.HORIZONTAL) {
                         double pts = puntos(l, p, d, tarde);
-                        if (pts <= mejorP) {
+                        if (pts <= 3.0) {
                             continue;
                         }
                         pts -= Math.sqrt(dx * dx + dz * dz) * 0.12 + Math.abs(dy) * 0.2 + l.getRandom().nextDouble() * 0.5;
                         Lugar lu = new Lugar(p.immutable(), d);
-                        if (pts > mejorP && libreSitio(l, lu)) {
-                            mejorP = pts;
-                            mejor = lu;
+                        if (pts > 3.0 && libreSitio(l, lu)) {
+                            agregar(lugares, puntajes, lu, pts);
                         }
                     }
                 }
             }
         }
-        if (mejor == null) {
-            return null;
+        // las mejores orillas a las que sí puede llegar caminando (una en lo alto de un barranco puede no tener camino)
+        Lugar orilla = elegir(v, lugares);
+        return orilla != null ? orilla : pasto(l, v, tarde);
+    }
+
+    /** Guarda el lugar entre los 4 mejores (de mayor a menor puntaje). */
+    private static void agregar(java.util.List<Lugar> lugares, java.util.List<Double> puntajes, Lugar lu, double pts) {
+        int i = 0;
+        while (i < puntajes.size() && puntajes.get(i) >= pts) {
+            i++;
         }
-        if (!v.onGround()) {
-            return mejor; // (sin piso no se puede calcular el camino; se intenta igual)
+        if (i >= 4) {
+            return;
         }
-        Path path = v.getNavigation().createPath(mejor.pie(), 0);
-        return path != null && path.canReach() ? mejor : null;
+        lugares.add(i, lu);
+        puntajes.add(i, pts);
+        if (lugares.size() > 4) {
+            lugares.remove(4);
+            puntajes.remove(4);
+        }
+    }
+
+    /** El primero de la lista al que puede llegar caminando. */
+    private static Lugar elegir(Mob v, java.util.List<Lugar> lugares) {
+        for (Lugar lu : lugares) {
+            if (!v.onGround()) {
+                return lu; // (sin piso no se puede calcular el camino; se intenta igual)
+            }
+            if (v.blockPosition().equals(lu.pie())) {
+                return lu;
+            }
+            Path path = v.getNavigation().createPath(lu.pie(), 0);
+            if (path != null && path.canReach()) {
+                return lu;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Sin orillas cerca: un lugar en el pasto, al aire libre y con la vista abierta hacia donde mira (al atardecer, al poniente), con
+     * espacio enfrente para estirar las piernas.
+     */
+    public static Lugar pasto(ServerLevel l, Mob v, boolean tarde) {
+        BlockPos c = v.blockPosition();
+        java.util.List<Lugar> lugares = new java.util.ArrayList<>();
+        java.util.List<Double> puntajes = new java.util.ArrayList<>();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int dx = -8; dx <= 8; dx++) {
+            for (int dz = -8; dz <= 8; dz++) {
+                for (int dy = 2; dy >= -2; dy--) {
+                    p.set(c.getX() + dx, c.getY() + dy, c.getZ() + dz);
+                    if (!despejado(l, p) || !pasable(l, p.above()) || !piso(l, p.below()) || !l.canSeeSky(p.above())) {
+                        continue;
+                    }
+                    for (Direction d : Direction.Plane.HORIZONTAL) {
+                        if (tarde && d != Direction.WEST) {
+                            continue;
+                        }
+                        BlockPos f = p.relative(d);
+                        if (!despejado(l, f) || !piso(l, f.below())) {
+                            continue; // enfrente, donde van las piernas, tiene que haber piso libre
+                        }
+                        int vista = 0;
+                        for (int k = 1; k <= 10 && pasable(l, p.relative(d, k).above()); k++) {
+                            vista++;
+                        }
+                        if (vista < 7) {
+                            continue;
+                        }
+                        double pts = vista * 0.45 - Math.sqrt(dx * dx + dz * dz) * 0.15 - Math.abs(dy) * 0.3 + l.getRandom().nextDouble() * 0.5;
+                        if (!l.getEntitiesOfClass(Asiento.class, new AABB(p).inflate(3, 1, 3)).isEmpty()) {
+                            pts += 1.5; // junto a otro que ya está mirando
+                        }
+                        Lugar lu = new Lugar(p.immutable(), d, true);
+                        if (libreSitio(l, lu)) {
+                            agregar(lugares, puntajes, lu, pts);
+                        }
+                    }
+                }
+            }
+        }
+        return elegir(v, lugares);
     }
 
     /** Qué tan buena es la orilla: la caída (o el agua) enfrente, la vista abierta, el cielo, el poniente al atardecer, compañía. */
@@ -206,6 +290,12 @@ public final class Horizonte {
         return pts;
     }
 
+    /** Aire o pasto bajito (algo que se quita con solo poner un bloque): ahí se puede sentar. Nunca en un cultivo ni en el agua. */
+    static boolean despejado(Level l, BlockPos p) {
+        var st = l.getBlockState(p);
+        return st.isAir() || st.canBeReplaced() && st.getFluidState().isEmpty();
+    }
+
     static boolean pasable(Level l, BlockPos p) {
         return l.getBlockState(p).getCollisionShape(l, p).isEmpty();
     }
@@ -233,12 +323,15 @@ public final class Horizonte {
         }
         Direction d = lugar.dir();
         float yaw = d.toYRot();
-        // el aldeano mide 0.9375 de su modelo: la cadera queda a 12 de 16 px sobre los pies (el bebé, a la mitad)
-        double cadera = 0.75 * 0.9375 * (v.isBaby() ? 0.5 : 1.0);
-        double borde = v.isBaby() ? 0.09 : 0.15;
-        double x = lugar.pie().getX() + 0.5 + d.getStepX() * (0.5 + borde);
-        double z = lugar.pie().getZ() + 0.5 + d.getStepZ() * (0.5 + borde);
-        double y = lugar.pie().getY() - cadera + 0.03;
+        // el aldeano mide 0.9375 de su modelo: la cadera queda a 12 de 16 px sobre los pies (el bebé, a la mitad). En la orilla, la
+        // cadera queda justo en el borde (medio cuerpo sobre el bloque) y las piernas cuelgan hacia afuera; en el pasto, las piernas van
+        // estiradas sobre el piso (la cadera, a medio grueso de pierna del suelo) y el cuerpo un poquito atrás, para que quepan.
+        double esc = 0.9375 * (v.isBaby() ? 0.5 : 1.0);
+        double cadera = 0.75 * esc;
+        double adelante = lugar.suelo() ? -0.15 : 0.5 + BORDE * esc;
+        double x = lugar.pie().getX() + 0.5 + d.getStepX() * adelante;
+        double z = lugar.pie().getZ() + 0.5 + d.getStepZ() * adelante;
+        double y = lugar.pie().getY() - cadera + (lugar.suelo() ? PIERNA * esc : 0.03);
         Cerebro.quieto(v);
         Asiento a = new Asiento(Registro.ASIENTO.get(), l);
         a.preparar(lugar.pie(), yaw, hasta);
@@ -263,6 +356,9 @@ public final class Horizonte {
         return true;
     }
 
+    /** Cuánto queda la cadera más allá del borde, y medio grueso de pierna (en bloques, para un aldeano de tamaño 1). */
+    public static final double BORDE = 0.06, PIERNA = 0.125;
+
     private static Vec3 lejos(Mob v, Direction d) {
         return v.getEyePosition().add(d.getStepX() * 40, 3, d.getStepZ() * 40);
     }
@@ -283,7 +379,7 @@ public final class Horizonte {
             Cerebro.mirar(v, lejos(v, Direction.fromYRot(a.mira())));
         }
         boolean noche = !Hora.deDia(l) || Hora.delDia(l) >= Hora.NOCHE;
-        if (ahora >= a.hasta() || l.isRaining() || v.hurtTime > 0 || noche || !piso(l, a.sitio().below())) {
+        if (ahora >= a.hasta() || l.isRaining() || v.hurtTime > 0 || noche || !piso(l, a.sitio().below()) || Golem.enBrazos(v)) {
             levantar(a, v);
             return;
         }

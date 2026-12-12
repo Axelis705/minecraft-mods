@@ -175,7 +175,11 @@ public final class Pruebas {
                     junto = Math.min(junto, pollitos.get(i).distanceTo(pollitos.get(j)));
                 }
             }
-            si(lejos < 11.0, "muchos_pollitos_llegan", String.format(java.util.Locale.ROOT, "el más lejos a %.1f", lejos));
+            StringBuilder ds = new StringBuilder();
+            for (Mob c : pollitos) {
+                ds.append(String.format(java.util.Locale.ROOT, " %.1f", c.distanceTo(f)));
+            }
+            si(lejos < 11.0, "muchos_pollitos_llegan", "distancias:" + ds);
             si(junto > 0.2, "muchos_pollitos_sin_amontonarse", String.format(java.util.Locale.ROOT, "los más juntos a %.2f", junto));
             pollitos.forEach(Mob::discard);
             AnimalesVivos.LOGGER.info("PRUEBA_ANIMALES fin");

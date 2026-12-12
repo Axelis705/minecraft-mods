@@ -22,7 +22,10 @@ public final class Eventos {
     static void init() {
         //#if MC >= 26.1
         //$$ PlayerInteractEvent.EntityInteractSpecific.BUS.addListener((java.util.function.Predicate<PlayerInteractEvent.EntityInteractSpecific>) Eventos::clic);
-        //$$ EntityJoinLevelEvent.BUS.addListener((java.util.function.Consumer<EntityJoinLevelEvent>) e -> Globos.cargado(e.getEntity(), e.loadedFromDisk()));
+        //$$ EntityJoinLevelEvent.BUS.addListener((java.util.function.Consumer<EntityJoinLevelEvent>) e -> {
+        //$$     Globos.cargado(e.getEntity(), e.loadedFromDisk());
+        //$$     Golem.cargado(e.getEntity(), e.loadedFromDisk());
+        //$$ });
         //$$ TickEvent.ServerTickEvent.Post.BUS.addListener(e -> tick(e.server()));
         //$$ RegisterCommandsEvent.BUS.addListener(e -> Pruebas.registrar(e.getDispatcher()));
         //#else
@@ -32,7 +35,10 @@ public final class Eventos {
                 e.setCanceled(true);
             }
         });
-        bus.addListener((EntityJoinLevelEvent e) -> Globos.cargado(e.getEntity(), e.loadedFromDisk()));
+        bus.addListener((EntityJoinLevelEvent e) -> {
+            Globos.cargado(e.getEntity(), e.loadedFromDisk());
+            Golem.cargado(e.getEntity(), e.loadedFromDisk());
+        });
         bus.addListener((TickEvent.ServerTickEvent e) -> {
             if (e.phase == TickEvent.Phase.END) {
                 tick(e.getServer());

@@ -7,10 +7,14 @@ aldeanos_vivos prueba
 #expect PRUEBA_ALDEANOS sentado ok
 #expect PRUEBA_ALDEANOS sentado_en_la_orilla ok
 #expect PRUEBA_ALDEANOS se_levanta ok
+#expect PRUEBA_ALDEANOS pasto ok
+#expect PRUEBA_ALDEANOS sentado_en_el_pasto ok
 #expect PRUEBA_ALDEANOS golem_lanza ok
 #expect PRUEBA_ALDEANOS golem_ofrece ok
 #expect PRUEBA_ALDEANOS golem_flor_jugador ok
 #expect PRUEBA_ALDEANOS golem_flor_nino ok
+#expect PRUEBA_ALDEANOS golem_levanta ok
+#expect PRUEBA_ALDEANOS golem_carga_y_baja ok
 #expect PRUEBA_ALDEANOS escondidas_empieza ok
 #expect PRUEBA_ALDEANOS escondidas_jugador ok
 #expect PRUEBA_ALDEANOS regalo_corona ok

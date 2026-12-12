@@ -127,10 +127,18 @@ public final class Pollitos {
         double d = Math.sqrt(dx * dx + dz * dz);
         if (d <= espacio + 0.3 && Math.abs(m.getY() - guia.getY()) < 1.5) {
             m.getNavigation().stop();
+            m.getMoveControl().setWantedPosition(m.getX(), m.getY(), m.getZ(), 0); // (se queda quieto)
             return;
         }
         double k = d < 1.0E-3 ? 0 : espacio / d;
         double falta = d - espacio;
-        Plat.walkTo(m, guia.getX() + dx * k, guia.getY(), guia.getZ() + dz * k, falta > 5 ? 1.6 : falta > 2 ? 1.35 : 1.1);
+        double x = guia.getX() + dx * k, z = guia.getZ() + dz * k, vel = falta > 5 ? 1.6 : falta > 2 ? 1.35 : 1.1;
+        if (falta > 3 || Math.abs(m.getY() - guia.getY()) > 0.9) {
+            Plat.walkTo(m, x, guia.getY(), z, vel); // lejos o en otro nivel: busca el camino
+        } else {
+            // cerca: derechito al punto, sin buscar camino (la navegación no se mueve por menos de un bloque, y la fila se atoraba)
+            m.getNavigation().stop();
+            m.getMoveControl().setWantedPosition(x, guia.getY(), z, vel);
+        }
     }
 }

@@ -43,7 +43,7 @@ final class AutoTest {
     }
 
     private static final int Y = -60;
-    private static int encontradosAntes, lanzadosAntes, encontradosJugador, terminadosAntes, encontradosMarca;
+    private static int encontradosAntes, lanzadosAntes, encontradosJugador, terminadosAntes, encontradosMarca, cargadosAntes, bajadosAntes;
     private static final List<Mob> NINOS = new ArrayList<>();
     private static Mob buscador;
 
@@ -266,6 +266,16 @@ final class AutoTest {
         }
     }
 
+    /** De lado al golem que carga a un niño (un poco de frente), mirando a la altura de sus manos. */
+    private static void camaraGolemLado() {
+        Minecraft mc = Minecraft.getInstance();
+        for (IronGolem g : mc.level.getEntitiesOfClass(IronGolem.class, mc.player.getBoundingBox().inflate(16))) {
+            double a = Math.toRadians(g.getYRot());
+            Vec3 medio = g.position().add(-Math.sin(a) * 0.8, 0, Math.cos(a) * 0.8);
+            camaraA(medio, 2.3, 7.0, g.getYRot() + 70, 0.4);
+        }
+    }
+
     static void pasos() {
         Minecraft mc = Minecraft.getInstance();
         paso("preparar", 2500, () -> {
@@ -313,6 +323,29 @@ final class AutoTest {
             List<Mob> s = l.getEntitiesOfClass(Mob.class, new AABB(-3, Y, -4, 3, Y + 8, 5), Entity::isPassenger);
             check(s.size() == 3, "siguen sentados mirando el horizonte (" + s.size() + ")");
         }));
+        // en el llano (sin orillas cerca) se sientan en el pasto con las piernas estiradas, de frente al sol que se pone
+        paso("pasto", 1500, () -> {
+            cmd("fill 9 " + Y + " -24 28 " + (Y + 6) + " -6 air");
+            srv((l, p) -> {
+                Mob a = Pruebas.nuevo(l, Tipos.VILLAGER, 18.5, Y, -14.5, false);
+                Mob n = Pruebas.nuevo(l, Tipos.VILLAGER, 18.5, Y, -16.5, true);
+                long hasta = l.getGameTime() + 6000;
+                Horizonte.Lugar la = Horizonte.buscar(l, a, true);
+                boolean ok1 = la != null && la.suelo() && Horizonte.sentar(a, la, hasta);
+                Horizonte.Lugar ln = Horizonte.buscar(l, n, true);
+                boolean ok2 = ln != null && ln.suelo() && Horizonte.sentar(n, ln, hasta);
+                check(ok1 && ok2, "se sentaron en el pasto (" + la + ", " + ln + ")");
+            });
+        });
+        fotoSinHud("03b_sentados_en_el_pasto", 1500, () -> {
+            Mob a = null;
+            for (Mob m : mc.level.getEntitiesOfClass(Mob.class, new AABB(8, Y - 1, -26, 30, Y + 3, -4), Entity::isPassenger)) {
+                a = m;
+            }
+            if (a != null) {
+                camaraA(a.position(), 0.5, 4.6, 40, 0.1);
+            }
+        });
 
         // las escondidas entre niños, en un patio con casitas, pacas de paja, un árbol y flores
         paso("patio", 2000, () -> {
@@ -473,17 +506,25 @@ final class AutoTest {
                     ninos.add(Pruebas.nuevo(l, Tipos.VILLAGER, -1.5 + i * 1.6, Y, -28.5, true));
                 }
                 lanzadosAntes = Golem.lanzados;
+                cargadosAntes = Golem.cargados;
+                bajadosAntes = Golem.bajados;
                 Golem.jugar(g, ninos);
             });
         });
-        // la cámara de lado y más cerca, un poco abajo: el niño se ve en el aire contra el cielo
+        // el golem agarra a un niño, lo levanta, lo avienta y lo cacha (como a un bebé), y luego lo baja
         paso("camara golem", 400, AutoTest::camaraGolem);
-        hasta("lanzar", 15000, () -> Golem.lanzados > lanzadosAntes);
-        // (el golem camina mientras juega: la cámara se acomoda otra vez justo al aventar)
-        fotoSinHud("12_golem_juega", 0, AutoTest::camaraGolem);
-        hasta("lanzar otra", 15000, () -> Golem.lanzados > lanzadosAntes + 1);
-        fotoSinHud("13_golem_juega_2", 0, AutoTest::camaraGolem);
-        paso("revisar golem", 200, () -> check(Golem.lanzados > lanzadosAntes, "el golem aventó niños jugando (" + (Golem.lanzados - lanzadosAntes) + ")"));
+        hasta("cargar", 20000, () -> Golem.cargados > cargadosAntes);
+        // de lado (ya se sabe hacia dónde mira el golem: hacia el niño que carga): se ven los brazos arriba y el niño en el aire
+        paso("camara de lado", 300, AutoTest::camaraGolemLado);
+        hasta("en el aire", 9000, () -> Golem.enElAire(2, 5));
+        fotoSinHud("12_golem_avienta", 0, () -> {
+        });
+        hasta("lo cacha", 9000, Golem::sosteniendo);
+        fotoSinHud("13_golem_lo_carga", 0, () -> {
+        });
+        hasta("lo baja", 20000, () -> Golem.bajados > bajadosAntes);
+        paso("revisar golem", 200, () -> check(Golem.lanzados > lanzadosAntes && Golem.bajados > bajadosAntes,
+                "el golem cargó a un niño, lo aventó y lo cachó (" + (Golem.lanzados - lanzadosAntes) + " veces) y lo bajó"));
         paso("flor", 2500, () -> {
             aterrizar();
             srv((l, p) -> {

@@ -161,7 +161,7 @@ public final class Pruebas {
                 boolean ok = Horizonte.sentar(v1, lu, level.getGameTime() + 2000);
                 si(ok && v1.isPassenger() && v1.getVehicle() instanceof Asiento, "sentado", "ok=" + ok + " vehiculo=" + v1.getVehicle());
                 Tareas.en(10, () -> {
-                    double esperadoX = lu.pie().getX() + 0.5 - 0.65, esperadoY = lu.pie().getY() - 0.703 + 0.03;
+                    double esperadoX = lu.pie().getX() + 0.5 - (0.5 + Horizonte.BORDE * 0.9375), esperadoY = lu.pie().getY() - 0.703 + 0.03;
                     boolean bien = Math.abs(v1.getX() - esperadoX) < 0.06 && Math.abs(v1.getY() - esperadoY) < 0.06 && v1.isPassenger()
                             && Math.abs(net.minecraft.util.Mth.wrapDegrees(v1.yBodyRot - 90F)) < 10;
                     si(bien, "sentado_en_la_orilla", String.format(Locale.ROOT, "x=%.3f (%.3f) y=%.3f (%.3f) giro=%.1f", v1.getX(), esperadoX,
@@ -173,6 +173,28 @@ public final class Pruebas {
                         si(parado, "se_levanta", "y=" + v1.getY() + " pasajero=" + v1.isPassenger());
                         v1.discard();
                     });
+                });
+            });
+        });
+
+        // 3b) sin orillas cerca (en el llano), al atardecer se sienta en el pasto mirando al poniente, con las piernas estiradas
+        Tareas.en(10, () -> {
+            Mob v2 = nuevo(level, Tipos.VILLAGER, b.getX() + 10.5, b.getY(), b.getZ() + 30.5, false);
+            Tareas.en(6, () -> {
+                Horizonte.Lugar lu = Horizonte.buscar(level, v2, true);
+                si(lu != null && lu.suelo() && lu.dir() == Direction.WEST, "pasto", lu);
+                if (lu == null) {
+                    v2.discard();
+                    return;
+                }
+                boolean ok = Horizonte.sentar(v2, lu, level.getGameTime() + 2000);
+                Tareas.en(10, () -> {
+                    double esperadoY = lu.pie().getY() - 0.703 + Horizonte.PIERNA * 0.9375;
+                    boolean bien = ok && v2.getVehicle() instanceof Asiento && Math.abs(v2.getY() - esperadoY) < 0.06;
+                    si(bien, "sentado_en_el_pasto", String.format(Locale.ROOT, "y=%.3f (%.3f) pasajero=%s", v2.getY(), esperadoY,
+                            v2.isPassenger()));
+                    Horizonte.levantar(v2);
+                    v2.discard();
                 });
             });
         });
@@ -200,6 +222,27 @@ public final class Pruebas {
                 si(k.getItemBySlot(EquipmentSlot.MAINHAND).is(Items.POPPY) && g.getOfferFlowerTick() == 0, "golem_flor_nino",
                         k.getItemBySlot(EquipmentSlot.MAINHAND));
                 Tareas.en(10, () -> {
+                    g.discard();
+                    k.discard();
+                });
+            });
+        });
+
+        // 4b) el golem carga a un niño como a un bebé: lo levanta, lo avienta y lo cacha varias veces, y lo baja donde estaba
+        Tareas.en(40, () -> {
+            IronGolem g = (IronGolem) nuevo(level, Tipos.IRON_GOLEM, g0.getX() - 7.5, g0.getY(), g0.getZ() + 0.5, false);
+            Mob k = nuevo(level, Tipos.VILLAGER, g0.getX() - 7.5, g0.getY(), g0.getZ() + 2.3, true);
+            Tareas.en(4, () -> {
+                int c0 = Golem.cargados, b0 = Golem.bajados, l0 = Golem.lanzados;
+                double y0 = k.getY();
+                boolean ok = Golem.cargar(g, k);
+                Tareas.en(Golem.LEVANTAR + 4, () -> si(ok && Golem.cargados > c0 && k.isNoGravity() && k.getY() > y0 + 1.6,
+                        "golem_levanta", String.format(Locale.ROOT, "ok=%s alto=%.2f", ok, k.getY() - y0)));
+                Tareas.en(300, () -> {
+                    boolean bien = Golem.bajados > b0 && !k.isNoGravity() && Math.abs(k.getY() - y0) < 0.2 && Golem.lanzados - l0 >= 3
+                            && !k.getPersistentData().contains(Golem.CARGADO);
+                    si(bien, "golem_carga_y_baja", String.format(Locale.ROOT, "aventado=%d bajado=%d alto=%.2f",
+                            Golem.lanzados - l0, Golem.bajados - b0, k.getY() - y0));
                     g.discard();
                     k.discard();
                 });
