@@ -1,0 +1,17 @@
+E-01_nace 840 cuadros a 60 fps 7.1M
+E-02_los_seis 600 cuadros a 60 fps 47M
+E-03_paseo 510 cuadros a 60 fps 47M
+E-04_truco_agua 276 cuadros a 60 fps 32M
+E-04_truco_aire 300 cuadros a 60 fps 34M
+E-04_truco_fuego 276 cuadros a 60 fps 14M
+E-04_truco_luz 276 cuadros a 60 fps 20M
+E-04_truco_sombra 276 cuadros a 60 fps 8.8M
+E-04_truco_tierra 276 cuadros a 60 fps 27M
+E-10_evolucion 480 cuadros a 60 fps 7.1M
+E-10b_forma_final 510 cuadros a 60 fps 11M
+E-11_susto 360 cuadros a 60 fps 28M
+E-12_baile 420 cuadros a 60 fps 32M
+E-13_cabeza 420 cuadros a 60 fps 43M
+E-14_farol 600 cuadros a 60 fps 50M
+E-15_caida 600 cuadros a 60 fps 56M
+E-16_tres_edades 900 cuadros a 60 fps 13M

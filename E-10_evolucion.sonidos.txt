@@ -1,0 +1,13 @@
+49	spiritlings:sounds/k/confirmation_2.ogg	0.800	1.200	1.00	-58.63	0.00	false	LINEAR	-1.20	-58.60	4.80	-158.4	16.0	hostile
+49	minecraft:sounds/random/click_stereo.ogg	0.250	1.800	0.00	0.00	0.00	true	NONE	-1.20	-58.60	4.80	-158.4	16.0	master
+49	minecraft:sounds/block/beacon/power3.ogg	1.000	0.800	1.00	-58.63	0.00	false	LINEAR	-1.20	-58.60	4.80	-158.4	16.0	hostile
+49	minecraft:sounds/block/amethyst/shimmer.ogg	0.200	0.800	1.00	-58.63	0.00	false	LINEAR	-1.20	-58.60	4.80	-158.4	16.0	hostile
+79	minecraft:sounds/block/amethyst/shimmer.ogg	0.200	1.000	1.00	-58.63	0.00	false	LINEAR	-1.20	-58.60	4.80	-158.4	16.0	hostile
+109	minecraft:sounds/block/amethyst/shimmer.ogg	0.200	1.200	1.00	-58.63	0.00	false	LINEAR	-1.20	-58.60	4.80	-158.4	16.0	hostile
+139	minecraft:sounds/block/amethyst/shimmer.ogg	0.200	1.400	1.00	-58.63	0.00	false	LINEAR	-1.20	-58.60	4.80	-158.4	16.0	hostile
+169	minecraft:sounds/block/amethyst/shimmer.ogg	0.200	1.600	1.00	-58.63	0.00	false	LINEAR	-1.20	-58.60	4.80	-158.4	16.0	hostile
+199	minecraft:sounds/block/amethyst/shimmer.ogg	0.200	1.800	1.00	-58.63	0.00	false	LINEAR	-1.20	-58.60	4.80	-158.4	16.0	hostile
+199	minecraft:sounds/mob/fox/screech3.ogg	0.225	1.700	1.00	-58.63	0.00	false	LINEAR	-1.20	-58.60	4.80	-158.4	32.0	hostile
+199	spiritlings:sounds/k/impact_bell_heavy_4.ogg	1.400	1.000	1.00	-58.25	0.00	false	LINEAR	-1.20	-58.60	4.80	-158.4	44.8	hostile
+199	minecraft:sounds/ui/toast/challenge_complete.ogg	0.420	1.200	1.00	-58.25	0.00	false	LINEAR	-1.20	-58.60	4.80	-158.4	16.0	hostile
+295	minecraft:sounds/mob/allay/idle_without_item3.ogg	0.175	0.950	1.75	-59.13	2.25	false	LINEAR	-1.20	-58.60	4.80	-158.4	16.0	hostile

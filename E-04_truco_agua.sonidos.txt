@@ -1,0 +1,7 @@
+48	minecraft:sounds/mob/allay/idle_without_item4.ogg	0.175	1.170	-0.25	-58.63	0.13	false	LINEAR	-4.24	-56.60	-3.49	-49.9	16.0	hostile
+48	minecraft:sounds/block/amethyst/shimmer.ogg	0.200	0.980	0.50	-60.00	0.50	false	LINEAR	-4.24	-56.60	-3.49	-49.9	16.0	hostile
+48	minecraft:sounds/mob/dolphin/splash3.ogg	1.000	1.000	0.50	-60.00	0.50	false	LINEAR	-4.24	-56.60	-3.49	-49.9	16.0	hostile
+48	minecraft:sounds/liquid/splash2.ogg	0.600	1.200	0.50	-60.00	0.50	false	LINEAR	-4.24	-56.60	-3.49	-49.9	16.0	hostile
+112	minecraft:sounds/random/orb.ogg	0.100	1.159	2.09	-60.06	2.11	false	LINEAR	-4.24	-56.61	-3.49	-49.9	16.0	player
+121	minecraft:sounds/random/orb.ogg	0.100	0.844	2.02	-60.06	2.08	false	LINEAR	-4.24	-56.60	-3.49	-49.9	16.0	player
+154	minecraft:sounds/mob/allay/idle_without_item4.ogg	0.175	1.300	0.00	-58.75	2.13	false	LINEAR	-4.25	-56.60	-3.49	-49.9	16.0	hostile

@@ -1,0 +1,7 @@
+34	minecraft:sounds/step/stone6.ogg	0.150	1.000	0.50	-30.00	-3.40	false	LINEAR	0.51	-28.40	2.00	179.7	16.0	player
+67	minecraft:sounds/step/stone3.ogg	0.150	1.000	0.50	-30.00	-1.70	false	LINEAR	0.50	-28.41	2.64	179.8	16.0	player
+91	minecraft:sounds/step/stone2.ogg	0.150	1.000	0.50	-30.00	0.02	false	LINEAR	0.50	-28.41	4.23	179.9	16.0	player
+115	minecraft:sounds/step/stone3.ogg	0.150	1.000	0.50	-30.00	1.75	false	LINEAR	0.51	-28.41	6.13	179.9	16.0	player
+158	minecraft:sounds/mob/phantom/flap1.ogg	0.630	1.500	0.50	-34.75	4.13	false	LINEAR	0.50	-29.30	9.16	-179.9	16.0	hostile
+356	minecraft:sounds/mob/phantom/flap2.ogg	0.630	1.500	0.50	-54.50	8.00	false	LINEAR	0.51	-48.49	13.55	179.8	16.0	hostile
+436	minecraft:sounds/step/grass1.ogg	0.150	1.000	0.50	-60.00	8.02	false	LINEAR	0.50	-56.06	13.52	179.9	16.0	player

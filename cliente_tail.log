@@ -1,0 +1,300 @@
+[11:14:29] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-04_truco_agua (276 cuadros)
+[11:15:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-04_truco_agua cuadros=276 sonidos=7
+[11:15:02] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-04_truco_agua
+[11:15:02] [Server thread/INFO] [minecraft/MinecraftServer]: 41 bloque(s) llenado(s) con éxito
+[11:15:02] [Server thread/INFO] [minecraft/MinecraftServer]: 41 bloque(s) llenado(s) con éxito
+[11:15:03] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Espiritin['Gota'/1193, l='ServerLevel[world]', x=-0.29, y=-58.72, z=0.17] died: Gota murió
+[11:15:03] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 12 entidades
+[11:15:03] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[11:15:03] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[11:15:03] [Server thread/INFO] [minecraft/MinecraftServer]: 1 ítem(s) eliminado(s) de Dev
+[11:15:03] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[11:15:03] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[11:15:03] [Server thread/INFO] [co.sp.Spiritlings/]: SP_NACE Dev tierra
+[11:15:03] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[11:15:03] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[11:15:03] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Diamante generada
+[11:15:03] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Esmeralda generada
+[11:15:03] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Lingote de oro generada
+[11:15:03] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Lingote de hierro generada
+[11:15:03] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Diamante generada
+[11:15:03] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Esmeralda generada
+[11:15:03] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Lingote de oro generada
+[11:15:03] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Fragmento de amatista generada
+[11:15:09] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[11:15:09] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[11:15:09] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[11:15:09] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[11:15:09] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[11:15:09] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[11:15:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-04_truco_tierra (276 cuadros)
+[11:15:17] [Server thread/INFO] [minecraft/MinecraftServer]: Dev ha conseguido el progreso [¡DIAMANTES!]
+[11:15:17] [Server thread/INFO] [minecraft/MinecraftServer]: Dev ha conseguido el progreso [La Edad del Hierro]
+[11:15:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev ha conseguido el progreso [¡DIAMANTES!]
+[11:15:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev ha conseguido el progreso [La Edad del Hierro]
+[11:15:17] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 107 advancements
+[11:15:41] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-04_truco_tierra cuadros=276 sonidos=18
+[11:15:41] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-04_truco_tierra
+[11:15:42] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Espiritin['Brote'/1217, l='ServerLevel[world]', x=-0.29, y=-58.72, z=0.17] died: Brote murió
+[11:15:42] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 6 entidades
+[11:15:42] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[11:15:42] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[11:15:42] [Server thread/INFO] [minecraft/MinecraftServer]: 8 ítem(s) eliminado(s) de Dev
+[11:15:42] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[11:15:42] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[11:15:42] [Server thread/INFO] [co.sp.Spiritlings/]: SP_NACE Dev aire
+[11:15:42] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[11:15:42] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[11:15:48] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[11:15:48] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[11:15:48] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[11:15:48] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[11:15:49] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-04_truco_aire (300 cuadros)
+[11:16:23] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-04_truco_aire cuadros=300 sonidos=11
+[11:16:23] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-04_truco_aire
+[11:16:24] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Espiritin['Soplo'/1257, l='ServerLevel[world]', x=-0.29, y=-58.72, z=9.15] died: Soplo murió
+[11:16:24] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 8 entidades
+[11:16:24] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[11:16:24] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 18000
+[11:16:24] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron ítems en el inventario de Dev
+[11:16:24] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[11:16:24] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[11:16:24] [Server thread/INFO] [minecraft/MinecraftServer]: Dev ha completado el desafío [Los cinco elementos]
+[11:16:24] [Server thread/INFO] [co.sp.Spiritlings/]: SP_NACE Dev luz
+[11:16:24] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[11:16:24] [Server thread/INFO] [minecraft/MinecraftServer]: 1 bloque(s) llenado(s) con éxito
+[11:16:24] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev ha completado el desafío [Los cinco elementos]
+[11:16:24] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 107 advancements
+[11:16:30] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[11:16:30] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[11:16:30] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[11:16:30] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[11:16:30] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[11:16:30] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[11:16:31] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-04_truco_luz (276 cuadros)
+[11:17:04] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-04_truco_luz cuadros=276 sonidos=37
+[11:17:04] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-04_truco_luz
+[11:17:05] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Espiritin['Lucero'/1270, l='ServerLevel[world]', x=-0.29, y=-58.72, z=0.17] died: Lucero murió
+[11:17:05] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 7 entidades
+[11:17:05] [Server thread/INFO] [minecraft/MinecraftServer]: 6 bloque(s) llenado(s) con éxito
+[11:17:05] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 13200
+[11:17:05] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron ítems en el inventario de Dev
+[11:17:05] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[11:17:05] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[11:17:05] [Server thread/INFO] [minecraft/MinecraftServer]: Dev ha completado el desafío [El sexto]
+[11:17:05] [Server thread/INFO] [co.sp.Spiritlings/]: SP_NACE Dev sombra
+[11:17:05] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[11:17:05] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[11:17:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev ha completado el desafío [El sexto]
+[11:17:05] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 108 advancements
+[11:17:11] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[11:17:11] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[11:17:11] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[11:17:11] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[11:17:11] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[11:17:11] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Disecado generada
+[11:17:12] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-04_truco_sombra (276 cuadros)
+[11:17:41] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-04_truco_sombra cuadros=276 sonidos=14
+[11:17:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-04_truco_sombra
+[11:17:42] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Espiritin['Umbra'/1302, l='ServerLevel[world]', x=-0.29, y=-58.72, z=0.17] died: Umbra murió
+[11:17:42] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 19 entidades
+[11:17:42] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[11:17:42] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 18000
+[11:17:42] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron ítems en el inventario de Dev
+[11:17:42] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[11:17:42] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[11:17:44] [Server thread/INFO] [co.sp.Spiritlings/]: SP_NACE Dev fuego
+[11:17:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] · Agáchate y hazle clic derecho: con la mano vacía lo acaricias; con un objeto, lo carga por ti.
+[11:17:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] · Las golosinas de espíritu hacen crecer su lazo. En el nivel 10 evoluciona.
+[11:17:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] · Con un farol de espíritus, los que no te acompañan tienen hogar. Hay más por descubrir...
+[11:17:44] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] · Ponle nombre: escribe /spiritlings nombre y el nombre que quieras (o usa una etiqueta).
+[11:17:51] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-10_evolucion (480 cuadros)
+[11:18:11] [Server thread/INFO] [minecraft/MinecraftServer]: Dev ha alcanzado el objetivo [¡Evolucionó!]
+[11:18:11] [Server thread/INFO] [co.sp.Spiritlings/]: SP_EVOLUCIONA Dev fuego forma 1
+[11:18:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev ha alcanzado el objetivo [¡Evolucionó!]
+[11:18:12] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 109 advancements
+[11:18:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-10_evolucion cuadros=480 sonidos=13
+[11:18:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-10_evolucion
+[11:18:39] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Espiritin['Brasa'/1335, l='ServerLevel[world]', x=0.56, y=-58.93, z=-0.37] died: Brasa murió
+[11:18:39] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 2 entidades
+[11:18:39] [Server thread/INFO] [minecraft/MinecraftServer]: 1 bloque(s) llenado(s) con éxito
+[11:18:39] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[11:18:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron ítems en el inventario de Dev
+[11:18:39] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[11:18:39] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[11:18:41] [Server thread/INFO] [co.sp.Spiritlings/]: SP_NACE Dev agua
+[11:18:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] · Agáchate y hazle clic derecho: con la mano vacía lo acaricias; con un objeto, lo carga por ti.
+[11:18:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] · Las golosinas de espíritu hacen crecer su lazo. En el nivel 10 evoluciona.
+[11:18:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] · Con un farol de espíritus, los que no te acompañan tienen hogar. Hay más por descubrir...
+[11:18:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] · Ponle nombre: escribe /spiritlings nombre y el nombre que quieras (o usa una etiqueta).
+[11:18:49] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-16_tres_edades (900 cuadros)
+[11:19:14] [Server thread/INFO] [co.sp.Spiritlings/]: SP_EVOLUCIONA Dev agua forma 1
+[11:19:52] [Server thread/INFO] [minecraft/MinecraftServer]: Dev ha completado el desafío [Forma final]
+[11:19:52] [Server thread/INFO] [co.sp.Spiritlings/]: SP_EVOLUCIONA Dev agua forma 2
+[11:19:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev ha completado el desafío [Forma final]
+[11:19:53] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 109 advancements
+[11:20:19] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-16_tres_edades cuadros=900 sonidos=26
+[11:20:20] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-16_tres_edades
+[11:20:20] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Espiritin['Gota'/1337, l='ServerLevel[world]', x=-1.02, y=-59.11, z=-0.36] died: Gota murió
+[11:20:20] [Server thread/INFO] [minecraft/MinecraftServer]: Mataste a Gota
+[11:20:20] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[11:20:20] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 18000
+[11:20:20] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron ítems en el inventario de Dev
+[11:20:20] [Server thread/INFO] [minecraft/MinecraftServer]: El objetivo no tiene efectos para borrar
+[11:20:20] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[11:20:22] [Server thread/INFO] [co.sp.Spiritlings/]: SP_NACE Dev luz
+[11:20:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] · Agáchate y hazle clic derecho: con la mano vacía lo acaricias; con un objeto, lo carga por ti.
+[11:20:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] · Las golosinas de espíritu hacen crecer su lazo. En el nivel 10 evoluciona.
+[11:20:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] · Con un farol de espíritus, los que no te acompañan tienen hogar. Hay más por descubrir...
+[11:20:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] · Ponle nombre: escribe /spiritlings nombre y el nombre que quieras (o usa una etiqueta).
+[11:20:31] [Server thread/INFO] [co.sp.Spiritlings/]: SP_EVOLUCIONA Dev luz forma 1
+[11:20:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-10b_forma_final (510 cuadros)
+[11:20:57] [Server thread/INFO] [co.sp.Spiritlings/]: SP_EVOLUCIONA Dev luz forma 2
+[11:21:29] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-10b_forma_final cuadros=510 sonidos=13
+[11:21:29] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-10b_forma_final
+[11:21:30] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Espiritin['Lucero'/1339, l='ServerLevel[world]', x=1.64, y=-59.11, z=1.85] died: Lucero murió
+[11:21:30] [Server thread/INFO] [minecraft/MinecraftServer]: Mataste a Lucero
+[11:21:30] [Server thread/INFO] [minecraft/MinecraftServer]: 1 bloque(s) llenado(s) con éxito
+[11:21:30] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[11:21:30] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron ítems en el inventario de Dev
+[11:21:30] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[11:21:30] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[11:21:30] [Server thread/INFO] [co.sp.Spiritlings/]: SP_NACE Dev aire
+[11:21:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-11_susto (360 cuadros)
+[11:21:46] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Creeper generada
+[11:22:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-11_susto cuadros=360 sonidos=1
+[11:22:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-11_susto
+[11:22:17] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Espiritin['Soplo'/1341, l='ServerLevel[world]', x=0.48, y=-59.09, z=-0.19] died: Soplo murió
+[11:22:17] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 2 entidades
+[11:22:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[11:22:17] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[11:22:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron ítems en el inventario de Dev
+[11:22:17] [Server thread/INFO] [minecraft/MinecraftServer]: El objetivo no tiene efectos para borrar
+[11:22:17] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[11:22:17] [Server thread/INFO] [co.sp.Spiritlings/]: SP_NACE Dev tierra
+[11:22:17] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 2, -60, 2 cambiado
+[11:22:24] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-12_baile (420 cuadros)
+[11:22:27] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 2, -60, 2 cambiado
+[11:23:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-12_baile cuadros=420 sonidos=0
+[11:23:09] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-12_baile
+[11:23:10] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 2, -60, 2 cambiado
+[11:23:10] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Espiritin['Brote'/1345, l='ServerLevel[world]', x=-0.29, y=-58.72, z=0.17] died: Brote murió
+[11:23:10] [Server thread/INFO] [minecraft/MinecraftServer]: Mataste a Brote
+[11:23:10] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[11:23:10] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[11:23:10] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron ítems en el inventario de Dev
+[11:23:10] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[11:23:10] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[11:23:18] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 109 advancements
+[11:23:26] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-13_cabeza (420 cuadros)
+[11:24:12] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-13_cabeza cuadros=420 sonidos=5
+[11:24:13] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-13_cabeza
+[11:24:13] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Espiritin['Soplo'/1347, l='ServerLevel[world]', x=0.50, y=-58.18, z=9.49] died: Soplo murió
+[11:24:13] [Server thread/INFO] [minecraft/MinecraftServer]: Mataste a Soplo
+[11:24:13] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[11:24:13] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12800
+[11:24:13] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron ítems en el inventario de Dev
+[11:24:13] [Server thread/INFO] [minecraft/MinecraftServer]: El objetivo no tiene efectos para borrar
+[11:24:13] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[11:24:13] [Server thread/INFO] [co.sp.Spiritlings/]: SP_NACE Dev fuego
+[11:24:13] [Server thread/INFO] [co.sp.Spiritlings/]: SP_NACE Dev agua
+[11:24:13] [Server thread/INFO] [co.sp.Spiritlings/]: SP_NACE Dev sombra
+[11:24:13] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[11:24:13] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 109 advancements
+[11:24:15] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 2.500000
+[11:24:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-14_farol (600 cuadros)
+[11:24:52] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 14500
+[11:25:26] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-14_farol cuadros=600 sonidos=5
+[11:25:27] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-14_farol
+[11:25:27] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Espiritin['Umbra'/1354, l='ServerLevel[world]', x=0.50, y=-58.18, z=2.50] died: Umbra murió
+[11:25:27] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Espiritin['Brasa'/1361, l='ServerLevel[world]', x=2.33, y=-59.83, z=7.52] died: Brasa murió
+[11:25:27] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Espiritin['Gota'/1362, l='ServerLevel[world]', x=1.05, y=-59.83, z=9.24] died: Gota murió
+[11:25:27] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Espiritin['Brote'/1363, l='ServerLevel[world]', x=-0.98, y=-59.83, z=8.57] died: Brote murió
+[11:25:27] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Espiritin['Soplo'/1364, l='ServerLevel[world]', x=-0.98, y=-59.83, z=6.43] died: Soplo murió
+[11:25:27] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Espiritin['Lucero'/1365, l='ServerLevel[world]', x=1.39, y=-59.83, z=4.71] died: Lucero murió
+[11:25:27] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 6 entidades
+[11:25:27] [Server thread/INFO] [minecraft/MinecraftServer]: 1 bloque(s) llenado(s) con éxito
+[11:25:27] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[11:25:27] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron ítems en el inventario de Dev
+[11:25:27] [Server thread/INFO] [minecraft/MinecraftServer]: Todos los efectos de Dev se borraron
+[11:25:27] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[11:25:27] [Server thread/INFO] [minecraft/MinecraftServer]: 1050 bloque(s) llenado(s) con éxito
+[11:25:27] [Server thread/INFO] [minecraft/MinecraftServer]: 18 bloque(s) llenado(s) con éxito
+[11:25:27] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -30.000000, -3.500000
+[11:25:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-15_caida (600 cuadros)
+[11:25:42] [Server thread/INFO] [minecraft/MinecraftServer]: 18 bloque(s) llenado(s) con éxito
+[11:26:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-15_caida cuadros=600 sonidos=7
+[11:26:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-15_caida
+[11:26:36] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 12.500000
+[11:26:36] [Server thread/INFO] [minecraft/MinecraftServer]: 1050 bloque(s) llenado(s) con éxito
+[11:26:37] [Server thread/INFO] [minecraft/LivingEntity]: Named entity Espiritin['Soplo'/1371, l='ServerLevel[world]', x=1.10, y=-58.72, z=12.33] died: Soplo murió
+[11:26:37] [Server thread/INFO] [minecraft/MinecraftServer]: Mataste a Soplo
+[11:26:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=0 fallos=0
+[11:26:37] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[11:26:37] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Desconectado/a
+[11:26:37] [Server thread/INFO] [minecraft/MinecraftServer]: Dev se desconectó
+[11:26:37] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[11:26:37] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[11:26:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[11:26:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[11:26:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11:26:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11:26:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[11:26:38] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[11:26:38] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[11:26:38] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[11:26:38] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:26:38] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:26:38] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: Reverting to FROZEN data state.
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:fluid Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:enchantment Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block_entity_type Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:particle_type Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:menu Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:painting_variant Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_type Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_serializer Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:attribute Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:stat_type Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:command_argument_type Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:villager_profession Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:point_of_interest_type Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:memory_module_type Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sensor_type Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:schedule Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:activity Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/carver Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/feature Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:chunk_status Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/block_state_provider_type Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/foliage_placer_type Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/tree_decorator_type Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/biome Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:entity_data_serializers Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:global_loot_modifier_serializers Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:biome_modifier_serializers Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:fluid_type Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:structure_modifier_serializers Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:holder_set_type Sync: ACTIVE -> FROZEN
+[11:26:38] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:display_contexts Sync: ACTIVE -> FROZEN
+[11:26:39] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Applying holder lookups
+[11:26:39] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Holder lookups applied
+[11:26:39] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: FROZEN state restored.
+[11:26:39] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Unloading configs type SERVER
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1797073763564.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 17m 18s
+10 actionable tasks: 3 executed, 7 up-to-date
