@@ -1,5 +1,6 @@
 {
  "parent": "minecraft:block/block",
+ "ambientocclusion": false,
  "textures": {
   "b": "spiritlings:block/maceta_barro",
   "t": "spiritlings:block/maceta_tierra",

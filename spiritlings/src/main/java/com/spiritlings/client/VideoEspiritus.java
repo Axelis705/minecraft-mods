@@ -184,7 +184,7 @@ final class VideoEspiritus {
             limpio(t, "E-10", 1500, 18000, null, () -> t.cmd(S + " limpiar"));
             t.add("E-10: nace", 7000, () -> t.cmd(S + " dar fuego"));
             t.add("E-10: al hombro", 600, () -> t.cmd(S + " hombro"));
-            grabar(t, new Grabadora.Toma("E-10_evolucion", 8F, Camarografo.frente(YO).distancia(4.6F).altura(2.0F).lado(-0.5F)).conJugador()
+            grabar(t, new Grabadora.Toma("E-10_evolucion", 8F, Camarografo.tripode(new Vec3(-1.2, -58.6, 4.8), YO).mira(1.5F)).conJugador()
                     .en(0.1F, () -> Protagonista.get().cortar().natural().ponerEn(new Vec3(0.5, -60, 0.5), 0F).mirar(() -> espiritin()))
                     .en(0.8F, () -> t.cmd(S + " lazo 700")));
         }
@@ -195,7 +195,7 @@ final class VideoEspiritus {
             limpio(t, "E-16", 1500, 6000, null, () -> t.cmd(S + " limpiar"));
             t.add("E-16: nace", 7000, () -> t.cmd(S + " dar agua"));
             t.add("E-16: al hombro", 600, () -> t.cmd(S + " hombro"));
-            grabar(t, new Grabadora.Toma("E-16_tres_edades", 15F, Camarografo.frente(YO).distancia(5.6F).altura(2.0F).lado(-0.9F)).conJugador()
+            grabar(t, new Grabadora.Toma("E-16_tres_edades", 15F, Camarografo.tripode(new Vec3(-1.4, -58.5, 5.6), YO).mira(1.5F)).conJugador()
                     .en(0.1F, () -> Protagonista.get().cortar().natural().ponerEn(new Vec3(0.5, -60, 0.5), 0F).mirar(() -> espiritin()))
                     .en(1.5F, () -> t.cmd(S + " lazo 700"))
                     .en(8.0F, () -> t.cmd(S + " lazo 2000")));
@@ -205,7 +205,7 @@ final class VideoEspiritus {
             t.add("E-10b: nace", 7000, () -> t.cmd(S + " dar luz"));
             t.add("E-10b: evoluciona", 6000, () -> t.cmd(S + " lazo 700"));
             t.add("E-10b: al hombro", 600, () -> t.cmd(S + " hombro"));
-            grabar(t, new Grabadora.Toma("E-10b_forma_final", 8.5F, Camarografo.frente(YO).distancia(5.2F).altura(2.1F).lado(-0.5F)).conJugador()
+            grabar(t, new Grabadora.Toma("E-10b_forma_final", 8.5F, Camarografo.tripode(new Vec3(-1.4, -58.5, 5.6), YO).mira(1.5F)).conJugador()
                     .en(0.1F, () -> Protagonista.get().cortar().natural().ponerEn(new Vec3(0.5, -60, 0.5), 0F).mirar(() -> espiritin()))
                     .en(0.8F, () -> t.cmd(S + " lazo 2000")));
         }

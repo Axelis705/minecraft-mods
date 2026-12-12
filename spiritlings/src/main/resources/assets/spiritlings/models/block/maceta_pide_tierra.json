@@ -1,5 +1,6 @@
 {
  "parent": "minecraft:block/block",
+ "ambientocclusion": false,
  "textures": {
   "i": "spiritlings:block/pide_tierra",
   "particle": "spiritlings:block/pide_tierra"
@@ -7,14 +8,14 @@
  "elements": [
   {
    "from": [
-    3.5,
-    19,
-    7.9
+    5,
+    20,
+    5
    ],
    "to": [
-    12.5,
-    28,
-    8.1
+    11,
+    26,
+    11
    ],
    "faces": {
     "north": {
@@ -40,75 +41,6 @@
      "uv": [
       0,
       0,
-      1,
-      1
-     ]
-    },
-    "west": {
-     "texture": "#i",
-     "uv": [
-      0,
-      0,
-      1,
-      1
-     ]
-    },
-    "up": {
-     "texture": "#i",
-     "uv": [
-      0,
-      0,
-      1,
-      1
-     ]
-    },
-    "down": {
-     "texture": "#i",
-     "uv": [
-      0,
-      0,
-      1,
-      1
-     ]
-    }
-   },
-   "shade": false
-  },
-  {
-   "from": [
-    7.9,
-    19,
-    3.5
-   ],
-   "to": [
-    8.1,
-    28,
-    12.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "#i",
-     "uv": [
-      0,
-      0,
-      1,
-      1
-     ]
-    },
-    "south": {
-     "texture": "#i",
-     "uv": [
-      0,
-      0,
-      1,
-      1
-     ]
-    },
-    "east": {
-     "texture": "#i",
-     "uv": [
-      0,
-      0,
       16,
       16
      ]
@@ -125,19 +57,19 @@
     "up": {
      "texture": "#i",
      "uv": [
-      0,
-      0,
       1,
-      1
+      1,
+      2,
+      2
      ]
     },
     "down": {
      "texture": "#i",
      "uv": [
-      0,
-      0,
       1,
-      1
+      1,
+      2,
+      2
      ]
     }
    },
@@ -146,12 +78,12 @@
   {
    "from": [
     7.5,
-    17.6,
+    18.4,
     7.5
    ],
    "to": [
     8.5,
-    19,
+    20,
     8.5
    ],
    "faces": {

@@ -171,7 +171,8 @@ def modelos():
 
     def guardar(nombre, texturas_, elementos):
         with open(os.path.join(A, "models", "block", nombre + ".json"), "w") as f:
-            json.dump({"parent": "minecraft:block/block", "textures": texturas_, "elements": elementos}, f, indent=1)
+            # sin sombreado suave: el capullo y el globito salen del bloque hacia arriba y con él se veían negros en 1.20.1
+            json.dump({"parent": "minecraft:block/block", "ambientocclusion": False, "textures": texturas_, "elements": elementos}, f, indent=1)
 
     b, t = "spiritlings:block/maceta_barro", "spiritlings:block/maceta_tierra"
     guardar("maceta", {"b": b, "t": t, "particle": b}, [
@@ -200,13 +201,12 @@ def modelos():
                              caja([7.4, 16.2, 7.4], [8.6, 17.6, 8.6], "#c", BRILLO, sombra=False),
                              caja([3.6, 10.5, 7.2], [4.5, 12.5, 8.8], "#c", PIEL), caja([11.5, 10.5, 7.2], [12.4, 12.5, 8.8], "#c", PIEL)]
         guardar(f"maceta_4_{e}", tx, listo)
-        # el globito con lo que pide: dos cartelitos en cruz (se ve desde los cuatro lados) y su piquito
+        # el globito con lo que pide: un cubito que flota, con el dibujo en sus cuatro lados (se lee igual desde donde lo mires)
         gl = {"i": PIDE[e], "particle": PIDE[e]}
         todo = (0, 0, 16, 16)
         guardar(f"maceta_pide_{e}", gl, [
-            caja([3.5, 19, 7.9], [12.5, 28, 8.1], "#i", {"*": (0, 0, 1, 1), "north": todo, "south": todo}, sombra=False),
-            caja([7.9, 19, 3.5], [8.1, 28, 12.5], "#i", {"*": (0, 0, 1, 1), "east": todo, "west": todo}, sombra=False),
-            caja([7.5, 17.6, 7.5], [8.5, 19, 8.5], "#i", (0, 0, 1, 1), sombra=False),
+            caja([5, 20, 5], [11, 26, 11], "#i", {"*": todo, "up": (1, 1, 1, 1), "down": (1, 1, 1, 1)}, sombra=False),
+            caja([7.5, 18.4, 7.5], [8.5, 20, 8.5], "#i", (0, 0, 1, 1), sombra=False),
         ])
     os.makedirs(os.path.join(A, "models", "item"), exist_ok=True)
     with open(os.path.join(A, "models", "item", "maceta.json"), "w") as f:

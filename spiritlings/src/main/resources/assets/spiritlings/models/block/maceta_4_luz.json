@@ -1,5 +1,6 @@
 {
  "parent": "minecraft:block/block",
+ "ambientocclusion": false,
  "textures": {
   "c": "spiritlings:block/capullo_luz",
   "particle": "spiritlings:block/capullo_luz"
