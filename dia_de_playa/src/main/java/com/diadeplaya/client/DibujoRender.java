@@ -109,10 +109,19 @@ public class DibujoRender implements BlockEntityRenderer<DibujoBE> {
             vec[k] = vecino(l, pos, k);
         }
         int luz = luz(l, pos.above());
-        VertexConsumer vc = buf.getBuffer(RenderType.entitySolid(InventoryMenu.BLOCK_ATLAS));
+        // Con el mismo tipo de dibujo que la arena del mundo (sombreado de terreno y mipmaps): con el de entidades la luz sale un poco
+        // más clara (las entidades leen el mapa de luz exacto y el terreno lo mezcla) y se notaba el cuadro del bloque dibujado.
+        VertexConsumer vc = buf.getBuffer(RenderType.solid());
         PoseStack.Pose pose = ps.last();
-        dibujar(be.pixeles(), vec, s, luz, (x, y, z, u, v, t, nx, ny, nz) -> vc.vertex(pose.pose(), x, y, z).color(t, t, t, 255).uv(u, v)
-                .overlayCoords(OverlayTexture.NO_OVERLAY).uv2(luz).normal(pose.normal(), nx, ny, nz).endVertex());
+        dibujar(be.pixeles(), vec, s, luz, (x, y, z, u, v, t, nx, ny, nz) -> {
+            int c = Math.round(t * sombra(nx, ny));
+            vc.vertex(pose.pose(), x, y, z).color(c, c, c, 255).uv(u, v).uv2(luz).normal(pose.normal(), nx, ny, nz).endVertex();
+        });
+    }
+
+    /** Lo oscuro de cada cara como lo hace Minecraft con los bloques (el terreno no se ilumina por la normal). */
+    static float sombra(float nx, float ny) {
+        return ny > 0.5F ? 1F : nx != 0 ? 0.6F : 0.8F;
     }
 
     @Override
