@@ -1,0 +1,203 @@
+[12Dec2026 04:56:52.256] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientuserdev, --version, MOD_DEV, --assetIndex, 5, --assetsDir, /home/runner/.gradle/caches/forge_gradle/assets, --gameDir, ., --fml.forgeVersion, 47.4.10, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[12Dec2026 04:56:52.259] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
+[12Dec2026 04:56:52.324] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/olvidado/run/config/fml.toml is not correct. Correcting
+[12Dec2026 04:56:52.325] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[12Dec2026 04:56:52.326] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
+[12Dec2026 04:56:52.326] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[12Dec2026 04:56:52.326] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[12Dec2026 04:56:52.327] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[12Dec2026 04:56:52.327] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[12Dec2026 04:56:52.328] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[12Dec2026 04:56:52.328] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[12Dec2026 04:56:52.329] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[12Dec2026 04:56:52.329] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[12Dec2026 04:56:52.329] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[12Dec2026 04:56:52.330] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[12Dec2026 04:56:52.331] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[12Dec2026 04:56:52.344] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[12Dec2026 04:56:52.386] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar%23116!/ Service=ModLauncher Env=CLIENT
+[12Dec2026 04:56:52.632] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/javafmllanguage/1.20.1-47.4.10/ccc533c7dd67e0983217197d7549c8b49e7ab453/javafmllanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[12Dec2026 04:56:52.633] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/lowcodelanguage/1.20.1-47.4.10/e9a2879fe3612ea34b9728ec2633304a1e67d480/lowcodelanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[12Dec2026 04:56:52.635] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/mclanguage/1.20.1-47.4.10/ec5cefbbc65c67302b8fac317010faab85fa14b9/mclanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[12Dec2026 04:56:52.636] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlcore/1.20.1-47.4.10/94dae566be650566ea9115a1414ab76bfcf5a804/fmlcore-1.20.1-47.4.10.jar is missing mods.toml file
+[12Dec2026 04:56:52.682] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[12Dec2026 04:56:53.805] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientuserdev' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.gradle/caches/forge_gradle/assets, --assetIndex, 5, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[12Dec2026 04:56:56.966] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 188 Datafixer optimizations took 246 milliseconds
+[12Dec2026 04:56:58.192] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.10_mapped_official_1.20.1/forge-1.20.1-47.4.10_mapped_official_1.20.1.jar%23181!/assets/.mcassetsroot' uses unexpected schema
+[12Dec2026 04:56:58.192] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.10_mapped_official_1.20.1/forge-1.20.1-47.4.10_mapped_official_1.20.1.jar%23181!/data/.mcassetsroot' uses unexpected schema
+[12Dec2026 04:56:58.204] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[12Dec2026 04:56:58.209] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[12Dec2026 04:56:58.313] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.1 build 7
+[12Dec2026 04:56:59.432] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.10, for MC 1.20.1 with MCP 20230612.114412
+[12Dec2026 04:56:59.436] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v47.4.10 Initialized
+[12Dec2026 04:56:59.513] [modloading-worker-0/INFO] [com.olvidado.Olvidado/]: Lo que Minecraft olvidó listo
+[12Dec2026 04:57:00.179] [Render thread/INFO] [net.minecraftforge.gametest.ForgeGameTestHooks/]: Enabled Gametest Namespaces: [olvidado]
+[12Dec2026 04:57:00.309] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources
+[12Dec2026 04:57:00.331] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/olvidado/run/config/forge-client.toml is not correct. Correcting
+[12Dec2026 04:57:00.332] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SimpleCommentedConfig:{}. 
+[12Dec2026 04:57:00.333] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.alwaysSetupTerrainOffThread was corrected from null to its default, false. 
+[12Dec2026 04:57:00.333] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.experimentalForgeLightPipelineEnabled was corrected from null to its default, false. 
+[12Dec2026 04:57:00.333] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[12Dec2026 04:57:00.334] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.useCombinedDepthStencilAttachment was corrected from null to its default, false. 
+[12Dec2026 04:57:00.334] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.compressLanIPv6Addresses was corrected from null to its default, true. 
+[12Dec2026 04:57:00.334] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.calculateAllNormals was corrected from null to its default, false. 
+[12Dec2026 04:57:00.335] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.stabilizeDirectionGetNearest was corrected from null to its default, true. 
+[12Dec2026 04:57:00.335] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[12Dec2026 04:57:00.469] [Worker-Main-3/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.0.06.hex, loading
+[12Dec2026 04:57:01.234] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[12Dec2026 04:57:01.554] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.4.10 Target: 47.4.28
+[12Dec2026 04:57:03.499] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[12Dec2026 04:57:03.500] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[12Dec2026 04:57:03.541] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:283) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at com.mojang.blaze3d.audio.Library.init(Library.java:153) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:104) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:96) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:125) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:40) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:13) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:69) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:156) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:130) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:115) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.Minecraft.runTick(Minecraft.java:1106) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.Minecraft.run(Minecraft.java:718) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.10_mapped_official_1.20.1.jar:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.ForgeClientUserdevLaunchHandler.devService(ForgeClientUserdevLaunchHandler.java:19) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonDevLaunchHandler.lambda$makeService$7(CommonDevLaunchHandler.java:135) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?]
+[12Dec2026 04:57:03.651] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[12Dec2026 04:57:03.662] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[12Dec2026 04:57:03.663] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[12Dec2026 04:57:03.664] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[12Dec2026 04:57:03.665] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[12Dec2026 04:57:03.669] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[12Dec2026 04:57:03.669] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[12Dec2026 04:57:03.669] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[12Dec2026 04:57:03.670] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[12Dec2026 04:57:03.939] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[12Dec2026 04:57:04.066] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[12Dec2026 04:57:04.067] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[12Dec2026 04:57:04.068] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[12Dec2026 04:57:04.150] [Render thread/INFO] [net.minecraftforge.registries.GameData/REGISTRIES]: Injecting existing registry data into this CLIENT instance
+[12Dec2026 04:57:05.589] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 7 recipes
+[12Dec2026 04:57:05.716] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 1271 advancements
+[12Dec2026 04:57:06.143] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.20.1
+[12Dec2026 04:57:06.144] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[12Dec2026 04:57:06.443] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[12Dec2026 04:57:08.962] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[12Dec2026 04:57:08.962] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[12Dec2026 04:57:08.962] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[12Dec2026 04:57:08.963] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[12Dec2026 04:57:08.963] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[12Dec2026 04:57:08.963] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[12Dec2026 04:57:09.470] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 15%
+[12Dec2026 04:57:09.790] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[12Dec2026 04:57:09.806] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 3363 ms
+[12Dec2026 04:57:09.877] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 6, from 10
+[12Dec2026 04:57:09.880] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 5, from 0
+[12Dec2026 04:57:09.949] [Render thread/WARN] [io.netty.util.internal.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[12Dec2026 04:57:10.367] [Netty Local Client IO #0/INFO] [net.minecraftforge.network.NetworkHooks/]: Connected to a modded server.
+[12Dec2026 04:57:10.427] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:7bf5a578] logged in with entity id 1 at (-6.5, -60.0, 10.5)
+[12Dec2026 04:57:10.461] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev joined the game
+[12Dec2026 04:57:10.794] [Render thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST inicio pasos=87
+[12Dec2026 04:57:10.869] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 2 advancements
+[12Dec2026 04:57:19.793] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gamerule doDaylightCycle is now set to: false
+[12Dec2026 04:57:19.793] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gamerule doMobSpawning is now set to: false
+[12Dec2026 04:57:19.793] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gamerule doWeatherCycle is now set to: false
+[12Dec2026 04:57:19.793] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 6000
+[12Dec2026 04:57:19.793] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the weather to clear
+[12Dec2026 04:57:19.798] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Creative Mode
+[12Dec2026 04:57:19.806] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No items were found on player Dev
+[12Dec2026 04:57:19.815] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No entity was found
+[12Dec2026 04:57:21.867] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 32 block(s)
+[12Dec2026 04:57:21.872] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 0, -60, -6
+[12Dec2026 04:57:21.873] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 0, -59, -6
+[12Dec2026 04:57:21.873] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 1, -60, -6
+[12Dec2026 04:57:21.874] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 1, -59, -6
+[12Dec2026 04:57:21.875] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 1.000000, -60.000000, -1.500000
+[12Dec2026 04:57:24.392] [Render thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST foto 01_puertas_cerradas
+[12Dec2026 04:57:26.603] [Render thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST foto 02_puertas_abiertas
+[12Dec2026 04:57:26.988] [Server thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST ok: la puerta de al lado se abrió sola
+[12Dec2026 04:57:27.227] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 5 block(s)
+[12Dec2026 04:57:27.228] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 5 block(s)
+[12Dec2026 04:57:27.229] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 1.500000, -60.000000, -9.000000
+[12Dec2026 04:57:29.297] [Render thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST foto 03_trigo_maduro
+[12Dec2026 04:57:31.272] [Render thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST foto 04_trigo_cosechado
+[12Dec2026 04:57:31.716] [Server thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST ok: el trigo se cosechó y se volvió a plantar
+[12Dec2026 04:57:31.925] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 5 block(s)
+[12Dec2026 04:57:31.926] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 1.500000, -60.000000, -14.500000
+[12Dec2026 04:57:33.958] [Render thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST foto 05_losas_dobles
+[12Dec2026 04:57:36.052] [Render thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST foto 06_media_losa
+[12Dec2026 04:57:36.429] [Server thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST ok: quedó la mitad de abajo
+[12Dec2026 04:57:36.735] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Placed "minecraft:oak" at 9, -60, -9
+[12Dec2026 04:57:36.747] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 6.500000, -60.000000, -5.500000
+[12Dec2026 04:57:39.462] [Render thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST foto 07_arbol
+[12Dec2026 04:57:40.864] [Render thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST foto 08_hojas_cayendo
+[12Dec2026 04:57:47.457] [Render thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST foto 09_hojas_caidas
+[12Dec2026 04:57:47.830] [Server thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST ok: no quedaron hojas (0)
+[12Dec2026 04:57:48.071] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No items were found on player Dev
+[12Dec2026 04:57:48.078] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gave 4 [Armor Stand] to Dev
+[12Dec2026 04:57:48.079] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -4.500000, -60.000000, -2.000000
+[12Dec2026 04:57:51.133] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Removed 4 item(s) from player Dev
+[12Dec2026 04:57:53.084] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -4.000000, -60.000000, -1.000000
+[12Dec2026 04:57:54.808] [Render thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST foto 10_soportes_poses
+[12Dec2026 04:57:55.180] [Server thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST ok: los soportes se pusieron con brazos (4)
+[12Dec2026 04:57:55.181] [Server thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST ok: los soportes tienen poses distintas
+[12Dec2026 04:57:55.382] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 14.500000
+[12Dec2026 04:57:57.150] [Render thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST foto 11_sin_zoom
+[12Dec2026 04:57:59.265] [Render thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST foto 12_con_zoom
+[12Dec2026 04:58:02.219] [Render thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST foto 13_libro_explicado
+[12Dec2026 04:58:03.971] [Render thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST foto 14_espada_shift
+[12Dec2026 04:58:05.810] [Render thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST foto 15_caja_shulker
+[12Dec2026 04:58:06.666] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Survival Mode
+[12Dec2026 04:58:06.667] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No items were found on player Dev
+[12Dec2026 04:58:06.668] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gave 1 [Diamond Sword] to Dev
+[12Dec2026 04:58:06.669] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gave 3 [Golden Apple] to Dev
+[12Dec2026 04:58:06.673] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Iron Helmet]
+[12Dec2026 04:58:06.674] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 4.500000, -60.000000, 4.500000
+[12Dec2026 04:58:06.719] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 10 advancements
+[12Dec2026 04:58:07.884] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev was killed
+[12Dec2026 04:58:07.890] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed Dev
+[12Dec2026 04:58:07.903] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ☠ Your items are safe in your grave at 4, -60, 4
+[12Dec2026 04:58:07.913] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev was killed
+[12Dec2026 04:58:13.964] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Creative Mode
+[12Dec2026 04:58:13.965] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 4.500000, -60.000000, 1.800000
+[12Dec2026 04:58:16.660] [Render thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST foto 16_tumba
+[12Dec2026 04:58:16.972] [Server thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST ok: apareció la tumba donde murió
+[12Dec2026 04:58:19.314] [Render thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST foto 17_tumba_abierta
+[12Dec2026 04:58:19.626] [Server thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST ok: volvió la espada
+[12Dec2026 04:58:19.626] [Server thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST ok: el casco volvió a la cabeza
+[12Dec2026 04:58:19.626] [Server thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST ok: la tumba desapareció al abrirla
+[12Dec2026 04:58:19.988] [Render thread/INFO] [com.olvidado.Olvidado/]: AUTOTEST AUTOTEST_FIN fotos=17 ok=10 fallos=0
+[12Dec2026 04:58:22.539] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[12Dec2026 04:58:22.542] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[12Dec2026 04:58:22.543] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev left the game
+[12Dec2026 04:58:22.552] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Stopping singleplayer server as player logged out
+[12Dec2026 04:58:22.590] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[12Dec2026 04:58:22.592] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[12Dec2026 04:58:22.592] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[12Dec2026 04:58:23.231] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[12Dec2026 04:58:23.271] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[12Dec2026 04:58:23.274] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[12Dec2026 04:58:23.291] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[12Dec2026 04:58:23.291] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12Dec2026 04:58:23.291] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12Dec2026 04:58:23.291] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
