@@ -1,0 +1,15 @@
+71	minecraft:sounds/item/plant/crop5.ogg	0.450	1.100	0.50	-59.13	4.50	false	LINEAR	4.60	-58.70	3.60	92.8	16.0	hostile
+71	minecraft:sounds/block/amethyst/shimmer.ogg	0.140	1.400	0.50	-59.13	4.50	false	LINEAR	4.60	-58.70	3.60	92.8	16.0	hostile
+168	minecraft:sounds/item/bucket/empty_lava1.ogg	1.000	1.000	0.50	-59.13	4.50	false	LINEAR	4.60	-58.70	3.60	92.8	16.0	hostile
+168	minecraft:sounds/mob/allay/idle_without_item3.ogg	0.175	1.500	0.50	-59.13	4.50	false	LINEAR	4.60	-58.70	3.60	92.8	16.0	hostile
+234	minecraft:sounds/block/amethyst_cluster/place3.ogg	0.900	1.000	0.50	-59.00	4.50	false	LINEAR	4.60	-58.70	3.60	92.8	16.0	hostile
+312	minecraft:sounds/item/bucket/empty_lava2.ogg	1.000	1.000	0.50	-59.13	4.50	false	LINEAR	4.60	-58.70	3.60	92.8	16.0	hostile
+312	minecraft:sounds/mob/allay/idle_without_item2.ogg	0.175	1.500	0.50	-59.13	4.50	false	LINEAR	4.60	-58.70	3.60	92.8	16.0	hostile
+378	minecraft:sounds/block/amethyst_cluster/place3.ogg	0.900	1.200	0.50	-59.00	4.50	false	LINEAR	4.60	-58.70	3.60	92.8	16.0	hostile
+468	minecraft:sounds/item/bucket/empty_lava1.ogg	1.000	1.000	0.50	-59.13	4.50	false	LINEAR	4.60	-58.70	3.60	92.8	16.0	hostile
+468	minecraft:sounds/mob/allay/idle_without_item2.ogg	0.175	1.500	0.50	-59.13	4.50	false	LINEAR	4.60	-58.70	3.60	92.8	16.0	hostile
+523	minecraft:sounds/block/amethyst_cluster/place1.ogg	0.900	1.400	0.50	-59.00	4.50	false	LINEAR	4.60	-58.70	3.60	92.8	16.0	hostile
+523	spiritlings:sounds/k/confirmation_2.ogg	0.800	1.200	0.50	-59.00	4.50	false	LINEAR	4.60	-58.70	3.60	92.8	16.0	hostile
+648	spiritlings:sounds/k/impact_bell_heavy_1.ogg	0.960	1.500	0.50	-58.88	4.50	false	LINEAR	4.60	-58.70	3.60	92.8	24.0	hostile
+648	minecraft:sounds/block/amethyst/shimmer.ogg	0.200	1.200	0.50	-58.88	4.50	false	LINEAR	4.60	-58.70	3.60	92.8	16.0	hostile
+648	minecraft:sounds/random/click_stereo.ogg	0.250	1.800	0.00	0.00	0.00	true	NONE	4.60	-58.70	3.60	92.8	16.0	master
