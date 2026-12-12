@@ -205,14 +205,14 @@ public final class Comandos {
         galeria(s, false);
         ServerLevel l = s.getLevel();
         Vec3 c = s.getPosition();
-        double[] dx = {-2.3, -0.3, 2.6};
+        double[] dx = {2.5, 0.5, -2.4};  // de frente, el bebé queda a la izquierda y el adulto a la derecha
         for (int f = 0; f < Elemento.FORMAS; f++) {
             Espiritin ent = Plat.create(ModRegistry.ESPIRITIN.get(), l);
             if (ent == null) {
                 continue;
             }
             ent.setPos(c.x + dx[f], c.y + 0.35, c.z + 3.6 + f * 0.5);
-            float giro = 180 + (f == 0 ? -18 : f == 1 ? 24 : 32);
+            float giro = 180 + (f == 0 ? 16 : f == 1 ? -20 : -34);
             ent.setYRot(giro);
             ent.setYHeadRot(giro);
             ent.setYBodyRot(giro);

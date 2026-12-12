@@ -117,8 +117,9 @@ def f_ala_dragon(dedo, m0, m1, brilla=False):
 
 
 # ---------------------------------------------------------------------- agua
-def f_aleta(c, claro, rayo, n=5, a0=-68, a1=68, parejo=False):
-    """Aleta en abanico desde (0, 0.5), con la orilla en ondas y sus rayos."""
+def f_aleta(c, claro, rayo, n=5, a0=-68, a1=68, parejo=False, grueso=0.10):
+    """Aleta en abanico desde (0, 0.5): rayos gruesos que salen de la raíz y la tela entre ellos, con la orilla en ondas (cada
+    onda termina en la punta de un rayo)."""
     def fn(u, v):
         y = (v - 0.5) * 2
         r = math.hypot(u, y)
@@ -127,12 +128,16 @@ def f_aleta(c, claro, rayo, n=5, a0=-68, a1=68, parejo=False):
             return None
         t = (th - a0) / (a1 - a0)
         fr = (t * n) % 1.0
-        borde = 0.97 - (0.0 if parejo else 0.11) * (0.5 + 0.5 * math.cos(fr * 2 * math.pi))
+        borde = 0.97 - (0.0 if parejo else 0.12) * (0.5 + 0.5 * math.cos(fr * 2 * math.pi))
         if r >= borde:
             return None
-        if abs(fr - 0.5) < 0.11:
+        if abs(fr - 0.5) < grueso * (1.15 - 0.6 * r):
             return fijo(rayo)
-        return fijo(mix(c, claro, r ** 1.4))
+        # la tela: más clara hacia la orilla, con una franja suave a media aleta
+        g = r ** 1.3
+        if 0.52 < r / borde < 0.60:
+            g *= 0.75
+        return fijo(mix(c, claro, g))
     return fn
 
 

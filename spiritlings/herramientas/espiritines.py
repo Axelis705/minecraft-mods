@@ -88,6 +88,9 @@ GIRA = 1      # giro en y: la orilla de afuera de una pieza del lado +x se va ha
 OJO_BEBE = [".kkk.", "kwwkk", "kwkkk", "kkkkk", "kkiik", ".kkk."]
 OJO_JOVEN = ["ooooo", "kwwkk", "kwkkk", "kkkik", "kkiik", ".kkk."]
 OJO_ADULTO = ["ooo...", "kwjooo", "kijkik", "kiikik", ".kkkk."]  # el del lado -x; el otro va en espejo
+# el ojo visto de lado (la primera columna es la de adelante): así la cabeza no se ve «ciega» de perfil
+OJO_LADO_JOVEN = ["ooo", "kwk", "kkk", "kik", ".k."]
+OJO_LADO_ADULTO = ["oooo", "kwik", "kiik", ".kk."]
 # orejas (la del lado +x; la otra va en espejo): o = orilla, c = piel, d = por dentro, b = punta que brilla, v/n = hoja y nervio
 OREJA = {
     "fuego": ["..o..", ".oco.", ".odo.", "ocdco", "ocdco", "occco"],
@@ -383,14 +386,17 @@ def modelo(elemento, forma):
             return None
 
         e.redonda("cabeza", [-4, 8, -7.5], [8, 6.4, 6.5], sobre(piel(HY0, HY1), carita), r=0.8,
-                  g={"u": 0.5, "d": 0.3, "s": 0.45, "e": 0.45, "w": 0.45}, lados="udsew")
+                  g={"u": 0.5, "d": 0.3, "s": 0.45}, lados="uds")
+        for s, lado in lados:  # las mejillas empiezan detrás del ojo: así el ojo da la vuelta a la esquina
+            e.caja("cabeza", [lx(s, 4.0, 0.45), 8.8, -5.3], [0.45, 4.8, 3.5], piel(HY0, HY1))
         e.caja("cabeza", [-2.25, 8.5, -9.6], [4.5, 2.5, 2.1], hocico(8.5, 11.0, narices=False))
         e.caja("cabeza", [-0.75, 10.5, -9.95], [1.5, 0.7, 0.6], lambda p: fijo(NEGRO))  # la nariz
         e.bone("mandibula", [0, 8.7, -7.5], "cabeza")
         e.caja("mandibula", [-1.9, 7.8, -9.3], [3.8, 0.8, 2.2], quijada)
         for s, lado in lados:
-            e.bone(f"ojo_{lado}", [2.25 * s, 12.4, -7.55], "cabeza")
-            e.lamina(f"ojo_{lado}", [lx(s, 1.0, 2.5), 10.9, -7.6], [2.5, 3, 0], arte(OJO_JOVEN, col_ojo), caras=("north",))
+            e.bone(f"ojo_{lado}", [2.65 * s, 12.4, -7.55], "cabeza")
+            e.lamina(f"ojo_{lado}", [lx(s, 1.5, 2.5), 10.9, -7.6], [2.5, 3, 0], arte(OJO_JOVEN, col_ojo), caras=("north",))
+            e.lamina(f"ojo_{lado}", [4.06 * s, 10.9, -7.5], [0, 2.5, 1.5], arte(OJO_LADO_JOVEN, col_ojo), caras=("east" if s > 0 else "west",))
             e.bone(f"brazo_{lado}", [3.0 * s, 4.6, -1.6], "cuerpo")
             e.caja(f"brazo_{lado}", [lx(s, 2.2, 2.2), 2.0, -2.9], [2.2, 2.8, 2.6], pata(0.4, 5.0))
             e.caja(f"brazo_{lado}", [lx(s, 2.1, 2.5), 0.4, -3.6], [2.5, 1.7, 3.3], pata(0.4, 5.0, dedos=True))
@@ -436,7 +442,9 @@ def modelo(elemento, forma):
             return None
 
         e.redonda("cabeza", [-4, 13.6, -11.6], [8, 5.8, 7.4], sobre(piel(HY0, HY1), carita), r=0.8,
-                  g={"u": 0.5, "d": 0.3, "s": 0.45, "e": 0.45, "w": 0.45}, lados="udsew")
+                  g={"u": 0.5, "d": 0.3, "s": 0.45}, lados="uds")
+        for s, lado in lados:
+            e.caja("cabeza", [lx(s, 4.0, 0.45), 14.4, -9.3], [0.45, 4.2, 4.3], piel(HY0, HY1))
         e.caja("cabeza", [-2.75, 13.7, -15.6], [5.5, 3.3, 4.1], hocico(13.7, 17.0, narices=False))
         e.caja("cabeza", [-1.75, 16.9, -15.2], [3.5, 0.7, 3.7], piel(HY0, HY1), caras=("up", "north", "east", "west"))
         e.bone("mandibula", [0, 13.9, -11.5], "cabeza")
@@ -449,7 +457,11 @@ def modelo(elemento, forma):
             e.caja("cabeza", [lx(s, 1.2, 1.0), 16.6, -15.95], [1.0, 0.9, 0.8], lambda p: NEGRO if p.cara == "north" and p.iy == 0 else mix(cuerpo_c, oscuro, 0.3))
             e.caja("cabeza", [lx(s, 1.7, 0.6), 12.9, -15.45], [0.6, 0.9, 0.6], marfil)  # colmillos
             e.bone(f"ojo_{lado}", [2.4 * s, 17.2, -11.65], "cabeza")
-            e.lamina(f"ojo_{lado}", [lx(s, 0.9, 3.0), 16.0, -11.7], [3.0, 2.5, 0], arte(OJO_ADULTO, col_ojo, espejo=s > 0), caras=("north",))
+            e.lamina(f"ojo_{lado}", [lx(s, 1.0, 3.0), 16.0, -11.7], [3.0, 2.5, 0], arte(OJO_ADULTO, col_ojo, espejo=s > 0), caras=("north",))
+            e.lamina(f"ojo_{lado}", [4.06 * s, 16.5, -11.6], [0, 2.0, 2.0], arte(OJO_LADO_ADULTO, col_ojo), caras=("east" if s > 0 else "west",))
+            # una púa en cada quijada, hacia atrás y hacia afuera
+            e.caja("cabeza", [lx(s, 4.1, 1.0), 14.0, -6.8], [1.0, 1.0, 2.8], cuerno(mix(cuerpo_c, oscuro, 0.5), (250, 244, 226)),
+                   rotation=[0, GIRA * 24 * s, 0], pivot=[4.2 * s, 14.5, -6.8])
             e.bone(f"brazo_{lado}", [4.4 * s, 6.8, -2], "cuerpo")
             e.redonda(f"brazo_{lado}", [lx(s, 3.6, 3.2), 4.4, -3.8], [3.2, 4.0, 3.6], pata(0.0, 9.0), r=0.6, g=0.4, lados="e" if s > 0 else "w")
             e.caja(f"brazo_{lado}", [lx(s, 3.9, 2.6), 1.4, -3.4], [2.6, 3.2, 2.6], pata(0.0, 8.0))
@@ -593,7 +605,8 @@ def modelo(elemento, forma):
         elif joven:
             alas("ala_{}", (hx, hy - 0.6, hz), 4.8, 4.8, f_aleta(acento, brillo, linea, n=4), ancla=0.5, sube=10)
         else:
-            alas("vuelo_{}", (vx, vy, vz), 15, 12.5, f_aleta(acento, brillo, linea, n=6, a0=-58, a1=70), ancla=0.5, sube=14)
+            # alas de dragón marino: brazo y dedos con la tela entre ellos
+            alas("vuelo_{}", (vx, vy, vz), 16.5, 12.5, f_ala_dragon(mix(linea, oscuro, 0.3), mix(acento, cuerpo_c, 0.35), brillo, brilla=True), ancla=0.66, sube=8)
             alas("ala_{}", (hx, hy - 1.2, hz), 4.8, 4.2, f_aleta(acento, brillo, linea, n=4), ancla=0.5, sube=-25)
     elif elemento == "tierra":
         verde, verde2, nervio = acento, (158, 224, 114), mix(acento, oscuro, 0.55)
@@ -777,7 +790,7 @@ def modelo(elemento, forma):
     geo = os.path.join(A, "geo", nombre + ".geo.json")
     g, tam = e.build(geo, os.path.join(A, "textures", "entity", nombre + ".png"))
     # Lo que resplandece va en "axelis_luz": sólido y con su color de día, y con luz propia de noche.
-    fuerza = 0.6 if elemento in ("fuego", "luz") else 0.3 if elemento == "sombra" else 0.4
+    fuerza = 0.6 if elemento == "fuego" else 0.3 if elemento == "sombra" else 0.4
     luces = [b for b in LUCES if not (elemento in ("tierra", "aire") and b.startswith("lomo"))]
     if elemento == "agua":
         luces += ["oreja_r", "oreja_l"]
