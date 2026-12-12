@@ -28,6 +28,15 @@ final class AutoTest {
         LocalDate hoy = LocalDate.now();
         paso("preparar", 2500, () -> {
             Fotos.reglas();
+            // sin ticks al azar: si no, algunos calendarios de la pared se pasan solos al mes de hoy (así funcionan) y la foto
+            // de los doce meses sale con meses repetidos
+            srv((l, p) -> {
+                //#if MC >= 26.3
+                //$$ l.getGameRules().set(net.minecraft.world.level.gamerules.GameRules.RANDOM_TICK_SPEED, 0, l.getServer());
+                //#else
+                l.getGameRules().getRule(net.minecraft.world.level.GameRules.RULE_RANDOMTICKING).set(0, l.getServer());
+                //#endif
+            });
             cmd("gamerule doDaylightCycle false");
             cmd("gamerule doMobSpawning false");
             cmd("time set 6000");

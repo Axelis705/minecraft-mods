@@ -167,13 +167,13 @@ final class AutoTest {
             rayasCorazon = Dibujo.cuantas(l, ZONA_CORAZON);
             check(rayasCorazon >= 20, "el corazón quedó dibujado (" + rayasCorazon + " rayas)");
         }));
-        // desde arriba (parado en un vidrio fuera de la foto): el corazón completo
+        // desde arriba y de cerca (parado en una barrera, que no se ve): el corazón completo
         fotoSinHud("07_corazon", 1200, () -> {
-            cmd("setblock 6 " + (Y + 1) + " 2 glass");
-            cmd("tp @p 6.5 " + (Y + 2) + " 2.6 180 45");
+            cmd("setblock 6 " + Y + " 1 barrier");
+            cmd("tp @p 6.5 " + (Y + 1) + " 1.6 180 45");
         });
         paso("bajar", 300, () -> {
-            cmd("setblock 6 " + (Y + 1) + " 2 air");
+            cmd("setblock 6 " + Y + " 1 air");
             cmd("tp @p -5.5 " + Y + " 1.5 180 50");
         });
         // dibujar de verdad: palo en la mano, clic derecho apretado y la mirada moviéndose (una carita feliz)
@@ -202,12 +202,12 @@ final class AutoTest {
         }));
         // desde arriba, con el palo en la mano
         foto("08_dibujo_palo", 900, () -> {
-            cmd("setblock -6 " + (Y + 1) + " 2 glass");
-            cmd("tp @p -5.5 " + (Y + 2) + " 2.6 180 46");
+            cmd("setblock -6 " + Y + " 1 barrier");
+            cmd("tp @p -5.5 " + (Y + 1) + " 1.4 180 49");
         });
         // pisarlo lo borra
         paso("caminar encima", 200, () -> {
-            cmd("setblock -6 " + (Y + 1) + " 2 air");
+            cmd("setblock -6 " + Y + " 1 air");
             cmd("item replace entity @p weapon.mainhand with minecraft:air");
             cmd("tp @p -5.5 " + Y + " -2.5 0 30");
         });
@@ -218,8 +218,8 @@ final class AutoTest {
             check(quedan < rayas, "las pisadas borraron parte del dibujo (" + rayas + " -> " + quedan + ")");
         }));
         fotoSinHud("09_pisadas", 900, () -> {
-            cmd("setblock -6 " + (Y + 1) + " 2 glass");
-            cmd("tp @p -5.5 " + (Y + 2) + " 2.6 180 46");
+            cmd("setblock -6 " + Y + " 1 barrier");
+            cmd("tp @p -5.5 " + (Y + 1) + " 1.4 180 49");
         });
         // el agua se lo lleva (dentro de un bordito de arena para que no llegue al castillo)
         paso("bordo", 400, () -> {
@@ -228,16 +228,16 @@ final class AutoTest {
             cmd("fill 4 " + Y + " -4 4 " + Y + " 1 sand");
             cmd("fill 9 " + Y + " -4 9 " + Y + " 1 sand");
         });
-        paso("ola", 500, () -> {
-            cmd("setblock -6 " + (Y + 1) + " 2 air");
-            cmd("setblock 6 " + (Y + 1) + " 2 glass");
-            cmd("tp @p 6.5 " + (Y + 2) + " 2.6 180 45");
-            cmd("setblock 6 " + Y + " -1 water");
+        paso("ola lista", 700, () -> {
+            cmd("setblock -6 " + Y + " 1 air");
+            cmd("setblock 6 " + Y + " 2 barrier");
+            cmd("tp @p 6.5 " + (Y + 1) + " 2.6 180 40");
         });
-        // el agua entrando y borrando el corazón (a medio camino)
-        fotoSinHud("10_ola", 350, () -> {
+        // la ola entra del lado del mar y empieza a borrar el corazón
+        paso("ola", 420, () -> cmd("setblock 6 " + Y + " -3 water"));
+        fotoSinHud("10_ola", 0, () -> {
         });
-        paso("que termine la ola", 1800, () -> cmd("setblock 6 " + (Y + 1) + " 2 air"));
+        paso("que termine la ola", 1800, () -> cmd("setblock 6 " + Y + " 2 air"));
         paso("contar ola", 300, () -> srv((l, p) -> {
             int quedan = Dibujo.cuantas(l, ZONA_CORAZON);
             check(quedan < rayasCorazon, "el agua borró parte del corazón (" + rayasCorazon + " -> " + quedan + ")");
