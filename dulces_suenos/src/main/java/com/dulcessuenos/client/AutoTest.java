@@ -89,11 +89,11 @@ final class AutoTest {
             cmd("setblock 2 " + Y + " 3 lantern");
             cmd("summon villager 0.5 " + Y + " 2.3 {NoAI:1b,Rotation:[0f,0f]}");
         });
-        // (la cámara de tres cuartos: de frente, el vaho del bostezo le tapaba la cara al aldeano)
+        // (la cámara casi de lado: de frente o de tres cuartos, el vaho del bostezo le tapaba la cara al aldeano)
         paso("bostezar", 300, () -> {
             Bostezo.siempreContagia = true;
             bostezosAntes = Bostezo.cuenta;
-            cmd("tp @p 2.6 " + Y + " 4.6 137.6 3");
+            cmd("tp @p 3.3 " + Y + " 3.3 110 3");
             cmd("execute as @p at @p run dulces_suenos bostezar");
         });
         hasta("se le pega al aldeano", 8000, () -> Bostezo.cuenta >= bostezosAntes + 2);
