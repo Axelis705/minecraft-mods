@@ -1,8 +1,14 @@
 package com.sesientereal.client;
 
+import com.mojang.authlib.GameProfile;
 import com.sesientereal.Eco;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.RemotePlayer;
+import net.minecraft.world.entity.Entity;
+
+import java.nio.charset.StandardCharsets;
+import java.util.UUID;
 
 import static com.sesientereal.client.Fotos.check;
 import static com.sesientereal.client.Fotos.cmd;
@@ -22,6 +28,37 @@ final class AutoTest {
 
     private static void camara(CameraType t) {
         Minecraft.getInstance().options.setCameraType(t);
+    }
+
+    /** Número del "amigo" de la foto del aliento (negativo: el servidor nunca da esos números). */
+    private static final int AMIGO = -4242;
+
+    /**
+     * Un amigo (otro jugador, que solo existe en este juego, para la foto): parado en la nieve mirando hacia {@code yaw}. Así se ve
+     * desde un lado cómo le sale el aliento, como se vería con amigos de verdad.
+     */
+    private static void amigo(double x, double y, double z, float yaw) {
+        Minecraft mc = Minecraft.getInstance();
+        RemotePlayer a = new RemotePlayer(mc.level, new GameProfile(
+                UUID.nameUUIDFromBytes("se_siente_real_amigo".getBytes(StandardCharsets.UTF_8)), "Amigo"));
+        a.setId(AMIGO);
+        a.moveTo(x, y, z, yaw, 0F);
+        a.setYHeadRot(yaw);
+        a.yHeadRotO = yaw;
+        a.yBodyRot = yaw;
+        a.yBodyRotO = yaw;
+        //#if MC >= 26.1
+        //$$ mc.level.addEntity(a);
+        //#else
+        mc.level.addPlayer(AMIGO, a);
+        //#endif
+    }
+
+    private static void sinAmigo() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level != null && mc.level.getEntity(AMIGO) != null) {
+            mc.level.removeEntity(AMIGO, Entity.RemovalReason.DISCARDED);
+        }
     }
 
     static void pasos() {
@@ -94,16 +131,19 @@ final class AutoTest {
         });
         paso("parar", 500, () -> mc.options.keyUp.setDown(false));
         paso("revisar sacudir", 200, () -> check(Nieve.de(mc.player.getUUID()) < antes, "al caminar se sacudió la nieve"));
-        // el aliento en el frío
-        fotoSinHud("10_aliento", 1500, () -> {
+        // el aliento en el frío: el de un amigo, visto de lado (el tuyo, en primera persona, es el vaho de abajo de la foto 08)
+        paso("amigo", 600, () -> {
+            camara(CameraType.FIRST_PERSON);
+            Nieve.poner(mc.player.getUUID(), 0F);
+            amigo(0.5, Y + 0.125, 1.0, -90F);
             Aliento.siempre = true;
-            Nieve.poner(mc.player.getUUID(), 0.5F);
-            cmd("tp @p 0.5 " + Y + " 2.5 180 0");
-            camara(CameraType.THIRD_PERSON_FRONT);
+            cmd("tp @p 2.0 " + Y + " 3.8 152 3");
+        });
+        fotoSinHud("10_aliento", 1200, () -> {
         });
         paso("sin aliento", 300, () -> {
             Aliento.siempre = false;
-            camara(CameraType.FIRST_PERSON);
+            sinAmigo();
             cmd("weather clear");
         });
         // el eco en una cueva grande (caja de piedra cerrada, con luz)

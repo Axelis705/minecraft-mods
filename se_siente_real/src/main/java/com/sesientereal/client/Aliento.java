@@ -21,7 +21,7 @@ public final class Aliento {
     static final ResourceLocation VAHO = Ids.rl(SeSienteReal.MODID, "textures/misc/vaho.png");
     /** Cuánto dura el vaho propio en la pantalla (ms). */
     private static final long DURA = 1600;
-    /** Para la prueba con fotos: echar vaho todo el tiempo. */
+    /** Para la prueba con fotos: que los demás echen vaho todo el tiempo (el tuyo en primera persona, solo con {@link #soplar()}). */
     static boolean siempre;
     private static int ticks;
     private static long vahoDesde;
@@ -46,7 +46,7 @@ public final class Aliento {
                 continue;
             }
             if (p == mc.player && mc.options.getCameraType().isFirstPerson()) {
-                if (siempre ? fase % 35 == 0 : fase == 0) {
+                if (!siempre && fase == 0) {
                     vahoDesde = System.currentTimeMillis();
                 }
                 continue;
