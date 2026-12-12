@@ -75,7 +75,8 @@ final class AutoTest {
             final double[] q = puntos[i];
             paso(nombre + " " + i, 110, () -> apuntar(q[0], q[1]));
         }
-        paso(nombre + " soltar", 250, () -> mc.options.keyUse.setDown(false));
+        // (el trazo sigue vivo 6 ticks después de soltar: si se apoya antes, se une con una raya al trazo anterior)
+        paso(nombre + " soltar", 500, () -> mc.options.keyUse.setDown(false));
     }
 
     private static void muralla(ServerLevel l, ServerPlayer p, int x, int z) {

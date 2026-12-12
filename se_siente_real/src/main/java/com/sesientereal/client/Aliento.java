@@ -41,7 +41,8 @@ public final class Aliento {
                 continue;
             }
             int fase = (ticks + Math.abs(p.getId() * 37)) % 70;
-            if (!(siempre ? fase % 10 < 5 : fase < 6) || !Clima.frio(l, BlockPos.containing(p.getEyePosition()))) {
+            // (pocas y un poco delante de la boca: muchas juntas le tapaban la cara)
+            if (!(siempre ? fase % 10 < 2 : fase < 3) || !Clima.frio(l, BlockPos.containing(p.getEyePosition()))) {
                 continue;
             }
             if (p == mc.player && mc.options.getCameraType().isFirstPerson()) {
@@ -51,8 +52,8 @@ public final class Aliento {
                 continue;
             }
             Vec3 mira = p.getLookAngle();
-            Vec3 boca = p.getEyePosition().add(mira.scale(0.32)).add(0, -0.13, 0);
-            l.addParticle(ParticleTypes.POOF, boca.x, boca.y, boca.z, mira.x * 0.03, 0.008, mira.z * 0.03);
+            Vec3 boca = p.getEyePosition().add(mira.scale(0.42)).add(0, -0.17, 0);
+            l.addParticle(ParticleTypes.POOF, boca.x, boca.y, boca.z, mira.x * 0.045, 0.006, mira.z * 0.045);
         }
     }
 
