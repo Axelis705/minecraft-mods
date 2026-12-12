@@ -191,20 +191,18 @@ public final class Pruebas {
         var cerdo = Plat.create(Plat.tipo("minecraft:pig"), level);
         cerdo.moveTo(c.getX() + 0.1, c.getY() + 1, c.getZ() + 0.5, 0, 0);
         level.addFreshEntity(cerdo);
-        if (cerdo instanceof net.minecraft.world.entity.Mob m) {
-            m.setNoAi(true);
-        }
-        // (sin IA no cae ni pisa solo: se le dice que está en el suelo y se mueve a mano)
-        for (int k = 1; k <= 8; k++) {
+        // (un cerdo de verdad, que cae al piso solo; se le va moviendo a mano por encima de la raya)
+        for (int k = 1; k <= 12; k++) {
             int kk = k;
             Tareas.en(4 + k * 2, () -> {
-                cerdo.moveTo(c.getX() + 0.1 + kk * 0.1, c.getY() + 1, c.getZ() + 0.5, 0, 0);
-                cerdo.setOnGround(true);
+                cerdo.moveTo(c.getX() + 0.1 + kk * 0.07, c.getY() + 1, c.getZ() + 0.5, 0, 0);
+                cerdo.setDeltaMovement(0, -0.1, 0);
             });
         }
-        Tareas.en(30, () -> {
+        Tareas.en(32, () -> {
             int despues = Dibujo.cuantos(level, c);
-            si(antesPaso > 10 && despues < antesPaso, "dibujo_pisadas", "antes=" + antesPaso + " despues=" + despues);
+            si(antesPaso > 10 && despues < antesPaso, "dibujo_pisadas", "antes=" + antesPaso + " despues=" + despues + " pisados="
+                    + com.diadeplaya.bloque.DibujoBE.pisados + " suelo=" + cerdo.onGround() + " y=" + cerdo.getY());
             cerdo.discard();
             // el agua encima la borra (vuelve a ser arena)
             level.setBlock(a.above(), Blocks.WATER.defaultBlockState(), 3);
