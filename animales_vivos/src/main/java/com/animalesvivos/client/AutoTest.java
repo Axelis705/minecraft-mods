@@ -105,7 +105,9 @@ final class AutoTest {
         });
         // la gallina enojada por el huevo
         paso("gallina", 1200, () -> {
-            cmd("kill @e[type=chicken]");
+            // (quitados sin /kill: al morir dejan nubecitas blancas que salían de fondo en la foto)
+            srv((l, p) -> l.getEntitiesOfClass(Mob.class, new AABB(-30, Y - 2, -30, 30, Y + 8, 30), m -> m.getType() == Tipos.CHICKEN)
+                    .forEach(net.minecraft.world.entity.Entity::discard));
             cmd("tp @p 8.5 " + Y + " 0.5 90 15");
             srv((l, p) -> picotazos = Gallinas.picotazosTotal);
         });
@@ -117,7 +119,7 @@ final class AutoTest {
         // cuando viene hacia ti, enojada (con su nubecita encima) y en tu mano el huevo que recogiste; la foto, antes del primer picotazo
         // (corre rápido: en lo que se toma la foto se acerca más de un bloque)
         hasta("gallina viene", 9000, () -> !mc.level.getEntitiesOfClass(Mob.class, mc.player.getBoundingBox().inflate(6),
-                m -> m.getType() == Tipos.CHICKEN && !m.isBaby() && m.distanceTo(mc.player) <= 4.0F).isEmpty());
+                m -> m.getType() == Tipos.CHICKEN && !m.isBaby() && m.distanceTo(mc.player) <= 3.6F).isEmpty());
         foto("04_gallina_enojada", 0, () -> {
             for (Mob g : mc.level.getEntitiesOfClass(Mob.class, mc.player.getBoundingBox().inflate(5), m -> m.getType() == Tipos.CHICKEN)) {
                 mirarHacia(g, 0.5); // (sigue acercándose mientras se toma: así queda en medio, con su nubecita arriba)
