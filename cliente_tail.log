@@ -1,0 +1,400 @@
+[11:45:40] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -1.800000
+[11:45:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_10_galeria_dia
+[11:45:44] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 18000
+[11:45:47] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_11_galeria_noche
+[11:45:48] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to -1.400000, -60.000000, 1.600000
+[11:45:49] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_12_galeria_cerca
+[11:45:50] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 6000
+[11:45:51] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.600000, -60.000000, 0.200000
+[11:45:52] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_13_edades_fuego
+[11:45:52] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.600000, -60.000000, 0.200000
+[11:45:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_13_edades_agua
+[11:45:54] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.600000, -60.000000, 0.200000
+[11:45:55] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_13_edades_tierra
+[11:45:56] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.600000, -60.000000, 0.200000
+[11:45:57] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_13_edades_aire
+[11:45:58] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.600000, -60.000000, 0.200000
+[11:45:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_13_edades_luz
+[11:45:59] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.600000, -60.000000, 0.200000
+[11:46:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_13_edades_sombra
+[11:46:01] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 6000
+[11:46:02] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at 18, -60, 6
+[11:46:02] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Spirit Pot]
+[11:46:02] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 6.500000, -60.000000, 3.400000
+[11:46:04] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la maceta se pone con un clic y está vacía
+[11:46:04] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Spirit Seed]
+[11:46:05] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 4 advancements
+[11:46:06] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la semilla queda plantada y pide que la rieguen (etapa 1)
+[11:46:06] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se apunta el logro de plantar
+[11:46:06] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_14_maceta_plantada
+[11:46:06] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [Hot Stuff]
+[11:46:06] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Lava Bucket]
+[11:46:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Hot Stuff]
+[11:46:06] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 11 advancements
+[11:46:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: lo primero que le doy (lava) decide que será de fuego, y deja de tener sed (fuego)
+[11:46:09] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_15_maceta_regada
+[11:46:47] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la maceta crece sola con el tiempo
+[11:46:47] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al crecer vuelve a tener sed
+[11:46:48] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_16_maceta_capullo
+[11:46:48] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Water Bucket]
+[11:46:48] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 12 advancements
+[11:46:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: con lo que no es suyo (agua) no se riega
+[11:46:50] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Magma Cream]
+[11:46:50] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 13 advancements
+[11:46:51] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: otra cosa de fuego (crema de magma) también la riega
+[11:46:51] [Server thread/INFO] [co.sp.Spiritlings/]: SP_MACETA etapa=3 elemento=fuego sed=true
+[11:46:52] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: segunda etapa: capullo grande con sed
+[11:46:52] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Coal]
+[11:46:52] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 15 advancements
+[11:46:53] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_17_maceta_grande
+[11:46:54] [Server thread/INFO] [co.sp.Spiritlings/]: SP_MACETA etapa=4 elemento=fuego sed=false
+[11:46:55] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: tercera etapa: lista para nacer (etapa 4)
+[11:46:55] [Server thread/INFO] [minecraft/MinecraftServer]: Removed 1 item(s) from player Dev
+[11:46:55] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_18_maceta_lista
+[11:46:56] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 11.500000, -60.000000, 2.200000
+[11:46:57] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_19_macetas_seis
+[11:46:59] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 6.500000, -60.000000, 3.400000
+[11:47:00] [Server thread/INFO] [co.sp.Spiritlings/]: SP_NACE Dev fuego
+[11:47:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] · Sneak and right click it: empty hand to pet it; holding an item, it carries it for you.
+[11:47:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] · Spirit treats grow its bond. At level 10 it evolves.
+[11:47:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] · With a spirit lantern, those not following you have a home. There is more to discover...
+[11:47:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] · Name it: type /spiritlings nombre and the name you want (or use a name tag).
+[11:47:00] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 21 advancements
+[11:47:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_20_nace_fuego
+[11:47:02] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: nace el de fuego al tocar su maceta lista
+[11:47:02] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el recién nacido queda de compañero (fuego)
+[11:47:02] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: y la maceta queda vacía para otra semilla
+[11:47:03] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 8.500000, -60.000000, 3.400000
+[11:47:04] [Server thread/INFO] [co.sp.Spiritlings/]: SP_NACE Dev agua
+[11:47:06] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_21_nace_agua
+[11:47:06] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: nace el de agua al tocar su maceta lista
+[11:47:06] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el recién nacido queda de compañero (agua)
+[11:47:06] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: y la maceta queda vacía para otra semilla
+[11:47:08] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 10.500000, -60.000000, 3.400000
+[11:47:09] [Server thread/INFO] [co.sp.Spiritlings/]: SP_NACE Dev tierra
+[11:47:11] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_22_nace_tierra
+[11:47:11] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: nace el de tierra al tocar su maceta lista
+[11:47:11] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el recién nacido queda de compañero (tierra)
+[11:47:11] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: y la maceta queda vacía para otra semilla
+[11:47:13] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 12.500000, -60.000000, 3.400000
+[11:47:14] [Server thread/INFO] [co.sp.Spiritlings/]: SP_NACE Dev aire
+[11:47:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_23_nace_aire
+[11:47:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: nace el de aire al tocar su maceta lista
+[11:47:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el recién nacido queda de compañero (aire)
+[11:47:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: y la maceta queda vacía para otra semilla
+[11:47:17] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 14.500000, -60.000000, 3.400000
+[11:47:18] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has completed the challenge [The Five Elements]
+[11:47:18] [Server thread/INFO] [co.sp.Spiritlings/]: SP_NACE Dev luz
+[11:47:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has completed the challenge [The Five Elements]
+[11:47:18] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 21 advancements
+[11:47:20] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_24_nace_luz
+[11:47:20] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: nace el de luz al tocar su maceta lista
+[11:47:20] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el recién nacido queda de compañero (luz)
+[11:47:20] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: y la maceta queda vacía para otra semilla
+[11:47:22] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 16.500000, -60.000000, 3.400000
+[11:47:23] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has completed the challenge [The Sixth]
+[11:47:23] [Server thread/INFO] [co.sp.Spiritlings/]: SP_NACE Dev sombra
+[11:47:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has completed the challenge [The Sixth]
+[11:47:23] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 22 advancements
+[11:47:25] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_25_nace_sombra
+[11:47:25] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: nace el de sombra al tocar su maceta lista
+[11:47:25] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el recién nacido queda de compañero (sombra)
+[11:47:25] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: y la maceta queda vacía para otra semilla
+[11:47:27] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 6.500000, -60.000000, 3.400000
+[11:47:29] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: no nace dos veces el mismo elemento
+[11:47:29] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Spirit Seed]
+[11:47:29] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 18.500000, -60.000000, 2.800000
+[11:47:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la semilla fuera de una maceta no hace nacer nada
+[11:47:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se apuntan los logros de reunirlos
+[11:47:30] [Server thread/INFO] [minecraft/MinecraftServer]: Removed 1 item(s) from player Dev
+[11:47:30] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at 6, -60, 6
+[11:47:30] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at 8, -60, 6
+[11:47:30] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at 10, -60, 6
+[11:47:30] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at 12, -60, 6
+[11:47:30] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at 14, -60, 6
+[11:47:30] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at 16, -60, 6
+[11:47:30] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at 18, -60, 6
+[11:47:30] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -6.500000
+[11:47:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_30_companero_primera
+[11:47:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_31_companero_tercera
+[11:47:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_32_companero_frente
+[11:47:39] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -6.250000
+[11:47:40] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -6.000000
+[11:47:40] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -5.750000
+[11:47:40] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -5.500000
+[11:47:40] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -5.250000
+[11:47:41] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -5.000000
+[11:47:41] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -4.750000
+[11:47:41] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -4.500000
+[11:47:41] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -4.250000
+[11:47:41] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -4.000000
+[11:47:42] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -3.750000
+[11:47:42] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -3.500000
+[11:47:42] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -3.250000
+[11:47:42] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -3.000000
+[11:47:43] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -2.750000
+[11:47:43] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -2.500000
+[11:47:43] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -2.250000
+[11:47:43] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -2.000000
+[11:47:44] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -1.750000
+[11:47:44] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -1.500000
+[11:47:44] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -1.250000
+[11:47:44] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -1.000000
+[11:47:44] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -0.750000
+[11:47:45] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -0.500000
+[11:47:45] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -0.250000
+[11:47:45] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 0.000000
+[11:47:45] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 0.250000
+[11:47:46] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 0.500000
+[11:47:46] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 0.750000
+[11:47:46] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 1.000000
+[11:47:46] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 1.250000
+[11:47:46] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 1.500000
+[11:47:47] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 1.750000
+[11:47:47] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 2.000000
+[11:47:47] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 2.250000
+[11:47:47] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 2.500000
+[11:47:48] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 2.750000
+[11:47:48] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 3.000000
+[11:47:48] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 3.250000
+[11:47:48] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 3.500000
+[11:47:49] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 3.750000
+[11:47:49] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 4.000000
+[11:47:49] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 4.250000
+[11:47:49] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 4.500000
+[11:47:49] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, 4.750000
+[11:47:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: mientras camino sigue al hombro (0)
+[11:47:50] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -6.500000
+[11:47:58] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 22 advancements
+[11:47:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: si me quedo quieto se me sube a la cabeza (1)
+[11:48:00] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_33_en_la_cabeza
+[11:48:00] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Creeper
+[11:48:02] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: con un creeper cerca se esconde detrás de mí (2)
+[11:48:02] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_34_asustado
+[11:48:03] [Server thread/INFO] [minecraft/MinecraftServer]: Killed Creeper
+[11:48:03] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at 2, -60, -5
+[11:48:06] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: con música baila (3)
+[11:48:07] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_35_baila
+[11:48:07] [Server thread/INFO] [minecraft/MinecraftServer]: Changed the block at 2, -60, -5
+[11:48:07] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 19 entities
+[11:48:07] [Server thread/INFO] [minecraft/MinecraftServer]: Set the weather to rain
+[11:48:12] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_35b_lluvia
+[11:48:12] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: bajo la lluvia, Brasa de cría se resguarda detrás de mí (2)
+[11:48:12] [Server thread/INFO] [minecraft/MinecraftServer]: Set the weather to clear
+[11:48:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se le pone nombre con el comando
+[11:48:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el compañero no estorba para poner bloques donde flota
+[11:48:15] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Spirit Treat]
+[11:48:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: le hago clic con la golosina
+[11:48:16] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 23 advancements
+[11:48:18] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: con un clic de verdad se come la golosina y sube su lazo (1 → 26)
+[11:48:18] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Poppy]
+[11:48:18] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 24 advancements
+[11:48:19] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 24 advancements
+[11:48:21] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_36_lleva_una_flor
+[11:48:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: toma en su manita lo que le doy
+[11:48:22] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Diamond Sword]
+[11:48:23] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_37_lleva_una_espada
+[11:48:27] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_38_lleva_de_lejos
+[11:48:27] [Server thread/INFO] [minecraft/MinecraftServer]: Removed 2 item(s) from player Dev
+[11:48:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: con la mano vacía me devuelve lo que llevaba
+[11:48:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se abre la ventana de los espiritines
+[11:48:31] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_40_ventana
+[11:48:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_41_ventana_otro
+[11:48:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas caben en la ventana
+[11:48:34] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 18000
+[11:48:34] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -6.500000
+[11:48:34] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Raw Beef
+[11:48:35] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[11:48:35] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:35] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:35] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:35] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:35] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -6.500000
+[11:48:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_50_truco_fuego
+[11:48:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de fuego se hace
+[11:48:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de fuego toca a los zombis (4)
+[11:48:39] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [Monster Hunter]
+[11:48:39] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 4 entities
+[11:48:39] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:39] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:39] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:39] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:39] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -6.500000
+[11:48:39] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Monster Hunter]
+[11:48:39] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 55 advancements
+[11:48:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_51_truco_agua
+[11:48:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de agua se hace
+[11:48:44] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 4 entities
+[11:48:44] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:44] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:44] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:44] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:44] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -6.500000
+[11:48:46] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_52_truco_tierra
+[11:48:46] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de tierra se hace
+[11:48:46] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de tierra toca a los zombis (4)
+[11:48:48] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 4 entities
+[11:48:48] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:48] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:48] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:48] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:48] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -6.500000
+[11:48:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_53_truco_aire
+[11:48:51] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de aire se hace
+[11:48:51] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de aire toca a los zombis (4)
+[11:48:51] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -6.500000
+[11:48:52] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 4 entities
+[11:48:52] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:52] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:52] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:52] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:52] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -6.500000
+[11:48:55] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_54_truco_luz
+[11:48:55] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de luz se hace
+[11:48:55] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de luz toca a los zombis (4)
+[11:48:56] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 4 entities
+[11:48:56] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:56] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:56] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:56] [Server thread/INFO] [minecraft/MinecraftServer]: Summoned new Zombie
+[11:48:56] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -6.500000
+[11:48:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_55_truco_sombra
+[11:48:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de sombra se hace
+[11:48:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de sombra toca a los zombis (4)
+[11:49:01] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 1000
+[11:49:01] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[11:49:01] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[11:49:01] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[11:49:01] [Server thread/INFO] [minecraft/MinecraftServer]: Killed Slime
+[11:49:01] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[11:49:01] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[11:49:01] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[11:49:01] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[11:49:01] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 4 entities
+[11:49:01] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Survival Mode
+[11:49:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[11:49:02] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 20.500000, -20.000000, -20.500000
+[11:49:09] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: con Soplo llego al suelo flotando
+[11:49:09] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: Soplo me atrapa en la caída (2 soplos)
+[11:49:09] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Creative Mode
+[11:49:09] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 18000
+[11:49:09] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: y la caída de 40 bloques no lastima (vida 20.0, último golpe: nada)
+[11:49:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[11:49:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la llamarada cocinó la carne tirada (1)
+[11:49:10] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[11:49:10] [Server thread/INFO] [minecraft/MinecraftServer]: Killed 5 entities
+[11:49:10] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -6.500000
+[11:49:14] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_60_evolucion_girando
+[11:49:15] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has reached the goal [It Evolved!]
+[11:49:15] [Server thread/INFO] [co.sp.Spiritlings/]: SP_EVOLUCIONA Dev fuego forma 1
+[11:49:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has reached the goal [It Evolved!]
+[11:49:15] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 55 advancements
+[11:49:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_61_evolucion_estalla
+[11:49:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al llegar al nivel 10 evoluciona
+[11:49:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: queda guardado que evolucionó
+[11:49:19] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_62_evolucionado
+[11:49:19] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 6000
+[11:49:21] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_63_evolucionado_dia
+[11:49:21] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 18000
+[11:49:23] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has completed the challenge [Final Form]
+[11:49:23] [Server thread/INFO] [co.sp.Spiritlings/]: SP_EVOLUCIONA Dev fuego forma 2
+[11:49:23] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has completed the challenge [Final Form]
+[11:49:23] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 55 advancements
+[11:49:24] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_64_forma_final_estalla
+[11:49:24] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: al llegar al nivel 20 toma su forma final
+[11:49:24] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: queda guardada la forma final y su logro
+[11:49:27] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_65_forma_final
+[11:49:27] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 6000
+[11:49:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_66_forma_final_dia
+[11:49:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: se guarda
+[11:49:31] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_70_guardado
+[11:49:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: vuelve al llamarlo
+[11:49:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_71_llamado
+[11:49:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_72_ventana_evolucionado
+[11:49:37] [Server thread/INFO] [minecraft/MinecraftServer]: Successfully filled 12 block(s)
+[11:49:37] [Server thread/INFO] [minecraft/MinecraftServer]: Successfully filled 12 block(s)
+[11:49:37] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Spirit Lantern]
+[11:49:37] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -5.000000
+[11:49:38] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 55 advancements
+[11:49:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el farol que puse con un clic queda de hogar
+[11:49:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: los que no me acompañan descansan en el farol (5)
+[11:49:43] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_80_farol_de_dia
+[11:49:43] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 18000
+[11:49:48] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_81_farol_de_noche
+[11:49:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_82_farol_tercera
+[11:49:56] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: con Brote descansando, crecen los cultivos junto al farol (1)
+[11:49:56] [Server thread/INFO] [minecraft/MinecraftServer]: Removed 11 item(s) from player Dev
+[11:49:56] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, -60.000000, -3.400000
+[11:49:57] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: le hago clic a uno de los que descansan
+[11:49:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: con un clic de verdad en el farol, ese se va conmigo (fuego → sombra)
+[11:49:59] [Server thread/INFO] [co.sp.Spiritlings/]: SP_VER activo=sombra nivel=1 evo=false forma=0 fuera=true
+[11:49:59] [Server thread/INFO] [minecraft/MinecraftServer]: SP_VER activo=sombra nivel=1 evo=false forma=0 fuera=true
+[11:49:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=52 fallos=0
+[11:49:59] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[11:49:59] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Disconnected
+[11:49:59] [Server thread/INFO] [minecraft/MinecraftServer]: Dev left the game
+[11:49:59] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[11:49:59] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[11:49:59] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[11:49:59] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[11:50:00] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11:50:00] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11:50:00] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[11:50:00] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[11:50:00] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[11:50:00] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[11:50:00] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:50:00] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:50:00] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: Reverting to FROZEN data state.
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:fluid Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:enchantment Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block_entity_type Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:particle_type Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:menu Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:painting_variant Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_type Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_serializer Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:attribute Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:stat_type Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:command_argument_type Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:villager_profession Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:point_of_interest_type Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:memory_module_type Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sensor_type Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:schedule Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:activity Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/carver Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/feature Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:chunk_status Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/block_state_provider_type Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/foliage_placer_type Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/tree_decorator_type Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/biome Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:entity_data_serializers Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:global_loot_modifier_serializers Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:biome_modifier_serializers Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:fluid_type Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:structure_modifier_serializers Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:holder_set_type Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:display_contexts Sync: ACTIVE -> FROZEN
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Applying holder lookups
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Holder lookups applied
+[11:50:00] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: FROZEN state restored.
+[11:50:00] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Unloading configs type SERVER
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1797075902983.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 5m
+10 actionable tasks: 3 executed, 7 up-to-date
