@@ -1,0 +1,2 @@
+Los jars tal como estan publicados en CurseForge (copiados de Escritorio\.jar de Axelis el 11-dic-2026). Traen Axelis Core 1.11.1 adentro.
+Sirven para probar que siguen funcionando cuando otro mod trae un Core mas nuevo (cliente-core.yml -f publicados=si).
