@@ -1,0 +1,6 @@
+E-17_animaciones_agua 840 cuadros a 60 fps 48M
+E-17_animaciones_aire 840 cuadros a 60 fps 47M
+E-17_animaciones_fuego 840 cuadros a 60 fps 50M
+E-17_animaciones_luz 840 cuadros a 60 fps 51M
+E-17_animaciones_sombra 840 cuadros a 60 fps 47M
+E-17_animaciones_tierra 840 cuadros a 60 fps 48M
