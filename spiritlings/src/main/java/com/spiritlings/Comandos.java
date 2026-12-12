@@ -137,7 +137,11 @@ public final class Comandos {
             Espiritus.alternar(p);
             return 1;
         })).then(Commands.literal("galeria").requires(Plat::isOp).executes(c -> galeria(c.getSource(), true))
-                .then(Commands.literal("quitar").executes(c -> galeria(c.getSource(), false)))).then(Commands.literal("limpiar").requires(Plat::isOp).executes(c -> {
+                .then(Commands.literal("quitar").executes(c -> galeria(c.getSource(), false)))
+                .then(Commands.literal("edades").then(Commands.argument("elemento", StringArgumentType.word()).executes(c -> {
+                    Elemento e = Elemento.de(StringArgumentType.getString(c, "elemento"));
+                    return e == null ? 0 : edades(c.getSource(), e);
+                })))).then(Commands.literal("limpiar").requires(Plat::isOp).executes(c -> {
             ServerPlayer p = jugador(c.getSource());
             if (p == null) {
                 return 0;
@@ -193,6 +197,29 @@ public final class Comandos {
             }
         }
         Spiritlings.LOGGER.info("SP_GALERIA {}", n);
+        return 1;
+    }
+
+    /** Las tres edades de un elemento, una junto a otra y de tres cuartos (para fotos de cerca). */
+    private static int edades(CommandSourceStack s, Elemento e) {
+        galeria(s, false);
+        ServerLevel l = s.getLevel();
+        Vec3 c = s.getPosition();
+        double[] dx = {-2.3, -0.3, 2.6};
+        for (int f = 0; f < Elemento.FORMAS; f++) {
+            Espiritin ent = Plat.create(ModRegistry.ESPIRITIN.get(), l);
+            if (ent == null) {
+                continue;
+            }
+            ent.setPos(c.x + dx[f], c.y + 0.35, c.z + 3.6 + f * 0.5);
+            float giro = 180 + (f == 0 ? -18 : f == 1 ? 24 : 32);
+            ent.setYRot(giro);
+            ent.setYHeadRot(giro);
+            ent.setYBodyRot(giro);
+            ent.setVariant(e.variante(f));
+            ent.showcase("saludar", 400);
+            l.addFreshEntity(ent);
+        }
         return 1;
     }
 

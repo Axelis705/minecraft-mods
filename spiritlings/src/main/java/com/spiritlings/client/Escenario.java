@@ -164,6 +164,14 @@ final class Escenario {
             t.photo("11_galeria_noche", 1500, () -> {
             });
             t.photo("12_galeria_cerca", 1500, () -> t.lookFrom(-1.4, -60, 1.6, -1.4, -58.0, 5.2));
+            t.add("de dia", 800, () -> t.cmd("time set 6000"));
+            for (String el : new String[] {"fuego", "agua", "tierra", "aire", "luz", "sombra"}) {
+                // las tres edades de cada uno, de cerca
+                t.photo("13_edades_" + el, 1400, () -> {
+                    t.cmd("execute positioned 0.5 -60 0.5 run spiritlings galeria edades " + el);
+                    t.lookFrom(0.9, -59.2, 0.4, 0.9, -59.1, 4.2);
+                });
+            }
             t.add("quitar galeria", 1000, () -> {
                 t.cmd("execute positioned 0.5 -60 0.5 run spiritlings galeria quitar");
                 t.cmd("time set 6000");

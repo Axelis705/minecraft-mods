@@ -97,6 +97,8 @@ OREJA = {
     "aire": [".cc.", "ccdc", "cdcc", "ccdc", "cdcc", ".cc.", ".d.."],
 }
 BRANQUIA = [".c.c.c", "ccccd.", ".c.c.c"]  # raíz a la izquierda
+ALA_PLUMA = ["...wwwwwww....", ".wwwwwwwwwww..", "wwwwwwwwwwwww.", "wwsswsswsswssw", "wlwwlwwlwwlwww", "wlwwlwwlwwlwwl", ".lwwlwwlwwlwwl",
+             "..w.lwwlwwlwwl", "......wlwwlwwl", ".........wlwwl", "............wl"]
 ESTRELLA = ["...b...", "..bbb..", "bbbwbbb", ".bwwwb.", "..bwb..", ".bb.bb.", ".b...b."]
 ESTRELLA_G = ["....b....", "...bbb...", "...bwb...", "bbbbwbbbb", ".bbwwwbb.", "..bwwwb..", "..bwbwb..", ".bbb.bbb.", ".b.....b."]
 ALITA = {
@@ -154,7 +156,7 @@ def modelo(elemento, forma):
         if elemento == "aire":  # ricitos de viento
             if arriba or t > 0.35:
                 if azar(U // 7, V // 6, 3) < 0.5 and (U % 7, V % 6) in ((2, 4), (3, 4), (1, 3), (1, 2), (2, 1), (3, 1), (4, 2)):
-                    return mix(c, acento, 0.8)
+                    return mix(c, mix(acento, oscuro, 0.4), 0.85)
             return c
         if elemento == "luz":  # destellitos
             if arriba or t > 0.3:
@@ -214,7 +216,7 @@ def modelo(elemento, forma):
             if dedos and p.nx >= 5 and (p.cara == "north" or (p.cara == "up" and p.iz < 3)):
                 paso = -(-p.nx // 3)
                 if (p.ix + 1) % paso == 0 and p.ix < p.nx - 1:
-                    return mix(oscuro, NEGRO, 0.45)
+                    return mix(oscuro, NEGRO, 0.3)
             return c
         return f
 
@@ -320,7 +322,7 @@ def modelo(elemento, forma):
             if (gy == 9 and gx in (-1, 0)) or (gy == 10 and gx in (-2, 1)):
                 return mix(oscuro, NEGRO, 0.4)  # sonrisa
             if gy in (8, 9) and gx in (-7, -6, 5, 6):
-                return mix(cuerpo_c, rubor, 0.62)  # cachetes
+                return mix(cuerpo_c, rubor, 0.8)  # cachetes
             if elemento == "sombra" and gy == 17 and gx in (-1, 0):
                 return fijo(brillo)  # el tercer ojito
             return None
@@ -329,6 +331,12 @@ def modelo(elemento, forma):
         e.bone("cuerpo", [0, 6, 0], "flota")
         e.redonda("cuerpo", [-4, 2.5, -3.5], [8, 6.2, 7], cuerpo_p, r=0.75, g={"u": 0.5, "d": 0.4, "s": 0.45, "e": 0.45, "w": 0.45},
                   lados="udsew")
+        # hociquito y cachetes que sobresalen un poco (la sonrisa y el rubor van pintados encima)
+        e.caja("cuerpo", [-1.25, 4.1, -3.9], [2.5, 1.2, 0.4], sobre(lambda p: mix(cuerpo_c, panza_c, 0.45 if p.cara != "up" else 0.3), carita),
+               caras=("up", "down", "north", "east", "west"))
+        for s, lado in lados:
+            e.caja("cuerpo", [lx(s, 2.4, 1.5), 3.8, -3.8], [1.5, 1.4, 0.3], sobre(piel(Y0, Y1, con_marcas=False), carita),
+                   caras=("up", "down", "north", "east", "west"))
         e.bone("cuello", [0, 8, 0], "cuerpo")
         e.bone("cabeza", [0, 8, 0], "cuello")
         e.bone("mandibula", [0, 4.5, -3.5], "cuerpo")
@@ -369,7 +377,7 @@ def modelo(elemento, forma):
                 return None
             gx, gy = tex(p)
             if gy in (19, 20) and gx in (-7, -6, 5, 6):
-                return mix(cuerpo_c, rubor, 0.6)
+                return mix(cuerpo_c, rubor, 0.8)
             if elemento == "sombra" and gy in (28, 29) and gx in (-1, 0):
                 return fijo(brillo)
             return None
@@ -644,7 +652,10 @@ def modelo(elemento, forma):
             def pint(p):
                 t = clamp((p.y - (cy - r)) / (2 * r))
                 return mix(nube_s, nube_c, clamp(t * 1.6))
-            e.redonda(hueso, [cx - r, cy - r * 0.8, cz - r], [2 * r, 1.6 * r, 2 * r], pint, r=r * 0.42, g=r * 0.3, lados="udnsew")
+            # tres cajas cruzadas: una bolita sin escalones a la vista
+            e.caja(hueso, [cx - r, cy - 0.55 * r, cz - 0.6 * r], [2 * r, 1.1 * r, 1.2 * r], pint)
+            e.caja(hueso, [cx - 0.6 * r, cy - 0.55 * r, cz - r], [1.2 * r, 1.1 * r, 2 * r], pint)
+            e.caja(hueso, [cx - 0.72 * r, cy - 0.85 * r, cz - 0.72 * r], [1.44 * r, 1.7 * r, 1.44 * r], pint)
 
         pluma = f_pluma(nube_c, acento, mix(acento, oscuro, 0.4))
         orejas_arte({"c": nube_c, "d": acento}, abre=28, atras=12)
@@ -656,9 +667,9 @@ def modelo(elemento, forma):
             cy, cz, cr = K["collar"]
             for ang in (0, 60, 120, 180, 240, 300):  # collar de nube
                 r_ = math.radians(ang)
-                nube("cuello", math.sin(r_) * cr, cy + math.cos(r_) * cr * 0.8 - 0.2, cz + 0.4 * math.cos(r_), 1.1 * k)
+                nube("cuello", math.sin(r_) * cr, cy + math.cos(r_) * cr * 0.8 - 0.2, cz + 0.4 * math.cos(r_), 0.85 * k)
         for b, y, z, kk in lomo:
-            lam_yz(b, 0, y - 0.5, z - 1.0 * kk, 3.0 * kk, 1.9 * kk, silueta(pluma, 0.28), rot=[ATRAS * -28, 0, 0], piv=[0, y, z - 1.0 * kk])
+            nube(b, 0, y + 0.25 * kk, z, 0.8 * kk)  # copitos de nube en el lomo
         nube("punta", 0, py + 0.2, pz + 1.0 * k, 1.35 * k)
         nube("punta", 0, py + 1.3 * k, pz + 2.4 * k, 0.95 * k)
         if adulto:
@@ -667,7 +678,10 @@ def modelo(elemento, forma):
         if bebe:
             alitas({"d": linea, "m": nube_c, "l": acento})
         elif joven:
-            alas("ala_{}", (hx, hy, hz), 7.2, 5.8, f_ala_pluma(nube_c, mix(nube_c, acento, 0.5), acento, linea), ancla=0.62, sube=10)
+            for s, lado in lados:  # alas de plumas dibujadas a mano
+                e.lamina(f"ala_{lado}", [lx(s, hx, 7.0), hy - 3.6, hz], [7.0, 5.5, 0],
+                         arte(ALA_PLUMA, {"w": nube_c, "l": linea, "s": mix(nube_c, acento, 0.6)}, espejo=s < 0),
+                         rotation=[0, GIRA * 20 * s, -AFUERA * 12 * s], pivot=[hx * s, hy, hz])
         else:
             alas("vuelo_{}", (vx, vy, vz), 17.5, 13, f_ala_pluma(nube_c, mix(nube_c, acento, 0.45), acento, linea, n=8), ancla=0.64, sube=8)
     elif elemento == "luz":
