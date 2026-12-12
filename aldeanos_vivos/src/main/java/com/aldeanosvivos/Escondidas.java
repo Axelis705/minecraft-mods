@@ -76,6 +76,9 @@ public final class Escondidas {
         Escondido objetivo;
         Vec3 paso;
         long pasoHasta;
+        /** Recién encontró a alguien: hasta este tick se queda festejando (mirándolo), para que se lea su "¡Te encontré!". */
+        long festejo;
+        UUID festejado;
 
         Juego(ServerLevel level, BlockPos base, Direction pared, UUID buscador, UUID jugador) {
             this.level = level;
@@ -445,6 +448,14 @@ public final class Escondidas {
 
     /** El niño que busca: va hacia donde está alguno (dando una vuelta antes, para que no sea tan fácil) y mira alrededor. */
     private static void buscar(Juego j, Mob b, long ahora) {
+        if (ahora < j.festejo) {
+            Cerebro.quieto(b);
+            Entity f = j.festejado != null ? j.level.getEntity(j.festejado) : null;
+            if (f != null) {
+                Cerebro.mirar(b, f);
+            }
+            return;
+        }
         RandomSource r = j.level.getRandom();
         if (j.objetivo == null || j.objetivo.estado >= 2) {
             j.objetivo = null;
@@ -486,6 +497,8 @@ public final class Escondidas {
         if (buscador != null) {
             Globos.decir(buscador, 45, AldeanosVivos.MODID + ".escondidas.te_encontre");
             j.objetivo = null;
+            j.festejo = l.getGameTime() + 30;
+            j.festejado = m.getUUID();
         }
         l.playSound(null, m.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 0.7F, 1.8F + l.getRandom().nextFloat() * 0.2F);
         l.sendParticles(ParticleTypes.HAPPY_VILLAGER, m.getX(), m.getY() + 0.8, m.getZ(), 8, 0.3, 0.3, 0.3, 0.0);

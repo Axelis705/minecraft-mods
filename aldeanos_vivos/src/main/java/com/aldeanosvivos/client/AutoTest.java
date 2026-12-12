@@ -85,7 +85,7 @@ final class AutoTest {
      * Como {@link #camaraA}, pero busca un lado desde donde se vea de verdad: la cámara no puede quedar dentro de un bloque (sale negra)
      * ni con una casa, un árbol o pasto alto entre ella y lo que se quiere ver.
      */
-    private static void libreA(Vec3 pie, double mira, double dist, double lado, double alto, String que) {
+    private static void libreA(Vec3 pie, double mira, double dist, double lado, double alto, String que, Entity... ver) {
         Minecraft mc = Minecraft.getInstance();
         for (int k = 0; k < 12; k++) {
             double l = lado + (k % 2 == 0 ? 1 : -1) * ((k + 1) / 2) * 30;
@@ -96,7 +96,8 @@ final class AutoTest {
             boolean libre = mc.level.getBlockState(pies).getShape(mc.level, pies).isEmpty()
                     && mc.level.getBlockState(cabeza).getShape(mc.level, cabeza).isEmpty()
                     && mc.level.clip(new ClipContext(ojo, cara, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player)).getType()
-                    == HitResult.Type.MISS;
+                    == HitResult.Type.MISS
+                    && !tapado(ojo, cara, ver);
             if (libre) {
                 Fotos.log("cámara libre a " + (int) l + "° de " + que);
                 camaraA(pie, mira, dist, l, alto);
@@ -107,18 +108,36 @@ final class AutoTest {
         camaraA(pie, mira, dist, lado, alto);
     }
 
-    private static void mirarLibre(Entity e, double dist, double lado, double alto) {
-        Entity t = cliente(e);
-        libreA(t.position(), t.getBbHeight() * 0.8, dist, lado, alto, t.getName().getString());
+    /** ¿Hay otra criatura (un niño que pasa, el golem) entre la cámara y lo que se quiere ver? */
+    private static boolean tapado(Vec3 ojo, Vec3 cara, Entity... ver) {
+        Minecraft mc = Minecraft.getInstance();
+        for (Entity o : mc.level.getEntitiesOfClass(Mob.class, new AABB(ojo, cara).inflate(1))) {
+            boolean es = false;
+            for (Entity v : ver) {
+                es |= v != null && v.getId() == o.getId();
+            }
+            if (!es && o.getBoundingBox().inflate(0.15).clip(ojo, cara).isPresent()) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    /** La cámara de frente a un niño, del lado donde está el jugador (que lo acaba de encontrar o al que le dio algo). */
-    private static void deFrente(Entity e, double dist, double alto) {
+    private static void mirarLibre(Entity e, double dist, double lado, double alto) {
+        Entity t = cliente(e);
+        libreA(t.position(), t.getBbHeight() * 0.8, dist, lado, alto, t.getName().getString(), t);
+    }
+
+    /**
+     * La cámara de frente a un niño, del lado donde está el jugador (que lo acaba de encontrar o al que le dio algo), mirando a {@code mira}
+     * bloques sobre sus pies: con la mira baja el niño y su globito quedan arriba del centro y no los tapan los letreros de abajo.
+     */
+    private static void deFrente(Entity e, double dist, double mira, double alto) {
         Minecraft mc = Minecraft.getInstance();
         Entity t = cliente(e);
         double vx = mc.player.getX() - t.getX(), vz = mc.player.getZ() - t.getZ();
         double lado = vx * vx + vz * vz < 0.01 ? t.getYRot() : Math.toDegrees(Math.atan2(-vx, vz));
-        libreA(t.position(), t.getBbHeight() * 0.8, dist, lado, alto, t.getName().getString());
+        libreA(t.position(), mira, dist, lado, alto, t.getName().getString(), t);
     }
 
     /** La cámara de lado a dos (por ejemplo el que busca y el que encontró), lo bastante lejos para que salgan los dos con sus globitos. */
@@ -127,7 +146,7 @@ final class AutoTest {
         Vec3 medio = ca.position().add(cb.position()).scale(0.5);
         double dx = cb.getX() - ca.getX(), dz = cb.getZ() - ca.getZ(), sep = Math.sqrt(dx * dx + dz * dz);
         double lado = sep < 0.01 ? 180 : Math.toDegrees(Math.atan2(dz, dx));
-        libreA(medio, 0.95, Math.max(dist, sep * 0.9 + 1.8), lado, alto, "los dos");
+        libreA(medio, 0.95, Math.max(dist, sep * 0.6 + 1.6), lado, alto, "los dos", ca, cb);
     }
 
     /** Gira la cámara (sin moverla) hacia una entidad: un poco arriba de su cabeza, para que también entre su globito. */
@@ -158,6 +177,11 @@ final class AutoTest {
         Minecraft mc = Minecraft.getInstance();
         mc.player.getAbilities().flying = true;
         mc.player.onUpdateAbilities();
+        // (si está parado en el piso, en el siguiente tick el juego le quita el vuelo antes de que llegue el tp y luego se cae:
+        // un empujoncito hacia arriba y ya no toca el piso)
+        Vec3 v = mc.player.getDeltaMovement();
+        mc.player.setDeltaMovement(v.x, 0.03, v.z);
+        mc.player.setOnGround(false);
     }
 
     private static void aterrizar() {
@@ -288,7 +312,7 @@ final class AutoTest {
         fotoSinHud("06_te_encontre", 150, () -> {
             Entity n = mc.level.getEntity(Escondidas.ultimoEncontrado);
             if (n != null) {
-                mirarDos(buscador, n, 3.6, 0.9);
+                mirarDos(buscador, n, 3.0, 0.9);
             } else {
                 mirarLibre(buscador, 3.4, 150, 0.9);
             }
@@ -297,7 +321,7 @@ final class AutoTest {
         fotoSinHud("07_los_encontro_a_todos", 300, () -> {
             Entity n = mc.level.getEntity(Escondidas.ultimoEncontrado);
             if (n != null) {
-                mirarDos(buscador, n, 3.6, 1.0);
+                mirarDos(buscador, n, 3.0, 1.0);
             } else {
                 mirarLibre(buscador, 3.4, 180, 1.0);
             }
@@ -312,14 +336,14 @@ final class AutoTest {
             mirarA(NINOS.get(0), 2.2, 180, 0);
             mc.options.keyShift.setDown(true);
         });
-        paso("clic al nino", 600, () -> {
+        paso("clic al nino", 350, () -> {
             Entity n = mc.level.getEntity(NINOS.get(0).getId());
             if (n != null) {
                 clicDerecho(n);
             }
             mc.options.keyShift.setDown(false);
         });
-        foto("08_tu_cuentas", 700, () -> {
+        foto("08_tu_cuentas", 0, () -> {
         });
         paso("revisar invitacion", 200, () -> check(Escondidas.juegos() == 1, "el niño invitó a jugar (" + Escondidas.juegos() + " juego)"));
         paso("contar", 10500, () -> {
@@ -344,7 +368,7 @@ final class AutoTest {
                 foto("09_me_encontraste", 100, () -> {
                     Entity n = mc.level.getEntity(Escondidas.ultimoEncontrado);
                     if (n != null) {
-                        deFrente(n, 2.8, 0.1);
+                        deFrente(n, 3.2, 0.2, 0.1);
                     } else if (ninoCerca() != null) {
                         mirarHacia(ninoCerca());
                     }
@@ -357,7 +381,7 @@ final class AutoTest {
         foto("10_regalo", 60, () -> {
             Entity n = mc.level.getEntity(Escondidas.ultimoRegalo);
             if (n != null) {
-                deFrente(n, 2.8, 0.1);
+                deFrente(n, 3.2, 0.2, 0.1);
             } else if (ninoCerca() != null) {
                 mirarHacia(ninoCerca());
             }
