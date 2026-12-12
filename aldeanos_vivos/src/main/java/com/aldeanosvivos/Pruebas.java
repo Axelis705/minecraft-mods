@@ -38,6 +38,14 @@ import java.util.Locale;
 public final class Pruebas {
     /** Mientras corre la prueba no empiezan juegos solos (para que no se mezclen). */
     public static boolean activa;
+    /** Partes de la prueba que faltan por terminar (las escondidas y el golem que carga al niño). */
+    private static int faltan;
+
+    private static void terminar() {
+        if (--faltan <= 0) {
+            AldeanosVivos.LOGGER.info("PRUEBA_ALDEANOS fin");
+        }
+    }
 
     private Pruebas() {
     }
@@ -96,6 +104,7 @@ public final class Pruebas {
     }
 
     static void correrYa(ServerLevel level, BlockPos sp) {
+        faltan = 2;
         int x0 = sp.getX() + 8, z0 = sp.getZ() + 8;
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x0, z0);
         BlockPos b = new BlockPos(x0, y, z0);
@@ -245,6 +254,7 @@ public final class Pruebas {
                             Golem.lanzados - l0, Golem.bajados - b0, k.getY() - y0));
                     g.discard();
                     k.discard();
+                    terminar();
                 });
             });
         });
@@ -301,7 +311,7 @@ public final class Pruebas {
                 Escondidas.contar = 200;
                 Escondidas.buscarNino = 1400;
                 activa = false;
-                AldeanosVivos.LOGGER.info("PRUEBA_ALDEANOS fin");
+                terminar();
             });
         });
     }
