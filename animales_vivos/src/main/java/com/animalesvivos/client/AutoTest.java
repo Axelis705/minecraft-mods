@@ -84,7 +84,13 @@ final class AutoTest {
             mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
         });
         paso("camara normal", 300, () -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
-        fotoSinHud("03_pollitos_detras", 700, () -> {
+        // otro tramito: al caminar se vuelven a formar en fila detrás
+        paso("caminar 3", 900, () -> {
+            mc.player.setYRot(180F);
+            mc.options.keyUp.setDown(true);
+        });
+        paso("parar 3", 500, () -> mc.options.keyUp.setDown(false));
+        fotoSinHud("03_pollitos_detras", 500, () -> {
             mc.player.setYRot(20F);
             mc.player.setXRot(35F);
         });
