@@ -132,6 +132,16 @@ public final class Escondidas {
         return JUEGOS.size();
     }
 
+    /** Para las pruebas: cuántos lleva encontrados el jugador en su juego (-1 si no está jugando). */
+    public static int encontradosDelJugador() {
+        for (Juego j : new ArrayList<>(JUEGOS)) {
+            if (j.jugador != null) {
+                return j.encontrados();
+            }
+        }
+        return -1;
+    }
+
     static boolean esNino(Entity e) {
         return e.getType() == Tipos.VILLAGER && e instanceof Mob m && m.isBaby() && e.isAlive();
     }

@@ -278,8 +278,7 @@ final class AutoTest {
                     return; // uno por paso
                 }
             }));
-            hasta("encontrado " + k, 5000, () -> Escondidas.encontradosTotal >= encontradosJugador + k + 1
-                    || Escondidas.terminados > terminadosAntes);
+            hasta("encontrado " + k, 5000, () -> Escondidas.encontradosDelJugador() >= k + 1 || Escondidas.terminados > terminadosAntes);
             if (i == 0) {
                 // recién encontrado el primero: se le ve con su globito (y abajo, cuántos llevas y cuánto tiempo queda)
                 foto("09_me_encontraste", 100, () -> {
