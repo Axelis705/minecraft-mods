@@ -272,7 +272,7 @@ final class AutoTest {
         for (IronGolem g : mc.level.getEntitiesOfClass(IronGolem.class, mc.player.getBoundingBox().inflate(16))) {
             double a = Math.toRadians(g.getYRot());
             Vec3 medio = g.position().add(-Math.sin(a) * 0.8, 0, Math.cos(a) * 0.8);
-            camaraA(medio, 2.3, 7.0, g.getYRot() + 70, 0.4);
+            camaraA(medio, 2.2, 5.4, g.getYRot() + 70, 0.3);
         }
     }
 

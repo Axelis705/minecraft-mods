@@ -164,10 +164,10 @@ public final class Pruebas {
             Pollitos.adoptar(c, f);
             pollitos.add(c);
         }
-        for (int k = 1; k <= 40; k++) {
+        for (int k = 1; k <= 50; k++) {
             Tareas.en(k * 5, () -> Pollitos.guiar(level, f));
         }
-        Tareas.en(205, () -> {
+        Tareas.en(255, () -> {
             double lejos = 0, junto = 99;
             for (int i = 0; i < pollitos.size(); i++) {
                 lejos = Math.max(lejos, pollitos.get(i).distanceTo(f));
@@ -179,7 +179,7 @@ public final class Pruebas {
             for (Mob c : pollitos) {
                 ds.append(String.format(java.util.Locale.ROOT, " %.1f", c.distanceTo(f)));
             }
-            si(lejos < 11.0, "muchos_pollitos_llegan", "distancias:" + ds);
+            si(lejos < 10.0, "muchos_pollitos_llegan", "distancias:" + ds);
             si(junto > 0.2, "muchos_pollitos_sin_amontonarse", String.format(java.util.Locale.ROOT, "los más juntos a %.2f", junto));
             pollitos.forEach(Mob::discard);
             AnimalesVivos.LOGGER.info("PRUEBA_ANIMALES fin");

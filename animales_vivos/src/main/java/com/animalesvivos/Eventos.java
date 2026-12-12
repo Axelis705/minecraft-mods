@@ -45,6 +45,7 @@ public final class Eventos {
         t++;
         Tareas.tick(s);
         Gallinas.tick();
+        Pollitos.empujar();
         for (ServerLevel l : s.getAllLevels()) {
             if (t % 5 == 0) {
                 Pollitos.tick(l);

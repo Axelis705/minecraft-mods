@@ -14,7 +14,10 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Comparator;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 /**
  * Pollitos en fila: el pollito que nace (de un huevo o de dos gallinas) cree que el jugador más cercano es su mamá y lo sigue; los
@@ -27,6 +30,11 @@ public final class Pollitos {
     public static int adoptados;
     /** Cuánto te siguen (ticks): 3 minutos. */
     public static int dura = 20 * 60 * 3;
+    /**
+     * Los que van derechito a su lugar en la fila (sin buscar camino): a dónde y qué tan rápido. Hay que recordárselo cada tick (el
+     * control de movimiento solo empuja un tick por cada vez que se le pide).
+     */
+    private static final Map<Mob, double[]> DERECHO = new WeakHashMap<>();
 
     private Pollitos() {
     }
@@ -110,8 +118,24 @@ public final class Pollitos {
         }
     }
 
+    /** Cada tick: los que van derechito a su lugar siguen caminando hasta llegar. */
+    static void empujar() {
+        for (Iterator<Map.Entry<Mob, double[]>> it = DERECHO.entrySet().iterator(); it.hasNext(); ) {
+            var en = it.next();
+            Mob m = en.getKey();
+            double[] o = en.getValue();
+            double dx = o[0] - m.getX(), dz = o[2] - m.getZ();
+            if (m.isRemoved() || !m.isAlive() || dx * dx + dz * dz < 0.15 * 0.15) {
+                it.remove();
+                continue;
+            }
+            m.getMoveControl().setWantedPosition(o[0], o[1], o[2], o[3]);
+        }
+    }
+
     /** Ya no te sigue: hace su vida. */
     public static void soltar(Mob m) {
+        DERECHO.remove(m);
         m.getPersistentData().remove(MAMA);
         m.getPersistentData().remove(DESDE);
         m.getNavigation().stop();
@@ -127,17 +151,19 @@ public final class Pollitos {
         double d = Math.sqrt(dx * dx + dz * dz);
         if (d <= espacio + 0.3 && Math.abs(m.getY() - guia.getY()) < 1.5) {
             m.getNavigation().stop();
-            m.getMoveControl().setWantedPosition(m.getX(), m.getY(), m.getZ(), 0); // (se queda quieto)
+            DERECHO.remove(m);
             return;
         }
         double k = d < 1.0E-3 ? 0 : espacio / d;
         double falta = d - espacio;
-        double x = guia.getX() + dx * k, z = guia.getZ() + dz * k, vel = falta > 5 ? 1.6 : falta > 2 ? 1.35 : 1.1;
+        double x = guia.getX() + dx * k, z = guia.getZ() + dz * k, vel = falta > 4 ? 1.6 : falta > 1.5 ? 1.4 : 1.2;
         if (falta > 3 || Math.abs(m.getY() - guia.getY()) > 0.9) {
+            DERECHO.remove(m);
             Plat.walkTo(m, x, guia.getY(), z, vel); // lejos o en otro nivel: busca el camino
         } else {
             // cerca: derechito al punto, sin buscar camino (la navegación no se mueve por menos de un bloque, y la fila se atoraba)
             m.getNavigation().stop();
+            DERECHO.put(m, new double[]{x, guia.getY(), z, vel});
             m.getMoveControl().setWantedPosition(x, guia.getY(), z, vel);
         }
     }
