@@ -55,7 +55,12 @@ public final class Gallinas {
         e.siguiente = ahora + 12;
         e.picotazos = 0;
         l.playSound(null, g.blockPosition(), Registro.CACAREO.get(), SoundSource.NEUTRAL, 1.0F, 1.0F + l.getRandom().nextFloat() * 0.2F);
-        l.sendParticles(ParticleTypes.ANGRY_VILLAGER, g.getX(), g.getY() + 0.9, g.getZ(), 3, 0.2, 0.1, 0.2, 0.0);
+        l.sendParticles(ParticleTypes.ANGRY_VILLAGER, g.getX(), nube(g), g.getZ(), 3, 0.2, 0.1, 0.2, 0.0);
+    }
+
+    /** Altura para la nubecita de enojo: el juego la dibuja medio bloque más arriba, así queda justo sobre la cabeza. */
+    private static double nube(Mob g) {
+        return g.getY() + g.getBbHeight() - 0.25;
     }
 
     /** Cada tick: las enojadas persiguen y pican. */
@@ -75,7 +80,7 @@ public final class Gallinas {
         }
         g.getLookControl().setLookAt(p, 40F, 40F);
         if (ahora % 10 == 0) {
-            e.level.sendParticles(ParticleTypes.ANGRY_VILLAGER, g.getX(), g.getY() + 0.95, g.getZ(), 1, 0.12, 0.05, 0.12, 0.0);
+            e.level.sendParticles(ParticleTypes.ANGRY_VILLAGER, g.getX(), nube(g), g.getZ(), 1, 0.12, 0.05, 0.12, 0.0);
         }
         if (g.distanceTo(p) > 1.5) {
             if (ahora % 5 == 0) {

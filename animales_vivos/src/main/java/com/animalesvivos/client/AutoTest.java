@@ -29,8 +29,13 @@ final class AutoTest {
 
     /** Gira la cámara (sin moverla) hacia una entidad. */
     private static void mirarHacia(net.minecraft.world.entity.Entity e) {
+        mirarHacia(e, e.getBbHeight() * 0.6);
+    }
+
+    /** Gira la cámara hacia un punto a {@code alto} bloques sobre los pies de la entidad. */
+    private static void mirarHacia(net.minecraft.world.entity.Entity e, double alto) {
         Minecraft mc = Minecraft.getInstance();
-        net.minecraft.world.phys.Vec3 d = new net.minecraft.world.phys.Vec3(e.getX(), e.getY() + e.getBbHeight() * 0.6, e.getZ())
+        net.minecraft.world.phys.Vec3 d = new net.minecraft.world.phys.Vec3(e.getX(), e.getY() + alto, e.getZ())
                 .subtract(mc.player.getEyePosition());
         float yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
         float pitch = (float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)));
@@ -72,18 +77,20 @@ final class AutoTest {
             var cerca = l.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(5), m -> m.getType() == Tipos.CHICKEN && m.isBaby());
             check(cerca.size() >= 3, "los pollitos siguieron al jugador (" + cerca.size() + " cerca)");
         }));
-        // otro tramo y un respiro: la fila alcanza al jugador; con la cámara detrás de él, los pollitos quedan entre la cámara y él
-        paso("caminar 2", 1000, () -> {
-            mc.player.setYRot(180F);
-            mc.options.keyUp.setDown(true);
+        // otro tramo, de costado: mirando al este y caminando hacia el norte (tecla izquierda), con la cámara de frente; se ve al
+        // jugador y, a un lado, la fila de pollitos que lo sigue
+        paso("caminar 2", 2200, () -> {
+            mc.player.setYRot(-90F);
+            mc.player.setXRot(-20F); // (la cámara de frente queda un poco alta, mirando hacia abajo)
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+            mc.options.keyLeft.setDown(true);
         });
-        paso("parar 2", 1600, () -> mc.options.keyUp.setDown(false));
-        fotoSinHud("02_pollitos_siguen", 700, () -> {
-            mc.player.setYRot(180F);
-            mc.player.setXRot(52F); // (la cámara queda alta, detrás: se ven los pollitos entre ella y el jugador)
-            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+        fotoSinHud("02_pollitos_siguen", 0, () -> {
         });
-        paso("camara normal", 300, () -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
+        paso("parar 2", 900, () -> {
+            mc.options.keyLeft.setDown(false);
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+        });
         // otro tramito: al caminar se vuelven a formar en fila detrás
         paso("caminar 3", 900, () -> {
             mc.player.setYRot(180F);
@@ -98,16 +105,16 @@ final class AutoTest {
         paso("gallina", 1200, () -> {
             cmd("kill @e[type=chicken]");
             cmd("tp @p 8.5 " + Y + " 0.5 90 15");
-            cmd("summon chicken 5.5 " + Y + " 0.5");
+            cmd("summon chicken 4.5 " + Y + " 0.5");
             srv((l, p) -> picotazos = Gallinas.picotazosTotal);
         });
-        paso("huevo", 300, () -> cmd("summon item 8.5 " + (Y + 0.5) + " 0.5 {Item:{id:\"minecraft:egg\",Count:1b,count:1}}"));
-        // cuando ya la tienes encima, enojada (y en tu mano el huevo que recogiste)
-        hasta("gallina cerca", 9000, () -> !mc.level.getEntitiesOfClass(Mob.class, mc.player.getBoundingBox().inflate(1.9, 1, 1.9),
-                m -> m.getType() == Tipos.CHICKEN && !m.isBaby()).isEmpty());
+        paso("huevo", 100, () -> cmd("summon item 8.5 " + (Y + 0.5) + " 0.5 {Item:{id:\"minecraft:egg\",Count:1b,count:1}}"));
+        // cuando viene hacia ti, enojada (con su nubecita encima) y en tu mano el huevo que recogiste; la foto, antes del primer picotazo
+        hasta("gallina viene", 9000, () -> !mc.level.getEntitiesOfClass(Mob.class, mc.player.getBoundingBox().inflate(4),
+                m -> m.getType() == Tipos.CHICKEN && !m.isBaby() && m.distanceTo(mc.player) <= 2.9F).isEmpty());
         foto("04_gallina_enojada", 0, () -> {
             for (Mob g : mc.level.getEntitiesOfClass(Mob.class, mc.player.getBoundingBox().inflate(5), m -> m.getType() == Tipos.CHICKEN)) {
-                mirarHacia(g);
+                mirarHacia(g, 0.8); // un poco por encima de la cabeza: entran la gallina y su nubecita
             }
         });
         paso("revisar gallina", 1500, () -> srv((l, p) -> check(Gallinas.picotazosTotal > picotazos,
