@@ -32,11 +32,6 @@ public final class Cliente {
     //$$ }
     //$$
     //$$ @SubscribeEvent
-    //$$ public static void dibujantes(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers e) {
-    //$$     e.registerBlockEntityRenderer(net.minecraft.world.level.block.entity.BlockEntityType.BED, ctx -> new CamaBonita());
-    //$$ }
-    //$$
-    //$$ @SubscribeEvent
     //$$ public static void sonido(PlaySoundEvent e) {
     //$$     Camara.sonido(e);
     //$$ }

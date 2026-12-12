@@ -165,7 +165,8 @@ public final class Pruebas {
         si(level.getBlockState(s0).is(Blocks.SAND), "secar", level.getBlockState(s0));
         Tareas.en(30, () -> si(!level.getBlockState(w0.above()).is(Registro.TORRE.get()), "agua_derrumba", level.getBlockState(w0.above())));
         // 12) dibujar con el palo, pixel por pixel
-        Tareas.en(35, () -> dibujar(level, f, b.offset(12, -1, 2)));
+        // (lejos del agua de arriba, que se va extendiendo por la arena)
+        Tareas.en(35, () -> dibujar(level, f, b.offset(16, -1, 6)));
     }
 
     private static void dibujar(ServerLevel level, ServerPlayer f, BlockPos a) {
@@ -193,9 +194,13 @@ public final class Pruebas {
         if (cerdo instanceof net.minecraft.world.entity.Mob m) {
             m.setNoAi(true);
         }
+        // (sin IA no cae ni pisa solo: se le dice que está en el suelo y se mueve a mano)
         for (int k = 1; k <= 8; k++) {
             int kk = k;
-            Tareas.en(4 + k * 2, () -> cerdo.moveTo(c.getX() + 0.1 + kk * 0.1, c.getY() + 1, c.getZ() + 0.5, 0, 0));
+            Tareas.en(4 + k * 2, () -> {
+                cerdo.moveTo(c.getX() + 0.1 + kk * 0.1, c.getY() + 1, c.getZ() + 0.5, 0, 0);
+                cerdo.setOnGround(true);
+            });
         }
         Tareas.en(30, () -> {
             int despues = Dibujo.cuantos(level, c);

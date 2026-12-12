@@ -1,4 +1,11 @@
 package com.dulcessuenos.client;
+//#if MC >= 26.1
+//$$ /** (26.x) Las camas ya no tienen dibujante propio (son un modelo de bloque): las camas con volumen son solo de 1.20.1 por ahora. */
+//$$ final class CamaBonita {
+//$$     private CamaBonita() {
+//$$     }
+//$$ }
+//#else
 
 import com.dulcessuenos.Config;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -16,83 +23,21 @@ import net.minecraft.world.level.block.entity.BedBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BedPart;
 import net.minecraft.world.phys.AABB;
-//#if MC >= 26.1
-//$$ import net.minecraft.client.renderer.SubmitNodeCollector;
-//$$ import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
-//$$ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
-//$$ import net.minecraft.client.renderer.rendertype.RenderTypes;
-//$$ import net.minecraft.client.renderer.state.level.CameraRenderState;
-//$$ import net.minecraft.client.renderer.texture.TextureAtlas;
-//$$ import net.minecraft.world.phys.Vec3;
-//#else
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BedRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.inventory.InventoryMenu;
-//#endif
 
 import java.util.List;
 
 /**
  * (Cliente) Las camas de Minecraft con un poquito de volumen: una almohada esponjada, la cobija (de lana del color de la cama) que cuelga
  * un poco por los lados y por los pies, con el doblez blanco de la sábana y la cobija doblada a los pies. Se dibuja encima de la cama de
- * siempre (en 1.20.1, el mismo dibujante de Minecraft más estas piezas; en 26.x la cama ya es un modelo de bloque y esto se suma). Cuando
- * la cama está revuelta, no: ya tiene sus sábanas hechas bola.
+ * siempre (el mismo dibujante de Minecraft más estas piezas). Cuando la cama está revuelta, no: ya tiene sus sábanas hechas bola. En 26.x
+ * las camas ya no tienen dibujante propio (son un modelo de bloque): ahí todavía no.
  */
-//#if MC >= 26.1
-//$$ public class CamaBonita implements BlockEntityRenderer<BedBlockEntity, CamaBonita.Estado> {
-//$$     public static class Estado extends BlockEntityRenderState {
-//$$         DyeColor color;
-//$$         Direction facing;
-//$$         boolean cabeza;
-//$$     }
-//$$
-//$$     @Override
-//$$     public Estado createRenderState() {
-//$$         return new Estado();
-//$$     }
-//$$
-//$$     @Override
-//$$     public void extractRenderState(BedBlockEntity be, Estado st, float pt, Vec3 cam, ModelFeatureRenderer.CrumblingOverlay c) {
-//$$         BlockEntityRenderer.super.extractRenderState(be, st, pt, cam, c);
-//$$         BlockState bs = be.getBlockState();
-//$$         Level l = be.getLevel();
-//$$         st.color = null;
-//$$         if (!Config.camas3d || l == null || !(bs.getBlock() instanceof BedBlock b) || revuelta(l, be.getBlockPos())) {
-//$$             return;
-//$$         }
-//$$         st.color = b.getColor();
-//$$         st.facing = bs.getValue(BedBlock.FACING);
-//$$         st.cabeza = bs.getValue(BedBlock.PART) == BedPart.HEAD;
-//$$     }
-//$$
-//$$     @Override
-//$$     public void submit(Estado st, PoseStack ps, SubmitNodeCollector out, CameraRenderState cam) {
-//$$         if (st.color == null) {
-//$$             return;
-//$$         }
-//$$         TextureAtlasSprite blanca = lana(DyeColor.WHITE), color = lana(st.color);
-//$$         int luz = st.lightCoords;
-//$$         ps.pushPose();
-//$$         girar(ps, st.facing);
-//$$         List<Pieza> piezas = st.cabeza ? CABEZA : PIES;
-//$$         out.submitCustomGeometry(ps, RenderTypes.entitySolid(TextureAtlas.LOCATION_BLOCKS), (pose, vc) -> {
-//$$             for (Pieza p : piezas) {
-//$$                 caja(p.blanca() ? blanca : color, p, (x, y, z, u, v, t, nx, ny, nz) ->
-//$$                         vc.addVertex(pose, x, y, z).setColor(t, t, t, 255).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(luz)
-//$$                                 .setNormal(pose, nx, ny, nz));
-//$$             }
-//$$         });
-//$$         ps.popPose();
-//$$     }
-//$$
-//$$     private static TextureAtlasSprite lana(DyeColor c) {
-//$$         return Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(TextureAtlas.LOCATION_BLOCKS)
-//$$                 .getSprite(com.dulcessuenos.plat.Ids.rl("minecraft", "block/" + c.getName() + "_wool"));
-//$$     }
-//#else
 public class CamaBonita extends BedRenderer {
     public CamaBonita(BlockEntityRendererProvider.Context c) {
         super(c);
@@ -125,7 +70,6 @@ public class CamaBonita extends BedRenderer {
         }
         ps.popPose();
     }
-//#endif
 
     /** Una pieza, en bloques, con la cama mirando hacia +z (x: de lado a lado; z: de los pies hacia la cabecera). */
     record Pieza(float x0, float y0, float z0, float x1, float y1, float z1, boolean blanca, float tono) {
@@ -195,3 +139,4 @@ public class CamaBonita extends BedRenderer {
         out.p(dx, dy, dz, u1, v0, t, nx, ny, nz);
     }
 }
+//#endif

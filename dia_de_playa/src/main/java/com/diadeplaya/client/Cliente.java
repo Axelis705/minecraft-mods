@@ -58,12 +58,30 @@ public final class Cliente {
 
     /** Clic en la arena con la cubeta vacía: el juego de las paladas. */
     public static void paladas(net.minecraft.core.BlockPos pos) {
-        net.minecraft.client.Minecraft.getInstance().setScreen(new PantallaPaladas(pos));
+        abrir(new PantallaPaladas(pos));
     }
 
     /** Clic con la cubeta de arena: la libreta de dibujos. */
     public static void libreta(net.minecraft.core.BlockPos pos, net.minecraft.core.Direction cara, net.minecraft.core.Direction frente) {
-        net.minecraft.client.Minecraft.getInstance().setScreen(new PantallaLibreta(pos, cara, frente));
+        abrir(new PantallaLibreta(pos, cara, frente));
+    }
+
+    /** Abre una pantalla (en 26.2+ las pantallas viven en gui). */
+    public static void abrir(net.minecraft.client.gui.screens.Screen s) {
+        //#if MC >= 26.2
+        //$$ net.minecraft.client.Minecraft.getInstance().gui.setScreen(s);
+        //#else
+        net.minecraft.client.Minecraft.getInstance().setScreen(s);
+        //#endif
+    }
+
+    /** La pantalla abierta ahora (o null). */
+    public static net.minecraft.client.gui.screens.Screen pantalla() {
+        //#if MC >= 26.2
+        //$$ return net.minecraft.client.Minecraft.getInstance().gui.screen();
+        //#else
+        return net.minecraft.client.Minecraft.getInstance().screen;
+        //#endif
     }
 
     /** Sin el evento como parámetro: en 26.x una clase con @EventBusSubscriber no puede tener métodos que reciban un evento sin @SubscribeEvent. */

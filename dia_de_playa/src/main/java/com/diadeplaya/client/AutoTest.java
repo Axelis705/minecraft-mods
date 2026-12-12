@@ -109,18 +109,18 @@ final class AutoTest {
         // con el juego de verdad: la cubeta vacía en la arena abre el juego de las paladas
         paso("cubeta", 600, () -> cmd("item replace entity @p weapon.mainhand with dia_de_playa:cubeta_playa"));
         paso("abrir paladas", 700, () -> clic(PRIMERA, Direction.UP));
-        paso("revisar paladas", 100, () -> check(mc.screen instanceof PantallaPaladas, "se abrió el juego de las paladas"));
+        paso("revisar paladas", 100, () -> check(Cliente.pantalla() instanceof PantallaPaladas, "se abrió el juego de las paladas"));
         for (int k = 1; k <= 3; k++) {
-            hasta("palada " + k, 5000, () -> mc.screen instanceof PantallaPaladas pp && pp.golpeSiToca());
+            hasta("palada " + k, 5000, () -> Cliente.pantalla() instanceof PantallaPaladas pp && pp.golpeSiToca());
             paso("tras palada " + k, 250, () -> {
             });
         }
         // a media cubeta (con la pala cerca de lo verde)
-        hasta("pala cerca", 4000, () -> mc.screen instanceof PantallaPaladas pp && Math.abs(pp.pala() - 0.5F) < 0.2F);
+        hasta("pala cerca", 4000, () -> Cliente.pantalla() instanceof PantallaPaladas pp && Math.abs(pp.pala() - 0.5F) < 0.2F);
         foto("01_paladas", 0, () -> {
         });
         for (int k = 4; k <= PantallaPaladas.META; k++) {
-            hasta("palada " + k, 5000, () -> mc.screen instanceof PantallaPaladas pp && pp.golpeSiToca());
+            hasta("palada " + k, 5000, () -> Cliente.pantalla() instanceof PantallaPaladas pp && pp.golpeSiToca());
             paso("tras palada " + k, 250, () -> {
             });
         }
@@ -130,8 +130,8 @@ final class AutoTest {
         // con la cubeta llena, la libreta: se elige la torre y se repasa
         paso("abrir libreta", 700, () -> clic(PRIMERA, Direction.UP));
         paso("elegir torre", 400, () -> {
-            check(mc.screen instanceof PantallaLibreta, "se abrió la libreta de dibujos");
-            if (mc.screen instanceof PantallaLibreta pl) {
+            check(Cliente.pantalla() instanceof PantallaLibreta, "se abrió la libreta de dibujos");
+            if (Cliente.pantalla() instanceof PantallaLibreta pl) {
                 pl.elegir(Boceto.TORRE);
                 pl.repasar(0.55F);
             }
@@ -139,7 +139,7 @@ final class AutoTest {
         foto("02_libreta", 300, () -> {
         });
         paso("terminar dibujo", 1500, () -> {
-            if (mc.screen instanceof PantallaLibreta pl) {
+            if (Cliente.pantalla() instanceof PantallaLibreta pl) {
                 pl.repasar(1F);
             }
         });

@@ -26,7 +26,7 @@ public final class Palo {
         Minecraft mc = Minecraft.getInstance();
         var p = mc.player;
         boolean apretado = forzar || mc.options.keyUse.isDown();
-        if (p == null || mc.level == null || mc.screen != null || !apretado || !Config.dibujos || p.isShiftKeyDown()
+        if (p == null || mc.level == null || Cliente.pantalla() != null || !apretado || !Config.dibujos || p.isShiftKeyDown()
                 || !p.getMainHandItem().is(Items.STICK) || !(mc.hitResult instanceof BlockHitResult bh) || bh.getType() != HitResult.Type.BLOCK
                 || bh.getDirection() != Direction.UP || !Dibujo.puede(mc.level, bh.getBlockPos())) {
             activo = false;
