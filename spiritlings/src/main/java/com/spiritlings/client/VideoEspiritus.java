@@ -190,6 +190,30 @@ final class VideoEspiritus {
         }
 
         // ---------------------------------------------------------------- E-10b: la forma final (sigue de la toma anterior, o lo prepara)
+        // ---------------------------------------------------------------- E-17: las animaciones de cerca (las tres edades de un elemento)
+        for (String el : new String[] {"fuego", "agua", "tierra", "aire", "luz", "sombra"}) {
+            String nombre = "E-17_animaciones_" + el;
+            if (!Grabadora.quiere(nombre)) {
+                continue;
+            }
+            limpio(t, nombre, 2500, 6000, null, () -> {
+                t.cmd(S + " llamar");
+                t.cmd("tp @a 0.5 -60 -9.5 0 0");
+                t.cmd("fill -6 -60 1 6 -56 8 minecraft:air");
+                t.cmd("execute positioned 0.5 -60 0.5 run " + S + " galeria edades " + el);
+            });
+            grabar(t, new Grabadora.Toma(nombre, 14F,
+                    Grabadora.mover(new Vec3(3.6, -58.9, 1.5), new Vec3(-2.2, -58.9, 1.3), new Vec3(1.2, -59.0, 4.4), new Vec3(0.2, -59.0, 4.6), 14F))
+                    .en(3.0F, () -> t.cmd("execute positioned 0.5 -60 0.5 run " + S + " galeria gesto curioso"))
+                    .en(5.4F, () -> t.cmd("execute positioned 0.5 -60 0.5 run " + S + " galeria gesto colita"))
+                    .en(7.6F, () -> t.cmd("execute positioned 0.5 -60 0.5 run " + S + " galeria gesto estirar"))
+                    .en(10.6F, () -> t.cmd("execute positioned 0.5 -60 0.5 run " + S + " galeria gesto sacudir")));
+            t.add(nombre + ": quitar", 800, () -> {
+                t.cmd("execute positioned 0.5 -60 0.5 run " + S + " galeria quitar");
+                t.cmd(S + " llamar");
+            });
+        }
+
         // ---------------------------------------------------------------- E-16: de bebé a adulto, de corrido
         if (Grabadora.quiere("E-16_tres_edades")) {
             limpio(t, "E-16", 1500, 6000, null, () -> t.cmd(S + " limpiar"));

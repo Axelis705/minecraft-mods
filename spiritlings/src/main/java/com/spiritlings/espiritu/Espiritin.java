@@ -30,6 +30,8 @@ import net.minecraft.world.phys.Vec3;
  * Su forma ({@link #variant()}) dice el elemento y si ya evolucionó.
  */
 public class Espiritin extends CoreMob {
+    /** Lo que hace de vez en cuando si está tranquilo (los primeros salen más seguido). */
+    private static final String[] GESTOS = {"curioso", "curioso", "colita", "colita", "estirar", "sacudir", "saludar", "happy"};
     /** (Cliente) ¿Se le puede hacer clic? Solo agachado o con una golosina en la mano, para que no estorbe al picar ni al pelear. */
     public static BooleanSupplier tocable = () -> true;
     /** (Cliente) El brillito que va soltando; lo pone el cliente. */
@@ -155,10 +157,14 @@ public class Espiritin extends CoreMob {
         if (evoEn >= 0) {
             evolucion(d);
         } else if (--gesto <= 0) {
-            gesto = 300 + getRandom().nextInt(500);
+            gesto = 160 + getRandom().nextInt(260);
             if (quieto && estado == HOMBRO) {
-                playAction(getRandom().nextBoolean() ? "saludar" : "happy");
-                Espiritus.voz(this, 1F);
+                // un gesto de vez en cuando: se estira y bosteza, se sacude, ladea la cabeza, menea la cola, saluda o brinca
+                String g = GESTOS[getRandom().nextInt(GESTOS.length)];
+                playAction(g);
+                if (g.equals("saludar") || g.equals("happy") || g.equals("colita")) {
+                    Espiritus.voz(this, 1F);
+                }
             }
         }
         if (mimo > 0) {
@@ -224,7 +230,11 @@ public class Espiritin extends CoreMob {
             }
         } else if (!noche && --gesto <= 0) {
             gesto = 200 + getRandom().nextInt(400);
-            playAction(getRandom().nextInt(3) == 0 ? "bailar" : getRandom().nextBoolean() ? "saludar" : "happy", 60);
+            if (getRandom().nextInt(4) == 0) {
+                playAction("bailar", 60);
+            } else {
+                playAction(GESTOS[getRandom().nextInt(GESTOS.length)]);
+            }
             Espiritus.voz(this, 1F);
         }
     }

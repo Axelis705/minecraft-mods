@@ -138,6 +138,18 @@ public final class Comandos {
             return 1;
         })).then(Commands.literal("galeria").requires(Plat::isOp).executes(c -> galeria(c.getSource(), true))
                 .then(Commands.literal("quitar").executes(c -> galeria(c.getSource(), false)))
+                .then(Commands.literal("gesto").then(Commands.argument("clip", StringArgumentType.word()).executes(c -> {
+                    // los de la galería hacen un gesto (para verlo de cerca o grabarlo)
+                    Vec3 aqui = c.getSource().getPosition();
+                    String clip = StringArgumentType.getString(c, "clip");
+                    int n = 0;
+                    for (Espiritin x : c.getSource().getLevel().getEntitiesOfClass(Espiritin.class, new net.minecraft.world.phys.AABB(aqui, aqui).inflate(24),
+                            Espiritin::showcasing)) {
+                        x.playAction(clip);
+                        n++;
+                    }
+                    return n;
+                })))
                 .then(Commands.literal("edades").then(Commands.argument("elemento", StringArgumentType.word()).executes(c -> {
                     Elemento e = Elemento.de(StringArgumentType.getString(c, "elemento"));
                     return e == null ? 0 : edades(c.getSource(), e);

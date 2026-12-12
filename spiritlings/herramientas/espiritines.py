@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.join(AQUI, "..", "..", "axelis_core", "herramientas")
 sys.path.insert(0, AQUI)
 from geo import Anim, save_anims  # noqa: E402
 from modelado import Escultor, fijo, luz, mix  # noqa: E402
-from formas import (arte, clamp, f_ala_dragon, f_ala_hada, f_ala_pluma, f_aleta, f_aro, f_branquia, f_cola_pez, f_cresta,  # noqa: E402
+from formas import (arco_ala, arte, clamp, f_ala_dragon, f_plumas, f_ala_hada, f_ala_pluma, f_aleta, f_aro, f_branquia, f_cola_pez, f_cresta,  # noqa: E402
                     f_destello, f_estrella, f_flama, f_flor, f_hoja, f_oreja, f_oreja_larga, f_oreja_murcielago, f_pasto, f_pica,
                     f_pluma, f_sierra, f_voluta, silueta)
 
@@ -47,7 +47,7 @@ PALETAS = {
 NEGRO = (28, 24, 44)
 BLANCO = (255, 255, 255)
 # lo que resplandece de noche (hueso: se llena al final con la fuerza de cada elemento)
-LUCES = ("cresta", "cresta2", "punta", "halo", "ala_r", "ala_l", "vuelo_r", "vuelo_l", "lomo_cuerpo", "lomo_cuello", "lomo_cola",
+LUCES = ("cresta", "cresta2", "punta", "halo", "ala_r", "ala_l", "vuelo_r", "vuelo_l", "ala2_r", "ala2_l", "vuelo2_r", "vuelo2_l", "lomo_cuerpo", "lomo_cuello", "lomo_cola",
          "lomo_cola2")
 
 
@@ -83,7 +83,7 @@ def azar(u, v, s=0):
 # Signos de giro (calibrados con el visor): con estos, un ángulo positivo hace lo que dice su nombre.
 AFUERA = -1   # giro en z: la punta de una pieza del lado +x se abre hacia afuera
 ATRAS = -1    # giro en x: la punta de una pieza que sube se echa hacia atrás (+z)
-SUBE_Y = 1     # el segundo paño de un ala sigue subiendo donde terminó el primero
+ALZA = -1     # giro en z: la punta de una pieza que sale hacia +x sube
 GIRA = 1      # giro en y: la orilla de afuera de una pieza del lado +x se va hacia atrás (+z)
 
 OJO_BEBE = [".kkk.", "kwwkk", "kwkkk", "kkkkk", "kkiik", ".kkk."]
@@ -520,23 +520,61 @@ def modelo(elemento, forma):
             e.lamina(f"oreja_{lado}", [ox * s - w / 2, oy - 0.3, oz], [w, a, 0], arte(filas, colores, espejo=s < 0),
                      rotation=[ATRAS * atras, GIRA * gira * s, AFUERA * abre * s], pivot=[ox * s, oy, oz])
 
-    def alas(fmt, raiz, w, a, fn, ancla=0.5, sube=0, barre=16, barre2=36, doblez=0.42, borde=0.3):
-        """Un par de alas, cada una en dos paños con un doblez: el de adentro barrido `barre` grados hacia atrás y el de afuera
-        `barre2` más (así el ala tiene cuerpo y nunca queda toda de canto). ancla: a qué altura de la lámina queda la raíz.
-        sube: grados hacia arriba."""
+    def varilla(hueso, s, p0, p1, g, pint, z, prof=None):
+        """Un hueso en relieve (del ala, de una hoja…): una barrita de `p0` a `p1` (puntos del ala extendida, del lado +x)."""
+        dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+        largo = math.hypot(dx, dy)
+        prof = prof or g
+        e.caja(hueso, [lx(s, p0[0], largo), p0[1] - g / 2, z - prof / 2], [largo, g, prof], pint,
+               rotation=[0, 0, ALZA * math.degrees(math.atan2(dy, dx)) * s], pivot=[p0[0] * s, p0[1], z])
+
+    def alas(fmt, raiz, w, a, capas, ancla=0.5, sube=0, barre=14, barre2=34, doblez=0.42, varillas=None, mitades=0):
+        """Un par de alas con cuerpo. Cada ala son dos paños: el de adentro va en el hueso `fmt` y el de afuera en su hijo
+        (`ala2_…` / `vuelo2_…`), que gira en la línea del doblez: así el ala se dobla y aletea con la punta retrasada.
+        capas: [(silueta, cuánto se adelanta, contorno)], una delante de otra (plumas en filas). varillas(s, b1, b2, P, z): pone
+        los huesos en relieve (P(u, v) da el punto del ala extendida). mitades: grados de «V» (una hoja: mitad de arriba y de
+        abajo inclinadas sobre el nervio). ancla: a qué altura queda la raíz. sube y barre: cómo queda el ala en reposo."""
         x, y, z = raiz
-        b1, g = math.radians(barre), math.radians(sube)
+        fmt2 = fmt.replace("_{}", "2_{}")
+        w1, w2 = w * doblez, w * (1 - doblez)
+        if isinstance(capas, list) is False:
+            capas = [(capas, 0, 0.3)]
         for s, lado in lados:
-            w1, w2 = w * doblez, w * (1 - doblez)
-            dentro = lambda u, v: fn(u * doblez, v)  # noqa: E731
-            fuera = lambda u, v: fn(doblez + u * (1 - doblez), v)  # noqa: E731
-            e.lamina(fmt.format(lado), [lx(s, x, w1), y - a * ancla, z], [w1, a, 0], silueta(dentro, borde, inv=s < 0),
-                     rotation=[0, GIRA * barre * s, -AFUERA * sube * s], pivot=[x * s, y, z])
-            # dónde quedó la orilla del primer paño: ahí empieza el segundo
-            largo = w1 - 0.15
-            fx, fy, fz = x + largo * math.cos(b1) * math.cos(g), y + SUBE_Y * largo * math.cos(b1) * math.sin(g), z + largo * math.sin(b1)
-            e.lamina(fmt.format(lado), [lx(s, fx, w2), fy - a * ancla, fz], [w2, a, 0], silueta(fuera, borde, inv=s < 0),
-                     rotation=[0, GIRA * (barre + barre2) * s, -AFUERA * sube * s], pivot=[fx * s, fy, fz])
+            b1, b2 = fmt.format(lado), fmt2.format(lado)
+            h1 = e._hueso(b1)
+            h1["pivot"] = [round(x * s, 4), y, z]
+            h1["rotation"] = [0, GIRA * barre * s, ALZA * sube * s]
+            if not e.tiene(b2):
+                e.bone(b2, [(x + w1) * s, y, z], b1, rotation=[0, GIRA * barre2 * s, 0])
+            for fn, dz, borde in capas:
+                dentro = lambda u, v, fn=fn: fn(u * doblez, v)  # noqa: E731
+                fuera = lambda u, v, fn=fn: fn(doblez + u * (1 - doblez), v)  # noqa: E731
+                for hueso, x0, ww, f in ((b1, x, w1, dentro), (b2, x + w1, w2, fuera)):
+                    if not mitades:
+                        e.lamina(hueso, [lx(s, x0, ww), y - a * ancla, z - dz], [ww, a, 0], silueta(f, borde, inv=s < 0))
+                        continue
+                    medio = y - a * ancla + a / 2
+                    for arriba in (True, False):
+                        g = (lambda u, v, f=f: f(u, 0.5 + v * 0.5)) if arriba else (lambda u, v, f=f: f(u, v * 0.5))  # noqa: E731
+                        e.lamina(hueso, [lx(s, x0, ww), medio if arriba else medio - a / 2, z - dz], [ww, a / 2, 0],
+                                 silueta(g, borde, inv=s < 0), rotation=[ATRAS * (mitades if arriba else -mitades), 0, 0],
+                                 pivot=[x0 * s, medio, z - dz])
+            if varillas:
+                varillas(s, b1, b2, lambda u, v: (x + u * w, y - a * ancla + v * a), z)
+
+    def huesos_dragon(g1, g2, col, garra=(250, 244, 226)):
+        """Los huesos de un ala de dragón: brazo, dedo de adentro, garra del pulgar y tres dedos largos que salen de la muñeca."""
+        W = (0.30, 0.90)
+
+        def f(s, b1, b2, P, z):
+            pint = liso(col)
+            varilla(b1, s, P(0.0, 0.78), P(*W), g1, pint, z)
+            varilla(b1, s, P(W[0] - 0.01, W[1]), P(0.27, 0.10), g2, pint, z)
+            wx, wy = P(*W)
+            varilla(b1, s, (wx - g1 * 0.3, wy + g1 * 0.2), (wx + g1 * 0.2, wy + g1 * 1.7), g2 * 0.8, lambda p: fijo(garra), z)
+            for k, t in enumerate(((0.985, 0.66), (0.86, 0.14), (0.56, 0.03))):
+                varilla(b2, s, P(*W), P(*t), g2 * (1.0 if k == 0 else 0.85), pint, z)
+        return f
 
     def alitas(colores):
         """Las alitas del bebé, dibujadas píxel por píxel."""
@@ -581,9 +619,11 @@ def modelo(elemento, forma):
         if bebe:
             alitas({"d": fijo(dedo), "m": fijo(naranja), "l": fijo(amarillo)})
         elif joven:
-            alas("ala_{}", (hx, hy, hz), 6.8, 5.4, f_ala_dragon(dedo, naranja, amarillo, brilla=True), ancla=0.62, sube=12)
+            alas("ala_{}", (hx, hy, hz), 6.8, 5.4, f_ala_dragon(dedo, naranja, amarillo, brilla=True), ancla=0.62, sube=12, doblez=0.30,
+                 varillas=huesos_dragon(0.7, 0.45, dedo))
         else:
-            alas("vuelo_{}", (vx, vy, vz), 17, 12.5, f_ala_dragon(dedo, rojo, amarillo, brilla=True), ancla=0.66, sube=8)
+            alas("vuelo_{}", (vx, vy, vz), 17, 12.5, f_ala_dragon(dedo, rojo, amarillo, brilla=True), ancla=0.66, sube=8, doblez=0.30,
+                 varillas=huesos_dragon(1.3, 0.8, dedo))
     elif elemento == "agua":
         rosa, rosa2 = (255, 128, 186), (255, 208, 230)
         linea = mix(acento, oscuro, 0.3)
@@ -618,7 +658,8 @@ def modelo(elemento, forma):
             alas("ala_{}", (hx, hy - 0.6, hz), 4.8, 4.8, f_aleta(acento, brillo, linea, n=4), ancla=0.5, sube=10)
         else:
             # alas de dragón marino: brazo y dedos con la tela entre ellos
-            alas("vuelo_{}", (vx, vy, vz), 16.5, 12.5, f_ala_dragon(mix(linea, oscuro, 0.3), mix(acento, cuerpo_c, 0.35), brillo, brilla=True), ancla=0.66, sube=8)
+            alas("vuelo_{}", (vx, vy, vz), 16.5, 12.5, f_ala_dragon(mix(linea, oscuro, 0.3), mix(acento, cuerpo_c, 0.35), brillo, brilla=True),
+                 ancla=0.66, sube=8, doblez=0.30, varillas=huesos_dragon(1.2, 0.75, mix(linea, oscuro, 0.3), garra=brillo))
             alas("ala_{}", (hx, hy - 1.2, hz), 4.8, 4.2, f_aleta(acento, brillo, linea, n=4), ancla=0.5, sube=-25)
     elif elemento == "tierra":
         verde, verde2, nervio = acento, (158, 224, 114), mix(acento, oscuro, 0.55)
@@ -661,14 +702,23 @@ def modelo(elemento, forma):
                    piv=[0, py, pz])
         if adulto:
             lam_yz("punta", 0, py - 0.4, pz - 0.3, 6.5, 3.4, silueta(hoja, 0.3))
+        def nervio_3d(g):
+            """El nervio de la hoja, en relieve (la hoja se dobla en «V» sobre él)."""
+            def f(s, b1, b2, P, z):
+                pint = liso(mix(nervio, verde2, 0.35))
+                varilla(b1, s, P(0.0, 0.5), P(0.42, 0.5), g, pint, z)
+                varilla(b2, s, P(0.42, 0.5), P(0.93, 0.5), g * 0.65, pint, z)
+            return f
+
         if bebe:
-            alas("ala_{}", (hx, hy, hz), 3.2, 2.0, hoja, ancla=0.5, sube=18)
+            alas("ala_{}", (hx, hy, hz), 3.2, 2.0, hoja, ancla=0.5, sube=18, doblez=0.5)
         elif joven:
-            alas("ala_{}", (hx, hy, hz), 5.4, 3.2, hoja, ancla=0.5, sube=26)
-            alas("ala_{}", (hx, hy - 0.6, hz + 0.3), 4.0, 2.6, f_hoja(mix(verde, oscuro, 0.15), verde2, nervio), ancla=0.5, sube=-14)
+            alas("ala_{}", (hx, hy, hz), 5.8, 3.6, hoja, ancla=0.5, sube=24, mitades=12, varillas=nervio_3d(0.5))
         else:
-            alas("vuelo_{}", (vx, vy, vz), 15.5, 9.5, f_hoja(verde, verde2, nervio, muescas=0.32), ancla=0.5, sube=22)
-            alas("vuelo_{}", (vx, vy - 1.0, vz + 0.4), 11, 6.5, f_hoja(mix(verde, oscuro, 0.18), verde2, nervio, muescas=0.25), ancla=0.5, sube=-16)
+            alas("vuelo_{}", (vx, vy, vz), 15.5, 9.5, f_hoja(verde, verde2, nervio, muescas=0.32), ancla=0.5, sube=22, mitades=14,
+                 varillas=nervio_3d(0.9))
+            alas("ala_{}", (vx, vy - 1.2, vz + 0.6), 11, 6.5, f_hoja(mix(verde, oscuro, 0.18), verde2, nervio, muescas=0.25), ancla=0.5, sube=-14,
+                 barre=22, mitades=12, varillas=nervio_3d(0.7))
     elif elemento == "aire":
         nube_c, nube_s = (252, 253, 255), (200, 214, 250)
 
@@ -708,7 +758,17 @@ def modelo(elemento, forma):
                          arte(ALA_PLUMA, {"w": nube_c, "l": linea, "s": mix(nube_c, acento, 0.6)}, espejo=s < 0),
                          rotation=[0, GIRA * 20 * s, -AFUERA * 12 * s], pivot=[hx * s, hy, hz])
         else:
-            alas("vuelo_{}", (vx, vy, vz), 17.5, 13, f_ala_pluma(nube_c, mix(nube_c, acento, 0.45), acento, linea, n=8), ancla=0.64, sube=8)
+            def brazo_pluma(s, b1, b2, P, z):
+                pint = lambda p: mix(nube_s, nube_c, clamp(p.iy / max(1, p.ny - 1) * 1.6))  # noqa: E731
+                varilla(b1, s, P(0.0, arco_ala(0.0) - 0.05), P(0.45, arco_ala(0.45) - 0.03), 1.6, pint, z - 0.35, prof=1.4)
+                varilla(b2, s, P(0.45, arco_ala(0.45) - 0.03), P(0.80, arco_ala(0.80) - 0.03), 1.2, pint, z - 0.35, prof=1.1)
+
+            # plumas en tres filas, una delante de otra: las largas de la orilla, las medianas y las del hombro
+            alas("vuelo_{}", (vx, vy, vz), 17.5, 13, [
+                (f_plumas(mix(nube_c, acento, 0.35), acento, linea, n=8, largo=1.0), 0, 0.3),
+                (f_plumas(nube_c, mix(nube_c, acento, 0.45), linea, n=7, largo=0.60), 0.3, 0.3),
+                (f_plumas(nube_c, nube_c, mix(nube_c, linea, 0.5), n=6, largo=0.30), 0.6, 0.22)], ancla=0.64, sube=8, doblez=0.45,
+                varillas=brazo_pluma)
     elif elemento == "luz":
         oro, oro2 = (255, 200, 60), (255, 244, 180)
         estrella = f_estrella(oro, (255, 252, 230))
@@ -748,12 +808,27 @@ def modelo(elemento, forma):
         lucero("punta", 0, py + 0.3, pz + t_ * 0.3, t_ * 0.42)
         lam_yz("punta", 0, py + 0.3 - len(est) / 4, pz + t_ * 0.3 - len(est) / 4, len(est) / 2, len(est) / 2, arte(est, col_e))
         vena = mix(oro, oscuro, 0.25)
+
+        def venas(g, ocelo):
+            """La vena gruesa de la orilla de arriba, en relieve, y el ocelo como una gema."""
+            def f(s, b1, b2, P, z):
+                varilla(b1, s, P(0.02, 0.62), P(0.45, 0.95), g, lambda p: fijo(oro), z)
+                varilla(b2, s, P(0.45, 0.95), P(0.86, 0.87), g * 0.8, lambda p: fijo(oro), z)
+                if ocelo:
+                    ox_, oy_ = P(0.70, 0.70)
+                    e.caja(b2, [lx(s, ox_ - 0.5, 1.0), oy_ - 0.5, z - 0.3], [1.0, 1.0, 0.6], lambda p: fijo(BLANCO))
+            return f
+
         if bebe:
             alitas({"d": fijo(vena), "m": fijo(oro), "l": fijo(oro2)})
         elif joven:
-            alas("ala_{}", (hx, hy, hz), 6.2, 6.6, f_ala_hada(oro, oro2, vena, BLANCO), ancla=0.46, sube=8)
+            alas("ala_{}", (hx, hy, hz), 6.2, 6.6, f_ala_hada(oro, oro2, vena, BLANCO), ancla=0.46, sube=8, doblez=0.45, varillas=venas(0.4, False))
         else:
-            alas("vuelo_{}", (vx, vy, vz), 15.5, 15, f_ala_hada(oro, oro2, vena, BLANCO), ancla=0.46, sube=10)
+            # el lóbulo de arriba y el de abajo van aparte (cada uno aletea a su ritmo, como una mariposa)
+            alas("vuelo_{}", (vx, vy, vz), 15.5, 15, f_ala_hada(oro, oro2, vena, BLANCO, lobulos="a"), ancla=0.46, sube=10, doblez=0.45,
+                 varillas=venas(0.7, True))
+            alas("ala_{}", (vx, vy - 0.4, vz + 0.5), 15.5, 15, f_ala_hada(oro, oro2, vena, BLANCO, lobulos="b"), ancla=0.46, sube=-4, barre=26,
+                 doblez=0.36)
     else:  # sombra
         morado, lila = acento, brillo
         piel_o = mix(cuerpo_c, oscuro, 0.35)
@@ -788,9 +863,11 @@ def modelo(elemento, forma):
         if bebe:
             alitas({"d": dedo, "m": mix(morado, oscuro, 0.3), "l": morado})
         elif joven:
-            alas("ala_{}", (hx, hy, hz), 7.0, 5.6, f_ala_dragon(dedo, mix(morado, oscuro, 0.45), morado), ancla=0.62, sube=12)
+            alas("ala_{}", (hx, hy, hz), 7.0, 5.6, f_ala_dragon(dedo, mix(morado, oscuro, 0.45), morado), ancla=0.62, sube=12, doblez=0.30,
+                 varillas=huesos_dragon(0.7, 0.45, dedo, garra=lila))
         else:
-            alas("vuelo_{}", (vx, vy, vz), 17.5, 12.5, f_ala_dragon(dedo, mix(morado, oscuro, 0.5), mix(morado, lila, 0.4)), ancla=0.66, sube=8)
+            alas("vuelo_{}", (vx, vy, vz), 17.5, 12.5, f_ala_dragon(dedo, mix(morado, oscuro, 0.5), mix(morado, lila, 0.4)), ancla=0.66, sube=8,
+                 doblez=0.30, varillas=huesos_dragon(1.3, 0.8, dedo, garra=lila))
     if adulto:
         # la corona del adulto: seis gemas que giran sobre su cabeza
         for j in range(6):
@@ -798,6 +875,10 @@ def modelo(elemento, forma):
             x, z = math.cos(a_) * 6.4, math.sin(a_) * 6.4 + zc
             y = top + 1.6 + (j % 2) * 0.9
             cruz("halo", x, y, z, 1.8, 2.4, f_destello(mix(acento, brillo, 0.3), BLANCO), borde=None)
+    for fmt in ("ala", "vuelo"):
+        for s, lado in lados:
+            if not e.tiene(f"{fmt}2_{lado}"):
+                e.bone(f"{fmt}2_{lado}", e._hueso(f"{fmt}_{lado}")["pivot"], f"{fmt}_{lado}")
     nombre = f"spiritling_{elemento}_{forma}"
     geo = os.path.join(A, "geo", nombre + ".geo.json")
     g, tam = e.build(geo, os.path.join(A, "textures", "entity", nombre + ".png"))
@@ -812,162 +893,433 @@ def modelo(elemento, forma):
     return tam
 
 
+TAU = 2 * math.pi
+
+
+def sn(t, periodo, fase=0.0):
+    return math.sin(TAU * (t / periodo + fase))
+
+
+def golpe(t, a, b):
+    """Una subida y bajada suave entre a y b (0 fuera de ahí)."""
+    return math.sin(math.pi * (t - a) / (b - a)) ** 2 if a < t < b else 0.0
+
+
+def clave(t, puntos):
+    """Valor en t de una curva dada por puntos [(tiempo, valor o [x, y, z])], con entrada y salida suaves entre cada par."""
+    if t <= puntos[0][0]:
+        return puntos[0][1]
+    for (t0, v0), (t1, v1) in zip(puntos, puntos[1:]):
+        if t <= t1:
+            k = (t - t0) / max(1e-6, t1 - t0)
+            k = k * k * (3 - 2 * k)
+            if isinstance(v0, (list, tuple)):
+                return [v0[q] + (v1[q] - v0[q]) * k for q in range(3)]
+            return v0 + (v1 - v0) * k
+    return puntos[-1][1]
+
+
+def parpadeo(t, veces, dura=0.2):
+    """Cuánto están abiertos los ojos (1 = abiertos): se cierran un instante en cada tiempo de `veces`."""
+    for t0 in veces:
+        if t0 < t < t0 + dura:
+            return 1 - 0.9 * math.sin(math.pi * (t - t0) / dura)
+    return 1.0
+
+
+def vivo(t, T=3.0, alas=1.0, cola=1.0, veces=(), Ta=0.5, giro_halo=120.0):
+    """Lo que un espiritín hace siempre, esté haciendo lo que esté: flota, respira, mueve la cola por tramos (cada uno un poco
+    después que el anterior), aletea con la punta del ala retrasada, parpadea. Devuelve {(hueso, canal): [x, y, z]}."""
+    d = {}
+    d["flota", "pos"] = [0, 0.6 + 0.6 * sn(t, T), 0]
+    d["cuerpo", "rot"] = [2 * sn(t, T, 0.25), 0, 1.5 * sn(t, 2 * T)]
+    b = 0.03 * sn(t, T / 2)
+    d["cuerpo", "scale"] = [1 + b, 1 - b, 1 + b]
+    d["cuello", "rot"] = [3 * sn(t, T, 0.1), 0, 0]
+    d["cabeza", "rot"] = [2 * sn(t, T, 0.3), 9 * sn(t, 2 * T), 0]
+    d["cola", "rot"] = [4 * sn(t, T), 14 * cola * sn(t, T / 2), 0]
+    d["cola2", "rot"] = [3 * sn(t, T, -0.1), 16 * cola * sn(t, T / 2, -0.15), 0]
+    d["punta", "rot"] = [6 * sn(t, T, -0.2), 18 * cola * sn(t, T / 2, -0.3), 0]
+    d["cresta", "rot"] = [4 * sn(t, T), 0, 0]
+    d["cresta2", "rot"] = [0, 0, 8 * sn(t, T / 2)]
+    d["brazo_r", "rot"] = [0, 0, 2 + 6 * sn(t, T)]
+    d["brazo_l", "rot"] = [0, 0, -2 - 6 * sn(t, T)]
+    d["pie_r", "rot"] = [2 + 8 * sn(t, T), 0, 0]
+    d["pie_l", "rot"] = [2 + 8 * sn(t, T, 0.5), 0, 0]
+    f, f2 = sn(t, Ta), sn(t, Ta, -0.2)
+    d["ala_r", "rot"] = [0, -2 + 22 * alas * f, 0]
+    d["ala_l", "rot"] = [0, 2 - 22 * alas * f, 0]
+    d["ala2_r", "rot"] = [0, 16 * alas * f2, 0]
+    d["ala2_l", "rot"] = [0, -16 * alas * f2, 0]
+    g, g2, g3 = sn(t, T / 2), sn(t, T / 2, -0.18), sn(t, T / 2, 0.25)
+    d["vuelo_r", "rot"] = [0, 2 + 6 * g3, -2 + 24 * alas * g]
+    d["vuelo_l", "rot"] = [0, -2 - 6 * g3, 2 - 24 * alas * g]
+    d["vuelo2_r", "rot"] = [0, 8 * alas * g2, 16 * alas * g2]
+    d["vuelo2_l", "rot"] = [0, -8 * alas * g2, -16 * alas * g2]
+    d["halo", "rot"] = [0, giro_halo * t, 0]
+    d["mandibula", "rot"] = [2 * max(0.0, sn(t, T / 2)), 0, 0]
+    d["oreja_r", "rot"] = [0, 0, 0]
+    d["oreja_l", "rot"] = [0, 0, 0]
+    pj = parpadeo(t, veces)
+    d["ojo_r", "scale"] = [1, pj, 1]
+    d["ojo_l", "scale"] = [1, pj, 1]
+    return d
+
+
+def mas(d, hueso, canal, v):
+    """Suma v a lo que ya hace ese hueso."""
+    a = d.get((hueso, canal)) or ([1, 1, 1] if canal == "scale" else [0, 0, 0])
+    d[hueso, canal] = [a[q] + v[q] for q in range(3)]
+
+
+def pon(d, hueso, canal, v):
+    d[hueso, canal] = list(v)
+
+
+def anim(nombre, largo, fn, loop=False, paso=0.1):
+    """Arma una animación muestreando fn(t) -> {(hueso, canal): [x, y, z]} cada `paso` segundos."""
+    a = Anim(nombre, largo, loop)
+    n = int(round(largo / paso))
+    cuadros = [fn(min(largo, k * paso)) for k in range(n + 1)]
+    for clave_ in cuadros[0]:
+        serie = [c.get(clave_, cuadros[0][clave_]) for c in cuadros]
+        neutro = [1, 1, 1] if clave_[1] == "scale" else [0, 0, 0]
+        if all(max(abs(v[q] - neutro[q]) for q in range(3)) < 1e-4 for v in serie):
+            continue  # no se mueve: no hace falta escribirlo
+        llaves = {round(k * paso, 4): [round(x, 3) for x in v] for k, v in enumerate(serie)}
+        {"rot": a.rot, "pos": a.pos, "scale": a.scale}[clave_[1]](clave_[0], llaves)
+    return a
+
+
 def animaciones():
     an = []
-    # flotar quieto: sube y baja, respira, parpadea, mueve cresta y cola
-    L = 3.0
-    a = Anim("idle", L, True)
-    a.pos("flota", cyc([[0, 0, 0], [0, 1.2, 0]], L))
-    a.rot("cuerpo", cyc([[2, 0, 0], [-2, 0, 2], [2, 0, 0], [-2, 0, -2]], L))
-    a.scale("cuerpo", cyc([[1, 1, 1], [1.03, 0.97, 1.03]], L / 2))
-    a.rot("cresta2", cyc([[0, 0, -8], [0, 0, 8]], L / 2)).rot("cresta", cyc([[4, 0, 0], [-4, 0, 0]], L))
-    a.rot("cola", cyc([[0, -14, 0], [0, 14, 0]], L / 2)).rot("cola2", cyc([[0, -12, 0], [0, 12, 0]], L / 2, 0.2))
-    a.rot("brazo_r", cyc([[0, 0, 8], [0, 0, -4]], L)).rot("brazo_l", cyc([[0, 0, -8], [0, 0, 4]], L))
-    a.rot("pie_r", cyc([[10, 0, 0], [-6, 0, 0]], L)).rot("pie_l", cyc([[-6, 0, 0], [10, 0, 0]], L))
-    a.rot("ala_r", cyc([[0, 20, 0], [0, -25, 0]], 0.5)).rot("ala_l", cyc([[0, -20, 0], [0, 25, 0]], 0.5))
-    a.rot("halo", {0: [0, 0, 0], L: [0, 360, 0]})
-    a.rot("vuelo_r", cyc([[0, 8, 22], [0, -4, -26]], L / 2)).rot("vuelo_l", cyc([[0, -8, -22], [0, 4, 26]], L / 2))
-    a.rot("cuello", cyc([[3, 0, 0], [-3, 0, 0]], L)).rot("cabeza", cyc([[0, -9, 0], [2, 0, 0], [0, 9, 0], [2, 0, 0]], L * 2))
-    # las orejas se sacuden de vez en cuando y la punta de la cola se menea
-    a.rot("oreja_r", {0: [0, 0, 0], 1.2: [0, 0, 0], 1.3: ([-10, 0, 10], S), 1.42: ([0, 0, -4], S), 1.55: ([0, 0, 0], S), L: [0, 0, 0]})
-    a.rot("oreja_l", {0: [0, 0, 0], 1.9: [0, 0, 0], 2.0: ([-10, 0, -10], S), 2.12: ([0, 0, 4], S), 2.25: ([0, 0, 0], S), L: [0, 0, 0]})
-    a.rot("punta", cyc([[0, -12, 0], [0, 12, 0]], L / 2, 0.4))
-    for lado in ("r", "l"):
-        a.scale(f"ojo_{lado}", {0: [1, 1, 1], 2.5: [1, 1, 1], 2.58: ([1, 0.1, 1], S), 2.7: ([1, 1, 1], S), L: [1, 1, 1]})
-    an.append(a)
-    # avanzar: inclinado hacia adelante, patitas colgando hacia atrás
-    L = 0.8
-    a = Anim("walk", L, True)
-    a.pos("flota", cyc([[0, 0.3, 0], [0, 0.9, 0]], L))
-    a.rot("cuerpo", cyc([[14, 0, -3], [11, 0, 3]], L))
-    a.rot("cola", cyc([[-20, -18, 0], [-20, 18, 0]], L)).rot("cola2", cyc([[0, -16, 0], [0, 16, 0]], L, 0.2))
-    a.rot("brazo_r", [30, 0, 12]).rot("brazo_l", [30, 0, -12])
-    a.rot("pie_r", cyc([[35, 0, 0], [20, 0, 0]], L)).rot("pie_l", cyc([[20, 0, 0], [35, 0, 0]], L))
-    a.rot("cresta", [-18, 0, 0]).rot("cresta2", cyc([[-10, 0, -6], [-10, 0, 6]], L))
-    a.rot("ala_r", cyc([[0, 30, 0], [0, -35, 0]], 0.25)).rot("ala_l", cyc([[0, -30, 0], [0, 35, 0]], 0.25))
-    a.rot("vuelo_r", cyc([[0, 14, 30], [0, 0, -34]], L / 2)).rot("vuelo_l", cyc([[0, -14, -30], [0, 0, 34]], L / 2))
-    a.rot("cuello", [-10, 0, 0]).rot("cabeza", [-6, 0, 0])
-    a.rot("oreja_r", [-18, 0, 0]).rot("oreja_l", [-18, 0, 0]).rot("punta", cyc([[0, -14, 0], [0, 14, 0]], L, 0.4))
-    an.append(a)
-    a = Anim("run", L, True)
-    a.bones = {k: dict(v) for k, v in an[-1].bones.items()}
-    an.append(a)
-    # contento: brinco con vuelta
-    L = 1.2
-    a = Anim("happy", L)
-    a.pos("flota", {0: [0, 0, 0], 0.25: ([0, -1, 0], S), 0.55: ([0, 5, 0], "easeOutQuad"), 0.9: ([0, 0, 0], "easeInQuad"), L: [0, 0.6, 0]})
-    a.rot("flota", {0: [0, 0, 0], 0.25: [0, 0, 0], 0.9: ([0, 360, 0], S), L: [0, 360, 0]})
-    a.scale("cuerpo", {0: [1, 1, 1], 0.25: ([1.15, 0.8, 1.15], S), 0.5: ([0.9, 1.15, 0.9], S), 0.95: ([1.1, 0.9, 1.1], S), L: [1, 1, 1]})
-    a.rot("brazo_r", {0: [0, 0, 0], 0.4: ([0, 0, 110], S), 1.0: ([0, 0, 110], S), L: [0, 0, 0]})
-    a.rot("brazo_l", {0: [0, 0, 0], 0.4: ([0, 0, -110], S), 1.0: ([0, 0, -110], S), L: [0, 0, 0]})
-    a.rot("mandibula", {0: [0, 0, 0], 0.4: ([20, 0, 0], S), 0.95: ([20, 0, 0], S), L: [0, 0, 0]})
-    an.append(a)
-    # truco: se encoge, se estira con los brazos arriba y suelta su poder
-    L = 1.3
-    a = Anim("truco", L)
-    a.scale("cuerpo", {0: [1, 1, 1], 0.35: ([1.25, 0.7, 1.25], S), 0.55: ([0.85, 1.3, 0.85], "easeOutBack"), 0.95: ([1.05, 0.95, 1.05], S), L: [1, 1, 1]})
-    a.pos("flota", {0: [0, 0, 0], 0.35: ([0, -1.5, 0], S), 0.55: ([0, 3, 0], "easeOutBack"), L: ([0, 0.5, 0], S)})
-    a.rot("brazo_r", {0: [0, 0, 0], 0.35: ([40, 0, 20], S), 0.55: ([0, 0, 140], "easeOutBack"), 1.0: ([0, 0, 140], S), L: [0, 0, 0]})
-    a.rot("brazo_l", {0: [0, 0, 0], 0.35: ([40, 0, -20], S), 0.55: ([0, 0, -140], "easeOutBack"), 1.0: ([0, 0, -140], S), L: [0, 0, 0]})
-    a.scale("cresta", {0: [1, 1, 1], 0.35: ([0.8, 0.7, 0.8], S), 0.55: ([1.5, 1.8, 1.5], "easeOutBack"), 1.0: ([1.2, 1.3, 1.2], S), L: [1, 1, 1]})
-    a.rot("cola", {0: [0, 0, 0], 0.55: ([-35, 0, 0], "easeOutBack"), L: [0, 0, 0]})
-    a.rot("vuelo_r", {0: [0, 0, 0], 0.35: ([0, 30, -20], S), 0.55: ([0, -10, 40], "easeOutBack"), 1.0: ([0, -10, 40], S), L: [0, 0, 0]})
-    a.rot("vuelo_l", {0: [0, 0, 0], 0.35: ([0, -30, 20], S), 0.55: ([0, 10, -40], "easeOutBack"), 1.0: ([0, 10, -40], S), L: [0, 0, 0]})
-    a.rot("cuello", {0: [0, 0, 0], 0.35: ([20, 0, 0], S), 0.55: ([-25, 0, 0], "easeOutBack"), 1.0: ([-25, 0, 0], S), L: [0, 0, 0]})
-    a.rot("mandibula", {0: [0, 0, 0], 0.4: [0, 0, 0], 0.58: ([30, 0, 0], "easeOutBack"), 1.0: ([30, 0, 0], S), L: [0, 0, 0]})  # abre la boca
-    a.rot("oreja_r", {0: [0, 0, 0], 0.55: ([-25, 0, 0], S), 1.0: ([-25, 0, 0], S), L: [0, 0, 0]})
-    a.rot("oreja_l", {0: [0, 0, 0], 0.55: ([-25, 0, 0], S), 1.0: ([-25, 0, 0], S), L: [0, 0, 0]})
-    an.append(a)
-    # saludar con un bracito
-    L = 1.4
-    a = Anim("saludar", L)
-    a.rot("brazo_l", {0: [0, 0, 0], 0.2: ([0, 0, -150], S), 0.45: ([0, 0, -115], S), 0.7: ([0, 0, -150], S), 0.95: ([0, 0, -115], S), 1.2: ([0, 0, -150], S), L: [0, 0, 0]})
-    a.rot("cuerpo", {0: [0, 0, 0], 0.3: ([0, 0, -8], S), 1.1: ([0, 0, -8], S), L: [0, 0, 0]})
-    an.append(a)
-    # dormir: baja, cierra los ojos y respira lento
-    L = 4.0
-    a = Anim("dormir", L, True)
-    a.pos("flota", cyc([[0, -1.6, 0], [0, -1.2, 0]], L))
-    a.rot("cuerpo", [10, 0, 6])
-    a.scale("cuerpo", cyc([[1.05, 0.95, 1.05], [1, 1.02, 1]], L))
-    for lado in ("r", "l"):
-        a.scale(f"ojo_{lado}", [1, 0.12, 1])
-    a.rot("cresta", [14, 0, 8]).rot("cola", [0, 30, 0])
-    a.rot("ala_r", [0, 60, 0]).rot("ala_l", [0, -60, 0])
-    a.rot("vuelo_r", [0, 55, -30]).rot("vuelo_l", [0, -55, 30]).rot("cuello", [25, 0, 0]).rot("cabeza", [18, 0, 10])
-    a.rot("oreja_r", [0, 0, 16]).rot("oreja_l", [0, 0, -16])  # orejas caídas
-    an.append(a)
-    # nacer: sale de la nada girando, crece de más y se acomoda
-    L = 1.6
-    a = Anim("nacer", L)
-    a.scale("flota", {0: [0.01, 0.01, 0.01], 0.6: ([1.25, 1.25, 1.25], "easeOutBack"), 0.9: ([0.92, 0.92, 0.92], S), 1.2: ([1, 1, 1], S), L: [1, 1, 1]})
-    a.rot("flota", {0: [0, -540, 0], 0.9: ([0, 0, 0], "easeOutCubic"), L: [0, 0, 0]})
-    a.pos("flota", {0: [0, -3, 0], 0.6: ([0, 3, 0], "easeOutQuad"), 1.2: ([0, 0, 0], S), L: [0, 0, 0]})
-    an.append(a)
-    # evolucionar: gira cada vez más rápido mientras late, y al final se encoge (ahí el juego cambia el modelo)
-    L = 2.6
-    a = Anim("evolucionar", L)
-    a.rot("flota", {0: [0, 0, 0], 1.0: ([0, 360, 0], "easeInQuad"), 1.8: ([0, 1440, 0], "linear"), 2.4: ([0, 2880, 0], "linear"), L: [0, 2880, 0]})
-    a.pos("flota", {0: [0, 0, 0], 2.2: ([0, 6, 0], S), L: [0, 6, 0]})
-    a.scale("flota", {0: [1, 1, 1], 0.5: ([1.15, 1.15, 1.15], S), 0.9: ([0.95, 0.95, 0.95], S), 1.3: ([1.25, 1.25, 1.25], S), 1.7: ([0.95, 0.95, 0.95], S),
-                      2.1: ([1.4, 1.4, 1.4], S), 2.5: ([0.2, 0.2, 0.2], "easeInQuad"), L: [0.2, 0.2, 0.2]})
-    an.append(a)
-    # creció: sale del destello ya con su cuerpo nuevo: crece de golpe, abre las alas, alza el cuello y sacude la cabeza (ruge)
-    L = 2.2
-    a = Anim("crecio", L)
-    a.scale("flota", {0: [0.2, 0.2, 0.2], 0.5: ([1.35, 1.35, 1.35], "easeOutBack"), 0.9: ([0.95, 0.95, 0.95], S), 1.3: ([1.08, 1.08, 1.08], S),
-                      1.8: ([1, 1, 1], S), L: [1, 1, 1]})
-    a.pos("flota", {0: [0, 6, 0], 0.5: ([0, 7, 0], S), 1.6: ([0, 2, 0], S), L: [0, 0, 0]})
-    a.rot("vuelo_r", {0: [0, 60, -30], 0.5: ([0, -15, 45], "easeOutBack"), 1.5: ([0, -15, 45], S), L: [0, 0, 0]})
-    a.rot("vuelo_l", {0: [0, -60, 30], 0.5: ([0, 15, -45], "easeOutBack"), 1.5: ([0, 15, -45], S), L: [0, 0, 0]})
-    a.rot("ala_r", {0: [0, 60, 0], 0.5: ([0, -45, 0], "easeOutBack"), 1.5: ([0, -45, 0], S), L: [0, 0, 0]})
-    a.rot("ala_l", {0: [0, -60, 0], 0.5: ([0, 45, 0], "easeOutBack"), 1.5: ([0, 45, 0], S), L: [0, 0, 0]})
-    a.rot("cuello", {0: [20, 0, 0], 0.6: ([-32, 0, 0], "easeOutBack"), 1.5: ([-32, 0, 0], S), L: [0, 0, 0]})
-    a.rot("cabeza", {0: [0, 0, 0], 0.6: ([-18, 0, 0], S), 0.8: ([-18, 0, 9], S), 1.0: ([-18, 0, -9], S), 1.2: ([-18, 0, 9], S), 1.5: ([-18, 0, 0], S),
-                     L: [0, 0, 0]})
-    a.rot("brazo_r", {0: [0, 0, 0], 0.6: ([-40, 0, 25], S), 1.5: ([-40, 0, 25], S), L: [0, 0, 0]})
-    a.rot("brazo_l", {0: [0, 0, 0], 0.6: ([-40, 0, -25], S), 1.5: ([-40, 0, -25], S), L: [0, 0, 0]})
-    a.scale("cresta", {0: [1, 1, 1], 0.6: ([1.5, 1.8, 1.5], "easeOutBack"), 1.5: ([1.2, 1.3, 1.2], S), L: [1, 1, 1]})
-    a.rot("cola", {0: [0, 0, 0], 0.6: ([-30, 0, 0], "easeOutBack"), 1.5: ([-30, 0, 0], S), L: [0, 0, 0]})
-    a.rot("mandibula", {0: [0, 0, 0], 0.5: [0, 0, 0], 0.7: ([34, 0, 0], "easeOutBack"), 1.5: ([34, 0, 0], S), L: [0, 0, 0]})  # ruge
-    an.append(a)
-    # bailar: se mece de lado a lado con los brazos arriba, brinquitos al ritmo
-    L = 1.0
-    a = Anim("bailar", L, True)
-    a.pos("flota", cyc([[0, 0, 0], [0, 1.6, 0]], L / 2))
-    a.rot("cuerpo", cyc([[0, 0, -14], [0, 0, 14]], L))
-    a.rot("brazo_r", cyc([[0, 0, 120], [0, 0, 60]], L / 2)).rot("brazo_l", cyc([[0, 0, -60], [0, 0, -120]], L / 2))
-    a.rot("pie_r", cyc([[25, 0, 0], [-10, 0, 0]], L)).rot("pie_l", cyc([[-10, 0, 0], [25, 0, 0]], L))
-    a.rot("cresta", cyc([[0, 0, 10], [0, 0, -10]], L)).rot("cola", cyc([[0, -25, 0], [0, 25, 0]], L / 2))
-    a.rot("ala_r", cyc([[0, 30, 0], [0, -35, 0]], 0.25)).rot("ala_l", cyc([[0, -30, 0], [0, 35, 0]], 0.25))
-    a.rot("vuelo_r", cyc([[0, 0, 30], [0, 0, -20]], L / 2)).rot("vuelo_l", cyc([[0, 0, -30], [0, 0, 20]], L / 2))
-    a.rot("cabeza", cyc([[0, 0, 12], [0, 0, -12]], L))
-    a.rot("mandibula", cyc([[14, 0, 0], [2, 0, 0]], L / 2)).rot("oreja_r", cyc([[0, 0, 10], [0, 0, -6]], L / 2)).rot("oreja_l", cyc([[0, 0, -10], [0, 0, 6]], L / 2))
-    an.append(a)
-    # asustado: encogido, tiembla y se tapa los ojos con las manitas
-    L = 0.3
-    a = Anim("asustado", L, True)
-    a.pos("flota", cyc([[0.15, -1.2, 0], [-0.15, -1.2, 0]], L, ease="linear"))
-    a.scale("cuerpo", [1.06, 0.9, 1.06])
-    a.rot("brazo_r", [-80, -35, 0]).rot("brazo_l", [-80, 35, 0])
-    a.rot("cresta", cyc([[20, 0, 6], [20, 0, -6]], L, ease="linear")).rot("cola", [35, 0, 0])
-    a.rot("ala_r", [0, 60, 0]).rot("ala_l", [0, -60, 0])
-    a.rot("vuelo_r", [0, 60, -35]).rot("vuelo_l", [0, -60, 35]).rot("cuello", [30, 0, 0]).rot("cabeza", [25, 0, 0])
-    a.rot("oreja_r", [-38, 0, 12]).rot("oreja_l", [-38, 0, -12])  # orejas pegadas hacia atrás
-    an.append(a)
-    # sentado (en la cabeza de su dueño): tranquilo, patitas colgando que se columpian
-    L = 2.4
-    a = Anim("sentado", L, True)
-    a.pos("flota", [0, -1.0, 0])
-    a.scale("cuerpo", cyc([[1.04, 0.96, 1.04], [1, 1.01, 1]], L))
-    a.rot("pie_r", cyc([[-50, 0, 0], [-25, 0, 0]], L / 2)).rot("pie_l", cyc([[-25, 0, 0], [-50, 0, 0]], L / 2))
-    a.rot("brazo_r", [0, 0, 12]).rot("brazo_l", [0, 0, -12])
-    a.rot("cresta2", cyc([[0, 0, -6], [0, 0, 6]], L)).rot("cola", cyc([[0, -18, 0], [0, 18, 0]], L))
-    a.rot("ala_r", [0, 40, 0]).rot("ala_l", [0, -40, 0])
-    for lado in ("r", "l"):
-        a.scale(f"ojo_{lado}", {0: [1, 1, 1], 1.9: [1, 1, 1], 1.98: ([1, 0.1, 1], S), 2.1: ([1, 1, 1], S), L: [1, 1, 1]})
-    an.append(a)
-    save_anims("spiritling", an, os.path.join(A, "animations", "spiritling.animation.json"))
+
+    # ---- quieto: todo lo de «vivo» y, además, parpadea (una vez y luego dos seguidas), ladea la cabeza y sacude las orejas
+    def idle(t):
+        d = vivo(t, veces=(1.8, 4.6, 4.9))
+        mas(d, "cabeza", "rot", [0, 0, 10 * golpe(t, 3.0, 3.9)])
+        o1, o2, o3 = golpe(t, 1.2, 1.5), golpe(t, 3.5, 3.8), golpe(t, 5.3, 5.6)
+        pon(d, "oreja_r", "rot", [-10 * (o1 + o3), 0, 10 * (o1 + o3)])
+        pon(d, "oreja_l", "rot", [-10 * (o2 + o3), 0, -10 * (o2 + o3)])
+        return d
+    an.append(anim("idle", 6.0, idle, True))
+
+    # ---- avanzar: echado hacia adelante, patas hacia atrás, la cola ondea detrás y aletea más fuerte
+    def walk(t):
+        d = vivo(t, T=1.0, alas=1.3, cola=1.25, veces=(0.6,), giro_halo=360.0)
+        pon(d, "flota", "pos", [0, 0.6 + 0.3 * sn(t, 1.0), 0])
+        pon(d, "cuerpo", "rot", [13 + 1.5 * sn(t, 1.0), 0, 3 * sn(t, 1.0, 0.25)])
+        mas(d, "cola", "rot", [-20, 0, 0])
+        pon(d, "brazo_r", "rot", [30 + 4 * sn(t, 0.5), 0, 12])
+        pon(d, "brazo_l", "rot", [30 + 4 * sn(t, 0.5, 0.5), 0, -12])
+        pon(d, "pie_r", "rot", [28 + 8 * sn(t, 1.0), 0, 0])
+        pon(d, "pie_l", "rot", [28 + 8 * sn(t, 1.0, 0.5), 0, 0])
+        pon(d, "cresta", "rot", [-18, 0, 0])
+        pon(d, "cresta2", "rot", [-10, 0, 6 * sn(t, 0.5)])
+        pon(d, "cuello", "rot", [-10, 0, 0])
+        pon(d, "cabeza", "rot", [-6 + 1.5 * sn(t, 0.5), 0, 0])
+        pon(d, "oreja_r", "rot", [-18 + 4 * sn(t, 0.5), 0, 0])
+        pon(d, "oreja_l", "rot", [-18 + 4 * sn(t, 0.5, 0.3), 0, 0])
+        return d
+    an.append(anim("walk", 1.0, walk, True))
+    an.append(anim("run", 1.0, walk, True))
+
+    # ---- contento: brinco con vuelta, boca abierta, cola a toda prisa
+    def happy(t):
+        d = vivo(t, T=1.2, alas=1.6, cola=0.0, veces=(1.0,))
+        pon(d, "flota", "pos", [0, clave(t, [(0, 0.6), (0.25, -1), (0.55, 5), (0.9, 0), (1.2, 0.6)]), 0])
+        pon(d, "flota", "rot", [0, clave(t, [(0, 0), (0.25, 0), (0.9, 360), (1.2, 360)]), 0])
+        pon(d, "cuerpo", "scale", clave(t, [(0, [1, 1, 1]), (0.25, [1.15, 0.8, 1.15]), (0.5, [0.9, 1.15, 0.9]), (0.95, [1.1, 0.9, 1.1]), (1.2, [1, 1, 1])]))
+        z = clave(t, [(0, 0), (0.4, 110), (1.0, 110), (1.2, 0)])
+        pon(d, "brazo_r", "rot", [0, 0, z])
+        pon(d, "brazo_l", "rot", [0, 0, -z])
+        pon(d, "mandibula", "rot", [clave(t, [(0, 0), (0.4, 22), (0.95, 22), (1.2, 0)]), 0, 0])
+        w = 28 * sn(t, 0.3)
+        pon(d, "cola", "rot", [-12, w, 0])
+        pon(d, "cola2", "rot", [0, 28 * sn(t, 0.3, -0.15), 0])
+        pon(d, "punta", "rot", [0, 30 * sn(t, 0.3, -0.3), 0])
+        return d
+    an.append(anim("happy", 1.2, happy, paso=0.05))
+
+    # ---- truco: se encoge, se estira con los brazos arriba, abre las alas y la boca y suelta su poder
+    def truco(t):
+        d = vivo(t, T=1.3, alas=0.0, veces=())
+        pon(d, "cuerpo", "scale", clave(t, [(0, [1, 1, 1]), (0.35, [1.25, 0.7, 1.25]), (0.55, [0.85, 1.3, 0.85]), (0.95, [1.05, 0.95, 1.05]), (1.3, [1, 1, 1])]))
+        pon(d, "flota", "pos", [0, clave(t, [(0, 0.6), (0.35, -1.5), (0.55, 3), (1.3, 0.6)]), 0])
+        br = clave(t, [(0, [0, 0, 0]), (0.35, [40, 0, 20]), (0.55, [0, 0, 140]), (1.0, [0, 0, 140]), (1.3, [0, 0, 0])])
+        pon(d, "brazo_r", "rot", br)
+        pon(d, "brazo_l", "rot", [br[0], 0, -br[2]])
+        pon(d, "cresta", "scale", clave(t, [(0, [1, 1, 1]), (0.35, [0.8, 0.7, 0.8]), (0.55, [1.5, 1.8, 1.5]), (1.0, [1.2, 1.3, 1.2]), (1.3, [1, 1, 1])]))
+        pon(d, "cola", "rot", [clave(t, [(0, 0), (0.55, -35), (1.3, 0)]), 0, 0])
+        pon(d, "cola2", "rot", [clave(t, [(0, 0), (0.65, -25), (1.3, 0)]), 0, 0])
+        v = clave(t, [(0, [0, 0, 0]), (0.35, [0, 30, -20]), (0.55, [0, -10, 40]), (1.0, [0, -10, 40]), (1.3, [0, 0, 0])])
+        pon(d, "vuelo_r", "rot", v)
+        pon(d, "vuelo_l", "rot", [0, -v[1], -v[2]])
+        v2 = clave(t, [(0, 0), (0.35, 30), (0.62, -24), (1.0, -24), (1.3, 0)])  # la punta se pliega y luego se abre de golpe
+        pon(d, "vuelo2_r", "rot", [0, v2, 0])
+        pon(d, "vuelo2_l", "rot", [0, -v2, 0])
+        al = clave(t, [(0, 0), (0.35, 40), (0.55, -40), (1.0, -40), (1.3, 0)])
+        pon(d, "ala_r", "rot", [0, al, 0])
+        pon(d, "ala_l", "rot", [0, -al, 0])
+        pon(d, "ala2_r", "rot", [0, al * 0.6, 0])
+        pon(d, "ala2_l", "rot", [0, -al * 0.6, 0])
+        pon(d, "cuello", "rot", [clave(t, [(0, 0), (0.35, 20), (0.55, -25), (1.0, -25), (1.3, 0)]), 0, 0])
+        pon(d, "mandibula", "rot", [clave(t, [(0, 0), (0.4, 0), (0.58, 30), (1.0, 30), (1.3, 0)]), 0, 0])
+        o = clave(t, [(0, 0), (0.55, -25), (1.0, -25), (1.3, 0)])
+        pon(d, "oreja_r", "rot", [o, 0, 0])
+        pon(d, "oreja_l", "rot", [o, 0, 0])
+        return d
+    an.append(anim("truco", 1.3, truco, paso=0.05))
+
+    # ---- saludar con un bracito
+    def saludar(t):
+        d = vivo(t, T=1.4, veces=(0.9,))
+        pon(d, "brazo_l", "rot", [0, 0, clave(t, [(0, 0), (0.2, -150), (0.45, -115), (0.7, -150), (0.95, -115), (1.2, -150), (1.4, 0)])])
+        mas(d, "cuerpo", "rot", [0, 0, clave(t, [(0, 0), (0.3, -8), (1.1, -8), (1.4, 0)])])
+        mas(d, "cabeza", "rot", [0, 0, clave(t, [(0, 0), (0.3, 8), (1.1, 8), (1.4, 0)])])
+        pon(d, "mandibula", "rot", [clave(t, [(0, 0), (0.3, 12), (1.1, 12), (1.4, 0)]), 0, 0])
+        return d
+    an.append(anim("saludar", 1.4, saludar, paso=0.05))
+
+    # ---- dormir: baja, cierra los ojos, pliega las alas y respira lento; de vez en cuando se le mueve la punta de la cola
+    def dormir(t):
+        b = sn(t, 4.0)
+        d = {}
+        pon(d, "flota", "pos", [0, -1.4 + 0.2 * b, 0])
+        pon(d, "cuerpo", "rot", [10, 0, 6])
+        pon(d, "cuerpo", "scale", [1.025 + 0.025 * b, 0.985 - 0.035 * b, 1.025 + 0.025 * b])
+        pon(d, "ojo_r", "scale", [1, 0.12, 1])
+        pon(d, "ojo_l", "scale", [1, 0.12, 1])
+        pon(d, "cresta", "rot", [14, 0, 8])
+        pon(d, "cola", "rot", [0, 30, 0])
+        pon(d, "cola2", "rot", [0, 24, 0])
+        pon(d, "punta", "rot", [0, 20 + 14 * golpe(t, 2.6, 3.1), 0])
+        pon(d, "ala_r", "rot", [0, 60, 0])
+        pon(d, "ala_l", "rot", [0, -60, 0])
+        pon(d, "ala2_r", "rot", [0, 30, 0])
+        pon(d, "ala2_l", "rot", [0, -30, 0])
+        pon(d, "vuelo_r", "rot", [0, 55, -30 + 2 * b])
+        pon(d, "vuelo_l", "rot", [0, -55, 30 - 2 * b])
+        pon(d, "vuelo2_r", "rot", [0, 40, 0])
+        pon(d, "vuelo2_l", "rot", [0, -40, 0])
+        pon(d, "cuello", "rot", [25, 0, 0])
+        pon(d, "cabeza", "rot", [18 + 1.5 * b, 0, 10])
+        pon(d, "oreja_r", "rot", [0, 0, 16 - 6 * golpe(t, 1.0, 1.3)])
+        pon(d, "oreja_l", "rot", [0, 0, -16])
+        pon(d, "mandibula", "rot", [3 + 3 * b, 0, 0])
+        pon(d, "halo", "rot", [0, 90 * t, 0])
+        return d
+    an.append(anim("dormir", 4.0, dormir, True))
+
+    # ---- nacer: sale de la nada girando, crece de más y se acomoda
+    def nacer(t):
+        d = vivo(t, T=1.6, alas=1.4, veces=(1.2,))
+        k = clave(t, [(0, 0.01), (0.6, 1.25), (0.9, 0.92), (1.2, 1), (1.6, 1)])
+        pon(d, "flota", "scale", [k, k, k])
+        pon(d, "flota", "rot", [0, clave(t, [(0, -540), (0.9, 0), (1.6, 0)]), 0])
+        pon(d, "flota", "pos", [0, clave(t, [(0, -3), (0.6, 3), (1.2, 0.6), (1.6, 0.6)]), 0])
+        pon(d, "mandibula", "rot", [clave(t, [(0, 0), (0.6, 18), (1.2, 0)]), 0, 0])
+        return d
+    an.append(anim("nacer", 1.6, nacer, paso=0.05))
+
+    # ---- evolucionar: gira cada vez más rápido mientras late, y al final se encoge (ahí el juego cambia el modelo)
+    def evolucionar(t):
+        d = vivo(t, T=2.6, alas=1.5)
+        pon(d, "flota", "rot", [0, clave(t, [(0, 0), (1.0, 360), (1.8, 1440), (2.4, 2880), (2.6, 2880)]), 0])
+        pon(d, "flota", "pos", [0, clave(t, [(0, 0.6), (2.2, 6), (2.6, 6)]), 0])
+        k = clave(t, [(0, 1), (0.5, 1.15), (0.9, 0.95), (1.3, 1.25), (1.7, 0.95), (2.1, 1.4), (2.5, 0.2), (2.6, 0.2)])
+        pon(d, "flota", "scale", [k, k, k])
+        return d
+    an.append(anim("evolucionar", 2.6, evolucionar, paso=0.05))
+
+    # ---- creció: sale del destello ya con su cuerpo nuevo: crece de golpe, abre las alas, alza el cuello y ruge
+    def crecio(t):
+        d = vivo(t, T=2.2, alas=0.0)
+        k = clave(t, [(0, 0.2), (0.5, 1.35), (0.9, 0.95), (1.3, 1.08), (1.8, 1), (2.2, 1)])
+        pon(d, "flota", "scale", [k, k, k])
+        pon(d, "flota", "pos", [0, clave(t, [(0, 6), (0.5, 7), (1.6, 2), (2.2, 0.6)]), 0])
+        v = clave(t, [(0, [0, 60, -30]), (0.5, [0, -15, 45]), (1.5, [0, -15, 45]), (2.2, [0, 0, 0])])
+        tiembla = 3 * sn(t, 0.2) * golpe(t, 0.6, 1.6)  # las alas le tiemblan mientras ruge
+        pon(d, "vuelo_r", "rot", [0, v[1], v[2] + tiembla])
+        pon(d, "vuelo_l", "rot", [0, -v[1], -v[2] - tiembla])
+        v2 = clave(t, [(0, 40), (0.6, -26), (1.5, -26), (2.2, 0)])
+        pon(d, "vuelo2_r", "rot", [0, v2, 0])
+        pon(d, "vuelo2_l", "rot", [0, -v2, 0])
+        al = clave(t, [(0, 60), (0.5, -45), (1.5, -45), (2.2, 0)])
+        pon(d, "ala_r", "rot", [0, al, 0])
+        pon(d, "ala_l", "rot", [0, -al, 0])
+        pon(d, "ala2_r", "rot", [0, al * 0.5, 0])
+        pon(d, "ala2_l", "rot", [0, -al * 0.5, 0])
+        pon(d, "cuello", "rot", [clave(t, [(0, 20), (0.6, -32), (1.5, -32), (2.2, 0)]), 0, 0])
+        pon(d, "cabeza", "rot", [clave(t, [(0, 0), (0.6, -18), (1.5, -18), (2.2, 0)]), 0, 9 * sn(t, 0.4) * golpe(t, 0.6, 1.6)])
+        b = clave(t, [(0, [0, 0, 0]), (0.6, [-40, 0, 25]), (1.5, [-40, 0, 25]), (2.2, [0, 0, 0])])
+        pon(d, "brazo_r", "rot", b)
+        pon(d, "brazo_l", "rot", [b[0], 0, -b[2]])
+        pon(d, "cresta", "scale", clave(t, [(0, [1, 1, 1]), (0.6, [1.5, 1.8, 1.5]), (1.5, [1.2, 1.3, 1.2]), (2.2, [1, 1, 1])]))
+        pon(d, "cola", "rot", [clave(t, [(0, 0), (0.6, -30), (1.5, -30), (2.2, 0)]), 12 * sn(t, 0.5), 0])
+        pon(d, "cola2", "rot", [clave(t, [(0, 0), (0.7, -22), (1.5, -22), (2.2, 0)]), 14 * sn(t, 0.5, -0.15), 0])
+        pon(d, "mandibula", "rot", [clave(t, [(0, 0), (0.5, 0), (0.7, 34), (1.5, 34), (2.2, 0)]), 0, 0])
+        o = clave(t, [(0, 0), (0.6, -28), (1.5, -28), (2.2, 0)])
+        pon(d, "oreja_r", "rot", [o, 0, 0])
+        pon(d, "oreja_l", "rot", [o, 0, 0])
+        return d
+    an.append(anim("crecio", 2.2, crecio, paso=0.05))
+
+    # ---- bailar: se mece de lado a lado con los brazos arriba, brinquitos al ritmo, canta
+    def bailar(t):
+        d = vivo(t, T=1.0, alas=1.2, cola=1.6, veces=(0.5,), giro_halo=360.0)
+        pon(d, "flota", "pos", [0, 0.8 + 0.8 * sn(t, 0.5), 0])
+        pon(d, "cuerpo", "rot", [0, 0, 14 * sn(t, 1.0)])
+        pon(d, "brazo_r", "rot", [0, 0, 90 + 30 * sn(t, 0.5)])
+        pon(d, "brazo_l", "rot", [0, 0, -90 - 30 * sn(t, 0.5, 0.5)])
+        pon(d, "pie_r", "rot", [8 + 18 * sn(t, 1.0), 0, 0])
+        pon(d, "pie_l", "rot", [8 + 18 * sn(t, 1.0, 0.5), 0, 0])
+        pon(d, "cresta", "rot", [0, 0, 10 * sn(t, 1.0, 0.5)])
+        pon(d, "cabeza", "rot", [0, 0, 12 * sn(t, 1.0, 0.1)])
+        pon(d, "mandibula", "rot", [8 + 6 * sn(t, 0.5), 0, 0])
+        pon(d, "oreja_r", "rot", [0, 0, 2 + 8 * sn(t, 0.5)])
+        pon(d, "oreja_l", "rot", [0, 0, -2 - 8 * sn(t, 0.5)])
+        return d
+    an.append(anim("bailar", 1.0, bailar, True, paso=0.05))
+
+    # ---- asustado: encogido, tiembla, se tapa los ojos con las manitas, orejas hacia atrás, cola entre las patas
+    def asustado(t):
+        d = {}
+        pon(d, "flota", "pos", [0.15 * sn(t, 0.1), -1.2, 0])
+        pon(d, "cuerpo", "scale", [1.06, 0.9, 1.06])
+        pon(d, "brazo_r", "rot", [-80, -35, 0])
+        pon(d, "brazo_l", "rot", [-80, 35, 0])
+        pon(d, "cresta", "rot", [20, 0, 6 * sn(t, 0.15)])
+        pon(d, "cola", "rot", [35, 0, 0])
+        pon(d, "cola2", "rot", [22, 0, 0])
+        pon(d, "punta", "rot", [10, 8 * sn(t, 0.15), 0])
+        pon(d, "ala_r", "rot", [0, 60, 0])
+        pon(d, "ala_l", "rot", [0, -60, 0])
+        pon(d, "ala2_r", "rot", [0, 35, 0])
+        pon(d, "ala2_l", "rot", [0, -35, 0])
+        pon(d, "vuelo_r", "rot", [0, 60, -35])
+        pon(d, "vuelo_l", "rot", [0, -60, 35])
+        pon(d, "vuelo2_r", "rot", [0, 45, 0])
+        pon(d, "vuelo2_l", "rot", [0, -45, 0])
+        pon(d, "cuello", "rot", [30, 0, 0])
+        pon(d, "cabeza", "rot", [25, 0, 0])
+        pon(d, "oreja_r", "rot", [-38, 0, 12])
+        pon(d, "oreja_l", "rot", [-38, 0, -12])
+        pon(d, "ojo_r", "scale", [1, 0.35, 1])
+        pon(d, "ojo_l", "scale", [1, 0.35, 1])
+        return d
+    an.append(anim("asustado", 0.3, asustado, True, paso=0.025))
+
+    # ---- sentado (en la cabeza de su dueño): tranquilo, patitas colgando que se columpian
+    def sentado(t):
+        d = vivo(t, T=2.4, alas=0.25, cola=0.8, veces=(1.9, 3.6), Ta=0.6, giro_halo=150.0)
+        pon(d, "flota", "pos", [0, -1.0, 0])
+        pon(d, "pie_r", "rot", [-38 + 12 * sn(t, 1.2), 0, 0])
+        pon(d, "pie_l", "rot", [-38 + 12 * sn(t, 1.2, 0.5), 0, 0])
+        pon(d, "brazo_r", "rot", [0, 0, 12])
+        pon(d, "brazo_l", "rot", [0, 0, -12])
+        pon(d, "vuelo_r", "rot", [0, 40, -16 + 3 * sn(t, 2.4)])
+        pon(d, "vuelo_l", "rot", [0, -40, 16 - 3 * sn(t, 2.4)])
+        pon(d, "vuelo2_r", "rot", [0, 30, 0])
+        pon(d, "vuelo2_l", "rot", [0, -30, 0])
+        o = golpe(t, 2.9, 3.2)
+        pon(d, "oreja_r", "rot", [-8 * o, 0, 8 * o])
+        pon(d, "oreja_l", "rot", [-8 * o, 0, -8 * o])
+        return d
+    an.append(anim("sentado", 4.8, sentado, True))
+
+    # ================================================================ gestos (de vez en cuando, cuando está tranquilo)
+    # ---- estirarse y bostezar: baja el pecho, alza la cola, abre las alas hasta la punta, bosteza con los ojos cerrados
+    def estirar(t):
+        d = vivo(t, T=2.4, alas=0.0, cola=0.3)
+        k = clave(t, [(0, 0), (0.6, 1), (1.6, 1), (2.4, 0)])
+        mas(d, "cuerpo", "rot", [12 * k, 0, 0])
+        pon(d, "cuerpo", "scale", [1 - 0.04 * k, 1 - 0.05 * k, 1 + 0.12 * k])
+        pon(d, "cola", "rot", [-30 * k, 0, 0])
+        pon(d, "cola2", "rot", [-24 * k, 0, 0])
+        pon(d, "punta", "rot", [-16 * k, 10 * sn(t, 0.6) * k, 0])
+        pon(d, "brazo_r", "rot", [-45 * k, 0, 6])
+        pon(d, "brazo_l", "rot", [-45 * k, 0, -6])
+        pon(d, "pie_r", "rot", [30 * k, 0, 0])
+        pon(d, "pie_l", "rot", [30 * k, 0, 0])
+        pon(d, "vuelo_r", "rot", [0, -12 * k, 38 * k])
+        pon(d, "vuelo_l", "rot", [0, 12 * k, -38 * k])
+        pon(d, "vuelo2_r", "rot", [0, -26 * k, 0])
+        pon(d, "vuelo2_l", "rot", [0, 26 * k, 0])
+        pon(d, "ala_r", "rot", [0, -38 * k, 0])
+        pon(d, "ala_l", "rot", [0, 38 * k, 0])
+        pon(d, "ala2_r", "rot", [0, -20 * k, 0])
+        pon(d, "ala2_l", "rot", [0, 20 * k, 0])
+        pon(d, "cuello", "rot", [-22 * k, 0, 0])
+        pon(d, "cabeza", "rot", [-14 * k, 0, 0])
+        pon(d, "mandibula", "rot", [clave(t, [(0, 0), (0.5, 4), (0.9, 34), (1.5, 34), (1.9, 0), (2.4, 0)]), 0, 0])
+        oj = clave(t, [(0, 1), (0.6, 0.12), (1.7, 0.12), (2.0, 1), (2.4, 1)])
+        pon(d, "ojo_r", "scale", [1, oj, 1])
+        pon(d, "ojo_l", "scale", [1, oj, 1])
+        pon(d, "oreja_r", "rot", [-22 * k, 0, 8 * k])
+        pon(d, "oreja_l", "rot", [-22 * k, 0, -8 * k])
+        return d
+    an.append(anim("estirar", 2.4, estirar, paso=0.05))
+
+    # ---- sacudirse (como un perrito mojado): el cuerpo y la cabeza van y vienen rápido y se va calmando
+    def sacudir(t):
+        d = vivo(t, T=1.2, alas=0.4, cola=0.0)
+        fuerza = golpe(t, 0.05, 1.1)
+        w = sn(t, 0.16) * fuerza
+        mas(d, "cuerpo", "rot", [0, 0, 16 * w])
+        pon(d, "cabeza", "rot", [0, 0, -26 * sn(t, 0.16, 0.12) * fuerza])
+        pon(d, "oreja_r", "rot", [0, 0, 30 * sn(t, 0.16, 0.3) * fuerza])
+        pon(d, "oreja_l", "rot", [0, 0, 30 * sn(t, 0.16, 0.3) * fuerza])
+        pon(d, "cola", "rot", [0, 26 * sn(t, 0.16, -0.2) * fuerza, 0])
+        pon(d, "cola2", "rot", [0, 30 * sn(t, 0.16, -0.4) * fuerza, 0])
+        pon(d, "punta", "rot", [0, 34 * sn(t, 0.16, -0.6) * fuerza, 0])
+        pon(d, "cresta", "rot", [0, 0, -20 * sn(t, 0.16, 0.2) * fuerza])
+        pon(d, "cresta2", "rot", [0, 0, -24 * sn(t, 0.16, 0.05) * fuerza])
+        pon(d, "vuelo_r", "rot", [0, 20 * fuerza, -10 * fuerza + 10 * w])
+        pon(d, "vuelo_l", "rot", [0, -20 * fuerza, 10 * fuerza + 10 * w])
+        pon(d, "ala_r", "rot", [0, 30 * w, 0])
+        pon(d, "ala_l", "rot", [0, 30 * w, 0])
+        oj = 1 - 0.85 * (1 if fuerza > 0.15 else 0)
+        pon(d, "ojo_r", "scale", [1, oj, 1])
+        pon(d, "ojo_l", "scale", [1, oj, 1])
+        return d
+    an.append(anim("sacudir", 1.2, sacudir, paso=0.04))
+
+    # ---- curioso: estira el cuello, ladea la cabeza a un lado y al otro, para las orejas y parpadea
+    def curioso(t):
+        d = vivo(t, T=2.0, alas=0.6, veces=(0.7, 1.5))
+        k = clave(t, [(0, 0), (0.35, 1), (1.65, 1), (2.0, 0)])
+        lado = clave(t, [(0, 0), (0.4, 20), (0.95, 20), (1.25, -16), (1.7, -16), (2.0, 0)])
+        pon(d, "cuello", "rot", [-12 * k, 0, 0])
+        pon(d, "cabeza", "rot", [-4 * k, lado * 0.3, lado])
+        pon(d, "oreja_r", "rot", [10 * k, 0, -6 * k + 8 * golpe(t, 1.0, 1.25)])
+        pon(d, "oreja_l", "rot", [10 * k, 0, 6 * k - 8 * golpe(t, 0.45, 0.7)])
+        pon(d, "punta", "rot", [0, 22 * sn(t, 0.5), 0])
+        return d
+    an.append(anim("curioso", 2.0, curioso, paso=0.05))
+
+    # ---- menear la cola: contento sin brincar; la cola a toda prisa, el cuerpo se contonea, jadea
+    def colita(t):
+        d = vivo(t, T=1.6, alas=1.2, cola=0.0, veces=(1.1,))
+        k = golpe(t, 0.0, 1.6) ** 0.5
+        pon(d, "cola", "rot", [-14 * k, 30 * sn(t, 0.2) * k, 0])
+        pon(d, "cola2", "rot", [-8 * k, 34 * sn(t, 0.2, -0.18) * k, 0])
+        pon(d, "punta", "rot", [0, 38 * sn(t, 0.2, -0.36) * k, 0])
+        mas(d, "cuerpo", "rot", [0, 6 * sn(t, 0.2, 0.5) * k, 5 * sn(t, 0.4) * k])
+        pon(d, "flota", "pos", [0, 0.6 + 0.5 * abs(sn(t, 0.8)) * k, 0])
+        pon(d, "mandibula", "rot", [(10 + 4 * sn(t, 0.2)) * k, 0, 0])
+        pon(d, "oreja_r", "rot", [0, 0, 8 * k])
+        pon(d, "oreja_l", "rot", [0, 0, -8 * k])
+        return d
+    an.append(anim("colita", 1.6, colita, paso=0.04))
+
+    ruta = os.path.join(A, "animations", "spiritling.animation.json")
+    save_anims("spiritling", an, ruta)
+    with open(ruta) as f:  # sin sangrías: son muchas llaves (una cada décima de segundo) y así pesa la tercera parte
+        todo = json.load(f)
+    with open(ruta, "w") as f:
+        json.dump(todo, f, separators=(",", ":"))
+    return len(an)
 
 
 def main():
@@ -975,8 +1327,8 @@ def main():
         for f in (0, 1, 2):
             tam = modelo(e, f)
             print(f"  {e}_{f}: textura {tam[0]}x{tam[1]}")
-    animaciones()
-    print("espiritines listos: 18 modelos y 13 animaciones")
+    n = animaciones()
+    print(f"espiritines listos: 18 modelos y {n} animaciones")
 
 
 if __name__ == "__main__":

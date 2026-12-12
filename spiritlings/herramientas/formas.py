@@ -109,9 +109,12 @@ def f_ala_dragon(dedo, m0, m1, brilla=False):
             return fijo(dedo) if brilla else dedo
         g = clamp((arriba(u) - v) / max(0.05, arriba(u) - abajo(u)))
         c = mix(m0, m1, g * 0.9 + 0.1 * u)
-        # pliegues de la tela: rayitas suaves que bajan
-        if int(u * 23 + v * 5) % 5 == 0 and d > 0.07:
-            c = luz(c, -0.10)
+        if d < 0.075:
+            c = mix(c, dedo, 0.4)  # la sombra que hace el hueso sobre la tela
+        elif v - abajo(u) < 0.055:
+            c = luz(c, 0.22)  # la orilla, más delgada, deja pasar la luz
+        elif int(u * 23 + v * 5) % 5 == 0:
+            c = luz(c, -0.10)  # pliegues de la tela
         return fijo(c) if brilla else c
     return fn
 
@@ -255,6 +258,34 @@ def f_pluma(c, claro, eje):
     return fn
 
 
+def arco_ala(u):
+    """La orilla de arriba de un ala de plumas (sube hasta media ala y baja hacia la punta)."""
+    return 0.60 + 0.37 * math.sin(min(1.0, u / 0.5) * math.pi / 2) - 0.34 * max(0.0, (u - 0.5) / 0.5) ** 1.7
+
+
+def f_plumas(c, punta, linea, n=7, largo=1.0):
+    """Una fila de plumas que cuelga del arco del ala (raíz en u = 0). largo: 1 = las plumas largas de la orilla; menos = las
+    filas de arriba, más cortas. Varias filas, una delante de otra, dan un ala con relieve."""
+    def abajo(u):
+        k = min(n - 1, int(u * n))
+        cu = (k + 0.5) / n
+        s = (u * n - k) * 2 - 1
+        return arco_ala(cu) - largo * (0.40 + 0.46 * math.sin(math.pi * min(1.0, cu * 1.08)) ** 0.9) + 0.11 * math.sqrt(largo) * (
+            1 - math.sqrt(max(0.0, 1 - s * s)))
+
+    def fn(u, v):
+        t_, b_ = arco_ala(u), abajo(u)
+        if not (b_ <= v <= t_) or u > 0.995:
+            return None
+        f = (t_ - v) / max(0.05, t_ - b_)
+        if (u * n) % 1.0 < 0.11 and f > 0.2:
+            return linea
+        if abs(((u * n) % 1.0) - 0.55) < 0.06 and f > 0.35:
+            return luz(mix(c, punta, f ** 1.5), 0.12)  # el cañón de la pluma
+        return mix(c, punta, f ** 1.5)
+    return fn
+
+
 def f_ala_pluma(c0, c1, c2, linea, n=7):
     """Ala de plumas en tres filas (raíz en u = 0): las de arriba cortas, las de la orilla largas y redondas."""
     def arriba(u):
@@ -331,11 +362,11 @@ def f_aro(c0, c1, dentro=0.72):
     return fn
 
 
-def f_ala_hada(c0, c1, vena, ocelo):
-    """Ala de hada o mariposa (raíz en u = 0): un lóbulo grande arriba y uno chico abajo, con venas y un ocelo."""
+def f_ala_hada(c0, c1, vena, ocelo, lobulos="ab"):
+    """Ala de hada o mariposa (raíz en u = 0): un lóbulo grande arriba (a) y uno chico abajo (b), con venas y un ocelo."""
     def fn(u, v):
-        a1 = ((u - 0.50) / 0.49) ** 2 + ((v - 0.67) / 0.31) ** 2
-        a2 = ((u - 0.34) / 0.34) ** 2 + ((v - 0.24) / 0.23) ** 2
+        a1 = ((u - 0.50) / 0.49) ** 2 + ((v - 0.67) / 0.31) ** 2 if "a" in lobulos else 9
+        a2 = ((u - 0.34) / 0.34) ** 2 + ((v - 0.24) / 0.23) ** 2 if "b" in lobulos else 9
         if a1 >= 1 and a2 >= 1:
             return None
         a = min(a1, a2)
