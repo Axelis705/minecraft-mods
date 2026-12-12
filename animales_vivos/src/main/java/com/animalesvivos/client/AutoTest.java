@@ -77,18 +77,20 @@ final class AutoTest {
             var cerca = l.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(5), m -> m.getType() == Tipos.CHICKEN && m.isBaby());
             check(cerca.size() >= 3, "los pollitos siguieron al jugador (" + cerca.size() + " cerca)");
         }));
-        // otro tramo caminando, con la cámara de frente y alta (el jugador mira hacia arriba, a ella): se le ve venir y detrás de él,
-        // la fila de pollitos
-        paso("caminar 2", 1800, () -> {
+        // otro tramo caminando agachado (despacio: así los pollitos no se quedan atrás), con la cámara de frente y alta (el jugador
+        // mira hacia arriba, a ella): se le ve venir y detrás de él, la fila de pollitos
+        paso("caminar 2", 2600, () -> {
             mc.player.setYRot(180F);
-            mc.player.setXRot(-55F);
+            mc.player.setXRot(-45F);
             mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+            mc.options.keyShift.setDown(true);
             mc.options.keyUp.setDown(true);
         });
         fotoSinHud("02_pollitos_siguen", 0, () -> {
         });
         paso("parar 2", 900, () -> {
             mc.options.keyUp.setDown(false);
+            mc.options.keyShift.setDown(false);
             mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
         });
         // otro tramito: al caminar se vuelven a formar en fila detrás
@@ -105,17 +107,20 @@ final class AutoTest {
         paso("gallina", 1200, () -> {
             cmd("kill @e[type=chicken]");
             cmd("tp @p 8.5 " + Y + " 0.5 90 15");
-            cmd("summon chicken 3.0 " + Y + " 0.5");
             srv((l, p) -> picotazos = Gallinas.picotazosTotal);
         });
-        paso("huevo", 100, () -> cmd("summon item 8.5 " + (Y + 0.5) + " 0.5 {Item:{id:\"minecraft:egg\",Count:1b,count:1}}"));
+        // (la gallina aparece junto con el huevo: si no, se va paseando y queda lejos para enojarse)
+        paso("huevo", 100, () -> {
+            cmd("summon chicken 3.5 " + Y + " 0.5");
+            cmd("summon item 8.5 " + (Y + 0.5) + " 0.5 {Item:{id:\"minecraft:egg\",Count:1b,count:1}}");
+        });
         // cuando viene hacia ti, enojada (con su nubecita encima) y en tu mano el huevo que recogiste; la foto, antes del primer picotazo
         // (corre rápido: en lo que se toma la foto se acerca más de un bloque)
         hasta("gallina viene", 9000, () -> !mc.level.getEntitiesOfClass(Mob.class, mc.player.getBoundingBox().inflate(6),
-                m -> m.getType() == Tipos.CHICKEN && !m.isBaby() && m.distanceTo(mc.player) <= 4.3F).isEmpty());
+                m -> m.getType() == Tipos.CHICKEN && !m.isBaby() && m.distanceTo(mc.player) <= 4.0F).isEmpty());
         foto("04_gallina_enojada", 0, () -> {
             for (Mob g : mc.level.getEntitiesOfClass(Mob.class, mc.player.getBoundingBox().inflate(5), m -> m.getType() == Tipos.CHICKEN)) {
-                mirarHacia(g, 0.8); // un poco por encima de la cabeza: entran la gallina y su nubecita
+                mirarHacia(g, 0.5); // (sigue acercándose mientras se toma: así queda en medio, con su nubecita arriba)
             }
         });
         paso("revisar gallina", 1500, () -> srv((l, p) -> check(Gallinas.picotazosTotal > picotazos,
@@ -164,10 +169,11 @@ final class AutoTest {
             });
             cmd("tp @p 0.5 " + Y + " -0.5 180 18");
         });
-        fotoSinHud("07_bienvenida", 800, () -> {
+        // en cuanto te ven empiezan a saludar (tres saltitos con corazones): una foto de lejos y otra de cerca, mirándote
+        hasta("saludo", 5000, () -> Bienvenida.saludos >= saludos + 3);
+        fotoSinHud("07_bienvenida", 150, () -> {
         });
-        fotoSinHud("08_bienvenida_2", 300, () -> {
-        });
+        fotoSinHud("08_bienvenida_2", 0, () -> cmd("tp @p 0.5 " + Y + " -3.0 180 24"));
         paso("revisar bienvenida", 1500, () -> srv((l, p) -> {
             check(Bienvenida.saludos - saludos >= 3, "las mascotas dieron la bienvenida (" + (Bienvenida.saludos - saludos) + ")");
             var sentadas = l.getEntitiesOfClass(TamableAnimal.class, new AABB(-6, Y - 1, -9, 6, Y + 3, -1), TamableAnimal::isInSittingPose);
