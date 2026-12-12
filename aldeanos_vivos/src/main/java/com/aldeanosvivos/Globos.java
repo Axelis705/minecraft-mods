@@ -8,6 +8,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -22,9 +23,19 @@ public final class Globos {
     public static final String TAG = AldeanosVivos.MODID + "_globo";
     private static final int FONDO = 0xF2FFFFFF, BORDE_TEXTO = 0x4A3420;
 
-    /** Un globo vivo; {@code quien} es quien lo dijo (el globo va encima de su cabeza, a {@code alto} de sus pies), o null si es fijo. */
-    private record Globo(ServerLevel level, UUID id, long hasta, UUID quien, double alto) {
+    /**
+     * Un globo vivo; {@code quien} es quien lo dijo (el globo va encima de su cabeza, a {@code alto} de sus pies), o null si es fijo.
+     * {@code antes} guarda dónde estuvo quien lo dijo en los últimos ticks (ver {@link #seguir()}).
+     */
+    private record Globo(ServerLevel level, UUID id, long hasta, UUID quien, double alto, ArrayDeque<Vec3> antes) {
     }
+
+    /**
+     * Cuántos ticks atrás va el globo: el juego dibuja a las criaturas unos 3 ticks atrasadas (manda su posición cada 3 ticks y la
+     * recorre en 3), y al texto casi al momento; con la posición de hace 3 ticks, globo y cabeza se mueven juntos (si no, al bajar
+     * de un saltito la cabeza tapaba el globo).
+     */
+    private static final int ATRASO = 3;
 
     private static final List<Globo> VIVOS = new ArrayList<>();
     private static int contador;
@@ -80,7 +91,9 @@ public final class Globos {
         srv.getCommands().performPrefixedCommand(srv.createCommandSourceStack().withLevel(l).withSuppressedOutput(), cmd);
         for (Display.TextDisplay d : l.getEntitiesOfClass(Display.TextDisplay.class, new AABB(pos, pos).inflate(0.5),
                 x -> Tipos.etiquetas(x).contains(marca))) {
-            VIVOS.add(new Globo(l, d.getUUID(), l.getGameTime() + ticks, quien, alto));
+            ArrayDeque<Vec3> antes = new ArrayDeque<>();
+            antes.add(new Vec3(pos.x, pos.y - alto, pos.z));
+            VIVOS.add(new Globo(l, d.getUUID(), l.getGameTime() + ticks, quien, alto, antes));
             mostrados++;
         }
     }
@@ -139,7 +152,12 @@ public final class Globos {
             if (q == null || d == null || !q.isAlive() || q.level() != d.level()) {
                 continue;
             }
-            double x = q.getX(), y = q.getY() + g.alto, z = q.getZ();
+            g.antes.addLast(q.position());
+            while (g.antes.size() > ATRASO + 1) {
+                g.antes.removeFirst();
+            }
+            Vec3 p = g.antes.peekFirst();
+            double x = p.x, y = p.y + g.alto, z = p.z;
             if (d.distanceToSqr(x, y, z) > 1.0E-6) {
                 d.setPos(x, y, z);
             }

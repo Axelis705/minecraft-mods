@@ -95,9 +95,10 @@ final class AutoTest {
             BlockPos pies = BlockPos.containing(x, y + 0.2, z), cabeza = BlockPos.containing(ojo);
             boolean libre = mc.level.getBlockState(pies).getShape(mc.level, pies).isEmpty()
                     && mc.level.getBlockState(cabeza).getShape(mc.level, cabeza).isEmpty()
-                    && mc.level.clip(new ClipContext(ojo, cara, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player)).getType()
-                    == HitResult.Type.MISS
-                    && !tapado(ojo, cara, ver);
+                    && seVe(ojo, cara)
+                    && !tapado(ojo, cara, ver)
+                    && !estorba(ojo, ver)
+                    && globosSeVen(ojo, ver);
             if (libre) {
                 Fotos.log("cámara libre a " + (int) l + "° de " + que);
                 camaraA(pie, mira, dist, l, alto);
@@ -106,6 +107,49 @@ final class AutoTest {
         }
         Fotos.log("no encontré un lado libre para " + que + ": se usa el pedido");
         camaraA(pie, mira, dist, lado, alto);
+    }
+
+    /** ¿Ningún bloque entre los dos puntos? */
+    private static boolean seVe(Vec3 ojo, Vec3 punto) {
+        Minecraft mc = Minecraft.getInstance();
+        return mc.level.clip(new ClipContext(ojo, punto, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, mc.player)).getType()
+                == HitResult.Type.MISS;
+    }
+
+    /** ¿Se ven enteros los globitos de los que se quieren ver? (un niño junto a una pared tiene medio globo dentro de ella) */
+    private static boolean globosSeVen(Vec3 ojo, Entity... ver) {
+        for (Entity v : ver) {
+            if (!(v instanceof Mob m) || !m.isBaby()) {
+                continue;
+            }
+            Vec3 globo = v.position().add(0, v.getBbHeight() + 0.42, 0);
+            Vec3 d = globo.subtract(ojo);
+            double n = Math.sqrt(d.x * d.x + d.z * d.z);
+            if (n < 0.01) {
+                continue;
+            }
+            Vec3 lado = new Vec3(-d.z / n * 0.8, 0, d.x / n * 0.8);
+            if (!seVe(ojo, globo.add(lado)) || !seVe(ojo, globo.subtract(lado))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** ¿Hay otra criatura muy cerca de la cámara? (saldría enorme, tapando media foto) */
+    private static boolean estorba(Vec3 ojo, Entity... ver) {
+        Minecraft mc = Minecraft.getInstance();
+        for (Entity o : mc.level.getEntitiesOfClass(Mob.class, new AABB(ojo, ojo).inflate(2.2, 3, 2.2))) {
+            boolean es = false;
+            for (Entity v : ver) {
+                es |= v != null && v.getId() == o.getId();
+            }
+            double dx = o.getX() - ojo.x, dz = o.getZ() - ojo.z;
+            if (!es && dx * dx + dz * dz < 2.2 * 2.2) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** ¿Hay otra criatura (un niño que pasa, el golem) entre la cámara y lo que se quiere ver? */
@@ -291,7 +335,7 @@ final class AutoTest {
             check(ok, "los niños empezaron a jugar a las escondidas");
         }));
         // (la cámara un poco alta: los que corren a esconderse pasan por abajo y no tapan al que cuenta)
-        fotoSinHud("04_cuenta", 900, () -> mirarLibre(buscador, 3.0, 200, 1.5));
+        fotoSinHud("04_cuenta", 900, () -> mirarLibre(buscador, 2.4, 200, 1.0));
         paso("esperar que se escondan", 7500, () -> {
             volar();
             cmd("tp @p 0.5 " + (Y + 9) + " 19.5 0 38");
@@ -343,8 +387,7 @@ final class AutoTest {
             }
             mc.options.keyShift.setDown(false);
         });
-        foto("08_tu_cuentas", 0, () -> {
-        });
+        foto("08_tu_cuentas", 0, () -> deFrente(NINOS.get(0), 3.0, 0.2, 0.1));
         paso("revisar invitacion", 200, () -> check(Escondidas.juegos() == 1, "el niño invitó a jugar (" + Escondidas.juegos() + " juego)"));
         paso("contar", 10500, () -> {
             encontradosJugador = Escondidas.encontradosTotal;
@@ -442,7 +485,12 @@ final class AutoTest {
                 }
             });
         });
-        fotoSinHud("14_golem_flor", 400, () -> cmd("tp @p 0.5 " + Y + " -24.8 180 8"));
+        // (el golem camina hacia ti con la flor: la cámara se pone de frente a él, a 4 bloques, para que salga completo)
+        fotoSinHud("14_golem_flor", 400, () -> {
+            for (IronGolem g : mc.level.getEntitiesOfClass(IronGolem.class, mc.player.getBoundingBox().inflate(14))) {
+                deFrente(g, 4.4, g.getBbHeight() * 0.5, 0.0);
+            }
+        });
         paso("tomar la flor", 1200, () -> {
             for (Entity e : mc.level.getEntitiesOfClass(IronGolem.class, mc.player.getBoundingBox().inflate(8))) {
                 clicDerecho(e);
