@@ -377,14 +377,8 @@ final class AutoTest {
             }
         });
         hasta("todos", 60000, () -> Escondidas.encontradosTotal >= encontradosAntes + NINOS.size());
-        fotoSinHud("07_los_encontro_a_todos", 300, () -> {
-            Entity n = mc.level.getEntity(Escondidas.ultimoEncontrado);
-            if (n != null) {
-                mirarDos(buscador, n, 3.0, 1.0);
-            } else {
-                mirarLibre(buscador, 3.4, 180, 1.0);
-            }
-        });
+        // el que buscaba, con su «¡Los encontré a todos!»
+        fotoSinHud("07_los_encontro_a_todos", 300, () -> mirarLibre(buscador, 2.8, 180, 0.6));
         paso("revisar juego", 300, () -> check(Escondidas.encontradosTotal >= encontradosAntes + NINOS.size(),
                 "el que buscaba los encontró a todos (" + (Escondidas.encontradosTotal - encontradosAntes) + ")"));
 
