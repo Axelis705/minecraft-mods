@@ -53,8 +53,11 @@ final class AutoTest {
         paso("nevada", 2500, () -> {
             cmd("tp @p 0.5 " + Y + " 6.5 180 5");
             cmd("fill 0 " + Y + " 0 2 " + (Y + 39) + " 2 air");
-            // (máximo 32768 bloques: poca altura y mucho alrededor, para que en toda la foto nieve y no se vea la lluvia de afuera)
-            cmd("fillbiome -30 " + (Y - 2) + " -30 29 " + (Y + 6) + " 29 minecraft:snowy_plains");
+            // (la prueba del servidor dejó sus cuevas de piedra aquí cerca: salían de fondo en las fotos de la nieve)
+            cmd("fill 4 " + Y + " 4 40 " + (Y + 11) + " 30 air");
+            // fillbiome redondea la zona a cuadros de 4 y acepta 32768 bloques como máximo (si se pasa, no hace nada y no avisa):
+            // poca altura (de -64 a -56) y mucho alrededor (56 x 56), para que en toda la foto nieve y no se vea la lluvia de afuera
+            cmd("fillbiome -28 " + (Y - 2) + " -28 27 " + (Y + 2) + " 27 minecraft:snowy_plains");
             cmd("fill -14 " + Y + " -14 14 " + Y + " 14 snow");
             cmd("weather rain");
         });
@@ -79,7 +82,7 @@ final class AutoTest {
             camara(CameraType.FIRST_PERSON);
             Nieve.poner(mc.player.getUUID(), 1.0F);
         });
-        paso("soplar", 330, Aliento::soplar);
+        paso("soplar", 500, Aliento::soplar);
         foto("08_escarcha", 0, () -> {
         });
         paso("caminar", 200, () -> {

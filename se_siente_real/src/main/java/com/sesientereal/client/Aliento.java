@@ -73,11 +73,13 @@ public final class Aliento {
             return;
         }
         float f = (System.currentTimeMillis() - vahoDesde) / (float) DURA;
-        float subir = f < 0.15F ? f / 0.15F : 1F - (f - 0.15F) / 0.85F;
-        float alfa = subir * subir * 0.7F;
-        float esc = 0.6F + 0.55F * f;
+        // aparece rápido, se queda un momento y se desvanece mientras sube y se abre (sale de abajo, por encima de la barra)
+        float fuerza = f < 0.2F ? f / 0.2F : f < 0.5F ? 1F : 1F - (f - 0.5F) / 0.5F;
+        float alfa = fuerza * 0.66F;
+        float esc = 0.6F + 0.7F * f;
         int ancho = (int) (w * 0.5F * esc), alto = ancho / 2;
-        int cx = w / 2, cy = (int) (h * (0.9F - 0.16F * f));
-        g.blitTint(VAHO, cx - ancho / 2, cy - alto / 2, ancho, alto, 0, 0, 128, 64, 128, 64, ((int) (alfa * 255) << 24) | 0xFFFFFF);
+        int cx = w / 2, cy = (int) (h * (0.8F - 0.28F * f));
+        // blanco con un toque azul gris: así también se nota sobre la nieve
+        g.blitTint(VAHO, cx - ancho / 2, cy - alto / 2, ancho, alto, 0, 0, 128, 64, 128, 64, ((int) (alfa * 255) << 24) | 0xD2DAE6);
     }
 }
