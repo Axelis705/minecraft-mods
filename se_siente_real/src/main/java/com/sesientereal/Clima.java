@@ -1,7 +1,9 @@
 package com.sesientereal;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.Heightmap;
 
@@ -21,6 +23,22 @@ public final class Clima {
         //#else
         return b.getPrecipitationAt(pos) == Biome.Precipitation.SNOW;
         //#endif
+    }
+
+    /**
+     * ¿Hay techo encima? (dentro de una casa, de una cueva, bajo un portal): algo sólido hasta 12 bloques arriba. Las hojas no cuentan
+     * (debajo de un árbol sigues afuera).
+     */
+    public static boolean bajoTecho(Level l, BlockPos pos) {
+        BlockPos.MutableBlockPos m = pos.mutable();
+        for (int i = 1; i <= 12; i++) {
+            m.setY(pos.getY() + i);
+            BlockState s = l.getBlockState(m);
+            if (!s.isAir() && !s.is(BlockTags.LEAVES) && !s.getCollisionShape(l, m).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Hace tanto frío que se ve el aliento (donde nevaría). */

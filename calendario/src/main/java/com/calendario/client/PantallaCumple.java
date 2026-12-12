@@ -156,6 +156,22 @@ public class PantallaCumple extends BaseScreen {
         return superClick(mx, my, b);
     }
 
+    /**
+     * La pregunta al entrar no se salta con Escape (ni por accidente): hay que elegir la fecha o «Prefiero no decirlo». Si se abrió
+     * desde el calendario (para cambiar la fecha), Escape regresa al calendario sin cambiar nada.
+     */
+    @Override
+    public boolean shouldCloseOnEsc() {
+        return volver;
+    }
+
+    @Override
+    public void onClose() {
+        if (volver) {
+            cerrar();
+        }
+    }
+
     private void cerrar() {
         if (volver) {
             Cliente.abrir(new PantallaCalendario());

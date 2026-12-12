@@ -1,10 +1,11 @@
 package com.sesientereal.client;
 
 import com.mojang.authlib.GameProfile;
-import com.sesientereal.Eco;
+import com.sesientereal.Clima;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.RemotePlayer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 
 import java.nio.charset.StandardCharsets;
@@ -24,7 +25,6 @@ final class AutoTest {
 
     private static final int Y = -60;
     private static float antes;
-    private static int ecos;
 
     private static void camara(CameraType t) {
         Minecraft.getInstance().options.setCameraType(t);
@@ -141,25 +141,26 @@ final class AutoTest {
         });
         fotoSinHud("10_aliento", 1200, () -> {
         });
+        // bajo techo no se ve el aliento: el amigo dentro de una casita abierta al frente (afuera sigue nevando)
+        paso("casita", 1500, () -> {
+            sinAmigo();
+            cmd("fill -1 " + Y + " -1 2 " + (Y + 3) + " 2 spruce_planks hollow");
+            cmd("fill 0 " + (Y + 1) + " 2 1 " + (Y + 2) + " 2 air");
+            cmd("setblock 1 " + (Y + 1) + " 0 lantern");
+            amigo(0.5, Y + 1, 0.7, 0F);
+            cmd("tp @p 1.6 " + Y + " 5.2 166.5 -10.5");
+        });
+        fotoSinHud("11_en_casa_sin_aliento", 300, () -> {
+        });
+        paso("revisar casa", 200, () -> {
+            var a = mc.level.getEntity(AMIGO);
+            check(a != null && Clima.bajoTecho(mc.level, BlockPos.containing(a.getEyePosition())), "dentro de la casita hay techo (sin aliento)");
+        });
         paso("sin aliento", 300, () -> {
             Aliento.siempre = false;
             sinAmigo();
             cmd("weather clear");
         });
-        // el eco en una cueva grande (caja de piedra cerrada, con luz)
-        paso("cueva", 2500, () -> {
-            cmd("fill 20 " + Y + " -8 38 " + (Y + 10) + " 10 stone hollow");
-            cmd("setblock 29 " + (Y + 9) + " 1 shroomlight");
-            cmd("setblock 22 " + (Y + 3) + " 1 shroomlight");
-            cmd("setblock 36 " + (Y + 3) + " 1 shroomlight");
-            cmd("setblock 29 " + (Y + 3) + " -6 shroomlight");
-            cmd("tp @p 29.5 " + (Y + 1) + " 4.5 180 -5");
-            srv((l, p) -> ecos = Eco.ecos);
-        });
-        paso("hablar", 3200, () -> mc.player.connection.sendChat("¡Hola cueva!"));
-        foto("11_eco", 300, () -> {
-        });
-        paso("revisar eco", 300, () -> srv((l, p) -> check(Eco.ecos - ecos >= 2, "la cueva hizo eco (" + (Eco.ecos - ecos) + ")")));
         Fotos.fin();
     }
 }

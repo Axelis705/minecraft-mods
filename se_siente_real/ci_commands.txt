@@ -1,8 +1,9 @@
 se_siente_real prueba
 #wait PRUEBA_REAL fin 30
-#expect PRUEBA_REAL texto_eco ok
-#expect PRUEBA_REAL cueva_grande ok
-#expect PRUEBA_REAL tunel_sin_eco ok
-#expect PRUEBA_REAL afuera_sin_eco ok
-#expect PRUEBA_REAL eco_suena ok
-#expect PRUEBA_REAL afuera_no_suena ok
+#expect PRUEBA_REAL frio_en_la_nieve ok
+#expect PRUEBA_REAL sin_frio_en_la_llanura ok
+#expect PRUEBA_REAL techo_en_la_casa ok
+#expect PRUEBA_REAL sin_techo_afuera ok
+#expect PRUEBA_REAL las_hojas_no_son_techo ok
+#expect PRUEBA_REAL nieva_afuera ok
+#expect PRUEBA_REAL no_nieva_en_la_casa ok

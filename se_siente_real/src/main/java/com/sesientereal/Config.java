@@ -12,7 +12,7 @@ import java.util.Properties;
 
 /** config/se_siente_real.properties: cada parte se puede apagar (true = prendido). */
 public final class Config {
-    public static boolean vertigo = true, nieve = true, aliento = true, eco = true;
+    public static boolean vertigo = true, nieve = true, aliento = true;
     /** Qué tan fuerte se siente el vértigo (0.0 a 1.5). */
     public static float fuerzaVertigo = 1.0F;
 
@@ -34,7 +34,6 @@ public final class Config {
         vertigo = si(p, "vertigo");
         nieve = si(p, "nieve_encima");
         aliento = si(p, "aliento_en_el_frio");
-        eco = si(p, "eco_en_cuevas");
         try {
             fuerzaVertigo = Math.max(0F, Math.min(1.5F, Float.parseFloat(p.getProperty("fuerza_vertigo", "1.0").trim())));
         } catch (NumberFormatException e) {
@@ -48,8 +47,7 @@ public final class Config {
                             + "# Vértigo al asomarte a un precipicio (la vista se estira, late el corazón, sopla el viento)\nvertigo=true\n"
                             + "# Qué tan fuerte (0.0 a 1.5)\nfuerza_vertigo=1.0\n\n"
                             + "# Si te quedas quieto mientras nieva, la nieve se te junta encima (y te la sacudes al moverte)\nnieve_encima=true\n\n"
-                            + "# En el frío se ve tu aliento\naliento_en_el_frio=true\n\n"
-                            + "# En las cuevas lo que escribes en el chat hace eco (más grande la cueva, más eco)\neco_en_cuevas=true\n");
+                            + "# En el frío, al aire libre, se ve tu aliento\naliento_en_el_frio=true\n");
                 }
             } catch (IOException e) {
                 SeSienteReal.LOGGER.warn("No se pudo escribir {}: {}", f, e.toString());

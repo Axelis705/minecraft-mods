@@ -11,12 +11,6 @@
       "se_siente_real:viento"
     ]
   },
-  "eco": {
-    "subtitle": "subtitles.se_siente_real.eco",
-    "sounds": [
-      "se_siente_real:eco"
-    ]
-  },
   "sacudir_nieve": {
     "subtitle": "subtitles.se_siente_real.sacudir_nieve",
     "sounds": [

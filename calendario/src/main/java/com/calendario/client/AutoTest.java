@@ -110,6 +110,14 @@ final class AutoTest {
                 pc.poner(15, 9);
             }
         });
+        // Escape (o cualquier intento de cerrarla) no la quita: hay que elegir o decir que no
+        paso("escape", 300, () -> {
+            if (Cliente.pantalla() instanceof PantallaCumple pc) {
+                pc.onClose();
+            }
+        });
+        paso("revisar escape", 100, () -> check(Cliente.pantalla() instanceof PantallaCumple pc && !pc.shouldCloseOnEsc(),
+                "la pregunta del cumpleaños no se quita con Escape"));
         paso("guardar", 900, () -> {
             Red.NET.toServer(new Red.MiCumple(15, 9));
             Cliente.abrir(null);

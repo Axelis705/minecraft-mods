@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Recursos de "Se siente real": viñeta del vértigo, escarcha de la pantalla, la nieve encima del jugador (4 niveles, con el acomodo
-de una skin de 64x64), sonidos (latido, viento, eco, sacudir nieve), idiomas e ícono.
+de una skin de 64x64), sonidos (latido, viento, sacudir nieve), idiomas e ícono.
 Uso: python3 se_siente_real/herramientas/recursos.py"""
 import json
 import math
@@ -192,16 +192,6 @@ def sonidos():
     ruido2 = pasa_bajos(rng.normal(0, 1, n), 1600) * 0.3
     env = np.sin(np.pi * t / t[-1]) ** 1.5 * (0.7 + 0.3 * np.sin(2 * np.pi * 0.7 * t))
     guardar_ogg((ruido + ruido2) * env, 'viento', 0.7)
-    # eco: un "susurro" que se repite cada vez más lejos (ruido filtrado con resonancia de cueva)
-    n = int(1.6 * SR)
-    t = np.arange(n) / SR
-    base = pasa_bajos(rng.normal(0, 1, n), 900) * np.exp(-t * 10) * np.clip(t / 0.02, 0, 1)
-    out = np.zeros(n)
-    for k, (dly, v) in enumerate(((0.0, 1.0), (0.21, 0.5), (0.44, 0.27), (0.69, 0.14))):
-        i = int(dly * SR)
-        out[i:] += base[:n - i] * v
-    tono = np.sin(2 * np.pi * 330 * t) * np.exp(-t * 3.5) * 0.12 + np.sin(2 * np.pi * 495 * t) * np.exp(-t * 4) * 0.06
-    guardar_ogg(out + tono, 'eco', 0.6)
     # sacudir nieve: crujidito suave
     n = int(0.6 * SR)
     t = np.arange(n) / SR
@@ -214,15 +204,14 @@ def sonidos():
     escribir(os.path.join(A, 'sounds.json'), {
         "latido": {"subtitle": f"subtitles.{M}.latido", "sounds": [f"{M}:latido"]},
         "viento": {"subtitle": f"subtitles.{M}.viento", "sounds": [f"{M}:viento"]},
-        "eco": {"subtitle": f"subtitles.{M}.eco", "sounds": [f"{M}:eco"]},
         "sacudir_nieve": {"subtitle": f"subtitles.{M}.sacudir_nieve", "sounds": [f"{M}:sacudir_nieve"]},
     })
 
 
 def idiomas():
     es = {f'subtitles.{M}.latido': 'Late tu corazón', f'subtitles.{M}.viento': 'Sopla el viento',
-          f'subtitles.{M}.eco': 'Eco en la cueva', f'subtitles.{M}.sacudir_nieve': 'Se sacuden la nieve'}
-    en = {f'subtitles.{M}.latido': 'Heart pounds', f'subtitles.{M}.viento': 'Wind blows', f'subtitles.{M}.eco': 'Cave echo',
+          f'subtitles.{M}.sacudir_nieve': 'Se sacuden la nieve'}
+    en = {f'subtitles.{M}.latido': 'Heart pounds', f'subtitles.{M}.viento': 'Wind blows',
           f'subtitles.{M}.sacudir_nieve': 'Snow shaken off'}
     for n, d in (('en_us', en), ('es_es', es), ('es_mx', es), ('es_ar', es), ('es_cl', es), ('es_ec', es), ('es_uy', es), ('es_ve', es)):
         escribir(os.path.join(A, 'lang', n + '.json'), d)
