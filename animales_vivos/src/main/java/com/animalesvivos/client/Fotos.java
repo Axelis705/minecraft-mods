@@ -172,6 +172,15 @@ public final class Fotos {
         //#endif
     }
 
+    /** Quita el aviso de arriba de la barra (por ejemplo, el de Minecraft al acostarse). */
+    public static void limpiarAviso() {
+        //#if MC >= 26.3
+        //$$ Minecraft.getInstance().gui.hud.setOverlayMessage(net.minecraft.network.chat.Component.empty(), false);
+        //#else
+        Minecraft.getInstance().gui.setOverlayMessage(net.minecraft.network.chat.Component.empty(), false);
+        //#endif
+    }
+
     /** Borra el chat (para que en una foto no queden renglones de pasos anteriores). */
     public static void limpiarChat() {
         //#if MC >= 26.3
@@ -200,6 +209,7 @@ public final class Fotos {
             //$$ r.set(net.minecraft.world.level.gamerules.GameRules.ADVANCE_TIME, correDia, s);
             //$$ r.set(net.minecraft.world.level.gamerules.GameRules.ADVANCE_WEATHER, false, s);
             //$$ r.set(net.minecraft.world.level.gamerules.GameRules.SPAWN_MOBS, false, s);
+            //$$ r.set(net.minecraft.world.level.gamerules.GameRules.SPAWN_MONSTERS, false, s);
             //#else
             net.minecraft.world.level.GameRules r = l.getGameRules();
             r.getRule(net.minecraft.world.level.GameRules.RULE_SENDCOMMANDFEEDBACK).set(false, s);

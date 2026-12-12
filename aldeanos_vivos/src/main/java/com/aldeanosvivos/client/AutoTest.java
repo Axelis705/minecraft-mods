@@ -289,16 +289,14 @@ final class AutoTest {
                 });
             }
         }
-        // al encontrar al último: "¡Ganaste!", y el niño más cercano te avienta tu regalo (se ve de atrás del jugador)
+        // al encontrar al último: "¡Ganaste!", y el niño más cercano te avienta tu regalo
         hasta("fin del juego", 15000, () -> Escondidas.terminados > terminadosAntes);
-        foto("10_regalo", 120, () -> {
+        foto("10_regalo", 60, () -> {
             Mob n = ninoCerca();
             if (n != null) {
                 mirarHacia(n);
             }
-            camara(CameraType.THIRD_PERSON_BACK);
         });
-        paso("camara de nuevo", 100, () -> camara(CameraType.FIRST_PERSON));
         // el regalo vuela hacia el jugador y casi siempre lo recoge solo: se busca en el suelo o en su inventario
         hasta("regalo", 9000, () -> !mc.level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
                 mc.player.getBoundingBox().inflate(16), e -> e.getItem().is(Registro.CORONA.get())).isEmpty()
@@ -313,7 +311,7 @@ final class AutoTest {
             check(tiene, "los niños regalaron la corona de flores al encontrarlos a todos");
         });
         fotoSinHud("11_corona", 1500, () -> {
-            cmd("tp @p 0.5 " + Y + " 26.5 0 10");
+            cmd("tp @p 0.5 " + Y + " 26.5 180 10");
             camara(CameraType.THIRD_PERSON_FRONT);
         });
         paso("camara normal", 300, () -> camara(CameraType.FIRST_PERSON));
@@ -324,6 +322,7 @@ final class AutoTest {
         paso("golem", 1800, () -> {
             // (en el mundo plano salen slimes: el golem los persigue y deja de jugar, como debe ser; para la prueba, fuera)
             cmd("kill @e[type=slime]");
+            cmd("kill @e[type=!player,type=!villager]");
             srv((l, p) -> l.getEntitiesOfClass(Mob.class, new AABB(-20, Y - 2, 15, 20, Y + 12, 50)).forEach(Entity::discard));
             cmd("fill -10 " + Y + " -40 10 " + (Y + 8) + " -20 air");
             cmd("tp @p 0.5 " + Y + " -24.5 180 10");
@@ -340,7 +339,7 @@ final class AutoTest {
         // la cámara de lado y más cerca, un poco abajo: el niño se ve en el aire contra el cielo
         paso("camara golem", 400, () -> {
             for (IronGolem g : mc.level.getEntitiesOfClass(IronGolem.class, mc.player.getBoundingBox().inflate(14))) {
-                mirarA(g, 5.2, 140, 0.2);
+                mirarA(g, 5.4, 25, 0.3);
             }
         });
         hasta("lanzar", 15000, () -> Golem.lanzados > lanzadosAntes);

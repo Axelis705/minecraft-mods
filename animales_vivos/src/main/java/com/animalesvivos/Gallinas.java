@@ -74,6 +74,9 @@ public final class Gallinas {
             return false;
         }
         g.getLookControl().setLookAt(p, 40F, 40F);
+        if (ahora % 10 == 0) {
+            e.level.sendParticles(ParticleTypes.ANGRY_VILLAGER, g.getX(), g.getY() + 0.95, g.getZ(), 1, 0.12, 0.05, 0.12, 0.0);
+        }
         if (g.distanceTo(p) > 1.5) {
             if (ahora % 5 == 0) {
                 Plat.walkTo(g, p, 1.5);

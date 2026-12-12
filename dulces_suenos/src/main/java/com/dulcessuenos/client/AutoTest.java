@@ -59,7 +59,10 @@ final class AutoTest {
             amanecer(false);
         });
         paso("acostarse", 1400, () -> clic(PIE, Direction.UP));
-        foto("01_ovejas", 1100, Fotos::limpiarChat);
+        foto("01_ovejas", 1100, () -> {
+            Fotos.limpiarChat();
+            Fotos.limpiarAviso(); // (con el 101 % Minecraft avisa que la noche no se puede saltar)
+        });
         hasta("dos ovejas", 9000, () -> Ovejas.contadas() >= 2);
         foto("02_ovejas_contando", 200, Fotos::limpiarChat);
         paso("revisar ovejas", 200, () -> check(Ovejas.contadas() >= 2, "se contaron ovejas (" + Ovejas.contadas() + ")"));
