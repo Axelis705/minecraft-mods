@@ -169,7 +169,7 @@ final class Escenario {
                 // las tres edades de cada uno, de cerca
                 t.photo("13_edades_" + el, 1400, () -> {
                     t.cmd("execute positioned 0.5 -60 0.5 run spiritlings galeria edades " + el);
-                    t.lookFrom(0.5, -59.0, 1.3, 0.4, -59.1, 4.2);
+                    t.lookFrom(0.6, -60, 0.2, 0.5, -58.75, 4.2);
                 });
             }
             t.add("quitar galeria", 1000, () -> {
