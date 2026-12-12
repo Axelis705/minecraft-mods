@@ -200,14 +200,15 @@ final class AutoTest {
             rayas = Dibujo.cuantas(l, ZONA_PALO);
             check(rayas >= 6, "con el palo se dibujó una raya (" + rayas + " tramos)");
         }));
-        // desde arriba, con el palo en la mano
+        // desde arriba (parado en una torrecita de barreras, que no se ve), con el palo en la mano; la mira cae más lejos de lo que
+        // alcanza la mano, así no sale el cuadrito del bloque señalado encima del dibujo
         foto("08_dibujo_palo", 900, () -> {
-            cmd("setblock -6 " + Y + " 1 barrier");
-            cmd("tp @p -5.5 " + (Y + 1) + " 1.4 180 49");
+            cmd("fill -6 " + Y + " 2 -6 " + (Y + 2) + " 2 barrier");
+            cmd("tp @p -5.5 " + (Y + 3) + " 2.5 180 45");
         });
         // pisarlo lo borra
         paso("caminar encima", 200, () -> {
-            cmd("setblock -6 " + Y + " 1 air");
+            cmd("fill -6 " + Y + " 2 -6 " + (Y + 2) + " 2 air");
             cmd("item replace entity @p weapon.mainhand with minecraft:air");
             cmd("tp @p -5.5 " + Y + " -2.5 0 30");
         });
@@ -218,8 +219,8 @@ final class AutoTest {
             check(quedan < rayas, "las pisadas borraron parte del dibujo (" + rayas + " -> " + quedan + ")");
         }));
         fotoSinHud("09_pisadas", 900, () -> {
-            cmd("setblock -6 " + Y + " 1 barrier");
-            cmd("tp @p -5.5 " + (Y + 1) + " 1.4 180 49");
+            cmd("fill -6 " + Y + " 2 -6 " + (Y + 2) + " 2 barrier");
+            cmd("tp @p -5.5 " + (Y + 3) + " 2.5 180 45");
         });
         // el agua se lo lleva (dentro de un bordito de arena para que no llegue al castillo)
         paso("bordo", 400, () -> {
@@ -229,7 +230,7 @@ final class AutoTest {
             cmd("fill 9 " + Y + " -4 9 " + Y + " 1 sand");
         });
         paso("ola lista", 700, () -> {
-            cmd("setblock -6 " + Y + " 1 air");
+            cmd("fill -6 " + Y + " 2 -6 " + (Y + 2) + " 2 air");
             cmd("setblock 6 " + Y + " 2 barrier");
             cmd("tp @p 6.5 " + (Y + 1) + " 2.6 180 40");
         });
