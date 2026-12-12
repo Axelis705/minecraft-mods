@@ -1,0 +1,528 @@
+[12Dec2026 11:47:08.637] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--gameDir, ., --launchTarget, forge_userdev_client, --version, MOD_DEV, --assetIndex, 34, --assetsDir, /home/runner/.minecraft/assets, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[12Dec2026 11:47:08.638] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS
+[12Dec2026 11:47:08.639] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.2.6 starting: java version 25.0.5.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1018-aws
+[12Dec2026 11:47:08.697] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/spiritlings-26.3/run/config/fml.toml is not correct. Correcting
+[12Dec2026 11:47:08.698] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[12Dec2026 11:47:08.698] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
+[12Dec2026 11:47:08.698] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[12Dec2026 11:47:08.698] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[12Dec2026 11:47:08.698] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[12Dec2026 11:47:08.698] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[12Dec2026 11:47:08.698] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[12Dec2026 11:47:08.698] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[12Dec2026 11:47:08.699] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[12Dec2026 11:47:08.699] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[12Dec2026 11:47:08.699] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[12Dec2026 11:47:08.699] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[12Dec2026 11:47:08.700] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[12Dec2026 11:47:08.711] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[12Dec2026 11:47:08.774] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.7/8ab114ac385e6dbdad5efafe28aba4df8120915f/mixin-0.8.7.jar!/ Service=ModLauncher Env=CLIENT
+[12Dec2026 11:47:09.656] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[12Dec2026 11:47:09.780] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forge_userdev_client' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.minecraft/assets, --assetIndex, 34, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[12Dec2026 11:47:11.227] [Datafixer Bootstrap #0/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 307 Datafixer optimizations took 374 milliseconds
+[12Dec2026 11:47:14.404] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/spiritlings-26.3/.gradle/mavenizer/repo/net/minecraftforge/forge/26.3-66.1.5/forge-26.3-66.1.5.jar%230!/assets/.mcassetsroot' uses unexpected schema
+[12Dec2026 11:47:14.405] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/spiritlings-26.3/.gradle/mavenizer/repo/net/minecraftforge/forge/26.3-66.1.5/forge-26.3-66.1.5.jar%230!/data/.mcassetsroot' uses unexpected schema
+[12Dec2026 11:47:14.429] [Render thread/INFO] [com.mojang.authlib.services.MinecraftServicesDiscoveryService/]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[12Dec2026 11:47:14.447] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[12Dec2026 11:47:14.560] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.4.3+4
+[12Dec2026 11:47:14.583] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App name: Minecraft
+[12Dec2026 11:47:14.583] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App version: 26.3
+[12Dec2026 11:47:14.583] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[12Dec2026 11:47:14.584] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: SDL revision: SDL-3.4.14--128-NOTFOUND
+[12Dec2026 11:47:15.706] [Render thread/ERROR] [net.minecraft.client.Minecraft/]: Failed to create backend OpenGL
+com.mojang.renderpearl.api.device.BackendCreationException: Failed to create window for OpenGL context: Couldn't find matching GLX visual
+	at TRANSFORMER/minecraft@26.3/com.mojang.renderpearl.backend.opengl.GlDevice.<init>(GlDevice.java:77) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.renderpearl.backend.opengl.GlBackend.createDevice(GlBackend.java:76) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.<init>(Minecraft.java:491) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:272) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[12Dec2026 11:47:15.731] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Optional FeatureSet [AMD Buffer Marker] not supported
+[12Dec2026 11:47:15.732] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Optional FeatureSet [NV Diagnostic Checkpoint] not supported
+[12Dec2026 11:47:15.732] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Enabling optional FeatureSet [EXT MultiDraw]
+[12Dec2026 11:47:15.732] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Enabling optional FeatureSet [Calibrated Timestamps]
+[12Dec2026 11:47:15.732] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Enabling optional FeatureSet [Wireframe]
+[12Dec2026 11:47:15.810] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics backend Vulkan, using drivers: 1.4.354 llvmpipe Mesa 26.2.4-1ubuntu1~26.04.1 (LLVM 22.1.2)
+[12Dec2026 11:47:15.810] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device: llvmpipe (LLVM 22.1.2, 256 bits) (0x10005)
+[12Dec2026 11:47:15.810] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_push_descriptor (D), VK_KHR_xlib_surface (I), VK_EXT_debug_utils (I), VK_KHR_dynamic_rendering (D)
+[12Dec2026 11:47:15.818] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: Created window using SDL video driver: x11
+[12Dec2026 11:47:15.892] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 66.1.5, for MC 26.3 with MCP 20260918.230105
+[12Dec2026 11:47:15.893] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v66.1.5 Initialized
+[12Dec2026 11:47:15.908] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Opening jdk.naming.dns/com.sun.jndi.dns to java.naming
+[12Dec2026 11:47:15.942] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: Axelis Core 2.0.1 (API 25)
+[12Dec2026 11:47:15.975] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: spiritlings usa Axelis Core 2.0.1 (API 25)
+[12Dec2026 11:47:16.448] [Render thread/WARN] [net.minecraftforge.client.gui.overlay.ForgeLayeredDraw/]: Expected layer minecraft:crosshair was not found in stack minecraft:vanilla_root, no layer modifications have been made.
+[12Dec2026 11:47:16.621] [Download-1/INFO] [com.mojang.realmsclient.client.RealmsClient/]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[12Dec2026 11:47:16.623] [Download-1/ERROR] [com.mojang.realmsclient.client.RealmsClient/]: Failed to fetch Realms feature flags
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:622) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.fetchFeatureFlags(RealmsClient.java:177) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) [?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
+[12Dec2026 11:47:16.708] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, vanilla, mod:forge, mod:axelis_core, mod:spiritlings
+[12Dec2026 11:47:16.728] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/spiritlings-26.3/run/config/forge-client.toml is not correct. Correcting
+[12Dec2026 11:47:16.728] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[12Dec2026 11:47:16.728] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[12Dec2026 11:47:16.729] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[12Dec2026 11:47:17.119] [Worker-Main-1/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-17.0.01.hex, loading
+[12Dec2026 11:47:17.126] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_pua-17.0.01.hex, loading
+[12Dec2026 11:47:17.293] [Worker-Main-1/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-17.0.01.hex, loading
+[12Dec2026 11:47:17.714] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[12Dec2026 11:47:17.803] [Worker-Main-1/WARN] [net.minecraft.client.resources.model.ModelDiscovery/]: Missing block model: minecraft:builtin/entity
+[12Dec2026 11:47:17.962] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 66.1.5 Target: 66.1.11
+[12Dec2026 11:47:20.163] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:185) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.init(Library.java:66) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:112) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:103) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:120) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:43) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503) ~[?:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:75) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[12Dec2026 11:47:20.165] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[12Dec2026 11:47:20.188] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[12Dec2026 11:47:20.189] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[12Dec2026 11:47:20.190] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[12Dec2026 11:47:20.192] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[12Dec2026 11:47:20.195] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[12Dec2026 11:47:20.197] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[12Dec2026 11:47:20.252] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[12Dec2026 11:47:20.261] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[12Dec2026 11:47:20.266] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[12Dec2026 11:47:20.266] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[12Dec2026 11:47:20.267] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[12Dec2026 11:47:22.416] [Worker-Main-3/INFO] [com.axeliscore.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[12Dec2026 11:47:22.420] [Worker-Main-3/INFO] [com.axeliscore.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[12Dec2026 11:47:22.473] [Worker-Main-3/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1876 advancements
+[12Dec2026 11:47:22.800] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 26.3
+[12Dec2026 11:47:22.801] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[12Dec2026 11:47:23.118] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 0 persistent chunks...
+[12Dec2026 11:47:23.118] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[12Dec2026 11:47:23.131] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[12Dec2026 11:47:23.141] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[12Dec2026 11:47:23.145] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[12Dec2026 11:47:23.214] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[12Dec2026 11:47:24.339] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 48 chunks for player spawn...
+[12Dec2026 11:47:24.343] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[12Dec2026 11:47:24.377] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[12Dec2026 11:47:24.621] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 100%
+[12Dec2026 11:47:24.622] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Time elapsed: 1504 ms
+[12Dec2026 11:47:24.918] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:bb2de5ba] logged in with entity id 1 at (-2.5, -60.0, -5.5)
+[12Dec2026 11:47:24.935] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev joined the game
+[12Dec2026 11:47:25.039] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[12Dec2026 11:47:25.045] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 6, from 10
+[12Dec2026 11:47:25.078] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 5, from 0
+[12Dec2026 11:47:25.091] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=249
+[12Dec2026 11:47:25.193] [Render thread/WARN] [net.minecraft.client.renderer.ShaderManager/]: Requested post effect does not exist: minecraft:end_of_frame
+[12Dec2026 11:47:25.223] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[12Dec2026 11:47:25.549] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[12Dec2026 11:47:25.904] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[12Dec2026 11:47:26.232] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[12Dec2026 11:47:26.233] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[12Dec2026 11:47:26.640] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[12Dec2026 11:47:26.642] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[12Dec2026 11:47:26.643] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[12Dec2026 11:47:26.828] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[12Dec2026 11:47:26.828] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[12Dec2026 11:47:26.990] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[12Dec2026 11:47:26.990] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[12Dec2026 11:47:35.147] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set Dev's game mode to Creative Mode
+[12Dec2026 11:47:35.148] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[12Dec2026 11:47:35.149] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[12Dec2026 11:47:35.149] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Incorrect argument for command
+[12Dec2026 11:47:35.150] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule doMobSpawning false<--[HERE]
+[12Dec2026 11:47:35.174] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 70 entities
+[12Dec2026 11:47:35.175] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[12Dec2026 11:47:35.180] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Spiritlings works with Axelis Core 2.0.1 (API 25)
+[12Dec2026 11:47:35.180] [Server thread/INFO] [com.spiritlings.Spiritlings/]: PRUEBA_SPIRITLINGS_OK Axelis Core 2.0.1 (API 25)
+[12Dec2026 11:47:37.646] [Server thread/INFO] [com.spiritlings.Spiritlings/]: SP_GALERIA 18
+[12Dec2026 11:47:37.651] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -1.800000
+[12Dec2026 11:47:38.232] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[12Dec2026 11:47:38.232] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[12Dec2026 11:47:41.360] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_10_galeria_dia
+[12Dec2026 11:47:41.689] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 18000 tick(s)
+[12Dec2026 11:47:44.758] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_11_galeria_noche
+[12Dec2026 11:47:45.123] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -1.400000, -60.000000, 1.600000
+[12Dec2026 11:47:46.649] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_12_galeria_cerca
+[12Dec2026 11:47:46.961] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[12Dec2026 11:47:47.806] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.600000, -60.000000, 0.200000
+[12Dec2026 11:47:49.237] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_13_edades_fuego
+[12Dec2026 11:47:49.550] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.600000, -60.000000, 0.200000
+[12Dec2026 11:47:50.996] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_13_edades_agua
+[12Dec2026 11:47:51.300] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.600000, -60.000000, 0.200000
+[12Dec2026 11:47:52.758] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_13_edades_tierra
+[12Dec2026 11:47:53.087] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.600000, -60.000000, 0.200000
+[12Dec2026 11:47:54.492] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_13_edades_aire
+[12Dec2026 11:47:54.796] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.600000, -60.000000, 0.200000
+[12Dec2026 11:47:56.241] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_13_edades_luz
+[12Dec2026 11:47:56.556] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.600000, -60.000000, 0.200000
+[12Dec2026 11:47:58.008] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_13_edades_sombra
+[12Dec2026 11:47:58.352] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[12Dec2026 11:47:59.416] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 18, -60, 6
+[12Dec2026 11:47:59.427] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Spirit Pot]
+[12Dec2026 11:47:59.435] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 6.500000, -60.000000, 3.400000
+[12Dec2026 11:48:01.247] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la maceta se pone con un clic y está vacía
+[12Dec2026 11:48:01.250] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Spirit Seed]
+[12Dec2026 11:48:01.979] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 4 advancements
+[12Dec2026 11:48:02.903] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la semilla queda plantada y pide que la rieguen (etapa 1)
+[12Dec2026 11:48:02.903] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se apunta el logro de plantar
+[12Dec2026 11:48:03.447] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_14_maceta_plantada
+[12Dec2026 11:48:03.804] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev has made the advancement [Hot Stuff]
+[12Dec2026 11:48:03.805] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Lava Bucket]
+[12Dec2026 11:48:03.843] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has made the advancement [Hot Stuff]
+[12Dec2026 11:48:03.843] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 11 advancements
+[12Dec2026 11:48:05.449] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: lo primero que le doy (lava) decide que será de fuego, y deja de tener sed (fuego)
+[12Dec2026 11:48:05.854] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_15_maceta_regada
+[12Dec2026 11:48:44.544] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la maceta crece sola con el tiempo
+[12Dec2026 11:48:44.544] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al crecer vuelve a tener sed
+[12Dec2026 11:48:44.944] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_16_maceta_capullo
+[12Dec2026 11:48:45.314] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Water Bucket]
+[12Dec2026 11:48:45.359] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 12 advancements
+[12Dec2026 11:48:46.916] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: con lo que no es suyo (agua) no se riega
+[12Dec2026 11:48:46.919] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Magma Cream]
+[12Dec2026 11:48:46.950] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 13 advancements
+[12Dec2026 11:48:48.419] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: otra cosa de fuego (crema de magma) también la riega
+[12Dec2026 11:48:48.420] [Server thread/INFO] [com.spiritlings.Spiritlings/]: SP_MACETA etapa=3 elemento=fuego sed=true
+[12Dec2026 11:48:49.357] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: segunda etapa: capullo grande con sed
+[12Dec2026 11:48:49.359] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Coal]
+[12Dec2026 11:48:49.391] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 15 advancements
+[12Dec2026 11:48:49.758] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_17_maceta_grande
+[12Dec2026 11:48:51.005] [Server thread/INFO] [com.spiritlings.Spiritlings/]: SP_MACETA etapa=4 elemento=fuego sed=false
+[12Dec2026 11:48:51.919] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: tercera etapa: lista para nacer (etapa 4)
+[12Dec2026 11:48:51.923] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed 1 item(s) from player Dev
+[12Dec2026 11:48:52.450] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_18_maceta_lista
+[12Dec2026 11:48:52.772] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 11.500000, -60.000000, 2.200000
+[12Dec2026 11:48:54.659] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_19_macetas_seis
+[12Dec2026 11:48:55.915] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 6.500000, -60.000000, 3.400000
+[12Dec2026 11:48:56.720] [Server thread/INFO] [com.spiritlings.Spiritlings/]: SP_NACE Dev fuego
+[12Dec2026 11:48:56.747] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] · Sneak and right click it: empty hand to pet it; holding an item, it carries it for you.
+[12Dec2026 11:48:56.748] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] · Spirit treats grow its bond. At level 10 it evolves.
+[12Dec2026 11:48:56.749] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] · With a spirit lantern, those not following you have a home. There is more to discover...
+[12Dec2026 11:48:56.749] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] · Name it: type /spiritlings nombre and the name you want (or use a name tag).
+[12Dec2026 11:48:56.749] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 21 advancements
+[12Dec2026 11:48:58.364] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_20_nace_fuego
+[12Dec2026 11:48:58.714] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: nace el de fuego al tocar su maceta lista
+[12Dec2026 11:48:58.714] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el recién nacido queda de compañero (fuego)
+[12Dec2026 11:48:58.715] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: y la maceta queda vacía para otra semilla
+[12Dec2026 11:49:00.548] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 8.500000, -60.000000, 3.400000
+[12Dec2026 11:49:01.368] [Server thread/INFO] [com.spiritlings.Spiritlings/]: SP_NACE Dev agua
+[12Dec2026 11:49:02.962] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_21_nace_agua
+[12Dec2026 11:49:03.313] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: nace el de agua al tocar su maceta lista
+[12Dec2026 11:49:03.313] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el recién nacido queda de compañero (agua)
+[12Dec2026 11:49:03.313] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: y la maceta queda vacía para otra semilla
+[12Dec2026 11:49:05.152] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 10.500000, -60.000000, 3.400000
+[12Dec2026 11:49:05.969] [Server thread/INFO] [com.spiritlings.Spiritlings/]: SP_NACE Dev tierra
+[12Dec2026 11:49:07.612] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_22_nace_tierra
+[12Dec2026 11:49:07.962] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: nace el de tierra al tocar su maceta lista
+[12Dec2026 11:49:07.962] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el recién nacido queda de compañero (tierra)
+[12Dec2026 11:49:07.962] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: y la maceta queda vacía para otra semilla
+[12Dec2026 11:49:09.766] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 12.500000, -60.000000, 3.400000
+[12Dec2026 11:49:10.617] [Server thread/INFO] [com.spiritlings.Spiritlings/]: SP_NACE Dev aire
+[12Dec2026 11:49:12.208] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_23_nace_aire
+[12Dec2026 11:49:12.554] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: nace el de aire al tocar su maceta lista
+[12Dec2026 11:49:12.555] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el recién nacido queda de compañero (aire)
+[12Dec2026 11:49:12.555] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: y la maceta queda vacía para otra semilla
+[12Dec2026 11:49:14.361] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 14.500000, -60.000000, 3.400000
+[12Dec2026 11:49:15.168] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev has completed the challenge [The Five Elements]
+[12Dec2026 11:49:15.168] [Server thread/INFO] [com.spiritlings.Spiritlings/]: SP_NACE Dev luz
+[12Dec2026 11:49:15.193] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has completed the challenge [The Five Elements]
+[12Dec2026 11:49:15.194] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 21 advancements
+[12Dec2026 11:49:16.852] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_24_nace_luz
+[12Dec2026 11:49:17.204] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: nace el de luz al tocar su maceta lista
+[12Dec2026 11:49:17.204] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el recién nacido queda de compañero (luz)
+[12Dec2026 11:49:17.204] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: y la maceta queda vacía para otra semilla
+[12Dec2026 11:49:19.059] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 16.500000, -60.000000, 3.400000
+[12Dec2026 11:49:19.918] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev has completed the challenge [The Sixth]
+[12Dec2026 11:49:19.918] [Server thread/INFO] [com.spiritlings.Spiritlings/]: SP_NACE Dev sombra
+[12Dec2026 11:49:19.945] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has completed the challenge [The Sixth]
+[12Dec2026 11:49:19.945] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 22 advancements
+[12Dec2026 11:49:21.552] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_25_nace_sombra
+[12Dec2026 11:49:21.865] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: nace el de sombra al tocar su maceta lista
+[12Dec2026 11:49:21.865] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el recién nacido queda de compañero (sombra)
+[12Dec2026 11:49:21.865] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: y la maceta queda vacía para otra semilla
+[12Dec2026 11:49:23.704] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 6.500000, -60.000000, 3.400000
+[12Dec2026 11:49:25.411] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: no nace dos veces el mismo elemento
+[12Dec2026 11:49:25.412] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Spirit Seed]
+[12Dec2026 11:49:25.413] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 18.500000, -60.000000, 2.800000
+[12Dec2026 11:49:26.958] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la semilla fuera de una maceta no hace nacer nada
+[12Dec2026 11:49:26.958] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se apuntan los logros de reunirlos
+[12Dec2026 11:49:26.959] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed 1 item(s) from player Dev
+[12Dec2026 11:49:26.960] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 6, -60, 6
+[12Dec2026 11:49:26.960] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 8, -60, 6
+[12Dec2026 11:49:26.960] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 10, -60, 6
+[12Dec2026 11:49:26.961] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 12, -60, 6
+[12Dec2026 11:49:26.961] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 14, -60, 6
+[12Dec2026 11:49:26.961] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 16, -60, 6
+[12Dec2026 11:49:26.961] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 18, -60, 6
+[12Dec2026 11:49:27.292] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[12Dec2026 11:49:30.303] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_30_companero_primera
+[12Dec2026 11:49:34.153] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_31_companero_tercera
+[12Dec2026 11:49:35.964] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_32_companero_frente
+[12Dec2026 11:49:36.310] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -6.250000
+[12Dec2026 11:49:36.510] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -6.000000
+[12Dec2026 11:49:36.709] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -5.750000
+[12Dec2026 11:49:36.909] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -5.500000
+[12Dec2026 11:49:37.109] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -5.250000
+[12Dec2026 11:49:37.309] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -5.000000
+[12Dec2026 11:49:37.509] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -4.750000
+[12Dec2026 11:49:37.709] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -4.500000
+[12Dec2026 11:49:37.910] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -4.250000
+[12Dec2026 11:49:38.110] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -4.000000
+[12Dec2026 11:49:38.310] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -3.750000
+[12Dec2026 11:49:38.510] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -3.500000
+[12Dec2026 11:49:38.710] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -3.250000
+[12Dec2026 11:49:38.910] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -3.000000
+[12Dec2026 11:49:39.110] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -2.750000
+[12Dec2026 11:49:39.310] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -2.500000
+[12Dec2026 11:49:39.510] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -2.250000
+[12Dec2026 11:49:39.710] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -2.000000
+[12Dec2026 11:49:39.912] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -1.750000
+[12Dec2026 11:49:40.112] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -1.500000
+[12Dec2026 11:49:40.312] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -1.250000
+[12Dec2026 11:49:40.512] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -1.000000
+[12Dec2026 11:49:40.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -0.750000
+[12Dec2026 11:49:40.912] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -0.500000
+[12Dec2026 11:49:41.112] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -0.250000
+[12Dec2026 11:49:41.312] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.000000
+[12Dec2026 11:49:41.512] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.250000
+[12Dec2026 11:49:41.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.500000
+[12Dec2026 11:49:41.912] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 0.750000
+[12Dec2026 11:49:42.112] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 1.000000
+[12Dec2026 11:49:42.312] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 1.250000
+[12Dec2026 11:49:42.512] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 1.500000
+[12Dec2026 11:49:42.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 1.750000
+[12Dec2026 11:49:42.912] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 2.000000
+[12Dec2026 11:49:43.112] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 2.250000
+[12Dec2026 11:49:43.312] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 2.500000
+[12Dec2026 11:49:43.512] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 2.750000
+[12Dec2026 11:49:43.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 3.000000
+[12Dec2026 11:49:43.912] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 3.250000
+[12Dec2026 11:49:44.112] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 3.500000
+[12Dec2026 11:49:44.312] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 3.750000
+[12Dec2026 11:49:44.513] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 4.000000
+[12Dec2026 11:49:44.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 4.250000
+[12Dec2026 11:49:44.912] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 4.500000
+[12Dec2026 11:49:45.112] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, 4.750000
+[12Dec2026 11:49:45.312] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: mientras camino sigue al hombro (0)
+[12Dec2026 11:49:45.312] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[12Dec2026 11:49:53.678] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 22 advancements
+[12Dec2026 11:49:55.147] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: si me quedo quieto se me sube a la cabeza (1)
+[12Dec2026 11:49:55.447] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_33_en_la_cabeza
+[12Dec2026 11:49:55.780] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Creeper
+[12Dec2026 11:49:57.786] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: con un creeper cerca se esconde detrás de mí (2)
+[12Dec2026 11:49:58.152] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_34_asustado
+[12Dec2026 11:49:58.465] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed Creeper
+[12Dec2026 11:49:58.470] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2, -60, -5
+[12Dec2026 11:50:01.964] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: con música baila (3)
+[12Dec2026 11:50:02.297] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_35_baila
+[12Dec2026 11:50:02.608] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2, -60, -5
+[12Dec2026 11:50:02.608] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 13 entities
+[12Dec2026 11:50:02.609] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to rain
+[12Dec2026 11:50:07.707] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_35b_lluvia
+[12Dec2026 11:50:08.068] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: bajo la lluvia, Brasa de cría se resguarda detrás de mí (2)
+[12Dec2026 11:50:08.069] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set the weather to clear
+[12Dec2026 11:50:10.609] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se le pone nombre con el comando
+[12Dec2026 11:50:10.947] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el compañero no estorba para poner bloques donde flota
+[12Dec2026 11:50:10.948] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Spirit Treat]
+[12Dec2026 11:50:11.861] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: le hago clic con la golosina
+[12Dec2026 11:50:11.911] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 23 advancements
+[12Dec2026 11:50:13.385] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: con un clic de verdad se come la golosina y sube su lazo (1 → 26)
+[12Dec2026 11:50:13.688] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Poppy]
+[12Dec2026 11:50:13.753] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 25 advancements
+[12Dec2026 11:50:14.627] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 25 advancements
+[12Dec2026 11:50:16.860] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_36_lleva_una_flor
+[12Dec2026 11:50:17.209] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: toma en su manita lo que le doy
+[12Dec2026 11:50:17.210] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Diamond Sword]
+[12Dec2026 11:50:18.813] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_37_lleva_una_espada
+[12Dec2026 11:50:22.641] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_38_lleva_de_lejos
+[12Dec2026 11:50:22.951] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed 2 item(s) from player Dev
+[12Dec2026 11:50:23.750] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: con la mano vacía me devuelve lo que llevaba
+[12Dec2026 11:50:25.651] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se abre la ventana de los espiritines
+[12Dec2026 11:50:26.857] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_40_ventana
+[12Dec2026 11:50:28.406] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_41_ventana_otro
+[12Dec2026 11:50:28.716] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las tarjetas caben en la ventana
+[12Dec2026 11:50:29.050] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 18000 tick(s)
+[12Dec2026 11:50:29.050] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[12Dec2026 11:50:29.052] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Raw Beef
+[12Dec2026 11:50:30.617] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: No entity was found
+[12Dec2026 11:50:30.620] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:30.621] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:30.624] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:30.624] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:30.625] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[12Dec2026 11:50:32.947] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_50_truco_fuego
+[12Dec2026 11:50:33.264] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de fuego se hace
+[12Dec2026 11:50:33.265] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de fuego toca a los zombis (4)
+[12Dec2026 11:50:34.806] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev has made the advancement [Monster Hunter]
+[12Dec2026 11:50:34.816] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 5 entities
+[12Dec2026 11:50:34.817] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:34.818] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:34.819] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:34.819] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:34.819] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[12Dec2026 11:50:34.838] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has made the advancement [Monster Hunter]
+[12Dec2026 11:50:34.839] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 67 advancements
+[12Dec2026 11:50:37.113] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_51_truco_agua
+[12Dec2026 11:50:37.435] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de agua se hace
+[12Dec2026 11:50:38.938] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 4 entities
+[12Dec2026 11:50:38.939] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:38.940] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:38.941] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:38.942] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:38.942] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[12Dec2026 11:50:41.286] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_52_truco_tierra
+[12Dec2026 11:50:41.607] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de tierra se hace
+[12Dec2026 11:50:41.607] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de tierra toca a los zombis (4)
+[12Dec2026 11:50:43.110] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 6 entities
+[12Dec2026 11:50:43.111] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:43.111] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:43.112] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:43.112] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:43.113] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[12Dec2026 11:50:45.416] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_53_truco_aire
+[12Dec2026 11:50:45.765] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de aire se hace
+[12Dec2026 11:50:45.765] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de aire toca a los zombis (4)
+[12Dec2026 11:50:45.766] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[12Dec2026 11:50:47.309] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 4 entities
+[12Dec2026 11:50:47.310] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:47.311] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:47.312] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:47.312] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:47.312] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[12Dec2026 11:50:49.661] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_54_truco_luz
+[12Dec2026 11:50:49.967] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de luz se hace
+[12Dec2026 11:50:49.967] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de luz toca a los zombis (4)
+[12Dec2026 11:50:51.500] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 4 entities
+[12Dec2026 11:50:51.502] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:51.502] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:51.503] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:51.504] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Summoned new Zombie
+[12Dec2026 11:50:51.504] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[12Dec2026 11:50:53.799] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_55_truco_sombra
+[12Dec2026 11:50:54.126] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de sombra se hace
+[12Dec2026 11:50:54.126] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el truco de sombra toca a los zombis (4)
+[12Dec2026 11:50:55.649] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 1000 tick(s)
+[12Dec2026 11:50:55.650] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 2 entities
+[12Dec2026 11:50:55.652] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 6 entities
+[12Dec2026 11:50:55.652] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: No entity was found
+[12Dec2026 11:50:55.657] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 51 entities
+[12Dec2026 11:50:55.657] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: No entity was found
+[12Dec2026 11:50:55.657] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: No entity was found
+[12Dec2026 11:50:55.657] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: No entity was found
+[12Dec2026 11:50:55.657] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: No entity was found
+[12Dec2026 11:50:55.658] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 5 entities
+[12Dec2026 11:50:55.659] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set Dev's game mode to Survival Mode
+[12Dec2026 11:50:55.685] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[12Dec2026 11:50:57.153] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 20.500000, -20.000000, -20.500000
+[12Dec2026 11:51:03.997] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: con Soplo llego al suelo flotando
+[12Dec2026 11:51:03.998] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: Soplo me atrapa en la caída (2 soplos)
+[12Dec2026 11:51:03.998] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set Dev's game mode to Creative Mode
+[12Dec2026 11:51:03.998] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 18000 tick(s)
+[12Dec2026 11:51:03.999] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: y la caída de 40 bloques no lastima (vida 20.0, último golpe: nada)
+[12Dec2026 11:51:04.030] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[12Dec2026 11:51:04.563] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la llamarada cocinó la carne tirada (1)
+[12Dec2026 11:51:04.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: No entity was found
+[12Dec2026 11:51:04.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Killed 20 entities
+[12Dec2026 11:51:04.867] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -6.500000
+[12Dec2026 11:51:08.942] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_60_evolucion_girando
+[12Dec2026 11:51:09.925] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev has reached the goal [It Evolved!]
+[12Dec2026 11:51:09.926] [Server thread/INFO] [com.spiritlings.Spiritlings/]: SP_EVOLUCIONA Dev fuego forma 1
+[12Dec2026 11:51:09.936] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has reached the goal [It Evolved!]
+[12Dec2026 11:51:09.983] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 67 advancements
+[12Dec2026 11:51:10.535] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_61_evolucion_estalla
+[12Dec2026 11:51:10.873] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al llegar al nivel 10 evoluciona
+[12Dec2026 11:51:10.873] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: queda guardado que evolucionó
+[12Dec2026 11:51:13.402] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_62_evolucionado
+[12Dec2026 11:51:13.716] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[12Dec2026 11:51:15.255] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_63_evolucionado_dia
+[12Dec2026 11:51:15.607] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 18000 tick(s)
+[12Dec2026 11:51:18.120] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev has completed the challenge [Final Form]
+[12Dec2026 11:51:18.120] [Server thread/INFO] [com.spiritlings.Spiritlings/]: SP_EVOLUCIONA Dev fuego forma 2
+[12Dec2026 11:51:18.145] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has completed the challenge [Final Form]
+[12Dec2026 11:51:18.186] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 67 advancements
+[12Dec2026 11:51:18.401] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_64_forma_final_estalla
+[12Dec2026 11:51:18.737] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al llegar al nivel 20 toma su forma final
+[12Dec2026 11:51:18.737] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: queda guardada la forma final y su logro
+[12Dec2026 11:51:21.265] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_65_forma_final
+[12Dec2026 11:51:21.613] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 6000 tick(s)
+[12Dec2026 11:51:23.113] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_66_forma_final_dia
+[12Dec2026 11:51:24.665] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se guarda
+[12Dec2026 11:51:25.503] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_70_guardado
+[12Dec2026 11:51:27.342] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: vuelve al llamarlo
+[12Dec2026 11:51:27.942] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_71_llamado
+[12Dec2026 11:51:31.009] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_72_ventana_evolucionado
+[12Dec2026 11:51:31.368] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 12 block(s)
+[12Dec2026 11:51:31.370] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 12 block(s)
+[12Dec2026 11:51:31.376] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Replaced 1 slot(s) on Dev with [Spirit Lantern]
+[12Dec2026 11:51:31.376] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -5.000000
+[12Dec2026 11:51:32.446] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 67 advancements
+[12Dec2026 11:51:36.917] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el farol que puse con un clic queda de hogar
+[12Dec2026 11:51:36.917] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: los que no me acompañan descansan en el farol (5)
+[12Dec2026 11:51:37.417] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_80_farol_de_dia
+[12Dec2026 11:51:37.754] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 18000 tick(s)
+[12Dec2026 11:51:42.284] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_81_farol_de_noche
+[12Dec2026 11:51:44.110] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto spiritlings_82_farol_tercera
+[12Dec2026 11:51:50.493] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: con Brote descansando, crecen los cultivos junto al farol (2)
+[12Dec2026 11:51:50.494] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Removed 11 item(s) from player Dev
+[12Dec2026 11:51:50.495] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, -60.000000, -3.400000
+[12Dec2026 11:51:51.404] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: le hago clic a uno de los que descansan
+[12Dec2026 11:51:53.263] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: con un clic de verdad en el farol, ese se va conmigo (fuego → agua)
+[12Dec2026 11:51:53.265] [Server thread/INFO] [com.spiritlings.Spiritlings/]: SP_VER activo=agua nivel=1 evo=false forma=0 fuera=true
+[12Dec2026 11:51:53.266] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: SP_VER activo=agua nivel=1 evo=false forma=0 fuera=true
+[12Dec2026 11:51:53.812] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=52 fallos=0
+[12Dec2026 11:51:53.858] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[12Dec2026 11:51:53.868] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[12Dec2026 11:51:53.868] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[12Dec2026 11:51:53.889] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[12Dec2026 11:51:53.890] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev left the game
+[12Dec2026 11:51:53.897] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[12Dec2026 11:51:53.898] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[12Dec2026 11:51:54.079] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[12Dec2026 11:51:54.276] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[12Dec2026 11:51:54.284] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
