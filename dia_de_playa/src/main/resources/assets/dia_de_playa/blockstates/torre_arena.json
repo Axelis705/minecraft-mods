@@ -31,6 +31,41 @@
       "apply": {
         "model": "dia_de_playa:block/torre_conchas"
       }
+    },
+    {
+      "when": {
+        "north": "true"
+      },
+      "apply": {
+        "model": "dia_de_playa:block/torre_union"
+      }
+    },
+    {
+      "when": {
+        "east": "true"
+      },
+      "apply": {
+        "model": "dia_de_playa:block/torre_union",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "south": "true"
+      },
+      "apply": {
+        "model": "dia_de_playa:block/torre_union",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "west": "true"
+      },
+      "apply": {
+        "model": "dia_de_playa:block/torre_union",
+        "y": 270
+      }
     }
   ]
 }

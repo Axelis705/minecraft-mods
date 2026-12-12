@@ -1,6 +1,8 @@
 package com.diadeplaya.client;
 
+import com.diadeplaya.Boceto;
 import com.diadeplaya.Dibujo;
+import com.diadeplaya.Playa;
 import com.diadeplaya.Registro;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -19,6 +21,7 @@ import static com.diadeplaya.client.Fotos.check;
 import static com.diadeplaya.client.Fotos.cmd;
 import static com.diadeplaya.client.Fotos.foto;
 import static com.diadeplaya.client.Fotos.fotoSinHud;
+import static com.diadeplaya.client.Fotos.hasta;
 import static com.diadeplaya.client.Fotos.paso;
 import static com.diadeplaya.client.Fotos.srv;
 
@@ -31,7 +34,7 @@ final class AutoTest {
     private static final BlockPos PRIMERA = new BlockPos(0, P, -4);
     private static final AABB ZONA_PALO = new AABB(-9, P, -4, -2, Y + 1, 3);
     private static final AABB ZONA_CORAZON = new AABB(4, P, -3, 9, Y + 1, 1);
-    private static final BlockPos TORRE_SOLA = new BlockPos(6, Y, -7);
+    private static final BlockPos TORRE_SOLA = new BlockPos(6, Y, -7), FIGURA_SOLA = new BlockPos(10, Y, -4);
     private static int rayas, rayasCorazon;
 
     private static void clic(BlockPos pos, Direction cara) {
@@ -48,12 +51,6 @@ final class AutoTest {
                 cara, pos, false);
         p.gameMode.useItemOn(p, l, p.getMainHandItem(), InteractionHand.MAIN_HAND, hit);
         p.setShiftKeyDown(false);
-    }
-
-    private static void torre(ServerLevel l, ServerPlayer p, int x, int z, int alto) {
-        for (int i = 0; i < alto; i++) {
-            usar(l, p, Registro.CUBETA_ARENA.get(), new BlockPos(x, P + i, z), Direction.UP, false);
-        }
     }
 
     /** Apunta la mirada a un punto de la arena (y = Y, arriba del bloque de arena). */
@@ -74,12 +71,22 @@ final class AutoTest {
             final double[] q = puntos[i];
             paso(nombre + " " + i, 110, () -> apuntar(q[0], q[1]));
         }
-        // (el trazo sigue vivo 6 ticks después de soltar: si se apoya antes, se une con una raya al trazo anterior)
-        paso(nombre + " soltar", 500, () -> mc.options.keyUse.setDown(false));
+        paso(nombre + " soltar", 300, () -> mc.options.keyUse.setDown(false));
     }
 
-    private static void muralla(ServerLevel l, ServerPlayer p, int x, int z) {
-        usar(l, p, Registro.CUBETA_ARENA.get(), new BlockPos(x, P, z), Direction.UP, true);
+    /** Pone una pieza como si se hubiera dibujado en la libreta (desde el servidor). */
+    private static void pieza(ServerLevel l, ServerPlayer p, int x, int z, Boceto b, Direction frente) {
+        BlockPos pos = new BlockPos(x, P, z);
+        BlockPos donde = Playa.hacer(l, p, pos, Direction.UP, frente, b);
+        if (donde == null && l.getBlockState(pos.above()).getBlock() instanceof com.diadeplaya.bloque.Torre) {
+            Playa.hacer(l, p, pos.above(), Direction.UP, frente, b);
+        }
+    }
+
+    private static void torre(ServerLevel l, ServerPlayer p, int x, int z, int alto) {
+        for (int i = 0; i < alto; i++) {
+            Playa.hacer(l, p, new BlockPos(x, P + i, z), Direction.UP, Direction.SOUTH, Boceto.TORRE);
+        }
     }
 
     static void pasos() {
@@ -99,24 +106,51 @@ final class AutoTest {
             cmd("fill -12 " + Y + " -16 12 " + (Y + 6) + " 8 air");
             cmd("tp @p 0.5 " + Y + " -1.5 180 40");
         });
-        // con el juego de verdad: mojar la arena, llenar la cubeta y voltearla
-        paso("cubeta con agua", 600, () -> cmd("item replace entity @p weapon.mainhand with dia_de_playa:cubeta_playa_agua"));
-        paso("mojar", 700, () -> clic(PRIMERA, Direction.UP));
-        paso("revisar mojada", 300, () -> srv((l, p) -> {
-            check(l.getBlockState(PRIMERA).is(Registro.ARENA_MOJADA.get()), "la cubeta con agua mojó la arena");
+        // con el juego de verdad: la cubeta vacía en la arena abre el juego de las paladas
+        paso("cubeta", 600, () -> cmd("item replace entity @p weapon.mainhand with dia_de_playa:cubeta_playa"));
+        paso("abrir paladas", 700, () -> clic(PRIMERA, Direction.UP));
+        paso("revisar paladas", 100, () -> check(mc.screen instanceof PantallaPaladas, "se abrió el juego de las paladas"));
+        for (int k = 1; k <= 3; k++) {
+            hasta("palada " + k, 5000, () -> mc.screen instanceof PantallaPaladas pp && pp.golpeSiToca());
+            paso("tras palada " + k, 250, () -> {
+            });
+        }
+        // a media cubeta (con la pala cerca de lo verde)
+        hasta("pala cerca", 4000, () -> mc.screen instanceof PantallaPaladas pp && Math.abs(pp.pala() - 0.5F) < 0.2F);
+        foto("01_paladas", 0, () -> {
+        });
+        for (int k = 4; k <= PantallaPaladas.META; k++) {
+            hasta("palada " + k, 5000, () -> mc.screen instanceof PantallaPaladas pp && pp.golpeSiToca());
+            paso("tras palada " + k, 250, () -> {
+            });
+        }
+        paso("cerrar paladas", 1200, () -> {
+        });
+        paso("revisar llena", 300, () -> srv((l, p) -> check(p.getMainHandItem().is(Registro.CUBETA_ARENA.get()), "la cubeta se llenó a paladas")));
+        // con la cubeta llena, la libreta: se elige la torre y se repasa
+        paso("abrir libreta", 700, () -> clic(PRIMERA, Direction.UP));
+        paso("elegir torre", 400, () -> {
+            check(mc.screen instanceof PantallaLibreta, "se abrió la libreta de dibujos");
+            if (mc.screen instanceof PantallaLibreta pl) {
+                pl.elegir(Boceto.TORRE);
+                pl.repasar(0.55F);
+            }
+        });
+        foto("02_libreta", 300, () -> {
+        });
+        paso("terminar dibujo", 1500, () -> {
+            if (mc.screen instanceof PantallaLibreta pl) {
+                pl.repasar(1F);
+            }
+        });
+        paso("revisar torre", 300, () -> srv((l, p) -> {
+            check(l.getBlockState(PRIMERA.above()).is(Registro.TORRE.get()), "al terminar el dibujo salió una torre");
             check(p.getMainHandItem().is(Registro.CUBETA.get()), "la cubeta quedó vacía");
         }));
-        paso("llenar", 700, () -> clic(PRIMERA, Direction.UP));
-        paso("revisar llena", 300, () -> srv((l, p) -> check(p.getMainHandItem().is(Registro.CUBETA_ARENA.get()), "la cubeta se llenó de arena")));
-        foto("01_cubeta_llena", 600, () -> {
+        foto("03_primera_torre", 900, () -> {
         });
-        paso("voltear", 700, () -> clic(PRIMERA, Direction.UP));
-        paso("revisar torre", 300, () -> srv((l, p) -> check(l.getBlockState(PRIMERA.above()).is(Registro.TORRE.get()), "al voltear salió una torre")));
-        foto("02_primera_torre", 900, () -> {
-        });
-        // el castillo completo (desde el servidor, como si el jugador hiciera cada clic)
-        paso("castillo", 1500, () -> {
-            cmd("fill -4 " + P + " -10 4 " + P + " -1 dia_de_playa:arena_mojada");
+        // el castillo completo (desde el servidor, como si se dibujara cada pieza)
+        paso("castillo", 1200, () -> {
             cmd("setblock 0 " + Y + " -4 air");
             cmd("tp @p 0.5 " + Y + " 1.5 180 30");
         });
@@ -126,52 +160,58 @@ final class AutoTest {
             torre(l, p, -2, -4, 2);
             torre(l, p, 2, -4, 2);
             for (int x = -1; x <= 1; x++) {
-                muralla(l, p, x, -8);
+                pieza(l, p, x, -8, Boceto.MURALLA, Direction.SOUTH);
             }
             for (int z = -7; z <= -5; z++) {
-                muralla(l, p, -2, z);
-                muralla(l, p, 2, z);
+                pieza(l, p, -2, z, Boceto.MURALLA, Direction.SOUTH);
+                pieza(l, p, 2, z, Boceto.MURALLA, Direction.SOUTH);
             }
-            muralla(l, p, -1, -4);
-            muralla(l, p, 1, -4);
-            // banderitas y conchas
+            pieza(l, p, -1, -4, Boceto.MURALLA, Direction.SOUTH);
+            pieza(l, p, 0, -4, Boceto.PORTON, Direction.SOUTH);
+            pieza(l, p, 1, -4, Boceto.MURALLA, Direction.SOUTH);
+            // banderitas en las torres y conchas
             for (int[] t : new int[][]{{-2, -8, 2}, {2, -8, 2}, {-2, -4, 1}, {2, -4, 1}}) {
-                usar(l, p, Items.PAPER, new BlockPos(t[0], Y + t[2], t[1]), Direction.SOUTH, false);
+                Playa.hacer(l, p, new BlockPos(t[0], Y + t[2], t[1]), Direction.UP, Direction.SOUTH, Boceto.BANDERITA);
                 usar(l, p, Registro.CONCHA.get(), new BlockPos(t[0], Y, t[1]), Direction.SOUTH, false);
             }
             usar(l, p, Registro.CONCHA.get(), new BlockPos(-1, Y, -4), Direction.SOUTH, false);
             usar(l, p, Registro.CONCHA.get(), new BlockPos(1, Y, -4), Direction.SOUTH, false);
-            // figuras de los moldes al frente
-            Item[] moldes = {Registro.MOLDE_ESTRELLA.get(), Registro.MOLDE_CONCHA.get(), Registro.MOLDE_TORTUGA.get(), Registro.MOLDE_PEZ.get(),
-                    Registro.MOLDE_CORAZON.get()};
-            for (int i = 0; i < moldes.length; i++) {
-                usar(l, p, moldes[i], new BlockPos(-2 + i, P, -2), Direction.UP, false);
+            // las figuras al frente y unas banderitas sueltas
+            Boceto[] figuras = {Boceto.ESTRELLA, Boceto.CONCHA, Boceto.TORTUGA, Boceto.PEZ, Boceto.CORAZON};
+            for (int i = 0; i < figuras.length; i++) {
+                pieza(l, p, -2 + i, -2, figuras[i], Direction.SOUTH);
             }
+            pieza(l, p, -4, -3, Boceto.BANDERITA, Direction.SOUTH);
+            pieza(l, p, 4, -3, Boceto.BANDERITA, Direction.SOUTH);
             p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
             int piezas = 0;
-            for (BlockPos q : BlockPos.betweenClosed(-3, Y, -9, 3, Y + 3, -1)) {
-                if (l.getBlockState(q).is(Registro.TORRE.get()) || l.getBlockState(q).is(Registro.MURALLA.get())
-                        || l.getBlockState(q).is(Registro.FIGURA.get())) {
+            for (BlockPos q : BlockPos.betweenClosed(-4, Y, -9, 4, Y + 3, -1)) {
+                var b = l.getBlockState(q).getBlock();
+                if (b instanceof com.diadeplaya.bloque.Pieza || b instanceof com.diadeplaya.bloque.Banderita) {
                     piezas++;
                 }
             }
-            check(piezas >= 25, "castillo armado (" + piezas + " piezas)");
+            check(piezas >= 28, "castillo armado (" + piezas + " piezas)");
+            var to = l.getBlockState(new BlockPos(-2, Y, -4));
+            check(to.getValue(com.diadeplaya.bloque.Torre.EAST) && to.getValue(com.diadeplaya.bloque.Torre.NORTH),
+                    "las torres se unen con las murallas (" + to + ")");
         }));
-        fotoSinHud("03_castillo", 1500, () -> cmd("tp @p 0.5 " + (Y + 1.5) + " 3.5 180 25"));
-        fotoSinHud("04_castillo_lado", 1200, () -> cmd("tp @p 4.6 " + (Y + 1) + " -0.8 135 22"));
-        fotoSinHud("05_figuras", 1200, () -> cmd("tp @p 0.0 " + (Y + 0.5) + " 0.6 180 58"));
-        fotoSinHud("06_castillo_atras", 1200, () -> cmd("tp @p -3.8 " + (Y + 2) + " -11.2 -35 28"));
-        // un corazón dibujado en la arena
+        fotoSinHud("04_castillo", 1500, () -> cmd("tp @p 0.5 " + (Y + 1.5) + " 3.5 180 25"));
+        fotoSinHud("05_castillo_lado", 1200, () -> cmd("tp @p 4.6 " + (Y + 1) + " -0.8 135 22"));
+        fotoSinHud("06_figuras", 1200, () -> cmd("tp @p 0.0 " + (Y + 0.5) + " 0.6 180 58"));
+        fotoSinHud("07_castillo_atras", 1200, () -> cmd("tp @p -3.8 " + (Y + 2) + " -11.2 -35 28"));
+        // un corazón dibujado en la arena (pixel por pixel, hundido)
         paso("corazon", 800, () -> cmd("execute positioned 6.5 " + Y + " 1.5 run dia_de_playa corazon"));
         paso("contar corazon", 300, () -> srv((l, p) -> {
             rayasCorazon = Dibujo.cuantas(l, ZONA_CORAZON);
-            check(rayasCorazon >= 20, "el corazón quedó dibujado (" + rayasCorazon + " rayas)");
+            check(rayasCorazon >= 40, "el corazón quedó dibujado (" + rayasCorazon + " pixeles)");
         }));
         // desde arriba y de cerca (parado en una barrera, que no se ve): el corazón completo
-        fotoSinHud("07_corazon", 1200, () -> {
+        fotoSinHud("08_corazon", 1200, () -> {
             cmd("setblock 6 " + Y + " 1 barrier");
-            cmd("tp @p 6.5 " + (Y + 1) + " 1.6 180 45");
+            cmd("tp @p 6.5 " + (Y + 1) + " 1.6 180 50");
         });
+        fotoSinHud("08b_corazon_cerca", 1000, () -> cmd("tp @p 6.5 " + (Y + 0.2) + " 0.2 180 62"));
         paso("bajar", 300, () -> {
             cmd("setblock 6 " + Y + " 1 air");
             cmd("tp @p -5.5 " + Y + " 1.5 180 50");
@@ -198,11 +238,10 @@ final class AutoTest {
         trazo("sonrisa", sonrisa);
         paso("contar palo", 300, () -> srv((l, p) -> {
             rayas = Dibujo.cuantas(l, ZONA_PALO);
-            check(rayas >= 6, "con el palo se dibujó una raya (" + rayas + " tramos)");
+            check(rayas >= 60, "con el palo se dibujó (" + rayas + " pixeles)");
         }));
-        // desde arriba (parado en una torrecita de barreras, que no se ve), con el palo en la mano; la mira cae más lejos de lo que
-        // alcanza la mano, así no sale el cuadrito del bloque señalado encima del dibujo
-        foto("08_dibujo_palo", 900, () -> {
+        // desde arriba (parado en una torrecita de barreras, que no se ve), con el palo en la mano
+        foto("09_dibujo_palo", 900, () -> {
             cmd("fill -6 " + Y + " 2 -6 " + (Y + 2) + " 2 barrier");
             cmd("tp @p -5.5 " + (Y + 3) + " 2.5 180 45");
         });
@@ -218,52 +257,53 @@ final class AutoTest {
             int quedan = Dibujo.cuantas(l, ZONA_PALO);
             check(quedan < rayas, "las pisadas borraron parte del dibujo (" + rayas + " -> " + quedan + ")");
         }));
-        fotoSinHud("09_pisadas", 900, () -> {
+        fotoSinHud("10_pisadas", 900, () -> {
             cmd("fill -6 " + Y + " 2 -6 " + (Y + 2) + " 2 barrier");
             cmd("tp @p -5.5 " + (Y + 3) + " 2.5 180 45");
         });
-        // el agua se lo lleva (dentro de un bordito de arena para que no llegue al castillo)
-        paso("bordo", 400, () -> {
-            cmd("fill 4 " + Y + " -4 9 " + Y + " -4 sand");
-            cmd("fill 4 " + Y + " 1 9 " + Y + " 1 sand");
-            cmd("fill 4 " + Y + " -4 4 " + Y + " 1 sand");
-            cmd("fill 9 " + Y + " -4 9 " + Y + " 1 sand");
-        });
-        paso("ola lista", 700, () -> {
+        // la cubeta con agua, como una ola: borra parte del corazón
+        paso("cubeta de agua", 500, () -> {
             cmd("fill -6 " + Y + " 2 -6 " + (Y + 2) + " 2 air");
-            cmd("setblock 6 " + Y + " 2 barrier");
-            cmd("tp @p 6.5 " + (Y + 1) + " 2.6 180 40");
+            cmd("tp @p 6.5 " + Y + " 2.5 180 50");
+            cmd("item replace entity @p weapon.mainhand with dia_de_playa:cubeta_playa_agua");
         });
-        // la ola entra del lado del mar y empieza a borrar el corazón
-        paso("ola", 420, () -> cmd("setblock 6 " + Y + " -3 water"));
-        fotoSinHud("10_ola", 0, () -> {
+        paso("aventar agua", 300, () -> clic(new BlockPos(7, P, -1), Direction.UP));
+        foto("11_ola", 150, () -> {
         });
-        paso("que termine la ola", 1800, () -> cmd("setblock 6 " + Y + " 2 air"));
-        paso("contar ola", 300, () -> srv((l, p) -> {
+        paso("contar ola", 600, () -> srv((l, p) -> {
             int quedan = Dibujo.cuantas(l, ZONA_CORAZON);
-            check(quedan < rayasCorazon, "el agua borró parte del corazón (" + rayasCorazon + " -> " + quedan + ")");
+            check(quedan < rayasCorazon && p.getMainHandItem().is(Registro.CUBETA.get()),
+                    "el agua de la cubeta borró parte del corazón (" + rayasCorazon + " -> " + quedan + ")");
         }));
+        // pasar por encima de una figura la deshace
+        paso("figura sola", 500, () -> srv((l, p) -> {
+            Playa.hacer(l, p, FIGURA_SOLA.below(), Direction.UP, Direction.SOUTH, Boceto.ESTRELLA);
+            check(l.getBlockState(FIGURA_SOLA).is(Registro.FIGURA.get()), "figura para pisar");
+        }));
+        paso("pasar figura", 300, () -> {
+            cmd("item replace entity @p weapon.mainhand with minecraft:air");
+            cmd("tp @p 10.5 " + Y + " -5.5 0 30");
+        });
+        paso("caminar figura", 900, () -> mc.options.keyUp.setDown(true));
+        paso("parar figura", 500, () -> mc.options.keyUp.setDown(false));
+        paso("revisar figura", 300, () -> srv((l, p) -> check(!l.getBlockState(FIGURA_SOLA).is(Registro.FIGURA.get()),
+                "pasar encima de la figura la deshizo")));
         // subirse a una torre la derrumba
         paso("torre sola", 600, () -> srv((l, p) -> {
-            usar(l, p, Registro.CUBETA_ARENA.get(), TORRE_SOLA.below(), Direction.UP, false);
-            p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+            Playa.hacer(l, p, TORRE_SOLA.below(), Direction.UP, Direction.SOUTH, Boceto.TORRE);
             check(l.getBlockState(TORRE_SOLA).is(Registro.TORRE.get()), "torre para pisar");
         }));
         paso("subirse", 400, () -> cmd("tp @p 6.5 " + (Y + 1.2) + " -6.5 0 20"));
         paso("pisar", 700, () -> mc.options.keyUp.setDown(true));
         paso("dejar", 600, () -> mc.options.keyUp.setDown(false));
         paso("revisar derrumbe", 300, () -> srv((l, p) -> check(!l.getBlockState(TORRE_SOLA).is(Registro.TORRE.get()), "pisar la torre la derrumbó")));
-        foto("11_inventario", 900, () -> {
+        foto("12_inventario", 900, () -> {
             cmd("tp @p 0.5 " + Y + " 2.5 180 20");
             cmd("give @p dia_de_playa:cubeta_playa");
             cmd("give @p dia_de_playa:cubeta_playa_agua");
             cmd("give @p dia_de_playa:cubeta_playa_arena");
-            cmd("give @p dia_de_playa:molde_estrella");
-            cmd("give @p dia_de_playa:molde_concha");
-            cmd("give @p dia_de_playa:molde_tortuga");
-            cmd("give @p dia_de_playa:molde_pez");
-            cmd("give @p dia_de_playa:molde_corazon");
             cmd("give @p dia_de_playa:concha 5");
+            cmd("give @p minecraft:stick");
         });
         Fotos.fin();
     }

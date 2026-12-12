@@ -1,0 +1,146 @@
+{
+  "textures": {
+    "lado": "dia_de_playa:block/castillo_lado",
+    "arriba": "dia_de_playa:block/castillo_arriba",
+    "ventana": "dia_de_playa:block/castillo_ventana",
+    "particle": "dia_de_playa:block/castillo_lado"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        0,
+        0
+      ],
+      "to": [
+        10,
+        9,
+        3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lado",
+          "uv": [
+            6,
+            7,
+            10,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#lado",
+          "uv": [
+            6,
+            7,
+            10,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#lado",
+          "uv": [
+            0,
+            7,
+            3,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#lado",
+          "uv": [
+            13,
+            7,
+            16,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#arriba",
+          "uv": [
+            6,
+            0,
+            10,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#arriba",
+          "uv": [
+            6,
+            0,
+            10,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        9,
+        0
+      ],
+      "to": [
+        10,
+        11,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lado",
+          "uv": [
+            6,
+            5,
+            10,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#lado",
+          "uv": [
+            6,
+            5,
+            10,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#lado",
+          "uv": [
+            0,
+            5,
+            2,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#lado",
+          "uv": [
+            14,
+            5,
+            16,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#arriba",
+          "uv": [
+            6,
+            0,
+            10,
+            2
+          ]
+        },
+        "down": {
+          "texture": "#arriba",
+          "uv": [
+            6,
+            0,
+            10,
+            2
+          ]
+        }
+      }
+    }
+  ]
+}

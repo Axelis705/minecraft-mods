@@ -22,7 +22,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Un trozo de muralla de arena: se une sola con las torres y con otras murallas de al lado. */
+/** Un trozo de muralla de arena: se une sola con las torres, los portones y otras murallas de al lado. */
 public class Muralla extends Pieza {
     public static final BooleanProperty NORTH = BlockStateProperties.NORTH;
     public static final BooleanProperty EAST = BlockStateProperties.EAST;
@@ -75,15 +75,17 @@ public class Muralla extends Pieza {
         };
     }
 
-    public static boolean une(BlockState vecino) {
-        return vecino.getBlock() instanceof Torre || vecino.getBlock() instanceof Muralla;
+    /** ¿Se une con ese vecino? ({@code d}: de la muralla hacia el vecino) Con un portón, solo por sus lados de muralla. */
+    public static boolean une(BlockState vecino, Direction d) {
+        return vecino.getBlock() instanceof Torre || vecino.getBlock() instanceof Muralla
+                || vecino.getBlock() instanceof Porton && Porton.ladoDeMuralla(vecino, d);
     }
 
     /** El estado con los lados unidos a lo que haya alrededor (al ponerla). */
     public BlockState conVecinos(BlockGetter level, BlockPos pos) {
         BlockState st = defaultBlockState();
         for (Direction d : Direction.Plane.HORIZONTAL) {
-            st = st.setValue(prop(d), une(level.getBlockState(pos.relative(d))));
+            st = st.setValue(prop(d), une(level.getBlockState(pos.relative(d)), d));
         }
         return st;
     }
@@ -103,7 +105,7 @@ public class Muralla extends Pieza {
     protected BlockState onNeighbor(BlockState st, Direction dir, BlockState neighbor, BlockGetter level, BlockPos pos, BlockPos neighborPos) {
         st = super.onNeighbor(st, dir, neighbor, level, pos, neighborPos);
         if (dir.getAxis().isHorizontal() && st.getBlock() == this) {
-            st = st.setValue(prop(dir), une(neighbor));
+            st = st.setValue(prop(dir), une(neighbor, dir));
         }
         return st;
     }

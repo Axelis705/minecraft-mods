@@ -11,7 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.level.BlockEvent;
 //#if MC < 26.1
@@ -28,7 +27,6 @@ public final class Eventos {
         //$$ PlayerInteractEvent.RightClickBlock.BUS.addListener((java.util.function.Predicate<PlayerInteractEvent.RightClickBlock>) Eventos::clic);
         //$$ BlockEvent.BreakEvent.BUS.addListener(Eventos::rompio);
         //$$ TickEvent.ServerTickEvent.Post.BUS.addListener(e -> tick(e.server()));
-        //$$ PlayerEvent.PlayerLoggedOutEvent.BUS.addListener(e -> { if (e.getEntity() instanceof ServerPlayer sp) Dibujo.soltar(sp); });
         //$$ RegisterCommandsEvent.BUS.addListener(e -> Pruebas.registrar(e.getDispatcher()));
         //#else
         var bus = MinecraftForge.EVENT_BUS;
@@ -43,23 +41,21 @@ public final class Eventos {
                 tick(e.getServer());
             }
         });
-        bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
-            if (e.getEntity() instanceof ServerPlayer sp) {
-                Dibujo.soltar(sp);
-            }
-        });
         bus.addListener((RegisterCommandsEvent e) -> Pruebas.registrar(e.getDispatcher()));
         //#endif
     }
 
-    /** Palo sobre la arena: dibujar (en los dos lados se cancela para que la mano haga el gesto; el dibujo lo hace el servidor). */
+    /**
+     * Palo sobre la arena: el dibujo lo manda el cliente (tramo por tramo, mientras se mantiene el clic); aquí solo se alisa (agachado). En
+     * los dos lados se cancela para que la mano haga el gesto de dibujar.
+     */
     private static boolean clic(PlayerInteractEvent.RightClickBlock e) {
         Player p = e.getEntity();
         if (e.getHand() != InteractionHand.MAIN_HAND || !Dibujo.esDibujo(p, e.getPos(), e.getHitVec().getDirection())) {
             return false;
         }
-        if (p instanceof ServerPlayer sp && !e.getLevel().isClientSide()) {
-            Dibujo.clic(sp, e.getPos());
+        if (p instanceof ServerPlayer sp && !e.getLevel().isClientSide() && sp.isShiftKeyDown()) {
+            Dibujo.alisar((ServerLevel) sp.level(), e.getPos());
         }
         e.setCancellationResult(InteractionResult.SUCCESS);
         return true;

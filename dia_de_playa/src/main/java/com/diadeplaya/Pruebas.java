@@ -20,12 +20,11 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * /dia_de_playa prueba (operadores): prueba la cubeta, los castillos, los moldes, el agua y los dibujos con un jugador de mentira y
+ * /dia_de_playa prueba (operadores): prueba la cubeta, los castillos, las figuras, el agua y los dibujos con un jugador de mentira y
  * escribe "PRUEBA_PLAYA ..." en el registro (el CI lo revisa con ci_commands.txt).
  * /dia_de_playa corazon: dibuja un corazón en la arena delante de quien lo pide (para las fotos).
  */
@@ -88,7 +87,7 @@ public final class Pruebas {
         BlockPos b = new BlockPos(x0, y, z0);
         ServerPlayer f = JugadorPrueba.de(level);
         DiaDePlaya.LOGGER.info("PRUEBA_PLAYA inicio en {}", b);
-        // una playa de prueba: arena seca, sin nada encima
+        // una playa de prueba: arena, sin nada encima
         for (int dx = -2; dx < 24; dx++) {
             for (int dz = -2; dz < 12; dz++) {
                 level.setBlock(b.offset(dx, -1, dz), Blocks.SAND.defaultBlockState(), 2);
@@ -99,102 +98,126 @@ public final class Pruebas {
             }
         }
         f.setShiftKeyDown(false);
+        f.moveTo(b.getX() + 0.5, b.getY(), b.getZ() + 3.5, 180, 30);
         BlockPos a0 = b.below(); // arena donde se hace el castillo
-        // 1) la cubeta con agua moja la arena (y la de al lado)
-        tener(f, Registro.CUBETA_AGUA.get());
-        usar(level, f, a0, Direction.UP);
-        si(level.getBlockState(a0).is(Registro.ARENA_MOJADA.get()) && level.getBlockState(a0.east()).is(Registro.ARENA_MOJADA.get())
-                && f.getMainHandItem().is(Registro.CUBETA.get()), "cubeta_mojar", level.getBlockState(a0) + " " + f.getMainHandItem());
-        // 2) la cubeta vacía se llena con arena mojada
-        usar(level, f, a0, Direction.UP);
-        si(f.getMainHandItem().is(Registro.CUBETA_ARENA.get()), "cubeta_llenar", f.getMainHandItem());
-        // 3) con arena seca no se puede
-        BlockPos seca = b.offset(8, -1, 8);
+        // 1) cinco paladas buenas llenan la cubeta de arena (cualquier arena, sin mojarla)
         tener(f, Registro.CUBETA.get());
-        usar(level, f, seca, Direction.UP);
-        si(f.getMainHandItem().is(Registro.CUBETA.get()), "arena_seca", f.getMainHandItem());
-        // 4) voltear: sale una torre
-        tener(f, Registro.CUBETA_ARENA.get());
-        usar(level, f, a0, Direction.UP);
+        for (int i = 0; i < 4; i++) {
+            Playa.palada(f, a0, false);
+        }
+        si(f.getMainHandItem().is(Registro.CUBETA.get()), "paladas_aun_no", f.getMainHandItem());
+        Playa.palada(f, a0, true);
+        si(f.getMainHandItem().is(Registro.CUBETA_ARENA.get()), "cubeta_paladas", f.getMainHandItem());
+        // 2) el dibujo de la torre: sale una torre (y la cubeta queda vacía)
+        Playa.crear(f, a0, Direction.UP.get3DDataValue(), Direction.SOUTH.get3DDataValue(), Boceto.TORRE.ordinal());
         BlockPos t1 = a0.above();
         si(level.getBlockState(t1).is(Registro.TORRE.get()) && f.getMainHandItem().is(Registro.CUBETA.get()), "torre", level.getBlockState(t1));
-        // 5) otra encima: la torre crece (y la de abajo pierde las almenas)
+        // 3) otra torre sobre la torre: crece (y la de abajo pierde las almenas)
         tener(f, Registro.CUBETA_ARENA.get());
-        usar(level, f, t1, Direction.UP);
+        Playa.crear(f, t1, Direction.UP.get3DDataValue(), Direction.SOUTH.get3DDataValue(), Boceto.TORRE.ordinal());
         BlockState abajo = level.getBlockState(t1), arriba = level.getBlockState(t1.above());
         si(arriba.is(Registro.TORRE.get()) && abajo.getValue(Torre.ARRIBA) && !arriba.getValue(Torre.ARRIBA), "torre_apilada", abajo + " / " + arriba);
-        // 6) agachado, en el costado de la torre: muralla unida a la torre
+        // 4) una muralla junto a la torre: se unen (la muralla hacia la torre y la torre hacia la muralla)
         tener(f, Registro.CUBETA_ARENA.get());
-        f.setShiftKeyDown(true);
-        usar(level, f, t1, Direction.EAST);
-        f.setShiftKeyDown(false);
-        BlockState mu = level.getBlockState(t1.east());
-        si(mu.is(Registro.MURALLA.get()) && mu.getValue(Muralla.WEST), "muralla_une", mu);
-        // 7) adornos: conchas en la torre y banderita en la de arriba
+        Playa.crear(f, a0.east(), Direction.UP.get3DDataValue(), Direction.SOUTH.get3DDataValue(), Boceto.MURALLA.ordinal());
+        BlockState mu = level.getBlockState(t1.east()), to = level.getBlockState(t1);
+        si(mu.is(Registro.MURALLA.get()) && mu.getValue(Muralla.WEST) && to.getValue(Torre.EAST), "muralla_une", mu + " / " + to);
+        // 5) el portón junto a la muralla (de frente al sur: va de este a oeste) también se une
+        tener(f, Registro.CUBETA_ARENA.get());
+        Playa.crear(f, a0.east(2), Direction.UP.get3DDataValue(), Direction.SOUTH.get3DDataValue(), Boceto.PORTON.ordinal());
+        BlockState po = level.getBlockState(t1.east(2));
+        mu = level.getBlockState(t1.east());
+        si(po.is(Registro.PORTON.get()) && mu.getValue(Muralla.EAST), "porton_une", po + " / " + mu);
+        // 6) adornos: conchas, y la banderita dibujada en la torre de arriba
         tener(f, Registro.CONCHA.get());
         usar(level, f, t1.above(), Direction.SOUTH);
-        tener(f, Items.PAPER);
-        usar(level, f, t1.above(), Direction.SOUTH);
+        tener(f, Registro.CUBETA_ARENA.get());
+        Playa.crear(f, t1.above(), Direction.UP.get3DDataValue(), Direction.SOUTH.get3DDataValue(), Boceto.BANDERITA.ordinal());
         BlockState top = level.getBlockState(t1.above());
         si(top.is(Registro.TORRE.get()) && top.getValue(Torre.CONCHAS) && top.getValue(Torre.BANDERA), "adornos", top);
-        // 8) un molde sobre arena mojada deja su figura
+        // 7) la estrella de mar dibujada en la libreta
         BlockPos m0 = b.offset(4, -1, 0);
-        Arena.mojar(level, m0);
-        tener(f, Registro.MOLDE_ESTRELLA.get());
-        usar(level, f, m0, Direction.UP);
+        tener(f, Registro.CUBETA_ARENA.get());
+        Playa.crear(f, m0, Direction.UP.get3DDataValue(), Direction.SOUTH.get3DDataValue(), Boceto.ESTRELLA.ordinal());
         BlockState fig = level.getBlockState(m0.above());
-        si(fig.is(Registro.FIGURA.get()) && fig.getValue(Figura.FORMA) == Figura.Forma.ESTRELLA && f.getMainHandItem().is(Registro.MOLDE_ESTRELLA.get()),
-                "molde", fig);
-        // 9) pisar un castillo lo derrumba
-        Registro.FIGURA.get().stepOn(level, m0.above(), fig, f);
-        si(level.getBlockState(m0.above()).isAir(), "pisar_derrumba", level.getBlockState(m0.above()));
+        si(fig.is(Registro.FIGURA.get()) && fig.getValue(Figura.FORMA) == Figura.Forma.ESTRELLA, "figura", fig);
+        // 8) una banderita suelta en la arena
+        tener(f, Registro.CUBETA_ARENA.get());
+        Playa.crear(f, b.offset(6, -1, 0), Direction.UP.get3DDataValue(), Direction.SOUTH.get3DDataValue(), Boceto.BANDERITA.ordinal());
+        si(level.getBlockState(b.offset(6, 0, 0)).is(Registro.BANDERITA.get()), "banderita", level.getBlockState(b.offset(6, 0, 0)));
+        // 9) pasar por encima de una figura la deshace (agachado no)
+        f.setShiftKeyDown(true);
+        Figura.pasar(level, m0.above(), f);
+        boolean agachado = level.getBlockState(m0.above()).is(Registro.FIGURA.get());
+        f.setShiftKeyDown(false);
+        f.moveTo(m0.getX() + 0.5, m0.getY() + 1, m0.getZ() + 0.5, 0, 0);
+        Figura.pasar(level, m0.above(), f);
+        si(agachado && level.getBlockState(m0.above()).isAir(), "pisar_derrumba", "agachado=" + agachado + " " + level.getBlockState(m0.above()));
+        f.moveTo(b.getX() + 0.5, b.getY(), b.getZ() + 3.5, 180, 30);
         // 10) el agua que llega se lleva la torre
         BlockPos w0 = b.offset(8, -1, 0);
-        Arena.mojar(level, w0);
         level.setBlock(w0.above(), Registro.TORRE.get().defaultBlockState(), 3);
         level.setBlock(w0.above().north(), Blocks.WATER.defaultBlockState(), 3);
-        // 11) la arena mojada sola se seca (sin agua cerca)
+        // 11) la arena mojada de antes se seca sola
         BlockPos s0 = b.offset(14, -1, 8);
         level.setBlock(s0, Registro.ARENA_MOJADA.get().defaultBlockState(), 3);
-        RandomSource r = RandomSource.create(7);
-        for (int i = 0; i < 40 && level.getBlockState(s0).is(Registro.ARENA_MOJADA.get()); i++) {
-            level.getBlockState(s0).randomTick(level, s0, r);
-        }
+        level.getBlockState(s0).randomTick(level, s0, RandomSource.create(7));
         si(level.getBlockState(s0).is(Blocks.SAND), "secar", level.getBlockState(s0));
         Tareas.en(30, () -> si(!level.getBlockState(w0.above()).is(Registro.TORRE.get()), "agua_derrumba", level.getBlockState(w0.above())));
-        // 12) dibujar con el palo: la mirada recorre una raya sobre la arena
-        Tareas.en(35, () -> dibujar(level, f, b.offset(14, -1, 0)));
+        // 12) dibujar con el palo, pixel por pixel
+        Tareas.en(35, () -> dibujar(level, f, b.offset(12, -1, 2)));
     }
 
     private static void dibujar(ServerLevel level, ServerPlayer f, BlockPos a) {
         tener(f, Items.STICK);
         f.setShiftKeyDown(false);
-        Vec3 ojo = new Vec3(a.getX() + 1.0, a.getY() + 2.6, a.getZ() + 3.2);
+        f.moveTo(a.getX() + 1.0, a.getY() + 1, a.getZ() + 3.0, 180, 50);
         int antes = Dibujo.hechos;
-        for (int i = 0; i <= 16; i++) {
-            double t = i / 16.0;
-            Vec3 punto = new Vec3(a.getX() + 0.1 + 1.8 * t, a.getY() + 1.0, a.getZ() + 0.5 + 0.4 * Math.sin(t * Math.PI * 2));
-            mirar(f, ojo, punto);
-            Dibujo.probar(f);
+        // una raya de 29 pixeles que cruza dos bloques: todos sus pixeles, sin huecos
+        int y = a.getY(), ax = a.getX() * 16 + 2, az = a.getZ() * 16 + 5;
+        Dibujo.tramo(f, y, ax, az, ax + 28, az + 6);
+        int n = Dibujo.hechos - antes;
+        boolean dibujada = level.getBlockState(a).is(Registro.ARENA_DIBUJADA.get()) && level.getBlockState(a.east()).is(Registro.ARENA_DIBUJADA.get());
+        si(dibujada && n == 29, "dibujo", "pixeles=" + n + " bloques=" + level.getBlockState(a) + "," + level.getBlockState(a.east()));
+        // fuera del alcance no dibuja
+        int lejos = Dibujo.hechos;
+        Dibujo.tramo(f, y, ax + 16 * 20, az, ax + 16 * 20 + 5, az);
+        si(Dibujo.hechos == lejos, "dibujo_alcance", "pixeles=" + (Dibujo.hechos - lejos));
+        // los pasos borran: un cerdo camina sobre la raya
+        BlockPos c = a.offset(3, 0, 0);
+        Dibujo.tramo(f, y, c.getX() * 16, c.getZ() * 16 + 8, c.getX() * 16 + 15, c.getZ() * 16 + 8);
+        int antesPaso = Dibujo.cuantos(level, c);
+        var cerdo = Plat.create(Plat.tipo("minecraft:pig"), level);
+        cerdo.moveTo(c.getX() + 0.1, c.getY() + 1, c.getZ() + 0.5, 0, 0);
+        level.addFreshEntity(cerdo);
+        if (cerdo instanceof net.minecraft.world.entity.Mob m) {
+            m.setNoAi(true);
         }
-        Dibujo.soltar(f);
-        AABB zona = new AABB(a.above()).inflate(2.5, 0.3, 2.5);
-        int n = Dibujo.cuantas(level, zona);
-        si(n >= 8 && Dibujo.hechos - antes == n, "dibujo", "rayas=" + n + " hechas=" + (Dibujo.hechos - antes));
-        // el agua borra lo que toca
-        BlockPos celda = a.above().east();
-        int enCelda = Dibujo.cuantas(level, new AABB(celda));
-        level.setBlock(celda, Blocks.WATER.defaultBlockState(), 3);
-        Tareas.en(45, () -> {
-            int quedan = Dibujo.cuantas(level, new AABB(celda));
-            si(enCelda > 0 && quedan == 0, "dibujo_agua", "antes=" + enCelda + " quedan=" + quedan);
-            level.setBlock(celda, Blocks.AIR.defaultBlockState(), 3);
-            // agachado con el palo se alisa la arena
-            Dibujo.alisar(level, a);
-            Dibujo.alisar(level, a.east(2));
-            int resto = Dibujo.cuantas(level, zona);
-            si(resto == 0, "dibujo_alisar", "quedan=" + resto);
-            DiaDePlaya.LOGGER.info("PRUEBA_PLAYA fin");
+        for (int k = 1; k <= 8; k++) {
+            int kk = k;
+            Tareas.en(4 + k * 2, () -> cerdo.moveTo(c.getX() + 0.1 + kk * 0.1, c.getY() + 1, c.getZ() + 0.5, 0, 0));
+        }
+        Tareas.en(30, () -> {
+            int despues = Dibujo.cuantos(level, c);
+            si(antesPaso > 10 && despues < antesPaso, "dibujo_pisadas", "antes=" + antesPaso + " despues=" + despues);
+            cerdo.discard();
+            // el agua encima la borra (vuelve a ser arena)
+            level.setBlock(a.above(), Blocks.WATER.defaultBlockState(), 3);
+            Tareas.en(5, () -> {
+                si(level.getBlockState(a).is(Blocks.SAND), "dibujo_agua", level.getBlockState(a));
+                level.setBlock(a.above(), Blocks.AIR.defaultBlockState(), 3);
+                // agachado con el palo se alisa la arena
+                Dibujo.alisar(level, a.east());
+                si(level.getBlockState(a.east()).is(Blocks.SAND), "dibujo_alisar", level.getBlockState(a.east()));
+                // la cubeta de agua es una ola: deshace castillos y borra dibujos
+                BlockPos o = a.offset(-6, 0, 4);
+                level.setBlock(o.above(), Registro.TORRE.get().defaultBlockState(), 3);
+                Dibujo.marcar(level, o.east().getY(), o.east().getX() * 16 + 5, o.east().getZ() * 16 + 5);
+                Playa.ola(level, o.above());
+                si(level.getBlockState(o.above()).isAir() && level.getBlockState(o.east()).is(Blocks.SAND), "ola",
+                        level.getBlockState(o.above()) + " " + level.getBlockState(o.east()));
+                DiaDePlaya.LOGGER.info("PRUEBA_PLAYA fin");
+            });
         });
     }
 
@@ -202,18 +225,18 @@ public final class Pruebas {
     static void corazon(ServerLevel level, Vec3 desde) {
         BlockPos b = BlockPos.containing(desde.x, desde.y - 0.5, desde.z);
         double cx = b.getX() + 0.5, cz = b.getZ() - 2.5;
-        Vec3 ant = null;
-        for (int i = 0; i <= 48; i++) {
-            double t = i / 48.0 * Math.PI * 2;
+        int ax = 0, az = 0;
+        for (int i = 0; i <= 64; i++) {
+            double t = i / 64.0 * Math.PI * 2;
             // la curva del corazón, de 1.6 bloques de ancho
             double x = 16 * Math.pow(Math.sin(t), 3) / 16.0 * 0.8;
             double z = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) / 16.0 * 0.8;
-            Vec3 p = new Vec3(cx + x, b.getY() + 1.0, cz + z);
-            BlockPos celda = new BlockPos((int) Math.floor(p.x), b.getY(), (int) Math.floor(p.z));
-            if (ant != null) {
-                Dibujo.tramo(level, ant, p, celda);
+            int px = (int) Math.floor((cx + x) * 16), pz = (int) Math.floor((cz + z) * 16);
+            if (i > 0) {
+                Dibujo.linea(level, null, b.getY(), ax, az, px, pz);
             }
-            ant = p;
+            ax = px;
+            az = pz;
         }
     }
 }

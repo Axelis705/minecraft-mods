@@ -1,0 +1,109 @@
+{
+  "textures": {
+    "b": "dia_de_playa:block/bandera",
+    "particle": "dia_de_playa:block/bandera"
+  },
+  "elements": [
+    {
+      "from": [
+        7.5,
+        0,
+        7.5
+      ],
+      "to": [
+        8.5,
+        12,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#b",
+          "uv": [
+            0,
+            9,
+            1,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#b",
+          "uv": [
+            0,
+            9,
+            1,
+            15
+          ]
+        },
+        "east": {
+          "texture": "#b",
+          "uv": [
+            0,
+            9,
+            1,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#b",
+          "uv": [
+            0,
+            9,
+            1,
+            15
+          ]
+        },
+        "up": {
+          "texture": "#b",
+          "uv": [
+            0,
+            9,
+            1,
+            15
+          ]
+        },
+        "down": {
+          "texture": "#b",
+          "uv": [
+            0,
+            9,
+            1,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        8.5,
+        8,
+        8
+      ],
+      "to": [
+        13.5,
+        11.5,
+        8
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#b",
+          "uv": [
+            0,
+            0,
+            5,
+            3.5
+          ]
+        },
+        "south": {
+          "texture": "#b",
+          "uv": [
+            0,
+            0,
+            5,
+            3.5
+          ]
+        }
+      }
+    }
+  ]
+}

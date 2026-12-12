@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "dia_de_playa:block/porton_arena"
+    },
+    "facing=east": {
+      "model": "dia_de_playa:block/porton_arena",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "dia_de_playa:block/porton_arena",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dia_de_playa:block/porton_arena",
+      "y": 270
+    }
+  }
+}

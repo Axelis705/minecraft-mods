@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "roja=false": {
+      "model": "dia_de_playa:block/arena_dibujada"
+    },
+    "roja=true": {
+      "model": "dia_de_playa:block/arena_dibujada_roja"
+    }
+  }
+}

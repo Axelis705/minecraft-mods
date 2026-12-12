@@ -1,6 +1,10 @@
 package com.diadeplaya;
 
+import com.diadeplaya.bloque.ArenaDibujada;
 import com.diadeplaya.bloque.ArenaMojada;
+import com.diadeplaya.bloque.Banderita;
+import com.diadeplaya.bloque.DibujoBE;
+import com.diadeplaya.bloque.Porton;
 import com.diadeplaya.bloque.Figura;
 import com.diadeplaya.bloque.Muralla;
 import com.diadeplaya.bloque.Surco;
@@ -18,6 +22,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.registries.DeferredRegister;
@@ -26,16 +31,23 @@ import net.minecraftforge.registries.RegistryObject;
 
 import java.util.function.Function;
 
-/** Todo lo que agrega Día de playa: la arena mojada, las piezas de los castillos, la cubeta, los moldes, la concha y los sonidos. */
+/**
+ * Todo lo que agrega Día de playa: la arena con dibujos, las piezas de los castillos (torre, muralla, portón, figuras y banderitas), la
+ * cubeta, la concha y los sonidos. La arena mojada y los moldes de antes siguen registrados (para los mundos viejos), pero ya no se usan.
+ */
 public final class Registro {
     static final String M = DiaDePlaya.MODID;
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, M);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, M);
     public static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(ForgeRegistries.SOUND_EVENTS, M);
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, M);
+    public static final DeferredRegister<BlockEntityType<?>> BES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, M);
 
     // ------------------------------------------------------------------ bloques
-    /** Arena mojada: no se cae, se seca sola si no hay agua cerca y al romperla da arena normal. */
+    /** Arena con un dibujo del palo (pixel por pixel en su cara de arriba). Al romperla da arena. */
+    public static final RegistryObject<Block> ARENA_DIBUJADA = bloque("arena_dibujada", p -> new ArenaDibujada(p
+            .mapColor(MapColor.SAND).strength(0.5F).sound(SoundType.SAND)));
+    /** (De la versión anterior) Arena mojada: ahora se seca enseguida y vuelve a ser arena normal. */
     public static final RegistryObject<Block> ARENA_MOJADA = bloque("arena_mojada", p -> new ArenaMojada(p
             .mapColor(MapColor.SAND).strength(0.5F).sound(SoundType.SAND).randomTicks(), false));
     public static final RegistryObject<Block> ARENA_ROJA_MOJADA = bloque("arena_roja_mojada", p -> new ArenaMojada(p
@@ -43,7 +55,10 @@ public final class Registro {
     /** Piezas de castillo: frágiles, el agua se las lleva, no dan nada al romperse. */
     public static final RegistryObject<Block> TORRE = bloque("torre_arena", p -> new Torre(castillo(p)));
     public static final RegistryObject<Block> MURALLA = bloque("muralla_arena", p -> new Muralla(castillo(p)));
-    public static final RegistryObject<Block> FIGURA = bloque("figura_arena", p -> new Figura(castillo(p)));
+    public static final RegistryObject<Block> FIGURA = bloque("figura_arena", p -> new Figura(castillo(p).noCollission()));
+    public static final RegistryObject<Block> PORTON = bloque("porton_arena", p -> new Porton(castillo(p)));
+    public static final RegistryObject<Block> BANDERITA = bloque("banderita", p -> new Banderita(p.mapColor(MapColor.COLOR_RED).noCollission()
+            .instabreak().sound(SoundType.WOOL).noLootTable().pushReaction(PushReaction.DESTROY)));
     /** Solo para dibujar las rayas en la arena (se ven con entidades de bloque, nunca se coloca). */
     public static final RegistryObject<Block> SURCO = bloque("surco", p -> new Surco(p.mapColor(MapColor.SAND).noCollission()
             .noOcclusion().instabreak().noLootTable()));
@@ -64,6 +79,10 @@ public final class Registro {
     public static final RegistryObject<Item> ARENA_ROJA_MOJADA_ITEM = ITEMS.register("arena_roja_mojada",
             () -> new BlockItem(ARENA_ROJA_MOJADA.get(), Reg.blockItem(M, "arena_roja_mojada")));
 
+    // ------------------------------------------------------------------ entidades de bloque
+    public static final RegistryObject<BlockEntityType<DibujoBE>> DIBUJO_BE = BES.register("arena_dibujada",
+            () -> com.diadeplaya.plat.Reg.blockEntity(DibujoBE::new, ARENA_DIBUJADA.get()));
+
     // ------------------------------------------------------------------ sonidos
     public static final RegistryObject<SoundEvent> PLOP = sonido("plop");
     public static final RegistryObject<SoundEvent> DERRUMBE = sonido("derrumbe");
@@ -78,14 +97,7 @@ public final class Registro {
                 out.accept(CUBETA.get());
                 out.accept(CUBETA_AGUA.get());
                 out.accept(CUBETA_ARENA.get());
-                out.accept(MOLDE_ESTRELLA.get());
-                out.accept(MOLDE_CONCHA.get());
-                out.accept(MOLDE_TORTUGA.get());
-                out.accept(MOLDE_PEZ.get());
-                out.accept(MOLDE_CORAZON.get());
                 out.accept(CONCHA.get());
-                out.accept(ARENA_MOJADA_ITEM.get());
-                out.accept(ARENA_ROJA_MOJADA_ITEM.get());
             }).build());
 
     private Registro() {

@@ -81,6 +81,9 @@ final class AutoTest {
             check(!Cama.revuelta(l, CABEZA), "las sábanas se quitaron");
             check(p != null && !p.getActiveEffects().isEmpty(), "quedó bien descansado (efectos)");
         }));
+        // la cama tendida, con volumen: la almohada esponjada y la cobija que cuelga por los lados y se dobla a los pies
+        fotoSinHud("05b_cama_bonita", 900, () -> cmd("tp @p 2.0 " + Y + " -1.6 142 24"));
+        fotoSinHud("05c_cama_bonita_pies", 900, () -> cmd("tp @p 0.5 " + Y + " -0.4 180 38"));
         // bostezo contagioso: bostezas tú y, al ratito, al aldeano de enfrente se le pega (se le ve el vaho)
         paso("noche", 1500, () -> {
             cmd("time set 15000");

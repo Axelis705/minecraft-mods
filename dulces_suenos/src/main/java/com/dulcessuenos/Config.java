@@ -12,7 +12,7 @@ import java.util.Properties;
 
 /** config/dulces_suenos.properties: cada parte se puede apagar (true = prendido). */
 public final class Config {
-    public static boolean ovejas = true, camaRevuelta = true, bostezos = true;
+    public static boolean ovejas = true, camaRevuelta = true, bostezos = true, camas3d = true;
     /** Días de Minecraft sin dormir para empezar a bostezar. */
     public static int diasParaBostezar = 1;
 
@@ -34,6 +34,7 @@ public final class Config {
         ovejas = !"false".equalsIgnoreCase(p.getProperty("ovejas", "true").trim());
         camaRevuelta = !"false".equalsIgnoreCase(p.getProperty("cama_revuelta", "true").trim());
         bostezos = !"false".equalsIgnoreCase(p.getProperty("bostezos", "true").trim());
+        camas3d = !"false".equalsIgnoreCase(p.getProperty("camas_con_volumen", "true").trim());
         try {
             diasParaBostezar = Math.max(0, Integer.parseInt(p.getProperty("dias_sin_dormir_para_bostezar", "1").trim()));
         } catch (NumberFormatException e) {
@@ -46,6 +47,8 @@ public final class Config {
                     w.write("# Dulces sueños: true = prendido, false = apagado\n\n"
                             + "# Ovejitas que saltan la cerca mientras te duermes\novejas=true\n\n"
                             + "# La cama queda revuelta al despertar (agachado y con la mano vacía, clic derecho para tenderla)\ncama_revuelta=true\n\n"
+                            + "# Las camas con volumen: almohada esponjada y la cobija que cuelga por los lados y se dobla a los pies\n"
+                            + "camas_con_volumen=true\n\n"
                             + "# Bostezos que se contagian cuando llevas días sin dormir\nbostezos=true\n\n"
                             + "# Días de Minecraft sin dormir para empezar a bostezar\ndias_sin_dormir_para_bostezar=1\n");
                 }

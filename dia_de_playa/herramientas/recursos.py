@@ -93,15 +93,16 @@ def texturas():
     for x in range(0, 16, 3):
         d.point((x, 11), (122, 86, 48, 255))
     png(ban, 'block', 'bandera.png')
-    # conchitas para adornar (rosa y blanco)
-    con = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    # conchitas para adornar: cuatro colores (rosa, blanco, durazno, lila), cada uno un cuadro lleno (sin partes transparentes, que se
+    # veían negras) con sus rayitas; la forma de abanico la dan los cubitos del modelo
+    con = Image.new('RGBA', (16, 16), (0, 0, 0, 255))
     d = ImageDraw.Draw(con)
-    for (ox, oy, c1, c2) in ((0, 0, (244, 196, 196, 255), (214, 146, 150, 255)), (8, 0, (248, 240, 226, 255), (206, 192, 170, 255)),
-                             (0, 8, (246, 216, 176, 255), (214, 170, 120, 255)), (8, 8, (236, 186, 206, 255), (196, 130, 160, 255))):
-        d.pieslice([ox, oy, ox + 7, oy + 9], 180, 360, fill=c1)
-        d.rectangle([ox + 2, oy + 4, ox + 5, oy + 6], fill=c1)
-        for k in range(1, 7, 2):
-            d.line([(ox + 3.5, oy + 5), (ox + k, oy + 1)], fill=c2)
+    for (ox, oy, c1, c2, c3) in ((0, 0, (246, 190, 196), (222, 140, 152), (255, 226, 228)), (8, 0, (248, 240, 228), (214, 198, 176), (255, 252, 246)),
+                                 (0, 8, (248, 210, 168), (222, 162, 112), (255, 236, 208)), (8, 8, (232, 186, 214), (198, 132, 172), (250, 222, 238))):
+        d.rectangle([ox, oy, ox + 7, oy + 7], fill=c1 + (255,))
+        for x in (ox + 1, ox + 3, ox + 5):
+            d.line([(x, oy), (x, oy + 7)], fill=c2 + (255,))
+        d.line([(ox, oy), (ox + 7, oy)], fill=c3 + (255,))
     png(con, 'block', 'conchas_deco.png')
     # rayas en la arena: el centro hundido (sombra) y los bordes un poco más claros (la arena que se hizo a un lado)
     for nombre, base in (('arena', ARENA), ('mojada', MOJADA), ('roja', ROJA), ('roja_mojada', ROJA_MOJADA)):
@@ -277,15 +278,10 @@ def modelos():
             {"from": [8.5, 18, 8], "to": [13.5, 21.5, 8], "shade": False,
              "faces": {"north": cara('#b', [0, 0, 5, 3.5]), "south": cara('#b', [0, 0, 5, 3.5])}},
         ]})
-    # conchitas pegadas a los lados
+    # conchitas pegadas a los lados (cada una, un abanico de tres cubitos)
     escribir(os.path.join(B, 'torre_conchas.json'), {
         "textures": {"c": f"{M}:block/conchas_deco", "particle": f"{M}:block/conchas_deco"},
-        "elements": [
-            {"from": [6, 5, 2.5], "to": [8, 7, 3], "faces": {"north": cara('#c', [0, 0, 8, 8]), "up": cara('#c', [0, 0, 8, 1])}},
-            {"from": [13, 7, 6], "to": [13.5, 9, 8], "faces": {"east": cara('#c', [8, 0, 16, 8]), "up": cara('#c', [8, 0, 16, 1])}},
-            {"from": [8, 3, 13], "to": [10, 5, 13.5], "faces": {"south": cara('#c', [0, 8, 8, 16]), "up": cara('#c', [0, 8, 8, 9])}},
-            {"from": [2.5, 8, 9], "to": [3, 10, 11], "faces": {"west": cara('#c', [8, 8, 16, 16]), "up": cara('#c', [8, 8, 16, 9])}},
-        ]})
+        "elements": concha('north', 7, 5, 3, 0) + concha('east', 7, 7, 13, 1) + concha('south', 9, 3, 13, 2) + concha('west', 10, 8, 3, 3)})
     # muralla: poste y un lado (hacia el norte; los demás se giran en el estado)
     el = [caja([5, 0, 5], [11, 11, 11])]
     for (x0, z0) in ((5, 5), (9, 5), (5, 9), (9, 9)):
@@ -295,10 +291,29 @@ def modelos():
         caja([6, 0, 0], [10, 9, 5]), caja([6, 9, 0], [10, 11, 2]), caja([6, 9, 3], [10, 11, 5])]})
     escribir(os.path.join(B, 'muralla_conchas.json'), {
         "textures": {"c": f"{M}:block/conchas_deco", "particle": f"{M}:block/conchas_deco"},
+        "elements": concha('north', 8, 5, 5, 0) + concha('south', 8, 3, 11, 3)})
+    # el tramo de muralla que le sale a la torre hacia una muralla o un portón (hacia el norte; los demás se giran)
+    escribir(os.path.join(B, 'torre_union.json'), {"textures": tex, "elements": [caja([6, 0, 0], [10, 9, 3]), caja([6, 9, 0], [10, 11, 2])]})
+    # el portón: dos pilares, el arco y sus almenas (de frente al norte; de lado a lado del bloque)
+    el = [caja([0, 0, 5], [5, 13, 11]), caja([11, 0, 5], [16, 13, 11]), caja([5, 8, 5], [11, 13, 11]),
+          caja([5, 6.5, 5], [6, 8, 11]), caja([10, 6.5, 5], [11, 8, 11]), caja([6, 7.5, 5], [7, 8, 11]), caja([9, 7.5, 5], [10, 8, 11])]
+    for x0 in (0, 4.5, 9, 13):
+        el.append(caja([x0, 13, 5], [x0 + 3, 15, 11]))
+    escribir(os.path.join(B, 'porton_arena.json'), {"parent": "block/block", "textures": tex, "elements": el})
+    # la banderita suelta: el palito clavado y la tela
+    escribir(os.path.join(B, 'banderita.json'), {
+        "textures": {"b": f"{M}:block/bandera", "particle": f"{M}:block/bandera"},
         "elements": [
-            {"from": [7, 5, 4.5], "to": [9, 7, 5], "faces": {"north": cara('#c', [0, 0, 8, 8])}},
-            {"from": [7, 3, 11], "to": [9, 5, 11.5], "faces": {"south": cara('#c', [8, 8, 16, 16])}},
+            {"from": [7.5, 0, 7.5], "to": [8.5, 12, 8.5], "faces": {d: cara('#b', [0, 9, 1, 15]) for d in
+                                                                   ("north", "south", "east", "west", "up", "down")}},
+            {"from": [8.5, 8, 8], "to": [13.5, 11.5, 8], "shade": False,
+             "faces": {"north": cara('#b', [0, 0, 5, 3.5]), "south": cara('#b', [0, 0, 5, 3.5])}},
         ]})
+    # la arena con dibujo: la arena de siempre sin su cara de arriba (esa la dibuja el juego, pixel por pixel)
+    for n, t in (('arena_dibujada', 'sand'), ('arena_dibujada_roja', 'red_sand')):
+        caras = {d: {"texture": "#t", "cullface": d} for d in ("north", "south", "east", "west", "down")}
+        escribir(os.path.join(B, n + '.json'), {"parent": "block/block", "textures": {"t": f"minecraft:block/{t}", "particle": f"minecraft:block/{t}"},
+                                                "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": caras}]})
     # figuras: la silueta en cubitos (2 de alto) y el centro un poco más alto (relieve)
     for f in FORMAS:
         m = mascara16(f)
@@ -325,6 +340,24 @@ def modelos():
     estados()
 
 
+def concha(lado, u, v, w, k):
+    """Una conchita en abanico (tres cubitos, cada vez más anchos hacia arriba) pegada a la cara {lado} de una pieza: u es la posición
+    a lo largo de la cara (centro), v la altura de abajo y w dónde está la cara (z para norte/sur, x para este/oeste). k: cuál de los
+    cuatro colores de la textura."""
+    ox, oy = (k % 2) * 8, (k // 2) * 8
+    out = []
+    for (ancho, y0, y1) in ((1, 0, 0.5), (2, 0.5, 1.5), (3, 1.5, 2.5)):
+        a0, a1 = u - ancho / 2, u + ancho / 2
+        sale = 0.5 if lado in ('north', 'west') else -0.5
+        if lado in ('north', 'south'):
+            desde, hasta = [a0, v + y0, min(w, w - sale)], [a1, v + y1, max(w, w - sale)]
+        else:
+            desde, hasta = [min(w, w - sale), v + y0, a0], [max(w, w - sale), v + y1, a1]
+        uv = [ox, oy + 2 * y0, ox + 2 * ancho, oy + 2 * y1]
+        out.append({"from": desde, "to": hasta, "faces": {d: cara('#c', uv) for d in ("north", "south", "east", "west", "up", "down")}})
+    return out
+
+
 def rectangulos(m):
     """Junta los pixeles de una máscara en pocos rectángulos (x0, z0, x1, z1)."""
     usado = np.zeros_like(m)
@@ -349,12 +382,29 @@ def estados():
         escribir(os.path.join(S, n + '.json'), {"variants": {"": [{"model": f"{M}:block/{n}"}, {"model": f"{M}:block/{n}", "y": 90},
                                                                    {"model": f"{M}:block/{n}", "y": 180},
                                                                    {"model": f"{M}:block/{n}", "y": 270}]}})
-    escribir(os.path.join(S, 'torre_arena.json'), {"multipart": [
+    torre = [
         {"when": {"arriba": "false"}, "apply": {"model": f"{M}:block/torre_tope"}},
         {"when": {"arriba": "true"}, "apply": {"model": f"{M}:block/torre_medio"}},
         {"when": {"bandera": "true"}, "apply": {"model": f"{M}:block/torre_bandera"}},
         {"when": {"conchas": "true"}, "apply": {"model": f"{M}:block/torre_conchas"}},
-    ]})
+    ]
+    for lado, rot in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
+        ap = {"model": f"{M}:block/torre_union"}
+        if rot:
+            ap["y"] = rot
+        torre.append({"when": {lado: "true"}, "apply": ap})
+    escribir(os.path.join(S, 'torre_arena.json'), {"multipart": torre})
+    giros = (('north', 0), ('east', 90), ('south', 180), ('west', 270))
+    for n in ('porton_arena', 'banderita'):
+        var = {}
+        for facing, rot in giros:
+            v = {"model": f"{M}:block/{n}"}
+            if rot:
+                v["y"] = rot
+            var[f"facing={facing}"] = v
+        escribir(os.path.join(S, n + '.json'), {"variants": var})
+    escribir(os.path.join(S, 'arena_dibujada.json'), {"variants": {"roja=false": {"model": f"{M}:block/arena_dibujada"},
+                                                                    "roja=true": {"model": f"{M}:block/arena_dibujada_roja"}}})
     partes = [{"apply": {"model": f"{M}:block/muralla_poste"}}]
     for lado, rot in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
         ap = {"model": f"{M}:block/muralla_lado", "uvlock": False}
@@ -447,14 +497,23 @@ def idiomas():
         f'item.{M}.molde_estrella': 'Starfish Mold', f'item.{M}.molde_concha': 'Shell Mold', f'item.{M}.molde_tortuga': 'Turtle Mold',
         f'item.{M}.molde_pez': 'Fish Mold', f'item.{M}.molde_corazon': 'Heart Mold', f'item.{M}.concha': 'Seashell',
         f'itemGroup.{M}': 'Beach Day',
-        f'{M}.seca': 'This sand is too dry: wet it with the pail of water (or use sand by the water)',
+        f'block.{M}.arena_dibujada': 'Sand with a Drawing', f'block.{M}.porton_arena': 'Sand Castle Gate', f'block.{M}.banderita': 'Little Flag',
         f'{M}.muy_alta': "That's tall enough! Sand towers can't hold more than 3",
-        f'{M}.ayuda.cubeta_playa': 'Click water to fill it, or wet sand to fill it with sand',
-        f'{M}.ayuda.cubeta_playa_agua': 'Click sand to wet it',
-        f'{M}.ayuda.cubeta_playa_arena': 'Click the ground: a tower. On a tower: taller. Sneaking: a wall',
-        f'{M}.ayuda.molde': 'Press it on wet sand to leave its figure',
+        f'{M}.molde_viejo': 'Figures are now made with the pail of sand: draw them in the notebook',
+        f'{M}.ayuda.cubeta_playa': 'Click sand to fill it scoop by scoop, or water to fill it with water',
+        f'{M}.ayuda.cubeta_playa_agua': 'Throw it like a wave: it undoes castles and erases drawings',
+        f'{M}.ayuda.cubeta_playa_arena': 'Click the ground (or a tower) and draw what you want to build in the notebook',
+        f'{M}.ayuda.molde': 'Figures are now drawn in the notebook (pail of sand)',
         f'{M}.ayuda.concha': 'Decorate a sand castle with it',
-        f'{M}.ayuda.palo': 'Hold right click on sand to draw (sneak to smooth it)',
+        f'{M}.ayuda.palo': 'Hold right click on sand and move your view to draw (sneak to smooth it)',
+        f'{M}.paladas.titulo': 'Fill the pail!', f'{M}.paladas.ayuda': 'Click when the shovel is on the green',
+        f'{M}.paladas.bien': 'Good scoop!', f'{M}.paladas.casi': 'Almost!', f'{M}.paladas.llena': 'Full!',
+        f'{M}.libreta.titulo': 'My drawings', f'{M}.libreta.elige': 'Pick a drawing\nand trace it with the mouse',
+        f'{M}.libreta.sigue': 'Follow the lines', f'{M}.libreta.casi': 'Almost there!', f'{M}.libreta.garabato': 'Try to stay on the lines',
+        f'{M}.libreta.listo': 'Done!', f'{M}.libreta.borrar': 'Erase', f'{M}.libreta.otro': 'Another',
+        f'{M}.boceto.torre': 'Tower', f'{M}.boceto.muralla': 'Wall', f'{M}.boceto.porton': 'Gate', f'{M}.boceto.estrella': 'Starfish',
+        f'{M}.boceto.concha': 'Shell', f'{M}.boceto.tortuga': 'Turtle', f'{M}.boceto.pez': 'Fish', f'{M}.boceto.corazon': 'Heart',
+        f'{M}.boceto.banderita': 'Flag',
         f'subtitles.{M}.plop': 'Sand castle made', f'subtitles.{M}.derrumbe': 'Sand castle crumbles',
         f'subtitles.{M}.rascar': 'Drawing in the sand', f'subtitles.{M}.escarbar': 'Sand scooped',
     }
@@ -467,14 +526,23 @@ def idiomas():
         f'item.{M}.molde_estrella': 'Molde de estrella de mar', f'item.{M}.molde_concha': 'Molde de concha',
         f'item.{M}.molde_tortuga': 'Molde de tortuga', f'item.{M}.molde_pez': 'Molde de pez', f'item.{M}.molde_corazon': 'Molde de corazón',
         f'item.{M}.concha': 'Concha', f'itemGroup.{M}': 'Día de playa',
-        f'{M}.seca': 'Esta arena está muy seca: mójala con la cubeta de agua (o usa la de junto al agua)',
+        f'block.{M}.arena_dibujada': 'Arena con dibujo', f'block.{M}.porton_arena': 'Portón de arena', f'block.{M}.banderita': 'Banderita',
         f'{M}.muy_alta': '¡Ya está muy alta! Las torres de arena no aguantan más de 3',
-        f'{M}.ayuda.cubeta_playa': 'Clic en el agua para llenarla, o en arena mojada para llenarla de arena',
-        f'{M}.ayuda.cubeta_playa_agua': 'Clic en la arena para mojarla',
-        f'{M}.ayuda.cubeta_playa_arena': 'Clic en el suelo: una torre. En una torre: más alta. Agachado: una muralla',
-        f'{M}.ayuda.molde': 'Apriétalo sobre arena mojada y deja su figura',
+        f'{M}.molde_viejo': 'Ahora las figuras se hacen con la cubeta de arena: dibújalas en la libreta',
+        f'{M}.ayuda.cubeta_playa': 'Clic en la arena para llenarla a paladas, o en el agua para llenarla de agua',
+        f'{M}.ayuda.cubeta_playa_agua': 'Aviéntala como una ola: deshace castillos y borra dibujos',
+        f'{M}.ayuda.cubeta_playa_arena': 'Clic en el suelo (o en una torre) y dibuja en la libreta lo que quieras hacer',
+        f'{M}.ayuda.molde': 'Ahora las figuras se dibujan en la libreta (cubeta de arena)',
         f'{M}.ayuda.concha': 'Sirve para adornar un castillo de arena',
-        f'{M}.ayuda.palo': 'Mantén clic derecho sobre la arena para dibujar (agachado la alisas)',
+        f'{M}.ayuda.palo': 'Mantén clic derecho sobre la arena y mueve la vista para dibujar (agachado la alisas)',
+        f'{M}.paladas.titulo': '¡Llena la cubeta!', f'{M}.paladas.ayuda': 'Haz clic cuando la pala pase por lo verde',
+        f'{M}.paladas.bien': '¡Buena palada!', f'{M}.paladas.casi': '¡Casi!', f'{M}.paladas.llena': '¡Llena!',
+        f'{M}.libreta.titulo': 'Mis dibujos', f'{M}.libreta.elige': 'Elige un dibujo\ny repásalo con el mouse',
+        f'{M}.libreta.sigue': 'Sigue las líneas', f'{M}.libreta.casi': '¡Ya casi!', f'{M}.libreta.garabato': 'Trata de ir sobre las líneas',
+        f'{M}.libreta.listo': '¡Listo!', f'{M}.libreta.borrar': 'Borrar', f'{M}.libreta.otro': 'Otro',
+        f'{M}.boceto.torre': 'Torre', f'{M}.boceto.muralla': 'Muralla', f'{M}.boceto.porton': 'Portón', f'{M}.boceto.estrella': 'Estrella',
+        f'{M}.boceto.concha': 'Concha', f'{M}.boceto.tortuga': 'Tortuga', f'{M}.boceto.pez': 'Pez', f'{M}.boceto.corazon': 'Corazón',
+        f'{M}.boceto.banderita': 'Banderita',
         f'subtitles.{M}.plop': 'Sale un castillo de arena', f'subtitles.{M}.derrumbe': 'Se derrumba un castillo de arena',
         f'subtitles.{M}.rascar': 'Dibujan en la arena', f'subtitles.{M}.escarbar': 'Escarban arena',
     }
@@ -488,12 +556,11 @@ def datos():
         "type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["CDC", " C "],
         "key": {"C": {"item": "minecraft:clay_ball"}, "D": {"item": "minecraft:red_dye"}},
         "result": {"item": f"{M}:cubeta_playa", "count": 1}})
-    tintes = {'estrella': 'yellow_dye', 'concha': 'pink_dye', 'tortuga': 'lime_dye', 'pez': 'light_blue_dye', 'corazon': 'red_dye'}
-    for f, t in tintes.items():
-        escribir(os.path.join(D, 'recipes', f'molde_{f}.json'), {
-            "type": "minecraft:crafting_shapeless", "category": "misc",
-            "ingredients": [{"item": "minecraft:clay_ball"}, {"item": "minecraft:clay_ball"}, {"item": f"minecraft:{t}"}],
-            "result": {"item": f"{M}:molde_{f}", "count": 1}})
+    # (los moldes ya no se fabrican: las figuras se dibujan en la libreta)
+    for f in FORMAS:
+        viejo = os.path.join(D, 'recipes', f'molde_{f}.json')
+        if os.path.exists(viejo):
+            os.remove(viejo)
     for n, suelta in (('arena_mojada', 'minecraft:sand'), ('arena_roja_mojada', 'minecraft:red_sand')):
         escribir(os.path.join(D, 'loot_tables', 'blocks', n + '.json'), {
             "type": "minecraft:block",

@@ -16,7 +16,10 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 //#endif
 
-/** (Cliente) Las ayuditas al pasar el ratón por la cubeta, los moldes, la concha y el palo, y la prueba con fotos del CI. */
+/**
+ * (Cliente) El juego de las paladas, la libreta de dibujos, el palo que dibuja en la arena (y cómo se ve), las ayuditas al pasar el ratón
+ * por la cubeta, la concha y el palo, y la prueba con fotos del CI.
+ */
 //#if MC >= 26.1
 //$$ @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = "dia_de_playa", value = net.minecraftforge.api.distmarker.Dist.CLIENT)
 //#endif
@@ -26,7 +29,13 @@ public final class Cliente {
 
     //#if MC >= 26.1
     //$$ public static void init(BusGroup bus) {
+    //$$     net.minecraftforge.event.TickEvent.ClientTickEvent.Post.BUS.addListener(e -> Palo.tick());
     //$$     Fotos.empezar();
+    //$$ }
+    //$$
+    //$$ @SubscribeEvent
+    //$$ public static void dibujantes(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers e) {
+    //$$     e.registerBlockEntityRenderer(Registro.DIBUJO_BE.get(), ctx -> new DibujoRender());
     //$$ }
     //$$
     //$$ @SubscribeEvent
@@ -36,9 +45,26 @@ public final class Cliente {
     //#else
     public static void init(IEventBus bus) {
         MinecraftForge.EVENT_BUS.addListener((ItemTooltipEvent e) -> ayuda(e.getItemStack(), e.getToolTip()));
+        MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ClientTickEvent e) -> {
+            if (e.phase == net.minecraftforge.event.TickEvent.Phase.END) {
+                Palo.tick();
+            }
+        });
+        bus.addListener((net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers e) ->
+                e.registerBlockEntityRenderer(Registro.DIBUJO_BE.get(), DibujoRender::new));
         Fotos.empezar();
     }
     //#endif
+
+    /** Clic en la arena con la cubeta vacía: el juego de las paladas. */
+    public static void paladas(net.minecraft.core.BlockPos pos) {
+        net.minecraft.client.Minecraft.getInstance().setScreen(new PantallaPaladas(pos));
+    }
+
+    /** Clic con la cubeta de arena: la libreta de dibujos. */
+    public static void libreta(net.minecraft.core.BlockPos pos, net.minecraft.core.Direction cara, net.minecraft.core.Direction frente) {
+        net.minecraft.client.Minecraft.getInstance().setScreen(new PantallaLibreta(pos, cara, frente));
+    }
 
     /** Sin el evento como parámetro: en 26.x una clase con @EventBusSubscriber no puede tener métodos que reciban un evento sin @SubscribeEvent. */
     private static void ayuda(ItemStack st, java.util.List<Component> tip) {

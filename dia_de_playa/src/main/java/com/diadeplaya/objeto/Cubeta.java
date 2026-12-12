@@ -1,17 +1,12 @@
 package com.diadeplaya.objeto;
 
-import com.diadeplaya.Arena;
-import com.diadeplaya.DiaDePlaya;
+import com.diadeplaya.Playa;
 import com.diadeplaya.Registro;
-import com.diadeplaya.bloque.Muralla;
-import com.diadeplaya.bloque.Torre;
 import com.diadeplaya.plat.Plat;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -30,8 +25,9 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * La cubeta de playa. Vacía: se llena de agua (en el agua) o de arena (en arena mojada). Con agua: moja la arena para que sirva. Con
- * arena: al voltearla sale una torre (sobre otra torre, la hace más alta); agachado sale un trozo de muralla.
+ * La cubeta de playa. Vacía: clic en la arena y a llenarla a paladas (un juego chiquito: clic cuando la pala pasa por lo verde); clic al
+ * agua y se llena de agua. Con arena: clic en el suelo y se abre la libreta de dibujos (lo que dibujes sale de arena). Con agua: se
+ * avienta como una ola (deshace castillos y borra dibujos).
  */
 public class Cubeta extends Item {
     public enum Estado {VACIA, AGUA, ARENA}
@@ -56,77 +52,40 @@ public class Cubeta extends Item {
         boolean cliente = level.isClientSide();
         switch (estado) {
             case VACIA -> {
-                if (!Arena.es(st)) {
+                if (!Playa.arena(st) || p == null) {
                     return InteractionResult.PASS;
                 }
-                if (!Arena.mojada(level, pos)) {
-                    if (!cliente && p != null) {
-                        Plat.msg(p, Component.translatable(DiaDePlaya.MODID + ".seca").withStyle(ChatFormatting.GOLD), true);
-                    }
-                    return InteractionResult.FAIL;
-                }
-                if (!cliente) {
-                    cambiar(p, ctx.getHand(), Registro.CUBETA_ARENA.get());
-                    level.playSound(null, pos, Registro.ESCARBAR.get(), SoundSource.PLAYERS, 0.9F, 0.9F + level.getRandom().nextFloat() * 0.2F);
-                    polvo(level, Vec3.atCenterOf(pos).add(0, 0.55, 0), st, 10);
+                if (cliente) {
+                    com.diadeplaya.plat.Net.onClient(() -> com.diadeplaya.client.Cliente.paladas(pos));
                 }
                 return Plat.ok(cliente);
             }
             case AGUA -> {
-                if (!Arena.es(st)) {
-                    return InteractionResult.PASS;
-                }
                 if (!cliente) {
-                    Arena.mojar(level, pos);
-                    for (Direction d : Direction.Plane.HORIZONTAL) {
-                        Arena.mojar(level, pos.relative(d));
-                    }
-                    cambiar(p, ctx.getHand(), Registro.CUBETA.get());
-                    level.playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 0.7F, 1.3F);
-                    if (level instanceof ServerLevel sl) {
-                        sl.sendParticles(ParticleTypes.SPLASH, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 30, 0.7, 0.05, 0.7, 0.1);
-                    }
+                    verter(level, p, ctx.getHand(), pos);
                 }
                 return Plat.ok(cliente);
             }
             default -> {
-                return voltear(ctx, level, pos, st, p, cliente);
+                if (ctx.getClickedFace() == Direction.DOWN || p == null) {
+                    return InteractionResult.PASS;
+                }
+                if (cliente) {
+                    Direction cara = ctx.getClickedFace(), frente = p.getDirection().getOpposite();
+                    com.diadeplaya.plat.Net.onClient(() -> com.diadeplaya.client.Cliente.libreta(pos, cara, frente));
+                }
+                return Plat.ok(cliente);
             }
         }
     }
 
-    /** Voltear la cubeta con arena: torre, torre más alta o muralla (agachado). */
-    private InteractionResult voltear(UseOnContext ctx, Level level, BlockPos pos, BlockState st, Player p, boolean cliente) {
-        boolean muralla = p != null && p.isShiftKeyDown();
-        BlockPos donde;
-        BlockState nuevo;
-        if (st.getBlock() instanceof Torre && !muralla) {
-            BlockPos tope = Torre.tope(level, pos);
-            if (Torre.altura(level, tope) >= Torre.ALTURA_MAX) {
-                if (!cliente && p != null) {
-                    Plat.msg(p, Component.translatable(DiaDePlaya.MODID + ".muy_alta").withStyle(ChatFormatting.GOLD), true);
-                }
-                return InteractionResult.FAIL;
-            }
-            donde = tope.above();
-            nuevo = Registro.TORRE.get().defaultBlockState();
-        } else {
-            if (ctx.getClickedFace() == Direction.DOWN) {
-                return InteractionResult.PASS;
-            }
-            donde = pos.relative(ctx.getClickedFace());
-            nuevo = muralla ? ((Muralla) Registro.MURALLA.get()).conVecinos(level, donde) : Registro.TORRE.get().defaultBlockState();
+    /** Avienta el agua: una ola chiquita donde cae. */
+    private static void verter(Level level, Player p, InteractionHand hand, BlockPos donde) {
+        cambiar(p, hand, Registro.CUBETA.get());
+        level.playSound(null, donde, SoundEvents.GENERIC_SPLASH, SoundSource.PLAYERS, 0.8F, 1.2F);
+        if (level instanceof ServerLevel sl) {
+            Playa.ola(sl, donde);
         }
-        if (!level.getBlockState(donde).canBeReplaced() || !level.getFluidState(donde).isEmpty() || !nuevo.canSurvive(level, donde)) {
-            return InteractionResult.FAIL;
-        }
-        if (!cliente) {
-            level.setBlock(donde, nuevo, 3);
-            cambiar(p, ctx.getHand(), Registro.CUBETA.get());
-            level.playSound(null, donde, Registro.PLOP.get(), SoundSource.BLOCKS, 1.0F, 0.9F + level.getRandom().nextFloat() * 0.2F);
-            polvo(level, Vec3.atBottomCenterOf(donde).add(0, 0.3, 0), net.minecraft.world.level.block.Blocks.SAND.defaultBlockState(), 16);
-        }
-        return Plat.ok(cliente);
     }
 
     //#if MC >= 1.21.2
@@ -156,6 +115,11 @@ public class Cubeta extends Item {
             }
         } else if (estado == Estado.AGUA) {
             if (!level.isClientSide()) {
+                BlockHitResult h = getPlayerPOVHitResult(level, p, ClipContext.Fluid.NONE);
+                if (h.getType() == HitResult.Type.BLOCK) {
+                    verter(level, p, hand, h.getBlockPos());
+                    return true;
+                }
                 cambiar(p, hand, Registro.CUBETA.get());
                 level.playSound(null, p.blockPosition(), SoundEvents.BUCKET_EMPTY, SoundSource.PLAYERS, 0.7F, 1.35F);
                 if (level instanceof ServerLevel sl) {

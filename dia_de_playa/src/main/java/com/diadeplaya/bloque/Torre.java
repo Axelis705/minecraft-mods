@@ -24,25 +24,54 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * La torre de arena que sale al voltear la cubeta. Se apilan hasta 3 (la de arriba lleva las almenas), se adornan con conchas y la
- * de arriba puede llevar una banderita de papel.
+ * La torre de arena (se dibuja en la libreta). Se apilan hasta 3 (la de arriba lleva las almenas), se adornan con conchas y la de
+ * arriba puede llevar una banderita (dibujada o de papel). Por los lados donde hay una muralla o un portón, les sale un tramo de muralla
+ * para quedar unidos.
  */
 public class Torre extends Pieza {
     public static final BooleanProperty ARRIBA = BooleanProperty.create("arriba");
     public static final BooleanProperty BANDERA = BooleanProperty.create("bandera");
     public static final BooleanProperty CONCHAS = BooleanProperty.create("conchas");
+    public static final BooleanProperty NORTH = net.minecraft.world.level.block.state.properties.BlockStateProperties.NORTH;
+    public static final BooleanProperty EAST = net.minecraft.world.level.block.state.properties.BlockStateProperties.EAST;
+    public static final BooleanProperty SOUTH = net.minecraft.world.level.block.state.properties.BlockStateProperties.SOUTH;
+    public static final BooleanProperty WEST = net.minecraft.world.level.block.state.properties.BlockStateProperties.WEST;
     public static final int ALTURA_MAX = 3;
     private static final VoxelShape TOPE = Block.box(3, 0, 3, 13, 15, 13);
     private static final VoxelShape MEDIO = Block.box(3, 0, 3, 13, 16, 13);
 
     public Torre(Properties p) {
         super(p);
-        registerDefaultState(stateDefinition.any().setValue(ARRIBA, false).setValue(BANDERA, false).setValue(CONCHAS, false));
+        registerDefaultState(stateDefinition.any().setValue(ARRIBA, false).setValue(BANDERA, false).setValue(CONCHAS, false)
+                .setValue(NORTH, false).setValue(EAST, false).setValue(SOUTH, false).setValue(WEST, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-        b.add(ARRIBA, BANDERA, CONCHAS);
+        b.add(ARRIBA, BANDERA, CONCHAS, NORTH, EAST, SOUTH, WEST);
+    }
+
+    private static BooleanProperty lado(Direction d) {
+        return switch (d) {
+            case NORTH -> NORTH;
+            case EAST -> EAST;
+            case SOUTH -> SOUTH;
+            default -> WEST;
+        };
+    }
+
+    /** ¿Le sale un tramo de muralla hacia ese lado? (hay una muralla, o un portón puesto de lado) */
+    static boolean une(BlockState vecino, Direction d) {
+        return vecino.getBlock() instanceof Muralla || vecino.getBlock() instanceof Porton && Porton.ladoDeMuralla(vecino, d);
+    }
+
+    /** El estado con los tramos de muralla hacia lo que haya alrededor (al ponerla). */
+    public static BlockState conVecinos(BlockGetter level, BlockPos pos, BlockState st) {
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            st = st.setValue(lado(d), une(level.getBlockState(pos.relative(d)), d));
+        }
+        BlockState arriba = level.getBlockState(pos.above());
+        return st.setValue(ARRIBA, arriba.getBlock() instanceof Torre);
     }
 
     @Override
@@ -53,6 +82,9 @@ public class Torre extends Pieza {
     @Override
     protected BlockState onNeighbor(BlockState st, Direction dir, BlockState neighbor, BlockGetter level, BlockPos pos, BlockPos neighborPos) {
         st = super.onNeighbor(st, dir, neighbor, level, pos, neighborPos);
+        if (dir.getAxis().isHorizontal() && st.getBlock() == this) {
+            st = st.setValue(lado(dir), une(neighbor, dir));
+        }
         if (dir == Direction.UP && st.getBlock() == this) {
             boolean arriba = neighbor.getBlock() instanceof Torre;
             st = st.setValue(ARRIBA, arriba);

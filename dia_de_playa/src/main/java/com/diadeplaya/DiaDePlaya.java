@@ -30,6 +30,8 @@ public class DiaDePlaya {
         Registro.ITEMS.register(bus);
         Registro.SOUNDS.register(bus);
         Registro.TABS.register(bus);
+        Registro.BES.register(bus);
+        Red.registrar();
         Eventos.init();
         com.diadeplaya.plat.Net.onClient(() -> com.diadeplaya.client.Cliente.init(bus));
         LOGGER.info("Día de playa listo");

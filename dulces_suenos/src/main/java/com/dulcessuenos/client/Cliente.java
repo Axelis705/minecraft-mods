@@ -12,7 +12,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.client.event.ViewportEvent;
 import net.minecraftforge.client.event.sound.PlaySoundEvent;
 
-/** (Cliente) Las ovejitas al dormir, el gesto de la cámara al bostezar y la prueba con fotos. */
+/** (Cliente) Las ovejitas al dormir, las camas con volumen, el gesto de la cámara al bostezar y la prueba con fotos. */
 //#if MC >= 26.1
 //$$ @net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = "dulces_suenos", value = net.minecraftforge.api.distmarker.Dist.CLIENT)
 //#endif
@@ -32,6 +32,11 @@ public final class Cliente {
     //$$ }
     //$$
     //$$ @SubscribeEvent
+    //$$ public static void dibujantes(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers e) {
+    //$$     e.registerBlockEntityRenderer(net.minecraft.world.level.block.entity.BlockEntityType.BED, ctx -> new CamaBonita());
+    //$$ }
+    //$$
+    //$$ @SubscribeEvent
     //$$ public static void sonido(PlaySoundEvent e) {
     //$$     Camara.sonido(e);
     //$$ }
@@ -43,6 +48,9 @@ public final class Cliente {
     //#else
     public static void init(IEventBus bus) {
         bus.addListener((RegisterGuiOverlaysEvent e) -> e.registerAboveAll("ovejas", (gui, gg, pt, w, h) -> Ovejas.render(new G(gg), w, h)));
+        // las camas con volumen (el mismo dibujante de Minecraft, más la almohada y la cobija)
+        bus.addListener((net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers e) ->
+                e.registerBlockEntityRenderer(net.minecraft.world.level.block.entity.BlockEntityType.BED, CamaBonita::new));
         MinecraftForge.EVENT_BUS.addListener(Camara::sonido);
         MinecraftForge.EVENT_BUS.addListener(Camara::angulos);
         Fotos.empezar();
