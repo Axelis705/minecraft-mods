@@ -1,0 +1,400 @@
+[04:43:29] [Server thread] [INFO] NAVIDAD_LIBRO Dev completó la tarea krampus_dos
+[04:43:29] [Server thread] [INFO] NAVIDAD_KRAMPUS vencido (robados=0, peleadores=1)
+[04:43:29] [Server thread] [INFO] Killed Krampus
+[04:43:29] [Server thread] [INFO] Killed 9 entities
+[04:43:29] [Server thread] [INFO] Set the time to 18000
+[04:43:29] [Server thread] [INFO] Summoned new Krampus
+[04:43:29] [Server thread] [INFO] Teleported Dev to 600.500000, -60.000000, 12.500000
+[04:43:29] [Render thread] [INFO] [System] [CHAT] Your game mode has been updated to Creative Mode
+[04:43:29] [Render thread] [INFO] [System] [CHAT] The Krampus is defeated! Christmas is saved!
+[04:43:29] [Render thread] [INFO] [System] [CHAT] 🎁 You got 1× Totem of Undying!
+[04:43:29] [Render thread] [INFO] [System] [CHAT] 🎁 You got 1× Santa suit!
+[04:43:29] [Render thread] [INFO] [System] [CHAT] From the Krampus's loot: 1× Krampus mask
+[04:43:29] [Render thread] [INFO] Loaded 104 advancements
+[04:43:31] [Server thread] [INFO] Applied effect Slowness to Krampus
+[04:43:31] [Server thread] [INFO] AXCORE_JEFE_FASE Krampus fase=1
+[04:43:34] [Server thread] [INFO] Teleported Dev to 602.500000, -58.600000, 10.500000
+[04:43:35] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_krampus_furia
+[04:43:35] [Server thread] [INFO] NAVIDAD_KRAMPUS_APAGON faroles puestos=0 cerca=4
+[04:43:35] [Server thread] [INFO] AXCORE_JEFE_FASE Krampus fase=2
+[04:43:39] [Server thread] [INFO] AXCORE_AUTOTEST krampus oculto=true niebla=0.89191383
+[04:43:39] [Server thread] [INFO] Teleported Dev to 600.500000, -60.000000, 12.000000
+[04:43:39] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_krampus_apagon
+[04:43:40] [Server thread] [INFO] Teleported Dev to 601.000000, -59.600000, 8.500000
+[04:43:40] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_krampus_oculto_cerca
+[04:43:41] [Server thread] [INFO] Teleported Krampus to 604.500000, -60.000000, 4.500000
+[04:43:42] [Server thread] [INFO] Teleported Dev to 600.500000, -59.400000, 11.000000
+[04:43:42] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_krampus_luz
+[04:43:43] [Server thread] [INFO] Teleported Krampus to 600.500000, -60.000000, 6.500000
+[04:43:44] [Server thread] [INFO] Teleported Dev to 600.500000, -60.000000, 12.500000
+[04:43:44] [Server thread] [INFO] NAVIDAD_CAMPANITA Dev krampus=1 krampusillos=0
+[04:43:45] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_krampus_campanita
+[04:43:45] [Render thread] [INFO] AXCORE_AUTOTEST ok: sonó la campanita
+[04:43:45] [Server thread] [INFO] NAVIDAD_KRAMPUS vencido (robados=0, peleadores=0)
+[04:43:45] [Server thread] [INFO] Killed Krampus
+[04:43:45] [Server thread] [INFO] Killed 4 entities
+[04:43:45] [Server thread] [INFO] Set the time to 6000
+[04:43:45] [Server thread] [INFO] Target doesn't have the requested effect
+[04:43:45] [Server thread] [INFO] Set Dev's game mode to Survival Mode
+[04:43:45] [Server thread] [INFO] Teleported Dev to 600.500000, -60.000000, 14.500000
+[04:43:45] [Server thread] [INFO] Summoned new Krampus
+[04:43:45] [Render thread] [INFO] [System] [CHAT] The Krampus is defeated! Christmas is saved!
+[04:43:45] [Render thread] [INFO] [System] [CHAT] 🎁 You got 6× Diamond!
+[04:43:45] [Render thread] [INFO] [System] [CHAT] 🎁 You got 6× Diamond!
+[04:43:45] [Render thread] [INFO] [System] [CHAT] From the Krampus's loot: 1× Krampus's chain
+[04:43:45] [Render thread] [INFO] [System] [CHAT] Your game mode has been updated to Survival Mode
+[04:43:48] [Server thread] [INFO] NAVIDAD_GANCHO enganchó a Dev (de Krampus)
+[04:43:48] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_krampus_cadena_lanza
+[04:43:48] [Render thread] [INFO] AXCORE_AUTOTEST ok: el gancho me agarró
+[04:43:49] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_krampus_jalon
+[04:43:49] [Server thread] [INFO] AXCORE_JEFE_FASE Krampus fase=1
+[04:43:53] [Server thread] [INFO] NAVIDAD_KRAMPUS_SACO metió a Dev
+[04:43:53] [Render thread] [INFO] AXCORE_AUTOTEST ok: me agarró al saco
+[04:43:54] [Server thread] [INFO] Set Dev's game mode to Creative Mode
+[04:43:54] [Server thread] [INFO] NAVIDAD_KRAMPUS vencido (robados=0, peleadores=0)
+[04:43:54] [Server thread] [INFO] Killed Krampus
+[04:43:54] [Render thread] [INFO] [System] [CHAT] Your game mode has been updated to Creative Mode
+[04:43:54] [Render thread] [INFO] [System] [CHAT] The Krampus is defeated! Christmas is saved!
+[04:43:54] [Render thread] [INFO] [System] [CHAT] 🎁 You got 8× Diamond!
+[04:43:54] [Render thread] [INFO] [System] [CHAT] 🎁 You got 5× Diamond!
+[04:43:54] [Render thread] [INFO] [System] [CHAT] From the Krampus's loot: 1× Birch switch
+[04:43:54] [Render thread] [INFO] Loaded 106 advancements
+[04:43:55] [Server thread] [INFO] Teleported Dev to 600.500000, -58.000000, 12.000000
+[04:43:58] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_krampus_vencido
+[04:43:58] [Render thread] [INFO] AXCORE_AUTOTEST ok: ya no hay Krampus
+[04:43:59] [Server thread] [INFO] Killed Emerald
+[04:43:59] [Server thread] [INFO] Changed the block at 596, -60, 10
+[04:43:59] [Server thread] [INFO] Modified block data of 596, -60, 10
+[04:43:59] [Server thread] [INFO] Teleported Dev to 600.500000, -60.000000, 20.500000
+[04:44:00] [Server thread] [INFO] NAVIDAD_KRAMPUSILLO se robó un regalo en 596, -60, 10
+[04:44:00] [Render thread] [INFO] [System] [CHAT] A Krampus imp stole a gift from your tree! Catch it before it gets away.
+[04:44:00] [Server thread] [INFO] Teleported Dev to 600.500000, -58.600000, 19.000000
+[04:44:02] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_krampusillos
+[04:44:02] [Server thread] [INFO] Summoned new Krampus imp
+[04:44:02] [Server thread] [INFO] Teleported Dev to 600.500000, -59.300000, 18.000000
+[04:44:03] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_krampusillo_cerca
+[04:44:04] [Render thread] [INFO] AXCORE_AUTOTEST ok: un krampusillo se robó el regalo
+[04:44:04] [Server thread] [INFO] Killed 3 entities
+[04:44:04] [Server thread] [INFO] Teleported Dev to 600.500000, -60.000000, 16.500000
+[04:44:04] [Server thread] [INFO] Replaced a slot on Dev with [Krampus mask]
+[04:44:04] [Server thread] [INFO] Replaced a slot on Dev with [Birch switch]
+[04:44:04] [Server thread] [INFO] Replaced a slot on Dev with [Krampus's chain]
+[04:44:04] [Server thread] [INFO] Gave 1 [Krampus's sack] to Dev
+[04:44:04] [Server thread] [INFO] Gave 1 [Santa's little bell] to Dev
+[04:44:07] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_krampus_mascara
+[04:44:08] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_krampus_saco_espalda
+[04:44:09] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_krampus_gancho_jugador
+[04:44:10] [Render thread] [INFO] AXCORE_AUTOTEST ok: el gancho se clavó
+[04:44:11] [Server thread] [INFO] Teleported Dev to 600.500000, -58.300000, 13.000000
+[04:44:12] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_krampus_huellas_dia
+[04:44:12] [Render thread] [INFO] AXCORE_AUTOTEST huellas en el cliente: 6 y=-59.99 alfa=1.0
+[04:44:12] [Render thread] [INFO] AXCORE_AUTOTEST ok: las huellas llegan al cliente
+[04:44:12] [Server thread] [INFO] Replaced a slot on Dev with [Air]
+[04:44:12] [Server thread] [INFO] Killed 2 entities
+[04:44:12] [Server thread] [INFO] No entity was found
+[04:44:12] [Server thread] [INFO] Set Dev's game mode to Survival Mode
+[04:44:12] [Server thread] [INFO] Set the time to 13800
+[04:44:12] [Server thread] [INFO] Teleported Dev to 600.500000, -60.000000, 6.500000
+[04:44:12] [Server thread] [INFO] NAVIDAD_NOCHE_KRAMPUS empieza para Dev
+[04:44:12] [Server thread] [INFO] The Night of the Krampus started for 1 player(s)
+[04:44:12] [Render thread] [INFO] [System] [CHAT] Your game mode has been updated to Survival Mode
+[04:44:12] [Render thread] [INFO] [System] [CHAT] Chains rattle in the distance... and bells that don't sound like Christmas.
+[04:44:14] [Render thread] [INFO] AXCORE_AUTOTEST ok: hay huellas
+[04:44:14] [Server thread] [INFO] Teleported Dev to 600.500000, -59.000000, 6.500000
+[04:44:14] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_krampus_noche_huellas
+[04:44:19] [Render thread] [INFO] [System] [CHAT] Chains rattle in the dark... the Krampus has come for the naughty ones.
+[04:44:19] [Render thread] [INFO] [System] [CHAT] The Krampus has come for Dev!
+[04:44:19] [Render thread] [INFO] AXCORE_AUTOTEST ok: llegó el Krampus
+[04:44:19] [Server thread] [INFO] Teleported Dev to 601.738000, -60.000000, 7.625000
+[04:44:20] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_krampus_noche_llega
+[04:44:21] [Server thread] [INFO] Set Dev's game mode to Creative Mode
+[04:44:21] [Server thread] [INFO] Removed every effect from Dev
+[04:44:21] [Server thread] [INFO] Removed 66 item(s) from player Dev
+[04:44:21] [Render thread] [INFO] [System] [CHAT] Your game mode has been updated to Creative Mode
+[04:44:24] [Server thread] [INFO] NAVIDAD_KRAMPUS vencido (robados=0, peleadores=0)
+[04:44:24] [Server thread] [INFO] Killed Krampus
+[04:44:24] [Server thread] [INFO] Killed 2 entities
+[04:44:24] [Server thread] [INFO] Set the time to 18000
+[04:44:24] [Server thread] [INFO] Dev has reached the goal [Krampus Night]
+[04:44:24] [Server thread] [INFO] NAVIDAD_LOGRO Dev noche_krampus
+[04:44:24] [Server thread] [INFO] NAVIDAD_NOCHE_KRAMPUS termina (sobrevivió=true)
+[04:44:24] [Render thread] [INFO] [System] [CHAT] The Krampus is defeated! Christmas is saved!
+[04:44:24] [Render thread] [INFO] [System] [CHAT] 🎁 You got 1× Santa suit!
+[04:44:24] [Render thread] [INFO] [System] [CHAT] 🎁 You got 8× Diamond!
+[04:44:24] [Render thread] [INFO] [System] [CHAT] From the Krampus's loot: 1× Krampus's chain
+[04:44:24] [Render thread] [INFO] [System] [CHAT] Dev has reached the goal [Krampus Night]
+[04:44:24] [Render thread] [INFO] [System] [CHAT] You survived the Night of the Krampus.
+[04:44:24] [Render thread] [INFO] Loaded 106 advancements
+[04:44:25] [Render thread] [INFO] AXCORE_AUTOTEST KRAMPUS ensacados=3 escapados=1 sacosRotos=1 enganches=1 anclajes=1 huellas=20 robos=1
+[04:44:26] [Server thread] [INFO] Teleported Dev to 300.500000, -60.000000, 8.500000
+[04:44:26] [Server thread] [INFO] Replaced a slot on Dev with [New Year's grapes]
+[04:44:26] [Server thread] [INFO] NAVIDAD_ANIO empieza cuenta=3 anio=2027
+[04:44:26] [Render thread] [INFO] [System] [CHAT] 🍇 It's almost New Year! Get your 12 grapes ready: one per bell toll.
+[04:44:27] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_anio_cuenta
+[04:44:28] [Render thread] [INFO] Loaded 120 advancements
+[04:44:29] [Server thread] [INFO] NAVIDAD_ANIO campanada 1
+[04:44:30] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_anio_campanada
+[04:44:30] [Server thread] [INFO] NAVIDAD_ANIO campanada 2
+[04:44:32] [Server thread] [INFO] NAVIDAD_ANIO campanada 3
+[04:44:33] [Server thread] [INFO] NAVIDAD_ANIO campanada 4
+[04:44:35] [Server thread] [INFO] NAVIDAD_ANIO campanada 5
+[04:44:36] [Server thread] [INFO] NAVIDAD_ANIO campanada 6
+[04:44:38] [Server thread] [INFO] NAVIDAD_ANIO campanada 7
+[04:44:39] [Server thread] [INFO] NAVIDAD_ANIO campanada 8
+[04:44:41] [Server thread] [INFO] NAVIDAD_ANIO campanada 9
+[04:44:42] [Server thread] [INFO] NAVIDAD_ANIO campanada 10
+[04:44:44] [Server thread] [INFO] NAVIDAD_ANIO campanada 11
+[04:44:45] [Server thread] [INFO] NAVIDAD_ANIO campanada 12
+[04:44:48] [Server thread] [INFO] Dev has reached the goal [Twelve wishes]
+[04:44:48] [Server thread] [INFO] NAVIDAD_LOGRO Dev uvas
+[04:44:48] [Server thread] [INFO] NAVIDAD_ANIO feliz anio=2027 uvas=[31]
+[04:44:48] [Render thread] [INFO] [System] [CHAT] Dev has reached the goal [Twelve wishes]
+[04:44:48] [Render thread] [INFO] [System] [CHAT] 🍇 You ate all 12 grapes in time! Your 12 wishes will come true (and you are very lucky for a while).
+[04:44:48] [Render thread] [INFO] Loaded 120 advancements
+[04:44:48] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_anio_feliz
+[04:44:48] [Render thread] [INFO] AXCORE_AUTOTEST ok: doce uvas en las campanadas (31)
+[04:44:49] [Server thread] [INFO] Teleported Dev to 300.500000, -59.000000, 8.500000
+[04:44:52] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_anio_fuegos
+[04:44:55] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_anio_fuegos_2
+[04:44:55] [Server thread] [INFO] Set the time to 6000
+[04:44:56] [Server thread] [INFO] Removed 27 item(s) from player Dev
+[04:44:56] [Server thread] [INFO] Set the time to 6000
+[04:44:56] [Server thread] [INFO] Set the weather to clear
+[04:44:56] [Server thread] [INFO] Gamerule doDaylightCycle is now set to: false
+[04:44:56] [Server thread] [INFO] Gamerule doMobSpawning is now set to: false
+[04:44:56] [Server thread] [INFO] Gamerule doWeatherCycle is now set to: false
+[04:44:56] [Server thread] [INFO] Christmas season: si
+[04:44:56] [Server thread] [INFO] Named entity Npc['Mr. Fir, the Christmas tree seller'/10, l='ServerLevel[world]', x=-203.77, y=-59.00, z=39.52] died: Mr. Fir, the Christmas tree seller was killed
+[04:44:56] [Server thread] [INFO] Named entity Npc['Mrs. Claus'/1501, l='ServerLevel[world]', x=279.52, y=-60.00, z=-2.79] died: Mrs. Claus was killed
+[04:44:56] [Server thread] [INFO] Named entity Npc['Snowflake the reindeer elf'/1505, l='ServerLevel[world]', x=302.19, y=-60.00, z=19.79] died: Snowflake the reindeer elf was killed
+[04:44:56] [Server thread] [INFO] Named entity Npc['Santa Claus'/1512, l='ServerLevel[world]', x=300.49, y=-60.00, z=-18.60] died: Santa Claus was killed
+[04:44:56] [Server thread] [INFO] Named entity Npc['Buttons the tailor elf'/1513, l='ServerLevel[world]', x=323.74, y=-60.00, z=3.18] died: Buttons the tailor elf was killed
+[04:44:56] [Server thread] [INFO] Named entity Npc['Sparky the toymaker elf'/1514, l='ServerLevel[world]', x=323.45, y=-59.94, z=-0.18] died: Sparky the toymaker elf was killed
+[04:44:56] [Server thread] [INFO] Killed 91 entities
+[04:44:56] [Server thread] [INFO] Successfully filled 2938 block(s)
+[04:44:56] [Server thread] [INFO] Too many blocks in the specified area (maximum 32768, specified 40931)
+[04:44:59] [Server thread] [INFO] Christmas Eve now comes every 4 days.
+[04:44:59] [Server thread] [INFO] Christmas Eve every 4 days. 0 left. Christmas Eves so far: 1.
+[04:45:00] [Render thread] [INFO] AXCORE_AUTOTEST ok: el cliente sabe cuánto falta (Estado[faltan=0, dias=4, nochebuena=true, numero=1])
+[04:45:00] [Server thread] [INFO] Set the time to 18000
+[04:45:02] [Server thread] [INFO] Teleported Dev to 0.500000, -59.000000, 0.500000
+[04:45:03] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_cielo_aurora
+[04:45:04] [Render thread] [INFO] AXCORE_AUTOTEST ok: se dibuja la aurora (1080)
+[04:45:04] [Server thread] [INFO] Teleported Dev to 0.500000, -59.000000, 0.500000
+[04:45:05] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_cielo_aurora_este
+[04:45:05] [Server thread] [INFO] NAVIDAD_PUESTO llega Don Abeto a -200, -60, 38
+[04:45:06] [Server thread] [INFO] Teleported Dev to 0.500000, -59.000000, 0.500000
+[04:45:07] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_cielo_estrella
+[04:45:08] [Server thread] [INFO] Teleported Dev to 0.500000, -60.000000, 20.000000
+[04:45:09] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_cielo_amplio
+[04:45:10] [Server thread] [INFO] Set the time to 6000
+[04:45:10] [Server thread] [INFO] ★ Today is Christmas Eve (and the sun is setting).
+[04:45:11] [Server thread] [INFO] NAVIDAD_CICLO nochebuena numero=2 dia=0
+[04:45:11] [Render thread] [INFO] [System] [CHAT] ★ It's Christmas Eve! Go outside: the sky fills with lights and Santa flies by in his sleigh. At midnight he fills the stockings and eats the cookies; tomorrow your tree will have gifts.
+[04:45:12] [Server thread] [INFO] Teleported Dev to 0.500000, -59.000000, 0.500000
+[04:45:13] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_nochebuena_titulo
+[04:45:13] [Render thread] [INFO] AXCORE_AUTOTEST ok: llegó la Nochebuena al cliente (Estado[faltan=0, dias=4, nochebuena=true, numero=2])
+[04:45:14] [Server thread] [INFO] Set the time to 17000
+[04:45:18] [Server thread] [INFO] NAVIDAD_ANIO fin
+[04:45:18] [Render thread] [INFO] AXCORE_AUTOTEST ok: en Nochebuena sale sola la aurora (0.8400796)
+[04:45:18] [Server thread] [INFO] Set Dev's game mode to Spectator Mode
+[04:45:18] [Server thread] [INFO] Summoned new Santa's sleigh
+[04:45:18] [Render thread] [INFO] [System] [CHAT] Your game mode has been updated to Spectator Mode
+[04:45:20] [Server thread] [INFO] NAVIDAD_SANTA saluda a Dev
+[04:45:21] [Server thread] [INFO] Teleported Dev to -20.614000, -46.892000, 3.500000
+[04:45:21] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_trineo_estela
+[04:45:21] [Server thread] [INFO] Teleported Dev to -26.488000, -46.814000, -1.500000
+[04:45:23] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_trineo_estela_atras
+[04:45:23] [Server thread] [INFO] Teleported Dev to 4.888000, -48.145000, -0.500000
+[04:45:24] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_trineo_nariz
+[04:45:24] [Server thread] [INFO] Killed Santa's sleigh
+[04:45:25] [Server thread] [INFO] Summoned new Gift from Santa
+[04:45:28] [Server thread] [INFO] Teleported Dev to 5.500000, -56.000000, -1.500000
+[04:45:28] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_regalo_luz
+[04:45:34] [Server thread] [INFO] NAVIDAD_REGALO_CAYO 1, -60, -10 caja=true para=
+[04:45:37] [Server thread] [INFO] Teleported Dev to 3.500000, -58.500000, -4.500000
+[04:45:37] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_regalo_aterrizo_luz
+[04:45:38] [Server thread] [INFO] Set Dev's game mode to Creative Mode
+[04:45:38] [Server thread] [INFO] Set the time to 6000
+[04:45:38] [Server thread] [INFO] Named entity Npc['Mr. Fir, the Christmas tree seller'/1640, l='ServerLevel[world]', x=-200.03, y=-60.00, z=38.50] died: Mr. Fir, the Christmas tree seller was killed
+[04:45:38] [Server thread] [INFO] Killed Mr. Fir, the Christmas tree seller
+[04:45:38] [Server thread] [INFO] Changed the block at -6, -60, -6
+[04:45:38] [Server thread] [INFO] Changed the block at -6, -59, -6
+[04:45:38] [Server thread] [INFO] Summoned new Snowy Owl
+[04:45:38] [Render thread] [INFO] [System] [CHAT] Your game mode has been updated to Creative Mode
+[04:45:38] [Server thread] [INFO] Summoned new Baby Seal
+[04:45:38] [Server thread] [INFO] Summoned new Baby Seal
+[04:45:38] [Server thread] [INFO] Summoned new Penguin
+[04:45:42] [Render thread] [INFO] AXCORE_AUTOTEST ok: el búho duerme de día
+[04:45:42] [Server thread] [INFO] Teleported Dev to -4.600000, -59.400000, -7.300000
+[04:45:42] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_buho_duerme
+[04:45:43] [Server thread] [INFO] Teleported Dev to 7.100000, -60.300000, -7.600000
+[04:45:44] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_foca_aplaude
+[04:45:44] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_foca_aplaude_2
+[04:45:45] [Render thread] [INFO] AXCORE_AUTOTEST ok: las focas aplauden (2)
+[04:45:45] [Server thread] [INFO] NAVIDAD_PUESTO llega Don Abeto a -200, -60, 38
+[04:45:46] [Server thread] [INFO] Dev has made the advancement [Clap, clap!]
+[04:45:46] [Server thread] [INFO] NAVIDAD_LOGRO Dev foca
+[04:45:46] [Server thread] [INFO] NAVIDAD_FOCA regalo para Dev
+[04:45:46] [Render thread] [INFO] [System] [CHAT] Dev has made the advancement [Clap, clap!]
+[04:45:46] [Render thread] [INFO] Loaded 120 advancements
+[04:45:47] [Server thread] [INFO] Teleported Dev to 7.100000, -60.300000, -7.600000
+[04:45:47] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_foca_rueda
+[04:45:48] [Server thread] [INFO] Teleported Dev to 3.500000, -60.200000, -8.000000
+[04:45:49] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_pinguino_aletea
+[04:45:49] [Server thread] [INFO] Set the time to 18000
+[04:45:49] [Server thread] [INFO] Replaced a slot on Dev with [Air]
+[04:45:52] [Render thread] [INFO] AXCORE_AUTOTEST ok: de noche el búho está despierto
+[04:45:56] [Server thread] [INFO] Teleported Dev to -4.600000, -59.400000, -7.300000
+[04:45:56] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_buho_posado_noche
+[04:45:56] [Server thread] [INFO] Summoned new Snowy Owl
+[04:45:57] [Server thread] [INFO] Teleported Dev to 3.093000, -53.861000, -4.293000
+[04:45:57] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_buho_vuela
+[04:45:58] [Server thread] [INFO] Dev has reached the goal [Night watch]
+[04:45:58] [Server thread] [INFO] NAVIDAD_LOGRO Dev buho
+[04:45:58] [Server thread] [INFO] NAVIDAD_LIBRO Dev completó la tarea buho
+[04:45:58] [Server thread] [INFO] NAVIDAD_BUHO domado por Dev
+[04:45:58] [Server thread] [INFO] NAVIDAD_BUHO domado por Dev
+[04:45:58] [Render thread] [INFO] [System] [CHAT] Dev has reached the goal [Night watch]
+[04:45:58] [Render thread] [INFO] Loaded 120 advancements
+[04:45:58] [Server thread] [INFO] Summoned new Zombie
+[04:46:01] [Render thread] [INFO] AXCORE_AUTOTEST ok: el búho vigía ve al monstruo (1)
+[04:46:02] [Server thread] [INFO] Teleported Dev to 0.500000, -58.400000, -4.500000
+[04:46:02] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_buho_vigia
+[04:46:02] [Server thread] [INFO] Named entity Npc['Mr. Fir, the Christmas tree seller'/1735, l='ServerLevel[world]', x=-202.19, y=-60.00, z=38.50] died: Mr. Fir, the Christmas tree seller was killed
+[04:46:02] [Server thread] [INFO] Killed 7 entities
+[04:46:02] [Server thread] [INFO] Changed the block at -6, -60, -6
+[04:46:02] [Server thread] [INFO] Changed the block at -6, -59, -6
+[04:46:02] [Render thread] [INFO] [System] [CHAT] Snowy Owl was killed
+[04:46:02] [Render thread] [INFO] [System] [CHAT] Snowy Owl was killed
+[04:46:03] [Server thread] [INFO] Set Dev's game mode to Spectator Mode
+[04:46:03] [Server thread] [INFO] Applied effect Night Vision to Dev
+[04:46:03] [Server thread] [INFO] Set the time to 16000
+[04:46:03] [Server thread] [INFO] No entity was found
+[04:46:03] [Server thread] [INFO] Teleported Dev to 0.500000, -58.000000, 22.500000
+[04:46:03] [Render thread] [INFO] [System] [CHAT] Your game mode has been updated to Spectator Mode
+[04:46:05] [Server thread] [INFO] Summoned new Axelis
+[04:46:05] [Server thread] [INFO] Summoned new Amigo
+[04:46:05] [Server thread] [INFO] Applied effect Resistance to 2 targets
+[04:46:05] [Server thread] [INFO] Applied effect Fire Resistance to 2 targets
+[04:46:05] [Server thread] [INFO] NAVIDAD_PUESTO llega Don Abeto a -200, -60, 38
+[04:46:06] [Render thread] [INFO] [System] [CHAT] Chains rattle in the dark... the Krampus has come for the naughty ones.
+[04:46:06] [Server thread] [INFO] Teleported Dev to 0.500000, -58.200000, 19.500000
+[04:46:07] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_llega
+[04:46:08] [Server thread] [INFO] NAVIDAD_PRUEBA krampus vida=1000.0 para=1
+[04:46:08] [Server thread] [INFO] Teleported Dev to 13.500000, -58.500000, 9.500000
+[04:46:09] [Server thread] [INFO] NAVIDAD_GANCHO enganchó a Axelis (de Krampus)
+[04:46:11] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_grande
+[04:46:11] [Server thread] [INFO] Teleported Dev to -2.175000, -57.800000, 10.441000
+[04:46:12] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_frente
+[04:46:12] [Server thread] [INFO] Teleported Krampus to 0.500000, -60.000000, 0.500000
+[04:46:12] [Server thread] [INFO] Teleported Axelis to -1.500000, -60.000000, 13.500000
+[04:46:12] [Server thread] [INFO] Teleported Amigo to 2.500000, -60.000000, 14.500000
+[04:46:12] [Server thread] [INFO] Applied effect Resistance to 2 targets
+[04:46:12] [Server thread] [INFO] Applied effect Fire Resistance to 2 targets
+[04:46:13] [Server thread] [INFO] Teleported Dev to 11.500000, -54.500000, 2.500000
+[04:46:13] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_embestida_aviso
+[04:46:14] [Server thread] [INFO] Teleported Dev to -7.307000, -57.286000, 2.274000
+[04:46:14] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_embestida
+[04:46:15] [Render thread] [INFO] AXCORE_AUTOTEST ok: embistió (1)
+[04:46:16] [Server thread] [INFO] Teleported Krampus to 0.500000, -60.000000, 0.500000
+[04:46:16] [Server thread] [INFO] Teleported Axelis to -1.500000, -60.000000, 13.500000
+[04:46:16] [Server thread] [INFO] Teleported Amigo to 2.500000, -60.000000, 14.500000
+[04:46:16] [Server thread] [INFO] Applied effect Resistance to 2 targets
+[04:46:16] [Server thread] [INFO] Applied effect Fire Resistance to 2 targets
+[04:46:18] [Server thread] [INFO] AXCORE_JEFE_FASE Krampus fase=1
+[04:46:21] [Server thread] [INFO] Teleported Krampus to 0.500000, -60.000000, 0.500000
+[04:46:21] [Server thread] [INFO] Teleported Axelis to -1.500000, -60.000000, 13.500000
+[04:46:21] [Server thread] [INFO] Teleported Amigo to 2.500000, -60.000000, 14.500000
+[04:46:21] [Server thread] [INFO] Applied effect Resistance to 2 targets
+[04:46:21] [Server thread] [INFO] Applied effect Fire Resistance to 2 targets
+[04:46:21] [Server thread] [INFO] Teleported Dev to -2.826000, -58.200000, 10.931000
+[04:46:22] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_lluvia_ruge
+[04:46:22] [Server thread] [INFO] Teleported Dev to -11.500000, -54.000000, 22.500000
+[04:46:23] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_lluvia
+[04:46:24] [Server thread] [INFO] Teleported Dev to 12.500000, -56.000000, 20.500000
+[04:46:25] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_lluvia_2
+[04:46:25] [Render thread] [INFO] AXCORE_AUTOTEST ok: cayeron carbones (6)
+[04:46:25] [Server thread] [INFO] Teleported Krampus to 0.500000, -60.000000, 0.500000
+[04:46:25] [Server thread] [INFO] Teleported Axelis to -1.500000, -60.000000, 13.500000
+[04:46:25] [Server thread] [INFO] Teleported Amigo to 2.500000, -60.000000, 14.500000
+[04:46:25] [Server thread] [INFO] Applied effect Resistance to 2 targets
+[04:46:25] [Server thread] [INFO] Applied effect Fire Resistance to 2 targets
+[04:46:28] [Server thread] [INFO] Teleported Dev to 14.500000, -49.000000, 16.500000
+[04:46:29] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_cadenas_aviso
+[04:46:29] [Server thread] [INFO] Teleported Dev to 14.500000, -49.000000, 16.500000
+[04:46:30] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_cadenas
+[04:46:30] [Render thread] [INFO] AXCORE_AUTOTEST ok: brotaron cadenas
+[04:46:31] [Server thread] [INFO] Teleported Krampus to 0.500000, -60.000000, 0.500000
+[04:46:31] [Server thread] [INFO] Teleported Axelis to -1.500000, -60.000000, 13.500000
+[04:46:31] [Server thread] [INFO] Teleported Amigo to 2.500000, -60.000000, 14.500000
+[04:46:31] [Server thread] [INFO] Applied effect Resistance to 2 targets
+[04:46:31] [Server thread] [INFO] Applied effect Fire Resistance to 2 targets
+[04:46:32] [Server thread] [INFO] NAVIDAD_GANCHO enganchó a Axelis (de Krampus)
+[04:46:34] [Server thread] [INFO] Teleported Dev to 15.500000, -57.000000, 6.500000
+[04:46:34] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_salto_aire
+[04:46:35] [Server thread] [INFO] Teleported Dev to 15.500000, -57.000000, 6.500000
+[04:46:35] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_salto_cae
+[04:46:36] [Server thread] [INFO] Teleported Dev to 16.500000, -52.000000, 26.500000
+[04:46:36] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_salto_ondas
+[04:46:37] [Render thread] [INFO] AXCORE_AUTOTEST ok: saltó
+[04:46:38] [Server thread] [INFO] Teleported Krampus to 0.500000, -60.000000, 0.500000
+[04:46:38] [Server thread] [INFO] Teleported Axelis to -1.500000, -60.000000, 13.500000
+[04:46:38] [Server thread] [INFO] Teleported Amigo to 2.500000, -60.000000, 14.500000
+[04:46:38] [Server thread] [INFO] Applied effect Resistance to 2 targets
+[04:46:38] [Server thread] [INFO] Applied effect Fire Resistance to 2 targets
+[04:46:41] [Server thread] [INFO] NAVIDAD_KRAMPUS desatado (vida 1000.0/1000.0)
+[04:46:41] [Server thread] [INFO] AXCORE_JEFE_FASE Krampus fase=3
+[04:46:41] [Server thread] [INFO] NAVIDAD_GANCHO enganchó a Axelis (de Krampus)
+[04:46:41] [Server thread] [INFO] Teleported Dev to -2.573000, -57.978000, 12.502000
+[04:46:42] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_desatado_carga
+[04:46:43] [Server thread] [INFO] Teleported Dev to -2.940000, -58.400000, 12.502000
+[04:46:43] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_desatado_explota
+[04:46:44] [Server thread] [INFO] Teleported Dev to -7.361000, -58.400000, 7.989000
+[04:46:47] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_desatado
+[04:46:47] [Render thread] [INFO] AXCORE_AUTOTEST ok: se desató
+[04:46:47] [Server thread] [INFO] Teleported Dev to 0.669000, -56.800000, 7.402000
+[04:46:49] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_desatado_cerca
+[04:46:49] [Server thread] [INFO] Teleported Krampus to 0.500000, -60.000000, 0.500000
+[04:46:49] [Server thread] [INFO] Teleported Axelis to -1.500000, -60.000000, 13.500000
+[04:46:49] [Server thread] [INFO] Teleported Amigo to 2.500000, -60.000000, 14.500000
+[04:46:49] [Server thread] [INFO] Applied effect Resistance to 2 targets
+[04:46:49] [Server thread] [INFO] Applied effect Fire Resistance to 2 targets
+[04:46:50] [Server thread] [INFO] Teleported Dev to -7.010000, -57.500000, 5.875000
+[04:46:51] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_desatado_giro
+[04:46:51] [Server thread] [INFO] Teleported Krampus to 0.500000, -60.000000, 0.500000
+[04:46:51] [Server thread] [INFO] Teleported Axelis to -1.500000, -60.000000, 13.500000
+[04:46:51] [Server thread] [INFO] Teleported Amigo to 2.500000, -60.000000, 14.500000
+[04:46:51] [Server thread] [INFO] Applied effect Resistance to 2 targets
+[04:46:51] [Server thread] [INFO] Applied effect Fire Resistance to 2 targets
+[04:46:52] [Server thread] [INFO] NAVIDAD_KRAMPUS vencido (robados=0, peleadores=0)
+[04:46:52] [Render thread] [INFO] [System] [CHAT] The Krampus is defeated! Christmas is saved!
+[04:46:52] [Render thread] [INFO] [System] [CHAT] 🎁 You got 7× Diamond!
+[04:46:52] [Render thread] [INFO] [System] [CHAT] 🎁 You got 1× Santa suit!
+[04:46:52] [Render thread] [INFO] [System] [CHAT] From the Krampus's loot: 1× Birch switch
+[04:46:53] [Server thread] [INFO] Teleported Dev to -0.491000, -58.000000, 13.075000
+[04:46:53] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_muere
+[04:46:53] [Server thread] [INFO] Teleported Dev to 10.500000, -57.000000, 14.500000
+[04:46:55] [Render thread] [INFO] AXCORE_AUTOTEST foto navidad_gran_krampus_muere_2
+[04:46:55] [Server thread] [INFO] Named entity Zombie['Axelis'/1740, l='ServerLevel[world]', x=-1.50, y=-60.00, z=13.50] died: Axelis was killed
+[04:46:55] [Server thread] [INFO] Named entity Zombie['Amigo'/1741, l='ServerLevel[world]', x=2.50, y=-60.00, z=14.50] died: Amigo was killed
+[04:46:55] [Server thread] [INFO] Named entity Npc['Mr. Fir, the Christmas tree seller'/1744, l='ServerLevel[world]', x=-199.75, y=-59.00, z=36.92] died: Mr. Fir, the Christmas tree seller was killed
+[04:46:55] [Server thread] [INFO] Killed 8 entities
+[04:46:55] [Server thread] [INFO] Removed every effect from Dev
+[04:46:55] [Server thread] [INFO] Set Dev's game mode to Creative Mode
+[04:46:55] [Render thread] [INFO] [System] [CHAT] Your game mode has been updated to Creative Mode
+[04:46:57] [Render thread] [INFO] AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=181 fallos=0
+[04:46:57] [Render thread] [INFO] Stopping!
+[04:46:57] [Server thread] [INFO] Dev lost connection: Disconnected
+[04:46:57] [Server thread] [INFO] Dev left the game
+[04:46:57] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[04:46:57] [Server thread] [INFO] Stopping server
+[04:46:57] [Server thread] [INFO] Saving players
+[04:46:57] [Server thread] [INFO] Saving worlds
+[04:46:58] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[04:46:58] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[04:46:58] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[04:46:58] [Server thread] [INFO] ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[04:46:58] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[04:46:58] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[04:46:58] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
