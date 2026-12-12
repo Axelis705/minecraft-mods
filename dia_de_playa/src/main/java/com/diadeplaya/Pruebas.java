@@ -206,7 +206,9 @@ public final class Pruebas {
         Tareas.en(32, () -> {
             int despues = Dibujo.cuantos(level, c);
             si(antesPaso > 10 && despues < antesPaso, "dibujo_pisadas", "antes=" + antesPaso + " despues=" + despues + " pisados="
-                    + com.diadeplaya.bloque.DibujoBE.pisados + " suelo=" + cerdo.onGround() + " y=" + cerdo.getY());
+                    + com.diadeplaya.bloque.DibujoBE.pisados + " suelo=" + cerdo.onGround() + " y=" + cerdo.getY() + " encima="
+                    + level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new net.minecraft.world.phys.AABB(c.above()).inflate(0.25, 0, 0.25)).size()
+                    + " vivo=" + cerdo.isAlive() + " en_mundo=" + (level.getEntity(cerdo.getId()) != null));
             cerdo.discard();
             // el agua encima la borra (vuelve a ser arena)
             level.setBlock(a.above(), Blocks.WATER.defaultBlockState(), 3);
