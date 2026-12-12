@@ -102,15 +102,16 @@ final class AutoTest {
         float yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
         float pitch = (float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)));
         mc.player.setYRot(yaw);
-        mc.player.setXRot(pitch);
+        mc.player.setXRot(Math.max(pitch, 8F)); // (un niño siempre queda abajo de los ojos: nunca mirar al cielo)
         mc.player.setYHeadRot(yaw);
     }
 
-    /** El niño (aldeano bebé) más cerca del jugador. */
+    /** El niño (aldeano bebé) más cerca del jugador, en el piso a su altura (no uno que va saltando por un techo). */
     private static Mob ninoCerca() {
         Minecraft mc = Minecraft.getInstance();
         Mob mejor = null;
-        for (Mob m : mc.level.getEntitiesOfClass(Mob.class, mc.player.getBoundingBox().inflate(10), Mob::isBaby)) {
+        for (Mob m : mc.level.getEntitiesOfClass(Mob.class, mc.player.getBoundingBox().inflate(10),
+                x -> x.isBaby() && Math.abs(x.getY() - mc.player.getY()) < 1.2)) {
             if (mejor == null || m.distanceToSqr(mc.player) < mejor.distanceToSqr(mc.player)) {
                 mejor = m;
             }
