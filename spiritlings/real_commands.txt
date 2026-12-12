@@ -7,3 +7,12 @@ spiritlings ver
 #expect usuarios=[spiritlings]
 #expect SP_GALERIA 18
 #expect SP_VER activo=ninguno
+forceload add 0 0
+#pausa 2
+execute positioned 2 -60 2 run spiritlings maceta estado agua 2 0
+execute positioned 2 -60 2 run spiritlings maceta crecer
+#expect SP_MACETA etapa=3 elemento=agua sed=true
+execute positioned 2 -60 2 run spiritlings maceta estado agua 3 0
+execute positioned 2 -60 2 run spiritlings maceta crecer
+#expect SP_MACETA etapa=4 elemento=agua sed=false
+setblock 2 -60 2 minecraft:air

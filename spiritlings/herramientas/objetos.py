@@ -144,7 +144,7 @@ def farol():
                                                           "conditions": [{"condition": "minecraft:survives_explosion"}]}]}, f, indent=1)
     os.makedirs(os.path.join(D, "minecraft", "tags", "blocks", "mineable"), exist_ok=True)
     with open(os.path.join(D, "minecraft", "tags", "blocks", "mineable", "pickaxe.json"), "w") as f:
-        json.dump({"replace": False, "values": ["spiritlings:farol"]}, f, indent=1)
+        json.dump({"replace": False, "values": ["spiritlings:farol", "spiritlings:maceta"]}, f, indent=1)
     with open(os.path.join(D, "spiritlings", "recipes", "farol.json"), "w") as f:
         json.dump({"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" A ", "ALA", " S "],
                    "key": {"A": {"item": "minecraft:amethyst_shard"}, "L": {"item": "minecraft:lantern"}, "S": {"item": "minecraft:smooth_stone_slab"}},

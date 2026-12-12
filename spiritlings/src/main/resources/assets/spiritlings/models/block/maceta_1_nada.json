@@ -1,0 +1,213 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "c": "spiritlings:block/capullo_nada",
+  "particle": "spiritlings:block/capullo_nada"
+ },
+ "elements": [
+  {
+   "from": [
+    7.5,
+    8,
+    7.5
+   ],
+   "to": [
+    8.5,
+    10.5,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c",
+     "uv": [
+      8,
+      12,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#c",
+     "uv": [
+      8,
+      12,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#c",
+     "uv": [
+      8,
+      12,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#c",
+     "uv": [
+      8,
+      12,
+      16,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#c",
+     "uv": [
+      8,
+      12,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#c",
+     "uv": [
+      8,
+      12,
+      16,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    5.2,
+    10.5,
+    7.2
+   ],
+   "to": [
+    8,
+    11,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c",
+     "uv": [
+      8,
+      12,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#c",
+     "uv": [
+      8,
+      12,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#c",
+     "uv": [
+      8,
+      12,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#c",
+     "uv": [
+      8,
+      12,
+      16,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#c",
+     "uv": [
+      8,
+      12,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#c",
+     "uv": [
+      8,
+      12,
+      16,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    8,
+    10.5,
+    7.2
+   ],
+   "to": [
+    10.8,
+    11,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#c",
+     "uv": [
+      8,
+      12,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#c",
+     "uv": [
+      8,
+      12,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#c",
+     "uv": [
+      8,
+      12,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#c",
+     "uv": [
+      8,
+      12,
+      16,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#c",
+     "uv": [
+      8,
+      12,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#c",
+     "uv": [
+      8,
+      12,
+      16,
+      16
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -16,7 +16,7 @@ import net.minecraft.world.phys.Vec3;
  * {@code bioma=plains}, {@code piso=grass_block}, {@code naturaleza=si}). Cada toma en su archivo, horizontal, sin interfaz, con la
  * acción al centro (se recorta a vertical):
  * <ul>
- *     <li>{@code E-01_nace}: usa la semilla en una fogata y nace Brasa.</li>
+ *     <li>{@code E-01_nace}: planta la semilla en la maceta, la riega tres veces con lava y nace Brasa.</li>
  *     <li>{@code E-02_los_seis}: paseo de cámara por los seis en sus tres formas.</li>
  *     <li>{@code E-03_paseo}: caminando con su compañero al hombro.</li>
  *     <li>{@code E-04_truco_<elemento>} (seis): cada truco con enemigos alrededor.</li>
@@ -80,18 +80,30 @@ final class VideoEspiritus {
 
         // ---------------------------------------------------------------- E-01: nace de la semilla en una fogata (al atardecer)
         if (Grabadora.quiere("E-01_nace")) {
+            // la maceta: planta la semilla, la riega tres veces con lava (crece cada vez) y al final nace Brasa
+            String aqui = "execute positioned 0 -60 4 run " + S + " maceta ";
+            net.minecraft.core.BlockPos maceta = new net.minecraft.core.BlockPos(0, -60, 4);
             limpio(t, "E-01", 3000, 12600, null, () -> {
                 t.cmd(S + " limpiar");
                 t.cmd("fill -1 -60 3 1 -60 5 minecraft:air");
-                t.cmd("setblock 0 -60 4 minecraft:campfire");
+                t.cmd(aqui + "poner");
                 t.cmd("item replace entity @a weapon.mainhand with " + S + ":semilla");
             });
-            grabar(t, new Grabadora.Toma("E-01_nace", 8F, Grabadora.fija(new Vec3(5.4, -58.6, 3.4), new Vec3(0.5, -58.9, 3.4))).conJugador()
-                    .en(0.2F, () -> Protagonista.get().cortar().natural().ponerEn(new Vec3(0.5, -60, 2.2), 0F).mirar(new Vec3(0.5, -59.4, 4.5)))
-                    .en(1.2F, () -> Protagonista.get().usarEn(new net.minecraft.core.BlockPos(0, -60, 4), net.minecraft.core.Direction.UP))
-                    // por si el clic no llegó: lo mismo por comando (si ya nació, no hace nada)
-                    .en(1.7F, () -> t.cmd("execute positioned 0 -60 4 run " + S + " sembrar"))
-                    .en(4.6F, () -> Protagonista.get().mirar(() -> espiritin())));
+            Grabadora.Toma toma = new Grabadora.Toma("E-01_nace", 14F, Grabadora.fija(new Vec3(4.6, -58.7, 3.6), new Vec3(0.5, -59.0, 3.4))).conJugador()
+                    .en(0.2F, () -> Protagonista.get().cortar().natural().ponerEn(new Vec3(0.5, -60, 2.3), 0F).mirar(new Vec3(0.5, -59.3, 4.5)))
+                    .en(1.0F, () -> Protagonista.get().usarEn(maceta, net.minecraft.core.Direction.UP))
+                    .en(1.5F, () -> t.cmd("item replace entity @a weapon.mainhand with minecraft:lava_bucket"));
+            // tres riegos: clic con la lava y, un segundo después, crece (por si un clic no llegara, el comando deja la maceta igual)
+            for (int k = 0; k < 3; k++) {
+                float t0 = 2.6F + k * 2.4F;
+                int etapa = k + 1;
+                toma = toma.en(t0, () -> Protagonista.get().usarEn(maceta, net.minecraft.core.Direction.UP))
+                        .en(t0 + 0.5F, () -> t.cmd(aqui + "estado fuego " + etapa + " 0"))
+                        .en(t0 + 1.3F, () -> t.cmd(aqui + "crecer"));
+            }
+            grabar(t, toma.en(9.6F, () -> t.cmd("clear @a"))
+                    .en(10.4F, () -> Protagonista.get().usarEn(maceta, net.minecraft.core.Direction.UP))
+                    .en(12.6F, () -> Protagonista.get().mirar(() -> espiritin())));
         }
 
         // ---------------------------------------------------------------- E-02: los doce, con la cámara paseando

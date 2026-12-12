@@ -1,0 +1,1276 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "spiritlings:block/maceta"
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "0",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_nada"
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "0",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_nada",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "0",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_nada",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "0",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_nada",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_fuego"
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_fuego",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_fuego",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_fuego",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_agua"
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_agua",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_agua",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_agua",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_tierra"
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_tierra",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_tierra",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_tierra",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "4",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_aire"
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "4",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_aire",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "4",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_aire",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "4",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_aire",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "5",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_luz"
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "5",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_luz",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "5",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_luz",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "5",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_luz",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "6",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_sombra"
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "6",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_sombra",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "6",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_sombra",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "1",
+    "elemento": "6",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_1_sombra",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "0",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_nada"
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "0",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_nada",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "0",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_nada",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "0",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_nada",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_fuego"
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_fuego",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_fuego",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_fuego",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_agua"
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_agua",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_agua",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_agua",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_tierra"
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_tierra",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_tierra",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_tierra",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "4",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_aire"
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "4",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_aire",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "4",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_aire",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "4",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_aire",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "5",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_luz"
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "5",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_luz",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "5",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_luz",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "5",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_luz",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "6",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_sombra"
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "6",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_sombra",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "6",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_sombra",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "2",
+    "elemento": "6",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_2_sombra",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "0",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_nada"
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "0",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_nada",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "0",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_nada",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "0",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_nada",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_fuego"
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_fuego",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_fuego",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_fuego",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_agua"
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_agua",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_agua",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_agua",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_tierra"
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_tierra",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_tierra",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_tierra",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "4",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_aire"
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "4",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_aire",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "4",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_aire",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "4",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_aire",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "5",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_luz"
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "5",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_luz",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "5",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_luz",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "5",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_luz",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "6",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_sombra"
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "6",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_sombra",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "6",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_sombra",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "3",
+    "elemento": "6",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_3_sombra",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "0",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_nada"
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "0",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_nada",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "0",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_nada",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "0",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_nada",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "1",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_fuego"
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "1",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_fuego",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "1",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_fuego",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "1",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_fuego",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "2",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_agua"
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "2",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_agua",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "2",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_agua",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "2",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_agua",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "3",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_tierra"
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "3",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_tierra",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "3",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_tierra",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "3",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_tierra",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "4",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_aire"
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "4",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_aire",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "4",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_aire",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "4",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_aire",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "5",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_luz"
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "5",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_luz",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "5",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_luz",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "5",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_luz",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "6",
+    "facing": "north"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_sombra"
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "6",
+    "facing": "east"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_sombra",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "6",
+    "facing": "south"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_sombra",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "etapa": "4",
+    "elemento": "6",
+    "facing": "west"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_4_sombra",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "sed": "true",
+    "elemento": "0"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_pide_nada"
+   }
+  },
+  {
+   "when": {
+    "sed": "true",
+    "elemento": "1"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_pide_fuego"
+   }
+  },
+  {
+   "when": {
+    "sed": "true",
+    "elemento": "2"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_pide_agua"
+   }
+  },
+  {
+   "when": {
+    "sed": "true",
+    "elemento": "3"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_pide_tierra"
+   }
+  },
+  {
+   "when": {
+    "sed": "true",
+    "elemento": "4"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_pide_aire"
+   }
+  },
+  {
+   "when": {
+    "sed": "true",
+    "elemento": "5"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_pide_luz"
+   }
+  },
+  {
+   "when": {
+    "sed": "true",
+    "elemento": "6"
+   },
+   "apply": {
+    "model": "spiritlings:block/maceta_pide_sombra"
+   }
+  }
+ ]
+}

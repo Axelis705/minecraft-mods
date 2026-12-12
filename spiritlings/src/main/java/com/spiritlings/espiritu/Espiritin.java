@@ -198,7 +198,8 @@ public class Espiritin extends CoreMob {
         long hora = Plat.dayTime(level()) % 24000L;
         boolean noche = hora > 13000 && hora < 23000;
         double a = lugar * Math.PI * 2 / de + (noche ? 0 : vida * 0.012);
-        double r = noche ? 1.25 + de * 0.12 : 1.9, alto = noche ? -0.35 : 0.7 + Math.sin(vida * 0.05 + lugar * 1.7) * 0.3;
+        // (los grandes necesitan más sitio alrededor del farol)
+        double r = (noche ? 1.25 + de * 0.12 : 1.9) + forma() * 0.55, alto = noche ? -0.35 : 0.7 + Math.sin(vida * 0.05 + lugar * 1.7) * 0.3;
         Vec3 c = Vec3.atCenterOf(hogar);
         Vec3 falta = c.add(Math.cos(a) * r, alto, Math.sin(a) * r).subtract(position());
         Vec3 v = falta.scale(0.15);
@@ -248,12 +249,15 @@ public class Espiritin extends CoreMob {
         }
         float yaw = d.getYRot() * Mth.DEG_TO_RAD;
         // al hombro: a la derecha y un poco atrás; en la cabeza: encima; asustado: escondido detrás; dormido: sobre su dueño
-        double der = 0.8, atras = 0.35, alto = d.getBbHeight() * 0.72 + (d.isShiftKeyDown() ? -0.1 : 0), pegado = 0.22;
+        // (el bebé cabe junto al hombro; el joven va un poco más abajo y aparte; el adulto es grande: vuela a un lado y atrás)
+        int edad = forma();
+        double der = edad == 2 ? 1.6 : edad == 1 ? 1.0 : 0.8, atras = edad == 2 ? 1.0 : edad == 1 ? 0.45 : 0.35;
+        double alto = d.getBbHeight() * (edad == 2 ? 0.5 : edad == 1 ? 0.6 : 0.72) + (d.isShiftKeyDown() ? -0.1 : 0), pegado = 0.22;
         if (estado == HOMBRO && frente > 0) {
             // delante de su dueño, a la altura de los ojos y un poco a la derecha
-            der = 0.55;
-            atras = -1.7;
-            alto = d.getEyeHeight() - 0.45;
+            der = edad == 2 ? 0.9 : 0.55;
+            atras = edad == 2 ? -3.2 : edad == 1 ? -2.2 : -1.7;
+            alto = d.getEyeHeight() - (edad == 2 ? 1.25 : edad == 1 ? 0.85 : 0.45);
             pegado = 0.3;
         } else if (estado == CABEZA) {
             der = 0;
@@ -261,14 +265,16 @@ public class Espiritin extends CoreMob {
             alto = d.getBbHeight() + 0.02;
             pegado = 0.7;
         } else if (estado == ASUSTADO) {
+            // escondido detrás (aunque ya sea un grandulón)
             der = 0;
-            atras = 0.7;
-            alto = d.getBbHeight() * 0.5;
+            atras = edad == 2 ? 1.5 : edad == 1 ? 1.0 : 0.7;
+            alto = edad == 0 ? d.getBbHeight() * 0.5 : 0.05;
             pegado = 0.4;
         } else if (estado == DUERME) {
-            der = 0.35;
+            // el bebé duerme encima de su dueño; los grandes, echados a un lado de la cama
+            der = edad == 0 ? 0.35 : edad == 1 ? 0.9 : 1.5;
             atras = 0;
-            alto = d.getBbHeight() + 0.25;
+            alto = edad == 0 ? d.getBbHeight() + 0.25 : 0.1;
         }
         Vec3 lugar = d.position().add(-Mth.cos(yaw) * der + Mth.sin(yaw) * atras, alto, -Mth.sin(yaw) * der - Mth.cos(yaw) * atras);
         if (estado == CABEZA && paso.lengthSqr() < 4) {
@@ -318,7 +324,8 @@ public class Espiritin extends CoreMob {
         } else if (musica || lluvia && elemento() == Elemento.AGUA) {
             // con música bailan todos; y el de agua, también bajo la lluvia
             nuevo = BAILA;
-        } else if (estado == CABEZA ? !d.isSprinting() && !d.isSwimming() && !d.isFallFlying() && d.hurtTime == 0 : quietud > 160) {
+        } else if (forma() == 0 && (estado == CABEZA ? !d.isSprinting() && !d.isSwimming() && !d.isFallFlying() && d.hurtTime == 0 : quietud > 160)) {
+            // solo de bebé cabe en la cabeza de su dueño
             nuevo = CABEZA;
         } else {
             nuevo = HOMBRO;

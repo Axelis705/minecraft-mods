@@ -23,7 +23,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-/** Registros del mod: el espiritín (una sola criatura; su forma dice el elemento), la semilla, la golosina, el farol y la pestaña. */
+/** Registros del mod: el espiritín (una sola criatura; su forma dice el elemento), la maceta, la semilla, la golosina, el farol y la pestaña. */
 public final class ModRegistry {
     private static final String M = Spiritlings.MODID;
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, M);
@@ -43,10 +43,17 @@ public final class ModRegistry {
     public static final RegistryObject<Item> FAROL_ITEM = ITEMS.register("farol",
             () -> new net.minecraft.world.item.BlockItem(FAROL.get(), Reg.blockItem(M, "farol")));
 
+    public static final RegistryObject<Block> MACETA = BLOCKS.register("maceta", () -> new com.spiritlings.bloque.MacetaBlock(
+            Reg.block(M, "maceta").strength(1.2F, 4F).sound(net.minecraft.world.level.block.SoundType.DECORATED_POT).noOcclusion().randomTicks()
+                    .lightLevel(com.spiritlings.bloque.MacetaBlock::luz)));
+    public static final RegistryObject<Item> MACETA_ITEM = ITEMS.register("maceta",
+            () -> new net.minecraft.world.item.BlockItem(MACETA.get(), Reg.blockItem(M, "maceta")));
+
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + M))
             .icon(() -> new ItemStack(SEMILLA.get()))
             .displayItems((params, out) -> {
+                out.accept(MACETA_ITEM.get());
                 out.accept(SEMILLA.get());
                 out.accept(GOLOSINA.get());
                 out.accept(FAROL_ITEM.get());

@@ -24,6 +24,32 @@ public enum Elemento {
         this.luz = luz;
     }
 
+    /**
+     * Con qué se riega en la maceta de espíritu (ids de objetos de Minecraft; «*_sapling» vale para cualquier retoño). Lo primero
+     * que se le da a una semilla recién plantada decide de qué elemento será.
+     */
+    private static final String[][] RIEGO = {
+            {"lava_bucket", "magma_cream", "blaze_powder", "fire_charge", "magma_block", "coal", "charcoal"},
+            {"water_bucket", "prismarine_shard", "prismarine_crystals", "kelp", "wet_sponge"},
+            {"bone_meal", "moss_block", "*_sapling", "rooted_dirt"},
+            {"snowball", "ice", "packed_ice", "blue_ice", "snow_block", "powder_snow_bucket", "feather"},
+            {"glowstone_dust", "glowstone", "glow_berries", "sunflower", "glow_ink_sac"},
+            {"ender_pearl", "obsidian", "crying_obsidian", "sculk", "soul_sand", "soul_soil", "echo_shard"},
+    };
+
+    /** ¿De qué elemento es ese objeto como riego? (null si no sirve para regar) */
+    public static Elemento deRiego(String idObjeto) {
+        String id = idObjeto == null ? "" : idObjeto.substring(idObjeto.indexOf(':') + 1);
+        for (Elemento e : values()) {
+            for (String r : RIEGO[e.ordinal()]) {
+                if (r.startsWith("*") ? id.endsWith(r.substring(1)) : id.equals(r)) {
+                    return e;
+                }
+            }
+        }
+        return null;
+    }
+
     public static Elemento de(String id) {
         for (Elemento e : values()) {
             if (e.id.equals(id)) {

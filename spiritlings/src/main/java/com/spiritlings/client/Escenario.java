@@ -5,6 +5,7 @@ import com.axeliscore.plat.Nbt;
 import com.axeliscore.plat.client.Screens;
 import com.axeliscore.test.ClientTest;
 import com.spiritlings.Spiritlings;
+import com.spiritlings.bloque.MacetaBlock;
 import com.spiritlings.espiritu.Elemento;
 import com.spiritlings.espiritu.Espiritin;
 import com.spiritlings.espiritu.Espiritus;
@@ -99,6 +100,32 @@ final class Escenario {
         return g == null ? "nada" : g.type().msgId();
     }
 
+    /** La maceta que hay en (x, -60, z), vista en el servidor (null si ahí no hay una). */
+    private static net.minecraft.world.level.block.state.BlockState maceta(int x, int z) {
+        var servidor = Minecraft.getInstance().getSingleplayerServer();
+        if (servidor == null || servidor.getPlayerList().getPlayers().isEmpty()) {
+            return null;
+        }
+        var st = servidor.getPlayerList().getPlayers().get(0).level().getBlockState(new net.minecraft.core.BlockPos(x, -60, z));
+        return st.getBlock() instanceof MacetaBlock ? st : null;
+    }
+
+    private static int etapa(int x, int z) {
+        var st = maceta(x, z);
+        return st == null ? -1 : st.getValue(MacetaBlock.ETAPA);
+    }
+
+    private static boolean sed(int x, int z) {
+        var st = maceta(x, z);
+        return st != null && st.getValue(MacetaBlock.SED);
+    }
+
+    private static String elemento(int x, int z) {
+        var st = maceta(x, z);
+        Elemento e = st == null ? null : MacetaBlock.elemento(st);
+        return e == null ? "nada" : e.id;
+    }
+
     private static boolean estorba() {
         var servidor = Minecraft.getInstance().getSingleplayerServer();
         if (servidor == null || servidor.getPlayerList().getPlayers().isEmpty()) {
@@ -142,44 +169,102 @@ final class Escenario {
                 t.cmd("time set 6000");
             });
             // ---------------------------------------------------------------- la semilla: el lugar decide quién nace
-            t.add("lugares", 1500, () -> {
-                t.cmd("setblock 6 -60 6 minecraft:campfire");
-                t.cmd("setblock 8 -60 6 minecraft:blue_ice");
-                t.cmd("setblock 10 -60 6 minecraft:moss_block");
-                t.cmd("setblock 12 -60 6 minecraft:white_wool");
-                t.cmd("setblock 14 -60 6 minecraft:glowstone");
-                t.cmd("setblock 16 -60 6 minecraft:obsidian");
+            // ---------------------------------------------------------------- la maceta: se planta, se riega tres veces y nace
+            // (todo con clics de verdad, como lo haría el jugador)
+            int[] mac = new int[4];
+            t.add("maceta en la mano", 900, () -> {
                 t.cmd("setblock 18 -60 6 minecraft:stone");
-                t.lookFrom(10.5, -60, 1.5, 10.5, -59.5, 6.5);
+                t.cmd("item replace entity @a weapon.mainhand with spiritlings:maceta");
+                t.lookFrom(6.5, -60, 3.4, 6.5, -59.6, 6.5);
                 antes[0] = Espiritus.nacidos;
+                mac[0] = MacetaBlock.plantadas;
+                mac[1] = MacetaBlock.riegos;
+                mac[2] = MacetaBlock.crecidas;
             });
-            // con la semilla en la mano y un clic de verdad (lo demás nace con el comando, que hace lo mismo)
-            t.add("ir a la piedra", 800, () -> {
+            t.add("poner la maceta (clic de verdad)", 900, () -> clicEn(6, -61, 6));
+            t.add("semilla en la mano", 700, () -> {
+                t.check(etapa(6, 6) == 0 && maceta(6, 6) != null, "la maceta se pone con un clic y está vacía");
+                t.cmd("item replace entity @a weapon.mainhand with spiritlings:semilla");
+            });
+            t.add("plantar (clic de verdad)", 900, () -> clicEn(6, -60, 6));
+            t.photo("14_maceta_plantada", 500, () -> {
+                t.check(MacetaBlock.plantadas == mac[0] + 1 && etapa(6, 6) == 1 && sed(6, 6), "la semilla queda plantada y pide que la rieguen (etapa " + etapa(6, 6) + ")");
+                t.check(Nbt.b(datos(), "logro.maceta"), "se apunta el logro de plantar");
+            });
+            t.add("lava en la mano", 700, () -> t.cmd("item replace entity @a weapon.mainhand with minecraft:lava_bucket"));
+            t.add("regar con lava (clic de verdad)", 900, () -> clicEn(6, -60, 6));
+            t.photo("15_maceta_regada", 400, () -> t.check(MacetaBlock.riegos == mac[1] + 1 && "fuego".equals(elemento(6, 6)) && !sed(6, 6),
+                    "lo primero que le doy (lava) decide que será de fuego, y deja de tener sed (" + elemento(6, 6) + ")"));
+            // la primera etapa crece sola, con su tiempo de verdad (40 s); las otras dos se adelantan con el comando de prueba
+            t.waitFor("la maceta crece sola con el tiempo", 90000, () -> etapa(6, 6) == 2);
+            t.photo("16_maceta_capullo", 400, () -> t.check(sed(6, 6) && MacetaBlock.crecidas == mac[2] + 1, "al crecer vuelve a tener sed"));
+            t.add("agua en la mano", 700, () -> t.cmd("item replace entity @a weapon.mainhand with minecraft:water_bucket"));
+            t.add("regar con agua a la de fuego", 900, () -> clicEn(6, -60, 6));
+            t.add("no era lo suyo", 600, () -> {
+                t.check(MacetaBlock.riegos == mac[1] + 1 && sed(6, 6), "con lo que no es suyo (agua) no se riega");
+                t.cmd("item replace entity @a weapon.mainhand with minecraft:magma_cream");
+            });
+            t.add("regar con magma (clic de verdad)", 900, () -> clicEn(6, -60, 6));
+            t.add("crecer 2", 900, () -> {
+                t.check(MacetaBlock.riegos == mac[1] + 2 && !sed(6, 6), "otra cosa de fuego (crema de magma) también la riega");
+                t.cmd("execute positioned 6 -60 6 run spiritlings maceta crecer");
+            });
+            t.photo("17_maceta_grande", 400, () -> {
+                t.check(etapa(6, 6) == 3 && sed(6, 6), "segunda etapa: capullo grande con sed");
+                t.cmd("item replace entity @a weapon.mainhand with minecraft:coal");
+            });
+            t.add("regar con carbón (clic de verdad)", 900, () -> clicEn(6, -60, 6));
+            t.add("crecer 3", 900, () -> t.cmd("execute positioned 6 -60 6 run spiritlings maceta crecer"));
+            t.photo("18_maceta_lista", 500, () -> {
+                t.check(etapa(6, 6) == 4 && !sed(6, 6), "tercera etapa: lista para nacer (etapa " + etapa(6, 6) + ")");
+                t.cmd("clear @a");
+            });
+            // las seis macetas (cada una pidiendo lo suyo) para la foto, y de ahí nacen los otros cinco
+            String[] ids = {"fuego", "agua", "tierra", "aire", "luz", "sombra"};
+            t.add("las seis", 1200, () -> {
+                for (int i = 1; i < ids.length; i++) {
+                    t.cmd("execute positioned " + (6 + i * 2) + " -60 6 run spiritlings maceta estado " + ids[i] + " 3 1");
+                }
+                t.lookFrom(11.5, -60, 2.2, 11.5, -59.4, 6.5);
+            });
+            t.photo("19_macetas_seis", 600, () -> {
+            });
+            t.add("listas", 900, () -> {
+                for (int i = 1; i < ids.length; i++) {
+                    t.cmd("execute positioned " + (6 + i * 2) + " -60 6 run spiritlings maceta estado " + ids[i] + " 4 0");
+                }
+            });
+            for (int i = 0; i < ids.length; i++) {
+                int x = 6 + i * 2, k = i;
+                t.add("ir a la de " + ids[i], 800, () -> t.lookFrom(x + 0.5, -60, 3.4, x + 0.5, -59.6, 6.5));
+                t.add("nace " + ids[i] + " (clic de verdad)", 500, () -> clicEn(x, -60, 6));
+                t.photo("2" + i + "_nace_" + ids[i], 1100, () -> {
+                });
+                t.add("nació " + ids[i], 1800, () -> {
+                    t.check(Espiritus.nacidos == antes[0] + k + 1, "nace el de " + ids[k] + " al tocar su maceta lista");
+                    t.check(ids[k].equals(Nbt.s(datos(), "activo")), "el recién nacido queda de compañero (" + Nbt.s(datos(), "activo") + ")");
+                    t.check(etapa(x, 6) == 0, "y la maceta queda vacía para otra semilla");
+                });
+            }
+            t.add("repetido", 900, () -> {
+                t.cmd("execute positioned 6 -60 6 run spiritlings maceta estado fuego 4 0");
+                t.lookFrom(6.5, -60, 3.4, 6.5, -59.6, 6.5);
+            });
+            t.add("repetido (clic de verdad)", 800, () -> clicEn(6, -60, 6));
+            t.add("semilla en la piedra", 700, () -> {
+                t.check(Espiritus.nacidos == antes[0] + ids.length && etapa(6, 6) == 4, "no nace dos veces el mismo elemento");
                 t.cmd("item replace entity @a weapon.mainhand with spiritlings:semilla");
                 t.lookFrom(18.5, -60, 2.8, 18.5, -59.2, 6.5);
             });
             t.add("semilla en la piedra (clic de verdad)", 800, () -> clicEn(18, -60, 6));
-            t.add("piedra: no nace nada", 300, () -> t.check(Espiritus.nacidos == antes[0], "en la piedra no nace nada"));
-            String[] ids = {"fuego", "agua", "tierra", "aire", "luz", "sombra"};
-            for (int i = 0; i < ids.length; i++) {
-                int x = 6 + i * 2, k = i;
-                if (i == 0) {
-                    t.add("ir a la fogata", 800, () -> t.lookFrom(x + 0.5, -60, 2.8, x + 0.5, -59.2, 6.5));
-                    t.add("sembrar fuego (clic de verdad con la semilla)", 500, () -> clicEn(x, -60, 6));
-                } else {
-                    t.add("sembrar " + ids[i], 500, () -> t.cmd("execute positioned " + x + " -60 6 run spiritlings sembrar"));
-                }
-                t.photo("2" + i + "_nace_" + ids[i], 1100, () -> t.lookFrom(x + 0.5, -60, 2.8, x + 0.5, -59.2, 6.5));
-                t.add("nació " + ids[i], 1800, () -> {
-                    t.check(Espiritus.nacidos == antes[0] + k + 1, "nace el de " + ids[k] + " en su lugar");
-                    t.check(ids[k].equals(Nbt.s(datos(), "activo")), "el recién nacido queda de compañero (" + Nbt.s(datos(), "activo") + ")");
-                });
-            }
-            t.add("repetido", 800, () -> t.cmd("execute positioned 6 -60 6 run spiritlings sembrar"));
-            t.add("repetido: no nace otro", 300, () -> {
-                t.check(Espiritus.nacidos == antes[0] + ids.length, "no nace dos veces el mismo elemento");
+            t.add("fuera de la maceta no nace nada", 300, () -> {
+                t.check(Espiritus.nacidos == antes[0] + ids.length, "la semilla fuera de una maceta no hace nacer nada");
                 t.check(Nbt.b(datos(), "logro.amigo") && Nbt.b(datos(), "logro.cinco") && Nbt.b(datos(), "logro.secreto"), "se apuntan los logros de reunirlos");
                 t.cmd("clear @a");
+                for (int i = 0; i < ids.length; i++) {
+                    t.cmd("setblock " + (6 + i * 2) + " -60 6 minecraft:air");
+                }
+                t.cmd("setblock 18 -60 6 minecraft:air");
             });
             // ---------------------------------------------------------------- el compañero al hombro (en primera y tercera persona)
             t.add("a mi sitio", 1500, () -> {

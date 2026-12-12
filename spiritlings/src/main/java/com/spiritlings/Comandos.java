@@ -61,17 +61,36 @@ public final class Comandos {
             Espiritus.datos(p).putLong("cd", 0);
             Espiritus.truco(p);
             return 1;
-        })).then(Commands.literal("sembrar").requires(Plat::isOp).executes(c -> {
-            // como usar la semilla en el bloque donde se ejecuta (execute positioned x y z run spiritlings sembrar)
-            ServerPlayer p = jugador(c.getSource());
+        })).then(Commands.literal("maceta").requires(Plat::isOp).then(Commands.literal("poner").executes(c -> {
+            // pone una maceta vacía donde se ejecuta (execute positioned x y z run spiritlings maceta poner)
             net.minecraft.core.BlockPos pos = net.minecraft.core.BlockPos.containing(c.getSource().getPosition());
-            Elemento e = com.spiritlings.objeto.SemillaItem.elemento(c.getSource().getLevel(), pos, net.minecraft.core.Direction.UP);
-            Spiritlings.LOGGER.info("SP_SEMBRAR {} {}", pos.toShortString(), e == null ? "nada" : e.id);
-            if (p == null || e == null) {
+            c.getSource().getLevel().setBlock(pos, com.spiritlings.registry.ModRegistry.MACETA.get().defaultBlockState(), 3);
+            return 1;
+        })).then(Commands.literal("crecer").executes(c -> {
+            // lo plantado en la maceta de ahí termina de crecer su etapa ya (sin esperar)
+            net.minecraft.core.BlockPos pos = net.minecraft.core.BlockPos.containing(c.getSource().getPosition());
+            net.minecraft.world.level.block.state.BlockState st = c.getSource().getLevel().getBlockState(pos);
+            if (!(st.getBlock() instanceof com.spiritlings.bloque.MacetaBlock)) {
                 return 0;
             }
-            return Espiritus.nacer(p, e, Vec3.atCenterOf(pos.above()).add(0, -0.2, 0)) ? 1 : 0;
-        })).then(Commands.literal("tocar").requires(Plat::isOp).executes(c -> {
+            com.spiritlings.bloque.MacetaBlock.crecer(c.getSource().getLevel(), pos, st);
+            net.minecraft.world.level.block.state.BlockState ya = c.getSource().getLevel().getBlockState(pos);
+            Elemento el = com.spiritlings.bloque.MacetaBlock.elemento(ya);
+            Spiritlings.LOGGER.info("SP_MACETA etapa={} elemento={} sed={}", ya.getValue(com.spiritlings.bloque.MacetaBlock.ETAPA),
+                    el == null ? "nada" : el.id, ya.getValue(com.spiritlings.bloque.MacetaBlock.SED));
+            return 1;
+        })).then(Commands.literal("estado").then(Commands.argument("elemento", StringArgumentType.word())
+                .then(Commands.argument("etapa", IntegerArgumentType.integer(0, 4)).then(Commands.argument("sed", IntegerArgumentType.integer(0, 1)).executes(c -> {
+            // pone ahí una maceta ya en ese estado (para fotos): elemento («nada» = todavía no se sabe), etapa 0-4 y sed 0/1
+            net.minecraft.core.BlockPos pos = net.minecraft.core.BlockPos.containing(c.getSource().getPosition());
+            Elemento e = Elemento.de(StringArgumentType.getString(c, "elemento"));
+            c.getSource().getLevel().setBlock(pos, com.spiritlings.registry.ModRegistry.MACETA.get().defaultBlockState()
+                    .setValue(com.spiritlings.bloque.MacetaBlock.FACING, net.minecraft.core.Direction.NORTH)
+                    .setValue(com.spiritlings.bloque.MacetaBlock.ELEMENTO, e == null ? 0 : e.ordinal() + 1)
+                    .setValue(com.spiritlings.bloque.MacetaBlock.ETAPA, IntegerArgumentType.getInteger(c, "etapa"))
+                    .setValue(com.spiritlings.bloque.MacetaBlock.SED, IntegerArgumentType.getInteger(c, "sed") == 1), 3);
+            return 1;
+        })))))).then(Commands.literal("tocar").requires(Plat::isOp).executes(c -> {
             // como hacerle clic agachado con lo que tengas en la mano (darle un objeto, quitárselo o acariciarlo)
             ServerPlayer p = jugador(c.getSource());
             Espiritin ent = p == null ? null : Espiritus.afuera(p);

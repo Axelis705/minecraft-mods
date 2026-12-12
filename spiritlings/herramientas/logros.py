@@ -13,6 +13,7 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main"
 # id: (padre, icono, marco, escondido)
 LOGROS = {
     "amigo": (None, "spiritlings:semilla", "task", False),
+    "maceta": ("amigo", "spiritlings:maceta", "task", False),
     "golosina": ("amigo", "spiritlings:golosina", "task", False),
     "regalo": ("amigo", "minecraft:poppy", "task", False),
     "cabeza": ("amigo", "minecraft:leather_helmet", "task", False),

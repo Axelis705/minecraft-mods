@@ -1,0 +1,231 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "b": "spiritlings:block/maceta_barro",
+  "t": "spiritlings:block/maceta_tierra",
+  "particle": "spiritlings:block/maceta_barro"
+ },
+ "elements": [
+  {
+   "from": [
+    4.5,
+    0,
+    4.5
+   ],
+   "to": [
+    11.5,
+    1,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#b",
+     "uv": [
+      0,
+      14,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "#b",
+     "uv": [
+      0,
+      14,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "#b",
+     "uv": [
+      0,
+      14,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "#b",
+     "uv": [
+      0,
+      14,
+      16,
+      16
+     ]
+    },
+    "up": {
+     "texture": "#b",
+     "uv": [
+      0,
+      14,
+      16,
+      16
+     ]
+    },
+    "down": {
+     "texture": "#b",
+     "uv": [
+      0,
+      14,
+      16,
+      16
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    1,
+    4
+   ],
+   "to": [
+    12,
+    6,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#b",
+     "uv": [
+      0,
+      5,
+      16,
+      15
+     ]
+    },
+    "south": {
+     "texture": "#b",
+     "uv": [
+      0,
+      5,
+      16,
+      15
+     ]
+    },
+    "east": {
+     "texture": "#b",
+     "uv": [
+      0,
+      5,
+      16,
+      15
+     ]
+    },
+    "west": {
+     "texture": "#b",
+     "uv": [
+      0,
+      5,
+      16,
+      15
+     ]
+    },
+    "up": {
+     "texture": "#b",
+     "uv": [
+      0,
+      5,
+      16,
+      15
+     ]
+    },
+    "down": {
+     "texture": "#b",
+     "uv": [
+      0,
+      5,
+      16,
+      15
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    6,
+    3
+   ],
+   "to": [
+    13,
+    8,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#b",
+     "uv": [
+      0,
+      0,
+      16,
+      4
+     ]
+    },
+    "south": {
+     "texture": "#b",
+     "uv": [
+      0,
+      0,
+      16,
+      4
+     ]
+    },
+    "east": {
+     "texture": "#b",
+     "uv": [
+      0,
+      0,
+      16,
+      4
+     ]
+    },
+    "west": {
+     "texture": "#b",
+     "uv": [
+      0,
+      0,
+      16,
+      4
+     ]
+    },
+    "up": {
+     "texture": "#b",
+     "uv": [
+      0,
+      6,
+      16,
+      14
+     ]
+    },
+    "down": {
+     "texture": "#b",
+     "uv": [
+      0,
+      6,
+      16,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    7.6,
+    4
+   ],
+   "to": [
+    12,
+    8.05,
+    12
+   ],
+   "faces": {
+    "up": {
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

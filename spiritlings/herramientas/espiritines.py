@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Los espiritines: cinco compañeros elementales (Brasa, Gota, Brote, Soplo, Lucero), cada uno en dos formas (cría y evolucionado).
+"""Los espiritines: seis compañeros elementales, cada uno en tres edades (bebé, joven y adulto).
 
     python3 spiritlings/herramientas/espiritines.py
 
 Todos comparten esqueleto (los mismos nombres de hueso), así que comparten animaciones: `animations/spiritling.animation.json`.
 Salen 18 modelos `geo/spiritling_<elemento>_<forma>.geo.json` (forma 0 = cría, 1 = evolucionado, 2 = forma final) con su textura en
 `textures/entity/`. El frente mira a -z. Huesos: root > flota > cuerpo > (ojo_r, ojo_l, brazo_r, brazo_l, pie_r, pie_l, cresta >
-cresta2, cola > cola2, ala_r, ala_l, halo).
+cresta2, cola > cola2, ala_r, ala_l, halo), y además cuello > cabeza (joven y adulto: ahí van ojos, cresta y halo) y
+vuelo_r / vuelo_l (las alas grandes del adulto). Todos los huesos existen en todas las edades (vacíos si no se usan).
 """
 import json
 import os
@@ -51,13 +52,16 @@ def cyc(vals, length, phase=0.0, ease=C):
 
 
 def modelo(elemento, forma):
+    """forma 0 = BEBÉ (una bolita con ojotes), 1 = JOVEN (ya tiene cuerpo, cabeza aparte, hocico, cuatro patas, alitas y púas),
+    2 = ADULTO (cuello, hocico largo, cuernos, patas con garras, alas grandes, cola larga): que se note que creció."""
     cuerpo_c, panza_c, oscuro, acento, brillo = PALETAS[elemento]
     grande = forma >= 1
     mayor = forma == 2
     if grande:
-        # evolucionado: colores un poco más vivos y profundos (y en la forma final, más)
+        # al crecer, colores un poco más vivos y profundos (y de adulto, más)
         cuerpo_c = mix(cuerpo_c, oscuro, 0.2 if mayor else 0.12)
-    c = Creature(f"geometry.spiritlings.{elemento}_{forma}", 64, 64, seed=11 + ELEMENTOS.index(elemento) * 7 + forma)
+    c = Creature(f"geometry.spiritlings.{elemento}_{forma}", 64 if forma == 0 else 128, 64 if forma == 0 else 128,
+                 seed=11 + ELEMENTOS.index(elemento) * 7 + forma)
 
     def marca(x, y, w, h):
         """Las manchitas del lomo y los costados, distintas en cada elemento."""
@@ -73,10 +77,23 @@ def modelo(elemento, forma):
             return (x + 2 * y) % 5 == 0 and y > 0
         return (x * 5 + y * 3) % 13 == 0
 
-    def cuerpo(face, x, y, w, h):
-        # panza clara al frente y abajo; lomo con sus marcas; cachetes rosados y boquita
+    fuerza_marca = 0.5 if mayor else 0.35 if grande else 0.22
+
+    def piel(face, x, y, w, h):
+        """Piel con sus marcas, panza clara abajo."""
         if face == "bottom":
             return panza_c
+        base = cuerpo_c
+        if face == "top":
+            base = mix(cuerpo_c, (255, 255, 255), 0.10)
+        elif y >= h - 2:
+            base = mix(cuerpo_c, oscuro, 0.22)  # sombra abajo
+        if marca(x, y, w, h):
+            return mix(base, oscuro if elemento != "aire" else acento, fuerza_marca)
+        return base
+
+    def cuerpo(face, x, y, w, h):
+        # (bebé) panza clara al frente y abajo; lomo con sus marcas; cachetes rosados y boquita
         if face == "front":
             if y == h - 3 and x in (3, 4):
                 return oscuro  # boquita
@@ -84,30 +101,58 @@ def modelo(elemento, forma):
                 return panza_c
             if y == h - 3 and x in (0, w - 1):
                 return mix(cuerpo_c, (255, 120, 150), 0.6)  # cachetes
-            if grande and y == 0 and x in (3, 4):
-                return brillo + (254,)  # la gema de la frente
-            if mayor and (y == 0 and x in (2, 5) or (x, y) in ((3, h - 2), (4, h - 2), (3, h - 1), (4, h - 1))):
-                return brillo + (254,)  # forma final: gema más ancha y emblema en la panza
             return cuerpo_c
-        base = cuerpo_c
-        if face == "top":
-            base = mix(cuerpo_c, (255, 255, 255), 0.10)
-        elif y >= h - 2:
-            base = mix(cuerpo_c, oscuro, 0.22)  # sombra abajo
-        if marca(x, y, w, h):
-            return mix(base, oscuro if elemento != "aire" else acento, 0.5 if mayor else 0.35 if grande else 0.22)
-        return base
+        return piel(face, x, y, w, h)
+
+    def torso(face, x, y, w, h):
+        # (joven y adulto) pecho claro al frente y panza clara abajo; de adulto, un emblema que brilla en el pecho
+        if face == "front":
+            if mayor and abs(x - (w - 1) / 2) < 1.1 and 2 <= y <= 3:
+                return brillo + (254,)
+            if y >= 1 and 1 <= x <= w - 2:
+                return panza_c
+            return cuerpo_c
+        if face in ("left", "right") and y >= h - 2 and mayor:
+            return mix(panza_c, cuerpo_c, 0.35)
+        return piel(face, x, y, w, h)
+
+    def cabeza(face, x, y, w, h):
+        # cachetes de joven; la gema de la frente; lo demás, piel
+        if face == "front":
+            if y == 0 and abs(x - (w - 1) / 2) < (1.6 if mayor else 1.1):
+                return brillo + (254,)  # la gema de la frente
+            if not mayor and y == h - 2 and x in (0, w - 1):
+                return mix(cuerpo_c, (255, 120, 150), 0.6)
+            return cuerpo_c
+        return piel(face, x, y, w, h)
+
+    def hocico(face, x, y, w, h):
+        if face == "front":
+            if y == 0 and x in (0, w - 1):
+                return oscuro  # narices
+            if y == h - 1 and 0 < x < w - 1:
+                return oscuro  # boca
+            return panza_c
+        if face == "bottom" or y >= h - 1:
+            return panza_c
+        return mix(cuerpo_c, panza_c, 0.35)
 
     def ojo(face, x, y, w, h):
-        # ojo grande y oscuro con dos brillos
+        # ojo grande y oscuro con dos brillos (de adulto, más rasgado y con el color de su elemento)
         if (x, y) == (0, 0):
             return (255, 255, 255, 254)
         if (x, y) == (w - 1, h - 1):
-            return mix((40, 40, 70), brillo, 0.5) + (254,)
+            return mix((40, 40, 70), brillo, 0.5 if not mayor else 0.85) + (254,)
         return (26, 22, 40, 254)
 
     def patita(face, x, y, w, h):
         return oscuro if (face == "bottom" or y >= h - 1) else mix(cuerpo_c, oscuro, 0.25)
+
+    def garra(face, x, y, w, h):
+        # la pata de adulto: dedos claros al frente
+        if face == "front" and y >= h - 1:
+            return brillo + (254,) if x % 2 == 0 else oscuro
+        return oscuro if (face == "bottom" or y >= h - 1) else mix(cuerpo_c, oscuro, 0.3)
 
     def liso(col, punta=None):
         def f(face, x, y, w, h):
@@ -125,28 +170,133 @@ def modelo(elemento, forma):
             return mix(arriba, abajo, y / max(1, h - 1)) + (254,)
         return f
 
+    # ---- el cuerpo de cada edad. Los adornos de cada elemento (cresta, cola, alas, halo) están dibujados una sola vez, con las
+    # medidas del bebé; "anclas" dice dónde y qué tan grandes van en esta edad: {hueso: (dónde va en el bebé, dónde va aquí, tamaño)}
     c.bone("root", [0, 0, 0])
     c.bone("flota", [0, 0, 0], "root")
-    c.bone("cuerpo", [0, 6, 0], "flota")
-    c.part("cuerpo", [-4, 2.5, -3.5], [8, 7, 7], cuerpo)
-    for lado, s in (("r", -1), ("l", 1)):
-        c.bone(f"ojo_{lado}", [2 * s, 6.5, -3.55], "cuerpo")
-        c.plane(f"ojo_{lado}", [2 * s - 1, 5.5, -3.56], 2, 3, ojo)
-        c.bone(f"brazo_{lado}", [4 * s, 5.5, -0.5], "cuerpo")
-        c.part(f"brazo_{lado}", [(4 if s > 0 else -5.5), 3.5, -1.5], [1.5, 2.5, 2], patita)
-        if lado == "r":
-            # donde va lo que lleve en la manita (lo dibuja EspiritinRenderer, de frente y derechito)
-            c.bone("objeto", [-6.6, 5.0, -2.6], "brazo_r")
-        c.bone(f"pie_{lado}", [2 * s, 2.5, -0.5], "cuerpo")
-        c.part(f"pie_{lado}", [2 * s - 1.25, 1.0, -2.5], [2.5, 1.5, 3.5], patita)
-    c.bone("cresta", [0, 9.5, 0], "cuerpo")
-    c.bone("cresta2", [0, 11.5, 0], "cresta")
-    c.bone("cola", [0, 5, 3.5], "cuerpo")
-    c.bone("cola2", [0, 5.5, 6], "cola")
-    c.bone("ala_r", [-4, 7.5, 1.5], "cuerpo")
-    c.bone("ala_l", [4, 7.5, 1.5], "cuerpo")
-    c.bone("halo", [0, 13.5, 0], "cuerpo")
     lados = ((-1, "r"), (1, "l"))
+    if forma == 0:
+        c.bone("cuerpo", [0, 6, 0], "flota")
+        c.bone("cuello", [0, 8, 0], "cuerpo")
+        c.bone("cabeza", [0, 8, 0], "cuello")
+        c.part("cuerpo", [-4, 2.5, -3.5], [8, 7, 7], cuerpo)
+        for s, lado in lados:
+            c.bone(f"ojo_{lado}", [2 * s, 6.5, -3.55], "cuerpo")
+            c.plane(f"ojo_{lado}", [2 * s - 1, 5.5, -3.56], 2, 3, ojo)
+            c.bone(f"brazo_{lado}", [4 * s, 5.5, -0.5], "cuerpo")
+            c.part(f"brazo_{lado}", [(4 if s > 0 else -5.5), 3.5, -1.5], [1.5, 2.5, 2], patita)
+            if lado == "r":
+                # donde va lo que lleve en la manita (lo dibuja EspiritinRenderer, de frente y derechito)
+                c.bone("objeto", [-6.6, 5.0, -2.6], "brazo_r")
+            c.bone(f"pie_{lado}", [2 * s, 2.5, -0.5], "cuerpo")
+            c.part(f"pie_{lado}", [2 * s - 1.25, 1.0, -2.5], [2.5, 1.5, 3.5], patita)
+        testa, rabo, k_testa, k_rabo, k_ala = [0, 9.5, 0], [0, 5, 3.5], 1.0, 1.0, 1.0
+        hombro = {-1: [-4, 6.5, 1.5], 1: [4, 6.5, 1.5]}
+        padre_testa = "cuerpo"
+    elif forma == 1:
+        # JOVEN: cuerpo alargado, cabeza grande aparte con hocico, cuatro patas, púas en el lomo
+        c.bone("cuerpo", [0, 5.5, 1], "flota")
+        c.part("cuerpo", [-3.5, 2.5, -3], [7, 6, 8], torso)
+        c.bone("cuello", [0, 8, -2.5], "cuerpo")
+        c.bone("cabeza", [0, 8.5, -3], "cuello")
+        c.part("cabeza", [-4, 8, -7.5], [8, 6.5, 6.5], cabeza)
+        c.part("cabeza", [-2, 8.3, -9], [4, 2.5, 1.5], hocico)
+        for s, lado in lados:
+            c.bone(f"ojo_{lado}", [2.1 * s, 12, -7.55], "cabeza")
+            c.plane(f"ojo_{lado}", [2.1 * s - 1, 10.8, -7.56], 2, 3, ojo)
+            c.bone(f"brazo_{lado}", [3.2 * s, 4.5, -1.5], "cuerpo")
+            c.part(f"brazo_{lado}", [(2.6 if s > 0 else -4.6), 0.5, -2.8], [2, 4, 2.5], patita)
+            c.bone(f"pie_{lado}", [3.2 * s, 4.5, 3.5], "cuerpo")
+            c.part(f"pie_{lado}", [(2.3 if s > 0 else -4.8), 0.5, 2.2], [2.5, 4, 3], patita)
+        c.bone("objeto", [0, 8.0, -10.6], "cabeza")  # lo lleva en el hocico
+        for k, z in enumerate((-1.5, 1.0, 3.2)):
+            c.part("cuerpo", [-0.5, 8.5, z], [1, 1.4 - k * 0.2, 1.4], degradado(acento, brillo))  # púas del lomo
+        testa, rabo, k_testa, k_rabo, k_ala = [0, 14.5, -4.2], [0, 5.6, 5], 1.15, 1.35, 1.25
+        hombro = {-1: [-3.5, 7.8, 1.0], 1: [3.5, 7.8, 1.0]}
+        padre_testa = "cabeza"
+    else:
+        # ADULTO: lomo largo, cuello, cabeza con hocico largo y cuernos, patas fuertes con garras, púas, cola larga y alas grandes
+        c.bone("cuerpo", [0, 7, 2], "flota")
+        c.part("cuerpo", [-4.5, 3.5, -4], [9, 7.5, 12], torso)
+        c.bone("cuello", [0, 10, -3.5], "cuerpo")
+        c.part("cuello", [-2.5, 9, -7], [5, 7, 4.5], piel)
+        c.bone("cabeza", [0, 15.5, -5.5], "cuello")
+        c.part("cabeza", [-4, 13.5, -11.5], [8, 6, 7.5], cabeza)
+        c.part("cabeza", [-2.5, 13.5, -15], [5, 3.5, 3.5], hocico)
+        for s, lado in lados:
+            c.bone(f"ojo_{lado}", [2.4 * s, 17.5, -11.55], "cabeza")
+            c.plane(f"ojo_{lado}", [2.4 * s - 1, 16.9, -11.56], 2, 2, ojo)
+            # cuernos hacia atrás
+            c.part("cabeza", [3.0 * s - 0.75, 18.8, -7.5], [1.5, 1.5, 4.5], degradado(mix(oscuro, acento, 0.4), brillo), rotation=[28, 0, 0],
+                   pivot=[3.0 * s, 19.5, -7.5])
+            c.bone(f"brazo_{lado}", [4.2 * s, 6.5, -2], "cuerpo")
+            c.part(f"brazo_{lado}", [(3.6 if s > 0 else -6.1), 1.5, -3.6], [2.5, 5.5, 3], patita)
+            c.part(f"brazo_{lado}", [(3.3 if s > 0 else -6.3), 0.0, -4.8], [3, 1.5, 4.2], garra)
+            c.bone(f"pie_{lado}", [4.2 * s, 7, 5.5], "cuerpo")
+            c.part(f"pie_{lado}", [(3.2 if s > 0 else -6.4), 1.5, 3.8], [3.2, 6, 4], patita)
+            c.part(f"pie_{lado}", [(3.1 if s > 0 else -6.6), 0.0, 2.6], [3.5, 1.5, 5], garra)
+        c.bone("objeto", [0, 13.4, -17.2], "cabeza")  # lo lleva en el hocico
+        for k, (y, z, a) in enumerate(((16.0, -6.6, 1.3), (11.0, -2.5, 1.8), (11.0, 0.5, 2.2), (11.0, 3.6, 1.9), (11.0, 6.4, 1.4))):
+            c.part("cuello" if k == 0 else "cuerpo", [-0.6, y, z], [1.2, a, 1.6], degradado(acento, brillo))  # púas
+        testa, rabo, k_testa, k_rabo, k_ala = [0, 19.5, -7.8], [0, 7.2, 11.5], 1.3, 1.6, 1.0
+        hombro = {-1: [-4.5, 10.8, 0.5], 1: [4.5, 10.8, 0.5]}
+        padre_testa = "cabeza"
+    base = {"cresta": [0, 9.5, 0], "cresta2": [0, 9.5, 0], "halo": [0, 9.5, 0], "cola": [0, 5, 3.5], "cola2": [0, 5, 3.5],
+            "ala_r": [-4, 6.5, 1.5], "ala_l": [4, 6.5, 1.5]}
+    aqui = {"cresta": (testa, k_testa), "cresta2": (testa, k_testa), "halo": (testa, k_testa), "cola": (rabo, k_rabo),
+            "cola2": (rabo, k_rabo), "ala_r": (hombro[-1], k_ala), "ala_l": (hombro[1], k_ala)}
+
+    def lleva(hueso, p):
+        """Un punto dibujado con las medidas del bebé, puesto donde va en esta edad."""
+        a, (b, k) = base[hueso], aqui[hueso]
+        return [round(b[i] + (p[i] - a[i]) * k, 3) for i in range(3)]
+
+    c.bone("cresta", lleva("cresta", [0, 9.5, 0]), padre_testa)
+    c.bone("cresta2", lleva("cresta2", [0, 11.5, 0]), "cresta")
+    c.bone("cola", lleva("cola", [0, 5, 3.5]), "cuerpo")
+    c.bone("cola2", lleva("cola2", [0, 5.5, 6]), "cola")
+    c.bone("ala_r", lleva("ala_r", [-4, 7.5, 1.5]), "cuerpo")
+    c.bone("ala_l", lleva("ala_l", [4, 7.5, 1.5]), "cuerpo")
+    c.bone("halo", lleva("halo", [0, 13.5, 0]), padre_testa)
+    # las alas grandes del adulto (en las otras edades el hueso está, pero vacío: así las animaciones sirven para todos)
+    c.bone("vuelo_r", [-4.5, 11, 1.5] if mayor else [-4, 7.5, 1.5], "cuerpo")
+    c.bone("vuelo_l", [4.5, 11, 1.5] if mayor else [4, 7.5, 1.5], "cuerpo")
+    if mayor:
+        dedo = mix(oscuro, acento, 0.35)
+
+        def membrana(face, x, y, w, h):
+            # la tela del ala: más clara hacia la punta, con sus «dedos» y el borde de abajo recortado
+            if face in ("front", "back"):
+                if x % 3 == 0:
+                    return dedo + (254,)
+                return mix(acento, brillo, min(1.0, y / max(1, h - 1) * 0.9)) + (254,)
+            return dedo + (254,)
+
+        for s_, lado in lados:
+            v = f"vuelo_{lado}"
+            # el brazo del ala y tres paños que se van haciendo más cortos; todo un poco echado hacia atrás y hacia arriba
+            def x0(desde, ancho):
+                return desde if s_ > 0 else -(desde + ancho)
+            c.part(v, [x0(4.5, 15), 11.2, 1.0], [15, 1.3, 1.3], degradado(dedo, acento))
+            c.part(v, [x0(4.5, 6), 5.0, 1.4], [6, 6.4, 0.5], membrana)
+            c.part(v, [x0(10.5, 5), 3.6, 1.4], [5, 7.8, 0.5], membrana)
+            c.part(v, [x0(15.5, 4), 6.2, 1.4], [4, 5.2, 0.5], membrana)
+            c.part(v, [x0(19.0, 1.2), 10.6, 0.7], [1.2, 2.4, 1.2], degradado(acento, brillo))  # la garra de la punta
+        # la cola arranca con un tramo de su piel (los adornos de su elemento van en la punta)
+        c.part("cola", [-1.6, 5.6, 7.5], [3.2, 3.2, 4.5], piel)
+
+    class _Adornos:
+        """Hace de «c» para el dibujo de los adornos: mismas medidas del bebé, y aquí se acomodan a la edad."""
+
+        def part(self, hueso, origin, size, paint, rotation=None, pivot=None):
+            if mayor and hueso.startswith("ala_"):
+                return None  # el adulto lleva sus alas grandes (vuelo_r / vuelo_l)
+            k = aqui[hueso][1]
+            o = lleva(hueso, origin)
+            sz = [round(v * k, 3) for v in size]
+            return cuerpo_real.part(hueso, o, sz, paint, rotation=rotation, pivot=None if pivot is None else lleva(hueso, pivot))
+
+    cuerpo_real, c = c, _Adornos()
 
     if elemento == "fuego":
         rojo, naranja, amarillo, claro = (255, 96, 24), (255, 150, 30), (255, 208, 70), (255, 246, 180)
@@ -266,6 +416,7 @@ def modelo(elemento, forma):
                 c.part("halo", [x0, 17.6, z0], [w0, 0.5, d0], estrella)  # un segundo halo, más grande
         elif elemento == "sombra":
             c.part("cresta", [-0.75, 9.5, -0.75], [1.5, 2.5, 1.5], liso(mix(oscuro, acento, 0.35), brillo))  # tercer cuerno
+    c = cuerpo_real
     nombre = f"spiritling_{elemento}_{forma}"
     geo = os.path.join(A, "geo", nombre + ".geo.json")
     c.build(geo, os.path.join(A, "textures", "entity", nombre + ".png"))
@@ -274,7 +425,7 @@ def modelo(elemento, forma):
     with open(geo) as f:
         g = json.load(f)
     fuerza = 0.6 if elemento in ("fuego", "luz") else 0.3 if elemento == "sombra" else 0.4
-    g["minecraft:geometry"][0]["axelis_luz"] = [{"bone": b, "fuerza": fuerza} for b in ("cresta", "cresta2", "cola2", "halo", "ala_r", "ala_l")]
+    g["minecraft:geometry"][0]["axelis_luz"] = [{"bone": b, "fuerza": fuerza} for b in ("cresta", "cresta2", "cola2", "halo", "ala_r", "ala_l", "vuelo_r", "vuelo_l")]
     with open(geo, "w") as f:
         json.dump(g, f)
 
@@ -293,6 +444,8 @@ def animaciones():
     a.rot("pie_r", cyc([[10, 0, 0], [-6, 0, 0]], L)).rot("pie_l", cyc([[-6, 0, 0], [10, 0, 0]], L))
     a.rot("ala_r", cyc([[0, 20, 0], [0, -25, 0]], 0.5)).rot("ala_l", cyc([[0, -20, 0], [0, 25, 0]], 0.5))
     a.rot("halo", {0: [0, 0, 0], L: [0, 360, 0]})
+    a.rot("vuelo_r", cyc([[0, 8, 22], [0, -4, -26]], L / 2)).rot("vuelo_l", cyc([[0, -8, -22], [0, 4, 26]], L / 2))
+    a.rot("cuello", cyc([[3, 0, 0], [-3, 0, 0]], L)).rot("cabeza", cyc([[0, -9, 0], [2, 0, 0], [0, 9, 0], [2, 0, 0]], L * 2))
     for lado in ("r", "l"):
         a.scale(f"ojo_{lado}", {0: [1, 1, 1], 2.5: [1, 1, 1], 2.58: ([1, 0.1, 1], S), 2.7: ([1, 1, 1], S), L: [1, 1, 1]})
     an.append(a)
@@ -306,6 +459,8 @@ def animaciones():
     a.rot("pie_r", cyc([[35, 0, 0], [20, 0, 0]], L)).rot("pie_l", cyc([[20, 0, 0], [35, 0, 0]], L))
     a.rot("cresta", [-18, 0, 0]).rot("cresta2", cyc([[-10, 0, -6], [-10, 0, 6]], L))
     a.rot("ala_r", cyc([[0, 30, 0], [0, -35, 0]], 0.25)).rot("ala_l", cyc([[0, -30, 0], [0, 35, 0]], 0.25))
+    a.rot("vuelo_r", cyc([[0, 14, 30], [0, 0, -34]], L / 2)).rot("vuelo_l", cyc([[0, -14, -30], [0, 0, 34]], L / 2))
+    a.rot("cuello", [-10, 0, 0]).rot("cabeza", [-6, 0, 0])
     an.append(a)
     a = Anim("run", L, True)
     a.bones = {k: dict(v) for k, v in an[-1].bones.items()}
@@ -328,6 +483,9 @@ def animaciones():
     a.rot("brazo_l", {0: [0, 0, 0], 0.35: ([40, 0, -20], S), 0.55: ([0, 0, -140], "easeOutBack"), 1.0: ([0, 0, -140], S), L: [0, 0, 0]})
     a.scale("cresta", {0: [1, 1, 1], 0.35: ([0.8, 0.7, 0.8], S), 0.55: ([1.5, 1.8, 1.5], "easeOutBack"), 1.0: ([1.2, 1.3, 1.2], S), L: [1, 1, 1]})
     a.rot("cola", {0: [0, 0, 0], 0.55: ([-35, 0, 0], "easeOutBack"), L: [0, 0, 0]})
+    a.rot("vuelo_r", {0: [0, 0, 0], 0.35: ([0, 30, -20], S), 0.55: ([0, -10, 40], "easeOutBack"), 1.0: ([0, -10, 40], S), L: [0, 0, 0]})
+    a.rot("vuelo_l", {0: [0, 0, 0], 0.35: ([0, -30, 20], S), 0.55: ([0, 10, -40], "easeOutBack"), 1.0: ([0, 10, -40], S), L: [0, 0, 0]})
+    a.rot("cuello", {0: [0, 0, 0], 0.35: ([20, 0, 0], S), 0.55: ([-25, 0, 0], "easeOutBack"), 1.0: ([-25, 0, 0], S), L: [0, 0, 0]})
     an.append(a)
     # saludar con un bracito
     L = 1.4
@@ -345,6 +503,7 @@ def animaciones():
         a.scale(f"ojo_{lado}", [1, 0.12, 1])
     a.rot("cresta", [14, 0, 8]).rot("cola", [0, 30, 0])
     a.rot("ala_r", [0, 60, 0]).rot("ala_l", [0, -60, 0])
+    a.rot("vuelo_r", [0, 55, -30]).rot("vuelo_l", [0, -55, 30]).rot("cuello", [25, 0, 0]).rot("cabeza", [18, 0, 10])
     an.append(a)
     # nacer: sale de la nada girando, crece de más y se acomoda
     L = 1.6
@@ -370,6 +529,8 @@ def animaciones():
     a.rot("pie_r", cyc([[25, 0, 0], [-10, 0, 0]], L)).rot("pie_l", cyc([[-10, 0, 0], [25, 0, 0]], L))
     a.rot("cresta", cyc([[0, 0, 10], [0, 0, -10]], L)).rot("cola", cyc([[0, -25, 0], [0, 25, 0]], L / 2))
     a.rot("ala_r", cyc([[0, 30, 0], [0, -35, 0]], 0.25)).rot("ala_l", cyc([[0, -30, 0], [0, 35, 0]], 0.25))
+    a.rot("vuelo_r", cyc([[0, 0, 30], [0, 0, -20]], L / 2)).rot("vuelo_l", cyc([[0, 0, -30], [0, 0, 20]], L / 2))
+    a.rot("cabeza", cyc([[0, 0, 12], [0, 0, -12]], L))
     an.append(a)
     # asustado: encogido, tiembla y se tapa los ojos con las manitas
     L = 0.3
@@ -379,6 +540,7 @@ def animaciones():
     a.rot("brazo_r", [-80, -35, 0]).rot("brazo_l", [-80, 35, 0])
     a.rot("cresta", cyc([[20, 0, 6], [20, 0, -6]], L, ease="linear")).rot("cola", [35, 0, 0])
     a.rot("ala_r", [0, 60, 0]).rot("ala_l", [0, -60, 0])
+    a.rot("vuelo_r", [0, 60, -35]).rot("vuelo_l", [0, -60, 35]).rot("cuello", [30, 0, 0]).rot("cabeza", [25, 0, 0])
     an.append(a)
     # sentado (en la cabeza de su dueño): tranquilo, patitas colgando que se columpian
     L = 2.4
