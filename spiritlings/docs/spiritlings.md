@@ -5,26 +5,34 @@ Usa Axelis Core 2.0.1 (va dentro del jar). Versiones: 1.20.1 y 26.3.
 
 ## Cómo se juega
 
-1. **Semilla de espíritu** (receta: semillas de trigo al centro, fragmento de amatista arriba y abajo, polvo de piedra luminosa a los
-   lados). Se usa sobre un bloque y **el lugar decide quién nace**:
+1. **Se cultivan en una maceta.** Haz una **maceta de espíritu** (maceta al centro, amatista arriba a los lados, ladrillo abajo) y una
+   **semilla de espíritu** (semillas de trigo al centro, amatista arriba y abajo, polvo de piedra luminosa a los lados). Planta la
+   semilla en la maceta y **riégala tres veces con lo suyo**; cada riego la hace crecer una etapa (brote → capullo chico → capullo
+   grande → abre los ojos). Cuando tiene sed le sale encima un globito con el dibujo de lo que pide. **Lo primero que le des decide
+   quién nace**:
 
-   | Elemento | Nace en | Nombre | Te ayuda con | Truco (tecla V) |
+   | Riégala con | Nace | Elemento | Te ayuda con | Truco (tecla V) |
    |---|---|---|---|---|
-   | Fuego | fogata, magma, horno | Brasa | alumbra (evolucionado: el fuego no te quema) | **Llamarada**: quema a los enemigos y cocina la comida tirada |
-   | Agua | agua, hielo, prismarina | Gota | respiras bajo el agua (evo: nadas rápido) | **Marea**: te cura y hace crecer los cultivos |
-   | Tierra | pasto, tierra, hojas, musgo | Brote | picas más rápido (evo: mucho más) | **Raíces**: atrae objetos y experiencia, enreda enemigos |
-   | Aire | lana, nieve o muy alto (Y 150+) | Soplo | no hay daño de caída: te atrapa con un soplo y bajas flotando (agachado caes normal, igual sin daño; evo: saltas más) | **Ráfaga**: te lanza hacia donde miras |
-   | Luz | piedra luminosa, linterna, antorcha | Lucero | ves en la oscuridad (evo: delata monstruos) | **Destello**: delata, debilita y quema no muertos |
+   | lava (o magma, carbón, polvo de blaze) | Brasa | Fuego | alumbra (joven: el fuego no te quema) | **Llamarada**: quema a los enemigos y cocina la comida tirada |
+   | agua (o prismarina, algas; la lluvia también la riega) | Gota | Agua | respiras bajo el agua (joven: nadas rápido) | **Marea**: te cura y hace crecer los cultivos |
+   | polvo de hueso (o musgo, un retoño) | Brote | Tierra | picas más rápido (joven: mucho más) | **Raíces**: atrae objetos y experiencia, enreda enemigos |
+   | nieve o hielo (o una pluma) | Soplo | Aire | te atrapa al caer y bajas flotando, sin daño de caída (agachado caes normal; joven: saltas más) | **Ráfaga**: te lanza hacia donde miras |
+   | polvo de piedra luminosa (o bayas brillantes, girasol) | Lucero | Luz | ves en la oscuridad (joven: delata monstruos) | **Destello**: delata, debilita y quema no muertos |
 
-   Hay un **sexto, secreto**: Umbra (sombra), que nace sobre obsidiana, sculk o arena de almas. No sale en la ayuda de la semilla
-   ni en la ventana (ahí es "? ? ?" hasta descubrirlo). Agachado eres invisible; su truco **Velo** te vuelve invisible y veloz y
-   hace que los monstruos te pierdan.
+   Hay un **sexto, secreto**: Umbra (sombra), que nace si la riegas con lo más oscuro (perla de ender, obsidiana, sculk o arena de
+   almas). No sale en la ayuda de la semilla ni en la ventana (ahí es "? ? ?" hasta descubrirlo). Agachado eres invisible; su truco
+   **Velo** te vuelve invisible y veloz y hace que los monstruos te pierdan.
+
+   Cada etapa tarda 40 segundos en crecer después de regarla (opción `segundos_por_etapa_en_maceta`). Cuando ya abrió los ojos, un
+   clic y **nace y se va contigo**; la maceta queda vacía para otra semilla. Si rompes la maceta con algo creciendo, la semilla no
+   se pierde.
 
 2. Cada jugador puede tener **uno de cada elemento** y lo acompaña uno a la vez. No se puede lastimar ni perder: vive con el jugador.
 3. **Lazo**: sube con el tiempo juntos, al matar criaturas, con caricias (agachado + clic derecho), con el truco y con **golosinas**
-   (azúcar + bayas dulces + trigo = 2). Niveles del 1 al 20; **en el 10 evoluciona** (más grande, con alas, ayuda mejor y su truco
-   vuelve en 20 s en vez de 30) y **en el 20 llega a su forma final** (corona de gemas que gira, doble par de alas, una ayuda más,
-   truco un tercio más fuerte y cada 15 s).
+   (azúcar + bayas dulces + trigo = 2). Niveles del 1 al 20, y **tres edades que se notan**: **bebé** (una bolita con ojotes que cabe en tu hombro), **joven** en el
+   nivel 10 (ya tiene cuerpo, cabeza con hocico, cuatro patas, alitas y púas; ayuda mejor y su truco vuelve en 20 s) y **adulto** en
+   el nivel 20 (un dragoncito de su elemento: cuello, cuernos, garras, alas grandes, cola larga y su corona de gemas; una ayuda
+   más, truco un tercio más fuerte y cada 15 s). Al crecer abre las alas y ruge.
 4. Teclas (se cambian en los controles): **V** truco, **B** ventana de tus espiritines, **H** llamarlo o guardarlo.
 5. **Farol de espíritus** (linterna al centro, amatista arriba y a los lados, losa de piedra lisa abajo): es su hogar. Los que no te
    acompañan salen a dar vueltas a su alrededor cuando andas cerca; de noche duermen pegados a su luz; ahí su lazo sigue creciendo
@@ -53,7 +61,7 @@ Usa Axelis Core 2.0.1 (va dentro del jar). Versiones: 1.20.1 y 26.3.
   descansan).
 - Logros: `herramientas/logros.py` los genera (condición "imposible") y `Espiritus.logro` los da con el comando del juego.
 - Tomas de video: `client/VideoEspiritus` (flujo "Grabar tomas", escenario `spiritlings_video`, solo 1.20.1).
-- Comandos de prueba (operador): `/spiritlings dar <elemento>`, `lazo <n>`, `truco`, `llamar`, `sembrar`, `tocar`, `hogar`,
+- Comandos de prueba (operador): `/spiritlings dar <elemento>`, `lazo <n>`, `truco`, `llamar`, `maceta poner|crecer|estado <elemento> <etapa> <sed>`, `tocar`, `hogar`,
   `galeria [quitar]`, `limpiar`, `ver`.
 - Sonidos: la campana y las confirmaciones son grabaciones libres (Kenney, CC0); lo demás son sonidos del propio juego.
 
@@ -71,3 +79,6 @@ Usa Axelis Core 2.0.1 (va dentro del jar). Versiones: 1.20.1 y 26.3.
   propia, cargar objetos, farol, logros, opciones, tomas de video).
 - 11-dic-2026 (mediodía): Soplo te atrapa al caer (un soplo te frena y bajas flotando; agachado caes normal), el compañero no
   estorba para poner bloques, pruebas con clics de verdad y toma E-15 (la caída desde la torre).
+- 12-dic-2026: **maceta de espíritu** (se planta la semilla y se cultiva regándola con lo suyo; ya no se usa la semilla sobre
+  bloques) y **tres edades muy distintas** (bebé, joven y adulto con alas grandes), con animación de «creció». El bebé es el único
+  que se sube a la cabeza; el adulto vuela a un lado y un poco atrás.

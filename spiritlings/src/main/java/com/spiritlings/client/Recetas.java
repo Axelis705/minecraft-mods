@@ -24,6 +24,7 @@ final class Recetas {
 
     /** nombre de la foto, y las 9 casillas de la cuadrícula (de izquierda a derecha y de arriba abajo; "" = vacía). */
     private static final String[][] TODAS = {
+            {"0_maceta_de_espiritu", "minecraft:amethyst_shard", "", "minecraft:amethyst_shard", "", "minecraft:flower_pot", "", "", "minecraft:brick", ""},
             {"1_semilla_de_espiritu", "", "minecraft:amethyst_shard", "", "minecraft:glowstone_dust", "minecraft:wheat_seeds", "minecraft:glowstone_dust",
                     "", "minecraft:amethyst_shard", ""},
             {"2_golosina", "minecraft:sugar", "minecraft:sweet_berries", "minecraft:wheat", "", "", "", "", "", ""},
