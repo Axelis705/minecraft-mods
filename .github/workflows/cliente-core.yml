@@ -266,7 +266,8 @@ jobs:
           printf 'earlyWindowControl = false\n' > "$J/config/fml.toml"
           printf 'onboardAccessibility:false\ntutorialStep:none\npauseOnLostFocus:false\nrenderDistance:6\nsimulationDistance:5\nguiScale:3\nrenderClouds:"false"\nsoundCategory_master:0.0\nskipMultiplayerWarning:true\njoinedFirstServer:true\nnarrator:0\nmaxFps:60\n' > "$J/options.txt"
           portablemc --main-dir "$HOME/pmc" start --dry forge::${{ matrix.mc }}-$forge > instalar.log 2>&1 || { tail -30 instalar.log; echo "::error title=Publicados ${{ matrix.mod }} ${{ matrix.mc }}::no se pudo instalar el juego con Forge"; exit 1; }
-          timeout 2400 xvfb-run -a -s "-screen 0 1920x1080x24" portablemc --main-dir "$HOME/pmc" start forge::${{ matrix.mc }}-$forge --mc-dir "$J" -u Dev --join-world prueba --resolution 1280x720 --jvm-arg=-Daxcore.autotest=$esc,-Xmx3G > cliente.log 2>&1
+          # (la lista de pruebas lleva comas y portablemc parte --jvm-arg por comas: se le pasa a Java por la variable de siempre)
+          JAVA_TOOL_OPTIONS="-Daxcore.autotest=$esc" timeout 2400 xvfb-run -a -s "-screen 0 1920x1080x24" portablemc --main-dir "$HOME/pmc" start forge::${{ matrix.mc }}-$forge --mc-dir "$J" -u Dev --join-world prueba --resolution 1280x720 --jvm-arg=-Xmx3G > cliente.log 2>&1
           echo "salida del juego: $?"
           echo "----- AUTOTEST -----"
           grep -aE "AXCORE_" "$J/logs/latest.log" | sed 's/^.*AXCORE_/AXCORE_/' | head -200
