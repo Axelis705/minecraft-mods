@@ -13,6 +13,8 @@ curl -sSfL --retry 4 -o installer.jar "$url" || { echo "::error title=Servidor r
 java -jar installer.jar --installServer . > install.log 2>&1 || { tail -40 install.log; echo "::error title=Servidor real $mc::falló el instalador"; exit 1; }
 echo "eula=true" > eula.txt
 printf 'online-mode=false\nlevel-type=minecraft\\:flat\nspawn-protection=0\nmax-tick-time=-1\npause-when-empty-seconds=0\n' > server.properties
+# renglones de más para server.properties (por ejemplo sin aldeas ni criaturas, para sacar de aquí el mundo de una prueba con fotos)
+[ -n "${SERVER_PROPS_EXTRA:-}" ] && printf '%b' "$SERVER_PROPS_EXTRA" >> server.properties
 mkdir -p mods; for j in "${jars[@]}"; do cp "$j" mods/; done
 echo "mods/:"; ls -la mods
 if [ -f run.sh ]; then

@@ -21,6 +21,9 @@ on:
       sufijo:
         description: 'Se agrega al nombre de la rama de fotos (por ejemplo -axelis), para no pisar las fotos de la prueba completa'
         default: ''
+      publicados:
+        description: 'Probar en su lugar los jars YA PUBLICADOS (rama "publicados") junto a Spiritlings, con servidor y juego de verdad (si/no)'
+        default: 'no'
 
 jobs:
   preparar:
@@ -43,6 +46,7 @@ jobs:
 
   cliente:
     needs: preparar
+    if: github.event.inputs.publicados != 'si'
     runs-on: ubuntu-latest
     timeout-minutes: 85
     permissions:
@@ -190,3 +194,107 @@ jobs:
           l=$(grep -o "AXCORE_AUTOTEST_FIN.*" $P/run/logs/latest.log | tail -1)
           echo "$l"
           echo "$l" | grep -q "fallos=0" || { grep "AXCORE_AUTOTEST FALLO" $P/run/logs/latest.log | head -10; echo "::error title=Prueba con cliente ${{ matrix.mc }}::$l"; exit 1; }
+
+
+  # Lo que le pasa a un jugador que ya tiene un mod publicado (trae un Core viejo adentro) y además instala uno nuevo (trae un Core
+  # más nuevo): Forge carga solo el Core más nuevo. Aquí se prueba con los jars publicados TAL CUAL (rama "publicados", carpeta
+  # <versión>/) en un servidor Forge de verdad y en un juego de verdad (instalado con portablemc, como lo instala un jugador), cada
+  # mod con su propia prueba de fotos; una vez junto a Spiritlings (Core nuevo) y otra solo (su Core de siempre), para comparar.
+  # Uso: gh workflow run cliente-core.yml --ref core-2.0 -f publicados=si
+  publicados:
+    if: github.event.inputs.publicados == 'si'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        mod: [pesca_coleccion, axelis_cocktails, navidad]
+        mc: ['1.20.1', '26.3']
+        con: [spiritlings, solo]
+        exclude:
+          - { mod: navidad, mc: '26.3' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.mc == '1.20.1' && '17' || '25' }}
+      - name: Paquetes
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils
+          pip install --break-system-packages -q portablemc || pip install -q portablemc
+      - name: Los jars (el publicado y, si toca, Spiritlings)
+        run: |
+          mkdir -p jars pub
+          git fetch -q --depth 1 origin publicados
+          git archive FETCH_HEAD "${{ matrix.mc }}" | tar -x -C pub
+          cp pub/${{ matrix.mc }}/${{ matrix.mod }}-*.jar jars/
+          if [ "${{ matrix.con }}" = "spiritlings" ]; then
+            git fetch -q --depth 1 origin "jar-spiritlings-${{ matrix.mc }}-core2"
+            d=$(mktemp -d); git archive FETCH_HEAD | tar -x -C "$d"; cat "$d/LEEME.txt"; cp "$d"/*.jar jars/
+          fi
+          ls -la jars
+          for j in jars/*.jar; do echo "$j trae: $(unzip -l "$j" | grep -o 'jarjar/axelis_core[^ ]*')"; done
+          # los comandos de preparación del mod (sin la línea que exige que sea el único mod que usa el Core)
+          grep -v 'usuarios=\[' ${{ matrix.mod }}/ci_commands.txt > comandos.txt
+          cat comandos.txt
+      - name: Servidor Forge de verdad (y de aquí sale el mundo de la prueba con fotos)
+        id: servidor
+        continue-on-error: true
+        env:
+          SERVER_PROPS_EXTRA: 'generate-structures=false\nspawn-monsters=false\nspawn-animals=false\nspawn-npcs=false\n'
+        run: |
+          forge=${{ matrix.mc == '1.20.1' && '47.4.10' || '66.1.5' }}
+          bash tools/real_server.sh ${{ matrix.mc }} $forge srv comandos.txt jars/*.jar
+      - name: Juego de verdad con la prueba de fotos del mod
+        id: juego
+        continue-on-error: true
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set +e
+          forge=${{ matrix.mc == '1.20.1' && '47.4.10' || '66.1.5' }}
+          esc=${{ matrix.mod }}
+          [ "$esc" = "navidad" ] && esc="navidad,navidad_gran"
+          J="$HOME/juego"
+          mkdir -p "$J/mods" "$J/config" "$J/saves"
+          cp jars/*.jar "$J/mods/"
+          cp -r srv/world "$J/saves/prueba"; rm -f "$J/saves/prueba/session.lock"
+          printf 'earlyWindowControl = false\n' > "$J/config/fml.toml"
+          printf 'onboardAccessibility:false\ntutorialStep:none\npauseOnLostFocus:false\nrenderDistance:6\nsimulationDistance:5\nguiScale:3\nrenderClouds:"false"\nsoundCategory_master:0.0\nskipMultiplayerWarning:true\njoinedFirstServer:true\nnarrator:0\nmaxFps:60\n' > "$J/options.txt"
+          portablemc --main-dir "$HOME/pmc" start --dry forge::${{ matrix.mc }}-$forge > instalar.log 2>&1 || { tail -30 instalar.log; echo "::error title=Publicados ${{ matrix.mod }} ${{ matrix.mc }}::no se pudo instalar el juego con Forge"; exit 1; }
+          timeout 2400 xvfb-run -a -s "-screen 0 1920x1080x24" portablemc --main-dir "$HOME/pmc" start forge::${{ matrix.mc }}-$forge --mc-dir "$J" -u Dev --join-world prueba --resolution 1280x720 --jvm-arg=-Daxcore.autotest=$esc,-Xmx3G > cliente.log 2>&1
+          echo "salida del juego: $?"
+          echo "----- AUTOTEST -----"
+          grep -aE "AXCORE_" "$J/logs/latest.log" | sed 's/^.*AXCORE_/AXCORE_/' | head -200
+          echo "----- errores -----"
+          grep -anE "Exception|/ERROR\]|/FATAL\]|NoSuchMethod|NoSuchField|NoClassDef|AbstractMethod|IncompatibleClass" "$J/logs/latest.log" | grep -viE "realms|telemetry|OpenAL|sound|narrator|authlib|Failed to fetch|profile" | head -40
+          ls -la "$J/screenshots" 2>/dev/null | head -60
+          grep -aq "AXCORE_AUTOTEST_FIN" "$J/logs/latest.log" || { echo "::error title=Publicados ${{ matrix.mod }} ${{ matrix.mc }} (${{ matrix.con }})::el juego no llegó al final de la prueba"; tail -60 cliente.log; exit 1; }
+          l=$(grep -ao "AXCORE_AUTOTEST_FIN.*" "$J/logs/latest.log" | tail -1); echo "$l"
+          echo "$l" | grep -q "fallos=0" || { grep -a "AXCORE_AUTOTEST FALLO" "$J/logs/latest.log" | head -20; echo "::error title=Publicados ${{ matrix.mod }} ${{ matrix.mc }} (${{ matrix.con }})::$l"; exit 1; }
+      - name: Subir fotos y registros a su rama (pub-<mod>-<versión>-<con>)
+        if: always()
+        run: |
+          d=$(mktemp -d)
+          cp "$HOME/juego/screenshots"/*.png "$d"/ 2>/dev/null || true
+          cp "$HOME/juego/logs/latest.log" "$d"/ 2>/dev/null || true
+          cp "$HOME/juego/crash-reports"/*.txt "$d"/ 2>/dev/null || true
+          cp srv/server_out.log "$d/servidor.log" 2>/dev/null || true
+          tail -400 cliente.log > "$d/cliente_tail.log" 2>/dev/null || true
+          tail -60 instalar.log > "$d/instalar_tail.log" 2>/dev/null || true
+          cd "$d"
+          echo "${{ github.sha }} ${{ matrix.mod }} ${{ matrix.mc }} ${{ matrix.con }} servidor=${{ steps.servidor.outcome }} juego=${{ steps.juego.outcome }}" > LEEME.txt
+          b="pub-${{ matrix.mod }}-${{ matrix.mc }}-${{ matrix.con }}"
+          git init -q -b "$b"
+          git config user.name ci; git config user.email ci@example.com
+          git add -A; git commit -qm "publicados ${{ github.sha }}"
+          git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" "$b"
+          cat LEEME.txt; ls -la | head -40
+      - name: Resultado
+        run: |
+          echo "servidor=${{ steps.servidor.outcome }} juego=${{ steps.juego.outcome }}"
+          [ "${{ steps.servidor.outcome }}" = "success" ] && [ "${{ steps.juego.outcome }}" = "success" ]
