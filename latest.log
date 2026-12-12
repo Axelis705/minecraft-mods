@@ -1,0 +1,190 @@
+[04:31:01] [main/INFO]: ModLauncher running: args [--launchTarget, forge_client, --username, Dev, --version, forge-26.3-66.1.5, --gameDir, /home/runner/juego, --assetsDir, /home/runner/pmc/assets, --assetIndex, 34, --uuid, 380df991f603344ca090369bad2a924a, --accessToken, **********, --clientId, , --xuid, , --versionType, release, --width, 1280, --height, 720, --quickPlaySingleplayer, prueba]
+[04:31:01] [main/INFO]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS
+[04:31:01] [main/INFO]: ModLauncher 10.2.6 starting: java version 25.0.5.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
+[04:31:01] [main/WARN]: Configuration file /home/runner/juego/config/fml.toml is not correct. Correcting
+[04:31:01] [main/INFO]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[04:31:01] [main/INFO]: Incorrect key [versionCheck] was corrected from null to true
+[04:31:01] [main/INFO]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[04:31:01] [main/INFO]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[04:31:01] [main/INFO]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[04:31:01] [main/INFO]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[04:31:01] [main/INFO]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[04:31:01] [main/INFO]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[04:31:01] [main/INFO]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[04:31:01] [main/INFO]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[04:31:01] [main/INFO]: Incorrect key [maxThreads] was corrected from null to -1
+[04:31:01] [main/INFO]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[04:31:01] [main/INFO]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[04:31:01] [main/INFO]: ImmediateWindowProvider not loading because splash screen is disabled
+[04:31:01] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=jar:file:///home/runner/pmc/libraries/org/spongepowered/mixin/0.8.7/mixin-0.8.7.jar!/ Service=ModLauncher Env=CLIENT
+[04:31:01] [main/INFO]: Found mod file axelis_cocktails-1.0.1+26.3.jar of type MOD with provider {mods folder locator at /home/runner/juego/mods}
+[04:31:01] [main/INFO]: Found mod file forge-26.3-66.1.5-client.jar of type MOD with provider net.minecraftforge.fml.loading.moddiscovery.MinecraftLocator@1b0a7baf
+[04:31:02] [main/INFO]: Found mod file fmlcore-26.3-66.1.5.jar of type LIBRARY with provider net.minecraftforge.fml.loading.moddiscovery.ClasspathLocator@5b43e173
+[04:31:02] [main/INFO]: Found mod file javafmllanguage-26.3-66.1.5.jar of type LANGPROVIDER with provider net.minecraftforge.fml.loading.moddiscovery.ClasspathLocator@5b43e173
+[04:31:02] [main/INFO]: Found mod file mclanguage-26.3-66.1.5.jar of type LANGPROVIDER with provider net.minecraftforge.fml.loading.moddiscovery.ClasspathLocator@5b43e173
+[04:31:02] [main/INFO]: Found mod file forge-26.3-66.1.5-universal.jar of type MOD with provider net.minecraftforge.fml.loading.moddiscovery.ClasspathLocator@5b43e173
+[04:31:02] [main/INFO]: Found mod file lowcodelanguage-26.3-66.1.5.jar of type LANGPROVIDER with provider net.minecraftforge.fml.loading.moddiscovery.ClasspathLocator@5b43e173
+[04:31:02] [main/INFO]: Found 1 dependencies adding them to mods collection
+[04:31:02] [main/INFO]: Found mod file /axelis_core-1.11.1+26.3.jar of type MOD with provider net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator@867ba60
+[04:31:02] [main/INFO]: Launching target 'forge_client' with arguments [--version, forge-26.3-66.1.5, --gameDir, /home/runner/juego, --assetsDir, /home/runner/pmc/assets, --uuid, 380df991f603344ca090369bad2a924a, --username, Dev, --assetIndex, 34, --accessToken, **********, --clientId, , --xuid, , --versionType, release, --width, 1280, --height, 720, --quickPlaySingleplayer, prueba]
+[04:31:04] [Datafixer Bootstrap #0/INFO]: 307 Datafixer optimizations took 571 milliseconds
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:root
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:sound_event
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:fluid
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:particle_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:attribute
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:mob_effect
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:block
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:entity_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:context_key_set
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:enchantment_effect_component_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:data_component_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:item
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:game_event
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:debug_subscription
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:potion
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:block_entity_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:stat_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:custom_stat
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:chunk_status
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:rule_test
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:rule_block_entity_modifier
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:pos_rule_test
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:menu
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:recipe_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:recipe_serializer
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:position_source_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:command_argument_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:villager_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:villager_profession
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:point_of_interest_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:memory_module_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:sensor_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:activity
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:loot_pool_entry_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:map_decoration_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:loot_function_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:attribute_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:environment_attribute
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:loot_condition_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:context_float_provider_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:context_int_provider_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:loot_nbt_provider_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:loot_score_provider_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:float_provider_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:int_provider_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:height_provider_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:block_predicate_type
+[04:31:07] [pool-4-thread-1/INFO]: 	minecraft:worldgen/carver_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:worldgen/feature_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:worldgen/structure_placement
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:worldgen/structure_piece
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:worldgen/structure_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:worldgen/placement_modifier_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:worldgen/block_state_provider_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:worldgen/foliage_placer_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:worldgen/trunk_placer_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:worldgen/root_placer_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:worldgen/tree_decorator_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:worldgen/feature_size_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:worldgen/biome_source
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:worldgen/chunk_generator
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:worldgen/material_condition_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:worldgen/material_rule_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:worldgen/density_function_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:worldgen/structure_processor
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:worldgen/structure_pool_element
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:worldgen/pool_alias_binding
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:creative_mode_tab
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:trigger_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:number_format_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:game_rule
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:entity_sub_predicate_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:data_component_predicate_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:enchantment_level_based_value_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:enchantment_entity_effect_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:enchantment_location_based_effect_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:enchantment_value_effect_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:enchantment_provider_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:consume_effect_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:recipe_display
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:slot_display
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:recipe_book_category
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:ticket_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:incoming_rpc_methods
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:outgoing_rpc_methods
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:test_environment_definition_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:test_instance_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:spawn_condition_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:dialog_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:dialog_action_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:input_control_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:dialog_body_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:permission_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:permission_check_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:slot_source_type
+[04:31:08] [pool-4-thread-1/INFO]: 	minecraft:test_function
+[04:31:08] [Render thread/INFO]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[04:31:08] [Render thread/INFO]: Setting user: Dev
+[04:31:08] [Render thread/INFO]: Backend library: LWJGL version 3.4.3+4
+[04:31:08] [Render thread/INFO]: SDL [SYSTEM]: App name: Minecraft
+[04:31:08] [Render thread/INFO]: SDL [SYSTEM]: App version: 26.3
+[04:31:08] [Render thread/INFO]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[04:31:08] [Render thread/INFO]: SDL [SYSTEM]: SDL revision: SDL-3.4.14--128-NOTFOUND
+[04:31:08] [Download-2/ERROR]: Failed to fetch user properties
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at SECURE-BOOTSTRAP/authlib@10.0.77/com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:70)
+	at SECURE-BOOTSTRAP/authlib@10.0.77/com.mojang.authlib.services.MinecraftServicesUserApiService.fetchProperties(MinecraftServicesUserApiService.java:168)
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.lambda$new$1(Minecraft.java:416)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=ErrorResponse[path=/player/attributes, error=null, errorMessage=null, details=null]]
+	at SECURE-BOOTSTRAP/authlib@10.0.77/com.mojang.authlib.minecraft.client.MinecraftClient.buildHttpException(MinecraftClient.java:170)
+	at SECURE-BOOTSTRAP/authlib@10.0.77/com.mojang.authlib.minecraft.client.MinecraftClient.readServiceResponse(MinecraftClient.java:147)
+	at SECURE-BOOTSTRAP/authlib@10.0.77/com.mojang.authlib.minecraft.client.MinecraftClient.getWithEtag(MinecraftClient.java:81)
+	at SECURE-BOOTSTRAP/authlib@10.0.77/com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:65)
+	at SECURE-BOOTSTRAP/authlib@10.0.77/com.mojang.authlib.services.MinecraftServicesUserApiService.fetchProperties(MinecraftServicesUserApiService.java:118)
+	... 5 more
+[04:31:10] [Render thread/ERROR]: Failed to create backend OpenGL
+com.mojang.renderpearl.api.device.BackendCreationException: Failed to create window for OpenGL context: Couldn't find matching GLX visual
+	at TRANSFORMER/minecraft@26.3/com.mojang.renderpearl.backend.opengl.GlDevice.<init>(GlDevice.java:77)
+	at TRANSFORMER/minecraft@26.3/com.mojang.renderpearl.backend.opengl.GlBackend.createDevice(GlBackend.java:76)
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.<init>(Minecraft.java:491)
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:272)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96)
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79)
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84)
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104)
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151)
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110)
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17)
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133)
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53)
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19)
+[04:31:10] [Render thread/ERROR]: Failed to create backend Vulkan
+com.mojang.renderpearl.api.device.BackendCreationException: Vulkan is not supported: Installed Vulkan doesn't implement the VK_KHR_surface extension
+	at TRANSFORMER/minecraft@26.3/com.mojang.renderpearl.backend.vulkan.VulkanBackend.loadLibrary(VulkanBackend.java:69)
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.<init>(Minecraft.java:489)
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:272)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96)
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79)
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84)
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104)
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151)
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110)
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17)
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133)
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53)
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19)
