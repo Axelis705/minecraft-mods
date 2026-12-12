@@ -85,6 +85,7 @@ public final class ModClient {
         Escenario.registrar();
         //#if MC < 1.20.5
         VideoEspiritus.registrar();
+        Recetas.registrar();
         //#endif
     }
 }
