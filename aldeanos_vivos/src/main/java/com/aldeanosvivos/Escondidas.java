@@ -435,9 +435,7 @@ public final class Escondidas {
         if (buscador != null) {
             buscar(j, buscador, ahora);
         } else if (jugador != null && (ahora / 5) % 4 == 0) { // (se llama cada 5 ticks: así, una vez por segundo)
-            long queda = Math.max(0, (j.fin - ahora) / 20);
-            Plat.msg(jugador, Component.translatable(AldeanosVivos.MODID + ".escondidas.marcador", j.encontrados(), j.escondidos.size(),
-                    String.format(java.util.Locale.ROOT, "%d:%02d", queda / 60, queda % 60)).withStyle(ChatFormatting.YELLOW), true);
+            marcador(j, jugador, ahora);
         }
         if (j.encontrados() >= j.escondidos.size()) {
             terminar(j, true);
@@ -487,6 +485,13 @@ public final class Escondidas {
         }
     }
 
+    /** Abajo en la pantalla del que busca: cuántos lleva y cuánto tiempo le queda. */
+    private static void marcador(Juego j, ServerPlayer jugador, long ahora) {
+        long queda = Math.max(0, (j.fin - ahora) / 20);
+        Plat.msg(jugador, Component.translatable(AldeanosVivos.MODID + ".escondidas.marcador", j.encontrados(), j.escondidos.size(),
+                String.format(java.util.Locale.ROOT, "%d:%02d", queda / 60, queda % 60)).withStyle(ChatFormatting.YELLOW), true);
+    }
+
     /** ¡Lo encontraron! Se ríe, da un saltito y vuelve a la base. */
     static void encontrado(Juego j, Escondido e, Mob m, Mob buscador) {
         ServerLevel l = j.level;
@@ -502,6 +507,10 @@ public final class Escondidas {
         }
         l.playSound(null, m.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 0.7F, 1.8F + l.getRandom().nextFloat() * 0.2F);
         l.sendParticles(ParticleTypes.HAPPY_VILLAGER, m.getX(), m.getY() + 0.8, m.getZ(), 8, 0.3, 0.3, 0.3, 0.0);
+        ServerPlayer jugador = buscador == null ? jugador(j) : null;
+        if (jugador != null && j.encontrados() < j.escondidos.size()) {
+            marcador(j, jugador, l.getGameTime()); // (al momento, no hasta el siguiente segundo)
+        }
         if (m.onGround()) {
             m.setDeltaMovement(m.getDeltaMovement().add(0, 0.38, 0));
         }

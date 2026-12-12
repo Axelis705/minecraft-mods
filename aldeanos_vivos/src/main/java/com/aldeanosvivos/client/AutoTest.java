@@ -43,7 +43,7 @@ final class AutoTest {
     }
 
     private static final int Y = -60;
-    private static int encontradosAntes, lanzadosAntes, encontradosJugador, terminadosAntes;
+    private static int encontradosAntes, lanzadosAntes, encontradosJugador, terminadosAntes, encontradosMarca;
     private static final List<Mob> NINOS = new ArrayList<>();
     private static Mob buscador;
 
@@ -86,27 +86,40 @@ final class AutoTest {
      * ni con una casa, un árbol o pasto alto entre ella y lo que se quiere ver.
      */
     private static void libreA(Vec3 pie, double mira, double dist, double lado, double alto, String que, Entity... ver) {
-        Minecraft mc = Minecraft.getInstance();
-        for (int k = 0; k < 12; k++) {
-            double l = lado + (k % 2 == 0 ? 1 : -1) * ((k + 1) / 2) * 30;
-            double a = Math.toRadians(l);
-            double x = pie.x - Math.sin(a) * dist, z = pie.z + Math.cos(a) * dist, y = pie.y + alto;
-            Vec3 ojo = new Vec3(x, y + 1.62, z), cara = new Vec3(pie.x, pie.y + mira, pie.z);
-            BlockPos pies = BlockPos.containing(x, y + 0.2, z), cabeza = BlockPos.containing(ojo);
-            boolean libre = mc.level.getBlockState(pies).getShape(mc.level, pies).isEmpty()
-                    && mc.level.getBlockState(cabeza).getShape(mc.level, cabeza).isEmpty()
-                    && seVe(ojo, cara)
-                    && !tapado(ojo, cara, ver)
-                    && !estorba(ojo, ver)
-                    && globosSeVen(ojo, ver);
-            if (libre) {
-                Fotos.log("cámara libre a " + (int) l + "° de " + que);
-                camaraA(pie, mira, dist, l, alto);
-                return;
+        // primero, un lugar donde todo se vea bien; si no hay, uno donde al menos se vea lo importante (nunca dentro de un bloque)
+        for (int vuelta = 0; vuelta < 2; vuelta++) {
+            for (double d : new double[]{dist, dist + 0.8}) {
+                for (int k = 0; k < 12; k++) {
+                    double l = lado + (k % 2 == 0 ? 1 : -1) * ((k + 1) / 2) * 30;
+                    double a = Math.toRadians(l);
+                    double x = pie.x - Math.sin(a) * d, z = pie.z + Math.cos(a) * d, y = pie.y + alto;
+                    Vec3 ojo = new Vec3(x, y + 1.62, z), cara = new Vec3(pie.x, pie.y + mira, pie.z);
+                    if (!lugarLibre(ojo, y) || !seVe(ojo, cara)) {
+                        continue;
+                    }
+                    if (vuelta == 0 && (tapado(ojo, cara, ver) || estorba(ojo, ver) || !globosSeVen(ojo, ver))) {
+                        continue;
+                    }
+                    Fotos.log("cámara libre a " + (int) l + "° de " + que + (vuelta == 0 ? "" : " (sin revisar globos ni niños cerca)"));
+                    camaraA(pie, mira, d, l, alto);
+                    return;
+                }
             }
         }
         Fotos.log("no encontré un lado libre para " + que + ": se usa el pedido");
         camaraA(pie, mira, dist, lado, alto);
+    }
+
+    /** ¿La cámara (el jugador entero, de los pies a los ojos) cabe ahí sin estar dentro de un bloque? */
+    private static boolean lugarLibre(Vec3 ojo, double y) {
+        Minecraft mc = Minecraft.getInstance();
+        for (double h : new double[]{0.2, 1.0, 1.62}) {
+            BlockPos b = BlockPos.containing(ojo.x, y + h, ojo.z);
+            if (!mc.level.getBlockState(b).getShape(mc.level, b).isEmpty()) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** ¿Ningún bloque entre los dos puntos? */
@@ -128,7 +141,7 @@ final class AutoTest {
             if (n < 0.01) {
                 continue;
             }
-            Vec3 lado = new Vec3(-d.z / n * 0.8, 0, d.x / n * 0.8);
+            Vec3 lado = new Vec3(-d.z / n * 1.0, 0, d.x / n * 1.0);
             if (!seVe(ojo, globo.add(lado)) || !seVe(ojo, globo.subtract(lado))) {
                 return false;
             }
@@ -351,7 +364,9 @@ final class AutoTest {
             }
             check(lejos >= 2, "se escondieron lejos del que cuenta (" + lejos + ")");
         }));
-        hasta("encontrar a uno", 40000, () -> Escondidas.encontradosTotal > encontradosAntes);
+        // (el primero a veces lo encuentra antes, mientras se toma la foto de arriba: se espera al siguiente, para tomarla en el momento)
+        paso("marca", 0, () -> encontradosMarca = Escondidas.encontradosTotal);
+        hasta("encontrar a uno", 40000, () -> Escondidas.encontradosTotal > encontradosMarca);
         // el que busca y el que encontró, de lado: "¡Te encontré!" y "¡Ay, me encontraste!"
         fotoSinHud("06_te_encontre", 150, () -> {
             Entity n = mc.level.getEntity(Escondidas.ultimoEncontrado);
