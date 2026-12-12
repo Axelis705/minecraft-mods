@@ -91,10 +91,22 @@ public final class Nieve {
         if (n < 0.08F) {
             return;
         }
+        Minecraft mc = Minecraft.getInstance();
+        // la tuya, en primera persona, cae alrededor y abajo de los ojos (pegada a la cámara se veían cuadros enormes)
+        boolean yo = p == mc.player && mc.options.getCameraType().isFirstPerson();
         int cuantas = 1 + (int) (n * 4);
         for (int i = 0; i < cuantas; i++) {
-            double x = p.getX() + (l.getRandom().nextDouble() - 0.5) * 0.7, y = p.getY() + 0.9 + l.getRandom().nextDouble() * 1.0;
-            double z = p.getZ() + (l.getRandom().nextDouble() - 0.5) * 0.7;
+            double x, y, z;
+            if (yo) {
+                double ang = l.getRandom().nextDouble() * Math.PI * 2, r = 0.42 + l.getRandom().nextDouble() * 0.25;
+                x = p.getX() + Math.cos(ang) * r;
+                z = p.getZ() + Math.sin(ang) * r;
+                y = p.getY() + 0.15 + l.getRandom().nextDouble() * 0.9;
+            } else {
+                x = p.getX() + (l.getRandom().nextDouble() - 0.5) * 0.7;
+                y = p.getY() + 0.9 + l.getRandom().nextDouble() * 1.0;
+                z = p.getZ() + (l.getRandom().nextDouble() - 0.5) * 0.7;
+            }
             l.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SNOW_BLOCK.defaultBlockState()), x, y, z, 0, 0, 0);
         }
         if (empieza && n > 0.25F) {

@@ -12,6 +12,7 @@ import java.util.UUID;
 import static com.calendario.client.Fotos.check;
 import static com.calendario.client.Fotos.cmd;
 import static com.calendario.client.Fotos.foto;
+import static com.calendario.client.Fotos.fotoSinHud;
 import static com.calendario.client.Fotos.paso;
 import static com.calendario.client.Fotos.srv;
 
@@ -26,6 +27,7 @@ final class AutoTest {
         Minecraft mc = Minecraft.getInstance();
         LocalDate hoy = LocalDate.now();
         paso("preparar", 2500, () -> {
+            Fotos.reglas();
             cmd("gamerule doDaylightCycle false");
             cmd("gamerule doMobSpawning false");
             cmd("time set 6000");
@@ -42,10 +44,11 @@ final class AutoTest {
             cmd("tp @p 0.0 " + Y + " 0.2 180 8");
         });
         // (al entrar sin cumpleaños se abre la pregunta; para las primeras fotos se cierra y se pregunta otra vez más adelante)
-        foto("01_calendarios_pared", 1500, () -> Cliente.abrir(null));
-        foto("02_calendario_cerca", 900, () -> {
+        fotoSinHud("01_calendarios_pared", 1500, () -> Cliente.abrir(null));
+        // de cerca: octubre y noviembre (fila de abajo)
+        fotoSinHud("02_calendario_cerca", 900, () -> {
             Cliente.abrir(null);
-            cmd("tp @p -2.5 " + Y + " -1.6 180 25");
+            cmd("tp @p 1.0 " + Y + " -0.9 180 6");
         });
         // los cumpleaños de algunos amigos (uno hoy, uno mañana)
         paso("cumples", 600, () -> srv((l, p) -> {
@@ -59,11 +62,16 @@ final class AutoTest {
             Datos.agregarEvento(s, new com.calendario.Fechas.Evento(hoy.plusDays(3).getDayOfMonth(), hoy.plusDays(3).getMonthValue(), "Torneo de pesca"));
             Cumples.abrir(p);
         }));
+        // el ratón sobre el día del torneo: su letrerito
         foto("03_calendario", 1400, () -> {
+            if (Cliente.pantalla() instanceof PantallaCalendario pc) {
+                PantallaCalendario.raton = pc.centroDe(hoy.plusDays(3));
+            }
         });
         paso("revisar abierto", 200, () -> check(Cliente.pantalla() instanceof PantallaCalendario && Cliente.cumples.size() >= 5,
                 "el calendario se abrió con los cumpleaños (" + Cliente.cumples.size() + ")"));
         foto("04_dia_elegido", 900, () -> {
+            PantallaCalendario.raton = new int[]{-1000, -1000}; // sin letrero tapando
             if (Cliente.pantalla() instanceof PantallaCalendario pc) {
                 pc.ir(hoy.getYear(), hoy.getMonthValue(), hoy);
             }
@@ -84,7 +92,10 @@ final class AutoTest {
             }
         });
         // la pregunta del cumpleaños (como al entrar por primera vez)
-        paso("preguntar", 900, () -> srv((l, p) -> Cumples.preguntar(p)));
+        paso("preguntar", 900, () -> {
+            PantallaCalendario.raton = null;
+            srv((l, p) -> Cumples.preguntar(p));
+        });
         foto("08_pregunta", 700, () -> {
             if (Cliente.pantalla() instanceof PantallaCumple pc) {
                 pc.poner(15, 9);
@@ -112,12 +123,12 @@ final class AutoTest {
             }
             check(pastel, "llegó el pastel de regalo");
         }));
-        foto("10_gorro", 1200, () -> {
+        fotoSinHud("10_gorro", 1200, () -> {
             cmd("item replace entity @p armor.head with calendario:gorro_fiesta_rosa");
             cmd("tp @p 0.5 " + Y + " 1.5 0 10");
             mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
         });
-        foto("11_gorro_lado", 900, () -> mc.player.setYRot(60F));
+        fotoSinHud("11_gorro_lado", 900, () -> mc.player.setYRot(60F));
         paso("camara", 300, () -> mc.options.setCameraType(CameraType.FIRST_PERSON));
         Fotos.fin();
     }

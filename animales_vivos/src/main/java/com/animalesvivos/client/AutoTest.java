@@ -13,6 +13,7 @@ import net.minecraft.world.phys.AABB;
 import static com.animalesvivos.client.Fotos.check;
 import static com.animalesvivos.client.Fotos.cmd;
 import static com.animalesvivos.client.Fotos.foto;
+import static com.animalesvivos.client.Fotos.fotoSinHud;
 import static com.animalesvivos.client.Fotos.hasta;
 import static com.animalesvivos.client.Fotos.paso;
 import static com.animalesvivos.client.Fotos.srv;
@@ -26,9 +27,22 @@ final class AutoTest {
     private static int picotazos, sacudidas, saludos;
     private static final java.util.List<java.util.UUID> MASCOTAS = new java.util.ArrayList<>();
 
+    /** Gira la cámara (sin moverla) hacia una entidad. */
+    private static void mirarHacia(net.minecraft.world.entity.Entity e) {
+        Minecraft mc = Minecraft.getInstance();
+        net.minecraft.world.phys.Vec3 d = new net.minecraft.world.phys.Vec3(e.getX(), e.getY() + e.getBbHeight() * 0.6, e.getZ())
+                .subtract(mc.player.getEyePosition());
+        float yaw = (float) Math.toDegrees(Math.atan2(-d.x, d.z));
+        float pitch = (float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)));
+        mc.player.setYRot(yaw);
+        mc.player.setXRot(pitch);
+        mc.player.setYHeadRot(yaw);
+    }
+
     static void pasos() {
         Minecraft mc = Minecraft.getInstance();
         paso("preparar", 2500, () -> {
+            Fotos.reglas();
             cmd("gamerule doDaylightCycle false");
             cmd("gamerule doMobSpawning false");
             cmd("gamerule doWeatherCycle false");
@@ -49,25 +63,27 @@ final class AutoTest {
         });
         paso("caminar", 2600, () -> mc.options.keyUp.setDown(true));
         paso("parar", 1500, () -> mc.options.keyUp.setDown(false));
-        foto("01_pollitos_fila", 1200, () -> {
-            mc.player.setYRot(0F);
-            mc.player.setXRot(28F);
+        // mirando atrás, un poco de lado: la fila de pollitos detrás de ti
+        fotoSinHud("01_pollitos_fila", 1200, () -> {
+            mc.player.setYRot(28F);
+            mc.player.setXRot(30F);
         });
         paso("revisar pollitos", 300, () -> srv((l, p) -> {
             var cerca = l.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(5), m -> m.getType() == Tipos.CHICKEN && m.isBaby());
             check(cerca.size() >= 3, "los pollitos siguieron al jugador (" + cerca.size() + " cerca)");
         }));
-        // caminando, con la cámara de frente (tercera persona): se ve al jugador con la fila de pollitos detrás
-        // de espaldas a los pollitos, con la cámara de frente y desde arriba: se ve al jugador con su fila de pollitos detrás
-        foto("02_pollitos_lado", 1300, () -> {
+        // caminando, con la cámara detrás del jugador (tercera persona): la fila de pollitos va entre la cámara y el jugador
+        fotoSinHud("02_pollitos_siguen", 1700, () -> {
             mc.player.setYRot(180F);
-            mc.player.setXRot(-28F);
-            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+            mc.player.setXRot(24F);
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+            mc.options.keyUp.setDown(true);
         });
-        paso("camara normal", 300, () -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
-        paso("caminar 2", 900, () -> mc.options.keyUp.setDown(true));
-        paso("parar 2", 900, () -> mc.options.keyUp.setDown(false));
-        foto("03_pollitos_detras", 700, () -> {
+        paso("parar 2", 900, () -> {
+            mc.options.keyUp.setDown(false);
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+        });
+        fotoSinHud("03_pollitos_detras", 700, () -> {
             mc.player.setYRot(20F);
             mc.player.setXRot(35F);
         });
@@ -78,8 +94,13 @@ final class AutoTest {
             cmd("summon chicken 5.5 " + Y + " 0.5");
             srv((l, p) -> picotazos = Gallinas.picotazosTotal);
         });
-        paso("huevo", 2500, () -> cmd("summon item 8.5 " + (Y + 0.5) + " 0.5 {Item:{id:\"minecraft:egg\",Count:1b,count:1}}"));
-        foto("04_gallina_enojada", 200, () -> {
+        paso("huevo", 300, () -> cmd("summon item 8.5 " + (Y + 0.5) + " 0.5 {Item:{id:\"minecraft:egg\",Count:1b,count:1}}"));
+        // en cuanto te pica: la gallina de cerca (y en tu mano el huevo que recogiste)
+        hasta("picotazo", 9000, () -> Gallinas.picotazosTotal > picotazos);
+        foto("04_gallina_enojada", 60, () -> {
+            for (Mob g : mc.level.getEntitiesOfClass(Mob.class, mc.player.getBoundingBox().inflate(5), m -> m.getType() == Tipos.CHICKEN)) {
+                mirarHacia(g);
+            }
         });
         paso("revisar gallina", 1500, () -> srv((l, p) -> check(Gallinas.picotazosTotal > picotazos,
                 "la gallina picó al que recogió el huevo (" + (Gallinas.picotazosTotal - picotazos) + ")")));
@@ -89,15 +110,16 @@ final class AutoTest {
             cmd("fill -9 " + (Y - 1) + " -3 -7 " + (Y - 1) + " -1 stone");
             cmd("fill -9 " + Y + " -3 -7 " + Y + " -1 water");
             cmd("summon sheep -8 " + Y + " -2 {NoAI:1b,Color:0b}");
-            cmd("tp @p -5.0 " + (Y + 1) + " 1.0 135 20");
+            cmd("clear @p");
+            cmd("tp @p -5.9 " + Y + " -0.1 135 20");
             srv((l, p) -> sacudidas = Ovejas.sacudidas);
         });
-        foto("05_oveja_mojada", 1500, () -> {
+        fotoSinHud("05_oveja_mojada", 1500, () -> {
         });
         paso("secar", 300, () -> cmd("fill -9 " + Y + " -3 -7 " + Y + " -1 air"));
         // espera a que se sacuda (dos segundos de juego después de salir del agua; el servidor de la prueba puede ir más lento)
         hasta("sacudida", 9000, () -> Ovejas.sacudidas > sacudidas);
-        foto("06_oveja_sacude", 120, () -> {
+        fotoSinHud("06_oveja_sacude", 60, () -> {
         });
         paso("revisar oveja", 300, () -> srv((l, p) -> check(Ovejas.sacudidas > sacudidas, "la oveja se sacudió al salir del agua")));
         // bienvenida de las mascotas sentadas
@@ -126,9 +148,9 @@ final class AutoTest {
             });
             cmd("tp @p 0.5 " + Y + " -0.5 180 18");
         });
-        foto("07_bienvenida", 800, () -> {
+        fotoSinHud("07_bienvenida", 800, () -> {
         });
-        foto("08_bienvenida_2", 300, () -> {
+        fotoSinHud("08_bienvenida_2", 300, () -> {
         });
         paso("revisar bienvenida", 1500, () -> srv((l, p) -> {
             check(Bienvenida.saludos - saludos >= 3, "las mascotas dieron la bienvenida (" + (Bienvenida.saludos - saludos) + ")");

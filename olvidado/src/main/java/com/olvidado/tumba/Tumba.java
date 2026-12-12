@@ -177,8 +177,10 @@ public final class Tumba {
         level.removeBlock(pos, false);
         level.playSound(null, pos, Registro.TUMBA_ABRIR.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
         if (level instanceof ServerLevel sl) {
-            sl.sendParticles(ParticleTypes.SOUL, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 14, 0.3, 0.4, 0.3, 0.02);
-            sl.sendParticles(ParticleTypes.POOF, pos.getX() + 0.5, pos.getY() + 0.4, pos.getZ() + 0.5, 10, 0.3, 0.2, 0.3, 0.01);
+            // las almas suben con chispitas y un poco de humo (sin la nube grande de antes, que tapaba la vista)
+            sl.sendParticles(ParticleTypes.SOUL, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 12, 0.3, 0.4, 0.3, 0.02);
+            sl.sendParticles(ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 0.7, pos.getZ() + 0.5, 6, 0.25, 0.3, 0.25, 0.03);
+            sl.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, 6, 0.25, 0.1, 0.25, 0.01);
         }
         Plat.msg(p, Component.translatable("olvidado.tumba.recuperaste", n).withStyle(ChatFormatting.GREEN), true);
     }

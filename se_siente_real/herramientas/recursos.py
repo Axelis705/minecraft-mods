@@ -78,6 +78,28 @@ def escarcha():
     guardar_png(im, 'misc', 'escarcha.png')
 
 
+def vaho():
+    """El vaho propio en primera persona (128x64): una nube suave de bolitas que se juntan, sin orillas duras."""
+    w, h = 128, 64
+    rng = np.random.default_rng(11)
+    y, x = np.mgrid[0:h, 0:w].astype(float)
+    a = np.zeros((h, w))
+    bolas = [(64, 36, 22, 1.0), (46, 38, 16, 0.85), (82, 38, 16, 0.85), (56, 27, 14, 0.7), (73, 27, 14, 0.7),
+             (34, 42, 11, 0.55), (94, 42, 11, 0.55), (64, 22, 11, 0.5)]
+    for cx, cy, r, f in bolas:
+        a = np.maximum(a, f * np.exp(-((x - cx) ** 2 + ((y - cy) * 1.25) ** 2) / (2 * (r * 0.62) ** 2)))
+    ruido = rng.random((h // 4, w // 4))
+    ruido = np.array(Image.fromarray((ruido * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC), float) / 255
+    a = np.clip(a * (0.82 + 0.3 * ruido), 0, 1)
+    # que se apague del todo en las orillas de la textura
+    borde = np.clip(np.minimum.reduce([x, w - 1 - x, y * 2, (h - 1 - y) * 2]) / 10, 0, 1)
+    a *= borde
+    img = np.zeros((h, w, 4), np.uint8)
+    img[..., 0], img[..., 1], img[..., 2] = 238, 244, 252
+    img[..., 3] = (a * 235).astype(np.uint8)
+    guardar_png(Image.fromarray(img, 'RGBA'), 'misc', 'vaho.png')
+
+
 def rama(d, x, y, ang, largo, nivel, rng):
     x1, y1 = x + math.cos(ang) * largo, y + math.sin(ang) * largo
     d.line([(x, y), (x1, y1)], fill=(255, 255, 255, 200), width=1)
@@ -276,6 +298,7 @@ def icono():
 if __name__ == '__main__':
     vineta()
     escarcha()
+    vaho()
     for nv in (1, 2, 3, 4):
         nieve(nv)
     sonidos()

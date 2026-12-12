@@ -27,7 +27,11 @@ import java.util.function.BiConsumer;
 public final class Fotos {
     public static final boolean ON = Boolean.getBoolean("olvidado.autotest");
 
-    private record Paso(String nombre, long espera, Runnable r) {
+    /** Un paso: hace {@code r} y espera {@code espera} ms. Con {@code hasta}, primero espera (hasta {@code max} ms) a que se cumpla. */
+    private record Paso(String nombre, long espera, Runnable r, java.util.function.BooleanSupplier hasta, long max) {
+        Paso(String nombre, long espera, Runnable r) {
+            this(nombre, espera, r, null, 0);
+        }
     }
 
     private static final List<Paso> PASOS = new ArrayList<>();
@@ -88,7 +92,25 @@ public final class Fotos {
         if (idx >= PASOS.size() || now < sig) {
             return;
         }
-        Paso p = PASOS.get(idx++);
+        Paso p = PASOS.get(idx);
+        if (p.hasta != null) {
+            if (desde == 0) {
+                desde = now;
+            }
+            boolean ya;
+            try {
+                ya = p.hasta.getAsBoolean();
+            } catch (Throwable e) {
+                ya = false;
+            }
+            if (!ya && now - desde < p.max) {
+                sig = now + 100;
+                return;
+            }
+            log((ya ? "esperó " : "se cansó de esperar ") + p.nombre + " (" + (now - desde) + " ms)");
+            desde = 0;
+        }
+        idx++;
         try {
             p.r.run();
         } catch (Throwable e) {
@@ -99,14 +121,94 @@ public final class Fotos {
         sig = System.currentTimeMillis() + p.espera;
     }
 
+    private static long desde;
+
+    /** Espera (hasta {@code max} ms) a que pase algo, por ejemplo algo del servidor; así la prueba no depende de lo rápido que vaya. */
+    public static void hasta(String nombre, long max, java.util.function.BooleanSupplier cond) {
+        PASOS.add(new Paso(nombre, 0, () -> {
+        }, cond, max));
+    }
+
     public static void paso(String nombre, long espera, Runnable r) {
         PASOS.add(new Paso(nombre, espera, r));
     }
 
-    /** Prepara la escena, espera a que se dibuje y toma la foto. */
+    /** Prepara la escena, espera a que se dibuje y toma la foto (antes quita los anuncios de logros y recetas que estorben). */
     public static void foto(String nombre, long espera, Runnable preparar) {
         paso(nombre, espera, preparar);
+        paso(nombre + " (limpiar)", 150, Fotos::limpiar);
         paso(nombre + " (foto)", 300, () -> shot(nombre));
+    }
+
+    /** Igual, pero sin la mano ni el HUD (como con F1): para las fotos donde lo que se enseña es el mundo. */
+    public static void fotoSinHud(String nombre, long espera, Runnable preparar) {
+        paso(nombre, espera, () -> {
+            hud(false);
+            preparar.run();
+        });
+        paso(nombre + " (limpiar)", 150, Fotos::limpiar);
+        paso(nombre + " (foto)", 300, () -> shot(nombre));
+        paso(nombre + " (hud)", 50, () -> hud(true));
+    }
+
+    /** Quita los anuncios (logros, recetas) de la esquina. */
+    public static void limpiar() {
+        //#if MC >= 26.3
+        //$$ Minecraft.getInstance().gui.toastManager().clear();
+        //#else
+        Minecraft.getInstance().getToasts().clear();
+        //#endif
+    }
+
+    /** Muestra u oculta el HUD y la mano (F1). */
+    public static void hud(boolean ver) {
+        //#if MC >= 26.3
+        //$$ net.minecraft.client.gui.Hud h = Minecraft.getInstance().gui.hud;
+        //$$ if (h.isHidden() == ver) {
+        //$$     h.toggle();
+        //$$ }
+        //#else
+        Minecraft.getInstance().options.hideGui = !ver;
+        //#endif
+    }
+
+    /** Borra el chat (para que en una foto no queden renglones de pasos anteriores). */
+    public static void limpiarChat() {
+        //#if MC >= 26.3
+        //$$ Minecraft.getInstance().gui.hud.getChat().clearMessages(false);
+        //#else
+        Minecraft.getInstance().gui.getChat().clearMessages(false);
+        //#endif
+    }
+
+    /**
+     * Reglas del mundo para las fotos: sin avisos de los comandos ni de logros en el chat, y quietos el día, el clima y los monstruos
+     * (en 26.3 los comandos "gamerule doDaylightCycle" y compañía ya no existen: cambiaron de nombre).
+     */
+    public static void reglas() {
+        reglas(false);
+    }
+
+    /** Igual, pero con {@code correDia} el día sigue avanzando (por ejemplo, para dormir y que amanezca). */
+    public static void reglas(boolean correDia) {
+        srv((l, p) -> {
+            net.minecraft.server.MinecraftServer s = l.getServer();
+            //#if MC >= 26.3
+            //$$ net.minecraft.world.level.gamerules.GameRules r = l.getGameRules();
+            //$$ r.set(net.minecraft.world.level.gamerules.GameRules.SEND_COMMAND_FEEDBACK, false, s);
+            //$$ r.set(net.minecraft.world.level.gamerules.GameRules.SHOW_ADVANCEMENT_MESSAGES, false, s);
+            //$$ r.set(net.minecraft.world.level.gamerules.GameRules.ADVANCE_TIME, correDia, s);
+            //$$ r.set(net.minecraft.world.level.gamerules.GameRules.ADVANCE_WEATHER, false, s);
+            //$$ r.set(net.minecraft.world.level.gamerules.GameRules.SPAWN_MOBS, false, s);
+            //#else
+            net.minecraft.world.level.GameRules r = l.getGameRules();
+            r.getRule(net.minecraft.world.level.GameRules.RULE_SENDCOMMANDFEEDBACK).set(false, s);
+            r.getRule(net.minecraft.world.level.GameRules.RULE_ANNOUNCE_ADVANCEMENTS).set(false, s);
+            r.getRule(net.minecraft.world.level.GameRules.RULE_DAYLIGHT).set(correDia, s);
+            r.getRule(net.minecraft.world.level.GameRules.RULE_WEATHER_CYCLE).set(false, s);
+            r.getRule(net.minecraft.world.level.GameRules.RULE_DOMOBSPAWNING).set(false, s);
+            //#endif
+        });
     }
 
     public static void fin() {

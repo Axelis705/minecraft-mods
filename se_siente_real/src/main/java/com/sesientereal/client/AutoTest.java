@@ -7,6 +7,7 @@ import net.minecraft.client.Minecraft;
 import static com.sesientereal.client.Fotos.check;
 import static com.sesientereal.client.Fotos.cmd;
 import static com.sesientereal.client.Fotos.foto;
+import static com.sesientereal.client.Fotos.fotoSinHud;
 import static com.sesientereal.client.Fotos.paso;
 import static com.sesientereal.client.Fotos.srv;
 
@@ -26,6 +27,7 @@ final class AutoTest {
     static void pasos() {
         Minecraft mc = Minecraft.getInstance();
         paso("preparar", 2500, () -> {
+            Fotos.reglas();
             cmd("gamerule doDaylightCycle false");
             cmd("gamerule doMobSpawning false");
             cmd("gamerule doWeatherCycle false");
@@ -37,7 +39,7 @@ final class AutoTest {
             cmd("kill @e[type=!player]");
             cmd("fill -14 " + Y + " -14 14 " + (Y + 8) + " 14 air");
             cmd("fill 0 " + Y + " 0 2 " + (Y + 39) + " 2 stone");
-            cmd("tp @p 1.5 " + (Y + 40) + " 1.5 0 8");
+            cmd("tp @p 1.5 " + (Y + 40) + " 1.5 0 20"); // (menos de 22 grados: sin vértigo)
         });
         // vértigo: arriba de una columna de 40 bloques
         foto("01_arriba_sin_vertigo", 2200, () -> {
@@ -51,7 +53,8 @@ final class AutoTest {
         paso("nevada", 2500, () -> {
             cmd("tp @p 0.5 " + Y + " 6.5 180 5");
             cmd("fill 0 " + Y + " 0 2 " + (Y + 39) + " 2 air");
-            cmd("fillbiome -12 " + (Y - 2) + " -12 12 " + (Y + 40) + " 12 minecraft:snowy_plains"); // (máximo 32768 bloques)
+            // (máximo 32768 bloques: poca altura y mucho alrededor, para que en toda la foto nieve y no se vea la lluvia de afuera)
+            cmd("fillbiome -30 " + (Y - 2) + " -30 29 " + (Y + 6) + " 29 minecraft:snowy_plains");
             cmd("fill -14 " + Y + " -14 14 " + Y + " 14 snow");
             cmd("weather rain");
         });
@@ -61,31 +64,35 @@ final class AutoTest {
             float n = Nieve.de(mc.player.getUUID());
             check(n > 0.08F, "la nieve se juntó estando quieto (" + String.format("%.2f", n) + ")");
         });
-        foto("04_nieve_poca", 1200, () -> {
+        fotoSinHud("04_nieve_poca", 1200, () -> {
             camara(CameraType.THIRD_PERSON_FRONT);
             Nieve.poner(mc.player.getUUID(), 0.45F);
         });
-        foto("05_nieve_media", 900, () -> Nieve.poner(mc.player.getUUID(), 0.7F));
-        foto("06_nieve_mucha", 900, () -> Nieve.poner(mc.player.getUUID(), 1.0F));
-        foto("07_nieve_atras", 900, () -> {
+        fotoSinHud("05_nieve_media", 900, () -> Nieve.poner(mc.player.getUUID(), 0.7F));
+        fotoSinHud("06_nieve_mucha", 900, () -> Nieve.poner(mc.player.getUUID(), 1.0F));
+        fotoSinHud("07_nieve_atras", 900, () -> {
             camara(CameraType.THIRD_PERSON_BACK);
             Nieve.poner(mc.player.getUUID(), 1.0F);
         });
-        foto("08_escarcha", 900, () -> {
+        // primera persona: la escarcha en las orillas y tu vaho abajo (sin cuadros encima de la vista)
+        paso("escarcha", 900, () -> {
             camara(CameraType.FIRST_PERSON);
             Nieve.poner(mc.player.getUUID(), 1.0F);
+        });
+        paso("soplar", 330, Aliento::soplar);
+        foto("08_escarcha", 0, () -> {
         });
         paso("caminar", 200, () -> {
             antes = Nieve.de(mc.player.getUUID());
             camara(CameraType.THIRD_PERSON_FRONT);
             mc.options.keyUp.setDown(true);
         });
-        foto("09_sacudir", 500, () -> {
+        fotoSinHud("09_sacudir", 500, () -> {
         });
         paso("parar", 500, () -> mc.options.keyUp.setDown(false));
         paso("revisar sacudir", 200, () -> check(Nieve.de(mc.player.getUUID()) < antes, "al caminar se sacudió la nieve"));
         // el aliento en el frío
-        foto("10_aliento", 1500, () -> {
+        fotoSinHud("10_aliento", 1500, () -> {
             Aliento.siempre = true;
             Nieve.poner(mc.player.getUUID(), 0.5F);
             cmd("tp @p 0.5 " + Y + " 2.5 180 0");

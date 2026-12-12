@@ -97,6 +97,10 @@ public class PantallaCalendario extends BaseScreen {
 
     @Override
     protected void draw(G g, int mx, int my, float pt) {
+        if (raton != null) {
+            mx = raton[0];
+            my = raton[1];
+        }
         drawBackground(g, mx, my, pt);
         Font font = Minecraft.getInstance().font;
         int x0 = x0(), y0 = y0();
@@ -183,12 +187,13 @@ public class PantallaCalendario extends BaseScreen {
         }
     }
 
-    /** La columna de la derecha: lo que viene pronto, o lo del día elegido. */
+    /** La columna de la derecha: lo que viene pronto, o lo del día elegido. Los nombres largos se parten en renglones (nunca «…»). */
     private void lateral(G g, Font font, int x, int y, int mx, int my) {
         g.fill(x - 4, y - 2, x - 3, y + 166, BORDE);
         List<String[]> filas = new ArrayList<>();
         String titulo;
-        if (elegido != null) {
+        boolean dia = elegido != null;
+        if (dia) {
             titulo = fechaLarga(elegido);
             for (String[] c : cosasDe(elegido)) {
                 filas.add(new String[]{c[0], c[1], ""});
@@ -198,7 +203,7 @@ public class PantallaCalendario extends BaseScreen {
             }
         } else {
             titulo = I18n.get(Calendario.MODID + ".proximas");
-            for (Cosa c : Fechas.proximas(hoy, Cliente.cumples, Cliente.eventos, 7)) {
+            for (Cosa c : Fechas.proximas(hoy, Cliente.cumples, Cliente.eventos, 6)) {
                 String texto = c.tipo() == Cosa.CUMPLE ? I18n.get(Calendario.MODID + ".cumple_de", c.texto())
                         : c.tipo() == Cosa.FIESTA ? I18n.get(Calendario.MODID + ".fiesta." + c.texto()) : c.texto();
                 long dias = java.time.temporal.ChronoUnit.DAYS.between(hoy, c.fecha());
@@ -208,22 +213,43 @@ public class PantallaCalendario extends BaseScreen {
                         .substring(0, Math.min(3, nombreMes(c.fecha().getMonthValue()).length())).toLowerCase()});
             }
         }
-        g.drawString(font, recortar(font, titulo, 94), x, y, 0xFF9A5B1E, false);
-        int fy = y + 14;
+        g.drawString(font, recortar(font, titulo, dia ? 84 : 94), x, y, 0xFF9A5B1E, false);
+        int fy = y + 14, limite = y + 147; // los botones empiezan en y + 150
         for (String[] f : filas) {
+            int tx = f[0].isEmpty() ? x : x + 15, ancho = 94 - (tx - x);
+            int alto;
+            if (dia) {
+                // lo del día: hasta 3 renglones de letra normal
+                List<String> lineas = hasta(font, partir(font, f[1], ancho), 3, ancho);
+                alto = Math.max(16, lineas.size() * 10 + 6);
+                if (fy + alto > limite) {
+                    break;
+                }
+                for (int i = 0; i < lineas.size(); i++) {
+                    g.drawString(font, lineas.get(i), tx, fy + 2 + i * 10, TINTA, false);
+                }
+            } else {
+                // lo que viene: un renglón (si no cabe, con la letra un poco más chica) o dos renglones chiquitos; abajo cuándo
+                alto = 22;
+                if (fy + alto > limite) {
+                    break;
+                }
+                int w1 = font.width(f[1]);
+                float s = w1 <= ancho ? 1F : w1 * 0.8F <= ancho ? 0.8F : 0.72F;
+                List<String> lineas = s >= 0.8F ? List.of(f[1]) : hasta(font, partir(font, f[1], (int) (ancho / s)), 2, (int) (ancho / s));
+                int ly = lineas.size() > 1 ? fy : fy + 1;
+                for (String linea : lineas) {
+                    texto(g, font, linea, tx, ly, s, TINTA);
+                    ly += lineas.size() > 1 ? 7 : 10;
+                }
+                if (!f[2].isEmpty()) {
+                    texto(g, font, f[2], tx, lineas.size() > 1 ? fy + 14 : fy + 11, 0.75F, GRIS);
+                }
+            }
             if (!f[0].isEmpty()) {
                 icono(g, f[0], x, fy, 12);
             }
-            int tx = f[0].isEmpty() ? x : x + 15;
-            g.drawString(font, recortar(font, f[1], 94 - (tx - x)), tx, fy + 1, TINTA, false);
-            if (!f[2].isEmpty()) {
-                g.push();
-                g.translate(tx, fy + 11, 0);
-                g.scale(0.75F, 0.75F, 1F);
-                g.drawString(font, f[2], 0, 0, GRIS, false);
-                g.pop();
-            }
-            fy += 21;
+            fy += alto;
         }
         // botones de abajo
         boton(g, font, x, y + 150, 30, 16, I18n.get(Calendario.MODID + ".boton.hoy"), dentro(mx, my, x, y + 150, 30, 16), 0xFFE8D9B5);
@@ -232,6 +258,49 @@ public class PantallaCalendario extends BaseScreen {
             boolean sobreX = dentro(mx, my, x + 86, y - 2, 10, 10);
             g.drawString(font, "×", x + 88, y, sobreX ? ROSA : GRIS, false);
         }
+    }
+
+    /** Parte un texto en renglones de un ancho (por palabras; una palabra que no cabe sola se corta). */
+    static List<String> partir(Font font, String s, int ancho) {
+        List<String> out = new ArrayList<>();
+        String linea = "";
+        for (String palabra : s.split(" ")) {
+            String prueba = linea.isEmpty() ? palabra : linea + " " + palabra;
+            if (font.width(prueba) <= ancho) {
+                linea = prueba;
+                continue;
+            }
+            if (!linea.isEmpty()) {
+                out.add(linea);
+            }
+            linea = font.width(palabra) <= ancho ? palabra : recortar(font, palabra, ancho);
+        }
+        if (!linea.isEmpty()) {
+            out.add(linea);
+        }
+        return out;
+    }
+
+    /** Deja como mucho {@code max} renglones (lo que sobra se junta en el último, recortado). */
+    static List<String> hasta(Font font, List<String> lineas, int max, int ancho) {
+        if (lineas.size() <= max) {
+            return lineas;
+        }
+        List<String> out = new ArrayList<>(lineas.subList(0, max - 1));
+        out.add(recortar(font, String.join(" ", lineas.subList(max - 1, lineas.size())), ancho));
+        return out;
+    }
+
+    static void texto(G g, Font font, String s, int x, int y, float esc, int color) {
+        if (esc == 1F) {
+            g.drawString(font, s, x, y, color, false);
+            return;
+        }
+        g.push();
+        g.translate(x, y, 0);
+        g.scale(esc, esc, 1F);
+        g.drawString(font, s, 0, 0, color, false);
+        g.pop();
     }
 
     static String recortar(Font font, String s, int ancho) {
@@ -362,9 +431,18 @@ public class PantallaCalendario extends BaseScreen {
     }
 
     // para la prueba con fotos
+    /** Dónde está el "ratón" en las fotos (null = el de verdad; lejos = sin letrero encima de la cuadrícula). */
+    static int[] raton;
+
     void ir(int ano, int mes, LocalDate elegido) {
         this.ano = ano;
         this.mes = mes;
         this.elegido = elegido;
+    }
+
+    /** El centro de la casilla de un día del mes que se ve. */
+    int[] centroDe(LocalDate d) {
+        long k = java.time.temporal.ChronoUnit.DAYS.between(inicio(), d);
+        return new int[]{x0() + 8 + (int) (k % 7) * 32 + 16, y0() + 62 + (int) (k / 7) * 26 + 13};
     }
 }

@@ -21,6 +21,7 @@ import net.minecraft.world.phys.Vec3;
 import static com.olvidado.client.Fotos.check;
 import static com.olvidado.client.Fotos.cmd;
 import static com.olvidado.client.Fotos.foto;
+import static com.olvidado.client.Fotos.fotoSinHud;
 import static com.olvidado.client.Fotos.paso;
 import static com.olvidado.client.Fotos.srv;
 
@@ -40,6 +41,7 @@ final class AutoTest {
     static void pasos() {
         Minecraft mc = Minecraft.getInstance();
         paso("preparar", 2000, () -> {
+            Fotos.reglas();
             cmd("gamerule doDaylightCycle false");
             cmd("gamerule doMobSpawning false");
             cmd("gamerule doWeatherCycle false");
@@ -50,7 +52,7 @@ final class AutoTest {
             cmd("kill @e[type=!player]");
         });
         // 1. puertas dobles
-        foto("01_puertas_cerradas", 2000, () -> {
+        fotoSinHud("01_puertas_cerradas", 2000, () -> {
             cmd("fill -3 " + Y + " -6 4 " + (Y + 3) + " -6 stone_bricks");
             cmd("setblock 0 " + Y + " -6 oak_door[facing=north,hinge=left,half=lower]");
             cmd("setblock 0 " + (Y + 1) + " -6 oak_door[facing=north,hinge=left,half=upper]");
@@ -59,19 +61,19 @@ final class AutoTest {
             cmd("tp @p 1.0 " + Y + " -1.5 180 8");
         });
         paso("abrir", 1200, () -> clic(new BlockPos(0, Y, -6), Direction.SOUTH));
-        foto("02_puertas_abiertas", 300, () -> {
+        fotoSinHud("02_puertas_abiertas", 300, () -> {
         });
         paso("revisar puertas", 200, () -> srv((l, p) -> check(l.getBlockState(new BlockPos(1, Y, -6)).getValue(DoorBlock.OPEN),
                 "la puerta de al lado se abrió sola")));
 
         // 2. cosecha con clic
-        foto("03_trigo_maduro", 1800, () -> {
+        fotoSinHud("03_trigo_maduro", 1800, () -> {
             cmd("fill -1 " + (Y - 1) + " -12 3 " + (Y - 1) + " -12 farmland");
             cmd("fill -1 " + Y + " -12 3 " + Y + " -12 wheat[age=7]");
             cmd("tp @p 1.5 " + Y + " -9.0 180 35");
         });
         paso("cosechar", 1000, () -> clic(new BlockPos(1, Y, -12), Direction.UP));
-        foto("04_trigo_cosechado", 300, () -> {
+        fotoSinHud("04_trigo_cosechado", 300, () -> {
         });
         paso("revisar cosecha", 200, () -> srv((l, p) -> {
             BlockState st = l.getBlockState(new BlockPos(1, Y, -12));
@@ -79,12 +81,12 @@ final class AutoTest {
         }));
 
         // 3. media losa
-        foto("05_losas_dobles", 1800, () -> {
+        fotoSinHud("05_losas_dobles", 1800, () -> {
             cmd("fill -1 " + Y + " -17 3 " + Y + " -17 smooth_stone_slab[type=double]");
             cmd("tp @p 1.5 " + Y + " -14.5 180 25");
         });
         paso("romper la mitad de arriba", 1000, () -> mc.gameMode.startDestroyBlock(new BlockPos(1, Y, -17), Direction.SOUTH));
-        foto("06_media_losa", 400, () -> {
+        fotoSinHud("06_media_losa", 400, () -> {
         });
         paso("revisar losa", 200, () -> srv((l, p) -> {
             BlockState st = l.getBlockState(new BlockPos(1, Y, -17));
@@ -92,11 +94,11 @@ final class AutoTest {
         }));
 
         // 4. hojas que caen rápido
-        foto("07_arbol", 2500, () -> {
+        fotoSinHud("07_arbol", 2500, () -> {
             cmd("place feature minecraft:oak 9 " + Y + " -9");
             cmd("tp @p 6.5 " + Y + " -5.5 225 -15");
         });
-        paso("talar", 800, () -> {
+        paso("talar", 500, () -> {
             for (int dy = 0; dy < 8; dy++) {
                 BlockPos q = new BlockPos(9, Y + dy, -9);
                 if (mc.level.getBlockState(q).is(net.minecraft.tags.BlockTags.LOGS)) {
@@ -104,10 +106,11 @@ final class AutoTest {
                 }
             }
         });
-        foto("08_hojas_cayendo", 2500, () -> {
+        // a media caída (en un par de segundos ya no queda ninguna)
+        fotoSinHud("08_hojas_cayendo", 300, () -> {
         });
-        foto("09_hojas_caidas", 9000, () -> {
-        });
+        // y lo que tiraron, en el suelo
+        fotoSinHud("09_hojas_caidas", 6000, () -> mc.player.setXRot(24F));
         paso("revisar hojas", 200, () -> srv((l, p) -> {
             int n = 0;
             for (BlockPos q : BlockPos.betweenClosed(new BlockPos(5, Y, -13), new BlockPos(13, Y + 9, -5))) {
@@ -154,7 +157,7 @@ final class AutoTest {
                 }
             }
         });
-        foto("10_soportes_poses", 1500, () -> {
+        fotoSinHud("10_soportes_poses", 1500, () -> {
             mc.options.keyShift.setDown(false);
             cmd("tp @p -4.0 " + Y + " -1.0 180 5");
         });
@@ -165,8 +168,8 @@ final class AutoTest {
         }));
 
         // 6. zoom
-        foto("11_sin_zoom", 1500, () -> cmd("tp @p 0.5 " + Y + " 14.5 180 0"));
-        foto("12_con_zoom", 1500, () -> Zoom.forzado = true);
+        fotoSinHud("11_sin_zoom", 1500, () -> cmd("tp @p 0.5 " + Y + " 14.5 180 0"));
+        fotoSinHud("12_con_zoom", 1500, () -> Zoom.forzado = true);
         paso("quitar zoom", 800, () -> Zoom.forzado = false);
 
         // 7. libro con explicaciones y caja de shulker por dentro
@@ -176,6 +179,7 @@ final class AutoTest {
         //$$     cmd("clear @p");
         //$$     cmd("item replace entity @p hotbar.0 with enchanted_book[stored_enchantments={\"minecraft:mending\":1,\"minecraft:sharpness\":5,\"minecraft:sweeping_edge\":3}]");
         //$$     cmd("item replace entity @p hotbar.1 with diamond_sword[enchantments={\"minecraft:fire_aspect\":2,\"minecraft:unbreaking\":3}]");
+        //$$     mc.player.getInventory().setSelectedSlot(8); // mano vacía detrás de la ventanita
         //$$     cmd("item replace entity @p hotbar.2 with light_blue_shulker_box[container=[{slot:0,item:{id:\"minecraft:diamond\",count:12}},"
         //$$             + "{slot:3,item:{id:\"minecraft:golden_apple\",count:3}},{slot:6,item:{id:\"minecraft:torch\",count:64}},"
         //$$             + "{slot:9,item:{id:\"minecraft:ender_pearl\",count:16}},{slot:12,item:{id:\"minecraft:oak_log\",count:48}},"

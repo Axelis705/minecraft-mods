@@ -18,6 +18,7 @@ import net.minecraft.world.phys.Vec3;
 import static com.diadeplaya.client.Fotos.check;
 import static com.diadeplaya.client.Fotos.cmd;
 import static com.diadeplaya.client.Fotos.foto;
+import static com.diadeplaya.client.Fotos.fotoSinHud;
 import static com.diadeplaya.client.Fotos.paso;
 import static com.diadeplaya.client.Fotos.srv;
 
@@ -55,6 +56,28 @@ final class AutoTest {
         }
     }
 
+    /** Apunta la mirada a un punto de la arena (y = Y, arriba del bloque de arena). */
+    private static void apuntar(double x, double z) {
+        Minecraft mc = Minecraft.getInstance();
+        Vec3 d = new Vec3(x, Y, z).subtract(mc.player.getEyePosition());
+        mc.player.setYRot((float) Math.toDegrees(Math.atan2(-d.x, d.z)));
+        mc.player.setXRot((float) -Math.toDegrees(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z))));
+    }
+
+    /** Un trazo con el palo de verdad: aprieta el clic derecho, recorre los puntos con la mirada y lo suelta. */
+    private static void trazo(String nombre, double[][] puntos) {
+        Minecraft mc = Minecraft.getInstance();
+        paso(nombre + " apoyar", 120, () -> {
+            apuntar(puntos[0][0], puntos[0][1]);
+            mc.options.keyUse.setDown(true);
+        });
+        for (int i = 1; i < puntos.length; i++) {
+            final double[] q = puntos[i];
+            paso(nombre + " " + i, 110, () -> apuntar(q[0], q[1]));
+        }
+        paso(nombre + " soltar", 250, () -> mc.options.keyUse.setDown(false));
+    }
+
     private static void muralla(ServerLevel l, ServerPlayer p, int x, int z) {
         usar(l, p, Registro.CUBETA_ARENA.get(), new BlockPos(x, P, z), Direction.UP, true);
     }
@@ -62,6 +85,7 @@ final class AutoTest {
     static void pasos() {
         Minecraft mc = Minecraft.getInstance();
         paso("preparar", 2500, () -> {
+            Fotos.reglas();
             cmd("gamerule doDaylightCycle false");
             cmd("gamerule doMobSpawning false");
             cmd("gamerule doWeatherCycle false");
@@ -133,38 +157,57 @@ final class AutoTest {
             }
             check(piezas >= 25, "castillo armado (" + piezas + " piezas)");
         }));
-        foto("03_castillo", 1500, () -> cmd("tp @p 0.5 " + (Y + 1.5) + " 3.5 180 25"));
-        foto("04_castillo_lado", 1200, () -> cmd("tp @p 4.6 " + (Y + 1) + " -0.8 135 22"));
-        foto("05_figuras", 1200, () -> cmd("tp @p 0.0 " + (Y + 0.5) + " 0.6 180 58"));
-        foto("06_castillo_atras", 1200, () -> cmd("tp @p -3.8 " + (Y + 2) + " -11.2 -35 28"));
+        fotoSinHud("03_castillo", 1500, () -> cmd("tp @p 0.5 " + (Y + 1.5) + " 3.5 180 25"));
+        fotoSinHud("04_castillo_lado", 1200, () -> cmd("tp @p 4.6 " + (Y + 1) + " -0.8 135 22"));
+        fotoSinHud("05_figuras", 1200, () -> cmd("tp @p 0.0 " + (Y + 0.5) + " 0.6 180 58"));
+        fotoSinHud("06_castillo_atras", 1200, () -> cmd("tp @p -3.8 " + (Y + 2) + " -11.2 -35 28"));
         // un corazón dibujado en la arena
         paso("corazon", 800, () -> cmd("execute positioned 6.5 " + Y + " 1.5 run dia_de_playa corazon"));
         paso("contar corazon", 300, () -> srv((l, p) -> {
             rayasCorazon = Dibujo.cuantas(l, ZONA_CORAZON);
             check(rayasCorazon >= 20, "el corazón quedó dibujado (" + rayasCorazon + " rayas)");
         }));
-        foto("07_corazon", 1200, () -> cmd("tp @p 6.5 " + (Y + 0.2) + " 1.4 180 62"));
-        // dibujar de verdad: palo en la mano, clic derecho apretado y la mirada moviéndose
+        // desde arriba (parado en un vidrio fuera de la foto): el corazón completo
+        fotoSinHud("07_corazon", 1200, () -> {
+            cmd("setblock 6 " + (Y + 1) + " 2 glass");
+            cmd("tp @p 6.5 " + (Y + 2) + " 2.6 180 45");
+        });
+        paso("bajar", 300, () -> {
+            cmd("setblock 6 " + (Y + 1) + " 2 air");
+            cmd("tp @p -5.5 " + Y + " 1.5 180 50");
+        });
+        // dibujar de verdad: palo en la mano, clic derecho apretado y la mirada moviéndose (una carita feliz)
         paso("palo", 900, () -> {
             cmd("item replace entity @p weapon.mainhand with minecraft:stick");
-            cmd("tp @p -5.5 " + Y + " 1.5 150 55");
+            cmd("tp @p -5.5 " + Y + " 1.5 180 50");
         });
-        paso("apretar", 120, () -> mc.options.keyUse.setDown(true));
-        for (int i = 0; i <= 26; i++) {
-            final int k = i;
-            paso("trazar " + i, 110, () -> {
-                mc.player.setYRot(150F + k * 2.3F);
-                mc.player.setXRot(52F + 7F * (float) Math.sin(k / 3.0));
-            });
+        double cx = -5.5, cz = -0.9;
+        double[][] cara = new double[25][];
+        for (int i = 0; i <= 24; i++) {
+            double a = Math.PI * 2 * i / 24;
+            cara[i] = new double[]{cx + Math.cos(a) * 1.15, cz + Math.sin(a) * 1.15};
         }
-        paso("soltar", 600, () -> mc.options.keyUse.setDown(false));
+        trazo("cara", cara);
+        trazo("ojo izquierdo", new double[][]{{cx - 0.42, cz - 0.42}, {cx - 0.42, cz - 0.3}});
+        trazo("ojo derecho", new double[][]{{cx + 0.42, cz - 0.42}, {cx + 0.42, cz - 0.3}});
+        double[][] sonrisa = new double[9][];
+        for (int i = 0; i <= 8; i++) {
+            double a = Math.PI * i / 8;
+            sonrisa[i] = new double[]{cx + Math.cos(a) * 0.62, cz + 0.12 + Math.sin(a) * 0.38};
+        }
+        trazo("sonrisa", sonrisa);
         paso("contar palo", 300, () -> srv((l, p) -> {
             rayas = Dibujo.cuantas(l, ZONA_PALO);
             check(rayas >= 6, "con el palo se dibujó una raya (" + rayas + " tramos)");
         }));
-        foto("08_dibujo_palo", 900, () -> cmd("tp @p -5.5 " + (Y + 0.4) + " 1.9 180 64"));
+        // desde arriba, con el palo en la mano
+        foto("08_dibujo_palo", 900, () -> {
+            cmd("setblock -6 " + (Y + 1) + " 2 glass");
+            cmd("tp @p -5.5 " + (Y + 2) + " 2.6 180 46");
+        });
         // pisarlo lo borra
         paso("caminar encima", 200, () -> {
+            cmd("setblock -6 " + (Y + 1) + " 2 air");
             cmd("item replace entity @p weapon.mainhand with minecraft:air");
             cmd("tp @p -5.5 " + Y + " -2.5 0 30");
         });
@@ -174,7 +217,10 @@ final class AutoTest {
             int quedan = Dibujo.cuantas(l, ZONA_PALO);
             check(quedan < rayas, "las pisadas borraron parte del dibujo (" + rayas + " -> " + quedan + ")");
         }));
-        foto("09_pisadas", 900, () -> cmd("tp @p -5.5 " + (Y + 0.4) + " 1.9 180 64"));
+        fotoSinHud("09_pisadas", 900, () -> {
+            cmd("setblock -6 " + (Y + 1) + " 2 glass");
+            cmd("tp @p -5.5 " + (Y + 2) + " 2.6 180 46");
+        });
         // el agua se lo lleva (dentro de un bordito de arena para que no llegue al castillo)
         paso("bordo", 400, () -> {
             cmd("fill 4 " + Y + " -4 9 " + Y + " -4 sand");
@@ -182,12 +228,20 @@ final class AutoTest {
             cmd("fill 4 " + Y + " -4 4 " + Y + " 1 sand");
             cmd("fill 9 " + Y + " -4 9 " + Y + " 1 sand");
         });
-        paso("ola", 2600, () -> cmd("setblock 6 " + Y + " -1 water"));
+        paso("ola", 500, () -> {
+            cmd("setblock -6 " + (Y + 1) + " 2 air");
+            cmd("setblock 6 " + (Y + 1) + " 2 glass");
+            cmd("tp @p 6.5 " + (Y + 2) + " 2.6 180 45");
+            cmd("setblock 6 " + Y + " -1 water");
+        });
+        // el agua entrando y borrando el corazón (a medio camino)
+        fotoSinHud("10_ola", 350, () -> {
+        });
+        paso("que termine la ola", 1800, () -> cmd("setblock 6 " + (Y + 1) + " 2 air"));
         paso("contar ola", 300, () -> srv((l, p) -> {
             int quedan = Dibujo.cuantas(l, ZONA_CORAZON);
             check(quedan < rayasCorazon, "el agua borró parte del corazón (" + rayasCorazon + " -> " + quedan + ")");
         }));
-        foto("10_ola", 900, () -> cmd("tp @p 6.5 " + (Y + 1) + " 1.5 180 62"));
         // subirse a una torre la derrumba
         paso("torre sola", 600, () -> srv((l, p) -> {
             usar(l, p, Registro.CUBETA_ARENA.get(), TORRE_SOLA.below(), Direction.UP, false);

@@ -59,8 +59,19 @@ public final class Bostezo {
         float tono = e.getType() == com.dulcessuenos.plat.Tipos.VILLAGER ? 1.15F : 0.95F + e.getRandom().nextFloat() * 0.1F;
         level.playSound(null, e.getX(), e.getEyeY(), e.getZ(), Registro.BOSTEZO.get(), e instanceof ServerPlayer ? SoundSource.PLAYERS
                 : SoundSource.NEUTRAL, 0.9F, tono);
+        // el vaho del bostezo lo ven los demás; al que bosteza no se le manda (en primera persona le saldría pegado a los ojos,
+        // como cuadros blancos enormes): él ya lo siente con la cámara y el sonido
         Vec3 boca = e.getEyePosition().add(e.getLookAngle().scale(0.35)).add(0, -0.1, 0);
-        level.sendParticles(ParticleTypes.CLOUD, boca.x, boca.y, boca.z, 3, 0.05, 0.03, 0.05, 0.005);
+        for (ServerPlayer ver : level.players()) {
+            if (ver == e) {
+                continue;
+            }
+            //#if MC >= 26.1
+            //$$ level.sendParticles(ver, ParticleTypes.CLOUD, false, false, boca.x, boca.y, boca.z, 3, 0.05, 0.03, 0.05, 0.005);
+            //#else
+            level.sendParticles(ver, ParticleTypes.CLOUD, false, boca.x, boca.y, boca.z, 3, 0.05, 0.03, 0.05, 0.005);
+            //#endif
+        }
         if (contagia) {
             for (LivingEntity o : level.getEntitiesOfClass(LivingEntity.class, new AABB(e.blockPosition()).inflate(10),
                     x -> x != e && (x instanceof ServerPlayer || x.getType() == com.dulcessuenos.plat.Tipos.VILLAGER) && x.isAlive())) {
@@ -79,10 +90,10 @@ public final class Bostezo {
         ULTIMO.remove(u);
     }
 
-    /** Solo para la prueba del servidor: que se le pegue a todos (para que no dependa de la suerte). */
-    static boolean siempreContagia;
+    /** Solo para las pruebas: que se le pegue a todos (para que no dependa de la suerte). */
+    public static boolean siempreContagia;
 
-    static void limpiarPrueba() {
+    public static void limpiarPrueba() {
         ULTIMO.clear();
     }
 }

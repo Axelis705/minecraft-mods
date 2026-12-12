@@ -2,18 +2,29 @@ package com.sesientereal.client;
 
 import com.sesientereal.Clima;
 import com.sesientereal.Config;
+import com.sesientereal.SeSienteReal;
+import com.sesientereal.plat.Ids;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
-/** (Cliente) En el frío se ve el aliento: cada pocos segundos sale una nubecita de la boca de cada jugador. */
+/**
+ * (Cliente) En el frío se ve el aliento: cada pocos segundos sale una nubecita de la boca de cada jugador. El tuyo, en primera
+ * persona, no es una partícula (pegada a los ojos se veía como cuadros enormes que tapaban todo): es un vaho suave que sube desde
+ * abajo de la pantalla y se desvanece.
+ */
 public final class Aliento {
+    static final ResourceLocation VAHO = Ids.rl(SeSienteReal.MODID, "textures/misc/vaho.png");
+    /** Cuánto dura el vaho propio en la pantalla (ms). */
+    private static final long DURA = 1600;
     /** Para la prueba con fotos: echar vaho todo el tiempo. */
     static boolean siempre;
     private static int ticks;
+    private static long vahoDesde;
 
     private Aliento() {
     }
@@ -33,9 +44,40 @@ public final class Aliento {
             if (!(siempre ? fase % 10 < 5 : fase < 6) || !Clima.frio(l, BlockPos.containing(p.getEyePosition()))) {
                 continue;
             }
+            if (p == mc.player && mc.options.getCameraType().isFirstPerson()) {
+                if (siempre ? fase % 35 == 0 : fase == 0) {
+                    vahoDesde = System.currentTimeMillis();
+                }
+                continue;
+            }
             Vec3 mira = p.getLookAngle();
             Vec3 boca = p.getEyePosition().add(mira.scale(0.32)).add(0, -0.13, 0);
             l.addParticle(ParticleTypes.POOF, boca.x, boca.y, boca.z, mira.x * 0.03, 0.008, mira.z * 0.03);
         }
+    }
+
+    /** Para la prueba con fotos: echar vaho ya. */
+    static void soplar() {
+        vahoDesde = System.currentTimeMillis();
+    }
+
+    /** ¿Hay vaho propio que dibujar? */
+    static boolean hay() {
+        return vahoDesde != 0 && System.currentTimeMillis() - vahoDesde < DURA;
+    }
+
+    /** El vaho propio: una nube suave abajo al centro que crece, sube un poco y se desvanece. */
+    static void pantalla(G g, int w, int h) {
+        Minecraft mc = Minecraft.getInstance();
+        if (!hay() || mc.player == null || !mc.options.getCameraType().isFirstPerson()) {
+            return;
+        }
+        float f = (System.currentTimeMillis() - vahoDesde) / (float) DURA;
+        float subir = f < 0.15F ? f / 0.15F : 1F - (f - 0.15F) / 0.85F;
+        float alfa = subir * subir * 0.7F;
+        float esc = 0.6F + 0.55F * f;
+        int ancho = (int) (w * 0.5F * esc), alto = ancho / 2;
+        int cx = w / 2, cy = (int) (h * (0.9F - 0.16F * f));
+        g.blitTint(VAHO, cx - ancho / 2, cy - alto / 2, ancho, alto, 0, 0, 128, 64, 128, 64, ((int) (alfa * 255) << 24) | 0xFFFFFF);
     }
 }
