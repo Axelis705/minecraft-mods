@@ -184,11 +184,11 @@ public final class Pruebas {
         int lejos = Dibujo.hechos;
         Dibujo.tramo(f, y, ax + 16 * 20, az, ax + 16 * 20 + 5, az);
         si(Dibujo.hechos == lejos, "dibujo_alcance", "pixeles=" + (Dibujo.hechos - lejos));
-        // los pasos borran: un cerdo camina sobre la raya
+        // los pasos borran: algo camina sobre la raya (un soporte de armadura)
         BlockPos c = a.offset(3, 0, 0);
         Dibujo.tramo(f, y, c.getX() * 16, c.getZ() * 16 + 8, c.getX() * 16 + 15, c.getZ() * 16 + 8);
         int antesPaso = Dibujo.cuantos(level, c);
-        var cerdo = Plat.create(Plat.tipo("minecraft:pig"), level);
+        var cerdo = Plat.create(Plat.tipo("minecraft:armor_stand"), level); // (no un animal: este servidor de prueba no los deja aparecer)
         cerdo.moveTo(c.getX() + 0.1, c.getY() + 1, c.getZ() + 0.5, 0, 0);
         level.addFreshEntity(cerdo);
         // (el servidor de la prueba no tiene jugadores de verdad y a los 15 segundos deja de mover entidades y entidades de bloque: el cerdo
