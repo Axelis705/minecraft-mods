@@ -224,7 +224,8 @@ jobs:
       - name: Paquetes
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils
+          # (mesa-vulkan-drivers: el juego de 26.x abre su ventana con Vulkan cuando no hay tarjeta de video)
+          sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils mesa-vulkan-drivers
           pip install --break-system-packages -q portablemc || pip install -q portablemc
       - name: Los jars (el publicado y, si toca, Spiritlings)
         run: |
