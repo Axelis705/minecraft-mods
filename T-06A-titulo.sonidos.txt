@@ -1,0 +1,5 @@
+88	minecraft:sounds/block/amethyst/resonate2.ogg	1.000	1.200	-2.50	-59.50	42.50	false	LINEAR	-0.14	-57.74	43.60	110.3	48.0	block
+88	navidad:sounds/cascabeles.ogg	0.800	1.100	-2.50	-59.50	42.50	false	LINEAR	-0.14	-57.74	43.60	110.3	16.0	block
+88	minecraft:sounds/fireworks/twinkle1.ogg	0.800	1.200	-2.50	-56.36	42.50	false	LINEAR	-0.14	-57.74	43.60	110.3	16.0	neutral
+88	minecraft:sounds/random/levelup.ogg	0.800	1.100	-2.50	-59.50	42.50	false	LINEAR	-0.14	-57.74	43.60	110.3	16.0	block
+88	minecraft:sounds/fireworks/twinkle1.ogg	1.000	1.000	-2.50	-59.50	42.50	false	LINEAR	-0.14	-57.74	43.60	110.3	16.0	block

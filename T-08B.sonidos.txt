@@ -1,0 +1,1 @@
+64	minecraft:sounds/block/amethyst/shimmer.ogg	0.180	1.550	2.50	-59.50	42.50	false	LINEAR	0.20	-58.65	42.95	-60.5	16.0	block

@@ -1,0 +1,9 @@
+T-06A-titulo 240 cuadros a 60 fps 8.7M
+T-06B-titulo 240 cuadros a 60 fps 8.2M
+T-06B 240 cuadros a 60 fps 8.3M
+T-07A 360 cuadros a 60 fps 16M
+T-07B 360 cuadros a 60 fps 16M
+T-08A 300 cuadros a 60 fps 2.8M
+T-08B 300 cuadros a 60 fps 2.3M
+T-09A 480 cuadros a 60 fps 14M
+T-09B 480 cuadros a 60 fps 11M
