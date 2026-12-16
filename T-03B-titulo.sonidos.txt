@@ -1,0 +1,6 @@
+46	minecraft:sounds/block/amethyst/shimmer.ogg	0.180	1.522	-2.50	-59.50	42.50	false	LINEAR	0.74	-57.80	41.72	63.6	16.0	block
+109	minecraft:sounds/block/amethyst/shimmer.ogg	0.180	1.791	-2.50	-59.50	42.50	false	LINEAR	0.74	-57.81	41.72	63.2	16.0	block
+172	minecraft:sounds/block/amethyst/shimmer.ogg	0.180	1.693	-2.50	-59.50	42.50	false	LINEAR	0.73	-57.80	41.72	63.0	16.0	block
+172	minecraft:sounds/fireworks/twinkle1.ogg	0.800	1.200	-2.50	-56.36	42.50	false	LINEAR	0.73	-57.80	41.72	63.0	16.0	neutral
+172	minecraft:sounds/random/levelup.ogg	0.800	1.100	-2.50	-59.50	42.50	false	LINEAR	0.73	-57.80	41.72	63.0	16.0	block
+172	minecraft:sounds/fireworks/twinkle1.ogg	1.000	1.000	-2.50	-59.50	42.50	false	LINEAR	0.73	-57.80	41.72	63.0	16.0	block
