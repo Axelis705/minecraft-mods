@@ -1,0 +1,2 @@
+210	minecraft:sounds/step/snow1.ogg	0.150	1.000	3.79	-60.00	45.48	false	LINEAR	3.90	-58.45	50.60	171.4	16.0	player
+397	navidad:sounds/pinguino_hola3.ogg	1.000	0.946	7.00	-60.00	45.50	false	LINEAR	3.90	-58.45	50.60	-175.3	16.0	neutral
