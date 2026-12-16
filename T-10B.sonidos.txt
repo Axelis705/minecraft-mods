@@ -1,0 +1,6 @@
+13	navidad:sounds/pinguino_hola1.ogg	1.000	0.974	6.50	-60.00	45.13	false	LINEAR	0.00	-54.01	33.00	-45.0	16.0	neutral
+130	navidad:sounds/cascabeles.ogg	6.000	1.000	26.50	-35.50	59.50	false	LINEAR	0.00	-54.47	33.20	-44.2	96.0	ambient
+220	navidad:sounds/risa_santa3.ogg	6.000	1.000	11.50	-35.50	59.50	false	LINEAR	0.00	-55.59	33.67	-41.0	384.0	ambient
+250	navidad:sounds/cascabeles.ogg	6.000	1.000	7.50	-35.50	59.50	false	LINEAR	0.00	-56.03	33.86	-38.8	96.0	ambient
+370	navidad:sounds/cascabeles.ogg	6.000	1.000	-2.50	-35.50	59.50	false	LINEAR	0.00	-57.48	34.46	-17.0	96.0	ambient
+415	navidad:sounds/pinguino_hola3.ogg	1.000	1.082	6.50	-60.00	45.13	false	LINEAR	0.00	-57.72	34.57	-5.3	16.0	neutral

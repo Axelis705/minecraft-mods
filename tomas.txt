@@ -1,0 +1,5 @@
+T-10B 480 cuadros a 60 fps 9.0M
+T-11A 360 cuadros a 60 fps 11M
+T-11B 360 cuadros a 60 fps 9.6M
+T-12A 540 cuadros a 60 fps 16M
+T-12B 540 cuadros a 60 fps 18M
