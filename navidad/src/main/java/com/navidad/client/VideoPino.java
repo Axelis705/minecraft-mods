@@ -67,7 +67,7 @@ final class VideoPino {
     private static final String[] DISTINTOS = {"adorno_esfera_roja", "adorno_esfera_azul", "adorno_esfera_dorada", "adorno_baston",
             "adorno_mono", "adorno_campanita", "adorno_copo", "adorno_galleta", "adorno_pina", "adorno_cristal"};
     /** Los regalos bajo el pino de P1 (el primero, el del frente, es el épico que abre en T-12). */
-    static final BlockPos[] REGALOS_P1 = {B1.offset(0, 0, 1), B1.offset(-1, 0, 1), B1.offset(1, 0, 1), B1.offset(-1, 0, 0), B1.offset(1, 0, 0)};
+    static final BlockPos[] REGALOS_P1 = {B1.offset(0, 0, 1), B1.offset(-1, 0, 1), B1.offset(-1, 0, 0), B1.offset(1, 0, 0), B1.offset(1, 0, -1)};
     static final BlockPos REGALO_P2 = B2.offset(0, 0, 1);
 
     static Vec3 v(double x, double y, double z) {
@@ -464,10 +464,10 @@ final class VideoPino {
             });
             mano(t, "minecraft:air");
             p1En(t, v(-1.5, -60, 51.6), 180F);
-            p2En(v(0.3, -60, 52.4), 180F);
+            p2En(v(1.6, -60, 52.6), 180F);
         }, 2200, (k, n) -> toma(n, 6F,
-                k == 0 ? Camarografo.hombro(YO).distancia(2.3F).altura(1.95F).mira(1.5F).adelante(3F).suave(0.7F).rumboFijo()
-                        : Camarografo.hombro(YO).lado(-0.8F).distancia(2.6F).altura(2.2F).mira(1.4F).adelante(3F).suave(0.7F).rumboFijo(), true)
+                k == 0 ? Camarografo.hombro(YO).lado(-0.75F).distancia(2.6F).altura(2.0F).mira(1.5F).adelante(3F).suave(0.7F).rumboFijo()
+                        : Camarografo.hombro(YO).lado(-0.95F).distancia(3.0F).altura(2.4F).mira(1.4F).adelante(3F).suave(0.7F).rumboFijo(), true)
                 .en(0.4F, () -> Protagonista.get().caminar(S1).mirar(c1().add(0, 1.6, 0)))
                 .en(0.85F, () -> P2[0].caminar(v(1.3, -60, 47.6)).caminar(S2).mirar(c2().add(0, 1.6, 0)))
                 .en(3.9F, () -> Protagonista.get().mirar(ELLA))
@@ -540,11 +540,11 @@ final class VideoPino {
                 pinoP2(sp.serverLevel(), false);
             });
             mano(t, "minecraft:air");
-            p1En(t, S1.add(0.6, 0, 0.5), 180F).mirar(c1().add(0, 2.0, 0));
+            p1En(t, c1().add(-1.35, 0, 1.55), 150F).mirar(c1().add(0, 2.0, 0));
             p2En(S2, 180F).mirar(c2().add(0, 1.6, 0));
         }, 2200, (k, n) -> toma(n, 6F,
-                k == 0 ? Grabadora.mover(c1().add(1.4, 0.7, 2.9), c1().add(4.2, 6.6, 7.6), c1().add(0, 1.5, 0), c1().add(0, 1.9, 0), 6F)
-                        : Grabadora.mover(c1().add(-1.9, 0.9, 2.6), c1().add(-5.0, 7.0, 6.4), c1().add(0, 1.6, 0), c1().add(0.4, 1.8, 0), 6F), true)
+                k == 0 ? Grabadora.mover(c1().add(1.2, 0.8, 3.1), c1().add(3.6, 6.4, 7.6), c1().add(0, 1.5, 0), c1().add(0, 1.9, 0), 6F)
+                        : Grabadora.mover(c1().add(1.9, 1.1, 2.4), c1().add(5.2, 6.8, 5.6), c1().add(0, 1.7, 0), c1().add(0, 1.9, 0), 6F), true)
                 .en(2.6F, () -> Protagonista.get().mirar(punta(B1)))
                 .en(4.4F, () -> Protagonista.get().gesto(Gestos.ASENTIR)));
 
@@ -560,8 +560,8 @@ final class VideoPino {
             p2En(S2, 180F).sostener(new ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
                     new net.minecraft.resources.ResourceLocation(Navidad.MODID, "adorno_esfera_roja")))).mirar(lugar(B2, LUGAR_P2));
         }, 2200, (k, n) -> toma(n, 5F,
-                k == 0 ? Camarografo.tripode(c2().add(1.45, 1.55, -0.15), ELLA).mira(1.5F).suave(0.8F)
-                        : Camarografo.tripode(c2().add(-1.35, 1.35, -0.1), ELLA).mira(1.45F).suave(0.8F), false)
+                k == 0 ? Camarografo.tripode(c2().add(2.4, 1.5, 0.35), ELLA).mira(1.45F).suave(0.8F)
+                        : Camarografo.tripode(c2().add(-2.3, 1.35, 0.45), ELLA).mira(1.4F).suave(0.8F), false)
                 .en(0.9F, () -> P2[0].golpear())
                 .en(1.05F, () -> {
                     Prueba.sv(sp -> p2Cuelga(sp.serverLevel()));
@@ -571,29 +571,29 @@ final class VideoPino {
                 .en(3.2F, () -> P2[0].gesto(Gestos.ASENTIR)));
 
         // ---------------------------------------------------------- T-09 · de lado: llega el pingüino, P2 lo sigue y se agacha junto a él
-        Vec3 pingFin = v(5.35, -60, 45.5);
+        Vec3 pingFin = v(4.75, -60, 45.95);
         ab(t, "T-09", false, k -> {
             t.cmd("time set 12800");
             limpiar(t);
             Prueba.sv(sp -> {
                 etapa(sp.serverLevel(), 5);
                 pinoP2(sp.serverLevel(), true);
-                pinguino(sp.serverLevel(), v(8.6, -60, 45.6), 90F, false);
+                pinguino(sp.serverLevel(), v(7.4, -60, 46.0), 90F, false);
             });
             p1En(t, S1, 180F).mirar(c1().add(0, 1.6, 0));
             p2En(S2, 180F).mirar(c2().add(0, 1.6, 0));
         }, 2500, (k, n) -> {
             Toma tm = toma(n, 8F,
-                    k == 0 ? Camarografo.tripode(v(3.9, -58.45, 50.6), ELLA).mira(1.0F).suave(1.1F)
-                            : Camarografo.tripode(v(0.6, -58.3, 49.9), ELLA).mira(0.95F).suave(1.1F), false);
+                    k == 0 ? Camarografo.tripode(v(3.7, -58.5, 51.4), ELLA, VideoPino::elPinguino).mira(0.9F).suave(1.2F)
+                            : Camarografo.tripode(v(0.9, -58.4, 50.6), ELLA, VideoPino::elPinguino).mira(0.85F).suave(1.2F), false);
             for (float s = 0.1F; s < 5.2F; s += 0.25F) {
                 tm.en(s, () -> pinguinoA(pingFin, 0.9));
             }
             tm.en(1.3F, () -> P2[0].mirar(VideoPino::elPinguino))
-                    .en(2.3F, () -> P2[0].caminar(v(4.3, -60, 45.3)).mirar(VideoPino::elPinguino))
+                    .en(2.3F, () -> P2[0].caminar(v(3.85, -60, 45.75)).mirar(VideoPino::elPinguino))
                     .en(4.6F, () -> P2[0].agacharse(true))
                     .en(6.4F, () -> P2[0].gesto(Gestos.FESTEJAR));
-            return tm;
+            return agachada(tm, 4.7F, 8F);
         });
 
         // ---------------------------------------------------------- T-10 · el cielo de Nochebuena (baja mirando al cielo): aurora, estrella, fugaces y Santa
@@ -663,8 +663,8 @@ final class VideoPino {
             mano(t, "minecraft:air");
             p1En(t, c1().add(0, 0, 2.05), 180F).mirar(Vec3.atCenterOf(REGALOS_P1[0]));
         }, 2500, (k, n) -> toma(n, 9F,
-                k == 0 ? Camarografo.tripode(c1().add(1.45, 0.95, 3.45), YO).mira(0.55F).suave(0.9F)
-                        : Camarografo.hombro(YO).lado(-0.7F).distancia(1.9F).altura(1.85F).mira(0.35F).adelante(1.1F).suave(0.7F).rumboFijo(), true)
+                k == 0 ? Grabadora.mover(c1().add(1.95, 1.05, 2.05), c1().add(1.65, 0.95, 1.85), c1().add(0, 0.75, 1.3), c1().add(0, 0.85, 1.25), 9F)
+                        : Grabadora.mover(c1().add(-1.85, 1.15, 2.6), c1().add(-1.6, 1.05, 2.35), c1().add(0.05, 0.7, 1.3), c1().add(0.05, 0.85, 1.25), 9F), true)
                 .en(0.4F, () -> Protagonista.get().agacharse(true))
                 .en(1.3F, () -> Protagonista.usarBloque(REGALOS_P1[0], Direction.UP, Vec3.atCenterOf(REGALOS_P1[0]).add(0, 0.25, 0)))
                 .en(2.0F, () -> Protagonista.get().mirar(Vec3.atCenterOf(REGALOS_P1[0]).add(0, 1.4, 0)))
@@ -686,8 +686,8 @@ final class VideoPino {
             mano(t, "minecraft:air");
             p1En(t, c2().add(0, 0, 2.05), 180F).mirar(Vec3.atCenterOf(REGALO_P2));
         }, 2500, (k, n) -> toma(n, 6F,
-                k == 0 ? Camarografo.tripode(c2().add(1.45, 0.95, 3.45), YO).mira(0.55F).suave(0.9F)
-                        : Camarografo.tripode(c2().add(-1.5, 0.9, 3.5), YO).mira(0.5F).suave(0.9F), true)
+                k == 0 ? Grabadora.mover(c2().add(1.95, 1.05, 2.05), c2().add(1.65, 0.95, 1.85), c2().add(0, 0.75, 1.3), c2().add(0, 0.85, 1.25), 6F)
+                        : Grabadora.mover(c2().add(-1.9, 1.1, 2.1), c2().add(-1.65, 1.0, 1.9), c2().add(0, 0.75, 1.3), c2().add(0, 0.85, 1.25), 6F), true)
                 .en(0.4F, () -> Protagonista.get().agacharse(true))
                 .en(1.1F, () -> Protagonista.usarBloque(REGALO_P2, Direction.UP, Vec3.atCenterOf(REGALO_P2).add(0, 0.25, 0)))
                 .en(1.8F, () -> Protagonista.get().mirar(Vec3.atCenterOf(REGALO_P2).add(0, 1.3, 0)))
@@ -709,13 +709,13 @@ final class VideoPino {
             Pieles.ponerJugador(P1_PIEL);
             p1En(t, v(-1.6, -60, 44.3), 160F).mirar(c1().add(0, 2.2, 0));
             p2En(v(3.8, -60, 45.3), -66F).agacharse(true).mirar(() -> elPinguino());
-        }, 3000, (k, n) -> toma(n, 6F,
+        }, 3000, (k, n) -> agachada(toma(n, 6F,
                 k == 0 ? Camarografo.tripode(v(6.75, -58.85, 46.6), ELLA).mira(0.9F).suave(0.9F)
                         : Camarografo.tripode(v(7.4, -58.3, 47.9), ELLA).mira(0.8F).suave(0.9F), true)
                 .en(1.2F, () -> P2[0].mirarCamara())
                 .en(1.9F, () -> P2[0].gesto(Gestos.FESTEJAR))
                 .en(3.4F, () -> P2[0].mirar(() -> elPinguino()))
-                .en(2.6F, () -> Protagonista.get().gesto(Gestos.ASENTIR)));
+                .en(2.6F, () -> Protagonista.get().gesto(Gestos.ASENTIR)), 0F, 6F));
 
         // ---------------------------------------------------------- T-01 · gancho (se graba al final): los dos pinos terminados, de noche
         ab(t, "T-01", false, k -> {
@@ -726,7 +726,7 @@ final class VideoPino {
                 etapa(sp.serverLevel(), 5);
                 pinoP2(sp.serverLevel(), true);
                 sinRegalos(sp.serverLevel());
-                pinguino(sp.serverLevel(), v(3.75, -60, 44.9), 20F, true);
+                pinguino(sp.serverLevel(), v(3.4, -60, 44.85), 20F, true);
             });
             Pieles.ponerJugador(P1_PIEL);
             p1En(t, S1, 0F);
@@ -739,6 +739,23 @@ final class VideoPino {
                 .en(3.0F, () -> Protagonista.get().mirarCamara())
                 .en(3.6F, () -> P2[0].mirarCamara())
                 .en(4.2F, () -> P2[0].gesto(Gestos.ENCOGERSE)));
+    }
+
+    /**
+     * P2 agachada de {@code desde} a {@code hasta} segundos de la toma: en cada cuadro (al actor no le baja la pose de agachado solo; así se
+     * dibuja agachada).
+     */
+    private static Toma agachada(Toma tm, float desde, float hasta) {
+        for (float s = desde; s <= hasta; s += 1F / Grabadora.FPS) {
+            tm.en(s, () -> {
+                Entity e = ELLA.get();
+                if (e != null) {
+                    e.setShiftKeyDown(true);
+                    e.setPose(net.minecraft.world.entity.Pose.CROUCHING);
+                }
+            });
+        }
+        return tm;
     }
 
     /** Sin trineos, regalos cayendo, cosas sueltas ni slimes (salen solos en el mundo plano). */
