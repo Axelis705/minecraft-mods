@@ -1,0 +1,6 @@
+T-01A 360 cuadros a 60 fps 9.9M
+T-01B 360 cuadros a 60 fps 9.2M
+T-13A 360 cuadros a 60 fps 9.2M
+T-13B 360 cuadros a 60 fps 7.8M
+T-14A 360 cuadros a 60 fps 4.5M
+T-14B 360 cuadros a 60 fps 4.2M

@@ -1,0 +1,1 @@
+326	navidad:sounds/pinguino_hola1.ogg	1.000	0.984	4.50	-60.00	44.38	false	LINEAR	7.40	-58.30	47.90	125.8	16.0	neutral
