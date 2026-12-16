@@ -1,0 +1,13 @@
+67	minecraft:sounds/block/amethyst/shimmer.ogg	0.160	1.300	-3.50	-60.00	43.50	false	LINEAR	0.50	-55.62	53.54	-180.0	16.0	neutral
+67	navidad:sounds/cascabeles.ogg	1.000	1.000	-3.50	-59.50	42.50	false	LINEAR	0.50	-55.62	53.54	-180.0	16.0	block
+84	minecraft:sounds/block/amethyst/shimmer.ogg	0.160	1.300	-4.50	-60.00	43.50	false	LINEAR	0.50	-55.64	53.50	-180.0	16.0	neutral
+89	minecraft:sounds/mob/slime/big1.ogg	0.800	0.786	-8.38	-60.00	43.88	false	LINEAR	0.50	-55.65	53.48	-180.0	16.0	neutral
+101	minecraft:sounds/block/amethyst/shimmer.ogg	0.160	1.300	-2.50	-60.00	43.50	false	LINEAR	0.50	-55.67	53.44	-180.0	16.0	neutral
+118	minecraft:sounds/block/amethyst/shimmer.ogg	0.160	1.300	-4.50	-60.00	42.50	false	LINEAR	0.50	-55.70	53.36	-180.0	16.0	neutral
+122	minecraft:sounds/mob/slime/big1.ogg	0.800	1.185	-8.63	-60.00	44.88	false	LINEAR	0.50	-55.71	53.34	-180.0	16.0	neutral
+125	minecraft:sounds/step/snow1.ogg	0.150	1.000	-8.63	-60.00	44.88	false	LINEAR	0.50	-55.71	53.33	-180.0	16.0	neutral
+134	minecraft:sounds/block/amethyst/shimmer.ogg	0.160	1.300	-2.50	-60.00	42.50	false	LINEAR	0.50	-55.74	53.28	-180.0	16.0	neutral
+186	minecraft:sounds/block/amethyst/shimmer.ogg	0.160	1.300	4.50	-60.00	43.50	false	LINEAR	0.50	-55.87	52.96	-180.0	16.0	neutral
+186	navidad:sounds/cascabeles.ogg	1.000	1.050	4.50	-59.50	42.50	false	LINEAR	0.50	-55.87	52.96	-180.0	16.0	block
+293	minecraft:sounds/mob/slime/big4.ogg	0.800	0.839	-8.63	-60.00	45.00	false	LINEAR	0.50	-56.08	52.46	-180.0	16.0	neutral
+326	minecraft:sounds/mob/slime/big2.ogg	0.800	1.300	-8.25	-60.00	44.13	false	LINEAR	0.50	-56.10	52.41	-180.0	16.0	neutral
