@@ -125,5 +125,6 @@ public final class ModClient {
         VideoNavidad.registrar();
         VideoGloton.registrar();
         VideoComelona.registrar();
+        VideoPino.registrar();
     }
 }
