@@ -56,10 +56,10 @@ final class VideoPino {
     private static final Actor[] P2 = new Actor[1];
     private static final Supplier<Entity> YO = Protagonista::entidadJugador, ELLA = () -> P2[0] == null ? null : P2[0].entidad();
 
-    /** Los dos pinos (su bloque de abajo): el de P1 al oeste y el de P2 al este, con 8 bloques entre los dos. */
-    static final BlockPos B1 = new BlockPos(-4, -60, 42), B2 = new BlockPos(4, -60, 42);
+    /** Los dos pinos (su bloque de abajo): el de P1 al oeste y el de P2 al este, a 5 bloques (los dos caben en la franja vertical de una toma amplia). */
+    static final BlockPos B1 = new BlockPos(-3, -60, 42), B2 = new BlockPos(2, -60, 42);
     /** Dónde se para cada uno, enfrente de su pino (viendo al norte). */
-    static final Vec3 S1 = new Vec3(-3.5, -60, 44.25), S2 = new Vec3(4.5, -60, 44.25);
+    static final Vec3 S1 = new Vec3(-2.5, -60, 44.25), S2 = new Vec3(2.5, -60, 44.25);
     /** Los lugares del pino de P1 que se llenan EN CÁMARA en T-03 (del lado de enfrente, de abajo hacia arriba). */
     private static final int[] RESERVA = {7, 14, 20};
     /** El lugar del único adorno de P2 (al frente, a media altura). */
@@ -416,14 +416,14 @@ final class VideoPino {
             ponerPino(l, B1);
             ponerPino(l, B2);
             // faroles normales (no cuentan como adornos navideños): atrás en medio y a los lados
-            for (int[] f : new int[][]{{0, 39}, {-10, 45}, {10, 45}}) {
+            for (int[] f : new int[][]{{0, 39}, {-9, 46}, {8, 46}}) {
                 l.setBlock(new BlockPos(f[0], -60, f[1]), Blocks.SPRUCE_FENCE.defaultBlockState(), 3);
                 l.setBlock(new BlockPos(f[0], -59, f[1]), Blocks.SPRUCE_FENCE.defaultBlockState(), 3);
                 l.setBlock(new BlockPos(f[0], -58, f[1]), Blocks.LANTERN.defaultBlockState(), 3);
             }
             // los adornos de la casa de P1: atrás y a su izquierda (a más de 5 bloques del pino de P2, para que a ella no le cuenten)
-            String[][] deco = {{"esfera_roja", "-7", "41"}, {"esfera_dorada", "-6", "39"}, {"farolito", "-7", "43"}, {"esfera_verde", "-3", "39"},
-                    {"esfera_plata", "-8", "42"}};
+            String[][] deco = {{"esfera_roja", "-6", "41"}, {"esfera_dorada", "-5", "39"}, {"farolito", "-6", "43"}, {"esfera_verde", "-4", "39"},
+                    {"esfera_plata", "-7", "42"}};
             for (String[] d : deco) {
                 Block b = com.navidad.bloque.deco.Deco.block(d[0]);
                 if (b != null) {
@@ -455,7 +455,7 @@ final class VideoPino {
         // ---------------------------------------------------------- T-02 · al atardecer, sobre el hombro: llegan a sus pinos pelones
         ab(t, "T-02", false, k -> {
             t.cmd("time set 12300");
-            VideoGloton.limpiarCielo(t);
+            limpiar(t);
             Prueba.sv(sp -> {
                 etapa(sp.serverLevel(), 0);
                 pinoP2(sp.serverLevel(), false);
@@ -463,13 +463,13 @@ final class VideoPino {
                 pinguino(sp.serverLevel(), v(60, -60, 60), 0, true);
             });
             mano(t, "minecraft:air");
-            p1En(t, v(-2.4, -60, 51.6), 180F);
-            p2En(v(-0.6, -60, 52.4), 180F);
+            p1En(t, v(-1.5, -60, 51.6), 180F);
+            p2En(v(0.3, -60, 52.4), 180F);
         }, 2200, (k, n) -> toma(n, 6F,
                 k == 0 ? Camarografo.hombro(YO).distancia(2.3F).altura(1.95F).mira(1.5F).adelante(3F).suave(0.7F).rumboFijo()
                         : Camarografo.hombro(YO).lado(-0.8F).distancia(2.6F).altura(2.2F).mira(1.4F).adelante(3F).suave(0.7F).rumboFijo(), true)
                 .en(0.4F, () -> Protagonista.get().caminar(S1).mirar(c1().add(0, 1.6, 0)))
-                .en(0.85F, () -> P2[0].caminar(v(1.6, -60, 47.6)).caminar(S2).mirar(c2().add(0, 1.6, 0)))
+                .en(0.85F, () -> P2[0].caminar(v(1.3, -60, 47.6)).caminar(S2).mirar(c2().add(0, 1.6, 0)))
                 .en(3.9F, () -> Protagonista.get().mirar(ELLA))
                 .en(4.4F, () -> P2[0].mirar(YO))
                 .en(5.0F, () -> {
@@ -521,8 +521,8 @@ final class VideoPino {
         });
         // T-06 · primer plano: corona con la estrella polar de cristal y llega a Legendario
         ab(t, "T-06", true, k -> preparaMontaje(t, 4), 2200, (k, n) -> toma(n, 4F,
-                k == 0 ? Grabadora.mover(c1().add(2.3, 2.35, 3.0), c1().add(1.9, 2.55, 2.55), c1().add(-0.2, 2.75, 0.4), c1().add(-0.1, 2.9, 0.3), 4F)
-                        : Grabadora.mover(c1().add(1.5, 0.9, 2.6), c1().add(1.3, 1.0, 2.35), c1().add(-0.35, 2.4, 0.5), c1().add(-0.2, 2.75, 0.3), 4F), true)
+                k == 0 ? Grabadora.mover(c1().add(2.45, 2.2, 1.15), c1().add(2.1, 2.45, 0.95), c1().add(0, 2.75, 0.25), c1().add(0, 3.0, 0.15), 4F)
+                        : Grabadora.mover(c1().add(-1.6, 0.9, 2.9), c1().add(-1.4, 1.0, 2.6), c1().add(0.1, 2.5, 0.3), c1().add(0, 2.85, 0.15), 4F), true)
                 .en(0.15F, () -> {
                     mano(t, "navidad:punta_polar");
                     Protagonista.get().mirar(punta(B1));
@@ -534,7 +534,7 @@ final class VideoPino {
         // ---------------------------------------------------------- T-07 · aérea que sube: el pino de P1 terminado
         ab(t, "T-07", false, k -> {
             t.cmd("time set 12800");
-            VideoGloton.limpiarCielo(t);
+            limpiar(t);
             Prueba.sv(sp -> {
                 etapa(sp.serverLevel(), 5);
                 pinoP2(sp.serverLevel(), false);
@@ -551,7 +551,7 @@ final class VideoPino {
         // ---------------------------------------------------------- T-08 · de frente a P2: cuelga UN adorno y se queda viendo su pino
         ab(t, "T-08", false, k -> {
             t.cmd("time set 12800");
-            VideoGloton.limpiarCielo(t);
+            limpiar(t);
             Prueba.sv(sp -> {
                 etapa(sp.serverLevel(), 5);
                 pinoP2(sp.serverLevel(), false);
@@ -571,26 +571,26 @@ final class VideoPino {
                 .en(3.2F, () -> P2[0].gesto(Gestos.ASENTIR)));
 
         // ---------------------------------------------------------- T-09 · de lado: llega el pingüino, P2 lo sigue y se agacha junto a él
-        Vec3 pingFin = v(7.45, -60, 45.55);
+        Vec3 pingFin = v(5.35, -60, 45.5);
         ab(t, "T-09", false, k -> {
             t.cmd("time set 12800");
-            VideoGloton.limpiarCielo(t);
+            limpiar(t);
             Prueba.sv(sp -> {
                 etapa(sp.serverLevel(), 5);
                 pinoP2(sp.serverLevel(), true);
-                pinguino(sp.serverLevel(), v(12.5, -60, 45.6), 90F, false);
+                pinguino(sp.serverLevel(), v(8.6, -60, 45.6), 90F, false);
             });
             p1En(t, S1, 180F).mirar(c1().add(0, 1.6, 0));
             p2En(S2, 180F).mirar(c2().add(0, 1.6, 0));
         }, 2500, (k, n) -> {
             Toma tm = toma(n, 8F,
-                    k == 0 ? Camarografo.tripode(v(5.9, -58.35, 51.6), ELLA, VideoPino::elPinguino).mira(1.0F).suave(0.9F)
-                            : Camarografo.tripode(v(1.4, -58.3, 49.8), ELLA, VideoPino::elPinguino).mira(1.0F).suave(0.9F), false);
+                    k == 0 ? Camarografo.tripode(v(3.9, -58.45, 50.6), ELLA).mira(1.0F).suave(1.1F)
+                            : Camarografo.tripode(v(0.6, -58.3, 49.9), ELLA).mira(0.95F).suave(1.1F), false);
             for (float s = 0.1F; s < 5.2F; s += 0.25F) {
                 tm.en(s, () -> pinguinoA(pingFin, 0.9));
             }
             tm.en(1.3F, () -> P2[0].mirar(VideoPino::elPinguino))
-                    .en(2.3F, () -> P2[0].caminar(v(6.35, -60, 45.35)).mirar(VideoPino::elPinguino))
+                    .en(2.3F, () -> P2[0].caminar(v(4.3, -60, 45.3)).mirar(VideoPino::elPinguino))
                     .en(4.6F, () -> P2[0].agacharse(true))
                     .en(6.4F, () -> P2[0].gesto(Gestos.FESTEJAR));
             return tm;
@@ -599,7 +599,7 @@ final class VideoPino {
         // ---------------------------------------------------------- T-10 · el cielo de Nochebuena (baja mirando al cielo): aurora, estrella, fugaces y Santa
         ab(t, "T-10", false, k -> {
             t.cmd("time set 17200");
-            VideoGloton.limpiarCielo(t);
+            limpiar(t);
             CieloNavidad.forzar = 1F;
             Prueba.sv(sp -> {
                 etapa(sp.serverLevel(), 5);
@@ -608,10 +608,10 @@ final class VideoPino {
             });
             sinP2();
             // el jugador (no sale) cerca de la cámara: la nieve y las chispitas caen alrededor de él
-            p1En(t, k == 0 ? v(0.5, -60, 49.5) : v(0.5, -60, 36.5), 180F);
+            p1En(t, k == 0 ? v(0.0, -60, 49.5) : v(0.0, -60, 36.5), 180F);
         }, 4500, (k, n) -> toma(n, 8F,
-                k == 0 ? Grabadora.mover(v(0.5, -53.5, 52.5), v(0.5, -57.6, 51.0), v(0.5, -27.0, 12.0), v(0.5, -57.4, 40.0), 8F)
-                        : Grabadora.mover(v(0.5, -54.0, 33.0), v(0.5, -57.8, 34.6), v(40.0, -33.0, 73.0), v(1.0, -57.8, 43.0), 8F), false)
+                k == 0 ? Grabadora.mover(v(0.0, -53.5, 52.5), v(0.0, -57.6, 51.0), v(0.0, -27.0, 12.0), v(0.0, -57.4, 40.0), 8F)
+                        : Grabadora.mover(v(0.0, -54.0, 33.0), v(0.0, -57.8, 34.6), v(40.0, -33.0, 73.0), v(0.0, -57.8, 43.0), 8F), false)
                 .en(0.1F, () -> fugazEn(30))
                 .en(0.2F, () -> VideoGloton.trineoPor(k == 0 ? v(0.5, -60, 22) : v(14, -60, 60), k == 0 ? 0.0 : Math.PI, 34, k == 0 ? 26 : 24))
                 .en(3.0F, () -> fugazEn(25)));
@@ -619,7 +619,7 @@ final class VideoPino {
         // ---------------------------------------------------------- T-11 · medianoche, encuadre amplio: aparecen los regalos
         ab(t, "T-11", false, k -> {
             t.cmd("time set 18000");
-            VideoGloton.limpiarCielo(t);
+            limpiar(t);
             CieloNavidad.forzar = 1F;
             Prueba.sv(sp -> {
                 etapa(sp.serverLevel(), 5);
@@ -628,11 +628,11 @@ final class VideoPino {
                 pinguino(sp.serverLevel(), v(60, -60, 60), 0, true);
             });
             sinP2();
-            p1En(t, v(0.5, -60, 51.5), 180F);
+            p1En(t, v(0.0, -60, 51.5), 180F);
         }, 3000, (k, n) -> {
             Toma tm = toma(n, 6F,
-                    k == 0 ? Grabadora.mover(v(0.5, -55.6, 53.6), v(0.5, -56.1, 52.4), v(0.5, -58.6, 42.6), v(0.5, -58.8, 42.6), 6F)
-                            : Grabadora.mover(v(-9.5, -56.4, 51.0), v(-8.6, -56.8, 50.2), v(0.8, -58.6, 42.6), v(0.8, -58.8, 42.6), 6F), false);
+                    k == 0 ? Grabadora.mover(v(0.0, -55.4, 54.6), v(0.0, -55.9, 53.4), v(0.0, -58.4, 42.6), v(0.0, -58.6, 42.6), 6F)
+                            : Grabadora.mover(v(-5.5, -56.6, 53.4), v(-4.9, -56.9, 52.5), v(0.3, -58.4, 42.6), v(0.3, -58.6, 42.6), 6F), false);
             for (int i = 0; i < REGALOS_P1.length; i++) {
                 final int ii = i;
                 tm.en(1.1F + i * 0.28F, () -> Prueba.sv(sp -> {
@@ -652,7 +652,7 @@ final class VideoPino {
         // ---------------------------------------------------------- T-12 · primer plano: P1 abre su regalo épico (luz morada)
         ab(t, "T-12", false, k -> {
             t.cmd("time set 18300");
-            VideoGloton.limpiarCielo(t);
+            limpiar(t);
             CieloNavidad.forzar = 1F;
             Prueba.sv(sp -> {
                 etapa(sp.serverLevel(), 5);
@@ -661,9 +661,9 @@ final class VideoPino {
             });
             sinP2();
             mano(t, "minecraft:air");
-            p1En(t, v(-3.5, -60, 44.55), 180F).mirar(Vec3.atCenterOf(REGALOS_P1[0]));
+            p1En(t, c1().add(0, 0, 2.05), 180F).mirar(Vec3.atCenterOf(REGALOS_P1[0]));
         }, 2500, (k, n) -> toma(n, 9F,
-                k == 0 ? Camarografo.tripode(v(-2.05, -59.05, 45.95), YO).mira(0.55F).suave(0.9F)
+                k == 0 ? Camarografo.tripode(c1().add(1.45, 0.95, 3.45), YO).mira(0.55F).suave(0.9F)
                         : Camarografo.hombro(YO).lado(-0.7F).distancia(1.9F).altura(1.85F).mira(0.35F).adelante(1.1F).suave(0.7F).rumboFijo(), true)
                 .en(0.4F, () -> Protagonista.get().agacharse(true))
                 .en(1.3F, () -> Protagonista.usarBloque(REGALOS_P1[0], Direction.UP, Vec3.atCenterOf(REGALOS_P1[0]).add(0, 0.25, 0)))
@@ -674,7 +674,7 @@ final class VideoPino {
         // ---------------------------------------------------------- T-13 · primer plano: el regalo de P2 (lo abre el jugador con la skin de Odette)
         ab(t, "T-13", false, k -> {
             t.cmd("time set 18300");
-            VideoGloton.limpiarCielo(t);
+            limpiar(t);
             CieloNavidad.forzar = 1F;
             Prueba.sv(sp -> {
                 etapa(sp.serverLevel(), 5);
@@ -684,10 +684,10 @@ final class VideoPino {
             sinP2();
             Pieles.ponerJugador(P2_PIEL);
             mano(t, "minecraft:air");
-            p1En(t, v(4.5, -60, 44.55), 180F).mirar(Vec3.atCenterOf(REGALO_P2));
+            p1En(t, c2().add(0, 0, 2.05), 180F).mirar(Vec3.atCenterOf(REGALO_P2));
         }, 2500, (k, n) -> toma(n, 6F,
-                k == 0 ? Camarografo.tripode(v(5.95, -59.05, 45.95), YO).mira(0.55F).suave(0.9F)
-                        : Camarografo.tripode(v(3.0, -59.1, 46.0), YO).mira(0.5F).suave(0.9F), true)
+                k == 0 ? Camarografo.tripode(c2().add(1.45, 0.95, 3.45), YO).mira(0.55F).suave(0.9F)
+                        : Camarografo.tripode(c2().add(-1.5, 0.9, 3.5), YO).mira(0.5F).suave(0.9F), true)
                 .en(0.4F, () -> Protagonista.get().agacharse(true))
                 .en(1.1F, () -> Protagonista.usarBloque(REGALO_P2, Direction.UP, Vec3.atCenterOf(REGALO_P2).add(0, 0.25, 0)))
                 .en(1.8F, () -> Protagonista.get().mirar(Vec3.atCenterOf(REGALO_P2).add(0, 1.3, 0)))
@@ -698,20 +698,20 @@ final class VideoPino {
         // ---------------------------------------------------------- T-14 · final, de frente: P2 agachada con el pingüino; P1 al fondo con su pino brillante
         ab(t, "T-14", false, k -> {
             t.cmd("time set 18600");
-            VideoGloton.limpiarCielo(t);
+            limpiar(t);
             CieloNavidad.forzar = 1F;
             Prueba.sv(sp -> {
                 etapa(sp.serverLevel(), 5);
                 pinoP2(sp.serverLevel(), true);
                 sinRegalos(sp.serverLevel());
-                pinguino(sp.serverLevel(), v(6.55, -60, 44.35), 60F, true);
+                pinguino(sp.serverLevel(), v(4.55, -60, 44.45), 60F, true);
             });
             Pieles.ponerJugador(P1_PIEL);
-            p1En(t, v(-2.4, -60, 44.4), 160F).mirar(c1().add(0, 2.2, 0));
-            p2En(v(5.85, -60, 45.3), 90F).agacharse(true).mirar(() -> elPinguino());
+            p1En(t, v(-1.6, -60, 44.3), 160F).mirar(c1().add(0, 2.2, 0));
+            p2En(v(3.8, -60, 45.3), -66F).agacharse(true).mirar(() -> elPinguino());
         }, 3000, (k, n) -> toma(n, 6F,
-                k == 0 ? Camarografo.tripode(v(8.95, -58.85, 46.25), ELLA).mira(0.9F).suave(0.9F)
-                        : Camarografo.tripode(v(9.6, -58.3, 47.6), ELLA).mira(0.8F).suave(0.9F), true)
+                k == 0 ? Camarografo.tripode(v(6.75, -58.85, 46.6), ELLA).mira(0.9F).suave(0.9F)
+                        : Camarografo.tripode(v(7.4, -58.3, 47.9), ELLA).mira(0.8F).suave(0.9F), true)
                 .en(1.2F, () -> P2[0].mirarCamara())
                 .en(1.9F, () -> P2[0].gesto(Gestos.FESTEJAR))
                 .en(3.4F, () -> P2[0].mirar(() -> elPinguino()))
@@ -720,20 +720,20 @@ final class VideoPino {
         // ---------------------------------------------------------- T-01 · gancho (se graba al final): los dos pinos terminados, de noche
         ab(t, "T-01", false, k -> {
             t.cmd("time set 17000");
-            VideoGloton.limpiarCielo(t);
+            limpiar(t);
             CieloNavidad.forzar = 1F;
             Prueba.sv(sp -> {
                 etapa(sp.serverLevel(), 5);
                 pinoP2(sp.serverLevel(), true);
                 sinRegalos(sp.serverLevel());
-                pinguino(sp.serverLevel(), v(5.75, -60, 44.9), 200F, true);
+                pinguino(sp.serverLevel(), v(3.75, -60, 44.9), 20F, true);
             });
             Pieles.ponerJugador(P1_PIEL);
             p1En(t, S1, 0F);
             p2En(S2, 0F);
         }, 3000, (k, n) -> toma(n, 6F,
-                k == 0 ? Grabadora.mover(v(0.5, -56.6, 53.8), v(0.5, -57.3, 51.6), v(0.5, -58.3, 42.8), v(0.5, -58.35, 42.8), 6F)
-                        : Grabadora.mover(v(-2.0, -59.0, 51.5), v(-1.4, -58.6, 50.2), v(0.5, -57.6, 42.6), v(0.5, -57.8, 42.6), 6F), true)
+                k == 0 ? Grabadora.mover(v(0.0, -56.6, 54.4), v(0.0, -57.3, 52.6), v(0.0, -58.3, 42.8), v(0.0, -58.35, 42.8), 6F)
+                        : Grabadora.mover(v(-1.6, -59.0, 53.0), v(-1.1, -58.6, 51.6), v(0.2, -57.6, 42.6), v(0.2, -57.8, 42.6), 6F), true)
                 .en(0.8F, () -> Protagonista.get().mirar(c2().add(0, 1.5, 0)))
                 .en(1.3F, () -> P2[0].mirar(() -> elPinguino()))
                 .en(3.0F, () -> Protagonista.get().mirarCamara())
@@ -741,10 +741,16 @@ final class VideoPino {
                 .en(4.2F, () -> P2[0].gesto(Gestos.ENCOGERSE)));
     }
 
+    /** Sin trineos, regalos cayendo, cosas sueltas ni slimes (salen solos en el mundo plano). */
+    private static void limpiar(ClientTest.Script t) {
+        VideoGloton.limpiarCielo(t);
+        t.cmd("kill @e[type=minecraft:slime]");
+    }
+
     /** Antes de cada toma del montaje: el pino de P1 en su etapa, P2 junto a su pino pelón, de tarde. */
     private static void preparaMontaje(ClientTest.Script t, int etapa) {
         t.cmd("time set 12500");
-        VideoGloton.limpiarCielo(t);
+        limpiar(t);
         CieloNavidad.forzar = -1F;
         Prueba.sv(sp -> {
             etapa(sp.serverLevel(), etapa);
@@ -758,7 +764,7 @@ final class VideoPino {
 
     /** La cámara de lado del montaje: A desde el este (entre los dos pinos), B en diagonal desde enfrente a la derecha. */
     private static Grabadora.Camara camaraLado(int k) {
-        return k == 0 ? Camarografo.lado(YO).angulo(90).distancia(4.2F).altura(1.55F).mira(1.45F).adelante(0.85F).suave(0.8F).rumboFijo()
-                : Camarografo.lado(YO).angulo(128).distancia(4.0F).altura(2.0F).mira(1.5F).adelante(0.8F).suave(0.8F).rumboFijo();
+        return k == 0 ? Camarografo.lado(YO).angulo(90).distancia(3.7F).altura(1.9F).mira(2.0F).adelante(0.95F).suave(0.8F).rumboFijo()
+                : Camarografo.lado(YO).angulo(128).distancia(4.1F).altura(2.2F).mira(1.95F).adelante(0.9F).suave(0.8F).rumboFijo();
     }
 }
