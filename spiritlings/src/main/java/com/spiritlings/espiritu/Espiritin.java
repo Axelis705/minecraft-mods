@@ -223,8 +223,8 @@ public class Espiritin extends CoreMob {
         antes = d.position();
         boolean quieto = paso.horizontalDistanceSqr() < 0.0004 && distanceToSqr(d) < 100;
         quietud = quieto ? quietud + 1 : 0;
-        if (paso.horizontalDistanceSqr() > 0.0004) {
-            // hacia donde camina, suavecito (girar la cámara no lo mueve)
+        if (paso.horizontalDistanceSqr() > 0.0004 && paso.lengthSqr() < 1) {
+            // hacia donde camina, suavecito (girar la cámara no lo mueve; un salto de lugar, como una perla de ender, tampoco)
             rumbo = Mth.rotLerp(0.15F, rumbo, (float) (Mth.atan2(-paso.x, paso.z) * 180 / Math.PI));
         }
         picando = d.getAttackAnim(1F) > 0 ? 50 : Math.max(0, picando - 1);
@@ -534,7 +534,7 @@ public class Espiritin extends CoreMob {
         double a = t * (0.35 + t * 0.004), r = 1.5 - t * 0.011;
         for (int k = 0; k < 2; k++) {
             double b = a + k * Math.PI;
-            Combate.particulas(sl, "end_rod", c.add(Math.cos(b) * r, -0.6 + (t % 30) * 0.05, Math.sin(b) * r), 1, 0, 0, 0, 0);
+            Combate.particulas(sl, "spark", c.add(Math.cos(b) * r, -0.6 + (t % 30) * 0.05, Math.sin(b) * r), 1, 0, 0, 0, 0);
         }
         // luces de su elemento que llegan de lejos, más seguido conforme se acerca el final
         if (t % (t < 50 ? 6 : t < 85 ? 4 : 2) == 0) {
