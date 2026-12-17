@@ -27,6 +27,9 @@ import net.minecraft.world.phys.Vec3;
  *     <li>{@code E-16_tres_edades}: de bebé a joven y de joven a adulto, de corrido (Gota).</li>
  *     <li>{@code E-14_farol}: el farol al atardecer con todos alrededor; cae la noche y se duermen.</li>
  *     <li>{@code E-15_caida}: se tira de una torre de 30 bloques y Soplo lo atrapa: baja flotando.</li>
+ *     <li>{@code E-18_pelea}: de noche, en su forma final y agresivo, pelea contra tres zombis (básico y habilidades).</li>
+ *     <li>{@code E-19_vuelo}: montado en su forma final: sube, gira a un lado y al otro (se inclina), turbo y picada.</li>
+ *     <li>{@code E-20_camas}: cada uno junto a su cama; cae la noche y se duermen en ella.</li>
  * </ul>
  */
 final class VideoEspiritus {
@@ -292,10 +295,114 @@ final class VideoEspiritus {
                 t.cmd("fill -2 -60 -5 2 -31 7 minecraft:air");
             });
         }
+        // ---------------------------------------------------------------- E-18: pelea de noche (forma final, agresivo, contra zombis)
+        if (Grabadora.quiere("E-18_pelea")) {
+            limpio(t, "E-18", 3000, 18000, "fuego", () -> {
+            });
+            t.add("E-18: forma final", 14000, () -> t.cmd(S + " lazo 5000"));
+            t.add("E-18: agresivo y zombis", 1200, () -> {
+                t.cmd(S + " actitud 2");
+                t.cmd(S + " hombro");
+                for (int z = 0; z < 3; z++) {
+                    t.cmd("summon minecraft:zombie " + (-3 + z * 3) + " -60 9.5 {PersistenceRequired:1b}");
+                }
+            });
+            grabar(t, new Grabadora.Toma("E-18_pelea", 14F, Camarografo.orbita(VideoEspiritus::espiritin, 14F).distancia(10F).altura(3.5F).suave(0.6F))
+                    .conJugador());
+        }
+        // ---------------------------------------------------------------- E-19: montado, a volar (sube, gira, se inclina, baja en picada)
+        if (Grabadora.quiere("E-19_vuelo")) {
+            limpio(t, "E-19", 3000, 6000, "fuego", () -> {
+            });
+            t.add("E-19: forma final", 14000, () -> t.cmd(S + " lazo 5000"));
+            t.add("E-19: monturas y montar", 1500, () -> {
+                t.cmd(S + " monturas");
+                t.cmd("ride @p mount @e[type=spiritlings:espiritin,limit=1,sort=nearest]");
+                mirar(0F, 0F);
+            });
+            var opc = net.minecraft.client.Minecraft.getInstance().options;
+            Grabadora.Toma toma = new Grabadora.Toma("E-19_vuelo", 15F, Camarografo.detras(YO).distancia(9F).altura(3F).suave(0.45F)).conJugador()
+                    .en(0.3F, () -> {
+                        mirar(0F, -25F);
+                        opc.keyJump.setDown(true);
+                        opc.keyUp.setDown(true);
+                    })
+                    .en(2.6F, () -> {
+                        opc.keyJump.setDown(false);
+                        mirar(0F, 0F);
+                    })
+                    .en(10F, () -> opc.keySprint.setDown(true))
+                    .en(12.2F, () -> {
+                        opc.keySprint.setDown(false);
+                        mirar(sumaGiro, 30F);
+                    })
+                    .en(14.2F, () -> mirar(sumaGiro, 0F))
+                    .en(14.8F, () -> {
+                        opc.keyUp.setDown(false);
+                        opc.keyJump.setDown(false);
+                    });
+            // vueltas: a la derecha de 4 a 7 s y a la izquierda de 7.5 a 10 s (poco a poco, como con el ratón)
+            for (int k = 0; k < 15; k++) {
+                toma.en(4F + k * 0.2F, () -> girar(6F));
+                toma.en(7.5F + k * 0.17F, () -> girar(-6F));
+            }
+            grabar(t, toma);
+            t.add("E-19: bajarse", 800, () -> t.cmd("ride @p dismount"));
+        }
+        // ---------------------------------------------------------------- E-20: cada uno en su cama, del atardecer a la noche
+        if (Grabadora.quiere("E-20_camas")) {
+            limpio(t, "E-20", 3000, 11800, "agua", () -> {
+            });
+            t.add("E-20: camas", 3000, () -> {
+                t.cmd("execute positioned 3 -60 5 run " + S + " hogar");
+                t.cmd(S + " dar tierra");
+                t.cmd("execute positioned -2 -60 7 run " + S + " hogar");
+                t.cmd(S + " dar luz");
+                t.cmd("execute positioned 1 -60 10 run " + S + " hogar");
+                t.cmd(S + " dar sombra");
+                t.cmd("execute positioned -4 -60 3 run " + S + " hogar");
+                t.cmd(S + " dar fuego");
+                t.cmd("tp @a 0.5 -60 -7.5 0 10");
+            });
+            t.add("E-20: que lleguen a su cama", 5000, () -> {
+            });
+            grabar(t, new Grabadora.Toma("E-20_camas", 12F,
+                    Grabadora.mover(new Vec3(-7, -57.2, -1), new Vec3(7, -57.6, 1), new Vec3(-0.5, -59.6, 6.5), new Vec3(0, -59.6, 6.5), 12F)).conJugador()
+                    .en(5.5F, () -> t.cmd("time set 17000")));
+        }
         t.add("fin", 500, () -> {
+            opcionesSueltas();
             Protagonista.soltar();
             t.cmd("kill @e[type=!player]");
         });
+    }
+
+    private static float sumaGiro;
+
+    /** Hacia dónde mira el jugador (giro y cabeceo). */
+    private static void mirar(float giro, float cabeceo) {
+        var p = net.minecraft.client.Minecraft.getInstance().player;
+        if (p != null) {
+            sumaGiro = giro;
+            p.setYRot(giro);
+            p.setXRot(cabeceo);
+        }
+    }
+
+    /** Gira la vista un poco (como moviendo el ratón). */
+    private static void girar(float grados) {
+        var p = net.minecraft.client.Minecraft.getInstance().player;
+        if (p != null) {
+            sumaGiro += grados;
+            p.setYRot(sumaGiro);
+        }
+    }
+
+    private static void opcionesSueltas() {
+        var o = net.minecraft.client.Minecraft.getInstance().options;
+        o.keyJump.setDown(false);
+        o.keyUp.setDown(false);
+        o.keySprint.setDown(false);
     }
 
     /** El espiritín del jugador (en el servidor del propio juego), para que el protagonista lo mire. */

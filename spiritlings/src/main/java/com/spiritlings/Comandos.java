@@ -66,6 +66,26 @@ public final class Comandos {
             }
             Plat.hurt(ent, c.getSource().getLevel().damageSources().magic(), 10000F);
             return 1;
+        })).then(Commands.literal("actitud").requires(Plat::isOp).then(Commands.argument("n", IntegerArgumentType.integer(0, 2)).executes(c -> {
+            // (tomas y pruebas) 0 pacífico, 1 defensivo, 2 agresivo
+            ServerPlayer p = jugador(c.getSource());
+            Espiritin ent = p == null ? null : Espiritus.afuera(p);
+            if (ent == null) {
+                return 0;
+            }
+            ent.ordenes(ent.orden(), IntegerArgumentType.getInteger(c, "n"), ent.position());
+            Espiritus.ordenGuardada(p, ent);
+            return 1;
+        }))).then(Commands.literal("monturas").requires(Plat::isOp).executes(c -> {
+            // (tomas y pruebas) le pone sus dos monturas a su compañero
+            ServerPlayer p = jugador(c.getSource());
+            Espiritin ent = p == null ? null : Espiritus.afuera(p);
+            if (ent == null) {
+                return 0;
+            }
+            Espiritus.monturas(p, ent, new net.minecraft.world.item.ItemStack(ModRegistry.MONTURA.get()),
+                    new net.minecraft.world.item.ItemStack(ModRegistry.MONTURA.get()));
+            return 1;
         })).then(Commands.literal("curar").requires(Plat::isOp).executes(c -> {
             // (pruebas) se recupera ya de su desmayo
             ServerPlayer p = jugador(c.getSource());
