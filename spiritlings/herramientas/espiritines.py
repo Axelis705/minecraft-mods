@@ -1626,6 +1626,31 @@ def animaciones():
         return d
     an.append(anim("desmayo", 2.0, desmayo, paso=0.04))
 
+    # ---- rugido de victoria (1.6 s): se yergue, alza la cabeza al cielo con la boca bien abierta, abre las alas de par en par y da
+    #      dos aletazos, la cresta se inflama y la cola latiguea de lado a lado; luego vuelve con orgullo
+    def rugido(t):
+        d = vivo(t, T=1.6, alas=0.0, veces=())
+        sube = clave(t, [(0, 0), (0.35, 1), (1.25, 1), (1.6, 0)])
+        temb = math.sin(t * 70) * 1.2 * golpe(t, 0.45, 1.2)
+        pon(d, "flota", "pos", [0, 0.6 + 0.5 * sube, -1.5 * sube])
+        pon(d, "cuerpo", "rot", [-24 * sube + temb, 0, 0])
+        pon(d, "cuerpo", "scale", clave(t, [(0, [1, 1, 1]), (0.35, [1.08, 1.1, 1.08]), (1.25, [1.08, 1.1, 1.08]), (1.6, [1, 1, 1])]))
+        pon(d, "cuello", "rot", [-30 * sube + temb, 0, 0])
+        pon(d, "cabeza", "rot", [-22 * sube, clave(t, [(0, 0), (0.6, 0), (0.85, 8), (1.1, -8), (1.3, 0), (1.6, 0)]), 0])
+        pon(d, "mandibula", "rot", [clave(t, [(0, 0), (0.3, 8), (0.45, 42), (1.15, 40), (1.35, 0), (1.6, 0)]), 0, 0])
+        bate = clave(t, [(0, 0), (0.35, 0), (0.55, 1), (0.75, -0.6), (0.95, 1), (1.15, -0.4), (1.4, 0), (1.6, 0)])
+        for lado, s_ in (("r", 1), ("l", -1)):
+            pon(d, f"ala_{lado}", "rot", [0, (-35 * sube - 25 * bate) * s_, 0])
+            pon(d, f"vuelo_{lado}", "rot", [0, -20 * sube * s_, (55 * sube + 30 * bate) * s_])
+            pon(d, f"brazo_{lado}", "rot", [-45 * sube, 0, 15 * sube * s_])
+            pon(d, f"oreja_{lado}", "rot", [-40 * sube, 0, 0])
+        pon(d, "cresta", "scale", clave(t, [(0, [1, 1, 1]), (0.45, [1.5, 1.8, 1.5]), (1.2, [1.35, 1.6, 1.35]), (1.6, [1, 1, 1])]))
+        pon(d, "cola", "rot", [12 * sube, 35 * math.sin(t * 9) * sube, 0])
+        pon(d, "cola2", "rot", [0, 30 * math.sin(t * 9 - 0.8) * sube, 0])
+        pon(d, "halo", "rot", [0, 220 * t, 0])
+        return d
+    an.append(anim("rugido", 1.6, rugido, paso=0.04))
+
     ruta = os.path.join(A, "animations", "spiritling.animation.json")
     save_anims("spiritling", an, ruta)
     with open(ruta) as f:  # sin sangrías: son muchas llaves (una cada décima de segundo) y así pesa la tercera parte

@@ -37,6 +37,8 @@ public final class Habilidades {
     private static final String M = Spiritlings.MODID;
     /** Los proyectiles de la primera habilidad (uno por elemento) y el meteoro. */
     private static final ProyectilTipo[] ORBE = new ProyectilTipo[Elemento.values().length];
+    /** El orbe de la forma final: más grande, salpica alrededor y hace temblar un poco al estallar. */
+    private static final ProyectilTipo[] ORBE_GRANDE = new ProyectilTipo[Elemento.values().length];
     private static ProyectilTipo METEORO;
     /** (Pruebas) Cuántos golpes básicos y habilidades se han hecho, y cuántos enemigos han derrotado. */
     public static int basicos, habilidades, derrotados;
@@ -58,6 +60,9 @@ public final class Habilidades {
             String[] x = a[e.ordinal()];
             ORBE[e.ordinal()] = ProyectilTipo.registrar(new ProyectilTipo(M, "orbe_" + e.id).orbe(0xFF000000 | e.color, 0.55F).estela(x[0])
                     .persigue(0.12F).vida(60).dano(4).empuje(e == Elemento.AGUA ? 0.9F : 0.35F).alLanzar(x[1]).impacto(x[2], x[3]));
+            ORBE_GRANDE[e.ordinal()] = ProyectilTipo.registrar(new ProyectilTipo(M, "orbe_grande_" + e.id).orbe(0xFF000000 | e.color, 0.95F)
+                    .estela(x[0]).persigue(0.12F).vida(70).dano(4).area(1.8F).temblor(0.25F).empuje(e == Elemento.AGUA ? 1.1F : 0.6F)
+                    .alLanzar(x[1]).impacto(x[2], x[3]));
         }
         METEORO = ProyectilTipo.registrar(new ProyectilTipo(M, "meteoro").orbe(0xFFFF6A1E, 1.6F).estela("flame").persigue(0.2F).vida(80)
                 .dano(10).area(3.5F).empuje(0.9F).temblor(0.6F).estado(Estados.QUEMADO, 100, 1)
@@ -302,6 +307,8 @@ public final class Habilidades {
                 blanco = x;
             }
         }
+        Spiritlings.LOGGER.info("SP_MONTADO blanco={} mira={} {} tick={} listo={}", blanco == null ? "-" : blanco.getType(), p.getXRot(), p.getYRot(),
+                a.tickCount, a.alientoListo);
         if (blanco != null) {
             for (int k = sabe(nivel); k >= 1; k--) {
                 if (a.recargaDe(k) <= 0) {
@@ -325,7 +332,7 @@ public final class Habilidades {
         a.playAction("lanzar");
         Efectos.lanzar(l, M + ":soltar_" + e.id, desde);
         LivingEntity b = blanco;
-        seguir(Proyectil.lanzar(l, ORBE[e.ordinal()], a, desde, dir.scale(1.6)).con(dano, x -> puedeDanar(a, x, b)), e, 1F);
+        seguir(Proyectil.lanzar(l, orbe(a), a, desde, dir.scale(1.6)).con(dano, x -> puedeDanar(a, x, b)), e, a.forma() == 2 ? 1.5F : 1F);
         alientos++;
     }
 
@@ -363,6 +370,11 @@ public final class Habilidades {
 
     // ------------------------------------------------------------------ las habilidades
 
+    /** Su orbe: el grande en su forma final. */
+    private static ProyectilTipo orbe(Espiritin a) {
+        return (a.forma() == 2 ? ORBE_GRANDE : ORBE)[a.elemento().ordinal()];
+    }
+
     /** La boca (de donde sale lo que lanza). */
     private static Vec3 boca(Espiritin a) {
         float yaw = a.getYRot() * (float) Math.PI / 180F;
@@ -383,7 +395,7 @@ public final class Habilidades {
         Efectos.lanzar(l, M + ":soltar_" + e.id, desde);
         habilidades++;
         if (k == 1) {
-            seguir(Proyectil.hacia(l, ORBE[e.ordinal()], a, desde, t, 0.9F).con(dano * e.ataque, x -> puedeDanar(a, x, t)), e, 1F);
+            seguir(Proyectil.hacia(l, orbe(a), a, desde, t, 0.9F).con(dano * e.ataque, x -> puedeDanar(a, x, t)), e, a.forma() == 2 ? 1.5F : 1F);
             return;
         }
         if (k == 2) {

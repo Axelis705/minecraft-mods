@@ -809,10 +809,8 @@ final class Escenario {
             });
             t.photo("68d_ataque_montado", 700, () -> t.check(Habilidades.montadoHabilidades == ataques[0] + 1,
                     "montado, con la V le suelta su habilidad al que miro"));
-            t.add("montado: V al cielo", 300, () -> {
-                mirar(0F, -30F);
-                t.cmd("spiritlings truco");
-            });
+            t.add("montado: mira al cielo", 300, () -> mirar(0F, -30F));
+            t.add("montado: V al cielo", 500, () -> t.cmd("spiritlings truco"));
             t.photo("68e_aliento_montado", 350, () -> t.check(Habilidades.alientos == ataques[1] + 1, "montado, sin blanco escupe su aliento"));
             t.add("montado: sin zombi", 200, () -> {
                 t.cmd("kill @e[type=minecraft:zombie]");

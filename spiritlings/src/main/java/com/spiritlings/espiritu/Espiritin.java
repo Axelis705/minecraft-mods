@@ -688,9 +688,24 @@ public class Espiritin extends CoreMob {
     void ganoPelea() {
         objetivo = null;
         mandado = false;
-        playAction("happy");
         Espiritus.voz(this, 1.2F);
+        if (forma() == 0 || isVehicle() || !(level() instanceof net.minecraft.server.level.ServerLevel sl)) {
+            playAction("happy");
+            return;
+        }
+        // ya crecido: ruge de victoria (se yergue, abre las alas y ruge al cielo) y suelta un pulso de su elemento
+        playAction("rugido");
+        ganados++;
+        Combate.sonido(sl, position(), forma() == 2 ? "minecraft:entity.ender_dragon.growl" : "minecraft:entity.ravager.roar",
+                forma() == 2 ? 0.45F : 0.35F, forma() == 2 ? 1.35F : 1.7F);
+        Efectos.lanzar(sl, Spiritlings.MODID + ":pulso_" + elemento().id, position().add(0, getBbHeight() * 0.6, 0));
+        if (forma() == 2) {
+            Fx.shakeNear(this, 8, 0.2F, 10);
+        }
     }
+
+    /** (Pruebas) Cuántas veces rugió de victoria. */
+    public static int ganados;
 
     /** ¿Ese sigue siendo un buen blanco? (vivo, aquí, no muy lejos de ti o de su lugar, y que no lleve mucho sin poder pegarle) */
     private boolean sigueValiendo(ServerPlayer d, LivingEntity t) {
