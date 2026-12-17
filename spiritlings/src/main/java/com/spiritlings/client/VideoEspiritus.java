@@ -336,11 +336,22 @@ final class VideoEspiritus {
                         opc.keyUp.setDown(true);
                     })
                     .en(2.6F, () -> mirar(0F, 0F))
+                    .en(5.2F, () -> t.cmd(S + " truco"))
+                    .en(6.2F, () -> t.cmd(S + " truco"))
+                    .en(8.6F, () -> t.cmd(S + " truco"))
                     .en(10F, () -> opc.keySprint.setDown(true))
                     .en(12.2F, () -> {
                         opc.keySprint.setDown(false);
                         mirar(sumaGiro, 30F);
                     })
+                    .en(11.4F, () -> {
+                        // unos zombis delante (caen al suelo) para que en la picada les suelte su meteoro
+                        for (int k = -1; k <= 1; k++) {
+                            t.cmd("execute at @p rotated ~ 0 run summon minecraft:zombie ^" + (k * 2) + " ^ ^16 {PersistenceRequired:1b}");
+                        }
+                    })
+                    .en(12.8F, () -> t.cmd(S + " truco"))
+                    .en(13.5F, () -> t.cmd(S + " truco"))
                     .en(14.2F, () -> mirar(sumaGiro, 0F))
                     .en(14.8F, () -> {
                         opc.keyUp.setDown(false);
