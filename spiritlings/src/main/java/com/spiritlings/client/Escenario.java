@@ -725,6 +725,8 @@ final class Escenario {
                 t.cmd("ride @e[tag=amigo,limit=1] mount @e[type=spiritlings:espiritin,limit=1,sort=nearest]");
             });
             t.photo("69_dos_jinetes", 1200, () -> {
+                camara(CameraType.THIRD_PERSON_FRONT);
+                mirar(150F, 20F);
                 var e = Espiritus.afuera(yo());
                 t.check(e != null && e.getPassengers().size() == 2, "caben dos: yo adelante y mi amigo atrás");
                 t.check(e != null && e.getControllingPassenger() == yo(), "lo manejo yo (el amigo va de pasajero)");
@@ -801,7 +803,10 @@ final class Escenario {
                 t.lookFrom(-3.5, -59.4, -11.6, -3.5, -60.5, -7.5);
             });
             t.add("poner el nido (clic de verdad)", 1200, () -> clicEn(-4, -61, -8));
-            t.add("mirar el nido", 7000, () -> t.lookFrom(-3.5, -57.0, -13.0, -3.5, -60, -7.5));
+            t.add("mirar el nido", 7000, () -> {
+                t.cmd("tp @p -3.5 -56.5 -15.5 0 28");
+                camara(CameraType.FIRST_PERSON);
+            });
             t.photo("83_nido_de_dia", 300, () -> {
                 t.check(nidoEntero(), "el nido ocupa sus 9 lugares (3x3)");
                 t.check(Nbt.i(datos(), "farol.x") == -4 && Nbt.i(datos(), "farol.z") == -8, "el nido es ahora el hogar");
@@ -810,11 +815,12 @@ final class Escenario {
                 t.check(mal.isEmpty(), "de día caminan alrededor del nido, pisando el suelo" + mal);
             });
             t.photo("84_nido_paseo", 3500, () -> camara(CameraType.THIRD_PERSON_BACK));
-            t.add("noche", 300, () -> {
+            t.add("noche", 7000, () -> {
                 camara(CameraType.FIRST_PERSON);
+                t.cmd("tp @p -3.5 -56.5 -15.5 0 28");
                 t.cmd("time set 18000");
             });
-            t.photo("85_nido_de_noche", 6000, () -> {
+            t.photo("85_nido_de_noche", 300, () -> {
                 String mal = duermenEnElNido();
                 t.check(mal.isEmpty(), "de noche duermen en el cojín del nido" + mal);
             });
