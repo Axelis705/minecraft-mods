@@ -1,0 +1,40 @@
+VIDEO 3 - "EL RETO DEL PINO" (mod de Navidad, Minecraft 1.20.1 Forge)
+Tomas grabadas con el juego de verdad: 1920x1080, 60 cuadros por segundo, sin interfaz, sin nombres, solo sonidos del juego
+(música de Minecraft apagada). P1 = Axel (skin Axelis705), P2 = Odette. Cada toma tiene 2 intentos (A y B).
+Las que dicen "-titulo" son la misma toma con el título del mod en pantalla al subir de nivel ("¡Tu árbol ahora es ...!").
+Lo importante va en el tercio central (para recortar a 9:16).
+
+T-01A / T-01B (6 s, noche, amplia) GANCHO: los dos pinos terminados lado a lado: el de P1 en Legendario (luces y estrella polar),
+  el de P2 pelón con una sola esfera roja. P1 y P2 parados enfrente; el pingüino junto a P2. Aurora arriba.
+  0.8 s P1 voltea al pino de P2 · 3.0 s P1 ve a la cámara · 3.6 s P2 ve a la cámara · 4.2 s P2 se encoge de hombros.
+T-02A / T-02B (6 s, atardecer, sobre el hombro de P1): los dos pinos sin decorar; P1 y P2 llegan caminando y cada uno se para
+  frente al suyo (llegan ~3.0 s). 3.9 s se voltean a ver · 5.0 s P2 asiente.
+T-03A / T-03B (+ -titulo) (4 s, de lado): P1 cuelga 3 adornos 3D (pajarito 0.75 s, pingüino 1.8 s, reno 2.85 s).
+  Con el tercero el pino SUBE A PRECIOSO (★★★★): confeti y sonido a los ~2.9 s.
+T-04A / T-04B (+ -titulo) (4 s, de lado): P1 pone 3 tiras de luces (0.85, 1.9, 2.95 s).
+  Con la tercera SUBE A ESPECTACULAR (★★★★★): confeti a los ~3.0 s.
+T-05A / T-05B (4 s, de lado): P1 pone 3 guirnaldas doradas (0.85, 1.9, 2.95 s). Aquí NO sube de nivel: de Espectacular al
+  siguiente (Legendario) el mod solo deja llegar con la estrella.
+T-06A / T-06B (+ -titulo) (4 s, primer plano): P1 brinca y corona el pino con la ESTRELLA POLAR DE CRISTAL a los 1.45 s:
+  SUBE A LEGENDARIO (★★★★★★), confeti y sonido a los ~1.5 s. (B es desde abajo: la cabeza de P1 sale grande a la derecha.)
+T-07A / T-07B (6 s, aérea que sube): el pino de P1 terminado; la cámara sube y se ve el pino completo con P1 al lado y el de P2 al fondo.
+T-08A / T-08B (5 s, de lado a P2): P2 cuelga UNA esfera roja en su pino a los ~1.0 s y se queda viéndolo; 3.2 s asiente.
+T-09A / T-09B (8 s, de lado): llega el pingüino caminando (entra a cuadro ~1 s); 1.3 s P2 lo voltea a ver; 2.3 s camina hacia él;
+  ~4.7 s se agacha junto a él dándole la espalda a su pino; 6.4 s festeja.
+T-10A / T-10B (8 s, cielo de Nochebuena): aurora, nieve con chispitas doradas y estrellas fugaces (~1.5 s y ~4.5 s); el TRINEO DE
+  SANTA cruza el cielo (de ~0.5 a ~6 s). La cámara baja mirando al cielo hasta ver los dos pinos. B: con la estrella de Navidad grande.
+T-11A / T-11B (6 s, medianoche, amplia): aparecen los regalos con chispas y cascabeles: 5 bajo el pino de P1 (de 1.1 a 2.2 s) y
+  UNO solo bajo el de P2 (3.1 s).
+T-12A / T-12B (9 s, primer plano): P1 se agacha y abre su regalo a los 1.3 s: la caja tiembla, sale volando la tapa y sale LUZ MORADA
+  (épico) de ~1.4 a ~3 s; trae una manzana dorada encantada. 4.8 s P1 festeja.
+T-13A / T-13B (6 s, primer plano): el regalo de P2 (lo abre el jugador con la skin de Odette) a los 1.1 s: LUZ DORADA (común);
+  trae UNA GALLETA (se ve ~2.7 s). 4.3 s se encoge de hombros.
+T-14A / T-14B (6 s, final, de frente): P2 agachada junto al pingüino, contenta (1.2 s ve a la cámara, 1.9 s festeja);
+  P1 al fondo junto a su pino brillante (2.6 s asiente).
+
+NOTAS
+- Destellos: no hay destellos blancos fuertes. El confeti grande de las subidas de nivel trae cuadritos blancos (papelitos),
+  y al abrir los regalos salen unos rayos de luz y chispitas blancas pequeñas.
+- Las luces del pino prenden y apagan despacio (cada ~2.6 s), no parpadean rápido.
+- La nieve con chispitas doradas cae en todas las tomas (el mod la pone en Nochebuena).
+- Hay adornos grandes del mod (esferas en el suelo) alrededor del pino de P1: cuentan para su puntaje.
