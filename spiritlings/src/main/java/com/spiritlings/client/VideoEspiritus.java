@@ -324,16 +324,18 @@ final class VideoEspiritus {
                 mirar(0F, 0F);
             });
             var opc = net.minecraft.client.Minecraft.getInstance().options;
+            // despega antes de grabar (subiendo, la cámara de la toma queda por debajo y el lomo tapa al jinete)
+            t.add("E-19: despegar", 2000, () -> {
+                opc.keyJump.setDown(true);
+                opc.keyUp.setDown(true);
+            });
+            t.add("E-19: ya arriba", 600, () -> opc.keyJump.setDown(false));
             Grabadora.Toma toma = new Grabadora.Toma("E-19_vuelo", 15F, Camarografo.detras(YO).distancia(11F).altura(6F).suave(0.9F)).conJugador()
-                    .en(0.3F, () -> {
-                        mirar(0F, -25F);
-                        opc.keyJump.setDown(true);
+                    .en(0.1F, () -> {
+                        mirar(0F, -8F);
                         opc.keyUp.setDown(true);
                     })
-                    .en(2.6F, () -> {
-                        opc.keyJump.setDown(false);
-                        mirar(0F, 0F);
-                    })
+                    .en(2.6F, () -> mirar(0F, 0F))
                     .en(10F, () -> opc.keySprint.setDown(true))
                     .en(12.2F, () -> {
                         opc.keySprint.setDown(false);
