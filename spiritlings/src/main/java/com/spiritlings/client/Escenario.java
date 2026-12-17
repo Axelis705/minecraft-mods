@@ -736,6 +736,11 @@ final class Escenario {
                     t.check(amigo != null && amigo.position().subtract(yo().position()).dot(adelante) < -0.4, "mi amigo va detrás de mí");
                 }
             });
+            t.photo("69b_dos_jinetes_arriba", 900, () -> {
+                camara(CameraType.THIRD_PERSON_BACK);
+                mirar(150F, 50F);
+            });
+            t.photo("69c_dos_jinetes_lado", 900, () -> mirar(240F, 30F));
             t.add("quitar la montura de atrás", 600, () -> {
                 var servidor = Minecraft.getInstance().getSingleplayerServer();
                 servidor.execute(() -> {
@@ -815,6 +820,10 @@ final class Escenario {
                 t.check(mal.isEmpty(), "de día caminan alrededor del nido, pisando el suelo" + mal);
             });
             t.photo("84_nido_paseo", 3500, () -> camara(CameraType.THIRD_PERSON_BACK));
+            t.photo("84b_nido_cerca", 2500, () -> {
+                camara(CameraType.FIRST_PERSON);
+                t.cmd("tp @p -3.5 -57.2 -12.0 0 38");
+            });
             t.add("noche", 7000, () -> {
                 camara(CameraType.FIRST_PERSON);
                 t.cmd("tp @p -3.5 -56.5 -15.5 0 28");
@@ -824,6 +833,7 @@ final class Escenario {
                 String mal = duermenEnElNido();
                 t.check(mal.isEmpty(), "de noche duermen en el cojín del nido" + mal);
             });
+            t.photo("85b_nido_noche_cerca", 1500, () -> t.cmd("tp @p -3.5 -57.2 -12.0 0 42"));
             t.add("romper una orilla", 800, () -> {
                 var servidor = Minecraft.getInstance().getSingleplayerServer();
                 servidor.execute(() -> yo().gameMode.destroyBlock(new net.minecraft.core.BlockPos(-5, -60, -9)));
