@@ -324,7 +324,7 @@ final class VideoEspiritus {
                 mirar(0F, 0F);
             });
             var opc = net.minecraft.client.Minecraft.getInstance().options;
-            Grabadora.Toma toma = new Grabadora.Toma("E-19_vuelo", 15F, Camarografo.detras(YO).distancia(9F).altura(3F).suave(0.45F)).conJugador()
+            Grabadora.Toma toma = new Grabadora.Toma("E-19_vuelo", 15F, Camarografo.detras(YO).distancia(10F).altura(4.5F).suave(0.7F)).conJugador()
                     .en(0.3F, () -> {
                         mirar(0F, -25F);
                         opc.keyJump.setDown(true);
