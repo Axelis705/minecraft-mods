@@ -19,12 +19,13 @@ public final class CamaraJinete {
     private static boolean roto;
 
     public static void init() {
-        //#if MC < 1.21
+        //#if MC >= 26.1
+        //$$ net.minecraftforge.client.event.ViewportEvent.ComputeCameraAngles.BUS.addListener(CamaraJinete::camara);
+        //#else
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CamaraJinete::camara);
         //#endif
     }
 
-    //#if MC < 1.21
     private static void camara(net.minecraftforge.client.event.ViewportEvent.ComputeCameraAngles e) {
         Minecraft mc = Minecraft.getInstance();
         var yo = mc.player;
@@ -38,7 +39,7 @@ public final class CamaraJinete {
         float giro = e.getYaw(), cabeceo = Math.max(-4F, Math.min(55F, e.getPitch()));
         Vec3 atras = Vec3.directionFromRotation(cabeceo, giro).scale(-1);
         double lejos = 7.5;
-        Vec3 quiere = ojo.add(atras.scale(lejos)).add(0, 1.2, 0);
+        Vec3 quiere = ojo.add(atras.scale(lejos)).add(0, 1.4, 0);
         // que no atraviese paredes ni el suelo
         var choque = yo.level().clip(new net.minecraft.world.level.ClipContext(ojo, quiere, net.minecraft.world.level.ClipContext.Block.VISUAL,
                 net.minecraft.world.level.ClipContext.Fluid.NONE, yo));
@@ -46,6 +47,8 @@ public final class CamaraJinete {
             Vec3 hacia = quiere.subtract(ojo).normalize();
             quiere = choque.getLocation().subtract(hacia.scale(0.3));
         }
+        // y mira un poquito hacia abajo, hacia ti y tu dragón (si mirabas muy arriba, el dragón se salía de la pantalla)
+        e.setPitch(Math.max(cabeceo, 6F));
         try {
             if (ponerPos == null) {
                 // Camera.setPosition(Vec3) es protegido (y en el juego de verdad no se llama así): el único método void con un Vec3
@@ -66,5 +69,4 @@ public final class CamaraJinete {
             roto = true;
         }
     }
-    //#endif
 }
