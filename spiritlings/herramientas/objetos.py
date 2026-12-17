@@ -235,11 +235,13 @@ def nido():
     gemas.save(os.path.join(T, "nido_gemas.png"))
 
     def caja(desde, hasta, tex, giro=None, uv=None):
+        # cada cara con su uv dentro del dibujo (0..16): el nido se sale del bloque y, sin esto, la textura se tomaría de afuera
+        sx, sy, sz = (hasta[i] - desde[i] for i in range(3))
+        medidas = {"north": (sx, sy), "south": (sx, sy), "east": (sz, sy), "west": (sz, sy), "up": (sx, sz), "down": (sx, sz)}
         caras = {}
         for c in ("north", "south", "east", "west", "up", "down"):
-            caras[c] = {"texture": tex}
-            if uv:
-                caras[c]["uv"] = uv
+            du, dv = medidas[c]
+            caras[c] = {"texture": tex, "uv": uv or [0, 0, round(min(16, du), 3), round(min(16, dv), 3)]}
         e = {"from": [round(v, 3) for v in desde], "to": [round(v, 3) for v in hasta], "faces": caras}
         if giro:
             e["rotation"] = giro

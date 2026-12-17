@@ -78,8 +78,9 @@ final class Escenario {
     }
 
     /** Los que descansan en el nido: ¿andan a su alrededor (fuera de la cama) y pisando el suelo? */
-    private static boolean pisanAlrededor() {
-        int bien = 0, n = 0;
+    private static String pisanAlrededor() {
+        String mal = "";
+        int n = 0;
         for (Elemento e : Elemento.values()) {
             Espiritin d = Espiritus.descansando(yo(), e);
             if (d == null) {
@@ -87,16 +88,17 @@ final class Escenario {
             }
             n++;
             double r = Math.sqrt(Math.pow(d.getX() + 3.5, 2) + Math.pow(d.getZ() + 7.5, 2));
-            if (r > 1.9 && r < 5.2 && Math.abs(d.getY() + 60) < 0.25) {
-                bien++;
+            if (!(r > 1.9 && r < 5.2 && Math.abs(d.getY() + 60) < 0.25)) {
+                mal += String.format(" [%s r=%.2f y=%.2f]", e.id, r, d.getY());
             }
         }
-        return n > 0 && bien == n;
+        return n == 0 ? " [nadie]" : mal;
     }
 
     /** De noche: los chiquitos, en el cojín (en medio del nido, un poquito arriba del suelo). */
-    private static boolean duermenEnElNido() {
-        int bien = 0, n = 0;
+    private static String duermenEnElNido() {
+        String mal = "";
+        int n = 0;
         for (Elemento e : Elemento.values()) {
             Espiritin d = Espiritus.descansando(yo(), e);
             if (d == null || d.forma() == 2) {
@@ -104,11 +106,11 @@ final class Escenario {
             }
             n++;
             double r = Math.sqrt(Math.pow(d.getX() + 3.5, 2) + Math.pow(d.getZ() + 7.5, 2));
-            if (r < 1.1 && d.getY() > -60 + 0.2 && d.getY() < -60 + 0.45) {
-                bien++;
+            if (!(r < 1.1 && d.getY() > -60 + 0.2 && d.getY() < -60 + 0.45)) {
+                mal += String.format(" [%s r=%.2f y=%.2f]", e.id, r, d.getY());
             }
         }
-        return n > 0 && bien == n;
+        return n == 0 ? " [nadie]" : mal;
     }
 
     private static net.minecraft.server.level.ServerPlayer yo() {
@@ -798,22 +800,24 @@ final class Escenario {
                 t.cmd("item replace entity @a weapon.mainhand with spiritlings:nido");
                 t.lookFrom(-3.5, -59.4, -11.6, -3.5, -60.5, -7.5);
             });
-            t.add("poner el nido (clic de verdad)", 1500, () -> {
-                clicEn(-4, -61, -8);
-                t.lookFrom(-3.5, -57.4, -14.5, -3.5, -60, -7.5);
-            });
-            t.photo("83_nido_de_dia", 6000, () -> {
+            t.add("poner el nido (clic de verdad)", 1200, () -> clicEn(-4, -61, -8));
+            t.add("mirar el nido", 7000, () -> t.lookFrom(-3.5, -57.0, -13.0, -3.5, -60, -7.5));
+            t.photo("83_nido_de_dia", 300, () -> {
                 t.check(nidoEntero(), "el nido ocupa sus 9 lugares (3x3)");
                 t.check(Nbt.i(datos(), "farol.x") == -4 && Nbt.i(datos(), "farol.z") == -8, "el nido es ahora el hogar");
                 t.check(enElFarol() == 5, "los que no me acompañan descansan en el nido (" + enElFarol() + ")");
-                t.check(pisanAlrededor(), "de día caminan alrededor del nido, pisando el suelo");
+                String mal = pisanAlrededor();
+                t.check(mal.isEmpty(), "de día caminan alrededor del nido, pisando el suelo" + mal);
             });
             t.photo("84_nido_paseo", 3500, () -> camara(CameraType.THIRD_PERSON_BACK));
             t.add("noche", 300, () -> {
                 camara(CameraType.FIRST_PERSON);
                 t.cmd("time set 18000");
             });
-            t.photo("85_nido_de_noche", 6000, () -> t.check(duermenEnElNido(), "de noche duermen en el cojín del nido"));
+            t.photo("85_nido_de_noche", 6000, () -> {
+                String mal = duermenEnElNido();
+                t.check(mal.isEmpty(), "de noche duermen en el cojín del nido" + mal);
+            });
             t.add("romper una orilla", 800, () -> {
                 var servidor = Minecraft.getInstance().getSingleplayerServer();
                 servidor.execute(() -> yo().gameMode.destroyBlock(new net.minecraft.core.BlockPos(-5, -60, -9)));
