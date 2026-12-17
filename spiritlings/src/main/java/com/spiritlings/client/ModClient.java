@@ -71,10 +71,17 @@ public final class ModClient {
         com.axeliscore.fx.client.Hud.add(HudEspiritu::dibujar);
         // se le hace clic agachado, con una golosina o una etiqueta en la mano, o cuando te espera quieto delante de ti y no traes
         // una herramienta ni un arma: así no estorba al picar ni al pelear
+        Espiritin.primeraPersona = ent -> {
+            var yo = Minecraft.getInstance().player;
+            return yo != null && ent.hasPassenger(yo) && Minecraft.getInstance().options.getCameraType().isFirstPerson();
+        };
         Espiritin.tocable = ent -> {
             var yo = Minecraft.getInstance().player;
             if (yo == null) {
                 return false;
+            }
+            if (ent.hasPassenger(yo)) {
+                return false; // lo vas montando: tus clics van a lo que tienes enfrente, no a él
             }
             var mano = yo.getMainHandItem();
             if (ent.mayor() && mano.isEmpty() && !ent.isVehicle()) {

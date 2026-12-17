@@ -47,7 +47,23 @@ final class Escenario {
             return false;
         }
         net.minecraft.world.phys.Vec3 hacia = e.position().subtract(p.getEyePosition());
-        return hacia.lengthSqr() < 30 && hacia.normalize().dot(p.getLookAngle()) > 0.55;
+        return hacia.lengthSqr() < 45 && hacia.normalize().dot(p.getLookAngle()) > 0.55;
+    }
+
+    private static net.minecraft.server.level.ServerPlayer yo() {
+        var servidor = Minecraft.getInstance().getSingleplayerServer();
+        return servidor == null || servidor.getPlayerList().getPlayers().isEmpty() ? null : servidor.getPlayerList().getPlayers().get(0);
+    }
+
+    /** Hacia dónde miro (giro y cabeceo, en grados). */
+    private static void mirar(float giro, float cabeceo) {
+        var p = Minecraft.getInstance().player;
+        if (p != null) {
+            p.setYRot(giro);
+            p.setXRot(cabeceo);
+            p.yRotO = giro;
+            p.xRotO = cabeceo;
+        }
     }
 
     /** ¿Voy montado en mi espiritín (visto en el servidor)? */
@@ -517,6 +533,65 @@ final class Escenario {
                 t.check(Nbt.b(datos(), "logro.jinete"), "se apunta el logro de montarlo");
             });
             t.photo("68_montado_frente", 900, () -> camara(CameraType.THIRD_PERSON_FRONT));
+            // en primera persona no lo tapa: su cuello y su cabeza no se dibujan para quien lo monta
+            t.photo("68b_montado_primera", 1200, () -> {
+                camara(CameraType.FIRST_PERSON);
+                mirar(0F, 10F);
+            });
+            // volar de verdad, con las teclas: en supervivencia, para ver que bajar volando no hace daño de caída
+            double[] ini = new double[3];
+            t.add("volar: subir (salto)", 2500, () -> {
+                t.cmd("gamemode survival @a");
+                var y = yo();
+                if (y != null) {
+                    y.setHealth(y.getMaxHealth());
+                    ini[0] = y.getY();
+                }
+                mirar(0F, 0F);
+                Minecraft.getInstance().options.keyJump.setDown(true);
+            });
+            t.add("volar: ya arriba", 200, () -> {
+                Minecraft.getInstance().options.keyJump.setDown(false);
+                var y = yo();
+                t.check(y != null && y.getY() > ini[0] + 6, "con el salto sube volando");
+                if (y != null) {
+                    ini[1] = y.getX();
+                    ini[2] = y.getZ();
+                }
+            });
+            t.photo("68c_volando_primera", 400, () -> mirar(0F, 15F));
+            t.add("volar: a la derecha (D)", 1400, () -> {
+                mirar(0F, 0F);
+                Minecraft.getInstance().options.keyRight.setDown(true);
+            });
+            t.add("volar: se fue a la derecha", 200, () -> {
+                Minecraft.getInstance().options.keyRight.setDown(false);
+                var y = yo();
+                // mirando al sur (giro 0), la derecha es el oeste (x baja)
+                t.check(y != null && ini[1] - y.getX() > 2 && Math.abs(y.getZ() - ini[2]) < 2, "con la D va a la derecha (no a la izquierda)");
+                if (y != null) {
+                    ini[1] = y.getX();
+                }
+            });
+            t.add("volar: a la izquierda (A)", 1400, () -> Minecraft.getInstance().options.keyLeft.setDown(true));
+            t.add("volar: se fue a la izquierda", 200, () -> {
+                Minecraft.getInstance().options.keyLeft.setDown(false);
+                var y = yo();
+                t.check(y != null && y.getX() - ini[1] > 2, "con la A va a la izquierda");
+            });
+            t.add("volar: en picada al suelo", 4500, () -> {
+                mirar(0F, 80F);
+                Minecraft.getInstance().options.keyUp.setDown(true);
+            });
+            t.add("volar: aterriza sin dolor", 300, () -> {
+                Minecraft.getInstance().options.keyUp.setDown(false);
+                var y = yo();
+                t.check(y != null && y.getY() < ini[0] + 2.5, "bajó volando hasta el suelo");
+                t.check(y != null && y.getHealth() >= y.getMaxHealth(), "bajar volando no hace daño de caída");
+                t.check(montado(), "sigo montado");
+                t.cmd("gamemode creative @a");
+                mirar(0F, 10F);
+            });
             t.add("bajarse", 800, () -> {
                 camara(CameraType.THIRD_PERSON_BACK);
                 t.cmd("ride @p dismount");

@@ -44,8 +44,8 @@ public class EspiritinRenderer extends GeoEntityRenderer<Espiritin> {
     @Override
     protected float modelScale(Espiritin e) {
         // los modelos ya son de tamaños muy distintos (bebé, joven, adulto): esto solo los afina
-        // de adulto, si lo montas, se hace grande para cargarte
-        return e.mayor() ? (e.isVehicle() ? 2.2F : 1.0F) : e.evolucionado() ? 0.9F : 0.8F;
+        // el adulto ya es grande (como para montarlo)
+        return e.mayor() ? 2.0F : e.evolucionado() ? 0.9F : 0.8F;
     }
 
     /** Es un espíritu: tiene luz propia, así que de noche no se ve oscuro (y el de fuego y el de luz, más). */

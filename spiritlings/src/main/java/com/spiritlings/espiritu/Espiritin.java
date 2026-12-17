@@ -43,8 +43,12 @@ public class Espiritin extends CoreMob {
     public static java.util.function.Predicate<Espiritin> tocable = e -> true;
     /** (Cliente) Teclas mientras lo montas: subir (salto) e ir rápido (correr); las pone el cliente. */
     public static BooleanSupplier subir = () -> false, turbo = () -> false;
-    /** Altura del asiento (bloques sobre sus pies) cuando lo montas: de adulto se hace grande para cargarte. */
-    public static final double ASIENTO = 1.45;
+    /** Altura del asiento (bloques sobre sus pies) cuando lo montas (el adulto ya es grande). */
+    public static final double ASIENTO = 1.35;
+    /** (Cliente) ¿Lo va montando el jugador de esta pantalla, en primera persona? Entonces no se dibuja su cuello y su cabeza (taparían la vista). */
+    public static java.util.function.Predicate<Espiritin> primeraPersona = e -> false;
+    /** Tamaño de su caja (para hacerle clic y para chocar al volar): el adulto es grande. */
+    private boolean grande;
     /** (Cliente) El brillito que va soltando; lo pone el cliente. */
     public static Consumer<Espiritin> aura = e -> {
     };
@@ -197,6 +201,15 @@ public class Espiritin extends CoreMob {
 
     @Override
     public void aiStep() {
+        if (grande != mayor()) {
+            grande = mayor();
+            refreshDimensions();
+        }
+        // vuela: ni él ni quien lo monta van juntando caída (si no, al tocar el suelo les dolería todo lo que bajaron)
+        resetFallDistance();
+        for (Entity e : getPassengers()) {
+            e.resetFallDistance();
+        }
         if (level().isClientSide()) {
             super.aiStep();
             if (!isInvisible()) {
@@ -321,7 +334,7 @@ public class Espiritin extends CoreMob {
         boolean noche = hora > 13000 && hora < 23000;
         double a = lugar * Math.PI * 2 / de + (noche ? 0 : vida * 0.012);
         // (los grandes necesitan más sitio alrededor del farol)
-        double r = (noche ? 1.25 + de * 0.12 : 1.9) + forma() * 0.55, alto = noche ? -0.35 : 0.7 + Math.sin(vida * 0.05 + lugar * 1.7) * 0.3;
+        double r = (noche ? 1.25 + de * 0.12 : 1.9) + (forma() == 2 ? 2.4 : forma() * 0.55), alto = noche ? -0.35 : 0.7 + Math.sin(vida * 0.05 + lugar * 1.7) * 0.3;
         Vec3 c = Vec3.atCenterOf(hogar);
         Vec3 falta = c.add(Math.cos(a) * r, alto, Math.sin(a) * r).subtract(position());
         Vec3 v = falta.scale(0.15);
@@ -375,13 +388,13 @@ public class Espiritin extends CoreMob {
         // al hombro: a la derecha y un poco atrás; en la cabeza: encima; asustado: escondido detrás; dormido: sobre su dueño
         // (el bebé cabe junto al hombro; el joven va un poco más abajo y aparte; el adulto es grande: vuela a un lado y atrás)
         int edad = forma();
-        double der = edad == 2 ? 1.9 : edad == 1 ? 1.0 : 0.8, atras = edad == 2 ? 1.2 : edad == 1 ? 0.45 : 0.35;
-        double alto = d.getBbHeight() * (edad == 2 ? 0.5 : edad == 1 ? 0.6 : 0.72) + (d.isShiftKeyDown() ? -0.1 : 0), pegado = 0.22;
+        double der = edad == 2 ? 3.2 : edad == 1 ? 1.0 : 0.8, atras = edad == 2 ? 2.2 : edad == 1 ? 0.45 : 0.35;
+        double alto = (edad == 2 ? 0.35 : d.getBbHeight() * (edad == 1 ? 0.6 : 0.72)) + (d.isShiftKeyDown() ? -0.1 : 0), pegado = 0.22;
         if (estado == HOMBRO && (frente > 0 || esperando)) {
             // delante de su dueño, un poco abajo de la mira y a la derecha (no tapa lo que miras)
-            der = edad == 2 ? 0.9 : 0.55;
-            atras = edad == 2 ? (esperando ? -2.7 : -3.8) : edad == 1 ? -2.2 : -1.7;
-            alto = d.getEyeHeight() - (edad == 2 ? 1.25 : edad == 1 ? 0.85 : 0.45);
+            der = edad == 2 ? 1.3 : 0.55;
+            atras = edad == 2 ? (esperando ? -4.6 : -5.6) : edad == 1 ? -2.2 : -1.7;
+            alto = edad == 2 ? -0.4 : d.getEyeHeight() - (edad == 1 ? 0.85 : 0.45);
             pegado = esperando ? 0.05 : 0.3;
         } else if (estado == CABEZA) {
             der = 0;
@@ -391,12 +404,12 @@ public class Espiritin extends CoreMob {
         } else if (estado == ASUSTADO) {
             // escondido detrás (aunque ya sea un grandulón)
             der = 0;
-            atras = edad == 2 ? 1.5 : edad == 1 ? 1.0 : 0.7;
+            atras = edad == 2 ? 2.6 : edad == 1 ? 1.0 : 0.7;
             alto = edad == 0 ? d.getBbHeight() * 0.5 : 0.05;
             pegado = 0.4;
         } else if (estado == DUERME) {
             // el bebé duerme encima de su dueño; los grandes, echados a un lado de la cama
-            der = edad == 0 ? 0.35 : edad == 1 ? 0.9 : 1.5;
+            der = edad == 0 ? 0.35 : edad == 1 ? 0.9 : 2.6;
             atras = 0;
             alto = edad == 0 ? d.getBbHeight() + 0.25 : 0.1;
         }
@@ -611,6 +624,25 @@ public class Espiritin extends CoreMob {
     }
 
     @Override
+    protected void removePassenger(Entity jinete) {
+        super.removePassenger(jinete);
+        // al bajarse no carga con lo que bajó volando
+        jinete.resetFallDistance();
+    }
+
+    //#if MC >= 26.3
+    //$$ @Override
+    //$$ public net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose pose) {
+    //$$     return grande ? net.minecraft.world.entity.EntityDimensions.scalable(1.4F, 1.8F) : super.getDefaultDimensions(pose);
+    //$$ }
+    //#else
+    @Override
+    public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose pose) {
+        return grande ? net.minecraft.world.entity.EntityDimensions.scalable(1.4F, 1.8F) : super.getDimensions(pose);
+    }
+    //#endif
+
+    @Override
     public void travel(Vec3 entrada) {
         if (!(getControllingPassenger() instanceof Player p)) {
             super.travel(entrada);
@@ -626,7 +658,8 @@ public class Espiritin extends CoreMob {
         double vel = turbo.getAsBoolean() ? 1.05 : 0.55;
         Vec3 mira = Vec3.directionFromRotation(pitch, yaw), lado = Vec3.directionFromRotation(0, yaw - 90F);
         double adelante = p.zza, ladeo = p.xxa;
-        Vec3 quiere = mira.scale(adelante > 0 ? adelante * vel : adelante * 0.22).add(lado.scale(-ladeo * vel * 0.55));
+        // (lado apunta a la izquierda del jinete, y A da ladeo positivo: A va a la izquierda y D a la derecha)
+        Vec3 quiere = mira.scale(adelante > 0 ? adelante * vel : adelante * 0.22).add(lado.scale(ladeo * vel * 0.55));
         if (subir.getAsBoolean()) {
             quiere = quiere.add(0, 0.42, 0);
         }
@@ -634,6 +667,8 @@ public class Espiritin extends CoreMob {
         Vec3 v = getDeltaMovement();
         v = v.add(quiere.subtract(v).scale(adelante == 0 && ladeo == 0 && !subir.getAsBoolean() ? 0.08 : 0.12));
         setDeltaMovement(v);
+        resetFallDistance();
+        p.resetFallDistance();
         move(net.minecraft.world.entity.MoverType.SELF, v);
         if (horizontalCollision || verticalCollision) {
             // choca con algo: pierde algo de impulso
@@ -775,6 +810,11 @@ public class Espiritin extends CoreMob {
 
     @Override
     public void axPose(AnimHost h, Pose pose, float pt) {
+        // montándolo en primera persona: su cuello y su cabeza quedarían justo delante de tus ojos; se ven sus alas y su lomo
+        int cuello = h.geo().bone("cuello");
+        if (cuello >= 0) {
+            pose.hide(cuello, primeraPersona.test(this));
+        }
     }
 
     @Override
