@@ -41,7 +41,8 @@ public final class CamaraJinete {
         float pt = (float) e.getPartialTick();
         Vec3 ojo = yo.getEyePosition(pt);
         // para ubicarla no se usa lo que miras hacia arriba (se iría debajo del dragón): como mucho, casi de frente
-        float giro = e.getYaw(), cabeceo = Math.max(-4F, Math.min(55F, e.getPitch()));
+        // (con lo que mira el jugador, no con lo que trae el evento: en 26.x ese giro viene con otra convención)
+        float giro = yo.getViewYRot(pt), cabeceo = Math.max(-4F, Math.min(55F, yo.getViewXRot(pt)));
         Vec3 atras = Vec3.directionFromRotation(cabeceo, giro).scale(-1);
         double lejos = 7.5;
         Vec3 quiere = ojo.add(atras.scale(lejos)).add(0, 1.4, 0);
@@ -53,6 +54,7 @@ public final class CamaraJinete {
             quiere = choque.getLocation().subtract(hacia.scale(0.3));
         }
         // y mira un poquito hacia abajo, hacia ti y tu dragón (si mirabas muy arriba, el dragón se salía de la pantalla)
+        e.setYaw(giro);
         e.setPitch(Math.max(cabeceo, 6F));
         try {
             if (ponerPos == null) {
