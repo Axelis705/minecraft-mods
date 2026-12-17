@@ -519,7 +519,7 @@ final class Escenario {
             t.photo("68_montado_frente", 900, () -> camara(CameraType.THIRD_PERSON_FRONT));
             t.add("bajarse", 800, () -> {
                 camara(CameraType.THIRD_PERSON_BACK);
-                t.cmd("ride @a dismount");
+                t.cmd("ride @p dismount");
             });
             t.add("ya abajo", 300, () -> t.check(!montado(), "me bajo y vuelve a acompañarme"));
             // ---------------------------------------------------------------- guardarlo y llamarlo
