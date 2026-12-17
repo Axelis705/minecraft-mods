@@ -48,7 +48,9 @@ public final class HudEspiritu {
         int color = 0xFF000000 | e.color;
         int lazo = Nbt.i(t, id + ".lazo"), nivel = Espiritus.nivel(lazo);
         String nombre = ModClient.nombre(t, id), nv = Component.translatable("spiritlings.nv", nivel).getString();
-        String truco = Component.translatable(e.truco()).getString();
+        // montado, la V es atacar hacia donde miras (no el truco)
+        boolean montado = mc.player.getVehicle() instanceof com.spiritlings.espiritu.Espiritin;
+        String truco = Component.translatable(montado ? "spiritlings.hud.montado" : e.truco()).getString();
         String ordenes = Component.translatable("spiritlings.orden." + Nbt.i(t, id + ".orden")).getString() + " · "
                 + Component.translatable("spiritlings.actitud." + Espiritus.actitud(t, id)).getString();
         int pw = Math.max(Math.max(Math.max(112, 30 + Axelis.anchoEtiqueta(nombre, 2) + 8 + Axelis.ancho(nv) + 6), 44 + Axelis.ancho(truco) + Axelis.ancho("00 s") + 14),
@@ -78,7 +80,7 @@ public final class HudEspiritu {
         }
         long ahora = mc.level.getGameTime(), hasta = Nbt.l(t, "cd");
         int cmax = Math.max(1, Nbt.i(t, "cdMax"));
-        float falta = hasta > ahora && hasta - ahora <= cmax ? (hasta - ahora) / (float) cmax : 0F;
+        float falta = !montado && hasta > ahora && hasta - ahora <= cmax ? (hasta - ahora) / (float) cmax : 0F;
         int fin = Axelis.tecla(g, x + 30, y + 32, ModClient.tecla(Spiritlings.TECLA_TRUCO, "V"));
         if (falta > 0) {
             Axelis.texto(g, truco, fin + 4, y + 33, Axelis.TENUE);

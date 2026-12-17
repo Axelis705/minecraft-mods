@@ -486,6 +486,18 @@ public class Espiritin extends CoreMob {
     private int peleaDesde, ultimoGolpe, retirada, cargando = -1, cargaK;
     private boolean mandado;
     private final int[] recarga = new int[4];
+    /** (Montado) cuándo puede volver a lanzar su aliento libre. */
+    int alientoListo;
+
+    /** Cuánto le falta a la habilidad k para estar lista (0 = lista). */
+    public int recargaDe(int k) {
+        return recarga[k];
+    }
+
+    /** Empieza a recargar la habilidad k (como en la pelea: su velocidad la acorta). */
+    public void recargar(int k) {
+        recarga[k] = Math.round(Habilidades.recarga(k, forma()) / elemento().velocidad);
+    }
     /** (Pruebas) Escribe en el registro cómo va la pelea. */
     public static boolean depurar;
     /** Ticks desde que se desmayó (-1 = está bien). */

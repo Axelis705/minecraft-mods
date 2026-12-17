@@ -978,6 +978,11 @@ public final class Espiritus {
             Plat.msg(p, Component.translatable(e == null ? "spiritlings.sin_espiritu" : "spiritlings.guardado"), true);
             return;
         }
+        if (p.getVehicle() == ent) {
+            // montado: la V ya no es el truco, es atacar hacia donde miras
+            Habilidades.montado(ent, p);
+            return;
+        }
         CompoundTag t = datos(p);
         long ahora = p.level().getGameTime(), hasta = Nbt.l(t, "cd");
         int max = Math.max(1, Nbt.i(t, "cdMax"));

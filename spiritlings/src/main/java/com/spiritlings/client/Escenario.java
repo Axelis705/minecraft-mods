@@ -795,6 +795,30 @@ final class Escenario {
                 t.cmd("gamemode creative @a");
                 mirar(0F, 10F);
             });
+            // montado, la V ataca hacia donde miras: a un zombi, su mejor habilidad; al cielo, su aliento
+            int[] ataques = new int[2];
+            t.add("montado: un zombi enfrente", 900, () -> {
+                t.cmd("execute at @p run summon minecraft:zombie ~ ~ ~10 {NoAI:1b,PersistenceRequired:1b,Health:200f,Attributes:[{Name:\"generic.max_health\",Base:200d}]}");
+                camara(CameraType.THIRD_PERSON_BACK);
+                mirar(0F, 9F);
+            });
+            t.add("montado: V al zombi", 0, () -> {
+                ataques[0] = Habilidades.montadoHabilidades;
+                ataques[1] = Habilidades.alientos;
+                t.cmd("spiritlings truco");
+            });
+            t.photo("68d_ataque_montado", 700, () -> t.check(Habilidades.montadoHabilidades == ataques[0] + 1,
+                    "montado, con la V le suelta su habilidad al que miro"));
+            t.add("montado: V al cielo", 300, () -> {
+                mirar(0F, -30F);
+                t.cmd("spiritlings truco");
+            });
+            t.photo("68e_aliento_montado", 350, () -> t.check(Habilidades.alientos == ataques[1] + 1, "montado, sin blanco escupe su aliento"));
+            t.add("montado: sin zombi", 200, () -> {
+                t.cmd("kill @e[type=minecraft:zombie]");
+                camara(CameraType.FIRST_PERSON);
+                mirar(0F, 10F);
+            });
             // un amigo atrás (en la prueba no hay otro jugador: lo hace un aldeano en la segunda montura)
             t.add("un amigo atrás", 1200, () -> {
                 camara(CameraType.THIRD_PERSON_BACK);

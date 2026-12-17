@@ -274,6 +274,61 @@ public final class Habilidades {
         }
     }
 
+    /** (Pruebas) Cuántos ataques soltó montado (alientos libres y habilidades contra un blanco). */
+    public static int alientos, montadoHabilidades;
+
+    /**
+     * Montado, la tecla V: ataca hacia donde mira el jinete. Si apunta a alguien (hasta 48 bloques, sin atravesar paredes) le suelta su
+     * mejor habilidad lista (como en la pelea, con su anuncio); si no tiene ninguna lista o no apunta a nadie, escupe su aliento: un
+     * orbe de su elemento en línea recta (cada 0.6 s).
+     */
+    public static void montado(Espiritin a, ServerPlayer p) {
+        ServerLevel l = (ServerLevel) a.level();
+        Elemento e = a.elemento();
+        int nivel = Espiritus.nivel(p, a.ident());
+        Vec3 ojo = p.getEyePosition(), mira = p.getLookAngle(), fin = ojo.add(mira.scale(48));
+        var bh = l.clip(new net.minecraft.world.level.ClipContext(ojo, fin, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, p));
+        if (bh.getType() != net.minecraft.world.phys.HitResult.Type.MISS) {
+            fin = bh.getLocation();
+        }
+        LivingEntity blanco = null;
+        double cerca = Double.MAX_VALUE;
+        for (LivingEntity x : l.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(ojo, fin).inflate(1.5),
+                x -> x != p && puedeDanar(a, x, null))) {
+            var c = x.getBoundingBox().inflate(0.7).clip(ojo, fin);
+            if (c.isPresent() && c.get().distanceToSqr(ojo) < cerca) {
+                cerca = c.get().distanceToSqr(ojo);
+                blanco = x;
+            }
+        }
+        if (blanco != null) {
+            for (int k = sabe(nivel); k >= 1; k--) {
+                if (a.recargaDe(k) <= 0) {
+                    anunciar(a, k, p, blanco);
+                    habilidad(a, blanco, k, nivel, p);
+                    a.recargar(k);
+                    montadoHabilidades++;
+                    return;
+                }
+            }
+        }
+        if (a.tickCount < a.alientoListo) {
+            return;
+        }
+        a.alientoListo = a.tickCount + 12;
+        // el aliento: sale de la boca hacia donde apunta el jinete (al punto que mira, para que se sienta certero)
+        Vec3 desde = boca(a).add(0, 0.2, 0);
+        Vec3 dir = fin.subtract(desde);
+        dir = dir.lengthSqr() < 1e-4 ? mira : dir.normalize();
+        float dano = (4F + nivel * 0.3F) * e.ataque;
+        a.playAction("lanzar");
+        Efectos.lanzar(l, M + ":soltar_" + e.id, desde);
+        LivingEntity b = blanco;
+        seguir(Proyectil.lanzar(l, ORBE[e.ordinal()], a, desde, dir.scale(1.6)).con(dano, x -> puedeDanar(a, x, b)), e, 1F);
+        alientos++;
+    }
+
     /** Cuánto tarda en cargar la habilidad k (el ataque más fuerte se carga más y se nota). */
     public static int carga(int k) {
         return k == 3 ? 18 : 9;
