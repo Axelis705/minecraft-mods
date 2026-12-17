@@ -129,12 +129,18 @@ public final class Habilidades {
         if (e == blanco) {
             return true;
         }
-        if (e instanceof net.minecraft.world.entity.player.Player || e instanceof net.minecraft.world.entity.npc.AbstractVillager
-                || e instanceof net.minecraft.world.entity.animal.IronGolem || e instanceof net.minecraft.world.entity.TamableAnimal) {
+        // (por su tipo: las clases de aldeanos y gólems cambian de lugar entre versiones)
+        String tipo = net.minecraft.world.entity.EntityType.getKey(e.getType()).getPath();
+        if (e instanceof net.minecraft.world.entity.player.Player || NO_TOCAR.contains(tipo)
+                || e instanceof net.minecraft.world.entity.OwnableEntity o && o.getOwner() != null) {
             return false;
         }
         return !(e instanceof net.minecraft.world.entity.animal.Animal) || blanco == null || !(blanco instanceof net.minecraft.world.entity.monster.Enemy);
     }
+
+    /** A quiénes nunca les pega por su cuenta: aldeanos, comerciantes, gólems y el ajolote... */
+    private static final java.util.Set<String> NO_TOCAR = java.util.Set.of("villager", "wandering_trader", "iron_golem", "snow_golem", "allay",
+            "axolotl", "cat", "parrot", "fox", "frog", "armadillo", "sniffer", "camel");
 
     private static DamageSource fuente(Espiritin a) {
         return a.level().damageSources().mobAttack(a);

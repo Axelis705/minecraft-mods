@@ -547,8 +547,8 @@ public class Espiritin extends CoreMob {
             return false;
         }
         Entity quien = src.getEntity();
-        return quien == null || !(esDueno(quien) || quien instanceof Espiritin || quien instanceof net.minecraft.world.entity.TamableAnimal t
-                && dueno != null && dueno.equals(t.getOwnerUUID()));
+        return quien == null || !(esDueno(quien) || quien instanceof Espiritin || quien instanceof net.minecraft.world.entity.OwnableEntity o
+                && o.getOwner() != null && esDueno(o.getOwner()));
     }
 
     /** Antes del golpe: si lo mataría, se queda con media vida para desmayarse en vez de morir. */

@@ -486,6 +486,11 @@ public final class Espiritus {
             Plat.msg(p, Component.translatable("spiritlings.sin_espiritu"), true);
             return;
         }
+        if (desmayado(p, e)) {
+            // desmayado no se le puede llamar (y la orden no se guarda: así, ya recuperado, sale al primer llamado)
+            Plat.msg(p, Component.translatable("spiritlings.desmayado.espera", nombre(p, e), desmayoFalta(p, e)), true);
+            return;
+        }
         CompoundTag t = datos(p);
         boolean fuera = !Nbt.b(t, "fuera");
         t.putBoolean("fuera", fuera);
