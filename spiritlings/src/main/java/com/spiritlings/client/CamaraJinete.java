@@ -30,7 +30,7 @@ public final class CamaraJinete {
         Minecraft mc = Minecraft.getInstance();
         var yo = mc.player;
         if (roto || yo == null || !(yo.getVehicle() instanceof Espiritin ent) || !ent.mayor() || mc.options.getCameraType() != CameraType.THIRD_PERSON_BACK
-                || e.getCamera().getEntity() != yo || com.axeliscore.cine.client.CamaraCine.activa()) {
+                || mc.getCameraEntity() != yo || com.axeliscore.cine.client.CamaraCine.activa()) {
             return;
         }
         //#if MC < 1.20.5
