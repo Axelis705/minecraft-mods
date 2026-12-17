@@ -1,0 +1,149 @@
+[17Dec2026 15:01:17.811] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientuserdev, --version, MOD_DEV, --assetIndex, 5, --assetsDir, /home/runner/.gradle/caches/forge_gradle/assets, --gameDir, ., --fml.forgeVersion, 47.4.10, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, --quickPlaySingleplayer, prueba, --width, 1920, --height, 1080]
+[17Dec2026 15:01:17.814] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1021-aws
+[17Dec2026 15:01:17.886] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/spiritlings/run/config/fml.toml is not correct. Correcting
+[17Dec2026 15:01:17.887] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[17Dec2026 15:01:17.888] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
+[17Dec2026 15:01:17.889] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[17Dec2026 15:01:17.889] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[17Dec2026 15:01:17.889] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[17Dec2026 15:01:17.889] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[17Dec2026 15:01:17.889] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[17Dec2026 15:01:17.890] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[17Dec2026 15:01:17.890] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[17Dec2026 15:01:17.890] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[17Dec2026 15:01:17.890] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[17Dec2026 15:01:17.891] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[17Dec2026 15:01:17.891] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[17Dec2026 15:01:17.905] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[17Dec2026 15:01:17.950] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar%23116!/ Service=ModLauncher Env=CLIENT
+[17Dec2026 15:01:18.215] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/javafmllanguage/1.20.1-47.4.10/ccc533c7dd67e0983217197d7549c8b49e7ab453/javafmllanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[17Dec2026 15:01:18.217] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/lowcodelanguage/1.20.1-47.4.10/e9a2879fe3612ea34b9728ec2633304a1e67d480/lowcodelanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[17Dec2026 15:01:18.218] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/mclanguage/1.20.1-47.4.10/ec5cefbbc65c67302b8fac317010faab85fa14b9/mclanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[17Dec2026 15:01:18.219] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlcore/1.20.1-47.4.10/94dae566be650566ea9115a1414ab76bfcf5a804/fmlcore-1.20.1-47.4.10.jar is missing mods.toml file
+[17Dec2026 15:01:18.276] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[17Dec2026 15:01:19.542] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientuserdev' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.gradle/caches/forge_gradle/assets, --assetIndex, 5, --quickPlaySingleplayer, prueba, --width, 1920, --height, 1080]
+[17Dec2026 15:01:22.425] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 188 Datafixer optimizations took 131 milliseconds
+[17Dec2026 15:01:23.921] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.10_mapped_official_1.20.1/forge-1.20.1-47.4.10_mapped_official_1.20.1.jar%23181!/assets/.mcassetsroot' uses unexpected schema
+[17Dec2026 15:01:23.921] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.10_mapped_official_1.20.1/forge-1.20.1-47.4.10_mapped_official_1.20.1.jar%23181!/data/.mcassetsroot' uses unexpected schema
+[17Dec2026 15:01:23.933] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[17Dec2026 15:01:23.940] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[17Dec2026 15:01:24.075] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.1 build 7
+[17Dec2026 15:01:25.751] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: spiritlings usa Axelis Core 2.0.1 (API 25)
+[17Dec2026 15:01:25.786] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.10, for MC 1.20.1 with MCP 20230612.114412
+[17Dec2026 15:01:25.786] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v47.4.10 Initialized
+[17Dec2026 15:01:25.883] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: Axelis Core 2.0.1 (API 25)
+[17Dec2026 15:01:26.636] [Render thread/INFO] [net.minecraftforge.gametest.ForgeGameTestHooks/]: Enabled Gametest Namespaces: [spiritlings]
+[17Dec2026 15:01:26.958] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources
+[17Dec2026 15:01:26.981] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/spiritlings/run/config/forge-client.toml is not correct. Correcting
+[17Dec2026 15:01:26.982] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SimpleCommentedConfig:{}. 
+[17Dec2026 15:01:26.983] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.alwaysSetupTerrainOffThread was corrected from null to its default, false. 
+[17Dec2026 15:01:26.983] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.experimentalForgeLightPipelineEnabled was corrected from null to its default, false. 
+[17Dec2026 15:01:26.983] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[17Dec2026 15:01:26.983] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.useCombinedDepthStencilAttachment was corrected from null to its default, false. 
+[17Dec2026 15:01:26.983] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.compressLanIPv6Addresses was corrected from null to its default, true. 
+[17Dec2026 15:01:26.983] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.calculateAllNormals was corrected from null to its default, false. 
+[17Dec2026 15:01:26.983] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.stabilizeDirectionGetNearest was corrected from null to its default, true. 
+[17Dec2026 15:01:26.983] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[17Dec2026 15:01:27.043] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[17Dec2026 15:01:27.135] [Worker-Main-1/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.0.06.hex, loading
+[17Dec2026 15:01:27.421] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.4.10 Target: 47.4.28
+[17Dec2026 15:01:28.217] [Worker-Main-3/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista (60 cuadros por segundo)
+[17Dec2026 15:01:30.603] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[17Dec2026 15:01:30.604] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[17Dec2026 15:01:30.623] [Render thread/INFO] [com.mojang.blaze3d.audio.Library/]: OpenAL initialized on device No Output
+[17Dec2026 15:01:30.624] [Render thread/INFO] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Sound engine started
+[17Dec2026 15:01:30.757] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[17Dec2026 15:01:30.771] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[17Dec2026 15:01:30.772] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[17Dec2026 15:01:30.773] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[17Dec2026 15:01:30.774] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[17Dec2026 15:01:30.779] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[17Dec2026 15:01:30.779] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[17Dec2026 15:01:30.779] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[17Dec2026 15:01:30.780] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[17Dec2026 15:01:30.967] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[17Dec2026 15:01:31.087] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[17Dec2026 15:01:31.088] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[17Dec2026 15:01:31.088] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[17Dec2026 15:01:31.176] [Render thread/INFO] [net.minecraftforge.registries.GameData/REGISTRIES]: Injecting existing registry data into this CLIENT instance
+[17Dec2026 15:01:32.237] [Render thread/INFO] [com.axeliscore.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[17Dec2026 15:01:32.244] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[17Dec2026 15:01:32.612] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 7 recipes
+[17Dec2026 15:01:32.694] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 1286 advancements
+[17Dec2026 15:01:33.047] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.20.1
+[17Dec2026 15:01:33.048] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[17Dec2026 15:01:33.328] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[17Dec2026 15:01:35.557] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 0 %
+[17Dec2026 15:01:35.558] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 0 %
+[17Dec2026 15:01:35.558] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 0 %
+[17Dec2026 15:01:35.558] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 0 %
+[17Dec2026 15:01:35.559] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 0 %
+[17Dec2026 15:01:35.857] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 0 %
+[17Dec2026 15:01:36.350] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 38 %
+[17Dec2026 15:01:36.526] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[17Dec2026 15:01:36.535] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 3189 ms
+[17Dec2026 15:01:36.694] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 8, from 10
+[17Dec2026 15:01:36.698] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 6, from 0
+[17Dec2026 15:01:36.784] [Render thread/WARN] [io.netty.util.internal.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[17Dec2026 15:01:37.096] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESCALA interfaz de 0 a 3
+[17Dec2026 15:01:37.290] [Netty Local Client IO #0/INFO] [net.minecraftforge.network.NetworkHooks/]: Connected to a modded server.
+[17Dec2026 15:01:37.351] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:dca1bad7] logged in with entity id 1 at (2.5, -60.0, 1.5)
+[17Dec2026 15:01:37.393] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev se conectó
+[17Dec2026 15:01:37.772] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=11
+[17Dec2026 15:01:37.831] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 2 advancements
+[17Dec2026 15:01:37.833] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR skin Axelis705 (brazos normales)
+[17Dec2026 15:01:38.180] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[17Dec2026 15:01:47.782] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Modo de juego de Dev cambiado a Creativo
+[17Dec2026 15:01:47.783] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Cambiando el tiempo a soleado
+[17Dec2026 15:01:47.790] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla doDaylightCycle cambió a "false"
+[17Dec2026 15:01:47.791] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla doMobSpawning cambió a "false"
+[17Dec2026 15:01:47.791] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla sendCommandFeedback cambió a "false"
+[17Dec2026 15:01:47.791] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla mobGriefing cambió a "false"
+[17Dec2026 15:01:47.791] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla doFireTick cambió a "false"
+[17Dec2026 15:01:47.834] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Modo de juego cambiado a Creativo
+[17Dec2026 15:01:51.541] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Eliminadas 70 entidades
+[17Dec2026 15:01:51.599] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 161 bloque(s) llenado(s) con éxito
+[17Dec2026 15:01:51.601] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 6000
+[17Dec2026 15:01:51.606] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron ítems en el inventario de Dev
+[17Dec2026 15:01:51.606] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: El objetivo no tiene efectos para borrar
+[17Dec2026 15:01:51.608] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[17Dec2026 15:01:51.625] [Server thread/INFO] [com.spiritlings.Spiritlings/]: SP_NACE Dev fuego fuego
+[17Dec2026 15:01:51.679] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] · Agáchate y hazle clic derecho: con la mano vacía lo acaricias; con un objeto, lo carga por ti.
+[17Dec2026 15:01:51.680] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] · Las golosinas de espíritu hacen crecer su lazo. En el nivel 10 evoluciona.
+[17Dec2026 15:01:51.680] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] · Haz una cama de espíritu y dale clic con tu compañero afuera: será suya. Con la flauta le das órdenes.
+[17Dec2026 15:01:51.681] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] · Ponle nombre: escribe /spiritlings nombre y el nombre que quieras (o usa una etiqueta).
+[17Dec2026 15:01:51.683] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 12 advancements
+[17Dec2026 15:01:54.562] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev ha alcanzado el objetivo [Más fuerte]
+[17Dec2026 15:01:54.606] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev ha alcanzado el objetivo [Más fuerte]
+[17Dec2026 15:01:54.608] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 13 advancements
+[17Dec2026 15:02:00.079] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev ha alcanzado el objetivo [¡Evolucionó!]
+[17Dec2026 15:02:00.079] [Server thread/INFO] [com.spiritlings.Spiritlings/]: SP_EVOLUCIONA Dev fuego forma 1
+[17Dec2026 15:02:00.129] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev ha alcanzado el objetivo [¡Evolucionó!]
+[17Dec2026 15:02:00.129] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 15 advancements
+[17Dec2026 15:02:05.630] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev ha completado el desafío [Forma final]
+[17Dec2026 15:02:05.631] [Server thread/INFO] [com.spiritlings.Spiritlings/]: SP_EVOLUCIONA Dev fuego forma 2
+[17Dec2026 15:02:05.640] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Ya es grande: agáchate y dale clic con la mano vacía para ponerle una montura; luego, clic para montarlo. Mira a donde quieras ir; salto: subir; correr: más rápido; agacharte: bajar.
+[17Dec2026 15:02:05.641] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev ha completado el desafío [Forma final]
+[17Dec2026 15:02:05.735] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 16 advancements
+[17Dec2026 15:02:08.604] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev comenzó a montar a Brasa
+[17Dec2026 15:02:08.670] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 16 advancements
+[17Dec2026 15:02:10.129] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR empieza E-19_vuelo (900 cuadros)
+[17Dec2026 15:03:36.814] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista E-19_vuelo cuadros=900 sonidos=19
+[17Dec2026 15:03:37.466] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-19_vuelo
+[17Dec2026 15:03:37.881] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev dejó de montar a Brasa
+[17Dec2026 15:03:38.716] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Eliminadas 34 entidades
+[17Dec2026 15:03:39.282] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=0 fallos=0
+[17Dec2026 15:03:39.323] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[17Dec2026 15:03:39.336] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Desconectado/a
+[17Dec2026 15:03:39.336] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev se desconectó
+[17Dec2026 15:03:39.347] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Stopping singleplayer server as player logged out
+[17Dec2026 15:03:39.382] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[17Dec2026 15:03:39.382] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[17Dec2026 15:03:39.382] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[17Dec2026 15:03:39.955] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[17Dec2026 15:03:40.008] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[17Dec2026 15:03:40.008] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[17Dec2026 15:03:40.032] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[17Dec2026 15:03:40.032] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[17Dec2026 15:03:40.032] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[17Dec2026 15:03:40.033] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
