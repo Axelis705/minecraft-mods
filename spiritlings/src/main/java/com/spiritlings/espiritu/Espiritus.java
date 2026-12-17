@@ -174,6 +174,18 @@ public final class Espiritus {
         return m;
     }
 
+    /**
+     * La hora del día (0..23999: 0 amanece, 6000 mediodía, 18000 medianoche). En 26.x el día lo lleva el reloj de la dimensión (el
+     * tiempo de juego sigue corriendo aunque pongas /time set), así que se lee de ahí.
+     */
+    public static long hora(net.minecraft.world.level.Level l) {
+        //#if MC >= 26.1
+        //$$ return Math.floorMod(l.getDefaultClockTime(), 24000L);
+        //#else
+        return Math.floorMod(l.getDayTime(), 24000L);
+        //#endif
+    }
+
     /** Cuáles monturas lleva, como lo ve el juego: 1 = la tuya, 2 = la de un amigo (se pueden sumar). */
     public static int bitsMonturas(ServerPlayer p, Elemento e) {
         ItemStack[] m = monturas(p, e);
@@ -877,7 +889,7 @@ public final class Espiritus {
             case LUZ -> {
                 if (lento) {
                     BlockPos pos = p.blockPosition();
-                    long hora = Plat.dayTime(p.level()) % 24000L;
+                    long hora = hora(p.level());
                     boolean oscuro = p.level().getBrightness(LightLayer.SKY, pos) < 6 || hora > 12800 && hora < 23200;
                     if (oscuro) {
                         Plat.efecto(p, "minecraft:night_vision", 320, 0);
@@ -901,7 +913,7 @@ public final class Espiritus {
                     Plat.efecto(p, "minecraft:invisibility", 30, 0);
                 }
                 if (lento && evo) {
-                    long hora = Plat.dayTime(p.level()) % 24000L;
+                    long hora = hora(p.level());
                     if (hora > 12800 && hora < 23200) {
                         Plat.efecto(p, "minecraft:speed", 100, 0);
                         // forma final: de noche también pegas más fuerte

@@ -385,7 +385,7 @@ public class Espiritin extends CoreMob {
             return;
         }
         this.noPhysics = true;
-        long hora = Plat.dayTime(level()) % 24000L;
+        long hora = Espiritus.hora(level());
         boolean noche = hora > 13000 && hora < 23000;
         double a = lugar * Math.PI * 2 / de + (noche ? 0 : vida * 0.012);
         // (los grandes necesitan más sitio alrededor del farol)
@@ -434,7 +434,7 @@ public class Espiritin extends CoreMob {
      */
     private void enElNido() {
         this.noPhysics = true;
-        long hora = Plat.dayTime(level()) % 24000L;
+        long hora = Espiritus.hora(level());
         boolean noche = hora > 13000 && hora < 23000;
         Vec3 c = Vec3.atBottomCenterOf(hogar);
         boolean grande = forma() == 2;
