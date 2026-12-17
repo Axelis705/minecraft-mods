@@ -341,7 +341,9 @@ public class Espiritin extends CoreMob {
             seguir(d);
         }
         // si su dueño lleva mucho rato quieto (30 s), el grande y el mediano se echan en el suelo delante de él a esperarlo
-        boolean echarse = !peleando && orden == SIGUE && estado == HOMBRO && esperando && quietud > 600 && forma() >= 1 && evoEn < 0 && nacerEn < 0;
+        // (la cría se echa un ratito antes de subirse a tu cabeza)
+        boolean echarse = !peleando && orden == SIGUE && estado == HOMBRO && esperando && evoEn < 0 && nacerEn < 0
+                && (forma() >= 1 ? quietud > 600 : quietud > 380 && quietud < 880);
         if (echarse || orden == QUIETO && quietoT > 200 && !peleando) {
             double piso = suelo(getX(), getZ(), Mth.floor(getY()));
             Vec3 v = getDeltaMovement();
@@ -353,7 +355,9 @@ public class Espiritin extends CoreMob {
             }
         } else if (echado) {
             echado = false;
-            playAction(peleando ? "lanzar" : "estirar");
+            if (estado == HOMBRO) {
+                playAction(peleando ? "lanzar" : "estirar");
+            }
         }
         super.aiStep();
         // de frente a donde mira su dueño; si el dueño está quieto (y va al hombro), lo mira a él; peleando, a su blanco

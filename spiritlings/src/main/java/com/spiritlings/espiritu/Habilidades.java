@@ -210,6 +210,15 @@ public final class Habilidades {
         Vec3 donde = t.position().add(0, t.getBbHeight() * 0.6, 0);
         ServerLevel l = (ServerLevel) a.level();
         Efectos.lanzar(l, M + ":golpe_" + e.id, donde);
+        // tres rayas de garra cruzando al blanco, de arriba a un lado hacia abajo al otro
+        float yaw = a.getYRot() * (float) Math.PI / 180F;
+        Vec3 der = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw)), adelante = new Vec3(-Math.sin(yaw), 0, Math.cos(yaw));
+        int lado = a.getRandom().nextBoolean() ? 1 : -1;
+        Vec3 dir = der.scale(lado).add(0, -0.9, 0).normalize();
+        for (int i = -1; i <= 1; i++) {
+            Vec3 desde = donde.add(der.scale(-0.65 * lado)).add(0, 0.55, 0).add(adelante.scale(-0.3)).add(der.scale(i * 0.18)).add(0, i * 0.12, 0);
+            Efectos.lanzar(l, M + ":zarpazo_" + e.id, desde, dir, Math.max(1F, t.getBbHeight() * 0.7F));
+        }
         Combate.sonido(l, donde, "minecraft:entity.player.attack.strong", 0.7F, 1.4F - a.forma() * 0.2F);
         Espiritus.voz(a, 0.8F);
         danar(a, t, dano, d);

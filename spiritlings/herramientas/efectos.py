@@ -273,6 +273,11 @@ def pelea():
             {"particula": "chispa_luz", "color": "#FFFFFF", "color2": c, "tam": 0.1, "vida": 18, "gravedad": 0.03, "forma": "esfera", "radio": 0.3,
              "cuantas": 18, "velocidad": 0.35, "hacia": "afuera"},
         ] + sabor(e, 12, 0.6, 0.2))
+        # zarpazo: una raya de luz (el juego tira tres, como garras)
+        guardar("zarpazo_" + e, [
+            {"particula": "luz", "color": "#FFFFFF", "color2": c, "tam": 0.22, "tam2": 0.05, "vida": 7, "brillo": 1.2, "forma": "linea", "largo": 1.3,
+             "cuantas": 14, "duracion": 3, "velocidad": 0, "hacia": "nada"},
+        ])
         # estela de sus proyectiles: un núcleo que brilla, un halo y lo suyo, que se queda atrás
         guardar("estela_" + e, [
             {"particula": "luz", "color": c2, "color2": c, "tam": 0.55, "tam2": 0.1, "vida": 8, "brillo": 1.1, "forma": "punto", "cuantas": 1, "velocidad": 0},
