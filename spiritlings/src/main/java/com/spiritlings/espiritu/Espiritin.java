@@ -32,8 +32,11 @@ import net.minecraft.world.phys.Vec3;
 public class Espiritin extends CoreMob {
     /** Lo que hace de vez en cuando si está tranquilo (los primeros salen más seguido). */
     private static final String[] GESTOS = {"curioso", "curioso", "colita", "colita", "estirar", "sacudir", "saludar", "happy"};
-    /** (Cliente) ¿Se le puede hacer clic? Solo agachado o con una golosina en la mano, para que no estorbe al picar ni al pelear. */
-    public static BooleanSupplier tocable = () -> true;
+    /**
+     * (Cliente) ¿Se le puede hacer clic? Agachado, con una golosina o una etiqueta en la mano, o cuando está quieto delante de ti
+     * esperándote (y no traes una herramienta o un arma): así no estorba al picar ni al pelear.
+     */
+    public static java.util.function.Predicate<Espiritin> tocable = e -> true;
     /** (Cliente) El brillito que va soltando; lo pone el cliente. */
     public static Consumer<Espiritin> aura = e -> {
     };
@@ -56,6 +59,13 @@ public class Espiritin extends CoreMob {
     private int paseo = 500;
     /** Dónde estaba su dueño el tick anterior (para adelantarse a su paso cuando va en su cabeza). */
     private Vec3 antes, paso = Vec3.ZERO;
+    /**
+     * Hacia dónde camina su dueño (no hacia dónde mira: así no gira con la cámara), si está esperando delante de él, hacia dónde miraba
+     * su dueño cuando se detuvo, y ticks desde que su dueño picó o pegó (mientras pica no se le pone enfrente).
+     */
+    private float rumbo, esperaYaw;
+    private boolean esperando;
+    private int picando;
 
     public Espiritin(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -137,18 +147,33 @@ public class Espiritin extends CoreMob {
         }
         vida++;
         // lo que su dueño avanzó en este tick (en el servidor la velocidad de un jugador no dice nada: se mide por su posición)
+        if (antes == null) {
+            rumbo = d.getYRot();
+        }
         paso = antes == null ? Vec3.ZERO : d.position().subtract(antes);
         antes = d.position();
-        boolean quieto = paso.horizontalDistanceSqr() < 0.0004 && distanceToSqr(d) < 9;
-        quietud = quieto && !d.isShiftKeyDown() ? quietud + 1 : 0;
+        boolean quieto = paso.horizontalDistanceSqr() < 0.0004 && distanceToSqr(d) < 100;
+        quietud = quieto ? quietud + 1 : 0;
+        if (paso.horizontalDistanceSqr() > 0.0004) {
+            // hacia donde camina, suavecito (girar la cámara no lo mueve)
+            rumbo = Mth.rotLerp(0.15F, rumbo, (float) (Mth.atan2(-paso.x, paso.z) * 180 / Math.PI));
+        }
+        picando = d.swinging ? 50 : Math.max(0, picando - 1);
+        // si su dueño se queda un rato quieto (5 s, sin picar ni pelear), se va despacito a ponerse delante de él, mirándolo
+        boolean esperar = estado == HOMBRO && frente <= 0 && pausa <= 0 && evoEn < 0 && quietud > 100 && picando <= 0;
+        if (esperar && (!esperando || Math.abs(Mth.wrapDegrees(d.getYHeadRot() - esperaYaw)) > 75)) {
+            // recién se detuvo, o se volteó a otro lado: su lugar es delante de donde mira ahora
+            esperaYaw = d.getYHeadRot();
+        }
+        esperando = esperar;
         if (evoEn < 0) {
             decidir(d);
         }
         seguir(d);
         super.aiStep();
         // de frente a donde mira su dueño; si el dueño está quieto (y va al hombro), lo mira a él
-        boolean loMira = estado == HOMBRO && (quieto || frente > 0 || pausa > 0);
-        float hacia = loMira ? (float) (Mth.atan2(d.getZ() - getZ(), d.getX() - getX()) * 180 / Math.PI) - 90F : d.getYHeadRot();
+        boolean loMira = estado == HOMBRO && (esperando || frente > 0 || pausa > 0);
+        float hacia = loMira ? (float) (Mth.atan2(d.getZ() - getZ(), d.getX() - getX()) * 180 / Math.PI) - 90F : rumbo;
         float giro = Mth.rotLerp(0.25F, getYRot(), hacia);
         setYRot(giro);
         setYHeadRot(giro);
@@ -252,23 +277,21 @@ public class Espiritin extends CoreMob {
         }
         if (frente > 0) {
             frente--;
-        } else if (estado == HOMBRO && Espiritus.vueltas() && --paseo <= 0) {
-            // de vez en cuando se da una vuelta por delante, para que lo veas
-            paseo = 500 + getRandom().nextInt(500);
-            frente = 70;
         }
-        float yaw = d.getYRot() * Mth.DEG_TO_RAD;
+        // caminando va a un lado según hacia dónde camina su dueño (no según la cámara); esperando, delante de donde miraba al
+        // detenerse; para enseñarse (truco, subir de nivel) delante de donde mira ahora
+        float yaw = (esperando ? esperaYaw : frente > 0 ? d.getYHeadRot() : rumbo) * Mth.DEG_TO_RAD;
         // al hombro: a la derecha y un poco atrás; en la cabeza: encima; asustado: escondido detrás; dormido: sobre su dueño
         // (el bebé cabe junto al hombro; el joven va un poco más abajo y aparte; el adulto es grande: vuela a un lado y atrás)
         int edad = forma();
         double der = edad == 2 ? 1.9 : edad == 1 ? 1.0 : 0.8, atras = edad == 2 ? 1.2 : edad == 1 ? 0.45 : 0.35;
         double alto = d.getBbHeight() * (edad == 2 ? 0.5 : edad == 1 ? 0.6 : 0.72) + (d.isShiftKeyDown() ? -0.1 : 0), pegado = 0.22;
-        if (estado == HOMBRO && frente > 0) {
-            // delante de su dueño, a la altura de los ojos y un poco a la derecha
+        if (estado == HOMBRO && (frente > 0 || esperando)) {
+            // delante de su dueño, un poco abajo de la mira y a la derecha (no tapa lo que miras)
             der = edad == 2 ? 0.9 : 0.55;
             atras = edad == 2 ? -3.8 : edad == 1 ? -2.2 : -1.7;
             alto = d.getEyeHeight() - (edad == 2 ? 1.25 : edad == 1 ? 0.85 : 0.45);
-            pegado = 0.3;
+            pegado = esperando ? 0.05 : 0.3;
         } else if (estado == CABEZA) {
             der = 0;
             atras = 0;
@@ -292,6 +315,10 @@ public class Espiritin extends CoreMob {
             lugar = lugar.add(paso.scale(3));
             pegado = 1.0;
         }
+        if (esperando) {
+            // esperando no se queda tieso: flota de aquí para allá, muy poquito y despacio
+            lugar = lugar.add(Math.sin(vida * 0.031) * 0.14, Math.sin(vida * 0.047) * 0.07, Math.cos(vida * 0.023) * 0.1);
+        }
         Vec3 falta = lugar.subtract(position());
         double lejos = falta.length();
         if (lejos > 20) {
@@ -304,7 +331,8 @@ public class Espiritin extends CoreMob {
             // si su dueño sube o baja (salta, cae, lo atrapa Soplo), va con él: no se queda arriba en las caídas
             v = v.add(0, paso.y, 0);
         }
-        double tope = Math.max(1.4, paso.length() + 0.8);
+        // esperando va sin prisa (como 1 bloque por segundo); acompañándote, al paso que haga falta
+        double tope = esperando ? 0.055 : Math.max(1.4, paso.length() + 0.8);
         if (v.length() > tope) {
             v = v.normalize().scale(tope);
         }
@@ -334,7 +362,9 @@ public class Espiritin extends CoreMob {
         } else if (musica || lluvia && elemento() == Elemento.AGUA) {
             // con música bailan todos; y el de agua, también bajo la lluvia
             nuevo = BAILA;
-        } else if (forma() == 0 && (estado == CABEZA ? !d.isSprinting() && !d.isSwimming() && !d.isFallFlying() && d.hurtTime == 0 : quietud > 160)) {
+        } else if (forma() == 0 && (estado == CABEZA ? !d.isSprinting() && !d.isSwimming() && !d.isFallFlying() && d.hurtTime == 0
+                : quietud > 900 && !d.isShiftKeyDown())) {
+            // (si lo dejas mucho rato delante de ti, se cansa y se sube a tu cabeza: 45 s)
             // solo de bebé cabe en la cabeza de su dueño
             nuevo = CABEZA;
         } else {
@@ -383,6 +413,11 @@ public class Espiritin extends CoreMob {
                 }
             }
         }
+    }
+
+    /** ¿Está esperando a su dueño, delante de él (porque se quedó quieto un rato)? */
+    public boolean esperando() {
+        return esperando;
     }
 
     /** Qué está haciendo ({@link #HOMBRO}, {@link #CABEZA}, {@link #ASUSTADO}, {@link #BAILA}, {@link #DUERME}). */
@@ -503,7 +538,7 @@ public class Espiritin extends CoreMob {
 
     @Override
     public boolean isPickable() {
-        return !level().isClientSide() || tocable.getAsBoolean();
+        return !level().isClientSide() || tocable.test(this);
     }
 
     @Override

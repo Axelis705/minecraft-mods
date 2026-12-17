@@ -79,7 +79,11 @@ public final class Comandos {
             Spiritlings.LOGGER.info("SP_MACETA etapa={} elemento={} sed={}", ya.getValue(com.spiritlings.bloque.MacetaBlock.ETAPA),
                     el == null ? "nada" : el.id, ya.getValue(com.spiritlings.bloque.MacetaBlock.SED));
             return 1;
-        })).then(Commands.literal("estado").then(Commands.argument("elemento", StringArgumentType.word())
+        })).then(Commands.literal("forzar").then(Commands.argument("elemento", StringArgumentType.word()).executes(c -> {
+            // la siguiente semilla que se plante será de ese elemento (para pruebas)
+            com.spiritlings.bloque.MacetaBlock.forzar = Elemento.de(StringArgumentType.getString(c, "elemento"));
+            return com.spiritlings.bloque.MacetaBlock.forzar == null ? 0 : 1;
+        }))).then(Commands.literal("estado").then(Commands.argument("elemento", StringArgumentType.word())
                 .then(Commands.argument("etapa", IntegerArgumentType.integer(0, 4)).then(Commands.argument("sed", IntegerArgumentType.integer(0, 1)).executes(c -> {
             // pone ahí una maceta ya en ese estado (para fotos): elemento («nada» = todavía no se sabe), etapa 0-4 y sed 0/1
             net.minecraft.core.BlockPos pos = net.minecraft.core.BlockPos.containing(c.getSource().getPosition());

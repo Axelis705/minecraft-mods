@@ -167,6 +167,22 @@ public final class Espiritus {
     // ------------------------------------------------------------------ nacer, llamar, guardar, elegir
 
     /** Nace un espiritín nuevo de ese elemento en ese lugar y se queda como compañero. false si el jugador ya lo tenía. */
+    /**
+     * El elemento que le toca a una semilla nueva de ese jugador: al azar entre los que todavía no tiene (el secreto sale cinco veces
+     * menos). null si ya los tiene todos.
+     */
+    public static Elemento azar(ServerPlayer p, net.minecraft.util.RandomSource r) {
+        java.util.List<Elemento> bolsa = new java.util.ArrayList<>();
+        for (Elemento e : Elemento.values()) {
+            if (!tiene(p, e)) {
+                for (int k = e.secreto() ? 1 : 5; k > 0; k--) {
+                    bolsa.add(e);
+                }
+            }
+        }
+        return bolsa.isEmpty() ? null : bolsa.get(r.nextInt(bolsa.size()));
+    }
+
     public static boolean nacer(ServerPlayer p, Elemento e, Vec3 donde) {
         if (tiene(p, e)) {
             return false;

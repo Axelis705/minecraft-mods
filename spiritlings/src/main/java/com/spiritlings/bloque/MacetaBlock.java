@@ -37,9 +37,10 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * La maceta de espíritu: aquí se <b>cultiva</b> al espiritín. Se le planta una semilla de espíritu y hay que regarla tres veces con
- * lo suyo: <b>lo primero que le des decide de qué elemento será</b> (lava y cosas de fuego → Brasa; agua → Gota; polvo de hueso →
- * Brote; hielo o nieve → Soplo; polvo de piedra luminosa → Lucero; y hay un secreto). Cada riego la hace crecer una etapa: brote,
+ * La maceta de espíritu: aquí se <b>cultiva</b> al espiritín. Se le planta una semilla de espíritu y <b>la semilla decide al azar
+ * quién será</b> (uno que su dueño todavía no tenga; el secreto sale poco). Desde el principio pide con su globito lo que
+ * necesita (lava y cosas de fuego para Brasa, agua para Gota, polvo de hueso para Brote, hielo o nieve para Soplo, polvo de piedra
+ * luminosa para Lucero) y hay que regarla tres veces con eso. Cada riego la hace crecer una etapa: brote,
  * capullo chico, capullo grande y, al final, abre los ojos: con un clic nace y se va contigo.
  * <p>Todo se guarda en el estado del bloque ({@link #ETAPA}, {@link #ELEMENTO}, {@link #SED}, {@link #FACING}); el tiempo de cada
  * etapa lo lleva un tick programado. Cuando tiene sed le sale encima un globito con el dibujo de lo que pide.
@@ -59,6 +60,8 @@ public class MacetaBlock extends CoreBlock {
 
     /** (Para las pruebas) Cuántas veces se plantó, se regó, creció una etapa y nació alguien de una maceta. */
     public static int plantadas, riegos, crecidas, nacidos;
+    /** (Pruebas: /spiritlings maceta forzar) Lo que saldrá en la siguiente semilla que se plante, en vez del azar. */
+    public static Elemento forzar;
 
     public MacetaBlock(Properties props) {
         super(props);
@@ -109,16 +112,23 @@ public class MacetaBlock extends CoreBlock {
         if (etapa == 0) {
             // vacía: se le planta la semilla
             if (enMano.getItem() == ModRegistry.SEMILLA.get()) {
+                // la semilla decide quién será (uno que todavía no tengas)
+                Elemento sale = forzar != null ? forzar : Espiritus.azar(p, sl.getRandom());
+                forzar = null;
+                if (sale == null) {
+                    Plat.msg(p, Component.translatable("spiritlings.maceta.todos"), true);
+                    return Plat.ok(false);
+                }
                 if (!p.isCreative()) {
                     enMano.shrink(1);
                 }
-                sl.setBlock(pos, st.setValue(ETAPA, 1).setValue(ELEMENTO, 0).setValue(SED, true), 3);
+                sl.setBlock(pos, st.setValue(ETAPA, 1).setValue(ELEMENTO, sale.ordinal() + 1).setValue(SED, true), 3);
                 Combate.sonido(sl, arriba, "minecraft:item.crop.plant", 1F, 1.1F);
                 Combate.sonido(sl, arriba, "minecraft:block.amethyst_block.chime", 0.7F, 1.4F);
                 Efectos.lanzar(sl, Spiritlings.MODID + ":nivel", arriba, new Vec3(0, 1, 0), 0.5F);
                 plantadas++;
                 Espiritus.logro(p, "maceta");
-                Plat.msg(p, Component.translatable("spiritlings.maceta.plantada"), true);
+                Plat.msg(p, Component.translatable("spiritlings.maceta.plantada", Component.translatable("spiritlings.maceta.pide." + sale.id)), true);
             } else {
                 Plat.msg(p, Component.translatable("spiritlings.maceta.vacia"), true);
             }

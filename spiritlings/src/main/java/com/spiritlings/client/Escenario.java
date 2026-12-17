@@ -28,6 +28,28 @@ final class Escenario {
     }
 
     /** Qué está haciendo mi espiritín (se mira en el servidor del propio juego); -1 si no está afuera. */
+    /** ¿El espiritín me está esperando? */
+    private static boolean espera() {
+        var servidor = Minecraft.getInstance().getSingleplayerServer();
+        Espiritin e = servidor == null || servidor.getPlayerList().getPlayers().isEmpty() ? null : Espiritus.afuera(servidor.getPlayerList().getPlayers().get(0));
+        return e != null && e.esperando();
+    }
+
+    /** ¿El espiritín está delante de mí, a la vista (en el servidor)? */
+    private static boolean delante() {
+        var servidor = Minecraft.getInstance().getSingleplayerServer();
+        if (servidor == null || servidor.getPlayerList().getPlayers().isEmpty()) {
+            return false;
+        }
+        var p = servidor.getPlayerList().getPlayers().get(0);
+        Espiritin e = Espiritus.afuera(p);
+        if (e == null) {
+            return false;
+        }
+        net.minecraft.world.phys.Vec3 hacia = e.position().subtract(p.getEyePosition());
+        return hacia.lengthSqr() < 30 && hacia.normalize().dot(p.getLookAngle()) > 0.55;
+    }
+
     private static int estado() {
         var servidor = Minecraft.getInstance().getSingleplayerServer();
         if (servidor == null || servidor.getPlayerList().getPlayers().isEmpty()) {
@@ -194,15 +216,19 @@ final class Escenario {
                 t.check(etapa(6, 6) == 0 && maceta(6, 6) != null, "la maceta se pone con un clic y está vacía");
                 t.cmd("item replace entity @a weapon.mainhand with spiritlings:semilla");
             });
-            t.add("plantar (clic de verdad)", 900, () -> clicEn(6, -60, 6));
+            t.add("plantar (clic de verdad)", 900, () -> {
+                t.cmd("spiritlings maceta forzar fuego");
+                clicEn(6, -60, 6);
+            });
             t.photo("14_maceta_plantada", 500, () -> {
-                t.check(MacetaBlock.plantadas == mac[0] + 1 && etapa(6, 6) == 1 && sed(6, 6), "la semilla queda plantada y pide que la rieguen (etapa " + etapa(6, 6) + ")");
+                t.check(MacetaBlock.plantadas == mac[0] + 1 && etapa(6, 6) == 1 && sed(6, 6) && "fuego".equals(elemento(6, 6)),
+                        "la semilla queda plantada, ya sabe quién será y pide que la rieguen (etapa " + etapa(6, 6) + ", " + elemento(6, 6) + ")");
                 t.check(Nbt.b(datos(), "logro.maceta"), "se apunta el logro de plantar");
             });
             t.add("lava en la mano", 700, () -> t.cmd("item replace entity @a weapon.mainhand with minecraft:lava_bucket"));
             t.add("regar con lava (clic de verdad)", 900, () -> clicEn(6, -60, 6));
             t.photo("15_maceta_regada", 400, () -> t.check(MacetaBlock.riegos == mac[1] + 1 && "fuego".equals(elemento(6, 6)) && !sed(6, 6),
-                    "lo primero que le doy (lava) decide que será de fuego, y deja de tener sed (" + elemento(6, 6) + ")"));
+                    "la riego con lo que pide (lava) y deja de tener sed (" + elemento(6, 6) + ")"));
             // la primera etapa crece sola, con su tiempo de verdad (40 s); las otras dos se adelantan con el comando de prueba
             t.waitFor("la maceta crece sola con el tiempo", 90000, () -> etapa(6, 6) == 2);
             t.photo("16_maceta_capullo", 400, () -> t.check(sed(6, 6) && MacetaBlock.crecidas == mac[2] + 1, "al crecer vuelve a tener sed"));
@@ -294,9 +320,23 @@ final class Escenario {
                 t.check(estado() == Espiritin.HOMBRO, "mientras camino sigue al hombro (" + estado() + ")");
                 t.lookFrom(0.5, -60, -6.5, 0.5, -59, 6.5);
             });
-            t.add("quieto", 9500, () -> {
+            t.add("quieto un momento", 2500, () -> t.check(!espera(), "si me detengo un momento, no se me pone enfrente de golpe"));
+            t.waitFor("quieto un rato: se pone delante, sin prisa", 15000, () -> espera() && delante());
+            t.photo("33a_te_espera", 2500, () -> {
+                camara(CameraType.FIRST_PERSON);
+                t.check(espera() && delante(), "quieto un rato, me espera delante (a la vista)");
             });
-            t.photo("33_en_la_cabeza", 300, () -> t.check(estado() == Espiritin.CABEZA, "si me quedo quieto se me sube a la cabeza (" + estado() + ")"));
+            t.photo("33b_te_espera_lado", 600, () -> camara(CameraType.THIRD_PERSON_FRONT));
+            t.add("girar la cámara", 2500, () -> {
+                camara(CameraType.FIRST_PERSON);
+                t.cmd("execute as @a at @s run tp @s ~ ~ ~ ~40 ~");
+            });
+            t.add("girar poquito no lo mueve", 300, () -> t.check(espera(), "si giro un poco la cámara sigue esperándome"));
+            t.waitFor("quieto mucho rato: se me sube a la cabeza", 50000, () -> estado() == Espiritin.CABEZA);
+            t.photo("33_en_la_cabeza", 300, () -> {
+                camara(CameraType.THIRD_PERSON_BACK);
+                t.check(estado() == Espiritin.CABEZA, "si me quedo quieto mucho rato se me sube a la cabeza (" + estado() + ")");
+            });
             t.add("creeper", 2000, () -> {
                 t.cmd("summon minecraft:creeper 3.5 -60 -4.5 {NoAI:1b,PersistenceRequired:1b}");
                 camara(CameraType.THIRD_PERSON_BACK);

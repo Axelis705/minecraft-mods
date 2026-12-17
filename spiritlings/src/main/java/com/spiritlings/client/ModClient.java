@@ -69,11 +69,22 @@ public final class ModClient {
     public static void onClientSetup(FMLClientSetupEvent e) {
         com.axeliscore.ui.ScreenRegistry.register(Espiritus.PANTALLA, EspirituScreen::new);
         com.axeliscore.fx.client.Hud.add(HudEspiritu::dibujar);
-        // solo se le puede hacer clic agachado (o con una golosina o una etiqueta en la mano): así no estorba al picar ni al pelear
-        Espiritin.tocable = () -> {
+        // se le hace clic agachado, con una golosina o una etiqueta en la mano, o cuando te espera quieto delante de ti y no traes
+        // una herramienta ni un arma: así no estorba al picar ni al pelear
+        Espiritin.tocable = ent -> {
             var yo = Minecraft.getInstance().player;
-            return yo != null && (yo.isShiftKeyDown() || yo.getMainHandItem().getItem() == com.spiritlings.registry.ModRegistry.GOLOSINA.get()
-                    || "minecraft:name_tag".equals(com.axeliscore.plat.Plat.itemId(yo.getMainHandItem().getItem())));
+            if (yo == null) {
+                return false;
+            }
+            var mano = yo.getMainHandItem();
+            if (yo.isShiftKeyDown() || mano.getItem() == com.spiritlings.registry.ModRegistry.GOLOSINA.get()
+                    || "minecraft:name_tag".equals(com.axeliscore.plat.Plat.itemId(mano.getItem()))) {
+                return true;
+            }
+            boolean quieto = ent.position().distanceToSqr(ent.xo, ent.yo, ent.zo) < 0.0004 && yo.getDeltaMovement().horizontalDistanceSqr() < 0.001;
+            net.minecraft.world.phys.Vec3 hacia = ent.position().add(0, ent.getBbHeight() * 0.5, 0).subtract(yo.getEyePosition());
+            boolean delante = hacia.lengthSqr() < 36 && hacia.normalize().dot(yo.getLookAngle()) > 0.6;
+            return quieto && delante && !mano.isDamageableItem();
         };
         // el brillito que va soltando (más seguido el evolucionado)
         Espiritin.aura = ent -> {
