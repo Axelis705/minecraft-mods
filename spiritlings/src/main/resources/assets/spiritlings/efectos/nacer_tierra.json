@@ -97,11 +97,58 @@
    "hacia": "nada"
   },
   {
+   "particula": "onda_suelo",
+   "color": "#FFFFFF",
+   "color2": "#7BD45A",
+   "tam": 0.3,
+   "tam2": 5.0,
+   "vida": 22,
+   "brillo": 1.0,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0,
+   "retraso": 2
+  },
+  {
+   "particula": "onda",
+   "color": "#FFFFFF",
+   "color2": "#E4FFB0",
+   "tam": 0.2,
+   "tam2": 3.4,
+   "vida": 12,
+   "brillo": 0.9,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "totem",
    "forma": "esfera",
    "radio": 0.3,
    "alto": 0.6,
-   "cuantas": 16,
-   "velocidad": 0.16,
+   "cuantas": 26,
+   "velocidad": 0.42,
+   "hacia": "afuera"
+  },
+  {
+   "particula": "destello",
+   "color": "#E4FFB0",
+   "tam": 0.45,
+   "vida": 18,
+   "forma": "esfera",
+   "radio": 2.4,
+   "cuantas": 24,
+   "duracion": 22,
+   "velocidad": 0.01,
+   "hacia": "abajo",
+   "retraso": 8
+  },
+  {
+   "forma": "esfera",
+   "radio": 0.3,
+   "alto": 0.6,
+   "cuantas": 22,
+   "velocidad": 0.22,
    "hacia": "afuera",
    "particula": "hoja",
    "retraso": 10
@@ -110,8 +157,8 @@
    "forma": "esfera",
    "radio": 0.3,
    "alto": 0.6,
-   "cuantas": 8,
-   "velocidad": 0.16,
+   "cuantas": 11,
+   "velocidad": 0.22,
    "hacia": "afuera",
    "particula": "feliz",
    "retraso": 10

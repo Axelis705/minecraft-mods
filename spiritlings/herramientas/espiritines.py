@@ -1111,59 +1111,149 @@ def animaciones():
         return d
     an.append(anim("dormir", 4.0, dormir, True))
 
-    # ---- nacer: sale de la nada girando, crece de más y se acomoda
+    # ---- nacer (4 s, junto con lo que hace el juego): 1.7 s escondido en el capullo mientras la maceta se carga de luz; ¡se abre!
+    #      y sale disparado girando, hecho bolita; flota, se desenrolla, abre las alas, abre los ojos, da su primer grito y baja
+    ABRE = 1.7
+
+    def latido(t, veces, fuerza=0.13, dura=0.28):
+        """Un golpecito de tamaño en cada tiempo de `veces` (se infla y vuelve)."""
+        return sum(fuerza * golpe(t, t0, t0 + dura) for t0 in veces)
+
     def nacer(t):
-        d = vivo(t, T=1.6, alas=1.4, veces=(1.2,))
-        k = clave(t, [(0, 0.01), (0.6, 1.25), (0.9, 0.92), (1.2, 1), (1.6, 1)])
+        d = vivo(t, T=1.6, alas=0.0, veces=())
+        if t < ABRE:
+            pon(d, "flota", "scale", [0.001, 0.001, 0.001])
+            return d
+        u = t - ABRE
+        k = clave(u, [(0, 0.15), (0.22, 1.3), (0.42, 0.9), (0.62, 1.06), (0.85, 1.0), (2.3, 1.0)])
         pon(d, "flota", "scale", [k, k, k])
-        pon(d, "flota", "rot", [0, clave(t, [(0, -540), (0.9, 0), (1.6, 0)]), 0])
-        pon(d, "flota", "pos", [0, clave(t, [(0, -3), (0.6, 3), (1.2, 0.6), (1.6, 0.6)]), 0])
-        pon(d, "mandibula", "rot", [clave(t, [(0, 0), (0.6, 18), (1.2, 0)]), 0, 0])
+        pon(d, "flota", "pos", [0, clave(u, [(0, 0), (0.3, 11), (1.6, 9), (2.3, 0.6)]), 0])
+        pon(d, "flota", "rot", [clave(u, [(0, -30), (0.5, 0), (2.3, 0)]), clave(u, [(0, -900), (0.55, 0), (2.3, 0)]), 0])
+        abre = clave(u, [(0, 0), (0.45, 0), (1.0, 1), (2.3, 1)])  # 0 hecho bolita · 1 ya extendido
+        pon(d, "cuerpo", "scale", clave(u, [(0, [1.2, 0.75, 1.2]), (0.45, [1.15, 0.8, 1.15]), (0.95, [0.9, 1.15, 0.92]), (1.25, [1, 1, 1]), (2.3, [1, 1, 1])]))
+        pon(d, "cuello", "rot", [clave(u, [(0, 40), (0.6, 30), (1.0, -22), (1.5, -22), (2.0, 0)]), 0, 0])
+        pon(d, "cabeza", "rot", [clave(u, [(0, 30), (0.6, 24), (1.0, -10), (1.5, -12), (2.0, 0)]), 0,
+                                 10 * sn(u, 0.3) * golpe(u, 1.1, 1.5)])  # sacude la cabeza al despertar
+        pon(d, "cola", "rot", [clave(u, [(0, 60), (0.5, 50), (1.0, -20), (2.3, 0)]), 16 * sn(u, 0.5) * abre, 0])
+        pon(d, "cola2", "rot", [clave(u, [(0, 50), (0.55, 40), (1.05, -14), (2.3, 0)]), 18 * sn(u, 0.5, -0.15) * abre, 0])
+        pon(d, "punta", "rot", [clave(u, [(0, 40), (0.6, 30), (1.1, -10), (2.3, 0)]), 20 * sn(u, 0.5, -0.3) * abre, 0])
+        # las alas: envueltas, se abren de golpe y luego aletean
+        envuelve = 1 - abre
+        ale = sn(u, 0.42) * clave(u, [(0, 0), (1.0, 0), (1.3, 1), (2.3, 0.6)])
+        pon(d, "vuelo_r", "rot", [0, 70 * envuelve - 10 * abre, -30 * envuelve + 40 * abre * clave(u, [(0, 0), (1.0, 1), (1.8, 0.5)]) + 22 * ale])
+        pon(d, "vuelo_l", "rot", [0, -70 * envuelve + 10 * abre, 30 * envuelve - 40 * abre * clave(u, [(0, 0), (1.0, 1), (1.8, 0.5)]) - 22 * ale])
+        pon(d, "vuelo2_r", "rot", [0, 60 * envuelve - 20 * abre * golpe(u, 0.8, 1.5), 12 * sn(u, 0.42, -0.2) * abre])
+        pon(d, "vuelo2_l", "rot", [0, -60 * envuelve + 20 * abre * golpe(u, 0.8, 1.5), -12 * sn(u, 0.42, -0.2) * abre])
+        pon(d, "ala_r", "rot", [0, 60 * envuelve - 25 * ale, 0])
+        pon(d, "ala_l", "rot", [0, -60 * envuelve + 25 * ale, 0])
+        pon(d, "ala2_r", "rot", [0, 35 * envuelve - 16 * ale, 0])
+        pon(d, "ala2_l", "rot", [0, -35 * envuelve + 16 * ale, 0])
+        # los brazos: abrazándose, luego arriba en el grito
+        b = clave(u, [(0, -70), (0.6, -60), (1.0, 0), (1.3, 0), (1.5, 0), (2.3, 0)])
+        g = clave(u, [(0, 0), (1.3, 0), (1.5, 120), (1.9, 120), (2.2, 0), (2.3, 0)])
+        pon(d, "brazo_r", "rot", [b, -30 * envuelve, g])
+        pon(d, "brazo_l", "rot", [b, 30 * envuelve, -g])
+        pon(d, "pie_r", "rot", [clave(u, [(0, -50), (0.6, -40), (1.1, 10), (2.3, 2)]), 0, 0])
+        pon(d, "pie_l", "rot", [clave(u, [(0, -50), (0.6, -40), (1.1, 10), (2.3, 2)]), 0, 0])
+        # ojos: cerrados hasta que se despierta; parpadea dos veces
+        oj = clave(u, [(0, 0.1), (1.0, 0.1), (1.12, 1), (2.3, 1)]) * parpadeo(u, (1.3, 1.55), 0.16)
+        pon(d, "ojo_r", "scale", [1, oj, 1])
+        pon(d, "ojo_l", "scale", [1, oj, 1])
+        # su primer grito
+        pon(d, "mandibula", "rot", [clave(u, [(0, 0), (1.35, 0), (1.5, 32), (1.9, 32), (2.1, 0), (2.3, 0)]), 0, 0])
+        o = clave(u, [(0, -30), (1.0, -30), (1.2, 10), (1.5, -24), (1.9, -24), (2.2, 0), (2.3, 0)])
+        pon(d, "oreja_r", "rot", [o, 0, 8 * golpe(u, 1.1, 1.4)])
+        pon(d, "oreja_l", "rot", [o, 0, -8 * golpe(u, 1.1, 1.4)])
+        pon(d, "cresta", "scale", clave(u, [(0, [0.6, 0.6, 0.6]), (1.0, [0.8, 0.8, 0.8]), (1.5, [1.4, 1.6, 1.4]), (2.3, [1, 1, 1])]))
         return d
-    an.append(anim("nacer", 1.6, nacer, paso=0.05))
+    an.append(anim("nacer", 4.0, nacer, paso=0.05))
 
-    # ---- evolucionar: gira cada vez más rápido mientras late, y al final se encoge (ahí el juego cambia el modelo)
+    # ---- evolucionar (5.5 s, junto con lo que hace el juego): sube, se hace bolita envuelto en sus alas, gira cada vez más rápido
+    #      y late (los latidos caen cuando el juego lanza sus anillos de luz); al final se encoge en un punto de luz
+    LATIDOS = (1.0, 2.25, 3.25, 4.0, 4.6, 5.05)
+
     def evolucionar(t):
-        d = vivo(t, T=2.6, alas=1.5)
-        pon(d, "flota", "rot", [0, clave(t, [(0, 0), (1.0, 360), (1.8, 1440), (2.4, 2880), (2.6, 2880)]), 0])
-        pon(d, "flota", "pos", [0, clave(t, [(0, 0.6), (2.2, 6), (2.6, 6)]), 0])
-        k = clave(t, [(0, 1), (0.5, 1.15), (0.9, 0.95), (1.3, 1.25), (1.7, 0.95), (2.1, 1.4), (2.5, 0.2), (2.6, 0.2)])
+        d = vivo(t, T=2.0, alas=0.0, cola=0.0, veces=())
+        sube = clave(t, [(0, 0.6), (1.5, 22), (5.5, 22)])
+        pon(d, "flota", "pos", [0, sube + 1.2 * sn(t, 0.5) * clave(t, [(0, 0), (1.5, 1), (4.5, 0)]), 0])
+        giro = clave(t, [(0, 0), (1.5, 30), (2.5, 220), (3.5, 760), (4.3, 1700), (4.9, 2900), (5.5, 4300)])
+        pon(d, "flota", "rot", [0, giro, 0])
+        k = clave(t, [(0, 1), (1.5, 0.95), (4.8, 1.0), (5.3, 0.45), (5.5, 0.3)]) + latido(t, LATIDOS, 0.16)
         pon(d, "flota", "scale", [k, k, k])
+        bola = clave(t, [(0, 0), (1.3, 1), (5.5, 1)])  # 0 normal · 1 hecho bolita
+        pon(d, "cuerpo", "scale", [1 + 0.12 * bola, 1 - 0.2 * bola, 1 + 0.12 * bola])
+        pon(d, "cuello", "rot", [45 * bola, 0, 0])
+        pon(d, "cabeza", "rot", [35 * bola, 0, 0])
+        pon(d, "cola", "rot", [70 * bola, 0, 0])
+        pon(d, "cola2", "rot", [60 * bola, 0, 0])
+        pon(d, "punta", "rot", [45 * bola, 0, 0])
+        tiembla = 4 * sn(t, 0.12) * clave(t, [(0, 0), (3.5, 0), (5.0, 1)])
+        pon(d, "vuelo_r", "rot", [0, 75 * bola, -35 * bola + tiembla])
+        pon(d, "vuelo_l", "rot", [0, -75 * bola, 35 * bola - tiembla])
+        pon(d, "vuelo2_r", "rot", [0, 65 * bola, 0])
+        pon(d, "vuelo2_l", "rot", [0, -65 * bola, 0])
+        pon(d, "ala_r", "rot", [0, 65 * bola, 0])
+        pon(d, "ala_l", "rot", [0, -65 * bola, 0])
+        pon(d, "ala2_r", "rot", [0, 40 * bola, 0])
+        pon(d, "ala2_l", "rot", [0, -40 * bola, 0])
+        pon(d, "brazo_r", "rot", [-70 * bola, -30 * bola, 0])
+        pon(d, "brazo_l", "rot", [-70 * bola, 30 * bola, 0])
+        pon(d, "pie_r", "rot", [-50 * bola, 0, 0])
+        pon(d, "pie_l", "rot", [-50 * bola, 0, 0])
+        pon(d, "oreja_r", "rot", [-30 * bola, 0, 0])
+        pon(d, "oreja_l", "rot", [-30 * bola, 0, 0])
+        oj = clave(t, [(0, 1), (1.1, 1), (1.4, 0.1), (5.5, 0.1)])
+        pon(d, "ojo_r", "scale", [1, oj, 1])
+        pon(d, "ojo_l", "scale", [1, oj, 1])
+        c = 1 + latido(t, LATIDOS, 0.5)
+        pon(d, "cresta", "scale", [c, c, c])
+        pon(d, "halo", "rot", [0, giro * 2, 0])
         return d
-    an.append(anim("evolucionar", 2.6, evolucionar, paso=0.05))
+    an.append(anim("evolucionar", 5.5, evolucionar, paso=0.05))
 
-    # ---- creció: sale del destello ya con su cuerpo nuevo: crece de golpe, abre las alas, alza el cuello y ruge
+    # ---- creció (2.8 s): sale del estallido ya con su cuerpo nuevo, todavía hecho bolita y girando; se abre de golpe, extiende las
+    #      alas, alza el cuello y RUGE (le tiemblan las alas), y baja despacio aleteando
     def crecio(t):
-        d = vivo(t, T=2.2, alas=0.0)
-        k = clave(t, [(0, 0.2), (0.5, 1.35), (0.9, 0.95), (1.3, 1.08), (1.8, 1), (2.2, 1)])
+        d = vivo(t, T=2.8, alas=0.0, cola=0.0, veces=(2.3,))
+        k = clave(t, [(0, 0.3), (0.3, 1.35), (0.55, 0.92), (0.8, 1.06), (1.05, 1.0), (2.8, 1.0)])
         pon(d, "flota", "scale", [k, k, k])
-        pon(d, "flota", "pos", [0, clave(t, [(0, 6), (0.5, 7), (1.6, 2), (2.2, 0.6)]), 0])
-        v = clave(t, [(0, [0, 60, -30]), (0.5, [0, -15, 45]), (1.5, [0, -15, 45]), (2.2, [0, 0, 0])])
-        tiembla = 3 * sn(t, 0.2) * golpe(t, 0.6, 1.6)  # las alas le tiemblan mientras ruge
-        pon(d, "vuelo_r", "rot", [0, v[1], v[2] + tiembla])
-        pon(d, "vuelo_l", "rot", [0, -v[1], -v[2] - tiembla])
-        v2 = clave(t, [(0, 40), (0.6, -26), (1.5, -26), (2.2, 0)])
-        pon(d, "vuelo2_r", "rot", [0, v2, 0])
-        pon(d, "vuelo2_l", "rot", [0, -v2, 0])
-        al = clave(t, [(0, 60), (0.5, -45), (1.5, -45), (2.2, 0)])
-        pon(d, "ala_r", "rot", [0, al, 0])
-        pon(d, "ala_l", "rot", [0, -al, 0])
-        pon(d, "ala2_r", "rot", [0, al * 0.5, 0])
-        pon(d, "ala2_l", "rot", [0, -al * 0.5, 0])
-        pon(d, "cuello", "rot", [clave(t, [(0, 20), (0.6, -32), (1.5, -32), (2.2, 0)]), 0, 0])
-        pon(d, "cabeza", "rot", [clave(t, [(0, 0), (0.6, -18), (1.5, -18), (2.2, 0)]), 0, 9 * sn(t, 0.4) * golpe(t, 0.6, 1.6)])
-        b = clave(t, [(0, [0, 0, 0]), (0.6, [-40, 0, 25]), (1.5, [-40, 0, 25]), (2.2, [0, 0, 0])])
-        pon(d, "brazo_r", "rot", b)
-        pon(d, "brazo_l", "rot", [b[0], 0, -b[2]])
-        pon(d, "cresta", "scale", clave(t, [(0, [1, 1, 1]), (0.6, [1.5, 1.8, 1.5]), (1.5, [1.2, 1.3, 1.2]), (2.2, [1, 1, 1])]))
-        pon(d, "cola", "rot", [clave(t, [(0, 0), (0.6, -30), (1.5, -30), (2.2, 0)]), 12 * sn(t, 0.5), 0])
-        pon(d, "cola2", "rot", [clave(t, [(0, 0), (0.7, -22), (1.5, -22), (2.2, 0)]), 14 * sn(t, 0.5, -0.15), 0])
-        pon(d, "mandibula", "rot", [clave(t, [(0, 0), (0.5, 0), (0.7, 34), (1.5, 34), (2.2, 0)]), 0, 0])
-        o = clave(t, [(0, 0), (0.6, -28), (1.5, -28), (2.2, 0)])
+        pon(d, "flota", "pos", [0, clave(t, [(0, 22), (0.4, 25), (1.7, 21), (2.8, 0.6)]), 0])
+        pon(d, "flota", "rot", [0, clave(t, [(0, -720), (0.45, 0), (2.8, 0)]), 0])
+        abre = clave(t, [(0, 0), (0.15, 0), (0.45, 1), (2.8, 1)])
+        bola = 1 - abre
+        pon(d, "cuerpo", "scale", clave(t, [(0, [1.12, 0.8, 1.12]), (0.3, [0.9, 1.15, 0.9]), (0.6, [1.05, 0.96, 1.05]), (0.9, [1, 1, 1]), (2.8, [1, 1, 1])]))
+        ruge = clave(t, [(0, 0), (0.55, 0), (0.75, 1), (1.7, 1), (2.0, 0), (2.8, 0)])
+        tiembla = 4 * sn(t, 0.12) * ruge
+        ale = sn(t, 0.55) * clave(t, [(0, 0), (1.8, 0), (2.1, 1), (2.8, 0.7)])
+        abiertas = clave(t, [(0, 0), (0.45, 1), (1.8, 1), (2.4, 0.3), (2.8, 0)])
+        pon(d, "vuelo_r", "rot", [0, 75 * bola - 15 * abiertas, -35 * bola + 48 * abiertas + tiembla + 24 * ale])
+        pon(d, "vuelo_l", "rot", [0, -75 * bola + 15 * abiertas, 35 * bola - 48 * abiertas - tiembla - 24 * ale])
+        pon(d, "vuelo2_r", "rot", [0, 65 * bola - 28 * abiertas, 14 * sn(t, 0.55, -0.2) * abre])
+        pon(d, "vuelo2_l", "rot", [0, -65 * bola + 28 * abiertas, -14 * sn(t, 0.55, -0.2) * abre])
+        pon(d, "ala_r", "rot", [0, 65 * bola - 42 * abiertas - 20 * ale, 0])
+        pon(d, "ala_l", "rot", [0, -65 * bola + 42 * abiertas + 20 * ale, 0])
+        pon(d, "ala2_r", "rot", [0, 40 * bola - 24 * abiertas, 0])
+        pon(d, "ala2_l", "rot", [0, -40 * bola + 24 * abiertas, 0])
+        pon(d, "cuello", "rot", [45 * bola - 34 * ruge, 0, 0])
+        pon(d, "cabeza", "rot", [35 * bola - 18 * ruge, 0, 9 * sn(t, 0.35) * ruge])
+        pon(d, "mandibula", "rot", [34 * ruge, 0, 0])
+        b = clave(t, [(0, -70), (0.4, 0), (0.6, -40), (1.7, -40), (2.1, 0), (2.8, 0)])
+        pon(d, "brazo_r", "rot", [b, 0, 25 * ruge])
+        pon(d, "brazo_l", "rot", [b, 0, -25 * ruge])
+        pon(d, "pie_r", "rot", [-50 * bola + 10 * abre, 0, 0])
+        pon(d, "pie_l", "rot", [-50 * bola + 10 * abre, 0, 0])
+        pon(d, "cola", "rot", [70 * bola - 30 * ruge, 14 * sn(t, 0.6) * abre, 0])
+        pon(d, "cola2", "rot", [60 * bola - 22 * ruge, 16 * sn(t, 0.6, -0.15) * abre, 0])
+        pon(d, "punta", "rot", [45 * bola - 12 * ruge, 20 * sn(t, 0.6, -0.3) * abre, 0])
+        o = -30 * bola - 28 * ruge
         pon(d, "oreja_r", "rot", [o, 0, 0])
         pon(d, "oreja_l", "rot", [o, 0, 0])
+        oj = clave(t, [(0, 0.1), (0.3, 0.1), (0.42, 1), (2.8, 1)])
+        pon(d, "ojo_r", "scale", [1, oj, 1])
+        pon(d, "ojo_l", "scale", [1, oj, 1])
+        pon(d, "cresta", "scale", clave(t, [(0, [1, 1, 1]), (0.6, [1.5, 1.8, 1.5]), (1.7, [1.25, 1.35, 1.25]), (2.4, [1, 1, 1]), (2.8, [1, 1, 1])]))
         return d
-    an.append(anim("crecio", 2.2, crecio, paso=0.05))
+    an.append(anim("crecio", 2.8, crecio, paso=0.05))
 
     # ---- bailar: se mece de lado a lado con los brazos arriba, brinquitos al ritmo, canta
     def bailar(t):

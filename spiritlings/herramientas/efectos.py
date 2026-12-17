@@ -77,7 +77,28 @@ def main():
              "velocidad": 0.32, "hacia": "afuera", "retraso": 10},
             {"particula": "destello", "color": c2, "tam": 0.36, "vida": 14, "forma": "columna", "radio": 0.7, "alto": 1.6, "cuantas": 10, "duracion": 22,
              "velocidad": 0, "hacia": "nada"},
-        ] + [dict(x, retraso=10) for x in sabor(e, 16, 0.3, 0.16)])
+            {"particula": "onda_suelo", "color": "#FFFFFF", "color2": c, "tam": 0.3, "tam2": 5.0, "vida": 22, "brillo": 1.0, "forma": "punto", "cuantas": 1,
+             "velocidad": 0, "retraso": 2},
+            {"particula": "onda", "color": "#FFFFFF", "color2": c2, "tam": 0.2, "tam2": 3.4, "vida": 12, "brillo": 0.9, "forma": "punto", "cuantas": 1, "velocidad": 0},
+            {"particula": "totem", "forma": "esfera", "radio": 0.3, "alto": 0.6, "cuantas": 26, "velocidad": 0.42, "hacia": "afuera"},
+            {"particula": "destello", "color": c2, "tam": 0.45, "vida": 18, "forma": "esfera", "radio": 2.4, "cuantas": 24, "duracion": 22, "velocidad": 0.01,
+             "hacia": "abajo", "retraso": 8},
+        ] + [dict(x, retraso=10) for x in sabor(e, 22, 0.3, 0.22)])
+
+        # carga: luces que vienen de lejos y se juntan en un punto (nacer y evolucionar: se lanza una y otra vez mientras se carga)
+        guardar("carga_" + e, [
+            {"particula": "luz", "color": c2, "color2": c, "tam": 0.22, "tam2": 0.05, "vida": 14, "brillo": 1.0, "forma": "esfera", "radio": 2.4, "cuantas": 10,
+             "velocidad": 0.17, "hacia": "adentro"},
+            {"particula": "luz", "color": c, "color2": c2, "tam": 0.16, "tam2": 0.04, "vida": 16, "brillo": 0.9, "forma": "espiral", "radio": 1.6, "alto": 0.2,
+             "vueltas": 1.0, "cuantas": 8, "velocidad": 0.1, "hacia": "adentro"},
+            {"particula": "onda", "color": c2, "color2": c, "tam": 1.4, "tam2": 0.1, "vida": 9, "brillo": 0.6, "forma": "punto", "cuantas": 1, "velocidad": 0},
+        ] + [dict(x, cuantas=max(2, x["cuantas"] // 3)) for x in sabor(e, 6, 1.8, 0.12, hacia="adentro")])
+        # pulso: un latido de luz (un anillo que se abre y una lucecita)
+        guardar("pulso_" + e, [
+            {"particula": "onda", "color": "#FFFFFF", "color2": c, "tam": 0.2, "tam2": 2.6, "vida": 12, "brillo": 0.9, "forma": "punto", "cuantas": 1, "velocidad": 0},
+            {"particula": "luz", "color": "#FFFFFF", "color2": c2, "tam": 1.6, "tam2": 0.3, "vida": 8, "brillo": 1.2, "forma": "punto", "cuantas": 1, "velocidad": 0},
+            {"particula": "destello", "color": c2, "tam": 0.3, "vida": 12, "forma": "esfera", "radio": 0.9, "cuantas": 6, "velocidad": 0.02, "hacia": "afuera"},
+        ])
 
         # llamar: un anillo que se abre y unas luces
         guardar("llamar_" + e, [

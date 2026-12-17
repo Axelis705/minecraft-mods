@@ -62,6 +62,8 @@ public class MacetaBlock extends CoreBlock {
     public static int plantadas, riegos, crecidas, nacidos;
     /** (Pruebas: /spiritlings maceta forzar) Lo que saldrá en la siguiente semilla que se plante, en vez del azar. */
     public static Elemento forzar;
+    /** Macetas que se están abriendo ahora mismo (alguien está naciendo: no se les puede volver a dar clic). */
+    public static final java.util.Set<BlockPos> ABRIENDO = new java.util.HashSet<>();
 
     public MacetaBlock(Properties props) {
         super(props);
@@ -143,8 +145,12 @@ public class MacetaBlock extends CoreBlock {
                 Plat.msg(p, Component.translatable("spiritlings.semilla.repetido", Espiritus.nombre(p, e), Component.translatable(e.clave())), true);
                 return Plat.ok(false);
             }
-            sl.setBlock(pos, st.setValue(ETAPA, 0).setValue(ELEMENTO, 0).setValue(SED, false), 3);
-            if (Espiritus.nacer(p, e, arriba.add(0, 0.25, 0))) {
+            if (ABRIENDO.contains(pos)) {
+                return Plat.ok(false);
+            }
+            // nace en dos tiempos: la maceta se carga de luz y luego se abre (la vacía el espiritín cuando sale)
+            if (Espiritus.nacer(p, e, arriba.add(0, 0.25, 0), pos.immutable())) {
+                ABRIENDO.add(pos.immutable());
                 nacidos++;
             }
             return Plat.ok(false);

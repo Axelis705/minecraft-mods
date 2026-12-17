@@ -474,11 +474,11 @@ final class Escenario {
                 antes[2] = Espiritus.evolucionados;
             });
             t.add("lazo", 0, () -> t.cmd("spiritlings lazo 700"));
-            t.photo("60_evolucion_girando", 1500, () -> {
+            t.photo("60_evolucion_girando", 3000, () -> {
             });
-            t.photo("61_evolucion_estalla", 1250, () -> {
+            t.photo("61_evolucion_estalla", 2650, () -> {
             });
-            t.photo("62_evolucionado", 2500, () -> {
+            t.photo("62_evolucionado", 3000, () -> {
                 t.check(Espiritus.evolucionados == antes[2] + 1, "al llegar al nivel 10 evoluciona");
                 t.check(Nbt.b(datos(), "fuego.evo"), "queda guardado que evolucionó");
             });
@@ -489,9 +489,9 @@ final class Escenario {
                 t.cmd("time set 18000");
                 t.cmd("spiritlings lazo 2000");
             });
-            t.photo("64_forma_final_estalla", 2750, () -> {
+            t.photo("64_forma_final_estalla", 5650, () -> {
             });
-            t.photo("65_forma_final", 2500, () -> {
+            t.photo("65_forma_final", 3000, () -> {
                 t.check(Espiritus.evolucionados == antes[2] + 1, "al llegar al nivel 20 toma su forma final");
                 t.check(Nbt.b(datos(), "fuego.mayor") && Nbt.b(datos(), "logro.maximo"), "queda guardada la forma final y su logro");
             });

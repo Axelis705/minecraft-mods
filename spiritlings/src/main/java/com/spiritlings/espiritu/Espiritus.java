@@ -184,6 +184,14 @@ public final class Espiritus {
     }
 
     public static boolean nacer(ServerPlayer p, Elemento e, Vec3 donde) {
+        return nacer(p, e, donde, null);
+    }
+
+    /**
+     * Nace un espiritín. Si viene de una maceta, nace en dos tiempos (ver {@link Espiritin#nacimiento}): la maceta se carga de luz
+     * un momento y luego se abre de golpe; el anuncio ({@link #anunciarNacimiento}) sale en ese instante.
+     */
+    public static boolean nacer(ServerPlayer p, Elemento e, Vec3 donde, net.minecraft.core.BlockPos maceta) {
         if (tiene(p, e)) {
             return false;
         }
@@ -195,25 +203,15 @@ public final class Espiritus {
         PlayerStore.save(p, M);
         quitar(p, false);
         Espiritin ent = poner(p, e, donde);
-        if (ent != null) {
-            ent.playAction("nacer");
-            ent.quedarse(44);
-            ent.alFrente(110);
-        }
-        ServerLevel l = (ServerLevel) p.level();
-        Efectos.lanzar(l, M + ":nacer_" + e.id, donde);
-        Combate.sonido(l, donde, M + ":nacer", 1.2F, 1F);
-        Combate.sonido(l, donde, "minecraft:block.amethyst_block.chime", 1F, 1.2F);
-        Luces.punto(l, donde, 14, 30);
-        Fx.titleAxelis(p, Component.translatable(e.nombre()), Component.translatable("spiritlings.nacio", Component.translatable(e.clave())), e.color);
-        Fx.toastAxelis(p, new ItemStack(ModRegistry.SEMILLA.get()), Component.translatable("spiritlings.aviso.nuevo", Component.translatable(e.nombre())),
-                Component.translatable("spiritlings.aviso.teclas"), e.color);
-        if (!Nbt.b(t, "consejos")) {
-            // la primera vez, cuatro consejos en el chat (lo que no se adivina solo)
-            t.putBoolean("consejos", true);
-            for (int k = 1; k <= 4; k++) {
-                Plat.msg(p, Component.translatable("spiritlings.consejo." + k).withStyle(net.minecraft.ChatFormatting.GRAY), false);
+        if (ent != null && maceta != null) {
+            ent.nacimiento(maceta);
+        } else {
+            if (ent != null) {
+                ent.playAction("happy");
+                ent.quedarse(30);
+                ent.alFrente(110);
             }
+            anunciarNacimiento(p, e, donde);
         }
         logro(p, "amigo");
         if (e.secreto()) {
@@ -229,6 +227,30 @@ public final class Espiritus {
         nacidos++;
         Spiritlings.LOGGER.info("SP_NACE {} {}", p.getGameProfile().getName(), e.id);
         return true;
+    }
+
+    /** El momento en que nace: estallido de luz, sonido, su nombre en grande y (la primera vez) unos consejos. */
+    public static void anunciarNacimiento(ServerPlayer p, Elemento e, Vec3 donde) {
+        ServerLevel l = (ServerLevel) p.level();
+        Efectos.lanzar(l, M + ":nacer_" + e.id, donde, new Vec3(0, 1, 0), 1.25F);
+        Combate.sonido(l, donde, M + ":nacer", 1.4F, 1F);
+        Combate.sonido(l, donde, "minecraft:block.amethyst_block.break", 1F, 0.8F);
+        Combate.sonido(l, donde, "minecraft:item.totem.use", 0.45F, 1.5F);
+        Luces.punto(l, donde, 15, 40);
+        Fx.flash(p, 0x55000000 | (e.color & 0xFFFFFF), 8);
+        Fx.rayosCerca(l, donde, 16, 0xFF000000 | e.color, 30);
+        Fx.titleAxelis(p, Component.translatable(e.nombre()), Component.translatable("spiritlings.nacio", Component.translatable(e.clave())), e.color);
+        Fx.toastAxelis(p, new ItemStack(ModRegistry.SEMILLA.get()), Component.translatable("spiritlings.aviso.nuevo", Component.translatable(e.nombre())),
+                Component.translatable("spiritlings.aviso.teclas"), e.color);
+        CompoundTag t = datos(p);
+        if (!Nbt.b(t, "consejos")) {
+            // la primera vez, cuatro consejos en el chat (lo que no se adivina solo)
+            t.putBoolean("consejos", true);
+            PlayerStore.save(p, M);
+            for (int k = 1; k <= 4; k++) {
+                Plat.msg(p, Component.translatable("spiritlings.consejo." + k).withStyle(net.minecraft.ChatFormatting.GRAY), false);
+            }
+        }
     }
 
     private static Espiritin poner(ServerPlayer p, Elemento e, Vec3 donde) {

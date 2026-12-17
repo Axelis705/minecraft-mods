@@ -4,6 +4,10 @@ import com.axeliscore.anim.AnimHost;
 import com.axeliscore.anim.Pose;
 import com.axeliscore.character.CoreMob;
 import com.axeliscore.combat.Combate;
+import com.spiritlings.Spiritlings;
+import com.axeliscore.luz.Luces;
+import com.axeliscore.fx.Fx;
+import com.axeliscore.fx.Efectos;
 import com.axeliscore.plat.Plat;
 import com.spiritlings.registry.ModRegistry;
 import java.util.UUID;
@@ -43,6 +47,11 @@ public class Espiritin extends CoreMob {
     private UUID dueno;
     /** Ticks que faltan para terminar de evolucionar (-1 = no está evolucionando). */
     private int evoEn = -1;
+    /** Duración de la evolución y del nacimiento en la maceta (en ticks), y en qué tick del nacimiento se abre la maceta. */
+    private static final int EVO = 110, NACE = 80, ABRE = 34;
+    /** Ticks que le faltan al nacimiento (-1 = ya nació) y la maceta de donde sale. */
+    private int nacerEn = -1;
+    private net.minecraft.core.BlockPos maceta;
     private int gesto = 200, mimo, vida;
     /** Qué está haciendo: acompaña al hombro, va sentado en la cabeza, se esconde asustado, baila o duerme. */
     public static final int HOMBRO = 0, CABEZA = 1, ASUSTADO = 2, BAILA = 3, DUERME = 4;
@@ -112,13 +121,73 @@ public class Espiritin extends CoreMob {
         return evoEn >= 0;
     }
 
-    /** (Servidor) Empieza a evolucionar: gira y late 2 segundos y medio, y al final cambia de forma. */
+    /**
+     * (Servidor) Empieza a evolucionar (5 s y medio): sube, se hace bolita y se envuelve en luces que llegan de todos lados; late
+     * cada vez más fuerte y más rápido, la tierra tiembla, y al final estalla en luz y sale con su cuerpo nuevo.
+     */
     public void evolucionar() {
         if (evoEn < 0 && !mayor()) {
             alHombro();
-            evoEn = 50;
+            evoEn = EVO;
             playAction("evolucionar");
-            Combate.sonido(level(), position(), "minecraft:block.beacon.power_select", 1F, 0.8F);
+            Combate.sonido(level(), position(), "minecraft:block.beacon.activate", 1F, 0.8F);
+        }
+    }
+
+    /** (Servidor) Nace de la maceta de esa posición: primero, escondido en el capullo, la maceta se carga de luz; luego se abre. */
+    public void nacimiento(net.minecraft.core.BlockPos pos) {
+        maceta = pos;
+        nacerEn = NACE;
+        quedarse(NACE + 10);
+        playAction("nacer");
+        Combate.sonido(level(), position(), "minecraft:block.beacon.activate", 0.9F, 1.3F);
+    }
+
+    /** ¿Está naciendo todavía? */
+    public boolean naciendo() {
+        return nacerEn >= 0;
+    }
+
+    private void naciendo(ServerPlayer d) {
+        int t = NACE - nacerEn;
+        Vec3 c = position().add(0, 0.15, 0);
+        net.minecraft.server.level.ServerLevel sl = (net.minecraft.server.level.ServerLevel) level();
+        String id = Spiritlings.MODID + ":";
+        if (t < ABRE) {
+            // la maceta se carga: luces que llegan de todos lados, cada vez más seguido, y un tintineo que sube de tono
+            if (t % (t < 20 ? 5 : 3) == 0) {
+                Efectos.lanzar(sl, id + "carga_" + elemento().id, c);
+            }
+            if (t % 6 == 0) {
+                Combate.sonido(sl, c, "minecraft:block.amethyst_block.chime", 0.9F, 0.6F + t * 0.035F);
+                Luces.punto(sl, c, Math.min(15, 4 + t / 3), 8);
+            }
+            if (t == 14) {
+                Efectos.lanzar(sl, id + "pulso_" + elemento().id, c);
+            }
+            if (t == 26) {
+                Efectos.lanzar(sl, id + "pulso_" + elemento().id, c);
+                Fx.shakeNear(this, 10, 0.12F, 8);
+            }
+        } else if (t == ABRE) {
+            // ¡se abre! la maceta queda vacía y él sale disparado entre la luz
+            if (maceta != null) {
+                net.minecraft.world.level.block.state.BlockState st = sl.getBlockState(maceta);
+                if (st.getBlock() instanceof com.spiritlings.bloque.MacetaBlock) {
+                    sl.setBlock(maceta, st.setValue(com.spiritlings.bloque.MacetaBlock.ETAPA, 0).setValue(com.spiritlings.bloque.MacetaBlock.ELEMENTO, 0)
+                            .setValue(com.spiritlings.bloque.MacetaBlock.SED, false), 3);
+                }
+                com.spiritlings.bloque.MacetaBlock.ABRIENDO.remove(maceta);
+            }
+            Espiritus.anunciarNacimiento(d, elemento(), c);
+            Fx.shakeNear(this, 12, 0.35F, 12);
+        } else if (t == ABRE + 22) {
+            // ya fuera, se estira, abre la boca y suelta su primer grito
+            Espiritus.voz(this, 1.3F);
+        }
+        if (--nacerEn < 0) {
+            maceta = null;
+            alFrente(120);
         }
     }
 
@@ -166,7 +235,10 @@ public class Espiritin extends CoreMob {
             esperaYaw = d.getYHeadRot();
         }
         esperando = esperar;
-        if (evoEn < 0) {
+        if (nacerEn >= 0) {
+            naciendo(d);
+        }
+        if (evoEn < 0 && nacerEn < 0) {
             decidir(d);
         }
         seguir(d);
@@ -453,16 +525,39 @@ public class Espiritin extends CoreMob {
     }
 
     private void evolucion(ServerPlayer d) {
-        // una espiral de luz que sube a su alrededor, cada vez más cerrada
-        double a = (50 - evoEn) * 0.7, r = 0.9 - (50 - evoEn) * 0.012;
+        int t = EVO - evoEn;
+        // donde va su cuerpo: la animación lo sube (hasta casi dos bloques) y ahí se hace bolita
+        Vec3 c = position().add(0, 0.3 + Math.min(1.0, t / 30.0) * 1.3 * (forma() == 0 ? 0.6 : 1), 0);
+        net.minecraft.server.level.ServerLevel sl = (net.minecraft.server.level.ServerLevel) level();
+        String id = Spiritlings.MODID + ":";
+        // dos espirales de luz que suben a su alrededor, cada vez más cerradas y más rápidas
+        double a = t * (0.35 + t * 0.004), r = 1.5 - t * 0.011;
         for (int k = 0; k < 2; k++) {
             double b = a + k * Math.PI;
-            Combate.particulas(level(), "end_rod", position().add(Math.cos(b) * r, 0.2 + (50 - evoEn) * 0.02, Math.sin(b) * r), 1, 0, 0, 0, 0);
+            Combate.particulas(sl, "end_rod", c.add(Math.cos(b) * r, -0.6 + (t % 30) * 0.05, Math.sin(b) * r), 1, 0, 0, 0, 0);
         }
-        if (evoEn % 10 == 0) {
-            Combate.sonido(level(), position(), "minecraft:block.amethyst_block.chime", 1F, 0.8F + (50 - evoEn) * 0.02F);
+        // luces de su elemento que llegan de lejos, más seguido conforme se acerca el final
+        if (t % (t < 50 ? 6 : t < 85 ? 4 : 2) == 0) {
+            Efectos.lanzar(sl, id + "carga_" + elemento().id, c);
+        }
+        // latidos: un anillo de luz, un tintineo más agudo cada vez y la luz que crece; los últimos, más juntos
+        if (t == 20 || t == 45 || t == 65 || t == 80 || t == 92 || t == 101) {
+            Efectos.lanzar(sl, id + "pulso_" + elemento().id, c, new Vec3(0, 1, 0), 0.8F + t / 110F);
+            Combate.sonido(sl, c, "minecraft:block.amethyst_block.chime", 1.2F, 0.6F + t * 0.012F);
+            Combate.sonido(sl, c, "minecraft:block.beacon.ambient", 0.8F, 0.7F + t * 0.008F);
+            Luces.punto(sl, c, Math.min(15, 6 + t / 12), 25);
+            if (t >= 80) {
+                Fx.shakeNear(this, 12, 0.08F + (t - 80) * 0.006F, 8);
+            }
+        }
+        if (t == 60) {
+            Combate.sonido(sl, c, "minecraft:block.portal.trigger", 0.35F, 1.6F);
+        }
+        if (t == 96) {
+            Combate.sonido(sl, c, "minecraft:block.respawn_anchor.charge", 1F, 1.2F);
         }
         if (--evoEn < 0) {
+            Fx.shakeNear(this, 16, 0.5F, 14);
             setVariant(elemento().variante(forma() + 1));
             // sale del destello ya con su cuerpo nuevo: crece de golpe, abre las alas y «ruge» (de adulto, con voz de dragón)
             playAction("crecio");
