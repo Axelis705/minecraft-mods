@@ -294,6 +294,7 @@ public class Espiritin extends CoreMob {
             frente = 0;
             antes = d.position();
             super.aiStep();
+            vueloServidor();
             return;
         }
         // lo que su dueño avanzó en este tick (en el servidor la velocidad de un jugador no dice nada: se mide por su posición)
@@ -1312,6 +1313,38 @@ public class Espiritin extends CoreMob {
     //#endif
 
     private int aleteo;
+    private boolean volabaAntes;
+
+    /**
+     * (Servidor) Lo que se oye y se ve mientras lo montan. Su jinete lo mueve desde su propio juego, así que aquí se mide por cuánto se
+     * movió: aletazos (más seguidos rápido o subiendo), una estela de su elemento a toda velocidad, polvo al despegar y un golpe al
+     * aterrizar desde lo alto.
+     */
+    private void vueloServidor() {
+        if (!(level() instanceof net.minecraft.server.level.ServerLevel sl)) {
+            return;
+        }
+        Vec3 v = position().subtract(xo, yo, zo);
+        boolean vuela = !onGround(), rapido = v.horizontalDistance() > 0.75, sube = v.y > 0.15;
+        if (vuela && !volabaAntes) {
+            Combate.sonido(sl, position(), "minecraft:entity.ender_dragon.flap", 0.9F, 0.95F);
+            Combate.particulas(sl, "cloud", position().add(0, 0.2, 0), 24, 1.6, 0.1, 1.6, 0.06);
+            aleteo = 0;
+        }
+        if (!vuela && volabaAntes && v.y < -0.25) {
+            Combate.sonido(sl, position(), "minecraft:entity.ravager.step", 0.8F, 0.85F);
+            Combate.particulas(sl, "cloud", position(), 16, 1.4, 0.1, 1.4, 0.03);
+            Fx.shakeNear(this, 6, 0.2F, 6);
+        }
+        volabaAntes = vuela;
+        if (vuela && ++aleteo >= (rapido || sube ? 9 : 16)) {
+            aleteo = 0;
+            Combate.sonido(sl, position(), "minecraft:entity.ender_dragon.flap", rapido ? 0.55F : 0.4F, 1.25F + getRandom().nextFloat() * 0.2F);
+        }
+        if (rapido && vuela && tickCount % 3 == 0) {
+            Efectos.lanzar(sl, Spiritlings.MODID + ":estela_" + elemento().id, position().add(0, 0.9, 0), v.scale(-1), 1.2F);
+        }
+    }
 
     @Override
     public void travel(Vec3 entrada) {
@@ -1334,30 +1367,17 @@ public class Espiritin extends CoreMob {
         if (subir.getAsBoolean()) {
             quiere = quiere.add(0, 0.42, 0);
         }
+        if (subir.getAsBoolean() && onGround()) {
+            // despega: un aletazo fuerte que lo impulsa hacia arriba (el polvo y el sonido los pone el servidor al verlo despegar)
+            setDeltaMovement(getDeltaMovement().add(0, 0.55, 0));
+        }
         // acelera y frena suavecito (y, sin teclas, se queda flotando)
         Vec3 v = getDeltaMovement();
         v = v.add(quiere.subtract(v).scale(adelante == 0 && ladeo == 0 && !subir.getAsBoolean() ? 0.08 : 0.12));
         setDeltaMovement(v);
         resetFallDistance();
         p.resetFallDistance();
-        boolean enAire = !onGround();
         move(net.minecraft.world.entity.MoverType.SELF, v);
-        if (level() instanceof net.minecraft.server.level.ServerLevel sl) {
-            // que se sienta el vuelo: aletazos (más seguidos con turbo o subiendo), una estela con turbo y un golpe al aterrizar
-            aleteo++;
-            int cada = turbo.getAsBoolean() || subir.getAsBoolean() ? 9 : 16;
-            if (!onGround() && aleteo >= cada) {
-                aleteo = 0;
-                Combate.sonido(sl, position(), "minecraft:entity.ender_dragon.flap", turbo.getAsBoolean() ? 0.55F : 0.4F, 1.25F + getRandom().nextFloat() * 0.2F);
-            }
-            if (turbo.getAsBoolean() && !onGround() && tickCount % 3 == 0) {
-                Efectos.lanzar(sl, Spiritlings.MODID + ":estela_" + elemento().id, position().add(0, 0.9, 0), v.scale(-1), 1.2F);
-            }
-            if (enAire && onGround() && v.y < -0.25) {
-                Combate.sonido(sl, position(), "minecraft:entity.ravager.step", 0.7F, 0.9F);
-                Combate.particulas(sl, "cloud", position(), 12, 1.2, 0.1, 1.2, 0.02);
-            }
-        }
         if (horizontalCollision || verticalCollision) {
             // choca con algo: pierde algo de impulso
             setDeltaMovement(getDeltaMovement().scale(0.6));

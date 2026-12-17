@@ -27,7 +27,7 @@ public class EspirituScreen extends UiScreen {
     private String visto;
 
     public EspirituScreen() {
-        super(Component.translatable("spiritlings.titulo"), 300, 252, Theme.AXELIS);
+        super(Component.translatable("spiritlings.titulo"), 300, 266, Theme.AXELIS);
         visto = Nbt.s(datos(), "activo");
         List<String> l = Espiritus.lista(datos());
         if (!l.contains(visto)) {

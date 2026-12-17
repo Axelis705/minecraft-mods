@@ -711,7 +711,18 @@ final class Escenario {
                 mirar(0F, 0F);
                 Minecraft.getInstance().options.keyJump.setDown(true);
             });
+            // subiendo, visto desde atrás: el jinete tiene que verse sentado en su lomo (antes desaparecía dentro del dragón)
+            t.photo("68bb_subiendo_tercera", 900, () -> {
+                camara(CameraType.THIRD_PERSON_BACK);
+                var y = yo();
+                if (y != null && y.getVehicle() != null) {
+                    Spiritlings.LOGGER.info("SP_JINETE dy={} vy={} vivo={}", y.getY() - y.getVehicle().getY(), y.getVehicle().getDeltaMovement().y,
+                            y.getVehicle().position().subtract(y.getVehicle().xo, y.getVehicle().yo, y.getVehicle().zo).y);
+                    t.check(y.getY() - y.getVehicle().getY() > 0.6, "subiendo, el jinete va sentado encima (no dentro)");
+                }
+            });
             t.add("volar: ya arriba", 200, () -> {
+                camara(CameraType.FIRST_PERSON);
                 Minecraft.getInstance().options.keyJump.setDown(false);
                 var y = yo();
                 t.check(y != null && y.getY() > ini[0] + 6, "con el salto sube volando");
@@ -807,8 +818,7 @@ final class Escenario {
                 camara(CameraType.FIRST_PERSON);
                 com.axeliscore.ui.ScreenRegistry.open(Espiritus.PANTALLA);
             });
-            t.photo("72_ventana_evolucionado", 1200, () -> {
-            });
+            t.photo("72_ventana_evolucionado", 1200, () -> t.check(!EspirituScreen.desborde, "las tarjetas del adulto caben en la ventana"));
             // ---------------------------------------------------------------- las camas: cada uno la suya
             t.add("camas", 1500, () -> {
                 Screens.close();
