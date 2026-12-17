@@ -41,6 +41,10 @@ public class Espiritin extends CoreMob {
      * esperándote (y no traes una herramienta o un arma): así no estorba al picar ni al pelear.
      */
     public static java.util.function.Predicate<Espiritin> tocable = e -> true;
+    /** (Cliente) Teclas mientras lo montas: subir (salto) e ir rápido (correr); las pone el cliente. */
+    public static BooleanSupplier subir = () -> false, turbo = () -> false;
+    /** Altura del asiento (bloques sobre sus pies) cuando lo montas: de adulto se hace grande para cargarte. */
+    public static final double ASIENTO = 1.45;
     /** (Cliente) El brillito que va soltando; lo pone el cliente. */
     public static Consumer<Espiritin> aura = e -> {
     };
@@ -215,6 +219,16 @@ public class Espiritin extends CoreMob {
             return;
         }
         vida++;
+        if (isVehicle()) {
+            // lo van montando: lo mueve su jinete (desde su propio juego); aquí solo no atraviesa paredes y no se cae
+            this.noPhysics = false;
+            setNoGravity(true);
+            esperando = false;
+            frente = 0;
+            antes = d.position();
+            super.aiStep();
+            return;
+        }
         // lo que su dueño avanzó en este tick (en el servidor la velocidad de un jugador no dice nada: se mide por su posición)
         if (antes == null) {
             rumbo = d.getYRot();
@@ -366,7 +380,7 @@ public class Espiritin extends CoreMob {
         if (estado == HOMBRO && (frente > 0 || esperando)) {
             // delante de su dueño, un poco abajo de la mira y a la derecha (no tapa lo que miras)
             der = edad == 2 ? 0.9 : 0.55;
-            atras = edad == 2 ? -3.8 : edad == 1 ? -2.2 : -1.7;
+            atras = edad == 2 ? (esperando ? -2.7 : -3.8) : edad == 1 ? -2.2 : -1.7;
             alto = d.getEyeHeight() - (edad == 2 ? 1.25 : edad == 1 ? 0.85 : 0.45);
             pegado = esperando ? 0.05 : 0.3;
         } else if (estado == CABEZA) {
@@ -576,9 +590,69 @@ public class Espiritin extends CoreMob {
         }
     }
 
+    // ---------------------------------------------------------------- montarlo y volar (solo de adulto)
+
+    /** ¿Se puede montar? De adulto, ya grande, sin estar naciendo ni evolucionando. */
+    public boolean montable() {
+        return mayor() && evoEn < 0 && nacerEn < 0 && hogar == null && !showcasing();
+    }
+
+    @Override
+    public net.minecraft.world.entity.LivingEntity getControllingPassenger() {
+        return getFirstPassenger() instanceof Player p ? p : super.getControllingPassenger();
+    }
+
+    @Override
+    protected void positionRider(Entity jinete, Entity.MoveFunction mover) {
+        // sentado en su lomo, justo detrás del cuello
+        float yaw = getYRot() * Mth.DEG_TO_RAD;
+        double adelante = 0.25;
+        mover.accept(jinete, getX() - Mth.sin(yaw) * adelante, getY() + ASIENTO - 0.35, getZ() + Mth.cos(yaw) * adelante);
+    }
+
+    @Override
+    public void travel(Vec3 entrada) {
+        if (!(getControllingPassenger() instanceof Player p)) {
+            super.travel(entrada);
+            return;
+        }
+        // vuela hacia donde mira su jinete: adelante (W) acelera, atrás (S) frena, a los lados se ladea; salto sube; correr, turbo
+        float yaw = p.getYRot(), pitch = p.getXRot();
+        setYRot(yaw);
+        yRotO = yaw;
+        setYBodyRot(yaw);
+        setYHeadRot(yaw);
+        setXRot(0);
+        double vel = turbo.getAsBoolean() ? 1.05 : 0.55;
+        Vec3 mira = Vec3.directionFromRotation(pitch, yaw), lado = Vec3.directionFromRotation(0, yaw - 90F);
+        double adelante = p.zza, ladeo = p.xxa;
+        Vec3 quiere = mira.scale(adelante > 0 ? adelante * vel : adelante * 0.22).add(lado.scale(-ladeo * vel * 0.55));
+        if (subir.getAsBoolean()) {
+            quiere = quiere.add(0, 0.42, 0);
+        }
+        // acelera y frena suavecito (y, sin teclas, se queda flotando)
+        Vec3 v = getDeltaMovement();
+        v = v.add(quiere.subtract(v).scale(adelante == 0 && ladeo == 0 && !subir.getAsBoolean() ? 0.08 : 0.12));
+        setDeltaMovement(v);
+        move(net.minecraft.world.entity.MoverType.SELF, v);
+        if (horizontalCollision || verticalCollision) {
+            // choca con algo: pierde algo de impulso
+            setDeltaMovement(getDeltaMovement().scale(0.6));
+        }
+    }
+
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer p && !showcasing()) {
+            if (p.getUUID().equals(dueno) && montable() && !p.isShiftKeyDown() && p.getMainHandItem().isEmpty() && !isVehicle() && !p.isPassenger()) {
+                // de adulto, con la mano vacía (sin agacharte): te subes a su lomo
+                alHombro();
+                p.startRiding(this);
+                Combate.sonido(level(), position(), "minecraft:entity.ender_dragon.flap", 0.8F, 1.3F);
+                Espiritus.voz(this, 0.9F);
+                Espiritus.logro(p, "jinete");
+                return Plat.ok(false);
+            }
             if (!p.getUUID().equals(dueno)) {
                 playAction("saludar");
                 Espiritus.voz(this, 1F);
@@ -690,6 +764,12 @@ public class Espiritin extends CoreMob {
     @Override
     public void axAnimate(AnimHost h, float pt) {
         axActions(h, n -> "action");
+        if (isVehicle()) {
+            // montado: vuela batiendo las alas, o planea si va despacio
+            float rapidez = (float) position().subtract(xo, yo, zo).length() * 20F;
+            h.animator().play("base", h.clip(rapidez > 4F ? "volar" : "planear"), 0.35F, rapidez > 14F ? 1.35F : 1F, false);
+            return;
+        }
         axMove(h, 0.6F, 99F, 2.5F, 4.0F);
     }
 

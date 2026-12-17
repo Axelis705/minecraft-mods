@@ -449,6 +449,8 @@ public final class Espiritus {
         Fx.flash(p, fin ? 0x77FFFFFF : 0x55FFFFFF, fin ? 16 : 12);
         Fx.rayosCerca(l, donde, 24, 0xFF000000 | e.color, fin ? 60 : 40);
         if (fin) {
+            // ya es grande: se puede montar
+            Plat.msg(p, Component.translatable("spiritlings.montar.ayuda").withStyle(net.minecraft.ChatFormatting.GOLD), false);
             Combate.sonido(l, donde, "minecraft:entity.lightning_bolt.thunder", 0.5F, 1.6F);
             Efectos.lanzar(l, M + ":forma_final", donde);
         }

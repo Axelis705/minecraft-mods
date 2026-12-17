@@ -20,6 +20,7 @@ LOGROS = {
     "hogar": ("amigo", "spiritlings:farol", "task", False),
     "evolucion": ("golosina", "minecraft:nether_star", "goal", False),
     "maximo": ("evolucion", "minecraft:dragon_breath", "challenge", False),
+    "jinete": ("maximo", "minecraft:elytra", "goal", False),
     "cinco": ("amigo", "minecraft:amethyst_cluster", "challenge", False),
     "secreto": ("cinco", "minecraft:crying_obsidian", "challenge", True),
 }

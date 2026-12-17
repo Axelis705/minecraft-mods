@@ -50,6 +50,16 @@ final class Escenario {
         return hacia.lengthSqr() < 30 && hacia.normalize().dot(p.getLookAngle()) > 0.55;
     }
 
+    /** ¿Voy montado en mi espiritín (visto en el servidor)? */
+    private static boolean montado() {
+        var servidor = Minecraft.getInstance().getSingleplayerServer();
+        if (servidor == null || servidor.getPlayerList().getPlayers().isEmpty()) {
+            return false;
+        }
+        var p = servidor.getPlayerList().getPlayers().get(0);
+        return p.getVehicle() instanceof Espiritin;
+    }
+
     private static int estado() {
         var servidor = Minecraft.getInstance().getSingleplayerServer();
         if (servidor == null || servidor.getPlayerList().getPlayers().isEmpty()) {
@@ -496,6 +506,22 @@ final class Escenario {
                 t.check(Nbt.b(datos(), "fuego.mayor") && Nbt.b(datos(), "logro.maximo"), "queda guardada la forma final y su logro");
             });
             t.photo("66_forma_final_dia", 1500, () -> t.cmd("time set 6000"));
+            // ---------------------------------------------------------------- montarlo (de adulto, con la mano vacía, clic de verdad)
+            t.add("mano vacía", 600, () -> {
+                t.cmd("clear @a");
+                camara(CameraType.THIRD_PERSON_BACK);
+            });
+            t.add("montar (clic de verdad)", 900, () -> t.check(clicA(false), "le doy clic a mi adulto"));
+            t.photo("67_montado", 1500, () -> {
+                t.check(montado(), "con la mano vacía me subo a su lomo");
+                t.check(Nbt.b(datos(), "logro.jinete"), "se apunta el logro de montarlo");
+            });
+            t.photo("68_montado_frente", 900, () -> camara(CameraType.THIRD_PERSON_FRONT));
+            t.add("bajarse", 800, () -> {
+                camara(CameraType.THIRD_PERSON_BACK);
+                t.cmd("ride @a dismount");
+            });
+            t.add("ya abajo", 300, () -> t.check(!montado(), "me bajo y vuelve a acompañarme"));
             // ---------------------------------------------------------------- guardarlo y llamarlo
             t.add("guardar", 1200, () -> t.cmd("spiritlings llamar"));
             t.photo("70_guardado", 800, () -> t.check(!Nbt.b(datos(), "fuera"), "se guarda"));

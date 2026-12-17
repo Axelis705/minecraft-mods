@@ -1318,6 +1318,53 @@ def animaciones():
         return d
     an.append(anim("sentado", 4.8, sentado, True))
 
+    # ================================================================ montado (solo el adulto, ya grande)
+    # ---- volar: bate las alas con fuerza (la punta, retrasada), el cuerpo echado hacia adelante, las patas recogidas, la cola ondea
+    def volar(t):
+        d = vivo(t, T=0.8, alas=0.0, cola=1.6, veces=(0.5,), giro_halo=240.0)
+        pon(d, "flota", "pos", [0, 0.8 * sn(t, 0.8, 0.25), 0])
+        pon(d, "cuerpo", "rot", [10 + 2 * sn(t, 0.8, 0.25), 0, 0])
+        g, g2 = sn(t, 0.8), sn(t, 0.8, -0.2)
+        pon(d, "vuelo_r", "rot", [0, 6 + 8 * sn(t, 0.8, 0.25), 4 + 38 * g])
+        pon(d, "vuelo_l", "rot", [0, -6 - 8 * sn(t, 0.8, 0.25), -4 - 38 * g])
+        pon(d, "vuelo2_r", "rot", [0, -6 + 10 * g2, 24 * g2])
+        pon(d, "vuelo2_l", "rot", [0, 6 - 10 * g2, -24 * g2])
+        pon(d, "ala_r", "rot", [0, -10 + 30 * g, 0])
+        pon(d, "ala_l", "rot", [0, 10 - 30 * g, 0])
+        pon(d, "ala2_r", "rot", [0, 20 * g2, 0])
+        pon(d, "ala2_l", "rot", [0, -20 * g2, 0])
+        pon(d, "cuello", "rot", [-14, 0, 0])
+        pon(d, "cabeza", "rot", [4 + 2 * sn(t, 0.8, 0.4), 0, 0])
+        pon(d, "brazo_r", "rot", [55, 0, 6])
+        pon(d, "brazo_l", "rot", [55, 0, -6])
+        pon(d, "pie_r", "rot", [62 + 4 * sn(t, 0.8), 0, 0])
+        pon(d, "pie_l", "rot", [62 + 4 * sn(t, 0.8, 0.1), 0, 0])
+        mas(d, "cola", "rot", [-12, 0, 0])
+        pon(d, "oreja_r", "rot", [-30, 0, 0])
+        pon(d, "oreja_l", "rot", [-30, 0, 0])
+        pon(d, "cresta", "rot", [-22, 0, 0])
+        return d
+    an.append(anim("volar", 0.8, volar, True, paso=0.04))
+
+    # ---- planear: alas bien abiertas, aleteo lento y corto; flota subiendo y bajando
+    def planear(t):
+        d = vivo(t, T=2.4, alas=0.0, cola=0.9, veces=(1.1,), giro_halo=150.0)
+        pon(d, "flota", "pos", [0, 1.2 * sn(t, 2.4), 0])
+        g, g2 = sn(t, 1.2), sn(t, 1.2, -0.2)
+        pon(d, "vuelo_r", "rot", [0, -4, 20 + 14 * g])
+        pon(d, "vuelo_l", "rot", [0, 4, -20 - 14 * g])
+        pon(d, "vuelo2_r", "rot", [0, -12, 10 * g2])
+        pon(d, "vuelo2_l", "rot", [0, 12, -10 * g2])
+        pon(d, "ala_r", "rot", [0, -20 + 12 * g, 0])
+        pon(d, "ala_l", "rot", [0, 20 - 12 * g, 0])
+        pon(d, "brazo_r", "rot", [30, 0, 8])
+        pon(d, "brazo_l", "rot", [30, 0, -8])
+        pon(d, "pie_r", "rot", [35 + 5 * sn(t, 2.4), 0, 0])
+        pon(d, "pie_l", "rot", [35 + 5 * sn(t, 2.4, 0.2), 0, 0])
+        pon(d, "cuello", "rot", [-6 + 3 * sn(t, 2.4, 0.1), 0, 0])
+        return d
+    an.append(anim("planear", 2.4, planear, True))
+
     # ================================================================ gestos (de vez en cuando, cuando está tranquilo)
     # ---- estirarse y bostezar: baja el pecho, alza la cola, abre las alas hasta la punta, bosteza con los ojos cerrados
     def estirar(t):

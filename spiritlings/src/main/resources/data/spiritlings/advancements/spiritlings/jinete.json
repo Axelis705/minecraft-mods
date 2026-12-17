@@ -1,0 +1,24 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:elytra",
+   "id": "minecraft:elytra"
+  },
+  "title": {
+   "translate": "advancements.spiritlings.jinete.title"
+  },
+  "description": {
+   "translate": "advancements.spiritlings.jinete.description"
+  },
+  "frame": "goal",
+  "show_toast": true,
+  "announce_to_chat": true,
+  "hidden": false
+ },
+ "criteria": {
+  "hecho": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "spiritlings:spiritlings/maximo"
+}

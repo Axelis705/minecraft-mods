@@ -77,6 +77,9 @@ public final class ModClient {
                 return false;
             }
             var mano = yo.getMainHandItem();
+            if (ent.mayor() && mano.isEmpty() && !ent.isVehicle()) {
+                return true; // al adulto se le hace clic con la mano vacía para montarlo
+            }
             if (yo.isShiftKeyDown() || mano.getItem() == com.spiritlings.registry.ModRegistry.GOLOSINA.get()
                     || "minecraft:name_tag".equals(com.axeliscore.plat.Plat.itemId(mano.getItem()))) {
                 return true;
@@ -86,6 +89,9 @@ public final class ModClient {
             boolean delante = hacia.lengthSqr() < 36 && hacia.normalize().dot(yo.getLookAngle()) > 0.6;
             return quieto && delante && !mano.isDamageableItem();
         };
+        // montándolo: salto para subir, correr para ir rápido
+        Espiritin.subir = () -> Minecraft.getInstance().options.keyJump.isDown();
+        Espiritin.turbo = () -> Minecraft.getInstance().options.keySprint.isDown();
         // el brillito que va soltando (más seguido el evolucionado)
         Espiritin.aura = ent -> {
             if (ent.tickCount % (ent.mayor() ? 3 : ent.evolucionado() ? 5 : 8) == 0) {
