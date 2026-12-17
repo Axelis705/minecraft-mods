@@ -47,7 +47,9 @@ final class VideoEspiritus {
     private static void limpio(ClientTest.Script t, String nombre, long espera, int hora, String elemento, Runnable extra) {
         t.add(nombre + ": preparar", espera, () -> {
             Protagonista.soltar();
-            t.cmd("kill @e[type=!player]");
+            // (sin matar al espiritín: si no, se desmaya y ya no sale en la siguiente toma)
+            t.cmd("kill @e[type=!player,type=!spiritlings:espiritin]");
+            t.cmd(S + " curar");
             // el lugar, despejado (que no quede la fogata ni el tocadiscos de otra toma)
             t.cmd("fill -8 -60 -8 8 -56 26 minecraft:air");
             t.cmd("time set " + hora);
@@ -303,12 +305,13 @@ final class VideoEspiritus {
             t.add("E-18: agresivo y zombis", 1200, () -> {
                 t.cmd(S + " actitud 2");
                 t.cmd(S + " hombro");
-                for (int z = 0; z < 3; z++) {
-                    t.cmd("summon minecraft:zombie " + (-3 + z * 3) + " -60 9.5 {PersistenceRequired:1b}");
-                }
+                oleada(t, 3, 12.5);
             });
-            grabar(t, new Grabadora.Toma("E-18_pelea", 14F, Camarografo.orbita(VideoEspiritus::espiritin, 14F).distancia(10F).altura(3.5F).suave(0.6F))
-                    .conJugador());
+            // zombis más duros y en tres oleadas, para que la pelea dure y se vean los tres tipos de ataque
+            grabar(t, new Grabadora.Toma("E-18_pelea", 16F, Camarografo.orbita(VideoEspiritus::espiritin, 12F).distancia(7.5F).altura(2.6F).suave(0.6F))
+                    .conJugador()
+                    .en(5F, () -> oleada(t, 2, 11.5))
+                    .en(10F, () -> oleada(t, 3, -10.5)));
         }
         // ---------------------------------------------------------------- E-19: montado, a volar (sube, gira, se inclina, baja en picada)
         if (Grabadora.quiere("E-19_vuelo")) {
@@ -373,8 +376,18 @@ final class VideoEspiritus {
         t.add("fin", 500, () -> {
             opcionesSueltas();
             Protagonista.soltar();
-            t.cmd("kill @e[type=!player]");
+            // (sin matar al espiritín: si no, se desmaya y ya no sale en la siguiente toma)
+            t.cmd("kill @e[type=!player,type=!spiritlings:espiritin]");
+            t.cmd(S + " curar");
         });
+    }
+
+    /** Zombis (con más vida, para que la pelea dure) en fila, a cierta distancia. */
+    private static void oleada(ClientTest.Script t, int cuantos, double z) {
+        for (int k = 0; k < cuantos; k++) {
+            t.cmd("summon minecraft:zombie " + (-3 + k * 3) + " -60 " + z
+                    + " {PersistenceRequired:1b,Health:60f,Attributes:[{Name:\"generic.max_health\",Base:60d}]}");
+        }
     }
 
     private static float sumaGiro;
