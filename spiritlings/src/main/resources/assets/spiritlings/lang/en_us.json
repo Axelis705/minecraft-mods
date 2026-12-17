@@ -243,5 +243,15 @@
   "spiritlings.rasgo.tierra": "Very tough",
   "spiritlings.rasgo.aire": "Very fast",
   "spiritlings.rasgo.luz": "Balanced and quick",
-  "spiritlings.rasgo.sombra": "Crits and drains life"
+  "spiritlings.rasgo.sombra": "Crits and drains life",
+  "spiritlings.usa": "%s used %s!",
+  "spiritlings.eficaz.mucho": "It's super effective!",
+  "spiritlings.eficaz.poco": "It's not very effective…",
+  "spiritlings.eficaz.contra": "Super effective against %s.",
+  "spiritlings.eficaz.fuego": "spiders and bugs",
+  "spiritlings.eficaz.agua": "blazes, magma cubes and endermen",
+  "spiritlings.eficaz.tierra": "skeletons and creepers",
+  "spiritlings.eficaz.aire": "phantoms and flyers",
+  "spiritlings.eficaz.luz": "the undead",
+  "spiritlings.eficaz.sombra": "illagers and witches"
 }

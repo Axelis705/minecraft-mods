@@ -377,41 +377,52 @@ def cama():
         return e
 
     C = 8.0
-    els = []
-    for i in range(8):
-        a = i * math.pi / 4
-        cx, cz = C + 6.2 * math.cos(a), C + 6.2 * math.sin(a)
-        largo, g = 6.3, None
-        if i % 2 == 0:
-            if i in (0, 4):
-                d, h = [cx - 1.1, 0, cz - largo / 2], [cx + 1.1, 5, cz + largo / 2]
-                d2, h2 = [cx - 0.8, 5, cz - largo / 2], [cx + 0.8, 6, cz + largo / 2]
+
+    def elementos(s, hf):
+        """La cama con su tamaño: s la hace más ancha (1 chica, 1.6 mediana, 2.7 grande para un adulto) y hf más alta. El modelo de un
+        bloque puede salirse hasta un bloque a cada lado (de -16 a 32): la grande se ve de casi 3x3 aunque el bloque sea uno solo."""
+        els = []
+        R, largo, g1, g2, alto = 6.2 * s, 6.3 * s, 1.1 * (1 + 0.45 * (s - 1)), 0.8 * (1 + 0.45 * (s - 1)), 5 * hf
+        for i in range(8):
+            a = i * math.pi / 4
+            cx, cz = C + R * math.cos(a), C + R * math.sin(a)
+            g = None
+            if i % 2 == 0:
+                if i in (0, 4):
+                    d, h = [cx - g1, 0, cz - largo / 2], [cx + g1, alto, cz + largo / 2]
+                    d2, h2 = [cx - g2, alto, cz - largo / 2], [cx + g2, alto + hf, cz + largo / 2]
+                else:
+                    d, h = [cx - largo / 2, 0, cz - g1], [cx + largo / 2, alto, cz + g1]
+                    d2, h2 = [cx - largo / 2, alto, cz - g2], [cx + largo / 2, alto + hf, cz + g2]
             else:
-                d, h = [cx - largo / 2, 0, cz - 1.1], [cx + largo / 2, 5, cz + 1.1]
-                d2, h2 = [cx - largo / 2, 5, cz - 0.8], [cx + largo / 2, 6, cz + 0.8]
-        else:
-            ang = 45 if (math.cos(a) > 0) == (math.sin(a) > 0) else -45
-            g = {"angle": ang, "axis": "y", "origin": [round(cx, 3), 3, round(cz, 3)]}
-            d, h = [cx - largo / 2, 0, cz - 1.1], [cx + largo / 2, 5, cz + 1.1]
-            d2, h2 = [cx - largo / 2, 5, cz - 0.8], [cx + largo / 2, 6, cz + 0.8]
-        els.append(caja(d, h, "#mimbre", g))
-        els.append(caja(d2, h2, "#orilla", g))
-    els.append(caja([C - 4.5, 0, C - 4.5], [C + 4.5, 3.5, C + 4.5], "#cojin"))
-    els.append(caja([C - 5.0, 0.01, C - 5.0], [C + 5.0, 3.49, C + 5.0], "#cojin", {"angle": 45, "axis": "y", "origin": [C, 2, C]}))
-    els.append(caja([C - 3, 3.5, C - 5.2], [C + 3, 5.2, C - 2.6], "#almohada"))
-    for e in els:
-        for k in ("from", "to"):
-            assert all(-0.5 <= v <= 16.5 for v in e[k]), e
+                ang = 45 if (math.cos(a) > 0) == (math.sin(a) > 0) else -45
+                g = {"angle": ang, "axis": "y", "origin": [round(cx, 3), 3, round(cz, 3)]}
+                d, h = [cx - largo / 2, 0, cz - g1], [cx + largo / 2, alto, cz + g1]
+                d2, h2 = [cx - largo / 2, alto, cz - g2], [cx + largo / 2, alto + hf, cz + g2]
+            els.append(caja(d, h, "#mimbre", g))
+            els.append(caja(d2, h2, "#orilla", g))
+        els.append(caja([C - 4.5 * s, 0, C - 4.5 * s], [C + 4.5 * s, 3.5 * hf, C + 4.5 * s], "#cojin"))
+        els.append(caja([C - 4.3 * s, 0.01, C - 4.3 * s], [C + 4.3 * s, 3.5 * hf - 0.01, C + 5.0 * s], "#cojin", {"angle": 45, "axis": "y", "origin": [C, 2, C]}))
+        els.append(caja([C - 3 * s, 3.5 * hf, C - 5.2 * s], [C + 3 * s, 5.2 * hf, C - 2.6 * s], "#almohada"))
+        for e in els:
+            for k in ("from", "to"):
+                assert all(-16 <= v <= 32 for v in e[k]), e
+        return els
+
+    TALLAS = {0: (1.0, 1.0), 1: (1.6, 1.2), 2: (2.7, 1.45)}
     M = os.path.join(A, "models", "block")
-    for k in range(7):
-        tex = {"mimbre": "spiritlings:block/nido_mimbre", "orilla": "spiritlings:block/nido_orilla", "cojin": f"spiritlings:block/cama_cojin_{k}",
-               "almohada": "spiritlings:block/nido_almohada", "particle": "spiritlings:block/nido_mimbre"}
-        with open(os.path.join(M, f"cama_{k}.json"), "w") as f:
-            json.dump({"parent": "minecraft:block/block", "textures": tex, "elements": els}, f, indent=1)
+    for t, (s, hf) in TALLAS.items():
+        els = elementos(s, hf)
+        for k in range(7):
+            tex = {"mimbre": "spiritlings:block/nido_mimbre", "orilla": "spiritlings:block/nido_orilla", "cojin": f"spiritlings:block/cama_cojin_{k}",
+                   "almohada": "spiritlings:block/nido_almohada", "particle": "spiritlings:block/nido_mimbre"}
+            with open(os.path.join(M, f"cama_{k}" + (f"_{t}" if t else "") + ".json"), "w") as f:
+                json.dump({"parent": "minecraft:block/block", "textures": tex, "elements": els}, f, indent=1)
     with open(os.path.join(A, "models", "item", "cama.json"), "w") as f:
         json.dump({"parent": "spiritlings:block/cama_0"}, f, indent=1)
     with open(os.path.join(A, "blockstates", "cama.json"), "w") as f:
-        json.dump({"variants": {f"elemento={k}": {"model": f"spiritlings:block/cama_{k}"} for k in range(7)}}, f, indent=1)
+        json.dump({"variants": {f"elemento={k},talla={t}": {"model": f"spiritlings:block/cama_{k}" + (f"_{t}" if t else "")}
+                                for k in range(7) for t in range(3)}}, f, indent=1)
     D = os.path.join(A, "..", "..", "data")
     with open(os.path.join(D, "spiritlings", "loot_tables", "blocks", "cama.json"), "w") as f:
         json.dump({"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "spiritlings:cama"}],

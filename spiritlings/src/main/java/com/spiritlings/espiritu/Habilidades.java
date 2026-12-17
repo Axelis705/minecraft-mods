@@ -151,6 +151,12 @@ public final class Habilidades {
         boolean vivo = t.isAlive();
         // su ataque (el de fuego pega más); el de sombra, a veces, un golpe crítico (×1.5) y siempre roba un poco de vida
         dano *= a.elemento().ataque;
+        // como en Pokémon: cada elemento es muy eficaz contra unos mobs y poco contra otros
+        float ef = eficacia(a.elemento(), t);
+        dano *= ef;
+        if (ef != 1F) {
+            avisarEficacia(a, t, ef, d);
+        }
         if (a.elemento() == Elemento.SOMBRA) {
             if (a.getRandom().nextFloat() < 0.2F) {
                 dano *= 1.5F;
@@ -200,6 +206,79 @@ public final class Habilidades {
         }
     }
 
+    // ------------------------------------------------------------------ como en Pokémon: eficacia, anuncios
+
+    /** Lo que suena, según su elemento, cuando su golpe básico conecta. */
+    private static final String[] GOLPE = {"minecraft:item.firecharge.use", "minecraft:entity.player.splash.high_speed", "minecraft:block.stone.break",
+        "minecraft:item.trident.throw", "minecraft:block.amethyst_block.hit", "minecraft:entity.phantom.bite"};
+
+    private static final java.util.Set<String> BICHOS = java.util.Set.of("spider", "cave_spider", "silverfish", "endermite", "bee"),
+            VOLADORES = java.util.Set.of("phantom", "ghast", "vex", "bat", "blaze", "bee", "parrot", "allay", "breeze"),
+            HUESOS = java.util.Set.of("skeleton", "stray", "wither_skeleton", "bogged", "creeper", "skeleton_horse"),
+            MUERTOS = java.util.Set.of("zombie", "husk", "drowned", "zombie_villager", "skeleton", "stray", "wither_skeleton", "bogged", "phantom",
+                    "zombified_piglin", "zoglin", "wither", "skeleton_horse", "zombie_horse"),
+            AGUA = java.util.Set.of("drowned", "guardian", "elder_guardian", "squid", "glow_squid"),
+            ILLAGERS = java.util.Set.of("pillager", "vindicator", "evoker", "illusioner", "witch", "ravager"),
+            PESADOS = java.util.Set.of("iron_golem", "ravager", "warden", "slime", "magma_cube");
+
+    /** Cuánto le pega su elemento a ese mob: 1.5 (muy eficaz), 0.6 (poco eficaz) o 1. */
+    public static float eficacia(Elemento e, LivingEntity t) {
+        String n = net.minecraft.world.entity.EntityType.getKey(t.getType()).getPath();
+        return switch (e) {
+            case FUEGO -> BICHOS.contains(n) ? 1.5F : t.fireImmune() ? 0.6F : 1F;
+            case AGUA -> t.fireImmune() || n.equals("enderman") ? 1.5F : AGUA.contains(n) ? 0.6F : 1F;
+            case TIERRA -> HUESOS.contains(n) ? 1.5F : VOLADORES.contains(n) ? 0.6F : 1F;
+            case AIRE -> VOLADORES.contains(n) ? 1.5F : PESADOS.contains(n) ? 0.6F : 1F;
+            case LUZ -> MUERTOS.contains(n) ? 1.5F : n.equals("warden") ? 0.6F : 1F;
+            case SOMBRA -> ILLAGERS.contains(n) ? 1.5F : MUERTOS.contains(n) ? 0.6F : 1F;
+        };
+    }
+
+    /** A quién ya le avisó su dueño qué tan eficaz es (para no repetirlo en cada golpe). */
+    private static final java.util.Map<Espiritin, Integer> AVISADO = new java.util.WeakHashMap<>();
+
+    private static void avisarEficacia(Espiritin a, LivingEntity t, float ef, ServerPlayer d) {
+        ServerLevel l = (ServerLevel) a.level();
+        Vec3 c = t.position().add(0, t.getBbHeight() * 0.8, 0);
+        if (ef > 1F) {
+            // muy eficaz: chispas de golpe crítico y un "¡crack!"
+            Combate.particulas(l, "crit", c, 14, 0.35, 0.35, 0.35, 0.35);
+            Combate.sonido(l, c, "minecraft:entity.player.attack.crit", 0.8F, 1.1F);
+        } else {
+            Combate.particulas(l, "smoke", c, 4, 0.2, 0.2, 0.2, 0.01);
+        }
+        Integer ya = AVISADO.get(a);
+        if (d != null && (ya == null || ya != t.getId())) {
+            AVISADO.put(a, t.getId());
+            Plat.msg(d, Component.translatable(ef > 1F ? "spiritlings.eficaz.mucho" : "spiritlings.eficaz.poco")
+                    .withStyle(ef > 1F ? net.minecraft.ChatFormatting.GOLD : net.minecraft.ChatFormatting.GRAY), true);
+        }
+    }
+
+    /**
+     * (Al empezar a cargar una habilidad) Como en Pokémon: a su dueño le sale «¡Brasa usa Llamarada!» del color de su elemento. Para
+     * su ataque más fuerte (el 3) además ruge y la tierra tiembla un poquito.
+     */
+    public static void anunciar(Espiritin a, int k, ServerPlayer d, LivingEntity t) {
+        Elemento e = a.elemento();
+        if (d != null) {
+            net.minecraft.network.chat.MutableComponent txt = Component.translatable("spiritlings.usa", Espiritus.nombre(d, a.ident()),
+                    Component.translatable(clave(e, k))).withStyle(s -> s.withColor(e.color & 0xFFFFFF).withBold(k == 3));
+            Plat.msg(d, txt, true);
+        }
+        if (k == 3) {
+            ServerLevel l = (ServerLevel) a.level();
+            Combate.sonido(l, a.position(), a.forma() == 2 ? "minecraft:entity.ender_dragon.growl" : "minecraft:entity.ravager.roar", 0.5F,
+                    1.5F - a.forma() * 0.15F);
+            Fx.shakeNear(a, 10, 0.25F, 14);
+        }
+    }
+
+    /** Cuánto tarda en cargar la habilidad k (el ataque más fuerte se carga más y se nota). */
+    public static int carga(int k) {
+        return k == 3 ? 18 : 9;
+    }
+
     // ------------------------------------------------------------------ el básico
 
     /** El golpe básico (ya está al alcance): mordida o zarpazo con lo suyo. */
@@ -220,6 +299,7 @@ public final class Habilidades {
             Efectos.lanzar(l, M + ":zarpazo_" + e.id, desde, dir, Math.max(1F, t.getBbHeight() * 0.7F));
         }
         Combate.sonido(l, donde, "minecraft:entity.player.attack.strong", 0.7F, 1.4F - a.forma() * 0.2F);
+        Combate.sonido(l, donde, GOLPE[e.ordinal()], 0.6F + a.forma() * 0.15F, 1.25F - a.forma() * 0.15F + a.getRandom().nextFloat() * 0.15F);
         Espiritus.voz(a, 0.8F);
         danar(a, t, dano, d);
         estado(a, t, e, 0, dano);

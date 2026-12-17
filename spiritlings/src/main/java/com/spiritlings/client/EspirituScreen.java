@@ -204,7 +204,9 @@ public class EspirituScreen extends UiScreen {
                 + "  " + Component.translatable("spiritlings.ataque.habilidad", Component.translatable(com.spiritlings.espiritu.Habilidades.clave(e, sabe))).getString();
         String siguiente = sabe < 3 ? Component.translatable("spiritlings.ataque.siguiente", Component.translatable(com.spiritlings.espiritu.Habilidades.clave(e, sabe + 1)),
                 sabe == 1 ? Espiritus.NIVEL_EVO : Espiritus.NIVEL_MAX).getString() : "";
-        y = tarjeta(g, x, y, w, Component.translatable("spiritlings.rotulo.ataques").getString(), "", 0xFFE0453A, ataques + (siguiente.isEmpty() ? "" : " " + siguiente)) + 3;
+        String eficaz = Component.translatable("spiritlings.eficaz.contra", Component.translatable("spiritlings.eficaz." + e.id)).getString();
+        y = tarjeta(g, x, y, w, Component.translatable("spiritlings.rotulo.ataques").getString(), "", 0xFFE0453A,
+                ataques + (siguiente.isEmpty() ? "" : " " + siguiente) + " " + eficaz) + 3;
         y = tarjeta(g, x, y, w, Component.translatable("spiritlings.rotulo.ayuda").getString(),
                 Component.translatable("spiritlings.rotulo.tecla", ModClient.tecla(Spiritlings.TECLA_TRUCO, "V")).getString(), Axelis.VERDE,
                 Component.translatable("spiritlings.pasivo." + e.id + (forma == 2 ? ".mayor" : evo ? ".evo" : "")).getString() + " "

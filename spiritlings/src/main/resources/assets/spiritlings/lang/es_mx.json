@@ -243,5 +243,15 @@
   "spiritlings.rasgo.tierra": "Aguanta mucho",
   "spiritlings.rasgo.aire": "Muy veloz",
   "spiritlings.rasgo.luz": "Pareja y rápida",
-  "spiritlings.rasgo.sombra": "Críticos y roba vida"
+  "spiritlings.rasgo.sombra": "Críticos y roba vida",
+  "spiritlings.usa": "¡%s usa %s!",
+  "spiritlings.eficaz.mucho": "¡Es muy eficaz!",
+  "spiritlings.eficaz.poco": "No es muy eficaz…",
+  "spiritlings.eficaz.contra": "Muy eficaz contra %s.",
+  "spiritlings.eficaz.fuego": "arañas y bichos",
+  "spiritlings.eficaz.agua": "blazes, cubos de magma y endermans",
+  "spiritlings.eficaz.tierra": "esqueletos y creepers",
+  "spiritlings.eficaz.aire": "fantasmas y voladores",
+  "spiritlings.eficaz.luz": "no-muertos",
+  "spiritlings.eficaz.sombra": "illagers y brujas"
 }

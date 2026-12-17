@@ -1,25 +1,67 @@
 {
  "variants": {
-  "elemento=0": {
+  "elemento=0,talla=0": {
    "model": "spiritlings:block/cama_0"
   },
-  "elemento=1": {
+  "elemento=0,talla=1": {
+   "model": "spiritlings:block/cama_0_1"
+  },
+  "elemento=0,talla=2": {
+   "model": "spiritlings:block/cama_0_2"
+  },
+  "elemento=1,talla=0": {
    "model": "spiritlings:block/cama_1"
   },
-  "elemento=2": {
+  "elemento=1,talla=1": {
+   "model": "spiritlings:block/cama_1_1"
+  },
+  "elemento=1,talla=2": {
+   "model": "spiritlings:block/cama_1_2"
+  },
+  "elemento=2,talla=0": {
    "model": "spiritlings:block/cama_2"
   },
-  "elemento=3": {
+  "elemento=2,talla=1": {
+   "model": "spiritlings:block/cama_2_1"
+  },
+  "elemento=2,talla=2": {
+   "model": "spiritlings:block/cama_2_2"
+  },
+  "elemento=3,talla=0": {
    "model": "spiritlings:block/cama_3"
   },
-  "elemento=4": {
+  "elemento=3,talla=1": {
+   "model": "spiritlings:block/cama_3_1"
+  },
+  "elemento=3,talla=2": {
+   "model": "spiritlings:block/cama_3_2"
+  },
+  "elemento=4,talla=0": {
    "model": "spiritlings:block/cama_4"
   },
-  "elemento=5": {
+  "elemento=4,talla=1": {
+   "model": "spiritlings:block/cama_4_1"
+  },
+  "elemento=4,talla=2": {
+   "model": "spiritlings:block/cama_4_2"
+  },
+  "elemento=5,talla=0": {
    "model": "spiritlings:block/cama_5"
   },
-  "elemento=6": {
+  "elemento=5,talla=1": {
+   "model": "spiritlings:block/cama_5_1"
+  },
+  "elemento=5,talla=2": {
+   "model": "spiritlings:block/cama_5_2"
+  },
+  "elemento=6,talla=0": {
    "model": "spiritlings:block/cama_6"
+  },
+  "elemento=6,talla=1": {
+   "model": "spiritlings:block/cama_6_1"
+  },
+  "elemento=6,talla=2": {
+   "model": "spiritlings:block/cama_6_2"
   }
  }
 }

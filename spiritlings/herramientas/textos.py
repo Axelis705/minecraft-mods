@@ -295,6 +295,16 @@ T = {
     "spiritlings.rasgo.aire": ("Muy veloz", "Very fast"),
     "spiritlings.rasgo.luz": ("Pareja y rápida", "Balanced and quick"),
     "spiritlings.rasgo.sombra": ("Críticos y roba vida", "Crits and drains life"),
+    "spiritlings.usa": ("¡%s usa %s!", "%s used %s!"),
+    "spiritlings.eficaz.mucho": ("¡Es muy eficaz!", "It's super effective!"),
+    "spiritlings.eficaz.poco": ("No es muy eficaz…", "It's not very effective…"),
+    "spiritlings.eficaz.contra": ("Muy eficaz contra %s.", "Super effective against %s."),
+    "spiritlings.eficaz.fuego": ("arañas y bichos", "spiders and bugs"),
+    "spiritlings.eficaz.agua": ("blazes, cubos de magma y endermans", "blazes, magma cubes and endermen"),
+    "spiritlings.eficaz.tierra": ("esqueletos y creepers", "skeletons and creepers"),
+    "spiritlings.eficaz.aire": ("fantasmas y voladores", "phantoms and flyers"),
+    "spiritlings.eficaz.luz": ("no-muertos", "the undead"),
+    "spiritlings.eficaz.sombra": ("illagers y brujas", "illagers and witches"),
 }
 
 

@@ -734,7 +734,7 @@ public final class Espiritus {
         if (vieja != null && camaAqui(p, id) && !vieja.equals(pos) && l.isLoaded(vieja)
                 && l.getBlockState(vieja).getBlock() instanceof com.spiritlings.bloque.CamaBlock) {
             // su cama de antes queda libre (sin color)
-            l.setBlock(vieja, l.getBlockState(vieja).setValue(com.spiritlings.bloque.CamaBlock.ELEMENTO, 0), 3);
+            l.setBlock(vieja, l.getBlockState(vieja).setValue(com.spiritlings.bloque.CamaBlock.ELEMENTO, 0).setValue(com.spiritlings.bloque.CamaBlock.TALLA, 0), 3);
         }
         CompoundTag t = datos(p);
         t.putInt(id + ".cama.x", pos.getX());
@@ -743,7 +743,8 @@ public final class Espiritus {
         t.putString(id + ".cama.mundo", mundo(l));
         PlayerStore.save(p, M);
         Elemento e = elementoDe(id);
-        l.setBlock(pos, l.getBlockState(pos).setValue(com.spiritlings.bloque.CamaBlock.ELEMENTO, e.ordinal() + 1), 3);
+        l.setBlock(pos, l.getBlockState(pos).setValue(com.spiritlings.bloque.CamaBlock.ELEMENTO, e.ordinal() + 1)
+                .setValue(com.spiritlings.bloque.CamaBlock.TALLA, Mth.clamp(forma(p, id), 0, 2)), 3);
         Vec3 c = Vec3.atCenterOf(pos);
         Efectos.lanzar(l, M + ":llamar_" + e.id, c);
         Combate.sonido(l, c, "minecraft:block.wool.place", 1F, 0.8F);
@@ -751,6 +752,25 @@ public final class Espiritus {
         ent.playAction("happy");
         Plat.msg(p, Component.translatable("spiritlings.cama.asignada", nombre(p, id)), true);
         logro(p, "hogar");
+    }
+
+    /**
+     * La cama crece con su espiritín: si su tamaño no va con su forma (evolucionó), se agranda con un destello y un sonido de tela.
+     */
+    static void camaASuTalla(ServerLevel l, BlockPos pos, int forma) {
+        net.minecraft.world.level.block.state.BlockState st = l.getBlockState(pos);
+        int t = Mth.clamp(forma, 0, 2);
+        if (!(st.getBlock() instanceof com.spiritlings.bloque.CamaBlock) || st.getValue(com.spiritlings.bloque.CamaBlock.TALLA) == t) {
+            return;
+        }
+        l.setBlock(pos, st.setValue(com.spiritlings.bloque.CamaBlock.TALLA, t), 3);
+        Vec3 c = Vec3.atBottomCenterOf(pos).add(0, 0.3, 0);
+        int el = st.getValue(com.spiritlings.bloque.CamaBlock.ELEMENTO);
+        if (el > 0) {
+            Efectos.lanzar(l, M + ":llamar_" + Elemento.values()[el - 1].id, c);
+        }
+        Combate.sonido(l, c, "minecraft:block.wool.place", 1F, 0.6F);
+        Combate.sonido(l, c, "minecraft:block.amethyst_block.chime", 1F, 1.2F);
     }
 
     /** El que descansa en su cama con ese id (null si no está). */
@@ -804,6 +824,9 @@ public final class Espiritus {
                 conCama = false;
             }
             boolean debe = conCama && !(id.equals(activo) && fuera) && l.isLoaded(pos) && p.distanceToSqr(Vec3.atCenterOf(pos)) < 48 * 48;
+            if (conCama && l.isLoaded(pos)) {
+                camaASuTalla(l, pos, forma(p, id));
+            }
             if (!debe) {
                 if (ent != null) {
                     m.remove(id);

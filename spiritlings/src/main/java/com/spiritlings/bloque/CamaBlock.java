@@ -27,16 +27,31 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class CamaBlock extends CoreBlock {
     /** El color del cojín: 0 libre, 1..6 el elemento de su dueño (fuego, agua, tierra, aire, luz, sombra). */
     public static final IntegerProperty ELEMENTO = IntegerProperty.create("elemento", 0, 6);
+    /**
+     * Su tamaño: crece con su espiritín (0 chica, 1 mediana, 2 grande, de casi 3x3, para que un adulto duerma encima). El bloque sigue
+     * siendo uno solo: solo el dibujo se agranda.
+     */
+    public static final IntegerProperty TALLA = IntegerProperty.create("talla", 0, 2);
     private static final VoxelShape FORMA = Block.box(1, 0, 1, 15, 6, 15);
 
     public CamaBlock(Properties props) {
         super(props);
-        registerDefaultState(stateDefinition.any().setValue(ELEMENTO, 0));
+        registerDefaultState(stateDefinition.any().setValue(ELEMENTO, 0).setValue(TALLA, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-        b.add(ELEMENTO);
+        b.add(ELEMENTO, TALLA);
+    }
+
+    /** La altura del cojín (en bloques) según su tamaño: ahí se acuesta a dormir. */
+    public static double cojin(int talla) {
+        return 3.5 * (talla == 2 ? 1.45 : talla == 1 ? 1.2 : 1.0) / 16.0;
+    }
+
+    /** Cuánto mide de radio (en bloques) según su tamaño. */
+    public static double radio(int talla) {
+        return (6.2 + 1.2) * (talla == 2 ? 2.7 : talla == 1 ? 1.6 : 1.0) / 16.0;
     }
 
     @Override

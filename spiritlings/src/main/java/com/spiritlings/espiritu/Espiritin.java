@@ -788,7 +788,12 @@ public class Espiritin extends CoreMob {
         // cargando una habilidad: quieto, mirándolo; al final la suelta
         if (cargando >= 0) {
             setDeltaMovement(getDeltaMovement().scale(0.5));
-            if (++cargando == 9) {
+            if (cargaK == 3 && cargando % 4 == 0) {
+                // el más fuerte se carga a la vista: va juntando su elemento
+                Efectos.lanzar((net.minecraft.server.level.ServerLevel) level(), Spiritlings.MODID + ":cargar_" + elemento().id,
+                        position().add(0, getBbHeight() * 0.7, 0), Vec3.ZERO, 1F + cargando * 0.06F);
+            }
+            if (++cargando == Habilidades.carga(cargaK)) {
                 if (veo) {
                     Habilidades.habilidad(this, t, cargaK, nivel, d);
                     ultimoGolpe = tickCount;
@@ -813,6 +818,7 @@ public class Espiritin extends CoreMob {
             Efectos.lanzar((net.minecraft.server.level.ServerLevel) level(), Spiritlings.MODID + ":cargar_" + elemento().id, position().add(0, getBbHeight() * 0.7, 0));
             Combate.sonido(level(), position(), "minecraft:block.beacon.power_select", 0.5F, 1.6F + elemento().ordinal() * 0.05F);
             setDeltaMovement(Vec3.ZERO);
+            Habilidades.anunciar(this, k, d, t);
             return true;
         }
         double alcance = getBbWidth() * 0.5 + t.getBbWidth() * 0.5 + 0.9;
@@ -911,12 +917,16 @@ public class Espiritin extends CoreMob {
         }
         Vec3 meta;
         float hacia;
+        var cama = level().getBlockState(hogar);
+        int talla = cama.getBlock() instanceof com.spiritlings.bloque.CamaBlock ? cama.getValue(com.spiritlings.bloque.CamaBlock.TALLA) : 0;
         if (duerme) {
-            if (grande) {
-                meta = new Vec3(c.x + 2.2, 0, c.z);
+            if (talla < forma()) {
+                // su cama todavía es chica para él: se echa a un lado
+                meta = new Vec3(c.x + 0.8 + forma() * 0.7, 0, c.z);
                 meta = new Vec3(meta.x, suelo(meta.x, meta.z, hogar.getY()), meta.z);
             } else {
-                meta = new Vec3(c.x, c.y + 4 / 16.0, c.z);
+                // acurrucado sobre el cojín de su cama (la grande es de su tamaño)
+                meta = new Vec3(c.x, c.y + com.spiritlings.bloque.CamaBlock.cojin(talla) + 0.03, c.z);
             }
             hacia = (float) (Mth.atan2(c.z - meta.z, c.x - meta.x) * 180 / Math.PI) - 90F;
             anda = false;
@@ -936,7 +946,9 @@ public class Espiritin extends CoreMob {
                     }
                 }
             }
-            double r = grande ? 3.4 : 1.5 + forma() * 0.4, rapidez = grande ? 0.07 : 0.045;
+            // anda alrededor de su cama, por fuera de la orilla
+            double r = Math.max(com.spiritlings.bloque.CamaBlock.radio(talla) + (grande ? 1.6 : 0.9), grande ? 3.4 : 1.5 + forma() * 0.4);
+            double rapidez = grande ? 0.07 : 0.045;
             if (anda) {
                 vuelta += rapidez / r;
             }
@@ -1539,7 +1551,12 @@ public class Espiritin extends CoreMob {
                 inclina += (meta - inclina) * 0.25F;
                 cabecea += (metaP - cabecea) * 0.25F;
             }
-            pose.addRot(h.geo().bone("flota"), cabecea * Mth.DEG_TO_RAD, 0, -inclina * Mth.DEG_TO_RAD);
+            // gira alrededor de la montura (no de sus patas): así el jinete se queda sentado en su lomo al subir, bajar o ladearse
+            // (antes, al cabecear, el lomo se alejaba casi un bloque del jinete y este quedaba metido dentro del cuerpo)
+            int fl = h.geo().bone("flota"), cu = h.geo().bone("cuerpo");
+            pose.addPos(fl, 0, 12.2F, -1F);
+            pose.addRot(fl, cabecea * Mth.DEG_TO_RAD, 0, -inclina * Mth.DEG_TO_RAD);
+            pose.addPos(cu, 0, -12.2F, 1F);
         }
         // sus monturas (solo las que lleva); con alguna puesta, las púas del lomo se esconden debajo
         int m = monturas();
