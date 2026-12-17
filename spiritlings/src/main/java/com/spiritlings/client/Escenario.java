@@ -718,7 +718,7 @@ final class Escenario {
                 if (y != null && y.getVehicle() != null) {
                     Spiritlings.LOGGER.info("SP_JINETE dy={} vy={} vivo={}", y.getY() - y.getVehicle().getY(), y.getVehicle().getDeltaMovement().y,
                             y.getVehicle().position().subtract(y.getVehicle().xo, y.getVehicle().yo, y.getVehicle().zo).y);
-                    t.check(y.getY() - y.getVehicle().getY() > 0.6, "subiendo, el jinete va sentado encima (no dentro)");
+                    t.check(y.getY() - y.getVehicle().getY() > 0.9, "subiendo, el jinete va sentado encima (no dentro)");
                 }
             });
             t.add("volar: ya arriba", 200, () -> {
@@ -733,7 +733,7 @@ final class Escenario {
             });
             t.photo("68c_volando_primera", 400, () -> mirar(0F, 15F));
             // subiendo y avanzando mirando hacia arriba, en tercera persona: así desaparecía el jinete en el video
-            t.add("volar: sube mirando arriba", 900, () -> {
+            t.add("volar: sube mirando arriba", 600, () -> {
                 camara(CameraType.THIRD_PERSON_BACK);
                 mirar(0F, -25F);
                 Minecraft.getInstance().options.keyJump.setDown(true);
@@ -745,9 +745,10 @@ final class Escenario {
                     var v = y.getVehicle();
                     Spiritlings.LOGGER.info("SP_JINETE2 dy={} dyRender={} dxz={} pasajero={} invisible={}", y.getY() - v.getY(),
                             (y.getY() - y.yo) - (v.getY() - v.yo), Math.hypot(y.getX() - v.getX(), y.getZ() - v.getZ()), y.isPassenger(), y.isInvisible());
+                    t.check(y.getY() - v.getY() > 0.9, "subiendo mirando arriba, el jinete va sentado encima (no dentro del dragón)");
                 }
             });
-            t.add("volar: deja de subir", 300, () -> {
+            t.add("volar: deja de subir", 2500, () -> {
                 Minecraft.getInstance().options.keyJump.setDown(false);
                 Minecraft.getInstance().options.keyUp.setDown(false);
                 camara(CameraType.FIRST_PERSON);
@@ -777,7 +778,7 @@ final class Escenario {
                 var y = yo();
                 t.check(y != null && y.getX() - ini[1] > 2, "con la A va a la izquierda");
             });
-            t.add("volar: en picada al suelo", 4500, () -> {
+            t.add("volar: en picada al suelo", 6500, () -> {
                 mirar(0F, 80F);
                 Minecraft.getInstance().options.keyUp.setDown(true);
             });
