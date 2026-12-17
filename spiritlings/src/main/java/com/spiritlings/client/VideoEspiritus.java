@@ -362,9 +362,13 @@ final class VideoEspiritus {
                 t.cmd("execute positioned -2 -60 7 run " + S + " hogar");
                 t.cmd(S + " dar luz");
                 t.cmd("execute positioned 1 -60 10 run " + S + " hogar");
-                t.cmd(S + " dar sombra");
-                t.cmd("execute positioned -4 -60 3 run " + S + " hogar");
+                // el de fuego ya es adulto: su cama crece a grande (casi 3x3) y duerme encima de ella
                 t.cmd(S + " dar fuego");
+                t.cmd(S + " lazo 5000");
+            });
+            t.add("E-20: la cama del grande", 14000, () -> {
+                t.cmd("execute positioned -4 -60 3 run " + S + " hogar");
+                t.cmd(S + " dar sombra");
                 t.cmd("tp @a 0.5 -60 -7.5 0 10");
             });
             t.add("E-20: que lleguen a su cama", 5000, () -> {

@@ -732,6 +732,32 @@ final class Escenario {
                 }
             });
             t.photo("68c_volando_primera", 400, () -> mirar(0F, 15F));
+            // subiendo y avanzando mirando hacia arriba, en tercera persona: así desaparecía el jinete en el video
+            t.add("volar: sube mirando arriba", 900, () -> {
+                camara(CameraType.THIRD_PERSON_BACK);
+                mirar(0F, -25F);
+                Minecraft.getInstance().options.keyJump.setDown(true);
+                Minecraft.getInstance().options.keyUp.setDown(true);
+            });
+            t.photo("68cc_subiendo_mirando_arriba", 500, () -> {
+                var y = yo();
+                if (y != null && y.getVehicle() != null) {
+                    var v = y.getVehicle();
+                    Spiritlings.LOGGER.info("SP_JINETE2 dy={} dyRender={} dxz={} pasajero={} invisible={}", y.getY() - v.getY(),
+                            (y.getY() - y.yo) - (v.getY() - v.yo), Math.hypot(y.getX() - v.getX(), y.getZ() - v.getZ()), y.isPassenger(), y.isInvisible());
+                }
+            });
+            t.add("volar: deja de subir", 300, () -> {
+                Minecraft.getInstance().options.keyJump.setDown(false);
+                Minecraft.getInstance().options.keyUp.setDown(false);
+                camara(CameraType.FIRST_PERSON);
+                mirar(0F, 0F);
+                var y = yo();
+                if (y != null) {
+                    ini[1] = y.getX();
+                    ini[2] = y.getZ();
+                }
+            });
             t.add("volar: a la derecha (D)", 1400, () -> {
                 mirar(0F, 0F);
                 Minecraft.getInstance().options.keyRight.setDown(true);
