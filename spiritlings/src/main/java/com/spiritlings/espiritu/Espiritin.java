@@ -1405,11 +1405,8 @@ public class Espiritin extends CoreMob {
         resetFallDistance();
         p.resetFallDistance();
         move(net.minecraft.world.entity.MoverType.SELF, v);
-        // el jinete se acomoda ya en su nueva posición (si no, va un tick atrasado: subiendo rápido quedaba medio bloque más abajo,
-        // metido dentro del dragón, y parecía que desaparecía)
-        for (Entity e : getPassengers()) {
-            positionRider(e);
-        }
+        // (no se reacomoda al jinete aquí: el juego lo hace justo después, guardando antes dónde estaba; si se adelanta, el jinete se
+        // dibuja sin suavizar y, volando rápido, se ve hasta un bloque por delante de su montura, encima del cuello)
         if (horizontalCollision || verticalCollision) {
             // choca con algo: pierde algo de impulso
             setDeltaMovement(getDeltaMovement().scale(0.6));

@@ -29,6 +29,7 @@ import net.minecraft.world.phys.Vec3;
  *     <li>{@code E-15_caida}: se tira de una torre de 30 bloques y Soplo lo atrapa: baja flotando.</li>
  *     <li>{@code E-18_pelea}: de noche, en su forma final y agresivo, pelea contra tres zombis (básico y habilidades).</li>
  *     <li>{@code E-19_vuelo}: montado en su forma final: sube, gira a un lado y al otro (se inclina), turbo y picada.</li>
+ *     <li>{@code E-21_jinete}: el jinete visto de lado, quieto en el aire y volando a toda velocidad (para ver que va en su montura).</li>
  *     <li>{@code E-20_camas}: cada uno junto a su cama; cae la noche y se duermen en ella.</li>
  * </ul>
  */
@@ -364,6 +365,28 @@ final class VideoEspiritus {
             }
             grabar(t, toma);
             t.add("E-19: bajarse", 800, () -> t.cmd("ride @p dismount"));
+        }
+        // ---------------------------------------------------------------- E-21: el jinete de lado (quieto en el aire y volando rápido)
+        if (Grabadora.quiere("E-21_jinete")) {
+            limpio(t, "E-21", 3000, 6000, "fuego", () -> {
+            });
+            t.add("E-21: forma final", 14000, () -> t.cmd(S + " lazo 5000"));
+            t.add("E-21: montar", 1500, () -> {
+                t.cmd(S + " monturas");
+                t.cmd("ride @p mount @e[type=spiritlings:espiritin,limit=1,sort=nearest]");
+                mirar(0F, 0F);
+            });
+            var o21 = net.minecraft.client.Minecraft.getInstance().options;
+            t.add("E-21: despegar", 1500, () -> o21.keyJump.setDown(true));
+            t.add("E-21: arriba", 800, () -> o21.keyJump.setDown(false));
+            grabar(t, new Grabadora.Toma("E-21_jinete", 10F, Camarografo.lado(YO).distancia(7F).altura(1.2F).suave(0.25F)).conJugador()
+                    .en(3.5F, () -> o21.keyUp.setDown(true))
+                    .en(5.5F, () -> o21.keySprint.setDown(true))
+                    .en(9.6F, () -> {
+                        o21.keyUp.setDown(false);
+                        o21.keySprint.setDown(false);
+                    }));
+            t.add("E-21: bajarse", 800, () -> t.cmd("ride @p dismount"));
         }
         // ---------------------------------------------------------------- E-20: cada uno en su cama, del atardecer a la noche
         if (Grabadora.quiere("E-20_camas")) {
