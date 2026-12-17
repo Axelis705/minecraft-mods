@@ -1299,6 +1299,8 @@ public class Espiritin extends CoreMob {
     }
     //#endif
 
+    private int aleteo;
+
     @Override
     public void travel(Vec3 entrada) {
         if (!(getControllingPassenger() instanceof Player p)) {
@@ -1326,7 +1328,24 @@ public class Espiritin extends CoreMob {
         setDeltaMovement(v);
         resetFallDistance();
         p.resetFallDistance();
+        boolean enAire = !onGround();
         move(net.minecraft.world.entity.MoverType.SELF, v);
+        if (level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            // que se sienta el vuelo: aletazos (más seguidos con turbo o subiendo), una estela con turbo y un golpe al aterrizar
+            aleteo++;
+            int cada = turbo.getAsBoolean() || subir.getAsBoolean() ? 9 : 16;
+            if (!onGround() && aleteo >= cada) {
+                aleteo = 0;
+                Combate.sonido(sl, position(), "minecraft:entity.ender_dragon.flap", turbo.getAsBoolean() ? 0.55F : 0.4F, 1.25F + getRandom().nextFloat() * 0.2F);
+            }
+            if (turbo.getAsBoolean() && !onGround() && tickCount % 3 == 0) {
+                Efectos.lanzar(sl, Spiritlings.MODID + ":estela_" + elemento().id, position().add(0, 0.9, 0), v.scale(-1), 1.2F);
+            }
+            if (enAire && onGround() && v.y < -0.25) {
+                Combate.sonido(sl, position(), "minecraft:entity.ravager.step", 0.7F, 0.9F);
+                Combate.particulas(sl, "cloud", position(), 12, 1.2, 0.1, 1.2, 0.02);
+            }
+        }
         if (horizontalCollision || verticalCollision) {
             // choca con algo: pierde algo de impulso
             setDeltaMovement(getDeltaMovement().scale(0.6));
