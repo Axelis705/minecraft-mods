@@ -79,8 +79,8 @@ public final class Habilidades {
     /** Ticks que tarda en volver cada ataque (0 básico, 1..3 habilidades). */
     public static int recarga(int k, int forma) {
         return switch (k) {
-            case 0 -> 26 - forma * 3;
-            case 1 -> 110;
+            case 0 -> 22 - forma * 3;
+            case 1 -> 80;
             case 2 -> 150;
             default -> 300;
         };

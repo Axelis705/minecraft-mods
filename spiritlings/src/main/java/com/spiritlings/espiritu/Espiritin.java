@@ -457,6 +457,8 @@ public class Espiritin extends CoreMob {
     private int peleaDesde, ultimoGolpe, retirada, cargando = -1, cargaK;
     private boolean mandado;
     private final int[] recarga = new int[4];
+    /** (Pruebas) Escribe en el registro cómo va la pelea. */
+    public static boolean depurar;
     /** Ticks desde que se desmayó (-1 = está bien). */
     private int desmayoT = -1;
 
@@ -688,7 +690,7 @@ public class Espiritin extends CoreMob {
         if (actitud == AGRESIVO) {
             Vec3 base = orden == SIGUE || ancla == null ? d.position() : ancla;
             LivingEntity cerca = null;
-            for (LivingEntity t : level().getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(base, base).inflate(11),
+            for (LivingEntity t : level().getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(base, base).inflate(16),
                     x -> x instanceof net.minecraft.world.entity.monster.Enemy && x.isAlive() && Habilidades.puedeDanar(this, x, x) && hasLineOfSight(x))) {
                 if (cerca == null || t.distanceToSqr(this) < cerca.distanceToSqr(this)) {
                     cerca = t;
@@ -798,7 +800,11 @@ public class Espiritin extends CoreMob {
         Vec3 v = falta.length() > vel ? falta.normalize().scale(vel) : falta;
         setDeltaMovement(getDeltaMovement().scale(0.4).add(v.scale(0.6)));
         this.noPhysics = true;
-        if (recarga[0] <= 0 && !creeper && dist <= alcance + 0.4 && veo) {
+        if (depurar && tickCount % 40 == 0) {
+            Spiritlings.LOGGER.info("SP_PELEA {} dist={} alcance={} veo={} rec={},{},{},{} vida={}", EntityType.getKey(t.getType()).getPath(),
+                    String.format("%.1f", dist), String.format("%.1f", alcance), veo, recarga[0], recarga[1], recarga[2], recarga[3], getHealth());
+        }
+        if (recarga[0] <= 0 && !creeper && dist <= alcance + 1.0 && veo) {
             Habilidades.basico(this, t, nivel, d);
             recarga[0] = Habilidades.recarga(0, forma());
             ultimoGolpe = tickCount;

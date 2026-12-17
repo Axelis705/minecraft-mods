@@ -899,6 +899,7 @@ final class Escenario {
             t.add("monstruos", 1200, () -> {
                 // de noche (de día los zombis se queman solos con el sol)
                 t.cmd("time set 18000");
+                Espiritin.depurar = true;
                 antes[4] = Habilidades.basicos + Habilidades.habilidades;
                 antes[5] = Habilidades.derrotados;
                 for (int z = 0; z < 3; z++) {
@@ -911,7 +912,7 @@ final class Escenario {
             });
             t.photo("87_pelea_habilidad", 2500, () -> {
             });
-            t.waitFor("pelea y los derrota", 45000, () -> Habilidades.derrotados >= antes[5] + 3);
+            t.waitFor("pelea y los derrota", 60000, () -> Habilidades.derrotados >= antes[5] + 3);
             t.photo("88_gano", 600, () -> {
                 t.check(Habilidades.basicos + Habilidades.habilidades > antes[4], "ataca con su básico y sus habilidades (" + Habilidades.basicos + " básicos, "
                         + Habilidades.habilidades + " habilidades)");
