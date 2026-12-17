@@ -151,16 +151,21 @@ public final class Habilidades {
         boolean vivo = t.isAlive();
         Plat.sinInvulnerable(t);
         Combate.danar(t, fuente(a), dano);
-        if (vivo && !t.isAlive()) {
-            derrotados++;
-            if (d != null) {
-                if (t instanceof net.minecraft.world.entity.monster.Enemy) {
-                    net.minecraft.world.entity.ExperienceOrb.award((ServerLevel) a.level(), t.position(), Math.max(1, (int) (t.getMaxHealth() / 4)));
-                }
-                Espiritus.lazo(d, a.ident(), t instanceof net.minecraft.world.entity.monster.Enemy ? 4 : 1);
-                Espiritus.logro(d, "pelea");
+        if (vivo && !t.isAlive() && t != a.objetivo()) {
+            // (si era su blanco, lo cuenta él al verlo caer: así también cuentan los que caen por un proyectil)
+            derroto(a, t, d);
+        }
+    }
+
+    /** Derrotó a uno: experiencia (si era un monstruo), lazo y el logro para su dueño. */
+    static void derroto(Espiritin a, LivingEntity t, ServerPlayer d) {
+        derrotados++;
+        if (d != null) {
+            if (t instanceof net.minecraft.world.entity.monster.Enemy) {
+                net.minecraft.world.entity.ExperienceOrb.award((ServerLevel) a.level(), t.position(), Math.max(1, (int) (t.getMaxHealth() / 4)));
             }
-            a.ganoPelea();
+            Espiritus.lazo(d, a.ident(), t instanceof net.minecraft.world.entity.monster.Enemy ? 4 : 1);
+            Espiritus.logro(d, "pelea");
         }
     }
 

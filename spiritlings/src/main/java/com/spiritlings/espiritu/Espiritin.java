@@ -719,6 +719,11 @@ public class Espiritin extends CoreMob {
             retirada--;
             return false;
         }
+        if (objetivo != null && !objetivo.isAlive() && objetivo.getLastHurtByMob() == this) {
+            // ¡lo derrotó! (con su golpe, su habilidad o su proyectil)
+            Habilidades.derroto(this, objetivo, d);
+            ganoPelea();
+        }
         if (objetivo != null && !sigueValiendo(d, objetivo)) {
             objetivo = null;
             mandado = false;
