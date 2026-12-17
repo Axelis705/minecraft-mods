@@ -753,6 +753,8 @@ final class Escenario {
                 Minecraft.getInstance().options.keyUp.setDown(false);
                 camara(CameraType.FIRST_PERSON);
                 mirar(0F, 0F);
+            });
+            t.add("volar: ya se detuvo", 100, () -> {
                 var y = yo();
                 if (y != null) {
                     ini[1] = y.getX();
