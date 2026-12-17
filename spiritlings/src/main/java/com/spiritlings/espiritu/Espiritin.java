@@ -227,7 +227,12 @@ public class Espiritin extends CoreMob {
             // hacia donde camina, suavecito (girar la cámara no lo mueve; un salto de lugar, como una perla de ender, tampoco)
             rumbo = Mth.rotLerp(0.15F, rumbo, (float) (Mth.atan2(-paso.x, paso.z) * 180 / Math.PI));
         }
-        picando = d.getAttackAnim(1F) > 0 ? 50 : Math.max(0, picando - 1);
+        //#if MC >= 26.3
+        //$$ float golpe = d.getSwingAnimation(1F);
+        //#else
+        float golpe = d.getAttackAnim(1F);
+        //#endif
+        picando = golpe > 0 ? 50 : Math.max(0, picando - 1);
         // si su dueño se queda un rato quieto (5 s, sin picar ni pelear), se va despacito a ponerse delante de él, mirándolo
         boolean esperar = estado == HOMBRO && frente <= 0 && pausa <= 0 && evoEn < 0 && quietud > 100 && picando <= 0;
         if (esperar && (!esperando || Math.abs(Mth.wrapDegrees(d.getYHeadRot() - esperaYaw)) > 75)) {
