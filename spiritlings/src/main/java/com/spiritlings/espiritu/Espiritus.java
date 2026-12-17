@@ -47,6 +47,8 @@ public final class Espiritus {
     private static final Map<UUID, Vec3> ALTURA = new HashMap<>();
     private static final java.util.Set<UUID> CAYENDO = new java.util.HashSet<>();
     private static final Map<UUID, Long> SOPLO = new HashMap<>();
+    /** Cuándo se bajó cada jugador de su espiritín (para que la caída de recién bajado tampoco cuente). */
+    static final Map<UUID, Long> BAJADO = new HashMap<>();
     private static int reloj;
     /** Opciones (config/spiritlings.json): cuánto tarda en volver el truco, cuánto lazo da una golosina y si hay ayudas de siempre. */
     private static int esperaTruco = 30, esperaTrucoEvo = 20, esperaTrucoMayor = 15, lazoGolosina = 25, segundosEtapa = 40;
@@ -1078,6 +1080,11 @@ public final class Espiritus {
 
     /** ¿Ese golpe no cuenta? Con Soplo acompañándote, los golpes de caída no te hacen nada. */
     public static boolean sinCaida(net.minecraft.world.entity.LivingEntity quien, net.minecraft.world.damagesource.DamageSource golpe) {
+        if ((golpe.is(net.minecraft.tags.DamageTypeTags.IS_FALL) || golpe.is(net.minecraft.world.damagesource.DamageTypes.FLY_INTO_WALL))
+                && (quien.getVehicle() instanceof Espiritin || quien.level().getGameTime() - BAJADO.getOrDefault(quien.getUUID(), -1000L) < 40)) {
+            // montado en su espiritín (o recién bajado de él), caer o chocar no le hace daño
+            return true;
+        }
         if (quien instanceof ServerPlayer p && golpe.is(net.minecraft.tags.DamageTypeTags.IS_FALL)
                 && ayudas && activo(p) == Elemento.AIRE && afuera(p) != null) {
             salvadas++;

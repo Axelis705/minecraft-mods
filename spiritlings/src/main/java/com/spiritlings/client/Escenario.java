@@ -748,7 +748,8 @@ final class Escenario {
                 Minecraft.getInstance().options.keyUp.setDown(false);
                 var y = yo();
                 t.check(y != null && y.getY() < ini[0] + 2.5, "bajó volando hasta el suelo");
-                t.check(y != null && y.getHealth() >= y.getMaxHealth(), "bajar volando no hace daño de caída");
+                t.check(y != null && y.getHealth() >= y.getMaxHealth(), "bajar volando no hace daño de caída" + (y == null ? "" : " (vida " + y.getHealth()
+                        + (y.getLastDamageSource() == null ? "" : ", " + y.getLastDamageSource().getMsgId()) + ")"));
                 t.check(montado(), "sigo montado");
                 t.cmd("gamemode creative @a");
                 mirar(0F, 10F);
@@ -877,9 +878,12 @@ final class Escenario {
                 Espiritin e = Espiritus.afuera(yo());
                 t.check(e != null && Math.abs(e.getX() * 10 - antes[2]) < 20 && Math.abs(e.getZ() * 10 - antes[3]) < 20, "me alejo y se queda donde le dije");
             });
-            t.photo("82b_echado", 9000, () -> {
-                t.cmd("tp @p 0.5 -58.5 13.5 180 25");
-                camara(CameraType.FIRST_PERSON);
+            t.add("se echa", 9000, () -> camara(CameraType.FIRST_PERSON));
+            t.photo("82b_echado", 1200, () -> {
+                Espiritin e = Espiritus.afuera(yo());
+                if (e != null) {
+                    t.cmd(String.format(java.util.Locale.ROOT, "tp @p %.2f %.2f %.2f 155 18", e.getX() - 3.0, e.getY() + 1.2, e.getZ() + 6.5));
+                }
             });
             t.add("vuelvo", 600, () -> t.cmd("tp @p 0.5 -60 22.5 180 -10"));
             t.add("pasear (flauta)", 4000, () -> usar());
@@ -908,7 +912,8 @@ final class Escenario {
                 antes[4] = Habilidades.basicos + Habilidades.habilidades;
                 antes[5] = Habilidades.derrotados;
                 for (int z = 0; z < 3; z++) {
-                    t.cmd("summon minecraft:zombie " + (-2.5 + z * 2.5) + " -60 31.5 {PersistenceRequired:1b}");
+                    // (quietos: así no se van caminando lejos y la prueba no depende de por dónde anden)
+                    t.cmd("summon minecraft:zombie " + (-2.5 + z * 2.5) + " -60 29.5 {PersistenceRequired:1b,NoAI:1b}");
                 }
                 t.cmd("tp @p 0.5 -59 20.5 0 10");
                 camara(CameraType.THIRD_PERSON_BACK);

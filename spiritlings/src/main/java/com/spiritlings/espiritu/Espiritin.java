@@ -1268,6 +1268,7 @@ public class Espiritin extends CoreMob {
         super.removePassenger(jinete);
         // al bajarse no carga con lo que bajó volando
         jinete.resetFallDistance();
+        Espiritus.BAJADO.put(jinete.getUUID(), level().getGameTime());
     }
 
     //#if MC >= 26.3

@@ -47,7 +47,7 @@ PALETAS = {
 NEGRO = (28, 24, 44)
 BLANCO = (255, 255, 255)
 # lo que resplandece de noche (hueso: se llena al final con la fuerza de cada elemento)
-LUCES = ("cresta", "cresta2", "punta", "halo", "ala_r", "ala_l", "vuelo_r", "vuelo_l", "ala2_r", "ala2_l", "vuelo2_r", "vuelo2_l", "lomo_cuerpo", "lomo_cuello", "lomo_cola",
+LUCES = ("cresta", "cresta2", "punta", "halo", "joya", "ala_r", "ala_l", "vuelo_r", "vuelo_l", "ala2_r", "ala2_l", "vuelo2_r", "vuelo2_l", "lomo_cuerpo", "lomo_cuello", "lomo_cola",
          "lomo_cola2")
 
 
@@ -875,6 +875,31 @@ def modelo(elemento, forma):
             x, z = math.cos(a_) * 6.4, math.sin(a_) * 6.4 + zc
             y = top + 1.6 + (j % 2) * 0.9
             cruz("halo", x, y, z, 1.8, 2.4, f_destello(mix(acento, brillo, 0.3), BLANCO), borde=None)
+    if adulto:
+        # la forma final: una joya de su elemento en el pecho, engarzada en oro (brilla de noche), y púas en los hombros
+        e.bone("joya", [0, 8.4, -4.6], "cuerpo")
+        oro_j = lambda p: fijo((250, 214, 96)) if p.cara in ("up", "north") else (214, 170, 60)  # noqa: E731
+
+        piedra = {"fuego": (240, 40, 40), "agua": (40, 140, 255), "tierra": (40, 200, 90), "aire": (170, 235, 255), "luz": (255, 255, 235),
+                  "sombra": (170, 70, 255)}[elemento]
+
+        def gema(p):
+            U, V = tex(p)
+            c = piedra
+            if (U + V) % 3 == 0:
+                c = mix(c, BLANCO, 0.55)
+            elif p.cara != "north":
+                c = luz(c, -0.2)
+            return fijo(c)
+        e.caja("joya", [-2.0, 7.0, -4.95], [4.0, 4.0, 0.6], oro_j)
+        e.caja("joya", [-1.4, 7.6, -5.45], [2.8, 2.8, 0.7], gema)
+        e.caja("joya", [-0.6, 11.0, -4.85], [1.2, 0.8, 0.5], oro_j)
+        e.caja("joya", [-0.6, 6.2, -4.85], [1.2, 0.8, 0.5], oro_j)
+        for s_ in (-1, 1):
+            e.caja("cuerpo", [3.1 * s_ - 0.6, 10.6, -2.6], [1.2, 2.4, 1.2], cuerno(mix(cuerpo_c, oscuro, 0.5), (250, 244, 226), eje="y"),
+                   rotation=[-30, 0, AFUERA * 25 * s_], pivot=[3.1 * s_, 10.6, -2.0])
+            e.caja("cuerpo", [3.0 * s_ - 0.45, 10.4, 0.2], [0.9, 1.8, 0.9], cuerno(mix(cuerpo_c, oscuro, 0.5), (250, 244, 226), eje="y"),
+                   rotation=[-35, 0, AFUERA * 25 * s_], pivot=[3.0 * s_, 10.4, 0.6])
     if adulto:
         # las monturas (se ven solo si se las pusiste: el juego oculta o muestra "montura" y "montura2"; con alguna puesta se
         # esconden las púas del lomo). La primera va donde te sientas tú (justo detrás del cuello); la segunda, más atrás.
