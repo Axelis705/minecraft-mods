@@ -30,9 +30,14 @@ public final class CamaraJinete {
         Minecraft mc = Minecraft.getInstance();
         var yo = mc.player;
         if (roto || yo == null || !(yo.getVehicle() instanceof Espiritin ent) || !ent.mayor() || mc.options.getCameraType() != CameraType.THIRD_PERSON_BACK
-                || e.getCamera().getEntity() != yo || com.axeliscore.video.client.Grabadora.grabando() || com.axeliscore.cine.client.CamaraCine.activa()) {
+                || e.getCamera().getEntity() != yo || com.axeliscore.cine.client.CamaraCine.activa()) {
             return;
         }
+        //#if MC < 1.20.5
+        if (com.axeliscore.video.client.Grabadora.grabando()) {
+            return; // la grabadora pone su propia cámara
+        }
+        //#endif
         float pt = (float) e.getPartialTick();
         Vec3 ojo = yo.getEyePosition(pt);
         // para ubicarla no se usa lo que miras hacia arriba (se iría debajo del dragón): como mucho, casi de frente
