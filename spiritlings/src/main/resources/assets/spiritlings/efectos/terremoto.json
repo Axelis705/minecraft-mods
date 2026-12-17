@@ -1,0 +1,47 @@
+{
+ "sonido": "minecraft:entity.warden.sonic_boom",
+ "volumen": 0.6,
+ "tono": 0.5,
+ "capas": [
+  {
+   "particula": "onda_suelo",
+   "color": "#9A7A4A",
+   "color2": "#3A2A1A",
+   "tam": 0.5,
+   "tam2": 10.0,
+   "vida": 24,
+   "brillo": 0.7,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "polvo",
+   "color": "#6A5A40",
+   "color2": "#3A3020",
+   "tam": 2.0,
+   "forma": "disco",
+   "radio": 4.5,
+   "alto": 0.1,
+   "cuantas": 160,
+   "duracion": 16,
+   "velocidad": 0.3,
+   "hacia": "arriba"
+  },
+  {
+   "particula": "humo_suave",
+   "color": "#6A5A40",
+   "color2": "#2A2418",
+   "tam": 1.2,
+   "tam2": 3.0,
+   "vida": 40,
+   "brillo": 0.3,
+   "forma": "anillo",
+   "radio": 1.0,
+   "cuantas": 40,
+   "duracion": 10,
+   "velocidad": 0.35,
+   "hacia": "afuera"
+  }
+ ]
+}

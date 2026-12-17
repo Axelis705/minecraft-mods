@@ -1,0 +1,19 @@
+{
+ "capas": [
+  {
+   "particula": "luz",
+   "color": "#A06BFF",
+   "color2": "#E2D0FF",
+   "tam": 0.2,
+   "tam2": 0.05,
+   "vida": 10,
+   "brillo": 1.0,
+   "forma": "esfera",
+   "radio": 1.4,
+   "cuantas": 16,
+   "duracion": 8,
+   "velocidad": 0.14,
+   "hacia": "adentro"
+  }
+ ]
+}

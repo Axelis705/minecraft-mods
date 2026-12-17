@@ -48,6 +48,11 @@ public final class ModRegistry {
                     .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
     public static final RegistryObject<Item> NIDO_ITEM = ITEMS.register("nido",
             () -> new net.minecraft.world.item.BlockItem(NIDO.get(), Reg.blockItem(M, "nido")));
+    public static final RegistryObject<Block> CAMA = BLOCKS.register("cama", () -> new com.spiritlings.bloque.CamaBlock(
+            Reg.block(M, "cama").strength(0.8F, 1F).sound(net.minecraft.world.level.block.SoundType.WOOL).noOcclusion()));
+    public static final RegistryObject<Item> CAMA_ITEM = ITEMS.register("cama",
+            () -> new net.minecraft.world.item.BlockItem(CAMA.get(), Reg.blockItem(M, "cama")));
+    public static final RegistryObject<Item> FLAUTA = ITEMS.register("flauta", () -> new com.spiritlings.objeto.FlautaItem(Reg.item(M, "flauta").stacksTo(1)));
     public static final RegistryObject<Item> MONTURA = ITEMS.register("montura", () -> new com.spiritlings.objeto.MonturaItem(Reg.item(M, "montura").stacksTo(1)));
 
     public static final RegistryObject<Block> MACETA = BLOCKS.register("maceta", () -> new com.spiritlings.bloque.MacetaBlock(
@@ -63,9 +68,10 @@ public final class ModRegistry {
                 out.accept(MACETA_ITEM.get());
                 out.accept(SEMILLA.get());
                 out.accept(GOLOSINA.get());
-                out.accept(FAROL_ITEM.get());
-                out.accept(NIDO_ITEM.get());
+                out.accept(FLAUTA.get());
+                out.accept(CAMA_ITEM.get());
                 out.accept(MONTURA.get());
+                out.accept(FAROL_ITEM.get());
             }).build());
 
     private ModRegistry() {

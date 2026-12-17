@@ -42,11 +42,41 @@ public final class Comandos {
             }
             float yaw = p.getYRot() * Mth.DEG_TO_RAD;
             Vec3 donde = p.position().add(-Mth.sin(yaw) * 2, 1.0, Mth.cos(yaw) * 2);
-            if (!Espiritus.nacer(p, e, donde)) {
-                Espiritus.elegir(p, e);
+            if (Espiritus.tiene(p, e.id)) {
+                Espiritus.elegir(p, e.id);
+            } else {
+                Espiritus.nacer(p, e, donde);
             }
             return 1;
-        }))).then(Commands.literal("lazo").requires(Plat::isOp).then(Commands.argument("n", IntegerArgumentType.integer(1, 5000)).executes(c -> {
+        }))).then(Commands.literal("nuevo").requires(Plat::isOp).then(Commands.argument("elemento", StringArgumentType.word()).executes(c -> {
+            // otro más de ese elemento (aunque ya tenga uno)
+            ServerPlayer p = jugador(c.getSource());
+            Elemento e = Elemento.de(StringArgumentType.getString(c, "elemento"));
+            if (p == null || e == null) {
+                return 0;
+            }
+            float yaw = p.getYRot() * Mth.DEG_TO_RAD;
+            return Espiritus.nacer(p, e, p.position().add(-Mth.sin(yaw) * 2, 1.0, Mth.cos(yaw) * 2)) ? 1 : 0;
+        }))).then(Commands.literal("desmayar").requires(Plat::isOp).executes(c -> {
+            // (pruebas) su compañero se desmaya ya
+            ServerPlayer p = jugador(c.getSource());
+            Espiritin ent = p == null ? null : Espiritus.afuera(p);
+            if (ent == null) {
+                return 0;
+            }
+            Plat.hurt(ent, c.getSource().getLevel().damageSources().magic(), 10000F);
+            return 1;
+        })).then(Commands.literal("curar").requires(Plat::isOp).executes(c -> {
+            // (pruebas) se recupera ya de su desmayo
+            ServerPlayer p = jugador(c.getSource());
+            String id = p == null ? null : Espiritus.activoId(p);
+            if (id == null) {
+                return 0;
+            }
+            Espiritus.datos(p).remove(id + ".desmayo");
+            PlayerStore.save(p, Spiritlings.MODID);
+            return 1;
+        })).then(Commands.literal("lazo").requires(Plat::isOp).then(Commands.argument("n", IntegerArgumentType.integer(1, 5000)).executes(c -> {
             ServerPlayer p = jugador(c.getSource());
             if (p == null || Espiritus.activo(p) == null) {
                 return 0;
@@ -104,14 +134,14 @@ public final class Comandos {
             ent.tocar(p, net.minecraft.world.InteractionHand.MAIN_HAND);
             return 1;
         })).then(Commands.literal("hogar").requires(Plat::isOp).executes(c -> {
-            // pone un farol donde se ejecuta y lo hace el hogar del jugador (como si lo colocara él)
+            // pone una cama de espíritu donde se ejecuta y se la da a su compañero de ahora (como si le diera clic)
             ServerPlayer p = jugador(c.getSource());
             if (p == null) {
                 return 0;
             }
             net.minecraft.core.BlockPos pos = net.minecraft.core.BlockPos.containing(c.getSource().getPosition());
-            c.getSource().getLevel().setBlock(pos, ModRegistry.FAROL.get().defaultBlockState(), 3);
-            Espiritus.hogar(p, pos);
+            c.getSource().getLevel().setBlock(pos, ModRegistry.CAMA.get().defaultBlockState(), 3);
+            Espiritus.asignarCama(p, pos);
             return 1;
         })).then(Commands.literal("hombro").requires(Plat::isOp).executes(c -> {
             // para las tomas: el compañero vuelve al hombro ya mismo
@@ -125,7 +155,7 @@ public final class Comandos {
         })).then(Commands.literal("nombre").then(Commands.argument("texto", StringArgumentType.greedyString()).executes(c -> {
             // cualquier jugador: le pone nombre a su compañero de ahora (hasta 16 letras)
             ServerPlayer p = jugador(c.getSource());
-            Elemento e = p == null ? null : Espiritus.activo(p);
+            String e = p == null ? null : Espiritus.activoId(p);
             if (e == null) {
                 c.getSource().sendFailure(Component.translatable("spiritlings.sin_espiritu"));
                 return 0;
@@ -167,17 +197,20 @@ public final class Comandos {
                 "logro.maximo", "logro.cinco", "logro.secreto"}) {
                 t.remove(k);
             }
-            for (Elemento e : Elemento.values()) {
-                for (String k : new String[] {".tiene", ".lazo", ".evo", ".mayor", ".nombre", ".objeto"}) {
-                    t.remove(e.id + k);
+            for (String id : Espiritus.lista(t)) {
+                for (String k : new java.util.ArrayList<>(t.getAllKeys())) {
+                    if (k.startsWith(id + ".")) {
+                        t.remove(k);
+                    }
                 }
             }
+            t.remove("lista");
             PlayerStore.save(p, Spiritlings.MODID);
             return 1;
         })).then(Commands.literal("ver").executes(c -> {
             ServerPlayer p = jugador(c.getSource());
-            Elemento e = p == null ? null : Espiritus.activo(p);
-            String r = "SP_VER activo=" + (e == null ? "ninguno" : e.id) + " nivel=" + (e == null ? 0 : Espiritus.nivel(p, e)) + " evo="
+            String e = p == null ? null : Espiritus.activoId(p);
+            String r = "SP_VER activo=" + (e == null ? "ninguno" : e) + " nivel=" + (e == null ? 0 : Espiritus.nivel(p, e)) + " evo="
                     + (e != null && Espiritus.evolucionado(p, e)) + " forma=" + (e == null ? 0 : Espiritus.forma(p, e)) + " fuera=" + (p != null && Espiritus.afuera(p) != null);
             Spiritlings.LOGGER.info(r);
             c.getSource().sendSuccess(() -> Component.literal(r), false);

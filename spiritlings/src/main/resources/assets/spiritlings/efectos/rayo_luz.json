@@ -1,0 +1,32 @@
+{
+ "sonido": "minecraft:block.beacon.power_select",
+ "volumen": 1.0,
+ "tono": 1.8,
+ "capas": [
+  {
+   "particula": "luz",
+   "color": "#FFFFFF",
+   "color2": "#FFD94D",
+   "tam": 0.5,
+   "tam2": 0.1,
+   "vida": 8,
+   "brillo": 1.2,
+   "forma": "linea",
+   "largo": 1.0,
+   "cuantas": 50,
+   "velocidad": 0,
+   "hacia": "nada"
+  },
+  {
+   "particula": "destello",
+   "color": "#FFFBE0",
+   "tam": 0.3,
+   "vida": 10,
+   "forma": "linea",
+   "largo": 1.0,
+   "cuantas": 20,
+   "velocidad": 0.02,
+   "hacia": "azar"
+  }
+ ]
+}

@@ -33,8 +33,6 @@ public class FarolBlock extends CoreBlock {
     @Override
     public void setPlacedBy(Level level, BlockPos pos, BlockState st, LivingEntity quien, ItemStack stack) {
         super.setPlacedBy(level, pos, st, quien, stack);
-        if (quien instanceof ServerPlayer p) {
-            Espiritus.hogar(p, pos);
-        }
+        // (ya no es el hogar de nadie: cada espiritín tiene su propia cama de espíritu)
     }
 }

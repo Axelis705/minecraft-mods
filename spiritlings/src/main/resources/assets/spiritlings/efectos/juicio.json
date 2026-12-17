@@ -1,0 +1,56 @@
+{
+ "sonido": "minecraft:entity.lightning_bolt.thunder",
+ "volumen": 0.6,
+ "tono": 1.8,
+ "capas": [
+  {
+   "particula": "rayo",
+   "color": "#FFFFFF",
+   "color2": "#FFD94D",
+   "tam": 3.0,
+   "tam2": 6.0,
+   "vida": 22,
+   "brillo": 1.3,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "luz",
+   "color": "#FFFFFF",
+   "color2": "#FFD94D",
+   "tam": 7.0,
+   "tam2": 1.0,
+   "vida": 12,
+   "brillo": 1.3,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "onda_suelo",
+   "color": "#FFFFFF",
+   "color2": "#FFD94D",
+   "tam": 0.5,
+   "tam2": 8.0,
+   "vida": 18,
+   "brillo": 1.1,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "destello",
+   "color": "#FFFBE0",
+   "tam": 0.5,
+   "vida": 20,
+   "forma": "columna",
+   "radio": 1.5,
+   "alto": 8.0,
+   "cuantas": 60,
+   "duracion": 12,
+   "velocidad": 0.05,
+   "hacia": "arriba"
+  }
+ ]
+}

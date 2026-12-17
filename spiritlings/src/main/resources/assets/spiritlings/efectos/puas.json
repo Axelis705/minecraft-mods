@@ -1,0 +1,50 @@
+{
+ "sonido": "minecraft:block.pointed_dripstone.break",
+ "volumen": 1.2,
+ "tono": 0.7,
+ "capas": [
+  {
+   "particula": "onda_suelo",
+   "color": "#8A6A3A",
+   "color2": "#3A2A1A",
+   "tam": 0.3,
+   "tam2": 5.0,
+   "vida": 16,
+   "brillo": 0.6,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "polvo",
+   "color": "#7A5A3A",
+   "color2": "#4A3A2A",
+   "tam": 1.6,
+   "forma": "disco",
+   "radio": 2.0,
+   "alto": 0.1,
+   "cuantas": 60,
+   "duracion": 6,
+   "velocidad": 0.35,
+   "hacia": "arriba"
+  },
+  {
+   "particula": "critico",
+   "forma": "disco",
+   "radio": 2.0,
+   "alto": 0.2,
+   "cuantas": 30,
+   "velocidad": 0.6,
+   "hacia": "arriba"
+  },
+  {
+   "particula": "hoja",
+   "forma": "disco",
+   "radio": 2.0,
+   "alto": 0.3,
+   "cuantas": 16,
+   "velocidad": 0.3,
+   "hacia": "arriba"
+  }
+ ]
+}

@@ -17,12 +17,15 @@ LOGROS = {
     "golosina": ("amigo", "spiritlings:golosina", "task", False),
     "regalo": ("amigo", "minecraft:poppy", "task", False),
     "cabeza": ("amigo", "minecraft:leather_helmet", "task", False),
-    "hogar": ("amigo", "spiritlings:nido", "task", False),
+    "hogar": ("amigo", "spiritlings:cama", "task", False),
     "evolucion": ("golosina", "minecraft:nether_star", "goal", False),
     "maximo": ("evolucion", "minecraft:dragon_breath", "challenge", False),
     "jinete": ("montura", "minecraft:elytra", "goal", False),
     "montura": ("maximo", "spiritlings:montura", "task", False),
     "cinco": ("amigo", "minecraft:amethyst_cluster", "challenge", False),
+    "flauta": ("amigo", "spiritlings:flauta", "task", False),
+    "pelea": ("flauta", "minecraft:iron_sword", "task", False),
+    "habilidad": ("evolucion", "minecraft:blaze_powder", "goal", False),
     "secreto": ("cinco", "minecraft:crying_obsidian", "challenge", True),
 }
 

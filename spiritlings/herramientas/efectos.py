@@ -242,7 +242,134 @@ def main():
         {"particula": "destello", "color": c2, "tam": 0.4, "vida": 16, "forma": "esfera", "radio": 2.2, "cuantas": 16, "duracion": 14, "velocidad": 0.01,
          "hacia": "arriba", "retraso": 4},
     ])
+    pelea()
     print("efectos listos:", len(os.listdir(A)))
+
+
+def pelea():
+    """Los ataques: el golpe básico de cada uno y sus habilidades (las que aprende al subir de nivel)."""
+    for e, (c, c2, c3) in COLORES.items():
+        # golpe básico: un chispazo de su color donde pega, con lo suyo
+        guardar("golpe_" + e, [
+            {"particula": "luz", "color": c2, "color2": c, "tam": 0.9, "tam2": 0.2, "vida": 6, "brillo": 1.0, "forma": "punto", "cuantas": 1, "velocidad": 0},
+            {"particula": "chispa_luz", "color": "#FFFFFF", "color2": c, "tam": 0.08, "vida": 12, "gravedad": 0.02, "forma": "esfera", "radio": 0.15,
+             "cuantas": 10, "velocidad": 0.22, "hacia": "afuera"},
+            {"particula": "critico", "forma": "esfera", "radio": 0.3, "cuantas": 6, "velocidad": 0.3, "hacia": "afuera"},
+        ] + sabor(e, 5, 0.3, 0.12))
+        # al soltar su habilidad: un destello en la boca
+        guardar("soltar_" + e, [
+            {"particula": "luz", "color": c2, "color2": c, "tam": 1.6, "tam2": 0.3, "vida": 8, "brillo": 1.1, "forma": "punto", "cuantas": 1, "velocidad": 0},
+            {"particula": "onda", "color": c2, "color2": c, "tam": 0.2, "tam2": 1.6, "vida": 8, "brillo": 0.8, "forma": "punto", "cuantas": 1, "velocidad": 0},
+        ])
+        # al cargar (antes de soltar): luces que llegan a su boca
+        guardar("cargar_" + e, [
+            {"particula": "luz", "color": c, "color2": c2, "tam": 0.2, "tam2": 0.05, "vida": 10, "brillo": 1.0, "forma": "esfera", "radio": 1.4, "cuantas": 16,
+             "duracion": 8, "velocidad": 0.14, "hacia": "adentro"},
+        ])
+        # al pegar una habilidad
+        guardar("impacto_" + e, [
+            {"particula": "luz", "color": c2, "color2": c, "tam": 2.4, "tam2": 0.4, "vida": 8, "brillo": 1.1, "forma": "punto", "cuantas": 1, "velocidad": 0},
+            {"particula": "onda", "color": c2, "color2": c, "tam": 0.3, "tam2": 2.6, "vida": 10, "brillo": 0.8, "forma": "punto", "cuantas": 1, "velocidad": 0},
+            {"particula": "chispa_luz", "color": "#FFFFFF", "color2": c, "tam": 0.1, "vida": 18, "gravedad": 0.03, "forma": "esfera", "radio": 0.3,
+             "cuantas": 18, "velocidad": 0.35, "hacia": "afuera"},
+        ] + sabor(e, 12, 0.6, 0.2))
+        # desmayo: estrellitas y su luz que se apaga
+        guardar("desmayo_" + e, [
+            {"particula": "humo_suave", "color": c, "color2": "#2A2A2A", "tam": 0.6, "tam2": 1.6, "vida": 30, "brillo": 0.4, "forma": "esfera", "radio": 0.4,
+             "cuantas": 10, "velocidad": 0.05, "hacia": "arriba"},
+            {"particula": "destello", "color": "#FFF6A0", "tam": 0.25, "vida": 20, "forma": "anillo", "radio": 0.5, "alto": 0.9, "cuantas": 6, "duracion": 30,
+             "velocidad": 0, "hacia": "nada"},
+        ])
+    c, c2, c3 = COLORES["fuego"]
+    guardar("llamarada", [
+        {"particula": "fuego_luz", "color": "#FFF2B0", "color2": "#FF3A00", "tam": 0.6, "tam2": 0.15, "vida": 14, "gravedad": -0.01, "forma": "cono",
+         "abertura": 16, "radio": 1.0, "cuantas": 140, "duracion": 14, "velocidad": 0.55, "hacia": "dir"},
+        {"particula": "fuego_luz", "color": c, "color2": c3, "tam": 0.9, "tam2": 0.3, "vida": 18, "gravedad": -0.01, "forma": "cono", "abertura": 22,
+         "radio": 1.0, "cuantas": 80, "duracion": 14, "velocidad": 0.42, "hacia": "dir"},
+        {"particula": "humo_suave", "color": "#4A2A1A", "color2": "#151010", "tam": 0.7, "tam2": 2.0, "vida": 30, "brillo": 0.3, "forma": "cono",
+         "abertura": 25, "radio": 1.0, "cuantas": 20, "duracion": 14, "velocidad": 0.3, "hacia": "dir"},
+    ], "minecraft:entity.blaze.shoot", 1.0, 0.7)
+    guardar("meteoro_impacto", [
+        {"particula": "luz", "color": "#FFF2B0", "color2": c, "tam": 6.0, "tam2": 1.0, "vida": 12, "brillo": 1.2, "forma": "punto", "cuantas": 1, "velocidad": 0},
+        {"particula": "onda_suelo", "color": c, "color2": c3, "tam": 0.5, "tam2": 9.0, "vida": 20, "brillo": 1.0, "forma": "punto", "cuantas": 1, "velocidad": 0},
+        {"particula": "fuego_luz", "color": "#FFE08A", "color2": "#FF3A00", "tam": 1.0, "tam2": 0.2, "vida": 24, "gravedad": -0.01, "forma": "esfera",
+         "radio": 1.0, "cuantas": 90, "velocidad": 0.5, "hacia": "afuera"},
+        {"particula": "humo_suave", "color": "#3A2A20", "color2": "#100A08", "tam": 1.4, "tam2": 4.0, "vida": 50, "brillo": 0.3, "forma": "esfera",
+         "radio": 1.5, "cuantas": 30, "velocidad": 0.18, "hacia": "afuera"},
+        {"particula": "lava", "forma": "esfera", "radio": 1.0, "cuantas": 20, "velocidad": 0.3, "hacia": "afuera"},
+    ], "minecraft:entity.generic.explode", 1.2, 0.8)
+    c, c2, c3 = COLORES["agua"]
+    guardar("chorro", [
+        {"particula": "chispa_luz", "color": c2, "color2": c, "tam": 0.16, "vida": 10, "gravedad": 0.01, "forma": "linea", "largo": 1.0, "cuantas": 60,
+         "duracion": 10, "velocidad": 0.04, "hacia": "azar"},
+        {"particula": "salpicar", "forma": "linea", "largo": 1.0, "cuantas": 80, "duracion": 10, "velocidad": 0.1, "hacia": "azar"},
+        {"particula": "burbuja", "forma": "linea", "largo": 1.0, "cuantas": 30, "duracion": 10, "velocidad": 0.05, "hacia": "azar"},
+    ], "minecraft:entity.player.splash.high_speed", 1.0, 1.2)
+    guardar("maremoto", [
+        {"particula": "onda_suelo", "color": c2, "color2": c, "tam": 0.5, "tam2": 12.0, "vida": 24, "brillo": 1.0, "forma": "punto", "cuantas": 1, "velocidad": 0},
+        {"particula": "salpicar", "forma": "anillo", "radio": 1.0, "alto": 0.3, "cuantas": 160, "duracion": 12, "velocidad": 0.5, "hacia": "afuera"},
+        {"particula": "chispa_luz", "color": c2, "color2": c, "tam": 0.14, "vida": 24, "gravedad": 0.03, "forma": "anillo", "radio": 1.0, "alto": 0.5,
+         "cuantas": 120, "duracion": 12, "velocidad": 0.45, "hacia": "afuera"},
+        {"particula": "burbuja", "forma": "disco", "radio": 5.0, "alto": 0.3, "cuantas": 60, "duracion": 16, "velocidad": 0.1, "hacia": "arriba"},
+    ], "minecraft:entity.generic.splash", 1.4, 0.6)
+    c, c2, c3 = COLORES["tierra"]
+    guardar("puas", [
+        {"particula": "onda_suelo", "color": "#8A6A3A", "color2": "#3A2A1A", "tam": 0.3, "tam2": 5.0, "vida": 16, "brillo": 0.6, "forma": "punto", "cuantas": 1, "velocidad": 0},
+        {"particula": "polvo", "color": "#7A5A3A", "color2": "#4A3A2A", "tam": 1.6, "forma": "disco", "radio": 2.0, "alto": 0.1, "cuantas": 60, "duracion": 6,
+         "velocidad": 0.35, "hacia": "arriba"},
+        {"particula": "critico", "forma": "disco", "radio": 2.0, "alto": 0.2, "cuantas": 30, "velocidad": 0.6, "hacia": "arriba"},
+        {"particula": "hoja", "forma": "disco", "radio": 2.0, "alto": 0.3, "cuantas": 16, "velocidad": 0.3, "hacia": "arriba"},
+    ], "minecraft:block.pointed_dripstone.break", 1.2, 0.7)
+    guardar("terremoto", [
+        {"particula": "onda_suelo", "color": "#9A7A4A", "color2": "#3A2A1A", "tam": 0.5, "tam2": 10.0, "vida": 24, "brillo": 0.7, "forma": "punto", "cuantas": 1, "velocidad": 0},
+        {"particula": "polvo", "color": "#6A5A40", "color2": "#3A3020", "tam": 2.0, "forma": "disco", "radio": 4.5, "alto": 0.1, "cuantas": 160, "duracion": 16,
+         "velocidad": 0.3, "hacia": "arriba"},
+        {"particula": "humo_suave", "color": "#6A5A40", "color2": "#2A2418", "tam": 1.2, "tam2": 3.0, "vida": 40, "brillo": 0.3, "forma": "anillo", "radio": 1.0,
+         "cuantas": 40, "duracion": 10, "velocidad": 0.35, "hacia": "afuera"},
+    ], "minecraft:entity.warden.sonic_boom", 0.6, 0.5)
+    c, c2, c3 = COLORES["aire"]
+    guardar("tornado", [
+        {"particula": "humo_suave", "color": "#FFFFFF", "color2": c, "tam": 0.8, "tam2": 1.8, "vida": 30, "brillo": 0.9, "forma": "espiral", "radio": 1.2,
+         "alto": 4.0, "vueltas": 4, "cuantas": 90, "duracion": 30, "velocidad": 0.05, "hacia": "arriba"},
+        {"particula": "nieve", "forma": "espiral", "radio": 1.0, "alto": 4.0, "vueltas": -3, "cuantas": 60, "duracion": 30, "velocidad": 0.1, "hacia": "arriba"},
+        {"particula": "nube", "forma": "anillo", "radio": 1.5, "alto": 0.2, "cuantas": 20, "duracion": 20, "velocidad": 0.1, "hacia": "adentro"},
+    ], "minecraft:entity.phantom.flap", 1.2, 0.6)
+    guardar("huracan", [
+        {"particula": "humo_suave", "color": "#FFFFFF", "color2": c, "tam": 1.2, "tam2": 3.0, "vida": 40, "brillo": 0.9, "forma": "espiral", "radio": 5.0,
+         "alto": 3.0, "vueltas": 3, "cuantas": 140, "duracion": 40, "velocidad": 0.25, "hacia": "adentro"},
+        {"particula": "nieve", "forma": "esfera", "radio": 5.0, "alto": 1.5, "cuantas": 120, "duracion": 40, "velocidad": 0.35, "hacia": "adentro"},
+        {"particula": "onda", "color": "#FFFFFF", "color2": c, "tam": 6.0, "tam2": 0.5, "vida": 20, "brillo": 0.7, "forma": "punto", "cuantas": 1, "velocidad": 0},
+    ], "minecraft:entity.elder_guardian.curse", 0.5, 1.6)
+    c, c2, c3 = COLORES["luz"]
+    guardar("rayo_luz", [
+        {"particula": "luz", "color": "#FFFFFF", "color2": c, "tam": 0.5, "tam2": 0.1, "vida": 8, "brillo": 1.2, "forma": "linea", "largo": 1.0, "cuantas": 50,
+         "velocidad": 0, "hacia": "nada"},
+        {"particula": "destello", "color": c2, "tam": 0.3, "vida": 10, "forma": "linea", "largo": 1.0, "cuantas": 20, "velocidad": 0.02, "hacia": "azar"},
+    ], "minecraft:block.beacon.power_select", 1.0, 1.8)
+    guardar("juicio_aviso", [
+        {"particula": "onda_suelo", "color": c2, "color2": c, "tam": 3.0, "tam2": 3.2, "vida": 20, "brillo": 1.0, "forma": "punto", "cuantas": 1, "velocidad": 0},
+        {"particula": "destello", "color": c2, "tam": 0.3, "vida": 20, "forma": "anillo", "radio": 3.0, "alto": 0.1, "cuantas": 30, "velocidad": 0, "hacia": "nada"},
+    ], "minecraft:block.beacon.activate", 1.0, 1.6)
+    guardar("juicio", [
+        {"particula": "rayo", "color": "#FFFFFF", "color2": c, "tam": 3.0, "tam2": 6.0, "vida": 22, "brillo": 1.3, "forma": "punto", "cuantas": 1, "velocidad": 0},
+        {"particula": "luz", "color": "#FFFFFF", "color2": c, "tam": 7.0, "tam2": 1.0, "vida": 12, "brillo": 1.3, "forma": "punto", "cuantas": 1, "velocidad": 0},
+        {"particula": "onda_suelo", "color": "#FFFFFF", "color2": c, "tam": 0.5, "tam2": 8.0, "vida": 18, "brillo": 1.1, "forma": "punto", "cuantas": 1, "velocidad": 0},
+        {"particula": "destello", "color": c2, "tam": 0.5, "vida": 20, "forma": "columna", "radio": 1.5, "alto": 8.0, "cuantas": 60, "duracion": 12, "velocidad": 0.05,
+         "hacia": "arriba"},
+    ], "minecraft:entity.lightning_bolt.thunder", 0.6, 1.8)
+    c, c2, c3 = COLORES["sombra"]
+    guardar("drenar", [
+        {"particula": "portal", "forma": "linea", "largo": 1.0, "cuantas": 60, "duracion": 10, "velocidad": 0.3, "hacia": "azar"},
+        {"particula": "luz", "color": c, "color2": "#2A0A4A", "tam": 0.4, "tam2": 0.1, "vida": 12, "brillo": 0.9, "forma": "linea", "largo": 1.0, "cuantas": 40,
+         "duracion": 10, "velocidad": 0, "hacia": "nada"},
+    ], "minecraft:entity.warden.heartbeat", 1.0, 1.4)
+    guardar("vacio", [
+        {"particula": "luz", "color": "#0E0818", "color2": c, "tam": 5.0, "tam2": 0.2, "vida": 20, "brillo": 0.9, "forma": "punto", "cuantas": 1, "velocidad": 0},
+        {"particula": "portal", "forma": "esfera", "radio": 4.0, "alto": 1.0, "cuantas": 200, "duracion": 20, "velocidad": 0.9, "hacia": "adentro"},
+        {"particula": "humo_suave", "color": "#2A1A4A", "color2": "#05030A", "tam": 1.5, "tam2": 0.3, "vida": 30, "brillo": 0.4, "forma": "esfera", "radio": 4.0,
+         "alto": 1.0, "cuantas": 50, "duracion": 20, "velocidad": 0.2, "hacia": "adentro"},
+        {"particula": "onda", "color": c2, "color2": c, "tam": 5.0, "tam2": 0.3, "vida": 20, "brillo": 0.8, "forma": "punto", "cuantas": 1, "velocidad": 0},
+    ], "minecraft:entity.warden.sonic_charge", 1.0, 0.7)
 
 
 if __name__ == "__main__":

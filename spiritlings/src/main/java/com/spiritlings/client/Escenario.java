@@ -10,6 +10,7 @@ import com.spiritlings.espiritu.Elemento;
 import com.spiritlings.espiritu.Espiritin;
 import com.spiritlings.espiritu.Espiritus;
 import com.spiritlings.espiritu.Trucos;
+import com.spiritlings.espiritu.Habilidades;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
@@ -51,6 +52,39 @@ final class Escenario {
     }
 
     private static final boolean[] menuBien = {false};
+
+    /** Usa lo que tengo en la mano, como con el botón derecho del ratón (sin apuntar a un bloque). */
+    private static void usar() {
+        Minecraft mc = Minecraft.getInstance();
+        mc.gameMode.useItem(mc.player, net.minecraft.world.InteractionHand.MAIN_HAND);
+    }
+
+    /** ¿La cama de ese lugar es de ese espiritín (guardado con el jugador y con su color)? */
+    private static boolean camaDe(String id, int x, int y, int z) {
+        var t = datos();
+        var st = yo().level().getBlockState(new net.minecraft.core.BlockPos(x, y, z));
+        return Nbt.i(t, id + ".cama.x") == x && Nbt.i(t, id + ".cama.z") == z && st.getBlock() instanceof com.spiritlings.bloque.CamaBlock
+                && st.getValue(com.spiritlings.bloque.CamaBlock.ELEMENTO) == Espiritus.elementoDe(id).ordinal() + 1;
+    }
+
+    /** Los que descansan: de día, cerca de su cama y en el suelo; de noche (los chicos), sobre su cama. Vacío si todo bien. */
+    private static String cercaDeSuCama(boolean noche) {
+        String mal = "";
+        for (String id : Espiritus.lista(datos())) {
+            Espiritin d = Espiritus.descansando(yo(), id);
+            if (d == null) {
+                continue;
+            }
+            var c = d.hogar();
+            double r = Math.sqrt(Math.pow(d.getX() - c.getX() - 0.5, 2) + Math.pow(d.getZ() - c.getZ() - 0.5, 2));
+            boolean bien = noche && d.forma() < 2 ? r < 0.4 && d.getY() > c.getY() + 0.1 && d.getY() < c.getY() + 0.5
+                    : r < 4.0 && Math.abs(d.getY() - c.getY()) < 0.3;
+            if (!bien) {
+                mal += String.format(" [%s r=%.2f y=%.2f]", id, r, d.getY() - c.getY());
+            }
+        }
+        return mal;
+    }
 
     private static boolean nidoEntero() {
         var l = yo().level();
@@ -265,7 +299,7 @@ final class Escenario {
 
     static void registrar() {
         ClientTest.scenario(Spiritlings.MODID, t -> {
-            int[] antes = new int[6];
+            int[] antes = new int[8];
             String[] era = {""};
             t.add("preparar", 2500, () -> {
                 t.cmd("gamemode creative @a");
@@ -387,14 +421,16 @@ final class Escenario {
                 t.lookFrom(6.5, -60, 3.4, 6.5, -59.6, 6.5);
             });
             t.add("repetido (clic de verdad)", 800, () -> clicEn(6, -60, 6));
-            t.add("semilla en la piedra", 700, () -> {
-                t.check(Espiritus.nacidos == antes[0] + ids.length && etapa(6, 6) == 4, "no nace dos veces el mismo elemento");
+            t.add("semilla en la piedra", 1800, () -> {
+                t.check(Espiritus.nacidos == antes[0] + ids.length + 1 && "fuego2".equals(Nbt.s(datos(), "activo")),
+                        "nace otro de fuego aunque ya tenga uno (" + Nbt.s(datos(), "activo") + ")");
+                t.check(Espiritus.lista(datos()).size() == 7, "ahora tengo 7 espiritines, dos de fuego (" + Nbt.s(datos(), "lista") + ")");
                 t.cmd("item replace entity @a weapon.mainhand with spiritlings:semilla");
                 t.lookFrom(18.5, -60, 2.8, 18.5, -59.2, 6.5);
             });
             t.add("semilla en la piedra (clic de verdad)", 800, () -> clicEn(18, -60, 6));
             t.add("fuera de la maceta no nace nada", 300, () -> {
-                t.check(Espiritus.nacidos == antes[0] + ids.length, "la semilla fuera de una maceta no hace nacer nada");
+                t.check(Espiritus.nacidos == antes[0] + ids.length + 1, "la semilla fuera de una maceta no hace nacer nada");
                 t.check(Nbt.b(datos(), "logro.amigo") && Nbt.b(datos(), "logro.cinco") && Nbt.b(datos(), "logro.secreto"), "se apuntan los logros de reunirlos");
                 t.cmd("clear @a");
                 for (int i = 0; i < ids.length; i++) {
@@ -772,75 +808,133 @@ final class Escenario {
             });
             t.photo("72_ventana_evolucionado", 1200, () -> {
             });
-            // ---------------------------------------------------------------- el farol: el hogar donde descansan los demás
-            t.add("farol", 1000, () -> {
+            // ---------------------------------------------------------------- las camas: cada uno la suya
+            t.add("camas", 1500, () -> {
                 Screens.close();
+                t.cmd("time set 6000");
+                t.cmd("fill -8 -60 -12 8 -56 -1 minecraft:air");
                 t.cmd("fill 1 -61 -3 3 -61 0 minecraft:farmland");
                 t.cmd("fill 1 -60 -3 3 -60 0 minecraft:wheat[age=0]");
-                t.cmd("item replace entity @a weapon.mainhand with spiritlings:farol");
-                t.lookFrom(0.5, -60, -5.0, 0.5, -59.4, -0.5);
+                // dos camas puestas con el comando (como si las pusiera y les diera clic): la del de agua y la del de tierra
+                t.cmd("spiritlings dar agua");
+                t.cmd("execute positioned 4 -60 -5 run spiritlings hogar");
+                t.cmd("spiritlings dar tierra");
+                t.cmd("execute positioned -2 -60 -2 run spiritlings hogar");
+                t.cmd("spiritlings dar luz");
+                t.cmd("item replace entity @a weapon.mainhand with spiritlings:cama");
+                t.lookFrom(0.5, -60, -7.5, 0.5, -60.5, -4.5);
             });
-            // el farol se pone con un clic de verdad, como lo haría el jugador
-            t.add("poner el farol (clic de verdad)", 4500, () -> clicEn(0, -61, -1));
-            t.photo("80_farol_de_dia", 500, () -> {
-                t.check(Nbt.b(datos(), "farol"), "el farol que puse con un clic queda de hogar");
-                t.check(enElFarol() == 5, "los que no me acompañan descansan en el farol (" + enElFarol() + ")");
-            });
-            t.photo("81_farol_de_noche", 4500, () -> t.cmd("time set 18000"));
-            t.photo("82_farol_tercera", 1500, () -> camara(CameraType.THIRD_PERSON_BACK));
-            t.add("crecer", 6000, () -> camara(CameraType.FIRST_PERSON));
-            t.add("jardín", 900, () -> {
-                t.check(Espiritus.jardinCrecio > 0, "con Brote descansando, crecen los cultivos junto al farol (" + Espiritus.jardinCrecio + ")");
+            // la tercera, con clics de verdad: ponerla y dársela al de luz
+            t.add("poner una cama (clic de verdad)", 900, () -> clicEn(-3, -61, -7));
+            t.add("darle la cama (clic de verdad)", 900, () -> {
                 t.cmd("clear @a");
-                t.lookFrom(0.5, -60, -3.4, 0.5, -59.4, -0.5);
+                clicEn(-3, -60, -7);
+            });
+            t.add("vuelve el de fuego", 6000, () -> {
+                t.check(camaDe("luz", -3, -60, -7), "con un clic, la cama es del de luz (y toma su color)");
+                t.cmd("spiritlings dar fuego");
+                t.cmd("tp @p 0.5 -57.5 -11.5 0 30");
+            });
+            t.photo("80_camas_de_dia", 300, () -> {
+                t.check(enElFarol() == 3, "los tres que tienen cama descansan en ella (" + enElFarol() + ")");
+                String mal = cercaDeSuCama(false);
+                t.check(mal.isEmpty(), "de día andan cerca de su cama, pisando el suelo" + mal);
+            });
+            t.add("noche", 7000, () -> t.cmd("time set 18000"));
+            t.photo("81_camas_de_noche", 300, () -> {
+                String mal = cercaDeSuCama(true);
+                t.check(mal.isEmpty(), "de noche cada uno duerme en su cama" + mal);
+            });
+            t.add("crecer", 6000, () -> {
+                t.cmd("time set 6000");
+                camara(CameraType.FIRST_PERSON);
+            });
+            t.add("jardín", 900, () -> {
+                t.check(Espiritus.jardinCrecio > 0, "con Brote en su cama, crecen los cultivos de alrededor (" + Espiritus.jardinCrecio + ")");
+                t.cmd("clear @a");
+                t.lookFrom(-1.5, -60, -6.0, -2.5, -59.6, -2.5);
                 era[0] = Nbt.s(datos(), "activo");
             });
-            t.add("elegir en el farol (clic de verdad)", 1800, () -> t.check(clicA(true), "le hago clic a uno de los que descansan"));
+            t.add("elegir en su cama (clic de verdad)", 1800, () -> t.check(clicA(true), "le hago clic a uno de los que descansan"));
             t.add("elegido", 500, () -> {
-                t.check(!era[0].equals(Nbt.s(datos(), "activo")), "con un clic de verdad en el farol, ese se va conmigo (" + era[0] + " → " + Nbt.s(datos(), "activo") + ")");
+                t.check(!era[0].equals(Nbt.s(datos(), "activo")), "con un clic de verdad, el que descansa se va conmigo (" + era[0] + " → " + Nbt.s(datos(), "activo") + ")");
             });
-            // ---------------------------------------------------------------- el nido: una cama de 3x3, el hogar grande
-            t.add("nido", 1000, () -> {
+            // ---------------------------------------------------------------- la flauta: órdenes
+            t.add("flauta", 1500, () -> {
+                t.cmd("spiritlings dar fuego");
+                t.cmd("tp @p 0.5 -60 8.5 0 -60");
+                t.cmd("item replace entity @a weapon.mainhand with spiritlings:flauta");
+            });
+            t.add("quieto (flauta)", 900, () -> usar());
+            t.add("me alejo", 3000, () -> {
+                Espiritin e = Espiritus.afuera(yo());
+                t.check(e != null && e.orden() == Espiritin.QUIETO, "con la flauta: ¡quieto!");
+                antes[2] = e == null ? 0 : (int) Math.round(e.getX() * 10);
+                antes[3] = e == null ? 0 : (int) Math.round(e.getZ() * 10);
+                t.cmd("tp @p 0.5 -60 22.5 180 -10");
+            });
+            t.photo("82_quieto", 300, () -> {
+                Espiritin e = Espiritus.afuera(yo());
+                t.check(e != null && Math.abs(e.getX() * 10 - antes[2]) < 20 && Math.abs(e.getZ() * 10 - antes[3]) < 20, "me alejo y se queda donde le dije");
+            });
+            t.add("pasear (flauta)", 4000, () -> usar());
+            t.add("paseando", 300, () -> {
+                Espiritin e = Espiritus.afuera(yo());
+                t.check(e != null && e.orden() == Espiritin.PASEAR, "con la flauta otra vez: pasea por ahí");
+            });
+            t.add("sígueme (flauta)", 4000, () -> usar());
+            t.add("me sigue", 300, () -> {
+                Espiritin e = Espiritus.afuera(yo());
+                t.check(e != null && e.orden() == Espiritin.SIGUE && e.distanceTo(yo()) < 6, "y otra vez: vuelve a seguirme");
+            });
+            t.add("agresivo (agachado + flauta)", 600, () -> Minecraft.getInstance().options.keyShift.setDown(true));
+            t.add("tocar agachado", 600, () -> usar());
+            t.add("agresivo", 300, () -> {
+                Minecraft.getInstance().options.keyShift.setDown(false);
+                Espiritin e = Espiritus.afuera(yo());
+                t.check(e != null && e.actitud() == Espiritin.AGRESIVO, "agachado + flauta: ahora es agresivo");
+                t.check(Nbt.b(datos(), "logro.flauta"), "se apunta el logro de la flauta");
+            });
+            // ---------------------------------------------------------------- a pelear
+            t.add("monstruos", 1200, () -> {
                 t.cmd("time set 6000");
-                t.cmd("fill -7 -60 -11 -1 -56 -5 minecraft:air");
-                t.cmd("fill -7 -61 -11 -1 -61 -5 minecraft:grass_block");
-                t.cmd("item replace entity @a weapon.mainhand with spiritlings:nido");
-                t.lookFrom(-3.5, -59.4, -11.6, -3.5, -60.5, -7.5);
+                antes[4] = Habilidades.basicos + Habilidades.habilidades;
+                antes[5] = Habilidades.derrotados;
+                for (int z = 0; z < 3; z++) {
+                    t.cmd("summon minecraft:zombie " + (-2.5 + z * 2.5) + " -60 31.5 {PersistenceRequired:1b}");
+                }
+                t.cmd("tp @p 0.5 -59 20.5 0 10");
+                camara(CameraType.THIRD_PERSON_BACK);
             });
-            t.add("poner el nido (clic de verdad)", 1200, () -> clicEn(-4, -61, -8));
-            t.add("mirar el nido", 7000, () -> {
-                t.cmd("tp @p -3.5 -56.5 -15.5 0 28");
+            t.photo("86_pelea", 3500, () -> {
+            });
+            t.photo("87_pelea_habilidad", 2500, () -> {
+            });
+            t.waitFor("pelea y los derrota", 40000, () -> Habilidades.derrotados >= antes[5] + 3);
+            t.photo("88_gano", 600, () -> {
+                t.check(Habilidades.basicos + Habilidades.habilidades > antes[4], "ataca con su básico y sus habilidades (" + Habilidades.basicos + " básicos, "
+                        + Habilidades.habilidades + " habilidades)");
+                t.check(Nbt.b(datos(), "logro.pelea"), "se apunta el logro de pelear juntos");
+            });
+            // ---------------------------------------------------------------- desmayo
+            t.add("se desmaya", 3500, () -> {
+                t.cmd("kill @e[type=minecraft:zombie]");
                 camara(CameraType.FIRST_PERSON);
+                antes[6] = Espiritus.desmayos;
+                t.cmd("spiritlings desmayar");
             });
-            t.photo("83_nido_de_dia", 300, () -> {
-                t.check(nidoEntero(), "el nido ocupa sus 9 lugares (3x3)");
-                t.check(Nbt.i(datos(), "farol.x") == -4 && Nbt.i(datos(), "farol.z") == -8, "el nido es ahora el hogar");
-                t.check(enElFarol() == 5, "los que no me acompañan descansan en el nido (" + enElFarol() + ")");
-                String mal = pisanAlrededor();
-                t.check(mal.isEmpty(), "de día caminan alrededor del nido, pisando el suelo" + mal);
+            t.photo("89_desmayado", 300, () -> {
+                t.check(Espiritus.desmayos == antes[6] + 1 && Espiritus.afuera(yo()) == null, "si se le acaba la vida se desmaya y se va (no muere)");
+                t.check(Nbt.l(datos(), "fuego.desmayo") > yo().level().getGameTime(), "queda desmayado un rato");
             });
-            t.photo("84_nido_paseo", 3500, () -> camara(CameraType.THIRD_PERSON_BACK));
-            t.photo("84b_nido_cerca", 2500, () -> {
-                camara(CameraType.FIRST_PERSON);
-                t.cmd("tp @p -3.5 -57.2 -12.0 0 38");
+            t.add("llamar desmayado", 1500, () -> t.cmd("spiritlings llamar"));
+            t.add("no sale desmayado", 300, () -> {
+                t.check(Espiritus.afuera(yo()) == null, "desmayado no se le puede llamar");
+                t.cmd("spiritlings curar");
             });
-            t.add("noche", 7000, () -> {
-                camara(CameraType.FIRST_PERSON);
-                t.cmd("tp @p -3.5 -56.5 -15.5 0 28");
-                t.cmd("time set 18000");
-            });
-            t.photo("85_nido_de_noche", 300, () -> {
-                String mal = duermenEnElNido();
-                t.check(mal.isEmpty(), "de noche duermen en el cojín del nido" + mal);
-            });
-            t.photo("85b_nido_noche_cerca", 1500, () -> t.cmd("tp @p -3.5 -57.2 -12.0 0 42"));
-            t.add("romper una orilla", 800, () -> {
-                var servidor = Minecraft.getInstance().getSingleplayerServer();
-                servidor.execute(() -> yo().gameMode.destroyBlock(new net.minecraft.core.BlockPos(-5, -60, -9)));
-            });
+            t.add("curado", 2500, () -> t.cmd("spiritlings llamar"));
             t.add("fin", 500, () -> {
-                t.check(!nidoAlgo(), "al romper una orilla se va todo el nido (no quedan pedazos)");
-                t.cmd("time set 6000");
+                t.check(Espiritus.afuera(yo()) != null, "ya recuperado, vuelve");
                 t.cmd("spiritlings ver");
             });
         });

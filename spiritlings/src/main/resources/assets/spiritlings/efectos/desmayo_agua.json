@@ -1,0 +1,31 @@
+{
+ "capas": [
+  {
+   "particula": "humo_suave",
+   "color": "#5FB4FF",
+   "color2": "#2A2A2A",
+   "tam": 0.6,
+   "tam2": 1.6,
+   "vida": 30,
+   "brillo": 0.4,
+   "forma": "esfera",
+   "radio": 0.4,
+   "cuantas": 10,
+   "velocidad": 0.05,
+   "hacia": "arriba"
+  },
+  {
+   "particula": "destello",
+   "color": "#FFF6A0",
+   "tam": 0.25,
+   "vida": 20,
+   "forma": "anillo",
+   "radio": 0.5,
+   "alto": 0.9,
+   "cuantas": 6,
+   "duracion": 30,
+   "velocidad": 0,
+   "hacia": "nada"
+  }
+ ]
+}

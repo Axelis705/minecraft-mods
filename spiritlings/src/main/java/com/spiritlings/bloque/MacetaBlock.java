@@ -137,12 +137,12 @@ public class MacetaBlock extends CoreBlock {
             return Plat.ok(false);
         }
         if (etapa == 4) {
-            // lista: nace y se va con quien la toca (si todavía no tiene uno de ese elemento)
+            // lista: nace y se va con quien la toca (puede ser otro de un elemento que ya tienes)
             if (e == null) {
                 return Plat.ok(false);
             }
-            if (Espiritus.tiene(p, e)) {
-                Plat.msg(p, Component.translatable("spiritlings.semilla.repetido", Espiritus.nombre(p, e), Component.translatable(e.clave())), true);
+            if (Espiritus.lista(p).size() >= Espiritus.MAX) {
+                Plat.msg(p, Component.translatable("spiritlings.maceta.todos"), true);
                 return Plat.ok(false);
             }
             if (ABRIENDO.contains(pos)) {
@@ -174,11 +174,6 @@ public class MacetaBlock extends CoreBlock {
             // no es lo suyo: dice que no
             Plat.msg(p, Component.translatable("spiritlings.maceta.pide." + e.id), true);
             Combate.sonido(sl, arriba, "minecraft:entity.villager.no", 0.5F, 1.8F);
-            return Plat.ok(false);
-        }
-        if (e == null && Espiritus.tiene(p, de)) {
-            // lo primero que le das decide quién será: uno que ya tienes, no
-            Plat.msg(p, Component.translatable("spiritlings.semilla.repetido", Espiritus.nombre(p, de), Component.translatable(de.clave())), true);
             return Plat.ok(false);
         }
         gastar(p, mano, enMano);

@@ -1,8 +1,8 @@
 {
  "display": {
   "icon": {
-   "item": "spiritlings:nido",
-   "id": "spiritlings:nido"
+   "item": "spiritlings:cama",
+   "id": "spiritlings:cama"
   },
   "title": {
    "translate": "advancements.spiritlings.hogar.title"

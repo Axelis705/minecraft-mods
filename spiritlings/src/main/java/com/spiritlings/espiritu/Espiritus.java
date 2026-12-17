@@ -75,7 +75,7 @@ public final class Espiritus {
         c.save();
     }
     /** (Pruebas) Cuántos han nacido, evolucionado y hecho su truco. */
-    public static int nacidos, evolucionados, trucos, jardinCrecio, frenadas, salvadas;
+    public static int nacidos, evolucionados, trucos, jardinCrecio, frenadas, salvadas, desmayos;
 
     private Espiritus() {
     }
@@ -103,22 +103,101 @@ public final class Espiritus {
         return n;
     }
 
+    // ------------------------------------------------------------------ cada espiritín es uno (puedes tener dos de fuego)
+    /**
+     * Cuántos espiritines puede tener un jugador. Cada uno tiene su id: el primero de cada elemento se llama como el elemento
+     * ("fuego") y los demás llevan un número ("fuego2", "fuego3"); así los datos de antes siguen sirviendo. Todo lo suyo se guarda
+     * con su id adelante ("fuego2.lazo", "fuego2.nombre"...). La lista de los que tiene va en "lista" (separados por comas).
+     */
+    public static final int MAX = 8;
+
+    /** El elemento de un id ("fuego2" → fuego). */
+    public static Elemento elementoDe(String id) {
+        return id == null ? null : Elemento.de(id.replaceAll("[0-9]+$", ""));
+    }
+
+    /** El número de un id ("fuego2" → 2, "fuego" → 1). */
+    public static int numero(String id) {
+        String n = id == null ? "" : id.replaceAll("^[a-z_]+", "");
+        return n.isEmpty() ? 1 : Integer.parseInt(n);
+    }
+
+    /** Los espiritines que tiene ese jugador, en el orden en que nacieron. */
+    public static java.util.List<String> lista(ServerPlayer p) {
+        return lista(datos(p));
+    }
+
+    public static java.util.List<String> lista(CompoundTag t) {
+        java.util.List<String> l = new java.util.ArrayList<>();
+        String s = Nbt.s(t, "lista");
+        if (s.isEmpty()) {
+            // datos de antes (uno por elemento): se arma la lista con los que tenía
+            for (Elemento e : Elemento.values()) {
+                if (Nbt.b(t, e.id + ".tiene")) {
+                    l.add(e.id);
+                }
+            }
+            return l;
+        }
+        for (String x : s.split(",")) {
+            if (!x.isEmpty() && elementoDe(x) != null) {
+                l.add(x);
+            }
+        }
+        return l;
+    }
+
+    private static void guardarLista(ServerPlayer p, java.util.List<String> l) {
+        datos(p).putString("lista", String.join(",", l));
+    }
+
+    /** El id para un espiritín nuevo de ese elemento ("fuego", o "fuego2" si ya hay uno...). */
+    public static String nuevoId(ServerPlayer p, Elemento e) {
+        java.util.List<String> l = lista(p);
+        if (!l.contains(e.id)) {
+            return e.id;
+        }
+        for (int n = 2;; n++) {
+            if (!l.contains(e.id + n)) {
+                return e.id + n;
+            }
+        }
+    }
+
+    /** El id del que te acompaña ahora (null si ninguno). */
+    public static String activoId(ServerPlayer p) {
+        String id = Nbt.s(datos(p), "activo");
+        return id.isEmpty() || elementoDe(id) == null ? null : id;
+    }
+
+    /** El elemento del que te acompaña ahora. */
     public static Elemento activo(ServerPlayer p) {
-        return Elemento.de(Nbt.s(datos(p), "activo"));
+        return elementoDe(activoId(p));
     }
 
+    /** ¿Tiene ese espiritín (por id)? */
+    public static boolean tiene(ServerPlayer p, String id) {
+        return id != null && lista(p).contains(id);
+    }
+
+    /** ¿Tiene alguno de ese elemento? */
     public static boolean tiene(ServerPlayer p, Elemento e) {
-        return Nbt.b(datos(p), e.id + ".tiene");
+        for (String id : lista(p)) {
+            if (elementoDe(id) == e) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public static boolean evolucionado(ServerPlayer p, Elemento e) {
-        return Nbt.b(datos(p), e.id + ".evo");
+    public static boolean evolucionado(ServerPlayer p, String id) {
+        return Nbt.b(datos(p), id + ".evo");
     }
 
     /** La forma de ese espiritín: 0 cría, 1 evolucionado (nivel 10), 2 forma final (nivel 20). */
-    public static int forma(ServerPlayer p, Elemento e) {
+    public static int forma(ServerPlayer p, String id) {
         CompoundTag t = datos(p);
-        return Nbt.b(t, e.id + ".mayor") ? 2 : Nbt.b(t, e.id + ".evo") ? 1 : 0;
+        return Nbt.b(t, id + ".mayor") ? 2 : Nbt.b(t, id + ".evo") ? 1 : 0;
     }
 
     /** La luz que da según su forma (los que no alumbran, como la sombra, nunca). */
@@ -126,8 +205,8 @@ public final class Espiritus {
         return e.luz == 0 ? 0 : Math.min(15, e.luz + forma * 2 + (forma > 0 ? 1 : 0));
     }
 
-    public static int nivel(ServerPlayer p, Elemento e) {
-        return nivel(Nbt.i(datos(p), e.id + ".lazo"));
+    public static int nivel(ServerPlayer p, String id) {
+        return nivel(Nbt.i(datos(p), id + ".lazo"));
     }
 
     /** El espiritín que este jugador tiene afuera ahora (null si está guardado o no tiene). */
@@ -141,20 +220,30 @@ public final class Espiritus {
         return FUERA.get(p.getUUID()) == e;
     }
 
-    public static Component nombre(ServerPlayer p, Elemento e) {
-        String n = Nbt.s(datos(p), e.id + ".nombre");
-        return n.isEmpty() ? Component.translatable(e.nombre()) : Component.literal(n);
+    public static Component nombre(ServerPlayer p, String id) {
+        return nombre(datos(p), id);
+    }
+
+    /** Su nombre: el que le pusiste, o el de fábrica (con su número si hay otro igual: «Chispita 2»). */
+    public static Component nombre(CompoundTag t, String id) {
+        String n = Nbt.s(t, id + ".nombre");
+        Elemento e = elementoDe(id);
+        if (!n.isEmpty() || e == null) {
+            return Component.literal(n.isEmpty() ? id : n);
+        }
+        int k = numero(id);
+        return k > 1 ? Component.translatable(e.nombre()).append(" " + k) : Component.translatable(e.nombre());
     }
 
     /** Lo que ese espiritín lleva en la manita (vacío si nada). Se guarda con el jugador, entero (con su nombre y encantamientos). */
-    public static ItemStack objeto(ServerPlayer p, Elemento e) {
-        net.minecraft.nbt.Tag t = datos(p).get(e.id + ".objeto");
+    public static ItemStack objeto(ServerPlayer p, String id) {
+        net.minecraft.nbt.Tag t = datos(p).get(id + ".objeto");
         return t == null ? ItemStack.EMPTY : com.axeliscore.plat.Ser.item(t);
     }
 
     /** Le pone (o le quita, con vacío) lo que lleva en la manita. */
     public static void objeto(ServerPlayer p, Espiritin ent, ItemStack nuevo) {
-        String k = ent.elemento().id + ".objeto";
+        String k = ent.ident() + ".objeto";
         if (nuevo.isEmpty()) {
             datos(p).remove(k);
         } else {
@@ -165,10 +254,10 @@ public final class Espiritus {
     }
 
     /** Las monturas que lleva ese espiritín: [la tuya, la de un amigo] (vacías si no). Se guardan con el jugador, por elemento. */
-    public static ItemStack[] monturas(ServerPlayer p, Elemento e) {
+    public static ItemStack[] monturas(ServerPlayer p, String id) {
         ItemStack[] m = new ItemStack[2];
         for (int i = 0; i < 2; i++) {
-            net.minecraft.nbt.Tag t = datos(p).get(e.id + ".montura" + (i + 1));
+            net.minecraft.nbt.Tag t = datos(p).get(id + ".montura" + (i + 1));
             m[i] = t == null ? ItemStack.EMPTY : com.axeliscore.plat.Ser.item(t);
         }
         return m;
@@ -187,8 +276,8 @@ public final class Espiritus {
     }
 
     /** Cuáles monturas lleva, como lo ve el juego: 1 = la tuya, 2 = la de un amigo (se pueden sumar). */
-    public static int bitsMonturas(ServerPlayer p, Elemento e) {
-        ItemStack[] m = monturas(p, e);
+    public static int bitsMonturas(ServerPlayer p, String id) {
+        ItemStack[] m = monturas(p, id);
         return (m[0].isEmpty() ? 0 : 1) | (m[1].isEmpty() ? 0 : 2);
     }
 
@@ -197,7 +286,7 @@ public final class Espiritus {
         ItemStack[] nuevas = {tuya, amigo};
         int antes = ent.monturas();
         for (int i = 0; i < 2; i++) {
-            String k = ent.elemento().id + ".montura" + (i + 1);
+            String k = ent.ident() + ".montura" + (i + 1);
             if (nuevas[i].isEmpty()) {
                 datos(p).remove(k);
             } else {
@@ -218,21 +307,21 @@ public final class Espiritus {
 
     // ------------------------------------------------------------------ nacer, llamar, guardar, elegir
 
-    /** Nace un espiritín nuevo de ese elemento en ese lugar y se queda como compañero. false si el jugador ya lo tenía. */
     /**
-     * El elemento que le toca a una semilla nueva de ese jugador: al azar entre los que todavía no tiene (el secreto sale cinco veces
-     * menos). null si ya los tiene todos.
+     * El elemento que le toca a una semilla nueva de ese jugador: al azar (puede repetir uno que ya tenga; el secreto sale cinco veces
+     * menos, y los que todavía no tiene, un poco más). null si ya tiene el máximo ({@link #MAX}).
      */
     public static Elemento azar(ServerPlayer p, net.minecraft.util.RandomSource r) {
+        if (lista(p).size() >= MAX) {
+            return null;
+        }
         java.util.List<Elemento> bolsa = new java.util.ArrayList<>();
         for (Elemento e : Elemento.values()) {
-            if (!tiene(p, e)) {
-                for (int k = e.secreto() ? 1 : 5; k > 0; k--) {
-                    bolsa.add(e);
-                }
+            for (int k = e.secreto() ? 1 : tiene(p, e) ? 4 : 6; k > 0; k--) {
+                bolsa.add(e);
             }
         }
-        return bolsa.isEmpty() ? null : bolsa.get(r.nextInt(bolsa.size()));
+        return bolsa.get(r.nextInt(bolsa.size()));
     }
 
     public static boolean nacer(ServerPlayer p, Elemento e, Vec3 donde) {
@@ -244,17 +333,28 @@ public final class Espiritus {
      * un momento y luego se abre de golpe; el anuncio ({@link #anunciarNacimiento}) sale en ese instante.
      */
     public static boolean nacer(ServerPlayer p, Elemento e, Vec3 donde, net.minecraft.core.BlockPos maceta) {
-        if (tiene(p, e)) {
+        java.util.List<String> l = lista(p);
+        if (l.size() >= MAX) {
             return false;
         }
+        String id = nuevoId(p, e);
         CompoundTag t = datos(p);
-        t.putBoolean(e.id + ".tiene", true);
-        t.putInt(e.id + ".lazo", 0);
-        t.putString("activo", e.id);
+        // (por si quedó algo de uno viejo con ese id)
+        for (String k : new java.util.ArrayList<>(t.getAllKeys())) {
+            if (k.startsWith(id + ".")) {
+                t.remove(k);
+            }
+        }
+        l.add(id);
+        guardarLista(p, l);
+        t.putBoolean(id + ".tiene", true);
+        t.putInt(id + ".lazo", 0);
+        t.putString(id + ".actitud", "defensivo");
+        t.putString("activo", id);
         t.putBoolean("fuera", true);
         PlayerStore.save(p, M);
         quitar(p, false);
-        Espiritin ent = poner(p, e, donde);
+        Espiritin ent = poner(p, id, donde);
         if (ent != null && maceta != null) {
             ent.nacimiento(maceta);
         } else {
@@ -277,7 +377,7 @@ public final class Espiritus {
             logro(p, "cinco");
         }
         nacidos++;
-        Spiritlings.LOGGER.info("SP_NACE {} {}", p.getGameProfile().getName(), e.id);
+        Spiritlings.LOGGER.info("SP_NACE {} {} {}", p.getGameProfile().getName(), e.id, id);
         return true;
     }
 
@@ -305,29 +405,67 @@ public final class Espiritus {
         }
     }
 
-    private static Espiritin poner(ServerPlayer p, Elemento e, Vec3 donde) {
+    private static Espiritin poner(ServerPlayer p, String id, Vec3 donde) {
         ServerLevel l = (ServerLevel) p.level();
-        Espiritin ent = Plat.create(ModRegistry.ESPIRITIN.get(), l);
+        Espiritin ent = crear(p, id, l);
         if (ent == null) {
             return null;
         }
         ent.setPos(donde.x, donde.y, donde.z);
-        ent.setVariant(e.variante(forma(p, e)));
-        ent.dueno(p.getUUID());
-        ent.setCustomName(nombre(p, e));
-        ent.setLeftHanded(false);
-        ent.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, objeto(p, e));
-        ent.monturas(bitsMonturas(p, e));
-        ent.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0F);
+        ent.salud(desmayado(p, id) ? 1F : Nbt.f(datos(p), id + ".vida"));
         FUERA.put(p.getUUID(), ent);
         l.addFreshEntity(ent);
-        Luces.entidad(ent, luz(e, forma(p, e)));
+        Luces.entidad(ent, luz(elementoDe(id), forma(p, id)));
         return ent;
+    }
+
+    /** Arma la criatura de ese espiritín (sin ponerla en el mundo): su forma, nombre, lo que lleva y sus monturas. */
+    static Espiritin crear(ServerPlayer p, String id, ServerLevel l) {
+        Espiritin ent = Plat.create(ModRegistry.ESPIRITIN.get(), l);
+        if (ent == null) {
+            return null;
+        }
+        Elemento e = elementoDe(id);
+        ent.ident(id);
+        ent.setVariant(e.variante(forma(p, id)));
+        ent.dueno(p.getUUID());
+        ent.setCustomName(nombre(p, id));
+        ent.setLeftHanded(false);
+        ent.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, objeto(p, id));
+        ent.monturas(bitsMonturas(p, id));
+        ent.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0F);
+        CompoundTag t = datos(p);
+        Vec3 ancla = Nbt.has(t, id + ".ancla.x") ? new Vec3(Nbt.d(t, id + ".ancla.x"), Nbt.d(t, id + ".ancla.y"), Nbt.d(t, id + ".ancla.z")) : null;
+        ent.ordenes(Nbt.i(t, id + ".orden"), actitud(t, id), ancla);
+        return ent;
+    }
+
+    /** Su actitud guardada (de fábrica, defensivo). */
+    public static int actitud(CompoundTag t, String id) {
+        String a = Nbt.s(t, id + ".actitud");
+        return a.equals("pacifico") ? Espiritin.PACIFICO : a.equals("agresivo") ? Espiritin.AGRESIVO : Espiritin.DEFENSIVO;
+    }
+
+    /** Guarda las órdenes que tiene ahora ese espiritín (para que las recuerde la próxima vez que salga). */
+    public static void ordenGuardada(ServerPlayer p, Espiritin ent) {
+        CompoundTag t = datos(p);
+        String id = ent.ident();
+        t.putInt(id + ".orden", ent.orden());
+        t.putString(id + ".actitud", ent.actitud() == Espiritin.PACIFICO ? "pacifico" : ent.actitud() == Espiritin.AGRESIVO ? "agresivo" : "defensivo");
+        if (ent.orden() != Espiritin.SIGUE) {
+            t.putDouble(id + ".ancla.x", ent.getX());
+            t.putDouble(id + ".ancla.y", ent.getY());
+            t.putDouble(id + ".ancla.z", ent.getZ());
+        }
+        PlayerStore.save(p, M);
     }
 
     private static void quitar(ServerPlayer p, boolean conHumo) {
         Espiritin ent = FUERA.remove(p.getUUID());
         if (ent != null && !ent.isRemoved()) {
+            if (!ent.desmayado()) {
+                guardarVida(p, ent);
+            }
             if (conHumo) {
                 Efectos.lanzar((ServerLevel) ent.level(), M + ":guardar", ent.position().add(0, 0.3, 0));
             }
@@ -343,7 +481,7 @@ public final class Espiritus {
 
     /** Llamarlo o guardarlo (tecla o botón de la ventana). */
     public static void alternar(ServerPlayer p) {
-        Elemento e = activo(p);
+        String e = activoId(p);
         if (e == null) {
             Plat.msg(p, Component.translatable("spiritlings.sin_espiritu"), true);
             return;
@@ -360,14 +498,14 @@ public final class Espiritus {
         }
     }
 
-    private static void llegar(ServerPlayer p, Elemento e) {
+    private static void llegar(ServerPlayer p, String id) {
         quitar(p, false);
         Vec3 donde = juntoA(p);
-        Espiritin ent = poner(p, e, donde);
+        Espiritin ent = poner(p, id, donde);
         if (ent != null) {
             ent.playAction("nacer");
             ent.alFrente(60);
-            Efectos.lanzar((ServerLevel) p.level(), M + ":llamar_" + e.id, donde);
+            Efectos.lanzar((ServerLevel) p.level(), M + ":llamar_" + elementoDe(id).id, donde);
             Combate.sonido(p.level(), donde, M + ":llamar", 0.9F, 1F);
             voz(ent, 1F);
         }
@@ -375,7 +513,11 @@ public final class Espiritus {
 
     /** Cambiar de compañero (desde la ventana): solo entre los que ya tiene. */
     public static void elegir(ServerPlayer p, Elemento e) {
-        if (e == null || !tiene(p, e) || e == activo(p)) {
+        elegir(p, e == null ? null : e.id);
+    }
+
+    public static void elegir(ServerPlayer p, String e) {
+        if (e == null || !tiene(p, e) || e.equals(activoId(p))) {
             return;
         }
         Espiritin viejo = afuera(p);
@@ -383,7 +525,7 @@ public final class Espiritus {
             return;
         }
         CompoundTag t = datos(p);
-        t.putString("activo", e.id);
+        t.putString("activo", e);
         t.putBoolean("fuera", true);
         PlayerStore.save(p, M);
         if (viejo != null) {
@@ -393,7 +535,7 @@ public final class Espiritus {
     }
 
     /** Ponerle nombre (hasta 16 letras; vacío = el de fábrica). */
-    public static void nombrar(ServerPlayer p, Elemento e, String nombre) {
+    public static void nombrar(ServerPlayer p, String e, String nombre) {
         if (e == null || !tiene(p, e)) {
             return;
         }
@@ -401,10 +543,10 @@ public final class Espiritus {
         if (n.length() > 16) {
             n = n.substring(0, 16);
         }
-        datos(p).putString(e.id + ".nombre", n);
+        datos(p).putString(e + ".nombre", n);
         PlayerStore.save(p, M);
         Espiritin ent = afuera(p);
-        if (ent != null && ent.elemento() == e) {
+        if (ent != null && ent.ident().equals(e)) {
             ent.setCustomName(nombre(p, e));
         }
     }
@@ -429,42 +571,44 @@ public final class Espiritus {
 
     /** Suma lazo al compañero de ahora. Avisa al subir de nivel y, al llegar al 10, evoluciona. */
     public static void lazo(ServerPlayer p, int cuanto) {
-        Elemento e = activo(p);
+        String e = activoId(p);
         if (e != null) {
             lazo(p, e, cuanto);
         }
     }
 
     /** Suma lazo a ese espiritín (el que acompaña o uno que descansa en el farol). */
-    public static void lazo(ServerPlayer p, Elemento e, int cuanto) {
-        if (e == null || cuanto <= 0 || !tiene(p, e)) {
+    public static void lazo(ServerPlayer p, String id, int cuanto) {
+        if (id == null || cuanto <= 0 || !tiene(p, id)) {
             return;
         }
+        Elemento e = elementoDe(id);
         CompoundTag t = datos(p);
-        int antes = Nbt.i(t, e.id + ".lazo"), despues = Math.min(total(NIVEL_MAX), antes + cuanto);
+        int antes = Nbt.i(t, id + ".lazo"), despues = Math.min(total(NIVEL_MAX), antes + cuanto);
         if (despues == antes) {
             return;
         }
-        t.putInt(e.id + ".lazo", despues);
+        t.putInt(id + ".lazo", despues);
         int n0 = nivel(antes), n1 = nivel(despues);
-        Espiritin ent = e == activo(p) ? afuera(p) : descansando(p, e);
+        Espiritin ent = id.equals(activoId(p)) ? afuera(p) : descansando(p, id);
         boolean reposo = ent != null && ent.descansando();
         if (n1 > n0) {
             Vec3 donde = ent != null ? ent.position() : p.position().add(0, 1, 0);
             Combate.sonido(p.level(), donde, M + ":nivel", 1F, 1F);
             Efectos.lanzar((ServerLevel) p.level(), M + ":nivel", donde);
-            Fx.toastAxelis(p, new ItemStack(ModRegistry.GOLOSINA.get()), Component.translatable("spiritlings.aviso.nivel", nombre(p, e), n1),
+            Fx.toastAxelis(p, new ItemStack(ModRegistry.GOLOSINA.get()), Component.translatable("spiritlings.aviso.nivel", nombre(p, id), n1),
                     Component.translatable(n1 == NIVEL_MAX ? "spiritlings.aviso.nivel_max" : "spiritlings.aviso.nivel_sub"), e.color);
             if (ent != null && !ent.evolucionando() && !reposo) {
                 ent.alHombro();
                 ent.alFrente(50);
                 ent.playAction("happy");
             }
-            int meta = n1 >= NIVEL_MAX ? 2 : n1 >= NIVEL_EVO ? 1 : 0, tenia = forma(p, e);
+            Habilidades.aprendio(p, id, n0, n1);
+            int meta = n1 >= NIVEL_MAX ? 2 : n1 >= NIVEL_EVO ? 1 : 0, tenia = forma(p, id);
             if (meta > tenia) {
-                t.putBoolean(e.id + ".evo", true);
+                t.putBoolean(id + ".evo", true);
                 if (meta == 2) {
-                    t.putBoolean(e.id + ".mayor", true);
+                    t.putBoolean(id + ".mayor", true);
                 }
                 if (ent != null && !reposo) {
                     ent.evolucionar();
@@ -475,7 +619,7 @@ public final class Espiritus {
                         Efectos.lanzar((ServerLevel) ent.level(), M + ":evolucion_" + e.id, ent.position().add(0, 0.4, 0), new Vec3(0, 1, 0), meta == 2 ? 1.5F : 1F);
                         Combate.sonido(ent.level(), ent.position(), M + ":evolucion", 1.2F, 1F);
                     }
-                    Fx.toastAxelis(p, new ItemStack(ModRegistry.SEMILLA.get()), Component.translatable("spiritlings.evoluciono", nombre(p, e)),
+                    Fx.toastAxelis(p, new ItemStack(ModRegistry.SEMILLA.get()), Component.translatable("spiritlings.evoluciono", nombre(p, id)),
                             Component.translatable(meta == 2 ? "spiritlings.forma_final.sub" : "spiritlings.evoluciono.sub"), e.color);
                     logro(p, "evolucion");
                     if (meta == 2) {
@@ -507,7 +651,7 @@ public final class Espiritus {
             Combate.sonido(l, donde, "minecraft:entity.lightning_bolt.thunder", 0.5F, 1.6F);
             Efectos.lanzar(l, M + ":forma_final", donde);
         }
-        Fx.titleAxelis(p, nombre(p, e), Component.translatable(fin ? "spiritlings.forma_final.sub" : "spiritlings.evoluciono.sub"), e.color);
+        Fx.titleAxelis(p, nombre(p, ent.ident()), Component.translatable(fin ? "spiritlings.forma_final.sub" : "spiritlings.evoluciono.sub"), e.color);
         logro(p, fin ? "maximo" : "evolucion");
         evolucionados++;
         Spiritlings.LOGGER.info("SP_EVOLUCIONA {} {} forma {}", p.getGameProfile().getName(), e.id, ent.forma());
@@ -515,8 +659,8 @@ public final class Espiritus {
 
     /** Darle una golosina: mucho lazo de un bocado. */
     public static void golosina(ServerPlayer p, Espiritin ent, ItemStack st) {
-        if (nivel(p, ent.elemento()) >= NIVEL_MAX) {
-            Plat.msg(p, Component.translatable("spiritlings.lleno", nombre(p, ent.elemento())), true);
+        if (nivel(p, ent.ident()) >= NIVEL_MAX) {
+            Plat.msg(p, Component.translatable("spiritlings.lleno", nombre(p, ent.ident())), true);
             return;
         }
         if (!p.isCreative()) {
@@ -536,51 +680,98 @@ public final class Espiritus {
         Combate.sonido(ent.level(), ent.position(), M + ":voz", 0.7F, base * tono);
     }
 
-    // ------------------------------------------------------------------ el farol: el hogar donde descansan
+    // ------------------------------------------------------------------ las camas: cada uno descansa en la suya
 
-    private static final Map<UUID, Map<Elemento, Espiritin>> REPOSO = new HashMap<>();
+    /** Los que están descansando en su cama ahora (por jugador y por id). */
+    private static final Map<UUID, Map<String, Espiritin>> REPOSO = new HashMap<>();
 
     private static String mundo(net.minecraft.world.level.Level l) {
         return String.valueOf(l.dimension());
     }
 
-    /** El jugador puso un farol: ese es ahora el hogar de sus espiritines. */
-    public static void hogar(ServerPlayer p, BlockPos pos) {
+    /** La cama de ese espiritín (null si no tiene). */
+    public static BlockPos cama(ServerPlayer p, String id) {
         CompoundTag t = datos(p);
-        t.putBoolean("farol", true);
-        t.putInt("farol.x", pos.getX());
-        t.putInt("farol.y", pos.getY());
-        t.putInt("farol.z", pos.getZ());
-        t.putString("farol.mundo", mundo(p.level()));
+        return Nbt.has(t, id + ".cama.x") ? new BlockPos(Nbt.i(t, id + ".cama.x"), Nbt.i(t, id + ".cama.y"), Nbt.i(t, id + ".cama.z")) : null;
+    }
+
+    private static boolean camaAqui(ServerPlayer p, String id) {
+        return mundo(p.level()).equals(Nbt.s(datos(p), id + ".cama.mundo"));
+    }
+
+    private static void quitarCama(ServerPlayer p, String id) {
+        CompoundTag t = datos(p);
+        for (String k : new String[]{".cama.x", ".cama.y", ".cama.z", ".cama.mundo"}) {
+            t.remove(id + k);
+        }
+    }
+
+    /**
+     * Le dieron clic a una cama de espíritu: ahora es la cama del que te acompaña (si era de otro de los tuyos, ese se queda sin
+     * cama). La cama toma su color.
+     */
+    public static void asignarCama(ServerPlayer p, BlockPos pos) {
+        String id = activoId(p);
+        Espiritin ent = afuera(p);
+        if (id == null || ent == null) {
+            Plat.msg(p, Component.translatable("spiritlings.cama.sin"), true);
+            return;
+        }
+        for (String otro : lista(p)) {
+            if (!otro.equals(id) && pos.equals(cama(p, otro)) && camaAqui(p, otro)) {
+                quitarCama(p, otro);
+            }
+        }
+        BlockPos vieja = cama(p, id);
+        ServerLevel l = (ServerLevel) p.level();
+        if (vieja != null && camaAqui(p, id) && !vieja.equals(pos) && l.isLoaded(vieja)
+                && l.getBlockState(vieja).getBlock() instanceof com.spiritlings.bloque.CamaBlock) {
+            // su cama de antes queda libre (sin color)
+            l.setBlock(vieja, l.getBlockState(vieja).setValue(com.spiritlings.bloque.CamaBlock.ELEMENTO, 0), 3);
+        }
+        CompoundTag t = datos(p);
+        t.putInt(id + ".cama.x", pos.getX());
+        t.putInt(id + ".cama.y", pos.getY());
+        t.putInt(id + ".cama.z", pos.getZ());
+        t.putString(id + ".cama.mundo", mundo(l));
         PlayerStore.save(p, M);
+        Elemento e = elementoDe(id);
+        l.setBlock(pos, l.getBlockState(pos).setValue(com.spiritlings.bloque.CamaBlock.ELEMENTO, e.ordinal() + 1), 3);
         Vec3 c = Vec3.atCenterOf(pos);
-        Efectos.lanzar((ServerLevel) p.level(), M + ":nacer_luz", c);
-        Combate.sonido(p.level(), c, M + ":nacer", 1F, 0.8F);
-        Plat.msg(p, Component.translatable("spiritlings.farol.hogar"), true);
+        Efectos.lanzar(l, M + ":llamar_" + e.id, c);
+        Combate.sonido(l, c, "minecraft:block.wool.place", 1F, 0.8F);
+        Combate.sonido(l, c, M + ":voz", 0.7F, 1.2F);
+        ent.playAction("happy");
+        Plat.msg(p, Component.translatable("spiritlings.cama.asignada", nombre(p, id)), true);
         logro(p, "hogar");
     }
 
-    /** El que descansa en el farol de ese elemento (null si no está). */
-    public static Espiritin descansando(ServerPlayer p, Elemento e) {
-        Map<Elemento, Espiritin> m = REPOSO.get(p.getUUID());
-        Espiritin ent = m == null ? null : m.get(e);
+    /** El que descansa en su cama con ese id (null si no está). */
+    public static Espiritin descansando(ServerPlayer p, String id) {
+        Map<String, Espiritin> m = REPOSO.get(p.getUUID());
+        Espiritin ent = m == null || id == null ? null : m.get(id);
         return ent != null && !ent.isRemoved() ? ent : null;
     }
 
-    /** ¿Esa criatura es una de las que descansan en el farol de su dueño? (las demás se van solas) */
-    public static boolean descansa(Espiritin ent) {
-        Map<Elemento, Espiritin> m = ent.dueno() == null ? null : REPOSO.get(ent.dueno());
-        return m != null && m.get(ent.elemento()) == ent;
+    /** El primero de ese elemento que descansa (pruebas). */
+    public static Espiritin descansando(ServerPlayer p, Elemento e) {
+        return descansando(p, e.id);
     }
 
-    /** Cuántos descansan ahora en el farol de ese jugador. */
+    /** ¿Esa criatura es una de las que descansan en su cama? (las demás se van solas) */
+    public static boolean descansa(Espiritin ent) {
+        Map<String, Espiritin> m = ent.dueno() == null ? null : REPOSO.get(ent.dueno());
+        return m != null && m.get(ent.ident()) == ent;
+    }
+
+    /** Cuántos descansan ahora en sus camas. */
     public static int enElFarol(ServerPlayer p) {
-        Map<Elemento, Espiritin> m = REPOSO.get(p.getUUID());
+        Map<String, Espiritin> m = REPOSO.get(p.getUUID());
         return m == null ? 0 : m.size();
     }
 
     private static void quitarJardin(UUID u) {
-        Map<Elemento, Espiritin> m = REPOSO.remove(u);
+        Map<String, Espiritin> m = REPOSO.remove(u);
         if (m != null) {
             for (Espiritin ent : m.values()) {
                 if (!ent.isRemoved()) {
@@ -590,31 +781,29 @@ public final class Espiritus {
         }
     }
 
-    /** Cada segundo: los que no lo acompañan salen a flotar alrededor de su farol si el jugador anda cerca. */
-    private static void jardin(ServerPlayer p, CompoundTag t, Elemento activo, boolean fuera) {
-        BlockPos pos = new BlockPos(Nbt.i(t, "farol.x"), Nbt.i(t, "farol.y"), Nbt.i(t, "farol.z"));
+    /** Cada segundo: los que no lo acompañan y tienen cama descansan en ella (si el jugador anda a menos de 48 bloques). */
+    private static void jardin(ServerPlayer p, CompoundTag t, String activo, boolean fuera) {
         ServerLevel l = (ServerLevel) p.level();
-        boolean hay = Nbt.b(t, "farol") && mundo(l).equals(Nbt.s(t, "farol.mundo")) && p.distanceToSqr(Vec3.atCenterOf(pos)) < 40 * 40
-                && l.isLoaded(pos) && (l.getBlockState(pos).getBlock() == ModRegistry.FAROL.get() || com.spiritlings.bloque.NidoBlock.esCentro(l, pos));
-        if (!hay) {
-            quitarJardin(p.getUUID());
-            return;
-        }
-        Map<Elemento, Espiritin> m = REPOSO.computeIfAbsent(p.getUUID(), k -> new java.util.EnumMap<>(Elemento.class));
-        int cuantos = 0;
-        for (Elemento e : Elemento.values()) {
-            if (tiene(p, e) && !(e == activo && fuera)) {
-                cuantos++;
+        Map<String, Espiritin> m = REPOSO.computeIfAbsent(p.getUUID(), k -> new HashMap<>());
+        java.util.List<String> todos = lista(p);
+        for (String id : todos) {
+            Espiritin ent = m.get(id);
+            BlockPos pos = cama(p, id);
+            boolean conCama = pos != null && camaAqui(p, id);
+            if (conCama && l.isLoaded(pos) && !(l.getBlockState(pos).getBlock() instanceof com.spiritlings.bloque.CamaBlock)) {
+                // rompieron su cama: se queda sin ella
+                quitarCama(p, id);
+                PlayerStore.save(p, M);
+                conCama = false;
             }
-        }
-        int i = 0;
-        for (Elemento e : Elemento.values()) {
-            boolean debe = tiene(p, e) && !(e == activo && fuera);
-            Espiritin ent = m.get(e);
+            boolean debe = conCama && !(id.equals(activo) && fuera) && l.isLoaded(pos) && p.distanceToSqr(Vec3.atCenterOf(pos)) < 48 * 48;
             if (!debe) {
                 if (ent != null) {
-                    m.remove(e);
+                    m.remove(id);
                     if (!ent.isRemoved()) {
+                        if (!ent.desmayado()) {
+                            guardarVida(p, ent);
+                        }
                         Efectos.lanzar(l, M + ":guardar", ent.position().add(0, 0.3, 0));
                         ent.discard();
                     }
@@ -622,32 +811,36 @@ public final class Espiritus {
                 continue;
             }
             if (ent == null || ent.isRemoved() || ent.level() != l) {
-                ent = Plat.create(ModRegistry.ESPIRITIN.get(), l);
+                ent = crear(p, id, l);
                 if (ent == null) {
                     continue;
                 }
-                Vec3 c = Vec3.atCenterOf(pos);
+                Vec3 c = Vec3.atBottomCenterOf(pos);
                 ent.setPos(c.x, c.y + 0.6, c.z);
-                ent.setVariant(e.variante(forma(p, e)));
-                ent.dueno(p.getUUID());
-                ent.setCustomName(nombre(p, e));
-                ent.setLeftHanded(false);
-                ent.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, objeto(p, e));
-                ent.monturas(bitsMonturas(p, e));
-                ent.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0F);
-                m.put(e, ent);
-                ent.descansar(pos, i, cuantos);
+                ent.salud(Nbt.f(t, id + ".vida"));
+                m.put(id, ent);
+                ent.descansar(pos, 0, 1);
                 l.addFreshEntity(ent);
-                Efectos.lanzar(l, M + ":llamar_" + e.id, c.add(0, 0.6, 0));
+                Efectos.lanzar(l, M + ":llamar_" + elementoDe(id).id, c.add(0, 0.6, 0));
             } else {
-                ent.descansar(pos, i, cuantos);
+                ent.descansar(pos, 0, 1);
             }
-            i++;
         }
-        if (ayudas && reloj % 80 == 0 && p.distanceToSqr(Vec3.atCenterOf(pos)) < 10 * 10) {
-            // en casa, cada uno de los que descansan te da su bendición mientras andes cerca
-            for (Elemento e : m.keySet()) {
-                switch (e) {
+        for (String id : new java.util.ArrayList<>(m.keySet())) {
+            if (!todos.contains(id)) {
+                Espiritin ent = m.remove(id);
+                if (ent != null && !ent.isRemoved()) {
+                    ent.discard();
+                }
+            }
+        }
+        if (ayudas && reloj % 80 == 0) {
+            // cada uno que descansa en su cama te da su bendición mientras andes cerca de ella (a 10 bloques)
+            for (Espiritin ent : m.values()) {
+                if (ent.desmayado() || p.distanceToSqr(ent) > 12 * 12) {
+                    continue;
+                }
+                switch (ent.elemento()) {
                     case FUEGO -> Plat.efecto(p, "minecraft:fire_resistance", 160, 0);
                     case AGUA -> Plat.efecto(p, "minecraft:regeneration", 160, 0);
                     case TIERRA -> Plat.efecto(p, "minecraft:haste", 160, 0);
@@ -659,29 +852,78 @@ public final class Espiritus {
                 }
             }
         }
-        if (reloj % 200 == 0 && m.containsKey(Elemento.TIERRA)) {
-            // y si descansa el de tierra, los cultivos de alrededor del farol crecen más rápido
-            java.util.List<BlockPos> verdes = new java.util.ArrayList<>();
-            for (BlockPos c : BlockPos.betweenClosed(pos.offset(-6, -1, -6), pos.offset(6, 1, 6))) {
-                if (l.getBlockState(c).getBlock() instanceof net.minecraft.world.level.block.CropBlock crop && !crop.isMaxAge(l.getBlockState(c))) {
-                    verdes.add(c.immutable());
+        if (reloj % 200 == 0) {
+            // los de tierra hacen crecer los cultivos de alrededor de su cama
+            for (Espiritin ent : m.values()) {
+                if (ent.elemento() != Elemento.TIERRA || ent.hogar() == null) {
+                    continue;
                 }
-            }
-            if (!verdes.isEmpty()) {
-                BlockPos c = verdes.get(p.getRandom().nextInt(verdes.size()));
-                net.minecraft.world.level.block.state.BlockState st = l.getBlockState(c);
-                net.minecraft.world.level.block.CropBlock crop = (net.minecraft.world.level.block.CropBlock) st.getBlock();
-                l.setBlock(c, crop.getStateForAge(Math.min(crop.getMaxAge(), crop.getAge(st) + 1)), 2);
-                Combate.particulas(l, "minecraft:happy_villager", Vec3.atCenterOf(c), 3, 0.25, 0.25, 0.25, 0);
-                jardinCrecio++;
+                BlockPos pos = ent.hogar();
+                java.util.List<BlockPos> verdes = new java.util.ArrayList<>();
+                for (BlockPos c : BlockPos.betweenClosed(pos.offset(-6, -1, -6), pos.offset(6, 1, 6))) {
+                    if (l.getBlockState(c).getBlock() instanceof net.minecraft.world.level.block.CropBlock crop && !crop.isMaxAge(l.getBlockState(c))) {
+                        verdes.add(c.immutable());
+                    }
+                }
+                if (!verdes.isEmpty()) {
+                    BlockPos c = verdes.get(p.getRandom().nextInt(verdes.size()));
+                    net.minecraft.world.level.block.state.BlockState st = l.getBlockState(c);
+                    net.minecraft.world.level.block.CropBlock crop = (net.minecraft.world.level.block.CropBlock) st.getBlock();
+                    l.setBlock(c, crop.getStateForAge(Math.min(crop.getMaxAge(), crop.getAge(st) + 1)), 2);
+                    Combate.particulas(l, "minecraft:happy_villager", Vec3.atCenterOf(c), 3, 0.25, 0.25, 0.25, 0);
+                    jardinCrecio++;
+                }
             }
         }
         if (reloj % 1200 == 0) {
-            // mientras descansan en su hogar, su lazo sigue creciendo
-            for (Elemento e : new java.util.ArrayList<>(m.keySet())) {
-                lazo(p, e, 1);
+            // mientras descansan en su cama, su lazo sigue creciendo
+            for (String id : new java.util.ArrayList<>(m.keySet())) {
+                lazo(p, id, 1);
             }
         }
+    }
+
+    // ------------------------------------------------------------------ vida y desmayos
+
+    /** La vida máxima de ese espiritín: crece con su forma y su nivel. */
+    public static float vidaMax(int forma, int nivel) {
+        return 16F + nivel * 1.5F + forma * 14F;
+    }
+
+    /** ¿Está desmayado ahora (y todavía no se recupera)? */
+    public static boolean desmayado(ServerPlayer p, String id) {
+        return id != null && Nbt.l(datos(p), id + ".desmayo") > p.level().getGameTime();
+    }
+
+    /** Segundos que le faltan para recuperarse (0 si está bien). */
+    public static int desmayoFalta(ServerPlayer p, String id) {
+        long falta = Nbt.l(datos(p), id + ".desmayo") - p.level().getGameTime();
+        return falta <= 0 ? 0 : (int) ((falta + 19) / 20);
+    }
+
+    /** (La criatura avisa) Guarda su vida (al guardarlo o al irse) para que vuelva igual. */
+    public static void guardarVida(ServerPlayer p, Espiritin ent) {
+        datos(p).putFloat(ent.ident() + ".vida", ent.getHealth());
+    }
+
+    /**
+     * (La criatura avisa) Se desmayó en una pelea: se va a su cama a dormir (sin cama, solo se guarda) y no se le puede llamar hasta
+     * que se recupere (1 minuto en su cama, 3 sin cama). Nunca muere.
+     */
+    static void desmayo(ServerPlayer p, Espiritin ent) {
+        String id = ent.ident();
+        CompoundTag t = datos(p);
+        boolean conCama = cama(p, id) != null && camaAqui(p, id);
+        t.putLong(id + ".desmayo", p.level().getGameTime() + (conCama ? 1200 : 3600));
+        t.putFloat(id + ".vida", 0F);
+        if (id.equals(activoId(p))) {
+            t.putBoolean("fuera", false);
+        }
+        PlayerStore.save(p, M);
+        Plat.msg(p, Component.translatable(conCama ? "spiritlings.desmayo.cama" : "spiritlings.desmayo", nombre(p, id))
+                .withStyle(net.minecraft.ChatFormatting.RED), true);
+        Spiritlings.LOGGER.info("SP_DESMAYO {} {}", p.getGameProfile().getName(), id);
+        desmayos++;
     }
 
     // ------------------------------------------------------------------ el truco
@@ -690,7 +932,7 @@ public final class Espiritus {
     public static void truco(ServerPlayer p) {
         Elemento e = activo(p);
         Espiritin ent = afuera(p);
-        if (e == null || ent == null || ent.evolucionando()) {
+        if (e == null || ent == null || ent.evolucionando() || ent.desmayado()) {
             Plat.msg(p, Component.translatable(e == null ? "spiritlings.sin_espiritu" : "spiritlings.guardado"), true);
             return;
         }
@@ -719,19 +961,22 @@ public final class Espiritus {
 
     public static void tick(MinecraftServer s) {
         reloj++;
+        Habilidades.tick();
         for (ServerPlayer p : s.getPlayerList().getPlayers()) {
             CompoundTag t = datos(p);
-            Elemento e = Elemento.de(Nbt.s(t, "activo"));
+            String id = activoId(p);
+            Elemento e = elementoDe(id);
             Espiritin ent = FUERA.get(p.getUUID());
-            boolean debe = e != null && Nbt.b(t, "fuera") && p.isAlive() && !p.isSpectator();
+            boolean debe = e != null && Nbt.b(t, "fuera") && p.isAlive() && !p.isSpectator() && !desmayado(p, id);
             if (reloj % 20 == 0) {
-                jardin(p, t, e, debe);
+                jardin(p, t, id, Nbt.b(t, "fuera"));
             }
             if (reloj % 10 == 0) {
                 caidaSinDano(p, ayudas && debe && e == Elemento.AIRE);
             }
             if (!debe) {
-                if (ent != null) {
+                // (si se está desmayando, se deja que termine de caer: él solo se va)
+                if (ent != null && (ent.isRemoved() || !ent.desmayado())) {
                     quitar(p, false);
                 }
                 continue;
@@ -741,13 +986,22 @@ public final class Espiritus {
                 if (reloj % 10 == 0) {
                     quitar(p, false);
                     Vec3 donde = juntoA(p);
-                    ent = poner(p, e, donde);
+                    ent = poner(p, id, donde);
                     Efectos.lanzar((ServerLevel) p.level(), M + ":llamar_" + e.id, donde);
                 }
                 continue;
             }
             if (ayudas) {
                 pasivo(p, e, ent.evolucionado(), ent.mayor());
+            }
+            if (reloj % 20 == 5) {
+                // su vida (para la barrita de la pantalla): solo si cambió
+                int ahora = Math.round(ent.getHealth()), max = Math.round(ent.getMaxHealth());
+                if (Nbt.i(t, "hud.vida") != ahora || Nbt.i(t, "hud.max") != max) {
+                    t.putInt("hud.vida", ahora);
+                    t.putInt("hud.max", max);
+                    PlayerStore.save(p, M);
+                }
             }
             if (reloj % 20 == 0) {
                 // matar criaturas juntos da lazo

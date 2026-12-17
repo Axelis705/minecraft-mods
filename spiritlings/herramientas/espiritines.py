@@ -1485,6 +1485,90 @@ def animaciones():
         return d
     an.append(anim("colita", 1.6, colita, paso=0.04))
 
+    # ---- ataque (0.55 s): se encoge hacia atrás, se lanza hacia adelante con la boca abierta y las garras, y regresa
+    def ataque(t):
+        d = vivo(t, T=0.55, alas=1.8, veces=())
+        z = clave(t, [(0, 0), (0.15, 2.5), (0.28, -6), (0.4, -4), (0.55, 0)])
+        pon(d, "flota", "pos", [0, clave(t, [(0, 0.6), (0.15, 0), (0.28, 1.4), (0.55, 0.6)]), z])
+        pon(d, "cuerpo", "rot", [clave(t, [(0, 0), (0.15, -12), (0.28, 22), (0.42, 14), (0.55, 0)]), 0, 0])
+        pon(d, "cuerpo", "scale", clave(t, [(0, [1, 1, 1]), (0.15, [1.12, 0.88, 1.12]), (0.28, [0.92, 1.08, 0.92]), (0.55, [1, 1, 1])]))
+        pon(d, "cuello", "rot", [clave(t, [(0, 0), (0.15, 18), (0.28, -26), (0.45, -10), (0.55, 0)]), 0, 0])
+        pon(d, "cabeza", "rot", [clave(t, [(0, 0), (0.15, 10), (0.28, -14), (0.55, 0)]), 0, 0])
+        pon(d, "mandibula", "rot", [clave(t, [(0, 0), (0.15, 30), (0.27, 34), (0.32, 0), (0.55, 0)]), 0, 0])
+        br = clave(t, [(0, [0, 0, 0]), (0.15, [-60, 0, 10]), (0.3, [70, 0, 5]), (0.55, [0, 0, 0])])
+        pon(d, "brazo_r", "rot", br)
+        pon(d, "brazo_l", "rot", [br[0], 0, -br[2]])
+        pon(d, "cola", "rot", [clave(t, [(0, 0), (0.15, 20), (0.3, -25), (0.55, 0)]), 0, 0])
+        o = clave(t, [(0, 0), (0.15, -30), (0.55, 0)])
+        pon(d, "oreja_r", "rot", [o, 0, 0])
+        pon(d, "oreja_l", "rot", [o, 0, 0])
+        return d
+    an.append(anim("ataque", 0.55, ataque, paso=0.025))
+
+    # ---- lanzar (1.0 s): toma aire (pecho inflado, alas atrás, cuello hacia atrás) y suelta su poder de golpe hacia adelante
+    def lanzar(t):
+        d = vivo(t, T=1.0, alas=0.0, veces=())
+        pon(d, "flota", "pos", [0, clave(t, [(0, 0.6), (0.45, 2.2), (0.55, 1.0), (1.0, 0.6)]), clave(t, [(0, 0), (0.45, 2), (0.55, -2.5), (1.0, 0)])])
+        pon(d, "cuerpo", "scale", clave(t, [(0, [1, 1, 1]), (0.45, [1.18, 1.12, 1.1]), (0.55, [0.92, 0.95, 1.08]), (0.8, [1, 1, 1]), (1.0, [1, 1, 1])]))
+        pon(d, "cuerpo", "rot", [clave(t, [(0, 0), (0.45, -18), (0.55, 16), (0.85, 6), (1.0, 0)]), 0, 0])
+        pon(d, "cuello", "rot", [clave(t, [(0, 0), (0.45, 30), (0.55, -30), (0.85, -20), (1.0, 0)]), 0, 0])
+        pon(d, "cabeza", "rot", [clave(t, [(0, 0), (0.45, 12), (0.55, -18), (1.0, 0)]), 0, 0])
+        pon(d, "mandibula", "rot", [clave(t, [(0, 0), (0.45, 6), (0.55, 38), (0.85, 38), (1.0, 0)]), 0, 0])
+        al = clave(t, [(0, 0), (0.45, 45), (0.55, -50), (0.85, -40), (1.0, 0)])
+        pon(d, "ala_r", "rot", [0, al, 0])
+        pon(d, "ala_l", "rot", [0, -al, 0])
+        v = clave(t, [(0, [0, 0, 0]), (0.45, [0, 40, -30]), (0.55, [0, -15, 50]), (0.85, [0, -10, 40]), (1.0, [0, 0, 0])])
+        pon(d, "vuelo_r", "rot", v)
+        pon(d, "vuelo_l", "rot", [0, -v[1], -v[2]])
+        pon(d, "cresta", "scale", clave(t, [(0, [1, 1, 1]), (0.45, [1.4, 1.6, 1.4]), (0.7, [1.1, 1.2, 1.1]), (1.0, [1, 1, 1])]))
+        pon(d, "cola", "rot", [clave(t, [(0, 0), (0.45, -30), (0.6, 20), (1.0, 0)]), 0, 0])
+        o = clave(t, [(0, 0), (0.45, -35), (1.0, 0)])
+        pon(d, "oreja_r", "rot", [o, 0, 0])
+        pon(d, "oreja_l", "rot", [o, 0, 0])
+        return d
+    an.append(anim("lanzar", 1.0, lanzar, paso=0.025))
+
+    # ---- herido (0.4 s): se echa para atrás de golpe, cierra los ojos y sacude la cabeza
+    def herido(t):
+        d = vivo(t, T=0.4, alas=0.6, veces=())
+        pon(d, "flota", "pos", [0, clave(t, [(0, 0.6), (0.08, 1.4), (0.4, 0.6)]), clave(t, [(0, 0), (0.08, 3), (0.4, 0)])])
+        pon(d, "cuerpo", "rot", [clave(t, [(0, 0), (0.08, -20), (0.4, 0)]), 0, clave(t, [(0, 0), (0.15, 8), (0.25, -6), (0.4, 0)])])
+        pon(d, "cabeza", "rot", [clave(t, [(0, 0), (0.08, -18), (0.4, 0)]), clave(t, [(0, 0), (0.15, 15), (0.25, -15), (0.4, 0)]), 0])
+        ojos = clave(t, [(0, 1), (0.06, 0.15), (0.3, 0.15), (0.4, 1)])
+        pon(d, "ojo_r", "scale", [1, ojos, 1])
+        pon(d, "ojo_l", "scale", [1, ojos, 1])
+        o = clave(t, [(0, 0), (0.08, -40), (0.4, 0)])
+        pon(d, "oreja_r", "rot", [o, 0, 0])
+        pon(d, "oreja_l", "rot", [o, 0, 0])
+        return d
+    an.append(anim("herido", 0.4, herido, paso=0.02))
+
+    # ---- desmayo (2.0 s, se queda así): se tambalea, cierra los ojos y cae de lado, con las alas caídas
+    def desmayo(t):
+        d = {}
+        caida = clave(t, [(0, 0), (0.5, 0.15), (0.9, 0.4), (1.3, 1), (2.0, 1)])
+        bam = golpe(t, 1.25, 1.5)
+        pon(d, "flota", "pos", [0, 0.6 - 2.6 * caida + 0.6 * bam, 0])
+        pon(d, "flota", "rot", [0, clave(t, [(0, 0), (0.5, 18), (0.9, -12), (1.3, 0), (2.0, 0)]), 0])
+        pon(d, "cuerpo", "rot", [clave(t, [(0, 0), (0.9, -10), (1.3, 0), (2.0, 0)]), 0, 82 * caida])
+        pon(d, "cuerpo", "scale", [1 + 0.06 * bam, 1 - 0.08 * bam, 1 + 0.06 * bam])
+        ojos = clave(t, [(0, 1), (0.4, 0.6), (0.7, 1), (0.9, 0.12), (2.0, 0.12)])
+        pon(d, "ojo_r", "scale", [1, ojos, 1])
+        pon(d, "ojo_l", "scale", [1, ojos, 1])
+        pon(d, "cuello", "rot", [20 * caida, 0, 0])
+        pon(d, "cabeza", "rot", [10 * caida, clave(t, [(0, 0), (0.5, 15), (0.9, -15), (1.3, 0), (2.0, 0)]), 15 * caida])
+        pon(d, "mandibula", "rot", [10 * caida, 0, 0])
+        for lado, s_ in (("r", 1), ("l", -1)):
+            pon(d, f"ala_{lado}", "rot", [0, 50 * caida * s_, 0])
+            pon(d, f"vuelo_{lado}", "rot", [0, 45 * caida * s_, -35 * caida * s_])
+            pon(d, f"oreja_{lado}", "rot", [-10 * caida, 0, 25 * caida * s_])
+            pon(d, f"brazo_{lado}", "rot", [20 * caida, 0, 20 * caida * s_])
+        pon(d, "cola", "rot", [0, 25 * caida, 0])
+        pon(d, "cola2", "rot", [0, 20 * caida, 0])
+        pon(d, "halo", "rot", [0, 300 * t, 0])
+        return d
+    an.append(anim("desmayo", 2.0, desmayo, paso=0.04))
+
     ruta = os.path.join(A, "animations", "spiritling.animation.json")
     save_anims("spiritling", an, ruta)
     with open(ruta) as f:  # sin sangrías: son muchas llaves (una cada décima de segundo) y así pesa la tercera parte

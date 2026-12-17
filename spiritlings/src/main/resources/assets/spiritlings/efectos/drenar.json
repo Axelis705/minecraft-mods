@@ -1,0 +1,31 @@
+{
+ "sonido": "minecraft:entity.warden.heartbeat",
+ "volumen": 1.0,
+ "tono": 1.4,
+ "capas": [
+  {
+   "particula": "portal",
+   "forma": "linea",
+   "largo": 1.0,
+   "cuantas": 60,
+   "duracion": 10,
+   "velocidad": 0.3,
+   "hacia": "azar"
+  },
+  {
+   "particula": "luz",
+   "color": "#A06BFF",
+   "color2": "#2A0A4A",
+   "tam": 0.4,
+   "tam2": 0.1,
+   "vida": 12,
+   "brillo": 0.9,
+   "forma": "linea",
+   "largo": 1.0,
+   "cuantas": 40,
+   "duracion": 10,
+   "velocidad": 0,
+   "hacia": "nada"
+  }
+ ]
+}

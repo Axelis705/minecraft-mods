@@ -1,0 +1,46 @@
+{
+ "sonido": "minecraft:entity.elder_guardian.curse",
+ "volumen": 0.5,
+ "tono": 1.6,
+ "capas": [
+  {
+   "particula": "humo_suave",
+   "color": "#FFFFFF",
+   "color2": "#C9D6FF",
+   "tam": 1.2,
+   "tam2": 3.0,
+   "vida": 40,
+   "brillo": 0.9,
+   "forma": "espiral",
+   "radio": 5.0,
+   "alto": 3.0,
+   "vueltas": 3,
+   "cuantas": 140,
+   "duracion": 40,
+   "velocidad": 0.25,
+   "hacia": "adentro"
+  },
+  {
+   "particula": "nieve",
+   "forma": "esfera",
+   "radio": 5.0,
+   "alto": 1.5,
+   "cuantas": 120,
+   "duracion": 40,
+   "velocidad": 0.35,
+   "hacia": "adentro"
+  },
+  {
+   "particula": "onda",
+   "color": "#FFFFFF",
+   "color2": "#C9D6FF",
+   "tam": 6.0,
+   "tam2": 0.5,
+   "vida": 20,
+   "brillo": 0.7,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  }
+ ]
+}

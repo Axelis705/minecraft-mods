@@ -20,6 +20,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -96,9 +97,7 @@ public class Espiritin extends CoreMob {
         setNoGravity(true);
         // flota pegado a su dueño: que no le estorbe para poner bloques donde él está
         this.blocksBuilding = false;
-        if (!level.isClientSide()) {
-            Plat.invulnerable(this);
-        }
+        // (tiene vida: pelea, recibe daño y, si se le acaba, se desmaya; nunca muere: ver recibir)
     }
 
     //#if MC >= 1.20.5
@@ -272,6 +271,10 @@ public class Espiritin extends CoreMob {
             super.aiStep();
             return;
         }
+        if (desmayoT >= 0) {
+            desmayandose();
+            return;
+        }
         if (hogar != null) {
             reposar();
             return;
@@ -321,14 +324,28 @@ public class Espiritin extends CoreMob {
         if (nacerEn >= 0) {
             naciendo(d);
         }
-        if (evoEn < 0 && nacerEn < 0) {
+        boolean peleando = evoEn < 0 && nacerEn < 0 && pelear(d);
+        if (evoEn < 0 && nacerEn < 0 && !peleando) {
             decidir(d);
         }
-        seguir(d);
+        if (peleando) {
+            if (estado != HOMBRO) {
+                cambiar(HOMBRO);
+            }
+            esperando = false;
+        } else if (orden == QUIETO && evoEn < 0 && nacerEn < 0) {
+            enSuLugar(d, false);
+        } else if (orden == PASEAR && evoEn < 0 && nacerEn < 0) {
+            enSuLugar(d, true);
+        } else {
+            seguir(d);
+        }
         super.aiStep();
-        // de frente a donde mira su dueño; si el dueño está quieto (y va al hombro), lo mira a él
+        // de frente a donde mira su dueño; si el dueño está quieto (y va al hombro), lo mira a él; peleando, a su blanco
         boolean loMira = estado == HOMBRO && (esperando || frente > 0 || pausa > 0);
-        float hacia = loMira ? (float) (Mth.atan2(d.getZ() - getZ(), d.getX() - getX()) * 180 / Math.PI) - 90F : rumbo;
+        float hacia = peleando && objetivo != null ? (float) (Mth.atan2(objetivo.getZ() - getZ(), objetivo.getX() - getX()) * 180 / Math.PI) - 90F
+                : orden != SIGUE && paseoMira != null ? paseoMira
+                : loMira ? (float) (Mth.atan2(d.getZ() - getZ(), d.getX() - getX()) * 180 / Math.PI) - 90F : rumbo;
         float giro = Mth.rotLerp(0.25F, getYRot(), hacia);
         setYRot(giro);
         setYHeadRot(giro);
@@ -353,8 +370,8 @@ public class Espiritin extends CoreMob {
         if (vida % 20 == 0 && hasCustomName()) {
             // si le pusieron nombre con una etiqueta, se guarda con su dueño
             String n = getCustomName().getString();
-            if (!n.equals(Espiritus.nombre(d, elemento()).getString())) {
-                Espiritus.nombrar(d, elemento(), n);
+            if (!n.equals(Espiritus.nombre(d, ident()).getString())) {
+                Espiritus.nombrar(d, ident(), n);
             }
         }
     }
@@ -380,8 +397,8 @@ public class Espiritin extends CoreMob {
             return;
         }
         vida++;
-        if (com.spiritlings.bloque.NidoBlock.esCentro(level(), hogar)) {
-            enElNido();
+        if (level().getBlockState(hogar).getBlock() instanceof com.spiritlings.bloque.CamaBlock) {
+            enSuCama();
             return;
         }
         this.noPhysics = true;
@@ -423,56 +440,459 @@ public class Espiritin extends CoreMob {
         }
     }
 
-    /** En el nido: si camina ahora (o se detuvo un rato), cuánto le falta para cambiar, y por dónde de la vuelta va. */
-    private boolean anda;
-    private int ratoNido;
-    private double vuelta = Double.NaN;
+    // ================================================================ quién es, sus órdenes, su vida y sus peleas
+
+    /** Su id entre los espiritines de su dueño ("fuego", "fuego2"...). */
+    private String ident;
+    /** Las órdenes de la flauta: seguirte, quedarse quieto donde está o pasear por ahí. */
+    public static final int SIGUE = 0, QUIETO = 1, PASEAR = 2;
+    /** Su actitud: pacífico (nunca pelea solo), defensivo (te defiende y pelea contigo) o agresivo (ataca a los monstruos que vea). */
+    public static final int PACIFICO = 0, DEFENSIVO = 1, AGRESIVO = 2;
+    private int orden = SIGUE, actitud = DEFENSIVO;
+    private Vec3 ancla, paseoMeta;
+    private Float paseoMira;
+    private int paseoRato;
+    /** Con quién pelea, desde cuándo, cuándo le pegó por última vez y si se lo mandaste con la flauta. */
+    private LivingEntity objetivo;
+    private int peleaDesde, ultimoGolpe, retirada, cargando = -1, cargaK;
+    private boolean mandado;
+    private final int[] recarga = new int[4];
+    /** Ticks desde que se desmayó (-1 = está bien). */
+    private int desmayoT = -1;
+
+    public void ident(String id) {
+        this.ident = id;
+    }
+
+    public String ident() {
+        return ident != null ? ident : elemento().id;
+    }
+
+    public int orden() {
+        return orden;
+    }
+
+    public int actitud() {
+        return actitud;
+    }
+
+    public net.minecraft.core.BlockPos hogar() {
+        return hogar;
+    }
+
+    public LivingEntity objetivo() {
+        return objetivo;
+    }
+
+    /** (Servidor) Sus órdenes guardadas: qué hace y dónde (para quieto y pasear). */
+    public void ordenes(int orden, int actitud, Vec3 ancla) {
+        this.orden = orden;
+        this.actitud = actitud;
+        this.ancla = ancla;
+        if (orden == SIGUE) {
+            paseoMira = null;
+        }
+        if (actitud == PACIFICO && !mandado) {
+            objetivo = null;
+        }
+    }
+
+    /** (Flauta) ¡Ataca a ese! (aunque sea pacífico). */
+    public void atacar(LivingEntity t) {
+        objetivo = t;
+        mandado = true;
+        peleaDesde = tickCount;
+        ultimoGolpe = tickCount;
+        retirada = 0;
+        if (estado != HOMBRO) {
+            cambiar(HOMBRO);
+        }
+    }
+
+    /** ¿Está desmayado (cayendo)? */
+    public boolean desmayado() {
+        return desmayoT >= 0;
+    }
+
+    // ---------------------------------------------------------------- vida
+
+    /** Su vida máxima según su forma y su nivel; y le pone la vida que traía (0 o menos = llena). */
+    public void salud(float v) {
+        int nivel = 1;
+        if (dueno != null && level().getPlayerByUUID(dueno) instanceof ServerPlayer d) {
+            nivel = Espiritus.nivel(d, ident());
+        }
+        float max = Espiritus.vidaMax(forma(), nivel);
+        var a = getAttribute(Attributes.MAX_HEALTH);
+        if (a != null) {
+            a.setBaseValue(max);
+        }
+        setHealth(v <= 0 ? max : Math.min(v, max));
+    }
+
+    /** ¿Ese golpe le cuenta? Nada del entorno (caídas, paredes, ahogarse...), ni de su dueño o de otros espiritines; y mientras nace,
+     * evoluciona, descansa o ya se desmayó, nada. */
+    private boolean cuenta(net.minecraft.world.damagesource.DamageSource src) {
+        if (level().isClientSide() || desmayoT >= 0 || nacerEn >= 0 || evoEn >= 0 || hogar != null || showcasing()) {
+            return false;
+        }
+        if (src.is(net.minecraft.tags.DamageTypeTags.IS_FALL) || src.is(net.minecraft.tags.DamageTypeTags.IS_DROWNING)
+                || src.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL) || src.is(net.minecraft.world.damagesource.DamageTypes.CRAMMING)
+                || src.is(net.minecraft.world.damagesource.DamageTypes.CACTUS) || src.is(net.minecraft.world.damagesource.DamageTypes.SWEET_BERRY_BUSH)
+                || src.is(net.minecraft.world.damagesource.DamageTypes.FLY_INTO_WALL)) {
+            return false;
+        }
+        if (src.is(net.minecraft.tags.DamageTypeTags.IS_FIRE) && elemento() == Elemento.FUEGO
+                || src.is(net.minecraft.tags.DamageTypeTags.IS_FREEZING) && elemento() == Elemento.AIRE) {
+            return false;
+        }
+        Entity quien = src.getEntity();
+        return quien == null || !(esDueno(quien) || quien instanceof Espiritin || quien instanceof net.minecraft.world.entity.TamableAnimal t
+                && dueno != null && dueno.equals(t.getOwnerUUID()));
+    }
+
+    /** Antes del golpe: si lo mataría, se queda con media vida para desmayarse en vez de morir. */
+    private float ajustar(net.minecraft.world.damagesource.DamageSource src, float cuanto) {
+        if (src.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL)) {
+            return cuanto;
+        }
+        return Math.min(cuanto, Math.max(0F, getHealth() - 0.5F));
+    }
+
+    /** Después del golpe: se defiende (si no es pacífico) y, si ya no puede más, se desmaya. */
+    private void despuesDelGolpe(net.minecraft.world.damagesource.DamageSource src) {
+        Entity quien = src.getEntity();
+        if (quien instanceof LivingEntity le && le.isAlive() && actitud != PACIFICO && objetivo == null
+                && Habilidades.puedeDanar(this, le, le)) {
+            atacarSolo(le);
+        }
+        if (getHealth() <= 1F) {
+            desmayar();
+        } else if (getRandom().nextInt(2) == 0) {
+            playAction("herido");
+        }
+    }
+
+    //#if MC >= 1.21.2
+    //$$ @Override
+    //$$ public boolean hurtServer(net.minecraft.server.level.ServerLevel sl, net.minecraft.world.damagesource.DamageSource src, float cuanto) {
+    //$$     if (!cuenta(src)) {
+    //$$         return false;
+    //$$     }
+    //$$     boolean si = super.hurtServer(sl, src, ajustar(src, cuanto));
+    //$$     if (si) {
+    //$$         despuesDelGolpe(src);
+    //$$     }
+    //$$     return si;
+    //$$ }
+    //#else
+    @Override
+    public boolean hurt(net.minecraft.world.damagesource.DamageSource src, float cuanto) {
+        if (!cuenta(src)) {
+            return false;
+        }
+        boolean si = super.hurt(src, ajustar(src, cuanto));
+        if (si) {
+            despuesDelGolpe(src);
+        }
+        return si;
+    }
+    //#endif
+
+    /** Se le acabó la vida: se tambalea, cae de lado y (2 s y medio después) se va a su cama a recuperarse. */
+    private void desmayar() {
+        if (desmayoT >= 0) {
+            return;
+        }
+        desmayoT = 0;
+        objetivo = null;
+        ejectPassengers();
+        playAction("desmayo", 1000000);
+        Efectos.lanzar((net.minecraft.server.level.ServerLevel) level(), Spiritlings.MODID + ":desmayo_" + elemento().id, position().add(0, 0.5, 0));
+        Combate.sonido(level(), position(), Spiritlings.MODID + ":voz", 0.9F, 0.55F);
+        Combate.sonido(level(), position(), "minecraft:entity.player.hurt", 0.5F, 1.6F);
+        if (dueno != null && level().getPlayerByUUID(dueno) instanceof ServerPlayer d) {
+            Espiritus.desmayo(d, this);
+        }
+    }
+
+    private void desmayandose() {
+        desmayoT++;
+        this.noPhysics = false;
+        setNoGravity(false);
+        setDeltaMovement(getDeltaMovement().multiply(0.6, 1, 0.6));
+        super.aiStep();
+        if (desmayoT == 50) {
+            Efectos.lanzar((net.minecraft.server.level.ServerLevel) level(), Spiritlings.MODID + ":guardar", position().add(0, 0.3, 0));
+            discard();
+        }
+    }
+
+    // ---------------------------------------------------------------- pelear
+
+    /** Se pone a pelear con ese (por su cuenta: lo atacaron, a ti o a él). */
+    private void atacarSolo(LivingEntity t) {
+        objetivo = t;
+        mandado = false;
+        peleaDesde = tickCount;
+        ultimoGolpe = tickCount;
+    }
+
+    /** (Habilidades avisa) Derrotó a su blanco: se pone contento. */
+    void ganoPelea() {
+        objetivo = null;
+        mandado = false;
+        playAction("happy");
+        Espiritus.voz(this, 1.2F);
+    }
+
+    /** ¿Ese sigue siendo un buen blanco? (vivo, aquí, no muy lejos de ti o de su lugar, y que no lleve mucho sin poder pegarle) */
+    private boolean sigueValiendo(ServerPlayer d, LivingEntity t) {
+        if (t == null || !t.isAlive() || t.isRemoved() || t.level() != level() || !Habilidades.puedeDanar(this, t, t)) {
+            return false;
+        }
+        if (t instanceof net.minecraft.world.entity.player.Player p && (p.isCreative() || p.isSpectator())) {
+            return false;
+        }
+        Vec3 base = orden == SIGUE || ancla == null ? d.position() : ancla;
+        if (t.distanceToSqr(base) > (orden == SIGUE ? 26 * 26 : 14 * 14)) {
+            return false; // se fue lejos: lo deja (no se aleja de ti persiguiéndolo)
+        }
+        // si lleva 12 s sin poder pegarle, o 25 s peleando con algo que no es un monstruo, lo deja en paz
+        if (tickCount - ultimoGolpe > 240) {
+            return false;
+        }
+        return mandado || t instanceof net.minecraft.world.entity.monster.Enemy || tickCount - peleaDesde < 500;
+    }
+
+    /** Busca con quién pelear (cada medio segundo): quien te pega, a quien le pegas, quien le pega a él y, si es agresivo, monstruos cerca. */
+    private LivingEntity buscar(ServerPlayer d) {
+        if (actitud == PACIFICO) {
+            return null;
+        }
+        java.util.List<LivingEntity> opciones = new java.util.ArrayList<>();
+        if (d.getLastHurtByMob() != null && d.tickCount - d.getLastHurtByMobTimestamp() < 100) {
+            opciones.add(d.getLastHurtByMob());
+        }
+        if (d.getLastHurtMob() != null && d.tickCount - d.getLastHurtMobTimestamp() < 100) {
+            opciones.add(d.getLastHurtMob());
+        }
+        if (getLastHurtByMob() != null && tickCount - getLastHurtByMobTimestamp() < 100) {
+            opciones.add(getLastHurtByMob());
+        }
+        for (LivingEntity t : opciones) {
+            if (t != null && t != d && Habilidades.puedeDanar(this, t, t) && sigueValiendo(d, t)) {
+                return t;
+            }
+        }
+        if (actitud == AGRESIVO) {
+            Vec3 base = orden == SIGUE || ancla == null ? d.position() : ancla;
+            LivingEntity cerca = null;
+            for (LivingEntity t : level().getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(base, base).inflate(11),
+                    x -> x instanceof net.minecraft.world.entity.monster.Enemy && x.isAlive() && Habilidades.puedeDanar(this, x, x) && hasLineOfSight(x))) {
+                if (cerca == null || t.distanceToSqr(this) < cerca.distanceToSqr(this)) {
+                    cerca = t;
+                }
+            }
+            return cerca;
+        }
+        return null;
+    }
 
     /**
-     * Descansando en su nido: de día pasean caminando a su alrededor (a ratos se detienen, miran, hacen un gesto y siguen); de noche
-     * los chiquitos duermen acurrucados en el cojín y los grandes, echados alrededor, con la cabeza hacia el nido.
+     * Pelea (si hay con quién). Se acerca volando y muerde (su básico) cuando lo tiene al alcance; cuando tiene lista una habilidad y
+     * lo ve, se detiene, carga un momento y la suelta (la de más nivel que tenga lista). Entre golpes da vueltas alrededor de su
+     * blanco. Con poca vida (menos de un cuarto) se retira a tu lado un rato (salvo que sea agresivo). A los creepers no se les
+     * acerca: les pega de lejos. Devuelve true si está peleando.
      */
-    private void enElNido() {
+    private boolean pelear(ServerPlayer d) {
+        for (int k = 0; k < recarga.length; k++) {
+            if (recarga[k] > 0) {
+                recarga[k]--;
+            }
+        }
+        if (isVehicle() || estado == DUERME) {
+            objetivo = null;
+            return false;
+        }
+        if (retirada > 0) {
+            retirada--;
+            return false;
+        }
+        if (objetivo != null && !sigueValiendo(d, objetivo)) {
+            objetivo = null;
+            mandado = false;
+            cargando = -1;
+        }
+        if (objetivo == null && tickCount % 10 == 0) {
+            LivingEntity t = buscar(d);
+            if (t != null) {
+                atacarSolo(t);
+            }
+        }
+        if (objetivo == null) {
+            cargando = -1;
+            return false;
+        }
+        if (actitud != AGRESIVO && !mandado && getHealth() < getMaxHealth() * 0.25F) {
+            // le queda poca vida: se retira a tu lado un rato
+            retirada = 120;
+            objetivo = null;
+            Espiritus.voz(this, 1.6F);
+            return false;
+        }
+        LivingEntity t = objetivo;
+        int nivel = Espiritus.nivel(d, ident());
+        Vec3 centro = t.position().add(0, t.getBbHeight() * 0.5, 0);
+        double dist = Math.sqrt(distanceToSqr(centro));
+        boolean veo = hasLineOfSight(t);
+        boolean creeper = EntityType.getKey(t.getType()).getPath().equals("creeper");
+        // cargando una habilidad: quieto, mirándolo; al final la suelta
+        if (cargando >= 0) {
+            setDeltaMovement(getDeltaMovement().scale(0.5));
+            if (++cargando == 9) {
+                if (veo) {
+                    Habilidades.habilidad(this, t, cargaK, nivel, d);
+                    ultimoGolpe = tickCount;
+                }
+                recarga[cargaK] = Habilidades.recarga(cargaK, forma());
+                cargando = -1;
+            }
+            return true;
+        }
+        int sabe = Habilidades.sabe(nivel), k = 0;
+        for (int i = sabe; i >= 1; i--) {
+            if (recarga[i] <= 0) {
+                k = i;
+                break;
+            }
+        }
+        if (k > 0 && veo && dist > 2.5 && dist < 16) {
+            // a cargar la habilidad
+            cargando = 0;
+            cargaK = k;
+            playAction("lanzar");
+            Efectos.lanzar((net.minecraft.server.level.ServerLevel) level(), Spiritlings.MODID + ":cargar_" + elemento().id, position().add(0, getBbHeight() * 0.7, 0));
+            Combate.sonido(level(), position(), "minecraft:block.beacon.power_select", 0.5F, 1.6F + elemento().ordinal() * 0.05F);
+            setDeltaMovement(Vec3.ZERO);
+            return true;
+        }
+        double alcance = getBbWidth() * 0.5 + t.getBbWidth() * 0.5 + 0.9;
+        // a dónde ir: al ataque si el básico está listo (a los creepers no), si no, dar vueltas alrededor a unos 3.5 bloques
+        Vec3 meta;
+        if (recarga[0] <= 0 && !creeper) {
+            Vec3 hacia = position().subtract(centro);
+            hacia = hacia.horizontalDistanceSqr() < 1e-4 ? new Vec3(1, 0, 0) : new Vec3(hacia.x, 0, hacia.z).normalize();
+            meta = centro.add(hacia.scale(alcance * 0.7)).add(0, -getBbHeight() * 0.3, 0);
+        } else {
+            double r = creeper ? 6 : 3.5 + forma() * 0.8, a = tickCount * 0.05 + ident().hashCode() % 7;
+            meta = new Vec3(t.getX() + Math.cos(a) * r, t.getY() + t.getBbHeight() * 0.6 + 0.4, t.getZ() + Math.sin(a) * r);
+        }
+        Vec3 falta = meta.subtract(position());
+        double vel = (0.32 + forma() * 0.06) * (estado == CABEZA ? 0 : 1);
+        Vec3 v = falta.length() > vel ? falta.normalize().scale(vel) : falta;
+        setDeltaMovement(getDeltaMovement().scale(0.4).add(v.scale(0.6)));
         this.noPhysics = true;
+        if (recarga[0] <= 0 && !creeper && dist <= alcance + 0.4 && veo) {
+            Habilidades.basico(this, t, nivel, d);
+            recarga[0] = Habilidades.recarga(0, forma());
+            ultimoGolpe = tickCount;
+        }
+        return true;
+    }
+
+    // ---------------------------------------------------------------- quieto y pasear
+
+    /**
+     * Quieto: se queda flotando en su lugar (mirando alrededor de vez en cuando). Pasear: anda por ahí, cerca de su lugar (a unos 7
+     * bloques), con ratos parado. Si te alejas mucho (más de 40 bloques), vuelve a seguirte.
+     */
+    private void enSuLugar(ServerPlayer d, boolean pasea) {
+        this.noPhysics = true;
+        if (ancla == null) {
+            ancla = position();
+        }
+        if (d.distanceToSqr(ancla) > 40 * 40) {
+            orden = SIGUE;
+            Espiritus.ordenGuardada(d, this);
+            Plat.msg(d, Component.translatable("spiritlings.orden.lejos", getName()), true);
+            return;
+        }
+        if (estado != HOMBRO && estado != DUERME && estado != BAILA) {
+            cambiar(HOMBRO);
+        }
+        Vec3 meta;
+        if (pasea) {
+            if (paseoMeta == null || --paseoRato <= 0) {
+                if (paseoMeta == null || getRandom().nextInt(3) > 0) {
+                    double a = getRandom().nextDouble() * Math.PI * 2, r = 2 + getRandom().nextDouble() * 5;
+                    double x = ancla.x + Math.cos(a) * r, z = ancla.z + Math.sin(a) * r;
+                    paseoMeta = new Vec3(x, suelo(x, z, Mth.floor(ancla.y)) + (forma() == 0 ? 0.6 : 0.2), z);
+                }
+                paseoRato = 80 + getRandom().nextInt(120);
+            }
+            meta = paseoMeta;
+        } else {
+            meta = ancla.add(0, 0.2 + Math.sin(tickCount * 0.05) * 0.1, 0);
+            if (tickCount % 80 == 0) {
+                paseoMira = getYRot() + (getRandom().nextFloat() - 0.5F) * 120F;
+            }
+        }
+        Vec3 falta = meta.subtract(position());
+        double tope = falta.length() > 6 ? 0.45 : pasea ? 0.07 : 0.1;
+        Vec3 v = falta.scale(0.2);
+        if (v.length() > tope) {
+            v = v.normalize().scale(tope);
+        }
+        setDeltaMovement(falta.length() < 0.05 ? Vec3.ZERO : v);
+        if (pasea && falta.horizontalDistanceSqr() > 0.04) {
+            paseoMira = (float) (Mth.atan2(-falta.x, falta.z) * 180 / Math.PI);
+        }
+    }
+
+    // ---------------------------------------------------------------- en su cama
+
+    /**
+     * Descansando en su cama: de día anda cerca, caminando por el suelo (a ratos se para, mira su cama y hace un gesto); de noche (o si
+     * se está recuperando de un desmayo) duerme: los chicos acurrucados en la cama, los grandes echados junto a ella.
+     */
+    private void enSuCama() {
+        this.noPhysics = true;
+        ServerPlayer d = dueno != null && level().getPlayerByUUID(dueno) instanceof ServerPlayer sp ? sp : null;
         long hora = Espiritus.hora(level());
-        boolean noche = hora > 13000 && hora < 23000;
+        boolean duerme = hora > 13000 && hora < 23000 || d != null && Espiritus.desmayado(d, ident());
         Vec3 c = Vec3.atBottomCenterOf(hogar);
         boolean grande = forma() == 2;
         if (Double.isNaN(vuelta)) {
-            vuelta = lugar * Math.PI * 2 / de;
+            vuelta = getRandom().nextDouble() * Math.PI * 2;
         }
         Vec3 meta;
         float hacia;
-        if (noche) {
-            double a = lugar * Math.PI * 2 / de;
+        if (duerme) {
             if (grande) {
-                double r = 3.1;
-                meta = new Vec3(c.x + Math.cos(a) * r, 0, c.z + Math.sin(a) * r);
-                meta = new Vec3(meta.x, suelo(meta.x, meta.z), meta.z);
+                meta = new Vec3(c.x + 2.2, 0, c.z);
+                meta = new Vec3(meta.x, suelo(meta.x, meta.z, hogar.getY()), meta.z);
             } else {
-                double r = de <= 1 ? 0 : 0.75;
-                meta = new Vec3(c.x + Math.cos(a) * r, c.y + 5 / 16.0, c.z + Math.sin(a) * r);
+                meta = new Vec3(c.x, c.y + 4 / 16.0, c.z);
             }
             hacia = (float) (Mth.atan2(c.z - meta.z, c.x - meta.x) * 180 / Math.PI) - 90F;
             anda = false;
         } else {
             if (--ratoNido <= 0) {
                 anda = !anda;
-                ratoNido = anda ? 140 + getRandom().nextInt(220) : 50 + getRandom().nextInt(110);
+                ratoNido = anda ? 100 + getRandom().nextInt(160) : 60 + getRandom().nextInt(120);
                 if (!anda && getRandom().nextInt(3) > 0) {
                     playAction(getRandom().nextInt(4) == 0 ? "bailar" : GESTOS[getRandom().nextInt(GESTOS.length)]);
                     Espiritus.voz(this, 1F);
                 }
             }
-            double r = grande ? 4.6 : 2.4 + forma() * 0.4, rapidez = grande ? 0.075 : 0.05;
+            double r = grande ? 3.4 : 1.5 + forma() * 0.4, rapidez = grande ? 0.07 : 0.045;
             if (anda) {
                 vuelta += rapidez / r;
             }
             meta = new Vec3(c.x + Math.cos(vuelta) * r, 0, c.z + Math.sin(vuelta) * r);
-            meta = new Vec3(meta.x, suelo(meta.x, meta.z), meta.z);
-            // caminando miran hacia donde van; parados, al nido
-            hacia = anda ? (float) (vuelta * 180 / Math.PI)
-                    : (float) (Mth.atan2(c.z - getZ(), c.x - getX()) * 180 / Math.PI) - 90F;
+            meta = new Vec3(meta.x, suelo(meta.x, meta.z, hogar.getY()), meta.z);
+            hacia = anda ? (float) (vuelta * 180 / Math.PI) : (float) (Mth.atan2(c.z - getZ(), c.x - getX()) * 180 / Math.PI) - 90F;
         }
         Vec3 falta = meta.subtract(position());
         Vec3 v = falta.scale(0.2);
@@ -487,28 +907,37 @@ public class Espiritin extends CoreMob {
         setYHeadRot(giro);
         setYBodyRot(giro);
         setXRot(0);
-        if (noche != dormido) {
-            dormido = noche;
-            if (noche) {
+        if (duerme != dormido) {
+            dormido = duerme;
+            if (duerme) {
                 playAction("dormir", 1000000);
             } else {
                 playAction("estirar");
             }
         }
+        if (vida % 40 == 0 && getHealth() < getMaxHealth()) {
+            // en su cama se cura rápido
+            heal(getMaxHealth() * 0.1F);
+        }
     }
 
-    /** La altura del suelo en ese lugar (cerca de la altura del nido): para que caminen pisando, no flotando. */
-    private double suelo(double x, double z) {
-        int bx = Mth.floor(x), bz = Mth.floor(z), y0 = hogar.getY();
-        for (int dy = 1; dy >= -3; dy--) {
+    /** La altura del suelo en (x, z), buscando cerca de la altura y0. */
+    private double suelo(double x, double z, int y0) {
+        int bx = Mth.floor(x), bz = Mth.floor(z);
+        for (int dy = 2; dy >= -4; dy--) {
             net.minecraft.core.BlockPos q = new net.minecraft.core.BlockPos(bx, y0 + dy, bz);
             var forma = level().getBlockState(q).getCollisionShape(level(), q);
-            if (!forma.isEmpty()) {
+            if (!forma.isEmpty() && level().getBlockState(q.above()).getCollisionShape(level(), q.above()).isEmpty()) {
                 return q.getY() + forma.max(net.minecraft.core.Direction.Axis.Y);
             }
         }
         return y0;
     }
+
+    /** En el nido: si camina ahora (o se detuvo un rato), cuánto le falta para cambiar, y por dónde de la vuelta va. */
+    private boolean anda;
+    private int ratoNido;
+    private double vuelta = Double.NaN;
 
     /** Vuela hacia su lugar: junto al hombro derecho de su dueño, un poco atrás. Si quedó muy lejos, llega de un salto. */
     private void seguir(ServerPlayer d) {
@@ -738,7 +1167,7 @@ public class Espiritin extends CoreMob {
             Combate.sonido(level(), position(), mayor() ? "minecraft:entity.ender_dragon.growl" : "minecraft:entity.fox.screech", mayor() ? 0.6F : 0.5F,
                     mayor() ? 1.5F : 1.7F);
             Espiritus.evoluciono(d, this);
-            if (forma() < Espiritus.forma(d, elemento())) {
+            if (forma() < Espiritus.forma(d, ident())) {
                 // subió tanto de golpe que le toca evolucionar otra vez
                 evolucionar();
             }
@@ -890,7 +1319,7 @@ public class Espiritin extends CoreMob {
         net.minecraft.world.item.ItemStack enMano = p.getItemInHand(hand), lleva = getMainHandItem().copy();
         if (hogar != null) {
             // uno que descansa en el farol: ahora me acompaña él
-            Espiritus.elegir(p, elemento());
+            Espiritus.elegir(p, ident());
             return;
         }
         if (mayor() && enMano.isEmpty() && lleva.isEmpty() && evoEn < 0 && nacerEn < 0 && !hasPassenger(p)) {

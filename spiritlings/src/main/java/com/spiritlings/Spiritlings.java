@@ -48,6 +48,7 @@ public class Spiritlings {
         com.spiritlings.registry.ModRegistry.register(bus);
         Comandos.registrar();
         Espiritus.opciones();
+        com.spiritlings.espiritu.Habilidades.init();
         // los datos del jugador se mandan solos al entrar; lo de cada tick; y lo que pide el cliente
         PlayerStore.syncOnLogin(MODID);
         AxelisCore.onLogin(Espiritus::alEntrar);
@@ -65,8 +66,8 @@ public class Spiritlings {
         //#endif
         Actions.on(Espiritus.TRUCO, (jugador, datos) -> Espiritus.truco(jugador));
         Actions.on(Espiritus.LLAMAR, (jugador, datos) -> Espiritus.alternar(jugador));
-        Actions.on(Espiritus.ELEGIR, (jugador, datos) -> Espiritus.elegir(jugador, Elemento.de(Nbt.s(datos, "e"))));
-        Actions.on(Espiritus.NOMBRE, (jugador, datos) -> Espiritus.nombrar(jugador, Elemento.de(Nbt.s(datos, "e")), Nbt.s(datos, "nombre")));
+        Actions.on(Espiritus.ELEGIR, (jugador, datos) -> Espiritus.elegir(jugador, Nbt.s(datos, "e")));
+        Actions.on(Espiritus.NOMBRE, (jugador, datos) -> Espiritus.nombrar(jugador, Nbt.s(datos, "e"), Nbt.s(datos, "nombre")));
         // V: el truco; B: la ventana de tus espiritines; H: llamarlo o guardarlo (se pueden cambiar en los controles)
         TECLA_TRUCO = Teclas.nueva(MODID, "truco", 'V', () -> ClientData.send(Espiritus.TRUCO));
         TECLA_VENTANA = Teclas.nueva(MODID, "ventana", 'B', () -> ScreenRegistry.open(Espiritus.PANTALLA));

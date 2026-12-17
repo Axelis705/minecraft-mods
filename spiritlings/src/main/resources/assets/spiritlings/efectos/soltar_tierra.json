@@ -1,0 +1,28 @@
+{
+ "capas": [
+  {
+   "particula": "luz",
+   "color": "#E4FFB0",
+   "color2": "#7BD45A",
+   "tam": 1.6,
+   "tam2": 0.3,
+   "vida": 8,
+   "brillo": 1.1,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "onda",
+   "color": "#E4FFB0",
+   "color2": "#7BD45A",
+   "tam": 0.2,
+   "tam2": 1.6,
+   "vida": 8,
+   "brillo": 0.8,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  }
+ ]
+}

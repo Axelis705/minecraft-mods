@@ -75,6 +75,29 @@ PALETA_MONTURA = {"a": (84, 46, 24), "b": (150, 92, 48), "g": (246, 204, 80), "c
                   "f": (66, 38, 20)}
 
 
+# la flauta de espíritu: de bambú, en diagonal, con sus agujeritos, amarres dorados y una gema de amatista en la punta
+FLAUTA = [
+    "............ww..",
+    "...........wppw.",
+    "..........wpqpw.",
+    "..........wppw..",
+    ".........gbgw...",
+    "........bhbg....",
+    ".......bkbd.....",
+    "......bhbd......",
+    ".....bkbd.......",
+    "....gbgd........",
+    "...bhbd.........",
+    "..bkbd..........",
+    ".bhbd...........",
+    "bbbd............",
+    "bdd.............",
+    "................",
+]
+PALETA_FLAUTA = {"b": (190, 160, 90), "h": (232, 210, 140), "d": (120, 96, 52), "k": (60, 40, 20), "g": (240, 196, 70), "w": (90, 50, 140),
+                 "p": (176, 120, 230), "q": (240, 220, 255)}
+
+
 def pintar(nombre, filas, paleta):
     img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     for y, fila in enumerate(filas):
@@ -313,23 +336,111 @@ def nido():
     os.makedirs(os.path.join(D, "minecraft", "tags", "blocks", "mineable"), exist_ok=True)
     with open(os.path.join(D, "minecraft", "tags", "blocks", "mineable", "axe.json"), "w") as f:
         json.dump({"replace": False, "values": ["spiritlings:nido"]}, f, indent=1)
-    with open(os.path.join(D, "spiritlings", "recipes", "nido.json"), "w") as f:
-        json.dump({"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" F ", "WBW", "HHH"],
-                   "key": {"F": {"item": "spiritlings:farol"}, "W": {"tag": "minecraft:wool"}, "B": {"tag": "minecraft:beds"},
-                           "H": {"item": "minecraft:hay_block"}},
-                   "result": {"item": "spiritlings:nido", "count": 1}}, f, indent=1)
     with open(os.path.join(D, "spiritlings", "recipes", "montura.json"), "w") as f:
         json.dump({"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" G ", "LLL", "S S"],
                    "key": {"G": {"item": "minecraft:gold_ingot"}, "L": {"item": "minecraft:leather"}, "S": {"item": "minecraft:string"}},
                    "result": {"item": "spiritlings:montura", "count": 1}}, f, indent=1)
 
 
+def cama():
+    """La cama de espíritu: una camita redonda de mimbre (como un nido chiquito) con su cojín y una almohadita. El cojín es crema
+    mientras nadie la tiene y toma el color del elemento de su dueño (cama_1..cama_6). Texturas, modelos, estados, botín y receta."""
+    import math
+    import random
+    T = os.path.join(A, "textures", "block")
+    colores = {0: ((236, 226, 206), (214, 196, 160)), 1: ((236, 110, 50), (255, 214, 120)), 2: ((60, 140, 230), (200, 236, 255)),
+               3: ((90, 170, 70), (220, 255, 170)), 4: ((180, 196, 236), (255, 255, 255)), 5: ((236, 190, 60), (255, 248, 200)),
+               6: ((110, 70, 190), (226, 206, 255))}
+    for k, (base, claro) in colores.items():
+        rnd = random.Random(20 + k)
+        img = Image.new("RGBA", (16, 16))
+        for y in range(16):
+            for x in range(16):
+                v = rnd.randint(-6, 6) + int(8 * math.sin((x + y) * 0.7))
+                c = tuple(max(0, min(255, b + v)) for b in base)
+                if x in (0, 15) or y in (0, 15):
+                    c = tuple(int(b * 0.8) for b in c)
+                img.putpixel((x, y), c + (255,))
+        for x, y in ((4, 4), (11, 5), (7, 10), (12, 12), (3, 12)):
+            img.putpixel((x, y), claro + (255,))
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                img.putpixel((x + dx, y + dy), tuple((a + b) // 2 for a, b in zip(claro, base)) + (255,))
+        img.save(os.path.join(T, f"cama_cojin_{k}.png"))
+
+    def caja(desde, hasta, tex, giro=None):
+        sx, sy, sz = (hasta[i] - desde[i] for i in range(3))
+        medidas = {"north": (sx, sy), "south": (sx, sy), "east": (sz, sy), "west": (sz, sy), "up": (sx, sz), "down": (sx, sz)}
+        caras = {c: {"texture": tex, "uv": [0, 0, round(min(16, medidas[c][0]), 3), round(min(16, medidas[c][1]), 3)]} for c in medidas}
+        e = {"from": [round(v, 3) for v in desde], "to": [round(v, 3) for v in hasta], "faces": caras}
+        if giro:
+            e["rotation"] = giro
+        return e
+
+    C = 8.0
+    els = []
+    for i in range(8):
+        a = i * math.pi / 4
+        cx, cz = C + 6.2 * math.cos(a), C + 6.2 * math.sin(a)
+        largo, g = 6.3, None
+        if i % 2 == 0:
+            if i in (0, 4):
+                d, h = [cx - 1.1, 0, cz - largo / 2], [cx + 1.1, 5, cz + largo / 2]
+                d2, h2 = [cx - 0.8, 5, cz - largo / 2], [cx + 0.8, 6, cz + largo / 2]
+            else:
+                d, h = [cx - largo / 2, 0, cz - 1.1], [cx + largo / 2, 5, cz + 1.1]
+                d2, h2 = [cx - largo / 2, 5, cz - 0.8], [cx + largo / 2, 6, cz + 0.8]
+        else:
+            ang = 45 if (math.cos(a) > 0) == (math.sin(a) > 0) else -45
+            g = {"angle": ang, "axis": "y", "origin": [round(cx, 3), 3, round(cz, 3)]}
+            d, h = [cx - largo / 2, 0, cz - 1.1], [cx + largo / 2, 5, cz + 1.1]
+            d2, h2 = [cx - largo / 2, 5, cz - 0.8], [cx + largo / 2, 6, cz + 0.8]
+        els.append(caja(d, h, "#mimbre", g))
+        els.append(caja(d2, h2, "#orilla", g))
+    els.append(caja([C - 4.5, 0, C - 4.5], [C + 4.5, 3.5, C + 4.5], "#cojin"))
+    els.append(caja([C - 5.0, 0.01, C - 5.0], [C + 5.0, 3.49, C + 5.0], "#cojin", {"angle": 45, "axis": "y", "origin": [C, 2, C]}))
+    els.append(caja([C - 3, 3.5, C - 5.2], [C + 3, 5.2, C - 2.6], "#almohada"))
+    for e in els:
+        for k in ("from", "to"):
+            assert all(-0.5 <= v <= 16.5 for v in e[k]), e
+    M = os.path.join(A, "models", "block")
+    for k in range(7):
+        tex = {"mimbre": "spiritlings:block/nido_mimbre", "orilla": "spiritlings:block/nido_orilla", "cojin": f"spiritlings:block/cama_cojin_{k}",
+               "almohada": "spiritlings:block/nido_almohada", "particle": "spiritlings:block/nido_mimbre"}
+        with open(os.path.join(M, f"cama_{k}.json"), "w") as f:
+            json.dump({"parent": "minecraft:block/block", "textures": tex, "elements": els}, f, indent=1)
+    with open(os.path.join(A, "models", "item", "cama.json"), "w") as f:
+        json.dump({"parent": "spiritlings:block/cama_0"}, f, indent=1)
+    with open(os.path.join(A, "blockstates", "cama.json"), "w") as f:
+        json.dump({"variants": {f"elemento={k}": {"model": f"spiritlings:block/cama_{k}"} for k in range(7)}}, f, indent=1)
+    D = os.path.join(A, "..", "..", "data")
+    with open(os.path.join(D, "spiritlings", "loot_tables", "blocks", "cama.json"), "w") as f:
+        json.dump({"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "spiritlings:cama"}],
+                                                          "conditions": [{"condition": "minecraft:survives_explosion"}]}]}, f, indent=1)
+    with open(os.path.join(D, "minecraft", "tags", "blocks", "mineable", "axe.json"), "w") as f:
+        json.dump({"replace": False, "values": ["spiritlings:nido", "spiritlings:cama"]}, f, indent=1)
+    with open(os.path.join(D, "spiritlings", "recipes", "cama.json"), "w") as f:
+        json.dump({"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["AWA", "SSS"],
+                   "key": {"A": {"item": "minecraft:amethyst_shard"}, "W": {"tag": "minecraft:wool"}, "S": {"tag": "minecraft:wooden_slabs"}},
+                   "result": {"item": "spiritlings:cama", "count": 1}}, f, indent=1)
+    # el nido grande ya no se hace (cada uno tiene su cama)
+    vieja = os.path.join(D, "spiritlings", "recipes", "nido.json")
+    if os.path.exists(vieja):
+        os.remove(vieja)
+
+
 def main():
     pintar("semilla", SEMILLA, PALETA_SEMILLA)
     pintar("golosina", GOLOSINA, PALETA_GOLOSINA)
     pintar("montura", MONTURA, PALETA_MONTURA)
+    pintar("flauta", FLAUTA, PALETA_FLAUTA)
+    D = os.path.join(A, "..", "..", "data")
+    with open(os.path.join(D, "spiritlings", "recipes", "flauta.json"), "w") as f:
+        json.dump({"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["  A", " B ", "B  "],
+                   "key": {"A": {"item": "minecraft:amethyst_shard"}, "B": {"item": "minecraft:bamboo"}},
+                   "result": {"item": "spiritlings:flauta", "count": 1}}, f, indent=1)
     farol()
     nido()
+    cama()
     print("objetos listos")
 
 

@@ -1,0 +1,31 @@
+{
+ "sonido": "minecraft:block.beacon.activate",
+ "volumen": 1.0,
+ "tono": 1.6,
+ "capas": [
+  {
+   "particula": "onda_suelo",
+   "color": "#FFFBE0",
+   "color2": "#FFD94D",
+   "tam": 3.0,
+   "tam2": 3.2,
+   "vida": 20,
+   "brillo": 1.0,
+   "forma": "punto",
+   "cuantas": 1,
+   "velocidad": 0
+  },
+  {
+   "particula": "destello",
+   "color": "#FFFBE0",
+   "tam": 0.3,
+   "vida": 20,
+   "forma": "anillo",
+   "radio": 3.0,
+   "alto": 0.1,
+   "cuantas": 30,
+   "velocidad": 0,
+   "hacia": "nada"
+  }
+ ]
+}

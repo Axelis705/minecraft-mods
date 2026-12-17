@@ -98,9 +98,7 @@ public class NidoBlock extends CoreBlock {
                 }
             }
         }
-        if (quien instanceof ServerPlayer p) {
-            Espiritus.hogar(p, pos);
-        }
+        // (ya no es el hogar de nadie: cada espiritín tiene su propia cama de espíritu)
     }
 
     @Override

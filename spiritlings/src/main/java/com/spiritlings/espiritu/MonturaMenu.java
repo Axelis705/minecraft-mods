@@ -55,7 +55,7 @@ public final class MonturaMenu extends HopperMenu {
                 }
             }
         };
-        ItemStack[] m = Espiritus.monturas(p, ent.elemento());
+        ItemStack[] m = Espiritus.monturas(p, ent.ident());
         c.setItem(0, letrero(Items.PAPER, "spiritlings.monturas.jinete"));
         c.setItem(TU, m[0]);
         c.setItem(2, letrero(Items.AMETHYST_SHARD, "spiritlings.monturas.medio"));

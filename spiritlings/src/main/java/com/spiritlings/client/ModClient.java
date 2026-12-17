@@ -42,13 +42,20 @@ public final class ModClient {
 
     /** La forma de ese espiritín según los datos del jugador. */
     public static int forma(CompoundTag t, Elemento e) {
-        return Nbt.b(t, e.id + ".mayor") ? 2 : Nbt.b(t, e.id + ".evo") ? 1 : 0;
+        return forma(t, e.id);
     }
 
-    /** El nombre que le puso el jugador, o el de fábrica. */
+    public static int forma(CompoundTag t, String id) {
+        return Nbt.b(t, id + ".mayor") ? 2 : Nbt.b(t, id + ".evo") ? 1 : 0;
+    }
+
+    /** El nombre que le puso el jugador, o el de fábrica (con su número si hay otro igual). */
     public static String nombre(CompoundTag t, Elemento e) {
-        String n = Nbt.s(t, e.id + ".nombre");
-        return n.isEmpty() ? Component.translatable(e.nombre()).getString() : n;
+        return nombre(t, e.id);
+    }
+
+    public static String nombre(CompoundTag t, String id) {
+        return Espiritus.nombre(t, id).getString();
     }
 
     /** Una tecla tal como la tiene puesta el jugador. */

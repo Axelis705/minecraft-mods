@@ -1,0 +1,25 @@
+{
+ "variants": {
+  "elemento=0": {
+   "model": "spiritlings:block/cama_0"
+  },
+  "elemento=1": {
+   "model": "spiritlings:block/cama_1"
+  },
+  "elemento=2": {
+   "model": "spiritlings:block/cama_2"
+  },
+  "elemento=3": {
+   "model": "spiritlings:block/cama_3"
+  },
+  "elemento=4": {
+   "model": "spiritlings:block/cama_4"
+  },
+  "elemento=5": {
+   "model": "spiritlings:block/cama_5"
+  },
+  "elemento=6": {
+   "model": "spiritlings:block/cama_6"
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:iron_sword",
+   "id": "minecraft:iron_sword"
+  },
+  "title": {
+   "translate": "advancements.spiritlings.pelea.title"
+  },
+  "description": {
+   "translate": "advancements.spiritlings.pelea.description"
+  },
+  "frame": "task",
+  "show_toast": true,
+  "announce_to_chat": false,
+  "hidden": false
+ },
+ "criteria": {
+  "hecho": {
+   "trigger": "minecraft:impossible"
+  }
+ },
+ "parent": "spiritlings:spiritlings/flauta"
+}

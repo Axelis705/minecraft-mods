@@ -16,28 +16,27 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 
 /**
- * La ventana de tus espiritines (tecla B). Arriba, los cinco elementos: los que ya tienes con su retrato y los que faltan en sombra.
- * A la izquierda el retrato grande; a la derecha su nombre, su nivel y su lazo, en qué te ayuda y cuál es su truco (o dónde nace, si
- * todavía no lo tienes). Abajo, el botón para que te acompañe, llamarlo o guardarlo.
+ * La ventana de tus espiritines (tecla B). Arriba, los que tienes (hasta ocho; puede haber dos del mismo elemento), cada uno con su
+ * retrato. A la izquierda el retrato grande; a la derecha su nombre, su nivel, su lazo, sus órdenes, sus ataques y en qué te ayuda.
+ * Abajo, el botón para que te acompañe, llamarlo o guardarlo.
  */
 public class EspirituScreen extends UiScreen {
     private static final int LADO = 30, PASO = 34;
     /** (Pruebas) true si en el último dibujo las tarjetas no cupieron en la ventana. */
     public static boolean desborde;
-    private Elemento visto;
+    private String visto;
 
     public EspirituScreen() {
-        super(Component.translatable("spiritlings.titulo"), 300, 202, Theme.AXELIS);
-        visto = Elemento.de(Nbt.s(datos(), "activo"));
-        if (visto == null) {
-            visto = Elemento.FUEGO;
-            for (Elemento e : Elemento.values()) {
-                if (Nbt.b(datos(), e.id + ".tiene")) {
-                    visto = e;
-                    break;
-                }
-            }
+        super(Component.translatable("spiritlings.titulo"), 300, 214, Theme.AXELIS);
+        visto = Nbt.s(datos(), "activo");
+        List<String> l = Espiritus.lista(datos());
+        if (!l.contains(visto)) {
+            visto = l.isEmpty() ? "fuego" : l.get(0);
         }
+    }
+
+    private static List<String> lista() {
+        return Espiritus.lista(datos());
     }
 
     private static CompoundTag datos() {
@@ -45,14 +44,21 @@ public class EspirituScreen extends UiScreen {
     }
 
     private int tiraX() {
-        return px + (pw - (Elemento.values().length * PASO - (PASO - LADO))) / 2;
+        int n = Math.max(1, lista().size());
+        return px + (pw - (n * PASO - (PASO - LADO))) / 2;
     }
 
     /** (También para pruebas) Cambia el espiritín que se ve. */
     public void ver(Elemento e) {
-        if (e != null && e != visto) {
-            visto = e;
-            Ui.click(1F + e.ordinal() * 0.06F);
+        if (e != null) {
+            ver(e.id);
+        }
+    }
+
+    public void ver(String id) {
+        if (id != null && !id.equals(visto) && lista().contains(id)) {
+            visto = id;
+            Ui.click(1F + Espiritus.elementoDe(id).ordinal() * 0.06F);
             reconstruir();
         }
     }
@@ -60,16 +66,16 @@ public class EspirituScreen extends UiScreen {
     @Override
     protected void build() {
         CompoundTag t = datos();
-        Elemento e = visto;
-        if (!Nbt.b(t, e.id + ".tiene")) {
+        String e = visto;
+        if (!lista().contains(e)) {
             return;
         }
-        boolean activo = e.id.equals(Nbt.s(t, "activo"));
+        boolean activo = e.equals(Nbt.s(t, "activo"));
         int bx = px + 10, by = py + ph - 26;
         if (!activo) {
             add(new Button(bx, by, 100, 18, Component.translatable("spiritlings.boton.elegir").getString(), () -> {
                 CompoundTag d = new CompoundTag();
-                d.putString("e", e.id);
+                d.putString("e", e);
                 ClientData.send(Espiritus.ELEGIR, d);
             }).principal());
         } else {
@@ -85,7 +91,7 @@ public class EspirituScreen extends UiScreen {
         super.tick();
         // si cambió algo (lo elegí, lo llamé, subió de nivel), los botones se ponen al día
         CompoundTag t = datos();
-        String ahora = Nbt.s(t, "activo") + Nbt.b(t, "fuera") + Nbt.b(t, visto.id + ".tiene");
+        String ahora = Nbt.s(t, "activo") + Nbt.b(t, "fuera") + Nbt.s(t, "lista");
         if (!ahora.equals(ultimo)) {
             ultimo = ahora;
             reconstruir();
@@ -95,10 +101,11 @@ public class EspirituScreen extends UiScreen {
     @Override
     protected boolean onClick(double x, double y, int b) {
         int tx = tiraX(), ty = py + cabecera + 6;
-        for (Elemento e : Elemento.values()) {
-            int sx = tx + e.ordinal() * PASO;
+        List<String> l = lista();
+        for (int i = 0; i < l.size(); i++) {
+            int sx = tx + i * PASO;
             if (x >= sx && x < sx + LADO && y >= ty && y < ty + LADO) {
-                ver(e);
+                ver(l.get(i));
                 return true;
             }
         }
@@ -108,29 +115,38 @@ public class EspirituScreen extends UiScreen {
     @Override
     protected void content(G g, int mx, int my, float pt) {
         CompoundTag t = datos();
-        Elemento e = visto;
-        int color = 0xFF000000 | e.color;
-        boolean tiene = Nbt.b(t, e.id + ".tiene"), evo = Nbt.b(t, e.id + ".evo");
-        int forma = ModClient.forma(t, e);
-        String activo = Nbt.s(t, "activo");
-        // ------------------------------------------------------------ arriba: los cinco
+        List<String> l = lista();
         int tx = tiraX(), ty = py + cabecera + 6;
-        for (Elemento x : Elemento.values()) {
-            int sx = tx + x.ordinal() * PASO;
-            boolean elegido = x == visto, encima = mx >= sx && mx < sx + LADO && my >= ty && my < ty + LADO, mio = Nbt.b(t, x.id + ".tiene");
-            Axelis.cristal(g, sx, ty, LADO, LADO, Ui.alpha(elegido ? (0xFF000000 | x.color) : Axelis.NEGRO, elegido ? 0.22F : 0.35F));
+        if (l.isEmpty()) {
+            Axelis.negraCentro(g, Component.translatable("spiritlings.ninguno").getString(), px + pw / 2, py + ph / 2 - 10, Axelis.GRIS);
+            Axelis.textoCentro(g, Component.translatable("spiritlings.ninguno.sub").getString(), px + pw / 2, py + ph / 2 + 6, Axelis.TENUE);
+            desborde = false;
+            return;
+        }
+        String id = visto;
+        Elemento e = Espiritus.elementoDe(id);
+        int color = 0xFF000000 | e.color;
+        boolean evo = Nbt.b(t, id + ".evo");
+        int forma = ModClient.forma(t, id);
+        String activo = Nbt.s(t, "activo");
+        // ------------------------------------------------------------ arriba: los tuyos
+        for (int i = 0; i < l.size(); i++) {
+            String x = l.get(i);
+            Elemento xe = Espiritus.elementoDe(x);
+            int sx = tx + i * PASO;
+            boolean elegido = x.equals(visto), encima = mx >= sx && mx < sx + LADO && my >= ty && my < ty + LADO;
+            boolean caido = Nbt.l(t, x + ".desmayo") > mundo();
+            Axelis.cristal(g, sx, ty, LADO, LADO, Ui.alpha(elegido ? (0xFF000000 | xe.color) : Axelis.NEGRO, elegido ? 0.22F : 0.35F));
             Axelis.marco(g, sx, ty, LADO, LADO, elegido ? Axelis.ORO : Ui.alpha(Axelis.BLANCO, encima ? 0.6F : 0.2F));
-            if (mio || !x.secreto()) {
-                g.blitTint(ModClient.retrato(x, mio ? ModClient.forma(t, x) : 0), sx + 3, ty + 3, 24, 24, 0, 0, 96, 96, 96, 96, mio ? 0xFFFFFFFF : 0xFF0E0F16);
-            }
-            if (!mio) {
-                Axelis.textoCentro(g, "?", sx + LADO / 2, ty + 11, Axelis.TENUE);
+            g.blitTint(ModClient.retrato(xe, ModClient.forma(t, x)), sx + 3, ty + 3, 24, 24, 0, 0, 96, 96, 96, 96, caido ? 0x66FFFFFF : 0xFFFFFFFF);
+            if (Espiritus.numero(x) > 1) {
+                Axelis.textoDer(g, String.valueOf(Espiritus.numero(x)), sx + LADO - 3, ty + LADO - 10, Axelis.BLANCO);
             }
             if (elegido) {
                 Axelis.diamante(g, sx + LADO / 2, ty + LADO + 4, 2, Axelis.ORO, 1F);
             }
-            if (x.id.equals(activo)) {
-                Axelis.diamante(g, sx + LADO - 4, ty + 4, 2, 0xFF000000 | x.color, 1F);
+            if (x.equals(activo)) {
+                Axelis.diamante(g, sx + LADO - 4, ty + 4, 2, 0xFF000000 | xe.color, 1F);
             }
         }
         int top = ty + LADO + 10;
@@ -140,41 +156,19 @@ public class EspirituScreen extends UiScreen {
         Axelis.hueco(g, lx, top, lw, lh, 1F);
         g.fill(lx + 1, top + lh - 20, lx + lw - 1, top + lh - 1, Ui.alpha(color, 0.10F));
         int lado = Math.min(96, lh - 4);
-        boolean oculto = !tiene && e.secreto();
-        if (oculto) {
-            Axelis.negraCentro(g, "?", lx + lw / 2, top + lh / 2 - 6, Axelis.TENUE);
-        } else {
-            g.blitTint(ModClient.retrato(e, tiene ? forma : 0), lx + (lw - lado) / 2, top + (lh - lado) / 2, lado, lado, 0, 0, 96, 96, 96, 96,
-                    tiene ? 0xFFFFFFFF : 0xFF0E0F16);
-        }
-        Axelis.etiqueta(g, oculto ? "? ? ?" : Component.translatable(e.clave()).getString(), lx + 4, top + 4, oculto ? Axelis.TENUE : color);
-        if (!oculto) {
-            // sus tres formas en chiquito: las que ya alcanzó a color, las que faltan en sombra, la de ahora con su rombo
-            for (int f = 0; f < Elemento.FORMAS; f++) {
-                int fx = lx + lw - 4 - (Elemento.FORMAS - f) * 17, fy = top + lh - 19;
-                boolean lograda = tiene && f <= forma;
-                g.blitTint(ModClient.retrato(e, f), fx, fy, 16, 16, 0, 0, 96, 96, 96, 96, lograda ? 0xFFFFFFFF : 0xFF0E0F16);
-                if (tiene && f == forma) {
-                    Axelis.diamante(g, fx + 8, fy - 2, 1, Axelis.ORO, 1F);
-                }
+        g.blitTint(ModClient.retrato(e, forma), lx + (lw - lado) / 2, top + (lh - lado) / 2, lado, lado, 0, 0, 96, 96, 96, 96, 0xFFFFFFFF);
+        Axelis.etiqueta(g, Component.translatable(e.clave()).getString(), lx + 4, top + 4, color);
+        for (int f = 0; f < Elemento.FORMAS; f++) {
+            int fx = lx + lw - 4 - (Elemento.FORMAS - f) * 17, fy = top + lh - 19;
+            g.blitTint(ModClient.retrato(e, f), fx, fy, 16, 16, 0, 0, 96, 96, 96, 96, f <= forma ? 0xFFFFFFFF : 0xFF0E0F16);
+            if (f == forma) {
+                Axelis.diamante(g, fx + 8, fy - 2, 1, Axelis.ORO, 1F);
             }
         }
         // ------------------------------------------------------------ derecha: quién es
         int x = px + 118, w = pw - 118 - 10, y = top;
-        if (!tiene) {
-            Axelis.negra(g, "? ? ?", x, y, Axelis.GRIS);
-            Axelis.etiqueta(g, Component.translatable("spiritlings.falta").getString(), x, y + 13, Axelis.TENUE);
-            y += 25;
-            y = tarjeta(g, x, y, w, Component.translatable("spiritlings.rotulo.nace").getString(), "", oculto ? Axelis.GRIS : color,
-                    Component.translatable("spiritlings.nace." + e.id + ".largo").getString()) + 3;
-            if (!oculto) {
-                y = tarjeta(g, x, y, w, Component.translatable(e.truco()).getString(), "", Axelis.ORO, Component.translatable(e.truco() + ".desc").getString());
-            }
-            desborde = y > py + ph - 5;
-            return;
-        }
-        int lazo = Nbt.i(t, e.id + ".lazo"), nivel = Espiritus.nivel(lazo);
-        Axelis.negra(g, ModClient.nombre(t, e), x, y, color);
+        int lazo = Nbt.i(t, id + ".lazo"), nivel = Espiritus.nivel(lazo);
+        Axelis.negra(g, ModClient.nombre(t, id), x, y, color);
         Axelis.textoDer(g, Component.translatable("spiritlings.nv", nivel).getString(), x + w, y + 2, Axelis.BLANCO);
         Axelis.etiqueta(g, Component.translatable(forma == 2 ? "spiritlings.forma.mayor" : evo ? "spiritlings.forma.evo" : "spiritlings.forma.cria").getString(), x, y + 13, Axelis.GRIS);
         int base = Espiritus.total(nivel), sig = Espiritus.total(nivel + 1);
@@ -182,18 +176,29 @@ public class EspirituScreen extends UiScreen {
         Axelis.textoDer(g, tope ? Component.translatable("spiritlings.lazo.max").getString()
                 : Component.translatable("spiritlings.lazo", lazo - base, sig - base).getString(), x + w, y + 13, Axelis.TENUE);
         Axelis.barra(g, x, y + 24, w, 3, tope ? 1F : (lazo - base) / (float) Math.max(1, sig - base), color);
-        if (forma < 2) {
-            // cuándo le toca su siguiente forma
-            Axelis.texto(g, Component.translatable(evo ? "spiritlings.forma_final_en" : "spiritlings.evoluciona_en", evo ? Espiritus.NIVEL_MAX : Espiritus.NIVEL_EVO)
-                    .getString(), x, y + 30, Axelis.TENUE);
-        }
-        y += forma < 2 ? 41 : 32;
-        y = tarjeta(g, x, y, w, Component.translatable("spiritlings.rotulo.ayuda").getString(), "", Axelis.VERDE,
-                Component.translatable("spiritlings.pasivo." + e.id + (forma == 2 ? ".mayor" : evo ? ".evo" : "")).getString()) + 3;
-        y = tarjeta(g, x, y, w, Component.translatable(e.truco()).getString(),
-                Component.translatable("spiritlings.rotulo.tecla", ModClient.tecla(Spiritlings.TECLA_TRUCO, "V")).getString(), Axelis.ORO,
-                Component.translatable(e.truco() + ".desc").getString());
+        long caido = Nbt.l(t, id + ".desmayo") - mundo();
+        String estado = caido > 0 ? Component.translatable("spiritlings.hud.desmayado", (caido + 19) / 20).getString()
+                : Component.translatable("spiritlings.orden." + Nbt.i(t, id + ".orden")).getString() + " · "
+                + Component.translatable("spiritlings.actitud." + Espiritus.actitud(t, id)).getString()
+                + (Nbt.has(t, id + ".cama.x") ? " · " + Component.translatable("spiritlings.con_cama").getString() : "");
+        Axelis.texto(g, estado, x, y + 30, caido > 0 ? 0xFFE0453A : Axelis.TENUE);
+        y += 41;
+        int sabe = com.spiritlings.espiritu.Habilidades.sabe(nivel);
+        String ataques = Component.translatable("spiritlings.ataque.basico", Component.translatable(com.spiritlings.espiritu.Habilidades.clave(e, 0))).getString()
+                + "  " + Component.translatable("spiritlings.ataque.habilidad", Component.translatable(com.spiritlings.espiritu.Habilidades.clave(e, sabe))).getString();
+        String siguiente = sabe < 3 ? Component.translatable("spiritlings.ataque.siguiente", Component.translatable(com.spiritlings.espiritu.Habilidades.clave(e, sabe + 1)),
+                sabe == 1 ? Espiritus.NIVEL_EVO : Espiritus.NIVEL_MAX).getString() : "";
+        y = tarjeta(g, x, y, w, Component.translatable("spiritlings.rotulo.ataques").getString(), "", 0xFFE0453A, ataques + (siguiente.isEmpty() ? "" : " " + siguiente)) + 3;
+        y = tarjeta(g, x, y, w, Component.translatable("spiritlings.rotulo.ayuda").getString(),
+                Component.translatable("spiritlings.rotulo.tecla", ModClient.tecla(Spiritlings.TECLA_TRUCO, "V")).getString(), Axelis.VERDE,
+                Component.translatable("spiritlings.pasivo." + e.id + (forma == 2 ? ".mayor" : evo ? ".evo" : "")).getString() + " "
+                        + Component.translatable(e.truco()).getString() + ".") + 3;
         desborde = y > py + ph - 5;
+    }
+
+    private static long mundo() {
+        var mc = net.minecraft.client.Minecraft.getInstance();
+        return mc.level == null ? 0 : mc.level.getGameTime();
     }
 
     /** Una tarjeta con borde, su raya de color, su rótulo, una aclaración a la derecha y su texto en renglones. Devuelve dónde termina. */
