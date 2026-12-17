@@ -84,7 +84,7 @@ public final class ModClient {
                 return false; // lo vas montando: tus clics van a lo que tienes enfrente, no a él
             }
             var mano = yo.getMainHandItem();
-            if (ent.mayor() && mano.isEmpty() && !ent.isVehicle()) {
+            if (ent.mayor() && mano.isEmpty()) {
                 return true; // al adulto se le hace clic con la mano vacía para montarlo
             }
             if (yo.isShiftKeyDown() || mano.getItem() == com.spiritlings.registry.ModRegistry.GOLOSINA.get()

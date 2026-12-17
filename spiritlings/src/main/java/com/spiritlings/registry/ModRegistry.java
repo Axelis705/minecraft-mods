@@ -23,7 +23,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-/** Registros del mod: el espiritín (una sola criatura; su forma dice el elemento), la maceta, la semilla, la golosina, el farol y la pestaña. */
+/** Registros del mod: el espiritín (una sola criatura; su forma dice el elemento), la maceta, la semilla, la golosina, el farol, el nido, la montura y la pestaña. */
 public final class ModRegistry {
     private static final String M = Spiritlings.MODID;
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, M);
@@ -43,6 +43,13 @@ public final class ModRegistry {
     public static final RegistryObject<Item> FAROL_ITEM = ITEMS.register("farol",
             () -> new net.minecraft.world.item.BlockItem(FAROL.get(), Reg.blockItem(M, "farol")));
 
+    public static final RegistryObject<Block> NIDO = BLOCKS.register("nido", () -> new com.spiritlings.bloque.NidoBlock(
+            Reg.block(M, "nido").strength(1.5F, 3F).sound(net.minecraft.world.level.block.SoundType.WOOL).lightLevel(st -> 9).noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+    public static final RegistryObject<Item> NIDO_ITEM = ITEMS.register("nido",
+            () -> new net.minecraft.world.item.BlockItem(NIDO.get(), Reg.blockItem(M, "nido")));
+    public static final RegistryObject<Item> MONTURA = ITEMS.register("montura", () -> new com.spiritlings.objeto.MonturaItem(Reg.item(M, "montura").stacksTo(1)));
+
     public static final RegistryObject<Block> MACETA = BLOCKS.register("maceta", () -> new com.spiritlings.bloque.MacetaBlock(
             Reg.block(M, "maceta").strength(1.2F, 4F).sound(net.minecraft.world.level.block.SoundType.DECORATED_POT).noOcclusion().randomTicks()
                     .lightLevel(com.spiritlings.bloque.MacetaBlock::luz)));
@@ -57,6 +64,8 @@ public final class ModRegistry {
                 out.accept(SEMILLA.get());
                 out.accept(GOLOSINA.get());
                 out.accept(FAROL_ITEM.get());
+                out.accept(NIDO_ITEM.get());
+                out.accept(MONTURA.get());
             }).build());
 
     private ModRegistry() {

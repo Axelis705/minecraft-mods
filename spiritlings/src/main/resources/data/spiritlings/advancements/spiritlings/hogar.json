@@ -1,8 +1,8 @@
 {
  "display": {
   "icon": {
-   "item": "spiritlings:farol",
-   "id": "spiritlings:farol"
+   "item": "spiritlings:nido",
+   "id": "spiritlings:nido"
   },
   "title": {
    "translate": "advancements.spiritlings.hogar.title"

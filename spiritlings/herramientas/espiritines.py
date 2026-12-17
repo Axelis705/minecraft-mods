@@ -875,6 +875,41 @@ def modelo(elemento, forma):
             x, z = math.cos(a_) * 6.4, math.sin(a_) * 6.4 + zc
             y = top + 1.6 + (j % 2) * 0.9
             cruz("halo", x, y, z, 1.8, 2.4, f_destello(mix(acento, brillo, 0.3), BLANCO), borde=None)
+    if adulto:
+        # las monturas (se ven solo si se las pusiste: el juego oculta o muestra "montura" y "montura2"; con alguna puesta se
+        # esconden las púas del lomo). La primera va donde te sientas tú (justo detrás del cuello); la segunda, más atrás.
+        def cuero(p):
+            c = (132, 80, 42) if p.cara == "up" else (104, 60, 30)
+            if p.cara != "up" and (p.iy == p.ny - 1):
+                c = (226, 182, 70)  # costura dorada en la orilla de arriba
+            elif azar(*tex(p), 3) > 0.8:
+                c = luz(c, -0.08)
+            return c
+
+        def manta(p):
+            c = mix(acento, oscuro, 0.35)
+            borde = p.ix in (0, p.nx - 1) or p.iy in (0, p.ny - 1) if p.cara in ("up", "down") else p.iy == 0
+            if borde:
+                return (232, 188, 76)
+            U, V = tex(p)
+            if (U + V * 3) % 7 == 0:
+                return mix(c, brillo, 0.6)
+            return c
+
+        dorado_m = lambda p: fijo((246, 206, 84)) if p.cara == "up" else (214, 170, 60)  # noqa: E731
+        for hueso, z0, y0, faldas in (("montura", -2.0, 11.5, True), ("montura2", 3.6, 11.1, False)):
+            e.bone(hueso, [0, y0, z0], "cuerpo")
+            e.caja(hueso, [-4.0, y0, z0 - 3.0], [8.0, 0.7, 6.0], manta)
+            if faldas:
+                for s_ in (-1, 1):
+                    e.caja(hueso, [4.0 if s_ > 0 else -4.6, y0 - 2.6, z0 - 2.6], [0.6, 3.3, 5.0], manta, caras=("east", "west", "north", "south", "down"))
+            e.caja(hueso, [-2.6, y0 + 0.7, z0 - 2.3], [5.2, 0.8, 4.4], cuero)
+            e.caja(hueso, [-2.4, y0 + 1.5, z0 + 1.4], [4.8, 1.2, 0.8], cuero)  # el respaldo
+            e.caja(hueso, [-0.6, y0 + 1.5, z0 - 2.6], [1.2, 1.4, 0.9], dorado_m)  # el pomo de enfrente
+            for s_ in (-1, 1):  # correas y estribos
+                x = 4.6 if s_ > 0 else -5.0
+                e.caja(hueso, [x, y0 - 4.6, z0 - 0.3], [0.4, 4.6, 0.6], cuero)
+                e.caja(hueso, [x - 0.05, y0 - 5.6, z0 - 0.8], [0.5, 1.0, 1.6], dorado_m)
     for fmt in ("ala", "vuelo"):
         for s, lado in lados:
             if not e.tiene(f"{fmt}2_{lado}"):

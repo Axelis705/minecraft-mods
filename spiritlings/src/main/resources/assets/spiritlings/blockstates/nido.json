@@ -1,0 +1,31 @@
+{
+ "variants": {
+  "parte=0": {
+   "model": "spiritlings:block/nido_parte"
+  },
+  "parte=1": {
+   "model": "spiritlings:block/nido_parte"
+  },
+  "parte=2": {
+   "model": "spiritlings:block/nido_parte"
+  },
+  "parte=3": {
+   "model": "spiritlings:block/nido_parte"
+  },
+  "parte=4": {
+   "model": "spiritlings:block/nido"
+  },
+  "parte=5": {
+   "model": "spiritlings:block/nido_parte"
+  },
+  "parte=6": {
+   "model": "spiritlings:block/nido_parte"
+  },
+  "parte=7": {
+   "model": "spiritlings:block/nido_parte"
+  },
+  "parte=8": {
+   "model": "spiritlings:block/nido_parte"
+  }
+ }
+}

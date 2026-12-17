@@ -50,6 +50,67 @@ final class Escenario {
         return hacia.lengthSqr() < 45 && hacia.normalize().dot(p.getLookAngle()) > 0.55;
     }
 
+    private static final boolean[] menuBien = {false};
+
+    private static boolean nidoEntero() {
+        var l = yo().level();
+        for (int dz = -1; dz <= 1; dz++) {
+            for (int dx = -1; dx <= 1; dx++) {
+                var st = l.getBlockState(new net.minecraft.core.BlockPos(-4 + dx, -60, -8 + dz));
+                if (!(st.getBlock() instanceof com.spiritlings.bloque.NidoBlock) || st.getValue(com.spiritlings.bloque.NidoBlock.PARTE) != (dx + 1) + (dz + 1) * 3) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    private static boolean nidoAlgo() {
+        var l = yo().level();
+        for (int dz = -1; dz <= 1; dz++) {
+            for (int dx = -1; dx <= 1; dx++) {
+                if (l.getBlockState(new net.minecraft.core.BlockPos(-4 + dx, -60, -8 + dz)).getBlock() instanceof com.spiritlings.bloque.NidoBlock) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** Los que descansan en el nido: ¿andan a su alrededor (fuera de la cama) y pisando el suelo? */
+    private static boolean pisanAlrededor() {
+        int bien = 0, n = 0;
+        for (Elemento e : Elemento.values()) {
+            Espiritin d = Espiritus.descansando(yo(), e);
+            if (d == null) {
+                continue;
+            }
+            n++;
+            double r = Math.sqrt(Math.pow(d.getX() + 3.5, 2) + Math.pow(d.getZ() + 7.5, 2));
+            if (r > 1.9 && r < 5.2 && Math.abs(d.getY() + 60) < 0.25) {
+                bien++;
+            }
+        }
+        return n > 0 && bien == n;
+    }
+
+    /** De noche: los chiquitos, en el cojín (en medio del nido, un poquito arriba del suelo). */
+    private static boolean duermenEnElNido() {
+        int bien = 0, n = 0;
+        for (Elemento e : Elemento.values()) {
+            Espiritin d = Espiritus.descansando(yo(), e);
+            if (d == null || d.forma() == 2) {
+                continue;
+            }
+            n++;
+            double r = Math.sqrt(Math.pow(d.getX() + 3.5, 2) + Math.pow(d.getZ() + 7.5, 2));
+            if (r < 1.1 && d.getY() > -60 + 0.2 && d.getY() < -60 + 0.45) {
+                bien++;
+            }
+        }
+        return n > 0 && bien == n;
+    }
+
     private static net.minecraft.server.level.ServerPlayer yo() {
         var servidor = Minecraft.getInstance().getSingleplayerServer();
         return servidor == null || servidor.getPlayerList().getPlayers().isEmpty() ? null : servidor.getPlayerList().getPlayers().get(0);
@@ -527,7 +588,55 @@ final class Escenario {
                 t.cmd("clear @a");
                 camara(CameraType.THIRD_PERSON_BACK);
             });
-            t.add("montar (clic de verdad)", 900, () -> t.check(clicA(false), "le doy clic a mi adulto"));
+            // sin montura no se deja montar: primero hay que ponérsela (agachado + clic con la mano vacía abre la ventana)
+            t.add("sin montura (clic de verdad)", 900, () -> t.check(clicA(false), "le doy clic a mi adulto"));
+            t.add("sin montura no se sube", 400, () -> {
+                t.check(!montado(), "sin montura no me subo");
+                // (si todavía lleva algo en la manita, se lo quito: así el clic agachado abre sus monturas)
+                Minecraft.getInstance().getSingleplayerServer().execute(() -> {
+                    var e = Espiritus.afuera(yo());
+                    if (e != null) {
+                        Espiritus.objeto(yo(), e, net.minecraft.world.item.ItemStack.EMPTY);
+                    }
+                });
+                Minecraft.getInstance().options.keyShift.setDown(true);
+            });
+            t.add("ventana de monturas (agachado, clic de verdad)", 1000, () -> t.check(clicA(false), "agachado le doy clic con la mano vacía"));
+            t.add("poner las monturas", 900, () -> {
+                Minecraft.getInstance().options.keyShift.setDown(false);
+                var servidor = Minecraft.getInstance().getSingleplayerServer();
+                servidor.execute(() -> {
+                    var sp = yo();
+                    if (sp != null && sp.containerMenu instanceof com.spiritlings.espiritu.MonturaMenu m) {
+                        var montura = new net.minecraft.world.item.ItemStack(com.spiritlings.registry.ModRegistry.MONTURA.get());
+                        menuBien[0] = !m.slots.get(0).mayPickup(sp) && !m.slots.get(2).mayPickup(sp)
+                                && !m.slots.get(1).mayPlace(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIRT))
+                                && m.slots.get(1).mayPlace(montura) && m.slots.get(3).mayPlace(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SADDLE));
+                        m.slots.get(1).set(montura);
+                        m.slots.get(3).set(montura.copy());
+                        m.broadcastChanges();
+                    }
+                });
+            });
+            t.photo("66b_ventana_monturas", 900, () -> {
+                t.check(Minecraft.getInstance().player.containerMenu instanceof net.minecraft.world.inventory.HopperMenu, "se abre la ventana de sus monturas");
+                t.check(menuBien[0], "los huecos solo aceptan monturas y los letreros no se toman");
+                var e = Espiritus.afuera(yo());
+                t.check(e != null && e.monturas() == 3, "con las dos monturas puestas, se le ven en el lomo");
+            });
+            t.add("cerrar la ventana", 600, () -> {
+                Minecraft.getInstance().player.closeContainer();
+                camara(CameraType.THIRD_PERSON_BACK);
+                mirar(200F, 20F);
+            });
+            t.photo("66c_con_monturas", 1500, () -> {
+                t.check(datos().contains("fuego.montura1") && datos().contains("fuego.montura2"), "las monturas quedan guardadas");
+                t.check(Nbt.b(datos(), "logro.montura"), "se apunta el logro de ponerle montura");
+            });
+            t.add("montar (clic de verdad)", 900, () -> {
+                mirar(0F, 10F);
+                t.check(clicA(false), "le doy clic a mi adulto");
+            });
             t.photo("67_montado", 1500, () -> {
                 t.check(montado(), "con la mano vacía me subo a su lomo");
                 t.check(Nbt.b(datos(), "logro.jinete"), "se apunta el logro de montarlo");
@@ -592,6 +701,38 @@ final class Escenario {
                 t.cmd("gamemode creative @a");
                 mirar(0F, 10F);
             });
+            // un amigo atrás (en la prueba no hay otro jugador: lo hace un aldeano en la segunda montura)
+            t.add("un amigo atrás", 1200, () -> {
+                camara(CameraType.THIRD_PERSON_BACK);
+                mirar(150F, 25F);
+                t.cmd("execute at @p run summon minecraft:villager ~2 ~ ~2 {NoAI:1b,Tags:[\"amigo\"]}");
+                t.cmd("ride @e[tag=amigo,limit=1] mount @e[type=spiritlings:espiritin,limit=1,sort=nearest]");
+            });
+            t.photo("69_dos_jinetes", 1200, () -> {
+                var e = Espiritus.afuera(yo());
+                t.check(e != null && e.getPassengers().size() == 2, "caben dos: yo adelante y mi amigo atrás");
+                t.check(e != null && e.getControllingPassenger() == yo(), "lo manejo yo (el amigo va de pasajero)");
+                if (e != null && e.getPassengers().size() == 2) {
+                    var amigo = e.getPassengers().stream().filter(x -> x != yo()).findFirst().orElse(null);
+                    var adelante = net.minecraft.world.phys.Vec3.directionFromRotation(0, e.getYRot());
+                    t.check(amigo != null && amigo.position().subtract(yo().position()).dot(adelante) < -0.4, "mi amigo va detrás de mí");
+                }
+            });
+            t.add("quitar la montura de atrás", 600, () -> {
+                var servidor = Minecraft.getInstance().getSingleplayerServer();
+                servidor.execute(() -> {
+                    var e = Espiritus.afuera(yo());
+                    if (e != null) {
+                        Espiritus.monturas(yo(), e, new net.minecraft.world.item.ItemStack(com.spiritlings.registry.ModRegistry.MONTURA.get()),
+                                net.minecraft.world.item.ItemStack.EMPTY);
+                    }
+                });
+            });
+            t.add("sin la de atrás, el amigo se baja", 400, () -> {
+                var e = Espiritus.afuera(yo());
+                t.check(e != null && e.getPassengers().size() == 1 && montado(), "sin la montura de atrás, mi amigo se baja y yo sigo");
+                t.cmd("kill @e[tag=amigo]");
+            });
             t.add("bajarse", 800, () -> {
                 camara(CameraType.THIRD_PERSON_BACK);
                 t.cmd("ride @p dismount");
@@ -632,8 +773,37 @@ final class Escenario {
                 era[0] = Nbt.s(datos(), "activo");
             });
             t.add("elegir en el farol (clic de verdad)", 1800, () -> t.check(clicA(true), "le hago clic a uno de los que descansan"));
-            t.add("fin", 500, () -> {
+            t.add("elegido", 500, () -> {
                 t.check(!era[0].equals(Nbt.s(datos(), "activo")), "con un clic de verdad en el farol, ese se va conmigo (" + era[0] + " → " + Nbt.s(datos(), "activo") + ")");
+            });
+            // ---------------------------------------------------------------- el nido: una cama de 3x3, el hogar grande
+            t.add("nido", 1000, () -> {
+                t.cmd("time set 6000");
+                t.cmd("fill -7 -60 -11 -1 -56 -5 minecraft:air");
+                t.cmd("fill -7 -61 -11 -1 -61 -5 minecraft:grass_block");
+                t.cmd("item replace entity @a weapon.mainhand with spiritlings:nido");
+                t.lookFrom(-3.5, -57.6, -14.5, -3.5, -60, -7.5);
+            });
+            t.add("poner el nido (clic de verdad)", 1500, () -> clicEn(-4, -61, -8));
+            t.photo("83_nido_de_dia", 6000, () -> {
+                t.check(nidoEntero(), "el nido ocupa sus 9 lugares (3x3)");
+                t.check(Nbt.i(datos(), "farol.x") == -4 && Nbt.i(datos(), "farol.z") == -8, "el nido es ahora el hogar");
+                t.check(enElFarol() == 5, "los que no me acompañan descansan en el nido (" + enElFarol() + ")");
+                t.check(pisanAlrededor(), "de día caminan alrededor del nido, pisando el suelo");
+            });
+            t.photo("84_nido_paseo", 3500, () -> camara(CameraType.THIRD_PERSON_BACK));
+            t.add("noche", 300, () -> {
+                camara(CameraType.FIRST_PERSON);
+                t.cmd("time set 18000");
+            });
+            t.photo("85_nido_de_noche", 6000, () -> t.check(duermenEnElNido(), "de noche duermen en el cojín del nido"));
+            t.add("romper una orilla", 800, () -> {
+                var servidor = Minecraft.getInstance().getSingleplayerServer();
+                servidor.execute(() -> yo().gameMode.destroyBlock(new net.minecraft.core.BlockPos(-5, -60, -9)));
+            });
+            t.add("fin", 500, () -> {
+                t.check(!nidoAlgo(), "al romper una orilla se va todo el nido (no quedan pedazos)");
+                t.cmd("time set 6000");
                 t.cmd("spiritlings ver");
             });
         });

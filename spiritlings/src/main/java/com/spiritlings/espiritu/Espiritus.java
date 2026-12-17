@@ -164,6 +164,46 @@ public final class Espiritus {
         PlayerStore.save(p, M);
     }
 
+    /** Las monturas que lleva ese espiritín: [la tuya, la de un amigo] (vacías si no). Se guardan con el jugador, por elemento. */
+    public static ItemStack[] monturas(ServerPlayer p, Elemento e) {
+        ItemStack[] m = new ItemStack[2];
+        for (int i = 0; i < 2; i++) {
+            net.minecraft.nbt.Tag t = datos(p).get(e.id + ".montura" + (i + 1));
+            m[i] = t == null ? ItemStack.EMPTY : com.axeliscore.plat.Ser.item(t);
+        }
+        return m;
+    }
+
+    /** Cuáles monturas lleva, como lo ve el juego: 1 = la tuya, 2 = la de un amigo (se pueden sumar). */
+    public static int bitsMonturas(ServerPlayer p, Elemento e) {
+        ItemStack[] m = monturas(p, e);
+        return (m[0].isEmpty() ? 0 : 1) | (m[1].isEmpty() ? 0 : 2);
+    }
+
+    /** Le pone (o le quita, con vacío) sus monturas: se guardan y se ven en él al momento. */
+    public static void monturas(ServerPlayer p, Espiritin ent, ItemStack tuya, ItemStack amigo) {
+        ItemStack[] nuevas = {tuya, amigo};
+        int antes = ent.monturas();
+        for (int i = 0; i < 2; i++) {
+            String k = ent.elemento().id + ".montura" + (i + 1);
+            if (nuevas[i].isEmpty()) {
+                datos(p).remove(k);
+            } else {
+                datos(p).put(k, com.axeliscore.plat.Ser.item(nuevas[i]));
+            }
+        }
+        PlayerStore.save(p, M);
+        int ahora = (tuya.isEmpty() ? 0 : 1) | (amigo.isEmpty() ? 0 : 2);
+        ent.monturas(ahora);
+        if ((ahora & ~antes) != 0) {
+            // se la acaban de poner: suena a cuero y se pone contento
+            Combate.sonido(ent.level(), ent.position(), "minecraft:entity.horse.saddle", 1F, 1F);
+            ent.playAction("happy");
+            Espiritus.voz(ent, 1.05F);
+            logro(p, "montura");
+        }
+    }
+
     // ------------------------------------------------------------------ nacer, llamar, guardar, elegir
 
     /** Nace un espiritín nuevo de ese elemento en ese lugar y se queda como compañero. false si el jugador ya lo tenía. */
@@ -265,6 +305,7 @@ public final class Espiritus {
         ent.setCustomName(nombre(p, e));
         ent.setLeftHanded(false);
         ent.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, objeto(p, e));
+        ent.monturas(bitsMonturas(p, e));
         ent.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0F);
         FUERA.put(p.getUUID(), ent);
         l.addFreshEntity(ent);
@@ -542,7 +583,7 @@ public final class Espiritus {
         BlockPos pos = new BlockPos(Nbt.i(t, "farol.x"), Nbt.i(t, "farol.y"), Nbt.i(t, "farol.z"));
         ServerLevel l = (ServerLevel) p.level();
         boolean hay = Nbt.b(t, "farol") && mundo(l).equals(Nbt.s(t, "farol.mundo")) && p.distanceToSqr(Vec3.atCenterOf(pos)) < 40 * 40
-                && l.isLoaded(pos) && l.getBlockState(pos).getBlock() == ModRegistry.FAROL.get();
+                && l.isLoaded(pos) && (l.getBlockState(pos).getBlock() == ModRegistry.FAROL.get() || com.spiritlings.bloque.NidoBlock.esCentro(l, pos));
         if (!hay) {
             quitarJardin(p.getUUID());
             return;
@@ -580,6 +621,7 @@ public final class Espiritus {
                 ent.setCustomName(nombre(p, e));
                 ent.setLeftHanded(false);
                 ent.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, objeto(p, e));
+                ent.monturas(bitsMonturas(p, e));
                 ent.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0F);
                 m.put(e, ent);
                 ent.descansar(pos, i, cuantos);

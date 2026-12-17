@@ -84,6 +84,10 @@ public class Espiritin extends CoreMob {
     private boolean esperando;
     private int picando;
 
+    /** Las monturas que lleva (1 = la de su dueño, 2 = la de un amigo): se ven en su lomo y dicen quién lo puede montar. */
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> MONTURAS = net.minecraft.network.syncher.SynchedEntityData.defineId(
+            Espiritin.class, net.minecraft.network.syncher.EntityDataSerializers.INT);
+
     public Espiritin(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
         setNoGravity(true);
@@ -91,6 +95,41 @@ public class Espiritin extends CoreMob {
         this.blocksBuilding = false;
         if (!level.isClientSide()) {
             Plat.invulnerable(this);
+        }
+    }
+
+    //#if MC >= 1.20.5
+    //$$ @Override
+    //$$ protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder b) {
+    //$$     super.defineSynchedData(b);
+    //$$     b.define(MONTURAS, 0);
+    //$$ }
+    //#else
+    @Override
+    protected void defineSynchedData() {
+        super.defineSynchedData();
+        this.entityData.define(MONTURAS, 0);
+    }
+    //#endif
+
+    public int monturas() {
+        return entityData.get(MONTURAS);
+    }
+
+    /** ¿Lleva esa montura? 0 = la de su dueño, 1 = la de un amigo. */
+    public boolean montura(int i) {
+        return (monturas() & (1 << i)) != 0;
+    }
+
+    /** (Servidor) Las monturas que lleva ahora; quien se quede sin la suya se baja. */
+    public void monturas(int m) {
+        entityData.set(MONTURAS, m);
+        if (!level().isClientSide()) {
+            for (Entity e : new java.util.ArrayList<>(getPassengers())) {
+                if (!montura(e.getUUID().equals(dueno) ? 0 : 1)) {
+                    e.stopRiding();
+                }
+            }
         }
     }
 
@@ -232,8 +271,9 @@ public class Espiritin extends CoreMob {
             return;
         }
         vida++;
-        if (isVehicle()) {
-            // lo van montando: lo mueve su jinete (desde su propio juego); aquí solo no atraviesa paredes y no se cae
+        if (getControllingPassenger() != null) {
+            // lo va montando su dueño: lo mueve él (desde su propio juego); aquí solo no atraviesa paredes y no se cae
+            // (si solo lleva a un amigo, sigue a su dueño como siempre, con el amigo encima)
             this.noPhysics = false;
             setNoGravity(true);
             esperando = false;
@@ -329,6 +369,10 @@ public class Espiritin extends CoreMob {
             return;
         }
         vida++;
+        if (com.spiritlings.bloque.NidoBlock.esCentro(level(), hogar)) {
+            enElNido();
+            return;
+        }
         this.noPhysics = true;
         long hora = Plat.dayTime(level()) % 24000L;
         boolean noche = hora > 13000 && hora < 23000;
@@ -368,9 +412,96 @@ public class Espiritin extends CoreMob {
         }
     }
 
+    /** En el nido: si camina ahora (o se detuvo un rato), cuánto le falta para cambiar, y por dónde de la vuelta va. */
+    private boolean anda;
+    private int ratoNido;
+    private double vuelta = Double.NaN;
+
+    /**
+     * Descansando en su nido: de día pasean caminando a su alrededor (a ratos se detienen, miran, hacen un gesto y siguen); de noche
+     * los chiquitos duermen acurrucados en el cojín y los grandes, echados alrededor, con la cabeza hacia el nido.
+     */
+    private void enElNido() {
+        this.noPhysics = true;
+        long hora = Plat.dayTime(level()) % 24000L;
+        boolean noche = hora > 13000 && hora < 23000;
+        Vec3 c = Vec3.atBottomCenterOf(hogar);
+        boolean grande = forma() == 2;
+        if (Double.isNaN(vuelta)) {
+            vuelta = lugar * Math.PI * 2 / de;
+        }
+        Vec3 meta;
+        float hacia;
+        if (noche) {
+            double a = lugar * Math.PI * 2 / de;
+            if (grande) {
+                double r = 3.1;
+                meta = new Vec3(c.x + Math.cos(a) * r, 0, c.z + Math.sin(a) * r);
+                meta = new Vec3(meta.x, suelo(meta.x, meta.z), meta.z);
+            } else {
+                double r = de <= 1 ? 0 : 0.75;
+                meta = new Vec3(c.x + Math.cos(a) * r, c.y + 5 / 16.0, c.z + Math.sin(a) * r);
+            }
+            hacia = (float) (Mth.atan2(c.z - meta.z, c.x - meta.x) * 180 / Math.PI) - 90F;
+            anda = false;
+        } else {
+            if (--ratoNido <= 0) {
+                anda = !anda;
+                ratoNido = anda ? 140 + getRandom().nextInt(220) : 50 + getRandom().nextInt(110);
+                if (!anda && getRandom().nextInt(3) > 0) {
+                    playAction(getRandom().nextInt(4) == 0 ? "bailar" : GESTOS[getRandom().nextInt(GESTOS.length)]);
+                    Espiritus.voz(this, 1F);
+                }
+            }
+            double r = grande ? 4.6 : 2.4 + forma() * 0.4, rapidez = grande ? 0.075 : 0.05;
+            if (anda) {
+                vuelta += rapidez / r;
+            }
+            meta = new Vec3(c.x + Math.cos(vuelta) * r, 0, c.z + Math.sin(vuelta) * r);
+            meta = new Vec3(meta.x, suelo(meta.x, meta.z), meta.z);
+            // caminando miran hacia donde van; parados, al nido
+            hacia = anda ? (float) (vuelta * 180 / Math.PI)
+                    : (float) (Mth.atan2(c.z - getZ(), c.x - getX()) * 180 / Math.PI) - 90F;
+        }
+        Vec3 falta = meta.subtract(position());
+        Vec3 v = falta.scale(0.2);
+        double tope = falta.length() > 3 ? 0.4 : grande ? 0.09 : 0.065;
+        if (v.length() > tope) {
+            v = v.normalize().scale(tope);
+        }
+        setDeltaMovement(falta.length() < 0.01 ? Vec3.ZERO : v);
+        super.aiStep();
+        float giro = Mth.rotLerp(0.15F, getYRot(), hacia);
+        setYRot(giro);
+        setYHeadRot(giro);
+        setYBodyRot(giro);
+        setXRot(0);
+        if (noche != dormido) {
+            dormido = noche;
+            if (noche) {
+                playAction("dormir", 1000000);
+            } else {
+                playAction("estirar");
+            }
+        }
+    }
+
+    /** La altura del suelo en ese lugar (cerca de la altura del nido): para que caminen pisando, no flotando. */
+    private double suelo(double x, double z) {
+        int bx = Mth.floor(x), bz = Mth.floor(z), y0 = hogar.getY();
+        for (int dy = 1; dy >= -3; dy--) {
+            net.minecraft.core.BlockPos q = new net.minecraft.core.BlockPos(bx, y0 + dy, bz);
+            var forma = level().getBlockState(q).getCollisionShape(level(), q);
+            if (!forma.isEmpty()) {
+                return q.getY() + forma.max(net.minecraft.core.Direction.Axis.Y);
+            }
+        }
+        return y0;
+    }
+
     /** Vuela hacia su lugar: junto al hombro derecho de su dueño, un poco atrás. Si quedó muy lejos, llega de un salto. */
     private void seguir(ServerPlayer d) {
-        this.noPhysics = true;
+        this.noPhysics = !isVehicle(); // con un amigo encima no atraviesa paredes (se ahogaría dentro)
         if (pausa > 0) {
             pausa--;
         }
@@ -610,17 +741,40 @@ public class Espiritin extends CoreMob {
         return mayor() && evoEn < 0 && nacerEn < 0 && hogar == null && !showcasing();
     }
 
+    /** Lo maneja su dueño (si va montado); un amigo solo va de pasajero. */
     @Override
     public net.minecraft.world.entity.LivingEntity getControllingPassenger() {
-        return getFirstPassenger() instanceof Player p ? p : super.getControllingPassenger();
+        for (Entity e : getPassengers()) {
+            if (e instanceof Player p && p.getUUID().equals(dueno)) {
+                return p;
+            }
+        }
+        return null;
+    }
+
+    /** Caben dos: su dueño adelante y un amigo atrás (cada uno con su montura). */
+    @Override
+    protected boolean canAddPassenger(Entity quien) {
+        return getPassengers().size() < 2;
+    }
+
+    /** ¿Ya lleva a alguien que no es su dueño (en el asiento de atrás)? */
+    public boolean llevaAmigo() {
+        for (Entity e : getPassengers()) {
+            if (!e.getUUID().equals(dueno)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
     protected void positionRider(Entity jinete, Entity.MoveFunction mover) {
-        // sentado en su lomo, justo detrás del cuello
+        // su dueño, en su montura justo detrás del cuello; un amigo, en la de atrás
         float yaw = getYRot() * Mth.DEG_TO_RAD;
-        double adelante = 0.25;
-        mover.accept(jinete, getX() - Mth.sin(yaw) * adelante, getY() + ASIENTO - 0.35, getZ() + Mth.cos(yaw) * adelante);
+        boolean atras = !jinete.getUUID().equals(dueno);
+        double adelante = atras ? -0.45 : 0.25, alto = atras ? -0.05 : 0;
+        mover.accept(jinete, getX() - Mth.sin(yaw) * adelante, getY() + ASIENTO - 0.35 + alto, getZ() + Mth.cos(yaw) * adelante);
     }
 
     @Override
@@ -679,8 +833,27 @@ public class Espiritin extends CoreMob {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (hand == InteractionHand.MAIN_HAND && player instanceof ServerPlayer p && !showcasing()) {
-            if (p.getUUID().equals(dueno) && montable() && !p.isShiftKeyDown() && p.getMainHandItem().isEmpty() && !isVehicle() && !p.isPassenger()) {
-                // de adulto, con la mano vacía (sin agacharte): te subes a su lomo
+            boolean mio = p.getUUID().equals(dueno);
+            if (montable() && !p.isShiftKeyDown() && p.getMainHandItem().isEmpty() && !p.isPassenger() && !mio) {
+                // un amigo: se sube atrás si tiene la segunda montura y está libre
+                if (!montura(1) || llevaAmigo()) {
+                    Plat.msg(p, Component.translatable("spiritlings.montar.amigo"), true);
+                    playAction("saludar");
+                    return Plat.ok(false);
+                }
+                p.startRiding(this);
+                Combate.sonido(level(), position(), "minecraft:entity.horse.saddle", 0.8F, 1.2F);
+                Espiritus.voz(this, 1F);
+                return Plat.ok(false);
+            }
+            if (mio && montable() && !p.isShiftKeyDown() && p.getMainHandItem().isEmpty() && !p.isPassenger()) {
+                // de adulto, con la mano vacía (sin agacharte): te subes a su lomo... si ya tiene su montura
+                if (!montura(0)) {
+                    Plat.msg(p, Component.translatable("spiritlings.montar.falta").withStyle(net.minecraft.ChatFormatting.GOLD), true);
+                    playAction("curioso");
+                    Espiritus.voz(this, 1.1F);
+                    return Plat.ok(false);
+                }
                 alHombro();
                 p.startRiding(this);
                 Combate.sonido(level(), position(), "minecraft:entity.ender_dragon.flap", 0.8F, 1.3F);
@@ -707,6 +880,12 @@ public class Espiritin extends CoreMob {
         if (hogar != null) {
             // uno que descansa en el farol: ahora me acompaña él
             Espiritus.elegir(p, elemento());
+            return;
+        }
+        if (mayor() && enMano.isEmpty() && lleva.isEmpty() && evoEn < 0 && nacerEn < 0 && !hasPassenger(p)) {
+            // de adulto, agachado y con la mano vacía: la ventana de sus monturas
+            playAction("happy");
+            MonturaMenu.abrir(p, this);
             return;
         }
         if (enMano.getItem() == ModRegistry.GOLOSINA.get()) {
@@ -814,6 +993,18 @@ public class Espiritin extends CoreMob {
         int cuello = h.geo().bone("cuello");
         if (cuello >= 0) {
             pose.hide(cuello, primeraPersona.test(this));
+        }
+        // sus monturas (solo las que lleva); con alguna puesta, las púas del lomo se esconden debajo
+        int m = monturas();
+        int b1 = h.geo().bone("montura"), b2 = h.geo().bone("montura2"), lomo = h.geo().bone("lomo_cuerpo");
+        if (b1 >= 0) {
+            pose.hide(b1, (m & 1) == 0);
+        }
+        if (b2 >= 0) {
+            pose.hide(b2, (m & 2) == 0);
+        }
+        if (lomo >= 0 && b1 >= 0) {
+            pose.hide(lomo, m != 0);
         }
     }
 

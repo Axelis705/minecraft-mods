@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " F ",
+  "WBW",
+  "HHH"
+ ],
+ "key": {
+  "F": {
+   "item": "spiritlings:farol"
+  },
+  "W": {
+   "tag": "minecraft:wool"
+  },
+  "B": {
+   "tag": "minecraft:beds"
+  },
+  "H": {
+   "item": "minecraft:hay_block"
+  }
+ },
+ "result": {
+  "item": "spiritlings:nido",
+  "count": 1
+ }
+}

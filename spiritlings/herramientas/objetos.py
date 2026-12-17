@@ -52,6 +52,29 @@ PALETA_GOLOSINA = {"a": (150, 60, 110), "b": (240, 130, 180), "c": (255, 200, 22
                    "w": (255, 255, 255)}
 
 
+# la montura de espíritu: cuero con filo dorado sobre una mantita morada con estrellas, y su estribo
+MONTURA = [
+    "................",
+    "................",
+    "...ab......ga...",
+    "..abba....agga..",
+    "..abbbaaaaabga..",
+    "..abbbbbbbbbba..",
+    ".cccccccccccccc.",
+    ".dddddddddddddd.",
+    ".ddeddddddddedd.",
+    ".dddddfddeddddd.",
+    ".dddddfdddddddd.",
+    "..cccdfcccccccc.",
+    "......f.........",
+    ".....ggg........",
+    ".....g.g........",
+    ".....ggg........",
+]
+PALETA_MONTURA = {"a": (84, 46, 24), "b": (150, 92, 48), "g": (246, 204, 80), "c": (226, 180, 64), "d": (104, 70, 168), "e": (255, 240, 160),
+                  "f": (66, 38, 20)}
+
+
 def pintar(nombre, filas, paleta):
     img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     for y, fila in enumerate(filas):
@@ -151,10 +174,160 @@ def farol():
                    "result": {"item": "spiritlings:farol", "count": 1}}, f, indent=1)
 
 
+def nido():
+    """El nido de espíritus: una cama redonda de mimbre de 3x3 bloques con un cojín de estrellas, dos almohaditas y una gema de cada
+    elemento en la orilla. Es un solo modelo grande (lo dibuja la parte del centro; las otras 8 partes no dibujan nada, solo son
+    sólidas). Texturas, modelos, estados, botín y receta."""
+    import math
+    import random
+    rnd = random.Random(9)
+    T = os.path.join(A, "textures", "block")
+    os.makedirs(T, exist_ok=True)
+    # mimbre: tiras tejidas que se cruzan (arriba/abajo), cálido
+    mimbre = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            celda = (x // 4 + y // 4) % 2
+            dentro = (y % 4) if celda == 0 else (x % 4)
+            v = rnd.randint(-8, 8) + (14 if dentro in (1, 2) else -18)
+            base = (178, 122, 66) if celda == 0 else (160, 106, 54)
+            mimbre.putpixel((x, y), tuple(max(0, min(255, c + v)) for c in base) + (255,))
+    mimbre.save(os.path.join(T, "nido_mimbre.png"))
+    # orilla: un rollo de tela crema con costura dorada
+    orilla = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            v = rnd.randint(-5, 5) - (16 if y in (0, 15) else 0)
+            c = (238 + v, 226 + v, 200 + v)
+            if y in (7, 8) and x % 3 != 2:
+                c = (232, 186, 74)
+            orilla.putpixel((x, y), tuple(max(0, min(255, k)) for k in c) + (255,))
+    orilla.save(os.path.join(T, "nido_orilla.png"))
+    # cojín: terciopelo azul-morado con estrellitas doradas y un poco de brillo
+    cojin = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            v = rnd.randint(-6, 6) + int(10 * math.sin((x + y) * 0.6))
+            cojin.putpixel((x, y), (max(0, 84 + v), max(0, 70 + v), min(255, 150 + v), 255))
+    for x, y in ((3, 3), (11, 2), (7, 8), (13, 11), (2, 12), (9, 14)):
+        cojin.putpixel((x, y), (255, 236, 150, 255))
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            if 0 <= x + dx < 16 and 0 <= y + dy < 16:
+                cojin.putpixel((x + dx, y + dy), (214, 176, 90, 255))
+    cojin.save(os.path.join(T, "nido_cojin.png"))
+    # almohada: crema suave con orilla
+    almohada = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
+            v = rnd.randint(-4, 4) - (20 if x in (0, 15) or y in (0, 15) else 0)
+            almohada.putpixel((x, y), (max(0, 246 + v), max(0, 238 + v), max(0, 246 + v), 255))
+    almohada.save(os.path.join(T, "nido_almohada.png"))
+    # gemas: una casilla de 4x4 por elemento (fuego, agua, tierra, aire, luz, sombra), con su brillo
+    gemas = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    colores = [(255, 120, 40), (60, 160, 255), (110, 200, 80), (225, 245, 255), (255, 226, 90), (150, 80, 220)]
+    for i, (r, g, b) in enumerate(colores):
+        x0, y0 = (i % 4) * 4, (i // 4) * 4
+        for y in range(4):
+            for x in range(4):
+                k = 1.25 if (x, y) in ((1, 1), (1, 0), (0, 1)) else (0.75 if x == 3 or y == 3 else 1.0)
+                gemas.putpixel((x0 + x, y0 + y), (min(255, int(r * k + (40 if k > 1 else 0))), min(255, int(g * k + (40 if k > 1 else 0))),
+                                                  min(255, int(b * k + (40 if k > 1 else 0))), 255))
+    gemas.save(os.path.join(T, "nido_gemas.png"))
+
+    def caja(desde, hasta, tex, giro=None, uv=None):
+        caras = {}
+        for c in ("north", "south", "east", "west", "up", "down"):
+            caras[c] = {"texture": tex}
+            if uv:
+                caras[c]["uv"] = uv
+        e = {"from": [round(v, 3) for v in desde], "to": [round(v, 3) for v in hasta], "faces": caras}
+        if giro:
+            e["rotation"] = giro
+        return e
+
+    els = []
+    C = 8.0
+    # la orilla: un octágono de 8 tramos de mimbre (radio de 15 a 21), con su rollo de tela encima
+    for i in range(8):
+        a = i * math.pi / 4
+        cx, cz = C + 18 * math.cos(a), C + 18 * math.sin(a)
+        largo = 17.6
+        if i % 2 == 0:  # tramos derechos (este, sur, oeste, norte)
+            if i in (0, 4):
+                els.append(caja([cx - 3, 0, cz - largo / 2], [cx + 3, 8, cz + largo / 2], "#mimbre"))
+                els.append(caja([cx - 2, 8, cz - largo / 2], [cx + 2, 10, cz + largo / 2], "#orilla"))
+            else:
+                els.append(caja([cx - largo / 2, 0, cz - 3], [cx + largo / 2, 8, cz + 3], "#mimbre"))
+                els.append(caja([cx - largo / 2, 8, cz - 2], [cx + largo / 2, 10, cz + 2], "#orilla"))
+        else:  # tramos en diagonal: una caja a lo largo de x girada 45 grados (+45 la deja hacia (1,-1), -45 hacia (1,1))
+            ang = 45 if (math.cos(a) > 0) == (math.sin(a) > 0) else -45
+            g = {"angle": ang, "axis": "y", "origin": [round(cx, 3), 4, round(cz, 3)]}
+            els.append(caja([cx - largo / 2, 0, cz - 3], [cx + largo / 2, 8, cz + 3], "#mimbre", g))
+            els.append(caja([cx - largo / 2, 8, cz - 2], [cx + largo / 2, 10, cz + 2], "#orilla", dict(g, origin=[round(cx, 3), 9, round(cz, 3)])))
+    # el cojín: un cuadrado y otro girado 45 grados (juntos llenan el redondo hasta la orilla)
+    els.append(caja([C - 11, 0, C - 11], [C + 11, 4, C + 11], "#cojin"))
+    els.append(caja([C - 14, 0.01, C - 14], [C + 14, 3.99, C + 14], "#cojin", {"angle": 45, "axis": "y", "origin": [C, 2, C]}))
+    # en medio, una hondonada más clarita para acurrucarse (un poco más alta, como un colchón)
+    els.append(caja([C - 6, 4, C - 6], [C + 6, 5, C + 6], "#cojin"))
+    # dos almohaditas al fondo (norte)
+    els.append(caja([C - 9, 4, C - 13], [C - 1.5, 7, C - 8], "#almohada", {"angle": 22.5, "axis": "y", "origin": [C - 5, 5, C - 10]}))
+    els.append(caja([C + 1.5, 4, C - 13], [C + 9, 7, C - 8], "#almohada", {"angle": -22.5, "axis": "y", "origin": [C + 5, 5, C - 10]}))
+    # una gema de cada elemento sobre la orilla (cada una, dos cubos: uno derecho y otro girado; se ven talladas)
+    for i in range(6):
+        a = -math.pi / 2 + (i + 0.5) * math.pi * 2 / 6
+        gx, gz = C + 18 * math.cos(a), C + 18 * math.sin(a)
+        uv = [(i % 4) * 4, (i // 4) * 4, (i % 4) * 4 + 4, (i // 4) * 4 + 4]
+        els.append(caja([gx - 1.5, 10, gz - 1.5], [gx + 1.5, 14, gz + 1.5], "#gemas", None, uv))
+        els.append(caja([gx - 1.5, 10.5, gz - 1.5], [gx + 1.5, 13.5, gz + 1.5], "#gemas", {"angle": 45, "axis": "y", "origin": [round(gx, 3), 12, round(gz, 3)]}, uv))
+    for e in els:
+        for k in ("from", "to"):
+            assert all(-16 <= v <= 32 for v in e[k]), e
+    tex = {"mimbre": "spiritlings:block/nido_mimbre", "orilla": "spiritlings:block/nido_orilla", "cojin": "spiritlings:block/nido_cojin",
+           "almohada": "spiritlings:block/nido_almohada", "gemas": "spiritlings:block/nido_gemas", "particle": "spiritlings:block/nido_mimbre"}
+    M = os.path.join(A, "models", "block")
+    with open(os.path.join(M, "nido.json"), "w") as f:
+        json.dump({"parent": "minecraft:block/block", "ambientocclusion": False, "textures": tex, "elements": els}, f, indent=1)
+    # las otras 8 partes: nada que dibujar (solo sus partículas)
+    with open(os.path.join(M, "nido_parte.json"), "w") as f:
+        json.dump({"textures": {"particle": "spiritlings:block/nido_mimbre"}, "elements": []}, f, indent=1)
+    # el objeto: el mismo nido, chiquito
+    with open(os.path.join(A, "models", "item", "nido.json"), "w") as f:
+        json.dump({"parent": "spiritlings:block/nido", "display": {
+            "gui": {"rotation": [30, 225, 0], "translation": [0, 1.5, 0], "scale": [0.3, 0.3, 0.3]},
+            "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.15, 0.15, 0.15]},
+            "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [0.3, 0.3, 0.3]},
+            "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.15, 0.15, 0.15]},
+            "firstperson_righthand": {"rotation": [0, 45, 0], "translation": [0, 2, 0], "scale": [0.2, 0.2, 0.2]},
+            "firstperson_lefthand": {"rotation": [0, 225, 0], "translation": [0, 2, 0], "scale": [0.2, 0.2, 0.2]}}}, f, indent=1)
+    with open(os.path.join(A, "blockstates", "nido.json"), "w") as f:
+        json.dump({"variants": {f"parte={i}": {"model": "spiritlings:block/" + ("nido" if i == 4 else "nido_parte")} for i in range(9)}}, f, indent=1)
+    D = os.path.join(A, "..", "..", "data")
+    # solo la parte del centro suelta el nido (romper cualquier otra rompe el centro)
+    with open(os.path.join(D, "spiritlings", "loot_tables", "blocks", "nido.json"), "w") as f:
+        json.dump({"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "spiritlings:nido"}],
+                                                          "conditions": [{"condition": "minecraft:survives_explosion"},
+                                                                         {"condition": "minecraft:block_state_property", "block": "spiritlings:nido",
+                                                                          "properties": {"parte": "4"}}]}]}, f, indent=1)
+    os.makedirs(os.path.join(D, "minecraft", "tags", "blocks", "mineable"), exist_ok=True)
+    with open(os.path.join(D, "minecraft", "tags", "blocks", "mineable", "axe.json"), "w") as f:
+        json.dump({"replace": False, "values": ["spiritlings:nido"]}, f, indent=1)
+    with open(os.path.join(D, "spiritlings", "recipes", "nido.json"), "w") as f:
+        json.dump({"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" F ", "WBW", "HHH"],
+                   "key": {"F": {"item": "spiritlings:farol"}, "W": {"tag": "minecraft:wool"}, "B": {"tag": "minecraft:beds"},
+                           "H": {"item": "minecraft:hay_block"}},
+                   "result": {"item": "spiritlings:nido", "count": 1}}, f, indent=1)
+    with open(os.path.join(D, "spiritlings", "recipes", "montura.json"), "w") as f:
+        json.dump({"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" G ", "LLL", "S S"],
+                   "key": {"G": {"item": "minecraft:gold_ingot"}, "L": {"item": "minecraft:leather"}, "S": {"item": "minecraft:string"}},
+                   "result": {"item": "spiritlings:montura", "count": 1}}, f, indent=1)
+
+
 def main():
     pintar("semilla", SEMILLA, PALETA_SEMILLA)
     pintar("golosina", GOLOSINA, PALETA_GOLOSINA)
+    pintar("montura", MONTURA, PALETA_MONTURA)
     farol()
+    nido()
     print("objetos listos")
 
 
