@@ -273,6 +273,12 @@ def pelea():
             {"particula": "chispa_luz", "color": "#FFFFFF", "color2": c, "tam": 0.1, "vida": 18, "gravedad": 0.03, "forma": "esfera", "radio": 0.3,
              "cuantas": 18, "velocidad": 0.35, "hacia": "afuera"},
         ] + sabor(e, 12, 0.6, 0.2))
+        # estela de sus proyectiles: un núcleo que brilla, un halo y lo suyo, que se queda atrás
+        guardar("estela_" + e, [
+            {"particula": "luz", "color": c2, "color2": c, "tam": 0.55, "tam2": 0.1, "vida": 8, "brillo": 1.1, "forma": "punto", "cuantas": 1, "velocidad": 0},
+            {"particula": "luz", "color": c, "color2": c3, "tam": 0.3, "tam2": 0.05, "vida": 14, "brillo": 0.9, "forma": "esfera", "radio": 0.18, "cuantas": 3,
+             "velocidad": 0.015, "hacia": "azar"},
+        ] + sabor(e, 2, 0.15, 0.03, hacia="azar"))
         # desmayo: estrellitas y su luz que se apaga
         guardar("desmayo_" + e, [
             {"particula": "humo_suave", "color": c, "color2": "#2A2A2A", "tam": 0.6, "tam2": 1.6, "vida": 30, "brillo": 0.4, "forma": "esfera", "radio": 0.4,

@@ -149,6 +149,15 @@ public final class Habilidades {
     /** Le pega (con su estado de elemento); si lo derrota, da experiencia y lazo a su dueño. */
     private static void danar(Espiritin a, LivingEntity t, float dano, ServerPlayer d) {
         boolean vivo = t.isAlive();
+        // su ataque (el de fuego pega más); el de sombra, a veces, un golpe crítico (×1.5) y siempre roba un poco de vida
+        dano *= a.elemento().ataque;
+        if (a.elemento() == Elemento.SOMBRA) {
+            if (a.getRandom().nextFloat() < 0.2F) {
+                dano *= 1.5F;
+                Combate.particulas(a.level(), "crit", t.position().add(0, t.getBbHeight() * 0.7, 0), 12, 0.3, 0.3, 0.3, 0.3);
+            }
+            a.heal(dano * 0.08F);
+        }
         Plat.sinInvulnerable(t);
         Combate.danar(t, fuente(a), dano);
         if (vivo && !t.isAlive() && t != a.objetivo()) {
@@ -230,7 +239,7 @@ public final class Habilidades {
         Efectos.lanzar(l, M + ":soltar_" + e.id, desde);
         habilidades++;
         if (k == 1) {
-            Proyectil.hacia(l, ORBE[e.ordinal()], a, desde, t, 0.9F).con(dano, x -> puedeDanar(a, x, t));
+            seguir(Proyectil.hacia(l, ORBE[e.ordinal()], a, desde, t, 0.9F).con(dano * e.ataque, x -> puedeDanar(a, x, t)), e, 1F);
             return;
         }
         if (k == 2) {
@@ -290,7 +299,7 @@ public final class Habilidades {
             case FUEGO -> {
                 // meteoro: cae del cielo sobre el blanco y estalla en fuego
                 Vec3 arriba = t.position().add(0, 12, 0);
-                Proyectil.hacia(l, METEORO, a, arriba, t, 0.8F).con(dano, x -> puedeDanar(a, x, t));
+                seguir(Proyectil.hacia(l, METEORO, a, arriba, t, 0.8F).con(dano * e.ataque, x -> puedeDanar(a, x, t)), e, 2.2F);
                 Efectos.lanzar(l, M + ":juicio_aviso", Combate.alSuelo(l, t.position()));
             }
             case AGUA -> {
@@ -388,6 +397,37 @@ public final class Habilidades {
         return l;
     }
 
+    // ------------------------------------------------------------------ los proyectiles en vuelo: su estela y su estallido
+
+    private record Vuelo(Proyectil p, Elemento e, float escala, Vec3[] ultimo) {
+    }
+
+    private static final List<Vuelo> VUELOS = new ArrayList<>();
+
+    /** Lleva la cuenta de un proyectil: mientras vuela deja una estela de su elemento y, al pegar, estalla con lo suyo. */
+    private static void seguir(Proyectil p, Elemento e, float escala) {
+        VUELOS.add(new Vuelo(p, e, escala, new Vec3[]{p.position()}));
+    }
+
+    private static void vuelos() {
+        for (int i = VUELOS.size() - 1; i >= 0; i--) {
+            Vuelo v = VUELOS.get(i);
+            ServerLevel l = (ServerLevel) v.p().level();
+            if (v.p().isRemoved()) {
+                VUELOS.remove(i);
+                Efectos.lanzar(l, M + ":impacto_" + v.e().id, v.ultimo()[0], new Vec3(0, 1, 0), v.escala());
+                if (v.e() == Elemento.FUEGO && v.escala() > 1.5F) {
+                    Efectos.lanzar(l, M + ":meteoro_impacto", Combate.alSuelo(l, v.ultimo()[0]));
+                }
+                continue;
+            }
+            v.ultimo()[0] = v.p().position();
+            if (v.p().tickCount % 2 == 0) {
+                Efectos.lanzar(l, M + ":estela_" + v.e().id, v.p().position(), v.p().getDeltaMovement(), v.escala());
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ lo que pasa un rato después
 
     private record Pendiente(int[] falta, Runnable que) {
@@ -400,6 +440,7 @@ public final class Habilidades {
 
     /** Cada tick del servidor. */
     public static void tick() {
+        vuelos();
         for (int i = PENDIENTES.size() - 1; i >= 0; i--) {
             Pendiente p = PENDIENTES.get(i);
             if (--p.falta()[0] <= 0) {

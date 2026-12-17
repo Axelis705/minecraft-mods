@@ -284,6 +284,17 @@ T = {
     "spiritlings.ataque.sombra.2.desc": ("Le roba vida al blanco y se cura con ella.", "Steals the target's life and heals with it."),
     "spiritlings.ataque.sombra.3": ("Vacío", "Void"),
     "spiritlings.ataque.sombra.3.desc": ("Una implosión que jala, desangra y lo cura.", "An implosion that pulls, bleeds and heals it."),
+    "spiritlings.rotulo.estadisticas": ("ESTADÍSTICAS", "STATS"),
+    "spiritlings.stat.vida": ("Vida", "HP"),
+    "spiritlings.stat.ataque": ("Ataque", "Attack"),
+    "spiritlings.stat.defensa": ("Defensa", "Defense"),
+    "spiritlings.stat.velocidad": ("Velocidad", "Speed"),
+    "spiritlings.rasgo.fuego": ("Pega muy fuerte", "Hits very hard"),
+    "spiritlings.rasgo.agua": ("Se cura sola", "Heals itself"),
+    "spiritlings.rasgo.tierra": ("Aguanta mucho", "Very tough"),
+    "spiritlings.rasgo.aire": ("Muy veloz", "Very fast"),
+    "spiritlings.rasgo.luz": ("Pareja y rápida", "Balanced and quick"),
+    "spiritlings.rasgo.sombra": ("Críticos y roba vida", "Crits and drains life"),
 }
 
 

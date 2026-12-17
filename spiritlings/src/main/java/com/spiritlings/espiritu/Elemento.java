@@ -5,23 +5,39 @@ package com.spiritlings.espiritu;
  * y lo que tarda en volver su truco.
  */
 public enum Elemento {
-    FUEGO("fuego", 0xFF8A3D, 11),
-    AGUA("agua", 0x5FB4FF, 6),
-    TIERRA("tierra", 0x7BD45A, 5),
-    AIRE("aire", 0xC9D6FF, 6),
-    LUZ("luz", 0xFFD94D, 15),
+    //            id        color     luz  vida  ataque defensa velocidad
+    FUEGO("fuego", 0xFF8A3D, 11, 0.90F, 1.30F, 0.90F, 1.05F),
+    AGUA("agua", 0x5FB4FF, 6, 1.10F, 1.00F, 1.05F, 1.00F),
+    TIERRA("tierra", 0x7BD45A, 5, 1.40F, 0.95F, 1.35F, 0.80F),
+    AIRE("aire", 0xC9D6FF, 6, 0.85F, 1.00F, 0.85F, 1.40F),
+    LUZ("luz", 0xFFD94D, 15, 1.00F, 1.10F, 1.00F, 1.15F),
     /** El sexto, secreto: no sale en la ayuda de la semilla; nace sobre lo más oscuro (obsidiana, sculk, arena de almas). */
-    SOMBRA("sombra", 0xA06BFF, 0);
+    SOMBRA("sombra", 0xA06BFF, 0, 0.95F, 1.20F, 0.95F, 1.20F);
 
     public final String id;
     public final int color;
     /** Luz que da el espiritín (de 0 a 15); evolucionado da un poco más. */
     public final int luz;
+    /**
+     * Sus estadísticas, como un Pokémon (1 = normal): vida (cuánta aguanta), ataque (cuánto pega), defensa (cuánto daño le quitan los
+     * golpes: con 1.35 recibe tres cuartos) y velocidad (qué tan rápido vuela y recarga). Tierra aguanta, fuego pega, aire es veloz,
+     * sombra pega y es rápida (y roba vida), luz es pareja y rápida, agua se cura sola.
+     */
+    public final float vida, ataque, defensa, velocidad;
 
-    Elemento(String id, int color, int luz) {
+    Elemento(String id, int color, int luz, float vida, float ataque, float defensa, float velocidad) {
         this.id = id;
         this.color = color;
         this.luz = luz;
+        this.vida = vida;
+        this.ataque = ataque;
+        this.defensa = defensa;
+        this.velocidad = velocidad;
+    }
+
+    /** Clave de texto de su rasgo especial (lo que lo hace distinto). */
+    public String rasgo() {
+        return "spiritlings.rasgo." + id;
     }
 
     /**

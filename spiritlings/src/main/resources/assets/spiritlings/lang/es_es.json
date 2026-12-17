@@ -232,5 +232,16 @@
   "spiritlings.ataque.sombra.2": "Drenar",
   "spiritlings.ataque.sombra.2.desc": "Le roba vida al blanco y se cura con ella.",
   "spiritlings.ataque.sombra.3": "Vacío",
-  "spiritlings.ataque.sombra.3.desc": "Una implosión que jala, desangra y lo cura."
+  "spiritlings.ataque.sombra.3.desc": "Una implosión que jala, desangra y lo cura.",
+  "spiritlings.rotulo.estadisticas": "ESTADÍSTICAS",
+  "spiritlings.stat.vida": "Vida",
+  "spiritlings.stat.ataque": "Ataque",
+  "spiritlings.stat.defensa": "Defensa",
+  "spiritlings.stat.velocidad": "Velocidad",
+  "spiritlings.rasgo.fuego": "Pega muy fuerte",
+  "spiritlings.rasgo.agua": "Se cura sola",
+  "spiritlings.rasgo.tierra": "Aguanta mucho",
+  "spiritlings.rasgo.aire": "Muy veloz",
+  "spiritlings.rasgo.luz": "Pareja y rápida",
+  "spiritlings.rasgo.sombra": "Críticos y roba vida"
 }

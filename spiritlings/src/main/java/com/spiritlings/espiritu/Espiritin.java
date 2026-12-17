@@ -340,6 +340,21 @@ public class Espiritin extends CoreMob {
         } else {
             seguir(d);
         }
+        // si su dueño lleva mucho rato quieto (30 s), el grande y el mediano se echan en el suelo delante de él a esperarlo
+        boolean echarse = !peleando && orden == SIGUE && estado == HOMBRO && esperando && quietud > 600 && forma() >= 1 && evoEn < 0 && nacerEn < 0;
+        if (echarse || orden == QUIETO && quietoT > 200 && !peleando) {
+            double piso = suelo(getX(), getZ(), Mth.floor(getY()));
+            Vec3 v = getDeltaMovement();
+            setDeltaMovement(v.x, (piso - getY()) * 0.15, v.z);
+            if (!echado) {
+                echado = true;
+                playAction("echado", 1000000);
+                Espiritus.voz(this, 0.85F);
+            }
+        } else if (echado) {
+            echado = false;
+            playAction(peleando ? "lanzar" : "estirar");
+        }
         super.aiStep();
         // de frente a donde mira su dueño; si el dueño está quieto (y va al hombro), lo mira a él; peleando, a su blanco
         boolean loMira = estado == HOMBRO && (esperando || frente > 0 || pausa > 0);
@@ -366,6 +381,10 @@ public class Espiritin extends CoreMob {
         }
         if (mimo > 0) {
             mimo--;
+        }
+        if (objetivo == null && vida % 60 == 0 && getHealth() < getMaxHealth()) {
+            // fuera de pelea se va curando solo (el de agua, el triple)
+            heal(getMaxHealth() * (elemento() == Elemento.AGUA ? 0.03F : 0.01F));
         }
         if (vida % 20 == 0 && hasCustomName()) {
             // si le pusieron nombre con una etiqueta, se guarda con su dueño
@@ -442,13 +461,18 @@ public class Espiritin extends CoreMob {
 
     // ================================================================ quién es, sus órdenes, su vida y sus peleas
 
+    /** (Cliente) Cuánto se inclina (de lado) y cabecea al volar montado, suavizado. */
+    private float inclina, cabecea;
+    private long poseTick = -1;
+
     /** Su id entre los espiritines de su dueño ("fuego", "fuego2"...). */
     private String ident;
     /** Las órdenes de la flauta: seguirte, quedarse quieto donde está o pasear por ahí. */
     public static final int SIGUE = 0, QUIETO = 1, PASEAR = 2;
     /** Su actitud: pacífico (nunca pelea solo), defensivo (te defiende y pelea contigo) o agresivo (ataca a los monstruos que vea). */
     public static final int PACIFICO = 0, DEFENSIVO = 1, AGRESIVO = 2;
-    private int orden = SIGUE, actitud = DEFENSIVO;
+    private int orden = SIGUE, actitud = DEFENSIVO, quietoT;
+    private boolean echado;
     private Vec3 ancla, paseoMeta;
     private Float paseoMira;
     private int paseoRato;
@@ -489,6 +513,7 @@ public class Espiritin extends CoreMob {
     /** (Servidor) Sus órdenes guardadas: qué hace y dónde (para quieto y pasear). */
     public void ordenes(int orden, int actitud, Vec3 ancla) {
         this.orden = orden;
+        this.quietoT = 0;
         this.actitud = actitud;
         this.ancla = ancla;
         if (orden == SIGUE) {
@@ -524,7 +549,7 @@ public class Espiritin extends CoreMob {
         if (dueno != null && level().getPlayerByUUID(dueno) instanceof ServerPlayer d) {
             nivel = Espiritus.nivel(d, ident());
         }
-        float max = Espiritus.vidaMax(forma(), nivel);
+        float max = Espiritus.vidaMax(elemento(), forma(), nivel);
         var a = getAttribute(Attributes.MAX_HEALTH);
         if (a != null) {
             a.setBaseValue(max);
@@ -558,6 +583,8 @@ public class Espiritin extends CoreMob {
         if (src.is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL)) {
             return cuanto;
         }
+        // su defensa (la de tierra recibe tres cuartos del golpe; la de aire, un poco más)
+        cuanto /= elemento().defensa;
         return Math.min(cuanto, Math.max(0F, getHealth() - 0.5F));
     }
 
@@ -762,7 +789,7 @@ public class Espiritin extends CoreMob {
                     Habilidades.habilidad(this, t, cargaK, nivel, d);
                     ultimoGolpe = tickCount;
                 }
-                recarga[cargaK] = Habilidades.recarga(cargaK, forma());
+                recarga[cargaK] = Math.round(Habilidades.recarga(cargaK, forma()) / elemento().velocidad);
                 cargando = -1;
             }
             return true;
@@ -796,7 +823,7 @@ public class Espiritin extends CoreMob {
             meta = new Vec3(t.getX() + Math.cos(a) * r, t.getY() + t.getBbHeight() * 0.6 + 0.4, t.getZ() + Math.sin(a) * r);
         }
         Vec3 falta = meta.subtract(position());
-        double vel = (0.32 + forma() * 0.06) * (estado == CABEZA ? 0 : 1);
+        double vel = (0.32 + forma() * 0.06) * elemento().velocidad * (estado == CABEZA ? 0 : 1);
         Vec3 v = falta.length() > vel ? falta.normalize().scale(vel) : falta;
         setDeltaMovement(getDeltaMovement().scale(0.4).add(v.scale(0.6)));
         this.noPhysics = true;
@@ -806,7 +833,7 @@ public class Espiritin extends CoreMob {
         }
         if (recarga[0] <= 0 && !creeper && dist <= alcance + 1.0 && veo) {
             Habilidades.basico(this, t, nivel, d);
-            recarga[0] = Habilidades.recarga(0, forma());
+            recarga[0] = Math.round(Habilidades.recarga(0, forma()) / elemento().velocidad);
             ultimoGolpe = tickCount;
         }
         return true;
@@ -844,6 +871,7 @@ public class Espiritin extends CoreMob {
             }
             meta = paseoMeta;
         } else {
+            quietoT++;
             meta = ancla.add(0, 0.2 + Math.sin(tickCount * 0.05) * 0.1, 0);
             if (tickCount % 80 == 0) {
                 paseoMira = getYRot() + (getRandom().nextFloat() - 0.5F) * 120F;
@@ -892,9 +920,16 @@ public class Espiritin extends CoreMob {
             if (--ratoNido <= 0) {
                 anda = !anda;
                 ratoNido = anda ? 100 + getRandom().nextInt(160) : 60 + getRandom().nextInt(120);
-                if (!anda && getRandom().nextInt(3) > 0) {
-                    playAction(getRandom().nextInt(4) == 0 ? "bailar" : GESTOS[getRandom().nextInt(GESTOS.length)]);
-                    Espiritus.voz(this, 1F);
+                if (!anda) {
+                    int que = getRandom().nextInt(10);
+                    if (que < 4) {
+                        // se echa un rato a descansar junto a su cama (se queda así toda la pausa, moviendo la cola)
+                        ratoNido += 100;
+                        playAction("echado", ratoNido);
+                    } else if (que < 8) {
+                        playAction(que == 4 ? "bailar" : GESTOS[getRandom().nextInt(GESTOS.length)]);
+                        Espiritus.voz(this, 1F);
+                    }
                 }
             }
             double r = grande ? 3.4 : 1.5 + forma() * 0.4, rapidez = grande ? 0.07 : 0.045;
@@ -1432,7 +1467,8 @@ public class Espiritin extends CoreMob {
         if (isVehicle()) {
             // montado: vuela batiendo las alas, o planea si va despacio
             float rapidez = (float) position().subtract(xo, yo, zo).length() * 20F;
-            h.animator().play("base", h.clip(rapidez > 4F ? "volar" : "planear"), 0.35F, rapidez > 14F ? 1.35F : 1F, false);
+            boolean sube = getY() - yo > 0.12;
+            h.animator().play("base", h.clip(rapidez > 4F || sube ? "volar" : "planear"), 0.35F, sube ? 1.6F : rapidez > 14F ? 1.35F : 1F, false);
             return;
         }
         axMove(h, 0.6F, 99F, 2.5F, 4.0F);
@@ -1444,6 +1480,30 @@ public class Espiritin extends CoreMob {
         int cuello = h.geo().bone("cuello");
         if (cuello >= 0) {
             pose.hide(cuello, primeraPersona.test(this));
+        }
+        if (mayor()) {
+            // el adulto: alas más grandes, cola más larga, cuello un poco más alto (se ve imponente)
+            for (String a : new String[]{"ala_r", "ala_l", "vuelo_r", "vuelo_l"}) {
+                pose.mulScale(h.geo().bone(a), 1.32F, 1.32F, 1.32F);
+            }
+            pose.mulScale(h.geo().bone("cola"), 1.08F, 1.08F, 1.18F);
+            pose.mulScale(h.geo().bone("cresta"), 1.15F, 1.25F, 1.15F);
+        }
+        if (isVehicle()) {
+            // montado: se inclina hacia donde gira o se ladea, levanta o baja la cabeza al subir o bajar
+            float giro = Mth.wrapDegrees(getYRot() - yRotO);
+            Vec3 vel = position().subtract(xo, yo, zo);
+            float yaw = getYRot() * Mth.DEG_TO_RAD;
+            double lado = vel.x * -Mth.cos(yaw) + vel.z * -Mth.sin(yaw);
+            float meta = Mth.clamp(giro * 2.4F + (float) lado * 45F, -38F, 38F);
+            float metaP = Mth.clamp((float) -vel.y * 55F, -28F, 28F);
+            long ahora = tickCount;
+            if (ahora != poseTick) {
+                poseTick = ahora;
+                inclina += (meta - inclina) * 0.25F;
+                cabecea += (metaP - cabecea) * 0.25F;
+            }
+            pose.addRot(h.geo().bone("flota"), cabecea * Mth.DEG_TO_RAD, 0, -inclina * Mth.DEG_TO_RAD);
         }
         // sus monturas (solo las que lleva); con alguna puesta, las púas del lomo se esconden debajo
         int m = monturas();

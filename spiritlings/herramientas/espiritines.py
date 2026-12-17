@@ -1485,6 +1485,38 @@ def animaciones():
         return d
     an.append(anim("colita", 1.6, colita, paso=0.04))
 
+    # ---- echado (6 s, en bucle): se acuesta en el suelo con las patas recogidas y la cabeza sobre ellas; respira despacio, la cola
+    #      se mece y de vez en cuando da un coletazo; parpadea, mueve una oreja y a veces levanta la cabeza a mirar
+    def echado(t):
+        b = sn(t, 3.0)
+        d = {}
+        mira = golpe(t, 3.6, 4.8)
+        pon(d, "flota", "pos", [0, -2.6 + 0.12 * b, 0])
+        pon(d, "cuerpo", "rot", [4, 0, 0])
+        pon(d, "cuerpo", "scale", [1.02 + 0.02 * b, 0.97 - 0.03 * b, 1.02 + 0.02 * b])
+        for lado, s_ in (("r", 1), ("l", -1)):
+            pon(d, f"brazo_{lado}", "rot", [-70, 0, 6 * s_])
+            pon(d, f"pie_{lado}", "rot", [-80, 0, 10 * s_])
+            pon(d, f"ala_{lado}", "rot", [0, 55 * s_, 6 * s_])
+            pon(d, f"ala2_{lado}", "rot", [0, 25 * s_, 0])
+            pon(d, f"vuelo_{lado}", "rot", [0, 50 * s_, (-26 + 2 * b) * s_])
+            pon(d, f"vuelo2_{lado}", "rot", [0, 35 * s_, 0])
+        pon(d, "cuello", "rot", [22 - 26 * mira, 0, 0])
+        pon(d, "cabeza", "rot", [16 - 22 * mira + 1.5 * b, 20 * mira * sn(t, 1.2), 4])
+        ojos = 1 - 0.88 * golpe(t, 1.5, 1.68) - 0.88 * golpe(t, 5.1, 5.28)
+        pon(d, "ojo_r", "scale", [1, ojos, 1])
+        pon(d, "ojo_l", "scale", [1, ojos, 1])
+        pon(d, "oreja_r", "rot", [0, 0, 10 - 18 * golpe(t, 2.4, 2.7)])
+        pon(d, "oreja_l", "rot", [0, 0, -10])
+        coletazo = golpe(t, 4.9, 5.4)
+        pon(d, "cola", "rot", [6, 26 + 12 * sn(t, 3.0) - 40 * coletazo, 0])
+        pon(d, "cola2", "rot", [0, 22 + 14 * sn(t, 3.0, -0.2) - 35 * coletazo, 0])
+        pon(d, "punta", "rot", [0, 18 + 20 * sn(t, 3.0, -0.4) - 30 * coletazo, 0])
+        pon(d, "mandibula", "rot", [2 + 2 * b + 14 * golpe(t, 0.4, 0.9), 0, 0])
+        pon(d, "halo", "rot", [0, 60 * t, 0])
+        return d
+    an.append(anim("echado", 6.0, echado, True, paso=0.05))
+
     # ---- ataque (0.55 s): se encoge hacia atrás, se lanza hacia adelante con la boca abierta y las garras, y regresa
     def ataque(t):
         d = vivo(t, T=0.55, alas=1.8, veces=())

@@ -232,5 +232,16 @@
   "spiritlings.ataque.sombra.2": "Drain",
   "spiritlings.ataque.sombra.2.desc": "Steals the target's life and heals with it.",
   "spiritlings.ataque.sombra.3": "Void",
-  "spiritlings.ataque.sombra.3.desc": "An implosion that pulls, bleeds and heals it."
+  "spiritlings.ataque.sombra.3.desc": "An implosion that pulls, bleeds and heals it.",
+  "spiritlings.rotulo.estadisticas": "STATS",
+  "spiritlings.stat.vida": "HP",
+  "spiritlings.stat.ataque": "Attack",
+  "spiritlings.stat.defensa": "Defense",
+  "spiritlings.stat.velocidad": "Speed",
+  "spiritlings.rasgo.fuego": "Hits very hard",
+  "spiritlings.rasgo.agua": "Heals itself",
+  "spiritlings.rasgo.tierra": "Very tough",
+  "spiritlings.rasgo.aire": "Very fast",
+  "spiritlings.rasgo.luz": "Balanced and quick",
+  "spiritlings.rasgo.sombra": "Crits and drains life"
 }

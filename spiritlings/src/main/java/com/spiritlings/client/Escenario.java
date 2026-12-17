@@ -877,6 +877,11 @@ final class Escenario {
                 Espiritin e = Espiritus.afuera(yo());
                 t.check(e != null && Math.abs(e.getX() * 10 - antes[2]) < 20 && Math.abs(e.getZ() * 10 - antes[3]) < 20, "me alejo y se queda donde le dije");
             });
+            t.photo("82b_echado", 9000, () -> {
+                t.cmd("tp @p 0.5 -58.5 13.5 180 25");
+                camara(CameraType.FIRST_PERSON);
+            });
+            t.add("vuelvo", 600, () -> t.cmd("tp @p 0.5 -60 22.5 180 -10"));
             t.add("pasear (flauta)", 4000, () -> usar());
             t.add("paseando", 300, () -> {
                 Espiritin e = Espiritus.afuera(yo());

@@ -895,6 +895,18 @@ public final class Espiritus {
         return 16F + nivel * 1.5F + forma * 14F;
     }
 
+    /** Su vida máxima con su elemento (tierra aguanta más, aire menos...). */
+    public static float vidaMax(Elemento e, int forma, int nivel) {
+        return Math.round(vidaMax(forma, nivel) * e.vida * 2F) / 2F;
+    }
+
+    /** Sus números (para su ventana): vida, ataque, defensa y velocidad, que crecen con su nivel y su forma. */
+    public static int[] estadisticas(Elemento e, int forma, int nivel) {
+        float base = 1F + nivel * 0.06F + forma * 0.25F;
+        return new int[]{Math.round(vidaMax(e, forma, nivel)), Math.round(30 * base * e.ataque), Math.round(30 * base * e.defensa),
+                Math.round(30 * base * e.velocidad)};
+    }
+
     /** ¿Está desmayado ahora (y todavía no se recupera)? */
     public static boolean desmayado(ServerPlayer p, String id) {
         return id != null && Nbt.l(datos(p), id + ".desmayo") > p.level().getGameTime();

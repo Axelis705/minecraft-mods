@@ -27,7 +27,7 @@ public class EspirituScreen extends UiScreen {
     private String visto;
 
     public EspirituScreen() {
-        super(Component.translatable("spiritlings.titulo"), 300, 214, Theme.AXELIS);
+        super(Component.translatable("spiritlings.titulo"), 300, 252, Theme.AXELIS);
         visto = Nbt.s(datos(), "activo");
         List<String> l = Espiritus.lista(datos());
         if (!l.contains(visto)) {
@@ -183,6 +183,22 @@ public class EspirituScreen extends UiScreen {
                 + (Nbt.has(t, id + ".cama.x") ? " · " + Component.translatable("spiritlings.con_cama").getString() : "");
         Axelis.texto(g, estado, x, y + 30, caido > 0 ? 0xFFE0453A : Axelis.TENUE);
         y += 41;
+        // ------------------------------------------------------------ sus estadísticas (como un Pokémon)
+        int[] st = Espiritus.estadisticas(e, forma, nivel);
+        int[] maximo = {150, 110, 110, 110};
+        int[] colores = {0xFF5BD45B, 0xFFE0453A, 0xFF5FA8FF, 0xFFFFD24D};
+        String[] nombres = {"vida", "ataque", "defensa", "velocidad"};
+        Axelis.etiqueta(g, Component.translatable("spiritlings.rotulo.estadisticas").getString(), x, y, Axelis.GRIS);
+        Axelis.textoDer(g, Component.translatable(e.rasgo()).getString(), x + w, y, Axelis.TENUE);
+        y += 11;
+        for (int k = 0; k < 4; k++) {
+            Axelis.texto(g, Component.translatable("spiritlings.stat." + nombres[k]).getString(), x, y, Axelis.BLANCO);
+            int bx = x + 52, bw = w - 52 - 22;
+            Axelis.barra(g, bx, y + 3, bw, 3, Math.min(1F, st[k] / (float) maximo[k]), colores[k]);
+            Axelis.textoDer(g, String.valueOf(st[k]), x + w, y, Axelis.GRIS);
+            y += 9;
+        }
+        y += 4;
         int sabe = com.spiritlings.espiritu.Habilidades.sabe(nivel);
         String ataques = Component.translatable("spiritlings.ataque.basico", Component.translatable(com.spiritlings.espiritu.Habilidades.clave(e, 0))).getString()
                 + "  " + Component.translatable("spiritlings.ataque.habilidad", Component.translatable(com.spiritlings.espiritu.Habilidades.clave(e, sabe))).getString();
