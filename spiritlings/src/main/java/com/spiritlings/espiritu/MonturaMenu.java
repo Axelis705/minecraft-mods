@@ -45,19 +45,28 @@ public final class MonturaMenu extends HopperMenu {
 
     /** (Servidor) Abre la ventana de las monturas de ese espiritín. */
     public static void abrir(ServerPlayer p, Espiritin ent) {
-        SimpleContainer c = new SimpleContainer(5);
+        Runnable[] alCambiar = {null};
+        SimpleContainer c = new SimpleContainer(5) {
+            @Override
+            public void setChanged() {
+                super.setChanged();
+                if (alCambiar[0] != null) {
+                    alCambiar[0].run();
+                }
+            }
+        };
         ItemStack[] m = Espiritus.monturas(p, ent.elemento());
-        c.setItem(0, letrero(Items.LIGHT_BLUE_STAINED_GLASS_PANE, "spiritlings.monturas.jinete"));
+        c.setItem(0, letrero(Items.PAPER, "spiritlings.monturas.jinete"));
         c.setItem(TU, m[0]);
-        c.setItem(2, letrero(Items.PURPLE_STAINED_GLASS_PANE, "spiritlings.monturas.medio"));
+        c.setItem(2, letrero(Items.AMETHYST_SHARD, "spiritlings.monturas.medio"));
         c.setItem(AMIGO, m[1]);
-        c.setItem(4, letrero(Items.LIGHT_BLUE_STAINED_GLASS_PANE, "spiritlings.monturas.amigo"));
-        c.addListener(x -> {
+        c.setItem(4, letrero(Items.PAPER, "spiritlings.monturas.amigo"));
+        alCambiar[0] = () -> {
             // cada vez que cambia algo, se guarda y se le pone (o se le quita) al espiritín
             if (!ent.isRemoved()) {
                 Espiritus.monturas(p, ent, c.getItem(TU), c.getItem(AMIGO));
             }
-        });
+        };
         p.openMenu(new SimpleMenuProvider((id, inv, q) -> new MonturaMenu(id, inv, c, ent),
                 Component.translatable("spiritlings.monturas", ent.getName())));
     }

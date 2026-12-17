@@ -116,6 +116,19 @@ final class Escenario {
         return servidor == null || servidor.getPlayerList().getPlayers().isEmpty() ? null : servidor.getPlayerList().getPlayers().get(0);
     }
 
+    /** Miro a mi compañero (a la mitad de su cuerpo). */
+    private static void mirarAlCompa() {
+        var p = Minecraft.getInstance().player;
+        Espiritin e = Espiritus.afuera(yo());
+        if (p == null || e == null) {
+            return;
+        }
+        net.minecraft.world.phys.Vec3 d = e.position().add(0, e.getBbHeight() * 0.7, 0).subtract(p.getEyePosition());
+        float giro = (float) (Math.atan2(d.z, d.x) * 180 / Math.PI) - 90F;
+        float cabeceo = (float) -(Math.atan2(d.y, Math.sqrt(d.x * d.x + d.z * d.z)) * 180 / Math.PI);
+        mirar(giro, cabeceo);
+    }
+
     /** Hacia dónde miro (giro y cabeceo, en grados). */
     private static void mirar(float giro, float cabeceo) {
         var p = Minecraft.getInstance().player;
@@ -626,10 +639,11 @@ final class Escenario {
             });
             t.add("cerrar la ventana", 600, () -> {
                 Minecraft.getInstance().player.closeContainer();
-                camara(CameraType.THIRD_PERSON_BACK);
-                mirar(200F, 20F);
+                camara(CameraType.FIRST_PERSON);
+                mirarAlCompa();
             });
             t.photo("66c_con_monturas", 1500, () -> {
+                mirarAlCompa();
                 t.check(datos().contains("fuego.montura1") && datos().contains("fuego.montura2"), "las monturas quedan guardadas");
                 t.check(Nbt.b(datos(), "logro.montura"), "se apunta el logro de ponerle montura");
             });
@@ -704,7 +718,7 @@ final class Escenario {
             // un amigo atrás (en la prueba no hay otro jugador: lo hace un aldeano en la segunda montura)
             t.add("un amigo atrás", 1200, () -> {
                 camara(CameraType.THIRD_PERSON_BACK);
-                mirar(150F, 25F);
+                mirar(150F, 35F);
                 t.cmd("execute at @p run summon minecraft:villager ~2 ~ ~2 {NoAI:1b,Tags:[\"amigo\"]}");
                 t.cmd("ride @e[tag=amigo,limit=1] mount @e[type=spiritlings:espiritin,limit=1,sort=nearest]");
             });
@@ -782,9 +796,12 @@ final class Escenario {
                 t.cmd("fill -7 -60 -11 -1 -56 -5 minecraft:air");
                 t.cmd("fill -7 -61 -11 -1 -61 -5 minecraft:grass_block");
                 t.cmd("item replace entity @a weapon.mainhand with spiritlings:nido");
-                t.lookFrom(-3.5, -57.6, -14.5, -3.5, -60, -7.5);
+                t.lookFrom(-3.5, -59.4, -11.6, -3.5, -60.5, -7.5);
             });
-            t.add("poner el nido (clic de verdad)", 1500, () -> clicEn(-4, -61, -8));
+            t.add("poner el nido (clic de verdad)", 1500, () -> {
+                clicEn(-4, -61, -8);
+                t.lookFrom(-3.5, -57.4, -14.5, -3.5, -60, -7.5);
+            });
             t.photo("83_nido_de_dia", 6000, () -> {
                 t.check(nidoEntero(), "el nido ocupa sus 9 lugares (3x3)");
                 t.check(Nbt.i(datos(), "farol.x") == -4 && Nbt.i(datos(), "farol.z") == -8, "el nido es ahora el hogar");

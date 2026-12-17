@@ -87,6 +87,9 @@ public class Espiritin extends CoreMob {
     /** Las monturas que lleva (1 = la de su dueño, 2 = la de un amigo): se ven en su lomo y dicen quién lo puede montar. */
     private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> MONTURAS = net.minecraft.network.syncher.SynchedEntityData.defineId(
             Espiritin.class, net.minecraft.network.syncher.EntityDataSerializers.INT);
+    /** Quién es su dueño (para el juego de cada jugador: quién lo maneja y en qué asiento va cada quien). */
+    private static final net.minecraft.network.syncher.EntityDataAccessor<String> DUENO = net.minecraft.network.syncher.SynchedEntityData.defineId(
+            Espiritin.class, net.minecraft.network.syncher.EntityDataSerializers.STRING);
 
     public Espiritin(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -103,12 +106,14 @@ public class Espiritin extends CoreMob {
     //$$ protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder b) {
     //$$     super.defineSynchedData(b);
     //$$     b.define(MONTURAS, 0);
+    //$$     b.define(DUENO, "");
     //$$ }
     //#else
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(MONTURAS, 0);
+        this.entityData.define(DUENO, "");
     }
     //#endif
 
@@ -126,7 +131,7 @@ public class Espiritin extends CoreMob {
         entityData.set(MONTURAS, m);
         if (!level().isClientSide()) {
             for (Entity e : new java.util.ArrayList<>(getPassengers())) {
-                if (!montura(e.getUUID().equals(dueno) ? 0 : 1)) {
+                if (!montura(esDueno(e) ? 0 : 1)) {
                     e.stopRiding();
                 }
             }
@@ -157,6 +162,12 @@ public class Espiritin extends CoreMob {
 
     public void dueno(UUID u) {
         this.dueno = u;
+        entityData.set(DUENO, u == null ? "" : u.toString());
+    }
+
+    /** ¿Es su dueño? (sirve también en el juego de cada jugador, donde el dueño llega por los datos sincronizados) */
+    public boolean esDueno(Entity e) {
+        return e != null && (dueno != null ? e.getUUID().equals(dueno) : e.getUUID().toString().equals(entityData.get(DUENO)));
     }
 
     public UUID dueno() {
@@ -745,7 +756,7 @@ public class Espiritin extends CoreMob {
     @Override
     public net.minecraft.world.entity.LivingEntity getControllingPassenger() {
         for (Entity e : getPassengers()) {
-            if (e instanceof Player p && p.getUUID().equals(dueno)) {
+            if (e instanceof Player p && esDueno(p)) {
                 return p;
             }
         }
@@ -761,7 +772,7 @@ public class Espiritin extends CoreMob {
     /** ¿Ya lleva a alguien que no es su dueño (en el asiento de atrás)? */
     public boolean llevaAmigo() {
         for (Entity e : getPassengers()) {
-            if (!e.getUUID().equals(dueno)) {
+            if (!esDueno(e)) {
                 return true;
             }
         }
@@ -772,7 +783,7 @@ public class Espiritin extends CoreMob {
     protected void positionRider(Entity jinete, Entity.MoveFunction mover) {
         // su dueño, en su montura justo detrás del cuello; un amigo, en la de atrás
         float yaw = getYRot() * Mth.DEG_TO_RAD;
-        boolean atras = !jinete.getUUID().equals(dueno);
+        boolean atras = !esDueno(jinete);
         double adelante = atras ? -0.45 : 0.25, alto = atras ? -0.05 : 0;
         mover.accept(jinete, getX() - Mth.sin(yaw) * adelante, getY() + ASIENTO - 0.35 + alto, getZ() + Mth.cos(yaw) * adelante);
     }
