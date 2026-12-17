@@ -88,9 +88,10 @@ final class VideoEspiritus {
                 t.cmd(S + " limpiar");
                 t.cmd("fill -1 -60 3 1 -60 5 minecraft:air");
                 t.cmd(aqui + "poner");
+                t.cmd(S + " maceta forzar fuego");
                 t.cmd("item replace entity @a weapon.mainhand with " + S + ":semilla");
             });
-            Grabadora.Toma toma = new Grabadora.Toma("E-01_nace", 14F, Grabadora.fija(new Vec3(4.6, -58.7, 3.6), new Vec3(0.5, -59.0, 3.4))).conJugador()
+            Grabadora.Toma toma = new Grabadora.Toma("E-01_nace", 16.5F, Grabadora.fija(new Vec3(4.6, -58.7, 3.6), new Vec3(0.5, -59.0, 3.4))).conJugador()
                     .en(0.2F, () -> Protagonista.get().cortar().natural().ponerEn(new Vec3(0.5, -60, 2.3), 0F).mirar(new Vec3(0.5, -59.3, 4.5)))
                     .en(1.0F, () -> Protagonista.get().usarEn(maceta, net.minecraft.core.Direction.UP))
                     .en(1.5F, () -> t.cmd("item replace entity @a weapon.mainhand with minecraft:lava_bucket"));
@@ -104,7 +105,7 @@ final class VideoEspiritus {
             }
             grabar(t, toma.en(9.6F, () -> t.cmd("clear @a"))
                     .en(10.4F, () -> Protagonista.get().usarEn(maceta, net.minecraft.core.Direction.UP))
-                    .en(12.6F, () -> Protagonista.get().mirar(() -> espiritin())));
+                    .en(14.6F, () -> Protagonista.get().mirar(() -> espiritin())));
         }
 
         // ---------------------------------------------------------------- E-02: los doce, con la cámara paseando
@@ -219,10 +220,10 @@ final class VideoEspiritus {
             limpio(t, "E-16", 1500, 6000, null, () -> t.cmd(S + " limpiar"));
             t.add("E-16: nace", 7000, () -> t.cmd(S + " dar agua"));
             t.add("E-16: al hombro", 600, () -> t.cmd(S + " hombro"));
-            grabar(t, new Grabadora.Toma("E-16_tres_edades", 15F, Camarografo.tripode(new Vec3(-1.4, -58.5, 5.6), YO).mira(1.5F)).conJugador()
+            grabar(t, new Grabadora.Toma("E-16_tres_edades", 21F, Camarografo.tripode(new Vec3(-1.4, -58.5, 5.6), YO).mira(1.5F)).conJugador()
                     .en(0.1F, () -> Protagonista.get().cortar().natural().ponerEn(new Vec3(0.5, -60, 0.5), 0F).mirar(() -> espiritin()))
                     .en(1.5F, () -> t.cmd(S + " lazo 700"))
-                    .en(8.0F, () -> t.cmd(S + " lazo 2000")));
+                    .en(11.0F, () -> t.cmd(S + " lazo 2000")));
         }
         if (Grabadora.quiere("E-10b_forma_final")) {
             limpio(t, "E-10b", 1500, 18000, null, () -> t.cmd(S + " limpiar"));
