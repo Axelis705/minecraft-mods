@@ -1238,6 +1238,15 @@ public class Espiritin extends CoreMob {
         return null;
     }
 
+    @Override
+    protected void addPassenger(Entity jinete) {
+        super.addPassenger(jinete);
+        if (jinete instanceof ServerPlayer sp) {
+            // sentado como jinete: piernas abiertas alrededor del lomo, inclinado hacia adelante, las manos en el pomo
+            com.axeliscore.anim.mc.PosesJugador.tocar(sp, com.axeliscore.plat.Ids.rl(Spiritlings.MODID, "animations/jinete.animation.json"), "jinete");
+        }
+    }
+
     /** Caben dos: su dueño adelante y un amigo atrás (cada uno con su montura). */
     @Override
     protected boolean canAddPassenger(Entity quien) {
@@ -1268,6 +1277,9 @@ public class Espiritin extends CoreMob {
         super.removePassenger(jinete);
         // al bajarse no carga con lo que bajó volando
         jinete.resetFallDistance();
+        if (jinete instanceof ServerPlayer sp) {
+            com.axeliscore.anim.mc.PosesJugador.parar(sp);
+        }
         Espiritus.BAJADO.put(jinete.getUUID(), level().getGameTime());
     }
 
