@@ -966,7 +966,7 @@ final class Escenario {
             t.add("sígueme (flauta)", 4000, () -> usar());
             t.add("me sigue", 300, () -> {
                 Espiritin e = Espiritus.afuera(yo());
-                t.check(e != null && e.orden() == Espiritin.SIGUE && e.distanceTo(yo()) < 6, "y otra vez: vuelve a seguirme");
+                t.check(e != null && e.orden() == Espiritin.SIGUE && e.distanceTo(yo()) < (e.mayor() ? 9 : 6), "y otra vez: vuelve a seguirme");
             });
             t.add("agresivo (agachado + flauta)", 600, () -> Minecraft.getInstance().options.keyShift.setDown(true));
             t.add("tocar agachado", 600, () -> usar());

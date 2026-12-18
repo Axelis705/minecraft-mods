@@ -398,7 +398,7 @@ final class VideoEspiritus {
                 mirar(0F, 0F);
             });
             var o22 = net.minecraft.client.Minecraft.getInstance().options;
-            grabar(t, new Grabadora.Toma("E-22_paseo", 12F, Camarografo.lado(YO).distancia(10F).altura(1.6F).suave(0.3F)).conJugador()
+            grabar(t, new Grabadora.Toma("E-22_paseo", 12F, Camarografo.lado(YO).distancia(16F).altura(3.0F).suave(0.3F)).conJugador()
                     .en(0.8F, () -> o22.keyUp.setDown(true))
                     .en(5.0F, () -> o22.keySprint.setDown(true))
                     .en(8.5F, () -> {
