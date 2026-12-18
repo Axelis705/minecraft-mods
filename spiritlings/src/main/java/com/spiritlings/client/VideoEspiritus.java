@@ -332,7 +332,7 @@ final class VideoEspiritus {
                 opc.keyUp.setDown(true);
             });
             t.add("E-19: ya arriba", 600, () -> opc.keyJump.setDown(false));
-            Grabadora.Toma toma = new Grabadora.Toma("E-19_vuelo", 15F, Camarografo.detras(YO).distancia(11F).altura(6F).suave(0.9F)).conJugador()
+            Grabadora.Toma toma = new Grabadora.Toma("E-19_vuelo", 15F, Camarografo.detras(YO).distancia(8.5F).altura(3.8F).suave(0.7F)).conJugador()
                     .en(0.1F, () -> {
                         mirar(0F, -8F);
                         opc.keyUp.setDown(true);

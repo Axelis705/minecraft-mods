@@ -1395,13 +1395,13 @@ public class Espiritin extends CoreMob {
     @Override
     protected void positionRider(Entity jinete, Entity.MoveFunction mover) {
         // su dueño, en su montura justo detrás del cuello; un amigo, en la de atrás
-        float yaw = yBodyRot * Mth.DEG_TO_RAD;
+        float yaw = getYRot() * Mth.DEG_TO_RAD;
         boolean atras = !esDueno(jinete);
         double adelante = atras ? -0.45 : 0.25, alto = atras ? -0.05 : 0;
         mover.accept(jinete, getX() - Mth.sin(yaw) * adelante, getY() + ASIENTO - 0.35 + alto, getZ() + Mth.cos(yaw) * adelante);
         if (jinete instanceof LivingEntity j) {
             // su cuerpo mira hacia donde va la montura (como en un caballo); la cabeza sigue libre
-            j.setYBodyRot(yBodyRot);
+            j.setYBodyRot(getYRot());
         }
     }
 
@@ -1409,7 +1409,7 @@ public class Espiritin extends CoreMob {
     public void onPassengerTurned(Entity jinete) {
         // el jinete puede mirar alrededor, pero su cuerpo no se tuerce más de 100° de la montura
         if (jinete instanceof LivingEntity j) {
-            j.setYBodyRot(yBodyRot);
+            j.setYBodyRot(getYRot());
         }
     }
 
