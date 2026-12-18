@@ -1755,7 +1755,7 @@ public class Espiritin extends CoreMob {
             float vel = 1F;
             if (despegue > 0) {
                 clip = "despegar";
-            } else if (onGround() || (!volando && isControlledByLocalInstance() && hz < 0.6)) {
+            } else if (onGround() || (!volando && !Float.isNaN(rumboVuelo) && hz < 0.6)) {
                 clip = hz * 20 > 6.5 ? "trotar" : hz * 20 > 0.5 ? "caminar" : "quieto";
                 vel = clip.equals("trotar") ? (float) Mth.clamp(hz * 20 / 8.5, 0.8, 1.4) : clip.equals("caminar") ? (float) Mth.clamp(hz * 20 / 4.0, 0.6, 1.5) : 1F;
             } else if (hz < 0.3 && v.y > -0.3) {
