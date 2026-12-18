@@ -1445,6 +1445,10 @@ def animaciones():
         pon(d, "pie_r", "rot", [72 * k, 0, 0])
         pon(d, "pie_l", "rot", [72 * k, 0, 0])
 
+    def plegadas(d, mueve=0.0):
+        """Alas plegadas y pegadas a los costados (en el suelo): no parecen velas."""
+        alas(d, 5 + mueve, punta=-70, barre=80)
+
     # ---- caminar: paso de cuatro patas (diagonales juntas), el lomo se mece, la cola ondea, las alas plegadas
     def caminar(t):
         d = vivo(t, T=2.0, alas=0.0, cola=0.6, veces=(0.7,))
@@ -1460,6 +1464,7 @@ def animaciones():
         pon(d, "cola", "rot", [2 * sn(t, 0.5), 14 * sn(t, 1.0, -0.1), 0])
         pon(d, "cola2", "rot", [2 * sn(t, 0.5, -0.1), 16 * sn(t, 1.0, -0.25), 0])
         pon(d, "punta", "rot", [3 * sn(t, 0.5, -0.2), 20 * sn(t, 1.0, -0.4), 0])
+        plegadas(d, 2 * sn(t, 0.5))
         return d
     an.append(anim("caminar", 1.0, caminar, True, paso=0.05))
 
@@ -1481,8 +1486,7 @@ def animaciones():
         pon(d, "punta", "rot", [10 * sn(t, T, -0.4), 12 * sn(t, 2 * T, -0.4), 0])
         pon(d, "oreja_r", "rot", [-25, 0, 0])
         pon(d, "oreja_l", "rot", [-25, 0, 0])
-        pon(d, "vuelo_r", "rot", [0, 2, 6 + 6 * sn(t, T)])
-        pon(d, "vuelo_l", "rot", [0, -2, -6 - 6 * sn(t, T)])
+        plegadas(d, 8 + 6 * sn(t, T))
         return d
     an.append(anim("trotar", 0.6, trotar, True, paso=0.03))
 
@@ -1579,6 +1583,14 @@ def animaciones():
         pon(d, "cola", "rot", [clave(t, [(0, 0), (0.2, 15), (0.45, -15), (0.6, -6)]), 0, 0])
         return d
     an.append(anim("despegar", 0.6, despegar, False, paso=0.03))
+
+    # ---- quieto (el adulto en el suelo): como «idle», pero con las alas plegadas pegadas al cuerpo
+    def quieto(t):
+        d = idle(t)
+        plegadas(d, 1.5 * sn(t, 3.0))
+        pon(d, "flota", "pos", [0, 0.3 + 0.25 * sn(t, 3.0), 0])
+        return d
+    an.append(anim("quieto", 6.0, quieto, True))
 
     # ================================================================ gestos (de vez en cuando, cuando está tranquilo)
     # ---- estirarse y bostezar: baja el pecho, alza la cola, abre las alas hasta la punta, bosteza con los ojos cerrados

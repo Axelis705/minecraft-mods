@@ -764,6 +764,7 @@ final class Escenario {
                 camara(CameraType.FIRST_PERSON);
                 mirar(0F, 0F);
             });
+            // (con inercia: al soltar W se va frenando; el paso anterior ya esperó 2.5 s)
             t.add("volar: ya se detuvo", 100, () -> {
                 var y = yo();
                 if (y != null) {

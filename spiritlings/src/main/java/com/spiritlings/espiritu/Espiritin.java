@@ -1525,7 +1525,7 @@ public class Espiritin extends CoreMob {
             } else {
                 double meta = adelante > 0 ? (corre ? TROTE : PASO) : adelante < 0 ? -0.08 : 0;
                 Vec3 dir = Vec3.directionFromRotation(0, rumboVuelo), lado = Vec3.directionFromRotation(0, rumboVuelo - 90F);
-                Vec3 h = dir.scale(meta).add(lado.scale(ladeo * 0.1));
+                Vec3 h = dir.scale(meta).add(lado.scale(ladeo * 0.14));
                 double y = onGround() ? -0.08 : Math.max(-1.2, v.y - 0.08) * 0.98;
                 v = new Vec3(v.x + (h.x - v.x) * 0.35, y, v.z + (h.z - v.z) * 0.35);
                 if (horizontalCollision && onGround() && h.lengthSqr() > 0.001) {
@@ -1539,8 +1539,8 @@ public class Espiritin extends CoreMob {
         } else {
             // ---- en el aire
             float pitch = Mth.clamp(p.getXRot(), -45F, 65F);
-            if (adelante <= 0 && !sube && pitch < 8F && rapidez > 0.25) {
-                pitch = 8F; // sin acelerar no se sostiene: planea bajando poquito
+            if (adelante <= 0 && !sube && pitch < 6F && rapidez > 0.5) {
+                pitch = 6F; // soltando W todavía va rápido: planea bajando poquito mientras se frena
             }
             double antes = rapidez;
             if (adelante > 0) {
@@ -1551,12 +1551,13 @@ public class Espiritin extends CoreMob {
             if (rapidez > techo) {
                 rapidez = Math.max(techo, rapidez - 0.06);
             }
-            rapidez *= adelante < 0 ? 0.82 : 0.992;
+            // sin W se va frenando hasta quedarse aleteando en su sitio (salvo en picada, que lo acelera); con S frena en seco
+            rapidez *= adelante < 0 ? 0.82 : adelante > 0 || pitch > 25F ? 0.992 : 0.93;
             rapidez = Math.max(0, rapidez);
             empuje = (float) (rapidez - antes);
             Vec3 dir = Vec3.directionFromRotation(pitch, rumboVuelo);
             Vec3 lado = Vec3.directionFromRotation(0, rumboVuelo - 90F);
-            Vec3 meta = dir.scale(rapidez).add(lado.scale(ladeo * 0.12));
+            Vec3 meta = dir.scale(rapidez).add(lado.scale(ladeo * 0.28));
             if (rapidez < 0.3) {
                 // despacio (o frenando): se queda aleteando en su sitio, bajando muy poco
                 meta = new Vec3(meta.x, Math.min(meta.y, 0) * 0.3 - 0.02, meta.z);
@@ -1755,7 +1756,7 @@ public class Espiritin extends CoreMob {
             if (despegue > 0) {
                 clip = "despegar";
             } else if (onGround() || (!volando && isControlledByLocalInstance() && hz < 0.6)) {
-                clip = hz * 20 > 6.5 ? "trotar" : hz * 20 > 0.5 ? "caminar" : "idle";
+                clip = hz * 20 > 6.5 ? "trotar" : hz * 20 > 0.5 ? "caminar" : "quieto";
                 vel = clip.equals("trotar") ? (float) Mth.clamp(hz * 20 / 8.5, 0.8, 1.4) : clip.equals("caminar") ? (float) Mth.clamp(hz * 20 / 4.0, 0.6, 1.5) : 1F;
             } else if (hz < 0.3 && v.y > -0.3) {
                 clip = "cernerse";
@@ -1784,7 +1785,7 @@ public class Espiritin extends CoreMob {
             } else if (spd > 0.5F) {
                 h.animator().play("base", h.clip("caminar"), 0.25F, Mth.clamp(spd / 4.0F, 0.6F, 1.5F), false);
             } else {
-                h.animator().play("base", h.clip("idle"), 0.35F, 1F, false);
+                h.animator().play("base", h.clip("quieto"), 0.35F, 1F, false);
             }
             return;
         }
