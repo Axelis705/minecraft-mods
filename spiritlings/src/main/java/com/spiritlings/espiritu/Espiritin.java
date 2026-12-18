@@ -88,6 +88,9 @@ public class Espiritin extends CoreMob {
     /** Las monturas que lleva (1 = la de su dueño, 2 = la de un amigo): se ven en su lomo y dicen quién lo puede montar. */
     private static final net.minecraft.network.syncher.EntityDataAccessor<Integer> MONTURAS = net.minecraft.network.syncher.SynchedEntityData.defineId(
             Espiritin.class, net.minecraft.network.syncher.EntityDataSerializers.INT);
+    /** (Sincronizado) El adulto va caminando por el suelo a tu lado (no volando). */
+    private static final net.minecraft.network.syncher.EntityDataAccessor<Boolean> CAMINA = net.minecraft.network.syncher.SynchedEntityData.defineId(
+            Espiritin.class, net.minecraft.network.syncher.EntityDataSerializers.BOOLEAN);
     /** Quién es su dueño (para el juego de cada jugador: quién lo maneja y en qué asiento va cada quien). */
     private static final net.minecraft.network.syncher.EntityDataAccessor<String> DUENO = net.minecraft.network.syncher.SynchedEntityData.defineId(
             Espiritin.class, net.minecraft.network.syncher.EntityDataSerializers.STRING);
@@ -105,6 +108,7 @@ public class Espiritin extends CoreMob {
     //$$ protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder b) {
     //$$     super.defineSynchedData(b);
     //$$     b.define(MONTURAS, 0);
+    //$$     b.define(CAMINA, false);
     //$$     b.define(DUENO, "");
     //$$ }
     //#else
@@ -112,9 +116,14 @@ public class Espiritin extends CoreMob {
     protected void defineSynchedData() {
         super.defineSynchedData();
         this.entityData.define(MONTURAS, 0);
+        this.entityData.define(CAMINA, false);
         this.entityData.define(DUENO, "");
     }
     //#endif
+
+    public boolean camina() {
+        return entityData.get(CAMINA);
+    }
 
     public int monturas() {
         return entityData.get(MONTURAS);
@@ -198,6 +207,22 @@ public class Espiritin extends CoreMob {
         quedarse(NACE + 10);
         playAction("nacer");
         Combate.sonido(level(), position(), "minecraft:block.beacon.activate", 0.9F, 1.3F);
+    }
+
+    /**
+     * (Servidor) Lo guardan antes de terminar de nacer (sacaste a otro, te fuiste, cambiaste de mundo): la maceta se vacía ya (si no, se
+     * quedaba cerrada para siempre y parecía que se había perdido; él ya está en tu lista).
+     */
+    public void vaciarMaceta() {
+        if (maceta != null && level() instanceof net.minecraft.server.level.ServerLevel sl) {
+            net.minecraft.world.level.block.state.BlockState st = sl.getBlockState(maceta);
+            if (st.getBlock() instanceof com.spiritlings.bloque.MacetaBlock && st.getValue(com.spiritlings.bloque.MacetaBlock.ETAPA) == 4) {
+                sl.setBlock(maceta, st.setValue(com.spiritlings.bloque.MacetaBlock.ETAPA, 0).setValue(com.spiritlings.bloque.MacetaBlock.ELEMENTO, 0)
+                        .setValue(com.spiritlings.bloque.MacetaBlock.SED, false), 3);
+            }
+            com.spiritlings.bloque.MacetaBlock.ABRIENDO.remove(maceta);
+            maceta = null;
+        }
     }
 
     /** ¿Está naciendo todavía? */
@@ -365,8 +390,9 @@ public class Espiritin extends CoreMob {
         boolean loMira = estado == HOMBRO && (esperando || frente > 0 || pausa > 0);
         float hacia = peleando && objetivo != null ? (float) (Mth.atan2(objetivo.getZ() - getZ(), objetivo.getX() - getX()) * 180 / Math.PI) - 90F
                 : orden != SIGUE && paseoMira != null ? paseoMira
+                : !Float.isNaN(caminaHacia) ? caminaHacia
                 : loMira ? (float) (Mth.atan2(d.getZ() - getZ(), d.getX() - getX()) * 180 / Math.PI) - 90F : rumbo;
-        float giro = Mth.rotLerp(0.25F, getYRot(), hacia);
+        float giro = Mth.rotLerp(Float.isNaN(caminaHacia) ? 0.25F : 0.15F, getYRot(), hacia);
         setYRot(giro);
         setYHeadRot(giro);
         setYBodyRot(giro);
@@ -1084,6 +1110,11 @@ public class Espiritin extends CoreMob {
             // esperando no se queda tieso: flota de aquí para allá, muy poquito y despacio
             lugar = lugar.add(Math.sin(vida * 0.031) * 0.14, Math.sin(vida * 0.047) * 0.07, Math.cos(vida * 0.023) * 0.1);
         }
+        if (edad == 2 && estado == HOMBRO && !isVehicle() && aPie(d, lugar)) {
+            return;
+        }
+        entityData.set(CAMINA, false);
+        caminaHacia = Float.NaN;
         Vec3 falta = lugar.subtract(position());
         double lejos = falta.length();
         if (lejos > 20) {
@@ -1102,6 +1133,60 @@ public class Espiritin extends CoreMob {
             v = v.normalize().scale(tope);
         }
         setDeltaMovement(lejos < 0.03 ? Vec3.ZERO : v);
+    }
+
+    /** Hacia dónde camina el adulto a pie (NaN = no camina): mira hacia donde va, como un perro. */
+    private float caminaHacia = Float.NaN;
+
+    /**
+     * El adulto acompaña a pie: camina (o galopa si se quedó atrás) por el suelo hasta su lugar junto a su dueño, siguiendo el terreno.
+     * Si su dueño va por el aire (cayendo, volando, en un barranco) o no hay suelo cerca, devuelve false y vuela como antes.
+     */
+    private boolean aPie(ServerPlayer d, Vec3 lugar) {
+        double pisoDueno = sueloO(d.getX(), d.getZ(), Mth.floor(d.getY() + 0.2));
+        if (Double.isNaN(pisoDueno) || d.getY() - pisoDueno > 1.6 || d.isFallFlying() || d.getAbilities().flying) {
+            return false;
+        }
+        double pisoLugar = sueloO(lugar.x, lugar.z, Mth.floor(pisoDueno + 0.2));
+        double pisoAqui = sueloO(getX(), getZ(), Mth.floor(getY() + 0.5));
+        if (Double.isNaN(pisoLugar) || Double.isNaN(pisoAqui) || Math.abs(pisoLugar - pisoDueno) > 3 || getY() - pisoAqui > 2.5) {
+            // donde le toca no hay suelo (o viene bajando de volar): vuela un poco más hasta posarse
+            return false;
+        }
+        Vec3 meta = new Vec3(lugar.x, pisoLugar, lugar.z);
+        Vec3 falta = meta.subtract(position());
+        double lejos = Math.sqrt(falta.x * falta.x + falta.z * falta.z);
+        if (lejos > 20) {
+            teleportTo(meta.x, meta.y, meta.z);
+            setDeltaMovement(Vec3.ZERO);
+            return true;
+        }
+        entityData.set(CAMINA, true);
+        // camina a su paso; si se quedó atrás (o su dueño corre), galopa
+        double paso = esperando ? 0.07 : lejos > 6 ? 0.46 : Math.max(0.2, this.paso.horizontalDistance() + 0.06);
+        double h = Math.min(paso, lejos * 0.25);
+        if (lejos < 0.35) {
+            h = 0;
+        }
+        double vx = lejos < 1e-4 ? 0 : falta.x / lejos * h, vz = lejos < 1e-4 ? 0 : falta.z / lejos * h;
+        // sigue el suelo que tiene debajo (sube y baja escalones suavecito)
+        double vy = Mth.clamp((pisoAqui - getY()) * 0.5, -0.6, 0.6);
+        setDeltaMovement(vx, vy, vz);
+        caminaHacia = h > 0.03 ? (float) (Mth.atan2(vz, vx) * 180 / Math.PI) - 90F : Float.NaN;
+        return true;
+    }
+
+    /** Como {@link #suelo}, pero NaN si no hay suelo cerca. */
+    private double sueloO(double x, double z, int y0) {
+        int bx = Mth.floor(x), bz = Mth.floor(z);
+        for (int dy = 2; dy >= -4; dy--) {
+            net.minecraft.core.BlockPos q = new net.minecraft.core.BlockPos(bx, y0 + dy, bz);
+            var forma = level().getBlockState(q).getCollisionShape(level(), q);
+            if (!forma.isEmpty() && level().getBlockState(q.above()).getCollisionShape(level(), q.above()).isEmpty()) {
+                return q.getY() + forma.max(net.minecraft.core.Direction.Axis.Y);
+            }
+        }
+        return Double.NaN;
     }
 
     /** Qué le toca hacer ahora: dormir con su dueño, esconderse de un creeper, bailar si hay música, subirse a su cabeza o ir al hombro. */
@@ -1310,15 +1395,29 @@ public class Espiritin extends CoreMob {
     @Override
     protected void positionRider(Entity jinete, Entity.MoveFunction mover) {
         // su dueño, en su montura justo detrás del cuello; un amigo, en la de atrás
-        float yaw = getYRot() * Mth.DEG_TO_RAD;
+        float yaw = yBodyRot * Mth.DEG_TO_RAD;
         boolean atras = !esDueno(jinete);
         double adelante = atras ? -0.45 : 0.25, alto = atras ? -0.05 : 0;
         mover.accept(jinete, getX() - Mth.sin(yaw) * adelante, getY() + ASIENTO - 0.35 + alto, getZ() + Mth.cos(yaw) * adelante);
+        if (jinete instanceof LivingEntity j) {
+            // su cuerpo mira hacia donde va la montura (como en un caballo); la cabeza sigue libre
+            j.setYBodyRot(yBodyRot);
+        }
+    }
+
+    @Override
+    public void onPassengerTurned(Entity jinete) {
+        // el jinete puede mirar alrededor, pero su cuerpo no se tuerce más de 100° de la montura
+        if (jinete instanceof LivingEntity j) {
+            j.setYBodyRot(yBodyRot);
+        }
     }
 
     @Override
     protected void removePassenger(Entity jinete) {
         super.removePassenger(jinete);
+        rumboVuelo = Float.NaN;
+        rapidez = 0;
         // al bajarse no carga con lo que bajó volando
         jinete.resetFallDistance();
         if (jinete instanceof ServerPlayer sp) {
@@ -1373,44 +1472,122 @@ public class Espiritin extends CoreMob {
         }
     }
 
+    /** (Cliente del jinete) El vuelo: rapidez hacia adelante (con inercia), rumbo del cuerpo y si va volando o andando. */
+    private double rapidez;
+    private float rumboVuelo = Float.NaN;
+    private boolean volando;
+    /** (Cliente) Para las animaciones: cuánto aceleró en el último tick (aleteando) y si viene de un despegue. */
+    private float empuje;
+    private int despegue;
+
+    /** Velocidades del vuelo montado (bloques por tick): a pie, crucero, con turbo y el tope en picada. */
+    static final double PASO = 0.24, TROTE = 0.4, CRUCERO = 0.95, TURBO = 1.5, PICADA = 2.1;
+
+    /**
+     * Montado se maneja como un grifo: en el suelo camina o corre (correr) hacia donde miras; con el salto despega de un aletazo. En el
+     * aire lleva inercia: adelante (W) bate las alas y acelera, con correr va a toda velocidad; mirar hacia abajo es una picada que gana
+     * velocidad y mirar arriba la gasta; sin teclas planea bajando poquito; atrás (S) frena en seco y se queda aleteando en su sitio;
+     * el salto sube a aletazos. El cuerpo gira hacia donde miras poco a poco (más lento cuanto más rápido va) y así se ladea en las
+     * curvas. Al tocar el suelo aterriza y vuelve a caminar.
+     */
     @Override
     public void travel(Vec3 entrada) {
         if (!(getControllingPassenger() instanceof Player p)) {
             super.travel(entrada);
             return;
         }
-        // vuela hacia donde mira su jinete: adelante (W) acelera, atrás (S) frena, a los lados se ladea; salto sube; correr, turbo
-        float yaw = p.getYRot(), pitch = p.getXRot();
-        setYRot(yaw);
-        yRotO = yaw;
-        setYBodyRot(yaw);
-        setYHeadRot(yaw);
-        setXRot(0);
-        double vel = turbo.getAsBoolean() ? 1.05 : 0.55;
-        Vec3 mira = Vec3.directionFromRotation(pitch, yaw), lado = Vec3.directionFromRotation(0, yaw - 90F);
+        boolean sube = subir.getAsBoolean(), corre = turbo.getAsBoolean();
         double adelante = p.zza, ladeo = p.xxa;
-        // (lado apunta a la izquierda del jinete, y A da ladeo positivo: A va a la izquierda y D a la derecha)
-        Vec3 quiere = mira.scale(adelante > 0 ? adelante * vel : adelante * 0.22).add(lado.scale(ladeo * vel * 0.55));
-        if (subir.getAsBoolean()) {
-            quiere = quiere.add(0, 0.42, 0);
+        if (Float.isNaN(rumboVuelo)) {
+            rumboVuelo = getYRot();
+            volando = !onGround();
         }
-        if (subir.getAsBoolean() && onGround()) {
-            // despega: un aletazo fuerte que lo impulsa hacia arriba (el polvo y el sonido los pone el servidor al verlo despegar)
-            setDeltaMovement(getDeltaMovement().add(0, 0.55, 0));
-        }
-        // acelera y frena suavecito (y, sin teclas, se queda flotando)
+        // gira hacia donde mira el jinete, con un tope por tick: rápido gira más abierto (y se ladea), quieto gira en su sitio
+        float quiere = p.getYRot();
+        float tope = volando ? (float) Mth.clampedLerp(11.0, 4.5, rapidez / TURBO) : 13F;
+        rumboVuelo += Mth.clamp(Mth.wrapDegrees(quiere - rumboVuelo), -tope, tope);
+        rumboVuelo = Mth.wrapDegrees(rumboVuelo);
+        setYRot(rumboVuelo);
+        setYBodyRot(rumboVuelo);
+        setYHeadRot(rumboVuelo);
+        setXRot(0);
         Vec3 v = getDeltaMovement();
-        v = v.add(quiere.subtract(v).scale(adelante == 0 && ladeo == 0 && !subir.getAsBoolean() ? 0.08 : 0.12));
+        if (despegue > 0) {
+            despegue--;
+        }
+        if (!volando) {
+            // ---- a pie: camina o corre hacia donde mira; con el salto despega
+            if (sube) {
+                volando = true;
+                despegue = 12;
+                rapidez = Math.max(v.horizontalDistance(), 0.3);
+                v = new Vec3(v.x, 0.78, v.z);
+            } else {
+                double meta = adelante > 0 ? (corre ? TROTE : PASO) : adelante < 0 ? -0.08 : 0;
+                Vec3 dir = Vec3.directionFromRotation(0, rumboVuelo), lado = Vec3.directionFromRotation(0, rumboVuelo - 90F);
+                Vec3 h = dir.scale(meta).add(lado.scale(ladeo * 0.1));
+                double y = onGround() ? -0.08 : Math.max(-1.2, v.y - 0.08) * 0.98;
+                v = new Vec3(v.x + (h.x - v.x) * 0.35, y, v.z + (h.z - v.z) * 0.35);
+                if (horizontalCollision && onGround() && h.lengthSqr() > 0.001) {
+                    v = new Vec3(v.x, 0.5, v.z); // sube un escalón de un brinco
+                }
+                rapidez = v.horizontalDistance();
+                if (!onGround() && v.y < -0.6) {
+                    volando = true; // se cayó de un barranco: abre las alas
+                }
+            }
+        } else {
+            // ---- en el aire
+            float pitch = Mth.clamp(p.getXRot(), -45F, 65F);
+            if (adelante <= 0 && !sube && pitch < 8F && rapidez > 0.25) {
+                pitch = 8F; // sin acelerar no se sostiene: planea bajando poquito
+            }
+            double antes = rapidez;
+            if (adelante > 0) {
+                rapidez += corre ? 0.07 : 0.04; // aletazos
+            }
+            rapidez += Math.sin(pitch * Mth.DEG_TO_RAD) * 0.055; // la picada acelera, subir frena
+            double techo = pitch > 25F ? PICADA : corre ? TURBO : CRUCERO;
+            if (rapidez > techo) {
+                rapidez = Math.max(techo, rapidez - 0.06);
+            }
+            rapidez *= adelante < 0 ? 0.82 : 0.992;
+            rapidez = Math.max(0, rapidez);
+            empuje = (float) (rapidez - antes);
+            Vec3 dir = Vec3.directionFromRotation(pitch, rumboVuelo);
+            Vec3 lado = Vec3.directionFromRotation(0, rumboVuelo - 90F);
+            Vec3 meta = dir.scale(rapidez).add(lado.scale(ladeo * 0.12));
+            if (rapidez < 0.3) {
+                // despacio (o frenando): se queda aleteando en su sitio, bajando muy poco
+                meta = new Vec3(meta.x, Math.min(meta.y, 0) * 0.3 - 0.02, meta.z);
+            }
+            if (sube) {
+                meta = meta.add(0, 0.5, 0); // aletazos hacia arriba
+            }
+            double suave = despegue > 0 ? 0.15 : 0.3;
+            v = v.add(meta.subtract(v).scale(suave));
+        }
         setDeltaMovement(v);
         resetFallDistance();
         p.resetFallDistance();
         move(net.minecraft.world.entity.MoverType.SELF, v);
         // (no se reacomoda al jinete aquí: el juego lo hace justo después, guardando antes dónde estaba; si se adelanta, el jinete se
         // dibuja sin suavizar y, volando rápido, se ve hasta un bloque por delante de su montura, encima del cuello)
-        if (horizontalCollision || verticalCollision) {
-            // choca con algo: pierde algo de impulso
-            setDeltaMovement(getDeltaMovement().scale(0.6));
+        if (volando && onGround() && despegue == 0 && !sube && v.y <= 0.05) {
+            // aterriza: se frena y vuelve a caminar
+            volando = false;
+            rapidez *= 0.4;
+            setDeltaMovement(getDeltaMovement().multiply(0.4, 0, 0.4));
+        } else if (volando && (horizontalCollision || verticalCollision)) {
+            // choca con algo: pierde impulso
+            rapidez *= 0.5;
+            setDeltaMovement(getDeltaMovement().scale(0.5));
         }
+    }
+
+    /** (Cliente) ¿Va volando montado? Para las animaciones del jinete. */
+    public boolean volandoMontado() {
+        return volando;
     }
 
     @Override
@@ -1561,11 +1738,54 @@ public class Espiritin extends CoreMob {
     @Override
     public void axAnimate(AnimHost h, float pt) {
         axActions(h, n -> "action");
+        if (isVehicle() && mayor()) {
+            // montado, como un grifo: en el suelo camina o galopa; en el aire aletea al acelerar o subir, planea, se lanza en picada con
+            // las alas pegadas o se queda aleteando en su sitio si va despacio
+            Vec3 v = position().subtract(xo, yo, zo);
+            double hz = v.horizontalDistance();
+            Object o = h.data.get("hz");
+            double antes = o instanceof Double x ? x : hz;
+            double acel = hz - antes;
+            h.data.put("hz", hz);
+            Object ac = h.data.get("acel");
+            double acelS = (ac instanceof Double x ? x : 0) * 0.8 + acel * 0.2;
+            h.data.put("acel", acelS);
+            String clip;
+            float vel = 1F;
+            if (despegue > 0) {
+                clip = "despegar";
+            } else if (onGround() || (!volando && isControlledByLocalInstance() && hz < 0.6)) {
+                clip = hz * 20 > 6.5 ? "trotar" : hz * 20 > 0.5 ? "caminar" : "idle";
+                vel = clip.equals("trotar") ? (float) Mth.clamp(hz * 20 / 8.5, 0.8, 1.4) : clip.equals("caminar") ? (float) Mth.clamp(hz * 20 / 4.0, 0.6, 1.5) : 1F;
+            } else if (hz < 0.3 && v.y > -0.3) {
+                clip = "cernerse";
+            } else if (v.y < -0.35 && hz > 0.6) {
+                clip = "picada";
+            } else if (v.y > 0.08 || acelS > 0.004) {
+                clip = "aletear";
+                vel = v.y > 0.2 ? 1.35F : (float) Mth.clamp(0.9 + hz * 0.25, 0.9, 1.3);
+            } else {
+                clip = "deslizar";
+            }
+            h.animator().play("base", h.clip(clip), clip.equals("despegar") ? 0.1F : 0.3F, vel, false);
+            return;
+        }
         if (isVehicle()) {
-            // montado: vuela batiendo las alas, o planea si va despacio
             float rapidez = (float) position().subtract(xo, yo, zo).length() * 20F;
             boolean sube = getY() - yo > 0.12;
             h.animator().play("base", h.clip(rapidez > 4F || sube ? "volar" : "planear"), 0.35F, sube ? 1.6F : rapidez > 14F ? 1.35F : 1F, false);
+            return;
+        }
+        if (mayor() && camina()) {
+            // el adulto a tu lado camina en cuatro patas (como un perro grande) o galopa para alcanzarte
+            float spd = smoothSpeed(h);
+            if (spd > 5.5F) {
+                h.animator().play("base", h.clip("trotar"), 0.25F, Mth.clamp(spd / 8.5F, 0.8F, 1.4F), false);
+            } else if (spd > 0.5F) {
+                h.animator().play("base", h.clip("caminar"), 0.25F, Mth.clamp(spd / 4.0F, 0.6F, 1.5F), false);
+            } else {
+                h.animator().play("base", h.clip("idle"), 0.35F, 1F, false);
+            }
             return;
         }
         axMove(h, 0.6F, 99F, 2.5F, 4.0F);
@@ -1592,13 +1812,15 @@ public class Espiritin extends CoreMob {
             Vec3 vel = position().subtract(xo, yo, zo);
             float yaw = getYRot() * Mth.DEG_TO_RAD;
             double lado = vel.x * -Mth.cos(yaw) + vel.z * -Mth.sin(yaw);
-            float meta = Mth.clamp(giro * 2.4F + (float) lado * 45F, -38F, 38F);
-            float metaP = Mth.clamp((float) -vel.y * 55F, -28F, 28F);
+            boolean aire = !onGround();
+            // se ladea en las curvas (más cuanto más rápido) y apunta la nariz hacia donde va: arriba al subir, abajo en picada
+            float meta = aire ? Mth.clamp(giro * (2.0F + (float) vel.horizontalDistance() * 2.5F) + (float) lado * 30F, -45F, 45F) : 0F;
+            float metaP = aire && vel.length() > 0.08 ? Mth.clamp((float) (-Math.atan2(vel.y, vel.horizontalDistance()) * Mth.RAD_TO_DEG) * 0.8F, -40F, 55F) : 0F;
             long ahora = tickCount;
             if (ahora != poseTick) {
                 poseTick = ahora;
-                inclina += (meta - inclina) * 0.25F;
-                cabecea += (metaP - cabecea) * 0.25F;
+                inclina += (meta - inclina) * 0.18F;
+                cabecea += (metaP - cabecea) * 0.15F;
             }
             // gira alrededor de la montura (no de sus patas): así el jinete se queda sentado en su lomo al subir, bajar o ladearse
             // (antes, al cabecear, el lomo se alejaba casi un bloque del jinete y este quedaba metido dentro del cuerpo)

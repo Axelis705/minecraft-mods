@@ -126,6 +126,8 @@
   "block.spiritlings.maceta": "Maceta de espíritu",
   "spiritlings.maceta.vacia": "Está vacía: plántale una semilla de espíritu.",
   "spiritlings.maceta.plantada": "¡Plantada! %s",
+  "spiritlings.maceta.espera": "Espera: otro espiritín está naciendo.",
+  "spiritlings.nacer.guardado": "%s se fue a descansar para que %s salga (solo sale uno a la vez). Para verlos o cambiar: B (tus espiritines).",
   "spiritlings.maceta.todos": "Ya tienes 8 espiritines: no caben más.",
   "spiritlings.maceta.creciendo": "Está creciendo... dale un ratito.",
   "spiritlings.maceta.pide.nada": "Tiene sed. Riégala con lava, agua, polvo de hueso, nieve o polvo de piedra luminosa.",

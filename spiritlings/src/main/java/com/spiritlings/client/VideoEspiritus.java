@@ -30,6 +30,7 @@ import net.minecraft.world.phys.Vec3;
  *     <li>{@code E-18_pelea}: de noche, en su forma final y agresivo, pelea contra tres zombis (básico y habilidades).</li>
  *     <li>{@code E-19_vuelo}: montado en su forma final: sube, gira a un lado y al otro (se inclina), turbo y picada.</li>
  *     <li>{@code E-21_jinete}: el jinete visto de lado, quieto en el aire y volando a toda velocidad (para ver que va en su montura).</li>
+ *     <li>{@code E-22_paseo}: el adulto camina a tu lado en cuatro patas y galopa cuando corres.</li>
  *     <li>{@code E-20_camas}: cada uno junto a su cama; cae la noche y se duermen en ella.</li>
  * </ul>
  */
@@ -387,6 +388,23 @@ final class VideoEspiritus {
                         o21.keySprint.setDown(false);
                     }));
             t.add("E-21: bajarse", 800, () -> t.cmd("ride @p dismount"));
+        }
+        // ---------------------------------------------------------------- E-22: el adulto camina a tu lado (y galopa cuando corres)
+        if (Grabadora.quiere("E-22_paseo")) {
+            limpio(t, "E-22", 3000, 6000, "fuego", () -> {
+            });
+            t.add("E-22: forma final", 14000, () -> {
+                t.cmd(S + " lazo 5000");
+                mirar(0F, 0F);
+            });
+            var o22 = net.minecraft.client.Minecraft.getInstance().options;
+            grabar(t, new Grabadora.Toma("E-22_paseo", 12F, Camarografo.lado(YO).distancia(10F).altura(1.6F).suave(0.3F)).conJugador()
+                    .en(0.8F, () -> o22.keyUp.setDown(true))
+                    .en(5.0F, () -> o22.keySprint.setDown(true))
+                    .en(8.5F, () -> {
+                        o22.keySprint.setDown(false);
+                        o22.keyUp.setDown(false);
+                    }));
         }
         // ---------------------------------------------------------------- E-20: cada uno en su cama, del atardecer a la noche
         if (Grabadora.quiere("E-20_camas")) {

@@ -126,6 +126,8 @@
   "block.spiritlings.maceta": "Spirit Pot",
   "spiritlings.maceta.vacia": "It is empty: plant a spirit seed in it.",
   "spiritlings.maceta.plantada": "Planted! %s",
+  "spiritlings.maceta.espera": "Wait: another spiritling is hatching.",
+  "spiritlings.nacer.guardado": "%s went to rest so %s can come out (only one at a time). To see them or switch: B (your spiritlings).",
   "spiritlings.maceta.todos": "You already have 8 spiritlings: no room for more.",
   "spiritlings.maceta.creciendo": "It is growing... give it a moment.",
   "spiritlings.maceta.pide.nada": "It is thirsty. Water it with lava, water, bone meal, snow or glowstone dust.",

@@ -339,6 +339,12 @@ public final class Espiritus {
         if (l.size() >= MAX) {
             return false;
         }
+        // si ya tenías a otro afuera, se va a descansar (solo sale uno a la vez): se avisa en el chat dónde encontrarlo
+        Espiritin antes = FUERA.get(p.getUUID());
+        if (antes != null && !antes.isRemoved()) {
+            Plat.msg(p, Component.translatable("spiritlings.nacer.guardado", nombre(p, antes.ident()), Component.translatable(e.nombre()))
+                    .withStyle(net.minecraft.ChatFormatting.GOLD), false);
+        }
         String id = nuevoId(p, e);
         CompoundTag t = datos(p);
         // (por si quedó algo de uno viejo con ese id)
@@ -465,6 +471,7 @@ public final class Espiritus {
     private static void quitar(ServerPlayer p, boolean conHumo) {
         Espiritin ent = FUERA.remove(p.getUUID());
         if (ent != null && !ent.isRemoved()) {
+            ent.vaciarMaceta();
             if (!ent.desmayado()) {
                 guardarVida(p, ent);
             }

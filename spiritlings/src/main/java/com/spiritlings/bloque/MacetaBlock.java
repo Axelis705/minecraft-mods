@@ -148,6 +148,12 @@ public class MacetaBlock extends CoreBlock {
             if (ABRIENDO.contains(pos)) {
                 return Plat.ok(false);
             }
+            com.spiritlings.espiritu.Espiritin fuera = Espiritus.afuera(p);
+            if (fuera != null && fuera.naciendo()) {
+                // otro está saliendo ahora mismo de su maceta: primero que termine de nacer
+                Plat.msg(p, Component.translatable("spiritlings.maceta.espera"), true);
+                return Plat.ok(false);
+            }
             // nace en dos tiempos: la maceta se carga de luz y luego se abre (la vacía el espiritín cuando sale)
             if (Espiritus.nacer(p, e, arriba.add(0, 0.25, 0), pos.immutable())) {
                 ABRIENDO.add(pos.immutable());

@@ -165,6 +165,8 @@ T = {
         "It is empty: plant a spirit seed in it."),
     "spiritlings.maceta.plantada": ("¡Plantada! %s",
         "Planted! %s"),
+    "spiritlings.maceta.espera": ("Espera: otro espiritín está naciendo.", "Wait: another spiritling is hatching."),
+    "spiritlings.nacer.guardado": ("%s se fue a descansar para que %s salga (solo sale uno a la vez). Para verlos o cambiar: B (tus espiritines).", "%s went to rest so %s can come out (only one at a time). To see them or switch: B (your spiritlings)."),
     "spiritlings.maceta.todos": ("Ya tienes 8 espiritines: no caben más.", "You already have 8 spiritlings: no room for more."),
     "spiritlings.maceta.creciendo": ("Está creciendo... dale un ratito.",
         "It is growing... give it a moment."),

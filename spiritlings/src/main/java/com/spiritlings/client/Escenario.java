@@ -420,8 +420,17 @@ final class Escenario {
                 t.cmd("execute positioned 6 -60 6 run spiritlings maceta estado fuego 4 0");
                 t.lookFrom(6.5, -60, 3.4, 6.5, -59.6, 6.5);
             });
-            t.add("repetido (clic de verdad)", 800, () -> clicEn(6, -60, 6));
-            t.add("semilla en la piedra", 1800, () -> {
+            t.add("repetido (clic de verdad)", 300, () -> {
+                // y, al lado, otra maceta lista: mientras uno nace, la otra espera (antes el primero se perdía a medio nacer)
+                t.cmd("execute positioned 8 -60 6 run spiritlings maceta estado agua 4 0");
+                clicEn(6, -60, 6);
+            });
+            t.add("la otra maceta mientras nace", 500, () -> clicEn(8, -60, 6));
+            t.add("la otra espera", 1500, () -> {
+                t.check(etapa(8, 6) == 4, "mientras uno nace, la otra maceta espera (no se pierde ninguno)");
+                t.cmd("execute positioned 8 -60 6 run spiritlings maceta estado agua 0 0");
+            });
+            t.add("semilla en la piedra", 300, () -> {
                 t.check(Espiritus.nacidos == antes[0] + ids.length + 1 && "fuego2".equals(Nbt.s(datos(), "activo")),
                         "nace otro de fuego aunque ya tenga uno (" + Nbt.s(datos(), "activo") + ")");
                 t.check(Espiritus.lista(datos()).size() == 7, "ahora tengo 7 espiritines, dos de fuego (" + Nbt.s(datos(), "lista") + ")");
