@@ -45,7 +45,7 @@ public class Espiritin extends CoreMob {
     /** (Cliente) Teclas mientras lo montas: subir (salto) e ir rápido (correr); las pone el cliente. */
     public static BooleanSupplier subir = () -> false, turbo = () -> false;
     /** Altura del asiento (bloques sobre sus pies) cuando lo montas (el adulto ya es grande). */
-    public static final double ASIENTO = 1.35;
+    public static final double ASIENTO = 2.22;
     /** (Cliente) ¿Lo va montando el jugador de esta pantalla, en primera persona? Entonces no se dibuja su cuello y su cabeza (taparían la vista). */
     public static java.util.function.Predicate<Espiritin> primeraPersona = e -> false;
     /** Tamaño de su caja (para hacerle clic y para chocar al volar): el adulto es grande. */
@@ -1075,12 +1075,12 @@ public class Espiritin extends CoreMob {
         // al hombro: a la derecha y un poco atrás; en la cabeza: encima; asustado: escondido detrás; dormido: sobre su dueño
         // (el bebé cabe junto al hombro; el joven va un poco más abajo y aparte; el adulto es grande: vuela a un lado y atrás)
         int edad = forma();
-        double der = edad == 2 ? 3.2 : edad == 1 ? 1.0 : 0.8, atras = edad == 2 ? 2.2 : edad == 1 ? 0.45 : 0.35;
+        double der = edad == 2 ? 4.2 : edad == 1 ? 1.0 : 0.8, atras = edad == 2 ? 2.6 : edad == 1 ? 0.45 : 0.35;
         double alto = (edad == 2 ? 0.35 : d.getBbHeight() * (edad == 1 ? 0.6 : 0.72)) + (d.isShiftKeyDown() ? -0.1 : 0), pegado = 0.22;
         if (estado == HOMBRO && (frente > 0 || esperando)) {
             // delante de su dueño, un poco abajo de la mira y a la derecha (no tapa lo que miras)
-            der = edad == 2 ? 1.3 : 0.55;
-            atras = edad == 2 ? (esperando ? -4.6 : -5.6) : edad == 1 ? -2.2 : -1.7;
+            der = edad == 2 ? 1.6 : 0.55;
+            atras = edad == 2 ? (esperando ? -6.0 : -7.0) : edad == 1 ? -2.2 : -1.7;
             alto = edad == 2 ? -0.4 : d.getEyeHeight() - (edad == 1 ? 0.85 : 0.45);
             pegado = esperando ? 0.05 : 0.3;
         } else if (estado == CABEZA) {
@@ -1397,7 +1397,8 @@ public class Espiritin extends CoreMob {
         // su dueño, en su montura justo detrás del cuello; un amigo, en la de atrás
         float yaw = getYRot() * Mth.DEG_TO_RAD;
         boolean atras = !esDueno(jinete);
-        double adelante = atras ? -0.45 : 0.25, alto = atras ? -0.05 : 0;
+        // (la montura del adulto: la suya justo detrás del cuello, la de un amigo en la cadera, un poco más abajo)
+        double adelante = atras ? -0.55 : 0.45, alto = atras ? -0.11 : 0;
         mover.accept(jinete, getX() - Mth.sin(yaw) * adelante, getY() + ASIENTO - 0.35 + alto, getZ() + Mth.cos(yaw) * adelante);
         if (jinete instanceof LivingEntity j) {
             // su cuerpo mira hacia donde va la montura (como en un caballo); la cabeza sigue libre
@@ -1429,12 +1430,12 @@ public class Espiritin extends CoreMob {
     //#if MC >= 26.3
     //$$ @Override
     //$$ public net.minecraft.world.entity.EntityDimensions getDefaultDimensions(net.minecraft.world.entity.Pose pose) {
-    //$$     return grande ? net.minecraft.world.entity.EntityDimensions.scalable(1.4F, 1.8F) : super.getDefaultDimensions(pose);
+    //$$     return grande ? net.minecraft.world.entity.EntityDimensions.scalable(2.0F, 2.4F) : super.getDefaultDimensions(pose);
     //$$ }
     //#else
     @Override
     public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose pose) {
-        return grande ? net.minecraft.world.entity.EntityDimensions.scalable(1.4F, 1.8F) : super.getDimensions(pose);
+        return grande ? net.minecraft.world.entity.EntityDimensions.scalable(2.0F, 2.4F) : super.getDimensions(pose);
     }
     //#endif
 
@@ -1777,6 +1778,14 @@ public class Espiritin extends CoreMob {
             h.animator().play("base", h.clip(rapidez > 4F || sube ? "volar" : "planear"), 0.35F, sube ? 1.6F : rapidez > 14F ? 1.35F : 1F, false);
             return;
         }
+        if (mayor() && !camina()) {
+            // el adulto que te acompaña volando (vas por el aire o no hay suelo): aletea, planea o se queda aleteando en su sitio
+            Vec3 v = position().subtract(xo, yo, zo);
+            double hz = v.horizontalDistance();
+            String clip = hz < 0.12 && Math.abs(v.y) < 0.15 ? "cernerse" : v.y > 0.06 || hz > 0.35 ? "aletear" : "deslizar";
+            h.animator().play("base", h.clip(clip), 0.35F, clip.equals("aletear") ? (float) Mth.clamp(0.9 + hz, 0.9, 1.4) : 1F, false);
+            return;
+        }
         if (mayor() && camina()) {
             // el adulto a tu lado camina en cuatro patas (como un perro grande) o galopa para alcanzarte
             float spd = smoothSpeed(h);
@@ -1799,14 +1808,6 @@ public class Espiritin extends CoreMob {
         if (cuello >= 0) {
             pose.hide(cuello, primeraPersona.test(this));
         }
-        if (mayor()) {
-            // el adulto: alas más grandes, cola más larga, cuello un poco más alto (se ve imponente)
-            for (String a : new String[]{"ala_r", "ala_l", "vuelo_r", "vuelo_l"}) {
-                pose.mulScale(h.geo().bone(a), 1.32F, 1.32F, 1.32F);
-            }
-            pose.mulScale(h.geo().bone("cola"), 1.08F, 1.08F, 1.18F);
-            pose.mulScale(h.geo().bone("cresta"), 1.15F, 1.25F, 1.15F);
-        }
         if (isVehicle()) {
             // montado: se inclina hacia donde gira o se ladea, levanta o baja la cabeza al subir o bajar
             float giro = Mth.wrapDegrees(getYRot() - yRotO);
@@ -1826,9 +1827,9 @@ public class Espiritin extends CoreMob {
             // gira alrededor de la montura (no de sus patas): así el jinete se queda sentado en su lomo al subir, bajar o ladearse
             // (antes, al cabecear, el lomo se alejaba casi un bloque del jinete y este quedaba metido dentro del cuerpo)
             int fl = h.geo().bone("flota"), cu = h.geo().bone("cuerpo");
-            pose.addPos(fl, 0, 12.2F, -1F);
+            pose.addPos(fl, 0, 20F, -3F);
             pose.addRot(fl, cabecea * Mth.DEG_TO_RAD, 0, -inclina * Mth.DEG_TO_RAD);
-            pose.addPos(cu, 0, -12.2F, 1F);
+            pose.addPos(cu, 0, -20F, 3F);
         }
         // sus monturas (solo las que lleva); con alguna puesta, las púas del lomo se esconden debajo
         int m = monturas();

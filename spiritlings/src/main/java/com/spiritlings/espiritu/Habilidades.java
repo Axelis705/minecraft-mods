@@ -378,8 +378,9 @@ public final class Habilidades {
     /** La boca (de donde sale lo que lanza). */
     private static Vec3 boca(Espiritin a) {
         float yaw = a.getYRot() * (float) Math.PI / 180F;
-        double adelante = a.getBbWidth() * 0.6 + 0.2;
-        return a.position().add(-Math.sin(yaw) * adelante, a.getBbHeight() * 0.7, Math.cos(yaw) * adelante);
+        // (el adulto: su boca está al final del cuello largo, unos 3.8 bloques adelante y 2.9 arriba)
+        double adelante = a.mayor() ? 3.8 : a.getBbWidth() * 0.6 + 0.2, alto = a.mayor() ? 2.9 : a.getBbHeight() * 0.7;
+        return a.position().add(-Math.sin(yaw) * adelante, alto, Math.cos(yaw) * adelante);
     }
 
     /** Suelta la habilidad k contra t. */

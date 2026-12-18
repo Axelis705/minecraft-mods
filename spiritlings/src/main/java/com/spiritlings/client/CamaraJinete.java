@@ -44,8 +44,8 @@ public final class CamaraJinete {
         // (con lo que mira el jugador, no con lo que trae el evento: en 26.x ese giro viene con otra convención)
         float giro = yo.getViewYRot(pt), cabeceo = Math.max(-4F, Math.min(55F, yo.getViewXRot(pt)));
         Vec3 atras = Vec3.directionFromRotation(cabeceo, giro).scale(-1);
-        double lejos = 7.5;
-        Vec3 quiere = ojo.add(atras.scale(lejos)).add(0, 1.4, 0);
+        double lejos = 10.0;
+        Vec3 quiere = ojo.add(atras.scale(lejos)).add(0, 1.8, 0);
         // que no atraviese paredes ni el suelo
         var choque = yo.level().clip(new net.minecraft.world.level.ClipContext(ojo, quiere, net.minecraft.world.level.ClipContext.Block.VISUAL,
                 net.minecraft.world.level.ClipContext.Fluid.NONE, yo));

@@ -51,6 +51,31 @@ LUCES = ("cresta", "cresta2", "punta", "halo", "joya", "ala_r", "ala_l", "vuelo_
          "lomo_cola2")
 
 
+# Las alas grandes del adulto en reposo: (arriba, barrido hacia atrás, punta). Ver alas_adulto.
+PLIEGUE = (-60.0, 85.0, -70.0)
+# plegada, la tela se recoge: menos larga (x) y mucho menos ancha (y, la cuerda del ala)
+ESCALA_PLIEGUE, ESCALA_PLIEGUE2 = (0.8, 0.38, 1.0), (0.85, 0.6, 1.0)
+
+
+def alas_adulto(d, arriba, punta=0.0, barre=0.0, recoge=(1, 1, 1), recoge2=(1, 1, 1)):
+    """Pone las alas grandes del adulto en una postura: `arriba` sube el ala (grados), `barre` la echa hacia atrás y `punta` sube la
+    parte de afuera. Con PLIEGUE quedan plegadas y pegadas al lomo. Se escribe como diferencia con el reposo del
+    modelo (PLIEGUE), porque la animación se suma a él."""
+    for s, lado in ((-1, "r"), (1, "l")):
+        d[f"vuelo_{lado}", "rot"] = [0, -s * (barre - PLIEGUE[1]), -s * (arriba - PLIEGUE[0])]
+        d[f"vuelo2_{lado}", "rot"] = [0, -s * (punta - PLIEGUE[2]), 0]
+        # abierta, la tela a lo largo; plegada, recogida (los dedos juntan la membrana): ESCALA_PLIEGUE
+        d[f"vuelo_{lado}", "scale"] = list(recoge)
+        d[f"vuelo2_{lado}", "scale"] = list(recoge2)
+
+
+def abrir(d, k, arriba=35.0, punta=10.0, barre=-5.0):
+    """Abre las alas grandes del adulto de plegadas (k = 0) a la postura dada (k = 1), soltando la tela recogida."""
+    m = lambda a, b: a + (b - a) * k  # noqa: E731
+    alas_adulto(d, m(PLIEGUE[0], arriba), m(PLIEGUE[2], punta), m(PLIEGUE[1], barre),
+                recoge=[m(ESCALA_PLIEGUE[q], 1.0) for q in range(3)], recoge2=[m(ESCALA_PLIEGUE2[q], 1.0) for q in range(3)])
+
+
 def cyc(vals, length, phase=0.0, ease=C):
     n = len(vals)
     out_ = {}
@@ -411,80 +436,89 @@ def modelo(elemento, forma):
              "punta": tr[-1][1], "hombro": (3.9, 7.9, 0.6), "vuelo": (3.9, 8.4, 0.6), "y_cabeza": (HY0, HY1), "frente": 14.2,
              "collar": (7.2, -3.4, 2.6)}
     else:
-        # ADULTO: un dragoncito: pecho y cadera, cuello, cabeza con cejas, hocico largo, mandíbula y colmillos, patas con garras,
-        # cola de cuatro tramos y alas grandes
-        Y0, Y1 = 3.0, 12.0
+        # ADULTO: una montura de verdad (la mide el render ×2: ~2.3 bloques de lomo, ~9 de largo, ~10 de alas). Pecho ancho y cadera
+        # fuerte, cuello largo de tres tramos que sube hacia adelante, cabeza más chica y fiera, patas de dos tramos con garras, cola
+        # larga de cinco tramos. La silla va en el lomo, detrás del cuello.
+        Y0, Y1 = 8.0, 18.6
 
         def panza(p):
             if p.cara == "down":
-                return abs(p.x) < 3.0
-            return p.cara == "north" and abs(p.x) < 3.0 and p.y < 9.0
+                return abs(p.x) < 4.0
+            return p.cara == "north" and abs(p.x) < 4.0 and p.y < 15.0
 
-        e.bone("cuerpo", [0, 7, 2], "flota")
-        e.redonda("cuerpo", [-4.5, 3.6, -4.2], [9, 7.6, 7.2], piel(Y0, Y1, panza), r=1.0,
-                  g={"u": 0.55, "d": 0.4, "e": 0.5, "w": 0.5, "n": 0.5}, lados="udewn")
-        e.redonda("cuerpo", [-4, 4.2, 3], [8, 6.4, 5.6], piel(Y0, Y1, panza), r=0.9, g={"u": 0.45, "d": 0.4, "e": 0.45, "w": 0.45, "s": 0.5},
+        e.bone("cuerpo", [0, 13, 0], "flota")
+        e.redonda("cuerpo", [-6, 8.5, -10], [12, 10, 10.5], piel(Y0, Y1, panza), r=1.3,
+                  g={"u": 0.6, "d": 0.45, "e": 0.55, "w": 0.55, "n": 0.55}, lados="udewn")
+        e.redonda("cuerpo", [-5.5, 9.0, -0.5], [11, 8.6, 10.5], piel(Y0, Y1, panza), r=1.2, g={"u": 0.5, "d": 0.45, "e": 0.5, "w": 0.5, "s": 0.55},
                   lados="udews")
-        e.caja("cuerpo", [-2.75, 3.05, -3.6], [5.5, 0.6, 11.6], piel(Y0, Y1, lambda p: True), caras=("down", "north", "south", "east", "west"))
-        e.bone("cuello", [0, 10, -3.5], "cuerpo")
-        e.caja("cuello", [-2.6, 8.6, -6.6], [5.2, 5.0, 4.4], piel(8.0, 17.0))
-        e.caja("cuello", [-2.3, 12.4, -8.0], [4.6, 3.6, 4.2], piel(8.0, 17.0))
-        e.caja("cuello", [-1.8, 8.9, -7.2], [3.6, 3.6, 0.7], piel(8.0, 17.0, lambda p: True))  # la garganta
-        e.caja("cuello", [-1.6, 12.3, -8.5], [3.2, 2.2, 0.6], piel(8.0, 17.0, lambda p: True))
-        e.bone("cabeza", [0, 15.5, -5.5], "cuello")
-        HY0, HY1 = 13.0, 20.0
+        e.caja("cuerpo", [-3.6, 8.0, -9.0], [7.2, 0.7, 18.5], piel(Y0, Y1, lambda p: True), caras=("down", "north", "south", "east", "west"))
+        # el cuello: tres tramos que suben hacia adelante, con la garganta clara
+        # el cuello: dos tramos largos inclinados 37° hacia adelante y arriba (sin escalones), con la garganta clara por abajo
+        e.bone("cuello", [0, 16, -9], "cuerpo")
+        CU = math.radians(37)
+        for (by, bz), w_, h_, L in (((16.0, -8.5), 7.0, 7.2, 10.0), ((16.0 + 6.5 * math.sin(CU), -8.5 - 6.5 * math.cos(CU)), 5.8, 6.0, 10.5)):
+            e.caja("cuello", [-w_ / 2, by - h_ / 2, bz - L], [w_, h_, L], piel(12.0, 28.0), rotation=[-37, 0, 0], pivot=[0, by, bz])
+            e.caja("cuello", [-w_ / 2 + 1.0, by - h_ / 2 - 0.6, bz - L + 0.5], [w_ - 2.0, 0.9, L - 1.0], piel(12.0, 28.0, lambda p: True),
+                   rotation=[-37, 0, 0], pivot=[0, by, bz])  # la garganta
+        e.bone("cabeza", [0, 25, -21], "cuello")
+        HY0, HY1 = 22.0, 28.6
 
         def carita(p):
-            if p.cara != "north" or p.z > -11.55:
+            if p.cara != "north" or p.z > -28.45:
                 return None
             gx, gy = tex(p)
-            if elemento == "sombra" and gy in (37, 38) and gx in (-1, 0):
+            if elemento == "sombra" and gy in (54, 55) and gx in (-1, 0):
                 return fijo(brillo)
             return None
 
-        e.redonda("cabeza", [-4, 13.6, -11.6], [8, 5.8, 7.4], sobre(piel(HY0, HY1), carita), r=0.8,
+        e.redonda("cabeza", [-3.6, 22.4, -28.5], [7.2, 5.6, 7.2], sobre(piel(HY0, HY1), carita), r=0.8,
                   g={"u": 0.5, "d": 0.3, "s": 0.45}, lados="uds")
         for s, lado in lados:
-            e.caja("cabeza", [lx(s, 4.0, 0.45), 14.4, -9.3], [0.45, 4.2, 4.3], piel(HY0, HY1))
-        e.caja("cabeza", [-2.75, 13.7, -15.6], [5.5, 3.3, 4.1], hocico(13.7, 17.0, narices=False))
-        e.caja("cabeza", [-1.75, 16.9, -15.2], [3.5, 0.7, 3.7], piel(HY0, HY1), caras=("up", "north", "east", "west"))
-        e.bone("mandibula", [0, 13.9, -11.5], "cabeza")
-        e.caja("mandibula", [-2.4, 12.7, -15.2], [4.8, 1.1, 4.4], quijada)
+            e.caja("cabeza", [lx(s, 3.6, 0.45), 23.0, -26.4], [0.45, 4.2, 4.4], piel(HY0, HY1))
+        e.caja("cabeza", [-2.6, 22.6, -33.6], [5.2, 3.2, 5.3], hocico(22.6, 25.8, narices=False))
+        e.caja("cabeza", [-1.8, 25.7, -33.2], [3.6, 0.6, 4.8], piel(HY0, HY1), caras=("up", "north", "east", "west"))
+        e.bone("mandibula", [0, 22.8, -28.2], "cabeza")
+        e.caja("mandibula", [-2.3, 21.4, -33.3], [4.6, 1.2, 5.1], quijada)
         marfil = lambda p: fijo((250, 244, 226))  # noqa: E731
         for s, lado in lados:
             ceja = mix(cuerpo_c, oscuro, 0.55)
-            e.caja("cabeza", [lx(s, 0.7, 3.2), 18.4, -12.0], [3.2, 1.0, 2.2], lambda p, c=ceja: luz(c, 0.1) if p.cara == "up" else c,
-                   rotation=[0, 0, AFUERA * 11 * s], pivot=[2.3 * s, 18.9, -11])
-            e.caja("cabeza", [lx(s, 1.2, 1.0), 16.6, -15.95], [1.0, 0.9, 0.8], lambda p: NEGRO if p.cara == "north" and p.iy == 0 else mix(cuerpo_c, oscuro, 0.3))
-            e.caja("cabeza", [lx(s, 1.7, 0.6), 12.9, -15.45], [0.6, 0.9, 0.6], marfil)  # colmillos
-            e.bone(f"ojo_{lado}", [2.4 * s, 17.2, -11.65], "cabeza")
-            e.lamina(f"ojo_{lado}", [lx(s, 1.0, 3.0), 16.0, -11.7], [3.0, 2.5, 0], arte(OJO_ADULTO, col_ojo, espejo=s > 0), caras=("north",))
-            e.lamina(f"ojo_{lado}", [4.06 * s, 16.5, -11.6], [0, 2.0, 2.0], arte(OJO_LADO_ADULTO, col_ojo), caras=("east" if s > 0 else "west",))
-            # una púa en cada quijada, hacia atrás y hacia afuera
-            e.caja("cabeza", [lx(s, 4.1, 1.0), 14.0, -6.8], [1.0, 1.0, 2.8], cuerno(mix(cuerpo_c, oscuro, 0.5), (250, 244, 226)),
-                   rotation=[0, GIRA * 24 * s, 0], pivot=[4.2 * s, 14.5, -6.8])
-            e.bone(f"brazo_{lado}", [4.4 * s, 6.8, -2], "cuerpo")
-            e.redonda(f"brazo_{lado}", [lx(s, 3.6, 3.2), 4.4, -3.8], [3.2, 4.0, 3.6], pata(0.0, 9.0), r=0.6, g=0.4, lados="e" if s > 0 else "w")
-            e.caja(f"brazo_{lado}", [lx(s, 3.9, 2.6), 1.4, -3.4], [2.6, 3.2, 2.6], pata(0.0, 8.0))
-            e.caja(f"brazo_{lado}", [lx(s, 3.6, 3.2), 0.0, -4.9], [3.2, 1.5, 4.2], pata(0.0, 7.0, dedos=True))
-            e.bone(f"pie_{lado}", [4.3 * s, 7.2, 5.6], "cuerpo")
-            e.redonda(f"pie_{lado}", [lx(s, 3.2, 3.6), 3.4, 3.6], [3.6, 5.4, 4.8], pata(0.0, 10.0), r=0.7, g=0.5, lados="e" if s > 0 else "w")
-            e.caja(f"pie_{lado}", [lx(s, 3.6, 2.8), 1.3, 5.6], [2.8, 2.4, 2.8], pata(0.0, 8.0))
-            e.caja(f"pie_{lado}", [lx(s, 3.3, 3.4), 0.0, 3.2], [3.4, 1.5, 5.2], pata(0.0, 7.0, dedos=True))
+            e.caja("cabeza", [lx(s, 0.5, 3.4), 27.4, -29.0], [3.4, 1.0, 2.4], lambda p, c=ceja: luz(c, 0.1) if p.cara == "up" else c,
+                   rotation=[0, 0, AFUERA * 14 * s], pivot=[2.2 * s, 27.9, -28])
+            e.caja("cabeza", [lx(s, 1.0, 1.0), 25.0, -33.9], [1.0, 0.9, 0.8], lambda p: NEGRO if p.cara == "north" and p.iy == 0 else mix(cuerpo_c, oscuro, 0.3))
+            e.caja("cabeza", [lx(s, 1.6, 0.6), 21.7, -33.1], [0.6, 1.0, 0.6], marfil)  # colmillos
+            e.caja("cabeza", [lx(s, 1.6, 0.5), 21.8, -31.0], [0.5, 0.8, 0.5], marfil)
+            e.bone(f"ojo_{lado}", [2.3 * s, 26.6, -28.55], "cabeza")
+            e.lamina(f"ojo_{lado}", [lx(s, 0.9, 3.0), 25.5, -28.6], [3.0, 2.5, 0], arte(OJO_ADULTO, col_ojo, espejo=s > 0), caras=("north",))
+            e.lamina(f"ojo_{lado}", [3.66 * s, 25.7, -28.3], [0, 2.0, 2.0], arte(OJO_LADO_ADULTO, col_ojo), caras=("east" if s > 0 else "west",))
+            # púas en las quijadas, hacia atrás y afuera
+            e.caja("cabeza", [lx(s, 3.5, 1.0), 22.9, -23.8], [1.0, 1.0, 3.2], cuerno(mix(cuerpo_c, oscuro, 0.5), (250, 244, 226)),
+                   rotation=[0, GIRA * 24 * s, 0], pivot=[3.6 * s, 23.4, -23.8])
+            # patas delanteras: brazo, antebrazo y mano con tres garras
+            e.bone(f"brazo_{lado}", [5.2 * s, 13, -6], "cuerpo")
+            e.redonda(f"brazo_{lado}", [lx(s, 4.0, 4.2), 6.5, -8.6], [4.2, 7.5, 4.6], pata(0.0, 15.0), r=0.7, g=0.45, lados="e" if s > 0 else "w")
+            e.caja(f"brazo_{lado}", [lx(s, 4.4, 3.4), 2.0, -8.1], [3.4, 5.0, 3.4], pata(0.0, 12.0))
+            e.caja(f"brazo_{lado}", [lx(s, 4.0, 4.2), 0.0, -10.3], [4.2, 2.0, 5.0], pata(0.0, 9.0, dedos=True))
+            # patas traseras: muslo grande, pantorrilla y pie largo
+            e.bone(f"pie_{lado}", [5.0 * s, 13.5, 5.5], "cuerpo")
+            e.redonda(f"pie_{lado}", [lx(s, 3.6, 5.0), 6.5, 1.5], [5.0, 9.0, 8.0], pata(0.0, 16.0), r=0.9, g=0.55, lados="e" if s > 0 else "w")
+            e.caja(f"pie_{lado}", [lx(s, 4.1, 3.6), 1.8, 6.0], [3.6, 5.6, 3.6], pata(0.0, 12.0))
+            e.caja(f"pie_{lado}", [lx(s, 3.8, 4.2), 0.0, 2.4], [4.2, 2.0, 7.0], pata(0.0, 9.0, dedos=True))
             for j in range(3):  # garras
-                e.caja(f"brazo_{lado}", [lx(s, 3.75 + j * 1.1, 0.7), 0.0, -5.6], [0.7, 0.8, 0.8], marfil)
-                e.caja(f"pie_{lado}", [lx(s, 3.5 + j * 1.15, 0.7), 0.0, 2.5], [0.7, 0.8, 0.8], marfil)
-        e.bone("objeto", [0, 13.2, -17.6], "cabeza")  # lo lleva en el hocico
+                e.caja(f"brazo_{lado}", [lx(s, 4.2 + j * 1.3, 0.8), 0.0, -11.1], [0.8, 1.0, 1.0], marfil)
+                e.caja(f"pie_{lado}", [lx(s, 4.0 + j * 1.3, 0.8), 0.0, 1.6], [0.8, 1.0, 1.0], marfil)
+        e.bone("objeto", [0, 22.0, -35.4], "cabeza")  # lo lleva en el hocico
         abajo = lambda p: p.cara == "down"  # noqa: E731
-        tr = cola([0, 7.3, 8.4], [("cola", 4.8, 3.7, 3, piel(4.5, 9.6, abajo)), ("cola", 4.4, 2.9, 9, piel(4.5, 9.2, abajo)),
-                                  ("cola2", 4.2, 2.2, 17, piel(4.5, 8.8, abajo)), ("cola2", 3.4, 1.5, 28, piel(4.5, 8.4))], "cuerpo")
-        K = {"h": "cabeza", "k": 1.45, "top": 19.9, "zc": -7.9, "zf": -11.6, "zb": -4.2, "hw": 4.0, "oreja": (3.2, 19.3, -6.4),
-             "mejilla": (4.5, 16.4, -7.0),
-             "lomo": [("cuello", 13.5, -3.3, 0.8), ("cuerpo", 11.9, -1.8, 1.0), ("cuerpo", 11.9, 0.9, 1.1), ("cuerpo", 11.1, 4.2, 1.0),
-                      ("cuerpo", 11.1, 6.6, 0.85)] + [(b, (a[1] + f[1]) / 2 + g / 2 - 0.1, (a[2] + f[2]) / 2, 0.75 - 0.12 * i)
-                                                      for i, (a, f, b, g) in enumerate(tr[:3])],
-             "punta": tr[-1][1], "hombro": (4.3, 8.6, 5.0), "vuelo": (4.6, 11.4, 0.4), "y_cabeza": (HY0, HY1), "frente": 18.2,
-             "collar": (9.6, -5.2, 3.4)}
+        tr = cola([0, 13.6, 9.6], [("cola", 7.0, 5.6, 3, piel(10.0, 17.0, abajo)), ("cola", 6.5, 4.6, 6, piel(10.0, 16.5, abajo)),
+                                   ("cola2", 6.5, 3.6, 8, piel(10.0, 16.0, abajo)), ("cola2", 6.0, 2.6, 12, piel(10.0, 15.5, abajo)),
+                                   ("cola2", 5.0, 1.8, 18, piel(10.0, 15.0))], "cuerpo")
+        K = {"h": "cabeza", "k": 1.45, "top": 28.3, "zc": -25.0, "zf": -28.5, "zb": -21.3, "hw": 3.6, "oreja": (2.9, 27.8, -23.2),
+             "mejilla": (3.9, 25.0, -23.8),
+             "lomo": [("cuello", 21.2, -10.6, 0.95), ("cuello", 24.4, -14.9, 0.9), ("cuello", 27.2, -18.9, 0.8), ("cuerpo", 18.7, -7.0, 1.15),
+                      ("cuerpo", 18.9, -2.2, 1.2),
+                      ("cuerpo", 17.8, 2.8, 1.15), ("cuerpo", 17.7, 7.0, 1.0)]
+                     + [(b, (a[1] + f[1]) / 2 + g / 2 - 0.1, (a[2] + f[2]) / 2, 0.95 - 0.13 * i) for i, (a, f, b, g) in enumerate(tr[:4])],
+             "punta": tr[-1][1], "hombro": (5.4, 16.2, -1.5), "vuelo": (5.8, 18.0, -5.5), "y_cabeza": (HY0, HY1), "frente": 27.6,
+             "collar": (19.0, -14.0, 4.4)}
 
     # ------------------------------------------------------------------ huesos de los adornos (iguales en todas las edades)
     h, k, top, zc, zf, zb, hw = K["h"], K["k"], K["top"], K["zc"], K["zf"], K["zb"], K["hw"]
@@ -622,8 +656,8 @@ def modelo(elemento, forma):
             alas("ala_{}", (hx, hy, hz), 6.8, 5.4, f_ala_dragon(dedo, naranja, amarillo, brilla=True), ancla=0.62, sube=12, doblez=0.30,
                  varillas=huesos_dragon(0.7, 0.45, dedo))
         else:
-            alas("vuelo_{}", (vx, vy, vz), 17, 12.5, f_ala_dragon(dedo, rojo, amarillo, brilla=True), ancla=0.66, sube=8, doblez=0.30,
-                 varillas=huesos_dragon(1.3, 0.8, dedo))
+            alas("vuelo_{}", (vx, vy, vz), 35, 22, f_ala_dragon(dedo, rojo, amarillo, brilla=True), ancla=0.66, sube=8, doblez=0.30,
+                 varillas=huesos_dragon(2.1, 1.3, dedo))
     elif elemento == "agua":
         rosa, rosa2 = (255, 128, 186), (255, 208, 230)
         linea = mix(acento, oscuro, 0.3)
@@ -658,9 +692,9 @@ def modelo(elemento, forma):
             alas("ala_{}", (hx, hy - 0.6, hz), 4.8, 4.8, f_aleta(acento, brillo, linea, n=4), ancla=0.5, sube=10)
         else:
             # alas de dragón marino: brazo y dedos con la tela entre ellos
-            alas("vuelo_{}", (vx, vy, vz), 16.5, 12.5, f_ala_dragon(mix(linea, oscuro, 0.3), mix(acento, cuerpo_c, 0.35), brillo, brilla=True),
-                 ancla=0.66, sube=8, doblez=0.30, varillas=huesos_dragon(1.2, 0.75, mix(linea, oscuro, 0.3), garra=brillo))
-            alas("ala_{}", (hx, hy - 1.2, hz), 4.8, 4.2, f_aleta(acento, brillo, linea, n=4), ancla=0.5, sube=-25)
+            alas("vuelo_{}", (vx, vy, vz), 34, 22, f_ala_dragon(mix(linea, oscuro, 0.3), mix(acento, cuerpo_c, 0.35), brillo, brilla=True),
+                 ancla=0.66, sube=8, doblez=0.30, varillas=huesos_dragon(2.0, 1.2, mix(linea, oscuro, 0.3), garra=brillo))
+            alas("ala_{}", (hx, hy - 1.2, hz), 8.0, 7.0, f_aleta(acento, brillo, linea, n=4), ancla=0.5, sube=-25)
     elif elemento == "tierra":
         verde, verde2, nervio = acento, (158, 224, 114), mix(acento, oscuro, 0.55)
         madera = cuerno((112, 78, 42), (176, 136, 84), eje="y")
@@ -715,10 +749,10 @@ def modelo(elemento, forma):
         elif joven:
             alas("ala_{}", (hx, hy, hz), 5.8, 3.6, hoja, ancla=0.5, sube=24, mitades=12, varillas=nervio_3d(0.5))
         else:
-            alas("vuelo_{}", (vx, vy, vz), 15.5, 9.5, f_hoja(verde, verde2, nervio, muescas=0.32), ancla=0.5, sube=22, mitades=14,
-                 varillas=nervio_3d(0.9))
-            alas("ala_{}", (vx, vy - 1.2, vz + 0.6), 11, 6.5, f_hoja(mix(verde, oscuro, 0.18), verde2, nervio, muescas=0.25), ancla=0.5, sube=-14,
-                 barre=22, mitades=12, varillas=nervio_3d(0.7))
+            alas("vuelo_{}", (vx, vy, vz), 31, 17.5, f_hoja(verde, verde2, nervio, muescas=0.32), ancla=0.5, sube=22, mitades=14,
+                 varillas=nervio_3d(1.5))
+            alas("vuelo_{}", (vx, vy - 1.2, vz + 0.6), 22, 12, f_hoja(mix(verde, oscuro, 0.18), verde2, nervio, muescas=0.25), ancla=0.5, sube=-14,
+                 barre=22, mitades=12, varillas=nervio_3d(1.2), doblez=31 * 0.42 / 22)
     elif elemento == "aire":
         nube_c, nube_s = (252, 253, 255), (200, 214, 250)
 
@@ -760,11 +794,11 @@ def modelo(elemento, forma):
         else:
             def brazo_pluma(s, b1, b2, P, z):
                 pint = lambda p: mix(nube_s, nube_c, clamp(p.iy / max(1, p.ny - 1) * 1.6))  # noqa: E731
-                varilla(b1, s, P(0.0, arco_ala(0.0) - 0.05), P(0.45, arco_ala(0.45) - 0.03), 1.6, pint, z - 0.35, prof=1.4)
-                varilla(b2, s, P(0.45, arco_ala(0.45) - 0.03), P(0.80, arco_ala(0.80) - 0.03), 1.2, pint, z - 0.35, prof=1.1)
+                varilla(b1, s, P(0.0, arco_ala(0.0) - 0.05), P(0.45, arco_ala(0.45) - 0.03), 2.6, pint, z - 0.35, prof=2.2)
+                varilla(b2, s, P(0.45, arco_ala(0.45) - 0.03), P(0.80, arco_ala(0.80) - 0.03), 2.0, pint, z - 0.35, prof=1.8)
 
             # plumas en tres filas, una delante de otra: las largas de la orilla, las medianas y las del hombro
-            alas("vuelo_{}", (vx, vy, vz), 17.5, 13, [
+            alas("vuelo_{}", (vx, vy, vz), 35, 23, [
                 (f_plumas(mix(nube_c, acento, 0.35), acento, linea, n=8, largo=1.0), 0, 0.3),
                 (f_plumas(nube_c, mix(nube_c, acento, 0.45), linea, n=7, largo=0.60), 0.3, 0.3),
                 (f_plumas(nube_c, nube_c, mix(nube_c, linea, 0.5), n=6, largo=0.30), 0.6, 0.22)], ancla=0.64, sube=8, doblez=0.45,
@@ -825,10 +859,10 @@ def modelo(elemento, forma):
             alas("ala_{}", (hx, hy, hz), 6.2, 6.6, f_ala_hada(oro, oro2, vena, BLANCO), ancla=0.46, sube=8, doblez=0.45, varillas=venas(0.4, False))
         else:
             # el lóbulo de arriba y el de abajo van aparte (cada uno aletea a su ritmo, como una mariposa)
-            alas("vuelo_{}", (vx, vy, vz), 15.5, 15, f_ala_hada(oro, oro2, vena, BLANCO, lobulos="a"), ancla=0.46, sube=10, doblez=0.45,
-                 varillas=venas(0.7, True))
-            alas("ala_{}", (vx, vy - 0.4, vz + 0.5), 15.5, 15, f_ala_hada(oro, oro2, vena, BLANCO, lobulos="b"), ancla=0.46, sube=-4, barre=26,
-                 doblez=0.36)
+            alas("vuelo_{}", (vx, vy, vz), 31, 28, f_ala_hada(oro, oro2, vena, BLANCO, lobulos="a"), ancla=0.46, sube=10, doblez=0.45,
+                 varillas=venas(1.2, True))
+            alas("vuelo_{}", (vx, vy - 0.4, vz + 0.5), 31, 28, f_ala_hada(oro, oro2, vena, BLANCO, lobulos="b"), ancla=0.46, sube=-4, barre=26,
+                 doblez=0.45)
     else:  # sombra
         morado, lila = acento, brillo
         piel_o = mix(cuerpo_c, oscuro, 0.35)
@@ -866,8 +900,8 @@ def modelo(elemento, forma):
             alas("ala_{}", (hx, hy, hz), 7.0, 5.6, f_ala_dragon(dedo, mix(morado, oscuro, 0.45), morado), ancla=0.62, sube=12, doblez=0.30,
                  varillas=huesos_dragon(0.7, 0.45, dedo, garra=lila))
         else:
-            alas("vuelo_{}", (vx, vy, vz), 17.5, 12.5, f_ala_dragon(dedo, mix(morado, oscuro, 0.5), mix(morado, lila, 0.4)), ancla=0.66, sube=8,
-                 doblez=0.30, varillas=huesos_dragon(1.3, 0.8, dedo, garra=lila))
+            alas("vuelo_{}", (vx, vy, vz), 35, 22, f_ala_dragon(dedo, mix(morado, oscuro, 0.5), mix(morado, lila, 0.4)), ancla=0.66, sube=8,
+                 doblez=0.30, varillas=huesos_dragon(2.1, 1.3, dedo, garra=lila))
     if adulto:
         # la corona del adulto: seis gemas que giran sobre su cabeza
         for j in range(6):
@@ -877,7 +911,7 @@ def modelo(elemento, forma):
             cruz("halo", x, y, z, 1.8, 2.4, f_destello(mix(acento, brillo, 0.3), BLANCO), borde=None)
     if adulto:
         # la forma final: una joya de su elemento en el pecho, engarzada en oro (brilla de noche), y púas en los hombros
-        e.bone("joya", [0, 8.4, -4.6], "cuerpo")
+        e.bone("joya", [0, 13.0, -10.2], "cuerpo")
         oro_j = lambda p: fijo((250, 214, 96)) if p.cara in ("up", "north") else (214, 170, 60)  # noqa: E731
 
         piedra = {"fuego": (240, 40, 40), "agua": (40, 140, 255), "tierra": (40, 200, 90), "aire": (170, 235, 255), "luz": (255, 255, 235),
@@ -891,15 +925,15 @@ def modelo(elemento, forma):
             elif p.cara != "north":
                 c = luz(c, -0.2)
             return fijo(c)
-        e.caja("joya", [-2.0, 7.0, -4.95], [4.0, 4.0, 0.6], oro_j)
-        e.caja("joya", [-1.4, 7.6, -5.45], [2.8, 2.8, 0.7], gema)
-        e.caja("joya", [-0.6, 11.0, -4.85], [1.2, 0.8, 0.5], oro_j)
-        e.caja("joya", [-0.6, 6.2, -4.85], [1.2, 0.8, 0.5], oro_j)
+        e.caja("joya", [-2.0, 11.0, -10.55], [4.0, 4.0, 0.6], oro_j)
+        e.caja("joya", [-1.4, 11.6, -11.05], [2.8, 2.8, 0.7], gema)
+        e.caja("joya", [-0.6, 15.0, -10.45], [1.2, 0.8, 0.5], oro_j)
+        e.caja("joya", [-0.6, 10.2, -10.45], [1.2, 0.8, 0.5], oro_j)
         for s_ in (-1, 1):
-            e.caja("cuerpo", [3.1 * s_ - 0.6, 10.6, -2.6], [1.2, 2.4, 1.2], cuerno(mix(cuerpo_c, oscuro, 0.5), (250, 244, 226), eje="y"),
-                   rotation=[-30, 0, AFUERA * 25 * s_], pivot=[3.1 * s_, 10.6, -2.0])
-            e.caja("cuerpo", [3.0 * s_ - 0.45, 10.4, 0.2], [0.9, 1.8, 0.9], cuerno(mix(cuerpo_c, oscuro, 0.5), (250, 244, 226), eje="y"),
-                   rotation=[-35, 0, AFUERA * 25 * s_], pivot=[3.0 * s_, 10.4, 0.6])
+            e.caja("cuerpo", [4.6 * s_ - 0.7, 17.6, -9.0], [1.4, 2.8, 1.4], cuerno(mix(cuerpo_c, oscuro, 0.5), (250, 244, 226), eje="y"),
+                   rotation=[-30, 0, AFUERA * 28 * s_], pivot=[4.6 * s_, 17.6, -8.3])
+            e.caja("cuerpo", [4.8 * s_ - 0.5, 16.8, 3.8], [1.0, 2.0, 1.0], cuerno(mix(cuerpo_c, oscuro, 0.5), (250, 244, 226), eje="y"),
+                   rotation=[-35, 0, AFUERA * 28 * s_], pivot=[4.8 * s_, 16.8, 4.3])
     if adulto:
         # las monturas (se ven solo si se las pusiste: el juego oculta o muestra "montura" y "montura2"; con alguna puesta se
         # esconden las púas del lomo). La primera va donde te sientas tú (justo detrás del cuello); la segunda, más atrás.
@@ -922,23 +956,29 @@ def modelo(elemento, forma):
             return c
 
         dorado_m = lambda p: fijo((246, 206, 84)) if p.cara == "up" else (214, 170, 60)  # noqa: E731
-        for hueso, z0, y0, faldas in (("montura", -2.0, 11.5, True), ("montura2", 3.6, 11.1, False)):
+        for hueso, z0, y0, faldas in (("montura", -3.6, 18.5, True), ("montura2", 4.4, 17.6, False)):
             e.bone(hueso, [0, y0, z0], "cuerpo")
-            e.caja(hueso, [-4.0, y0, z0 - 3.0], [8.0, 0.7, 6.0], manta)
+            e.caja(hueso, [-5.4, y0, z0 - 3.4], [10.8, 0.7, 6.8], manta)
             if faldas:
                 for s_ in (-1, 1):
-                    e.caja(hueso, [4.0 if s_ > 0 else -4.6, y0 - 2.6, z0 - 2.6], [0.6, 3.3, 5.0], manta, caras=("east", "west", "north", "south", "down"))
-            e.caja(hueso, [-2.6, y0 + 0.7, z0 - 2.3], [5.2, 0.8, 4.4], cuero)
-            e.caja(hueso, [-2.4, y0 + 1.5, z0 + 1.4], [4.8, 1.2, 0.8], cuero)  # el respaldo
-            e.caja(hueso, [-0.6, y0 + 1.5, z0 - 2.6], [1.2, 1.4, 0.9], dorado_m)  # el pomo de enfrente
+                    e.caja(hueso, [5.4 if s_ > 0 else -6.0, y0 - 3.4, z0 - 3.0], [0.6, 4.1, 6.0], manta, caras=("east", "west", "north", "south", "down"))
+            e.caja(hueso, [-3.0, y0 + 0.7, z0 - 2.6], [6.0, 0.9, 5.0], cuero)
+            e.caja(hueso, [-2.8, y0 + 1.6, z0 + 1.6], [5.6, 1.5, 0.9], cuero)  # el respaldo
+            e.caja(hueso, [-0.7, y0 + 1.6, z0 - 2.9], [1.4, 1.7, 1.0], dorado_m)  # el pomo de enfrente
             for s_ in (-1, 1):  # correas y estribos
-                x = 4.6 if s_ > 0 else -5.0
-                e.caja(hueso, [x, y0 - 4.6, z0 - 0.3], [0.4, 4.6, 0.6], cuero)
-                e.caja(hueso, [x - 0.05, y0 - 5.6, z0 - 0.8], [0.5, 1.0, 1.6], dorado_m)
+                x = 6.0 if s_ > 0 else -6.5
+                e.caja(hueso, [x, y0 - 6.0, z0 - 0.3], [0.5, 6.0, 0.7], cuero)
+                e.caja(hueso, [x - 0.05, y0 - 7.1, z0 - 0.9], [0.6, 1.1, 1.9], dorado_m)
     for fmt in ("ala", "vuelo"):
         for s, lado in lados:
             if not e.tiene(f"{fmt}2_{lado}"):
                 e.bone(f"{fmt}2_{lado}", e._hueso(f"{fmt}_{lado}")["pivot"], f"{fmt}_{lado}")
+    if adulto:
+        # en reposo, las alas grandes van PLEGADAS y pegadas al cuerpo (acostadas con 90° en x y barridas hacia atrás); las
+        # animaciones las abren (ver alas_adulto): así nunca parecen velas paradas
+        for s, lado in lados:
+            e._hueso(f"vuelo_{lado}")["rotation"] = [90, -s * PLIEGUE[1], -s * PLIEGUE[0]]
+            e._hueso(f"vuelo2_{lado}")["rotation"] = [0, -s * PLIEGUE[2], 0]
     nombre = f"spiritling_{elemento}_{forma}"
     geo = os.path.join(A, "geo", nombre + ".geo.json")
     g, tam = e.build(geo, os.path.join(A, "textures", "entity", nombre + ".png"))
@@ -1012,6 +1052,10 @@ def vivo(t, T=3.0, alas=1.0, cola=1.0, veces=(), Ta=0.5, giro_halo=120.0):
     d["ala2_r", "rot"] = [0, 16 * alas * f2, 0]
     d["ala2_l", "rot"] = [0, -16 * alas * f2, 0]
     g, g2, g3 = sn(t, T / 2), sn(t, T / 2, -0.18), sn(t, T / 2, 0.25)
+    d["vuelo_r", "scale"] = list(ESCALA_PLIEGUE)  # (las alas grandes del adulto van plegadas salvo que la animación las abra)
+    d["vuelo_l", "scale"] = list(ESCALA_PLIEGUE)
+    d["vuelo2_r", "scale"] = list(ESCALA_PLIEGUE2)
+    d["vuelo2_l", "scale"] = list(ESCALA_PLIEGUE2)
     d["vuelo_r", "rot"] = [0, 2 + 6 * g3, -2 + 24 * alas * g]
     d["vuelo_l", "rot"] = [0, -2 - 6 * g3, 2 - 24 * alas * g]
     d["vuelo2_r", "rot"] = [0, 8 * alas * g2, 16 * alas * g2]
@@ -1113,11 +1157,9 @@ def animaciones():
         pon(d, "cola", "rot", [clave(t, [(0, 0), (0.55, -35), (1.3, 0)]), 0, 0])
         pon(d, "cola2", "rot", [clave(t, [(0, 0), (0.65, -25), (1.3, 0)]), 0, 0])
         v = clave(t, [(0, [0, 0, 0]), (0.35, [0, 30, -20]), (0.55, [0, -10, 40]), (1.0, [0, -10, 40]), (1.3, [0, 0, 0])])
-        pon(d, "vuelo_r", "rot", v)
-        pon(d, "vuelo_l", "rot", [0, -v[1], -v[2]])
-        v2 = clave(t, [(0, 0), (0.35, 30), (0.62, -24), (1.0, -24), (1.3, 0)])  # la punta se pliega y luego se abre de golpe
-        pon(d, "vuelo2_r", "rot", [0, v2, 0])
-        pon(d, "vuelo2_l", "rot", [0, -v2, 0])
+        # (el adulto) abre las alas de golpe y las sacude
+        abrir(d, clave(t, [(0, 0), (0.35, 0.5), (0.55, 1), (1.0, 1), (1.3, 0)]), arriba=30 + v[2] * 0.4, punta=10, barre=-6)
+
         al = clave(t, [(0, 0), (0.35, 40), (0.55, -40), (1.0, -40), (1.3, 0)])
         pon(d, "ala_r", "rot", [0, al, 0])
         pon(d, "ala_l", "rot", [0, -al, 0])
@@ -1158,10 +1200,6 @@ def animaciones():
         pon(d, "ala_l", "rot", [0, -60, 0])
         pon(d, "ala2_r", "rot", [0, 30, 0])
         pon(d, "ala2_l", "rot", [0, -30, 0])
-        pon(d, "vuelo_r", "rot", [0, 55, -30 + 2 * b])
-        pon(d, "vuelo_l", "rot", [0, -55, 30 - 2 * b])
-        pon(d, "vuelo2_r", "rot", [0, 40, 0])
-        pon(d, "vuelo2_l", "rot", [0, -40, 0])
         pon(d, "cuello", "rot", [25, 0, 0])
         pon(d, "cabeza", "rot", [18 + 1.5 * b, 0, 10])
         pon(d, "oreja_r", "rot", [0, 0, 16 - 6 * golpe(t, 1.0, 1.3)])
@@ -1248,10 +1286,6 @@ def animaciones():
         pon(d, "cola2", "rot", [60 * bola, 0, 0])
         pon(d, "punta", "rot", [45 * bola, 0, 0])
         tiembla = 4 * sn(t, 0.12) * clave(t, [(0, 0), (3.5, 0), (5.0, 1)])
-        pon(d, "vuelo_r", "rot", [0, 75 * bola, -35 * bola + tiembla])
-        pon(d, "vuelo_l", "rot", [0, -75 * bola, 35 * bola - tiembla])
-        pon(d, "vuelo2_r", "rot", [0, 65 * bola, 0])
-        pon(d, "vuelo2_l", "rot", [0, -65 * bola, 0])
         pon(d, "ala_r", "rot", [0, 65 * bola, 0])
         pon(d, "ala_l", "rot", [0, -65 * bola, 0])
         pon(d, "ala2_r", "rot", [0, 40 * bola, 0])
@@ -1286,10 +1320,8 @@ def animaciones():
         tiembla = 4 * sn(t, 0.12) * ruge
         ale = sn(t, 0.55) * clave(t, [(0, 0), (1.8, 0), (2.1, 1), (2.8, 0.7)])
         abiertas = clave(t, [(0, 0), (0.45, 1), (1.8, 1), (2.4, 0.3), (2.8, 0)])
-        pon(d, "vuelo_r", "rot", [0, 75 * bola - 15 * abiertas, -35 * bola + 48 * abiertas + tiembla + 24 * ale])
-        pon(d, "vuelo_l", "rot", [0, -75 * bola + 15 * abiertas, 35 * bola - 48 * abiertas - tiembla - 24 * ale])
-        pon(d, "vuelo2_r", "rot", [0, 65 * bola - 28 * abiertas, 14 * sn(t, 0.55, -0.2) * abre])
-        pon(d, "vuelo2_l", "rot", [0, -65 * bola + 28 * abiertas, -14 * sn(t, 0.55, -0.2) * abre])
+        # (el adulto) despliega las alas enormes, tiemblan y dan un aletazo
+        abrir(d, abiertas, arriba=38 + tiembla + 24 * ale, punta=12 + 14 * sn(t, 0.55, -0.2) * abre, barre=-8)
         pon(d, "ala_r", "rot", [0, 65 * bola - 42 * abiertas - 20 * ale, 0])
         pon(d, "ala_l", "rot", [0, -65 * bola + 42 * abiertas + 20 * ale, 0])
         pon(d, "ala2_r", "rot", [0, 40 * bola - 24 * abiertas, 0])
@@ -1347,10 +1379,6 @@ def animaciones():
         pon(d, "ala_l", "rot", [0, -60, 0])
         pon(d, "ala2_r", "rot", [0, 35, 0])
         pon(d, "ala2_l", "rot", [0, -35, 0])
-        pon(d, "vuelo_r", "rot", [0, 60, -35])
-        pon(d, "vuelo_l", "rot", [0, -60, 35])
-        pon(d, "vuelo2_r", "rot", [0, 45, 0])
-        pon(d, "vuelo2_l", "rot", [0, -45, 0])
         pon(d, "cuello", "rot", [30, 0, 0])
         pon(d, "cabeza", "rot", [25, 0, 0])
         pon(d, "oreja_r", "rot", [-38, 0, 12])
@@ -1368,10 +1396,6 @@ def animaciones():
         pon(d, "pie_l", "rot", [-38 + 12 * sn(t, 1.2, 0.5), 0, 0])
         pon(d, "brazo_r", "rot", [0, 0, 12])
         pon(d, "brazo_l", "rot", [0, 0, -12])
-        pon(d, "vuelo_r", "rot", [0, 40, -16 + 3 * sn(t, 2.4)])
-        pon(d, "vuelo_l", "rot", [0, -40, 16 - 3 * sn(t, 2.4)])
-        pon(d, "vuelo2_r", "rot", [0, 30, 0])
-        pon(d, "vuelo2_l", "rot", [0, -30, 0])
         o = golpe(t, 2.9, 3.2)
         pon(d, "oreja_r", "rot", [-8 * o, 0, 8 * o])
         pon(d, "oreja_l", "rot", [-8 * o, 0, -8 * o])
@@ -1429,14 +1453,7 @@ def animaciones():
     # Las alas del adulto en vuelo van horizontales (antes iban como velas paradas): «vuelo» rota 90° en X para acostar la membrana
     # hacia atrás; en Z sube (+) o baja (-) el ala; en Y la barre hacia atrás (+); «vuelo2» (la punta) sube con +Y respecto al ala.
     def alas(d, arriba, punta=0.0, barre=0.0):
-        pon(d, "vuelo_r", "rot", [90, 14 + barre, -8 + arriba])
-        pon(d, "vuelo_l", "rot", [90, -14 - barre, 8 - arriba])
-        pon(d, "vuelo2_r", "rot", [0, 34 + punta, 0])
-        pon(d, "vuelo2_l", "rot", [0, -34 - punta, 0])
-        pon(d, "ala_r", "rot", [0, 0, 0])
-        pon(d, "ala_l", "rot", [0, 0, 0])
-        pon(d, "ala2_r", "rot", [0, 0, 0])
-        pon(d, "ala2_l", "rot", [0, 0, 0])
+        alas_adulto(d, arriba, punta, barre)
 
     def recogido(d, k=1.0):
         """Patas recogidas hacia atrás, como un ave en vuelo."""
@@ -1447,7 +1464,7 @@ def animaciones():
 
     def plegadas(d, mueve=0.0):
         """Alas plegadas y pegadas a los costados (en el suelo): no parecen velas."""
-        alas(d, 5 + mueve, punta=-70, barre=80)
+        alas_adulto(d, PLIEGUE[0] + mueve, punta=PLIEGUE[2], barre=PLIEGUE[1], recoge=ESCALA_PLIEGUE, recoge2=ESCALA_PLIEGUE2)
 
     # ---- caminar: paso de cuatro patas (diagonales juntas), el lomo se mece, la cola ondea, las alas plegadas
     def caminar(t):
@@ -1742,8 +1759,8 @@ def animaciones():
         pon(d, "ala_r", "rot", [0, al, 0])
         pon(d, "ala_l", "rot", [0, -al, 0])
         v = clave(t, [(0, [0, 0, 0]), (0.45, [0, 40, -30]), (0.55, [0, -15, 50]), (0.85, [0, -10, 40]), (1.0, [0, 0, 0])])
-        pon(d, "vuelo_r", "rot", v)
-        pon(d, "vuelo_l", "rot", [0, -v[1], -v[2]])
+        # (el adulto) abre las alas de golpe y las sacude
+        abrir(d, clave(t, [(0, 0), (0.35, 0.5), (0.55, 1), (1.0, 1), (1.3, 0)]), arriba=30 + v[2] * 0.4, punta=10, barre=-6)
         pon(d, "cresta", "scale", clave(t, [(0, [1, 1, 1]), (0.45, [1.4, 1.6, 1.4]), (0.7, [1.1, 1.2, 1.1]), (1.0, [1, 1, 1])]))
         pon(d, "cola", "rot", [clave(t, [(0, 0), (0.45, -30), (0.6, 20), (1.0, 0)]), 0, 0])
         o = clave(t, [(0, 0), (0.45, -35), (1.0, 0)])
@@ -1808,13 +1825,14 @@ def animaciones():
         bate = clave(t, [(0, 0), (0.35, 0), (0.55, 1), (0.75, -0.6), (0.95, 1), (1.15, -0.4), (1.4, 0), (1.6, 0)])
         for lado, s_ in (("r", 1), ("l", -1)):
             pon(d, f"ala_{lado}", "rot", [0, (-35 * sube - 25 * bate) * s_, 0])
-            pon(d, f"vuelo_{lado}", "rot", [0, -20 * sube * s_, (55 * sube + 30 * bate) * s_])
+
             pon(d, f"brazo_{lado}", "rot", [-45 * sube, 0, 15 * sube * s_])
             pon(d, f"oreja_{lado}", "rot", [-40 * sube, 0, 0])
         pon(d, "cresta", "scale", clave(t, [(0, [1, 1, 1]), (0.45, [1.5, 1.8, 1.5]), (1.2, [1.35, 1.6, 1.35]), (1.6, [1, 1, 1])]))
         pon(d, "cola", "rot", [12 * sube, 35 * math.sin(t * 9) * sube, 0])
         pon(d, "cola2", "rot", [0, 30 * math.sin(t * 9 - 0.8) * sube, 0])
         pon(d, "halo", "rot", [0, 220 * t, 0])
+        abrir(d, sube, arriba=28 + 32 * bate, punta=10 + 16 * bate, barre=-10)
         return d
     an.append(anim("rugido", 1.6, rugido, paso=0.04))
 
