@@ -1,0 +1,12 @@
+48	minecraft:sounds/mob/enderdragon/wings6.ogg	0.400	1.340	-1.13	-43.75	9.50	false	LINEAR	-8.16	-40.64	10.04	-90.0	16.0	hostile
+96	minecraft:sounds/mob/enderdragon/wings2.ogg	0.400	1.382	-1.13	-44.00	9.50	false	LINEAR	-8.16	-40.95	10.07	-89.9	16.0	hostile
+144	minecraft:sounds/mob/enderdragon/wings2.ogg	0.400	1.252	-1.13	-44.38	9.63	false	LINEAR	-8.16	-41.25	10.07	-89.9	16.0	hostile
+192	minecraft:sounds/mob/enderdragon/wings1.ogg	0.400	1.420	-1.13	-44.63	9.63	false	LINEAR	-8.18	-41.55	10.08	-89.9	16.0	hostile
+240	minecraft:sounds/mob/enderdragon/wings3.ogg	0.400	1.371	-1.13	-45.00	10.38	false	LINEAR	-8.17	-41.86	10.37	-88.7	16.0	hostile
+288	minecraft:sounds/mob/enderdragon/wings6.ogg	0.400	1.353	-1.13	-45.00	18.63	false	LINEAR	-8.16	-41.97	16.70	-81.7	16.0	hostile
+336	minecraft:sounds/mob/enderdragon/wings4.ogg	0.400	1.365	-1.13	-45.00	32.63	false	LINEAR	-8.16	-41.97	30.31	-78.8	16.0	hostile
+384	minecraft:sounds/mob/enderdragon/wings1.ogg	0.400	1.334	-1.13	-45.00	52.75	false	LINEAR	-8.15	-41.96	48.65	-72.9	16.0	hostile
+432	minecraft:sounds/mob/enderdragon/wings6.ogg	0.400	1.371	-1.13	-45.00	75.50	false	LINEAR	-8.16	-41.95	71.54	-72.9	16.0	hostile
+480	minecraft:sounds/mob/enderdragon/wings6.ogg	0.400	1.383	-1.13	-45.00	98.25	false	LINEAR	-8.18	-41.97	94.31	-73.0	16.0	hostile
+528	minecraft:sounds/mob/enderdragon/wings3.ogg	0.400	1.278	-1.13	-45.00	121.00	false	LINEAR	-8.17	-41.97	117.07	-73.0	16.0	hostile
+576	minecraft:sounds/mob/enderdragon/wings1.ogg	0.400	1.295	-1.13	-45.00	143.75	false	LINEAR	-8.17	-41.97	139.82	-73.0	16.0	hostile

@@ -1,0 +1,3 @@
+E-19_vuelo 900 cuadros a 60 fps 43M
+E-21_jinete 600 cuadros a 60 fps 70M
+E-22_paseo 720 cuadros a 60 fps 48M
