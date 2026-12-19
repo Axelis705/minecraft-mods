@@ -23,8 +23,8 @@ public final class JineteCliente {
 
     public static void init() {
         //#if MC >= 26.1
-        //$$ net.minecraftforge.client.event.RenderAvatarEvent.Pre.BUS.addListener(e -> antes(e.getState().id, e.getPoseStack()));
-        //$$ net.minecraftforge.client.event.RenderAvatarEvent.Post.BUS.addListener(e -> despues(e.getState().id, e.getPoseStack()));
+        //$$ net.minecraftforge.client.event.RenderAvatarEvent.Pre.BUS.addListener(JineteCliente::antes26);
+        //$$ net.minecraftforge.client.event.RenderAvatarEvent.Post.BUS.addListener(JineteCliente::despues26);
         //#else
         // al final de todos y sin los cancelados (si otro mod cancela el dibujo del jugador, no llega el "después")
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, false,
@@ -33,6 +33,16 @@ public final class JineteCliente {
                 net.minecraftforge.client.event.RenderPlayerEvent.Post.class, e -> despues(e.getEntity().getId(), e.getPoseStack()));
         //#endif
     }
+
+    //#if MC >= 26.1
+    //$$ private static void antes26(net.minecraftforge.client.event.RenderAvatarEvent.Pre e) {
+    //$$     antes(e.getState().id, e.getPoseStack());
+    //$$ }
+    //$$
+    //$$ private static void despues26(net.minecraftforge.client.event.RenderAvatarEvent.Post e) {
+    //$$     despues(e.getState().id, e.getPoseStack());
+    //$$ }
+    //#endif
 
     private static void antes(int id, PoseStack ps) {
         var nivel = Minecraft.getInstance().level;
