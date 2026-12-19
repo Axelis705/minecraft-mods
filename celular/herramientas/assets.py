@@ -477,6 +477,22 @@ def icon_sleep():
     return finish(big)
 
 
+def icon_mobdex():
+    """Mobdex: una ficha de criatura (cara de creeper) con lupa, sobre verde azulado de guía de campo."""
+    big = app_base([(0, hexc("#1fb59f")), (1, hexc("#064046"))], 135)
+    d = ImageDraw.Draw(big)
+    d.rounded_rectangle((U(12), U(12), U(44), U(52)), radius=U(4), fill=(250, 248, 240, 255))
+    d.rectangle((U(16), U(16), U(40), U(38)), fill=hexc("#4fc35f"))
+    g = hexc("#0d3b1a")
+    for (x, y, w, h) in ((19, 20, 5, 5), (32, 20, 5, 5), (25, 26, 6, 4), (22, 29, 4, 7), (30, 29, 4, 7)):
+        d.rectangle((U(x), U(y), U(x + w), U(y + h)), fill=g)
+    d.rectangle((U(16), U(42), U(34), U(44)), fill=hexc("#9aa3ad"))
+    d.rectangle((U(16), U(47), U(28), U(49)), fill=hexc("#c3c9cf"))
+    d.ellipse((U(34), U(30), U(52), U(48)), outline=(255, 255, 255, 255), width=U(3))
+    d.line([(U(49), U(46)), (U(56), U(54))], fill=(255, 255, 255, 255), width=U(4))
+    return finish(big)
+
+
 # =====================================================================================================================
 #  Iconos pequeños de la interfaz (24 × 24, blancos; el juego los pinta del color que toque)
 # =====================================================================================================================
@@ -2185,7 +2201,7 @@ def main():
     linterna_hud()
     linterna_mundo()
     apps = [icon_insta(), icon_camera(), icon_gallery(), icon_phone(), icon_patreon(), icon_settings(), icon_music(), icon_weather(),
-            icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet(), icon_activity(), icon_shop(), icon_pet(), icon_boom(), icon_sleep()]
+            icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet(), icon_activity(), icon_shop(), icon_pet(), icon_boom(), icon_sleep(), icon_mobdex()]
     atlas = Image.new("RGBA", (S * len(apps), S), (0, 0, 0, 0))
     for i, a in enumerate(apps):
         atlas.paste(a, (i * S, 0))

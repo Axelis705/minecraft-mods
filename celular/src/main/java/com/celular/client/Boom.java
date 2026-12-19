@@ -131,7 +131,7 @@ public final class Boom {
             }
         }
         // números en las esquinas
-        if (!lab.isEmpty() && w >= 18) {
+        if (!lab.isEmpty() && w >= 18 && Reglas.value(card) <= 9) {
             float sc = Math.max(0.45F, w / 50F);
             text(g, lab, x + w - 3 - f.width(lab) * sc, y + h - 3 - 8 * sc, 0xFFFFFFFF, sc, true);
         }

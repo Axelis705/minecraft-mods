@@ -972,6 +972,28 @@ SLEEP_EN = {
 ES["k"].update(SLEEP_ES)
 EN["k"].update(SLEEP_EN)
 
+# ---- Mobdex
+MOBDEX_ES = {
+    "app.mobdex": "Mobdex", "mobdex.new": "¡Nueva en tu Mobdex! #%s %s", "mobdex.gift_ready": "¡Ya puedes abrir el regalo del %s%%!",
+    "mobdex.gift_opened": "Abriste el regalo del %s%%", "mobdex.cam_new": "¡NUEVA!", "mobdex.cam_have": "✓ ya la tienes",
+    "mobdex.percent": "%s%% completa · un regalo cada 10%%", "mobdex.all": "Todas", "mobdex.have": "Tengo", "mobdex.missing": "Faltan",
+    "mobdex.none_yet": "Aún no tienes ninguna. Tómale una foto a una criatura con la Cámara.", "mobdex.all_done": "¡Las tienes todas!",
+    "mobdex.caught_on": "Fotografiada el %s", "mobdex.from": "De: %s",
+    "mobdex.how": "Aún no la tienes. Abre la Cámara del celular, apúntale (arriba sale su nombre) y toma la foto.",
+    "mobdex.open_camera": "Abrir la Cámara", "mobdex.gift_title": "Regalo del %s%%", "mobdex.you_got": "¡Recibiste!", "mobdex.great": "¡Genial!",
+}
+MOBDEX_EN = {
+    "app.mobdex": "Mobdex", "mobdex.new": "New in your Mobdex! #%s %s", "mobdex.gift_ready": "You can open the %s%% gift!",
+    "mobdex.gift_opened": "You opened the %s%% gift", "mobdex.cam_new": "NEW!", "mobdex.cam_have": "✓ already have it",
+    "mobdex.percent": "%s%% complete · a gift every 10%%", "mobdex.all": "All", "mobdex.have": "Got", "mobdex.missing": "Missing",
+    "mobdex.none_yet": "You don't have any yet. Take a photo of a creature with the Camera.", "mobdex.all_done": "You have them all!",
+    "mobdex.caught_on": "Photographed on %s", "mobdex.from": "From: %s",
+    "mobdex.how": "You don't have it yet. Open the phone Camera, aim at it (its name shows at the top) and take the photo.",
+    "mobdex.open_camera": "Open the Camera", "mobdex.gift_title": "%s%% gift", "mobdex.you_got": "You got!", "mobdex.great": "Great!",
+}
+ES["k"].update(MOBDEX_ES)
+EN["k"].update(MOBDEX_EN)
+
 PT = variant(EN, phone="Celular", colors=["", "branco", "rosa", "azul", "verde", "roxo", "dourado", "vermelho"],
              days=["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"],
              months=["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],

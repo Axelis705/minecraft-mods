@@ -257,7 +257,7 @@ public class BoomScreen extends BaseScreen {
         int color = Tiendas.num(m, "color", 0);
         D.circle(g, cx + 6 + cardW + 14, midY + 10, 7, 0xFFFFFFFF);
         D.circle(g, cx + 6 + cardW + 14, midY + 10, 6, Boom.COLOR[Math.min(3, color)]);
-        text(g, Tiendas.num(m, "dir", 1) > 0 ? "↻" : "↺", cx + 6 + cardW + 9, midY + 22, 0xFFFFFFFF, 1F, true);
+        text(g, Tiendas.num(m, "dir", 1) > 0 ? "»" : "«", cx + 6 + cardW + 10, midY + 20, 0xFFFFFFFF, 1.4F, true);
         // quién juega y el tiempo
         String who = myTurn ? tr("celular.boom.your_turn") : tr("celular.boom.turn_of", turnName(ps));
         center(g, who, cx, midY - 12, myTurn ? 0xFFFFD84A : 0xFFE0F2E9, 0.8F);

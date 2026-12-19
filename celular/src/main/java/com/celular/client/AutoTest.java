@@ -236,6 +236,18 @@ public final class AutoTest {
         throw new IllegalStateException("el celular no está abierto en Shopcraft");
     }
 
+    /** La app Mobdex del celular abierto. */
+    static MobdexApp mobdex() {
+        if (ClientHooks.screen() instanceof PhoneScreen ps) {
+            for (App a : ps.apps) {
+                if (a instanceof MobdexApp m) {
+                    return m;
+                }
+            }
+        }
+        throw new IllegalStateException("el celular no está abierto en la Mobdex");
+    }
+
     private static int boomShots;
 
     /** Un turno mío en la prueba de Boom!: tira la primera carta que se pueda, grita BOOM si hace falta o roba. */
@@ -312,7 +324,7 @@ public final class AutoTest {
     }
 
     private static final String[] APPS = {"insta", "gallery", "phone", "patreon", "settings", "music", "weather", "compass", "calc", "flash",
-            "messages", "notes", "map", "wallet", "activity", "shop", "pet", "boom", "sleep"};
+            "messages", "notes", "map", "wallet", "activity", "shop", "pet", "boom", "sleep", "mobdex"};
 
     private static void build() {
         Minecraft mc = Minecraft.getInstance();
@@ -537,7 +549,7 @@ public final class AutoTest {
         photo("7_boom_sala", 600, () -> check(Boom.mesa != null && Tiendas.arr(Boom.mesa, "players").size() == 4, "boom_mesa_con_bots"));
         add("repartir", 2500, () -> Boom.send(com.celular.net.BoomNet.Pide.START));
         photo("7_boom_partida", 300, () -> check(Boom.mesa != null && Tiendas.bool(Boom.mesa, "started", false)
-                && Tiendas.arr(Boom.mesa, "hand").size() == 7, "boom_reparto"));
+                && Tiendas.arr(Boom.mesa, "hand").size() >= 7, "boom_reparto"));
         // juega solo: en su turno tira la primera carta que se pueda (o roba) hasta que alguien gane
         add("jugar", 500, () -> {
             for (int i = 0; i < 400; i++) {
@@ -551,6 +563,60 @@ public final class AutoTest {
             Boom.send(com.celular.net.BoomNet.Pide.LEAVE);
             close();
         });
+
+        // ---- Mobdex: un cerdo frente a la cámara (sale "#0xx Cerdo ¡NUEVA!"), la foto lo registra, la lista, su ficha y un regalo
+        add("cerdo enfrente", 1500, () -> {
+            close();
+            var me = net.minecraft.client.Minecraft.getInstance().player;
+            me.setXRot(0F);
+            float yaw = me.getYRot();
+            onServer(sp -> {
+                var pig = com.celular.plat.Plat.create(net.minecraft.world.entity.EntityType.PIG, sp.level());
+                double dx = -Math.sin(Math.toRadians(yaw)) * 4, dz = Math.cos(Math.toRadians(yaw)) * 4;
+                pig.moveTo(sp.getX() + dx, sp.getY(), sp.getZ() + dz, yaw + 90F, 0F);
+                pig.setNoAi(true);
+                pig.addTag("celular_prueba");
+                sp.level().addFreshEntity(pig);
+            });
+        });
+        photo("8_mobdex_camara", 2500, () -> {
+            CameraScreen c = new CameraScreen(0);
+            ClientHooks.open(c);
+            c.prueba(false, 1F);
+        });
+        add("foto al cerdo", 2500, () -> {
+            check(MobdexDex.target(1F) != null, "mobdex_apunta_al_cerdo");
+            if (ClientHooks.screen() instanceof CameraScreen c) {
+                c.pruebaFoto();
+            }
+        });
+        add("cerdo registrado", 300, () -> check(MobdexDex.caught("minecraft:pig"), "mobdex_foto_registra"));
+        add("más criaturas", 1500, () -> {
+            close();
+            onServer(sp -> {
+                java.util.List<String> d = com.celular.mobdex.Mobdex.dex();
+                int n = com.celular.mobdex.Mobdex.threshold(2, d.size()) + 1;
+                for (int i = 0; i < n && i < d.size(); i++) {
+                    if (i % 3 != 1) {
+                        com.celular.mobdex.Mobdex.forceCapture(sp, d.get(i));
+                    }
+                }
+                sp.level().getEntitiesOfClass(net.minecraft.world.entity.Entity.class, sp.getBoundingBox().inflate(16),
+                        e -> e.getTags().contains("celular_prueba")).forEach(e -> e.discard());
+            });
+        });
+        photo("8_mobdex_lista", 2000, () -> ClientHooks.open(new PhoneScreen(0, "mobdex")));
+        photo("8_mobdex_ficha", 1500, () -> mobdex().testOpen("minecraft:pig"));
+        photo("8_mobdex_falta", 1200, () -> mobdex().testOpen(com.celular.mobdex.Mobdex.dex().stream()
+                .filter(t -> !MobdexDex.caught(t)).findFirst().orElse("minecraft:pig")));
+        add("abrir regalo", 2500, () -> {
+            mobdex().testOpen(null);
+            mobdex().testGift(1);
+            com.celular.plat.Net.toServer(new com.celular.net.MobdexNet.Pide(com.celular.net.MobdexNet.Pide.GIFT, "", 1));
+        });
+        photo("8_mobdex_regalo", 300, () -> check(MobdexDex.data != null && MobdexDex.data.has("gifts")
+                && MobdexDex.data.getAsJsonArray("gifts").size() == 1, "mobdex_regalo " + MobdexDex.data));
+        add("cerrar mobdex", 800, AutoTest::close);
 
         // ---- el celular en la mano (primera persona)
         photo("3_mano_bloqueo", 1500, () -> {

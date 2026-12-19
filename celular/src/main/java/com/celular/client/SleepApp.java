@@ -147,7 +147,7 @@ final class SleepApp extends App {
         D.rr(g, x0, y, x1, y + 20, 7, CARD);
         D.icon(g, D.MOON, x0 + 4, y + 4, 12, MOON);
         text(g, tr("celular.sleep.slept", info.sleeps), x0 + 21, y + 4, 0xFFFFFFFF, 0.6F);
-        text(g, tr("celular.sleep.played", minutes(info.playTime)), x0 + 21, y + 12, 0xA0FFFFFF, 0.5F);
+        D.fit(g, font(), tr("celular.sleep.played", minutes(info.playTime)), x0 + 21, y + 12, 0.5F, 0.4F, w - 24, 0xA0FFFFFF, false, false);
         y += 26;
         // ---- pronóstico
         text(g, tr("celular.sleep.forecast"), x0 + 2, y, 0xC0FFFFFF, 0.6F);

@@ -63,7 +63,7 @@ final class CompassApp extends App {
 
     // ------------------------------------------------------------------ guardar
 
-    private static String worldKey() {
+    static String worldKey() {
         Minecraft mc = Minecraft.getInstance();
         try {
             if (mc.getSingleplayerServer() != null) {

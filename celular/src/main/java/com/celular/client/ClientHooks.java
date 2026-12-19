@@ -296,6 +296,7 @@ public final class ClientHooks {
             case CelularNet.Notify.SPEAKER_PAIR -> Radio.paired(m);
             case CelularNet.Notify.TAKE_OUT -> tookOut(m.text);
             case CelularNet.Notify.SHOP -> shopNotice(m);
+            case CelularNet.Notify.MOBDEX -> mobdexNotice(m);
             case CelularNet.Notify.BOOM -> PhoneHud.toast(D.APP_BOOM, "celular.app.boom", net.minecraft.network.chat.Component.translatable(m.text,
                     m.who.isEmpty() ? new Object[0] : new Object[]{m.who}));
             case CelularNet.Notify.PET -> PhoneHud.toast(D.APP_PET, "celular.app.pet", net.minecraft.network.chat.Component.translatable(m.text,
@@ -308,6 +309,25 @@ public final class ClientHooks {
             default -> {
             }
         }
+    }
+
+    /** Llegó mi Mobdex. */
+    public static void mobdex(com.celular.net.MobdexNet.Datos m) {
+        MobdexDex.received(m);
+    }
+
+    /** Avisos de la Mobdex: criatura nueva ("004|minecraft:pig") o regalo listo / abierto (el porcentaje). */
+    private static void mobdexNotice(CelularNet.Notify m) {
+        net.minecraft.network.chat.Component msg;
+        if (m.text.equals("celular.mobdex.new")) {
+            String[] p = m.who.split("\\|", 2);
+            net.minecraft.world.entity.EntityType<?> t = p.length == 2 ? MobdexDex.type(p[1]) : null;
+            msg = net.minecraft.network.chat.Component.translatable(m.text, p[0], t == null ? m.who : t.getDescription());
+        } else {
+            msg = net.minecraft.network.chat.Component.translatable(m.text, m.who);
+        }
+        PhoneHud.toast(D.APP_MOBDEX, "celular.app.mobdex", msg);
+        MobdexDex.ask();
     }
 
     /** Llegó lo de la app Sueño (el pronóstico y cuánto llevo sin dormir). */
@@ -350,6 +370,7 @@ public final class ClientHooks {
         Mascota.reset();
         Boom.reset();
         SleepApp.reset();
+        MobdexDex.reset();
         Radio.reset();
         Flash.reset();
         restoreSlot = -1;

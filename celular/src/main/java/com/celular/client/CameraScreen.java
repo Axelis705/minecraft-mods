@@ -55,6 +55,9 @@ public class CameraScreen extends BaseScreen {
     @Override
     protected void init() {
         Minecraft mc = Minecraft.getInstance();
+        if (MobdexDex.data == null) {
+            MobdexDex.ask();
+        }
         if (before == null) {
             before = mc.options.getCameraType();
             //#if MC < 26.1
@@ -154,6 +157,8 @@ public class CameraScreen extends BaseScreen {
 
     private void capture() {
         int side = side(), vx = vx(), vy = vy(), w = width, h = height;
+        // ¿sale una criatura? (para la Mobdex)
+        net.minecraft.world.entity.Entity mob = selfie ? null : MobdexDex.target(zoomActual);
         Tex.screenshot(img -> {
             try (NativeImage n = img) {
                 double k = n.getHeight() / (double) h;
@@ -163,6 +168,7 @@ public class CameraScreen extends BaseScreen {
                 if (p != null) {
                     last = p;
                 }
+                MobdexDex.shot(mob, bi);
             } catch (Exception ex) {
                 com.celular.Celular.LOGGER.warn("No se pudo tomar la foto", ex);
             }
@@ -220,6 +226,21 @@ public class CameraScreen extends BaseScreen {
         D.rr(g, width / 2 - mw / 2, vy - 22, width / 2 + mw / 2, vy - 8, 7, 0xB0000000);
         D.circle(g, width / 2 - mw / 2 + 8, vy - 15, 3, (now / 500) % 2 == 0 ? 0xFFFF3B30 : 0xFF7A1A16);
         g.drawString(font, mode, width / 2 - mw / 2 + 15, vy - 19, 0xFFFFD60A, false);
+        // Mobdex: a qué criatura apunta la cámara
+        if (!selfie) {
+            net.minecraft.world.entity.Entity mob = MobdexDex.target(zoomActual);
+            if (mob != null) {
+                String type = MobdexDex.typeId(mob);
+                boolean nuevo = MobdexDex.data != null && !MobdexDex.caught(type);
+                Component name = Component.literal(String.format("#%03d ", com.celular.mobdex.Mobdex.number(type))).append(mob.getType().getDescription());
+                Component tag = Component.translatable(nuevo ? "celular.mobdex.cam_new" : "celular.mobdex.cam_have");
+                int tw = font.width(name) + font.width(tag) + 18;
+                int ty = vy + 6;
+                D.rr(g, width / 2 - tw / 2, ty, width / 2 + tw / 2, ty + 14, 7, nuevo ? 0xD0E5484D : 0xB0000000);
+                g.drawString(font, name, width / 2 - tw / 2 + 7, ty + 3, 0xFFFFFFFF, false);
+                g.drawString(font, tag, width / 2 - tw / 2 + 11 + font.width(name), ty + 3, nuevo ? 0xFFFFF0A0 : 0xFF9FE7B5, false);
+            }
+        }
         // zoom: va suave hacia el elegido
         zoomActual = Anim.ease("camara:zoom", selfie ? ZOOM_SELFIE : zoom, 10F);
         if (!selfie) {
@@ -366,6 +387,11 @@ public class CameraScreen extends BaseScreen {
     }
 
     /** Para la prueba automática: selfie o foto, y el zoom. */
+    /** Para la prueba automática: toma la foto como si se pulsara el botón. */
+    void pruebaFoto() {
+        shoot();
+    }
+
     void prueba(boolean self, float z) {
         if (self != selfie) {
             toggle();
