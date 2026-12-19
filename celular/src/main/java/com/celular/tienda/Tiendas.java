@@ -162,7 +162,7 @@ public final class Tiendas {
         if (t == null) {
             return "";
         }
-        String c = t.replace("§", "").replace("\t", " ").replace("\r", "");
+        String c = t.replaceAll("§.?", "").replace("\t", " ").replace("\r", "");
         if (!lines) {
             c = c.replace("\n", " ");
         } else {
