@@ -79,6 +79,7 @@ public final class ModClient {
         // se le hace clic agachado, con una golosina o una etiqueta en la mano, o cuando te espera quieto delante de ti y no traes
         // una herramienta ni un arma: así no estorba al picar ni al pelear
         CamaraJinete.init();
+        JineteCliente.init();
         Espiritin.primeraPersona = ent -> {
             var yo = Minecraft.getInstance().player;
             return yo != null && ent.hasPassenger(yo) && Minecraft.getInstance().options.getCameraType().isFirstPerson();
