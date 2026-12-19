@@ -264,19 +264,19 @@ final class PetApp extends App {
                 y += 6;
             } else {
                 String style = Tiendas.str(pet, "style");
-                line(g, style.isEmpty() ? tr("celular.pet.style_none") : tr("celular.pet.style." + style), x0 + 6, y + 1, W() - 12, s.sub(), 0.55F);
-                y += 9;
+                y += wrap(g, style.isEmpty() ? tr("celular.pet.style_none") : tr("celular.pet.style." + style), x0 + 6, y + 1, W() - 12, s.sub(),
+                        0.5F, true) + 3;
             }
         }
         // botones
-        int bw = (W() - 16) / 3, by = Math.max(y + 2, s.cy1 - 38);
+        int bw = (W() - 16) / 3, by = Math.max(y + 2, s.cy1 - 2 * BTN_H - 6);
         boolean egg = st == 0;
         round(g, x0 + 4, by, bw, "minecraft:cookie", tr("celular.pet.feed"), !egg && !sleeping, mx, my, () -> go(FRIDGE));
         round(g, x0 + 8 + bw, by, bw, "minecraft:slime_ball", tr("celular.pet.play"), !egg && !sleeping, mx, my,
                 () -> Mascota.send(MascotaNet.Pide.PLAY, "", 0));
         round(g, x0 + 12 + 2 * bw, by, bw, sleeping ? "minecraft:clock" : "minecraft:red_bed", tr(sleeping ? "celular.pet.wake" : "celular.pet.sleep"),
                 !egg, mx, my, () -> Mascota.send(MascotaNet.Pide.SLEEP, "", 0));
-        by += 19;
+        by += BTN_H + 3;
         round(g, x0 + 4, by, bw, "minecraft:emerald", tr("celular.pet.shop"), true, mx, my, () -> {
             shopTab = 0;
             go(SHOP);
@@ -314,15 +314,20 @@ final class PetApp extends App {
         return y + 10;
     }
 
+    /** Botón con el dibujo arriba y el nombre abajo (así el nombre cabe aunque la pantalla sea chica). */
     private void round(G g, int x, int y, int w, String icon, String label, boolean on, int mx, int my, Runnable run) {
-        boolean h = on && s.in(mx, my, x, y, x + w, y + 17);
-        D.rr(g, x, y, x + w, y + 17, 6, h ? D.mix(s.card(), BRAND, 0.25F) : s.card());
-        item(g, icon, x + 3, y + 3.5F, 0.62F);
-        line(g, label, x + 14, y + 6, w - 16, on ? s.fg() : D.alpha(s.sub(), 0.6F), 0.55F);
+        int h = BTN_H;
+        boolean hv = on && s.in(mx, my, x, y, x + w, y + h);
+        D.rr(g, x, y, x + w, y + h, 6, hv ? D.mix(s.card(), BRAND, 0.25F) : s.card());
+        item(g, icon, x + w / 2F - 5.5F, y + 2, 0.7F);
+        float sc = Math.min(0.5F, (w - 4) / (float) Math.max(1, font().width(label)));
+        text(g, label, x + w / 2F - font().width(label) * sc / 2F, y + 15, on ? s.fg() : D.alpha(s.sub(), 0.6F), sc);
         if (on) {
-            hit(x, y, x + w, y + 17, run);
+            hit(x, y, x + w, y + h, run);
         }
     }
+
+    private static final int BTN_H = 21;
 
     private void drawHearts(G g) {
         long now = System.currentTimeMillis();
@@ -485,8 +490,7 @@ final class PetApp extends App {
         int top = petHeader(g, tr("celular.pet.missions"), true, mx, my);
         int x0 = s.dx0 + 4, x1 = s.dx1 - 4, y = top + 4;
         JsonObject m = Tiendas.obj(Mascota.team, "missions");
-        line(g, tr("celular.pet.missions_hint"), x0 + 2, y, x1 - x0, s.sub(), 0.55F);
-        y += 9;
+        y += wrap(g, tr("celular.pet.missions_hint"), x0 + 2, y, x1 - x0 - 4, s.sub(), 0.55F, true) + 2;
         // cuánto falta para las de mañana
         LocalDateTime now = LocalDateTime.now(ZoneId.systemDefault());
         long mins = java.time.Duration.between(now, LocalDate.now().plusDays(1).atStartOfDay()).toMinutes();

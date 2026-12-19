@@ -280,18 +280,21 @@ def atlas():
     img = Image.new("RGBA", (16 * C, 10 * C), (0, 0, 0, 0))
     b = bodies()
     img.paste(b, (0, 0), b)
-    d = ImageDraw.Draw(img)
+    # cada dibujo en su propia celda (así nada se sale a la de al lado)
+    def put(fn, cell, row0):
+        e = Image.new("RGBA", (C, C), (0, 0, 0, 0))
+        fn(ImageDraw.Draw(e))
+        img.paste(e, ((cell % 16) * C, (row0 + cell // 16) * C), e)
+
     for stage in range(1, 4):
         for mi, m in enumerate(MOODS):
-            cell = (stage - 1) * 7 + mi
-            face(d, (cell % 16) * C, 4 * C + (cell // 16) * C, stage, m)
+            put(lambda d, st=stage, mo=m: face(d, 0, 0, st, mo), (stage - 1) * 7 + mi, 4)
     for pi, p in enumerate(PRENDAS):
         for stage in range(1, 4):
-            cell = pi * 3 + (stage - 1)
-            prenda(d, (cell % 16) * C, 6 * C + (cell // 16) * C, stage, p)
+            put(lambda d, st=stage, pr=p: prenda(d, 0, 0, st, pr), pi * 3 + (stage - 1), 6)
     for si, s in enumerate(ESTILOS):
-        estilo(d, si * C, 9 * C, s)
-    zz(d, 15 * C, 9 * C)
+        put(lambda d, es=s: estilo(d, 0, 0, es), si, 9)
+    put(lambda d: zz(d, 0, 0), 15, 9)
     return img
 
 

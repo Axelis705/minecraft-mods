@@ -42,12 +42,17 @@ public final class MascotaEvents {
             BlockState st = e.getState();
             if (st.is(BlockTags.LOGS)) {
                 Mascotas.count(p, "talar", 1);
-            } else if (st.is(BlockTags.BASE_STONE_OVERWORLD) || st.is(BlockTags.BASE_STONE_NETHER) || st.is(BlockTags.COAL_ORES)
-                    || st.is(BlockTags.IRON_ORES) || st.is(BlockTags.COPPER_ORES) || st.is(BlockTags.GOLD_ORES) || st.is(BlockTags.DIAMOND_ORES)
-                    || st.is(BlockTags.REDSTONE_ORES) || st.is(BlockTags.LAPIS_ORES) || st.is(BlockTags.EMERALD_ORES)) {
+            } else if (st.is(BlockTags.BASE_STONE_OVERWORLD) || st.is(BlockTags.BASE_STONE_NETHER) || isOre(st)) {
                 Mascotas.count(p, "minar", 1);
             }
         }
+    }
+
+    /** Minerales de cualquier mod: el nombre del bloque termina en "_ore" (o es la chatarra antigua). */
+    private static boolean isOre(BlockState st) {
+        var k = net.minecraftforge.registries.ForgeRegistries.BLOCKS.getKey(st.getBlock());
+        String path = k == null ? "" : k.getPath();
+        return path.endsWith("_ore") || path.equals("ancient_debris");
     }
 
     @SubscribeEvent
@@ -75,7 +80,7 @@ public final class MascotaEvents {
 
     @SubscribeEvent
     public static void onWake(net.minecraftforge.event.entity.player.PlayerWakeUpEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p && p.level().isDay()) {
+        if (e.getEntity() instanceof ServerPlayer p && Math.floorMod(com.celular.plat.Plat.dayTime(p.level()), 24000L) < 12000) {
             Mascotas.count(p, "dormir", 1);
         }
     }
