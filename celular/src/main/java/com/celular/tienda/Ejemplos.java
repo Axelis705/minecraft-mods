@@ -7,10 +7,10 @@ import javax.imageio.ImageWriter;
 import javax.imageio.stream.MemoryCacheImageOutputStream;
 import java.awt.Color;
 import java.awt.GradientPaint;
+import java.awt.Polygon;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.geom.Ellipse2D;
-import java.awt.geom.Path2D;
 import java.awt.geom.RoundRectangle2D;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayOutputStream;
@@ -177,14 +177,13 @@ final class Ejemplos {
         }
         // colinas
         g.setColor(new Color(0x6DBF4B));
-        Path2D hill = new Path2D.Double();
-        hill.moveTo(0, 200);
+        // (con Polygon y no con Path2D: el convertidor de versiones cambia los nombres de "mover" de las entidades)
+        Polygon hill = new Polygon();
         for (int x = 0; x <= 288; x += 8) {
-            hill.lineTo(x, 190 + 10 * Math.sin(x / 40.0 + k));
+            hill.addPoint(x, (int) Math.round(190 + 10 * Math.sin(x / 40.0 + k)));
         }
-        hill.lineTo(288, 288);
-        hill.lineTo(0, 288);
-        hill.closePath();
+        hill.addPoint(288, 288);
+        hill.addPoint(0, 288);
         g.fill(hill);
         g.setColor(new Color(0x5AA63C));
         g.fillRect(0, 238, 288, 50);
@@ -203,12 +202,16 @@ final class Ejemplos {
         // toldo de rayas
         for (int i = 0; i < 8; i++) {
             g.setColor(i % 2 == 0 ? new Color(theme) : Color.WHITE);
-            Path2D s = new Path2D.Double();
-            s.moveTo(52 + i * 23, 132);
-            s.lineTo(52 + (i + 1) * 23, 132);
-            s.lineTo(52 + (i + 1) * 23, 152);
-            s.quadTo(52 + i * 23 + 11.5, 162, 52 + i * 23, 152);
-            s.closePath();
+            Polygon s = new Polygon();
+            int a = 52 + i * 23;
+            s.addPoint(a, 132);
+            s.addPoint(a + 23, 132);
+            s.addPoint(a + 23, 152);
+            for (int j = 1; j < 8; j++) {
+                double t = j / 8.0;
+                s.addPoint((int) Math.round(a + 23 - 23 * t), (int) Math.round(152 + 10 * Math.sin(Math.PI * t)));
+            }
+            s.addPoint(a, 152);
             g.fill(s);
         }
         // letrero con el dibujito

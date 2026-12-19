@@ -53,6 +53,7 @@ final class ShopApp extends App {
     private String query = "";
     private int filterCat = -1;
     private double chipOff;
+    private boolean chipFollow;
     private int tab;
 
     // ---- edición de mi tienda
@@ -479,6 +480,19 @@ final class ShopApp extends App {
             total += chipWidth(c) + 3;
         }
         int maxOff = Math.max(0, total - W() + 6);
+        if (chipFollow) {
+            int cx = 0;
+            for (int c = -1; c < filterCat; c++) {
+                cx += chipWidth(c) + 3;
+            }
+            int cw = chipWidth(filterCat);
+            if (cx < chipOff) {
+                chipOff = cx;
+            } else if (cx + cw > chipOff + W() - 8) {
+                chipOff = cx + cw - W() + 8;
+            }
+            chipFollow = false;
+        }
         chipOff = Math.max(0, Math.min(maxOff, chipOff));
         g.scissor(s.dx0, y, s.dx1, y + 14);
         int x = s.dx0 + 4 - (int) chipOff;
@@ -543,7 +557,7 @@ final class ShopApp extends App {
         int ch = 24;
         photo(g, Tiendas.lng(o, "cover"), x0, y, x1, y + ch, th);
         corners(g, x0, y, x1, y + ch, 8, s.bg());
-        g.fillGradient(x0, y + ch - 10, x1, y + ch, 0x00000000, 0x50000000);
+        g.fillGradient(x0, y + ch - 10, x1, y + ch, 0x00000000, 0x60000000);
         // abierta o cerrada
         boolean open = Tiendas.bool(o, "open", true);
         Component st = Component.translatable(open ? "celular.shop.open" : "celular.shop.closed");
@@ -557,39 +571,46 @@ final class ShopApp extends App {
             D.rr(g, x0 + 3, y + 3, x0 + 3 + nwW, y + 11, 4, BRAND);
             textC(g, nw, x0 + 6, y + 5, 0xFFFFFFFF, 0.5F);
         }
-        // logo
-        logo(g, o, x0 + 5, y + ch - 8, 18, cardBg);
-        int tx = x0 + 28;
-        // productos (los primeros) a la derecha del título
+        // los primeros productos, sobre la portada abajo a la derecha
         JsonArray items = Tiendas.arr(o, "items");
-        int room = x1 - tx - 4;
-        int show = Math.min(items.size(), room > 90 ? 3 : room > 60 ? 2 : 1);
-        int ix = x1 - 4 - show * 11;
-        for (int i = 0; i < show; i++) {
-            item(g, items.get(i).getAsString(), 1, ix + i * 11, y + ch + 2, 0.62F);
+        int show = Math.min(items.size(), Math.max(1, (x1 - x0 - 40) / 12));
+        show = Math.min(show, 4);
+        if (show > 0) {
+            int iw = show * 11 + 3;
+            D.rr(g, x1 - 3 - iw, y + ch - 13, x1 - 3, y + ch - 1, 4, 0xA0000000);
+            for (int i = 0; i < show; i++) {
+                item(g, items.get(i).getAsString(), 1, x1 - iw + i * 11, y + ch - 12, 0.62F);
+            }
         }
-        line(g, Tiendas.str(o, "title"), tx, y + ch + 3, ix - tx - 2, s.fg(), 0.8F);
-        // estrellas y distancia
+        // logo y nombre (a todo lo ancho)
+        logo(g, o, x0 + 5, y + ch - 8, 18, cardBg);
+        int tx = x0 + 27;
+        line(g, Tiendas.str(o, "title"), tx, y + ch + 3, x1 - tx - 4, s.fg(), 0.8F);
+        // estrellas
         int ry = y + ch + 13;
         int n = Tiendas.num(o, "reviews", 0);
-        int sx = tx;
         if (n > 0) {
-            sx += stars(g, tx, ry, Tiendas.flt(o, "stars"), 6) + 2;
-            text(g, String.format(Locale.ROOT, "%.1f (%d)", Tiendas.flt(o, "stars"), n), sx, ry + 1, s.sub(), 0.55F);
-            sx += (int) (font().width(String.format(Locale.ROOT, "%.1f (%d)", Tiendas.flt(o, "stars"), n)) * 0.55F) + 4;
+            int sx = tx + stars(g, tx, ry, Tiendas.flt(o, "stars"), 6) + 2;
+            line(g, String.format(Locale.ROOT, "%.1f (%d)", Tiendas.flt(o, "stars"), n), sx, ry + 1, x1 - sx - 4, s.sub(), 0.55F);
         } else {
-            textC(g, Component.translatable("celular.shop.no_reviews"), tx, ry + 1, s.sub(), 0.55F);
-            sx += (int) (font().width(Component.translatable("celular.shop.no_reviews")) * 0.55F) + 4;
+            line(g, Component.translatable("celular.shop.no_reviews").getString(), tx, ry + 1, x1 - tx - 4, s.sub(), 0.55F);
         }
+        // distancia y frase
         int d = Tiendas.distance(o);
-        if (d >= 0 && sx < x1 - 24) {
-            D.icon(g, D.PIN, sx, ry, 6, s.sub());
-            line(g, distText(d), sx + 7, ry + 1, x1 - sx - 10, s.sub(), 0.55F);
-        }
-        // frase
         String sl = Tiendas.str(o, "slogan");
-        line(g, sl.isEmpty() ? Component.translatable("celular.shop.by", Tiendas.str(o, "ownerName")).getString() : sl, x0 + 6, y + h - 10,
-                x1 - x0 - 12, s.sub(), 0.6F);
+        if (sl.isEmpty()) {
+            sl = Component.translatable("celular.shop.by", Tiendas.str(o, "ownerName")).getString();
+        }
+        int lx = x0 + 6;
+        if (d >= 0) {
+            D.icon(g, D.PIN, lx, y + h - 11, 7, RED);
+            String ds = distText(d);
+            text(g, ds, lx + 8, y + h - 9.5F, s.fg(), 0.55F);
+            lx += 8 + (int) (font().width(ds) * 0.55F) + 3;
+            text(g, "·", lx, y + h - 9.5F, s.sub(), 0.55F);
+            lx += 4;
+        }
+        line(g, sl, lx, y + h - 9.5F, x1 - lx - 5, s.sub(), 0.55F);
         String owner = Tiendas.str(o, "owner");
         hitIn(x0, y, x1, y + h, top, bottom, () -> {
             if (!dragging) {
@@ -636,11 +657,7 @@ final class ShopApp extends App {
         D.circle(g, x1 - sw, y + 8, 2, open ? GREEN : RED);
         textC(g, st, x1 - sw + 4, y + 5, open ? GREEN : RED, 0.6F);
         y += ls / 2 + 4;
-        int titleH = wrap(g, Tiendas.str(o, "title"), x0 + 6, y, W() - 12, s.fg(), 1F, false);
-        g.push();
-        wrapBold(g, Tiendas.str(o, "title"), x0 + 6, y, W() - 12, s.fg());
-        g.pop();
-        y += titleH + 1;
+        y += wrapBold(g, Tiendas.str(o, "title"), x0 + 6, y, W() - 12, s.fg()) + 1;
         // dueño
         UUID ownerId = uuid(Tiendas.str(o, "owner"));
         D.faceRound(g, ownerId, x0 + 6, y, 8, th);
@@ -704,11 +721,20 @@ final class ShopApp extends App {
         hit(x0 + 2, top + 1, x0 + 20, top + 19, this::back);
     }
 
-    private void wrapBold(G g, String t, int x, int y, int w, int color) {
-        for (FormattedCharSequence l : font().split(Component.literal(t).withStyle(ChatFormatting.BOLD), w)) {
-            g.drawString(font(), l, x, y, color, false);
-            y += 10;
+    /** Título en negritas (si es largo, en letra un poco más chica). Devuelve el alto. */
+    private int wrapBold(G g, String t, int x, int y, int w, int color) {
+        Component c = Component.literal(t).withStyle(ChatFormatting.BOLD);
+        float sc = font().width(c) > w * 1.6F ? 0.8F : 1F;
+        List<FormattedCharSequence> lines = font().split(c, (int) (w / sc));
+        int lh = Math.round(10 * sc);
+        for (int i = 0; i < lines.size(); i++) {
+            g.push();
+            g.translate(x, y + i * lh, 0);
+            g.scale(sc, sc, 1);
+            g.drawString(font(), lines.get(i), 0, 0, color, false);
+            g.pop();
         }
+        return lines.size() * lh;
     }
 
     private static UUID uuid(String s) {
@@ -749,7 +775,7 @@ final class ShopApp extends App {
         for (JsonElement e : prods) {
             JsonObject p = e.getAsJsonObject();
             String note = Tiendas.str(p, "note");
-            int h = note.isEmpty() ? 26 : 33;
+            int h = note.isEmpty() ? 31 : 39;
             if (y + h > top && y < bottom) {
                 drawProductRow(g, p, x0, y, x1, h, note);
             }
@@ -763,21 +789,27 @@ final class ShopApp extends App {
         D.rr(g, x0, y, x1, y + h, 6, s.card());
         String it = Tiendas.str(p, "item"), pr = Tiendas.str(p, "price");
         int n = Tiendas.num(p, "n", 1), pn = Tiendas.num(p, "pn", 1);
-        // precio a la derecha: flecha y lo que pide
-        int pw = 30;
-        int px = x1 - pw - 3;
-        D.rr(g, px, y + 3, x1 - 3, y + 23, 5, D.alpha(GOLD, 0.16F));
-        item(g, pr, 1, px + 2, y + 5, 1F);
+        // lo que se vende: el objeto, su nombre a todo lo ancho y cuántos
+        item(g, it, 1, x0 + 4, y + 4, 1F);
+        int tx = x0 + 23;
+        line(g, itemName(it), tx, y + 5, x1 - tx - 4, s.fg(), 0.65F);
+        text(g, "x" + n, tx, y + 14, s.sub(), 0.6F);
+        // lo que pide a cambio: una pastilla dorada a la derecha
         String pc = "x" + pn;
-        text(g, pc, x1 - 5 - font().width(pc) * 0.55F, y + 15, s.fg(), 0.55F);
-        D.icon(g, D.SWITCH, px - 10, y + 9, 8, s.sub());
-        // lo que se vende
-        item(g, it, 1, x0 + 4, y + 5, 1F);
-        int tx = x0 + 23, tw = px - 12 - tx;
-        line(g, itemName(it), tx, y + 6, tw, s.fg(), 0.65F);
-        line(g, "x" + n + "  ⇄  " + itemName(pr) + " x" + pn, tx, y + 15, tw, s.sub(), 0.5F);
+        int pcw = (int) (font().width(pc) * 0.6F);
+        int pw = 8 + 13 + 2 + pcw + 5;
+        int px = x1 - 4 - pw, py = y + 13;
+        D.rr(g, px, py, x1 - 4, py + 15, 6, D.alpha(GOLD, 0.2F));
+        D.icon(g, D.SWITCH, px + 3, py + 4, 7, D.mix(s.sub(), GOLD, 0.5F));
+        item(g, pr, 1, px + 10, py + 1.5F, 0.78F);
+        text(g, pc, px + 25, py + 5, s.fg(), 0.6F);
+        // el nombre de lo que pide (si cabe entre "xN" y la pastilla)
+        int nx = tx + (int) (font().width("x" + n) * 0.6F) + 4;
+        if (px - nx > 16) {
+            line(g, "⇄ " + itemName(pr), nx, y + 14.5F, px - nx - 3, D.mix(s.sub(), GOLD, 0.35F), 0.5F);
+        }
         if (!note.isEmpty()) {
-            line(g, "“" + note + "”", x0 + 5, y + 25, x1 - x0 - 10, D.mix(s.sub(), BRAND, 0.5F), 0.55F);
+            line(g, "“" + note + "”", x0 + 5, y + 31, x1 - x0 - 10, D.mix(s.sub(), BRAND, 0.5F), 0.55F);
         }
         if (out) {
             D.rr(g, x0, y, x1, y + h, 6, D.alpha(s.bg(), 0.55F));
@@ -1070,11 +1102,13 @@ final class ShopApp extends App {
         int start = y;
         if (!has && draftProducts.isEmpty() && Tiendas.str(draft, "title").isEmpty()) {
             // presentación
-            D.rr(g, x0, y, x0 + w, y + 46, 8, D.alpha(BRAND, 0.14F));
-            D.app(g, D.APP_SHOP, x0 + 5, y + 6, 16);
-            textC(g, Component.translatable("celular.shop.intro_title").withStyle(ChatFormatting.BOLD), x0 + 26, y + 6, s.fg(), 0.7F);
-            wrap(g, Component.translatable("celular.shop.intro").getString(), x0 + 26, y + 16, w - 30, s.fg(), 0.55F, true);
-            y += 52;
+            String intro = Component.translatable("celular.shop.intro").getString();
+            int ih = wrap(g, intro, x0 + 6, 0, w - 12, s.fg(), 0.55F, false);
+            D.rr(g, x0, y, x0 + w, y + ih + 28, 8, D.alpha(BRAND, 0.14F));
+            D.app(g, D.APP_SHOP, x0 + 5, y + 5, 14);
+            D.fit(g, font(), Component.translatable("celular.shop.intro_title").getString(), x0 + 23, y + 8, 0.7F, 0.5F, w - 27, s.fg(), false, false);
+            wrap(g, intro, x0 + 6, y + 23, w - 12, s.fg(), 0.55F, true);
+            y += ih + 34;
         }
         y = field(g, "title", "celular.shop.f.title", "celular.shop.f.title_hint", com.celular.tienda.Tiendas.L_TITLE, x0, y, w, mx, my, top, bottom, false);
         y = field(g, "slogan", "celular.shop.f.slogan", "celular.shop.f.slogan_hint", com.celular.tienda.Tiendas.L_SLOGAN, x0, y, w, mx, my, top, bottom, false);
@@ -1230,9 +1264,9 @@ final class ShopApp extends App {
             if (v.isEmpty()) {
                 line(g, Component.translatable(hint).getString(), x0 + 4, y + 4, w - 8, s.sub(), 0.62F);
             } else if (multi) {
-                g.scissor(x0, Math.max(top, y), x0 + w, Math.min(bottom, y + h));
+                g.scissor(x0, Math.max(top, y), x0 + w, Math.max(Math.max(top, y), Math.min(bottom, y + h)));
                 wrap(g, v, x0 + 4, y + 4, w - 8, s.fg(), 0.62F, true);
-                g.scissor(s.dx0, top, s.dx1, bottom);
+                g.noScissor();
             } else {
                 line(g, v, x0 + 4, y + 4, w - 8, s.fg(), 0.62F);
             }
@@ -1756,6 +1790,7 @@ final class ShopApp extends App {
                     shopScroll.reset();
                 } else if (what.startsWith("cat")) {
                     filterCat = Integer.parseInt(what.substring(3));
+                    chipFollow = true;
                 } else if (what.startsWith("q:")) {
                     query = what.substring(2);
                 } else if (what.startsWith("scroll:")) {

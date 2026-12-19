@@ -336,7 +336,7 @@ public final class AutoTest {
         });
         photo("5_shop_buscar", 1200, () -> {
             shop().testGo("home");
-            shop().testGo("q:espada");
+            shop().testGo("q:sword");
         });
         photo("5_shop_tienda", 2500, () -> {
             shop().testGo("home");
