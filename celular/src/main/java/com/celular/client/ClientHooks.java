@@ -296,6 +296,8 @@ public final class ClientHooks {
             case CelularNet.Notify.SPEAKER_PAIR -> Radio.paired(m);
             case CelularNet.Notify.TAKE_OUT -> tookOut(m.text);
             case CelularNet.Notify.SHOP -> shopNotice(m);
+            case CelularNet.Notify.PET -> PhoneHud.toast(D.APP_PET, "celular.app.pet", net.minecraft.network.chat.Component.translatable(m.text,
+                    m.who.isEmpty() ? new Object[0] : (Object[]) m.who.split("\\|")));
             case CelularNet.Notify.WALLET -> PhoneHud.toast(D.APP_WALLET, "celular.app.wallet", net.minecraft.network.chat.Component.translatable(m.text));
             case CelularNet.Notify.WALLET_SENT -> PhoneHud.toast(D.APP_WALLET, "celular.app.wallet",
                     net.minecraft.network.chat.Component.translatable("celular.wallet.sent", m.text, m.who));
@@ -338,6 +340,7 @@ public final class ClientHooks {
         badgeInsta = 0;
         Photos.clearAll();
         Tiendas.reset();
+        Mascota.reset();
         Radio.reset();
         Flash.reset();
         restoreSlot = -1;

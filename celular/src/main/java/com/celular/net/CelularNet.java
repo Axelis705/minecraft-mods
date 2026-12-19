@@ -85,6 +85,10 @@ public final class CelularNet {
         Net.register(id++, TiendaNet.Subir.class, TiendaNet.Subir::write, TiendaNet.Subir::read, (m, p) -> com.celular.tienda.Tiendas.upload(p, m));
         Net.register(id++, TiendaNet.Datos.class, TiendaNet.Datos::write, TiendaNet.Datos::read,
                 (m, p) -> Net.onClient(() -> com.celular.client.Tiendas.received(m)));
+        // ---- Petcraft (la mascota de bolsillo)
+        Net.register(id++, MascotaNet.Pide.class, MascotaNet.Pide::write, MascotaNet.Pide::read, (m, p) -> com.celular.mascota.Mascotas.handle(m, p));
+        Net.register(id++, MascotaNet.Datos.class, MascotaNet.Datos::write, MascotaNet.Datos::read,
+                (m, p) -> Net.onClient(() -> com.celular.client.Mascota.received(m)));
         Net.done();
     }
 
@@ -489,7 +493,7 @@ public final class CelularNet {
     /** Una notificación en el celular. */
     public static final class Notify {
         public static final int LIKE = 0, NEW_POST = 1, MISSED_CALL = 2, POSTED = 3, ERROR = 4, JAM_INVITE = 5, WALLET = 6, WALLET_SENT = 7,
-                WALLET_IN = 8, DJ = 9, SPEAKER_PAIR = 10, TAKE_OUT = 11, SHOP = 12;
+                WALLET_IN = 8, DJ = 9, SPEAKER_PAIR = 10, TAKE_OUT = 11, SHOP = 12, PET = 13;
         public final int type;
         public final String who;
         /** Texto extra (o una clave de traducción en ERROR). */

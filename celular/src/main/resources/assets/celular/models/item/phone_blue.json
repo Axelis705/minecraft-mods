@@ -124,6 +124,12 @@
         "custom_model_data": 20
       },
       "model": "celular:item/phone3d/phone_blue_shop"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 21
+      },
+      "model": "celular:item/phone3d/phone_blue_pet"
     }
   ]
 }

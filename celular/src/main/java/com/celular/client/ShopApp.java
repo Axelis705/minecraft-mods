@@ -49,7 +49,7 @@ final class ShopApp extends App {
     private final Deque<Integer> back = new ArrayDeque<>();
 
     private final Scroll homeScroll = new Scroll(), shopScroll = new Scroll(), editScroll = new Scroll(), pickScroll = new Scroll(),
-            photoScroll = new Scroll();
+            photoScroll = new Scroll(), prodScroll = new Scroll();
     private String query = "";
     private int filterCat = -1;
     private double chipOff;
@@ -130,6 +130,7 @@ final class ShopApp extends App {
                 pickResultsFor = null;
             }
             case PHOTOS -> photoScroll.reset();
+            case PRODUCT -> prodScroll.reset();
             default -> {
             }
         }
@@ -290,6 +291,13 @@ final class ShopApp extends App {
             text(g, ini, x + size / 2F - font().width(ini) * sc / 2F, y + size / 2F - 4 * sc, 0xFFFFFFFF, sc);
         }
         corners(g, x - 2, y - 2, x + size + 2, y + size + 2, size / 4 + 2, under);
+    }
+
+    /** Un "+" grueso centrado en (cx, cy). */
+    private static void plus(G g, int cx, int cy, int size, int color) {
+        int t = Math.max(2, size / 4), h = size / 2;
+        g.fill(cx - h, cy - t / 2, cx + h, cy - t / 2 + t, color);
+        g.fill(cx - t / 2, cy - h, cx - t / 2 + t, cy + h, color);
     }
 
     /** Cinco estrellas (llenas hasta {@code value}). Devuelve el ancho. */
@@ -454,7 +462,7 @@ final class ShopApp extends App {
             }
         }
         g.noScissor();
-        homeScroll.update(y + homeScroll.off() - start + 6, bottom - top);
+        homeScroll.update(y - start + 6, bottom - top);
     }
 
     private void wrapCentered(G g, String t, int y, int w, int color, float sc) {
@@ -536,7 +544,8 @@ final class ShopApp extends App {
             hitIn(x0, y, x1, y + h, top, bottom, () -> openShop(Tiendas.str(Tiendas.mine, "owner")));
         } else {
             D.rr(g, x0, y, x1, y + h, 8, hv ? D.mix(BRAND, 0xFFFFFFFF, 0.1F) : BRAND);
-            D.icon(g, D.PLUS, x0 + 6, y + 7, 12, 0xFFFFFFFF);
+            D.circle(g, x0 + 12, y + 13, 7, 0x40FFFFFF);
+            plus(g, x0 + 12, y + 13, 8, 0xFFFFFFFF);
             textC(g, Component.translatable("celular.shop.cta_title").withStyle(ChatFormatting.BOLD), x0 + 22, y + 5, 0xFFFFFFFF, 0.65F);
             line(g, Component.translatable("celular.shop.cta_sub").getString(), x0 + 22, y + 15, x1 - x0 - 26, 0xE0FFFFFF, 0.55F);
             hitIn(x0, y, x1, y + h, top, bottom, this::openMine);
@@ -714,7 +723,7 @@ final class ShopApp extends App {
             default -> y = drawProducts(g, o, y, mx, my, top, bottom);
         }
         g.noScissor();
-        shopScroll.update(y + shopScroll.off() - start + 8, bottom - top);
+        shopScroll.update(y - start + 8, bottom - top);
         // flecha atrás encima de la portada
         D.circle(g, x0 + 11, top + 10, 7, 0x90000000);
         D.icon(g, D.BACK, x0 + 5, top + 4, 12, 0xFFFFFFFF);
@@ -1233,7 +1242,7 @@ final class ShopApp extends App {
             y += 18;
         }
         g.noScissor();
-        editScroll.update(y + editScroll.off() - start + 6, bottom - top);
+        editScroll.update(y - start + 6, bottom - top);
         // barra de guardar abajo
         int by = s.cy1 - 20;
         g.fill(s.dx0, by - 2, s.dx1, s.cy1, s.bg());
@@ -1322,7 +1331,7 @@ final class ShopApp extends App {
             } else {
                 boolean h = s.in(mx, my, cx, Math.max(cy, top), cx + cell, Math.min(cy + cell, bottom));
                 D.rr(g, cx, cy, cx + cell, cy + cell, 4, h ? D.mix(s.card(), BRAND, 0.2F) : s.card());
-                D.icon(g, D.PLUS, cx + cell / 2 - 5, cy + cell / 2 - 5, 10, BRAND);
+                plus(g, cx + cell / 2, cy + cell / 2, 8, BRAND);
                 hitIn(cx, cy, cx + cell, cy + cell, top, bottom, () -> pickPhoto(2));
             }
         }
@@ -1428,12 +1437,15 @@ final class ShopApp extends App {
         if (product == null) {
             return;
         }
-        int x0 = s.dx0 + 5, w = W() - 10, y = top + 6;
-        y = slot(g, 0, "celular.shop.you_sell", "item", "n", x0, y, w, mx, my);
+        int bottom = s.cy1;
+        int x0 = s.dx0 + 5, w = W() - 10;
+        g.scissor(s.dx0, top, s.dx1, bottom);
+        int y = top + 6 - prodScroll.off(), start = y;
+        y = slot(g, 0, "celular.shop.you_sell", "item", "n", x0, y, w, mx, my, top, bottom);
         // flecha del trueque
         D.icon(g, D.SWITCH, (s.dx0 + s.dx1) / 2 - 6, y - 1, 12, BRAND);
         y += 14;
-        y = slot(g, 1, "celular.shop.you_ask", "price", "pn", x0, y, w, mx, my);
+        y = slot(g, 1, "celular.shop.you_ask", "price", "pn", x0, y, w, mx, my, top, bottom);
         // nota
         y = section(g, "celular.shop.f.note", x0, y);
         D.rr(g, x0, y, x0 + w, y + 15, 6, s.card());
@@ -1443,16 +1455,17 @@ final class ShopApp extends App {
                     nt.isEmpty() ? s.sub() : s.fg(), 0.62F);
         }
         int ny = y;
-        hit(x0, y, x0 + w, y + 15, () -> startEditing("note", Tiendas.str(product, "note"), com.celular.tienda.Tiendas.L_NOTE, x0 + 4, ny + 3, w - 8));
+        hitIn(x0, y, x0 + w, y + 15, top, bottom, () -> startEditing("note", Tiendas.str(product, "note"), com.celular.tienda.Tiendas.L_NOTE,
+                x0 + 4, ny + 3, w - 8));
         y += 20;
         // agotado
         D.rr(g, x0, y, x0 + w, y + 16, 6, s.card());
         textC(g, Component.translatable("celular.shop.f.out"), x0 + 5, y + 5, s.fg(), 0.62F);
         Anim.toggle(g, x0 + w - 24, y + 3, Tiendas.bool(product, "out", false), "shop_out");
-        hit(x0, y, x0 + w, y + 16, () -> product.addProperty("out", !Tiendas.bool(product, "out", false)));
+        hitIn(x0, y, x0 + w, y + 16, top, bottom, () -> product.addProperty("out", !Tiendas.bool(product, "out", false)));
         y += 22;
         boolean ok = !Tiendas.str(product, "item").isEmpty() && !Tiendas.str(product, "price").isEmpty();
-        pill(g, x0, y, x0 + w, y + 15, Component.translatable("celular.shop.done"), ok ? BRAND : 0xFF8E8E93, mx, my, s.cy0, s.cy1, () -> {
+        pill(g, x0, y, x0 + w, y + 15, Component.translatable("celular.shop.done"), ok ? BRAND : 0xFF8E8E93, mx, my, top, bottom, () -> {
             stopEditing(true);
             if (!ok) {
                 return;
@@ -1467,53 +1480,60 @@ final class ShopApp extends App {
         });
         y += 20;
         if (productIndex >= 0) {
-            pill(g, x0, y, x0 + w, y + 13, Component.translatable("celular.shop.remove_product"), RED, mx, my, s.cy0, s.cy1, () -> {
+            pill(g, x0, y, x0 + w, y + 13, Component.translatable("celular.shop.remove_product"), RED, mx, my, top, bottom, () -> {
                 if (productIndex < draftProducts.size()) {
                     draftProducts.remove(productIndex);
                     dirty = true;
                 }
                 back();
             });
+            y += 18;
         }
+        g.noScissor();
+        prodScroll.update(y - start + 6, bottom - top);
     }
 
-    /** Recuadro de un lado del trueque: el objeto (se toca para elegirlo) y la cantidad con - y +. */
-    private int slot(G g, int which, String label, String itemKey, String nKey, int x0, int y, int w, int mx, int my) {
+    /** Recuadro de un lado del trueque: el objeto (se toca para elegirlo) y, abajo, la cantidad con - y +. */
+    private int slot(G g, int which, String label, String itemKey, String nKey, int x0, int y, int w, int mx, int my, int top, int bottom) {
         y = section(g, label, x0, y);
-        int h = 30;
+        int h = 44;
         D.rr(g, x0, y, x0 + w, y + h, 7, s.card());
         String id = Tiendas.str(product, itemKey);
-        boolean hv = s.in(mx, my, x0, y, x0 + w - 46, y + h);
-        D.rr(g, x0 + 3, y + 3, x0 + 27, y + 27, 6, hv ? D.mix(s.bg(), BRAND, 0.2F) : s.bg());
+        boolean hv = s.in(mx, my, x0, Math.max(y, top), x0 + w, Math.min(y + 24, bottom));
+        D.rr(g, x0 + 3, y + 3, x0 + 23, y + 23, 5, hv ? D.mix(s.bg(), BRAND, 0.2F) : s.bg());
         if (id.isEmpty()) {
-            D.icon(g, D.PLUS, x0 + 9, y + 9, 12, BRAND);
-            line(g, Component.translatable("celular.shop.choose_item").getString(), x0 + 31, y + 11, w - 80, BRAND, 0.6F);
+            plus(g, x0 + 13, y + 13, 8, BRAND);
+            line(g, Component.translatable("celular.shop.choose_item").getString(), x0 + 27, y + 9, w - 31, BRAND, 0.62F);
         } else {
-            item(g, id, 1, x0 + 7, y + 7, 1F);
-            line(g, itemName(id), x0 + 31, y + 7, w - 80, s.fg(), 0.6F);
-            textC(g, Component.translatable("celular.shop.tap_change"), x0 + 31, y + 17, s.sub(), 0.5F);
+            item(g, id, 1, x0 + 5, y + 5, 1F);
+            line(g, itemName(id), x0 + 27, y + 6, w - 31, s.fg(), 0.62F);
+            textC(g, Component.translatable("celular.shop.tap_change"), x0 + 27, y + 15, s.sub(), 0.5F);
         }
-        hit(x0, y, x0 + w - 46, y + h, () -> {
-            pickFor = which;
-            go(PICK);
+        hitIn(x0, y, x0 + w, y + 24, top, bottom, () -> {
+            if (!dragging) {
+                pickFor = which;
+                go(PICK);
+            }
         });
         // cantidad
+        int cy = y + 26;
+        g.fill(x0 + 4, cy - 1, x0 + w - 4, cy, s.line());
+        textC(g, Component.translatable("celular.shop.amount"), x0 + 5, cy + 5, s.sub(), 0.55F);
         int n = Tiendas.num(product, nKey, 1);
-        int bx = x0 + w - 45;
-        boolean hm = s.in(mx, my, bx, y + 8, bx + 12, y + 22), hp = s.in(mx, my, bx + 31, y + 8, bx + 43, y + 22);
-        D.circle(g, bx + 6, y + 15, 6, hm ? BRAND : s.bg());
-        text(g, "-", bx + 4.5F, y + 11, hm ? 0xFFFFFFFF : s.fg(), 1F);
-        D.circle(g, bx + 37, y + 15, 6, hp ? BRAND : s.bg());
-        text(g, "+", bx + 34.5F, y + 11, hp ? 0xFFFFFFFF : s.fg(), 1F);
+        int bx = x0 + w - 48;
+        boolean hm = s.in(mx, my, bx, cy + 1, bx + 14, cy + 16), hp = s.in(mx, my, bx + 32, cy + 1, bx + 46, cy + 16);
+        D.circle(g, bx + 7, cy + 8, 6, hm ? BRAND : s.bg());
+        g.fill(bx + 4, cy + 7, bx + 10, cy + 9, hm ? 0xFFFFFFFF : s.fg());
+        D.circle(g, bx + 39, cy + 8, 6, hp ? BRAND : s.bg());
+        plus(g, bx + 39, cy + 8, 6, hp ? 0xFFFFFFFF : s.fg());
         String ns = String.valueOf(n);
         if (!nKey.equals(editing)) {
             float sc = Math.min(0.8F, 16F / Math.max(1, font().width(ns)));
-            text(g, ns, bx + 21.5F - font().width(ns) * sc / 2, y + 12, s.fg(), sc);
+            text(g, ns, bx + 23 - font().width(ns) * sc / 2, cy + 5, s.fg(), sc);
         }
-        hit(bx, y + 6, bx + 13, y + 24, () -> product.addProperty(nKey, Math.max(1, n - (Minecraft.getInstance().options.keyShift.isDown() ? 10 : 1))));
-        hit(bx + 30, y + 6, bx + 43, y + 24, () -> product.addProperty(nKey, Math.min(9999, n + (Minecraft.getInstance().options.keyShift.isDown() ? 10 : 1))));
-        int fy = y;
-        hit(bx + 13, y + 6, bx + 30, y + 24, () -> startEditing(nKey, String.valueOf(n), 4, bx + 13, fy + 11, 18));
+        hitIn(bx, cy, bx + 15, cy + 16, top, bottom, () -> product.addProperty(nKey, Math.max(1, n - (Minecraft.getInstance().options.keyShift.isDown() ? 10 : 1))));
+        hitIn(bx + 31, cy, bx + 46, cy + 16, top, bottom, () -> product.addProperty(nKey, Math.min(9999, n + (Minecraft.getInstance().options.keyShift.isDown() ? 10 : 1))));
+        hitIn(bx + 15, cy, bx + 31, cy + 16, top, bottom, () -> startEditing(nKey, String.valueOf(n), 4, bx + 15, cy + 4, 16));
         return y + h + 4;
     }
 
@@ -1740,6 +1760,7 @@ final class ShopApp extends App {
             case EDIT -> editScroll;
             case PICK -> pickScroll;
             case PHOTOS -> photoScroll;
+            case PRODUCT -> prodScroll;
             default -> null;
         };
     }

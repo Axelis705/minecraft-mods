@@ -73,6 +73,7 @@ public final class CelularEvents {
         com.celular.PhoneUse.clear(e.getServer());
         com.celular.msg.Messages.stopping(e.getServer());
         com.celular.wallet.Wallet.stopping();
+        com.celular.mascota.Mascotas.stopping(e.getServer());
     }
 
     @SubscribeEvent
@@ -138,6 +139,19 @@ public final class CelularEvents {
                             int k = com.celular.tienda.Tiendas.count(c.getSource().getServer());
                             Celular.LOGGER.info("Celular: Shopcraft tiene {} tiendas", k);
                             c.getSource().sendSuccess(() -> Component.translatable("celular.cmd.shop_total", k), false);
+                            return k;
+                        })))
+                .then(Commands.literal("mascota")
+                        .then(Commands.literal("crecer").then(Commands.argument("etapa", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 3))
+                                .executes(c -> com.celular.mascota.Mascotas.grow(c.getSource().getPlayerOrException(),
+                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "etapa")) ? 1 : 0)))
+                        .then(Commands.literal("monedas").then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer(-100000, 100000))
+                                .executes(c -> com.celular.mascota.Mascotas.coins(c.getSource().getPlayerOrException(),
+                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n")) ? 1 : 0)))
+                        .then(Commands.literal("total").executes(c -> {
+                            int k = com.celular.mascota.Mascotas.count(c.getSource().getServer());
+                            Celular.LOGGER.info("Celular: Petcraft tiene {} equipos", k);
+                            c.getSource().sendSuccess(() -> Component.translatable("celular.cmd.pet_total", k), false);
                             return k;
                         })))
                 .then(Commands.literal("instacraft")

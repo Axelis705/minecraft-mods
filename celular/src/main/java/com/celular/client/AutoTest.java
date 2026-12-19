@@ -236,6 +236,18 @@ public final class AutoTest {
         throw new IllegalStateException("el celular no está abierto en Shopcraft");
     }
 
+    /** La app Petcraft del celular abierto. */
+    static PetApp pet() {
+        if (ClientHooks.screen() instanceof PhoneScreen ps) {
+            for (App a : ps.apps) {
+                if (a instanceof PetApp pa) {
+                    return pa;
+                }
+            }
+        }
+        throw new IllegalStateException("el celular no está abierto en Petcraft");
+    }
+
     /** El dueño de una tienda de ejemplo (mismo cálculo que tienda/Ejemplos en el servidor). */
     static String demoOwner(String n) {
         return UUID.nameUUIDFromBytes(("shopcraft-demo-" + n).getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString();
@@ -253,7 +265,7 @@ public final class AutoTest {
     }
 
     private static final String[] APPS = {"insta", "gallery", "phone", "patreon", "settings", "music", "weather", "compass", "calc", "flash",
-            "messages", "notes", "map", "wallet", "activity", "shop"};
+            "messages", "notes", "map", "wallet", "activity", "shop", "pet"};
 
     private static void build() {
         Minecraft mc = Minecraft.getInstance();
@@ -419,6 +431,58 @@ public final class AutoTest {
             Tiendas.askList();
         });
         add("cerrar tienda", 800, AutoTest::close);
+
+        // ---- Petcraft: adoptar, el huevo, crecer, vestir, misiones y el equipo
+        photo("6_pet_adoptar", 2500, () -> ClientHooks.open(new PhoneScreen(0, "pet")));
+        add("adoptar", 2500, () -> Mascota.send(com.celular.net.MascotaNet.Pide.CREATE, "{\"name\":\"Bichi\",\"color\":4}", 4));
+        add("tiene mascota", 200, () -> check(Mascota.has() && Tiendas.num(Mascota.pet(), "stage", -1) == 0, "mascota_adoptada"));
+        photo("6_pet_huevo", 1500, () -> pet().testGo("home"));
+        photo("6_pet_bebe", 2500, () -> cmd("execute as @p run celular mascota crecer 1"));
+        photo("6_pet_jugando", 900, () -> Mascota.send(com.celular.net.MascotaNet.Pide.PLAY, "", 0));
+        photo("6_pet_refri", 1500, () -> pet().testGo("fridge"));
+        add("comer", 1500, () -> Mascota.send(com.celular.net.MascotaNet.Pide.FEED, "manzana", 0));
+        photo("6_pet_comiendo", 300, () -> pet().testGo("home"));
+        add("monedas y misiones", 2000, () -> {
+            cmd("execute as @p run celular mascota monedas 600");
+            cmd("execute as @p run celular mascota crecer 2");
+            Minecraft mc2 = Minecraft.getInstance();
+            IntegratedServer srv = mc2.getSingleplayerServer();
+            UUID u = mc2.player.getUUID();
+            srv.execute(() -> {
+                ServerPlayer sp = srv.getPlayerList().getPlayer(u);
+                for (String t : new String[]{"talar", "minar", "pescar", "cazar", "sembrar", "caminar", "dormir", "criar", "comer", "cuidar"}) {
+                    com.celular.mascota.Mascotas.count(sp, t, 2);
+                }
+            });
+        });
+        photo("6_pet_nino", 1500, () -> pet().testGo("home"));
+        add("comprar", 2500, () -> {
+            Mascota.send(com.celular.net.MascotaNet.Pide.BUY, "corona", 1);
+            Mascota.send(com.celular.net.MascotaNet.Pide.BUY, "lentes_sol", 1);
+            Mascota.send(com.celular.net.MascotaNet.Pide.BUY, "bufanda", 1);
+            Mascota.send(com.celular.net.MascotaNet.Pide.BUY, "playa", 1);
+            Mascota.send(com.celular.net.MascotaNet.Pide.BUY, "pastel", 3);
+        });
+        add("compras", 200, () -> check("corona".equals(Tiendas.str(Mascota.pet(), "hat")) && "playa".equals(Tiendas.str(Mascota.pet(), "bg")),
+                "mascota_compras"));
+        photo("6_pet_vestido", 1500, () -> pet().testGo("home"));
+        photo("6_pet_tienda_comida", 1200, () -> pet().testGo("shop0"));
+        photo("6_pet_tienda_ropa", 1200, () -> pet().testGo("shop2"));
+        photo("6_pet_tienda_cuartos", 1200, () -> pet().testGo("shop3"));
+        photo("6_pet_misiones", 1200, () -> pet().testGo("missions"));
+        photo("6_pet_equipo", 1200, () -> pet().testGo("team"));
+        add("adulto", 2500, () -> {
+            cmd("execute as @p run celular mascota crecer 3");
+            Mascota.send(com.celular.net.MascotaNet.Pide.EQUIP, "lentes_sol", 0);
+            Mascota.send(com.celular.net.MascotaNet.Pide.BUY, "capa", 1);
+            Mascota.send(com.celular.net.MascotaNet.Pide.BUY, "vaquero", 1);
+        });
+        photo("6_pet_adulto", 1200, () -> pet().testGo("home"));
+        photo("6_pet_durmiendo", 1800, () -> Mascota.send(com.celular.net.MascotaNet.Pide.SLEEP, "", 0));
+        add("cerrar mascota", 800, () -> {
+            Mascota.send(com.celular.net.MascotaNet.Pide.SLEEP, "", 0);
+            close();
+        });
 
         // ---- el celular en la mano (primera persona)
         photo("3_mano_bloqueo", 1500, () -> {

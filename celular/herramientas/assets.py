@@ -414,6 +414,29 @@ def icon_shop():
     return finish(big)
 
 
+def icon_pet():
+    """Petcraft: la mascota (de herramientas/mascota.py, que se corre antes) sobre un degradado rosa a morado."""
+    big = app_base([(0, hexc("#ffb3cf")), (0.55, hexc("#ff7aa8")), (1, hexc("#9b6bff"))], 135)
+    small = finish(big)
+    atlas = os.path.join(TEX, "gui", "mascota.png")
+    if os.path.exists(atlas):
+        a = Image.open(atlas).convert("RGBA")
+        C = 48
+        body = a.crop(((0 * 8 + 2 * 2) * C % (16 * C), 0, (0 * 8 + 2 * 2) * C % (16 * C) + C, C))     # azul, niño
+        face = a.crop((7 * C, 4 * C, 8 * C, 5 * C))                                              # niño feliz
+        pet = Image.new("RGBA", (C, C), (0, 0, 0, 0))
+        pet.alpha_composite(body)
+        pet.alpha_composite(face)
+        pet = pet.crop((6, 8, 42, 46)).resize((54, 57), Image.NEAREST)
+        out = small.copy()
+        out.alpha_composite(pet, (5, 6))
+        mask = rounded_mask(S, 14)
+        clean = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        clean.paste(out, (0, 0), mask)
+        return clean
+    return small
+
+
 # =====================================================================================================================
 #  Iconos pequeños de la interfaz (24 × 24, blancos; el juego los pinta del color que toque)
 # =====================================================================================================================
@@ -1103,7 +1126,7 @@ def wall_galaxy():
 # El orden es el número que va en custom_model_data (1 = inicio ... ); tiene que ser igual al de PhoneUse.java.
 # "lock" (sin número) es la pantalla normal (el celular guardado); "ear" es la pantalla apagada pegada a la oreja.
 SCREENS = ["home", "insta", "camera", "gallery", "call", "patreon", "settings", "music", "weather", "compass", "calc", "messages",
-           "notes", "map", "wallet", "flash", "jam", "ear", "activity", "shop"]
+           "notes", "map", "wallet", "flash", "jam", "ear", "activity", "shop", "pet"]
 SW, SH = 32, 64       # píxeles de la pantalla
 SS4 = 4               # se dibuja a 4x y se achica (bordes suaves)
 
@@ -1654,10 +1677,33 @@ def scr_shop():
     return s.done()
 
 
+def scr_pet():
+    s = Scr("#ffd6e6")
+    s.big.paste(grad(SW * SS4, 34 * SS4, [(0, hexc("#ffe3ee")), (1, hexc("#ffc2d9"))], 90), (0, 0))
+    s.d = ImageDraw.Draw(s.big)
+    s.rect(0, 34, 32, 40, "#c98b5f")
+    s.status(dark=True)
+    s.rect(10, 18, 22, 31, "#6ec4ff", 4)                       # la mascota
+    s.poly([(11, 20), (12, 15), (15, 19)], "#4a86ad")
+    s.poly([(21, 20), (20, 15), (17, 19)], "#4a86ad")
+    s.rect(13, 22, 14.5, 24, "#221e2c", 0.4)
+    s.rect(17.5, 22, 19, 24, "#221e2c", 0.4)
+    s.rect(15, 26, 17, 27, "#221e2c", 0.4)
+    for i, col in enumerate(("#ff9f0a", "#ff7aa8", "#64d2ff")):  # barras
+        y = 43 + i * 4
+        s.rect(4, y, 28, y + 2, "#ffffff", 0.8)
+        s.rect(4, y, 4 + 24 * (0.8 - i * 0.2), y + 2, col, 0.8)
+    for i in range(3):                                          # botones
+        x = 3 + i * 9
+        s.rect(x, 55, x + 8, 59, "#ffffff", 1.2)
+    s.home_bar(dark=True)
+    return s.done()
+
+
 SCREEN_ART = {"lock": scr_lock, "home": scr_home, "insta": scr_insta, "camera": scr_camera, "gallery": scr_gallery, "call": scr_call,
               "patreon": scr_patreon, "settings": scr_settings, "music": scr_music, "weather": scr_weather, "compass": scr_compass,
               "calc": scr_calc, "messages": scr_messages, "notes": scr_notes, "map": scr_map, "wallet": scr_wallet, "flash": scr_flash,
-              "jam": scr_jam, "ear": scr_ear, "activity": scr_activity, "shop": scr_shop}
+              "jam": scr_jam, "ear": scr_ear, "activity": scr_activity, "shop": scr_shop, "pet": scr_pet}
 
 
 def case_tex(name, base, light, dark):
@@ -2082,7 +2128,7 @@ def main():
     linterna_hud()
     linterna_mundo()
     apps = [icon_insta(), icon_camera(), icon_gallery(), icon_phone(), icon_patreon(), icon_settings(), icon_music(), icon_weather(),
-            icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet(), icon_activity(), icon_shop()]
+            icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet(), icon_activity(), icon_shop(), icon_pet()]
     atlas = Image.new("RGBA", (S * len(apps), S), (0, 0, 0, 0))
     for i, a in enumerate(apps):
         atlas.paste(a, (i * S, 0))

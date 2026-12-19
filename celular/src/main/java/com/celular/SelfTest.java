@@ -117,7 +117,13 @@ public final class SelfTest {
         } catch (Throwable e) {
             bad += check(log, "tiendas " + e, false);
         }
-        // 6. mensajes de red (escribir y leer de vuelta)
+        // 6. Petcraft (códigos, nombres, misiones del día)
+        try {
+            bad += com.celular.mascota.Mascotas.selfTest(log);
+        } catch (Throwable e) {
+            bad += check(log, "mascota " + e, false);
+        }
+        // 7. mensajes de red (escribir y leer de vuelta)
         bad += NetTest.run(log);
         log.accept("TOTAL fallos=" + bad + " fin");
         return bad;
