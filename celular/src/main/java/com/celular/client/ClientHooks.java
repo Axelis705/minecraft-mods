@@ -295,6 +295,7 @@ public final class ClientHooks {
             case CelularNet.Notify.DJ -> Radio.dj(m);
             case CelularNet.Notify.SPEAKER_PAIR -> Radio.paired(m);
             case CelularNet.Notify.TAKE_OUT -> tookOut(m.text);
+            case CelularNet.Notify.SHOP -> shopNotice(m);
             case CelularNet.Notify.WALLET -> PhoneHud.toast(D.APP_WALLET, "celular.app.wallet", net.minecraft.network.chat.Component.translatable(m.text));
             case CelularNet.Notify.WALLET_SENT -> PhoneHud.toast(D.APP_WALLET, "celular.app.wallet",
                     net.minecraft.network.chat.Component.translatable("celular.wallet.sent", m.text, m.who));
@@ -302,6 +303,15 @@ public final class ClientHooks {
                     net.minecraft.network.chat.Component.translatable("celular.wallet.received", m.who, m.text));
             default -> {
             }
+        }
+    }
+
+    /** Avisos de Shopcraft: {@code text} es la clave; {@code who} trae los datos separados por "|". */
+    private static void shopNotice(CelularNet.Notify m) {
+        Object[] args = m.who.isEmpty() ? new Object[0] : (Object[]) m.who.split("\\|");
+        PhoneHud.toast(D.APP_SHOP, "celular.app.shop", net.minecraft.network.chat.Component.translatable(m.text, args));
+        if ("celular.shop.new_shop".equals(m.text) && Tiendas.listLoaded) {
+            Tiendas.askList();
         }
     }
 
@@ -327,6 +337,7 @@ public final class ClientHooks {
         call = new CallState(CallState.IDLE, 0, null, "", 0, false);
         badgeInsta = 0;
         Photos.clearAll();
+        Tiendas.reset();
         Radio.reset();
         Flash.reset();
         restoreSlot = -1;

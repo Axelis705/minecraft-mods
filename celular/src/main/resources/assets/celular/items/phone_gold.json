@@ -140,6 +140,13 @@
           "type": "minecraft:model",
           "model": "celular:item/phone3d/phone_gold_activity"
         }
+      },
+      {
+        "threshold": 20,
+        "model": {
+          "type": "minecraft:model",
+          "model": "celular:item/phone3d/phone_gold_shop"
+        }
       }
     ]
   }

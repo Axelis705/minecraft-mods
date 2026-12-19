@@ -26,9 +26,9 @@ public final class Net {
     }
 
     //#if MC >= 1.21
-    //$$ private static final SimpleChannel CHANNEL = ChannelBuilder.named(Ids.mod("main")).networkProtocolVersion(5).simpleChannel();
+    //$$ private static final SimpleChannel CHANNEL = ChannelBuilder.named(Ids.mod("main")).networkProtocolVersion(6).simpleChannel();
     //#else
-    private static final String PROTOCOL = "5";
+    private static final String PROTOCOL = "6";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(Ids.mod("main"), () -> PROTOCOL, PROTOCOL::equals,
             PROTOCOL::equals);
     //#endif

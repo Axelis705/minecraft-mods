@@ -224,8 +224,36 @@ public final class AutoTest {
         }
     }
 
+    /** La app Shopcraft del celular abierto. */
+    static ShopApp shop() {
+        if (ClientHooks.screen() instanceof PhoneScreen ps) {
+            for (App a : ps.apps) {
+                if (a instanceof ShopApp sa) {
+                    return sa;
+                }
+            }
+        }
+        throw new IllegalStateException("el celular no está abierto en Shopcraft");
+    }
+
+    /** El dueño de una tienda de ejemplo (mismo cálculo que tienda/Ejemplos en el servidor). */
+    static String demoOwner(String n) {
+        return UUID.nameUUIDFromBytes(("shopcraft-demo-" + n).getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString();
+    }
+
+    static com.google.gson.JsonObject product(String item, int n, String price, int pn, String note) {
+        com.google.gson.JsonObject p = new com.google.gson.JsonObject();
+        p.addProperty("item", item);
+        p.addProperty("n", n);
+        p.addProperty("price", price);
+        p.addProperty("pn", pn);
+        p.addProperty("note", note);
+        p.addProperty("out", false);
+        return p;
+    }
+
     private static final String[] APPS = {"insta", "gallery", "phone", "patreon", "settings", "music", "weather", "compass", "calc", "flash",
-            "messages", "notes", "map", "wallet", "activity"};
+            "messages", "notes", "map", "wallet", "activity", "shop"};
 
     private static void build() {
         Minecraft mc = Minecraft.getInstance();
@@ -290,6 +318,107 @@ public final class AutoTest {
             c.prueba(true, 1F);
         });
         add("cerrar", 800, AutoTest::close);
+
+        // ---- Shopcraft: tiendas de ejemplo, una tienda por dentro y crear la mía (con fotos subidas de verdad)
+        add("tiendas de ejemplo", 3000, () -> {
+            close();
+            cmd("execute as @p at @s run celular tiendas ejemplo");
+        });
+        photo("5_shop_inicio", 2500, () -> {
+            ClientHooks.open(new PhoneScreen(0, "shop"));
+            shop().testGo("home");
+        });
+        add("lista de tiendas", 200, () -> check(Tiendas.listLoaded && Tiendas.list.size() >= 5, "tiendas_lista " + Tiendas.list.size()));
+        photo("5_shop_inicio_abajo", 1200, () -> shop().testGo("scroll:150"));
+        photo("5_shop_categoria", 1200, () -> {
+            shop().testGo("home");
+            shop().testGo("cat2");
+        });
+        photo("5_shop_buscar", 1200, () -> {
+            shop().testGo("home");
+            shop().testGo("q:espada");
+        });
+        photo("5_shop_tienda", 2500, () -> {
+            shop().testGo("home");
+            shop().openShop(demoOwner("herreria"));
+        });
+        add("tienda abierta", 200, () -> check(Tiendas.shop != null && Tiendas.arr(Tiendas.shop, "products").size() >= 5, "tienda_abierta"));
+        photo("5_shop_tienda_productos", 1200, () -> shop().testGo("scroll:150"));
+        photo("5_shop_tienda_info", 1200, () -> shop().testGo("tab1"));
+        photo("5_shop_tienda_fotos", 2000, () -> shop().testGo("tab2"));
+        photo("5_shop_tienda_resenas", 1200, () -> shop().testGo("tab3"));
+        photo("5_shop_tienda_arriba_resenas", 1000, () -> shop().testGo("scroll:0"));
+        photo("5_shop_resena", 1200, () -> shop().testGo("review"));
+        photo("5_shop_otra_tienda", 2500, () -> {
+            shop().testGo("home");
+            shop().openShop(demoOwner("encantos"));
+        });
+        // mi tienda: primero vacía (la presentación), luego llena
+        photo("5_shop_crear", 2000, () -> {
+            shop().testGo("home");
+            shop().testGo("edit");
+        });
+        add("crear mi tienda", 3000, () -> {
+            com.google.gson.JsonObject d = new com.google.gson.JsonObject();
+            d.addProperty("title", "Tienda de Axelis");
+            d.addProperty("slogan", "Celulares, bocinas y todo lo moderno");
+            d.addProperty("desc", "Vendo celulares de todos los colores y bocinas para tus fiestas. Si traes tus materiales te hago descuento.");
+            d.addProperty("guide", "Junto al spawn, la casa con las bocinas en la puerta.");
+            d.addProperty("cat", 9);
+            d.addProperty("color", 0);
+            d.addProperty("open", true);
+            List<com.google.gson.JsonObject> prods = new ArrayList<>();
+            prods.add(product("celular:phone", 1, "minecraft:emerald", 6, "El de siempre"));
+            prods.add(product("celular:phone_gold", 1, "minecraft:diamond", 2, "Edición dorada"));
+            prods.add(product("celular:speaker", 1, "minecraft:emerald", 4, ""));
+            prods.add(product("celular:headphones", 1, "minecraft:iron_ingot", 12, ""));
+            shop().testDraft(d, prods);
+            shop().testSave();
+        });
+        add("mi tienda guardada", 200, () -> check(Tiendas.hasMine() && Tiendas.arr(Tiendas.mine, "products").size() == 4, "tienda_mia_guardada"));
+        add("ubicación", 1500, () -> com.celular.plat.Net.toServer(new com.celular.net.TiendaNet.Pide(com.celular.net.TiendaNet.Pide.HERE)));
+        add("ver el mundo", 1500, () -> {
+            close();
+            lookFrom(4.5, -3.0, 7, GROUND + 1, -6.5);
+        });
+        add("subir portada", 2500, () -> Tex.screenshot(img -> {
+            try (NativeImage n = img) {
+                int w = n.getWidth(), h = n.getHeight();
+                ShopApp.uploadImage(Tex.cropSquare(n, (w - h) / 2, 0, h, Photos.SIZE), 1);
+            }
+        }));
+        add("subir logo", 2500, () -> Tex.screenshot(img -> {
+            try (NativeImage n = img) {
+                int w = n.getWidth(), h = n.getHeight();
+                ShopApp.uploadImage(Tex.cropSquare(n, w / 2 - h / 4, h / 4, h / 2, Photos.SIZE), 0);
+            }
+        }));
+        add("subir galería", 2500, () -> Tex.screenshot(img -> {
+            try (NativeImage n = img) {
+                int w = n.getWidth(), h = n.getHeight();
+                ShopApp.uploadImage(Tex.cropSquare(n, 0, 0, h, Photos.SIZE), 2);
+            }
+        }));
+        add("fotos subidas", 200, () -> check(Tiendas.lng(Tiendas.mine, "cover") < 0 && Tiendas.lng(Tiendas.mine, "logo") < 0
+                && Tiendas.arr(Tiendas.mine, "gallery").size() == 1 && Tiendas.obj(Tiendas.mine, "loc") != null, "tienda_fotos_y_lugar"));
+        photo("5_shop_editar", 2500, () -> {
+            ClientHooks.open(new PhoneScreen(0, "shop"));
+            shop().testGo("home");
+            shop().testGo("edit");
+        });
+        photo("5_shop_editar_abajo", 1200, () -> shop().testGo("scroll:260"));
+        photo("5_shop_editar_productos", 1200, () -> shop().testGo("scroll:600"));
+        photo("5_shop_producto", 1200, () -> shop().testGo("product"));
+        photo("5_shop_elegir_objeto", 1500, () -> shop().testGo("pick"));
+        photo("5_shop_mia", 2500, () -> {
+            shop().testGo("home");
+            shop().openShop(Tiendas.str(Tiendas.mine, "owner"));
+        });
+        photo("5_shop_inicio_con_la_mia", 2500, () -> {
+            shop().testGo("home");
+            Tiendas.askList();
+        });
+        add("cerrar tienda", 800, AutoTest::close);
 
         // ---- el celular en la mano (primera persona)
         photo("3_mano_bloqueo", 1500, () -> {

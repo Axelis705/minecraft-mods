@@ -36,6 +36,7 @@ public final class CelularEvents {
         if (e.getEntity() instanceof ServerPlayer p) {
             CallManager.logout(p);
             Instacraft.logout(p.getUUID());
+            com.celular.tienda.Tiendas.logout(p.getUUID());
             WorldMusic.logout(p.getUUID());
             Jams.leave(Plat.server(p), p.getUUID(), false);
             Speakers.logout(Plat.server(p), p.getUUID());
@@ -115,6 +116,30 @@ public final class CelularEvents {
                     int bad = SelfTest.run(c.getSource().getServer(), t -> c.getSource().sendSuccess(() -> Component.literal(t), false));
                     return bad == 0 ? 1 : 0;
                 }))
+                .then(Commands.literal("tiendas")
+                        .then(Commands.literal("ejemplo").executes(c -> {
+                            var src = c.getSource();
+                            var pos = src.getPosition();
+                            String k = src.getLevel().dimension().toString();
+                            int a = k.lastIndexOf(" / "), b = k.lastIndexOf(']');
+                            String dim = a >= 0 && b > a ? k.substring(a + 3, b) : k;
+                            int n = com.celular.tienda.Tiendas.examples(src.getServer(), pos.x, pos.y, pos.z, dim);
+                            Celular.LOGGER.info("Celular: tiendas de ejemplo {}", n);
+                            src.sendSuccess(() -> Component.translatable("celular.cmd.shop_examples", n), true);
+                            return n;
+                        }))
+                        .then(Commands.literal("borrar").then(Commands.argument("jugador", StringArgumentType.word()).executes(c -> {
+                            String n = StringArgumentType.getString(c, "jugador");
+                            int k = com.celular.tienda.Tiendas.clearOwner(c.getSource().getServer(), n);
+                            c.getSource().sendSuccess(() -> Component.translatable("celular.cmd.shop_cleared", k, n), true);
+                            return k;
+                        })))
+                        .then(Commands.literal("total").executes(c -> {
+                            int k = com.celular.tienda.Tiendas.count(c.getSource().getServer());
+                            Celular.LOGGER.info("Celular: Shopcraft tiene {} tiendas", k);
+                            c.getSource().sendSuccess(() -> Component.translatable("celular.cmd.shop_total", k), false);
+                            return k;
+                        })))
                 .then(Commands.literal("instacraft")
                         .then(Commands.literal("borrar").then(Commands.argument("jugador", StringArgumentType.word()).executes(c -> {
                             String n = StringArgumentType.getString(c, "jugador");

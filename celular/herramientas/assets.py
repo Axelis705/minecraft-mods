@@ -396,6 +396,24 @@ def icon_wallet():
     return finish(big)
 
 
+def icon_shop():
+    """Shopcraft: una bolsa de compras blanca con su etiqueta de precio, sobre un degradado turquesa a azul."""
+    big = app_base([(0, hexc("#2ee6c8")), (0.55, hexc("#00b3c7")), (1, hexc("#0a6cff"))], 135)
+    d = ImageDraw.Draw(big)
+    w = (255, 255, 255, 255)
+    # asa
+    d.arc((U(22), U(10), U(42), U(30)), 180, 360, fill=w, width=U(3.6))
+    # bolsa (un poco más ancha abajo)
+    d.polygon([(U(15), U(22)), (U(49), U(22)), (U(52), U(53)), (U(12), U(53))], fill=w)
+    # doblez de arriba
+    d.rectangle((U(15), U(22), U(49), U(26)), fill=(225, 246, 250, 255))
+    # etiqueta con un bloque (el "craft" del nombre)
+    d.rectangle((U(25), U(32), U(39), U(46)), fill=hexc("#00b3c7"))
+    d.rectangle((U(25), U(32), U(39), U(36)), fill=hexc("#2ee6c8"))
+    d.rectangle((U(31), U(36), U(33), U(46)), fill=hexc("#0a6cff"))
+    return finish(big)
+
+
 # =====================================================================================================================
 #  Iconos pequeños de la interfaz (24 × 24, blancos; el juego los pinta del color que toque)
 # =====================================================================================================================
@@ -1085,7 +1103,7 @@ def wall_galaxy():
 # El orden es el número que va en custom_model_data (1 = inicio ... ); tiene que ser igual al de PhoneUse.java.
 # "lock" (sin número) es la pantalla normal (el celular guardado); "ear" es la pantalla apagada pegada a la oreja.
 SCREENS = ["home", "insta", "camera", "gallery", "call", "patreon", "settings", "music", "weather", "compass", "calc", "messages",
-           "notes", "map", "wallet", "flash", "jam", "ear", "activity"]
+           "notes", "map", "wallet", "flash", "jam", "ear", "activity", "shop"]
 SW, SH = 32, 64       # píxeles de la pantalla
 SS4 = 4               # se dibuja a 4x y se achica (bordes suaves)
 
@@ -1615,10 +1633,31 @@ def scr_activity():
     return s.done()
 
 
+def scr_shop():
+    s = Scr("#ffffff")
+    s.status(dark=True)
+    s.rect(3, 6.5, 19, 8.7, "#111111", 0.6)                     # "Shopcraft"
+    s.rect(3, 10.5, 29, 13.6, "#f2f2f7", 1.5)                    # buscador
+    for i, col in enumerate(("#00b3c7", "#ff9f0a", "#30d158")):   # categorías
+        x = 3 + i * 8.8
+        s.rect(x, 15.5, x + 7.6, 17.7, col, 1)
+    for i, col in enumerate(("#ff9f0a", "#0a84ff", "#bf5af2")):   # tarjetas de tiendas: portada y logo
+        y = 20.5 + i * 13.2
+        s.rect(3, y, 29, y + 11.6, "#f2f2f7", 1.6)
+        s.rect(3, y, 29, y + 5.4, col, 1.6)
+        s.rect(3, y + 3.5, 29, y + 5.4, col)
+        s.circ(7.5, y + 6.4, 2.4, "#ffffff")
+        s.circ(7.5, y + 6.4, 1.8, col)
+        s.rect(11, y + 6.6, 22, y + 7.8, "#111111", 0.4)
+        s.rect(11, y + 9, 18, y + 10, "#ffcc00", 0.4)            # estrellas
+    s.home_bar(dark=True)
+    return s.done()
+
+
 SCREEN_ART = {"lock": scr_lock, "home": scr_home, "insta": scr_insta, "camera": scr_camera, "gallery": scr_gallery, "call": scr_call,
               "patreon": scr_patreon, "settings": scr_settings, "music": scr_music, "weather": scr_weather, "compass": scr_compass,
               "calc": scr_calc, "messages": scr_messages, "notes": scr_notes, "map": scr_map, "wallet": scr_wallet, "flash": scr_flash,
-              "jam": scr_jam, "ear": scr_ear, "activity": scr_activity}
+              "jam": scr_jam, "ear": scr_ear, "activity": scr_activity, "shop": scr_shop}
 
 
 def case_tex(name, base, light, dark):
@@ -2043,7 +2082,7 @@ def main():
     linterna_hud()
     linterna_mundo()
     apps = [icon_insta(), icon_camera(), icon_gallery(), icon_phone(), icon_patreon(), icon_settings(), icon_music(), icon_weather(),
-            icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet(), icon_activity()]
+            icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet(), icon_activity(), icon_shop()]
     atlas = Image.new("RGBA", (S * len(apps), S), (0, 0, 0, 0))
     for i, a in enumerate(apps):
         atlas.paste(a, (i * S, 0))

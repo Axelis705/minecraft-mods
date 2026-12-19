@@ -118,6 +118,12 @@
         "custom_model_data": 19
       },
       "model": "celular:item/phone3d/phone_white_activity"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 20
+      },
+      "model": "celular:item/phone3d/phone_white_shop"
     }
   ]
 }

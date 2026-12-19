@@ -27,7 +27,13 @@ public final class CelularNet {
         // ---- del cliente al servidor
         Net.register(id++, Upload.class, Upload::write, Upload::read, (m, p) -> Instacraft.upload(p, m));
         Net.register(id++, FeedReq.class, FeedReq::write, FeedReq::read, (m, p) -> Instacraft.sendFeed(p, m.author));
-        Net.register(id++, ImgReq.class, ImgReq::write, ImgReq::read, (m, p) -> Instacraft.sendImage(p, m.id));
+        Net.register(id++, ImgReq.class, ImgReq::write, ImgReq::read, (m, p) -> {
+            if (m.id < 0) {
+                com.celular.tienda.Tiendas.sendImage(p, m.id);
+            } else {
+                Instacraft.sendImage(p, m.id);
+            }
+        });
         Net.register(id++, Like.class, Like::write, Like::read, (m, p) -> Instacraft.like(p, m.id));
         Net.register(id++, Delete.class, Delete::write, Delete::read, (m, p) -> Instacraft.delete(p, m.id));
         Net.register(id++, CallAct.class, CallAct::write, CallAct::read, (m, p) -> CallManager.action(p, m.action, m.target));
@@ -74,6 +80,11 @@ public final class CelularNet {
         // ---- lo que escucho en mi PC (Spotify u otro reproductor): solo el nombre y el segundo, sin audio
         Net.register(id++, PcNet.Now.class, PcNet.Now::write, PcNet.Now::read, (m, p) -> com.celular.radio.PcShare.now(p, m));
         Net.register(id++, PcNet.State.class, PcNet.State::write, PcNet.State::read, (m, p) -> Net.onClient(() -> com.celular.client.PcMusica.otro(m)));
+        // ---- Shopcraft (tiendas de los jugadores)
+        Net.register(id++, TiendaNet.Pide.class, TiendaNet.Pide::write, TiendaNet.Pide::read, (m, p) -> com.celular.tienda.Tiendas.handle(m, p));
+        Net.register(id++, TiendaNet.Subir.class, TiendaNet.Subir::write, TiendaNet.Subir::read, (m, p) -> com.celular.tienda.Tiendas.upload(p, m));
+        Net.register(id++, TiendaNet.Datos.class, TiendaNet.Datos::write, TiendaNet.Datos::read,
+                (m, p) -> Net.onClient(() -> com.celular.client.Tiendas.received(m)));
         Net.done();
     }
 
@@ -478,7 +489,7 @@ public final class CelularNet {
     /** Una notificación en el celular. */
     public static final class Notify {
         public static final int LIKE = 0, NEW_POST = 1, MISSED_CALL = 2, POSTED = 3, ERROR = 4, JAM_INVITE = 5, WALLET = 6, WALLET_SENT = 7,
-                WALLET_IN = 8, DJ = 9, SPEAKER_PAIR = 10, TAKE_OUT = 11;
+                WALLET_IN = 8, DJ = 9, SPEAKER_PAIR = 10, TAKE_OUT = 11, SHOP = 12;
         public final int type;
         public final String who;
         /** Texto extra (o una clave de traducción en ERROR). */

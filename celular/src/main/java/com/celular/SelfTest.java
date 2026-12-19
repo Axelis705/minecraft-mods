@@ -111,7 +111,13 @@ public final class SelfTest {
         } catch (Throwable e) {
             bad += check(log, "mensajes " + e, false);
         }
-        // 5. mensajes de red (escribir y leer de vuelta)
+        // 5. tiendas de Shopcraft (limpiar textos, objetos que existen)
+        try {
+            bad += com.celular.tienda.Tiendas.selfTest(log);
+        } catch (Throwable e) {
+            bad += check(log, "tiendas " + e, false);
+        }
+        // 6. mensajes de red (escribir y leer de vuelta)
         bad += NetTest.run(log);
         log.accept("TOTAL fallos=" + bad + " fin");
         return bad;
