@@ -208,7 +208,9 @@ final class PetApp extends App {
         JsonObject pet = Mascota.pet();
         int top = petHeader(g, Tiendas.str(pet, "name"), false, mx, my);
         int x0 = s.dx0, x1 = s.dx1;
-        int rh = Math.min((s.cy1 - top) / 2 + 6, Math.round(W() * 1.05F));
+        // el cuarto ocupa lo que sobra arriba de las barras y los botones (en pantallas chicas no se enciman)
+        int below = 30 + 18 + 2 * BTN_H + 3 + 8;
+        int rh = Math.max(50, Math.min(Math.round(W() * 1.05F), s.cy1 - top - below));
         // fondo del cuarto
         Catalogo.Cosa bg = Catalogo.get(Tiendas.str(pet, "bg"));
         Mascota.background(g, bg == null ? 0 : bg.sprite(), x0, top, x1, top + rh);
@@ -514,7 +516,8 @@ final class PetApp extends App {
                 D.rr(g, x0 + 24, y + 21, x0 + 24 + bw, y + 24, 1, done ? GREEN : BRAND);
             }
             if (done) {
-                D.icon(g, D.CHECK, x1 - 18, y + 9, 12, GREEN);
+                D.circle(g, x1 - 12, y + 15, 7, GREEN);
+                text(g, "✓", x1 - 15, y + 11, 0xFFFFFFFF, 1F);
             } else {
                 item(g, "minecraft:gold_nugget", x1 - 26, y + 4, 0.5F);
                 text(g, "+" + Tiendas.num(q, "coins", 0), x1 - 17, y + 5.5F, GOLD, 0.55F);

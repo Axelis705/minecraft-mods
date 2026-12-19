@@ -52,6 +52,9 @@ public final class Flash {
         if (sc instanceof CameraScreen) {
             return PhoneUse.CAMERA;
         }
+        if (sc instanceof BoomScreen) {
+            return PhoneUse.GAME;
+        }
         int st = ClientHooks.call.state;
         if (st == CelularNet.CallState.ACTIVE || st == CelularNet.CallState.DIALING) {
             return PhoneUse.EAR;                           // hablando por teléfono: el celular a la oreja

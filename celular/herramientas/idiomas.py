@@ -896,6 +896,82 @@ PET_EN = {
 ES["k"].update(PET_ES)
 EN["k"].update(PET_EN)
 
+# ---- Boom! (cartas con mobs)
+BOOM_ES = {
+    "app.boom": "Boom!",
+    "boom.subtitle": "Cartas con mobs. Quédate sin cartas primero y no olvides gritar ¡BOOM! cuando te quede una.",
+    "boom.back_table": "Volver a mi mesa", "boom.vs_bots": "Jugar contra bots", "boom.create": "Abrir mesa para amigos",
+    "boom.open_tables": "MESAS EN EL SERVIDOR", "boom.table_of": "Mesa de %s", "boom.playing": "Jugando · %s jugadores",
+    "boom.waiting": "Esperando · %s de 6", "boom.no_tables": "No hay mesas abiertas. ¡Abre una!",
+    "boom.cant_join": "No puedes entrar a esa mesa", "boom.won": "¡%s ganó la partida de Boom!", "boom.no_table": "No estás en ninguna mesa",
+    "boom.close": "Cerrar", "boom.lobby": "Mesa de %s", "boom.add_bot": "+ Bot", "boom.start": "¡Repartir!", "boom.remove_bot": "- Bot",
+    "boom.ready": "Todo listo. Reparte cuando quieras.", "boom.need_two": "Se necesitan 2 jugadores (o agrega un bot)",
+    "boom.wait_host": "Esperando a que reparta el anfitrión...", "boom.leave": "Salir", "boom.deck": "%s cartas",
+    "boom.your_turn": "¡Te toca!", "boom.turn_of": "Turno de %s",
+    "boom.log.play": "%s tiró %s", "boom.log.draw": "%s robó una carta", "boom.log.boom": "¡%s gritó BOOM!",
+    "boom.log.noboom": "%s no gritó BOOM: roba 2", "boom.log.join": "%s se sentó a la mesa", "boom.log.left": "%s se fue",
+    "boom.log.win": "¡%s ganó!", "boom.log.start": "¡Se repartieron las cartas!",
+    "boom.color.0": "Bosque", "boom.color.1": "Desierto", "boom.color.2": "Océano", "boom.color.3": "Nether",
+    "boom.card.10": "Enderman (salta)", "boom.card.11": "Tortuga (reversa)", "boom.card.12": "Creeper +2", "boom.card.13": "Tótem",
+    "boom.card.14": "Wither +4",
+    "boom.pass": "Pasar", "boom.draw": "Robar", "boom.choose_color": "Elige el color", "boom.winner": "Ganó %s",
+    "boom.points": "%s puntos", "boom.again": "Otra partida",
+}
+BOOM_EN = {
+    "app.boom": "Boom!",
+    "boom.subtitle": "A card game with mobs. Be the first to run out of cards and shout BOOM! when you have one left.",
+    "boom.back_table": "Back to my table", "boom.vs_bots": "Play against bots", "boom.create": "Open a table for friends",
+    "boom.open_tables": "TABLES ON THE SERVER", "boom.table_of": "%s's table", "boom.playing": "Playing · %s players",
+    "boom.waiting": "Waiting · %s of 6", "boom.no_tables": "No open tables. Open one!",
+    "boom.cant_join": "You can't join that table", "boom.won": "%s won the Boom game!", "boom.no_table": "You're not at a table",
+    "boom.close": "Close", "boom.lobby": "%s's table", "boom.add_bot": "+ Bot", "boom.start": "Deal!", "boom.remove_bot": "- Bot",
+    "boom.ready": "All set. Deal whenever you want.", "boom.need_two": "You need 2 players (or add a bot)",
+    "boom.wait_host": "Waiting for the host to deal...", "boom.leave": "Leave", "boom.deck": "%s cards",
+    "boom.your_turn": "Your turn!", "boom.turn_of": "%s's turn",
+    "boom.log.play": "%s played %s", "boom.log.draw": "%s drew a card", "boom.log.boom": "%s shouted BOOM!",
+    "boom.log.noboom": "%s forgot to shout BOOM: draws 2", "boom.log.join": "%s sat down", "boom.log.left": "%s left",
+    "boom.log.win": "%s won!", "boom.log.start": "Cards dealt!",
+    "boom.color.0": "Forest", "boom.color.1": "Desert", "boom.color.2": "Ocean", "boom.color.3": "Nether",
+    "boom.card.10": "Enderman (skip)", "boom.card.11": "Turtle (reverse)", "boom.card.12": "Creeper +2", "boom.card.13": "Totem",
+    "boom.card.14": "Wither +4",
+    "boom.pass": "Pass", "boom.draw": "Draw", "boom.choose_color": "Choose a color", "boom.winner": "%s wins",
+    "boom.points": "%s points", "boom.again": "Play again",
+}
+ES["k"].update(BOOM_ES)
+EN["k"].update(BOOM_EN)
+
+# ---- Sueño (y pronóstico)
+SLEEP_ES = {
+    "app.sleep": "Sueño", "sleep.min": "%s min", "sleep.h_min": "%s h %s min", "sleep.nights": "%s noches de Minecraft",
+    "sleep.awake": "LLEVAS DESPIERTO", "sleep.phantoms_now": "¡Ya pueden salir phantoms! Duerme en una cama para que dejen de venir.",
+    "sleep.phantoms_in": "Si no duermes, los phantoms empiezan a salir en %s.", "sleep.no_bed_here": "Aquí no se puede dormir: las camas explotan.",
+    "sleep.can_now": "Ya puedes dormir", "sleep.can_in": "Podrás dormir en %s (cuando anochezca)",
+    "sleep.slept": "Has dormido %s veces", "sleep.played": "Llevas %s jugando en este mundo", "sleep.forecast": "PRONÓSTICO",
+    "sleep.no_weather": "En esta dimensión no hay clima", "sleep.no_forecast": "No se pudo leer el pronóstico",
+    "sleep.now_clear": "Ahora: despejado", "sleep.now_rain": "Ahora: lloviendo", "sleep.now_storm": "Ahora: tormenta",
+    "sleep.rain_ends": "Deja de llover en", "sleep.rain_starts": "Empieza a llover en", "sleep.storm_starts": "Empieza la tormenta en",
+    "sleep.storm_ends": "Se acaba la tormenta en", "sleep.storm_maybe": "Puede haber tormenta en",
+    "sleep.alerts": "AVISOS", "sleep.alert_night": "Avisarme cuando anochezca", "sleep.alert_phantom": "Avisarme antes de los phantoms",
+    "sleep.alarm": "Poner un despertador (en Notas)", "sleep.toast_night": "Ya anocheció: hora de dormir",
+    "sleep.toast_phantom": "Duerme pronto: los phantoms salen en %s",
+}
+SLEEP_EN = {
+    "app.sleep": "Sleep", "sleep.min": "%s min", "sleep.h_min": "%s h %s min", "sleep.nights": "%s Minecraft nights",
+    "sleep.awake": "TIME AWAKE", "sleep.phantoms_now": "Phantoms can spawn now! Sleep in a bed to stop them.",
+    "sleep.phantoms_in": "If you don't sleep, phantoms start spawning in %s.", "sleep.no_bed_here": "You can't sleep here: beds explode.",
+    "sleep.can_now": "You can sleep now", "sleep.can_in": "You can sleep in %s (at nightfall)",
+    "sleep.slept": "You've slept %s times", "sleep.played": "You've played %s in this world", "sleep.forecast": "FORECAST",
+    "sleep.no_weather": "There's no weather in this dimension", "sleep.no_forecast": "Couldn't read the forecast",
+    "sleep.now_clear": "Now: clear", "sleep.now_rain": "Now: raining", "sleep.now_storm": "Now: thunderstorm",
+    "sleep.rain_ends": "Rain stops in", "sleep.rain_starts": "Rain starts in", "sleep.storm_starts": "Thunderstorm starts in",
+    "sleep.storm_ends": "Thunderstorm ends in", "sleep.storm_maybe": "Possible thunderstorm in",
+    "sleep.alerts": "ALERTS", "sleep.alert_night": "Tell me when night falls", "sleep.alert_phantom": "Warn me before phantoms",
+    "sleep.alarm": "Set an alarm (in Notes)", "sleep.toast_night": "Night has fallen: time to sleep",
+    "sleep.toast_phantom": "Sleep soon: phantoms spawn in %s",
+}
+ES["k"].update(SLEEP_ES)
+EN["k"].update(SLEEP_EN)
+
 PT = variant(EN, phone="Celular", colors=["", "branco", "rosa", "azul", "verde", "roxo", "dourado", "vermelho"],
              days=["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"],
              months=["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],

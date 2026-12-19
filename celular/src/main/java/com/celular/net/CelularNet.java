@@ -80,6 +80,8 @@ public final class CelularNet {
         // ---- lo que escucho en mi PC (Spotify u otro reproductor): solo el nombre y el segundo, sin audio
         Net.register(id++, PcNet.Now.class, PcNet.Now::write, PcNet.Now::read, (m, p) -> com.celular.radio.PcShare.now(p, m));
         Net.register(id++, PcNet.State.class, PcNet.State::write, PcNet.State::read, (m, p) -> Net.onClient(() -> com.celular.client.PcMusica.otro(m)));
+        Net.register(id++, AppNet.SleepInfo.class, AppNet.SleepInfo::write, AppNet.SleepInfo::read,
+                (m, p) -> Net.onClient(() -> com.celular.client.ClientHooks.sleepInfo(m)));
         // ---- Shopcraft (tiendas de los jugadores)
         Net.register(id++, TiendaNet.Pide.class, TiendaNet.Pide::write, TiendaNet.Pide::read, (m, p) -> com.celular.tienda.Tiendas.handle(m, p));
         Net.register(id++, TiendaNet.Subir.class, TiendaNet.Subir::write, TiendaNet.Subir::read, (m, p) -> com.celular.tienda.Tiendas.upload(p, m));
@@ -89,6 +91,10 @@ public final class CelularNet {
         Net.register(id++, MascotaNet.Pide.class, MascotaNet.Pide::write, MascotaNet.Pide::read, (m, p) -> com.celular.mascota.Mascotas.handle(m, p));
         Net.register(id++, MascotaNet.Datos.class, MascotaNet.Datos::write, MascotaNet.Datos::read,
                 (m, p) -> Net.onClient(() -> com.celular.client.Mascota.received(m)));
+        // ---- Boom! (cartas con mobs)
+        Net.register(id++, BoomNet.Pide.class, BoomNet.Pide::write, BoomNet.Pide::read, (m, p) -> com.celular.cartas.Mesas.handle(m, p));
+        Net.register(id++, BoomNet.Datos.class, BoomNet.Datos::write, BoomNet.Datos::read,
+                (m, p) -> Net.onClient(() -> com.celular.client.Boom.received(m)));
         Net.done();
     }
 
@@ -115,6 +121,7 @@ public final class CelularNet {
             case AppNet.Req.WALLET_SEND -> com.celular.wallet.Wallet.send(p, m.who, m.n);
             case AppNet.Req.WALLET_HIST -> com.celular.wallet.Wallet.sendHist(p);
             case AppNet.Req.TAKE_OUT -> com.celular.PhoneUse.takeOut(p);
+            case AppNet.Req.SLEEP_INFO -> com.celular.SuenoServidor.send(p);
             default -> com.celular.msg.Messages.handle(p, m);
         }
     }
@@ -493,7 +500,7 @@ public final class CelularNet {
     /** Una notificación en el celular. */
     public static final class Notify {
         public static final int LIKE = 0, NEW_POST = 1, MISSED_CALL = 2, POSTED = 3, ERROR = 4, JAM_INVITE = 5, WALLET = 6, WALLET_SENT = 7,
-                WALLET_IN = 8, DJ = 9, SPEAKER_PAIR = 10, TAKE_OUT = 11, SHOP = 12, PET = 13;
+                WALLET_IN = 8, DJ = 9, SPEAKER_PAIR = 10, TAKE_OUT = 11, SHOP = 12, PET = 13, BOOM = 14;
         public final int type;
         public final String who;
         /** Texto extra (o una clave de traducción en ERROR). */

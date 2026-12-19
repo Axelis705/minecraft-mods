@@ -236,6 +236,53 @@ public final class AutoTest {
         throw new IllegalStateException("el celular no está abierto en Shopcraft");
     }
 
+    private static int boomShots;
+
+    /** Un turno mío en la prueba de Boom!: tira la primera carta que se pueda, grita BOOM si hace falta o roba. */
+    static void boomMove() {
+        com.google.gson.JsonObject m = Boom.mesa;
+        if (m == null || Tiendas.bool(m, "over", false)) {
+            // ya terminó: quita los turnos que sobran
+            while (idx < STEPS.size() && STEPS.get(idx).name.equals("turno")) {
+                STEPS.remove(idx);
+            }
+            return;
+        }
+        if (!Tiendas.bool(m, "myTurn", false)) {
+            return;
+        }
+        com.google.gson.JsonArray hand = Tiendas.arr(m, "hand");
+        if (boomShots < 2 && hand.size() >= 5) {
+            shot("7_boom_mi_turno_" + (++boomShots));
+        }
+        if (hand.size() == 2) {
+            Boom.send(com.celular.net.BoomNet.Pide.BOOM);
+        }
+        int top = Tiendas.num(m, "top", -1), color = Tiendas.num(m, "color", 0);
+        boolean drew = Tiendas.bool(m, "drew", false);
+        for (int i = 0; i < hand.size(); i++) {
+            int c = hand.get(i).getAsInt();
+            if (com.celular.cartas.Reglas.playable(c, top, color) && (!drew || i == hand.size() - 1)) {
+                Boom.send(com.celular.net.BoomNet.Pide.PLAY, i, com.celular.cartas.Reglas.color(c) == 4 ? 2 : -1);
+                return;
+            }
+        }
+        Boom.send(drew ? com.celular.net.BoomNet.Pide.PASS : com.celular.net.BoomNet.Pide.DRAW);
+    }
+
+    /** Corre algo en el servidor integrado con mi jugador (sin comandos: "execute as" no sirve igual en todas las versiones). */
+    static void onServer(java.util.function.Consumer<ServerPlayer> r) {
+        Minecraft mc = Minecraft.getInstance();
+        IntegratedServer srv = mc.getSingleplayerServer();
+        UUID u = mc.player.getUUID();
+        srv.execute(() -> {
+            ServerPlayer sp = srv.getPlayerList().getPlayer(u);
+            if (sp != null) {
+                r.accept(sp);
+            }
+        });
+    }
+
     /** La app Petcraft del celular abierto. */
     static PetApp pet() {
         if (ClientHooks.screen() instanceof PhoneScreen ps) {
@@ -265,7 +312,7 @@ public final class AutoTest {
     }
 
     private static final String[] APPS = {"insta", "gallery", "phone", "patreon", "settings", "music", "weather", "compass", "calc", "flash",
-            "messages", "notes", "map", "wallet", "activity", "shop", "pet"};
+            "messages", "notes", "map", "wallet", "activity", "shop", "pet", "boom", "sleep"};
 
     private static void build() {
         Minecraft mc = Minecraft.getInstance();
@@ -334,7 +381,8 @@ public final class AutoTest {
         // ---- Shopcraft: tiendas de ejemplo, una tienda por dentro y crear la mía (con fotos subidas de verdad)
         add("tiendas de ejemplo", 3000, () -> {
             close();
-            cmd("execute as @p at @s run celular tiendas ejemplo");
+            onServer(sp -> com.celular.tienda.Tiendas.examples(com.celular.plat.Plat.server(sp), sp.getX(), sp.getY(), sp.getZ(),
+                    CompassApp.currentDim()));
         });
         photo("5_shop_inicio", 2500, () -> {
             ClientHooks.open(new PhoneScreen(0, "shop"));
@@ -437,19 +485,15 @@ public final class AutoTest {
         add("adoptar", 2500, () -> Mascota.send(com.celular.net.MascotaNet.Pide.CREATE, "{\"name\":\"Bichi\",\"color\":4}", 4));
         add("tiene mascota", 200, () -> check(Mascota.has() && Tiendas.num(Mascota.pet(), "stage", -1) == 0, "mascota_adoptada"));
         photo("6_pet_huevo", 1500, () -> pet().testGo("home"));
-        photo("6_pet_bebe", 2500, () -> cmd("execute as @p run celular mascota crecer 1"));
+        photo("6_pet_bebe", 2500, () -> onServer(sp -> com.celular.mascota.Mascotas.grow(sp, 1)));
         photo("6_pet_jugando", 900, () -> Mascota.send(com.celular.net.MascotaNet.Pide.PLAY, "", 0));
         photo("6_pet_refri", 1500, () -> pet().testGo("fridge"));
         add("comer", 1500, () -> Mascota.send(com.celular.net.MascotaNet.Pide.FEED, "manzana", 0));
         photo("6_pet_comiendo", 300, () -> pet().testGo("home"));
         add("monedas y misiones", 2000, () -> {
-            cmd("execute as @p run celular mascota monedas 600");
-            cmd("execute as @p run celular mascota crecer 2");
-            Minecraft mc2 = Minecraft.getInstance();
-            IntegratedServer srv = mc2.getSingleplayerServer();
-            UUID u = mc2.player.getUUID();
-            srv.execute(() -> {
-                ServerPlayer sp = srv.getPlayerList().getPlayer(u);
+            onServer(sp -> {
+                com.celular.mascota.Mascotas.coins(sp, 600);
+                com.celular.mascota.Mascotas.grow(sp, 2);
                 for (String t : new String[]{"talar", "minar", "pescar", "cazar", "sembrar", "caminar", "dormir", "criar", "comer", "cuidar"}) {
                     com.celular.mascota.Mascotas.count(sp, t, 2);
                 }
@@ -472,7 +516,7 @@ public final class AutoTest {
         photo("6_pet_misiones", 1200, () -> pet().testGo("missions"));
         photo("6_pet_equipo", 1200, () -> pet().testGo("team"));
         add("adulto", 2500, () -> {
-            cmd("execute as @p run celular mascota crecer 3");
+            onServer(sp -> com.celular.mascota.Mascotas.grow(sp, 3));
             Mascota.send(com.celular.net.MascotaNet.Pide.EQUIP, "lentes_sol", 0);
             Mascota.send(com.celular.net.MascotaNet.Pide.BUY, "capa", 1);
             Mascota.send(com.celular.net.MascotaNet.Pide.BUY, "vaquero", 1);
@@ -481,6 +525,30 @@ public final class AutoTest {
         photo("6_pet_durmiendo", 1800, () -> Mascota.send(com.celular.net.MascotaNet.Pide.SLEEP, "", 0));
         add("cerrar mascota", 800, () -> {
             Mascota.send(com.celular.net.MascotaNet.Pide.SLEEP, "", 0);
+            close();
+        });
+
+        // ---- Boom!: la app, la sala de espera, una partida contra bots (de lado y en grande) y el final
+        photo("7_boom_app", 2000, () -> ClientHooks.open(new PhoneScreen(0, "boom")));
+        add("crear mesa", 2500, () -> {
+            Boom.send(com.celular.net.BoomNet.Pide.CREATE, 3, -1);
+            ClientHooks.open(new BoomScreen(true));
+        });
+        photo("7_boom_sala", 600, () -> check(Boom.mesa != null && Tiendas.arr(Boom.mesa, "players").size() == 4, "boom_mesa_con_bots"));
+        add("repartir", 2500, () -> Boom.send(com.celular.net.BoomNet.Pide.START));
+        photo("7_boom_partida", 300, () -> check(Boom.mesa != null && Tiendas.bool(Boom.mesa, "started", false)
+                && Tiendas.arr(Boom.mesa, "hand").size() == 7, "boom_reparto"));
+        // juega solo: en su turno tira la primera carta que se pueda (o roba) hasta que alguien gane
+        add("jugar", 500, () -> {
+            for (int i = 0; i < 400; i++) {
+                STEPS.add(idx, new Step("turno", 450, AutoTest::boomMove));
+            }
+        });
+        add("fin", 200, () -> log("boom terminado=" + (Boom.mesa != null && Tiendas.bool(Boom.mesa, "over", false))));
+        photo("7_boom_final", 1500, () -> {
+        });
+        add("salir de la mesa", 1500, () -> {
+            Boom.send(com.celular.net.BoomNet.Pide.LEAVE);
             close();
         });
 

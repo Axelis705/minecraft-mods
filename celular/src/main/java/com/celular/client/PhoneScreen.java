@@ -54,7 +54,7 @@ public class PhoneScreen extends BaseScreen {
         Prefs.load();
         apps = new App[]{new InstaApp(this), new CameraApp(this), new GalleryApp(this), new PhoneApp(this), new PatreonApp(this),
                 new SettingsApp(this), new MusicApp(this), new WeatherApp(this), new CompassApp(this), new CalcApp(this), new FlashApp(this),
-                new MessagesApp(this), new NotesApp(this), new MapApp(this), new WalletApp(this), new ActivityApp(this), new ShopApp(this), new PetApp(this)};
+                new MessagesApp(this), new NotesApp(this), new MapApp(this), new WalletApp(this), new ActivityApp(this), new ShopApp(this), new PetApp(this), new BoomApp(this), new SleepApp(this)};
         Music.init();
     }
 
@@ -131,6 +131,8 @@ public class PhoneScreen extends BaseScreen {
             case "activity" -> com.celular.PhoneUse.ACTIVITY;
             case "shop" -> com.celular.PhoneUse.SHOP;
             case "pet" -> com.celular.PhoneUse.PET;
+            case "boom" -> com.celular.PhoneUse.GAME;
+            case "sleep" -> com.celular.PhoneUse.WEATHER;
             default -> com.celular.PhoneUse.HOME;
         };
     }
@@ -270,7 +272,7 @@ public class PhoneScreen extends BaseScreen {
     /** Las apps de abajo (el "dock"): Teléfono, Instacraft, Cámara y Música. Las demás van en la cuadrícula. */
     private static final int[] DOCK = {3, 11, 0, 6};
     /** Orden de la cuadrícula. */
-    private static final int[] GRID = {16, 17, 1, 2, 7, 13, 12, 14, 15, 8, 9, 10, 4, 5};
+    private static final int[] GRID = {16, 17, 18, 1, 2, 7, 19, 13, 12, 14, 15, 8, 9, 10, 4, 5};
 
     private int cols() {
         return 4;

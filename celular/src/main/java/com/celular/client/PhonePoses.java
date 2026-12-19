@@ -183,7 +183,7 @@ public final class PhonePoses {
                 case PhoneUse.OFF -> HumanoidModel.ArmPose.ITEM;
                 case PhoneUse.FLASH -> FLASH;
                 case PhoneUse.EAR -> EAR;
-                case PhoneUse.CAMERA -> PHOTO;
+                case PhoneUse.CAMERA, PhoneUse.GAME -> PHOTO;
                 default -> TEXT;
             };
         }

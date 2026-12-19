@@ -437,6 +437,46 @@ def icon_pet():
     return small
 
 
+def icon_boom():
+    """Boom!: tres cartas en abanico sobre el fieltro verde de la mesa."""
+    big = app_base([(0, hexc("#2a8a5f")), (1, hexc("#0f4a33"))], 135)
+    for ang, col, dx in ((-18, "#e5484d", -9), (0, "#2fbf71", 0), (18, "#1c1c1e", 9)):
+        c = Image.new("RGBA", (U(22), U(32)), (0, 0, 0, 0))
+        cd = ImageDraw.Draw(c)
+        cd.rounded_rectangle((0, 0, U(22) - 1, U(32) - 1), radius=U(3), fill=(255, 255, 255, 255))
+        cd.rounded_rectangle((U(2), U(2), U(20), U(30)), radius=U(2), fill=hexc(col))
+        if col == "#1c1c1e":
+            for q, qc in enumerate(("#2fbf71", "#f2b53c", "#2d8cdb", "#e5484d")):
+                x, y = U(6) + (q % 2) * U(5), U(11) + (q // 2) * U(5)
+                cd.rectangle((x, y, x + U(5), y + U(5)), fill=hexc(qc))
+        else:
+            cd.ellipse((U(5), U(8), U(17), U(24)), fill=(255, 255, 255, 235))
+            if col == "#2fbf71":
+                for (x, y, w, h) in ((8, 12, 2, 2), (12, 12, 2, 2), (10, 14, 2, 3), (9, 16, 1, 3), (12, 16, 1, 3)):
+                    cd.rectangle((U(x), U(y), U(x + w), U(y + h)), fill=hexc("#1f7a46"))
+            else:
+                cd.rectangle((U(10), U(11), U(12), U(21)), fill=hexc(col))
+        c = c.rotate(-ang, resample=Image.BICUBIC, expand=True)
+        big.alpha_composite(c, (U(32 + dx) - c.width // 2, U(33) - c.height // 2))
+    d = ImageDraw.Draw(big)
+    return finish(big)
+
+
+def icon_sleep():
+    """Sueño: luna creciente y unas Z sobre un cielo de noche."""
+    big = app_base([(0, hexc("#3b3f9e")), (1, hexc("#0d1030"))], 160)
+    d = ImageDraw.Draw(big)
+    for (x, y) in ((14, 14), (48, 10), (52, 30), (10, 40), (40, 50)):
+        d.ellipse((U(x), U(y), U(x + 1.6), U(y + 1.6)), fill=(255, 255, 255, 200))
+    d.ellipse((U(14), U(16), U(44), U(46)), fill=hexc("#f2e9c4"))
+    d.ellipse((U(22), U(10), U(50), U(40)), fill=hexc("#252a70"))
+    for (x, y, s) in ((40, 34, 6), (47, 25, 5), (53, 17, 4)):
+        d.line([(U(x), U(y)), (U(x + s), U(y))], fill=(255, 255, 255, 255), width=U(1.4))
+        d.line([(U(x + s), U(y)), (U(x), U(y + s))], fill=(255, 255, 255, 255), width=U(1.4))
+        d.line([(U(x), U(y + s)), (U(x + s), U(y + s))], fill=(255, 255, 255, 255), width=U(1.4))
+    return finish(big)
+
+
 # =====================================================================================================================
 #  Iconos pequeños de la interfaz (24 × 24, blancos; el juego los pinta del color que toque)
 # =====================================================================================================================
@@ -1126,7 +1166,7 @@ def wall_galaxy():
 # El orden es el número que va en custom_model_data (1 = inicio ... ); tiene que ser igual al de PhoneUse.java.
 # "lock" (sin número) es la pantalla normal (el celular guardado); "ear" es la pantalla apagada pegada a la oreja.
 SCREENS = ["home", "insta", "camera", "gallery", "call", "patreon", "settings", "music", "weather", "compass", "calc", "messages",
-           "notes", "map", "wallet", "flash", "jam", "ear", "activity", "shop", "pet"]
+           "notes", "map", "wallet", "flash", "jam", "ear", "activity", "shop", "pet", "boom"]
 SW, SH = 32, 64       # píxeles de la pantalla
 SS4 = 4               # se dibuja a 4x y se achica (bordes suaves)
 
@@ -1700,10 +1740,27 @@ def scr_pet():
     return s.done()
 
 
+def scr_boom():
+    s = Scr("#14583c")
+    s.status()
+    for i, col in enumerate(("#e5484d", "#2fbf71", "#2d8cdb", "#f2b53c")):    # mano
+        x = 4 + i * 6
+        s.rect(x, 46, x + 6, 55, "#ffffff", 1)
+        s.rect(x + 0.8, 46.8, x + 5.2, 54.2, col, 0.8)
+    s.rect(9, 22, 16, 32, "#ffffff", 1)                                       # mazo
+    s.rect(9.8, 22.8, 15.2, 31.2, "#22252b", 0.8)
+    s.rect(17, 22, 24, 32, "#ffffff", 1)                                      # la de arriba
+    s.rect(17.8, 22.8, 23.2, 31.2, "#2fbf71", 0.8)
+    for i in range(3):                                                        # rivales
+        s.circ(8 + i * 8, 10, 2.2, "#ffd84a" if i == 1 else "#bfe3d1")
+    s.home_bar()
+    return s.done()
+
+
 SCREEN_ART = {"lock": scr_lock, "home": scr_home, "insta": scr_insta, "camera": scr_camera, "gallery": scr_gallery, "call": scr_call,
               "patreon": scr_patreon, "settings": scr_settings, "music": scr_music, "weather": scr_weather, "compass": scr_compass,
               "calc": scr_calc, "messages": scr_messages, "notes": scr_notes, "map": scr_map, "wallet": scr_wallet, "flash": scr_flash,
-              "jam": scr_jam, "ear": scr_ear, "activity": scr_activity, "shop": scr_shop, "pet": scr_pet}
+              "jam": scr_jam, "ear": scr_ear, "activity": scr_activity, "shop": scr_shop, "pet": scr_pet, "boom": scr_boom}
 
 
 def case_tex(name, base, light, dark):
@@ -2128,7 +2185,7 @@ def main():
     linterna_hud()
     linterna_mundo()
     apps = [icon_insta(), icon_camera(), icon_gallery(), icon_phone(), icon_patreon(), icon_settings(), icon_music(), icon_weather(),
-            icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet(), icon_activity(), icon_shop(), icon_pet()]
+            icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet(), icon_activity(), icon_shop(), icon_pet(), icon_boom(), icon_sleep()]
     atlas = Image.new("RGBA", (S * len(apps), S), (0, 0, 0, 0))
     for i, a in enumerate(apps):
         atlas.paste(a, (i * S, 0))

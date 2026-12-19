@@ -13,6 +13,8 @@ celular prueba
 #expect PRUEBA_CELULAR tienda_objetos OK
 #expect PRUEBA_CELULAR mascota_codigo OK
 #expect PRUEBA_CELULAR mascota_misiones OK
+#expect PRUEBA_CELULAR boom_mazo OK
+#expect PRUEBA_CELULAR boom_partida OK
 #expect PRUEBA_CELULAR jam OK
 #expect PRUEBA_CELULAR TOTAL fallos=0 fin
 celular tiendas ejemplo

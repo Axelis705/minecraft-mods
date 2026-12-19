@@ -22,7 +22,7 @@ public final class AppNet {
     /** Un pedido de una app: qué ({@code what}), a quién, un número y un texto. */
     public static final class Req {
         public static final int MSG_LIST = 0, MSG_OPEN = 1, MSG_SEND = 2, MSG_READ = 3, MAP = 10, SHARE = 11, WALLET_SEND = 20,
-                WALLET_HIST = 21, TAKE_OUT = 30;
+                WALLET_HIST = 21, TAKE_OUT = 30, SLEEP_INFO = 40;
         public final int what;
         public final UUID who;
         public final long n;
@@ -240,6 +240,45 @@ public final class AppNet {
                 h.time.add(b.readLong());
             }
             return h;
+        }
+    }
+
+    /** Sueño y pronóstico: lo que sabe el servidor del clima que viene y de cuánto llevas sin dormir (todo en ticks). */
+    public static final class SleepInfo {
+        public boolean weatherKnown, raining, thundering, overworld, insomnia;
+        public int clear, rain, thunder, sinceRest, sleeps, playTime;
+        public long dayTime;
+
+        public void write(FriendlyByteBuf b) {
+            b.writeBoolean(weatherKnown);
+            b.writeBoolean(raining);
+            b.writeBoolean(thundering);
+            b.writeBoolean(overworld);
+            b.writeBoolean(insomnia);
+            b.writeVarInt(clear);
+            b.writeVarInt(rain);
+            b.writeVarInt(thunder);
+            b.writeVarInt(sinceRest);
+            b.writeVarInt(sleeps);
+            b.writeVarInt(playTime);
+            b.writeLong(dayTime);
+        }
+
+        public static SleepInfo read(FriendlyByteBuf b) {
+            SleepInfo i = new SleepInfo();
+            i.weatherKnown = b.readBoolean();
+            i.raining = b.readBoolean();
+            i.thundering = b.readBoolean();
+            i.overworld = b.readBoolean();
+            i.insomnia = b.readBoolean();
+            i.clear = b.readVarInt();
+            i.rain = b.readVarInt();
+            i.thunder = b.readVarInt();
+            i.sinceRest = b.readVarInt();
+            i.sleeps = b.readVarInt();
+            i.playTime = b.readVarInt();
+            i.dayTime = b.readLong();
+            return i;
         }
     }
 }

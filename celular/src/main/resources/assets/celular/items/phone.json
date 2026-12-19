@@ -154,6 +154,13 @@
           "type": "minecraft:model",
           "model": "celular:item/phone3d/phone_pet"
         }
+      },
+      {
+        "threshold": 22,
+        "model": {
+          "type": "minecraft:model",
+          "model": "celular:item/phone3d/phone_boom"
+        }
       }
     ]
   }

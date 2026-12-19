@@ -123,7 +123,13 @@ public final class SelfTest {
         } catch (Throwable e) {
             bad += check(log, "mascota " + e, false);
         }
-        // 7. mensajes de red (escribir y leer de vuelta)
+        // 7. Boom! (mazo, jugadas y una partida entera de bots)
+        try {
+            bad += com.celular.cartas.Mesas.selfTest(log);
+        } catch (Throwable e) {
+            bad += check(log, "boom " + e, false);
+        }
+        // 8. mensajes de red (escribir y leer de vuelta)
         bad += NetTest.run(log);
         log.accept("TOTAL fallos=" + bad + " fin");
         return bad;

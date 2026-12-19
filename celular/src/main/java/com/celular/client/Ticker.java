@@ -44,6 +44,7 @@ public final class Ticker {
         try {
             PhoneHud.fallback();
             AutoTest.tick();
+            SleepApp.watch();
         } catch (Throwable e) {
             if (!warned) {
                 warned = true;

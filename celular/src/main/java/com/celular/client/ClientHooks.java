@@ -296,6 +296,8 @@ public final class ClientHooks {
             case CelularNet.Notify.SPEAKER_PAIR -> Radio.paired(m);
             case CelularNet.Notify.TAKE_OUT -> tookOut(m.text);
             case CelularNet.Notify.SHOP -> shopNotice(m);
+            case CelularNet.Notify.BOOM -> PhoneHud.toast(D.APP_BOOM, "celular.app.boom", net.minecraft.network.chat.Component.translatable(m.text,
+                    m.who.isEmpty() ? new Object[0] : new Object[]{m.who}));
             case CelularNet.Notify.PET -> PhoneHud.toast(D.APP_PET, "celular.app.pet", net.minecraft.network.chat.Component.translatable(m.text,
                     m.who.isEmpty() ? new Object[0] : (Object[]) m.who.split("\\|")));
             case CelularNet.Notify.WALLET -> PhoneHud.toast(D.APP_WALLET, "celular.app.wallet", net.minecraft.network.chat.Component.translatable(m.text));
@@ -306,6 +308,11 @@ public final class ClientHooks {
             default -> {
             }
         }
+    }
+
+    /** Llegó lo de la app Sueño (el pronóstico y cuánto llevo sin dormir). */
+    public static void sleepInfo(com.celular.net.AppNet.SleepInfo m) {
+        SleepApp.received(m);
     }
 
     /** Avisos de Shopcraft: {@code text} es la clave; {@code who} trae los datos separados por "|". */
@@ -341,6 +348,8 @@ public final class ClientHooks {
         Photos.clearAll();
         Tiendas.reset();
         Mascota.reset();
+        Boom.reset();
+        SleepApp.reset();
         Radio.reset();
         Flash.reset();
         restoreSlot = -1;

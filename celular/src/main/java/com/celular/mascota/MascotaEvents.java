@@ -21,17 +21,20 @@ public final class MascotaEvents {
     //$$ @SubscribeEvent
     //$$ public static void onServerTick(net.minecraftforge.event.TickEvent.ServerTickEvent.Post e) {
     //$$     Mascotas.tick(e.server());
+    //$$     com.celular.cartas.Mesas.everyTick(e.server());
     //$$ }
     //#elif MC >= 1.21
     //$$ @SubscribeEvent
     //$$ public static void onServerTick(net.minecraftforge.event.TickEvent.ServerTickEvent.Post e) {
     //$$     Mascotas.tick(e.getServer());
+    //$$     com.celular.cartas.Mesas.everyTick(e.getServer());
     //$$ }
     //#else
     @SubscribeEvent
     public static void onServerTick(net.minecraftforge.event.TickEvent.ServerTickEvent e) {
         if (e.phase == net.minecraftforge.event.TickEvent.Phase.END) {
             Mascotas.tick(e.getServer());
+            com.celular.cartas.Mesas.everyTick(e.getServer());
         }
     }
     //#endif
