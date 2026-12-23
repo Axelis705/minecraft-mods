@@ -59,7 +59,7 @@ final class VideoCapasDos {
     }
 
     static final int ROJO = 0, AZUL = 1, HIELO = 2, ORO = 3;
-    static final int[] COLOR = {0xFF3B30, 0x38A8FF, 0x30E0C8, 0xFFCC33};
+    static final int[] COLOR = {0xFF3B30, 0x38A8FF, 0x35D98C, 0xFFCC33};
     static final ResourceLocation[] CAPA = {VideoCapas.ZORROS, VideoCapas.ALLAYS, VideoCapas.ESCARCHA, VideoCapas.CAMPEONES};
     private static final String YO = "YO";
     private static ClientTest.Script t;
@@ -247,7 +247,14 @@ final class VideoCapasDos {
         return new DustParticleOptions(new org.joml.Vector3f(((color >> 16) & 255) / 255F, ((color >> 8) & 255) / 255F, (color & 255) / 255F), tam);
     }
 
+    /** En las tomas donde la nieve sí debe tapar la cámara. */
+    private static volatile boolean lente;
+
     private static void chispas(ServerLevel l, ParticleOptions p, Vec3 q, int n, double abre, double vel) {
+        // pegadas a la cámara se verían como cuadros enormes
+        if (!lente && q.distanceTo(ojoCam) < 2.9) {
+            return;
+        }
         for (ServerPlayer sp : l.players()) {
             l.sendParticles(sp, p, true, q.x, q.y, q.z, n, abre, abre, abre, vel);
         }
@@ -534,6 +541,7 @@ final class VideoCapasDos {
         VideoCapas.sinActores();
         copos = true;
         confeti = false;
+        lente = false;
         t.cmd("time set 12650");
         t.cmd("tp @e[type=minecraft:slime] 3000 -60 3000");
         t.cmd("kill @e[type=!minecraft:player]");
@@ -703,6 +711,7 @@ final class VideoCapasDos {
     private static void abre() {
         // C-01 · LA BOLA: la cámara viaja pegada a una bola de nieve, de P1 al otro equipo, y revienta. B: la bola viene hacia la cámara
         ab("C-01", k -> {
+            lente = false;
             rojos(9.0, true);
             azules(-8.5);
         }, 2200, k -> {
@@ -749,7 +758,8 @@ final class VideoCapasDos {
                 }));
             }
             tm.en((float) llega, () -> {
-                reventar(k == 0 ? b.add(0, 0, 0.4) : v(0.62, -58.62, -6.1), COLOR[ROJO], 3.2F);
+                lente = k == 1;
+                reventar(k == 0 ? b.add(0, 0, 0.4) : v(0.62, -58.62, -5.6), k == 0 ? COLOR[ROJO] : 0xFFFFFF, 3.2F);
                 if (k == 0) {
                     golpeado("Odette");
                     VideoCapas.ACTORES.get("Odette").cortar().gesto(Gestos.SORPRESA);
@@ -767,8 +777,8 @@ final class VideoCapasDos {
             Toma tm = toma("C-02", k, 6.5F, k == 0
                     ? cam(new double[][]{g(2.4, 0.8), g(3.6, 0.8), g(4.8, 0.8)}, c(0, 1.6, -59.2, 15.2, 0.5, -58.4, 4, 70, 0), c(1.0, 1.4, -58.9, 11.6, 0.5, -58.6, 0, 82, 5),
                             c(2.2, 2.2, -58.0, 8.0, 0.4, -58.9, -3, 72, -5), c(4.2, -0.9, -57.8, 7.4, 0.6, -59.0, -4, 64, 4), c(6.5, -1.9, -57.2, 7.0, 0.8, -59.2, -4, 56, 0))
-                    : cam(new double[][]{g(2.2, 0.6), g(3.9, 0.6)}, c(0, 0.5, -44.5, 0.6, 0.5, -60, 0, 74, 0), c(2.0, 0.5, -47.5, 0.6, 0.5, -60, 0, 70, 14),
-                            c(4.5, 0.5, -50.0, 0.6, 0.5, -60, 0, 68, 34), c(6.5, 0.5, -46.0, 0.6, 0.5, -60, 0, 74, 52)));
+                    : cam(new double[][]{g(2.2, 0.6), g(3.9, 0.6)}, c(0, 0.5, -43.5, 0.6, 0.5, -60, 0, 74, 0), c(2.0, 0.5, -50.0, 0.6, 0.5, -60, 0, 68, 14),
+                            c(4.5, 0.5, -51.6, 0.6, 0.5, -60, 0, 66, 34), c(6.5, 0.5, -46.0, 0.6, 0.5, -60, 0, 74, 52)));
             choque(tm, 0.15F, 3.6);
             pelea(tm, 0.9F, 6.3F, TODOS);
             return tm;
@@ -855,9 +865,9 @@ final class VideoCapasDos {
             double[][] gs = {g(1, 1.3), g(2, 1.3), g(3, 1.3), g(4, 1.8)};
             Camara cm;
             if (k == 0) {
-                cm = cam(gs, c(0, 0.5, -58.9, 4.4, 0.5, -58.85, 0.5, 58, 0), c(0.95, 0.5, -58.9, 3.6, 0.5, -58.85, 0.5, 50, 0), c(1.1, 0.0, -58.9, 3.5, 0.5, -58.85, 0.5, 52, 6),
-                        c(1.95, -0.2, -58.9, 3.2, 0.5, -58.85, 0.5, 48, 4), c(2.1, 1.2, -58.7, 3.4, 0.5, -58.85, 0.5, 52, -6), c(2.95, 1.4, -58.7, 3.1, 0.5, -58.85, 0.5, 48, -4),
-                        c(3.1, 0.3, -59.3, 3.4, 0.5, -58.75, 0.5, 54, 3), c(3.95, 0.4, -59.3, 3.1, 0.5, -58.75, 0.5, 50, 0), c(4.15, 0.5, -58.9, 2.9, 0.5, -58.85, 0.5, 46, 0),
+                cm = cam(gs, c(0, 0.5, -58.9, 4.4, 0.5, -58.85, 0.5, 58, 0), c(0.95, 0.5, -58.9, 3.6, 0.5, -58.85, 0.5, 50, 0), c(1.1, 0.0, -58.9, 4.1, 0.5, -58.6, 0.5, 58, 6),
+                        c(1.95, -0.2, -58.9, 3.3, 0.5, -58.85, 0.5, 50, 4), c(2.1, 1.2, -58.7, 4.0, 0.5, -58.6, 0.5, 58, -6), c(2.95, 1.4, -58.7, 3.2, 0.5, -58.85, 0.5, 50, -4),
+                        c(3.1, 0.3, -59.2, 4.1, 0.5, -58.6, 0.5, 58, 3), c(3.95, 0.4, -59.3, 3.1, 0.5, -58.75, 0.5, 50, 0), c(4.15, 0.5, -58.9, 3.9, 0.5, -58.6, 0.5, 56, 0),
                         c(6.0, 0.5, -58.6, 4.6, 0.5, -58.8, 0.5, 58, 0));
             } else {
                 // una vuelta completa alrededor de él en cada cambio
@@ -899,7 +909,7 @@ final class VideoCapasDos {
         }, 2200, k -> {
             Toma tm = toma("C-06", k, 5.0F, k == 0
                     ? cam(new double[][]{g(1.0, 1.4), g(2.6, 0.7), g(3.3, 0.7)}, c(0, 0.5, -59.2, 3.6, 0.5, -58.4, 8, 44, 0), c(0.95, 0.5, -59.2, 3.2, 0.5, -58.2, 8, 40, 0),
-                            c(1.3, 0.5, -59.2, 2.0, 0.5, -58.0, 8, 66, 4), c(2.6, 0.8, -59.1, -1.4, 0.5, -58.6, 5, 62, -4), c(5.0, 0.3, -59.0, -2.4, 0.5, -58.7, 3, 52, 0))
+                            c(1.3, 0.5, -59.2, 2.0, 0.5, -58.0, 8, 66, 4), c(2.6, 0.8, -59.1, -1.4, 0.5, -58.6, 5, 62, -4), c(5.0, 0.5, -59.0, -1.0, 0.5, -58.8, 3, 50, 0))
                     : cam(new double[][]{g(1.0, 1.4), g(2.4, 0.7)}, c(0, 1.6, -58.5, 13.2, 0.5, -58.9, 6, 56, 0), c(0.95, 1.4, -58.6, 12.6, 0.5, -58.8, 6, 52, 0),
                             c(2.2, 0.3, -58.5, 7.4, 0.5, -58.9, -2, 76, 6), c(5.0, -0.3, -58.8, 5.6, 0.5, -58.9, -4, 60, 0)));
             tm.en(0.02F, () -> Protagonista.get().agacharse(true).mirar(v(0.5, -58.6, -6)));
@@ -926,19 +936,18 @@ final class VideoCapasDos {
         ab("C-07", k -> {
             yo(s(0.5, 14.8), 180F, ROJO, false);
             act("Odette", s(0.5, -1.0), 0F, AZUL, true);
-            act("B1", s(-1.8, -3.0), 0F, AZUL, true);
-            act("B2", s(2.8, -3.0), 0F, AZUL, true);
+            act("B1", s(-1.6, -3.6), 0F, AZUL, true);
+            act("B2", s(2.6, -3.6), 0F, AZUL, true);
             VideoCapas.centroVueltas = s(0.5, -1.0);
             for (int i = 0; i < 7; i++) {
                 t.cmd("summon minecraft:allay 0.5 -57 " + (-1.0 + i * 0.3) + " {NoAI:1b,Tags:[\"vuelta\"],PersistenceRequired:1b}");
             }
             VideoCapas.etiquetadas("vuelta", (i, en) -> VideoCapas.VUELTAS.add(new VideoCapas.Vuelta(en.getUUID(), 1.7 + (i % 3) * 0.45, 0.9 + (i % 4) * 0.5,
                     i % 2 == 0 ? 0.42 : -0.36, i * 0.9)));
-            COLUMNAS.add(new Object[]{s(0.5, -1.0), COLOR[AZUL]});
         }, 2200, k -> {
             double[][] gs = {g(1.2, 0.9), g(2.4, 0.9), g(3.6, 1.2)};
             Camara cm = k == 0 ? seg -> {
-                double an = -0.7 + seg * 1.15 + 0.5 * Math.sin(seg * 1.4), r = 4.4 - seg * 0.28;
+                double an = 0.95 * Math.sin(seg * 1.5 - 1.2), r = 4.3 - seg * 0.26;
                 return poner(seg, gs, v(0.5 + Math.sin(an) * r, -59.0 + seg * 0.12, -1 + Math.cos(an) * r), v(0.5, -58.7, -1), 62 - seg, 7 * Math.sin(seg * 1.6));
             } : cam(gs, c(0, 0.5, -59.5, 3.6, 0.5, -57.2, -1, 66, 0), c(1.2, 0.5, -59.3, 2.4, 0.5, -58.2, -1, 60, -5), c(3.4, 1.2, -58.7, 1.9, 0.5, -58.5, -1, 54, 5),
                     c(5.0, 0.4, -58.5, 2.6, 0.5, -58.5, -1, 58, 0));
@@ -1015,7 +1024,7 @@ final class VideoCapasDos {
                             c(2.8, 1.0, -58.0, 6.5, 4.8, -58.7, -3, 52, 0), c(3.1, 1.0, -58.2, 6.5, 0.0, -58.8, 1, 64, -6), c(4.5, -1.2, -58.4, 3.2, -3.4, -58.8, -1.6, 66, 0),
                             c(4.8, -1.6, -58.5, 2.2, -3.4, -58.8, -1.4, 58, 0), c(6.5, -2.4, -58.6, 1.7, -3.4, -58.85, -1.4, 50, 0))
                     : cam(new double[][]{g(4.6, 1.8)}, c(0, 0.5, -58.7, 1.2, 0.5, -58.5, 4, 58, 0), c(2.8, 0.5, -58.7, 1.6, 0.5, -58.5, 4, 46, 0), c(3.3, 0.6, -58.8, 0.6, 0.2, -58.6, 3, 64, 4),
-                            c(4.6, -3.4, -59.0, -5.4, -3.4, -58.6, -1.4, 66, 0), c(6.5, -3.4, -59.1, -5.9, -3.4, -58.6, -1.4, 54, 0)));
+                            c(4.6, -0.9, -58.9, -3.9, -3.2, -58.7, -1.4, 66, 0), c(6.5, -1.3, -58.9, -3.7, -3.3, -58.7, -1.4, 58, 0)));
             tm.en(0.02F, () -> Protagonista.get().volteo(400).mirar(v(-4, -58.6, -3)).esperar(0.95F).mirar(v(0.5, -58.6, -5)).esperar(0.85F).mirar(v(5, -58.6, -3))
                     .esperar(0.8F).mirar(v(-4, -58.6, -3)).esperar(0.15F).correr(s(-3.4, -1.4)));
             for (int i = 0; i < 3; i++) {
@@ -1049,7 +1058,7 @@ final class VideoCapasDos {
             yo(s(0.5, 4.0), 180F, ROJO, false);
         }, 2200, k -> {
             Toma tm = toma("C-10", k, 5.0F, k == 0
-                    ? cam(new double[][]{g(1.45, 1.2), g(1.6, 1.2), g(1.75, 2.0)}, c(0, 1.8, -58.4, 7.0, 0.5, -58.6, -6, 62, 0), c(1.4, 1.2, -58.7, 1.6, 0.5, -58.4, -6, 70, 3),
+                    ? cam(new double[][]{g(1.45, 1.2), g(1.6, 1.2), g(1.75, 2.0)}, c(0, 0.9, -58.1, 7.4, 0.5, -58.6, -2, 62, 0), c(1.4, 0.8, -58.2, 1.4, 0.5, -58.5, -6, 72, 3),
                             c(1.9, 1.0, -58.8, 0.6, 0.5, -58.6, -6, 60, 0), c(3.0, 0.6, -58.7, -0.9, 0.5, -58.6, -4.4, 54, 0), c(5.0, 0.5, -58.6, -1.4, 0.5, -58.55, -4.4, 46, 0))
                     : cam(new double[][]{g(1.45, 1.2), g(1.6, 1.2), g(1.75, 2.2)}, c(0, 0.5, -58.8, -10.0, 0.5, -58.6, 4, 52, 0), c(1.5, 0.5, -58.8, -8.4, 0.5, -58.6, 0, 60, 0),
                             c(2.2, 0.5, -58.8, -7.4, 0.5, -58.7, -5, 62, 0), c(5.0, 0.5, -58.8, -7.0, 0.5, -58.7, -5, 58, 0)));
@@ -1124,7 +1133,7 @@ final class VideoCapasDos {
             Toma tm = toma("C-12", k, 5.0F, k == 0
                     ? cam(new double[][]{g(1.2, 0.5), g(1.9, 0.5), g(2.6, 0.5), g(3.3, 0.5), g(4.0, 1.5)}, c(0, 0.5, -57.8, 11.8, 0.5, -57.8, 0, 62, 0), c(1.0, 0.7, -57.6, 10.6, 0.5, -57.7, 0, 60, 0),
                             c(3.6, 0.3, -57.6, 2.6, 0.5, -57.6, -6, 80, 10), c(5.0, 0.5, -57.6, -0.4, 0.5, -57.5, -7, 64, 0))
-                    : cam(new double[][]{g(1.2, 0.5), g(1.9, 0.5), g(2.6, 0.5), g(3.3, 0.5), g(4.0, 1.5)}, c(0, 0.5, -58.8, -8.5, 0.5, -57.6, 0, 58, 0), c(3.6, 0.6, -58.4, -3.5, 0.5, -57.8, 6, 66, -8),
+                    : cam(new double[][]{g(1.2, 0.5), g(1.9, 0.5), g(2.6, 0.5), g(3.3, 0.5), g(4.0, 1.5)}, c(0, 0.5, -58.9, -11.0, 0.5, -57.8, 0, 58, 0), c(1.8, -1.2, -58.8, -6.6, 0.5, -57.8, 2, 64, 5), c(3.6, 0.6, -58.4, -2.5, 0.5, -57.8, 6, 66, -6),
                             c(5.0, 0.5, -58.4, 2.0, 0.5, -58.4, 9, 56, 0)));
             tm.en(0F, () -> {
                 Random r = new Random(9);
@@ -1408,9 +1417,14 @@ final class VideoCapasDos {
                 tm.en(cu, () -> {
                     Vista vi = cm.en(cu);
                     Vec3 d = vi.mira().subtract(vi.ojo()).normalize();
-                    Vec3 q = vi.ojo().add(d.scale(0.9)).add(dx, dy, 0);
-                    int eq = EQUIPO.getOrDefault(de, 0);
-                    tiro(de, q, 1.1, () -> Prueba.sv(sp -> reventar(sp.serverLevel(), q, COLOR[eq], 1.6F)));
+                    lente = true;
+                    Vec3 q = vi.ojo().add(d.scale(1.5)).add(dx, dy, 0);
+                    tiro(de, q, 1.1, () -> Prueba.sv(sp -> {
+                        ServerLevel l = sp.serverLevel();
+                        chispas(l, ParticleTypes.ITEM_SNOWBALL, q, 40, 0.3, 0.12);
+                        chispas(l, ParticleTypes.SNOWFLAKE, q, 26, 0.4, 0.05);
+                        suena(l, q, ModRegistry.LANZANIEVES_IMPACTO.get(), 1F, 1F);
+                    }));
                 });
             }
             return tm;

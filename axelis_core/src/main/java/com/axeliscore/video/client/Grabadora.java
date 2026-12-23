@@ -210,9 +210,9 @@ public final class Grabadora {
             }
         });
         MinecraftForge.EVENT_BUS.addListener((RenderGuiOverlayEvent.Pre e) -> {
-            if (grabando && toma != null && toma.textos) {
+            if (grabando && toma != null && (toma.textos || toma.primera)) {
                 var id = e.getOverlay().id();
-                if (id.getNamespace().equals("minecraft") && !TEXTOS.contains(id.getPath())) {
+                if (!toma.textos || id.getNamespace().equals("minecraft") && !TEXTOS.contains(id.getPath())) {
                     e.setCanceled(true);
                 }
             }
@@ -319,7 +319,8 @@ public final class Grabadora {
             cam.setNoGravity(true);
         }
         guiAntes = mc.options.hideGui;
-        mc.options.hideGui = !t.textos;
+        // en primera persona Minecraft no dibuja la mano con la interfaz escondida: se deja y se quitan las capas una por una
+        mc.options.hideGui = !t.textos && !(t.primera && !t.sinMano);
         com.axeliscore.fx.client.FxClient.sinDestellos = t.sinDestellos;
         Reloj.detener();
         tercera = t.conJugador && !t.primera;
