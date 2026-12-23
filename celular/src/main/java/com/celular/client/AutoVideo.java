@@ -261,7 +261,82 @@ final class AutoVideo {
             clip("4_bocinas", false);
         });
 
-        at(101, "fin", () -> AutoTest.log("AUTOTEST_FIN video fallos=" + AutoTest.fails));
-        at(102, "salir", () -> Minecraft.getInstance().stop());
+        // ---- 5) las letras por el mundo mientras camino, corro y volteo; y la linterna caminando de noche
+        at(101, "cerro y animales", () -> {
+            AutoTest.ui(false);
+            for (int i = 0; i < 11; i++) {
+                AutoTest.cmd("fill " + (-17 + i) + " " + (-60 + i) + " " + (118 + i) + " " + (19 - i) + " " + (-60 + i) + " 144 minecraft:" + (i > 7 ? "snow_block" : i > 4 ? "stone" : "grass_block"));
+            }
+            for (int[] a : new int[][]{{-14, 84}, {15, 86}, {-9, 70}, {10, 74}, {-12, 100}, {13, 104}, {9, 112}}) {
+                AutoTest.cmd("place feature minecraft:" + (a[0] % 2 == 0 ? "oak " : "birch ") + a[0] + " -60 " + a[1]);
+            }
+            AutoTest.cmd("summon minecraft:cow -3.6 -60 88 {Rotation:[150f,0f]}");
+            AutoTest.cmd("summon minecraft:sheep 0.6 -60 91 {Rotation:[190f,0f]}");
+            AutoTest.cmd("summon minecraft:pig 4.6 -60 89 {Rotation:[215f,0f]}");
+            AutoTest.cmd("tp @a 0.5 -60 58.5 0 -4");
+            Prefs.lyricsNet = false;
+            Prefs.lyricsMine = Prefs.lyricsWorld = true;
+            com.celular.music.MusicPlayer.volume = 0F;
+            com.celular.music.MusicPlayer.scan();
+            com.celular.music.MusicPlayer.playList(new ArrayList<>(com.celular.music.MusicPlayer.library), 0);
+            LetrasHud.debugMia = com.celular.music.Letra.lrc("""
+                    [00:00.50]Camino con el celular en la mano
+                    [00:03.50]y la música pinta todo el cielo
+                    [00:06.50]las vacas bailan conmigo
+                    [00:09.50]las palabras caen sobre el cerro
+                    [00:13.00]y se quedan en el camino
+                    [00:16.00]voy corriendo y no se mueven feo
+                    [00:19.50]""");
+            LetrasHud.debugSeg = 0;
+        });
+        int[] lugar = {LetrasMundo.CONTIGO, LetrasMundo.CIELO, LetrasMundo.CRIATURAS, LetrasMundo.CERRO, LetrasMundo.CAMINO, LetrasMundo.CONTIGO};
+        double[] cuando = {0.5, 3.5, 6.5, 9.5, 13, 16};
+        at(105, "letras", () -> {
+            clip("5_letras", true);
+            mc.options.keyUp.setDown(true);
+            move(t -> {
+                double k = t / 1000.0;
+                LetrasHud.debugSeg = k;
+                for (int i = 0; i < lugar.length; i++) {
+                    if (k >= cuando[i] - 0.1) {
+                        LetrasMundo.forzar = lugar[i];
+                    }
+                }
+                mc.options.keyUp.setDown(k < 7 || k > 12.5);
+                mc.player.setSprinting(k > 16);
+                mc.player.setYRot((float) (k > 16 ? 10 * Math.sin((k - 16) * 2.2) : 6 * Math.sin(k * 0.8)));
+                mc.player.setXRot((float) (k > 13 && k < 16 ? 10 : -4));
+            });
+        });
+        at(125, "fin letras", () -> {
+            move(null);
+            mc.options.keyUp.setDown(false);
+            clip("5_letras", false);
+            LetrasHud.debugSeg = -1;
+            LetrasHud.debugMia = null;
+            LetrasMundo.forzar = -1;
+            com.celular.music.MusicPlayer.stop();
+            AutoTest.cmd("time set 18000");
+            AutoTest.cmd("tp @a 0.5 -60 66.5 0 6");
+            Flash.on = true;
+        });
+        at(128, "linterna caminando", () -> {
+            clip("6_linterna", true);
+            move(t -> {
+                double k = t / 1000.0;
+                mc.options.keyUp.setDown(true);
+                mc.player.setYRot((float) (28 * Math.sin(k * 1.1)));
+                mc.player.setXRot((float) (6 + 10 * Math.sin(k * 0.7)));
+            });
+        });
+        at(136, "fin linterna", () -> {
+            move(null);
+            mc.options.keyUp.setDown(false);
+            clip("6_linterna", false);
+            Flash.on = false;
+        });
+
+        at(138, "fin", () -> AutoTest.log("AUTOTEST_FIN video fallos=" + AutoTest.fails));
+        at(139, "salir", () -> Minecraft.getInstance().stop());
     }
 }

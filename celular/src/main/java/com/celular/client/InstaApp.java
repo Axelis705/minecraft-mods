@@ -484,6 +484,18 @@ final class InstaApp extends App {
         }
     }
 
+    /** Para la prueba: publica esta foto con su texto. */
+    void prueba(java.nio.file.Path foto, int filtro, String texto) {
+        composeImg = Photos.read(foto);
+        filter = filtro;
+        if (caption != null) {
+            caption.setValue(texto);
+        }
+        share();
+        uploading = false;
+        composeImg = null;
+    }
+
     private void share() {
         if (uploading || composeImg == null) {
             return;

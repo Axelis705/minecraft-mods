@@ -6,7 +6,7 @@ from PIL import Image
 
 OUT = Path(__file__).parent / "../src/main/resources/assets/celular/textures/gui/tienda_apps"
 FOTO = {"doodle": "b_doodle_app", "boom": "2_app_boom", "pet": "6_pet_vestido", "mobdex": "8_mobdex_lista", "xcraft": "9_xcraft_muro", "shop": "5_shop_inicio",
-        "map": "2_app_map", "compass": "2_app_compass", "weather": "2_app_weather", "sleep": "2_app_sleep", "activity": "c_actividad", "cases": "0_fundas_navidad",
+        "map": "2_app_map", "compass": "2_app_compass", "weather": "2_app_weather", "sleep": "2_app_sleep", "activity": "9_actividad_hoy", "cases": "0_fundas_navidad",
         "music": "9_musica_letra", "flash": "2_app_flash", "calc": "2_app_calc", "settings": "2_app_settings", "gallery": "2_app_gallery", "insta": "c_insta",
         "notes": "c_notas", "camera": "0_camara_7_navidad"}
 OUT.mkdir(parents=True, exist_ok=True)

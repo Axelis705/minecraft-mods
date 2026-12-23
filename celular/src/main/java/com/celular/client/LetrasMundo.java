@@ -644,8 +644,8 @@ final class LetrasMundo {
         int n = h.p.length;
         double d = Mth.clamp(vistaBloques(mc) * 0.55, 30, 70);
         double[] x = new double[n], y = new double[n];
-        double ancho = renglones(h, 14, x, y), tam = Math.min(d * 0.088, d * 1.15 / ancho);
-        double sube = Mth.clamp(alt + 13, 17, 48);
+        double ancho = renglones(h, 12, x, y), tam = Math.min(d * 0.108, d * 1.2 / ancho);
+        double sube = Mth.clamp(alt + 17, 21, 50);
         Vec3 c = dir(yaw, sube), r = lado(yaw), u = r.cross(c);
         if (u.y < 0) {
             u = u.scale(-1);
@@ -695,14 +695,14 @@ final class LetrasMundo {
         }
         int n = h.p.length;
         double[] x = new double[n], y = new double[n];
-        double ancho = renglones(h, 13, x, y), tam = Math.min(Mth.clamp(md * 0.088, 0.9, 3.4), md * 1.1 / ancho);
+        double ancho = renglones(h, 17, x, y), tam = Math.min(Mth.clamp(md * 0.092, 0.9, 3.6), md * 1.05 / ancho);
         Escena e = nueva(CERRO, n);
         e.tam = tam;
         double fila0 = y[0];
         Vec3 frente = dir(yaw + mg, 0), r = lado(yaw + mg), c = cam.add(frente.scale(md));
         for (int j = 0; j < n; j++) {
             // el segundo renglón, más cerca de ti (y sobre su propio pedazo de suelo)
-            double atras = (fila0 - y[j]) * tam * 1.3;
+            double atras = (fila0 - y[j]) * tam * 2.6;
             Vec3 p = c.add(r.scale(x[j] * tam)).subtract(frente.scale(atras));
             double s = suelo(l, p.x, p.z);
             s = s > my ? Math.min(s, my + tam * 2.5) : my - s > tam * 1.5 && atras == 0 ? my : s;

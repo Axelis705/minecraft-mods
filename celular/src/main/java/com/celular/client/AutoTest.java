@@ -862,6 +862,21 @@ public final class AutoTest {
         for (String a : APPS) {
             photo("2_app_" + a, a.equals("map") ? 3500 : 1800, () -> ClientHooks.open(new PhoneScreen(0, a)));
         }
+        add("publicar en Instacraft", 2500, () -> {
+            ClientHooks.open(new PhoneScreen(0, "insta"));
+            ((InstaApp) cel().apps[0]).prueba(Photos.gallery().get(Photos.gallery().size() - 1), 0, "");
+        });
+        photo("c_insta", 2500, () -> ClientHooks.open(new PhoneScreen(0, "insta")));
+        photo("c_notas", 1500, () -> {
+            for (String k : new String[]{"minecraft.diamond_pickaxe", "minecraft.cake", "minecraft.saddle"}) {
+                Notes.Note q = new Notes.Note();
+                q.text = net.minecraft.network.chat.Component.translatable("item." + k).getString();
+                q.done = Notes.notes.isEmpty();
+                Notes.notes.add(q);
+            }
+            Notes.notes.removeIf(q -> q.text.startsWith("item."));
+            ClientHooks.open(new PhoneScreen(0, "notes"));
+        });
         photo("2_app_camera", 2500, () -> ClientHooks.open(new CameraScreen(0)));
         photo("2_app_camera_zoom", 2500, () -> {
             CameraScreen c = new CameraScreen(0);

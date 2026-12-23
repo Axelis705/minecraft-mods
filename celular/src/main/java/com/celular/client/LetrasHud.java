@@ -30,6 +30,8 @@ public final class LetrasHud {
     public static Entity debugOtro;
     public static Letra debugLetraOtro;
     public static double debugSegOtro;
+    /** Para los videos de prueba: esta letra en lugar de la de mi canción. */
+    static Letra debugMia;
     /** Lo que se dibujó en el último cuadro (para la prueba). */
     public static int palabras;
     public static String linea = "";
@@ -173,7 +175,7 @@ public final class LetrasHud {
         List<Fuente> out = new ArrayList<>();
         Track t = MusicPlayer.current;
         if (Prefs.lyricsMine && t != null && (MusicPlayer.playing || debugSeg >= 0)) {
-            Letra l = mia();
+            Letra l = debugMia != null ? debugMia : mia();
             if (l != null) {
                 Fuente f = new Fuente();
                 f.letra = l;
@@ -299,31 +301,25 @@ public final class LetrasHud {
         Letra.Linea ln = l.lineas.get(i);
         linea = ln.texto;
         double[] ts = l.tiempos(i, MAX_LINEA);
-        int y = sh - 94;                 // encima de los mensajes de la barra de acción y del nombre del objeto
+        Font fo = com.celular.client.Letra.get();
+        int y = sh - 84;                 // encima de los mensajes de la barra de acción y del nombre del objeto
         String pre = f.mia ? "♪ " : "♪ " + f.quien + ": ";
-        int total = font.width(pre) + font.width(ln.texto);
-        float sc = Math.min(1F, (sw - 20F) / Math.max(1, total));
+        float ent = (float) Math.min(1, Math.max(0, (t - l.lineas.get(i).t) / 0.2)), sale = (float) Math.min(1, Math.max(0, 1 - (t - l.fin(i, MAX_LINEA)) / 0.5));
+        float a = Math.min(ent + 0.35F, 1F) * sale;
+        int total = fo.width(pre) + fo.width(ln.texto);
+        float sc = Math.min(0.95F, (sw - 24F) / Math.max(1, total));
+        D.rr(g, sw / 2F - total * sc / 2 - 7, y - 3.5F, sw / 2F + total * sc / 2 + 7, y + 9.5F, 6.5F, D.alpha(0x86141018, a));
+        if (a < 0.05F) {
+            return;
+        }
         g.push();
-        g.translate(sw / 2.0, y, 0);
+        g.translate(sw / 2.0 - total * sc / 2.0, y, 0);
         g.scale(sc, sc, 1F);
-        int x = -total / 2;
-        g.fill(x - 4, -2, x + total + 4, 10, 0x70000000);
-        x = g.drawString(font, pre, x, 0, D.hsv(f.hue, 0.5F, 1F), true);
+        int x = g.drawString(fo, pre, 0, 0, D.alpha(D.hsv(f.hue, 0.5F, 1F), a), false);
         for (int j = 0; j < ln.palabras.length; j++) {
-            boolean cantada = t >= ts[j];
-            String s = ln.palabras[j] + (j + 1 < ln.palabras.length ? " " : "");
-            x = g.drawString(font, s, x, 0, cantada ? 0xFFFFFFFF : 0xFF9A9AA2, true);
+            String p = ln.palabras[j] + (j + 1 < ln.palabras.length ? " " : "");
+            x = g.drawString(fo, p, x, 0, D.alpha(t >= ts[j] ? 0xFFFFFFFF : 0xFF9A96A2, a), false);
         }
         g.pop();
-        // la siguiente, más chica y apagada
-        if (i + 1 < l.lineas.size()) {
-            String next = l.lineas.get(i + 1).texto;
-            float s2 = Math.min(0.75F, (sw - 20F) / Math.max(1, font.width(next)));
-            g.push();
-            g.translate(sw / 2.0, y + 12, 0);
-            g.scale(s2, s2, 1F);
-            g.drawString(font, next, -font.width(next) / 2, 0, 0xB0C8C8D0, true);
-            g.pop();
-        }
     }
 }

@@ -552,7 +552,7 @@ public final class Haz {
         if (ss.size() < 2) {
             return;
         }
-        float k = 0.10F * osc * (1 + 0.8F * lluvia) * prende * (mia ? 0.6F : 1F);
+        float k = 0.17F * osc * (1 + 0.8F * lluvia) * prende * (mia ? 0.6F : 1F);
         int lados = 16;
         for (int capa = 0; capa < 2; capa++) {
             double ancho = capa == 0 ? 1.0 : 0.42;
