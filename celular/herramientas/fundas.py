@@ -485,9 +485,13 @@ def generar(TEX, ROOT, CASES, SCREENS, base, ear, lit):
             m.quantize(220, method=Image.FASTOCTREE).save(os.path.join(gui, "marco_" + k + ".png"))
         textura3d(k, color, esp).save(os.path.join(t3, k + ".png"), optimize=True)
         for nombre, b in (("base", base), ("ear", ear), ("lit", lit)):
+            piezas = modelo3d(k, color, b)
+            for e in piezas:                       # un poquito hacia atrás: si no, la mano se asoma por el dibujo
+                e["from"][2] = round(e["from"][2] - 0.36, 3)
+                e["to"][2] = round(e["to"][2] - 0.36, 3)
             out = {"texture_size": [128, 128], "textures": {"particle": "#funda", "funda": f"celular:item/phone3d/funda/{k}", "screen": "celular:item/phone3d/screen/lock",
                                                               "case": "celular:item/phone3d/phone"},
-                   "elements": modelo3d(k, color, b), "display": b["display"]}
+                   "elements": piezas, "display": b["display"]}
             with open(os.path.join(models, "funda", f"{k}_{nombre}.json"), "w") as fh:
                 json.dump(out, fh, separators=(",", ":"))
         for s, n in enumerate(["lock"] + SCREENS):
