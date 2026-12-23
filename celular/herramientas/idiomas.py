@@ -994,6 +994,52 @@ MOBDEX_EN = {
 ES["k"].update(MOBDEX_ES)
 EN["k"].update(MOBDEX_EN)
 
+# ---- Xcraft
+XCRAFT_ES = {
+    "app.xcraft": "Xcraft", "xcraft.for_you": "Para ti", "xcraft.following": "Siguiendo", "xcraft.news": "Noticias",
+    "xcraft.trends": "Tendencias en este mundo", "xcraft.no_trends": "Usa #temas en tus posts y aparecerán aquí.",
+    "xcraft.trend_n": "%s · Tendencia", "xcraft.posts_n": "%s posts",
+    "xcraft.empty": "Todavía nadie postea nada. ¡Sé el primero!", "xcraft.empty_following": "Sigue a alguien y aquí verás sus posts.",
+    "xcraft.empty_news": "Todavía no pasa nada en el mundo… ya pasará.", "xcraft.empty_tag": "Nadie ha usado este tema todavía.",
+    "xcraft.reposted_by": "%s reposteó", "xcraft.replying": "Respondiendo a @%s", "xcraft.delete_confirm": "¿Borrar?",
+    "xcraft.follow": "Seguir", "xcraft.following_btn": "Siguiendo", "xcraft.following_n": "Siguiendo", "xcraft.followers_n": "Seguidores",
+    "xcraft.news_bio": "Lo que pasa en este mundo, al momento. Cuenta automática.", "xcraft.no_posts": "Aún no ha posteado nada.",
+    "xcraft.post": "Post", "xcraft.reply_hint": "Postea tu respuesta", "xcraft.cancel": "Cancelar", "xcraft.reply": "Responder",
+    "xcraft.post_btn": "Postear", "xcraft.hint": "¿Qué está pasando?", "xcraft.tip": "Usa @nombre para avisarle y #tema para que se vuelva tendencia",
+    "xcraft.wait": "Espera un poquito antes de postear otra vez", "xcraft.gone": "Ese post ya no existe",
+    "xcraft.ago.now": "ahora", "xcraft.ago.m": "%sm", "xcraft.ago.h": "%sh", "xcraft.ago.d": "%sd",
+    "xcraft.t.reply": "%s respondió a tu post", "xcraft.t.mention": "%s te mencionó", "xcraft.t.follow": "%s empezó a seguirte",
+    "xcraft.n.welcome": "🎉 %s llegó a este mundo por primera vez. ¡Denle la bienvenida!", "xcraft.n.death": "💀 %s",
+    "xcraft.n.boss": "⚔ ¡%s derrotó a %s!", "xcraft.n.adv": "🏆 %s consiguió el logro «%s»",
+    "xcraft.n.nether": "🔥 %s entró al Nether por primera vez", "xcraft.n.end": "🌌 %s llegó al End por primera vez",
+    "xcraft.n.diamond": "💎 %s encontró sus primeros diamantes", "xcraft.n.day": "📅 Ya van %s días en este mundo",
+    "xcraft.n.storm": "⛈ Empezó una tormenta eléctrica. Mejor quédense bajo techo", "xcraft.n.shop": "🛒 %s abrió su tienda «%s» en Shopcraft",
+    "xcraft.n.boom": "💥 %s ganó una partida de Boom! (%s jugadores)", "xcraft.n.test": "🔔 Esto es una noticia de prueba",
+}
+XCRAFT_EN = {
+    "app.xcraft": "Xcraft", "xcraft.for_you": "For you", "xcraft.following": "Following", "xcraft.news": "News",
+    "xcraft.trends": "Trending in this world", "xcraft.no_trends": "Use #topics in your posts and they'll show up here.",
+    "xcraft.trend_n": "%s · Trending", "xcraft.posts_n": "%s posts",
+    "xcraft.empty": "Nobody has posted yet. Be the first!", "xcraft.empty_following": "Follow someone to see their posts here.",
+    "xcraft.empty_news": "Nothing has happened in the world yet… it will.", "xcraft.empty_tag": "Nobody has used this topic yet.",
+    "xcraft.reposted_by": "%s reposted", "xcraft.replying": "Replying to @%s", "xcraft.delete_confirm": "Delete?",
+    "xcraft.follow": "Follow", "xcraft.following_btn": "Following", "xcraft.following_n": "Following", "xcraft.followers_n": "Followers",
+    "xcraft.news_bio": "What's happening in this world, as it happens. Automatic account.", "xcraft.no_posts": "No posts yet.",
+    "xcraft.post": "Post", "xcraft.reply_hint": "Post your reply", "xcraft.cancel": "Cancel", "xcraft.reply": "Reply",
+    "xcraft.post_btn": "Post", "xcraft.hint": "What's happening?", "xcraft.tip": "Use @name to notify someone and #topic to make it trend",
+    "xcraft.wait": "Wait a moment before posting again", "xcraft.gone": "That post no longer exists",
+    "xcraft.ago.now": "now", "xcraft.ago.m": "%sm", "xcraft.ago.h": "%sh", "xcraft.ago.d": "%sd",
+    "xcraft.t.reply": "%s replied to your post", "xcraft.t.mention": "%s mentioned you", "xcraft.t.follow": "%s started following you",
+    "xcraft.n.welcome": "🎉 %s arrived in this world for the first time. Say hi!", "xcraft.n.death": "💀 %s",
+    "xcraft.n.boss": "⚔ %s defeated %s!", "xcraft.n.adv": "🏆 %s made the advancement \"%s\"",
+    "xcraft.n.nether": "🔥 %s entered the Nether for the first time", "xcraft.n.end": "🌌 %s reached the End for the first time",
+    "xcraft.n.diamond": "💎 %s found their first diamonds", "xcraft.n.day": "📅 This world is now %s days old",
+    "xcraft.n.storm": "⛈ A thunderstorm started. Better stay indoors", "xcraft.n.shop": "🛒 %s opened the shop \"%s\" on Shopcraft",
+    "xcraft.n.boom": "💥 %s won a game of Boom! (%s players)", "xcraft.n.test": "🔔 This is a test news post",
+}
+ES["k"].update(XCRAFT_ES)
+EN["k"].update(XCRAFT_EN)
+
 PT = variant(EN, phone="Celular", colors=["", "branco", "rosa", "azul", "verde", "roxo", "dourado", "vermelho"],
              days=["Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo"],
              months=["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],

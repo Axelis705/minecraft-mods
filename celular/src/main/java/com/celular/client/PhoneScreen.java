@@ -54,7 +54,7 @@ public class PhoneScreen extends BaseScreen {
         Prefs.load();
         apps = new App[]{new InstaApp(this), new CameraApp(this), new GalleryApp(this), new PhoneApp(this), new PatreonApp(this),
                 new SettingsApp(this), new MusicApp(this), new WeatherApp(this), new CompassApp(this), new CalcApp(this), new FlashApp(this),
-                new MessagesApp(this), new NotesApp(this), new MapApp(this), new WalletApp(this), new ActivityApp(this), new ShopApp(this), new PetApp(this), new BoomApp(this), new SleepApp(this), new MobdexApp(this)};
+                new MessagesApp(this), new NotesApp(this), new MapApp(this), new WalletApp(this), new ActivityApp(this), new ShopApp(this), new PetApp(this), new BoomApp(this), new SleepApp(this), new MobdexApp(this), new XcraftApp(this)};
         Music.init();
     }
 
@@ -134,6 +134,7 @@ public class PhoneScreen extends BaseScreen {
             case "boom" -> com.celular.PhoneUse.GAME;
             case "sleep" -> com.celular.PhoneUse.WEATHER;
             case "mobdex" -> com.celular.PhoneUse.GALLERY;
+            case "xcraft" -> com.celular.PhoneUse.INSTA;
             default -> com.celular.PhoneUse.HOME;
         };
     }
@@ -273,7 +274,7 @@ public class PhoneScreen extends BaseScreen {
     /** Las apps de abajo (el "dock"): Teléfono, Instacraft, Cámara y Música. Las demás van en la cuadrícula. */
     private static final int[] DOCK = {3, 11, 0, 6};
     /** Orden de la cuadrícula. */
-    private static final int[] GRID = {16, 17, 18, 20, 1, 2, 7, 19, 13, 12, 14, 15, 8, 9, 10, 4, 5};
+    private static final int[] GRID = {16, 17, 18, 20, 21, 1, 2, 7, 19, 13, 12, 14, 15, 8, 9, 10, 4, 5};
 
     private int cols() {
         return 4;
@@ -442,7 +443,7 @@ public class PhoneScreen extends BaseScreen {
     }
 
     private int badge(int i) {
-        return i == 0 ? ClientHooks.badgeInsta : i == 3 ? ClientHooks.badgeCalls : i == 11 ? Chats.badge : 0;
+        return i == 0 ? ClientHooks.badgeInsta : i == 3 ? ClientHooks.badgeCalls : i == 11 ? Chats.badge : i == D.APP_XCRAFT ? ClientHooks.badgeXcraft : 0;
     }
 
     private void drawHome(G g, int mx, int my, boolean interactive) {

@@ -355,6 +355,9 @@ public final class Mesas {
             t.log.add("win|" + j.name);
             if (s != null) {
                 notifyHumans(s, t, "celular.boom.won", j.name);
+                if (!j.bot) {
+                    com.celular.xcraft.Xcraft.news(s, "minecraft:tnt", false, "celular.xcraft.n.boom", j.name, String.valueOf(t.players.size()));
+                }
             }
             sendAll(s, t);
             return;

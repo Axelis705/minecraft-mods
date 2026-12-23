@@ -95,6 +95,10 @@ public final class CelularNet {
         Net.register(id++, BoomNet.Pide.class, BoomNet.Pide::write, BoomNet.Pide::read, (m, p) -> com.celular.cartas.Mesas.handle(m, p));
         Net.register(id++, BoomNet.Datos.class, BoomNet.Datos::write, BoomNet.Datos::read,
                 (m, p) -> Net.onClient(() -> com.celular.client.Boom.received(m)));
+        // ---- Xcraft
+        Net.register(id++, XcraftNet.Pide.class, XcraftNet.Pide::write, XcraftNet.Pide::read, (m, p) -> com.celular.xcraft.Xcraft.handle(m, p));
+        Net.register(id++, XcraftNet.Datos.class, XcraftNet.Datos::write, XcraftNet.Datos::read,
+                (m, p) -> Net.onClient(() -> com.celular.client.ClientHooks.xcraft(m)));
         // ---- Mobdex
         Net.register(id++, MobdexNet.Pide.class, MobdexNet.Pide::write, MobdexNet.Pide::read, (m, p) -> com.celular.mobdex.Mobdex.handle(m, p));
         Net.register(id++, MobdexNet.Datos.class, MobdexNet.Datos::write, MobdexNet.Datos::read,
@@ -504,7 +508,7 @@ public final class CelularNet {
     /** Una notificación en el celular. */
     public static final class Notify {
         public static final int LIKE = 0, NEW_POST = 1, MISSED_CALL = 2, POSTED = 3, ERROR = 4, JAM_INVITE = 5, WALLET = 6, WALLET_SENT = 7,
-                WALLET_IN = 8, DJ = 9, SPEAKER_PAIR = 10, TAKE_OUT = 11, SHOP = 12, PET = 13, BOOM = 14, MOBDEX = 15;
+                WALLET_IN = 8, DJ = 9, SPEAKER_PAIR = 10, TAKE_OUT = 11, SHOP = 12, PET = 13, BOOM = 14, MOBDEX = 15, XCRAFT = 16;
         public final int type;
         public final String who;
         /** Texto extra (o una clave de traducción en ERROR). */

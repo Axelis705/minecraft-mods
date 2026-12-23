@@ -47,7 +47,7 @@ public final class ClientHooks {
     }
 
     public static final List<Recent> recents = new ArrayList<>();
-    public static int badgeInsta, badgeCalls;
+    public static int badgeInsta, badgeCalls, badgeXcraft;
     /** Color de la carcasa del último celular abierto. */
     public static int lastColor;
     /** Resultado de la última publicación: 0 nada, 1 publicada, 2 error. */
@@ -297,6 +297,7 @@ public final class ClientHooks {
             case CelularNet.Notify.TAKE_OUT -> tookOut(m.text);
             case CelularNet.Notify.SHOP -> shopNotice(m);
             case CelularNet.Notify.MOBDEX -> mobdexNotice(m);
+            case CelularNet.Notify.XCRAFT -> xcraftNotice(m);
             case CelularNet.Notify.BOOM -> PhoneHud.toast(D.APP_BOOM, "celular.app.boom", net.minecraft.network.chat.Component.translatable(m.text,
                     m.who.isEmpty() ? new Object[0] : new Object[]{m.who}));
             case CelularNet.Notify.PET -> PhoneHud.toast(D.APP_PET, "celular.app.pet", net.minecraft.network.chat.Component.translatable(m.text,
@@ -309,6 +310,27 @@ public final class ClientHooks {
             default -> {
             }
         }
+    }
+
+    /** Llegó lo que pidió Xcraft (un muro, un perfil o un hilo). */
+    public static void xcraft(com.celular.net.XcraftNet.Datos m) {
+        XcraftApp.received(m);
+    }
+
+    /** Avisos de Xcraft: me respondieron, me mencionaron, me siguieron o una noticia grande del mundo. */
+    private static void xcraftNotice(CelularNet.Notify m) {
+        net.minecraft.network.chat.Component msg;
+        if (m.text.equals("celular.xcraft.t.news")) {
+            try {
+                msg = XcraftApp.body(com.google.gson.JsonParser.parseString(m.who).getAsJsonObject());
+            } catch (Exception e) {
+                return;
+            }
+        } else {
+            msg = net.minecraft.network.chat.Component.translatable(m.text, m.who);
+            badgeXcraft++;
+        }
+        PhoneHud.toast(D.APP_XCRAFT, "celular.app.xcraft", msg);
     }
 
     /** Llegó mi Mobdex. */
@@ -371,6 +393,7 @@ public final class ClientHooks {
         Boom.reset();
         SleepApp.reset();
         MobdexDex.reset();
+        XcraftApp.reset();
         Radio.reset();
         Flash.reset();
         restoreSlot = -1;

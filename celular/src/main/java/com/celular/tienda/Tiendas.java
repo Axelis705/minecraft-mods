@@ -388,6 +388,7 @@ public final class Tiendas {
         toast(p, isNew ? "celular.shop.created" : "celular.shop.saved", title);
         sendMine(p);
         if (isNew) {
+            com.celular.xcraft.Xcraft.news(srv, "minecraft:emerald", false, "celular.xcraft.n.shop", p.getScoreboardName(), title);
             for (ServerPlayer o : srv.getPlayerList().getPlayers()) {
                 if (o != p) {
                     toast(o, "celular.shop.new_shop", p.getScoreboardName() + "|" + title);

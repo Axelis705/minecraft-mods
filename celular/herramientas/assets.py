@@ -493,6 +493,20 @@ def icon_mobdex():
     return finish(big)
 
 
+def icon_xcraft():
+    """Xcraft: fondo negro y una X hecha de cuadritos (bloques), no la X real."""
+    big = app_base([(0, hexc("#1a1a1a")), (1, hexc("#000000"))], 135)
+    d = ImageDraw.Draw(big)
+    n, size = 7, 34
+    c = size / n
+    x0 = y0 = 32 - size / 2
+    for i in range(n):
+        for (yy) in (i, n - 1 - i):
+            d.rectangle((U(x0 + i * c), U(y0 + yy * c), U(x0 + (i + 1) * c) - 1, U(y0 + (yy + 1) * c) - 1), fill=(240, 240, 240, 255))
+    d.rectangle((U(x0 + 3 * c), U(y0 + 3 * c), U(x0 + 4 * c) - 1, U(y0 + 4 * c) - 1), fill=hexc("#1d9bf0"))
+    return finish(big)
+
+
 # =====================================================================================================================
 #  Iconos pequeños de la interfaz (24 × 24, blancos; el juego los pinta del color que toque)
 # =====================================================================================================================
@@ -2201,7 +2215,7 @@ def main():
     linterna_hud()
     linterna_mundo()
     apps = [icon_insta(), icon_camera(), icon_gallery(), icon_phone(), icon_patreon(), icon_settings(), icon_music(), icon_weather(),
-            icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet(), icon_activity(), icon_shop(), icon_pet(), icon_boom(), icon_sleep(), icon_mobdex()]
+            icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet(), icon_activity(), icon_shop(), icon_pet(), icon_boom(), icon_sleep(), icon_mobdex(), icon_xcraft()]
     atlas = Image.new("RGBA", (S * len(apps), S), (0, 0, 0, 0))
     for i, a in enumerate(apps):
         atlas.paste(a, (i * S, 0))

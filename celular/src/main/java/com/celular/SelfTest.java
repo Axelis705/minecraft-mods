@@ -129,7 +129,17 @@ public final class SelfTest {
         } catch (Throwable e) {
             bad += check(log, "boom " + e, false);
         }
-        // 8. mensajes de red (escribir y leer de vuelta)
+        // 8. Xcraft (limpiar texto, #temas, @menciones)
+        try {
+            java.util.List<String> xf = com.celular.xcraft.Xcraft.selfTest();
+            for (String f : xf) {
+                bad += check(log, f, false);
+            }
+            bad += check(log, "xcraft_textos", xf.isEmpty());
+        } catch (Throwable e) {
+            bad += check(log, "xcraft " + e, false);
+        }
+        // 9. mensajes de red (escribir y leer de vuelta)
         bad += NetTest.run(log);
         log.accept("TOTAL fallos=" + bad + " fin");
         return bad;

@@ -236,6 +236,18 @@ public final class AutoTest {
         throw new IllegalStateException("el celular no está abierto en Shopcraft");
     }
 
+    /** La app Xcraft del celular abierto. */
+    static XcraftApp xcraft() {
+        if (ClientHooks.screen() instanceof PhoneScreen ps) {
+            for (App a : ps.apps) {
+                if (a instanceof XcraftApp x) {
+                    return x;
+                }
+            }
+        }
+        throw new IllegalStateException("el celular no está abierto en Xcraft");
+    }
+
     /** La app Mobdex del celular abierto. */
     static MobdexApp mobdex() {
         if (ClientHooks.screen() instanceof PhoneScreen ps) {
@@ -324,7 +336,7 @@ public final class AutoTest {
     }
 
     private static final String[] APPS = {"insta", "gallery", "phone", "patreon", "settings", "music", "weather", "compass", "calc", "flash",
-            "messages", "notes", "map", "wallet", "activity", "shop", "pet", "boom", "sleep", "mobdex"};
+            "messages", "notes", "map", "wallet", "activity", "shop", "pet", "boom", "sleep", "mobdex", "xcraft"};
 
     private static void build() {
         Minecraft mc = Minecraft.getInstance();
@@ -617,6 +629,27 @@ public final class AutoTest {
         photo("8_mobdex_regalo", 300, () -> check(MobdexDex.data != null && MobdexDex.data.has("gifts")
                 && MobdexDex.data.getAsJsonArray("gifts").size() == 1, "mobdex_regalo " + MobdexDex.data));
         add("cerrar mobdex", 800, AutoTest::close);
+
+        // ---- Xcraft: posts de ejemplo, el muro, un hilo, un perfil, las noticias y escribir un post
+        add("xcraft ejemplos", 1200, () -> {
+            close();
+            onServer(sp -> {
+                com.celular.xcraft.Xcraft.examples(com.celular.plat.Plat.server(sp), sp);
+                com.celular.xcraft.Xcraft.news(com.celular.plat.Plat.server(sp), "minecraft:diamond", false, "celular.xcraft.n.diamond", "Steve");
+                com.celular.xcraft.Xcraft.news(com.celular.plat.Plat.server(sp), "minecraft:nether_star", false, "celular.xcraft.n.boss", "Alex",
+                        new com.celular.xcraft.Xcraft.Key("entity.minecraft.wither"));
+            });
+        });
+        photo("9_xcraft_muro", 2200, () -> ClientHooks.open(new PhoneScreen(0, "xcraft")));
+        add("xcraft muro listo", 300, () -> check(XcraftApp.feed != null && XcraftApp.firstPost() > 0, "xcraft_muro"));
+        photo("9_xcraft_hilo", 1800, () -> xcraft().testGo(XcraftApp.THREAD, XcraftApp.firstPost()));
+        photo("9_xcraft_perfil", 1800, () -> xcraft().testGo(XcraftApp.PROFILE, com.celular.xcraft.Xcraft.NEWS));
+        photo("9_xcraft_noticias", 1800, () -> xcraft().testGo(XcraftApp.FEED, 2));
+        photo("9_xcraft_escribir", 1200, () -> xcraft().testGo(XcraftApp.COMPOSE, "¡Hola a todos! Hoy abro mi tienda @Steve #trueque"));
+        add("xcraft postear", 1500, () -> xcraft().testSend());
+        photo("9_xcraft_mi_post", 1800, () -> xcraft().testGo(XcraftApp.FEED, 0));
+        add("xcraft mi post arriba", 300, () -> check(XcraftApp.feed != null && XcraftApp.feed.toString().contains("abro mi tienda"), "xcraft_postear"));
+        add("cerrar xcraft", 800, AutoTest::close);
 
         // ---- el celular en la mano (primera persona)
         photo("3_mano_bloqueo", 1500, () -> {
