@@ -1,0 +1,3 @@
+T-14A 480 cuadros a 60 fps 17M
+T-14B 480 cuadros a 60 fps 22M
+T-99B 240 cuadros a 60 fps 11M
