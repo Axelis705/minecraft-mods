@@ -479,7 +479,10 @@ def generar(TEX, ROOT, CASES, SCREENS, base, ear, lit):
     nums = []
     for (i, k, color) in FUNDAS:
         esp = espalda(k)
-        esp.quantize(200, method=Image.FASTOCTREE).save(os.path.join(gui, k + ".png")) if color else esp.save(os.path.join(gui, k + ".png"), optimize=True)
+        if color:
+            esp.quantize(200, method=Image.FASTOCTREE).save(os.path.join(gui, k + ".png"))
+        elif k != "p_lisa":                        # la lisa no lleva dibujo
+            esp.save(os.path.join(gui, k + ".png"), optimize=True)
         m = marco(k)
         if m:
             m.quantize(220, method=Image.FASTOCTREE).save(os.path.join(gui, "marco_" + k + ".png"))
