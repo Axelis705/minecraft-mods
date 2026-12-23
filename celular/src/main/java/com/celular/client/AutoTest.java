@@ -236,6 +236,8 @@ public final class AutoTest {
         throw new IllegalStateException("el celular no está abierto en Shopcraft");
     }
 
+    private static java.util.UUID cerdoPrueba;
+
     /** La app Xcraft del celular abierto. */
     static XcraftApp xcraft() {
         if (ClientHooks.screen() instanceof PhoneScreen ps) {
@@ -587,7 +589,8 @@ public final class AutoTest {
                 double dx = -Math.sin(Math.toRadians(yaw)) * 4, dz = Math.cos(Math.toRadians(yaw)) * 4;
                 pig.moveTo(sp.getX() + dx, sp.getY(), sp.getZ() + dz, yaw + 90F, 0F);
                 pig.setNoAi(true);
-                pig.addTag("celular_prueba");
+                pig.setInvulnerable(true);
+                cerdoPrueba = pig.getUUID();
                 sp.level().addFreshEntity(pig);
             });
         });
@@ -613,8 +616,12 @@ public final class AutoTest {
                         com.celular.mobdex.Mobdex.forceCapture(sp, d.get(i));
                     }
                 }
-                sp.level().getEntitiesOfClass(net.minecraft.world.entity.Entity.class, sp.getBoundingBox().inflate(16),
-                        e -> e.getTags().contains("celular_prueba")).forEach(e -> e.discard());
+                if (cerdoPrueba != null && sp.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+                    var e = sl.getEntity(cerdoPrueba);
+                    if (e != null) {
+                        e.discard();
+                    }
+                }
             });
         });
         photo("8_mobdex_lista", 2000, () -> ClientHooks.open(new PhoneScreen(0, "mobdex")));

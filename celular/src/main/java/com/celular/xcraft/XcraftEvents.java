@@ -80,10 +80,13 @@ public final class XcraftEvents {
             if (d == null || !d.shouldAnnounceChat()) {
                 return;
             }
-            Component title = d.getTitle();
+            Component title = (Component) call(d, "getTitle", "title");
+            if (title == null) {
+                return;
+            }
             Object t = title.getContents() instanceof TranslatableContents tc ? new Xcraft.Key(tc.getKey()) : title.getString();
-            ItemStack icon = d.getIcon();
-            var k = ForgeRegistries.ITEMS.getKey(icon.getItem());
+            Object ic = call(d, "getIcon", "icon");
+            var k = ic instanceof ItemStack icon ? ForgeRegistries.ITEMS.getKey(icon.getItem()) : null;
             Xcraft.news(Plat.server(p), k == null ? "minecraft:knowledge_book" : k.toString(), false, "celular.xcraft.n.adv",
                     p.getScoreboardName(), t);
         } catch (Throwable ex) {
@@ -103,6 +106,17 @@ public final class XcraftEvents {
     //$$     return null;
     //$$ }
     //#endif
+
+    /** Llama al primer método que exista (los nombres cambian entre versiones). */
+    private static Object call(Object o, String... names) {
+        for (String n : names) {
+            try {
+                return o.getClass().getMethod(n).invoke(o);
+            } catch (ReflectiveOperationException ignored) {
+            }
+        }
+        return null;
+    }
 
     private static int tick;
 
