@@ -1,0 +1,8 @@
+C-05A 360 cuadros a 60 fps 25M
+C-05B 360 cuadros a 60 fps 27M
+C-06A 300 cuadros a 60 fps 18M
+C-06B 300 cuadros a 60 fps 19M
+C-07A 300 cuadros a 60 fps 28M
+C-07B 300 cuadros a 60 fps 23M
+C-08A 330 cuadros a 60 fps 19M
+C-08B 330 cuadros a 60 fps 21M
