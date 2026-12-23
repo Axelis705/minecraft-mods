@@ -416,11 +416,12 @@ public class PhoneScreen extends BaseScreen {
     /** x, y, tamaño del icono de la app i en el inicio (si no está instalada, el centro de la pantalla). */
     int[] iconRect(int i) {
         int is = iconSize(), cols = cols();
-        int cell = dw() / cols;
+        int cell = (dw() - 8) / cols;
         java.util.List<Integer> dk = dock();
         int d = dk.indexOf(i);
         if (d >= 0) {
-            int x = dx0 + (dw() - dk.size() * cell) / 2 + d * cell + cell / 2 - is / 2;
+            int c = (dw() - 14) / cols;
+            int x = Math.round((dx0 + dx1) / 2F + (d - (dk.size() - 1) / 2F) * c - is / 2F);
             return new int[]{x, dockTop() + (dockH() - is) / 2, is};
         }
         int g = grid().indexOf(i);
@@ -430,7 +431,7 @@ public class PhoneScreen extends BaseScreen {
         int por = filasMax() * cols, pg = g / por;
         g %= por;
         int col = g % cols, row = g / cols;
-        int x = dx0 + col * cell + cell / 2 - is / 2 + Math.round((pg - paginaPos) * dw());
+        int x = Math.round((dx0 + dx1) / 2F + (col - (cols - 1) / 2F) * cell - is / 2F) + Math.round((pg - paginaPos) * dw());
         int y = gridTop() + row * rowH();
         return new int[]{x, y, is};
     }
@@ -586,14 +587,14 @@ public class PhoneScreen extends BaseScreen {
             D.fit(g, font, date.getString(), cx, cy0 + 8, 1F, 0.6F, dw() - 8, 0xFFFFFFFF, true, true);
             D.fit(g, font, time, cx, cy0 + 20, 3F, 2F, dw() - 10, 0xFFFFFFFF, true, true);
         } else if (hd == 2) {
-            midClock(g, font, cx, cy0 + 4, time, date);
+            midClock(g, font, cx, cy0 + 2, time, date);
         } else if (hd == 1 && suena() == null) {
             midClock(g, font, cx, cy0 + 6, time, date);
         }
         drawWidget(g, mx, my, interactive);
         // dock con fondo de vidrio
         int dt = dockTop();
-        D.rr(g, dx0 + 4, dt, dx1 - 4, dt + dockH(), 13, 0x5CFFFFFF);
+        D.rr(g, dx0 + 3, dt, dx1 - 3, dt + dockH(), 11, 0x5CFFFFFF);
         long t = System.currentTimeMillis();
         int pgs = paginas();
         pagina = Math.max(0, Math.min(pgs - 1, pagina));
@@ -640,10 +641,10 @@ public class PhoneScreen extends BaseScreen {
             } else {
                 // el nombre entero si cabe (se achica un poco en celulares chicos antes de cortarlo)
                 String label = Component.translatable("celular.app." + apps[i].key).getString();
-                D.fit(g, font, label, r[0] + r[2] / 2F, r[1] + r[2] + 2.5F, 0.6F, 0.45F, dw() / cols() + 1, 0xFFFFFFFF, true, true);
+                D.fit(g, font, label, r[0] + r[2] / 2F, r[1] + r[2] + 2.5F, 0.6F, 0.45F, (dw() - 8) / cols(), 0xFFFFFFFF, true, true);
                 if (nueva) {
-                    float lw = Math.min(dw() / cols() + 1, font.width(label) * 0.6F);
-                    D.circle(g, r[0] + r[2] / 2F - lw / 2 - 2.6F, r[1] + r[2] + 4.8F, 1.3F, 0xFF3EA0FF);      // recién bajada
+                    D.circle(g, r[0] + r[2] - 0.5F, r[1] + 0.5F - lift, 3F, 0xFFFFFFFF);      // recién bajada
+                    D.circle(g, r[0] + r[2] - 0.5F, r[1] + 0.5F - lift, 2.2F, 0xFF0A7AFF);
                 }
             }
         }

@@ -17,6 +17,9 @@ final class AppcraftApp extends App {
     /** Color del recuadro de la app destacada, según su categoría. */
     private static final int[][] TONO = {{0xFFFF9A5A, 0xFFF0607E}, {0xFF7C8BFF, 0xFFB46BE8}, {0xFF35B98A, 0xFF2D8CDB}, {0xFFFF7A8A, 0xFFC8202F}, {0xFF6F7E92, 0xFF3D4A5E}};
 
+    /** Alto de cada app en la lista. */
+    private static final int FILA = 30;
+
     /** 0 descubrir, 1 mis apps. */
     private int tab;
     /** La ficha abierta (null = la lista). */
@@ -109,7 +112,7 @@ final class AppcraftApp extends App {
                     y += 11;
                 }
                 fila(g, a, x0, x1, y, top, mx, my);
-                y += 28;
+                y += FILA + 2;
             }
         }
         g.noScissor();
@@ -119,28 +122,30 @@ final class AppcraftApp extends App {
     /** La app destacada, en grande. */
     private int hero(G g, int x0, int x1, int y, int top, int mx, int my) {
         Apps.Info a = Apps.destacada();
-        int h = 74;
+        int h = 84;
         int[] t = TONO[a.cat()];
         boolean hov = my >= top && s.in(mx, my, x0, y, x1, y + h);
-        D.shadow(g, x0 + 1, y + 3, x1 - 1, y + h + 2, 11, 3, 0x38402010);
         D.rr(g, x0, y, x1, y + h, 11, hov ? D.mix(t[0], 0xFFFFFFFF, 0.1F) : t[0]);
-        // la mitad de abajo, de otro tono, y dos círculos suaves de adorno
-        g.scissor(x0, Math.max(top, y), x1, Math.min(s.cy1, y + h));
+        // dos círculos suaves de adorno y la app asomándose por abajo
+        g.scissor(x0, Math.max(top, y), x1, Math.max(top, Math.min(s.cy1, y + h)));
         D.circle(g, x1 - 6, y + h - 4, 46, D.alpha(t[1], 0.55F));
         D.circle(g, x0 + 10, y + h + 12, 34, D.alpha(t[1], 0.35F));
         ResourceLocation f = foto(a.key());
-        int cw = 34;
+        float cw = 38, px = x1 - cw - 7, py = y + 43;
         if (f != null) {
-            float px = x1 - cw - 8, py = y + 12;
-            D.rr(g, px - 2, py - 2, px + cw + 2, py + cw * 2.05F + 2, 6.5F, 0xFF16110F);
-            Nitido.imagen(g, f, 0, 0, 160, 328, px, py, cw, cw * 2.05F, 5, 0xFFFFFFFF);
+            D.shadow(g, px - 2, py, px + cw + 2, py + 60, 7, 3, 0x40000000);
+            D.rr(g, px - 2, py - 2, px + cw + 2, py + cw * 2.05F + 2, 7, 0xFF16110F);
+            Nitido.imagen(g, f, 0, 0, 160, 328, px, py, cw, cw * 2.05F, 5.5F, 0xFFFFFFFF);
+        } else {
+            D.app(g, a.id(), x1 - 38, y + h - 38, 30);
         }
-        g.noScissor();
-        int tw = x1 - x0 - 16 - (f == null ? 0 : cw + 8);
+        D.round(g, x0, y, x1, y + h, 11, s.bg());
+        g.scissor(s.dx0, top, s.dx1, s.cy1);
+        int tw = x1 - x0 - 16;
         small(g, tr("featured"), x0 + 8, y + 7, 0xD0FFFFFF, 0.55F);
         D.fit(g, font(), negrita(a.name()), x0 + 8, y + 14, 1.15F, 0.7F, tw, 0xFFFFFFFF, false, false);
         int ty = y + 27;
-        for (FormattedCharSequence l : renglones(a.tag(), tw, 0.62F, 3)) {
+        for (FormattedCharSequence l : renglones(a.tag(), tw, 0.62F, 2)) {
             linea(g, l, x0 + 8, ty, 0xF0FFFFFF, 0.62F);
             ty += 7;
         }
@@ -150,21 +155,21 @@ final class AppcraftApp extends App {
     }
 
     private void fila(G g, Apps.Info a, int x0, int x1, int y, int top, int mx, int my) {
-        if (y > s.cy1 || y + 26 < top) {
+        if (y > s.cy1 || y + FILA < top) {
             return;
         }
-        boolean h = my >= top && s.in(mx, my, x0, y, x1, y + 26);
-        D.rr(g, x0, y, x1, y + 26, 8, h ? D.mix(s.card(), s.fg(), 0.05F) : s.card());
-        D.app(g, a.id(), x0 + 4, y + 4, 18);
-        int bw = 30, tx = x0 + 26, tw = x1 - bw - 5 - tx - 3;
-        D.fit(g, font(), negrita(a.name()), tx, y + 4, 0.78F, 0.55F, tw, s.fg(), false, false);
-        int ty = y + 12;
-        for (FormattedCharSequence l : renglones(a.tag(), tw, 0.52F, 2)) {
+        boolean h = my >= top && s.in(mx, my, x0, y, x1, y + FILA);
+        D.rr(g, x0, y, x1, y + FILA, 8, h ? D.mix(s.card(), s.fg(), 0.05F) : s.card());
+        D.app(g, a.id(), x0 + 4, y + 5, 20);
+        int bw = 27, tx = x0 + 28, tw = x1 - bw - 4 - tx - 2;
+        D.fit(g, font(), negrita(a.name()), tx, y + 5.5F, 0.78F, 0.5F, tw, s.fg(), false, false);
+        float ty = y + 16;
+        for (FormattedCharSequence l : renglones(a.tag(), x1 - 4 - tx, 0.52F, 2)) {
             linea(g, l, tx, ty, s.sub(), 0.52F);
             ty += 6;
         }
-        hitIn(x0, y, x1, y + 26, top, s.cy1, () -> abrir(a.key()));
-        boton(g, a, x1 - bw - 4, y + 7, x1 - 4, y + 19, top, mx, my, false);
+        hitIn(x0, y, x1, y + FILA, top, s.cy1, () -> abrir(a.key()));
+        boton(g, a, x1 - bw - 3, y + 3, x1 - 3, y + 14, top, mx, my, false);
     }
 
     /** El botón de la app: Obtener, el anillo de la descarga o Abrir. */
@@ -290,7 +295,7 @@ final class AppcraftApp extends App {
         }
         int y0 = Math.round(s.dy1 - 6 - alto * k);
         g.fill(s.dx0, s.dy0, s.dx1, s.dy1, D.alpha(0xFF000000, 0.45F * k));
-        D.rr(g, s.dx0 + 3, y0, s.dx1 - 3, y0 + alto + 20, 12, s.card());
+        D.rr(g, s.dx0, y0, s.dx1, y0 + alto + 30, 12, s.card());
         D.app(g, a.id(), x0 + 1, y0 + 8, 20);
         D.fit(g, font(), negrita(a.name()), x0 + 26, y0 + 9, 0.95F, 0.6F, w - 28, s.fg(), false, false);
         D.fit(g, font(), tr("how"), x0 + 26, y0 + 19, 0.62F, 0.45F, w - 28, s.sub(), false, false);

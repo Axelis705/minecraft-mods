@@ -89,8 +89,12 @@ final class Lienzo {
         }
     }
 
+    private static int lejos(int a, int b) {
+        return Math.abs((a >> 16 & 255) - (b >> 16 & 255)) + Math.abs((a >> 8 & 255) - (b >> 8 & 255)) + Math.abs((a & 255) - (b & 255));
+    }
+
     private static boolean parecido(int a, int b) {
-        return Math.abs((a >> 16 & 255) - (b >> 16 & 255)) + Math.abs((a >> 8 & 255) - (b >> 8 & 255)) + Math.abs((a & 255) - (b & 255)) < 90;
+        return lejos(a, b) < 90;
     }
 
     /** El bote de pintura: llena todo lo que toca del mismo color, y un poquito debajo de las orillas suaves para que no quede un borde claro. */
@@ -120,18 +124,27 @@ final class Lienzo {
                 }
             }
         }
-        int relleno = n;
-        for (i = 0; i < relleno; i++) {
+        // las orillas suaves: cada pixel de la orilla es una mezcla del fondo y de la línea; se cambia solo la parte del fondo
+        int[] antes = px.clone();
+        for (i = 0; i < n; i++) {
             int q = cola[i], qx = q % W, qy = q / W;
             for (int d = 0; d < 4; d++) {
-                int nx = qx + (d == 0 ? 1 : d == 1 ? -1 : 0), ny = qy + (d == 2 ? 1 : d == 3 ? -1 : 0);
-                if (nx >= 0 && ny >= 0 && nx < W && ny < H && !v[ny * W + nx]) {
-                    v[ny * W + nx] = true;
-                    px[ny * W + nx] = D.mix(px[ny * W + nx], c, 0.5F);
+                int ax = d == 0 ? 1 : d == 1 ? -1 : 0, ay = d == 2 ? 1 : d == 3 ? -1 : 0;
+                int fx = qx + ax * 3, fy = qy + ay * 3;
+                if (fx < 0 || fy < 0 || fx >= W || fy >= H || v[(qy + ay) * W + qx + ax]) {
+                    continue;
+                }
+                int linea = antes[fy * W + fx], total = lejos(base, linea);
+                for (int e = 1; e <= 2; e++) {
+                    int k = (qy + ay * e) * W + qx + ax * e;
+                    if (v[k] || total < 40) {
+                        break;
+                    }
+                    px[k] = D.mix(linea, c, Math.min(1F, lejos(antes[k], linea) / (float) total));
                 }
             }
         }
-        for (i = 0; i < relleno; i++) {
+        for (i = 0; i < n; i++) {
             px[cola[i]] = c;
         }
     }

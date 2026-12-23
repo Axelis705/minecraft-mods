@@ -435,15 +435,17 @@ public class DoodleScreen extends BaseScreen {
             D.rr(g, x0, y, x0 + w, y + alto - 3, 7, ok ? 0xFFD5F2DF : yo ? 0xFFFFFFFF : 0xFFFBEBD3);
             int c = alto - 9;
             cara(g, p, x0 + 4, y + 3, c);
-            int tx = x0 + c + 9, tw = w - c - 11 - (dib || ok ? 9 : 0);
+            int tx = x0 + c + 9, tw = w - c - 11 - (dib || ok || p.has("last") && Tiendas.num(p, "last", 0) > 0 ? 9 : 0);
             D.fit(g, font(), yo ? neg(Tiendas.str(p, "name")) : Tiendas.str(p, "name"), tx, y + alto / 2F - 8.2F, 0.66F, 0.42F, tw, TINTA, false, false);
             String pts = tr("points", Tiendas.num(p, "score", 0));
             int ult = Tiendas.num(p, "last", 0);
             D.fit(g, font(), pts, tx, y + alto / 2F - 0.8F, 0.56F, 0.4F, tw, GRIS, false, false);
             if (ult > 0) {
-                small(g, "+" + ult, tx + font().width(pts) * 0.56F + 3, y + alto / 2F - 0.8F, DoodleApp.PASTO, 0.56F);
-            }
-            if (dib || ok) {
+                String q = neg("+" + ult);             // lo que ganó en este turno, a la derecha
+                float qw = font().width(q) * 0.72F;
+                D.rr(g, x0 + w - qw - 8, y + (alto - 3) / 2F - 5, x0 + w - 3, y + (alto - 3) / 2F + 5, 5, DoodleApp.PASTO);
+                small(g, q, x0 + w - qw - 5.5F, y + (alto - 3) / 2F - 2.6F, 0xFFFFFFFF, 0.72F);
+            } else if (dib || ok) {
                 D.icon(g, dib ? D.PALETTE : D.CHECK, x0 + w - 11, y + (alto - 3) / 2 - 4, 8, dib ? CORAL : DoodleApp.PASTO);
             }
             y += alto;
