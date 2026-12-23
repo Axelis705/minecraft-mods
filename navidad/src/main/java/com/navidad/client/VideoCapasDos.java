@@ -279,16 +279,23 @@ final class VideoCapasDos {
 
     /** Aro de luz que se abre en el piso + chispas que suben (cambio de capa, de clase, elegir equipo). */
     static void aro(Vec3 p, int color) {
+        aro(p, color, false);
+    }
+
+    /** {@code bajo}: las chispas de color solo a los pies (para que se vea bien la capa). */
+    static void aro(Vec3 p, int color, boolean bajo) {
         Prueba.sv(sp -> {
             ServerLevel l = sp.serverLevel();
             for (int i = 0; i < 40; i++) {
                 double a = i * Math.PI * 2 / 40, x = Math.cos(a), z = Math.sin(a);
                 for (ServerPlayer q : l.players()) {
                     l.sendParticles(q, ParticleTypes.END_ROD, true, p.x + x * 0.5, p.y + 0.15, p.z + z * 0.5, 0, x, 0.12, z, 0.16);
-                    l.sendParticles(q, polvo(color, 1.7F), true, p.x + x * 0.95, p.y + 0.1 + (i % 8) * 0.27, p.z + z * 0.95, 1, 0.02, 0.05, 0.02, 0);
+                    l.sendParticles(q, polvo(color, bajo ? 1.1F : 1.7F), true, p.x + x * (bajo ? 1.25 : 0.95), p.y + 0.1 + (bajo ? (i % 3) * 0.12 : (i % 8) * 0.27), p.z + z * (bajo ? 1.25 : 0.95), 1, 0.02, 0.05, 0.02, 0);
                 }
             }
-            chispas(l, ParticleTypes.POOF, p.add(0, 1, 0), 8, 0.35, 0.03);
+            if (!bajo) {
+                chispas(l, ParticleTypes.POOF, p.add(0, 1, 0), 8, 0.35, 0.03);
+            }
             suena(l, p, SoundEvents.AMETHYST_BLOCK_CHIME, 1.6F, 1.3F);
             suena(l, p, SoundEvents.FIREWORK_ROCKET_BLAST, 0.7F, 1.4F);
         });
@@ -328,8 +335,7 @@ final class VideoCapasDos {
             b.setDeltaMovement(d.scale(vel));
             l.addFreshEntity(b);
             BALAS.add(new Bala(b.getUUID(), eq, boca, llega != null ? a.distanceTo(boca) : 30, llega));
-            chispas(l, ParticleTypes.POOF, boca, 2, 0.04, 0.02);
-            chispas(l, ParticleTypes.SNOWFLAKE, boca, 4, 0.05, 0.07);
+            chispas(l, ParticleTypes.SNOWFLAKE, boca, 2, 0.04, 0.07);
             suena(l, boca, ModRegistry.LANZANIEVES_DISPARA.get(), 0.7F, 0.9F + l.random.nextFloat() * 0.3F);
         });
     }
@@ -391,7 +397,7 @@ final class VideoCapasDos {
                     Vec3 centro = c.getValue().pos().add(0, 1.1, 0);
                     Vec3 cerca = b.antes.add(dq.scale(Math.max(0, Math.min(1, centro.subtract(b.antes).dot(dq) / Math.max(1e-6, dq.lengthSqr())))));
                     if (Math.abs(cerca.y - centro.y) < 1.0 && Math.hypot(cerca.x - centro.x, cerca.z - centro.z) < 0.55) {
-                        reventar(l, cerca, COLOR[b.equipo], 1F);
+                        reventar(l, cerca, COLOR[b.equipo], 0.6F);
                         golpeado(c.getKey());
                         fuera = true;
                         break;
@@ -887,7 +893,7 @@ final class VideoCapasDos {
                 int q = i;
                 tm.en(1.0F + i, () -> {
                     VideoCapas.capaJugador(CAPA[q]);
-                    aro(s(0.5, 0.5), COLOR[q]);
+                    aro(s(0.5, 0.5), COLOR[q], true);
                     Protagonista.get().saltar();
                 });
             }
@@ -1058,7 +1064,7 @@ final class VideoCapasDos {
             yo(s(0.5, 4.0), 180F, ROJO, false);
         }, 2200, k -> {
             Toma tm = toma("C-10", k, 5.0F, k == 0
-                    ? cam(new double[][]{g(1.45, 1.2), g(1.6, 1.2), g(1.75, 2.0)}, c(0, 0.9, -58.1, 7.4, 0.5, -58.6, -2, 62, 0), c(1.4, 0.8, -58.2, 1.4, 0.5, -58.5, -6, 72, 3),
+                    ? cam(new double[][]{g(1.45, 1.2), g(1.6, 1.2), g(1.75, 2.0)}, c(0, 0.9, -58.1, 7.4, 0.5, -58.6, -2, 62, 0), c(1.0, 2.0, -57.8, 4.6, 0.6, -58.7, -6, 68, 3), c(1.4, 2.0, -57.9, 1.8, 0.5, -58.7, -6, 68, 3),
                             c(1.9, 1.0, -58.8, 0.6, 0.5, -58.6, -6, 60, 0), c(3.0, 0.6, -58.7, -0.9, 0.5, -58.6, -4.4, 54, 0), c(5.0, 0.5, -58.6, -1.4, 0.5, -58.55, -4.4, 46, 0))
                     : cam(new double[][]{g(1.45, 1.2), g(1.6, 1.2), g(1.75, 2.2)}, c(0, 0.5, -58.8, -10.0, 0.5, -58.6, 4, 52, 0), c(1.5, 0.5, -58.8, -8.4, 0.5, -58.6, 0, 60, 0),
                             c(2.2, 0.5, -58.8, -7.4, 0.5, -58.7, -5, 62, 0), c(5.0, 0.5, -58.8, -7.0, 0.5, -58.7, -5, 58, 0)));
@@ -1104,6 +1110,7 @@ final class VideoCapasDos {
                             c(1.7, 3.0, -57.6, -4.4, 1.2, -58.3, 5, 62, 5), c(2.7, 2.9, -57.6, -4.2, 1.0, -58.3, 5, 54, 0), c(3.1, 0.6, -57.9, -5.6, 0.5, -57.8, 5, 60, 0),
                             c(3.85, 0.6, -57.9, -5.2, 0.5, -57.8, 5, 48, 0), c(4.2, 0.6, -57.9, -4.6, 0.5, -58.2, 5, 64, 0), c(5.5, 0.6, -58.2, -1.0, 0.5, -58.5, 5, 56, 0)));
             tm.en(0F, () -> {
+                lente = true;
                 f[0] = figura(Items.YELLOW_DYE, p1, 1.5F, false);
                 f[1] = figura(Items.RED_DYE, p2, 1.6F, false);
                 f[2] = figura(Items.LIGHT_BLUE_DYE, p3, 2.1F, false);
