@@ -1,0 +1,300 @@
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en -6, -56, 0 cambiado
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en -6, -56, 6 cambiado
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en -6, -56, 12 cambiado
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 0, -56, -6 cambiado
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 0, -56, 0 cambiado
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 0, -56, 6 cambiado
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 6, -56, -12 cambiado
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 6, -56, -6 cambiado
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 6, -56, 0 cambiado
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 6, -56, 6 cambiado
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 6, -56, 12 cambiado
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 12, -56, -6 cambiado
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 12, -56, 6 cambiado
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: 2 bloque(s) llenado(s) con éxito
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: 2 bloque(s) llenado(s) con éxito
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: 2 bloque(s) llenado(s) con éxito
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: 2 bloque(s) llenado(s) con éxito
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: 2 bloque(s) llenado(s) con éxito
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: 2 bloque(s) llenado(s) con éxito
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: 2 bloque(s) llenado(s) con éxito
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: 2 bloque(s) llenado(s) con éxito
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: 1 bloque(s) llenado(s) con éxito
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: 1 bloque(s) llenado(s) con éxito
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: 1 bloque(s) llenado(s) con éxito
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: 1 bloque(s) llenado(s) con éxito
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 9.000000
+[03:14:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Rafa (brazos normales)
+[03:14:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Rafa en (-1.6, -60.0, 9.7) (skin Rafa)
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[03:14:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor R1 en (2.6, -60.0, 9.8) (skin de Minecraft)
+[03:14:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor R2 en (-3.6, -60.0, 10.8) (skin de Minecraft)
+[03:14:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor R3 en (4.6, -60.0, 10.9) (skin de Minecraft)
+[03:14:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Odette (brazos delgados)
+[03:14:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Odette en (0.6, -60.0, -8.5) (skin Odette)
+[03:14:39] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Lanzanieves]
+[03:14:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor B1 en (-1.6, -60.0, -9.1) (skin de Minecraft)
+[03:14:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor B2 en (2.8, -60.0, -9.2) (skin de Minecraft)
+[03:14:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor B3 en (-3.8, -60.0, -10.2) (skin de Minecraft)
+[03:14:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor B4 en (4.8, -60.0, -10.3) (skin de Minecraft)
+[03:14:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza C-01A (480 cuadros)
+[03:15:20] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista C-01A cuadros=480 sonidos=49
+[03:15:21] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó C-01A
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12650
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 11 entidades
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: 3 bloque(s) llenado(s) con éxito
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en -6, -56, -6 cambiado
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 0, -56, -6 cambiado
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 6, -56, -6 cambiado
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12650
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: 3 bloque(s) llenado(s) con éxito
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en -6, -56, -6 cambiado
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 0, -56, -6 cambiado
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 6, -56, -6 cambiado
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:21] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:15:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Odette en (2.836510053851903, -60.0, 6.026365964017311) (skin Odette)
+[03:15:22] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[03:15:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor H1 en (6.454228342374622, -60.0, 1.2397059191751603) (skin de Minecraft)
+[03:15:22] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[03:15:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor H2 en (4.11771828852272, -60.0, -4.286660044842149) (skin de Minecraft)
+[03:15:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor H3 en (-1.8365100538519017, -60.0, -5.0263659640173115) (skin de Minecraft)
+[03:15:22] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Lanzanieves]
+[03:15:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor H4 en (-5.454228342374621, -60.0, -0.23970591917516115) (skin de Minecraft)
+[03:15:22] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor H5 en (-3.117718288522716, -60.0, 5.286660044842152) (skin de Minecraft)
+[03:15:24] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza C-14B (660 cuadros)
+[03:16:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista C-14B cuadros=660 sonidos=63
+[03:16:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó C-14B
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12650
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: 3 bloque(s) llenado(s) con éxito
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en -6, -56, -6 cambiado
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 0, -56, -6 cambiado
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 6, -56, -6 cambiado
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:16] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12650
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: 3 bloque(s) llenado(s) con éxito
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en -6, -56, -6 cambiado
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 0, -56, -6 cambiado
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 6, -56, -6 cambiado
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se pudo colocar el bloque
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:17] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[03:16:18] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=0 fallos=0
+[03:16:18] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[03:16:18] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Desconectado/a
+[03:16:18] [Server thread/INFO] [minecraft/MinecraftServer]: Dev se desconectó
+[03:16:18] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[03:16:18] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[03:16:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[03:16:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[03:16:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[03:16:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[03:16:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[03:16:18] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[03:16:18] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[03:16:18] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[03:16:18] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[03:16:18] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[03:16:18] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[03:16:18] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: Reverting to FROZEN data state.
+[03:16:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block Sync: ACTIVE -> FROZEN
+[03:16:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:fluid Sync: ACTIVE -> FROZEN
+[03:16:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item Sync: ACTIVE -> FROZEN
+[03:16:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect Sync: ACTIVE -> FROZEN
+[03:16:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:enchantment Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block_entity_type Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:particle_type Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:menu Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:painting_variant Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_type Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_serializer Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:attribute Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:stat_type Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:command_argument_type Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:villager_profession Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:point_of_interest_type Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:memory_module_type Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sensor_type Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:schedule Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:activity Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/carver Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/feature Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:chunk_status Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/block_state_provider_type Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/foliage_placer_type Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/tree_decorator_type Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/biome Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:entity_data_serializers Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:global_loot_modifier_serializers Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:biome_modifier_serializers Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:fluid_type Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:structure_modifier_serializers Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:holder_set_type Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:display_contexts Sync: ACTIVE -> FROZEN
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Applying holder lookups
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Holder lookups applied
+[03:16:19] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: FROZEN state restored.
+[03:16:19] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Unloading configs type SERVER
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1797995613010.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 49s
+10 actionable tasks: 3 executed, 7 up-to-date
