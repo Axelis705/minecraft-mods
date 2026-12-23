@@ -424,13 +424,13 @@ def modelo3d(k, color, base):
         return e
 
     borde_uv = [8, 0, 9, 7.9]
-    cuerpo = {"name": "funda", "from": [4.2, 0.7, 6.95], "to": [11.8, 15.3, 8.7],
+    cuerpo = {"name": "funda", "from": [4.2, 0.7, 7.2], "to": [11.8, 15.3, 8.7],
               "faces": {"north": dict({"uv": [0, 0, 7.6, 14.6] if color else [8.5, .5, 15.5, 7.5], "texture": "#funda"}, **ti)}}
     for c in ("east", "west", "up", "down"):
         cuerpo["faces"][c] = dict({"uv": borde_uv, "texture": "#funda"}, **ti)
     el = [cuerpo]
     if not color:
-        el.append({"name": "dibujo", "from": [4.2, 0.7, 6.93], "to": [11.8, 15.3, 6.93],
+        el.append({"name": "dibujo", "from": [4.2, 0.7, 7.18], "to": [11.8, 15.3, 7.18],
                    "faces": {"north": {"uv": [0, 0, 7.6, 14.6], "texture": "#funda", "tintindex": 1}}})
     # labio alrededor de la pantalla y el cristal negro
     for a, b in (([4.2, .7, 8.7], [4.55, 15.3, 8.95]), ([11.45, .7, 8.7], [11.8, 15.3, 8.95]), ([4.55, .7, 8.7], [11.45, 1.05, 8.95]), ([4.55, 14.95, 8.7], [11.45, 15.3, 8.95])):
@@ -442,20 +442,20 @@ def modelo3d(k, color, base):
             el.append(p)
         if e.get("name") == "camara":
             p = json.loads(json.dumps(e))
-            p["from"][2], p["to"][2] = 6.7, 6.95
+            p["from"][2], p["to"][2] = 6.95, 7.2
             el.append(p)
     if k == "santa":
-        el += [ad([4.0, .5, 6.75], [12.0, 1.5, 9.05], BLANCO), ad([9.4, 15.1, 7.0], [12.0, 15.8, 8.9], BLANCO), ad([9.7, 15.8, 7.2], [11.7, 16.7, 8.7], ROJO),
+        el += [ad([4.0, .5, 7.0], [12.0, 1.5, 9.05], BLANCO), ad([9.4, 15.1, 7.0], [12.0, 15.8, 8.9], BLANCO), ad([9.7, 15.8, 7.2], [11.7, 16.7, 8.7], ROJO),
                ad([10.6, 16.7, 7.4], [12.0, 17.4, 8.5], ROJO), ad([11.8, 16.5, 7.4], [12.9, 17.6, 8.5], BLANCO)]
     elif k == "reno":
         for s in (-1, 1):
             x = 8 + s * 2.2
             el += [ad(sorted_box(x - .3, 15.3, 7.6)[0], [x + .3, 17.6, 8.2], CAFE), ad([min(x, x + s * 1.5), 16.3, 7.6], [max(x, x + s * 1.5), 16.9, 8.2], CAFE),
                    ad([min(x + s * 1.1, x + s * 1.7), 16.9, 7.6], [max(x + s * 1.1, x + s * 1.7), 17.9, 8.2], CAFE)]
-        el.append(ad([7.3, 4.2, 6.2], [8.7, 5.6, 6.95], ROJO, True))
+        el.append(ad([7.3, 4.2, 6.2], [8.7, 5.6, 7.2], ROJO, True))
     elif k == "nieve":
-        el += [ad([5.0, 15.2, 6.9], [11.0, 15.8, 8.9], BLANCO), ad([6.4, 15.8, 7.2], [9.6, 16.2, 8.6], BLANCO), ad([7.5, 7.5, 5.7], [8.2, 8.2, 6.95], NARANJA),
-               ad([4.0, 4.3, 6.75], [12.0, 5.5, 8.9], ROJO)]
+        el += [ad([5.0, 15.2, 6.9], [11.0, 15.8, 8.9], BLANCO), ad([6.4, 15.8, 7.2], [9.6, 16.2, 8.6], BLANCO), ad([7.5, 7.5, 5.7], [8.2, 8.2, 7.2], NARANJA),
+               ad([4.0, 4.3, 7.0], [12.0, 5.5, 8.9], ROJO)]
     elif k == "pino":
         el += [ad([7.4, 15.3, 7.6], [8.6, 17.3, 8.2], ORO, True), ad([6.9, 15.9, 7.6], [9.1, 16.7, 8.2], ORO, True)]
     elif k == "foquitos":

@@ -757,6 +757,13 @@ public final class AutoTest {
                 c.pruebaFoto();
             }
         });
+        add("cerdo en el servidor", 500, () -> onServer(sp -> {
+            for (var e : sp.level().getEntities(sp, sp.getBoundingBox().inflate(40))) {
+                log("cerca: " + e.getType() + " id=" + e.getId() + " dist=" + e.distanceTo(sp) + " vista="
+                        + (!(e instanceof net.minecraft.world.entity.LivingEntity le) || sp.hasLineOfSight(le)));
+            }
+            log("mobdex: foto=" + Files.exists(MobdexDex.photo("minecraft:pig")) + " datos=" + MobdexDex.data);
+        }));
         add("cerdo registrado", 300, () -> check(MobdexDex.caught("minecraft:pig"), "mobdex_foto_registra"));
         add("más criaturas", 1500, () -> {
             close();
