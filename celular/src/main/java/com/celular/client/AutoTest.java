@@ -628,6 +628,112 @@ public final class AutoTest {
         });
     }
 
+    /** Las letras por el mundo, la linterna de noche y yo mismo con el celular en tercera persona. */
+    private static void enElMundo(Minecraft mc) {
+        add("cerro y animales", 5000, () -> {
+            close();
+            onServer(sp -> sp.getInventory().setItem(0, conFunda()));
+            for (int i = 0; i < 11; i++) {
+                cmd("fill " + (-17 + i) + " " + (-60 + i) + " " + (92 + i) + " " + (19 - i) + " " + (-60 + i) + " 118 minecraft:" + (i > 7 ? "snow_block" : i > 4 ? "stone" : "grass_block"));
+            }
+            for (int[] a : new int[][]{{-14, 84}, {15, 86}, {-19, 78}, {20, 77}, {-8, 90}}) {
+                cmd("place feature minecraft:" + (a[0] % 2 == 0 ? "oak " : "birch ") + a[0] + " -60 " + a[1]);
+            }
+            cmd("summon minecraft:cow -2.6 -60 67.5 {NoAI:1b,Rotation:[150f,0f]}");
+            cmd("summon minecraft:sheep 0.6 -60 69.0 {NoAI:1b,Rotation:[190f,0f]}");
+            cmd("summon minecraft:pig 3.6 -60 67.2 {NoAI:1b,Rotation:[215f,0f]}");
+            cmd("fill 40 -60 66 56 -53 66 minecraft:bricks");
+            cmd("fill 40 -60 58 56 -60 65 minecraft:spruce_planks");
+            cmd("tp @a 0.5 -60 60.5 0 -4");
+            Prefs.lyricsNet = false;
+            Prefs.lyricsMine = Prefs.lyricsOthers = Prefs.lyricsSubs = Prefs.lyricsWorld = true;
+            com.celular.music.MusicPlayer.volume = 0F;
+            com.celular.music.MusicPlayer.scan();
+            if (!com.celular.music.MusicPlayer.library.isEmpty()) {
+                com.celular.music.MusicPlayer.playList(new ArrayList<>(com.celular.music.MusicPlayer.library), 0);
+            }
+            LetrasHud.debugSeg = 4.8;
+        });
+        String[] n = {"contigo", "cielo", "criaturas", "cerro", "camino", "pared"};
+        for (int i : new int[]{0, 1, 2, 3, 4, 5}) {
+            photo("c_letras_" + n[i], 1500, () -> {
+                if (i == 5) {
+                    cmd("tp @a 48.5 -59 58.5 0 -6");
+                }
+                LetrasMundo.reset();
+                LetrasMundo.ultimo = -1;
+                LetrasMundo.forzar = i;
+            });
+            add("letras " + n[i], 100, () -> check(LetrasMundo.ultimo == i && LetrasHud.palabras > 3, "letras_" + n[i] + " " + LetrasMundo.ultimo + " " + LetrasHud.palabras));
+        }
+        add("cayendo", 700, () -> {
+            cmd("tp @a 0.5 -60 60.5 0 -4");
+            LetrasMundo.reset();
+            LetrasMundo.forzar = 3;
+            LetrasHud.debugSeg = 1;
+        });
+        photo("c_letras_cayendo", 700, () -> LetrasHud.debugSeg = 3.75);
+        photo("c_letras_yo_afuera", 1500, () -> {
+            LetrasMundo.forzar = -1;
+            Prefs.lyricsWorld = false;
+            LetrasHud.debugSeg = 4.8;
+            LetrasMundo.reset();
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+        });
+        add("fin letras", 500, () -> {
+            Prefs.lyricsWorld = true;
+            LetrasHud.debugSeg = -1;
+            com.celular.music.MusicPlayer.stop();
+        });
+        // yo con el celular, visto desde fuera (F5 con el celular abierto)
+        photo("c_yo_escribiendo", 1600, () -> {
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+            ClientHooks.open(new PhoneScreen(0, "messages"));
+        });
+        photo("c_yo_escribiendo_atras", 1200, () -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK));
+        photo("c_yo_guardado", 1500, () -> {
+            close();
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT);
+        });
+        // la linterna de noche
+        add("noche", 1500, () -> {
+            cmd("time set 18000");
+            cmd("tp @a 0.5 -60 60.5 0 8");
+            Flash.on = true;
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+        });
+        photo("c_linterna_suelo", 1200, () -> { });
+        add("linterna luces", 100, () -> check(com.celular.PhoneUse.luces() >= 4 && Haz.ultimasCaras > 40, "linterna_cadena " + com.celular.PhoneUse.luces() + " caras=" + Haz.ultimasCaras));
+        photo("c_linterna_lejos", 1500, () -> cmd("tp @a 0.5 -60 60.5 0 -8"));
+        photo("c_linterna_pared", 1500, () -> cmd("tp @a 48.5 -59 58.5 0 6"));
+        photo("c_linterna_afuera", 1500, () -> {
+            cmd("tp @a 0.5 -60 60.5 25 4");
+            mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+        });
+        photo("c_linterna_de_frente", 1500, () -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+        add("apagar linterna", 1500, () -> {
+            Flash.on = false;
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+        });
+        add("linterna apagada", 200, () -> {
+            check(com.celular.PhoneUse.luces() == 0, "linterna_apagada " + com.celular.PhoneUse.luces());
+            cmd("time set 6000");
+            onServer(sp -> {
+                for (var e : sp.level().getEntities(sp, new net.minecraft.world.phys.AABB(-10, -64, 60, 10, -40, 75))) {
+                    e.discard();
+                }
+            });
+            cmd("item replace entity @a hotbar.0 with celular:phone");
+            cmd("tp @a 0.5 -60 6.5 180 0");
+        });
+    }
+
+    private static ItemStack conFunda() {
+        ItemStack st = new ItemStack(CelularReg.PHONES.get(0).get());
+        com.celular.Fundas.poner(st, 1, 0, 0);
+        return st;
+    }
+
     /** Una sala de Doodle! con amigos inventados, como la mandaría el servidor. */
     private static void doodleCon(int fase, boolean mio, boolean ya) {
         int w = 0;
@@ -734,6 +840,7 @@ public final class AutoTest {
         // ---- el diseño: fundas, cámara con filtros, claro y oscuro (con -Dcelular.autotest.solo=true, esto y una foto de cada app)
         diseno(mc);
         novedades(mc);
+        enElMundo(mc);
         // ---- el celular abierto: bloqueo, inicio y cada app (pantalla de 240 de alto: la más chica que da el juego)
         photo("1_bloqueo", 1800, () -> ClientHooks.openPhone(0));
         photo("1_inicio", 1800, () -> {

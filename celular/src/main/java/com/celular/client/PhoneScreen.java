@@ -377,7 +377,7 @@ public class PhoneScreen extends BaseScreen {
     private float paginaPos;
 
     private int filasMax() {
-        return Math.max(3, Math.min(5, (dockTop() - 14 - cy0) / (iconSize() + 9)));
+        return Math.max(3, Math.min(5, (dockTop() - 14 - cy0) / (iconSize() + 11)));
     }
 
     private int paginas() {
@@ -813,7 +813,7 @@ public class PhoneScreen extends BaseScreen {
         }
         Apps.frame();
         // al caminar, el celular se hace a un lado y el fondo se aclara para ver el camino
-        if (Caminar.caminando()) {
+        if (Caminar.caminando() || !net.minecraft.client.Minecraft.getInstance().options.getCameraType().isFirstPerson()) {
             aUnLado = true;
         }
         float d0 = desvio;
@@ -1222,6 +1222,11 @@ public class PhoneScreen extends BaseScreen {
             return true;
         }
         if (Caminar.tecla(k -> esTecla(k, key, scan), true)) {
+            return true;
+        }
+        if (esTecla(net.minecraft.client.Minecraft.getInstance().options.keyTogglePerspective, key, scan)) {
+            var o = net.minecraft.client.Minecraft.getInstance().options;      // F5: verte a ti mismo con el celular en la mano
+            o.setCameraType(o.getCameraType().cycle());
             return true;
         }
         if (key == 259 && app != null) { // borrar = atrás

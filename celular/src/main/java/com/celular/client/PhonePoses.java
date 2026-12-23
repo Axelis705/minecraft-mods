@@ -12,21 +12,20 @@ import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 /**
  * Cómo se ve en tercera persona quien usa el celular. Lo ven todos porque sale del número de pantalla que lleva el celular en la mano:
  * <ul>
- *     <li>cualquier app: las dos manos juntas delante del pecho, el celular mirando a los ojos (y un vaivén suave, como escribiendo);</li>
+ *     <li>cualquier app: el celular parado delante del pecho, inclinado hacia la cara, y la otra mano tocando la pantalla;</li>
+ *     <li>juegos: acostado, agarrado de los dos lados;</li>
  *     <li>cámara: las dos manos arriba, delante de la cara, como tomando una foto;</li>
  *     <li>llamada: el celular en la oreja;</li>
- *     <li>linterna: el brazo estirado hacia donde mira.</li>
+ *     <li>linterna: el brazo estirado hacia donde mira y la espalda del celular (la luz) hacia adelante.</li>
  * </ul>
+ * En todas se ve la funda desde afuera.
  * Cada pose se define por hacia dónde apunta el brazo y hacia dónde mira la palma (y por lo tanto la pantalla), y de ahí se sacan los
- * ángulos del brazo. La forma de tener el celular en la mano está en el modelo (models/item/phone3d/base.json); las dos cosas se
- * calcularon juntas con una simulación (la pantalla queda mirando a los ojos al escribir y al tomar foto).
+ * ángulos del brazo. La forma de tener el celular en la mano está en los modelos (models/item/phone3d/base_*.json); las dos cosas se
+ * calculan juntas en herramientas/sim/posturas.py (los números de aquí y de allá tienen que ser iguales).
  */
 public final class PhonePoses {
     private PhonePoses() {
     }
-
-    /** Dónde están los ojos en el modelo del jugador (píxeles; y hacia abajo, el frente es -z). */
-    private static final float EYE_Y = -4.5F, EYE_Z = -4F;
 
     //#if MC >= 26.1
     //$$ private static HumanoidModel.ArmPose make(String name, boolean both, java.util.function.BiConsumer<HumanoidModel<?>, HumanoidArm> fn) {
@@ -45,6 +44,7 @@ public final class PhonePoses {
      * todos los que ven a un jugador usar el celular. Lo encontró la prueba con el cliente real.
      */
     private static final HumanoidModel.ArmPose TEXT = make("CELULAR_TEXT", true, PhonePoses::texting);
+    private static final HumanoidModel.ArmPose GAME = make("CELULAR_GAME", true, PhonePoses::playing);
     private static final HumanoidModel.ArmPose FLASH = make("CELULAR_FLASH", false, PhonePoses::pointing);
     private static final HumanoidModel.ArmPose EAR = make("CELULAR_EAR", false, PhonePoses::atEar);
     private static final HumanoidModel.ArmPose PHOTO = make("CELULAR_PHOTO", true, PhonePoses::takingPhoto);
@@ -98,39 +98,48 @@ public final class PhonePoses {
         }
     }
 
-    /** Hacia dónde mira la cabeza (en el modelo). */
-    private static float[] look(HumanoidModel<?> m) {
-        float p = m.head.xRot, y = m.head.yRot;
-        return new float[]{(float) (-Math.sin(y) * Math.cos(p)), (float) Math.sin(p), (float) (-Math.cos(y) * Math.cos(p))};
-    }
-
     private static float time() {
         return (System.currentTimeMillis() % 1_000_000L) / 1000F;
     }
 
     // ------------------------------------------------------------------ las poses
 
-    /** Las dos manos juntas delante del pecho; el celular mira a los ojos. Un vaivén suave, como escribiendo. */
+    /** La mano hacia (x, y, z) del modelo con el jugador parado; agachado, el hombro baja y la mano con él. */
+    private static void mano(ModelPart a, boolean right, float x, float y, float z, float px, float py, float pz) {
+        aim(a, right, x - a.x, y - 2F, z - a.z, px, py, pz);
+    }
+
+    /**
+     * Escribiendo: la mano del celular delante del pecho, con el celular parado e inclinado hacia la cara (los demás ven la funda), y la
+     * otra mano al lado tocando la pantalla.
+     */
     private static void texting(HumanoidModel<?> m, HumanoidArm arm) {
+        float t = time(), in = arm == HumanoidArm.RIGHT ? 1F : -1F;
+        float sube = 1.6F * (float) Math.sin(Math.max(-0.7F, Math.min(0.7F, m.head.xRot)) - 0.35F) + (float) Math.sin(t * 1.3) * 0.15F;
+        ModelPart a = in > 0 ? m.rightArm : m.leftArm, b = in > 0 ? m.leftArm : m.rightArm;
+        mano(a, in > 0, -2.4F * in, 6.6F + sube, -7.8F, in, -0.9F, 0F);
+        // el dedo: toca, espera un poco y vuelve a tocar en otro lado
+        float toque = Math.max(0F, (float) Math.sin(t * 7.0)) * Math.max(0F, (float) Math.sin(t * 0.9 + 1) + 0.6F);
+        mano(b, in < 0, (1.9F - toque * 0.7F) * in, 5.6F + sube - toque * 0.5F + (float) Math.sin(t * 1.7) * 0.25F, -7.6F, -in, -0.5F, 0F);
+    }
+
+    /** Jugando: el celular acostado, agarrado de los dos lados. */
+    private static void playing(HumanoidModel<?> m, HumanoidArm arm) {
         float t = time();
-        float pitch = Math.max(-0.7F, Math.min(0.7F, m.head.xRot));
+        float sube = 1.6F * (float) Math.sin(Math.max(-0.7F, Math.min(0.7F, m.head.xRot)) - 0.35F) + (float) Math.sin(t * 1.1) * 0.15F;
         for (int k = 0; k < 2; k++) {
             boolean right = (arm == HumanoidArm.RIGHT) == (k == 0);
-            ModelPart a = right ? m.rightArm : m.leftArm;
-            float tap = (float) Math.sin(t * (k == 0 ? 7.0 : 6.1) + k) * 0.25F;           // los pulgares
-            float bx = right ? -2.2F : 2.2F;
-            float by = 5.5F + 3F * (float) Math.sin(pitch) + (float) Math.sin(t * 1.3) * 0.2F + tap;
-            float bz = -7.5F;
-            aim(a, right, bx - a.x, by - a.y, bz - a.z, -bx, EYE_Y - by, EYE_Z - bz);
+            float in = right ? 1F : -1F, tap = k == 0 ? 0F : Math.max(0F, (float) Math.sin(t * 6.1)) * 0.3F;
+            mano(right ? m.rightArm : m.leftArm, right, -3.7F * in, 5F + sube + tap, -8F, in, -0.7F, 0F);
         }
     }
 
-    /** El brazo estirado hacia donde mira, la palma hacia arriba (la luz sale por detrás del celular). */
+    /** La linterna: el brazo estirado hacia donde mira y el celular parado en la mano, con la espalda (la luz) hacia adelante. */
     private static void pointing(HumanoidModel<?> m, HumanoidArm arm) {
         boolean right = arm == HumanoidArm.RIGHT;
-        ModelPart a = right ? m.rightArm : m.leftArm;
-        float[] l = look(m);
-        aim(a, right, l[0], l[1], l[2], right ? 0.4F : -0.4F, -1F, 0F);
+        float in = right ? 1F : -1F;
+        float[] d = headRot(0F, 0F, -1F, m.head.xRot, m.head.yRot), p = headRot(0.4F * in, -1F, 0F, m.head.xRot, m.head.yRot);
+        aim(right ? m.rightArm : m.leftArm, right, d[0], d[1], d[2], p[0], p[1], p[2]);
     }
 
     /**
@@ -159,17 +168,15 @@ public final class PhonePoses {
         return new float[]{x * cy + z1 * sy, y1, -x * sy + z1 * cy};
     }
 
-    /** Las dos manos arriba delante de la cara, como tomando una foto con el celular. */
+    /** Las dos manos arriba y el celular parado delante de la cara, como tomando una foto. Sigue a la cabeza. */
     private static void takingPhoto(HumanoidModel<?> m, HumanoidArm arm) {
-        float[] l = look(m);
+        float pitch = Math.max(-1F, Math.min(1F, m.head.xRot)), yaw = m.head.yRot;
         for (int k = 0; k < 2; k++) {
             boolean right = (arm == HumanoidArm.RIGHT) == (k == 0);
-            ModelPart a = right ? m.rightArm : m.leftArm;
             float in = right ? 1F : -1F;
-            float dx = l[0] + 0.25F * in, dy = l[1] - 0.35F, dz = l[2];
-            float dl = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
-            float hx = a.x + dx / dl * 10F, hy = a.y + dy / dl * 10F, hz = a.z + dz / dl * 10F;
-            aim(a, right, dx, dy, dz, -hx, EYE_Y - hy, EYE_Z - hz);
+            float[] h = k == 0 ? headRot(-3F * in, -2.4F, -9F, pitch, yaw) : headRot(-2.2F * in, -2.6F, -8.6F, pitch, yaw);
+            float[] p = headRot(in, k == 0 ? -0.6F : -0.4F, 0F, pitch, yaw);
+            mano(right ? m.rightArm : m.leftArm, right, h[0], h[1] + 2F, h[2], p[0], p[1], p[2]);
         }
     }
 
@@ -183,7 +190,8 @@ public final class PhonePoses {
                 case PhoneUse.OFF -> HumanoidModel.ArmPose.ITEM;
                 case PhoneUse.FLASH -> FLASH;
                 case PhoneUse.EAR -> EAR;
-                case PhoneUse.CAMERA, PhoneUse.GAME -> PHOTO;
+                case PhoneUse.CAMERA -> PHOTO;
+                case PhoneUse.GAME -> GAME;
                 default -> TEXT;
             };
         }

@@ -33,6 +33,18 @@ public class HazRenderer extends MundoRenderer<HazEntity, Haz.Foto> {
         capa(d, HAZ, f.cono, ps);
         capa(d, MOTA, f.motas, ps);
         capa(d, HALO, f.halo, ps);
+        for (LetrasMundo.Lote l : f.letras) {
+            VB vb = d.texto(l.tex);
+            PoseStack.Pose p = ps.last();
+            for (int i = 0; i < l.n; i++) {
+                int c = l.c[i];
+                for (int k = 0; k < 4; k++) {
+                    int o = i * 20 + k * 5;
+                    vb.v(p, l.v[o], l.v[o + 1], l.v[o + 2], c >> 16 & 255, c >> 8 & 255, c & 255, c >>> 24, l.v[o + 3], l.v[o + 4], OverlayTexture.NO_OVERLAY,
+                            0xF000F0, 0, 1, 0);
+                }
+            }
+        }
     }
 
     private static void capa(Draw d, ResourceLocation tex, Haz.Capa c, PoseStack ps) {

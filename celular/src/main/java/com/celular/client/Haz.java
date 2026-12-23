@@ -48,9 +48,9 @@ public final class Haz {
 
     static final double RANGO = 28.0;
     /** Apertura del círculo de luz (mitad del ángulo) y del cono que se ve en el aire. */
-    static final double TAN_SPOT = Math.tan(Math.toRadians(14));
-    static final double TAN_HAZ = Math.tan(Math.toRadians(9.5));
-    private static final int MAX_CARAS = 360, MAX_LUCES = 6;
+    static final double TAN_SPOT = Math.tan(Math.toRadians(21));
+    static final double TAN_HAZ = Math.tan(Math.toRadians(15));
+    private static final int MAX_CARAS = 640, MAX_LUCES = 6;
     /** Color de la luz (blanco un poco cálido, como el LED de un celular). */
     private static final float TR = 1.0F, TG = 0.965F, TB = 0.91F;
 
@@ -59,7 +59,10 @@ public final class Haz {
         int id;
         long desde;
         float oscuro;
-        /** Caras que toca: 4 esquinas (x, y, z) y la normal = 15 números por cara. */
+        /** Desde dónde y hacia dónde alumbraba la última vez que se calculó (si no se movió, no se vuelve a calcular). */
+        Vec3 antesO = Vec3.ZERO, antesD = Vec3.ZERO;
+        int edad;
+        /** Caras que toca: 4 esquinas (x, y, z), la normal y qué tan oscuro está ahí = 16 números por cara. */
         final List<double[]> caras = new ArrayList<>();
     }
 
@@ -80,7 +83,7 @@ public final class Haz {
         if (mc.level == null || mc.player == null) {
             return;
         }
-        if (!LUCES.isEmpty() || hayAlguna(mc)) {
+        if (!LUCES.isEmpty() || hayAlguna(mc) || LetrasMundo.hay(mc)) {
             asegurarMarca(mc);
         }
     }
@@ -135,6 +138,7 @@ public final class Haz {
     /** Salió del mundo. */
     static void reset() {
         LUCES.clear();
+        LetrasMundo.reset();
         marca = null;
         vacioDesde = 0;
     }
@@ -170,7 +174,7 @@ public final class Haz {
             calcular(mc.level, p, l, i < 3 ? MAX_CARAS : MAX_CARAS / 3);
         }
         LUCES.keySet().removeIf(k -> !vistos.contains(k));
-        if (LUCES.isEmpty()) {
+        if (LUCES.isEmpty() && !LetrasMundo.hay(mc)) {
             if (vacioDesde == 0) {
                 vacioDesde = now;
             } else if (now - vacioDesde > 3000) {
@@ -181,26 +185,43 @@ public final class Haz {
         }
     }
 
-    /** Hasta dónde llega la luz y qué caras de bloques ilumina (las que miran hacia la luz y no quedan detrás de otro bloque). */
+    /**
+     * Qué caras de bloques ilumina el cono, desde el celular hasta donde llega (las que miran hacia la luz y no quedan detrás de otro
+     * bloque). Va por rebanadas, de cerca a lejos: si son demasiadas, las que faltan son las del fondo.
+     */
     private static void calcular(net.minecraft.client.multiplayer.ClientLevel level, Player p, Luz l, int max) {
-        Vec3 o = p.getEyePosition(1F), d = p.getViewVector(1F);
-        HitResult hit = level.clip(new ClipContext(o, o.add(d.scale(RANGO)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
-        l.caras.clear();
-        boolean pega = hit.getType() == HitResult.Type.BLOCK;
-        double largo = pega ? hit.getLocation().distanceTo(o) : RANGO;
-        l.oscuro = oscuridad(level, BlockPos.containing(pega ? hit.getLocation().subtract(d.scale(0.4)) : o.add(d.scale(largo * 0.5))));
-        if (!pega || l.oscuro < 0.02F) {
-            return;
+        Vec3 d = p.getViewVector(1F), o = origen(p, d, 1F);
+        if (l.edad++ % 5 != 0 && l.antesO.distanceToSqr(o) < 1e-4 && l.antesD.distanceToSqr(d) < 1e-5) {
+            return;                                        // quieto: lo mismo de antes (se revisa cada tanto por si cambió un bloque)
         }
-        Vec3 c = hit.getLocation();
-        double r = Math.min(7.5, largo * TAN_SPOT * 1.15 + 1.0);
+        l.antesO = o;
+        l.antesD = d;
+        l.caras.clear();
+        HitResult hit = level.clip(new ClipContext(o, o.add(d.scale(RANGO)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+        double largo = Math.min(24, hit.getType() == HitResult.Type.BLOCK ? hit.getLocation().distanceTo(o) + 5 : RANGO);
+        Vec3[] b = base(d);
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-        int x0 = (int) Math.floor(c.x - r), x1 = (int) Math.floor(c.x + r), y0 = (int) Math.floor(c.y - r), y1 = (int) Math.floor(c.y + r),
-                z0 = (int) Math.floor(c.z - r), z1 = (int) Math.floor(c.z + r);
-        for (int x = x0; x <= x1; x++) {
-            for (int y = y0; y <= y1; y++) {
-                for (int z = z0; z <= z1; z++) {
-                    m.set(x, y, z);
+        it.unimi.dsi.fastutil.longs.LongOpenHashSet vistos = new it.unimi.dsi.fastutil.longs.LongOpenHashSet();
+        l.oscuro = 0;
+        for (double s = 0.6; s <= largo; s += 0.8) {
+            Vec3 c = o.add(d.scale(s));
+            float osc = oscuridad(level, BlockPos.containing(c));
+            l.oscuro = Math.max(l.oscuro, osc);
+            if (osc < 0.02F) {
+                continue;
+            }
+            double r = s * TAN_SPOT * 1.1 + 0.8;
+            int n = (int) Math.ceil(r / 0.8);
+            for (int i = -n; i <= n; i++) {
+                for (int j = -n; j <= n; j++) {
+                    double u = i * 0.8, w = j * 0.8;
+                    if (u * u + w * w > r * r) {
+                        continue;
+                    }
+                    m.set(Math.floor(c.x + b[0].x * u + b[1].x * w), Math.floor(c.y + b[0].y * u + b[1].y * w), Math.floor(c.z + b[0].z * u + b[1].z * w));
+                    if (!vistos.add(m.asLong())) {
+                        continue;
+                    }
                     BlockState st = level.getBlockState(m);
                     if (st.isAir() || !st.canOcclude()) {
                         continue;                          // aire, hojas, vidrio, flores: la luz pasa o no se nota
@@ -209,12 +230,13 @@ public final class Haz {
                     if (sh.isEmpty()) {
                         continue;
                     }
-                    for (AABB b : sh.toAabbs()) {
+                    for (AABB q : sh.toAabbs()) {
                         for (Direction dir : Direction.values()) {
-                            double[] f = cara(m, b, dir);
-                            if (f == null || !(alumbrada(level, p, o, d, m, b, dir, f))) {
+                            double[] f = cara(m, q, dir);
+                            if (f == null || !(alumbrada(level, p, o, d, m, q, dir, f))) {
                                 continue;
                             }
+                            f[15] = osc;
                             l.caras.add(f);
                             if (l.caras.size() >= max) {
                                 return;
@@ -226,12 +248,25 @@ public final class Haz {
         }
     }
 
+    /** De dónde sale la luz: del celular en la mano, no de los ojos (un poco abajo y al lado de la mano que lo tiene). */
+    private static Vec3 origen(Player p, Vec3 d, float pt) {
+        Vec3[] b = base(d);
+        return p.getEyePosition(pt).add(b[0].scale(0.26 * lado(p))).add(b[1].scale(-0.2));
+    }
+
+    /** 1 = el celular está en la mano derecha; -1 = en la izquierda. */
+    private static double lado(Player p) {
+        boolean principal = PhoneUse.get(p.getMainHandItem()) == PhoneUse.FLASH || p == Minecraft.getInstance().player
+                && p.getMainHandItem().getItem() instanceof com.celular.PhoneItem;
+        return (principal ? p.getMainArm() : p.getMainArm().getOpposite()) == HumanoidArm.RIGHT ? 1 : -1;
+    }
+
     /** Las 4 esquinas de una cara de la caja (en el mundo) y su normal. */
     private static double[] cara(BlockPos m, AABB b, Direction dir) {
         double ax = m.getX() + b.minX, bx = m.getX() + b.maxX, ay = m.getY() + b.minY, by = m.getY() + b.maxY, az = m.getZ() + b.minZ,
                 bz = m.getZ() + b.maxZ;
         double e = 0.003;                                   // un pelito afuera (si no, parpadea con el bloque)
-        double[] f = new double[15];
+        double[] f = new double[16];
         switch (dir) {
             case UP -> set(f, ax, by + e, az, ax, by + e, bz, bx, by + e, bz, bx, by + e, az);
             case DOWN -> set(f, ax, ay - e, az, bx, ay - e, az, bx, ay - e, bz, ax, ay - e, bz);
@@ -357,16 +392,22 @@ public final class Haz {
     /** Todo lo de este cuadro. */
     static final class Foto {
         final Capa spot = new Capa(), cono = new Capa(), motas = new Capa(), halo = new Capa();
+        List<LetrasMundo.Lote> letras = List.of();
     }
 
     /** Arma el dibujo de este cuadro (lo pide el renderizador de la marca). */
     static Foto foto(HazEntity e, float pt) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || LUCES.isEmpty()) {
+        if (mc.level == null) {
             return null;
         }
         Foto f = new Foto();
-        Vec3 base = e.position();
+        Vec3 base = e.getPosition(pt);
+        f.letras = LetrasMundo.foto(mc, base, pt);
+        if (LUCES.isEmpty()) {
+            ultimosHaces = ultimasCaras = 0;
+            return f.letras.isEmpty() ? null : f;
+        }
         Vec3 cam = Draw.camPos();
         float oscCam = oscuridad(mc.level, BlockPos.containing(cam));
         float lluvia = mc.level.getRainLevel(pt);
@@ -381,13 +422,14 @@ public final class Haz {
             }
             boolean mia = p == mc.player && mc.options.getCameraType().isFirstPerson();
             Vec3 o = p.getEyePosition(pt), d = p.getViewVector(pt);
+            Vec3 sale = origen(p, d, pt);
             Vec3 lente = lente(p, o, d, pt, mia);
             HitResult hit = mc.level.clip(new ClipContext(o, o.add(d.scale(RANGO)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
             Vec3 fin = hit.getType() == HitResult.Type.BLOCK ? hit.getLocation() : o.add(d.scale(RANGO));
             // al prender: luz, nada, luz (como el HUD)
             long t = now - l.desde;
             float prende = t < 70 ? 0.9F : t < 140 ? 0.2F : t < 200 ? 1F : t < 320 ? 0.85F : 1F;
-            caras += spot(f.spot, l, o, d, base, prende);
+            caras += spot(f.spot, l, sale, d, base, prende);
             cono(f.cono, lente, fin, base, cam, oscCam, lluvia, prende, mia, time, hit.getType() == HitResult.Type.BLOCK);
             motas(f.motas, l.id, lente, fin, base, oscCam, prende, mia, time, cr, cu);
             if (!mia) {
@@ -397,25 +439,19 @@ public final class Haz {
         }
         ultimosHaces = haces;
         ultimasCaras = caras;
-        return haces == 0 ? null : f;
+        return haces == 0 && f.letras.isEmpty() ? null : f;
     }
 
-    /** Dónde está la luz del celular: en la mano estirada (para los demás o en tercera persona) o abajo a la derecha (en primera persona). */
+    /** Dónde está la luz del celular: en la mano estirada (para los demás o en tercera persona) o abajo a un lado (en primera persona). */
     private static Vec3 lente(Player p, Vec3 o, Vec3 d, float pt, boolean mia) {
+        Vec3[] b = base(d);
+        double lado = lado(p);
         if (mia) {
-            Vec3[] b = base(d);
-            return o.add(d.scale(0.45)).add(b[0].scale(0.28)).add(b[1].scale(-0.28));
+            return o.add(d.scale(0.45)).add(b[0].scale(0.3 * lado)).add(b[1].scale(-0.26));
         }
-        float yaw = net.minecraft.util.Mth.rotLerp(pt, p.yBodyRotO, p.yBodyRot);
-        double yr = Math.toRadians(yaw);
+        double yr = Math.toRadians(net.minecraft.util.Mth.rotLerp(pt, p.yBodyRotO, p.yBodyRot));
         Vec3 right = new Vec3(-Math.cos(yr), 0, -Math.sin(yr));
-        boolean principal = PhoneUse.get(p.getMainHandItem()) == PhoneUse.FLASH || p == Minecraft.getInstance().player
-                && p.getMainHandItem().getItem() instanceof com.celular.PhoneItem;
-        HumanoidArm brazo = principal ? p.getMainArm() : p.getMainArm().getOpposite();
-        double lado = brazo == HumanoidArm.RIGHT ? 1 : -1;
-        Vec3 pie = p.getPosition(pt);
-        double hombro = p.isCrouching() ? 1.12 : 1.38;
-        return pie.add(0, hombro, 0).add(right.scale(0.36 * lado)).add(d.scale(0.86));
+        return p.getPosition(pt).add(0, p.isCrouching() ? 1.05 : 1.31, 0).add(right.scale(0.31 * lado)).add(d.scale(0.6)).add(b[1].scale(0.33));
     }
 
     /** Dos direcciones perpendiculares a d (derecha y arriba de quien mira hacia d). */
@@ -438,7 +474,6 @@ public final class Haz {
         }
         Vec3[] b = base(d);
         Vec3 u = b[0], w = b[1];
-        float k0 = 0.85F * l.oscuro * prende;
         double[] p = new double[27];
         double[] uv = new double[27];
         int n = 0;
@@ -450,6 +485,7 @@ public final class Haz {
             if (cos <= 0) {
                 continue;
             }
+            float k0 = 0.8F * (float) f[15] * prende;
             // 9 puntos: las esquinas, los medios y el centro
             for (int i = 0; i < 3; i++) {
                 for (int j = 0; j < 3; j++) {
@@ -473,12 +509,13 @@ public final class Haz {
                     uv[q] = clamp01(0.5 + 0.5 * (lx * u.x + ly * u.y + lz * u.z) / s);
                     uv[q + 1] = clamp01(0.5 + 0.5 * (lx * w.x + ly * w.y + lz * w.z) / s);
                     // más débil lejos (como una linterna de verdad) y si le llega de lado
-                    uv[q + 2] = k0 * cos / (1 + (t / 10) * (t / 10));
+                    uv[q + 2] = k0 * Math.sqrt(cos) / (1 + (t / 9) * (t / 9));
                 }
             }
-            for (int i = 0; i < 2; i++) {
-                for (int j = 0; j < 2; j++) {
-                    int a = (i * 3 + j) * 3, bq = ((i + 1) * 3 + j) * 3, cq = ((i + 1) * 3 + j + 1) * 3, dq = (i * 3 + j + 1) * 3;
+            int paso = len > 11 ? 2 : 1;                   // lejos basta la cara entera
+            for (int i = 0; i < 2; i += paso) {
+                for (int j = 0; j < 2; j += paso) {
+                    int a = (i * 3 + j) * 3, bq = ((i + paso) * 3 + j) * 3, cq = ((i + paso) * 3 + j + paso) * 3, dq = (i * 3 + j + paso) * 3;
                     for (int q : new int[] {a, dq, cq, bq}) {
                         c.add(p[q] - base.x, p[q + 1] - base.y, p[q + 2] - base.z, uv[q], uv[q + 1], (float) uv[q + 2]);
                     }
@@ -503,7 +540,7 @@ public final class Haz {
         }
         Vec3 a = axis.scale(1 / largo);
         Vec3[] b = base(a);
-        double s0 = mia ? 1.4 : 0.06;
+        double s0 = mia ? 0.8 : 0.06;
         double[] marcas = {s0, s0 + 0.35, s0 + 1.0, 2.5, 4.5, 7, 10, 14, 19, 24};
         List<Double> ss = new ArrayList<>();
         for (double s : marcas) {
@@ -515,7 +552,7 @@ public final class Haz {
         if (ss.size() < 2) {
             return;
         }
-        float k = 0.10F * osc * (1 + 0.8F * lluvia) * prende * (mia ? 0.5F : 1F);
+        float k = 0.10F * osc * (1 + 0.8F * lluvia) * prende * (mia ? 0.6F : 1F);
         int lados = 16;
         for (int capa = 0; capa < 2; capa++) {
             double ancho = capa == 0 ? 1.0 : 0.42;

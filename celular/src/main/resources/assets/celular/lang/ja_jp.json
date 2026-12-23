@@ -1020,5 +1020,6 @@
   "celular.store.use.gallery": "写真を押して開く|投稿するか壁紙にする",
   "celular.store.tag.settings": "自分好みのスマホに",
   "celular.store.about.settings": "壁紙、ダークモード、通知、音など。",
-  "celular.store.use.settings": "スイッチを押して切り替え"
+  "celular.store.use.settings": "スイッチを押して切り替え",
+  "celular.settings.lyrics_world": "歌詞を世界中に表示"
 }

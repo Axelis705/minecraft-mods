@@ -470,7 +470,7 @@ def sorted_box(x, y, z):
     return [[x, y, z]]
 
 
-def generar(TEX, ROOT, CASES, SCREENS, base, ear, lit):
+def generar(TEX, ROOT, CASES, SCREENS, bases, postura):
     """Escribe texturas, modelos y los números (custom_model_data = 100 × funda + pantalla) en los modelos y «items» del celular."""
     models, items = os.path.join(ROOT, "models", "item"), os.path.join(ROOT, "items")
     gui, t3 = os.path.join(TEX, "gui", "fundas"), os.path.join(TEX, "item", "phone3d", "funda")
@@ -487,7 +487,7 @@ def generar(TEX, ROOT, CASES, SCREENS, base, ear, lit):
         if m:
             m.quantize(220, method=Image.FASTOCTREE).save(os.path.join(gui, "marco_" + k + ".png"))
         textura3d(k, color, esp).save(os.path.join(t3, k + ".png"), optimize=True)
-        for nombre, b in (("base", base), ("ear", ear), ("lit", lit)):
+        for nombre, b in bases.items():
             piezas = modelo3d(k, color, b)
             for e in piezas:                       # un poquito hacia atrás: si no, la mano se asoma por el dibujo
                 e["from"][2] = round(e["from"][2] - 0.5, 3)
@@ -499,7 +499,7 @@ def generar(TEX, ROOT, CASES, SCREENS, base, ear, lit):
                 json.dump(out, fh, separators=(",", ":"))
         for s, n in enumerate(["lock"] + SCREENS):
             # el 0 es apagado (bloqueo)
-            p = "ear" if n == "ear" else "base" if n == "lock" else "lit"
+            p = postura(n)
             with open(os.path.join(models, "funda", f"{k}__{s}.json"), "w") as fh:
                 json.dump({"parent": f"celular:item/funda/{k}_{p}", "textures": {"screen": f"celular:item/phone3d/screen/{n}"}}, fh, separators=(",", ":"))
             nums.append((100 * i + s, f"celular:item/funda/{k}__{s}", color is None))

@@ -52,7 +52,7 @@ public final class Flash {
         if (sc instanceof CameraScreen) {
             return PhoneUse.CAMERA;
         }
-        if (sc instanceof BoomScreen) {
+        if (sc instanceof BoomScreen || sc instanceof DoodleScreen) {
             return PhoneUse.GAME;
         }
         int st = ClientHooks.call.state;
@@ -124,7 +124,7 @@ public final class Flash {
         int size = (int) (Math.max(sw, sh * 1.78F) * 1.3F);
         sway(mc, sw, sh);
         int x = sw / 2 - size / 2 + Math.round(swayX), y = sh / 2 - size / 2 + Math.round(swayY);
-        int a = (int) (k * 0.5F * 255);
+        int a = (int) (k * 0.36F * 255);
         g.blitTint(DARK, x, y, size, size, 0, 0, 128, 128, 128, 128, a << 24 | 0xFFFFFF);
         if (y > 0) {
             g.fill(0, 0, sw, y, a << 24);
@@ -135,7 +135,7 @@ public final class Flash {
             g.fill(x + size, 0, sw, sh, a << 24);
         }
         int gs = (int) (size * 0.55F);
-        int ga = (int) (k * 0.13F * 255);
+        int ga = (int) (k * 0.08F * 255);
         g.blitTint(GLOW, sw / 2 - gs / 2 + Math.round(swayX * 1.2F), sh / 2 - gs / 2 + Math.round(swayY * 1.2F), gs, gs, 0, 0, 128, 128,
                 128, 128, ga << 24 | 0xFFFFFF);
     }

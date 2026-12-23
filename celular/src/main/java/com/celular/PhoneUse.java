@@ -16,7 +16,6 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.Executors;
@@ -41,13 +40,12 @@ public final class PhoneUse {
     /** Pantalla que pidió cada jugador (lo que esté usando ahora). */
     private static final Map<UUID, Integer> ACTIVE = new HashMap<>();
 
-    /** La luz de la linterna de cada jugador: dónde quedó. */
+    /** Una luz de linterna: dónde quedó. */
     private record Light(ResourceKey<Level> dim, BlockPos pos) {
     }
 
-    private static final Map<UUID, Light> LIGHTS = new HashMap<>();
-    /** La luz suave cerca del jugador (para que también se vea alrededor, no solo el punto lejano). */
-    private static final Map<UUID, Light> GLOWS = new HashMap<>();
+    /** Las luces de la linterna de cada jugador (la cadena y, al final, la de donde pega). */
+    private static final Map<UUID, Light[]> LIGHTS = new HashMap<>();
     private static final ScheduledExecutorService TIMER = Executors.newSingleThreadScheduledExecutor(r -> {
         Thread t = new Thread(r, "Celular Pantallas");
         t.setDaemon(true);
@@ -155,7 +153,7 @@ public final class PhoneUse {
                 }
             }
         }
-        if (ACTIVE.isEmpty() && LIGHTS.isEmpty() && GLOWS.isEmpty() && ticking != null) {
+        if (ACTIVE.isEmpty() && LIGHTS.isEmpty() && ticking != null) {
             ticking.cancel(false);
             ticking = null;
         }
@@ -165,9 +163,9 @@ public final class PhoneUse {
 
     /** ¿Esta luz la está usando alguna linterna? (las que no, se borran solas). */
     public static boolean lightInUse(Level level, BlockPos pos) {
-        for (Map<UUID, Light> m : List.of(LIGHTS, GLOWS)) {
-            for (Light l : m.values()) {
-                if (l.pos.equals(pos) && l.dim == level.dimension()) {
+        for (Light[] m : LIGHTS.values()) {
+            for (Light l : m) {
+                if (l != null && l.pos.equals(pos) && l.dim == level.dimension()) {
                     return true;
                 }
             }
@@ -175,44 +173,68 @@ public final class PhoneUse {
         return false;
     }
 
+    /** Para la prueba: cuántas luces de linterna hay puestas. */
+    public static int luces() {
+        int n = 0;
+        for (Light[] m : LIGHTS.values()) {
+            for (Light l : m) {
+                n += l == null ? 0 : 1;
+            }
+        }
+        return n;
+    }
+
     private static boolean esLuz(BlockState st) {
         return st.getBlock() == CelularReg.FLASH_LIGHT.get() || st.getBlock() == CelularReg.FLASH_GLOW.get();
     }
 
+    /** A qué distancia del celular va cada luz de la cadena y su fuerza: mucha junto a ti y cada vez menos (como un cono que se abre). */
+    private static final double[] PASO = {1.6, 5, 9, 13.5, 18.5, 24};
+    private static final int[] FUERZA = {12, 14, 13, 12, 10, 8};
+
+    /**
+     * La luz sale del celular hacia afuera: una cadena de luces invisibles desde tu mano hasta lo que alumbras (o hasta que se pierde),
+     * más fuerte cerca y más débil lejos. Una luz solo se mueve cuando ya quedó lejos de donde debería estar (así no parpadea ni cansa
+     * al juego al girar la cabeza).
+     */
     private static void flash(MinecraftServer s, ServerPlayer p) {
         ServerLevel level = (ServerLevel) p.level();
         Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
-        Vec3 end = eye.add(look.scale(FLASH_RANGE));
-        HitResult hit = level.clip(new ClipContext(eye, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
-        BlockPos spot = null;
-        double dist = FLASH_RANGE;
-        if (hit.getType() == HitResult.Type.BLOCK) {
-            BlockHitResult bh = (BlockHitResult) hit;
-            // el bloque de aire justo delante de lo que alumbras
-            spot = libre(level, bh.getBlockPos().relative(bh.getDirection()), look, 4);
-            dist = hit.getLocation().distanceTo(eye);
-        }
-        // apuntando al cielo no hay punto que alumbrar: solo la luz de cerca. La fuerza baja con la distancia (15 hasta 9 bloques,
-        // después uno menos cada 3.5 bloques: a 28 bloques queda en 10), como una linterna de verdad
-        int nivel = dist <= 9 ? 15 : Math.max(9, 15 - (int) ((dist - 9) / 3.5));
-        place(s, level, p, LIGHTS, spot, CelularReg.FLASH_LIGHT.get().defaultBlockState().setValue(FlashLightBlock.NIVEL, nivel));
-        // luz suave a unos pasos delante (si el punto está lejos); así no se queda oscuro alrededor
-        BlockPos glow = null;
-        if (dist > 6.5) {
-            glow = libre(level, BlockPos.containing(eye.add(look.scale(3.2)).add(0, -0.6, 0)), look, 3);
-            if (glow != null && glow.equals(spot)) {
-                glow = null;
+        HitResult hit = level.clip(new ClipContext(eye, eye.add(look.scale(FLASH_RANGE)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p));
+        double dist = hit.getType() == HitResult.Type.BLOCK ? hit.getLocation().distanceTo(eye) : FLASH_RANGE + 9;
+        Light[] mias = LIGHTS.computeIfAbsent(p.getUUID(), k -> new Light[PASO.length + 1]);
+        for (int i = 0; i < PASO.length; i++) {
+            BlockPos want = null;
+            if (PASO[i] < dist - 1.8 || i == 0) {
+                Vec3 at = eye.add(look.scale(Math.min(PASO[i], Math.max(0.3, dist - 0.6)))).add(0, -0.2, 0);
+                Light old = mias[i];
+                double deja = 1.0 + PASO[i] * 0.09;
+                if (old != null && old.dim == level.dimension() && Vec3.atCenterOf(old.pos).distanceToSqr(at) < deja * deja) {
+                    want = old.pos;
+                } else {
+                    want = libre(level, BlockPos.containing(at), look, 3);
+                }
             }
+            place(s, level, mias, i, want, luz(FUERZA[i]));
         }
-        place(s, level, p, GLOWS, glow, CelularReg.FLASH_GLOW.get().defaultBlockState());
+        // donde pega: el bloque de aire justo delante, también más débil entre más lejos
+        BlockPos spot = null;
+        if (hit.getType() == HitResult.Type.BLOCK && dist > 3) {
+            BlockHitResult bh = (BlockHitResult) hit;
+            spot = libre(level, bh.getBlockPos().relative(bh.getDirection()), look, 4);
+        }
+        place(s, level, mias, PASO.length, spot, luz(Math.max(7, 14 - (int) (dist / 4))));
+    }
+
+    private static BlockState luz(int nivel) {
+        return CelularReg.FLASH_LIGHT.get().defaultBlockState().setValue(FlashLightBlock.NIVEL, nivel);
     }
 
     /** Un bloque libre (aire o ya una luz) en {@code b} o un poco más cerca del jugador; null si no hay. */
     private static BlockPos libre(ServerLevel level, BlockPos b, Vec3 look, int tries) {
-        Vec3 back = look.scale(-1);
         Vec3 at = Vec3.atCenterOf(b);
         for (int k = 0; k < tries; k++) {
-            BlockPos c = BlockPos.containing(at.add(back.scale(k)));
+            BlockPos c = BlockPos.containing(at.add(look.scale(-k)));
             BlockState st = level.getBlockState(c);
             if (st.isAir() || esLuz(st)) {
                 return c;
@@ -221,56 +243,48 @@ public final class PhoneUse {
         return null;
     }
 
-    /** Pone (o mueve) una luz de la linterna de este jugador; {@code want} null = apagarla. */
-    private static void place(MinecraftServer s, ServerLevel level, ServerPlayer p, Map<UUID, Light> map, BlockPos want, BlockState luz) {
-        net.minecraft.world.level.block.Block block = luz.getBlock();
-        Light old = map.get(p.getUUID());
-        if (want == null) {
+    /** Pone (o mueve) la luz número {@code i} de esta linterna; {@code want} null = apagarla. */
+    private static void place(MinecraftServer s, ServerLevel level, Light[] mias, int i, BlockPos want, BlockState luz) {
+        Light old = mias[i];
+        boolean mismo = old != null && want != null && old.pos.equals(want) && old.dim == level.dimension();
+        if (!mismo) {
+            mias[i] = null;
             if (old != null) {
-                map.remove(p.getUUID());
                 remove(s, old);
             }
-            return;
-        }
-        if (old != null && old.pos.equals(want) && old.dim == level.dimension()) {
-            BlockState ya = level.getBlockState(want);
-            if (ya == luz) {
-                return;                                    // sigue alumbrando lo mismo
-            }
-            if (ya.getBlock() == block) {
-                level.setBlock(want, luz, 2);              // mismo lugar, otra distancia: solo cambia la fuerza
+            if (want == null) {
                 return;
             }
-        }
-        map.put(p.getUUID(), new Light(level.dimension(), want));
-        if (old != null) {
-            remove(s, old);
+            mias[i] = new Light(level.dimension(), want);
         }
         BlockState now = level.getBlockState(want);
-        if (now.isAir() || esLuz(now) && now != luz && !lightInUseOther(level, want, map)) {
+        // si en ese lugar ya hay una luz más fuerte (de otra linterna o de esta cadena), se queda la más fuerte
+        if (now.isAir() || esLuz(now) && now != luz && (mismo && !compartida(old) || nivel(now) < nivel(luz))) {
             level.setBlock(want, luz, 2);
         }
     }
 
-    /** ¿Otra luz (del otro tipo) está en ese lugar? (entonces no se pisa). */
-    private static boolean lightInUseOther(Level level, BlockPos pos, Map<UUID, Light> mine) {
-        Map<UUID, Light> other = mine == LIGHTS ? GLOWS : LIGHTS;
-        for (Light l : other.values()) {
-            if (l.pos.equals(pos) && l.dim == level.dimension()) {
-                return true;
+    private static int nivel(BlockState st) {
+        return st.hasProperty(FlashLightBlock.NIVEL) ? st.getValue(FlashLightBlock.NIVEL) : 0;
+    }
+
+    /** ¿Hay más de una luz de linterna en ese mismo lugar? */
+    private static boolean compartida(Light l) {
+        int n = 0;
+        for (Light[] m : LIGHTS.values()) {
+            for (Light o : m) {
+                n += l.equals(o) ? 1 : 0;
             }
         }
-        return false;
+        return n > 1;
     }
 
     private static void lightOff(MinecraftServer s, UUID id) {
-        Light l = LIGHTS.remove(id);
-        if (l != null) {
-            remove(s, l);
-        }
-        Light g = GLOWS.remove(id);
-        if (g != null) {
-            remove(s, g);
+        Light[] m = LIGHTS.remove(id);
+        for (int i = 0; m != null && i < m.length; i++) {
+            if (m[i] != null) {
+                remove(s, m[i]);
+            }
         }
     }
 
@@ -279,14 +293,7 @@ public final class PhoneUse {
         if (level == null || !level.isLoaded(l.pos)) {
             return;                                        // si no está cargado, se borrará sola cuando vuelva a cargarse
         }
-        for (Map<UUID, Light> m : List.of(LIGHTS, GLOWS)) {
-            for (Light o : m.values()) {
-                if (o.pos.equals(l.pos) && o.dim == l.dim) {
-                    return;                                // otra linterna alumbra en el mismo sitio
-                }
-            }
-        }
-        if (esLuz(level.getBlockState(l.pos))) {
+        if (!lightInUse(level, l.pos) && esLuz(level.getBlockState(l.pos))) {
             level.setBlock(l.pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
         }
     }
@@ -347,12 +354,8 @@ public final class PhoneUse {
     }
 
     public static void clear(MinecraftServer s) {
-        List<Light> all = new ArrayList<>(LIGHTS.values());
-        all.addAll(GLOWS.values());
-        LIGHTS.clear();
-        GLOWS.clear();
-        for (Light l : all) {
-            remove(s, l);
+        for (UUID id : new ArrayList<>(LIGHTS.keySet())) {
+            lightOff(s, id);
         }
         ACTIVE.clear();
         if (ticking != null) {

@@ -3,11 +3,13 @@
 de pantalla. Uso: python3 celular/herramientas/assets.py"""
 import math
 import json
-import os
+import os, sys
 import random
 
 from PIL import Image, ImageDraw, ImageFilter
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "sim"))
+import posturas
 import fundas
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "resources", "assets", "celular")
@@ -1417,6 +1419,11 @@ def case_tex(name, base, light, dark):
     save(img, f"item/phone3d/{name}.png")
 
 
+def postura(pantalla):
+    """Con qué postura se sostiene el celular en cada pantalla (igual que PhonePoses.EXT)."""
+    return {"lock": "base", "ear": "ear", "camera": "photo", "boom": "game", "flash": "flash"}.get(pantalla, "lit")
+
+
 def phone3d():
     """Texturas, el modelo base (con su forma de sostenerse) y un modelo por carcasa × pantalla."""
     for n, fn in SCREEN_ART.items():
@@ -1465,7 +1472,7 @@ def phone3d():
         ],
         # cómo se sostiene (calculado con una simulación de la mano: la pantalla mira a los ojos al escribir, tomar foto y alumbrar)
         "display": {
-            "thirdperson_righthand": {"rotation": [0, -50, 90], "translation": [-0.5, -1, -1.2], "scale": [0.45, 0.45, 0.45]},
+            "thirdperson_righthand": posturas.display("base"),
             "firstperson_righthand": {"rotation": [-12, -15, 0], "translation": [-3.4, 5.2, 0.3], "scale": [0.42, 0.42, 0.42]},
             "gui": {"rotation": [8, -22, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]},
             "ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.5, 0.5, 0.5]},
@@ -1488,15 +1495,18 @@ def phone3d():
             el["forge_data"] = {"block_light": 15, "sky_light": 15}
             el["light_emission"] = 15
             el["shade"] = False
-    with open(os.path.join(models, "phone3d", "base_lit.json"), "w") as fh:
-        json.dump(lit, fh, indent=2)
-    phone3d.bases = (base, ear, lit)
+    bases = {"base": base, "ear": ear}
+    for q in ("lit", "photo", "game", "flash"):         # cada postura sostiene el celular a su manera (sim/posturas.py)
+        bases[q] = json.loads(json.dumps(lit))
+        bases[q]["display"]["thirdperson_righthand"] = posturas.display(q)
+        with open(os.path.join(models, "phone3d", f"base_{q}.json"), "w") as fh:
+            json.dump(bases[q], fh, indent=2)
     for case in CASES:
         overrides, entries = [], []
         for i, n in enumerate(SCREENS, 1):
             m = f"celular:item/phone3d/{case}_{n}"
             with open(os.path.join(models, "phone3d", f"{case}_{n}.json"), "w") as fh:
-                json.dump({"parent": "celular:item/phone3d/" + ("base_ear" if n == "ear" else "base" if n == "lock" else "base_lit"),
+                json.dump({"parent": "celular:item/phone3d/" + ("base" if postura(n) == "base" else "base_" + postura(n)),
                            "textures": {"case": f"celular:item/phone3d/{case}", "screen": f"celular:item/phone3d/screen/{n}"}}, fh,
                           indent=2)
             overrides.append({"predicate": {"custom_model_data": i}, "model": m})
@@ -1509,7 +1519,7 @@ def phone3d():
             json.dump({"model": {"type": "minecraft:range_dispatch", "property": "minecraft:custom_model_data", "index": 0,
                                  "fallback": {"type": "minecraft:model", "model": f"celular:item/{case}"}, "entries": entries}}, fh,
                       indent=2)
-    fundas.generar(TEX, ROOT, CASES, SCREENS, base, ear, lit)
+    fundas.generar(TEX, ROOT, CASES, SCREENS, bases, postura)
 
 
 # =====================================================================================================================

@@ -49,6 +49,11 @@ public final class Draw {
     //$$ public VB glow(ResourceLocation tex) {
     //$$     return rec(LuzTipo.get(tex));
     //$$ }
+    //$$
+    //$$ /** Una imagen con transparencia y luz propia, de los dos lados, que no tapa lo de atrás (las letras de las canciones). */
+    //$$ public VB texto(ResourceLocation tex) {
+    //$$     return rec(RenderTypes.entityTranslucentEmissive(tex));
+    //$$ }
     //#else
     private final MultiBufferSource buf;
 
@@ -70,6 +75,11 @@ public final class Draw {
         //#else
         return new VB(buf.getBuffer(RenderType.eyes(tex)));
         //#endif
+    }
+
+    /** Una imagen con transparencia y luz propia, de los dos lados, que no tapa lo de atrás (las letras de las canciones). */
+    public VB texto(ResourceLocation tex) {
+        return new VB(buf.getBuffer(RenderType.entityTranslucentEmissive(tex)));
     }
     //#endif
 

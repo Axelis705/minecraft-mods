@@ -131,7 +131,7 @@ final class AppcraftApp extends App {
         D.circle(g, x1 - 6, y + h - 4, 46, D.alpha(t[1], 0.55F));
         D.circle(g, x0 + 10, y + h + 12, 34, D.alpha(t[1], 0.35F));
         ResourceLocation f = foto(a.key());
-        float cw = 38, px = x1 - cw - 7, py = y + 43;
+        float cw = 36, px = x1 - cw - 4, py = y + 43;
         if (f != null) {
             D.shadow(g, px - 2, py, px + cw + 2, py + 60, 7, 3, 0x40000000);
             D.rr(g, px - 2, py - 2, px + cw + 2, py + cw * 2.1375F + 2, 7, 0xFF16110F);

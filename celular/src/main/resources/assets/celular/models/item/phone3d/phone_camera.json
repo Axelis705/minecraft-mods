@@ -1,5 +1,5 @@
 {
-  "parent": "celular:item/phone3d/base_lit",
+  "parent": "celular:item/phone3d/base_photo",
   "textures": {
     "case": "celular:item/phone3d/phone",
     "screen": "celular:item/phone3d/screen/camera"
