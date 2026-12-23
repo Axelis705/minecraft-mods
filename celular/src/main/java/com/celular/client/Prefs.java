@@ -47,6 +47,8 @@ public final class Prefs {
     public static boolean pcMusic, pcShare = true;
     /** Sueño: avisar cuando anochece y antes de que salgan los phantoms. */
     public static boolean sleepNight, sleepPhantom = true;
+    /** Caminar con las teclas de siempre mientras el celular está abierto. */
+    public static boolean walk = true;
     private static boolean loaded;
 
     private Prefs() {
@@ -63,12 +65,15 @@ public final class Prefs {
         loaded = true;
         Path f = file();
         if (!Files.exists(f)) {
+            Apps.cargar(new Properties());
             return;
         }
         Properties p = new Properties();
         try (Reader r = Files.newBufferedReader(f, StandardCharsets.UTF_8)) {
             p.load(r);
+            Apps.cargar(p);
             wallpaper = Integer.parseInt(p.getProperty("fondo", "0"));
+            walk = Boolean.parseBoolean(p.getProperty("caminar", "true"));
             wallpaperPhoto = p.getProperty("fondo_foto", "");
             notifications = Boolean.parseBoolean(p.getProperty("notificaciones", "true"));
             dark = Boolean.parseBoolean(p.getProperty("modo_oscuro", "true"));
@@ -102,12 +107,17 @@ public final class Prefs {
                 save();
             }
         } catch (Exception ignored) {
+            if (Apps.instaladas().isEmpty()) {
+                Apps.cargar(new Properties());
+            }
         }
     }
 
     public static void save() {
         Properties p = new Properties();
         p.setProperty("estilo", "2");
+        Apps.guardar(p);
+        p.setProperty("caminar", Boolean.toString(walk));
         p.setProperty("fondo", Integer.toString(wallpaper));
         p.setProperty("fondo_foto", wallpaperPhoto);
         p.setProperty("notificaciones", Boolean.toString(notifications));

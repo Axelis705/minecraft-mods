@@ -22,6 +22,7 @@ public final class MascotaEvents {
     //$$ public static void onServerTick(net.minecraftforge.event.TickEvent.ServerTickEvent.Post e) {
     //$$     Mascotas.tick(e.server());
     //$$     com.celular.cartas.Mesas.everyTick(e.server());
+    //$$     com.celular.dibujo.Salas.everyTick(e.server());
     //$$     com.celular.xcraft.XcraftEvents.everyTick(e.server());
     //$$ }
     //#elif MC >= 1.21
@@ -29,6 +30,7 @@ public final class MascotaEvents {
     //$$ public static void onServerTick(net.minecraftforge.event.TickEvent.ServerTickEvent.Post e) {
     //$$     Mascotas.tick(e.getServer());
     //$$     com.celular.cartas.Mesas.everyTick(e.getServer());
+    //$$     com.celular.dibujo.Salas.everyTick(e.getServer());
     //$$     com.celular.xcraft.XcraftEvents.everyTick(e.getServer());
     //$$ }
     //#else
@@ -37,6 +39,7 @@ public final class MascotaEvents {
         if (e.phase == net.minecraftforge.event.TickEvent.Phase.END) {
             Mascotas.tick(e.getServer());
             com.celular.cartas.Mesas.everyTick(e.getServer());
+            com.celular.dibujo.Salas.everyTick(e.getServer());
             com.celular.xcraft.XcraftEvents.everyTick(e.getServer());
         }
     }

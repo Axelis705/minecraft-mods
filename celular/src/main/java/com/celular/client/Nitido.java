@@ -277,7 +277,7 @@ final class Nitido {
 
     // ------------------------------------------------------------------ imágenes e iconos
 
-    private static BufferedImage fuente(ResourceLocation rl) {
+    static BufferedImage fuente(ResourceLocation rl) {
         BufferedImage bi = FUENTES.get(rl);
         if (bi == null) {
             try (InputStream in = Minecraft.getInstance().getResourceManager().getResource(rl).orElseThrow().open()) {
@@ -395,6 +395,11 @@ final class Nitido {
     private static boolean probada;
     private static final FontRenderContext FRC = new FontRenderContext(new AffineTransform(), true, true);
     private static final Map<Integer, Float> ANCHOS = new HashMap<>();
+
+    /** La letra gruesa, para escribir en una foto (null si no se pudo cargar). */
+    static java.awt.Font gruesa() {
+        return hayLetra() ? negrita : null;
+    }
 
     /** ¿Se pudo cargar la letra del celular? (si no, se usa la de Minecraft). */
     static boolean hayLetra() {

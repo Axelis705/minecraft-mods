@@ -139,6 +139,12 @@ public final class SelfTest {
         } catch (Throwable e) {
             bad += check(log, "boom " + e, false);
         }
+        // Doodle! (textos, trazos y una partida entera de tres)
+        try {
+            bad += com.celular.dibujo.Salas.selfTest(log);
+        } catch (Throwable e) {
+            bad += check(log, "doodle " + e, false);
+        }
         // 8. Xcraft (limpiar texto, #temas, @menciones)
         try {
             java.util.List<String> xf = com.celular.xcraft.Xcraft.selfTest();

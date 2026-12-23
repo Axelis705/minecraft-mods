@@ -22,7 +22,7 @@ final class SettingsApp extends App {
     private final Scroll scroll = new Scroll();
     private static final String[] TOGGLES = {"dark", "lock", "notifications", "msg_toasts", "shutter", "grid", "music_mute", "music_toasts",
             "speaker", "hear_others", "party", "lyrics_mine", "lyrics_others", "lyrics_subs", "lyrics_net", "share_location",
-            "activity_toasts"};
+            "activity_toasts", "walk"};
 
     private boolean value(int i) {
         return switch (i) {
@@ -42,7 +42,8 @@ final class SettingsApp extends App {
             case 13 -> Prefs.lyricsSubs;
             case 14 -> Prefs.lyricsNet;
             case 15 -> Prefs.shareLocation;
-            default -> Prefs.activityToasts;
+            case 16 -> Prefs.activityToasts;
+            default -> Prefs.walk;
         };
     }
 
@@ -70,6 +71,11 @@ final class SettingsApp extends App {
                 }
             }
             case 16 -> Prefs.activityToasts = !Prefs.activityToasts;
+            case 17 -> {
+                Prefs.walk = !Prefs.walk;
+                Caminar.terminar();
+                Caminar.empezar();
+            }
             default -> {
                 Prefs.shareLocation = !Prefs.shareLocation;
                 com.celular.plat.Net.toServer(new com.celular.net.AppNet.Req(com.celular.net.AppNet.Req.SHARE, null, Prefs.shareLocation ? 1 : 0, ""));
@@ -91,9 +97,9 @@ final class SettingsApp extends App {
         int x0 = s.dx0 + 6, x1 = s.dx1 - 6;
         // todo lo de abajo se desplaza
         int[] colors = {0xFF6E6862, 0xFF5856D6, 0xFFFF3B30, 0xFF30D158, 0xFFFF9F0A, 0xFF34C759, 0xFFFA233B, 0xFFFF2D55, 0xFF1DB954, 0xFF0A84FF,
-                0xFFBF5AF2, 0xFFFF2D92, 0xFF64D2FF, 0xFFFFD60A, 0xFF30B0C7, 0xFFFF9500, 0xFFFF9F0A};
+                0xFFBF5AF2, 0xFFFF2D92, 0xFF64D2FF, 0xFFFFD60A, 0xFF30B0C7, 0xFFFF9500, 0xFFFF9F0A, 0xFF34C759};
         int[] icons = {D.MOON, D.LOCK, D.BELL, D.CHAT, D.CAMERA, D.GALLERY, D.NOTE, D.NOTE, D.SPEAKER, D.HEADPHONES, D.STAR, D.NOTE, D.QUEUE, D.CHAT,
-                D.GLOBE, D.PIN, D.STEPS};
+                D.GLOBE, D.PIN, D.STEPS, D.STEPS};
         Component about = Component.translatable("celular.settings.about").withStyle(ChatFormatting.BOLD);
         java.util.List<net.minecraft.util.FormattedCharSequence> aboutLines = f.split(Component.translatable("celular.settings.about_text"),
                 (int) ((x1 - x0 - 4) / 0.75F));

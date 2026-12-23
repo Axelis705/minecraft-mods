@@ -54,7 +54,7 @@ public class PhoneScreen extends BaseScreen {
         Prefs.load();
         apps = new App[]{new InstaApp(this), new CameraApp(this), new GalleryApp(this), new PhoneApp(this), new PatreonApp(this),
                 new SettingsApp(this), new MusicApp(this), new WeatherApp(this), new CompassApp(this), new CalcApp(this), new FlashApp(this),
-                new MessagesApp(this), new NotesApp(this), new MapApp(this), new WalletApp(this), new ActivityApp(this), new ShopApp(this), new PetApp(this), new BoomApp(this), new SleepApp(this), new MobdexApp(this), new XcraftApp(this), new FundasApp(this)};
+                new MessagesApp(this), new NotesApp(this), new MapApp(this), new WalletApp(this), new ActivityApp(this), new ShopApp(this), new PetApp(this), new BoomApp(this), new SleepApp(this), new MobdexApp(this), new XcraftApp(this), new FundasApp(this), new AppcraftApp(this), new DoodleApp(this)};
         Music.init();
     }
 
@@ -63,7 +63,7 @@ public class PhoneScreen extends BaseScreen {
         int f = FundasApp.actual()[0];
         ph = Math.max(190, Math.min(height - (f > 0 && f <= com.celular.Fundas.NAVIDAD ? 24 : 14), 300));
         pw = Math.round(ph * 0.49F);
-        px = width / 2 - pw / 2;
+        px = width / 2 - pw / 2 + Math.round(desvio * Math.max(0, width / 2 - pw / 2 - 16));
         py = height / 2 - ph / 2;
         dx0 = px + 5;
         dy0 = py + 5;
@@ -73,22 +73,34 @@ public class PhoneScreen extends BaseScreen {
         cy1 = dy1 - 9;
     }
 
+    /** 0 = al centro; 1 = a la derecha (al caminar, para ver por dónde vas). */
+    private float desvio;
+    private boolean aUnLado;
+
+    /** Dónde se quedó al guardarlo: si se saca otra vez en menos de un minuto, sigue ahí y sin bloqueo. */
+    private static String ultimaApp;
+    private static long guardadoAt;
+    static boolean recuerda = true;
+
     @Override
     protected void init() {
         medidas();
+        Caminar.empezar();
 
         if (openedAt == 0) {
             openedAt = System.currentTimeMillis();
-            locked = Prefs.lockScreen && startApp == null && ClientHooks.call.state == CallState.IDLE;
+            boolean sigue = recuerda && startApp == null && openedAt - guardadoAt < 60_000;
+            locked = Prefs.lockScreen && startApp == null && !sigue && ClientHooks.call.state == CallState.IDLE;
             if (!locked && !"home".equals(startApp)) {
                 ClientHooks.play(CelularReg.UNLOCK.get(), 1.0F, 0.4F);
             }
             if (ClientHooks.call.state != CallState.IDLE) {
                 app = apps[3];
                 app.enter();
-            } else if (startApp != null) {
+            } else if (startApp != null || sigue && ultimaApp != null) {
+                String k = startApp != null ? startApp : ultimaApp;
                 for (App a : apps) {
-                    if (a.key.equals(startApp)) {
+                    if (a.key.equals(k) && Apps.instalada(a.icon)) {
                         app = a;
                         app.enter();
                     }
@@ -108,9 +120,12 @@ public class PhoneScreen extends BaseScreen {
 
     @Override
     public void removed() {
+        guardadoAt = locked ? 0 : System.currentTimeMillis();
+        ultimaApp = app == null || app instanceof CameraApp ? null : app.key;
         if (app != null) {
             app.leave();
         }
+        Caminar.terminar();
         super.removed();
     }
 
@@ -138,7 +153,8 @@ public class PhoneScreen extends BaseScreen {
             case "activity" -> com.celular.PhoneUse.ACTIVITY;
             case "shop" -> com.celular.PhoneUse.SHOP;
             case "pet" -> com.celular.PhoneUse.PET;
-            case "boom" -> com.celular.PhoneUse.GAME;
+            case "boom", "doodle" -> com.celular.PhoneUse.GAME;
+            case "store" -> com.celular.PhoneUse.SHOP;
             case "sleep" -> com.celular.PhoneUse.WEATHER;
             case "cases" -> com.celular.PhoneUse.SETTINGS;
             case "mobdex" -> com.celular.PhoneUse.GALLERY;
@@ -194,6 +210,7 @@ public class PhoneScreen extends BaseScreen {
         addWidget(box);           // solo recibe las teclas; el texto lo dibuja drawBox con la letra del celular
         setFocused(box);
         box.setFocused(true);
+        Caminar.soltar();
         return box;
     }
 
@@ -251,13 +268,33 @@ public class PhoneScreen extends BaseScreen {
         if (a instanceof CameraApp) {
             return; // la cámara abre su propia pantalla al terminar la animación
         }
+        Apps.abierta(a.icon);
         app = a;
         a.enter();
+        hojitaAt = 0;
+    }
+
+    /** La ficha de una app en Appcraft (para bajarla, ver cómo se usa o quitarla). */
+    void ficha(String key) {
+        AppcraftApp t = (AppcraftApp) apps[Apps.STORE];
+        if (app != t) {
+            switchTo("store");
+        }
+        t.abrir(key);
     }
 
     void openApp(String key) {
+        Apps.Info f = Apps.info(key);
+        if (f != null && !Apps.instalada(f.id())) {
+            ficha(key);
+            return;
+        }
         for (int i = 0; i < apps.length; i++) {
             if (apps[i].key.equals(key)) {
+                if (app != null) {
+                    switchTo(key);          // desde otra app: directo, sin animación
+                    return;
+                }
                 int[] r = iconRect(i);
                 openApp(apps[i], r[0], r[1], r[2]);
                 return;
@@ -267,6 +304,11 @@ public class PhoneScreen extends BaseScreen {
 
     /** Cambia a otra app sin animación (por ejemplo de la galería a publicar en Instacraft). */
     App switchTo(String key) {
+        Apps.Info f = Apps.info(key);
+        if (f != null && !Apps.instalada(f.id())) {
+            ficha(key);                     // no la tiene: se le enseña en la tienda (devuelve null)
+            return null;
+        }
         for (App a : apps) {
             if (a.key.equals(key)) {
                 if (app != null) {
@@ -275,6 +317,8 @@ public class PhoneScreen extends BaseScreen {
                 removeBox();
                 app = a;
                 a.enter();
+                Apps.abierta(a.icon);
+                hojitaAt = 0;
                 return a;
             }
         }
@@ -288,6 +332,7 @@ public class PhoneScreen extends BaseScreen {
         app.leave();
         removeBox();
         int idx = java.util.Arrays.asList(apps).indexOf(app);
+        irAPagina(idx);
         int[] r = iconRect(Math.max(0, idx));
         animApp = app;
         animOpening = false;
@@ -308,10 +353,57 @@ public class PhoneScreen extends BaseScreen {
 
     // ------------------------------------------------------------------ inicio
 
-    /** Las apps de abajo (el "dock"): Teléfono, Instacraft, Cámara y Música. Las demás van en la cuadrícula. */
-    private static final int[] DOCK = {3, 11, 0, 6};
-    /** Orden de la cuadrícula. */
-    private static final int[] GRID = {16, 17, 18, 20, 21, 22, 1, 2, 7, 19, 13, 12, 14, 15, 8, 9, 10, 4, 5};
+    /** Las apps de abajo (el "dock"): Teléfono, Mensajes, Cámara y Música. Las demás van en la cuadrícula, en el orden en que se bajaron. */
+    private static final int[] DOCK = {3, 11, 1, 6};
+
+    private java.util.List<Integer> dock() {
+        java.util.List<Integer> l = new java.util.ArrayList<>();
+        for (int i : DOCK) {
+            if (Apps.instalada(i)) {
+                l.add(i);
+            }
+        }
+        return l;
+    }
+
+    private java.util.List<Integer> grid() {
+        java.util.List<Integer> l = new java.util.ArrayList<>(Apps.instaladas());
+        l.removeAll(dock());
+        return l;
+    }
+
+    /** Páginas del inicio: en cuál está y la posición que se va deslizando hacia ella. */
+    private int pagina;
+    private float paginaPos;
+
+    private int filasMax() {
+        return Math.max(3, Math.min(5, (dockTop() - 14 - cy0) / (iconSize() + 9)));
+    }
+
+    private int paginas() {
+        int n = grid().size(), p = filasMax() * cols();
+        return Math.max(1, (n + p - 1) / p);
+    }
+
+    private int filas() {
+        return paginas() > 1 ? filasMax() : Math.max(1, (grid().size() + cols() - 1) / cols());
+    }
+
+    private void irAPagina(int app) {
+        int k = grid().indexOf(app);
+        if (k >= 0) {
+            pagina = k / (filasMax() * cols());
+            paginaPos = pagina;
+        }
+    }
+
+    private void pasarPagina(int d) {
+        int p = Math.max(0, Math.min(paginas() - 1, pagina + d));
+        if (p != pagina) {
+            pagina = p;
+            ClientHooks.tap();
+        }
+    }
 
     private int cols() {
         return 4;
@@ -321,32 +413,24 @@ public class PhoneScreen extends BaseScreen {
         return Math.max(20, Math.min(28, dw() / 4 - 8));
     }
 
-    private int dockIndex(int app) {
-        for (int k = 0; k < DOCK.length; k++) {
-            if (DOCK[k] == app) {
-                return k;
-            }
-        }
-        return -1;
-    }
-
-    /** x, y, tamaño del icono de la app i en el inicio. */
+    /** x, y, tamaño del icono de la app i en el inicio (si no está instalada, el centro de la pantalla). */
     int[] iconRect(int i) {
         int is = iconSize(), cols = cols();
         int cell = dw() / cols;
-        int d = dockIndex(i);
+        java.util.List<Integer> dk = dock();
+        int d = dk.indexOf(i);
         if (d >= 0) {
-            int x = dx0 + d * cell + cell / 2 - is / 2;
+            int x = dx0 + (dw() - dk.size() * cell) / 2 + d * cell + cell / 2 - is / 2;
             return new int[]{x, dockTop() + (dockH() - is) / 2, is};
         }
-        int g = 0;
-        for (int k = 0; k < GRID.length; k++) {
-            if (GRID[k] == i) {
-                g = k;
-            }
+        int g = grid().indexOf(i);
+        if (g < 0) {
+            return new int[]{(dx0 + dx1) / 2 - 6, (dy0 + dy1) / 2 - 6, 12};
         }
+        int por = filasMax() * cols, pg = g / por;
+        g %= por;
         int col = g % cols, row = g / cols;
-        int x = dx0 + col * cell + cell / 2 - is / 2;
+        int x = dx0 + col * cell + cell / 2 - is / 2 + Math.round((pg - paginaPos) * dw());
         int y = gridTop() + row * rowH();
         return new int[]{x, y, is};
     }
@@ -361,14 +445,13 @@ public class PhoneScreen extends BaseScreen {
 
     /** Alto de cada fila de apps: se aprieta un poco si no caben todas arriba del dock (con muchas apps y la pantalla chica). */
     private int rowH() {
-        int rows = (GRID.length + cols() - 1) / cols();
+        int rows = filas();
         int room = dockTop() - 8 - (cy0 + 14);
-        return Math.max(Math.min(iconSize() + 9, (dockTop() - 9 - cy0) / rows), Math.min(iconSize() + 16, room / rows));
+        return Math.max(Math.min(iconSize() + 9, (dockTop() - 13 - cy0) / rows), Math.min(iconSize() + 16, room / rows));
     }
 
     private int gridTop() {
-        int rows = (GRID.length + cols() - 1) / cols();
-        return dockTop() - 8 - rows * rowH();
+        return dockTop() - (paginas() > 1 ? 12 : 8) - filas() * rowH();
     }
 
     /**
@@ -485,7 +568,8 @@ public class PhoneScreen extends BaseScreen {
     }
 
     private int badge(int i) {
-        return i == 0 ? ClientHooks.badgeInsta : i == 3 ? ClientHooks.badgeCalls : i == 11 ? Chats.badge : i == D.APP_XCRAFT ? ClientHooks.badgeXcraft : 0;
+        return i == 0 ? ClientHooks.badgeInsta : i == 3 ? ClientHooks.badgeCalls : i == 11 ? Chats.badge : i == D.APP_XCRAFT ? ClientHooks.badgeXcraft
+                : i == Apps.STORE && !Apps.tiendaVista ? 1 : 0;
     }
 
     private void drawHome(G g, int mx, int my, boolean interactive) {
@@ -511,8 +595,21 @@ public class PhoneScreen extends BaseScreen {
         int dt = dockTop();
         D.rr(g, dx0 + 4, dt, dx1 - 4, dt + dockH(), 13, 0x5CFFFFFF);
         long t = System.currentTimeMillis();
-        for (int i = 0; i < apps.length; i++) {
+        int pgs = paginas();
+        pagina = Math.max(0, Math.min(pgs - 1, pagina));
+        paginaPos += (pagina - paginaPos) * 0.3F;
+        if (Math.abs(pagina - paginaPos) < 0.004F) {
+            paginaPos = pagina;
+        }
+        for (int i = 0; pgs > 1 && i < pgs; i++) {
+            D.circle(g, cx + (i - (pgs - 1) / 2F) * 7, dt - 5, 1.6F, i == pagina ? 0xFFFFFFFF : 0x70FFFFFF);
+        }
+        g.scissor(dx0, dy0, dx1, dy1);
+        for (int i : Apps.instaladas()) {
             int[] r = iconRect(i);
+            if (r[0] > dx1 || r[0] + r[2] < dx0) {
+                continue;
+            }
             boolean hov = interactive && in(mx, my, r[0], r[1], r[0] + r[2], r[1] + r[2]);
             if (animApp == apps[i] && animOpening) {
                 continue; // está saliendo de aquí
@@ -535,12 +632,22 @@ public class PhoneScreen extends BaseScreen {
                 D.rr(g, bx, r[1] - 3, bx + bw, r[1] + 6, 4.5F, 0xFFFF3B30);
                 D.fit(g, font, b, bx + bw / 2, r[1] - 1.4F, 0.8F, 0.8F, 20, 0xFFFFFFFF, false, true);
             }
-            if (dockIndex(i) < 0) {
+            boolean nueva = Apps.nueva(i);
+            if (dock().contains(i)) {
+                if (nueva) {
+                    D.circle(g, r[0] + r[2] / 2F, r[1] + r[2] + 3, 1.3F, 0xFF3EA0FF);
+                }
+            } else {
                 // el nombre entero si cabe (se achica un poco en celulares chicos antes de cortarlo)
                 String label = Component.translatable("celular.app." + apps[i].key).getString();
                 D.fit(g, font, label, r[0] + r[2] / 2F, r[1] + r[2] + 2.5F, 0.6F, 0.45F, dw() / cols() + 1, 0xFFFFFFFF, true, true);
+                if (nueva) {
+                    float lw = Math.min(dw() / cols() + 1, font.width(label) * 0.6F);
+                    D.circle(g, r[0] + r[2] / 2F - lw / 2 - 2.6F, r[1] + r[2] + 4.8F, 1.3F, 0xFF3EA0FF);      // recién bajada
+                }
             }
         }
+        g.noScissor();
     }
 
     /** Widget del inicio: la canción que suena (con botones) o el clima y la hora de Minecraft. */
@@ -703,11 +810,27 @@ public class PhoneScreen extends BaseScreen {
             }
             open = Math.min(open, 1F - c * c);
         }
+        Apps.frame();
+        // al caminar, el celular se hace a un lado y el fondo se aclara para ver el camino
+        if (Caminar.caminando()) {
+            aUnLado = true;
+        }
+        float d0 = desvio;
+        desvio = Anim.ease(this, aUnLado ? 1F : 0F, 9F);
+        if (desvio != d0) {
+            int xx = dx0;
+            medidas();
+            if (box != null) {
+                box.setX(box.getX() + dx0 - xx);
+            }
+        }
         int slide = Math.round((1 - open) * (height - py + 10));
-        g.fillGradient(0, 0, width, height, D.alpha(0x70000000, open), D.alpha(0xA0000000, open));
+        float osc = open * (1 - 0.9F * desvio);
+        g.fillGradient(0, 0, width, height, D.alpha(0x70000000, osc), D.alpha(0xA0000000, osc));
         g.push();
         g.translate(0, slide, 0);
-        boolean interactive = slide == 0 && animApp == null;
+        boolean hoja = hojita();
+        boolean interactive = slide == 0 && animApp == null && !hoja;
         int mxx = interactive ? mx : -999, myy = interactive ? my : -999;
         drawBody(g);
         // pantalla
@@ -742,8 +865,31 @@ public class PhoneScreen extends BaseScreen {
         g.pop();
         if (app != null && animApp == null && slide == 0) {
             drawBox(g);
+            if (hoja) {
+                if (hojitaAt == 0) {
+                    hojitaAt = now;
+                }
+                g.push();
+                g.translate(0, 0, 140);
+                g.scissor(dx0, dy0, dx1, dy1);
+                ((AppcraftApp) apps[Apps.STORE]).hojita(g, Apps.info(app.icon), D.easeOut((now - hojitaAt) / 300F), mx, my);
+                g.noScissor();
+                drawCorners(g);
+                g.pop();
+            }
         }
+        Peligro.draw(g, width, height);
     }
+
+    /** ¿Toca enseñar la hojita de "cómo se usa" de esta app? (solo la primera vez que se abre) */
+    private boolean hojita() {
+        if (app == null || animApp != null || locked || app.icon == D.APP_CALC || app.icon == D.APP_PATREON || Apps.basica(app.icon)) {
+            return false;
+        }
+        return !Apps.vista(app.icon);
+    }
+
+    private long hojitaAt;
 
     private void drawAppAnim(G g, long now, int mx, int my, float pt) {
         float t = (now - animAt) / (animOpening ? 260F : 200F);
@@ -904,7 +1050,15 @@ public class PhoneScreen extends BaseScreen {
         if (busy()) {
             return true;
         }
+        if (hojita()) {
+            if (System.currentTimeMillis() - hojitaAt > 350) {
+                ClientHooks.tap();
+                Apps.marcarVista(app.icon);
+            }
+            return true;
+        }
         if (box != null && box.isMouseOver(x, y)) {
+            Caminar.soltar();
             return superClick(x, y, b);
         }
         if (box != null) {
@@ -931,9 +1085,14 @@ public class PhoneScreen extends BaseScreen {
             }
             return true;
         }
-        for (int i = 0; i < apps.length; i++) {
+        for (int i : Apps.instaladas()) {
             int[] r = iconRect(i);
             if (in(x, y, r[0], r[1], r[0] + r[2], r[1] + r[2])) {
+                if (b == 1 && i != Apps.STORE) {
+                    ClientHooks.tap();
+                    ficha(apps[i].key);         // clic derecho: su ficha (cómo se usa, quitarla)
+                    return true;
+                }
                 openApp(apps[i], r[0], r[1], r[2]);
                 return true;
             }
@@ -967,6 +1126,7 @@ public class PhoneScreen extends BaseScreen {
 
     @Override
     protected boolean onRelease(double x, double y, int b) {
+        arrastre = 0;
         if (app != null && !busy()) {
             app.release(x, y, b);
         }
@@ -981,21 +1141,60 @@ public class PhoneScreen extends BaseScreen {
             }
             return true;
         }
-        if (app != null && !busy()) {
+        // deslizar hacia arriba desde la barrita: al inicio
+        if (app != null && dy < -1.5 && y > dy1 - 16 && in(x, y, (dx0 + dx1) / 2 - 30, dy1 - 40, (dx0 + dx1) / 2 + 30, dy1 + 10) && !busy()) {
+            goHome();
+            return true;
+        }
+        if (app != null && !busy() && !hojita()) {
             return app.drag(x, y, dx, dy);
+        }
+        if (app == null && !busy() && in(x, y, dx0, dy0, dx1, dy1)) {
+            // deslizar a los lados: otra página de apps
+            arrastre += dx;
+            if (Math.abs(arrastre) > 26) {
+                pasarPagina(arrastre < 0 ? 1 : -1);
+                arrastre = 0;
+            }
         }
         return true;
     }
 
+    private double arrastre;
+
+    @Override
+    protected boolean onKeyUp(int key, int scan) {
+        return Caminar.tecla(k -> esTecla(k, key, scan), false);
+    }
+
     @Override
     protected boolean onScroll(double x, double y, double d) {
+        if (app == null && !busy() && !locked) {
+            pasarPagina(d < 0 ? 1 : -1);
+            return true;
+        }
+        if (hojita()) {
+            return true;
+        }
         return app != null && !busy() && app.scroll(x, y, d);
     }
 
     @Override
     protected boolean onKey(int key, int scan, int mods) {
         if (locked && key != 256) {
-            unlock();
+            if (!Caminar.tecla(k -> esTecla(k, key, scan), true)) {
+                unlock();
+            }
+            return true;
+        }
+        if (key == 256 && Peligro.reciente()) { // te están pegando: se guarda de una vez
+            onClose();
+            return true;
+        }
+        if (hojita()) {
+            if (!Caminar.tecla(k -> esTecla(k, key, scan), true) && System.currentTimeMillis() - hojitaAt > 350) {
+                Apps.marcarVista(app.icon);
+            }
             return true;
         }
         if (key == 256) { // escape
@@ -1019,6 +1218,9 @@ public class PhoneScreen extends BaseScreen {
             return superKey(key, scan, mods);
         }
         if (app != null && app.key(key)) {
+            return true;
+        }
+        if (Caminar.tecla(k -> esTecla(k, key, scan), true)) {
             return true;
         }
         if (key == 259 && app != null) { // borrar = atrás

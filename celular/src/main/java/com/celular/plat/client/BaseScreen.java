@@ -115,6 +115,17 @@ public abstract class BaseScreen extends Screen {
     //#endif
     //$$ }
     //$$
+    //$$ @Override
+    //$$ public boolean keyReleased(KeyEvent e) {
+    //$$     lastKey = e;
+    //$$     return onKeyUp(0, 0) || super.keyReleased(e);
+    //$$ }
+    //$$
+    //$$ /** ¿La tecla que se acaba de apretar o soltar es la de esta acción? */
+    //$$ protected boolean esTecla(net.minecraft.client.KeyMapping k, int key, int scan) {
+    //$$     return k.matches(lastKey);
+    //$$ }
+    //$$
     //$$ protected boolean superClick(double x, double y, int b) {
     //$$     return super.mouseClicked(lastMouse, false);
     //$$ }
@@ -166,6 +177,16 @@ public abstract class BaseScreen extends Screen {
         return onKey(key, scan, mods);
     }
 
+    @Override
+    public boolean keyReleased(int key, int scan, int mods) {
+        return onKeyUp(key, scan) || super.keyReleased(key, scan, mods);
+    }
+
+    /** ¿La tecla que se acaba de apretar o soltar es la de esta acción? */
+    protected boolean esTecla(net.minecraft.client.KeyMapping k, int key, int scan) {
+        return k.matches(key, scan);
+    }
+
     protected boolean superClick(double x, double y, int b) {
         return super.mouseClicked(x, y, b);
     }
@@ -209,6 +230,10 @@ public abstract class BaseScreen extends Screen {
 
     protected boolean onKey(int key, int scan, int mods) {
         return superKey(key, scan, mods);
+    }
+
+    protected boolean onKeyUp(int key, int scan) {
+        return false;
     }
 
     protected boolean onScroll(double x, double y, double delta) {

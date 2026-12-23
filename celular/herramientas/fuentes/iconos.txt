@@ -9,3 +9,6 @@ chat-circle-fill map-trifold-fill note-fill flashlight-fill wallet-fill timer-fi
 magnifying-glass-bold microphone-stage-fill footprints-fill hammer-fill sword-fill flame-fill trophy-fill chart-bar-fill
 target-bold waveform-bold desktop-fill screencast-fill arrow-fat-up-fill medal-fill calendar-blank-fill bird-fill
 check-bold palette-fill magic-wand-fill lightning-fill
+paint-bucket-fill
+arrow-counter-clockwise-bold
+storefront-fill

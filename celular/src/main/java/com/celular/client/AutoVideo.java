@@ -131,6 +131,8 @@ final class AutoVideo {
             AutoTest.cmd("tp @a 0.5 -60 6.5 180 0");
             ClientHooks.select(mc.player.getInventory(), 0);
             Prefs.load();
+            Apps.todas();
+            PhoneScreen.recuerda = false;
         });
         at(3, "otro jugador", () -> {
             AutoTest.ui(true);

@@ -532,6 +532,31 @@ def icon_mobdex():
     return finish(big)
 
 
+def icon_svg(cuerpo, defs=""):
+    """Icono dibujado en SVG de 100 × 100."""
+    return finish(fundas.svg(cuerpo, 100, 100, defs, S * SS, S * SS))
+
+
+def icon_appcraft():
+    """Appcraft: una bolsa con cuatro bloques de colores y una flechita de bajar."""
+    b = '<rect width="100" height="100" fill="url(#a)"/><path d="M36 36V31a14 14 0 0 1 28 0v5" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>'
+    b += '<path d="M22 36H78L74 80a6 6 0 0 1 -6 5H32a6 6 0 0 1 -6 -5Z" fill="#fff"/>'
+    for (x, y, c) in ((36, 45, "#ff6b5e"), (52, 45, "#ffb52e"), (36, 61, "#3fae72")):
+        b += f'<rect x="{x}" y="{y}" width="13" height="13" rx="3.5" fill="{c}"/>'
+    b += '<path d="M58.500 60V71M53.500 67L58.500 72.500L63.500 67" fill="none" stroke="#2f7ff0" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>'
+    return icon_svg(b, fundas.lin("a", "#4fb0ff", "#2563eb"))
+
+
+def icon_doodle():
+    """Doodle!: un garabato de colores y un lápiz."""
+    b = '<rect width="100" height="100" fill="url(#a)"/>'
+    b += '<path d="M16 66C22 40 34 38 35 54C36 70 48 68 50 54C52 42 62 44 60 58" fill="none" stroke="#3e9be8" stroke-width="8" stroke-linecap="round"/>'
+    b += '<path d="M18 80Q34 74 50 80" fill="none" stroke="#3fae72" stroke-width="7" stroke-linecap="round"/><circle cx="27" cy="26" r="7.500" fill="#ffc233"/>'
+    b += '<g transform="translate(55,68) rotate(42) scale(0.86)"><path d="M-8 -12H8V-50a6 6 0 0 0 -6 -6H-2a6 6 0 0 0 -6 6Z" fill="#ff6b5e"/><path d="M-8 -12H0V-56H-2a6 6 0 0 0 -6 6Z" fill="#ff8a7d"/>'
+    b += '<rect x="-8" y="-49" width="16" height="6" fill="#ffe3b8"/><path d="M-8 -12H8L0 4Z" fill="#ffd9a8"/><path d="M-3 -2H3L0 4Z" fill="#2b2420"/></g>'
+    return icon_svg(b, fundas.lin("a", "#fffaf0", "#ffe6bd"))
+
+
 def icon_xcraft():
     """Xcraft: fondo negro y una X hecha de cuadritos (bloques), no la X real."""
     big = app_base([(0, hexc("#1a1a1a")), (1, hexc("#000000"))], 135)
@@ -1751,7 +1776,7 @@ def main():
     linterna_hud()
     linterna_mundo()
     apps = [icon_insta(), icon_camera(), icon_gallery(), icon_phone(), icon_patreon(), icon_settings(), icon_music(), icon_weather(),
-            icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet(), icon_activity(), icon_shop(), icon_pet(), icon_boom(), icon_sleep(), icon_mobdex(), icon_xcraft(), icon_fundas()]
+            icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet(), icon_activity(), icon_shop(), icon_pet(), icon_boom(), icon_sleep(), icon_mobdex(), icon_xcraft(), icon_fundas(), icon_appcraft(), icon_doodle()]
     atlas = Image.new("RGBA", (OUT * 8, OUT * ((len(apps) + 7) // 8)), (255, 255, 255, 0))
     for i, a in enumerate(apps):
         atlas.paste(a, ((i % 8) * OUT, (i // 8) * OUT))

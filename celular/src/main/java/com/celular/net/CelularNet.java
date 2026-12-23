@@ -103,6 +103,17 @@ public final class CelularNet {
         Net.register(id++, MobdexNet.Pide.class, MobdexNet.Pide::write, MobdexNet.Pide::read, (m, p) -> com.celular.mobdex.Mobdex.handle(m, p));
         Net.register(id++, MobdexNet.Datos.class, MobdexNet.Datos::write, MobdexNet.Datos::read,
                 (m, p) -> Net.onClient(() -> com.celular.client.ClientHooks.mobdex(m)));
+        // ---- Doodle! (adivina el dibujo): los trazos van en los dos sentidos
+        Net.register(id++, DoodleNet.Pide.class, DoodleNet.Pide::write, DoodleNet.Pide::read, (m, p) -> com.celular.dibujo.Salas.handle(m, p));
+        Net.register(id++, DoodleNet.Datos.class, DoodleNet.Datos::write, DoodleNet.Datos::read,
+                (m, p) -> Net.onClient(() -> com.celular.client.Doodle.received(m)));
+        Net.register(id++, DoodleNet.Trazos.class, DoodleNet.Trazos::write, DoodleNet.Trazos::read, (m, p) -> {
+            if (p != null) {
+                com.celular.dibujo.Salas.trazos(m, p);
+            } else {
+                Net.onClient(() -> com.celular.client.Doodle.trazos(m));
+            }
+        });
         Net.done();
     }
 
@@ -509,7 +520,7 @@ public final class CelularNet {
     /** Una notificación en el celular. */
     public static final class Notify {
         public static final int LIKE = 0, NEW_POST = 1, MISSED_CALL = 2, POSTED = 3, ERROR = 4, JAM_INVITE = 5, WALLET = 6, WALLET_SENT = 7,
-                WALLET_IN = 8, DJ = 9, SPEAKER_PAIR = 10, TAKE_OUT = 11, SHOP = 12, PET = 13, BOOM = 14, MOBDEX = 15, XCRAFT = 16;
+                WALLET_IN = 8, DJ = 9, SPEAKER_PAIR = 10, TAKE_OUT = 11, SHOP = 12, PET = 13, BOOM = 14, MOBDEX = 15, XCRAFT = 16, DOODLE = 17;
         public final int type;
         public final String who;
         /** Texto extra (o una clave de traducción en ERROR). */

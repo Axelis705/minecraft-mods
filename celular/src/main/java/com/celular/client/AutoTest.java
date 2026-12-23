@@ -486,6 +486,213 @@ public final class AutoTest {
         });
     }
 
+    private static PhoneScreen cel() {
+        return (PhoneScreen) ClientHooks.screen();
+    }
+
+    private static AppcraftApp tienda() {
+        return (AppcraftApp) cel().apps[Apps.STORE];
+    }
+
+    private static double[] desde;
+
+    /** La tienda de apps, caminar con el celular, el aviso de daño, seguir donde te quedaste y Doodle!. */
+    private static void novedades(Minecraft mc) {
+        add("celular nuevo", 500, () -> {
+            close();
+            Prefs.lockScreen = false;
+            Prefs.wallpaper = D.WALL_CALIDO;
+            Apps.deFabrica();
+            check(Apps.instaladas().size() == Apps.DE_FABRICA.length, "apps_de_fabrica " + Apps.instaladas());
+        });
+        photo("a_inicio_nuevo", 1800, () -> ClientHooks.open(new PhoneScreen(0, "home")));
+        photo("a_tienda", 1800, () -> ClientHooks.open(new PhoneScreen(0, "store")));
+        photo("a_tienda_abajo", 1200, () -> tienda().prueba(0, 150));
+        photo("a_tienda_ficha", 1200, () -> tienda().abrir("doodle"));
+        photo("a_tienda_ficha_abajo", 1200, () -> tienda().bajaFicha(400));
+        photo("a_tienda_bajando", 750, () -> {
+            tienda().prueba(0, 60);
+            Apps.bajar(24);
+            Apps.bajar(17);
+        });
+        add("descargas", 1500, () -> { });
+        add("descargadas", 200, () -> check(Apps.instalada(24) && Apps.instalada(17) && Apps.nueva(24) && Apps.avance(24) < 0, "apps_bajar"));
+        photo("a_tienda_mias", 1200, () -> tienda().prueba(1, 0));
+        photo("a_inicio_punto", 1800, () -> ClientHooks.open(new PhoneScreen(0, "home")));
+        photo("a_hojita", 1600, () -> cel().openApp("doodle"));
+        add("hojita", 200, () -> {
+            check(!Apps.vista(24) && !Apps.nueva(24), "apps_hojita");
+            Apps.quitar(17);
+            check(!Apps.instalada(17), "apps_quitar");
+            Apps.quitar(5);
+            check(Apps.instalada(5), "apps_basica_no_se_quita");
+            check(cel().switchTo("pet") == null, "apps_sin_instalar_va_a_la_tienda");
+        });
+        photo("a_sin_instalar", 1200, () -> { });
+        add("todas las apps", 300, () -> {
+            close();
+            Apps.todas();
+        });
+        photo("a_inicio_todas", 1800, () -> ClientHooks.open(new PhoneScreen(0, "home")));
+        photo("a_inicio_pagina2", 1000, () -> cel().onScroll(0, 0, -1));
+        // caminar con el celular abierto
+        photo("a_caminando", 1300, () -> {
+            desde = new double[]{mc.player.getX(), mc.player.getZ()};
+            Caminar.tecla(k -> k == mc.options.keyUp, true);
+        });
+        add("caminar", 600, () -> {
+            double d = Math.hypot(mc.player.getX() - desde[0], mc.player.getZ() - desde[1]);
+            Caminar.tecla(k -> k == mc.options.keyUp, false);
+            check(d > 1.5 && ClientHooks.screen() instanceof PhoneScreen, "caminar_con_celular " + d);
+            desde = new double[]{mc.player.getX(), mc.player.getZ()};
+        });
+        add("parar", 900, () -> desde = new double[]{mc.player.getX(), mc.player.getZ()});
+        add("parado", 200, () -> {
+            double d = Math.hypot(mc.player.getX() - desde[0], mc.player.getZ() - desde[1]);
+            check(d < 0.2, "caminar_se_detiene " + d);
+            cmd("tp @a 0.5 -60 6.5 180 0");
+        });
+        photo("a_peligro", 450, Peligro::prueba);
+        add("en notas", 900, () -> ClientHooks.open(new PhoneScreen(0, "notes")));
+        add("guardarlo", 500, () -> {
+            close();
+            PhoneScreen.recuerda = true;
+            Prefs.lockScreen = true;
+        });
+        add("sacarlo otra vez", 900, () -> ClientHooks.openPhone(0));
+        add("sigue donde estaba", 300, () -> {
+            check(cel().app != null && cel().app.key.equals("notes"), "sigue_donde_estaba " + (cel().app == null ? "inicio" : cel().app.key));
+            PhoneScreen.recuerda = false;
+            Prefs.lockScreen = false;
+        });
+
+        // ---- Doodle!: la app, solo contra el robot, la sala, dibujar, adivinar, el podio y el dibujo libre
+        add("texturas de Doodle", 200, () -> {
+            for (int i = 0; i < com.celular.dibujo.Palabras.total(); i++) {
+                String t = com.celular.dibujo.Palabras.textura(i), n = Doodle.nombre(i);
+                if (n.equals(com.celular.dibujo.Palabras.clave(i))) {
+                    fails++;
+                    log("FALLO doodle_palabra_sin_nombre " + n);
+                }
+                if (t != null && mc.getResourceManager().getResource(com.celular.plat.Ids.rl("minecraft", "textures/" + t + ".png")).isEmpty()) {
+                    fails++;
+                    log("FALLO doodle_textura " + t);
+                }
+            }
+        });
+        photo("b_doodle_app", 1800, () -> ClientHooks.open(new PhoneScreen(0, "doodle")));
+        add("doodle solo", 9000, () -> {
+            Doodle.send(com.celular.net.DoodleNet.Pide.CREATE, 1, "");
+            ClientHooks.open(new DoodleScreen(false));
+        });
+        photo("b_doodle_robot_poco", 12000, () -> check(Doodle.fase() == 2 && Doodle.palabra() >= 0, "doodle_solo_empieza"));
+        photo("b_doodle_robot", 300, () -> { });
+        photo("b_doodle_atino", 600, () -> {
+            DoodleScreen d = (DoodleScreen) ClientHooks.screen();
+            d.escribir(Doodle.nombre(Doodle.palabra()).toUpperCase(Locale.ROOT));
+        });
+        add("doodle puntos", 300, () -> check(Tiendas.bool(Doodle.sala, "guessed", false)
+                && Tiendas.num(Tiendas.arr(Doodle.sala, "players").get(0).getAsJsonObject(), "score", 0) > 100, "doodle_adivinar"));
+        add("doodle sala", 1500, () -> {
+            Doodle.send(com.celular.net.DoodleNet.Pide.LEAVE);
+            Doodle.send(com.celular.net.DoodleNet.Pide.CREATE, 0, "");
+        });
+        photo("b_doodle_sala_uno", 300, () -> check(Doodle.sala != null && Doodle.fase() == 0 && Tiendas.bool(Doodle.sala, "host", false), "doodle_crear_sala"));
+        add("doodle salir", 1000, () -> Doodle.send(com.celular.net.DoodleNet.Pide.LEAVE));
+        add("doodle fuera", 200, () -> check(Doodle.sala == null, "doodle_salir"));
+        // con amigos (la lógica se prueba en el servidor; aquí se le da al celular lo que mandaría)
+        photo("b_doodle_sala", 900, () -> doodleCon(0, true, false));
+        photo("b_doodle_elegir", 900, () -> doodleCon(1, true, false));
+        photo("b_doodle_dibujar", 900, () -> {
+            doodleCon(2, true, false);
+            creeper((DoodleScreen) ClientHooks.screen());
+        });
+        photo("b_doodle_adivinar", 900, () -> doodleCon(2, false, false));
+        photo("b_doodle_casi", 500, () -> ((DoodleScreen) ClientHooks.screen()).escribir("creeqqr"));
+        photo("b_doodle_muestra", 900, () -> doodleCon(3, false, true));
+        photo("b_doodle_podio", 1100, () -> doodleCon(4, false, false));
+        photo("b_doodle_libre", 1500, () -> {
+            Doodle.reset();
+            ClientHooks.open(new DoodleScreen(true));
+            Doodle.LIBRE.vaciar();
+            casita((DoodleScreen) ClientHooks.screen());
+        });
+        photo("b_doodle_libre_guardado", 500, () -> ((DoodleScreen) ClientHooks.screen()).pruebaGuardar());
+        photo("b_doodle_en_galeria", 2000, () -> {
+            ClientHooks.open(new PhoneScreen(0, "gallery"));
+            ((GalleryApp) cel().apps[2]).pruebaAbrir();
+        });
+        add("cerrar doodle", 500, () -> {
+            close();
+            Prefs.lockScreen = true;
+        });
+    }
+
+    /** Una sala de Doodle! con amigos inventados, como la mandaría el servidor. */
+    private static void doodleCon(int fase, boolean mio, boolean ya) {
+        int w = 0;
+        while (!com.celular.dibujo.Palabras.clave(w).equals("entity.minecraft.creeper")) {
+            w++;
+        }
+        String[] n = {Minecraft.getInstance().player.getScoreboardName(), "Odette", "Alex", "Steve", "Luna"};
+        int[] pts = {340, 415, 180, 260, 95};
+        StringBuilder ps = new StringBuilder();
+        for (int i = 0; i < n.length; i++) {
+            boolean dib = fase > 0 && fase < 4 && (mio ? i == 0 : i == 1);
+            ps.append(i == 0 ? "" : ",").append(String.format(Locale.ROOT, "{\"name\":\"%s\",\"id\":\"%s\",\"score\":%d,\"last\":%d,\"ok\":%b,\"draws\":%b,\"wins\":%d,\"me\":%b}",
+                    n[i], i == 0 ? Minecraft.getInstance().player.getUUID() : new UUID(9, i), fase == 0 ? 0 : pts[i], fase == 3 && i != 0 ? 60 + i * 30 : 0,
+                    fase == 2 && i == 2 || ya && i == 0, dib, i == 1 ? 1 : 0, i == 0));
+        }
+        String chat = fase == 0 ? "\"join|Odette\",\"join|Alex\",\"join|Steve\",\"join|Luna\"" : "\"draws|" + n[mio ? 0 : 1] + "\",\"msg|Steve|cactus?\",\"msg|Luna|slime\",\"ok|Alex|212\"";
+        String js = "{\"id\":99,\"name\":\"Odette\",\"host\":true,\"solo\":false,\"phase\":" + fase + ",\"round\":1,\"rounds\":2,\"left\":52000,\"total\":80000,\"mine\":"
+                + (mio && fase > 0) + ",\"seed\":5,\"guessed\":" + ya + (fase == 2 || fase == 3 ? ",\"w\":" + (w * 7 + 5) : "")
+                + (fase == 1 ? ",\"options\":[" + w + "," + (w + 3) + "," + (w + 9) + "]" : "") + ",\"players\":[" + ps + "],\"chat\":[" + chat + "],\"chatN\":4}";
+        Doodle.received(new com.celular.net.DoodleNet.Datos(js));
+        if (!(ClientHooks.screen() instanceof DoodleScreen)) {
+            ClientHooks.open(new DoodleScreen(false));
+        }
+    }
+
+    private static void creeper(DoodleScreen d) {
+        Doodle.LIENZO.vaciar();
+        d.prueba(6, 1);
+        d.linea(150, 50, 332, 47, 336, 236, 147, 239, 150, 50);
+        d.rellena(240, 140);
+        d.prueba(0, 1);
+        for (int[] q : new int[][]{{182, 92, 218, 128}, {262, 92, 298, 128}, {219, 129, 261, 188}, {200, 158, 219, 208}, {261, 158, 280, 208}}) {
+            d.linea(q[0], q[1], q[2], q[1], q[2], q[3], q[0], q[3], q[0], q[1]);
+            d.rellena((q[0] + q[2]) / 2, (q[1] + q[3]) / 2);
+        }
+        d.prueba(7, 2);
+        d.linea(40, 268, 120, 262, 240, 270, 360, 262, 440, 268);
+    }
+
+    private static void casita(DoodleScreen d) {
+        d.prueba(9, 1);
+        d.rellena(5, 5);
+        d.prueba(7, 1);
+        d.linea(-10, 232, 120, 222, 260, 230, 490, 218);
+        d.rellena(240, 290);
+        d.prueba(12, 1);
+        d.linea(150, 232, 150, 130, 300, 130, 300, 232, 150, 232);
+        d.prueba(13, 1);
+        d.rellena(220, 180);
+        d.prueba(3, 1);
+        d.linea(132, 132, 225, 62, 318, 132, 132, 132);
+        d.rellena(225, 105);
+        d.prueba(12, 1);
+        d.linea(205, 232, 205, 180, 240, 180, 240, 232);
+        d.rellena(222, 210);
+        d.prueba(5, 3);
+        d.linea(410, 60, 411, 61);
+        d.prueba(5, 1);
+        d.linea(410, 22, 410, 32);
+        d.linea(372, 60, 382, 60);
+        d.linea(438, 60, 450, 60);
+        d.linea(410, 88, 410, 100);
+        d.prueba(4, 1);
+    }
+
     private static void build() {
         Minecraft mc = Minecraft.getInstance();
         add("reglas", 600, () -> {
@@ -518,12 +725,15 @@ public final class AutoTest {
             cmd("tp @a 0.5 -60 6.5 180 0");
             ClientHooks.select(mc.player.getInventory(), 0);
             Prefs.load();
+            Apps.todas();
+            PhoneScreen.recuerda = false;
             Prefs.lockScreen = true;
             ui(false);
         });
 
         // ---- el diseño: fundas, cámara con filtros, claro y oscuro (con -Dcelular.autotest.solo=true, esto y una foto de cada app)
         diseno(mc);
+        novedades(mc);
         // ---- el celular abierto: bloqueo, inicio y cada app (pantalla de 240 de alto: la más chica que da el juego)
         photo("1_bloqueo", 1800, () -> ClientHooks.openPhone(0));
         photo("1_inicio", 1800, () -> {

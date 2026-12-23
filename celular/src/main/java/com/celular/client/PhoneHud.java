@@ -78,8 +78,8 @@ public final class PhoneHud {
 
     private static boolean add(int app, String titleKey, Component text) {
         Prefs.load();
-        if (!Prefs.notifications || !ClientHooks.hasPhone()) {
-            return false;
+        if (!Prefs.notifications || !ClientHooks.hasPhone() || !Apps.instalada(app)) {
+            return false;                       // de una app que no tiene bajada, ni se le avisa
         }
         TOASTS.add(new Toast(app, titleKey, text));
         while (TOASTS.size() > 3) {

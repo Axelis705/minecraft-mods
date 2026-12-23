@@ -139,6 +139,8 @@ final class AutoTestMulti {
             cmd("item replace entity @s hotbar.0 with celular:phone" + (a ? "_pink" : ""));
             ClientHooks.select(mc.player.getInventory(), 0);
             Prefs.load();
+            Apps.todas();
+            PhoneScreen.recuerda = false;
             Prefs.lockScreen = false;
             mc.options.hideGui = !a;       // B solo mira y toma fotos: sin mano ni barra
             if (a) {

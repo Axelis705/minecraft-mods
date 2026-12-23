@@ -16,6 +16,10 @@ on:
       mod:
         description: 'Qué mod probar: celular o casino (sala recreativa)'
         default: 'celular'
+      idioma:
+        description: 'idioma del juego (es_mx, en_us...); vacío = inglés, o español si solo=true'
+        required: false
+        default: ''
       solo:
         description: 'true = solo las fotos del diseño del celular (más rápido, en español)'
         default: 'false'
@@ -104,7 +108,8 @@ jobs:
           narrator:0
           maxFps:60
           EOF
-          [ "${{ github.event.inputs.solo }}" = "true" ] && echo 'lang:es_mx' >> $P/run/options.txt || true
+          L='${{ github.event.inputs.idioma }}'; [ -z "$L" ] && [ "${{ github.event.inputs.solo }}" = "true" ] && L=es_mx
+          [ -n "$L" ] && echo "lang:$L" >> $P/run/options.txt || true
           printf 'earlyWindowControl = false\n' > $P/run/config/fml.toml
           if [ "${{ matrix.mc }}" = "1.20.1" ]; then
           cat >> $P/build.gradle <<'EOF'
