@@ -54,7 +54,7 @@ public class PhoneScreen extends BaseScreen {
         Prefs.load();
         apps = new App[]{new InstaApp(this), new CameraApp(this), new GalleryApp(this), new PhoneApp(this), new PatreonApp(this),
                 new SettingsApp(this), new MusicApp(this), new WeatherApp(this), new CompassApp(this), new CalcApp(this), new FlashApp(this),
-                new MessagesApp(this), new NotesApp(this), new MapApp(this), new WalletApp(this), new ActivityApp(this), new ShopApp(this), new PetApp(this), new BoomApp(this), new SleepApp(this), new MobdexApp(this), new XcraftApp(this)};
+                new MessagesApp(this), new NotesApp(this), new MapApp(this), new WalletApp(this), new ActivityApp(this), new ShopApp(this), new PetApp(this), new BoomApp(this), new SleepApp(this), new MobdexApp(this), new XcraftApp(this), new FundasApp(this)};
         Music.init();
     }
 
@@ -133,6 +133,7 @@ public class PhoneScreen extends BaseScreen {
             case "pet" -> com.celular.PhoneUse.PET;
             case "boom" -> com.celular.PhoneUse.GAME;
             case "sleep" -> com.celular.PhoneUse.WEATHER;
+            case "cases" -> com.celular.PhoneUse.SETTINGS;
             case "mobdex" -> com.celular.PhoneUse.GALLERY;
             case "xcraft" -> com.celular.PhoneUse.INSTA;
             default -> com.celular.PhoneUse.HOME;
@@ -142,27 +143,27 @@ public class PhoneScreen extends BaseScreen {
     // ------------------------------------------------------------------ colores del tema
 
     int bg() {
-        return Prefs.dark ? 0xFF000000 : 0xFFFFFFFF;
+        return Prefs.dark ? 0xFF131110 : 0xFFF6F2EC;
     }
 
     int card() {
-        return Prefs.dark ? 0xFF1C1C1E : 0xFFF2F2F7;
+        return Prefs.dark ? 0xFF211F1C : 0xFFFFFFFF;
     }
 
     int fg() {
-        return Prefs.dark ? 0xFFFFFFFF : 0xFF111111;
+        return Prefs.dark ? 0xFFF8F5F1 : 0xFF1D1B19;
     }
 
     int sub() {
-        return Prefs.dark ? 0xFF8E8E93 : 0xFF6E6E73;
+        return Prefs.dark ? 0xFF9F988F : 0xFF857F77;
     }
 
     int line() {
-        return Prefs.dark ? 0xFF262628 : 0xFFDCDCE0;
+        return Prefs.dark ? 0xFF34302C : 0xFFE6E0D8;
     }
 
     int accent() {
-        return 0xFF0A84FF;
+        return 0xFF0A7AFF;
     }
 
     boolean in(double x, double y, double x0, double y0, double x1, double y1) {
@@ -177,14 +178,43 @@ public class PhoneScreen extends BaseScreen {
 
     EditBox box(int x, int y, int w, int h, String hintKey, int max) {
         removeBox();
-        box = new EditBox(Minecraft.getInstance().font, x, y, w, h, Component.translatable(hintKey));
+        box = new EditBox(Letra.get(), x, y, w, h, Component.translatable(hintKey));
         box.setMaxLength(max);
         box.setBordered(false);
         box.setTextColor(fg());
-        addRenderableWidget(box);
+        boxAyuda = hintKey;
+        boxDesde = 0;
+        addWidget(box);           // solo recibe las teclas; el texto lo dibuja drawBox con la letra del celular
         setFocused(box);
         box.setFocused(true);
         return box;
+    }
+
+    private String boxAyuda = "";
+    private int boxDesde;
+
+    /** El texto de la caja con la letra del celular, su cursor y, vacía, la ayuda en gris. */
+    private void drawBox(G g) {
+        if (box == null || box.getX() < -1000) {
+            return;
+        }
+        Font f = Letra.get();
+        int x = box.getX(), y = box.getY(), w = box.getWidth(), cur = box.getCursorPosition();
+        String v = box.getValue();
+        boxDesde = Math.max(0, Math.min(boxDesde, Math.min(cur, v.length())));
+        while (boxDesde < cur && f.width(v.substring(boxDesde, cur)) > w - 2) {
+            boxDesde++;
+        }
+        int col = app instanceof MusicApp ? 0xFFFFFFFF : fg();
+        if (v.isEmpty()) {
+            g.drawString(f, D.cut(f, Component.translatable(boxAyuda).getString(), w), x, y, D.alpha(col, 0.42F), false);
+        } else {
+            g.drawString(f, f.plainSubstrByWidth(v.substring(boxDesde), w), x, y, col, false);
+        }
+        if (box.isFocused() && System.currentTimeMillis() / 530 % 2 == 0) {
+            float cx = x + f.width(v.substring(boxDesde, cur));
+            D.rr(g, cx, y - 1.5F, cx + 0.9F, y + 8.5F, 0.4F, accent());
+        }
     }
 
     String boxValue() {
@@ -274,7 +304,7 @@ public class PhoneScreen extends BaseScreen {
     /** Las apps de abajo (el "dock"): Teléfono, Instacraft, Cámara y Música. Las demás van en la cuadrícula. */
     private static final int[] DOCK = {3, 11, 0, 6};
     /** Orden de la cuadrícula. */
-    private static final int[] GRID = {16, 17, 18, 20, 21, 1, 2, 7, 19, 13, 12, 14, 15, 8, 9, 10, 4, 5};
+    private static final int[] GRID = {16, 17, 18, 20, 21, 22, 1, 2, 7, 19, 13, 12, 14, 15, 8, 9, 10, 4, 5};
 
     private int cols() {
         return 4;
@@ -435,16 +465,14 @@ public class PhoneScreen extends BaseScreen {
             }
         }
         if (!drawn) {
-            int wi = Math.floorMod(Prefs.wallpaper, D.WALL_COUNT);
-            int uw = Math.min(D.WALL_W, Math.round(D.WALL_H * (w / (float) h)));
-            g.blit(D.WALLS, dx0, dy0, w, h, wi * D.WALL_W + (D.WALL_W - uw) / 2F, 0, uw, D.WALL_H, D.WALL_W * D.WALL_COUNT, D.WALL_H);
+            D.wall(g, Math.floorMod(Prefs.wallpaper, D.WALL_COUNT), dx0, dy0, w, h);
             // brillos que suben despacio
             for (int i = 0; i < 9; i++) {
                 double ph = (t / 9000.0 + i * 0.137) % 1.0;
                 int x = dx0 + (int) ((Math.sin(i * 12.9898) * 0.5 + 0.5) * w);
                 int y = dy1 - (int) (ph * h);
                 float a = (float) Math.sin(ph * Math.PI) * 0.35F;
-                g.fill(x, y, x + 1 + i % 2, y + 1 + i % 2, D.alpha(0xFFFFFFFF, a));
+                D.circle(g, x, y, 0.5F + 0.4F * (i % 3), D.alpha(0xFFFFFFFF, a));
             }
         }
     }
@@ -455,7 +483,7 @@ public class PhoneScreen extends BaseScreen {
 
     private void drawHome(G g, int mx, int my, boolean interactive) {
         drawWallpaper(g);
-        Font font = Minecraft.getInstance().font;
+        Font font = Letra.get();
         LocalDateTime now = LocalDateTime.now();
         // reloj grande
         String time = String.format(java.util.Locale.ROOT, "%d:%02d", now.getHour(), now.getMinute());
@@ -474,8 +502,7 @@ public class PhoneScreen extends BaseScreen {
         drawWidget(g, mx, my, interactive);
         // dock con fondo de vidrio
         int dt = dockTop();
-        D.rr(g, dx0 + 4, dt, dx1 - 4, dt + dockH(), 10, 0x55FFFFFF);
-        D.rrLine(g, dx0 + 4, dt, dx1 - 4, dt + dockH(), 10, 0x40FFFFFF);
+        D.rr(g, dx0 + 4, dt, dx1 - 4, dt + dockH(), 13, 0x5CFFFFFF);
         long t = System.currentTimeMillis();
         for (int i = 0; i < apps.length; i++) {
             int[] r = iconRect(i);
@@ -485,26 +512,26 @@ public class PhoneScreen extends BaseScreen {
             }
             int lift = hov ? 1 : 0;
             if (hov) {
-                D.rr(g, r[0] - 2, r[1] - 2 - lift, r[0] + r[2] + 2, r[1] + r[2] + 2 - lift, r[2] / 4 + 2, 0x30FFFFFF);
+                D.rr(g, r[0] - 2, r[1] - 2 - lift, r[0] + r[2] + 2, r[1] + r[2] + 2 - lift, r[2] / 3.4F + 2, 0x30FFFFFF);
             }
-            D.rr(g, r[0] + 1, r[1] + 2, r[0] + r[2] + 1, r[1] + r[2] + 2, r[2] / 4, 0x50000000);
+            D.shadow(g, r[0], r[1] + 1.2F, r[0] + r[2], r[1] + r[2] + 1.2F, r[2] / 3.6F, 2.2F, 0x38000000);
             D.app(g, apps[i].icon, r[0], r[1] - lift, r[2]);
             // la app de música "late" mientras suena
             if (i == 6 && com.celular.music.MusicPlayer.playing) {
                 float p = (float) (0.5 + 0.5 * Math.sin(t / 220.0));
-                D.circle(g, r[0] + r[2] - 1, r[1] + 1, 3, D.mix(0xFFFF2D55, 0xFFFFFFFF, p * 0.4F));
+                D.circle(g, r[0] + r[2] - 1, r[1] + 1, 2.6F, D.mix(0xFFFF2D55, 0xFFFFFFFF, p * 0.4F));
             }
             int bdg = badge(i);
             if (bdg > 0) {
                 String b = bdg > 9 ? "9+" : Integer.toString(bdg);
-                int bw = Math.max(9, font.width(b) + 4);
-                D.rr(g, r[0] + r[2] - bw + 3, r[1] - 3, r[0] + r[2] + 3, r[1] + 6, 4, 0xFFFF3B30);
-                g.drawString(font, b, r[0] + r[2] + 3 - bw / 2 - font.width(b) / 2, r[1] - 2, 0xFFFFFFFF, false);
+                float bw = Math.max(9, font.width(b) * 0.8F + 5), bx = r[0] + r[2] + 3 - bw;
+                D.rr(g, bx, r[1] - 3, bx + bw, r[1] + 6, 4.5F, 0xFFFF3B30);
+                D.fit(g, font, b, bx + bw / 2, r[1] - 1.4F, 0.8F, 0.8F, 20, 0xFFFFFFFF, false, true);
             }
             if (dockIndex(i) < 0) {
                 // el nombre entero si cabe (se achica un poco en celulares chicos antes de cortarlo)
                 String label = Component.translatable("celular.app." + apps[i].key).getString();
-                D.fit(g, font, label, r[0] + r[2] / 2F, r[1] + r[2] + 3, 0.7F, 0.55F, dw() / cols() - 4, 0xFFFFFFFF, true, true);
+                D.fit(g, font, label, r[0] + r[2] / 2F, r[1] + r[2] + 2.5F, 0.68F, 0.5F, dw() / cols() - 1, 0xFFFFFFFF, true, true);
             }
         }
     }
@@ -515,10 +542,9 @@ public class PhoneScreen extends BaseScreen {
         if (w[3] - w[1] < 26) {
             return;
         }
-        Font font = Minecraft.getInstance().font;
+        Font font = Letra.get();
         boolean hov = interactive && in(mx, my, w[0], w[1], w[2], w[3]);
-        D.rr(g, w[0], w[1], w[2], w[3], 9, hov ? 0x70000000 : 0x55000000);
-        D.rrLine(g, w[0], w[1], w[2], w[3], 9, 0x30FFFFFF);
+        D.rr(g, w[0], w[1], w[2], w[3], 11, hov ? 0x5C2A1A14 : 0x482A1A14);
         int h = w[3] - w[1];
         Suena tr = suena();
         if (tr != null) {
@@ -566,7 +592,7 @@ public class PhoneScreen extends BaseScreen {
         g.translate(0, -lift, 120);
         drawWallpaper(g);
         g.fillGradient(dx0, dy0, dx1, dy1, 0x30000000, 0x90000000);
-        Font font = Minecraft.getInstance().font;
+        Font font = Letra.get();
         int cx = (dx0 + dx1) / 2;
         D.icon(g, D.LOCK, cx - 5, cy0 + 2, 10, 0xFFFFFFFF);
         LocalDateTime t = LocalDateTime.now();
@@ -619,7 +645,7 @@ public class PhoneScreen extends BaseScreen {
 
     private int lockCard(G g, Font font, int y, int app, Component text) {
         int x0 = dx0 + 7, x1 = dx1 - 7;
-        D.rr(g, x0, y, x1, y + 20, 8, 0x70000000);
+        D.rr(g, x0, y, x1, y + 20, 8, 0x60281C18);
         D.app(g, app, x0 + 4, y + 3, 14);
         g.push();
         g.translate(x0 + 22, y + 7, 0);
@@ -663,7 +689,7 @@ public class PhoneScreen extends BaseScreen {
     @Override
     protected void draw(G g, int mx, int my, float pt) {
         long now = System.currentTimeMillis();
-        Font font = Minecraft.getInstance().font;
+        Font font = Letra.get();
         float open = D.easeOut((now - openedAt) / 320F);
         if (closingAt != 0) {
             float c = (now - closingAt) / 190F;
@@ -712,7 +738,7 @@ public class PhoneScreen extends BaseScreen {
         }
         g.pop();
         if (app != null && animApp == null && slide == 0) {
-            drawWidgets(g, mx, my, pt);
+            drawBox(g);
         }
     }
 
@@ -731,41 +757,59 @@ public class PhoneScreen extends BaseScreen {
         int x1 = (int) (animIx + animIs + (dx1 - animIx - animIs) * k), y1 = (int) (animIy + animIs + (dy1 - animIy - animIs) * k);
         g.push();
         g.translate(0, 0, 60);          // encima de los nombres de las apps (que tienen sombra y quedan un poquito más adelante)
-        D.rr(g, x0, y0, x1, y1, (int) (animIs / 4 + (8 - animIs / 4) * k), animApp.bg());
+        D.rr(g, x0, y0, x1, y1, animIs / 3.6F + (12 - animIs / 3.6F) * k, animApp.bg());
         int is = (int) (animIs + 10 * k);
         D.app(g, animApp.icon, (x0 + x1) / 2 - is / 2, (y0 + y1) / 2 - is / 2, is);
         g.pop();
     }
 
+    /** Las fundas de Navidad que traen su propio marco alrededor del celular abierto (610 × 1120; el celular mide 490 × 1000). */
     private void drawBody(G g) {
         int[] c = CASE[color];
-        // sombra
-        D.rr(g, px + 3, py + 4, px + pw + 3, py + ph + 4, 16, 0x50000000);
-        // carcasa con brillo en el borde
-        D.rr(g, px - 1, py - 1, px + pw + 1, py + ph + 1, 16, c[1]);
-        D.rr(g, px, py, px + pw, py + ph, 15, c[0]);
+        int[] fu = FundasApp.actual();
+        int f = fu[0];
+        if (f > 0 && f <= com.celular.Fundas.NAVIDAD) {
+            nevar(g);
+        }
+        // sombra suave
+        D.shadow(g, px, py + 5, px + pw, py + ph + 5, 18, 9, 0x78000000);
         // botones de los lados
-        g.fill(px - 2, py + 46, px, py + 60, c[1]);
-        g.fill(px - 2, py + 66, px, py + 86, c[1]);
-        g.fill(px + pw, py + 58, px + pw + 2, py + 82, c[1]);
-        // marco negro de la pantalla
-        D.rr(g, px + 3, py + 3, px + pw - 3, py + ph - 3, 13, 0xFF050505);
+        int bt = f == 0 ? c[1] : D.mix(FundasApp.borde(f, fu[1]), 0xFF000000, 0.15F);
+        float bo = f == 0 ? 1.4F : 3.4F;
+        D.rr(g, px - bo, py + 46, px + 2, py + 60, 1, bt);
+        D.rr(g, px - bo, py + 66, px + 2, py + 86, 1, bt);
+        D.rr(g, px + pw - 2, py + 58, px + pw + bo, py + 82, 1, bt);
+        if (f > com.celular.Fundas.NAVIDAD) {
+            int q = FundasApp.borde(f, fu[1]);
+            D.rr(g, px - 2.6F, py - 2.6F, px + pw + 2.6F, py + ph + 2.6F, 19.5F, D.mix(q, 0xFF000000, 0.16F));
+            D.rr(g, px - 2, py - 2, px + pw + 2, py + ph + 2, 19, q);
+            D.rrLine(g, px - 0.6F, py - 0.6F, px + pw + 0.6F, py + ph + 0.6F, 17.8F, 0.6F,
+                    com.celular.Fundas.propia(f) && f != com.celular.Fundas.PROPIAS ? fu[2] : 0x50FFFFFF);
+        }
+        // aro de metal y marco negro de la pantalla
+        D.rr(g, px, py, px + pw, py + ph, 17, D.mix(c[0], 0xFF000000, 0.25F));
+        D.rr(g, px + 0.4F, py + 0.4F, px + pw - 0.4F, py + ph - 0.4F, 16.6F, c[1]);
+        D.rr(g, px + 1.3F, py + 1.3F, px + pw - 1.3F, py + ph - 1.3F, 15.7F, c[0]);
+        D.rr(g, px + 1.9F, py + 1.9F, px + pw - 1.9F, py + ph - 1.9F, 15.2F, 0xFF050505);
+        if (f > 0 && f <= com.celular.Fundas.NAVIDAD) {
+            float k = pw / 490F;
+            Nitido.imagen(g, com.celular.plat.Ids.mod("textures/gui/fundas/marco_" + com.celular.Fundas.CLAVES[f] + ".png"), 0, 0, 610, 1120,
+                    px - 60 * k, py - 60 * k, 610 * k, 1120 * k, 0, 0xFFFFFFFF);
+        }
+    }
+
+    /** Nieve despacito detrás del celular (con funda de Navidad). */
+    private void nevar(G g) {
+        double t = System.currentTimeMillis() / 1000.0;
+        for (int i = 0; i < 46; i++) {
+            double v = 9 + i * 7 % 13, x = (i * 97.3 + Math.sin(t * 0.5 + i) * 9) % (width + 20) - 10, y = (i * 61.7 + t * v) % (height + 12) - 6;
+            D.circle(g, (float) x, (float) y, 0.7F + i % 3 * 0.45F, D.alpha(0xFFFFFFFF, 0.35F + i % 4 * 0.12F));
+        }
     }
 
     /** Esquinas redondeadas de la pantalla (se pintan del color del marco encima de todo). */
     private void drawCorners(G g) {
-        int r = 10;
-        for (int i = 0; i < r; i++) {
-            double dy = r - i - 0.5;
-            int in = (int) Math.round(r - Math.sqrt(r * r - dy * dy));
-            if (in <= 0) {
-                continue;
-            }
-            g.fill(dx0, dy0 + i, dx0 + in, dy0 + i + 1, 0xFF050505);
-            g.fill(dx1 - in, dy0 + i, dx1, dy0 + i + 1, 0xFF050505);
-            g.fill(dx0, dy1 - i - 1, dx0 + in, dy1 - i, 0xFF050505);
-            g.fill(dx1 - in, dy1 - i - 1, dx1, dy1 - i, 0xFF050505);
-        }
+        D.round(g, dx0, dy0, dx1, dy1, 12.5F, 0xFF050505);
     }
 
     private void drawStatusBar(G g, Font font, long now) {
@@ -824,7 +868,7 @@ public class PhoneScreen extends BaseScreen {
             g.drawString(font, s, 0, 0, 0xFFFF9F0A, false);
             g.pop();
         } else {
-            D.rr(g, cx - 13, dy0 + 2, cx + 13, dy0 + 10, 4, 0xFF000000);
+            D.rr(g, cx - 13, dy0 + 2.5F, cx + 13, dy0 + 10.5F, 4, 0xFF000000);
             if (Flash.on) {
                 D.circle(g, cx + 9, dy0 + 6, 2, 0xFFFFE066);     // puntito: la linterna está encendida
             }

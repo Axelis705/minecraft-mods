@@ -44,6 +44,9 @@ public final class G {
     }
 
     public int drawString(Font f, String s, int x, int y, int color, boolean shadow) {
+        if (f instanceof com.celular.client.Letra l) {
+            return l.dibujar(this, s, x, y, argb(color), shadow);
+        }
         //#if MC >= 26.1
         //$$ raw.text(f, s, x, y, argb(color), shadow);
         //$$ return x + f.width(s);
@@ -57,6 +60,9 @@ public final class G {
     }
 
     public int drawString(Font f, Component s, int x, int y, int color, boolean shadow) {
+        if (f instanceof com.celular.client.Letra l) {
+            return l.dibujar(this, s.getVisualOrderText(), x, y, argb(color), shadow);
+        }
         //#if MC >= 26.1
         //$$ raw.text(f, s, x, y, argb(color), shadow);
         //$$ return x + f.width(s);
@@ -70,6 +76,9 @@ public final class G {
     }
 
     public int drawString(Font f, FormattedCharSequence s, int x, int y, int color, boolean shadow) {
+        if (f instanceof com.celular.client.Letra l) {
+            return l.dibujar(this, s, x, y, argb(color), shadow);
+        }
         //#if MC >= 26.1
         //$$ raw.text(f, s, x, y, argb(color), shadow);
         //$$ return x + f.width(s);
@@ -101,6 +110,8 @@ public final class G {
         //#elif MC >= 1.21.2
         //$$ raw.blit(net.minecraft.client.renderer.RenderType::guiTextured, tex, x, y, u, v, w, h, uw, vh, texW, texH);
         //#else
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();       // si no, las orillas transparentes salen negras
+        com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
         raw.blit(tex, x, y, w, h, u, v, uw, vh, texW, texH);
         //#endif
     }
@@ -112,6 +123,8 @@ public final class G {
         //#elif MC >= 1.21.2
         //$$ raw.blit(net.minecraft.client.renderer.RenderType::guiTextured, tex, x, y, u, v, w, h, uw, vh, texW, texH, argb);
         //#else
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
         raw.setColor(((argb >> 16) & 255) / 255F, ((argb >> 8) & 255) / 255F, (argb & 255) / 255F, ((argb >>> 24) & 255) / 255F);
         raw.blit(tex, x, y, w, h, u, v, uw, vh, texW, texH);
         raw.setColor(1F, 1F, 1F, 1F);
@@ -126,7 +139,13 @@ public final class G {
         //#endif
     }
 
+    /** Los dibujos de Minecraft usan siempre su propia letra. */
+    private static Font mc(Font f) {
+        return f instanceof com.celular.client.Letra ? net.minecraft.client.Minecraft.getInstance().font : f;
+    }
+
     public void renderItemDecorations(Font f, ItemStack st, int x, int y) {
+        f = mc(f);
         //#if MC >= 26.1
         //$$ raw.itemDecorations(f, st, x, y);
         //#else
@@ -135,6 +154,7 @@ public final class G {
     }
 
     public void renderTooltip(Font f, List<Component> lines, int x, int y) {
+        f = mc(f);
         //#if MC >= 26.1
         //$$ raw.setTooltipForNextFrame(f, lines, Optional.empty(), x, y);
         //#else
@@ -166,6 +186,17 @@ public final class G {
         //$$ raw.pose().popMatrix();
         //#else
         raw.pose().popPose();
+        //#endif
+    }
+
+    /** De la transformación de ahora: escala en x, giro (0 si está derecho) y la posición. */
+    public float[] matriz() {
+        //#if MC >= 26.1
+        //$$ org.joml.Matrix3x2f m = raw.pose();
+        //$$ return new float[]{m.m00, m.m01, m.m20, m.m21};
+        //#else
+        org.joml.Matrix4f m = raw.pose().last().pose();
+        return new float[]{m.m00(), m.m01(), m.m30(), m.m31()};
         //#endif
     }
 

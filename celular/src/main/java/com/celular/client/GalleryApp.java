@@ -37,6 +37,11 @@ final class GalleryApp extends App {
         picking = false;
     }
 
+    /** Para la prueba automática: abre la foto más nueva. */
+    void pruebaAbrir() {
+        open = photos.isEmpty() ? null : photos.get(0);
+    }
+
     private int cell() {
         return (s.dw() - 2) / 3;
     }
@@ -113,9 +118,9 @@ final class GalleryApp extends App {
         button(g, s.dx0 + 6, by, s.dx0 + 6 + half, by + 16, Component.translatable("celular.gallery.post"), 0xFFE1306C, mx, my);
         boolean wallOk = System.currentTimeMillis() - wallpaperSetAt < 1500;
         button(g, s.dx1 - 6 - half, by, s.dx1 - 6, by + 16, Component.translatable(wallOk ? "celular.gallery.wallpaper_ok" : "celular.gallery.wallpaper"),
-                wallOk ? 0xFF30A050 : 0xFF3A3A3C, mx, my);
+                wallOk ? 0xFF30A050 : 0xFF3B3733, mx, my);
         button(g, s.dx0 + 6, by + 20, s.dx1 - 6, by + 36, Component.translatable(confirmDelete ? "celular.gallery.delete_sure" : "celular.gallery.delete")
-                .withStyle(confirmDelete ? ChatFormatting.BOLD : ChatFormatting.RESET), confirmDelete ? 0xFFD03030 : 0xFF2C2C2E, mx, my);
+                .withStyle(confirmDelete ? ChatFormatting.BOLD : ChatFormatting.RESET), confirmDelete ? 0xFFD03030 : 0xFF2D2A27, mx, my);
     }
 
     private static String pretty(String n) {

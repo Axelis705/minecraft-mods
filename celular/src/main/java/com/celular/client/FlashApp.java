@@ -32,7 +32,7 @@ final class FlashApp extends App {
     }
 
     private int centerY() {
-        return (s.cy0 + s.cy1) / 2 - 16;
+        return (s.cy0 + s.cy1) / 2 - 30;
     }
 
     @Override
@@ -50,17 +50,16 @@ final class FlashApp extends App {
             }
         }
         boolean h = s.in(mx, my, cx - r, cy - r, cx + r, cy + r);
-        int offCol = h ? 0xFF3A3A3C : 0xFF2C2C2E;
+        int offCol = h ? 0xFF3B3733 : 0xFF2D2A27;
         int press = Math.round((1 - Math.min(1F, (System.currentTimeMillis() - pressedAt) / 160F)) * 2);
         D.circle(g, cx, cy, r - press, D.mix(offCol, 0xFFFFFFFF, lit));
         int is = r;
-        D.icon(g, D.FLASH, cx - is / 2, cy - is / 2, is, D.mix(0xFFFFFFFF, 0xFF1C1C1E, lit));
+        D.icon(g, D.FLASH, cx - is / 2, cy - is / 2, is, D.mix(0xFFFFFFFF, 0xFF1F1D1B, lit));
         int y = cy + r + 10;
         centered(g, Component.translatable(on ? "celular.flash.on" : "celular.flash.off").withStyle(ChatFormatting.BOLD), y,
-                on ? 0xFFFFE066 : 0xFFE5E5EA);
+                on ? 0xFFFFE066 : 0xFFEAE5DF);
         y += 16;
         boolean hand = Flash.inHand(Minecraft.getInstance());
-        centered(g, Component.translatable(hand ? "celular.flash.hint" : "celular.flash.need_hand"), y, hand ? 0xFF8E8E93 : 0xFFFF9F0A);
         // abajo, chiquito: la tecla para prenderla sin abrir el celular (o cómo ponerle una)
         Component tip = PhoneHud.FLASHLIGHT.isUnbound() ? Component.translatable("celular.flash.key_tip")
                 : Component.translatable("celular.flash.key", PhoneHud.FLASHLIGHT.getTranslatedKeyMessage());
@@ -68,11 +67,12 @@ final class FlashApp extends App {
         float sc = 0.6F;
         java.util.List<net.minecraft.util.FormattedCharSequence> lines = f.split(tip, (int) ((s.dw() - 16) / sc));
         int ty = s.cy1 - 11 - Math.round(lines.size() * 9 * sc);
+        centered(g, Component.translatable(hand ? "celular.flash.hint" : "celular.flash.need_hand"), y, hand ? 0xFF9A948C : 0xFFFF9F0A, ty - 6);
         for (net.minecraft.util.FormattedCharSequence l : lines) {
             g.push();
             g.translate(cx - f.width(l) * sc / 2F, ty, 0);
             g.scale(sc, sc, 1F);
-            g.drawString(f, l, 0, 0, 0xFF636366, false);
+            g.drawString(f, l, 0, 0, 0xFF6E6862, false);
             g.pop();
             ty += Math.round(9 * sc);
         }

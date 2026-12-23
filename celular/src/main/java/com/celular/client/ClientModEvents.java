@@ -36,6 +36,16 @@ public final class ClientModEvents {
         e.registerEntityRenderer(com.celular.CelularReg.HAZ.get(), HazRenderer::new);
     }
 
+    //#if MC < 1.21.4
+    /** Los colores de las fundas personalizadas (desde 1.21.4 van en la definición del ítem). */
+    @SubscribeEvent
+    public static void onColors(net.minecraftforge.client.event.RegisterColorHandlersEvent.Item e) {
+        for (var it : com.celular.CelularReg.PHONES) {
+            e.register((stack, i) -> i == 0 || i == 1 ? com.celular.Fundas.colores(stack)[i] : -1, it.get());
+        }
+    }
+    //#endif
+
     //#if MC >= 1.20.5
     //$$ @SubscribeEvent
     //$$ public static void onOverlays(AddGuiOverlayLayersEvent e) {

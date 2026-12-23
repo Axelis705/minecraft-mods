@@ -84,7 +84,7 @@ final class MusicApp extends App {
 
     private int cur() {
         Track t = MusicPlayer.current;
-        return t == null ? 0xFF1C1C1E : D.hsv(t.hue(), 0.55F, 0.30F);
+        return t == null ? 0xFF1F1D1B : D.hsv(t.hue(), 0.55F, 0.30F);
     }
 
     // ------------------------------------------------------------------ dibujo
@@ -235,7 +235,7 @@ final class MusicApp extends App {
 
     private void drawTabs(G g, int top, int mx, int my) {
         int x0 = s.dx0 + 6, x1 = s.dx1 - 6, y = top + 3;
-        D.rr(g, x0, y, x1, y + 13, 6, Prefs.dark ? 0xFF2C2C2E : 0xFFE5E5EA);
+        D.rr(g, x0, y, x1, y + 13, 6, Prefs.dark ? 0xFF2D2A27 : 0xFFEAE5DF);
         String[] keys = {"celular.radio.tab_mine", "celular.radio.tab_world", "celular.radio.tab_jam", "celular.radio.tab_pc"};
         int w = (x1 - x0) / 4;
         int px0 = x0 + Math.round(Anim.ease("musica:pestana", tab, 18F) * w);     // la pastilla roja se desliza
@@ -495,7 +495,7 @@ final class MusicApp extends App {
             button(g, s.dx0 + 14, y, s.dx1 - 14, y + 16, Component.translatable("celular.music.open_folder"), RED, mx, my);
             hit(s.dx0 + 14, y, s.dx1 - 14, y + 16, Music::openFolder);
             y += 22;
-            button(g, s.dx0 + 14, y, s.dx1 - 14, y + 16, Component.translatable("celular.music.refresh"), Prefs.dark ? 0xFF3A3A3C : 0xFF8E8E93, mx, my);
+            button(g, s.dx0 + 14, y, s.dx1 - 14, y + 16, Component.translatable("celular.music.refresh"), Prefs.dark ? 0xFF3B3733 : 0xFF9A948C, mx, my);
             hit(s.dx0 + 14, y, s.dx1 - 14, y + 16, MusicPlayer::scan);
             y += 24;
             small(g, D.cut(f, MusicPlayer.folder().toString(), (int) ((s.dw() - 12) / 0.6F)), s.dx0 + 6, y, s.sub(), 0.6F);
@@ -536,7 +536,7 @@ final class MusicApp extends App {
             boolean isCur = t == MusicPlayer.current;
             boolean hu = s.in(mx, my, s.dx1 - 16, Math.max(ry, listTop), s.dx1, Math.min(ry + rowH, bottom));
             if (s.in(mx, my, s.dx0, Math.max(ry, listTop), s.dx1, Math.min(ry + rowH, bottom))) {
-                g.fill(s.dx0, ry, s.dx1, ry + rowH, Prefs.dark ? 0xFF1C1C1E : 0xFFF2F2F7);
+                g.fill(s.dx0, ry, s.dx1, ry + rowH, Prefs.dark ? 0xFF1F1D1B : 0xFFF7F3EE);
             }
             D.cover(g, t.hue(), s.dx0 + 6, ry + 3, 16, 3);
             int tw = s.dw() - 46 - (isCur ? 10 : 0);
@@ -559,7 +559,7 @@ final class MusicApp extends App {
                 D.icon(g, D.UPLOAD, s.dx1 - 14, ry + 6, 10, hu ? s.accent() : s.sub());
             }
             if (i < lib.size() - 1) {
-                g.fill(s.dx0 + 26, ry + rowH - 1, s.dx1, ry + rowH, s.line());
+                D.hair(g, s.dx0 + 26, ry + rowH - 1, s.dx1, s.line());
             }
             int ti = i;
             hitIn(s.dx0, ry, s.dx1, ry + rowH, listTop, bottom, () -> {
@@ -608,7 +608,7 @@ final class MusicApp extends App {
         String lbl = Component.translatable("celular.radio.speaker").getString();
         int pw = 21 + (int) (f.width(lbl) * 0.7F) + 5;
         boolean hs = s.in(mx, my, s.dx0 + 6, y, s.dx0 + 6 + pw, y + 14);
-        int off = Prefs.dark ? 0xFF3A3A3C : 0xFFAEAEB2;
+        int off = Prefs.dark ? 0xFF3B3733 : 0xFFAEAEB2;
         D.rr(g, s.dx0 + 6, y, s.dx0 + 6 + pw, y + 14, 7, Prefs.speaker ? (hs ? 0xFF3BD873 : GREEN) : (hs ? D.mix(off, 0xFFFFFFFF, 0.15F) : off));
         D.icon(g, D.SPEAKER, s.dx0 + 9, y + 2, 10, 0xFFFFFFFF);
         small(g, lbl, s.dx0 + 21, y + 4, 0xFFFFFFFF, 0.7F);
@@ -629,7 +629,7 @@ final class MusicApp extends App {
             D.icon(g, D.UPLOAD, s.dx0 + 6, y, 8, RED);
             String pc = " " + (int) (Radio.upProgress * 100) + "%";
             small(g, D.cut(f, up.title, (int) ((s.dw() - 40) / 0.65F)) + pc, s.dx0 + 16, y + 1, s.fg(), 0.65F);
-            g.fill(s.dx0 + 16, y + 8, s.dx1 - 6, y + 9, s.line());
+            D.hair(g, s.dx0 + 16, y + 8, s.dx1 - 6, s.line());
             g.fill(s.dx0 + 16, y + 8, s.dx0 + 16 + (int) ((s.dw() - 22) * Radio.upProgress), y + 9, RED);
             y += 12;
         }
@@ -671,7 +671,7 @@ final class MusicApp extends App {
             boolean isCur = MusicPlayer.current != null && MusicPlayer.current.worldId == i.id;
             boolean del = Radio.mine(i) || Radio.admin;
             if (s.in(mx, my, s.dx0, Math.max(ry, listTop), s.dx1, Math.min(ry + rowH, bottom))) {
-                g.fill(s.dx0, ry, s.dx1, ry + rowH, Prefs.dark ? 0xFF1C1C1E : 0xFFF2F2F7);
+                g.fill(s.dx0, ry, s.dx1, ry + rowH, Prefs.dark ? 0xFF1F1D1B : 0xFFF7F3EE);
             }
             D.cover(g, Math.floorMod((i.title + "|" + i.artist).hashCode(), 360), s.dx0 + 6, ry + 3, 16, 3);
             int right = 15 + (del ? 13 : 0);
@@ -702,7 +702,7 @@ final class MusicApp extends App {
                 D.icon(g, D.TRASH, s.dx1 - 13, ry + 6, 10, confirming ? 0xFFFF3B30 : hd ? 0xFFFF6961 : s.sub());
             }
             if (k < songs.size() - 1) {
-                g.fill(s.dx0 + 26, ry + rowH - 1, s.dx1, ry + rowH, s.line());
+                D.hair(g, s.dx0 + 26, ry + rowH - 1, s.dx1, s.line());
             }
             hitIn(s.dx0, ry, s.dx1, ry + rowH, listTop, bottom, () -> {
                 if (Radio.inJam()) {
@@ -807,7 +807,7 @@ final class MusicApp extends App {
                 continue;
             }
             if (s.in(mx, my, s.dx0, Math.max(ry, listTop), s.dx1, Math.min(ry + rowH, bottom))) {
-                g.fill(s.dx0, ry, s.dx1, ry + rowH, Prefs.dark ? 0xFF1C1C1E : 0xFFF2F2F7);
+                g.fill(s.dx0, ry, s.dx1, ry + rowH, Prefs.dark ? 0xFF1F1D1B : 0xFFF7F3EE);
             }
             D.circle(g, s.dx0 + 14, ry + 11, 8, GREEN);
             D.icon(g, D.HEADPHONES, s.dx0 + 9, ry + 6, 10, 0xFFFFFFFF);
@@ -817,7 +817,7 @@ final class MusicApp extends App {
                     + (l.now.get(k).isEmpty() ? "" : " · ♪ " + l.now.get(k));
             small(g, D.cut(f, sub, (int) (tw / 0.7F)), s.dx0 + 26, ry + 13, s.sub(), 0.7F);
             if (k < l.ids.size() - 1) {
-                g.fill(s.dx0 + 26, ry + rowH - 1, s.dx1, ry + rowH, s.line());
+                D.hair(g, s.dx0 + 26, ry + rowH - 1, s.dx1, s.line());
             }
             long id = l.ids.get(k);
             hitIn(s.dx0, ry, s.dx1, ry + rowH, listTop, bottom, () -> Radio.jamJoin(id));
@@ -874,7 +874,7 @@ final class MusicApp extends App {
             small(g, D.cut(f, sub, (int) (tw / 0.7F)), s.dx0 + 31, y + 14, s.sub(), 0.7F);
             double pos = Math.min(cur.seconds, Radio.jamPos());
             int bx0 = s.dx0 + 10, bx1 = s.dx1 - 10;
-            g.fill(bx0, y + 28, bx1, y + 29, s.line());
+            D.hair(g, bx0, y + 28, bx1, s.line());
             g.fill(bx0, y + 28, bx0 + (int) ((bx1 - bx0) * (cur.seconds > 0 ? pos / cur.seconds : 0)), y + 29, GREEN);
             // controles
             int cx = s.dx1 - 24;
@@ -1002,7 +1002,7 @@ final class MusicApp extends App {
                 continue;
             }
             if (s.in(mx, my, s.dx0, Math.max(ry, listTop), s.dx1, Math.min(ry + rowH, bottom))) {
-                g.fill(s.dx0, ry, s.dx1, ry + rowH, Prefs.dark ? 0xFF1C1C1E : 0xFFF2F2F7);
+                g.fill(s.dx0, ry, s.dx1, ry + rowH, Prefs.dark ? 0xFF1F1D1B : 0xFFF7F3EE);
             }
             java.util.UUID id = c.ids.get(i);
             String name = c.names.get(i);
@@ -1022,7 +1022,7 @@ final class MusicApp extends App {
         Font f = font();
         Track t = MusicPlayer.current;
         int x0 = s.dx0 + 4, x1 = s.dx1 - 4, y1 = s.cy1 - 2;
-        D.rr(g, x0, y + 1, x1, y1, 6, Prefs.dark ? 0xFF2C2C2E : 0xFFE5E5EA);
+        D.rr(g, x0, y + 1, x1, y1, 6, Prefs.dark ? 0xFF2D2A27 : 0xFFEAE5DF);
         // avance
         int len = MusicPlayer.length();
         if (len > 0) {
@@ -1882,7 +1882,7 @@ final class MusicApp extends App {
             boolean h = s.in(mx, my, s.dx0 + 4, ry, s.dx1 - 4, ry + rowH - 2) && my >= top && my < bottom;
             D.rr(g, s.dx0 + 4, ry, s.dx1 - 4, ry + rowH - 2, 6, h ? 0x40FFFFFF : 0x22FFFFFF);
             // con tiempos (karaoke) o sin tiempos
-            int badge = o.sincronizada() ? 0xFF1DB954 : 0xFF8E8E93;
+            int badge = o.sincronizada() ? 0xFF1DB954 : 0xFF9A948C;
             D.icon(g, o.sincronizada() ? D.NOTE : D.LYRICS, s.dx0 + 8, ry + 7, 10, badge);
             int tx = s.dx0 + 22, tw = s.dx1 - 8 - tx;
             g.drawString(f, D.cut(f, o.titulo.isEmpty() ? "?" : o.titulo, tw), tx, ry + 3, 0xFFFFFFFF, false);

@@ -4,7 +4,6 @@ import com.celular.CelularReg;
 import com.celular.plat.client.BaseScreen;
 import com.celular.plat.client.G;
 import com.mojang.blaze3d.platform.NativeImage;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -46,6 +45,21 @@ public class CameraScreen extends BaseScreen {
     private static final float ZOOM_MAX = 8F;
     /** En selfie la cámara queda a 4 bloques (la de Minecraft): con zoom se ve como una selfie de cerca. */
     private static final float ZOOM_SELFIE = 2.4F;
+
+    /**
+     * Filtros y marcos: clave, color de arriba, color de abajo (se mezclan sobre la imagen según su opacidad) y marco. Lo que se ve en el
+     * visor es lo mismo que queda en la foto. {@code lastFilter}: se recuerda mientras el juego está abierto.
+     */
+    private record Filtro(String clave, int arriba, int abajo, String marco) {
+    }
+
+    private static final Filtro[] FILTROS = {new Filtro("normal", 0, 0, null), new Filtro("warm", 0x38FF9A4A, 0x30FF8A5A, null),
+            new Filtro("gold", 0x4CFFC45E, 0x44FF7A4E, null), new Filtro("cool", 0x385AA8FF, 0x304A86E8, null), new Filtro("pink", 0x3CFFA0CF, 0x40FF86B0, null),
+            new Filtro("night", 0x5A10225E, 0x4A1C1250, null), new Filtro("xmas", 0x1CFFB35C, 0x1CFF8A4A, "navidad"),
+            new Filtro("snow", 0x2CD6EAFF, 0x24B8D6FF, "nevada"), new Filtro("lights", 0x18FF9A3C, 0x2CFF7A2E, "luces")};
+    private static int filtro;
+    private long filtroAt, focoAt;
+    private double focoX, focoY;
 
     public CameraScreen(int color) {
         super(Component.translatable("celular.app.camera"));
@@ -117,13 +131,13 @@ public class CameraScreen extends BaseScreen {
     // ------------------------------------------------------------------ geometría
 
     /*
-     * Arriba hace falta lugar para la etiqueta del modo (24) y abajo para los botones y la ayuda (50). En pantallas chicas el visor
-     * se achica: antes, con 240 de alto, la etiqueta quedaba cortada arriba y la ayuda encima del botón de disparo.
+     * La pantalla entera es el celular de lado: el visor cuadrado al centro, los filtros a la izquierda y los botones a la derecha.
+     * Arriba va el modo (foto / selfie) y abajo la ayuda.
      */
-    private static final int TOP = 24, BOTTOM = 50;
+    private static final int TOP = 22, BOTTOM = 16;
 
     private int side() {
-        return Math.max(60, Math.min((int) (Math.min(width, height) * 0.8), height - TOP - BOTTOM));
+        return Math.max(60, Math.min(width - 124, height - TOP - BOTTOM));
     }
 
     private int vx() {
@@ -134,12 +148,30 @@ public class CameraScreen extends BaseScreen {
         return TOP + Math.max(0, (height - TOP - BOTTOM - side()) / 2);
     }
 
+    /** Centro de la columna de botones. */
     private int shutterX() {
-        return width / 2;
+        int r = vx() + side();
+        return r + Math.min(52, (width - 6 - r) / 2);
     }
 
     private int shutterY() {
-        return vy() + side() + 20;
+        return vy() + side() / 2;
+    }
+
+    private int lado() {
+        return Math.min(56, side() * 3 / 10);
+    }
+
+    private int filtroX() {
+        return vx() - Math.min(52, (vx() - 6) / 2);
+    }
+
+    private float filtroPaso() {
+        return Math.min(24F, side() / (float) FILTROS.length);
+    }
+
+    private float filtroY(int i) {
+        return vy() + side() / 2F + (i - (FILTROS.length - 1) / 2F) * filtroPaso();
     }
 
     // ------------------------------------------------------------------ foto
@@ -164,7 +196,7 @@ public class CameraScreen extends BaseScreen {
                 double k = n.getHeight() / (double) h;
                 int ps = (int) (side * k), px = (int) (vx * (n.getWidth() / (double) w)), py = (int) (vy * k);
                 BufferedImage bi = Tex.cropSquare(n, px, py, ps, Photos.SIZE);
-                Path p = Photos.save(bi);
+                Path p = Photos.save(hornear(bi, FILTROS[filtro]));
                 if (p != null) {
                     last = p;
                 }
@@ -180,6 +212,37 @@ public class CameraScreen extends BaseScreen {
         }
     }
 
+    /** Deja el filtro y el marco en la foto, con la misma mezcla que se ve en el visor. */
+    private static BufferedImage hornear(BufferedImage src, Filtro f) {
+        if (f.arriba == 0 && f.marco == null) {
+            return src;
+        }
+        int w = src.getWidth(), h = src.getHeight();
+        BufferedImage out = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
+        for (int y = 0; y < h; y++) {
+            int c = D.mix(f.arriba, f.abajo, (y + 0.5F) / h);
+            float a = (c >>> 24) / 255F;
+            for (int x = 0; x < w; x++) {
+                out.setRGB(x, y, D.mix(src.getRGB(x, y) | 0xFF000000, c | 0xFF000000, a) & 0xFFFFFF);
+            }
+        }
+        if (f.marco != null) {
+            try (java.io.InputStream in = Minecraft.getInstance().getResourceManager().getResource(marco(f)).orElseThrow().open()) {
+                java.awt.Graphics2D d = out.createGraphics();
+                d.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION, java.awt.RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+                d.drawImage(javax.imageio.ImageIO.read(in), 0, 0, w, h, null);
+                d.dispose();
+            } catch (Exception ex) {
+                com.celular.Celular.LOGGER.warn("No se pudo poner el marco en la foto", ex);
+            }
+        }
+        return out;
+    }
+
+    private static ResourceLocation marco(Filtro f) {
+        return com.celular.plat.Ids.mod("textures/gui/marco_foto_" + f.marco + ".png");
+    }
+
     // ------------------------------------------------------------------ dibujo
 
     @Override
@@ -193,39 +256,46 @@ public class CameraScreen extends BaseScreen {
             capture(); // antes de dibujar nada encima
         }
         Minecraft mc = Minecraft.getInstance();
-        Font font = mc.font;
+        Font font = Letra.get();
         long now = System.currentTimeMillis();
         int side = side(), vx = vx(), vy = vy();
-        int shade = 0x99000000;
-        // fuera del visor más oscuro
-        g.fill(0, 0, width, vy, shade);
-        g.fill(0, vy + side, width, height, shade);
-        g.fill(0, vy, vx, vy + side, shade);
-        g.fill(vx + side, vy, width, vy + side, shade);
+        Filtro fi = FILTROS[filtro];
+        if (fi.arriba != 0) {
+            g.fillGradient(vx, vy, vx + side, vy + side, fi.arriba, fi.abajo);
+        }
+        if (fi.marco != null) {
+            Nitido.imagen(g, marco(fi), 0, 0, 576, 576, vx, vy, side, side, 0, 0xFFFFFFFF);
+        }
+        // el celular de lado: todo lo de afuera del visor, con el aro de su funda en la orilla
+        int fondo = 0xFF171311;
+        g.fill(0, 0, width, vy, fondo);
+        g.fill(0, vy + side, width, height, fondo);
+        g.fill(0, vy, vx, vy + side, fondo);
+        g.fill(vx + side, vy, width, vy + side, fondo);
+        D.round(g, vx, vy, vx + side, vy + side, 12, fondo);
+        int[] fu = FundasApp.actual();
+        int aro = fu[0] == 0 ? PhoneScreen.CASE[color][1] : FundasApp.borde(fu[0], fu[1]);
+        D.rrLine(g, 0, 0, width, height, 20, 2.6F, aro);
+        D.rrLine(g, 2.2F, 2.2F, width - 2.2F, height - 2.2F, 18, 1.2F, 0xFF050505);
+        D.round(g, 0, 0, width, height, 20, 0xFF000000);
         // cuadrícula de tercios
         Prefs.load();
         if (Prefs.grid) {
             for (int i = 1; i < 3; i++) {
-                g.fill(vx + side * i / 3, vy, vx + side * i / 3 + 1, vy + side, 0x40FFFFFF);
-                g.fill(vx, vy + side * i / 3, vx + side, vy + side * i / 3 + 1, 0x40FFFFFF);
+                float q = side * i / 3F;
+                D.hair(g, vx, vy + q, vx + side, 0x48FFFFFF);
+                D.rr(g, vx + q, vy, vx + q + 0.3F, vy + side, 0, 0x48FFFFFF);
             }
         }
-        // esquinas
-        int c = 0xFFFFFFFF, L = 14;
-        g.fill(vx - 1, vy - 1, vx + L, vy + 1, c);
-        g.fill(vx - 1, vy - 1, vx + 1, vy + L, c);
-        g.fill(vx + side - L, vy - 1, vx + side + 1, vy + 1, c);
-        g.fill(vx + side - 1, vy - 1, vx + side + 1, vy + L, c);
-        g.fill(vx - 1, vy + side - 1, vx + L, vy + side + 1, c);
-        g.fill(vx - 1, vy + side - L, vx + 1, vy + side + 1, c);
-        g.fill(vx + side - L, vy + side - 1, vx + side + 1, vy + side + 1, c);
-        g.fill(vx + side - 1, vy + side - L, vx + side + 1, vy + side + 1, c);
-        // punto de grabación y modo arriba
-        Component mode = Component.translatable(selfie ? "celular.camera.selfie" : "celular.camera.photo").withStyle(ChatFormatting.BOLD);
-        int mw = font.width(mode) + 20;
-        D.rr(g, width / 2 - mw / 2, vy - 22, width / 2 + mw / 2, vy - 8, 7, 0xB0000000);
-        D.circle(g, width / 2 - mw / 2 + 8, vy - 15, 3, (now / 500) % 2 == 0 ? 0xFFFF3B30 : 0xFF7A1A16);
-        g.drawString(font, mode, width / 2 - mw / 2 + 15, vy - 19, 0xFFFFD60A, false);
+        // modo: foto / selfie
+        String[] modos = {Component.translatable("celular.camera.photo").getString(), Component.translatable("celular.camera.selfie").getString()};
+        int mw = 38, mx0 = width / 2 - mw;
+        float ms = Anim.ease("camara:modo", selfie ? 1F : 0F, 14F);
+        D.rr(g, mx0, vy - 16, mx0 + 2 * mw, vy - 4, 6, 0xFF2B2522);
+        D.rr(g, mx0 + ms * mw + 1, vy - 15, mx0 + ms * mw + mw - 1, vy - 5, 5, 0xFF4A403B);
+        for (int i = 0; i < 2; i++) {
+            D.fit(g, font, modos[i], mx0 + mw * (i + 0.5F), vy - 12.6F, 0.7F, 0.5F, mw - 6, (i == 1) == selfie ? 0xFFFFD25E : 0xFFB9AFA6, false, true);
+        }
         // Mobdex: a qué criatura apunta la cámara
         if (!selfie) {
             net.minecraft.world.entity.Entity mob = MobdexDex.target(zoomActual);
@@ -235,67 +305,102 @@ public class CameraScreen extends BaseScreen {
                 Component name = Component.literal(String.format("#%03d ", com.celular.mobdex.Mobdex.number(type))).append(mob.getType().getDescription());
                 Component tag = Component.translatable(nuevo ? "celular.mobdex.cam_new" : "celular.mobdex.cam_have");
                 int tw = font.width(name) + font.width(tag) + 18;
-                int ty = vy + 6;
-                D.rr(g, width / 2 - tw / 2, ty, width / 2 + tw / 2, ty + 14, 7, nuevo ? 0xD0E5484D : 0xB0000000);
-                g.drawString(font, name, width / 2 - tw / 2 + 7, ty + 3, 0xFFFFFFFF, false);
-                g.drawString(font, tag, width / 2 - tw / 2 + 11 + font.width(name), ty + 3, nuevo ? 0xFFFFF0A0 : 0xFF9FE7B5, false);
+                int ty = vy + 8;
+                D.rr(g, width / 2F - tw / 2F, ty, width / 2F + tw / 2F, ty + 14, 7, nuevo ? 0xE6E5484D : 0xB0201A17);
+                g.drawString(font, name, width / 2 - tw / 2 + 7, ty + 4, 0xFFFFFFFF, false);
+                g.drawString(font, tag, width / 2 - tw / 2 + 11 + font.width(name), ty + 4, nuevo ? 0xFFFFF0A0 : 0xFF9FE7B5, false);
             }
         }
         // zoom: va suave hacia el elegido
         zoomActual = Anim.ease("camara:zoom", selfie ? ZOOM_SELFIE : zoom, 10F);
         if (!selfie) {
-            drawLentes(g, font, mx, my, vy + side - 16);
+            drawLentes(g, font, mx, my, vy + side - 17);
+        }
+        // el nombre del filtro al cambiarlo
+        long fd = now - filtroAt;
+        if (fd < 1500) {
+            float al = Math.min(1F, (1500 - fd) / 350F);
+            String n = Component.translatable("celular.camera.f." + fi.clave).getString();
+            float nw = font.width(n) + 18;
+            float ny = vy + side - (selfie ? 24 : 44);
+            D.rr(g, width / 2F - nw / 2, ny, width / 2F + nw / 2, ny + 14, 7, D.alpha(0xC8201A17, al));
+            if (al > 0.08F) {
+                D.fit(g, font, n, width / 2F, ny + 4, 1F, 1F, 200, D.alpha(0xFFFFFFFF, al), false, true);
+            }
+        }
+        // cuadrito de enfoque donde se tocó
+        float ft = (now - focoAt) / 700F;
+        if (ft < 1) {
+            float q = 13 + 7 * (1 - D.easeOut(ft * 2.2F));
+            D.rrLine(g, (float) focoX - q, (float) focoY - q, (float) focoX + q, (float) focoY + q, 4, 0.8F, D.alpha(0xFFFFD25E, Math.min(1, (1 - ft) * 3)));
+        }
+        // filtros
+        int lx = filtroX();
+        float fr = Math.min(8.5F, filtroPaso() / 2 - 1.6F);
+        for (int i = 0; i < FILTROS.length; i++) {
+            Filtro q = FILTROS[i];
+            float cy = filtroY(i);
+            boolean on = i == filtro, h = Math.hypot(mx - lx, my - cy) < fr + 1.5F;
+            float r = on || h ? fr + 0.6F : fr;
+            if (on) {
+                D.circle(g, lx, cy, r + 1.7F, 0xFFFFD25E);
+                D.circle(g, lx, cy, r + 0.8F, fondo);
+            }
+            // muestra: un cielo y pasto chiquitos con el filtro encima
+            int cielo = 0xFF8FC1F2, pasto = 0xFF6FAE55, a1 = q.arriba | 0xFF000000, a2 = q.abajo | 0xFF000000;
+            float k1 = Math.min(1, (q.arriba >>> 24) / 255F * 1.7F), k2 = Math.min(1, (q.abajo >>> 24) / 255F * 1.7F);
+            D.circle(g, lx, cy, r, D.mix(cielo, a1, k1));
+            g.scissor((int) (lx - r - 1), Math.round(cy + 1), (int) (lx + r + 2), (int) (cy + r + 2));
+            D.circle(g, lx, cy, r, D.mix(pasto, a2, k2));
+            g.noScissor();
+            if (q.marco != null) {
+                Nitido.imagen(g, marco(q), 0, 0, 576, 576, lx - fr, cy - fr, 2 * fr, 2 * fr, fr, 0xFFFFFFFF);
+            }
         }
         // botón de disparo
         int sx = shutterX(), sy = shutterY();
-        boolean hov = Math.hypot(mx - sx, my - sy) < 15;
-        D.circle(g, sx, sy, 15, 0xFFFFFFFF);
-        D.circle(g, sx, sy, 13, 0xFF202020);
-        D.circle(g, sx, sy, pressingShutter ? 10 : hov ? 12 : 11, 0xFFFFFFFF);
+        boolean hov = Math.hypot(mx - sx, my - sy) < 17;
+        D.circle(g, sx, sy, 17, 0xFFFFFFFF);
+        D.circle(g, sx, sy, 15.4F, fondo);
+        D.circle(g, sx, sy, Anim.ease("camara:disparo", pressingShutter ? 11.5F : hov ? 14.4F : 13.8F, 26F), 0xFFFFFFFF);
         // girar cámara
-        int rx = sx + 48;
-        boolean hovR = Math.hypot(mx - rx, my - sy) < 12;
-        D.circle(g, rx, sy, 12, hovR ? 0xC0505050 : 0xA0303030);
-        D.icon(g, D.SWITCH, rx - 8, sy - 8, 16, 0xFFFFFFFF);
+        int ry = sy - lado();
+        boolean hovR = Math.hypot(mx - sx, my - ry) < 12;
+        D.circle(g, sx, ry, 12, hovR ? 0xFF4A403B : 0xFF2B2522);
+        D.icon(g, D.REFRESH, sx - 7, ry - 7, 14, 0xFFFFFFFF);
         // última foto (abre la galería)
-        int gx = sx - 60;
-        D.rr(g, gx - 1, sy - 13, gx + 25, sy + 13, 5, 0xFFFFFFFF);
+        int gy = sy + lado();
         ResourceLocation t = last != null ? Photos.local(last) : null;
         if (t != null) {
-            g.blit(t, gx, sy - 12, 24, 24, 0, 0, Photos.SIZE, Photos.SIZE, Photos.SIZE, Photos.SIZE);
+            g.blit(t, sx - 12, gy - 12, 24, 24, 0, 0, Photos.SIZE, Photos.SIZE, Photos.SIZE, Photos.SIZE);
+            D.round(g, sx - 12, gy - 12, sx + 12, gy + 12, 6, fondo);
         } else {
-            D.rr(g, gx, sy - 12, gx + 24, sy + 12, 4, 0xFF303030);
-            D.icon(g, D.GALLERY, gx + 4, sy - 8, 16, 0xFF909090);
+            D.rr(g, sx - 12, gy - 12, sx + 12, gy + 12, 6, 0xFF2B2522);
+            D.icon(g, D.GALLERY, sx - 7, gy - 7, 14, 0xFF9A8F86);
         }
         // ayuda
         Component help = Component.translatable("celular.camera.help");
-        D.fit(g, font, help.getString(), width / 2F, Math.min(height - 9, sy + 19), 1F, 0.6F, width - 8, 0xC0FFFFFF, false, true);
+        D.fit(g, font, help.getString(), width / 2F, vy + side + 4.5F, 0.72F, 0.45F, width - 60, 0xFF9A8F86, false, true);
         // destello
         long fa = now - flashAt;
         if (fa < 350) {
             float a = 1 - fa / 350F;
-            g.fill(0, 0, width, height, D.alpha(0xFFFFFFFF, a * 0.85F));
+            g.fill(vx, vy, vx + side, vy + side, D.alpha(0xFFFFFFFF, a * 0.9F));
         }
     }
 
     /** Los botones de zoom dentro del visor, abajo: 1x, 2x y 5x (el elegido muestra el zoom exacto, como en el iPhone). */
     private void drawLentes(G g, Font font, int mx, int my, int cy) {
         int n = LENTES.length, gap = 22, x0 = width / 2 - (n - 1) * gap / 2;
-        D.rr(g, x0 - 14, cy - 10, x0 + (n - 1) * gap + 14, cy + 10, 10, 0x70000000);
+        D.rr(g, x0 - 13, cy - 11, x0 + (n - 1) * gap + 13, cy + 11, 11, 0x60201A17);
         int sel = lente();
         for (int i = 0; i < n; i++) {
             int cx = x0 + i * gap;
             boolean on = i == sel;
             boolean h = Math.hypot(mx - cx, my - cy) < 9;
-            D.circle(g, cx, cy, on ? 9 : 7, on ? 0xE0202020 : h ? 0xC0404040 : 0xA0303030);
+            D.circle(g, cx, cy, on ? 9 : 7, on ? 0xE0201A17 : h ? 0xC04A403B : 0xA0302926);
             String t = on ? zoomTexto(zoom) : zoomTexto(LENTES[i]);
-            float sc = on ? 0.6F : 0.5F;
-            int tw = (int) (font.width(t) * sc);
-            g.push();
-            g.translate(cx - tw / 2F, cy - 2.5F, 0);
-            g.scale(sc, sc, 1F);
-            g.drawString(font, t, 0, 0, on ? 0xFFFFD60A : 0xFFFFFFFF, false);
-            g.pop();
+            D.fit(g, font, t, cx, cy - 2.6F * (on ? 1.05F : 0.9F), on ? 0.74F : 0.64F, 0.5F, 18, on ? 0xFFFFD25E : 0xFFFFFFFF, false, true);
         }
     }
 
@@ -321,16 +426,31 @@ public class CameraScreen extends BaseScreen {
     protected boolean onClick(double x, double y, int b) {
         dragged = 0;
         int sx = shutterX(), sy = shutterY();
-        if (b == 0 && Math.hypot(x - sx, y - sy) < 16) {
+        if (b == 0 && Math.hypot(x - sx, y - sy) < 18) {
             pressingShutter = true;
             return true;
         }
-        if (b == 0 && Math.hypot(x - (sx + 48), y - sy) < 13) {
+        if (b == 0 && Math.hypot(x - sx, y - (sy - lado())) < 13) {
             toggle();
             return true;
         }
+        int vx = vx(), vy = vy(), side = side();
+        if (b == 0 && y >= vy - 18 && y < vy - 2 && Math.abs(x - width / 2.0) < 38) {
+            if (x > width / 2.0 != selfie) {
+                toggle();
+            }
+            return true;
+        }
+        if (b == 0 && Math.abs(x - filtroX()) < 13) {
+            for (int i = 0; i < FILTROS.length; i++) {
+                if (Math.abs(y - filtroY(i)) <= filtroPaso() / 2) {
+                    filtrar(i);
+                    return true;
+                }
+            }
+        }
         if (b == 0 && !selfie) {
-            int gap = 22, x0 = width / 2 - (LENTES.length - 1) * gap / 2, cy = vy() + side() - 16;
+            int gap = 22, x0 = width / 2 - (LENTES.length - 1) * gap / 2, cy = vy + side - 17;
             for (int i = 0; i < LENTES.length; i++) {
                 if (Math.hypot(x - (x0 + i * gap), y - cy) < 10) {
                     zoom = LENTES[i];
@@ -339,7 +459,7 @@ public class CameraScreen extends BaseScreen {
                 }
             }
         }
-        if (b == 0 && x >= sx - 61 && x <= sx - 35 && Math.abs(y - sy) <= 13) {
+        if (b == 0 && Math.abs(x - sx) <= 13 && Math.abs(y - (sy + lado())) <= 13) {
             ClientHooks.tap();
             ClientHooks.open(new PhoneScreen(color, "gallery"));
             return true;
@@ -348,14 +468,30 @@ public class CameraScreen extends BaseScreen {
             shoot();
             return true;
         }
+        if (b == 0 && x > vx && x < vx + side && y > vy && y < vy + side) {
+            focoX = x;
+            focoY = y;
+            focoAt = System.currentTimeMillis();
+        }
         return true;
+    }
+
+    static void reiniciarFiltro() {
+        filtro = 0;
+    }
+
+    /** Elige un filtro o marco (también con las flechas del teclado). */
+    void filtrar(int i) {
+        filtro = Math.floorMod(i, FILTROS.length);
+        filtroAt = System.currentTimeMillis();
+        ClientHooks.tap();
     }
 
     @Override
     protected boolean onRelease(double x, double y, int b) {
         if (pressingShutter) {
             pressingShutter = false;
-            if (Math.hypot(x - shutterX(), y - shutterY()) < 18) {
+            if (Math.hypot(x - shutterX(), y - shutterY()) < 20) {
                 shoot();
             }
         }
@@ -386,7 +522,6 @@ public class CameraScreen extends BaseScreen {
         return true;
     }
 
-    /** Para la prueba automática: selfie o foto, y el zoom. */
     /** Para la prueba automática: toma la foto como si se pulsara el botón. */
     void pruebaFoto() {
         shoot();
@@ -409,6 +544,10 @@ public class CameraScreen extends BaseScreen {
     protected boolean onKey(int key, int scan, int mods) {
         if (key == 32 || key == 257 || key == 335) { // espacio, enter
             shoot();
+            return true;
+        }
+        if (key >= 262 && key <= 265) { // flechas: filtros
+            filtrar(filtro + (key == 262 || key == 264 ? 1 : -1));
             return true;
         }
         if (key == 258) { // tab

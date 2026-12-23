@@ -1,0 +1,11 @@
+heart-bold heart-fill house-fill plus-bold user-fill phone-fill phone-disconnect-fill camera-fill
+camera-rotate-fill trash-fill caret-left-bold paper-plane-right-fill star-fill wifi-high-fill battery-full-fill cell-signal-full-fill
+image-fill gear-six-fill microphone-fill bell-fill clock-fill users-fill x-bold device-mobile-fill
+caret-right-bold play-fill pause-fill skip-back-fill skip-forward-fill shuffle-bold repeat-bold repeat-once-bold
+folder-fill music-note-fill speaker-low-fill speaker-high-fill arrows-clockwise-bold caret-down-bold sun-fill moon-fill
+cloud-rain-fill cloud-lightning-fill cloud-fill map-pin-fill navigation-arrow-fill skull-fill lock-fill sliders-horizontal-bold
+upload-simple-bold speaker-hifi-fill headphones-fill globe-bold crown-fill thumbs-up-fill download-simple-bold queue-fill
+chat-circle-fill map-trifold-fill note-fill flashlight-fill wallet-fill timer-fill alarm-fill link-bold
+magnifying-glass-bold microphone-stage-fill footprints-fill hammer-fill sword-fill flame-fill trophy-fill chart-bar-fill
+target-bold waveform-bold desktop-fill screencast-fill arrow-fat-up-fill medal-fill calendar-blank-fill bird-fill
+check-bold palette-fill magic-wand-fill lightning-fill

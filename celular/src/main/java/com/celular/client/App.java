@@ -17,7 +17,7 @@ abstract class App {
     }
 
     Font font() {
-        return Minecraft.getInstance().font;
+        return Letra.get();
     }
 
     /** Color de fondo (para la animación al abrir). */
@@ -67,16 +67,19 @@ abstract class App {
     /** Encabezado con título y, si se pide, flecha para volver. Devuelve la y donde empieza el contenido. */
     int header(G g, String titleKey, boolean arrow, int mx, int my) {
         int y = s.cy0;
-        g.fill(s.dx0, y, s.dx1, y + 18, s.bg());
-        g.fill(s.dx0, y + 18, s.dx1, y + 19, s.line());
-        int tx = s.dx0 + 6;
+        g.fill(s.dx0, y, s.dx1, y + 19, s.bg());
+        int tx = s.dx0 + 7;
         if (arrow) {
             boolean h = s.in(mx, my, s.dx0 + 2, y + 2, s.dx0 + 16, y + 16);
             D.icon(g, D.BACK, s.dx0 + 3, y + 3, 12, h ? s.accent() : s.fg());
             tx = s.dx0 + 18;
         }
-        g.drawString(font(), net.minecraft.network.chat.Component.translatable(titleKey).withStyle(net.minecraft.ChatFormatting.BOLD), tx, y + 5,
-                s.fg(), false);
+        // título grande, como en los celulares de verdad (sin raya abajo)
+        g.push();
+        g.translate(tx, y + 4, 0);
+        g.scale(1.15F, 1.15F, 1);
+        g.drawString(font(), net.minecraft.network.chat.Component.translatable(titleKey).withStyle(net.minecraft.ChatFormatting.BOLD), 0, 0, s.fg(), false);
+        g.pop();
         return y + 19;
     }
 
@@ -99,8 +102,7 @@ abstract class App {
         long t = System.currentTimeMillis();
         for (int i = 0; i < 8; i++) {
             double a = i * Math.PI / 4 + t / 160.0;
-            int x = cx + (int) Math.round(Math.cos(a) * 6), y = cy + (int) Math.round(Math.sin(a) * 6);
-            g.fill(x - 1, y - 1, x + 1, y + 1, D.alpha(color, 0.25F + 0.75F * (i / 7F)));
+            D.circle(g, cx + (float) Math.cos(a) * 6, cy + (float) Math.sin(a) * 6, 1.2F, D.alpha(color, 0.15F + 0.85F * (i / 7F)));
         }
     }
 

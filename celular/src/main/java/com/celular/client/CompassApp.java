@@ -267,7 +267,7 @@ final class CompassApp extends App {
             int len = i % 18 == 0 ? 6 : i % 2 == 0 ? 3 : 2;
             for (int k = 0; k < len; k++) {
                 int px = cx + (int) Math.round(Math.sin(a) * (r - 2 - k)), py = cy - (int) Math.round(Math.cos(a) * (r - 2 - k));
-                g.fill(px, py, px + 1, py + 1, i % 18 == 0 ? 0xFFFFFFFF : 0xFF8E8E93);
+                g.fill(px, py, px + 1, py + 1, i % 18 == 0 ? 0xFFFFFFFF : 0xFF9A948C);
             }
         }
         String[] card = Component.translatable("celular.compass.card").getString().split(",");
@@ -305,7 +305,7 @@ final class CompassApp extends App {
         if (!naming) {
             button(g, x0, y, x1, y + 15, Component.translatable("celular.compass.save_here"), 0xFF0A84FF, mx, my);
         } else {
-            D.rr(g, x0, y, x1, y + 15, 7, 0xFF2C2C2E);
+            D.rr(g, x0, y, x1, y + 15, 7, 0xFF2D2A27);
         }
         y += 19;
         // lista de lugares
@@ -318,7 +318,7 @@ final class CompassApp extends App {
         scroll.update(list.size() * rowH, bottom - top);
         g.scissor(s.dx0, top, s.dx1, bottom);
         if (list.isEmpty()) {
-            centered(g, Component.translatable("celular.compass.empty"), top + 6, 0xFF8E8E93, bottom);
+            centered(g, Component.translatable("celular.compass.empty"), top + 6, 0xFF9A948C, bottom);
         }
         for (int i = 0; i < list.size(); i++) {
             Place p = list.get(i);
@@ -327,14 +327,14 @@ final class CompassApp extends App {
                 continue;
             }
             boolean sel = p == target;
-            D.rr(g, x0, ry, x1, ry + rowH - 2, 6, sel ? 0xFF1F3B2A : 0xFF1C1C1E);
+            D.rr(g, x0, ry, x1, ry + rowH - 2, 6, sel ? 0xFF1F3B2A : 0xFF1F1D1B);
             boolean isDeath = p == death;
             D.icon(g, isDeath ? D.SKULL : D.PIN, x0 + 4, ry + 4, 10, isDeath ? 0xFFFF453A : 0xFF0A84FF);
             String name = isDeath ? Component.translatable("celular.compass.death").getString() : p.name;
             boolean here = p.dim.equals(dim());
             g.drawString(f, D.cut(f, name, x1 - x0 - 50), x0 + 18, ry + 2, 0xFFFFFFFF, false);
             String info = here ? dist(p) + " m · " + Math.round(p.x) + ", " + Math.round(p.z) : Component.translatable("celular.compass.other_dim").getString();
-            small(g, D.cut(f, info, (int) ((x1 - x0 - 50) / 0.65F)), x0 + 18, ry + 11, 0xFF8E8E93, 0.65F);
+            small(g, D.cut(f, info, (int) ((x1 - x0 - 50) / 0.65F)), x0 + 18, ry + 11, 0xFF9A948C, 0.65F);
             if (here) {
                 // flechita hacia el lugar
                 double a = Math.toRadians(bearing(p));

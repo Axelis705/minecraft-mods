@@ -87,7 +87,7 @@ final class NotesApp extends App {
         int top = header(g, "celular.app.notes", false, mx, my);
         // pestañas
         int x0 = s.dx0 + 6, x1 = s.dx1 - 6, y = top + 3;
-        D.rr(g, x0, y, x1, y + 13, 6, Prefs.dark ? 0xFF2C2C2E : 0xFFE5E5EA);
+        D.rr(g, x0, y, x1, y + 13, 6, Prefs.dark ? 0xFF2D2A27 : 0xFFEAE5DF);
         String[] keys = {"celular.notes.tab_notes", "celular.notes.tab_alarms", "celular.notes.tab_timer"};
         int w = (x1 - x0) / 3;
         int px0 = x0 + Math.round(Anim.ease("notas:pestana", tab, 18F) * w);
@@ -156,7 +156,7 @@ final class NotesApp extends App {
             boolean c = confirming(n);
             boolean hd = s.in(mx, my, s.dx1 - 15, Math.max(ry, top), s.dx1, Math.min(ry + rowH, bottom));
             D.icon(g, D.TRASH, s.dx1 - 13, cy - 4, 9, c ? 0xFFFF3B30 : hd ? 0xFFFF6961 : D.alpha(s.sub(), 0.7F));
-            g.fill(s.dx0 + 22, ry + rowH - 1, s.dx1, ry + rowH, s.line());
+            D.hair(g, s.dx0 + 22, ry + rowH - 1, s.dx1, s.line());
             hitIn(s.dx0, ry, s.dx1 - 16, ry + rowH, top, bottom, () -> {
                 n.done = !n.done;
                 Notes.save();
@@ -235,7 +235,7 @@ final class NotesApp extends App {
             boolean hd = s.in(mx, my, s.dx1 - 16, Math.max(ry, top), s.dx1, Math.min(ry + rowH, bottom));
             D.icon(g, D.TRASH, s.dx1 - 14, sy + 1, 9, c ? 0xFFFF3B30 : hd ? 0xFFFF6961 : D.alpha(s.sub(), 0.7F));
             hitIn(s.dx1 - 16, ry, s.dx1, ry + rowH, top, bottom, () -> askDelete(a, () -> Notes.alarms.remove(a)));
-            g.fill(s.dx0 + 6, ry + rowH - 1, s.dx1, ry + rowH, s.line());
+            D.hair(g, s.dx0 + 6, ry + rowH - 1, s.dx1, s.line());
         }
         g.noScissor();
     }
@@ -278,7 +278,7 @@ final class NotesApp extends App {
         for (int i = 0; i < mins.length; i++) {
             int bx = s.dx0 + 6 + (i % cols) * (bw + gap), by = y + (i / cols) * 20;
             String lbl = Component.translatable("celular.notes.minutes", mins[i]).getString();
-            button(g, bx, by, bx + bw, by + 16, Component.literal(lbl), Prefs.dark ? 0xFF3A3A3C : 0xFF8E8E93, mx, my);
+            button(g, bx, by, bx + bw, by + 16, Component.literal(lbl), Prefs.dark ? 0xFF3B3733 : 0xFF9A948C, mx, my);
             int m = mins[i];
             hit(bx, by, bx + bw, by + 16, () -> {
                 Notes.timerLen = m * 60;

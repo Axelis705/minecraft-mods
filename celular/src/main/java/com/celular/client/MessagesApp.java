@@ -191,7 +191,7 @@ final class MessagesApp extends App {
                 small(g, n, s.dx1 - 5 - bw / 2 - (int) (f.width(n) * 0.7F / 2), ry + 15, 0xFFFFFFFF, 0.7F);
             }
             if (i < l.convs.size() - 1) {
-                g.fill(s.dx0 + 27, ry + rowH - 1, s.dx1, ry + rowH, s.line());
+                D.hair(g, s.dx0 + 27, ry + rowH - 1, s.dx1, s.line());
             }
             UUID id = c.id;
             String nm = name;
@@ -208,7 +208,7 @@ final class MessagesApp extends App {
         // encabezado: volver, cara y nombre
         int y0 = s.cy0;
         g.fill(s.dx0, y0, s.dx1, y0 + 18, s.bg());
-        g.fill(s.dx0, y0 + 18, s.dx1, y0 + 19, s.line());
+        D.hair(g, s.dx0, y0 + 18, s.dx1, s.line());
         boolean hb = s.in(mx, my, s.dx0 + 2, y0 + 2, s.dx0 + 16, y0 + 16);
         D.icon(g, D.BACK, s.dx0 + 3, y0 + 3, 12, hb ? s.accent() : s.fg());
         hit(s.dx0, y0, s.dx0 + 18, y0 + 18, this::closeChat);
@@ -299,7 +299,7 @@ final class MessagesApp extends App {
                 }
                 int bh = lines[i].size() * lineH + 6;
                 int bx0 = m.mine ? s.dx1 - 5 - w : s.dx0 + 5;
-                D.rr(g, bx0, yy, bx0 + w, yy + bh, 5, D.alpha(m.mine ? BLUE : Prefs.dark ? 0xFF2C2C2E : 0xFFE5E5EA, pop));
+                D.rr(g, bx0, yy, bx0 + w, yy + bh, 5, D.alpha(m.mine ? BLUE : Prefs.dark ? 0xFF2D2A27 : 0xFFEAE5DF, pop));
                 int ly = yy + 3;
                 for (FormattedCharSequence l : lines[i]) {
                     g.push();
@@ -329,7 +329,7 @@ final class MessagesApp extends App {
         int w = Math.min(maxW, 92);
         int x0 = m.mine ? s.dx1 - 5 - w : s.dx0 + 5;
         boolean h = !m.mine && s.in(mx, my, x0, Math.max(y, top), x0 + w, Math.min(y + 21, bottom));
-        D.rr(g, x0, y, x0 + w, y + 21, 5, m.mine ? BLUE : h ? (Prefs.dark ? 0xFF3A3A3C : 0xFFD1D1D6) : Prefs.dark ? 0xFF2C2C2E : 0xFFE5E5EA);
+        D.rr(g, x0, y, x0 + w, y + 21, 5, m.mine ? BLUE : h ? (Prefs.dark ? 0xFF3B3733 : 0xFFD1D1D6) : Prefs.dark ? 0xFF2D2A27 : 0xFFEAE5DF);
         D.circle(g, x0 + 10, y + 10, 7, 0xFFFF3B30);
         D.icon(g, D.PIN, x0 + 5, y + 5, 10, 0xFFFFFFFF);
         int fg = m.mine ? 0xFFFFFFFF : s.fg();

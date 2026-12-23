@@ -166,7 +166,7 @@ final class PetApp extends App {
         if (Mascota.has()) {
             coins(g, s.dx1 - 4, y + 3);
         }
-        g.fill(s.dx0, y + 18, s.dx1, y + 19, s.line());
+        D.hair(g, s.dx0, y + 18, s.dx1, s.line());
         return y + 19;
     }
 
@@ -578,7 +578,7 @@ final class PetApp extends App {
         text(g, tr("celular.pet.join_other"), x0 + 2, y, s.sub(), 0.55F);
         y += 9;
         y = codeInput(g, x0, y, x1, mx, my) + 6;
-        pill(g, x0, y, x1, y + 13, tr(confirmLeave ? "celular.pet.leave_sure" : "celular.pet.leave"), confirmLeave ? RED : 0xFF8E8E93, mx, my, () -> {
+        pill(g, x0, y, x1, y + 13, tr(confirmLeave ? "celular.pet.leave_sure" : "celular.pet.leave"), confirmLeave ? RED : 0xFF9A948C, mx, my, () -> {
             if (confirmLeave) {
                 Mascota.send(MascotaNet.Pide.LEAVE, "", 0);
                 confirmLeave = false;

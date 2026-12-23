@@ -55,7 +55,7 @@ public class BoomScreen extends BaseScreen {
     }
 
     private Font font() {
-        return Minecraft.getInstance().font;
+        return Letra.get();
     }
 
     private void text(G g, String t, float x, float y, int color, float sc, boolean shadow) {
@@ -114,7 +114,7 @@ public class BoomScreen extends BaseScreen {
         if (m == null) {
             center(g, tr("celular.boom.no_table"), (sx0 + sx1) / 2F, (sy0 + sy1) / 2F - 4, 0xFFFFFFFF, 1F);
             button(g, (sx0 + sx1) / 2 - 40, (sy0 + sy1) / 2 + 10, (sx0 + sx1) / 2 + 40, (sy0 + sy1) / 2 + 26, tr("celular.boom.close"),
-                    0xFF8E8E93, mx, my, this::onClose);
+                    0xFF9A948C, mx, my, this::onClose);
             return;
         }
         if (!Tiendas.bool(m, "started", false)) {

@@ -338,7 +338,144 @@ public final class AutoTest {
     }
 
     private static final String[] APPS = {"insta", "gallery", "phone", "patreon", "settings", "music", "weather", "compass", "calc", "flash",
-            "messages", "notes", "map", "wallet", "activity", "shop", "pet", "boom", "sleep", "mobdex", "xcraft"};
+            "messages", "notes", "map", "wallet", "activity", "shop", "pet", "boom", "sleep", "mobdex", "xcraft", "cases"};
+
+    /** Una funda puesta de verdad (el pedido va al servidor). */
+    private static void funda(int f, int base, int dibujo) {
+        FundasApp.poner(f, base, dibujo);
+    }
+
+    private static void enFundas(int tab) {
+        if (ClientHooks.screen() instanceof PhoneScreen ps) {
+            ((FundasApp) ps.apps[D.APP_FUNDAS]).prueba(tab);
+        }
+    }
+
+    private static void diseno(Minecraft mc) {
+        add("bosquecito nevado", 4000, () -> {
+            cmd("fill 30 -61 -14 62 -61 14 minecraft:snow_block");
+            for (int[] a : new int[][]{{50, -7}, {53, -3}, {55, 2}, {52, 6}, {57, -8}, {58, 6}, {48, 9}, {47, -10}}) {
+                cmd("place feature minecraft:spruce " + a[0] + " -60 " + a[1]);
+            }
+            cmd("setblock 46 -60 -2 minecraft:campfire");
+            cmd("setblock 47 -60 2 minecraft:jack_o_lantern[facing=west]");
+            cmd("summon minecraft:snow_golem 46.5 -60 1.0 {NoAI:1b,Rotation:[90f,0f]}");
+            cmd("summon minecraft:sheep 44.6 -60 -2.6 {NoAI:1b,Rotation:[70f,0f]}");
+            cmd("summon minecraft:fox 43.8 -60 2.2 {NoAI:1b,Rotation:[110f,0f],Type:\"snow\"}");
+            cmd("tp @a 39.5 -60 0.5 -90 4");
+            Prefs.lockScreen = false;
+        });
+        photo("0_inicio_claro", 2500, () -> ClientHooks.open(new PhoneScreen(0, "home")));
+        photo("0_fundas_navidad", 2200, () -> {
+            funda(1, 0, 0);
+            ClientHooks.open(new PhoneScreen(0, "cases"));
+        });
+        add("funda en el celular", 200, () -> check(com.celular.Fundas.get(mc.player.getMainHandItem()) == 1, "funda_puesta "
+                + mc.player.getMainHandItem()));
+        photo("0_fundas_disenos", 1800, () -> {
+            funda(9, 0, 0);
+            enFundas(1);
+        });
+        photo("0_fundas_mia", 1800, () -> {
+            funda(com.celular.Fundas.PROPIAS + 1, FundasApp.COLORES[3], FundasApp.COLORES[2]);
+            enFundas(2);
+        });
+        for (int f = 1; f <= com.celular.Fundas.NAVIDAD; f++) {
+            int q = f;
+            photo("0_marco_" + com.celular.Fundas.CLAVES[f], 2000, () -> {
+                funda(q, 0, 0);
+                ClientHooks.open(new PhoneScreen(0, "home"));
+            });
+        }
+        photo("0_oscuro_ajustes", 1800, () -> {
+            Prefs.dark = true;
+            Prefs.wallpaper = 10;
+            ClientHooks.open(new PhoneScreen(0, "settings"));
+        });
+        photo("0_oscuro_inicio", 1800, () -> ClientHooks.open(new PhoneScreen(0, "home")));
+        add("claro otra vez", 300, () -> {
+            Prefs.dark = false;
+            Prefs.wallpaper = D.WALL_CALIDO;
+            close();
+        });
+        String[] fs = {"normal", "calido", "atardecer", "frio", "rosa", "noche", "navidad", "nevada", "foquitos"};
+        for (int i = 0; i < fs.length; i++) {
+            int q = i;
+            photo("0_camara_" + (i + 1) + "_" + fs[i], i == 0 ? 3000 : 700, () -> {
+                if (q == 0) {
+                    ClientHooks.open(new CameraScreen(0));
+                }
+                ((CameraScreen) ClientHooks.screen()).filtrar(q);
+            });
+        }
+        photo("0_camara_zoom", 1800, () -> {
+            CameraScreen c = (CameraScreen) ClientHooks.screen();
+            c.filtrar(1);
+            c.prueba(false, 2.4F);
+        });
+        photo("0_camara_selfie", 2500, () -> {
+            cmd("tp @a 42.0 -60 0.5 90 2");
+            CameraScreen c = (CameraScreen) ClientHooks.screen();
+            c.filtrar(7);
+            c.prueba(true, 1F);
+        });
+        add("foto con marco", 2500, () -> {
+            CameraScreen c = (CameraScreen) ClientHooks.screen();
+            c.filtrar(6);
+            c.pruebaFoto();
+        });
+        photo("0_galeria_foto", 2500, () -> {
+            CameraScreen.reiniciarFiltro();
+            ClientHooks.open(new PhoneScreen(0, "gallery"));
+            if (ClientHooks.screen() instanceof PhoneScreen ps) {
+                ((GalleryApp) ps.apps[2]).pruebaAbrir();
+            }
+        });
+        // en 3D: las fundas en la barra de objetos, en mi mano y en la de otro jugador
+        photo("0_3d_barra", 2500, () -> {
+            close();
+            onServer(sp -> {
+                for (int i = 0; i < 9; i++) {
+                    ItemStack st = new ItemStack(CelularReg.PHONES.get(i == 6 ? 2 : 0).get());
+                    com.celular.Fundas.poner(st, i < 6 ? i + 1 : i == 6 ? 0 : com.celular.Fundas.PROPIAS + i - 6, FundasApp.COLORES[i], FundasApp.COLORES[0]);
+                    sp.getInventory().setItem(i, st);
+                }
+            });
+            cmd("tp @a 39.5 -60 0.5 -90 4");
+        });
+        photo("0_3d_mano", 1800, () -> myScreen(PhoneUse.HOME));
+        add("otro jugador", 1500, () -> {
+            myScreen(PhoneUse.OFF);
+            ui(true);
+            makeFake();
+        });
+        int[][] v = {{1, 0, 0}, {2, 0, 0}, {3, 0, 0}, {4, 0, 0}, {5, 0, 0}, {6, 0, 0}, {9, 0, 0}, {com.celular.Fundas.PROPIAS + 1, FundasApp.COLORES[3], FundasApp.COLORES[2]}};
+        for (int[] q : v) {
+            photo("0_3d_" + com.celular.Fundas.CLAVES[q[0]], 1100, () -> {
+                com.celular.Fundas.poner(fake.getMainHandItem(), q[0], q[1], q[2]);
+                fakeUses(PhoneUse.INSTA, 25F);
+                lookFrom(FX - 0.25, FZ - 1.25, FX - 0.12, GROUND + 1.2, FZ);
+            });
+        }
+        photo("0_3d_foquitos_atras", 1300, () -> {
+            com.celular.Fundas.poner(fake.getMainHandItem(), 6, 0, 0);
+            lookFrom(FX - 0.9, FZ + 0.9, FX - 0.1, GROUND + 1.2, FZ - 0.35);
+        });
+        add("terminar diseño", 1500, () -> {
+            //#if MC >= 1.20.2
+            //$$ mc.level.removeEntity(fake.getId(), net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+            //#else
+            mc.level.removeEntity(fake.getId(), net.minecraft.world.entity.Entity.RemovalReason.DISCARDED);
+            //#endif
+            fake = null;
+            ui(false);
+            cmd("clear @a");
+            cmd("item replace entity @a hotbar.0 with celular:phone");
+            cmd("item replace entity @a hotbar.1 with celular:speaker");
+            cmd("item replace entity @a hotbar.2 with celular:headphones");
+            cmd("tp @a 0.5 -60 6.5 180 0");
+        });
+    }
 
     private static void build() {
         Minecraft mc = Minecraft.getInstance();
@@ -369,6 +506,8 @@ public final class AutoTest {
             ui(false);
         });
 
+        // ---- el diseño: fundas, cámara con filtros, claro y oscuro (con -Dcelular.autotest.solo=true, esto y una foto de cada app)
+        diseno(mc);
         // ---- el celular abierto: bloqueo, inicio y cada app (pantalla de 240 de alto: la más chica que da el juego)
         photo("1_bloqueo", 1800, () -> ClientHooks.openPhone(0));
         photo("1_inicio", 1800, () -> {
@@ -403,6 +542,10 @@ public final class AutoTest {
             c.prueba(true, 1F);
         });
         add("cerrar", 800, AutoTest::close);
+        if (Boolean.getBoolean("celular.autotest.solo")) {
+            fin();
+            return;
+        }
 
         // ---- Shopcraft: tiendas de ejemplo, una tienda por dentro y crear la mía (con fotos subidas de verdad)
         add("tiendas de ejemplo", 3000, () -> {
@@ -902,6 +1045,10 @@ public final class AutoTest {
 
         //#endif
 
+        fin();
+    }
+
+    private static void fin() {
         add("fin", 4000, () -> {
             close();
             com.celular.music.MusicPlayer.stop();

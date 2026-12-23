@@ -8,6 +8,8 @@ import random
 
 from PIL import Image, ImageDraw, ImageFilter
 
+import fundas
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "resources", "assets", "celular")
 TEX = os.path.join(ROOT, "textures")
 
@@ -118,12 +120,51 @@ def app_base(stops, angle=90):
     return big
 
 
+OUT = 192          # tamaño final de cada icono (el juego lo achica al tamaño exacto de la pantalla)
+
+
 def finish(big):
-    small = big.resize((S, S), Image.LANCZOS)
-    mask = rounded_mask(S, 14)
-    out = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    out.paste(small, (0, 0), mask)
+    """Esquinas «suaves» (superelipse, como en los celulares de verdad), un brillo muy leve arriba y el color hasta la orilla (sin negro)."""
+    small = big.convert("RGB").resize((OUT, OUT), Image.LANCZOS)
+    n = OUT * 4
+    m = Image.new("L", (n, n), 0)
+    pts = []
+    for i in range(720):
+        a = i * math.pi / 360
+        c, s_ = math.cos(a), math.sin(a)
+        pts.append((n / 2 + math.copysign(abs(c) ** (2 / 5), c) * n / 2, n / 2 + math.copysign(abs(s_) ** (2 / 5), s_) * n / 2))
+    ImageDraw.Draw(m).polygon(pts, fill=255)
+    out = small.convert("RGBA")
+    luz = Image.new("L", (1, OUT))
+    for y in range(OUT):
+        luz.putpixel((0, y), int(max(0, 26 * (1 - y / (OUT * .5)))))
+    out = Image.composite(Image.new("RGBA", out.size, (255, 255, 255, 255)), out, luz.resize((OUT, OUT)))
+    out.putalpha(m.resize((OUT, OUT), Image.LANCZOS))
     return out
+
+
+def icon_fundas():
+    """Fundas: la espalda de un celular con funda rosa y corazones, y otra navideña asomándose atrás."""
+    big = app_base([(0, hexc("#ffb27a")), (1, hexc("#f0647e"))], 60)
+    def carta(k, base, w, rot, x, y):
+        e = fundas.espalda(k)
+        if base:
+            e = Image.alpha_composite(Image.new("RGBA", e.size, base), e)
+        m = Image.new("L", e.size, 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, e.width - 1, e.height - 1), 56, fill=255)
+        d = ImageDraw.Draw(e)
+        d.rounded_rectangle((34, 40, 140, 150), 30, fill=(255, 255, 255, 235))
+        for (cx, cy) in ((66, 72), (106, 72), (66, 116)):
+            d.ellipse((cx - 17, cy - 17, cx + 17, cy + 17), fill=(40, 40, 52, 255))
+        e.putalpha(m)
+        e = e.resize((w, int(w * e.height / e.width)), Image.LANCZOS).rotate(rot, expand=True, resample=Image.BICUBIC)
+        sh = Image.new("RGBA", e.size, (90, 20, 40, 0))
+        sh.putalpha(e.getchannel("A").point(lambda v: v // 4))
+        big.paste(sh, (x + 6, y + 14), sh)
+        big.paste(e, (x, y), e)
+    carta("baston", None, 172, 14, 92, 74)
+    carta("p_corazones", "#ff86a8", 176, -9, 208, 92)
+    return finish(big)
 
 
 def U(v):
@@ -427,13 +468,11 @@ def icon_pet():
         pet = Image.new("RGBA", (C, C), (0, 0, 0, 0))
         pet.alpha_composite(body)
         pet.alpha_composite(face)
-        pet = pet.crop((6, 8, 42, 46)).resize((54, 57), Image.NEAREST)
+        pet = pet.crop((6, 8, 42, 46)).resize((144, 152), Image.NEAREST)
         out = small.copy()
-        out.alpha_composite(pet, (5, 6))
-        mask = rounded_mask(S, 14)
-        clean = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-        clean.paste(out, (0, 0), mask)
-        return clean
+        out.alpha_composite(pet, (24, 34))
+        out.putalpha(small.getchannel("A"))
+        return out
     return small
 
 
@@ -514,527 +553,21 @@ G = 24
 GS = 8
 
 
-def glyph(fn):
-    big = Image.new("RGBA", (G * GS, G * GS), (0, 0, 0, 0))
-    d = ImageDraw.Draw(big)
-    fn(d, lambda v: v * GS)
-    return big.resize((G, G), Image.LANCZOS)
-
-
-W = (255, 255, 255, 255)
-
-
-def g_heart(d, u):
-    pts = []
-    for i in range(0, 361, 3):
-        t = math.radians(i)
-        x = 16 * math.sin(t) ** 3
-        y = -(13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t))
-        pts.append((u(12) + x * u(20) / 34, u(12.5) + y * u(20) / 34))
-    d.line(pts + [pts[0]], fill=W, width=int(u(2.2)), joint="curve")
-
-
-def g_heart_full(d, u):
-    heart(d, u(12), u(12.5), u(21), W)
-
-
-def g_home(d, u):
-    d.line([(u(3), u(11)), (u(12), u(3.5)), (u(21), u(11))], fill=W, width=int(u(2.2)), joint="curve")
-    d.line([(u(6), u(10)), (u(6), u(20.5)), (u(18), u(20.5)), (u(18), u(10))], fill=W, width=int(u(2.2)), joint="curve")
-    d.rectangle((u(10), u(14), u(14), u(20.5)), fill=W)
-
-
-def g_plus(d, u):
-    d.rounded_rectangle((u(3), u(3), u(21), u(21)), u(5), outline=W, width=int(u(2.2)))
-    d.line([(u(12), u(7.5)), (u(12), u(16.5))], fill=W, width=int(u(2.2)))
-    d.line([(u(7.5), u(12)), (u(16.5), u(12))], fill=W, width=int(u(2.2)))
-
-
-def g_user(d, u):
-    d.ellipse((u(7.5), u(3), u(16.5), u(12)), fill=W)
-    d.pieslice((u(3.5), u(13), u(20.5), u(30)), 180, 360, fill=W)
-
-
-def g_call(d, u):
-    handset(d, u(12), u(12), u(20), 135, W)
-
-
-def g_hangup(d, u):
-    handset(d, u(12), u(13), u(22), 270, W)
-
-
-def g_camera(d, u):
-    d.rounded_rectangle((u(2.5), u(7), u(21.5), u(20)), u(3), fill=W)
-    d.rounded_rectangle((u(8), u(4), u(16), u(8)), u(1.5), fill=W)
-    d.ellipse((u(7.5), u(9), u(16.5), u(18)), fill=(0, 0, 0, 0))
-    d.ellipse((u(9.5), u(11), u(14.5), u(16)), fill=W)
-
-
-def g_switch(d, u):
-    d.arc((u(4), u(4), u(20), u(20)), 200, 340, fill=W, width=int(u(2.2)))
-    d.arc((u(4), u(4), u(20), u(20)), 20, 160, fill=W, width=int(u(2.2)))
-    d.polygon([(u(19.5), u(5)), (u(21.5), u(11)), (u(15.5), u(10))], fill=W)
-    d.polygon([(u(4.5), u(19)), (u(2.5), u(13)), (u(8.5), u(14))], fill=W)
-
-
-def g_trash(d, u):
-    d.line([(u(4), u(6)), (u(20), u(6))], fill=W, width=int(u(2.2)))
-    d.rectangle((u(9), u(3), u(15), u(6)), outline=W, width=int(u(1.8)))
-    d.polygon([(u(6), u(7)), (u(18), u(7)), (u(17), u(21)), (u(7), u(21))], outline=W, fill=None)
-    d.line([(u(6), u(7)), (u(7), u(21)), (u(17), u(21)), (u(18), u(7))], fill=W, width=int(u(2.2)), joint="curve")
-    d.line([(u(10), u(10)), (u(10), u(18))], fill=W, width=int(u(1.6)))
-    d.line([(u(14), u(10)), (u(14), u(18))], fill=W, width=int(u(1.6)))
-
-
-def g_back(d, u):
-    d.line([(u(15), u(4)), (u(7), u(12)), (u(15), u(20))], fill=W, width=int(u(2.8)), joint="curve")
-
-
-def g_next(d, u):
-    d.line([(u(9), u(4)), (u(17), u(12)), (u(9), u(20))], fill=W, width=int(u(2.8)), joint="curve")
-
-
-def g_send(d, u):
-    d.polygon([(u(2.5), u(11)), (u(21.5), u(3)), (u(14), u(21.5)), (u(11), u(13))], outline=W, fill=None)
-    d.line([(u(2.5), u(11)), (u(21.5), u(3)), (u(14), u(21.5)), (u(11), u(13)), (u(2.5), u(11))], fill=W, width=int(u(2)), joint="curve")
-
-
-def g_star(d, u):
-    star(d, u(12), u(12.5), u(10.5), W, 0.45)
-
-
-def g_wifi(d, u):
-    for r in (4, 8, 12):
-        d.arc((u(12 - r), u(19 - r), u(12 + r), u(19 + r)), 225, 315, fill=W, width=int(u(2.4)))
-    d.ellipse((u(10.5), u(17.5), u(13.5), u(20.5)), fill=W)
-
-
-def g_battery(d, u):
-    d.rounded_rectangle((u(1.5), u(7), u(19.5), u(17)), u(2.5), outline=W, width=int(u(1.6)))
-    d.rounded_rectangle((u(3.5), u(9), u(15), u(15)), u(1), fill=W)
-    d.rectangle((u(20.5), u(10), u(22), u(14)), fill=W)
-
-
-def g_signal(d, u):
-    for i, h in enumerate((5, 8, 12, 16)):
-        x = u(3 + i * 5)
-        d.rounded_rectangle((x, u(20 - h), x + u(3.2), u(20)), u(0.8), fill=W)
-
-
-def g_gallery(d, u):
-    d.rounded_rectangle((u(2.5), u(4), u(21.5), u(20)), u(3), outline=W, width=int(u(2)))
-    d.ellipse((u(14), u(7), u(18), u(11)), fill=W)
-    d.polygon([(u(4), u(18.5)), (u(10), u(11)), (u(14.5), u(16)), (u(16.5), u(14)), (u(20), u(18.5))], fill=W)
-
-
-def g_gear(d, u):
-    gear(d, u(12), u(12), u(10.5), W, (0, 0, 0, 0), 8)
-
-
-def g_bell(d, u):
-    d.pieslice((u(5), u(3), u(19), u(23)), 180, 360, fill=W)
-    d.rectangle((u(5), u(12.9), u(19), u(17)), fill=W)
-    d.polygon([(u(3), u(18.5)), (u(5), u(16)), (u(19), u(16)), (u(21), u(18.5))], fill=W)
-    d.ellipse((u(10), u(18.5), u(14), u(22)), fill=W)
-    d.ellipse((u(11), u(1.5), u(13), u(3.5)), fill=W)
-
-
-def g_mic(d, u):
-    d.rounded_rectangle((u(8.5), u(2.5), u(15.5), u(15)), u(3.5), fill=W)
-    d.arc((u(5), u(6), u(19), u(18.5)), 0, 180, fill=W, width=int(u(2)))
-    d.line([(u(12), u(18.5)), (u(12), u(21.5))], fill=W, width=int(u(2)))
-    d.line([(u(8), u(21.5)), (u(16), u(21.5))], fill=W, width=int(u(2)))
-
-
-def g_clock(d, u):
-    d.ellipse((u(2.5), u(2.5), u(21.5), u(21.5)), outline=W, width=int(u(2.2)))
-    d.line([(u(12), u(6.5)), (u(12), u(12)), (u(16), u(14.5))], fill=W, width=int(u(2.2)), joint="curve")
-
-
-def g_people(d, u):
-    d.ellipse((u(5), u(4), u(12), u(11)), fill=W)
-    d.pieslice((u(1.5), u(12.5), u(15.5), u(26.5)), 180, 360, fill=W)
-    d.ellipse((u(13.5), u(5.5), u(19), u(11)), fill=W)
-    d.pieslice((u(12.5), u(13), u(23), u(25)), 180, 360, fill=W)
-
-
-def g_close(d, u):
-    d.line([(u(5), u(5)), (u(19), u(19))], fill=W, width=int(u(2.8)))
-    d.line([(u(19), u(5)), (u(5), u(19))], fill=W, width=int(u(2.8)))
-
-
-def g_wallpaper(d, u):
-    d.rounded_rectangle((u(6), u(1.5), u(18), u(22.5)), u(2.5), outline=W, width=int(u(1.8)))
-    d.polygon([(u(7.5), u(19)), (u(11), u(12)), (u(13.5), u(16)), (u(15), u(14)), (u(16.5), u(19))], fill=W)
-    d.ellipse((u(12.5), u(5), u(15.5), u(8)), fill=W)
-
-
-def g_play(d, u):
-    d.polygon([(u(6), u(3.5)), (u(20.5), u(12)), (u(6), u(20.5))], fill=W)
-
-
-def g_pause(d, u):
-    d.rounded_rectangle((u(5), u(3.5), u(10), u(20.5)), u(1.2), fill=W)
-    d.rounded_rectangle((u(14), u(3.5), u(19), u(20.5)), u(1.2), fill=W)
-
-
-def g_prev(d, u):
-    d.rectangle((u(3.5), u(5), u(6.5), u(19)), fill=W)
-    d.polygon([(u(13), u(5)), (u(6.5), u(12)), (u(13), u(19))], fill=W)
-    d.polygon([(u(20.5), u(5)), (u(14), u(12)), (u(20.5), u(19))], fill=W)
-
-
-def g_skip(d, u):
-    d.rectangle((u(17.5), u(5), u(20.5), u(19)), fill=W)
-    d.polygon([(u(11), u(5)), (u(17.5), u(12)), (u(11), u(19))], fill=W)
-    d.polygon([(u(3.5), u(5)), (u(10), u(12)), (u(3.5), u(19))], fill=W)
-
-
-def g_shuffle(d, u):
-    w = int(u(2.2))
-    d.line([(u(2.5), u(7)), (u(8), u(7)), (u(15), u(17)), (u(19), u(17))], fill=W, width=w, joint="curve")
-    d.line([(u(2.5), u(17)), (u(8), u(17)), (u(15), u(7)), (u(19), u(7))], fill=W, width=w, joint="curve")
-    d.polygon([(u(18), u(3.5)), (u(22.5), u(7)), (u(18), u(10.5))], fill=W)
-    d.polygon([(u(18), u(13.5)), (u(22.5), u(17)), (u(18), u(20.5))], fill=W)
-
-
-def g_repeat(d, u):
-    w = int(u(2.2))
-    d.line([(u(4), u(13)), (u(4), u(8)), (u(18), u(8))], fill=W, width=w, joint="curve")
-    d.line([(u(20), u(11)), (u(20), u(16)), (u(6), u(16))], fill=W, width=w, joint="curve")
-    d.polygon([(u(17), u(4.5)), (u(21.5), u(8)), (u(17), u(11.5))], fill=W)
-    d.polygon([(u(7), u(12.5)), (u(2.5), u(16)), (u(7), u(19.5))], fill=W)
-
-
-def g_repeat1(d, u):
-    g_repeat(d, u)
-    d.rectangle((u(11), u(9.5), u(13.2), u(14.5)), fill=W)
-    d.polygon([(u(9.5), u(11)), (u(11), u(9.5)), (u(11), u(11.5))], fill=W)
-
-
-def g_folder(d, u):
-    d.polygon([(u(2.5), u(5)), (u(9.5), u(5)), (u(11.5), u(7.5)), (u(21.5), u(7.5)), (u(21.5), u(19.5)), (u(2.5), u(19.5))], fill=W)
-
-
-def g_note(d, u):
-    note(d, u(3), u(3), u(18), W)
-
-
-def speaker(d, u):
-    d.polygon([(u(2.5), u(9)), (u(7), u(9)), (u(12), u(4.5)), (u(12), u(19.5)), (u(7), u(15)), (u(2.5), u(15))], fill=W)
-
-
-def g_vol_low(d, u):
-    speaker(d, u)
-    d.arc((u(9), u(8), u(17), u(16)), -55, 55, fill=W, width=int(u(2)))
-
-
-def g_vol_high(d, u):
-    speaker(d, u)
-    d.arc((u(9), u(8), u(17), u(16)), -55, 55, fill=W, width=int(u(2)))
-    d.arc((u(9), u(4.5), u(21.5), u(19.5)), -55, 55, fill=W, width=int(u(2)))
-
-
-def g_refresh(d, u):
-    d.arc((u(4), u(4), u(20), u(20)), 40, 330, fill=W, width=int(u(2.4)))
-    d.polygon([(u(14.5), u(2.5)), (u(21.5), u(5)), (u(16), u(10))], fill=W)
-
-
-def g_down(d, u):
-    d.line([(u(4), u(9)), (u(12), u(16)), (u(20), u(9))], fill=W, width=int(u(2.8)), joint="curve")
-
-
-def g_sun(d, u):
-    d.ellipse((u(7), u(7), u(17), u(17)), fill=W)
-    for i in range(8):
-        a = math.radians(i * 45)
-        d.line([(u(12 + math.cos(a) * 7.5), u(12 + math.sin(a) * 7.5)), (u(12 + math.cos(a) * 10.5), u(12 + math.sin(a) * 10.5))],
-               fill=W, width=int(u(2)))
-
-
-def g_moon(d, u):
-    big = Image.new("L", (int(u(24)), int(u(24))), 0)
-    dd = ImageDraw.Draw(big)
-    dd.ellipse((u(3), u(3), u(21), u(21)), fill=255)
-    dd.ellipse((u(9), u(0), u(25), u(16)), fill=0)
-    d.bitmap((0, 0), big, fill=W)
-
-
-def g_cloud(d, u):
-    cloud(d, u(2), u(5), u(20), W)
-
-
-def g_rain(d, u):
-    cloud(d, u(2), u(2), u(20), W)
-    for x in (7, 12, 17):
-        d.line([(u(x), u(17)), (u(x - 1.5), u(21.5))], fill=W, width=int(u(1.8)))
-
-
-def g_storm(d, u):
-    cloud(d, u(2), u(1.5), u(20), W)
-    d.polygon([(u(12.5), u(14)), (u(8.5), u(19)), (u(11.5), u(19)), (u(10), u(23)), (u(15.5), u(17)), (u(12.5), u(17))], fill=W)
-
-
-def g_pin(d, u):
-    d.pieslice((u(5), u(2.5), u(19), u(16.5)), 150, 390, fill=W)
-    d.polygon([(u(6.2), u(13)), (u(12), u(22)), (u(17.8), u(13))], fill=W)
-    d.ellipse((u(9.5), u(7), u(14.5), u(12)), fill=(0, 0, 0, 0))
-
-
-def g_nav(d, u):
-    d.polygon([(u(12), u(2.5)), (u(20), u(21)), (u(12), u(16.5)), (u(4), u(21))], fill=W)
-
-
-def g_skull(d, u):
-    d.ellipse((u(4), u(2.5), u(20), u(17)), fill=W)
-    d.rectangle((u(7.5), u(14), u(16.5), u(20.5)), fill=W)
-    d.ellipse((u(7), u(8), u(11), u(12)), fill=(0, 0, 0, 0))
-    d.ellipse((u(13), u(8), u(17), u(12)), fill=(0, 0, 0, 0))
-    d.rectangle((u(10.5), u(17.5), u(11.3), u(20.5)), fill=(0, 0, 0, 0))
-    d.rectangle((u(12.7), u(17.5), u(13.5), u(20.5)), fill=(0, 0, 0, 0))
-
-
-def g_lock(d, u):
-    d.rounded_rectangle((u(4.5), u(10.5), u(19.5), u(21.5)), u(2), fill=W)
-    d.arc((u(7), u(3), u(17), u(15)), 180, 360, fill=W, width=int(u(2.4)))
-    d.line([(u(7.6), u(8.5)), (u(7.6), u(11))], fill=W, width=int(u(2.4)))
-    d.line([(u(16.4), u(8.5)), (u(16.4), u(11))], fill=W, width=int(u(2.4)))
-
-
-def g_sliders(d, u):
-    for y, k in ((6, 15), (12, 8), (18, 13)):
-        d.line([(u(3), u(y)), (u(21), u(y))], fill=W, width=int(u(2)))
-        d.ellipse((u(k - 2.8), u(y - 2.8), u(k + 2.8), u(y + 2.8)), fill=W)
-
-
-def g_upload(d, u):
-    cloud(d, u(1.5), u(3), u(21), W)
-    d.polygon([(u(12), u(8)), (u(7), u(13.5)), (u(10), u(13.5)), (u(10), u(19)), (u(14), u(19)), (u(14), u(13.5)), (u(17), u(13.5))],
-              fill=(0, 0, 0, 0))
-
-
-def g_speaker(d, u):
-    d.polygon([(u(3), u(9)), (u(7.5), u(9)), (u(13), u(4)), (u(13), u(20)), (u(7.5), u(15)), (u(3), u(15))], fill=W)
-    d.arc((u(10), u(7.5), u(18), u(16.5)), 300, 60, fill=W, width=int(u(2)))
-    d.arc((u(10), u(4), u(22), u(20)), 300, 60, fill=W, width=int(u(2)))
-
-
-def g_headphones(d, u):
-    d.arc((u(3.5), u(3.5), u(20.5), u(21)), 180, 360, fill=W, width=int(u(2.4)))
-    d.rounded_rectangle((u(2.5), u(12), u(8), u(21)), u(2), fill=W)
-    d.rounded_rectangle((u(16), u(12), u(21.5), u(21)), u(2), fill=W)
-
-
-def g_globe(d, u):
-    d.ellipse((u(3), u(3), u(21), u(21)), outline=W, width=int(u(2)))
-    d.ellipse((u(8), u(3), u(16), u(21)), outline=W, width=int(u(1.6)))
-    d.line([(u(3.5), u(12)), (u(20.5), u(12))], fill=W, width=int(u(1.6)))
-    d.line([(u(5.5), u(7.5)), (u(18.5), u(7.5))], fill=W, width=int(u(1.3)))
-    d.line([(u(5.5), u(16.5)), (u(18.5), u(16.5))], fill=W, width=int(u(1.3)))
-
-
-def g_crown(d, u):
-    d.polygon([(u(3), u(8)), (u(7.5), u(12.5)), (u(12), u(5)), (u(16.5), u(12.5)), (u(21), u(8)), (u(19), u(18)), (u(5), u(18))], fill=W)
-    d.rectangle((u(5), u(19.2), u(19), u(21)), fill=W)
-
-
-def g_thumb(d, u):
-    d.rounded_rectangle((u(3), u(11), u(7), u(21)), u(1), fill=W)
-    d.polygon([(u(8), u(11)), (u(12), u(3.5)), (u(14.5), u(4.5)), (u(13.5), u(10)), (u(20), u(10)), (u(21), u(12.5)),
-               (u(18.5), u(21)), (u(8), u(21))], fill=W)
-
-
-def g_download(d, u):
-    cloud(d, u(1.5), u(3), u(21), W)
-    d.polygon([(u(12), u(19.5)), (u(7), u(14)), (u(10), u(14)), (u(10), u(8.5)), (u(14), u(8.5)), (u(14), u(14)), (u(17), u(14))],
-              fill=(0, 0, 0, 0))
-
-
-def g_queue(d, u):
-    for y in (5, 10.5):
-        d.rounded_rectangle((u(3), u(y), u(16), u(y + 2.4)), u(1), fill=W)
-    d.rounded_rectangle((u(3), u(16), u(11), u(18.4)), u(1), fill=W)
-    d.polygon([(u(14), u(14)), (u(21), u(17.5)), (u(14), u(21))], fill=W)
-
-
-def g_chat(d, u):
-    d.rounded_rectangle((u(2.5), u(3.5), u(21.5), u(16.5)), u(4), fill=W)
-    d.polygon([(u(6), u(15)), (u(5), u(21.5)), (u(12), u(15.5))], fill=W)
-    for x in (7.5, 12, 16.5):
-        d.ellipse((u(x - 1.3), u(8.7), u(x + 1.3), u(11.3)), fill=(0, 0, 0, 0))
-
-
-def g_map(d, u):
-    d.polygon([(u(2.5), u(5)), (u(8.5), u(3)), (u(15.5), u(5)), (u(21.5), u(3)), (u(21.5), u(19)), (u(15.5), u(21)), (u(8.5), u(19)),
-               (u(2.5), u(21))], fill=W)
-    d.line([(u(8.5), u(3.5)), (u(8.5), u(19))], fill=(0, 0, 0, 0), width=int(u(1.3)))
-    d.line([(u(15.5), u(5)), (u(15.5), u(20.5))], fill=(0, 0, 0, 0), width=int(u(1.3)))
-
-
-def g_notes(d, u):
-    d.rounded_rectangle((u(4), u(2.5), u(20), u(21.5)), u(2.5), fill=W)
-    for y in (8, 12, 16):
-        d.line([(u(7.5), u(y)), (u(16.5), u(y))], fill=(0, 0, 0, 0), width=int(u(1.5)))
-
-
-def g_flash(d, u):
-    d.polygon([(u(5), u(3)), (u(19), u(3)), (u(16), u(10)), (u(8), u(10))], fill=W)
-    d.rounded_rectangle((u(8.5), u(10), u(15.5), u(21.5)), u(1.5), fill=W)
-    d.ellipse((u(10.6), u(13), u(13.4), u(15.8)), fill=(0, 0, 0, 0))
-
-
-def g_wallet(d, u):
-    d.rounded_rectangle((u(2.5), u(5.5), u(21.5), u(20.5)), u(3), fill=W)
-    d.rounded_rectangle((u(13.5), u(10), u(22.5), u(16)), u(2), fill=(0, 0, 0, 0))
-    d.ellipse((u(16), u(11.8), u(18.4), u(14.2)), fill=W)
-    d.line([(u(4.5), u(5.5)), (u(17), u(2.5))], fill=W, width=int(u(2)))
-
-
-def g_stopwatch(d, u):
-    d.ellipse((u(4), u(5.5), u(20), u(21.5)), outline=W, width=int(u(2.2)))
-    d.rectangle((u(10), u(2), u(14), u(4)), fill=W)
-    d.line([(u(12), u(13.5)), (u(12), u(8.5))], fill=W, width=int(u(2)))
-    d.line([(u(17.5), u(5.5)), (u(19.5), u(3.5))], fill=W, width=int(u(2)))
-
-
-def g_alarm(d, u):
-    d.ellipse((u(4), u(4.5), u(20), u(20.5)), outline=W, width=int(u(2.2)))
-    d.line([(u(12), u(12.5)), (u(12), u(8))], fill=W, width=int(u(2)))
-    d.line([(u(12), u(12.5)), (u(15.5), u(14.5))], fill=W, width=int(u(2)))
-    d.line([(u(3), u(6)), (u(6.5), u(2.5))], fill=W, width=int(u(2.2)))
-    d.line([(u(21), u(6)), (u(17.5), u(2.5))], fill=W, width=int(u(2.2)))
-    d.line([(u(7), u(19.5)), (u(5), u(22))], fill=W, width=int(u(2)))
-    d.line([(u(17), u(19.5)), (u(19), u(22))], fill=W, width=int(u(2)))
-
-
-def g_link(d, u):
-    d.rounded_rectangle((u(2.5), u(8), u(13.5), u(16)), u(4), outline=W, width=int(u(2.2)))
-    d.rounded_rectangle((u(10.5), u(8), u(21.5), u(16)), u(4), outline=W, width=int(u(2.2)))
-
-
-def g_search(d, u):
-    d.ellipse((u(3), u(3), u(16), u(16)), outline=W, width=int(u(2.4)))
-    d.line([(u(14), u(14)), (u(20.5), u(20.5))], fill=W, width=int(u(3)))
-
-
-def g_lyrics(d, u):
-    # globo de texto con renglones (la letra)
-    d.rounded_rectangle((u(2.5), u(3), u(21.5), u(17)), u(4), fill=W)
-    d.polygon([(u(15), u(16)), (u(19), u(21.5)), (u(19.5), u(16))], fill=W)
-    for y, x1 in ((7.2, 17.5), (10.2, 15), (13.2, 12)):
-        d.line([(u(6.5), u(y)), (u(x1), u(y))], fill=(0, 0, 0, 0), width=int(u(1.5)))
-
-
-def g_steps(d, u):
-    # dos huellas
-    for ox, oy in ((2.5, 9), (12, 2.5)):
-        d.ellipse((u(ox), u(oy), u(ox + 7), u(oy + 9.5)), fill=W)
-        d.ellipse((u(ox + 1), u(oy + 10.5), u(ox + 6), u(oy + 14)), fill=W)
-
-
-def g_pick(d, u):
-    # pico (de minar): mango en diagonal y la cabeza curva atravesada
-    import math
-    d.line([(u(3.5), u(20.5)), (u(15.5), u(8.5))], fill=W, width=int(u(2.8)))
-    outer, inner = [], []
-    for i in range(0, 21):
-        a = math.radians(-45 + (i - 10) * 4.6)
-        w = 1 - abs(i - 10) / 10 * 0.6
-        outer.append((u(5 + (13.5 + 1.6 * w) * math.cos(a)), u(19 + (13.5 + 1.6 * w) * math.sin(a))))
-        inner.append((u(5 + (13.5 - 1.6 * w) * math.cos(a)), u(19 + (13.5 - 1.6 * w) * math.sin(a))))
-    d.polygon(outer + inner[::-1], fill=W)
-
-
-def g_sword(d, u):
-    d.polygon([(u(20.5), u(3.5)), (u(20.5), u(7)), (u(10), u(17.5)), (u(6.5), u(14))], fill=W)
-    d.line([(u(4), u(13)), (u(11), u(20))], fill=W, width=int(u(2.4)))
-    d.line([(u(7.5), u(16.5)), (u(3.5), u(20.5))], fill=W, width=int(u(2.6)))
-
-
-def g_flame(d, u):
-    d.polygon([(u(12), u(2)), (u(15.5), u(7)), (u(18.5), u(10.5)), (u(19.5), u(15)), (u(17.5), u(19.5)), (u(12), u(22)), (u(6.5), u(19.5)),
-               (u(4.5), u(15)), (u(5.5), u(10.5)), (u(8), u(13)), (u(9), u(8))], fill=W)
-    d.polygon([(u(12), u(12)), (u(14.8), u(16)), (u(14.5), u(19)), (u(12), u(20.5)), (u(9.5), u(19)), (u(9.2), u(16))], fill=(0, 0, 0, 0))
-
-
-def g_trophy(d, u):
-    d.rounded_rectangle((u(6.5), u(3), u(17.5), u(13)), u(4), fill=W)
-    d.arc((u(2.5), u(4.5), u(9), u(11.5)), 90, 270, fill=W, width=int(u(1.8)))
-    d.arc((u(15), u(4.5), u(21.5), u(11.5)), 270, 90, fill=W, width=int(u(1.8)))
-    d.rectangle((u(10.8), u(12.5), u(13.2), u(17)), fill=W)
-    d.rounded_rectangle((u(7), u(17), u(17), u(21)), u(1), fill=W)
-
-
-def g_chart(d, u):
-    for x0, y0 in ((3.5, 12), (9.5, 6), (15.5, 9)):
-        d.rounded_rectangle((u(x0), u(y0), u(x0 + 4.8), u(20.5)), u(1), fill=W)
-
-
-def g_target(d, u):
-    d.ellipse((u(2.5), u(2.5), u(21.5), u(21.5)), outline=W, width=int(u(2)))
-    d.ellipse((u(7), u(7), u(17), u(17)), outline=W, width=int(u(2)))
-    d.ellipse((u(10.5), u(10.5), u(13.5), u(13.5)), fill=W)
-
-
-def g_wave(d, u):
-    import math
-    for yy in (8, 14):
-        pts = [(u(2.5 + i * 0.5), u(yy + 2.2 * math.sin(i * 0.5 / 3.2 * math.pi))) for i in range(0, 39)]
-        d.line(pts, fill=W, width=int(u(2.2)))
-
-
-def g_monitor(d, u):
-    d.rounded_rectangle((u(2.5), u(3.5), u(21.5), u(16)), u(2), outline=W, width=int(u(2.2)))
-    d.rectangle((u(10.5), u(16), u(13.5), u(19)), fill=W)
-    d.rounded_rectangle((u(7), u(19), u(17), u(21)), u(1), fill=W)
-
-
-def g_cast(d, u):
-    # alguien transmitiendo (ondas a los lados)
-    d.ellipse((u(9.5), u(9.5), u(14.5), u(14.5)), fill=W)
-    d.arc((u(5.5), u(5.5), u(18.5), u(18.5)), 140, 220, fill=W, width=int(u(2)))
-    d.arc((u(5.5), u(5.5), u(18.5), u(18.5)), 320, 40, fill=W, width=int(u(2)))
-    d.arc((u(1.5), u(1.5), u(22.5), u(22.5)), 140, 220, fill=W, width=int(u(2)))
-    d.arc((u(1.5), u(1.5), u(22.5), u(22.5)), 320, 40, fill=W, width=int(u(2)))
-
-
-def g_jump(d, u):
-    d.polygon([(u(12), u(2.5)), (u(19), u(10)), (u(14.5), u(10)), (u(14.5), u(16)), (u(9.5), u(16)), (u(9.5), u(10)), (u(5), u(10))], fill=W)
-    d.rounded_rectangle((u(4), u(18.5), u(20), u(21)), u(1), fill=W)
-
-
-def g_medal(d, u):
-    d.polygon([(u(6), u(2.5)), (u(10.5), u(2.5)), (u(13), u(9)), (u(9.5), u(10))], fill=W)
-    d.polygon([(u(18), u(2.5)), (u(13.5), u(2.5)), (u(11), u(9)), (u(14.5), u(10))], fill=W)
-    d.ellipse((u(5.5), u(9), u(18.5), u(22)), fill=W)
-    d.ellipse((u(8.5), u(12), u(15.5), u(19)), outline=(0, 0, 0, 0), width=int(u(1.4)))
-
-
-def g_calendar(d, u):
-    d.rounded_rectangle((u(3), u(4.5), u(21), u(21)), u(2.5), fill=W)
-    d.rectangle((u(4.5), u(9.5), u(19.5), u(19.5)), fill=(0, 0, 0, 0))
-    for x in (7, 17):
-        d.rounded_rectangle((u(x - 1.2), u(2.5), u(x + 1.2), u(6.5)), u(1), fill=W)
-    for x, y in ((8, 12.5), (12, 12.5), (16, 12.5), (8, 16.5), (12, 16.5)):
-        d.rectangle((u(x - 1.3), u(y - 1.3), u(x + 1.3), u(y + 1.3)), fill=W)
-
-
-def g_wing(d, u):
-    # alas (élitros)
-    d.polygon([(u(11), u(5)), (u(3), u(8)), (u(2.5), u(14)), (u(6), u(20.5)), (u(11), u(12))], fill=W)
-    d.polygon([(u(13), u(5)), (u(21), u(8)), (u(21.5), u(14)), (u(18), u(20.5)), (u(13), u(12))], fill=W)
-
-
-GLYPHS = [g_heart, g_heart_full, g_home, g_plus, g_user, g_call, g_hangup, g_camera,
-          g_switch, g_trash, g_back, g_send, g_star, g_wifi, g_battery, g_signal,
-          g_gallery, g_gear, g_mic, g_bell, g_clock, g_people, g_close, g_wallpaper,
-          g_next, g_play, g_pause, g_prev, g_skip, g_shuffle, g_repeat, g_repeat1,
-          g_folder, g_note, g_vol_low, g_vol_high, g_refresh, g_down, g_sun, g_moon,
-          g_rain, g_storm, g_cloud, g_pin, g_nav, g_skull, g_lock, g_sliders,
-          g_upload, g_speaker, g_headphones, g_globe, g_crown, g_thumb, g_download, g_queue,
-          g_chat, g_map, g_notes, g_flash, g_wallet, g_stopwatch, g_alarm, g_link,
-          g_search, g_lyrics, g_steps, g_pick, g_sword, g_flame, g_trophy, g_chart,
-          g_target, g_wave, g_monitor, g_cast, g_jump, g_medal, g_calendar, g_wing]
+IC = 96            # tamaño de cada icono en ui.png (el juego los achica al tamaño exacto)
+
+
+def glifos():
+    """Los iconos son de Phosphor Icons (licencia MIT, herramientas/fuentes): el orden es el de fuentes/iconos.txt y el de D.java."""
+    import io
+    import cairosvg
+    aqui = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fuentes")
+    out = []
+    for n in open(os.path.join(aqui, "iconos.txt")).read().split():
+        im = Image.open(io.BytesIO(cairosvg.svg2png(url=os.path.join(aqui, "iconos", n + ".svg"), output_width=IC, output_height=IC))).convert("RGBA")
+        b = Image.new("RGBA", im.size, (255, 255, 255, 0))
+        b.putalpha(im.getchannel("A"))
+        out.append(b)
+    return out
 
 
 # =====================================================================================================================
@@ -1931,6 +1464,7 @@ def phone3d():
             el["shade"] = False
     with open(os.path.join(models, "phone3d", "base_lit.json"), "w") as fh:
         json.dump(lit, fh, indent=2)
+    phone3d.bases = (base, ear, lit)
     for case in CASES:
         overrides, entries = [], []
         for i, n in enumerate(SCREENS, 1):
@@ -1949,6 +1483,7 @@ def phone3d():
             json.dump({"model": {"type": "minecraft:range_dispatch", "property": "minecraft:custom_model_data", "index": 0,
                                  "fallback": {"type": "minecraft:model", "model": f"celular:item/{case}"}, "entries": entries}}, fh,
                       indent=2)
+    fundas.generar(TEX, ROOT, CASES, SCREENS, base, ear, lit)
 
 
 # =====================================================================================================================
@@ -2215,19 +1750,21 @@ def main():
     linterna_hud()
     linterna_mundo()
     apps = [icon_insta(), icon_camera(), icon_gallery(), icon_phone(), icon_patreon(), icon_settings(), icon_music(), icon_weather(),
-            icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet(), icon_activity(), icon_shop(), icon_pet(), icon_boom(), icon_sleep(), icon_mobdex(), icon_xcraft()]
-    atlas = Image.new("RGBA", (S * len(apps), S), (0, 0, 0, 0))
+            icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet(), icon_activity(), icon_shop(), icon_pet(), icon_boom(), icon_sleep(), icon_mobdex(), icon_xcraft(), icon_fundas()]
+    atlas = Image.new("RGBA", (OUT * 8, OUT * ((len(apps) + 7) // 8)), (255, 255, 255, 0))
     for i, a in enumerate(apps):
-        atlas.paste(a, (i * S, 0))
+        atlas.paste(a, ((i % 8) * OUT, (i // 8) * OUT))
     save(atlas, "gui/apps.png", blur=True)
-    ui = Image.new("RGBA", (G * 8, G * ((len(GLYPHS) + 7) // 8)), (0, 0, 0, 0))
-    for i, fn in enumerate(GLYPHS):
-        ui.paste(glyph(fn), ((i % 8) * G, (i // 8) * G))
+    g = glifos()
+    ui = Image.new("RGBA", (IC * 8, IC * ((len(g) + 7) // 8)), (255, 255, 255, 0))
+    for i, im in enumerate(g):
+        ui.paste(im, ((i % 8) * IC, (i // 8) * IC))
     save(ui, "gui/ui.png", blur=True)
     walls = [wall_sunset(), wall_night(), wall_ocean(), wall_aurora(), wall_pastel(), wall_forest(), wall_synthwave(), wall_galaxy()]
-    wa = Image.new("RGBA", (WW * len(walls), WH), (0, 0, 0, 255))
+    walls = [w.convert("RGB").resize((WW * 2, WH * 2), Image.NEAREST) for w in walls] + [fundas.fondo(k) for k in ("calido", "durazno", "navidad", "nevada")]
+    wa = Image.new("RGB", (WW * 2 * 6, WH * 2 * 2))
     for i, w in enumerate(walls):
-        wa.paste(w.convert("RGBA"), (i * WW, 0))
+        wa.paste(w, ((i % 6) * WW * 2, (i // 6) * WH * 2))
     save(wa.convert("RGB").convert("RGBA"), "gui/wallpapers.png", blur=True)
     print("texturas listas en", TEX)
 

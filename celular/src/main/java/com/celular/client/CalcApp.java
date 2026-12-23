@@ -64,7 +64,7 @@ final class CalcApp extends App {
             g.push();
             g.translate(s.dx1 - 6 - f.width(calc.pending()) * 0.75F, top - 14 - 8 * sc - 10, 0);
             g.scale(0.75F, 0.75F, 1);
-            g.drawString(f, calc.pending(), 0, 0, 0xFF8E8E93, false);
+            g.drawString(f, calc.pending(), 0, 0, 0xFF9A948C, false);
             g.pop();
         }
         long now = System.currentTimeMillis();

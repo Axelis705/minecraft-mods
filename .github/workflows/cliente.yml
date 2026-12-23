@@ -16,6 +16,9 @@ on:
       mod:
         description: 'Qué mod probar: celular o casino (sala recreativa)'
         default: 'celular'
+      solo:
+        description: 'true = solo las fotos del diseño del celular (más rápido, en español)'
+        default: 'false'
 
 jobs:
   preparar:
@@ -101,6 +104,7 @@ jobs:
           narrator:0
           maxFps:60
           EOF
+          [ "${{ github.event.inputs.solo }}" = "true" ] && echo 'lang:es_mx' >> $P/run/options.txt || true
           printf 'earlyWindowControl = false\n' > $P/run/config/fml.toml
           if [ "${{ matrix.mc }}" = "1.20.1" ]; then
           cat >> $P/build.gradle <<'EOF'
@@ -109,6 +113,7 @@ jobs:
               runs {
                   client {
                       property "${System.getenv('M')}.autotest", 'true'
+                      property 'celular.autotest.solo', '${{ github.event.inputs.solo }}'
                       property 'celular.autotest.video', '${{ github.event.inputs.video }}'
                       args '--quickPlaySingleplayer', 'prueba', '--width', '1280', '--height', '720'
                   }
@@ -122,6 +127,7 @@ jobs:
               runs {
                   named('client') {
                       systemProperty "${System.getenv('M')}.autotest", 'true'
+                      systemProperty 'celular.autotest.solo', '${{ github.event.inputs.solo }}'
                       systemProperty 'celular.autotest.video', '${{ github.event.inputs.video }}'
                       args '--quickPlaySingleplayer', 'prueba', '--width', '1280', '--height', '720'
                   }

@@ -63,52 +63,19 @@ public final class PhoneUse {
 
     /** La pantalla que muestra este celular (0 = apagada). */
     public static int get(ItemStack s) {
-        //#if MC >= 1.21.4
-        //$$ net.minecraft.world.item.component.CustomModelData c = s.get(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA);
-        //$$ return c == null || c.floats().isEmpty() ? 0 : Math.round(c.floats().get(0));
-        //#elif MC >= 1.20.5
-        //$$ net.minecraft.world.item.component.CustomModelData c = s.get(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA);
-        //$$ return c == null ? 0 : c.value();
-        //#else
-        net.minecraft.nbt.CompoundTag t = s.getTag();
-        return t == null ? 0 : t.getInt("CustomModelData");
-        //#endif
+        return Fundas.numero(s) % 100;
     }
 
+    /** Cambia la pantalla sin quitarle la funda. */
     public static void put(ItemStack s, int v) {
-        if (get(s) == v) {
-            return;
+        int n = Fundas.numero(s);
+        if (n % 100 != v) {
+            Fundas.numero(s, n / 100 * 100 + v, Fundas.colores(s));
         }
-        //#if MC >= 1.21.4
-        //$$ if (v == 0) {
-        //$$     s.remove(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA);
-        //$$ } else {
-        //$$     s.set(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA,
-        //$$             new net.minecraft.world.item.component.CustomModelData(java.util.List.of((float) v), java.util.List.of(), java.util.List.of(), java.util.List.of()));
-        //$$ }
-        //#elif MC >= 1.20.5
-        //$$ if (v == 0) {
-        //$$     s.remove(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA);
-        //$$ } else {
-        //$$     s.set(net.minecraft.core.component.DataComponents.CUSTOM_MODEL_DATA, new net.minecraft.world.item.component.CustomModelData(v));
-        //$$ }
-        //#else
-        if (v == 0) {
-            net.minecraft.nbt.CompoundTag t = s.getTag();
-            if (t != null) {
-                t.remove("CustomModelData");
-                if (t.isEmpty()) {
-                    s.setTag(null);
-                }
-            }
-        } else {
-            s.getOrCreateTag().putInt("CustomModelData", v);
-        }
-        //#endif
     }
 
     /** El celular que tiene en la mano (primero la derecha), o null. */
-    private static ItemStack inHand(ServerPlayer p) {
+    static ItemStack inHand(ServerPlayer p) {
         if (p.getMainHandItem().getItem() instanceof PhoneItem) {
             return p.getMainHandItem();
         }

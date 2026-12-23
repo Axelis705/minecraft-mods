@@ -186,7 +186,7 @@ public final class PhoneHud {
         if (ClientHooks.screen() instanceof CameraScreen) {
             return; // nada encima de las fotos
         }
-        Font font = mc.font;
+        Font font = Letra.get();
         Flash.hud(g, mc, sw, sh);                 // el haz de la linterna de noche (lo más abajo)
         LetrasHud.render(g, sw, sh);              // las letras de la canción, debajo de todo lo demás
         boolean phoneOpen = ClientHooks.screen() instanceof PhoneScreen;

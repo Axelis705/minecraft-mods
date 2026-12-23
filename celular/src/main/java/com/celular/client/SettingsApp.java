@@ -90,9 +90,9 @@ final class SettingsApp extends App {
         int top = header(g, "celular.app.settings", false, mx, my);
         int x0 = s.dx0 + 6, x1 = s.dx1 - 6;
         // todo lo de abajo se desplaza
-        int[] colors = {0xFF636366, 0xFF5856D6, 0xFFFF3B30, 0xFF30D158, 0xFFFF9F0A, 0xFF34C759, 0xFFFA233B, 0xFFFF2D55, 0xFF1DB954, 0xFF0A84FF,
+        int[] colors = {0xFF6E6862, 0xFF5856D6, 0xFFFF3B30, 0xFF30D158, 0xFFFF9F0A, 0xFF34C759, 0xFFFA233B, 0xFFFF2D55, 0xFF1DB954, 0xFF0A84FF,
                 0xFFBF5AF2, 0xFFFF2D92, 0xFF64D2FF, 0xFFFFD60A, 0xFF30B0C7, 0xFFFF9500, 0xFFFF9F0A};
-        int[] icons = {D.MOON, D.LOCK, D.CHECK, D.CHAT, D.CAMERA, D.GALLERY, D.NOTE, D.NOTE, D.SPEAKER, D.HEADPHONES, D.STAR, D.NOTE, D.QUEUE, D.CHAT,
+        int[] icons = {D.MOON, D.LOCK, D.BELL, D.CHAT, D.CAMERA, D.GALLERY, D.NOTE, D.NOTE, D.SPEAKER, D.HEADPHONES, D.STAR, D.NOTE, D.QUEUE, D.CHAT,
                 D.GLOBE, D.PIN, D.STEPS};
         Component about = Component.translatable("celular.settings.about").withStyle(ChatFormatting.BOLD);
         java.util.List<net.minecraft.util.FormattedCharSequence> aboutLines = f.split(Component.translatable("celular.settings.about_text"),
@@ -102,7 +102,7 @@ final class SettingsApp extends App {
         g.scissor(s.dx0, top, s.dx1, s.cy1);
         int y = top + 6 - scroll.off();
         // fondo de pantalla
-        D.rr(g, x0, y, x1, y + 22, 6, s.card());
+        D.rr(g, x0, y, x1, y + 22, 9, s.card());
         boolean hw = s.in(mx, my, x0, Math.max(y, top), x1, y + 22);
         D.rr(g, x0 + 4, y + 4, x0 + 18, y + 18, 4, 0xFF5E5CE6);
         D.icon(g, D.WALLPAPER, x0 + 5, y + 5, 12, 0xFFFFFFFF);
@@ -113,7 +113,7 @@ final class SettingsApp extends App {
             scroll.reset();
         });
         y += 28;
-        D.rr(g, x0, y, x1, y + TOGGLES.length * 22, 6, s.card());
+        D.rr(g, x0, y, x1, y + TOGGLES.length * 22, 9, s.card());
         for (int i = 0; i < TOGGLES.length; i++) {
             int ry = y + i * 22;
             D.rr(g, x0 + 4, ry + 4, x0 + 18, ry + 18, 4, colors[i]);
@@ -124,7 +124,7 @@ final class SettingsApp extends App {
             int sx = x1 - 26, sy = ry + 6;
             Anim.toggle(g, sx, sy, on, "set:" + TOGGLES[i]);
             if (i < TOGGLES.length - 1) {
-                g.fill(x0 + 23, ry + 21, x1, ry + 22, s.line());
+                D.hair(g, x0 + 23, ry + 21, x1, s.line());
             }
             int ti = i;
             hitIn(x0, ry, x1, ry + 22, top, s.cy1, () -> flip(ti));
@@ -144,33 +144,31 @@ final class SettingsApp extends App {
         g.noScissor();
     }
 
-    private int wallCell() {
-        return (s.dw() - 16) / 3;
-    }
-
-    /** Alto de cada fondo en la lista (más bajitos si no caben las 3 filas). */
-    private int wallH(int c) {
-        int rows = (D.WALL_COUNT + 2) / 3;
-        return Math.min((int) (c * 1.9F), (s.cy1 - s.cy0 - 60) / rows - 6);
-    }
-
     private void drawWalls(G g, int mx, int my) {
-        int top = header(g, "celular.settings.wallpaper", true, mx, my) + 6;
-        int c = wallCell(), ch = wallH(c);
-        for (int i = 0; i < D.WALL_COUNT; i++) {
-            int x = s.dx0 + 5 + (i % 3) * (c + 3), y = top + (i / 3) * (ch + 6);
-            boolean sel = Prefs.wallpaper == i;
-            if (sel) {
-                D.rr(g, x - 2, y - 2, x + c + 2, y + ch + 2, 5, s.accent());
+        int top = header(g, "celular.settings.wallpaper", true, mx, my);
+        int gap = 6, c = (s.dw() - 14 - 2 * gap) / 3, ch = Math.round(c * 2F), rows = (D.WALL_COUNT + 2) / 3;
+        scroll.update(rows * (ch + gap) + 40, s.cy1 - top);
+        g.scissor(s.dx0, top, s.dx1, s.cy1);
+        int y0 = top + 4 - scroll.off();
+        for (int k = 0; k < D.WALL_COUNT; k++) {
+            int i = (k + D.WALL_CALIDO) % D.WALL_COUNT;          // primero los nuevos
+            int x = s.dx0 + 7 + (k % 3) * (c + gap), y = y0 + (k / 3) * (ch + gap);
+            if (y > s.cy1 || y + ch < top) {
+                continue;
             }
-            int uw = Math.round(D.WALL_H * (c / (float) ch));
-            g.blit(D.WALLS, x, y, c, ch, i * D.WALL_W + (D.WALL_W - uw) / 2F, 0, uw, D.WALL_H, D.WALL_W * D.WALL_COUNT, D.WALL_H);
-            if (s.in(mx, my, x, y, x + c, y + ch) && !sel) {
-                g.fill(x, y, x + c, y + ch, 0x30FFFFFF);
+            D.wallMini(g, i, x, y, c, ch, 6);
+            if (Prefs.wallpaper == i) {
+                D.rrLine(g, x - 2, y - 2, x + c + 2, y + ch + 2, 8, 1.2F, s.accent());
+            } else if (s.in(mx, my, x, y, x + c, y + ch)) {
+                D.rr(g, x, y, x + c, y + ch, 6, 0x30FFFFFF);
             }
+            hitIn(x, y, x + c, y + ch, top, s.cy1, () -> {
+                Prefs.wallpaper = i;
+                Prefs.save();
+            });
         }
-        int y = top + (D.WALL_COUNT + 2) / 3 * (ch + 6) + 4;
-        centered(g, Component.translatable("celular.settings.wallpaper_photo"), y, s.sub());
+        centered(g, Component.translatable("celular.settings.wallpaper_photo"), y0 + rows * (ch + gap) + 4, s.sub());
+        g.noScissor();
     }
 
     @Override
@@ -178,20 +176,11 @@ final class SettingsApp extends App {
         if (walls) {
             if (headerArrow(x, y)) {
                 walls = false;
+                scroll.reset();
                 ClientHooks.tap();
                 return true;
             }
-            int top = s.cy0 + 19 + 6;
-            int c = wallCell(), ch = wallH(c);
-            for (int i = 0; i < D.WALL_COUNT; i++) {
-                int wx = s.dx0 + 5 + (i % 3) * (c + 3), wy = top + (i / 3) * (ch + 6);
-                if (s.in(x, y, wx, wy, wx + c, wy + ch)) {
-                    Prefs.wallpaper = i;
-                    Prefs.save();
-                    ClientHooks.tap();
-                    return true;
-                }
-            }
+            clickHits(x, y);
             return true;
         }
         clickHits(x, y);
@@ -200,17 +189,13 @@ final class SettingsApp extends App {
 
     @Override
     boolean drag(double x, double y, double dx, double dy) {
-        if (!walls) {
-            scroll.drag(dy);
-        }
+        scroll.drag(dy);
         return true;
     }
 
     @Override
     boolean scroll(double x, double y, double d) {
-        if (!walls) {
-            scroll.wheel(d);
-        }
+        scroll.wheel(d);
         return true;
     }
 
@@ -218,6 +203,7 @@ final class SettingsApp extends App {
     boolean back() {
         if (walls) {
             walls = false;
+            scroll.reset();
             return true;
         }
         return false;

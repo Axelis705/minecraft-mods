@@ -138,7 +138,7 @@ final class InstaApp extends App {
     private void drawTabs(G g, int mx, int my) {
         int y = tabTop();
         g.fill(s.dx0, y, s.dx1, s.dy1, s.bg());
-        g.fill(s.dx0, y, s.dx1, y + 1, s.line());
+        D.hair(g, s.dx0, y, s.dx1, s.line());
         int w = s.dw() / 3;
         int[] icons = {D.HOME, D.PLUS, D.USER};
         boolean[] on = {page == FEED, false, page == PROFILE && me().equals(profileOf)};
@@ -175,7 +175,7 @@ final class InstaApp extends App {
         logo(g, s.dx0 + 6, top + 5);
         boolean hr = s.in(mx, my, s.dx1 - 18, top, s.dx1, top + 18);
         D.icon(g, D.SWITCH, s.dx1 - 16, top + 4, 11, hr ? s.accent() : s.fg());
-        g.fill(s.dx0, top + 18, s.dx1, top + 19, s.line());
+        D.hair(g, s.dx0, top + 18, s.dx1, s.line());
         top += 19;
         int bottom = tabTop();
         List<Post> posts = ClientHooks.feed;
@@ -308,7 +308,7 @@ final class InstaApp extends App {
             g.drawString(f, Component.translatable("celular.insta.stats", posts.size(), likes), 0, 0, s.sub(), false);
             g.pop();
         }
-        g.fill(s.dx0, y + headerH - 6, s.dx1, y + headerH - 5, s.line());
+        D.hair(g, s.dx0, y + headerH - 6, s.dx1, s.line());
         y += headerH;
         if (posts == null) {
             spinner(g, (s.dx0 + s.dx1) / 2, y + 20, s.fg());
@@ -422,7 +422,7 @@ final class InstaApp extends App {
         D.icon(g, D.CLOSE, s.dx0 + 4, top + 4, 10, hb ? 0xFFFF453A : s.fg());
         Component title = Component.translatable("celular.insta.new_post").withStyle(ChatFormatting.BOLD);
         g.drawString(f, title, (s.dx0 + s.dx1) / 2 - f.width(title) / 2, top + 5, s.fg(), false);
-        g.fill(s.dx0, top + 18, s.dx1, top + 19, s.line());
+        D.hair(g, s.dx0, top + 18, s.dx1, s.line());
         int ps = previewSize();
         int y = top + 23;
         int px = (s.dx0 + s.dx1) / 2 - ps / 2;
@@ -475,7 +475,7 @@ final class InstaApp extends App {
             if (ClientHooks.uploadResult == 2 || el > 15000) {
                 uploading = false;
             }
-            D.rr(g, s.dx0 + 6, by, s.dx1 - 6, by + 16, 8, 0xFF3A3A3C);
+            D.rr(g, s.dx0 + 6, by, s.dx1 - 6, by + 16, 8, 0xFF3B3733);
             spinner(g, s.dx0 + 18, by + 8, 0xFFFFFFFF);
             Component t = Component.translatable("celular.insta.posting");
             g.drawString(f, t, (s.dx0 + s.dx1) / 2 - f.width(t) / 2 + 6, by + 4, 0xFFFFFFFF, false);

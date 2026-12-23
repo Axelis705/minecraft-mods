@@ -16,79 +16,80 @@ public final class D {
     public static final ResourceLocation APPS = Ids.mod("textures/gui/apps.png");
     public static final ResourceLocation UI = Ids.mod("textures/gui/ui.png");
     public static final ResourceLocation WALLS = Ids.mod("textures/gui/wallpapers.png");
-    /** Cuántos fondos trae el celular (en wallpapers.png, uno al lado del otro, de 180 × 390). */
-    public static final int WALL_COUNT = 8;
-    public static final int WALL_W = 180, WALL_H = 390;
+    /** Cuántos fondos trae el celular (en wallpapers.png, 6 por fila, de 360 × 780). */
+    public static final int WALL_COUNT = 12;
+    public static final int WALL_W = 360, WALL_H = 780;
+    /** Fondos nuevos: cálido (el de fábrica), durazno, navidad y nevada. */
+    public static final int WALL_CALIDO = 8;
 
-    // iconos de ui.png (24 × 24 cada uno, 8 por fila, 8 filas)
+    // iconos de ui.png (96 × 96 cada uno, 8 por fila; el orden es el de herramientas/fuentes/iconos.txt)
     public static final int HEART = 0, HEART_FULL = 1, HOME = 2, PLUS = 3, USER = 4, CALL = 5, HANGUP = 6, CAMERA = 7, SWITCH = 8,
             TRASH = 9, BACK = 10, SEND = 11, STAR = 12, WIFI = 13, BATTERY = 14, SIGNAL = 15, GALLERY = 16, GEAR = 17, MIC = 18,
-            CHECK = 19, CLOCK = 20, PEOPLE = 21, CLOSE = 22, WALLPAPER = 23, NEXT = 24, PLAY = 25, PAUSE = 26, PREV = 27, SKIP = 28,
+            BELL = 19, CLOCK = 20, PEOPLE = 21, CLOSE = 22, WALLPAPER = 23, NEXT = 24, PLAY = 25, PAUSE = 26, PREV = 27, SKIP = 28,
             SHUFFLE = 29, REPEAT = 30, REPEAT1 = 31, FOLDER = 32, NOTE = 33, VOL_LOW = 34, VOL_HIGH = 35, REFRESH = 36, DOWN = 37, SUN = 38,
             MOON = 39, RAIN = 40, STORM = 41, CLOUD = 42, PIN = 43, NAV = 44, SKULL = 45, LOCK = 46, SLIDERS = 47, UPLOAD = 48, SPEAKER = 49,
             HEADPHONES = 50, GLOBE = 51, CROWN = 52, THUMB = 53, DOWNLOAD = 54, QUEUE = 55, CHAT = 56, MAP = 57, NOTES = 58, FLASH = 59,
             WALLET = 60, STOPWATCH = 61, ALARM = 62, LINK = 63,
             SEARCH = 64, LYRICS = 65, STEPS = 66, PICK = 67, SWORD = 68, FLAME = 69, TROPHY = 70, CHART = 71, TARGET = 72, WAVE = 73,
-            MONITOR = 74, CAST = 75, JUMP = 76, MEDAL = 77, CALENDAR = 78, WING = 79;
-    /** Filas de iconos en ui.png (8 por fila). */
-    private static final int UI_ROWS = 10;
-    // apps de apps.png (64 × 64 cada una)
+            MONITOR = 74, CAST = 75, JUMP = 76, MEDAL = 77, CALENDAR = 78, WING = 79, CHECK = 80, PALETTE = 81, WAND = 82, BOLT = 83;
+    // apps de apps.png (192 × 192 cada una, 8 por fila)
     public static final int APP_INSTA = 0, APP_CAMERA = 1, APP_GALLERY = 2, APP_PHONE = 3, APP_PATREON = 4, APP_SETTINGS = 5, APP_MUSIC = 6,
             APP_WEATHER = 7, APP_COMPASS = 8, APP_CALC = 9, APP_FLASH = 10, APP_MESSAGES = 11, APP_NOTES = 12, APP_MAP = 13, APP_WALLET = 14,
-            APP_ACTIVITY = 15, APP_SHOP = 16, APP_PET = 17, APP_BOOM = 18, APP_SLEEP = 19, APP_MOBDEX = 20, APP_XCRAFT = 21;
-    private static final int APP_COUNT = 22;
+            APP_ACTIVITY = 15, APP_SHOP = 16, APP_PET = 17, APP_BOOM = 18, APP_SLEEP = 19, APP_MOBDEX = 20, APP_XCRAFT = 21, APP_FUNDAS = 22;
 
     private D() {
     }
 
-    public static void rr(G g, int x0, int y0, int x1, int y1, int r, int c) {
-        r = Math.min(r, Math.min((x1 - x0) / 2, (y1 - y0) / 2));
-        if (r <= 0) {
-            g.fill(x0, y0, x1, y1, c);
-            return;
-        }
-        g.fill(x0, y0 + r, x1, y1 - r, c);
-        for (int i = 0; i < r; i++) {
-            double dy = r - i - 0.5;
-            int in = (int) Math.round(r - Math.sqrt(r * r - dy * dy));
-            g.fill(x0 + in, y0 + i, x1 - in, y0 + i + 1, c);
-            g.fill(x0 + in, y1 - i - 1, x1 - in, y1 - i, c);
-        }
+    public static void rr(G g, float x0, float y0, float x1, float y1, float r, int c) {
+        Nitido.rr(g, x0, y0, x1, y1, r, c);
     }
 
-    /** Borde de un rectángulo redondeado (1 de grosor). */
-    public static void rrLine(G g, int x0, int y0, int x1, int y1, int r, int c) {
-        r = Math.min(r, Math.min((x1 - x0) / 2, (y1 - y0) / 2));
-        g.fill(x0 + r, y0, x1 - r, y0 + 1, c);
-        g.fill(x0 + r, y1 - 1, x1 - r, y1, c);
-        g.fill(x0, y0 + r, x0 + 1, y1 - r, c);
-        g.fill(x1 - 1, y0 + r, x1, y1 - r, c);
-        int lastIn = r;
-        for (int i = 0; i < r; i++) {
-            double dy = r - i - 0.5;
-            int in = (int) Math.round(r - Math.sqrt(r * r - dy * dy));
-            int w = Math.max(1, lastIn - in);
-            if (i == 0) {
-                w = 1;
-            }
-            g.fill(x0 + in, y0 + i, x0 + in + w, y0 + i + 1, c);
-            g.fill(x1 - in - w, y0 + i, x1 - in, y0 + i + 1, c);
-            g.fill(x0 + in, y1 - i - 1, x0 + in + w, y1 - i, c);
-            g.fill(x1 - in - w, y1 - i - 1, x1 - in, y1 - i, c);
-            lastIn = in;
-        }
+    /** Borde fino de un rectángulo redondeado. */
+    public static void rrLine(G g, float x0, float y0, float x1, float y1, float r, int c) {
+        Nitido.borde(g, x0, y0, x1, y1, r, 0.5F, c);
     }
 
-    public static void circle(G g, int cx, int cy, int rad, int c) {
+    public static void rrLine(G g, float x0, float y0, float x1, float y1, float r, float grosor, int c) {
+        Nitido.borde(g, x0, y0, x1, y1, r, grosor, c);
+    }
+
+    /** Rayita finísima para separar renglones. */
+    public static void hair(G g, float x0, float y, float x1, int c) {
+        Nitido.raya(g, x0, y, x1, c);
+    }
+
+    /** Sombra suave debajo de una tarjeta. */
+    public static void shadow(G g, float x0, float y0, float x1, float y1, float r, float blur, int c) {
+        Nitido.sombra(g, x0, y0, x1, y1, r, blur, c);
+    }
+
+    /** Redondea las esquinas de algo ya dibujado, pintándolas del color de atrás. */
+    public static void round(G g, float x0, float y0, float x1, float y1, float r, int atras) {
+        Nitido.hueco(g, x0, y0, x1, y1, r, atras);
+    }
+
+    public static void circle(G g, float cx, float cy, float rad, int c) {
         rr(g, cx - rad, cy - rad, cx + rad, cy + rad, rad, c);
     }
 
     public static void icon(G g, int idx, int x, int y, int size, int argb) {
-        g.blitTint(UI, x, y, size, size, (idx % 8) * 24, (idx / 8) * 24, 24, 24, 192, 24 * UI_ROWS, argb);
+        Nitido.imagen(g, UI, (idx % 8) * 96, (idx / 8) * 96, 96, 96, x, y, size, size, 0, argb);
     }
 
     public static void app(G g, int idx, int x, int y, int size) {
-        g.blit(APPS, x, y, size, size, idx * 64, 0, 64, 64, 64 * APP_COUNT, 64);
+        Nitido.imagen(g, APPS, (idx % 8) * 192, (idx / 8) * 192, 192, 192, x, y, size, size, 0, 0xFFFFFFFF);
+    }
+
+    /** El fondo de pantalla {@code i} recortado al centro para llenar el recuadro. */
+    public static void wall(G g, int i, int x, int y, int w, int h) {
+        int uw = Math.min(WALL_W, Math.round(WALL_H * (w / (float) h)));
+        g.blit(WALLS, x, y, w, h, (i % 6) * WALL_W + (WALL_W - uw) / 2F, (i / 6) * WALL_H, uw, WALL_H, WALL_W * 6, WALL_H * 2);
+    }
+
+    /** Muestra chiquita de un fondo, con las esquinas redondas. */
+    public static void wallMini(G g, int i, float x, float y, float w, float h, float r) {
+        int uw = Math.min(WALL_W, Math.round(WALL_H * (w / h)));
+        Nitido.imagen(g, WALLS, (i % 6) * WALL_W + (WALL_W - uw) / 2, (i / 6) * WALL_H, uw, WALL_H, x, y, w, h, r, 0xFFFFFFFF);
     }
 
     public static ResourceLocation skin(UUID id) {
@@ -115,6 +116,7 @@ public final class D {
     public static void faceRound(G g, UUID id, int x, int y, int size, int ring) {
         rr(g, x - 1, y - 1, x + size + 1, y + size + 1, Math.max(2, size / 4), ring);
         face(g, id, x, y, size);
+        round(g, x, y, x + size, y + size, Math.max(2, size / 4F), ring);
     }
 
     /**

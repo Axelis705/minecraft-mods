@@ -38,7 +38,7 @@ import java.util.UUID;
  */
 final class ShopApp extends App {
     // ---- colores de las tiendas (iguales a los de tienda/Ejemplos en el servidor)
-    static final int[] COLORS = {0xFF0A84FF, 0xFFFF9F0A, 0xFFE0A458, 0xFFFF375F, 0xFF8E8E93, 0xFFBF5AF2, 0xFF30D158, 0xFF64D2FF};
+    static final int[] COLORS = {0xFF0A84FF, 0xFFFF9F0A, 0xFFE0A458, 0xFFFF375F, 0xFF9A948C, 0xFFBF5AF2, 0xFF30D158, 0xFF64D2FF};
     /** Categorías: el objeto que las dibuja (la 0 es "otros"). */
     static final String[] CAT_ICON = {"minecraft:chest", "minecraft:bricks", "minecraft:bread", "minecraft:iron_sword", "minecraft:iron_chestplate",
             "minecraft:enchanted_book", "minecraft:wheat", "minecraft:redstone", "minecraft:poppy", "minecraft:scaffolding"};
@@ -357,7 +357,7 @@ final class ShopApp extends App {
             D.icon(g, D.USER, s.dx1 - 16, y + 4, 12, h ? BRAND : s.fg());
             hit(s.dx1 - 18, y + 2, s.dx1 - 2, y + 18, this::openMine);
         }
-        g.fill(s.dx0, y + 20, s.dx1, y + 21, s.line());
+        D.hair(g, s.dx0, y + 20, s.dx1, s.line());
         return y + 21;
     }
 
@@ -369,7 +369,7 @@ final class ShopApp extends App {
         D.icon(g, D.BACK, s.dx0 + 3, y + 3, 12, h ? BRAND : s.fg());
         hit(s.dx0, y, s.dx0 + 18, y + 18, this::back);
         D.fit(g, font(), title.getString(), s.dx0 + 18, y + 5, 1F, 0.6F, W() - 22, s.fg(), false, false);
-        g.fill(s.dx0, y + 18, s.dx1, y + 19, s.line());
+        D.hair(g, s.dx0, y + 18, s.dx1, s.line());
         return y + 19;
     }
 
@@ -701,7 +701,7 @@ final class ShopApp extends App {
             textC(g, nl, x0 + 6 + bw / 2F - font().width(nl) * sc / 2, y + 7 - 4 * sc, s.sub(), sc);
         }
         if (mine) {
-            pill(g, x1 - 6 - bw, y, x1 - 6, y + 14, Component.translatable("celular.shop.edit"), s.fg() == 0xFFFFFFFF ? 0xFF3A3A3C : 0xFF1C1C1E,
+            pill(g, x1 - 6 - bw, y, x1 - 6, y + 14, Component.translatable("celular.shop.edit"), s.fg() == 0xFFFFFFFF ? 0xFF3B3733 : 0xFF1F1D1B,
                     mx, my, top, bottom, this::openMine);
         } else {
             JsonObject my0 = Tiendas.obj(o, "myReview");
@@ -1038,7 +1038,7 @@ final class ShopApp extends App {
         });
         y += 20;
         if (Tiendas.obj(o, "myReview") != null) {
-            pill(g, x0, y, x0 + w, y + 13, Component.translatable("celular.shop.delete_review"), 0xFF8E8E93, mx, my, s.cy0, s.cy1, () -> {
+            pill(g, x0, y, x0 + w, y + 13, Component.translatable("celular.shop.delete_review"), 0xFF9A948C, mx, my, s.cy0, s.cy1, () -> {
                 Net.toServer(new TiendaNet.Pide(TiendaNet.Pide.UNREVIEW, Tiendas.str(Tiendas.shop, "owner"), 0));
                 back();
             });
@@ -1228,7 +1228,7 @@ final class ShopApp extends App {
         if (has) {
             y += 6;
             pill(g, x0, y, x0 + w, y + 13, Component.translatable(confirmDeleteShop ? "celular.shop.delete_sure" : "celular.shop.delete_shop"),
-                    confirmDeleteShop ? RED : 0xFF8E8E93, mx, my, top, bottom, () -> {
+                    confirmDeleteShop ? RED : 0xFF9A948C, mx, my, top, bottom, () -> {
                         if (confirmDeleteShop) {
                             Net.toServer(new TiendaNet.Pide(TiendaNet.Pide.DELETE));
                             confirmDeleteShop = false;
@@ -1246,11 +1246,11 @@ final class ShopApp extends App {
         // barra de guardar abajo
         int by = s.cy1 - 20;
         g.fill(s.dx0, by - 2, s.dx1, s.cy1, s.bg());
-        g.fill(s.dx0, by - 2, s.dx1, by - 1, s.line());
+        D.hair(g, s.dx0, by - 2, s.dx1, s.line());
         boolean busy = savePending;
         Component sv = Component.translatable(busy ? "celular.shop.saving" : has ? (dirty ? "celular.shop.save" : "celular.shop.saved_short")
                 : "celular.shop.create");
-        pill(g, x0, by + 1, x0 + w, by + 17, sv, dirty || !has ? BRAND : 0xFF8E8E93, mx, my, s.cy0, s.cy1, () -> {
+        pill(g, x0, by + 1, x0 + w, by + 17, sv, dirty || !has ? BRAND : 0xFF9A948C, mx, my, s.cy0, s.cy1, () -> {
             if (!savePending) {
                 save();
             }
@@ -1465,7 +1465,7 @@ final class ShopApp extends App {
         hitIn(x0, y, x0 + w, y + 16, top, bottom, () -> product.addProperty("out", !Tiendas.bool(product, "out", false)));
         y += 22;
         boolean ok = !Tiendas.str(product, "item").isEmpty() && !Tiendas.str(product, "price").isEmpty();
-        pill(g, x0, y, x0 + w, y + 15, Component.translatable("celular.shop.done"), ok ? BRAND : 0xFF8E8E93, mx, my, top, bottom, () -> {
+        pill(g, x0, y, x0 + w, y + 15, Component.translatable("celular.shop.done"), ok ? BRAND : 0xFF9A948C, mx, my, top, bottom, () -> {
             stopEditing(true);
             if (!ok) {
                 return;
@@ -1517,7 +1517,7 @@ final class ShopApp extends App {
         });
         // cantidad
         int cy = y + 26;
-        g.fill(x0 + 4, cy - 1, x0 + w - 4, cy, s.line());
+        D.hair(g, x0 + 4, cy - 1, x0 + w - 4, s.line());
         textC(g, Component.translatable("celular.shop.amount"), x0 + 5, cy + 5, s.sub(), 0.55F);
         int n = Tiendas.num(product, nKey, 1);
         int bx = x0 + w - 48;

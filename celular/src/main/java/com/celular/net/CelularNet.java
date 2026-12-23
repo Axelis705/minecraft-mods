@@ -130,6 +130,7 @@ public final class CelularNet {
             case AppNet.Req.WALLET_HIST -> com.celular.wallet.Wallet.sendHist(p);
             case AppNet.Req.TAKE_OUT -> com.celular.PhoneUse.takeOut(p);
             case AppNet.Req.SLEEP_INFO -> com.celular.SuenoServidor.send(p);
+            case AppNet.Req.FUNDA -> com.celular.Fundas.pedir(p, m.n, m.s);
             default -> com.celular.msg.Messages.handle(p, m);
         }
     }

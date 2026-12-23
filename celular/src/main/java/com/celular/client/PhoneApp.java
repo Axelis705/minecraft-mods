@@ -73,7 +73,7 @@ final class PhoneApp extends App {
         g.noScissor();
         // pestañas
         g.fill(s.dx0, bottom, s.dx1, s.dy1, s.bg());
-        g.fill(s.dx0, bottom, s.dx1, bottom + 1, s.line());
+        D.hair(g, s.dx0, bottom, s.dx1, s.line());
         int w = s.dw() / 2;
         int[] icons = {D.PEOPLE, D.CLOCK};
         for (int i = 0; i < 2; i++) {
@@ -115,7 +115,7 @@ final class PhoneApp extends App {
                 D.circle(g, s.dx1 - 13, y + 11, 7, h ? GREEN : D.alpha(GREEN, 0.85F));
                 D.icon(g, D.CALL, s.dx1 - 18, y + 6, 10, 0xFFFFFFFF);
             }
-            g.fill(s.dx0 + 25, y + rowH - 1, s.dx1, y + rowH, s.line());
+            D.hair(g, s.dx0 + 25, y + rowH - 1, s.dx1, s.line());
         }
     }
 
@@ -148,7 +148,7 @@ final class PhoneApp extends App {
             g.scale(0.7F, 0.7F, 1);
             g.drawString(f, ago, 0, 0, s.sub(), false);
             g.pop();
-            g.fill(s.dx0 + 25, y + rowH - 1, s.dx1, y + rowH, s.line());
+            D.hair(g, s.dx0 + 25, y + rowH - 1, s.dx1, s.line());
             y += rowH;
         }
     }

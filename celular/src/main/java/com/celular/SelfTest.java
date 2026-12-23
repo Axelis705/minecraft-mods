@@ -40,6 +40,16 @@ public final class SelfTest {
                 PhoneUse.put(st, i);
                 all &= PhoneUse.get(st) == i;
             }
+            // con funda: cambiar de pantalla no la quita ni le cambia los colores, y quitarla no deja nada
+            Fundas.poner(st, 3, 0, 0);
+            PhoneUse.put(st, PhoneUse.MUSIC);
+            all &= Fundas.get(st) == 3 && PhoneUse.get(st) == PhoneUse.MUSIC;
+            Fundas.poner(st, Fundas.PROPIAS + 1, 0xFF123456, 0xFFABCDEF);
+            PhoneUse.put(st, PhoneUse.MAP);
+            all &= Fundas.get(st) == Fundas.PROPIAS + 1 && Fundas.colores(st)[0] == 0xFF123456 && Fundas.colores(st)[1] == 0xFFABCDEF
+                    && PhoneUse.get(st) == PhoneUse.MAP;
+            Fundas.poner(st, 0, 0, 0);
+            all &= Fundas.get(st) == 0 && PhoneUse.get(st) == PhoneUse.MAP;
             PhoneUse.put(st, PhoneUse.OFF);
             bad += check(log, "pantalla", all && PhoneUse.get(st) == 0 && ItemStack.matches(st, new ItemStack(CelularReg.PHONES.get(0).get())));
         } catch (Throwable e) {

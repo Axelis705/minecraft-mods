@@ -13,10 +13,10 @@ import java.util.Properties;
 /** Los ajustes del celular de este jugador (se guardan en .minecraft/celular/ajustes.properties). */
 public final class Prefs {
     /** Fondo de pantalla: 0..N-1 los que trae el celular; -1 una foto de la galería. */
-    public static int wallpaper = 0;
+    public static int wallpaper = D.WALL_CALIDO;
     public static String wallpaperPhoto = "";
     public static boolean notifications = true;
-    public static boolean dark = true;
+    public static boolean dark = false;
     public static boolean shutterSound = true;
     public static boolean grid = true;
     /** Música: volumen (0..1), aleatorio, repetir (0 no, 1 lista, 2 canción), callar la música de Minecraft, aviso al cambiar. */
@@ -95,12 +95,19 @@ public final class Prefs {
             pcShare = Boolean.parseBoolean(p.getProperty("musica_pc_compartir", "true"));
             sleepNight = Boolean.parseBoolean(p.getProperty("sueno_anochecer", "false"));
             sleepPhantom = Boolean.parseBoolean(p.getProperty("sueno_phantoms", "true"));
+            if (!"2".equals(p.getProperty("estilo"))) {
+                // el celular estrenó diseño (claro y cálido): se muestra una vez; el modo oscuro sigue en Ajustes
+                dark = false;
+                wallpaper = wallpaper < 0 ? wallpaper : D.WALL_CALIDO;
+                save();
+            }
         } catch (Exception ignored) {
         }
     }
 
     public static void save() {
         Properties p = new Properties();
+        p.setProperty("estilo", "2");
         p.setProperty("fondo", Integer.toString(wallpaper));
         p.setProperty("fondo_foto", wallpaperPhoto);
         p.setProperty("notificaciones", Boolean.toString(notifications));

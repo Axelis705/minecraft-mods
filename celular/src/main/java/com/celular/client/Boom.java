@@ -19,7 +19,7 @@ public final class Boom {
     static long receivedAt;
 
     /** Colores de los cuatro mundos y del comodín. */
-    static final int[] COLOR = {0xFF2FBF71, 0xFFF2B53C, 0xFF2D8CDB, 0xFFE5484D, 0xFF1C1C1E};
+    static final int[] COLOR = {0xFF2FBF71, 0xFFF2B53C, 0xFF2D8CDB, 0xFFE5484D, 0xFF1F1D1B};
     /** El dibujito de cada mundo (en las cartas de número) y de cada carta especial. */
     static final String[] WORLD_ICON = {"minecraft:oak_sapling", "minecraft:cactus", "minecraft:tropical_fish", "minecraft:blaze_powder"};
 
@@ -86,7 +86,7 @@ public final class Boom {
     }
 
     private static void text(G g, String t, float x, float y, int color, float sc, boolean shadow) {
-        Font f = Minecraft.getInstance().font;
+        Font f = Letra.get();
         g.push();
         g.translate(x, y, 0);
         g.scale(sc, sc, 1);
@@ -96,7 +96,7 @@ public final class Boom {
 
     /** Una carta de frente: {@code w} de ancho, 1.45 veces de alto. {@code dim}: más oscura (no se puede tirar). */
     static void card(G g, int card, int x, int y, int w, boolean dim) {
-        Font f = Minecraft.getInstance().font;
+        Font f = Letra.get();
         int h = Math.round(w * 1.45F);
         int r = Math.max(2, w / 7);
         int col = COLOR[Math.min(4, Reglas.color(card))];

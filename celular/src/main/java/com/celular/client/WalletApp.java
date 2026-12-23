@@ -240,7 +240,7 @@ final class WalletApp extends App {
         for (int i = 0; i < adds.length; i++) {
             int bx = s.dx0 + 6 + i * (bw + gap);
             boolean h = s.in(mx, my, bx, y, bx + bw, y + 14);
-            D.rr(g, bx, y, bx + bw, y + 14, 6, h ? 0xFF4A4A4E : (Prefs.dark ? 0xFF2C2C2E : 0xFF8E8E93));
+            D.rr(g, bx, y, bx + bw, y + 14, 6, h ? 0xFF4A4A4E : (Prefs.dark ? 0xFF2D2A27 : 0xFF9A948C));
             String t = "+" + adds[i];
             small(g, t, bx + bw / 2 - (int) (f.width(t) * 0.65F / 2), y + 4, 0xFFFFFFFF, 0.65F);
             int v = adds[i];
@@ -248,10 +248,10 @@ final class WalletApp extends App {
         }
         y += 18;
         int half = (s.dw() - 15) / 2;
-        button(g, s.dx0 + 6, y, s.dx0 + 6 + half, y + 14, Component.translatable("celular.wallet.clear"), Prefs.dark ? 0xFF3A3A3C : 0xFF8E8E93, mx,
+        button(g, s.dx0 + 6, y, s.dx0 + 6 + half, y + 14, Component.translatable("celular.wallet.clear"), Prefs.dark ? 0xFF3B3733 : 0xFF9A948C, mx,
                 my);
         hit(s.dx0 + 6, y, s.dx0 + 6 + half, y + 14, () -> amount = 0);
-        button(g, s.dx1 - 6 - half, y, s.dx1 - 6, y + 14, Component.translatable("celular.wallet.all"), Prefs.dark ? 0xFF3A3A3C : 0xFF8E8E93, mx,
+        button(g, s.dx1 - 6 - half, y, s.dx1 - 6, y + 14, Component.translatable("celular.wallet.all"), Prefs.dark ? 0xFF3B3733 : 0xFF9A948C, mx,
                 my);
         hit(s.dx1 - 6 - half, y, s.dx1 - 6, y + 14, () -> amount = bal);
         y += 20;
