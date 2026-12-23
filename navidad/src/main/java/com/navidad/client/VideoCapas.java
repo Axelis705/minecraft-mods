@@ -739,28 +739,29 @@ final class VideoCapas {
             sinActores();
             t.cmd("time set 13300");
             nevar = false;
-            p1(t, s(0.5, 0.5), 0F, CAMPEONES);
-            actor("G0", "Odette", s(-1.2, 0.0), 0F, CAMPEONES);
-            actor("G1", "Rafa", s(2.2, 0.0), 0F, CAMPEONES);
-            Vec3[] zs = {s(-2.4, 1.6), s(3.4, 1.6), s(0.4, 2.2)};
+            p1(t, s(0.5, 0.5), 180F, CAMPEONES);
+            actor("G0", "Odette", s(-1.0, 0.9), 180F, CAMPEONES);
+            actor("G1", "Rafa", s(2.0, 0.9), 180F, CAMPEONES);
+            Vec3[] zs = {s(-2.4, -0.6), s(3.4, -0.4), s(0.6, -1.4)};
             for (Vec3 z : zs) {
-                zorro(t, z, 180F, false, false);
+                zorro(t, z, 0F, false, false);
             }
             etiquetadas("capas", (i, en) -> SIGUEN.add(new Sigue(en.getUUID(), en.position(), true, 0.6)));
         }, 2500, k -> {
             Toma tm = toma("T-14" + (k == 0 ? "A" : "B"), 8F,
-                    k == 0 ? Grabadora.mover(v(0.5, -58.6, 7.4), v(0.5, -58.8, 6.0), v(0.5, -56.2, -3.0), v(0.5, -55.8, -3.0), 8F)
-                            : Grabadora.mover(v(4.5, -59.4, 6.6), v(2.5, -59.2, 6.8), v(0.0, -56.4, -3.0), v(0.5, -55.8, -3.0), 8F), true);
-            tm.en(0.3F, () -> {
-                Protagonista.get().mirarCamara().saltar(2).gesto(Gestos.FESTEJAR);
-                ACTORES.get("G0").mirarCamara().gesto(Gestos.APLAUDIR);
-                ACTORES.get("G1").saltar().gesto(Gestos.FESTEJAR);
+                    k == 0 ? Grabadora.mover(v(0.5, -59.0, 5.6), v(0.5, -59.1, 4.6), v(0.5, -55.0, -6.0), v(0.5, -54.6, -6.0), 8F)
+                            : Grabadora.mover(v(6.5, -59.3, 2.6), v(6.0, -59.3, 3.4), v(-0.5, -56.0, -4.0), v(-0.5, -55.6, -4.0), 8F), true);
+            Vec3 cielo = v(0.5, -50.0, -8.0);
+            tm.en(0.2F, () -> {
+                Protagonista.get().mirar(cielo).esperar(0.6F).saltar(2).gesto(Gestos.FESTEJAR);
+                ACTORES.get("G0").mirar(cielo).esperar(0.4F).gesto(Gestos.APLAUDIR);
+                ACTORES.get("G1").mirar(cielo).esperar(0.8F).saltar().gesto(Gestos.SENALAR_ARRIBA);
             });
             tm.en(0.1F, () -> {
                 int[] col = {0xFFD700, 0xFF5555, 0x55DDFF, 0xFFFFFF, 0xAA66FF, 0x66FF88};
                 for (int i = 0; i < 9; i++) {
                     double x = -6 + (i * 5.3) % 13;
-                    cohete(x, -7.0 - (i % 3), 8.5 + (i % 4) * 1.3, 0.3F + i * 0.8F, col[i % col.length]);
+                    cohete(x, -8.0 - (i % 3), 7.5 + (i % 4) * 1.2, 0.3F + i * 0.8F, col[i % col.length]);
                 }
             });
             tm.en(3.6F, () -> {
@@ -879,6 +880,11 @@ final class VideoCapas {
             sinActores();
             p1(t, s(0.5, 0.5), 0F, null);
         }, 1500, k -> toma("T-99" + (k == 0 ? "A" : "B"), 4F, Grabadora.fija(v(0.5, -58.4, 8.0), v(0.5, -55.0, -3.0)), true)
+                .en(0.05F, () -> {
+                    if (k == 1) {
+                        Protagonista.get().mirar(v(0.5, -55, -8));
+                    }
+                })
                 .en(0.1F, () -> {
                     cohete(-2.5, -1.0, 3.0, 0.1F, 0xFF5555);
                     cohete(2.5, -6.0, 8.0, 0.6F, 0x55DDFF);
