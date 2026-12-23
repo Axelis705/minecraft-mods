@@ -1,0 +1,8 @@
+C-13A 330 cuadros a 60 fps 20M
+C-13B 330 cuadros a 60 fps 26M
+C-14A 330 cuadros a 60 fps 34M
+C-14B 330 cuadros a 60 fps 23M
+C-15A 300 cuadros a 60 fps 20M
+C-15B 300 cuadros a 60 fps 21M
+C-16A 330 cuadros a 60 fps 18M
+C-16B 330 cuadros a 60 fps 17M
