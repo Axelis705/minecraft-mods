@@ -77,7 +77,7 @@ public final class XcraftEvents {
             //#else
             net.minecraft.advancements.DisplayInfo d = e.getAdvancement().getDisplay();
             //#endif
-            if (d == null || !d.shouldAnnounceChat()) {
+            if (d == null || !Boolean.TRUE.equals(call(d, "shouldAnnounceChat", "announceChat"))) {
                 return;
             }
             Component title = (Component) call(d, "getTitle", "title");

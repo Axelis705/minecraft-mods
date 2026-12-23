@@ -585,10 +585,14 @@ public final class AutoTest {
             me.setXRot(0F);
             float yaw = me.getYRot();
             onServer(sp -> {
-                var pig = com.celular.plat.Plat.create(net.minecraft.world.entity.EntityType.PIG, sp.level());
+                net.minecraft.world.entity.EntityType<?> pt = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES
+                        .getValue(com.celular.plat.Ids.rl("minecraft", "pig"));
+                net.minecraft.world.entity.Entity pig = com.celular.plat.Plat.create(pt, sp.level());
                 double dx = -Math.sin(Math.toRadians(yaw)) * 4, dz = Math.cos(Math.toRadians(yaw)) * 4;
                 pig.moveTo(sp.getX() + dx, sp.getY(), sp.getZ() + dz, yaw + 90F, 0F);
-                pig.setNoAi(true);
+                if (pig instanceof net.minecraft.world.entity.Mob mob) {
+                    mob.setNoAi(true);
+                }
                 pig.setInvulnerable(true);
                 cerdoPrueba = pig.getUUID();
                 sp.level().addFreshEntity(pig);

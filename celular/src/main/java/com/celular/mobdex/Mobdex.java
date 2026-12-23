@@ -251,7 +251,9 @@ public final class Mobdex {
         save(s);
         for (ItemStack st : gift(k)) {
             if (!p.getInventory().add(st)) {
-                p.drop(st, false);
+                net.minecraft.world.entity.item.ItemEntity it = new net.minecraft.world.entity.item.ItemEntity(p.level(), p.getX(), p.getY() + 0.5,
+                        p.getZ(), st);
+                p.level().addFreshEntity(it);
             }
         }
         Net.toPlayer(p, new CelularNet.Notify(CelularNet.Notify.MOBDEX, String.valueOf(k * 10), "celular.mobdex.gift_opened"));
