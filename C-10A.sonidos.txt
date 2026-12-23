@@ -1,0 +1,13 @@
+58	minecraft:sounds/step/stone6.ogg	0.150	1.000	0.50	-60.00	2.27	false	LINEAR	2.00	-57.81	4.80	173.0	16.0	player
+76	minecraft:sounds/step/stone4.ogg	0.150	1.000	0.50	-60.00	0.65	false	LINEAR	2.01	-57.84	2.75	170.9	16.0	player
+85	navidad:sounds/lanzanieves_impacto.ogg	0.900	1.135	0.50	-56.50	-5.13	false	LINEAR	2.00	-57.90	1.80	169.4	16.0	player
+85	minecraft:sounds/random/anvil_land.ogg	0.600	0.700	0.50	-59.00	-5.50	false	LINEAR	2.00	-57.90	1.80	169.4	16.0	block
+93	navidad:sounds/lanzanieves_impacto.ogg	0.900	1.026	0.50	-57.50	-5.13	false	LINEAR	1.83	-58.06	1.38	168.9	16.0	player
+93	minecraft:sounds/random/anvil_land.ogg	0.600	0.800	0.50	-59.00	-5.50	false	LINEAR	1.83	-58.06	1.38	168.9	16.0	block
+94	minecraft:sounds/step/stone3.ogg	0.150	1.000	0.50	-60.00	-1.04	false	LINEAR	1.82	-58.12	1.33	171.2	16.0	player
+100	navidad:sounds/lanzanieves_impacto.ogg	0.900	0.907	0.50	-58.50	-5.13	false	LINEAR	1.53	-58.42	1.09	171.2	16.0	player
+100	minecraft:sounds/random/anvil_land.ogg	0.600	0.900	0.50	-59.00	-5.50	false	LINEAR	1.53	-58.42	1.09	171.2	16.0	block
+106	navidad:sounds/lanzanieves_impacto.ogg	0.900	1.137	0.50	-59.50	-5.13	false	LINEAR	1.26	-58.59	0.84	177.5	16.0	player
+106	minecraft:sounds/random/anvil_land.ogg	0.600	1.000	0.50	-59.00	-5.50	false	LINEAR	1.26	-58.59	0.84	177.5	16.0	block
+118	minecraft:sounds/step/stone3.ogg	0.150	1.000	0.50	-60.00	-2.72	false	LINEAR	0.98	-58.82	0.51	176.3	16.0	player
+142	minecraft:sounds/step/stone6.ogg	0.150	1.000	0.50	-60.00	-4.41	false	LINEAR	0.76	-58.76	-0.18	176.7	16.0	player

@@ -1,0 +1,8 @@
+61	minecraft:sounds/block/amethyst/shimmer.ogg	0.320	1.300	0.50	-60.00	0.50	false	LINEAR	0.38	-58.86	3.73	-177.5	16.0	player
+61	minecraft:sounds/fireworks/blast1.ogg	0.700	1.400	0.50	-60.00	0.50	false	LINEAR	0.38	-58.86	3.73	-177.5	16.0	player
+120	minecraft:sounds/block/amethyst/shimmer.ogg	0.320	1.300	0.50	-60.00	0.50	false	LINEAR	0.15	-58.80	3.48	-174.2	16.0	player
+120	minecraft:sounds/fireworks/blast1.ogg	0.700	1.400	0.50	-60.00	0.50	false	LINEAR	0.15	-58.80	3.48	-174.2	16.0	player
+180	minecraft:sounds/block/amethyst/shimmer.ogg	0.320	1.300	0.50	-60.00	0.50	false	LINEAR	1.12	-58.79	3.43	168.3	16.0	player
+180	minecraft:sounds/fireworks/blast1.ogg	0.700	1.400	0.50	-60.00	0.50	false	LINEAR	1.12	-58.79	3.43	168.3	16.0	player
+240	minecraft:sounds/block/amethyst/shimmer.ogg	0.320	1.300	0.50	-60.00	0.50	false	LINEAR	0.42	-59.17	3.22	-178.1	16.0	player
+240	minecraft:sounds/fireworks/blast1.ogg	0.700	1.400	0.50	-60.00	0.50	false	LINEAR	0.42	-59.17	3.22	-178.1	16.0	player
