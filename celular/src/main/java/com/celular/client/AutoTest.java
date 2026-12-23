@@ -593,7 +593,9 @@ public final class AutoTest {
                 if (pig instanceof net.minecraft.world.entity.Mob mob) {
                     mob.setNoAi(true);
                 }
+                //#if MC < 26.1
                 pig.setInvulnerable(true);
+                //#endif
                 cerdoPrueba = pig.getUUID();
                 sp.level().addFreshEntity(pig);
             });
