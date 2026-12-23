@@ -386,6 +386,8 @@ final class VideoCapas {
         t.cmd("time set 12400");
         t.cmd("tp @e[type=minecraft:slime] 3000 -60 3000");
         t.cmd("kill @e[type=!minecraft:player]");
+        t.cmd("kill @e[type=minecraft:item]");
+        t.cmd("kill @e[type=minecraft:arrow]");
         t.cmd("fill -7 -60 -6 7 -55 -6 minecraft:air");
         muros(t, false);
     }
@@ -410,6 +412,7 @@ final class VideoCapas {
             t.cmd("gamerule randomTickSpeed 0");
             t.cmd("gamerule doFireTick false");
             t.cmd("gamerule mobGriefing false");
+            t.cmd("gamerule doMobLoot false");
             t.cmd("time set 12400");
             t.cmd("weather clear 999999");
             t.cmd("kill @e[type=!player]");
@@ -818,31 +821,31 @@ final class VideoCapas {
             limpiarMobs(t);
             sinActores();
             p1(t, s(-7.5, 1.0), -90F, ZORROS);
-            Vec3[] zs = {s(-8.6, 2.0), s(-9.2, 0.2), s(-10.0, 1.4)};
+            Vec3[] zs = {s(-8.7, 1.8), s(-9.1, 0.3), s(-10.1, 1.2)};
             for (Vec3 z : zs) {
                 zorro(t, z, -90F, false, false);
             }
-            Vec3[] desp = {v(-1.2, 0, 1.1), v(-1.6, 0, -0.9), v(-2.6, 0, 0.3)};
-            etiquetadas("capas", (i, en) -> SIGUEN.add(new Sigue(en.getUUID(), desp[i % 3], false, 1.15)));
+            Vec3[] desp = {v(-1.2, 0, 0.8), v(-1.6, 0, -0.7), v(-2.6, 0, 0.2)};
+            etiquetadas("capas", (i, en) -> SIGUEN.add(new Sigue(en.getUUID(), desp[i % 3], false, 1.8)));
         }, 2500, k -> toma("T-17" + (k == 0 ? "A" : "B"), 7F,
-                k == 0 ? Camarografo.lado(YO).angulo(90).distancia(6.0F).altura(1.4F).mira(0.9F).adelante(0.8F).suave(0.8F).rumboFijo()
-                        : Camarografo.frente(YO).angulo(25).distancia(4.6F).altura(1.0F).mira(0.9F).suave(0.8F).rumboFijo(), true)
-                .en(0.4F, () -> Protagonista.get().ir(s(6.5, 1.0), 2.0F)));
+                k == 0 ? Grabadora.mover(v(-7.0, -58.7, 7.6), v(3.6, -58.7, 7.6), v(-7.5, -59.3, 1.0), v(3.8, -59.3, 1.0), 7F)
+                        : Grabadora.mover(v(-11.5, -56.6, 5.5), v(-0.5, -56.6, 5.5), v(-7.0, -59.6, 1.0), v(3.5, -59.6, 1.0), 7F), true)
+                .en(0.4F, () -> Protagonista.get().ir(s(4.5, 1.0), 1.7F)));
 
         // T-18 · "yo voy con los zorros": P1 entre sus zorros, de frente, asiente y saluda
         ab(t, "T-18", q -> {
             limpiarMobs(t);
             sinActores();
             p1(t, s(0.5, 0.5), 0F, ZORROS);
-            Vec3[] zs = {s(-0.8, 1.4), s(1.9, 1.2), s(0.6, 2.4)};
+            Vec3[] zs = {s(-0.9, -0.2), s(2.0, -0.1), s(0.5, -1.4)};
             for (int i = 0; i < zs.length; i++) {
-                zorro(t, zs[i], 180F + i * 20, i == 2, i == 2);
+                zorro(t, zs[i], i * 25F, i == 2, i == 2);
             }
             etiquetadas("capas", (i, en) -> SIGUEN.add(new Sigue(en.getUUID(), en.position(), true, 0.6)));
         }, 2500, k -> toma("T-18" + (k == 0 ? "A" : "B"), 5F,
                 k == 0 ? Camarografo.frente(YO).distancia(3.4F).altura(1.3F).mira(1.1F).suave(0.6F).rumboFijo()
                         : Camarografo.frente(YO).angulo(-25).distancia(2.6F).altura(1.6F).mira(1.4F).suave(0.6F).rumboFijo(), true)
-                .en(0.2F, () -> Protagonista.get().mirar(v(1.9, -59.6, 1.2)))
+                .en(0.2F, () -> Protagonista.get().mirar(v(2.0, -59.6, -0.1)))
                 .en(1.2F, () -> Protagonista.get().mirarCamara().gesto(Gestos.ASENTIR))
                 .en(2.8F, () -> Protagonista.get().gesto(Gestos.SALUDAR)));
 
@@ -864,10 +867,29 @@ final class VideoCapas {
             p1(t, s(0.5, 0.5), 0F, ZORROS);
             t.cmd("item replace entity @p weapon.mainhand with minecraft:snowball 16");
         }, 1800, k -> toma("T-20" + (k == 0 ? "A" : "B"), 5F,
-                Grabadora.fija(v(0.5, -58.45, k == 0 ? 4.5 : 5.5), v(0.5, -58.6, 0.5)), true)
-                .en(0.3F, () -> Protagonista.get().mirar(v(0.5, -57.6, 4.5)))
-                .en(1.2F, () -> Protagonista.get().usar())
+                k == 0 ? Grabadora.fija(v(0.5, -58.5, 3.2), v(0.5, -58.6, 0.5)) : Grabadora.fija(v(1.4, -58.9, 3.5), v(0.5, -58.5, 0.5)), true)
+                .en(0.3F, () -> Protagonista.get().mirarCamara())
+                .en(1.2F, () -> Protagonista.get().golpear().hacer(() -> bolaDe(v(0.25, -58.55, 0.95),
+                        k == 0 ? v(0.5, -58.5, 3.2) : v(1.4, -58.9, 3.5), 0.75F)))
                 .en(2.6F, () -> Protagonista.get().mirarCamara().gesto(Gestos.SALUDAR)));
+
+        // T-99 · prueba de partículas lejos (no es del video)
+        ab(t, "T-99", q -> {
+            limpiarMobs(t);
+            sinActores();
+            p1(t, s(0.5, 0.5), 0F, null);
+        }, 1500, k -> toma("T-99" + (k == 0 ? "A" : "B"), 4F, Grabadora.fija(v(0.5, -58.4, 8.0), v(0.5, -55.0, -3.0)), true)
+                .en(0.1F, () -> {
+                    cohete(-2.5, -1.0, 3.0, 0.1F, 0xFF5555);
+                    cohete(2.5, -6.0, 8.0, 0.6F, 0x55DDFF);
+                    cohete(0.5, -12.0, 12.0, 1.2F, 0xFFD700);
+                })
+                .en(2.0F, () -> Prueba.sv(sp -> {
+                    for (int i = 0; i < 40; i++) {
+                        sp.serverLevel().sendParticles(ParticleTypes.END_ROD, 0.5 + i * 0.3 - 6, -55, -8, 1, 0, 0, 0, 0);
+                        sp.serverLevel().sendParticles(sp, ParticleTypes.FIREWORK, true, 0.5 + i * 0.3 - 6, -53, -8, 1, 0, 0, 0, 0);
+                    }
+                })));
 
         t.add("fin", 800, () -> {
             sinActores();
