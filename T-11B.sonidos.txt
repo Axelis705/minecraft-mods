@@ -1,0 +1,4 @@
+85	minecraft:sounds/step/snow3.ogg	0.150	1.000	0.50	-60.00	2.99	false	LINEAR	-2.44	-59.38	-3.97	-30.8	16.0	player
+112	minecraft:sounds/step/snow2.ogg	0.150	1.000	0.50	-60.00	1.36	false	LINEAR	-2.38	-59.37	-3.93	-30.7	16.0	player
+124	minecraft:sounds/random/levelup.ogg	1.000	1.000	0.50	-59.13	-0.50	false	LINEAR	-2.34	-59.36	-3.91	-30.7	16.0	player
+124	minecraft:sounds/block/amethyst/shimmer.ogg	0.300	1.200	0.50	-59.13	-0.50	false	LINEAR	-2.34	-59.36	-3.91	-30.7	16.0	player

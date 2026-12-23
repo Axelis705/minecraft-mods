@@ -1,0 +1,10 @@
+T-11A 360 cuadros a 60 fps 16M
+T-11B 360 cuadros a 60 fps 14M
+T-12A 360 cuadros a 60 fps 3.0M
+T-12B 360 cuadros a 60 fps 18M
+T-13A 360 cuadros a 60 fps 10M
+T-13B 360 cuadros a 60 fps 16M
+T-14A 480 cuadros a 60 fps 11M
+T-14B 480 cuadros a 60 fps 13M
+T-15A 360 cuadros a 60 fps 7.6M
+T-15B 360 cuadros a 60 fps 17M
