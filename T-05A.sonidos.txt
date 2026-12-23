@@ -1,0 +1,5 @@
+127	minecraft:sounds/mob/allay/idle_without_item4.ogg	0.100	1.057	1.63	-57.50	1.50	false	LINEAR	-2.83	-58.10	5.37	-130.6	16.0	neutral
+217	minecraft:sounds/mob/allay/idle_without_item4.ogg	0.100	1.055	1.13	-58.38	1.13	false	LINEAR	-2.85	-58.09	5.37	-130.3	16.0	neutral
+229	minecraft:sounds/mob/allay/idle_without_item1.ogg	0.100	1.158	-0.25	-58.38	4.38	false	LINEAR	-2.85	-58.09	5.38	-130.4	16.0	neutral
+253	minecraft:sounds/mob/allay/idle_without_item3.ogg	0.100	0.988	-0.75	-58.50	0.88	false	LINEAR	-2.84	-58.10	5.38	-130.5	16.0	neutral
+271	minecraft:sounds/mob/allay/idle_without_item3.ogg	0.100	0.940	1.13	-58.13	1.13	false	LINEAR	-2.83	-58.10	5.38	-130.7	16.0	neutral
