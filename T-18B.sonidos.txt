@@ -1,0 +1,5 @@
+63	minecraft:sounds/step/snow1.ogg	0.150	1.000	1.38	-60.00	0.50	false	LINEAR	1.60	-58.41	-1.86	25.4	16.0	neutral
+150	minecraft:sounds/step/snow4.ogg	0.150	1.000	2.13	-60.00	-0.63	false	LINEAR	1.60	-58.40	-1.86	24.8	16.0	neutral
+171	minecraft:sounds/step/snow3.ogg	0.150	1.000	1.00	-60.00	-1.88	false	LINEAR	1.60	-58.40	-1.86	24.6	16.0	neutral
+177	minecraft:sounds/step/snow3.ogg	0.150	1.000	0.00	-60.00	0.00	false	LINEAR	1.59	-58.40	-1.86	24.5	16.0	neutral
+249	minecraft:sounds/step/snow3.ogg	0.150	1.000	2.25	-60.00	-0.63	false	LINEAR	1.77	-58.40	-1.70	24.8	16.0	neutral

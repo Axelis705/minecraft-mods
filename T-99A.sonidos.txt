@@ -1,0 +1,9 @@
+10	minecraft:sounds/fireworks/launch1.ogg	3.000	1.000	-2.50	-60.00	-1.00	false	LINEAR	0.50	-58.40	8.00	-180.0	48.0	ambient
+40	minecraft:sounds/fireworks/launch1.ogg	3.000	1.000	2.50	-60.00	-6.00	false	LINEAR	0.50	-58.40	8.00	-180.0	48.0	ambient
+52	minecraft:sounds/fireworks/largeblast1.ogg	4.000	0.975	-2.50	-57.00	-1.00	false	LINEAR	0.50	-58.40	8.00	-180.0	64.0	ambient
+76	minecraft:sounds/fireworks/launch1.ogg	3.000	1.000	0.50	-60.00	-12.00	false	LINEAR	0.50	-58.40	8.00	-180.0	48.0	ambient
+82	minecraft:sounds/fireworks/largeblast1.ogg	4.000	1.004	2.50	-52.00	-6.00	false	LINEAR	0.50	-58.40	8.00	-180.0	64.0	ambient
+88	minecraft:sounds/fireworks/twinkle1.ogg	3.000	1.000	-2.50	-57.00	-1.00	false	LINEAR	0.50	-58.40	8.00	-180.0	48.0	ambient
+118	minecraft:sounds/fireworks/twinkle1.ogg	3.000	1.000	2.50	-52.00	-6.00	false	LINEAR	0.50	-58.40	8.00	-180.0	48.0	ambient
+118	minecraft:sounds/fireworks/largeblast1.ogg	4.000	0.975	0.50	-48.00	-12.00	false	LINEAR	0.50	-58.40	8.00	-180.0	64.0	ambient
+154	minecraft:sounds/fireworks/twinkle1.ogg	3.000	1.000	0.50	-48.00	-12.00	false	LINEAR	0.50	-58.40	8.00	-180.0	48.0	ambient

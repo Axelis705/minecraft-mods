@@ -1,0 +1,300 @@
+[02:07:05] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Errante generada
+[02:07:05] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Errante generada
+[02:07:05] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Errante generada
+[02:07:07] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza T-07B (300 cuadros)
+[02:07:38] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12400
+[02:07:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista T-07B cuadros=300 sonidos=0
+[02:07:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-07B
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12400
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 5 entidades
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: 65 bloque(s) llenado(s) con éxito
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: 13 bloque(s) llenado(s) con éxito
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: 6 bloque(s) llenado(s) con éxito
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: 6 bloque(s) llenado(s) con éxito
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: 2 bloque(s) llenado(s) con éxito
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 1.000000
+[02:07:39] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[02:07:41] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza T-08A (420 cuadros)
+[02:08:08] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 0, -60, -6 cambiado
+[02:08:08] [Server thread/INFO] [minecraft/MinecraftServer]: Sonido minecraft:block.glass.place reproducido a Dev
+[02:08:10] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 0, -59, -6 cambiado
+[02:08:10] [Server thread/INFO] [minecraft/MinecraftServer]: Sonido minecraft:block.glass.place reproducido a Dev
+[02:08:10] [Server thread/INFO] [minecraft/MinecraftServer]: Mostrando la partícula minecraft:snowflake
+[02:08:23] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista T-08A cuadros=420 sonidos=8
+[02:08:24] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-08A
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12400
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: 90 bloque(s) llenado(s) con éxito
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: 65 bloque(s) llenado(s) con éxito
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: 13 bloque(s) llenado(s) con éxito
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: 6 bloque(s) llenado(s) con éxito
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: 6 bloque(s) llenado(s) con éxito
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: 2 bloque(s) llenado(s) con éxito
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 1.000000
+[02:08:24] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[02:08:26] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza T-08B (420 cuadros)
+[02:08:52] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 0, -60, -6 cambiado
+[02:08:52] [Server thread/INFO] [minecraft/MinecraftServer]: Sonido minecraft:block.glass.place reproducido a Dev
+[02:08:54] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 0, -59, -6 cambiado
+[02:08:54] [Server thread/INFO] [minecraft/MinecraftServer]: Sonido minecraft:block.glass.place reproducido a Dev
+[02:08:54] [Server thread/INFO] [minecraft/MinecraftServer]: Mostrando la partícula minecraft:snowflake
+[02:09:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista T-08B cuadros=420 sonidos=9
+[02:09:09] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-08B
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12400
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: 90 bloque(s) llenado(s) con éxito
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -7.500000, -60.000000, 1.000000
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Zorro generada
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Zorro generada
+[02:09:09] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Zorro generada
+[02:09:12] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza T-17A (420 cuadros)
+[02:09:52] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista T-17A cuadros=420 sonidos=26
+[02:09:53] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-17A
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12400
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 3 entidades
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -7.500000, -60.000000, 1.000000
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Zorro generada
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Zorro generada
+[02:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Zorro generada
+[02:09:56] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza T-17B (420 cuadros)
+[02:10:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista T-17B cuadros=420 sonidos=32
+[02:10:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-17B
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12400
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 3 entidades
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Zorro generada
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Zorro generada
+[02:10:41] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Zorro generada
+[02:10:43] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza T-18A (300 cuadros)
+[02:11:13] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista T-18A cuadros=300 sonidos=3
+[02:11:14] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-18A
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12400
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 3 entidades
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Zorro generada
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Zorro generada
+[02:11:14] [Server thread/INFO] [minecraft/MinecraftServer]: Entidad Zorro generada
+[02:11:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza T-18B (300 cuadros)
+[02:11:47] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista T-18B cuadros=300 sonidos=5
+[02:11:47] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-18B
+[02:11:48] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12400
+[02:11:48] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:11:48] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 3 entidades
+[02:11:48] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:11:48] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:11:48] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:48] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:48] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:48] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:48] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:48] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:48] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:48] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:48] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:48] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:48] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:11:48] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[02:11:48] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[02:11:48] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Bola de nieve]
+[02:11:48] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 33 advancements
+[02:11:49] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza T-20A (300 cuadros)
+[02:12:18] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista T-20A cuadros=300 sonidos=1
+[02:12:19] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-20A
+[02:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12400
+[02:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[02:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[02:12:19] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Bola de nieve]
+[02:12:21] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza T-20B (300 cuadros)
+[02:12:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista T-20B cuadros=300 sonidos=1
+[02:12:51] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-20B
+[02:12:51] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12400
+[02:12:51] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:12:51] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:12:51] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:12:51] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[02:12:51] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:51] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:51] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:51] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:51] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:51] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:51] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:51] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:51] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:51] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:51] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[02:12:51] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[02:12:51] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[02:12:53] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza T-99A (240 cuadros)
+[02:13:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista T-99A cuadros=240 sonidos=9
+[02:13:16] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-99A
+[02:13:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=0 fallos=0
+[02:13:17] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[02:13:17] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Desconectado/a
+[02:13:17] [Server thread/INFO] [minecraft/MinecraftServer]: Dev se desconectó
+[02:13:17] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[02:13:17] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[02:13:17] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[02:13:17] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[02:13:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[02:13:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[02:13:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[02:13:18] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[02:13:18] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[02:13:18] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[02:13:18] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[02:13:18] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[02:13:18] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: Reverting to FROZEN data state.
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:fluid Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:enchantment Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block_entity_type Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:particle_type Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:menu Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:painting_variant Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_type Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_serializer Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:attribute Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:stat_type Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:command_argument_type Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:villager_profession Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:point_of_interest_type Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:memory_module_type Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sensor_type Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:schedule Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:activity Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/carver Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/feature Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:chunk_status Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/block_state_provider_type Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/foliage_placer_type Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/tree_decorator_type Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/biome Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:entity_data_serializers Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:global_loot_modifier_serializers Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:biome_modifier_serializers Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:fluid_type Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:structure_modifier_serializers Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:holder_set_type Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:display_contexts Sync: ACTIVE -> FROZEN
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Applying holder lookups
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Holder lookups applied
+[02:13:18] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: FROZEN state restored.
+[02:13:18] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Unloading configs type SERVER
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1797991567406.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 7m 14s
+10 actionable tasks: 3 executed, 7 up-to-date
