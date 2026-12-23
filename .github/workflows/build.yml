@@ -119,6 +119,10 @@ jobs:
       - name: Guardar el jar 1.20.1 en una rama (la nube de Claude no puede bajar artefactos)
         if: (matrix.mod == 'casino' || matrix.mod == 'celular' || matrix.mod == 'axelis' || matrix.mod == 'autos' || matrix.mod == 'scardax') && github.ref == 'refs/heads/main'
         run: bash tools/push_jar.sh ${{ matrix.mod }} 1.20.1 ${{ matrix.mod }}/build/libs ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.sha }}
+      # jar de prueba del celular nuevo (rama wip-celular-tiendas): va aparte, en jar-celular-1.20.1-wip
+      - name: Guardar el jar de prueba en una rama
+        if: matrix.mod == 'celular' && github.ref == 'refs/heads/wip-celular-tiendas'
+        run: bash tools/push_jar.sh celular 1.20.1-wip celular/build/libs ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.sha }}
 
   # El mismo código, generado y compilado para las otras versiones de Minecraft (tools/mcver.py + tools/mkproject.py)
   casino-versiones:
@@ -191,3 +195,6 @@ jobs:
       - name: Guardar el jar en una rama
         if: github.ref == 'refs/heads/main'
         run: bash tools/push_jar.sh ${{ matrix.mod }} ${{ matrix.mc }} gen/${{ matrix.mod }}-${{ matrix.mc }}/build/libs ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.sha }}
+      - name: Guardar el jar de prueba en una rama
+        if: matrix.mod == 'celular' && github.ref == 'refs/heads/wip-celular-tiendas'
+        run: bash tools/push_jar.sh celular ${{ matrix.mc }}-wip gen/celular-${{ matrix.mc }}/build/libs ${{ secrets.GITHUB_TOKEN }} ${{ github.repository }} ${{ github.sha }}
