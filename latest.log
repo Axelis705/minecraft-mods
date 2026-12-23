@@ -1,0 +1,461 @@
+[23Dec2026 01:45:56.269] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientuserdev, --version, MOD_DEV, --assetIndex, 5, --assetsDir, /home/runner/.gradle/caches/forge_gradle/assets, --gameDir, ., --fml.forgeVersion, 47.4.10, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, --quickPlaySingleplayer, prueba, --width, 1920, --height, 1080]
+[23Dec2026 01:45:56.273] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[23Dec2026 01:45:56.352] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/navidad/run/config/fml.toml is not correct. Correcting
+[23Dec2026 01:45:56.354] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[23Dec2026 01:45:56.354] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
+[23Dec2026 01:45:56.355] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[23Dec2026 01:45:56.355] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[23Dec2026 01:45:56.356] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[23Dec2026 01:45:56.356] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[23Dec2026 01:45:56.356] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[23Dec2026 01:45:56.357] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[23Dec2026 01:45:56.357] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[23Dec2026 01:45:56.358] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[23Dec2026 01:45:56.358] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[23Dec2026 01:45:56.359] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[23Dec2026 01:45:56.359] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[23Dec2026 01:45:56.423] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[23Dec2026 01:45:56.477] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar%23116!/ Service=ModLauncher Env=CLIENT
+[23Dec2026 01:45:56.775] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/javafmllanguage/1.20.1-47.4.10/ccc533c7dd67e0983217197d7549c8b49e7ab453/javafmllanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[23Dec2026 01:45:56.778] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/lowcodelanguage/1.20.1-47.4.10/e9a2879fe3612ea34b9728ec2633304a1e67d480/lowcodelanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[23Dec2026 01:45:56.779] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/mclanguage/1.20.1-47.4.10/ec5cefbbc65c67302b8fac317010faab85fa14b9/mclanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[23Dec2026 01:45:56.780] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlcore/1.20.1-47.4.10/94dae566be650566ea9115a1414ab76bfcf5a804/fmlcore-1.20.1-47.4.10.jar is missing mods.toml file
+[23Dec2026 01:45:56.837] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[23Dec2026 01:45:58.183] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientuserdev' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.gradle/caches/forge_gradle/assets, --assetIndex, 5, --quickPlaySingleplayer, prueba, --width, 1920, --height, 1080]
+[23Dec2026 01:46:01.440] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 188 Datafixer optimizations took 241 milliseconds
+[23Dec2026 01:46:02.880] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.10_mapped_official_1.20.1/forge-1.20.1-47.4.10_mapped_official_1.20.1.jar%23181!/assets/.mcassetsroot' uses unexpected schema
+[23Dec2026 01:46:02.881] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.10_mapped_official_1.20.1/forge-1.20.1-47.4.10_mapped_official_1.20.1.jar%23181!/data/.mcassetsroot' uses unexpected schema
+[23Dec2026 01:46:02.893] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[23Dec2026 01:46:02.899] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[23Dec2026 01:46:03.061] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.1 build 7
+[23Dec2026 01:46:05.515] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: navidad usa Axelis Core 2.0.0 (API 18)
+[23Dec2026 01:46:05.550] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.10, for MC 1.20.1 with MCP 20230612.114412
+[23Dec2026 01:46:05.555] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v47.4.10 Initialized
+[23Dec2026 01:46:05.633] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: Axelis Core 2.0.0 (API 18)
+[23Dec2026 01:46:06.638] [Render thread/INFO] [net.minecraftforge.gametest.ForgeGameTestHooks/]: Enabled Gametest Namespaces: [navidad]
+[23Dec2026 01:46:07.036] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources
+[23Dec2026 01:46:07.057] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/navidad/run/config/forge-client.toml is not correct. Correcting
+[23Dec2026 01:46:07.059] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SimpleCommentedConfig:{}. 
+[23Dec2026 01:46:07.059] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.alwaysSetupTerrainOffThread was corrected from null to its default, false. 
+[23Dec2026 01:46:07.059] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.experimentalForgeLightPipelineEnabled was corrected from null to its default, false. 
+[23Dec2026 01:46:07.059] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[23Dec2026 01:46:07.060] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.useCombinedDepthStencilAttachment was corrected from null to its default, false. 
+[23Dec2026 01:46:07.060] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.compressLanIPv6Addresses was corrected from null to its default, true. 
+[23Dec2026 01:46:07.060] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.calculateAllNormals was corrected from null to its default, false. 
+[23Dec2026 01:46:07.060] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.stabilizeDirectionGetNearest was corrected from null to its default, true. 
+[23Dec2026 01:46:07.060] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[23Dec2026 01:46:07.212] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.0.06.hex, loading
+[23Dec2026 01:46:08.230] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[23Dec2026 01:46:08.402] [Worker-Main-2/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista (60 cuadros por segundo)
+[23Dec2026 01:46:08.597] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.4.10 Target: 47.4.32
+[23Dec2026 01:46:11.214] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[23Dec2026 01:46:11.214] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[23Dec2026 01:46:11.226] [Render thread/INFO] [com.mojang.blaze3d.audio.Library/]: OpenAL initialized on device No Output
+[23Dec2026 01:46:11.227] [Render thread/INFO] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Sound engine started
+[23Dec2026 01:46:11.407] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 2048x1024x4 minecraft:textures/atlas/blocks.png-atlas
+[23Dec2026 01:46:11.429] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[23Dec2026 01:46:11.435] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[23Dec2026 01:46:11.440] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[23Dec2026 01:46:11.447] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[23Dec2026 01:46:11.454] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[23Dec2026 01:46:11.455] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[23Dec2026 01:46:11.456] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[23Dec2026 01:46:11.457] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[23Dec2026 01:46:11.532] [Render thread/INFO] [com.navidad.Navidad/]: NAVIDAD_GORROS capas=38
+[23Dec2026 01:46:11.702] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[23Dec2026 01:46:11.881] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[23Dec2026 01:46:11.883] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[23Dec2026 01:46:11.884] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[23Dec2026 01:46:11.982] [Render thread/INFO] [net.minecraftforge.registries.GameData/REGISTRIES]: Injecting existing registry data into this CLIENT instance
+[23Dec2026 01:46:13.182] [Render thread/INFO] [com.axeliscore.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[23Dec2026 01:46:13.193] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[23Dec2026 01:46:13.572] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 7 recipes
+[23Dec2026 01:46:13.659] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 1308 advancements
+[23Dec2026 01:46:14.079] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.20.1
+[23Dec2026 01:46:14.079] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[23Dec2026 01:46:14.444] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[23Dec2026 01:46:16.684] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 0 %
+[23Dec2026 01:46:16.684] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 0 %
+[23Dec2026 01:46:16.684] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 0 %
+[23Dec2026 01:46:16.684] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 0 %
+[23Dec2026 01:46:16.684] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 0 %
+[23Dec2026 01:46:17.029] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 0 %
+[23Dec2026 01:46:17.518] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 35 %
+[23Dec2026 01:46:17.889] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[23Dec2026 01:46:17.922] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 3444 ms
+[23Dec2026 01:46:18.043] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 8, from 10
+[23Dec2026 01:46:18.049] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 6, from 0
+[23Dec2026 01:46:18.153] [Render thread/WARN] [io.netty.util.internal.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[23Dec2026 01:46:18.421] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESCALA interfaz de 0 a 3
+[23Dec2026 01:46:18.599] [Netty Local Client IO #0/INFO] [net.minecraftforge.network.NetworkHooks/]: Connected to a modded server.
+[23Dec2026 01:46:18.688] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:8c57e311] logged in with entity id 1 at (-2.5, -60.0, -7.5)
+[23Dec2026 01:46:18.729] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev se conectó
+[23Dec2026 01:46:18.786] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_BIENVENIDA Dev
+[23Dec2026 01:46:18.790] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_LIBRO libro para Dev
+[23Dec2026 01:46:19.187] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=48
+[23Dec2026 01:46:19.337] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🎄 ¡Faltan 3 días para Navidad!
+[23Dec2026 01:46:19.343] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ★ ¡Feliz Navidad! ★
+[23Dec2026 01:46:19.344] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] • Pon tu Pino de Navidad y cuélgale adornos: entre más bonito, mejores regalos te deja Santa cada Nochebuena (hay una cada pocos días). Tu Libro de Navidad te dice qué hacer.
+[23Dec2026 01:46:19.345] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] • En Nochebuena sale la aurora y Santa cruza el cielo con su trineo soltando regalos en paracaídas. ¡Atrápalos!
+[23Dec2026 01:46:19.346] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] • En la nieve hay pingüinos, renitos, búhos nivales y focas bebé: algunos se vuelven tuyos (pescado, zanahorias, carne cruda).
+[23Dec2026 01:46:19.347] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] • Busca los puestos de árboles de Navidad y al duende viajero: venden cosas navideñas por esmeraldas.
+[23Dec2026 01:46:19.357] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ★ Santa te mandó tu Libro de Navidad: ábrelo (clic derecho) para ver tus tareas y cómo va tu árbol.
+[23Dec2026 01:46:19.362] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 31 advancements
+[23Dec2026 01:46:19.363] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR skin Axelis705 (brazos normales)
+[23Dec2026 01:46:19.975] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[23Dec2026 01:46:29.218] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Modo de juego de Dev cambiado a Creativo
+[23Dec2026 01:46:29.230] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 ítem(s) eliminado(s) de Dev
+[23Dec2026 01:46:29.231] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Temporada navideña: no
+[23Dec2026 01:46:29.231] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: El Krampus ya no viene de visita (solo si lo llaman).
+[23Dec2026 01:46:29.232] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla doDaylightCycle cambió a "false"
+[23Dec2026 01:46:29.232] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla doMobSpawning cambió a "false"
+[23Dec2026 01:46:29.232] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla doWeatherCycle cambió a "false"
+[23Dec2026 01:46:29.232] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla sendCommandFeedback cambió a "false"
+[23Dec2026 01:46:29.232] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla randomTickSpeed cambió a "0"
+[23Dec2026 01:46:29.232] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla doFireTick cambió a "false"
+[23Dec2026 01:46:29.232] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla mobGriefing cambió a "false"
+[23Dec2026 01:46:29.232] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12400
+[23Dec2026 01:46:29.233] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Cambiando el tiempo a soleado
+[23Dec2026 01:46:29.269] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Eliminadas 70 entidades
+[23Dec2026 01:46:29.279] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[23Dec2026 01:46:29.289] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Modo de juego cambiado a Creativo
+[23Dec2026 01:46:37.926] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_small_house_1" cargada en -21, -61, -30
+[23Dec2026 01:46:37.965] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_medium_house_1" cargada en -6, -61, -30
+[23Dec2026 01:46:37.981] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_small_house_3" cargada en 9, -61, -30
+[23Dec2026 01:46:38.008] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_big_house_1" cargada en 21, -61, 30
+[23Dec2026 01:46:38.069] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_small_house_5" cargada en 6, -61, 30
+[23Dec2026 01:46:38.090] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_medium_house_2" cargada en -9, -61, 30
+[23Dec2026 01:46:38.115] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_small_house_6" cargada en -19, -61, -21
+[23Dec2026 01:46:38.152] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_butcher_shop_1" cargada en -19, -61, -6
+[23Dec2026 01:46:38.160] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_small_house_7" cargada en -19, -61, 9
+[23Dec2026 01:46:38.185] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_library_1" cargada en 19, -61, 21
+[23Dec2026 01:46:38.215] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_small_house_8" cargada en 19, -61, 6
+[23Dec2026 01:46:38.232] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_fletcher_house_1" cargada en 19, -61, -9
+[23Dec2026 01:46:40.853] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 10 bloque(s) llenado(s) con éxito
+[23Dec2026 01:46:40.874] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 01:46:40.880] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:40.887] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:40.891] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:40.895] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 15 bloque(s) llenado(s) con éxito
+[23Dec2026 01:46:40.899] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:40.903] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:40.907] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:40.913] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:40.921] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 4 bloque(s) llenado(s) con éxito
+[23Dec2026 01:46:40.922] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 16 bloque(s) llenado(s) con éxito
+[23Dec2026 01:46:40.923] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:40.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:40.925] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:40.926] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 4 bloque(s) llenado(s) con éxito
+[23Dec2026 01:46:40.928] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 17 bloque(s) llenado(s) con éxito
+[23Dec2026 01:46:40.929] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 01:46:40.933] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:40.934] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:43.363] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -30, -60, -36
+[23Dec2026 01:46:43.368] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -14, -60, -38
+[23Dec2026 01:46:43.374] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 3, -60, -37
+[23Dec2026 01:46:43.378] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 20, -60, -36
+[23Dec2026 01:46:43.384] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 33, -60, -30
+[23Dec2026 01:46:43.389] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -33, -60, -22
+[23Dec2026 01:46:43.391] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 36, -60, -12
+[23Dec2026 01:46:43.397] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -37, -60, 4
+[23Dec2026 01:46:43.421] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 37, -60, 8
+[23Dec2026 01:46:43.427] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -35, -60, 22
+[23Dec2026 01:46:43.432] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 34, -60, 25
+[23Dec2026 01:46:43.435] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -26, -60, 37
+[23Dec2026 01:46:43.436] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -8, -60, 38
+[23Dec2026 01:46:43.437] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 11, -60, 37
+[23Dec2026 01:46:43.439] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 27, -60, 36
+[23Dec2026 01:46:43.440] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -40, -60, -8
+[23Dec2026 01:46:43.442] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 40, -60, -24
+[23Dec2026 01:46:43.443] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -41, -60, 30
+[23Dec2026 01:46:43.443] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 01:46:43.444] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -9, -58, -9 cambiado
+[23Dec2026 01:46:43.445] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 01:46:43.445] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 9, -58, -9 cambiado
+[23Dec2026 01:46:43.445] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 01:46:43.445] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -9, -58, 9 cambiado
+[23Dec2026 01:46:43.445] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 01:46:43.447] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 9, -58, 9 cambiado
+[23Dec2026 01:46:43.447] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 01:46:43.447] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -58, -12 cambiado
+[23Dec2026 01:46:43.447] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 01:46:43.448] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -58, 12 cambiado
+[23Dec2026 01:46:43.448] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 01:46:43.448] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -12, -58, 0 cambiado
+[23Dec2026 01:46:43.448] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 01:46:43.448] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 12, -58, 0 cambiado
+[23Dec2026 01:46:45.865] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, 6.500000
+[23Dec2026 01:46:49.897] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12400
+[23Dec2026 01:46:49.905] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 115 entidades teletransportadas a 3000.500000, -60.000000, 3000.500000
+[23Dec2026 01:46:49.906] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Eliminadas 23 entidades
+[23Dec2026 01:46:49.907] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:49.907] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:49.907] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:49.907] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:49.907] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:49.907] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:49.907] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:49.908] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:49.908] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:49.908] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:49.908] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:46:49.908] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, -14.000000
+[23Dec2026 01:46:49.912] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Aire]
+[23Dec2026 01:46:49.922] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Zorro generada
+[23Dec2026 01:46:49.923] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Zorro generada
+[23Dec2026 01:46:49.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Zorro generada
+[23Dec2026 01:46:49.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Zorro generada
+[23Dec2026 01:46:49.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Zorro generada
+[23Dec2026 01:46:52.439] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR empieza T-06A (300 cuadros)
+[23Dec2026 01:47:22.011] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista T-06A cuadros=300 sonidos=7
+[23Dec2026 01:47:22.626] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-06A
+[23Dec2026 01:47:23.110] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12400
+[23Dec2026 01:47:23.110] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 01:47:23.111] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Eliminadas 5 entidades
+[23Dec2026 01:47:23.111] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:23.112] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:23.112] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:23.112] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:23.112] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:23.112] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:23.112] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:23.112] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:23.113] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:23.113] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:23.113] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:23.113] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, 1.200000
+[23Dec2026 01:47:23.113] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Aire]
+[23Dec2026 01:47:23.114] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Zorro generada
+[23Dec2026 01:47:23.115] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Zorro generada
+[23Dec2026 01:47:23.116] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Zorro generada
+[23Dec2026 01:47:23.117] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Zorro generada
+[23Dec2026 01:47:23.117] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Zorro generada
+[23Dec2026 01:47:25.612] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR empieza T-06B (300 cuadros)
+[23Dec2026 01:47:54.644] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista T-06B cuadros=300 sonidos=7
+[23Dec2026 01:47:55.203] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-06B
+[23Dec2026 01:47:55.635] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12400
+[23Dec2026 01:47:55.636] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 01:47:55.636] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Eliminadas 5 entidades
+[23Dec2026 01:47:55.637] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:55.637] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:55.637] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:55.637] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:55.637] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:55.637] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:55.637] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:55.637] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:55.637] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:55.638] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:55.638] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:47:55.638] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 13100
+[23Dec2026 01:47:55.639] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, 16.000000
+[23Dec2026 01:47:55.639] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Aire]
+[23Dec2026 01:47:55.641] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Errante generada
+[23Dec2026 01:47:55.642] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Errante generada
+[23Dec2026 01:47:55.642] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Errante generada
+[23Dec2026 01:47:55.642] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Errante generada
+[23Dec2026 01:47:55.643] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Errante generada
+[23Dec2026 01:47:58.141] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR empieza T-07A (300 cuadros)
+[23Dec2026 01:48:26.621] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12400
+[23Dec2026 01:48:27.171] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista T-07A cuadros=300 sonidos=0
+[23Dec2026 01:48:27.724] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-07A
+[23Dec2026 01:48:28.197] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12400
+[23Dec2026 01:48:28.197] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 01:48:28.199] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Eliminadas 5 entidades
+[23Dec2026 01:48:28.199] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:48:28.199] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:48:28.199] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:48:28.199] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:48:28.199] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:48:28.199] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:48:28.199] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:48:28.199] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:48:28.200] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:48:28.200] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:48:28.200] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:48:28.200] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 13100
+[23Dec2026 01:48:28.200] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, 16.000000
+[23Dec2026 01:48:28.200] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Aire]
+[23Dec2026 01:48:28.201] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Errante generada
+[23Dec2026 01:48:28.202] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Errante generada
+[23Dec2026 01:48:28.203] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Errante generada
+[23Dec2026 01:48:28.203] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Errante generada
+[23Dec2026 01:48:28.205] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Errante generada
+[23Dec2026 01:48:30.707] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR empieza T-07B (300 cuadros)
+[23Dec2026 01:48:59.862] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12400
+[23Dec2026 01:49:00.409] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista T-07B cuadros=300 sonidos=0
+[23Dec2026 01:49:01.032] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-07B
+[23Dec2026 01:49:01.464] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12400
+[23Dec2026 01:49:01.464] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 01:49:01.465] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Eliminadas 11 entidades
+[23Dec2026 01:49:01.466] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:01.466] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:01.466] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:01.466] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:01.466] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:01.466] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:01.466] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:01.466] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:01.466] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:01.466] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:01.467] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:01.467] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 65 bloque(s) llenado(s) con éxito
+[23Dec2026 01:49:01.467] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 13 bloque(s) llenado(s) con éxito
+[23Dec2026 01:49:01.468] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 6 bloque(s) llenado(s) con éxito
+[23Dec2026 01:49:01.468] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 6 bloque(s) llenado(s) con éxito
+[23Dec2026 01:49:01.468] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 01:49:01.469] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, 1.000000
+[23Dec2026 01:49:01.469] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Aire]
+[23Dec2026 01:49:03.713] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR empieza T-08A (420 cuadros)
+[23Dec2026 01:49:13.758] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 32 advancements
+[23Dec2026 01:49:30.149] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -60, -6 cambiado
+[23Dec2026 01:49:30.150] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Sonido minecraft:block.glass.place reproducido a Dev
+[23Dec2026 01:49:31.882] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -59, -6 cambiado
+[23Dec2026 01:49:31.882] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Sonido minecraft:block.glass.place reproducido a Dev
+[23Dec2026 01:49:31.883] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Mostrando la partícula minecraft:snowflake
+[23Dec2026 01:49:45.650] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista T-08A cuadros=420 sonidos=10
+[23Dec2026 01:49:46.302] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-08A
+[23Dec2026 01:49:46.710] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12400
+[23Dec2026 01:49:46.710] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 01:49:46.711] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Eliminadas 6 entidades
+[23Dec2026 01:49:46.711] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 90 bloque(s) llenado(s) con éxito
+[23Dec2026 01:49:46.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:46.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:46.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:46.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:46.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:46.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:46.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:46.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:46.712] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:46.713] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:49:46.713] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 65 bloque(s) llenado(s) con éxito
+[23Dec2026 01:49:46.713] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 13 bloque(s) llenado(s) con éxito
+[23Dec2026 01:49:46.713] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 6 bloque(s) llenado(s) con éxito
+[23Dec2026 01:49:46.713] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 6 bloque(s) llenado(s) con éxito
+[23Dec2026 01:49:46.713] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 01:49:46.714] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, 1.000000
+[23Dec2026 01:49:46.715] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Aire]
+[23Dec2026 01:49:48.928] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR empieza T-08B (420 cuadros)
+[23Dec2026 01:50:15.719] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -60, -6 cambiado
+[23Dec2026 01:50:15.720] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Sonido minecraft:block.glass.place reproducido a Dev
+[23Dec2026 01:50:17.474] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -59, -6 cambiado
+[23Dec2026 01:50:17.475] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Sonido minecraft:block.glass.place reproducido a Dev
+[23Dec2026 01:50:17.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Mostrando la partícula minecraft:snowflake
+[23Dec2026 01:50:31.630] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista T-08B cuadros=420 sonidos=9
+[23Dec2026 01:50:32.242] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-08B
+[23Dec2026 01:50:32.646] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12400
+[23Dec2026 01:50:32.646] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 01:50:32.647] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 01:50:32.647] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 90 bloque(s) llenado(s) con éxito
+[23Dec2026 01:50:32.647] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:50:32.647] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:50:32.647] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:50:32.648] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:50:32.648] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:50:32.648] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:50:32.648] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:50:32.648] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:50:32.648] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:50:32.648] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:50:32.648] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, -2.000000
+[23Dec2026 01:50:32.649] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Aire]
+[23Dec2026 01:50:32.650] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Bola de nieve]
+[23Dec2026 01:50:32.653] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR skin Odette (brazos delgados)
+[23Dec2026 01:50:32.654] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor D0 en (-0.7, -60.0, -2.5) (skin Odette)
+[23Dec2026 01:50:32.655] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR skin Rafa (brazos normales)
+[23Dec2026 01:50:32.655] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor D1 en (1.7, -60.0, -2.5) (skin Rafa)
+[23Dec2026 01:50:32.698] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 34 advancements
+[23Dec2026 01:50:34.885] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR empieza T-09A (360 cuadros)
+[23Dec2026 01:51:09.995] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista T-09A cuadros=360 sonidos=5
+[23Dec2026 01:51:10.626] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-09A
+[23Dec2026 01:51:11.032] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12400
+[23Dec2026 01:51:11.033] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 01:51:11.033] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 01:51:11.033] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:11.033] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:11.033] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:11.033] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:11.034] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:11.034] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor D0 en (-0.7, -60.0, -2.5) (skin Odette)
+[23Dec2026 01:51:11.034] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:11.034] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:11.034] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:11.034] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:11.034] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:11.034] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor D1 en (1.7, -60.0, -2.5) (skin Rafa)
+[23Dec2026 01:51:11.034] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:11.034] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, -2.000000
+[23Dec2026 01:51:11.035] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Aire]
+[23Dec2026 01:51:11.036] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Bola de nieve]
+[23Dec2026 01:51:13.254] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR empieza T-09B (360 cuadros)
+[23Dec2026 01:51:49.854] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista T-09B cuadros=360 sonidos=5
+[23Dec2026 01:51:50.491] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-09B
+[23Dec2026 01:51:50.929] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12400
+[23Dec2026 01:51:50.929] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 01:51:50.929] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 01:51:50.929] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:50.929] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:50.930] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:50.930] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:50.930] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:50.930] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:50.930] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:50.930] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:50.930] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:50.930] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:50.930] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:51:50.930] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, -8.000000
+[23Dec2026 01:51:50.931] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Aire]
+[23Dec2026 01:51:50.932] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Bola de nieve]
+[23Dec2026 01:51:50.933] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Vidrio azul claro generada
+[23Dec2026 01:51:50.933] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Vidrio azul claro generada
+[23Dec2026 01:51:50.933] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Fragmento de prismarina generada
+[23Dec2026 01:51:50.933] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Vidrio azul claro generada
+[23Dec2026 01:51:50.934] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Fragmento de prismarina generada
+[23Dec2026 01:51:53.174] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR empieza T-10A (420 cuadros)
+[23Dec2026 01:52:05.112] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 35 advancements
+[23Dec2026 01:52:18.411] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 38 advancements
+[23Dec2026 01:52:39.557] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista T-10A cuadros=420 sonidos=16
+[23Dec2026 01:52:40.175] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-10A
+[23Dec2026 01:52:40.606] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12400
+[23Dec2026 01:52:40.607] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 01:52:40.607] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 01:52:40.607] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:52:40.607] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:52:40.607] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:52:40.608] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:52:40.608] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:52:40.608] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:52:40.608] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:52:40.608] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:52:40.609] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:52:40.609] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:52:40.609] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 01:52:40.610] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, -8.000000
+[23Dec2026 01:52:40.613] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Aire]
+[23Dec2026 01:52:40.614] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Bola de nieve]
+[23Dec2026 01:52:40.616] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Vidrio azul claro generada
+[23Dec2026 01:52:40.616] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Vidrio azul claro generada
+[23Dec2026 01:52:40.617] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Fragmento de prismarina generada
+[23Dec2026 01:52:40.617] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Vidrio azul claro generada
+[23Dec2026 01:52:40.617] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Entidad Fragmento de prismarina generada
+[23Dec2026 01:52:42.821] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR empieza T-10B (420 cuadros)
+[23Dec2026 01:53:28.339] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista T-10B cuadros=420 sonidos=16
+[23Dec2026 01:53:29.052] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: grabó T-10B
+[23Dec2026 01:53:30.356] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=0 fallos=0
+[23Dec2026 01:53:30.392] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[23Dec2026 01:53:30.410] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Desconectado/a
+[23Dec2026 01:53:30.410] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev se desconectó
+[23Dec2026 01:53:30.421] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Stopping singleplayer server as player logged out
+[23Dec2026 01:53:30.456] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[23Dec2026 01:53:30.457] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[23Dec2026 01:53:30.457] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[23Dec2026 01:53:31.096] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[23Dec2026 01:53:31.202] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[23Dec2026 01:53:31.205] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[23Dec2026 01:53:31.227] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[23Dec2026 01:53:31.227] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[23Dec2026 01:53:31.227] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[23Dec2026 01:53:31.227] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved

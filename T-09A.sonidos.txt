@@ -1,0 +1,5 @@
+116	minecraft:sounds/random/bow.ogg	0.500	0.442	-0.25	-58.50	-2.13	false	LINEAR	0.50	-58.90	1.52	-180.0	16.0	neutral
+164	minecraft:sounds/random/bow.ogg	0.500	0.372	0.50	-60.00	-2.00	false	LINEAR	0.50	-58.90	1.44	-180.0	16.0	neutral
+218	minecraft:sounds/random/bow.ogg	0.500	0.485	1.88	-58.50	-2.00	false	LINEAR	0.50	-58.90	1.33	-180.0	16.0	neutral
+247	minecraft:sounds/random/bow.ogg	0.500	0.452	0.50	-60.00	-2.00	false	LINEAR	0.50	-58.90	1.27	-180.0	16.0	neutral
+296	minecraft:sounds/random/bow.ogg	0.500	0.456	-0.75	-58.50	-2.00	false	LINEAR	0.50	-58.90	1.22	-180.0	16.0	neutral
