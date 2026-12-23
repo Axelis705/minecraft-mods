@@ -310,7 +310,7 @@ public class PhoneScreen extends BaseScreen {
         }
         int col = g % cols, row = g / cols;
         int x = dx0 + col * cell + cell / 2 - is / 2;
-        int y = gridTop() + row * (is + 16);
+        int y = gridTop() + row * rowH();
         return new int[]{x, y, is};
     }
 
@@ -322,9 +322,16 @@ public class PhoneScreen extends BaseScreen {
         return cy1 - dockH() - 4;
     }
 
+    /** Alto de cada fila de apps: se aprieta un poco si no caben todas arriba del dock (con muchas apps y la pantalla chica). */
+    private int rowH() {
+        int rows = (GRID.length + cols() - 1) / cols();
+        int room = dockTop() - 8 - (cy0 + 14);
+        return Math.max(iconSize() + 9, Math.min(iconSize() + 16, room / rows));
+    }
+
     private int gridTop() {
         int rows = (GRID.length + cols() - 1) / cols();
-        return dockTop() - 8 - rows * (iconSize() + 16);
+        return dockTop() - 8 - rows * rowH();
     }
 
     /**

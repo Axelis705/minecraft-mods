@@ -326,7 +326,7 @@ final class XcraftApp extends App {
     private void avatar(G g, String id, int x, int y, int size) {
         if (com.celular.xcraft.Xcraft.NEWS.equals(id)) {
             D.rr(g, x, y, x + size, y + size, size / 2, BLUE);
-            D.icon(g, D.GLOBE, x + size / 6, y + size / 6, size - size / 3, 0xFFFFFFFF);
+            logo(g, x + size / 2, y + size / 2, Math.max(5, size * 3 / 5), 0xFFFFFFFF);
         } else {
             D.faceRound(g, uuid(id), x, y, size, LINE);
         }
@@ -335,7 +335,15 @@ final class XcraftApp extends App {
     /** La palomita azul de las cuentas oficiales. */
     private void verified(G g, float x, float y, float size) {
         D.rr(g, Math.round(x), Math.round(y), Math.round(x + size), Math.round(y + size), Math.round(size / 2), BLUE);
-        D.icon(g, D.CHECK, Math.round(x + 1), Math.round(y + 1), Math.round(size - 2), 0xFFFFFFFF);
+        float sc = size / 10F;
+        text(g, "✓", x + size / 2F - font().width("✓") * sc / 2F, y + size / 2F - 3.6F * sc, 0xFFFFFFFF, sc);
+    }
+
+    /** El botón azul de postear (un "+" dibujado). */
+    private static void plus(G g, int x, int y, int size, int color) {
+        int c = x + size / 2, m = y + size / 2, l = size * 3 / 10;
+        g.fill(c - l, m - 1, c + l, m + 1, color);
+        g.fill(c - 1, m - l, c + 1, m + l, color);
     }
 
     private int tabsBottom() {
@@ -407,7 +415,7 @@ final class XcraftApp extends App {
         int bx = x1 - 20, by = bottom - 21;
         boolean h = s.in(mx, my, bx, by, bx + 16, by + 16);
         D.rr(g, bx, by, bx + 16, by + 16, 8, h ? 0xFF4DB5F5 : BLUE);
-        D.icon(g, D.PLUS, bx + 3, by + 3, 10, 0xFFFFFFFF);
+        plus(g, bx, by, 16, 0xFFFFFFFF);
         hit(bx, by, bx + 16, by + 16, () -> {
             replyName = "";
             go(COMPOSE, 0L);
@@ -673,7 +681,7 @@ final class XcraftApp extends App {
         if (id.equals(me())) {
             int bx = x1 - 20, by = bottom - 21;
             D.rr(g, bx, by, bx + 16, by + 16, 8, BLUE);
-            D.icon(g, D.PLUS, bx + 3, by + 3, 10, 0xFFFFFFFF);
+            plus(g, bx, by, 16, 0xFFFFFFFF);
             hit(bx, by, bx + 16, by + 16, () -> {
                 replyName = "";
                 go(COMPOSE, 0L);
@@ -765,7 +773,7 @@ final class XcraftApp extends App {
             String l = String.valueOf(left);
             text(g, l, cx - 8 - font().width(l) * 0.45F, cy - 2, left < 0 ? PINK : GREY, 0.45F);
         }
-        text(g, tr("celular.xcraft.tip"), x0 + 5, y + 4, GREY, 0.42F);
+        wrapped(g, Component.translatable("celular.xcraft.tip"), x0 + 5, y + 1, x1 - x0 - 30, GREY, 0.42F);
     }
 
     private static void ring(G g, int cx, int cy, int r, float k, int color) {

@@ -1009,12 +1009,12 @@ XCRAFT_ES = {
     "xcraft.wait": "Espera un poquito antes de postear otra vez", "xcraft.gone": "Ese post ya no existe",
     "xcraft.ago.now": "ahora", "xcraft.ago.m": "%sm", "xcraft.ago.h": "%sh", "xcraft.ago.d": "%sd",
     "xcraft.t.reply": "%s respondió a tu post", "xcraft.t.mention": "%s te mencionó", "xcraft.t.follow": "%s empezó a seguirte",
-    "xcraft.n.welcome": "🎉 %s llegó a este mundo por primera vez. ¡Denle la bienvenida!", "xcraft.n.death": "💀 %s",
-    "xcraft.n.boss": "⚔ ¡%s derrotó a %s!", "xcraft.n.adv": "🏆 %s consiguió el logro «%s»",
-    "xcraft.n.nether": "🔥 %s entró al Nether por primera vez", "xcraft.n.end": "🌌 %s llegó al End por primera vez",
-    "xcraft.n.diamond": "💎 %s encontró sus primeros diamantes", "xcraft.n.day": "📅 Ya van %s días en este mundo",
-    "xcraft.n.storm": "⛈ Empezó una tormenta eléctrica. Mejor quédense bajo techo", "xcraft.n.shop": "🛒 %s abrió su tienda «%s» en Shopcraft",
-    "xcraft.n.boom": "💥 %s ganó una partida de Boom! (%s jugadores)", "xcraft.n.test": "🔔 Esto es una noticia de prueba",
+    "xcraft.n.welcome": "%s llegó a este mundo por primera vez. ¡Denle la bienvenida!", "xcraft.n.death": "%s",
+    "xcraft.n.boss": "¡%s derrotó a %s!", "xcraft.n.adv": "%s consiguió el logro «%s»",
+    "xcraft.n.nether": "%s entró al Nether por primera vez", "xcraft.n.end": "%s llegó al End por primera vez",
+    "xcraft.n.diamond": "%s encontró sus primeros diamantes", "xcraft.n.day": "Ya van %s días en este mundo",
+    "xcraft.n.storm": "Empezó una tormenta eléctrica. Mejor quédense bajo techo", "xcraft.n.shop": "%s abrió su tienda «%s» en Shopcraft",
+    "xcraft.n.boom": "%s ganó una partida de Boom! (%s jugadores)", "xcraft.n.test": "Esto es una noticia de prueba",
 }
 XCRAFT_EN = {
     "app.xcraft": "Xcraft", "xcraft.for_you": "For you", "xcraft.following": "Following", "xcraft.news": "News",
@@ -1030,12 +1030,12 @@ XCRAFT_EN = {
     "xcraft.wait": "Wait a moment before posting again", "xcraft.gone": "That post no longer exists",
     "xcraft.ago.now": "now", "xcraft.ago.m": "%sm", "xcraft.ago.h": "%sh", "xcraft.ago.d": "%sd",
     "xcraft.t.reply": "%s replied to your post", "xcraft.t.mention": "%s mentioned you", "xcraft.t.follow": "%s started following you",
-    "xcraft.n.welcome": "🎉 %s arrived in this world for the first time. Say hi!", "xcraft.n.death": "💀 %s",
-    "xcraft.n.boss": "⚔ %s defeated %s!", "xcraft.n.adv": "🏆 %s made the advancement \"%s\"",
-    "xcraft.n.nether": "🔥 %s entered the Nether for the first time", "xcraft.n.end": "🌌 %s reached the End for the first time",
-    "xcraft.n.diamond": "💎 %s found their first diamonds", "xcraft.n.day": "📅 This world is now %s days old",
-    "xcraft.n.storm": "⛈ A thunderstorm started. Better stay indoors", "xcraft.n.shop": "🛒 %s opened the shop \"%s\" on Shopcraft",
-    "xcraft.n.boom": "💥 %s won a game of Boom! (%s players)", "xcraft.n.test": "🔔 This is a test news post",
+    "xcraft.n.welcome": "%s arrived in this world for the first time. Say hi!", "xcraft.n.death": "%s",
+    "xcraft.n.boss": "%s defeated %s!", "xcraft.n.adv": "%s made the advancement \"%s\"",
+    "xcraft.n.nether": "%s entered the Nether for the first time", "xcraft.n.end": "%s reached the End for the first time",
+    "xcraft.n.diamond": "%s found their first diamonds", "xcraft.n.day": "This world is now %s days old",
+    "xcraft.n.storm": "A thunderstorm started. Better stay indoors", "xcraft.n.shop": "%s opened the shop \"%s\" on Shopcraft",
+    "xcraft.n.boom": "%s won a game of Boom! (%s players)", "xcraft.n.test": "This is a test news post",
 }
 ES["k"].update(XCRAFT_ES)
 EN["k"].update(XCRAFT_EN)

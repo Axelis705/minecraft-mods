@@ -138,23 +138,25 @@ final class MobdexApp extends App {
         }
         int gw = (w - 4 * 3) / 5;
         for (int i = 1; i <= 10; i++) {
-            int gx = x0 + ((i - 1) % 5) * (gw + 3), gy = y + ((i - 1) / 5) * 17;
+            int gx = x0 + ((i - 1) % 5) * (gw + 3), gy = y + ((i - 1) / 5) * 21;
             boolean done = opened.contains(i);
             boolean ready = !done && have >= Mobdex.threshold(i, total);
             float pulse = ready ? 0.5F + 0.5F * (float) Math.sin(System.currentTimeMillis() / 160.0) : 0;
-            D.rr(g, gx, gy, gx + gw, gy + 15, 5, done ? 0x40000000 : ready ? D.mix(0xFFFFB020, 0xFFFFF0A0, pulse) : 0x30FFFFFF);
-            item(g, new ItemStack(done ? net.minecraft.world.item.Items.BARREL : net.minecraft.world.item.Items.CHEST), gx + 2, gy + 2, 0.62F);
-            text(g, (i * 10) + "%", gx + 13, gy + 5, done ? 0x90FFFFFF : ready ? 0xFF5A2600 : 0xFFFFFFFF, 0.5F);
+            D.rr(g, gx, gy, gx + gw, gy + 19, 5, done ? 0x40000000 : ready ? D.mix(0xFFFFB020, 0xFFFFF0A0, pulse) : 0x30FFFFFF);
+            item(g, new ItemStack(done ? net.minecraft.world.item.Items.BARREL : net.minecraft.world.item.Items.CHEST), gx + gw / 2 - 4, gy + 1, 0.55F);
+            String pc = (i * 10) + "%";
+            float ps = Math.min(0.45F, (gw - 2) / (float) font().width(pc));
+            text(g, pc, gx + gw / 2F - font().width(pc) * ps / 2F, gy + 12, done ? 0x90FFFFFF : ready ? 0xFF5A2600 : 0xFFFFFFFF, ps);
             int gi = i;
             if (ready) {
-                hit(gx, gy, gx + gw, gy + 15, () -> {
+                hit(gx, gy, gx + gw, gy + 19, () -> {
                     giftOpen = gi;
                     giftAt = System.currentTimeMillis();
                     Net.toServer(new MobdexNet.Pide(MobdexNet.Pide.GIFT, "", gi));
                 });
             }
         }
-        y += 36;
+        y += 44;
         // filtro
         String[] tabs = {"celular.mobdex.all", "celular.mobdex.have", "celular.mobdex.missing"};
         int tw = w / 3;
