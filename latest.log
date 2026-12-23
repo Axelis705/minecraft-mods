@@ -1,0 +1,1323 @@
+[23Dec2026 02:54:19.328] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientuserdev, --version, MOD_DEV, --assetIndex, 5, --assetsDir, /home/runner/.gradle/caches/forge_gradle/assets, --gameDir, ., --fml.forgeVersion, 47.4.10, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, --quickPlaySingleplayer, prueba, --width, 1920, --height, 1080]
+[23Dec2026 02:54:19.331] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[23Dec2026 02:54:19.395] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/navidad/run/config/fml.toml is not correct. Correcting
+[23Dec2026 02:54:19.397] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[23Dec2026 02:54:19.397] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
+[23Dec2026 02:54:19.398] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[23Dec2026 02:54:19.398] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[23Dec2026 02:54:19.398] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[23Dec2026 02:54:19.398] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[23Dec2026 02:54:19.399] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[23Dec2026 02:54:19.399] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[23Dec2026 02:54:19.399] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[23Dec2026 02:54:19.399] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[23Dec2026 02:54:19.400] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[23Dec2026 02:54:19.400] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[23Dec2026 02:54:19.400] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[23Dec2026 02:54:19.416] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[23Dec2026 02:54:19.460] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar%23116!/ Service=ModLauncher Env=CLIENT
+[23Dec2026 02:54:19.687] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/javafmllanguage/1.20.1-47.4.10/ccc533c7dd67e0983217197d7549c8b49e7ab453/javafmllanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[23Dec2026 02:54:19.688] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/lowcodelanguage/1.20.1-47.4.10/e9a2879fe3612ea34b9728ec2633304a1e67d480/lowcodelanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[23Dec2026 02:54:19.688] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/mclanguage/1.20.1-47.4.10/ec5cefbbc65c67302b8fac317010faab85fa14b9/mclanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[23Dec2026 02:54:19.689] [main/WARN] [net.minecraftforge.fml.loading.moddiscovery.ModFileParser/LOADING]: Mod file /home/runner/.gradle/caches/modules-2/files-2.1/net.minecraftforge/fmlcore/1.20.1-47.4.10/94dae566be650566ea9115a1414ab76bfcf5a804/fmlcore-1.20.1-47.4.10.jar is missing mods.toml file
+[23Dec2026 02:54:19.740] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[23Dec2026 02:54:20.853] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientuserdev' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.gradle/caches/forge_gradle/assets, --assetIndex, 5, --quickPlaySingleplayer, prueba, --width, 1920, --height, 1080]
+[23Dec2026 02:54:23.516] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 188 Datafixer optimizations took 156 milliseconds
+[23Dec2026 02:54:24.738] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.10_mapped_official_1.20.1/forge-1.20.1-47.4.10_mapped_official_1.20.1.jar%23181!/assets/.mcassetsroot' uses unexpected schema
+[23Dec2026 02:54:24.738] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/.gradle/caches/forge_gradle/minecraft_user_repo/net/minecraftforge/forge/1.20.1-47.4.10_mapped_official_1.20.1/forge-1.20.1-47.4.10_mapped_official_1.20.1.jar%23181!/data/.mcassetsroot' uses unexpected schema
+[23Dec2026 02:54:24.749] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[23Dec2026 02:54:24.754] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[23Dec2026 02:54:24.859] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.1 build 7
+[23Dec2026 02:54:26.071] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: navidad usa Axelis Core 2.0.0 (API 18)
+[23Dec2026 02:54:26.095] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.10, for MC 1.20.1 with MCP 20230612.114412
+[23Dec2026 02:54:26.095] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v47.4.10 Initialized
+[23Dec2026 02:54:26.177] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: Axelis Core 2.0.0 (API 18)
+[23Dec2026 02:54:27.099] [Render thread/INFO] [net.minecraftforge.gametest.ForgeGameTestHooks/]: Enabled Gametest Namespaces: [navidad]
+[23Dec2026 02:54:27.422] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources
+[23Dec2026 02:54:27.448] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/navidad/run/config/forge-client.toml is not correct. Correcting
+[23Dec2026 02:54:27.452] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SimpleCommentedConfig:{}. 
+[23Dec2026 02:54:27.452] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.alwaysSetupTerrainOffThread was corrected from null to its default, false. 
+[23Dec2026 02:54:27.452] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.experimentalForgeLightPipelineEnabled was corrected from null to its default, false. 
+[23Dec2026 02:54:27.452] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[23Dec2026 02:54:27.452] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.useCombinedDepthStencilAttachment was corrected from null to its default, false. 
+[23Dec2026 02:54:27.452] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.compressLanIPv6Addresses was corrected from null to its default, true. 
+[23Dec2026 02:54:27.452] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.calculateAllNormals was corrected from null to its default, false. 
+[23Dec2026 02:54:27.452] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.stabilizeDirectionGetNearest was corrected from null to its default, true. 
+[23Dec2026 02:54:27.452] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[23Dec2026 02:54:27.582] [Worker-Main-3/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.0.06.hex, loading
+[23Dec2026 02:54:28.584] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[23Dec2026 02:54:28.820] [Worker-Main-3/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista (60 cuadros por segundo)
+[23Dec2026 02:54:28.928] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.4.10 Target: 47.4.32
+[23Dec2026 02:54:30.944] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[23Dec2026 02:54:30.945] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[23Dec2026 02:54:30.967] [Render thread/INFO] [com.mojang.blaze3d.audio.Library/]: OpenAL initialized on device No Output
+[23Dec2026 02:54:30.969] [Render thread/INFO] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Sound engine started
+[23Dec2026 02:54:31.133] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 2048x1024x4 minecraft:textures/atlas/blocks.png-atlas
+[23Dec2026 02:54:31.150] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[23Dec2026 02:54:31.150] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[23Dec2026 02:54:31.151] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[23Dec2026 02:54:31.152] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[23Dec2026 02:54:31.156] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[23Dec2026 02:54:31.156] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[23Dec2026 02:54:31.156] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[23Dec2026 02:54:31.157] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[23Dec2026 02:54:31.227] [Render thread/INFO] [com.navidad.Navidad/]: NAVIDAD_GORROS capas=38
+[23Dec2026 02:54:31.307] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[23Dec2026 02:54:31.448] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[23Dec2026 02:54:31.450] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[23Dec2026 02:54:31.450] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[23Dec2026 02:54:31.542] [Render thread/INFO] [net.minecraftforge.registries.GameData/REGISTRIES]: Injecting existing registry data into this CLIENT instance
+[23Dec2026 02:54:32.465] [Render thread/INFO] [com.axeliscore.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[23Dec2026 02:54:32.471] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[23Dec2026 02:54:33.025] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 7 recipes
+[23Dec2026 02:54:33.121] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 1308 advancements
+[23Dec2026 02:54:33.446] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.20.1
+[23Dec2026 02:54:33.447] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[23Dec2026 02:54:33.746] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[23Dec2026 02:54:35.905] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 0 %
+[23Dec2026 02:54:35.907] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 0 %
+[23Dec2026 02:54:35.909] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 0 %
+[23Dec2026 02:54:35.909] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 0 %
+[23Dec2026 02:54:35.909] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 0 %
+[23Dec2026 02:54:36.291] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 1 %
+[23Dec2026 02:54:36.783] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparando área de aparición: 80 %
+[23Dec2026 02:54:36.854] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[23Dec2026 02:54:36.875] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 3103 ms
+[23Dec2026 02:54:36.929] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 8, from 10
+[23Dec2026 02:54:36.933] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 6, from 0
+[23Dec2026 02:54:36.987] [Render thread/WARN] [io.netty.util.internal.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[23Dec2026 02:54:37.351] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESCALA interfaz de 0 a 3
+[23Dec2026 02:54:37.540] [Netty Local Client IO #0/INFO] [net.minecraftforge.network.NetworkHooks/]: Connected to a modded server.
+[23Dec2026 02:54:37.621] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:3189caea] logged in with entity id 1 at (2.5, -60.0, -5.5)
+[23Dec2026 02:54:37.652] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev se conectó
+[23Dec2026 02:54:37.710] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_BIENVENIDA Dev
+[23Dec2026 02:54:37.713] [Server thread/INFO] [com.navidad.Navidad/]: NAVIDAD_LIBRO libro para Dev
+[23Dec2026 02:54:38.021] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=53
+[23Dec2026 02:54:38.095] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 🎄 ¡Faltan 3 días para Navidad!
+[23Dec2026 02:54:38.102] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ★ ¡Feliz Navidad! ★
+[23Dec2026 02:54:38.104] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] • Pon tu Pino de Navidad y cuélgale adornos: entre más bonito, mejores regalos te deja Santa cada Nochebuena (hay una cada pocos días). Tu Libro de Navidad te dice qué hacer.
+[23Dec2026 02:54:38.107] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] • En Nochebuena sale la aurora y Santa cruza el cielo con su trineo soltando regalos en paracaídas. ¡Atrápalos!
+[23Dec2026 02:54:38.109] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] • En la nieve hay pingüinos, renitos, búhos nivales y focas bebé: algunos se vuelven tuyos (pescado, zanahorias, carne cruda).
+[23Dec2026 02:54:38.109] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] • Busca los puestos de árboles de Navidad y al duende viajero: venden cosas navideñas por esmeraldas.
+[23Dec2026 02:54:38.121] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ★ Santa te mandó tu Libro de Navidad: ábrelo (clic derecho) para ver tus tareas y cómo va tu árbol.
+[23Dec2026 02:54:38.128] [Render thread/INFO] [net.minecraft.advancements.AdvancementList/]: Loaded 31 advancements
+[23Dec2026 02:54:38.130] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR skin Axelis705 (brazos normales)
+[23Dec2026 02:54:38.693] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[23Dec2026 02:54:48.033] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Modo de juego de Dev cambiado a Creativo
+[23Dec2026 02:54:48.063] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 ítem(s) eliminado(s) de Dev
+[23Dec2026 02:54:48.065] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Temporada navideña: no
+[23Dec2026 02:54:48.066] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: El Krampus ya no viene de visita (solo si lo llaman).
+[23Dec2026 02:54:48.066] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla doDaylightCycle cambió a "false"
+[23Dec2026 02:54:48.066] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla doMobSpawning cambió a "false"
+[23Dec2026 02:54:48.066] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla doWeatherCycle cambió a "false"
+[23Dec2026 02:54:48.079] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla sendCommandFeedback cambió a "false"
+[23Dec2026 02:54:48.079] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla randomTickSpeed cambió a "0"
+[23Dec2026 02:54:48.079] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla doFireTick cambió a "false"
+[23Dec2026 02:54:48.079] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla mobGriefing cambió a "false"
+[23Dec2026 02:54:48.079] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: La regla doMobLoot cambió a "false"
+[23Dec2026 02:54:48.079] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12400
+[23Dec2026 02:54:48.080] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Cambiando el tiempo a soleado
+[23Dec2026 02:54:48.087] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Modo de juego cambiado a Creativo
+[23Dec2026 02:54:48.103] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Eliminadas 70 entidades
+[23Dec2026 02:54:48.107] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[23Dec2026 02:54:56.645] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_small_house_1" cargada en -21, -61, -30
+[23Dec2026 02:54:56.704] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_medium_house_1" cargada en -6, -61, -30
+[23Dec2026 02:54:56.725] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_small_house_3" cargada en 9, -61, -30
+[23Dec2026 02:54:56.737] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_big_house_1" cargada en 21, -61, 30
+[23Dec2026 02:54:56.755] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_small_house_5" cargada en 6, -61, 30
+[23Dec2026 02:54:56.765] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_medium_house_2" cargada en -9, -61, 30
+[23Dec2026 02:54:56.801] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_small_house_6" cargada en -19, -61, -21
+[23Dec2026 02:54:56.827] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_butcher_shop_1" cargada en -19, -61, -6
+[23Dec2026 02:54:56.842] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_small_house_7" cargada en -19, -61, 9
+[23Dec2026 02:54:56.861] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_library_1" cargada en 19, -61, 21
+[23Dec2026 02:54:56.874] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_small_house_8" cargada en 19, -61, 6
+[23Dec2026 02:54:56.883] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Plantilla "minecraft:village/plains/houses/plains_fletcher_house_1" cargada en 19, -61, -9
+[23Dec2026 02:54:59.645] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 10 bloque(s) llenado(s) con éxito
+[23Dec2026 02:54:59.664] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:54:59.678] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:54:59.682] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:54:59.685] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:54:59.690] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 15 bloque(s) llenado(s) con éxito
+[23Dec2026 02:54:59.700] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:54:59.705] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:54:59.710] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:54:59.716] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:54:59.717] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 4 bloque(s) llenado(s) con éxito
+[23Dec2026 02:54:59.719] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 16 bloque(s) llenado(s) con éxito
+[23Dec2026 02:54:59.721] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:54:59.737] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:54:59.738] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:54:59.739] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 4 bloque(s) llenado(s) con éxito
+[23Dec2026 02:54:59.745] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 17 bloque(s) llenado(s) con éxito
+[23Dec2026 02:54:59.746] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:54:59.747] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:54:59.749] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:02.170] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -30, -60, -36
+[23Dec2026 02:55:02.172] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -14, -60, -38
+[23Dec2026 02:55:02.173] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 3, -60, -37
+[23Dec2026 02:55:02.175] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 20, -60, -36
+[23Dec2026 02:55:02.176] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 33, -60, -30
+[23Dec2026 02:55:02.190] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -33, -60, -22
+[23Dec2026 02:55:02.196] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 36, -60, -12
+[23Dec2026 02:55:02.203] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -37, -60, 4
+[23Dec2026 02:55:02.225] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 37, -60, 8
+[23Dec2026 02:55:02.227] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -35, -60, 22
+[23Dec2026 02:55:02.229] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 34, -60, 25
+[23Dec2026 02:55:02.230] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -26, -60, 37
+[23Dec2026 02:55:02.231] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -8, -60, 38
+[23Dec2026 02:55:02.232] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 11, -60, 37
+[23Dec2026 02:55:02.233] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 27, -60, 36
+[23Dec2026 02:55:02.234] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -40, -60, -8
+[23Dec2026 02:55:02.237] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 40, -60, -24
+[23Dec2026 02:55:02.239] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -41, -60, 30
+[23Dec2026 02:55:02.239] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:02.240] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -9, -58, -9 cambiado
+[23Dec2026 02:55:02.240] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:02.240] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 9, -58, -9 cambiado
+[23Dec2026 02:55:02.240] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:02.240] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -9, -58, 9 cambiado
+[23Dec2026 02:55:02.240] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:02.241] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 9, -58, 9 cambiado
+[23Dec2026 02:55:02.241] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:02.241] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -58, -12 cambiado
+[23Dec2026 02:55:02.241] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:02.241] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -58, 12 cambiado
+[23Dec2026 02:55:02.241] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:02.241] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -12, -58, 0 cambiado
+[23Dec2026 02:55:02.241] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:02.241] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 12, -58, 0 cambiado
+[23Dec2026 02:55:04.677] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, 6.500000
+[23Dec2026 02:55:08.725] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 16 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:08.726] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:11.269] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -7, -61, -1 cambiado
+[23Dec2026 02:55:11.269] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -7, -61, 0 cambiado
+[23Dec2026 02:55:11.270] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -7, -61, 1 cambiado
+[23Dec2026 02:55:11.270] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -61, -3 cambiado
+[23Dec2026 02:55:11.270] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -61, -2 cambiado
+[23Dec2026 02:55:11.270] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -61, 0 cambiado
+[23Dec2026 02:55:11.270] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -61, 2 cambiado
+[23Dec2026 02:55:11.270] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -61, 3 cambiado
+[23Dec2026 02:55:11.271] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -5, -61, -5 cambiado
+[23Dec2026 02:55:11.271] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -5, -61, -4 cambiado
+[23Dec2026 02:55:11.271] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -5, -61, 0 cambiado
+[23Dec2026 02:55:11.271] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -5, -61, 4 cambiado
+[23Dec2026 02:55:11.271] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -5, -61, 5 cambiado
+[23Dec2026 02:55:11.271] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -4, -61, -5 cambiado
+[23Dec2026 02:55:11.271] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -4, -61, -4 cambiado
+[23Dec2026 02:55:11.272] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -4, -61, 0 cambiado
+[23Dec2026 02:55:11.272] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -4, -61, 4 cambiado
+[23Dec2026 02:55:11.272] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -4, -61, 5 cambiado
+[23Dec2026 02:55:11.272] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -3, -61, -6 cambiado
+[23Dec2026 02:55:11.272] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -3, -61, -3 cambiado
+[23Dec2026 02:55:11.272] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -3, -61, 0 cambiado
+[23Dec2026 02:55:11.272] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -3, -61, 3 cambiado
+[23Dec2026 02:55:11.272] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -3, -61, 6 cambiado
+[23Dec2026 02:55:11.273] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -2, -61, -6 cambiado
+[23Dec2026 02:55:11.273] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -2, -61, -2 cambiado
+[23Dec2026 02:55:11.273] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -2, -61, 0 cambiado
+[23Dec2026 02:55:11.273] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -2, -61, 2 cambiado
+[23Dec2026 02:55:11.273] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -2, -61, 6 cambiado
+[23Dec2026 02:55:11.273] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -1, -61, -7 cambiado
+[23Dec2026 02:55:11.273] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -1, -61, -1 cambiado
+[23Dec2026 02:55:11.274] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -1, -61, 0 cambiado
+[23Dec2026 02:55:11.274] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -1, -61, 1 cambiado
+[23Dec2026 02:55:11.274] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -1, -61, 7 cambiado
+[23Dec2026 02:55:11.274] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -61, -7 cambiado
+[23Dec2026 02:55:11.274] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -61, -6 cambiado
+[23Dec2026 02:55:11.274] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -61, -5 cambiado
+[23Dec2026 02:55:11.274] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -61, -4 cambiado
+[23Dec2026 02:55:11.274] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -61, -3 cambiado
+[23Dec2026 02:55:11.275] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -61, -2 cambiado
+[23Dec2026 02:55:11.275] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -61, -1 cambiado
+[23Dec2026 02:55:11.275] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -61, 0 cambiado
+[23Dec2026 02:55:11.275] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -61, 1 cambiado
+[23Dec2026 02:55:11.275] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -61, 2 cambiado
+[23Dec2026 02:55:11.275] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -61, 3 cambiado
+[23Dec2026 02:55:11.275] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -61, 4 cambiado
+[23Dec2026 02:55:11.276] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -61, 5 cambiado
+[23Dec2026 02:55:11.276] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -61, 6 cambiado
+[23Dec2026 02:55:11.276] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -61, 7 cambiado
+[23Dec2026 02:55:11.276] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 1, -61, -7 cambiado
+[23Dec2026 02:55:11.276] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 1, -61, -1 cambiado
+[23Dec2026 02:55:11.276] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 1, -61, 0 cambiado
+[23Dec2026 02:55:11.277] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 1, -61, 1 cambiado
+[23Dec2026 02:55:11.277] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 1, -61, 7 cambiado
+[23Dec2026 02:55:11.277] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 2, -61, -6 cambiado
+[23Dec2026 02:55:11.277] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 2, -61, -2 cambiado
+[23Dec2026 02:55:11.279] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 2, -61, 0 cambiado
+[23Dec2026 02:55:11.279] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 2, -61, 2 cambiado
+[23Dec2026 02:55:11.280] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 2, -61, 6 cambiado
+[23Dec2026 02:55:11.280] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 3, -61, -6 cambiado
+[23Dec2026 02:55:11.280] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 3, -61, -3 cambiado
+[23Dec2026 02:55:11.280] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 3, -61, 0 cambiado
+[23Dec2026 02:55:11.280] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 3, -61, 3 cambiado
+[23Dec2026 02:55:11.280] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 3, -61, 6 cambiado
+[23Dec2026 02:55:11.280] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 4, -61, -5 cambiado
+[23Dec2026 02:55:11.280] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 4, -61, -4 cambiado
+[23Dec2026 02:55:11.281] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 4, -61, 0 cambiado
+[23Dec2026 02:55:11.281] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 4, -61, 4 cambiado
+[23Dec2026 02:55:11.282] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 4, -61, 5 cambiado
+[23Dec2026 02:55:11.282] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 5, -61, -5 cambiado
+[23Dec2026 02:55:11.283] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 5, -61, -4 cambiado
+[23Dec2026 02:55:11.283] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 5, -61, 0 cambiado
+[23Dec2026 02:55:11.283] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 5, -61, 4 cambiado
+[23Dec2026 02:55:11.284] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 5, -61, 5 cambiado
+[23Dec2026 02:55:11.284] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -61, -3 cambiado
+[23Dec2026 02:55:11.284] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -61, -2 cambiado
+[23Dec2026 02:55:11.285] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -61, 0 cambiado
+[23Dec2026 02:55:11.285] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -61, 2 cambiado
+[23Dec2026 02:55:11.285] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -61, 3 cambiado
+[23Dec2026 02:55:11.286] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 7, -61, -1 cambiado
+[23Dec2026 02:55:11.286] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 7, -61, 0 cambiado
+[23Dec2026 02:55:11.286] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 7, -61, 1 cambiado
+[23Dec2026 02:55:11.287] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:11.288] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:11.288] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:11.288] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:11.288] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:11.288] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:11.288] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:11.289] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:11.289] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:11.289] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:11.289] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:11.289] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:11.289] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:11.289] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:11.289] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:12.771] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 57 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:12.771] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 19 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:12.771] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -9, -56, 13 cambiado
+[23Dec2026 02:55:12.771] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -7, -56, 13 cambiado
+[23Dec2026 02:55:12.771] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -5, -56, 13 cambiado
+[23Dec2026 02:55:12.771] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -3, -56, 13 cambiado
+[23Dec2026 02:55:12.771] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -1, -56, 13 cambiado
+[23Dec2026 02:55:12.771] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 1, -56, 13 cambiado
+[23Dec2026 02:55:12.771] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 3, -56, 13 cambiado
+[23Dec2026 02:55:12.772] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 5, -56, 13 cambiado
+[23Dec2026 02:55:12.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 7, -56, 13 cambiado
+[23Dec2026 02:55:12.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 9, -56, 13 cambiado
+[23Dec2026 02:55:12.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 22 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:12.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 11 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:12.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -3, -54, 13 cambiado
+[23Dec2026 02:55:12.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -3, -53, 13 cambiado
+[23Dec2026 02:55:12.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 11 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:12.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 3, -54, 13 cambiado
+[23Dec2026 02:55:12.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 3, -53, 13 cambiado
+[23Dec2026 02:55:12.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 5 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:12.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -8, -58, 12 cambiado
+[23Dec2026 02:55:12.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -58, 12 cambiado
+[23Dec2026 02:55:12.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -4, -58, 12 cambiado
+[23Dec2026 02:55:12.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 4, -58, 12 cambiado
+[23Dec2026 02:55:12.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -58, 12 cambiado
+[23Dec2026 02:55:12.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 8, -58, 12 cambiado
+[23Dec2026 02:55:12.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -1, -56, 12 cambiado
+[23Dec2026 02:55:12.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, 12 cambiado
+[23Dec2026 02:55:12.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 1, -56, 12 cambiado
+[23Dec2026 02:55:12.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 57 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:12.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 19 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:12.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -9, -56, -13 cambiado
+[23Dec2026 02:55:12.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -7, -56, -13 cambiado
+[23Dec2026 02:55:12.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -5, -56, -13 cambiado
+[23Dec2026 02:55:12.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -3, -56, -13 cambiado
+[23Dec2026 02:55:12.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -1, -56, -13 cambiado
+[23Dec2026 02:55:12.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 1, -56, -13 cambiado
+[23Dec2026 02:55:12.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 3, -56, -13 cambiado
+[23Dec2026 02:55:12.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 5, -56, -13 cambiado
+[23Dec2026 02:55:12.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 7, -56, -13 cambiado
+[23Dec2026 02:55:12.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 9, -56, -13 cambiado
+[23Dec2026 02:55:12.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 22 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:12.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 11 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:12.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -3, -54, -13 cambiado
+[23Dec2026 02:55:12.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -3, -53, -13 cambiado
+[23Dec2026 02:55:12.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 11 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:12.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 3, -54, -13 cambiado
+[23Dec2026 02:55:12.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 3, -53, -13 cambiado
+[23Dec2026 02:55:12.777] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 5 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:12.777] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -8, -58, -12 cambiado
+[23Dec2026 02:55:12.777] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -58, -12 cambiado
+[23Dec2026 02:55:12.777] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -4, -58, -12 cambiado
+[23Dec2026 02:55:12.777] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 4, -58, -12 cambiado
+[23Dec2026 02:55:12.777] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -58, -12 cambiado
+[23Dec2026 02:55:12.777] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 8, -58, -12 cambiado
+[23Dec2026 02:55:12.777] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -1, -56, -12 cambiado
+[23Dec2026 02:55:12.777] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, -12 cambiado
+[23Dec2026 02:55:12.777] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 1, -56, -12 cambiado
+[23Dec2026 02:55:12.777] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 51 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:12.777] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 17 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:12.778] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 20 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:12.778] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 12 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:12.778] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -13, -54, -3 cambiado
+[23Dec2026 02:55:12.778] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 12 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:12.778] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -13, -54, 3 cambiado
+[23Dec2026 02:55:12.778] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 5 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:12.778] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -12, -58, -7 cambiado
+[23Dec2026 02:55:12.778] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -12, -58, -5 cambiado
+[23Dec2026 02:55:12.778] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -12, -56, -1 cambiado
+[23Dec2026 02:55:12.778] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -12, -56, 0 cambiado
+[23Dec2026 02:55:12.778] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -12, -56, 1 cambiado
+[23Dec2026 02:55:12.778] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -12, -58, 5 cambiado
+[23Dec2026 02:55:12.778] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -12, -58, 7 cambiado
+[23Dec2026 02:55:15.283] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -12, -60, 11
+[23Dec2026 02:55:15.284] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 12, -60, 11
+[23Dec2026 02:55:15.286] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 12, -60, -11
+[23Dec2026 02:55:15.288] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en -12, -60, -11
+[23Dec2026 02:55:15.290] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Elemento "minecraft:spruce" colocado en 13, -60, 0
+[23Dec2026 02:55:15.290] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 4 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:15.290] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 8, -56, 8 cambiado
+[23Dec2026 02:55:15.290] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 4 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:15.290] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -8, -56, 8 cambiado
+[23Dec2026 02:55:15.291] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 4 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:15.291] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 8, -56, -8 cambiado
+[23Dec2026 02:55:15.291] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 4 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:15.291] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -8, -56, -8 cambiado
+[23Dec2026 02:55:15.291] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:15.292] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -10, -60, -9 cambiado
+[23Dec2026 02:55:15.292] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:15.292] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 10, -60, -6 cambiado
+[23Dec2026 02:55:15.292] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 3, -60, 11 cambiado
+[23Dec2026 02:55:15.292] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -60, 12 cambiado
+[23Dec2026 02:55:15.292] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -10, -60, -12 cambiado
+[23Dec2026 02:55:15.292] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -10, -60, -7 cambiado
+[23Dec2026 02:55:15.292] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -7, -60, 5 cambiado
+[23Dec2026 02:55:15.293] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -4, -60, -10 cambiado
+[23Dec2026 02:55:15.293] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -14, -60, 4 cambiado
+[23Dec2026 02:55:15.293] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -3, -60, -8 cambiado
+[23Dec2026 02:55:15.293] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 4, -60, 9 cambiado
+[23Dec2026 02:55:15.293] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -3, -60, -10 cambiado
+[23Dec2026 02:55:15.293] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:15.293] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -9, -60, 8 cambiado
+[23Dec2026 02:55:15.293] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -11, -60, -6 cambiado
+[23Dec2026 02:55:15.293] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -9, -60, -8 cambiado
+[23Dec2026 02:55:15.293] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 4, -60, 11 cambiado
+[23Dec2026 02:55:15.294] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 3, -60, -8 cambiado
+[23Dec2026 02:55:15.294] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 14, -60, -12 cambiado
+[23Dec2026 02:55:15.294] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -10, -60, 4 cambiado
+[23Dec2026 02:55:15.294] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 8, -60, 12 cambiado
+[23Dec2026 02:55:15.294] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -5, -60, 9 cambiado
+[23Dec2026 02:55:15.297] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 8, -60, -14 cambiado
+[23Dec2026 02:55:15.297] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 4, -60, -11 cambiado
+[23Dec2026 02:55:15.297] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:15.297] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 10, -60, 9 cambiado
+[23Dec2026 02:55:15.297] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 5, -60, -12 cambiado
+[23Dec2026 02:55:15.297] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -8, -60, 9 cambiado
+[23Dec2026 02:55:15.297] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -13, -60, -12 cambiado
+[23Dec2026 02:55:15.298] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 8, -60, -10 cambiado
+[23Dec2026 02:55:15.298] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 10, -60, -7 cambiado
+[23Dec2026 02:55:15.298] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -60, 10 cambiado
+[23Dec2026 02:55:15.298] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 8, -60, 5 cambiado
+[23Dec2026 02:55:17.811] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Eliminadas 10 entidades
+[23Dec2026 02:55:19.314] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12650
+[23Dec2026 02:55:19.322] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 129 entidades teletransportadas a 3000.500000, -60.000000, 3000.500000
+[23Dec2026 02:55:19.323] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:55:19.323] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:19.324] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:19.325] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:19.325] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -12, -56, -12 cambiado
+[23Dec2026 02:55:19.325] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -12, -56, -6 cambiado
+[23Dec2026 02:55:19.325] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:19.325] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -12, -56, 6 cambiado
+[23Dec2026 02:55:19.325] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:19.325] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, -12 cambiado
+[23Dec2026 02:55:19.326] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, -6 cambiado
+[23Dec2026 02:55:19.326] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, 0 cambiado
+[23Dec2026 02:55:19.326] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, 6 cambiado
+[23Dec2026 02:55:19.326] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, 12 cambiado
+[23Dec2026 02:55:19.326] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:19.326] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, -6 cambiado
+[23Dec2026 02:55:19.326] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, 0 cambiado
+[23Dec2026 02:55:19.326] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, 6 cambiado
+[23Dec2026 02:55:19.326] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:19.326] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, -12 cambiado
+[23Dec2026 02:55:19.326] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, -6 cambiado
+[23Dec2026 02:55:19.327] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, 0 cambiado
+[23Dec2026 02:55:19.327] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, 6 cambiado
+[23Dec2026 02:55:19.327] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, 12 cambiado
+[23Dec2026 02:55:19.327] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:19.327] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 12, -56, -6 cambiado
+[23Dec2026 02:55:19.327] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:19.327] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 12, -56, 6 cambiado
+[23Dec2026 02:55:19.327] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:19.327] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:19.327] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:19.327] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:19.327] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:19.328] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:19.328] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:19.328] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:19.328] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:19.328] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:19.328] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:19.328] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:19.328] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:20.024] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 14000
+[23Dec2026 02:55:20.026] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:20.026] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:20.029] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:20.029] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:20.030] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:20.030] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:20.030] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:20.030] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:20.030] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:20.030] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:20.031] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:20.031] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:20.031] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[23Dec2026 02:55:20.033] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR skin Odette (brazos delgados)
+[23Dec2026 02:55:20.034] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor Odette en (-1.1, -60.0, 0.0) (skin Odette)
+[23Dec2026 02:55:20.035] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR skin Rafa (brazos normales)
+[23Dec2026 02:55:20.035] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor Rafa en (2.1, -60.0, 0.0) (skin Rafa)
+[23Dec2026 02:55:20.035] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor W1 en (-2.6, -60.0, -1.0) (skin de Minecraft)
+[23Dec2026 02:55:20.035] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor W2 en (3.6, -60.0, -1.0) (skin de Minecraft)
+[23Dec2026 02:55:20.037] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Aire]
+[23Dec2026 02:55:22.278] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR empieza C-17A (420 cuadros)
+[23Dec2026 02:55:55.921] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista C-17A cuadros=420 sonidos=44
+[23Dec2026 02:55:56.423] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: grabó C-17A
+[23Dec2026 02:55:56.423] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12650
+[23Dec2026 02:55:56.424] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:55:56.424] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Eliminadas 9 entidades
+[23Dec2026 02:55:56.425] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:56.425] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:56.425] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:56.426] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.426] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.426] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.426] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.427] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.427] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.427] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, -6 cambiado
+[23Dec2026 02:55:56.427] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.427] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.427] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.427] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.427] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, -6 cambiado
+[23Dec2026 02:55:56.427] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.427] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.428] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.428] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.428] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, -6 cambiado
+[23Dec2026 02:55:56.428] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.428] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.428] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.428] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.428] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.428] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.428] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.428] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.428] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:56.428] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:56.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:56.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:56.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:56.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:56.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:56.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:56.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:56.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:56.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:56.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:56.862] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12650
+[23Dec2026 02:55:56.863] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:55:56.863] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:55:56.863] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:56.863] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:56.864] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:56.864] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.864] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.864] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.864] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.864] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.864] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.864] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, -6 cambiado
+[23Dec2026 02:55:56.864] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.864] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.864] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.864] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.864] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, -6 cambiado
+[23Dec2026 02:55:56.865] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.865] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.865] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.865] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.865] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, -6 cambiado
+[23Dec2026 02:55:56.865] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.865] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.865] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.865] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:55:56.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:56.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:56.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:56.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:56.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:56.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:56.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:56.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:56.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:56.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:56.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:56.866] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:57.615] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 14000
+[23Dec2026 02:55:57.615] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor Odette en (-1.1, -60.0, 1.0) (skin Odette)
+[23Dec2026 02:55:57.616] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor Rafa en (2.1, -60.0, 1.0) (skin Rafa)
+[23Dec2026 02:55:57.616] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:57.616] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor W1 en (-2.6, -60.0, 2.0) (skin de Minecraft)
+[23Dec2026 02:55:57.616] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:57.616] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor W2 en (3.6, -60.0, 2.0) (skin de Minecraft)
+[23Dec2026 02:55:57.617] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:57.617] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:57.617] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:57.617] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:57.617] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:57.617] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:57.617] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:57.618] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:57.618] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:55:57.618] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:55:57.619] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[23Dec2026 02:55:57.619] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Aire]
+[23Dec2026 02:55:59.829] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR empieza C-17B (420 cuadros)
+[23Dec2026 02:56:32.999] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista C-17B cuadros=420 sonidos=43
+[23Dec2026 02:56:33.425] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: grabó C-17B
+[23Dec2026 02:56:33.426] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12650
+[23Dec2026 02:56:33.426] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:56:33.428] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Eliminadas 7 entidades
+[23Dec2026 02:56:33.428] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:33.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:33.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:33.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, -6 cambiado
+[23Dec2026 02:56:33.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, -6 cambiado
+[23Dec2026 02:56:33.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, -6 cambiado
+[23Dec2026 02:56:33.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:33.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:33.431] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:33.431] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:33.431] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:33.431] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:33.431] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:33.431] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:33.431] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:33.431] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:33.431] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:33.431] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:33.832] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12650
+[23Dec2026 02:56:33.833] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:56:33.833] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:56:33.833] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:33.833] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:33.833] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:33.834] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.834] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.834] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.834] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.834] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.834] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.834] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, -6 cambiado
+[23Dec2026 02:56:33.834] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, -6 cambiado
+[23Dec2026 02:56:33.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, -6 cambiado
+[23Dec2026 02:56:33.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:56:33.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:33.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:33.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:33.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:33.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:33.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:33.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:33.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:33.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:33.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:33.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:33.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:34.555] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor Rafa en (-2.4, -60.0, -1.5) (skin Rafa)
+[23Dec2026 02:56:34.555] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:34.555] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:34.555] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor R1 en (-3.2, -60.0, -3.6) (skin de Minecraft)
+[23Dec2026 02:56:34.555] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:34.555] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor Odette en (3.4, -60.0, -1.5) (skin Odette)
+[23Dec2026 02:56:34.555] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:34.556] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor B1 en (4.2, -60.0, -3.6) (skin de Minecraft)
+[23Dec2026 02:56:34.556] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:34.556] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:34.556] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:34.556] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:34.556] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:34.556] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:34.556] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:56:34.556] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:56:34.557] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, 3.000000
+[23Dec2026 02:56:34.557] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Aire]
+[23Dec2026 02:56:36.757] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR empieza C-18A (330 cuadros)
+[23Dec2026 02:57:03.509] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista C-18A cuadros=330 sonidos=131
+[23Dec2026 02:57:03.958] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: grabó C-18A
+[23Dec2026 02:57:03.959] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12650
+[23Dec2026 02:57:03.959] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:57:03.959] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Eliminadas 9 entidades
+[23Dec2026 02:57:03.960] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:03.960] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:03.960] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:03.960] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.961] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.961] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.961] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.961] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.961] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.962] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, -6 cambiado
+[23Dec2026 02:57:03.962] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.962] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.962] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.962] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.962] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, -6 cambiado
+[23Dec2026 02:57:03.963] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.963] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.964] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.964] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.964] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, -6 cambiado
+[23Dec2026 02:57:03.964] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.964] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.964] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.964] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.964] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.964] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.964] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.964] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:03.964] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:03.964] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:03.964] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:03.965] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:03.965] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:03.965] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:03.965] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:03.965] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:03.965] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:03.965] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:03.965] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:03.965] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:04.364] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12650
+[23Dec2026 02:57:04.365] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:57:04.365] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:57:04.366] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:04.366] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:04.366] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:04.366] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.366] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.366] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.366] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.366] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.366] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, -6 cambiado
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, -6 cambiado
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, -6 cambiado
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:04.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:04.368] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:04.368] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:04.368] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:04.368] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:04.368] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:04.368] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:04.368] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:04.368] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:04.368] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:04.368] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:05.068] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor Rafa en (-2.4, -60.0, -1.5) (skin Rafa)
+[23Dec2026 02:57:05.068] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:05.068] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:05.069] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor R1 en (-3.2, -60.0, -3.6) (skin de Minecraft)
+[23Dec2026 02:57:05.069] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:05.069] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:05.069] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor Odette en (3.4, -60.0, -1.5) (skin Odette)
+[23Dec2026 02:57:05.069] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:05.069] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor B1 en (4.2, -60.0, -3.6) (skin de Minecraft)
+[23Dec2026 02:57:05.069] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:05.069] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:05.070] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:05.070] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:05.070] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:05.070] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:05.070] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:05.070] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, 3.000000
+[23Dec2026 02:57:05.070] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Aire]
+[23Dec2026 02:57:07.324] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR empieza C-18B (330 cuadros)
+[23Dec2026 02:57:32.290] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista C-18B cuadros=330 sonidos=131
+[23Dec2026 02:57:32.770] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: grabó C-18B
+[23Dec2026 02:57:32.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12650
+[23Dec2026 02:57:32.771] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:57:32.771] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Eliminadas 11 entidades
+[23Dec2026 02:57:32.771] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:32.771] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:32.771] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:32.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, -6 cambiado
+[23Dec2026 02:57:32.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, -6 cambiado
+[23Dec2026 02:57:32.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, -6 cambiado
+[23Dec2026 02:57:32.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:32.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:32.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:32.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:32.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:32.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:32.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:32.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:32.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:32.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:32.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:32.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:32.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:33.202] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12650
+[23Dec2026 02:57:33.202] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:57:33.202] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:57:33.203] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:33.203] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:33.203] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:33.203] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.203] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.203] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.203] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.203] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.203] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.203] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, -6 cambiado
+[23Dec2026 02:57:33.203] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.203] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.203] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, -6 cambiado
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, -6 cambiado
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:33.204] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:33.914] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor Rafa en (-0.9, -60.0, 1.2) (skin Rafa)
+[23Dec2026 02:57:33.915] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor R1 en (-2.2, -60.0, 0.2) (skin de Minecraft)
+[23Dec2026 02:57:33.915] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor Odette en (1.9, -60.0, 1.2) (skin Odette)
+[23Dec2026 02:57:33.915] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor B1 en (3.2, -60.0, 0.2) (skin de Minecraft)
+[23Dec2026 02:57:33.915] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor F0 en (0.5, -60.0, -0.6) (skin de Minecraft)
+[23Dec2026 02:57:33.916] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 70 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:33.916] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, 2.000000
+[23Dec2026 02:57:33.916] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Aire]
+[23Dec2026 02:57:33.917] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Lanzanieves]
+[23Dec2026 02:57:36.128] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR empieza C-19A (270 cuadros)
+[23Dec2026 02:57:38.876] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Sonido minecraft:block.snow.break reproducido a Dev
+[23Dec2026 02:57:40.017] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Sonido minecraft:block.snow.break reproducido a Dev
+[23Dec2026 02:57:41.232] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 70 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:41.232] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Sonido minecraft:entity.generic.explode reproducido a Dev
+[23Dec2026 02:57:56.570] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista C-19A cuadros=270 sonidos=29
+[23Dec2026 02:57:57.055] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: grabó C-19A
+[23Dec2026 02:57:57.056] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12650
+[23Dec2026 02:57:57.056] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:57:57.056] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:57:57.056] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:57.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, -6 cambiado
+[23Dec2026 02:57:57.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, -6 cambiado
+[23Dec2026 02:57:57.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, -6 cambiado
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.473] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12650
+[23Dec2026 02:57:57.474] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:57:57.474] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:57:57.475] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, -6 cambiado
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, -6 cambiado
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, -6 cambiado
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.476] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.477] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:57.477] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:57:58.207] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 70 bloque(s) llenado(s) con éxito
+[23Dec2026 02:57:58.207] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor Rafa en (-0.9, -60.0, 1.2) (skin Rafa)
+[23Dec2026 02:57:58.208] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor R1 en (-2.2, -60.0, 0.2) (skin de Minecraft)
+[23Dec2026 02:57:58.208] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, 2.000000
+[23Dec2026 02:57:58.208] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor Odette en (1.9, -60.0, 1.2) (skin Odette)
+[23Dec2026 02:57:58.208] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor B1 en (3.2, -60.0, 0.2) (skin de Minecraft)
+[23Dec2026 02:57:58.208] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Aire]
+[23Dec2026 02:57:58.208] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor F0 en (0.5, -60.0, -0.6) (skin de Minecraft)
+[23Dec2026 02:57:58.208] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Lanzanieves]
+[23Dec2026 02:58:00.470] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR empieza C-19B (270 cuadros)
+[23Dec2026 02:58:03.254] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Sonido minecraft:block.snow.break reproducido a Dev
+[23Dec2026 02:58:04.453] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Sonido minecraft:block.snow.break reproducido a Dev
+[23Dec2026 02:58:05.757] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 70 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:05.757] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Sonido minecraft:entity.generic.explode reproducido a Dev
+[23Dec2026 02:58:20.803] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista C-19B cuadros=270 sonidos=29
+[23Dec2026 02:58:21.314] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: grabó C-19B
+[23Dec2026 02:58:21.314] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12650
+[23Dec2026 02:58:21.315] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:58:21.315] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:58:21.315] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:21.315] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.315] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.315] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.315] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.315] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.315] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.315] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.315] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.315] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, -6 cambiado
+[23Dec2026 02:58:21.315] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.315] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, -6 cambiado
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, -6 cambiado
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.765] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12650
+[23Dec2026 02:58:21.765] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:58:21.766] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:58:21.766] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:21.766] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.766] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.766] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.766] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.767] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.767] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.767] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, -6 cambiado
+[23Dec2026 02:58:21.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, -6 cambiado
+[23Dec2026 02:58:21.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, -6 cambiado
+[23Dec2026 02:58:21.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:21.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:21.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:22.514] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor Rafa en (-1.0, -60.0, -7.8) (skin Rafa)
+[23Dec2026 02:58:22.514] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:22.514] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor R1 en (-2.6, -60.0, -8.8) (skin de Minecraft)
+[23Dec2026 02:58:22.514] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:22.514] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor Odette en (2.0, -60.0, -7.8) (skin Odette)
+[23Dec2026 02:58:22.515] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:22.515] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor B1 en (3.6, -60.0, -8.8) (skin de Minecraft)
+[23Dec2026 02:58:22.515] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:22.515] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor F0 en (-0.3, -60.0, -9.4) (skin de Minecraft)
+[23Dec2026 02:58:22.515] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:22.515] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor F1 en (1.4, -60.0, -9.4) (skin de Minecraft)
+[23Dec2026 02:58:22.515] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:22.515] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:22.515] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:22.515] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:22.515] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:22.515] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:22.515] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:22.516] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, -7.000000
+[23Dec2026 02:58:22.516] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Aire]
+[23Dec2026 02:58:22.516] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Lanzanieves]
+[23Dec2026 02:58:24.783] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR empieza C-20A (276 cuadros)
+[23Dec2026 02:58:47.368] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista C-20A cuadros=276 sonidos=71
+[23Dec2026 02:58:47.497] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: grabó C-20A
+[23Dec2026 02:58:47.499] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12650
+[23Dec2026 02:58:47.500] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:58:47.502] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Eliminadas 10 entidades
+[23Dec2026 02:58:47.503] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:47.503] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:47.504] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:47.504] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.504] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.504] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.504] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.504] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.505] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.505] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, -6 cambiado
+[23Dec2026 02:58:47.505] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.505] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.505] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.505] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.506] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, -6 cambiado
+[23Dec2026 02:58:47.506] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.506] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.506] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.506] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.506] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, -6 cambiado
+[23Dec2026 02:58:47.506] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.506] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.506] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.507] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.507] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.507] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.507] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.507] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.507] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:47.507] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:47.507] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:47.508] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:47.508] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:47.508] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:47.508] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:47.508] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:47.508] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:47.508] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:47.508] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:47.509] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:47.922] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12650
+[23Dec2026 02:58:47.923] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:58:47.923] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:58:47.923] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:47.923] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:47.923] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:47.923] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.923] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.923] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, -6 cambiado
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, -6 cambiado
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, -6 cambiado
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:47.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:48.623] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor Rafa en (-1.0, -60.0, -7.8) (skin Rafa)
+[23Dec2026 02:58:48.623] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:48.623] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor R1 en (-2.6, -60.0, -8.8) (skin de Minecraft)
+[23Dec2026 02:58:48.624] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:48.624] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor Odette en (2.0, -60.0, -7.8) (skin Odette)
+[23Dec2026 02:58:48.624] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor B1 en (3.6, -60.0, -8.8) (skin de Minecraft)
+[23Dec2026 02:58:48.624] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor F0 en (-0.3, -60.0, -9.4) (skin de Minecraft)
+[23Dec2026 02:58:48.624] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:48.624] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:48.624] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR actor F1 en (1.4, -60.0, -9.4) (skin de Minecraft)
+[23Dec2026 02:58:48.624] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:48.624] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:48.625] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:48.625] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:48.625] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:48.625] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:48.625] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:58:48.625] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:58:48.625] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev teletransportado a 0.500000, -60.000000, -7.000000
+[23Dec2026 02:58:48.625] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Aire]
+[23Dec2026 02:58:48.626] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Espacio en Dev reemplazado con [Lanzanieves]
+[23Dec2026 02:58:50.873] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR empieza C-20B (276 cuadros)
+[23Dec2026 02:59:14.157] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GRABAR lista C-20B cuadros=276 sonidos=71
+[23Dec2026 02:59:14.340] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: grabó C-20B
+[23Dec2026 02:59:14.341] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12650
+[23Dec2026 02:59:14.341] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:59:14.341] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Eliminadas 10 entidades
+[23Dec2026 02:59:14.341] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, -6 cambiado
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, -6 cambiado
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, -6 cambiado
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.342] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.343] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:59:14.343] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:59:14.343] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:59:14.343] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:59:14.343] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:59:14.343] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:59:14.343] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:59:14.343] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 2 bloque(s) llenado(s) con éxito
+[23Dec2026 02:59:14.343] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:59:14.343] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:59:14.343] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:59:14.343] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 1 bloque(s) llenado(s) con éxito
+[23Dec2026 02:59:14.768] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Tiempo ajustado a 12650
+[23Dec2026 02:59:14.768] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:59:14.768] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se encontraron entidades
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: 3 bloque(s) llenado(s) con éxito
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en -6, -56, -6 cambiado
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 0, -56, -6 cambiado
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Bloque en 6, -56, -6 cambiado
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se pudo colocar el bloque
+[23Dec2026 02:59:14.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:59:14.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:59:14.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:59:14.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:59:14.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:59:14.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:59:14.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:59:14.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:59:14.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:59:14.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:59:14.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:59:14.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No se rellenaron bloques
+[23Dec2026 02:59:15.632] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=0 fallos=0
+[23Dec2026 02:59:15.670] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[23Dec2026 02:59:15.683] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Desconectado/a
+[23Dec2026 02:59:15.684] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev se desconectó
+[23Dec2026 02:59:15.696] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Stopping singleplayer server as player logged out
+[23Dec2026 02:59:15.735] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[23Dec2026 02:59:15.736] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[23Dec2026 02:59:15.736] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[23Dec2026 02:59:16.366] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[23Dec2026 02:59:16.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[23Dec2026 02:59:16.434] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[23Dec2026 02:59:16.456] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[23Dec2026 02:59:16.456] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[23Dec2026 02:59:16.456] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[23Dec2026 02:59:16.456] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved

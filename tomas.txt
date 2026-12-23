@@ -1,0 +1,8 @@
+C-17A 420 cuadros a 60 fps 34M
+C-17B 420 cuadros a 60 fps 30M
+C-18A 330 cuadros a 60 fps 22M
+C-18B 330 cuadros a 60 fps 25M
+C-19A 270 cuadros a 60 fps 13M
+C-19B 270 cuadros a 60 fps 16M
+C-20A 276 cuadros a 60 fps 18M
+C-20B 276 cuadros a 60 fps 21M
