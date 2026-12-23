@@ -71,6 +71,12 @@ public class Actor extends Papel<Actor> {
         return a;
     }
 
+    /** Le pone una capa (textura de 64x32 como las de Minecraft); {@code null} se la quita. */
+    public Actor capa(ResourceLocation textura) {
+        cuerpo.capa = textura;
+        return this;
+    }
+
     /** Lo quita del mundo. */
     public void quitar() {
         TODOS.remove(this);
@@ -154,14 +160,22 @@ public class Actor extends Papel<Actor> {
             return piel != null || super.isSkinLoaded();
         }
 
+        /** La capa que lleva (una textura de 64x32 como las de Minecraft), o ninguna. */
+        ResourceLocation capa;
+
         @Override
         public boolean isCapeLoaded() {
-            return false;
+            return capa != null;
+        }
+
+        @Override
+        public ResourceLocation getCloakTextureLocation() {
+            return capa;
         }
 
         @Override
         public boolean isModelPartShown(PlayerModelPart parte) {
-            return parte != PlayerModelPart.CAPE;
+            return parte != PlayerModelPart.CAPE || capa != null;
         }
 
         /** Los sonidos de este cuerpo (pasos, caer) suenan aquí (si no, Minecraft espera que los mande el servidor). */
