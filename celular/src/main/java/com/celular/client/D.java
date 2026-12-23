@@ -86,6 +86,16 @@ public final class D {
         });
     }
 
+    /** Un polígono con los puntos x, y, x, y... */
+    static java.awt.Shape poly(float... p) {
+        java.awt.geom.Path2D.Float s = new java.awt.geom.Path2D.Float();
+        for (int i = 2; i < p.length; i += 2) {
+            s.append(new java.awt.geom.Line2D.Float(p[i - 2], p[i - 1], p[i], p[i + 1]), i > 2);
+        }
+        s.closePath();
+        return s;
+    }
+
     /** Una flecha de navegación que apunta hacia {@code rad} (0 = arriba, en el sentido del reloj), con orilla de otro color. */
     public static void arrow(G g, float cx, float cy, float r, double rad, int c, int orilla) {
         int q = Math.floorMod((int) Math.round(Math.toDegrees(rad) / 2), 180);
@@ -94,12 +104,7 @@ public final class D {
             Nitido.dibujo(g, "flecha:" + q + ":" + i, cx - r, cy - r, 2 * r, 2 * r, i == 0 ? orilla : c, d -> {
                 d.translate(r, r);
                 d.rotate(Math.toRadians(q * 2));
-                java.awt.geom.Path2D.Float p = new java.awt.geom.Path2D.Float();
-                p.moveTo(0, -0.92F * r * z);
-                p.lineTo(0.66F * r * z, 0.74F * r * z);
-                p.lineTo(0, 0.42F * r * z);
-                p.lineTo(-0.66F * r * z, 0.74F * r * z);
-                p.closePath();
+                java.awt.Shape p = poly(0, -0.92F * r * z, 0.66F * r * z, 0.74F * r * z, 0, 0.42F * r * z, -0.66F * r * z, 0.74F * r * z);
                 d.setStroke(new java.awt.BasicStroke(0.14F * r, java.awt.BasicStroke.CAP_ROUND, java.awt.BasicStroke.JOIN_ROUND));
                 d.fill(p);
                 d.draw(p);
@@ -186,6 +191,10 @@ public final class D {
         }
         float s2 = Math.min(max, 0.65F);
         java.util.List<net.minecraft.util.FormattedCharSequence> lines = f.split(text, (int) (w / s2));
+        while (lines.size() > 2 && s2 > 0.5F) {
+            s2 -= 0.05F;                        // antes de cortar el final, un poco más chico
+            lines = f.split(text, (int) (w / s2));
+        }
         int n = Math.min(2, lines.size());
         float y = yMid - (n * 9 * s2) / 2F;
         for (int k = 0; k < n; k++) {

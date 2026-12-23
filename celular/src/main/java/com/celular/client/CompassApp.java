@@ -289,13 +289,8 @@ final class CompassApp extends App {
             d.translate(r, r);
             d.rotate(Math.toRadians(ag));
             for (int m = 0; m < 2; m++) {
-                java.awt.geom.Path2D.Float p = new java.awt.geom.Path2D.Float();
-                p.moveTo(0, m == 0 ? -largo : largo);
-                p.lineTo(3.4F, 0);
-                p.lineTo(-3.4F, 0);
-                p.closePath();
                 d.setColor(new java.awt.Color(m == 0 ? col : 0xFFB9B1A8));
-                d.fill(p);
+                d.fill(D.poly(0, m == 0 ? -largo : largo, 3.4F, 0, -3.4F, 0));
             }
         });
         D.circle(g, cx, cy, 2.6F, 0xFFFFFFFF);

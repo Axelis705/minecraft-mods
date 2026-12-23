@@ -453,12 +453,13 @@ public final class AutoTest {
         for (int[] q : v) {
             photo("0_3d_" + com.celular.Fundas.CLAVES[q[0]], 1100, () -> {
                 com.celular.Fundas.poner(fake.getMainHandItem(), q[0], q[1], q[2]);
-                fakeUses(PhoneUse.INSTA, 25F);
-                lookFrom(FX - 0.35, FZ - 1.75, FX - 0.2, GROUND + 0.95, FZ - 0.35);
+                fakeUses(PhoneUse.CAMERA, 0F);
+                lookFrom(FX + 0.5, FZ - 1.7, FX, GROUND + 1.5, FZ - 0.4);
             });
         }
         photo("0_3d_foquitos_atras", 1300, () -> {
             com.celular.Fundas.poner(fake.getMainHandItem(), 6, 0, 0);
+            fakeUses(PhoneUse.INSTA, 25F);
             lookFrom(FX + 1.0, FZ - 1.5, FX - 0.15, GROUND + 1.0, FZ - 0.35);
         });
         add("terminar diseño", 1500, () -> {

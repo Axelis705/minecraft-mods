@@ -214,7 +214,7 @@ public class PhoneScreen extends BaseScreen {
         }
         int col = app instanceof MusicApp ? 0xFFFFFFFF : fg();
         if (v.isEmpty()) {
-            g.drawString(f, D.cut(f, Component.translatable(boxAyuda).getString(), w), x, y, D.alpha(col, 0.42F), false);
+            D.fit(g, f, Component.translatable(boxAyuda).getString(), x, y, 0.92F, 0.6F, w, D.alpha(col, 0.42F), false, false);
         } else {
             g.drawString(f, f.plainSubstrByWidth(v.substring(boxDesde), w), x, y, col, false);
         }
@@ -363,7 +363,7 @@ public class PhoneScreen extends BaseScreen {
     private int rowH() {
         int rows = (GRID.length + cols() - 1) / cols();
         int room = dockTop() - 8 - (cy0 + 14);
-        return Math.max(iconSize() + 7, Math.min(iconSize() + 16, room / rows));
+        return Math.max(Math.min(iconSize() + 9, (dockTop() - 9 - cy0) / rows), Math.min(iconSize() + 16, room / rows));
     }
 
     private int gridTop() {
@@ -641,11 +641,7 @@ public class PhoneScreen extends BaseScreen {
         // "desliza para abrir" que sube y baja
         float bob = (float) Math.sin(now / 300.0) * 2;
         Component hint = Component.translatable("celular.lock.hint");
-        g.push();
-        g.translate(cx, cy1 - 18 + bob, 0);
-        g.scale(0.75F, 0.75F, 1);
-        g.drawString(font, hint, -font.width(hint) / 2, 0, 0xD0FFFFFF, true);
-        g.pop();
+        D.fit(g, font, hint.getString(), cx, cy1 - 18 + bob, 0.72F, 0.5F, dw() - 16, 0xD0FFFFFF, true, true);
         g.pop();
         g.noScissor();
     }
