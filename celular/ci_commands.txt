@@ -23,3 +23,7 @@ celular tiendas total
 #expect Shopcraft tiene 5 tiendas
 celular mascota total
 #expect Petcraft tiene 0 equipos
+summon minecraft:chicken 0 -40 0
+kill @e[type=minecraft:chicken]
+say la gallina solto su botin
+#expect la gallina solto su botin

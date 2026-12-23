@@ -500,7 +500,14 @@ public final class AutoTest {
             cmd("gamerule doWeatherCycle false");
             cmd("gamerule randomTickSpeed 0");
             cmd("gamerule doMobSpawning false");
-            cmd("kill @e[type=!player]");
+            // sin animales ni slimes del mundo plano (y sin que suelten botín: el Forge de desarrollo de 1.21 se cierra con eso)
+            onServer(sp -> {
+                if (sp.level() instanceof net.minecraft.server.level.ServerLevel sl) {
+                    java.util.List<net.minecraft.world.entity.Entity> l = new java.util.ArrayList<>();
+                    sl.getAllEntities().forEach(l::add);
+                    l.stream().filter(e -> !(e instanceof net.minecraft.world.entity.player.Player)).forEach(net.minecraft.world.entity.Entity::discard);
+                }
+            });
             cmd("clear @a");
             cmd("item replace entity @a hotbar.0 with celular:phone");
             cmd("item replace entity @a hotbar.1 with celular:speaker");
