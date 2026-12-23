@@ -1,0 +1,8 @@
+C-09A 390 cuadros a 60 fps 32M
+C-09B 390 cuadros a 60 fps 18M
+C-10A 300 cuadros a 60 fps 9.6M
+C-10B 300 cuadros a 60 fps 4.7M
+C-11A 330 cuadros a 60 fps 22M
+C-11B 330 cuadros a 60 fps 21M
+C-12A 300 cuadros a 60 fps 27M
+C-12B 300 cuadros a 60 fps 23M
