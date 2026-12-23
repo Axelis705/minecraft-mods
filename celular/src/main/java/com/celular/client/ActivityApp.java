@@ -57,12 +57,12 @@ final class ActivityApp extends App {
 
     @Override
     int bg() {
-        return 0xFF000000;
+        return s.bg();
     }
 
     @Override
     boolean lightStatus() {
-        return false;
+        return !Prefs.dark;
     }
 
     // ------------------------------------------------------------------ dibujo
@@ -70,21 +70,19 @@ final class ActivityApp extends App {
     @Override
     void draw(G g, int mx, int my, float pt) {
         hits.clear();
-        g.fill(s.dx0, s.dy0, s.dx1, s.dy1, 0xFF000000);
+        g.fill(s.dx0, s.dy0, s.dx1, s.dy1, s.bg());
         int top = header(g, "celular.app.activity", false, mx, my);
         // pestañas: Hoy, Semana, Logros
         int x0 = s.dx0 + 6, x1 = s.dx1 - 6, y = top + 3;
-        D.rr(g, x0, y, x1, y + 13, 6, 0xFF1F1D1B);
+        D.rr(g, x0, y, x1, y + 13, 6, D.mix(s.bg(), s.fg(), 0.08F));
         String[] keys = {"celular.activity.tab_today", "celular.activity.tab_week", "celular.activity.tab_badges"};
         int w = (x1 - x0) / 3;
         int px0 = x0 + Math.round(Anim.ease("act:tab", tab, 18F) * w);
-        D.rr(g, px0 + 1, y + 1, px0 + w - 1, y + 12, 5, 0xFF3B3733);
+        D.rr(g, px0 + 1, y + 1, px0 + w - 1, y + 12, 5, Prefs.dark ? 0xFF4A4540 : 0xFFFFFFFF);
         for (int i = 0; i < 3; i++) {
             int sx = x0 + i * w, ex = i == 2 ? x1 : sx + w;
             boolean sel = tab == i, h = s.in(mx, my, sx, y, ex, y + 13);
-            String t = D.cut(font(), Component.translatable(keys[i]).getString(), (int) ((ex - sx - 4) / 0.7F));
-            int tw = (int) (font().width(t) * 0.7F);
-            small(g, t, (sx + ex) / 2 - tw / 2, y + 4, sel ? 0xFFFFFFFF : h ? 0xFFD0D0D0 : 0xFF9A948C, 0.7F);
+            D.fit(g, font(), Component.translatable(keys[i]).getString(), (sx + ex) / 2F, y + 4, 0.7F, 0.45F, ex - sx - 3, sel ? s.fg() : h ? s.fg() : s.sub(), false, true);
             int ti = i;
             hit(sx, y, ex, y + 13, () -> {
                 if (tab != ti) {
@@ -115,7 +113,7 @@ final class ActivityApp extends App {
         }
         g.pop();
         if (tk < 1) {
-            g.fill(s.dx0, ctop, s.dx1, bottom, D.alpha(0xFF000000, (1 - tk) * 0.9F));
+            g.fill(s.dx0, ctop, s.dx1, bottom, D.alpha(s.bg(), (1 - tk) * 0.9F));
         }
         g.noScissor();
         scroll.update(h, bottom - ctop);
@@ -123,8 +121,8 @@ final class ActivityApp extends App {
             // aún no llegan las estadísticas (recién entraste)
             String t = Component.translatable("celular.activity.syncing").getString();
             int tw = (int) (font().width(t) * 0.6F);
-            D.rr(g, (s.dx0 + s.dx1) / 2 - tw / 2 - 5, bottom - 12, (s.dx0 + s.dx1) / 2 + tw / 2 + 5, bottom - 2, 5, 0xE02C2C2E);
-            small(g, t, (s.dx0 + s.dx1) / 2 - tw / 2, bottom - 9, 0xFFB0B0B0, 0.6F);
+            D.rr(g, (s.dx0 + s.dx1) / 2 - tw / 2 - 5, bottom - 12, (s.dx0 + s.dx1) / 2 + tw / 2 + 5, bottom - 2, 5, s.card());
+            small(g, t, (s.dx0 + s.dx1) / 2 - tw / 2, bottom - 9, s.sub(), 0.6F);
         }
     }
 
@@ -137,7 +135,7 @@ final class ActivityApp extends App {
         Component date = Component.translatable("celular.date", Component.translatable("celular.day." + hoy.getDayOfWeek().getValue()),
                 hoy.getDayOfMonth(), Component.translatable("celular.month." + hoy.getMonthValue()));
         String ds = D.cut(f, date.getString().toUpperCase(Locale.ROOT), (int) ((s.dw() - 12) / 0.6F));
-        small(g, ds, s.dx0 + 6, y, 0xFF9A948C, 0.6F);
+        small(g, ds, s.dx0 + 6, y, s.sub(), 0.6F);
         y += 8;
         // los tres anillos
         int dm = Math.min(s.dw() - 24, 84);
@@ -147,7 +145,7 @@ final class ActivityApp extends App {
         for (int i = 0; i < 3; i++) {
             int rr = r - i * (t + 1);
             float shown = Anim.ease("act:ring" + i + ":" + opens, av[i], 3.5F);
-            arc(g, cx, ry, rr, t, 1F, D.alpha(D.mix(RING[i], 0xFF000000, 0.65F), 1F));
+            arc(g, cx, ry, rr, t, 1F, D.mix(RING[i], s.bg(), 0.78F));
             arc(g, cx, ry, rr, t, Math.min(1F, shown), RING[i]);
             if (shown > 1F) {
                 // vuelta de más: un segundo tramo más oscuro encima
@@ -162,7 +160,7 @@ final class ActivityApp extends App {
             int rowY = y + i * 14;
             D.circle(g, s.dx0 + 10, rowY + 5, 3, RING[i]);
             String label = Component.translatable("celular.activity.ring_" + RING_KEY[i]).getString();
-            small(g, D.cut(f, label, (int) ((s.dw() - 70) / 0.75F)), s.dx0 + 16, rowY + 2, 0xFFFFFFFF, 0.75F);
+            small(g, D.cut(f, label, (int) ((s.dw() - 70) / 0.75F)), s.dx0 + 16, rowY + 2, s.fg(), 0.75F);
             if (editing) {
                 int bx = s.dx1 - 52;
                 int ii = i;
@@ -181,7 +179,7 @@ final class ActivityApp extends App {
         String em = Component.translatable(editing ? "celular.activity.goals_done" : "celular.activity.goals_edit").getString();
         int ew = (int) (f.width(em) * 0.65F);
         boolean he = s.in(mx, my, cx - ew / 2 - 4, y - 1, cx + ew / 2 + 4, y + 9);
-        small(g, em, cx - ew / 2, y + 1, he ? 0xFFFFFFFF : ORANGE, 0.65F);
+        small(g, em, cx - ew / 2, y + 1, he ? s.fg() : ORANGE, 0.65F);
         hitIn(cx - ew / 2 - 6, y - 2, cx + ew / 2 + 6, y + 10, top, bottom, () -> {
             editing = !editing;
             ClientHooks.tap();
@@ -205,12 +203,12 @@ final class ActivityApp extends App {
             if (ty > bottom || ty + th < top) {
                 continue;
             }
-            D.rr(g, tx, ty, tx + gw, ty + th, 5, 0xFF1F1D1B);
+            D.rr(g, tx, ty, tx + gw, ty + th, 5, s.card());
             D.icon(g, icons[i], tx + 3, ty + 3, 8, cols[i]);
             String lab = D.cut(f, Component.translatable("celular.activity." + tiles[i][0]).getString(), (int) ((gw - 14) / 0.6F));
-            small(g, lab, tx + 13, ty + 4, 0xFF9A948C, 0.6F);
+            small(g, lab, tx + 13, ty + 4, s.sub(), 0.6F);
             String v = D.cut(f, tiles[i][1], gw - 6);
-            g.drawString(f, Component.literal(v).withStyle(ChatFormatting.BOLD), tx + 4, ty + 13, 0xFFFFFFFF, false);
+            g.drawString(f, Component.literal(v).withStyle(ChatFormatting.BOLD), tx + 4, ty + 13, s.fg(), false);
         }
         y += ((tiles.length + 1) / 2) * (th + 3) + 4;
         return y - y0;
@@ -218,8 +216,8 @@ final class ActivityApp extends App {
 
     private void boton(G g, int x, int y, String t, int mx, int my, Runnable r) {
         boolean h = s.in(mx, my, x, y, x + 12, y + 11);
-        D.rr(g, x, y, x + 12, y + 11, 5, h ? 0xFF48484A : 0xFF2D2A27);
-        g.drawString(font(), t, x + 6 - font().width(t) / 2, y + 2, 0xFFFFFFFF, false);
+        D.rr(g, x, y, x + 12, y + 11, 5, h ? D.mix(s.card(), s.fg(), 0.16F) : D.mix(s.card(), s.fg(), 0.08F));
+        g.drawString(font(), t, x + 6 - font().width(t) / 2, y + 2, s.fg(), false);
         hit(x, y, x + 12, y + 11, () -> {
             ClientHooks.tap();
             r.run();
@@ -244,10 +242,10 @@ final class ActivityApp extends App {
         for (int i = 0; i < 3; i++) {
             int sx = x0 + i * w, ex = i == 2 ? x1 : sx + w;
             boolean sel = metric == i;
-            D.rr(g, sx + 1, y, ex - 1, y + 12, 6, sel ? RING[i] : 0xFF1F1D1B);
+            D.rr(g, sx + 1, y, ex - 1, y + 12, 6, sel ? RING[i] : s.card());
             String t = D.cut(f, Component.translatable("celular.activity.ring_" + RING_KEY[i]).getString(), (int) ((ex - sx - 6) / 0.65F));
             int tw = (int) (f.width(t) * 0.65F);
-            small(g, t, (sx + ex) / 2 - tw / 2, y + 4, sel ? 0xFF000000 : 0xFFB0B0B0, 0.65F);
+            small(g, t, (sx + ex) / 2 - tw / 2, y + 4, sel ? 0xFFFFFFFF : s.sub(), 0.65F);
             int mi = i;
             hitIn(sx, y, ex, y + 12, top, bottom, () -> metric = mi);
         }
@@ -279,18 +277,18 @@ final class ActivityApp extends App {
             int bx = cx0 + i * (cw / 7) + (cw / 7 - bw) / 2;
             int bh = Math.max(2, (int) (ch * Math.min(1, Anim.ease("act:bar" + metric + ":" + i + ":" + opens, v[i] / (float) max, 9F))));
             boolean today = i == 6;
-            int col = v[i] >= goal ? RING[metric] : D.mix(RING[metric], 0xFF000000, 0.45F);
+            int col = v[i] >= goal ? RING[metric] : D.mix(RING[metric], s.bg(), 0.45F);
             D.rr(g, bx, y + ch - bh, bx + bw, y + ch, Math.min(2, bw / 2), today ? D.mix(col, 0xFFFFFFFF, 0.15F) : col);
             // los tres anillos cerrados ese día: un puntito
             boolean[] an = d.anillos(sem.get(i));
             if (an[0] && an[1] && an[2]) {
-                D.circle(g, bx + bw / 2, y + ch + 3, 2, 0xFFFFFFFF);
+                D.circle(g, bx + bw / 2, y + ch + 3, 2, s.fg());
             }
             LocalDate fd = hoy.minusDays(6 - i);
             String dn = Component.translatable("celular.day." + fd.getDayOfWeek().getValue()).getString();
             String ini = dn.isEmpty() ? "?" : dn.substring(0, 1).toUpperCase(Locale.ROOT);
             int iw = (int) (f.width(ini) * 0.65F);
-            small(g, ini, bx + bw / 2 - iw / 2, y + ch + 7, today ? 0xFFFFFFFF : 0xFF9A948C, 0.65F);
+            small(g, ini, bx + bw / 2 - iw / 2, y + ch + 7, today ? s.fg() : s.sub(), 0.65F);
         }
         y += ch + 17;
         // resumen
@@ -303,7 +301,7 @@ final class ActivityApp extends App {
         y = filas(g, rows, y, RING[metric]);
         y += 6;
         // desde siempre
-        small(g, Component.translatable("celular.activity.all_time").getString().toUpperCase(Locale.ROOT), s.dx0 + 6, y, 0xFF9A948C, 0.6F);
+        small(g, Component.translatable("celular.activity.all_time").getString().toUpperCase(Locale.ROOT), s.dx0 + 6, y, s.sub(), 0.6F);
         y += 8;
         String[][] all = {
                 {Component.translatable("celular.activity.distance").getString(), km(d.total[Diario.PIE] + d.total[Diario.NADA]
@@ -312,21 +310,21 @@ final class ActivityApp extends App {
                 {Component.translatable("celular.activity.blocks").getString(), num(d.total[Diario.BLOQUES])},
                 {Component.translatable("celular.activity.monsters").getString(), num(d.total[Diario.MONSTRUOS])},
                 {Component.translatable("celular.activity.minutes").getString(), num(d.total[Diario.ACTIVO] / 1200)}};
-        y = filas(g, all, y, 0xFFFFFFFF);
+        y = filas(g, all, y, s.fg());
         return y - y0 + 4;
     }
 
     private int filas(G g, String[][] rows, int y, int valColor) {
         Font f = font();
-        D.rr(g, s.dx0 + 4, y, s.dx1 - 4, y + rows.length * 12 + 2, 5, 0xFF1F1D1B);
+        D.rr(g, s.dx0 + 4, y, s.dx1 - 4, y + rows.length * 12 + 2, 5, s.card());
         for (int i = 0; i < rows.length; i++) {
             int ry = y + 3 + i * 12;
             int vw = (int) (f.width(rows[i][1]) * 0.7F);
             String lab = D.cut(f, rows[i][0], (int) ((s.dw() - 20 - vw) / 0.7F));
-            small(g, lab, s.dx0 + 8, ry + 1, 0xFFB0B0B0, 0.7F);
+            small(g, lab, s.dx0 + 8, ry + 1, s.sub(), 0.7F);
             small(g, rows[i][1], s.dx1 - 8 - vw, ry + 1, valColor, 0.7F);
             if (i < rows.length - 1) {
-                g.fill(s.dx0 + 8, ry + 10, s.dx1 - 8, ry + 11, 0xFF2D2A27);
+                D.hair(g, s.dx0 + 8, ry + 10.5F, s.dx1 - 8, s.line());
             }
         }
         return y + rows.length * 12 + 2;
@@ -343,7 +341,7 @@ final class ActivityApp extends App {
         Font f = font();
         int y = y0 + 2;
         String cnt = Component.translatable("celular.activity.badges_count", d.logros.size(), Diario.LOGROS.length).getString();
-        small(g, cnt, s.dx0 + 6, y, 0xFF9A948C, 0.65F);
+        small(g, cnt, s.dx0 + 6, y, s.sub(), 0.65F);
         y += 9;
         // el elegido, arriba con su explicación
         if (selBadge != null) {
@@ -353,23 +351,23 @@ final class ActivityApp extends App {
                 List<net.minecraft.util.FormattedCharSequence> desc = f.split(Component.translatable("celular.activity.badge_desc." + selBadge),
                         (int) ((s.dw() - 36) / 0.65F));
                 int bh = Math.max(30, 14 + desc.size() * 7 + 10);
-                D.rr(g, s.dx0 + 4, y, s.dx1 - 4, y + bh, 6, 0xFF1F1D1B);
-                D.circle(g, s.dx0 + 16, y + 15, 10, got ? B_COLOR[i] : 0xFF3B3733);
-                D.icon(g, B_ICON[i], s.dx0 + 10, y + 9, 12, got ? 0xFF000000 : 0xFF9A948C);
+                D.rr(g, s.dx0 + 4, y, s.dx1 - 4, y + bh, 6, s.card());
+                D.circle(g, s.dx0 + 16, y + 15, 10, got ? B_COLOR[i] : D.mix(s.card(), s.fg(), 0.12F));
+                D.icon(g, B_ICON[i], s.dx0 + 10, y + 9, 12, got ? 0xFFFFFFFF : s.sub());
                 String name = D.cut(f, Component.translatable("celular.activity.badge." + selBadge).getString(), s.dw() - 40);
-                g.drawString(f, Component.literal(name).withStyle(ChatFormatting.BOLD), s.dx0 + 30, y + 4, 0xFFFFFFFF, false);
+                g.drawString(f, Component.literal(name).withStyle(ChatFormatting.BOLD), s.dx0 + 30, y + 4, s.fg(), false);
                 int dy = y + 14;
                 for (net.minecraft.util.FormattedCharSequence line : desc) {
                     g.push();
                     g.translate(s.dx0 + 30, dy, 0);
                     g.scale(0.65F, 0.65F, 1F);
-                    g.drawString(f, line, 0, 0, 0xFFB0B0B0, false);
+                    g.drawString(f, line, 0, 0, s.sub(), false);
                     g.pop();
                     dy += 7;
                 }
                 String st = got ? Component.translatable("celular.activity.badge_when", d.logros.get(selBadge)).getString()
                         : Math.round(d.progreso(selBadge, dia) * 100) + " %";
-                small(g, st, s.dx0 + 30, dy + 1, got ? B_COLOR[i] : 0xFF9A948C, 0.6F);
+                small(g, st, s.dx0 + 30, dy + 1, got ? B_COLOR[i] : s.sub(), 0.6F);
                 hitIn(s.dx0 + 4, y, s.dx1 - 4, y + bh, top, bottom, () -> selBadge = null);
                 y += bh + 5;
             }
@@ -387,10 +385,10 @@ final class ActivityApp extends App {
             if (got) {
                 D.circle(g, ccx, ccy, h ? 12 : 11, B_COLOR[i]);
                 D.circle(g, ccx, ccy, 8, D.mix(B_COLOR[i], 0xFFFFFFFF, 0.25F));
-                D.icon(g, B_ICON[i], ccx - 6, ccy - 6, 12, 0xFF000000);
+                D.icon(g, B_ICON[i], ccx - 6, ccy - 6, 12, 0xFFFFFFFF);
             } else {
-                D.circle(g, ccx, ccy, h ? 12 : 11, 0xFF2D2A27);
-                D.icon(g, B_ICON[i], ccx - 6, ccy - 6, 12, 0xFF6E6862);
+                D.circle(g, ccx, ccy, h ? 12 : 11, D.mix(s.card(), s.fg(), 0.08F));
+                D.icon(g, B_ICON[i], ccx - 6, ccy - 6, 12, s.sub());
                 // cuánto le falta: un arquito alrededor
                 float p = d.progreso(id, dia);
                 if (p > 0) {
@@ -411,7 +409,7 @@ final class ActivityApp extends App {
                 g.push();
                 g.translate(ccx - lw / 2F, by + 26 + k * 6, 0);
                 g.scale(sc, sc, 1F);
-                g.drawString(f, lines.get(k), 0, 0, got ? 0xFFFFFFFF : 0xFF9A948C, false);
+                g.drawString(f, lines.get(k), 0, 0, got ? s.fg() : s.sub(), false);
                 g.pop();
             }
             hitIn(bx, by, bx + cw, by + rh, top, bottom, () -> {
@@ -447,48 +445,7 @@ final class ActivityApp extends App {
 
     /** Un anillo (o un pedazo, de 0 a 1, empezando arriba y en el sentido del reloj) de radio {@code r} y grosor {@code t}. */
     static void arc(G g, int cx, int cy, int r, int t, float frac, int color) {
-        if (frac <= 0.001F) {
-            return;
-        }
-        float ri = r - t;
-        double lim = frac * Math.PI * 2;
-        boolean full = frac >= 0.999F;
-        for (int py = -r; py < r; py++) {
-            double yc = py + 0.5;
-            int runStart = Integer.MIN_VALUE;
-            for (int px = -r; px <= r; px++) {
-                boolean in = false;
-                if (px < r) {
-                    double xc = px + 0.5;
-                    double d2 = xc * xc + yc * yc;
-                    if (d2 <= (double) r * r && d2 >= (double) ri * ri) {
-                        if (full) {
-                            in = true;
-                        } else {
-                            double a = Math.atan2(xc, -yc);
-                            if (a < 0) {
-                                a += Math.PI * 2;
-                            }
-                            in = a <= lim;
-                        }
-                    }
-                }
-                if (in && runStart == Integer.MIN_VALUE) {
-                    runStart = px;
-                } else if (!in && runStart != Integer.MIN_VALUE) {
-                    g.fill(cx + runStart, cy + py, cx + px, cy + py + 1, color);
-                    runStart = Integer.MIN_VALUE;
-                }
-            }
-        }
-        if (!full && t >= 4) {
-            // puntas redondas
-            double rm = r - t / 2.0;
-            int cap = t / 2;
-            D.circle(g, cx, cy - (int) Math.round(rm), cap, color);
-            double a = lim;
-            D.circle(g, cx + (int) Math.round(Math.sin(a) * rm), cy - (int) Math.round(Math.cos(a) * rm), cap, color);
-        }
+        D.arc(g, cx, cy, r, t, frac, color);
     }
 
     /** "Miércoles" → "Mié". */

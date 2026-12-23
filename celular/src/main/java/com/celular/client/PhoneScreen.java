@@ -58,9 +58,10 @@ public class PhoneScreen extends BaseScreen {
         Music.init();
     }
 
-    @Override
-    protected void init() {
-        ph = Math.max(190, Math.min(height - 14, 300));
+    /** Tamaño del celular en la pantalla (con funda de Navidad, un poco más chico para que quepan los adornos). */
+    void medidas() {
+        int f = FundasApp.actual()[0];
+        ph = Math.max(190, Math.min(height - (f > 0 && f <= com.celular.Fundas.NAVIDAD ? 24 : 14), 300));
         pw = Math.round(ph * 0.49F);
         px = width / 2 - pw / 2;
         py = height / 2 - ph / 2;
@@ -70,6 +71,12 @@ public class PhoneScreen extends BaseScreen {
         dy1 = py + ph - 5;
         cy0 = dy0 + 13;
         cy1 = dy1 - 9;
+    }
+
+    @Override
+    protected void init() {
+        medidas();
+
         if (openedAt == 0) {
             openedAt = System.currentTimeMillis();
             locked = Prefs.lockScreen && startApp == null && ClientHooks.call.state == CallState.IDLE;
@@ -356,7 +363,7 @@ public class PhoneScreen extends BaseScreen {
     private int rowH() {
         int rows = (GRID.length + cols() - 1) / cols();
         int room = dockTop() - 8 - (cy0 + 14);
-        return Math.max(iconSize() + 9, Math.min(iconSize() + 16, room / rows));
+        return Math.max(iconSize() + 7, Math.min(iconSize() + 16, room / rows));
     }
 
     private int gridTop() {
@@ -531,7 +538,7 @@ public class PhoneScreen extends BaseScreen {
             if (dockIndex(i) < 0) {
                 // el nombre entero si cabe (se achica un poco en celulares chicos antes de cortarlo)
                 String label = Component.translatable("celular.app." + apps[i].key).getString();
-                D.fit(g, font, label, r[0] + r[2] / 2F, r[1] + r[2] + 2.5F, 0.68F, 0.5F, dw() / cols() - 1, 0xFFFFFFFF, true, true);
+                D.fit(g, font, label, r[0] + r[2] / 2F, r[1] + r[2] + 2.5F, 0.6F, 0.45F, dw() / cols() + 1, 0xFFFFFFFF, true, true);
             }
         }
     }
@@ -791,11 +798,6 @@ public class PhoneScreen extends BaseScreen {
         D.rr(g, px + 0.4F, py + 0.4F, px + pw - 0.4F, py + ph - 0.4F, 16.6F, c[1]);
         D.rr(g, px + 1.3F, py + 1.3F, px + pw - 1.3F, py + ph - 1.3F, 15.7F, c[0]);
         D.rr(g, px + 1.9F, py + 1.9F, px + pw - 1.9F, py + ph - 1.9F, 15.2F, 0xFF050505);
-        if (f > 0 && f <= com.celular.Fundas.NAVIDAD) {
-            float k = pw / 490F;
-            Nitido.imagen(g, com.celular.plat.Ids.mod("textures/gui/fundas/marco_" + com.celular.Fundas.CLAVES[f] + ".png"), 0, 0, 610, 1120,
-                    px - 60 * k, py - 60 * k, 610 * k, 1120 * k, 0, 0xFFFFFFFF);
-        }
     }
 
     /** Nieve despacito detrás del celular (con funda de Navidad). */
@@ -810,6 +812,16 @@ public class PhoneScreen extends BaseScreen {
     /** Esquinas redondeadas de la pantalla (se pintan del color del marco encima de todo). */
     private void drawCorners(G g) {
         D.round(g, dx0, dy0, dx1, dy1, 12.5F, 0xFF050505);
+        // el aro de metal otra vez (las esquinas negras lo tapan un poquito) y, encima de todo, los adornos de la funda
+        int[] c = CASE[color];
+        D.rrLine(g, px, py, px + pw, py + ph, 17, 1.9F, c[0]);
+        D.rrLine(g, px + 0.4F, py + 0.4F, px + pw - 0.4F, py + ph - 0.4F, 16.6F, 0.9F, c[1]);
+        int f = FundasApp.actual()[0];
+        if (f > 0 && f <= com.celular.Fundas.NAVIDAD) {
+            float k = pw / 490F;
+            Nitido.imagen(g, com.celular.plat.Ids.mod("textures/gui/fundas/marco_" + com.celular.Fundas.CLAVES[f] + ".png"), 0, 0, 610, 1120,
+                    px - 60 * k, py - 60 * k, 610 * k, 1120 * k, 0, 0xFFFFFFFF);
+        }
     }
 
     private void drawStatusBar(G g, Font font, long now) {

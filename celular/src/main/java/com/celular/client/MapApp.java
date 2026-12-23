@@ -203,7 +203,6 @@ final class MapApp extends App {
         // el mapa
         int size = Math.min(s.dw() - 8, s.cy1 - top - 44);
         int x0 = (s.dx0 + s.dx1) / 2 - size / 2, y0 = top + 4;
-        D.rr(g, x0 - 2, y0 - 2, x0 + size + 2, y0 + size + 2, 4, s.line());
         if (tex != null && mc.player != null) {
             g.blit(tex, x0, y0, size, size, 0, 0, N, N, N, N);
         } else {
@@ -238,21 +237,14 @@ final class MapApp extends App {
         // yo: la flecha que apunta hacia donde miro
         if (mc.player != null) {
             float fx = x0 + size / 2F + (float) ((mc.player.getX() - cxw) * k), fy = y0 + size / 2F + (float) ((mc.player.getZ() - czw) * k);
-            g.push();
-            g.translate(fx, fy, 0);
-            g.rotate((float) Math.toRadians(mc.player.getYRot()) + (float) Math.PI);
-            g.fill(-4, 2, 5, 4, 0xFFFFFFFF);
-            g.fill(-3, 0, 4, 3, 0xFF0A84FF);
-            g.fill(-2, -2, 3, 1, 0xFF0A84FF);
-            g.fill(-1, -4, 2, -1, 0xFF0A84FF);
-            g.fill(0, -6, 1, -3, 0xFFFFFFFF);
-            g.pop();
+            D.arrow(g, fx, fy, 6.5F, Math.toRadians(mc.player.getYRot()) + Math.PI, 0xFF0A84FF, 0xFFFFFFFF);
         }
         g.noScissor();
+        D.round(g, x0, y0, x0 + size, y0 + size, 9, s.bg());
         // norte y zoom
-        small(g, "N", x0 + size / 2 - 2, y0 + 2, 0xFFFFFFFF, 0.7F);
+        small(g, "N", x0 + size / 2 - 2, y0 + 3, 0xFFFFFFFF, 0.7F);
         boolean hz = s.in(mx, my, x0 + size - 16, y0 + size - 16, x0 + size, y0 + size);
-        D.rr(g, x0 + size - 15, y0 + size - 15, x0 + size - 2, y0 + size - 2, 4, hz ? 0xC0000000 : 0x90000000);
+        D.rr(g, x0 + size - 15, y0 + size - 15, x0 + size - 2, y0 + size - 2, 6, hz ? 0xC0000000 : 0x90000000);
         String zl = "x" + zoom();
         small(g, zl, x0 + size - 9 - (int) (f.width(zl) * 0.6F / 2), y0 + size - 11, 0xFFFFFFFF, 0.6F);
         hit(x0 + size - 16, y0 + size - 16, x0 + size, y0 + size, () -> {

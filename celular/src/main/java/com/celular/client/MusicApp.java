@@ -243,9 +243,7 @@ final class MusicApp extends App {
         for (int i = 0; i < 4; i++) {
             int sx = x0 + i * w, ex = i == 3 ? x1 : sx + w;
             boolean sel = tab == i, h = s.in(mx, my, sx, y, ex, y + 13);
-            String t = D.cut(font(), Component.translatable(keys[i]).getString(), (int) ((ex - sx - 3) / 0.7F));
-            int tw = (int) (font().width(t) * 0.7F);
-            small(g, t, (sx + ex) / 2 - tw / 2, y + 4, sel ? 0xFFFFFFFF : h ? s.fg() : s.sub(), 0.7F);
+            D.fit(g, font(), Component.translatable(keys[i]).getString(), (sx + ex) / 2F, y + 4, 0.7F, 0.45F, ex - sx - 3, sel ? 0xFFFFFFFF : h ? s.fg() : s.sub(), false, true);
             if (i == TAB_JAM && (Radio.inJam() || !Radio.invites.isEmpty())) {
                 D.circle(g, ex - 4, y + 3, 2, Radio.invites.isEmpty() ? GREEN : 0xFFFF9F0A);
             }
@@ -1086,7 +1084,7 @@ final class MusicApp extends App {
             double a = spin * 2 * Math.PI + k * Math.PI;
             for (int r = discR / 3 + 2; r < discR - 2; r += 2) {
                 int px = discX + (int) Math.round(Math.cos(a) * r), py = discY + (int) Math.round(Math.sin(a) * r);
-                g.fill(px, py, px + 1, py + 1, 0x50FFFFFF);
+                D.circle(g, px + 0.5F, py + 0.5F, 0.6F, 0x40FFFFFF);
             }
         }
         D.circle(g, discX, discY, discR / 3, D.hsv(hue, 0.7F, 0.9F));

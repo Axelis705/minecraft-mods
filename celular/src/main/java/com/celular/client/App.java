@@ -93,7 +93,7 @@ abstract class App {
         boolean h = s.in(mx, my, x0, y0, x1, y1);
         D.rr(g, x0, y0, x1, y1, (y1 - y0) / 2, h ? D.mix(color, 0xFFFFFFFF, 0.15F) : color);
         Font f = font();
-        g.drawString(f, text, (x0 + x1) / 2 - f.width(text) / 2, (y0 + y1) / 2 - 4, 0xFFFFFFFF, false);
+        D.fit(g, f, text.getString(), (x0 + x1) / 2F, (y0 + y1) / 2F - 3.2F, 0.92F, 0.5F, x1 - x0 - 8, 0xFFFFFFFF, false, true);
         return h;
     }
 
@@ -171,9 +171,9 @@ abstract class App {
     void centered(G g, net.minecraft.network.chat.Component text, int y, int color, int bottom) {
         Font f = font();
         int w = s.dx1 - s.dx0 - 16;
-        float sc = 1F;
-        java.util.List<net.minecraft.util.FormattedCharSequence> lines = f.split(text, w);
-        while (sc > 0.6F && y + lines.size() * 10 * sc > bottom) {
+        float sc = 0.86F;
+        java.util.List<net.minecraft.util.FormattedCharSequence> lines = f.split(text, (int) (w / sc));
+        while (sc > 0.56F && y + lines.size() * 11 * sc > bottom) {
             sc -= 0.1F;
             lines = f.split(text, (int) (w / sc));
         }
@@ -184,17 +184,12 @@ abstract class App {
             g.scale(sc, sc, 1);
             g.drawString(f, l, -f.width(l) / 2, 0, color, false);
             g.pop();
-            y += Math.round(10 * sc);
+            y += Math.round(11 * sc);
         }
     }
 
     /** Texto centrado en varias líneas (para los mensajes de "no hay nada aquí"). */
     void centered(G g, net.minecraft.network.chat.Component text, int y, int color) {
-        Font f = font();
-        int w = s.dx1 - s.dx0 - 16;
-        for (net.minecraft.util.FormattedCharSequence l : f.split(text, w)) {
-            g.drawString(f, l, (s.dx0 + s.dx1) / 2 - f.width(l) / 2, y, color, false);
-            y += 10;
-        }
+        centered(g, text, y, color, Integer.MAX_VALUE);
     }
 }

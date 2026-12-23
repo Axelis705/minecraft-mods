@@ -72,6 +72,41 @@ public final class D {
         rr(g, cx - rad, cy - rad, cx + rad, cy + rad, rad, c);
     }
 
+    /** Un anillo (o un pedazo, de 0 a 1, desde arriba y en el sentido del reloj) de radio {@code r} y grosor {@code t}, con puntas redondas. */
+    public static void arc(G g, float cx, float cy, float r, float t, float frac, int c) {
+        if (frac <= 0.001F) {
+            return;
+        }
+        int q = Math.min(720, Math.round(frac * 720));
+        Nitido.dibujo(g, "arco:" + t + ":" + q, cx - r, cy - r, 2 * r, 2 * r, c, d -> {
+            d.setStroke(new java.awt.BasicStroke(t, java.awt.BasicStroke.CAP_ROUND, java.awt.BasicStroke.JOIN_ROUND));
+            float m = r - t / 2;
+            d.draw(q >= 720 ? new java.awt.geom.Ellipse2D.Float(t / 2, t / 2, 2 * m, 2 * m)
+                    : new java.awt.geom.Arc2D.Float(t / 2, t / 2, 2 * m, 2 * m, 90, -q / 2F, java.awt.geom.Arc2D.OPEN));
+        });
+    }
+
+    /** Una flecha de navegación que apunta hacia {@code rad} (0 = arriba, en el sentido del reloj), con orilla de otro color. */
+    public static void arrow(G g, float cx, float cy, float r, double rad, int c, int orilla) {
+        int q = Math.floorMod((int) Math.round(Math.toDegrees(rad) / 2), 180);
+        for (int i = orilla == 0 ? 1 : 0; i < 2; i++) {
+            float z = i == 0 ? 1F : orilla == 0 ? 1F : 0.72F;
+            Nitido.dibujo(g, "flecha:" + q + ":" + i, cx - r, cy - r, 2 * r, 2 * r, i == 0 ? orilla : c, d -> {
+                d.translate(r, r);
+                d.rotate(Math.toRadians(q * 2));
+                java.awt.geom.Path2D.Float p = new java.awt.geom.Path2D.Float();
+                p.moveTo(0, -0.92F * r * z);
+                p.lineTo(0.66F * r * z, 0.74F * r * z);
+                p.lineTo(0, 0.42F * r * z);
+                p.lineTo(-0.66F * r * z, 0.74F * r * z);
+                p.closePath();
+                d.setStroke(new java.awt.BasicStroke(0.14F * r, java.awt.BasicStroke.CAP_ROUND, java.awt.BasicStroke.JOIN_ROUND));
+                d.fill(p);
+                d.draw(p);
+            });
+        }
+    }
+
     public static void icon(G g, int idx, int x, int y, int size, int argb) {
         Nitido.imagen(g, UI, (idx % 8) * 96, (idx / 8) * 96, 96, 96, x, y, size, size, 0, argb);
     }
@@ -128,7 +163,7 @@ public final class D {
         float sc = tw <= 0 ? max : Math.max(min, Math.min(max, w / (float) tw));
         String t = tw * sc > w + 0.5F ? cut(f, s, (int) (w / sc)) : s;
         g.push();
-        g.translate(x, y, 0);
+        g.translate(x, y + (max - sc) * 3.5F, 0);          // si se achica, queda centrado a la misma altura
         g.scale(sc, sc, 1);
         g.drawString(f, t, center ? -f.width(t) / 2 : 0, 0, color, shadow);
         g.pop();

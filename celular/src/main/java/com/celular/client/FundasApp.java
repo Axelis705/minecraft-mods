@@ -140,6 +140,7 @@ final class FundasApp extends App {
 
     private void usar(int f, int b, int d) {
         poner(f, b, d);
+        s.medidas();
         cambio = System.currentTimeMillis();
     }
 
@@ -160,7 +161,7 @@ final class FundasApp extends App {
             hit(x1 - qw, s.cy0 + 2, x1, s.cy0 + 16, () -> usar(0, a[1], a[2]));
         }
         // vista previa: el frente atrás y la espalda adelante
-        int ph = Math.max(72, Math.min(112, (s.cy1 - top) * 2 / 5));
+        int ph = Math.max(72, Math.min(112, Math.round((s.cy1 - top) * 0.36F)));
         int tono = a[0] == 0 ? PhoneScreen.CASE[s.color][0] : borde(a[0], a[1]);
         D.rr(g, x0, top + 1, x1, top + 1 + ph, 12, D.mix(s.card(), tono, Prefs.dark ? 0.22F : 0.16F));
         float pw = (ph - 14) * 304F / 584F, cx = (x0 + x1) / 2F, py = top + 1 + (ph - pw * 584 / 304) / 2F;

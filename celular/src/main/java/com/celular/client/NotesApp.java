@@ -95,10 +95,7 @@ final class NotesApp extends App {
         for (int i = 0; i < 3; i++) {
             int sx = x0 + i * w, ex = i == 2 ? x1 : sx + w;
             boolean sel = tab == i, h = s.in(mx, my, sx, y, ex, y + 13);
-            String t = Component.translatable(keys[i]).getString();
-            t = D.cut(font(), t, (int) ((ex - sx - 4) / 0.7F));
-            int tw = (int) (font().width(t) * 0.7F);
-            small(g, t, (sx + ex) / 2 - tw / 2, y + 4, sel ? 0xFFFFFFFF : h ? s.fg() : s.sub(), 0.7F);
+            D.fit(g, font(), Component.translatable(keys[i]).getString(), (sx + ex) / 2F, y + 4, 0.7F, 0.45F, ex - sx - 3, sel ? 0xFFFFFFFF : h ? s.fg() : s.sub(), false, true);
             int ti = i;
             hit(sx, y, ex, y + 13, () -> {
                 if (tab != ti) {

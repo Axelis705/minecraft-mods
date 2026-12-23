@@ -145,7 +145,7 @@ final class WeatherApp extends App {
                 double ph = (now / 600.0 + k * 0.173) % 1.0;
                 int x = s.dx0 + (int) ((Math.sin(k * 91.7) * 0.5 + 0.5) * s.dw());
                 int y = s.dy0 + (int) (ph * (s.dy1 - s.dy0));
-                g.fill(x, y, x + 1, y + 4, 0x60C8DCFF);
+                D.rr(g, x, y, x + 0.6F, y + 5, 0.3F, 0x70C8DCFF);
             }
             if (i.icon == D.STORM && now % 4000 < 90) {
                 g.fill(s.dx0, s.dy0, s.dx1, s.dy1, 0x50FFFFFF);       // relámpago
@@ -155,14 +155,14 @@ final class WeatherApp extends App {
                 double ph = (now / 3000.0 + k * 0.173) % 1.0;
                 int x = s.dx0 + (int) (((Math.sin(k * 91.7) * 0.5 + 0.5) * s.dw() + Math.sin(now / 700.0 + k) * 4));
                 int y = s.dy0 + (int) (ph * (s.dy1 - s.dy0));
-                g.fill(x, y, x + 2, y + 2, 0xB0FFFFFF);
+                D.circle(g, x, y, 0.8F + k % 3 * 0.3F, 0xC0FFFFFF);
             }
         } else if (i.night) {
             for (int k = 0; k < 30; k++) {
                 int x = s.dx0 + (int) ((Math.sin(k * 12.9898) * 0.5 + 0.5) * s.dw());
                 int y = s.dy0 + 14 + (int) ((Math.sin(k * 78.233) * 0.5 + 0.5) * (s.dy1 - s.dy0) * 0.6);
                 float tw = (float) (0.4 + 0.6 * Math.abs(Math.sin(now / 900.0 + k)));
-                g.fill(x, y, x + 1, y + 1, D.alpha(0xFFFFFFFF, tw));
+                D.circle(g, x, y, 0.45F + k % 3 * 0.15F, D.alpha(0xFFFFFFFF, tw));
             }
         }
         int y = s.cy0 + 8;
@@ -212,45 +212,54 @@ final class WeatherApp extends App {
     }
 
     private void drawDial(G g, int cx, int cy, int r, Info i) {
-        D.circle(g, cx, cy, r + 2, 0x60000000);
-        D.circle(g, cx, cy, r, 0xFF1A1F3D);
-        // mitad de día: un semicírculo que gira según la hora (arriba al mediodía)
         long t = Math.floorMod(dayTime(Minecraft.getInstance().level), 24000L);
-        double ang = (t - 6000) / 24000.0 * 2 * Math.PI;   // 0 = mediodía arriba
-        for (int yy = -r; yy <= r; yy++) {
-            for (int xx = -r; xx <= r; xx++) {
-                if (xx * xx + yy * yy > r * r) {
-                    continue;
-                }
-                // ¿del lado del día? (perpendicular a la dirección del sol)
-                double sx = Math.sin(ang), sy = -Math.cos(ang);
-                if (xx * sx + yy * sy > 0) {
-                    g.fill(cx + xx, cy + yy, cx + xx + 1, cy + yy + 1, 0xFF3FA7F0);
-                }
-            }
-        }
-        int sx = cx + (int) Math.round(Math.sin(ang) * r * 0.6), sy = cy - (int) Math.round(Math.cos(ang) * r * 0.6);
-        D.circle(g, sx, sy, Math.max(3, r / 5), 0xFFFFD23F);
-        int mx = cx - (int) Math.round(Math.sin(ang) * r * 0.6), my = cy + (int) Math.round(Math.cos(ang) * r * 0.6);
-        D.circle(g, mx, my, Math.max(2, r / 6), 0xFFE8E8E8);
+        int q = (int) (t / 66);                        // un giro casi grado por grado
+        double ang = (q * 66 - 6000) / 24000.0 * 2 * Math.PI;   // 0 = mediodía arriba
+        Nitido.dibujo(g, "dia:" + q, cx - r - 2, cy - r - 2, 2 * r + 4, 2 * r + 4, 0xFFFFFFFF, d -> {
+            d.translate(r + 2, r + 2);
+            d.setColor(new java.awt.Color(0x30000000, true));
+            d.fill(new java.awt.geom.Ellipse2D.Float(-r - 2, -r - 2, 2 * r + 4, 2 * r + 4));
+            d.rotate(ang);
+            java.awt.geom.Rectangle2D caja = new java.awt.geom.Rectangle2D.Float(-r, -r, 2 * r, 2 * r);
+            d.setPaint(new java.awt.GradientPaint(0, 0, new java.awt.Color(0x2B3266), 0, r, new java.awt.Color(0x11152F)));
+            d.fill(new java.awt.geom.Ellipse2D.Float(-r, -r, 2 * r, 2 * r));
+            d.setPaint(new java.awt.GradientPaint(0, -r, new java.awt.Color(0x4DB5FF), 0, 0, new java.awt.Color(0xBFE6FF)));
+            d.fill(new java.awt.geom.Arc2D.Double(caja, 0, 180, java.awt.geom.Arc2D.CHORD));
+            float sol = r * 0.2F;
+            d.setColor(new java.awt.Color(0x55FFE27A, true));
+            d.fill(new java.awt.geom.Ellipse2D.Float(-sol * 1.6F, -r * 0.55F - sol * 1.6F, sol * 3.2F, sol * 3.2F));
+            d.setColor(new java.awt.Color(0xFFD23F));
+            d.fill(new java.awt.geom.Ellipse2D.Float(-sol, -r * 0.55F - sol, sol * 2, sol * 2));
+            d.setColor(new java.awt.Color(0xF2F0E4));
+            d.fill(new java.awt.geom.Ellipse2D.Float(-sol * 0.8F, r * 0.55F - sol * 0.8F, sol * 1.6F, sol * 1.6F));
+        });
         // marca de "ahora" arriba
-        g.fill(cx - 1, cy - r - 3, cx + 1, cy - r + 3, 0xFFFFFFFF);
+        D.rr(g, cx - 0.8F, cy - r - 4, cx + 0.8F, cy - r + 2, 0.8F, 0xFFFFFFFF);
     }
 
     /** Fase de la luna (0 llena ... 4 nueva ... 7). */
     private void drawMoon(G g, int cx, int cy, int r, int phase) {
-        D.circle(g, cx, cy, r, 0xFF2A2F45);
-        double lit = Math.cos(phase * Math.PI / 4);     // 1 llena, -1 nueva
-        boolean waxing = phase > 4;
-        for (int yy = -r; yy <= r; yy++) {
-            int w = (int) Math.round(Math.sqrt(Math.max(0, r * r - yy * yy)));
-            for (int xx = -w; xx <= w; xx++) {
-                double edge = w * lit;
-                boolean on = waxing ? xx >= -edge : xx <= edge;
-                if (phase == 0 || on && phase != 4) {
-                    g.fill(cx + xx, cy + yy, cx + xx + 1, cy + yy + 1, 0xFFF2F0D8);
+        Nitido.dibujo(g, "luna:" + phase, cx - r, cy - r, 2 * r, 2 * r, 0xFFFFFFFF, d -> {
+            d.translate(r, r);
+            d.setColor(new java.awt.Color(0x2A2F45));
+            d.fill(new java.awt.geom.Ellipse2D.Float(-r, -r, 2 * r, 2 * r));
+            if (phase == 4) {
+                return;                                 // luna nueva
+            }
+            java.awt.geom.Area luz = new java.awt.geom.Area(new java.awt.geom.Ellipse2D.Float(-r, -r, 2 * r, 2 * r));
+            if (phase != 0) {
+                float k = (float) Math.cos(phase * Math.PI / 4);          // 1 llena, -1 nueva
+                boolean derecha = phase > 4;
+                luz.intersect(new java.awt.geom.Area(new java.awt.geom.Rectangle2D.Float(derecha ? 0 : -r, -r, r, 2 * r)));
+                java.awt.geom.Area medio = new java.awt.geom.Area(new java.awt.geom.Ellipse2D.Float(-r * Math.abs(k), -r, 2 * r * Math.abs(k), 2 * r));
+                if (k > 0) {
+                    luz.add(medio);
+                } else {
+                    luz.subtract(medio);
                 }
             }
-        }
+            d.setColor(new java.awt.Color(0xF6F2DC));
+            d.fill(luz);
+        });
     }
 }

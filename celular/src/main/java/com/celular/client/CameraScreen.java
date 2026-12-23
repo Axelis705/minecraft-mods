@@ -53,7 +53,7 @@ public class CameraScreen extends BaseScreen {
     private record Filtro(String clave, int arriba, int abajo, String marco) {
     }
 
-    private static final Filtro[] FILTROS = {new Filtro("normal", 0, 0, null), new Filtro("warm", 0x38FF9A4A, 0x30FF8A5A, null),
+    private static final Filtro[] FILTROS = {new Filtro("normal", 0, 0, null), new Filtro("warm", 0x2CFF9A4A, 0x2CFF8A5A, null),
             new Filtro("gold", 0x4CFFC45E, 0x44FF7A4E, null), new Filtro("cool", 0x385AA8FF, 0x304A86E8, null), new Filtro("pink", 0x3CFFA0CF, 0x40FF86B0, null),
             new Filtro("night", 0x5A10225E, 0x4A1C1250, null), new Filtro("xmas", 0x1CFFB35C, 0x1CFF8A4A, "navidad"),
             new Filtro("snow", 0x2CD6EAFF, 0x24B8D6FF, "nevada"), new Filtro("lights", 0x18FF9A3C, 0x2CFF7A2E, "luces")};
@@ -354,7 +354,8 @@ public class CameraScreen extends BaseScreen {
             D.circle(g, lx, cy, r, D.mix(pasto, a2, k2));
             g.noScissor();
             if (q.marco != null) {
-                Nitido.imagen(g, marco(q), 0, 0, 576, 576, lx - fr, cy - fr, 2 * fr, 2 * fr, fr, 0xFFFFFFFF);
+                int[] m = i == 6 ? new int[]{5, 30, 150, 244} : i == 7 ? new int[]{3, 22, 170, 260} : new int[]{6, 12, 190, 280};   // funda y recorte
+                Nitido.imagen(g, FundasApp.tex(m[0]), m[1], m[2], m[3], m[3], lx - r, cy - r, 2 * r, 2 * r, r, 0xFFFFFFFF);
             }
         }
         // botón de disparo

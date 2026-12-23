@@ -106,7 +106,7 @@ final class SettingsApp extends App {
         boolean hw = s.in(mx, my, x0, Math.max(y, top), x1, y + 22);
         D.rr(g, x0 + 4, y + 4, x0 + 18, y + 18, 4, 0xFF5E5CE6);
         D.icon(g, D.WALLPAPER, x0 + 5, y + 5, 12, 0xFFFFFFFF);
-        g.drawString(f, Component.translatable("celular.settings.wallpaper"), x0 + 23, y + 7, hw ? s.accent() : s.fg(), false);
+        D.label(g, f, Component.translatable("celular.settings.wallpaper"), x0 + 23, y + 11, x1 - x0 - 40, hw ? s.accent() : s.fg(), 0.88F);
         D.icon(g, D.NEXT, x1 - 12, y + 6, 10, s.sub());
         hitIn(x0, y, x1, y + 22, top, s.cy1, () -> {
             walls = true;
@@ -119,7 +119,7 @@ final class SettingsApp extends App {
             D.rr(g, x0 + 4, ry + 4, x0 + 18, ry + 18, 4, colors[i]);
             D.icon(g, icons[i], x0 + 5, ry + 5, 12, 0xFFFFFFFF);
             // en una línea si cabe; si no, en dos (en pantallas de 240 de alto antes se cortaban casi todos: "Notificatio…")
-            D.label(g, f, Component.translatable("celular.settings." + TOGGLES[i]), x0 + 23, ry + 11, x1 - x0 - 50, s.fg(), 1F);
+            D.label(g, f, Component.translatable("celular.settings." + TOGGLES[i]), x0 + 23, ry + 11, x1 - x0 - 52, s.fg(), 0.88F);
             boolean on = value(i);
             int sx = x1 - 26, sy = ry + 6;
             Anim.toggle(g, sx, sy, on, "set:" + TOGGLES[i]);

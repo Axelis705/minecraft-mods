@@ -454,12 +454,12 @@ public final class AutoTest {
             photo("0_3d_" + com.celular.Fundas.CLAVES[q[0]], 1100, () -> {
                 com.celular.Fundas.poner(fake.getMainHandItem(), q[0], q[1], q[2]);
                 fakeUses(PhoneUse.INSTA, 25F);
-                lookFrom(FX - 0.25, FZ - 1.25, FX - 0.12, GROUND + 1.2, FZ);
+                lookFrom(FX - 0.35, FZ - 1.75, FX - 0.2, GROUND + 0.95, FZ - 0.35);
             });
         }
         photo("0_3d_foquitos_atras", 1300, () -> {
             com.celular.Fundas.poner(fake.getMainHandItem(), 6, 0, 0);
-            lookFrom(FX - 0.9, FZ + 0.9, FX - 0.1, GROUND + 1.2, FZ - 0.35);
+            lookFrom(FX + 1.0, FZ - 1.5, FX - 0.15, GROUND + 1.0, FZ - 0.35);
         });
         add("terminar diseño", 1500, () -> {
             //#if MC >= 1.20.2
@@ -469,6 +469,8 @@ public final class AutoTest {
             //#endif
             fake = null;
             ui(false);
+            FundasApp.poner(0, 0, 0);
+            Prefs.lockScreen = true;
             cmd("clear @a");
             cmd("item replace entity @a hotbar.0 with celular:phone");
             cmd("item replace entity @a hotbar.1 with celular:speaker");

@@ -38,17 +38,19 @@ final class PatreonApp extends App {
     void draw(G g, int mx, int my, float pt) {
         Font f = font();
         long now = System.currentTimeMillis();
-        g.fill(s.dx0, s.dy0, s.dx1, s.dy1, 0xFF141414);
+        g.fill(s.dx0, s.dy0, s.dx1, s.dy1, 0xFF161312);
         // portada
         int top = s.dy0;
         int bh = 64;
         g.fillGradient(s.dx0, top, s.dx1, top + bh, 0xFFFF424D, 0xFF8E1C3A);
+        g.scissor(s.dx0, top, s.dx1, top + bh);
         for (int i = 0; i < 6; i++) {
             double a = now / 2400.0 + i;
             int x = s.dx0 + (int) ((Math.sin(a * 0.7 + i * 2.1) * 0.5 + 0.5) * s.dw());
             int y = top + 14 + (int) ((Math.cos(a * 0.9 + i) * 0.5 + 0.5) * (bh - 20));
             D.circle(g, x, y, 6 + i % 3 * 3, 0x18FFFFFF);
         }
+        g.noScissor();
         int cx = (s.dx0 + s.dx1) / 2;
         D.app(g, D.APP_PATREON, cx - 12, top + 16, 24);
         Component title = Component.translatable("celular.patreon.title").withStyle(ChatFormatting.BOLD);
@@ -72,8 +74,7 @@ final class PatreonApp extends App {
         g.scissor(s.dx0, listTop, s.dx1, bottom);
         int y = listTop - scroll.off();
         for (int i = 0; i < names.size(); i++, y += rowH) {
-            D.rr(g, s.dx0 + 6, y, s.dx1 - 6, y + rowH - 4, 6, 0xFF222226);
-            D.rrLine(g, s.dx0 + 6, y, s.dx1 - 6, y + rowH - 4, 6, 0xFF3A2E1A);
+            D.rr(g, s.dx0 + 6, y, s.dx1 - 6, y + rowH - 4, 8, 0xFF262120);
             D.icon(g, D.STAR, s.dx0 + 11, y + 4, 12, 0xFFFFC94A);
             // nombre con un brillo que pasa
             String n = D.cut(f, names.get(i), s.dw() - 40);

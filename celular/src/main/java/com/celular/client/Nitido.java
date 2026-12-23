@@ -47,6 +47,8 @@ final class Nitido {
     private static final Map<Clave, Tx> CACHE = new LinkedHashMap<>(512, 0.75F, true);
     private static final Map<ResourceLocation, BufferedImage> FUENTES = new HashMap<>();
     private static int cuenta;
+    /** Píxeles guardados en total (para no llenar la memoria de video). */
+    private static long pixeles;
     private static long limpiado;
 
     private static Tx buscar(Clave k) {
@@ -72,6 +74,7 @@ final class Nitido {
         t.rl = Tex.upload(Ids.mod("nitido/" + cuenta++), n);
         t.uso = System.currentTimeMillis();
         CACHE.put(k, t);
+        pixeles += (long) w * h;
         limpiar();
         return t;
     }
@@ -79,16 +82,17 @@ final class Nitido {
     /** Borra lo que lleva rato sin usarse (nunca lo de este cuadro: en las versiones nuevas se dibuja un poco después). */
     private static void limpiar() {
         long now = System.currentTimeMillis();
-        if (CACHE.size() < 700 || now - limpiado < 1000) {
+        if (CACHE.size() < 700 && pixeles < 12_000_000 || now - limpiado < 1000) {
             return;
         }
         limpiado = now;
-        for (Iterator<Tx> it = CACHE.values().iterator(); it.hasNext() && CACHE.size() > 450; ) {
+        for (Iterator<Tx> it = CACHE.values().iterator(); it.hasNext() && (CACHE.size() > 450 || pixeles > 8_000_000); ) {
             Tx t = it.next();
             if (now - t.uso < 4000) {
                 break;                       // van de la menos usada a la más usada
             }
             Tex.release(t.rl);
+            pixeles -= (long) t.w * t.h;
             it.remove();
         }
     }
@@ -353,6 +357,31 @@ final class Nitido {
                     }
                 }
             }
+            t = guardar(k, bi);
+        }
+        entrar(g);
+        g.blitTint(t.rl, ax, ay, W, H, 0, 0, W, H, W, H, c);
+        g.pop();
+    }
+
+    /**
+     * Un dibujo cualquiera con orillas lisas (anillos, agujas, la luna). {@code pinta} dibuja en unidades de la interfaz dentro de w × h;
+     * {@code clave} debe cambiar cuando cambie el dibujo.
+     */
+    static void dibujo(G g, String clave, float x, float y, float w, float h, int c, java.util.function.Consumer<Graphics2D> pinta) {
+        medir(g);
+        int W = Math.max(1, Math.round(w * s)), H = Math.max(1, Math.round(h * s)), ax = px(x), ay = py(y);
+        Clave k = new Clave("d:" + clave, W, H, 0, 0, 0);
+        Tx t = buscar(k);
+        if (t == null) {
+            BufferedImage bi = new BufferedImage(W, H, BufferedImage.TYPE_INT_ARGB);
+            Graphics2D d = bi.createGraphics();
+            d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            d.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
+            d.scale(W / (double) w, H / (double) h);
+            d.setColor(java.awt.Color.WHITE);
+            pinta.accept(d);
+            d.dispose();
             t = guardar(k, bi);
         }
         entrar(g);

@@ -53,7 +53,7 @@ final class CompassApp extends App {
 
     @Override
     int bg() {
-        return 0xFF0E0F13;
+        return 0xFF131110;
     }
 
     @Override
@@ -249,7 +249,7 @@ final class CompassApp extends App {
     void draw(G g, int mx, int my, float pt) {
         Font f = font();
         Minecraft mc = Minecraft.getInstance();
-        g.fill(s.dx0, s.dy0, s.dx1, s.dy1, 0xFF0E0F13);
+        g.fill(s.dx0, s.dy0, s.dx1, s.dy1, 0xFF131110);
         if (mc.player == null) {
             return;
         }
@@ -259,34 +259,49 @@ final class CompassApp extends App {
         int r = roseR();
         int cy = s.cy0 + 14 + r;
         // rosa de los vientos (gira al revés de hacia donde miras)
-        D.circle(g, cx, cy, r + 3, 0xFF22252E);
-        D.circle(g, cx, cy, r, 0xFF15171D);
         double rot = Math.toRadians(-yaw + 180);
-        for (int i = 0; i < 72; i++) {
-            double a = rot + i * Math.PI / 36;
-            int len = i % 18 == 0 ? 6 : i % 2 == 0 ? 3 : 2;
-            for (int k = 0; k < len; k++) {
-                int px = cx + (int) Math.round(Math.sin(a) * (r - 2 - k)), py = cy - (int) Math.round(Math.cos(a) * (r - 2 - k));
-                g.fill(px, py, px + 1, py + 1, i % 18 == 0 ? 0xFFFFFFFF : 0xFF9A948C);
+        int gr = Math.floorMod(Math.round(-yaw + 180), 360);
+        D.circle(g, cx, cy, r + 3, 0xFF262320);
+        D.circle(g, cx, cy, r + 1.8F, 0xFF171514);
+        Nitido.dibujo(g, "rosa:" + gr, cx - r, cy - r, 2 * r, 2 * r, 0xFFFFFFFF, d -> {
+            d.translate(r, r);
+            d.rotate(Math.toRadians(gr));
+            for (int i = 0; i < 72; i++) {
+                boolean mayor = i % 18 == 0;
+                d.setStroke(new java.awt.BasicStroke(mayor ? 1.3F : 0.55F, java.awt.BasicStroke.CAP_ROUND, java.awt.BasicStroke.JOIN_ROUND));
+                d.setColor(new java.awt.Color(i == 0 ? 0xFF453A : mayor ? 0xFFFFFF : i % 6 == 0 ? 0xC9C2B9 : 0x7D766E));
+                d.draw(new java.awt.geom.Line2D.Float(0, -r + 1.5F, 0, -r + (mayor ? 7 : i % 6 == 0 ? 5.5F : 4)));
+                d.rotate(Math.PI / 36);
             }
-        }
+        });
         String[] card = Component.translatable("celular.compass.card").getString().split(",");
         for (int i = 0; i < Math.min(4, card.length); i++) {
             double a = rot + i * Math.PI / 2;
-            int px = cx + (int) Math.round(Math.sin(a) * (r - 13)), py = cy - (int) Math.round(Math.cos(a) * (r - 13));
-            g.drawString(f, card[i], px - f.width(card[i]) / 2, py - 4, i == 0 ? 0xFFFF453A : 0xFFFFFFFF, false);
+            D.fit(g, f, card[i], cx + (float) Math.sin(a) * (r - 13), cy - (float) Math.cos(a) * (r - 13) - 3.2F, 0.92F, 0.6F, 24, i == 0 ? 0xFFFF453A : 0xFFFFFFFF, false, true);
         }
         // flecha hacia el lugar elegido (o la aguja del norte)
         double aim = target != null ? Math.toRadians(bearing(target)) : rot;
         int col = target != null ? 0xFF30D158 : 0xFFFF453A;
-        for (int k = 0; k < r - 18; k++) {
-            int w = Math.max(0, (r - 18 - k) / 6);
-            int px = cx + (int) Math.round(Math.sin(aim) * k), py = cy - (int) Math.round(Math.cos(aim) * k);
-            g.fill(px - w, py - w, px + w + 1, py + w + 1, col);
-        }
-        D.circle(g, cx, cy, 3, 0xFFFFFFFF);
+        // aguja: la mitad de color apunta al destino y la otra es gris
+        int ag = Math.floorMod((int) Math.round(Math.toDegrees(aim)), 360);
+        float largo = r - 20;
+        Nitido.dibujo(g, "aguja:" + ag + ":" + col, cx - r, cy - r, 2 * r, 2 * r, 0xFFFFFFFF, d -> {
+            d.translate(r, r);
+            d.rotate(Math.toRadians(ag));
+            for (int m = 0; m < 2; m++) {
+                java.awt.geom.Path2D.Float p = new java.awt.geom.Path2D.Float();
+                p.moveTo(0, m == 0 ? -largo : largo);
+                p.lineTo(3.4F, 0);
+                p.lineTo(-3.4F, 0);
+                p.closePath();
+                d.setColor(new java.awt.Color(m == 0 ? col : 0xFFB9B1A8));
+                d.fill(p);
+            }
+        });
+        D.circle(g, cx, cy, 2.6F, 0xFFFFFFFF);
+        D.circle(g, cx, cy, 1.1F, 0xFF171514);
         // rayita de "al frente"
-        g.fill(cx - 1, cy - r - 6, cx + 1, cy - r - 1, 0xFFFFFFFF);
+        D.rr(g, cx - 0.9F, cy - r - 7, cx + 0.9F, cy - r - 1, 0.9F, 0xFFFFFFFF);
         int y = cy + r + 8;
         // hacia dónde miras y coordenadas
         String head = dir8(yaw) + "  " + Math.floorMod(Math.round(yaw + 180), 360) + "°";
@@ -338,11 +353,7 @@ final class CompassApp extends App {
             if (here) {
                 // flechita hacia el lugar
                 double a = Math.toRadians(bearing(p));
-                int ax = x1 - 22, ay = ry + 9;
-                for (int k = -4; k <= 4; k++) {
-                    int px = ax + (int) Math.round(Math.sin(a) * k), py = ay - (int) Math.round(Math.cos(a) * k);
-                    g.fill(px, py, px + 1 + (k > 2 ? 1 : 0), py + 1 + (k > 2 ? 1 : 0), sel ? 0xFF30D158 : 0xFFFFFFFF);
-                }
+                D.arrow(g, x1 - 21, ry + 9, 5, a, sel ? 0xFF30D158 : 0xFFFFFFFF, 0);
             }
             boolean conf = confirmDelete == p;
             D.icon(g, D.TRASH, x1 - 12, ry + 4, 10, conf ? 0xFFFF453A : 0xFF6E6E73);

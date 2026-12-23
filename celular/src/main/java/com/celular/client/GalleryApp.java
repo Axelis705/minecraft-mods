@@ -33,6 +33,11 @@ final class GalleryApp extends App {
     }
 
     @Override
+    boolean lightStatus() {
+        return open == null && !Prefs.dark;
+    }
+
+    @Override
     void leave() {
         picking = false;
     }

@@ -98,7 +98,7 @@ final class SleepApp extends App {
         for (int k = 0; k < 24; k++) {
             int x = s.dx0 + (int) ((Math.sin(k * 12.9898) * 0.5 + 0.5) * s.dw());
             int y = s.dy0 + 12 + (int) ((Math.sin(k * 78.233) * 0.5 + 0.5) * 70);
-            g.fill(x, y, x + 1, y + 1, D.alpha(0xFFFFFFFF, (float) (0.3 + 0.7 * Math.abs(Math.sin(now / 1100.0 + k)))));
+            D.circle(g, x, y, 0.45F + k % 3 * 0.15F, D.alpha(0xFFFFFFFF, (float) (0.3 + 0.7 * Math.abs(Math.sin(now / 1100.0 + k)))));
         }
         if (now - askedAt > 5000) {
             ask();
@@ -122,11 +122,11 @@ final class SleepApp extends App {
         int ry = y + r + 2;
         ring(g, cx, ry, r, k, col);
         String big = minutes(awake);
-        float sc = Math.min(1.1F, (r * 1.6F) / font().width(big));
+        float sc = Math.min(1.1F, (r * 1.45F) / font().width(big));
         text(g, big, cx - font().width(big) * sc / 2F, ry - 7 * sc, 0xFFFFFFFF, sc);
         String nights = String.format(Locale.ROOT, "%.1f", awake / 24000F);
         String nl = tr("celular.sleep.nights", nights);
-        text(g, nl, cx - font().width(nl) * 0.5F / 2F, ry + 4, 0xC0FFFFFF, 0.5F);
+        text(g, nl, cx - font().width(nl) * 0.42F / 2F, ry + 4, 0xC0FFFFFF, 0.42F);
         y = ry + r + 6;
         text(g, tr("celular.sleep.awake"), cx - font().width(tr("celular.sleep.awake")) * 0.6F / 2F, y, 0xC0FFFFFF, 0.6F);
         y += 9;
@@ -189,21 +189,9 @@ final class SleepApp extends App {
 
     /** Anillo con la parte llena en el sentido del reloj desde arriba. */
     private static void ring(G g, int cx, int cy, int r, float k, int col) {
-        int in = r - Math.max(4, r / 5);
-        for (int yy = -r; yy <= r; yy++) {
-            for (int xx = -r; xx <= r; xx++) {
-                int d2 = xx * xx + yy * yy;
-                if (d2 > r * r || d2 < in * in) {
-                    continue;
-                }
-                double a = Math.atan2(xx, -yy);
-                if (a < 0) {
-                    a += 2 * Math.PI;
-                }
-                boolean on = a / (2 * Math.PI) <= k;
-                g.fill(cx + xx, cy + yy, cx + xx + 1, cy + yy + 1, on ? col : 0x30FFFFFF);
-            }
-        }
+        float t = Math.max(3.4F, r / 7F);
+        D.arc(g, cx, cy, r, t, 1F, 0x2CFFFFFF);
+        D.arc(g, cx, cy, r, t, Math.max(0.012F, k), col);
     }
 
     /** El clima de ahora y lo que viene, con cuánto falta. */

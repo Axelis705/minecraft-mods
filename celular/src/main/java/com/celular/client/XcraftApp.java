@@ -388,7 +388,7 @@ final class XcraftApp extends App {
             });
         }
         y += 15;
-        g.fill(x0, y - 1, x1, y, LINE);
+        D.hair(g, x0, y - 1, x1, LINE);
         int top = y, bottom = s.cy1;
         if (feed == null || feed.get("tab").getAsInt() != tab || !Tiendas.str(feed, "tag").equals(tag)) {
             spinner(g, (x0 + x1) / 2, (top + bottom) / 2, BLUE);
@@ -442,7 +442,7 @@ final class XcraftApp extends App {
             hitIn(x0, ry - 1, x1, ry + 12, top, bottom, () -> go(FEED, name));
             ry += 13;
         }
-        g.fill(s.dx0, y + h + 8, s.dx1, y + h + 9, LINE);
+        D.hair(g, s.dx0, y + h + 8, s.dx1, LINE);
         return y + h + 9;
     }
 
@@ -580,7 +580,7 @@ final class XcraftApp extends App {
                 text(g, c, bx - 2 - font().width(c) * 0.45F, yy + 1.5F, PINK, 0.45F);
             }
         }
-        g.fill(x0, y + h - 1, x1, y + h, LINE);
+        D.hair(g, x0, y + h - 1, x1, LINE);
         // tocar el post abre el hilo (debajo de los botones)
         if (!big) {
             hits.add(0, new Hit(x0, Math.max(y, top), x1, Math.min(y + h - 1, bottom), () -> go(THREAD, id)));
@@ -663,7 +663,7 @@ final class XcraftApp extends App {
         String pc = tr("celular.xcraft.posts_n", Tiendas.num(info, "posts", 0));
         text(g, pc, x0 + 6, y, GREY, 0.45F);
         y += 8;
-        g.fill(x0, y, x1, y + 1, LINE);
+        D.hair(g, x0, y, x1, LINE);
         y += 1;
         JsonArray posts = profile.getAsJsonArray("posts");
         for (JsonElement e : posts) {
@@ -696,7 +696,7 @@ final class XcraftApp extends App {
         hit(x0, y, x0 + 18, y + 15, this::back);
         text(g, tr("celular.xcraft.post"), x0 + 20, y + 4, FG, 0.7F);
         y += 15;
-        g.fill(x0, y - 1, x1, y, LINE);
+        D.hair(g, x0, y - 1, x1, LINE);
         int top = y, bottom = s.cy1 - 16;
         if (thread == null || Tiendas.lng(Tiendas.obj(thread, "post"), "id") != threadId) {
             spinner(g, (x0 + x1) / 2, (top + bottom) / 2, BLUE);
@@ -716,7 +716,7 @@ final class XcraftApp extends App {
         scroll.update(yy + scroll.off() - top + 6, bottom - top);
         // abajo: "Postea tu respuesta"
         int by = s.cy1 - 15;
-        g.fill(x0, by - 1, x1, by, LINE);
+        D.hair(g, x0, by - 1, x1, LINE);
         D.rr(g, x0 + 4, by + 2, x1 - 4, by + 13, 5, CARD);
         text(g, D.cut(font(), tr("celular.xcraft.reply_hint"), (int) ((s.dw() - 16) / 0.5F)), x0 + 9, by + 5, GREY, 0.5F);
         String n = Tiendas.str(main, "n");
@@ -762,7 +762,7 @@ final class XcraftApp extends App {
         }
         int h = wrapped(g, shown, tx, y + 2, tw, FG, 0.62F);
         y += Math.max(14, h + 6);
-        g.fill(x0 + 5, y, x1 - 5, y + 1, LINE);
+        D.hair(g, x0 + 5, y, x1 - 5, LINE);
         y += 4;
         // cuántas letras quedan, en un circulito que se va llenando
         int max = com.celular.xcraft.Xcraft.MAX_LEN, left = max - t.length();

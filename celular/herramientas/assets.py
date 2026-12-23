@@ -858,8 +858,8 @@ def app_grid(s, y0, rows, cols=4, size=5, gapx=7, gapy=8, x0=3.5, seed=1):
 
 def scr_lock():
     s = Scr("#000000")
-    s.grad("#5b2a86", "#1d4e89", 0, 34)
-    s.grad("#1d4e89", "#f72585", 34, 64)
+    s.grad("#ff9d7a", "#f2869a", 0, 34)          # los mismos tonos del fondo cálido
+    s.grad("#f2869a", "#8a88e6", 34, 64)
     s.circ(26, 46, 14, (255, 255, 255, 30))
     s.circ(5, 14, 9, (255, 214, 10, 40))
     s.status()
@@ -881,7 +881,8 @@ def scr_lock():
 
 def scr_home():
     s = Scr("#000000")
-    s.grad("#3a7bd5", "#6a4fd8")
+    s.grad("#ff9d7a", "#f2869a", 0, 36)
+    s.grad("#f2869a", "#8a88e6", 36, 64)
     s.status()
     # widget de la canción
     s.rect(3, 6, 29, 16, (0, 0, 0, 70), 2.5)
