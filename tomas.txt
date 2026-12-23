@@ -1,0 +1,5 @@
+T-02A 480 cuadros a 60 fps 45M
+T-05A 360 cuadros a 60 fps 40M
+T-10A 420 cuadros a 60 fps 50M
+T-13A 360 cuadros a 60 fps 33M
+T-14A 480 cuadros a 60 fps 16M
