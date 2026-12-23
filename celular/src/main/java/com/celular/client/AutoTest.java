@@ -470,6 +470,12 @@ public final class AutoTest {
             //#endif
             fake = null;
             ui(false);
+            // fuera los animales de la escena (si el gólem muere con la lluvia, el Forge de desarrollo de 1.21 se cierra)
+            onServer(sp -> {
+                for (var e : sp.level().getEntities(sp, new net.minecraft.world.phys.AABB(30, -64, -20, 70, -40, 20))) {
+                    e.discard();
+                }
+            });
             FundasApp.poner(0, 0, 0);
             Prefs.lockScreen = true;
             cmd("clear @a");
