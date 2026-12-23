@@ -1,0 +1,10 @@
+T-16A 360 cuadros a 60 fps 10M
+T-16B 360 cuadros a 60 fps 13M
+T-17A 420 cuadros a 60 fps 16M
+T-17B 420 cuadros a 60 fps 21M
+T-18A 300 cuadros a 60 fps 8.1M
+T-18B 300 cuadros a 60 fps 11M
+T-19A 300 cuadros a 60 fps 7.2M
+T-19B 300 cuadros a 60 fps 12M
+T-20A 300 cuadros a 60 fps 1.8M
+T-20B 300 cuadros a 60 fps 1.9M

@@ -1,0 +1,5 @@
+29	minecraft:sounds/mob/fox/idle2.ogg	1.000	0.975	0.50	-60.00	2.38	false	LINEAR	0.51	-58.70	3.90	179.6	16.0	neutral
+158	minecraft:sounds/step/snow3.ogg	0.150	1.000	-0.38	-60.00	1.13	false	LINEAR	0.50	-58.70	3.90	-179.9	16.0	neutral
+176	minecraft:sounds/step/snow1.ogg	0.150	1.000	-1.50	-60.00	2.50	false	LINEAR	0.60	-58.70	3.79	-178.9	16.0	neutral
+176	minecraft:sounds/step/snow1.ogg	0.150	1.000	1.13	-60.00	1.88	false	LINEAR	0.60	-58.70	3.79	-178.9	16.0	neutral
+233	minecraft:sounds/step/snow4.ogg	0.150	1.000	-1.00	-60.00	2.13	false	LINEAR	0.74	-58.69	3.63	-179.7	16.0	neutral

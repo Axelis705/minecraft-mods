@@ -1,0 +1,1 @@
+84	minecraft:sounds/random/bow.ogg	0.500	0.380	0.50	-60.00	0.50	false	LINEAR	0.50	-58.45	5.50	-180.0	16.0	neutral
