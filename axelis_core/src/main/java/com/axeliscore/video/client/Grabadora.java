@@ -153,6 +153,9 @@ public final class Grabadora {
         }
     }
 
+    /** Zoom e inclinación en vivo (los cambia la cámara de la toma en cada cuadro): grados de visión (0 = el de la toma) y ladeo en grados. */
+    public static float fovVivo, ladeoVivo;
+
     private static Toma toma;
     private static boolean grabando;
     private static int cuadro, total, espera;
@@ -236,8 +239,12 @@ public final class Grabadora {
             }
         });
         MinecraftForge.EVENT_BUS.addListener((ViewportEvent.ComputeFov e) -> {
-            if (grabando && toma != null && toma.fov > 0 && e.usedConfiguredFov()) {
-                e.setFOV(toma.fov);
+            if (grabando && toma != null && e.usedConfiguredFov()) {
+                if (fovVivo > 0) {
+                    e.setFOV(fovVivo);
+                } else if (toma.fov > 0) {
+                    e.setFOV(toma.fov);
+                }
             }
         });
         MinecraftForge.EVENT_BUS.addListener(Grabadora::sonido);
@@ -433,7 +440,14 @@ public final class Grabadora {
         Vec3 d = vista.mira().subtract(vista.ojo());
         e.setYaw((float) Math.toDegrees(Math.atan2(-d.x, d.z)));
         e.setPitch((float) Math.toDegrees(-Math.atan2(d.y, Math.hypot(d.x, d.z))));
-        e.setRoll(0F);
+        e.setRoll(ladeoVivo);
+        // Forge cambia los ángulos pero no el giro guardado de la cámara, y las partículas y las bolas de nieve se dibujan con ese giro: sin
+        // esto veían hacia donde ve el jugador (de canto o de espaldas: no se veían)
+        var cm = e.getCamera();
+        cm.rotation().rotationYXZ((float) Math.toRadians(-e.getYaw()), (float) Math.toRadians(e.getPitch()), 0F);
+        cm.getLookVector().set(0F, 0F, 1F).rotate(cm.rotation());
+        cm.getUpVector().set(0F, 1F, 0F).rotate(cm.rotation());
+        cm.getLeftVector().set(1F, 0F, 0F).rotate(cm.rotation());
         try {
             if (ponerPos == null) {
                 // Camera.setPosition(Vec3) es protegido (y en el juego de verdad no se llama así): el único método void con un Vec3

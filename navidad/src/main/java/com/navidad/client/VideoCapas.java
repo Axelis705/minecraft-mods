@@ -53,11 +53,11 @@ final class VideoCapas {
     }
 
     static final ResourceLocation ZORROS = cape("zorros"), ALLAYS = cape("allays"), ESCARCHA = cape("escarcha"), CAMPEONES = cape("campeones");
-    private static final Supplier<Entity> YO = Protagonista::entidadJugador;
-    private static final Map<String, Actor> ACTORES = new HashMap<>();
-    private static final double Y = -60;
+    static final Supplier<Entity> YO = Protagonista::entidadJugador;
+    static final Map<String, Actor> ACTORES = new HashMap<>();
+    static final double Y = -60;
 
-    private static ResourceLocation cape(String n) {
+    static ResourceLocation cape(String n) {
         return new ResourceLocation(Navidad.MODID, "textures/capas/" + n + ".png");
     }
 
@@ -76,13 +76,13 @@ final class VideoCapas {
 
     // ================================================================== ayudantes
 
-    private static Toma toma(String nombre, float seg, Grabadora.Camara cam, boolean conJugador) {
+    static Toma toma(String nombre, float seg, Grabadora.Camara cam, boolean conJugador) {
         Toma t = new Toma(nombre, seg, cam).sinDestellos().sinAvisos().fov(62F);
         return conJugador ? t.conJugador() : t;
     }
 
     /** Graba la toma en sus dos intentos (A y B), cada uno con su preparación. */
-    private static void ab(ClientTest.Script t, String numero, IntConsumer preparar, long esperar, Function<Integer, Toma> toma) {
+    static void ab(ClientTest.Script t, String numero, IntConsumer preparar, long esperar, Function<Integer, Toma> toma) {
         for (int i = 0; i < 2; i++) {
             final int k = i;
             String n = numero + (k == 0 ? "A" : "B");
@@ -103,7 +103,7 @@ final class VideoCapas {
     }
 
     /** Un jugador de Minecraft (actor) con su skin (null = la de Minecraft) y su capa. */
-    private static Actor actor(String nombre, String piel, Vec3 donde, float mirando, ResourceLocation capa) {
+    static Actor actor(String nombre, String piel, Vec3 donde, float mirando, ResourceLocation capa) {
         Actor a = ACTORES.get(nombre);
         if (a == null || a.entidad() == null) {
             a = Actor.crear(nombre, piel, donde, mirando);
@@ -112,20 +112,20 @@ final class VideoCapas {
         return a.cortar().pararGesto().ponerEn(donde, mirando).mirarAdelante().sostener(ItemStack.EMPTY).agacharse(false).capa(capa);
     }
 
-    private static void sinActores() {
+    static void sinActores() {
         Actor.quitarTodos();
         ACTORES.clear();
     }
 
     /** P1 (el jugador) en un lugar, viendo hacia {@code mirando}, con su capa (o sin capa). */
-    private static Protagonista p1(ClientTest.Script t, Vec3 donde, float mirando, ResourceLocation capa) {
+    static Protagonista p1(ClientTest.Script t, Vec3 donde, float mirando, ResourceLocation capa) {
         t.cmd(String.format(Locale.ROOT, "tp @a %.2f %.2f %.2f %.1f 0", donde.x, donde.y, donde.z, mirando));
         t.cmd("item replace entity @a weapon.mainhand with minecraft:air");
         capaJugador(capa);
         return Protagonista.get().cortar().pararGesto().ponerEn(donde, mirando).mirarAdelante().agacharse(false);
     }
 
-    private static Field mapaTexturas;
+    static Field mapaTexturas;
 
     /** La capa del jugador propio: se mete en sus texturas (las de la lista de jugadores), como su skin. */
     static void capaJugador(ResourceLocation capa) {
@@ -156,12 +156,12 @@ final class VideoCapas {
         }
     }
 
-    private static ItemStack bola() {
+    static ItemStack bola() {
         return new ItemStack(Items.SNOWBALL);
     }
 
     /** Un actor lanza una bola de nieve hacia {@code a} (con su arco: la bola cae con la distancia). */
-    private static void lanzar(Actor quien, Vec3 a) {
+    static void lanzar(Actor quien, Vec3 a) {
         Entity e = quien.entidad();
         if (e == null) {
             return;
@@ -188,7 +188,7 @@ final class VideoCapas {
     }
 
     /** Que un actor lance varias bolas: de {@code desde} segundo en adelante, una cada {@code cada} s, a los blancos que toquen. */
-    private static Toma rafaga(Toma tm, String quien, float desde, float hasta, float cada, Vec3... blancos) {
+    static Toma rafaga(Toma tm, String quien, float desde, float hasta, float cada, Vec3... blancos) {
         int i = 0;
         for (float s = desde; s < hasta; s += cada, i++) {
             Vec3 b = blancos[i % blancos.length];
@@ -202,14 +202,14 @@ final class VideoCapas {
         return tm;
     }
 
-    private static String uuidNbt() {
+    static String uuidNbt() {
         UUID u = Minecraft.getInstance().player.getUUID();
         int[] a = UUIDUtil.uuidToIntArray(u);
         return "[I;" + a[0] + "," + a[1] + "," + a[2] + "," + a[3] + "]";
     }
 
     /** Un zorro de nieve que confía en el jugador (no huye). {@code quieto}: sin IA (sentado o parado). */
-    private static void zorro(ClientTest.Script t, Vec3 p, float giro, boolean quieto, boolean sentado) {
+    static void zorro(ClientTest.Script t, Vec3 p, float giro, boolean quieto, boolean sentado) {
         t.cmd(String.format(Locale.ROOT, "summon minecraft:fox %.2f %.2f %.2f {Type:\"snow\",Tags:[\"capas\"],PersistenceRequired:1b,"
                         + "Rotation:[%.1ff,0f],Trusted:[%s]%s%s}", p.x, p.y, p.z, giro, uuidNbt(), quieto ? ",NoAI:1b" : "",
                 sentado ? ",Sitting:1b" : ""));
@@ -230,9 +230,11 @@ final class VideoCapas {
     /** Figuras que flotan (al recogerlas: chispas y el sonido de experiencia) y su última posición. */
     static final Map<UUID, Vec3> FIGURAS = new ConcurrentHashMap<>();
     static final List<UUID> CRISTALES = new CopyOnWriteArrayList<>();
-    private static long ticks;
+    static long ticks;
     /** Nieve que cae (copos alrededor del jugador) con el cielo despejado del atardecer. */
     static volatile boolean nevar;
+    /** Alrededor de qué dan vueltas los allays (null = el jugador). */
+    static volatile Vec3 centroVueltas;
 
     static void tickServidor(TickEvent.ServerTickEvent e) {
         if (e.phase != TickEvent.Phase.END || (!nevar && COHETES.isEmpty() && VUELTAS.isEmpty() && SIGUEN.isEmpty() && FIGURAS.isEmpty() && CRISTALES.isEmpty())) {
@@ -259,8 +261,9 @@ final class VideoCapas {
                 continue;
             }
             double a = v.fase() + tt * v.vel() * Math.PI * 2;
-            double x = p.getX() + Math.cos(a) * v.radio(), z = p.getZ() + Math.sin(a) * v.radio();
-            double y = p.getY() + v.alto() + Math.sin(tt * 2.3 + v.fase()) * 0.25;
+            Vec3 cv = centroVueltas != null ? centroVueltas : p.position();
+            double x = cv.x + Math.cos(a) * v.radio(), z = cv.z + Math.sin(a) * v.radio();
+            double y = cv.y + v.alto() + Math.sin(tt * 2.3 + v.fase()) * 0.25;
             double sg = v.vel() > 0 ? 1 : -1, dx = -Math.sin(a) * sg, dz = Math.cos(a) * sg;
             float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
             en.moveTo(x, y, z, yaw, 0);
@@ -319,7 +322,7 @@ final class VideoCapas {
         COHETES.add(new Cohete(x, Y, z, alto, ticks + Math.round(enSeg * 20), color));
     }
 
-    private static void cohetes(ServerLevel l) {
+    static void cohetes(ServerLevel l) {
         for (Cohete c : COHETES) {
             long t = ticks - c.sale();
             if (t < 0) {
@@ -358,7 +361,7 @@ final class VideoCapas {
     }
 
     /** Quita lo que se movía solo (allays, zorros que siguen, figuras). */
-    private static void limpiarServidor() {
+    static void limpiarServidor() {
         VUELTAS.clear();
         SIGUEN.clear();
         COHETES.clear();
@@ -367,7 +370,7 @@ final class VideoCapas {
     }
 
     /** Busca las entidades con esa etiqueta (en el servidor) y las mete a la lista que toque. */
-    private static void etiquetadas(String tag, java.util.function.BiConsumer<Integer, Entity> c) {
+    static void etiquetadas(String tag, java.util.function.BiConsumer<Integer, Entity> c) {
         Prueba.sv(sp -> {
             List<Entity> l = new java.util.ArrayList<>();
             for (Entity en : sp.serverLevel().getAllEntities()) {
@@ -382,7 +385,7 @@ final class VideoCapas {
         });
     }
 
-    private static void limpiarMobs(ClientTest.Script t) {
+    static void limpiarMobs(ClientTest.Script t) {
         t.cmd("time set 12400");
         t.cmd("tp @e[type=minecraft:slime] 3000 -60 3000");
         t.cmd("kill @e[type=!minecraft:player]");
@@ -463,7 +466,7 @@ final class VideoCapas {
     }
 
     /** Muros de nieve de la guerra (dos líneas frente a frente, con huecos). */
-    private static void muros(ClientTest.Script t, boolean si) {
+    static void muros(ClientTest.Script t, boolean si) {
         String b = si ? "minecraft:snow_block" : "minecraft:air";
         for (int z : new int[]{-4, 4}) {
             t.cmd("fill -6 -60 " + z + " -3 -60 " + z + " " + b);
@@ -904,7 +907,7 @@ final class VideoCapas {
         });
     }
 
-    private static void lanzarActor(String quien, Vec3 a) {
+    static void lanzarActor(String quien, Vec3 a) {
         Actor ac = ACTORES.get(quien);
         if (ac != null) {
             ac.mirar(a.add(0, 3, 0)).esperar(0.3F).golpear().hacer(() -> lanzar(ac, a));

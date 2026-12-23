@@ -126,5 +126,6 @@ public final class ModClient {
         VideoGloton.registrar();
         VideoComelona.registrar();
         VideoCapas.registrar();
+        VideoCapasDos.registrar();
     }
 }
