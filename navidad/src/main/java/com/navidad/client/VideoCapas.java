@@ -120,6 +120,7 @@ final class VideoCapas {
     /** P1 (el jugador) en un lugar, viendo hacia {@code mirando}, con su capa (o sin capa). */
     private static Protagonista p1(ClientTest.Script t, Vec3 donde, float mirando, ResourceLocation capa) {
         t.cmd(String.format(Locale.ROOT, "tp @a %.2f %.2f %.2f %.1f 0", donde.x, donde.y, donde.z, mirando));
+        t.cmd("item replace entity @a weapon.mainhand with minecraft:air");
         capaJugador(capa);
         return Protagonista.get().cortar().pararGesto().ponerEn(donde, mirando).mirarAdelante().agacharse(false);
     }
@@ -230,9 +231,11 @@ final class VideoCapas {
     static final Map<UUID, Vec3> FIGURAS = new ConcurrentHashMap<>();
     static final List<UUID> CRISTALES = new CopyOnWriteArrayList<>();
     private static long ticks;
+    /** Nieve que cae (copos alrededor del jugador) con el cielo despejado del atardecer. */
+    static volatile boolean nevar;
 
     static void tickServidor(TickEvent.ServerTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || (VUELTAS.isEmpty() && SIGUEN.isEmpty() && FIGURAS.isEmpty() && CRISTALES.isEmpty())) {
+        if (e.phase != TickEvent.Phase.END || (!nevar && VUELTAS.isEmpty() && SIGUEN.isEmpty() && FIGURAS.isEmpty() && CRISTALES.isEmpty())) {
             return;
         }
         var srv = net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer();
@@ -243,6 +246,12 @@ final class VideoCapas {
         ServerLevel l = p.serverLevel();
         ticks++;
         double tt = ticks / 20.0;
+        if (nevar) {
+            for (int i = 0; i < 10; i++) {
+                double x = p.getX() + (l.random.nextDouble() - 0.5) * 34, z = p.getZ() + (l.random.nextDouble() - 0.5) * 34;
+                l.sendParticles(ParticleTypes.SNOWFLAKE, x, p.getY() + 3 + l.random.nextDouble() * 9, z, 1, 0, 0, 0, 0);
+            }
+        }
         for (Vuelta v : VUELTAS) {
             Entity en = l.getEntity(v.id());
             if (en == null) {
@@ -325,6 +334,7 @@ final class VideoCapas {
 
     private static void limpiarMobs(ClientTest.Script t) {
         t.cmd("kill @e[type=!minecraft:player]");
+        muros(t, false);
     }
 
     // ================================================================== el lugar: una aldea nevada al atardecer
@@ -347,10 +357,11 @@ final class VideoCapas {
             t.cmd("gamerule randomTickSpeed 0");
             t.cmd("gamerule doFireTick false");
             t.cmd("gamerule mobGriefing false");
-            t.cmd("time set 11400");
-            t.cmd("weather rain 999999");
+            t.cmd("time set 11800");
+            t.cmd("weather clear 999999");
             t.cmd("kill @e[type=!player]");
             t.cmd("tp @a 0.5 -60 0.5 180 0");
+            nevar = true;
         });
         t.add("hud", 6000, () -> t.hud(false));
         // casas de madera alrededor de la plaza (4 filas de 3), con las puertas hacia adentro
@@ -399,9 +410,11 @@ final class VideoCapas {
     private static void muros(ClientTest.Script t, boolean si) {
         String b = si ? "minecraft:snow_block" : "minecraft:air";
         for (int z : new int[]{-4, 4}) {
-            t.cmd("fill -6 -60 " + z + " -3 -59 " + z + " " + b);
+            t.cmd("fill -6 -60 " + z + " -3 -60 " + z + " " + b);
             t.cmd("fill -1 -60 " + z + " 1 -60 " + z + " " + b);
-            t.cmd("fill 3 -60 " + z + " 6 -59 " + z + " " + b);
+            t.cmd("fill 3 -60 " + z + " 6 -60 " + z + " " + b);
+            t.cmd("fill -6 -59 " + z + " -6 -59 " + z + " " + b);
+            t.cmd("fill 6 -59 " + z + " 6 -59 " + z + " " + b);
         }
     }
 
@@ -428,7 +441,6 @@ final class VideoCapas {
             sinActores();
             muros(t, true);
             p1(t, s(0.5, 7.0), 180F, ZORROS);
-            Protagonista.get().sostener(bola());
             t.cmd("item replace entity @p weapon.mainhand with minecraft:snowball 16");
             double[] xs = {-4.5, -2.0, 2.5, 5.0};
             for (int i = 0; i < 4; i++) {
@@ -437,7 +449,7 @@ final class VideoCapas {
             }
         }, 2500, k -> {
             Toma tm = toma("T-02" + (k == 0 ? "A" : "B"), 8F,
-                    k == 0 ? Grabadora.mover(v(2.6, -58.2, 11.2), v(1.2, -58.4, 9.6), v(0.0, -58.8, -6.0), v(0.0, -58.9, -6.0), 8F)
+                    k == 0 ? Grabadora.mover(v(2.4, -56.9, 11.6), v(1.2, -57.2, 10.0), v(0.0, -59.0, -6.0), v(0.0, -59.1, -6.0), 8F)
                             : Grabadora.mover(v(11.5, -55.6, 3.0), v(11.0, -55.9, -3.0), v(0, -59.3, 1.0), v(0, -59.3, -1.0), 8F), true);
             Vec3[] arriba = {s(-4, -6), s(-1.5, -6.5), s(2, -6), s(5, -6.4)}, abajo = {s(-4, 6), s(-2, 6.5), s(0.5, 7), s(3, 6.2), s(5, 6)};
             for (int i = 0; i < 4; i++) {
@@ -455,7 +467,6 @@ final class VideoCapas {
         ab(t, "T-03", q -> {
             limpiarMobs(t);
             sinActores();
-            muros(t, false);
             p1(t, s(0.5, -12.0), 0F, ZORROS);
             ResourceLocation[] cs = {ALLAYS, ESCARCHA, ZORROS, ALLAYS, CAMPEONES, ESCARCHA};
             double[][] pos = {{-2.2, -13.0}, {2.6, -12.6}, {-4.4, -15.0}, {4.4, -15.4}, {-0.9, -16.2}, {1.8, -17.0}};
@@ -540,7 +551,7 @@ final class VideoCapas {
         }, 2500, k -> toma("T-07" + (k == 0 ? "A" : "B"), 5F,
                 k == 0 ? Grabadora.mover(v(0.5, -59.0, 5.0), v(0.5, -59.0, 3.4), v(0.5, -58.6, -3.0), v(0.5, -58.5, -3.0), 5F)
                         : Grabadora.mover(v(-3.5, -58.0, 4.0), v(4.0, -58.2, 4.2), v(0.0, -58.7, -3.0), v(1.0, -58.7, -3.0), 5F), false)
-                .en(4.9F, () -> t.cmd("time set 11400")));
+                .en(4.9F, () -> t.cmd("time set 11800")));
 
         // T-08 · "ya no lo puedes cambiar": P1 cruza la puerta de un muro de hielo y la puerta se cierra detrás de él
         ab(t, "T-08", q -> {
@@ -671,7 +682,7 @@ final class VideoCapas {
             limpiarMobs(t);
             sinActores();
             t.cmd("time set 13300");
-            t.cmd("weather clear 999999");
+            nevar = false;
             p1(t, s(0.5, 0.5), 0F, CAMPEONES);
             actor("G0", "Odette", s(-1.2, 0.0), 0F, CAMPEONES);
             actor("G1", "Rafa", s(2.2, 0.0), 0F, CAMPEONES);
@@ -682,8 +693,8 @@ final class VideoCapas {
             etiquetadas("capas", (i, en) -> SIGUEN.add(new Sigue(en.getUUID(), en.position(), true, 0.6)));
         }, 2500, k -> {
             Toma tm = toma("T-14" + (k == 0 ? "A" : "B"), 8F,
-                    k == 0 ? Grabadora.mover(v(0.5, -58.4, 7.0), v(0.5, -58.6, 5.6), v(0.5, -57.0, -2.0), v(0.5, -56.6, -2.0), 8F)
-                            : Grabadora.mover(v(4.5, -59.4, 6.0), v(2.5, -59.2, 6.4), v(0.0, -57.0, -2.0), v(0.5, -56.5, -2.0), 8F), true);
+                    k == 0 ? Grabadora.mover(v(0.5, -58.6, 7.4), v(0.5, -58.8, 6.0), v(0.5, -56.2, -3.0), v(0.5, -55.8, -3.0), 8F)
+                            : Grabadora.mover(v(4.5, -59.4, 6.6), v(2.5, -59.2, 6.8), v(0.0, -56.4, -3.0), v(0.5, -55.8, -3.0), 8F), true);
             tm.en(0.3F, () -> {
                 Protagonista.get().mirarCamara().saltar(2).gesto(Gestos.FESTEJAR);
                 ACTORES.get("G0").mirarCamara().gesto(Gestos.APLAUDIR);
@@ -693,9 +704,9 @@ final class VideoCapas {
                 double x = -7 + (i * 5.3) % 15;
                 int[] col = {16766720, 16777215, 6719955, 16733525, 11141290};
                 int c1 = col[i % 5], c2 = col[(i + 2) % 5];
-                tm.en(0.2F + i * 1.0F, () -> t.cmd(String.format(Locale.ROOT, "summon minecraft:firework_rocket %.1f -60 -9 {LifeTime:%d,"
+                tm.en(0.2F + i * 1.0F, () -> t.cmd(String.format(Locale.ROOT, "summon minecraft:firework_rocket %.1f -60 -6 {LifeTime:%d,"
                         + "FireworksItem:{id:\"minecraft:firework_rocket\",Count:1b,tag:{Fireworks:{Explosions:[{Type:%d,Flicker:1b,Trail:1b,"
-                        + "Colors:[I;%d,%d]}]}}}}", x, 26 + (int) (x * 3 + 21) % 9, (int) x & 1, c1, c2)));
+                        + "Colors:[I;%d,%d]}]}}}}", x, 13 + (int) Math.abs(x * 3 + 21) % 6, (int) Math.abs(x) % 2, c1, c2)));
             }
             tm.en(3.6F, () -> {
                 Protagonista.get().gesto(Gestos.BAILAR);
@@ -703,8 +714,8 @@ final class VideoCapas {
             });
             tm.en(5.4F, () -> ACTORES.get("G0").saltar().gesto(Gestos.FESTEJAR));
             tm.en(7.9F, () -> {
-                t.cmd("time set 11400");
-                t.cmd("weather rain 999999");
+                t.cmd("time set 11800");
+                nevar = true;
             });
             return tm;
         });
