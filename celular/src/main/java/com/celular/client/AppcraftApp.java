@@ -134,13 +134,13 @@ final class AppcraftApp extends App {
         float cw = 38, px = x1 - cw - 7, py = y + 43;
         if (f != null) {
             D.shadow(g, px - 2, py, px + cw + 2, py + 60, 7, 3, 0x40000000);
-            D.rr(g, px - 2, py - 2, px + cw + 2, py + cw * 2.05F + 2, 7, 0xFF16110F);
-            Nitido.imagen(g, f, 0, 0, 160, 328, px, py, cw, cw * 2.05F, 5.5F, 0xFFFFFFFF);
+            D.rr(g, px - 2, py - 2, px + cw + 2, py + cw * 2.1375F + 2, 7, 0xFF16110F);
+            Nitido.imagen(g, f, 0, 0, 160, 342, px, py, cw, cw * 2.1375F, 5.5F, 0xFFFFFFFF);
         } else {
             D.app(g, a.id(), x1 - 38, y + h - 38, 30);
         }
         D.round(g, x0, y, x1, y + h, 11, s.bg());
-        g.scissor(s.dx0, top, s.dx1, s.cy1);
+        g.noScissor();
         int tw = x1 - x0 - 16;
         small(g, tr("featured"), x0 + 8, y + 7, 0xD0FFFFFF, 0.55F);
         D.fit(g, font(), negrita(a.name()), x0 + 8, y + 14, 1.15F, 0.7F, tw, 0xFFFFFFFF, false, false);
@@ -234,11 +234,11 @@ final class AppcraftApp extends App {
         y = parrafo(g, a.tag(), x0, y, w, s.fg(), 0.78F) + 3;
         ResourceLocation f = foto(a.key());
         if (f != null) {
-            float cw = Math.min(62, w * 0.62F), ch = cw * 2.05F, px = (x0 + x1) / 2F - cw / 2;
+            float cw = Math.min(62, w * 0.62F), ch = cw * 2.1375F, px = (x0 + x1) / 2F - cw / 2;
             D.rr(g, x0, y, x1, y + ch + 14, 11, D.mix(s.card(), TONO[a.cat()][0], 0.28F));
             D.shadow(g, px - 3, y + 7, px + cw + 3, y + ch + 11, 10, 4, 0x40000000);
             D.rr(g, px - 3, y + 4, px + cw + 3, y + ch + 10, 10, 0xFF16110F);
-            Nitido.imagen(g, f, 0, 0, 160, 328, px, y + 7, cw, ch, 8, 0xFFFFFFFF);
+            Nitido.imagen(g, f, 0, 0, 160, 342, px, y + 7, cw, ch, 8, 0xFFFFFFFF);
             y += Math.round(ch) + 19;
         }
         small(g, negrita(tr("about")), x0, y, s.fg(), 0.85F);

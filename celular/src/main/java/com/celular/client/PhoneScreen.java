@@ -410,17 +410,17 @@ public class PhoneScreen extends BaseScreen {
     }
 
     private int iconSize() {
-        return Math.max(20, Math.min(28, dw() / 4 - 8));
+        return Math.max(19, Math.min(28, dw() / 4 - 7));
     }
 
     /** x, y, tamaño del icono de la app i en el inicio (si no está instalada, el centro de la pantalla). */
     int[] iconRect(int i) {
         int is = iconSize(), cols = cols();
-        int cell = (dw() - 8) / cols;
+        int cell = (dw() - 4) / cols;
         java.util.List<Integer> dk = dock();
         int d = dk.indexOf(i);
         if (d >= 0) {
-            int c = (dw() - 14) / cols;
+            int c = (dw() - 9) / cols;
             int x = Math.round((dx0 + dx1) / 2F + (d - (dk.size() - 1) / 2F) * c - is / 2F);
             return new int[]{x, dockTop() + (dockH() - is) / 2, is};
         }
@@ -641,7 +641,7 @@ public class PhoneScreen extends BaseScreen {
             } else {
                 // el nombre entero si cabe (se achica un poco en celulares chicos antes de cortarlo)
                 String label = Component.translatable("celular.app." + apps[i].key).getString();
-                D.fit(g, font, label, r[0] + r[2] / 2F, r[1] + r[2] + 2.5F, 0.6F, 0.45F, (dw() - 8) / cols(), 0xFFFFFFFF, true, true);
+                D.fit(g, font, label, r[0] + r[2] / 2F, r[1] + r[2] + 2.5F, 0.6F, 0.45F, (dw() - 4) / cols() + 3, 0xFFFFFFFF, true, true);
                 if (nueva) {
                     D.circle(g, r[0] + r[2] - 0.5F, r[1] + 0.5F - lift, 3F, 0xFFFFFFFF);      // recién bajada
                     D.circle(g, r[0] + r[2] - 0.5F, r[1] + 0.5F - lift, 2.2F, 0xFF0A7AFF);

@@ -435,7 +435,8 @@ public class DoodleScreen extends BaseScreen {
             D.rr(g, x0, y, x0 + w, y + alto - 3, 7, ok ? 0xFFD5F2DF : yo ? 0xFFFFFFFF : 0xFFFBEBD3);
             int c = alto - 9;
             cara(g, p, x0 + 4, y + 3, c);
-            int tx = x0 + c + 9, tw = w - c - 11 - (dib || ok || p.has("last") && Tiendas.num(p, "last", 0) > 0 ? 9 : 0);
+            int tx = x0 + c + 9, gan = Tiendas.num(p, "last", 0);
+            int tw = w - c - 11 - (gan > 0 ? Math.round(font().width(neg("+" + gan)) * 0.72F) + 7 : dib || ok ? 9 : 0);
             D.fit(g, font(), yo ? neg(Tiendas.str(p, "name")) : Tiendas.str(p, "name"), tx, y + alto / 2F - 8.2F, 0.66F, 0.42F, tw, TINTA, false, false);
             String pts = tr("points", Tiendas.num(p, "score", 0));
             int ult = Tiendas.num(p, "last", 0);

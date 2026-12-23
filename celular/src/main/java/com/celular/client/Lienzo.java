@@ -128,10 +128,10 @@ final class Lienzo {
         int[] antes = px.clone();
         for (i = 0; i < n; i++) {
             int q = cola[i], qx = q % W, qy = q / W;
-            for (int d = 0; d < 4; d++) {
-                int ax = d == 0 ? 1 : d == 1 ? -1 : 0, ay = d == 2 ? 1 : d == 3 ? -1 : 0;
+            for (int d = 0; d < 9; d++) {
+                int ax = d % 3 - 1, ay = d / 3 - 1;
                 int fx = qx + ax * 3, fy = qy + ay * 3;
-                if (fx < 0 || fy < 0 || fx >= W || fy >= H || v[(qy + ay) * W + qx + ax]) {
+                if (d == 4 || fx < 0 || fy < 0 || fx >= W || fy >= H || v[(qy + ay) * W + qx + ax]) {
                     continue;
                 }
                 int linea = antes[fy * W + fx], total = lejos(base, linea);
