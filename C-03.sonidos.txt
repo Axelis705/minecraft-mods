@@ -1,0 +1,3 @@
+84	celular:sounds/tap.ogg	0.600	0.700	0.00	0.00	0.00	true	NONE	576.50	88.62	-223.50	-90.0	16.0	master
+288	celular:sounds/tap.ogg	0.600	0.700	0.00	0.00	0.00	true	NONE	576.50	88.62	-223.50	-90.0	16.0	master
+397	celular:sounds/hangup.ogg	0.400	1.500	0.00	0.00	0.00	true	NONE	576.50	88.62	-223.50	-90.0	16.0	master
