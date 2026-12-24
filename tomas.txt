@@ -1,0 +1,3 @@
+E-04_truco_luz 276 cuadros a 60 fps 21M
+E-10_evolucion 480 cuadros a 60 fps 6.3M
+E-14_farol 600 cuadros a 60 fps 24M

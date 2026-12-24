@@ -1,0 +1,1 @@
+86	minecraft:sounds/mob/allay/idle_without_item4.ogg	0.175	1.500	0.00	-58.75	4.13	false	LINEAR	4.32	-57.62	2.53	37.6	16.0	hostile
