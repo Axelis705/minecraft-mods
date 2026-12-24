@@ -29,6 +29,7 @@ public final class TomasCelular {
     @SubscribeEvent
     public static void inicio(FMLClientSetupEvent e) {
         ClientTest.scenario("celular_explora", TomasCelular::explora);
+        ClientTest.scenario("celular_mapa", MapaBotones::escenario);
     }
 
     static ServerLevel nivel() {
