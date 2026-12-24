@@ -98,7 +98,8 @@ import org.lwjgl.opengl.GL11;
 //$$ }
 //#else
 final class LetraTipo extends RenderType {
-    private static final java.util.Map<ResourceLocation, RenderType> NORMAL = new java.util.HashMap<>(), ENCIMA = new java.util.HashMap<>();
+    private static final java.util.Map<ResourceLocation, RenderType> NORMAL = new java.util.HashMap<>(), ENCIMA = new java.util.HashMap<>(),
+            NORMAL_SH = new java.util.HashMap<>(), ENCIMA_SH = new java.util.HashMap<>();
 
     private LetraTipo() {
         super("celular_letra_dummy", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 256, false, true, () -> {
@@ -127,9 +128,12 @@ final class LetraTipo extends RenderType {
     });
 
     static RenderType get(ResourceLocation tex, boolean arriba) {
-        return (arriba ? ENCIMA : NORMAL).computeIfAbsent(tex, t -> create(arriba ? "celular_letra_encima" : "celular_letra", DefaultVertexFormat.NEW_ENTITY,
-                VertexFormat.Mode.QUADS, 1536, false, true,
-                CompositeState.builder().setShaderState(RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER)
+        // con shaders, lo que tiene luz propia sale quemado (todo blanco, sin orilla): se dibuja como algo normal muy bien alumbrado
+        boolean sh = Shaders.enUso();
+        return (sh ? arriba ? ENCIMA_SH : NORMAL_SH : arriba ? ENCIMA : NORMAL).computeIfAbsent(tex, t -> create((arriba ? "celular_letra_encima" : "celular_letra") + (sh ? "_sh" : ""),
+                DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1536, false, true,
+                CompositeState.builder().setShaderState(sh ? RENDERTYPE_ENTITY_TRANSLUCENT_SHADER : RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER)
+                        .setLightmapState(sh ? LIGHTMAP : NO_LIGHTMAP)
                         //#if MC >= 1.21.2
                         //$$ .setTextureState(new TextureStateShard(t, TriState.TRUE, false))
                         //#else
@@ -142,6 +146,8 @@ final class LetraTipo extends RenderType {
     static void olvidar(ResourceLocation tex) {
         NORMAL.remove(tex);
         ENCIMA.remove(tex);
+        NORMAL_SH.remove(tex);
+        ENCIMA_SH.remove(tex);
     }
 }
 //#endif
