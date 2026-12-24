@@ -493,7 +493,12 @@ final class LetrasMundo {
         switch (e.tipo) {
             case CERRO -> {
                 // cae, rebota y se queda un poquito chueca
-                double alto = e.tam * 7, c = edad / 0.42, y;
+                double cima = -1e9;
+                for (Vec3 z : e.pos) {
+                    cima = Math.max(cima, z.y);
+                }
+                // solo el renglón de arriba cae de lo alto; los de abajo dan un saltito (si no, atravesaban al de arriba)
+                double alto = e.tam * (e.pos[j].y > cima - e.tam * 0.5 ? 7 : 0.8), c = edad / 0.42, y;
                 if (c < 1) {
                     y = alto * (1 - c * c);
                 } else {
@@ -1110,22 +1115,25 @@ final class LetrasMundo {
             return null;
         }
         double ancho = renglones(h, 8.5, x, y), tam = lejos * Math.min(LETRA * 1.15, cabe(mc) / ancho);
-        Vec3 pie = mc.player.position(), ojo = mc.player.getEyePosition(), frente = dir(yaw, 0), r = lado(yaw);
+        Vec3 pie = mc.player.position(), ojo = mc.player.getEyePosition(), frente = dir(yawVista(), 0), r = lado(yawVista());
+        // derechas hacia donde miro (no hacia el lado donde van): si no, se veían inclinadas
+        Vec3 centro = pie.add(dir(yaw, 0).scale(lejos));
         Escena e = nueva(CAMINO, n);
         e.tam = tam;
         e.estira = Mth.clamp(LETRA * 0.8 * lejos * lejos / 1.62 / tam, 2, 5);
         e.u = frente;
         double abajo = y[n - 1];
-        // si hay un animal parado ahí, mejor en otro lado
+        // si hay un animal ahí o en medio, mejor en otro lado
         double largo = (y[0] - abajo + 1) * tam * e.estira;
-        Vec3 medio = pie.add(frente.scale(lejos + largo / 2));
-        if (!mc.level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(medio, medio).inflate(Math.max(ancho * tam, largo) / 2, 2, Math.max(ancho * tam, largo) / 2),
-                q -> q != mc.player && !q.isInvisible()).isEmpty()) {
+        Vec3 medio = centro.add(frente.scale(largo / 2)), va = medio.subtract(LetrasHud.cam).normalize();
+        double cerca = medio.distanceTo(pie) + largo;
+        if (!mc.level.getEntitiesOfClass(LivingEntity.class, mc.player.getBoundingBox().inflate(cerca), z -> z != mc.player && !z.isInvisible() && z.distanceTo(mc.player) < cerca
+                && z.position().add(0, z.getBbHeight() / 2, 0).subtract(LetrasHud.cam).normalize().dot(va) > 0.93).isEmpty()) {
             return null;
         }
         for (int j = 0; j < n; j++) {
-            double d = lejos + (y[j] - abajo) * tam * e.estira;
-            Vec3 p = new Vec3(pie.x, ojo.y, pie.z).add(frente.scale(d)).add(r.scale(x[j] * tam));
+            double d = (y[j] - abajo) * tam * e.estira;
+            Vec3 p = new Vec3(centro.x, ojo.y, centro.z).add(frente.scale(d)).add(r.scale(x[j] * tam));
             if (!libre(mc, ojo, p)) {
                 return null;
             }

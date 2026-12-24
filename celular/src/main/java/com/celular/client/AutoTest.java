@@ -808,7 +808,7 @@ public final class AutoTest {
             cmd("summon minecraft:cow -2.6 -60 67.5 {NoAI:1b,Rotation:[150f,0f]}");
             cmd("summon minecraft:sheep 0.6 -60 69.0 {NoAI:1b,Rotation:[190f,0f]}");
             cmd("summon minecraft:pig 3.6 -60 67.2 {NoAI:1b,Rotation:[215f,0f]}");
-            cmd("summon minecraft:cow -9 -60 74 {NoAI:1b,Rotation:[150f,0f]}");
+            cmd("summon minecraft:cow 9.5 -60 74 {NoAI:1b,Rotation:[205f,0f]}");
             cmd("fill 40 -60 66 56 -53 66 minecraft:bricks");
             cmd("fill 40 -60 58 56 -60 65 minecraft:spruce_planks");
             cmd("tp @a 0.5 -60 60.5 0 -4");
@@ -831,7 +831,9 @@ public final class AutoTest {
                 LetrasMundo.ultimo = -1;
                 LetrasMundo.forzar = i;
             });
-            add("letras " + n[i], 100, () -> check(LetrasMundo.ultimo == i && LetrasHud.palabras > 3, "letras_" + n[i] + " " + LetrasMundo.ultimo + " " + LetrasHud.palabras));
+            // con un animal en medio no se pinta el piso: esa línea va conmigo (la del piso libre se prueba más abajo)
+            int queda = i == LetrasMundo.CAMINO ? LetrasMundo.CONTIGO : i;
+            add("letras " + n[i], 100, () -> check(LetrasMundo.ultimo == queda && LetrasHud.palabras > 3, "letras_" + n[i] + " " + LetrasMundo.ultimo + " " + LetrasHud.palabras));
         }
         add("cayendo", 700, () -> {
             cmd("tp @a 0.5 -60 60.5 0 -4");
