@@ -1,0 +1,300 @@
+[10:16:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-01A
+[10:16:28] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 149 entidades
+[10:16:28] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 102 entidades
+[10:16:28] [Server thread/INFO] [minecraft/MinecraftServer]: Dev dejó de montar a Soporte para armadura
+[10:16:28] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12150
+[10:16:28] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[10:16:28] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:16:28] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 1.500000, -49.000000, 0.500000
+[10:16:31] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-01B (480 cuadros)
+[10:17:32] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-01B cuadros=480 sonidos=0
+[10:17:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-01B
+[10:17:33] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:17:33] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:17:33] [Server thread/INFO] [minecraft/MinecraftServer]: Dev dejó de montar a Soporte para armadura
+[10:17:33] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 14200
+[10:17:33] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a lluvioso
+[10:17:33] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:17:33] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -37.600000, -60.000000, -39.400000
+[10:17:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-02A (420 cuadros)
+[10:18:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-02A cuadros=420 sonidos=49
+[10:18:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-02A
+[10:18:31] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:18:31] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:18:31] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:18:31] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 14200
+[10:18:31] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a lluvioso
+[10:18:31] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:18:31] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -37.600000, -60.000000, -39.400000
+[10:18:34] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-02B (420 cuadros)
+[10:19:27] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-02B cuadros=420 sonidos=49
+[10:19:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-02B
+[10:19:28] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:19:28] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:19:28] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:19:28] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 11000
+[10:19:28] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[10:19:28] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[10:19:28] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:19:28] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -20.500000, -60.000000, 10.500000
+[10:19:28] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 34 advancements
+[10:19:31] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-05cA (210 cuadros)
+[10:20:02] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-05cA cuadros=210 sonidos=18
+[10:20:03] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-05cA
+[10:20:03] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:20:03] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:20:03] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:20:03] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 11000
+[10:20:03] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[10:20:03] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[10:20:03] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:20:03] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -20.500000, -60.000000, 10.500000
+[10:20:06] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-05cB (210 cuadros)
+[10:20:34] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-05cB cuadros=210 sonidos=0
+[10:20:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-05cB
+[10:20:36] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:20:36] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:20:36] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:20:36] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 11200
+[10:20:36] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:20:36] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 6.500000, -49.000000, 0.500000
+[10:20:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Odette (brazos delgados)
+[10:20:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Odette en (4.5, -49.0, 13.5) (skin Odette)
+[10:20:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-06A (420 cuadros)
+[10:21:32] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-06A cuadros=420 sonidos=7
+[10:21:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-06A
+[10:21:33] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:21:33] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:21:33] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:21:33] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 11200
+[10:21:33] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:21:33] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 6.500000, -49.000000, 0.500000
+[10:21:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-06B (420 cuadros)
+[10:22:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-06B cuadros=420 sonidos=19
+[10:22:29] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-06B
+[10:22:29] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:22:29] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:22:29] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:22:29] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 11900
+[10:22:29] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[10:22:29] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:22:29] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -10.500000, -60.000000, 24.600000
+[10:22:29] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 34 advancements
+[10:22:32] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-10A (480 cuadros)
+[10:23:34] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-10A cuadros=480 sonidos=40
+[10:23:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-10A
+[10:23:35] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:23:35] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:23:35] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:23:35] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 11900
+[10:23:35] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[10:23:35] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:23:35] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -10.500000, -60.000000, 24.600000
+[10:23:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-10B (480 cuadros)
+[10:24:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-10B cuadros=480 sonidos=39
+[10:24:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-10B
+[10:24:38] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:24:38] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:24:38] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:24:38] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 18000
+[10:24:38] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[10:24:38] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:24:38] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 1.500000, -49.000000, 8.500000
+[10:24:41] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-12A (480 cuadros)
+[10:25:32] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-12A cuadros=480 sonidos=0
+[10:25:32] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-12A
+[10:25:33] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:25:33] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:25:33] [Server thread/INFO] [minecraft/MinecraftServer]: Dev dejó de montar a Soporte para armadura
+[10:25:33] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 18000
+[10:25:33] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[10:25:33] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:25:33] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 1.500000, -49.000000, 8.500000
+[10:25:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-12B (480 cuadros)
+[10:26:32] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-12B cuadros=480 sonidos=0
+[10:26:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-12B
+[10:26:33] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:26:33] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:26:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Rafa (brazos normales)
+[10:26:33] [Server thread/INFO] [minecraft/MinecraftServer]: Dev dejó de montar a Soporte para armadura
+[10:26:33] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 23200
+[10:26:33] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[10:26:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Rafa en (26.5, -49.0, -1.4) (skin Rafa)
+[10:26:33] [Render thread/WARN] [co.ax.AxelisCore/]: AXCORE_GRABAR no está la skin Lu en /home/runner/work/minecraft-mods/minecraft-mods/navidad/run/axelis_estudio/pieles
+[10:26:33] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[10:26:33] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:26:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Lu en (26.8, -49.0, 2.9) (skin axelis_core:textures/entity/persona/lu.png)
+[10:26:33] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 24.500000, -49.000000, 0.000000
+[10:26:33] [Render thread/WARN] [co.ax.AxelisCore/]: AXCORE_GRABAR no está la skin Nilo en /home/runner/work/minecraft-mods/minecraft-mods/navidad/run/axelis_estudio/pieles
+[10:26:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Nilo en (28.0, -49.0, 0.6) (skin axelis_core:textures/entity/persona/nilo.png)
+[10:26:33] [Render thread/WARN] [co.ax.AxelisCore/]: AXCORE_GRABAR no está la skin Sol en /home/runner/work/minecraft-mods/minecraft-mods/navidad/run/axelis_estudio/pieles
+[10:26:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Sol en (28.6, -49.0, -2.4) (skin axelis_core:textures/entity/persona/sol.png)
+[10:26:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-13A (480 cuadros)
+[10:27:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-13A cuadros=480 sonidos=76
+[10:27:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-13A
+[10:27:38] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:27:38] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:27:38] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:27:38] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 23200
+[10:27:38] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[10:27:38] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[10:27:38] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:27:38] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 24.500000, -49.000000, 0.000000
+[10:27:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-13B (480 cuadros)
+[10:28:43] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-13B cuadros=480 sonidos=78
+[10:28:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-13B
+[10:28:44] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:28:44] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:28:44] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:28:44] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 23700
+[10:28:44] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[10:28:44] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:28:44] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 1.500000, -49.000000, 0.500000
+[10:28:48] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-14A (480 cuadros)
+[10:29:41] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-14A cuadros=480 sonidos=2
+[10:29:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-14A
+[10:29:42] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:29:42] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:29:42] [Server thread/INFO] [minecraft/MinecraftServer]: Dev dejó de montar a Soporte para armadura
+[10:29:42] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 23700
+[10:29:42] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[10:29:42] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:29:42] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 1.500000, -49.000000, 0.500000
+[10:29:46] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-14B (480 cuadros)
+[10:30:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-14B cuadros=480 sonidos=2
+[10:30:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-14B
+[10:30:43] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:30:43] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:30:43] [Server thread/INFO] [minecraft/MinecraftServer]: Dev dejó de montar a Soporte para armadura
+[10:30:43] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 11600
+[10:30:43] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[10:30:43] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[10:30:43] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:30:43] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -10.500000, -60.000000, 12.500000
+[10:30:45] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-05bA (390 cuadros)
+[10:31:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-05bA cuadros=390 sonidos=31
+[10:31:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-05bA
+[10:31:37] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:31:37] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:31:37] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:31:37] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 11600
+[10:31:37] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[10:31:37] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[10:31:37] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:31:37] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -10.500000, -60.000000, 12.500000
+[10:31:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-05bB (390 cuadros)
+[10:32:30] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-05bB cuadros=390 sonidos=31
+[10:32:31] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-05bB
+[10:32:31] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:32:31] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:32:31] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:32:31] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12000
+[10:32:31] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Pool Cue]
+[10:32:31] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:32:31] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -11.000000, -60.000000, -9.350000
+[10:32:34] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-05dA (210 cuadros)
+[10:33:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-05dA cuadros=210 sonidos=5
+[10:33:01] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-05dA
+[10:33:02] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:33:02] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:33:02] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:33:02] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12000
+[10:33:02] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Pool Cue]
+[10:33:02] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:33:02] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -11.000000, -60.000000, -9.350000
+[10:33:04] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-05dB (210 cuadros)
+[10:33:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-05dB cuadros=210 sonidos=5
+[10:33:35] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-05dB
+[10:33:36] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:33:36] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:33:36] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:33:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Odette en (-15.0, -60.0, 2.7) (skin Odette)
+[10:33:36] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12100
+[10:33:36] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[10:33:36] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:33:36] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -14.600000, -60.000000, 1.000000
+[10:33:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-09A (420 cuadros)
+[10:34:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-09A cuadros=420 sonidos=12
+[10:34:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-09A
+[10:34:38] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:34:38] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:34:38] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:34:38] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12100
+[10:34:38] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[10:34:38] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:34:38] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -14.600000, -60.000000, 1.000000
+[10:34:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-09B (420 cuadros)
+[10:35:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-09B cuadros=420 sonidos=18
+[10:35:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-09B
+[10:35:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:35:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:35:41] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:35:41] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=0 fallos=0
+[10:35:42] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[10:35:42] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Desconectado/a
+[10:35:42] [Server thread/INFO] [minecraft/MinecraftServer]: Dev se desconectó
+[10:35:42] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[10:35:42] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[10:35:42] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[10:35:42] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[10:35:42] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[10:35:42] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[10:35:42] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[10:35:42] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[10:35:42] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[10:35:42] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[10:35:42] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[10:35:42] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[10:35:42] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[10:35:42] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: Reverting to FROZEN data state.
+[10:35:42] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:fluid Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:enchantment Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block_entity_type Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:particle_type Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:menu Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:painting_variant Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_type Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_serializer Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:attribute Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:stat_type Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:command_argument_type Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:villager_profession Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:point_of_interest_type Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:memory_module_type Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sensor_type Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:schedule Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:activity Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/carver Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/feature Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:chunk_status Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/block_state_provider_type Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/foliage_placer_type Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/tree_decorator_type Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/biome Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:entity_data_serializers Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:global_loot_modifier_serializers Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:biome_modifier_serializers Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:fluid_type Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:structure_modifier_serializers Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:holder_set_type Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:display_contexts Sync: ACTIVE -> FROZEN
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Applying holder lookups
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Holder lookups applied
+[10:35:43] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: FROZEN state restored.
+[10:35:43] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Unloading configs type SERVER
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_8-1798107259856.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 21m 28s
+10 actionable tasks: 3 executed, 7 up-to-date

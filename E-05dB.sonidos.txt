@@ -1,0 +1,5 @@
+46	minecraft:sounds/block/bamboo_wood/step6.ogg	0.720	0.900	-11.00	-59.13	-11.50	false	LINEAR	-9.61	-57.63	-8.89	159.8	16.0	block
+68	minecraft:sounds/block/amethyst/step2.ogg	0.557	1.960	-11.00	-59.13	-12.63	false	LINEAR	-9.62	-57.64	-8.92	159.9	16.0	block
+74	minecraft:sounds/block/chest/close2.ogg	0.700	1.500	-11.00	-59.13	-13.25	false	LINEAR	-9.62	-57.65	-8.93	160.0	16.0	block
+78	minecraft:sounds/block/amethyst/step3.ogg	0.350	1.200	-11.00	-59.81	-13.28	false	LINEAR	-9.63	-57.65	-8.93	160.0	16.0	block
+91	minecraft:sounds/block/amethyst/step11.ogg	0.250	1.500	-8.36	-59.81	-13.43	false	LINEAR	-9.64	-57.66	-8.96	160.1	16.0	block
