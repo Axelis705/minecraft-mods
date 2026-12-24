@@ -56,9 +56,9 @@ final class VideoSueno {
     }
 
     private static final String P1_PIEL = "Axelis705", P2_PIEL = "Odette";
-    private static final Actor[] P2 = new Actor[1];
+    static final Actor[] P2 = new Actor[1];
     private static final List<Actor> AMIGOS = new ArrayList<>();
-    private static final Supplier<Entity> YO = Protagonista::entidadJugador, ELLA = () -> P2[0] == null ? null : P2[0].entidad();
+    static final Supplier<Entity> YO = Protagonista::entidadJugador, ELLA = () -> P2[0] == null ? null : P2[0].entidad();
     /** Los asientos solo del cliente (para sentar actores). */
     private static final List<ArmorStand> ASIENTOS = new ArrayList<>();
     private static int siguienteAsiento = -52000;
@@ -78,12 +78,12 @@ final class VideoSueno {
         Toma de(int k, String nombre);
     }
 
-    private static Toma toma(String nombre, float seg, Grabadora.Camara cam, boolean conJugador) {
+    static Toma toma(String nombre, float seg, Grabadora.Camara cam, boolean conJugador) {
         Toma t = new Toma(nombre, seg, cam).sinDestellos().sinAvisos().fov(60F);
         return conJugador ? t.conJugador() : t;
     }
 
-    private static void ab(ClientTest.Script t, String numero, IntConsumer preparar, long esperar, Hacer toma) {
+    static void ab(ClientTest.Script t, String numero, IntConsumer preparar, long esperar, Hacer toma) {
         for (int i = 0; i < 2; i++) {
             final int k = i;
             String n = numero + (k == 0 ? "A" : "B");
@@ -105,7 +105,7 @@ final class VideoSueno {
         }
     }
 
-    private static Actor p2En(Vec3 donde, float mirando) {
+    static Actor p2En(Vec3 donde, float mirando) {
         if (P2[0] == null || P2[0].entidad() == null) {
             P2[0] = Actor.crear("Odette", P2_PIEL, donde, mirando);
         }
@@ -118,7 +118,7 @@ final class VideoSueno {
     }
 
     /** Los amigos (NPC) en sus lugares: Rafa y cuatro de muestra del Core. */
-    private static void amigos(Vec3[] donde, float[] mirando) {
+    static void amigos(Vec3[] donde, float[] mirando) {
         String[][] quienes = {{"Rafa", "iker"}, {"Lu", "lu"}, {"Nilo", "nilo"}, {"Sol", "sol"}, {"Mara", "mara"}};
         for (int i = 0; i < donde.length && i < quienes.length; i++) {
             Actor a;
@@ -139,14 +139,14 @@ final class VideoSueno {
         }
     }
 
-    private static void sinAmigos() {
+    static void sinAmigos() {
         for (Actor a : AMIGOS) {
             a.quitar();
         }
         AMIGOS.clear();
     }
 
-    private static void sinP2() {
+    static void sinP2() {
         levantar();
         if (P2[0] != null) {
             P2[0].quitar();
@@ -154,13 +154,13 @@ final class VideoSueno {
         P2[0] = null;
     }
 
-    private static Protagonista p1En(ClientTest.Script t, Vec3 donde, float mirando) {
+    static Protagonista p1En(ClientTest.Script t, Vec3 donde, float mirando) {
         t.cmd("ride @p dismount");
         t.cmd(String.format(Locale.ROOT, "tp @a %.2f %.2f %.2f %.1f 0", donde.x, donde.y, donde.z, mirando));
         return Protagonista.get().cortar().pararGesto().ponerEn(donde, mirando).mirarAdelante().agacharse(false);
     }
 
-    private static void mano(ClientTest.Script t, String item) {
+    static void mano(ClientTest.Script t, String item) {
         t.cmd("item replace entity @p weapon.mainhand with " + item);
     }
 
@@ -231,7 +231,7 @@ final class VideoSueno {
         ASIENTOS.clear();
     }
 
-    private static void limpiar(ClientTest.Script t) {
+    static void limpiar(ClientTest.Script t) {
         t.cmd("kill @e[type=minecraft:slime]");
         t.cmd("kill @e[type=minecraft:item]");
         t.cmd("ride @p dismount");
@@ -299,6 +299,29 @@ final class VideoSueno {
     private static void pedirSeguido(Toma tm, float desde, float hasta, Runnable r) {
         for (float s = desde; s <= hasta; s += 0.25F) {
             tm.en(s, r);
+        }
+    }
+
+    /** Las tomas con otros mods de Axelis (cartas, billar, hockey), si este juego los trae (solo en la grabación con extras). */
+    static void extra(ClientTest.Script t) {
+        try {
+            Class.forName("com.navidad.client.VideoSuenoExtra").getDeclaredMethod("tomas", ClientTest.Script.class).invoke(null, t);
+        } catch (ClassNotFoundException e) {
+            Navidad.LOGGER.info("NAVIDAD_GRABAR sin las tomas con otros mods (no vienen en esta grabación)");
+        } catch (ReflectiveOperationException e) {
+            Navidad.LOGGER.warn("NAVIDAD_GRABAR no se pudieron armar las tomas con otros mods: {}", e.toString());
+        }
+    }
+
+    /** La mascota sonríe (si está el mod Animales vivos: su sonrisa al ver a su dueño). */
+    static void sonreir(Entity e, int ticks) {
+        if (e == null) {
+            return;
+        }
+        try {
+            Class.forName("com.animalesvivos.client.Sonrisas").getMethod("poner", int.class, int.class).invoke(null, e.getId(), ticks);
+        } catch (ReflectiveOperationException | LinkageError ignored) {
+            // sin el mod no hay sonrisa
         }
     }
 
@@ -376,6 +399,7 @@ final class VideoSueno {
             }
         }));
         tomasPradera(t);
+        extra(t);
         t.add("fin", 800, () -> {
             limpiar(t);
             sinP2();
@@ -481,6 +505,7 @@ final class VideoSueno {
                     k == 0 ? Camarografo.tripode(v(-21.6, -59.3, 12.4), () -> cerca(Wolf.class)).mira(0.4F).suave(0.6F)
                             : Camarografo.tripode(v(-19.2, -59.0, 9.0), () -> cerca(Wolf.class)).mira(0.45F).suave(0.6F), true);
             pedirSeguido(tm, 0.1F, 3.4F, () -> mascotaA(Wolf.class, v(-21.3, -60, 10.5), 1.6));
+            tm.en(0.2F, () -> sonreir(cerca(Wolf.class), 90));
             return tm;
         });
 
@@ -516,7 +541,11 @@ final class VideoSueno {
                     .en(0.55F, () -> P2[0].ir(v(-26.5, -60, 26.4), 2.4F))
                     .en(3.0F, () -> P2[0].mirar(YO))
                     .en(4.2F, () -> P2[0].mirarAdelante())
-                    .en(5.0F, () -> Protagonista.get().mirar(() -> cerca(Wolf.class)));
+                    .en(5.0F, () -> Protagonista.get().mirar(() -> cerca(Wolf.class)))
+                    .en(0.4F, () -> {
+                        sonreir(cerca(Wolf.class), 170);
+                        sonreir(cerca(Cat.class), 170);
+                    });
             for (float s = 0.6F; s <= 8F; s += 0.25F) {
                 final float ss = s;
                 tm.en(s, () -> {

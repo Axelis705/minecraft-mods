@@ -38,6 +38,10 @@ on:
       fps:
         description: 'Cuadros por segundo (60 para videos; 20 para revisar poderes rápido: un cuadro por tick)'
         default: '60'
+      extras:
+        description: 'Otros mods de Axelis para la toma, separados por coma (cartas, pooltable, animales_vivos; los que no estén aquí se toman de wip-vida)'
+        required: false
+        default: ''
       pieles:
         description: 'Las skins (base64 de un .tgz con los .png). Se leen sin escribirlas en el registro; si hay secreto PIELES, gana el secreto'
         default: ''
@@ -79,6 +83,19 @@ jobs:
       - name: Compilar Axelis Core (el mod lo usa)
         working-directory: axelis_core
         run: ./gradlew build --no-daemon
+      - name: Otros mods para la toma (si se pidieron)
+        if: github.event.inputs.extras != ''
+        run: |
+          for m in $(echo "${{ github.event.inputs.extras }}" | tr ',' ' '); do
+            if [ ! -d "$m" ]; then git fetch -q --depth 1 origin wip-vida && git checkout FETCH_HEAD -- "$m"; fi
+            (cd "$m" && chmod +x gradlew && ./gradlew jar -x reobfJar --no-daemon -q) || exit 1
+            j=$(ls $GITHUB_WORKSPACE/$m/build/libs/*.jar | grep -v -- '-sources' | head -1)
+            echo "otro mod: $j"
+            printf "\ndependencies {\n    compileOnly files('%s')\n    runtimeOnly files('%s')\n}\n" "$j" "$j" >> $P/build.gradle
+          done
+          # las tomas que usan esos mods (no entran en el mod normal)
+          [ -d $P/src/video_extra/java ] && printf "\nsourceSets.main.java.srcDir 'src/video_extra/java'\n" >> $P/build.gradle
+          tail -12 $P/build.gradle
       - name: Mundo plano (lo crea el servidor de prueba)
         run: |
           mkdir -p $P/run
