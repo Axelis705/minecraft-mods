@@ -598,7 +598,7 @@ public class PhoneScreen extends BaseScreen {
 
     /** ¿El mouse está en el bote de basura (la orilla de arriba)? */
     private boolean enBasura() {
-        return llevo >= 0 && in(ratonX, ratonY, dx0 - 6, 0, dx1 + 6, cy0 + 14);
+        return llevo >= 0 && in(ratonX, ratonY, dx0 - 6, 0, dx1 + 6, cy0 + 9);
     }
 
     /** Cambia las apps y hace que los iconos se deslicen desde donde estaban. */
@@ -689,11 +689,11 @@ public class PhoneScreen extends BaseScreen {
         if (llevo >= 0) {
             float k = D.easeOut((now - llevoAt) / 180F);
             boolean fija = Apps.basica(llevo), sobre = enBasura();
-            float y1 = dy0 + (cy0 + 12 - dy0) * k;
+            float y1 = dy0 + (cy0 + 7 - dy0) * k;
             g.scissor(dx0, dy0, dx1, Math.max(dy0 + 1, Math.round(y1)));
-            g.fill(dx0, dy0, dx1, cy0 + 12, fija ? 0xF0504B46 : sobre ? 0xFFE5302F : 0xF0B3292B);
+            g.fill(dx0, dy0, dx1, cy0 + 7, fija ? 0xF0504B46 : sobre ? 0xFFE5302F : 0xF0B3292B);
             String t = Component.translatable(fija ? "celular.home.fixed" : "celular.home.remove").getString();
-            float sc = Math.min(0.85F, (dw() - 38F) / Math.max(1, font.width(t))), w = font.width(t) * sc + 14, x = (dx0 + dx1) / 2F - w / 2, cy = (dy0 + cy0 + 12) / 2F + 1;
+            float sc = Math.min(0.85F, (dw() - 38F) / Math.max(1, font.width(t))), w = font.width(t) * sc + 14, x = (dx0 + dx1) / 2F - w / 2, cy = (dy0 + cy0 + 7) / 2F + 1;
             float gr = sobre && !fija ? 12.5F : 10;
             D.icon(g, fija ? D.LOCK : D.TRASH, Math.round(x + 5 - gr / 2), Math.round(cy - gr / 2), Math.round(gr), 0xFFFFFFFF);
             D.fit(g, font, t, x + 14, cy - 4 * sc, sc, sc, dw(), 0xFFFFFFFF, false, false);
@@ -704,7 +704,7 @@ public class PhoneScreen extends BaseScreen {
         } else if (tirada >= 0 && now - tiradaAt < 220) {
             float k = (now - tiradaAt) / 220F, s = iconSize() * 0.78F * (1 - k * k);
             g.scissor(dx0, dy0, dx1, dy1);
-            g.fill(dx0, dy0, dx1, cy0 + 12, D.alpha(0xFFE5302F, 1 - k));
+            g.fill(dx0, dy0, dx1, cy0 + 7, D.alpha(0xFFE5302F, 1 - k));
             D.app(g, apps[tirada].icon, Math.round((float) ratonX - s / 2), Math.round((float) ratonY - s / 2), Math.max(1, Math.round(s)));
             g.noScissor();
         }
