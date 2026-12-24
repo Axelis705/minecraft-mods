@@ -54,7 +54,7 @@ public class PhoneScreen extends BaseScreen {
         Prefs.load();
         apps = new App[]{new InstaApp(this), new CameraApp(this), new GalleryApp(this), new PhoneApp(this), new PatreonApp(this),
                 new SettingsApp(this), new MusicApp(this), new WeatherApp(this), new CompassApp(this), new CalcApp(this), new FlashApp(this),
-                new MessagesApp(this), new NotesApp(this), new MapApp(this), new WalletApp(this), new ActivityApp(this), new ShopApp(this), new PetApp(this), new BoomApp(this), new SleepApp(this), new MobdexApp(this), new XcraftApp(this), new FundasApp(this), new AppcraftApp(this), new DoodleApp(this)};
+                new MessagesApp(this), new NotesApp(this), new MapApp(this), new WalletApp(this), new ActivityApp(this), new ShopApp(this), new PetApp(this), new BoomApp(this), new SleepApp(this), new MobdexApp(this), new XcraftApp(this), new FundasApp(this), new AppcraftApp(this), new DoodleApp(this), new DraftApp(this)};
         Music.init();
     }
 
@@ -153,7 +153,7 @@ public class PhoneScreen extends BaseScreen {
             case "activity" -> com.celular.PhoneUse.ACTIVITY;
             case "shop" -> com.celular.PhoneUse.SHOP;
             case "pet" -> com.celular.PhoneUse.PET;
-            case "boom", "doodle" -> com.celular.PhoneUse.GAME;
+            case "boom", "doodle", "draft" -> com.celular.PhoneUse.GAME;
             case "store" -> com.celular.PhoneUse.SHOP;
             case "sleep" -> com.celular.PhoneUse.WEATHER;
             case "cases" -> com.celular.PhoneUse.SETTINGS;

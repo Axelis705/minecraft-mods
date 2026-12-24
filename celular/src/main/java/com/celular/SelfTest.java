@@ -145,6 +145,12 @@ public final class SelfTest {
         } catch (Throwable e) {
             bad += check(log, "doodle " + e, false);
         }
+        // Draft! (temáticas y subastas enteras de 2 a 6 bots)
+        try {
+            bad += com.celular.draft.Subastas.selfTest(log);
+        } catch (Throwable e) {
+            bad += check(log, "draft " + e, false);
+        }
         // 8. Xcraft (limpiar texto, #temas, @menciones)
         try {
             java.util.List<String> xf = com.celular.xcraft.Xcraft.selfTest();

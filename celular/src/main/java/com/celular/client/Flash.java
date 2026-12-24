@@ -52,7 +52,7 @@ public final class Flash {
         if (sc instanceof CameraScreen) {
             return PhoneUse.CAMERA;
         }
-        if (sc instanceof BoomScreen || sc instanceof DoodleScreen) {
+        if (sc instanceof BoomScreen || sc instanceof DoodleScreen || sc instanceof DraftScreen) {
             return PhoneUse.GAME;
         }
         int st = ClientHooks.call.state;

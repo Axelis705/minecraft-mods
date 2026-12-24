@@ -559,6 +559,16 @@ def icon_doodle():
     return icon_svg(b, fundas.lin("a", "#fffaf0", "#ffe6bd"))
 
 
+def icon_draft():
+    """Draft!: una moneda de oro con $ y dos cartas detrás."""
+    b = '<rect width="100" height="100" fill="url(#a)"/>'
+    b += '<g transform="translate(37,44) rotate(-14)"><rect x="-19" y="-27" width="38" height="54" rx="6" fill="#ffffff"/><rect x="-15" y="-23" width="30" height="36" rx="4" fill="#3e7be8"/></g>'
+    b += '<g transform="translate(62,42) rotate(12)"><rect x="-19" y="-27" width="38" height="54" rx="6" fill="#ffffff"/><rect x="-15" y="-23" width="30" height="36" rx="4" fill="#ff9f43"/><circle cx="0" cy="-8" r="8" fill="#ffd9a8"/><path d="M-12 13a12 12 0 0 1 24 0Z" fill="#ffd9a8"/></g>'
+    b += '<circle cx="52" cy="70" r="21" fill="#a8620f"/><circle cx="52" cy="68" r="20" fill="#ffc94d"/><circle cx="52" cy="68" r="15.500" fill="#ffe08a"/>'
+    b += '<path d="M58.500 62.500C57 59 47 58.500 46.500 63.500C46 68.500 58.500 67 58.500 73C58.500 78 47.500 77.800 45.500 73.800M52 56V80" fill="none" stroke="#8a4b0a" stroke-width="4.200" stroke-linecap="round"/>'
+    return icon_svg(b, fundas.lin("a", "#e0407a", "#5b1f86"))
+
+
 def icon_xcraft():
     """Xcraft: fondo negro y una X hecha de cuadritos (bloques), no la X real."""
     big = app_base([(0, hexc("#1a1a1a")), (1, hexc("#000000"))], 135)
@@ -1786,7 +1796,7 @@ def main():
     linterna_hud()
     linterna_mundo()
     apps = [icon_insta(), icon_camera(), icon_gallery(), icon_phone(), icon_patreon(), icon_settings(), icon_music(), icon_weather(),
-            icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet(), icon_activity(), icon_shop(), icon_pet(), icon_boom(), icon_sleep(), icon_mobdex(), icon_xcraft(), icon_fundas(), icon_appcraft(), icon_doodle()]
+            icon_compass(), icon_calc(), icon_flash(), icon_messages(), icon_notes(), icon_map(), icon_wallet(), icon_activity(), icon_shop(), icon_pet(), icon_boom(), icon_sleep(), icon_mobdex(), icon_xcraft(), icon_fundas(), icon_appcraft(), icon_doodle(), icon_draft()]
     atlas = Image.new("RGBA", (OUT * 8, OUT * ((len(apps) + 7) // 8)), (255, 255, 255, 0))
     for i, a in enumerate(apps):
         atlas.paste(a, ((i % 8) * OUT, (i // 8) * OUT))

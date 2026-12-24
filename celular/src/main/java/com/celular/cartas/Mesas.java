@@ -51,6 +51,8 @@ public final class Mesas {
         final List<String> log = new ArrayList<>();
         final Random r = new Random();
         long lastSeen = System.currentTimeMillis();
+        /** Cuántas partidas se han repartido en esta mesa. */
+        int partida;
     }
 
     private static final Map<Integer, Mesa> MESAS = new LinkedHashMap<>();
@@ -277,6 +279,7 @@ public final class Mesas {
         } while (first < 0);
         t.discard.add(first);
         t.color = Reglas.color(first);
+        t.partida++;
         t.started = true;
         t.over = false;
         t.winner = "";
@@ -510,6 +513,7 @@ public final class Mesas {
             log.add(t.log.get(i));
         }
         o.add("log", log);
+        o.addProperty("round", t.partida);
         return o;
     }
 

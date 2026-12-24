@@ -302,6 +302,7 @@ public final class ClientHooks {
                     m.who.isEmpty() ? new Object[0] : new Object[]{m.who}));
             case CelularNet.Notify.DOODLE -> PhoneHud.toast(D.APP_DOODLE, "celular.app.doodle", net.minecraft.network.chat.Component.translatable(m.text,
                     m.who.isEmpty() ? new Object[0] : new Object[]{m.who}));
+            case CelularNet.Notify.DRAFT -> PhoneHud.toast(D.APP_DRAFT, "celular.app.draft", net.minecraft.network.chat.Component.translatable(m.text));
             case CelularNet.Notify.PET -> PhoneHud.toast(D.APP_PET, "celular.app.pet", net.minecraft.network.chat.Component.translatable(m.text,
                     m.who.isEmpty() ? new Object[0] : (Object[]) m.who.split("\\|")));
             case CelularNet.Notify.WALLET -> PhoneHud.toast(D.APP_WALLET, "celular.app.wallet", net.minecraft.network.chat.Component.translatable(m.text));
@@ -394,6 +395,7 @@ public final class ClientHooks {
         Mascota.reset();
         Boom.reset();
         Doodle.reset();
+        Draft.reset();
         SleepApp.reset();
         MobdexDex.reset();
         XcraftApp.reset();

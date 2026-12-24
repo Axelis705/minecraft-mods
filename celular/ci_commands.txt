@@ -18,6 +18,8 @@ celular prueba
 #expect PRUEBA_CELULAR doodle_texto OK
 #expect PRUEBA_CELULAR doodle_trazos OK
 #expect PRUEBA_CELULAR doodle_partida OK
+#expect PRUEBA_CELULAR draft_temas OK
+#expect PRUEBA_CELULAR draft_partida OK
 #expect PRUEBA_CELULAR jam OK
 #expect PRUEBA_CELULAR TOTAL fallos=0 fin
 celular tiendas ejemplo

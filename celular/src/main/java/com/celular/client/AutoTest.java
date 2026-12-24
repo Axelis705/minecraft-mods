@@ -628,6 +628,98 @@ public final class AutoTest {
         });
     }
 
+    /** Boom! alrededor de la mesa y Draft! (la subasta): fotos, y que abandonar funcione. */
+    private static void juegos(Minecraft mc) {
+        add("caras de los bots", 100, () -> check(Caras.faltan().isEmpty(), "caras_bots " + Caras.faltan()));
+        add("boom con 5", 1200, () -> {
+            Prefs.lockScreen = false;
+            Boom.send(com.celular.net.BoomNet.Pide.CREATE, 5, -1);
+            ClientHooks.open(new BoomScreen(false));
+            Boom.send(com.celular.net.BoomNet.Pide.START);
+        });
+        photo("d_boom_repartiendo", 100, () -> { });
+        photo("d_boom_mesa", 4500, () -> { });
+        photo("d_boom_mesa2", 1500, () -> { });
+        photo("d_boom_abandonar", 700, () -> ((BoomScreen) ClientHooks.screen()).testIrse());
+        photo("d_boom_app", 1800, () -> ClientHooks.open(new PhoneScreen(0, "boom")));
+        add("boom no se abre solo", 3500, () -> { });
+        add("boom sigue cerrado", 100, () -> check(ClientHooks.screen() instanceof PhoneScreen && Boom.mesa != null, "boom_no_se_abre_solo"));
+        add("boom abandonar", 900, () -> Boom.send(com.celular.net.BoomNet.Pide.LEAVE));
+        add("boom abandonado", 100, () -> check(Boom.mesa == null, "boom_abandonar"));
+        photo("d_boom_mesa_3", 6500, () -> {
+            Boom.send(com.celular.net.BoomNet.Pide.CREATE, 2, -1);
+            Boom.send(com.celular.net.BoomNet.Pide.START);
+            ClientHooks.open(new BoomScreen(false));
+        });
+        photo("e_draft_app", 2200, () -> {
+            Boom.send(com.celular.net.BoomNet.Pide.LEAVE);
+            ClientHooks.open(new PhoneScreen(0, "draft"));
+        });
+        photo("e_draft_app_abajo", 1000, () -> ((DraftApp) cel().apps[D.APP_DRAFT]).prueba(150));
+        photo("e_draft_sala", 1500, () -> {
+            Draft.send(com.celular.net.DraftNet.Pide.CREATE, 3, "heroes");
+            ClientHooks.open(new DraftScreen());
+        });
+        add("draft empieza", 900, () -> {
+            check(Draft.fase() == 0, "draft_sala " + Draft.fase());
+            Draft.send(com.celular.net.DraftNet.Pide.START);
+        });
+        add("draft jugar", 200, () -> {
+            for (int i = 0; i < 260; i++) {
+                STEPS.add(idx, new Step("draft turno", 400, AutoTest::draftMove));
+            }
+        });
+        photo("e_draft_final", 1200, () -> check(Draft.fase() == 3, "draft_termina " + Draft.fase()));
+        photo("e_draft_final_puntos", 5200, () -> { });
+        add("draft otra", 1500, () -> {
+            Draft.send(com.celular.net.DraftNet.Pide.THEME, 0, "mobs");
+            Draft.send(com.celular.net.DraftNet.Pide.ADD_BOT);
+            Draft.send(com.celular.net.DraftNet.Pide.ADD_BOT);
+            Draft.send(com.celular.net.DraftNet.Pide.START);
+        });
+        photo("e_draft_seis", 2500, () -> { });
+        photo("e_draft_abandonar", 600, () -> ((DraftScreen) ClientHooks.screen()).testIrse());
+        add("draft abandonar", 900, () -> Draft.send(com.celular.net.DraftNet.Pide.LEAVE));
+        add("draft abandonado", 300, () -> {
+            check(Draft.sala == null, "draft_abandonar");
+            close();
+            Prefs.lockScreen = true;
+        });
+    }
+
+    private static int draftFotos;
+
+    /** Un turno mío en la prueba de Draft!: si me alcanza y no va muy cara, doy $1 más; si no, paso. */
+    static void draftMove() {
+        com.google.gson.JsonObject m = Draft.sala;
+        if (m == null || Draft.fase() == 3) {
+            while (idx < STEPS.size() && STEPS.get(idx).name.equals("draft turno")) {
+                STEPS.remove(idx);
+            }
+            return;
+        }
+        com.google.gson.JsonObject yo = null;
+        for (var e : Tiendas.arr(m, "players")) {
+            yo = Tiendas.bool(e.getAsJsonObject(), "me", false) ? e.getAsJsonObject() : yo;
+        }
+        int of = Tiendas.num(m, "bid", 0), num = Tiendas.num(m, "number", 0);
+        if (Draft.fase() == 2 && draftFotos == 2 && num > 2) {
+            draftFotos++;
+            shot("e_draft_vendida");
+        }
+        if (yo == null || !Tiendas.bool(yo, "turn", false)) {
+            return;
+        }
+        if (draftFotos < 2 && num > draftFotos * 5) {
+            shot("e_draft_mi_turno_" + (++draftFotos));
+        }
+        if (of + 1 <= Math.min(5, Tiendas.num(yo, "max", 0))) {
+            Draft.send(com.celular.net.DraftNet.Pide.BID, of + 1, "");
+        } else {
+            Draft.send(com.celular.net.DraftNet.Pide.PASS);
+        }
+    }
+
     /** Las letras por el mundo, la linterna de noche y yo mismo con el celular en tercera persona. */
     private static void enElMundo(Minecraft mc) {
         add("cerro y animales", 5000, () -> {
@@ -840,6 +932,7 @@ public final class AutoTest {
         // ---- el diseño: fundas, cámara con filtros, claro y oscuro (con -Dcelular.autotest.solo=true, esto y una foto de cada app)
         diseno(mc);
         novedades(mc);
+        juegos(mc);
         enElMundo(mc);
         // ---- el celular abierto: bloqueo, inicio y cada app (pantalla de 240 de alto: la más chica que da el juego)
         photo("1_bloqueo", 1800, () -> ClientHooks.openPhone(0));

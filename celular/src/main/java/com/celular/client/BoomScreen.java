@@ -14,11 +14,11 @@ import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 /**
- * Boom! en grande: el celular se pone de lado y crece hasta llenar la pantalla. Arriba los rivales (con cuántas cartas tienen), en
- * medio el mazo y la última carta, abajo tu mano. Antes de empezar es la sala de espera; al terminar, el ganador y los puntos.
+ * Boom! en grande: el celular se pone de lado y crece hasta llenar la pantalla. Todos están sentados alrededor de una mesa: los demás con
+ * sus cartas en la mano, en medio el mazo y las cartas tiradas, y tú abajo. Las cartas vuelan de un lado a otro. Antes de empezar es la
+ * sala de espera; al terminar, el ganador y los puntos.
  */
 public class BoomScreen extends BaseScreen {
     private final boolean animate;
@@ -109,7 +109,9 @@ public class BoomScreen extends BaseScreen {
         D.rrLine(g, px, py, px + pw, py + ph, 18, 0xFF3A3A40);
         // la mesa: fieltro verde
         D.rr(g, sx0, sy0, sx1, sy1, 12, 0xFF14583C);
-        g.fillGradient(sx0 + 4, sy0 + 4, sx1 - 4, sy1 - 4, 0x30FFFFFF, 0x00000000);
+        if (Boom.mesa == null || !Tiendas.bool(Boom.mesa, "started", false)) {
+            g.fillGradient(sx0 + 4, sy0 + 4, sx1 - 4, sy1 - 4, 0x30FFFFFF, 0x00000000);
+        }
         JsonObject m = Boom.mesa;
         if (m == null) {
             center(g, tr("celular.boom.no_table"), (sx0 + sx1) / 2F, (sy0 + sy1) / 2F - 4, 0xFFFFFFFF, 1F);
@@ -122,7 +124,11 @@ public class BoomScreen extends BaseScreen {
         } else {
             drawGame(g, m, mx, my);
             if (Tiendas.bool(m, "over", false)) {
+                irse = false;
                 drawOver(g, m, mx, my);
+            } else if (irse) {
+                preguntaIrse(g, mx, my);
+                return;
             }
         }
         // cerrar (la mesa sigue: se puede volver desde la app)
@@ -146,7 +152,7 @@ public class BoomScreen extends BaseScreen {
             if (i < n) {
                 JsonObject p = ps.get(i).getAsJsonObject();
                 avatar(g, p, x0 + slotW / 2 - 10, y + 6, 16);
-                String name = D.cut(font(), Tiendas.str(p, "name"), (int) ((slotW - 8) / 0.7F));
+                String name = D.cut(font(), Caras.nombre(p), (int) ((slotW - 8) / 0.7F));
                 center(g, name, x0 + (slotW - 4) / 2F, y + 28, 0xFFFFFFFF, 0.7F);
                 if (Tiendas.num(p, "wins", 0) > 0) {
                     center(g, "★ " + Tiendas.num(p, "wins", 0), x0 + (slotW - 4) / 2F, y + 37, 0xFFFFD84A, 0.6F);
@@ -176,124 +182,342 @@ public class BoomScreen extends BaseScreen {
         });
     }
 
-    /** Cara del jugador (o el dibujo del bot). */
     private void avatar(G g, JsonObject p, int x, int y, int size) {
-        if (Tiendas.bool(p, "bot", false)) {
-            String name = Tiendas.str(p, "name");
-            String icon = switch (name) {
-                case "Creeper" -> "minecraft:creeper_head";
-                case "Zombi" -> "minecraft:zombie_head";
-                case "Esqueleto" -> "minecraft:skeleton_skull";
-                case "Enderman" -> "minecraft:ender_eye";
-                case "Ajolote" -> "minecraft:axolotl_bucket";
-                case "Abeja" -> "minecraft:honeycomb";
-                case "Golem" -> "minecraft:iron_block";
-                default -> "minecraft:emerald";
-            };
-            float sc = size / 16F;
-            g.push();
-            g.translate(x, y, 0);
-            g.scale(sc, sc, 1);
-            g.renderItem(Tiendas.stack(icon), 0, 0);
-            g.pop();
-        } else {
-            UUID id;
-            try {
-                id = UUID.fromString(Tiendas.str(p, "id"));
-            } catch (Exception e) {
-                id = new UUID(0, 0);
-            }
-            D.faceRound(g, id, x, y, size, 0xFFFFFFFF);
+        Caras.cara(g, p, x, y, size, 0xFFFFFFFF);
+    }
+
+    // ------------------------------------------------------------------ la mesa
+
+    static final net.minecraft.resources.ResourceLocation CUARTO = com.celular.plat.Ids.mod("textures/gui/cuarto_boom.jpg"),
+            MESA = com.celular.plat.Ids.mod("textures/gui/mesa_boom.png");
+
+    /** Una carta en el aire: {@code c} = -1 si va boca abajo. */
+    private static final class Vuelo {
+        int c;
+        float ax, ay, bx, by, giro;
+        long t0, dura;
+    }
+
+    private record Globo(String t, int color, long at) {
+    }
+
+    private final List<Vuelo> vuelos = new ArrayList<>();
+    /** Las últimas cartas tiradas: carta y cuánto quedó chueca. */
+    private final List<float[]> monton = new ArrayList<>();
+    private final java.util.Map<Integer, Globo> globos = new java.util.HashMap<>();
+    private int[] antes = new int[0];
+    private int rondaAntes = -1, topAntes = -1, colorAntes = -1, versionAntes = -1;
+    private String turnoAntes = "";
+    private boolean irse;
+
+    private float mx0, my0, rx, ry;
+
+    /** Dónde está sentado el jugador {@code k} lugares después de mí (0 = yo) de {@code n}: la orilla de la mesa. */
+    private float[] lugar(int k, int n) {
+        if (k == 0) {
+            return new float[]{mx0, sy1 - 20};
         }
+        int m = n - 1;
+        double a = Math.toRadians(m == 1 ? 270 : m == 2 ? 226 + 88 * (k - 1) : 194 + 152.0 / (m - 1) * (k - 1));
+        return new float[]{mx0 + rx * (float) Math.cos(a), my0 + ry * (float) Math.sin(a)};
+    }
+
+    private int anchoCarta() {
+        return Math.max(22, Math.min(40, (sy1 - sy0) / 7));
+    }
+
+    private float mazoX() {
+        return mx0 - anchoCarta() / 2F - 8;
+    }
+
+    private float montonX() {
+        return mx0 + anchoCarta() / 2F + 8;
+    }
+
+    private float centroY() {
+        return my0 - (sy1 - sy0) * 0.085F;
+    }
+
+    /** Ve qué cambió desde la última vez: cartas que vuelan, lo que grita cada quien. */
+    private void novedades(JsonObject m, JsonArray ps, int seat) {
+        if (versionAntes == Boom.version) {
+            return;
+        }
+        boolean primera = versionAntes < 0;
+        versionAntes = Boom.version;
+        int n = ps.size(), top = Tiendas.num(m, "top", -1), color = Tiendas.num(m, "color", 0), ronda = Tiendas.num(m, "round", 0);
+        long now = System.currentTimeMillis();
+        int[] c = new int[n];
+        for (int i = 0; i < n; i++) {
+            c[i] = Tiendas.num(ps.get(i).getAsJsonObject(), "count", 0);
+        }
+        boolean repartir = ronda != rondaAntes;
+        if (repartir) {
+            monton.clear();
+            globos.clear();
+            choosing = -1;
+        }
+        JsonArray log = Tiendas.arr(m, "log");
+        String[] ult = log.isEmpty() ? new String[]{""} : log.get(log.size() - 1).getAsString().split("\\|");
+        int va = 0;
+        if (!primera || repartir && !Tiendas.bool(m, "over", false)) {
+            boolean nuevaMano = repartir && !primera || repartir && java.util.Arrays.stream(c).allMatch(q -> q == Reglas.HAND);
+            for (int i = 0; i < n; i++) {
+                int mas = nuevaMano ? c[i] : antes.length == n ? c[i] - antes[i] : 0;
+                float[] l = lugar(Math.floorMod(i - seat, n), n);
+                for (int q = 0; q < Math.min(7, mas); q++) {
+                    volar(-1, mazoX(), centroY(), l[0], l[1], now + (nuevaMano ? (q * n + i) * 45L : va++ * 110L), 300);
+                }
+                if (!repartir && mas < 0 && top >= 0) {
+                    volar(top, l[0], l[1], montonX(), centroY(), now, 280);
+                }
+            }
+        }
+        // lo que dice cada quien
+        for (int q = Math.max(0, log.size() - 2); q < log.size() && !primera; q++) {
+            String[] p = log.get(q).getAsString().split("\\|");
+            for (int i = 0; i < n && p.length > 1; i++) {
+                if (Tiendas.str(ps.get(i).getAsJsonObject(), "name").equals(p[1])) {
+                    Globo g = p[0].equals("boom") ? new Globo("¡BOOM!", 0xFFE5484D, now) : p[0].equals("noboom") ? new Globo("+2", 0xFF6B4FB3, now) : null;
+                    if (g != null && (globos.get(i) == null || now - globos.get(i).at > 2500)) {
+                        globos.put(i, g);
+                    }
+                }
+            }
+        }
+        if (top >= 0 && (top != topAntes || ult[0].equals("play") && !primera && !turnName(ps).equals(turnoAntes) || monton.isEmpty())) {
+            monton.add(new float[]{top, monton.isEmpty() ? 4 : (float) (Math.random() * 34 - 17), now + (primera || repartir ? 0 : 260)});
+            while (monton.size() > 6) {
+                monton.remove(0);
+            }
+        }
+        antes = c;
+        topAntes = top;
+        colorAntes = color;
+        rondaAntes = ronda;
+        turnoAntes = turnName(ps);
+    }
+
+    private void volar(int c, float ax, float ay, float bx, float by, long t0, long dura) {
+        Vuelo v = new Vuelo();
+        v.c = c;
+        v.ax = ax;
+        v.ay = ay;
+        v.bx = bx;
+        v.by = by;
+        v.t0 = t0;
+        v.dura = dura;
+        v.giro = (float) (Math.random() * 200 - 100);
+        vuelos.add(v);
+    }
+
+    /** Una carta con giro alrededor de su centro ({@code c} = -1: el revés). */
+    private void girada(G g, int c, float cx, float cy, int w, float grados, float esc) {
+        g.push();
+        g.translate(cx, cy, 0);
+        g.rotate((float) Math.toRadians(grados));
+        g.scale(esc, esc, 1);
+        int h = Math.round(w * 1.45F);
+        if (c < 0) {
+            Boom.back(g, -w / 2, -h / 2, w);
+        } else {
+            Boom.card(g, c, -w / 2, -h / 2, w, false);
+        }
+        g.pop();
     }
 
     private void drawGame(G g, JsonObject m, int mx, int my) {
         JsonArray ps = Tiendas.arr(m, "players");
-        int seat = Tiendas.num(m, "seat", 0);
-        int n = ps.size();
-        int cx = (sx0 + sx1) / 2, W = sx1 - sx0, H = sy1 - sy0;
-        // rivales arriba, en orden de juego a partir de mí
-        int others = n - 1;
-        int ow = Math.min(90, (W - 40) / Math.max(1, others));
-        int ox = cx - others * ow / 2;
+        int seat = Tiendas.num(m, "seat", 0), n = ps.size(), W = sx1 - sx0, H = sy1 - sy0, cw = anchoCarta();
+        long now = System.currentTimeMillis();
+        mx0 = (sx0 + sx1) / 2F;
+        my0 = sy0 + H * 0.585F;
+        rx = W * 0.385F;
+        ry = H * 0.315F;
+        novedades(m, ps, seat);
+        Nitido.imagen(g, CUARTO, 0, 0, 1000, 480, sx0, sy0, W, H, 12, 0xFFFFFFFF);
+        boolean myTurn = Tiendas.bool(m, "myTurn", false), drew = Tiendas.bool(m, "drew", false);
+        int color = Math.min(3, Tiendas.num(m, "color", 0)), dir = Tiendas.num(m, "dir", 1);
+        float left = Math.max(0, Math.min(1, (Tiendas.lng(m, "turnLeft") - (now - Boom.receivedAt)) / 30000F));
+        // los rivales: primero los de más atrás
+        List<Integer> orden = new ArrayList<>();
         for (int k = 1; k < n; k++) {
-            JsonObject p = ps.get((seat + k) % n).getAsJsonObject();
-            int x0 = ox + (k - 1) * ow, y0 = sy0 + 6;
-            boolean turn = Tiendas.bool(p, "turn", false);
-            D.rr(g, x0 + 2, y0, x0 + ow - 2, y0 + 30, 8, turn ? 0x70FFD84A : 0x30000000);
-            avatar(g, p, x0 + 6, y0 + 4, 12);
-            text(g, D.cut(font(), Tiendas.str(p, "name"), (int) ((ow - 28) / 0.65F)), x0 + 21, y0 + 5, 0xFFFFFFFF, 0.65F, true);
-            int count = Tiendas.num(p, "count", 0);
-            int cw = 7;
-            int shown = Math.min(count, Math.max(1, (ow - 40) / 3));
-            for (int i = 0; i < shown; i++) {
-                Boom.back(g, x0 + 21 + i * 3, y0 + 14, cw);
-            }
-            text(g, "x" + count, x0 + ow - 18, y0 + 18, 0xFFFFFFFF, 0.65F, true);
-            if (Tiendas.bool(p, "boom", false) && count <= 1) {
-                D.rr(g, x0 + ow - 30, y0 - 3, x0 + ow - 2, y0 + 6, 4, 0xFFE5484D);
-                text(g, "BOOM!", x0 + ow - 28, y0 - 1, 0xFFFFFFFF, 0.5F, false);
-            }
+            orden.add(k);
         }
-        // centro: mazo, carta de arriba, color en juego y sentido
-        int cardW = Math.max(26, Math.min(40, H / 6));
-        int midY = sy0 + 44 + (H - 44 - cardW * 2 - 30) / 2;
-        int deckX = cx - cardW - 14;
-        Boom.back(g, deckX, midY, cardW);
-        Boom.back(g, deckX + 2, midY - 2, cardW);
-        boolean myTurn = Tiendas.bool(m, "myTurn", false);
-        boolean drew = Tiendas.bool(m, "drew", false);
+        orden.sort((a, b) -> Float.compare(lugar(a, n)[1], lugar(b, n)[1]));
+        int cara = Math.max(18, Math.min(30, H / 8));
+        for (int k : orden) {
+            cuerpo(g, ps.get((seat + k) % n).getAsJsonObject(), lugar(k, n), cara, left, now);
+        }
+        Nitido.imagen(g, MESA, 0, 0, 1000, 480, sx0, sy0, W, H, 12, 0xFFFFFFFF);
+        // el sentido del juego: puntitos del color en juego que corren alrededor de la mesa
+        double vuelta = now / 9000.0 * dir;
+        for (int i = 0; i < 26; i++) {
+            double a = (i / 26.0 + vuelta) * Math.PI * 2;
+            float k = 0.35F + 0.65F * (dir > 0 ? i % 13 : 12 - i % 13) / 12F;
+            D.circle(g, mx0 + rx * 0.62F * (float) Math.cos(a), my0 + ry * 0.60F * (float) Math.sin(a), 0.8F + 1.1F * k, D.alpha(Boom.COLOR[color], 0.25F + 0.6F * k));
+        }
+        for (int k : orden) {
+            rival(g, ps.get((seat + k) % n).getAsJsonObject(), lugar(k, n), cara, (seat + k) % n, now);
+        }
+        // el mazo
+        float dx = mazoX(), cy = centroY();
+        int alto = Math.round(cw * 1.45F), pisos = Math.min(4, 1 + Tiendas.num(m, "deck", 0) / 25);
+        for (int i = 0; i < pisos; i++) {
+            Boom.back(g, Math.round(dx - cw / 2F), Math.round(cy - alto / 2F) - i * 2, cw);
+        }
+        int bx0 = Math.round(dx - cw / 2F), by0 = Math.round(cy - alto / 2F) - (pisos - 1) * 2;
         if (myTurn && !drew) {
-            hits.add(new Hit(deckX, midY - 2, deckX + cardW + 2, midY + Math.round(cardW * 1.45F), () -> Boom.send(BoomNet.Pide.DRAW)));
-            if (in(mx, my, deckX, midY, deckX + cardW, midY + Math.round(cardW * 1.45F))) {
-                D.rrLine(g, deckX + 1, midY - 3, deckX + cardW + 3, midY + Math.round(cardW * 1.45F) - 1, 4, 0xFFFFD84A);
+            float pulso = 0.35F + 0.35F * (float) Math.sin(now / 200.0);
+            boolean h = in(mx, my, bx0, by0, bx0 + cw, by0 + alto + 6);
+            D.rrLine(g, bx0 - 2, by0 - 2, bx0 + cw + 2, by0 + alto + 2, 5, 1.4F, D.alpha(0xFFFFD84A, h ? 1F : pulso));
+            hits.add(new Hit(bx0, by0, bx0 + cw, by0 + alto + 6, () -> Boom.send(BoomNet.Pide.DRAW)));
+        }
+        // las cartas tiradas, unas encima de otras
+        for (int i = 0; i < monton.size(); i++) {
+            float[] c = monton.get(i);
+            if (now >= (long) c[2] || i == 0) {
+                girada(g, (int) c[0], montonX(), cy, cw, c[1], 1F);
             }
         }
-        center(g, tr("celular.boom.deck", Tiendas.num(m, "deck", 0)), deckX + cardW / 2F + 1, midY + cardW * 1.45F + 3, 0xFFBFE3D1, 0.55F);
+        // el color en juego, si la de arriba es un comodín
         int top = Tiendas.num(m, "top", -1);
-        if (top >= 0) {
-            Boom.card(g, top, cx + 6, midY, cardW, false);
+        if (top >= 0 && Reglas.wild(top)) {
+            float q = montonX() + cw / 2F + 8;
+            D.circle(g, q, cy - alto / 2F + 4, 6.5F, 0xFFFFFFFF);
+            D.circle(g, q, cy - alto / 2F + 4, 5.2F, Boom.COLOR[color]);
         }
-        int color = Tiendas.num(m, "color", 0);
-        D.circle(g, cx + 6 + cardW + 14, midY + 10, 7, 0xFFFFFFFF);
-        D.circle(g, cx + 6 + cardW + 14, midY + 10, 6, Boom.COLOR[Math.min(3, color)]);
-        text(g, Tiendas.num(m, "dir", 1) > 0 ? "»" : "«", cx + 6 + cardW + 10, midY + 20, 0xFFFFFFFF, 1.4F, true);
-        // quién juega y el tiempo
-        String who = myTurn ? tr("celular.boom.your_turn") : tr("celular.boom.turn_of", turnName(ps));
-        center(g, who, cx, midY - 12, myTurn ? 0xFFFFD84A : 0xFFE0F2E9, 0.8F);
-        long left = Tiendas.lng(m, "turnLeft") - (System.currentTimeMillis() - Boom.receivedAt);
-        float tk = Math.max(0, Math.min(1, left / 30000F));
-        g.fill(cx - 40, midY - 3, cx + 40, midY - 1, 0x40000000);
-        g.fill(cx - 40, midY - 3, cx - 40 + Math.round(80 * tk), midY - 1, tk < 0.25F ? 0xFFE5484D : 0xFFFFD84A);
-        // lo último que pasó
+        // de quién es el turno y lo último que pasó
         JsonArray log = Tiendas.arr(m, "log");
-        if (!log.isEmpty()) {
-            center(g, logLine(log.get(log.size() - 1).getAsString()), cx, midY + cardW * 1.45F + 12, 0xFFBFE3D1, 0.6F);
-        }
-        // mi mano
+        String dice = log.isEmpty() ? "" : logLine(log.get(log.size() - 1).getAsString(), ps);
+        D.fit(g, font(), dice, mx0, cy + alto / 2F + 5, 0.66F, 0.42F, (int) (rx * 1.1F), 0xFFD9F2E4, true, true);
+        // mi mano, el tiempo y los botones
         drawHand(g, m, mx, my, myTurn, top, color);
-        // botones a la derecha
-        int bx1 = sx1 - 8, bx0 = bx1 - 62;
-        int by = sy1 - 60;
         JsonArray hand = Tiendas.arr(m, "hand");
-        if (myTurn && drew) {
-            button(g, bx0, by, bx1, by + 15, tr("celular.boom.pass"), 0xFF6B6B70, mx, my, () -> Boom.send(BoomNet.Pide.PASS));
-        } else if (myTurn) {
-            button(g, bx0, by, bx1, by + 15, tr("celular.boom.draw"), 0xFF2D8CDB, mx, my, () -> Boom.send(BoomNet.Pide.DRAW));
+        if (myTurn) {
+            float y = sy1 - Math.round(manoAncho() * 1.45F) - 24;
+            String t = ChatFormatting.BOLD + tr("celular.boom.your_turn");
+            float tw = font().width(t) * 0.85F + 16;
+            D.rr(g, mx0 - tw / 2, y, mx0 + tw / 2, y + 12, 6, 0xFFFFD84A);
+            D.fit(g, font(), t, mx0, y + 2.6F, 0.85F, 0.6F, 120, 0xFF4A2D1C, false, true);
+            D.rr(g, mx0 - tw / 2, y + 13.5F, mx0 + tw / 2, y + 15.5F, 1, 0x50000000);
+            D.rr(g, mx0 - tw / 2, y + 13.5F, mx0 - tw / 2 + tw * left, y + 15.5F, 1, left < 0.25F ? 0xFFE5484D : 0xFFFFD84A);
         }
-        JsonObject me = null;
-        for (JsonElement e : ps) {
-            if (Tiendas.bool(e.getAsJsonObject(), "me", false)) {
-                me = e.getAsJsonObject();
-            }
+        int b1 = sx1 - 8, b0 = b1 - 58, by = sy1 - 22;
+        if (myTurn) {
+            button(g, b0, by, b1, by + 15, tr(drew ? "celular.boom.pass" : "celular.boom.draw"), drew ? 0xFF6B6B70 : 0xFF2D8CDB, mx, my,
+                    () -> Boom.send(drew ? BoomNet.Pide.PASS : BoomNet.Pide.DRAW));
         }
-        if (hand.size() == 2 && me != null && !Tiendas.bool(me, "boom", false)) {
-            float pulse = 0.5F + 0.5F * (float) Math.sin(System.currentTimeMillis() / 120.0);
-            button(g, bx0, by + 19, bx1, by + 37, "¡BOOM!", D.mix(0xFFE5484D, 0xFFFF8A3D, pulse), mx, my, () -> Boom.send(BoomNet.Pide.BOOM));
+        JsonObject yo = ps.get(seat).getAsJsonObject();
+        if (hand.size() == 2 && !Tiendas.bool(yo, "boom", false)) {
+            float p = 0.5F + 0.5F * (float) Math.sin(now / 120.0);
+            button(g, b0, by - 22, b1, by - 4, "¡BOOM!", D.mix(0xFFE5484D, 0xFFFF8A3D, p), mx, my, () -> Boom.send(BoomNet.Pide.BOOM));
         }
+        globo(g, seat, mx0 + 70, sy1 - Math.round(manoAncho() * 1.45F) - 14, now);
+        button(g, sx0 + 8, by, sx0 + 62, by + 15, tr("celular.game.leave"), 0xB0604030, mx, my, () -> irse = true);
+        volando(g, now, cw);
         if (choosing >= 0) {
             drawColorPicker(g, mx, my);
         }
+    }
+
+    /** Un rival sentado (la mesa se dibuja encima) y, si le toca, el tiempo alrededor de su cara. */
+    private void cuerpo(G g, JsonObject p, float[] l, int cara, float left, long now) {
+        boolean turno = Tiendas.bool(p, "turn", false);
+        float baja = turno ? (float) Math.sin(now / 260.0) * 0.7F : 0;
+        if (turno) {
+            D.circle(g, l[0], l[1] - cara * 0.9F, cara * 1.05F, D.alpha(0xFFFFD84A, 0.16F + 0.08F * (float) Math.sin(now / 260.0)));
+        }
+        Caras.sentado(g, p, l[0], l[1] + baja, cara, turno ? 0xFFFFD84A : 0xFFFFFFFF);
+        if (turno) {
+            D.arc(g, l[0], l[1] + baja - cara * 0.77F, cara * 0.86F, 1.8F, Math.max(0.02F, left), left < 0.25F ? 0xFFFF6B5E : 0xFFFFD84A);
+        }
+    }
+
+    /** Lo de un rival que va sobre la mesa: sus cartas, su nombre y lo que grita. */
+    private void rival(G g, JsonObject p, float[] l, int cara, int i, long now) {
+        int count = Tiendas.num(p, "count", 0);
+        // sus cartas en abanico, hacia el centro de la mesa
+        float ax = mx0 - l[0], ay = my0 - ry * 0.15F - l[1], d = Math.max(1, (float) Math.hypot(ax, ay));
+        float fx = l[0] + ax / d * 13, fy = l[1] + 9 + ay / d * 5, giro = (float) Math.toDegrees(Math.atan2(-ax, Math.max(14, Math.abs(ay)))) * 0.35F;
+        int ver = Math.min(9, count), w = Math.max(10, cara / 2);
+        float abre = Math.min(11, 54F / Math.max(1, ver));
+        for (int q = 0; q < ver; q++) {
+            float r = (q - (ver - 1) / 2F) * abre;
+            girada(g, -1, fx + r * 0.42F, fy + Math.abs(r) * 0.06F, w, r + giro, 1F);
+        }
+        // placa con su nombre y cuántas le quedan
+        String nom = Caras.nombre(p);
+        float py = fy + w * 0.95F, tw = Math.min(62, font().width(nom) * 0.62F + 10);
+        D.rr(g, fx - tw / 2, py, fx + tw / 2, py + 9, 4.5F, 0xD02A1A10);
+        D.fit(g, font(), nom, fx, py + 2, 0.62F, 0.4F, (int) tw - 6, 0xFFFFFFFF, false, true);
+        float cx = fx + tw / 2 + 5;
+        D.circle(g, cx, py + 4.5F, 5.4F, count <= 1 ? 0xFFE5484D : 0xFFFFFFFF);
+        D.fit(g, font(), ChatFormatting.BOLD + "" + count, cx, py + 2, 0.66F, 0.5F, 10, count <= 1 ? 0xFFFFFFFF : 0xFF2A1A10, false, true);
+        globo(g, i, l[0] + cara * 0.9F, l[1] - cara * 1.6F, now);
+    }
+
+    /** Lo que grita alguien, en un globito que brinca. */
+    private void globo(G g, int i, float x, float y, long now) {
+        Globo q = globos.get(i);
+        if (q == null || now - q.at > 1900) {
+            return;
+        }
+        float k = D.easeOut((now - q.at) / 180F), a = Math.min(1, (1900 - (now - q.at)) / 250F), sc = 0.4F + 0.6F * k;
+        float w = font().width(q.t) * 1.1F + 12;
+        g.push();
+        g.translate(x, y, 0);
+        g.scale(sc, sc, 1);
+        D.rr(g, -w / 2 - 1, -8, w / 2 + 1, 8, 8, D.alpha(0xFFFFFFFF, a));
+        D.rr(g, -w / 2, -7, w / 2, 7, 7, D.alpha(q.color, a));
+        D.fit(g, font(), ChatFormatting.BOLD + q.t, 0, -3.8F, 1.1F, 0.8F, 90, D.alpha(0xFFFFFFFF, a), false, true);
+        g.pop();
+    }
+
+    private void volando(G g, long now, int cw) {
+        vuelos.removeIf(v -> now > v.t0 + v.dura);
+        for (Vuelo v : vuelos) {
+            if (now < v.t0) {
+                continue;
+            }
+            float k = D.easeOut((now - v.t0) / (float) v.dura);
+            float x = v.ax + (v.bx - v.ax) * k, y = v.ay + (v.by - v.ay) * k - (float) Math.sin(k * Math.PI) * 12;
+            girada(g, v.c, x, y, cw, v.giro * (1 - k), v.c >= 0 ? 0.7F + 0.3F * k : 1F - 0.45F * k);
+        }
+    }
+
+    /** ¿Seguro que te vas? */
+    private void preguntaIrse(G g, int mx, int my) {
+        hits.clear();
+        float cx = (sx0 + sx1) / 2F, cy = (sy0 + sy1) / 2F;
+        g.push();
+        g.translate(0, 0, 400);
+        g.fill(sx0, sy0, sx1, sy1, 0x90000000);
+        D.rr(g, cx - 88, cy - 34, cx + 88, cy + 34, 12, 0xFFFFF7EA);
+        D.fit(g, font(), ChatFormatting.BOLD + tr("celular.game.leave_ask"), cx, cy - 24, 1F, 0.6F, 160, 0xFF2A1A10, false, true);
+        D.fit(g, font(), tr("celular.game.leave_sub"), cx, cy - 9, 0.7F, 0.45F, 160, 0xFF7A6A5C, false, true);
+        int a = Math.round(cx), b = Math.round(cy);
+        button(g, a - 78, b + 8, a - 4, b + 24, tr("celular.game.stay"), 0xFF2F9E62, mx, my, () -> irse = false);
+        button(g, a + 4, b + 8, a + 78, b + 24, tr("celular.game.leave"), 0xFFE5484D, mx, my, () -> {
+            Boom.send(BoomNet.Pide.LEAVE);
+            Boom.mesa = null;
+            onClose();
+        });
+        g.pop();
+    }
+
+    private int manoAncho() {
+        return Math.max(20, Math.min(36, (sy1 - sy0) / 6));
+    }
+
+    private static String ganador(JsonObject m) {
+        String w = Tiendas.str(m, "winner");
+        for (JsonElement e : Tiendas.arr(m, "players")) {
+            if (Tiendas.str(e.getAsJsonObject(), "name").equals(w)) {
+                return Caras.nombre(e.getAsJsonObject());
+            }
+        }
+        return w;
     }
 
     private String turnName(JsonArray ps) {
@@ -305,8 +529,13 @@ public class BoomScreen extends BaseScreen {
         return "";
     }
 
-    private String logLine(String l) {
+    private String logLine(String l, JsonArray ps) {
         String[] p = l.split("\\|");
+        for (JsonElement e : ps) {
+            if (p.length > 1 && Tiendas.str(e.getAsJsonObject(), "name").equals(p[1])) {
+                p[1] = Caras.nombre(e.getAsJsonObject());
+            }
+        }
         return switch (p[0]) {
             case "play" -> {
                 int c = Integer.parseInt(p[2]);
@@ -335,12 +564,12 @@ public class BoomScreen extends BaseScreen {
         if (n == 0) {
             return;
         }
-        int maxW = sx1 - sx0 - 90;
-        int cw = Math.max(20, Math.min(36, (sy1 - sy0) / 6));
+        int maxW = sx1 - sx0 - 150;
+        int cw = manoAncho();
         int step = Math.min(cw + 3, n > 1 ? (maxW - cw) / (n - 1) : cw);
         int total = step * (n - 1) + cw;
-        int x0 = (sx0 + sx1 - 70) / 2 - total / 2;
-        int y0 = sy1 - Math.round(cw * 1.45F) - 6;
+        int x0 = (sx0 + sx1) / 2 - total / 2;
+        int y0 = sy1 - Math.round(cw * 1.45F) - 5;
         int hover = -1;
         for (int i = n - 1; i >= 0; i--) {
             int x = x0 + i * step;
@@ -354,7 +583,8 @@ public class BoomScreen extends BaseScreen {
             int c = hand.get(i).getAsInt();
             boolean can = myTurn && Reglas.playable(c, top, color) && (!Tiendas.bool(m, "drew", false) || i == n - 1);
             int lift = i == hover && can ? 8 : can ? 3 : 0;
-            Boom.card(g, c, x0 + i * step, y0 - lift, cw, myTurn && !can);
+            float q = n > 1 ? (i - (n - 1) / 2F) / ((n - 1) / 2F) : 0;       // en arco, como en la mano
+            Boom.card(g, c, x0 + i * step, y0 - lift + Math.round(q * q * 3), cw, myTurn && !can);
         }
         for (int i = 0; i < n; i++) {
             int c = hand.get(i).getAsInt();
@@ -400,7 +630,7 @@ public class BoomScreen extends BaseScreen {
         g.fill(sx0, sy0, sx1, sy1, 0xA0000000);
         D.rr(g, cx - 110, cy - 56, cx + 110, cy + 56, 12, 0xF0101014);
         center(g, "¡BOOM!", cx, cy - 50, 0xFFFFD84A, 1.6F);
-        center(g, tr("celular.boom.winner", Tiendas.str(m, "winner")), cx, cy - 32, 0xFFFFFFFF, 0.9F);
+        center(g, tr("celular.boom.winner", ganador(m)), cx, cy - 32, 0xFFFFFFFF, 0.9F);
         JsonArray ps = Tiendas.arr(m, "players");
         List<JsonObject> order = new ArrayList<>();
         for (JsonElement e : ps) {
@@ -410,7 +640,7 @@ public class BoomScreen extends BaseScreen {
         int y = cy - 18;
         for (int i = 0; i < Math.min(6, order.size()); i++) {
             JsonObject p = order.get(i);
-            text(g, (i + 1) + ". " + Tiendas.str(p, "name"), cx - 90, y, 0xFFFFFFFF, 0.65F, false);
+            text(g, (i + 1) + ". " + Caras.nombre(p), cx - 90, y, 0xFFFFFFFF, 0.65F, false);
             String pts = tr("celular.boom.points", Tiendas.num(p, "points", 0));
             text(g, pts, cx + 90 - font().width(pts) * 0.65F, y, 0xFFBFE3D1, 0.65F, false);
             y += 8;
@@ -457,8 +687,9 @@ public class BoomScreen extends BaseScreen {
     @Override
     protected boolean onKey(int key, int scan, int mods) {
         if (key == 256) {
-            if (choosing >= 0) {
+            if (choosing >= 0 || irse) {
                 choosing = -1;
+                irse = false;
                 return true;
             }
             onClose();
@@ -476,6 +707,10 @@ public class BoomScreen extends BaseScreen {
     }
 
     // ================================================================== para la prueba automática
+
+    void testIrse() {
+        irse = true;
+    }
 
     void testChoose(int idx) {
         choosing = idx;

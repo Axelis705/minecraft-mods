@@ -33,10 +33,11 @@ public final class Doodle {
             lista = o;
             return;
         }
+        int antes = sala == null ? -1 : fase();
         sala = o.has("id") ? o : null;
         receivedAt = System.currentTimeMillis();
-        // empezó la partida y yo andaba en otra app del celular
-        if (sala != null && fase() == 1 && ClientHooks.screen() instanceof PhoneScreen) {
+        // empezó la partida y yo andaba en otra app del celular (si la cerré a la mitad, no se vuelve a abrir sola)
+        if (sala != null && fase() == 1 && (antes == 0 || antes == 4) && ClientHooks.screen() instanceof PhoneScreen) {
             ClientHooks.open(new DoodleScreen(false));
         }
     }

@@ -36,7 +36,7 @@ final class Apps {
 
     /** En el orden de la tienda (el número es el de PhoneScreen.apps, que es el mismo de D.APP_...). */
     static final Info[] ALL = {
-            new Info(17, "pet", 0), new Info(24, "doodle", 0), new Info(18, "boom", 0),
+            new Info(17, "pet", 0), new Info(24, "doodle", 0), new Info(25, "draft", 0), new Info(18, "boom", 0),
             new Info(0, "insta", 1), new Info(21, "xcraft", 1), new Info(16, "shop", 1), new Info(14, "wallet", 1),
             new Info(20, "mobdex", 2), new Info(13, "map", 2), new Info(8, "compass", 2), new Info(7, "weather", 2), new Info(19, "sleep", 2),
             new Info(15, "activity", 2),
@@ -52,7 +52,7 @@ final class Apps {
     /** Las que ya tenía quien jugaba con la versión 1.0.1 (a nadie se le quita nada al actualizar). */
     static final int[] DE_ANTES = {3, 11, 0, 6, STORE, 1, 2, 7, 13, 12, 14, 15, 8, 9, 10, 4, 5};
     /** Las destacadas; en diciembre y los primeros días de enero, las fundas van primero. */
-    private static final int[] DESTACADAS = {17, 24, 20, 16, 18, 21, 22, 0};
+    private static final int[] DESTACADAS = {17, 25, 24, 20, 16, 18, 21, 22, 0};
 
     private static final List<Integer> INSTALADAS = new ArrayList<>();
     /** Recién bajadas y sin abrir (llevan un puntito azul). */

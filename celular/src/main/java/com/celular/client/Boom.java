@@ -36,9 +36,12 @@ public final class Boom {
         if (Tiendas.bool(o, "list", false)) {
             lista = o;
         } else {
+            boolean jugaba = mesa != null && Tiendas.bool(mesa, "started", false) && !Tiendas.bool(mesa, "over", false);
+            boolean conocida = mesa != null;
             mesa = o.has("id") ? o : null;
             receivedAt = System.currentTimeMillis();
-            if (mesa != null && !(ClientHooks.screen() instanceof BoomScreen) && Tiendas.bool(mesa, "started", false)
+            // solo cuando empieza (si la cerraste, no se vuelve a abrir sola: se regresa desde la app)
+            if (mesa != null && conocida && !jugaba && !Tiendas.bool(mesa, "over", false) && !(ClientHooks.screen() instanceof BoomScreen) && Tiendas.bool(mesa, "started", false)
                     && ClientHooks.screen() instanceof PhoneScreen) {
                 ClientHooks.open(new BoomScreen(true));
             }

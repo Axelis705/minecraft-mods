@@ -92,6 +92,11 @@ final class BoomApp extends App {
         if (Boom.mesa != null) {
             pill(g, x0, y, x1, y + 16, tr("celular.boom.back_table"), RED, mx, my, () -> ClientHooks.open(new BoomScreen(true)));
             y += 20;
+            pill(g, x0, y, x1, y + 16, tr("celular.game.leave"), 0x50FFFFFF, mx, my, () -> {
+                Boom.send(BoomNet.Pide.LEAVE);
+                Boom.mesa = null;
+            });
+            y += 22;
         } else {
             pill(g, x0, y, x1, y + 16, tr("celular.boom.vs_bots"), RED, mx, my, () -> {
                 Boom.send(BoomNet.Pide.CREATE, 3, -1);

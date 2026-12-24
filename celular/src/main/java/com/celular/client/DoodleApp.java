@@ -93,6 +93,11 @@ final class DoodleApp extends App {
         if (Doodle.sala != null && !Tiendas.bool(Doodle.sala, "solo", false)) {
             opcion(g, x0, x1, y, D.PLAY, tr("back"), tr("back_sub", Tiendas.str(Doodle.sala, "name")), CORAL, mx, my, () -> ClientHooks.open(new DoodleScreen(false)));
             y += 29;
+            opcion(g, x0, x1, y, D.CLOSE, tr("leave"), tr("leave_sub"), 0xFFB3A494, mx, my, () -> {
+                Doodle.send(DoodleNet.Pide.LEAVE);
+                Doodle.sala = null;
+            });
+            y += 29;
         } else {
             opcion(g, x0, x1, y, D.USER, tr("solo"), tr("solo_sub"), CORAL, mx, my, () -> {
                 Doodle.send(DoodleNet.Pide.CREATE, 1, "");

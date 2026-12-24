@@ -39,6 +39,7 @@ public final class CelularEvents {
             com.celular.tienda.Tiendas.logout(p.getUUID());
             com.celular.cartas.Mesas.leave(Plat.server(p), p.getUUID());
             com.celular.dibujo.Salas.leave(Plat.server(p), p.getUUID());
+            com.celular.draft.Subastas.leave(Plat.server(p), p.getUUID());
             WorldMusic.logout(p.getUUID());
             Jams.leave(Plat.server(p), p.getUUID(), false);
             Speakers.logout(Plat.server(p), p.getUUID());
@@ -78,6 +79,7 @@ public final class CelularEvents {
         com.celular.mascota.Mascotas.stopping(e.getServer());
         com.celular.cartas.Mesas.stopping();
         com.celular.dibujo.Salas.stopping();
+        com.celular.draft.Subastas.stopping();
         com.celular.xcraft.Xcraft.stopping(e.getServer());
     }
 

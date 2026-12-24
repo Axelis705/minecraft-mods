@@ -23,6 +23,7 @@ public final class MascotaEvents {
     //$$     Mascotas.tick(e.server());
     //$$     com.celular.cartas.Mesas.everyTick(e.server());
     //$$     com.celular.dibujo.Salas.everyTick(e.server());
+    //$$     com.celular.draft.Subastas.everyTick(e.server());
     //$$     com.celular.xcraft.XcraftEvents.everyTick(e.server());
     //$$ }
     //#elif MC >= 1.21
@@ -31,6 +32,7 @@ public final class MascotaEvents {
     //$$     Mascotas.tick(e.getServer());
     //$$     com.celular.cartas.Mesas.everyTick(e.getServer());
     //$$     com.celular.dibujo.Salas.everyTick(e.getServer());
+    //$$     com.celular.draft.Subastas.everyTick(e.getServer());
     //$$     com.celular.xcraft.XcraftEvents.everyTick(e.getServer());
     //$$ }
     //#else
@@ -40,6 +42,7 @@ public final class MascotaEvents {
             Mascotas.tick(e.getServer());
             com.celular.cartas.Mesas.everyTick(e.getServer());
             com.celular.dibujo.Salas.everyTick(e.getServer());
+            com.celular.draft.Subastas.everyTick(e.getServer());
             com.celular.xcraft.XcraftEvents.everyTick(e.getServer());
         }
     }
