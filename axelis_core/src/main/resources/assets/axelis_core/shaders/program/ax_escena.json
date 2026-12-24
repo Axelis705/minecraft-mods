@@ -21,6 +21,9 @@
   },
   {
    "name": "Rayos"
+  },
+  {
+   "name": "Volumen"
   }
  ],
  "uniforms": [
@@ -63,6 +66,14 @@
    "values": [
     1.0,
     1.0
+   ]
+  },
+  {
+   "name": "VolumenFuerza",
+   "type": "float",
+   "count": 1,
+   "values": [
+    0.0
    ]
   },
   {

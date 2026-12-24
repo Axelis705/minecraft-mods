@@ -6,7 +6,13 @@ import com.axeliscore.rendimiento.client.ShadersAjenos;
 
 /**
  * (Cliente) Los shaders propios del Core (API 26): luz del sol con sombras, agua con reflejos, resplandor, rayos de luz, rincones con
- * sombra y tres estilos de color. Vienen apagados; se prenden en los ajustes (F8, pestaña Shaders).
+ * sombra y color. Vienen apagados; se prenden en los ajustes (F8, pestaña Shaders), con tres calidades, cada una mejor que la anterior:
+ * <ul>
+ * <li><b>patata</b>: luz y color, viento en las plantas, agua con el cielo reflejado y resplandor. Sin mapa de sombras: para cualquier PC.</li>
+ * <li><b>media</b>: sombras del sol, reflejos de lo que hay alrededor, rayos de sol y rincones con sombra.</li>
+ * <li><b>ultra</b>: sombras que se suavizan con la distancia, luz que se cuela entre los árboles, destellos en el fondo del agua, hojas a
+ * contraluz, charcos con la lluvia y todo con más detalle y más lejos.</li>
+ * </ul>
  * <p>
  * Se apagan solos si hay un paquete de shaders de Oculus/Iris puesto. Con Embeddium (que dibuja el terreno a su manera) quedan los efectos de
  * pantalla: resplandor, rayos, rincones, neblina y color, sin las sombras del sol ni el agua. Si algo falla en una tarjeta de video, se
@@ -14,7 +20,7 @@ import com.axeliscore.rendimiento.client.ShadersAjenos;
  */
 public final class ShadersCore {
     private static Boolean prendidos;
-    private static int estilo = -1, calidad = -1;
+    private static int calidad = -1;
     /** Algo falló al cargarlos o al dibujar: se quedan apagados hasta recargar los recursos (F3 + T). */
     static boolean rotos;
 
@@ -54,22 +60,15 @@ public final class ShadersCore {
         //#endif
     }
 
-    public static Estilo estilo() {
-        if (estilo < 0) {
-            estilo = Config.of(AxelisCore.MODID).num("shaders_estilo", 0, 0, Estilo.values().length - 1, "Estilo: 0 cálido, 1 fantasía, 2 natural");
-        }
-        return Estilo.values()[estilo];
-    }
+    /** Las calidades, de la más ligera a la mejor. */
+    public static final int PATATA = 0, MEDIA = 1, ULTRA = 2;
+    /** Sus nombres para los textos y las pruebas. */
+    public static final String[] CALIDADES = {"patata", "media", "ultra"};
 
-    public static void estilo(Estilo e) {
-        estilo = e.ordinal();
-        Config.of(AxelisCore.MODID).set("shaders_estilo", estilo);
-    }
-
-    /** 0 ligera, 1 media, 2 alta. */
+    /** La calidad elegida: {@link #PATATA}, {@link #MEDIA} o {@link #ULTRA}. */
     public static int calidad() {
         if (calidad < 0) {
-            calidad = Config.of(AxelisCore.MODID).num("shaders_calidad", 1, 0, 2, "Calidad: 0 ligera, 1 media, 2 alta");
+            calidad = Config.of(AxelisCore.MODID).num("shaders_calidad", 1, 0, 2, "Calidad de los shaders: 0 patata, 1 media, 2 ultra");
         }
         return calidad;
     }

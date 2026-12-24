@@ -1,7 +1,6 @@
 package com.axeliscore.test;
 
 import com.axeliscore.rendimiento.client.RendimientoCliente;
-import com.axeliscore.shaders.client.Estilo;
 import com.axeliscore.shaders.client.ShadersCore;
 //#if MC < 1.21.2
 import com.axeliscore.shaders.client.Sombreado;
@@ -22,6 +21,19 @@ final class ShadersScenario {
         });
         t.add("medido " + que, 50, () -> t.log(String.format(java.util.Locale.ROOT, "FPS %s = %.1f", que,
                 (RendimientoCliente.cuadros - cuadros0) * 1e9 / (System.nanoTime() - t0))));
+    }
+
+    /** La misma foto en cada calidad: cada una se tiene que ver mejor que la anterior. */
+    private static void porCalidad(ClientTest.Script t, String foto, int ms, Runnable antes) {
+        for (int c = 0; c < ShadersCore.CALIDADES.length; c++) {
+            int q = c;
+            t.photo(foto + "_" + ShadersCore.CALIDADES[c], q == 0 ? ms + 700 : 900, () -> {
+                if (q == 0) {
+                    antes.run();
+                }
+                ShadersCore.calidad(q);
+            });
+        }
     }
 
     static void shaders(ClientTest.Script t) {
@@ -91,7 +103,7 @@ final class ShadersScenario {
         });
         medir(t, "sin shaders");
         t.add("prender", 4000, () -> {
-            ShadersCore.estilo(Estilo.CALIDO);
+            ShadersCore.calidad(ShadersCore.MEDIA);
             ShadersCore.prender(true);
         });
         t.add("van", 100, () -> {
@@ -103,63 +115,49 @@ final class ShadersScenario {
             t.log("pedazos en el mapa de sombras: " + Sombreado.pedazos);
             //#endif
         });
-        medir(t, "con shaders (calidad media)");
-        for (Estilo e : Estilo.values()) {
-            t.photo("1_dia_" + e.clave, 900, () -> ShadersCore.estilo(e));
+        for (int c = 0; c < ShadersCore.CALIDADES.length; c++) {
+            int q = c;
+            t.add("calidad " + q, 2500, () -> ShadersCore.calidad(q));
+            medir(t, "con shaders (" + ShadersCore.CALIDADES[c] + ")");
         }
-        t.photo("2_casa", 1200, () -> {
-            ShadersCore.estilo(Estilo.CALIDO);
-            t.lookFrom(13.5, -58.5, 5.5, 13.2, -57.5, 16);
+        porCalidad(t, "1_dia", 100, () -> {
         });
-        t.photo("2_criaturas", 1500, () -> {
+        porCalidad(t, "2_casa", 1200, () -> t.lookFrom(13.5, -58.5, 5.5, 13.2, -57.5, 16));
+        porCalidad(t, "2_criaturas", 1500, () -> {
             t.cmd("summon minecraft:horse 6 -60 8 {NoAI:1b,Tame:1b,Rotation:[120f,0f],ArmorItem:{id:\"minecraft:diamond_horse_armor\",Count:1b}}");
             t.cmd("summon minecraft:sheep 9 -60 9 {NoAI:1b,Color:14b,Rotation:[200f,0f]}");
             t.cmd("setblock 7 -60 11 minecraft:chest[facing=north]");
             t.lookFrom(7, -58.6, 3.5, 7.5, -59.4, 9);
         });
-        t.photo("2_yo", 1500, () -> {
-            Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
-            t.lookFrom(3, -60, 6, 12, -59, 14);
-        });
-        t.add("primera persona", 100, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
-        t.photo("3_lago", 1200, () -> t.lookFrom(-5, -58.8, 12, -5, -61, 24));
-        t.photo("3_lago_cerca", 1200, () -> t.lookFrom(-5, -60.4, 15.2, -5, -61.4, 19));
+        porCalidad(t, "3_lago", 1200, () -> t.lookFrom(-5, -58.8, 12, -5, -61, 24));
         t.photo("3_bajo_el_agua", 1500, () -> t.lookFrom(-5, -63, 18, -5, -61.8, 25));
         t.photo("4_cueva", 1200, () -> t.lookFrom(31, -60, 5.5, 30, -59.2, 12));
-        t.photo("4_dentro_casa", 1200, () -> t.lookFrom(15.5, -59, 20.5, 11, -58, 15));
-        t.photo("5_atardecer", 1800, () -> {
+        porCalidad(t, "4_dentro_casa", 1200, () -> t.lookFrom(15.5, -59, 20.5, 11, -58, 15));
+        porCalidad(t, "5_atardecer", 1800, () -> {
             t.cmd("time set 12200");
             t.lookFrom(10, -58, 8.5, -8, -57, 14);
         });
-        t.photo("5_atardecer_fantasia", 900, () -> ShadersCore.estilo(Estilo.FANTASIA));
+        // mirando al sol entre los árboles
+        porCalidad(t, "5_contraluz", 1800, () -> {
+            t.cmd("time set 11000");
+            t.lookFrom(-7, -59, 13.5, -18, -56.5, 14.5);
+        });
         t.photo("5_atardecer_lago", 1200, () -> {
-            ShadersCore.estilo(Estilo.CALIDO);
+            t.cmd("time set 12200");
             t.lookFrom(6.5, -59.5, 22, -8, -60.5, 22);
         });
-        t.photo("6_noche", 1800, () -> {
+        porCalidad(t, "6_noche", 1800, () -> {
             t.cmd("time set 18000");
             t.lookFrom(10, -58, 2.5, 12, -58.5, 16);
         });
-        t.photo("6_noche_fantasia", 900, () -> ShadersCore.estilo(Estilo.FANTASIA));
-        t.photo("6_noche_lago", 1200, () -> t.lookFrom(-5, -58.8, 12, -5, -61, 24));
-        t.photo("6_noche_sin", 900, () -> ShadersCore.prender(false));
-        t.photo("7_lluvia", 6000, () -> {
-            ShadersCore.prender(true);
-            ShadersCore.estilo(Estilo.NATURAL);
+        porCalidad(t, "7_lluvia", 6000, () -> {
             t.cmd("time set 6000");
             t.cmd("weather rain");
             t.lookFrom(2.5, -58, -3.5, 1, -58.5, 20);
         });
-        t.photo("8_mediodia_alta", 5000, () -> {
-            t.cmd("weather clear");
-            ShadersCore.estilo(Estilo.CALIDO);
-            ShadersCore.calidad(2);
-        });
-        medir(t, "con shaders (calidad alta)");
-        t.photo("8_mediodia_ligera", 1500, () -> ShadersCore.calidad(0));
-        medir(t, "con shaders (calidad ligera)");
+        t.add("despejar", 5000, () -> t.cmd("weather clear"));
         t.photo("9_nether", 9000, () -> {
-            ShadersCore.calidad(1);
+            ShadersCore.calidad(ShadersCore.ULTRA);
             t.cmd("execute in minecraft:the_nether run fill -8 60 -8 12 72 20 minecraft:air");
             t.cmd("execute in minecraft:the_nether run fill -8 59 -8 12 59 20 minecraft:netherrack");
             t.cmd("execute in minecraft:the_nether run fill -2 59 6 4 59 10 minecraft:lava");

@@ -52,6 +52,15 @@ vec3 desdePantalla(vec2 s, float z) {
     return p.xyz / p.w;
 }
 
+/* Los destellos que hace el sol en el fondo al pasar por las olas. */
+float destellos(vec2 p, float t) {
+    vec2 q = p + 0.55 * vec2(sin(p.y * 1.3 + t * 0.9), sin(p.x * 1.1 - t * 0.75));
+    float a = 1.0 - abs(sin(q.x * 1.55 + 0.8 * sin(q.y * 1.25 + t * 0.6)));
+    float b = 1.0 - abs(sin((q.y * 0.86 - q.x * 0.5) * 1.75 + 0.8 * sin(q.x * 1.4 - t * 0.7)));
+    float c = 1.0 - abs(sin((q.y * 0.86 + q.x * 0.5) * 1.75 + 0.8 * sin(q.x * 0.9 + t * 0.5)));
+    return pow(a, 7.0) + pow(b, 7.0) + pow(c, 7.0);
+}
+
 vec3 cieloEn(vec3 r) {
     float h = clamp(r.y, 0.0, 1.0);
     return mix(FogColor.rgb, CieloColor, pow(h, 0.55));
@@ -78,6 +87,19 @@ void main() {
         on = normalize(vec3(-g.x, 1.0, -g.y)) * sign(n.y);
     }
     vec3 claridad = iluminar(rel, vec3(0.0, 1.0, 0.0), luz, 0.0, sol);
+    if (Modo < 0.5) {
+        // patata: transparente como la de siempre, con el cielo y el sol reflejados
+        float r0 = clamp(1.0 - max(dot(-mira, on), 0.0), 0.0, 1.0);
+        float f0 = 0.04 + 0.96 * pow(r0, 5.0);
+        vec3 rf = reflect(mira, on);
+        rf.y = abs(rf.y);
+        float g0 = dot(tinte.rgb, vec3(0.3, 0.5, 0.2));
+        vec3 fondo = mix(vec3(g0), tinte.rgb, 0.6) * claridad * vec3(0.55, 0.92, 0.98);
+        vec3 c0 = mix(fondo, mix(fondo, cieloEn(rf), smoothstep(0.3, 0.9, luz.y)), f0 * (1.0 - EnAgua));
+        c0 += SolColor * pow(max(dot(rf, SolDir), 0.0), 320.0) * 2.0 * sol * (1.0 - EnAgua);
+        fragColor = vec4(mix(hombro(c0), FogColor.rgb, niebla), mix(0.62, 0.95, f0));
+        return;
+    }
     // el fondo, visto a través del agua y un poco torcido por las olas
     vec2 torcido = aqui + on.xz * 0.045 / (1.0 + distancia * 0.05) * step(0.5, abs(n.y));
     float zf = texture(Fondo, torcido).r;
@@ -86,7 +108,11 @@ void main() {
         zf = texture(Fondo, aqui).r;
     }
     vec3 atras = texture(Escena, torcido).rgb;
-    float grueso = length(desdePantalla(torcido, zf) - rel);
+    vec3 abajo = desdePantalla(torcido, zf);
+    float grueso = length(abajo - rel);
+    if (Modo > 1.5 && EnAgua < 0.5 && zf < 1.0) {
+        atras += atras * SolColor * destellos((abajo + Camara).xz * 0.9, Tiempo) * sol * exp(-grueso * 0.16) * smoothstep(0.05, 0.6, grueso) * 1.5;
+    }
     vec3 tono = tinte.rgb * AguaTinte;
     if (EnAgua > 0.5) {
         // desde abajo: la superficie se ve clara y torcida
@@ -105,13 +131,17 @@ void main() {
     float abierto = smoothstep(0.3, 0.9, luz.y);
     vec3 reflejo = mix(cuerpo * 0.5, cieloEn(r), abierto);
     if (Reflejos > 0.5) {
-        float paso = 0.35;
+        bool fino = Reflejos > 1.5;
+        float paso = fino ? 0.18 : 0.35;
         vec3 p = rel;
         float ruido = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
         p += r * paso * ruido;
-        for (int i = 0; i < 26; i++) {
+        for (int i = 0; i < 56; i++) {
+            if (!fino && i >= 26) {
+                break;
+            }
             p += r * paso;
-            paso *= 1.17;
+            paso *= fino ? 1.09 : 1.17;
             vec4 c = ProjMat * ModelViewMat * vec4(p, 1.0);
             if (c.w <= 0.0) {
                 break;
@@ -124,6 +154,21 @@ void main() {
             if (z < s.z && z < 1.0) {
                 float hueco = length(p) - length(desdePantalla(s.xy, z));
                 if (hueco < paso * 2.2) {
+                    if (fino) {
+                        // se afina el punto exacto donde toca
+                        vec3 a = p - r * paso, b = p;
+                        for (int k = 0; k < 5; k++) {
+                            vec3 m = (a + b) * 0.5;
+                            vec4 cm = ProjMat * ModelViewMat * vec4(m, 1.0);
+                            vec3 sm = cm.xyz / cm.w * 0.5 + 0.5;
+                            if (texture(Fondo, sm.xy).r < sm.z) {
+                                b = m;
+                                s = sm;
+                            } else {
+                                a = m;
+                            }
+                        }
+                    }
                     vec2 borde = smoothstep(vec2(0.0), vec2(0.12), s.xy) * smoothstep(vec2(0.0), vec2(0.12), 1.0 - s.xy);
                     reflejo = mix(reflejo, texture(Escena, s.xy).rgb, borde.x * borde.y);
                 }

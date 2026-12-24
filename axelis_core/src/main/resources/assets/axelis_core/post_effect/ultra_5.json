@@ -161,44 +161,44 @@
       "name": "Sombras",
       "type": "vec3",
       "value": [
-       0.99,
-       1.0,
-       1.02
+       0.97,
+       0.98,
+       1.06
       ]
      },
      {
       "name": "BrilloFuerza",
       "type": "float",
-      "value": 1.029
+      "value": 2.205
      },
      {
       "name": "Luces",
       "type": "vec3",
       "value": [
-       1.01,
+       1.05,
        1.0,
-       0.98
+       0.94
       ]
      },
      {
       "name": "Exposicion",
       "type": "float",
-      "value": 1.0
+      "value": 1.03
      },
      {
       "name": "Saturacion",
       "type": "float",
-      "value": 1.02
+      "value": 1.16
      },
      {
       "name": "Contraste",
       "type": "float",
-      "value": 1.05
+      "value": 1.08
      },
      {
       "name": "Vineta",
       "type": "float",
-      "value": 0.12
+      "value": 0.22
      }
     ]
    }

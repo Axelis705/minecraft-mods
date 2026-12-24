@@ -1,6 +1,8 @@
 // La luz de los shaders propios del Core: sol (con su sombra), cielo y bloques que alumbran, cada uno con su color.
 uniform sampler2D Sampler2;
 uniform sampler2DShadow MapaSombra;
+// lo mismo que MapaSombra, pero para leer a qué distancia quedó cada cosa (escrito en el color)
+uniform sampler2D MapaLejos;
 uniform mat4 SombraMat;
 uniform vec3 SolDir;
 uniform vec3 SolColor;
@@ -8,6 +10,10 @@ uniform vec3 AmbColor;
 uniform vec3 BloqueColor;
 uniform float SombraFuerza;
 uniform float Pixel;
+// 0 patata, 1 media, 2 ultra
+uniform float Modo;
+// cuánto del mapa mide un bloque
+uniform float Escala;
 
 // El mapa de sombras tiene más detalle cerca del jugador (la misma cuenta que en ax_sombra.vsh).
 float encoge(vec2 p) {
@@ -21,6 +27,10 @@ float solVisible(vec3 rel, vec3 n, float cielo) {
     if (abierto <= 0.0) {
         return 0.0;
     }
+    if (Modo < 0.5) {
+        // sin mapa: donde no llega todo el cielo (bajo un árbol, un techo) se toma como sombra
+        return smoothstep(0.79, 0.925, cielo);
+    }
     vec2 plano = (SombraMat * vec4(rel, 1.0)).xy;
     float f = encoge(plano);
     vec3 q = (SombraMat * vec4(rel + n * (0.05 + 0.3 * f), 1.0)).xyz;
@@ -28,10 +38,35 @@ float solVisible(vec3 rel, vec3 n, float cielo) {
     if (d > 0.98) {
         return abierto;
     }
-    q.xy /= encoge(q.xy);
+    float cerca = encoge(q.xy);
+    q.xy /= cerca;
     q = q * 0.5 + 0.5;
     q.z -= 0.0004;
     float s = 0.0;
+    if (Modo > 1.5) {
+        // la sombra es nítida junto a lo que la hace y se va borrando mientras más lejos cae
+        float giro = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 6.2831853;
+        float bloque = Escala / cerca, tapa = 0.0, n = 0.0;
+        for (int i = 0; i < 8; i++) {
+            float a = float(i) * 2.3999632 + giro;
+            vec3 l = textureLod(MapaLejos, q.xy + vec2(cos(a), sin(a)) * sqrt((float(i) + 0.5) / 8.0) * bloque * 1.1, 0.0).rgb;
+            float z = dot(l, vec3(1.0, 1.0 / 255.0, 1.0 / 65025.0));
+            if (z < q.z) {
+                tapa += z;
+                n += 1.0;
+            }
+        }
+        if (n < 0.5) {
+            return abierto;
+        }
+        float ancho = clamp((q.z - tapa / n) * 320.0 * 0.055, 0.03, 0.9) * bloque;
+        ancho = max(ancho, Pixel * 0.9);
+        for (int i = 0; i < 16; i++) {
+            float a = float(i) * 2.3999632 + giro;
+            s += texture(MapaSombra, vec3(q.xy + vec2(cos(a), sin(a)) * sqrt((float(i) + 0.5) / 16.0) * ancho, q.z));
+        }
+        return mix(s / 16.0, 1.0, smoothstep(0.8, 0.98, d)) * abierto;
+    }
     for (int i = -1; i <= 1; i++) {
         for (int j = -1; j <= 1; j++) {
             s += texture(MapaSombra, vec3(q.xy + vec2(i, j) * Pixel * 1.2, q.z));

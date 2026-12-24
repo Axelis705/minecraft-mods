@@ -5,6 +5,8 @@ uniform sampler2D DiffuseSampler;
 uniform sampler2D Fondo;
 uniform sampler2D Oclusion;
 uniform sampler2D Rayos;
+uniform sampler2D Volumen;
+uniform float VolumenFuerza;
 uniform mat4 InvMat;
 uniform vec3 SolDir;
 uniform vec3 SolBrillo;
@@ -46,7 +48,7 @@ void main() {
         float n = (1.0 - exp(-max(lejos - 12.0, 0.0) / Lejos * 1.6)) * Neblina;
         c.rgb = mix(c.rgb, aire, clamp(n, 0.0, 0.85));
     }
-    c.rgb = encender(c.rgb, SolBrillo * texture(Rayos, uv).r * RayosFuerza);
+    c.rgb = encender(c.rgb, SolBrillo * (texture(Rayos, uv).r * RayosFuerza + texture(Volumen, uv).r * VolumenFuerza));
     if (BajoAgua > 0.5) {
         // debajo del agua: verde azulado en vez de azul oscuro, y más claro mientras más cerca
         float luz = dot(c.rgb, vec3(0.25, 0.55, 0.2));

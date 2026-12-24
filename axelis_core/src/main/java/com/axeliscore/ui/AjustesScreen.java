@@ -112,7 +112,7 @@ public class AjustesScreen extends UiScreen {
         });
     }
 
-    /** Los shaders propios: prenderlos, el estilo y la calidad. Se ven al momento detrás de la ventana. */
+    /** Los shaders propios: prenderlos y la calidad. Se ven al momento detrás de la ventana. */
     private void shaders(int x, int y) {
         int w = pw - 24;
         if (!com.axeliscore.shaders.client.ShadersCore.hay()) {
@@ -120,31 +120,23 @@ public class AjustesScreen extends UiScreen {
             return;
         }
         add(interruptor(x, y, w, "shaders", com.axeliscore.shaders.client.ShadersCore.elegidos(), com.axeliscore.shaders.client.ShadersCore::prender));
-        // el estilo: tres botones; el elegido lleva su diamante
-        com.axeliscore.shaders.client.Estilo[] es = com.axeliscore.shaders.client.Estilo.values();
-        int bw = (w - (es.length - 1) * 6) / es.length;
-        for (int i = 0; i < es.length; i++) {
-            com.axeliscore.shaders.client.Estilo e = es[i];
-            boolean este = com.axeliscore.shaders.client.ShadersCore.estilo() == e;
-            add(new Button(x + i * (bw + 6), y + 24, bw, 18, (este ? "\u25C6 " : "") + Component.translatable("axelis_core.ajustes.shaders." + e.clave).getString(), () -> {
-                com.axeliscore.shaders.client.ShadersCore.estilo(e);
+        // la calidad: tres botones, de la más ligera a la mejor; la elegida lleva su diamante
+        String[] cs = com.axeliscore.shaders.client.ShadersCore.CALIDADES;
+        int bw = (w - (cs.length - 1) * 6) / cs.length;
+        for (int i = 0; i < cs.length; i++) {
+            int c = i;
+            Component nombre = Component.translatable("axelis_core.ajustes.shaders." + cs[i]);
+            add(new Button(x + i * (bw + 6), y + 24, bw, 18, (com.axeliscore.shaders.client.ShadersCore.calidad() == c ? "\u25C6 " : "") + nombre.getString(), () -> {
+                com.axeliscore.shaders.client.ShadersCore.calidad(c);
                 llenar();
-            }).card(new InfoCard(Component.translatable("axelis_core.ajustes.shaders." + e.clave))
-                    .text(Component.translatable("axelis_core.ajustes.shaders." + e.clave + ".ayuda"))));
+            }).card(new InfoCard(nombre).text(Component.translatable("axelis_core.ajustes.shaders." + cs[i] + ".ayuda"))));
         }
-        // en 26.x solo hay efectos de pantalla: la calidad no cambia nada
-        //#if MC < 1.21.2
-        int c = com.axeliscore.shaders.client.ShadersCore.calidad();
-        add(new Button(x, y + 48, w, 18, Component.translatable("axelis_core.ajustes.shaders.calidad",
-                Component.translatable("axelis_core.ajustes.shaders.calidad." + c)).getString(), () -> {
-            com.axeliscore.shaders.client.ShadersCore.calidad((c + 1) % 3);
-            llenar();
-        }).card(new InfoCard(Component.translatable("axelis_core.ajustes.shaders.calidad", Component.translatable("axelis_core.ajustes.shaders.calidad." + c)))
-                .text(Component.translatable("axelis_core.ajustes.shaders.calidad.ayuda"))));
-        //#endif
-        add(linea(x, y + 76, w, () -> Component.translatable("axelis_core.ajustes.shaders.fps", com.axeliscore.rendimiento.client.RendimientoCliente.fps()).getString(), true));
+        // qué trae la elegida, sin tener que pasar el cursor
+        add(linea(x, y + 50, w, () -> Component.translatable("axelis_core.ajustes.shaders."
+                + cs[com.axeliscore.shaders.client.ShadersCore.calidad()] + ".trae").getString(), false));
+        add(linea(x, y + 70, w, () -> Component.translatable("axelis_core.ajustes.shaders.fps", com.axeliscore.rendimiento.client.RendimientoCliente.fps()).getString(), true));
         // por qué no se ven, si están prendidos y no salen (o salen a medias)
-        add(linea(x, y + 88, w, () -> {
+        add(linea(x, y + 82, w, () -> {
             String que = com.axeliscore.shaders.client.ShadersCore.aviso();
             return que == null ? "" : Component.translatable("axelis_core.ajustes.shaders." + que).getString();
         }, false));

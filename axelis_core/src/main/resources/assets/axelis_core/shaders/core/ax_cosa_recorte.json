@@ -26,6 +26,9 @@
   },
   {
    "name": "MapaSombra"
+  },
+  {
+   "name": "MapaLejos"
   }
  ],
  "uniforms": [
@@ -198,6 +201,22 @@
    "count": 1,
    "values": [
     0.0005
+   ]
+  },
+  {
+   "name": "Modo",
+   "type": "float",
+   "count": 1,
+   "values": [
+    1.0
+   ]
+  },
+  {
+   "name": "Escala",
+   "type": "float",
+   "count": 1,
+   "values": [
+    0.0057
    ]
   },
   {

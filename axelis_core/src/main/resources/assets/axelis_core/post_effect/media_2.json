@@ -47,7 +47,7 @@
      {
       "name": "Umbral",
       "type": "float",
-      "value": 0.596
+      "value": 0.748
      }
     ]
    }
@@ -161,44 +161,44 @@
       "name": "Sombras",
       "type": "vec3",
       "value": [
-       0.99,
-       1.0,
-       1.02
+       0.98,
+       0.98,
+       1.045
       ]
      },
      {
       "name": "BrilloFuerza",
       "type": "float",
-      "value": 0.861
+      "value": 0.925
      },
      {
       "name": "Luces",
       "type": "vec3",
       "value": [
-       1.01,
+       1.035,
        1.0,
-       0.98
+       0.95
       ]
      },
      {
       "name": "Exposicion",
       "type": "float",
-      "value": 1.0
+      "value": 1.02
      },
      {
       "name": "Saturacion",
       "type": "float",
-      "value": 1.02
+      "value": 1.13
      },
      {
       "name": "Contraste",
       "type": "float",
-      "value": 1.05
+      "value": 1.07
      },
      {
       "name": "Vineta",
       "type": "float",
-      "value": 0.12
+      "value": 0.2
      }
     ]
    }

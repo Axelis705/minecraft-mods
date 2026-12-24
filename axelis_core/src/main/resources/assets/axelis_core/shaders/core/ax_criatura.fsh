@@ -27,7 +27,9 @@ void main() {
         discard;
     }
     if (EnSombra > 0.5) {
-        fragColor = vec4(1.0);
+        // a qué distancia queda, repartido en rojo, verde y azul
+        vec3 l = fract(gl_FragCoord.z * vec3(1.0, 255.0, 65025.0));
+        fragColor = vec4(l - vec3(l.yz / 255.0, 0.0), 1.0);
         return;
     }
     vec4 c = tex * tinte * ColorModulator;
