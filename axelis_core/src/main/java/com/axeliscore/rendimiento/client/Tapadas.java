@@ -57,7 +57,7 @@ public final class Tapadas {
     private static ClientLevel mundo;
     private static boolean prendido;
     private static long gastado, cuadro;
-    private static int cuentaCriaturas, cuentaBloques, vistas;
+    private static int cuentaCriaturas, cuentaBloques, vistas, vacias;
     /** Lo del cuadro pasado: cuántas criaturas y bloques no se dibujaron, y cuántas criaturas pasaron por aquí (0 = no hay enganche). */
     public static int criaturasTapadas, bloquesTapados, miradas;
     /** (Pruebas) Cuánto se gastó mirando en el cuadro pasado, en microsegundos. */
@@ -68,12 +68,16 @@ public final class Tapadas {
 
     /** Al empezar cada cuadro (cuando se coloca la cámara). */
     static void cuadro() {
-        criaturasTapadas = cuentaCriaturas;
-        bloquesTapados = cuentaBloques;
-        miradas = vistas;
-        gasto = gastado / 1000;
-        cuentaCriaturas = cuentaBloques = vistas = 0;
-        gastado = 0;
+        // en 26.x la cámara se coloca dos veces por cuadro: la vuelta en la que no se preguntó nada no cuenta
+        if (vistas > 0 || ++vacias > 3) {
+            vacias = 0;
+            criaturasTapadas = cuentaCriaturas;
+            bloquesTapados = cuentaBloques;
+            miradas = vistas;
+            gasto = gastado / 1000;
+            cuentaCriaturas = cuentaBloques = vistas = 0;
+            gastado = 0;
+        }
         cuadro++;
         trozo = null;
         Minecraft mc = Minecraft.getInstance();

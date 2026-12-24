@@ -361,7 +361,8 @@ jobs:
           mkdir -p jars
           cp $(ls $PRUEBA/build/libs/core_prueba-*.jar | grep -vE -- '-(dev|sources|slim)\.jar$' | head -1) jars/
           python3 tools/jarjar.py jars/core_prueba-*.jar $(ls $CORE/build/libs/axelis_core-*.jar | grep -vE -- '-(dev|sources|slim)\.jar$' | head -1)
-          unzip -p $CORE/build/libs/axelis_core-*.jar META-INF/MANIFEST.MF
+          ls -la $CORE/build/libs $PRUEBA/build/libs jars
+          unzip -p "$(ls $CORE/build/libs/axelis_core-*.jar | grep -vE -- '-(dev|sources|slim)\.jar$' | head -1)" META-INF/MANIFEST.MF
       - name: Bajar los mods vecinos de Modrinth
         run: |
           mkdir -p otros
