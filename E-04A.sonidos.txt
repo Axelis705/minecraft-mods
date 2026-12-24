@@ -1,0 +1,6 @@
+60	minecraft:sounds/block/azalea_leaves/break4.ogg	0.850	0.736	0.50	-59.50	42.50	false	LINEAR	4.89	-58.30	46.58	142.6	16.0	block
+61	minecraft:sounds/random/click_stereo.ogg	0.250	1.800	0.00	0.00	0.00	true	NONE	4.89	-58.30	46.58	142.6	16.0	master
+61	minecraft:sounds/item/book/open_flip3.ogg	2.000	1.000	1.50	-60.00	40.38	false	LINEAR	4.89	-58.30	46.58	142.6	32.0	player
+61	navidad:sounds/cascabel.ogg	0.800	1.500	1.50	-60.00	40.38	false	LINEAR	4.89	-58.30	46.58	142.6	16.0	player
+121	minecraft:sounds/block/amethyst/shimmer.ogg	0.200	1.200	0.50	-59.50	42.50	false	LINEAR	4.84	-58.33	46.48	142.4	16.0	block
+121	navidad:sounds/cascabeles.ogg	0.900	1.100	0.50	-59.50	42.50	false	LINEAR	4.84	-58.33	46.48	142.4	16.0	block

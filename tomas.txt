@@ -1,0 +1,8 @@
+E-03A 480 cuadros a 60 fps 14M
+E-04A 420 cuadros a 60 fps 11M
+E-07A 480 cuadros a 60 fps 13M
+E-07B 480 cuadros a 60 fps 8.8M
+E-08A 420 cuadros a 60 fps 12M
+E-08B 420 cuadros a 60 fps 8.2M
+E-11A 420 cuadros a 60 fps 18M
+E-11B 420 cuadros a 60 fps 29M
