@@ -56,7 +56,10 @@ final class Laminas {
                 switch (id) {
                     case "ender_dragon" -> k = 0.95;
                     case "phantom" -> k = 0.32;
-                    case "ghast" -> k = 0.62;
+                    case "ghast" -> k = 0.46;
+                    case "chicken" -> k = 0.52;
+                    case "hoglin", "zoglin" -> k = 0.66;
+                    case "llama", "witch", "drowned", "warden" -> k = 0.7;
                     case "elder_guardian", "guardian" -> k = 0.62;
                     case "axolotl", "bat", "bee", "silverfish", "spider", "wolf" -> k = 0.55;
                     case "polar_bear", "ravager", "goat" -> k = 0.78;
@@ -89,6 +92,8 @@ final class Laminas {
         t.putBoolean("NoAI", true);
         t.putInt("Size", id.equals("phantom") ? 0 : 1);
         t.putByte("Peek", (byte) 40);
+        t.putBoolean("HasLeftHorn", true);
+        t.putBoolean("HasRightHorn", true);
         e.readAdditionalSaveData(t);
         ItemStack mano = switch (id) {
             case "skeleton" -> new ItemStack(Items.BOW);
@@ -102,7 +107,7 @@ final class Laminas {
         if (e instanceof net.minecraft.world.entity.ambient.Bat b) {
             b.setResting(false);
         }
-        if (e instanceof net.minecraft.world.entity.Mob m && !mano.isEmpty()) {
+        if (e instanceof net.minecraft.world.entity.Mob m && !mano.isEmpty() && !id.equals("drowned")) {
             m.setAggressive(true);
         }
         float yaw = 213;
