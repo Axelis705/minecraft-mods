@@ -493,8 +493,14 @@ public class Espiritin extends CoreMob {
     // ================================================================ quién es, sus órdenes, su vida y sus peleas
 
     /** (Cliente) Cuánto se inclina (de lado) y cabecea al volar montado, suavizado. */
-    private float inclina, cabecea;
+    private float inclina, cabecea, inclinaO, cabeceaO;
     private long poseTick = -1;
+    /**
+     * (Cliente) Cómo se mueve su silla en este cuadro, para que el jinete se mueva con ella (lo usa JineteCliente): cuánto cabecea
+     * (grados, + nariz abajo), cuánto se ladea (grados, + hacia su derecha), cuánto sube y cuánto se corre hacia adelante (bloques).
+     */
+    public float jineteCabecea, jineteInclina;
+    public double jineteSube, jineteAdelante;
 
     /** Su id entre los espiritines de su dueño ("fuego", "fuego2"...). */
     private String ident;
@@ -1821,15 +1827,30 @@ public class Espiritin extends CoreMob {
             long ahora = tickCount;
             if (ahora != poseTick) {
                 poseTick = ahora;
+                inclinaO = inclina;
+                cabeceaO = cabecea;
                 inclina += (meta - inclina) * 0.18F;
                 cabecea += (metaP - cabecea) * 0.15F;
             }
+            // (suave entre ticks: antes cambiaba a saltitos 20 veces por segundo)
+            float inc = Mth.lerp(pt, inclinaO, inclina), cab = Mth.lerp(pt, cabeceaO, cabecea);
             // gira alrededor de la montura (no de sus patas): así el jinete se queda sentado en su lomo al subir, bajar o ladearse
             // (antes, al cabecear, el lomo se alejaba casi un bloque del jinete y este quedaba metido dentro del cuerpo)
             int fl = h.geo().bone("flota"), cu = h.geo().bone("cuerpo");
+            // lo que la animación ya movió (el rebote de cada aletazo y el cabeceo del cuerpo): el jinete lo sigue
+            float rebote = fl >= 0 ? pose.pos[fl * 3 + 1] : 0F, cuerpoX = cu >= 0 ? pose.rot[cu * 3] * Mth.RAD_TO_DEG : 0F;
             pose.addPos(fl, 0, 20F, -3F);
-            pose.addRot(fl, cabecea * Mth.DEG_TO_RAD, 0, -inclina * Mth.DEG_TO_RAD);
+            pose.addRot(fl, cab * Mth.DEG_TO_RAD, 0, -inc * Mth.DEG_TO_RAD);
             pose.addPos(cu, 0, -20F, 3F);
+            // la silla está ~7 px arriba y ~3.6 px adelante del centro de giro del cuerpo (0, 13, 0): al cabecear el cuerpo, se mueve
+            float t = cuerpoX * Mth.DEG_TO_RAD;
+            double h7 = 7.0, f36 = 3.6;
+            double dAdelante = (f36 * Math.cos(t) + h7 * Math.sin(t)) - f36, dArriba = (h7 * Math.cos(t) - f36 * Math.sin(t)) - h7;
+            float px = 2F / 16F; // (el adulto se dibuja al doble)
+            jineteCabecea = cab + cuerpoX;
+            jineteInclina = inc;
+            jineteSube = (rebote + dArriba) * px;
+            jineteAdelante = dAdelante * px;
         }
         // sus monturas (solo las que lleva); con alguna puesta, las púas del lomo se esconden debajo
         int m = monturas();
