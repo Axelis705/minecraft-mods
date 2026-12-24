@@ -677,7 +677,7 @@ public final class AutoTest {
             Draft.send(com.celular.net.DraftNet.Pide.ADD_BOT);
             Draft.send(com.celular.net.DraftNet.Pide.START);
         });
-        photo("e_draft_seis", 2500, () -> { });
+        photo("e_draft_seis", 6500, () -> { });
         photo("e_draft_abandonar", 600, () -> ((DraftScreen) ClientHooks.screen()).testIrse());
         add("draft abandonar", 900, () -> Draft.send(com.celular.net.DraftNet.Pide.LEAVE));
         add("draft abandonado", 300, () -> {
@@ -752,6 +752,7 @@ public final class AutoTest {
     }
 
     private static int draftFotos;
+    private static boolean draftPregunta;
 
     /** Un turno mío en la prueba de Draft!: si me alcanza y no va muy cara, doy $1 más; si no, paso. */
     static void draftMove() {
@@ -759,6 +760,15 @@ public final class AutoTest {
         if (m == null || Draft.fase() == 3) {
             while (idx < STEPS.size() && STEPS.get(idx).name.equals("draft turno")) {
                 STEPS.remove(idx);
+            }
+            return;
+        }
+        if (Draft.fase() == 4) {
+            if (!draftPregunta && ClientHooks.screen() instanceof DraftScreen) {
+                draftPregunta = true;
+                check(Draft.pregunta().startsWith("¿") || Draft.pregunta().endsWith("?"), "draft_pregunta " + Draft.pregunta());
+                STEPS.add(idx, new Step("foto pregunta", 100, () -> shot("e_draft_pregunta")));
+                STEPS.add(idx, new Step("espera pregunta", 1600, () -> { }));
             }
             return;
         }
@@ -810,8 +820,8 @@ public final class AutoTest {
             }
             LetrasHud.debugSeg = 4.8;
         });
-        String[] n = {"contigo", "cielo", "criaturas", "cerro", "camino", "pared"};
-        for (int i : new int[]{0, 1, 2, 3, 4, 5}) {
+        String[] n = {"contigo", "cielo", "criaturas", "cerro", "camino", "pared", "corona", "anillo"};
+        for (int i : new int[]{0, 7, 1, 2, 3, 4, 5}) {
             photo("c_letras_" + n[i], 1500, () -> {
                 if (i == 5) {
                     cmd("tp @a 48.5 -59 58.5 0 -6");
@@ -829,6 +839,78 @@ public final class AutoTest {
             LetrasHud.debugSeg = 1;
         });
         photo("c_letras_cayendo", 700, () -> LetrasHud.debugSeg = 3.75);
+        // pegado a un árbol: no las tapa
+        photo("c_letras_arbol", 1500, () -> {
+            cmd("tp @a -13.5 -60 79.5 0 -12");
+            LetrasMundo.reset();
+            LetrasMundo.forzar = LetrasMundo.CONTIGO;
+            LetrasHud.debugSeg = 4.8;
+        });
+        // junto a las nubes: las nubes quedan detrás
+        add("tarima", 2500, () -> {
+            cmd("fill -4 183 56 4 183 64 minecraft:glass");
+            cmd("tp @a 0.5 184 60.5 0 -8");
+            mc.options.cloudStatus().set(net.minecraft.client.CloudStatus.FANCY);
+        });
+        photo("c_letras_nubes_cielo", 1500, () -> {
+            LetrasMundo.reset();
+            LetrasMundo.forzar = LetrasMundo.CIELO;
+        });
+        photo("c_letras_nubes_contigo", 1500, () -> {
+            cmd("tp @a 0.5 184 60.5 40 4");
+            LetrasMundo.reset();
+            LetrasMundo.forzar = LetrasMundo.CONTIGO;
+        });
+        // una línea en el piso: camino hasta pisarla y vuela conmigo
+        add("piso", 1500, () -> {
+            cmd("tp @a 0.5 -60 20.5 180 6");
+            LetrasMundo.reset();
+            LetrasMundo.forzar = LetrasMundo.CAMINO;
+            LetrasMundo.volaron = 0;
+        });
+        photo("c_letras_piso_antes", 600, () -> check(LetrasMundo.ultimo == LetrasMundo.CAMINO && LetrasMundo.volaron == 0, "letras_piso"));
+        photo("c_letras_piso_despues", 1300, () -> cmd("tp @a 0.5 -60 13.5 180 6"));
+        add("volaron", 100, () -> check(LetrasMundo.volaron == 1, "letras_vuelan_conmigo " + LetrasMundo.volaron));
+        // corriendo de verdad (y volteando), escogiendo el lugar como en el juego: la palabra que se canta siempre a la vista
+        add("a correr", 1200, () -> {
+            cmd("fill -30 -61 -90 30 -61 30 minecraft:grass_block");
+            cmd("fill -30 -60 -90 30 -56 30 minecraft:air");
+            cmd("tp @a 0.5 -60 26.5 180 -3");
+            LetrasMundo.reset();
+            LetrasMundo.forzar = -1;
+            LetrasHud.debugMia = com.celular.music.Letra.lrc("""
+                    [00:00.40]Voy corriendo con la música
+                    [00:02.60]y las palabras vienen conmigo
+                    [00:05.00]no se quedan atrás ni se esconden en los árboles
+                    [00:08.20]doy la vuelta y siguen aquí
+                    [00:10.60]hasta que se acabe la canción
+                    [00:14.00]""");
+        });
+        add("corriendo", 50, () -> {
+            LetrasMundo.cuadros = LetrasMundo.fuera = 0;
+            LetrasHud.debugDesde = System.nanoTime();
+            for (int i = 0; i < 250; i++) {
+                double k = i * 0.05;
+                int foto = i;
+                STEPS.add(idx + i, new Step("corre", 50, () -> {
+                    mc.options.keyUp.setDown(true);
+                    mc.player.setSprinting(true);
+                    mc.player.setYRot((float) (180 + 25 * Math.sin(k * 0.9)));
+                    if (foto > 0 && foto % 48 == 0) {
+                        shot("c_letras_corriendo_" + foto / 48);
+                    }
+                }));
+            }
+        });
+        add("frena", 700, () -> {
+            mc.options.keyUp.setDown(false);
+            LetrasHud.debugDesde = 0;
+            LetrasHud.debugMia = null;
+            mc.options.cloudStatus().set(net.minecraft.client.CloudStatus.OFF);
+            check(LetrasMundo.cuadros > 40 && LetrasMundo.fuera * 25 <= LetrasMundo.cuadros, "letras_corriendo fuera=" + LetrasMundo.fuera + " de " + LetrasMundo.cuadros
+                    + " velocidad=" + Math.round(LetrasMundo.rapidez * 10) / 10.0 + " volaron=" + LetrasMundo.volaron);
+            cmd("tp @a 0.5 -60 60.5 0 -4");
+        });
         photo("c_letras_yo_afuera", 1500, () -> {
             LetrasMundo.forzar = -1;
             Prefs.lyricsWorld = false;
@@ -957,6 +1039,14 @@ public final class AutoTest {
 
     private static void build() {
         Minecraft mc = Minecraft.getInstance();
+        if ("laminas".equals(System.getProperty("celular.autotest.solo"))) {
+            Laminas.build((nombre, prepara) -> photo(nombre, 350, prepara));
+            add("fin", 1000, () -> {
+                log("AUTOTEST_FIN fotos=" + shots + " fallos=" + fails);
+                mc.stop();
+            });
+            return;
+        }
         add("reglas", 600, () -> {
             cmd("gamerule sendCommandFeedback false");
             cmd("gamerule logAdminCommands false");

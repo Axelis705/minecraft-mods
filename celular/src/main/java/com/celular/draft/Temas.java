@@ -18,16 +18,28 @@ import java.util.Locale;
 import java.util.Map;
 
 /**
- * Las temáticas de Draft!: cada una es una lista de cartas con su nombre y su poder (de 1 a 10, secreto hasta el final). Las dos primeras
- * son de Minecraft (nombres e imágenes salen del juego); las demás usan imágenes de {@code textures/gui/draft/<tema>/<carta>.png}. El
- * dueño del servidor puede agregar las suyas en {@code config/celular/draft/*.json}.
+ * Las temáticas de Draft!: cada una es una lista de cartas y diez preguntas ("¿Cuál nadaría más rápido?"). En cada partida sale una
+ * pregunta y cada carta vale de 1 a 10 según qué tan buena respuesta es (secreto hasta el final): por eso el Ender Dragon a veces vale
+ * menos que un ajolote. Las dos primeras son de Minecraft (los nombres salen del juego); las imágenes están en
+ * {@code textures/gui/draft/<tema>/<carta>.png|jpg}. El dueño del servidor puede agregar las suyas en {@code config/celular/draft/*.json}.
  */
 public final class Temas {
-    /** Una carta: su clave (nombre del archivo de su imagen), su nombre (texto o clave de traducción), el objeto que la dibuja y su poder. */
-    public record Carta(String id, String nombre, String objeto, int poder) {
+    /**
+     * Una carta: su clave (nombre del archivo de su imagen), su nombre (texto o clave de traducción), el objeto que la dibuja y cuántos
+     * puntos da en cada pregunta de su temática (de 1 a 10).
+     */
+    public record Carta(String id, String nombre, String objeto, int[] puntos) {
+        public int puntos(int pregunta) {
+            return puntos.length == 0 ? 5 : puntos[Math.floorMod(pregunta, puntos.length)];
+        }
     }
 
-    public record Tema(String id, String nombre, List<Carta> cartas) {
+    /** {@code preguntas}: textos o claves de traducción, en el orden de los puntos de cada carta. */
+    public record Tema(String id, String nombre, List<String> preguntas, List<Carta> cartas) {
+        /** Cuánto vale en promedio una carta con esa pregunta (los bots lo usan para saber si una es buena). */
+        public double promedio(int pregunta) {
+            return cartas.stream().mapToInt(c -> c.puntos(pregunta)).average().orElse(5);
+        }
     }
 
     private Temas() {
@@ -36,66 +48,88 @@ public final class Temas {
     private static final Map<String, Tema> DE_FABRICA = new LinkedHashMap<>();
     private static Map<String, Tema> todos;
 
-    private static final String[] MOBS = {"ender_dragon 10", "wither 10", "warden 10", "iron_golem 8", "elder_guardian 8", "ravager 7", "evoker 7",
-            "enderman 7", "creeper 7", "ghast 6", "blaze 6", "wither_skeleton 7", "piglin_brute 7", "hoglin 6",
-            "zoglin 6", "witch 5", "vindicator 6", "guardian 6", "shulker 6", "skeleton 5", "zombie 4",
-            "spider 4", "slime 3", "magma_cube 4", "phantom 5", "drowned 4", "wolf 5", "polar_bear 5",
-            "snow_golem 3", "bee 3", "axolotl 4", "goat 3", "llama 2", "chicken 1", "silverfish 1",
-            "bat 1"};
-    private static final String[] ITEMS = {"netherite_sword 10", "elytra 10", "totem_of_undying 10", "enchanted_golden_apple 10", "trident 8", "bow 7", "crossbow 7",
-            "shield 7", "diamond_pickaxe 8", "netherite_chestplate 9", "diamond_helmet 7", "ender_pearl 8", "ender_chest 9", "shulker_box 9",
-            "beacon 8", "golden_apple 7", "cooked_beef 5", "water_bucket 8", "lava_bucket 6", "tnt 7", "obsidian 6",
-            "flint_and_steel 5", "red_bed 6", "oak_boat 3", "fishing_rod 4", "spyglass 3", "compass 4", "torch 5",
-            "iron_sword 5", "leather_boots 2", "wooden_hoe 1", "poisonous_potato 1", "cake 3", "end_crystal 8", "respawn_anchor 7",
-            "firework_rocket 6", "netherite_axe 9", "milk_bucket 4"};
-    private static final String[] HEROES = {"Iron Man 9", "Spider-Man 9", "Batman 9", "Superman 10", "Wonder Woman 9", "Hulk 9", "Thor 10",
-            "Captain America 8", "Flash 9", "Black Panther 8", "Doctor Strange 9", "Wolverine 8", "Deadpool 8", "Aquaman 7",
-            "Green Lantern 8", "Scarlet Witch 10", "Ant-Man 6", "Hawkeye 4", "Black Widow 5", "Robin 4", "Cyborg 7",
-            "Groot 6", "Star-Lord 5", "Captain Marvel 9", "Vision 8", "Daredevil 6", "Shazam 9", "Batgirl 4",
-            "Falcon 5", "Rocket 5", "Storm 8", "Nightwing 6", "Miles Morales 8", "Professor X 9", "Silver Surfer 10",
-            "Ghost Rider 8"};
-    private static final String[] VILLAINS = {"Thanos 10", "Joker 7", "Loki 8", "Darkseid 10", "Venom 8", "Green Goblin 7", "Magneto 9",
-            "Ultron 9", "Lex Luthor 7", "Harley Quinn 5", "Doctor Octopus 6", "Bane 7", "Deathstroke 7", "Hela 9",
-            "Red Skull 6", "Mystique 5", "Sandman 6", "Two-Face 4", "Riddler 4", "Penguin 3", "Catwoman 5",
-            "Doomsday 10", "Brainiac 8", "Kingpin 6", "Carnage 8", "Mysterio 6", "Rhino 5", "Electro 7",
-            "Scarecrow 5", "Poison Ivy 6", "Doctor Doom 10", "Galactus 10", "Killmonger 7", "Vulture 4"};
-    private static final String[] ANIME = {"Goku 10", "Vegeta 9", "Naruto 9", "Sasuke 9", "Luffy 9", "Zoro 8", "Saitama 10",
-            "Gojo 10", "Sukuna 10", "Levi 7", "Eren 8", "Mikasa 6", "Tanjiro 7", "Nezuko 6",
-            "Ichigo 9", "Light Yagami 5", "L 5", "Gon 6", "Killua 7", "Hisoka 7", "Edward Elric 7",
-            "Roy Mustang 7", "Deku 8", "Bakugo 7", "All Might 9", "Todoroki 7", "Itachi 9", "Kakashi 8",
-            "Madara 10", "Frieza 9", "Piccolo 7", "Gohan 9", "Pikachu 6", "Seiya 7", "Sailor Moon 8",
-            "Inuyasha 6"};
-    private static final String[] GAMES = {"Mario 8", "Luigi 7", "Bowser 8", "Yoshi 6", "Link 9", "Zelda 8", "Ganondorf 9",
-            "Sonic 8", "Tails 5", "Shadow 8", "Kratos 10", "Master Chief 9", "Lara Croft 6", "Kirby 9",
-            "Donkey Kong 7", "Samus 8", "Mega Man 7", "Pac-Man 5", "Steve 8", "Creeper 5", "Crash 6",
-            "Ryu 7", "Scorpion 8", "Sub-Zero 8", "Cloud 9", "Sephiroth 10", "Geralt 8", "Arthur Morgan 6",
-            "CJ 5", "Leon Kennedy 6", "Ezio 7", "Charizard 8", "Mewtwo 10", "Sans 8", "Freddy Fazbear 6",
-            "Among Us 2"};
-    private static final String[] SOCCER = {"Messi 10", "Cristiano Ronaldo 10", "Mbappé 9", "Haaland 9", "Neymar 8", "Vinícius Jr. 9", "Bellingham 9",
-            "Lamine Yamal 9", "Modrić 8", "Kevin De Bruyne 8", "Salah 9", "Lewandowski 8", "Harry Kane 9", "Pedri 8",
-            "Rodri 9", "Van Dijk 8", "Courtois 8", "Dibu Martínez 7", "Griezmann 7", "Son 8", "Pelé 10",
-            "Maradona 10", "Ronaldinho 9", "Ronaldo Nazário 10", "Zidane 10", "Cruyff 9", "Beckham 8", "Maldini 9",
-            "Buffon 8", "Iniesta 9", "Xavi 9", "Roberto Carlos 8", "Hugo Sánchez 8", "Chicharito 5", "Memo Ochoa 6",
-            "Cuauhtémoc Blanco 6"};
-    private static final String[] FOOD = {"Tacos al pastor 10", "Pizza 9", "Hamburguesa 9", "Sushi 8", "Hot dog 6", "Papas fritas 8", "Helado 8",
-            "Chocolate 8", "Tamales 8", "Pozole 9", "Enchiladas 8", "Quesadillas 8", "Ramen 8", "Lasaña 8",
-            "Pastel 7", "Donas 7", "Palomitas 6", "Nachos 7", "Burrito 7", "Alitas 8", "Pollo frito 9",
-            "Ensalada 3", "Brócoli 1", "Churros 8", "Pan dulce 7", "Sopa 4", "Ceviche 7", "Waffles 7",
-            "Galletas 7", "Elote 8", "Sandía 6", "Mole 8", "Chilaquiles 9", "Flan 6", "Torta 7",
-            "Mango con chile 8"};
+    public static final int PREGUNTAS = 10;
+
+    // Cada carta: nombre y sus puntos en las diez preguntas (celular.draft.q.<tema>.0 a .9), una cifra por pregunta; A = 10.
+
+    // nadar, pelear, volar, dar miedo, mascota, correr, aguantar golpes, esconderse, cuidar la casa, vivir en el Nether
+    private static final String[] MOBS = {"ender_dragon 2AA929A166", "wither 1A9A16A15A", "warden 3A1A17A585", "iron_golem 18137391A4",
+            "elder_guardian 9718118571", "ravager 2818279174", "evoker 2717144573", "enderman 1739296758", "creeper 3718244863", "ghast 168723225A",
+            "blaze 167614436A", "wither_skeleton 271816447A", "piglin_brute 3816267389", "hoglin 2716277269", "zoglin 271817725A",
+            "witch 3617245563", "vindicator 3717165473", "guardian 9616216661", "shulker 1624317982", "skeleton 3516243462", "zombie 3416134342",
+            "spider 4427273742", "slime 3312624422", "magma_cube 241433533A", "phantom 2598283333", "drowned 8518144641", "wolf 6513A84592",
+            "polar_bear 8614576471", "snow_golem 1211721541", "bee 1272862842", "axolotl A311A23721", "goat 4421673352", "llama 4311655252",
+            "chicken 5131641711", "silverfish 2115152A12", "bat 1164471912"};
+    // caída, daño, isla desierta, Nether, difícil de conseguir, broma, fondo del mar, regalo, escapar, protegerte
+    private static final String[] ITEMS = {"netherite_sword 1A78923927", "elytra A1564422A2", "totem_of_undying 8189838959",
+            "enchanted_golden_apple 4179A29A38", "trident 197484A985", "bow 1786351516", "crossbow 1867452516", "shield 115822342A",
+            "diamond_pickaxe 2597625843", "netherite_chestplate 3159A1392A", "diamond_helmet 2146625718", "ender_pearl 52566816A4",
+            "ender_chest 1155652712", "shulker_box 1176852912", "beacon 1143A35934", "golden_apple 3167527627", "cooked_beef 2195133422",
+            "water_bucket A281272266", "lava_bucket 18533A1217", "tnt 193433242A", "obsidian 1137452218", "flint_and_steel 1588191224",
+            "red_bed 5681161412", "oak_boat 81A1157272", "fishing_rod 11A2275311", "spyglass 1142432511", "compass 1151222321", "torch 1182124115",
+            "iron_sword 1776222416", "leather_boots 2132122213", "wooden_hoe 1141141111", "poisonous_potato 1221491111", "cake 1162482811",
+            "end_crystal 1A15872613", "respawn_anchor 1919761412", "firework_rocket 3443381781", "netherite_axe 1A98923826", "milk_bucket 1143141214"};
+    // volar, sin poderes, inteligente, carrera, cargar, mejor amigo, chistes, misterio, bucear, colarse
+    private static final String[] HEROES = {"Iron Man 82A7769853", "Spider-Man 35978AA738", "Batman 3AA3442A4A", "Superman A379A94693",
+            "Wonder Woman 8978994664", "Hulk 4285A54461", "Thor 9857987351", "Captain America 18766A4635", "Flash 338A499947",
+            "Black Panther 2997674839", "Doctor Strange 7396656968", "Wolverine 1955644625", "Deadpool 184555A435", "Aquaman 37578754A3",
+            "Green Lantern 9568876683", "Scarlet Witch 7365852555", "Ant-Man 258389963A", "Hawkeye 1953377627", "Black Widow 1A8436493A",
+            "Robin 1883387938", "Cyborg 5496786862", "Groot 3332896132", "Star-Lord 6654279434", "Captain Marvel A769965572", "Vision 82A7872879",
+            "Daredevil 1974374939", "Shazam 9139988262", "Batgirl 1893386938", "Falcon 6765395525", "Rocket 5493158536", "Storm 7676472544",
+            "Nightwing 1984398939", "Miles Morales 348779863A", "Professor X 11A1183A16", "Silver Surfer A38A951582", "Ghost Rider 3648722431"};
+    // plan, miedo, pelea, disfraz, dinero, robar un banco, volverse bueno, estilo, escapar de la cárcel, broma
+    private static final String[] VILLAINS = {"Thanos A9A1763891", "Joker 8A4749199A", "Loki 857A8899A9", "Darkseid 8AA1951691", "Venom 3988169885",
+            "Green Goblin 7867874677", "Magneto 86936A88A2", "Ultron 7894382693", "Lex Luthor A434A63773", "Harley Quinn 4456379A8A",
+            "Doctor Octopus 8563588673", "Bane 7783483782", "Deathstroke 8786784881", "Hela 6993741A82", "Red Skull 8954751451",
+            "Mystique 755A497898", "Sandman 3578289394", "Two-Face 5632686753", "Riddler 8324474668", "Penguin 7321983754", "Catwoman 62476A9986",
+            "Doomsday 19A1141271", "Brainiac 9795461481", "Kingpin 8651A73771", "Carnage 3A87151785", "Mysterio 8439474679", "Rhino 1461266242",
+            "Electro 3583285594", "Scarecrow 6A25342556", "Poison Ivy 6464348964", "Doctor Doom A7A5A44991", "Galactus 59A13136A1",
+            "Killmonger 8574676951", "Vulture 6442495462"};
+    // comer, correr, examen, pelea, mejor amigo, enojarse, guardar un secreto, perderse, estilo, sin poderes
+    private static final String[] ANIME = {"Goku A92A933869", "Vegeta 99694A6488", "Naruto 9829A73766", "Sasuke 3899369297", "Luffy A719A51976",
+            "Zoro 6728858A99", "Saitama 6A3A646749", "Gojo 6A9A7162A7", "Sukuna 897A165298", "Levi 387766919A", "Eren 5648598475",
+            "Mikasa 488685928A", "Tanjiro 6767A32378", "Nezuko 273685A682", "Ichigo 6989877487", "Light Yagami 33A5149184", "L 94A551A377",
+            "Gon 8726A53558", "Killua 8957948299", "Hisoka 37681262A8", "Edward Elric 86A78A6487", "Roy Mustang 4587758297", "Deku 6898A34454",
+            "Bakugo 57974A6377", "All Might 5969928293", "Todoroki 5787737386", "Itachi 38A951A1A8", "Kakashi 4898729598", "Madara 398A147199",
+            "Frieza 2979185276", "Piccolo 1887859188", "Gohan 89A9954256", "Pikachu 7836A43584", "Seiya 5948855476", "Sailor Moon 9418932892",
+            "Inuyasha 7827694376"};
+    // saltar, correr, pelea, manejar, zombis, comer, construir, miedo, acertijo, nadar
+    private static final String[] GAMES = {"Mario 977A687169", "Luigi A669567167", "Bowser 5488895735", "Yoshi 97585A2136", "Link 56969882A8",
+            "Zelda 34756661A4", "Ganondorf 5594853963", "Sonic 8A77871141", "Tails 7848648194", "Shadow 8A98921562", "Kratos 87A3A65987",
+            "Master Chief 7699924563", "Lara Croft 86688451A9", "Kirby 84888A3247", "Donkey Kong 8678795425", "Samus 9798933385",
+            "Mega Man 6576815163", "Pac-Man 56384A1163", "Steve 236498A176", "Creeper 2451511713", "Crash 9859582222", "Ryu 7582843254",
+            "Scorpion 7784912943", "Sub-Zero 7784924756", "Cloud 9699842264", "Sephiroth A8A3A12975", "Geralt 5592A74597",
+            "Arthur Morgan 3465888454", "CJ 465A793337", "Leon Kennedy 4678A43185", "Ezio 8874753377", "Charizard 7681881621", "Mewtwo 98A2A26894",
+            "Sans 4791693881", "Freddy Fazbear 2551971A31", "Among Us 2436234672"};
+    // tiro libre, correr, penal, cabeza, portero, regate, pase, defender, festejar, final
+    private static final String[] SOCCER = {"Messi A7732AA27A", "Cristiano Ronaldo 899A4862A9", "Mbappé 5A85297289", "Haaland 3999354387",
+            "Neymar 98943A9298", "Vinícius Jr. 3A541973A8", "Bellingham 5777388798", "Lamine Yamal 6863199388", "Modrić 857328A749",
+            "Kevin De Bruyne 967427A446", "Salah 5984287377", "Lewandowski 66A8366367", "Harry Kane 54A7568345", "Pedri 4553199658",
+            "Rodri 4467269939", "Van Dijk 5869448A48", "Courtois 1318A15549", "Dibu Martínez 1327A255AA", "Griezmann 76562786A8", "Son 6974287486",
+            "Pelé 79896A929A", "Maradona 98745AA28A", "Ronaldinho A8842AA1A8", "Ronaldo Nazário 6A862A618A", "Zidane 85972AA46A",
+            "Cruyff 68752A9457", "Beckham A57426A577", "Maldini 2848357A39", "Buffon 1318A15559", "Iniesta 55521AA57A", "Xavi 845218A549",
+            "Roberto Carlos AA75277868", "Hugo Sánchez 77A93752A7", "Chicharito 2859244365", "Memo Ochoa 1318914568", "Cuauhtémoc Blanco 93A63992A7"};
+    // pica, llena, saludable, frío, fiesta, ensucia, desayuno, dulce, cine, difícil de preparar
+    private static final String[] FOOD = {"Tacos al pastor 8856A93237", "Pizza 3936A62166", "Hamburguesa 2935881155", "Sushi 3581621249",
+            "Hot dog 3625861292", "Papas fritas 2514851183", "Helado 1221871975", "Chocolate 1337763996", "Tamales 595973A319", "Pozole 7A7A832119",
+            "Enchiladas 8857558116", "Quesadillas 4756548132", "Ramen 686A341218", "Lasaña 1948531118", "Pastel 1513A54A28", "Donas 1414778966",
+            "Palomitas 22627413A1", "Nachos 75249811A2", "Burrito 6957456134", "Alitas 96459A1345", "Pollo frito 4836891146", "Ensalada 13A1212211",
+            "Brócoli 12A2111111", "Churros 1419787966", "Pan dulce 152855A848", "Sopa 258A112114", "Ceviche 7491732115", "Waffles 163534A824",
+            "Galletas 1327637884", "Elote 7576892452", "Sandía 13A1686721", "Mole 787876251A", "Chilaquiles 884732A114", "Flan 1322612917",
+            "Torta 5945666143", "Mango con chile 8381693741"};
 
     static {
         List<Carta> l = new ArrayList<>();
         for (String s : MOBS) {
             String k = clave(s);
-            l.add(new Carta(k, "entity.minecraft." + k, objetoDe(k), poder(s)));
+            l.add(new Carta(k, "entity.minecraft." + k, objetoDe(k), puntos(s)));
         }
         fabrica("mobs", l);
         l = new ArrayList<>();
         for (String s : ITEMS) {
             String k = clave(s);
             boolean bloque = Arrays.asList("ender_chest", "shulker_box", "beacon", "tnt", "obsidian", "red_bed", "torch", "cake", "respawn_anchor").contains(k);
-            l.add(new Carta(k, (bloque ? "block" : "item") + ".minecraft." + k, "minecraft:" + k, poder(s)));
+            l.add(new Carta(k, (bloque ? "block" : "item") + ".minecraft." + k, "minecraft:" + k, puntos(s)));
         }
         fabrica("items", l);
         nombres("heroes", HEROES);
@@ -119,14 +153,15 @@ public final class Temas {
     }
 
     private static void fabrica(String id, List<Carta> l) {
-        DE_FABRICA.put(id, new Tema(id, "celular.draft.theme." + id, l));
+        DE_FABRICA.put(id, new Tema(id, "celular.draft.theme." + id,
+                java.util.stream.IntStream.range(0, PREGUNTAS).mapToObj(i -> "celular.draft.q." + id + "." + i).toList(), l));
     }
 
     private static void nombres(String id, String[] lista) {
         List<Carta> l = new ArrayList<>();
         for (String s : lista) {
             String n = clave(s);
-            l.add(new Carta(archivo(n), n, "", poder(s)));
+            l.add(new Carta(archivo(n), n, "", puntos(s)));
         }
         fabrica(id, l);
     }
@@ -135,8 +170,8 @@ public final class Temas {
         return s.substring(0, s.lastIndexOf(' '));
     }
 
-    private static int poder(String s) {
-        return Integer.parseInt(s.substring(s.lastIndexOf(' ') + 1));
+    private static int[] puntos(String s) {
+        return s.substring(s.lastIndexOf(' ') + 1).chars().map(c -> Character.digit(c, 16)).toArray();
     }
 
     /** "Kevin De Bruyne" → "kevin_de_bruyne": así se llama el archivo de su imagen. */
@@ -173,9 +208,11 @@ public final class Temas {
                         Aquí puedes hacer tus propias temáticas de Draft! (una por archivo .json, por ejemplo mis_amigos.json):
 
                         { "nombre": "Mis amigos",
-                          "cartas": [ {"nombre": "Axelis", "poder": 10}, {"nombre": "Odette", "poder": 9} ] }
+                          "preguntas": [ "¿Quién construye mejor?", "¿Quién se pierde más?" ],
+                          "cartas": [ {"nombre": "Axelis", "puntos": [10, 3]}, {"nombre": "Odette", "puntos": [8, 9]} ] }
 
-                        Pon al menos 12 cartas (30 o más si van a jugar 6). El poder va de 1 a 10 y nadie lo ve hasta el final.
+                        En cada partida sale una de tus preguntas. "puntos" lleva un número por pregunta, en el mismo orden, de 1 a 10
+                        (nadie los ve hasta el final). Pon al menos 12 cartas (30 o más si van a jugar 6).
                         Imágenes: .minecraft/celular/draft/<archivo sin .json>/<nombre>.png (por ejemplo mis_amigos/odette.png).
                         """, StandardCharsets.UTF_8);
             }
@@ -189,22 +226,44 @@ public final class Temas {
         }
     }
 
+    private static int nota(int n) {
+        return Math.max(1, Math.min(10, n));
+    }
+
     private static void uno(Path p) {
         try {
             JsonObject o = JsonParser.parseString(Files.readString(p, StandardCharsets.UTF_8)).getAsJsonObject();
             String f = p.getFileName().toString(), id = archivo(f.substring(0, f.length() - 5));
             List<Carta> l = new ArrayList<>();
+            List<String> qs = new ArrayList<>();
+            for (JsonElement e : o.has("preguntas") ? o.getAsJsonArray("preguntas") : new JsonArray()) {
+                String q = e.getAsString().trim();
+                if (!q.isEmpty() && qs.size() < 40) {
+                    qs.add(q.length() > 70 ? q.substring(0, 70) : q);
+                }
+            }
+            if (qs.isEmpty()) {
+                qs.add("celular.draft.q.best");
+            }
             for (JsonElement e : o.has("cartas") ? o.getAsJsonArray("cartas") : new JsonArray()) {
                 JsonObject c = e.getAsJsonObject();
                 String n = c.get("nombre").getAsString().trim();
                 if (!n.isEmpty() && l.size() < 120) {
-                    l.add(new Carta(archivo(n), n.length() > 32 ? n.substring(0, 32) : n, c.has("objeto") ? c.get("objeto").getAsString() : "",
-                            Math.max(1, Math.min(10, c.has("poder") ? c.get("poder").getAsInt() : 5))));
+                    // un número por pregunta; con "poder" (como antes), el mismo para todas
+                    int[] pt = new int[qs.size()];
+                    java.util.Arrays.fill(pt, nota(c.has("poder") ? c.get("poder").getAsInt() : 5));
+                    if (c.has("puntos") && c.get("puntos").isJsonArray()) {
+                        JsonArray a = c.getAsJsonArray("puntos");
+                        for (int i = 0; i < Math.min(pt.length, a.size()); i++) {
+                            pt[i] = nota(a.get(i).getAsInt());
+                        }
+                    }
+                    l.add(new Carta(archivo(n), n.length() > 32 ? n.substring(0, 32) : n, c.has("objeto") ? c.get("objeto").getAsString() : "", pt));
                 }
             }
             if (l.size() >= 10) {
                 String n = o.has("nombre") ? o.get("nombre").getAsString() : id;
-                todos.put(id, new Tema(id, n.length() > 24 ? n.substring(0, 24) : n, l));
+                todos.put(id, new Tema(id, n.length() > 24 ? n.substring(0, 24) : n, List.copyOf(qs), l));
             } else {
                 Celular.LOGGER.warn("Draft!: la temática {} necesita al menos 10 cartas", p.getFileName());
             }

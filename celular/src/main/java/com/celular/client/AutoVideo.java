@@ -288,15 +288,16 @@ final class AutoVideo {
                     [00:16.00]voy corriendo y no se mueven feo
                     [00:19.50]""");
             LetrasHud.debugSeg = 0;
+            mc.options.cloudStatus().set(net.minecraft.client.CloudStatus.FANCY);
         });
-        int[] lugar = {LetrasMundo.CONTIGO, LetrasMundo.CIELO, LetrasMundo.CRIATURAS, LetrasMundo.CERRO, LetrasMundo.CAMINO, LetrasMundo.CONTIGO};
+        int[] lugar = {LetrasMundo.CONTIGO, LetrasMundo.CIELO, LetrasMundo.CRIATURAS, LetrasMundo.CERRO, LetrasMundo.CAMINO, LetrasMundo.ANILLO};
         double[] cuando = {0.5, 3.5, 6.5, 9.5, 13, 16};
         at(105, "letras", () -> {
             clip("5_letras", true);
             mc.options.keyUp.setDown(true);
+            LetrasHud.debugDesde = System.nanoTime();
             move(t -> {
                 double k = t / 1000.0;
-                LetrasHud.debugSeg = k;
                 for (int i = 0; i < lugar.length; i++) {
                     if (k >= cuando[i] - 0.1) {
                         LetrasMundo.forzar = lugar[i];
@@ -313,6 +314,7 @@ final class AutoVideo {
             mc.options.keyUp.setDown(false);
             clip("5_letras", false);
             LetrasHud.debugSeg = -1;
+            LetrasHud.debugDesde = 0;
             LetrasHud.debugMia = null;
             LetrasMundo.forzar = -1;
             com.celular.music.MusicPlayer.stop();

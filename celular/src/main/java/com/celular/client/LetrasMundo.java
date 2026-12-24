@@ -36,28 +36,33 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Las letras de la canción puestas en el mundo, como en los videos musicales. Son de verdad parte del mundo (se dibujan con la misma
- * cámara, así que no tiemblan al caminar y los cerros las tapan). Cada línea sale en un lugar distinto según lo que haya alrededor:
+ * Las letras de la canción puestas en el mundo, como en los videos musicales. Cada línea sale en un lugar distinto según lo que haya
+ * alrededor y según qué tan rápido vas:
  * <ul>
- *   <li><b>contigo</b>: en un arco delante de ti que te sigue con suavidad;</li>
+ *   <li><b>contigo</b>: en un arco delante de ti, que te acompaña;</li>
+ *   <li><b>anillo</b>: una cinta que te rodea y va girando para dejar enfrente la palabra que se canta;</li>
  *   <li><b>cielo</b>: enormes, al fondo;</li>
  *   <li><b>criaturas</b>: arriba de los animales, monstruos y jugadores que tienes enfrente (y se mueven con ellos);</li>
  *   <li><b>cerro</b>: caen del cielo y rebotan sobre el terreno, en lo más alto que se vea;</li>
- *   <li><b>camino</b>: pintadas en el piso por donde vas;</li>
+ *   <li><b>camino</b>: pintadas en el piso, un poco adelante;</li>
  *   <li><b>pared</b>: pintadas en la pared que miras (casas y cuevas).</li>
  * </ul>
- * Las de los demás (y las mías vistas desde fuera) también pueden ir en una corona detrás de quien canta. La marca invisible de
- * {@link Haz} las dibuja.
+ * Las que van contigo (arco, anillo y cielo) se calculan desde la cámara, así que no se traban ni brincan aunque corras. Las que están
+ * fijas en un lugar solo salen si no las vas a alcanzar antes de que termine la línea; y si aun así te acercas, las dejas atrás o volteas,
+ * vuelan hacia ti y siguen contigo ({@link Escena#junto}). A las mías no las tapa nada del mundo (árboles, animales, nubes). Las de los
+ * demás (y las mías vistas desde fuera) van en una corona detrás de quien canta. La marca invisible de {@link Haz} las dibuja.
  */
 final class LetrasMundo {
     private LetrasMundo() {
     }
 
-    static final int CONTIGO = 0, CIELO = 1, CRIATURAS = 2, CERRO = 3, CAMINO = 4, PARED = 5, CORONA = 6;
+    static final int CONTIGO = 0, CIELO = 1, CRIATURAS = 2, CERRO = 3, CAMINO = 4, PARED = 5, CORONA = 6, ANILLO = 7;
     /** Para la prueba: siempre este lugar (-1 = el que toque). */
     static int forzar = -1;
     /** Para la prueba: en qué lugar salió la última línea. */
     static int ultimo = -1;
+    /** Para la prueba: cuántas líneas tuvieron que volar hacia mí, y si la palabra que se canta quedó dentro de la pantalla. */
+    static int volaron, cuadros, fuera;
 
     private static final double MAX_LINEA = 7.0;
 
@@ -125,22 +130,26 @@ final class LetrasMundo {
         for (Iterator<Hoja> it = HOJAS.values().iterator(); it.hasNext(); ) {
             Hoja h = it.next();
             if (now - h.uso > 12_000) {
-                if (h.rl != null) {
-                    Tex.release(h.rl);
-                }
+                soltar(h);
                 it.remove();
             }
         }
         ESCENAS.values().removeIf(e -> now - e.uso > 4000);
         SUAVE.values().removeIf(s -> now - s.uso > 4000);
+        RELOJES.values().removeIf(s -> now - s.uso > 4000);
+    }
+
+    private static void soltar(Hoja h) {
+        if (h.rl != null) {
+            Draw.olvidar(h.rl);
+            Tex.release(h.rl);
+        }
     }
 
     static void reset() {
-        for (Hoja h : HOJAS.values()) {
-            if (h.rl != null) {
-                Tex.release(h.rl);
-            }
-        }
+        HOJAS.values().forEach(LetrasMundo::soltar);
+        RELOJES.clear();
+        andar = null;
         HOJAS.clear();
         ESCENAS.clear();
         SUAVE.clear();
@@ -207,6 +216,8 @@ final class LetrasMundo {
     static final class Lote {
         ResourceLocation tex;
         double lejos;
+        /** Nada del mundo la tapa. */
+        boolean encima;
         float[] v = new float[20 * 12];
         int[] c = new int[12];
         int n;
@@ -250,6 +261,7 @@ final class LetrasMundo {
         }
         LetrasHud.vista(mc);
         limpiar();
+        caminar(mc, pt);
         chips(mc, base, pt, out);
         for (LetrasHud.Fuente f : LetrasHud.fuentes(mc)) {
             Vec3 ancla = f.fijo != null ? f.fijo : f.entity != null ? f.entity.getPosition(pt) : null;
@@ -261,7 +273,7 @@ final class LetrasMundo {
                 lineas(mc, f, ancla, dist, base, pt, out);
             }
         }
-        out.sort((a, b) -> Double.compare(b.lejos, a.lejos));
+        out.sort((a, b) -> a.encima != b.encima ? Boolean.compare(a.encima, b.encima) : Double.compare(b.lejos, a.lejos));
         return out;
     }
 
@@ -317,10 +329,9 @@ final class LetrasMundo {
 
     // ================================================================== cada línea
 
-    /** Dónde quedó cada palabra de una línea (se decide cuando empieza la línea y ya no cambia). */
+    /** Dónde quedó cada palabra de una línea (se decide cuando empieza la línea). */
     private static final class Escena {
         int tipo;
-        double yaw;
         Vec3[] pos;
         Vec3[] r;
         Vec3 u;
@@ -328,7 +339,21 @@ final class LetrasMundo {
         /** Criaturas: arriba de quién va cada palabra y cuánto se corre a un lado y hacia arriba. */
         LivingEntity[] quien;
         double[] dx, dy;
-        long uso;
+        /** 0 = en su lugar del mundo; 1 = ya voló hacia mí y me acompaña. {@code mal}: cuántos segundos lleva sin poderse leer. */
+        double junto, mal;
+        boolean vuela;
+        long uso, antes;
+
+        boolean fija() {
+            return tipo == CRIATURAS || tipo == CERRO || tipo == CAMINO || tipo == PARED;
+        }
+    }
+
+    /** Una palabra ya acomodada: centro, derecha, arriba y tamaño. */
+    private static final class Sitio {
+        Vec3 p, r, u;
+        double s, estira = 1;
+        float alfa = 1;
     }
 
     private static final Map<String, Escena> ESCENAS = new LinkedHashMap<>();
@@ -339,9 +364,12 @@ final class LetrasMundo {
         return 1F + c3 * u * u * u + c1 * u * u;
     }
 
+    /** Las líneas se van rápido (así la de antes no se encima con la que sigue). */
+    private static final double SALE = 0.3;
+
     private static void lineas(Minecraft mc, LetrasHud.Fuente f, Vec3 ancla, double dist, Vec3 base, float pt, List<Lote> out) {
         Letra l = f.letra;
-        double t = f.seg;
+        double t = reloj(f.clave, f.seg);
         int i = l.linea(t);
         if (i + 1 < l.lineas.size() && l.lineas.get(i + 1).t - t < 3) {
             preparar(f, i + 1);                               // la que sigue se va haciendo desde antes
@@ -353,7 +381,7 @@ final class LetrasMundo {
         boolean yo = f.mia && f.fijo == null && f.entity == mc.player;
         for (int k = Math.max(0, i - 1); k <= i; k++) {
             double fin = l.fin(k, MAX_LINEA);
-            float salida = (float) Mth.clamp(1.0 - (t - fin) / 0.5, 0.0, 1.0);
+            float salida = (float) Mth.clamp(1.0 - (t - fin) / SALE, 0.0, 1.0);
             Letra.Linea ln = l.lineas.get(k);
             if (salida <= 0F || ln.palabras.length == 0) {
                 continue;
@@ -365,7 +393,7 @@ final class LetrasMundo {
             String clave = f.clave + ":" + k + ":" + ln.texto.hashCode();
             Escena e = ESCENAS.get(clave);
             if (e == null) {
-                e = elegir(mc, f, k, h, yo);
+                e = elegir(mc, f, k, h, yo, Math.max(0.5, fin - t));
                 ESCENAS.put(clave, e);
                 if (f.mia) {
                     ultimo = e.tipo;
@@ -374,72 +402,214 @@ final class LetrasMundo {
             e.uso = System.currentTimeMillis();
             Lote lote = new Lote();
             lote.tex = h.rl;
+            lote.encima = yo && e.tipo != CORONA && (mc.options.getCameraType().isFirstPerson() || e.tipo != CAMINO && e.tipo != PARED || e.vuela);
             double[] ts = l.tiempos(k, MAX_LINEA);
-            int n = ln.palabras.length;
-            Arco arco = e.tipo == CONTIGO || e.tipo == CORONA ? arco(mc, f, e.tipo, ancla, h, pt) : null;
+            int n = ln.palabras.length, canta = 0;
+            while (canta + 1 < n && t >= ts[canta + 1]) {
+                canta++;
+            }
+            Arco arco = e.tipo == CONTIGO || e.tipo == CORONA || e.tipo == CIELO ? arco(mc, f, e.tipo, ancla, h) : e.tipo == ANILLO ? anillo(h, ts, t, clave) : null;
+            if (yo && e.fija()) {
+                seguirme(mc, e, canta, t < fin, pt);
+            }
+            Arco mio = e.junto > 0 ? arco(mc, f, CONTIGO, ancla, h) : null;
             for (int j = 0; j < n; j++) {
                 double edad = t - ts[j];
                 if (edad < 0) {
                     continue;
                 }
-                boolean cantando = (j + 1 >= n || t < ts[j + 1]) && t < fin;
+                boolean cantando = j == canta && t < fin;
                 float pop = (float) Mth.clamp(edad / 0.22, 0, 1);
                 float alfa = Mth.clamp(pop * 1.7F, 0F, 1F) * salida * lejos;
-                double brinca = cantando ? 1.05 : 1.0, sale = Math.max(0, t - fin);
+                double brinca = 1 + 0.06 * campana(edad / 0.35), sale = Math.max(0, t - fin);
                 int hue = f.hue + j * 17 + k * 40;
-                int color = D.mix(D.hsv(hue, 0.42F, 1F), 0xFFFFFFFF, cantando ? 0.92F : (float) Mth.clamp(1 - (edad - 0.4) * 1.4, 0, 0.92));
-                switch (e.tipo) {
-                    case CIELO -> {
-                        double s = e.tam * (0.9 + 0.1 * backOut(pop)) * brinca;
-                        Vec3 p = e.pos[j].add(0, e.tam * (-0.5 * (1 - suave(edad / 0.45)) + 0.03 * edad + sale * 0.5), 0);
-                        poner(lote, h, j, base, p, e.r[j], e.u, s, 1, color, alfa);
-                    }
-                    case CERRO -> {
-                        // cae, rebota y se queda un poquito chueca
-                        double alto = e.tam * 7, q = edad / 0.42, y;
-                        if (q < 1) {
-                            y = alto * (1 - q * q);
-                        } else {
-                            double b1 = (edad - 0.42) / 0.3, b2 = (edad - 0.72) / 0.18;
-                            y = b1 < 1 ? alto * 0.09 * 4 * b1 * (1 - b1) : b2 < 1 ? alto * 0.02 * 4 * b2 * (1 - b2) : 0;
-                        }
-                        double chueca = (azar(k, j) - 0.5) * 0.24 * Mth.clamp((edad - 0.3) * 4, 0, 1);
-                        double golpe = q >= 1 && q < 1.35 ? 1 - 0.22 * Math.sin((q - 1) / 0.35 * Math.PI) : 1;
-                        Vec3 r = e.r[j].scale(Math.cos(chueca)).add(0, Math.sin(chueca), 0), u = new Vec3(0, Math.cos(chueca), 0).add(e.r[j].scale(-Math.sin(chueca)));
-                        poner(lote, h, j, base, e.pos[j].add(0, y - e.tam * 0.5 * (1 - golpe) - sale * e.tam * 0.7, 0), r, u, e.tam * brinca, golpe, color,
-                                Mth.clamp((float) edad * 9F, 0F, 1F) * salida * lejos);
-                    }
-                    case CRIATURAS -> {
-                        LivingEntity q = e.quien[j];
-                        if (q.isRemoved()) {
-                            continue;
-                        }
-                        Vec3 r = derecha().multiply(1, 0, 1).normalize();
-                        double salto = edad < 0.3 ? Math.sin(edad / 0.3 * Math.PI) * 0.25 : 0;
-                        Vec3 p = q.getPosition(pt).add(0, q.getBbHeight() + 0.3 + e.dy[j] + salto + sale * 0.8 + 0.05 * Math.sin(t * 2.2 + j), 0).add(r.scale(e.dx[j]));
-                        poner(lote, h, j, base, p, r, arriba(), e.tam * (0.4 + 0.6 * backOut(pop)) * brinca, 1, color, alfa);
-                    }
-                    case CAMINO, PARED -> {
-                        double s = e.tam * (1.35 - 0.35 * suave(edad / 0.25));
-                        poner(lote, h, j, base, e.pos[j], e.r[j], e.u, s, e.estira, color, alfa * 0.96F);
-                    }
-                    default -> {
-                        double x = arco.x[j], s = arco.tam * (0.45 + 0.55 * backOut(pop)) * brinca;
-                        double sube = arco.y[j] + 0.18 * arco.tam * Math.sin(j * 1.9 + k) + arco.tam * (Math.min(0.5, edad * 0.12) + sale * 2.4);
-                        double yaw = arco.yaw + Math.toDegrees(x / arco.radio);
-                        Vec3 d = dir(yaw, arco.alt), r = lado(yaw), u = r.cross(d).scale(1);
-                        if (u.y < 0) {
-                            u = u.scale(-1);
-                        }
-                        poner(lote, h, j, base, arco.centro.add(d.scale(arco.radio)).add(u.scale(sube)), r, u, s, 1, color, alfa);
-                    }
+                int color = D.mix(D.hsv(hue, 0.38F, 1F), 0xFFFFFFFF, cantando ? 0.94F : (float) Mth.clamp(1 - (edad - 0.4) * 1.4, 0.12, 0.94));
+                Sitio q = arco != null ? enArco(arco, j, k, edad, sale, pop, brinca) : enElMundo(e, j, k, t, edad, sale, pop, brinca, pt);
+                if (q == null) {
+                    continue;
                 }
+                if (mio != null) {
+                    q = mezcla(q, enArco(mio, j, k, edad, sale, pop, brinca), suave(e.junto));
+                }
+                if (f.mia && cantando && pop >= 1 && yo && e.tipo != CORONA) {
+                    cuadros++;
+                    fuera += seVe(mc, q.p, 0) ? 0 : 1;
+                }
+                poner(lote, h, j, base, q.p, q.r, q.u, q.s, q.estira, color, alfa * q.alfa);
             }
             if (lote.n > 0) {
                 LetrasHud.palabras += lote.n;
                 out.add(lote);
             }
         }
+    }
+
+    /** Sube y baja una vez entre 0 y 1. */
+    private static double campana(double x) {
+        return x <= 0 || x >= 1 ? 0 : Math.sin(x * Math.PI);
+    }
+
+    /** Una palabra que va contigo (arco, anillo o cielo) o en la corona de quien canta. */
+    private static Sitio enArco(Arco a, int j, int k, double edad, double sale, float pop, double brinca) {
+        Sitio q = new Sitio();
+        double x = a.x[j];
+        q.s = a.tam * (0.45 + 0.55 * backOut(pop)) * brinca;
+        double sube = a.y[j] + a.ola * a.tam * Math.sin(j * 1.9 + k) + a.tam * (Math.min(0.4, edad * 0.1) + suave(sale / SALE) * 0.8);
+        double ang = Math.toDegrees(x / a.radio), yaw = a.yaw + ang;
+        // en el cielo, un plano derecho; cerca, una curva que te rodea
+        Vec3 d = dir(yaw, a.alt), r = lado(yaw), u = r.cross(d);
+        if (u.y < 0) {
+            u = u.scale(-1);
+        }
+        q.p = a.centro.add(d.scale(a.radio)).add(u.scale(sube));
+        q.r = r;
+        q.u = u;
+        q.alfa = a.borde <= 0 ? 1F : (float) Mth.clamp((a.borde - Math.abs(ang)) / 16.0, 0, 1);
+        return q.alfa <= 0F ? null : q;
+    }
+
+    /** Una palabra en su lugar del mundo (null si ya no está, por ejemplo si la criatura se fue). */
+    private static Sitio enElMundo(Escena e, int j, int k, double t, double edad, double sale, float pop, double brinca, float pt) {
+        Sitio q = new Sitio();
+        q.u = e.u;
+        q.r = e.r[j];
+        q.s = e.tam * brinca;
+        switch (e.tipo) {
+            case CERRO -> {
+                // cae, rebota y se queda un poquito chueca
+                double alto = e.tam * 7, c = edad / 0.42, y;
+                if (c < 1) {
+                    y = alto * (1 - c * c);
+                } else {
+                    double b1 = (edad - 0.42) / 0.3, b2 = (edad - 0.72) / 0.18;
+                    y = b1 < 1 ? alto * 0.09 * 4 * b1 * (1 - b1) : b2 < 1 ? alto * 0.02 * 4 * b2 * (1 - b2) : 0;
+                }
+                double chueca = (azar(k, j) - 0.5) * 0.2 * Mth.clamp((edad - 0.3) * 4, 0, 1);
+                double golpe = c >= 1 && c < 1.35 ? 1 - 0.22 * Math.sin((c - 1) / 0.35 * Math.PI) : 1;
+                q.r = e.r[j].scale(Math.cos(chueca)).add(0, Math.sin(chueca), 0);
+                q.u = new Vec3(0, Math.cos(chueca), 0).add(e.r[j].scale(-Math.sin(chueca)));
+                q.p = e.pos[j].add(0, y - e.tam * 0.5 * (1 - golpe), 0);
+                q.estira = golpe;
+            }
+            case CRIATURAS -> {
+                LivingEntity c = e.quien[j];
+                if (c.isRemoved() && e.junto <= 0) {
+                    return null;
+                }
+                q.r = derecha().multiply(1, 0, 1).normalize();
+                q.u = arriba();
+                double salto = edad < 0.3 ? Math.sin(edad / 0.3 * Math.PI) * 0.25 : 0;
+                q.p = c.getPosition(pt).add(0, c.getBbHeight() + 0.3 + e.dy[j] + salto + sale * 0.8 + 0.04 * Math.sin(t * 2.2 + j), 0).add(q.r.scale(e.dx[j]));
+                q.s = e.tam * (0.4 + 0.6 * backOut(pop)) * brinca;
+            }
+            default -> {
+                q.p = e.pos[j];
+                q.s = e.tam * (1.35 - 0.35 * suave(edad / 0.25));
+                q.estira = e.estira;
+                q.alfa = 0.97F;
+            }
+        }
+        return q;
+    }
+
+    /** A medio camino entre dos lugares, visto desde la cámara: la palabra vuela en curva alrededor de ti y no te atraviesa. */
+    private static Sitio mezcla(Sitio a, Sitio b, double k) {
+        if (b == null || k <= 0) {
+            return a;
+        }
+        if (k >= 1) {
+            return b;
+        }
+        Vec3 cam = LetrasHud.cam, pa = a.p.subtract(cam), pb = b.p.subtract(cam);
+        double da = Math.max(0.5, pa.length()), db = pb.length(), d = Math.exp(Mth.lerp(k, Math.log(da), Math.log(db)));
+        Sitio q = new Sitio();
+        Vec3 dir = pa.scale(1 / da).lerp(pb.scale(1 / db), k);
+        q.p = cam.add((dir.lengthSqr() < 1e-4 ? pb.scale(1 / db) : dir.normalize()).scale(d));
+        q.r = gira(a.r, b.r, k);
+        q.u = gira(a.u, b.u, k);
+        q.s = Mth.lerp(k, a.s / da, b.s / db) * d;
+        q.estira = Mth.lerp(k, a.estira, b.estira);
+        q.alfa = (float) Mth.lerp(k, a.alfa, b.alfa);
+        return q;
+    }
+
+    private static Vec3 gira(Vec3 a, Vec3 b, double k) {
+        Vec3 v = a.lerp(b, k);
+        return v.lengthSqr() < 1e-3 ? b : v.normalize();
+    }
+
+    /** ¿Ese punto cae dentro de la pantalla? ({@code margen}: qué parte de la orilla no cuenta). */
+    private static boolean seVe(Minecraft mc, Vec3 p, double margen) {
+        double an = 240.0 * mc.getWindow().getWidth() / Math.max(1, mc.getWindow().getHeight());
+        float[] q = LetrasHud.proyectar(p);
+        // la pantalla de cuentas mide 427 x 240, con el centro en 213, 120
+        return q != null && Math.abs(q[0] - 213) < an / 2 * (1 - margen) && Math.abs(q[1] - 120) < 120 * (1 - margen);
+    }
+
+    /** Si la línea que se canta ya no se alcanza a leer (te acercaste, la pasaste o volteaste), que vuele hacia ti. */
+    private static void seguirme(Minecraft mc, Escena e, int canta, boolean sigue, float pt) {
+        long now = System.nanoTime();
+        double dt = e.antes == 0 ? 0 : Math.min(0.1, (now - e.antes) / 1e9);
+        e.antes = now;
+        if (!e.vuela && sigue) {
+            Vec3 p = e.tipo == CRIATURAS ? e.quien[canta].getPosition(pt).add(0, e.quien[canta].getBbHeight() + 0.5, 0) : e.pos[canta];
+            Vec3 d = p.subtract(LetrasHud.cam);
+            boolean encimaDeMi = Math.hypot(d.x, d.z) < (e.tipo == CAMINO ? 3.2 : 2.6) + rapidez * 0.35;
+            boolean mal = encimaDeMi || !seVe(mc, p, 0.06) || e.tipo == CRIATURAS && !e.quien[canta].isAlive();
+            e.mal = mal ? e.mal + dt * (encimaDeMi ? 4 : 1) : 0;
+            if (e.mal > 0.22) {
+                e.vuela = true;
+                volaron++;
+            }
+        }
+        if (e.vuela) {
+            e.junto = Math.min(1, e.junto + dt / 0.5);
+        }
+    }
+
+    // ================================================================== el reloj de la canción y qué tan rápido voy
+
+    private static final class Reloj {
+        double seg;
+        long t, uso;
+    }
+
+    private static final Map<String, Reloj> RELOJES = new HashMap<>();
+
+    /** El segundo de la canción, parejo: la tarjeta de sonido lo da a saltitos y las palabras se movían a tirones. */
+    private static double reloj(String clave, double seg) {
+        long now = System.nanoTime();
+        Reloj r = RELOJES.computeIfAbsent(clave, k -> new Reloj());
+        double dt = (now - r.t) / 1e9, cree = r.seg + dt, error = seg - cree;
+        if (LetrasHud.prueba() >= 0 || r.t == 0 || dt > 0.5 || Math.abs(error) > 0.3) {
+            r.seg = seg;                                       // empezó, se adelantó o cambió de canción
+        } else {
+            r.seg = Math.max(r.seg, cree + error * Math.min(1, dt * 2.5));
+        }
+        r.t = now;
+        r.uso = System.currentTimeMillis();
+        return r.seg;
+    }
+
+    /** Hacia dónde y qué tan rápido voy (bloques por segundo, sin subir ni bajar), suavizado. */
+    private static Vec3 vel = Vec3.ZERO, andar;
+    static double rapidez;
+    private static long andarAt;
+
+    private static void caminar(Minecraft mc, float pt) {
+        Vec3 p = mc.player.getPosition(pt);
+        long now = System.nanoTime();
+        double dt = (now - andarAt) / 1e9;
+        if (andar == null || dt > 0.5 || p.distanceToSqr(andar) > 100) {
+            vel = Vec3.ZERO;
+        } else if (dt < 0.004) {
+            return;                                            // el mismo cuadro (sombras de un shader)
+        } else {
+            vel = vel.lerp(new Vec3((p.x - andar.x) / dt, 0, (p.z - andar.z) / dt), 1 - Math.exp(-dt / 0.2));
+        }
+        andar = p;
+        andarAt = now;
+        rapidez = vel.length();
     }
 
     private static Hoja preparar(LetrasHud.Fuente f, int k) {
@@ -461,40 +631,62 @@ final class LetrasMundo {
 
     private static final class Arco {
         Vec3 centro;
-        double yaw, alt, radio, tam;
+        double yaw, alt, radio, tam, ola = 0.18;
+        /** Desde este ángulo ya no se ve (0 = se ve toda). */
+        double borde;
         double[] x, y;
     }
 
-    /** Lo que sigue a alguien con suavidad: posición, giro, altura y qué tan cerca (por las paredes). */
+    /** Lo que gira detrás de tu mirada con suavidad (llega frenando, sin tirones). */
     private static final class Suave {
-        Vec3 p;
-        double yaw, alt, cerca = 1;
+        double yaw, alt, vy, va;
         long t, uso;
     }
 
     private static final Map<String, Suave> SUAVE = new HashMap<>();
 
-    private static Suave seguir(String clave, Vec3 p, double yaw, double alt, double cerca, double tp, double tg) {
+    /** {@code libre}: cuántos grados puedes voltear sin que se mueva; {@code max}: lo más que se puede quedar atrás. */
+    private static Suave seguir(String clave, double yaw, double alt, double tarda, double libre, double max) {
         long now = System.nanoTime();
         Suave s = SUAVE.get(clave);
-        if (s == null || s.p.distanceToSqr(p) > 64) {
+        double dt = s == null ? 1 : (now - s.t) / 1e9;
+        if (s == null || dt > 0.6) {
             s = new Suave();
-            s.p = p;
             s.yaw = yaw;
             s.alt = alt;
-            s.cerca = cerca;
             SUAVE.put(clave, s);
         } else {
-            double dt = Math.min(0.25, (now - s.t) / 1e9);
-            double a = 1 - Math.exp(-dt / tp), b = 1 - Math.exp(-dt / tg);
-            s.p = s.p.lerp(p, a);
-            s.yaw += Mth.wrapDegrees(yaw - s.yaw) * b;
-            s.alt += (alt - s.alt) * b;
-            s.cerca += (cerca - s.cerca) * (1 - Math.exp(-dt / 0.15));
+            double falta = Mth.wrapDegrees(yaw - s.yaw), va = alt - s.alt;
+            falta = Math.signum(falta) * Math.max(0, Math.abs(falta) - libre);
+            va = Math.signum(va) * Math.max(0, Math.abs(va) - libre * 0.6);
+            // resorte que no se pasa de largo (en pasitos, para que sea igual con pocos o muchos cuadros)
+            double w = 2 / tarda;
+            for (double q = Math.min(dt, 0.25); q > 1e-6; q -= 0.008) {
+                double h = Math.min(q, 0.008);
+                s.vy += (falta * w * w - s.vy * 2 * w) * h;
+                s.va += (va * w * w - s.va * 2 * w) * h;
+                s.yaw += s.vy * h;
+                s.alt += s.va * h;
+                falta -= s.vy * h;
+                va -= s.va * h;
+            }
+            double lejos = Mth.wrapDegrees(yaw - s.yaw);
+            if (Math.abs(lejos) > max) {
+                s.yaw = yaw - Math.signum(lejos) * max;
+            }
+            s.alt = Mth.clamp(s.alt, alt - max, alt + max);
         }
         s.t = now;
         s.uso = System.currentTimeMillis();
         return s;
+    }
+
+    private static double yawVista() {
+        return Math.toDegrees(Math.atan2(-LetrasHud.fwd.x, LetrasHud.fwd.z));
+    }
+
+    private static double altVista() {
+        return Math.toDegrees(Math.asin(Mth.clamp(LetrasHud.fwd.y, -1, 1)));
     }
 
     /** Reparte las palabras en renglones de {@code max} alturas de letra; x: centro de cada una, y: renglón (hacia abajo negativo). */
@@ -546,47 +738,40 @@ final class LetrasMundo {
         return f;
     }
 
-    private static Arco arco(Minecraft mc, LetrasHud.Fuente f, int tipo, Vec3 ancla, Hoja h, float pt) {
+    /** A qué distancia van las que te acompañan: tan lejos que el balanceo de la cámara al correr casi no las mueve (se ven igual de grandes). */
+    private static final double RADIO = 14, CIELO_RADIO = 60;
+
+    private static Arco arco(Minecraft mc, LetrasHud.Fuente f, int tipo, Vec3 ancla, Hoja h) {
         Arco a = new Arco();
         int n = h.p.length;
         a.x = new double[n];
         a.y = new double[n];
-        Vec3 cam = LetrasHud.cam;
+        a.centro = LetrasHud.cam;
         if (tipo == CONTIGO) {
             double ancho = renglones(h, 11, a.x, a.y);
-            Vec3 mira = v(LetrasHud.fwd);
-            double yaw = Math.toDegrees(Math.atan2(-mira.x, mira.z)), alt = Math.toDegrees(Math.asin(Mth.clamp(mira.y, -1, 1)));
-            a.tam = 0.4;
-            a.radio = 4.3;
-            Vec3 ojo = ancla.add(0, mc.player.getEyeHeight(), 0);
-            // si hay una pared enfrente, el arco se acerca (y se achica igual, así se ve del mismo tamaño)
-            double cerca = 1;
-            for (int q = -1; q <= 1; q++) {
-                Vec3 d = dir(yaw + q * 18, alt * 0.75 + 11);
-                HitResult hit = mc.level.clip(new ClipContext(ojo, ojo.add(d.scale(a.radio + 0.3)), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, mc.player));
-                if (hit.getType() == HitResult.Type.BLOCK) {
-                    cerca = Math.min(cerca, Math.max(0.2, (hit.getLocation().distanceTo(ojo) - 0.25) / a.radio));
-                }
-            }
-            Suave s = seguir(f.clave + ":arco", ojo, yaw, alt, cerca, 0.09, 0.32);
-            a.centro = s.p;
+            Suave s = seguir(f.clave + ":arco", yawVista(), altVista(), 0.2, 1.5, 13);
             a.yaw = s.yaw;
-            a.alt = Mth.clamp(s.alt * 0.75 + 11, -50, 60);
-            a.radio *= s.cerca;
-            a.tam *= s.cerca;
-            double max = Math.toRadians(62) * a.radio;
-            if (ancho * a.tam > max) {
-                a.tam = max / ancho;
-            }
+            a.alt = Mth.clamp(s.alt * 0.8 + 11, -50, 62);
+            a.radio = RADIO;
+            a.tam = Math.min(0.1 * RADIO, Math.toRadians(66) * RADIO / ancho);
+        } else if (tipo == CIELO) {
+            double ancho = renglones(h, 12, a.x, a.y);
+            Suave s = seguir(f.clave + ":cielo", yawVista(), altVista(), 0.55, 14, 30);
+            a.radio = CIELO_RADIO;
+            a.tam = Math.min(0.125, 1.15 / ancho) * CIELO_RADIO;
+            // que quepa entero en la pantalla: con más renglones, el centro queda un poco más abajo
+            double medio = Math.toDegrees(Math.atan((a.y[0] + 0.7) * a.tam / CIELO_RADIO));
+            a.yaw = s.yaw;
+            a.alt = Mth.clamp(s.alt + Math.min(17, 31 - medio), 11 + medio, 60);
+            a.ola = 0;
         } else {
+            Vec3 cam = LetrasHud.cam;
             renglones(h, 9, a.x, a.y);
-            double yaw = Math.toDegrees(Math.atan2(-(cam.x - ancla.x), cam.z - ancla.z)) + 180;
+            double alto = f.fijo != null ? 0.95 : (f.entity == null ? 2.3 : f.entity.getBbHeight() + (f.mia ? 0.6 : f.clave.startsWith("pc:") || !PcMusica.OTROS.isEmpty() ? 1.75 : 1.35));
             a.tam = 0.34;
             a.radio = f.fijo != null ? 1.7 : 1.9;
-            double alto = f.fijo != null ? 0.95 : (f.entity == null ? 2.3 : f.entity.getBbHeight() + (f.mia ? 0.6 : f.clave.startsWith("pc:") || !PcMusica.OTROS.isEmpty() ? 1.75 : 1.35));
-            Suave s = seguir(f.clave + ":corona", ancla.add(0, alto, 0), yaw, 0, 1, 0.09, 0.4);
-            a.centro = s.p;
-            a.yaw = s.yaw;
+            a.centro = ancla.add(0, alto, 0);
+            a.yaw = seguir(f.clave + ":corona", Math.toDegrees(Math.atan2(-(cam.x - ancla.x), cam.z - ancla.z)) + 180, 0, 0.35, 0, 60).yaw;
         }
         for (int j = 0; j < n; j++) {
             a.x[j] *= a.tam;
@@ -595,21 +780,81 @@ final class LetrasMundo {
         return a;
     }
 
+    /** La cinta que te rodea: un solo renglón que gira para que la palabra que se canta quede enfrente. */
+    private static Arco anillo(Hoja h, double[] ts, double t, String clave) {
+        Arco a = new Arco();
+        int n = h.p.length;
+        a.x = new double[n];
+        a.y = new double[n];
+        a.centro = LetrasHud.cam;
+        a.radio = RADIO;
+        a.tam = 0.118 * RADIO;
+        a.ola = 0.1;
+        double w = 0;
+        for (int j = 0; j < n; j++) {
+            a.x[j] = w + h.p[j][5] / 2;
+            w += h.p[j][5] + 0.36;
+        }
+        w -= 0.36;
+        // cuánto cabe enfrente (en alturas de letra): si cabe toda, va quieta y al centro
+        double cabe = Math.toRadians(58) / 0.118, foco = w / 2;
+        if (w > cabe) {
+            int c = 0;
+            while (c + 1 < n && t >= ts[c + 1]) {
+                c++;
+            }
+            // se va deslizando durante cada palabra, hacia donde va a estar la que sigue
+            double sig = c + 1 < n ? a.x[c + 1] : a.x[c], dura = c + 1 < n ? Math.max(0.15, ts[c + 1] - ts[c]) : 1;
+            foco = Mth.clamp(Mth.lerp(Mth.clamp((t - ts[c]) / dura, 0, 1), a.x[c], sig), cabe / 2, w - cabe / 2);
+            foco = resbala(clave, foco);
+        }
+        Suave s = seguir("anillo", yawVista(), altVista(), 0.22, 2, 13);
+        a.yaw = s.yaw;
+        a.alt = Mth.clamp(s.alt * 0.8 + 12, -50, 60);
+        a.borde = 74;
+        for (int j = 0; j < n; j++) {
+            double x = a.x[j] - foco;
+            a.x[j] = x * a.tam;
+            a.y[j] = a.tam * 0.012 * x * x;                    // las orillas suben un poquito, como una sonrisa
+        }
+        return a;
+    }
+
+    /** El foco de la cinta, sin tirones entre una palabra larga y una corta. */
+    private static double resbala(String clave, double meta) {
+        long now = System.nanoTime();
+        Suave s = SUAVE.get("foco:" + clave);
+        if (s == null) {
+            s = new Suave();
+            s.yaw = meta;
+            SUAVE.put("foco:" + clave, s);
+        } else {
+            s.yaw += (meta - s.yaw) * (1 - Math.exp(-Math.min(0.25, (now - s.t) / 1e9) / 0.16));
+        }
+        s.t = now;
+        s.uso = System.currentTimeMillis();
+        return s.yaw;
+    }
+
     // ================================================================== el director: dónde sale cada línea
 
-    private static final int[][] ORDEN = {{CIELO, CRIATURAS, CERRO, CONTIGO}, {CRIATURAS, CAMINO, PARED, CONTIGO}, {CERRO, CIELO, PARED, CONTIGO}, {CONTIGO},
-            {CAMINO, PARED, CERRO, CONTIGO}, {PARED, CRIATURAS, CIELO, CONTIGO}, {CERRO, CAMINO, CONTIGO}, {CIELO, PARED, CONTIGO}};
+    private static final int[][] QUIETO = {{CIELO, CRIATURAS, CERRO, ANILLO}, {CRIATURAS, CAMINO, PARED, CONTIGO}, {CERRO, CIELO, PARED, ANILLO}, {CONTIGO, ANILLO},
+            {CAMINO, PARED, CERRO, ANILLO}, {ANILLO, CONTIGO}, {PARED, CRIATURAS, CIELO, CONTIGO}, {CERRO, CAMINO, ANILLO}, {CIELO, PARED, CONTIGO}};
+    /** Caminando o corriendo: casi todas van contigo; de las fijas, solo las que quedan lejos. */
+    private static final int[][] ANDANDO = {{ANILLO, CONTIGO}, {CIELO, ANILLO, CONTIGO}, {CONTIGO, ANILLO}, {CERRO, CIELO, ANILLO}, {ANILLO, CONTIGO}, {CIELO, CONTIGO},
+            {CRIATURAS, CONTIGO, ANILLO}};
 
-    private static Escena elegir(Minecraft mc, LetrasHud.Fuente f, int k, Hoja h, boolean yo) {
+    private static Escena elegir(Minecraft mc, LetrasHud.Fuente f, int k, Hoja h, boolean yo, double dura) {
         boolean primera = mc.options.getCameraType().isFirstPerson();
         if (yo && (Prefs.lyricsWorld || forzar >= 0)) {
-            int[] orden = forzar >= 0 ? new int[]{forzar} : ORDEN[Math.floorMod(k * 3 + f.clave.hashCode() + f.hue, ORDEN.length)];
+            int[][] tabla = rapidez > 1.2 ? ANDANDO : QUIETO;
+            int[] orden = forzar >= 0 ? new int[]{forzar} : tabla[Math.floorMod(k * 2 + f.clave.hashCode() + f.hue, tabla.length)];
             for (int vuelta = 0; vuelta < 2; vuelta++) {
                 for (int tipo : orden) {
-                    if (vuelta == 0 && tipo == tipoAntes && forzar < 0) {
+                    if (vuelta == 0 && tipo == tipoAntes && forzar < 0 || !primera && (tipo == CONTIGO || tipo == ANILLO) && forzar < 0) {
                         continue;                              // dos seguidas en el mismo lugar, no (si hay de dónde escoger)
                     }
-                    Escena e = tipo == CONTIGO || tipo == CORONA ? null : armar(mc, tipo, h);
+                    Escena e = armar(mc, tipo, h, dura);
                     if (e != null) {
                         tipoAntes = tipo;
                         return e;
@@ -625,16 +870,19 @@ final class LetrasMundo {
         return e;
     }
 
-    private static Escena armar(Minecraft mc, int tipo, Hoja h) {
+    /** {@code dura}: cuántos segundos le quedan a la línea (para no ponerla donde la vas a alcanzar). */
+    private static Escena armar(Minecraft mc, int tipo, Hoja h, double dura) {
         Vec3 mira = v(LetrasHud.fwd), cam = LetrasHud.cam;
-        double yaw = Math.toDegrees(Math.atan2(-mira.x, mira.z)), alt = Math.toDegrees(Math.asin(Mth.clamp(mira.y, -1, 1)));
+        double yaw = yawVista(), alt = altVista();
         boolean alAire = mc.level.canSeeSky(net.minecraft.core.BlockPos.containing(cam));
+        double avance = Math.max(0, vel.dot(dir(yaw, 0))) * dura;
         return switch (tipo) {
-            case CIELO -> alAire && alt > -38 ? cielo(mc, h, cam, yaw, alt) : null;
-            case CERRO -> alAire && alt > -45 && alt < 35 ? cerro(mc, h, cam, yaw) : null;
-            case CRIATURAS -> criaturas(mc, h, cam, mira);
-            case CAMINO -> alt < 14 ? camino(mc, h, yaw) : null;
-            case PARED -> pared(mc, h, cam, mira);
+            case CONTIGO, ANILLO -> nueva(tipo, 0);
+            case CIELO -> alAire && alt > -30 ? nueva(CIELO, 0) : null;
+            case CERRO -> alAire && alt > -45 && alt < 35 ? cerro(mc, h, cam, yaw, avance) : null;
+            case CRIATURAS -> criaturas(mc, h, cam, mira, avance);
+            case CAMINO -> alt < 14 ? camino(mc, h, yaw, avance) : null;
+            case PARED -> pared(mc, h, cam, mira, avance);
             default -> null;
         };
     }
@@ -656,50 +904,22 @@ final class LetrasMundo {
         return mc.options.getEffectiveRenderDistance() * 16.0;
     }
 
-    /** Enormes, al fondo, en el cielo. */
-    private static Escena cielo(Minecraft mc, Hoja h, Vec3 cam, double yaw, double alt) {
-        int n = h.p.length;
-        double d = Mth.clamp(vistaBloques(mc) * 0.55, 30, 70);
-        double[] x = new double[n], y = new double[n];
-        double ancho = renglones(h, 12, x, y), tam = Math.min(d * 0.108, d * 1.2 / ancho);
-        // que quepa entero en la pantalla: con más renglones, el centro queda un poco más abajo
-        double medio = Math.toDegrees(Math.atan((y[0] + 0.7) * tam / d)), sube = Math.max(15 + medio, Math.min(50, alt + Math.min(17, 31 - medio)));
-        Vec3 c = dir(yaw, sube), r = lado(yaw), u = r.cross(c);
-        if (u.y < 0) {
-            u = u.scale(-1);
-        }
-        Vec3 centro = cam.add(c.scale(d));
-        for (int q = -1; q <= 1; q++) {
-            if (!libre(mc, cam, centro.add(r.scale(q * ancho * tam * 0.42)))) {
-                return null;                                   // lo tapa un cerro o un árbol
-            }
-        }
-        Escena e = nueva(CIELO, n);
-        e.tam = tam;
-        e.u = u;
-        for (int j = 0; j < n; j++) {
-            e.pos[j] = centro.add(r.scale(x[j] * tam)).add(u.scale(y[j] * tam));
-            e.r[j] = r;
-        }
-        return e;
-    }
-
     private static double suelo(ClientLevel l, double x, double z) {
         return l.getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z));
     }
 
     /** Caen sobre lo más alto que se vea enfrente (un cerro, unos árboles, el techo de una casa) o sobre el pasto. */
-    private static Escena cerro(Minecraft mc, Hoja h, Vec3 cam, double yaw) {
+    private static Escena cerro(Minecraft mc, Hoja h, Vec3 cam, double yaw, double avance) {
         ClientLevel l = mc.level;
         double lejos = Math.min(44, vistaBloques(mc) * 0.5), mejor = -1e9, md = 0, my = 0, mg = 0;
-        for (double d = 9; d <= lejos; d += 1.5) {
+        for (double d = 10 + avance; d <= lejos; d += 1.5) {
             for (int g = -14; g <= 14; g += 7) {
                 Vec3 p = cam.add(dir(yaw + g, 0).scale(d));
                 double s = suelo(l, p.x, p.z), a = Math.toDegrees(Math.atan2(s + d * 0.05 - cam.y, d));
                 if (a < -20 || a > 27) {
                     continue;
                 }
-                double nota = a * 1.6 + d * 0.12 - Math.abs(g) * 0.35;
+                double nota = a * 1.6 - Math.abs(d - avance - 20) * 0.1 - Math.abs(g) * 0.35;
                 if (nota > mejor && libre(mc, cam, new Vec3(p.x, s + 0.6, p.z))) {
                     mejor = nota;
                     md = d;
@@ -713,7 +933,7 @@ final class LetrasMundo {
         }
         int n = h.p.length;
         double[] x = new double[n], y = new double[n];
-        double ancho = renglones(h, 13, x, y), tam = Math.min(Mth.clamp(md * 0.1, 0.9, 4), md * 1.1 / ancho);
+        double ancho = renglones(h, 13, x, y), tam = Math.min(Mth.clamp(md * 0.11, 1.1, 4.8), md * 1.1 / ancho);
         Escena e = nueva(CERRO, n);
         e.tam = tam;
         double fila0 = y[0];
@@ -736,21 +956,22 @@ final class LetrasMundo {
     }
 
     /** Arriba de las criaturas de enfrente, de izquierda a derecha, y se mueven con ellas. */
-    private static Escena criaturas(Minecraft mc, Hoja h, Vec3 cam, Vec3 mira) {
+    private static Escena criaturas(Minecraft mc, Hoja h, Vec3 cam, Vec3 mira, double avance) {
         List<LivingEntity> l = new ArrayList<>();
         for (Entity q : mc.level.entitiesForRendering()) {
             if (q instanceof LivingEntity le && q != mc.player && le.isAlive() && !le.isInvisible() && !(q instanceof ArmorStand)) {
                 Vec3 to = q.position().add(0, q.getBbHeight() * 0.8, 0).subtract(cam);
                 double d = to.length();
-                if (d > 2 && d < 24 && to.dot(mira) / d > 0.80 && mc.player.hasLineOfSight(le)) {
+                if (d > 3.5 + avance && d < 24 && to.dot(mira) / d > 0.86 && mc.player.hasLineOfSight(le)) {
                     l.add(le);
                 }
             }
         }
         int n = h.p.length;
-        l.sort((a, b) -> Double.compare(a.distanceToSqr(cam.x, cam.y, cam.z), b.distanceToSqr(cam.x, cam.y, cam.z)));
-        l = new ArrayList<>(l.subList(0, Math.min(Math.min(5, n), l.size())));
-        if (l.isEmpty() || n > l.size() * 4) {
+        // las que estén más enfrente; una línea corta va entera sobre una sola (saltar de una a otra no se alcanzaba a leer)
+        l.sort((a, b) -> Double.compare(b.position().subtract(cam).normalize().dot(mira), a.position().subtract(cam).normalize().dot(mira)));
+        l = new ArrayList<>(l.subList(0, Math.min(n <= 5 ? 1 : 2, l.size())));
+        if (l.isEmpty() || n > l.size() * 6) {
             return null;
         }
         Vec3 r = derecha();
@@ -761,7 +982,7 @@ final class LetrasMundo {
         e.dx = new double[n];
         e.dy = new double[n];
         double lejos = l.stream().mapToDouble(q -> q.position().distanceTo(cam)).average().orElse(6);
-        e.tam = 0.4 * Mth.clamp(lejos / 6, 1, 2.6);
+        e.tam = Mth.clamp(0.075 * lejos, 0.4, 1.4);
         int m = l.size(), j = 0;
         for (int i = 0; i < m; i++) {
             int hasta = Math.round((i + 1) * n / (float) m);
@@ -781,17 +1002,28 @@ final class LetrasMundo {
     }
 
     /** Pintadas en el piso, delante de ti. */
-    private static Escena camino(Minecraft mc, Hoja h, double yaw) {
+    private static Escena camino(Minecraft mc, Hoja h, double yaw, double avance) {
         int n = h.p.length;
         double[] x = new double[n], y = new double[n];
-        double ancho = renglones(h, 8, x, y), tam = Math.min(1.05, 7 / ancho);
+        // un poco adelante (si vas caminando, más): así la lees antes de pisarla
+        double lejos = 6.2 + avance;
+        if (lejos > 12) {
+            return null;
+        }
+        double ancho = renglones(h, 8, x, y), tam = Math.min(1.05, 7 / ancho) * (0.6 + 0.4 * lejos / 4.6);
         Vec3 pie = mc.player.position(), ojo = mc.player.getEyePosition(), frente = dir(yaw, 0), r = lado(yaw);
         Escena e = nueva(CAMINO, n);
         e.tam = tam;
         e.estira = 1.9;
         e.u = frente;
-        // si vas caminando, más adelante: así alcanzas a leerlas antes de pisarlas
-        double abajo = y[n - 1], lejos = 4.6 + Math.min(7, Math.hypot(mc.player.getX() - mc.player.xo, mc.player.getZ() - mc.player.zo) * 26);
+        double abajo = y[n - 1];
+        // si hay un animal parado ahí, mejor en otro lado
+        double largo = (y[0] - abajo + 1) * tam * e.estira;
+        Vec3 medio = pie.add(frente.scale(lejos + largo / 2));
+        if (!mc.level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(medio, medio).inflate(Math.max(ancho * tam, largo) / 2, 2, Math.max(ancho * tam, largo) / 2),
+                q -> q != mc.player && !q.isInvisible()).isEmpty()) {
+            return null;
+        }
         for (int j = 0; j < n; j++) {
             double d = lejos + (y[j] - abajo) * tam * e.estira;
             Vec3 p = new Vec3(pie.x, ojo.y, pie.z).add(frente.scale(d)).add(r.scale(x[j] * tam));
@@ -814,14 +1046,14 @@ final class LetrasMundo {
     }
 
     /** Pintadas en la pared que miras. */
-    private static Escena pared(Minecraft mc, Hoja h, Vec3 cam, Vec3 mira) {
+    private static Escena pared(Minecraft mc, Hoja h, Vec3 cam, Vec3 mira, double avance) {
         BlockHitResult q = mc.level.clip(new ClipContext(cam, cam.add(mira.scale(18)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mc.player));
         if (q.getType() != HitResult.Type.BLOCK || q.getDirection().getAxis() == Direction.Axis.Y) {
             return null;
         }
         Vec3 nor = new Vec3(q.getDirection().getStepX(), 0, q.getDirection().getStepZ());
         double d = q.getLocation().subtract(cam).dot(nor.scale(-1));
-        if (d < 1.6) {
+        if (d < 2 + avance) {
             return null;
         }
         int n = h.p.length;

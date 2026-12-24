@@ -49,7 +49,7 @@ public final class Draft {
             tema = Tiendas.str(sala, "theme");
         }
         // empezó y yo andaba en otra app del celular (si la cerré a la mitad, no se vuelve a abrir sola)
-        if (fase() == 1 && (antes == 0 || antes == 3) && ClientHooks.screen() instanceof PhoneScreen) {
+        if ((fase() == 1 || fase() == 4) && (antes == 0 || antes == 3) && ClientHooks.screen() instanceof PhoneScreen) {
             ClientHooks.open(new DraftScreen());
         }
     }
@@ -80,6 +80,12 @@ public final class Draft {
     /** El nombre de una carta o temática: si es una clave de traducción, en el idioma del juego. */
     static String nombre(JsonObject o, String campo) {
         return Component.translatable(Tiendas.str(o, campo)).getString();
+    }
+
+    /** La pregunta de esta partida ("" si no hay). */
+    static String pregunta() {
+        String q = sala == null ? "" : Tiendas.str(sala, "question");
+        return q.isEmpty() ? "" : Component.translatable(q).getString();
     }
 
     // ------------------------------------------------------------------ las imágenes

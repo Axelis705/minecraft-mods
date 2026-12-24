@@ -34,7 +34,7 @@ public class HazRenderer extends MundoRenderer<HazEntity, Haz.Foto> {
         capa(d, MOTA, f.motas, ps);
         capa(d, HALO, f.halo, ps);
         for (LetrasMundo.Lote l : f.letras) {
-            VB vb = d.texto(l.tex);
+            VB vb = d.texto(l.tex, l.encima);
             PoseStack.Pose p = ps.last();
             for (int i = 0; i < l.n; i++) {
                 int c = l.c[i];

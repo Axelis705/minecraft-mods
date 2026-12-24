@@ -17,11 +17,12 @@ import java.util.Map;
 
 /**
  * La subasta de Draft! con el celular de lado: la carta en el escenario, los demás a los lados con su dinero y su equipo, y abajo mi dinero,
- * mis cartas y cuánto doy. Al final se descubre el poder de cada carta, una por una, y gana el equipo más fuerte.
+ * mis cartas y cuánto doy. Arriba está la pregunta de la partida: al final se descubre cuánto vale cada carta para esa pregunta, una por
+ * una, y gana el equipo con más puntos.
  */
 public class DraftScreen extends BaseScreen {
     private static final net.minecraft.resources.ResourceLocation ESCENARIO = com.celular.plat.Ids.mod("textures/gui/escenario_draft.jpg");
-    private static final int SALA = 0, OFERTAS = 1, GOLPE = 2, FIN = 3, ORO = DraftApp.ORO, ROSA = DraftApp.ROSA, PANEL = 0xD8241038;
+    private static final int SALA = 0, OFERTAS = 1, GOLPE = 2, FIN = 3, PREGUNTA = 4, ORO = DraftApp.ORO, ROSA = DraftApp.ROSA, PANEL = 0xD8241038;
 
     private final long openedAt = System.currentTimeMillis();
     private int px, py, pw, ph, x0, y0, x1, y1;
@@ -31,7 +32,7 @@ public class DraftScreen extends BaseScreen {
     private boolean irse;
 
     private int faseAntes = -1, logsAntes = -1, cartaAntes = -1, ofertaAntes, versionAntes = -1, reveladas;
-    private long cartaAt, golpeAt, finAt, ofertaAt;
+    private long cartaAt, golpeAt, finAt, ofertaAt, preguntaAt;
 
     private record Globo(String t, int color, long at) {
     }
@@ -134,6 +135,8 @@ public class DraftScreen extends BaseScreen {
             int f = Draft.fase();
             if (f == SALA) {
                 espera(g, m, mx, my);
+            } else if (f == PREGUNTA) {
+                laPregunta(g, m);
             } else if (f == FIN) {
                 finales(g, m, mx, my);
             } else {
@@ -179,6 +182,9 @@ public class DraftScreen extends BaseScreen {
             if (f == GOLPE) {
                 golpeAt = now;
                 ClientHooks.play(com.celular.CelularReg.TAP.get(), 0.5F, 1F);
+            } else if (f == PREGUNTA) {
+                preguntaAt = now;
+                ClientHooks.play(com.celular.CelularReg.UNLOCK.get(), 0.8F, 0.7F);
             } else if (f == FIN) {
                 finAt = now;
                 reveladas = 0;
@@ -273,6 +279,57 @@ public class DraftScreen extends BaseScreen {
         onClose();
     }
 
+    // ------------------------------------------------------------------ la pregunta de la partida
+
+    /** Antes de la primera carta: la pregunta en grande, en el centro del escenario; al final sube a su lugar de arriba. */
+    private void laPregunta(G g, JsonObject m) {
+        long d = System.currentTimeMillis() - preguntaAt, queda = Tiendas.lng(m, "left") - (System.currentTimeMillis() - Draft.receivedAt);
+        float cx = (x0 + x1) / 2F, cy = (y0 + y1) / 2F - 6, k = Math.min(1, d / 420F), e = 1 - (1 - k) * (1 - k) * (1 - k);
+        float sale = Math.max(0, Math.min(1, 1 - (queda - 60) / 340F));
+        sale = sale * sale * (3 - 2 * sale);
+        D.rr(g, x0, y0, x1, y1, 13, D.alpha(0xFF1C0A30, 0.62F * e * (1 - sale)));
+        // tres cartas de la temática en abanico, asomadas por detrás del letrero
+        String q = Draft.pregunta();
+        float w = Math.min(x1 - x0 - 60, 300), h = 62, sc = (0.6F + 0.4F * e) * (1 - 0.62F * sale), y = cy + (y0 + 11 - cy) * sale;
+        g.push();
+        g.translate(cx, y, 0);
+        g.scale(sc, sc, 1);
+        JsonArray ts = Draft.lista == null ? new JsonArray() : Tiendas.arr(Draft.lista, "themes");
+        for (JsonElement t : ts) {
+            JsonObject o = t.getAsJsonObject();
+            if (sale < 0.05F && Tiendas.str(o, "id").equals(Tiendas.str(m, "theme"))) {
+                JsonArray c = Tiendas.arr(o, "cards");
+                for (int i = 0; i < Math.min(3, c.size()); i++) {
+                    float sube = D.easeOut(Math.max(0, Math.min(1, (d - 250 - i * 90) / 380F)));
+                    g.push();
+                    g.translate((i - 1) * 50, -h / 2 + 18 - 36 * sube + Math.abs(i - 1) * 5, 0);
+                    g.rotate((float) Math.toRadians((i - 1) * 12));
+                    Draft.carta(g, Tiendas.str(m, "theme"), c.get(i).getAsJsonObject(), -19, -26, 38, 0xFFFFFFFF);
+                    g.pop();
+                }
+            }
+        }
+        D.shadow(g, -w / 2, -h / 2 + 2, w / 2, h / 2 + 3, 14, 5, D.alpha(0xFF000000, 0.4F * (1 - sale)));
+        D.rr(g, -w / 2 - 2, -h / 2 - 2, w / 2 + 2, h / 2 + 2, 16, ORO);
+        D.rr(g, -w / 2, -h / 2, w / 2, h / 2, 14, 0xFF4A1B62);
+        centro(g, tr("question"), 0, -h / 2 + 8, 0xFFFFE6A6, 0.78F, w - 24);
+        centro(g, neg(q), 0, -6.5F, 0xFFFFFFFF, 1.75F, w - 22);
+        centro(g, tr("question_sub"), 0, h / 2 - 15, 0xFFE9CFE0, 0.68F, w - 24);
+        g.pop();
+    }
+
+    /** Durante la subasta, la pregunta se queda arriba en su letrero. */
+    private void letrero(G g, float cx, float w) {
+        String q = Draft.pregunta();
+        if (q.isEmpty()) {
+            return;
+        }
+        float t = Math.min(w, font().width(neg(q)) * 0.98F + 18);
+        D.rr(g, cx - t / 2 - 1.2F, y0 + 2.8F, cx + t / 2 + 1.2F, y0 + 19.2F, 8.2F, ORO);
+        D.rr(g, cx - t / 2, y0 + 4, cx + t / 2, y0 + 18, 7, 0xFF4A1B62);
+        centro(g, neg(q), cx, y0 + 7.4F, 0xFFFFFFFF, 0.98F, t - 12);
+    }
+
     // ------------------------------------------------------------------ la subasta
 
     private void subasta(G g, JsonObject m, int f, int mx, int my) {
@@ -296,7 +353,7 @@ public class DraftScreen extends BaseScreen {
         JsonObject mio = ps.get(yo).getAsJsonObject();
         miBarra(g, m, mio, f, of, left, now, abajo, mx, my);
         // la carta en el escenario
-        float cx = (x0 + x1) / 2F, cw = Math.min(74, (y1 - y0 - abajo) * 0.50F), ch = Draft.alto(cw), cy = y0 + 13 + ch / 2;
+        float cx = (x0 + x1) / 2F, cw = Math.min(74, (y1 - y0 - abajo) * 0.47F), ch = Draft.alto(cw), cy = y0 + 23 + ch / 2;
         if (m.has("card")) {
             JsonObject c = Tiendas.obj(m, "card");
             float e = Math.min(1, (now - cartaAt) / 420F), en = D.easeOut(e);
@@ -352,11 +409,13 @@ public class DraftScreen extends BaseScreen {
                 sello(g, vendida ? tr("sold") : tr("nobody"), vendida ? tr("sold_to", quien(ps, gana), of) : "", cx, cy, vendida ? ROSA : 0xFF6A5A76, now);
             }
         }
+        letrero(g, cx, x1 - x0 - 2 * aw - 26);
         // cuántas van
         String num = tr("card_n", Tiendas.num(m, "number", 1));
         float nw = font().width(num) * 0.6F + 12;
-        D.rr(g, cx - nw / 2, y0 + 2, cx + nw / 2, y0 + 11, 4.5F, PANEL);
-        centro(g, num, cx, y0 + 4.2F, 0xFFFFE6A6, 0.6F, 90);
+        float nx = cx - cw / 2 - nw / 2 - 6, ny = y0 + 24;
+        D.rr(g, nx - nw / 2, ny, nx + nw / 2, ny + 9, 4.5F, PANEL);
+        centro(g, num, nx, ny + 2.2F, 0xFFFFE6A6, 0.6F, 90);
     }
 
     private static String quien(JsonArray ps, String nombre) {
@@ -522,9 +581,10 @@ public class DraftScreen extends BaseScreen {
             l.sort((a, b) -> suma(b, 9) - suma(a, 9));
         }
         float cx = (x0 + x1) / 2F;
-        centro(g, neg(ya ? tr("winner", quien(Tiendas.arr(m, "players"), gana)) : tr("reveal")), cx, y0 + 6, ya ? ORO : 0xFFFFFFFF, 1.25F, x1 - x0 - 60);
-        int n = l.size(), alto = Math.min(34, (y1 - y0 - 46) / n);
-        float w = Math.min(x1 - x0 - 16, 330), a = cx - w / 2, y = y0 + 22 + (y1 - y0 - 46 - n * alto) / 2F;
+        centro(g, neg(ya ? tr("winner", quien(Tiendas.arr(m, "players"), gana)) : tr("reveal")), cx, y0 + 5, ya ? ORO : 0xFFFFFFFF, 1.2F, x1 - x0 - 60);
+        centro(g, Draft.pregunta(), cx, y0 + 17, 0xFFFFE6A6, 0.82F, x1 - x0 - 70);
+        int n = l.size(), alto = Math.min(33, (y1 - y0 - 50) / n);
+        float w = Math.min(x1 - x0 - 16, 330), a = cx - w / 2, y = y0 + 27 + (y1 - y0 - 50 - n * alto) / 2F;
         int mejor = l.stream().mapToInt(p -> suma(p, 9)).max().orElse(1);
         for (JsonObject p : l) {
             boolean es = ya && Tiendas.str(p, "name").equals(gana);

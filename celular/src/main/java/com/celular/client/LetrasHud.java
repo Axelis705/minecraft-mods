@@ -26,6 +26,14 @@ public final class LetrasHud {
 
     /** Para las fotos de la prueba: si es 0 o más, la canción va en ese segundo (y cuenta como sonando). */
     public static volatile double debugSeg = -1;
+    /** Para los videos y la prueba corriendo: la canción avanza sola desde este momento (System.nanoTime(); 0 = no). */
+    static volatile long debugDesde;
+
+    /** El segundo de prueba (-1 = no hay). */
+    static double prueba() {
+        return debugDesde != 0 ? (System.nanoTime() - debugDesde) / 1e9 : debugSeg;
+    }
+
     /** Para la prueba: alguien "de mentira" cantando alrededor (como si fuera el altavoz de otro). */
     public static Entity debugOtro;
     public static Letra debugLetraOtro;
@@ -174,12 +182,12 @@ public final class LetrasHud {
     private static List<Fuente> juntar(Minecraft mc) {
         List<Fuente> out = new ArrayList<>();
         Track t = MusicPlayer.current;
-        if (Prefs.lyricsMine && t != null && (MusicPlayer.playing || debugSeg >= 0)) {
+        if (Prefs.lyricsMine && t != null && (MusicPlayer.playing || prueba() >= 0)) {
             Letra l = debugMia != null ? debugMia : mia();
             if (l != null) {
                 Fuente f = new Fuente();
                 f.letra = l;
-                f.seg = debugSeg >= 0 ? debugSeg : MusicPlayer.position();
+                f.seg = prueba() >= 0 ? prueba() : MusicPlayer.position();
                 f.mia = true;
                 f.hue = t.hue();
                 f.clave = "mia";

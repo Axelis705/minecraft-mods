@@ -6,7 +6,6 @@ import net.minecraft.resources.ResourceLocation;
 //#if MC >= 26.1
 //$$ import net.minecraft.client.renderer.SubmitNodeCollector;
 //$$ import net.minecraft.client.renderer.rendertype.RenderType;
-//$$ import net.minecraft.client.renderer.rendertype.RenderTypes;
 //$$ import java.util.ArrayList;
 //$$ import java.util.List;
 //#else
@@ -50,9 +49,9 @@ public final class Draw {
     //$$     return rec(LuzTipo.get(tex));
     //$$ }
     //$$
-    //$$ /** Una imagen con transparencia y luz propia, de los dos lados, que no tapa lo de atrás (las letras de las canciones). */
-    //$$ public VB texto(ResourceLocation tex) {
-    //$$     return rec(RenderTypes.entityTranslucentEmissive(tex));
+    //$$ /** Las letras de las canciones ({@link LetraTipo}); {@code encima}: nada del mundo las tapa. */
+    //$$ public VB texto(ResourceLocation tex, boolean encima) {
+    //$$     return rec(LetraTipo.get(tex, encima));
     //$$ }
     //#else
     private final MultiBufferSource buf;
@@ -77,11 +76,16 @@ public final class Draw {
         //#endif
     }
 
-    /** Una imagen con transparencia y luz propia, de los dos lados, que no tapa lo de atrás (las letras de las canciones). */
-    public VB texto(ResourceLocation tex) {
-        return new VB(buf.getBuffer(RenderType.entityTranslucentEmissive(tex)));
+    /** Las letras de las canciones ({@link LetraTipo}); {@code encima}: nada del mundo las tapa. */
+    public VB texto(ResourceLocation tex, boolean encima) {
+        return new VB(buf.getBuffer(LetraTipo.get(tex, encima)));
     }
     //#endif
+
+    /** Esta textura de letras ya no existe. */
+    public static void olvidar(ResourceLocation tex) {
+        LetraTipo.olvidar(tex);
+    }
 
     /** ¿El pincel de luz dibuja las dos caras? (desde 1.21.2, {@link LuzTipo} sí: entonces no hay que repetir cada cuadrito al revés). */
     public static final boolean LUZ_DOS_CARAS =

@@ -1,0 +1,118 @@
+package com.celular.plat.client;
+
+//#if MC >= 26.1
+//$$ import com.mojang.renderpearl.api.pipeline.ColorTargetState;
+//$$ import com.mojang.renderpearl.api.pipeline.CompareOp;
+//$$ import com.mojang.renderpearl.api.pipeline.DepthStencilState;
+//$$ import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+//$$ import net.minecraft.client.renderer.RenderPipelines;
+//$$ import net.minecraft.client.renderer.rendertype.RenderSetup;
+//$$ import net.minecraft.client.renderer.rendertype.RenderType;
+//$$ import net.minecraft.client.renderer.rendertype.RenderTypes;
+//$$ import net.minecraft.resources.ResourceLocation;
+//#else
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
+import org.lwjgl.opengl.GL11;
+//#endif
+//#if MC >= 1.21.2 && MC < 26.1
+//$$ import net.minecraft.util.TriState;
+//#endif
+
+/**
+ * Los dos pinceles de las letras de las canciones (imagen con transparencia y luz propia, de los dos lados). A diferencia del pincel de
+ * Minecraft, <b>escriben profundidad</b>: las nubes, la lluvia y el agua se dibujan después y, si no, se pintaban encima de las letras.
+ * <ul>
+ *   <li>normal: un cerro o una criatura que esté delante sí las tapa (las letras de los demás);</li>
+ *   <li>encima: no las tapa nada del mundo, ni un árbol ni un animal (las mías; la mano y el menú sí quedan delante).</li>
+ * </ul>
+ */
+//#if MC >= 26.1
+//$$ final class LetraTipo {
+//$$     private static final java.util.Map<ResourceLocation, RenderType> NORMAL = new java.util.HashMap<>(), ENCIMA = new java.util.HashMap<>();
+//$$     private static RenderPipeline normal, encima;
+//$$     private static boolean listo;
+//$$
+//$$     private LetraTipo() {
+//$$     }
+//$$
+//$$     /** Una copia del pincel translúcido con luz propia, cambiando solo cómo usa la profundidad. */
+//$$     private static RenderPipeline copia(String nombre, boolean arriba) throws ReflectiveOperationException {
+//$$         RenderPipeline base = RenderPipelines.ENTITY_TRANSLUCENT_EMISSIVE;
+//$$         java.lang.reflect.Field f = RenderPipelines.class.getDeclaredField("ENTITY_EMISSIVE_SNIPPET");
+//$$         f.setAccessible(true);
+//$$         RenderPipeline.Builder b = RenderPipeline.builder((RenderPipeline.Snippet) f.get(null)).withLocation(com.celular.plat.Ids.mod("pipeline/" + nombre))
+//$$                 .withCull(false).withPolygonMode(base.getPolygonMode()).withPrimitiveTopology(base.getPrimitiveTopology())
+//$$                 .withPushConstantSize(base.pushConstantSize());
+//$$         java.util.List<ColorTargetState> cs = base.getColorTargetStates();
+//$$         for (int i = 0; i < cs.size(); i++) {
+//$$             if (cs.get(i) != null) {
+//$$                 b.withColorTargetState(i, cs.get(i));
+//$$             }
+//$$         }
+//$$         for (int i = 0; i < base.getVertexFormatBindings().size(); i++) {
+//$$             b.withVertexBinding(i, base.getVertexFormatBinding(i));
+//$$         }
+//$$         DepthStencilState d = base.getDepthStencilState();
+//$$         b.withDepthStencilState(new DepthStencilState(arriba ? CompareOp.ALWAYS_PASS : d != null ? d.depthTest() : DepthStencilState.DEFAULT.depthTest(), true));
+//$$         return b.build();
+//$$     }
+//$$
+//$$     static RenderType get(ResourceLocation tex, boolean arriba) {
+//$$         if (!listo) {
+//$$             listo = true;
+//$$             try {
+//$$                 normal = copia("letra", false);
+//$$                 encima = copia("letra_encima", true);
+//$$             } catch (Throwable e) {
+//$$                 normal = encima = null;
+//$$                 com.celular.Celular.LOGGER.warn("Letras: se usa el pincel de Minecraft", e);
+//$$             }
+//$$         }
+//$$         if (normal == null || encima == null) {
+//$$             return RenderTypes.entityTranslucentEmissive(tex);
+//$$         }
+//$$         return (arriba ? ENCIMA : NORMAL).computeIfAbsent(tex, t -> RenderType.create(arriba ? "celular_letra_encima" : "celular_letra",
+//$$                 RenderSetup.builder(arriba ? encima : normal).withTexture("Sampler0", t).useLightmap().useOverlay().createRenderSetup()));
+//$$     }
+//$$
+//$$     static void olvidar(ResourceLocation tex) {
+//$$         NORMAL.remove(tex);
+//$$         ENCIMA.remove(tex);
+//$$     }
+//$$ }
+//#else
+final class LetraTipo extends RenderType {
+    private static final java.util.Map<ResourceLocation, RenderType> NORMAL = new java.util.HashMap<>(), ENCIMA = new java.util.HashMap<>();
+
+    private LetraTipo() {
+        super("celular_letra_dummy", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 256, false, true, () -> {
+        }, () -> {
+        });
+    }
+
+    /** Todo lo que se dibuje queda a la distancia más corta posible: gana siempre, y lo que venga después queda detrás. */
+    private static final LayeringStateShard AL_FRENTE = new LayeringStateShard("celular_al_frente", () -> GL11.glDepthRange(0.0, 0.0),
+            () -> GL11.glDepthRange(0.0, 1.0));
+
+    static RenderType get(ResourceLocation tex, boolean arriba) {
+        return (arriba ? ENCIMA : NORMAL).computeIfAbsent(tex, t -> create(arriba ? "celular_letra_encima" : "celular_letra", DefaultVertexFormat.NEW_ENTITY,
+                VertexFormat.Mode.QUADS, 1536, false, true,
+                CompositeState.builder().setShaderState(RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER)
+                        //#if MC >= 1.21.2
+                        //$$ .setTextureState(new TextureStateShard(t, TriState.TRUE, false))
+                        //#else
+                        .setTextureState(new TextureStateShard(t, true, false))
+                        //#endif
+                        .setTransparencyState(TRANSLUCENT_TRANSPARENCY).setCullState(NO_CULL).setWriteMaskState(COLOR_DEPTH_WRITE).setOverlayState(OVERLAY)
+                        .setLayeringState(arriba ? AL_FRENTE : NO_LAYERING).createCompositeState(false)));
+    }
+
+    static void olvidar(ResourceLocation tex) {
+        NORMAL.remove(tex);
+        ENCIMA.remove(tex);
+    }
+}
+//#endif

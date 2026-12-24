@@ -20,13 +20,14 @@ import java.util.UUID;
 
 /**
  * Draft! en el servidor: todos empiezan con $20 y cinco lugares en su equipo. Sale una carta y, por turnos, cada quien da más o pasa; el
- * último que quede se la lleva. Al final se descubre el poder de cada carta y gana el equipo más fuerte. Juegan de 2 a 6 (con bots si
+ * último que quede se la lleva. En cada partida hay una pregunta en la mesa ("¿Cuál nadaría más rápido?"): al final se descubre cuánto
+ * vale cada carta para esa pregunta y gana el equipo con más puntos. Juegan de 2 a 6 (con bots si
  * faltan). No se guarda nada en el mundo.
  */
 public final class Subastas {
     public static final int MAX = 6, DINERO = 20, LUGARES = 5;
-    static final long TURNO = 15_000, VENDIDA = 2600, SIN_VENDER = 1700, BOT = 850;
-    static final int SALA = 0, OFERTAS = 1, GOLPE = 2, FIN = 3;
+    static final long TURNO = 15_000, VENDIDA = 2600, SIN_VENDER = 1700, BOT = 850, LEER = 4600;
+    static final int SALA = 0, OFERTAS = 1, GOLPE = 2, FIN = 3, PREGUNTA = 4;
     private static final String[] BOTS = {"Creeper", "Zombi", "Aldeano", "Enderman", "Esqueleto", "Ajolote", "Abeja", "Golem"};
 
     static final class Jugador {
@@ -48,23 +49,29 @@ public final class Subastas {
             return lleno() ? 0 : dinero - (LUGARES - cartas.size() - 1);
         }
 
-        int total() {
-            return cartas.stream().mapToInt(Temas.Carta::poder).sum();
+        int total(int pregunta) {
+            return cartas.stream().mapToInt(c -> c.puntos(pregunta)).sum();
         }
     }
 
     static final class Sala {
-        int id, fase = SALA, turno = -1, inicia, oferta, lider = -1, numero, seguidas, partida;
+        int id, fase = SALA, turno = -1, inicia, oferta, lider = -1, numero, seguidas, partida, pregunta;
         String name, tema = "mobs", ganador = "";
         UUID host;
         final List<Jugador> js = new ArrayList<>();
         List<Temas.Carta> mazo = new ArrayList<>();
         final List<Temas.Carta> sobras = new ArrayList<>();
         Temas.Carta carta;
+        /** Las preguntas que ya salieron en esta sala ("tema:número"): no se repiten hasta que salgan todas. */
+        final java.util.Set<String> yaSalieron = new java.util.HashSet<>();
         long hasta, piensa;
         final List<String> log = new ArrayList<>();
         int logs;
         final Random r = new Random();
+
+        boolean jugando() {
+            return fase == OFERTAS || fase == GOLPE || fase == PREGUNTA;
+        }
 
         void anota(String s) {
             log.add(s);
@@ -111,7 +118,7 @@ public final class Subastas {
             }
             case DraftNet.Pide.JOIN -> {
                 Sala o = SALAS.get((int) m.n);
-                if (o == null || o.fase == OFERTAS || o.fase == GOLPE || o.js.size() >= MAX) {
+                if (o == null || o.jugando() || o.js.size() >= MAX) {
                     Net.toPlayer(p, new CelularNet.Notify(CelularNet.Notify.DRAFT, "", "celular.doodle.cant_join"));
                     lista(p);
                     return;
@@ -211,7 +218,7 @@ public final class Subastas {
             SALAS.remove(t.id);
             return;
         }
-        if (t.fase == OFERTAS || t.fase == GOLPE) {
+        if (t.jugando()) {
             // a media partida, un bot toma su lugar (con su dinero y su equipo): así nadie se queda sin juego
             List<String> libres = new ArrayList<>(List.of(BOTS));
             t.js.forEach(o -> libres.remove(o.name));
@@ -247,7 +254,8 @@ public final class Subastas {
             j.cartas.clear();
             j.pago.clear();
         }
-        t.mazo = new ArrayList<>(Temas.tema(t.tema).cartas());
+        Temas.Tema tema = Temas.tema(t.tema);
+        t.mazo = new ArrayList<>(tema.cartas());
         Collections.shuffle(t.mazo, t.r);
         t.sobras.clear();
         t.numero = t.seguidas = 0;
@@ -256,7 +264,24 @@ public final class Subastas {
         t.log.clear();
         t.inicia = t.r.nextInt(t.js.size());
         t.carta = null;
-        sacar(t);
+        t.oferta = 0;
+        t.lider = t.turno = -1;
+        // la pregunta de esta partida (una que no haya salido); se lee un momento antes de la primera carta
+        List<Integer> qs = new ArrayList<>();
+        for (int vuelta = 0; vuelta < 2 && qs.isEmpty(); vuelta++) {
+            for (int i = 0; i < tema.preguntas().size(); i++) {
+                if (!t.yaSalieron.contains(t.tema + ":" + i)) {
+                    qs.add(i);
+                }
+            }
+            if (qs.isEmpty()) {
+                t.yaSalieron.removeIf(q -> q.startsWith(t.tema + ":"));
+            }
+        }
+        t.pregunta = qs.get(t.r.nextInt(qs.size()));
+        t.yaSalieron.add(t.tema + ":" + t.pregunta);
+        t.fase = PREGUNTA;
+        t.hasta = System.currentTimeMillis() + LEER;
     }
 
     private static boolean puede(Sala t, int i) {
@@ -362,15 +387,17 @@ public final class Subastas {
         return true;
     }
 
-    /** Lo que un bot cree que vale la carta: según su poder, lo que le queda por lugar y su humor. */
+    /** Lo que un bot cree que vale la carta: qué tan buena respuesta es (a veces se equivoca), lo que le queda por lugar y su humor. */
     private static int tope(Sala t, Jugador j) {
         int faltan = LUGARES - j.cartas.size();
         if (faltan <= 0) {
             return 0;
         }
         double justo = j.dinero / (double) faltan, gusto = 0.7 + t.r.nextDouble() * 0.65;
-        double v = justo * Math.pow(t.carta.poder() / 6.2, 1.7) * gusto;
-        return Math.max(t.carta.poder() >= 4 || faltan >= 4 && t.r.nextInt(3) == 0 ? 1 : 0, Math.min(j.maximo(), (int) Math.round(v)));
+        // comparada con las demás para esa pregunta: si casi ninguna sabe nadar, un 7 es buenísimo
+        double nota = Math.max(1, Math.min(10, t.carta.puntos(t.pregunta) * 6 / Temas.tema(t.tema).promedio(t.pregunta) + t.r.nextGaussian() * 1.1));
+        double v = justo * Math.pow(nota / 6.2, 1.7) * gusto;
+        return Math.max(nota >= 4 || faltan >= 4 && t.r.nextInt(3) == 0 ? 1 : 0, Math.min(j.maximo(), (int) Math.round(v)));
     }
 
     private static void moverBot(Sala t) {
@@ -389,7 +416,7 @@ public final class Subastas {
         t.carta = null;
         Jugador g = null;
         for (Jugador j : t.js) {
-            if (g == null || j.total() > g.total() || j.total() == g.total() && j.dinero > g.dinero) {
+            if (g == null || j.total(t.pregunta) > g.total(t.pregunta) || j.total(t.pregunta) == g.total(t.pregunta) && j.dinero > g.dinero) {
                 g = j;
             }
         }
@@ -410,7 +437,7 @@ public final class Subastas {
                 if (t.fase == FIN) {
                     for (Jugador j : t.js) {
                         if (!j.bot && j.name.equals(t.ganador)) {
-                            com.celular.xcraft.Xcraft.news(s, "minecraft:gold_ingot", false, "celular.xcraft.n.draft", j.name, String.valueOf(j.total()));
+                            com.celular.xcraft.Xcraft.news(s, "minecraft:gold_ingot", false, "celular.xcraft.n.draft", j.name, String.valueOf(j.total(t.pregunta)));
                         }
                     }
                 }
@@ -428,7 +455,7 @@ public final class Subastas {
                 }
                 return true;
             }
-        } else if (t.fase == GOLPE && now >= t.hasta) {
+        } else if ((t.fase == GOLPE || t.fase == PREGUNTA) && now >= t.hasta) {
             sacar(t);
             return true;
         }
@@ -437,15 +464,15 @@ public final class Subastas {
 
     // ================================================================== lo que ve cada quien
 
-    private static JsonObject carta(Temas.Carta c, boolean poder) {
+    private static JsonObject carta(Temas.Carta c, int pregunta) {
         JsonObject o = new JsonObject();
         o.addProperty("k", c.id());
         o.addProperty("n", c.nombre());
         if (!c.objeto().isEmpty()) {
             o.addProperty("i", c.objeto());
         }
-        if (poder) {
-            o.addProperty("p", c.poder());
+        if (pregunta >= 0) {
+            o.addProperty("p", c.puntos(pregunta));
         }
         return o;
     }
@@ -458,6 +485,10 @@ public final class Subastas {
         o.addProperty("phase", t.fase);
         o.addProperty("theme", t.tema);
         o.addProperty("themeName", Temas.tema(t.tema).nombre());
+        if (t.fase != SALA) {
+            List<String> qs = Temas.tema(t.tema).preguntas();
+            o.addProperty("question", qs.get(Math.floorMod(t.pregunta, qs.size())));
+        }
         o.addProperty("slots", LUGARES);
         o.addProperty("money", DINERO);
         o.addProperty("left", Math.max(0, t.hasta - System.currentTimeMillis()));
@@ -467,7 +498,7 @@ public final class Subastas {
         o.addProperty("round", t.partida);
         o.addProperty("winner", t.ganador);
         if (t.carta != null) {
-            o.add("card", carta(t.carta, false));
+            o.add("card", carta(t.carta, -1));
         }
         JsonArray ps = new JsonArray();
         for (int i = 0; i < t.js.size(); i++) {
@@ -485,7 +516,7 @@ public final class Subastas {
             q.addProperty("wins", j.victorias);
             JsonArray cs = new JsonArray();
             for (int k = 0; k < j.cartas.size(); k++) {
-                JsonObject c = carta(j.cartas.get(k), t.fase == FIN);
+                JsonObject c = carta(j.cartas.get(k), t.fase == FIN ? t.pregunta : -1);
                 c.addProperty("paid", j.pago.get(k));
                 cs.add(c);
             }
@@ -520,7 +551,7 @@ public final class Subastas {
             m.addProperty("id", t.id);
             m.addProperty("name", t.name);
             m.addProperty("players", t.js.size());
-            m.addProperty("playing", t.fase == OFERTAS || t.fase == GOLPE);
+            m.addProperty("playing", t.jugando());
             l.add(m);
         }
         for (Temas.Tema t : Temas.todos().values()) {
@@ -528,7 +559,7 @@ public final class Subastas {
             m.addProperty("id", t.id());
             m.addProperty("name", t.nombre());
             JsonArray c = new JsonArray();              // tres de muestra, para la portada
-            t.cartas().stream().limit(3).forEach(q -> c.add(carta(q, false)));
+            t.cartas().stream().limit(3).forEach(q -> c.add(carta(q, -1)));
             m.add("cards", c);
             k.add(m);
         }
@@ -550,6 +581,7 @@ public final class Subastas {
         int bad = 0;
         boolean ok = Temas.todos().size() >= 8;
         for (Temas.Tema t : Temas.todos().values()) {
+            ok &= t.cartas().stream().allMatch(c -> c.puntos().length == t.preguntas().size() && java.util.Arrays.stream(c.puntos()).allMatch(q -> q >= 1 && q <= 10));
             ok &= t.cartas().size() >= 30 && t.cartas().stream().map(Temas.Carta::id).distinct().count() == t.cartas().size();
         }
         bad += check(log, "draft_temas", ok);
@@ -573,6 +605,23 @@ public final class Subastas {
             }
         }
         bad += check(log, "draft_partida", ok);
+        // la pregunta manda: nadando, el ajolote vale más que el dragón y que el Enderman; peleando, al revés. Y no se repite en la sala
+        Temas.Tema m = Temas.tema("mobs");
+        java.util.function.ToIntBiFunction<String, Integer> pts = (c, q) -> m.cartas().stream().filter(k -> k.id().equals(c)).findFirst().orElseThrow().puntos(q);
+        ok = pts.applyAsInt("axolotl", 0) > pts.applyAsInt("enderman", 0) && pts.applyAsInt("axolotl", 0) > pts.applyAsInt("ender_dragon", 0)
+                && pts.applyAsInt("axolotl", 1) < pts.applyAsInt("ender_dragon", 1);
+        Sala t = new Sala();
+        t.host = UUID.randomUUID();
+        bot(t);
+        bot(t);
+        java.util.Set<Integer> vistas = new java.util.HashSet<>();
+        for (int i = 0; i < Temas.PREGUNTAS; i++) {
+            empezar(t);
+            vistas.add(t.pregunta);
+        }
+        empezar(t);
+        ok &= vistas.size() == Temas.PREGUNTAS && t.fase == PREGUNTA;
+        bad += check(log, "draft_preguntas", ok);
         return bad;
     }
 
