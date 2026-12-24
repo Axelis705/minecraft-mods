@@ -80,6 +80,14 @@ public final class CoreClient {
         //#endif
     }
 
+    //#if MC < 1.21.2
+    /** Los modelos ya están armados: las caras iguales comparten sus datos (menos memoria). */
+    @SubscribeEvent
+    public static void onModels(net.minecraftforge.client.event.ModelEvent.BakingCompleted e) {
+        com.axeliscore.rendimiento.client.ModelosIguales.alCargarModelos(e);
+    }
+    //#endif
+
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent e) {
         com.axeliscore.vestir.client.VestuarioCliente.init();
@@ -103,6 +111,7 @@ public final class CoreClient {
                     .modelo(Ids.core("geo/sombrero.geo.json"), Ids.core("textures/prenda/sombrero.png")));
         }
         CoreClientEvents.register();
+        com.axeliscore.rendimiento.client.RendimientoCliente.init();
         com.axeliscore.arma.client.ArmasCliente.init();
         com.axeliscore.combat.client.CombateHud.init();
         com.axeliscore.combat.client.BarraJefe.init();

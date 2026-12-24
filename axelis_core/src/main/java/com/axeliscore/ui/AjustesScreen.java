@@ -11,7 +11,7 @@ import net.minecraft.network.chat.Component;
 public class AjustesScreen extends UiScreen {
     public static final String ID = AxelisCore.MODID + ":ajustes";
 
-    /** La pestaña abierta: 0 general, 1 comodidades. Se recuerda mientras el juego está abierto. */
+    /** La pestaña abierta: 0 general, 1 comodidades, 2 rendimiento. Se recuerda mientras el juego está abierto. */
     public static int pestana;
 
     public AjustesScreen() {
@@ -24,7 +24,8 @@ public class AjustesScreen extends UiScreen {
             pestana = i;
             llenar();
         }, Component.translatable("axelis_core.ajustes.pestana.general").getString(),
-                Component.translatable("axelis_core.ajustes.pestana.comodidades").getString()));
+                Component.translatable("axelis_core.ajustes.pestana.comodidades").getString(),
+                Component.translatable("axelis_core.ajustes.pestana.rendimiento").getString()));
         t.active = pestana;
         llenar();
     }
@@ -51,6 +52,10 @@ public class AjustesScreen extends UiScreen {
             }
             return;
         }
+        if (pestana == 2) {
+            rendimiento(x, y);
+            return;
+        }
         add(interruptor(x, y, w, "barras", c.bool("barras_vida", true, "Barra de vida sobre las criaturas heridas"), v -> {
             c.set("barras_vida", v);
             com.axeliscore.combat.client.CombateHud.releer();
@@ -75,6 +80,31 @@ public class AjustesScreen extends UiScreen {
             ScreenRegistry.open(ID);
         }).card(new InfoCard(Component.translatable("axelis_core.ajustes.pantalla", Component.translatable("axelis_core.ajustes.pantalla." + ahora)))
                 .text(Component.translatable("axelis_core.ajustes.pantalla.ayuda"))));
+    }
+
+    /** Una mejora por renglón y abajo cómo va el juego ahora mismo. Si otro mod ya hace una, su interruptor queda quieto y lo dice. */
+    private void rendimiento(int x, int y) {
+        int w = pw - 24, fila = 0;
+        for (String clave : com.axeliscore.rendimiento.Rendimiento.claves()) {
+            String otro = com.axeliscore.rendimiento.Rendimiento.yaLoHace(clave);
+            Toggle t = interruptor(x, y + fila++ * 18, w, "rend." + clave, com.axeliscore.rendimiento.Rendimiento.activa(clave),
+                    v -> com.axeliscore.rendimiento.client.RendimientoCliente.cambio(clave, v));
+            if (otro != null) {
+                t.enabled = false;
+                t.label = Component.translatable("axelis_core.ajustes.rend.otro", t.label, otro).getString();
+            }
+            add(t);
+        }
+        add(new Widget(x, y + fila * 18 + 6, w, 24) {
+            @Override
+            protected void draw(com.axeliscore.plat.client.G g, int mx, int my, Theme t) {
+                g.fill(x, y, x + w, y + 1, Ui.alpha(t.accent, 0.35F));
+                g.drawString(Ui.font(), Component.translatable("axelis_core.ajustes.rend.ahora", com.axeliscore.rendimiento.client.RendimientoCliente.fps(),
+                        com.axeliscore.rendimiento.client.Tapadas.criaturasTapadas, com.axeliscore.rendimiento.client.Tapadas.bloquesTapados).getString(),
+                        x, y + 7, t.text, false);
+                g.drawString(Ui.font(), Component.translatable("axelis_core.ajustes.rend.consejo").getString(), x, y + 19, t.textDim, false);
+            }
+        });
     }
 
     private static Toggle interruptor(int x, int y, int w, String clave, boolean valor, java.util.function.Consumer<Boolean> cambio) {

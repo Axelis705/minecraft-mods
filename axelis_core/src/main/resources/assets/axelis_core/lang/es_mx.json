@@ -330,5 +330,19 @@
   "axelis_core.ajustes.pisar": "No pisotear cultivos",
   "axelis_core.ajustes.pisar.ayuda": "Saltar sobre tierra de cultivo ya no la estropea (ni tú ni las mascotas).",
   "axelis_core.ajustes.atraves": "A través de letreros",
-  "axelis_core.ajustes.atraves.ayuda": "Clic derecho en el letrero o el marco pegado a un cofre abre el cofre. Agachado, el letrero o el marco de siempre."
+  "axelis_core.ajustes.atraves.ayuda": "Clic derecho en el letrero o el marco pegado a un cofre abre el cofre. Agachado, el letrero o el marco de siempre.",
+  "axelis_core.ajustes.pestana.rendimiento": "Rendimiento",
+  "axelis_core.ajustes.rend.tapadas": "No dibujar lo que está detrás de paredes",
+  "axelis_core.ajustes.rend.tapadas.ayuda": "Las criaturas, cofres, letreros y camas que tapa una pared no se dibujan. Es lo que más ayuda en granjas, aldeas y cuevas.",
+  "axelis_core.ajustes.rend.orbes": "Unir los orbes de experiencia",
+  "axelis_core.ajustes.rend.orbes.ayuda": "Los orbes que caen juntos se vuelven uno solo que vale lo mismo. En un servidor lo decide el servidor.",
+  "axelis_core.ajustes.rend.fondo": "Descansar en segundo plano",
+  "axelis_core.ajustes.rend.fondo.ayuda": "Si pasas a otro programa, el juego baja a 30 cuadros por segundo para no gastar tu computadora. Al volver, sigue como antes.",
+  "axelis_core.ajustes.rend.memoria": "Usar menos memoria",
+  "axelis_core.ajustes.rend.memoria.ayuda": "Los bloques y sus modelos comparten los datos que tienen repetidos. El cambio se nota al volver a abrir el juego.",
+  "axelis_core.ajustes.rend.hojas": "Hojas más ligeras",
+  "axelis_core.ajustes.rend.hojas.ayuda": "No se dibujan las caras de las hojas que tocan otras hojas. Ayuda mucho en los bosques, pero los árboles se ven un poco más huecos.",
+  "axelis_core.ajustes.rend.otro": "%s (ya lo hace %s)",
+  "axelis_core.ajustes.rend.ahora": "Ahora: %s cuadros por segundo · sin dibujar: %s criaturas y %s bloques",
+  "axelis_core.ajustes.rend.consejo": "Para subirlos todavía más, instala también Embeddium: se llevan bien."
 }

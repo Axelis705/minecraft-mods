@@ -74,6 +74,9 @@ minecraft {
             // Please read: https://stackoverflow.com/questions/2031163/when-to-use-the-different-log-levels
             property 'forge.logging.console.level', 'debug'
 
+            // los enganches (mixins) del Core: en el jar los anuncia el manifiesto; aquí se piden a mano
+            args '--mixin.config', project.property('mixins')
+
             mods {
                 "${mod_id}" {
                     source sourceSets.main
@@ -197,6 +200,7 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Title'    : project.name,
                 'Implementation-Version'  : project.jar.archiveVersion,
                 'Implementation-Vendor'   : mod_authors,
+                'MixinConfigs'            : project.findProperty('mixins') ?: '',
                 'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
         ])
     }

@@ -16,6 +16,7 @@ minecraft {
         configureEach {
             workingDir = layout.projectDirectory.dir('run')
 @STRICT@
+@MIXINS_RUN@
         }
         register('client')
         register('server') {
@@ -37,6 +38,8 @@ dependencies {
 @VALIDATOR@
 @EXTRA_DEPS@
 }
+
+@MIXINS_JAR@
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'

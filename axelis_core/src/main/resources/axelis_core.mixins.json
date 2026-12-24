@@ -1,0 +1,15 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.axeliscore.mixin",
+  "plugin": "com.axeliscore.rendimiento.MixinsCore",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "BloquesMixin",
+    "CriaturasMixin",
+    "HojasMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

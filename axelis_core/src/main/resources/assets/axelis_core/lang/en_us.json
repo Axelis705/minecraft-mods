@@ -330,5 +330,19 @@
   "axelis_core.ajustes.pisar": "No crop trampling",
   "axelis_core.ajustes.pisar.ayuda": "Jumping on farmland no longer ruins it (neither you nor pets).",
   "axelis_core.ajustes.atraves": "Click through signs",
-  "axelis_core.ajustes.atraves.ayuda": "Right-clicking a sign or item frame on a chest opens the chest. Sneak to use the sign or frame as usual."
+  "axelis_core.ajustes.atraves.ayuda": "Right-clicking a sign or item frame on a chest opens the chest. Sneak to use the sign or frame as usual.",
+  "axelis_core.ajustes.pestana.rendimiento": "Performance",
+  "axelis_core.ajustes.rend.tapadas": "Skip what is behind walls",
+  "axelis_core.ajustes.rend.tapadas.ayuda": "Creatures, chests, signs and beds hidden by a wall are not drawn. This helps the most in farms, villages and caves.",
+  "axelis_core.ajustes.rend.orbes": "Merge experience orbs",
+  "axelis_core.ajustes.rend.orbes.ayuda": "Orbs that drop together become a single one worth the same. On a server, the server decides.",
+  "axelis_core.ajustes.rend.fondo": "Rest in the background",
+  "axelis_core.ajustes.rend.fondo.ayuda": "When you switch to another program, the game drops to 30 frames per second to spare your computer. It goes back to normal when you return.",
+  "axelis_core.ajustes.rend.memoria": "Use less memory",
+  "axelis_core.ajustes.rend.memoria.ayuda": "Blocks and their models share the data they have repeated. The change applies the next time you open the game.",
+  "axelis_core.ajustes.rend.hojas": "Lighter leaves",
+  "axelis_core.ajustes.rend.hojas.ayuda": "Leaf faces that touch other leaves are not drawn. Helps a lot in forests, but trees look a bit hollower.",
+  "axelis_core.ajustes.rend.otro": "%s (already done by %s)",
+  "axelis_core.ajustes.rend.ahora": "Now: %s frames per second · not drawn: %s creatures and %s blocks",
+  "axelis_core.ajustes.rend.consejo": "For even more, install Embeddium too: they get along well."
 }

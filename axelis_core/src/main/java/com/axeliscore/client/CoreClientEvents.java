@@ -38,6 +38,7 @@ public final class CoreClientEvents {
      */
     static void tickCliente() {
         ModoPantalla.tick();
+        com.axeliscore.rendimiento.client.RendimientoCliente.tick();
         com.axeliscore.vida.client.VidaCliente.tick();
         EscalaInterfaz.tick();
         com.axeliscore.fx.client.EfectosCliente.tick();
@@ -56,6 +57,7 @@ public final class CoreClientEvents {
 
     /** El temblor de cámara de {@link com.axeliscore.fx.Fx#shake}. */
     public static void onCamera(ViewportEvent.ComputeCameraAngles e) {
+        com.axeliscore.rendimiento.client.RendimientoCliente.cuadro();
         float[] s = FxClient.cameraShake();
         if (s != null) {
             e.setYaw(e.getYaw() + s[0]);

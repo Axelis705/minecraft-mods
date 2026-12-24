@@ -58,6 +58,10 @@ def main(mod, mc, out):
         "@MAPPINGS@": f"    mappings channel: 'official', version: '{mc}'" if mc.startswith("1.") else "",
         "@STRICT@": "            systemProperty 'eventbus.api.strictRuntimeChecks', 'true'" if cfg["validator"] else "",
         "@VALIDATOR@": f"    annotationProcessor 'net.minecraftforge:eventbus-validator:{cfg['validator']}'" if cfg["validator"] else "",
+        # enganches (mixins) del mod (gradle.properties: mixins=<mod>.mixins.json): en el juego de prueba se piden a mano y en el jar
+        # los anuncia el manifiesto
+        "@MIXINS_RUN@": f"            args '--mixin.config', '{p['mixins']}'" if p.get("mixins") else "",
+        "@MIXINS_JAR@": f"tasks.named('jar') {{ manifest {{ attributes('MixinConfigs': '{p['mixins']}') }} }}" if p.get("mixins") else "",
         # dependencias opcionales del mod (gradle.properties: extra_maven=url1,url2 y extra_compile_only=grupo:artefacto:version,...)
         "@EXTRA_REPOS@": "\n".join(f"    maven {{ url = '{u.strip()}' }}" for u in p.get("extra_maven", "").split(",") if u.strip()),
         "@EXTRA_DEPS@": "\n".join(f"    compileOnly '{d.strip()}'" for d in p.get("extra_compile_only", "").split(",") if d.strip()),
