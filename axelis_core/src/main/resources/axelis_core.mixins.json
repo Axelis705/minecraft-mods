@@ -8,7 +8,6 @@
     "AcabadoMixin",
     "BloquesMixin",
     "CriaturasMixin",
-    "HojasEmbeddiumMixin",
     "HojasMixin"
   ],
   "injectors": {

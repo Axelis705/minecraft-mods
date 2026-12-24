@@ -76,16 +76,6 @@
    ]
   },
   {
-   "name": "ChunkOffset",
-   "type": "float",
-   "count": 3,
-   "values": [
-    0.0,
-    0.0,
-    0.0
-   ]
-  },
-  {
    "name": "ColorModulator",
    "type": "float",
    "count": 4,
@@ -200,40 +190,6 @@
    "count": 1,
    "values": [
     0.0
-   ]
-  },
-  {
-   "name": "Camara",
-   "type": "float",
-   "count": 3,
-   "values": [
-    0.0,
-    0.0,
-    0.0
-   ]
-  },
-  {
-   "name": "Tiempo",
-   "type": "float",
-   "count": 1,
-   "values": [
-    0.0
-   ]
-  },
-  {
-   "name": "Lluvia",
-   "type": "float",
-   "count": 1,
-   "values": [
-    0.0
-   ]
-  },
-  {
-   "name": "Ondas",
-   "type": "float",
-   "count": 1,
-   "values": [
-    1.0
    ]
   },
   {

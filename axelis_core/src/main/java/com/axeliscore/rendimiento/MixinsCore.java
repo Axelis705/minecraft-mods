@@ -51,7 +51,8 @@ public final class MixinsCore implements IMixinConfigPlugin {
 
     @Override
     public List<String> getMixins() {
-        return null;
+        // el de Embeddium solo si está: si no, el juego avisa en el registro de que no encuentra sus clases
+        return hay("embeddium") ? List.of("HojasEmbeddiumMixin") : null;
     }
 
     @Override

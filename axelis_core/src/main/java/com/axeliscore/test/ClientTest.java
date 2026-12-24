@@ -89,6 +89,8 @@ public final class ClientTest {
                     running.log("AXCORE_AUTOTEST_FIN fotos=" + running.shots + " fallos=" + running.fails);
                     Minecraft.getInstance().stop();
                 });
+                // el mundo de prueba puede traer un jefe despierto: que no mate al jugador mientras cargan los chunks
+                running.cmd("gamemode creative @a");
                 running.next = System.currentTimeMillis() + 10000; // que carguen los chunks
                 running.log("inicio pasos=" + running.steps.size());
                 return;

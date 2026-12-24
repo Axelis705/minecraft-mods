@@ -250,22 +250,6 @@
    ]
   },
   {
-   "name": "Corte",
-   "type": "float",
-   "count": 1,
-   "values": [
-    0.0
-   ]
-  },
-  {
-   "name": "Planta",
-   "type": "float",
-   "count": 1,
-   "values": [
-    0.0
-   ]
-  },
-  {
    "name": "Pantalla",
    "type": "float",
    "count": 2,
