@@ -180,6 +180,7 @@ public final class CoreScenario {
         ClientTest.scenario("placas", CofresScenario::placas);
         ClientTest.scenario("vida", VidaScenario::vida);
         ClientTest.scenario("rendimiento", RendimientoScenario::rendimiento);
+        ClientTest.scenario("shaders", ShadersScenario::shaders);
         ClientTest.scenario("core", t -> {
             // /reload: en la 1.21.1 con --quickPlaySingleplayer Forge no avisa a los mods al cargar el mundo (sin comandos ni
             // modificadores de botín) hasta que se recargan los datos

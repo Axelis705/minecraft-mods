@@ -1,0 +1,166 @@
+package com.axeliscore.test;
+
+import com.axeliscore.rendimiento.client.RendimientoCliente;
+import com.axeliscore.shaders.client.Estilo;
+import com.axeliscore.shaders.client.ShadersCore;
+import com.axeliscore.shaders.client.Sombreado;
+import net.minecraft.client.Minecraft;
+
+/** Prueba con cliente de los shaders propios (API 26): un pueblito con lago, árboles, una casa y una cueva, a varias horas y con cada estilo. */
+final class ShadersScenario {
+    private static long cuadros0, t0;
+
+    private ShadersScenario() {
+    }
+
+    private static void medir(ClientTest.Script t, String que) {
+        t.add("medir " + que, 5000, () -> {
+            cuadros0 = RendimientoCliente.cuadros;
+            t0 = System.nanoTime();
+        });
+        t.add("medido " + que, 50, () -> t.log(String.format(java.util.Locale.ROOT, "FPS %s = %.1f", que,
+                (RendimientoCliente.cuadros - cuadros0) * 1e9 / (System.nanoTime() - t0))));
+    }
+
+    static void shaders(ClientTest.Script t) {
+        if (!ShadersCore.hay()) {
+            t.add("sin shaders", 100, () -> t.log("ok: en esta versión del juego no hay shaders propios"));
+            return;
+        }
+        t.add("recargar", 6000, () -> t.cmd("reload"));
+        t.add("preparar", 3000, () -> {
+            t.cmd("gamemode creative @a");
+            t.cmd("gamerule doMobSpawning false");
+            t.cmd("gamerule doDaylightCycle false");
+            t.cmd("gamerule doWeatherCycle false");
+            t.cmd("gamerule randomTickSpeed 0");
+            t.cmd("time set 3000");
+            t.cmd("weather clear");
+            t.cmd("kill @e[type=!player]");
+            t.hud(false);
+            // un lago con orilla de arena
+            t.cmd("fill -14 -64 14 4 -61 30 minecraft:sand");
+            t.cmd("fill -12 -63 16 2 -61 28 minecraft:water");
+            t.cmd("fill -9 -63 19 -1 -63 25 minecraft:gravel");
+            t.cmd("setblock -6 -62 22 minecraft:sea_lantern");
+            // una casa con antorchas y ventanas
+            t.cmd("fill 9 -60 14 17 -55 22 minecraft:oak_planks hollow");
+            t.cmd("fill 9 -60 14 9 -56 14 minecraft:oak_log");
+            t.cmd("fill 17 -60 14 17 -56 14 minecraft:oak_log");
+            t.cmd("fill 8 -54 13 18 -54 23 minecraft:dark_oak_slab[type=bottom]");
+            t.cmd("fill 11 -58 14 12 -57 14 minecraft:glass_pane[east=true,west=true]");
+            t.cmd("fill 9 -58 17 9 -57 19 minecraft:glass_pane[north=true,south=true]");
+            t.cmd("setblock 15 -60 14 minecraft:oak_door[half=lower,facing=south]");
+            t.cmd("setblock 15 -59 14 minecraft:oak_door[half=upper,facing=south]");
+            t.cmd("setblock 14 -57 13 minecraft:wall_torch[facing=north]");
+            t.cmd("setblock 16 -57 13 minecraft:wall_torch[facing=north]");
+            t.cmd("setblock 13 -56 18 minecraft:lantern[hanging=true]");
+            t.cmd("setblock 7 -60 12 minecraft:campfire");
+            t.cmd("setblock 20 -60 12 minecraft:glowstone");
+            t.cmd("fill 20 -61 15 22 -61 18 minecraft:lava");
+            t.cmd("setblock 5 -60 13 minecraft:red_stained_glass");
+            t.cmd("setblock 5 -59 13 minecraft:blue_stained_glass");
+            for (int i = 0; i < 40; i++) {
+                int x = -16 + i * 7 % 40, z = 4 + i * 11 % 9;
+                t.cmd("setblock " + x + " -60 " + z + " minecraft:" + new String[]{"grass", "short_grass", "poppy", "dandelion", "cornflower", "oxeye_daisy"}[i % 6]);
+            }
+            for (int i = 0; i < 6; i++) {
+                t.cmd("setblock " + (-3 + i * 2) + " -60 12 minecraft:tall_grass[half=lower]");
+                t.cmd("setblock " + (-3 + i * 2) + " -59 12 minecraft:tall_grass[half=upper]");
+            }
+            t.cmd("place feature minecraft:oak -14 -60 11");
+            t.cmd("place feature minecraft:birch -17 -60 20");
+            t.cmd("place feature minecraft:fancy_oak 5 -60 27");
+            t.cmd("place feature minecraft:spruce 21 -60 27");
+            t.cmd("place feature minecraft:oak 1 -60 33");
+            t.cmd("place feature minecraft:birch -8 -60 33");
+            t.cmd("summon minecraft:cow -2 -60 9 {NoAI:1b,Rotation:[150f,0f]}");
+            t.cmd("summon minecraft:villager 11 -60 11 {NoAI:1b,Rotation:[190f,0f]}");
+            // una cueva
+            t.cmd("fill 26 -60 4 36 -54 14 minecraft:stone");
+            t.cmd("fill 27 -60 4 35 -56 13 minecraft:air");
+            t.cmd("setblock 30 -60 12 minecraft:torch");
+            t.lookFrom(2.5, -58, -3.5, 1, -58.5, 20);
+        });
+        t.photo("0_sin_shaders", 2500, () -> {
+        });
+        medir(t, "sin shaders");
+        t.add("prender", 4000, () -> {
+            ShadersCore.estilo(Estilo.CALIDO);
+            ShadersCore.prender(true);
+        });
+        t.add("van", 100, () -> {
+            t.check(ShadersCore.activos(), "los shaders están prendidos y sin fallos");
+            t.check(Sombreado.cuadros > 5, "salen cuadros completos (" + Sombreado.cuadros + ")");
+            t.log("pedazos en el mapa de sombras: " + Sombreado.pedazos);
+        });
+        medir(t, "con shaders (calidad media)");
+        for (Estilo e : Estilo.values()) {
+            t.photo("1_dia_" + e.clave, 900, () -> ShadersCore.estilo(e));
+        }
+        t.photo("2_casa", 1200, () -> {
+            ShadersCore.estilo(Estilo.CALIDO);
+            t.lookFrom(13.5, -58.5, 5.5, 13.2, -57.5, 16);
+        });
+        t.photo("3_lago", 1200, () -> t.lookFrom(-5, -58.8, 12, -5, -61, 24));
+        t.photo("3_lago_cerca", 1200, () -> t.lookFrom(-5, -60.4, 15.2, -5, -61.4, 19));
+        t.photo("3_bajo_el_agua", 1500, () -> t.lookFrom(-5, -63, 18, -5, -61.8, 25));
+        t.photo("4_cueva", 1200, () -> t.lookFrom(31, -60, 5.5, 30, -59.2, 12));
+        t.photo("4_dentro_casa", 1200, () -> t.lookFrom(15.5, -59, 20.5, 11, -58, 15));
+        t.photo("5_atardecer", 1800, () -> {
+            t.cmd("time set 12200");
+            t.lookFrom(10, -58, 8.5, -8, -57, 14);
+        });
+        t.photo("5_atardecer_fantasia", 900, () -> ShadersCore.estilo(Estilo.FANTASIA));
+        t.photo("5_atardecer_lago", 1200, () -> {
+            ShadersCore.estilo(Estilo.CALIDO);
+            t.lookFrom(6.5, -59.5, 22, -8, -60.5, 22);
+        });
+        t.photo("6_noche", 1800, () -> {
+            t.cmd("time set 18000");
+            t.lookFrom(10, -58, 2.5, 12, -58.5, 16);
+        });
+        t.photo("6_noche_fantasia", 900, () -> ShadersCore.estilo(Estilo.FANTASIA));
+        t.photo("6_noche_lago", 1200, () -> t.lookFrom(-5, -58.8, 12, -5, -61, 24));
+        t.photo("6_noche_sin", 900, () -> ShadersCore.prender(false));
+        t.photo("7_lluvia", 6000, () -> {
+            ShadersCore.prender(true);
+            ShadersCore.estilo(Estilo.NATURAL);
+            t.cmd("time set 6000");
+            t.cmd("weather rain");
+            t.lookFrom(2.5, -58, -3.5, 1, -58.5, 20);
+        });
+        t.photo("8_mediodia_alta", 5000, () -> {
+            t.cmd("weather clear");
+            ShadersCore.estilo(Estilo.CALIDO);
+            ShadersCore.calidad(2);
+        });
+        medir(t, "con shaders (calidad alta)");
+        t.photo("8_mediodia_ligera", 1500, () -> ShadersCore.calidad(0));
+        medir(t, "con shaders (calidad ligera)");
+        t.photo("9_nether", 9000, () -> {
+            ShadersCore.calidad(1);
+            t.cmd("execute in minecraft:the_nether run fill -8 60 -8 12 72 20 minecraft:air");
+            t.cmd("execute in minecraft:the_nether run fill -8 59 -8 12 59 20 minecraft:netherrack");
+            t.cmd("execute in minecraft:the_nether run fill -2 59 6 4 59 10 minecraft:lava");
+            t.cmd("execute in minecraft:the_nether run setblock 6 63 12 minecraft:glowstone");
+            t.cmd("execute in minecraft:the_nether run tp @a 0 61 -4 0 15");
+        });
+        t.photo("9_mano", 5000, () -> {
+            t.cmd("execute in minecraft:overworld run tp @a 10 -58 2.5 0 10");
+            t.cmd("time set 18000");
+            t.cmd("item replace entity @a weapon.mainhand with minecraft:torch");
+            t.hud(true);
+        });
+        t.add("apagar", 1500, () -> {
+            t.check(ShadersCore.activos(), "llegaron al final sin fallos");
+            ShadersCore.prender(false);
+            t.cmd("time set 3000");
+            t.cmd("clear @a");
+            t.hud(false);
+            t.lookFrom(2.5, -58, -3.5, 1, -58.5, 20);
+        });
+        t.photo("9_apagados", 1500, () -> {
+        });
+    }
+}

@@ -1,0 +1,263 @@
+{
+ "blend": {
+  "func": "add",
+  "srcrgb": "srcalpha",
+  "dstrgb": "1-srcalpha"
+ },
+ "vertex": "axelis_core:ax_terreno",
+ "fragment": "axelis_core:ax_terreno",
+ "attributes": [
+  "Position",
+  "Color",
+  "UV0",
+  "UV2",
+  "Normal"
+ ],
+ "samplers": [
+  {
+   "name": "Sampler0"
+  },
+  {
+   "name": "Sampler2"
+  },
+  {
+   "name": "MapaSombra"
+  },
+  {
+   "name": "Mascara"
+  }
+ ],
+ "uniforms": [
+  {
+   "name": "ModelViewMat",
+   "type": "matrix4x4",
+   "count": 16,
+   "values": [
+    1.0,
+    0,
+    0,
+    0,
+    0,
+    1.0,
+    0,
+    0,
+    0,
+    0,
+    1.0,
+    0,
+    0,
+    0,
+    0,
+    1.0
+   ]
+  },
+  {
+   "name": "ProjMat",
+   "type": "matrix4x4",
+   "count": 16,
+   "values": [
+    1.0,
+    0,
+    0,
+    0,
+    0,
+    1.0,
+    0,
+    0,
+    0,
+    0,
+    1.0,
+    0,
+    0,
+    0,
+    0,
+    1.0
+   ]
+  },
+  {
+   "name": "ChunkOffset",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "ColorModulator",
+   "type": "float",
+   "count": 4,
+   "values": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "FogStart",
+   "type": "float",
+   "count": 1,
+   "values": [
+    0.0
+   ]
+  },
+  {
+   "name": "FogEnd",
+   "type": "float",
+   "count": 1,
+   "values": [
+    1.0
+   ]
+  },
+  {
+   "name": "FogColor",
+   "type": "float",
+   "count": 4,
+   "values": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "FogShape",
+   "type": "int",
+   "count": 1,
+   "values": [
+    0
+   ]
+  },
+  {
+   "name": "SombraMat",
+   "type": "matrix4x4",
+   "count": 16,
+   "values": [
+    1.0,
+    0,
+    0,
+    0,
+    0,
+    1.0,
+    0,
+    0,
+    0,
+    0,
+    1.0,
+    0,
+    0,
+    0,
+    0,
+    1.0
+   ]
+  },
+  {
+   "name": "SolDir",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "name": "SolColor",
+   "type": "float",
+   "count": 3,
+   "values": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "AmbColor",
+   "type": "float",
+   "count": 3,
+   "values": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "BloqueColor",
+   "type": "float",
+   "count": 3,
+   "values": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "SombraFuerza",
+   "type": "float",
+   "count": 1,
+   "values": [
+    0.0
+   ]
+  },
+  {
+   "name": "Camara",
+   "type": "float",
+   "count": 3,
+   "values": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Tiempo",
+   "type": "float",
+   "count": 1,
+   "values": [
+    0.0
+   ]
+  },
+  {
+   "name": "Lluvia",
+   "type": "float",
+   "count": 1,
+   "values": [
+    0.0
+   ]
+  },
+  {
+   "name": "Ondas",
+   "type": "float",
+   "count": 1,
+   "values": [
+    1.0
+   ]
+  },
+  {
+   "name": "Pixel",
+   "type": "float",
+   "count": 1,
+   "values": [
+    0.0005
+   ]
+  },
+  {
+   "name": "Corte",
+   "type": "float",
+   "count": 1,
+   "values": [
+    0.5
+   ]
+  },
+  {
+   "name": "Planta",
+   "type": "float",
+   "count": 1,
+   "values": [
+    0.35
+   ]
+  }
+ ]
+}

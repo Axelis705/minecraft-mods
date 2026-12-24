@@ -17,11 +17,13 @@ public final class CoreClientEvents {
         //$$ ViewportEvent.ComputeFov.BUS.addListener(CoreClientEvents::onFov);
         //$$ net.minecraftforge.event.TickEvent.ClientTickEvent.Post.BUS.addListener(e -> tickCliente());
         //#elif MC >= 1.21
+        //$$ net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.axeliscore.shaders.client.Sombreado::alDibujar);
         //$$ net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CoreClientEvents::onCamera);
         //$$ net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CoreClientEvents::onFov);
         //$$ net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
         //$$         (net.minecraftforge.event.TickEvent.ClientTickEvent.Post e) -> tickCliente());
         //#else
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.axeliscore.shaders.client.Sombreado::alDibujar);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CoreClientEvents::onCamera);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CoreClientEvents::onFov);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ClientTickEvent e) -> {

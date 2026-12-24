@@ -86,6 +86,12 @@ public final class CoreClient {
     public static void onModels(net.minecraftforge.client.event.ModelEvent.BakingCompleted e) {
         com.axeliscore.rendimiento.client.ModelosIguales.alCargarModelos(e);
     }
+
+    /** Los shaders propios (F8, pestaña Shaders). */
+    @SubscribeEvent
+    public static void onShaders(net.minecraftforge.client.event.RegisterShadersEvent e) {
+        com.axeliscore.shaders.client.Sombreado.alRegistrar(e);
+    }
     //#endif
 
     @SubscribeEvent

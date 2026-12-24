@@ -1,0 +1,617 @@
+package com.axeliscore.shaders.client;
+
+//#if MC < 1.21.2
+import com.axeliscore.AxelisCore;
+import com.axeliscore.plat.Ids;
+import com.mojang.blaze3d.pipeline.RenderTarget;
+import com.mojang.blaze3d.pipeline.TextureTarget;
+import com.mojang.blaze3d.platform.GlStateManager;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.VertexBuffer;
+import com.mojang.datafixers.util.Pair;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.PostPass;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.ShaderInstance;
+import net.minecraft.client.renderer.ViewArea;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.client.event.RegisterShadersEvent;
+import net.minecraftforge.client.event.RenderLevelStageEvent;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+import org.joml.Vector4f;
+
+import java.lang.reflect.Field;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Consumer;
+//#endif
+
+/**
+ * El dibujo de los shaders propios (hasta 1.21.1). En cada cuadro:
+ * <ol>
+ * <li>antes del terreno: el mundo visto desde el sol (el mapa de sombras) y los colores de la luz de este momento;</li>
+ * <li>el terreno lo dibuja Minecraft, pero con los shaders de aquí en lugar de los suyos (se cambian y se devuelven en el mismo cuadro);</li>
+ * <li>antes del agua: una copia de lo que hay detrás, para verlo a través de ella y reflejado;</li>
+ * <li>al terminar el mundo: rincones, neblina, rayos y lo que va a resplandecer;</li>
+ * <li>después de la mano y antes de la interfaz: el resplandor y el color del estilo.</li>
+ * </ol>
+ */
+public final class Sombreado {
+    private Sombreado() {
+    }
+
+    //#if MC < 1.21.2
+    /** Los del Core y a cuál de Minecraft reemplaza cada uno. */
+    private static final String[][] CAMBIOS = {{"ax_solido", "rendertype_solid"}, {"ax_recorte_mip", "rendertype_cutout_mipped"},
+            {"ax_recorte", "rendertype_cutout"}, {"ax_agua", "rendertype_translucent"}};
+    private static final Map<String, ShaderInstance> NUESTROS = new HashMap<>();
+    /** De Minecraft: cada shader y la puerta para cambiarlo. */
+    private static final Map<String, Pair<ShaderInstance, Consumer<ShaderInstance>>> SUYOS = new HashMap<>();
+    private static ShaderInstance sombra;
+    private static boolean puestos;
+    /** Embeddium/Rubidium dibujan el terreno con sus propios shaders: aquí solo quedan los efectos de pantalla. */
+    private static final boolean TERRENO_AJENO = hayMod("embeddium") || hayMod("rubidium");
+
+    private static final Matrix4f vista = new Matrix4f(), proyeccion = new Matrix4f(), inversa = new Matrix4f();
+    private static final Matrix4f mapaMat = new Matrix4f();
+    private static Vec3 mapaDesde = Vec3.ZERO;
+    private static final Vector3f sol = new Vector3f(0, 1, 0);
+    private static final float[] colorSol = new float[3], colorCielo = new float[3], brilloSol = new float[3], colorNeblina = new float[3];
+    private static float fuerzaSol, deDia, alSol;
+    private static boolean esteCuadro, conMapa;
+    private static int vuelta;
+    private static final long INICIO = System.nanoTime();
+
+    private static TextureTarget mapa, copia;
+    private static Field campoVista;
+    /** (Pruebas) Pedazos del mundo dibujados en el último mapa de sombras. */
+    public static int pedazos;
+    /** (Pruebas) Cuadros que ya salieron completos con los shaders. */
+    public static int cuadros;
+
+    private static boolean hayMod(String id) {
+        return net.minecraftforge.fml.ModList.get() != null && net.minecraftforge.fml.ModList.get().isLoaded(id);
+    }
+
+    // ---------------------------------------------------------------- cargar
+
+    /** (Core) El juego está cargando sus shaders (al abrir y al recargar los recursos): se cargan los nuestros. */
+    @SuppressWarnings("unchecked")
+    public static void alRegistrar(RegisterShadersEvent e) {
+        NUESTROS.clear();
+        SUYOS.clear();
+        sombra = null;
+        puestos = false;
+        ShadersCore.rotos = false;
+        soltarTodo();
+        Mascara.olvidar();
+        List<ShaderInstance> hechos = new ArrayList<>();
+        try {
+            List<Pair<ShaderInstance, Consumer<ShaderInstance>>> lista = null;
+            for (Field f : RegisterShadersEvent.class.getDeclaredFields()) {
+                if (List.class.isAssignableFrom(f.getType())) {
+                    f.setAccessible(true);
+                    lista = (List<Pair<ShaderInstance, Consumer<ShaderInstance>>>) f.get(e);
+                }
+            }
+            if (lista == null) {
+                throw new IllegalStateException("no se encontró la lista de shaders");
+            }
+            for (String[] c : CAMBIOS) {
+                hechos.add(new ShaderInstance(e.getResourceProvider(), Ids.core(c[0]), DefaultVertexFormat.BLOCK));
+            }
+            hechos.add(new ShaderInstance(e.getResourceProvider(), Ids.core("ax_sombra"), DefaultVertexFormat.BLOCK));
+            for (Pair<ShaderInstance, Consumer<ShaderInstance>> p : lista) {
+                for (String[] c : CAMBIOS) {
+                    if (p.getFirst().getName().equals(c[1]) || p.getFirst().getName().equals("minecraft:" + c[1])) {
+                        SUYOS.put(c[1], p);
+                    }
+                }
+            }
+            for (int i = 0; i < hechos.size(); i++) {
+                String n = i < CAMBIOS.length ? CAMBIOS[i][0] : "ax_sombra";
+                e.registerShader(hechos.get(i), s -> {
+                    if (n.equals("ax_sombra")) {
+                        sombra = s;
+                    } else {
+                        NUESTROS.put(n, s);
+                    }
+                });
+            }
+            AxelisCore.LOGGER.info("Shaders del Core: listos ({} de terreno, {} de Minecraft que se pueden cambiar{})", hechos.size(), SUYOS.size(),
+                    TERRENO_AJENO ? "; el terreno lo dibuja otro mod: solo efectos de pantalla" : "");
+        } catch (Throwable ex) {
+            for (ShaderInstance s : hechos) {
+                s.close();
+            }
+            ShadersCore.fallo("cargar los shaders", ex);
+        }
+    }
+
+    /** Se apagaron: Minecraft recupera los suyos y se suelta la memoria de video. */
+    static void apagar() {
+        RenderSystem.recordRenderCall(() -> {
+            quitar();
+            esteCuadro = false;
+            soltarTodo();
+        });
+    }
+
+    private static void soltarTodo() {
+        if (mapa != null) {
+            mapa.destroyBuffers();
+            mapa = null;
+        }
+        if (copia != null) {
+            copia.destroyBuffers();
+            copia = null;
+        }
+        PASOS.values().forEach(PostPass::close);
+        PASOS.clear();
+        LIENZOS.values().forEach(RenderTarget::destroyBuffers);
+        LIENZOS.clear();
+    }
+
+    private static void poner() {
+        if (!puestos && !TERRENO_AJENO) {
+            puestos = true;
+            for (String[] c : CAMBIOS) {
+                if (SUYOS.containsKey(c[1]) && NUESTROS.containsKey(c[0])) {
+                    SUYOS.get(c[1]).getSecond().accept(NUESTROS.get(c[0]));
+                }
+            }
+        }
+    }
+
+    private static void quitar() {
+        if (puestos) {
+            puestos = false;
+            for (String[] c : CAMBIOS) {
+                if (SUYOS.containsKey(c[1])) {
+                    SUYOS.get(c[1]).getSecond().accept(SUYOS.get(c[1]).getFirst());
+                }
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- cada cuadro
+
+    /** (Core) Los momentos del dibujo del mundo. */
+    public static void alDibujar(RenderLevelStageEvent e) {
+        RenderLevelStageEvent.Stage s = e.getStage();
+        try {
+            if (s == RenderLevelStageEvent.Stage.AFTER_SKY) {
+                esteCuadro = ShadersCore.activos() && Minecraft.getInstance().level != null;
+                if (esteCuadro) {
+                    empezar(e);
+                }
+            } else if (!esteCuadro) {
+                return;
+            } else if (s == RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES) {
+                copiarFondo();
+            } else if (s == RenderLevelStageEvent.Stage.AFTER_TRIPWIRE_BLOCKS) {
+                quitar();
+            } else if (s == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
+                quitar();
+                escena();
+            }
+        } catch (Throwable ex) {
+            quitar();
+            esteCuadro = false;
+            Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
+            ShadersCore.fallo("dibujar", ex);
+        }
+    }
+
+    private static void empezar(RenderLevelStageEvent e) throws ReflectiveOperationException {
+        Minecraft mc = Minecraft.getInstance();
+        ClientLevel w = mc.level;
+        float parcial = momento(e);
+        //#if MC >= 1.20.5
+        //$$ vista.set(e.getPoseStack());
+        //#else
+        vista.set(e.getPoseStack().last().pose());
+        //#endif
+        proyeccion.set(e.getProjectionMatrix());
+        inversa.set(proyeccion).mul(vista).invert();
+        Vec3 cam = e.getCamera().getPosition();
+        luzDeAhora(w, cam, parcial);
+        conMapa = false;
+        if (!TERRENO_AJENO && fuerzaSol > 0.01F) {
+            vuelta++;
+            int cada = ShadersCore.calidad() == 2 ? 1 : ShadersCore.calidad() == 1 ? 2 : 3;
+            if (mapa == null || vuelta % cada == 0 || mapaDesde.distanceToSqr(cam) > 4) {
+                dibujarMapa(mc.levelRenderer, cam);
+            }
+            conMapa = mapa != null;
+        }
+        if (!TERRENO_AJENO) {
+            ponerValores(w, cam, parcial);
+            poner();
+        }
+        mc.getMainRenderTarget().bindWrite(true);
+    }
+
+    private static float momento(RenderLevelStageEvent e) {
+        //#if MC >= 1.21
+        //$$ return e.getPartialTick().getGameTimeDeltaPartialTick(false);
+        //#else
+        return e.getPartialTick();
+        //#endif
+    }
+
+    /** De qué color y qué tan fuerte es la luz del sol (o de la luna) a esta hora, con este clima. */
+    private static void luzDeAhora(ClientLevel w, Vec3 cam, float parcial) {
+        Estilo es = ShadersCore.estilo();
+        float a = w.getTimeOfDay(parcial) * (float) (Math.PI * 2);
+        sol.set(-(float) Math.sin(a), (float) Math.cos(a), 0);
+        boolean dia = sol.y > 0;
+        deDia = suave(-0.08F, 0.25F, sol.y);
+        if (!dia) {
+            sol.negate();
+        }
+        float altura = sol.y;
+        alSol = dia ? suave(-0.02F, 0.08F, altura) : 0;
+        // un poco inclinado: las sombras no caen justo sobre las líneas de los bloques
+        sol.z = 0.28F;
+        sol.normalize();
+        float lluvia = w.getRainLevel(parcial);
+        boolean conSol = w.dimensionType().hasSkyLight() && !w.dimensionType().hasCeiling() && !w.dimensionType().hasFixedTime();
+        fuerzaSol = conSol ? suave(0.03F, 0.16F, altura) * (1 - lluvia * 0.85F) : 0;
+        float bajo = dia ? 1 - suave(0.05F, 0.5F, altura) : 0;
+        for (int i = 0; i < 3; i++) {
+            float naranja = i == 0 ? 0.92F : i == 1 ? 0.50F : 0.22F;
+            float luna = i == 0 ? 0.34F : i == 1 ? 0.44F : 0.66F;
+            float s = dia ? es.sol[i] + (naranja - es.sol[i]) * bajo * 0.85F : luna;
+            colorSol[i] = s;
+            // sin sol (lluvia, o a la hora en que cambia) el cielo alumbra solo, como en el juego normal
+            float pleno = es.cielo[i] / Math.max(es.cielo[0], Math.max(es.cielo[1], es.cielo[2])) * 0.94F;
+            float sombra = dia ? es.cielo[i] : 0.72F + (i == 2 ? 0.10F : 0);
+            colorCielo[i] = conSol ? pleno + (sombra - pleno) * fuerzaSol : 1;
+            brilloSol[i] = (dia ? Math.min(1.2F, s * 1.25F) : luna * 0.25F) * fuerzaSol;
+        }
+        float[] niebla = RenderSystem.getShaderFogColor();
+        for (int i = 0; i < 3; i++) {
+            colorNeblina[i] = niebla[i];
+        }
+    }
+
+    private static float suave(float a, float b, float x) {
+        float t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+        return t * t * (3 - 2 * t);
+    }
+
+    /** El mundo cercano visto desde el sol. */
+    private static void dibujarMapa(LevelRenderer lr, Vec3 cam) throws ReflectiveOperationException {
+        if (campoVista == null) {
+            for (Field f : LevelRenderer.class.getDeclaredFields()) {
+                if (f.getType() == ViewArea.class) {
+                    f.setAccessible(true);
+                    campoVista = f;
+                }
+            }
+        }
+        ViewArea va = (ViewArea) campoVista.get(lr);
+        if (va == null || sombra == null) {
+            return;
+        }
+        int calidad = ShadersCore.calidad(), lado = calidad == 2 ? 3072 : calidad == 1 ? 2048 : 1024;
+        float radio = calidad == 2 ? 112 : calidad == 1 ? 88 : 64;
+        if (mapa == null) {
+            mapa = new TextureTarget(lado, lado, true, Minecraft.ON_OSX);
+            // la tarjeta de video compara y suaviza sola los bordes de las sombras
+            GlStateManager._bindTexture(mapa.getDepthTextureId());
+            GlStateManager._texParameter(3553, 10241, 9729);
+            GlStateManager._texParameter(3553, 10240, 9729);
+            GlStateManager._texParameter(3553, 34892, 34894);
+            GlStateManager._texParameter(3553, 34893, 515);
+            GlStateManager._bindTexture(0);
+        }
+        mapaDesde = cam;
+        // el "arriba" del mapa: cualquiera que no sea la dirección del sol
+        Matrix4f mirada = new Matrix4f().lookAt(new Vector3f(sol).mul(160), new Vector3f(), new Vector3f(0, 0, 1));
+        Matrix4f caja = new Matrix4f().setOrtho(-radio, radio, -radio, radio, 0.5F, 320);
+        mapaMat.set(caja).mul(mirada);
+        mapa.setClearColor(1, 1, 1, 1);
+        mapa.clear(Minecraft.ON_OSX);
+        mapa.bindWrite(true);
+        RenderSystem.enableDepthTest();
+        RenderSystem.depthMask(true);
+        RenderSystem.depthFunc(515);
+        RenderSystem.disableBlend();
+        RenderSystem.disableCull();
+        RenderSystem.enablePolygonOffset();
+        RenderSystem.polygonOffset(1.5F, 3F);
+        sombra.setSampler("Sampler0", Minecraft.getInstance().getModelManager().getAtlas(TextureAtlas.LOCATION_BLOCKS).getId());
+        sombra.MODEL_VIEW_MATRIX.set(mirada);
+        sombra.PROJECTION_MATRIX.set(caja);
+        sombra.apply();
+        RenderType[] capas = {RenderType.solid(), RenderType.cutoutMipped(), RenderType.cutout()};
+        int n = 0;
+        Vector4f p = new Vector4f();
+        //#if MC >= 1.20.2
+        //$$ for (net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection c : va.sections) {
+        //$$     net.minecraft.client.renderer.chunk.SectionRenderDispatcher.CompiledSection hecho = c.getCompiled();
+        //#else
+        for (net.minecraft.client.renderer.chunk.ChunkRenderDispatcher.RenderChunk c : va.chunks) {
+            net.minecraft.client.renderer.chunk.ChunkRenderDispatcher.CompiledChunk hecho = c.getCompiledChunk();
+        //#endif
+            if (hecho.hasNoRenderableLayers()) {
+                continue;
+            }
+            BlockPos o = c.getOrigin();
+            float x = (float) (o.getX() - cam.x), y = (float) (o.getY() - cam.y), z = (float) (o.getZ() - cam.z);
+            mapaMat.transform(p.set(x + 8, y + 8, z + 8, 1));
+            float borde = 1 + 14F / radio;
+            if (Math.abs(p.x) > borde || Math.abs(p.y) > borde || p.z < -1.1F || p.z > 1.1F) {
+                continue;
+            }
+            boolean puesto = false;
+            for (RenderType t : capas) {
+                if (hecho.isEmpty(t)) {
+                    continue;
+                }
+                if (!puesto) {
+                    puesto = true;
+                    n++;
+                    sombra.CHUNK_OFFSET.set(x, y, z);
+                    sombra.CHUNK_OFFSET.upload();
+                }
+                VertexBuffer vb = c.getBuffer(t);
+                vb.bind();
+                vb.draw();
+            }
+        }
+        pedazos = n;
+        sombra.CHUNK_OFFSET.set(0F, 0F, 0F);
+        sombra.clear();
+        VertexBuffer.unbind();
+        RenderSystem.polygonOffset(0, 0);
+        RenderSystem.disablePolygonOffset();
+        RenderSystem.enableCull();
+    }
+
+    /** Los números de este cuadro para los shaders del terreno. */
+    private static void ponerValores(ClientLevel w, Vec3 cam, float parcial) {
+        Minecraft mc = Minecraft.getInstance();
+        // el mapa pudo dibujarse hace un cuadro, desde otro lugar: se corrige la diferencia
+        Matrix4f m = new Matrix4f(mapaMat).translate((float) (cam.x - mapaDesde.x), (float) (cam.y - mapaDesde.y), (float) (cam.z - mapaDesde.z));
+        float tiempo = (System.nanoTime() - INICIO) / 1e9F % 3600;
+        float cx = (float) (cam.x - Math.floor(cam.x / 512) * 512), cy = (float) (cam.y - Math.floor(cam.y / 512) * 512), cz = (float) (cam.z - Math.floor(cam.z / 512) * 512);
+        float[] bloque = ShadersCore.estilo().bloque;
+        int mascara = Mascara.id();
+        for (ShaderInstance s : NUESTROS.values()) {
+            s.setSampler("Mascara", mascara);
+            s.setSampler("MapaSombra", conMapa ? mapa.getDepthTextureId() : mascara);
+            s.safeGetUniform("SombraMat").set(m);
+            s.safeGetUniform("SolDir").set(sol.x, sol.y, sol.z);
+            s.safeGetUniform("SolColor").set(colorSol[0], colorSol[1], colorSol[2]);
+            s.safeGetUniform("AmbColor").set(colorCielo[0], colorCielo[1], colorCielo[2]);
+            s.safeGetUniform("BloqueColor").set(bloque[0], bloque[1], bloque[2]);
+            s.safeGetUniform("SombraFuerza").set(conMapa ? fuerzaSol : 0F);
+            s.safeGetUniform("Camara").set(cx, cy, cz);
+            s.safeGetUniform("Tiempo").set(tiempo);
+            s.safeGetUniform("Lluvia").set(w.getRainLevel(parcial));
+            s.safeGetUniform("Pixel").set(conMapa ? 1F / mapa.width : 0.001F);
+        }
+        ShaderInstance agua = NUESTROS.get("ax_agua");
+        RenderTarget pantalla = mc.getMainRenderTarget();
+        Vec3 cielo = w.getSkyColor(cam, parcial);
+        agua.safeGetUniform("Pantalla").set((float) pantalla.width, (float) pantalla.height);
+        agua.safeGetUniform("InvMat").set(inversa);
+        agua.safeGetUniform("CieloColor").set((float) cielo.x, (float) cielo.y, (float) cielo.z);
+        agua.safeGetUniform("EnAgua").set(mc.gameRenderer.getMainCamera().getFluidInCamera() == net.minecraft.world.level.material.FogType.WATER ? 1F : 0F);
+        agua.safeGetUniform("Reflejos").set(ShadersCore.calidad() > 0 ? 1F : 0F);
+        copia = tamano(copia, pantalla);
+        agua.setSampler("Escena", copia.getColorTextureId());
+        agua.setSampler("Fondo", copia.getDepthTextureId());
+    }
+
+    private static TextureTarget tamano(TextureTarget t, RenderTarget como) {
+        if (t == null || t.width != como.width || t.height != como.height || t.isStencilEnabled() != como.isStencilEnabled()) {
+            if (t != null) {
+                t.destroyBuffers();
+            }
+            t = new TextureTarget(como.width, como.height, true, Minecraft.ON_OSX);
+            if (como.isStencilEnabled()) {
+                t.enableStencil();
+            }
+            t.setFilterMode(9729);
+        }
+        return t;
+    }
+
+    /** Todo lo que ya está dibujado (color y distancia), para el agua. */
+    private static void copiarFondo() {
+        if (TERRENO_AJENO) {
+            return;
+        }
+        pasar(Minecraft.getInstance().getMainRenderTarget(), copia, 16384 | 256);
+        Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
+    }
+
+    private static void pasar(RenderTarget de, RenderTarget a, int que) {
+        GlStateManager._glBindFramebuffer(36008, de.frameBufferId);
+        GlStateManager._glBindFramebuffer(36009, a.frameBufferId);
+        GlStateManager._glBlitFrameBuffer(0, 0, de.width, de.height, 0, 0, a.width, a.height, que, 9728);
+        GlStateManager._glBindFramebuffer(36160, 0);
+    }
+
+    // ---------------------------------------------------------------- efectos de pantalla
+
+    private static final Map<String, PostPass> PASOS = new LinkedHashMap<>();
+    private static final Map<String, TextureTarget> LIENZOS = new HashMap<>();
+    private static RenderTarget ultima;
+    private static int ultimoAncho, ultimoAlto;
+
+    private static TextureTarget lienzo(String nombre, int partes) {
+        RenderTarget p = Minecraft.getInstance().getMainRenderTarget();
+        TextureTarget t = LIENZOS.get(nombre);
+        if (t == null) {
+            t = new TextureTarget(Math.max(1, p.width / partes), Math.max(1, p.height / partes), false, Minecraft.ON_OSX);
+            t.setFilterMode(9729);
+            t.setClearColor(0, 0, 0, 0);
+            LIENZOS.put(nombre, t);
+        }
+        return t;
+    }
+
+    /** Un paso: el programa, de dónde lee y en dónde dibuja. Se guarda para no crearlo en cada cuadro. */
+    private static PostPass paso(String programa, String nombre, RenderTarget de, RenderTarget a, Object... otros) throws java.io.IOException {
+        PostPass p = PASOS.get(nombre);
+        if (p == null) {
+            var recursos = Minecraft.getInstance().getResourceManager();
+            //#if MC >= 1.20.5
+            //$$ p = new PostPass(recursos, AxelisCore.MODID + ":" + programa, de, a, true);
+            //#else
+            p = new PostPass(recursos, AxelisCore.MODID + ":" + programa, de, a);
+            //#endif
+            for (int i = 0; i + 1 < otros.length; i += 2) {
+                RenderTarget o = (RenderTarget) otros[i + 1];
+                boolean distancia = "Fondo".equals(otros[i]);
+                p.addAuxAsset((String) otros[i], () -> distancia ? o.getDepthTextureId() : o.getColorTextureId(), o.width, o.height);
+            }
+            p.setOrthoMatrix(new Matrix4f().setOrtho(0, a.width, 0, a.height, 0.1F, 1000));
+            PASOS.put(nombre, p);
+        }
+        return p;
+    }
+
+    private static com.mojang.blaze3d.shaders.AbstractUniform u(PostPass p, String n) {
+        return p.getEffect().safeGetUniform(n);
+    }
+
+    private static void prepararPantalla() {
+        RenderTarget p = Minecraft.getInstance().getMainRenderTarget();
+        if (ultima != p || ultimoAncho != p.width || ultimoAlto != p.height) {
+            ultima = p;
+            ultimoAncho = p.width;
+            ultimoAlto = p.height;
+            PASOS.values().forEach(PostPass::close);
+            PASOS.clear();
+            LIENZOS.values().forEach(RenderTarget::destroyBuffers);
+            LIENZOS.clear();
+        }
+        RenderSystem.disableBlend();
+        RenderSystem.disableDepthTest();
+        RenderSystem.depthMask(false);
+        RenderSystem.resetTextureMatrix();
+        RenderSystem.colorMask(true, true, true, true);
+    }
+
+    private static void terminarPantalla() {
+        RenderSystem.depthMask(true);
+        RenderSystem.enableDepthTest();
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
+    }
+
+    /** Terminó el mundo (la mano todavía no): lo que necesita saber a qué distancia está cada cosa. */
+    private static void escena() throws java.io.IOException {
+        Minecraft mc = Minecraft.getInstance();
+        RenderTarget p = mc.getMainRenderTarget();
+        prepararPantalla();
+        Estilo es = ShadersCore.estilo();
+        int calidad = ShadersCore.calidad();
+        boolean enFluido = mc.gameRenderer.getMainCamera().getFluidInCamera() != net.minecraft.world.level.material.FogType.NONE;
+        // rincones
+        TextureTarget o1 = lienzo("oclusion", calidad == 2 ? 1 : 2), o2 = lienzo("oclusion2", calidad == 2 ? 1 : 2);
+        PostPass oc = paso("ax_oclusion", "oclusion", p, o1, "Fondo", p);
+        u(oc, "InvMat").set(inversa);
+        u(oc, "Fuerza").set(1F);
+        oc.process(0);
+        PostPass s1 = paso("ax_suave", "suave1", o1, o2);
+        u(s1, "Lado").set(1F, 0F);
+        s1.process(0);
+        PostPass s2 = paso("ax_suave", "suave2", o2, o1);
+        u(s2, "Lado").set(0F, 1F);
+        s2.process(0);
+        // rayos: dónde queda el sol en la pantalla
+        TextureTarget r = lienzo("rayos", 4);
+        Vector4f q = new Vector4f(sol.x, sol.y, 0, 0);
+        new Matrix4f(proyeccion).mul(vista).transform(q);
+        float x = q.w > 0.001F ? q.x / q.w * 0.5F + 0.5F : 0, y = q.w > 0.001F ? q.y / q.w * 0.5F + 0.5F : 0;
+        float ve = q.w > 0.001F && !enFluido ? suave(0, 0.35F, q.w / (float) Math.sqrt(sol.x * sol.x + sol.y * sol.y)) * fuerzaSol * alSol : 0;
+        PostPass ra = paso("ax_rayos", "rayos", p, r, "Fondo", p);
+        u(ra, "SolPantalla").set(x, y, ve);
+        ra.process(0);
+        // todo junto
+        TextureTarget t = lienzo("junto", 1);
+        PostPass j = paso("ax_escena", "escena", p, t, "Fondo", p, "Oclusion", o1, "Rayos", r);
+        u(j, "InvMat").set(inversa);
+        u(j, "SolDir").set(sol.x, sol.y, sol.z * 0.2F);
+        float k = enFluido ? 0 : 1;
+        u(j, "SolBrillo").set(brilloSol[0] * k, brilloSol[1] * k, brilloSol[2] * k);
+        u(j, "NeblinaColor").set(colorNeblina[0], colorNeblina[1], colorNeblina[2]);
+        u(j, "Neblina").set(k * es.neblina * (mc.level.dimensionType().hasSkyLight() ? 0.55F : 0.25F));
+        u(j, "RayosFuerza").set(es.rayos * 0.55F);
+        u(j, "OclusionFuerza").set(0.85F);
+        u(j, "Lejos").set(Math.max(64F, mc.options.getEffectiveRenderDistance() * 16F));
+        j.process(0);
+        // lo que resplandece, cada vez más chico y luego de vuelta
+        TextureTarget b1 = lienzo("b1", 4), b2 = lienzo("b2", 8), b3 = lienzo("b3", 16), b4 = lienzo("b4", 32), b5 = lienzo("b5", 64);
+        PostPass br = paso("ax_brillo", "brillo", t, b1, "Fondo", p);
+        // de día solo resplandece lo que da luz; de noche también lo claro
+        u(br, "Umbral").set(0.72F + 0.20F * deDia);
+        u(br, "DeBloques").set(TERRENO_AJENO ? 0F : 1F);
+        br.process(0);
+        paso("ax_baja", "baja2", b1, b2).process(0);
+        paso("ax_baja", "baja3", b2, b3).process(0);
+        paso("ax_baja", "baja4", b3, b4).process(0);
+        paso("ax_baja", "baja5", b4, b5).process(0);
+        TextureTarget c4 = lienzo("c4", 32), c3 = lienzo("c3", 16), c2 = lienzo("c2", 8), c1 = lienzo("c1", 4);
+        sube("sube4", b5, c4, b4, 0.55F);
+        sube("sube3", c4, c3, b3, 0.6F);
+        sube("sube2", c3, c2, b2, 0.62F);
+        sube("sube1", c2, c1, b1, 0.68F);
+        pasar(t, p, 16384);
+        terminarPantalla();
+    }
+
+    private static void sube(String nombre, TextureTarget de, TextureTarget a, TextureTarget grande, float mezcla) throws java.io.IOException {
+        PostPass p = paso("ax_sube", nombre, de, a, "Grande", grande);
+        u(p, "Mezcla").set(mezcla);
+        p.process(0);
+    }
+
+    /** (Core) Después de la mano y antes de la interfaz: el resplandor y el color. */
+    public static void acabado() {
+        if (!esteCuadro) {
+            return;
+        }
+        esteCuadro = false;
+        try {
+            prepararPantalla();
+            Estilo es = ShadersCore.estilo();
+            RenderTarget p = Minecraft.getInstance().getMainRenderTarget();
+            TextureTarget t = lienzo("junto", 1), b = lienzo("c1", 4);
+            PostPass f = paso("ax_final", "final", p, t, "Brillo", b);
+            u(f, "BrilloFuerza").set(es.resplandor * (1.5F - 0.5F * deDia));
+            u(f, "Exposicion").set(es.exposicion);
+            u(f, "Saturacion").set(es.saturacion);
+            u(f, "Contraste").set(es.contraste);
+            u(f, "Sombras").set(es.sombras[0], es.sombras[1], es.sombras[2]);
+            u(f, "Luces").set(es.luces[0], es.luces[1], es.luces[2]);
+            u(f, "Vineta").set(es.vineta);
+            u(f, "Tiempo").set((System.nanoTime() - INICIO) / 1e9F % 100);
+            f.process(0);
+            pasar(t, p, 16384);
+            terminarPantalla();
+            cuadros++;
+        } catch (Throwable ex) {
+            terminarPantalla();
+            ShadersCore.fallo("dar el acabado", ex);
+        }
+    }
+    //#endif
+}

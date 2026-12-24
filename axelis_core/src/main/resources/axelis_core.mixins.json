@@ -5,6 +5,7 @@
   "plugin": "com.axeliscore.rendimiento.MixinsCore",
   "compatibilityLevel": "JAVA_17",
   "client": [
+    "AcabadoMixin",
     "BloquesMixin",
     "CriaturasMixin",
     "HojasEmbeddiumMixin",

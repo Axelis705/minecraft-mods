@@ -1,0 +1,143 @@
+#version 150
+
+#moj_import <axelis_core:ax_luz.glsl>
+
+uniform sampler2D Sampler0;
+uniform sampler2D Escena;
+uniform sampler2D Fondo;
+uniform mat4 ModelViewMat;
+uniform mat4 ProjMat;
+uniform mat4 InvMat;
+uniform vec4 ColorModulator;
+uniform float FogStart;
+uniform float FogEnd;
+uniform vec4 FogColor;
+uniform vec3 Camara;
+uniform float Tiempo;
+uniform float Lluvia;
+uniform float Ondas;
+uniform vec2 Pantalla;
+uniform vec3 CieloColor;
+uniform vec3 AguaTinte;
+uniform float EnAgua;
+uniform float Reflejos;
+
+in float distancia;
+in vec4 tinte;
+in vec2 uv;
+in vec2 luz;
+in vec3 rel;
+in vec3 normal;
+flat in vec2 clase;
+
+out vec4 fragColor;
+
+vec2 cuesta(vec2 p, float t) {
+    // la inclinación de varias olitas sumadas, cada una hacia un lado
+    vec2 g = vec2(0.0);
+    float a = 0.55, f = 0.9, giro = 0.6;
+    for (int i = 0; i < 6; i++) {
+        vec2 d = vec2(cos(giro), sin(giro));
+        float w = dot(p, d) * f + t * (0.9 + 0.35 * float(i));
+        g += d * cos(w + 0.6 * sin(dot(p, d.yx) * f * 0.7)) * a * f * 0.055;
+        a *= 0.72;
+        f *= 1.62;
+        giro += 2.4;
+    }
+    return g;
+}
+
+vec3 desdePantalla(vec2 s, float z) {
+    vec4 p = InvMat * vec4(vec3(s, z) * 2.0 - 1.0, 1.0);
+    return p.xyz / p.w;
+}
+
+vec3 cieloEn(vec3 r) {
+    float h = clamp(r.y, 0.0, 1.0);
+    return mix(FogColor.rgb, CieloColor, pow(h, 0.55));
+}
+
+void main() {
+    vec4 tex = texture(Sampler0, uv) * ColorModulator;
+    int que = int(clase.x + 0.5);
+    vec3 n = normalize(normal);
+    float sol;
+    float niebla = clamp((distancia - FogStart) / max(FogEnd - FogStart, 0.001), 0.0, 1.0);
+    niebla = niebla * niebla * (3.0 - 2.0 * niebla) * FogColor.a;
+    if (que != 3) {
+        // vidrio de color, hielo, miel...
+        vec3 color = hombro(tex.rgb * tinte.rgb / mix(1.0, caraDeMinecraft(n), 0.55) * iluminar(rel, n, luz, 0.0, sol));
+        fragColor = vec4(mix(color, FogColor.rgb, niebla), tex.a * tinte.a);
+        return;
+    }
+    vec2 aqui = gl_FragCoord.xy / Pantalla;
+    vec3 mira = normalize(rel);
+    vec3 on = n;
+    if (abs(n.y) > 0.5) {
+        vec2 g = cuesta(rel.xz + Camara.xz, Tiempo) * Ondas * (1.0 + Lluvia * 0.8) / (1.0 + distancia * 0.02);
+        on = normalize(vec3(-g.x, 1.0, -g.y)) * sign(n.y);
+    }
+    vec3 claridad = iluminar(rel, vec3(0.0, 1.0, 0.0), luz, 0.0, sol);
+    // el fondo, visto a través del agua y un poco torcido por las olas
+    vec2 torcido = aqui + on.xz * 0.045 / (1.0 + distancia * 0.05) * step(0.5, abs(n.y));
+    float zf = texture(Fondo, torcido).r;
+    if (zf < gl_FragCoord.z) {
+        torcido = aqui;
+        zf = texture(Fondo, aqui).r;
+    }
+    vec3 atras = texture(Escena, torcido).rgb;
+    float grueso = length(desdePantalla(torcido, zf) - rel);
+    vec3 tono = tinte.rgb * AguaTinte;
+    if (EnAgua > 0.5) {
+        // desde abajo: la superficie se ve clara y torcida
+        fragColor = vec4(mix(mix(atras, tono * claridad, 0.35), FogColor.rgb, niebla), 1.0);
+        return;
+    }
+    vec3 pasa = exp(-grueso * vec3(0.42, 0.16, 0.12));
+    vec3 cuerpo = tono * claridad * vec3(0.42, 0.62, 0.72);
+    vec3 dentro = atras * mix(vec3(1.0), tono * 1.35, clamp(grueso * 0.4, 0.0, 0.8)) * pasa + cuerpo * (1.0 - pasa);
+    // el reflejo: primero lo que hay en la pantalla; si no se encuentra, el cielo
+    float roce = clamp(1.0 - max(dot(-mira, on), 0.0), 0.0, 1.0);
+    float fresnel = 0.03 + 0.97 * pow(roce, 5.0);
+    vec3 r = reflect(mira, on);
+    r.y = abs(r.y);
+    float abierto = smoothstep(0.3, 0.9, luz.y);
+    vec3 reflejo = mix(cuerpo * 0.5, cieloEn(r), abierto);
+    if (Reflejos > 0.5) {
+        float paso = 0.35;
+        vec3 p = rel;
+        float ruido = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+        p += r * paso * ruido;
+        for (int i = 0; i < 26; i++) {
+            p += r * paso;
+            paso *= 1.17;
+            vec4 c = ProjMat * ModelViewMat * vec4(p, 1.0);
+            if (c.w <= 0.0) {
+                break;
+            }
+            vec3 s = c.xyz / c.w * 0.5 + 0.5;
+            if (s.x < 0.0 || s.x > 1.0 || s.y < 0.0 || s.y > 1.0) {
+                break;
+            }
+            float z = texture(Fondo, s.xy).r;
+            if (z < s.z && z < 1.0) {
+                float hueco = length(p) - length(desdePantalla(s.xy, z));
+                if (hueco < paso * 2.2) {
+                    vec2 borde = smoothstep(vec2(0.0), vec2(0.12), s.xy) * smoothstep(vec2(0.0), vec2(0.12), 1.0 - s.xy);
+                    reflejo = mix(reflejo, texture(Escena, s.xy).rgb, borde.x * borde.y);
+                }
+                break;
+            }
+        }
+    }
+    vec3 color = mix(dentro, reflejo, fresnel);
+    // el camino de luz del sol sobre el agua
+    float destello = pow(max(dot(r, SolDir), 0.0), 420.0) * 3.0 + pow(max(dot(r, SolDir), 0.0), 60.0) * 0.18;
+    vec3 chispa = SolColor * destello * sol;
+    // la orilla, un poco de espuma muy suave
+    float orilla = (1.0 - smoothstep(0.0, 0.28, grueso)) * step(0.5, n.y);
+    color = mix(color, claridad * vec3(0.92, 0.97, 1.0), orilla * 0.28);
+    color = hombro(color + chispa);
+    float brillo = clamp(max(chispa.r, max(chispa.g, chispa.b)) * 0.7, 0.0, 0.8);
+    fragColor = vec4(mix(color, FogColor.rgb, niebla), 1.0 - brillo * 0.0);
+}
