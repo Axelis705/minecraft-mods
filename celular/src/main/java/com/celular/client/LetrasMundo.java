@@ -68,6 +68,8 @@ final class LetrasMundo {
     static int ultimoEstilo;
     /** Para la prueba: siempre este lugar (-1 = el que toque). */
     static int forzar = -1;
+    /** Para los videos: qué tan a un lado salen (1 = lo normal, 0 = justo enfrente). */
+    static double juntas = 1;
     /** Para la prueba: en qué lugar salió la última línea. */
     static int ultimo = -1;
     /** Para la prueba: cuántas líneas tuvieron que volar hacia mí, y si la palabra que se canta quedó dentro de la pantalla. */
@@ -1227,7 +1229,8 @@ final class LetrasMundo {
 
     private static Escena armarDe(Minecraft mc, int tipo, Hoja h, double dura, int signo) {
         Vec3 mira = v(LetrasHud.fwd), cam = LetrasHud.cam;
-        double yaw = yawVista(), alt = altVista(), hacia = yaw + signo * aUnLado(mc);
+        // caminando salen más al frente: conforme avanzas se van abriendo hacia ese lado y alcanzas a leerlas completas
+        double yaw = yawVista(), alt = altVista(), hacia = yaw + signo * aUnLado(mc) * juntas * Mth.clampedLerp(1, 0.45, (rapidez - 1.2) / 2);
         boolean alAire = mc.level.canSeeSky(net.minecraft.core.BlockPos.containing(cam));
         double avance = Math.max(0, vel.dot(dir(yaw, 0))) * Math.min(dura, 3.4);        // que me alcance para leerla antes de pasarla
         return switch (tipo) {

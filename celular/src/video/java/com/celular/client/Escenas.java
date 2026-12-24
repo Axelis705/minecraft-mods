@@ -99,6 +99,7 @@ final class Escenas {
             LetrasHud.debugSeg = -1;
             LetrasHud.debugMia = null;
             LetrasMundo.forzar = -1;
+            LetrasMundo.juntas = 1;
             LetrasMundo.reset();
             Prefs.lyricsNet = false;
             Prefs.lyricsSubs = Prefs.lyricsMine = Prefs.lyricsWorld = Prefs.lyricsNeon = true;
@@ -904,12 +905,13 @@ final class Escenas {
         if (antes != null) {
             t.add("antes " + n, 2500, antes);
         }
-        t.add("mano libre", 600, () -> mc().player.getInventory().selected = 4);
+        t.add("sin animales", 600, () -> t.cmd("kill @e[type=!player]"));
         Grabadora.grabar(t, new Grabadora.Toma(n, (float) seg, null).primeraPersona().conTextos().sinAvisos().sinMano().fov(54F).en(0F, () -> {
             LetrasMundo.reset();
             LetrasMundo.forzar = LetrasMundo.TERRENO;
+            LetrasMundo.juntas = n.equals("C-17") ? 0 : 0.3;
             cancion("[00:00.90]" + uno + "\n[00:05.30]" + dos + "\n[00:09.60]", 0);
-            mirar(s -> sitio[2] + (n.equals("C-17") ? 5 : 10) * Math.min(1, s / 4) * Math.min(1, s / 4) * (3 - 2 * Math.min(1, s / 4)) + 2 * Math.sin(s * 0.5), s -> pitch - 1.2 * Math.sin(s * 0.4));
+            mirar(s -> sitio[2] + 2 * Math.sin(s * 0.5), s -> pitch - 1.2 * Math.sin(s * 0.4));
         }));
         t.add("lugar " + n, 400, () -> t.log("LETRA " + n + " lugar=" + LetrasMundo.ultimo + " estilo=" + LetrasMundo.ultimoEstilo));
         t.add("soltar", 500, () -> {
@@ -964,11 +966,18 @@ final class Escenas {
         limpio();
         ir(s, 0);
         Riel[] riel = {null};
-        t.add("camino", 6000, () -> mc().getSingleplayerServer().execute(() -> riel[0] = new Riel(s[0] + 0.5, s[1] + 0.5, s[2], (int) (seg * 4.4 + 40), corre, 0.8F)));
+        t.add("camino", 6000, () -> mc().getSingleplayerServer().execute(() -> riel[0] = new Riel(s[0] + 0.5, s[1] + 0.5, s[2], (int) (seg * 4.4 + 40), corre, 0F)));
         t.waitFor("camino", 60000, () -> riel[0] != null);
         Grabadora.grabar(t, new Grabadora.Toma(n, (float) seg, k -> riel[0].en(k)).primeraPersona().conTextos().sinAvisos().sinMano().en(0F, () -> {
             LetrasMundo.reset();
             cancion(LETRA, desde);
+            int[] van = {-1};
+            Raton.SIEMPRE.add(k -> {
+                if ((int) (k * 2) != van[0]) {
+                    van[0] = (int) (k * 2);
+                    mc().getSingleplayerServer().execute(() -> riel[0].despejar(k));
+                }
+            });
         }));
         t.add("soltar", 500, () -> {
             Grabadora.soltar();
@@ -982,8 +991,8 @@ final class Escenas {
         letra("C-18", 10.5, Donde.AGUA, 2, "El lago también se la sabe", "y la canta despacito", null);
         letra("C-19", 10.5, Donde.LAVA, 4, "Hasta la lava se pone a cantar", "cuando subo el volumen", () -> poza(Donde.LAVA));
         letra("C-20", 10.5, Donde.PIEDRA, -6, "Las piedras guardan mi canción", "para que nadie la olvide", () -> penasco(Donde.PIEDRA));
-        paseo("C-21", 28, Donde.PASEO, 0, 17.5);
-        paseo("C-31", 19, Donde.PASEO2, 9, 99);
+        paseo("C-21", 29, Donde.PASEO, -1.3, 18.5);
+        paseo("C-31", 20, Donde.PASEO2, 7.7, 99);
         if (quiere("C-22")) {
             limpio();
             ir(Donde.PASEO, 6);

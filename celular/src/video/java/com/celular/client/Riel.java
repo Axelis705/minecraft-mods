@@ -91,6 +91,16 @@ final class Riel implements Grabadora.Camara {
         paso = 3.3;
         this.corre = corre;
         this.desdeSeg = desdeSeg;
+        // sin pasto alto justo donde pasa la cámara (taparía todo)
+        for (int i = 0; i < n; i++) {
+            BlockPos o = BlockPos.containing(px[i], py[i] - 1.6, pz[i]);
+            for (BlockPos b : BlockPos.betweenClosed(o.offset(-1, -2, -1), o.offset(1, 3, 1))) {
+                var q = l.getBlockState(b);
+                if (q.is(net.minecraft.world.level.block.Blocks.GRASS) || q.is(net.minecraft.world.level.block.Blocks.TALL_GRASS)) {
+                    l.setBlock(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
+                }
+            }
+        }
         com.celular.Celular.LOGGER.info("RIEL costo={} largo={}", (int) v[n - 1][0], n);
     }
 
@@ -122,13 +132,25 @@ final class Riel implements Grabadora.Camara {
         return d + 2.2 * (r < 1.2 ? r * r / 2.4 : r - 0.6);
     }
 
+    /** (En el servidor) Los animales que van a estorbar se quitan desde lejos, antes de llegar. */
+    void despejar(double s) {
+        ServerLevel l = TomasCelular.nivel();
+        double d = lleva(s);
+        for (int i = (int) d + (s < 0.3 ? 0 : 16); i < Math.min(px.length, d + 60); i += 3) {
+            Vec3 p = new Vec3(px[i], py[i], pz[i]);
+            for (var e : l.getEntitiesOfClass(net.minecraft.world.entity.Mob.class, new net.minecraft.world.phys.AABB(p, p).inflate(4.5, 4, 4.5))) {
+                e.discard();
+            }
+        }
+    }
+
     @Override
     public Grabadora.Vista en(float s) {
         double d = lleva(s), anda = Math.min(1, Math.max(0, s - desdeSeg) / 1.2);
         Vec3 p = punto(d).add(0, 0.035 * anda * Math.sin(d * 2.6), 0);
         // mira hacia donde va el camino, un poco adelante, volteando apenas a los lados
         Vec3 q = punto(d + 9), b = punto(d + 14), f = q.scale(0.6).add(b.scale(0.4)).subtract(p);
-        double yaw = Math.atan2(-f.x, f.z) + Math.toRadians(3.5 * Math.sin(s * 0.45) - 9);          // las letras van a la izquierda
+        double yaw = Math.atan2(-f.x, f.z) + Math.toRadians(3.5 * Math.sin(s * 0.45));
         double alt = Mth.clamp(Math.atan2(f.y * 0.5, Math.hypot(f.x, f.z)), -0.25, 0.25) + Math.toRadians(1.5 * Math.sin(s * 0.33) - 1);
         return new Grabadora.Vista(p, p.add(-Math.sin(yaw) * Math.cos(alt) * 10, Math.sin(alt) * 10, Math.cos(yaw) * Math.cos(alt) * 10));
     }
