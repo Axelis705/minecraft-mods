@@ -417,6 +417,11 @@ final class Nitido {
         return media != null;
     }
 
+    /** La letra negrita a ese tamaño, para dibujar con Java (o una del sistema si no se pudo leer). */
+    static java.awt.Font negrita(float tam) {
+        return hayLetra() ? negrita.deriveFont(tam) : new java.awt.Font(java.awt.Font.SANS_SERIF, java.awt.Font.BOLD, Math.round(tam));
+    }
+
     private static java.awt.Font leer(String n) throws Exception {
         try (InputStream in = Nitido.class.getResourceAsStream("/assets/celular/letra/" + n + ".ttf")) {
             return java.awt.Font.createFont(java.awt.Font.TRUETYPE_FONT, in);

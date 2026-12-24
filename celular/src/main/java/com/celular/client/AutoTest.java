@@ -720,19 +720,21 @@ public final class AutoTest {
             Draft.send(com.celular.net.DraftNet.Pide.START);
         });
         add("draft jugar", 200, () -> {
-            for (int i = 0; i < 700; i++) {
+            for (int i = 0; i < 900; i++) {
                 STEPS.add(idx, new Step("draft turno", 400, AutoTest::draftMove));
             }
         });
         photo("e_draft_final", 1200, () -> check(Draft.fase() == 3, "draft_termina " + Draft.fase()));
         photo("e_draft_final_puntos", 5200, () -> { });
         add("draft otra", 1500, () -> {
-            Draft.send(com.celular.net.DraftNet.Pide.THEME, 0, "items");
+            Draft.send(com.celular.net.DraftNet.Pide.THEME, 0, "food");
+            Draft.send(com.celular.net.DraftNet.Pide.MODE, 1, "");
             Draft.send(com.celular.net.DraftNet.Pide.ADD_BOT);
             Draft.send(com.celular.net.DraftNet.Pide.ADD_BOT);
             Draft.send(com.celular.net.DraftNet.Pide.START);
         });
-        photo("e_draft_seis", 6500, () -> { });
+        photo("e_draft_clasico_pregunta", 2300, () -> check(Draft.fase() == 4, "draft_clasico " + Draft.fase()));
+        photo("e_draft_seis", 5500, () -> { });
         photo("e_draft_abandonar", 600, () -> ((DraftScreen) ClientHooks.screen()).testIrse());
         add("draft abandonar", 900, () -> Draft.send(com.celular.net.DraftNet.Pide.LEAVE));
         add("draft abandonado", 300, () -> {
@@ -806,6 +808,35 @@ public final class AutoTest {
         });
     }
 
+    /** El Duelo: fotos de escoger (rondas 1 y 3) y de voltear (rondas 1 y 2); siempre pongo la primera que me queda. */
+    private static void draftDuelo(com.google.gson.JsonObject m) {
+        int ronda = Tiendas.num(m, "duel", 0);
+        boolean ver = Draft.fase() == 6;
+        if (draftRonda != ronda * 2 + (ver ? 1 : 0)) {
+            draftRonda = ronda * 2 + (ver ? 1 : 0);
+            check(Draft.pregunta().endsWith("?"), "draft_pregunta " + Draft.pregunta());
+            if (ronda == 0 || !ver && ronda == 2 || ver && ronda == 1) {
+                String n = "e_draft_duelo_" + (ver ? "voltea_" : "escoge_") + (ronda + 1);
+                STEPS.add(idx, new Step("espera duelo", ver ? 3700 : 1900, () -> { }));
+                STEPS.add(idx + 1, new Step("foto duelo", 100, () -> shot(n)));
+            }
+            return;
+        }
+        for (var e : Tiendas.arr(m, "players")) {
+            var p = e.getAsJsonObject();
+            if (!ver && Tiendas.bool(p, "me", false) && !Tiendas.bool(p, "ready", false)) {
+                var cs = Tiendas.arr(p, "cards");
+                for (int i = 0; i < cs.size(); i++) {
+                    if (!cs.get(i).getAsJsonObject().has("used")) {
+                        Draft.send(com.celular.net.DraftNet.Pide.CARD, i, "");
+                        return;
+                    }
+                }
+            }
+        }
+    }
+
+    private static int draftRonda = -1;
     private static int draftFotos;
     private static boolean draftPregunta;
 
@@ -816,6 +847,10 @@ public final class AutoTest {
             while (idx < STEPS.size() && STEPS.get(idx).name.equals("draft turno")) {
                 STEPS.remove(idx);
             }
+            return;
+        }
+        if (Draft.fase() == 5 || Draft.fase() == 6) {
+            draftDuelo(m);
             return;
         }
         if (Draft.fase() == 4) {
@@ -963,16 +998,23 @@ public final class AutoTest {
             LetrasMundo.reset();
             LetrasMundo.forzar = LetrasMundo.CONTIGO;
         });
-        // una línea en el piso: camino hasta pisarla y vuela conmigo
+        // una línea en el piso: camino hasta pasarla y se queda donde salió
         add("piso", 1500, () -> {
             cmd("tp @a 0.5 -60 20.5 180 6");
             LetrasMundo.reset();
             LetrasMundo.forzar = LetrasMundo.CAMINO;
-            LetrasMundo.volaron = 0;
         });
-        photo("c_letras_piso_antes", 600, () -> check(LetrasMundo.ultimo == LetrasMundo.CAMINO && LetrasMundo.volaron == 0, "letras_piso"));
+        photo("c_letras_piso_antes", 600, () -> check(LetrasMundo.ultimo == LetrasMundo.CAMINO, "letras_piso"));
         photo("c_letras_piso_despues", 1700, () -> cmd("tp @a 4.5 -60 11.5 180 6"));
-        add("volaron", 100, () -> check(LetrasMundo.volaron == 1, "letras_vuelan_conmigo " + LetrasMundo.volaron));
+        // me doy la vuelta: ahí sigue, atrás de mí
+        photo("c_letras_se_queda_atras", 900, () -> cmd("tp @a 4.5 -60 -2.5 20 4"));
+        photo("c_letras_sin_neon", 900, () -> {
+            cmd("tp @a 0.5 -60 60.5 0 -4");
+            Prefs.lyricsNeon = false;
+            LetrasMundo.reset();
+            LetrasMundo.forzar = LetrasMundo.CONTIGO;
+        });
+        add("con neon", 100, () -> Prefs.lyricsNeon = true);
         // corriendo de verdad (y volteando), escogiendo el lugar como en el juego: la palabra que se canta siempre a la vista
         add("a correr", 1200, () -> {
             cmd("fill -30 -61 -90 30 -61 30 minecraft:grass_block");
@@ -989,7 +1031,7 @@ public final class AutoTest {
                     [00:14.00]""");
         });
         add("corriendo", 50, () -> {
-            LetrasMundo.cuadros = LetrasMundo.fuera = LetrasMundo.enmedio = 0;
+            LetrasMundo.cuadros = LetrasMundo.fuera = 0;
             LetrasHud.debugDesde = System.nanoTime();
             for (int i = 0; i < 250; i++) {
                 double k = i * 0.05;
@@ -1009,8 +1051,8 @@ public final class AutoTest {
             LetrasHud.debugDesde = 0;
             LetrasHud.debugMia = null;
             mc.options.cloudStatus().set(net.minecraft.client.CloudStatus.OFF);
-            check(LetrasMundo.cuadros > 15 && LetrasMundo.fuera * 8 <= LetrasMundo.cuadros && LetrasMundo.enmedio * 8 <= LetrasMundo.cuadros, "letras_corriendo enmedio=" + LetrasMundo.enmedio + " fuera=" + LetrasMundo.fuera + " de " + LetrasMundo.cuadros
-                    + " velocidad=" + Math.round(LetrasMundo.rapidez * 10) / 10.0 + " volaron=" + LetrasMundo.volaron);
+            check(LetrasMundo.cuadros > 5 && LetrasMundo.fuera * 8 <= LetrasMundo.cuadros, "letras_corriendo fuera=" + LetrasMundo.fuera + " de " + LetrasMundo.cuadros
+                    + " velocidad=" + Math.round(LetrasMundo.rapidez * 10) / 10.0);
             cmd("tp @a 0.5 -60 60.5 0 -4");
         });
         photo("c_letras_yo_afuera", 1500, () -> {

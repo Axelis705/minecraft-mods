@@ -1,0 +1,37 @@
+# pica, llena, saludable, dulce, difícil de hacer, crujiente, más fría, ensucia las manos, para una fiesta, para desayunar
+Tacos al pastor|72 74 42 22 72 30 8 88 96 26
+Pizza|14 82 24 16 62 48 14 60 100 32
+Hamburguesa|10 88 20 14 46 26 10 86 84 10
+Sushi|26 52 80 18 92 12 78 24 62 6
+Hot dog|12 62 12 17 14 18 11 58 90 12
+Papas fritas|8 50 10 5 28 88 6 66 88 8
+Helado|0 26 16 91 54 4 100 74 86 4
+Chocolate|2 24 22 94 68 46 62 80 82 34
+Tamales|48 80 40 28 89 3 4 48 78 96
+Pozole|70 92 64 6 85 36 1 20 92 22
+Enchiladas|82 76 44 8 66 20 7 52 58 64
+Quesadillas|36 64 36 7 22 40 9 50 56 80
+Ramen|62 84 50 10 82 8 0 18 28 16
+Lasaña|9 96 34 12 87 14 5 26 60 2
+Pastel|0 58 6 98 80 6 70 62 99 38
+Donas|1 44 4 95 58 22 56 84 80 90
+Palomitas|5 20 46 26 8 94 30 40 94 0
+Nachos|66 56 14 9 26 98 13 82 97 5
+Burrito|60 98 48 11 52 10 12 56 46 76
+Alitas|92 60 30 30 40 62 3 100 95 1
+Pollo frito|30 86 18 4 56 95 2 94 76 14
+Ensalada|3 22 98 19 18 76 80 2 36 18
+Brócoli|1 18 100 2 6 58 40 4 1 11
+Churros|0 40 8 88 48 82 15 78 72 84
+Pan dulce|0 48 15 85 76 34 48 54 44 100
+Sopa|16 54 86 3 38 0 0 1 12 28
+Ceviche|64 46 88 15 44 28 92 34 70 9
+Waffles|0 57 19 80 36 66 16 44 24 97
+Galletas|1 32 13 86 32 86 54 46 64 70
+Elote|58 42 66 36 12 44 18 92 52 13
+Sandía|0 28 97 72 0 42 95 90 66 58
+Mole|78 78 38 48 100 1 6 42 74 20
+Chilaquiles|88 72 28 10 42 64 8 30 34 99
+Flan|0 34 17 97 64 0 88 14 68 24
+Torta|44 94 32 13 34 56 28 70 54 60
+Mango con chile|76 30 84 74 10 16 84 97 50 40

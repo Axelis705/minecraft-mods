@@ -1030,8 +1030,6 @@
   "celular.doodle.leave_sub": "Vous quittez le salon",
   "celular.xcraft.n.draft": "%s a formé la meilleure équipe de Draft! avec %s de puissance",
   "celular.store.tag.draft": "Formez votre équipe avec 20 $",
-  "celular.store.about.draft": "Une carte apparaît et chacun enchérit. À la fin, les puissances secrètes sont révélées et la meilleure équipe gagne.",
-  "celular.store.use.draft": "Choisissez un thème|À votre tour, enchérissez ou passez|Gardez de l'argent : il faut 5 cartes",
   "celular.draft.subtitle": "Votre équipe avec 20 $",
   "celular.draft.back": "Retour à la partie",
   "celular.draft.pick_theme": "Choisissez un thème",

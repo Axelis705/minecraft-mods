@@ -1030,8 +1030,6 @@
   "celular.doodle.leave_sub": "Вы выйдете из комнаты",
   "celular.xcraft.n.draft": "%s собирает лучшую команду в Draft! Сила: %s",
   "celular.store.tag.draft": "Соберите команду всего за $20",
-  "celular.store.about.draft": "Появляется карта, и все делают ставки. В конце раскрывается тайная сила и побеждает сильнейшая команда.",
-  "celular.store.use.draft": "Выберите тему|В свой ход поднимите ставку или пасуйте|Берегите деньги: нужно 5 карт",
   "celular.draft.subtitle": "Команда за $20",
   "celular.draft.back": "Вернуться в игру",
   "celular.draft.pick_theme": "Выберите тему",

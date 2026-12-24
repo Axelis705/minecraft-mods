@@ -1030,8 +1030,6 @@
   "celular.doodle.leave_sub": "Esci dalla stanza",
   "celular.xcraft.n.draft": "%s ha la squadra migliore in Draft! con potenza %s",
   "celular.store.tag.draft": "Crea la tua squadra con soli 20 $",
-  "celular.store.about.draft": "Esce una carta e tutti fanno offerte. Alla fine si scoprono i poteri segreti e vince la squadra più forte.",
-  "celular.store.use.draft": "Scegli un tema|Al tuo turno offri di più o passa|Tieni dei soldi: servono 5 carte",
   "celular.draft.subtitle": "La tua squadra con 20 $",
   "celular.draft.back": "Torna alla partita",
   "celular.draft.pick_theme": "Scegli un tema",

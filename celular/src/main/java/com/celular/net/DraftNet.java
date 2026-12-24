@@ -9,9 +9,10 @@ public final class DraftNet {
     private DraftNet() {
     }
 
-    /** Del cliente al servidor: qué hace, un número (sala, cuánto da o cuántos bots) y un texto (la temática). */
+    /** Del cliente al servidor: qué hace, un número (sala, cuánto da, cuántos bots, modo o qué carta pone) y un texto (la temática). */
     public static final class Pide {
-        public static final int LIST = 0, CREATE = 1, JOIN = 2, LEAVE = 3, ADD_BOT = 4, KICK_BOT = 5, START = 6, THEME = 7, BID = 8, PASS = 9, STATE = 10;
+        public static final int LIST = 0, CREATE = 1, JOIN = 2, LEAVE = 3, ADD_BOT = 4, KICK_BOT = 5, START = 6, THEME = 7, BID = 8, PASS = 9, STATE = 10,
+                MODE = 11, CARD = 12;
         public final int what;
         public final long n;
         public final String s;

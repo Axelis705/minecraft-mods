@@ -41,6 +41,8 @@ public final class Prefs {
     public static boolean lyricsMine = true, lyricsOthers = true, lyricsSubs = true, lyricsNet = true;
     /** Las letras salen por todo el mundo (cielo, cerros, criaturas...); si no, solo en el arco que te sigue. */
     public static boolean lyricsWorld = true;
+    /** Las letras del mundo brillan como un letrero de neón al cantarse. */
+    public static boolean lyricsNeon = true;
     /** Avisos de mensajes nuevos. */
     public static boolean msgToasts = true;
     /** Avisos de la app de Actividad (metas cumplidas y logros). */
@@ -96,6 +98,7 @@ public final class Prefs {
             lyricsOthers = Boolean.parseBoolean(p.getProperty("letras_otros", "true"));
             lyricsSubs = Boolean.parseBoolean(p.getProperty("letras_subtitulo", "true"));
             lyricsWorld = Boolean.parseBoolean(p.getProperty("letras_mundo", "true"));
+            lyricsNeon = Boolean.parseBoolean(p.getProperty("letras_neon", "true"));
             lyricsNet = Boolean.parseBoolean(p.getProperty("letras_internet", "true"));
             msgToasts = Boolean.parseBoolean(p.getProperty("avisos_mensajes", "true"));
             activityToasts = Boolean.parseBoolean(p.getProperty("avisos_actividad", "true"));
@@ -142,6 +145,7 @@ public final class Prefs {
         p.setProperty("letras_otros", Boolean.toString(lyricsOthers));
         p.setProperty("letras_subtitulo", Boolean.toString(lyricsSubs));
         p.setProperty("letras_mundo", Boolean.toString(lyricsWorld));
+        p.setProperty("letras_neon", Boolean.toString(lyricsNeon));
         p.setProperty("letras_internet", Boolean.toString(lyricsNet));
         p.setProperty("avisos_mensajes", Boolean.toString(msgToasts));
         p.setProperty("avisos_actividad", Boolean.toString(activityToasts));

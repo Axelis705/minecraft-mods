@@ -156,14 +156,14 @@ final class LetrasFx {
 
     /**
      * Todo lo de una línea. {@code edad}: segundos desde que empezó (negativo: todavía no); {@code vida}: segundos desde que terminó;
-     * {@code ido}: 1 si las letras ya se fueron volando conmigo; {@code anchos}: ancho de cada palabra en alturas de letra.
+     * {@code anchos}: ancho de cada palabra en alturas de letra.
      */
-    static void dibujar(LetrasMundo.Escena e, double[] anchos, double edad, double vida, double ido, int hue, Vec3 base, List<LetrasMundo.Lote> out) {
+    static void dibujar(LetrasMundo.Escena e, double[] anchos, double edad, double vida, int hue, Vec3 base, List<LetrasMundo.Lote> out) {
         int n = e.pos.length;
         if (n == 0 || vida > DESPUES || e.tam <= 0) {
             return;
         }
-        double cierra = Math.max(suave((vida - 0.25) / 0.6), suave(ido * 1.4));
+        double cierra = suave((vida - 0.25) / 0.6);
         if (e.tipo == LetrasMundo.CERRO) {
             terrones(e, anchos, edad, base, out, e.pos[n - 1].y - e.tam * 0.55, 3);
             return;
@@ -176,7 +176,7 @@ final class LetrasFx {
             case LetrasMundo.MADERA -> puerta(e, edad, suave((edad + 0.65) / 0.55) * (1 - cierra), hue, base, out);
             case LetrasMundo.TALLADA -> losa(e, anchos, edad, base, out);
             case LetrasMundo.PINTADA -> terrones(e, anchos, edad, base, out, -1e9, 5);
-            case LetrasMundo.LAVA, LetrasMundo.AGUA -> escurre(e, anchos, edad, vida, 1 - suave(vida / 0.5), 1 - suave(ido * 2), base, out);
+            case LetrasMundo.LAVA, LetrasMundo.AGUA -> escurre(e, anchos, edad, vida, 1 - suave(vida / 0.5), 1, base, out);
             default -> {
             }
         }

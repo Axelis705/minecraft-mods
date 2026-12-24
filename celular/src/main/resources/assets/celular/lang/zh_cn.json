@@ -1030,8 +1030,6 @@
   "celular.doodle.leave_sub": "你将离开房间",
   "celular.xcraft.n.draft": "%s 在 Draft! 组建了最强队伍，战力 %s",
   "celular.store.tag.draft": "只用 $20 组建你的队伍",
-  "celular.store.about.draft": "每出一张卡大家轮流出价。最后揭晓隐藏战力，最强队伍获胜。",
-  "celular.store.use.draft": "选择主题|轮到你时加价或放弃|留点钱：你需要 5 张卡",
   "celular.draft.subtitle": "用 $20 组队",
   "celular.draft.back": "返回游戏",
   "celular.draft.pick_theme": "选择主题",

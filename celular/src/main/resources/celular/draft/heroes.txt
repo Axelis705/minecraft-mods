@@ -1,0 +1,37 @@
+# fuerte, inteligente, rápido, aguanta golpes, cuerpo a cuerpo, mejor líder, más dinero, más chistoso, más sigiloso, da miedo
+Iron Man|82 98 84 78 56 88 98 90 10 34
+Spider-Man|74 90 82 76 84 66 8 97 80 6
+Batman|42 97 48 52 98 94 99 12 99 92
+Superman|100 80 98 99 80 99 30 40 34 50
+Wonder Woman|93 82 88 92 99 95 62 36 44 58
+Hulk|98 70 66 98 72 14 24 44 1 99
+Thor|95 60 86 95 88 78 88 76 6 64
+Captain America|62 78 58 70 94 100 38 34 52 26
+Flash|64 81 100 56 46 68 26 88 72 8
+Black Panther|66 92 73 74 96 97 100 28 90 70
+Doctor Strange|89 95 64 54 44 82 58 60 56 60
+Wolverine|68 56 62 97 95 58 32 50 78 90
+Deadpool|60 44 65 100 91 4 46 100 60 74
+Aquaman|86 66 77 86 82 90 92 42 40 62
+Green Lantern|91 69 94 72 60 76 34 58 14 36
+Scarlet Witch|97 67 57 48 22 40 18 16 38 95
+Ant-Man|70 75 55 60 50 38 12 93 100 5
+Hawkeye|36 64 47 40 83 60 36 66 82 18
+Black Widow|34 84 52 42 92 74 50 46 97 66
+Robin|30 83 54 38 85 62 90 64 86 12
+Cyborg|80 91 61 82 58 70 54 72 8 44
+Groot|78 24 28 90 52 12 2 78 24 32
+Star-Lord|40 55 46 44 54 77 28 94 48 4
+Captain Marvel|96 73 97 94 76 83 40 38 20 48
+Vision|90 96 79 88 53 64 22 14 88 52
+Daredevil|38 76 56 58 97 44 44 30 92 76
+Shazam|94 26 95 93 41 32 6 91 4 20
+Batgirl|32 89 50 39 87 56 60 54 89 24
+Falcon|44 63 74 46 74 73 42 68 46 22
+Rocket|28 94 42 30 36 54 64 95 66 46
+Storm|88 77 76 50 66 92 56 20 32 68
+Nightwing|39 86 59 45 98 89 66 74 94 28
+Miles Morales|76 79 80 73 71 52 16 84 98 2
+Professor X|72 100 4 8 2 98 94 18 36 54
+Silver Surfer|99 85 99 96 34 26 0 1 26 80
+Ghost Rider|92 40 71 91 64 10 4 8 12 98

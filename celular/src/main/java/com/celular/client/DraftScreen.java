@@ -17,12 +17,13 @@ import java.util.Map;
 
 /**
  * La subasta de Draft! con el celular de lado: la carta en el escenario, los demás a los lados con su dinero y su equipo, y abajo mi dinero,
- * mis cartas y cuánto doy. Arriba está la pregunta de la partida: al final se descubre cuánto vale cada carta para esa pregunta, una por
- * una, y gana el equipo con más puntos.
+ * mis cartas y cuánto doy. Después, en el Duelo, sale una pregunta sorpresa por ronda, cada quien pone una de sus cartas boca abajo y se
+ * voltean juntas; en Clásico hay una sola pregunta (se ve arriba) y al final se suma todo el equipo. Con el ratón encima de una carta se ve
+ * en grande.
  */
 public class DraftScreen extends BaseScreen {
     private static final net.minecraft.resources.ResourceLocation ESCENARIO = com.celular.plat.Ids.mod("textures/gui/escenario_draft.jpg");
-    private static final int SALA = 0, OFERTAS = 1, GOLPE = 2, FIN = 3, PREGUNTA = 4, ORO = DraftApp.ORO, ROSA = DraftApp.ROSA, PANEL = 0xD8241038;
+    private static final int SALA = 0, OFERTAS = 1, GOLPE = 2, FIN = 3, PREGUNTA = 4, PONER = 5, VER = 6, ORO = DraftApp.ORO, ROSA = DraftApp.ROSA, PANEL = 0xD8241038;
 
     private final long openedAt = System.currentTimeMillis();
     private int px, py, pw, ph, x0, y0, x1, y1;
@@ -32,7 +33,11 @@ public class DraftScreen extends BaseScreen {
     private boolean irse;
 
     private int faseAntes = -1, logsAntes = -1, cartaAntes = -1, ofertaAntes, versionAntes = -1, reveladas;
-    private long cartaAt, golpeAt, finAt, ofertaAt, preguntaAt;
+    private long cartaAt, golpeAt, finAt, ofertaAt, preguntaAt, rondaAt;
+    /** La carta que tiene el ratón encima (se dibuja en grande al final) y dónde anda el ratón. */
+    private JsonObject lupa;
+    private float lupaX, lupaY, lupaW;
+    private int ratonX, ratonY, volteadas;
 
     private record Globo(String t, int color, long at) {
     }
@@ -107,6 +112,9 @@ public class DraftScreen extends BaseScreen {
     @Override
     protected void draw(G g, int mx, int my, float pt) {
         hits.clear();
+        lupa = null;
+        ratonX = irse ? -99 : mx;
+        ratonY = irse ? -99 : my;
         int[] fu = FundasApp.actual();
         int aro = fu[0] == 0 ? PhoneScreen.CASE[ClientHooks.lastColor][1] : FundasApp.borde(fu[0], fu[1]);
         g.fill(0, 0, width, height, 0x90000000);
@@ -139,6 +147,8 @@ public class DraftScreen extends BaseScreen {
                 laPregunta(g, m);
             } else if (f == FIN) {
                 finales(g, m, mx, my);
+            } else if (f == PONER || f == VER) {
+                duelo(g, m, f, mx, my);
             } else {
                 subasta(g, m, f, mx, my);
             }
@@ -152,6 +162,7 @@ public class DraftScreen extends BaseScreen {
             D.icon(g, D.CLOSE, x1 - 14, y0 + 6, 8, 0xFF5A1B50);
             hits.add(new Hit(x1 - 17, y0 + 3, x1 - 3, y0 + 17, this::onClose));
         }
+        enGrande(g, m);
         confeti.draw(g);
         Peligro.draw(g, width, height);
     }
@@ -185,6 +196,13 @@ public class DraftScreen extends BaseScreen {
             } else if (f == PREGUNTA) {
                 preguntaAt = now;
                 ClientHooks.play(com.celular.CelularReg.UNLOCK.get(), 0.8F, 0.7F);
+            } else if (f == PONER) {
+                rondaAt = now;
+                globos.clear();
+                ClientHooks.play(com.celular.CelularReg.UNLOCK.get(), 0.8F, 0.7F);
+            } else if (f == VER) {
+                rondaAt = now;
+                volteadas = 0;
             } else if (f == FIN) {
                 finAt = now;
                 reveladas = 0;
@@ -235,7 +253,7 @@ public class DraftScreen extends BaseScreen {
         JsonArray ps = Tiendas.arr(m, "players");
         int w = Math.min(54, (x1 - x0 - 16) / 6), n = ps.size();
         float ax = cx - 3 * w;
-        int y = y0 + 62;
+        int y = y0 + 59;
         for (int i = 0; i < 6; i++) {
             float c = ax + i * w + w / 2F;
             if (i < n) {
@@ -250,7 +268,7 @@ public class DraftScreen extends BaseScreen {
                 centro(g, "+", c, y + 9, 0x90FFFFFF, 1F, w);
             }
         }
-        y += 48;
+        y += 45;
         if (host) {
             boton(g, cx - 132, y, cx - 50, y + 17, Component.translatable("celular.boom.add_bot").getString(), 0xFF3E7BE8, mx, my, () -> Draft.send(DraftNet.Pide.ADD_BOT));
             boton(g, cx - 45, y, cx + 45, y + 17, Component.translatable("celular.doodle." + (n >= 2 ? "start" : "need_two")).getString(), n >= 2 ? ROSA : 0xFF6A5A76, mx, my,
@@ -259,7 +277,19 @@ public class DraftScreen extends BaseScreen {
         } else {
             centro(g, Component.translatable("celular.doodle.wait_host").getString(), cx, y + 5, 0xFFE9CFE0, 0.85F, 220);
         }
-        centro(g, tr("rules"), cx, y + 24, 0xFFE9CFE0, 0.66F, x1 - x0 - 40);
+        boolean clasico = Tiendas.bool(m, "classic", false);
+        for (int i = 0; i < 2; i++) {
+            int modo = i;
+            boolean on = clasico == (i == 1);
+            float a = cx - 78 + i * 80;
+            boolean h = host && in(mx, my, a, y + 22, a + 76, y + 36);
+            D.rr(g, a, y + 22, a + 76, y + 36, 7, on ? ORO : h ? 0x60FFFFFF : 0x38FFFFFF);
+            centro(g, neg(tr(i == 0 ? "mode_duel" : "mode_classic")), a + 38, y + 25.8F, on ? 0xFF4A1B4A : 0xFFFFFFFF, 0.82F, 70);
+            if (host && !on) {
+                hits.add(new Hit(Math.round(a), y + 22, Math.round(a + 76), y + 36, () -> Draft.send(DraftNet.Pide.MODE, modo, "")));
+            }
+        }
+        centro(g, tr(clasico ? "rules" : "rules_duel"), cx, y + 40, 0xFFE9CFE0, 0.66F, x1 - x0 - 30);
         boton(g, x0 + 7, y1 - 21, x0 + 62, y1 - 7, Component.translatable("celular.doodle.leave").getString(), 0xFF6A5A76, mx, my, this::salir);
     }
 
@@ -318,9 +348,8 @@ public class DraftScreen extends BaseScreen {
         g.pop();
     }
 
-    /** Durante la subasta, la pregunta se queda arriba en su letrero. */
-    private void letrero(G g, float cx, float w) {
-        String q = Draft.pregunta();
+    /** Durante la subasta, arriba: la pregunta (en Clásico) o que serán sorpresa (en el Duelo). */
+    private void letrero(G g, String q, float cx, float w) {
         if (q.isEmpty()) {
             return;
         }
@@ -353,7 +382,7 @@ public class DraftScreen extends BaseScreen {
         JsonObject mio = ps.get(yo).getAsJsonObject();
         miBarra(g, m, mio, f, of, left, now, abajo, mx, my);
         // la carta en el escenario
-        float cx = (x0 + x1) / 2F, cw = Math.min(74, (y1 - y0 - abajo) * 0.47F), ch = Draft.alto(cw), cy = y0 + 23 + ch / 2;
+        float cx = (x0 + x1) / 2F, cw = Math.min(Math.min(124, x1 - x0 - 2 * aw - 60), (y1 - y0 - abajo - 41) / 1.38F), ch = Draft.alto(cw), cy = y0 + 23 + ch / 2;
         if (m.has("card")) {
             JsonObject c = Tiendas.obj(m, "card");
             float e = Math.min(1, (now - cartaAt) / 420F), en = D.easeOut(e);
@@ -409,7 +438,7 @@ public class DraftScreen extends BaseScreen {
                 sello(g, vendida ? tr("sold") : tr("nobody"), vendida ? tr("sold_to", quien(ps, gana), of) : "", cx, cy, vendida ? ROSA : 0xFF6A5A76, now);
             }
         }
-        letrero(g, cx, x1 - x0 - 2 * aw - 26);
+        letrero(g, Tiendas.bool(m, "classic", false) ? Draft.pregunta() : tr("surprise"), cx, x1 - x0 - 2 * aw - 26);
         // cuántas van
         String num = tr("card_n", Tiendas.num(m, "number", 1));
         float nw = font().width(num) * 0.6F + 12;
@@ -464,6 +493,7 @@ public class DraftScreen extends BaseScreen {
             if (i < hay) {
                 JsonObject c = cs.get(i).getAsJsonObject();
                 Draft.carta(g, Tiendas.str(m, "theme"), c, x, y, w, 0xFFFFFFFF);
+                ver(c, x, y, w);
                 if (precio) {
                     centro(g, neg("$" + Tiendas.num(c, "paid", 0)), x + w / 2, y + h + 1.5F, ORO, 0.55F, w + 2);
                 }
@@ -525,9 +555,9 @@ public class DraftScreen extends BaseScreen {
         D.rr(g, a, b, c, d, 10, 0xF0241038);
         Caras.cara(g, p, Math.round(a + 6), Math.round(b + 5), 16, turno ? ORO : 0xFFFFFFFF);
         centro(g, neg("$" + Tiendas.num(p, "money", 0)), a + 14, b + 26, 0xFF7FE0AC, 1.15F, 30);
-        float cw = 22;
-        equipo(g, m, p, a + 34, b + 3, cw, cw + 3, true);
-        float bx = a + 34 + 5 * (cw + 3) + 8, max = Tiendas.num(p, "max", 0);
+        float cw = 24;
+        equipo(g, m, p, a + 34, b + 2, cw, cw + 2, true);
+        float bx = a + 34 + 5 * (cw + 2) + 7, max = Tiendas.num(p, "max", 0);
         int tope = (int) max;
         if (turno && f == OFERTAS) {
             doy = Math.max(of + 1, Math.min(tope, doy));
@@ -559,14 +589,227 @@ public class DraftScreen extends BaseScreen {
         }
     }
 
+    // ------------------------------------------------------------------ las cartas en grande
+
+    /** Si el ratón está encima de esta carta, se verá en grande. */
+    private void ver(JsonObject c, float x, float y, float w) {
+        if (in(ratonX, ratonY, x, y, x + w, y + Draft.alto(w))) {
+            lupa = c;
+            lupaX = x;
+            lupaY = y;
+            lupaW = w;
+        }
+    }
+
+    private void enGrande(G g, JsonObject m) {
+        if (lupa == null || m == null) {
+            return;
+        }
+        float w = Math.min(112, (y1 - y0 - 24) / 1.38F), h = Draft.alto(w);
+        boolean vale = lupa.has("p");
+        // al lado de la chiquita, donde quepa
+        float x = lupaX + lupaW + 6 + w > x1 ? lupaX - w - 6 : lupaX + lupaW + 6, y = Math.max(y0 + 4, Math.min(y1 - h - (vale ? 16 : 4), lupaY + Draft.alto(lupaW) / 2F - h / 2));
+        g.push();
+        g.translate(0, 0, 300);
+        Draft.carta(g, Tiendas.str(m, "theme"), lupa, x, y, w, 0xFFFFFFFF);
+        if (vale) {
+            valor(g, Tiendas.num(lupa, "p", 0), x + w / 2, y + h + 5, 1.1F, 1);
+        }
+        g.pop();
+    }
+
+    static String miles(int n) {
+        return String.format(java.util.Locale.ROOT, "%,d", n);
+    }
+
+    /** Cuántos puntos vale, en su pastilla de color. */
+    private void valor(G g, int p, float cx, float cy, float sc, float a) {
+        String t = neg(miles(p));
+        float w = font().width(t) * sc * 0.86F + 7 * sc, h = 5.4F * sc;
+        int c = p >= 9000 ? 0xFFE0407A : p >= 7000 ? 0xFFF08A2C : p >= 4000 ? 0xFF3E7BE8 : 0xFF7A6A86;
+        D.rr(g, cx - w / 2 - sc, cy - h - sc, cx + w / 2 + sc, cy + h + sc, h + sc, D.alpha(0xFFFFFFFF, a));
+        D.rr(g, cx - w / 2, cy - h, cx + w / 2, cy + h, h, D.alpha(c, a));
+        centro(g, t, cx, cy - 3.1F * sc, D.alpha(0xFFFFFFFF, Math.max(0.03F, a)), 0.86F * sc, w);
+    }
+
+    // ------------------------------------------------------------------ el duelo
+
+    /** Una ronda: la pregunta arriba, las cartas de todos en la mesa y, mientras se escoge, las mías abajo. */
+    private void duelo(G g, JsonObject m, int f, int mx, int my) {
+        long now = System.currentTimeMillis(), d = now - rondaAt;
+        String tema = Tiendas.str(m, "theme"), q = Draft.pregunta();
+        JsonArray ps = Tiendas.arr(m, "players");
+        int n = ps.size();
+        float cx = (x0 + x1) / 2F;
+        D.rr(g, x0, y0, x1, y1, 13, 0x8C1C0A30);
+        // la pregunta entra grande y se acomoda arriba
+        float e = f == VER ? 1 : D.easeOut(Math.min(1, Math.max(0, (d - 900) / 420F))), aparece = f == VER ? 1 : D.easeOut(Math.min(1, d / 260F));
+        float sc = (1.45F - 0.45F * e) * (0.5F + 0.5F * aparece), qy = (y0 + y1) / 2F + (y0 + 25 - (y0 + y1) / 2F) * e, qw = Math.min(x1 - x0 - 60, font().width(neg(q)) * 1.45F + 34);
+        if (e > 0.02F) {
+            mesa(g, m, ps, n, f, d, tema, now, e);
+            if (f == PONER) {
+                misCartas(g, m, ps, tema, now, e, mx, my);
+            }
+        }
+        g.push();
+        g.translate(cx, qy, 0);
+        g.scale(sc, sc, 1);
+        D.shadow(g, -qw / 2, -10, qw / 2, 14, 11, 4, 0x60000000);
+        D.rr(g, -qw / 2 - 1.6F, -12.6F, qw / 2 + 1.6F, 12.6F, 12.6F, ORO);
+        D.rr(g, -qw / 2, -11, qw / 2, 11, 11, 0xFF4A1B62);
+        centro(g, neg(q), 0, -5.2F, 0xFFFFFFFF, 1.45F, qw - 22);
+        String r = tr("round", Tiendas.num(m, "duel", 0) + 1, Tiendas.num(m, "rounds", 5));
+        float rw = font().width(r) * 0.66F + 14;
+        D.rr(g, -rw / 2, -19, rw / 2, -9.6F, 4.7F, ORO);
+        centro(g, neg(r), 0, -16.8F, 0xFF4A1B4A, 0.66F, rw - 6);
+        g.pop();
+    }
+
+    private void mesa(G g, JsonObject m, JsonArray ps, int n, int f, long d, String tema, long now, float e) {
+        boolean ver = f == VER;
+        float alto = ver ? y1 - y0 - 82 : (y1 - y0) * 0.27F, cw = Math.min(alto / 1.38F, (x1 - x0 - 16) / (float) n - 9), ch = Draft.alto(cw), paso = Math.min(cw + 26, (x1 - x0 - 12) / (float) n);
+        float y = ver ? y0 + 44 : y0 + 43, cx = (x0 + x1) / 2F;
+        // en qué orden se voltean: de la que menos vale a la mejor
+        List<Integer> orden = new ArrayList<>();
+        int mejor = -1;
+        for (int i = 0; i < n; i++) {
+            orden.add(i);
+            JsonObject c = puesta(ps.get(i).getAsJsonObject());
+            mejor = ver && c != null ? Math.max(mejor, Tiendas.num(c, "p", 0)) : mejor;
+        }
+        orden.sort(java.util.Comparator.comparingInt(i -> {
+            JsonObject c = puesta(ps.get(i).getAsJsonObject());
+            return c == null ? -1 : Tiendas.num(c, "p", 0);
+        }));
+        long fin = 450 + 600L * n;
+        int van = ver ? (int) Math.max(0, Math.min(n, (d - 450) / 600 + 1)) : 0;
+        if (d < 450) {
+            van = 0;
+        }
+        if (ver && van > volteadas) {
+            volteadas = van;
+            ClientHooks.play(com.celular.CelularReg.TAP.get(), 0.8F + 0.12F * van, 0.8F);
+            if (van == n) {
+                ClientHooks.play(com.celular.CelularReg.UNLOCK.get(), 1.25F, 0.8F);
+            }
+        }
+        for (int i = 0; i < n; i++) {
+            JsonObject p = ps.get(i).getAsJsonObject(), c = puesta(p);
+            boolean yo = Tiendas.bool(p, "me", false), lista = Tiendas.bool(p, "ready", false);
+            float x = cx + (i - (n - 1) / 2F) * paso;
+            int k = orden.indexOf(i);
+            float t = ver ? Math.max(0, Math.min(1, (d - 450 - k * 600) / 300F)) : 0;
+            boolean cara = ver ? t >= 0.5F : yo && c != null, gana = ver && d > fin && c != null && Tiendas.num(c, "p", 0) == mejor;
+            float sube = gana ? 3 * D.easeOut(Math.min(1, (d - fin) / 250F)) : 0;
+            if (gana) {
+                float late = 0.6F + 0.4F * (float) Math.sin(now / 160.0);
+                D.shadow(g, x - cw / 2 - 2, y - sube - 2, x + cw / 2 + 2, y + ch - sube + 2, cw * 0.14F, 7, D.alpha(ORO, late));
+                D.rr(g, x - cw / 2 - 2.4F, y - sube - 2.4F, x + cw / 2 + 2.4F, y + ch - sube + 2.4F, cw * 0.14F, ORO);
+            }
+            if (lista || c != null) {
+                g.push();
+                g.translate(x, y + ch / 2 - sube, 0);
+                g.scale(ver ? Math.max(0.04F, Math.abs(1 - 2 * t)) : 1, 1, 1);
+                if (cara) {
+                    Draft.carta(g, tema, c, -cw / 2, -ch / 2, cw, 0xFFFFFFFF);
+                } else {
+                    Draft.reverso(g, -cw / 2, -ch / 2, cw);
+                }
+                g.pop();
+                if (cara && t >= 1) {
+                    ver(c, x - cw / 2, y, cw);
+                }
+            } else {
+                D.rr(g, x - cw / 2, y, x + cw / 2, y + ch, cw * 0.12F, 0x30FFFFFF);
+                centro(g, "...".substring(0, (int) (now / 350 % 3) + 1), x, y + ch / 2 - 5, 0xB0FFFFFF, 1.1F, cw);
+            }
+            if (ver && t >= 1) {
+                // los puntos suben contando
+                int v = Tiendas.num(c, "p", 0);
+                valor(g, Math.round(v * D.easeOut(Math.min(1, (d - 750 - k * 600) / 380F))), x, y + ch - sube + 1, Math.min(1.25F, cw / 42F), 1);
+            }
+            float ny = y + ch + (ver ? 11 : 3);
+            Caras.cara(g, p, Math.round(x - Math.min(paso, 74) / 2 + 2), Math.round(ny), 11, gana ? ORO : 0xFFFFFFFF);
+            float nx = x - Math.min(paso, 74) / 2 + 16;
+            D.fit(g, font(), neg(yo ? tr("you") : Caras.nombre(p)), nx, ny, 0.66F, 0.42F, (int) (Math.min(paso, 74) - 17), gana ? ORO : 0xFFFFFFFF, false, false);
+            // sus puntos: una estrella por ronda ganada (la de ahora, hasta que se voltean todas)
+            int pt = Tiendas.num(p, "points", 0) - (ver && d <= fin && c != null && Tiendas.num(c, "p", 0) == mejor ? 1 : 0);
+            D.fit(g, font(), "★ " + pt, nx, ny + 6.4F, 0.62F, 0.42F, 40, pt > 0 ? ORO : 0xFFA998B4, false, false);
+            if (gana && d < fin + 1300) {
+                float q = (d - fin) / 1300F;
+                centro(g, neg("+1"), x, y - 6 - 12 * q, D.alpha(ORO, Math.max(0.03F, 1 - q * q)), 1.9F, 40);
+            }
+        }
+        if (ver && d > fin) {
+            List<String> gs = new ArrayList<>();
+            for (JsonElement q : ps) {
+                JsonObject c = puesta(q.getAsJsonObject());
+                if (c != null && Tiendas.num(c, "p", 0) == mejor) {
+                    gs.add(Tiendas.bool(q.getAsJsonObject(), "me", false) ? tr("you") : Caras.nombre(q.getAsJsonObject()));
+                }
+            }
+            centro(g, neg(tr("wins_round", String.join(", ", gs))), cx, y1 - 13, ORO, 1F, x1 - x0 - 60);
+        }
+    }
+
+    /** La carta que puso en esta ronda (null si no se sabe o no ha puesto). */
+    private static JsonObject puesta(JsonObject p) {
+        int i = Tiendas.num(p, "play", -1);
+        JsonArray cs = Tiendas.arr(p, "cards");
+        return i >= 0 && i < cs.size() ? cs.get(i).getAsJsonObject() : null;
+    }
+
+    /** Abajo, mis cinco cartas en grande: un clic pone la que quiera (se puede cambiar mientras falte alguien). */
+    private void misCartas(G g, JsonObject m, JsonArray ps, String tema, long now, float e, int mx, int my) {
+        JsonObject yo = null;
+        for (JsonElement q : ps) {
+            yo = Tiendas.bool(q.getAsJsonObject(), "me", false) ? q.getAsJsonObject() : yo;
+        }
+        if (yo == null) {
+            return;
+        }
+        JsonArray cs = Tiendas.arr(yo, "cards");
+        int puse = Tiendas.num(yo, "play", -1);
+        float h = (y1 - y0) * 0.40F, w = h / 1.38F, paso = Math.min(w + 7, (x1 - x0 - 70) / 5F), cx = (x0 + x1) / 2F, y = y1 - h - 5 + (1 - e) * (h + 12);
+        float left = Math.max(0, Tiendas.lng(m, "left") - (now - Draft.receivedAt)) / (float) Math.max(1, Tiendas.lng(m, "total"));
+        String t = puse < 0 ? tr("choose") : tr("waiting_others");
+        centro(g, neg(t), cx, y - 12, puse < 0 ? 0xFFFFFFFF : 0xFF7FE0AC, 0.82F, 200);
+        if (puse < 0) {
+            D.rr(g, cx - 60, y - 3.6F, cx - 60 + 120 * left, y - 2.2F, 0.7F, left < 0.3F ? 0xFFFF6B5E : ORO);
+        }
+        for (int i = 0; i < cs.size(); i++) {
+            JsonObject c = cs.get(i).getAsJsonObject();
+            boolean usada = c.has("used"), esta = i == puse;
+            float x = cx + (i - (cs.size() - 1) / 2F) * paso - w / 2;
+            boolean enc = !usada && !irse && in(mx, my, x, y - 3, x + w, y1);
+            float yy = y - (enc || esta ? 4 : 0);
+            if (esta) {
+                D.rr(g, x - 2, yy - 2, x + w + 2, yy + h + 2, w * 0.13F, 0xFF4CC586);
+            } else if (enc) {
+                D.rr(g, x - 2, yy - 2, x + w + 2, yy + h + 2, w * 0.13F, ORO);
+            }
+            Draft.carta(g, tema, c, x, yy, w, 0xFFFFFFFF);
+            if (usada) {
+                D.rr(g, x, yy, x + w, yy + h, w * 0.11F, 0xB81C0A30);
+                centro(g, neg(tr("used")), x + w / 2, yy + h / 2 - 3, 0xFFE9CFE0, 0.72F, w - 4);
+            } else {
+                int k = i;
+                hits.add(new Hit(Math.round(x), Math.round(y - 4), Math.round(x + w), y1, () -> Draft.send(DraftNet.Pide.CARD, k, "")));
+            }
+        }
+        boton(g, x0 + 5, y1 - 18, x0 + 44, y1 - 5, Component.translatable("celular.game.leave").getString(), 0xFF7A3A58, mx, my, () -> irse = true);
+    }
+
     // ------------------------------------------------------------------ el final
 
+    /** El equipo entero de cada quien con lo que valió cada carta. En Clásico se descubren una por una; en el Duelo ya se vieron. */
     private void finales(G g, JsonObject m, int mx, int my) {
         long now = System.currentTimeMillis();
+        boolean clasico = Tiendas.bool(m, "classic", false);
         D.rr(g, x0, y0, x1, y1, 13, 0xB41C0A30);
         List<JsonObject> l = new ArrayList<>();
         Tiendas.arr(m, "players").forEach(e -> l.add(e.getAsJsonObject()));
-        int van = (int) Math.min(6, (now - finAt) / 800);
+        int van = clasico ? (int) Math.min(6, (now - finAt) / 800) : now - finAt > 250 ? 6 : 0;
         if (van > reveladas) {
             reveladas = van;
             ClientHooks.play(com.celular.CelularReg.TAP.get(), 0.9F + 0.12F * van, 0.8F);
@@ -577,45 +820,74 @@ public class DraftScreen extends BaseScreen {
         }
         boolean ya = van >= 6;
         String gana = Tiendas.str(m, "winner");
+        java.util.function.ToIntFunction<JsonObject> pts = p -> clasico ? suma(p, 9) : Tiendas.num(p, "points", 0) * 100_000 + suma(p, 9);
         if (ya) {
             // si empatan, arriba quien ganó (al que le quedó más dinero)
-            l.sort((a, b) -> suma(b, 9) != suma(a, 9) ? suma(b, 9) - suma(a, 9) : Boolean.compare(Tiendas.str(b, "name").equals(gana), Tiendas.str(a, "name").equals(gana)));
+            l.sort((a, b) -> Tiendas.str(a, "name").equals(gana) ? -1 : Tiendas.str(b, "name").equals(gana) ? 1 : pts.applyAsInt(b) - pts.applyAsInt(a));
         }
-        float cx = (x0 + x1) / 2F;
-        centro(g, neg(ya ? tr("winner", quien(Tiendas.arr(m, "players"), gana)) : tr("reveal")), cx, y0 + 5, ya ? ORO : 0xFFFFFFFF, 1.2F, x1 - x0 - 60);
-        centro(g, Draft.pregunta(), cx, y0 + 17, 0xFFFFE6A6, 0.82F, x1 - x0 - 70);
-        int n = l.size(), alto = Math.min(33, (y1 - y0 - 50) / n);
-        float w = Math.min(x1 - x0 - 16, 330), a = cx - w / 2, y = y0 + 27 + (y1 - y0 - 50 - n * alto) / 2F;
-        int mejor = l.stream().mapToInt(p -> suma(p, 9)).max().orElse(1);
+        // la mejor carta de cada ronda lleva marco dorado
+        int[] mejor = new int[8];
         for (JsonObject p : l) {
-            boolean es = ya && Tiendas.str(p, "name").equals(gana);
-            D.rr(g, a, y, a + w, y + alto - 2.5F, 8, es ? 0xF0A0306A : 0xD0341850);
-            int cara = Math.min(18, alto - 9);
-            Caras.cara(g, p, Math.round(a + 6), Math.round(y + (alto - 2.5F - cara) / 2), cara, es ? ORO : 0xFFFFFFFF);
-            D.fit(g, font(), neg(Caras.nombre(p)), a + cara + 12, y + alto / 2F - 7.4F, 0.78F, 0.45F, 62, 0xFFFFFFFF, false, false);
-            D.fit(g, font(), tr("left_money", Tiendas.num(p, "money", 0)), a + cara + 12, y + alto / 2F + 0.6F, 0.55F, 0.4F, 62, 0xFFD5B9CF, false, false);
-            JsonArray cs = Tiendas.arr(p, "cards");
-            float cw = Math.min(22, (alto - 6) / 1.38F), ax = a + cara + 80, paso = Math.min(cw + 14, (w - cara - 80 - 44) / 5F);
-            for (int i = 0; i < cs.size(); i++) {
-                JsonObject c = cs.get(i).getAsJsonObject();
-                float bx = ax + i * paso, by = y + (alto - 2.5F - Draft.alto(cw)) / 2;
-                Draft.carta(g, Tiendas.str(m, "theme"), c, bx, by, cw, 0xFFFFFFFF);
-                if (i < van) {
-                    int q = Tiendas.num(c, "p", 0);
-                    float s = 1 + 0.6F * Math.max(0, 1 - (now - finAt - (i + 1) * 800) / 200F);
-                    g.push();
-                    g.translate(bx + cw + 1, by + Draft.alto(cw) - 5, 0);
-                    g.scale(s, s, 1);
-                    D.circle(g, 0, 0, 6.2F, 0xFFFFFFFF);
-                    D.circle(g, 0, 0, 5.3F, q >= 9 ? 0xFFE0407A : q >= 7 ? 0xFFF08A2C : q >= 5 ? 0xFF3E7BE8 : 0xFF7A6A86);
-                    centro(g, neg("" + q), 0, -2.9F, 0xFFFFFFFF, 0.76F, 9);
-                    g.pop();
+            for (JsonElement q : Tiendas.arr(p, "cards")) {
+                int u = Tiendas.num(q.getAsJsonObject(), "used", -1);
+                if (u >= 0 && u < 8) {
+                    mejor[u] = Math.max(mejor[u], Tiendas.num(q.getAsJsonObject(), "p", 0));
                 }
             }
-            centro(g, neg("" + suma(p, van)), a + w - 21, y + alto / 2F - 7.4F, es ? ORO : 0xFFFFFFFF, 1.7F, 34);
-            y += alto;
         }
-        if (ya) {
+        float cx = (x0 + x1) / 2F;
+        centro(g, neg(ya ? tr("winner", quien(Tiendas.arr(m, "players"), gana)) : tr("reveal")), cx, y0 + 4, ya ? ORO : 0xFFFFFFFF, 1.3F, x1 - x0 - 60);
+        int n = l.size(), cols = n <= 4 ? 2 : 3, filas = (n + cols - 1) / cols, techo = y0 + (clasico ? 28 : 19);
+        if (clasico) {
+            centro(g, Draft.pregunta(), cx, y0 + 17, 0xFFFFE6A6, 0.86F, x1 - x0 - 70);
+        }
+        float w = (x1 - x0 - 12 - (cols - 1) * 5) / (float) cols, alto = (y1 - 24 - techo) / (float) filas;
+        for (int j = 0; j < n; j++) {
+            JsonObject p = l.get(j);
+            int fila = j / cols, enFila = Math.min(cols, n - fila * cols);
+            float a = cx - (enFila * w + (enFila - 1) * 5) / 2F + j % cols * (w + 5), y = techo + fila * alto, h = alto - 4;
+            boolean es = ya && Tiendas.str(p, "name").equals(gana);
+            if (es) {
+                D.rr(g, a - 1.4F, y - 1.4F, a + w + 1.4F, y + h + 1.4F, 10, ORO);
+            }
+            D.rr(g, a, y, a + w, y + h, 8.6F, es ? 0xFF8A2A62 : 0xE0341850);
+            int cara = 13;
+            Caras.cara(g, p, Math.round(a + 5), Math.round(y + 3), cara, es ? ORO : 0xFFFFFFFF);
+            String tot = clasico ? miles(suma(p, van)) : "★ " + Tiendas.num(p, "points", 0);
+            float tw = font().width(neg(tot)) * 1.15F;
+            D.fit(g, font(), neg(tot), a + w - tw - 6, y + 4.5F, 1.15F, 0.6F, (int) tw + 2, es ? ORO : 0xFFFFFFFF, false, false);
+            D.fit(g, font(), neg(Tiendas.bool(p, "me", false) ? tr("you") : Caras.nombre(p)), a + cara + 9, y + (clasico ? 3.4F : 6.2F), 0.8F, 0.45F, (int) (w - cara - tw - 20), 0xFFFFFFFF, false, false);
+            if (clasico) {
+                D.fit(g, font(), tr("left_money", Tiendas.num(p, "money", 0)), a + cara + 9, y + 10.6F, 0.52F, 0.4F, (int) (w - cara - tw - 20), 0xFFD5B9CF, false, false);
+            }
+            List<JsonObject> cs = new ArrayList<>();
+            Tiendas.arr(p, "cards").forEach(q -> cs.add(q.getAsJsonObject()));
+            if (!clasico) {
+                cs.sort(java.util.Comparator.comparingInt(q -> Tiendas.num(q, "used", 9)));          // en el orden en que se jugaron
+            }
+            float cw = Math.min((w - 10) / 5F - 3, (h - cara - 13) / 1.38F), paso = (w - 10) / 5F, by = y + cara + 6 + (h - cara - 12 - Draft.alto(cw)) / 2F;
+            for (int i = 0; i < cs.size(); i++) {
+                JsonObject c = cs.get(i);
+                float bx = a + 5 + i * paso + (paso - cw) / 2;
+                int v = Tiendas.num(c, "p", 0), u = Tiendas.num(c, "used", -1);
+                Draft.carta(g, Tiendas.str(m, "theme"), c, bx, by, cw, !clasico && u >= 0 && u < 8 && v == mejor[u] ? ORO : 0xFFFFFFFF);
+                if (i < van) {
+                    float s = clasico ? 1 + 0.5F * Math.max(0, 1 - (now - finAt - (i + 1) * 800) / 200F) : 1;
+                    valor(g, v, bx + cw / 2, by + Draft.alto(cw), Math.min(1, cw / 32F) * s, 1);
+                    ver(c, bx, by, cw);
+                }
+            }
+        }
+        // en el Duelo, con el ratón sobre una carta se recuerda en qué pregunta se jugó
+        String abajo = "";
+        if (lupa != null && !clasico) {
+            JsonArray qs = Tiendas.arr(m, "questions");
+            int u = Tiendas.num(lupa, "used", -1);
+            abajo = u >= 0 && u < qs.size() ? Component.translatable(qs.get(u).getAsString()).getString() : "";
+        }
+        if (!abajo.isEmpty()) {
+            centro(g, neg(abajo), cx, y1 - 15, 0xFFFFE6A6, 0.95F, x1 - x0 - 30);
+        } else if (ya) {
             boton(g, x0 + 8, y1 - 20, x0 + 66, y1 - 6, Component.translatable("celular.doodle.leave").getString(), 0xFF6A5A76, mx, my, this::salir);
             if (Tiendas.bool(m, "host", false)) {
                 boton(g, cx - 44, y1 - 20, cx + 44, y1 - 5, Component.translatable("celular.doodle.again").getString(), ROSA, mx, my, () -> Draft.send(DraftNet.Pide.START));

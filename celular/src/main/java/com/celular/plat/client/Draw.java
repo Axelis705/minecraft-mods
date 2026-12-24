@@ -50,8 +50,8 @@ public final class Draw {
     //$$ }
     //$$
     //$$ /** Las letras de las canciones ({@link LetraTipo}); {@code encima}: nada del mundo las tapa. */
-    //$$ public VB texto(ResourceLocation tex, boolean encima) {
-    //$$     return rec(LetraTipo.get(tex, encima));
+    //$$ public VB texto(ResourceLocation tex, boolean encima, boolean neon) {
+    //$$     return rec(LetraTipo.get(tex, encima, neon));
     //$$ }
     //$$
     //$$ /** Pedazos sólidos con la imagen de un bloque y la luz del mundo, de los dos lados. */
@@ -82,8 +82,8 @@ public final class Draw {
     }
 
     /** Las letras de las canciones ({@link LetraTipo}); {@code encima}: nada del mundo las tapa. */
-    public VB texto(ResourceLocation tex, boolean encima) {
-        return new VB(buf.getBuffer(LetraTipo.get(tex, encima)));
+    public VB texto(ResourceLocation tex, boolean encima, boolean neon) {
+        return new VB(buf.getBuffer(LetraTipo.get(tex, encima, neon)));
     }
 
     /** Pedazos sólidos con la imagen de un bloque y la luz del mundo, de los dos lados. */
