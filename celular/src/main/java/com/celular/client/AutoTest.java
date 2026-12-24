@@ -726,6 +726,8 @@ public final class AutoTest {
             cmd("gamerule doImmediateRespawn true");
             cmd("kill @a");
         });
+        // en las versiones nuevas la regla se llama distinto: por si acaso, se toca "Reaparecer"
+        add("reaparecer", 1200, () -> { if (mc.player.isDeadOrDying()) { mc.player.respawn(); ClientHooks.open(null); } });
         add("sigue en el bolsillo", 1500, () -> {
             check(com.celular.Bolsillo.celular(com.celular.Bolsillo.mio), "bolsillo_despues_de_morir");
             onServer(sp -> log("bolsillo en el servidor=" + com.celular.Bolsillo.texto(com.celular.Bolsillo.de(sp))));
