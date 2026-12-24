@@ -583,7 +583,7 @@ final class LetrasMundo {
             double yaw = Math.toDegrees(Math.atan2(-(cam.x - ancla.x), cam.z - ancla.z)) + 180;
             a.tam = 0.34;
             a.radio = f.fijo != null ? 1.7 : 1.9;
-            double alto = f.fijo != null ? 0.95 : (f.entity != null ? f.entity.getBbHeight() + 0.55 : 2.3);
+            double alto = f.fijo != null ? 0.95 : (f.entity == null ? 2.3 : f.entity.getBbHeight() + (f.mia ? 0.6 : 1.35));
             Suave s = seguir(f.clave + ":corona", ancla.add(0, alto, 0), yaw, 0, 1, 0.09, 0.4);
             a.centro = s.p;
             a.yaw = s.yaw;
