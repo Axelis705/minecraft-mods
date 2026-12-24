@@ -261,6 +261,11 @@ public final class Sombreado {
         // con sombras de verdad sobra la manchita redonda que Minecraft pone debajo de las criaturas
         mc.getEntityRenderDispatcher().setRenderShadow(!(conMapa && fuerzaSol > 0.35F && ShadersCore.calidad() > 0 && !sinCriaturas));
         mc.getMainRenderTarget().bindWrite(true);
+        // en la transparencia se escribe cuánto brilla cada cosa (1 = nada) y Minecraft la deja en 0: sin esto resplandecen las nubes
+        RenderSystem.colorMask(false, false, false, true);
+        RenderSystem.clearColor(0, 0, 0, 1);
+        RenderSystem.clear(16384, Minecraft.ON_OSX);
+        RenderSystem.colorMask(true, true, true, true);
     }
 
     /** De qué color y qué tan fuerte es la luz del sol (o de la luna) a esta hora, con este clima. */
@@ -822,18 +827,19 @@ public final class Sombreado {
         esteCuadro = false;
         try {
             prepararPantalla();
-                int q = ShadersCore.calidad();
+            int q = ShadersCore.calidad();
             RenderTarget p = Minecraft.getInstance().getMainRenderTarget();
             TextureTarget t = lienzo("junto", 1), b = lienzo("c1", 4);
             PostPass f = paso("ax_final", "final", p, t, "Brillo", b);
             u(f, "BrilloFuerza").set(Tono.RESPLANDOR[q] * (0.85F + Tono.DE_NOCHE[q] * (1 - deDia)));
             // donde no hay sol (Nether, End) todo es más oscuro: se abre un poco el ojo
-            u(f, "Exposicion").set(Tono.EXPOSICION * (Minecraft.getInstance().level.dimensionType().hasSkyLight() ? 1F : 1.18F));
+            boolean cielo = Minecraft.getInstance().level.dimensionType().hasSkyLight();
+            u(f, "Exposicion").set(Tono.EXPOSICION * (cielo ? 1F : Tono.SIN_CIELO));
             u(f, "Saturacion").set(Tono.SATURACION[q]);
-            u(f, "Contraste").set(Tono.CONTRASTE[q]);
+            u(f, "Contraste").set(cielo ? Tono.CONTRASTE[q] : 1F);
             u(f, "Sombras").set(Tono.SOMBRAS[0], Tono.SOMBRAS[1], Tono.SOMBRAS[2]);
             u(f, "Luces").set(Tono.LUCES[0], Tono.LUCES[1], Tono.LUCES[2]);
-            u(f, "Vineta").set(Tono.VINETA[q]);
+            u(f, "Vineta").set(Tono.VINETA[q] * (cielo ? 1F : 0.5F));
             u(f, "Tiempo").set((System.nanoTime() - INICIO) / 1e9F % 100);
             f.process(0);
             pasar(t, p, 16384);

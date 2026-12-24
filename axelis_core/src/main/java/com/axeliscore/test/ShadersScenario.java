@@ -99,6 +99,8 @@ final class ShadersScenario {
             t.cmd("setblock 30 -60 12 minecraft:torch");
             t.lookFrom(2.5, -58, -3.5, 1, -58.5, 20);
         });
+        // con nubes, como las tiene cualquiera (la prueba las trae apagadas)
+        t.add("nubes", 200, () -> net.minecraft.client.Minecraft.getInstance().options.cloudStatus().set(net.minecraft.client.CloudStatus.FANCY));
         t.photo("0_sin_shaders", 2500, () -> {
         });
         medir(t, "sin shaders");
@@ -126,6 +128,7 @@ final class ShadersScenario {
         }
         porCalidad(t, "1_dia", 100, () -> {
         });
+        porCalidad(t, "1_nubes", 1200, () -> t.lookFrom(2.5, -58, -3.5, 4, -48, 20));
         porCalidad(t, "2_casa", 1200, () -> t.lookFrom(13.5, -58.5, 5.5, 13.2, -57.5, 16));
         porCalidad(t, "2_criaturas", 1500, () -> {
             t.cmd("summon minecraft:horse 6 -60 8 {NoAI:1b,Tame:1b,Rotation:[120f,0f],ArmorItem:{id:\"minecraft:diamond_horse_armor\",Count:1b}}");

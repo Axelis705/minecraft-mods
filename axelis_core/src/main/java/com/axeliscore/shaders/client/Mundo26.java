@@ -424,8 +424,8 @@ package com.axeliscore.shaders.client;
 //$$             b.putVec4(niebla.x, niebla.y, niebla.z, k * Tono.NEBLINA * (cielo ? 0.55F : 0.25F));
 //$$             b.putVec4(enFluido ? 0F : ultra ? 0.75F : 0.65F, Math.max(64F, mc.gameRenderer.gameRenderState().optionsRenderState.renderDistance * 16F),
 //$$                     k * deDia * (1 - lluvia), ultra ? 1.35F : 1F);
-//$$             b.putVec4(cam.fogType == FogType.WATER ? 1 : 0, 1, 0.72F + 0.20F * deDia, Tono.EXPOSICION * (cielo ? 1F : 1.18F));
-//$$             b.putVec4(Tono.RESPLANDOR[q] * (0.85F + Tono.DE_NOCHE[q] * (1 - deDia)), Tono.SATURACION[q], Tono.CONTRASTE[q], Tono.VINETA[q]);
+//$$             b.putVec4(cam.fogType == FogType.WATER ? 1 : 0, 1, 0.72F + 0.20F * deDia, Tono.EXPOSICION * (cielo ? 1F : Tono.SIN_CIELO));
+//$$             b.putVec4(Tono.RESPLANDOR[q] * (0.85F + Tono.DE_NOCHE[q] * (1 - deDia)), Tono.SATURACION[q], cielo ? Tono.CONTRASTE[q] : 1, Tono.VINETA[q] * (cielo ? 1 : 0.5F));
 //$$             b.putVec4(Tono.SOMBRAS[0], Tono.SOMBRAS[1], Tono.SOMBRAS[2], 0);
 //$$             b.putVec4(Tono.LUCES[0], Tono.LUCES[1], Tono.LUCES[2], 0);
 //$$         }
@@ -515,6 +515,21 @@ package com.axeliscore.shaders.client;
 //$$         r.close();
 //$$     }
 //$$
+//$$     /**
+//$$      * (Core) Ya está el cielo y va a empezar el terreno. En la transparencia de la pantalla se escribe cuánto brilla cada cosa (1 = nada) y
+//$$      * Minecraft la deja en 0: se llena de unos, para que las nubes no resplandezcan.
+//$$      */
+//$$     public static void despuesDelCielo() {
+//$$         if (!esteCuadro) {
+//$$             return;
+//$$         }
+//$$         try {
+//$$             paso("opaco", "", "", Minecraft.getInstance().gameRenderer.mainRenderTarget());
+//$$         } catch (Throwable e) {
+//$$             fallo("preparar la pantalla", e);
+//$$         }
+//$$     }
+//$$
 //$$     // ---------------------------------------------------------------- el agua
 //$$
 //$$     /** (Core) Va a empezar lo transparente. true = ya se dibujó aquí, en un paso nuevo que puede ver una copia de lo que hay detrás. */
@@ -560,7 +575,7 @@ package com.axeliscore.shaders.client;
 //$$         RenderPipeline p = PASOS.computeIfAbsent(programa + marca + valor, k -> {
 //$$             RenderPipeline.Builder b = RenderPipeline.builder().withLocation(Ids.core("pipeline/pantalla/" + programa + PASOS.size()))
 //$$                     .withVertexShader("core/screenquad").withFragmentShader(Ids.core("m26/p_" + programa)).withBindGroupLayout(DE_PANTALLA)
-//$$                     .withPrimitiveTopology(PrimitiveTopology.TRIANGLES).withColorTargetState(new ColorTargetState(Optional.empty(), GpuFormat.RGBA8_UNORM, 15));
+//$$                     .withPrimitiveTopology(PrimitiveTopology.TRIANGLES).withColorTargetState(new ColorTargetState(Optional.empty(), GpuFormat.RGBA8_UNORM, programa.equals("opaco") ? 8 : 15));
 //$$             if (marca.equals("MEZCLA")) {
 //$$                 b.withShaderDefine(marca, Float.parseFloat(valor));
 //$$             } else if (!marca.isEmpty()) {

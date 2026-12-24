@@ -25,6 +25,11 @@ package com.axeliscore.mixin;
 //$$         Mundo26.empezar(c, t);
 //$$     }
 //$$
+//$$     @Inject(method = "prepareTranslucents", at = @At("RETURN"), remap = false, require = 0)
+//$$     private void axelis$cielo(CallbackInfo r) {
+//$$         Mundo26.despuesDelCielo();
+//$$     }
+//$$
 //$$     @Inject(method = "executeClassicTransparency", at = @At("HEAD"), cancellable = true, remap = false, require = 0)
 //$$     private void axelis$agua(ChunkSectionsToRender t, FeatureRenderDispatcher.PreparedFrame c, RenderPass p, CallbackInfo r) {
 //$$         if (Mundo26.antesDelAgua(p, n -> this.executeClassicTransparency(t, c, n))) {
