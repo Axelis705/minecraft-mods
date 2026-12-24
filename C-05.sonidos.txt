@@ -1,0 +1,9 @@
+26	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	576.50	88.62	-223.50	-90.0	16.0	master
+33	minecraft:sounds/mob/bee/loop3.ogg	0.000	1.000	635.50	100.20	-285.60	false	LINEAR	580.50	88.62	-223.50	90.0	6.0	neutral
+67	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	580.50	88.62	-223.50	90.0	16.0	master
+92	minecraft:sounds/mob/fox/sleep5.ogg	0.800	1.087	586.00	83.00	-223.25	false	LINEAR	580.50	88.62	-223.50	90.0	16.0	neutral
+101	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	580.50	88.62	-223.50	90.0	16.0	master
+135	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	580.50	88.62	-223.50	90.0	16.0	master
+136	minecraft:sounds/mob/cow/say4.ogg	0.400	0.973	576.63	88.00	-229.50	false	LINEAR	580.50	88.62	-223.50	90.0	16.0	neutral
+170	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	580.50	88.62	-223.50	90.0	16.0	master
+203	celular:sounds/shutter.ogg	0.800	1.000	0.00	0.00	0.00	true	NONE	580.50	88.62	-223.50	90.0	16.0	master
