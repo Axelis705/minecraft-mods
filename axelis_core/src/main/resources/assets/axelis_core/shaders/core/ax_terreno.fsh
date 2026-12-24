@@ -49,7 +49,7 @@ void main() {
         vec3 mira = normalize(rel);
         if (blando > 0.9) {
             // hojas y plantas a contraluz: el sol las atraviesa
-            color += base * SolColor * pow(max(dot(mira, SolDir), 0.0), 3.0) * sol * 0.75;
+            color += base * SolColor * vec3(1.0, 1.05, 0.55) * pow(max(dot(mira, SolDir), 0.0), 2.5) * sol * 1.5;
         } else if (Lluvia > 0.01 && n.y > 0.9 && luz.y > 0.9) {
             // con la lluvia el piso se moja, y en algunos lados se hacen charcos que reflejan el cielo
             vec2 p = rel.xz + Camara.xz;

@@ -20,6 +20,9 @@ float encoge(vec2 p) {
     return length(p) * 0.88 + 0.12;
 }
 
+/* (Ultra) A cuántos bloques está lo que tapa el sol: 0 = nada. */
+float tapaA = 0.0;
+
 /* 1 = le da el sol, 0 = está en la sombra. */
 float solVisible(vec3 rel, vec3 n, float cielo) {
     // donde casi no llega el cielo (cuevas, casas) no puede dar el sol aunque el mapa no lo sepa
@@ -59,7 +62,8 @@ float solVisible(vec3 rel, vec3 n, float cielo) {
         if (n < 0.5) {
             return abierto;
         }
-        float ancho = clamp((q.z - tapa / n) * 320.0 * 0.055, 0.03, 0.9) * bloque;
+        tapaA = (q.z - tapa / n) * 320.0;
+        float ancho = clamp(tapaA * 0.055, 0.03, 0.9) * bloque;
         ancho = max(ancho, Pixel * 0.9);
         for (int i = 0; i < 16; i++) {
             float a = float(i) * 2.3999632 + giro;
@@ -90,6 +94,10 @@ vec3 iluminar(vec3 rel, vec3 n, vec2 luz, float blando, out float sol) {
     float cara = max(dot(n, SolDir), 0.0);
     cara = mix(pow(cara, 0.7), 0.75, blando);
     sol = SombraFuerza <= 0.0 || cara <= 0.0 ? 0.0 : solVisible(rel, n, luz.y) * SombraFuerza;
+    if (Modo > 1.5 && blando > 0.9 && SombraFuerza > 0.0 && luz.y > 0.5) {
+        // el sol atraviesa las hojas: lo que está poco tapado también se enciende
+        sol = max(sol, exp(-tapaA * 0.55) * 0.75 * SombraFuerza);
+    }
     vec3 delCielo = cielo * (AmbColor + SolColor * cara * sol);
     // cerca de una antorcha la luz es cálida; lejos se queda como está
     vec3 deBloques = bloque * mix(vec3(1.0), BloqueColor, smoothstep(0.15, 0.75, luz.x));

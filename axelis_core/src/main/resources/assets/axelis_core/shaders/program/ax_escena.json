@@ -170,6 +170,14 @@
    ]
   },
   {
+   "name": "CieloHondo",
+   "type": "float",
+   "count": 1,
+   "values": [
+    1.0
+   ]
+  },
+  {
    "name": "BajoAgua",
    "type": "float",
    "count": 1,

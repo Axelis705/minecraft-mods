@@ -283,13 +283,13 @@ public final class Sombreado {
         float bajo = dia ? 1 - suave(0.05F, 0.5F, altura) : 0;
         for (int i = 0; i < 3; i++) {
             float naranja = i == 0 ? 0.92F : i == 1 ? 0.50F : 0.22F;
-            float luna = i == 0 ? 0.44F : i == 1 ? 0.55F : 0.80F;
+            float luna = Tono.LUNA[i];
             float s = dia ? Tono.SOL[i] + (naranja - Tono.SOL[i]) * bajo * 0.85F : luna;
             colorSol[i] = s;
             // sin sol (lluvia, o a la hora en que cambia) el cielo alumbra solo, como en el juego normal
             float pleno = Tono.CIELO[i] / Math.max(Tono.CIELO[0], Math.max(Tono.CIELO[1], Tono.CIELO[2])) * 0.94F;
             // con el sol bajo hay menos diferencia entre la luz y la sombra
-            float sombra = dia ? Tono.CIELO[i] * (1 + 0.30F * bajo) : 0.72F + (i == 2 ? 0.10F : 0);
+            float sombra = dia ? Tono.CIELO[i] * (1 + 0.30F * bajo) : 0.86F + (i == 2 ? 0.16F : 0);
             colorCielo[i] = conSol ? pleno + (sombra - pleno) * fuerzaSol : 1;
             brilloSol[i] = (dia ? Math.min(1.2F, s * 1.25F) : luna * 0.25F) * fuerzaSol;
         }
@@ -760,7 +760,7 @@ public final class Sombreado {
             // todo junto
             t = lienzo("junto", 1);
             PostPass j = paso("ax_escena", volumen ? "escenaV" : "escena", p, t, "Fondo", p, "Oclusion", o1, "Rayos", r, "Volumen", v1);
-            u(j, "VolumenFuerza").set(volumen ? 0.62F * fuerzaSol : 0F);
+            u(j, "VolumenFuerza").set(volumen ? 0.85F * fuerzaSol : 0F);
             u(j, "InvMat").set(inversa);
             u(j, "SolDir").set(sol.x, sol.y, sol.z * 0.2F);
             float k = enFluido ? 0 : 1;
@@ -769,6 +769,7 @@ public final class Sombreado {
             u(j, "Neblina").set(k * Tono.NEBLINA * (mc.level.dimensionType().hasSkyLight() ? 0.55F : 0.25F));
             u(j, "RayosFuerza").set(Tono.RAYOS * (volumen ? 0.38F : 0.55F));
             u(j, "OclusionFuerza").set(enFluido ? 0F : ultra ? 0.75F : 0.65F);
+            u(j, "CieloHondo").set(ultra ? 1.35F : 1F);
             u(j, "DeDia").set(k * deDia * (1 - mc.level.getRainLevel(1)));
             u(j, "BajoAgua").set(mc.gameRenderer.getMainCamera().getFluidInCamera() == net.minecraft.world.level.material.FogType.WATER ? 1F : 0F);
             u(j, "Lejos").set(Math.max(64F, mc.options.getEffectiveRenderDistance() * 16F));
@@ -821,17 +822,18 @@ public final class Sombreado {
         esteCuadro = false;
         try {
             prepararPantalla();
-                RenderTarget p = Minecraft.getInstance().getMainRenderTarget();
+                int q = ShadersCore.calidad();
+            RenderTarget p = Minecraft.getInstance().getMainRenderTarget();
             TextureTarget t = lienzo("junto", 1), b = lienzo("c1", 4);
             PostPass f = paso("ax_final", "final", p, t, "Brillo", b);
-            u(f, "BrilloFuerza").set(Tono.RESPLANDOR * (2.3F - 1.45F * deDia));
+            u(f, "BrilloFuerza").set(Tono.RESPLANDOR[q] * (0.85F + Tono.DE_NOCHE[q] * (1 - deDia)));
             // donde no hay sol (Nether, End) todo es más oscuro: se abre un poco el ojo
             u(f, "Exposicion").set(Tono.EXPOSICION * (Minecraft.getInstance().level.dimensionType().hasSkyLight() ? 1F : 1.18F));
-            u(f, "Saturacion").set(Tono.SATURACION);
-            u(f, "Contraste").set(Tono.CONTRASTE);
+            u(f, "Saturacion").set(Tono.SATURACION[q]);
+            u(f, "Contraste").set(Tono.CONTRASTE[q]);
             u(f, "Sombras").set(Tono.SOMBRAS[0], Tono.SOMBRAS[1], Tono.SOMBRAS[2]);
             u(f, "Luces").set(Tono.LUCES[0], Tono.LUCES[1], Tono.LUCES[2]);
-            u(f, "Vineta").set(Tono.VINETA);
+            u(f, "Vineta").set(Tono.VINETA[q]);
             u(f, "Tiempo").set((System.nanoTime() - INICIO) / 1e9F % 100);
             f.process(0);
             pasar(t, p, 16384);

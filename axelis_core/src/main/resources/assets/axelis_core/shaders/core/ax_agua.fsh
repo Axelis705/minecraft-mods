@@ -111,7 +111,7 @@ void main() {
     vec3 abajo = desdePantalla(torcido, zf);
     float grueso = length(abajo - rel);
     if (Modo > 1.5 && EnAgua < 0.5 && zf < 1.0) {
-        atras += atras * SolColor * destellos((abajo + Camara).xz * 0.9, Tiempo) * sol * exp(-grueso * 0.16) * smoothstep(0.05, 0.6, grueso) * 1.5;
+        atras += atras * SolColor * destellos((abajo + Camara).xz * 0.9 + (abajo.y + Camara.y) * vec2(0.63, 0.41), Tiempo) * sol * exp(-grueso * 0.16) * smoothstep(0.05, 0.6, grueso) * 1.5;
     }
     vec3 tono = tinte.rgb * AguaTinte;
     if (EnAgua > 0.5) {

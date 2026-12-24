@@ -37,8 +37,9 @@ void main() {
         suma += s * largo;
     }
     float haciaSol = max(dot(mira, SolDir), 0.0);
-    float fase = 0.16 + 0.84 * pow(haciaSol, 4.0);
-    // cuánto aire iluminado hay en el camino
-    float luz = (1.0 - exp(-suma * 0.026)) * fase;
+    // se nota mirando hacia el sol; de espaldas casi nada (si no, todo se ve lavado)
+    float fase = 0.03 + 0.55 * pow(haciaSol, 3.0) + 0.42 * pow(haciaSol, 14.0);
+    // cuánto aire iluminado hay en el camino; contra el cielo abierto cuenta menos: ahí no hay sombras con qué comparar
+    float luz = (1.0 - exp(-suma * 0.026)) * fase * (texture(Fondo, uv).r >= 1.0 ? 0.35 : 1.0);
     fragColor = vec4(clamp(luz, 0.0, 1.0), clamp(lejos / 100.0, 0.0, 1.0), 0.0, 1.0);
 }
