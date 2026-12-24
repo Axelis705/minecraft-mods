@@ -1,0 +1,9 @@
+62	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	-483.50	64.62	588.50	0.0	16.0	master
+97	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	-483.50	64.62	588.50	0.0	16.0	master
+200	minecraft:sounds/step/grass2.ogg	0.150	1.000	-496.88	63.00	593.88	false	LINEAR	-483.50	64.62	588.50	0.0	16.0	neutral
+212	minecraft:sounds/step/grass4.ogg	0.150	1.000	-495.75	63.00	592.75	false	LINEAR	-483.50	64.62	588.50	0.0	16.0	neutral
+213	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	-483.50	64.62	588.50	0.0	16.0	master
+225	minecraft:sounds/step/grass4.ogg	0.150	1.000	-494.13	63.00	592.88	false	LINEAR	-483.50	64.62	588.50	0.0	16.0	neutral
+231	minecraft:sounds/liquid/splash.ogg	0.032	1.003	-493.63	62.75	593.38	false	LINEAR	-483.50	64.62	588.50	0.0	16.0	neutral
+261	minecraft:sounds/mob/villager/idle3.ogg	1.000	1.540	-492.88	62.75	593.50	false	LINEAR	-483.50	64.62	588.50	0.0	16.0	neutral
+302	minecraft:sounds/liquid/swim1.ogg	0.007	1.025	-492.75	62.50	593.50	false	LINEAR	-483.50	64.62	588.50	0.0	16.0	neutral
