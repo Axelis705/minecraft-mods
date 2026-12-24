@@ -45,7 +45,8 @@ public final class Tapadas {
     private static final class Dato {
         boolean tapado;
         long proxima, vista;
-        double x, y, z;
+        /** Desde dónde se miró la última vez, y dónde estaba. */
+        double x, y, z, ex, ey, ez;
         int punto;
     }
 
@@ -107,7 +108,7 @@ public final class Tapadas {
                 d = new Dato();
                 CRIATURAS.put(e.getId(), d);
             }
-            if (toca(d, x, y, z)) {
+            if (toca(d, x, y, z, e.getX(), e.getY(), e.getZ())) {
                 AABB c = e.getBoundingBox();
                 double margen = 0.25 + 0.25 * Math.max(c.maxX - c.minX, c.maxY - c.minY);
                 mirar(d, x, y, z, c.minX - margen, c.minY - 0.15, c.minZ - margen, c.maxX + margen, c.maxY + margen, c.maxZ + margen);
@@ -138,7 +139,7 @@ public final class Tapadas {
                 d = new Dato();
                 BLOQUES.put(p.asLong(), d);
             }
-            if (toca(d, o.x, o.y, o.z)) {
+            if (toca(d, o.x, o.y, o.z, 0, 0, 0)) {
                 if (mundo.getBlockEntity(p) != b) {
                     d.tapado = false;       // uno de mentira (una vista previa, una construcción que se mueve): no es el del mundo
                 } else {
@@ -167,7 +168,7 @@ public final class Tapadas {
     }
 
     /** ¿Toca volver a mirar? Lo escondido se revisa seguido (para que aparezca a tiempo) y lo visible con calma. */
-    private static boolean toca(Dato d, double x, double y, double z) {
+    private static boolean toca(Dato d, double x, double y, double z, double ex, double ey, double ez) {
         long t = System.nanoTime();
         double dx = d.x - x, dy = d.y - y, dz = d.z - z;
         boolean lejos = dx * dx + dy * dy + dz * dz > 0.36;
@@ -176,12 +177,19 @@ public final class Tapadas {
         if (!lejos && !vieja && t < d.proxima) {
             return false;
         }
+        double mx = d.ex - ex, my = d.ey - ey, mz = d.ez - ez;
+        if (!vieja && t < d.proxima + 200 * MS && dx * dx + dy * dy + dz * dz < 1e-4 && mx * mx + my * my + mz * mz < 1e-4) {
+            return false;                   // ni la cámara ni la criatura se han movido: solo pudo cambiar algún bloque, y eso puede esperar
+        }
         if (gastado > TOPE) {
             if (lejos || vieja) {
                 d.tapado = false;           // lo que se sabía ya no vale y no hay tiempo de mirar: se dibuja
             }
             return false;
         }
+        d.ex = ex;
+        d.ey = ey;
+        d.ez = ez;
         return true;
     }
 
@@ -199,7 +207,7 @@ public final class Tapadas {
                     && !(e instanceof net.minecraft.world.entity.projectile.FishingHook)
                     && !(e instanceof net.minecraft.world.entity.LightningBolt)
                     && !(e instanceof net.minecraft.world.entity.Display)
-                    && !e.getType().is(NUNCA);
+                    && !e.getType().builtInRegistryHolder().is(NUNCA);
             ESCONDIBLE.put(e.getType(), tipo);
         }
         if (!tipo || e.isCurrentlyGlowing() || mc.shouldEntityAppearGlowing(e) || e.hasCustomName() && e.isCustomNameVisible()) {

@@ -341,7 +341,7 @@
   "axelis_core.ajustes.rend.memoria": "Use less memory",
   "axelis_core.ajustes.rend.memoria.ayuda": "Blocks and their models share the data they have repeated. The change applies the next time you open the game.",
   "axelis_core.ajustes.rend.hojas": "Lighter leaves",
-  "axelis_core.ajustes.rend.hojas.ayuda": "Leaf faces that touch other leaves are not drawn. Helps a lot in forests, but trees look a bit hollower.",
+  "axelis_core.ajustes.rend.hojas.ayuda": "Leaf faces deep inside a tree are not drawn. Helps a lot in forests, and trees look almost the same.",
   "axelis_core.ajustes.rend.otro": "%s (already done by %s)",
   "axelis_core.ajustes.rend.ahora": "Now: %s frames per second · not drawn: %s creatures and %s blocks",
   "axelis_core.ajustes.rend.consejo": "For even more, install Embeddium too: they get along well."

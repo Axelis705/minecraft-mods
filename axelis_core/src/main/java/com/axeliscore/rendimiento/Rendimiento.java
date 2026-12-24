@@ -15,7 +15,7 @@ import java.util.Map;
  * <li><b>orbes</b>: los orbes de experiencia que caen juntos se unen en uno (vale lo mismo).</li>
  * <li><b>fondo</b>: con el juego en segundo plano, baja sus cuadros por segundo para no gastar la computadora.</li>
  * <li><b>memoria</b>: guarda una sola vez datos de los bloques y sus modelos que el juego repite miles de veces.</li>
- * <li><b>hojas</b>: no se dibujan las caras de las hojas que tocan otras hojas (los árboles se ven un poco más huecos).</li>
+ * <li><b>hojas</b>: no se dibujan las caras de las hojas que quedan muy adentro del árbol (las que se ven por los agujeros sí: el árbol se ve igual de tupido).</li>
  * </ul>
  * Si está instalado un mod que ya hace una de estas cosas (EntityCulling, Clumps, FerriteCore, Dynamic FPS, CullLeaves...), esa parte del
  * Core se hace a un lado sola.
@@ -36,7 +36,7 @@ public final class Rendimiento {
         //#if MC < 1.21.2
         TODAS.put(FONDO, new Mejora(true, "Bajar los cuadros por segundo con el juego en segundo plano", "dynamic_fps", "dynamicfps"));
         TODAS.put(MEMORIA, new Mejora(true, "Usar menos memoria para los bloques y sus modelos (al volver a abrir el juego)", "ferritecore"));
-        TODAS.put(HOJAS, new Mejora(false, "No dibujar las caras de las hojas que tocan otras hojas", "cullleaves", "moreculling", "cull_less_leaves"));
+        TODAS.put(HOJAS, new Mejora(true, "No dibujar las caras de las hojas que quedan muy adentro del árbol", "cullleaves", "moreculling", "cull_less_leaves"));
         //#endif
     }
 
@@ -58,9 +58,15 @@ public final class Rendimiento {
         Mejora m = TODAS.get(clave);
         if (m != null) {
             for (String o : m.otros) {
+                //#if MC >= 26.1
+                //$$ if (ModList.isLoaded(o)) {
+                //$$     return o;
+                //$$ }
+                //#else
                 if (ModList.get() != null && ModList.get().isLoaded(o)) {
                     return ModList.get().getModContainerById(o).map(c -> c.getModInfo().getDisplayName()).orElse(o);
                 }
+                //#endif
             }
         }
         return null;

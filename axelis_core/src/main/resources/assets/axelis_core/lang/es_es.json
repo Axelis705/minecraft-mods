@@ -341,7 +341,7 @@
   "axelis_core.ajustes.rend.memoria": "Usar menos memoria",
   "axelis_core.ajustes.rend.memoria.ayuda": "Los bloques y sus modelos comparten los datos que tienen repetidos. El cambio se nota al volver a abrir el juego.",
   "axelis_core.ajustes.rend.hojas": "Hojas más ligeras",
-  "axelis_core.ajustes.rend.hojas.ayuda": "No se dibujan las caras de las hojas que tocan otras hojas. Ayuda mucho en los bosques, pero los árboles se ven un poco más huecos.",
+  "axelis_core.ajustes.rend.hojas.ayuda": "No se dibujan las caras de las hojas que quedan muy adentro del árbol. Ayuda mucho en los bosques y los árboles se ven casi iguales.",
   "axelis_core.ajustes.rend.otro": "%s (ya lo hace %s)",
   "axelis_core.ajustes.rend.ahora": "Ahora: %s cuadros por segundo · sin dibujar: %s criaturas y %s bloques",
   "axelis_core.ajustes.rend.consejo": "Para subirlos todavía más, instala también Embeddium: se llevan bien."

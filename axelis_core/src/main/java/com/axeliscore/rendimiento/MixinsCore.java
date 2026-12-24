@@ -18,7 +18,7 @@ public final class MixinsCore implements IMixinConfigPlugin {
         if (mixin.endsWith(".CriaturasMixin") || mixin.endsWith(".BloquesMixin")) {
             return !hay("entityculling");
         }
-        if (mixin.endsWith(".HojasMixin")) {
+        if (mixin.endsWith(".HojasMixin") || mixin.endsWith(".HojasEmbeddiumMixin")) {
             //#if MC >= 1.21.2
             //$$ return false;
             //#else
@@ -29,7 +29,11 @@ public final class MixinsCore implements IMixinConfigPlugin {
     }
 
     private static boolean hay(String modid) {
+        //#if MC >= 26.1
+        //$$ return LoadingModList.getModFileById(modid) != null;
+        //#else
         return LoadingModList.get() != null && LoadingModList.get().getModFileById(modid) != null;
+        //#endif
     }
 
     @Override

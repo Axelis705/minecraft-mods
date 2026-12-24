@@ -7,8 +7,6 @@ import net.minecraft.client.Minecraft;
 public final class RendimientoCliente {
     /** Cuadros por segundo con el juego en segundo plano. */
     private static final int EN_FONDO = 30;
-    /** Las hojas que tocan hojas no se dibujan (lo lee {@code HojasMixin} al armar cada pedazo del mundo). */
-    public static volatile boolean hojas;
     /** (Pruebas) Cuadros dibujados desde que se abrió el juego. */
     public static long cuadros;
     private static boolean bajado;
@@ -18,7 +16,7 @@ public final class RendimientoCliente {
 
     /** (Core) Al arrancar el cliente. */
     public static void init() {
-        hojas = Rendimiento.activa(Rendimiento.HOJAS);
+        Hojas.ligeras = Rendimiento.activa(Rendimiento.HOJAS);
     }
 
     /** (Core) Al empezar cada cuadro, cuando se coloca la cámara. */
@@ -46,13 +44,15 @@ public final class RendimientoCliente {
     /** El jugador cambió un interruptor en los ajustes. */
     public static void cambio(String clave, boolean v) {
         Rendimiento.poner(clave, v);
-        if (Rendimiento.HOJAS.equals(clave) && hojas != Rendimiento.activa(clave)) {
-            hojas = Rendimiento.activa(clave);
+        //#if MC < 1.21.2
+        if (Rendimiento.HOJAS.equals(clave) && Hojas.ligeras != Rendimiento.activa(clave)) {
+            Hojas.ligeras = Rendimiento.activa(clave);
             Minecraft mc = Minecraft.getInstance();
             if (mc.level != null) {
                 mc.levelRenderer.allChanged();
             }
         }
+        //#endif
     }
 
     public static int fps() {

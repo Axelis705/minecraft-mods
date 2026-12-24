@@ -1,21 +1,20 @@
 package com.axeliscore.mixin;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.LeavesBlock;
 import org.spongepowered.asm.mixin.Mixin;
 
-/** Las hojas que tocan otras hojas no dibujan la cara que comparten (solo hasta 1.21.1: después el juego trae su propia opción). */
-@Mixin(LeavesBlock.class)
-public abstract class HojasMixin extends Block {
-    private HojasMixin(Properties p) {
-        super(p);
-    }
-
+/** Las caras de hojas que quedan muy adentro del árbol no se dibujan (solo hasta 1.21.1: después el juego trae su propia opción). */
+@Mixin(value = Block.class, remap = false)
+public abstract class HojasMixin {
     //#if MC < 1.21.2
-    @Override
-    public boolean skipRendering(net.minecraft.world.level.block.state.BlockState yo, net.minecraft.world.level.block.state.BlockState otro,
-            net.minecraft.core.Direction lado) {
-        return com.axeliscore.rendimiento.client.RendimientoCliente.hojas && otro.getBlock() instanceof LeavesBlock || super.skipRendering(yo, otro, lado);
+    @org.spongepowered.asm.mixin.injection.Inject(method = {"shouldRenderFace", "m_152444_"},
+            at = @org.spongepowered.asm.mixin.injection.At("HEAD"), cancellable = true, remap = false, require = 0)
+    private static void axelis$hojas(net.minecraft.world.level.block.state.BlockState yo, net.minecraft.world.level.BlockGetter mundo,
+            net.minecraft.core.BlockPos aqui, net.minecraft.core.Direction lado, net.minecraft.core.BlockPos otro,
+            org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> r) {
+        if (com.axeliscore.rendimiento.client.Hojas.sobra(yo, mundo, aqui, lado)) {
+            r.setReturnValue(false);
+        }
     }
     //#endif
 }
