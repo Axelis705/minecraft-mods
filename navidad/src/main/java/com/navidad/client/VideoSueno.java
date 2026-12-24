@@ -45,11 +45,11 @@ import java.util.function.Supplier;
  * Cámara lenta y suave, la acción al centro, luz cálida, sin interfaz. Cada escena con dos intentos (A y B).
  * <ul>
  *     <li>{@code navidad_sueno_pradera} (flujo "Grabar tomas" con bioma plains, piso grass_block y naturaleza si): el acantilado (E-01,
- *     E-06, E-12, E-13, E-14), la casita con lluvia (E-02), la mazmorra (E-03), Canela (E-05c) y el camino de las mascotas (E-10).</li>
- *     <li>{@code navidad_sueno_nieve} (snowy_plains, snow_block): la aldea de Santa: el pino (E-04), el Krampus (E-05a, E-07), los regalos
+ *     E-06, E-12, E-13, E-14), la casita con lluvia (E-02), Canela (E-05c) y el camino de las mascotas (E-10).</li>
+ *     <li>{@code navidad_sueno_nieve} (snowy_plains, snow_block): la aldea de Santa: descubrirla (E-03), el pino (E-04), el Krampus (E-05a, E-07), los regalos
  *     (E-08) y los amigos saltando (E-11).</li>
  * </ul>
- * Las tomas B de E-04 y E-14 se graban aparte a 120 cuadros por segundo (cámara lenta).
+ * Las tomas B de E-03, E-04 y E-14 se graban aparte a 120 cuadros por segundo (cámara lenta).
  */
 final class VideoSueno {
     private VideoSueno() {
@@ -175,7 +175,7 @@ final class VideoSueno {
                 a.discard();
             }
             sp.stopRiding();
-            sp.teleportTo(cadera.x + 0.6 * Math.sin(Math.toRadians(mirando)), cadera.y, cadera.z - 0.6 * Math.cos(Math.toRadians(mirando)), mirando, 0);
+            sp.teleportTo(sp.serverLevel(), cadera.x + 0.6 * Math.sin(Math.toRadians(mirando)), cadera.y, cadera.z - 0.6 * Math.cos(Math.toRadians(mirando)), mirando, 0);
             ArmorStand a = EntityType.ARMOR_STAND.create(l);
             if (a == null) {
                 return;
@@ -364,7 +364,6 @@ final class VideoSueno {
         }));
         t.add("roble", 1500, () -> t.cmd("place feature minecraft:oak 20 -49 -8"));
         t.add("casita", 2500, () -> Prueba.sv(sp -> casita(sp.serverLevel())));
-        t.add("mazmorra", 2500, () -> Prueba.sv(sp -> mazmorra(sp.serverLevel())));
         t.add("camino", 1500, () -> Prueba.sv(sp -> {
             ServerLevel l = sp.serverLevel();
             for (int x = -48; x <= -6; x++) {
@@ -434,48 +433,6 @@ final class VideoSueno {
         l.setBlock(new BlockPos(x1, -59, -36), Blocks.AIR.defaultBlockState(), 3);
     }
 
-    /** La mazmorra: un pasillo de piedra de 3 de ancho y 40 de largo (x 41..43, z −40..0), techado, con antorchas. */
-    static void mazmorra(ServerLevel l) {
-        for (int z = -42; z <= 2; z++) {
-            for (int x = 39; x <= 45; x++) {
-                for (int y = -61; y <= -55; y++) {
-                    boolean dentro = x >= 41 && x <= 43 && y >= -60 && y <= -57 && z >= -40 && z <= 0;
-                    BlockState b;
-                    int h = (x * 13 + y * 7 + z * 29) & 7;
-                    if (dentro) {
-                        b = Blocks.AIR.defaultBlockState();
-                    } else if (y == -61) {
-                        b = h < 2 ? Blocks.COBBLESTONE.defaultBlockState() : h < 3 ? Blocks.MOSSY_COBBLESTONE.defaultBlockState()
-                                : Blocks.STONE_BRICKS.defaultBlockState();
-                    } else {
-                        b = h == 0 ? Blocks.MOSSY_STONE_BRICKS.defaultBlockState() : h == 1 ? Blocks.CRACKED_STONE_BRICKS.defaultBlockState()
-                                : Blocks.STONE_BRICKS.defaultBlockState();
-                    }
-                    l.setBlock(new BlockPos(x, y, z), b, 2);
-                }
-            }
-        }
-        // antorchas en las paredes, alternando lados, cada 5 bloques
-        for (int z = -38; z <= -2; z += 5) {
-            boolean izq = ((z + 38) / 5) % 2 == 0;
-            BlockPos p = new BlockPos(izq ? 41 : 43, -58, z);
-            l.setBlock(p, Blocks.WALL_TORCH.defaultBlockState().setValue(net.minecraft.world.level.block.WallTorchBlock.FACING,
-                    izq ? Direction.EAST : Direction.WEST), 3);
-        }
-        // telarañas y un par de cosas en las esquinas
-        l.setBlock(new BlockPos(41, -57, -30), Blocks.COBWEB.defaultBlockState(), 2);
-        l.setBlock(new BlockPos(43, -57, -18), Blocks.COBWEB.defaultBlockState(), 2);
-        l.setBlock(new BlockPos(43, -60, -26), Blocks.BARREL.defaultBlockState(), 2);
-        l.setBlock(new BlockPos(41, -60, -12), Blocks.CHAIN.defaultBlockState(), 2);
-        // la entrada (sur) abierta
-        for (int x = 41; x <= 43; x++) {
-            for (int y = -60; y <= -57; y++) {
-                l.setBlock(new BlockPos(x, y, 1), Blocks.AIR.defaultBlockState(), 2);
-                l.setBlock(new BlockPos(x, y, 2), Blocks.AIR.defaultBlockState(), 2);
-            }
-        }
-    }
-
     private static void tomasPradera(ClientTest.Script t) {
         // P1 sentado en la orilla, viendo al oeste; la cadera justo en la orilla
         Vec3 orilla = v(0.2, ARRIBA - 0.02, 0.5);
@@ -508,22 +465,6 @@ final class VideoSueno {
                 .en(2.2F, () -> Protagonista.get().mirar(v(-37.5, -59.8, -41.0)))
                 .en(4.6F, () -> Protagonista.get().mirar(v(-40.5, -58.6, -38.5)))
                 .en(6.0F, () -> Protagonista.get().mirar(v(-37.5, -59.8, -41.0))));
-
-        // ---------------------------------------------------------- E-03 · explorando solo: P1 con antorcha, de espaldas y lento, en la mazmorra
-        ab(t, "E-03", k -> {
-            limpiar(t);
-            t.cmd("time set 18000");
-            t.cmd("weather clear");
-            sinP2();
-            sinAmigos();
-            mano(t, "minecraft:torch");
-            p1En(t, v(42.5, -60, -4.5), 180F);
-        }, 3000, (k, n) -> toma(n, 8F,
-                k == 0 ? Camarografo.detras(YO).distancia(3.2F).altura(1.75F).mira(1.4F).adelante(2F).suave(1.0F).rumboFijo()
-                        : Camarografo.detras(YO).angulo(16).distancia(3.6F).altura(1.2F).mira(1.6F).adelante(2F).suave(1.0F).rumboFijo(), true)
-                .en(0.4F, () -> Protagonista.get().ir(v(42.5, -60, -16.5), 1.5F))
-                .en(3.6F, () -> Protagonista.get().mirar(v(41.0, -58.0, -13.0)))
-                .en(5.0F, () -> Protagonista.get().mirarAdelante()));
 
         // ---------------------------------------------------------- E-05c · Canela corre hacia P1 moviendo la cola (3 s)
         ab(t, "E-05c", k -> {
@@ -766,6 +707,42 @@ final class VideoSueno {
     }
 
     private static void tomasNieve(ClientTest.Script t) {
+        // ---------------------------------------------------------- E-03 · descubrir algo nuevo: P1 ve la aldea de Santa, un reno y un pingüino
+        // (la cámara empieza pegada a su espalda y sube despacio para enseñar lo que ve; la B se graba aparte a 120 cuadros por segundo)
+        ab(t, "E-03", k -> {
+            limpiar(t);
+            sinKrampus(t);
+            t.cmd("time set 12200");
+            t.cmd("weather clear");
+            t.cmd("fill -2 -60 40 2 -56 44 minecraft:air");
+            sinP2();
+            sinAmigos();
+            mano(t, "minecraft:air");
+            p1En(t, v(0.5, -60, 37.5), 180F).mirar(v(0.5, -57.0, 20.0));
+            Prueba.sv(sp -> {
+                ServerLevel l = sp.serverLevel();
+                for (Entity e : l.getEntities((Entity) null, new AABB(0, -61, 37).inflate(30, 10, 12),
+                        e -> e instanceof com.navidad.entidad.Reno || e instanceof com.navidad.entidad.Pinguino)) {
+                    e.discard();
+                }
+                com.navidad.entidad.Reno r = ModRegistry.RENO.get().create(l);
+                if (r != null) {
+                    r.moveTo(-1.9, -60, 32.6, -15F, 0);
+                    r.setYHeadRot(-15F);
+                    r.yBodyRot = -15F;
+                    r.setNoAi(true);
+                    r.setPersistenceRequired();
+                    l.addFreshEntity(r);
+                }
+                VideoPino.pinguino(l, v(2.3, -60, 33.8), 20F, true);
+            });
+        }, 3000, (k, n) -> toma(n, 8F,
+                k == 0 ? Grabadora.mover(v(0.5, -58.5, 39.5), v(0.5, -55.0, 41.8), v(0.5, -58.6, 30.0), v(0.5, -54.5, 12.0), 8F)
+                        : Grabadora.mover(v(1.3, -58.6, 39.4), v(0.9, -55.6, 41.4), v(0.4, -58.6, 30.0), v(0.5, -54.8, 12.0), 8F), true)
+                .en(2.6F, () -> Protagonista.get().mirar(v(-1.9, -58.8, 32.6)))
+                .en(4.4F, () -> Protagonista.get().mirar(v(0.5, -50.0, 0.5)))
+                .en(5.0F, () -> Protagonista.get().gesto(Gestos.SORPRESA)));
+
         // ---------------------------------------------------------- E-04 · "¿y si yo hago los míos?": P1 pone el pino y se ilumina con partículas
         ab(t, "E-04", k -> {
             limpiar(t);
@@ -788,7 +765,7 @@ final class VideoSueno {
                     Vec3 c = Vec3.atBottomCenterOf(PINO);
                     l.sendParticles(ParticleTypes.END_ROD, c.x, c.y + 1.6, c.z, 80, 0.8, 1.2, 0.8, 0.04);
                     l.sendParticles(ParticleTypes.WAX_ON, c.x, c.y + 1.6, c.z, 40, 0.9, 1.3, 0.9, 0.02);
-                    l.playSound(null, PINO, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 1F, 1.2F);
+                    l.playSound(null, PINO, SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.BLOCKS, 1F, 1.2F);
                     l.playSound(null, PINO, ModRegistry.CASCABELES.get(), SoundSource.BLOCKS, 0.9F, 1.1F);
                 }))
                 .en(3.6F, () -> Protagonista.get().mirar(Vec3.atBottomCenterOf(PINO).add(0, 3.2, 0)))
