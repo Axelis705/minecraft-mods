@@ -294,7 +294,7 @@ public class DraftScreen extends BaseScreen {
         if (m.has("card")) {
             JsonObject c = Tiendas.obj(m, "card");
             float e = Math.min(1, (now - cartaAt) / 420F), en = D.easeOut(e);
-            float gx = cx, gy = cy - (1 - en) * 70, sc = 1, giro = (1 - en) * 14 + (float) Math.sin(now / 900.0) * 1.4F;
+            float gx = cx, gy = cy - (1 - en) * 70 + (float) Math.sin(now / 700.0) * 0.8F, sc = 1, giro = (1 - en) * 14 ;
             String gana = "";
             for (JsonElement q : ps) {
                 gana = Tiendas.bool(q.getAsJsonObject(), "lead", false) ? Tiendas.str(q.getAsJsonObject(), "name") : gana;
@@ -348,7 +348,9 @@ public class DraftScreen extends BaseScreen {
         }
         // cuántas van
         String num = tr("card_n", Tiendas.num(m, "number", 1));
-        centro(g, num, cx, y0 + 3.5F, 0xFFFFE6A6, 0.58F, 90);
+        float nw = font().width(num) * 0.6F + 12;
+        D.rr(g, cx - nw / 2, y0 + 2, cx + nw / 2, y0 + 11, 4.5F, PANEL);
+        centro(g, num, cx, y0 + 4.2F, 0xFFFFE6A6, 0.6F, 90);
     }
 
     private static String quien(JsonArray ps, String nombre) {
@@ -429,17 +431,18 @@ public class DraftScreen extends BaseScreen {
         if (turno) {
             D.rr(g, a + 6, b + h - 2, a + 6 + (w - 12) * left, b + h - 0.6F, 0.7F, left < 0.3F ? 0xFFFF6B5E : ORO);
         }
-        globo(g, Tiendas.str(p, "name"), der ? a - 12 : a + w + 12, b + 9, now);
+        globo(g, Tiendas.str(p, "name"), der ? a - 5 : a + w + 5, b + 9, der ? -1 : 1, now);
     }
 
-    private void globo(G g, String quien, float x, float y, long now) {
+    /** El globito de lo que dijo alguien; {@code lado}: 1 = sale hacia la derecha de x, -1 = hacia la izquierda. */
+    private void globo(G g, String quien, float x, float y, int lado, long now) {
         Globo q = globos.get(quien);
         if (q == null || now - q.at > 1700) {
             return;
         }
         float k = D.easeOut((now - q.at) / 160F), a = Math.min(1, (1700 - (now - q.at)) / 220F), sc = 0.4F + 0.6F * k, w = font().width(neg(q.t)) * 1.05F + 12;
         g.push();
-        g.translate(x, y, 0);
+        g.translate(x + lado * w / 2, y, 0);
         g.scale(sc, sc, 1);
         D.rr(g, -w / 2 - 1, -8, w / 2 + 1, 8, 8, D.alpha(0xFFFFFFFF, a));
         D.rr(g, -w / 2, -7, w / 2, 7, 7, D.alpha(q.color, a));
@@ -479,7 +482,7 @@ public class DraftScreen extends BaseScreen {
             centro(g, t, bx + w / 2, (b + d) / 2 - 3, Tiendas.bool(p, "lead", false) ? 0xFF7FE0AC : 0xFFE9CFE0, 0.85F, w);
             boton(g, c - 60, b + 14, c - 6, b + 29, Component.translatable("celular.game.leave").getString(), 0xFF7A3A58, mx, my, () -> irse = true);
         }
-        globo(g, Tiendas.str(p, "name"), a + 16, b - 7, now);
+        globo(g, Tiendas.str(p, "name"), a + 6, b - 8, 1, now);
     }
 
     private void redondo(G g, float cx, float cy, String t, boolean on, int mx, int my, Runnable run) {

@@ -665,7 +665,7 @@ public final class AutoTest {
             Draft.send(com.celular.net.DraftNet.Pide.START);
         });
         add("draft jugar", 200, () -> {
-            for (int i = 0; i < 260; i++) {
+            for (int i = 0; i < 700; i++) {
                 STEPS.add(idx, new Step("draft turno", 400, AutoTest::draftMove));
             }
         });

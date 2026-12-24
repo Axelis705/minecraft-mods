@@ -25,7 +25,7 @@ import java.util.UUID;
  */
 public final class Subastas {
     public static final int MAX = 6, DINERO = 20, LUGARES = 5;
-    static final long TURNO = 15_000, VENDIDA = 2600, SIN_VENDER = 1700, BOT = 1300;
+    static final long TURNO = 15_000, VENDIDA = 2600, SIN_VENDER = 1700, BOT = 850;
     static final int SALA = 0, OFERTAS = 1, GOLPE = 2, FIN = 3;
     private static final String[] BOTS = {"Creeper", "Zombi", "Aldeano", "Enderman", "Esqueleto", "Ajolote", "Abeja", "Golem"};
 
@@ -314,7 +314,7 @@ public final class Subastas {
                 t.turno = i;
                 long now = System.currentTimeMillis();
                 t.hasta = now + TURNO;
-                t.piensa = now + BOT + t.r.nextInt(900);
+                t.piensa = now + BOT + t.r.nextInt(700);
                 return;
             }
         }

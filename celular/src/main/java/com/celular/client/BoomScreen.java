@@ -235,7 +235,7 @@ public class BoomScreen extends BaseScreen {
     }
 
     private float centroY() {
-        return my0 - (sy1 - sy0) * 0.085F;
+        return my0 - (sy1 - sy0) * 0.055F;
     }
 
     /** Ve qué cambió desde la última vez: cartas que vuelan, lo que grita cada quien. */
@@ -390,7 +390,9 @@ public class BoomScreen extends BaseScreen {
         // de quién es el turno y lo último que pasó
         JsonArray log = Tiendas.arr(m, "log");
         String dice = log.isEmpty() ? "" : logLine(log.get(log.size() - 1).getAsString(), ps);
-        D.fit(g, font(), dice, mx0, cy + alto / 2F + 5, 0.66F, 0.42F, (int) (rx * 1.1F), 0xFFD9F2E4, true, true);
+        if (!myTurn) {
+            D.fit(g, font(), dice, mx0, cy + alto / 2F + 5, 0.66F, 0.42F, (int) (rx * 1.1F), 0xFFD9F2E4, true, true);
+        }
         // mi mano, el tiempo y los botones
         drawHand(g, m, mx, my, myTurn, top, color);
         JsonArray hand = Tiendas.arr(m, "hand");
@@ -449,6 +451,10 @@ public class BoomScreen extends BaseScreen {
         // placa con su nombre y cuántas le quedan
         String nom = Caras.nombre(p);
         float py = fy + w * 0.95F, tw = Math.min(62, font().width(nom) * 0.62F + 10);
+        if (Math.abs(l[0] - mx0) < 24) {              // el de enfrente: su nombre va junto a su cara (abajo está el mazo)
+            fx = l[0] + cara * 0.9F + tw / 2;
+            py = l[1] - cara * 0.95F;
+        }
         D.rr(g, fx - tw / 2, py, fx + tw / 2, py + 9, 4.5F, 0xD02A1A10);
         D.fit(g, font(), nom, fx, py + 2, 0.62F, 0.4F, (int) tw - 6, 0xFFFFFFFF, false, true);
         float cx = fx + tw / 2 + 5;
