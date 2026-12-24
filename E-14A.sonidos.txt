@@ -1,0 +1,2 @@
+419	minecraft:sounds/mob/wolf/panting.ogg	0.400	0.819	1.38	-49.00	-0.88	false	LINEAR	7.79	-45.04	0.79	90.0	16.0	neutral
+458	minecraft:sounds/mob/cat/purreow2.ogg	0.500	1.037	1.50	-49.00	3.13	false	LINEAR	7.80	-45.00	0.80	90.0	16.0	neutral

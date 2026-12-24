@@ -1,0 +1,5 @@
+E-01B 480 cuadros a 60 fps 24M
+E-05cA 210 cuadros a 60 fps 9.3M
+E-05cB 210 cuadros a 60 fps 6.8M
+E-12A 480 cuadros a 60 fps 8.3M
+E-14A 480 cuadros a 60 fps 20M
