@@ -33,7 +33,7 @@ final class Riel implements Grabadora.Camara {
                         for (int u = 1; u <= 3; u++) {
                             BlockPos b = new BlockPos(bx + dx, s + u, bz + dz);
                             if (!l.getBlockState(b).getCollisionShape(l, b).isEmpty()) {
-                                q += u == 1 ? 3 : 60;
+                                q += u == 1 ? 3 : 400;
                             }
                         }
                     }
@@ -46,7 +46,7 @@ final class Riel implements Grabadora.Camara {
         int[][] de = new int[n][m];
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < m; j++) {
-                double mejor = i == 0 ? (j == ANCHO ? 0 : 1e6) : 1e12;
+                double mejor = i == 0 ? (Math.abs(j - ANCHO) <= 9 ? 0 : 1e6) : 1e12;
                 for (int k = -1; i > 0 && k <= 1; k++) {
                     int o = j + k;
                     if (o < 0 || o >= m) {
@@ -71,7 +71,7 @@ final class Riel implements Grabadora.Camara {
             alto[i] = h[i][j];
             j = de[i][j];
         }
-        lado = suave(lado, 5);
+        lado = suave(lado, 3);
         double[] al = suave(alto, 3);
         for (int i = 0; i < n; i++) {
             // nunca más abajo que el suelo
@@ -94,6 +94,13 @@ final class Riel implements Grabadora.Camara {
         // sin pasto alto justo donde pasa la cámara (taparía todo)
         for (int i = 0; i < n; i++) {
             BlockPos o = BlockPos.containing(px[i], py[i] - 1.6, pz[i]);
+            // y si al suavizar el camino quedó una hoja o una rama donde va la cabeza, se quita
+            for (BlockPos b : BlockPos.betweenClosed(BlockPos.containing(px[i] - 0.7, py[i] - 0.6, pz[i] - 0.7), BlockPos.containing(px[i] + 0.7, py[i] + 0.7, pz[i] + 0.7))) {
+                var q = l.getBlockState(b);
+                if (q.is(net.minecraft.tags.BlockTags.LEAVES) || q.is(net.minecraft.tags.BlockTags.LOGS)) {
+                    l.setBlock(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
+                }
+            }
             for (BlockPos b : BlockPos.betweenClosed(o.offset(-1, -2, -1), o.offset(1, 3, 1))) {
                 var q = l.getBlockState(b);
                 if (q.is(net.minecraft.world.level.block.Blocks.GRASS) || q.is(net.minecraft.world.level.block.Blocks.TALL_GRASS)) {

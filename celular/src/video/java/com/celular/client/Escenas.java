@@ -42,6 +42,13 @@ final class Escenas {
             [00:22.60]y la música viene conmigo
             [00:27.00]""";
 
+    private static final String LETRA2 = """
+            [00:03.00]Los cerezos cantan conmigo
+            [00:07.40]y el viento lleva el compás
+            [00:11.80]cada flor se sabe un verso
+            [00:16.20]y yo me los sé todos
+            [00:20.40]""";
+
     private static ClientTest.Script t;
     private static Actor odette;
 
@@ -968,7 +975,7 @@ final class Escenas {
         }
     }
 
-    private static void paseo(String n, double seg, double[] s, double desde, double corre) {
+    private static void paseo(String n, double seg, double[] s, String letra, double desde, double corre) {
         if (!quiere(n)) {
             return;
         }
@@ -979,7 +986,7 @@ final class Escenas {
         t.waitFor("camino", 60000, () -> riel[0] != null);
         Grabadora.grabar(t, new Grabadora.Toma(n, (float) seg, k -> riel[0].en(k)).primeraPersona().conTextos().sinAvisos().sinMano().en(0F, () -> {
             LetrasMundo.reset();
-            cancion(LETRA, desde);
+            cancion(letra, desde);
             int[] van = {-1};
             Raton.SIEMPRE.add(k -> {
                 if ((int) (k * 2) != van[0]) {
@@ -1000,8 +1007,8 @@ final class Escenas {
         letra("C-18", 10.5, Donde.AGUA, 2, "El lago también se la sabe", "y la canta despacito", null);
         letra("C-19", 10.5, Donde.LAVA, 4, "Hasta la lava se pone a cantar", "cuando subo el volumen", () -> poza(Donde.LAVA));
         letra("C-20", 10.5, Donde.PIEDRA, -6, "Las piedras guardan mi canción", "para que nadie la olvide", () -> penasco(Donde.PIEDRA));
-        paseo("C-21", 29, Donde.PASEO, -1.3, 18.5);
-        paseo("C-31", 20, Donde.PASEO2, 7.7, 99);
+        paseo("C-21", 30, Donde.PASEO, LETRA, -2.6, 20);
+        paseo("C-31", 21, Donde.PASEO2, LETRA2, 0, 99);
         if (quiere("C-22")) {
             limpio();
             ir(Donde.PASEO, 6);
