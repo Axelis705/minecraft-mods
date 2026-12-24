@@ -96,7 +96,8 @@ def aro():
     yy, xx = np.mgrid[0:64, 0:64]
     r = np.hypot(xx - 31.5, yy - 31.5) / 31.5
     a = np.clip(1 - np.abs(r - .84) / .11, 0, 1) + .45 * np.clip(1 - np.abs(r - .55) / .08, 0, 1)
-    guarda(Image.fromarray(np.dstack([np.full((64, 64, 3), 255), np.clip(a, 0, 1) * 255]).astype("uint8"), "RGBA"), "aro.png")
+    v = np.clip(a, 0, 1)[..., None] * 255
+    guarda(Image.fromarray(np.dstack([v, v, v, np.full((64, 64), 255)]).astype("uint8"), "RGBA"), "aro.png")
 
 
 def hoja():

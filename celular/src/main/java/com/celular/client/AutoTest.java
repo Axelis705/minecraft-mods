@@ -927,13 +927,13 @@ public final class AutoTest {
         terreno("cueva", LetrasMundo.PINTADA, 3.9);
         add("quitar piedra", 900, () -> {
             cmd("fill 84 -60 70 126 -46 74 minecraft:air");
-            cmd("fill 94 -54 69 100 -51 75 minecraft:oak_leaves[persistent=true]");
-            cmd("fill 97 -60 72 97 -52 72 minecraft:oak_log");
+            cmd("fill 99 -54 71 105 -51 77 minecraft:oak_leaves[persistent=true]");
+            cmd("fill 102 -60 74 102 -52 74 minecraft:oak_log");
         });
         terreno("arbol_abre", LetrasMundo.MADERA, 2.2);
         terreno("arbol_sale", LetrasMundo.MADERA, 2.5);
         terreno("arbol", LetrasMundo.MADERA, 3.9);
-        add("quitar arbol", 700, () -> cmd("fill 90 -60 66 104 -46 78 minecraft:air"));
+        add("quitar arbol", 700, () -> cmd("fill 96 -60 68 108 -46 80 minecraft:air"));
         add("cayendo", 700, () -> {
             cmd("tp @a 0.5 -60 60.5 0 -4");
             LetrasMundo.reset();

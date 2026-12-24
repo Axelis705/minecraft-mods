@@ -128,6 +128,12 @@ final class LetrasFx {
         cuadro(l, base, c.subtract(u), r, f, nu.scale(-1), u0, v0, u1, v0 + finv, color, 1);
     }
 
+    /** Los aros son luz que se suma (sin tapar el agua, que se dibuja después): lo tenue va en el color. */
+    private static int fuerza(int color, double k) {
+        k = Mth.clamp(k, 0, 1);
+        return (int) ((color >> 16 & 255) * k) << 16 | (int) ((color >> 8 & 255) * k) << 8 | (int) ((color & 255) * k);
+    }
+
     /** Un número entre 0 y 1 que siempre es el mismo para la misma semilla. */
     private static double az(int s, int k) {
         int h = s * 374761393 + k * 668265263;
@@ -194,7 +200,7 @@ final class LetrasFx {
         c = new Vec3(c.x, e.piso + 0.012, c.z);
         Vec3 rr = r.scale(((x1 - x0) / 2 + e.tam * 0.5) * (0.55 + 0.45 * abre)), ff = f.scale(e.tam * 1.35 * abre);
         cuadro(lote(out, GRIETA, 2, 0), base, c, rr, ff, Y, 0, 0, 1, 1, 0x140B08, 0.96);
-        cuadro(lote(out, GRIETA_LUZ, 2, 0), base, c.add(0, 0.008, 0), rr, ff, Y, 0, 0, 1, 1, D.mix(D.hsv(hue, 0.6F, 1F), 0xFFFFC46A, 0.45F), 0.85 * abre);
+        cuadro(lote(out, GRIETA_LUZ, 2, 0), base, c.add(0, 0.008, 0), rr, ff, Y, 0, 0, 1, 1, D.mix(D.hsv(hue, 0.6F, 1F), 0xFFFFB04A, 0.8F), 0.85 * abre);
     }
 
     /** Terrones (o pedazos de piedra) que saltan de donde sale cada palabra, caen, rebotan y se van haciendo chiquitos. En las copas de los árboles, hojas. */
@@ -414,7 +420,7 @@ final class LetrasFx {
                     double d = (z - cuelga - hasta) / 0.45;
                     if (d < 1) {
                         double tam = t * (0.12 + 0.42 * d);
-                        cuadro(lote(out, ARO, 2, 0), base, new Vec3(c.x, e.piso + 0.03, c.z), e.r[j].scale(tam), e.r[j].cross(Y).scale(tam), Y, 0, 0, 1, 1, claro, 0.8 * (1 - d) * conmigo);
+                        cuadro(lote(out, ARO, 3, 0), base, new Vec3(c.x, e.piso + 0.03, c.z), e.r[j].scale(tam), e.r[j].cross(Y).scale(tam), Y, 0, 0, 1, 1, fuerza(claro, (1 - d) * conmigo), 1);
                     }
                     continue;
                 }
@@ -430,6 +436,6 @@ final class LetrasFx {
 
     private static void aro(LetrasMundo.Escena e, int j, double d, double grande, int color, double alfa, Vec3 base, List<LetrasMundo.Lote> out) {
         double tam = e.tam * (0.25 + grande * suave(d));
-        cuadro(lote(out, ARO, 2, 0), base, new Vec3(e.pos[j].x, e.piso + 0.025, e.pos[j].z), e.r[j].scale(tam), e.r[j].cross(Y).scale(tam), Y, 0, 0, 1, 1, color, alfa * (1 - d));
+        cuadro(lote(out, ARO, 3, 0), base, new Vec3(e.pos[j].x, e.piso + 0.025, e.pos[j].z), e.r[j].scale(tam), e.r[j].cross(Y).scale(tam), Y, 0, 0, 1, 1, fuerza(color, alfa * (1 - d)), 1);
     }
 }

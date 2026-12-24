@@ -165,6 +165,7 @@ final class LetrasMundo {
         HOJAS.clear();
         ESCENAS.clear();
         SUAVE.clear();
+        estiloAntes = -1;
     }
 
     private static BufferedImage pintar(Hoja h, String[] palabras, boolean pastilla) {
@@ -235,7 +236,7 @@ final class LetrasMundo {
         int[] c = new int[4 * 36];
         /** Hacia dónde mira cada cuadrito (solo importa en los pedazos, que llevan la luz del mundo). */
         float[] nor = new float[3 * 36];
-        /** 0 = letras, 1 = pedazos sólidos con la luz del mundo ({@link #luz}), 2 = con luz propia (lava, agua, grietas). */
+        /** 0 = letras, 1 = pedazos sólidos con la luz del mundo ({@link #luz}), 2 = con luz propia (lava, agua, grietas), 3 = luz que se suma (aros). */
         int tipo, luz;
         int n;
 
