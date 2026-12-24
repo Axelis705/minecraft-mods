@@ -142,22 +142,16 @@ public final class PhonePoses {
         aim(right ? m.rightArm : m.leftArm, right, d[0], d[1], d[2], p[0], p[1], p[2]);
     }
 
-    /**
-     * El celular en la oreja: la mano sube hacia adelante hasta delante de la mejilla (como con el catalejo, pero al costado) y el
-     * celular va de la boca a la oreja, pegado a la cabeza (eso lo pone el modelo base_ear). Antes el brazo subía derecho por el lado
-     * de la cabeza y parecía que saludaba (el celular quedaba escondido); se cambió viendo las capturas del juego de verdad.
-     * La mano sigue a la cabeza cuando mira arriba, abajo o a los lados.
-     */
+    /** Hablando: el celular pegado a la oreja y la mano por fuera, sosteniéndolo. Sigue a la cabeza cuando mira arriba, abajo o a los lados. */
     private static void atEar(HumanoidModel<?> m, HumanoidArm arm) {
         boolean right = arm == HumanoidArm.RIGHT;
         ModelPart a = right ? m.rightArm : m.leftArm;
         float in = right ? 1F : -1F;
         float pitch = Math.max(-0.6F, Math.min(0.6F, m.head.xRot)) * 0.8F + (float) Math.sin(time() * 1.1) * 0.03F;
         float yaw = Math.max(-0.8F, Math.min(0.8F, m.head.yRot));
-        // a dónde va la mano con la cabeza derecha (junto a la boca, por fuera) y hacia dónde mira la palma (a la cabeza)
-        float[] t = headRot(-6F * in, -2F, -5.5F, pitch, yaw);
-        float[] p = headRot(in, 0F, 0F, pitch, yaw);
-        aim(a, right, t[0] - a.x, t[1] - a.y, t[2] - a.z, p[0], p[1], p[2]);
+        float[] t = headRot(-7.3F * in, -6.5F, -3.2F, pitch, yaw);
+        float[] p = headRot(in, 0.2F, -0.3F, pitch, yaw);
+        mano(a, right, t[0], t[1], t[2], p[0], p[1], p[2]);
     }
 
     /** Gira un punto del espacio de la cabeza como gira la cabeza (primero hacia arriba/abajo y luego a los lados). */

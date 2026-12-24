@@ -49,6 +49,9 @@ def posturas():
     x0 = np.cross(up, n0); g = G(38)
     n = math.cos(g) * n0 + math.sin(g) * np.array([1, 0, 0]); n = uni(n - up * (n @ up))
     P["base"] = ((-math.pi / 10, 0, 0), (0, 0, 0), (-5.6, 10.0, -6.4), up, n, .45)
+    up = uni((0, -.9, .43))
+    n = np.array((1, 0, -.12)); n = uni(n - up * (n @ up))
+    P["ear"] = (brazo((-7.3, -6.5, -3.2), (1, .2, -.3)), (0, 0, 0), (-4.8, -2.6, -1.8), up, n, .5)
     return P
 
 

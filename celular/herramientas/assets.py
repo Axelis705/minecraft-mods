@@ -1485,7 +1485,7 @@ def phone3d():
     # en una llamada el celular va de la boca a la oreja, pegado al costado de la cabeza (la mano delante de la mejilla, como en
     # PhonePoses.atEar). Calculado con sim/ear2.py y revisado con las capturas del juego de verdad (workflow cliente.yml)
     ear = json.loads(json.dumps(base))
-    ear["display"]["thirdperson_righthand"] = {"rotation": [-180, -100, 155], "translation": [-2.21, 2.07, 5.18], "scale": [0.45, 0.45, 0.45]}
+    ear["display"]["thirdperson_righthand"] = posturas.display("ear")
     with open(os.path.join(models, "phone3d", "base_ear.json"), "w") as fh:
         json.dump(ear, fh, indent=2)
     # con una app abierta la pantalla tiene luz propia (se ve de noche); apagado (bloqueo) no
