@@ -23,8 +23,28 @@ on:
       lista:
         required: false
         default: ""
+      nombres:
+        description: 'si: guarda la tabla de nombres de 1.20.1 (normal <-> SRG) como artefacto "nombres-1.20.1" y no hace nada más'
+        required: false
+        default: ""
 jobs:
+  nombres:
+    if: github.event.inputs.nombres == 'si'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: cd axelis_core && ./gradlew createMcpToSrg --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nombres-1.20.1
+          path: axelis_core/build/createMcpToSrg/
   diag:
+    if: github.event.inputs.nombres != 'si'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
