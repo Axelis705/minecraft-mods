@@ -667,8 +667,8 @@ public class DraftScreen extends BaseScreen {
 
     private void mesa(G g, JsonObject m, JsonArray ps, int n, int f, long d, String tema, long now, float e) {
         boolean ver = f == VER;
-        float alto = ver ? y1 - y0 - 82 : (y1 - y0) * 0.27F, cw = Math.min(alto / 1.38F, (x1 - x0 - 16) / (float) n - 9), ch = Draft.alto(cw), paso = Math.min(cw + 26, (x1 - x0 - 12) / (float) n);
-        float y = ver ? y0 + 44 : y0 + 43, cx = (x0 + x1) / 2F;
+        float alto = ver ? y1 - y0 - 93 : (y1 - y0) * 0.215F, cw = Math.min(alto / 1.38F, (x1 - x0 - 16) / (float) n - 9), ch = Draft.alto(cw), paso = Math.min(cw + 26, (x1 - x0 - 12) / (float) n);
+        float y = ver ? y0 + 44 : y0 + 41, cx = (x0 + x1) / 2F;
         // en qué orden se voltean: de la que menos vale a la mejor
         List<Integer> orden = new ArrayList<>();
         int mejor = -1;
@@ -726,9 +726,9 @@ public class DraftScreen extends BaseScreen {
             if (ver && t >= 1) {
                 // los puntos suben contando
                 int v = Tiendas.num(c, "p", 0);
-                valor(g, Math.round(v * D.easeOut(Math.min(1, (d - 750 - k * 600) / 380F))), x, y + ch - sube + 1, Math.min(1.25F, cw / 42F), 1);
+                valor(g, Math.round(v * D.easeOut(Math.min(1, (d - 750 - k * 600) / 380F))), x, y + ch - sube + 8, Math.min(1.2F, cw / 42F), 1);
             }
-            float ny = y + ch + (ver ? 11 : 3);
+            float ny = y + ch + (ver ? 17 : 3);
             Caras.cara(g, p, Math.round(x - Math.min(paso, 74) / 2 + 2), Math.round(ny), 11, gana ? ORO : 0xFFFFFFFF);
             float nx = x - Math.min(paso, 74) / 2 + 16;
             D.fit(g, font(), neg(yo ? tr("you") : Caras.nombre(p)), nx, ny, 0.66F, 0.42F, (int) (Math.min(paso, 74) - 17), gana ? ORO : 0xFFFFFFFF, false, false);
@@ -770,10 +770,10 @@ public class DraftScreen extends BaseScreen {
         }
         JsonArray cs = Tiendas.arr(yo, "cards");
         int puse = Tiendas.num(yo, "play", -1);
-        float h = (y1 - y0) * 0.40F, w = h / 1.38F, paso = Math.min(w + 7, (x1 - x0 - 70) / 5F), cx = (x0 + x1) / 2F, y = y1 - h - 5 + (1 - e) * (h + 12);
+        float h = (y1 - y0) * 0.385F, w = h / 1.38F, paso = Math.min(w + 7, (x1 - x0 - 70) / 5F), cx = (x0 + x1) / 2F, y = y1 - h - 5 + (1 - e) * (h + 12);
         float left = Math.max(0, Tiendas.lng(m, "left") - (now - Draft.receivedAt)) / (float) Math.max(1, Tiendas.lng(m, "total"));
         String t = puse < 0 ? tr("choose") : tr("waiting_others");
-        centro(g, neg(t), cx, y - 12, puse < 0 ? 0xFFFFFFFF : 0xFF7FE0AC, 0.82F, 200);
+        centro(g, neg(t), cx, y - 12.5F, puse < 0 ? 0xFFFFFFFF : 0xFF7FE0AC, 0.82F, 200);
         if (puse < 0) {
             D.rr(g, cx - 60, y - 3.6F, cx - 60 + 120 * left, y - 2.2F, 0.7F, left < 0.3F ? 0xFFFF6B5E : ORO);
         }
@@ -856,10 +856,9 @@ public class DraftScreen extends BaseScreen {
             String tot = clasico ? miles(suma(p, van)) : "★ " + Tiendas.num(p, "points", 0);
             float tw = font().width(neg(tot)) * 1.15F;
             D.fit(g, font(), neg(tot), a + w - tw - 6, y + 4.5F, 1.15F, 0.6F, (int) tw + 2, es ? ORO : 0xFFFFFFFF, false, false);
-            D.fit(g, font(), neg(Tiendas.bool(p, "me", false) ? tr("you") : Caras.nombre(p)), a + cara + 9, y + (clasico ? 3.4F : 6.2F), 0.8F, 0.45F, (int) (w - cara - tw - 20), 0xFFFFFFFF, false, false);
-            if (clasico) {
-                D.fit(g, font(), tr("left_money", Tiendas.num(p, "money", 0)), a + cara + 9, y + 10.6F, 0.52F, 0.4F, (int) (w - cara - tw - 20), 0xFFD5B9CF, false, false);
-            }
+            D.fit(g, font(), neg(Tiendas.bool(p, "me", false) ? tr("you") : Caras.nombre(p)), a + cara + 9, y + 3.4F, 0.8F, 0.45F, (int) (w - cara - tw - 20), 0xFFFFFFFF, false, false);
+            // en el Duelo, si empatan en rondas gana quien sumó más
+            D.fit(g, font(), clasico ? tr("left_money", Tiendas.num(p, "money", 0)) : tr("added_up", miles(suma(p, 9))), a + cara + 9, y + 10.6F, 0.52F, 0.4F, (int) (w - cara - tw - 20), 0xFFD5B9CF, false, false);
             List<JsonObject> cs = new ArrayList<>();
             Tiendas.arr(p, "cards").forEach(q -> cs.add(q.getAsJsonObject()));
             if (!clasico) {

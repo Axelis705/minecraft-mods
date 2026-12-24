@@ -1168,5 +1168,6 @@
   "celular.draft.used": "Used",
   "celular.draft.wins_round": "Point for %s",
   "celular.xcraft.n.duel": "%s won the Draft! Duel with %s rounds won",
-  "celular.settings.lyrics_neon": "Neon lyrics"
+  "celular.settings.lyrics_neon": "Neon lyrics",
+  "celular.draft.added_up": "Added up %s"
 }
