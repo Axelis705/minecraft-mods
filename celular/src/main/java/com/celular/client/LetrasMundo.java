@@ -457,16 +457,17 @@ final class LetrasMundo {
         double x = a.x[j];
         q.s = a.tam * (0.45 + 0.55 * backOut(pop)) * brinca;
         double sube = a.y[j] + a.ola * a.tam * Math.sin(j * 1.9 + k) + a.tam * (Math.min(0.4, edad * 0.1) + suave(sale / SALE) * 0.8);
-        double ang = Math.toDegrees(x / a.radio), yaw = a.yaw + ang;
-        // en el cielo, un plano derecho; cerca, una curva que te rodea
-        Vec3 d = dir(yaw, a.alt), r = lado(yaw), u = r.cross(d);
+        // una curva que te rodea, inclinada según hacia dónde miras (así los renglones se ven derechos también mirando hacia arriba)
+        double ang = x / a.radio, co = Math.cos(ang), si = Math.sin(ang);
+        Vec3 c = dir(a.yaw, a.alt), l = lado(a.yaw), u = l.cross(c);
         if (u.y < 0) {
             u = u.scale(-1);
         }
+        Vec3 d = c.scale(co).add(l.scale(si)), r = l.scale(co).subtract(c.scale(si));
         q.p = a.centro.add(d.scale(a.radio)).add(u.scale(sube));
         q.r = r;
         q.u = u;
-        q.alfa = a.borde <= 0 ? 1F : (float) Mth.clamp((a.borde - Math.abs(ang)) / 16.0, 0, 1);
+        q.alfa = a.borde <= 0 ? 1F : (float) Mth.clamp((a.borde - Math.abs(Math.toDegrees(ang))) / 16.0, 0, 1);
         return q.alfa <= 0F ? null : q;
     }
 
@@ -874,7 +875,8 @@ final class LetrasMundo {
             int[] orden = forzar >= 0 ? new int[]{forzar} : tabla[Math.floorMod(k * 2 + f.clave.hashCode() + f.hue, tabla.length)];
             for (int vuelta = 0; vuelta < 2; vuelta++) {
                 for (int tipo : orden) {
-                    if (vuelta == 0 && tipo == tipoAntes && forzar < 0 || !primera && (tipo == CONTIGO || tipo == ANILLO) && forzar < 0) {
+                    if (vuelta == 0 && tipo == tipoAntes && forzar < 0 || !primera && (tipo == CONTIGO || tipo == ANILLO) && forzar < 0
+                            || rapidez > 5 && (tipo == CERRO || tipo == CRIATURAS) && forzar < 0) {
                         continue;                              // dos seguidas en el mismo lugar, no (si hay de dónde escoger)
                     }
                     Escena e = armar(mc, tipo, h, dura);
@@ -968,7 +970,7 @@ final class LetrasMundo {
         }
         for (int j = 0; j < n; j++) {
             Vec3 p = c.add(r.scale(x[j] * tam));
-            e.pos[j] = new Vec3(p.x, piso + tam * (0.5 + y[j] - abajo), p.z);
+            e.pos[j] = new Vec3(p.x, piso + tam * (0.5 + (y[j] - abajo) * 1.14), p.z);
             e.r[j] = r;
         }
         return e;
@@ -1002,22 +1004,39 @@ final class LetrasMundo {
         e.dy = new double[n];
         double lejos = l.stream().mapToDouble(q -> q.position().distanceTo(cam)).average().orElse(6);
         e.tam = Mth.clamp(0.09 * lejos, 0.45, 1.7);
-        int m = l.size(), j = 0;
+        int m = l.size();
+        if (!sobre(e, h, l, m) && m == 2) {
+            // están muy juntas y se encimarían: toda la línea sobre la que esté más enfrente
+            LivingEntity q = l.get(0).position().subtract(cam).normalize().dot(mira) >= l.get(1).position().subtract(cam).normalize().dot(mira) ? l.get(0) : l.get(1);
+            sobre(e, h, List.of(q), 1);
+        }
+        return e;
+    }
+
+    /** Reparte las palabras sobre esas criaturas (de izquierda a derecha); dice si caben sin encimarse. */
+    private static boolean sobre(Escena e, Hoja h, List<LivingEntity> l, int m) {
+        int n = h.p.length, j = 0;
+        double[] medio = new double[m];
         for (int i = 0; i < m; i++) {
-            int hasta = Math.round((i + 1) * n / (float) m);
-            // de abajo hacia arriba, dos palabras por renglón
-            int filas = (hasta - j + 1) / 2;
-            for (int a = j; a < hasta; a++) {
-                int en = a - j, fila = en / 2;
-                boolean par = en % 2 == 1, sola = !par && a + 1 >= hasta;
-                double w = h.p[a][5], otra = sola ? 0 : h.p[par ? a - 1 : a + 1][5];
-                e.quien[a] = l.get(i);
-                e.dx[a] = sola ? 0 : (par ? 1 : -1) * (otra + AIRE) / 2 * e.tam;
-                e.dy[a] = (0.5 + (filas - 1 - fila) * 1.12) * e.tam;
+            int hasta = Math.round((i + 1) * n / (float) m), por = hasta - j > 4 ? 3 : 2, filas = (hasta - j + por - 1) / por;
+            for (int f = 0; f < filas; f++) {
+                int a = j + f * por, b = Math.min(hasta, a + por);
+                double w = -AIRE;
+                for (int k = a; k < b; k++) {
+                    w += h.p[k][5] + AIRE;
+                }
+                double x = -w / 2;
+                medio[i] = Math.max(medio[i], w / 2 * e.tam);
+                for (int k = a; k < b; k++) {
+                    e.quien[k] = l.get(i);
+                    e.dx[k] = (x + h.p[k][5] / 2) * e.tam;
+                    e.dy[k] = (0.5 + (filas - 1 - f) * 1.2) * e.tam;
+                    x += h.p[k][5] + AIRE;
+                }
             }
             j = hasta;
         }
-        return e;
+        return m < 2 || l.get(1).position().subtract(l.get(0).position()).dot(derecha()) > medio[0] + medio[1] + e.tam * 0.5;
     }
 
     /** Pintadas en el piso, delante de ti. */

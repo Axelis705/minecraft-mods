@@ -110,10 +110,13 @@ public final class Haz {
     }
 
     private static void asegurarMarca(Minecraft mc) {
-        if (marca != null && !marca.isRemoved() && marca.level() == mc.level) {
-            return;
-        }
         Vec3 c = Draw.camPos();
+        if (marca != null && !marca.isRemoved() && marca.level() == mc.level) {
+            if (marca.position().distanceToSqr(c) < 40 * 40) {
+                return;
+            }
+            quitarMarca(mc);                               // me teletransporté: la de antes quedó lejos y ahí ya no se mueve
+        }
         HazEntity e = new HazEntity(CelularReg.HAZ.get(), mc.level);
         e.setId(1_999_998_001);
         e.moveTo(c.x, c.y, c.z, 0F, 0F);

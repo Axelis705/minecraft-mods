@@ -578,7 +578,8 @@ public class DraftScreen extends BaseScreen {
         boolean ya = van >= 6;
         String gana = Tiendas.str(m, "winner");
         if (ya) {
-            l.sort((a, b) -> suma(b, 9) - suma(a, 9));
+            // si empatan, arriba quien ganó (al que le quedó más dinero)
+            l.sort((a, b) -> suma(b, 9) != suma(a, 9) ? suma(b, 9) - suma(a, 9) : Boolean.compare(Tiendas.str(b, "name").equals(gana), Tiendas.str(a, "name").equals(gana)));
         }
         float cx = (x0 + x1) / 2F;
         centro(g, neg(ya ? tr("winner", quien(Tiendas.arr(m, "players"), gana)) : tr("reveal")), cx, y0 + 5, ya ? ORO : 0xFFFFFFFF, 1.2F, x1 - x0 - 60);
