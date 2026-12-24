@@ -136,6 +136,16 @@ jobs:
           else
             echo "skins del repositorio: $(ls $P/run/axelis_estudio/pieles | tr '\n' ' ')"
           fi
+      - name: Celular, canciones de muestra (inventadas; suenan apenas, solo para que haya algo en la app de Música)
+        if: github.event.inputs.mod == 'celular'
+        run: |
+          mkdir -p celular/run/celular/musica
+          i=0
+          for c in "Luna Cúbica - Noche de Cerezos" "Luna Cúbica - Lluvia en la Aldea" "Los Creepers - Boom Boom" "Odette - Mi Casa del Árbol" "Redstone FM - Pulso"; do
+            i=$((i+1))
+            ffmpeg -v error -y -f lavfi -i "sine=f=$((180+i*55)):d=170,tremolo=f=2.$i:d=0.9" -f lavfi -i "sine=f=$((420+i*90)):d=170,tremolo=f=4.$i:d=0.8" -filter_complex amix=2 -b:a 96k -metadata artist="${c%% - *}" -metadata title="${c#* - }" "celular/run/celular/musica/$c.mp3"
+          done
+          ls celular/run/celular/musica
       - name: Opciones del juego y de la grabación
         run: |
           mkdir -p $P/run/config

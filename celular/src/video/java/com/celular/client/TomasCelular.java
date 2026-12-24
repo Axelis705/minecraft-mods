@@ -30,6 +30,7 @@ public final class TomasCelular {
     public static void inicio(FMLClientSetupEvent e) {
         ClientTest.scenario("celular_explora", TomasCelular::explora);
         ClientTest.scenario("celular_lugares", Lugares::escenario);
+        ClientTest.scenario("celular_tomas", Escenas::escenario);
         ClientTest.scenario("celular_mapa", MapaBotones::escenario);
     }
 

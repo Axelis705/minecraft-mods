@@ -98,6 +98,22 @@ final class Raton {
         });
     }
 
+    /** Va derecho y parejo (para dibujar una raya). */
+    static void recto(Supplier<double[]> a, double seg) {
+        double[] de = new double[2];
+        double[][] fin = new double[1][];
+        COLA.add(s -> {
+            if (fin[0] == null) {
+                de[0] = x;
+                de[1] = y;
+                fin[0] = a.get();
+            }
+            double k = Math.min(1, s / seg), tiembla = Math.sin(k * 9) * 0.5 * Math.sin(k * Math.PI);
+            pon(de[0] + (fin[0][0] - de[0]) * k + tiembla, de[1] + (fin[0][1] - de[1]) * k + tiembla);
+            return k >= 1;
+        });
+    }
+
     static void clic() {
         haz(Raton::aprieta);
         espera(0.09);
@@ -273,6 +289,10 @@ final class Raton {
             return;
         }
         double seg = Grabadora.segundo();
+        // al abrir una pantalla Minecraft pone el ratón al centro: aquí se regresa a donde va
+        double k = Minecraft.getInstance().getWindow().getScreenWidth() / (double) Minecraft.getInstance().getWindow().getGuiScaledWidth();
+        campo("xpos", x * k);
+        campo("ypos", y * k);
         for (DoubleConsumer c : new ArrayList<>(SIEMPRE)) {
             c.accept(seg);
         }
