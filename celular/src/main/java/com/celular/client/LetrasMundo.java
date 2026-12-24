@@ -383,6 +383,10 @@ final class LetrasMundo {
         boolean yo = f.mia && f.fijo == null && f.entity == mc.player;
         for (int k = Math.max(0, i - 1); k <= i; k++) {
             double fin = l.fin(k, MAX_LINEA);
+            if (k + 1 < l.lineas.size() && l.lineas.get(k + 1).t - fin < 0.2) {
+                // la que sigue entra enseguida: esta se despide un poquito antes, para que no se encimen
+                fin = Math.max(l.lineas.get(k).t + 0.3, fin - 0.24);
+            }
             float salida = (float) Mth.clamp(1.0 - (t - fin) / SALE, 0.0, 1.0);
             Letra.Linea ln = l.lineas.get(k);
             if (salida <= 0F || ln.palabras.length == 0) {
