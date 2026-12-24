@@ -1,0 +1,953 @@
+[24Dec2026 12:43:49.192] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--gameDir, ., --launchTarget, forge_userdev_client, --version, MOD_DEV, --assetIndex, 34, --assetsDir, /home/runner/.minecraft/assets, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[24Dec2026 12:43:49.194] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS
+[24Dec2026 12:43:49.194] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.2.6 starting: java version 25.0.5.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[24Dec2026 12:43:49.244] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/celular-26.3/run/config/fml.toml is not correct. Correcting
+[24Dec2026 12:43:49.245] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[24Dec2026 12:43:49.245] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
+[24Dec2026 12:43:49.246] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[24Dec2026 12:43:49.246] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[24Dec2026 12:43:49.246] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[24Dec2026 12:43:49.246] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[24Dec2026 12:43:49.246] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[24Dec2026 12:43:49.246] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[24Dec2026 12:43:49.247] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[24Dec2026 12:43:49.247] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[24Dec2026 12:43:49.247] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[24Dec2026 12:43:49.247] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[24Dec2026 12:43:49.247] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[24Dec2026 12:43:49.257] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[24Dec2026 12:43:49.313] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.7/8ab114ac385e6dbdad5efafe28aba4df8120915f/mixin-0.8.7.jar!/ Service=ModLauncher Env=CLIENT
+[24Dec2026 12:43:50.135] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[24Dec2026 12:43:50.333] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forge_userdev_client' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.minecraft/assets, --assetIndex, 34, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[24Dec2026 12:43:51.937] [Datafixer Bootstrap #0/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 307 Datafixer optimizations took 456 milliseconds
+[24Dec2026 12:43:55.765] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/celular-26.3/.gradle/mavenizer/repo/net/minecraftforge/forge/26.3-66.1.5/forge-26.3-66.1.5.jar%230!/assets/.mcassetsroot' uses unexpected schema
+[24Dec2026 12:43:55.766] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/celular-26.3/.gradle/mavenizer/repo/net/minecraftforge/forge/26.3-66.1.5/forge-26.3-66.1.5.jar%230!/data/.mcassetsroot' uses unexpected schema
+[24Dec2026 12:43:55.787] [Render thread/INFO] [com.mojang.authlib.services.MinecraftServicesDiscoveryService/]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[24Dec2026 12:43:55.803] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[24Dec2026 12:43:55.911] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.4.3+4
+[24Dec2026 12:43:55.933] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App name: Minecraft
+[24Dec2026 12:43:55.933] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App version: 26.3
+[24Dec2026 12:43:55.934] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[24Dec2026 12:43:55.934] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: SDL revision: SDL-3.4.14--128-NOTFOUND
+[24Dec2026 12:43:57.969] [Render thread/ERROR] [net.minecraft.client.Minecraft/]: Failed to create backend OpenGL
+com.mojang.renderpearl.api.device.BackendCreationException: Failed to create window for OpenGL context: Couldn't find matching GLX visual
+	at TRANSFORMER/minecraft@26.3/com.mojang.renderpearl.backend.opengl.GlDevice.<init>(GlDevice.java:77) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.renderpearl.backend.opengl.GlBackend.createDevice(GlBackend.java:76) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.<init>(Minecraft.java:491) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:272) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[24Dec2026 12:43:58.000] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Optional FeatureSet [NV Diagnostic Checkpoint] not supported
+[24Dec2026 12:43:58.000] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Enabling optional FeatureSet [Wireframe]
+[24Dec2026 12:43:58.000] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Enabling optional FeatureSet [Calibrated Timestamps]
+[24Dec2026 12:43:58.000] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Enabling optional FeatureSet [EXT MultiDraw]
+[24Dec2026 12:43:58.000] [Render thread/INFO] [com.mojang.renderpearl.backend.vulkan.VulkanBackend/]: Optional FeatureSet [AMD Buffer Marker] not supported
+[24Dec2026 12:43:58.089] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics backend Vulkan, using drivers: 1.4.354 llvmpipe Mesa 26.2.4-1ubuntu1~26.04.1 (LLVM 22.1.2)
+[24Dec2026 12:43:58.089] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device: llvmpipe (LLVM 22.1.2, 256 bits) (0x10005)
+[24Dec2026 12:43:58.089] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device extensions: VK_EXT_calibrated_timestamps (D), VK_KHR_synchronization2 (D), VK_EXT_multi_draw (D), VK_EXT_vertex_attribute_divisor (D), VK_KHR_swapchain (D), VK_KHR_surface (I), VK_KHR_push_descriptor (D), VK_KHR_xlib_surface (I), VK_EXT_debug_utils (I), VK_KHR_dynamic_rendering (D)
+[24Dec2026 12:43:58.098] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: Created window using SDL video driver: x11
+[24Dec2026 12:43:58.189] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 66.1.5, for MC 26.3 with MCP 20260918.230105
+[24Dec2026 12:43:58.190] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v66.1.5 Initialized
+[24Dec2026 12:43:58.210] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Opening jdk.naming.dns/com.sun.jndi.dns to java.naming
+[24Dec2026 12:43:58.909] [Download-1/INFO] [com.mojang.realmsclient.client.RealmsClient/]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[24Dec2026 12:43:58.910] [Download-1/ERROR] [com.mojang.realmsclient.client.RealmsClient/]: Failed to fetch Realms feature flags
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:622) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.fetchFeatureFlags(RealmsClient.java:177) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) [?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
+[24Dec2026 12:43:59.084] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, vanilla, mod:forge, mod:celular
+[24Dec2026 12:43:59.121] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/celular-26.3/run/config/forge-client.toml is not correct. Correcting
+[24Dec2026 12:43:59.122] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[24Dec2026 12:43:59.122] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[24Dec2026 12:43:59.122] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[24Dec2026 12:43:59.264] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[24Dec2026 12:43:59.516] [Worker-Main-3/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-17.0.01.hex, loading
+[24Dec2026 12:43:59.532] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_pua-17.0.01.hex, loading
+[24Dec2026 12:43:59.766] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 66.1.5 Target: 66.1.13
+[24Dec2026 12:43:59.799] [Worker-Main-3/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-17.0.01.hex, loading
+[24Dec2026 12:44:03.203] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:185) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.init(Library.java:66) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:112) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:103) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:120) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:43) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503) ~[?:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:75) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[24Dec2026 12:44:03.207] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[24Dec2026 12:44:03.230] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[24Dec2026 12:44:03.231] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[24Dec2026 12:44:03.232] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[24Dec2026 12:44:03.235] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[24Dec2026 12:44:03.237] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[24Dec2026 12:44:03.239] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[24Dec2026 12:44:03.327] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x0 minecraft:textures/atlas/items.png-atlas
+[24Dec2026 12:44:03.341] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[24Dec2026 12:44:03.349] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[24Dec2026 12:44:03.350] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[24Dec2026 12:44:03.350] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[24Dec2026 12:44:05.960] [Worker-Main-2/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1866 advancements
+[24Dec2026 12:44:06.382] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 26.3
+[24Dec2026 12:44:06.383] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[24Dec2026 12:44:06.655] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 0 persistent chunks...
+[24Dec2026 12:44:06.666] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[24Dec2026 12:44:06.685] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[24Dec2026 12:44:06.691] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[24Dec2026 12:44:06.748] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[24Dec2026 12:44:07.499] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 48 chunks for player spawn...
+[24Dec2026 12:44:07.505] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparando área de aparición: 16 %
+[24Dec2026 12:44:07.506] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparando área de aparición: 16 %
+[24Dec2026 12:44:07.671] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparando área de aparición: 16 %
+[24Dec2026 12:44:08.203] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparando área de aparición: 20 %
+[24Dec2026 12:44:08.500] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Time elapsed: 1845 ms
+[24Dec2026 12:44:08.847] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:77f70b4b] logged in with entity id 2 at (0.5, -60.0, 4.5)
+[24Dec2026 12:44:08.872] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev se conectó
+[24Dec2026 12:44:09.034] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 6, from 10
+[24Dec2026 12:44:09.043] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 5, from 0
+[24Dec2026 12:44:09.046] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[24Dec2026 12:44:09.153] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST inicio pasos=667
+[24Dec2026 12:44:09.233] [Render thread/WARN] [net.minecraft.client.renderer.ShaderManager/]: Requested post effect does not exist: minecraft:end_of_frame
+[24Dec2026 12:44:09.270] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[24Dec2026 12:44:09.691] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[24Dec2026 12:44:10.164] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[24Dec2026 12:44:10.370] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[24Dec2026 12:44:10.371] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[24Dec2026 12:44:10.851] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[24Dec2026 12:44:10.851] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[24Dec2026 12:44:11.688] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[24Dec2026 12:44:11.688] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[24Dec2026 12:44:11.856] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[24Dec2026 12:44:11.856] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[24Dec2026 12:44:12.136] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[24Dec2026 12:44:12.136] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[24Dec2026 12:44:12.442] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[24Dec2026 12:44:12.443] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[24Dec2026 12:44:19.148] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Argumento incorrecto
+[24Dec2026 12:44:19.149] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule sendCommandFeedback false<--[AQUÍ]
+[24Dec2026 12:44:19.149] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Argumento incorrecto
+[24Dec2026 12:44:19.149] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule logAdminCommands false<--[AQUÍ]
+[24Dec2026 12:44:19.800] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Modo de juego de Dev cambiado a Creativo
+[24Dec2026 12:44:19.801] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: minecraft:overworld establecido en 6000 tic(s)
+[24Dec2026 12:44:19.801] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Argumento incorrecto
+[24Dec2026 12:44:19.801] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule doDaylightCycle false<--[AQUÍ]
+[24Dec2026 12:44:19.801] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Cambiando el tiempo a soleado
+[24Dec2026 12:44:19.801] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Argumento incorrecto
+[24Dec2026 12:44:19.802] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule doWeatherCycle false<--[AQUÍ]
+[24Dec2026 12:44:19.802] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Argumento incorrecto
+[24Dec2026 12:44:19.802] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule randomTickSpeed 0<--[AQUÍ]
+[24Dec2026 12:44:19.802] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Argumento incorrecto
+[24Dec2026 12:44:19.802] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule doMobSpawning false<--[AQUÍ]
+[24Dec2026 12:44:19.810] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: No se encontraron ítems en el inventario de Dev
+[24Dec2026 12:44:19.825] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 1 espacio(s) reemplazado(s) en Dev con [Celular]
+[24Dec2026 12:44:19.828] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 1 espacio(s) reemplazado(s) en Dev con [Bocina Bluetooth]
+[24Dec2026 12:44:19.829] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 1 espacio(s) reemplazado(s) en Dev con [Audífonos]
+[24Dec2026 12:44:19.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 6, -60, -6 cambiado
+[24Dec2026 12:44:19.837] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 8, -60, -6 cambiado
+[24Dec2026 12:44:19.837] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 7, -60, -7 cambiado
+[24Dec2026 12:44:19.842] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, 6.500000
+[24Dec2026 12:44:19.854] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Modo de juego cambiado a Creativo
+[24Dec2026 12:44:22.855] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 957 bloque(s) llenado(s) con éxito
+[24Dec2026 12:44:22.888] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Elemento "minecraft:spruce" colocado en 50, -60, -7
+[24Dec2026 12:44:22.908] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Elemento "minecraft:spruce" colocado en 53, -60, -3
+[24Dec2026 12:44:22.913] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Elemento "minecraft:spruce" colocado en 55, -60, 2
+[24Dec2026 12:44:22.918] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Elemento "minecraft:spruce" colocado en 52, -60, 6
+[24Dec2026 12:44:22.920] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Elemento "minecraft:spruce" colocado en 57, -60, -8
+[24Dec2026 12:44:22.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Elemento "minecraft:spruce" colocado en 58, -60, 6
+[24Dec2026 12:44:22.928] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Elemento "minecraft:spruce" colocado en 48, -60, 9
+[24Dec2026 12:44:22.933] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Elemento "minecraft:spruce" colocado en 47, -60, -10
+[24Dec2026 12:44:22.936] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 46, -60, -2 cambiado
+[24Dec2026 12:44:22.944] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 47, -60, 2 cambiado
+[24Dec2026 12:44:22.953] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Entidad Gólem de nieve generada
+[24Dec2026 12:44:22.977] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Entidad Oveja generada
+[24Dec2026 12:44:22.989] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Entidad Zorro generada
+[24Dec2026 12:44:22.990] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 39.500000, -60.000000, 0.500000
+[24Dec2026 12:44:29.468] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_inicio_claro
+[24Dec2026 12:44:31.971] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_fundas_navidad
+[24Dec2026 12:44:32.229] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: funda_puesta 1 celular:phone
+[24Dec2026 12:44:34.307] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_fundas_disenos
+[24Dec2026 12:44:36.439] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_fundas_mia
+[24Dec2026 12:44:38.697] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_marco_santa
+[24Dec2026 12:44:41.050] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_marco_reno
+[24Dec2026 12:44:43.341] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_marco_nieve
+[24Dec2026 12:44:45.655] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_marco_baston
+[24Dec2026 12:44:47.955] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_marco_pino
+[24Dec2026 12:44:50.261] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_marco_foquitos
+[24Dec2026 12:44:52.408] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_oscuro_ajustes
+[24Dec2026 12:44:54.512] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_oscuro_inicio
+[24Dec2026 12:44:58.135] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_camara_1_normal
+[24Dec2026 12:44:59.147] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_camara_2_calido
+[24Dec2026 12:45:00.138] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_camara_3_atardecer
+[24Dec2026 12:45:01.156] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_camara_4_frio
+[24Dec2026 12:45:02.197] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_camara_5_rosa
+[24Dec2026 12:45:03.193] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_camara_6_noche
+[24Dec2026 12:45:04.200] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_camara_7_navidad
+[24Dec2026 12:45:05.228] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_camara_8_nevada
+[24Dec2026 12:45:06.203] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_camara_9_foquitos
+[24Dec2026 12:45:08.365] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_camara_zoom
+[24Dec2026 12:45:08.656] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 42.000000, -60.000000, 0.500000
+[24Dec2026 12:45:11.158] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_camara_selfie
+[24Dec2026 12:45:16.555] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_galeria_foto
+[24Dec2026 12:45:16.814] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 39.500000, -60.000000, 0.500000
+[24Dec2026 12:45:19.331] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_3d_barra
+[24Dec2026 12:45:21.505] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_3d_mano
+[24Dec2026 12:45:23.336] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 1.000000, -60.000000, -1.200000
+[24Dec2026 12:45:24.499] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_3d_santa
+[24Dec2026 12:45:24.754] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 1.000000, -60.000000, -1.200000
+[24Dec2026 12:45:25.875] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_3d_reno
+[24Dec2026 12:45:26.132] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 1.000000, -60.000000, -1.200000
+[24Dec2026 12:45:27.246] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_3d_nieve
+[24Dec2026 12:45:27.504] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 1.000000, -60.000000, -1.200000
+[24Dec2026 12:45:28.657] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_3d_baston
+[24Dec2026 12:45:28.944] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 1.000000, -60.000000, -1.200000
+[24Dec2026 12:45:30.091] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_3d_pino
+[24Dec2026 12:45:30.344] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 1.000000, -60.000000, -1.200000
+[24Dec2026 12:45:31.493] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_3d_foquitos
+[24Dec2026 12:45:31.800] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 1.000000, -60.000000, -1.200000
+[24Dec2026 12:45:32.947] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_3d_zorrito
+[24Dec2026 12:45:33.230] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 1.000000, -60.000000, -1.200000
+[24Dec2026 12:45:34.349] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_3d_p_corazones
+[24Dec2026 12:45:34.631] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 1.500000, -60.000000, -1.000000
+[24Dec2026 12:45:35.948] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 0_3d_foquitos_atras
+[24Dec2026 12:45:36.207] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 9 ítem(s) eliminado(s) de Dev
+[24Dec2026 12:45:36.209] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 1 espacio(s) reemplazado(s) en Dev con [Celular]
+[24Dec2026 12:45:36.209] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 1 espacio(s) reemplazado(s) en Dev con [Bocina Bluetooth]
+[24Dec2026 12:45:36.210] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 1 espacio(s) reemplazado(s) en Dev con [Audífonos]
+[24Dec2026 12:45:36.210] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, 6.500000
+[24Dec2026 12:45:37.706] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: apps_de_fabrica [3, 11, 1, 6, 23, 2, 5, 4]
+[24Dec2026 12:45:40.085] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_inicio_nuevo
+[24Dec2026 12:45:42.199] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_tienda
+[24Dec2026 12:45:43.701] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_tienda_abajo
+[24Dec2026 12:45:45.215] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_tienda_ficha
+[24Dec2026 12:45:46.705] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_tienda_ficha_abajo
+[24Dec2026 12:45:47.752] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_tienda_bajando
+[24Dec2026 12:45:49.547] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: apps_bajar
+[24Dec2026 12:45:50.998] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_tienda_mias
+[24Dec2026 12:45:53.077] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_inicio_punto
+[24Dec2026 12:45:54.997] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_hojita
+[24Dec2026 12:45:55.279] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: apps_hojita
+[24Dec2026 12:45:55.280] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: apps_quitar
+[24Dec2026 12:45:55.280] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: apps_basica_no_se_quita
+[24Dec2026 12:45:55.280] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: apps_sin_instalar_va_a_la_tienda
+[24Dec2026 12:45:56.695] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_sin_instalar
+[24Dec2026 12:45:59.157] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_inicio_todas
+[24Dec2026 12:46:00.450] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_inicio_pagina2
+[24Dec2026 12:46:02.536] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: mover_dock
+[24Dec2026 12:46:02.537] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: mover_aun_no
+[24Dec2026 12:46:03.302] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: mover_mantener_clic 17
+[24Dec2026 12:46:03.802] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_mover_levantada
+[24Dec2026 12:46:04.079] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: mover_acomodar [3, 11, 1, 6, 23, 2, 17, 5, 4, 24, 25, 18, 0, 21, 16, 14, 20, 13, 8, 7, 19, 15, 22, 10, 12, 9]
+[24Dec2026 12:46:05.854] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_mover_basura
+[24Dec2026 12:46:06.108] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: mover_quitar
+[24Dec2026 12:46:06.739] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_mover_quitada
+[24Dec2026 12:46:08.048] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_mover_basica
+[24Dec2026 12:46:08.301] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: mover_basica_se_queda
+[24Dec2026 12:46:09.007] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_mover_avisito
+[24Dec2026 12:46:09.293] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: mover_avisito_a_la_tienda
+[24Dec2026 12:46:10.226] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_mover_ficha
+[24Dec2026 12:46:12.435] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: mover_volver_a_bajar
+[24Dec2026 12:46:14.446] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: mover_clic_abre
+[24Dec2026 12:46:15.896] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_caminando
+[24Dec2026 12:46:16.191] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: caminar_con_celular 6.863747756910101
+[24Dec2026 12:46:17.753] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: caminar_se_detiene 0.0
+[24Dec2026 12:46:17.754] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, 6.500000
+[24Dec2026 12:46:18.482] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto a_peligro
+[24Dec2026 12:46:21.183] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: sigue_donde_estaba notes
+[24Dec2026 12:46:23.593] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto b_doodle_app
+[24Dec2026 12:46:32.950] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: doodle_solo_empieza
+[24Dec2026 12:46:44.956] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto b_doodle_robot_poco
+[24Dec2026 12:46:45.551] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto b_doodle_robot
+[24Dec2026 12:46:46.457] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto b_doodle_atino
+[24Dec2026 12:46:46.736] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: doodle_adivinar
+[24Dec2026 12:46:48.551] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: doodle_crear_sala
+[24Dec2026 12:46:48.851] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto b_doodle_sala_uno
+[24Dec2026 12:46:50.130] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: doodle_salir
+[24Dec2026 12:46:51.248] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto b_doodle_sala
+[24Dec2026 12:46:52.475] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto b_doodle_elegir
+[24Dec2026 12:46:53.680] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto b_doodle_dibujar
+[24Dec2026 12:46:54.898] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto b_doodle_adivinar
+[24Dec2026 12:46:55.777] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto b_doodle_casi
+[24Dec2026 12:46:56.996] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto b_doodle_muestra
+[24Dec2026 12:46:58.351] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto b_doodle_podio
+[24Dec2026 12:47:00.245] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto b_doodle_libre
+[24Dec2026 12:47:01.082] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto b_doodle_libre_guardado
+[24Dec2026 12:47:03.451] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto b_doodle_en_galeria
+[24Dec2026 12:47:04.231] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: caras_bots 
+[24Dec2026 12:47:05.781] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto d_boom_repartiendo
+[24Dec2026 12:47:10.607] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto d_boom_mesa
+[24Dec2026 12:47:12.382] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto d_boom_mesa2
+[24Dec2026 12:47:13.406] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto d_boom_abandonar
+[24Dec2026 12:47:15.551] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto d_boom_app
+[24Dec2026 12:47:19.339] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: boom_no_se_abre_solo
+[24Dec2026 12:47:20.401] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: boom_abandonar
+[24Dec2026 12:47:27.037] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto d_boom_mesa_3
+[24Dec2026 12:47:29.580] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto e_draft_app
+[24Dec2026 12:47:30.898] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto e_draft_app_abajo
+[24Dec2026 12:47:32.657] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto e_draft_sala
+[24Dec2026 12:47:32.953] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: draft_sala 0
+[24Dec2026 12:47:34.126] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto e_draft_mi_turno_1
+[24Dec2026 12:48:24.955] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto e_draft_mi_turno_2
+[24Dec2026 12:48:30.527] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto e_draft_vendida
+[24Dec2026 12:50:17.485] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: draft_pregunta ¿Cuál se esconde mejor?
+[24Dec2026 12:50:19.792] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto e_draft_duelo_escoge_1
+[24Dec2026 12:50:21.698] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: draft_pregunta ¿Cuál se esconde mejor?
+[24Dec2026 12:50:25.839] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto e_draft_duelo_voltea_1
+[24Dec2026 12:50:28.077] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: draft_pregunta ¿Cuál es más inteligente?
+[24Dec2026 12:50:33.500] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: draft_pregunta ¿Cuál es más inteligente?
+[24Dec2026 12:50:37.629] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto e_draft_duelo_voltea_2
+[24Dec2026 12:50:39.608] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: draft_pregunta ¿Cuál es más raro de encontrar?
+[24Dec2026 12:50:41.957] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto e_draft_duelo_escoge_3
+[24Dec2026 12:50:45.580] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: draft_pregunta ¿Cuál es más raro de encontrar?
+[24Dec2026 12:50:52.156] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: draft_pregunta ¿Cuál nada mejor?
+[24Dec2026 12:50:58.227] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: draft_pregunta ¿Cuál nada mejor?
+[24Dec2026 12:51:04.597] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: draft_pregunta ¿Cuál es más rápido?
+[24Dec2026 12:51:09.692] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: draft_pregunta ¿Cuál es más rápido?
+[24Dec2026 12:51:16.202] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: draft_termina 3
+[24Dec2026 12:51:17.410] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto e_draft_final
+[24Dec2026 12:51:22.958] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto e_draft_final_puntos
+[24Dec2026 12:51:24.798] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: draft_clasico 4
+[24Dec2026 12:51:27.128] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto e_draft_clasico_pregunta
+[24Dec2026 12:51:32.890] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto e_draft_seis
+[24Dec2026 12:51:33.796] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto e_draft_abandonar
+[24Dec2026 12:51:35.003] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: draft_abandonar
+[24Dec2026 12:51:35.338] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 3 ítem(s) eliminado(s) de Dev
+[24Dec2026 12:51:35.339] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 1 espacio(s) reemplazado(s) en Dev con [Espada de diamante]
+[24Dec2026 12:51:35.340] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 1 espacio(s) reemplazado(s) en Dev con [Celular rojo]
+[24Dec2026 12:51:35.340] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, 6.500000
+[24Dec2026 12:51:38.150] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto f_k_con_espada
+[24Dec2026 12:51:38.441] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: k_no_quita_lo_de_la_mano
+[24Dec2026 12:51:39.855] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto f_k_con_espada_afuera
+[24Dec2026 12:51:40.884] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: k_todo_en_su_lugar
+[24Dec2026 12:51:40.984] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Modo de juego de Dev cambiado a Supervivencia
+[24Dec2026 12:51:41.017] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Modo de juego cambiado a Supervivencia
+[24Dec2026 12:51:43.139] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto f_bolsillo_vacio
+[24Dec2026 12:51:44.354] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: bolsillo_cursor
+[24Dec2026 12:51:45.277] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: bolsillo_puesto
+[24Dec2026 12:51:45.577] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto f_bolsillo_puesto
+[24Dec2026 12:51:45.853] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Argumento incorrecto
+[24Dec2026 12:51:45.853] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule doImmediateRespawn true<--[AQUÍ]
+[24Dec2026 12:51:45.857] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev murió
+[24Dec2026 12:51:45.862] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Mataste a Dev
+[24Dec2026 12:51:45.890] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev murió
+[24Dec2026 12:51:48.599] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: bolsillo_despues_de_morir
+[24Dec2026 12:51:48.602] [Server thread/INFO] [com.celular.Celular/]: AUTOTEST bolsillo en el servidor=celular:phone_red|0|-25160|-1
+[24Dec2026 12:51:48.603] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, 6.500000
+[24Dec2026 12:51:51.634] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto f_bolsillo_abierto
+[24Dec2026 12:51:51.886] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: bolsillo_k
+[24Dec2026 12:51:54.075] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: bolsillo_sacar
+[24Dec2026 12:51:54.077] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Modo de juego de Dev cambiado a Creativo
+[24Dec2026 12:51:54.077] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 1 ítem(s) eliminado(s) de Dev
+[24Dec2026 12:51:54.078] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 1 espacio(s) reemplazado(s) en Dev con [Celular]
+[24Dec2026 12:51:54.078] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 1 espacio(s) reemplazado(s) en Dev con [Bocina Bluetooth]
+[24Dec2026 12:51:54.079] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 1 espacio(s) reemplazado(s) en Dev con [Audífonos]
+[24Dec2026 12:51:54.108] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Modo de juego cambiado a Creativo
+[24Dec2026 12:51:55.025] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 999 bloque(s) llenado(s) con éxito
+[24Dec2026 12:51:55.036] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 910 bloque(s) llenado(s) con éxito
+[24Dec2026 12:51:55.052] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 825 bloque(s) llenado(s) con éxito
+[24Dec2026 12:51:55.070] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 744 bloque(s) llenado(s) con éxito
+[24Dec2026 12:51:55.080] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 667 bloque(s) llenado(s) con éxito
+[24Dec2026 12:51:55.092] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 594 bloque(s) llenado(s) con éxito
+[24Dec2026 12:51:55.099] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 525 bloque(s) llenado(s) con éxito
+[24Dec2026 12:51:55.103] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 460 bloque(s) llenado(s) con éxito
+[24Dec2026 12:51:55.108] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 399 bloque(s) llenado(s) con éxito
+[24Dec2026 12:51:55.111] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 342 bloque(s) llenado(s) con éxito
+[24Dec2026 12:51:55.123] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 289 bloque(s) llenado(s) con éxito
+[24Dec2026 12:51:55.129] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Elemento "minecraft:oak" colocado en -14, -60, 84
+[24Dec2026 12:51:55.136] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Elemento "minecraft:birch" colocado en 15, -60, 86
+[24Dec2026 12:51:55.138] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Elemento "minecraft:birch" colocado en -19, -60, 78
+[24Dec2026 12:51:55.145] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Elemento "minecraft:oak" colocado en 20, -60, 77
+[24Dec2026 12:51:55.147] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Elemento "minecraft:oak" colocado en -8, -60, 90
+[24Dec2026 12:51:55.149] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Entidad Vaca generada
+[24Dec2026 12:51:55.150] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Entidad Oveja generada
+[24Dec2026 12:51:55.151] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Entidad Cerdo generada
+[24Dec2026 12:51:55.151] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Entidad Vaca generada
+[24Dec2026 12:51:55.159] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 136 bloque(s) llenado(s) con éxito
+[24Dec2026 12:51:55.162] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 136 bloque(s) llenado(s) con éxito
+[24Dec2026 12:51:55.163] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, 60.500000
+[24Dec2026 12:52:01.537] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_contigo
+[24Dec2026 12:52:01.799] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: letras_contigo 0 8
+[24Dec2026 12:52:03.446] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_anillo
+[24Dec2026 12:52:03.703] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: letras_anillo 7 8
+[24Dec2026 12:52:05.350] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_cielo
+[24Dec2026 12:52:05.641] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: letras_cielo 1 8
+[24Dec2026 12:52:07.325] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_criaturas
+[24Dec2026 12:52:07.587] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: letras_criaturas 2 8
+[24Dec2026 12:52:09.244] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_cerro
+[24Dec2026 12:52:09.498] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: letras_cerro 3 8
+[24Dec2026 12:52:11.105] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_camino
+[24Dec2026 12:52:11.398] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: letras_camino 0 8
+[24Dec2026 12:52:11.562] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 48.500000, -59.000000, 58.500000
+[24Dec2026 12:52:13.084] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_pared
+[24Dec2026 12:52:13.344] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: letras_pared 5 8
+[24Dec2026 12:52:13.446] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 97.500000, -60.000000, 60.500000
+[24Dec2026 12:52:16.881] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_terreno_suelo
+[24Dec2026 12:52:17.197] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: letras_terreno_suelo 8 1
+[24Dec2026 12:52:18.225] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_terreno_suelo_abre
+[24Dec2026 12:52:18.541] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: letras_terreno_suelo_abre 8 1
+[24Dec2026 12:52:19.607] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_terreno_suelo_brota
+[24Dec2026 12:52:19.892] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: letras_terreno_suelo_brota 8 1
+[24Dec2026 12:52:20.094] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 1247 bloque(s) llenado(s) con éxito
+[24Dec2026 12:52:21.892] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_terreno_lava_sale
+[24Dec2026 12:52:22.176] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: letras_terreno_lava_sale 8 2
+[24Dec2026 12:52:23.253] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_terreno_lava
+[24Dec2026 12:52:23.507] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: letras_terreno_lava 8 2
+[24Dec2026 12:52:23.638] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 1247 bloque(s) llenado(s) con éxito
+[24Dec2026 12:52:25.437] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_terreno_agua_sale
+[24Dec2026 12:52:25.688] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: letras_terreno_agua_sale 8 3
+[24Dec2026 12:52:26.697] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_terreno_agua
+[24Dec2026 12:52:26.948] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: letras_terreno_agua 8 3
+[24Dec2026 12:52:27.057] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 1247 bloque(s) llenado(s) con éxito
+[24Dec2026 12:52:27.068] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 1935 bloque(s) llenado(s) con éxito
+[24Dec2026 12:52:28.950] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_terreno_piedra_rompe
+[24Dec2026 12:52:29.243] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: letras_terreno_piedra_rompe 8 4
+[24Dec2026 12:52:30.282] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_terreno_piedra
+[24Dec2026 12:52:30.555] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: letras_terreno_piedra 8 4
+[24Dec2026 12:52:30.656] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 85, -60, 71 cambiado
+[24Dec2026 12:52:30.657] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 92, -55, 71 cambiado
+[24Dec2026 12:52:30.657] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 99, -50, 71 cambiado
+[24Dec2026 12:52:30.657] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 106, -58, 71 cambiado
+[24Dec2026 12:52:30.657] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 113, -53, 71 cambiado
+[24Dec2026 12:52:30.657] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 120, -48, 71 cambiado
+[24Dec2026 12:52:30.657] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 87, -56, 71 cambiado
+[24Dec2026 12:52:30.658] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 94, -51, 71 cambiado
+[24Dec2026 12:52:30.658] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 101, -59, 71 cambiado
+[24Dec2026 12:52:30.658] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 108, -54, 71 cambiado
+[24Dec2026 12:52:30.658] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 115, -49, 71 cambiado
+[24Dec2026 12:52:30.658] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 122, -57, 71 cambiado
+[24Dec2026 12:52:30.658] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 89, -52, 71 cambiado
+[24Dec2026 12:52:30.658] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 96, -60, 71 cambiado
+[24Dec2026 12:52:30.659] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 103, -55, 71 cambiado
+[24Dec2026 12:52:30.659] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 110, -50, 71 cambiado
+[24Dec2026 12:52:30.659] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 117, -58, 71 cambiado
+[24Dec2026 12:52:30.659] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 124, -53, 71 cambiado
+[24Dec2026 12:52:30.659] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 91, -48, 71 cambiado
+[24Dec2026 12:52:30.659] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 98, -56, 71 cambiado
+[24Dec2026 12:52:30.659] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 105, -51, 71 cambiado
+[24Dec2026 12:52:30.660] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 112, -59, 71 cambiado
+[24Dec2026 12:52:30.660] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 119, -54, 71 cambiado
+[24Dec2026 12:52:30.660] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 86, -49, 71 cambiado
+[24Dec2026 12:52:30.660] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 93, -57, 71 cambiado
+[24Dec2026 12:52:30.660] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 100, -52, 71 cambiado
+[24Dec2026 12:52:30.660] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 107, -60, 71 cambiado
+[24Dec2026 12:52:30.660] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 114, -55, 71 cambiado
+[24Dec2026 12:52:30.660] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 121, -50, 71 cambiado
+[24Dec2026 12:52:30.661] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 88, -58, 71 cambiado
+[24Dec2026 12:52:30.661] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 95, -53, 71 cambiado
+[24Dec2026 12:52:30.661] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 102, -48, 71 cambiado
+[24Dec2026 12:52:30.661] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 109, -56, 71 cambiado
+[24Dec2026 12:52:30.661] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 116, -51, 71 cambiado
+[24Dec2026 12:52:30.661] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 123, -59, 71 cambiado
+[24Dec2026 12:52:30.661] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 90, -54, 71 cambiado
+[24Dec2026 12:52:30.661] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 97, -49, 71 cambiado
+[24Dec2026 12:52:30.661] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 104, -57, 71 cambiado
+[24Dec2026 12:52:30.661] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 111, -52, 71 cambiado
+[24Dec2026 12:52:30.661] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Bloque en 118, -60, 71 cambiado
+[24Dec2026 12:52:32.502] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_terreno_cueva_rompe
+[24Dec2026 12:52:32.774] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST FALLO en terreno cueva_rompe: java.lang.AssertionError: letras_terreno_cueva_rompe 8 4
+[24Dec2026 12:52:32.774] [Render thread/ERROR] [com.celular.Celular/]: AUTOTEST
+java.lang.AssertionError: letras_terreno_cueva_rompe 8 4
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.check(AutoTest.java:98) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.lambda$terreno$1(AutoTest.java:895) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.tickRun(AutoTest.java:86) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.tick(AutoTest.java:45) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.Ticker.run(Ticker.java:46) ~[main/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[24Dec2026 12:52:33.776] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_terreno_cueva
+[24Dec2026 12:52:34.035] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST FALLO en terreno cueva: java.lang.AssertionError: letras_terreno_cueva 8 4
+[24Dec2026 12:52:34.035] [Render thread/ERROR] [com.celular.Celular/]: AUTOTEST
+java.lang.AssertionError: letras_terreno_cueva 8 4
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.check(AutoTest.java:98) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.lambda$terreno$1(AutoTest.java:895) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.tickRun(AutoTest.java:86) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.tick(AutoTest.java:45) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.Ticker.run(Ticker.java:46) ~[main/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[24Dec2026 12:52:34.212] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 1975 bloque(s) llenado(s) con éxito
+[24Dec2026 12:52:34.214] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 196 bloque(s) llenado(s) con éxito
+[24Dec2026 12:52:34.214] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 9 bloque(s) llenado(s) con éxito
+[24Dec2026 12:52:36.035] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_terreno_arbol_abre
+[24Dec2026 12:52:36.290] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST FALLO en terreno arbol_abre: java.lang.AssertionError: letras_terreno_arbol_abre 8 1
+[24Dec2026 12:52:36.291] [Render thread/ERROR] [com.celular.Celular/]: AUTOTEST
+java.lang.AssertionError: letras_terreno_arbol_abre 8 1
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.check(AutoTest.java:98) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.lambda$terreno$1(AutoTest.java:895) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.tickRun(AutoTest.java:86) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.tick(AutoTest.java:45) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.Ticker.run(Ticker.java:46) ~[main/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[24Dec2026 12:52:37.392] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_terreno_arbol_sale
+[24Dec2026 12:52:37.650] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST FALLO en terreno arbol_sale: java.lang.AssertionError: letras_terreno_arbol_sale 8 1
+[24Dec2026 12:52:37.650] [Render thread/ERROR] [com.celular.Celular/]: AUTOTEST
+java.lang.AssertionError: letras_terreno_arbol_sale 8 1
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.check(AutoTest.java:98) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.lambda$terreno$1(AutoTest.java:895) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.tickRun(AutoTest.java:86) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.tick(AutoTest.java:45) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.Ticker.run(Ticker.java:46) ~[main/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[24Dec2026 12:52:38.750] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_terreno_arbol
+[24Dec2026 12:52:39.003] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST FALLO en terreno arbol: java.lang.AssertionError: letras_terreno_arbol 8 1
+[24Dec2026 12:52:39.003] [Render thread/ERROR] [com.celular.Celular/]: AUTOTEST
+java.lang.AssertionError: letras_terreno_arbol 8 1
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.check(AutoTest.java:98) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.lambda$terreno$1(AutoTest.java:895) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.tickRun(AutoTest.java:86) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.tick(AutoTest.java:45) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.Ticker.run(Ticker.java:46) ~[main/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[24Dec2026 12:52:39.127] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 202 bloque(s) llenado(s) con éxito
+[24Dec2026 12:52:39.826] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, 60.500000
+[24Dec2026 12:52:41.242] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_cerro_brota
+[24Dec2026 12:52:41.552] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a -13.500000, -60.000000, 79.500000
+[24Dec2026 12:52:43.077] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_arbol
+[24Dec2026 12:52:43.379] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 81 bloque(s) llenado(s) con éxito
+[24Dec2026 12:52:43.379] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, 184.000000, 60.500000
+[24Dec2026 12:52:47.449] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_nubes_cielo
+[24Dec2026 12:52:47.757] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, 184.000000, 60.500000
+[24Dec2026 12:52:49.286] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_nubes_contigo
+[24Dec2026 12:52:49.597] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, 20.500000
+[24Dec2026 12:52:51.126] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: letras_piso
+[24Dec2026 12:52:51.731] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_piso_antes
+[24Dec2026 12:52:52.045] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 4.500000, -60.000000, 11.500000
+[24Dec2026 12:52:53.807] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_piso_despues
+[24Dec2026 12:52:54.104] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 4.500000, -60.000000, -2.500000
+[24Dec2026 12:52:55.044] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_se_queda_atras
+[24Dec2026 12:52:55.302] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, 60.500000
+[24Dec2026 12:52:56.234] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_sin_neon
+[24Dec2026 12:52:56.651] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Esa posición no está cargada
+[24Dec2026 12:52:56.652] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Esa posición no está cargada
+[24Dec2026 12:52:56.652] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, 26.500000
+[24Dec2026 12:53:02.277] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_corriendo_1
+[24Dec2026 12:53:06.600] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_corriendo_2
+[24Dec2026 12:53:11.157] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_corriendo_3
+[24Dec2026 12:53:15.704] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_corriendo_4
+[24Dec2026 12:53:20.207] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_corriendo_5
+[24Dec2026 12:53:21.029] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST FALLO en frena: java.lang.AssertionError: letras_corriendo fuera=90 de 125 velocidad=5.6
+[24Dec2026 12:53:21.029] [Render thread/ERROR] [com.celular.Celular/]: AUTOTEST
+java.lang.AssertionError: letras_corriendo fuera=90 de 125 velocidad=5.6
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.check(AutoTest.java:98) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.lambda$enElMundo$26(AutoTest.java:1054) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.tickRun(AutoTest.java:86) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.AutoTest.tick(AutoTest.java:45) ~[main/:?]
+	at TRANSFORMER/celular@1.0.1+26.3/com.celular.client.Ticker.run(Ticker.java:46) ~[main/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[24Dec2026 12:53:23.292] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_letras_yo_afuera
+[24Dec2026 12:53:25.694] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_yo_escribiendo
+[24Dec2026 12:53:27.195] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_yo_escribiendo_atras
+[24Dec2026 12:53:29.012] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_yo_guardado
+[24Dec2026 12:53:29.300] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: minecraft:overworld establecido en 18000 tic(s)
+[24Dec2026 12:53:29.301] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, 60.500000
+[24Dec2026 12:53:32.043] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_linterna_suelo
+[24Dec2026 12:53:32.317] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: linterna_cadena 4 caras=123
+[24Dec2026 12:53:32.445] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, 60.500000
+[24Dec2026 12:53:34.005] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_linterna_lejos
+[24Dec2026 12:53:34.281] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 48.500000, -59.000000, 58.500000
+[24Dec2026 12:53:35.783] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_linterna_pared
+[24Dec2026 12:53:36.037] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, 60.500000
+[24Dec2026 12:53:37.600] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_linterna_afuera
+[24Dec2026 12:53:39.458] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_linterna_de_frente
+[24Dec2026 12:53:41.294] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: linterna_apagada 0
+[24Dec2026 12:53:41.294] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: minecraft:overworld establecido en 6000 tic(s)
+[24Dec2026 12:53:41.295] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 1 espacio(s) reemplazado(s) en Dev con [Celular]
+[24Dec2026 12:53:41.296] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, 6.500000
+[24Dec2026 12:53:43.298] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 1_bloqueo
+[24Dec2026 12:53:45.380] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 1_inicio
+[24Dec2026 12:53:48.178] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 1_inicio_cancion
+[24Dec2026 12:53:50.295] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_insta
+[24Dec2026 12:53:52.412] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_gallery
+[24Dec2026 12:53:54.532] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_phone
+[24Dec2026 12:53:56.657] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_patreon
+[24Dec2026 12:53:58.856] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_settings
+[24Dec2026 12:54:01.057] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_music
+[24Dec2026 12:54:03.256] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_weather
+[24Dec2026 12:54:05.457] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_compass
+[24Dec2026 12:54:07.656] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_calc
+[24Dec2026 12:54:09.856] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_flash
+[24Dec2026 12:54:12.056] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_messages
+[24Dec2026 12:54:14.256] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_notes
+[24Dec2026 12:54:18.156] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_map
+[24Dec2026 12:54:20.356] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_wallet
+[24Dec2026 12:54:22.556] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_activity
+[24Dec2026 12:54:24.667] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_shop
+[24Dec2026 12:54:26.867] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_pet
+[24Dec2026 12:54:29.067] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_boom
+[24Dec2026 12:54:31.267] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_sleep
+[24Dec2026 12:54:33.467] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_mobdex
+[24Dec2026 12:54:35.667] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_xcraft
+[24Dec2026 12:54:37.867] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_cases
+[24Dec2026 12:54:43.367] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_insta
+[24Dec2026 12:54:45.267] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto c_notas
+[24Dec2026 12:54:48.167] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_camera
+[24Dec2026 12:54:51.068] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_camera_zoom
+[24Dec2026 12:54:51.368] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: camara_zoom 2.0
+[24Dec2026 12:54:54.268] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 2_app_camera_selfie
+[24Dec2026 12:55:01.167] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_inicio
+[24Dec2026 12:55:01.467] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: tiendas_lista 5
+[24Dec2026 12:55:02.968] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_inicio_abajo
+[24Dec2026 12:55:04.468] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_categoria
+[24Dec2026 12:55:05.967] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_buscar
+[24Dec2026 12:55:08.867] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_tienda
+[24Dec2026 12:55:09.167] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: tienda_abierta
+[24Dec2026 12:55:10.767] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_tienda_productos
+[24Dec2026 12:55:12.267] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_tienda_info
+[24Dec2026 12:55:14.568] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_tienda_fotos
+[24Dec2026 12:55:16.067] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_tienda_resenas
+[24Dec2026 12:55:17.367] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_tienda_arriba_resenas
+[24Dec2026 12:55:18.868] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_resena
+[24Dec2026 12:55:21.669] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_otra_tienda
+[24Dec2026 12:55:23.969] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_crear
+[24Dec2026 12:55:27.282] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: tienda_mia_guardada
+[24Dec2026 12:55:29.083] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 4.500000, -60.000000, -3.000000
+[24Dec2026 12:55:38.282] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: tienda_fotos_y_lugar
+[24Dec2026 12:55:41.082] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_editar
+[24Dec2026 12:55:42.582] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_editar_abajo
+[24Dec2026 12:55:44.082] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_editar_productos
+[24Dec2026 12:55:45.582] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_producto
+[24Dec2026 12:55:47.382] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_elegir_objeto
+[24Dec2026 12:55:50.182] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_mia
+[24Dec2026 12:55:52.982] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_shop_inicio_con_la_mia
+[24Dec2026 12:55:56.682] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_pet_adoptar
+[24Dec2026 12:55:59.482] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: mascota_adoptada
+[24Dec2026 12:56:01.182] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_pet_huevo
+[24Dec2026 12:56:03.982] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_pet_bebe
+[24Dec2026 12:56:05.182] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_pet_jugando
+[24Dec2026 12:56:06.982] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_pet_refri
+[24Dec2026 12:56:09.082] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_pet_comiendo
+[24Dec2026 12:56:12.882] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_pet_nino
+[24Dec2026 12:56:15.682] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: mascota_compras
+[24Dec2026 12:56:17.382] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_pet_vestido
+[24Dec2026 12:56:18.882] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_pet_tienda_comida
+[24Dec2026 12:56:20.382] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_pet_tienda_ropa
+[24Dec2026 12:56:21.882] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_pet_tienda_cuartos
+[24Dec2026 12:56:23.382] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_pet_misiones
+[24Dec2026 12:56:24.882] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_pet_equipo
+[24Dec2026 12:56:28.882] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_pet_adulto
+[24Dec2026 12:56:30.982] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_pet_durmiendo
+[24Dec2026 12:56:34.282] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 7_boom_app
+[24Dec2026 12:56:37.082] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: boom_mesa_con_bots
+[24Dec2026 12:56:37.682] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 7_boom_sala
+[24Dec2026 12:56:40.486] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: boom_reparto
+[24Dec2026 12:56:40.786] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 7_boom_partida
+[24Dec2026 12:56:43.086] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 7_boom_mi_turno_1
+[24Dec2026 12:56:48.086] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 7_boom_mi_turno_2
+[24Dec2026 12:58:25.093] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST boom terminado=true
+[24Dec2026 12:58:26.893] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 7_boom_final
+[24Dec2026 12:58:32.993] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 8_mobdex_camara
+[24Dec2026 12:58:33.292] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: mobdex_apunta_al_cerdo
+[24Dec2026 12:58:35.895] [Server thread/INFO] [com.celular.Celular/]: AUTOTEST cerca: entity.minecraft.item id=986 dist=38.69677 vista=true
+[24Dec2026 12:58:35.895] [Server thread/INFO] [com.celular.Celular/]: AUTOTEST cerca: entity.minecraft.item id=987 dist=38.50047 vista=true
+[24Dec2026 12:58:35.895] [Server thread/INFO] [com.celular.Celular/]: AUTOTEST cerca: entity.minecraft.slime id=1141 dist=40.842144 vista=true
+[24Dec2026 12:58:35.895] [Server thread/INFO] [com.celular.Celular/]: AUTOTEST cerca: entity.minecraft.item id=1179 dist=3.7139122 vista=true
+[24Dec2026 12:58:35.895] [Server thread/INFO] [com.celular.Celular/]: AUTOTEST cerca: entity.minecraft.item id=1021 dist=30.765131 vista=true
+[24Dec2026 12:58:35.895] [Server thread/INFO] [com.celular.Celular/]: AUTOTEST cerca: entity.minecraft.item id=1022 dist=29.66637 vista=true
+[24Dec2026 12:58:35.895] [Server thread/INFO] [com.celular.Celular/]: AUTOTEST cerca: entity.minecraft.item id=973 dist=18.828138 vista=true
+[24Dec2026 12:58:35.895] [Server thread/INFO] [com.celular.Celular/]: AUTOTEST cerca: entity.minecraft.item id=984 dist=36.10156 vista=true
+[24Dec2026 12:58:35.895] [Server thread/INFO] [com.celular.Celular/]: AUTOTEST mobdex: foto=true datos={"caught":{"minecraft:pig":1798117113505},"gifts":[],"total":89}
+[24Dec2026 12:58:36.492] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: mobdex_foto_registra
+[24Dec2026 12:58:40.592] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 8_mobdex_lista
+[24Dec2026 12:58:42.392] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 8_mobdex_ficha
+[24Dec2026 12:58:43.992] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 8_mobdex_falta
+[24Dec2026 12:58:44.394] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 3 advancements
+[24Dec2026 12:58:46.792] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: mobdex_regalo {"caught":{"minecraft:pig":1798117113505,"minecraft:allay":1798117116894,"minecraft:axolotl":1798117116894,"minecraft:bat":1798117116894,"minecraft:blaze":1798117116894,"minecraft:bogged":1798117116894,"minecraft:camel":1798117116894,"minecraft:camel_husk":1798117116894,"minecraft:cave_spider":1798117116894,"minecraft:chicken":1798117116895,"minecraft:cow":1798117116895,"minecraft:creaking":1798117116895,"minecraft:dolphin":1798117116895,"minecraft:donkey":1798117116895},"gifts":[1],"total":89}
+[24Dec2026 12:58:47.192] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 8_mobdex_regalo
+[24Dec2026 12:58:51.992] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_xcraft_muro
+[24Dec2026 12:58:52.293] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: xcraft_muro
+[24Dec2026 12:58:54.493] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_xcraft_hilo
+[24Dec2026 12:58:56.592] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_xcraft_perfil
+[24Dec2026 12:58:58.692] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_xcraft_noticias
+[24Dec2026 12:59:00.292] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_xcraft_escribir
+[24Dec2026 12:59:03.992] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_xcraft_mi_post
+[24Dec2026 12:59:04.293] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: xcraft_postear
+[24Dec2026 12:59:07.092] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 3_mano_bloqueo
+[24Dec2026 12:59:08.892] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 3_mano_inicio
+[24Dec2026 12:59:10.692] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 3_mano_musica
+[24Dec2026 12:59:13.093] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, -1.700000
+[24Dec2026 12:59:14.392] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_texto_frente
+[24Dec2026 12:59:14.693] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 2.700000, -60.000000, 0.500000
+[24Dec2026 12:59:15.992] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_texto_derecha
+[24Dec2026 12:59:16.294] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 2.060000, -60.000000, -1.060000
+[24Dec2026 12:59:17.592] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_texto_34
+[24Dec2026 12:59:17.893] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a -1.700000, -60.000000, 0.500000
+[24Dec2026 12:59:19.092] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_texto_izquierda
+[24Dec2026 12:59:19.393] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, -1.700000
+[24Dec2026 12:59:20.592] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_oreja_frente
+[24Dec2026 12:59:20.893] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 2.700000, -60.000000, 0.500000
+[24Dec2026 12:59:22.092] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_oreja_derecha
+[24Dec2026 12:59:22.393] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 2.060000, -60.000000, -1.060000
+[24Dec2026 12:59:23.592] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_oreja_34
+[24Dec2026 12:59:23.893] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a -1.700000, -60.000000, 0.500000
+[24Dec2026 12:59:25.092] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_oreja_izquierda
+[24Dec2026 12:59:25.393] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 2.060000, -60.000000, -1.060000
+[24Dec2026 12:59:26.592] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_oreja_mira_abajo
+[24Dec2026 12:59:26.893] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 2.060000, -60.000000, -1.060000
+[24Dec2026 12:59:28.192] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_oreja_gira_cabeza
+[24Dec2026 12:59:28.693] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, -1.700000
+[24Dec2026 12:59:29.892] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_foto_frente
+[24Dec2026 12:59:30.193] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 2.700000, -60.000000, 0.500000
+[24Dec2026 12:59:31.392] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_foto_derecha
+[24Dec2026 12:59:31.693] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 2.060000, -60.000000, -1.060000
+[24Dec2026 12:59:32.892] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_foto_34
+[24Dec2026 12:59:33.193] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, -1.700000
+[24Dec2026 12:59:34.392] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_linterna_frente
+[24Dec2026 12:59:34.693] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 2.700000, -60.000000, 0.500000
+[24Dec2026 12:59:35.892] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_linterna_derecha
+[24Dec2026 12:59:36.193] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 2.060000, -60.000000, -1.060000
+[24Dec2026 12:59:37.393] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_linterna_34
+[24Dec2026 12:59:37.993] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, -1.700000
+[24Dec2026 12:59:39.192] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_audifonos_frente
+[24Dec2026 12:59:39.493] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 2.700000, -60.000000, 0.500000
+[24Dec2026 12:59:40.693] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_audifonos_derecha
+[24Dec2026 12:59:40.993] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 2.060000, -60.000000, -1.060000
+[24Dec2026 12:59:42.192] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 4_pose_audifonos_34
+[24Dec2026 12:59:42.793] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, 6.500000
+[24Dec2026 12:59:44.393] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: la letra de tono.mp3 se lee del .lrc de al lado (lista)
+[24Dec2026 12:59:44.393] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: las letras flotan y el subtítulo va en la línea correcta (8, Letras que flotan a tu alrededor)
+[24Dec2026 12:59:44.394] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: lo que está delante de la cámara cae en el centro de la pantalla (213.0,120.0 / 213.00003,120.0)
+[24Dec2026 12:59:45.192] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_letras_primera_persona
+[24Dec2026 12:59:46.699] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_letras_tercera_persona
+[24Dec2026 12:59:48.199] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_letras_de_frente
+[24Dec2026 12:59:48.501] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 3.300000, -60.000000, -2.300000
+[24Dec2026 12:59:49.799] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: letras alrededor del otro jugador (8)
+[24Dec2026 12:59:50.299] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_letras_de_otro
+[24Dec2026 12:59:51.499] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_pc_cancion_del_otro
+[24Dec2026 12:59:54.499] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_musica_letra
+[24Dec2026 12:59:54.799] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: se abre la letra completa
+[24Dec2026 12:59:55.899] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_musica_buscar_letra
+[24Dec2026 12:59:56.199] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: la caja de búsqueda trae el nombre de la canción (Celular Tono)
+[24Dec2026 12:59:57.099] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: la canción de la PC tiene pedido de letra
+[24Dec2026 12:59:59.699] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_pc_pestana
+[24Dec2026 13:00:00.899] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_pc_letra
+[24Dec2026 13:00:01.199] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: la canción de la PC avanza sola (16.6 s)
+[24Dec2026 13:00:02.099] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: llegan las estadísticas del servidor a la app de Actividad
+[24Dec2026 13:00:05.299] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_actividad_hoy
+[24Dec2026 13:00:07.099] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_actividad_semana
+[24Dec2026 13:00:08.599] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 9_actividad_logros
+[24Dec2026 13:00:09.600] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 7.500000, -60.000000, -3.600000
+[24Dec2026 13:00:11.599] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_bocinas
+[24Dec2026 13:00:11.900] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 6.500000, -60.000000, -4.400000
+[24Dec2026 13:00:13.399] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 5_bocina_cerca
+[24Dec2026 13:00:13.700] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 72 bloque(s) llenado(s) con éxito
+[24Dec2026 13:00:13.701] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 9 bloque(s) llenado(s) con éxito
+[24Dec2026 13:00:14.300] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: minecraft:overworld establecido en 18000 tic(s)
+[24Dec2026 13:00:14.300] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 5.000000, -60.000000, 3.000000
+[24Dec2026 13:00:17.299] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_noche_linterna_otro
+[24Dec2026 13:00:17.599] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: haz_otro 1 46
+[24Dec2026 13:00:17.900] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 7.000000, -60.000000, -3.000000
+[24Dec2026 13:00:19.899] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_noche_linterna_lado
+[24Dec2026 13:00:20.200] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 1.100000, -60.000000, -5.000000
+[24Dec2026 13:00:22.699] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_noche_encandila
+[24Dec2026 13:00:23.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Cambiando el tiempo a lluvioso
+[24Dec2026 13:00:23.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 5.000000, -60.000000, 3.000000
+[24Dec2026 13:00:26.499] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_noche_lluvia
+[24Dec2026 13:00:26.799] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Cambiando el tiempo a soleado
+[24Dec2026 13:00:26.800] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, 8.500000
+[24Dec2026 13:00:29.799] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_noche_mi_linterna
+[24Dec2026 13:00:30.099] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST ok: haz_mio 1 43
+[24Dec2026 13:00:30.400] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 0.500000, -60.000000, 1.500000
+[24Dec2026 13:00:33.399] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_noche_mi_linterna_pared
+[24Dec2026 13:00:33.700] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev teletransportado a 2.500000, -60.000000, 3.500000
+[24Dec2026 13:00:36.699] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST foto 6_noche_mi_linterna_3p
+[24Dec2026 13:00:37.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: minecraft:overworld establecido en 6000 tic(s)
+[24Dec2026 13:00:37.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 72 bloque(s) llenado(s) con éxito
+[24Dec2026 13:00:37.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: 9 bloque(s) llenado(s) con éxito
+[24Dec2026 13:00:37.999] [Render thread/INFO] [com.celular.Celular/]: AUTOTEST AUTOTEST_FIN fotos=264 fallos=6
+[24Dec2026 13:00:42.199] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[24Dec2026 13:00:42.247] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[24Dec2026 13:00:42.247] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[24Dec2026 13:00:42.257] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Desconectado/a
+[24Dec2026 13:00:42.259] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev se desconectó
+[24Dec2026 13:00:42.268] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[24Dec2026 13:00:42.268] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[24Dec2026 13:00:42.365] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[24Dec2026 13:00:42.462] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[24Dec2026 13:00:42.465] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
