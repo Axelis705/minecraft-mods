@@ -1,0 +1,885 @@
+[24Dec2026 16:01:06.496] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forge_userdev_client, --version, MOD_DEV, --assetIndex, 17, --assetsDir, /home/runner/.minecraft/assets, --gameDir, ., --mixin.config, axelis_core.mixins.json, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[24Dec2026 16:01:06.499] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[24Dec2026 16:01:06.499] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.2.4 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[24Dec2026 16:01:06.642] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-1.21.1/run/config/fml.toml is not correct. Correcting
+[24Dec2026 16:01:06.644] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[24Dec2026 16:01:06.645] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
+[24Dec2026 16:01:06.645] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[24Dec2026 16:01:06.645] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[24Dec2026 16:01:06.646] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[24Dec2026 16:01:06.646] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[24Dec2026 16:01:06.646] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[24Dec2026 16:01:06.647] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[24Dec2026 16:01:06.647] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[24Dec2026 16:01:06.647] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[24Dec2026 16:01:06.648] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[24Dec2026 16:01:06.648] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[24Dec2026 16:01:06.648] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[24Dec2026 16:01:06.659] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[24Dec2026 16:01:06.772] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.7/8ab114ac385e6dbdad5efafe28aba4df8120915f/mixin-0.8.7.jar!/ Service=ModLauncher Env=CLIENT
+[24Dec2026 16:01:07.810] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[24Dec2026 16:01:08.465] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[24Dec2026 16:01:08.469] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forge_userdev_client' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.minecraft/assets, --assetIndex, 17, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[24Dec2026 16:01:08.626] [main/WARN] [mixin/]: Error loading class: me/jellysquid/mods/sodium/client/render/chunk/compile/pipeline/BlockOcclusionCache (java.lang.ClassNotFoundException: me.jellysquid.mods.sodium.client.render.chunk.compile.pipeline.BlockOcclusionCache)
+[24Dec2026 16:01:08.628] [main/WARN] [mixin/]: Error loading class: org/embeddedt/embeddium/impl/render/chunk/compile/pipeline/BlockOcclusionCache (java.lang.ClassNotFoundException: org.embeddedt.embeddium.impl.render.chunk.compile.pipeline.BlockOcclusionCache)
+[24Dec2026 16:01:09.858] [main/WARN] [oshi.util.FileUtil/]: Configuration conflict: there is more than one oshi.properties file on the classpath: [jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.properties, jar:file:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.properties, jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.properties, jar:file:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.properties]
+[24Dec2026 16:01:10.179] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 226 Datafixer optimizations took 342 milliseconds
+[24Dec2026 16:01:10.240] [main/WARN] [oshi.util.FileUtil/]: Configuration conflict: there is more than one oshi.architecture.properties file on the classpath: [jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.architecture.properties, jar:file:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.architecture.properties, jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.architecture.properties, jar:file:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.architecture.properties]
+[24Dec2026 16:01:14.764] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-1.21.1/.gradle/mavenizer/repo/net/minecraftforge/forge/1.21.1-52.1.20/forge-1.21.1-52.1.20.jar%230!/assets/.mcassetsroot' uses unexpected schema
+[24Dec2026 16:01:14.764] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-1.21.1/.gradle/mavenizer/repo/net/minecraftforge/forge/1.21.1-52.1.20/forge-1.21.1-52.1.20.jar%230!/data/.mcassetsroot' uses unexpected schema
+[24Dec2026 16:01:14.794] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[24Dec2026 16:01:14.812] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[24Dec2026 16:01:14.925] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.3+5
+[24Dec2026 16:01:16.601] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 52.1.20, for MC 1.21.1 with MCP 20240808.132146
+[24Dec2026 16:01:16.601] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v52.1.20 Initialized
+[24Dec2026 16:01:16.616] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Opening jdk.naming.dns/com.sun.jndi.dns to java.naming
+[24Dec2026 16:01:16.656] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: Axelis Core 2.1.0 (API 26)
+[24Dec2026 16:01:17.215] [Render thread/WARN] [net.minecraftforge.client.gui.overlay.ForgeLayeredDraw/]: Expected layer minecraft:crosshair was not found in stack minecraft:vanilla_root, no layer modifications have been made.
+[24Dec2026 16:01:17.244] [Render thread/INFO] [net.minecraftforge.gametest.ForgeGameTestHooks/]: Enabled Gametest Namespaces: []
+[24Dec2026 16:01:17.555] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources
+[24Dec2026 16:01:17.576] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-1.21.1/run/config/forge-client.toml is not correct. Correcting
+[24Dec2026 16:01:17.577] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[24Dec2026 16:01:17.577] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.alwaysSetupTerrainOffThread was corrected from null to its default, false. 
+[24Dec2026 16:01:17.577] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.experimentalForgeLightPipelineEnabled was corrected from null to its default, false. 
+[24Dec2026 16:01:17.578] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[24Dec2026 16:01:17.578] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.useCombinedDepthStencilAttachment was corrected from null to its default, false. 
+[24Dec2026 16:01:17.578] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.calculateAllNormals was corrected from null to its default, false. 
+[24Dec2026 16:01:17.578] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.stabilizeDirectionGetNearest was corrected from null to its default, true. 
+[24Dec2026 16:01:17.578] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[24Dec2026 16:01:17.742] [Worker-Main-1/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.1.05.hex, loading
+[24Dec2026 16:01:18.031] [Worker-Main-1/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-15.1.05.hex, loading
+[24Dec2026 16:01:18.892] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[24Dec2026 16:01:19.090] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 52.1.20 Target: 52.1.22
+[24Dec2026 16:01:20.733] [Worker-Main-3/INFO] [com.axeliscore.AxelisCore/]: Rendimiento: 26474 estados de bloques comparten su lista de vecinos (0 se dejaron igual) en 55 ms
+[24Dec2026 16:01:21.172] [Worker-Main-3/INFO] [com.axeliscore.AxelisCore/]: AXCORE_MEMORIA estados: 26186 KB menos
+[24Dec2026 16:01:22.345] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[24Dec2026 16:01:22.345] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[24Dec2026 16:01:22.398] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:207) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.init(Library.java:74) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:107) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:99) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:130) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:44) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[forge-1.21.1-52.1.20.jar:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:80) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:143) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:117) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:106) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1141) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:795) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:228) ~[forge-1.21.1-52.1.20.jar:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:85) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:69) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:77) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:97) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.run(Launcher.java:116) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.main(Launcher.java:75) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.4.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[24Dec2026 16:01:22.675] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[24Dec2026 16:01:22.695] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[24Dec2026 16:01:22.696] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[24Dec2026 16:01:22.697] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[24Dec2026 16:01:22.699] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[24Dec2026 16:01:22.706] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[24Dec2026 16:01:22.707] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[24Dec2026 16:01:22.707] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[24Dec2026 16:01:22.708] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[24Dec2026 16:01:23.316] [Render thread/INFO] [com.axeliscore.AxelisCore/]: Rendimiento: 39866 de 89830 caras de modelos comparten sus datos (5606 KB menos) en 46 ms
+[24Dec2026 16:01:23.837] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_MEMORIA modelos: 4661 KB menos
+[24Dec2026 16:01:23.896] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[24Dec2026 16:01:23.897] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[24Dec2026 16:01:23.898] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[24Dec2026 16:01:23.898] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[24Dec2026 16:01:23.898] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[24Dec2026 16:01:23.980] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[24Dec2026 16:01:24.192] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_agua could not find uniform named Corte in the specified shader program.
+[24Dec2026 16:01:24.192] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_agua could not find uniform named Planta in the specified shader program.
+[24Dec2026 16:01:24.203] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find uniform named ChunkOffset in the specified shader program.
+[24Dec2026 16:01:24.203] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find uniform named Camara in the specified shader program.
+[24Dec2026 16:01:24.203] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find uniform named Tiempo in the specified shader program.
+[24Dec2026 16:01:24.203] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find uniform named Lluvia in the specified shader program.
+[24Dec2026 16:01:24.203] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find uniform named Ondas in the specified shader program.
+[24Dec2026 16:01:24.206] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find uniform named ChunkOffset in the specified shader program.
+[24Dec2026 16:01:24.206] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find uniform named Camara in the specified shader program.
+[24Dec2026 16:01:24.206] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find uniform named Tiempo in the specified shader program.
+[24Dec2026 16:01:24.206] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find uniform named Lluvia in the specified shader program.
+[24Dec2026 16:01:24.206] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find uniform named Ondas in the specified shader program.
+[24Dec2026 16:01:24.208] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find uniform named ChunkOffset in the specified shader program.
+[24Dec2026 16:01:24.209] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find uniform named Camara in the specified shader program.
+[24Dec2026 16:01:24.209] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find uniform named Tiempo in the specified shader program.
+[24Dec2026 16:01:24.209] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find uniform named Lluvia in the specified shader program.
+[24Dec2026 16:01:24.209] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find uniform named Ondas in the specified shader program.
+[24Dec2026 16:01:24.211] [Render thread/INFO] [com.axeliscore.AxelisCore/]: Shaders del Core: listos (8 propios, 13 de Minecraft que se pueden cambiar)
+[24Dec2026 16:01:26.553] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1295 recipes
+[24Dec2026 16:01:26.765] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1399 advancements
+[24Dec2026 16:01:27.520] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.21.1
+[24Dec2026 16:01:27.521] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[24Dec2026 16:01:27.894] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[24Dec2026 16:01:28.460] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[24Dec2026 16:01:28.469] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[24Dec2026 16:01:28.473] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 455 ms
+[24Dec2026 16:01:28.549] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 6, from 10
+[24Dec2026 16:01:28.551] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 5, from 0
+[24Dec2026 16:01:29.327] [Render thread/INFO] [net.minecraftforge.common.ForgeHooks/]: Connected to a modded server.
+[24Dec2026 16:01:29.443] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:804f1619] logged in with entity id 3 at (-3.5, -60.0, 1.5)
+[24Dec2026 16:01:29.475] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev joined the game
+[24Dec2026 16:01:30.000] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=489
+[24Dec2026 16:01:30.047] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[24Dec2026 16:01:31.560] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[24Dec2026 16:01:40.054] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Creative Mode
+[24Dec2026 16:01:40.056] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gamerule doMobSpawning is now set to: false
+[24Dec2026 16:01:40.061] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: An unexpected error occurred trying to execute that command
+[24Dec2026 16:01:40.067] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Reloading!
+[24Dec2026 16:01:40.076] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[24Dec2026 16:01:40.245] [Worker-Main-2/INFO] [com.axeliscore.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[24Dec2026 16:01:40.253] [Worker-Main-2/INFO] [com.axeliscore.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[24Dec2026 16:01:40.490] [Server thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1295 recipes
+[24Dec2026 16:01:40.592] [Server thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1399 advancements
+[24Dec2026 16:01:41.254] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[24Dec2026 16:01:46.084] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Axelis Core 2.1.0 (API 26)
+[24Dec2026 16:01:46.084] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_INFO Axelis Core 2.1.0 (API 26) usuarios=[]
+[24Dec2026 16:01:46.084] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 6000
+[24Dec2026 16:01:46.084] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the weather to clear
+[24Dec2026 16:01:46.085] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No entity was found
+[24Dec2026 16:01:46.088] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, -6.500000
+[24Dec2026 16:01:48.589] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GALERIA 5
+[24Dec2026 16:01:48.590] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Galería de Axelis Core
+[24Dec2026 16:01:52.992] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_1_galeria_1
+[24Dec2026 16:01:53.849] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_1_galeria_2
+[24Dec2026 16:01:54.728] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_1_galeria_3
+[24Dec2026 16:01:55.031] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 6.500000, -60.000000, -4.500000
+[24Dec2026 16:01:56.593] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_2_galeria_34
+[24Dec2026 16:01:56.944] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 6.500000
+[24Dec2026 16:01:58.514] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_2_galeria_espalda
+[24Dec2026 16:01:58.843] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 2.500000, -60.000000, -1.400000
+[24Dec2026 16:02:00.440] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_3_cara_habla_1
+[24Dec2026 16:02:00.790] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 2.500000, -60.000000, -1.400000
+[24Dec2026 16:02:01.161] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_3_cara_habla_2
+[24Dec2026 16:02:01.474] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 2.500000, -60.000000, -1.400000
+[24Dec2026 16:02:01.843] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_3_cara_habla_3
+[24Dec2026 16:02:02.147] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 4.500000, -60.000000, -4.000000
+[24Dec2026 16:02:02.148] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR sit personajes=6
+[24Dec2026 16:02:03.132] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_4_gesto_sit
+[24Dec2026 16:02:03.494] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 4.500000, -60.000000, -4.000000
+[24Dec2026 16:02:03.495] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR point personajes=6
+[24Dec2026 16:02:04.484] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_4_gesto_point
+[24Dec2026 16:02:04.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 4.500000, -60.000000, -4.000000
+[24Dec2026 16:02:04.837] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR think personajes=6
+[24Dec2026 16:02:05.992] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_4_gesto_think
+[24Dec2026 16:02:06.338] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 4.500000, -60.000000, -4.000000
+[24Dec2026 16:02:06.339] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR laugh personajes=6
+[24Dec2026 16:02:07.130] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_4_gesto_laugh
+[24Dec2026 16:02:07.471] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 4.500000, -60.000000, -4.000000
+[24Dec2026 16:02:07.472] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR attack personajes=6
+[24Dec2026 16:02:07.737] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_4_gesto_attack
+[24Dec2026 16:02:08.039] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 4.500000, -60.000000, -4.000000
+[24Dec2026 16:02:08.040] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR fish_cast personajes=6
+[24Dec2026 16:02:08.436] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_4_gesto_fish_cast
+[24Dec2026 16:02:08.740] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 4.500000, -60.000000, -4.000000
+[24Dec2026 16:02:08.740] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR cheer personajes=6
+[24Dec2026 16:02:09.278] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_4_gesto_cheer
+[24Dec2026 16:02:09.591] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 4.500000, -60.000000, -4.000000
+[24Dec2026 16:02:09.591] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR nod personajes=6
+[24Dec2026 16:02:09.892] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_4_gesto_nod
+[24Dec2026 16:02:10.238] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 4.500000, -60.000000, -4.000000
+[24Dec2026 16:02:10.239] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR wave personajes=6
+[24Dec2026 16:02:11.031] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_4_gesto_wave
+[24Dec2026 16:02:11.331] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 4.500000, -60.000000, -4.000000
+[24Dec2026 16:02:11.332] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR death personajes=6
+[24Dec2026 16:02:12.991] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_4_gesto_death
+[24Dec2026 16:02:13.328] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Persona['Mara'/143, l='ServerLevel[world]', x=4.50, y=-60.00, z=0.50] died: Mara was killed
+[24Dec2026 16:02:13.329] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Persona['Iker'/144, l='ServerLevel[world]', x=2.50, y=-60.00, z=0.50] died: Iker was killed
+[24Dec2026 16:02:13.330] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Persona['Lu'/145, l='ServerLevel[world]', x=0.50, y=-60.00, z=0.50] died: Lu was killed
+[24Dec2026 16:02:13.330] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Persona['Nilo'/146, l='ServerLevel[world]', x=-1.50, y=-60.00, z=0.50] died: Nilo was killed
+[24Dec2026 16:02:13.331] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Persona['Sol'/147, l='ServerLevel[world]', x=-3.50, y=-60.00, z=0.50] died: Sol was killed
+[24Dec2026 16:02:13.331] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 5 entities
+[24Dec2026 16:02:13.333] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Persona
+[24Dec2026 16:02:13.334] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, -1.500000
+[24Dec2026 16:02:14.561] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_IR 0.6 true
+[24Dec2026 16:02:16.783] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -6.519000, -60.000000, 3.300000
+[24Dec2026 16:02:17.147] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_5_camina_1
+[24Dec2026 16:02:17.514] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -5.887000, -60.000000, 3.300000
+[24Dec2026 16:02:17.841] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_5_camina_2
+[24Dec2026 16:02:18.201] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -5.191000, -60.000000, 3.300000
+[24Dec2026 16:02:18.593] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_5_camina_3
+[24Dec2026 16:02:18.899] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_IR 1.6 true
+[24Dec2026 16:02:20.734] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -9.398000, -60.000000, 2.910000
+[24Dec2026 16:02:21.035] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_6_corre_1
+[24Dec2026 16:02:21.340] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -9.398000, -60.000000, 2.910000
+[24Dec2026 16:02:21.619] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_6_corre_2
+[24Dec2026 16:02:21.941] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -9.375000, -60.000000, 2.856000
+[24Dec2026 16:02:22.236] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_6_corre_3
+[24Dec2026 16:02:22.582] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied 1.0 damage to Persona
+[24Dec2026 16:02:22.774] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_7_dano
+[24Dec2026 16:02:23.104] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 47 entities
+[24Dec2026 16:02:23.115] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_CRIATURAS 5
+[24Dec2026 16:02:23.119] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, -9.500000
+[24Dec2026 16:02:27.239] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_8_criaturas_1
+[24Dec2026 16:02:28.186] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_8_criaturas_2
+[24Dec2026 16:02:28.538] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 9.000000, -59.000000, -6.000000
+[24Dec2026 16:02:30.122] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_8_criaturas_34
+[24Dec2026 16:02:30.424] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -0.500000, -58.500000, -8.500000
+[24Dec2026 16:02:30.425] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR attack personajes=5
+[24Dec2026 16:02:30.837] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_9_criaturas_0_attack
+[24Dec2026 16:02:31.139] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -0.500000, -58.500000, -8.500000
+[24Dec2026 16:02:31.139] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR sit personajes=5
+[24Dec2026 16:02:32.145] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_9_criaturas_1_sit
+[24Dec2026 16:02:32.477] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -0.500000, -58.500000, -8.500000
+[24Dec2026 16:02:32.478] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR slam personajes=5
+[24Dec2026 16:02:33.578] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_9_criaturas_2_slam
+[24Dec2026 16:02:33.889] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -0.500000, -58.500000, -8.500000
+[24Dec2026 16:02:34.188] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_9_criaturas_3_slam
+[24Dec2026 16:02:34.526] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -0.500000, -58.500000, -8.500000
+[24Dec2026 16:02:34.527] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR sweep personajes=5
+[24Dec2026 16:02:35.328] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_9_criaturas_4_sweep
+[24Dec2026 16:02:35.683] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -0.500000, -58.500000, -8.500000
+[24Dec2026 16:02:35.683] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR sniff personajes=5
+[24Dec2026 16:02:36.595] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_9_criaturas_5_sniff
+[24Dec2026 16:02:36.938] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -0.500000, -58.500000, -8.500000
+[24Dec2026 16:02:36.938] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR sleep personajes=5
+[24Dec2026 16:02:38.226] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_9_criaturas_6_sleep
+[24Dec2026 16:02:38.531] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -0.500000, -58.500000, -8.500000
+[24Dec2026 16:02:38.532] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR play personajes=5
+[24Dec2026 16:02:39.483] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_9_criaturas_7_play
+[24Dec2026 16:02:39.835] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -0.500000, -58.500000, -8.500000
+[24Dec2026 16:02:39.836] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR stomp personajes=5
+[24Dec2026 16:02:40.478] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_9_criaturas_8_stomp
+[24Dec2026 16:02:40.795] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -0.500000, -58.500000, -8.500000
+[24Dec2026 16:02:40.796] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR phase personajes=5
+[24Dec2026 16:02:42.370] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_9_criaturas_9_phase
+[24Dec2026 16:02:42.676] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -0.500000, -58.500000, -8.500000
+[24Dec2026 16:02:42.676] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_PROBAR death personajes=5
+[24Dec2026 16:02:45.335] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_9_criaturas_10_death
+[24Dec2026 16:02:45.642] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_JEFE_DESPIERTA Crystal Colossus
+[24Dec2026 16:02:45.652] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 108 entities
+[24Dec2026 16:02:45.654] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_GALERIA 5
+[24Dec2026 16:02:45.654] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Galería de Axelis Core
+[24Dec2026 16:02:45.655] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, -2.500000
+[24Dec2026 16:02:46.245] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO demo jugadores=1
+[24Dec2026 16:02:47.874] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_10_ui_demo_botones
+[24Dec2026 16:02:48.942] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_10_ui_demo_lista
+[24Dec2026 16:02:50.332] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_10_ui_demo_barras
+[24Dec2026 16:02:51.784] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_13_ui_tarjetas
+[24Dec2026 16:02:52.994] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_13_ui_lista_cuadro
+[24Dec2026 16:02:54.246] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_13_ui_boton_icono
+[24Dec2026 16:02:55.483] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_13_ui_ajustes
+[24Dec2026 16:02:56.870] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_13_ui_tema_madera
+[24Dec2026 16:02:58.240] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_13_ui_tema_pergamino
+[24Dec2026 16:02:59.601] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_13_ui_tema_mar
+[24Dec2026 16:03:01.003] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_13_ui_tema_piedra
+[24Dec2026 16:03:01.574] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO dialogo jugadores=1
+[24Dec2026 16:03:05.286] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_11_ui_dialogo
+[24Dec2026 16:03:06.249] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO titulo jugadores=1
+[24Dec2026 16:03:06.249] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO aviso jugadores=1
+[24Dec2026 16:03:07.043] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_12_fx_titulo_aviso
+[24Dec2026 16:03:07.386] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO vineta jugadores=1
+[24Dec2026 16:03:07.958] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_12_fx_vineta
+[24Dec2026 16:03:08.271] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO destello jugadores=1
+[24Dec2026 16:03:08.471] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_12_fx_destello
+[24Dec2026 16:03:08.791] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Persona['Mara'/405, l='ServerLevel[world]', x=4.50, y=-60.00, z=3.50] died: Mara was killed
+[24Dec2026 16:03:08.792] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Persona['Iker'/406, l='ServerLevel[world]', x=2.50, y=-60.00, z=3.50] died: Iker was killed
+[24Dec2026 16:03:08.793] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Persona['Lu'/407, l='ServerLevel[world]', x=0.50, y=-60.00, z=3.50] died: Lu was killed
+[24Dec2026 16:03:08.793] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Persona['Nilo'/408, l='ServerLevel[world]', x=-1.50, y=-60.00, z=3.50] died: Nilo was killed
+[24Dec2026 16:03:08.794] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Persona['Sol'/409, l='ServerLevel[world]', x=-3.50, y=-60.00, z=3.50] died: Sol was killed
+[24Dec2026 16:03:08.837] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 207 entities
+[24Dec2026 16:03:08.848] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Persona
+[24Dec2026 16:03:08.849] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 0.500000
+[24Dec2026 16:03:11.655] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_14_mirar_persona
+[24Dec2026 16:03:12.016] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Persona['Nilo'/913, l='ServerLevel[world]', x=0.50, y=-60.00, z=3.50] died: Nilo was killed
+[24Dec2026 16:03:12.019] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 125 entities
+[24Dec2026 16:03:12.025] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Crystal Colossus
+[24Dec2026 16:03:12.026] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 0.500000
+[24Dec2026 16:03:14.290] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_14_mirar_coloso
+[24Dec2026 16:03:14.591] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_JEFE_DESPIERTA Crystal Colossus
+[24Dec2026 16:03:14.591] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 2 entities
+[24Dec2026 16:03:14.900] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 2 entities
+[24Dec2026 16:03:14.903] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Cinco bestias con un estado cada una
+[24Dec2026 16:03:14.904] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, -2.500000
+[24Dec2026 16:03:16.494] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: los estados llegaron al cliente
+[24Dec2026 16:03:16.495] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Only one entity is allowed, but the provided selector allows more than one
+[24Dec2026 16:03:16.496] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: damage @e[type=axelis_core:bestia] 2<--[HERE]
+[24Dec2026 16:03:16.902] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_15_estados_barras_numeros
+[24Dec2026 16:03:17.226] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied 9.0 damage to Frozen
+[24Dec2026 16:03:17.553] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_15_estados_golpe_grande
+[24Dec2026 16:03:17.896] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Survival Mode
+[24Dec2026 16:03:17.898] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied effect Resistance to Dev
+[24Dec2026 16:03:17.899] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, -2.500000
+[24Dec2026 16:03:17.939] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[24Dec2026 16:03:19.149] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el jugador ve sus tres estados
+[24Dec2026 16:03:19.899] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_16_estados_jugador
+[24Dec2026 16:03:20.248] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Creative Mode
+[24Dec2026 16:03:20.249] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Removed every effect from Dev
+[24Dec2026 16:03:20.249] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Bestia['Stunned'/1040, l='ServerLevel[world]', x=-3.10, y=-60.00, z=2.50] died: Stunned was killed
+[24Dec2026 16:03:20.250] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Bestia['Burning'/1041, l='ServerLevel[world]', x=-1.30, y=-60.00, z=2.50] died: Burning was killed
+[24Dec2026 16:03:20.250] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Bestia['Frozen'/1042, l='ServerLevel[world]', x=0.50, y=-60.00, z=2.50] died: Frozen was killed
+[24Dec2026 16:03:20.250] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Bestia['Marked'/1043, l='ServerLevel[world]', x=2.30, y=-60.00, z=2.50] died: Marked was killed
+[24Dec2026 16:03:20.250] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Bestia['Bleeding'/1044, l='ServerLevel[world]', x=4.10, y=-60.00, z=2.50] died: Bleeding was killed
+[24Dec2026 16:03:20.251] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 7 entities
+[24Dec2026 16:03:20.288] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[24Dec2026 16:03:20.680] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 120 block(s)
+[24Dec2026 16:03:21.080] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Avisos: círculo, anillo, línea, cono y cuadro
+[24Dec2026 16:03:21.080] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -53.000000, -1.500000
+[24Dec2026 16:03:22.601] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se ven los cinco avisos
+[24Dec2026 16:03:23.053] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_17_avisos
+[24Dec2026 16:03:29.441] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_17_avisos_casi_llenos
+[24Dec2026 16:03:29.801] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 7 entities
+[24Dec2026 16:03:30.145] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Proyectiles: fuego, escarcha, fragmento y cristal
+[24Dec2026 16:03:30.147] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, -2.500000
+[24Dec2026 16:03:31.487] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se ven los proyectiles
+[24Dec2026 16:03:31.892] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_18_proyectiles
+[24Dec2026 16:03:32.240] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 5 entities
+[24Dec2026 16:03:32.580] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ¡Ahí viene el Coloso!
+[24Dec2026 16:03:32.580] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 2.500000, -59.000000, 1.000000
+[24Dec2026 16:03:34.783] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: suena la música de la fase 1 del Coloso
+[24Dec2026 16:03:35.202] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_19_jefe_fase1
+[24Dec2026 16:03:35.530] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 2.500000, -53.000000, -1.500000
+[24Dec2026 16:03:36.384] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_19_jefe_martillazo
+[24Dec2026 16:03:36.749] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_JEFE_FASE Crystal Colossus fase=1
+[24Dec2026 16:03:36.749] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 2.500000, -59.000000, 1.000000
+[24Dec2026 16:03:37.778] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el Coloso pasó a la fase 2
+[24Dec2026 16:03:37.779] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FALLO en fase 2 en el cliente: java.lang.AssertionError: cambió la música a la de la fase 2
+[24Dec2026 16:03:37.779] [Render thread/ERROR] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST
+java.lang.AssertionError: cambió la música a la de la fase 2
+	at TRANSFORMER/axelis_core@2.1.0+1.21.1/com.axeliscore.test.ClientTest$Script.check(ClientTest.java:207) ~[main/:?]
+	at TRANSFORMER/axelis_core@2.1.0+1.21.1/com.axeliscore.test.CoreScenario.lambda$combate$26(CoreScenario.java:140) ~[main/:?]
+	at TRANSFORMER/axelis_core@2.1.0+1.21.1/com.axeliscore.test.ClientTest$Script.lambda$add$0(ClientTest.java:162) ~[main/:?]
+	at TRANSFORMER/axelis_core@2.1.0+1.21.1/com.axeliscore.test.ClientTest$Script.step(ClientTest.java:144) ~[main/:?]
+	at TRANSFORMER/axelis_core@2.1.0+1.21.1/com.axeliscore.test.ClientTest.tick(ClientTest.java:96) ~[main/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:143) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:117) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:106) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1141) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:795) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:228) ~[forge-1.21.1-52.1.20.jar:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:85) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:69) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:77) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:97) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.run(Launcher.java:116) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.main(Launcher.java:75) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.4.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[24Dec2026 16:03:38.112] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_19_jefe_fase2_titulo
+[24Dec2026 16:03:40.646] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -53.000000, -4.500000
+[24Dec2026 16:03:41.660] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_19_jefe_lluvia
+[24Dec2026 16:03:41.985] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 2.500000, -59.000000, 1.000000
+[24Dec2026 16:03:42.965] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_19_jefe_fragmentos
+[24Dec2026 16:03:43.273] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_JEFE_FASE Crystal Colossus fase=2
+[24Dec2026 16:03:44.446] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_19_jefe_fase3_titulo
+[24Dec2026 16:03:47.003] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -53.000000, -8.500000
+[24Dec2026 16:03:47.984] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_19_jefe_onda
+[24Dec2026 16:03:49.101] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_19_jefe_onda_2
+[24Dec2026 16:03:49.445] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 2.500000, -59.000000, 1.000000
+[24Dec2026 16:03:50.808] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_19_jefe_escarcha
+[24Dec2026 16:03:51.124] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 3 entities
+[24Dec2026 16:03:51.128] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 120 block(s)
+[24Dec2026 16:03:51.727] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 2 entities
+[24Dec2026 16:03:51.731] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No items were found on player Dev
+[24Dec2026 16:03:51.731] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 6000
+[24Dec2026 16:03:51.731] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Se borraron tus misiones, amistades y compras
+[24Dec2026 16:03:51.732] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Listo: Mara vive y trabaja aquí (cambia con /axeliscore npc casa|trabajo)
+[24Dec2026 16:03:51.733] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Listo: Iker vive y trabaja aquí (cambia con /axeliscore npc casa|trabajo)
+[24Dec2026 16:03:51.733] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 2.000000, -60.000000, -0.500000
+[24Dec2026 16:03:53.531] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se ven los dos NPC con su definición
+[24Dec2026 16:03:53.531] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: Mara tiene una misión nueva (!)
+[24Dec2026 16:03:54.180] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_20_npc_marcas
+[24Dec2026 16:03:56.250] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_21_npc_hablar
+[24Dec2026 16:03:56.593] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: con una misión nueva abre en Misiones
+[24Dec2026 16:03:58.267] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_21_npc_hablar_saludo
+[24Dec2026 16:03:59.400] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_22_npc_misiones
+[24Dec2026 16:03:59.855] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se puede aceptar la misión del pan
+[24Dec2026 16:03:59.857] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_MISION aceptar axelis_core:pan
+[24Dec2026 16:04:00.845] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la misión quedó activa
+[24Dec2026 16:04:00.971] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gave 6 [Bread] to Dev
+[24Dec2026 16:04:01.811] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_MISION lista axelis_core:pan
+[24Dec2026 16:04:01.948] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la misión está lista
+[24Dec2026 16:04:02.609] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_23_npc_mision_lista
+[24Dec2026 16:04:02.960] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se puede entregar
+[24Dec2026 16:04:02.960] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AMISTAD axelis_core:mara nivel=1
+[24Dec2026 16:04:02.960] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_MISION entregar axelis_core:pan
+[24Dec2026 16:04:03.109] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 3 advancements
+[24Dec2026 16:04:03.239] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: premio y regalo
+[24Dec2026 16:04:03.895] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_24_npc_entregada
+[24Dec2026 16:04:05.076] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_25_npc_tienda
+[24Dec2026 16:04:05.442] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se puede comprar pan
+[24Dec2026 16:04:05.442] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_TIENDA axelis_core:mara oferta=0 veces=1
+[24Dec2026 16:04:05.706] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: compró
+[24Dec2026 16:04:06.249] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_25_npc_tienda_comprado
+[24Dec2026 16:04:07.264] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_26_npc_amistad
+[24Dec2026 16:04:07.617] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_MISION aceptar axelis_core:zombis
+[24Dec2026 16:04:07.618] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Misión aceptada
+[24Dec2026 16:04:07.620] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Zombie
+[24Dec2026 16:04:07.620] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Zombie
+[24Dec2026 16:04:09.149] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev has made the advancement [Monster Hunter]
+[24Dec2026 16:04:09.154] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied 100.0 damage to Zombie
+[24Dec2026 16:04:09.155] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Applied 100.0 damage to Zombie
+[24Dec2026 16:04:09.198] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has made the advancement [Monster Hunter]
+[24Dec2026 16:04:09.199] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 42 advancements
+[24Dec2026 16:04:10.677] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: cuenta los zombis
+[24Dec2026 16:04:10.678] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 2.000000, -60.000000, -0.500000
+[24Dec2026 16:04:11.445] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_27_rastreador
+[24Dec2026 16:04:11.794] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la tecla del diario está registrada
+[24Dec2026 16:04:12.918] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_28_diario
+[24Dec2026 16:04:13.944] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_28_diario_hechas
+[24Dec2026 16:04:14.294] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Npc['Mara'/1087, l='ServerLevel[world]', x=0.50, y=-60.00, z=4.50] died: Mara was killed
+[24Dec2026 16:04:14.295] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity Npc['Iker'/1088, l='ServerLevel[world]', x=3.50, y=-60.00, z=4.50] died: Iker was killed
+[24Dec2026 16:04:14.295] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 7 entities
+[24Dec2026 16:04:14.296] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Se borraron tus misiones, amistades y compras
+[24Dec2026 16:04:14.299] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Removed 15 item(s) from player Dev
+[24Dec2026 16:04:14.946] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 2 entities
+[24Dec2026 16:04:14.947] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Persona
+[24Dec2026 16:04:14.947] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, -0.500000
+[24Dec2026 16:04:16.996] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESTUDIO abierto entity.axelis_core.persona
+[24Dec2026 16:04:18.708] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_29_estudio
+[24Dec2026 16:04:19.045] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el editor tomó a la Persona
+[24Dec2026 16:04:19.045] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la Persona tiene la animación de saludar
+[24Dec2026 16:04:20.171] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_29_estudio_hueso
+[24Dec2026 16:04:21.486] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_29_estudio_clave
+[24Dec2026 16:04:21.800] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el brazo quedó donde se puso (-160.0, 25.0)
+[24Dec2026 16:04:22.896] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_29_estudio_efecto
+[24Dec2026 16:04:23.238] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: quedó el efecto en ese momento (chispas)
+[24Dec2026 16:04:23.238] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la animación tiene efectos
+[24Dec2026 16:04:23.343] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESTUDIO guardado /home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-1.21.1/run/axelis_estudio/persona.animation.json
+[24Dec2026 16:04:23.343] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se guardó el archivo de animaciones
+[24Dec2026 16:04:23.652] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Estudio] recargado: persona.animation.json
+[24Dec2026 16:04:23.652] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=1 texturas=0 errores=0
+[24Dec2026 16:04:25.531] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: existe axelis_estudio/persona.animation.json
+[24Dec2026 16:04:25.531] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el archivo guardado lleva el efecto (particle_effects)
+[24Dec2026 16:04:25.531] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el editor soltó a la Persona
+[24Dec2026 16:04:25.650] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 3 entities
+[24Dec2026 16:04:25.651] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Jelly
+[24Dec2026 16:04:25.653] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 0.000000
+[24Dec2026 16:04:26.686] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] [Estudio] recargado: gelatina.bbmodel (2 huesos, 1 animaciones)
+[24Dec2026 16:04:26.687] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=1 animaciones=2 texturas=0 errores=0
+[24Dec2026 16:04:28.187] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el estudio cargó gelatina.bbmodel
+[24Dec2026 16:04:28.840] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_30_estudio_bbmodel
+[24Dec2026 16:04:29.841] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_30_estudio_bbmodel_2
+[24Dec2026 16:04:30.739] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[24Dec2026 16:04:32.725] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al borrar el archivo vuelve el modelo del mod
+[24Dec2026 16:04:32.847] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 3 entities
+[24Dec2026 16:04:32.848] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, -2.500000
+[24Dec2026 16:04:33.648] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO explosion_magica
+[24Dec2026 16:04:34.085] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_31_efecto_explosion_magica
+[24Dec2026 16:04:35.644] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO curacion
+[24Dec2026 16:04:36.445] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_31_efecto_curacion
+[24Dec2026 16:04:37.992] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO aparecer
+[24Dec2026 16:04:38.557] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_31_efecto_aparecer
+[24Dec2026 16:04:40.081] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO fuego_circulo
+[24Dec2026 16:04:41.050] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_31_efecto_fuego_circulo
+[24Dec2026 16:04:42.583] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO subir_nivel
+[24Dec2026 16:04:43.138] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_31_efecto_subir_nivel
+[24Dec2026 16:04:44.734] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO portal
+[24Dec2026 16:04:45.958] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_31_efecto_portal
+[24Dec2026 16:04:47.477] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO chispas
+[24Dec2026 16:04:47.675] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_31_efecto_chispas
+[24Dec2026 16:04:49.241] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO nevada
+[24Dec2026 16:04:50.935] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_31_efecto_nevada
+[24Dec2026 16:04:52.529] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: llegaron los efectos al cliente (95)
+[24Dec2026 16:04:52.644] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 2 entities
+[24Dec2026 16:04:52.975] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 6000
+[24Dec2026 16:04:52.976] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 40.500000
+[24Dec2026 16:04:52.976] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No entity was found
+[24Dec2026 16:04:52.977] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Persona
+[24Dec2026 16:04:52.978] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Vestuario: axelis_core:overol a 1
+[24Dec2026 16:04:52.979] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Vestuario: axelis_core:sombrero a 1
+[24Dec2026 16:04:54.533] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Vestuario: axelis_core:overol a 1
+[24Dec2026 16:04:54.533] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Vestuario: axelis_core:sombrero a 1
+[24Dec2026 16:04:55.342] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: llevo el overol y el sombrero (2)
+[24Dec2026 16:04:56.755] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_30_vestuario_frente
+[24Dec2026 16:04:58.190] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_30_vestuario_espalda
+[24Dec2026 16:04:58.525] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 1.500000, -60.000000, 40.500000
+[24Dec2026 16:04:59.588] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_30_vestuario_persona
+[24Dec2026 16:04:59.930] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No items were found on player Dev
+[24Dec2026 16:04:59.932] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gave 1 [Straw hat] to Dev
+[24Dec2026 16:04:59.933] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 40.500000
+[24Dec2026 16:05:01.186] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_31_objeto3d_mano
+[24Dec2026 16:05:02.483] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_31_objeto3d_tercera
+[24Dec2026 16:05:02.837] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: tengo en la mano el objeto con modelo 3D
+[24Dec2026 16:05:02.999] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Removed 1 item(s) from player Dev
+[24Dec2026 16:05:03.000] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Straw hat
+[24Dec2026 16:05:03.001] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.000000, -60.000000, 40.000000
+[24Dec2026 16:05:04.582] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_31_objeto3d_suelo
+[24Dec2026 16:05:04.896] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed Straw hat
+[24Dec2026 16:05:04.897] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Vestuario: quitado a 1
+[24Dec2026 16:05:04.897] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed Persona
+[24Dec2026 16:05:05.695] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: ya no llevo nada
+[24Dec2026 16:05:05.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 18000
+[24Dec2026 16:05:05.836] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the weather to clear
+[24Dec2026 16:05:05.838] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 15 entities
+[24Dec2026 16:05:05.844] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 65 block(s)
+[24Dec2026 16:05:05.844] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 60.000000
+[24Dec2026 16:05:05.845] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No items were found on player Dev
+[24Dec2026 16:05:07.396] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Torch]
+[24Dec2026 16:05:09.027] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la antorcha en la mano alumbra (14)
+[24Dec2026 16:05:09.795] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_40_luz_antorcha
+[24Dec2026 16:05:11.222] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_40_luz_antorcha_tercera
+[24Dec2026 16:05:11.534] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la antorcha tiene resplandor (1)
+[24Dec2026 16:05:11.680] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Soul Lantern]
+[24Dec2026 16:05:13.255] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_40_luz_linterna_alma
+[24Dec2026 16:05:13.588] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Removed 1 item(s) from player Dev
+[24Dec2026 16:05:15.091] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al guardar la antorcha se quita la luz (0)
+[24Dec2026 16:05:15.224] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Blaze
+[24Dec2026 16:05:15.224] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 60.000000
+[24Dec2026 16:05:17.494] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_40_luz_blaze
+[24Dec2026 16:05:17.796] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el blaze alumbra
+[24Dec2026 16:05:17.929] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Blaze to 0.500000, -200.000000, 0.500000
+[24Dec2026 16:05:19.730] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 18 entities
+[24Dec2026 16:05:19.731] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 60.000000
+[24Dec2026 16:05:20.995] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_40_luz_punto
+[24Dec2026 16:05:21.333] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Luces dinámicas: encendidas · 1 puestas · máximo 96
+[24Dec2026 16:05:21.333] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_LUCES activas=true puestas=1
+[24Dec2026 16:05:21.645] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -3, -58, 53
+[24Dec2026 16:05:21.645] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -58, 53
+[24Dec2026 16:05:21.645] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 0, -60, 53
+[24Dec2026 16:05:21.646] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 5, -60, 53
+[24Dec2026 16:05:21.646] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 60.000000
+[24Dec2026 16:05:24.348] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_40_resplandor_mundo
+[24Dec2026 16:05:24.672] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las luces puestas en el mundo tienen halo (4)
+[24Dec2026 16:05:24.773] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 4 block(s)
+[24Dec2026 16:05:25.098] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 58.500000
+[24Dec2026 16:05:25.734] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO explosion_magica
+[24Dec2026 16:05:26.102] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_41_noche_explosion_magica
+[24Dec2026 16:05:28.081] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO fuego_circulo
+[24Dec2026 16:05:29.048] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_41_noche_fuego_circulo
+[24Dec2026 16:05:31.044] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO subir_nivel
+[24Dec2026 16:05:31.664] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_41_noche_subir_nivel
+[24Dec2026 16:05:33.587] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO aparecer
+[24Dec2026 16:05:34.056] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_41_noche_aparecer
+[24Dec2026 16:05:36.028] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO portal
+[24Dec2026 16:05:37.102] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_41_noche_portal
+[24Dec2026 16:05:39.040] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO curacion
+[24Dec2026 16:05:39.836] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_41_noche_curacion
+[24Dec2026 16:05:41.785] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO chispas
+[24Dec2026 16:05:41.986] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_41_noche_chispas
+[24Dec2026 16:05:43.938] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO golpe
+[24Dec2026 16:05:44.085] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_41_noche_golpe
+[24Dec2026 16:05:46.027] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: partículas del Core (0)
+[24Dec2026 16:05:46.129] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO explosion_magica
+[24Dec2026 16:05:46.598] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: salen las partículas que brillan (60)
+[24Dec2026 16:05:46.739] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO chispas
+[24Dec2026 16:05:47.197] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: con la interfaz escondida salen los efectos (83)
+[24Dec2026 16:05:47.336] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 60.000000
+[24Dec2026 16:05:47.337] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO rayos jugadores=1
+[24Dec2026 16:05:48.963] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_42_fx_rayos
+[24Dec2026 16:05:49.281] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se ven los rayos de luz (1)
+[24Dec2026 16:05:49.441] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 60.000000
+[24Dec2026 16:05:49.441] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO vineta jugadores=1
+[24Dec2026 16:05:50.003] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_42_fx_vineta_noche
+[24Dec2026 16:05:50.341] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_EFECTO destello jugadores=1
+[24Dec2026 16:05:50.612] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto core_42_fx_destello_noche
+[24Dec2026 16:05:50.940] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 13 entities
+[24Dec2026 16:05:50.943] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 65 block(s)
+[24Dec2026 16:05:50.943] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 6000
+[24Dec2026 16:05:52.450] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: datos: mundo bien, opciones bien
+[24Dec2026 16:05:52.450] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_DATOS mundo=true config=true peces=2 jugadores=1
+[24Dec2026 16:05:53.982] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: los datos del jugador llegaron al cliente
+[24Dec2026 16:05:54.424] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Survival Mode
+[24Dec2026 16:05:54.425] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: The difficulty has been set to Peaceful
+[24Dec2026 16:05:54.425] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 6000
+[24Dec2026 16:05:54.425] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 2 entities
+[24Dec2026 16:05:54.425] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No items were found on player Dev
+[24Dec2026 16:05:54.425] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gamerule keepInventory is now set to: true
+[24Dec2026 16:05:54.426] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 41.500000
+[24Dec2026 16:05:54.428] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev has made the advancement [Stone Age]
+[24Dec2026 16:05:54.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Cobblestone]
+[24Dec2026 16:05:54.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Cobblestone]
+[24Dec2026 16:05:54.435] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev has made the advancement [Isn't It Iron Pick]
+[24Dec2026 16:05:54.436] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Iron Pickaxe]
+[24Dec2026 16:05:54.438] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No blocks were filled
+[24Dec2026 16:05:54.440] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 0, -60, 38
+[24Dec2026 16:05:54.440] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 0, -59, 38
+[24Dec2026 16:05:54.441] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 1, -60, 38
+[24Dec2026 16:05:54.442] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 1, -59, 38
+[24Dec2026 16:05:54.459] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[24Dec2026 16:05:54.461] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has made the advancement [Stone Age]
+[24Dec2026 16:05:54.463] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has made the advancement [Isn't It Iron Pick]
+[24Dec2026 16:05:54.527] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 66 advancements
+[24Dec2026 16:05:57.047] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la mano se rellena con la piedra del inventario
+[24Dec2026 16:05:57.047] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Air]
+[24Dec2026 16:05:58.298] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: quitar una pila completa no rellena la mano
+[24Dec2026 16:05:58.330] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Iron Pickaxe]
+[24Dec2026 16:05:59.630] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: avisa que el pico está por romperse
+[24Dec2026 16:06:00.013] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto vida_60_aviso_herramienta
+[24Dec2026 16:06:01.224] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al romperse el pico llega el otro del inventario
+[24Dec2026 16:06:01.226] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Torch]
+[24Dec2026 16:06:01.226] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Torch]
+[24Dec2026 16:06:03.637] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: moverlo a otro espacio no rellena la mano
+[24Dec2026 16:06:03.696] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Air]
+[24Dec2026 16:06:03.798] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la puerta de al lado se abre también
+[24Dec2026 16:06:03.798] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 42.500000
+[24Dec2026 16:06:04.487] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto vida_65_puertas_dobles
+[24Dec2026 16:06:04.832] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 0, -60, 40
+[24Dec2026 16:06:04.832] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 41.500000
+[24Dec2026 16:06:06.129] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se sienta en la escalera
+[24Dec2026 16:06:07.085] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto vida_68_sentado
+[24Dec2026 16:06:07.437] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 0, -60, 40
+[24Dec2026 16:06:08.394] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 50 block(s)
+[24Dec2026 16:06:08.395] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 4 block(s)
+[24Dec2026 16:06:08.395] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 5.500000, -60.000000, 42.500000
+[24Dec2026 16:06:11.402] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: con el tronco puesto las hojas se quedan (49)
+[24Dec2026 16:06:11.432] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ROMPER primer bloque roto (mods que escuchan: 1)
+[24Dec2026 16:06:13.137] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto vida_69_hojas_cayendo
+[24Dec2026 16:06:14.286] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las hojas se deshacen en segundos
+[24Dec2026 16:06:14.286] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 6 entities
+[24Dec2026 16:06:14.287] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Removed 17 item(s) from player Dev
+[24Dec2026 16:06:14.287] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 42.500000
+[24Dec2026 16:06:14.930] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -61, 40
+[24Dec2026 16:06:14.932] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -60, 40
+[24Dec2026 16:06:14.932] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 3.500000, -60.000000, 42.500000
+[24Dec2026 16:06:16.279] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el trigo se cosecha y queda resembrado
+[24Dec2026 16:06:16.840] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto vida_70_cosechado
+[24Dec2026 16:06:17.184] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -60, 40
+[24Dec2026 16:06:17.184] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -61, 40
+[24Dec2026 16:06:17.185] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 2 entities
+[24Dec2026 16:06:17.185] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No items were found on player Dev
+[24Dec2026 16:06:17.829] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -60, 40
+[24Dec2026 16:06:17.829] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 3.500000, -60.000000, 42.500000
+[24Dec2026 16:06:18.932] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: de la losa doble queda media
+[24Dec2026 16:06:19.389] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 68 advancements
+[24Dec2026 16:06:19.509] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto vida_73_media_losa
+[24Dec2026 16:06:19.854] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -60, 40
+[24Dec2026 16:06:19.854] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No entity was found
+[24Dec2026 16:06:19.857] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 3.500000, -60.000000, 42.500000
+[24Dec2026 16:06:20.982] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: mirando la mitad de abajo de la losa doble, queda la de arriba
+[24Dec2026 16:06:20.983] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -60, 40
+[24Dec2026 16:06:20.984] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed Oak Slab
+[24Dec2026 16:06:20.984] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Removed 1 item(s) from player Dev
+[24Dec2026 16:06:20.987] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Armor Stand
+[24Dec2026 16:06:20.988] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 3.500000, -60.000000, 43.500000
+[24Dec2026 16:06:23.673] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto vida_74_soporte_saludando
+[24Dec2026 16:06:24.503] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el soporte cambia de pose con cada clic (3)
+[24Dec2026 16:06:24.995] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto vida_75_soporte_brazos_arriba
+[24Dec2026 16:06:25.346] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No items were found on player Dev
+[24Dec2026 16:06:26.695] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST nota: pose con clic de verdad = SI
+[24Dec2026 16:06:27.037] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed Armor Stand
+[24Dec2026 16:06:27.486] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -60, 40
+[24Dec2026 16:06:27.491] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -60, 41
+[24Dec2026 16:06:27.491] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 6, -60, 40
+[24Dec2026 16:06:27.493] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Item Frame
+[24Dec2026 16:06:27.493] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No items were found on player Dev
+[24Dec2026 16:06:27.493] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 4.500000, -60.000000, 43.500000
+[24Dec2026 16:06:28.821] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el clic en el letrero de un cofre abre el cofre
+[24Dec2026 16:06:28.829] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev has made the advancement [Diamonds!]
+[24Dec2026 16:06:28.830] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Diamond]
+[24Dec2026 16:06:28.874] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has made the advancement [Diamonds!]
+[24Dec2026 16:06:28.874] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 79 advancements
+[24Dec2026 16:06:31.444] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el marco vacío recibe su objeto como siempre
+[24Dec2026 16:06:31.444] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el clic en el marco de un barril abre el barril (2)
+[24Dec2026 16:06:31.444] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: y el objeto del marco no se gira (0)
+[24Dec2026 16:06:31.445] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed Item Frame
+[24Dec2026 16:06:31.445] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No entity was found
+[24Dec2026 16:06:31.446] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -60, 41
+[24Dec2026 16:06:31.446] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -60, 40
+[24Dec2026 16:06:31.446] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 6, -60, 40
+[24Dec2026 16:06:31.448] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No items were found on player Dev
+[24Dec2026 16:06:31.993] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -61, 40
+[24Dec2026 16:06:31.993] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -60, 40
+[24Dec2026 16:06:33.498] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: caer sobre el cultivo no lo estropea
+[24Dec2026 16:06:33.499] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -60, 40
+[24Dec2026 16:06:33.499] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -61, 40
+[24Dec2026 16:06:33.499] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No entity was found
+[24Dec2026 16:06:33.824] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -60, 40
+[24Dec2026 16:06:33.825] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot at 3, -60, 40 with [Diamond]
+[24Dec2026 16:06:33.825] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot at 3, -60, 40 with [Golden Apple]
+[24Dec2026 16:06:33.825] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot at 3, -60, 40 with [Ender Pearl]
+[24Dec2026 16:06:33.827] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot at 3, -60, 40 with [Netherite Ingot]
+[24Dec2026 16:06:33.827] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No items were found on player Dev
+[24Dec2026 16:06:33.833] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dropped 1 [Purple Shulker Box] from loot table minecraft:blocks/purple_shulker_box
+[24Dec2026 16:06:36.592] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la caja de shulker trae lo que se le guardó
+[24Dec2026 16:06:36.592] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se dibuja lo que guarda la shulker
+[24Dec2026 16:06:37.248] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto vida_76_ver_la_shulker
+[24Dec2026 16:06:37.574] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 3, -60, 40
+[24Dec2026 16:06:37.575] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Removed 1 item(s) from player Dev
+[24Dec2026 16:06:38.102] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev has made the advancement [Best Friends Forever]
+[24Dec2026 16:06:38.132] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has made the advancement [Best Friends Forever]
+[24Dec2026 16:06:38.132] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 85 advancements
+[24Dec2026 16:06:39.945] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el golpe a mi mascota no pasa (1)
+[24Dec2026 16:06:39.946] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed Wolf
+[24Dec2026 16:06:39.973] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Wolf was killed
+[24Dec2026 16:06:40.299] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: cada encantamiento lleva debajo qué hace (5)
+[24Dec2026 16:06:40.330] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: una herramienta dice cuántos usos le quedan
+[24Dec2026 16:06:40.330] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: con la ayuda avanzada no se repite
+[24Dec2026 16:06:40.330] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la comida dice cuánto llena
+[24Dec2026 16:06:40.330] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: un bloque cualquiera no dice nada de más
+[24Dec2026 16:06:40.394] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Compass]
+[24Dec2026 16:06:40.395] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Clock]
+[24Dec2026 16:06:40.436] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 86 advancements
+[24Dec2026 16:06:41.899] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: con brújula y reloj se ven las coordenadas y la hora
+[24Dec2026 16:06:42.293] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto vida_66_brujula_y_reloj
+[24Dec2026 16:06:42.663] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.664] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.665] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.666] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.666] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.667] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.667] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.667] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.669] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.669] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.670] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.670] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.671] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.672] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.672] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.676] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.676] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.677] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.677] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.678] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.678] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.679] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.682] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.682] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.683] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.683] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.684] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.684] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.685] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.685] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.686] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.686] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.687] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.687] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.688] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.688] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:06:42.689] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Air]
+[24Dec2026 16:06:42.719] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 87 advancements
+[24Dec2026 16:06:43.983] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: avisa cuando el inventario se llena (1)
+[24Dec2026 16:06:44.241] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto vida_67_inventario_lleno
+[24Dec2026 16:06:44.601] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Removed 36 item(s) from player Dev
+[24Dec2026 16:06:44.603] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 2 block(s)
+[24Dec2026 16:06:44.603] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Iron Pickaxe]
+[24Dec2026 16:06:45.422] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 41.500000
+[24Dec2026 16:06:46.072] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto vida_61_vista_normal
+[24Dec2026 16:06:47.299] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la vista se acerca (1.0)
+[24Dec2026 16:06:47.697] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto vida_62_vista_acercada
+[24Dec2026 16:06:48.983] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la vista vuelve a lo normal (0.0)
+[24Dec2026 16:06:49.987] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto vida_63_ajustes
+[24Dec2026 16:06:51.244] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto vida_63_ajustes_comodidades
+[24Dec2026 16:06:52.095] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gamerule keepInventory is now set to: false
+[24Dec2026 16:06:52.096] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Diamond]
+[24Dec2026 16:06:52.925] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev was killed
+[24Dec2026 16:06:52.926] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed Dev
+[24Dec2026 16:06:52.952] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] You died at 0, -60, 41 (Overworld)
+[24Dec2026 16:06:52.954] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev was killed
+[24Dec2026 16:06:52.988] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your stuff waits there: it lasts an hour, doesn't burn and glows.
+[24Dec2026 16:06:55.993] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: al morir avisa dónde fue (1)
+[24Dec2026 16:06:55.993] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: lo que solté al morir queda a salvo (2)
+[24Dec2026 16:06:56.861] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto vida_64_donde_moriste
+[24Dec2026 16:06:57.210] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No items were found on player Dev
+[24Dec2026 16:06:57.210] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gamerule keepInventory is now set to: false
+[24Dec2026 16:06:57.212] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Creative Mode
+[24Dec2026 16:06:57.250] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[24Dec2026 16:06:58.041] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Survival Mode
+[24Dec2026 16:06:58.042] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: The difficulty did not change; it is already set to peaceful
+[24Dec2026 16:06:58.042] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 6000
+[24Dec2026 16:06:58.043] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 4 entities
+[24Dec2026 16:06:58.043] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No items were found on player Dev
+[24Dec2026 16:06:58.044] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 41.500000
+[24Dec2026 16:06:58.044] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No blocks were filled
+[24Dec2026 16:06:58.045] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 0, -60, 38
+[24Dec2026 16:06:58.045] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 2, -60, 38
+[24Dec2026 16:06:58.046] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at -2, -60, 38
+[24Dec2026 16:06:58.076] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[24Dec2026 16:07:00.588] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot at 0, -60, 38 with [Cobblestone]
+[24Dec2026 16:07:00.588] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot at 0, -60, 38 with [Torch]
+[24Dec2026 16:07:00.589] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot at 0, -60, 38 with [Cobblestone]
+[24Dec2026 16:07:00.589] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot at 0, -60, 38 with [Oak Planks]
+[24Dec2026 16:07:00.589] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot at 0, -60, 38 with [Iron Ingot]
+[24Dec2026 16:07:00.589] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot at 0, -60, 38 with [Cobblestone]
+[24Dec2026 16:07:00.590] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot at 0, -60, 38 with [Diamond]
+[24Dec2026 16:07:00.591] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot at 0, -60, 38 with [Iron Ingot]
+[24Dec2026 16:07:00.591] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot at 2, -60, 38 with [Wheat]
+[24Dec2026 16:07:00.591] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot at -2, -60, 38 with [Redstone Dust]
+[24Dec2026 16:07:00.591] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot at -2, -60, 38 with [Bread]
+[24Dec2026 16:07:00.592] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Cobblestone]
+[24Dec2026 16:07:00.594] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev has made the advancement [Acquire Hardware]
+[24Dec2026 16:07:00.597] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Iron Ingot]
+[24Dec2026 16:07:00.597] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Wheat]
+[24Dec2026 16:07:00.598] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Diamond Pickaxe]
+[24Dec2026 16:07:00.605] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Redstone Dust]
+[24Dec2026 16:07:00.608] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Dirt]
+[24Dec2026 16:07:00.608] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Bread]
+[24Dec2026 16:07:00.609] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Replaced a slot on Dev with [Cobblestone]
+[24Dec2026 16:07:00.638] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has made the advancement [Acquire Hardware]
+[24Dec2026 16:07:00.640] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 125 advancements
+[24Dec2026 16:07:02.248] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se abre el cofre
+[24Dec2026 16:07:02.249] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el cofre lleva sus 5 botones (5)
+[24Dec2026 16:07:03.032] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto cofres_40_cofre_revuelto
+[24Dec2026 16:07:03.899] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto cofres_41_ayuda_ordenar
+[24Dec2026 16:07:04.221] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el cofre empieza con 127 objetos (127)
+[24Dec2026 16:07:04.353] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el cofre queda ordenado
+[24Dec2026 16:07:04.354] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: ordenar no crea ni pierde nada (127)
+[24Dec2026 16:07:04.922] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto cofres_42_cofre_ordenado
+[24Dec2026 16:07:05.332] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la piedra se guarda
+[24Dec2026 16:07:05.333] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el espacio 10 quedó bloqueado
+[24Dec2026 16:07:05.333] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el hierro del espacio bloqueado no se fue
+[24Dec2026 16:07:05.333] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la barra de abajo no se toca
+[24Dec2026 16:07:05.333] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pico se queda (las herramientas no se guardan solas)
+[24Dec2026 16:07:06.034] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto cofres_43_guardado_con_candado
+[24Dec2026 16:07:06.349] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: buscar encuentra el hierro
+[24Dec2026 16:07:06.349] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: buscar no confunde la piedra
+[24Dec2026 16:07:06.349] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: buscar por mod con @
+[24Dec2026 16:07:07.033] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto cofres_44_buscar
+[24Dec2026 16:07:08.996] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el inventario lleva sus 2 botones (2)
+[24Dec2026 16:07:09.577] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto cofres_45_inventario
+[24Dec2026 16:07:10.439] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto cofres_46_ayuda_cercanos
+[24Dec2026 16:07:10.850] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: lo que llevo se reparte en los cofres cercanos
+[24Dec2026 16:07:10.850] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el pico sigue conmigo
+[24Dec2026 16:07:10.850] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la tierra se queda: ningún cofre cercano tiene
+[24Dec2026 16:07:10.850] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la barra de abajo sigue igual
+[24Dec2026 16:07:10.928] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto cofres_47_cofres_cercanos
+[24Dec2026 16:07:11.630] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se abre el cofre otra vez
+[24Dec2026 16:07:12.190] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el hierro llegó a este cofre (200)
+[24Dec2026 16:07:12.224] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 135 advancements
+[24Dec2026 16:07:12.576] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el cofre queda vacío
+[24Dec2026 16:07:12.699] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el inventario queda ordenado
+[24Dec2026 16:07:12.699] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: ordenar el inventario no mueve la barra
+[24Dec2026 16:07:13.276] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto cofres_48_sacado_y_ordenado
+[24Dec2026 16:07:13.594] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 3 block(s)
+[24Dec2026 16:07:13.595] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: No entity was found
+[24Dec2026 16:07:13.598] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Removed 217 item(s) from player Dev
+[24Dec2026 16:07:13.598] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Creative Mode
+[24Dec2026 16:07:13.629] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[24Dec2026 16:07:14.440] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=145 fallos=1
+[24Dec2026 16:07:14.469] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[24Dec2026 16:07:14.514] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[24Dec2026 16:07:14.514] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev left the game
+[24Dec2026 16:07:14.536] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[24Dec2026 16:07:14.588] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[24Dec2026 16:07:14.589] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[24Dec2026 16:07:14.589] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[24Dec2026 16:07:14.834] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[24Dec2026 16:07:14.973] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[24Dec2026 16:07:14.988] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[24Dec2026 16:07:15.030] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[24Dec2026 16:07:15.031] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[24Dec2026 16:07:15.031] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[24Dec2026 16:07:15.031] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
