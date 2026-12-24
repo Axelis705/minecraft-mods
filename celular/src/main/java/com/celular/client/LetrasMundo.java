@@ -1229,7 +1229,7 @@ final class LetrasMundo {
         Vec3 mira = v(LetrasHud.fwd), cam = LetrasHud.cam;
         double yaw = yawVista(), alt = altVista(), hacia = yaw + signo * aUnLado(mc);
         boolean alAire = mc.level.canSeeSky(net.minecraft.core.BlockPos.containing(cam));
-        double avance = Math.max(0, vel.dot(dir(yaw, 0))) * Math.min(dura, 2.2);        // que me alcance para leerla antes de pasarla
+        double avance = Math.max(0, vel.dot(dir(yaw, 0))) * Math.min(dura, 3.4);        // que me alcance para leerla antes de pasarla
         return switch (tipo) {
             case CONTIGO, ANILLO -> nueva(tipo, 0);
             case CIELO -> alAire && alt > -22 ? nueva(CIELO, 0) : null;

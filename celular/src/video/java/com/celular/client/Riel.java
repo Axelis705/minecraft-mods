@@ -88,7 +88,7 @@ final class Riel implements Grabadora.Camara {
             pz[i] = z + fz * i + lz * lado[i];
             py[i] = al[i] + 1.66;
         }
-        paso = 4.2;
+        paso = 3.3;
         this.corre = corre;
         this.desdeSeg = desdeSeg;
         com.celular.Celular.LOGGER.info("RIEL costo={} largo={}", (int) v[n - 1][0], n);
@@ -119,7 +119,7 @@ final class Riel implements Grabadora.Camara {
     /** Cuántos bloques lleva a los {@code s} segundos (arranca suave y, si toca, acelera suave). */
     private double lleva(double s) {
         double t = Math.max(0, s - desdeSeg), d = paso * (t < 1.2 ? t * t / 2.4 : t - 0.6), r = Math.max(0, s - corre);
-        return d + 3.2 * (r < 1.2 ? r * r / 2.4 : r - 0.6);
+        return d + 2.2 * (r < 1.2 ? r * r / 2.4 : r - 0.6);
     }
 
     @Override
@@ -128,7 +128,7 @@ final class Riel implements Grabadora.Camara {
         Vec3 p = punto(d).add(0, 0.035 * anda * Math.sin(d * 2.6), 0);
         // mira hacia donde va el camino, un poco adelante, volteando apenas a los lados
         Vec3 q = punto(d + 9), b = punto(d + 14), f = q.scale(0.6).add(b.scale(0.4)).subtract(p);
-        double yaw = Math.atan2(-f.x, f.z) + Math.toRadians(5 * Math.sin(s * 0.45));
+        double yaw = Math.atan2(-f.x, f.z) + Math.toRadians(3.5 * Math.sin(s * 0.45) - 9);          // las letras van a la izquierda
         double alt = Mth.clamp(Math.atan2(f.y * 0.5, Math.hypot(f.x, f.z)), -0.25, 0.25) + Math.toRadians(1.5 * Math.sin(s * 0.33) - 1);
         return new Grabadora.Vista(p, p.add(-Math.sin(yaw) * Math.cos(alt) * 10, Math.sin(alt) * 10, Math.cos(yaw) * Math.cos(alt) * 10));
     }

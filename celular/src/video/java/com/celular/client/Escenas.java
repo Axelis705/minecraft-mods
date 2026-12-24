@@ -32,7 +32,7 @@ import java.util.function.Supplier;
 /** Las tomas del video del celular: cada una prepara lo suyo y sale en su propio archivo. El ratón ({@link Raton}) hace clics de verdad. */
 final class Escenas {
     /** Lugares del mundo 424242: x, z, hacia dónde. */
-    private static final double[] CEREZOS = {576, -224, 270}, PRADERA = {576, -224, 180}, ALDEA = {-496, 576, 270}, ALDEA2 = {-484, 588, 180};
+    private static final double[] CEREZOS = {576, -224, 270}, PRADERA = {576, -224, 180}, ALDEA = {-496, 576, 270}, ALDEA2 = {-484, 588, 180}, ARBOLEDA = {501, -242, 90};
     private static final String LETRA = """
             [00:00.60]Salgo a caminar con mi canción
             [00:05.00]las palabras brotan del suelo
@@ -195,12 +195,21 @@ final class Escenas {
         });
     }
 
+    /** Quita el pasto alto de enfrente (deja las flores) para que se vea quien posa. */
+    private static void poda(double[] s, int n) {
+        int bx = (int) s[0], bz = (int) s[1];
+        for (String q : new String[]{"grass", "tall_grass"}) {
+            t.cmd("fill " + (bx - n) + " " + (y - 3) + " " + (bz - n) + " " + (bx + n) + " " + (y + 4) + " " + (bz + n) + " minecraft:air replace minecraft:" + q);
+        }
+    }
+
     private static void animales() {
         mc().getSingleplayerServer().execute(() -> {
             // enfrente, según hacia dónde miro
             double a = Math.toRadians(mc().player.getYRot());
+            poda(Donde.CLARO, 12);
             String[] que = {"cow", "sheep", "fox", "rabbit"};
-            double[][] d = {{6, 0.2}, {8, -3}, {7, 3.2}, {5, -2}};
+            double[][] d = {{5, 0.1}, {8, -3}, {7, 3.2}, {5, -2}};
             for (int i = 0; i < que.length; i++) {
                 double px = x - Math.sin(a) * d[i][0] - Math.cos(a) * d[i][1], pz = z + Math.cos(a) * d[i][0] - Math.sin(a) * d[i][1];
                 int py = TomasCelular.suelo((int) Math.floor(px), (int) Math.floor(pz));
@@ -211,7 +220,8 @@ final class Escenas {
 
     /** Retratos para el Mobdex: cada criatura posa un momento y se le toma su foto con el celular, como lo haría un jugador. */
     private static void retratos() {
-        ir(PRADERA, 4);
+        ir(Donde.CLARO, 4);
+        t.add("podar", 1200, () -> mc().getSingleplayerServer().execute(() -> poda(Donde.CLARO, 12)));
         List<String> d = com.celular.mobdex.Mobdex.dex();
         int van = 0;
         for (int i = 0; i < d.size() && van < 24; i++) {
@@ -222,8 +232,13 @@ final class Escenas {
             van++;
             t.add("posa " + q, 900, () -> {
                 t.cmd("kill @e[type=!player]");
-                double a = Math.toRadians(PRADERA[2]);
-                t.cmd("summon " + q + " " + (x - Math.sin(a) * 3.4) + " " + (y + 0.6) + " " + (z + Math.cos(a) * 3.4) + " {NoAI:1b,NoGravity:1b,Silent:1b,Rotation:[" + (PRADERA[2] + 150) + "f,0f]}");
+                // cerca o lejos según su tamaño, y la cámara apunta a su mitad
+                var dim = net.minecraft.world.entity.EntityType.byString(q).orElseThrow().getDimensions();
+                double yaw = Donde.CLARO[2], g = Math.toRadians(yaw), lejos = Math.max(1.5, Math.max(dim.height, dim.width) * 1.75 + dim.width / 2);
+                double sube = q.contains("bee") || q.contains("allay") || q.contains("bat") || q.contains("parrot") ? 1.1 : 0;
+                double mira = Math.toDegrees(Math.atan2(1.62 - sube - dim.height / 2, lejos));
+                t.cmd("tp @a " + x + " " + y + " " + z + " " + yaw + " " + mira);
+                t.cmd("summon " + q + " " + (x - Math.sin(g) * lejos) + " " + (y + sube) + " " + (z + Math.cos(g) * lejos) + " {NoAI:1b,NoGravity:1b,Silent:1b,PersistenceRequired:1b,Rotation:[" + (yaw + 150) + "f,0f]}");
             });
             t.add("camara", 700, () -> ClientHooks.open(new CameraScreen(0)));
             t.add("foto", 1100, () -> ((CameraScreen) mc().screen).pruebaFoto());
@@ -261,7 +276,7 @@ final class Escenas {
         t.add("reglas", 2000, () -> {
             t.cmd("gamemode creative @a");
             t.cmd("weather clear 999999");
-            for (String r : new String[]{"doDaylightCycle", "doWeatherCycle", "doMobSpawning", "sendCommandFeedback", "announceAdvancements"}) {
+            for (String r : new String[]{"doDaylightCycle", "doWeatherCycle", "doMobSpawning", "sendCommandFeedback", "announceAdvancements", "doFireTick"}) {
                 t.cmd("gamerule " + r + " false");
             }
             t.cmd("clear @a");
@@ -344,14 +359,21 @@ final class Escenas {
                 abre("home");
             });
             t.add("actividad", 300, Escenas::actividad);
-            graba("C-29", 24, () -> {
+            graba("C-29", 23, () -> {
                 for (int a : new int[]{D.APP_WEATHER, D.APP_MAP, D.APP_SLEEP, D.APP_ACTIVITY, D.APP_COMPASS}) {
                     Raton.espera(0.3);
                     Raton.toca(Raton.icono(a), 0.6);
                     Raton.espera(a == D.APP_MAP ? 1.8 : 1.5);
                     if (a == D.APP_COMPASS) {
                         Raton.toca(Raton.cel(0.5, 188), 0.4);
-                        Raton.espera(0.8);
+                        Raton.espera(0.7);
+                        for (int i = 0; i < 7; i++) {
+                            Raton.tecla(259);
+                            Raton.espera(0.05);
+                        }
+                        Raton.escribe("Casa del lago", 0.07);
+                        Raton.espera(0.4);
+                        Raton.tecla(257);
                     }
                     if (a != D.APP_COMPASS) {
                         Raton.toca(Raton.cel(0.5, BARRA), 0.45);
@@ -360,7 +382,10 @@ final class Escenas {
                 }
             });
         }
-        app("C-30", 17, CEREZOS, "music", null, () -> {
+        app("C-30", 17, CEREZOS, "music", () -> {
+            Prefs.lyricsWorld = false;
+            MusicPlayer.volume = 0.7F;
+        }, () -> {
             Raton.espera(0.5);
             Raton.toca(Raton.cel(0.4, 158), 0.7);
             Raton.espera(3);
@@ -407,7 +432,7 @@ final class Escenas {
     private static void camara() {
         if (quiere("C-04")) {
             limpio();
-            ir(PRADERA, 6);
+            ir(Donde.CLARO, 5);
             t.add("animales", 2500, Escenas::animales);
             t.add("abrir", 1500, () -> abre("home"));
             graba("C-04", 15, () -> {
@@ -880,7 +905,7 @@ final class Escenas {
             LetrasMundo.reset();
             LetrasMundo.forzar = LetrasMundo.TERRENO;
             cancion("[00:00.90]" + uno + "\n[00:05.30]" + dos + "\n[00:09.60]", 0);
-            mirar(s -> sitio[2] + 3 * Math.sin(s * 0.5), s -> pitch - 1.2 * Math.sin(s * 0.4));
+            mirar(s -> sitio[2] + (n.equals("C-17") ? 5 : 10) * Math.min(1, s / 4) * Math.min(1, s / 4) * (3 - 2 * Math.min(1, s / 4)) + 2 * Math.sin(s * 0.5), s -> pitch - 1.2 * Math.sin(s * 0.4));
         }));
         t.add("lugar " + n, 400, () -> t.log("LETRA " + n + " lugar=" + LetrasMundo.ultimo + " estilo=" + LetrasMundo.ultimoEstilo));
         t.add("soltar", 500, () -> {
@@ -949,7 +974,7 @@ final class Escenas {
 
     private static void letras() {
         letra("C-16", 10.5, Donde.CLARO, 2, "Las palabras brotan del suelo", "y florecen con la música", null);
-        letra("C-17", 10.5, Donde.ARBOL, -2, "Los árboles se abren para cantar", "y sueltan todas sus flores", null);
+        letra("C-17", 10.5, Donde.ARBOL, -4, "Los árboles se abren para cantar", "y sueltan todas sus flores", null);
         letra("C-18", 10.5, Donde.AGUA, 2, "El lago también se la sabe", "y la canta despacito", null);
         letra("C-19", 10.5, Donde.LAVA, 4, "Hasta la lava se pone a cantar", "cuando subo el volumen", () -> poza(Donde.LAVA));
         letra("C-20", 10.5, Donde.PIEDRA, -6, "Las piedras guardan mi canción", "para que nadie la olvide", () -> penasco(Donde.PIEDRA));
@@ -1004,11 +1029,15 @@ final class Escenas {
         limpio();
         ir(sitio, 0);
         t.add("plano", 1500, () -> mc().getSingleplayerServer().execute(() -> {
-            // un cuadrito parejo para que no queden en escalones
-            int bx = (int) Math.floor(x), bz = (int) Math.floor(z);
-            t.cmd("fill " + (bx - 5) + " " + y + " " + (bz - 5) + " " + (bx + 5) + " " + (y + 3) + " " + (bz + 5) + " minecraft:air");
-            t.cmd("fill " + (bx - 5) + " " + (y - 1) + " " + (bz - 5) + " " + (bx + 5) + " " + (y - 1) + " " + (bz + 5) + " minecraft:grass_block");
-            t.cmd("fill " + (bx - 4) + " " + (y - 2) + " " + (bz - 4) + " " + (bx + 4) + " " + (y - 2) + " " + (bz + 4) + " minecraft:dirt");
+            if (sitio == ALDEA2) {
+                // un cuadrito parejo para que no queden en escalones
+                int bx = (int) Math.floor(x), bz = (int) Math.floor(z);
+                t.cmd("fill " + (bx - 5) + " " + y + " " + (bz - 5) + " " + (bx + 5) + " " + (y + 3) + " " + (bz + 5) + " minecraft:air");
+                t.cmd("fill " + (bx - 5) + " " + (y - 1) + " " + (bz - 5) + " " + (bx + 5) + " " + (y - 1) + " " + (bz + 5) + " minecraft:grass_block");
+                t.cmd("fill " + (bx - 4) + " " + (y - 2) + " " + (bz - 4) + " " + (bx + 4) + " " + (y - 2) + " " + (bz + 4) + " minecraft:dirt");
+            } else {
+                poda(sitio, 7);
+            }
             t.cmd("kill @e[type=item]");
             var sp = mc().getSingleplayerServer().getPlayerList().getPlayers().get(0);
             sp.getInventory().setItem(0, funda(0, 1));
@@ -1045,7 +1074,7 @@ final class Escenas {
 
     private static void afuera() {
         if (quiere("C-24")) {
-            pareja("C-24", 7, CEREZOS, new Camarografo[]{Camarografo.dos(Protagonista::entidadJugador, ella()).distancia(3.1F)}, null,
+            pareja("C-24", 7, ARBOLEDA, new Camarografo[]{Camarografo.dos(Protagonista::entidadJugador, ella()).distancia(3.1F)}, null,
                     0.2, (Runnable) () -> {
                         usa(PhoneUse.HOME);
                         usaOdette(PhoneUse.HOME, 20);
@@ -1057,8 +1086,8 @@ final class Escenas {
                     });
         }
         if (quiere("C-25")) {
-            pareja("C-25", 8, CEREZOS, new Camarografo[]{Camarografo.frente(Protagonista::entidadJugador).distancia(2.7F).angulo(-50).girarHasta(48).durante(7.6F)},
-                    () -> odette.ponerEn(al(3, 6, CEREZOS), 0), 0.1, (Runnable) () -> usa(PhoneUse.HOME));
+            pareja("C-25", 8, ARBOLEDA, new Camarografo[]{Camarografo.frente(Protagonista::entidadJugador).distancia(2.7F).angulo(132).girarHasta(226).durante(7.6F)},
+                    () -> odette.ponerEn(al(3, 6, ARBOLEDA), 0), 0.1, (Runnable) () -> usa(PhoneUse.HOME));
         }
         if (quiere("C-26")) {
             pareja("C-26", 7, ALDEA2, new Camarografo[]{Camarografo.dos(Protagonista::entidadJugador, ella()).distancia(3.3F)}, null,
@@ -1067,14 +1096,14 @@ final class Escenas {
                     4.0, (Runnable) () -> odette.gesto(Gestos.FESTEJAR));
         }
         if (quiere("C-27")) {
-            pareja("C-27", 7, CEREZOS, new Camarografo[]{Camarografo.frente(Protagonista::entidadJugador).distancia(2.6F)},
-                    () -> odette.ponerEn(al(3, 6, CEREZOS), 0),
+            pareja("C-27", 7, ARBOLEDA, new Camarografo[]{Camarografo.frente(Protagonista::entidadJugador).distancia(2.6F)},
+                    () -> odette.ponerEn(al(3, 6, ARBOLEDA), 0),
                     0.3, (Runnable) () -> usa(PhoneUse.EAR),
                     2.2, (Runnable) () -> Protagonista.get().volteo(60).mirarAdelante());
         }
         if (quiere("C-28")) {
-            pareja("C-28", 9, CEREZOS, new Camarografo[]{Camarografo.dos(Protagonista::entidadJugador, ella()).distancia(4.2F)}, () -> {
-                Vec3 b = al(0.6, -2.3, CEREZOS);
+            pareja("C-28", 9, ARBOLEDA, new Camarografo[]{Camarografo.dos(Protagonista::entidadJugador, ella()).distancia(4.2F)}, () -> {
+                Vec3 b = al(0.6, -2.3, ARBOLEDA);
                 t.cmd("setblock " + (int) Math.floor(b.x) + " " + y + " " + (int) Math.floor(b.z) + " celular:speaker[facing=east,on=true]");
             }, 0.4, (Runnable) () -> Protagonista.get().gesto(Gestos.BAILAR), 0.7, (Runnable) () -> odette.gesto(Gestos.BAILAR),
                     4.6, (Runnable) () -> Protagonista.get().gesto(Gestos.BAILAR), 4.9, (Runnable) () -> odette.gesto(Gestos.BAILAR));

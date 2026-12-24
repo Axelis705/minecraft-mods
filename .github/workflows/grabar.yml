@@ -81,6 +81,7 @@ jobs:
         run: |
           # los relojes del celular pasan a ser los de la grabadora: así todo se mueve cuadro por cuadro. Nada de esto se guarda en el mod
           find celular/src/main/java -name '*.java' -exec sed -i 's/System\.currentTimeMillis()/com.axeliscore.plat.Reloj.ms()/g; s/System\.nanoTime()/com.axeliscore.plat.Reloj.nanos()/g' {} +
+          sed -i 's/com\.axeliscore\.plat\.Reloj\.ms()/System.currentTimeMillis()/g' celular/src/main/java/com/celular/mobdex/Mobdex.java
           # sin bocinas en esta computadora: la canción avanza con el reloj de la grabadora
           sed -i 's/AudioSystem\.getSourceDataLine(f)/com.celular.client.LineaFalsa.nueva(f)/' celular/src/main/java/com/celular/music/MusicPlayer.java
           cat >> celular/build.gradle <<'EOF'

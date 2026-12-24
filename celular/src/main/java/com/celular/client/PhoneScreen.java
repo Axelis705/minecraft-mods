@@ -234,7 +234,7 @@ public class PhoneScreen extends BaseScreen {
         while (boxDesde < cur && f.width(v.substring(boxDesde, cur)) > w - 2) {
             boxDesde++;
         }
-        int col = app instanceof MusicApp ? 0xFFFFFFFF : fg();
+        int col = app instanceof MusicApp || app instanceof CompassApp ? 0xFFFFFFFF : fg();
         if (v.isEmpty()) {
             D.fit(g, f, Component.translatable(boxAyuda).getString(), x, y, 0.92F, 0.6F, w, D.alpha(col, 0.42F), false, false);
         } else {
