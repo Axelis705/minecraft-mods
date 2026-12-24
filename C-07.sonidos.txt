@@ -1,0 +1,12 @@
+84	celular:sounds/like.ogg	0.600	1.000	0.00	0.00	0.00	true	NONE	576.50	88.62	-223.50	-90.0	16.0	master
+194	minecraft:sounds/dig/grass3.ogg	1.000	0.800	633.50	78.50	-214.50	false	LINEAR	576.50	88.62	-223.50	-90.0	16.0	block
+212	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	576.50	88.62	-223.50	-90.0	16.0	master
+212	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	576.50	88.62	-223.50	-90.0	16.0	master
+275	minecraft:sounds/dig/grass4.ogg	1.000	0.800	637.50	79.50	-226.50	false	LINEAR	576.50	88.62	-223.50	-90.0	16.0	block
+328	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	576.50	88.62	-223.50	-90.0	16.0	master
+429	minecraft:sounds/mob/bee/loop3.ogg	0.000	1.000	634.50	100.20	-286.60	false	LINEAR	576.50	88.62	-223.50	-90.0	6.0	neutral
+471	minecraft:sounds/dig/grass2.ogg	1.000	0.800	522.50	102.50	-251.50	false	LINEAR	576.50	88.62	-223.50	-90.0	16.0	block
+663	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	576.50	88.62	-223.50	-90.0	16.0	master
+664	celular:sounds/notify.ogg	0.500	1.000	0.00	0.00	0.00	true	NONE	576.50	88.62	-223.50	-90.0	16.0	master
+664	celular:sounds/like.ogg	0.500	1.200	0.00	0.00	0.00	true	NONE	576.50	88.62	-223.50	-90.0	16.0	master
+810	minecraft:sounds/mob/bee/loop5.ogg	0.000	1.000	634.50	100.20	-286.60	false	LINEAR	576.50	88.62	-223.50	-90.0	6.0	neutral

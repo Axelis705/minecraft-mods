@@ -1,0 +1,4 @@
+99	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	576.50	88.62	-223.50	-90.0	16.0	master
+1130	minecraft:sounds/dig/grass3.ogg	1.000	0.800	637.50	78.50	-226.50	false	LINEAR	576.50	88.62	-223.50	-90.0	16.0	block
+1251	celular:sounds/notify.ogg	0.600	1.600	0.00	0.00	0.00	true	NONE	576.50	88.62	-223.50	-90.0	16.0	master
+1610	celular:sounds/tap.ogg	0.600	1.400	0.00	0.00	0.00	true	NONE	576.50	88.62	-223.50	-90.0	16.0	master

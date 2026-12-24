@@ -1,0 +1,4 @@
+C-05 720 cuadros a 60 fps 5.3M
+C-07 960 cuadros a 60 fps 3.0M
+C-15 1740 cuadros a 60 fps 2.0M
+C-22 780 cuadros a 60 fps 48M
