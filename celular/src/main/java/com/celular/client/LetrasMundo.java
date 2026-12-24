@@ -65,6 +65,8 @@ final class LetrasMundo {
     static int volaron, cuadros, fuera;
 
     private static final double MAX_LINEA = 7.0;
+    /** Espacio entre palabras, en alturas de letra (la orilla oscura se come un poco). */
+    private static final double AIRE = 0.44;
 
     // ================================================================== las palabras hechas imagen
 
@@ -431,9 +433,9 @@ final class LetrasMundo {
                 if (mio != null) {
                     q = mezcla(q, enArco(mio, j, k, edad, sale, pop, brinca), suave(e.junto));
                 }
-                if (f.mia && cantando && pop >= 1 && yo && e.tipo != CORONA) {
+                if (cantando && edad > 0.5 && yo && e.tipo != CORONA) {
                     cuadros++;
-                    fuera += seVe(mc, q.p, 0) ? 0 : 1;
+                    fuera += seVe(mc, q.p, 0) && !tapa(mc, q.p) ? 0 : 1;
                 }
                 poner(lote, h, j, base, q.p, q.r, q.u, q.s, q.estira, color, alfa * q.alfa);
             }
@@ -546,6 +548,27 @@ final class LetrasMundo {
         return q != null && Math.abs(q[0] - 213) < an / 2 * (1 - margen) && Math.abs(q[1] - 120) < 120 * (1 - margen);
     }
 
+    /** De qué lado de la pantalla está el celular que tengo en la mano: 1 = derecha, -1 = izquierda, 0 = no lo veo (no está o no es primera persona). */
+    private static int mano(Minecraft mc) {
+        if (!mc.options.getCameraType().isFirstPerson()) {
+            return 0;
+        }
+        int der = mc.player.getMainArm() == net.minecraft.world.entity.HumanoidArm.RIGHT ? 1 : -1;
+        return mc.player.getMainHandItem().getItem() instanceof com.celular.PhoneItem ? der : mc.player.getOffhandItem().getItem() instanceof com.celular.PhoneItem ? -der : 0;
+    }
+
+    /** ¿Ese punto queda detrás del celular que tengo en la mano? */
+    private static boolean tapa(Minecraft mc, Vec3 p) {
+        int m = mano(mc);
+        float[] q = m == 0 ? null : LetrasHud.proyectar(p);
+        return q != null && q[1] > 118 && (q[0] - 213) * m > 44 && (q[0] - 213) * m < 135;
+    }
+
+    /** Hacia dónde poner lo que va a la altura de los ojos o en el piso: un poco al lado contrario del celular. */
+    private static double yawLibre(Minecraft mc, double yaw, double grados) {
+        return yaw - mano(mc) * grados;
+    }
+
     /** Si la línea que se canta ya no se alcanza a leer (te acercaste, la pasaste o volteaste), que vuele hacia ti. */
     private static void seguirme(Minecraft mc, Escena e, int canta, boolean sigue, float pt) {
         long now = System.nanoTime();
@@ -555,7 +578,7 @@ final class LetrasMundo {
             Vec3 p = e.tipo == CRIATURAS ? e.quien[canta].getPosition(pt).add(0, e.quien[canta].getBbHeight() + 0.5, 0) : e.pos[canta];
             Vec3 d = p.subtract(LetrasHud.cam);
             boolean encimaDeMi = Math.hypot(d.x, d.z) < (e.tipo == CAMINO ? 3.2 : 2.6) + rapidez * 0.35;
-            boolean mal = encimaDeMi || !seVe(mc, p, 0.06) || e.tipo == CRIATURAS && !e.quien[canta].isAlive();
+            boolean mal = encimaDeMi || !seVe(mc, p, 0.06) || tapa(mc, p) || e.tipo == CRIATURAS && !e.quien[canta].isAlive();
             e.mal = mal ? e.mal + dt * (encimaDeMi ? 4 : 1) : 0;
             if (e.mal > 0.22) {
                 e.vuela = true;
@@ -694,10 +717,10 @@ final class LetrasMundo {
         int n = h.p.length, desde = 0, fila = 0;
         double total = 0, ancho = 0;
         for (int j = 0; j < n; j++) {
-            total += h.p[j][5] + 0.32;
+            total += h.p[j][5] + AIRE;
         }
         // renglones parejos y los menos posibles
-        int filas = (int) Math.ceil((total - 0.32) / max);
+        int filas = (int) Math.ceil((total - AIRE) / max);
         double meta = filas <= 1 ? max : total / filas;
         while (filas > 1 && cuantos(h, meta) > filas && meta < max * 1.3) {
             meta += 0.25;
@@ -706,18 +729,18 @@ final class LetrasMundo {
         for (int j = 0; j <= n; j++) {
             double q = j < n ? h.p[j][5] : 0;
             if (j == n || w > 0 && w + q > meta) {
-                double a = -(w - 0.32) / 2;
-                ancho = Math.max(ancho, w - 0.32);
+                double a = -(w - AIRE) / 2;
+                ancho = Math.max(ancho, w - AIRE);
                 for (int i = desde; i < j; i++) {
                     x[i] = a + h.p[i][5] / 2;
                     y[i] = -fila * 1.18;
-                    a += h.p[i][5] + 0.32;
+                    a += h.p[i][5] + AIRE;
                 }
                 desde = j;
                 fila++;
                 w = 0;
             }
-            w += q + 0.32;
+            w += q + AIRE;
         }
         for (int j = 0; j < n; j++) {
             y[j] += (fila - 1) * 0.59;
@@ -733,7 +756,7 @@ final class LetrasMundo {
                 f++;
                 w = 0;
             }
-            w += p[5] + 0.32;
+            w += p[5] + AIRE;
         }
         return f;
     }
@@ -753,7 +776,7 @@ final class LetrasMundo {
             a.yaw = s.yaw;
             a.alt = Mth.clamp(s.alt * 0.8 + 11, -50, 62);
             a.radio = RADIO;
-            a.tam = Math.min(0.1 * RADIO, Math.toRadians(66) * RADIO / ancho);
+            a.tam = Math.min(0.108 * RADIO, Math.toRadians(68) * RADIO / ancho);
         } else if (tipo == CIELO) {
             double ancho = renglones(h, 12, a.x, a.y);
             Suave s = seguir(f.clave + ":cielo", yawVista(), altVista(), 0.55, 14, 30);
@@ -793,9 +816,9 @@ final class LetrasMundo {
         double w = 0;
         for (int j = 0; j < n; j++) {
             a.x[j] = w + h.p[j][5] / 2;
-            w += h.p[j][5] + 0.36;
+            w += h.p[j][5] + AIRE;
         }
-        w -= 0.36;
+        w -= AIRE;
         // cuánto cabe enfrente (en alturas de letra): si cabe toda, va quieta y al centro
         double cabe = Math.toRadians(58) / 0.118, foco = w / 2;
         if (w > cabe) {
@@ -879,10 +902,10 @@ final class LetrasMundo {
         return switch (tipo) {
             case CONTIGO, ANILLO -> nueva(tipo, 0);
             case CIELO -> alAire && alt > -30 ? nueva(CIELO, 0) : null;
-            case CERRO -> alAire && alt > -45 && alt < 35 ? cerro(mc, h, cam, yaw, avance) : null;
+            case CERRO -> alAire && alt > -45 && alt < 35 ? cerro(mc, h, cam, yawLibre(mc, yaw, 4), avance) : null;
             case CRIATURAS -> criaturas(mc, h, cam, mira, avance);
-            case CAMINO -> alt < 14 ? camino(mc, h, yaw, avance) : null;
-            case PARED -> pared(mc, h, cam, mira, avance);
+            case CAMINO -> alt < 14 ? camino(mc, h, yawLibre(mc, yaw, 13), avance) : null;
+            case PARED -> pared(mc, h, cam, dir(yawLibre(mc, yaw, 9), alt + 7), avance);
             default -> null;
         };
     }
@@ -936,20 +959,16 @@ final class LetrasMundo {
         double ancho = renglones(h, 13, x, y), tam = Math.min(Mth.clamp(md * 0.11, 1.1, 4.8), md * 1.1 / ancho);
         Escena e = nueva(CERRO, n);
         e.tam = tam;
-        double fila0 = y[0];
         Vec3 frente = dir(yaw + mg, 0), r = lado(yaw + mg), c = cam.add(frente.scale(md));
+        // el renglón de abajo se apoya en el terreno y el otro queda encima, a la misma distancia (así se leen parejos)
+        double abajo = y[n - 1], piso = my;
         for (int j = 0; j < n; j++) {
-            // el segundo renglón, más cerca de ti (y sobre su propio pedazo de suelo)
-            double atras = (fila0 - y[j]) * tam * 2.6;
-            Vec3 p = c.add(r.scale(x[j] * tam)).subtract(frente.scale(atras));
-            double s = suelo(l, p.x, p.z);
-            s = s > my ? Math.min(s, my + tam * 2.5) : my - s > tam * 1.5 && atras == 0 ? my : s;
-            // si la orilla del cerro le tapa los pies, sube hasta que se lea
-            double alza = 0;
-            while (alza < 1.5 && !libre(mc, cam, new Vec3(p.x, s + tam * (0.18 + alza), p.z))) {
-                alza += 0.25;
-            }
-            e.pos[j] = new Vec3(p.x, s + tam * (0.44 + (alza < 1.5 ? alza : 0)), p.z);
+            Vec3 p = c.add(r.scale(x[j] * tam));
+            piso = Math.max(piso, Math.min(my + tam * 0.8, suelo(l, p.x, p.z)));
+        }
+        for (int j = 0; j < n; j++) {
+            Vec3 p = c.add(r.scale(x[j] * tam));
+            e.pos[j] = new Vec3(p.x, piso + tam * (0.5 + y[j] - abajo), p.z);
             e.r[j] = r;
         }
         return e;
@@ -962,7 +981,7 @@ final class LetrasMundo {
             if (q instanceof LivingEntity le && q != mc.player && le.isAlive() && !le.isInvisible() && !(q instanceof ArmorStand)) {
                 Vec3 to = q.position().add(0, q.getBbHeight() * 0.8, 0).subtract(cam);
                 double d = to.length();
-                if (d > 3.5 + avance && d < 24 && to.dot(mira) / d > 0.86 && mc.player.hasLineOfSight(le)) {
+                if (d > 3.5 + avance && d < 24 && to.dot(mira) / d > 0.86 && !tapa(mc, cam.add(to)) && mc.player.hasLineOfSight(le)) {
                     l.add(le);
                 }
             }
@@ -982,7 +1001,7 @@ final class LetrasMundo {
         e.dx = new double[n];
         e.dy = new double[n];
         double lejos = l.stream().mapToDouble(q -> q.position().distanceTo(cam)).average().orElse(6);
-        e.tam = Mth.clamp(0.075 * lejos, 0.4, 1.4);
+        e.tam = Mth.clamp(0.09 * lejos, 0.45, 1.7);
         int m = l.size(), j = 0;
         for (int i = 0; i < m; i++) {
             int hasta = Math.round((i + 1) * n / (float) m);
@@ -993,7 +1012,7 @@ final class LetrasMundo {
                 boolean par = en % 2 == 1, sola = !par && a + 1 >= hasta;
                 double w = h.p[a][5], otra = sola ? 0 : h.p[par ? a - 1 : a + 1][5];
                 e.quien[a] = l.get(i);
-                e.dx[a] = sola ? 0 : (par ? 1 : -1) * (otra + 0.32) / 2 * e.tam;
+                e.dx[a] = sola ? 0 : (par ? 1 : -1) * (otra + AIRE) / 2 * e.tam;
                 e.dy[a] = (0.5 + (filas - 1 - fila) * 1.12) * e.tam;
             }
             j = hasta;
@@ -1014,7 +1033,7 @@ final class LetrasMundo {
         Vec3 pie = mc.player.position(), ojo = mc.player.getEyePosition(), frente = dir(yaw, 0), r = lado(yaw);
         Escena e = nueva(CAMINO, n);
         e.tam = tam;
-        e.estira = 1.9;
+        e.estira = 2.3;
         e.u = frente;
         double abajo = y[n - 1];
         // si hay un animal parado ahí, mejor en otro lado

@@ -830,7 +830,9 @@ public final class AutoTest {
                 LetrasMundo.ultimo = -1;
                 LetrasMundo.forzar = i;
             });
-            add("letras " + n[i], 100, () -> check(LetrasMundo.ultimo == i && LetrasHud.palabras > 3, "letras_" + n[i] + " " + LetrasMundo.ultimo + " " + LetrasHud.palabras));
+            // en el piso hay animales parados: esa línea va conmigo (la del piso libre se prueba más abajo)
+            int queda = i == LetrasMundo.CAMINO ? LetrasMundo.CONTIGO : i;
+            add("letras " + n[i], 100, () -> check(LetrasMundo.ultimo == queda && LetrasHud.palabras > 3, "letras_" + n[i] + " " + LetrasMundo.ultimo + " " + LetrasHud.palabras));
         }
         add("cayendo", 700, () -> {
             cmd("tp @a 0.5 -60 60.5 0 -4");

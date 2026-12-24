@@ -39,13 +39,26 @@ import org.lwjgl.opengl.GL11;
 //$$     }
 //$$
 //$$     /** Una copia del pincel translúcido con luz propia, cambiando solo cómo usa la profundidad. */
-//$$     private static RenderPipeline copia(String nombre, boolean arriba) throws ReflectiveOperationException {
+//$$     private static RenderPipeline copia(String nombre, boolean arriba) {
 //$$         RenderPipeline base = RenderPipelines.ENTITY_TRANSLUCENT_EMISSIVE;
-//$$         java.lang.reflect.Field f = RenderPipelines.class.getDeclaredField("ENTITY_EMISSIVE_SNIPPET");
-//$$         f.setAccessible(true);
-//$$         RenderPipeline.Builder b = RenderPipeline.builder((RenderPipeline.Snippet) f.get(null)).withLocation(com.celular.plat.Ids.mod("pipeline/" + nombre))
-//$$                 .withCull(false).withPolygonMode(base.getPolygonMode()).withPrimitiveTopology(base.getPrimitiveTopology())
-//$$                 .withPushConstantSize(base.pushConstantSize());
+//$$         RenderPipeline.Builder b = RenderPipeline.builder().withLocation(com.celular.plat.Ids.mod("pipeline/" + nombre)).withCull(false)
+//$$                 .withPolygonMode(base.getPolygonMode()).withPrimitiveTopology(base.getPrimitiveTopology()).withPushConstantSize(base.pushConstantSize());
+//$$         base.getShaders().forEach((tipo, id) -> {
+//$$             if (tipo.name().equalsIgnoreCase("VERTEX")) {
+//$$                 b.withVertexShader(id);
+//$$             } else if (tipo.name().equalsIgnoreCase("FRAGMENT")) {
+//$$                 b.withFragmentShader(id);
+//$$             }
+//$$         });
+//$$         base.getShaderDefines().flags().forEach(b::withShaderDefine);
+//$$         base.getShaderDefines().values().forEach((k, v) -> {
+//$$             if (v.matches("-?[0-9]+")) {
+//$$                 b.withShaderDefine(k, Integer.parseInt(v));
+//$$             } else {
+//$$                 b.withShaderDefine(k, Float.parseFloat(v));
+//$$             }
+//$$         });
+//$$         base.getBindGroupLayouts().forEach(b::withBindGroupLayout);
 //$$         java.util.List<ColorTargetState> cs = base.getColorTargetStates();
 //$$         for (int i = 0; i < cs.size(); i++) {
 //$$             if (cs.get(i) != null) {
