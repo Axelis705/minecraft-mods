@@ -1,0 +1,2 @@
+653	minecraft:sounds/mob/horse/breathe1.ogg	1.000	0.866	29.88	-60.00	31.88	false	LINEAR	37.27	-56.87	36.11	133.6	16.0	neutral
+833	navidad:sounds/pinguino_hola1.ogg	1.000	1.021	32.25	-60.00	30.38	false	LINEAR	37.76	-56.54	36.50	133.5	16.0	neutral
