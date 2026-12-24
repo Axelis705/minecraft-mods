@@ -1,0 +1,2 @@
+C-04 900 cuadros a 60 fps 7.3M
+C-06 780 cuadros a 60 fps 3.6M
