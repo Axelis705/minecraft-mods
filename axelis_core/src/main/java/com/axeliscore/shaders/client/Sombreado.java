@@ -215,11 +215,13 @@ public final class Sombreado {
                 quitar();
             } else if (s == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
                 quitar();
+                Minecraft.getInstance().getEntityRenderDispatcher().setRenderShadow(true);
                 escena();
             }
         } catch (Throwable ex) {
             quitar();
             esteCuadro = false;
+            Minecraft.getInstance().getEntityRenderDispatcher().setRenderShadow(true);
             Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
             ShadersCore.fallo("dibujar", ex);
         }
@@ -228,7 +230,7 @@ public final class Sombreado {
     private static void empezar(RenderLevelStageEvent e) throws ReflectiveOperationException {
         Minecraft mc = Minecraft.getInstance();
         ClientLevel w = mc.level;
-        float parcial = momento(e);
+        float parcial = e.getPartialTick();
         //#if MC >= 1.20.5
         //$$ vista.set(e.getPoseStack());
         //#else
@@ -252,15 +254,9 @@ public final class Sombreado {
             ponerValores(w, cam, parcial);
             poner();
         }
+        // con sombras de verdad sobra la manchita redonda que Minecraft pone debajo de las criaturas
+        mc.getEntityRenderDispatcher().setRenderShadow(!(conMapa && fuerzaSol > 0.35F && ShadersCore.calidad() > 0 && !sinCriaturas));
         mc.getMainRenderTarget().bindWrite(true);
-    }
-
-    private static float momento(RenderLevelStageEvent e) {
-        //#if MC >= 1.21
-        //$$ return e.getPartialTick().getGameTimeDeltaPartialTick(false);
-        //#else
-        return e.getPartialTick();
-        //#endif
     }
 
     /** De qué color y qué tan fuerte es la luz del sol (o de la luna) a esta hora, con este clima. */
@@ -284,7 +280,7 @@ public final class Sombreado {
         float bajo = dia ? 1 - suave(0.05F, 0.5F, altura) : 0;
         for (int i = 0; i < 3; i++) {
             float naranja = i == 0 ? 0.92F : i == 1 ? 0.50F : 0.22F;
-            float luna = i == 0 ? 0.34F : i == 1 ? 0.44F : 0.66F;
+            float luna = i == 0 ? 0.44F : i == 1 ? 0.55F : 0.80F;
             float s = dia ? es.sol[i] + (naranja - es.sol[i]) * bajo * 0.85F : luna;
             colorSol[i] = s;
             // sin sol (lluvia, o a la hora en que cambia) el cielo alumbra solo, como en el juego normal
@@ -745,6 +741,7 @@ public final class Sombreado {
         u(j, "RayosFuerza").set(es.rayos * 0.55F);
         u(j, "OclusionFuerza").set(enFluido ? 0F : 0.65F);
         u(j, "DeDia").set(k * deDia * (1 - mc.level.getRainLevel(1)));
+        u(j, "BajoAgua").set(mc.gameRenderer.getMainCamera().getFluidInCamera() == net.minecraft.world.level.material.FogType.WATER ? 1F : 0F);
         u(j, "Lejos").set(Math.max(64F, mc.options.getEffectiveRenderDistance() * 16F));
         j.process(0);
         // lo que resplandece, cada vez más chico y luego de vuelta
@@ -759,10 +756,10 @@ public final class Sombreado {
         paso("ax_baja", "baja4", b3, b4).process(0);
         paso("ax_baja", "baja5", b4, b5).process(0);
         TextureTarget c4 = lienzo("c4", 32), c3 = lienzo("c3", 16), c2 = lienzo("c2", 8), c1 = lienzo("c1", 4);
-        sube("sube4", b5, c4, b4, 0.55F);
-        sube("sube3", c4, c3, b3, 0.6F);
-        sube("sube2", c3, c2, b2, 0.62F);
-        sube("sube1", c2, c1, b1, 0.68F);
+        sube("sube4", b5, c4, b4, 0.75F);
+        sube("sube3", c4, c3, b3, 0.78F);
+        sube("sube2", c3, c2, b2, 0.74F);
+        sube("sube1", c2, c1, b1, 0.70F);
         pasar(t, p, 16384);
         terminarPantalla();
     }
@@ -785,7 +782,7 @@ public final class Sombreado {
             RenderTarget p = Minecraft.getInstance().getMainRenderTarget();
             TextureTarget t = lienzo("junto", 1), b = lienzo("c1", 4);
             PostPass f = paso("ax_final", "final", p, t, "Brillo", b);
-            u(f, "BrilloFuerza").set(es.resplandor * (1.35F - 0.55F * deDia));
+            u(f, "BrilloFuerza").set(es.resplandor * (2.3F - 1.45F * deDia));
             // donde no hay sol (Nether, End) todo es más oscuro: se abre un poco el ojo
             u(f, "Exposicion").set(es.exposicion * (Minecraft.getInstance().level.dimensionType().hasSkyLight() ? 1F : 1.18F));
             u(f, "Saturacion").set(es.saturacion);

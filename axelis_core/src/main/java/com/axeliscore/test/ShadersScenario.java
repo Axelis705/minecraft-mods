@@ -171,6 +171,23 @@ final class ShadersScenario {
             com.axeliscore.ui.AjustesScreen.pestana = 0;
             com.axeliscore.plat.client.Screens.close();
         });
+        // recargar los recursos (F3 + T) y los gráficos "fabulosos" no los rompen
+        t.add("F3 T", 15000, () -> Minecraft.getInstance().reloadResourcePacks());
+        t.photo("9_recargado", 2500, () -> {
+            t.cmd("time set 6000");
+            t.cmd("clear @a");
+            t.hud(false);
+            t.check(ShadersCore.activos(), "siguen activos después de recargar los recursos");
+        });
+        t.photo("9_fabulosos", 5000, () -> {
+            Minecraft.getInstance().options.graphicsMode().set(net.minecraft.client.GraphicsStatus.FABULOUS);
+            Minecraft.getInstance().levelRenderer.allChanged();
+            t.lookFrom(-5, -58.8, 12, -5, -61, 24);
+        });
+        t.add("elegantes", 3000, () -> {
+            Minecraft.getInstance().options.graphicsMode().set(net.minecraft.client.GraphicsStatus.FANCY);
+            Minecraft.getInstance().levelRenderer.allChanged();
+        });
         t.add("apagar", 1500, () -> {
             t.check(ShadersCore.activos(), "llegaron al final sin fallos");
             ShadersCore.prender(false);

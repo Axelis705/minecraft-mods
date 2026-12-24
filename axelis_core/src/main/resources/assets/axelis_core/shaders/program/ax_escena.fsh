@@ -14,8 +14,14 @@ uniform float RayosFuerza;
 uniform float OclusionFuerza;
 uniform float Lejos;
 uniform float DeDia;
+uniform float BajoAgua;
 in vec2 uv;
 out vec4 fragColor;
+
+/* Suma luz sin cortar en blanco: lo que ya es claro sube menos. */
+vec3 encender(vec3 c, vec3 luz) {
+    return 1.0 - (1.0 - min(c, 1.0)) * exp(-luz * 1.15);
+}
 
 void main() {
     vec4 c = texture(DiffuseSampler, uv);
@@ -30,7 +36,7 @@ void main() {
     if (cielo) {
         // el cielo alrededor del sol se enciende
         c.rgb *= mix(vec3(1.0), vec3(0.80, 0.93, 1.10), DeDia * smoothstep(-0.05, 0.5, mira.y));
-        c.rgb += SolBrillo * (pow(haciaSol, 9.0) * 0.16 + pow(haciaSol, 90.0) * 0.22) * smoothstep(-0.12, 0.05, mira.y);
+        c.rgb = encender(c.rgb, SolBrillo * (pow(haciaSol, 9.0) * 0.16 + pow(haciaSol, 90.0) * 0.26) * smoothstep(-0.12, 0.05, mira.y));
         c.a = 1.0;
     } else {
         float propio = 1.0 - clamp(c.a, 0.0, 1.0);
@@ -40,6 +46,11 @@ void main() {
         float n = (1.0 - exp(-max(lejos - 12.0, 0.0) / Lejos * 1.6)) * Neblina;
         c.rgb = mix(c.rgb, aire, clamp(n, 0.0, 0.85));
     }
-    c.rgb += SolBrillo * texture(Rayos, uv).r * RayosFuerza;
+    c.rgb = encender(c.rgb, SolBrillo * texture(Rayos, uv).r * RayosFuerza);
+    if (BajoAgua > 0.5) {
+        // debajo del agua: verde azulado en vez de azul oscuro, y más claro mientras más cerca
+        float luz = dot(c.rgb, vec3(0.25, 0.55, 0.2));
+        c.rgb = mix(c.rgb, vec3(luz) * vec3(0.55, 1.25, 1.35), 0.35) + vec3(0.0, 0.055, 0.075) * exp(-lejos * 0.02);
+    }
     fragColor = c;
 }
