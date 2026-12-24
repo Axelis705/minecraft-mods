@@ -83,7 +83,7 @@ package com.axeliscore.shaders.client;
 //$$
 //$$     private static TextureTarget mapa, copia;
 //$$     private static MappableRingBuffer numeros;
-//$$     private static final int TAMANO = 64 * 3 + 16 * 13;
+//$$     private static final int TAMANO = 64 * 3 + 16 * 14;
 //$$     private static final Map<String, TextureTarget> LIENZOS = new HashMap<>();
 //$$
 //$$     private Mundo26() {
