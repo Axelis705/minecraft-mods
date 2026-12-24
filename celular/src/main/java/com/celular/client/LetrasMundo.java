@@ -906,7 +906,8 @@ final class LetrasMundo {
 
     // ================================================================== el director: dónde sale cada línea
 
-    private static final int[][] QUIETO = {{CERRO, CRIATURAS, CIELO}, {CRIATURAS, CERRO, PARED}, {CIELO, CERRO, PARED}, {CERRO, PARED, ANILLO}, {CAMINO, CERRO, PARED},
+    // CAMINO no se usa: en el piso y a lo lejos casi no se leen (queda para la prueba)
+    private static final int[][] QUIETO = {{CERRO, CRIATURAS, CIELO}, {CRIATURAS, CERRO, PARED}, {CIELO, CERRO, PARED}, {CERRO, PARED, ANILLO}, {CERRO, CIELO, PARED},
             {ANILLO, CERRO}, {PARED, CERRO, CIELO}, {CERRO, CIELO}, {CRIATURAS, CIELO, PARED}};
     /** Caminando o corriendo: en el paisaje, tan lejos que no las alcanzas antes de que termine la línea, o a tu lado. */
     private static final int[][] ANDANDO = {{CERRO, CIELO, CONTIGO}, {CIELO, CERRO, ANILLO}, {CERRO, ANILLO}, {ANILLO, CERRO}, {CERRO, CONTIGO}, {CONTIGO, CIELO},
