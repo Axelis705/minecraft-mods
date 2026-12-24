@@ -808,6 +808,7 @@ public final class AutoTest {
             cmd("summon minecraft:cow -2.6 -60 67.5 {NoAI:1b,Rotation:[150f,0f]}");
             cmd("summon minecraft:sheep 0.6 -60 69.0 {NoAI:1b,Rotation:[190f,0f]}");
             cmd("summon minecraft:pig 3.6 -60 67.2 {NoAI:1b,Rotation:[215f,0f]}");
+            cmd("summon minecraft:cow -9 -60 74 {NoAI:1b,Rotation:[150f,0f]}");
             cmd("fill 40 -60 66 56 -53 66 minecraft:bricks");
             cmd("fill 40 -60 58 56 -60 65 minecraft:spruce_planks");
             cmd("tp @a 0.5 -60 60.5 0 -4");
@@ -830,9 +831,7 @@ public final class AutoTest {
                 LetrasMundo.ultimo = -1;
                 LetrasMundo.forzar = i;
             });
-            // en el piso hay animales parados: esa línea va conmigo (la del piso libre se prueba más abajo)
-            int queda = i == LetrasMundo.CAMINO ? LetrasMundo.CONTIGO : i;
-            add("letras " + n[i], 100, () -> check(LetrasMundo.ultimo == queda && LetrasHud.palabras > 3, "letras_" + n[i] + " " + LetrasMundo.ultimo + " " + LetrasHud.palabras));
+            add("letras " + n[i], 100, () -> check(LetrasMundo.ultimo == i && LetrasHud.palabras > 3, "letras_" + n[i] + " " + LetrasMundo.ultimo + " " + LetrasHud.palabras));
         }
         add("cayendo", 700, () -> {
             cmd("tp @a 0.5 -60 60.5 0 -4");
@@ -871,7 +870,7 @@ public final class AutoTest {
             LetrasMundo.volaron = 0;
         });
         photo("c_letras_piso_antes", 600, () -> check(LetrasMundo.ultimo == LetrasMundo.CAMINO && LetrasMundo.volaron == 0, "letras_piso"));
-        photo("c_letras_piso_despues", 1300, () -> cmd("tp @a 0.5 -60 13.5 180 6"));
+        photo("c_letras_piso_despues", 1700, () -> cmd("tp @a 4.5 -60 11.5 180 6"));
         add("volaron", 100, () -> check(LetrasMundo.volaron == 1, "letras_vuelan_conmigo " + LetrasMundo.volaron));
         // corriendo de verdad (y volteando), escogiendo el lugar como en el juego: la palabra que se canta siempre a la vista
         add("a correr", 1200, () -> {
@@ -889,7 +888,7 @@ public final class AutoTest {
                     [00:14.00]""");
         });
         add("corriendo", 50, () -> {
-            LetrasMundo.cuadros = LetrasMundo.fuera = 0;
+            LetrasMundo.cuadros = LetrasMundo.fuera = LetrasMundo.enmedio = 0;
             LetrasHud.debugDesde = System.nanoTime();
             for (int i = 0; i < 250; i++) {
                 double k = i * 0.05;
@@ -909,7 +908,7 @@ public final class AutoTest {
             LetrasHud.debugDesde = 0;
             LetrasHud.debugMia = null;
             mc.options.cloudStatus().set(net.minecraft.client.CloudStatus.OFF);
-            check(LetrasMundo.cuadros > 15 && LetrasMundo.fuera * 25 <= LetrasMundo.cuadros, "letras_corriendo fuera=" + LetrasMundo.fuera + " de " + LetrasMundo.cuadros
+            check(LetrasMundo.cuadros > 15 && LetrasMundo.fuera * 12 <= LetrasMundo.cuadros && LetrasMundo.enmedio * 12 <= LetrasMundo.cuadros, "letras_corriendo enmedio=" + LetrasMundo.enmedio + " fuera=" + LetrasMundo.fuera + " de " + LetrasMundo.cuadros
                     + " velocidad=" + Math.round(LetrasMundo.rapidez * 10) / 10.0 + " volaron=" + LetrasMundo.volaron);
             cmd("tp @a 0.5 -60 60.5 0 -4");
         });

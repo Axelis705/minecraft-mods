@@ -310,23 +310,45 @@ public final class LetrasHud {
         linea = ln.texto;
         double[] ts = l.tiempos(i, MAX_LINEA);
         Font fo = com.celular.client.Letra.get();
-        int y = sh - 84;                 // encima de los mensajes de la barra de acción y del nombre del objeto
         String pre = f.mia ? "♪ " : "♪ " + f.quien + ": ";
         float ent = (float) Math.min(1, Math.max(0, (t - l.lineas.get(i).t) / 0.2)), sale = (float) Math.min(1, Math.max(0, 1 - (t - l.fin(i, MAX_LINEA)) / 0.5));
         float a = Math.min(ent + 0.35F, 1F) * sale;
-        int total = fo.width(pre) + fo.width(ln.texto);
-        float sc = Math.min(0.95F, (sw - 24F) / Math.max(1, total));
-        D.rr(g, sw / 2F - total * sc / 2 - 7, y - 3.5F, sw / 2F + total * sc / 2 + 7, y + 9.5F, 6.5F, D.alpha(0x86141018, a));
         if (a < 0.05F) {
             return;
         }
+        // en la esquina de abajo, junto a la barra de objetos (del lado que queda libre), en renglones cortos: no tapa el centro
+        boolean zurdo = Minecraft.getInstance().player.getMainArm() == net.minecraft.world.entity.HumanoidArm.LEFT;
+        float sc = 0.72F, cabe = Math.max(60, Math.min(170, sw / 2F - 91 - (zurdo ? 44 : 30))) / sc;
+        int n = ln.palabras.length, filas = 1;
+        int[] fila = new int[n];
+        float[] px = new float[n];
+        float x = fo.width(pre), ancho = x;
+        for (int j = 0; j < n; j++) {
+            float w = fo.width(ln.palabras[j]);
+            if (x > 0 && x + w > cabe && j > 0) {
+                filas++;
+                x = 0;
+            }
+            fila[j] = filas - 1;
+            px[j] = x;
+            x += w;
+            ancho = Math.max(ancho, x);
+            x += fo.width(" ");
+        }
+        if (ancho > cabe) {
+            sc *= cabe / ancho;
+        }
+        float alto = filas * 10 * sc, x0 = sw - 8 - ancho * sc, y0 = sh - 7 - alto;
+        D.rr(g, x0 - 5, y0 - 3, sw - 3, sh - 4, 5.5F, D.alpha(0x6A141018, a));
         g.push();
-        g.translate(sw / 2.0 - total * sc / 2.0, y, 0);
+        g.translate(x0, y0, 0);
         g.scale(sc, sc, 1F);
-        int x = g.drawString(fo, pre, 0, 0, D.alpha(D.hsv(f.hue, 0.5F, 1F), a), false);
-        for (int j = 0; j < ln.palabras.length; j++) {
-            String p = ln.palabras[j] + (j + 1 < ln.palabras.length ? " " : "");
-            x = g.drawString(fo, p, x, 0, D.alpha(t >= ts[j] ? 0xFFFFFFFF : 0xFF9A96A2, a), false);
+        g.drawString(fo, pre, 0, 0, D.alpha(D.hsv(f.hue, 0.5F, 1F), a), false);
+        for (int j = 0; j < n; j++) {
+            g.push();
+            g.translate(px[j], fila[j] * 10, 0);
+            g.drawString(fo, ln.palabras[j], 0, 0, D.alpha(t >= ts[j] ? 0xFFFFFFFF : 0xFF9A96A2, a), false);
+            g.pop();
         }
         g.pop();
     }
