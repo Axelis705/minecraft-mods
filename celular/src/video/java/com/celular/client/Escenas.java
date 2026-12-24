@@ -209,12 +209,21 @@ final class Escenas {
             // enfrente, según hacia dónde miro
             double a = Math.toRadians(mc().player.getYRot());
             poda(Donde.CLARO, 12);
-            String[] que = {"cow", "sheep", "fox", "rabbit"};
-            double[][] d = {{5, 0.1}, {8, -3}, {7, 3.2}, {5, -2}};
+            String[] que = {"cow", "sheep", "pig", "rabbit"};
+            double[][] d = {{5, 0.1}, {8, -3}, {11, 4}, {5, -2}};
             for (int i = 0; i < que.length; i++) {
                 double px = x - Math.sin(a) * d[i][0] - Math.cos(a) * d[i][1], pz = z + Math.cos(a) * d[i][0] - Math.sin(a) * d[i][1];
                 int py = TomasCelular.suelo((int) Math.floor(px), (int) Math.floor(pz));
                 t.cmd("summon minecraft:" + que[i] + " " + px + " " + py + " " + pz + (i == 0 ? " {NoAI:1b,Rotation:[" + (mc().player.getYRot() + 140) + "f,0f]}" : ""));
+            }
+        });
+    }
+
+    /** Quita a las criaturas sin que suelten humo. */
+    private static void fuera() {
+        mc().getSingleplayerServer().execute(() -> {
+            for (var e : TomasCelular.nivel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, mc().player.getBoundingBox().inflate(30))) {
+                e.discard();
             }
         });
     }
@@ -232,7 +241,7 @@ final class Escenas {
             }
             van++;
             t.add("posa " + q, 900, () -> {
-                t.cmd("kill @e[type=!player]");
+                fuera();
                 // cerca o lejos según su tamaño, y la cámara apunta a su mitad
                 var dim = net.minecraft.world.entity.EntityType.byString(q).orElseThrow().getDimensions();
                 double yaw = Donde.CLARO[2], g = Math.toRadians(yaw), lejos = Math.max(1.5, Math.max(dim.height, dim.width) * 1.75 + dim.width / 2);
@@ -246,7 +255,7 @@ final class Escenas {
         }
         t.add("listo", 800, () -> {
             ClientHooks.open(null);
-            t.cmd("kill @e[type=!player]");
+            fuera();
         });
     }
 
@@ -360,7 +369,7 @@ final class Escenas {
                 abre("home");
             });
             t.add("actividad", 300, Escenas::actividad);
-            graba("C-29", 23, () -> {
+            graba("C-29", 26, () -> {
                 for (int a : new int[]{D.APP_WEATHER, D.APP_MAP, D.APP_SLEEP, D.APP_ACTIVITY, D.APP_COMPASS}) {
                     Raton.espera(0.3);
                     Raton.toca(Raton.icono(a), 0.6);
@@ -1117,7 +1126,7 @@ final class Escenas {
         if (quiere("C-28")) {
             pareja("C-28", 9, ARBOLEDA, new Camarografo[]{Camarografo.dos(Protagonista::entidadJugador, ella()).distancia(4.2F)}, () -> {
                 Vec3 b = al(0.6, -2.3, ARBOLEDA);
-                t.cmd("setblock " + (int) Math.floor(b.x) + " " + y + " " + (int) Math.floor(b.z) + " celular:speaker[facing=east,on=true]");
+                t.cmd("setblock " + (int) Math.floor(b.x) + " " + y + " " + (int) Math.floor(b.z) + " celular:speaker[facing=west,on=true]");
             }, 0.4, (Runnable) () -> Protagonista.get().gesto(Gestos.BAILAR), 0.7, (Runnable) () -> odette.gesto(Gestos.BAILAR),
                     4.6, (Runnable) () -> Protagonista.get().gesto(Gestos.BAILAR), 4.9, (Runnable) () -> odette.gesto(Gestos.BAILAR));
         }
