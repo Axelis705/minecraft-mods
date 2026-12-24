@@ -24,11 +24,13 @@ on:
         required: false
         default: ""
       nombres:
-        description: 'si: guarda la tabla de nombres de 1.20.1 (normal <-> SRG) como artefacto "nombres-1.20.1" y no hace nada más'
+        description: 'si: guarda la tabla de nombres de 1.20.1 (normal <-> SRG) en la rama nombres-1.20.1 y no hace nada más'
         required: false
         default: ""
 jobs:
   nombres:
+    permissions:
+      contents: write
     if: github.event.inputs.nombres == 'si'
     runs-on: ubuntu-latest
     steps:
@@ -39,10 +41,12 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
       - run: cd axelis_core && ./gradlew createMcpToSrg --no-daemon
-      - uses: actions/upload-artifact@v4
-        with:
-          name: nombres-1.20.1
-          path: axelis_core/build/createMcpToSrg/
+      - name: Guardarla en la rama nombres-1.20.1
+        run: |
+          d=$(mktemp -d); cp $(find axelis_core/build -name "*.tsrg" | head -1) "$d/nombres.tsrg"; cd "$d"
+          git init -q -b nombres-1.20.1; git config user.name ci; git config user.email ci@example.com
+          git add -A; git commit -qm nombres
+          git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" nombres-1.20.1
   diag:
     if: github.event.inputs.nombres != 'si'
     runs-on: ubuntu-latest
