@@ -712,7 +712,7 @@ public final class AutoTest {
         });
         photo("e_draft_app_abajo", 1000, () -> ((DraftApp) cel().apps[D.APP_DRAFT]).prueba(150));
         photo("e_draft_sala", 1500, () -> {
-            Draft.send(com.celular.net.DraftNet.Pide.CREATE, 3, "heroes");
+            Draft.send(com.celular.net.DraftNet.Pide.CREATE, 3, "mobs");
             ClientHooks.open(new DraftScreen());
         });
         add("draft empieza", 900, () -> {
@@ -727,7 +727,7 @@ public final class AutoTest {
         photo("e_draft_final", 1200, () -> check(Draft.fase() == 3, "draft_termina " + Draft.fase()));
         photo("e_draft_final_puntos", 5200, () -> { });
         add("draft otra", 1500, () -> {
-            Draft.send(com.celular.net.DraftNet.Pide.THEME, 0, "mobs");
+            Draft.send(com.celular.net.DraftNet.Pide.THEME, 0, "items");
             Draft.send(com.celular.net.DraftNet.Pide.ADD_BOT);
             Draft.send(com.celular.net.DraftNet.Pide.ADD_BOT);
             Draft.send(com.celular.net.DraftNet.Pide.START);
