@@ -81,6 +81,8 @@ jobs:
         run: |
           # los relojes del celular pasan a ser los de la grabadora: así todo se mueve cuadro por cuadro. Nada de esto se guarda en el mod
           find celular/src/main/java -name '*.java' -exec sed -i 's/System\.currentTimeMillis()/com.axeliscore.plat.Reloj.ms()/g; s/System\.nanoTime()/com.axeliscore.plat.Reloj.nanos()/g' {} +
+          # sin bocinas en esta computadora: la canción avanza con el reloj de la grabadora
+          sed -i 's/AudioSystem\.getSourceDataLine(f)/com.celular.client.LineaFalsa.nueva(f)/' celular/src/main/java/com/celular/music/MusicPlayer.java
           cat >> celular/build.gradle <<'EOF'
 
           sourceSets { main { java { srcDir 'src/video/java' } } }
@@ -145,6 +147,7 @@ jobs:
             i=$((i+1))
             ffmpeg -v error -y -f lavfi -i "sine=f=$((180+i*55)):d=170,tremolo=f=2.$i:d=0.9" -f lavfi -i "sine=f=$((420+i*90)):d=170,tremolo=f=4.$i:d=0.8" -filter_complex amix=2 -b:a 96k -metadata artist="${c%% - *}" -metadata title="${c#* - }" "celular/run/celular/musica/$c.mp3"
           done
+          printf '%s\n' '[00:00.60]Salgo a caminar con mi canción' '[00:04.20]las palabras brotan del suelo' '[00:07.80]los árboles se abren para cantar' '[00:11.40]el lago también se la sabe' '[00:15.00]corro más rápido que la noche' '[00:18.60]y la música viene conmigo' '[00:22.20]' > "celular/run/celular/musica/Luna Cúbica - Noche de Cerezos.lrc"
           ls celular/run/celular/musica
       - name: Opciones del juego y de la grabación
         run: |
@@ -176,7 +179,7 @@ jobs:
                       property 'axcore.tomas', '${{ github.event.inputs.tomas }}'
                       property 'axcore.piel', '${{ github.event.inputs.piel }}'
                       property 'axcore.fps', '${{ github.event.inputs.fps }}'
-                      args '--quickPlaySingleplayer', 'prueba', '--width', '1920', '--height', '1080'
+                      args '--quickPlaySingleplayer', 'prueba', '--width', '1920', '--height', '1080'${{ github.event.inputs.mod == 'celular' && ", '--username', 'Axelis705'" || '' }}
                   }
               }
           }

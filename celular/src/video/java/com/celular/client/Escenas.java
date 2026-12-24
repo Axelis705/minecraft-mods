@@ -91,7 +91,10 @@ final class Escenas {
             ClientHooks.open(null);
             PhoneScreen.recuerda = false;
             Prefs.lockScreen = false;
+            Prefs.musicToasts = true;
+            Apps.deFabrica();
             Apps.todas();
+            CameraScreen.reiniciarFiltro();
             LetrasHud.debugDesde = 0;
             LetrasHud.debugSeg = -1;
             LetrasHud.debugMia = null;
@@ -108,7 +111,8 @@ final class Escenas {
 
     /** Graba con el ratón: {@code guion} llena la lista de pasos al empezar. */
     private static void graba(String n, double seg, Runnable guion) {
-        Grabadora.grabar(t, new Grabadora.Toma(n, (float) seg, null).primeraPersona().conTextos().sinAvisos().en(0F, guion));
+        var toma = new Grabadora.Toma(n, (float) seg, null).primeraPersona().conTextos().sinAvisos().en(0F, guion);
+        Grabadora.grabar(t, n.equals("C-01") || n.equals("C-22") ? toma : toma.sinMano());
         t.add("soltar", 500, () -> {
             Grabadora.soltar();
             Raton.limpiar();
@@ -158,6 +162,7 @@ final class Escenas {
             double sx = num(llama(c, CameraScreen.class, "shutterX")), sy = num(llama(c, CameraScreen.class, "shutterY"));
             return switch (que) {
                 case "foto" -> new double[]{sx, sy};
+                case "galeria" -> new double[]{sx, sy + num(llama(c, CameraScreen.class, "lado"))};
                 case "girar" -> new double[]{sx, sy - num(llama(c, CameraScreen.class, "lado"))};
                 case "zoom" -> new double[]{320 + (i - 1) * 22, num(llama(c, CameraScreen.class, "vy")) + num(llama(c, CameraScreen.class, "side")) - 17};
                 default -> new double[]{num(llama(c, CameraScreen.class, "filtroX")), num(llama(c, CameraScreen.class, "filtroY", i))};
@@ -202,6 +207,45 @@ final class Escenas {
                 t.cmd("summon minecraft:" + que[i] + " " + px + " " + py + " " + pz + (i == 0 ? " {NoAI:1b,Rotation:[" + (mc().player.getYRot() + 140) + "f,0f]}" : ""));
             }
         });
+    }
+
+    /** Retratos para el Mobdex: cada criatura posa un momento y se le toma su foto con el celular, como lo haría un jugador. */
+    private static void retratos() {
+        ir(PRADERA, 4);
+        List<String> d = com.celular.mobdex.Mobdex.dex();
+        int van = 0;
+        for (int i = 0; i < d.size() && van < 24; i++) {
+            String q = d.get(i);
+            if (i % 7 == 5 || q.contains("dragon") || q.contains("wither") || q.contains("ghast") || q.contains("elder")) {
+                continue;
+            }
+            van++;
+            t.add("posa " + q, 900, () -> {
+                t.cmd("kill @e[type=!player]");
+                double a = Math.toRadians(PRADERA[2]);
+                t.cmd("summon " + q + " " + (x - Math.sin(a) * 3.4) + " " + (y + 0.6) + " " + (z + Math.cos(a) * 3.4) + " {NoAI:1b,NoGravity:1b,Silent:1b,Rotation:[" + (PRADERA[2] + 150) + "f,0f]}");
+            });
+            t.add("camara", 700, () -> ClientHooks.open(new CameraScreen(0)));
+            t.add("foto", 1100, () -> ((CameraScreen) mc().screen).pruebaFoto());
+        }
+        t.add("listo", 800, () -> {
+            ClientHooks.open(null);
+            t.cmd("kill @e[type=!player]");
+        });
+    }
+
+    private static void actividad() {
+        com.celular.fit.Diario d = Actividad.diario();
+        java.time.LocalDate hoy = java.time.LocalDate.now();
+        long[][] sem = {{3200, 40, 12}, {6100, 130, 35}, {5400, 110, 41}, {800, 20, 6}, {7300, 160, 52}, {2600, 95, 25}, {4100, 72, 22}};
+        for (int i = 0; i < 7; i++) {
+            com.celular.fit.Diario.Dia q = d.dia(hoy.minusDays(6 - i));
+            q.v[com.celular.fit.Diario.PIE] = sem[i][0] * com.celular.fit.Diario.CM_PASO;
+            q.v[com.celular.fit.Diario.CORRE] = sem[i][0] * 30L;
+            q.v[com.celular.fit.Diario.BLOQUES] = sem[i][1];
+            q.v[com.celular.fit.Diario.ACTIVO] = sem[i][2] * 1200L;
+        }
+        ActivityApp.tab = 0;
     }
 
     private static ItemStack funda(int color, int f) {
@@ -299,50 +343,44 @@ final class Escenas {
                 Raton.pon(320, 200);
                 abre("home");
             });
-            graba("C-29", 21, () -> {
+            t.add("actividad", 300, Escenas::actividad);
+            graba("C-29", 24, () -> {
                 for (int a : new int[]{D.APP_WEATHER, D.APP_MAP, D.APP_SLEEP, D.APP_ACTIVITY, D.APP_COMPASS}) {
                     Raton.espera(0.3);
                     Raton.toca(Raton.icono(a), 0.6);
-                    Raton.espera(1.7);
+                    Raton.espera(a == D.APP_MAP ? 1.8 : 1.5);
                     if (a == D.APP_COMPASS) {
                         Raton.toca(Raton.cel(0.5, 188), 0.4);
                         Raton.espera(0.8);
                     }
-                    inicio();
+                    if (a != D.APP_COMPASS) {
+                        Raton.toca(Raton.cel(0.5, BARRA), 0.45);
+                        Raton.espera(0.45);
+                    }
                 }
             });
         }
-        app("C-30", 14, CEREZOS, "music", null, () -> {
+        app("C-30", 17, CEREZOS, "music", null, () -> {
             Raton.espera(0.5);
-            Raton.toca(() -> {
-                // la primera canción de la lista: la zona ancha más alta debajo de las pestañas
-                PhoneScreen c = cel();
-                for (Raton.Zona q : Raton.zonas()) {
-                    if (q.x1() - q.x0() > 120 && q.y0() > c.py + 55) {
-                        return new double[]{q.x0() + 50, (q.y0() + q.y1()) / 2.0};
-                    }
-                }
-                return new double[]{c.px + 60, c.py + 110};
-            }, 0.7);
+            Raton.toca(Raton.cel(0.4, 158), 0.7);
             Raton.espera(3);
+            Raton.ve(Raton.cel(0.5, 200), 0.6);
+            Raton.espera(1.2);
             Raton.toca(Raton.cel(0.5, -40), 0.7);
-            Raton.espera(2.5);
+            Raton.espera(6);
+            Raton.ve(Raton.cel(1.3, 220), 0.6);
         });
-        app("C-23", 15, PRADERA, "cases", () -> FundasApp.poner(0, 0, 0), () -> {
+        app("C-23", 17, PRADERA, "cases", () -> FundasApp.poner(0, 0, 0), () -> {
             Raton.espera(0.5);
-            for (int i : new int[]{3, 4, 7, 8}) {
+            for (int i : new int[]{3, 5, 9, 8}) {
                 Raton.toca(Raton.zona(i), 0.55);
                 Raton.espera(0.9);
             }
-            Raton.toca(Raton.zona(1), 0.5);
-            Raton.espera(0.8);
-            Raton.toca(Raton.zona(5), 0.5);
-            Raton.espera(0.9);
-            Raton.toca(Raton.zona(2), 0.5);
-            Raton.espera(0.9);
-            Raton.toca(Raton.zona(5), 0.5);
-            Raton.espera(0.7);
-            Raton.toca(Raton.zona(-3), 0.5);
+            for (int i : new int[]{2, 5, 6, 9, 3, 6, -4}) {
+                Raton.toca(Raton.zona(i), 0.5);
+                Raton.espera(0.8);
+            }
+            Raton.ve(Raton.cel(1.35, 200), 0.6);
         });
     }
 
@@ -353,13 +391,13 @@ final class Escenas {
         if (Photos.gallery().size() >= 4) {
             return;
         }
-        double[][] q = {{576, -224, 270, 0}, {-496, 576, 0, 4}, {576, -224, 0, 2}, {-484, 588, 270, 0}};
+        double[][] q = {{501, -242, 270, -4}, {-484, 588, 90, 0}, {576, -224, 180, -4}, {-484, 588, 180, 0}};
         for (int i = 0; i < q.length; i++) {
             int f = i;
             ir(q[i], q[i][3]);
             t.add("camara", 1500, () -> ClientHooks.open(new CameraScreen(0)));
             t.add("foto", 2500, () -> {
-                ((CameraScreen) mc().screen).filtrar(new int[]{0, 2, 1, 0}[f]);
+                ((CameraScreen) mc().screen).filtrar(new int[]{0, 0, 1, 0}[f]);
                 ((CameraScreen) mc().screen).pruebaFoto();
             });
             t.add("guardar", 500, () -> ClientHooks.open(null));
@@ -383,8 +421,11 @@ final class Escenas {
                 Raton.toca(cam("filtro", 2), 0.35);
                 Raton.espera(0.9);
                 Raton.toca(cam("foto", 0), 0.8);
-                Raton.espera(3.2);
-                Raton.ve(Raton.en(320, 190), 0.6);
+                Raton.espera(1.6);
+                Raton.toca(cam("galeria", 0), 0.6);
+                Raton.espera(1.0);
+                Raton.toca(Raton.cel(0.17, 60), 0.7);
+                Raton.espera(2);
             });
         }
         if (quiere("C-05")) {
@@ -405,12 +446,11 @@ final class Escenas {
                 Raton.espera(1.5);
             });
         }
-        app("C-06", 12, PRADERA, "mobdex", () -> AutoTest.onServer(sp -> {
-            var d = com.celular.mobdex.Mobdex.dex();
-            for (int i = 0; i < d.size(); i += i % 5 == 3 ? 1 : 2) {
-                com.celular.mobdex.Mobdex.forceCapture(sp, d.get(i));
-            }
-        }), () -> {
+        if (quiere("C-06")) {
+            limpio();
+            retratos();
+        }
+        app("C-06", 13, PRADERA, "mobdex", null, () -> {
             Raton.espera(0.6);
             Raton.ve(Raton.cel(0.5, 170), 0.6);
             baja(7);
@@ -428,7 +468,7 @@ final class Escenas {
                 abre("insta");
             });
             t.add("publicar una (2)", 3000, () -> ((InstaApp) cel().apps[0]).prueba(Photos.gallery().get(2), 0, "El árbol más bonito del server"));
-            app("C-07", 20, CEREZOS, "insta", null, () -> {
+            app("C-07", 16, CEREZOS, "insta", null, () -> {
                 Raton.espera(0.6);
                 Raton.ve(Raton.cel(0.5, 130), 0.6);
                 Raton.clic();
@@ -458,7 +498,7 @@ final class Escenas {
     // ------------------------------------------------------------------ Xcraft, Shopcraft y Petcraft
 
     private static void redes() {
-        app("C-08", 17, ALDEA2, "xcraft", () -> AutoTest.onServer(sp -> com.celular.xcraft.Xcraft.examples(Plat.server(sp), sp)), () -> {
+        app("C-08", 14, ALDEA2, "xcraft", () -> AutoTest.onServer(sp -> com.celular.xcraft.Xcraft.examples(Plat.server(sp), sp)), () -> {
             Raton.espera(0.6);
             Raton.ve(Raton.cel(0.5, 150), 0.5);
             baja(2);
@@ -475,7 +515,7 @@ final class Escenas {
             Raton.toca(Raton.zona(1), 0.7);
             Raton.espera(2.5);
         });
-        app("C-09", 20, ALDEA, "shop", () -> AutoTest.onServer(sp -> com.celular.tienda.Tiendas.examples(Plat.server(sp), sp.getX(), sp.getY(), sp.getZ(), CompassApp.currentDim())), () -> {
+        app("C-09", 17, ALDEA, "shop", () -> AutoTest.onServer(sp -> com.celular.tienda.Tiendas.examples(Plat.server(sp), sp.getX(), sp.getY(), sp.getZ(), CompassApp.currentDim())), () -> {
             Raton.espera(0.7);
             Raton.ve(Raton.cel(0.5, 200), 0.6);
             baja(4);
@@ -511,7 +551,7 @@ final class Escenas {
                 com.celular.mascota.Mascotas.coins(sp, 600);
             }));
             t.add("otra vez", 2000, () -> abre("pet"));
-            graba("C-10", 24, () -> {
+            graba("C-10", 21, () -> {
                 Raton.espera(0.5);
                 Raton.toca(Raton.zona(0), 0.6);
                 Raton.espera(0.9);
@@ -528,7 +568,9 @@ final class Escenas {
                 Raton.toca(Raton.zona(0), 0.6);
                 Raton.espera(1.6);
                 Raton.toca(Raton.zona(2), 0.6);
-                Raton.espera(3);
+                Raton.espera(1.7);
+                Raton.toca(Raton.zona(0), 0.6);
+                Raton.espera(2);
             });
         }
     }
@@ -634,9 +676,10 @@ final class Escenas {
                 Raton.espera(0.6);
             } else if (Draft.fase() == 5 && !Tiendas.bool(p, "ready", false) && Tiendas.num(m, "duel", 0) * 100L + Draft.fase() != yaTiro) {
                 yaTiro = Tiendas.num(m, "duel", 0) * 100L + Draft.fase();
-                Raton.espera(1.9);
+                Raton.espera(1.6);
+                Raton.hasta(() -> zonas(q -> q.y1() - q.y0() > 100).length > 0, 3);
                 Raton.toca(() -> {
-                    var b = zonas(q -> q.y1() - q.y0() > 45);
+                    var b = zonas(q -> q.y1() - q.y0() > 100);
                     return b.length == 0 ? null : b[(int) (yaTiro / 100) % b.length].centro();
                 }, 0.7);
                 Raton.espera(0.6);
@@ -701,10 +744,15 @@ final class Escenas {
     }
 
     private static void juegos() {
-        app("C-11", 45, CEREZOS, "boom", null, () -> {
+        app("C-11", 55, CEREZOS, "boom", null, () -> {
             Raton.espera(0.8);
             Raton.toca(Raton.zona(0), 0.8);
-            Raton.hasta(() -> mc().screen instanceof BoomScreen, 5);
+            Raton.hasta(() -> mc().screen instanceof BoomScreen && Boom.mesa != null, 5);
+            Raton.espera(1.3);
+            Raton.toca(() -> {
+                var q = zonas(w -> w.y1() - w.y0() == 16);
+                return q.length < 2 ? null : q[1].centro();
+            }, 0.6);
             juegaBoom();
         });
         app("C-12", 45, PRADERA, "draft", null, () -> {
@@ -746,7 +794,7 @@ final class Escenas {
                 }
                 return Draft.fase() == 5;
             });
-            graba("C-13", 62, () -> {
+            graba("C-13", 74, () -> {
                 yaTiro = 0;
                 juegaDraft(6);
             });
@@ -760,7 +808,7 @@ final class Escenas {
                 ClientHooks.open(new DoodleScreen(false));
                 Doodle.LIENZO.vaciar();
             });
-            graba("C-14", 30, () -> {
+            graba("C-14", 26, () -> {
                 String d = "\"draws|" + mc().player.getScoreboardName() + "\"";
                 Raton.haz(() -> doodle(d, 3, 78000, false, false));
                 Raton.espera(0.5);
@@ -786,11 +834,11 @@ final class Escenas {
             });
             t.add("cerrar sala", 300, Doodle::reset);
         }
-        app("C-15", 26, CEREZOS, "doodle", null, () -> {
+        app("C-15", 29, CEREZOS, "doodle", null, () -> {
             Raton.espera(0.7);
             Raton.toca(Raton.zona(0), 0.8);
             Raton.hasta(() -> mc().screen instanceof DoodleScreen && Doodle.fase() == 2, 6);
-            Raton.espera(12);
+            Raton.espera(18);
             Raton.haz(() -> {
                 String p = Doodle.nombre(Doodle.palabra()).toLowerCase();
                 t.log("doodle palabra=" + p);
@@ -804,16 +852,21 @@ final class Escenas {
 
     // ------------------------------------------------------------------ las letras por el mundo y la linterna
 
-    private static void cancion(double desde) {
+    private static void cancion(String letra, double desde) {
+        Prefs.musicToasts = false;
         if (!MusicPlayer.library.isEmpty()) {
-            MusicPlayer.playList(new ArrayList<>(MusicPlayer.library), 0);
+            int cual = 0;
+            for (int i = 0; i < MusicPlayer.library.size(); i++) {
+                cual = MusicPlayer.library.get(i).title.contains("Cerezos") ? i : cual;
+            }
+            MusicPlayer.playList(new ArrayList<>(MusicPlayer.library), cual);
         }
-        LetrasHud.debugMia = Letra.lrc(LETRA);
+        LetrasHud.debugMia = Letra.lrc(letra);
         LetrasHud.debugDesde = com.axeliscore.plat.Reloj.nanos() - (long) (desde * 1e9);
     }
 
     /** Una línea de la canción en un lugar del terreno; la cámara respira despacito. */
-    private static void letra(String n, double seg, double[] sitio, double pitch, int lugar, double desde, Runnable antes) {
+    private static void letra(String n, double seg, double[] sitio, double pitch, String uno, String dos, Runnable antes) {
         if (!quiere(n)) {
             return;
         }
@@ -823,10 +876,10 @@ final class Escenas {
             t.add("antes " + n, 2500, antes);
         }
         t.add("mano libre", 600, () -> mc().player.getInventory().selected = 4);
-        Grabadora.grabar(t, new Grabadora.Toma(n, (float) seg, null).primeraPersona().conTextos().sinAvisos().en(0F, () -> {
+        Grabadora.grabar(t, new Grabadora.Toma(n, (float) seg, null).primeraPersona().conTextos().sinAvisos().sinMano().fov(54F).en(0F, () -> {
             LetrasMundo.reset();
-            LetrasMundo.forzar = lugar;
-            cancion(desde);
+            LetrasMundo.forzar = LetrasMundo.TERRENO;
+            cancion("[00:00.90]" + uno + "\n[00:05.30]" + dos + "\n[00:09.60]", 0);
             mirar(s -> sitio[2] + 3 * Math.sin(s * 0.5), s -> pitch - 1.2 * Math.sin(s * 0.4));
         }));
         t.add("lugar " + n, 400, () -> t.log("LETRA " + n + " lugar=" + LetrasMundo.ultimo + " estilo=" + LetrasMundo.ultimoEstilo));
@@ -881,27 +934,25 @@ final class Escenas {
         }
         limpio();
         ir(s, 0);
-        t.add("mano libre", 600, () -> mc().player.getInventory().selected = 4);
-        graba(n, seg, () -> {
-            cancion(desde);
-            mirar(k -> s[2] + 16 * Math.sin(k * 0.42), k -> 1 - 3 * Math.sin(k * 0.3));
-            Raton.SIEMPRE.add(k -> {
-                mc().options.keyUp.setDown(k > 1.2);
-                mc().player.setSprinting(k > corre);
-                // sube escalones sin pararse
-                if (mc().player.horizontalCollision && mc().player.onGround()) {
-                    mc().player.jumpFromGround();
-                }
-            });
+        Riel[] riel = {null};
+        t.add("camino", 6000, () -> mc().getSingleplayerServer().execute(() -> riel[0] = new Riel(s[0] + 0.5, s[1] + 0.5, s[2], (int) (seg * 4.4 + 40), corre, 0.8F)));
+        t.waitFor("camino", 60000, () -> riel[0] != null);
+        Grabadora.grabar(t, new Grabadora.Toma(n, (float) seg, k -> riel[0].en(k)).primeraPersona().conTextos().sinAvisos().sinMano().en(0F, () -> {
+            LetrasMundo.reset();
+            cancion(LETRA, desde);
+        }));
+        t.add("soltar", 500, () -> {
+            Grabadora.soltar();
+            Raton.limpiar();
         });
     }
 
     private static void letras() {
-        letra("C-16", 9.5, Donde.CLARO, 2, LetrasMundo.TERRENO, 4.6, null);
-        letra("C-17", 9.5, Donde.ARBOL, -2, LetrasMundo.TERRENO, 9.0, null);
-        letra("C-18", 9.5, Donde.AGUA, 2, LetrasMundo.TERRENO, 13.4, null);
-        letra("C-19", 9.5, Donde.LAVA, 4, LetrasMundo.TERRENO, 4.6, () -> poza(Donde.LAVA));
-        letra("C-20", 9.5, Donde.PIEDRA, -6, LetrasMundo.TERRENO, 0.2, () -> penasco(Donde.PIEDRA));
+        letra("C-16", 10.5, Donde.CLARO, 2, "Las palabras brotan del suelo", "y florecen con la música", null);
+        letra("C-17", 10.5, Donde.ARBOL, -2, "Los árboles se abren para cantar", "y sueltan todas sus flores", null);
+        letra("C-18", 10.5, Donde.AGUA, 2, "El lago también se la sabe", "y la canta despacito", null);
+        letra("C-19", 10.5, Donde.LAVA, 4, "Hasta la lava se pone a cantar", "cuando subo el volumen", () -> poza(Donde.LAVA));
+        letra("C-20", 10.5, Donde.PIEDRA, -6, "Las piedras guardan mi canción", "para que nadie la olvide", () -> penasco(Donde.PIEDRA));
         paseo("C-21", 28, Donde.PASEO, 0, 17.5);
         paseo("C-31", 19, Donde.PASEO2, 9, 99);
         if (quiere("C-22")) {
@@ -958,6 +1009,7 @@ final class Escenas {
             t.cmd("fill " + (bx - 5) + " " + y + " " + (bz - 5) + " " + (bx + 5) + " " + (y + 3) + " " + (bz + 5) + " minecraft:air");
             t.cmd("fill " + (bx - 5) + " " + (y - 1) + " " + (bz - 5) + " " + (bx + 5) + " " + (y - 1) + " " + (bz + 5) + " minecraft:grass_block");
             t.cmd("fill " + (bx - 4) + " " + (y - 2) + " " + (bz - 4) + " " + (bx + 4) + " " + (y - 2) + " " + (bz + 4) + " minecraft:dirt");
+            t.cmd("kill @e[type=item]");
             var sp = mc().getSingleplayerServer().getPlayerList().getPlayers().get(0);
             sp.getInventory().setItem(0, funda(0, 1));
         }));
@@ -965,9 +1017,9 @@ final class Escenas {
             Actor.quitarTodos();
             odette = Actor.crear("P2", "Odette", al(0, 1.1, sitio), (float) sitio[2]);
             if (odette != null) {
-                odette.sostener(funda(2, 5));
+                odette.sostener(funda(2, 5)).exacto();
             }
-            Protagonista.get().ponerEn(al(0, -0.4, sitio), (float) sitio[2]).mirarAdelante();
+            Protagonista.get().ponerEn(al(0, -0.4, sitio), (float) sitio[2]).exacto().mirarAdelante();
             if (antes != null) {
                 antes.run();
             }
@@ -1005,7 +1057,7 @@ final class Escenas {
                     });
         }
         if (quiere("C-25")) {
-            pareja("C-25", 8, CEREZOS, new Camarografo[]{Camarografo.orbita(Protagonista::entidadJugador, 22).distancia(3F).altura(1.7F)},
+            pareja("C-25", 8, CEREZOS, new Camarografo[]{Camarografo.frente(Protagonista::entidadJugador).distancia(2.7F).angulo(-50).girarHasta(48).durante(7.6F)},
                     () -> odette.ponerEn(al(3, 6, CEREZOS), 0), 0.1, (Runnable) () -> usa(PhoneUse.HOME));
         }
         if (quiere("C-26")) {
@@ -1022,7 +1074,7 @@ final class Escenas {
         }
         if (quiere("C-28")) {
             pareja("C-28", 9, CEREZOS, new Camarografo[]{Camarografo.dos(Protagonista::entidadJugador, ella()).distancia(4.2F)}, () -> {
-                Vec3 b = al(1.2, 0.3, CEREZOS);
+                Vec3 b = al(0.6, -2.3, CEREZOS);
                 t.cmd("setblock " + (int) Math.floor(b.x) + " " + y + " " + (int) Math.floor(b.z) + " celular:speaker[facing=east,on=true]");
             }, 0.4, (Runnable) () -> Protagonista.get().gesto(Gestos.BAILAR), 0.7, (Runnable) () -> odette.gesto(Gestos.BAILAR),
                     4.6, (Runnable) () -> Protagonista.get().gesto(Gestos.BAILAR), 4.9, (Runnable) () -> odette.gesto(Gestos.BAILAR));

@@ -606,6 +606,9 @@ public class DraftScreen extends BaseScreen {
             return;
         }
         float w = Math.min(112, (y1 - y0 - 24) / 1.38F), h = Draft.alto(w);
+        if (lupaW * 1.35F > w) {
+            return;                             // al voltear ya está en grande: la lupa solo taparía la de al lado
+        }
         boolean vale = lupa.has("p");
         // al lado de la chiquita, donde quepa
         float x = lupaX + lupaW + 6 + w > x1 ? lupaX - w - 6 : lupaX + lupaW + 6, y = Math.max(y0 + 4, Math.min(y1 - h - (vale ? 16 : 4), lupaY + Draft.alto(lupaW) / 2F - h / 2));
