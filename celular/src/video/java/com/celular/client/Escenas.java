@@ -32,7 +32,7 @@ import java.util.function.Supplier;
 /** Las tomas del video del celular: cada una prepara lo suyo y sale en su propio archivo. El ratón ({@link Raton}) hace clics de verdad. */
 final class Escenas {
     /** Lugares del mundo 424242: x, z, hacia dónde. */
-    private static final double[] CEREZOS = {576, -224, 270}, PRADERA = {576, -224, 0}, ALDEA = {-496, 576, 270}, ALDEA2 = {-484, 588, 0};
+    private static final double[] CEREZOS = {576, -224, 270}, PRADERA = {576, -224, 180}, ALDEA = {-496, 576, 270}, ALDEA2 = {-484, 588, 180};
     private static final String LETRA = """
             [00:00.60]Salgo a caminar con mi canción
             [00:05.00]las palabras brotan del suelo
@@ -836,30 +836,74 @@ final class Escenas {
         });
     }
 
+    private static void bloque(double[] s, int ad, int la, int al, String b) {
+        double a = Math.toRadians(s[2]);
+        int px = (int) Math.floor(s[0] + 0.5 - Math.sin(a) * ad - Math.cos(a) * la), pz = (int) Math.floor(s[1] + 0.5 + Math.cos(a) * ad - Math.sin(a) * la);
+        t.cmd("setblock " + px + " " + (y + al) + " " + pz + " minecraft:" + b);
+    }
+
+    /** Una poza de lava con orilla de piedra dispareja (en ese claro no hay lava). */
+    private static void poza(double[] s) {
+        for (int ad = 3; ad <= 21; ad++) {
+            for (int la = -11; la <= 11; la++) {
+                double r = Math.hypot((ad - 12) / 7.5, la / 9.0) + 0.09 * Math.sin(ad * 1.7) + 0.08 * Math.sin(la * 1.3 + 1);
+                if (r > 1.16) {
+                    continue;
+                }
+                bloque(s, ad, la, 1, "air");
+                bloque(s, ad, la, 0, r > 1.06 && (ad * 7 + la * 3) % 4 == 0 && ad > 9 ? "blackstone_slab" : "air");
+                bloque(s, ad, la, -2, "blackstone");
+                bloque(s, ad, la, -1, r < 1 ? "lava" : (ad * 5 + la) % 3 == 0 ? "magma_block" : (ad + la * 3) % 2 == 0 ? "blackstone" : "basalt");
+            }
+        }
+    }
+
+    /** Un peñasco de piedra con la cara pareja, pasto arriba y musgo en las orillas. */
+    private static void penasco(double[] s) {
+        for (int la = -13; la <= 13; la++) {
+            int alto = (int) Math.round(10.5 - la * la / 24.0 + 1.2 * Math.sin(la * 0.9));
+            for (int ad = 9; ad <= 15; ad++) {
+                int h = alto - Math.max(0, ad - 12);
+                for (int al = -1; al < h; al++) {
+                    boolean orilla = Math.abs(la) > 9 && (la * 5 + al * 3) % 3 == 0;
+                    bloque(s, ad, la, al, al == h - 1 ? "grass_block" : al == h - 2 ? "dirt" : orilla ? (al % 2 == 0 ? "mossy_cobblestone" : "andesite") : "stone");
+                }
+                if (h > 1 && (la * 3 + ad) % 4 == 0) {
+                    bloque(s, ad, la, h, (la + ad) % 3 == 0 ? "dandelion" : "grass");
+                }
+            }
+        }
+    }
+
+    private static void paseo(String n, double seg, double[] s, double desde, double corre) {
+        if (!quiere(n)) {
+            return;
+        }
+        limpio();
+        ir(s, 0);
+        t.add("mano libre", 600, () -> mc().player.getInventory().selected = 4);
+        graba(n, seg, () -> {
+            cancion(desde);
+            mirar(k -> s[2] + 16 * Math.sin(k * 0.42), k -> 1 - 3 * Math.sin(k * 0.3));
+            Raton.SIEMPRE.add(k -> {
+                mc().options.keyUp.setDown(k > 1.2);
+                mc().player.setSprinting(k > corre);
+                // sube escalones sin pararse
+                if (mc().player.horizontalCollision && mc().player.onGround()) {
+                    mc().player.jumpFromGround();
+                }
+            });
+        });
+    }
+
     private static void letras() {
         letra("C-16", 9.5, Donde.CLARO, 2, LetrasMundo.TERRENO, 4.6, null);
         letra("C-17", 9.5, Donde.ARBOL, -2, LetrasMundo.TERRENO, 9.0, null);
         letra("C-18", 9.5, Donde.AGUA, 2, LetrasMundo.TERRENO, 13.4, null);
-        letra("C-19", 9.5, Donde.LAVA, 4, LetrasMundo.TERRENO, 4.6, null);
-        letra("C-20", 9.5, Donde.PIEDRA, -6, LetrasMundo.TERRENO, 0.2, null);
-        if (quiere("C-21")) {
-            limpio();
-            ir(Donde.PASEO, 0);
-            t.add("mano libre", 600, () -> mc().player.getInventory().selected = 4);
-            graba("C-21", 28, () -> {
-                cancion(0);
-                double a = Donde.PASEO[2];
-                mirar(s -> a + 16 * Math.sin(s * 0.42), s -> 1 - 3 * Math.sin(s * 0.3));
-                Raton.SIEMPRE.add(s -> {
-                    mc().options.keyUp.setDown(s > 1.2);
-                    mc().player.setSprinting(s > 17.5);
-                    // sube escalones sin pararse
-                    if (mc().player.horizontalCollision && mc().player.onGround()) {
-                        mc().player.jumpFromGround();
-                    }
-                });
-            });
-        }
+        letra("C-19", 9.5, Donde.LAVA, 4, LetrasMundo.TERRENO, 4.6, () -> poza(Donde.LAVA));
+        letra("C-20", 9.5, Donde.PIEDRA, -6, LetrasMundo.TERRENO, 0.2, () -> penasco(Donde.PIEDRA));
+        paseo("C-21", 28, Donde.PASEO, 0, 17.5);
+        paseo("C-31", 19, Donde.PASEO2, 9, 99);
         if (quiere("C-22")) {
             limpio();
             ir(Donde.PASEO, 6);
@@ -987,6 +1031,7 @@ final class Escenas {
 
     /** Dónde se graban las letras (los encontró {@link Lugares}): x, z, hacia dónde. */
     static final class Donde {
-        static double[] CLARO = {576, -224, 0}, ARBOL = {576, -224, 270}, AGUA = {-484, 588, 0}, LAVA = {576, -224, 0}, PIEDRA = {480, -224, 90}, PASEO = {576, -224, 0};
+static final double[] CLARO = {525, -131, 90}, ARBOL = {501, -242, 270}, AGUA = {654, -113, 270}, LAVA = {-566, 545, 90}, PIEDRA = {-566, 569, 180},
+                PASEO = {495, -125, 270}, PASEO2 = {501, -242, 270};
     }
 }
