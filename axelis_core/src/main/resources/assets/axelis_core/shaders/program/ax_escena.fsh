@@ -35,7 +35,7 @@ void main() {
     vec3 aire = NeblinaColor + SolBrillo * (pow(haciaSol, 5.0) * 0.45 + pow(haciaSol, 40.0) * 0.3);
     if (cielo) {
         // el cielo alrededor del sol se enciende
-        c.rgb *= mix(vec3(1.0), vec3(0.80, 0.93, 1.10), DeDia * smoothstep(-0.05, 0.5, mira.y));
+        c.rgb *= mix(vec3(1.0), vec3(0.74, 0.88, 1.14), DeDia * smoothstep(-0.05, 0.5, mira.y));
         c.rgb = encender(c.rgb, SolBrillo * (pow(haciaSol, 9.0) * 0.16 + pow(haciaSol, 90.0) * 0.26) * smoothstep(-0.12, 0.05, mira.y));
         c.a = 1.0;
     } else {

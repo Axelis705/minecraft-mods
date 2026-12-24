@@ -60,6 +60,7 @@ public final class CoreClientEvents {
     /** El temblor de cámara de {@link com.axeliscore.fx.Fx#shake}. */
     public static void onCamera(ViewportEvent.ComputeCameraAngles e) {
         com.axeliscore.rendimiento.client.RendimientoCliente.cuadro();
+        com.axeliscore.shaders.client.Pantalla26.cuadro();
         float[] s = FxClient.cameraShake();
         if (s != null) {
             e.setYaw(e.getYaw() + s[0]);

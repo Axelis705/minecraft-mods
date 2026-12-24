@@ -29,3 +29,27 @@ prog('ax_sube',["Grande"],[u("Mezcla",0.6)])
 prog('ax_rayos',["Fondo"],[u("SolPantalla",[0.5,0.5,0.0])])
 prog('ax_escena',["Fondo","Oclusion","Rayos"],[u("InvMat",I),u("SolDir",[0.0,1.0,0.0]),u("SolBrillo",[1.0]*3),u("NeblinaColor",[0.7,0.8,1.0]),u("Neblina",0.0),u("RayosFuerza",0.0),u("OclusionFuerza",1.0),u("Lejos",128.0),u("DeDia",0.0),u("BajoAgua",0.0)])
 prog('ax_final',["Brillo"],[u("BrilloFuerza",0.5),u("Exposicion",1.0),u("Saturacion",1.0),u("Contraste",1.0),u("Sombras",[1.0]*3),u("Luces",[1.0]*3),u("Vineta",0.0),u("Tiempo",0.0)])
+
+# ---- 26.x: ahí los efectos de pantalla son archivos (assets/axelis_core/post_effect). No reciben la hora del mundo, así que cada estilo
+# tiene 6 versiones, de día (0) a noche (5), y el Core pide la que toca (ver shaders/client/Pantalla26.java)
+P='src/main/resources/assets/axelis_core/post_effect/'
+os.makedirs(P,exist_ok=True)
+EST={'calido':(0.62,1.02,1.12,1.08,(0.98,0.98,1.05),(1.06,1.0,0.92),0.22),'fantasia':(1.0,1.03,1.30,1.06,(0.97,0.94,1.12),(1.05,0.99,1.0),0.30),'natural':(0.42,1.0,1.02,1.05,(0.99,1.0,1.02),(1.01,1.0,0.98),0.12)}
+def f(n,v): return {"name":n,"type":"float","value":v}
+def v3(n,v): return {"name":n,"type":"vec3","value":list(v)}
+def paso(fs,ent,sal,uni=None):
+    d={"vertex_shader":"minecraft:core/screenquad","fragment_shader":fs,"inputs":[{"sampler_name":n,"target":t,"bilinear":True} for n,t in ent],"output":sal}
+    if uni: d["uniforms"]=uni
+    return d
+for e,(bri,expo,sat,con,som,luc,vin) in EST.items():
+    for k in range(6):
+        noche=k/5
+        M="minecraft:main"
+        ps=[paso("axelis_core:post/ax_brillo",[("In",M)],"b1",{"BrilloConfig":[f("Umbral",round(0.94-0.40*noche,3))]})]
+        for a,b in (("b1","b2"),("b2","b3"),("b3","b4")): ps.append(paso("axelis_core:post/ax_baja",[("In",a)],b))
+        for a,g,s in (("b4","b3","c3"),("c3","b2","c2"),("c2","b1","c1")): ps.append(paso("axelis_core:post/ax_sube",[("In",a),("Grande",g)],s))
+        ps.append(paso("axelis_core:post/ax_final",[("In",M),("Brillo","c1")],"junto",{"FinalConfig":[v3("Sombras",som),f("BrilloFuerza",round(bri*(0.75+1.5*noche),3)),v3("Luces",luc),f("Exposicion",expo),f("Saturacion",sat),f("Contraste",con),f("Vineta",vin)]}))
+        ps.append(paso("minecraft:post/blit",[("In","junto")],M,{"BlitConfig":[{"name":"ColorModulate","type":"vec4","value":[1.0,1.0,1.0,1.0]}]}))
+        t={"junto":{}}
+        for n,w,h in (("b1",480,270),("b2",240,135),("b3",120,68),("b4",60,34),("c1",480,270),("c2",240,135),("c3",120,68)): t[n]={"width":w,"height":h}
+        json.dump({"targets":t,"passes":ps},open(P+f'{e}_{k}.json','w'),indent=1)

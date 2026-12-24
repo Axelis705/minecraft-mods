@@ -1,0 +1,233 @@
+{
+ "targets": {
+  "junto": {},
+  "b1": {
+   "width": 480,
+   "height": 270
+  },
+  "b2": {
+   "width": 240,
+   "height": 135
+  },
+  "b3": {
+   "width": 120,
+   "height": 68
+  },
+  "b4": {
+   "width": 60,
+   "height": 34
+  },
+  "c1": {
+   "width": 480,
+   "height": 270
+  },
+  "c2": {
+   "width": 240,
+   "height": 135
+  },
+  "c3": {
+   "width": 120,
+   "height": 68
+  }
+ },
+ "passes": [
+  {
+   "vertex_shader": "minecraft:core/screenquad",
+   "fragment_shader": "axelis_core:post/ax_brillo",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "minecraft:main",
+     "bilinear": true
+    }
+   ],
+   "output": "b1",
+   "uniforms": {
+    "BrilloConfig": [
+     {
+      "name": "Umbral",
+      "type": "float",
+      "value": 0.78
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "minecraft:core/screenquad",
+   "fragment_shader": "axelis_core:post/ax_baja",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "b1",
+     "bilinear": true
+    }
+   ],
+   "output": "b2"
+  },
+  {
+   "vertex_shader": "minecraft:core/screenquad",
+   "fragment_shader": "axelis_core:post/ax_baja",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "b2",
+     "bilinear": true
+    }
+   ],
+   "output": "b3"
+  },
+  {
+   "vertex_shader": "minecraft:core/screenquad",
+   "fragment_shader": "axelis_core:post/ax_baja",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "b3",
+     "bilinear": true
+    }
+   ],
+   "output": "b4"
+  },
+  {
+   "vertex_shader": "minecraft:core/screenquad",
+   "fragment_shader": "axelis_core:post/ax_sube",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "b4",
+     "bilinear": true
+    },
+    {
+     "sampler_name": "Grande",
+     "target": "b3",
+     "bilinear": true
+    }
+   ],
+   "output": "c3"
+  },
+  {
+   "vertex_shader": "minecraft:core/screenquad",
+   "fragment_shader": "axelis_core:post/ax_sube",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "c3",
+     "bilinear": true
+    },
+    {
+     "sampler_name": "Grande",
+     "target": "b2",
+     "bilinear": true
+    }
+   ],
+   "output": "c2"
+  },
+  {
+   "vertex_shader": "minecraft:core/screenquad",
+   "fragment_shader": "axelis_core:post/ax_sube",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "c2",
+     "bilinear": true
+    },
+    {
+     "sampler_name": "Grande",
+     "target": "b1",
+     "bilinear": true
+    }
+   ],
+   "output": "c1"
+  },
+  {
+   "vertex_shader": "minecraft:core/screenquad",
+   "fragment_shader": "axelis_core:post/ax_final",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "minecraft:main",
+     "bilinear": true
+    },
+    {
+     "sampler_name": "Brillo",
+     "target": "c1",
+     "bilinear": true
+    }
+   ],
+   "output": "junto",
+   "uniforms": {
+    "FinalConfig": [
+     {
+      "name": "Sombras",
+      "type": "vec3",
+      "value": [
+       0.99,
+       1.0,
+       1.02
+      ]
+     },
+     {
+      "name": "BrilloFuerza",
+      "type": "float",
+      "value": 0.567
+     },
+     {
+      "name": "Luces",
+      "type": "vec3",
+      "value": [
+       1.01,
+       1.0,
+       0.98
+      ]
+     },
+     {
+      "name": "Exposicion",
+      "type": "float",
+      "value": 1.0
+     },
+     {
+      "name": "Saturacion",
+      "type": "float",
+      "value": 1.02
+     },
+     {
+      "name": "Contraste",
+      "type": "float",
+      "value": 1.05
+     },
+     {
+      "name": "Vineta",
+      "type": "float",
+      "value": 0.12
+     }
+    ]
+   }
+  },
+  {
+   "vertex_shader": "minecraft:core/screenquad",
+   "fragment_shader": "minecraft:post/blit",
+   "inputs": [
+    {
+     "sampler_name": "In",
+     "target": "junto",
+     "bilinear": true
+    }
+   ],
+   "output": "minecraft:main",
+   "uniforms": {
+    "BlitConfig": [
+     {
+      "name": "ColorModulate",
+      "type": "vec4",
+      "value": [
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

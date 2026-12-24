@@ -3,7 +3,9 @@ package com.axeliscore.test;
 import com.axeliscore.rendimiento.client.RendimientoCliente;
 import com.axeliscore.shaders.client.Estilo;
 import com.axeliscore.shaders.client.ShadersCore;
+//#if MC < 1.21.2
 import com.axeliscore.shaders.client.Sombreado;
+//#endif
 import net.minecraft.client.Minecraft;
 
 /** Prueba con cliente de los shaders propios (API 26): un pueblito con lago, árboles, una casa y una cueva, a varias horas y con cada estilo. */
@@ -39,9 +41,12 @@ final class ShadersScenario {
             t.cmd("kill @e[type=!player]");
             t.hud(false);
             // un lago con orilla de arena
-            t.cmd("fill -14 -64 14 4 -61 30 minecraft:sand");
+            t.cmd("fill -14 -64 14 4 -61 30 minecraft:sandstone");
+            t.cmd("fill -14 -61 14 4 -61 30 minecraft:sand");
             t.cmd("fill -12 -63 16 2 -61 28 minecraft:water");
-            t.cmd("fill -9 -63 19 -1 -63 25 minecraft:gravel");
+            t.cmd("fill -9 -63 19 -5 -63 25 minecraft:gravel");
+            t.cmd("setblock -2 -63 21 minecraft:seagrass");
+            t.cmd("setblock -3 -63 23 minecraft:brain_coral_block");
             t.cmd("setblock -6 -62 22 minecraft:sea_lantern");
             // una casa con antorchas y ventanas
             t.cmd("fill 9 -60 14 17 -55 22 minecraft:oak_planks hollow");
@@ -91,8 +96,12 @@ final class ShadersScenario {
         });
         t.add("van", 100, () -> {
             t.check(ShadersCore.activos(), "los shaders están prendidos y sin fallos");
+            //#if MC >= 26.1
+            //$$ t.check(com.axeliscore.shaders.client.Pantalla26.pedidos > 5, "se pide el efecto de pantalla");
+            //#else
             t.check(Sombreado.cuadros > 5, "salen cuadros completos (" + Sombreado.cuadros + ")");
             t.log("pedazos en el mapa de sombras: " + Sombreado.pedazos);
+            //#endif
         });
         medir(t, "con shaders (calidad media)");
         for (Estilo e : Estilo.values()) {
@@ -179,6 +188,7 @@ final class ShadersScenario {
             t.hud(false);
             t.check(ShadersCore.activos(), "siguen activos después de recargar los recursos");
         });
+        //#if MC < 1.21.2
         t.photo("9_fabulosos", 5000, () -> {
             Minecraft.getInstance().options.graphicsMode().set(net.minecraft.client.GraphicsStatus.FABULOUS);
             Minecraft.getInstance().levelRenderer.allChanged();
@@ -188,6 +198,7 @@ final class ShadersScenario {
             Minecraft.getInstance().options.graphicsMode().set(net.minecraft.client.GraphicsStatus.FANCY);
             Minecraft.getInstance().levelRenderer.allChanged();
         });
+        //#endif
         t.add("apagar", 1500, () -> {
             t.check(ShadersCore.activos(), "llegaron al final sin fallos");
             ShadersCore.prender(false);

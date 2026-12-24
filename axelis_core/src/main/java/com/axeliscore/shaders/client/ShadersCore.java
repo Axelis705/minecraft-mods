@@ -23,10 +23,10 @@ public final class ShadersCore {
 
     /** ¿Esta versión del juego los tiene? */
     public static boolean hay() {
-        //#if MC < 1.21.2
-        return true;
-        //#else
+        //#if MC >= 1.21.2 && MC < 26.1
         //$$ return false;
+        //#else
+        return true;
         //#endif
     }
 
@@ -82,7 +82,7 @@ public final class ShadersCore {
         //#endif
     }
 
-    /** Lo que hay que decirle al jugador si están prendidos y no se ven del todo: "ajeno", "rotos", "embeddium", o null si todo va bien. */
+    /** Lo que hay que decirle al jugador si están prendidos y no se ven del todo: "ajeno", "rotos", "embeddium", "mitad", o null si todo va bien. */
     public static String aviso() {
         if (!elegidos()) {
             return null;
@@ -90,7 +90,7 @@ public final class ShadersCore {
         //#if MC < 1.21.2
         return ShadersAjenos.enUso() ? "ajeno" : rotos ? "rotos" : Sombreado.TERRENO_AJENO ? "embeddium" : null;
         //#else
-        //$$ return null;
+        //$$ return "mitad";
         //#endif
     }
 

@@ -236,7 +236,8 @@ public final class Sombreado {
         //#else
         vista.set(e.getPoseStack().last().pose());
         //#endif
-        proyeccion.set(e.getProjectionMatrix());
+        // (en 1.21.1 el evento trae la de la mirada en las dos: se toma la que está puesta)
+        proyeccion.set(RenderSystem.getProjectionMatrix());
         inversa.set(proyeccion).mul(vista).invert();
         vistaInversa.set(vista).invert();
         Vec3 cam = e.getCamera().getPosition();
@@ -748,7 +749,8 @@ public final class Sombreado {
         TextureTarget b1 = lienzo("b1", 4), b2 = lienzo("b2", 8), b3 = lienzo("b3", 16), b4 = lienzo("b4", 32), b5 = lienzo("b5", 64);
         PostPass br = paso("ax_brillo", "brillo", t, b1, "Fondo", p);
         // de día solo resplandece lo que da luz; de noche también lo claro
-        u(br, "Umbral").set(0.72F + 0.20F * deDia);
+        // (con Embeddium no se sabe qué da luz: se toma lo más claro)
+        u(br, "Umbral").set(TERRENO_AJENO ? 0.55F + 0.38F * deDia : 0.72F + 0.20F * deDia);
         u(br, "DeBloques").set(TERRENO_AJENO ? 0F : 1F);
         br.process(0);
         paso("ax_baja", "baja2", b1, b2).process(0);

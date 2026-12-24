@@ -363,5 +363,6 @@
   "axelis_core.ajustes.shaders.ajeno": "Tienes puesto un paquete de Oculus o Iris: estos descansan.",
   "axelis_core.ajustes.shaders.rotos": "Tu tarjeta de video no pudo con ellos: se apagaron solos.",
   "axelis_core.ajustes.shaders.embeddium": "Con Embeddium salen los efectos de pantalla, sin sombras del sol ni agua.",
-  "axelis_core.ajustes.shaders.no": "En esta versión del juego todavía no hay shaders propios."
+  "axelis_core.ajustes.shaders.no": "En esta versión del juego todavía no hay shaders propios.",
+  "axelis_core.ajustes.shaders.mitad": "En esta versión salen el resplandor y el color; las sombras y el agua vienen después."
 }
