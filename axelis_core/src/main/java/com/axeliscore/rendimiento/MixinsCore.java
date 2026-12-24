@@ -53,6 +53,9 @@ public final class MixinsCore implements IMixinConfigPlugin {
     public List<String> getMixins() {
         // el de Embeddium solo si está: si no, el juego avisa en el registro de que no encuentra sus clases
         //#if MC >= 26.3
+        //$$ if (!net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()) {
+        //$$     return null;                 // un servidor no dibuja nada
+        //$$ }
         //$$ return List.of("MundoMixin", "SistemaMixin", "JuegoMixin", "ProyeccionMixin");
         //#else
         return hay("embeddium") ? List.of("HojasEmbeddiumMixin") : null;
