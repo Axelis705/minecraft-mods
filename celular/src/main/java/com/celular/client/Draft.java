@@ -171,8 +171,10 @@ public final class Draft {
         if (rl != null) {
             // la imagen es de 4:5: se recorta un poquito de abajo si hace falta
             float ve = Math.min(IH, IW * ih / iw), ue = Math.min(IW, IH * iw / ih);
-            g.blit(rl, Math.round(ix), Math.round(iy), Math.round(iw), Math.round(ih), Math.round((IW - ue) / 2), 0, Math.round(ue), Math.round(ve), IW, IH);
-            D.round(g, ix, iy, ix + iw, iy + ih, r * 0.8F, marco);
+            // con medidas enteras en los dos (si no, asomaba un hilito de la imagen por la orilla)
+            int jx = Math.round(ix), jy = Math.round(iy), jw = Math.round(ix + iw) - jx, jh = Math.round(iy + ih) - jy;
+            g.blit(rl, jx, jy, jw, jh, Math.round((IW - ue) / 2), 0, Math.round(ue), Math.round(ve), IW, IH);
+            D.round(g, jx, jy, jx + jw, jy + jh, r * 0.8F, marco);
         } else {
             D.rr(g, ix, iy, ix + iw, iy + ih, r * 0.8F, tono(id, true));
             D.circle(g, ix + iw * 0.5F, iy + ih * 0.42F, iw * 0.40F, tono(id, false));

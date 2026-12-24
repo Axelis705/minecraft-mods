@@ -202,9 +202,9 @@ public final class Temas {
 
     private static void leer(Path dir) {
         try {
-            if (!Files.isDirectory(dir)) {
-                Files.createDirectories(dir);
-                Files.writeString(dir.resolve("LEEME.txt"), """
+            Files.createDirectories(dir);
+            // siempre el de esta versión (las instrucciones cambian)
+            Files.writeString(dir.resolve("LEEME.txt"), """
                         Aquí puedes hacer tus propias temáticas de Draft! (una por archivo .json, por ejemplo mis_amigos.json):
 
                         { "nombre": "Mis amigos",
@@ -215,7 +215,6 @@ public final class Temas {
                         (nadie los ve hasta el final). Pon al menos 12 cartas (30 o más si van a jugar 6).
                         Imágenes: .minecraft/celular/draft/<archivo sin .json>/<nombre>.png (por ejemplo mis_amigos/odette.png).
                         """, StandardCharsets.UTF_8);
-            }
             try (var st = Files.list(dir)) {
                 for (Path p : st.filter(q -> q.getFileName().toString().endsWith(".json")).sorted().limit(24).toList()) {
                     uno(p);
