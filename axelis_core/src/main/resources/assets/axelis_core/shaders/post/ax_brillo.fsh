@@ -18,7 +18,8 @@ layout(location = 0) out vec4 fragColor;
 
 vec3 toma(vec2 s) {
     vec3 c = texture(InSampler, s).rgb;
-    float claro = max(c.r, max(c.g, c.b));
+    // (el azul del cielo cuenta poco: si no, de día resplandece entero)
+    float claro = dot(c, vec3(0.45, 0.45, 0.10)) * 0.75 + max(c.r, c.g) * 0.25;
     return c * clamp((claro - Umbral) / max(1.0 - Umbral, 0.05), 0.0, 1.0);
 }
 

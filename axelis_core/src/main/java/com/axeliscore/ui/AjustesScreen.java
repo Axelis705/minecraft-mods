@@ -132,6 +132,8 @@ public class AjustesScreen extends UiScreen {
             }).card(new InfoCard(Component.translatable("axelis_core.ajustes.shaders." + e.clave))
                     .text(Component.translatable("axelis_core.ajustes.shaders." + e.clave + ".ayuda"))));
         }
+        // en 26.x solo hay efectos de pantalla: la calidad no cambia nada
+        //#if MC < 1.21.2
         int c = com.axeliscore.shaders.client.ShadersCore.calidad();
         add(new Button(x, y + 48, w, 18, Component.translatable("axelis_core.ajustes.shaders.calidad",
                 Component.translatable("axelis_core.ajustes.shaders.calidad." + c)).getString(), () -> {
@@ -139,6 +141,7 @@ public class AjustesScreen extends UiScreen {
             llenar();
         }).card(new InfoCard(Component.translatable("axelis_core.ajustes.shaders.calidad", Component.translatable("axelis_core.ajustes.shaders.calidad." + c)))
                 .text(Component.translatable("axelis_core.ajustes.shaders.calidad.ayuda"))));
+        //#endif
         add(linea(x, y + 76, w, () -> Component.translatable("axelis_core.ajustes.shaders.fps", com.axeliscore.rendimiento.client.RendimientoCliente.fps()).getString(), true));
         // por qué no se ven, si están prendidos y no salen (o salen a medias)
         add(linea(x, y + 88, w, () -> {

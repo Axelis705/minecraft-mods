@@ -47,7 +47,7 @@
      {
       "name": "Umbral",
       "type": "float",
-      "value": 0.54
+      "value": 0.52
      }
     ]
    }
@@ -169,7 +169,7 @@
      {
       "name": "BrilloFuerza",
       "type": "float",
-      "value": 1.395
+      "value": 1.519
      },
      {
       "name": "Luces",

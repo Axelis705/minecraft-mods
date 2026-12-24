@@ -45,10 +45,10 @@ for e,(bri,expo,sat,con,som,luc,vin) in EST.items():
     for k in range(6):
         noche=k/5
         M="minecraft:main"
-        ps=[paso("axelis_core:post/ax_brillo",[("In",M)],"b1",{"BrilloConfig":[f("Umbral",round(0.94-0.40*noche,3))]})]
+        ps=[paso("axelis_core:post/ax_brillo",[("In",M)],"b1",{"BrilloConfig":[f("Umbral",round(0.90-0.38*noche,3))]})]
         for a,b in (("b1","b2"),("b2","b3"),("b3","b4")): ps.append(paso("axelis_core:post/ax_baja",[("In",a)],b))
         for a,g,s in (("b4","b3","c3"),("c3","b2","c2"),("c2","b1","c1")): ps.append(paso("axelis_core:post/ax_sube",[("In",a),("Grande",g)],s))
-        ps.append(paso("axelis_core:post/ax_final",[("In",M),("Brillo","c1")],"junto",{"FinalConfig":[v3("Sombras",som),f("BrilloFuerza",round(bri*(0.75+1.5*noche),3)),v3("Luces",luc),f("Exposicion",expo),f("Saturacion",sat),f("Contraste",con),f("Vineta",vin)]}))
+        ps.append(paso("axelis_core:post/ax_final",[("In",M),("Brillo","c1")],"junto",{"FinalConfig":[v3("Sombras",som),f("BrilloFuerza",round(bri*(0.45+2.0*noche),3)),v3("Luces",luc),f("Exposicion",expo),f("Saturacion",sat),f("Contraste",con),f("Vineta",vin)]}))
         ps.append(paso("minecraft:post/blit",[("In","junto")],M,{"BlitConfig":[{"name":"ColorModulate","type":"vec4","value":[1.0,1.0,1.0,1.0]}]}))
         t={"junto":{}}
         for n,w,h in (("b1",480,270),("b2",240,135),("b3",120,68),("b4",60,34),("c1",480,270),("c2",240,135),("c3",120,68)): t[n]={"width":w,"height":h}
