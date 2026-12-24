@@ -494,7 +494,7 @@ final class VideoSueno {
             Protagonista.get().mirar(v(-40, -50.5, 0.5));
         }, 3000, (k, n) -> toma(n, 8F,
                 k == 0 ? Grabadora.mover(v(7.0, -47.1, 0.5), v(3.6, -47.75, 0.5), v(-14, -48.6, 0.5), v(-14, -48.9, 0.5), 8F)
-                        : Grabadora.mover(v(5.8, -47.4, 4.2), v(3.0, -47.9, 2.4), v(-14, -48.7, -1.4), v(-14, -48.9, -1.0), 8F), true)
+                        : Grabadora.mover(v(5.8, -47.4, 4.2), v(3.0, -47.9, 2.4), v(-14, -48.7, -6.5), v(-14, -48.9, -4.0), 8F), true)
                 .en(0.05F, () -> Protagonista.get().mirar(v(-40, -50.5, 0.5))));
 
         // ---------------------------------------------------------- E-02 · noche de lluvia: P1 en la casita junto a la chimenea; cámara afuera por la ventana
@@ -520,6 +520,8 @@ final class VideoSueno {
             sinP2();
             sinAmigos();
             mano(t, "minecraft:air");
+            t.cmd("fill -32 -60 4 -14 -59 18 minecraft:air replace minecraft:grass");
+            t.cmd("fill -32 -60 4 -14 -59 18 minecraft:air replace minecraft:tall_grass");
             p1En(t, v(-20.5, -60, 10.5), 90F).agacharse(true);
             Prueba.sv(sp -> mascotas(sp, v(-27.5, -60, 10.5), -90F, null, 0, true));
         }, 2500, (k, n) -> {
@@ -598,7 +600,7 @@ final class VideoSueno {
             sentarActor(P2[0], v(1.2, ARRIBA - 0.02, 9.6), 90F);
             P2[0].mirar(v(-40, -46, 9.6));
         }, 3000, (k, n) -> toma(n, 8F,
-                k == 0 ? Grabadora.mover(v(3.8, -47.9, 8.6), v(3.1, -48.0, 8.6), v(-14, -44.5, 8.6), v(-14, -43.2, 8.6), 8F)
+                k == 0 ? Grabadora.mover(v(6.6, -47.2, 8.6), v(5.6, -47.4, 8.6), v(-14, -44.6, 8.6), v(-14, -43.6, 8.6), 8F)
                         : Grabadora.mover(v(-1.8, -48.4, 13.4), v(-2.2, -48.5, 12.6), v(1.3, -48.4, 8.6), v(1.3, -48.3, 8.6), 8F), true)
                 .en(2.8F, () -> P2[0].mirar(v(-10, -38, 6)))
                 .en(4.6F, () -> Protagonista.get().mirar(v(-12, -36, 10)))
@@ -656,8 +658,8 @@ final class VideoSueno {
                     new float[]{100F, 80F, 95F, 85F});
             Prueba.sv(sp -> mascotas(sp, v(1.4, ARRIBA, -0.9), 90F, v(1.5, ARRIBA, 3.2), 90F, true));
         }, 3500, (k, n) -> toma(n, 8F,
-                k == 0 ? Grabadora.mover(v(7.0, -47.1, 0.5), v(6.6, -44.2, 0.8), v(-14, -48.6, 0.5), v(-14, -39.0, 0.8), 8F)
-                        : k == 1 ? Grabadora.mover(v(7.0, -47.1, 0.5), v(6.4, -43.6, 1.0), v(-14, -48.6, 0.5), v(-14, -38.0, 1.0), 8F)
+                k == 0 ? Grabadora.mover(v(7.0, -47.1, 0.5), v(7.8, -45.0, 0.8), v(-14, -48.6, 0.5), v(-14, -42.0, 0.8), 8F)
+                        : k == 1 ? Grabadora.mover(v(7.0, -47.1, 0.5), v(8.0, -44.6, 1.0), v(-14, -48.6, 0.5), v(-14, -41.0, 1.0), 8F)
                         // C: de frente, en el aire frente a la orilla, con el sol saliendo detrás de ellos; sube despacio
                         : Grabadora.mover(v(-5.2, -48.0, 1.2), v(-5.8, -45.2, 1.2), v(1.2, -48.4, 1.2), v(30, -42.0, 1.2), 8F), true)
                 .en(1.6F, () -> P2[0].mirar(YO))
