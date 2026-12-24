@@ -76,6 +76,23 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils mesa-vulkan-drivers ffmpeg
           python3 -c "import numpy" 2>/dev/null || pip install --break-system-packages -q numpy || pip install -q numpy
+      - name: Celular (no usa el Core; se conecta aquí solo para grabar)
+        if: github.event.inputs.mod == 'celular'
+        run: |
+          # los relojes del celular pasan a ser los de la grabadora: así todo se mueve cuadro por cuadro. Nada de esto se guarda en el mod
+          find celular/src/main/java -name '*.java' -exec sed -i 's/System\.currentTimeMillis()/com.axeliscore.plat.Reloj.ms()/g; s/System\.nanoTime()/com.axeliscore.plat.Reloj.nanos()/g' {} +
+          cat >> celular/build.gradle <<'EOF'
+
+          sourceSets { main { java { srcDir 'src/video/java' } } }
+          dependencies {
+              def coreProps = new Properties()
+              file("../axelis_core/gradle.properties").withInputStream { coreProps.load(it) }
+              def core = file("../axelis_core/build/libs/axelis_core-${coreProps.getProperty('mod_version')}-dev.jar")
+              compileOnly files(core)
+              runtimeOnly files(core)
+          }
+          EOF
+          rm -f celular/ci_commands.txt
       - name: Compilar Axelis Core (el mod lo usa)
         working-directory: axelis_core
         run: ./gradlew build --no-daemon
@@ -92,6 +109,11 @@ jobs:
           spawn-animals=false
           spawn-npcs=false
           EOF
+          # piso=normal: un mundo de verdad (no plano); la semilla va en "bioma"
+          if [ "${{ github.event.inputs.piso }}" = "normal" ]; then
+            sed -i '/^level-type/d;/^generator-settings/d;/^generate-structures/d' $P/run/server.properties
+            printf 'level-type=minecraft\:normal\nlevel-seed=${{ github.event.inputs.bioma }}\ngenerate-structures=true\n' >> $P/run/server.properties
+          fi
           # solo crear el mundo, sin los comandos de prueba del mod, si así se pidió
           if [ "${{ github.event.inputs.comandos }}" = "no" ] && [ -f $P/ci_commands.txt ]; then mv $P/ci_commands.txt /tmp/ci_commands_$P.txt; fi
           bash tools/boot_server.sh $P
