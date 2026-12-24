@@ -1,0 +1,4 @@
+20	minecraft:sounds/mob/wolf/step5.ogg	0.150	1.000	-25.50	-60.00	10.50	false	LINEAR	-19.60	-59.50	12.60	104.9	16.0	neutral
+29	minecraft:sounds/mob/wolf/bark1.ogg	0.400	1.002	-24.50	-60.00	10.50	false	LINEAR	-19.60	-59.50	12.60	105.3	16.0	neutral
+29	minecraft:sounds/mob/wolf/step5.ogg	0.150	1.000	-24.00	-60.00	10.50	false	LINEAR	-19.60	-59.50	12.60	105.3	16.0	neutral
+41	minecraft:sounds/mob/wolf/step3.ogg	0.150	1.000	-22.25	-60.00	10.50	false	LINEAR	-19.60	-59.50	12.60	107.7	16.0	neutral

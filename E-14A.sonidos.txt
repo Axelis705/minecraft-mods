@@ -1,0 +1,2 @@
+336	minecraft:sounds/mob/wolf/bark3.ogg	0.400	0.984	1.38	-49.00	-0.88	false	LINEAR	6.67	-44.68	0.75	90.0	16.0	neutral
+396	minecraft:sounds/mob/cat/meow2.ogg	0.500	0.929	1.50	-49.00	3.13	false	LINEAR	6.62	-44.32	0.79	90.0	16.0	neutral

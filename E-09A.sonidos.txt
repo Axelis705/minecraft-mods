@@ -1,0 +1,6 @@
+75	minecraft:sounds/block/bamboo_wood/step3.ogg	0.900	1.300	-12.75	-59.13	1.13	false	LINEAR	-9.11	-57.90	0.70	82.1	16.0	block
+87	minecraft:sounds/block/bamboo_wood/step2.ogg	0.900	1.300	-11.75	-59.13	1.00	false	LINEAR	-9.12	-57.91	0.71	82.1	16.0	block
+88	minecraft:sounds/step/wood3.ogg	1.000	1.400	-12.50	-59.13	1.00	false	LINEAR	-9.12	-57.91	0.71	82.1	16.0	block
+96	minecraft:sounds/random/levelup.ogg	0.800	1.200	-12.50	-59.13	1.00	false	LINEAR	-9.12	-57.91	0.71	82.1	16.0	block
+96	minecraft:sounds/fireworks/twinkle1.ogg	0.700	1.000	-11.13	-59.13	1.00	false	LINEAR	-9.12	-57.91	0.71	82.1	16.0	block
+222	minecraft:sounds/random/orb.ogg	0.600	0.800	-12.50	-59.13	1.00	false	LINEAR	-9.26	-57.95	0.75	82.4	16.0	block
