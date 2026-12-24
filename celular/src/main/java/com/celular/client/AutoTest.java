@@ -848,6 +848,17 @@ public final class AutoTest {
     }
 
     /** Las letras por el mundo, la linterna de noche y yo mismo con el celular en tercera persona. */
+    private static void terreno(String n, int estilo, double seg) {
+        photo("c_letras_terreno_" + n, 900, () -> {
+            LetrasMundo.reset();
+            LetrasMundo.ultimo = -1;
+            LetrasMundo.forzar = LetrasMundo.TERRENO;
+            LetrasHud.debugSeg = seg;
+        });
+        add("terreno " + n, 100, () -> check(LetrasMundo.ultimo == LetrasMundo.TERRENO && LetrasMundo.ultimoEstilo == estilo, "letras_terreno_" + n + " " + LetrasMundo.ultimo + " "
+                + LetrasMundo.ultimoEstilo));
+    }
+
     private static void enElMundo(Minecraft mc) {
         add("cerro y animales", 5000, () -> {
             close();
@@ -888,6 +899,26 @@ public final class AutoTest {
             int queda = i == LetrasMundo.CAMINO ? LetrasMundo.CONTIGO : i;
             add("letras " + n[i], 100, () -> check(LetrasMundo.ultimo == queda && LetrasHud.palabras > 3, "letras_" + n[i] + " " + LetrasMundo.ultimo + " " + LetrasHud.palabras));
         }
+        // el terreno: suelo, lava, agua, piedra pareja (talladas) y piedra dispareja
+        add("terreno", 2500, () -> cmd("tp @a 97.5 -60 60.5 0 2"));
+        terreno("suelo", LetrasMundo.SUELO, 3.9);
+        terreno("suelo_brota", LetrasMundo.SUELO, 2.42);
+        add("lava", 900, () -> cmd("fill 84 -61 70 126 -61 98 minecraft:lava"));
+        terreno("lava", LetrasMundo.LAVA, 3.9);
+        add("agua", 900, () -> cmd("fill 84 -61 70 126 -61 98 minecraft:water"));
+        terreno("agua", LetrasMundo.AGUA, 3.9);
+        add("piedra", 900, () -> {
+            cmd("fill 84 -61 70 126 -61 98 minecraft:grass_block");
+            cmd("fill 84 -60 72 126 -46 74 minecraft:stone");
+        });
+        terreno("piedra", LetrasMundo.TALLADA, 3.9);
+        add("cueva", 900, () -> {
+            for (int i = 0; i < 40; i++) {
+                cmd("setblock " + (85 + i * 7 % 40) + " " + (-60 + i * 5 % 13) + " 71 minecraft:deepslate");
+            }
+        });
+        terreno("cueva", LetrasMundo.PINTADA, 3.9);
+        add("quitar piedra", 700, () -> cmd("fill 84 -60 70 126 -46 74 minecraft:air"));
         add("cayendo", 700, () -> {
             cmd("tp @a 0.5 -60 60.5 0 -4");
             LetrasMundo.reset();

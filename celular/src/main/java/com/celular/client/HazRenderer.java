@@ -37,8 +37,8 @@ public class HazRenderer extends MundoRenderer<HazEntity, Haz.Foto> {
             VB vb = d.texto(l.tex, l.encima);
             PoseStack.Pose p = ps.last();
             for (int i = 0; i < l.n; i++) {
-                int c = l.c[i];
                 for (int k = 0; k < 4; k++) {
+                    int c = l.c[i * 4 + k];
                     int o = i * 20 + k * 5;
                     vb.v(p, l.v[o], l.v[o + 1], l.v[o + 2], c >> 16 & 255, c >> 8 & 255, c & 255, c >>> 24, l.v[o + 3], l.v[o + 4], OverlayTexture.NO_OVERLAY,
                             0xF000F0, 0, 1, 0);
