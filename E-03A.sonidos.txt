@@ -1,0 +1,1 @@
+314	minecraft:sounds/mob/horse/breathe2.ogg	1.000	1.059	-1.88	-60.00	32.50	false	LINEAR	0.50	-55.81	41.27	-180.0	16.0	neutral

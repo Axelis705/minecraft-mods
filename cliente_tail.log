@@ -1,0 +1,300 @@
+[10:14:21] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[10:14:21] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[10:14:21] [Server thread/INFO] [minecraft/MinecraftServer]: La regla doDaylightCycle cambió a "false"
+[10:14:21] [Server thread/INFO] [minecraft/MinecraftServer]: La regla doMobSpawning cambió a "false"
+[10:14:21] [Server thread/INFO] [minecraft/MinecraftServer]: La regla doWeatherCycle cambió a "false"
+[10:14:21] [Server thread/INFO] [minecraft/MinecraftServer]: La regla sendCommandFeedback cambió a "false"
+[10:14:21] [Server thread/INFO] [minecraft/MinecraftServer]: La regla announceAdvancements cambió a "false"
+[10:14:21] [Server thread/INFO] [minecraft/MinecraftServer]: Temporada navideña: si
+[10:14:21] [Server thread/INFO] [minecraft/MinecraftServer]: El Krampus ya no viene de visita (solo si lo llaman).
+[10:14:21] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 70 entidades
+[10:14:21] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 0.500000
+[10:14:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Modo de juego cambiado a Creativo
+[10:14:24] [Server thread/INFO] [minecraft/MinecraftServer]: 🎄 ¡La aldea de Santa está lista! (105744 bloques en 513 ms)
+[10:14:32] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 47.500000
+[10:14:40] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 93 entidades
+[10:14:40] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 33 entidades
+[10:14:40] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:14:40] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:14:40] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:14:40] [Server thread/INFO] [minecraft/MinecraftServer]: El objetivo no tiene efectos para borrar
+[10:14:40] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12200
+[10:14:40] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[10:14:40] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[10:14:40] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[10:14:40] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:14:40] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 37.500000
+[10:14:43] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-03A (480 cuadros)
+[10:15:43] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-03A cuadros=480 sonidos=1
+[10:15:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-03A
+[10:15:45] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 167 entidades
+[10:15:45] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 118 entidades
+[10:15:45] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:15:45] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:15:45] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:15:45] [Server thread/INFO] [minecraft/MinecraftServer]: El objetivo no tiene efectos para borrar
+[10:15:45] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12200
+[10:15:45] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[10:15:45] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[10:15:45] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[10:15:45] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:15:45] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 37.500000
+[10:15:48] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-03B (480 cuadros)
+[10:16:47] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-03B cuadros=480 sonidos=2
+[10:16:48] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-03B
+[10:16:48] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:16:48] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:16:48] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:16:48] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:16:48] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:16:48] [Server thread/INFO] [minecraft/MinecraftServer]: El objetivo no tiene efectos para borrar
+[10:16:48] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12600
+[10:16:48] [Server thread/INFO] [minecraft/MinecraftServer]: No se rellenaron bloques
+[10:16:48] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Pino de Navidad para decorar]
+[10:16:48] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:16:48] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 1.900000, -60.000000, 43.600000
+[10:16:50] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-04A (420 cuadros)
+[10:16:58] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LIBRO Dev completó la tarea poner_arbol
+[10:16:58] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ARBOL Dev puso su árbol en 0, -60, 42
+[10:16:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ★ ¡Este es tu árbol de Navidad! Cada Nochebuena Santa te dejará regalos debajo. Entre más adornado, mejores regalos.
+[10:16:59] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[10:17:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-04A cuadros=420 sonidos=8
+[10:17:41] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-04A
+[10:17:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:17:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:17:41] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:17:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:17:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:17:41] [Server thread/INFO] [minecraft/MinecraftServer]: El objetivo no tiene efectos para borrar
+[10:17:41] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12600
+[10:17:41] [Server thread/INFO] [minecraft/MinecraftServer]: 1 bloque(s) llenado(s) con éxito
+[10:17:41] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Pino de Navidad para decorar]
+[10:17:41] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:17:41] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 1.900000, -60.000000, 43.600000
+[10:17:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-04B (420 cuadros)
+[10:17:52] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_ARBOL Dev puso su árbol en 0, -60, 42
+[10:17:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ★ ¡Este es tu árbol de Navidad! Cada Nochebuena Santa te dejará regalos debajo. Entre más adornado, mejores regalos.
+[10:17:52] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[10:18:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-04B cuadros=420 sonidos=5
+[10:18:34] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-04B
+[10:18:34] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:18:34] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:18:34] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:18:34] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:18:34] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:18:34] [Server thread/INFO] [minecraft/MinecraftServer]: El objetivo no tiene efectos para borrar
+[10:18:34] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 13000
+[10:18:34] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Espada de hierro]
+[10:18:34] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:18:34] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 49.500000
+[10:18:34] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 33 advancements
+[10:18:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-05aA (210 cuadros)
+[10:18:45] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LOGRO Dev krampus
+[10:18:45] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LIBRO Dev completó la tarea krampus
+[10:18:45] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_KRAMPUS vencido (robados=0, peleadores=1)
+[10:18:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ¡Vencieron al Krampus! ¡Salvaron la Navidad!
+[10:18:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 ¡Te tocó 1× Manzana de oro encantada!
+[10:18:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 ¡Te tocó 1× Disco de música!
+[10:18:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Del botín del Krampus: 1× Saco del Krampus
+[10:18:45] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 65 advancements
+[10:19:05] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-05aA cuadros=210 sonidos=21
+[10:19:06] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-05aA
+[10:19:06] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:19:06] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 5 entidades
+[10:19:06] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:19:06] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:19:06] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:19:06] [Server thread/INFO] [minecraft/MinecraftServer]: El objetivo no tiene efectos para borrar
+[10:19:06] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 13000
+[10:19:06] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Espada de hierro]
+[10:19:06] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:19:06] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 49.500000
+[10:19:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-05aB (210 cuadros)
+[10:19:17] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LIBRO Dev completó la tarea krampus_dos
+[10:19:17] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_KRAMPUS vencido (robados=0, peleadores=1)
+[10:19:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ¡Vencieron al Krampus! ¡Salvaron la Navidad!
+[10:19:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 ¡Te tocó 2× Fragmento de netherita!
+[10:19:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 ¡Te tocó 7× Diamante!
+[10:19:17] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Del botín del Krampus: 1× Máscara del Krampus
+[10:19:18] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 85 advancements
+[10:19:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-05aB cuadros=210 sonidos=20
+[10:19:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-05aB
+[10:19:38] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:19:38] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 4 entidades
+[10:19:38] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:19:38] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:19:38] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:19:38] [Server thread/INFO] [minecraft/MinecraftServer]: El objetivo no tiene efectos para borrar
+[10:19:38] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 13000
+[10:19:38] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Espada de hierro]
+[10:19:38] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:19:38] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -1.200000, -60.000000, 49.500000
+[10:19:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Odette (brazos delgados)
+[10:19:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Odette en (2.2, -60.0, 49.6) (skin Odette)
+[10:19:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-07A (480 cuadros)
+[10:20:09] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_KRAMPUS vencido (robados=0, peleadores=1)
+[10:20:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ¡Vencieron al Krampus! ¡Salvaron la Navidad!
+[10:20:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 ¡Te tocó 2× Fragmento de netherita!
+[10:20:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 ¡Te tocó 1× Manzana de oro encantada!
+[10:20:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Del botín del Krampus: 1× Vara de abedul
+[10:20:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-07A cuadros=480 sonidos=26
+[10:20:41] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-07A
+[10:20:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:20:41] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 4 entidades
+[10:20:41] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:20:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:20:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:20:41] [Server thread/INFO] [minecraft/MinecraftServer]: El objetivo no tiene efectos para borrar
+[10:20:41] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 13000
+[10:20:41] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Espada de hierro]
+[10:20:41] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:20:41] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -1.200000, -60.000000, 49.500000
+[10:20:45] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-07B (480 cuadros)
+[10:21:12] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_KRAMPUS vencido (robados=0, peleadores=1)
+[10:21:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ¡Vencieron al Krampus! ¡Salvaron la Navidad!
+[10:21:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 ¡Te tocó 1× Tótem de inmortalidad!
+[10:21:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 ¡Te tocó 8× Diamante!
+[10:21:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Del botín del Krampus: 1× Cadena del Krampus
+[10:21:13] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 86 advancements
+[10:21:43] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-07B cuadros=480 sonidos=26
+[10:21:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-07B
+[10:21:44] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:21:44] [Server thread/INFO] [minecraft/MinecraftServer]: Eliminadas 5 entidades
+[10:21:44] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:21:44] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:21:44] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:21:44] [Server thread/INFO] [minecraft/MinecraftServer]: El objetivo no tiene efectos para borrar
+[10:21:44] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12300
+[10:21:44] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[10:21:44] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:21:44] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -0.500000, -60.000000, 45.700000
+[10:21:48] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-08A (420 cuadros)
+[10:22:10] [Server thread/INFO] [co.na.Navidad/]: NAVIDAD_LOGRO Dev regalo
+[10:22:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 Regalo de Santa: 3× Galleta
+[10:22:10] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 87 advancements
+[10:22:10] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 Regalo de Santa: 3× Galleta
+[10:22:41] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-08A cuadros=420 sonidos=20
+[10:22:41] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-08A
+[10:22:42] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:22:42] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:22:42] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:22:42] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:22:42] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:22:42] [Server thread/INFO] [minecraft/MinecraftServer]: El objetivo no tiene efectos para borrar
+[10:22:42] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12300
+[10:22:42] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[10:22:42] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:22:42] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -0.500000, -60.000000, 45.700000
+[10:22:45] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-08B (420 cuadros)
+[10:23:06] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 Regalo de Santa: 3× Galleta
+[10:23:07] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 🎁 Regalo de Santa: 3× Galleta
+[10:23:36] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-08B cuadros=420 sonidos=20
+[10:23:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-08B
+[10:23:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR skin Rafa (brazos normales)
+[10:23:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Rafa en (-3.1, -60.0, 7.4) (skin Rafa)
+[10:23:37] [Render thread/WARN] [co.ax.AxelisCore/]: AXCORE_GRABAR no está la skin Lu en /home/runner/work/minecraft-mods/minecraft-mods/navidad/run/axelis_estudio/pieles
+[10:23:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Lu en (3.7, -60.0, 7.6) (skin axelis_core:textures/entity/persona/lu.png)
+[10:23:37] [Render thread/WARN] [co.ax.AxelisCore/]: AXCORE_GRABAR no está la skin Nilo en /home/runner/work/minecraft-mods/minecraft-mods/navidad/run/axelis_estudio/pieles
+[10:23:37] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:23:37] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:23:37] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:23:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Nilo en (-0.1, -60.0, 6.6) (skin axelis_core:textures/entity/persona/nilo.png)
+[10:23:37] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:23:37] [Render thread/WARN] [co.ax.AxelisCore/]: AXCORE_GRABAR no está la skin Sol en /home/runner/work/minecraft-mods/minecraft-mods/navidad/run/axelis_estudio/pieles
+[10:23:37] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:23:37] [Server thread/INFO] [minecraft/MinecraftServer]: El objetivo no tiene efectos para borrar
+[10:23:37] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12400
+[10:23:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Sol en (2.4, -60.0, 6.4) (skin axelis_core:textures/entity/persona/sol.png)
+[10:23:37] [Render thread/WARN] [co.ax.AxelisCore/]: AXCORE_GRABAR no está la skin Mara en /home/runner/work/minecraft-mods/minecraft-mods/navidad/run/axelis_estudio/pieles
+[10:23:37] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[10:23:37] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR actor Mara en (-2.3, -60.0, 5.6) (skin axelis_core:textures/entity/persona/mara.png)
+[10:23:37] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:23:37] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -0.900000, -60.000000, 8.400000
+[10:23:41] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-11A (420 cuadros)
+[10:24:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-11A cuadros=420 sonidos=0
+[10:24:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-11A
+[10:24:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:24:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:24:41] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:24:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:24:41] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:24:41] [Server thread/INFO] [minecraft/MinecraftServer]: El objetivo no tiene efectos para borrar
+[10:24:41] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 12400
+[10:24:41] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Aire]
+[10:24:41] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:24:41] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -0.900000, -60.000000, 8.400000
+[10:24:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR empieza E-11B (420 cuadros)
+[10:25:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_GRABAR lista E-11B cuadros=420 sonidos=0
+[10:25:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: grabó E-11B
+[10:25:45] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:25:45] [Server thread/INFO] [minecraft/MinecraftServer]: No se encontraron entidades
+[10:25:45] [Server thread/INFO] [minecraft/MinecraftServer]: Dev no está montando ningún vehículo
+[10:25:46] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=0 fallos=0
+[10:25:46] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[10:25:46] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Desconectado/a
+[10:25:46] [Server thread/INFO] [minecraft/MinecraftServer]: Dev se desconectó
+[10:25:46] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[10:25:46] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[10:25:46] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[10:25:46] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[10:25:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[10:25:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[10:25:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[10:25:47] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[10:25:47] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[10:25:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[10:25:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[10:25:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[10:25:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: Reverting to FROZEN data state.
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:fluid Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:enchantment Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block_entity_type Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:particle_type Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:menu Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:painting_variant Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_type Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_serializer Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:attribute Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:stat_type Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:command_argument_type Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:villager_profession Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:point_of_interest_type Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:memory_module_type Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sensor_type Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:schedule Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:activity Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/carver Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/feature Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:chunk_status Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/block_state_provider_type Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/foliage_placer_type Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/tree_decorator_type Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/biome Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:entity_data_serializers Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:global_loot_modifier_serializers Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:biome_modifier_serializers Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:fluid_type Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:structure_modifier_serializers Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:holder_set_type Sync: ACTIVE -> FROZEN
+[10:25:47] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:display_contexts Sync: ACTIVE -> FROZEN
+[10:25:48] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Applying holder lookups
+[10:25:48] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Holder lookups applied
+[10:25:48] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: FROZEN state restored.
+[10:25:48] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Unloading configs type SERVER
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_8-1798107214802.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 12m 17s
+10 actionable tasks: 3 executed, 7 up-to-date
