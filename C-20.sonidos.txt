@@ -1,0 +1,14 @@
+9	minecraft:sounds/mob/horse/hit3.ogg	0.800	1.080	-564.38	64.00	557.63	false	LINEAR	-565.50	65.62	569.50	180.6	16.0	neutral
+19	minecraft:sounds/mob/horse/hit4.ogg	0.800	1.090	-564.38	64.00	557.63	false	LINEAR	-565.50	65.62	569.50	181.3	16.0	neutral
+29	minecraft:sounds/mob/horse/hit3.ogg	0.800	0.983	-564.38	64.00	557.63	false	LINEAR	-565.50	65.62	569.50	181.9	16.0	neutral
+39	minecraft:sounds/mob/horse/hit1.ogg	0.800	1.151	-564.38	64.00	557.63	false	LINEAR	-565.50	65.62	569.50	182.4	16.0	neutral
+49	minecraft:sounds/mob/horse/hit2.ogg	0.800	0.919	-564.38	64.00	557.63	false	LINEAR	-565.50	65.62	569.50	182.8	16.0	neutral
+59	minecraft:sounds/mob/horse/hit4.ogg	0.800	0.973	-564.38	64.00	557.63	false	LINEAR	-565.50	65.62	569.50	183.0	16.0	neutral
+69	minecraft:sounds/mob/horse/hit1.ogg	0.800	0.868	-564.38	64.00	557.63	false	LINEAR	-565.50	65.62	569.50	183.0	16.0	neutral
+79	minecraft:sounds/mob/horse/hit4.ogg	0.800	1.053	-564.38	64.00	557.63	false	LINEAR	-565.50	65.62	569.50	182.8	16.0	neutral
+89	minecraft:sounds/mob/horse/hit2.ogg	0.800	1.065	-564.38	64.00	557.63	false	LINEAR	-565.50	65.62	569.50	182.4	16.0	neutral
+99	minecraft:sounds/mob/horse/hit2.ogg	0.800	0.965	-564.38	64.00	557.63	false	LINEAR	-565.50	65.62	569.50	181.9	16.0	neutral
+109	minecraft:sounds/mob/horse/hit2.ogg	0.800	0.978	-564.38	64.00	557.63	false	LINEAR	-565.50	65.62	569.50	181.3	16.0	neutral
+119	minecraft:sounds/mob/horse/death.ogg	0.800	1.078	-564.38	64.00	557.63	false	LINEAR	-565.50	65.62	569.50	180.6	16.0	neutral
+167	minecraft:sounds/liquid/lava.ogg	0.398	0.983	-576.00	63.00	550.00	false	LINEAR	-565.50	65.62	569.50	177.5	16.0	block
+173	minecraft:sounds/dig/grass2.ogg	1.000	0.800	-611.50	62.50	533.50	false	LINEAR	-565.50	65.62	569.50	177.3	16.0	block

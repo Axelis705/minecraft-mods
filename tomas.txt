@@ -1,0 +1,8 @@
+C-16 190 cuadros a 20 fps 30M
+C-17 190 cuadros a 20 fps 38M
+C-18 190 cuadros a 20 fps 44M
+C-19 190 cuadros a 20 fps 26M
+C-20 190 cuadros a 20 fps 22M
+C-21 560 cuadros a 20 fps 73M
+C-22 260 cuadros a 20 fps 36M
+C-31 380 cuadros a 20 fps 68M
