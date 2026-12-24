@@ -19,5 +19,9 @@ void main() {
     c += texture(InSampler, texCoord + p * vec2(0.0, -2.0)).rgb + texture(InSampler, texCoord + p * vec2(0.0, 2.0)).rgb;
     c += 2.0 * (texture(InSampler, texCoord + p * vec2(-1.0, 1.0)).rgb + texture(InSampler, texCoord + p * vec2(1.0, 1.0)).rgb);
     c += 2.0 * (texture(InSampler, texCoord + p * vec2(-1.0, -1.0)).rgb + texture(InSampler, texCoord + p * vec2(1.0, -1.0)).rgb);
-    fragColor = vec4(texture(GrandeSampler, texCoord).rgb * 0.66 + c / 12.0 * 0.94, 1.0);
+    vec3 r = texture(GrandeSampler, texCoord).rgb * 0.66 + c / 12.0 * 0.94;
+    // donde hay mucha luz junta (un lago de lava) se llena sin perder su color: si no, acaba en blanco
+    float m = max(r.r, max(r.g, r.b));
+    r *= m > 0.7 ? (0.7 + 0.3 * (1.0 - exp(-(m - 0.7) / 0.3))) / m : 1.0;
+    fragColor = vec4(r, 1.0);
 }

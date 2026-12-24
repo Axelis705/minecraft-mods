@@ -365,7 +365,7 @@ package com.axeliscore.shaders.client;
 //$$         float a = conSol ? cielo.sunAngle : 0;
 //$$         sol.set(-(float) Math.sin(a), (float) Math.cos(a), 0);
 //$$         boolean dia = sol.y > 0;
-//$$         deDia = suave(-0.08F, 0.25F, sol.y);
+//$$         deDia = conSol ? suave(-0.08F, 0.25F, sol.y) : 0.7F;
 //$$         if (!dia) {
 //$$             sol.negate();
 //$$         }

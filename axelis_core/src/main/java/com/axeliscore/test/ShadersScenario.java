@@ -163,11 +163,12 @@ final class ShadersScenario {
             t.lookFrom(2.5, -58, -3.5, 1, -58.5, 20);
         });
         t.add("despejar", 5000, () -> t.cmd("weather clear"));
-        t.photo("9_nether", 9000, () -> {
+        t.add("ir al nether", 9000, () -> t.cmd("execute in minecraft:the_nether run tp @a 0 61 -4 0 15"));
+        t.photo("9_nether", 3500, () -> {
             ShadersCore.calidad(ShadersCore.ULTRA);
             t.cmd("execute in minecraft:the_nether run fill -8 60 -8 12 72 20 minecraft:air");
             t.cmd("execute in minecraft:the_nether run fill -8 59 -8 12 59 20 minecraft:netherrack");
-            t.cmd("execute in minecraft:the_nether run fill -2 59 6 4 59 10 minecraft:lava");
+            t.cmd("execute in minecraft:the_nether run fill -6 59 2 6 59 16 minecraft:lava");
             t.cmd("execute in minecraft:the_nether run setblock 6 63 12 minecraft:glowstone");
             t.cmd("execute in minecraft:the_nether run tp @a 0 61 -4 0 15");
         });

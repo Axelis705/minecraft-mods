@@ -270,10 +270,11 @@ public final class Sombreado {
 
     /** De qué color y qué tan fuerte es la luz del sol (o de la luna) a esta hora, con este clima. */
     private static void luzDeAhora(ClientLevel w, Vec3 cam, float parcial) {
+        boolean conSol = w.dimensionType().hasSkyLight() && !w.dimensionType().hasCeiling() && !w.dimensionType().hasFixedTime();
         float a = w.getTimeOfDay(parcial) * (float) (Math.PI * 2);
         sol.set(-(float) Math.sin(a), (float) Math.cos(a), 0);
         boolean dia = sol.y > 0;
-        deDia = suave(-0.08F, 0.25F, sol.y);
+        deDia = conSol ? suave(-0.08F, 0.25F, sol.y) : 0.7F;
         if (!dia) {
             sol.negate();
         }
@@ -283,7 +284,6 @@ public final class Sombreado {
         sol.z = 0.28F;
         sol.normalize();
         float lluvia = w.getRainLevel(parcial);
-        boolean conSol = w.dimensionType().hasSkyLight() && !w.dimensionType().hasCeiling() && !w.dimensionType().hasFixedTime();
         fuerzaSol = conSol ? suave(0.03F, 0.16F, altura) * (1 - lluvia * 0.85F) : 0;
         float bajo = dia ? 1 - suave(0.05F, 0.5F, altura) : 0;
         for (int i = 0; i < 3; i++) {

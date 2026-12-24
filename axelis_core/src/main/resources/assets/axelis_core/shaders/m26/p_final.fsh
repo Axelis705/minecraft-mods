@@ -13,7 +13,9 @@ layout(location = 0) out vec4 fragColor;
 void main() {
     vec3 c = texture(Entrada, uv).rgb;
     vec3 b = texture(Brillo, uv).rgb * AxFinal.x;
-    c = (c + b * (1.0 - c * 0.55)) * AxMas.w;
+    c += b * (1.0 - c * 0.55);
+    // (en el Nether y el End se abre el ojo, pero solo para lo oscuro: la lava no se quema)
+    c *= mix(AxMas.w, min(AxMas.w, 1.02), smoothstep(0.2, 0.75, max(c.r, max(c.g, c.b))));
     // lo que pasa de blanco se suaviza
     c = mix(c, 0.82 + 0.18 * (1.0 - exp(-(c - 0.82) / 0.18)), step(0.82, c));
     float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
