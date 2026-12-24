@@ -179,7 +179,7 @@ jobs:
                       property 'axcore.tomas', '${{ github.event.inputs.tomas }}'
                       property 'axcore.piel', '${{ github.event.inputs.piel }}'
                       property 'axcore.fps', '${{ github.event.inputs.fps }}'
-                      args '--quickPlaySingleplayer', 'prueba', '--width', '1920', '--height', '1080'${{ github.event.inputs.mod == 'celular' && ", '--username', 'Axelis705'" || '' }}
+                      args '--quickPlaySingleplayer', 'prueba', '--width', '1920', '--height', '1080'${{ github.event.inputs.mod == 'celular' && ', ''--username'', ''Axelis705''' || '' }}
                   }
               }
           }
