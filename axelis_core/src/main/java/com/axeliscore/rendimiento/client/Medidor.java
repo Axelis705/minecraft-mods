@@ -28,6 +28,7 @@ public final class Medidor {
     public static volatile List<Parte> resultado;
     public static volatile double fps;
     private static volatile boolean midiendo;
+    private static int archivo;
     private static Map<String, String> clases;
 
     private Medidor() {
@@ -73,11 +74,19 @@ public final class Medidor {
             Map<String, Integer> puntos = new HashMap<>();
             Map<String, Map<String, Integer>> donde = new HashMap<>();
             int total = 0;
+            Map<String, Integer> pilas = com.axeliscore.test.ClientTest.enabled() ? new HashMap<>() : null;
             long cuadros0 = RendimientoCliente.cuadros, t0 = System.nanoTime(), fin = t0 + segundos * 1_000_000_000L;
             try {
                 while (System.nanoTime() < fin) {
                     StackTraceElement[] pila = dibujo.getStackTrace();
                     total++;
+                    if (pilas != null) {
+                        StringBuilder s = new StringBuilder();
+                        for (int i = pila.length - 1; i >= 0; i--) {
+                            s.append(pila[i].getClassName()).append('.').append(pila[i].getMethodName()).append(';');
+                        }
+                        pilas.merge(s.toString(), 1, Integer::sum);
+                    }
                     String quien = MINECRAFT, sitio = null;
                     for (int i = 0; i < pila.length; i++) {
                         String c = pila[i].getClassName(), n = pila[i].getMethodName();
@@ -124,6 +133,16 @@ public final class Medidor {
             for (Parte p : r) {
                 AxelisCore.LOGGER.info("AXCORE_MEDIDOR {} ms={} parte={}% {}", p.nombre, String.format(Locale.ROOT, "%.3f", p.ms),
                         String.format(Locale.ROOT, "%.1f", p.parte * 100), p.donde);
+            }
+            if (pilas != null) {
+                // (pruebas) las pilas completas, para ver en qué se va el tiempo dentro de Minecraft
+                StringBuilder s = new StringBuilder("#ms por cuadro " + porCuadro + " vistazos " + total + "\n");
+                pilas.forEach((k, v) -> s.append(v).append(' ').append(k).append('\n'));
+                try {
+                    java.nio.file.Files.writeString(java.nio.file.Path.of("logs", "medidor-" + ++archivo + ".txt"), s);
+                } catch (java.io.IOException e) {
+                    AxelisCore.LOGGER.warn("AXCORE_MEDIDOR no se pudo guardar", e);
+                }
             }
             resultado = r;
             midiendo = false;

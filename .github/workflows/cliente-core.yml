@@ -379,10 +379,16 @@ jobs:
               open("otros/" + a["filename"], "wb").write(urllib.request.urlopen(urllib.request.Request(a["url"], headers=H)).read())
               print(m, "->", a["filename"])
           EOF
-          if [ "${{ matrix.mods }}" = "mios" ]; then
+          m="${{ matrix.mods }}"
+          if [ "${m%%:*}" = "mios" ]; then
             # los jars tal cual los tiene Axelis en su instancia (rama jars-axelis-<versión>)
             git fetch -q --depth 1 origin jars-axelis-${{ matrix.mc }}
             git archive FETCH_HEAD | tar -x -C otros
+            # "mios:celular" = solo ese; "mios:-celular" = todos menos ese
+            case "$m" in
+              mios:-*) rm -fv otros/${m#mios:-}* ;;
+              mios:*) find otros -name '*.jar' ! -name "${m#mios:}*" -delete ;;
+            esac
           else
             python3 bajar.py ${{ matrix.mc }} "${{ matrix.mods }}"
           fi
@@ -414,12 +420,12 @@ jobs:
         run: |
           d=$(mktemp -d)
           cp "$HOME/juego/screenshots"/*.png "$d"/ 2>/dev/null || true
-          cp "$HOME/juego/logs/latest.log" "$HOME/juego/logs/debug.log" "$d"/ 2>/dev/null || true
+          cp "$HOME/juego/logs/latest.log" "$HOME/juego/logs/debug.log" "$HOME/juego/logs"/medidor-*.txt "$d"/ 2>/dev/null || true
           cp "$HOME/juego/crash-reports"/*.txt "$d"/ 2>/dev/null || true
           tail -400 cliente.log > "$d/cliente_tail.log" 2>/dev/null || true
           ls "$HOME/juego/mods" > "$d/LEEME.txt"
           cd "$d"
-          b="vecinos-${{ matrix.mc }}-$(echo '${{ matrix.mods }}' | tr ',' '-')"
+          b="vecinos-${{ matrix.mc }}-$(echo '${{ matrix.mods }}' | tr ',:' '--')"
           git init -q -b "$b"
           git config user.name ci; git config user.email ci@example.com
           git add -A; git commit -qm "vecinos ${{ github.sha }}"

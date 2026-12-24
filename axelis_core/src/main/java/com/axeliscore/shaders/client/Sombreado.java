@@ -248,7 +248,7 @@ public final class Sombreado {
         conMapa = false;
         if (!TERRENO_AJENO && fuerzaSol > 0.01F && ShadersCore.calidad() > ShadersCore.PATATA) {
             vuelta++;
-            int cada = ShadersCore.calidad() == ShadersCore.ULTRA ? 1 : 2;
+            int cada = ShadersCore.calidad() == ShadersCore.ULTRA ? 2 : 3;
             if (mapa == null || vuelta % cada == 0 || mapaDesde.distanceToSqr(cam) > 4) {
                 dibujarMapa(mc.levelRenderer, cam, parcial);
             }
@@ -419,15 +419,31 @@ public final class Sombreado {
             List<net.minecraft.world.level.block.entity.BlockEntity> bloques) {
         Minecraft mc = Minecraft.getInstance();
         var dibujante = mc.getEntityRenderDispatcher();
-        //#if MC >= 1.21
-        //$$ var lote = net.minecraft.client.renderer.MultiBufferSource.immediate(new com.mojang.blaze3d.vertex.ByteBufferBuilder(1 << 18));
-        //#else
-        if (lienzoCriaturas == null) {
-            lienzoCriaturas = new com.mojang.blaze3d.vertex.BufferBuilder(1 << 18);
+        // cada textura tiene su propio lienzo y todo se dibuja junto al final: un dibujo por textura en vez de varios por criatura
+        if (loteCriaturas == null || LIENZOS_CRIATURAS.size() > 256) {
+            //#if MC >= 1.21
+            //$$ LIENZOS_CRIATURAS.values().forEach(com.mojang.blaze3d.vertex.ByteBufferBuilder::close);
+            //$$ LIENZOS_CRIATURAS.clear();
+            //$$ loteCriaturas = net.minecraft.client.renderer.MultiBufferSource.immediateWithBuffers(LIENZOS_CRIATURAS, new com.mojang.blaze3d.vertex.ByteBufferBuilder(1 << 12));
+            //#else
+            LIENZOS_CRIATURAS.clear();
+            loteCriaturas = net.minecraft.client.renderer.MultiBufferSource.immediateWithBuffers(LIENZOS_CRIATURAS, new com.mojang.blaze3d.vertex.BufferBuilder(1 << 12));
+            //#endif
         }
-        var lote = net.minecraft.client.renderer.MultiBufferSource.immediate(lienzoCriaturas);
-        //#endif
-        net.minecraft.client.renderer.MultiBufferSource solo = t -> CON_SOMBRA.computeIfAbsent(t, Sombreado::haceSombra) ? lote.getBuffer(t) : NADA;
+        var lote = loteCriaturas;
+        net.minecraft.client.renderer.MultiBufferSource solo = t -> {
+            if (!CON_SOMBRA.computeIfAbsent(t, Sombreado::haceSombra)) {
+                return NADA;
+            }
+            if (!LIENZOS_CRIATURAS.containsKey(t)) {
+                //#if MC >= 1.21
+                //$$ LIENZOS_CRIATURAS.put(t, new com.mojang.blaze3d.vertex.ByteBufferBuilder(1 << 14));
+                //#else
+                LIENZOS_CRIATURAS.put(t, new com.mojang.blaze3d.vertex.BufferBuilder(1 << 14));
+                //#endif
+            }
+            return lote.getBuffer(t);
+        };
         enSombra = true;
         poner();
         for (ShaderInstance s : NUESTROS.values()) {
@@ -485,8 +501,11 @@ public final class Sombreado {
         }
     }
 
-    //#if MC < 1.21
-    private static com.mojang.blaze3d.vertex.BufferBuilder lienzoCriaturas;
+    private static net.minecraft.client.renderer.MultiBufferSource.BufferSource loteCriaturas;
+    //#if MC >= 1.21
+    //$$ private static final LinkedHashMap<RenderType, com.mojang.blaze3d.vertex.ByteBufferBuilder> LIENZOS_CRIATURAS = new LinkedHashMap<>();
+    //#else
+    private static final Map<RenderType, com.mojang.blaze3d.vertex.BufferBuilder> LIENZOS_CRIATURAS = new LinkedHashMap<>();
     //#endif
 
     private static boolean haceSombra(RenderType t) {

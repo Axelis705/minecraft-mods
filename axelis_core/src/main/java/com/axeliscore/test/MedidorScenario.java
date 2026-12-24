@@ -56,7 +56,10 @@ final class MedidorScenario {
         });
         t.photo("0_pantalla", 1000, () -> {
         });
-        t.add("chiquita", 2500, () -> ModoPantalla.tamano(480, 270));
+        t.add("chiquita", 2500, () -> {
+            com.axeliscore.plat.client.Screens.close();         // (el Calendario pregunta el cumpleaños al entrar)
+            ModoPantalla.tamano(480, 270);
+        });
         medir(t, "quieto en la aldea");
         t.add("sin tapadas", 1500, () -> RendimientoCliente.cambio(Rendimiento.TAPADAS, false));
         medir(t, "quieto, sin quitar lo tapado");
