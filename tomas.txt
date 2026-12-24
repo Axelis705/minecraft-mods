@@ -1,0 +1,3 @@
+C-08 840 cuadros a 60 fps 4.9M
+C-09 1020 cuadros a 60 fps 7.2M
+C-10 1260 cuadros a 60 fps 4.0M
