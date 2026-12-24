@@ -76,6 +76,35 @@ final class Lugares {
         return n;
     }
 
+    /** (En el servidor) Un árbol solo, justo enfrente y con el camino libre, cerca de ahí: {x, z, hacia dónde}. */
+    static double[] arbol(int cx, int cz, int r) {
+        ServerLevel l = TomasCelular.nivel();
+        double mejor = 0;
+        double[] s = {cx, cz, 270};
+        for (int x = cx - r; x <= cx + r; x++) {
+            for (int z = cz - r; z <= cz + r; z++) {
+                int y = TomasCelular.suelo(x, z);
+                if (l.getBlockState(new BlockPos(x, y - 1, z)).is(BlockTags.LOGS)) {
+                    continue;
+                }
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    double n = nota(l, x, y, z, d)[1];
+                    // a unos 9 bloques se ve completo
+                    int lejos = 1;
+                    while (lejos < 16 && !l.getBlockState(new BlockPos(x, y, z).relative(d, lejos).above(2)).is(BlockTags.LOGS)) {
+                        lejos++;
+                    }
+                    n = n <= 0 ? 0 : n - Math.abs(lejos - 9) * 1.5 - Math.abs(l.getBlockState(new BlockPos(x, y, z).relative(d, lejos)).is(BlockTags.LOGS) ? 0 : 6);
+                    if (n > mejor) {
+                        mejor = n;
+                        s = new double[]{x, z, d.toYRot()};
+                    }
+                }
+            }
+        }
+        return s;
+    }
+
     static void escenario(ClientTest.Script t) {
         List<List<Sitio>> top = new ArrayList<>();
         boolean[] listo = {false};

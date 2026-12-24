@@ -919,7 +919,7 @@ final class Escenas {
         limpio();
         ir(sitio, pitch);
         if (antes != null) {
-            t.add("antes " + n, 2500, antes);
+            t.add("antes " + n, 6000, antes);
         }
         t.add("sin animales", 600, () -> t.cmd("kill @e[type=!player]"));
         Grabadora.grabar(t, new Grabadora.Toma(n, (float) seg, null).primeraPersona().conTextos().sinAvisos().sinMano().fov(54F).en(0F, () -> {
@@ -1003,7 +1003,14 @@ final class Escenas {
 
     private static void letras() {
         letra("C-16", 10.5, Donde.CLARO, 2, "Las palabras brotan del suelo", "y florecen con la música", null);
-        letra("C-17", 10.5, Donde.ARBOL, -4, "Los árboles se abren para cantar", "y sueltan todas sus flores", null);
+        letra("C-17", 10.5, Donde.ARBOL, -4, "Los árboles se abren para cantar", "y sueltan todas sus flores", () -> mc().getSingleplayerServer().execute(() -> {
+            double[] q = Lugares.arbol(501, -242, 24);
+            System.arraycopy(q, 0, Donde.ARBOL, 0, 3);
+            y = TomasCelular.suelo((int) q[0], (int) q[1]);
+            t.log("ARBOL " + q[0] + " " + q[1] + " " + q[2]);
+            t.cmd("tp @a " + (q[0] + 0.5) + " " + y + " " + (q[1] + 0.5) + " " + q[2] + " -4");
+            poda(q, 9);
+        }));
         letra("C-18", 10.5, Donde.AGUA, 2, "El lago también se la sabe", "y la canta despacito", null);
         letra("C-19", 10.5, Donde.LAVA, 4, "Hasta la lava se pone a cantar", "cuando subo el volumen", () -> poza(Donde.LAVA));
         letra("C-20", 10.5, Donde.PIEDRA, -6, "Las piedras guardan mi canción", "para que nadie la olvide", () -> penasco(Donde.PIEDRA));
