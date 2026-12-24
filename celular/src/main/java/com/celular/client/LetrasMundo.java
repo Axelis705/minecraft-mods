@@ -799,10 +799,11 @@ final class LetrasMundo {
             Vec3 p = e.tipo == CRIATURAS ? e.quien[canta].getPosition(pt).add(0, e.quien[canta].getBbHeight() + 0.5, 0) : e.pos[canta];
             Vec3 d = p.subtract(LetrasHud.cam);
             boolean encimaDeMi = Math.hypot(d.x, d.z) < (e.tipo == CAMINO ? 4.5 : e.tipo == PARED || e.tipo == TERRENO ? Math.min(6, e.tam * 16) * 0.6 : 6) + rapidez * 0.4;
-            boolean mal = encimaDeMi || !seVe(mc, p, 0.02) || tapa(mc, p) || e.tipo == CRIATURAS && !e.quien[canta].isAlive();
+            boolean mal = encimaDeMi || !seVe(mc, p, 0.02) || tapa(mc, p) || e.tipo == CRIATURAS && !e.quien[canta].isAlive()
+                    || d.normalize().dot(v(LetrasHud.fwd)) > 0.9925;          // justo en medio de la vista estorba: que se haga a un lado
             // voltear un momento (pelear, minar) no la mueve; si de verdad quedó fuera, te alcanza
             e.mal = mal ? e.mal + dt * (encimaDeMi ? 4 : 1) : 0;
-            if (e.mal > 0.55) {
+            if (e.mal > 0.5) {
                 e.vuela = true;
                 e.signo = mano(mc) != 0 ? -mano(mc) : d.dot(derecha()) >= 0 ? 1 : -1;       // por el lado donde estaba
                 volaron++;

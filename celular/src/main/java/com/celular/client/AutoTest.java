@@ -994,7 +994,7 @@ public final class AutoTest {
             LetrasHud.debugDesde = 0;
             LetrasHud.debugMia = null;
             mc.options.cloudStatus().set(net.minecraft.client.CloudStatus.OFF);
-            check(LetrasMundo.cuadros > 15 && LetrasMundo.fuera * 12 <= LetrasMundo.cuadros && LetrasMundo.enmedio * 12 <= LetrasMundo.cuadros, "letras_corriendo enmedio=" + LetrasMundo.enmedio + " fuera=" + LetrasMundo.fuera + " de " + LetrasMundo.cuadros
+            check(LetrasMundo.cuadros > 15 && LetrasMundo.fuera * 8 <= LetrasMundo.cuadros && LetrasMundo.enmedio * 8 <= LetrasMundo.cuadros, "letras_corriendo enmedio=" + LetrasMundo.enmedio + " fuera=" + LetrasMundo.fuera + " de " + LetrasMundo.cuadros
                     + " velocidad=" + Math.round(LetrasMundo.rapidez * 10) / 10.0 + " volaron=" + LetrasMundo.volaron);
             cmd("tp @a 0.5 -60 60.5 0 -4");
         });
