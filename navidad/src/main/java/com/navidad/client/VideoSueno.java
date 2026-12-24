@@ -85,9 +85,14 @@ final class VideoSueno {
     }
 
     static void ab(ClientTest.Script t, String numero, IntConsumer preparar, long esperar, Hacer toma) {
-        for (int i = 0; i < 2; i++) {
+        ab(t, numero, 2, preparar, esperar, toma);
+    }
+
+    /** Como {@link #ab} pero con {@code cuantas} tomas (A, B, C...). */
+    static void ab(ClientTest.Script t, String numero, int cuantas, IntConsumer preparar, long esperar, Hacer toma) {
+        for (int i = 0; i < cuantas; i++) {
             final int k = i;
-            String n = numero + (k == 0 ? "A" : "B");
+            String n = numero + (char) ('A' + k);
             if (!Grabadora.quiere(n)) {
                 continue;
             }
@@ -236,6 +241,8 @@ final class VideoSueno {
         t.cmd("clear @a navidad:saco_krampus");
         t.cmd("kill @e[type=minecraft:slime]");
         t.cmd("kill @e[type=minecraft:item]");
+        t.cmd("kill @e[type=minecraft:wolf]");
+        t.cmd("kill @e[type=minecraft:cat]");
         t.cmd("ride @p dismount");
         levantar();
     }
@@ -398,6 +405,16 @@ final class VideoSueno {
                     l.setBlock(new BlockPos(x, -60, z), Blocks.AIR.defaultBlockState(), 2);
                     l.setBlock(new BlockPos(x, -60, z - 1 - dz), Blocks.AIR.defaultBlockState(), 2);
                 }
+                // sin pasto alto ni flores cerca del camino (tapaban a los que caminan)
+                for (int z = 17; z <= 32; z++) {
+                    BlockPos q = new BlockPos(x, -60, z);
+                    BlockState b = l.getBlockState(q);
+                    if (b.is(Blocks.GRASS) || b.is(Blocks.TALL_GRASS) || b.is(Blocks.FERN) || b.is(Blocks.LARGE_FERN)
+                            || b.is(net.minecraft.tags.BlockTags.FLOWERS)) {
+                        l.setBlock(q, Blocks.AIR.defaultBlockState(), 2);
+                        l.setBlock(q.above(), Blocks.AIR.defaultBlockState(), 2);
+                    }
+                }
             }
         }));
         tomasPradera(t);
@@ -473,9 +490,12 @@ final class VideoSueno {
             Prueba.sv(sp -> mascotas(sp, null, 0, null, 0, true));
             p1En(t, v(1.5, ARRIBA, 0.5), 90F);
             sentarP1(t, orilla, 90F);
-        }, 2500, (k, n) -> toma(n, 8F,
+            // al montarse, el juego lo voltea: que vea al sol (oeste)
+            Protagonista.get().mirar(v(-40, -50.5, 0.5));
+        }, 3000, (k, n) -> toma(n, 8F,
                 k == 0 ? Grabadora.mover(v(7.0, -47.1, 0.5), v(3.6, -47.75, 0.5), v(-14, -48.6, 0.5), v(-14, -48.9, 0.5), 8F)
-                        : Grabadora.mover(v(5.8, -47.4, 4.6), v(3.0, -47.9, 2.6), v(-14, -48.7, -3.0), v(-14, -48.9, -2.2), 8F), true));
+                        : Grabadora.mover(v(5.8, -47.4, 4.2), v(3.0, -47.9, 2.4), v(-14, -48.7, -1.4), v(-14, -48.9, -1.0), 8F), true)
+                .en(0.05F, () -> Protagonista.get().mirar(v(-40, -50.5, 0.5))));
 
         // ---------------------------------------------------------- E-02 · noche de lluvia: P1 en la casita junto a la chimenea; cámara afuera por la ventana
         ab(t, "E-02", k -> {
@@ -501,11 +521,11 @@ final class VideoSueno {
             sinAmigos();
             mano(t, "minecraft:air");
             p1En(t, v(-20.5, -60, 10.5), 90F).agacharse(true);
-            Prueba.sv(sp -> mascotas(sp, v(-27.5, -60, 10.5), -90F, null, 0, false));
+            Prueba.sv(sp -> mascotas(sp, v(-27.5, -60, 10.5), -90F, null, 0, true));
         }, 2500, (k, n) -> {
             Toma tm = toma(n, 3.5F,
-                    k == 0 ? Camarografo.tripode(v(-21.6, -59.3, 12.4), () -> cerca(Wolf.class)).mira(0.4F).suave(0.6F)
-                            : Camarografo.tripode(v(-19.2, -59.0, 9.0), () -> cerca(Wolf.class)).mira(0.45F).suave(0.6F), true);
+                    k == 0 ? Camarografo.tripode(v(-22.6, -59.2, 16.2), () -> cerca(Wolf.class), YO).mira(0.6F).suave(0.8F)
+                            : Camarografo.tripode(v(-19.6, -59.5, 12.6), () -> cerca(Wolf.class)).mira(0.4F).suave(0.7F), true);
             pedirSeguido(tm, 0.1F, 3.4F, () -> mascotaA(Wolf.class, v(-21.3, -60, 10.5), 1.6));
             tm.en(0.2F, () -> sonreir(cerca(Wolf.class), 90));
             return tm;
@@ -537,8 +557,9 @@ final class VideoSueno {
             Prueba.sv(sp -> mascotas(sp, v(-8.0, -60, 24.8), 90F, v(-8.2, -60, 26.2), 90F, false));
         }, 3000, (k, n) -> {
             Toma tm = toma(n, 8F,
-                    k == 0 ? Camarografo.dos(YO, ELLA).distancia(5.2F).altura(1.1F).mira(0.9F).suave(1.2F)
-                            : Camarografo.tripode(v(-26.0, -59.0, 21.8), YO, ELLA).mira(0.8F).suave(1.2F), true);
+                    // A: detrás de ellos (y de las mascotas), caminando hacia el sol; B: de frente, un poco alta para librar el pasto
+                    k == 0 ? Camarografo.detras(YO).angulo(12).distancia(6.0F).altura(1.9F).mira(1.0F).adelante(3F).suave(1.4F).rumboFijo()
+                            : Camarografo.tripode(v(-26.0, -58.2, 22.4), YO, ELLA).mira(0.8F).suave(1.2F), true);
             tm.en(0.3F, () -> Protagonista.get().ir(v(-26.5, -60, 25.0), 2.4F))
                     .en(0.55F, () -> P2[0].ir(v(-26.5, -60, 26.4), 2.4F))
                     .en(3.0F, () -> P2[0].mirar(YO))
@@ -572,11 +593,13 @@ final class VideoSueno {
             Prueba.sv(sp -> mascotas(sp, null, 0, null, 0, true));
             p1En(t, v(1.5, ARRIBA, 8.5), 90F);
             sentarP1(t, v(1.2, ARRIBA - 0.02, 7.6), 90F);
+            Protagonista.get().mirar(v(-40, -46, 7.6));
             p2En(v(1.5, ARRIBA, 9.9), 90F);
+            sentarActor(P2[0], v(1.2, ARRIBA - 0.02, 9.6), 90F);
+            P2[0].mirar(v(-40, -46, 9.6));
         }, 3000, (k, n) -> toma(n, 8F,
-                k == 0 ? Grabadora.mover(v(6.2, -47.6, 8.6), v(5.0, -47.9, 8.6), v(-14, -40, 8.6), v(-14, -42, 8.6), 8F)
+                k == 0 ? Grabadora.mover(v(3.8, -47.9, 8.6), v(3.1, -48.0, 8.6), v(-14, -44.5, 8.6), v(-14, -43.2, 8.6), 8F)
                         : Grabadora.mover(v(-1.8, -48.4, 13.4), v(-2.2, -48.5, 12.6), v(1.3, -48.4, 8.6), v(1.3, -48.3, 8.6), 8F), true)
-                .en(0.05F, () -> sentarActor(P2[0], v(1.2, ARRIBA - 0.02, 9.6), 90F))
                 .en(2.8F, () -> P2[0].mirar(v(-10, -38, 6)))
                 .en(4.6F, () -> Protagonista.get().mirar(v(-12, -36, 10)))
                 .en(5.8F, () -> P2[0].mirar(YO)));
@@ -594,7 +617,7 @@ final class VideoSueno {
             Prueba.sv(sp -> mascotas(sp, v(23.0, ARRIBA, -1.0), 90F, v(23.2, ARRIBA, 2.6), 90F, false));
         }, 3500, (k, n) -> {
             Toma tm = toma(n, 8F,
-                    k == 0 ? Camarografo.detras(YO).angulo(-14).distancia(7.5F).altura(2.6F).mira(1.2F).adelante(3F).suave(1.4F).rumboFijo()
+                    k == 0 ? Camarografo.detras(YO).angulo(-10).distancia(9.5F).altura(4.2F).mira(1.0F).adelante(4F).suave(1.4F).rumboFijo()
                             : Camarografo.tripode(v(6.0, -47.6, 4.8), YO, ELLA).mira(1.2F).suave(1.4F), true);
             tm.en(0.3F, () -> Protagonista.get().ir(v(4.5, ARRIBA, 0.0), 2.3F))
                     .en(0.6F, () -> P2[0].ir(v(4.5, ARRIBA, 1.6), 2.3F))
@@ -619,24 +642,29 @@ final class VideoSueno {
         });
 
         // ---------------------------------------------------------- E-14 · final: el mismo lugar que E-01, al amanecer y con todos; la cámara sube al cielo
-        ab(t, "E-14", k -> {
+        ab(t, "E-14", 3, k -> {
             limpiar(t);
-            t.cmd("time set 23700");
+            t.cmd("time set 23850");
             t.cmd("weather clear");
             p1En(t, v(1.5, ARRIBA, 0.5), 90F);
             sentarP1(t, orilla, 90F);
+            Protagonista.get().mirar(v(-40, -50.5, 0.5));
             p2En(v(1.5, ARRIBA, 2.1), 90F);
+            sentarActor(P2[0], v(0.2, ARRIBA - 0.02, 2.0), 90F);
+            P2[0].mirar(v(-40, -50.5, 2.0));
             amigos(new Vec3[]{v(1.8, ARRIBA, -1.4), v(1.9, ARRIBA, 3.6), v(2.9, ARRIBA, -2.6), v(3.0, ARRIBA, 4.6)},
                     new float[]{100F, 80F, 95F, 85F});
             Prueba.sv(sp -> mascotas(sp, v(1.4, ARRIBA, -0.9), 90F, v(1.5, ARRIBA, 3.2), 90F, true));
         }, 3500, (k, n) -> toma(n, 8F,
-                Grabadora.mover(v(7.0, -47.1, 0.5), v(6.2, -40.5, 0.5), v(-14, -48.6, 0.5), v(-14, -30.0, 0.5), 8F), true)
-                .en(0.05F, () -> sentarActor(P2[0], v(0.2, ARRIBA - 0.02, 2.0), 90F))
+                k == 0 ? Grabadora.mover(v(7.0, -47.1, 0.5), v(6.6, -44.2, 0.8), v(-14, -48.6, 0.5), v(-14, -39.0, 0.8), 8F)
+                        : k == 1 ? Grabadora.mover(v(7.0, -47.1, 0.5), v(6.4, -43.6, 1.0), v(-14, -48.6, 0.5), v(-14, -38.0, 1.0), 8F)
+                        // C: de frente, en el aire frente a la orilla, con el sol saliendo detrás de ellos; sube despacio
+                        : Grabadora.mover(v(-5.2, -48.0, 1.2), v(-5.8, -45.2, 1.2), v(1.2, -48.4, 1.2), v(30, -42.0, 1.2), 8F), true)
                 .en(1.6F, () -> P2[0].mirar(YO))
                 .en(2.6F, () -> Protagonista.get().mirar(ELLA))
                 .en(3.6F, () -> {
-                    P2[0].mirar(v(-14, -44, 1));
-                    Protagonista.get().mirar(v(-14, -44, 0.5));
+                    P2[0].mirar(v(-40, -46, 2.0));
+                    Protagonista.get().mirar(v(-40, -46, 0.5));
                 })
                 .en(1.2F, () -> AMIGOS.get(0).gesto(Gestos.SALUDAR))
                 .en(2.0F, () -> AMIGOS.get(1).gesto(Gestos.SENALAR_ARRIBA)));

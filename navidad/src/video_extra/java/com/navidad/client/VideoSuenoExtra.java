@@ -42,6 +42,7 @@ public final class VideoSuenoExtra {
 
     private static boolean escuchando;
     private static Field lastNs, holding, auto;
+    private static java.lang.reflect.Method voltear;
 
     static Vec3 v(double x, double y, double z) {
         return new Vec3(x, y, z);
@@ -60,6 +61,8 @@ public final class VideoSuenoExtra {
             lastNs.setAccessible(true);
             holding.setAccessible(true);
             auto.setAccessible(true);
+            voltear = PackOpenScreen.class.getDeclaredMethod("startFlip", int.class);
+            voltear.setAccessible(true);
         } catch (ReflectiveOperationException e) {
             com.navidad.Navidad.LOGGER.warn("NAVIDAD_GRABAR sin campos del sobre: {}", e.toString());
         }
@@ -78,6 +81,16 @@ public final class VideoSuenoExtra {
             try {
                 f.setBoolean(s, valor);
             } catch (IllegalAccessException ignored) {
+            }
+        }
+    }
+
+    /** Voltea la carta {@code i} (como el clic del jugador). */
+    private static void voltear(int i) {
+        if (voltear != null && Minecraft.getInstance().screen instanceof PackOpenScreen s) {
+            try {
+                voltear.invoke(s, i);
+            } catch (ReflectiveOperationException ignored) {
             }
         }
     }
@@ -166,13 +179,22 @@ public final class VideoSuenoExtra {
             t.cmd("weather clear");
             VideoSueno.mano(t, "minecraft:air");
             VideoSueno.p1En(t, v(-10.5, -60, 12.5), 90F);
-        }, 2000, (k, n) -> VideoSueno.toma(n, 6.5F, Grabadora.fija(v(-12.5, -58.6, 12.5), v(-9.0, -58.8, 12.5)), true)
-                .en(0.15F, () -> Minecraft.getInstance().setScreen(new PackOpenScreen(new CartasNet.PackOpen("oro",
-                        List.of("aldeano", "creeper", "lobo_escarcha", "enderman", "rafa", "fosu"),
-                        List.of(false, false, false, false, false, true), List.of(true, true, true, true, true, true)))))
-                .en(0.6F, () -> poner(holding, true))
-                .en(2.6F, () -> poner(auto, true))
-                .en(6.45F, VideoSuenoExtra::cerrarPantalla));
+        }, 2000, (k, n) -> {
+            // en vertical caben pocas cartas: A = solo la legendaria (al centro); B = tres, y la legendaria (al centro) se voltea al final
+            Grabadora.Toma tm = VideoSueno.toma(n, 6.0F, Grabadora.fija(v(-12.5, -58.6, 12.5), v(-9.0, -58.8, 12.5)), true)
+                    .en(0.15F, () -> Minecraft.getInstance().setScreen(new PackOpenScreen(k == 0
+                            ? new CartasNet.PackOpen("oro", List.of("fosu"), List.of(true), List.of(true))
+                            : new CartasNet.PackOpen("oro", List.of("rafa", "fosu", "lobo_escarcha"), List.of(false, true, false),
+                            List.of(true, true, true)))))
+                    .en(0.6F, () -> poner(holding, true))
+                    .en(5.95F, VideoSuenoExtra::cerrarPantalla);
+            if (k == 0) {
+                tm.en(2.9F, () -> voltear(0));
+            } else {
+                tm.en(2.8F, () -> voltear(0)).en(3.2F, () -> voltear(2)).en(3.9F, () -> voltear(1));
+            }
+            return tm;
+        });
 
         // ---------------------------------------------------------- E-05d · montaje: un tiro de billar que entra (3 s)
         ab05d(t);
@@ -208,8 +230,8 @@ public final class VideoSuenoExtra {
             Grabadora.Camara cam = k == 0
                     ? Grabadora.mover(v(bx - 0.25, fieltro + 0.55, borde - 1.3), v(bx - 0.25, fieltro + 0.5, borde - 1.15), v(bx, fieltro, borde + 1.6),
                     v(bx, fieltro, borde + 1.4), 3.5F)
-                    : Grabadora.mover(v(bx + 1.4, fieltro + 1.5, borde + 4.4), v(bx + 1.3, fieltro + 1.4, borde + 4.2), v(bx, fieltro, borde + 0.6),
-                    v(bx, fieltro, borde + 0.5), 3.5F);
+                    : Grabadora.mover(v(bx + 4.4, fieltro + 1.2, borde + 1.6), v(bx + 4.1, fieltro + 1.1, borde + 1.5), v(bx, fieltro, borde + 0.9),
+                    v(bx, fieltro, borde + 0.8), 3.5F);
             return VideoSueno.toma(n, 3.5F, cam, true)
                     .en(0.7F, () -> Protagonista.get().golpear())
                     .en(0.75F, () -> Prueba.sv(sp -> {
@@ -244,22 +266,27 @@ public final class VideoSuenoExtra {
                 be.menuAction(sp, AirHockeyBE.A_CPU, 0);
                 HockeyMatch m = be.match;
                 m.state = HockeyMatch.State.PLAYING;
-                m.ph.maxSpeed[1] = 0.25;
+                // el mazo de la computadora, a un lado y lento (así entra el gol); el marcador con nombres de la historia
+                m.ph.maxSpeed[1] = 0.05;
+                m.ph.putMallet(1, 1.0, 0.5);
+                be.pname[0] = "Axel";
+                be.pname[1] = "CPU";
+                be.sync();
                 m.ph.placePuck(-0.55, 0.12);
                 m.ph.pvx = 0;
                 m.ph.pvz = 0;
                 m.ph.tx[0] = -1.0;
                 m.ph.tz[0] = 0.1;
                 m.ph.tx[1] = 1.0;
-                m.ph.tz[1] = 0.35;
+                m.ph.tz[1] = 0.5;
             });
         }, 2500, (k, n) -> {
             Vec3 c = v(HOCKEY.getX() + 1.5, -60 + AirHockeyBE.SURFACE_Y, HOCKEY.getZ() + 1.0);
             Grabadora.Camara cam = k == 0
                     ? Grabadora.mover(v(c.x + 3.4, c.y + 1.3, c.z - 0.3), v(c.x + 3.1, c.y + 1.2, c.z - 0.2), v(c.x - 1.6, c.y + 0.5, c.z + 0.4),
                     v(c.x - 1.6, c.y + 0.6, c.z + 0.4), 7F)
-                    : Grabadora.mover(v(c.x + 0.4, c.y + 1.9, c.z - 3.4), v(c.x + 0.2, c.y + 1.7, c.z - 3.1), v(c.x - 0.6, c.y + 0.2, c.z + 0.5),
-                    v(c.x - 0.8, c.y + 0.4, c.z + 0.5), 7F);
+                    : Grabadora.mover(v(c.x + 2.7, c.y + 2.2, c.z - 2.3), v(c.x + 2.5, c.y + 2.0, c.z - 2.1), v(c.x - 1.4, c.y + 0.6, c.z + 0.3),
+                    v(c.x - 1.5, c.y + 0.7, c.z + 0.3), 7F);
             return VideoSueno.toma(n, 7F, cam, true)
                     .en(0.3F, () -> Protagonista.get().mirar(v(c.x, c.y, c.z)))
                     .en(0.3F, () -> VideoSueno.P2[0].mirar(v(c.x, c.y, c.z)))
