@@ -12,6 +12,7 @@ import com.navidad.Navidad;
 import com.navidad.bloque.CajaRegalo;
 import com.navidad.bloque.CajaRegaloBE;
 import com.navidad.entidad.Krampus;
+import com.navidad.entidad.Pinguino;
 import com.navidad.registry.ModRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -232,6 +233,7 @@ final class VideoSueno {
     }
 
     static void limpiar(ClientTest.Script t) {
+        t.cmd("clear @a navidad:saco_krampus");
         t.cmd("kill @e[type=minecraft:slime]");
         t.cmd("kill @e[type=minecraft:item]");
         t.cmd("ride @p dismount");
@@ -737,40 +739,62 @@ final class VideoSueno {
 
     private static void tomasNieve(ClientTest.Script t) {
         // ---------------------------------------------------------- E-03 · descubrir algo nuevo: P1 ve la aldea de Santa, un reno y un pingüino
-        // (la cámara empieza pegada a su espalda y sube despacio para enseñar lo que ve; la B se graba aparte a 120 cuadros por segundo)
+        // (llega por la esquina sureste, viendo al noroeste: la pista de hielo, la plaza y el pino gigante contra el atardecer; la cámara
+        // empieza pegada a su espalda y sube despacio para enseñar lo que ve; la B se graba aparte a 120 cuadros por segundo)
+        Vec3 ve = v(33.5, -60, 33.5);
+        Vec3 fw = v(-0.7071, 0, -0.7071), der = v(0.7071, 0, -0.7071);
         ab(t, "E-03", k -> {
             limpiar(t);
             sinKrampus(t);
-            t.cmd("time set 12200");
+            t.cmd("time set 12500");
             t.cmd("weather clear");
-            t.cmd("fill -2 -60 40 2 -56 44 minecraft:air");
             sinP2();
             sinAmigos();
             mano(t, "minecraft:air");
-            p1En(t, v(0.5, -60, 37.5), 180F).mirar(v(0.5, -57.0, 20.0));
+            p1En(t, ve, 135F).mirar(v(0.5, -50.0, 0.5));
             Prueba.sv(sp -> {
                 ServerLevel l = sp.serverLevel();
-                for (Entity e : l.getEntities((Entity) null, new AABB(new BlockPos(0, -61, 37)).inflate(30, 10, 12),
+                for (Entity e : l.getEntities((Entity) null, new AABB(BlockPos.containing(ve)).inflate(14, 8, 14),
                         e -> e instanceof com.navidad.entidad.Reno || e instanceof com.navidad.entidad.Pinguino)) {
                     e.discard();
                 }
+                Vec3 pr = ve.add(fw.scale(3.6)).add(der.scale(-1.4));
                 com.navidad.entidad.Reno r = ModRegistry.RENO.get().create(l);
                 if (r != null) {
-                    r.moveTo(-1.9, -60, 32.6, -15F, 0);
-                    r.setYHeadRot(-15F);
-                    r.yBodyRot = -15F;
+                    r.moveTo(pr.x, pr.y, pr.z, -20F, 0);
+                    r.setYHeadRot(-20F);
+                    r.yBodyRot = -20F;
                     r.setNoAi(true);
                     r.setPersistenceRequired();
                     l.addFreshEntity(r);
                 }
-                VideoPino.pinguino(l, v(2.3, -60, 33.8), 20F, true);
+                Vec3 pp = ve.add(fw.scale(3.0)).add(der.scale(1.3));
+                for (Pinguino pg : l.getEntitiesOfClass(Pinguino.class, new AABB(BlockPos.containing(ve)).inflate(30))) {
+                    pg.discard();
+                }
+                Pinguino pg = ModRegistry.PINGUINO.get().create(l);
+                if (pg != null) {
+                    pg.moveTo(pp.x, pp.y, pp.z, -60F, 0);
+                    pg.setYHeadRot(-60F);
+                    pg.yBodyRot = -60F;
+                    pg.setNoAi(true);
+                    pg.setPersistenceRequired();
+                    l.addFreshEntity(pg);
+                }
             });
-        }, 3000, (k, n) -> toma(n, 8F,
-                k == 0 ? Grabadora.mover(v(0.5, -58.5, 39.5), v(0.5, -55.0, 41.8), v(0.5, -58.6, 30.0), v(0.5, -54.5, 12.0), 8F)
-                        : Grabadora.mover(v(1.3, -58.6, 39.4), v(0.9, -55.6, 41.4), v(0.4, -58.6, 30.0), v(0.5, -54.8, 12.0), 8F), true)
-                .en(2.6F, () -> Protagonista.get().mirar(v(-1.9, -58.8, 32.6)))
-                .en(4.4F, () -> Protagonista.get().mirar(v(0.5, -50.0, 0.5)))
-                .en(5.0F, () -> Protagonista.get().gesto(Gestos.SORPRESA)));
+        }, 3000, (k, n) -> {
+            // de pegada a la espalda (a la altura de la cabeza) a 5 bloques atrás y 3.4 arriba, siempre con P1 abajo del cuadro
+            Vec3 o0 = ve.add(fw.scale(-1.6)).add(0, 1.55, 0), o1 = ve.add(fw.scale(-5.2)).add(0, 3.5, 0);
+            Vec3 m0 = ve.add(fw.scale(20)).add(0, 1.2, 0), m1 = ve.add(fw.scale(30)).add(0, 1.5, 0);
+            if (k == 1) {
+                o0 = o0.add(der.scale(0.5));
+                o1 = o1.add(der.scale(0.9));
+            }
+            return toma(n, 8F, Grabadora.mover(o0, o1, m0, m1, 8F), true)
+                    .en(2.4F, () -> Protagonista.get().mirar(ve.add(fw.scale(3.6)).add(der.scale(-1.4)).add(0, 1.2, 0)))
+                    .en(4.2F, () -> Protagonista.get().mirar(v(0.5, -46.0, 0.5)))
+                    .en(4.8F, () -> Protagonista.get().gesto(Gestos.SORPRESA));
+        });
 
         // ---------------------------------------------------------- E-04 · "¿y si yo hago los míos?": P1 pone el pino y se ilumina con partículas
         ab(t, "E-04", k -> {
@@ -781,12 +805,13 @@ final class VideoSueno {
             sinAmigos();
             t.cmd("fill -1 -60 41 1 -57 43 minecraft:air");
             mano(t, "navidad:pino_navidad");
-            p1En(t, v(1.9, -60, 43.6), 135F).mirar(v(0.5, -60.6, 42.5));
+            p1En(t, v(1.6, -60, 40.4), 28F).mirar(v(0.5, -60.6, 42.5));
         }, 2500, (k, n) -> toma(n, 7F,
-                k == 0 ? Grabadora.mover(v(0.9, -58.4, 37.2), v(0.9, -58.6, 38.1), v(1.1, -58.6, 43.0), v(1.1, -58.5, 43.0), 7F)
-                        : Grabadora.mover(v(-2.4, -58.8, 38.4), v(-1.9, -58.9, 39.0), v(1.0, -58.5, 43.0), v(1.0, -58.4, 43.0), 7F), true)
+                k == 0 ? Grabadora.mover(v(4.9, -58.3, 46.6), v(4.5, -58.5, 45.8), v(1.0, -58.5, 41.5), v(1.0, -58.3, 41.5), 7F)
+                        : Grabadora.mover(v(6.6, -58.6, 44.4), v(6.1, -58.7, 43.9), v(1.0, -58.6, 41.4), v(1.0, -58.4, 41.4), 7F), true)
                 .en(1.0F, () -> Protagonista.usarBloque(PINO.below(), Direction.UP, Vec3.atCenterOf(PINO.below()).add(0, 0.5, 0)))
                 .en(1.1F, () -> mano(t, "minecraft:air"))
+                .en(1.4F, () -> Protagonista.get().mirar(Vec3.atBottomCenterOf(PINO).add(0, 1.4, 0)))
                 .en(2.0F, () -> Prueba.sv(sp -> {
                     // se ilumina: el pino se llena de adornos, luces, guirnaldas y la estrella, con chispas
                     ServerLevel l = sp.serverLevel();
@@ -815,7 +840,9 @@ final class VideoSueno {
                         : Camarografo.tripode(v(-3.6, -59.0, 50.6), VideoSueno::elKrampus).mira(2.6F).suave(0.8F), true)
                 .en(0.3F, () -> Protagonista.get().mirar(VideoSueno::elKrampus))
                 .en(0.7F, () -> Protagonista.get().golpear())
-                .en(0.75F, VideoSueno::krampusCae));
+                .en(0.75F, VideoSueno::krampusCae)
+                .en(1.2F, () -> t.cmd("clear @a navidad:saco_krampus"))
+                .en(2.4F, () -> t.cmd("clear @a navidad:saco_krampus")));
 
         // ---------------------------------------------------------- E-07 · juntos contra el jefe: pelean, cae y los dos saltan de gusto
         ab(t, "E-07", k -> {
@@ -829,7 +856,7 @@ final class VideoSueno {
             Prueba.sv(sp -> krampus(sp.serverLevel(), v(0.5, -60, 44.5), 0F));
         }, 3500, (k, n) -> toma(n, 8F,
                 k == 0 ? Camarografo.tripode(v(0.6, -57.4, 55.5), YO, ELLA).mira(1.6F).suave(1.2F)
-                        : Camarografo.tripode(v(7.2, -58.0, 50.2), YO, ELLA).mira(1.8F).suave(1.2F), true)
+                        : Grabadora.mover(v(11.5, -57.6, 50.5), v(10.6, -57.8, 50.0), v(0.6, -58.0, 46.2), v(0.6, -58.0, 46.4), 8F), true)
                 .en(0.4F, () -> krampusHace("varazos"))
                 .en(0.9F, () -> Protagonista.get().caminar(v(-0.6, -60, 47.6)).mirar(VideoSueno::elKrampus).golpear())
                 .en(1.2F, () -> P2[0].caminar(v(1.7, -60, 47.7)).mirar(VideoSueno::elKrampus).golpear())
@@ -838,6 +865,10 @@ final class VideoSueno {
                 .en(3.0F, () -> P2[0].golpear())
                 .en(3.6F, () -> Protagonista.get().golpear())
                 .en(3.65F, VideoSueno::krampusCae)
+                .en(3.9F, () -> t.cmd("clear @a navidad:saco_krampus"))
+                .en(4.6F, () -> t.cmd("clear @a navidad:saco_krampus"))
+                .en(5.6F, () -> t.cmd("clear @a navidad:saco_krampus"))
+                .en(6.8F, () -> t.cmd("clear @a navidad:saco_krampus"))
                 .en(4.8F, () -> {
                     Protagonista.get().mirar(ELLA).saltar();
                     P2[0].mirar(YO);
@@ -846,11 +877,11 @@ final class VideoSueno {
                 .en(5.6F, () -> Protagonista.get().gesto(Gestos.FESTEJAR)));
 
         // ---------------------------------------------------------- E-08 · regalos: los dos abren un regalo al mismo tiempo, con luz dorada
-        BlockPos caja1 = new BlockPos(-1, -60, 44), caja2 = new BlockPos(2, -60, 44);
+        BlockPos caja1 = new BlockPos(-1, -60, 46), caja2 = new BlockPos(2, -60, 46);
         ab(t, "E-08", k -> {
             limpiar(t);
             sinKrampus(t);
-            t.cmd("time set 12300");
+            t.cmd("time set 12600");
             sinAmigos();
             mano(t, "minecraft:air");
             Prueba.sv(sp -> {
@@ -862,16 +893,27 @@ final class VideoSueno {
                 CajaRegalo.poner(l, caja1, Direction.SOUTH, new ItemStack(Items.COOKIE, 3), "Santa", yo, 0);
                 CajaRegalo.poner(l, caja2, Direction.SOUTH, new ItemStack(Items.COOKIE, 3), "Santa", yo, 2);
             });
-            p1En(t, v(-0.5, -60, 45.7), 180F).mirar(Vec3.atCenterOf(caja1));
-            p2En(v(2.5, -60, 45.7), 180F).mirar(Vec3.atCenterOf(caja2));
+            // los dos de frente a la cámara, con su regalo enfrente y el pino adornado atrás
+            p1En(t, v(-0.4, -60, 45.0), 0F).mirar(Vec3.atCenterOf(caja1));
+            p2En(v(2.3, -60, 45.0), 0F).mirar(Vec3.atCenterOf(caja2));
         }, 3000, (k, n) -> toma(n, 7F,
-                k == 0 ? Camarografo.tripode(v(1.0, -58.6, 49.4), YO, ELLA).mira(0.9F).suave(1.2F)
-                        : Camarografo.tripode(v(5.6, -58.9, 47.6), YO, ELLA).mira(0.9F).suave(1.2F), true)
+                k == 0 ? Grabadora.mover(v(1.0, -58.3, 50.8), v(1.0, -58.5, 49.9), v(1.0, -59.0, 45.6), v(1.0, -58.8, 45.6), 7F)
+                        : Grabadora.mover(v(4.9, -59.2, 49.6), v(4.5, -59.2, 49.1), v(1.0, -59.1, 45.8), v(1.0, -59.0, 45.8), 7F), true)
                 .en(1.2F, () -> Protagonista.usarBloque(caja1, Direction.UP, Vec3.atCenterOf(caja1).add(0, 0.25, 0)))
                 .en(1.25F, () -> {
                     P2[0].golpear();
                     Prueba.sv(sp -> abrirCaja(sp, caja2));
                 })
+                .en(1.4F, () -> Prueba.sv(sp -> {
+                    // la luz dorada de los regalos
+                    ServerLevel l = sp.serverLevel();
+                    for (BlockPos c : new BlockPos[]{caja1, caja2}) {
+                        Vec3 q = Vec3.atCenterOf(c);
+                        com.axeliscore.fx.Efectos.lanzar(l, Navidad.MODID + ":regalo_santa", q.add(0, 0.4, 0));
+                        l.sendParticles(ParticleTypes.WAX_ON, q.x, q.y + 0.8, q.z, 30, 0.4, 0.6, 0.4, 0.02);
+                        l.sendParticles(ParticleTypes.END_ROD, q.x, q.y + 0.6, q.z, 12, 0.3, 0.5, 0.3, 0.03);
+                    }
+                }))
                 .en(2.2F, () -> {
                     Protagonista.get().mirar(Vec3.atCenterOf(caja1).add(0, 1.3, 0));
                     P2[0].mirar(Vec3.atCenterOf(caja2).add(0, 1.3, 0));
@@ -891,8 +933,8 @@ final class VideoSueno {
                     new float[]{-10F, 10F, 0F, 5F, -5F});
         }, 3500, (k, n) -> {
             Toma tm = toma(n, 7F,
-                    k == 0 ? Grabadora.mover(v(0.4, -57.8, 16.4), v(0.4, -58.1, 15.4), v(0.4, -58.2, 7.0), v(0.4, -58.0, 7.0), 7F)
-                            : Grabadora.mover(v(5.6, -58.4, 14.6), v(4.9, -58.6, 14.0), v(0.4, -58.3, 7.2), v(0.4, -58.1, 7.2), 7F), true);
+                    k == 0 ? Grabadora.mover(v(0.4, -57.9, 14.6), v(0.4, -58.1, 13.7), v(0.4, -58.3, 7.0), v(0.4, -58.1, 7.0), 7F)
+                            : Grabadora.mover(v(3.0, -55.6, 14.2), v(2.6, -56.2, 13.4), v(0.4, -58.6, 7.4), v(0.4, -58.5, 7.4), 7F), true);
             tm.en(0.8F, () -> Protagonista.get().saltar(3))
                     .en(1.0F, () -> P2[0].saltar(3))
                     .en(1.2F, () -> Protagonista.get().gesto(Gestos.FESTEJAR))
