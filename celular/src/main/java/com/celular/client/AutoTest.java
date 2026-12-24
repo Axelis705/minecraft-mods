@@ -535,6 +535,59 @@ public final class AutoTest {
         });
         photo("a_inicio_todas", 1800, () -> ClientHooks.open(new PhoneScreen(0, "home")));
         photo("a_inicio_pagina2", 1000, () -> cel().onScroll(0, 0, -1));
+        // mantener el clic: mover una app, quitarla en el bote de basura y volver a bajarla
+        add("inicio para mover", 1800, () -> ClientHooks.open(new PhoneScreen(0, "home")));
+        add("apretar", 700, () -> {
+            check(cel().dock().contains(6), "mover_dock");
+            int[] c = cel().centro(17);
+            cel().onClick(c[0], c[1], 0);
+            check(cel().llevando() < 0 && cel().app == null, "mover_aun_no");
+        });
+        photo("a_mover_levantada", 500, () -> {
+            check(cel().llevando() == 17, "mover_mantener_clic " + cel().llevando());
+            int[] c = cel().centro(5);
+            cel().onDrag(c[0], c[1], 0, 1, 1);
+        });
+        add("mover soltar", 700, () -> {
+            int[] c = cel().centro(17);
+            int antes = Apps.instaladas().indexOf(17);
+            cel().onRelease(c[0], c[1], 0);
+            check(cel().llevando() < 0 && Apps.instalada(17) && cel().app == null && antes < Apps.instaladas().indexOf(20), "mover_acomodar " + Apps.instaladas());
+        });
+        add("a la basura", 600, () -> {
+            int[] c = cel().centro(17);
+            cel().onClick(c[0], c[1], 0);
+        });
+        photo("a_mover_basura", 400, () -> cel().onDrag(cel().basura()[0], cel().basura()[1], 0, 1, -30));
+        photo("a_mover_quitada", 600, () -> {
+            cel().onRelease(cel().basura()[0], cel().basura()[1], 0);
+            check(!Apps.instalada(17) && cel().app == null, "mover_quitar");
+        });
+        add("basica", 600, () -> {
+            int[] c = cel().centro(5);
+            cel().onClick(c[0], c[1], 0);
+        });
+        photo("a_mover_basica", 400, () -> cel().onDrag(cel().basura()[0], cel().basura()[1], 0, 1, -30));
+        photo("a_mover_avisito", 700, () -> {
+            cel().onRelease(cel().basura()[0], cel().basura()[1], 0);
+            check(Apps.instalada(5), "mover_basica_se_queda");
+        });
+        photo("a_mover_ficha", 900, () -> {
+            cel().onClick(cel().basura()[0], cel().avisoRect()[1] + 8, 0);
+            check(cel().app instanceof AppcraftApp, "mover_avisito_a_la_tienda");
+        });
+        add("bajarla otra vez", 1900, () -> Apps.bajar(17));
+        add("volvio", 1200, () -> {
+            check(Apps.instalada(17), "mover_volver_a_bajar");
+            Apps.todas();
+            ClientHooks.open(new PhoneScreen(0, "home"));
+        });
+        add("clic normal", 700, () -> {
+            int[] c = cel().centro(9);
+            cel().onClick(c[0], c[1], 0);
+            cel().onRelease(c[0], c[1], 0);
+        });
+        add("clic abre", 100, () -> check(cel().app != null && cel().app.key.equals("calc"), "mover_clic_abre"));
         // caminar con el celular abierto
         photo("a_caminando", 1300, () -> {
             desde = new double[]{mc.player.getX(), mc.player.getZ()};

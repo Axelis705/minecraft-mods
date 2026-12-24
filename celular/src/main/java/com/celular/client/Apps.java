@@ -165,7 +165,24 @@ final class Apps {
     static void quitar(int id) {
         if (!basica(id) && INSTALADAS.remove((Integer) id)) {
             NUEVAS.remove(id);
+            // sin la app no habría cómo apagarlas
+            if (id == D.APP_MUSIC && com.celular.music.MusicPlayer.current != null) {
+                if (com.celular.music.MusicPlayer.playing) {
+                    Radio.toggle();
+                }
+                com.celular.music.MusicPlayer.stop();
+            } else if (id == D.APP_FLASH && Flash.on) {
+                Flash.toggle();
+            }
             Prefs.save();
+        }
+    }
+
+    /** Cambia el orden (son las mismas apps, acomodadas de otra forma). Quien llama guarda al terminar. */
+    static void ordenar(List<Integer> l) {
+        if (l.size() == INSTALADAS.size() && INSTALADAS.containsAll(l)) {
+            INSTALADAS.clear();
+            INSTALADAS.addAll(l);
         }
     }
 

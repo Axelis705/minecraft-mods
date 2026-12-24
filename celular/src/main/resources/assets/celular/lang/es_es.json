@@ -1153,5 +1153,9 @@
   "celular.draft.q.food.6": "¿Cuál desayunarías?",
   "celular.draft.q.food.7": "¿Cuál es más dulce?",
   "celular.draft.q.food.8": "¿Cuál comerías en el cine?",
-  "celular.draft.q.food.9": "¿Cuál es más difícil de preparar?"
+  "celular.draft.q.food.9": "¿Cuál es más difícil de preparar?",
+  "celular.home.remove": "Quitar",
+  "celular.home.fixed": "No se puede quitar",
+  "celular.home.removed": "Se quitó %s",
+  "celular.home.again": "Toca aquí para bajarla otra vez"
 }

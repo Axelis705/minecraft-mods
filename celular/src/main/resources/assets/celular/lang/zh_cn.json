@@ -1068,5 +1068,9 @@
   "celular.draft.theme.games": "电子游戏",
   "celular.draft.theme.soccer": "足球",
   "celular.draft.theme.food": "美食",
-  "celular.pocket.empty": "手机栏位"
+  "celular.pocket.empty": "手机栏位",
+  "celular.home.remove": "移除",
+  "celular.home.fixed": "无法移除",
+  "celular.home.removed": "已移除%s",
+  "celular.home.again": "点此重新下载"
 }

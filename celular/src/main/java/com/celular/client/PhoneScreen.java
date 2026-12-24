@@ -120,6 +120,10 @@ public class PhoneScreen extends BaseScreen {
 
     @Override
     public void removed() {
+        if (llevo >= 0) {
+            llevo = -1;
+            Prefs.save();                       // se guardó el celular con una app en la mano: se queda donde iba
+        }
         Mano.soltar();
         guardadoAt = locked ? 0 : System.currentTimeMillis();
         ultimaApp = app == null || app instanceof CameraApp ? null : app.key;
@@ -357,7 +361,7 @@ public class PhoneScreen extends BaseScreen {
     /** Las apps de abajo (el "dock"): Teléfono, Mensajes, Cámara y Música. Las demás van en la cuadrícula, en el orden en que se bajaron. */
     private static final int[] DOCK = {3, 11, 1, 6};
 
-    private java.util.List<Integer> dock() {
+    java.util.List<Integer> dock() {
         java.util.List<Integer> l = new java.util.ArrayList<>();
         for (int i : DOCK) {
             if (Apps.instalada(i)) {
@@ -569,6 +573,170 @@ public class PhoneScreen extends BaseScreen {
         }
     }
 
+    // ------------------------------------------------------------------ mover y quitar apps (mantener el clic sobre una)
+
+    /** Cuánto hay que mantener el clic para levantar una app. */
+    private static final long LEVANTAR = 380;
+    /** La app que se está apretando (-1 = ninguna) y la que ya se levantó y sigue al mouse. */
+    private int apretada = -1, llevo = -1;
+    private long apretadaAt, llevoAt, orillaAt;
+    private double ratonX, ratonY, apretoX, apretoY;
+    /** La que se acaba de quitar: se encoge dentro del bote de basura; después, el avisito para volver a bajarla. */
+    private int tirada = -1;
+    private long tiradaAt;
+    /** Cuánto le falta a cada icono para llegar a su lugar nuevo (se deslizan al acomodarse). */
+    private final java.util.Map<Integer, float[]> corridas = new java.util.HashMap<>();
+    private long corridasAt;
+
+    private void levantar(int i) {
+        llevo = i;
+        llevoAt = System.currentTimeMillis();
+        orillaAt = 0;
+        apretada = -1;
+        ClientHooks.play(CelularReg.TAP.get(), 0.7F, 0.6F);
+    }
+
+    /** ¿El mouse está en el bote de basura (la orilla de arriba)? */
+    private boolean enBasura() {
+        return llevo >= 0 && in(ratonX, ratonY, dx0 - 6, 0, dx1 + 6, cy0 + 14);
+    }
+
+    /** Cambia las apps y hace que los iconos se deslicen desde donde estaban. */
+    private void acomodar(Runnable cambio) {
+        java.util.Map<Integer, int[]> antes = new java.util.HashMap<>();
+        for (int i : Apps.instaladas()) {
+            antes.put(i, iconRect(i));
+        }
+        cambio.run();
+        for (int i : Apps.instaladas()) {
+            int[] a = antes.get(i), b = iconRect(i);
+            if (a != null && (a[0] != b[0] || a[1] != b[1])) {
+                float[] c = corridas.computeIfAbsent(i, k -> new float[2]);
+                c[0] += a[0] - b[0];
+                c[1] += a[1] - b[1];
+            }
+        }
+    }
+
+    /** Cada cuadro: levanta la app si ya se mantuvo el clic, le hace lugar donde está el mouse y cambia de página en las orillas. */
+    private void mover(long now) {
+        float k = (float) Math.exp(-Math.min(100, now - corridasAt) / 70.0);
+        corridasAt = now;
+        corridas.values().removeIf(c -> Math.abs(c[0] *= k) < 0.3F & Math.abs(c[1] *= k) < 0.3F);
+        if (apretada >= 0 && now - apretadaAt > LEVANTAR) {
+            levantar(apretada);
+        }
+        if (llevo < 0 || enBasura() || dock().contains(llevo)) {
+            orillaAt = 0;
+            return;
+        }
+        int lado = ratonX < dx0 + 7 ? -1 : ratonX > dx1 - 7 ? 1 : 0;
+        if (lado == 0 || pagina + lado < 0 || pagina + lado >= paginas()) {
+            orillaAt = 0;
+        } else if (orillaAt == 0) {
+            orillaAt = now;
+        } else if (now - orillaAt > 550) {
+            pasarPagina(lado);
+            orillaAt = 0;
+        }
+        if (Math.abs(pagina - paginaPos) > 0.05F || lado != 0 || ratonY < gridTop() - 6 || ratonY > dockTop()) {
+            return;
+        }
+        int cell = (dw() - 4) / cols(), por = filasMax() * cols();
+        int col = Math.max(0, Math.min(cols() - 1, (int) Math.floor((ratonX - (dx0 + dx1) / 2.0) / cell + cols() / 2.0)));
+        int fila = Math.max(0, Math.min(filas() - 1, (int) ((ratonY - gridTop()) / rowH())));
+        java.util.List<Integer> l = grid();
+        int va = Math.min(l.size() - 1, pagina * por + fila * cols() + col);
+        if (l.indexOf(llevo) != va) {
+            l.remove((Integer) llevo);
+            l.add(va, llevo);
+            l.addAll(0, dock());
+            acomodar(() -> Apps.ordenar(l));
+        }
+    }
+
+    /** Se soltó el clic (o se canceló: {@code quitar} = false). */
+    private void soltar(boolean quitar) {
+        int i = llevo;
+        boolean fuera = quitar && enBasura() && !Apps.basica(i);
+        if (fuera) {
+            tirada = i;
+            tiradaAt = System.currentTimeMillis();
+            llevo = -1;
+            acomodar(() -> Apps.quitar(i));
+            ClientHooks.play(CelularReg.HANGUP.get(), 1.5F, 0.4F);
+        } else {
+            // regresa a su lugar deslizándose desde el mouse
+            int[] r = iconRect(i);
+            corridas.put(i, new float[]{(float) ratonX - r[0] - r[2] / 2F, (float) ratonY - r[1] - r[2] / 2F});
+            llevo = -1;
+            Prefs.save();
+        }
+    }
+
+    int[] avisoRect() {
+        int y = dockTop() - 27;
+        return new int[]{dx0 + 6, y, dx1 - 6, y + 23};
+    }
+
+    private boolean hayAviso() {
+        return tirada >= 0 && !Apps.instalada(tirada) && llevo < 0 && System.currentTimeMillis() - tiradaAt < 5000;
+    }
+
+    /** El bote de basura de arriba, la app que sigue al mouse y el avisito de la que se quitó. */
+    private void drawMover(G g, long now) {
+        Font font = Letra.get();
+        if (llevo >= 0) {
+            float k = D.easeOut((now - llevoAt) / 180F);
+            boolean fija = Apps.basica(llevo), sobre = enBasura();
+            float y1 = dy0 + (cy0 + 12 - dy0) * k;
+            g.scissor(dx0, dy0, dx1, Math.max(dy0 + 1, Math.round(y1)));
+            g.fill(dx0, dy0, dx1, cy0 + 12, fija ? 0xF0504B46 : sobre ? 0xFFE5302F : 0xF0B3292B);
+            String t = Component.translatable(fija ? "celular.home.fixed" : "celular.home.remove").getString();
+            float sc = Math.min(0.85F, (dw() - 38F) / Math.max(1, font.width(t))), w = font.width(t) * sc + 14, x = (dx0 + dx1) / 2F - w / 2, cy = (dy0 + cy0 + 12) / 2F + 1;
+            float gr = sobre && !fija ? 12.5F : 10;
+            D.icon(g, fija ? D.LOCK : D.TRASH, Math.round(x + 5 - gr / 2), Math.round(cy - gr / 2), Math.round(gr), 0xFFFFFFFF);
+            D.fit(g, font, t, x + 14, cy - 4 * sc, sc, sc, dw(), 0xFFFFFFFF, false, false);
+            g.noScissor();
+            float s = iconSize() * (sobre && !fija ? 0.78F : 1 + 0.18F * k), ix = (float) ratonX - s / 2, iy = (float) ratonY - s / 2;
+            D.shadow(g, ix, iy + 3, ix + s, iy + s + 3, s / 3.6F, 5, 0x60000000);
+            D.app(g, apps[llevo].icon, Math.round(ix), Math.round(iy), Math.round(s));
+        } else if (tirada >= 0 && now - tiradaAt < 220) {
+            float k = (now - tiradaAt) / 220F, s = iconSize() * 0.78F * (1 - k * k);
+            g.scissor(dx0, dy0, dx1, dy1);
+            g.fill(dx0, dy0, dx1, cy0 + 12, D.alpha(0xFFE5302F, 1 - k));
+            D.app(g, apps[tirada].icon, Math.round((float) ratonX - s / 2), Math.round((float) ratonY - s / 2), Math.max(1, Math.round(s)));
+            g.noScissor();
+        }
+        if (hayAviso()) {
+            long d = now - tiradaAt;
+            float a = Math.max(0, Math.min(1, Math.min((d - 150) / 200F, (5000 - d) / 300F)));
+            if (a > 0.05F) {
+                int[] r = avisoRect();
+                D.rr(g, r[0], r[1], r[2], r[3], 9, D.alpha(0xF0241E1B, a));
+                D.app(g, apps[tirada].icon, r[0] + 4, r[1] + 4, 15);
+                int tx = r[0] + 23, tw = r[2] - tx - 5;
+                D.fit(g, font, Component.translatable("celular.home.removed", Component.translatable("celular.app." + apps[tirada].key)).getString(), tx, r[1] + 5, 0.7F, 0.45F, tw,
+                        D.alpha(0xFFFFFFFF, a), false, false);
+                D.fit(g, font, Component.translatable("celular.home.again").getString(), tx, r[1] + 13.5F, 0.6F, 0.4F, tw, D.alpha(0xFF6CB4FF, a), false, false);
+            }
+        }
+    }
+
+    /** Para la prueba automática: el centro de esa app en la pantalla, y si ahora se lleva alguna. */
+    int[] centro(int i) {
+        int[] r = iconRect(i);
+        return new int[]{r[0] + r[2] / 2, r[1] + r[2] / 2};
+    }
+
+    int llevando() {
+        return llevo;
+    }
+
+    int[] basura() {
+        return new int[]{(dx0 + dx1) / 2, dy0 + 10};
+    }
+
     private int badge(int i) {
         return i == 0 ? ClientHooks.badgeInsta : i == 3 ? ClientHooks.badgeCalls : i == 11 ? Chats.badge : i == D.APP_XCRAFT ? ClientHooks.badgeXcraft
                 : i == Apps.STORE && !Apps.tiendaVista ? 1 : 0;
@@ -607,12 +775,33 @@ public class PhoneScreen extends BaseScreen {
             D.circle(g, cx + (i - (pgs - 1) / 2F) * 7, dt - 5, 1.6F, i == pagina ? 0xFFFFFFFF : 0x70FFFFFF);
         }
         g.scissor(dx0, dy0, dx1, dy1);
+        mover(t);
         for (int i : Apps.instaladas()) {
             int[] r = iconRect(i);
-            if (r[0] > dx1 || r[0] + r[2] < dx0) {
+            float[] co = corridas.get(i);
+            if (co != null) {
+                r[0] += Math.round(co[0]);
+                r[1] += Math.round(co[1]);
+            }
+            if (r[0] > dx1 || r[0] + r[2] < dx0 || i == llevo) {
                 continue;
             }
-            boolean hov = interactive && in(mx, my, r[0], r[1], r[0] + r[2], r[1] + r[2]);
+            boolean tiembla = llevo >= 0;
+            if (tiembla) {
+                // todas tiemblan un poquito mientras se acomodan
+                g.push();
+                g.translate(r[0] + r[2] / 2F, r[1] + r[2] / 2F, 0);
+                g.rotate((float) Math.toRadians(1.7 * Math.sin(t / 55.0 + i * 1.9)));
+                g.translate(-r[0] - r[2] / 2F, -r[1] - r[2] / 2F, 0);
+            } else if (i == apretada && t - apretadaAt > 90) {
+                float ap = 1 - 0.1F * Math.min(1, (t - apretadaAt - 90) / 200F);        // se hunde mientras se mantiene el clic
+                g.push();
+                g.translate(r[0] + r[2] / 2F, r[1] + r[2] / 2F, 0);
+                g.scale(ap, ap, 1);
+                g.translate(-r[0] - r[2] / 2F, -r[1] - r[2] / 2F, 0);
+                tiembla = true;
+            }
+            boolean hov = interactive && llevo < 0 && in(mx, my, r[0], r[1], r[0] + r[2], r[1] + r[2]);
             if (animApp == apps[i] && animOpening) {
                 continue; // está saliendo de aquí
             }
@@ -647,6 +836,9 @@ public class PhoneScreen extends BaseScreen {
                     D.circle(g, r[0] + r[2] - 0.5F, r[1] + 0.5F - lift, 3F, 0xFFFFFFFF);      // recién bajada
                     D.circle(g, r[0] + r[2] - 0.5F, r[1] + 0.5F - lift, 2.2F, 0xFF0A7AFF);
                 }
+            }
+            if (tiembla) {
+                g.pop();
             }
         }
         g.noScissor();
@@ -860,6 +1052,12 @@ public class PhoneScreen extends BaseScreen {
         int hb = app != null ? (app.lightStatus() ? 0xFF111111 : 0xFFFFFFFF) : 0xFFFFFFFF;
         boolean hovBar = interactive && app != null && in(mx, my, (dx0 + dx1) / 2 - 24, dy1 - 9, (dx0 + dx1) / 2 + 24, dy1);
         D.rr(g, (dx0 + dx1) / 2 - (hovBar ? 22 : 18), dy1 - 6, (dx0 + dx1) / 2 + (hovBar ? 22 : 18), dy1 - 3, 2, D.alpha(hb, 0.85F));
+        if (app == null && !locked && animApp == null) {
+            g.push();
+            g.translate(0, 0, 90);          // encima de los nombres de las apps
+            drawMover(g, now);
+            g.pop();
+        }
         drawCorners(g);
         if (lockLayer) {
             g.pop();
@@ -1087,6 +1285,19 @@ public class PhoneScreen extends BaseScreen {
             }
             return true;
         }
+        if (llevo >= 0) {
+            return true;
+        }
+        if (hayAviso()) {
+            int[] r = avisoRect();
+            if (in(x, y, r[0], r[1], r[2], r[3])) {
+                ClientHooks.tap();
+                String k = apps[tirada].key;
+                tirada = -1;
+                ficha(k);                       // para volver a bajarla
+                return true;
+            }
+        }
         for (int i : Apps.instaladas()) {
             int[] r = iconRect(i);
             if (in(x, y, r[0], r[1], r[0] + r[2], r[1] + r[2])) {
@@ -1095,7 +1306,11 @@ public class PhoneScreen extends BaseScreen {
                     ficha(apps[i].key);         // clic derecho: su ficha (cómo se usa, quitarla)
                     return true;
                 }
-                openApp(apps[i], r[0], r[1], r[2]);
+                // se abre al soltar; si se mantiene el clic, se levanta para moverla o quitarla
+                apretada = i;
+                apretadaAt = System.currentTimeMillis();
+                ratonX = apretoX = x;
+                ratonY = apretoY = y;
                 return true;
             }
         }
@@ -1129,6 +1344,21 @@ public class PhoneScreen extends BaseScreen {
     @Override
     protected boolean onRelease(double x, double y, int b) {
         arrastre = 0;
+        if (llevo >= 0) {
+            ratonX = x;
+            ratonY = y;
+            soltar(true);
+            return true;
+        }
+        if (apretada >= 0) {
+            int i = apretada;
+            apretada = -1;
+            if (app == null && !locked && !busy() && Apps.instalada(i)) {
+                int[] r = iconRect(i);
+                openApp(apps[i], r[0], r[1], r[2]);
+            }
+            return true;
+        }
         if (app != null && !busy()) {
             app.release(x, y, b);
         }
@@ -1151,6 +1381,22 @@ public class PhoneScreen extends BaseScreen {
         if (app != null && !busy() && !hojita()) {
             return app.drag(x, y, dx, dy);
         }
+        ratonX = x;
+        ratonY = y;
+        if (llevo >= 0) {
+            return true;
+        }
+        if (apretada >= 0) {
+            double mx = Math.abs(x - apretoX), my = Math.abs(y - apretoY);
+            if (mx + my < 4) {
+                return true;
+            }
+            if (my >= mx || paginas() < 2) {
+                levantar(apretada);             // la jaló de una vez, sin esperar
+                return true;
+            }
+            apretada = -1;                      // hacia un lado: está cambiando de página
+        }
         if (app == null && !busy() && in(x, y, dx0, dy0, dx1, dy1)) {
             // deslizar a los lados: otra página de apps
             arrastre += dx;
@@ -1172,6 +1418,7 @@ public class PhoneScreen extends BaseScreen {
     @Override
     protected boolean onScroll(double x, double y, double d) {
         if (app == null && !busy() && !locked) {
+            apretada = -1;
             pasarPagina(d < 0 ? 1 : -1);
             return true;
         }
@@ -1197,6 +1444,10 @@ public class PhoneScreen extends BaseScreen {
             if (!Caminar.tecla(k -> esTecla(k, key, scan), true) && System.currentTimeMillis() - hojitaAt > 350) {
                 Apps.marcarVista(app.icon);
             }
+            return true;
+        }
+        if (key == 256 && llevo >= 0) {     // soltarla donde estaba
+            soltar(false);
             return true;
         }
         if (key == 256) { // escape

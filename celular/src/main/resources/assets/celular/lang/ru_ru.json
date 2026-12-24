@@ -1068,5 +1068,9 @@
   "celular.draft.theme.games": "Видеоигры",
   "celular.draft.theme.soccer": "Футбол",
   "celular.draft.theme.food": "Еда",
-  "celular.pocket.empty": "Место для телефона"
+  "celular.pocket.empty": "Место для телефона",
+  "celular.home.remove": "Удалить",
+  "celular.home.fixed": "Нельзя удалить",
+  "celular.home.removed": "Удалено: %s",
+  "celular.home.again": "Нажмите, чтобы скачать снова"
 }

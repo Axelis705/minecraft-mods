@@ -1153,5 +1153,9 @@
   "celular.draft.q.food.6": "Which one would you have for breakfast?",
   "celular.draft.q.food.7": "Which one is the sweetest?",
   "celular.draft.q.food.8": "Which one would you eat at the movies?",
-  "celular.draft.q.food.9": "Which one is the hardest to make?"
+  "celular.draft.q.food.9": "Which one is the hardest to make?",
+  "celular.home.remove": "Remove",
+  "celular.home.fixed": "Can't be removed",
+  "celular.home.removed": "%s removed",
+  "celular.home.again": "Tap here to get it again"
 }

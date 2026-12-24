@@ -1068,5 +1068,9 @@
   "celular.draft.theme.games": "ゲーム",
   "celular.draft.theme.soccer": "サッカー",
   "celular.draft.theme.food": "食べ物",
-  "celular.pocket.empty": "スマホ専用スロット"
+  "celular.pocket.empty": "スマホ専用スロット",
+  "celular.home.remove": "削除",
+  "celular.home.fixed": "削除できません",
+  "celular.home.removed": "%sを削除しました",
+  "celular.home.again": "タップでもう一度入手"
 }

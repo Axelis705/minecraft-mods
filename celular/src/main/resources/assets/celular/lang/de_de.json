@@ -1068,5 +1068,9 @@
   "celular.draft.theme.games": "Videospiele",
   "celular.draft.theme.soccer": "Fußball",
   "celular.draft.theme.food": "Essen",
-  "celular.pocket.empty": "Handy-Platz"
+  "celular.pocket.empty": "Handy-Platz",
+  "celular.home.remove": "Entfernen",
+  "celular.home.fixed": "Kann nicht entfernt werden",
+  "celular.home.removed": "%s entfernt",
+  "celular.home.again": "Tippe hier, um sie wieder zu laden"
 }
