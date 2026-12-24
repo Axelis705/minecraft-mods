@@ -1,0 +1,400 @@
+[12:51:14] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: letras_camino 0 8
+[12:51:14] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 48.500000, -59.000000, 58.500000
+[12:51:16] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_pared
+[12:51:16] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: letras_pared 5 8
+[12:51:16] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 97.500000, -60.000000, 60.500000
+[12:51:20] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_terreno_suelo
+[12:51:20] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: letras_terreno_suelo 8 1
+[12:51:21] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_terreno_suelo_abre
+[12:51:21] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: letras_terreno_suelo_abre 8 1
+[12:51:22] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_terreno_suelo_brota
+[12:51:23] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: letras_terreno_suelo_brota 8 1
+[12:51:23] [Server thread/INFO] [minecraft/MinecraftServer]: 1247 bloque(s) llenado(s) con éxito
+[12:51:25] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_terreno_lava_sale
+[12:51:25] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: letras_terreno_lava_sale 8 2
+[12:51:26] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_terreno_lava
+[12:51:26] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: letras_terreno_lava 8 2
+[12:51:27] [Server thread/INFO] [minecraft/MinecraftServer]: 1247 bloque(s) llenado(s) con éxito
+[12:51:28] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_terreno_agua_sale
+[12:51:29] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: letras_terreno_agua_sale 8 3
+[12:51:30] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_terreno_agua
+[12:51:30] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: letras_terreno_agua 8 3
+[12:51:30] [Server thread/INFO] [minecraft/MinecraftServer]: 1247 bloque(s) llenado(s) con éxito
+[12:51:30] [Server thread/INFO] [minecraft/MinecraftServer]: 1935 bloque(s) llenado(s) con éxito
+[12:51:32] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_terreno_piedra_rompe
+[12:51:33] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: letras_terreno_piedra_rompe 8 4
+[12:51:34] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_terreno_piedra
+[12:51:34] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: letras_terreno_piedra 8 4
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 85, -60, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 92, -55, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 99, -50, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 106, -58, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 113, -53, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 120, -48, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 87, -56, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 94, -51, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 101, -59, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 108, -54, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 115, -49, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 122, -57, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 89, -52, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 96, -60, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 103, -55, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 110, -50, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 117, -58, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 124, -53, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 91, -48, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 98, -56, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 105, -51, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 112, -59, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 119, -54, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 86, -49, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 93, -57, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 100, -52, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 107, -60, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 114, -55, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 121, -50, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 88, -58, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 95, -53, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 102, -48, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 109, -56, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 116, -51, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 123, -59, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 90, -54, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 97, -49, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 104, -57, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 111, -52, 71 cambiado
+[12:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Bloque en 118, -60, 71 cambiado
+[12:51:36] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_terreno_cueva_rompe
+[12:51:36] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: letras_terreno_cueva_rompe 8 5
+[12:51:37] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_terreno_cueva
+[12:51:38] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: letras_terreno_cueva 8 5
+[12:51:38] [Server thread/INFO] [minecraft/MinecraftServer]: 1975 bloque(s) llenado(s) con éxito
+[12:51:38] [Server thread/INFO] [minecraft/MinecraftServer]: 196 bloque(s) llenado(s) con éxito
+[12:51:38] [Server thread/INFO] [minecraft/MinecraftServer]: 9 bloque(s) llenado(s) con éxito
+[12:51:40] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_terreno_arbol_abre
+[12:51:40] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: letras_terreno_arbol_abre 8 6
+[12:51:41] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_terreno_arbol_sale
+[12:51:41] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: letras_terreno_arbol_sale 8 6
+[12:51:43] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_terreno_arbol
+[12:51:43] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: letras_terreno_arbol 8 6
+[12:51:43] [Server thread/INFO] [minecraft/MinecraftServer]: 202 bloque(s) llenado(s) con éxito
+[12:51:44] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 60.500000
+[12:51:45] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_cerro_brota
+[12:51:45] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -13.500000, -60.000000, 79.500000
+[12:51:47] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_arbol
+[12:51:47] [Server thread/INFO] [minecraft/MinecraftServer]: 81 bloque(s) llenado(s) con éxito
+[12:51:47] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, 184.000000, 60.500000
+[12:51:51] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_nubes_cielo
+[12:51:52] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, 184.000000, 60.500000
+[12:51:53] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_nubes_contigo
+[12:51:53] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 20.500000
+[12:51:55] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: letras_piso
+[12:51:56] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_piso_antes
+[12:51:56] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 4.500000, -60.000000, 11.500000
+[12:51:58] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_piso_despues
+[12:51:58] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 4.500000, -60.000000, -2.500000
+[12:51:59] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_se_queda_atras
+[12:51:59] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 60.500000
+[12:52:00] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_sin_neon
+[12:52:01] [Server thread/INFO] [minecraft/MinecraftServer]: 29 bloque(s) llenado(s) con éxito
+[12:52:01] [Server thread/INFO] [minecraft/MinecraftServer]: Hay demasiados bloques en el área especificada (el máximo es 32768, se especificaron 36905)
+[12:52:01] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 26.500000
+[12:52:05] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_corriendo_1
+[12:52:09] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_corriendo_2
+[12:52:13] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_corriendo_3
+[12:52:17] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_corriendo_4
+[12:52:21] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_corriendo_5
+[12:52:22] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: letras_corriendo fuera=52 de 172 velocidad=0.0
+[12:52:22] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 60.500000
+[12:52:24] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_letras_yo_afuera
+[12:52:27] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_yo_escribiendo
+[12:52:28] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_yo_escribiendo_atras
+[12:52:30] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_yo_guardado
+[12:52:30] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 18000
+[12:52:30] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 60.500000
+[12:52:33] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_linterna_suelo
+[12:52:34] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: linterna_cadena 4 caras=123
+[12:52:34] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 60.500000
+[12:52:35] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_linterna_lejos
+[12:52:36] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 48.500000, -59.000000, 58.500000
+[12:52:37] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_linterna_pared
+[12:52:37] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 60.500000
+[12:52:39] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_linterna_afuera
+[12:52:41] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_linterna_de_frente
+[12:52:43] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: linterna_apagada 0
+[12:52:43] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[12:52:43] [Server thread/INFO] [minecraft/MinecraftServer]: Espacio en Dev reemplazado con [Celular]
+[12:52:43] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 6.500000
+[12:52:45] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 1_bloqueo
+[12:52:47] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 1_inicio
+[12:52:50] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 1_inicio_cancion
+[12:52:52] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_insta
+[12:52:54] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_gallery
+[12:52:56] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_phone
+[12:52:58] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_patreon
+[12:53:01] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_settings
+[12:53:03] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_music
+[12:53:03] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[12:53:03] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[12:53:05] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_weather
+[12:53:07] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_compass
+[12:53:09] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_calc
+[12:53:11] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_flash
+[12:53:13] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_messages
+[12:53:16] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_notes
+[12:53:19] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_map
+[12:53:22] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_wallet
+[12:53:24] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_activity
+[12:53:26] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_shop
+[12:53:28] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_pet
+[12:53:30] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_boom
+[12:53:32] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_sleep
+[12:53:35] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_mobdex
+[12:53:37] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_xcraft
+[12:53:39] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_cases
+[12:53:44] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_insta
+[12:53:46] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto c_notas
+[12:53:49] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_camera
+[12:53:52] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_camera_zoom
+[12:53:52] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: camara_zoom 2.0
+[12:53:55] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 2_app_camera_selfie
+[12:54:02] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_inicio
+[12:54:02] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: tiendas_lista 5
+[12:54:03] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_inicio_abajo
+[12:54:05] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_categoria
+[12:54:07] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_buscar
+[12:54:10] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_tienda
+[12:54:10] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: tienda_abierta
+[12:54:11] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_tienda_productos
+[12:54:13] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_tienda_info
+[12:54:15] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_tienda_fotos
+[12:54:17] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_tienda_resenas
+[12:54:18] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_tienda_arriba_resenas
+[12:54:20] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_resena
+[12:54:22] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_otra_tienda
+[12:54:25] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_crear
+[12:54:28] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: tienda_mia_guardada
+[12:54:30] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 4.500000, -60.000000, -3.000000
+[12:54:39] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: tienda_fotos_y_lugar
+[12:54:42] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_editar
+[12:54:43] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_editar_abajo
+[12:54:45] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_editar_productos
+[12:54:46] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_producto
+[12:54:48] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_elegir_objeto
+[12:54:51] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_mia
+[12:54:54] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_shop_inicio_con_la_mia
+[12:54:58] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_pet_adoptar
+[12:55:01] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: mascota_adoptada
+[12:55:02] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_pet_huevo
+[12:55:05] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_pet_bebe
+[12:55:06] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_pet_jugando
+[12:55:08] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_pet_refri
+[12:55:11] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_pet_comiendo
+[12:55:14] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_pet_nino
+[12:55:17] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: mascota_compras
+[12:55:19] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_pet_vestido
+[12:55:21] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_pet_tienda_comida
+[12:55:22] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_pet_tienda_ropa
+[12:55:24] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_pet_tienda_cuartos
+[12:55:25] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_pet_misiones
+[12:55:27] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_pet_equipo
+[12:55:31] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_pet_adulto
+[12:55:33] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_pet_durmiendo
+[12:55:36] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 7_boom_app
+[12:55:39] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: boom_mesa_con_bots
+[12:55:40] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 7_boom_sala
+[12:55:43] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: boom_reparto
+[12:55:43] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 7_boom_partida
+[12:55:45] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 7_boom_mi_turno_1
+[12:55:47] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 7_boom_mi_turno_2
+[12:57:33] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST boom terminado=true
+[12:57:34] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 7_boom_final
+[12:57:40] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 8_mobdex_camara
+[12:57:41] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: mobdex_apunta_al_cerdo
+[12:57:43] [Server thread/INFO] [co.ce.Celular/]: AUTOTEST cerca: entity.minecraft.pig id=170 dist=3.9999998 vista=true
+[12:57:43] [Server thread/INFO] [co.ce.Celular/]: AUTOTEST mobdex: foto=true datos={"caught":{"minecraft:pig":1798117061089},"gifts":[],"total":79}
+[12:57:44] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: mobdex_foto_registra
+[12:57:48] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 8_mobdex_lista
+[12:57:49] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 8_mobdex_ficha
+[12:57:51] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 8_mobdex_falta
+[12:57:51] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 3 advancements
+[12:57:54] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: mobdex_regalo {"caught":{"minecraft:pig":1798117061089,"minecraft:allay":1798117064467,"minecraft:bat":1798117064467,"minecraft:bee":1798117064468,"minecraft:camel":1798117064468,"minecraft:cat":1798117064468,"minecraft:chicken":1798117064468,"minecraft:cod":1798117064468,"minecraft:creeper":1798117064468,"minecraft:dolphin":1798117064468,"minecraft:drowned":1798117064468,"minecraft:elder_guardian":1798117064468},"gifts":[1],"total":79}
+[12:57:54] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 8_mobdex_regalo
+[12:57:59] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 9_xcraft_muro
+[12:57:59] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: xcraft_muro
+[12:58:01] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 9_xcraft_hilo
+[12:58:03] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[12:58:03] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[12:58:04] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 9_xcraft_perfil
+[12:58:06] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 9_xcraft_noticias
+[12:58:07] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 9_xcraft_escribir
+[12:58:11] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 9_xcraft_mi_post
+[12:58:11] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: xcraft_postear
+[12:58:14] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 3_mano_bloqueo
+[12:58:16] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 3_mano_inicio
+[12:58:18] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 3_mano_musica
+[12:58:20] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, -1.700000
+[12:58:21] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 4_pose_texto_frente
+[12:58:22] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 2.700000, -60.000000, 0.500000
+[12:58:23] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 4_pose_texto_derecha
+[12:58:23] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 2.060000, -60.000000, -1.060000
+[12:58:24] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 4_pose_texto_34
+[12:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -1.700000, -60.000000, 0.500000
+[12:58:26] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 4_pose_texto_izquierda
+[12:58:26] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, -1.700000
+[12:58:27] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 4_pose_oreja_frente
+[12:58:28] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 2.700000, -60.000000, 0.500000
+[12:58:29] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 4_pose_oreja_derecha
+[12:58:29] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 2.060000, -60.000000, -1.060000
+[12:58:31] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 4_pose_oreja_34
+[12:58:31] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a -1.700000, -60.000000, 0.500000
+[12:58:32] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 4_pose_oreja_izquierda
+[12:58:32] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 2.060000, -60.000000, -1.060000
+[12:58:34] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 4_pose_oreja_mira_abajo
+[12:58:34] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 2.060000, -60.000000, -1.060000
+[12:58:35] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 4_pose_oreja_gira_cabeza
+[12:58:36] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, -1.700000
+[12:58:37] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 4_pose_foto_frente
+[12:58:37] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 2.700000, -60.000000, 0.500000
+[12:58:38] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 4_pose_foto_derecha
+[12:58:39] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 2.060000, -60.000000, -1.060000
+[12:58:40] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 4_pose_foto_34
+[12:58:40] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, -1.700000
+[12:58:42] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 4_pose_linterna_frente
+[12:58:42] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 2.700000, -60.000000, 0.500000
+[12:58:43] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 4_pose_linterna_derecha
+[12:58:43] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 2.060000, -60.000000, -1.060000
+[12:58:45] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 4_pose_linterna_34
+[12:58:45] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, -1.700000
+[12:58:46] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 4_pose_audifonos_frente
+[12:58:47] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 2.700000, -60.000000, 0.500000
+[12:58:48] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 4_pose_audifonos_derecha
+[12:58:48] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 2.060000, -60.000000, -1.060000
+[12:58:49] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 4_pose_audifonos_34
+[12:58:50] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 6.500000
+[12:58:52] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: la letra de tono.mp3 se lee del .lrc de al lado (lista)
+[12:58:52] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: las letras flotan y el subtítulo va en la línea correcta (8, Letras que flotan a tu alrededor)
+[12:58:52] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: lo que está delante de la cámara cae en el centro de la pantalla (213.0,120.0 / 213.0,120.0)
+[12:58:52] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 9_letras_primera_persona
+[12:58:54] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 9_letras_tercera_persona
+[12:58:56] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 9_letras_de_frente
+[12:58:56] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 3.300000, -60.000000, -2.300000
+[12:58:57] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: letras alrededor del otro jugador (8)
+[12:58:58] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 9_letras_de_otro
+[12:58:59] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 9_pc_cancion_del_otro
+[12:59:02] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 9_musica_letra
+[12:59:02] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: se abre la letra completa
+[12:59:03] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 9_musica_buscar_letra
+[12:59:04] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: la caja de búsqueda trae el nombre de la canción (Celular Tono)
+[12:59:04] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: la canción de la PC tiene pedido de letra
+[12:59:07] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 9_pc_pestana
+[12:59:08] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 9_pc_letra
+[12:59:08] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: la canción de la PC avanza sola (16.525 s)
+[12:59:09] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: llegan las estadísticas del servidor a la app de Actividad
+[12:59:13] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 9_actividad_hoy
+[12:59:14] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 9_actividad_semana
+[12:59:16] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 9_actividad_logros
+[12:59:17] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 7.500000, -60.000000, -3.600000
+[12:59:19] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_bocinas
+[12:59:19] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 6.500000, -60.000000, -4.400000
+[12:59:21] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 5_bocina_cerca
+[12:59:21] [Server thread/INFO] [minecraft/MinecraftServer]: 72 bloque(s) llenado(s) con éxito
+[12:59:21] [Server thread/INFO] [minecraft/MinecraftServer]: 9 bloque(s) llenado(s) con éxito
+[12:59:22] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 18000
+[12:59:22] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 5.000000, -60.000000, 3.000000
+[12:59:25] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_noche_linterna_otro
+[12:59:25] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: haz_otro 1 46
+[12:59:26] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 7.000000, -60.000000, -3.000000
+[12:59:28] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_noche_linterna_lado
+[12:59:28] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 1.100000, -60.000000, -5.000000
+[12:59:30] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_noche_encandila
+[12:59:31] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a lluvioso
+[12:59:31] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 5.000000, -60.000000, 3.000000
+[12:59:34] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_noche_lluvia
+[12:59:35] [Server thread/INFO] [minecraft/MinecraftServer]: Cambiando el tiempo a soleado
+[12:59:35] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 8.500000
+[12:59:38] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_noche_mi_linterna
+[12:59:38] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST ok: haz_mio 1 43
+[12:59:38] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 0.500000, -60.000000, 1.500000
+[12:59:41] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_noche_mi_linterna_pared
+[12:59:42] [Server thread/INFO] [minecraft/MinecraftServer]: Dev teletransportado a 2.500000, -60.000000, 3.500000
+[12:59:45] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 6_noche_mi_linterna_3p
+[12:59:45] [Server thread/INFO] [minecraft/MinecraftServer]: Tiempo ajustado a 6000
+[12:59:45] [Server thread/INFO] [minecraft/MinecraftServer]: 72 bloque(s) llenado(s) con éxito
+[12:59:45] [Server thread/INFO] [minecraft/MinecraftServer]: 9 bloque(s) llenado(s) con éxito
+[12:59:49] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 7_g360_inicio
+[12:59:52] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 7_g360_musica
+[12:59:54] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 7_g360_mensajes
+[13:00:00] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 8_g270_inicio
+[13:00:03] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 8_g270_musica
+[13:00:05] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST foto 8_g270_ajustes
+[13:00:05] [Render thread/INFO] [co.ce.Celular/]: AUTOTEST AUTOTEST_FIN fotos=270 fallos=0
+[13:00:09] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[13:00:09] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Desconectado/a
+[13:00:09] [Server thread/INFO] [minecraft/MinecraftServer]: Dev se desconectó
+[13:00:09] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[13:00:09] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[13:00:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[13:00:09] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[13:00:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[13:00:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[13:00:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[13:00:10] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[13:00:10] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[13:00:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[13:00:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:00:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:00:10] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: Reverting to FROZEN data state.
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:fluid Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:enchantment Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block_entity_type Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:particle_type Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:menu Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:painting_variant Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_type Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_serializer Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:attribute Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:stat_type Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:command_argument_type Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:villager_profession Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:point_of_interest_type Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:memory_module_type Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sensor_type Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:schedule Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:activity Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/carver Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/feature Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:chunk_status Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/block_state_provider_type Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/foliage_placer_type Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/tree_decorator_type Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/biome Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:entity_data_serializers Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:global_loot_modifier_serializers Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:biome_modifier_serializers Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:fluid_type Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:structure_modifier_serializers Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:holder_set_type Sync: ACTIVE -> FROZEN
+[13:00:10] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:display_contexts Sync: ACTIVE -> FROZEN
+[13:00:11] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Applying holder lookups
+[13:00:11] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Holder lookups applied
+[13:00:11] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: FROZEN state restored.
+[13:00:11] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Unloading configs type SERVER
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1798116151369.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 17m 43s
+10 actionable tasks: 3 executed, 7 up-to-date
