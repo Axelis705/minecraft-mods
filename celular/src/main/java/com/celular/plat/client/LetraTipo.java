@@ -106,9 +106,25 @@ final class LetraTipo extends RenderType {
         });
     }
 
-    /** Todo lo que se dibuje queda a la distancia más corta posible: gana siempre, y lo que venga después queda detrás. */
-    private static final LayeringStateShard AL_FRENTE = new LayeringStateShard("celular_al_frente", () -> GL11.glDepthRange(0.0, 0.0),
-            () -> GL11.glDepthRange(0.0, 1.0));
+    private static boolean conShaders;
+    /**
+     * Todo lo que se dibuje queda a la distancia más corta posible: gana siempre, y lo que venga después queda detrás. Con shaders eso no
+     * se puede (creerían que las letras son la mano, pegadas a la cara): se dibujan sin preguntar qué hay delante, pero a su distancia real.
+     */
+    private static final LayeringStateShard AL_FRENTE = new LayeringStateShard("celular_al_frente", () -> {
+        conShaders = Shaders.enUso();
+        if (conShaders) {
+            com.mojang.blaze3d.systems.RenderSystem.depthFunc(GL11.GL_ALWAYS);
+        } else {
+            GL11.glDepthRange(0.0, 0.0);
+        }
+    }, () -> {
+        if (conShaders) {
+            com.mojang.blaze3d.systems.RenderSystem.depthFunc(GL11.GL_LEQUAL);
+        } else {
+            GL11.glDepthRange(0.0, 1.0);
+        }
+    });
 
     static RenderType get(ResourceLocation tex, boolean arriba) {
         return (arriba ? ENCIMA : NORMAL).computeIfAbsent(tex, t -> create(arriba ? "celular_letra_encima" : "celular_letra", DefaultVertexFormat.NEW_ENTITY,

@@ -51,6 +51,8 @@ public final class AutoTest {
 
     private static final List<Step> STEPS = new ArrayList<>();
     private static int idx;
+    /** Con shaders y sin tarjeta de video cada cuadro tarda segundos: las esperas se alargan. */
+    private static final int LENTO = Integer.getInteger("celular.autotest.lento", 1);
     private static long next;
     private static long joinedAt;
     static int shots, fails;
@@ -99,7 +101,7 @@ public final class AutoTest {
     }
 
     private static void add(String name, long wait, Runnable r) {
-        STEPS.add(new Step(name, wait, r));
+        STEPS.add(new Step(name, wait >= 100 ? wait * LENTO : wait, r));
     }
 
     static void cmd(String c) {
@@ -902,30 +904,43 @@ public final class AutoTest {
         // el terreno: suelo, lava, agua, piedra pareja (talladas) y piedra dispareja
         add("terreno", 2500, () -> cmd("tp @a 97.5 -60 60.5 0 2"));
         terreno("suelo", LetrasMundo.SUELO, 3.9);
+        terreno("suelo_abre", LetrasMundo.SUELO, 2.17);
         terreno("suelo_brota", LetrasMundo.SUELO, 2.42);
         add("lava", 900, () -> cmd("fill 84 -61 70 126 -61 98 minecraft:lava"));
+        terreno("lava_sale", LetrasMundo.LAVA, 2.6);
         terreno("lava", LetrasMundo.LAVA, 3.9);
         add("agua", 900, () -> cmd("fill 84 -61 70 126 -61 98 minecraft:water"));
+        terreno("agua_sale", LetrasMundo.AGUA, 2.6);
         terreno("agua", LetrasMundo.AGUA, 3.9);
         add("piedra", 900, () -> {
             cmd("fill 84 -61 70 126 -61 98 minecraft:grass_block");
             cmd("fill 84 -60 72 126 -46 74 minecraft:stone");
         });
+        terreno("piedra_rompe", LetrasMundo.TALLADA, 2.36);
         terreno("piedra", LetrasMundo.TALLADA, 3.9);
         add("cueva", 900, () -> {
             for (int i = 0; i < 40; i++) {
                 cmd("setblock " + (85 + i * 7 % 40) + " " + (-60 + i * 5 % 13) + " 71 minecraft:deepslate");
             }
         });
+        terreno("cueva_rompe", LetrasMundo.PINTADA, 2.45);
         terreno("cueva", LetrasMundo.PINTADA, 3.9);
-        add("quitar piedra", 700, () -> cmd("fill 84 -60 70 126 -46 74 minecraft:air"));
+        add("quitar piedra", 900, () -> {
+            cmd("fill 84 -60 70 126 -46 74 minecraft:air");
+            cmd("fill 94 -54 69 100 -51 75 minecraft:oak_leaves[persistent=true]");
+            cmd("fill 97 -60 72 97 -52 72 minecraft:oak_log");
+        });
+        terreno("arbol_abre", LetrasMundo.MADERA, 2.2);
+        terreno("arbol_sale", LetrasMundo.MADERA, 2.5);
+        terreno("arbol", LetrasMundo.MADERA, 3.9);
+        add("quitar arbol", 700, () -> cmd("fill 90 -60 66 104 -46 78 minecraft:air"));
         add("cayendo", 700, () -> {
             cmd("tp @a 0.5 -60 60.5 0 -4");
             LetrasMundo.reset();
             LetrasMundo.forzar = 3;
             LetrasHud.debugSeg = 1;
         });
-        photo("c_letras_cayendo", 700, () -> LetrasHud.debugSeg = 3.75);
+        photo("c_letras_cerro_brota", 700, () -> LetrasHud.debugSeg = 2.4);
         // pegado a un árbol: no las tapa
         photo("c_letras_arbol", 1500, () -> {
             cmd("tp @a -13.5 -60 79.5 0 -12");
@@ -1170,6 +1185,11 @@ public final class AutoTest {
             ui(false);
         });
 
+        if ("letras".equals(System.getProperty("celular.autotest.solo"))) {
+            enElMundo(mc);
+            fin();
+            return;
+        }
         // ---- el diseño: fundas, cámara con filtros, claro y oscuro (con -Dcelular.autotest.solo=true, esto y una foto de cada app)
         diseno(mc);
         novedades(mc);

@@ -28,20 +28,23 @@ public class HazRenderer extends MundoRenderer<HazEntity, Haz.Foto> {
 
     @Override
     protected void draw(Haz.Foto f, PoseStack ps, Draw d) {
+        if (com.celular.plat.client.Shaders.sombra()) {
+            return;                          // la luz y las letras no hacen sombra
+        }
         // un pincel por textura, y cada uno se termina antes de pedir el siguiente
         capa(d, SPOT, f.spot, ps);
         capa(d, HAZ, f.cono, ps);
         capa(d, MOTA, f.motas, ps);
         capa(d, HALO, f.halo, ps);
         for (LetrasMundo.Lote l : f.letras) {
-            VB vb = d.texto(l.tex, l.encima);
+            VB vb = l.tipo == 1 ? d.pieza(l.tex) : d.texto(l.tex, l.encima);
             PoseStack.Pose p = ps.last();
             for (int i = 0; i < l.n; i++) {
                 for (int k = 0; k < 4; k++) {
                     int c = l.c[i * 4 + k];
                     int o = i * 20 + k * 5;
                     vb.v(p, l.v[o], l.v[o + 1], l.v[o + 2], c >> 16 & 255, c >> 8 & 255, c & 255, c >>> 24, l.v[o + 3], l.v[o + 4], OverlayTexture.NO_OVERLAY,
-                            0xF000F0, 0, 1, 0);
+                            l.tipo == 1 ? l.luz : 0xF000F0, l.nor[i * 3], l.nor[i * 3 + 1], l.nor[i * 3 + 2]);
                 }
             }
         }

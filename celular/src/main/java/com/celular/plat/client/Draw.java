@@ -53,6 +53,11 @@ public final class Draw {
     //$$ public VB texto(ResourceLocation tex, boolean encima) {
     //$$     return rec(LetraTipo.get(tex, encima));
     //$$ }
+    //$$
+    //$$ /** Pedazos sólidos con la imagen de un bloque y la luz del mundo, de los dos lados. */
+    //$$ public VB pieza(ResourceLocation tex) {
+    //$$     return rec(net.minecraft.client.renderer.rendertype.RenderTypes.entityCutout(tex));
+    //$$ }
     //#else
     private final MultiBufferSource buf;
 
@@ -79,6 +84,11 @@ public final class Draw {
     /** Las letras de las canciones ({@link LetraTipo}); {@code encima}: nada del mundo las tapa. */
     public VB texto(ResourceLocation tex, boolean encima) {
         return new VB(buf.getBuffer(LetraTipo.get(tex, encima)));
+    }
+
+    /** Pedazos sólidos con la imagen de un bloque y la luz del mundo, de los dos lados. */
+    public VB pieza(ResourceLocation tex) {
+        return new VB(buf.getBuffer(RenderType.entityCutoutNoCull(tex)));
     }
     //#endif
 
