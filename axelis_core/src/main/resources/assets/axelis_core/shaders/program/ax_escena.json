@@ -149,6 +149,14 @@
    "values": [
     128.0
    ]
+  },
+  {
+   "name": "DeDia",
+   "type": "float",
+   "count": 1,
+   "values": [
+    0.0
+   ]
   }
  ]
 }

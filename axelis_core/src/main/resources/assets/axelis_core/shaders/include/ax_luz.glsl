@@ -53,7 +53,7 @@ vec3 iluminar(vec3 rel, vec3 n, vec2 luz, float blando, out float sol) {
     vec3 bloque = texture(Sampler2, vec2(luz.x, 0.5 / 16.0)).rgb;
     vec3 cielo = max(total - bloque, vec3(0.0));
     float cara = max(dot(n, SolDir), 0.0);
-    cara = mix(cara, 0.75, blando);
+    cara = mix(pow(cara, 0.7), 0.75, blando);
     sol = SombraFuerza <= 0.0 || cara <= 0.0 ? 0.0 : solVisible(rel, n, luz.y) * SombraFuerza;
     vec3 delCielo = cielo * (AmbColor + SolColor * cara * sol);
     // cerca de una antorcha la luz es cálida; lejos se queda como está

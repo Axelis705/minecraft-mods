@@ -52,16 +52,22 @@ public final class Sombreado {
     //#if MC < 1.21.2
     /** Los del Core y a cuál de Minecraft reemplaza cada uno. */
     private static final String[][] CAMBIOS = {{"ax_solido", "rendertype_solid"}, {"ax_recorte_mip", "rendertype_cutout_mipped"},
-            {"ax_recorte", "rendertype_cutout"}, {"ax_agua", "rendertype_translucent"}};
+            {"ax_recorte", "rendertype_cutout"}, {"ax_agua", "rendertype_translucent"},
+            // las criaturas y lo que se dibuja como ellas (cofres, objetos, armaduras)
+            {"ax_cosa_solida", "rendertype_entity_solid"}, {"ax_cosa_recorte", "rendertype_entity_cutout"},
+            {"ax_cosa_recorte", "rendertype_entity_cutout_no_cull"}, {"ax_cosa_recorte", "rendertype_entity_cutout_no_cull_z_offset"},
+            {"ax_cosa_recorte", "rendertype_entity_smooth_cutout"}, {"ax_cosa_recorte", "rendertype_entity_translucent"},
+            {"ax_cosa_recorte", "rendertype_entity_translucent_cull"}, {"ax_cosa_recorte", "rendertype_item_entity_translucent_cull"},
+            {"ax_cosa_armadura", "rendertype_armor_cutout_no_cull"}};
     private static final Map<String, ShaderInstance> NUESTROS = new HashMap<>();
     /** De Minecraft: cada shader y la puerta para cambiarlo. */
     private static final Map<String, Pair<ShaderInstance, Consumer<ShaderInstance>>> SUYOS = new HashMap<>();
     private static ShaderInstance sombra;
     private static boolean puestos;
     /** Embeddium/Rubidium dibujan el terreno con sus propios shaders: aquí solo quedan los efectos de pantalla. */
-    private static final boolean TERRENO_AJENO = hayMod("embeddium") || hayMod("rubidium");
+    static final boolean TERRENO_AJENO = hayMod("embeddium") || hayMod("rubidium");
 
-    private static final Matrix4f vista = new Matrix4f(), proyeccion = new Matrix4f(), inversa = new Matrix4f();
+    private static final Matrix4f vista = new Matrix4f(), proyeccion = new Matrix4f(), inversa = new Matrix4f(), vistaInversa = new Matrix4f();
     private static final Matrix4f mapaMat = new Matrix4f();
     private static Vec3 mapaDesde = Vec3.ZERO;
     private static final Vector3f sol = new Vector3f(0, 1, 0);
@@ -92,6 +98,7 @@ public final class Sombreado {
         sombra = null;
         puestos = false;
         ShadersCore.rotos = false;
+        sinCriaturas = false;
         soltarTodo();
         Mascara.olvidar();
         List<ShaderInstance> hechos = new ArrayList<>();
@@ -106,9 +113,15 @@ public final class Sombreado {
             if (lista == null) {
                 throw new IllegalStateException("no se encontró la lista de shaders");
             }
+            List<String> nombres = new ArrayList<>();
             for (String[] c : CAMBIOS) {
-                hechos.add(new ShaderInstance(e.getResourceProvider(), Ids.core(c[0]), DefaultVertexFormat.BLOCK));
+                if (!nombres.contains(c[0])) {
+                    nombres.add(c[0]);
+                    hechos.add(new ShaderInstance(e.getResourceProvider(), Ids.core(c[0]),
+                            c[0].startsWith("ax_cosa") ? DefaultVertexFormat.NEW_ENTITY : DefaultVertexFormat.BLOCK));
+                }
             }
+            nombres.add("ax_sombra");
             hechos.add(new ShaderInstance(e.getResourceProvider(), Ids.core("ax_sombra"), DefaultVertexFormat.BLOCK));
             for (Pair<ShaderInstance, Consumer<ShaderInstance>> p : lista) {
                 for (String[] c : CAMBIOS) {
@@ -118,7 +131,7 @@ public final class Sombreado {
                 }
             }
             for (int i = 0; i < hechos.size(); i++) {
-                String n = i < CAMBIOS.length ? CAMBIOS[i][0] : "ax_sombra";
+                String n = nombres.get(i);
                 e.registerShader(hechos.get(i), s -> {
                     if (n.equals("ax_sombra")) {
                         sombra = s;
@@ -127,7 +140,7 @@ public final class Sombreado {
                     }
                 });
             }
-            AxelisCore.LOGGER.info("Shaders del Core: listos ({} de terreno, {} de Minecraft que se pueden cambiar{})", hechos.size(), SUYOS.size(),
+            AxelisCore.LOGGER.info("Shaders del Core: listos ({} propios, {} de Minecraft que se pueden cambiar{})", hechos.size(), SUYOS.size(),
                     TERRENO_AJENO ? "; el terreno lo dibuja otro mod: solo efectos de pantalla" : "");
         } catch (Throwable ex) {
             for (ShaderInstance s : hechos) {
@@ -223,6 +236,7 @@ public final class Sombreado {
         //#endif
         proyeccion.set(e.getProjectionMatrix());
         inversa.set(proyeccion).mul(vista).invert();
+        vistaInversa.set(vista).invert();
         Vec3 cam = e.getCamera().getPosition();
         luzDeAhora(w, cam, parcial);
         conMapa = false;
@@ -230,7 +244,7 @@ public final class Sombreado {
             vuelta++;
             int cada = ShadersCore.calidad() == 2 ? 1 : ShadersCore.calidad() == 1 ? 2 : 3;
             if (mapa == null || vuelta % cada == 0 || mapaDesde.distanceToSqr(cam) > 4) {
-                dibujarMapa(mc.levelRenderer, cam);
+                dibujarMapa(mc.levelRenderer, cam, parcial);
             }
             conMapa = mapa != null;
         }
@@ -275,7 +289,8 @@ public final class Sombreado {
             colorSol[i] = s;
             // sin sol (lluvia, o a la hora en que cambia) el cielo alumbra solo, como en el juego normal
             float pleno = es.cielo[i] / Math.max(es.cielo[0], Math.max(es.cielo[1], es.cielo[2])) * 0.94F;
-            float sombra = dia ? es.cielo[i] : 0.72F + (i == 2 ? 0.10F : 0);
+            // con el sol bajo hay menos diferencia entre la luz y la sombra
+            float sombra = dia ? es.cielo[i] * (1 + 0.30F * bajo) : 0.72F + (i == 2 ? 0.10F : 0);
             colorCielo[i] = conSol ? pleno + (sombra - pleno) * fuerzaSol : 1;
             brilloSol[i] = (dia ? Math.min(1.2F, s * 1.25F) : luna * 0.25F) * fuerzaSol;
         }
@@ -291,7 +306,7 @@ public final class Sombreado {
     }
 
     /** El mundo cercano visto desde el sol. */
-    private static void dibujarMapa(LevelRenderer lr, Vec3 cam) throws ReflectiveOperationException {
+    private static void dibujarMapa(LevelRenderer lr, Vec3 cam, float parcial) throws ReflectiveOperationException {
         if (campoVista == null) {
             for (Field f : LevelRenderer.class.getDeclaredFields()) {
                 if (f.getType() == ViewArea.class) {
@@ -338,6 +353,7 @@ public final class Sombreado {
         RenderType[] capas = {RenderType.solid(), RenderType.cutoutMipped(), RenderType.cutout()};
         int n = 0;
         Vector4f p = new Vector4f();
+        List<net.minecraft.world.level.block.entity.BlockEntity> cerca = new ArrayList<>();
         //#if MC >= 1.20.2
         //$$ for (net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection c : va.sections) {
         //$$     net.minecraft.client.renderer.chunk.SectionRenderDispatcher.CompiledSection hecho = c.getCompiled();
@@ -345,10 +361,13 @@ public final class Sombreado {
         for (net.minecraft.client.renderer.chunk.ChunkRenderDispatcher.RenderChunk c : va.chunks) {
             net.minecraft.client.renderer.chunk.ChunkRenderDispatcher.CompiledChunk hecho = c.getCompiledChunk();
         //#endif
-            if (hecho.hasNoRenderableLayers()) {
+            if (hecho.hasNoRenderableLayers() && hecho.getRenderableBlockEntities().isEmpty()) {
                 continue;
             }
             BlockPos o = c.getOrigin();
+            if (o.distToCenterSqr(cam.x - 8, cam.y - 8, cam.z - 8) < 40 * 40) {
+                cerca.addAll(hecho.getRenderableBlockEntities());
+            }
             float x = (float) (o.getX() - cam.x), y = (float) (o.getY() - cam.y), z = (float) (o.getZ() - cam.z);
             mapaMat.transform(p.set(x + 8, y + 8, z + 8, 1));
             float borde = 1 + 14F / radio;
@@ -375,9 +394,177 @@ public final class Sombreado {
         sombra.CHUNK_OFFSET.set(0F, 0F, 0F);
         sombra.clear();
         VertexBuffer.unbind();
+        if (calidad > 0 && !sinCriaturas) {
+            sombrasDeCriaturas(lr, cam, parcial, mirada, caja, cerca);
+        }
         RenderSystem.polygonOffset(0, 0);
         RenderSystem.disablePolygonOffset();
         RenderSystem.enableCull();
+    }
+
+    /** Se están dibujando las criaturas en el mapa de sombras (no en la pantalla). */
+    public static boolean enSombra;
+    private static boolean sinCriaturas;
+    private static final Map<RenderType, Boolean> CON_SOMBRA = new java.util.IdentityHashMap<>();
+    /** Para lo que no hace sombra (nombres, brillos, fuego): lo que escriban ahí se pierde. */
+    private static final com.mojang.blaze3d.vertex.VertexConsumer NADA = new Nada();
+
+    /** Las criaturas, el jugador, los cofres... cercanos también tapan el sol. */
+    private static void sombrasDeCriaturas(LevelRenderer lr, Vec3 cam, float parcial, Matrix4f mirada, Matrix4f caja,
+            List<net.minecraft.world.level.block.entity.BlockEntity> bloques) {
+        Minecraft mc = Minecraft.getInstance();
+        var dibujante = mc.getEntityRenderDispatcher();
+        //#if MC >= 1.21
+        //$$ var lote = net.minecraft.client.renderer.MultiBufferSource.immediate(new com.mojang.blaze3d.vertex.ByteBufferBuilder(1 << 18));
+        //#else
+        if (lienzoCriaturas == null) {
+            lienzoCriaturas = new com.mojang.blaze3d.vertex.BufferBuilder(1 << 18);
+        }
+        var lote = net.minecraft.client.renderer.MultiBufferSource.immediate(lienzoCriaturas);
+        //#endif
+        net.minecraft.client.renderer.MultiBufferSource solo = t -> CON_SOMBRA.computeIfAbsent(t, Sombreado::haceSombra) ? lote.getBuffer(t) : NADA;
+        enSombra = true;
+        poner();
+        for (ShaderInstance s : NUESTROS.values()) {
+            s.safeGetUniform("EnSombra").set(1F);
+        }
+        var pila = RenderSystem.getModelViewStack();
+        //#if MC >= 1.20.5
+        //$$ pila.pushMatrix();
+        //$$ pila.set(mirada);
+        //#else
+        pila.pushPose();
+        pila.setIdentity();
+        pila.mulPoseMatrix(mirada);
+        //#endif
+        RenderSystem.applyModelViewMatrix();
+        RenderSystem.backupProjectionMatrix();
+        RenderSystem.setProjectionMatrix(caja, com.mojang.blaze3d.vertex.VertexSorting.ORTHOGRAPHIC_Z);
+        dibujante.setRenderShadow(false);
+        try {
+            var pose = new com.mojang.blaze3d.vertex.PoseStack();
+            dibujante.prepare(mc.level, mc.gameRenderer.getMainCamera(), mc.crosshairPickEntity);
+            for (net.minecraft.world.entity.Entity e : mc.level.entitiesForRendering()) {
+                double x = net.minecraft.util.Mth.lerp(parcial, e.xOld, e.getX()) - cam.x, y = net.minecraft.util.Mth.lerp(parcial, e.yOld, e.getY()) - cam.y,
+                        z = net.minecraft.util.Mth.lerp(parcial, e.zOld, e.getZ()) - cam.z;
+                if (x * x + y * y + z * z > 40 * 40 || e.isInvisible() || e.isSpectator()) {
+                    continue;
+                }
+                float giro = net.minecraft.util.Mth.lerp(parcial, e.yRotO, e.getYRot());
+                dibujante.render(e, x, y, z, giro, parcial, pose, solo, 15728880);
+            }
+            for (var b : bloques) {
+                BlockPos p = b.getBlockPos();
+                pose.pushPose();
+                pose.translate(p.getX() - cam.x, p.getY() - cam.y, p.getZ() - cam.z);
+                mc.getBlockEntityRenderDispatcher().render(b, parcial, pose, solo);
+                pose.popPose();
+            }
+            lote.endBatch();
+        } catch (Throwable ex) {
+            sinCriaturas = true;            // alguna criatura de otro mod no se deja dibujar dos veces: siguen las sombras del terreno
+            AxelisCore.LOGGER.warn("Shaders del Core: las criaturas ya no hacen sombra ({})", ex.toString());
+        } finally {
+            enSombra = false;
+            dibujante.setRenderShadow(true);
+            RenderSystem.restoreProjectionMatrix();
+            //#if MC >= 1.20.5
+            //$$ pila.popMatrix();
+            //#else
+            pila.popPose();
+            //#endif
+            RenderSystem.applyModelViewMatrix();
+            for (ShaderInstance s : NUESTROS.values()) {
+                s.safeGetUniform("EnSombra").set(0F);
+            }
+        }
+    }
+
+    //#if MC < 1.21
+    private static com.mojang.blaze3d.vertex.BufferBuilder lienzoCriaturas;
+    //#endif
+
+    private static boolean haceSombra(RenderType t) {
+        String n = t.toString();
+        return n.startsWith("RenderType[entity_solid:") || n.startsWith("RenderType[entity_cutout") || n.startsWith("RenderType[armor_cutout")
+                || n.startsWith("RenderType[entity_translucent:") || n.startsWith("RenderType[entity_translucent_cull:")
+                || n.startsWith("RenderType[entity_smooth_cutout:") || n.startsWith("RenderType[item_entity_translucent_cull:");
+    }
+
+    private static final class Nada implements com.mojang.blaze3d.vertex.VertexConsumer {
+        //#if MC >= 1.21
+        //$$ @Override
+        //$$ public com.mojang.blaze3d.vertex.VertexConsumer addVertex(float x, float y, float z) {
+        //$$     return this;
+        //$$ }
+        //$$
+        //$$ @Override
+        //$$ public com.mojang.blaze3d.vertex.VertexConsumer setColor(int r, int g, int b, int a) {
+        //$$     return this;
+        //$$ }
+        //$$
+        //$$ @Override
+        //$$ public com.mojang.blaze3d.vertex.VertexConsumer setUv(float u, float v) {
+        //$$     return this;
+        //$$ }
+        //$$
+        //$$ @Override
+        //$$ public com.mojang.blaze3d.vertex.VertexConsumer setUv1(int u, int v) {
+        //$$     return this;
+        //$$ }
+        //$$
+        //$$ @Override
+        //$$ public com.mojang.blaze3d.vertex.VertexConsumer setUv2(int u, int v) {
+        //$$     return this;
+        //$$ }
+        //$$
+        //$$ @Override
+        //$$ public com.mojang.blaze3d.vertex.VertexConsumer setNormal(float x, float y, float z) {
+        //$$     return this;
+        //$$ }
+        //#else
+        @Override
+        public com.mojang.blaze3d.vertex.VertexConsumer vertex(double x, double y, double z) {
+            return this;
+        }
+
+        @Override
+        public com.mojang.blaze3d.vertex.VertexConsumer color(int r, int g, int b, int a) {
+            return this;
+        }
+
+        @Override
+        public com.mojang.blaze3d.vertex.VertexConsumer uv(float u, float v) {
+            return this;
+        }
+
+        @Override
+        public com.mojang.blaze3d.vertex.VertexConsumer overlayCoords(int u, int v) {
+            return this;
+        }
+
+        @Override
+        public com.mojang.blaze3d.vertex.VertexConsumer uv2(int u, int v) {
+            return this;
+        }
+
+        @Override
+        public com.mojang.blaze3d.vertex.VertexConsumer normal(float x, float y, float z) {
+            return this;
+        }
+
+        @Override
+        public void endVertex() {
+        }
+
+        @Override
+        public void defaultColor(int r, int g, int b, int a) {
+        }
+
+        @Override
+        public void unsetDefaultColor() {
+        }
+        //#endif
     }
 
     /** Los números de este cuadro para los shaders del terreno. */
@@ -401,6 +588,7 @@ public final class Sombreado {
             s.safeGetUniform("Camara").set(cx, cy, cz);
             s.safeGetUniform("Tiempo").set(tiempo);
             s.safeGetUniform("Lluvia").set(w.getRainLevel(parcial));
+            s.safeGetUniform("VistaInv").set(vistaInversa);
             s.safeGetUniform("Pixel").set(conMapa ? 1F / mapa.width : 0.001F);
         }
         ShaderInstance agua = NUESTROS.get("ax_agua");
@@ -555,7 +743,8 @@ public final class Sombreado {
         u(j, "NeblinaColor").set(colorNeblina[0], colorNeblina[1], colorNeblina[2]);
         u(j, "Neblina").set(k * es.neblina * (mc.level.dimensionType().hasSkyLight() ? 0.55F : 0.25F));
         u(j, "RayosFuerza").set(es.rayos * 0.55F);
-        u(j, "OclusionFuerza").set(0.85F);
+        u(j, "OclusionFuerza").set(enFluido ? 0F : 0.65F);
+        u(j, "DeDia").set(k * deDia * (1 - mc.level.getRainLevel(1)));
         u(j, "Lejos").set(Math.max(64F, mc.options.getEffectiveRenderDistance() * 16F));
         j.process(0);
         // lo que resplandece, cada vez más chico y luego de vuelta
@@ -596,8 +785,9 @@ public final class Sombreado {
             RenderTarget p = Minecraft.getInstance().getMainRenderTarget();
             TextureTarget t = lienzo("junto", 1), b = lienzo("c1", 4);
             PostPass f = paso("ax_final", "final", p, t, "Brillo", b);
-            u(f, "BrilloFuerza").set(es.resplandor * (1.5F - 0.5F * deDia));
-            u(f, "Exposicion").set(es.exposicion);
+            u(f, "BrilloFuerza").set(es.resplandor * (1.35F - 0.55F * deDia));
+            // donde no hay sol (Nether, End) todo es más oscuro: se abre un poco el ojo
+            u(f, "Exposicion").set(es.exposicion * (Minecraft.getInstance().level.dimensionType().hasSkyLight() ? 1F : 1.18F));
             u(f, "Saturacion").set(es.saturacion);
             u(f, "Contraste").set(es.contraste);
             u(f, "Sombras").set(es.sombras[0], es.sombras[1], es.sombras[2]);

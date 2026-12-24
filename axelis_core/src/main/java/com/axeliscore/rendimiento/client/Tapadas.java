@@ -129,7 +129,7 @@ public final class Tapadas {
 
     /** ¿Este bloque con dibujo propio está tapado? */
     public static boolean bloque(BlockEntity b) {
-        if (!prendido || b.getLevel() != mundo) {
+        if (!prendido || dibujandoSombras() || b.getLevel() != mundo) {
             return false;
         }
         try {
@@ -159,6 +159,15 @@ public final class Tapadas {
             fallo(ex);
             return false;
         }
+    }
+
+    /** Los shaders propios dibujan el mundo visto desde el sol: ahí lo tapado para el jugador sí cuenta. */
+    private static boolean dibujandoSombras() {
+        //#if MC < 1.21.2
+        return com.axeliscore.shaders.client.Sombreado.enSombra;
+        //#else
+        //$$ return false;
+        //#endif
     }
 
     private static boolean avisado;

@@ -23,7 +23,7 @@ void main() {
         peso *= 0.965;
         s += paso;
     }
-    float cerca = 1.0 - smoothstep(0.0, 1.1, length((SolPantalla.xy - uv) * vec2(1.6, 1.0)));
-    float r = libre / suma * cerca * cerca * SolPantalla.z;
+    float cerca = exp(-length((SolPantalla.xy - uv) * vec2(1.6, 1.0)) * 2.4);
+    float r = libre / suma * cerca * SolPantalla.z;
     fragColor = vec4(r, r, r, 1.0);
 }

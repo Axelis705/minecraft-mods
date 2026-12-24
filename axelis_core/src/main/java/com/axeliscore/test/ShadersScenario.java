@@ -102,6 +102,17 @@ final class ShadersScenario {
             ShadersCore.estilo(Estilo.CALIDO);
             t.lookFrom(13.5, -58.5, 5.5, 13.2, -57.5, 16);
         });
+        t.photo("2_criaturas", 1500, () -> {
+            t.cmd("summon minecraft:horse 6 -60 8 {NoAI:1b,Tame:1b,Rotation:[120f,0f],ArmorItem:{id:\"minecraft:diamond_horse_armor\",Count:1b}}");
+            t.cmd("summon minecraft:sheep 9 -60 9 {NoAI:1b,Color:14b,Rotation:[200f,0f]}");
+            t.cmd("setblock 7 -60 11 minecraft:chest[facing=north]");
+            t.lookFrom(7, -58.6, 3.5, 7.5, -59.4, 9);
+        });
+        t.photo("2_yo", 1500, () -> {
+            Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+            t.lookFrom(3, -60, 6, 12, -59, 14);
+        });
+        t.add("primera persona", 100, () -> Minecraft.getInstance().options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
         t.photo("3_lago", 1200, () -> t.lookFrom(-5, -58.8, 12, -5, -61, 24));
         t.photo("3_lago_cerca", 1200, () -> t.lookFrom(-5, -60.4, 15.2, -5, -61.4, 19));
         t.photo("3_bajo_el_agua", 1500, () -> t.lookFrom(-5, -63, 18, -5, -61.8, 25));
@@ -151,6 +162,14 @@ final class ShadersScenario {
             t.cmd("time set 18000");
             t.cmd("item replace entity @a weapon.mainhand with minecraft:torch");
             t.hud(true);
+        });
+        t.photo("9_ajustes", 1500, () -> {
+            com.axeliscore.ui.AjustesScreen.pestana = 3;
+            com.axeliscore.ui.ScreenRegistry.open(com.axeliscore.ui.AjustesScreen.ID);
+        });
+        t.add("cerrar ajustes", 300, () -> {
+            com.axeliscore.ui.AjustesScreen.pestana = 0;
+            com.axeliscore.plat.client.Screens.close();
         });
         t.add("apagar", 1500, () -> {
             t.check(ShadersCore.activos(), "llegaron al final sin fallos");

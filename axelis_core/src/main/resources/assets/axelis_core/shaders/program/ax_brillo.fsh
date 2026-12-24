@@ -15,7 +15,7 @@ vec3 toma(vec2 s) {
     float propio = (1.0 - clamp(c.a, 0.0, 1.0)) * (1.0 - cielo) * DeBloques;
     float claro = max(c.r, max(c.g, c.b));
     float extra = max(claro - Umbral, 0.0) / max(1.0 - Umbral, 0.05) * mix(0.35, 0.25, cielo);
-    return c.rgb * clamp(propio * 1.6 + extra, 0.0, 1.0);
+    return c.rgb * clamp(propio * 2.2 + extra, 0.0, 1.0);
 }
 
 void main() {

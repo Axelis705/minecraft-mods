@@ -93,9 +93,10 @@ void main() {
         fragColor = vec4(mix(mix(atras, tono * claridad, 0.35), FogColor.rgb, niebla), 1.0);
         return;
     }
-    vec3 pasa = exp(-grueso * vec3(0.42, 0.16, 0.12));
-    vec3 cuerpo = tono * claridad * vec3(0.42, 0.62, 0.72);
-    vec3 dentro = atras * mix(vec3(1.0), tono * 1.35, clamp(grueso * 0.4, 0.0, 0.8)) * pasa + cuerpo * (1.0 - pasa);
+    vec3 pasa = exp(-grueso * vec3(0.30, 0.115, 0.095));
+    float gris = dot(tono, vec3(0.3, 0.5, 0.2));
+    vec3 cuerpo = mix(vec3(gris), tono, 0.55) * claridad * vec3(0.30, 0.66, 0.70);
+    vec3 dentro = atras * mix(vec3(1.0), mix(vec3(gris), tono, 0.5) * 1.7, clamp(grueso * 0.35, 0.0, 0.6)) * pasa + cuerpo * (1.0 - pasa);
     // el reflejo: primero lo que hay en la pantalla; si no se encuentra, el cielo
     float roce = clamp(1.0 - max(dot(-mira, on), 0.0), 0.0, 1.0);
     float fresnel = 0.03 + 0.97 * pow(roce, 5.0);
@@ -132,7 +133,7 @@ void main() {
     }
     vec3 color = mix(dentro, reflejo, fresnel);
     // el camino de luz del sol sobre el agua
-    float destello = pow(max(dot(r, SolDir), 0.0), 420.0) * 3.0 + pow(max(dot(r, SolDir), 0.0), 60.0) * 0.18;
+    float destello = pow(max(dot(r, SolDir), 0.0), 520.0) * 2.4 + pow(max(dot(r, SolDir), 0.0), 60.0) * 0.18;
     vec3 chispa = SolColor * destello * sol;
     // la orilla, un poco de espuma muy suave
     float orilla = (1.0 - smoothstep(0.0, 0.28, grueso)) * step(0.5, n.y);

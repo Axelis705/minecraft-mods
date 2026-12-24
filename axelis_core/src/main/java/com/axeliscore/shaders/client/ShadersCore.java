@@ -82,6 +82,18 @@ public final class ShadersCore {
         //#endif
     }
 
+    /** Lo que hay que decirle al jugador si están prendidos y no se ven del todo: "ajeno", "rotos", "embeddium", o null si todo va bien. */
+    public static String aviso() {
+        if (!elegidos()) {
+            return null;
+        }
+        //#if MC < 1.21.2
+        return ShadersAjenos.enUso() ? "ajeno" : rotos ? "rotos" : Sombreado.TERRENO_AJENO ? "embeddium" : null;
+        //#else
+        //$$ return null;
+        //#endif
+    }
+
     static void fallo(String que, Throwable e) {
         rotos = true;
         AxelisCore.LOGGER.warn("Shaders del Core: falló {}; se apagan y el juego sigue como siempre", que, e);

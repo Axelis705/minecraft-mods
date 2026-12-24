@@ -11,7 +11,7 @@ import net.minecraft.network.chat.Component;
 public class AjustesScreen extends UiScreen {
     public static final String ID = AxelisCore.MODID + ":ajustes";
 
-    /** La pestaña abierta: 0 general, 1 comodidades, 2 rendimiento. Se recuerda mientras el juego está abierto. */
+    /** La pestaña abierta: 0 general, 1 comodidades, 2 rendimiento, 3 shaders. Se recuerda mientras el juego está abierto. */
     public static int pestana;
 
     public AjustesScreen() {
@@ -25,7 +25,8 @@ public class AjustesScreen extends UiScreen {
             llenar();
         }, Component.translatable("axelis_core.ajustes.pestana.general").getString(),
                 Component.translatable("axelis_core.ajustes.pestana.comodidades").getString(),
-                Component.translatable("axelis_core.ajustes.pestana.rendimiento").getString()));
+                Component.translatable("axelis_core.ajustes.pestana.rendimiento").getString(),
+                Component.translatable("axelis_core.ajustes.pestana.shaders").getString()));
         t.active = pestana;
         llenar();
     }
@@ -54,6 +55,10 @@ public class AjustesScreen extends UiScreen {
         }
         if (pestana == 2) {
             rendimiento(x, y);
+            return;
+        }
+        if (pestana == 3) {
+            shaders(x, y);
             return;
         }
         add(interruptor(x, y, w, "barras", c.bool("barras_vida", true, "Barra de vida sobre las criaturas heridas"), v -> {
@@ -105,6 +110,51 @@ public class AjustesScreen extends UiScreen {
                 g.drawString(Ui.font(), Component.translatable("axelis_core.ajustes.rend.consejo").getString(), x, y + 19, t.textDim, false);
             }
         });
+    }
+
+    /** Los shaders propios: prenderlos, el estilo y la calidad. Se ven al momento detrás de la ventana. */
+    private void shaders(int x, int y) {
+        int w = pw - 24;
+        if (!com.axeliscore.shaders.client.ShadersCore.hay()) {
+            add(linea(x, y, w, () -> Component.translatable("axelis_core.ajustes.shaders.no").getString(), false));
+            return;
+        }
+        add(interruptor(x, y, w, "shaders", com.axeliscore.shaders.client.ShadersCore.elegidos(), com.axeliscore.shaders.client.ShadersCore::prender));
+        // el estilo: tres botones; el elegido lleva su diamante
+        com.axeliscore.shaders.client.Estilo[] es = com.axeliscore.shaders.client.Estilo.values();
+        int bw = (w - (es.length - 1) * 6) / es.length;
+        for (int i = 0; i < es.length; i++) {
+            com.axeliscore.shaders.client.Estilo e = es[i];
+            boolean este = com.axeliscore.shaders.client.ShadersCore.estilo() == e;
+            add(new Button(x + i * (bw + 6), y + 24, bw, 18, (este ? "\u25C6 " : "") + Component.translatable("axelis_core.ajustes.shaders." + e.clave).getString(), () -> {
+                com.axeliscore.shaders.client.ShadersCore.estilo(e);
+                llenar();
+            }).card(new InfoCard(Component.translatable("axelis_core.ajustes.shaders." + e.clave))
+                    .text(Component.translatable("axelis_core.ajustes.shaders." + e.clave + ".ayuda"))));
+        }
+        int c = com.axeliscore.shaders.client.ShadersCore.calidad();
+        add(new Button(x, y + 48, w, 18, Component.translatable("axelis_core.ajustes.shaders.calidad",
+                Component.translatable("axelis_core.ajustes.shaders.calidad." + c)).getString(), () -> {
+            com.axeliscore.shaders.client.ShadersCore.calidad((c + 1) % 3);
+            llenar();
+        }).card(new InfoCard(Component.translatable("axelis_core.ajustes.shaders.calidad", Component.translatable("axelis_core.ajustes.shaders.calidad." + c)))
+                .text(Component.translatable("axelis_core.ajustes.shaders.calidad.ayuda"))));
+        add(linea(x, y + 76, w, () -> Component.translatable("axelis_core.ajustes.shaders.fps", com.axeliscore.rendimiento.client.RendimientoCliente.fps()).getString(), true));
+        // por qué no se ven, si están prendidos y no salen (o salen a medias)
+        add(linea(x, y + 88, w, () -> {
+            String que = com.axeliscore.shaders.client.ShadersCore.aviso();
+            return que == null ? "" : Component.translatable("axelis_core.ajustes.shaders." + que).getString();
+        }, false));
+    }
+
+    /** Un renglón de texto que se actualiza solo. */
+    private static Widget linea(int x, int y, int w, java.util.function.Supplier<String> texto, boolean claro) {
+        return new Widget(x, y, w, 10) {
+            @Override
+            protected void draw(com.axeliscore.plat.client.G g, int mx, int my, Theme t) {
+                g.drawString(Ui.font(), texto.get(), x, y, claro ? t.text : t.textDim, false);
+            }
+        };
     }
 
     private static Toggle interruptor(int x, int y, int w, String clave, boolean valor, java.util.function.Consumer<Boolean> cambio) {

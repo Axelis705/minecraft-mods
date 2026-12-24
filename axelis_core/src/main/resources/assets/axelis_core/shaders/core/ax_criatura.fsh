@@ -1,0 +1,43 @@
+#version 150
+
+#moj_import <axelis_core:ax_luz.glsl>
+
+uniform sampler2D Sampler0;
+uniform vec4 ColorModulator;
+uniform float FogStart;
+uniform float FogEnd;
+uniform vec4 FogColor;
+uniform float Corte;
+uniform float EnSombra;
+uniform float ConGolpe;
+
+in float distancia;
+in vec4 tinte;
+in vec4 golpe;
+in vec2 uv;
+in vec2 luz;
+in vec3 rel;
+in vec3 normal;
+
+out vec4 fragColor;
+
+void main() {
+    vec4 tex = texture(Sampler0, uv);
+    if (tex.a < max(Corte, EnSombra * 0.35)) {
+        discard;
+    }
+    if (EnSombra > 0.5) {
+        fragColor = vec4(1.0);
+        return;
+    }
+    vec4 c = tex * tinte * ColorModulator;
+    c.rgb = mix(c.rgb, mix(golpe.rgb, c.rgb, golpe.a), ConGolpe);
+    vec3 n = normalize(gl_FrontFacing ? normal : normal);
+    // un volumen suave: lo de arriba recibe más cielo que lo de abajo
+    float cielo = 0.82 + 0.18 * n.y;
+    float sol;
+    c.rgb = hombro(c.rgb * cielo * iluminar(rel, n, luz, 0.25, sol));
+    float niebla = clamp((distancia - FogStart) / max(FogEnd - FogStart, 0.001), 0.0, 1.0);
+    niebla = niebla * niebla * (3.0 - 2.0 * niebla) * FogColor.a;
+    fragColor = vec4(mix(c.rgb, FogColor.rgb, niebla), c.a);
+}
