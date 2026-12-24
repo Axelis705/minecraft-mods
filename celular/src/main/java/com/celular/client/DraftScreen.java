@@ -62,6 +62,12 @@ public class DraftScreen extends BaseScreen {
     }
 
     @Override
+    public void removed() {
+        Mano.soltar();
+        super.removed();
+    }
+
+    @Override
     public boolean isPauseScreen() {
         return false;
     }

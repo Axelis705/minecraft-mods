@@ -103,6 +103,7 @@ public class CameraScreen extends BaseScreen {
 
     @Override
     public void removed() {
+        Mano.soltar();
         Minecraft mc = Minecraft.getInstance();
         if (before != null) {
             mc.options.setCameraType(before);

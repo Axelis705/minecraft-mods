@@ -332,9 +332,9 @@
   "celular.app.flash": "Flashlight",
   "celular.flash.on": "On",
   "celular.flash.off": "Off",
-  "celular.flash.hint": "Close the phone and aim: the light goes where you look while it's in your hand.",
-  "celular.flash.need_hand": "Hold the phone in your hand to use the flashlight",
-  "celular.flash.off_msg": "Flashlight off (you let go of the phone)",
+  "celular.flash.hint": "Close the phone and aim: light comes out of the phone wherever you look.",
+  "celular.flash.need_hand": "You need a phone to use the flashlight",
+  "celular.flash.off_msg": "Flashlight off (you no longer have the phone)",
   "celular.flash.key": "Flashlight key: %s",
   "celular.flash.key_tip": "Tip: set a key in Options > Controls > Phone to turn it on without opening the phone.",
   "key.celular.flashlight": "Flashlight (on/off)",
@@ -999,7 +999,7 @@
   "celular.store.use.patreon": "Open it to see the names",
   "celular.store.tag.flash": "Light in the palm of your hand",
   "celular.store.about.flash": "Lights up wherever you look, no torches needed.",
-  "celular.store.use.flash": "Turn it on|Close the phone and keep it in your hand|Give it a key in Controls",
+  "celular.store.use.flash": "Turn it on|Close the phone: it works even from your pocket|Give it a key in Controls",
   "celular.store.tag.notes": "Notes, alarms and a timer",
   "celular.store.about.notes": "Write reminders, set in-game alarms and keep time.",
   "celular.store.use.notes": "Write a note and press Enter|Set an alarm in the second tab|Use the timer for your furnaces",
@@ -1069,5 +1069,6 @@
   "celular.draft.theme.anime": "Anime",
   "celular.draft.theme.games": "Video games",
   "celular.draft.theme.soccer": "Soccer",
-  "celular.draft.theme.food": "Food"
+  "celular.draft.theme.food": "Food",
+  "celular.pocket.empty": "Phone slot"
 }

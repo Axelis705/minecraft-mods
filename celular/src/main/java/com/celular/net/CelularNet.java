@@ -118,6 +118,10 @@ public final class CelularNet {
         Net.register(id++, DraftNet.Pide.class, DraftNet.Pide::write, DraftNet.Pide::read, (m, p) -> com.celular.draft.Subastas.handle(m, p));
         Net.register(id++, DraftNet.Datos.class, DraftNet.Datos::write, DraftNet.Datos::read,
                 (m, p) -> Net.onClient(() -> com.celular.client.Draft.received(m)));
+        // ---- el bolsillo (el lugar del celular en el inventario)
+        Net.register(id++, BolsilloNet.Pide.class, BolsilloNet.Pide::write, BolsilloNet.Pide::read, (m, p) -> com.celular.Bolsillo.clic(m, p));
+        Net.register(id++, BolsilloNet.Datos.class, BolsilloNet.Datos::write, BolsilloNet.Datos::read,
+                (m, p) -> Net.onClient(() -> com.celular.Bolsillo.mio = com.celular.Bolsillo.crear(m.celular)));
         Net.done();
     }
 
@@ -143,7 +147,6 @@ public final class CelularNet {
             case AppNet.Req.SHARE -> com.celular.map.Friends.share(p, m.n != 0);
             case AppNet.Req.WALLET_SEND -> com.celular.wallet.Wallet.send(p, m.who, m.n);
             case AppNet.Req.WALLET_HIST -> com.celular.wallet.Wallet.sendHist(p);
-            case AppNet.Req.TAKE_OUT -> com.celular.PhoneUse.takeOut(p);
             case AppNet.Req.SLEEP_INFO -> com.celular.SuenoServidor.send(p);
             case AppNet.Req.FUNDA -> com.celular.Fundas.pedir(p, m.n, m.s);
             default -> com.celular.msg.Messages.handle(p, m);

@@ -332,9 +332,9 @@
   "celular.app.flash": "Lampe torche",
   "celular.flash.on": "On",
   "celular.flash.off": "Off",
-  "celular.flash.hint": "Close the phone and aim: the light goes where you look while it's in your hand.",
-  "celular.flash.need_hand": "Hold the phone in your hand to use the flashlight",
-  "celular.flash.off_msg": "Flashlight off (you let go of the phone)",
+  "celular.flash.hint": "Fermez le téléphone et visez : la lumière part du téléphone vers où vous regardez.",
+  "celular.flash.need_hand": "Il vous faut un téléphone pour la lampe",
+  "celular.flash.off_msg": "Lampe éteinte (vous n'avez plus le téléphone)",
   "celular.flash.key": "Flashlight key: %s",
   "celular.flash.key_tip": "Tip: set a key in Options > Controls > Phone to turn it on without opening the phone.",
   "key.celular.flashlight": "Flashlight (on/off)",
@@ -999,7 +999,7 @@
   "celular.store.use.patreon": "Ouvrez-la pour voir les noms",
   "celular.store.tag.flash": "La lumière au creux de la main",
   "celular.store.about.flash": "Éclaire là où vous regardez, sans torches.",
-  "celular.store.use.flash": "Allumez-la|Fermez le téléphone et gardez-le en main|Donnez-lui une touche dans Commandes",
+  "celular.store.use.flash": "Allumez-la|Fermez le téléphone : elle éclaire même rangée|Donnez-lui une touche dans Commandes",
   "celular.store.tag.notes": "Notes, alarmes et minuteur",
   "celular.store.about.notes": "Notez vos rappels, réglez des alarmes du jeu et chronométrez.",
   "celular.store.use.notes": "Écrivez une note et appuyez sur Entrée|Réglez une alarme au deuxième onglet|Utilisez le minuteur pour vos fours",
@@ -1069,5 +1069,6 @@
   "celular.draft.theme.anime": "Anime",
   "celular.draft.theme.games": "Jeux vidéo",
   "celular.draft.theme.soccer": "Football",
-  "celular.draft.theme.food": "Nourriture"
+  "celular.draft.theme.food": "Nourriture",
+  "celular.pocket.empty": "Emplacement du téléphone"
 }

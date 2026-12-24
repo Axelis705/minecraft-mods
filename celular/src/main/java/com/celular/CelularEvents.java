@@ -44,6 +44,7 @@ public final class CelularEvents {
             Jams.leave(Plat.server(p), p.getUUID(), false);
             Speakers.logout(Plat.server(p), p.getUUID());
             com.celular.PhoneUse.logout(p);
+            Bolsillo.salir(p);
             com.celular.map.Friends.logout(p.getUUID());
             com.celular.radio.PcShare.logout(p);
         }
@@ -55,6 +56,7 @@ public final class CelularEvents {
             Speakers.sendAll(p);
             com.celular.radio.PcShare.login(p);
             com.celular.PhoneUse.login(p);
+            Bolsillo.entrar(p);
             com.celular.msg.Messages.login(p);
         }
     }
@@ -64,6 +66,14 @@ public final class CelularEvents {
         if (e.getEntity() instanceof ServerPlayer p) {
             Speakers.ownerGone(Plat.server(p), p.getUUID());
             Speakers.sendAll(p);
+        }
+    }
+
+    /** Al revivir: el celular del bolsillo sigue ahí. */
+    @SubscribeEvent
+    public static void onRespawn(PlayerEvent.PlayerRespawnEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p) {
+            Bolsillo.entrar(p);
         }
     }
 

@@ -104,7 +104,7 @@ public final class Haz {
         }
         if (p == mc.player) {
             Object sc = ClientHooks.screen();
-            return Flash.on && Flash.inHand(mc) && !(sc instanceof PhoneScreen) && !(sc instanceof CameraScreen);
+            return Flash.on && ClientHooks.hasPhone() && !(sc instanceof PhoneScreen) && !(sc instanceof CameraScreen);
         }
         return PhoneUse.get(p.getMainHandItem()) == PhoneUse.FLASH || PhoneUse.get(p.getOffhandItem()) == PhoneUse.FLASH;
     }
@@ -258,6 +258,9 @@ public final class Haz {
     private static double lado(Player p) {
         boolean principal = PhoneUse.get(p.getMainHandItem()) == PhoneUse.FLASH || p == Minecraft.getInstance().player
                 && p.getMainHandItem().getItem() instanceof com.celular.PhoneItem;
+        if (!principal && PhoneUse.get(p.getOffhandItem()) != PhoneUse.FLASH && !(p.getOffhandItem().getItem() instanceof com.celular.PhoneItem)) {
+            return 0.35;                                   // lo trae en el bolsillo: la luz sale del pecho
+        }
         return (principal ? p.getMainArm() : p.getMainArm().getOpposite()) == HumanoidArm.RIGHT ? 1 : -1;
     }
 

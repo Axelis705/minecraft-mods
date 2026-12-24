@@ -43,6 +43,9 @@ final class FundasApp extends App {
         if (mc.player.getOffhandItem().getItem() instanceof PhoneItem) {
             return mc.player.getOffhandItem();
         }
+        if (!com.celular.Bolsillo.mio.isEmpty()) {
+            return com.celular.Bolsillo.mio;
+        }
         for (int i = 0; i < 36; i++) {
             ItemStack st = mc.player.getInventory().getItem(i);
             if (st.getItem() instanceof PhoneItem) {

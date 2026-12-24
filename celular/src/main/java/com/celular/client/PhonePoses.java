@@ -44,6 +44,8 @@ public final class PhonePoses {
      * todos los que ven a un jugador usar el celular. Lo encontró la prueba con el cliente real.
      */
     private static final HumanoidModel.ArmPose TEXT = make("CELULAR_TEXT", true, PhonePoses::texting);
+    /** Con algo en la otra mano (o en llamada con linterna): solo la mano del celular. */
+    private static final HumanoidModel.ArmPose TEXT_UNA = make("CELULAR_TEXT_UNA", false, PhonePoses::textingOne);
     private static final HumanoidModel.ArmPose GAME = make("CELULAR_GAME", true, PhonePoses::playing);
     private static final HumanoidModel.ArmPose FLASH = make("CELULAR_FLASH", false, PhonePoses::pointing);
     private static final HumanoidModel.ArmPose EAR = make("CELULAR_EAR", false, PhonePoses::atEar);
@@ -114,10 +116,21 @@ public final class PhonePoses {
      * otra mano al lado tocando la pantalla.
      */
     private static void texting(HumanoidModel<?> m, HumanoidArm arm) {
+        texting(m, arm, true);
+    }
+
+    private static void textingOne(HumanoidModel<?> m, HumanoidArm arm) {
+        texting(m, arm, false);
+    }
+
+    private static void texting(HumanoidModel<?> m, HumanoidArm arm, boolean dos) {
         float t = time(), in = arm == HumanoidArm.RIGHT ? 1F : -1F;
         float sube = 1.6F * (float) Math.sin(Math.max(-0.7F, Math.min(0.7F, m.head.xRot)) - 0.35F) + (float) Math.sin(t * 1.3) * 0.15F;
         ModelPart a = in > 0 ? m.rightArm : m.leftArm, b = in > 0 ? m.leftArm : m.rightArm;
         mano(a, in > 0, -2.4F * in, 6.6F + sube, -7.8F, in, -0.9F, 0F);
+        if (!dos) {
+            return;
+        }
         // el dedo: toca, espera un poco y vuelve a tocar en otro lado
         float toque = Math.max(0F, (float) Math.sin(t * 7.0)) * Math.max(0F, (float) Math.sin(t * 0.9 + 1) + 0.6F);
         mano(b, in < 0, (1.9F - toque * 0.7F) * in, 5.6F + sube - toque * 0.5F + (float) Math.sin(t * 1.7) * 0.25F, -7.6F, -in, -0.5F, 0F);
@@ -187,13 +200,14 @@ public final class PhonePoses {
         public HumanoidModel.ArmPose getArmPose(LivingEntity who, InteractionHand hand, ItemStack stack) {
             // apagado: la pose normal de tener algo en la mano. NUNCA null: en 26.3 el juego ya no lo acepta y se cerraba en cuanto
             // alguien (tú también, en primera persona) tenía el celular en la mano (lo encontró la prueba con el cliente real)
+            boolean ocupada = !(hand == InteractionHand.MAIN_HAND ? who.getOffhandItem() : who.getMainHandItem()).isEmpty();
             return switch (PhoneUse.get(stack)) {
                 case PhoneUse.OFF -> HumanoidModel.ArmPose.ITEM;
                 case PhoneUse.FLASH -> FLASH;
                 case PhoneUse.EAR -> EAR;
-                case PhoneUse.CAMERA -> PHOTO;
-                case PhoneUse.GAME -> GAME;
-                default -> TEXT;
+                case PhoneUse.CAMERA -> ocupada ? TEXT_UNA : PHOTO;
+                case PhoneUse.GAME -> ocupada ? TEXT_UNA : GAME;
+                default -> ocupada ? TEXT_UNA : TEXT;
             };
         }
     };

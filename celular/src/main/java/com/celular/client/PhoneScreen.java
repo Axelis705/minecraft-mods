@@ -120,6 +120,7 @@ public class PhoneScreen extends BaseScreen {
 
     @Override
     public void removed() {
+        Mano.soltar();
         guardadoAt = locked ? 0 : System.currentTimeMillis();
         ultimaApp = app == null || app instanceof CameraApp ? null : app.key;
         if (app != null) {

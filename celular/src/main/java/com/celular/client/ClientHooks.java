@@ -59,16 +59,10 @@ public final class ClientHooks {
 
     public static void openPhone(int color) {
         lastColor = color;
-        takeOut();
         open(new PhoneScreen(color, null));
     }
 
-    // ------------------------------------------------------------------ sacar el celular a la mano (para que los demás lo vean)
-
-    /** Casilla que había antes de sacar el celular con la K (-1 = no se cambió). */
-    private static int restoreSlot = -1;
-
-    private static int selected(net.minecraft.world.entity.player.Inventory inv) {
+    static int selected(net.minecraft.world.entity.player.Inventory inv) {
         //#if MC >= 1.21.5
         //$$ return inv.getSelectedSlot();
         //#else
@@ -82,71 +76,6 @@ public final class ClientHooks {
         //#else
         inv.selected = slot;
         //#endif
-    }
-
-    /** Si el celular está en la barra rápida pero no en la mano, se elige esa casilla (el juego se lo avisa solo al servidor). */
-    private static void takeOut() {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || Flash.inHand(mc)) {
-            return;
-        }
-        net.minecraft.world.entity.player.Inventory inv = mc.player.getInventory();
-        for (int i = 0; i < 9; i++) {
-            if (inv.getItem(i).getItem() instanceof com.celular.PhoneItem) {
-                restoreSlot = selected(inv);
-                select(inv, i);
-                return;
-            }
-        }
-        // está en la mochila: el servidor lo pasa a la barra rápida y avisa a qué casilla (ver tookOut)
-        for (int i = 9; i < 36; i++) {
-            if (inv.getItem(i).getItem() instanceof com.celular.PhoneItem) {
-                com.celular.plat.Net.toServer(new com.celular.net.AppNet.Req(com.celular.net.AppNet.Req.TAKE_OUT));
-                return;
-            }
-        }
-    }
-
-    /** El servidor pasó el celular de la mochila a la casilla {@code slot} de la barra rápida. */
-    private static void tookOut(String slot) {
-        Minecraft mc = Minecraft.getInstance();
-        Object sc = screen();
-        if (mc.player == null || !(sc instanceof PhoneScreen || sc instanceof CameraScreen)) {
-            return;                 // ya lo cerró
-        }
-        try {
-            int k = Integer.parseInt(slot);
-            net.minecraft.world.entity.player.Inventory inv = mc.player.getInventory();
-            if (k >= 0 && k < 9 && k != selected(inv)) {
-                restoreSlot = selected(inv);
-                select(inv, k);
-            }
-        } catch (NumberFormatException ignored) {
-        }
-    }
-
-    /** Cada cuadro: al cerrar el celular se vuelve a la casilla de antes (salvo con la linterna encendida). */
-    static void putAwayIfClosed() {
-        if (restoreSlot < 0) {
-            return;
-        }
-        Object sc = screen();
-        if (sc instanceof PhoneScreen || sc instanceof CameraScreen) {
-            return;
-        }
-        if (call.state == CallState.ACTIVE || call.state == CallState.DIALING) {
-            return;                 // en llamada se queda en la mano (en la oreja); al colgar se guarda
-        }
-        int r = restoreSlot;
-        restoreSlot = -1;
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || Flash.on) {
-            return;
-        }
-        net.minecraft.world.entity.player.Inventory inv = mc.player.getInventory();
-        if (inv.getItem(selected(inv)).getItem() instanceof com.celular.PhoneItem && r >= 0 && r < 9) {
-            select(inv, r);
-        }
     }
 
     /** Abre una pantalla (en 26.2+ las pantallas viven en gui). */
@@ -294,7 +223,6 @@ public final class ClientHooks {
             case CelularNet.Notify.JAM_INVITE -> Radio.invite(m);
             case CelularNet.Notify.DJ -> Radio.dj(m);
             case CelularNet.Notify.SPEAKER_PAIR -> Radio.paired(m);
-            case CelularNet.Notify.TAKE_OUT -> tookOut(m.text);
             case CelularNet.Notify.SHOP -> shopNotice(m);
             case CelularNet.Notify.MOBDEX -> mobdexNotice(m);
             case CelularNet.Notify.XCRAFT -> xcraftNotice(m);
@@ -396,12 +324,12 @@ public final class ClientHooks {
         Boom.reset();
         Doodle.reset();
         Draft.reset();
+        com.celular.Bolsillo.mio = net.minecraft.world.item.ItemStack.EMPTY;
         SleepApp.reset();
         MobdexDex.reset();
         XcraftApp.reset();
         Radio.reset();
         Flash.reset();
-        restoreSlot = -1;
         Chats.reset();
         Notes.reset();
         MapApp.reset();

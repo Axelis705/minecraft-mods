@@ -6,6 +6,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -16,6 +17,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.Executors;
@@ -116,6 +118,67 @@ public final class PhoneUse {
         if (hand != null) {
             put(hand, want == null ? 0 : want);
         }
+        ensenar(p, hand == null && want != null ? want : OFF);
+    }
+
+    // ------------------------------------------------------------------ usarlo sin tenerlo en la mano
+
+    /** El celular que trae aunque no esté en la mano: el del bolsillo o el primero del inventario; null si no trae. */
+    static ItemStack deDonde(ServerPlayer p) {
+        ItemStack b = Bolsillo.de(p);
+        if (!b.isEmpty()) {
+            return b;
+        }
+        for (ItemStack st : Plat.mainAndOffhand(p.getInventory())) {
+            if (st.getItem() instanceof PhoneItem) {
+                return st;
+            }
+        }
+        return null;
+    }
+
+    /** A quiénes se les está enseñando un celular que no está en la mano, y en cuál mano. */
+    private static final Map<UUID, EquipmentSlot> ENSENA = new HashMap<>();
+    private static final Map<UUID, Integer> PANTALLA = new HashMap<>();
+    private static int vuelta;
+
+    /**
+     * Los demás lo ven en la mano aunque esté guardado (nada se mueve de lugar): en la izquierda si está libre; si las dos están ocupadas,
+     * en la derecha, pero solo mientras ve la pantalla (en llamada o con la linterna sigue usando sus cosas).
+     */
+    private static void ensenar(ServerPlayer p, int pantalla) {
+        ItemStack c = pantalla == OFF || p.isSpectator() ? null : deDonde(p);
+        EquipmentSlot en = null;
+        if (c != null) {
+            boolean suelto = pantalla == EAR || pantalla == FLASH;
+            en = p.getMainHandItem().isEmpty() ? EquipmentSlot.MAINHAND : p.getOffhandItem().isEmpty() ? EquipmentSlot.OFFHAND : suelto ? null : EquipmentSlot.MAINHAND;
+        }
+        EquipmentSlot antes = ENSENA.get(p.getUUID());
+        if (antes != null && antes != en) {
+            equipo(p, antes, p.getItemBySlot(antes));
+        }
+        if (en == null) {
+            ENSENA.remove(p.getUUID());
+            return;
+        }
+        if (antes == en && vuelta % 5 != 0 && PANTALLA.getOrDefault(p.getUUID(), -1) == pantalla) {
+            return;                                        // cada medio segundo (por si alguien acaba de llegar) o cuando cambia
+        }
+        ENSENA.put(p.getUUID(), en);
+        PANTALLA.put(p.getUUID(), pantalla);
+        ItemStack v = c.copy();
+        put(v, pantalla);
+        equipo(p, en, v);
+    }
+
+    private static void equipo(ServerPlayer p, EquipmentSlot en, ItemStack s) {
+        var m = new net.minecraft.network.protocol.game.ClientboundSetEquipmentPacket(p.getId(), List.of(com.mojang.datafixers.util.Pair.of(en, s.copy())));
+        MinecraftServer sv = Plat.server(p);
+        for (ServerPlayer o : sv == null ? List.<ServerPlayer>of() : sv.getPlayerList().getPlayers()) {
+            if (o != p && o.level() == p.level() && o.distanceToSqr(p) < 160 * 160) {
+                o.connection.send(m);
+            }
+        }
     }
 
     // ------------------------------------------------------------------ reloj (10 veces por segundo)
@@ -137,6 +200,7 @@ public final class PhoneUse {
         if (s == null) {
             return;
         }
+        vuelta++;
         for (UUID id : new ArrayList<>(ACTIVE.keySet())) {
             ServerPlayer p = s.getPlayerList().getPlayer(id);
             if (p == null) {
@@ -146,8 +210,8 @@ public final class PhoneUse {
             }
             sync(p);
             if (ACTIVE.get(id) == FLASH) {
-                if (inHand(p) == null || p.isSpectator()) {
-                    lightOff(s, id);                       // sin el celular en la mano no hay linterna
+                if (inHand(p) == null && deDonde(p) == null || p.isSpectator()) {
+                    lightOff(s, id);                       // sin celular no hay linterna
                 } else {
                     flash(s, p);
                 }
@@ -296,47 +360,6 @@ public final class PhoneUse {
         if (!lightInUse(level, l.pos) && esLuz(level.getBlockState(l.pos))) {
             level.setBlock(l.pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
         }
-    }
-
-    // ------------------------------------------------------------------ sacarlo de la mochila
-
-    /**
-     * Abrió el celular con la K pero lo tenía en la mochila (fuera de la barra rápida): se pasa a una casilla vacía de la barra (o a la
-     * de la mano, cambiando de lugar lo que tenía) para que se vea en la mano y los demás vean qué hace. El cliente elige esa casilla.
-     */
-    public static void takeOut(ServerPlayer p) {
-        if (inHand(p) != null || p.isSpectator()) {
-            return;
-        }
-        net.minecraft.world.entity.player.Inventory inv = p.getInventory();
-        int from = -1;
-        for (int i = 9; i < 36; i++) {
-            if (inv.getItem(i).getItem() instanceof PhoneItem) {
-                from = i;
-                break;
-            }
-        }
-        if (from < 0) {
-            return;
-        }
-        int to = -1;
-        for (int i = 0; i < 9; i++) {
-            if (inv.getItem(i).isEmpty()) {
-                to = i;
-                break;
-            }
-        }
-        if (to < 0) {
-            //#if MC >= 1.21.5
-            //$$ to = inv.getSelectedSlot();
-            //#else
-            to = inv.selected;
-            //#endif
-        }
-        ItemStack phone = inv.getItem(from), other = inv.getItem(to);
-        inv.setItem(to, phone);
-        inv.setItem(from, other);
-        com.celular.plat.Net.toPlayer(p, new com.celular.net.CelularNet.Notify(com.celular.net.CelularNet.Notify.TAKE_OUT, "", Integer.toString(to)));
     }
 
     // ------------------------------------------------------------------ entrar, salir, apagar

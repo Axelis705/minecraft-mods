@@ -332,9 +332,9 @@
   "celular.app.flash": "手电筒",
   "celular.flash.on": "On",
   "celular.flash.off": "Off",
-  "celular.flash.hint": "Close the phone and aim: the light goes where you look while it's in your hand.",
-  "celular.flash.need_hand": "Hold the phone in your hand to use the flashlight",
-  "celular.flash.off_msg": "Flashlight off (you let go of the phone)",
+  "celular.flash.hint": "关闭手机后对准：光从手机射向你看的方向。",
+  "celular.flash.need_hand": "需要携带手机才能使用手电",
+  "celular.flash.off_msg": "手电已关闭（你没有手机了）",
   "celular.flash.key": "Flashlight key: %s",
   "celular.flash.key_tip": "Tip: set a key in Options > Controls > Phone to turn it on without opening the phone.",
   "key.celular.flashlight": "Flashlight (on/off)",
@@ -999,7 +999,7 @@
   "celular.store.use.patreon": "打开查看名单",
   "celular.store.tag.flash": "掌心里的光",
   "celular.store.about.flash": "照亮你看的方向，不用火把。",
-  "celular.store.use.flash": "打开手电|关闭手机并拿在手里|在按键设置里指定按键",
+  "celular.store.use.flash": "打开手电|关闭手机：放在口袋里也能照明|在按键设置里指定按键",
   "celular.store.tag.notes": "笔记、闹钟和计时器",
   "celular.store.about.notes": "记事、按游戏时间设闹钟、计时。",
   "celular.store.use.notes": "写笔记并按 Enter|在第二个标签设闹钟|用计时器看熔炉",
@@ -1069,5 +1069,6 @@
   "celular.draft.theme.anime": "动漫",
   "celular.draft.theme.games": "电子游戏",
   "celular.draft.theme.soccer": "足球",
-  "celular.draft.theme.food": "美食"
+  "celular.draft.theme.food": "美食",
+  "celular.pocket.empty": "手机栏位"
 }

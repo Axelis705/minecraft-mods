@@ -143,6 +143,11 @@ public final class Fundas {
             return;
         }
         ItemStack st = PhoneUse.inHand(p);
+        if (st == null && !Bolsillo.de(p).isEmpty()) {
+            poner(Bolsillo.de(p), (int) funda, a, b);
+            Bolsillo.cambio(p);
+            return;
+        }
         if (st == null) {
             for (ItemStack x : Plat.mainAndOffhand(p.getInventory())) {
                 if (x.getItem() instanceof PhoneItem) {

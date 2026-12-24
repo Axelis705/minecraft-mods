@@ -332,11 +332,11 @@
   "celular.app.flash": "Linterna",
   "celular.flash.on": "Encendida",
   "celular.flash.off": "Apagada",
-  "celular.flash.hint": "Cierra el celular y apunta: la luz va hacia donde miras mientras lo tengas en la mano.",
-  "celular.flash.need_hand": "Toma el celular en la mano para usar la linterna",
+  "celular.flash.hint": "Cierra el celular y apunta: la luz sale del celular hacia donde miras.",
+  "celular.flash.need_hand": "Necesitas traer un celular para usar la linterna",
   "celular.flash.key": "Tecla de la linterna: %s",
   "celular.flash.key_tip": "Tip: ponle una tecla en Opciones > Controles > Celular y préndela sin abrir el celular.",
-  "celular.flash.off_msg": "Linterna apagada (soltaste el celular)",
+  "celular.flash.off_msg": "Linterna apagada (ya no traes el celular)",
   "key.celular.flashlight": "Linterna (encender/apagar)",
   "block.celular.flash_light": "Luz de linterna",
   "block.celular.flash_glow": "Luz suave de linterna",
@@ -999,7 +999,7 @@
   "celular.store.use.patreon": "Ábrela para ver los nombres",
   "celular.store.tag.flash": "Luz en la palma de tu mano",
   "celular.store.about.flash": "Alumbra hacia donde miras, sin gastar antorchas.",
-  "celular.store.use.flash": "Enciéndela|Cierra el celular y tenlo en la mano|Ponle una tecla en Controles",
+  "celular.store.use.flash": "Enciéndela|Cierra el celular: alumbra aunque lo traigas guardado|Ponle una tecla en Controles",
   "celular.store.tag.notes": "Notas, alarmas y temporizador",
   "celular.store.about.notes": "Apunta pendientes, pon alarmas con la hora del juego y mide el tiempo.",
   "celular.store.use.notes": "Escribe una nota y presiona Enter|Pon una alarma en la segunda pestaña|Usa el temporizador para tus hornos",
@@ -1069,5 +1069,6 @@
   "celular.draft.theme.anime": "Anime",
   "celular.draft.theme.games": "Videojuegos",
   "celular.draft.theme.soccer": "Fútbol",
-  "celular.draft.theme.food": "Comida"
+  "celular.draft.theme.food": "Comida",
+  "celular.pocket.empty": "Lugar del celular"
 }

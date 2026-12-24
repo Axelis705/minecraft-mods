@@ -32,7 +32,7 @@ public final class Flash {
         if (mc.player == null) {
             return;
         }
-        if (!on && !inHand(mc)) {
+        if (!on && !ClientHooks.hasPhone()) {
             com.celular.plat.Plat.msg(mc.player, Component.translatable("celular.flash.need_hand"), true);
             return;
         }
@@ -66,14 +66,15 @@ public final class Flash {
         if (mc.player == null || mc.getConnection() == null) {
             return;
         }
-        ClientHooks.putAwayIfClosed();
-        if (on && !inHand(mc) && !(ClientHooks.screen() instanceof PhoneScreen)) {
+        if (on && !ClientHooks.hasPhone()) {
             on = false;                                    // soltó el celular (o lo cambió de mano a la barra)
             ClientHooks.play(com.celular.CelularReg.FLASH_OFF.get(), 1.0F, 0.5F);
             com.celular.plat.Plat.msg(mc.player, Component.translatable("celular.flash.off_msg"), true);
         }
         Haz.frame(mc);                                     // el haz de luz (el mío y el de los demás) se dibuja en el mundo
         int want = screen(mc);
+        Object sc = ClientHooks.screen();
+        Mano.cuadro(mc, want, sc instanceof PhoneScreen || sc instanceof CameraScreen || sc instanceof BoomScreen || sc instanceof DoodleScreen || sc instanceof DraftScreen);
         if (sent == -1 && !Prefs.shareLocation) {
             // recién entró al mundo: el servidor no sabe que no quiere compartir su ubicación
             Net.toServer(new com.celular.net.AppNet.Req(com.celular.net.AppNet.Req.SHARE, null, 0, ""));

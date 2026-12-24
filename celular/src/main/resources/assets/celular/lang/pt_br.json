@@ -332,9 +332,9 @@
   "celular.app.flash": "Lanterna",
   "celular.flash.on": "On",
   "celular.flash.off": "Off",
-  "celular.flash.hint": "Close the phone and aim: the light goes where you look while it's in your hand.",
-  "celular.flash.need_hand": "Hold the phone in your hand to use the flashlight",
-  "celular.flash.off_msg": "Flashlight off (you let go of the phone)",
+  "celular.flash.hint": "Feche o celular e aponte: a luz sai do celular para onde você olha.",
+  "celular.flash.need_hand": "Você precisa de um celular para usar a lanterna",
+  "celular.flash.off_msg": "Lanterna apagada (você não tem mais o celular)",
   "celular.flash.key": "Flashlight key: %s",
   "celular.flash.key_tip": "Tip: set a key in Options > Controls > Phone to turn it on without opening the phone.",
   "key.celular.flashlight": "Flashlight (on/off)",
@@ -999,7 +999,7 @@
   "celular.store.use.patreon": "Abra para ver os nomes",
   "celular.store.tag.flash": "Luz na palma da mão",
   "celular.store.about.flash": "Ilumina para onde você olha, sem gastar tochas.",
-  "celular.store.use.flash": "Ligue-a|Feche o celular e segure-o na mão|Defina uma tecla em Controles",
+  "celular.store.use.flash": "Ligue-a|Feche o celular: ilumina mesmo guardado|Defina uma tecla em Controles",
   "celular.store.tag.notes": "Notas, alarmes e timer",
   "celular.store.about.notes": "Anote lembretes, use alarmes com a hora do jogo e marque o tempo.",
   "celular.store.use.notes": "Escreva uma nota e aperte Enter|Crie um alarme na segunda aba|Use o timer para suas fornalhas",
@@ -1069,5 +1069,6 @@
   "celular.draft.theme.anime": "Anime",
   "celular.draft.theme.games": "Videogames",
   "celular.draft.theme.soccer": "Futebol",
-  "celular.draft.theme.food": "Comida"
+  "celular.draft.theme.food": "Comida",
+  "celular.pocket.empty": "Lugar do celular"
 }

@@ -332,9 +332,9 @@
   "celular.app.flash": "ライト",
   "celular.flash.on": "On",
   "celular.flash.off": "Off",
-  "celular.flash.hint": "Close the phone and aim: the light goes where you look while it's in your hand.",
-  "celular.flash.need_hand": "Hold the phone in your hand to use the flashlight",
-  "celular.flash.off_msg": "Flashlight off (you let go of the phone)",
+  "celular.flash.hint": "スマホを閉じて向けるだけ。スマホから見ている方へ光が出ます。",
+  "celular.flash.need_hand": "ライトを使うにはスマホが必要です",
+  "celular.flash.off_msg": "ライトを消しました（スマホがありません）",
   "celular.flash.key": "Flashlight key: %s",
   "celular.flash.key_tip": "Tip: set a key in Options > Controls > Phone to turn it on without opening the phone.",
   "key.celular.flashlight": "Flashlight (on/off)",
@@ -999,7 +999,7 @@
   "celular.store.use.patreon": "開くと名前が見られます",
   "celular.store.tag.flash": "手のひらの明かり",
   "celular.store.about.flash": "見ている方を照らします。たいまつ不要。",
-  "celular.store.use.flash": "オンにする|スマホを閉じて手に持つ|操作設定でキーを割り当てる",
+  "celular.store.use.flash": "オンにする|スマホを閉じる（しまっていても光ります）|操作設定でキーを割り当てる",
   "celular.store.tag.notes": "メモ・アラーム・タイマー",
   "celular.store.about.notes": "メモを書き、ゲーム内時刻のアラームや時間計測も。",
   "celular.store.use.notes": "メモを書いてEnter|2つ目のタブでアラーム|かまどにはタイマーが便利",
@@ -1069,5 +1069,6 @@
   "celular.draft.theme.anime": "アニメ",
   "celular.draft.theme.games": "ゲーム",
   "celular.draft.theme.soccer": "サッカー",
-  "celular.draft.theme.food": "食べ物"
+  "celular.draft.theme.food": "食べ物",
+  "celular.pocket.empty": "スマホ専用スロット"
 }

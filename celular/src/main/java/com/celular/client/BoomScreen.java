@@ -50,6 +50,12 @@ public class BoomScreen extends BaseScreen {
     }
 
     @Override
+    public void removed() {
+        Mano.soltar();
+        super.removed();
+    }
+
+    @Override
     public boolean isPauseScreen() {
         return false;
     }

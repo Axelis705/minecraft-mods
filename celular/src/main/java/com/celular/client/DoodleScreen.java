@@ -93,6 +93,7 @@ public class DoodleScreen extends BaseScreen {
 
     @Override
     public void removed() {
+        Mano.soltar();
         Doodle.mandar(true);
         super.removed();
     }

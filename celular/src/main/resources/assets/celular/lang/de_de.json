@@ -332,9 +332,9 @@
   "celular.app.flash": "Taschenlampe",
   "celular.flash.on": "On",
   "celular.flash.off": "Off",
-  "celular.flash.hint": "Close the phone and aim: the light goes where you look while it's in your hand.",
-  "celular.flash.need_hand": "Hold the phone in your hand to use the flashlight",
-  "celular.flash.off_msg": "Flashlight off (you let go of the phone)",
+  "celular.flash.hint": "Handy schließen und zielen: Das Licht kommt aus dem Handy, wohin du schaust.",
+  "celular.flash.need_hand": "Für die Taschenlampe brauchst du ein Handy",
+  "celular.flash.off_msg": "Taschenlampe aus (du hast kein Handy mehr)",
   "celular.flash.key": "Flashlight key: %s",
   "celular.flash.key_tip": "Tip: set a key in Options > Controls > Phone to turn it on without opening the phone.",
   "key.celular.flashlight": "Flashlight (on/off)",
@@ -999,7 +999,7 @@
   "celular.store.use.patreon": "Öffnen, um die Namen zu sehen",
   "celular.store.tag.flash": "Licht in deiner Hand",
   "celular.store.about.flash": "Leuchtet, wohin du schaust, ganz ohne Fackeln.",
-  "celular.store.use.flash": "Einschalten|Handy schließen und in der Hand halten|Taste unter Steuerung festlegen",
+  "celular.store.use.flash": "Einschalten|Handy schließen: leuchtet auch aus der Tasche|Taste unter Steuerung festlegen",
   "celular.store.tag.notes": "Notizen, Wecker und Timer",
   "celular.store.about.notes": "Notiere Dinge, stelle Wecker nach Spielzeit und stoppe die Zeit.",
   "celular.store.use.notes": "Notiz schreiben und Enter drücken|Wecker im zweiten Tab stellen|Timer für deine Öfen nutzen",
@@ -1069,5 +1069,6 @@
   "celular.draft.theme.anime": "Anime",
   "celular.draft.theme.games": "Videospiele",
   "celular.draft.theme.soccer": "Fußball",
-  "celular.draft.theme.food": "Essen"
+  "celular.draft.theme.food": "Essen",
+  "celular.pocket.empty": "Handy-Platz"
 }

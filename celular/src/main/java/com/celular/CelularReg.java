@@ -107,6 +107,6 @@ public final class CelularReg {
                 return ph.color;
             }
         }
-        return -1;
+        return Bolsillo.de(p).getItem() instanceof PhoneItem ph ? ph.color : -1;
     }
 }

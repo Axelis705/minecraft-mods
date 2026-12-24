@@ -332,9 +332,9 @@
   "celular.app.flash": "Фонарик",
   "celular.flash.on": "On",
   "celular.flash.off": "Off",
-  "celular.flash.hint": "Close the phone and aim: the light goes where you look while it's in your hand.",
-  "celular.flash.need_hand": "Hold the phone in your hand to use the flashlight",
-  "celular.flash.off_msg": "Flashlight off (you let go of the phone)",
+  "celular.flash.hint": "Закройте телефон и смотрите: свет идёт от телефона туда, куда вы глядите.",
+  "celular.flash.need_hand": "Для фонарика нужен телефон",
+  "celular.flash.off_msg": "Фонарик выключен (телефона больше нет)",
   "celular.flash.key": "Flashlight key: %s",
   "celular.flash.key_tip": "Tip: set a key in Options > Controls > Phone to turn it on without opening the phone.",
   "key.celular.flashlight": "Flashlight (on/off)",
@@ -999,7 +999,7 @@
   "celular.store.use.patreon": "Откройте, чтобы увидеть имена",
   "celular.store.tag.flash": "Свет на ладони",
   "celular.store.about.flash": "Светит туда, куда смотрите, без факелов.",
-  "celular.store.use.flash": "Включите|Закройте телефон и держите в руке|Назначьте клавишу в Управлении",
+  "celular.store.use.flash": "Включите|Закройте телефон: светит даже из кармана|Назначьте клавишу в Управлении",
   "celular.store.tag.notes": "Заметки, будильники и таймер",
   "celular.store.about.notes": "Записывайте дела, ставьте будильники по времени игры, засекайте время.",
   "celular.store.use.notes": "Напишите заметку и нажмите Enter|Будильник — во второй вкладке|Таймер пригодится для печей",
@@ -1069,5 +1069,6 @@
   "celular.draft.theme.anime": "Аниме",
   "celular.draft.theme.games": "Видеоигры",
   "celular.draft.theme.soccer": "Футбол",
-  "celular.draft.theme.food": "Еда"
+  "celular.draft.theme.food": "Еда",
+  "celular.pocket.empty": "Место для телефона"
 }

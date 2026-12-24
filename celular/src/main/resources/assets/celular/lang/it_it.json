@@ -332,9 +332,9 @@
   "celular.app.flash": "Torcia",
   "celular.flash.on": "On",
   "celular.flash.off": "Off",
-  "celular.flash.hint": "Close the phone and aim: the light goes where you look while it's in your hand.",
-  "celular.flash.need_hand": "Hold the phone in your hand to use the flashlight",
-  "celular.flash.off_msg": "Flashlight off (you let go of the phone)",
+  "celular.flash.hint": "Chiudi il telefono e punta: la luce esce dal telefono verso dove guardi.",
+  "celular.flash.need_hand": "Ti serve un telefono per usare la torcia",
+  "celular.flash.off_msg": "Torcia spenta (non hai più il telefono)",
   "celular.flash.key": "Flashlight key: %s",
   "celular.flash.key_tip": "Tip: set a key in Options > Controls > Phone to turn it on without opening the phone.",
   "key.celular.flashlight": "Flashlight (on/off)",
@@ -999,7 +999,7 @@
   "celular.store.use.patreon": "Aprila per vedere i nomi",
   "celular.store.tag.flash": "Luce nel palmo della mano",
   "celular.store.about.flash": "Illumina dove guardi, senza torce.",
-  "celular.store.use.flash": "Accendila|Chiudi il telefono e tienilo in mano|Assegna un tasto in Comandi",
+  "celular.store.use.flash": "Accendila|Chiudi il telefono: illumina anche dalla tasca|Assegna un tasto in Comandi",
   "celular.store.tag.notes": "Note, sveglie e timer",
   "celular.store.about.notes": "Segna promemoria, imposta sveglie con l'ora di gioco e misura il tempo.",
   "celular.store.use.notes": "Scrivi una nota e premi Invio|Imposta una sveglia nella seconda scheda|Usa il timer per le fornaci",
@@ -1069,5 +1069,6 @@
   "celular.draft.theme.anime": "Anime",
   "celular.draft.theme.games": "Videogiochi",
   "celular.draft.theme.soccer": "Calcio",
-  "celular.draft.theme.food": "Cibo"
+  "celular.draft.theme.food": "Cibo",
+  "celular.pocket.empty": "Posto del telefono"
 }

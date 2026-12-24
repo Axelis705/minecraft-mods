@@ -687,6 +687,68 @@ public final class AutoTest {
         });
     }
 
+    /** La K sin mover las cosas, y el lugar del celular en el inventario. */
+    private static void bolsillo(Minecraft mc) {
+        add("espada en la mano", 1200, () -> {
+            close();
+            Prefs.lockScreen = false;
+            cmd("clear @a");
+            cmd("item replace entity @a hotbar.0 with minecraft:diamond_sword");
+            cmd("item replace entity @a inventory.4 with celular:phone_red");
+            cmd("tp @a 0.5 -60 6.5 180 0");
+            ClientHooks.select(mc.player.getInventory(), 0);
+        });
+        photo("f_k_con_espada", 1500, () -> ClientHooks.openPhone(com.celular.CelularReg.phoneColor(mc.player)));
+        add("espada sigue ahí", 100, () -> check(mc.player.getMainHandItem().getItem() == net.minecraft.world.item.Items.DIAMOND_SWORD
+                && com.celular.Bolsillo.celular(mc.player.getOffhandItem()) && ClientHooks.selected(mc.player.getInventory()) == 0, "k_no_quita_lo_de_la_mano"));
+        photo("f_k_con_espada_afuera", 1300, () -> mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+        add("cerrar celular", 700, () -> {
+            close();
+            mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+        });
+        add("todo en su lugar", 100, () -> check(mc.player.getOffhandItem().isEmpty() && mc.player.getMainHandItem().getItem() == net.minecraft.world.item.Items.DIAMOND_SWORD
+                && com.celular.Bolsillo.celular(mc.player.getInventory().getItem(13)), "k_todo_en_su_lugar"));
+        add("supervivencia", 900, () -> cmd("gamemode survival @a"));
+        photo("f_bolsillo_vacio", 1200, () -> ClientHooks.open(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player)));
+        add("celular en el cursor", 900, () -> onServer(sp -> {
+            sp.containerMenu.setCarried(sp.getInventory().getItem(13).copy());
+            sp.getInventory().setItem(13, ItemStack.EMPTY);
+            sp.containerMenu.broadcastChanges();
+        }));
+        add("ponerlo", 900, () -> {
+            check(com.celular.Bolsillo.celular(mc.player.containerMenu.getCarried()), "bolsillo_cursor");
+            BolsilloSlot.ultimo.prueba();
+        });
+        photo("f_bolsillo_puesto", 300, () -> check(com.celular.Bolsillo.celular(com.celular.Bolsillo.mio) && mc.player.containerMenu.getCarried().isEmpty()
+                && ClientHooks.hasPhone(), "bolsillo_puesto"));
+        add("morir", 1500, () -> {
+            close();
+            cmd("gamerule doImmediateRespawn true");
+            cmd("kill @a");
+        });
+        add("sigue en el bolsillo", 1500, () -> {
+            check(com.celular.Bolsillo.celular(com.celular.Bolsillo.mio), "bolsillo_despues_de_morir");
+            onServer(sp -> log("bolsillo en el servidor=" + com.celular.Bolsillo.texto(com.celular.Bolsillo.de(sp))));
+            cmd("tp @a 0.5 -60 6.5 180 0");
+        });
+        photo("f_bolsillo_abierto", 1500, () -> ClientHooks.openPhone(com.celular.CelularReg.phoneColor(mc.player)));
+        add("sacarlo", 1200, () -> {
+            check(cel().color == 1 || com.celular.CelularReg.phoneColor(mc.player) >= 0, "bolsillo_k");
+            ClientHooks.open(new net.minecraft.client.gui.screens.inventory.InventoryScreen(mc.player));
+        });
+        add("sacarlo (clic)", 900, () -> BolsilloSlot.ultimo.prueba());
+        add("sacado", 900, () -> {
+            check(com.celular.Bolsillo.mio.isEmpty() && com.celular.Bolsillo.celular(mc.player.containerMenu.getCarried()), "bolsillo_sacar");
+            close();
+            cmd("gamemode creative @a");
+            cmd("clear @a");
+            cmd("item replace entity @a hotbar.0 with celular:phone");
+            cmd("item replace entity @a hotbar.1 with celular:speaker");
+            cmd("item replace entity @a hotbar.2 with celular:headphones");
+            Prefs.lockScreen = true;
+        });
+    }
+
     private static int draftFotos;
 
     /** Un turno mío en la prueba de Draft!: si me alcanza y no va muy cara, doy $1 más; si no, paso. */
@@ -933,6 +995,7 @@ public final class AutoTest {
         diseno(mc);
         novedades(mc);
         juegos(mc);
+        bolsillo(mc);
         enElMundo(mc);
         // ---- el celular abierto: bloqueo, inicio y cada app (pantalla de 240 de alto: la más chica que da el juego)
         photo("1_bloqueo", 1800, () -> ClientHooks.openPhone(0));
