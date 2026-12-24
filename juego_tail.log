@@ -1,0 +1,300 @@
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[09:54:38] [Render thread] [ERROR] java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@1.20.1/com.mojang.blaze3d.audio.Library.m_193472_(Library.java:283)
+	at TRANSFORMER/minecraft@1.20.1/com.mojang.blaze3d.audio.Library.m_231084_(Library.java:153)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.sounds.SoundEngine.m_120323_(SoundEngine.java:104)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.sounds.SoundEngine.m_120239_(SoundEngine.java:96)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.sounds.SoundManager.m_5787_(SoundManager.java:125)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.sounds.SoundManager.m_5787_(SoundManager.java:40)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.packs.resources.SimplePreparableReloadListener.m_10789_(SimplePreparableReloadListener.java:13)
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718)
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.packs.resources.SimpleReloadInstance.m_143940_(SimpleReloadInstance.java:69)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.main.Main.main(Main.java:218)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.10/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.10/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.10/net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+[09:54:38] [Render thread] [INFO] Created: 1024x1024x4 minecraft:textures/atlas/blocks.png-atlas
+[09:54:38] [Render thread] [INFO] Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[09:54:38] [Render thread] [INFO] Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[09:54:38] [Render thread] [INFO] Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[09:54:38] [Render thread] [INFO] Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[09:54:38] [Render thread] [INFO] Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[09:54:38] [Render thread] [INFO] Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[09:54:38] [Render thread] [INFO] Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[09:54:38] [Render thread] [INFO] Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[09:54:39] [Render thread] [WARN] Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[09:54:39] [Render thread] [INFO] Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[09:54:39] [Render thread] [INFO] Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[09:54:39] [Render thread] [INFO] Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[09:54:39] [Render thread] [INFO] Injecting existing registry data into this CLIENT instance
+[09:54:40] [Render thread] [INFO] Loaded 7 recipes
+[09:54:40] [Render thread] [INFO] Loaded 1271 advancements
+[09:54:40] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.gl.device.GLRenderDevice$ImmediateDrawCommandList, which may cause instability.
+[09:54:40] [Server thread] [INFO] Starting integrated minecraft server version 1.20.1
+[09:54:40] [Server thread] [INFO] Generating keypair
+[09:54:41] [Server thread] [INFO] Preparing start region for dimension minecraft:overworld
+[09:54:42] [Render thread] [INFO] Preparando área de aparición: 0 %
+[09:54:42] [Render thread] [INFO] Preparando área de aparición: 0 %
+[09:54:42] [Render thread] [INFO] Preparando área de aparición: 0 %
+[09:54:42] [Render thread] [INFO] Preparando área de aparición: 0 %
+[09:54:43] [Render thread] [INFO] Preparando área de aparición: 22 %
+[09:54:43] [Server thread] [INFO] Successfully initialized permission handler forge:default_handler
+[09:54:43] [Render thread] [INFO] Time elapsed: 2287 ms
+[09:54:43] [Server thread] [INFO] Changing view distance to 5, from 10
+[09:54:43] [Server thread] [INFO] Changing simulation distance to 5, from 0
+[09:54:43] [Render thread] [WARN] Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[09:54:44] [Netty Local Client IO #0] [INFO] Connected to a modded server.
+[09:54:44] [Server thread] [INFO] Axelis[local:E:e099fb8d] logged in with entity id 1 at (9.5, -60.0, -3.5)
+[09:54:44] [Server thread] [INFO] Axelis se conectó
+[09:54:44] [Render thread] [INFO] Reloading pipeline on dimension change: null => NamespacedId{namespace='minecraft', name='overworld'}
+[09:54:44] [Render thread] [INFO] Creating pipeline for dimension NamespacedId{namespace='minecraft', name='overworld'}
+[09:54:44] [Render thread] [INFO] Starting custom uniform resolving
+[09:54:45] [Render thread] [WARN] [Patcher] gl_FragColor is not supported yet, please use gl_FragData! Assuming that the shaderpack author intended to use gl_FragData[0]...
+[09:54:47] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.RenderSectionManager, which may cause instability.
+[09:54:47] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.compile.tasks.ChunkBuilderMeshingTask, which may cause instability.
+[09:54:47] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.vertex.format.ChunkMeshFormats, which may cause instability.
+[09:54:47] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.vertex.format.ChunkMeshAttribute, which may cause instability.
+[09:54:47] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.gl.attribute.GlVertexFormat$Builder, which may cause instability.
+[09:54:47] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.gl.attribute.GlVertexAttributeFormat, which may cause instability.
+[09:54:47] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.DefaultChunkRenderer, which may cause instability.
+[09:54:47] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.ShaderChunkRenderer, which may cause instability.
+[09:54:47] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.compile.ChunkBuildBuffers, which may cause instability.
+[09:54:47] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.vertex.builder.ChunkMeshBufferBuilder, which may cause instability.
+[09:54:47] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.compile.buffers.BakedChunkModelBuilder, which may cause instability.
+[09:54:47] [Render thread] [WARN] Error loading class: net/fabricmc/fabric/api/blockview/v2/FabricBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.blockview.v2.FabricBlockView)
+[09:54:47] [Render thread] [WARN] Error loading class: net/fabricmc/fabric/api/rendering/data/v1/RenderAttachedBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.rendering.data.v1.RenderAttachedBlockView)
+[09:54:47] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.model.light.smooth.SmoothLightPipeline, which may cause instability.
+[09:54:47] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.model.light.flat.FlatLightPipeline, which may cause instability.
+[09:54:47] [Render thread] [INFO] Started 1 worker threads
+[09:54:47] [Render thread] [INFO] AUTOTEST inicio pasos=121
+[09:54:47] [Render thread] [INFO] Loaded 2 advancements
+[09:54:47] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.gl.shader.ShaderType, which may cause instability.
+[09:54:47] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.gl.shader.GlProgram, which may cause instability.
+[09:54:48] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.vertex.serializers.VertexSerializerRegistryImpl, which may cause instability.
+[09:54:51] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.region.RenderRegion$DeviceResources, which may cause instability.
+[09:54:57] [Server thread] [INFO] La regla sendCommandFeedback cambió a "false"
+[09:54:57] [Server thread] [INFO] La regla logAdminCommands cambió a "false"
+[09:55:00] [Server thread] [INFO] Modo de juego de Axelis cambiado a Creativo
+[09:55:00] [Server thread] [INFO] Tiempo ajustado a 6000
+[09:55:00] [Server thread] [INFO] La regla doDaylightCycle cambió a "false"
+[09:55:00] [Server thread] [INFO] Cambiando el tiempo a soleado
+[09:55:00] [Server thread] [INFO] La regla doWeatherCycle cambió a "false"
+[09:55:00] [Server thread] [INFO] La regla randomTickSpeed cambió a "0"
+[09:55:00] [Server thread] [INFO] La regla doMobSpawning cambió a "false"
+[09:55:00] [Server thread] [INFO] No se encontraron ítems en el inventario de Axelis
+[09:55:00] [Server thread] [INFO] Espacio en Axelis reemplazado con [Celular]
+[09:55:00] [Server thread] [INFO] Espacio en Axelis reemplazado con [Bocina Bluetooth]
+[09:55:00] [Server thread] [INFO] Espacio en Axelis reemplazado con [Audífonos]
+[09:55:00] [Server thread] [INFO] Bloque en 6, -60, -6 cambiado
+[09:55:00] [Server thread] [INFO] Bloque en 8, -60, -6 cambiado
+[09:55:00] [Server thread] [INFO] Bloque en 7, -60, -7 cambiado
+[09:55:00] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 6.500000
+[09:55:00] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.immediate.model.BakedModelEncoder, which may cause instability.
+[09:55:12] [Server thread] [INFO] 999 bloque(s) llenado(s) con éxito
+[09:55:12] [Server thread] [INFO] 910 bloque(s) llenado(s) con éxito
+[09:55:12] [Server thread] [INFO] 825 bloque(s) llenado(s) con éxito
+[09:55:12] [Server thread] [INFO] 744 bloque(s) llenado(s) con éxito
+[09:55:12] [Server thread] [INFO] 667 bloque(s) llenado(s) con éxito
+[09:55:12] [Server thread] [INFO] 594 bloque(s) llenado(s) con éxito
+[09:55:12] [Server thread] [INFO] 525 bloque(s) llenado(s) con éxito
+[09:55:12] [Server thread] [INFO] 460 bloque(s) llenado(s) con éxito
+[09:55:12] [Server thread] [INFO] 399 bloque(s) llenado(s) con éxito
+[09:55:12] [Server thread] [INFO] 342 bloque(s) llenado(s) con éxito
+[09:55:12] [Server thread] [INFO] 289 bloque(s) llenado(s) con éxito
+[09:55:12] [Server thread] [INFO] Elemento "minecraft:oak" colocado en -14, -60, 84
+[09:55:12] [Server thread] [INFO] Elemento "minecraft:birch" colocado en 15, -60, 86
+[09:55:12] [Server thread] [INFO] Elemento "minecraft:birch" colocado en -19, -60, 78
+[09:55:12] [Server thread] [INFO] Elemento "minecraft:oak" colocado en 20, -60, 77
+[09:55:12] [Server thread] [INFO] Elemento "minecraft:oak" colocado en -8, -60, 90
+[09:55:12] [Server thread] [INFO] Entidad Vaca generada
+[09:55:12] [Server thread] [INFO] Entidad Oveja generada
+[09:55:12] [Server thread] [INFO] Entidad Cerdo generada
+[09:55:12] [Server thread] [INFO] Entidad Vaca generada
+[09:55:12] [Server thread] [INFO] 136 bloque(s) llenado(s) con éxito
+[09:55:12] [Server thread] [INFO] 136 bloque(s) llenado(s) con éxito
+[09:55:12] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 60.500000
+[09:55:13] [Render thread] [INFO] Shaders: se encontró net.irisshaders.iris.api.v0.IrisApi
+[09:55:38] [Render thread] [INFO] AUTOTEST foto c_letras_contigo
+[09:55:39] [Render thread] [INFO] AUTOTEST ok: letras_contigo 0 8
+[09:55:46] [Render thread] [INFO] AUTOTEST foto c_letras_anillo
+[09:55:47] [Render thread] [INFO] AUTOTEST ok: letras_anillo 7 8
+[09:55:54] [Render thread] [INFO] AUTOTEST foto c_letras_cielo
+[09:55:55] [Render thread] [INFO] AUTOTEST ok: letras_cielo 1 8
+[09:56:01] [Render thread] [INFO] AUTOTEST foto c_letras_criaturas
+[09:56:02] [Render thread] [INFO] AUTOTEST ok: letras_criaturas 2 8
+[09:56:09] [Render thread] [INFO] AUTOTEST foto c_letras_cerro
+[09:56:10] [Render thread] [INFO] AUTOTEST ok: letras_cerro 3 8
+[09:56:17] [Render thread] [INFO] AUTOTEST foto c_letras_camino
+[09:56:18] [Render thread] [INFO] AUTOTEST ok: letras_camino 0 8
+[09:56:18] [Server thread] [INFO] Axelis teletransportado a 48.500000, -59.000000, 58.500000
+[09:56:25] [Render thread] [INFO] AUTOTEST foto c_letras_pared
+[09:56:26] [Render thread] [INFO] AUTOTEST ok: letras_pared 5 8
+[09:56:26] [Server thread] [INFO] Axelis teletransportado a 97.500000, -60.000000, 60.500000
+[09:56:40] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_suelo
+[09:56:41] [Render thread] [INFO] AUTOTEST ok: letras_terreno_suelo 8 1
+[09:56:45] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_suelo_abre
+[09:56:46] [Render thread] [INFO] AUTOTEST ok: letras_terreno_suelo_abre 8 1
+[09:56:51] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_suelo_brota
+[09:56:52] [Render thread] [INFO] AUTOTEST ok: letras_terreno_suelo_brota 8 1
+[09:56:52] [Server thread] [INFO] 1247 bloque(s) llenado(s) con éxito
+[09:56:59] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_lava_sale
+[09:57:01] [Render thread] [INFO] AUTOTEST ok: letras_terreno_lava_sale 8 2
+[09:57:05] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_lava
+[09:57:06] [Render thread] [INFO] AUTOTEST ok: letras_terreno_lava 8 2
+[09:57:06] [Server thread] [INFO] 1247 bloque(s) llenado(s) con éxito
+[09:57:14] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_agua_sale
+[09:57:15] [Render thread] [INFO] AUTOTEST ok: letras_terreno_agua_sale 8 3
+[09:57:19] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_agua
+[09:57:20] [Render thread] [INFO] AUTOTEST ok: letras_terreno_agua 8 3
+[09:57:21] [Server thread] [INFO] 1247 bloque(s) llenado(s) con éxito
+[09:57:21] [Server thread] [INFO] 1935 bloque(s) llenado(s) con éxito
+[09:57:28] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_piedra_rompe
+[09:57:29] [Render thread] [INFO] AUTOTEST ok: letras_terreno_piedra_rompe 8 4
+[09:57:33] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_piedra
+[09:57:34] [Render thread] [INFO] AUTOTEST ok: letras_terreno_piedra 8 4
+[09:57:35] [Server thread] [INFO] Bloque en 85, -60, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 92, -55, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 99, -50, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 106, -58, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 113, -53, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 120, -48, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 87, -56, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 94, -51, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 101, -59, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 108, -54, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 115, -49, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 122, -57, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 89, -52, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 96, -60, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 103, -55, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 110, -50, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 117, -58, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 124, -53, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 91, -48, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 98, -56, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 105, -51, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 112, -59, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 119, -54, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 86, -49, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 93, -57, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 100, -52, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 107, -60, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 114, -55, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 121, -50, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 88, -58, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 95, -53, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 102, -48, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 109, -56, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 116, -51, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 123, -59, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 90, -54, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 97, -49, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 104, -57, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 111, -52, 71 cambiado
+[09:57:35] [Server thread] [INFO] Bloque en 118, -60, 71 cambiado
+[09:57:42] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_cueva_rompe
+[09:57:43] [Render thread] [INFO] AUTOTEST ok: letras_terreno_cueva_rompe 8 5
+[09:57:47] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_cueva
+[09:57:48] [Render thread] [INFO] AUTOTEST ok: letras_terreno_cueva 8 5
+[09:57:49] [Server thread] [INFO] 1975 bloque(s) llenado(s) con éxito
+[09:57:49] [Server thread] [INFO] 196 bloque(s) llenado(s) con éxito
+[09:57:49] [Server thread] [INFO] 9 bloque(s) llenado(s) con éxito
+[09:57:56] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_arbol_abre
+[09:57:57] [Render thread] [INFO] AUTOTEST ok: letras_terreno_arbol_abre 8 6
+[09:58:02] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_arbol_sale
+[09:58:03] [Render thread] [INFO] AUTOTEST ok: letras_terreno_arbol_sale 8 6
+[09:58:07] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_arbol
+[09:58:08] [Render thread] [INFO] AUTOTEST ok: letras_terreno_arbol 8 6
+[09:58:09] [Server thread] [INFO] 202 bloque(s) llenado(s) con éxito
+[09:58:12] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 60.500000
+[09:58:17] [Render thread] [INFO] AUTOTEST foto c_letras_cerro_brota
+[09:58:18] [Server thread] [INFO] Axelis teletransportado a -13.500000, -60.000000, 79.500000
+[09:58:25] [Render thread] [INFO] AUTOTEST foto c_letras_arbol
+[09:58:26] [Server thread] [INFO] 81 bloque(s) llenado(s) con éxito
+[09:58:26] [Server thread] [INFO] Axelis teletransportado a 0.500000, 184.000000, 60.500000
+[09:58:26] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.immediate.CloudRenderer, which may cause instability.
+[09:58:26] [Render thread] [WARN] Shader clouds could not find uniform named ModelViewMat in the specified shader program.
+[09:58:26] [Render thread] [WARN] Shader clouds could not find uniform named ProjMat in the specified shader program.
+[09:58:26] [Render thread] [WARN] Shader clouds could not find uniform named ColorModulator in the specified shader program.
+[09:58:26] [Render thread] [WARN] Shader clouds could not find uniform named FogStart in the specified shader program.
+[09:58:26] [Render thread] [WARN] Shader clouds could not find uniform named FogEnd in the specified shader program.
+[09:58:26] [Render thread] [WARN] Shader clouds could not find uniform named FogColor in the specified shader program.
+[09:58:42] [Render thread] [INFO] AUTOTEST foto c_letras_nubes_cielo
+[09:58:43] [Server thread] [INFO] Axelis teletransportado a 0.500000, 184.000000, 60.500000
+[09:58:49] [Render thread] [INFO] AUTOTEST foto c_letras_nubes_contigo
+[09:58:50] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 20.500000
+[09:58:56] [Render thread] [INFO] AUTOTEST ok: letras_piso
+[09:58:58] [Render thread] [INFO] AUTOTEST foto c_letras_piso_antes
+[09:59:00] [Server thread] [INFO] Axelis teletransportado a 4.500000, -60.000000, 11.500000
+[09:59:07] [Render thread] [INFO] AUTOTEST foto c_letras_piso_despues
+[09:59:08] [Server thread] [INFO] Axelis teletransportado a 4.500000, -60.000000, -2.500000
+[09:59:11] [Render thread] [INFO] AUTOTEST foto c_letras_se_queda_atras
+[09:59:12] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 60.500000
+[09:59:16] [Render thread] [INFO] AUTOTEST foto c_letras_sin_neon
+[09:59:18] [Server thread] [INFO] No se rellenaron bloques
+[09:59:18] [Server thread] [INFO] Hay demasiados bloques en el área especificada (el máximo es 32768, se especificaron 36905)
+[09:59:18] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 26.500000
+[09:59:30] [Render thread] [INFO] AUTOTEST foto c_letras_corriendo_1
+[09:59:38] [Render thread] [INFO] AUTOTEST foto c_letras_corriendo_2
+[09:59:46] [Render thread] [INFO] AUTOTEST foto c_letras_corriendo_3
+[09:59:54] [Render thread] [INFO] AUTOTEST foto c_letras_corriendo_4
+[10:00:01] [Render thread] [INFO] AUTOTEST foto c_letras_corriendo_5
+[10:00:03] [Render thread] [INFO] AUTOTEST ok: letras_corriendo fuera=13 de 55 velocidad=5.1
+[10:00:03] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 60.500000
+[10:00:12] [Render thread] [INFO] AUTOTEST foto c_letras_yo_afuera
+[10:00:22] [Render thread] [INFO] AUTOTEST foto c_yo_escribiendo
+[10:00:28] [Render thread] [INFO] AUTOTEST foto c_yo_escribiendo_atras
+[10:00:35] [Render thread] [INFO] AUTOTEST foto c_yo_guardado
+[10:00:36] [Server thread] [INFO] Tiempo ajustado a 18000
+[10:00:36] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 60.500000
+[10:00:47] [Render thread] [INFO] AUTOTEST foto c_linterna_suelo
+[10:00:48] [Render thread] [INFO] AUTOTEST ok: linterna_cadena 4 caras=123
+[10:00:49] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 60.500000
+[10:00:55] [Render thread] [INFO] AUTOTEST foto c_linterna_lejos
+[10:00:56] [Server thread] [INFO] Axelis teletransportado a 48.500000, -59.000000, 58.500000
+[10:01:02] [Render thread] [INFO] AUTOTEST foto c_linterna_pared
+[10:01:03] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 60.500000
+[10:01:09] [Render thread] [INFO] AUTOTEST foto c_linterna_afuera
+[10:01:16] [Render thread] [INFO] AUTOTEST foto c_linterna_de_frente
+[10:01:23] [Render thread] [INFO] AUTOTEST ok: linterna_apagada 0
+[10:01:23] [Server thread] [INFO] Tiempo ajustado a 6000
+[10:01:23] [Server thread] [INFO] Espacio en Axelis reemplazado con [Celular]
+[10:01:23] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 6.500000
+[10:01:24] [Render thread] [INFO] AUTOTEST AUTOTEST_FIN fotos=43 fallos=0
+[10:01:41] [Render thread] [INFO] Stopping!
+[10:01:41] [Server thread] [INFO] Axelis lost connection: Desconectado/a
+[10:01:41] [Server thread] [INFO] Axelis se desconectó
+[10:01:41] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[10:01:41] [Server thread] [INFO] Stopping server
+[10:01:41] [Server thread] [INFO] Saving players
+[10:01:41] [Server thread] [INFO] Saving worlds
+[10:01:41] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[10:01:41] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[10:01:41] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[10:01:41] [Server thread] [INFO] ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[10:01:41] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[10:01:41] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[10:01:41] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
+[10:01:41] [Render thread] [INFO] Stopping worker threads
