@@ -74,4 +74,16 @@ for pre in ${DIAG_LISTA:-}; do
     esac | sed "s|^|$(basename "$(dirname "$j")")/$(basename "$j"): |"
   done | sort -u | head -300
 done
+# archivos de texto (shaders, efectos...): DIAG_ARCHIVOS="assets/minecraft/post_effect/ assets/minecraft/shaders/post/blit.fsh"
+if [ -n "${DIAG_ARCHIVOS:-}" ]; then
+  todos=$(find "$HOME/.gradle" "$HOME/.m2" "$HOME/.mavenizer" "$dir" -name '*.jar' -size +500k 2>/dev/null | grep -F -- "${DIAG_MC:-.}")
+  for a in $DIAG_ARCHIVOS; do
+    for j in $todos; do
+      l=$(unzip -l "$j" 2>/dev/null | awk '{print $4}' | grep "^$a" | grep -v '/$' | head -40)
+      [ -z "$l" ] && continue
+      for x in $l; do echo "===== archivo $x"; unzip -p "$j" "$x" | head -160; echo; done
+      break
+    done
+  done
+fi
 exit 0

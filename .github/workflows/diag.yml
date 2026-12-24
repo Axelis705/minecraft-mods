@@ -23,6 +23,10 @@ on:
       lista:
         required: false
         default: ""
+      archivos:
+        description: 'Archivos de texto de los jar de Minecraft que se quieren ver (rutas o principios de ruta, separados por espacio)'
+        required: false
+        default: ""
       nombres:
         description: 'si: guarda la tabla de nombres de 1.20.1 (normal <-> SRG) en la rama nombres-1.20.1 y no hace nada más'
         required: false
@@ -82,4 +86,5 @@ jobs:
           DIAG_JAR: ${{ github.event.inputs.jar }}
           DIAG_LISTA: ${{ github.event.inputs.lista }}
           DIAG_LINEAS: '260'
+          DIAG_ARCHIVOS: ${{ github.event.inputs.archivos }}
         run: bash tools/javap_diag.sh gen/p ${{ github.event.inputs.clases }}
