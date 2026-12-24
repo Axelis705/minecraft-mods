@@ -1,0 +1,13 @@
+13	celular:sounds/notify.ogg	0.500	1.000	0.00	0.00	0.00	true	NONE	-483.50	64.62	588.50	-180.0	16.0	master
+24	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	-483.50	64.62	588.50	-180.0	16.0	master
+66	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	-483.50	64.62	588.50	-180.0	16.0	master
+100	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	-483.50	64.62	588.50	-180.0	16.0	master
+148	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	-483.50	64.62	588.50	-180.0	16.0	master
+182	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	-483.50	64.62	588.50	-180.0	16.0	master
+204	minecraft:sounds/step/grass1.ogg	0.150	1.000	-495.50	64.00	578.25	false	LINEAR	-483.50	64.62	588.50	-180.0	16.0	neutral
+224	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	-483.50	64.62	588.50	-180.0	16.0	master
+258	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	-483.50	64.62	588.50	-180.0	16.0	master
+300	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	-483.50	64.62	588.50	-180.0	16.0	master
+334	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	-483.50	64.62	588.50	-180.0	16.0	master
+375	celular:sounds/tap.ogg	0.350	1.000	0.00	0.00	0.00	true	NONE	-483.50	64.62	588.50	-180.0	16.0	master
+433	celular:sounds/like.ogg	0.500	1.200	0.00	0.00	0.00	true	NONE	-483.50	64.62	588.50	-180.0	16.0	master
