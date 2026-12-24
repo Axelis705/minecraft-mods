@@ -47,6 +47,36 @@ public final class Shaders {
         return pregunta(false);
     }
 
+    private static Method nombre;
+    private static boolean sinNombre;
+    private static long miradoAt;
+    private static boolean quema;
+
+    /**
+     * Paquetes que pintan de blanco puro todo lo que tiene luz propia (MakeUp): ahí el haz de la linterna sale como una bola blanca y el
+     * neón pierde su color, así que se dibujan de otra forma.
+     */
+    public static boolean quema() {
+        long now = System.currentTimeMillis();
+        if (now - miradoAt < 2000) {
+            return quema;
+        }
+        miradoAt = now;
+        quema = false;
+        if (enUso() && !sinNombre) {
+            try {
+                if (nombre == null) {
+                    nombre = Class.forName("net.irisshaders.iris.Iris").getMethod("getCurrentPackName");
+                }
+                quema = String.valueOf(nombre.invoke(null)).toLowerCase(java.util.Locale.ROOT).contains("makeup");
+            } catch (Throwable e) {
+                sinNombre = true;                  // otra versión de Oculus/Iris: se queda como los demás
+                com.celular.Celular.LOGGER.info("Shaders: no se pudo saber el nombre del paquete ({})", e.toString());
+            }
+        }
+        return quema;
+    }
+
     /** Se está dibujando el mundo visto desde el sol, para las sombras (ahí no van ni la luz de la linterna ni las letras). */
     public static boolean sombra() {
         return pregunta(true);

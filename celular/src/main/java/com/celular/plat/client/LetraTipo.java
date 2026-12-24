@@ -129,7 +129,7 @@ final class LetraTipo extends RenderType {
 
     static RenderType get(ResourceLocation tex, boolean arriba, boolean neon) {
         // con shaders, lo que tiene luz propia brilla muchísimo: perfecto para el neón; lo demás va como algo normal muy bien alumbrado
-        boolean sh = !neon && Shaders.enUso();
+        boolean sh = Shaders.enUso() && (!neon || Shaders.quema());
         return (sh ? arriba ? ENCIMA_SH : NORMAL_SH : arriba ? ENCIMA : NORMAL).computeIfAbsent(tex, t -> create((arriba ? "celular_letra_encima" : "celular_letra") + (sh ? "_sh" : ""),
                 DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1536, false, true,
                 CompositeState.builder().setShaderState(sh ? RENDERTYPE_ENTITY_TRANSLUCENT_SHADER : RENDERTYPE_ENTITY_TRANSLUCENT_EMISSIVE_SHADER)

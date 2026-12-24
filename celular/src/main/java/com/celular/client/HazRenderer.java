@@ -33,10 +33,12 @@ public class HazRenderer extends MundoRenderer<HazEntity, Haz.Foto> {
         }
         // un pincel por textura, y cada uno se termina antes de pedir el siguiente
         boolean sh = com.celular.plat.client.Shaders.enUso();        // los shaders multiplican la luz que se suma: mucho menos
-        capa(d, SPOT, f.spot, ps, sh ? 0.4F : 1F);
-        capa(d, HAZ, f.cono, ps, sh ? 0.12F : 1F);
-        capa(d, MOTA, f.motas, ps, sh ? 0.5F : 1F);
-        capa(d, HALO, f.halo, ps, sh ? 0.4F : 1F);
+        if (!com.celular.plat.client.Shaders.quema()) {
+            capa(d, SPOT, f.spot, ps, sh ? 0.4F : 1F);
+            capa(d, HAZ, f.cono, ps, sh ? 0.12F : 1F);
+            capa(d, MOTA, f.motas, ps, sh ? 0.5F : 1F);
+            capa(d, HALO, f.halo, ps, sh ? 0.4F : 1F);
+        }
         for (LetrasMundo.Lote l : f.letras) {
             VB vb = l.tipo == 1 ? d.pieza(l.tex) : l.tipo == 3 ? d.glow(l.tex) : d.texto(l.tex, l.encima, l.tipo == 4);
             int caras = l.tipo == 3 && !Draw.LUZ_DOS_CARAS ? 8 : 4;

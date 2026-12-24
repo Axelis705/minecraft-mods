@@ -319,7 +319,8 @@ final class LetrasMundo {
         // un pelito hacia la cámara, para que no se empalme con la palabra de atrás
         Vec3 cerca = LetrasHud.cam.subtract(q.p).normalize().scale(0.006 + 0.01 * q.s);
         Tinta g = new Tinta(), c = new Tinta();
-        g.abajo = g.arriba = g.offAbajo = g.offArriba = t.neon;
+        // con shaders el resplandor ya brilla solo: más oscuro, para que la letra se lea adentro
+        g.abajo = g.arriba = g.offAbajo = g.offArriba = com.celular.plat.client.Shaders.enUso() ? D.mix(t.neon, 0xFF000000, 0.45F) : t.neon;
         c.abajo = c.offAbajo = D.mix(t.neon, 0xFFFFFFFF, 0.55F);
         c.arriba = c.offArriba = D.mix(t.neon, 0xFFFFFFFF, 0.9F);
         g.alfaOff = c.alfaOff = 0;
