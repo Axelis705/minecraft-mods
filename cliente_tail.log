@@ -1,0 +1,400 @@
+[14:43:13] [Render thread] [INFO] AXCORE_AUTOTEST mejora hojas activa=false otro=CullLeaves
+[14:43:13] [Server thread] [INFO] Set Dev's game mode to Creative Mode
+[14:43:13] [Server thread] [INFO] Gamerule doMobSpawning is now set to: false
+[14:43:13] [Server thread] [INFO] Incorrect argument for command
+[14:43:13] [Server thread] [INFO] gamerule spawn_mobs false<--[HERE]
+[14:43:13] [Server thread] [INFO] Set the time to 6000
+[14:43:13] [Server thread] [INFO] Set the weather to clear
+[14:43:13] [Server thread] [INFO] Killed 82 entities
+[14:43:13] [Render thread] [INFO] [System] [CHAT] Your game mode has been updated to Creative Mode
+[14:43:14] [Render thread] [INFO] AXCORE_AUTOTEST estados=24261 compactados=0 dejados=0
+[14:43:14] [Render thread] [INFO] AXCORE_AUTOTEST ok: los estados de los bloques cambian bien (mal=0)
+[14:43:14] [Render thread] [INFO] AXCORE_AUTOTEST caras de modelos=0 compartidas=0
+[14:43:14] [Render thread] [INFO] AXCORE_AUTOTEST FALLO en estados de los bloques: java.lang.AssertionError: los bloques comparten su lista de vecinos
+[14:43:14] [Render thread] [ERROR] java.lang.AssertionError: los bloques comparten su lista de vecinos
+	at TRANSFORMER/axelis_core@2.1.0/com.axeliscore.test.ClientTest$Script.check(ClientTest.java:207)
+	at TRANSFORMER/axelis_core@2.1.0/com.axeliscore.test.RendimientoScenario.lambda$rendimiento$5(RendimientoScenario.java:113)
+	at TRANSFORMER/axelis_core@2.1.0/com.axeliscore.test.ClientTest$Script.lambda$add$0(ClientTest.java:162)
+	at TRANSFORMER/axelis_core@2.1.0/com.axeliscore.test.ClientTest$Script.step(ClientTest.java:144)
+	at TRANSFORMER/axelis_core@2.1.0/com.axeliscore.test.ClientTest.tick(ClientTest.java:96)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.main.Main.main(Main.java:218)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.10/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.10/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.10/net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+[14:43:15] [Server thread] [INFO] Successfully filled 450 block(s)
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Summoned new Cow
+[14:43:15] [Server thread] [INFO] Summoned new Pig
+[14:43:15] [Server thread] [INFO] Summoned new Sheep
+[14:43:15] [Server thread] [INFO] Summoned new Chicken
+[14:43:15] [Server thread] [INFO] Summoned new Villager
+[14:43:15] [Server thread] [INFO] Successfully filled 232 block(s)
+[14:43:15] [Server thread] [INFO] Teleported Dev to 0.500000, -60.000000, -3.500000
+[14:43:28] [Render thread] [INFO] AXCORE_AUTOTEST FPS granja tras la pared, apagado = 54.4 (criaturas tapadas 0 de 0, bloques tapados 0, mirar costó 0 us)
+[14:43:36] [Render thread] [INFO] AXCORE_AUTOTEST FPS granja tras la pared, PRENDIDO = 55.0 (criaturas tapadas 0 de 0, bloques tapados 0, mirar costó 0 us)
+[14:43:43] [Render thread] [INFO] AXCORE_AUTOTEST FPS granja tras la pared, apagado = 56.2 (criaturas tapadas 0 de 0, bloques tapados 0, mirar costó 0 us)
+[14:43:51] [Render thread] [INFO] AXCORE_AUTOTEST FPS granja tras la pared, PRENDIDO = 55.1 (criaturas tapadas 0 de 0, bloques tapados 0, mirar costó 0 us)
+[14:43:51] [Render thread] [INFO] AXCORE_AUTOTEST FALLO en pared: tapadas: java.lang.AssertionError: el enganche de las criaturas está puesto (0)
+[14:43:51] [Render thread] [ERROR] java.lang.AssertionError: el enganche de las criaturas está puesto (0)
+	at TRANSFORMER/axelis_core@2.1.0/com.axeliscore.test.ClientTest$Script.check(ClientTest.java:207)
+	at TRANSFORMER/axelis_core@2.1.0/com.axeliscore.test.RendimientoScenario.lambda$rendimiento$11(RendimientoScenario.java:135)
+	at TRANSFORMER/axelis_core@2.1.0/com.axeliscore.test.ClientTest$Script.lambda$add$0(ClientTest.java:162)
+	at TRANSFORMER/axelis_core@2.1.0/com.axeliscore.test.ClientTest$Script.step(ClientTest.java:144)
+	at TRANSFORMER/axelis_core@2.1.0/com.axeliscore.test.ClientTest.tick(ClientTest.java:96)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.main.Main.main(Main.java:218)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.10/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.10/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.10/net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+[14:43:52] [Render thread] [INFO] AXCORE_AUTOTEST foto rendimiento_1_pared
+[14:43:52] [Server thread] [INFO] Changed the block at 0, -59, 8
+[14:43:54] [Render thread] [INFO] AXCORE_AUTOTEST foto rendimiento_2_hueco_prendido
+[14:43:56] [Render thread] [INFO] AXCORE_AUTOTEST foto rendimiento_2_hueco_apagado
+[14:43:56] [Server thread] [INFO] Successfully filled 36 block(s)
+[14:43:57] [Render thread] [INFO] AXCORE_AUTOTEST foto rendimiento_3_ventana_apagado
+[14:43:59] [Render thread] [INFO] AXCORE_AUTOTEST foto rendimiento_3_ventana_prendido
+[14:44:00] [Server thread] [INFO] Successfully filled 450 block(s)
+[14:44:00] [Render thread] [INFO] AXCORE_AUTOTEST foto rendimiento_4_sin_pared
+[14:44:01] [Render thread] [INFO] AXCORE_AUTOTEST ok: sin pared se ven todas (0 tapadas)
+[14:44:06] [Render thread] [INFO] AXCORE_AUTOTEST FPS granja a la vista, prendido (lo que cuesta mirar) = 37.8 (criaturas tapadas 0 de 0, bloques tapados 0, mirar costó 0 us)
+[14:44:12] [Render thread] [INFO] AXCORE_AUTOTEST FPS granja a la vista, apagado = 39.2 (criaturas tapadas 0 de 0, bloques tapados 0, mirar costó 0 us)
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/462, l='ServerLevel[world]', x=-8.20, y=-60.00, z=11.00] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/471, l='ServerLevel[world]', x=-0.95, y=-60.00, z=11.00] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/476, l='ServerLevel[world]', x=6.30, y=-60.00, z=11.00] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/493, l='ServerLevel[world]', x=13.55, y=-60.00, z=11.00] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/498, l='ServerLevel[world]', x=-8.20, y=-60.00, z=12.60] died, message: 'Villager was killed'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/462, l='ClientLevel', x=-8.20, y=-60.00, z=11.00] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/471, l='ClientLevel', x=-0.95, y=-60.00, z=11.00] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/476, l='ClientLevel', x=6.30, y=-60.00, z=11.00] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/493, l='ClientLevel', x=13.55, y=-60.00, z=11.00] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/498, l='ClientLevel', x=-8.20, y=-60.00, z=12.60] died, message: 'Villager died'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/503, l='ServerLevel[world]', x=-0.95, y=-60.00, z=12.60] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/508, l='ServerLevel[world]', x=6.30, y=-60.00, z=12.60] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/513, l='ServerLevel[world]', x=13.55, y=-60.00, z=12.60] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/518, l='ServerLevel[world]', x=-8.20, y=-60.00, z=14.20] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/523, l='ServerLevel[world]', x=-0.95, y=-60.00, z=14.20] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/528, l='ServerLevel[world]', x=6.30, y=-60.00, z=14.20] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/533, l='ServerLevel[world]', x=13.55, y=-60.00, z=14.20] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/538, l='ServerLevel[world]', x=-8.20, y=-60.00, z=15.80] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/543, l='ServerLevel[world]', x=-0.95, y=-60.00, z=15.80] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/548, l='ServerLevel[world]', x=6.30, y=-60.00, z=15.80] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/553, l='ServerLevel[world]', x=13.55, y=-60.00, z=15.80] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/562, l='ServerLevel[world]', x=-8.20, y=-60.00, z=17.40] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/587, l='ServerLevel[world]', x=-0.95, y=-60.00, z=17.40] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/607, l='ServerLevel[world]', x=6.30, y=-60.00, z=17.40] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/633, l='ServerLevel[world]', x=13.55, y=-60.00, z=17.40] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/657, l='ServerLevel[world]', x=-8.20, y=-60.00, z=19.00] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/676, l='ServerLevel[world]', x=-0.95, y=-60.00, z=19.00] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/681, l='ServerLevel[world]', x=6.30, y=-60.00, z=19.00] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/686, l='ServerLevel[world]', x=13.55, y=-60.00, z=19.00] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/691, l='ServerLevel[world]', x=-8.20, y=-60.00, z=20.60] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/696, l='ServerLevel[world]', x=-0.95, y=-60.00, z=20.60] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/701, l='ServerLevel[world]', x=6.30, y=-60.00, z=20.60] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/706, l='ServerLevel[world]', x=13.55, y=-60.00, z=20.60] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/711, l='ServerLevel[world]', x=-8.20, y=-60.00, z=22.20] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/716, l='ServerLevel[world]', x=-0.95, y=-60.00, z=22.20] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/721, l='ServerLevel[world]', x=6.30, y=-60.00, z=22.20] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Villager Villager['Villager'/726, l='ServerLevel[world]', x=13.55, y=-60.00, z=22.20] died, message: 'Villager was killed'
+[14:44:12] [Server thread] [INFO] Killed 256 entities
+[14:44:12] [Server thread] [INFO] Successfully filled 232 block(s)
+[14:44:12] [Server thread] [INFO] Teleported Dev to 0.500000, -60.000000, -30.500000
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/503, l='ClientLevel', x=-0.95, y=-60.00, z=12.60] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/508, l='ClientLevel', x=6.30, y=-60.00, z=12.60] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/513, l='ClientLevel', x=13.55, y=-60.00, z=12.60] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/518, l='ClientLevel', x=-8.20, y=-60.00, z=14.20] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/523, l='ClientLevel', x=-0.95, y=-60.00, z=14.20] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/528, l='ClientLevel', x=6.30, y=-60.00, z=14.20] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/533, l='ClientLevel', x=13.55, y=-60.00, z=14.20] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/538, l='ClientLevel', x=-8.20, y=-60.00, z=15.80] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/543, l='ClientLevel', x=-0.95, y=-60.00, z=15.80] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/548, l='ClientLevel', x=6.30, y=-60.00, z=15.80] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/553, l='ClientLevel', x=13.55, y=-60.00, z=15.80] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/562, l='ClientLevel', x=-8.20, y=-60.00, z=17.40] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/587, l='ClientLevel', x=-0.95, y=-60.00, z=17.40] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/607, l='ClientLevel', x=6.30, y=-60.00, z=17.40] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/633, l='ClientLevel', x=13.55, y=-60.00, z=17.40] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/657, l='ClientLevel', x=-8.20, y=-60.00, z=19.00] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/676, l='ClientLevel', x=-0.95, y=-60.00, z=19.00] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/681, l='ClientLevel', x=6.30, y=-60.00, z=19.00] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/686, l='ClientLevel', x=13.55, y=-60.00, z=19.00] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/691, l='ClientLevel', x=-8.20, y=-60.00, z=20.60] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/696, l='ClientLevel', x=-0.95, y=-60.00, z=20.60] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/701, l='ClientLevel', x=6.30, y=-60.00, z=20.60] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/706, l='ClientLevel', x=13.55, y=-60.00, z=20.60] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/711, l='ClientLevel', x=-8.20, y=-60.00, z=22.20] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/716, l='ClientLevel', x=-0.95, y=-60.00, z=22.20] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/721, l='ClientLevel', x=6.30, y=-60.00, z=22.20] died, message: 'Villager died'
+[14:44:12] [Render thread] [INFO] Villager Villager['Villager'/726, l='ClientLevel', x=13.55, y=-60.00, z=22.20] died, message: 'Villager died'
+[14:44:14] [Server thread] [INFO] Killed 327 entities
+[14:44:17] [Server thread] [INFO] AXCORE_AUTOTEST ORBES unir=false cuantos=8 valen=391591
+[14:44:17] [Server thread] [INFO] Killed 59 entities
+[14:44:20] [Server thread] [INFO] AXCORE_AUTOTEST ORBES unir=true cuantos=8 valen=382459
+[14:44:20] [Server thread] [INFO] AXCORE_AUTOTEST FALLO la experiencia vale lo mismo (391591 y 382459)
+[14:44:20] [Server thread] [INFO] AXCORE_AUTOTEST ok: quedan pocos orbes (8)
+[14:44:21] [Server thread] [INFO] Teleported Dev to 0.500000, -60.000000, -3.500000
+[14:44:22] [Render thread] [INFO] AXCORE_AUTOTEST foto rendimiento_5_orbes_unidos
+[14:44:22] [Server thread] [INFO] Killed 8 entities
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 245 block(s)
+[14:44:22] [Server thread] [INFO] Successfully filled 9 block(s)
+[14:44:22] [Server thread] [INFO] Placed "minecraft:oak" at -5, -60, 7
+[14:44:22] [Server thread] [INFO] Placed "minecraft:birch" at 0, -60, 8
+[14:44:22] [Server thread] [INFO] Placed "minecraft:spruce" at 5, -60, 7
+[14:44:22] [Server thread] [INFO] Teleported Dev to 0.500000, -56.000000, 0.500000
+[14:44:34] [Render thread] [INFO] AXCORE_AUTOTEST FPS bosque, hojas de siempre = 44.6 (criaturas tapadas 0 de 0, bloques tapados 0, mirar costó 0 us)
+[14:44:34] [Render thread] [INFO] AXCORE_AUTOTEST foto rendimiento_6_hojas_siempre
+[14:44:44] [Render thread] [INFO] AXCORE_AUTOTEST FPS bosque, hojas ligeras = 47.2 (criaturas tapadas 0 de 0, bloques tapados 0, mirar costó 0 us)
+[14:44:44] [Render thread] [INFO] AXCORE_AUTOTEST foto rendimiento_6_hojas_ligeras
+[14:44:46] [Render thread] [INFO] AXCORE_AUTOTEST foto rendimiento_7_ajustes
+[14:44:46] [Render thread] [INFO] AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=10 fallos=3
+[14:44:46] [CullThread] [INFO] [dev.tr7zw.entityculling.CullTask:run:94]: Shutting down culling task!
+[14:44:46] [Render thread] [INFO] Stopping!
+[14:44:46] [Server thread] [INFO] Dev lost connection: Disconnected
+[14:44:46] [Server thread] [INFO] Dev left the game
+[14:44:46] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[14:44:47] [Server thread] [INFO] Stopping server
+[14:44:47] [Server thread] [INFO] Saving players
+[14:44:47] [Server thread] [INFO] Saving worlds
+[14:44:47] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[14:44:47] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[14:44:47] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[14:44:47] [Server thread] [INFO] ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[14:44:47] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[14:44:47] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[14:44:47] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved

@@ -1,0 +1,614 @@
+[14:42:38] [main/INFO]: ModLauncher running: args [--launchTarget, forgeclient, --fml.forgeVersion, 47.4.10, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, --username, Dev, --version, forge-1.20.1-47.4.10, --gameDir, /home/runner/juego, --assetsDir, /home/runner/pmc/assets, --assetIndex, 5, --uuid, 380df991f603344ca090369bad2a924a, --accessToken, ❄❄❄❄❄❄❄❄, --clientId, , --xuid, , --userType, , --versionType, release, --width, 1280, --height, 720, --quickPlaySingleplayer, prueba]
+[14:42:38] [main/INFO]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[14:42:38] [main/WARN]: Configuration file /home/runner/juego/config/fml.toml is not correct. Correcting
+[14:42:38] [main/INFO]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[14:42:38] [main/INFO]: Incorrect key [versionCheck] was corrected from null to true
+[14:42:38] [main/INFO]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[14:42:38] [main/INFO]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[14:42:38] [main/INFO]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[14:42:38] [main/INFO]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[14:42:38] [main/INFO]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[14:42:38] [main/INFO]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[14:42:38] [main/INFO]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[14:42:38] [main/INFO]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[14:42:38] [main/INFO]: Incorrect key [maxThreads] was corrected from null to -1
+[14:42:38] [main/INFO]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[14:42:38] [main/INFO]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[14:42:38] [main/INFO]: ImmediateWindowProvider not loading because splash screen is disabled
+[14:42:38] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/pmc/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2388!/ Service=ModLauncher Env=CLIENT
+[14:42:38] [main/INFO]: Found mod file Clumps-forge-1.20.1-12.0.0.4.jar of type MOD with provider {mods folder locator at /home/runner/juego/mods}
+[14:42:38] [main/INFO]: Found mod file core_prueba-1.0.0.jar of type MOD with provider {mods folder locator at /home/runner/juego/mods}
+[14:42:38] [main/INFO]: Found mod file cullleaves-forge-4.1.1+1.20.1.jar of type MOD with provider {mods folder locator at /home/runner/juego/mods}
+[14:42:38] [main/INFO]: Found mod file entityculling-forge-1.12.3-mc1.20.1.jar of type MOD with provider {mods folder locator at /home/runner/juego/mods}
+[14:42:38] [main/INFO]: Found mod file ferritecore-6.0.1-forge.jar of type MOD with provider {mods folder locator at /home/runner/juego/mods}
+[14:42:38] [main/INFO]: Found mod file modernfix-forge-5.29.1+mc1.20.1.jar of type MOD with provider {mods folder locator at /home/runner/juego/mods}
+[14:42:38] [main/WARN]: Mod file /home/runner/pmc/libraries/net/minecraftforge/fmlcore/1.20.1-47.4.10/fmlcore-1.20.1-47.4.10.jar is missing mods.toml file
+[14:42:38] [main/WARN]: Mod file /home/runner/pmc/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.4.10/javafmllanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[14:42:38] [main/WARN]: Mod file /home/runner/pmc/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.4.10/lowcodelanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[14:42:38] [main/WARN]: Mod file /home/runner/pmc/libraries/net/minecraftforge/mclanguage/1.20.1-47.4.10/mclanguage-1.20.1-47.4.10.jar is missing mods.toml file
+[14:42:38] [main/INFO]: Found mod file fmlcore-1.20.1-47.4.10.jar of type LIBRARY with provider net.minecraftforge.fml.loading.moddiscovery.MinecraftLocator@499b2a5c
+[14:42:38] [main/INFO]: Found mod file javafmllanguage-1.20.1-47.4.10.jar of type LANGPROVIDER with provider net.minecraftforge.fml.loading.moddiscovery.MinecraftLocator@499b2a5c
+[14:42:38] [main/INFO]: Found mod file lowcodelanguage-1.20.1-47.4.10.jar of type LANGPROVIDER with provider net.minecraftforge.fml.loading.moddiscovery.MinecraftLocator@499b2a5c
+[14:42:38] [main/INFO]: Found mod file mclanguage-1.20.1-47.4.10.jar of type LANGPROVIDER with provider net.minecraftforge.fml.loading.moddiscovery.MinecraftLocator@499b2a5c
+[14:42:38] [main/INFO]: Found mod file client-1.20.1-20230612.114412-srg.jar of type MOD with provider net.minecraftforge.fml.loading.moddiscovery.MinecraftLocator@499b2a5c
+[14:42:38] [main/INFO]: Found mod file forge-1.20.1-47.4.10-universal.jar of type MOD with provider net.minecraftforge.fml.loading.moddiscovery.MinecraftLocator@499b2a5c
+[14:42:38] [main/INFO]: Found 6 dependencies adding them to mods collection
+[14:42:38] [main/INFO]: Found mod file mixinextras-forge-0.4.1.jar of type GAMELIBRARY with provider net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator@7b22ec89
+[14:42:38] [main/INFO]: Found mod file TRender-1.0.18-1.20.1-forge-SNAPSHOT.jar of type MOD with provider net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator@7b22ec89
+[14:42:38] [main/INFO]: Found mod file midnightlib-1.9.2+1.20.1-forge.jar of type MOD with provider net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator@7b22ec89
+[14:42:38] [main/INFO]: Found mod file TRansition-1.0.29-1.20.1-forge-SNAPSHOT.jar of type MOD with provider net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator@7b22ec89
+[14:42:38] [main/INFO]: Found mod file axelis_core-2.1.0.jar of type MOD with provider net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator@7b22ec89
+[14:42:38] [main/INFO]: Found mod file MixinExtras-0.4.1.jar of type GAMELIBRARY with provider net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator@7b22ec89
+[14:42:39] [main/INFO]: Compatibility level set to JAVA_17
+[14:42:39] [main/INFO]: Launching target 'forgeclient' with arguments [--version, forge-1.20.1-47.4.10, --gameDir, /home/runner/juego, --assetsDir, /home/runner/pmc/assets, --uuid, 380df991f603344ca090369bad2a924a, --username, Dev, --assetIndex, 5, --accessToken, ❄❄❄❄❄❄❄❄, --clientId, , --xuid, , --userType, , --versionType, release, --width, 1280, --height, 720, --quickPlaySingleplayer, prueba]
+[14:42:40] [main/INFO]: Loaded configuration file for ModernFix 5.29.1+mc1.20.1: 115 options available, 0 override(s) found
+[14:42:40] [main/INFO]: Applying Nashorn fix
+[14:42:40] [main/INFO]: Applied Forge config corruption patch
+[14:42:40] [main/INFO]: Configuring Minecraft's max.bg.threads option with 1 threads
+[14:42:40] [main/WARN]: Error loading class: me/jellysquid/mods/sodium/client/render/chunk/compile/pipeline/BlockRenderer (java.lang.ClassNotFoundException: me.jellysquid.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer)
+[14:42:40] [main/WARN]: @Mixin target me.jellysquid.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer was not found cullleaves-neoforge.mixins.json:sodium.MixinBlockRenderer
+[14:42:40] [main/WARN]: Error loading class: me/jellysquid/mods/sodium/client/gui/SodiumGameOptionPages (java.lang.ClassNotFoundException: me.jellysquid.mods.sodium.client.gui.SodiumGameOptionPages)
+[14:42:40] [main/WARN]: @Mixin target me.jellysquid.mods.sodium.client.gui.SodiumGameOptionPages was not found cullleaves-neoforge.mixins.json:sodium.MixinSodiumGameOptionPages
+[14:42:40] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.4.1).
+[14:42:41] [pool-3-thread-1/INFO]: ModernFix reached bootstrap stage (5.174 s after launch)
+[14:42:41] [pool-3-thread-1/WARN]: @Final field delegatesByName:Ljava/util/Map; in modernfix-modernfix.mixins.json:perf.forge_registry_alloc.ForgeRegistryMixin should be final
+[14:42:41] [pool-3-thread-1/WARN]: @Final field delegatesByValue:Ljava/util/Map; in modernfix-modernfix.mixins.json:perf.forge_registry_alloc.ForgeRegistryMixin should be final
+[14:42:42] [pool-3-thread-1/INFO]: Vanilla bootstrap took 1089 milliseconds
+[14:42:44] [main/WARN]: Unrecognized user type: 
+[14:42:45] [Render thread/WARN]: Assets URL 'union:/home/runner/pmc/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23158!/assets/.mcassetsroot' uses unexpected schema
+[14:42:45] [Render thread/WARN]: Assets URL 'union:/home/runner/pmc/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23158!/data/.mcassetsroot' uses unexpected schema
+[14:42:45] [Render thread/INFO]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[14:42:45] [Render thread/ERROR]: Failed to verify authentication
+com.mojang.authlib.exceptions.InvalidCredentialsException: Status: 401
+	at com.mojang.authlib.exceptions.MinecraftClientHttpException.toAuthenticationException(MinecraftClientHttpException.java:56) ~[authlib-4.0.43.jar%2399!/:?]
+	at com.mojang.authlib.yggdrasil.YggdrasilUserApiService.fetchProperties(YggdrasilUserApiService.java:156) ~[authlib-4.0.43.jar%2399!/:?]
+	at com.mojang.authlib.yggdrasil.YggdrasilUserApiService.<init>(YggdrasilUserApiService.java:55) ~[authlib-4.0.43.jar%2399!/:?]
+	at com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService.createUserApiService(YggdrasilAuthenticationService.java:124) ~[authlib-4.0.43.jar%2399!/:?]
+	at net.minecraft.client.Minecraft.m_193585_(Minecraft.java:649) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.client.Minecraft.<init>(Minecraft.java:413) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:182) ~[forge-1.20.1-47.4.10.jar:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?]
+Caused by: com.mojang.authlib.exceptions.MinecraftClientHttpException: Status: 401
+	at com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:85) ~[authlib-4.0.43.jar%2399!/:?]
+	at com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:48) ~[authlib-4.0.43.jar%2399!/:?]
+	at com.mojang.authlib.yggdrasil.YggdrasilUserApiService.fetchProperties(YggdrasilUserApiService.java:129) ~[authlib-4.0.43.jar%2399!/:?]
+	... 20 more
+[14:42:45] [Render thread/INFO]: Setting user: Dev
+[14:42:45] [Render thread/INFO]: Bypassed Mojang DFU
+[14:42:45] [Render thread/INFO]: Instantiating Mojang DFU
+[14:42:46] [Datafixer Bootstrap/INFO]: 188 Datafixer optimizations took 118 milliseconds
+[14:42:46] [Render thread/INFO]: Backend library: LWJGL version 3.3.1 build 7
+[14:42:47] [modloading-worker-0/INFO]: [dev.tr7zw.trender.gui.impl.client.LibGuiClient:onInitializeClient:37]: [TRender] Initializing Client...
+[14:42:47] [modloading-worker-0/INFO]: Forge mod loading, version 47.4.10, for MC 1.20.1 with MCP 20230612.114412
+[14:42:47] [modloading-worker-0/INFO]: MinecraftForge v47.4.10 Initialized
+[14:42:48] [modloading-worker-0/INFO]: Axelis Core 2.1.0 (API 26)
+[14:42:48] [modloading-worker-0/INFO]: core_prueba usa Axelis Core 2.1.0 (API 26)
+[14:42:50] [Render thread/WARN]: Failed to initialize Linux Narrator. Make sure you have libflite installed!
+[14:42:50] [Render thread/INFO]: Reloading ResourceManager: vanilla, mod_resources
+[14:42:50] [modloading-worker-0/WARN]: Configuration file /home/runner/juego/config/forge-client.toml is not correct. Correcting
+[14:42:50] [modloading-worker-0/WARN]: Incorrect key client was corrected from null to its default, SimpleCommentedConfig:{}. 
+[14:42:50] [modloading-worker-0/WARN]: Incorrect key client.alwaysSetupTerrainOffThread was corrected from null to its default, false. 
+[14:42:50] [modloading-worker-0/WARN]: Incorrect key client.experimentalForgeLightPipelineEnabled was corrected from null to its default, false. 
+[14:42:50] [modloading-worker-0/WARN]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[14:42:50] [modloading-worker-0/WARN]: Incorrect key client.useCombinedDepthStencilAttachment was corrected from null to its default, false. 
+[14:42:50] [modloading-worker-0/WARN]: Incorrect key client.compressLanIPv6Addresses was corrected from null to its default, true. 
+[14:42:50] [modloading-worker-0/WARN]: Incorrect key client.calculateAllNormals was corrected from null to its default, false. 
+[14:42:50] [modloading-worker-0/WARN]: Incorrect key client.stabilizeDirectionGetNearest was corrected from null to its default, true. 
+[14:42:50] [modloading-worker-0/WARN]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[14:42:50] [Worker-ResourceReload-2/INFO]: Found unifont_all_no_pua-15.0.06.hex, loading
+[14:42:50] [modloading-worker-0/WARN]: Configuration file /home/runner/juego/config/modernfix-common.toml is not correct. Correcting
+[14:42:50] [modloading-worker-0/WARN]: Incorrect key blacklist_async_jei_plugins was corrected from null to its default, [jepb:jei_plugin]. 
+[14:42:51] [Forge Version Check/INFO]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[14:42:52] [Forge Version Check/INFO]: [forge] Found status: OUTDATED Current: 47.4.10 Target: 47.4.32
+[14:42:52] [Forge Version Check/INFO]: [clumps] Starting version check at https://updates.blamejared.com/get?n=clumps&gv=1.20.1
+[14:42:52] [Forge Version Check/INFO]: [clumps] Found status: BETA Current: 12.0.0.4 Target: 12.0.0.4
+[14:42:53] [Render thread/WARN]: Missing sound for event: minecraft:item.goat_horn.play
+[14:42:53] [Render thread/WARN]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[14:42:53] [Render thread/ERROR]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at com.mojang.blaze3d.audio.Library.m_193472_(Library.java:283) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at com.mojang.blaze3d.audio.Library.m_231084_(Library.java:153) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.client.sounds.SoundEngine.m_120323_(SoundEngine.java:104) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.client.sounds.SoundEngine.m_120239_(SoundEngine.java:96) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.client.sounds.SoundManager.m_5787_(SoundManager.java:125) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.client.sounds.SoundManager.m_5787_(SoundManager.java:40) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.server.packs.resources.SimplePreparableReloadListener.m_10789_(SimplePreparableReloadListener.java:13) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at net.minecraft.server.packs.resources.SimpleReloadInstance.m_143940_(SimpleReloadInstance.java:69) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.10.jar:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?]
+[14:42:53] [Render thread/INFO]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[14:42:53] [Render thread/INFO]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[14:42:53] [Render thread/INFO]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[14:42:53] [Render thread/INFO]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[14:42:53] [Render thread/INFO]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[14:42:53] [Render thread/INFO]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[14:42:53] [Render thread/INFO]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[14:42:53] [Render thread/INFO]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[14:42:53] [Render thread/INFO]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[14:42:53] [Render thread/WARN]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[14:42:53] [Render thread/INFO]: Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[14:42:53] [Render thread/INFO]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[14:42:53] [Render thread/INFO]: Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[14:42:53] [Render thread/INFO]: Injecting existing registry data into this CLIENT instance
+[14:42:53] [Render thread/WARN]: Registry minecraft:item: Object did not get ID it asked for. Name: axelis_core:sombrero Expected: 1255 Got: 1259
+[14:42:53] [Render thread/WARN]: Registry minecraft:item: Object did not get ID it asked for. Name: axelis_core:ballesta_cristal Expected: 1256 Got: 1260
+[14:42:53] [Render thread/WARN]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:persona Expected: 124 Got: 129
+[14:42:53] [Render thread/WARN]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:bestia Expected: 125 Got: 130
+[14:42:53] [Render thread/WARN]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:alado Expected: 126 Got: 131
+[14:42:53] [Render thread/WARN]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:gelatina Expected: 127 Got: 132
+[14:42:53] [Render thread/WARN]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:coloso Expected: 128 Got: 133
+[14:42:53] [Render thread/WARN]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:acechador Expected: 129 Got: 134
+[14:42:53] [Render thread/WARN]: Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:chispa Expected: 130 Got: 135
+[14:42:54] [Render thread/INFO]: DIAG_AXCORE_REGISTRO INTEGRATED
+[14:42:54] [Render thread/INFO]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[14:42:54] [Render thread/INFO]: Loaded 7 recipes
+[14:42:54] [Render thread/INFO]: Loaded 1271 advancements
+[14:42:54] [Render thread/WARN]: Initial datapack load took 1.038 s
+[14:42:54] [Server thread/INFO]: Starting integrated minecraft server version 1.20.1
+[14:42:54] [Server thread/INFO]: Generating keypair
+[14:42:55] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[14:42:56] [Render thread/INFO]: Preparing spawn area: 0%
+[14:42:56] [Render thread/INFO]: Preparing spawn area: 0%
+[14:42:56] [Server thread/INFO]: Successfully initialized permission handler forge:default_handler
+[14:42:56] [Render thread/INFO]: Time elapsed: 922 ms
+[14:42:56] [Server thread/INFO]: Changing view distance to 6, from 10
+[14:42:56] [Server thread/INFO]: Changing simulation distance to 5, from 0
+[14:42:56] [Render thread/WARN]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[14:42:56] [Render thread/WARN]: Game took 20.261 seconds to start
+[14:42:56] [Netty Local Client IO #0/INFO]: Connected to a modded server.
+[14:42:56] [Server thread/INFO]: Dev[local:E:edf0971f] logged in with entity id 1 at (-8.5, -60.0, -3.5)
+[14:42:56] [Server thread/INFO]: Using enhanced recipe sync for player Dev
+[14:42:56] [Server thread/INFO]: Dev joined the game
+[14:42:57] [Render thread/INFO]: AXCORE_AUTOTEST inicio pasos=57
+[14:42:57] [Render thread/INFO]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[14:42:57] [Render thread/INFO]: Loaded 2 advancements
+[14:42:58] [Render thread/WARN]: Time from main menu to in-game was 3.5318987 seconds
+[14:42:58] [Render thread/WARN]: Total time to load game and open world was 23.792898 seconds
+[14:43:07] [Server thread/INFO]: Reloading!
+[14:43:07] [Server thread/INFO]: DIAG_AXCORE_REGISTRO INTEGRATED
+[14:43:07] [Server thread/INFO]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[14:43:07] [Server thread/INFO]: Loaded 7 recipes
+[14:43:07] [Server thread/INFO]: Loaded 1271 advancements
+[14:43:07] [Render thread/INFO]: Loaded 2 advancements
+[14:43:13] [Render thread/INFO]: AXCORE_AUTOTEST mejora tapadas activa=false otro=EntityCulling
+[14:43:13] [Render thread/INFO]: AXCORE_AUTOTEST mejora orbes activa=false otro=Clumps
+[14:43:13] [Render thread/INFO]: AXCORE_AUTOTEST mejora fondo activa=true otro=null
+[14:43:13] [Render thread/INFO]: AXCORE_AUTOTEST mejora memoria activa=false otro=Ferrite Core
+[14:43:13] [Render thread/INFO]: AXCORE_AUTOTEST mejora hojas activa=false otro=CullLeaves
+[14:43:13] [Server thread/INFO]: Set Dev's game mode to Creative Mode
+[14:43:13] [Server thread/INFO]: Gamerule doMobSpawning is now set to: false
+[14:43:13] [Server thread/INFO]: Incorrect argument for command
+[14:43:13] [Server thread/INFO]: gamerule spawn_mobs false<--[HERE]
+[14:43:13] [Server thread/INFO]: Set the time to 6000
+[14:43:13] [Server thread/INFO]: Set the weather to clear
+[14:43:13] [Server thread/INFO]: Killed 82 entities
+[14:43:13] [Render thread/INFO]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[14:43:14] [Render thread/INFO]: AXCORE_AUTOTEST estados=24261 compactados=0 dejados=0
+[14:43:14] [Render thread/INFO]: AXCORE_AUTOTEST ok: los estados de los bloques cambian bien (mal=0)
+[14:43:14] [Render thread/INFO]: AXCORE_AUTOTEST caras de modelos=0 compartidas=0
+[14:43:14] [Render thread/INFO]: AXCORE_AUTOTEST FALLO en estados de los bloques: java.lang.AssertionError: los bloques comparten su lista de vecinos
+[14:43:14] [Render thread/ERROR]: AXCORE_AUTOTEST
+java.lang.AssertionError: los bloques comparten su lista de vecinos
+	at com.axeliscore.test.ClientTest$Script.check(ClientTest.java:207) ~[axelis_core-2.1.0.jar%23170!/:2.1.0]
+	at com.axeliscore.test.RendimientoScenario.lambda$rendimiento$5(RendimientoScenario.java:113) ~[axelis_core-2.1.0.jar%23170!/:2.1.0]
+	at com.axeliscore.test.ClientTest$Script.lambda$add$0(ClientTest.java:162) ~[axelis_core-2.1.0.jar%23170!/:2.1.0]
+	at com.axeliscore.test.ClientTest$Script.step(ClientTest.java:144) ~[axelis_core-2.1.0.jar%23170!/:2.1.0]
+	at com.axeliscore.test.ClientTest.tick(ClientTest.java:96) ~[axelis_core-2.1.0.jar%23170!/:2.1.0]
+	at net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.10.jar:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?]
+[14:43:15] [Server thread/INFO]: Successfully filled 450 block(s)
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Summoned new Cow
+[14:43:15] [Server thread/INFO]: Summoned new Pig
+[14:43:15] [Server thread/INFO]: Summoned new Sheep
+[14:43:15] [Server thread/INFO]: Summoned new Chicken
+[14:43:15] [Server thread/INFO]: Summoned new Villager
+[14:43:15] [Server thread/INFO]: Successfully filled 232 block(s)
+[14:43:15] [Server thread/INFO]: Teleported Dev to 0.500000, -60.000000, -3.500000
+[14:43:28] [Render thread/INFO]: AXCORE_AUTOTEST FPS granja tras la pared, apagado = 54.4 (criaturas tapadas 0 de 0, bloques tapados 0, mirar costó 0 us)
+[14:43:36] [Render thread/INFO]: AXCORE_AUTOTEST FPS granja tras la pared, PRENDIDO = 55.0 (criaturas tapadas 0 de 0, bloques tapados 0, mirar costó 0 us)
+[14:43:43] [Render thread/INFO]: AXCORE_AUTOTEST FPS granja tras la pared, apagado = 56.2 (criaturas tapadas 0 de 0, bloques tapados 0, mirar costó 0 us)
+[14:43:51] [Render thread/INFO]: AXCORE_AUTOTEST FPS granja tras la pared, PRENDIDO = 55.1 (criaturas tapadas 0 de 0, bloques tapados 0, mirar costó 0 us)
+[14:43:51] [Render thread/INFO]: AXCORE_AUTOTEST FALLO en pared: tapadas: java.lang.AssertionError: el enganche de las criaturas está puesto (0)
+[14:43:51] [Render thread/ERROR]: AXCORE_AUTOTEST
+java.lang.AssertionError: el enganche de las criaturas está puesto (0)
+	at com.axeliscore.test.ClientTest$Script.check(ClientTest.java:207) ~[axelis_core-2.1.0.jar%23170!/:2.1.0]
+	at com.axeliscore.test.RendimientoScenario.lambda$rendimiento$11(RendimientoScenario.java:135) ~[axelis_core-2.1.0.jar%23170!/:2.1.0]
+	at com.axeliscore.test.ClientTest$Script.lambda$add$0(ClientTest.java:162) ~[axelis_core-2.1.0.jar%23170!/:2.1.0]
+	at com.axeliscore.test.ClientTest$Script.step(ClientTest.java:144) ~[axelis_core-2.1.0.jar%23170!/:2.1.0]
+	at com.axeliscore.test.ClientTest.tick(ClientTest.java:96) ~[axelis_core-2.1.0.jar%23170!/:2.1.0]
+	at net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718) ~[client-1.20.1-20230612.114412-srg.jar%23158!/:?]
+	at net.minecraft.client.main.Main.main(Main.java:218) ~[forge-1.20.1-47.4.10.jar:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?]
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?]
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?]
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25) ~[fmlloader-1.20.1-47.4.10.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?]
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?]
+[14:43:52] [Render thread/INFO]: AXCORE_AUTOTEST foto rendimiento_1_pared
+[14:43:52] [Server thread/INFO]: Changed the block at 0, -59, 8
+[14:43:54] [Render thread/INFO]: AXCORE_AUTOTEST foto rendimiento_2_hueco_prendido
+[14:43:56] [Render thread/INFO]: AXCORE_AUTOTEST foto rendimiento_2_hueco_apagado
+[14:43:56] [Server thread/INFO]: Successfully filled 36 block(s)
+[14:43:57] [Render thread/INFO]: AXCORE_AUTOTEST foto rendimiento_3_ventana_apagado
+[14:43:59] [Render thread/INFO]: AXCORE_AUTOTEST foto rendimiento_3_ventana_prendido
+[14:44:00] [Server thread/INFO]: Successfully filled 450 block(s)
+[14:44:00] [Render thread/INFO]: AXCORE_AUTOTEST foto rendimiento_4_sin_pared
+[14:44:01] [Render thread/INFO]: AXCORE_AUTOTEST ok: sin pared se ven todas (0 tapadas)
+[14:44:06] [Render thread/INFO]: AXCORE_AUTOTEST FPS granja a la vista, prendido (lo que cuesta mirar) = 37.8 (criaturas tapadas 0 de 0, bloques tapados 0, mirar costó 0 us)
+[14:44:12] [Render thread/INFO]: AXCORE_AUTOTEST FPS granja a la vista, apagado = 39.2 (criaturas tapadas 0 de 0, bloques tapados 0, mirar costó 0 us)
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/462, l='ServerLevel[world]', x=-8.20, y=-60.00, z=11.00] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/471, l='ServerLevel[world]', x=-0.95, y=-60.00, z=11.00] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/476, l='ServerLevel[world]', x=6.30, y=-60.00, z=11.00] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/493, l='ServerLevel[world]', x=13.55, y=-60.00, z=11.00] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/498, l='ServerLevel[world]', x=-8.20, y=-60.00, z=12.60] died, message: 'Villager was killed'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/462, l='ClientLevel', x=-8.20, y=-60.00, z=11.00] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/471, l='ClientLevel', x=-0.95, y=-60.00, z=11.00] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/476, l='ClientLevel', x=6.30, y=-60.00, z=11.00] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/493, l='ClientLevel', x=13.55, y=-60.00, z=11.00] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/498, l='ClientLevel', x=-8.20, y=-60.00, z=12.60] died, message: 'Villager died'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/503, l='ServerLevel[world]', x=-0.95, y=-60.00, z=12.60] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/508, l='ServerLevel[world]', x=6.30, y=-60.00, z=12.60] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/513, l='ServerLevel[world]', x=13.55, y=-60.00, z=12.60] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/518, l='ServerLevel[world]', x=-8.20, y=-60.00, z=14.20] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/523, l='ServerLevel[world]', x=-0.95, y=-60.00, z=14.20] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/528, l='ServerLevel[world]', x=6.30, y=-60.00, z=14.20] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/533, l='ServerLevel[world]', x=13.55, y=-60.00, z=14.20] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/538, l='ServerLevel[world]', x=-8.20, y=-60.00, z=15.80] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/543, l='ServerLevel[world]', x=-0.95, y=-60.00, z=15.80] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/548, l='ServerLevel[world]', x=6.30, y=-60.00, z=15.80] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/553, l='ServerLevel[world]', x=13.55, y=-60.00, z=15.80] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/562, l='ServerLevel[world]', x=-8.20, y=-60.00, z=17.40] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/587, l='ServerLevel[world]', x=-0.95, y=-60.00, z=17.40] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/607, l='ServerLevel[world]', x=6.30, y=-60.00, z=17.40] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/633, l='ServerLevel[world]', x=13.55, y=-60.00, z=17.40] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/657, l='ServerLevel[world]', x=-8.20, y=-60.00, z=19.00] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/676, l='ServerLevel[world]', x=-0.95, y=-60.00, z=19.00] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/681, l='ServerLevel[world]', x=6.30, y=-60.00, z=19.00] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/686, l='ServerLevel[world]', x=13.55, y=-60.00, z=19.00] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/691, l='ServerLevel[world]', x=-8.20, y=-60.00, z=20.60] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/696, l='ServerLevel[world]', x=-0.95, y=-60.00, z=20.60] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/701, l='ServerLevel[world]', x=6.30, y=-60.00, z=20.60] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/706, l='ServerLevel[world]', x=13.55, y=-60.00, z=20.60] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/711, l='ServerLevel[world]', x=-8.20, y=-60.00, z=22.20] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/716, l='ServerLevel[world]', x=-0.95, y=-60.00, z=22.20] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/721, l='ServerLevel[world]', x=6.30, y=-60.00, z=22.20] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Villager Villager['Villager'/726, l='ServerLevel[world]', x=13.55, y=-60.00, z=22.20] died, message: 'Villager was killed'
+[14:44:12] [Server thread/INFO]: Killed 256 entities
+[14:44:12] [Server thread/INFO]: Successfully filled 232 block(s)
+[14:44:12] [Server thread/INFO]: Teleported Dev to 0.500000, -60.000000, -30.500000
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/503, l='ClientLevel', x=-0.95, y=-60.00, z=12.60] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/508, l='ClientLevel', x=6.30, y=-60.00, z=12.60] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/513, l='ClientLevel', x=13.55, y=-60.00, z=12.60] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/518, l='ClientLevel', x=-8.20, y=-60.00, z=14.20] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/523, l='ClientLevel', x=-0.95, y=-60.00, z=14.20] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/528, l='ClientLevel', x=6.30, y=-60.00, z=14.20] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/533, l='ClientLevel', x=13.55, y=-60.00, z=14.20] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/538, l='ClientLevel', x=-8.20, y=-60.00, z=15.80] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/543, l='ClientLevel', x=-0.95, y=-60.00, z=15.80] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/548, l='ClientLevel', x=6.30, y=-60.00, z=15.80] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/553, l='ClientLevel', x=13.55, y=-60.00, z=15.80] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/562, l='ClientLevel', x=-8.20, y=-60.00, z=17.40] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/587, l='ClientLevel', x=-0.95, y=-60.00, z=17.40] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/607, l='ClientLevel', x=6.30, y=-60.00, z=17.40] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/633, l='ClientLevel', x=13.55, y=-60.00, z=17.40] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/657, l='ClientLevel', x=-8.20, y=-60.00, z=19.00] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/676, l='ClientLevel', x=-0.95, y=-60.00, z=19.00] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/681, l='ClientLevel', x=6.30, y=-60.00, z=19.00] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/686, l='ClientLevel', x=13.55, y=-60.00, z=19.00] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/691, l='ClientLevel', x=-8.20, y=-60.00, z=20.60] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/696, l='ClientLevel', x=-0.95, y=-60.00, z=20.60] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/701, l='ClientLevel', x=6.30, y=-60.00, z=20.60] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/706, l='ClientLevel', x=13.55, y=-60.00, z=20.60] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/711, l='ClientLevel', x=-8.20, y=-60.00, z=22.20] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/716, l='ClientLevel', x=-0.95, y=-60.00, z=22.20] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/721, l='ClientLevel', x=6.30, y=-60.00, z=22.20] died, message: 'Villager died'
+[14:44:12] [Render thread/INFO]: Villager Villager['Villager'/726, l='ClientLevel', x=13.55, y=-60.00, z=22.20] died, message: 'Villager died'
+[14:44:14] [Server thread/INFO]: Killed 327 entities
+[14:44:17] [Server thread/INFO]: AXCORE_AUTOTEST ORBES unir=false cuantos=8 valen=391591
+[14:44:17] [Server thread/INFO]: Killed 59 entities
+[14:44:20] [Server thread/INFO]: AXCORE_AUTOTEST ORBES unir=true cuantos=8 valen=382459
+[14:44:20] [Server thread/INFO]: AXCORE_AUTOTEST FALLO la experiencia vale lo mismo (391591 y 382459)
+[14:44:20] [Server thread/INFO]: AXCORE_AUTOTEST ok: quedan pocos orbes (8)
+[14:44:21] [Server thread/INFO]: Teleported Dev to 0.500000, -60.000000, -3.500000
+[14:44:22] [Render thread/INFO]: AXCORE_AUTOTEST foto rendimiento_5_orbes_unidos
+[14:44:22] [Server thread/INFO]: Killed 8 entities
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 245 block(s)
+[14:44:22] [Server thread/INFO]: Successfully filled 9 block(s)
+[14:44:22] [Server thread/INFO]: Placed "minecraft:oak" at -5, -60, 7
+[14:44:22] [Server thread/INFO]: Placed "minecraft:birch" at 0, -60, 8
+[14:44:22] [Server thread/INFO]: Placed "minecraft:spruce" at 5, -60, 7
+[14:44:22] [Server thread/INFO]: Teleported Dev to 0.500000, -56.000000, 0.500000
+[14:44:34] [Render thread/INFO]: AXCORE_AUTOTEST FPS bosque, hojas de siempre = 44.6 (criaturas tapadas 0 de 0, bloques tapados 0, mirar costó 0 us)
+[14:44:34] [Render thread/INFO]: AXCORE_AUTOTEST foto rendimiento_6_hojas_siempre
+[14:44:44] [Render thread/INFO]: AXCORE_AUTOTEST FPS bosque, hojas ligeras = 47.2 (criaturas tapadas 0 de 0, bloques tapados 0, mirar costó 0 us)
+[14:44:44] [Render thread/INFO]: AXCORE_AUTOTEST foto rendimiento_6_hojas_ligeras
+[14:44:46] [Render thread/INFO]: AXCORE_AUTOTEST foto rendimiento_7_ajustes
+[14:44:46] [Render thread/INFO]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=10 fallos=3
+[14:44:46] [CullThread/INFO]: [dev.tr7zw.entityculling.CullTask:run:94]: Shutting down culling task!
+[14:44:46] [Render thread/INFO]: Stopping!
+[14:44:46] [Server thread/INFO]: Dev lost connection: Disconnected
+[14:44:46] [Server thread/INFO]: Dev left the game
+[14:44:46] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[14:44:47] [Server thread/INFO]: Stopping server
+[14:44:47] [Server thread/INFO]: Saving players
+[14:44:47] [Server thread/INFO]: Saving worlds
+[14:44:47] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[14:44:47] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[14:44:47] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[14:44:47] [Server thread/INFO]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[14:44:47] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[14:44:47] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[14:44:47] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
