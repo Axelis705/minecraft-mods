@@ -110,7 +110,7 @@ final class RendimientoScenario {
             //#if MC < 1.21.2
             t.log("caras de modelos=" + com.axeliscore.rendimiento.client.ModelosIguales.caras + " compartidas="
                     + com.axeliscore.rendimiento.client.ModelosIguales.repetidas);
-            t.check(Memoria.cambiados > 10000, "los bloques comparten su lista de vecinos");
+            t.check(Memoria.cambiados > 10000 || Rendimiento.yaLoHace(Rendimiento.MEMORIA) != null, "los bloques comparten su lista de vecinos");
             //#endif
         });
         // ---- una granja detrás de una pared
@@ -127,11 +127,15 @@ final class RendimientoScenario {
         });
         for (int v = 1; v <= 2; v++) {
             t.add("pared: apagado", 1500, () -> RendimientoCliente.cambio(Rendimiento.TAPADAS, false));
-            medir(t, "granja tras la pared, apagado", 6000, f -> antes = f);
+            boolean primera = v == 1;
+            medir(t, "granja tras la pared, apagado", 6000, f -> antes = primera ? f : (antes + f) / 2);
             t.add("pared: prendido", 1500, () -> RendimientoCliente.cambio(Rendimiento.TAPADAS, true));
-            medir(t, "granja tras la pared, PRENDIDO", 6000, f -> despues = f);
+            medir(t, "granja tras la pared, PRENDIDO", 6000, f -> despues = primera ? f : (despues + f) / 2);
         }
         t.add("pared: tapadas", 100, () -> {
+            if (Rendimiento.yaLoHace(Rendimiento.TAPADAS) != null) {
+                return;             // lo hace otro mod: aquí no hay nada que medir
+            }
             t.check(Tapadas.miradas >= 150, "el enganche de las criaturas está puesto (" + Tapadas.miradas + ")");
             t.check(Tapadas.criaturasTapadas >= 155, "las criaturas de atrás no se dibujan (" + Tapadas.criaturasTapadas + ")");
             t.check(Tapadas.bloquesTapados >= 130, "los cofres de atrás no se dibujan (" + Tapadas.bloquesTapados + ")");
@@ -173,6 +177,9 @@ final class RendimientoScenario {
             t.add("contar orbes " + si, 600, () -> enServidor(l -> {
                 int[] o = orbes(l);
                 t.log("ORBES unir=" + si + " cuantos=" + o[0] + " valen=" + o[1]);
+                if (Rendimiento.yaLoHace(Rendimiento.ORBES) != null) {
+                    return;
+                }
                 if (!si) {
                     orbesAntes = o[1];
                 } else {
