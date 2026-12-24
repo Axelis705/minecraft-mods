@@ -21,6 +21,12 @@ import java.util.List;
 public class CameraScreen extends BaseScreen {
     private final int color;
     private boolean selfie;
+
+    /** ¿Me estoy tomando una selfie ahora? */
+    static boolean selfie() {
+        return ClientHooks.screen() instanceof CameraScreen c && c.selfie;
+    }
+
     private CameraType before;
     //#if MC < 26.1
     private boolean hideBefore;

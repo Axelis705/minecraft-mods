@@ -353,7 +353,7 @@ final class LetrasMundo {
         boolean yo = f.mia && f.fijo == null && f.entity == mc.player;
         for (int k = Math.max(0, i - 1); k <= i; k++) {
             double fin = l.fin(k, MAX_LINEA);
-            float salida = (float) Mth.clamp(1.0 - (t - fin) / 0.8, 0.0, 1.0);
+            float salida = (float) Mth.clamp(1.0 - (t - fin) / 0.5, 0.0, 1.0);
             Letra.Linea ln = l.lineas.get(k);
             if (salida <= 0F || ln.palabras.length == 0) {
                 continue;
@@ -504,8 +504,12 @@ final class LetrasMundo {
         for (int j = 0; j < n; j++) {
             total += h.p[j][5] + 0.32;
         }
-        // renglones parejos: si no cabe en uno, se reparte entre los que hagan falta
-        double meta = total <= max ? max : Math.max(total / Math.ceil(total / max) + 0.8, 1);
+        // renglones parejos y los menos posibles
+        int filas = (int) Math.ceil((total - 0.32) / max);
+        double meta = filas <= 1 ? max : total / filas;
+        while (filas > 1 && cuantos(h, meta) > filas && meta < max * 1.3) {
+            meta += 0.25;
+        }
         double w = 0;
         for (int j = 0; j <= n; j++) {
             double q = j < n ? h.p[j][5] : 0;
@@ -529,6 +533,19 @@ final class LetrasMundo {
         return ancho;
     }
 
+    private static int cuantos(Hoja h, double meta) {
+        int f = 1;
+        double w = 0;
+        for (float[] p : h.p) {
+            if (w > 0 && w + p[5] > meta) {
+                f++;
+                w = 0;
+            }
+            w += p[5] + 0.32;
+        }
+        return f;
+    }
+
     private static Arco arco(Minecraft mc, LetrasHud.Fuente f, int tipo, Vec3 ancla, Hoja h, float pt) {
         Arco a = new Arco();
         int n = h.p.length;
@@ -539,8 +556,8 @@ final class LetrasMundo {
             double ancho = renglones(h, 11, a.x, a.y);
             Vec3 mira = v(LetrasHud.fwd);
             double yaw = Math.toDegrees(Math.atan2(-mira.x, mira.z)), alt = Math.toDegrees(Math.asin(Mth.clamp(mira.y, -1, 1)));
-            a.tam = 0.27;
-            a.radio = 2.9;
+            a.tam = 0.4;
+            a.radio = 4.3;
             Vec3 ojo = ancla.add(0, mc.player.getEyeHeight(), 0);
             // si hay una pared enfrente, el arco se acerca (y se achica igual, así se ve del mismo tamaño)
             double cerca = 1;
@@ -548,7 +565,7 @@ final class LetrasMundo {
                 Vec3 d = dir(yaw + q * 18, alt * 0.75 + 11);
                 HitResult hit = mc.level.clip(new ClipContext(ojo, ojo.add(d.scale(a.radio + 0.3)), ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, mc.player));
                 if (hit.getType() == HitResult.Type.BLOCK) {
-                    cerca = Math.min(cerca, Math.max(0.3, (hit.getLocation().distanceTo(ojo) - 0.25) / a.radio));
+                    cerca = Math.min(cerca, Math.max(0.2, (hit.getLocation().distanceTo(ojo) - 0.25) / a.radio));
                 }
             }
             Suave s = seguir(f.clave + ":arco", ojo, yaw, alt, cerca, 0.09, 0.32);
@@ -645,7 +662,8 @@ final class LetrasMundo {
         double d = Mth.clamp(vistaBloques(mc) * 0.55, 30, 70);
         double[] x = new double[n], y = new double[n];
         double ancho = renglones(h, 12, x, y), tam = Math.min(d * 0.108, d * 1.2 / ancho);
-        double sube = Mth.clamp(alt + 17, 21, 50);
+        // que quepa entero en la pantalla: con más renglones, el centro queda un poco más abajo
+        double medio = Math.toDegrees(Math.atan((y[0] + 0.7) * tam / d)), sube = Math.max(15 + medio, Math.min(50, alt + Math.min(17, 31 - medio)));
         Vec3 c = dir(yaw, sube), r = lado(yaw), u = r.cross(c);
         if (u.y < 0) {
             u = u.scale(-1);
@@ -695,7 +713,7 @@ final class LetrasMundo {
         }
         int n = h.p.length;
         double[] x = new double[n], y = new double[n];
-        double ancho = renglones(h, 17, x, y), tam = Math.min(Mth.clamp(md * 0.092, 0.9, 3.6), md * 1.05 / ancho);
+        double ancho = renglones(h, 13, x, y), tam = Math.min(Mth.clamp(md * 0.1, 0.9, 4), md * 1.1 / ancho);
         Escena e = nueva(CERRO, n);
         e.tam = tam;
         double fila0 = y[0];
@@ -706,7 +724,12 @@ final class LetrasMundo {
             Vec3 p = c.add(r.scale(x[j] * tam)).subtract(frente.scale(atras));
             double s = suelo(l, p.x, p.z);
             s = s > my ? Math.min(s, my + tam * 2.5) : my - s > tam * 1.5 && atras == 0 ? my : s;
-            e.pos[j] = new Vec3(p.x, s + tam * 0.44, p.z);
+            // si la orilla del cerro le tapa los pies, sube hasta que se lea
+            double alza = 0;
+            while (alza < 1.5 && !libre(mc, cam, new Vec3(p.x, s + tam * (0.18 + alza), p.z))) {
+                alza += 0.25;
+            }
+            e.pos[j] = new Vec3(p.x, s + tam * (0.44 + (alza < 1.5 ? alza : 0)), p.z);
             e.r[j] = r;
         }
         return e;
@@ -761,15 +784,16 @@ final class LetrasMundo {
     private static Escena camino(Minecraft mc, Hoja h, double yaw) {
         int n = h.p.length;
         double[] x = new double[n], y = new double[n];
-        double ancho = renglones(h, 8, x, y), tam = Math.min(0.95, 6.5 / ancho);
+        double ancho = renglones(h, 8, x, y), tam = Math.min(1.05, 7 / ancho);
         Vec3 pie = mc.player.position(), ojo = mc.player.getEyePosition(), frente = dir(yaw, 0), r = lado(yaw);
         Escena e = nueva(CAMINO, n);
         e.tam = tam;
         e.estira = 1.9;
         e.u = frente;
-        double abajo = y[n - 1];
+        // si vas caminando, más adelante: así alcanzas a leerlas antes de pisarlas
+        double abajo = y[n - 1], lejos = 4.6 + Math.min(7, Math.hypot(mc.player.getX() - mc.player.xo, mc.player.getZ() - mc.player.zo) * 26);
         for (int j = 0; j < n; j++) {
-            double d = 4.6 + (y[j] - abajo) * tam * e.estira;
+            double d = lejos + (y[j] - abajo) * tam * e.estira;
             Vec3 p = new Vec3(pie.x, ojo.y, pie.z).add(frente.scale(d)).add(r.scale(x[j] * tam));
             if (!libre(mc, ojo, p)) {
                 return null;

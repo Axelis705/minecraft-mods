@@ -171,6 +171,13 @@ public final class PhonePoses {
     /** Las dos manos arriba y el celular parado delante de la cara, como tomando una foto. Sigue a la cabeza. */
     private static void takingPhoto(HumanoidModel<?> m, HumanoidArm arm) {
         float pitch = Math.max(-1F, Math.min(1F, m.head.xRot)), yaw = m.head.yRot;
+        if (CameraScreen.selfie()) {
+            // selfie: el brazo estirado hacia un lado de la cámara (la cara queda libre) y la otra mano, saludando
+            float in = arm == HumanoidArm.RIGHT ? 1F : -1F, t = time();
+            mano(in > 0 ? m.rightArm : m.leftArm, in > 0, -11.5F * in, -1.5F, -7.5F, in, -0.6F, 0F);
+            mano(in > 0 ? m.leftArm : m.rightArm, in < 0, (10F + (float) Math.sin(t * 5)) * in, -5.5F, -2.5F, -in, 0F, -0.6F);
+            return;
+        }
         for (int k = 0; k < 2; k++) {
             boolean right = (arm == HumanoidArm.RIGHT) == (k == 0);
             float in = right ? 1F : -1F;
