@@ -614,6 +614,15 @@ final class Escenas {
     private static void juegaBoom() {
         Raton.SIEMPRE.add(s -> {
             JsonObject m = Boom.mesa;
+            // el botón de gritar sale cuando me quedan pocas: hay que apretarlo a tiempo
+            if (!Raton.ocupado() && m != null && mc().screen instanceof BoomScreen) {
+                var g = zonas(q -> q.x0() > 540 && q.y0() > 250 && q.y1() - q.y0() == 18);
+                if (g.length > 0) {
+                    Raton.toca(centro(g[0]), 0.45);
+                    Raton.espera(0.35);
+                    return;
+                }
+            }
             if (Raton.ocupado() || m == null || !(mc().screen instanceof BoomScreen) || Tiendas.bool(m, "over", false) || !Tiendas.bool(m, "myTurn", false)) {
                 return;
             }
@@ -638,14 +647,6 @@ final class Escenas {
                             comodin = com.celular.cartas.Reglas.wild(c);
                         }
                         va++;
-                    }
-                }
-                if (mano.size() == 2) {
-                    for (var q : botones) {
-                        if (q.y1() - q.y0() == 18) {
-                            Raton.toca(centro(q), 0.4);
-                            Raton.espera(0.3);
-                        }
                     }
                 }
                 if (cual >= 0 && cual < cartas.length) {
@@ -690,7 +691,10 @@ final class Escenas {
             if (Raton.ocupado() || m == null || p == null || !(mc().screen instanceof DraftScreen)) {
                 return;
             }
-            if (Draft.fase() == 1 && Tiendas.bool(p, "turn", false)) {
+            if (Draft.fase() == 3 && yaTiro != -3) {
+                yaTiro = -3;
+                Raton.ve(Raton.en(612, 200), 0.7);              // a un lado, que se vea el resultado
+            } else if (Draft.fase() == 1 && Tiendas.bool(p, "turn", false)) {
                 int of = Tiendas.num(m, "bid", 0);
                 boolean doy = of + 1 <= Math.min(tope, Tiendas.num(p, "max", 0));
                 Raton.espera(0.5);
@@ -769,7 +773,7 @@ final class Escenas {
     }
 
     private static void juegos() {
-        app("C-11", 55, CEREZOS, "boom", null, () -> {
+        app("C-11", 60, CEREZOS, "boom", null, () -> {
             Raton.espera(0.8);
             Raton.toca(Raton.zona(0), 0.8);
             Raton.hasta(() -> mc().screen instanceof BoomScreen && Boom.mesa != null, 5);
@@ -819,7 +823,7 @@ final class Escenas {
                 }
                 return Draft.fase() == 5;
             });
-            graba("C-13", 74, () -> {
+            graba("C-13", 70, () -> {
                 yaTiro = 0;
                 juegaDraft(6);
             });
