@@ -353,7 +353,7 @@
   "axelis_core.ajustes.shaders.rotos": "Your graphics card could not handle them: they turned themselves off.",
   "axelis_core.ajustes.shaders.embeddium": "With Embeddium you get the screen effects, without sun shadows or water.",
   "axelis_core.ajustes.shaders.no": "This game version has no Axelis shaders yet.",
-  "axelis_core.ajustes.shaders.mitad": "In this version you get glow and color; shadows and water come later.",
+  "axelis_core.ajustes.shaders.mitad": "On this PC you only get glow and color: shadows and water could not be prepared.",
   "axelis_core.ajustes.shaders.patata": "Potato",
   "axelis_core.ajustes.shaders.patata.ayuda": "For any computer: light and color, swaying plants, water that reflects the sky, and glow.",
   "axelis_core.ajustes.shaders.patata.trae": "Light, color, wind and glow.",

@@ -57,6 +57,8 @@ public final class ShadersCore {
         if (!v) {
             Sombreado.apagar();
         }
+        //#elif MC >= 26.3
+        //$$ Mundo26.apagar();
         //#endif
     }
 
@@ -78,6 +80,8 @@ public final class ShadersCore {
         Config.of(AxelisCore.MODID).set("shaders_calidad", calidad);
         //#if MC < 1.21.2
         Sombreado.apagar();
+        //#elif MC >= 26.3
+        //$$ Mundo26.apagar();
         //#endif
     }
 
@@ -88,6 +92,8 @@ public final class ShadersCore {
         }
         //#if MC < 1.21.2
         return ShadersAjenos.enUso() ? "ajeno" : rotos ? "rotos" : Sombreado.TERRENO_AJENO ? "embeddium" : null;
+        //#elif MC >= 26.3
+        //$$ return Mundo26.roto ? "mitad" : null;
         //#else
         //$$ return "mitad";
         //#endif

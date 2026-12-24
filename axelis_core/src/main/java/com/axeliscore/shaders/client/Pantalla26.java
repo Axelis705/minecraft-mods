@@ -1,8 +1,7 @@
 package com.axeliscore.shaders.client;
 
 /**
- * Los shaders propios en 26.x: resplandor y color de cada calidad (el juego dibuja el mundo de otra forma, y las sombras y el agua de aquí
- * todavía no están hechas para esa versión). Son los efectos de {@code assets/axelis_core/post_effect}; en cada cuadro se pide el que toca.
+ * Los shaders propios en 26.x cuando los completos ({@link Mundo26}) no se pueden usar: solo resplandor y color. Son los efectos de {@code assets/axelis_core/post_effect}; en cada cuadro se pide el que toca.
  */
 public final class Pantalla26 {
     /** (Pruebas) Cuadros en los que se pidió el efecto. */
@@ -18,6 +17,11 @@ public final class Pantalla26 {
         //$$ if (!ShadersCore.activos() || mc.level == null) {
         //$$     return;
         //$$ }
+        //#if MC >= 26.3
+        //$$ if (Mundo26.vivo()) {
+        //$$     return;                      // los shaders completos ya ponen su propio resplandor y su color
+        //$$ }
+        //#endif
         //$$ try {
         //$$     // de día (0) a noche (5), según cuánto oscurece el cielo
         //$$     float oscuro = mc.level.dimensionType().hasSkyLight() ? Math.max(0, Math.min(1, mc.level.getSkyDarken() / 11F)) : 0.8F;

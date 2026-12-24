@@ -108,7 +108,11 @@ final class ShadersScenario {
         });
         t.add("van", 100, () -> {
             t.check(ShadersCore.activos(), "los shaders están prendidos y sin fallos");
-            //#if MC >= 26.1
+            //#if MC >= 26.3
+            //$$ t.check(com.axeliscore.shaders.client.Mundo26.cuadros > 5, "salen cuadros completos (" + com.axeliscore.shaders.client.Mundo26.cuadros + ")");
+            //$$ t.check(ShadersCore.aviso() == null, "sin avisos: " + ShadersCore.aviso());
+            //$$ t.log("pedazos en el mapa de sombras: " + com.axeliscore.shaders.client.Mundo26.pedazos + ", programas cambiados: " + com.axeliscore.shaders.client.Mundo26.cambiados);
+            //#elif MC >= 26.1
             //$$ t.check(com.axeliscore.shaders.client.Pantalla26.pedidos > 5, "se pide el efecto de pantalla");
             //#else
             t.check(Sombreado.cuadros > 5, "salen cuadros completos (" + Sombreado.cuadros + ")");

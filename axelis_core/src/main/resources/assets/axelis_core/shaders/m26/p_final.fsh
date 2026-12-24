@@ -1,0 +1,28 @@
+#version 330
+#extension GL_ARB_separate_shader_objects : require
+
+// El acabado: resplandor, color de cada estilo y un poco de viñeta. Va después de dibujar la mano y antes de la interfaz.
+#include <axelis_core:ax26_datos.glsl>
+
+uniform sampler2D Entrada;
+uniform sampler2D Brillo;
+
+layout(location = 0) in vec2 uv;
+layout(location = 0) out vec4 fragColor;
+
+void main() {
+    vec3 c = texture(Entrada, uv).rgb;
+    vec3 b = texture(Brillo, uv).rgb * AxFinal.x;
+    c = (c + b * (1.0 - c * 0.55)) * AxMas.w;
+    // lo que pasa de blanco se suaviza
+    c = mix(c, 0.82 + 0.18 * (1.0 - exp(-(c - 0.82) / 0.18)), step(0.82, c));
+    float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+    c = mix(vec3(l), c, AxFinal.y);
+    c *= mix(AxSombras.rgb, AxLuces.rgb, smoothstep(0.05, 0.75, l));
+    c = max((c - 0.42) * AxFinal.z + 0.42, 0.0);
+    vec2 q = uv - 0.5;
+    c *= 1.0 - AxFinal.w * smoothstep(0.25, 0.85, length(q * vec2(1.1, 1.0)));
+    // un grano invisible para que el cielo no salga a rayas
+    c += (fract(sin(dot(gl_FragCoord.xy + fract(Tiempo) * 7.0, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;
+    fragColor = vec4(clamp(c, 0.0, 1.0), 1.0);
+}

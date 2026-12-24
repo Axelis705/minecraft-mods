@@ -353,7 +353,7 @@
   "axelis_core.ajustes.shaders.rotos": "Tu tarjeta de video no pudo con ellos: se apagaron solos.",
   "axelis_core.ajustes.shaders.embeddium": "Con Embeddium salen los efectos de pantalla, sin sombras del sol ni agua.",
   "axelis_core.ajustes.shaders.no": "En esta versión del juego todavía no hay shaders propios.",
-  "axelis_core.ajustes.shaders.mitad": "En esta versión salen el resplandor y el color; las sombras y el agua vienen después.",
+  "axelis_core.ajustes.shaders.mitad": "En esta PC solo salen el resplandor y el color: las sombras y el agua no se pudieron preparar.",
   "axelis_core.ajustes.shaders.patata": "Patata",
   "axelis_core.ajustes.shaders.patata.ayuda": "Para cualquier computadora: luz y color, plantas que se mueven, agua que refleja el cielo y resplandor.",
   "axelis_core.ajustes.shaders.patata.trae": "Luz, color, viento y resplandor.",
