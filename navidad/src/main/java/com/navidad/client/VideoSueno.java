@@ -750,7 +750,7 @@ final class VideoSueno {
             p1En(t, v(0.5, -60, 37.5), 180F).mirar(v(0.5, -57.0, 20.0));
             Prueba.sv(sp -> {
                 ServerLevel l = sp.serverLevel();
-                for (Entity e : l.getEntities((Entity) null, new AABB(0, -61, 37).inflate(30, 10, 12),
+                for (Entity e : l.getEntities((Entity) null, new AABB(new BlockPos(0, -61, 37)).inflate(30, 10, 12),
                         e -> e instanceof com.navidad.entidad.Reno || e instanceof com.navidad.entidad.Pinguino)) {
                     e.discard();
                 }
