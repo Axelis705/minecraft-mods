@@ -379,10 +379,17 @@ jobs:
               open("otros/" + a["filename"], "wb").write(urllib.request.urlopen(urllib.request.Request(a["url"], headers=H)).read())
               print(m, "->", a["filename"])
           EOF
-          python3 bajar.py ${{ matrix.mc }} "${{ matrix.mods }}"
+          if [ "${{ matrix.mods }}" = "mios" ]; then
+            # los jars tal cual los tiene Axelis en su instancia (rama jars-axelis-<versión>)
+            git fetch -q --depth 1 origin jars-axelis-${{ matrix.mc }}
+            git archive FETCH_HEAD | tar -x -C otros
+          else
+            python3 bajar.py ${{ matrix.mc }} "${{ matrix.mods }}"
+          fi
+          ls -la otros
       - name: El mundo (lo crea un servidor Forge de verdad)
         env:
-          SERVER_PROPS_EXTRA: 'generate-structures=false\nspawn-monsters=false\nspawn-animals=false\nspawn-npcs=false\n'
+          SERVER_PROPS_EXTRA: ${{ github.event.inputs.escenario == 'mods' && 'level-type=minecraft\\:normal\nlevel-seed=20261224\nview-distance=12\n' || 'generate-structures=false\nspawn-monsters=false\nspawn-animals=false\nspawn-npcs=false\n' }}
         run: |
           echo "axeliscore" > c.txt
           bash tools/real_server.sh ${{ matrix.mc }} ${{ matrix.forge }} srv c.txt jars/*.jar

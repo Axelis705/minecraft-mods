@@ -29,7 +29,9 @@ public final class RendimientoCliente {
     public static void tick() {
         //#if MC < 1.21.2
         Minecraft mc = Minecraft.getInstance();
-        boolean fondo = mc.level != null && !mc.isWindowActive() && !com.axeliscore.test.ClientTest.enabled() && Rendimiento.activa(Rendimiento.FONDO);
+        // solo minimizado: mirando otra pantalla el juego se sigue viendo, y Minecraft a veces cree que perdió la ventana y no es cierto
+        boolean fondo = mc.level != null && !com.axeliscore.test.ClientTest.enabled() && Rendimiento.activa(Rendimiento.FONDO)
+                && org.lwjgl.glfw.GLFW.glfwGetWindowAttrib(mc.getWindow().getWindow(), org.lwjgl.glfw.GLFW.GLFW_ICONIFIED) == 1;
         int elegido = mc.options.framerateLimit().get();
         if (fondo) {
             mc.getWindow().setFramerateLimit(Math.min(elegido, EN_FONDO));
@@ -38,8 +40,32 @@ public final class RendimientoCliente {
             mc.getWindow().setFramerateLimit(elegido);
             bajado = false;
         }
+        if (++vuelta % 40 == 0) {
+            sincronizar(mc);
+        }
         //#endif
     }
+
+    //#if MC < 1.21.2
+    private static int vuelta;
+    private static boolean suave;
+
+    /**
+     * Con la sincronización vertical de siempre, si un cuadro llega un poquito tarde se espera a la siguiente vuelta del monitor: de 60 se
+     * cae de golpe a 30. La "adaptable" muestra ese cuadro en cuanto está. Se repite cada tanto porque Minecraft la vuelve a poner al cambiar
+     * de modo de pantalla.
+     */
+    private static void sincronizar(Minecraft mc) {
+        boolean quiere = mc.options.enableVsync().get() && Rendimiento.activa(Rendimiento.VSYNC)
+                && (org.lwjgl.glfw.GLFW.glfwExtensionSupported("WGL_EXT_swap_control_tear") || org.lwjgl.glfw.GLFW.glfwExtensionSupported("GLX_EXT_swap_control_tear"));
+        if (quiere) {
+            org.lwjgl.glfw.GLFW.glfwSwapInterval(-1);
+        } else if (suave) {
+            org.lwjgl.glfw.GLFW.glfwSwapInterval(mc.options.enableVsync().get() ? 1 : 0);
+        }
+        suave = quiere;
+    }
+    //#endif
 
     /** El jugador cambió un interruptor en los ajustes. */
     public static void cambio(String clave, boolean v) {

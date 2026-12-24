@@ -15,7 +15,7 @@ public class AjustesScreen extends UiScreen {
     public static int pestana;
 
     public AjustesScreen() {
-        super(Component.translatable("axelis_core.ajustes.titulo"), 372, 226, Theme.AXELIS);
+        super(Component.translatable("axelis_core.ajustes.titulo"), 372, 232, Theme.AXELIS);
     }
 
     @Override
@@ -76,10 +76,11 @@ public class AjustesScreen extends UiScreen {
             }
         }));
         add(interruptor(x2, y + 18, w, "cofres", com.axeliscore.cofre.Cofres.activo(), v -> c.set("cofres", v)));
+        add(interruptor(x, y + 36, w, "fps", com.axeliscore.rendimiento.client.MostrarFps.prendido(), com.axeliscore.rendimiento.client.MostrarFps::prender));
         // el modo de pantalla: cada clic pasa al siguiente (completa en ventana -> ventana -> pantalla completa)
         int modo = com.axeliscore.client.ModoPantalla.modo();
         int ahora = modo < 1 || modo > 3 ? 1 : modo;
-        add(new Button(x, y + 44, pw - 24, 18, Component.translatable("axelis_core.ajustes.pantalla",
+        add(new Button(x, y + 62, pw - 24, 18, Component.translatable("axelis_core.ajustes.pantalla",
                 Component.translatable("axelis_core.ajustes.pantalla." + ahora)).getString(), () -> {
             com.axeliscore.client.ModoPantalla.poner(ahora % 3 + 1);
             ScreenRegistry.open(ID);
@@ -100,6 +101,8 @@ public class AjustesScreen extends UiScreen {
             }
             add(t);
         }
+        add(new Button(x, y + fila * 18 + 38, w, 18, Component.translatable("axelis_core.medidor.boton").getString(), MedidorScreen::empezar)
+                .card(new InfoCard(Component.translatable("axelis_core.medidor.boton")).text(Component.translatable("axelis_core.medidor.ayuda"))));
         add(new Widget(x, y + fila * 18 + 6, w, 24) {
             @Override
             protected void draw(com.axeliscore.plat.client.G g, int mx, int my, Theme t) {

@@ -13,15 +13,16 @@ import java.util.Map;
  * <ul>
  * <li><b>tapadas</b>: no se dibujan las criaturas ni los cofres, letreros, camas... que están detrás de paredes.</li>
  * <li><b>orbes</b>: los orbes de experiencia que caen juntos se unen en uno (vale lo mismo).</li>
- * <li><b>fondo</b>: con el juego en segundo plano, baja sus cuadros por segundo para no gastar la computadora.</li>
+ * <li><b>fondo</b>: con el juego minimizado, baja sus cuadros por segundo para no gastar la computadora.</li>
  * <li><b>memoria</b>: guarda una sola vez datos de los bloques y sus modelos que el juego repite miles de veces.</li>
  * <li><b>hojas</b>: no se dibujan las caras de las hojas que quedan muy adentro del árbol (las que se ven por los agujeros sí: el árbol se ve igual de tupido).</li>
+ * <li><b>vsync</b>: con la sincronización vertical, un cuadro que llega tarde se muestra enseguida en vez de esperar (no cae de 60 a 30).</li>
  * </ul>
  * Si está instalado un mod que ya hace una de estas cosas (EntityCulling, Clumps, FerriteCore, Dynamic FPS, CullLeaves...), esa parte del
  * Core se hace a un lado sola.
  */
 public final class Rendimiento {
-    public static final String TAPADAS = "tapadas", ORBES = "orbes", FONDO = "fondo", MEMORIA = "memoria", HOJAS = "hojas";
+    public static final String TAPADAS = "tapadas", ORBES = "orbes", FONDO = "fondo", MEMORIA = "memoria", HOJAS = "hojas", VSYNC = "vsync";
 
     /** Una mejora: si viene prendida, para qué sirve (en el archivo de opciones) y los mods que ya la hacen. */
     private record Mejora(boolean fabrica, String ayuda, String... otros) {
@@ -34,9 +35,10 @@ public final class Rendimiento {
         TODAS.put(TAPADAS, new Mejora(true, "No dibujar criaturas, cofres, letreros... que están detrás de paredes", "entityculling"));
         TODAS.put(ORBES, new Mejora(true, "Unir los orbes de experiencia que caen juntos (valen lo mismo)", "clumps"));
         //#if MC < 1.21.2
-        TODAS.put(FONDO, new Mejora(true, "Bajar los cuadros por segundo con el juego en segundo plano", "dynamic_fps", "dynamicfps"));
+        TODAS.put(FONDO, new Mejora(true, "Bajar los cuadros por segundo con el juego minimizado", "dynamic_fps", "dynamicfps"));
         TODAS.put(MEMORIA, new Mejora(true, "Usar menos memoria para los bloques y sus modelos (al volver a abrir el juego)", "ferritecore"));
         TODAS.put(HOJAS, new Mejora(true, "No dibujar las caras de las hojas que quedan muy adentro del árbol", "cullleaves", "moreculling", "cull_less_leaves"));
+        TODAS.put(VSYNC, new Mejora(true, "Con la sincronización vertical, no caer de golpe a la mitad de cuadros cuando uno llega tarde"));
         //#endif
     }
 
