@@ -1,0 +1,300 @@
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=26, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:428(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=27, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:436(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=28, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:444(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=29, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:429(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=30, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:437(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=31, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:445(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=32, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:430(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=33, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:438(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=34, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:446(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=35, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:430(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=36, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:438(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=37, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:446(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=38, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:429(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=39, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:437(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=40, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:445(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=41, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:428(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=42, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:436(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=43, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:444(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=44, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:430(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=45, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:438(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=46, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:446(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=47, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:430(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=48, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:438(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=49, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:446(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=50, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:428(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=51, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:436(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [INFO] OpenGL debug message: id=52, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:444(15): warning: `lmCoord' used uninitialized'
+[09:54:50] [Render thread] [WARN] Error while parsing the block ID map entry for "block.10104":
+[09:54:50] [Render thread] [WARN] - The block minecraft:stone_slab has no property with the name variant, ignoring!
+[09:54:50] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.RenderSectionManager, which may cause instability.
+[09:54:50] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.compile.tasks.ChunkBuilderMeshingTask, which may cause instability.
+[09:54:50] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.vertex.format.ChunkMeshFormats, which may cause instability.
+[09:54:50] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.vertex.format.ChunkMeshAttribute, which may cause instability.
+[09:54:50] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.gl.attribute.GlVertexFormat$Builder, which may cause instability.
+[09:54:50] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.gl.attribute.GlVertexAttributeFormat, which may cause instability.
+[09:54:50] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.DefaultChunkRenderer, which may cause instability.
+[09:54:50] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.ShaderChunkRenderer, which may cause instability.
+[09:54:50] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.compile.ChunkBuildBuffers, which may cause instability.
+[09:54:50] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.vertex.builder.ChunkMeshBufferBuilder, which may cause instability.
+[09:54:50] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.compile.buffers.BakedChunkModelBuilder, which may cause instability.
+[09:54:50] [Render thread] [WARN] Error loading class: net/fabricmc/fabric/api/blockview/v2/FabricBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.blockview.v2.FabricBlockView)
+[09:54:50] [Render thread] [WARN] Error loading class: net/fabricmc/fabric/api/rendering/data/v1/RenderAttachedBlockView (java.lang.ClassNotFoundException: net.fabricmc.fabric.api.rendering.data.v1.RenderAttachedBlockView)
+[09:54:50] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.model.light.smooth.SmoothLightPipeline, which may cause instability.
+[09:54:50] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.model.light.flat.FlatLightPipeline, which may cause instability.
+[09:54:50] [Render thread] [INFO] Started 1 worker threads
+[09:54:50] [Render thread] [INFO] AUTOTEST inicio pasos=121
+[09:54:51] [Render thread] [INFO] Loaded 2 advancements
+[09:54:51] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.gl.shader.ShaderType, which may cause instability.
+[09:54:51] [Render thread] [INFO] OpenGL debug message: id=53, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:449(15): warning: `lmCoord' used uninitialized'
+[09:54:51] [Render thread] [INFO] OpenGL debug message: id=54, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:457(15): warning: `lmCoord' used uninitialized'
+[09:54:51] [Render thread] [INFO] OpenGL debug message: id=55, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:465(15): warning: `lmCoord' used uninitialized'
+[09:54:51] [Render thread] [WARN] Shader compilation log for iris:sodium-terrain-shadow.vsh: 0:449(15): warning: `lmCoord' used uninitialized
+0:457(15): warning: `lmCoord' used uninitialized
+0:465(15): warning: `lmCoord' used uninitialized
+[09:54:51] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.gl.shader.GlProgram, which may cause instability.
+[09:54:51] [Render thread] [INFO] OpenGL debug message: id=56, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:449(15): warning: `lmCoord' used uninitialized'
+[09:54:51] [Render thread] [INFO] OpenGL debug message: id=57, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:457(15): warning: `lmCoord' used uninitialized'
+[09:54:51] [Render thread] [INFO] OpenGL debug message: id=58, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:465(15): warning: `lmCoord' used uninitialized'
+[09:54:51] [Render thread] [INFO] OpenGL debug message: id=59, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:457(15): warning: `lmCoord' used uninitialized'
+[09:54:51] [Render thread] [INFO] OpenGL debug message: id=60, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:465(15): warning: `lmCoord' used uninitialized'
+[09:54:51] [Render thread] [INFO] OpenGL debug message: id=61, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:489(22): warning: `glColorRaw' used uninitialized'
+[09:54:51] [Render thread] [WARN] Shader compilation log for iris:sodium-terrain-gbuffer_solid.vsh: 0:457(15): warning: `lmCoord' used uninitialized
+0:465(15): warning: `lmCoord' used uninitialized
+0:489(22): warning: `glColorRaw' used uninitialized
+[09:54:51] [Render thread] [INFO] OpenGL debug message: id=62, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:457(15): warning: `lmCoord' used uninitialized'
+[09:54:51] [Render thread] [INFO] OpenGL debug message: id=63, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:465(15): warning: `lmCoord' used uninitialized'
+[09:54:51] [Render thread] [INFO] OpenGL debug message: id=64, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:489(22): warning: `glColorRaw' used uninitialized'
+[09:54:51] [Render thread] [INFO] OpenGL debug message: id=65, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:458(15): warning: `lmCoord' used uninitialized'
+[09:54:51] [Render thread] [INFO] OpenGL debug message: id=66, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:461(14): warning: `normal' used uninitialized'
+[09:54:51] [Render thread] [INFO] OpenGL debug message: id=67, source=SHADER COMPILER, type=OTHER, severity=HIGH, message='0:461(22): warning: `tangent' used uninitialized'
+[09:54:51] [Render thread] [WARN] Shader compilation log for iris:sodium-terrain-gbuffer_translucent.vsh: 0:458(15): warning: `lmCoord' used uninitialized
+0:461(14): warning: `normal' used uninitialized
+0:461(22): warning: `tangent' used uninitialized
+[09:54:51] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.vertex.serializers.VertexSerializerRegistryImpl, which may cause instability.
+[09:54:59] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.chunk.region.RenderRegion$DeviceResources, which may cause instability.
+[09:55:04] [Server thread] [INFO] La regla sendCommandFeedback cambió a "false"
+[09:55:04] [Server thread] [INFO] La regla logAdminCommands cambió a "false"
+[09:55:06] [Server thread] [INFO] Modo de juego de Axelis cambiado a Creativo
+[09:55:06] [Server thread] [INFO] Tiempo ajustado a 6000
+[09:55:06] [Server thread] [INFO] La regla doDaylightCycle cambió a "false"
+[09:55:06] [Server thread] [INFO] Cambiando el tiempo a soleado
+[09:55:06] [Server thread] [INFO] La regla doWeatherCycle cambió a "false"
+[09:55:06] [Server thread] [INFO] La regla randomTickSpeed cambió a "0"
+[09:55:06] [Server thread] [INFO] La regla doMobSpawning cambió a "false"
+[09:55:06] [Server thread] [INFO] No se encontraron ítems en el inventario de Axelis
+[09:55:06] [Server thread] [INFO] Espacio en Axelis reemplazado con [Celular]
+[09:55:06] [Server thread] [INFO] Espacio en Axelis reemplazado con [Bocina Bluetooth]
+[09:55:06] [Server thread] [INFO] Espacio en Axelis reemplazado con [Audífonos]
+[09:55:06] [Server thread] [INFO] Bloque en 6, -60, -6 cambiado
+[09:55:06] [Server thread] [INFO] Bloque en 8, -60, -6 cambiado
+[09:55:06] [Server thread] [INFO] Bloque en 7, -60, -7 cambiado
+[09:55:06] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 6.500000
+[09:55:06] [Render thread] [WARN] Mod(s) [oculus] are modifying Embeddium class me.jellysquid.mods.sodium.client.render.immediate.model.BakedModelEncoder, which may cause instability.
+[09:55:18] [Server thread] [INFO] 999 bloque(s) llenado(s) con éxito
+[09:55:18] [Server thread] [INFO] 910 bloque(s) llenado(s) con éxito
+[09:55:18] [Server thread] [INFO] 825 bloque(s) llenado(s) con éxito
+[09:55:18] [Server thread] [INFO] 744 bloque(s) llenado(s) con éxito
+[09:55:18] [Server thread] [INFO] 667 bloque(s) llenado(s) con éxito
+[09:55:18] [Server thread] [INFO] 594 bloque(s) llenado(s) con éxito
+[09:55:18] [Server thread] [INFO] 525 bloque(s) llenado(s) con éxito
+[09:55:18] [Server thread] [INFO] 460 bloque(s) llenado(s) con éxito
+[09:55:18] [Server thread] [INFO] 399 bloque(s) llenado(s) con éxito
+[09:55:18] [Server thread] [INFO] 342 bloque(s) llenado(s) con éxito
+[09:55:18] [Server thread] [INFO] 289 bloque(s) llenado(s) con éxito
+[09:55:18] [Server thread] [INFO] Elemento "minecraft:oak" colocado en -14, -60, 84
+[09:55:18] [Server thread] [INFO] Elemento "minecraft:birch" colocado en 15, -60, 86
+[09:55:18] [Server thread] [INFO] Elemento "minecraft:birch" colocado en -19, -60, 78
+[09:55:18] [Server thread] [INFO] Elemento "minecraft:oak" colocado en 20, -60, 77
+[09:55:18] [Server thread] [INFO] Elemento "minecraft:oak" colocado en -8, -60, 90
+[09:55:18] [Server thread] [INFO] Entidad Vaca generada
+[09:55:18] [Server thread] [INFO] Entidad Oveja generada
+[09:55:18] [Server thread] [INFO] Entidad Cerdo generada
+[09:55:18] [Server thread] [INFO] Entidad Vaca generada
+[09:55:18] [Server thread] [INFO] 136 bloque(s) llenado(s) con éxito
+[09:55:18] [Server thread] [INFO] 136 bloque(s) llenado(s) con éxito
+[09:55:18] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 60.500000
+[09:55:20] [Render thread] [INFO] Shaders: se encontró net.irisshaders.iris.api.v0.IrisApi
+[09:55:44] [Render thread] [INFO] AUTOTEST foto c_letras_contigo
+[09:55:45] [Render thread] [INFO] AUTOTEST ok: letras_contigo 0 8
+[09:55:52] [Render thread] [INFO] AUTOTEST foto c_letras_anillo
+[09:55:53] [Render thread] [INFO] AUTOTEST ok: letras_anillo 7 8
+[09:56:00] [Render thread] [INFO] AUTOTEST foto c_letras_cielo
+[09:56:01] [Render thread] [INFO] AUTOTEST ok: letras_cielo 1 8
+[09:56:08] [Render thread] [INFO] AUTOTEST foto c_letras_criaturas
+[09:56:09] [Render thread] [INFO] AUTOTEST ok: letras_criaturas 2 8
+[09:56:15] [Render thread] [INFO] AUTOTEST foto c_letras_cerro
+[09:56:16] [Render thread] [INFO] AUTOTEST ok: letras_cerro 3 8
+[09:56:23] [Render thread] [INFO] AUTOTEST foto c_letras_camino
+[09:56:24] [Render thread] [INFO] AUTOTEST ok: letras_camino 0 8
+[09:56:25] [Server thread] [INFO] Axelis teletransportado a 48.500000, -59.000000, 58.500000
+[09:56:31] [Render thread] [INFO] AUTOTEST foto c_letras_pared
+[09:56:32] [Render thread] [INFO] AUTOTEST FALLO en letras pared: java.lang.AssertionError: letras_pared 0 8
+[09:56:32] [Render thread] [ERROR] java.lang.AssertionError: letras_pared 0 8
+	at TRANSFORMER/celular@1.0.1/com.celular.client.AutoTest.check(AutoTest.java:98)
+	at TRANSFORMER/celular@1.0.1/com.celular.client.AutoTest.lambda$enElMundo$147(AutoTest.java:937)
+	at TRANSFORMER/celular@1.0.1/com.celular.client.AutoTest.tickRun(AutoTest.java:86)
+	at TRANSFORMER/celular@1.0.1/com.celular.client.AutoTest.tick(AutoTest.java:45)
+	at TRANSFORMER/celular@1.0.1/com.celular.client.Ticker.run(Ticker.java:46)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.main.Main.main(Main.java:218)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.10/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.10/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.10/net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+[09:56:32] [Server thread] [INFO] Axelis teletransportado a 97.500000, -60.000000, 60.500000
+[09:56:46] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_suelo
+[09:56:47] [Render thread] [INFO] AUTOTEST ok: letras_terreno_suelo 8 1
+[09:56:51] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_suelo_abre
+[09:56:52] [Render thread] [INFO] AUTOTEST ok: letras_terreno_suelo_abre 8 1
+[09:56:57] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_suelo_brota
+[09:56:58] [Render thread] [INFO] AUTOTEST ok: letras_terreno_suelo_brota 8 1
+[09:56:58] [Server thread] [INFO] 1247 bloque(s) llenado(s) con éxito
+[09:57:06] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_lava_sale
+[09:57:07] [Render thread] [INFO] AUTOTEST ok: letras_terreno_lava_sale 8 2
+[09:57:11] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_lava
+[09:57:12] [Render thread] [INFO] AUTOTEST ok: letras_terreno_lava 8 2
+[09:57:13] [Server thread] [INFO] 1247 bloque(s) llenado(s) con éxito
+[09:57:20] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_agua_sale
+[09:57:21] [Render thread] [INFO] AUTOTEST ok: letras_terreno_agua_sale 8 3
+[09:57:25] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_agua
+[09:57:27] [Render thread] [INFO] AUTOTEST ok: letras_terreno_agua 8 3
+[09:57:27] [Server thread] [INFO] 1247 bloque(s) llenado(s) con éxito
+[09:57:27] [Server thread] [INFO] 1935 bloque(s) llenado(s) con éxito
+[09:57:34] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_piedra_rompe
+[09:57:35] [Render thread] [INFO] AUTOTEST ok: letras_terreno_piedra_rompe 8 4
+[09:57:40] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_piedra
+[09:57:41] [Render thread] [INFO] AUTOTEST ok: letras_terreno_piedra 8 4
+[09:57:41] [Server thread] [INFO] Bloque en 85, -60, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 92, -55, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 99, -50, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 106, -58, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 113, -53, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 120, -48, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 87, -56, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 94, -51, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 101, -59, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 108, -54, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 115, -49, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 122, -57, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 89, -52, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 96, -60, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 103, -55, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 110, -50, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 117, -58, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 124, -53, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 91, -48, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 98, -56, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 105, -51, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 112, -59, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 119, -54, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 86, -49, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 93, -57, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 100, -52, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 107, -60, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 114, -55, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 121, -50, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 88, -58, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 95, -53, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 102, -48, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 109, -56, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 116, -51, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 123, -59, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 90, -54, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 97, -49, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 104, -57, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 111, -52, 71 cambiado
+[09:57:41] [Server thread] [INFO] Bloque en 118, -60, 71 cambiado
+[09:57:49] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_cueva_rompe
+[09:57:50] [Render thread] [INFO] AUTOTEST ok: letras_terreno_cueva_rompe 8 5
+[09:57:54] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_cueva
+[09:57:55] [Render thread] [INFO] AUTOTEST ok: letras_terreno_cueva 8 5
+[09:57:56] [Server thread] [INFO] 1975 bloque(s) llenado(s) con éxito
+[09:57:56] [Server thread] [INFO] 196 bloque(s) llenado(s) con éxito
+[09:57:56] [Server thread] [INFO] 9 bloque(s) llenado(s) con éxito
+[09:58:03] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_arbol_abre
+[09:58:04] [Render thread] [INFO] AUTOTEST ok: letras_terreno_arbol_abre 8 6
+[09:58:08] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_arbol_sale
+[09:58:10] [Render thread] [INFO] AUTOTEST ok: letras_terreno_arbol_sale 8 6
+[09:58:14] [Render thread] [INFO] AUTOTEST foto c_letras_terreno_arbol
+[09:58:15] [Render thread] [INFO] AUTOTEST ok: letras_terreno_arbol 8 6
+[09:58:15] [Server thread] [INFO] 202 bloque(s) llenado(s) con éxito
+[09:58:18] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 60.500000
+[09:58:24] [Render thread] [INFO] AUTOTEST foto c_letras_cerro_brota
+[09:58:25] [Server thread] [INFO] Axelis teletransportado a -13.500000, -60.000000, 79.500000
+[09:58:31] [Render thread] [INFO] AUTOTEST foto c_letras_arbol
+[09:58:32] [Server thread] [INFO] 81 bloque(s) llenado(s) con éxito
+[09:58:32] [Server thread] [INFO] Axelis teletransportado a 0.500000, 184.000000, 60.500000
+[09:58:48] [Render thread] [INFO] AUTOTEST foto c_letras_nubes_cielo
+[09:58:49] [Server thread] [INFO] Axelis teletransportado a 0.500000, 184.000000, 60.500000
+[09:58:56] [Render thread] [INFO] AUTOTEST foto c_letras_nubes_contigo
+[09:58:57] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 20.500000
+[09:59:03] [Render thread] [INFO] AUTOTEST ok: letras_piso
+[09:59:05] [Render thread] [INFO] AUTOTEST foto c_letras_piso_antes
+[09:59:06] [Server thread] [INFO] Axelis teletransportado a 4.500000, -60.000000, 11.500000
+[09:59:13] [Render thread] [INFO] AUTOTEST foto c_letras_piso_despues
+[09:59:14] [Server thread] [INFO] Axelis teletransportado a 4.500000, -60.000000, -2.500000
+[09:59:18] [Render thread] [INFO] AUTOTEST foto c_letras_se_queda_atras
+[09:59:19] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 60.500000
+[09:59:23] [Render thread] [INFO] AUTOTEST foto c_letras_sin_neon
+[09:59:25] [Server thread] [INFO] No se rellenaron bloques
+[09:59:25] [Server thread] [INFO] Hay demasiados bloques en el área especificada (el máximo es 32768, se especificaron 36905)
+[09:59:25] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 26.500000
+[09:59:37] [Render thread] [INFO] AUTOTEST foto c_letras_corriendo_1
+[09:59:45] [Render thread] [INFO] AUTOTEST foto c_letras_corriendo_2
+[09:59:53] [Render thread] [INFO] AUTOTEST foto c_letras_corriendo_3
+[10:00:01] [Render thread] [INFO] AUTOTEST foto c_letras_corriendo_4
+[10:00:09] [Render thread] [INFO] AUTOTEST foto c_letras_corriendo_5
+[10:00:10] [Render thread] [INFO] AUTOTEST ok: letras_corriendo fuera=12 de 54 velocidad=4.9
+[10:00:10] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 60.500000
+[10:00:19] [Render thread] [INFO] AUTOTEST foto c_letras_yo_afuera
+[10:00:29] [Render thread] [INFO] AUTOTEST foto c_yo_escribiendo
+[10:00:35] [Render thread] [INFO] AUTOTEST foto c_yo_escribiendo_atras
+[10:00:42] [Render thread] [INFO] AUTOTEST foto c_yo_guardado
+[10:00:43] [Server thread] [INFO] Tiempo ajustado a 18000
+[10:00:43] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 60.500000
+[10:00:54] [Render thread] [INFO] AUTOTEST foto c_linterna_suelo
+[10:00:55] [Render thread] [INFO] AUTOTEST ok: linterna_cadena 4 caras=123
+[10:00:55] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 60.500000
+[10:01:02] [Render thread] [INFO] AUTOTEST foto c_linterna_lejos
+[10:01:03] [Server thread] [INFO] Axelis teletransportado a 48.500000, -59.000000, 58.500000
+[10:01:09] [Render thread] [INFO] AUTOTEST foto c_linterna_pared
+[10:01:10] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 60.500000
+[10:01:16] [Render thread] [INFO] AUTOTEST foto c_linterna_afuera
+[10:01:23] [Render thread] [INFO] AUTOTEST foto c_linterna_de_frente
+[10:01:30] [Render thread] [INFO] AUTOTEST ok: linterna_apagada 0
+[10:01:30] [Server thread] [INFO] Tiempo ajustado a 6000
+[10:01:30] [Server thread] [INFO] Espacio en Axelis reemplazado con [Celular]
+[10:01:30] [Server thread] [INFO] Axelis teletransportado a 0.500000, -60.000000, 6.500000
+[10:01:31] [Render thread] [INFO] AUTOTEST AUTOTEST_FIN fotos=43 fallos=1
+[10:01:47] [Render thread] [INFO] Stopping!
+[10:01:47] [Server thread] [INFO] Axelis lost connection: Desconectado/a
+[10:01:47] [Server thread] [INFO] Axelis se desconectó
+[10:01:47] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[10:01:47] [Server thread] [INFO] Stopping server
+[10:01:47] [Server thread] [INFO] Saving players
+[10:01:47] [Server thread] [INFO] Saving worlds
+[10:01:48] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[10:01:48] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[10:01:48] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[10:01:48] [Server thread] [INFO] ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[10:01:48] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[10:01:48] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[10:01:48] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
+[10:01:48] [Render thread] [INFO] Stopping worker threads
