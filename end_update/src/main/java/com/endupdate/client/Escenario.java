@@ -46,6 +46,7 @@ public final class Escenario {
         ClientTest.scenario("end_update_completa", t -> completa(t, 1));
         ClientTest.scenario("end_update_completa_dos", t -> completa(t, 0.745F));
         ClientTest.scenario("end_update_completa_tres", t -> completa(t, 0.495F));
+        ClientTest.scenario("end_update_completa_cuatro", t -> completa(t, 0.245F));
     }
 
     // ------------------------------------------------------------------ ayudas
@@ -718,7 +719,7 @@ public final class Escenario {
             t.hud(true);
         });
         if (vida < 1) {
-            t.add("empieza en otra fase", 300, () -> sv(d -> d.setHealth(d.getMaxHealth() * vida)));
+            t.add("empieza en otra fase", 300, () -> sv(d -> d.probarFase(vida)));
         }
         Bot b = new Bot(t);
         long[] foto = {System.currentTimeMillis(), 0};

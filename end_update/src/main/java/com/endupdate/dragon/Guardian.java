@@ -426,6 +426,18 @@ public class Guardian extends Jefe {
         }
     }
 
+    /** (Pruebas) Con esa parte de su vida, y ya en la fase que le toca. */
+    public void probarFase(float vida) {
+        setHealth(getMaxHealth() * vida);
+        int n = 0;
+        while (n + 1 < FASES.size() && FASES.get(n + 1).desde >= vida) {
+            n++;
+        }
+        if (n > fase()) {
+            cambiarFase(n);
+        }
+    }
+
     /** (Pruebas) Sus agujas, ahora mismo. */
     public void probarAgujas() {
         if (level() instanceof ServerLevel l) {

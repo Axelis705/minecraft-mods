@@ -196,10 +196,10 @@ public final class AvisosPelea {
                 g.fill(cx + sx * r - 1, Math.min(cy + sy * r, cy + sy * (r - 9)), cx + sx * r + 1, Math.max(cy + sy * r, cy + sy * (r - 9)), col);
             }
             Component a = Axelis.negra(Component.translatable(bien ? "end_update.aviso.aguanta" : "end_update.aviso.agachate").getString());
-            Axelis.contorno(g, a, cx - Ui.font().width(a) / 2, cy + 40, col, 1);
+            Axelis.contorno(g, a, cx - Ui.font().width(a) / 2, cy - 50, col, 1);
         } else {
             String s = Component.translatable(c.torre() == null ? "end_update.aviso.busca_torre" : "end_update.aviso.sigue").getString();
-            Axelis.etiquetaContorno(g, s, cx - Axelis.anchoEtiqueta(s, 1) / 2, cy + 40, Axelis.ORO_CLARO, 1, 0.9F);
+            Axelis.etiquetaContorno(g, s, cx - Axelis.anchoEtiqueta(s, 1) / 2, cy - 50, Axelis.ORO_CLARO, 1, 0.9F);
         }
     }
 }

@@ -83,8 +83,37 @@ final class Bot {
         MC.options.keyJump.setDown(salta);
     }
 
-    private static void hacia(Vec3 q, boolean corre) {
+    private Vec3 donde = Vec3.ZERO;
+    private long desde;
+    private int atorado;
+
+    /** Corre hacia un punto, rodeando las torres que se atraviesen; si se queda atorado (un hoyo, una esquina), aparece en un claro. */
+    private void hacia(Vec3 q, boolean corre) {
         Vec3 p = MC.player.position();
+        long ya = System.currentTimeMillis();
+        if (Math.hypot(p.x - donde.x, p.z - donde.z) > 2.5) {
+            donde = p;
+            desde = ya;
+        } else if (ya - desde > 5000) {
+            desde = ya;
+            atorado++;
+            double a = Math.atan2(p.z, p.x), r = Math.max(14, Math.hypot(p.x, p.z) - 14);
+            int x = (int) Math.floor(Math.cos(a) * r), z = (int) Math.floor(Math.sin(a) * r), y = fin().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z);
+            sv(() -> Ver.llevar(yo(), fin(), x + 0.5, y + 0.1, z + 0.5, 0, 0));
+            return;
+        }
+        double dx = q.x - p.x, dz = q.z - p.z, l = Math.hypot(dx, dz);
+        if (l > 0.5) {
+            for (var s : Ver.torres(fin())) {
+                double tx = s.x() + 0.5 - p.x, tz = s.z() + 0.5 - p.z, k = (tx * dx + tz * dz) / l, fuera = (tx * dz - tz * dx) / l, ancho = s.radio() + 3.4;
+                if (k > 0 && k < Math.min(l, 16) && Math.abs(fuera) < ancho) {
+                    // se atraviesa: a un lado (por donde quede más cerca)
+                    double lado = fuera > 0 ? -1 : 1;
+                    q = new Vec3(s.x() + 0.5 + lado * dz / l * (ancho + 1.2), p.y, s.z() + 0.5 - lado * dx / l * (ancho + 1.2));
+                    break;
+                }
+            }
+        }
         MC.player.setYRot((float) Math.toDegrees(Math.atan2(-(q.x - p.x), q.z - p.z)));
         MC.player.setXRot(4);
         teclas(true, corre, false, MC.player.horizontalCollision);
@@ -167,7 +196,7 @@ final class Bot {
         StringBuilder b = new StringBuilder();
         golpes.forEach((k, q) -> b.append(String.format(java.util.Locale.ROOT, "%s x%.0f=%.0f(máx %.1f) ", k, q[0], q[1], q[2])));
         t.log("BOT golpes: " + b);
-        t.log("BOT tiempos: " + tiempos());
+        t.log("BOT tiempos: " + tiempos() + "; atorado " + atorado);
     }
 
     private String tiempos() {
@@ -267,7 +296,10 @@ final class Bot {
         var s = torres.get(cual);
         double dx = p.x - s.x() - 0.5, dz = p.z - s.z() - 0.5, r = Math.hypot(dx, dz), quiere = s.radio() + 4.6, a = Math.atan2(dz, dx);
         double b = a + (r > quiere + 5 ? 0.35 : 0.62), k = r > quiere + 5 ? quiere : quiere + (r < quiere ? 1.2 : 0);
-        hacia(new Vec3(s.x() + 0.5 + Math.cos(b) * k, p.y, s.z() + 0.5 + Math.sin(b) * k), true);
+        Vec3 paso = new Vec3(s.x() + 0.5 + Math.cos(b) * k, p.y, s.z() + 0.5 + Math.sin(b) * k);
+        MC.player.setYRot((float) Math.toDegrees(Math.atan2(-(paso.x - p.x), paso.z - p.z)));
+        MC.player.setXRot(4);
+        teclas(true, true, false, MC.player.horizontalCollision);
         if (c.tensa() > 0) {
             teclas(true, false, true, false);
         }
