@@ -43,7 +43,12 @@ void main() {
     vec3 color = base * iluminar(rel, n, luz, blando, sol);
     color = hombro(color);
     float brillo = 0.0;
-    if (que == 4 || que == 7) {
+    if (que == 7 && Modo > 0.5) {
+        // desde media la lava corre, con costras y venas
+        vec4 l = lava(rel + Mundo, n, tex.rgb);
+        color = l.rgb;
+        brillo = l.a;
+    } else if (que == 4 || que == 7) {
         // la parte clara de lo que da luz (la llama, la lava, el cristal) brilla por sí sola
         float claro = max(tex.r, max(tex.g, tex.b));
         brillo = smoothstep(0.45, 0.85, claro) * clamp(clase.y / 15.0, 0.0, 1.0);

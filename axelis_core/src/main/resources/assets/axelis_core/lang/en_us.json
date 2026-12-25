@@ -359,7 +359,7 @@
   "axelis_core.ajustes.shaders.patata.trae": "Light, color, wind and glow.",
   "axelis_core.ajustes.shaders.media": "Medium",
   "axelis_core.ajustes.shaders.media.ayuda": "Everything in Potato, plus sun shadows, reflections of what is around, and light rays.",
-  "axelis_core.ajustes.shaders.media.trae": "Potato + shadows, reflections and sun rays.",
+  "axelis_core.ajustes.shaders.media.trae": "Potato + shadows, reflections, flowing lava and End sky.",
   "axelis_core.ajustes.shaders.ultra": "Ultra",
   "axelis_core.ajustes.shaders.ultra.ayuda": "Full shaders: volumetric sky and clouds, round sun and moon, blocks with depth, reflective puddles, and a Nether and End with their own light. Very heavy: needs a strong graphics card.",
   "axelis_core.ajustes.shaders.ultra.trae": "Own sky and clouds, block depth, reflections, new Nether and End. Very heavy.",

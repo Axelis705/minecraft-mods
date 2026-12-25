@@ -359,7 +359,7 @@
   "axelis_core.ajustes.shaders.patata.trae": "Luz, color, viento y resplandor.",
   "axelis_core.ajustes.shaders.media": "Media",
   "axelis_core.ajustes.shaders.media.ayuda": "Lo de patata, más sombras del sol, reflejos de lo que hay alrededor y rayos de luz.",
-  "axelis_core.ajustes.shaders.media.trae": "Patata + sombras, reflejos y rayos de sol.",
+  "axelis_core.ajustes.shaders.media.trae": "Patata + sombras, reflejos, lava viva y cielo del End.",
   "axelis_core.ajustes.shaders.ultra": "Ultra",
   "axelis_core.ajustes.shaders.ultra.ayuda": "Shaders completos: cielo y nubes con volumen, sol y luna redondos, bloques con relieve, charcos que reflejan, y un Nether y un End con su propia luz. Es muy pesado: pide una tarjeta de video fuerte.",
   "axelis_core.ajustes.shaders.ultra.trae": "Cielo y nubes propios, relieve, reflejos, Nether y End nuevos. Muy pesado.",

@@ -274,7 +274,7 @@ public final class Sombreado {
         RenderSystem.clearColor(0, 0, 0, 1);
         RenderSystem.clear(16384, Minecraft.ON_OSX);
         RenderSystem.colorMask(true, true, true, true);
-        if (ShadersCore.calidad() == ShadersCore.ULTRA) {
+        if (ShadersCore.calidad() > ShadersCore.PATATA) {
             cieloUltra(mc, w);
         }
     }
@@ -311,9 +311,11 @@ public final class Sombreado {
             colorCielo[i] = conSol ? pleno + (sombra - pleno) * fuerzaSol : 1;
             brilloSol[i] = (dia ? Math.min(1.2F, s * 1.25F) : luna * 0.25F) * fuerzaSol;
         }
-        if (lugar == END && ShadersCore.calidad() == ShadersCore.ULTRA) {
+        if (lugar == END) {
             // en el End alumbra la estrella tapada: siempre está en el mismo lugar
             sol.set(Tono.ESTRELLA[0], Tono.ESTRELLA[1], Tono.ESTRELLA[2]).normalize();
+        }
+        if (lugar == END && ShadersCore.calidad() == ShadersCore.ULTRA) {
             fuerzaSol = 1;
             alSol = 0.55F;
             deDia = 0.45F;
@@ -342,6 +344,8 @@ public final class Sombreado {
     private static final Vector3f solReal = new Vector3f(0, 1, 0);
     /** 1 = el aire lo pinta el Core; 0 = lo de Minecraft (bajo el agua, con ceguera, en dimensiones de otros mods). */
     private static float aire;
+    /** El cielo de este cuadro lo dibuja el Core: siempre en ultra; en media, solo el del End. */
+    private static boolean cieloPropio;
     /** Cuánto cielo ve la cámara, como el ojo que se acostumbra: 0 en una cueva, 1 afuera. */
     private static float ojo = 1;
     private static long ojoAntes;
@@ -363,6 +367,7 @@ public final class Sombreado {
         boolean tapado = mc.gameRenderer.getMainCamera().getFluidInCamera() != net.minecraft.world.level.material.FogType.NONE
                 || mc.player != null && (mc.player.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS) || mc.player.hasEffect(net.minecraft.world.effect.MobEffects.DARKNESS));
         aire = ShadersCore.calidad() == ShadersCore.ULTRA && !tapado && lugar != OTRO ? 1 : 0;
+        cieloPropio = aire > 0.5F || lugar == END && !tapado && ShadersCore.calidad() == ShadersCore.MEDIA;
         long ahora = System.nanoTime();
         float paso = Math.min(1, (ahora - ojoAntes) / 1e9F * 1.4F);
         ojoAntes = ahora;
@@ -453,7 +458,7 @@ public final class Sombreado {
 
     /** El cielo de la calidad ultra, encima del de Minecraft y antes de todo lo demás. */
     private static void cieloUltra(Minecraft mc, ClientLevel w) {
-        if (aire < 0.5F || NUESTROS.get("ax_u_cielo") == null) {
+        if (!cieloPropio || NUESTROS.get("ax_u_cielo") == null) {
             return;
         }
         RenderTarget p = mc.getMainRenderTarget();
@@ -796,7 +801,7 @@ public final class Sombreado {
             s.safeGetUniform("Lluvia").set(w.getRainLevel(parcial));
             s.safeGetUniform("VistaInv").set(vistaInversa);
             s.safeGetUniform("Pixel").set(conMapa ? 1F / mapa.width : 0.001F);
-            if (ultra) {
+            if (ShadersCore.calidad() > ShadersCore.PATATA) {
                 s.setSampler("Ruido", ruido());
                 s.safeGetUniform("PasadaMat").set(pasadaAhora);
                 s.safeGetUniform("PasadaInv").set(pasadaInversa);
