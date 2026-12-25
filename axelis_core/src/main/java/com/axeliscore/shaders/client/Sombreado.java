@@ -102,6 +102,7 @@ public final class Sombreado {
         SUYOS.clear();
         sombra = null;
         puestos = false;
+        mezcladas = false;
         ShadersCore.rotos = false;
         sinCriaturas = false;
         soltarTodo();
@@ -447,9 +448,14 @@ public final class Sombreado {
     }
 
     private static com.mojang.blaze3d.shaders.BlendMode deSiempre;
+    private static boolean mezcladas;
 
     /** Los nuestros se dibujan con la misma mezcla que el de Minecraft al que reemplazan (cambia de una versión a otra). */
     private static void copiarMezclas() {
+        if (mezcladas) {
+            return;
+        }
+        mezcladas = true;
         try {
             Field campo = null;
             for (Field f : ShaderInstance.class.getDeclaredFields()) {
