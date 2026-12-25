@@ -101,6 +101,8 @@ final class ShadersScenario {
         var nether = net.minecraft.world.level.Level.NETHER;
         var end = net.minecraft.world.level.Level.END;
         var centro = new net.minecraft.core.BlockPos(0, 64, 0);
+        // (en 1.21.1 con --quickPlaySingleplayer Forge no carga los modificadores de botín hasta recargar los datos: ver CoreScenario)
+        t.add("recargar", 6000, () -> t.cmd("reload"));
         t.add("preparar", 2000, () -> {
             t.cmd("gamemode creative @a");
             t.cmd("gamerule doMobSpawning false");
@@ -124,7 +126,7 @@ final class ShadersScenario {
             t.check(ShadersCore.activos(), "llegaron al final sin fallos");
             t.check(ShadersCore.aviso() == null, "sin avisos: " + ShadersCore.aviso());
         });
-        // una muerte con botín, sin haber recargado nada antes
+        // una muerte con botín
         t.add("botín", 3000, () -> {
             t.cmd("execute as @p at @s run summon minecraft:cow ~ ~ ~ {NoAI:1b}");
             t.cmd("kill @e[type=minecraft:cow]");
