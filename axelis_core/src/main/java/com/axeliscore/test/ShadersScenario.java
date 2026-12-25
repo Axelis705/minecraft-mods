@@ -172,6 +172,8 @@ final class ShadersScenario {
             return;
         }
         var normal = net.minecraft.world.level.Level.OVERWORLD;
+        // (en 1.21.1, soltar botín cierra el servidor de la prueba hasta recargar los datos)
+        t.add("recargar", 6000, () -> t.cmd("reload"));
         t.add("preparar", 3000, () -> {
             t.cmd("gamemode creative @a");
             t.cmd("gamerule doMobSpawning false");
