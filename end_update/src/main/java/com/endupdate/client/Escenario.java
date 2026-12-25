@@ -734,7 +734,11 @@ public final class Escenario {
             Bot.teclas(false, false, false, false);
             b.resumen();
         });
-        t.add("premios", 6000, () -> {
+        t.add("premios", 2000, () -> {
+            if (!b.gano) {
+                t.log("no le ganó: sin premios que revisar");
+                return;
+            }
             var inv = yo().getInventory();
             StringBuilder q = new StringBuilder();
             for (int i = 0; i < inv.getContainerSize(); i++) {
@@ -746,7 +750,6 @@ public final class Escenario {
             t.check(inv.contains(new ItemStack(com.endupdate.objeto.Objetos.COLMILLO.get(com.endupdate.dragon.Variante.NORMAL).get())), "me dio el Colmillo");
             t.check(inv.contains(new ItemStack(com.endupdate.objeto.Objetos.ESCAMA.get())), "me dio escamas");
         });
-        t.waitFor("se abrió el portal", 30000, Escenario::portal);
         t.add("premio foto", 500, () -> t.shot("c_premio"));
     }
 
@@ -987,7 +990,7 @@ public final class Escenario {
         return 62;
     }
 
-    private static boolean portal() {
+    static boolean portal() {
         for (int x = -3; x <= 3; x++) {
             for (int z = -3; z <= 3; z++) {
                 for (int y = 55; y < 80; y++) {

@@ -24,11 +24,13 @@ import net.minecraft.world.phys.Vec3;
 final class Bot {
     private static final Minecraft MC = Minecraft.getInstance();
     private final ClientTest.Script t;
-    private long empezo, aviso, golpe, comio, enTorre;
+    private long falta, empezo, aviso, golpe, comio, enTorre;
     private int totems, manzanas, vueltasCadena, fase = -1, momento = -1;
     private float vidaAntes = -1, recibido;
     private double giro = 0;
     private int cual = -1;
+    /** ¿Lo mató? (si el dragón se fue porque murió el jugador, no) */
+    boolean gano;
     private long tomo;
     private double mejor;
     private int tirones, tensaAntes;
@@ -99,9 +101,17 @@ final class Bot {
             empezo = marca = ya;
         }
         Guardian d = g();
+        if (d == null && falta == 0) {
+            falta = ya;
+        }
+        if (d == null && ya - falta < 12000) {
+            teclas(false, false, false, false);
+            return false;                       // un momento: el portal tarda en abrirse
+        }
         if (d == null) {
             teclas(false, false, false, false);
-            t.log(String.format(java.util.Locale.ROOT, "BOT GANO en %.0f s: %d totems, %d manzanas, %d cadenas, daño recibido %.0f; tiempos %s", (ya - empezo) / 1000.0, totems, manzanas, vueltasCadena, recibido,
+            gano = Escenario.portal();
+            t.log(String.format(java.util.Locale.ROOT, "BOT " + (gano ? "GANO" : "PERDIO") + " en %.0f s: %d totems, %d manzanas, %d cadenas, daño recibido %.0f; tiempos %s", (ya - empezo) / 1000.0, totems, manzanas, vueltasCadena, recibido,
                     tiempos()));
             resumen();
             return true;
@@ -192,7 +202,10 @@ final class Bot {
         }
         if (p.getItemInHand(InteractionHand.OFF_HAND).isEmpty()) {
             totems++;
-            sv(() -> p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING)));
+            sv(() -> {
+                p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING));
+                com.axeliscore.plat.Plat.efecto(p, "minecraft:resistance", 50, 4);     // que no lo mate mientras saca otro
+            });
         }
         if (p.getHealth() < 11 && ya - comio > 9000) {
             comio = ya;

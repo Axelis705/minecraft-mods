@@ -82,13 +82,15 @@ public class Guardian extends Jefe {
 
     // ---- cuánto dura cada cosa en cada fase (ticks)
     static final int[] T_FLOTA = {170, 150, 130, 130}, T_DERRIBADO = {190, 180, 170, 170}, T_SUELO = {300, 320, 340, 420};
-    static final int T_FORCEJEO = 760, T_TIRON = 34, T_CAE = 20, T_LEVANTA = 38, T_DESPEGA = 24, T_MUERTE = 150, T_AGOTADO = 120;
+    static final int T_TIRON = 34, T_CAE = 20, T_LEVANTA = 38, T_DESPEGA = 24, T_MUERTE = 150, T_AGOTADO = 120;
     /** La entrada: hasta cuándo sube del Vacío, hasta cuándo vuela al centro, y todo. */
     public static final int T_SUBE = 56, T_CENTRO = 112, T_ENTRA = 190;
     /** Cuánto se carga la Supernova. */
     public static final int[] T_NOVA = {160, 160, 160, 130};
     /** Las vueltas que hay que darle a la torre, qué tan rápido se desenreda él (radianes por tick) y cada cuánto da un tirón. */
-    static final double[] VUELTAS = {1.0, 1.3, 1.6, 1.6}, DESENREDA = {0.003, 0.006, 0.009, 0.009};
+    /** Por fase: cuántas vueltas pide, cuánto se desenreda él (radianes por tick; corriendo se dan unos 0.030) y cuánto aguanta la cadena. */
+    static final double[] VUELTAS = {1.2, 1.5, 1.8, 1.8}, DESENREDA = {0.005, 0.007, 0.009, 0.009};
+    static final int[] T_FORCEJEO = {800, 960, 1160, 1160};
     static final int[] CADA_TIRON = {120, 95, 78, 78};
     public static final int AVISO_TIRON = 24;
     static final double LARGO_VUELA = 8, RADIO_VUELO = 58, LARGO_CADENA = 46;
@@ -1316,6 +1318,14 @@ public class Guardian extends Jefe {
         return p.position().add(0, 1.0, 0);
     }
 
+    /** Hacia dónde está tirando para desenredarse (ángulo alrededor de la torre). */
+    private double jala;
+
+    private static double vueltaCorta(double a) {
+        a = a % (Math.PI * 2);
+        return a > Math.PI ? a - Math.PI * 2 : a < -Math.PI ? a + Math.PI * 2 : a;
+    }
+
     /** Un jugador lleva la cadena corriendo; el dragón tira para el otro lado. */
     private void forcejear(ServerLevel l) {
         ServerPlayer p = portador;
@@ -1347,6 +1357,7 @@ public class Guardian extends Jefe {
                 Vuelta v = new Vuelta(s.x() + 0.5, s.z() + 0.5, s.radio() + 1.5);
                 if (!caidas.contains(i) && Math.hypot(a.x - v.x, a.z - v.z) < 26 && v.toca(a, b)) {
                     vuelta = v.empezar(a, b);
+                    jala = Math.atan2(getZ() - v.z, getX() - v.x);
                     torreVuelta = i;
                     break;
                 }
@@ -1377,7 +1388,10 @@ public class Guardian extends Jefe {
                 }
             }
         } else {
-            double g = Math.atan2(getZ() - vuelta.z, getX() - vuelta.x) + Math.signum(vuelta.giro) * DESENREDA[Math.min(3, fase())] * 14, r = Mth.lerp(Math.min(1, hechas / pide), 19, 12);
+            // el punto al que tira avanza siempre a la misma rapidez (si se midiera desde donde está él, se adelantaría solo y nadie podría enredarlo)
+            double soy = Math.atan2(getZ() - vuelta.z, getX() - vuelta.x), g = soy + Mth.clamp(vueltaCorta(jala + Math.signum(vuelta.giro) * DESENREDA[Math.min(3, fase())] - soy), -0.35, 0.35),
+                    r = Mth.lerp(Math.min(1, hechas / pide), 19, 12);
+            jala = g;
             meta = new Vec3(vuelta.x + Math.cos(g) * r, piso(vuelta.x, vuelta.z).y, vuelta.z + Math.sin(g) * r);
             meta = new Vec3(meta.x, piso(meta.x, meta.z).y + 9.5, meta.z);
         }
@@ -1420,7 +1434,12 @@ public class Guardian extends Jefe {
                 Aviso.circulo(l, q, 2.0F, 24).color(Ataques.marca(this)).dano(this, dano(7)).empuje(0.4, 0.3).sonido("", 0, 1).particulas("").lanzar();
             }
         }
-        if (va > T_FORCEJEO) {
+        int aguanta = T_FORCEJEO[Math.min(3, fase())];
+        if (va == aguanta - 120) {
+            Plat.msg(p, t("casi_suelta"), true);
+            Combate.sonido(l, a, "end_update:cadena.tensa", 3F, 0.6F);
+        }
+        if (va > aguanta) {
             perderCadena("tarde");
         }
     }
