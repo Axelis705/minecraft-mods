@@ -1,0 +1,6 @@
+2	minecraft:sounds/mob/bee/loop1.ogg	0.000	1.000	751.50	72.20	-138.60	false	LINEAR	654.50	66.62	-112.50	270.0	6.0	neutral
+35	minecraft:sounds/mob/bee/loop5.ogg	0.000	1.000	753.50	74.20	-143.60	false	LINEAR	654.50	66.62	-112.50	271.5	6.0	neutral
+60	minecraft:sounds/mob/bee/loop3.ogg	0.000	1.000	711.50	69.20	-207.60	false	LINEAR	654.50	66.62	-112.50	272.0	6.0	neutral
+90	minecraft:sounds/mob/bee/loop1.ogg	0.000	1.000	746.50	80.20	-121.60	false	LINEAR	654.50	66.62	-112.50	271.6	6.0	neutral
+125	minecraft:sounds/mob/bee/loop5.ogg	0.000	1.000	730.50	72.20	-172.60	false	LINEAR	654.50	66.62	-112.50	270.1	6.0	neutral
+137	minecraft:sounds/mob/bee/loop5.ogg	0.000	1.000	711.50	69.20	-207.60	false	LINEAR	654.50	66.62	-112.50	269.5	6.0	neutral

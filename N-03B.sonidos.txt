@@ -1,0 +1,17 @@
+6	minecraft:sounds/liquid/lavapop.ogg	0.384	0.903	-580.19	64.00	551.01	false	LINEAR	-566.00	75.39	542.50	73.1	16.0	block
+15	minecraft:sounds/block/pointed_dripstone/drip_water7.ogg	0.648	1.000	-566.62	64.00	542.42	false	LINEAR	-566.00	75.40	542.50	73.1	16.0	block
+16	minecraft:sounds/block/pointed_dripstone/drip_water14.ogg	0.777	1.000	-565.63	65.00	534.45	false	LINEAR	-566.01	75.40	542.50	73.1	16.0	block
+29	minecraft:sounds/block/pointed_dripstone/drip_water6.ogg	0.962	1.000	-567.63	64.00	539.63	false	LINEAR	-566.03	75.39	542.52	73.1	16.0	block
+45	minecraft:sounds/liquid/lavapop.ogg	0.338	0.975	-573.93	64.00	552.33	false	LINEAR	-566.09	75.38	542.57	73.3	16.0	block
+56	minecraft:sounds/liquid/lavapop.ogg	0.342	0.959	-577.99	64.00	544.76	false	LINEAR	-566.15	75.37	542.62	73.4	16.0	block
+56	minecraft:sounds/liquid/lava.ogg	0.207	0.953	-584.00	63.00	552.00	false	LINEAR	-566.15	75.37	542.62	73.4	16.0	block
+57	minecraft:sounds/block/pointed_dripstone/drip_water1.ogg	0.471	1.000	-571.63	64.00	538.42	false	LINEAR	-566.16	75.37	542.63	73.4	16.0	block
+60	minecraft:sounds/block/pointed_dripstone/drip_water4.ogg	0.819	1.000	-577.38	63.00	553.62	false	LINEAR	-566.18	75.36	542.64	73.5	16.0	block
+67	minecraft:sounds/liquid/lavapop.ogg	0.300	1.003	-571.71	64.00	552.76	false	LINEAR	-566.22	75.36	542.68	73.6	16.0	block
+79	minecraft:sounds/liquid/lavapop.ogg	0.394	0.984	-578.86	64.00	545.75	false	LINEAR	-566.30	75.34	542.74	73.8	16.0	block
+85	minecraft:sounds/block/pointed_dripstone/drip_water5.ogg	0.474	1.000	-563.58	64.00	540.38	false	LINEAR	-566.34	75.33	542.77	73.9	16.0	block
+88	minecraft:sounds/liquid/lava.ogg	0.354	0.972	-577.00	63.00	550.00	false	LINEAR	-566.36	75.33	542.79	73.9	16.0	block
+90	minecraft:sounds/liquid/lava.ogg	0.299	1.048	-572.00	63.00	541.00	false	LINEAR	-566.37	75.33	542.80	73.9	16.0	block
+94	minecraft:sounds/block/pointed_dripstone/drip_water8.ogg	0.918	1.000	-566.63	64.00	553.38	false	LINEAR	-566.39	75.32	542.81	74.0	16.0	block
+101	minecraft:sounds/liquid/lavapop.ogg	0.321	0.917	-584.64	64.00	550.95	false	LINEAR	-566.43	75.31	542.84	74.1	16.0	block
+108	minecraft:sounds/block/pointed_dripstone/drip_water2.ogg	0.552	1.000	-563.58	64.00	540.38	false	LINEAR	-566.46	75.31	542.86	74.2	16.0	block
