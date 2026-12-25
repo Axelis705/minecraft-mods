@@ -193,8 +193,8 @@ final class ShadersScenario {
         t.add("ir a la mesa", 60000, () -> ir(t, "overworld", l[0] = l[0] == null ? new double[]{0.5, -60, 0.5, 180} : l[0], 4));
         t.shot2("mesa");
         // un lago con arbustos secos y pasto alrededor, visto desde lejos y de cerca
-        t.add("lago", 4000, () -> {
-            String e = String.format(java.util.Locale.ROOT, "execute positioned %.1f 150 %.1f run ", l[0][0], l[0][2]);
+        t.add("lago", 25000, () -> {
+            String e = String.format(java.util.Locale.ROOT, "execute positioned %.1f 210 %.1f run ", l[0][0], l[0][2]);
             t.cmd(e + "fill ~-24 ~-4 ~10 ~24 ~-1 ~70 minecraft:orange_terracotta");
             t.cmd(e + "fill ~-16 ~-2 ~24 ~16 ~-1 ~60 minecraft:water");
             for (int i = 0; i < 90; i++) {
@@ -209,9 +209,9 @@ final class ShadersScenario {
             t.cmd(e + "tp @a ~ ~6 ~-26 0 8");
         });
         t.shot2("lago_lejos");
-        t.add("cerca", 2500, () -> t.cmd(String.format(java.util.Locale.ROOT, "execute positioned %.1f 150 %.1f run tp @a ~ ~0.5 ~7 0 14", l[0][0], l[0][2])));
+        t.add("cerca", 9000, () -> t.cmd(String.format(java.util.Locale.ROOT, "execute positioned %.1f 210 %.1f run tp @a ~ ~0.5 ~7 0 14", l[0][0], l[0][2])));
         t.shot2("lago_cerca");
-        t.add("al ras", 2500, () -> t.cmd(String.format(java.util.Locale.ROOT, "execute positioned %.1f 150 %.1f run tp @a ~3 ~0.2 ~11 20 18", l[0][0], l[0][2])));
+        t.add("al ras", 2500, () -> t.cmd(String.format(java.util.Locale.ROOT, "execute positioned %.1f 210 %.1f run tp @a ~3 ~0.2 ~11 20 18", l[0][0], l[0][2])));
         t.shot2("arbustos");
         t.add("tarde", 2500, () -> t.cmd("time set 11600"));
         t.shot2("arbustos_tarde");

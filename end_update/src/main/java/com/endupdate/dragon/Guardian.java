@@ -125,8 +125,10 @@ public class Guardian extends Jefe {
         partes = new Parte[] {cabeza, cuello, pecho, cadera, cola1, cola2, alaI, alaD};
         // los pedazos llevan los números que siguen al del dragón, igual en el servidor y en el cliente
         //#if MC >= 26.1
-        //$$ // (aquí Minecraft ya les dio números seguidos a todos)
-        //$$ setId(getId());
+        //$$ // (aquí Minecraft ya les dio números seguidos a todos; en el cliente llegan después, con el aviso del servidor)
+        //$$ if (!l.isClientSide()) {
+        //$$     setId(getId());
+        //$$ }
         //#else
         setId(ENTITY_COUNTER.getAndAdd(partes.length + 1) + 1);
         //#endif
