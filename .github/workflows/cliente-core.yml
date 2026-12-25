@@ -127,7 +127,7 @@ jobs:
           spawn-npcs=false
           EOF
           # el escenario "caminar" necesita un mundo de verdad (cerros, árboles y agua), siempre el mismo
-          if [ "${{ github.event.inputs.escenario }}" = "caminar" ] && [ "${{ matrix.mc }}" != "1.21.1" ]; then
+          if [[ "${{ github.event.inputs.escenario }}" =~ ^(caminar|pulir)$ ]] && [ "${{ matrix.mc }}" != "1.21.1" ]; then
             printf 'level-type=minecraft\\:normal\nlevel-seed=705\ngenerate-structures=false\nspawn-protection=0\nonline-mode=false\nspawn-monsters=false\nspawn-animals=false\nspawn-npcs=false\n' > $P/run/server.properties
           fi
           # solo crear el mundo, sin los comandos de prueba del mod, si así se pidió
@@ -401,6 +401,12 @@ jobs:
               mios:-*) rm -fv otros/${m#mios:-}* ;;
               mios:*) find otros -name '*.jar' ! -name "${m#mios:}*" -delete ;;
             esac
+          elif [ "${m%%:*}" = "ramas" ]; then
+            # "ramas:jar-end_update-1.20.1-core2+jar-celular-1.20.1" = el jar de cada una de esas ramas
+            for r in $(echo "${m#ramas:}" | tr '+' ' '); do
+              d=$(mktemp -d); git fetch -q --depth 1 origin "$r"; git archive FETCH_HEAD | tar -x -C "$d"
+              cp "$(ls "$d"/*.jar | grep -vE -- '-(dev|sources|slim)\.jar$' | head -1)" otros/
+            done
           else
             python3 bajar.py ${{ matrix.mc }} "${{ matrix.mods }}"
           fi
@@ -437,7 +443,7 @@ jobs:
           tail -400 cliente.log > "$d/cliente_tail.log" 2>/dev/null || true
           ls "$HOME/juego/mods" > "$d/LEEME.txt"
           cd "$d"
-          b="vecinos-${{ matrix.mc }}-$(echo '${{ matrix.mods }}' | tr ',:' '--')"
+          b="vecinos-${{ matrix.mc }}-$(echo '${{ matrix.mods }}' | tr ',:+' '---')"
           git init -q -b "$b"
           git config user.name ci; git config user.email ci@example.com
           git add -A; git commit -qm "vecinos ${{ github.sha }}"
