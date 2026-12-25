@@ -21,6 +21,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.function.Supplier;
 
 import static com.celular.client.Nuevas.*;
 import static com.celular.client.NuevasLetras.AQUI;
@@ -292,12 +293,13 @@ final class NuevasCelular {
                 }
             });
         }, (k, n) -> {
-            Vec3 mesa = v(cx + 0.5, piso + 1.0, cz + 0.5);
+            // (la cabaña se arma al correr el guion: todo lo que depende de ella se calcula en el momento)
+            Supplier<Vec3> mesa = () -> v(cx + 0.5, piso + 1.0, cz + 0.5);
             if (k == 2) {
                 // X: 4 s de cerca de la cara de Rafa, quieto, viendo a la cámara
                 return libre(n, 6, s -> {
                     Entity r = rafa == null ? null : rafa.entidad();
-                    Vec3 ojo = r == null ? mesa : r.getEyePosition();
+                    Vec3 ojo = r == null ? mesa.get() : r.getEyePosition();
                     Vec3 ojoCam = v(cx + 0.62, piso + 1.62, cz + 0.78);
                     return Grabadora.mover(ojoCam, ojoCam.add(0.06, 0, -0.03), ojo, ojo, 6F).en(s);
                 }, true).en(0.2F, () -> {
@@ -307,12 +309,12 @@ final class NuevasCelular {
                 });
             }
             Grabadora.Camara cam = k == 0
-                    ? s -> Grabadora.mover(v(cx + 3.6, piso + 2.9, cz + 3.4), v(cx + 3.2, piso + 2.7, cz + 3.0), mesa, mesa, 10F).en(s)
-                    : s -> Grabadora.mover(v(cx - 3.2, piso + 1.4, cz - 2.6), v(cx - 2.9, piso + 1.45, cz - 2.3), mesa.add(0.3, 0, 0.3), mesa.add(0.3, 0, 0.3), 10F).en(s);
+                    ? s -> Grabadora.mover(v(cx + 3.6, piso + 2.9, cz + 3.4), v(cx + 3.2, piso + 2.7, cz + 3.0), mesa.get(), mesa.get(), 10F).en(s)
+                    : s -> Grabadora.mover(v(cx - 3.2, piso + 1.4, cz - 2.6), v(cx - 2.9, piso + 1.45, cz - 2.3), mesa.get().add(0.3, 0, 0.3), mesa.get().add(0.3, 0, 0.3), 10F).en(s);
             return libre(n, 10, cam, true)
                     .en(2.0F, () -> odette.gesto(Gestos.PENSAR))
                     .en(2.9F, () -> nilo.gesto(Gestos.ASENTIR))
-                    .en(4.4F, () -> sonido(SoundEvents.PLAYER_LEVELUP, mesa, 0.6F, 1.2F))
+                    .en(4.4F, () -> sonido(SoundEvents.PLAYER_LEVELUP, mesa.get(), 0.6F, 1.2F))
                     .en(4.5F, () -> Protagonista.get().gesto(Gestos.FESTEJAR))
                     .en(4.7F, () -> rafa.mirarCamara())
                     .en(4.8F, () -> odette.mirar(Protagonista::entidadJugador).gesto(Gestos.FESTEJAR))
