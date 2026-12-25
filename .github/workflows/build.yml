@@ -9,6 +9,7 @@ on:
       - 'axelis_core/**'
       - 'core_prueba/**'
       - 'spiritlings/**'
+      - 'end_update/**'
       - 'divine_pacts/**'
       - 'harvest_crops/**'
       - 'renacer/**'
