@@ -43,6 +43,7 @@ public final class Escenario {
         ClientTest.scenario("end_update_variantes", Escenario::variantes);
         ClientTest.scenario("end_update_objetos", Escenario::objetos);
         ClientTest.scenario("end_update_alas", Escenario::alas);
+        ClientTest.scenario("end_update_mano", Escenario::mano);
         ClientTest.scenario("end_update_completa", t -> completa(t, 1));
         ClientTest.scenario("end_update_completa_dos", t -> completa(t, 0.745F));
         ClientTest.scenario("end_update_completa_tres", t -> completa(t, 0.495F));
@@ -705,6 +706,26 @@ public final class Escenario {
             t.check(n >= 3, "están las recetas de la herrería");
         }));
         t.add("fin", 300, Escenario::ojos);
+    }
+
+    /** Lo que no tiene movimiento propio en la mano (escama, corazón, alas): que se vea en primera persona. */
+    private static void mano(ClientTest.Script t) {
+        t.add("preparar", 6000, () -> {
+            t.cmd("time set 1500");
+            t.cmd("gamemode survival @a");
+            t.cmd("tp @a 0.5 ~ 0.5 0 0");
+            t.hud(true);
+        });
+        for (String q : new String[] {"minecraft:diamond", "end_update:escama", "end_update:corazon_brasa", "end_update:alas", "end_update:colmillo", "axelis_core:sombrero_demo"}) {
+            String n = q.substring(q.indexOf(':') + 1);
+            t.add("dar " + n, 200, () -> t.cmd("item replace entity @a weapon.mainhand with " + q));
+            t.add("foto " + n, 2500, () -> {
+                t.log(n + ": mano " + MC.player.getMainHandItem() + ", fuerza " + MC.player.getAttackStrengthScale(1F) + ", tick " + MC.player.tickCount);
+                t.shot("m_" + n);
+            });
+        }
+        t.add("fin", 100, () -> {
+        });
     }
 
     /** La pelea entera, con un jugador de mentira bien equipado ({@link Bot}). */
