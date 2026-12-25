@@ -26,14 +26,15 @@ layout(location = 7) in float visible;
 
 layout(location = 0) out vec4 fragColor;
 
-vec2 cuesta(vec2 p, float t) {
+/* huella: cuántos bloques abarca un pixel. Las olas más chicas que eso se apagan: si no, a lo lejos salen rayas. */
+vec2 cuesta(vec2 p, float t, float huella) {
     // la inclinación de varias olitas sumadas, cada una hacia un lado
     vec2 g = vec2(0.0);
     float a = 0.55, f = 0.9, giro = 0.6;
     for (int i = 0; i < 6; i++) {
         vec2 d = vec2(cos(giro), sin(giro));
         float w = dot(p, d) * f + t * (0.9 + 0.35 * float(i));
-        g += d * cos(w + 0.6 * sin(dot(p, d.yx) * f * 0.7)) * a * f * 0.055;
+        g += d * cos(w + 0.6 * sin(dot(p, d.yx) * f * 0.7)) * a * f * 0.055 * (1.0 - smoothstep(0.5, 1.9, f * huella));
         a *= 0.72;
         f *= 1.62;
         giro += 2.4;
@@ -51,11 +52,11 @@ float destellos(vec2 p, float t) {
 }
 
 /* (Ultra) Olitas chicas de más, para que el reflejo no sea un espejo. */
-vec2 olitas(vec2 p, float t) {
+vec2 olitas(vec2 p, float t, float huella) {
     vec2 e = vec2(0.06, 0.0), g = vec2(0.0);
     vec2 a = p * 1.35 + vec2(t * 0.55, t * 0.32), b = p * 3.1 - vec2(t * 0.62, -t * 0.40);
-    g += vec2(ruido2(a + e.xy) - ruido2(a - e.xy), ruido2(a + e.yx) - ruido2(a - e.yx)) * 0.30;
-    g += vec2(ruido2(b + e.xy) - ruido2(b - e.xy), ruido2(b + e.yx) - ruido2(b - e.yx)) * 0.16;
+    g += vec2(ruido2(a + e.xy) - ruido2(a - e.xy), ruido2(a + e.yx) - ruido2(a - e.yx)) * 0.30 * (1.0 - smoothstep(0.10, 0.45, huella));
+    g += vec2(ruido2(b + e.xy) - ruido2(b - e.xy), ruido2(b + e.yx) - ruido2(b - e.yx)) * 0.16 * (1.0 - smoothstep(0.05, 0.22, huella));
     return g;
 }
 
@@ -96,10 +97,11 @@ void main() {
     vec2 aqui = gl_FragCoord.xy / vec2(textureSize(Fondo, 0));
     vec3 mira = normalize(rel), aire = Modo > 1.5 ? aireDe(mira, FogColor.rgb) : FogColor.rgb;
     vec3 on = n;
+    float huella = max(length(dFdx(rel.xz)), length(dFdy(rel.xz)));
     if (abs(n.y) > 0.5) {
-        vec2 g = cuesta(rel.xz + Camara.xz, Tiempo) * Ondas * (1.0 + Lluvia * 0.8) / (1.0 + distEsfera * 0.02);
+        vec2 g = cuesta(rel.xz + Camara.xz, Tiempo, huella) * Ondas * (1.0 + Lluvia * 0.8) / (1.0 + distEsfera * 0.02);
         if (Modo > 1.5) {
-            g = g * 1.15 + olitas(rel.xz + Mundo.xz, Tiempo) * Ondas * (1.0 + Lluvia) / (1.0 + distEsfera * 0.035);
+            g = g * 1.15 + olitas(rel.xz + Mundo.xz, Tiempo, huella) * Ondas * (1.0 + Lluvia) / (1.0 + distEsfera * 0.035);
         }
         on = normalize(vec3(-g.x, 1.0, -g.y)) * sign(n.y);
     }
@@ -149,7 +151,7 @@ void main() {
     vec3 reflejo = mix(cuerpo * 0.5, cieloEn(r), abierto);
     if (Modo > 0.5) {
         bool fino = Modo > 1.5;
-        float paso = fino ? 0.18 : 0.35;
+        float paso = (fino ? 0.18 : 0.35) * (1.0 + distEsfera * 0.02);
         vec3 p = rel;
         float ruido = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
         p += r * paso * ruido;
@@ -195,7 +197,9 @@ void main() {
     }
     vec3 color = mix(dentro, reflejo, fresnel);
     // el camino de luz del sol sobre el agua
-    float destello = pow(max(dot(r, SolDir), 0.0), 520.0) * 2.4 + pow(max(dot(r, SolDir), 0.0), 60.0) * 0.18;
+    // (a lo lejos las olas ya no se dibujan una por una: el reflejo del sol se abre lo que ellas lo abrirían)
+    float liso = smoothstep(0.05, 0.6, huella), derecho = max(dot(r, SolDir), 0.0);
+    float destello = pow(derecho, mix(520.0, 90.0, liso)) * mix(2.4, 0.9, liso) + pow(derecho, 60.0) * 0.18;
     vec3 chispa = SolColor * destello * sol;
     // la orilla, un poco de espuma muy suave
     float orilla = (1.0 - smoothstep(0.0, 0.28, grueso)) * step(0.5, n.y);

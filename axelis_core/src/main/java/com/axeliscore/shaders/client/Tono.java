@@ -6,15 +6,15 @@ package com.axeliscore.shaders.client;
  */
 final class Tono {
     /** El sol (dorado), el cielo (lo que queda en la sombra, azulado), las antorchas y la luna. */
-    static final float[] SOL = {0.95F, 0.79F, 0.55F}, CIELO = {0.45F, 0.51F, 0.66F}, BLOQUE = {1.16F, 0.94F, 0.67F}, LUNA = {0.56F, 0.70F, 1.02F};
+    static final float[] SOL = {0.93F, 0.79F, 0.57F}, CIELO = {0.40F, 0.46F, 0.60F}, BLOQUE = {1.16F, 0.94F, 0.67F}, LUNA = {0.56F, 0.70F, 1.02F};
     static final float NEBLINA = 0.62F, RAYOS = 0.85F, EXPOSICION = 1.02F;
     /** Donde no hay cielo (Nether, End) todo es más oscuro: se abre el ojo. */
     static final float SIN_CIELO = 1.45F;
-    static final float[] RESPLANDOR = {0.60F, 0.80F, 1.0F}, SATURACION = {1.10F, 1.14F, 1.20F}, CONTRASTE = {1.05F, 1.07F, 1.11F}, VINETA = {0.12F, 0.18F, 0.20F};
+    static final float[] RESPLANDOR = {0.60F, 0.80F, 1.0F}, SATURACION = {1.05F, 1.06F, 1.07F}, CONTRASTE = {1.05F, 1.07F, 1.11F}, VINETA = {0.06F, 0.08F, 0.08F};
     /** Cuánto resplandece de más por la noche. */
     static final float[] DE_NOCHE = {1.6F, 2.2F, 2.9F};
     /** De qué color se tiñe lo oscuro y lo claro al final. */
-    static final float[] SOMBRAS = {0.98F, 0.98F, 1.045F}, LUCES = {1.035F, 1.0F, 0.95F};
+    static final float[] SOMBRAS = {0.99F, 0.99F, 1.02F}, LUCES = {1.012F, 1.0F, 0.982F};
 
     // ---------------------------------------------------------------- (ultra) el cielo y el aire propios
 
@@ -24,10 +24,10 @@ final class Tono {
     /** Resplandor, exposición, color, contraste y viñeta de la calidad ultra. (lugar: 0 mundo normal, 1 Nether, 2 End, 3 otro) */
     static float[] ultra(int lugar, float deDia, float ojo) {
         return switch (lugar) {
-            case 1 -> new float[]{0.95F, 1.50F, 1.02F, 1.10F, 0.18F};
+            case 1 -> new float[]{0.95F, 1.45F, 1.02F, 1.10F, 0.12F};
             case 2 -> new float[]{0.85F, 1.22F, 1.12F, 1.10F, 0.18F};
             // en una cueva el ojo se abre; de noche también, un poco
-            case 0 -> new float[]{0.60F + 1.4F * (1 - deDia), 1.08F + 0.24F * (1 - ojo) + 0.16F * (1 - deDia) * ojo, 1.17F, 1.14F, 0.18F};
+            case 0 -> new float[]{0.60F + 1.4F * (1 - deDia), 1.00F + 0.26F * (1 - ojo) + 0.18F * (1 - deDia) * ojo, 1.06F, 1.11F, 0.07F};
             default -> new float[]{0.95F, 1.25F, 1.14F, 1.05F, 0.16F};
         };
     }
@@ -57,6 +57,20 @@ final class Tono {
             c[i] = 1 + (Math.max(0.6F, Math.min(1.7F, c[i] / base[i])) - 1) * k;
         }
         return c;
+    }
+
+    /**
+     * Dónde está la cámara dentro del dibujo de las nubes, la lava y las olas (se repite cada 65536 bloques, para que los números no
+     * pierdan precisión lejos). El corte queda en los múltiplos impares de 32768: si estuviera en el 0, al cruzarlo (y casi todos los
+     * mundos empiezan ahí) las nubes y la lava saltarían a otro dibujo.
+     */
+    static float enElDibujo(double x) {
+        return (float) (x - Math.floor(x / 65536 + 0.5) * 65536);
+    }
+
+    /** El reloj de lo que se mueve, en segundos (vuelve a empezar cada 6 horas de juego seguido, sin perder precisión). */
+    static float tiempo(long nanos) {
+        return (float) (nanos % 21_600_000_000_000L / 1e9);
     }
 
     /** 256 x 256 puntos al azar: en el verde una rebanada de ruido y en el rojo la siguiente (ver ruido3 en ax_cielo.glsl). */

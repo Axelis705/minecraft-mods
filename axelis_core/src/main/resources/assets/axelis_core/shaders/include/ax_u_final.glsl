@@ -1,6 +1,11 @@
 // (Ultra) El acabado: bordes suaves, resplandor, destello del sol en el lente y color de película.
 // Necesita antes: Entrada, Brillo, Rayos, SolPantalla, SolBrillo, Tiempo, Dim, Ojo y los números del color.
 
+/* 1 donde está la mano: antes de dibujarla Minecraft borra la profundidad, así que solo ahí hay algo. */
+float esMano(vec2 s) {
+    return esCielo(textureLod(Fondo, s, 0.0).r) ? 0.0 : 1.0;
+}
+
 vec3 toma(vec2 s) {
     return textureLod(Entrada, s, 0.0).rgb;
 }
@@ -35,7 +40,9 @@ vec3 pelicula(vec3 x) {
 vec3 finalUltra(vec2 s, float brilloFuerza, float exposicion, float saturacion, float contraste, vec3 sombras, vec3 luces, float vineta) {
     vec2 px = 1.0 / vec2(textureSize(Entrada, 0));
     vec3 c = sinDientes(s, px);
-    vec3 b = texture(Brillo, s).rgb;
+    // la mano se dibuja después del mundo: el resplandor es de lo que queda detrás y no puede taparla
+    float mano = esMano(s);
+    vec3 b = texture(Brillo, s).rgb * mix(1.0, 0.10, mano);
     c += b * brilloFuerza * (1.0 - c * 0.45);
     // el destello del lente cuando el sol se ve de frente
     float ve = SolPantalla.z > 0.0 && Dim < 0.5 ? SolPantalla.z * smoothstep(0.15, 0.7, texture(Rayos, clamp(SolPantalla.xy, 0.0, 1.0)).r)

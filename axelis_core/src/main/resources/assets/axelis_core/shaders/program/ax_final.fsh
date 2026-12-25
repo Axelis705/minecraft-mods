@@ -3,6 +3,7 @@
 // El acabado: resplandor, color de cada estilo y un poco de viñeta. Va después de dibujar la mano y antes de la interfaz.
 uniform sampler2D DiffuseSampler;
 uniform sampler2D Brillo;
+uniform sampler2D Fondo;
 uniform float BrilloFuerza;
 uniform float Exposicion;
 uniform float Saturacion;
@@ -16,7 +17,9 @@ out vec4 fragColor;
 
 void main() {
     vec3 c = texture(DiffuseSampler, uv).rgb;
-    vec3 b = texture(Brillo, uv).rgb * BrilloFuerza;
+    // la mano se dibuja después del mundo (con la profundidad recién borrada): el resplandor de atrás no puede taparla
+    float mano = 1.0 - step(1.0, textureLod(Fondo, uv, 0.0).r);
+    vec3 b = texture(Brillo, uv).rgb * BrilloFuerza * mix(1.0, 0.10, mano);
     c += b * (1.0 - c * 0.55);
     // (en el Nether y el End se abre el ojo, pero solo para lo oscuro: la lava no se quema)
     c *= mix(Exposicion, min(Exposicion, 1.02), smoothstep(0.2, 0.75, max(c.r, max(c.g, c.b))));

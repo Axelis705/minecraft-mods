@@ -183,6 +183,12 @@ public final class ClientTest {
             return this;
         }
 
+        /** Solo la foto, como un paso más. */
+        public Script shot2(String name) {
+            add(name + " (foto)", 300, () -> shot(name));
+            return this;
+        }
+
         /** Un comando como el servidor (con permisos). */
         public void cmd(String c) {
             IntegratedServer s = Minecraft.getInstance().getSingleplayerServer();

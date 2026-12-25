@@ -6,6 +6,7 @@
 uniform sampler2D Entrada;
 uniform sampler2D Brillo;
 uniform sampler2D Rayos;
+uniform sampler2D Fondo;
 #include <axelis_core:ax_u_final.glsl>
 
 layout(location = 0) in vec2 uv;

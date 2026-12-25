@@ -183,6 +183,7 @@ public final class CoreScenario {
         ClientTest.scenario("shaders", ShadersScenario::shaders);
         ClientTest.scenario("mundos", ShadersScenario::mundos);
         ClientTest.scenario("caminar", ShadersScenario::caminar);
+        ClientTest.scenario("pulir", ShadersScenario::pulir);
         ClientTest.scenario("mods", MedidorScenario::mods);
         ClientTest.scenario("core", t -> {
             // /reload: en la 1.21.1 con --quickPlaySingleplayer Forge no avisa a los mods al cargar el mundo (sin comandos ni

@@ -128,10 +128,29 @@ vec3 alrededor(vec3 r, vec3 niebla, float abierto, vec3 dentro) {
 
 // ---------------------------------------------------------------- lava
 
+/* La que cae: chorros espesos que bajan, unos más rápido que otros, con costras alargadas que se abren y grietas que arden. */
+vec4 lavaQueCae(vec2 p, vec3 tex) {
+    p = (floor(p * 16.0) + 0.5) / 16.0;
+    float ladeo = (ruido2(vec2(p.x * 1.3, p.y * 0.22 + Tiempo * 0.25)) - 0.5) * 0.9;
+    float x = p.x + ladeo, baja = p.y + Tiempo * 1.15;
+    // los chorros: anchos distintos, y cada uno lleva su propio dibujo
+    float hilo = ruido2(vec2(x * 2.6, baja * 0.16)) * 0.62 + ruido2(vec2(x * 6.4 + 7.0, baja * 0.34 + Tiempo * 0.35)) * 0.38;
+    float costra = ruido2(vec2(x * 3.1 + 21.0, baja * 0.62)) * 0.6 + ruido2(vec2(x * 7.3 + 3.0, baja * 1.7)) * 0.4;
+    float grieta = 1.0 - abs(ruido2(vec2(x * 4.2 + 50.0, baja * 0.95 + costra)) * 2.0 - 1.0);
+    float k = clamp(smoothstep(0.30, 0.76, hilo) * 0.80 - smoothstep(0.54, 0.84, costra) * 0.50 + pow(grieta, 7.0) * 0.50 + 0.16
+            + (max(tex.r, tex.g) - 0.7) * 0.25, 0.0, 1.0);
+    vec3 c = mix(vec3(0.24, 0.035, 0.010), vec3(0.93, 0.25, 0.025), smoothstep(0.05, 0.45, k));
+    c = mix(c, vec3(1.0, 0.70, 0.20), smoothstep(0.45, 0.95, k));
+    return vec4(c, 0.06 + 0.34 * k);
+}
+
 /* La lava corre, con costras oscuras y venas que arden. a: cuánto brilla. */
 vec4 lava(vec3 mundo, vec3 n, vec3 tex) {
     vec3 a = abs(n);
-    vec2 p = a.y > 0.5 ? mundo.xz : vec2(a.x > a.z ? mundo.z : mundo.x, mundo.y + Tiempo * 0.9);
+    if (a.y <= 0.5) {
+        return lavaQueCae(vec2(a.x > a.z ? mundo.z : mundo.x, mundo.y), tex);
+    }
+    vec2 p = mundo.xz;
     // se queda en los pixeles de Minecraft
     p = (floor(p * 16.0) + 0.5) / 16.0;
     float t = Tiempo * 0.05;

@@ -3,6 +3,7 @@
 uniform sampler2D Entrada;
 uniform sampler2D Brillo;
 uniform sampler2D Rayos;
+uniform sampler2D Fondo;
 uniform vec3 SolPantalla;
 uniform vec3 SolBrillo;
 uniform float Tiempo;
@@ -14,6 +15,11 @@ uniform float Contraste;
 uniform vec3 Sombras;
 uniform vec3 Luces;
 uniform float Vineta;
+
+bool esCielo(float z) {
+    return z >= 1.0;
+}
+
 #moj_import <axelis_core:ax_u_final.glsl>
 
 in vec2 uv;

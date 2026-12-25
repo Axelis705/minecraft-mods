@@ -777,7 +777,7 @@ public final class Sombreado {
         // el mapa pudo dibujarse hace un cuadro, desde otro lugar: se corrige la diferencia
         Matrix4f m = new Matrix4f(mapaMat).translate((float) (cam.x - mapaDesde.x), (float) (cam.y - mapaDesde.y), (float) (cam.z - mapaDesde.z));
         mapaAhora.set(m);
-        float tiempo = (System.nanoTime() - INICIO) / 1e9F % 3600;
+        float tiempo = Tono.tiempo(System.nanoTime() - INICIO);
         float cx = (float) (cam.x - Math.floor(cam.x / 512) * 512), cy = (float) (cam.y - Math.floor(cam.y / 512) * 512), cz = (float) (cam.z - Math.floor(cam.z / 512) * 512);
         float[] bloque = Tono.BLOQUE;
         int mascara = Mascara.id();
@@ -788,7 +788,7 @@ public final class Sombreado {
         pasadaInversa.set(pasadaAhora).invert();
         pasada.set(proyeccion).mul(vista);
         pasadaDesde = cam;
-        float mx = (float) (cam.x - Math.floor(cam.x / 65536) * 65536), mz = (float) (cam.z - Math.floor(cam.z / 65536) * 65536);
+        float mx = Tono.enElDibujo(cam.x), mz = Tono.enElDibujo(cam.z);
         Vec3 azul = w.getSkyColor(cam, parcial);
         float[] tinte = Tono.tinte((float) azul.x, (float) azul.y, (float) azul.z);
         float enAgua = mc.gameRenderer.getMainCamera().getFluidInCamera() == net.minecraft.world.level.material.FogType.WATER ? 1F : 0F;
@@ -1062,7 +1062,7 @@ public final class Sombreado {
         s.safeGetUniform("Vineta").set(f[4]);
         s.safeGetUniform("Sombras").set(Tono.SOMBRAS[0], Tono.SOMBRAS[1], Tono.SOMBRAS[2]);
         s.safeGetUniform("Luces").set(Tono.LUCES[0], Tono.LUCES[1], Tono.LUCES[2]);
-        pase("ax_u_final", t, "Entrada", p.getColorTextureId(), "Brillo", brillo.getColorTextureId(), "Rayos", lienzo("rayos", 4).getColorTextureId());
+        pase("ax_u_final", t, "Entrada", p.getColorTextureId(), "Brillo", brillo.getColorTextureId(), "Rayos", lienzo("rayos", 4).getColorTextureId(), "Fondo", p.getDepthTextureId());
     }
 
     /** (Core) Después de la mano y antes de la interfaz: el resplandor y el color. */
@@ -1083,7 +1083,7 @@ public final class Sombreado {
                 cuadros++;
                 return;
             }
-            PostPass f = paso("ax_final", "final", p, t, "Brillo", b);
+            PostPass f = paso("ax_final", "final", p, t, "Brillo", b, "Fondo", p);
             u(f, "BrilloFuerza").set(Tono.RESPLANDOR[q] * (0.85F + Tono.DE_NOCHE[q] * (1 - deDia)));
             // donde no hay sol (Nether, End) todo es más oscuro: se abre un poco el ojo
             boolean cielo = Minecraft.getInstance().level.dimensionType().hasSkyLight();

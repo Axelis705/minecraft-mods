@@ -166,6 +166,100 @@ final class ShadersScenario {
         //#endif
     }
 
+    /** Lo que Axelis señaló en ultra (25 dic): agua y arbustos a lo lejos, estar dentro de una nube, cruzar el 0, lava que cae y la mano. */
+    static void pulir(ClientTest.Script t) {
+        if (!ShadersCore.hay()) {
+            return;
+        }
+        var mc = Minecraft.getInstance();
+        var normal = net.minecraft.world.level.Level.OVERWORLD;
+        t.add("recargar", 6000, () -> t.cmd("reload"));
+        t.add("preparar", 3000, () -> {
+            for (String c : new String[]{"gamemode creative @a", "gamerule doMobSpawning false", "gamerule doDaylightCycle false", "gamerule doWeatherCycle false",
+                    "gamerule spawn_mobs false", "gamerule advance_time false", "gamerule advance_weather false", "gamerule randomTickSpeed 0", "time set 2500"}) {
+                t.cmd(c);
+            }
+            t.hud(false);
+            mc.options.renderDistance().set(12);
+            mc.options.cloudStatus().set(net.minecraft.client.CloudStatus.FANCY);
+            ShadersCore.calidad(ShadersCore.ULTRA);
+            ShadersCore.prender(true);
+        });
+        double[][] l = new double[2][];
+        t.add("buscar", 200, () -> {
+            l[0] = mirador(normal, net.minecraft.world.level.biome.Biomes.BADLANDS, new net.minecraft.core.BlockPos(0, 70, 0), 62, 120);
+            l[1] = mirador(normal, net.minecraft.world.level.biome.Biomes.RIVER, new net.minecraft.core.BlockPos(0, 70, 0), 60, 64);
+        });
+        t.add("ir a la mesa", 60000, () -> ir(t, "overworld", l[0] = l[0] == null ? new double[]{0.5, -60, 0.5, 180} : l[0], 4));
+        t.shot2("mesa");
+        // un lago con arbustos secos y pasto alrededor, visto desde lejos y de cerca
+        t.add("lago", 4000, () -> {
+            String e = String.format(java.util.Locale.ROOT, "execute positioned %.1f 150 %.1f run ", l[0][0], l[0][2]);
+            t.cmd(e + "fill ~-24 ~-3 ~10 ~24 ~-1 ~70 minecraft:red_sand");
+            t.cmd(e + "fill ~-24 ~-4 ~10 ~24 ~-4 ~70 minecraft:stone");
+            t.cmd(e + "fill ~-16 ~-2 ~24 ~16 ~-1 ~60 minecraft:water");
+            for (int i = 0; i < 90; i++) {
+                int x = (i * 37 % 47) - 23, z = 11 + i * 29 % 13 + (i % 4 == 0 ? 49 : 0);
+                t.cmd(e + "setblock ~" + x + " ~-1 ~" + z + " minecraft:grass_block");
+                t.cmd(e + "setblock ~" + x + " ~ ~" + z + " minecraft:" + (i % 3 == 0 ? "short_grass" : i % 3 == 1 ? "grass" : "fern"));
+                if (i % 2 == 0) {
+                    t.cmd(e + "setblock ~" + x + " ~-1 ~" + z + " minecraft:red_sand");
+                    t.cmd(e + "setblock ~" + x + " ~ ~" + z + " minecraft:dead_bush");
+                }
+            }
+            t.cmd(e + "tp @a ~ ~6 ~-26 0 8");
+        });
+        t.shot2("lago_lejos");
+        t.add("cerca", 2500, () -> t.cmd(String.format(java.util.Locale.ROOT, "execute positioned %.1f 150 %.1f run tp @a ~ ~0.5 ~7 0 14", l[0][0], l[0][2])));
+        t.shot2("lago_cerca");
+        t.add("al ras", 2500, () -> t.cmd(String.format(java.util.Locale.ROOT, "execute positioned %.1f 150 %.1f run tp @a ~3 ~0.2 ~11 20 18", l[0][0], l[0][2])));
+        t.shot2("arbustos");
+        t.add("tarde", 2500, () -> t.cmd("time set 11600"));
+        t.shot2("arbustos_tarde");
+        t.add("de día", 1500, () -> t.cmd("time set 2500"));
+        if (true) {
+            t.add("río", 25000, () -> ir(t, "overworld", l[1] == null ? l[0] : l[1], 6));
+            t.shot2("rio");
+        }
+        // dentro y a la altura de las nubes, mirando al horizonte
+        for (int i = 0; i < 6; i++) {
+            int n = i;
+            t.add("nube " + n, 2500, () -> t.cmd("execute in minecraft:overworld run tp @a " + (n * 170 - 400) + " " + (n % 3 == 0 ? 225 : n % 3 == 1 ? 250 : 285) + " " + n * 90 + " " + n * 60 + " 0"));
+            t.shot2("nube_" + n);
+        }
+        // las nubes al cruzar el 0: tienen que ser las mismas
+        t.add("a un lado del 0", 2500, () -> t.cmd("execute in minecraft:overworld run tp @a -0.02 130 5 200 -14"));
+        t.shot2("cero_a");
+        t.add("al otro lado", 100, () -> t.cmd("execute in minecraft:overworld run tp @a 0.02 130 5 200 -14"));
+        t.shot2("cero_b");
+        // el Nether: lava que cae, y la mano por delante
+        t.add("ir al nether", 15000, () -> t.cmd("execute in minecraft:the_nether run tp @a 0.5 61 -4 0 15"));
+        t.add("lava", 6000, () -> {
+            String e = "execute in minecraft:the_nether run ";
+            t.cmd(e + "fill -10 60 -8 10 78 24 minecraft:air");
+            t.cmd(e + "fill -10 59 -8 10 59 24 minecraft:netherrack");
+            t.cmd(e + "fill -10 58 -8 10 58 24 minecraft:netherrack");
+            t.cmd(e + "fill -6 59 2 6 59 16 minecraft:lava");
+            t.cmd(e + "setblock 3 76 8 minecraft:lava");
+            t.cmd(e + "fill -5 60 12 -3 74 12 minecraft:lava");
+            t.cmd(e + "tp @a 0.02 61 -4 0 4");
+        });
+        t.shot2("lava_cae");
+        t.add("cerca", 1500, () -> t.cmd("execute in minecraft:the_nether run tp @a 0.02 61 4.5 -35 -4"));
+        t.shot2("lava_cae_cerca");
+        t.add("mano", 1500, () -> {
+            t.hud(true);
+            t.cmd("execute in minecraft:the_nether run tp @a 0.02 61 0 0 34");
+        });
+        t.shot2("lava_mano");
+        t.add("cruza el 0", 100, () -> t.cmd("execute in minecraft:the_nether run tp @a -0.02 61 0 0 34"));
+        t.shot2("lava_mano_cero");
+        t.add("fin", 500, () -> {
+            t.hud(true);
+            t.check(ShadersCore.activos() && ShadersCore.aviso() == null, "llegaron al final sin fallos: " + ShadersCore.aviso());
+        });
+    }
+
     /** Caminar y girar en un mundo de verdad (el CI lo crea normal, no plano), en el día y en el End. */
     static void caminar(ClientTest.Script t) {
         if (!ShadersCore.hay()) {

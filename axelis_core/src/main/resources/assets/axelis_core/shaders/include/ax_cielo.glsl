@@ -18,6 +18,17 @@ float ruido2(vec2 p) {
     return textureLod(Ruido, (i + f + 0.5) / 256.0, 0.0).y;
 }
 
+/* Lo mismo, pero sin que lo suavice la tarjeta: ella solo distingue 256 lugares entre punto y punto, y lo que se mueve muy despacio
+   (la forma de las nubes, su sombra) avanzaba a brincos, uno por segundo. */
+float ruidoLento(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    ivec2 a = ivec2(mod(i, 256.0)), b = (a + 1) & 255;
+    float x0 = mix(texelFetch(Ruido, a, 0).y, texelFetch(Ruido, ivec2(b.x, a.y), 0).y, f.x);
+    float x1 = mix(texelFetch(Ruido, ivec2(a.x, b.y), 0).y, texelFetch(Ruido, b, 0).y, f.x);
+    return mix(x0, x1, f.y);
+}
+
 float capas2(vec2 p) {
     return ruido2(p) * 0.5 + ruido2(p * 2.03 + 17.0) * 0.25 + ruido2(p * 4.1 + 5.0) * 0.125 + ruido2(p * 8.3 + 11.0) * 0.0625;
 }
@@ -78,7 +89,7 @@ float nubeEn(vec3 p, bool fino) {
         return 0.0;
     }
     vec3 q = p + vec3(Tiempo * 2.2, 0.0, Tiempo * 0.7);
-    float donde = ruido2(q.xz * 0.0021) * 0.62 + ruido2(q.xz * 0.0063 + 40.0) * 0.38;
+    float donde = ruidoLento(q.xz * 0.0021) * 0.62 + ruidoLento(q.xz * 0.0063 + 40.0) * 0.38;
     // planas por abajo, redondas por arriba
     float forma = smoothstep(0.0, 0.10, h) * (1.0 - smoothstep(0.25, 1.0, h + (0.5 - donde) * 0.7));
     float base = smoothstep(1.0 - cubierto(), 1.0 - cubierto() + 0.42, donde) * forma;
@@ -100,7 +111,7 @@ float sombraDeNube(vec3 mundo) {
         return 1.0;
     }
     vec2 q = mundo.xz + SolDir.xz / SolDir.y * (NUBE_ABAJO + 25.0 - mundo.y) + vec2(Tiempo * 2.2, Tiempo * 0.7);
-    float donde = ruido2(q * 0.0021) * 0.62 + ruido2(q * 0.0063 + 40.0) * 0.38;
+    float donde = ruidoLento(q * 0.0021) * 0.62 + ruidoLento(q * 0.0063 + 40.0) * 0.38;
     float base = smoothstep(1.0 - cubierto() + 0.14, 1.0 - cubierto() + 0.48, donde + (ruido2(q * 0.03) - 0.5) * 0.12);
     return 1.0 - 0.62 * base * smoothstep(0.05, 0.2, SolDir.y);
 }
@@ -110,16 +121,15 @@ vec4 nubes(vec3 d, float salto, int pasos, bool fino) {
     if (Nubes < 0.5) {
         return vec4(0.0, 0.0, 0.0, 1.0);
     }
-    float y0 = Mundo.y, a = (NUBE_ABAJO - y0) / d.y, b = (NUBE_ABAJO + NUBE_ALTO - y0) / d.y;
-    if (abs(d.y) < 0.012) {
-        return vec4(0.0, 0.0, 0.0, 1.0);
-    }
+    // justo hacia el horizonte la mirada casi no sube ni baja: se cuida la división, pero ahí también hay nubes (y más si se está dentro)
+    float y0 = Mundo.y, dy = abs(d.y) < 0.0004 ? (d.y < 0.0 ? -0.0004 : 0.0004) : d.y;
+    float a = (NUBE_ABAJO - y0) / dy, b = (NUBE_ABAJO + NUBE_ALTO - y0) / dy;
     float desde = max(min(a, b), 0.0), hasta = max(a, b);
     if (hasta <= 0.0 || desde > 3600.0) {
         return vec4(0.0, 0.0, 0.0, 1.0);
     }
-    hasta = min(hasta, desde + 620.0);
-    float paso = (hasta - desde) / float(pasos), t = desde + paso * salto;
+    // de lado se atraviesa mucha más nube: se llega más lejos, con pasos que crecen
+    float largo = min(hasta - desde, 1700.0), crece = smoothstep(420.0, 1300.0, largo);
     float dia = diaDe(SolReal.y), nar = naranjaDe(SolReal.y);
     vec3 luz = SolReal.y > -0.04 ? SolReal : -SolReal;
     float mu = dot(d, luz);
@@ -129,9 +139,39 @@ vec4 nubes(vec3 d, float salto, int pasos, bool fino) {
     vec3 cielo = mix(mix(vec3(0.035, 0.05, 0.10), vec3(0.50, 0.62, 0.80), dia), vec3(0.42, 0.32, 0.46), nar * 0.75) * (1.0 - 0.45 * Lluvia);
     vec3 suma = vec3(0.0);
     float pasa = 1.0, lejos = 0.0, peso = 0.0;
-    for (int i = 0; i < pasos; i++) {
+    // donde no hay nada se camina a zancadas; al tocar una nube se regresa un paso y se sigue despacio (así no salen puntitos)
+    float corto = max(6.0, largo / float(pasos) * 0.52), zancada = 0.0, t = desde + corto * (fino ? 1.7 : 1.0) * salto;
+    bool dentro = false;
+    int vacios = 0, tope = fino ? pasos * 2 : pasos;
+    for (int i = 0; i < tope; i++) {
+        float paso;
+        if (fino) {
+            t += zancada;
+            if (t > desde + largo) {
+                break;
+            }
+            paso = corto * (1.0 + t * 0.0011);
+        } else {
+            float k0 = (float(i) + salto) / float(pasos);
+            t = desde + largo * mix(k0, k0 * k0, crece);
+            paso = largo / float(pasos) * mix(1.0, 2.0 * k0, crece);
+        }
         vec3 p = Mundo + d * t;
         float n = nubeEn(p, fino);
+        if (fino) {
+            if (n > 0.01) {
+                vacios = 0;
+                if (!dentro) {
+                    dentro = true;
+                    t = max(desde, t - zancada + paso * salto);
+                    zancada = 0.0;
+                    continue;
+                }
+            } else if (dentro && ++vacios > 2) {
+                dentro = false;
+            }
+            zancada = dentro ? paso : paso * 1.7;
+        }
         if (n > 0.01) {
             // cuánta nube hay entre este punto y el sol
             float tapa = 0.0, l = 9.0;
@@ -151,13 +191,12 @@ vec4 nubes(vec3 d, float salto, int pasos, bool fino) {
                 break;
             }
         }
-        t += paso;
     }
     // las lejanas se van perdiendo en el aire
     float d1 = peso > 0.0 ? lejos / peso : 0.0;
     float borra = 1.0 - exp(-max(d1 - 350.0, 0.0) * 0.00085);
     suma = mix(suma, aireNormal(d) * (1.0 - pasa), borra);
-    float orilla = smoothstep(0.012, 0.075, abs(d.y));
+    float orilla = 1.0 - smoothstep(1700.0, 3500.0, desde);
     return vec4(suma * orilla, mix(1.0, pasa, orilla));
 }
 

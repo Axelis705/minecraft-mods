@@ -6,13 +6,16 @@
 
 uniform sampler2D Entrada;
 uniform sampler2D Brillo;
+uniform sampler2D Fondo;
 
 layout(location = 0) in vec2 uv;
 layout(location = 0) out vec4 fragColor;
 
 void main() {
     vec3 c = texture(Entrada, uv).rgb;
-    vec3 b = texture(Brillo, uv).rgb * AxFinal.x;
+    // la mano se dibuja después del mundo (con la profundidad recién borrada): el resplandor de atrás no puede taparla
+    float mano = esCielo(textureLod(Fondo, uv, 0.0).r) ? 0.0 : 1.0;
+    vec3 b = texture(Brillo, uv).rgb * AxFinal.x * mix(1.0, 0.10, mano);
     c += b * (1.0 - c * 0.55);
     // (en el Nether y el End se abre el ojo, pero solo para lo oscuro: la lava no se quema)
     c *= mix(AxMas.w, min(AxMas.w, 1.02), smoothstep(0.2, 0.75, max(c.r, max(c.g, c.b))));
