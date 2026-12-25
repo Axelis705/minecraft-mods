@@ -59,6 +59,8 @@ package com.axeliscore.shaders.client;
 //$$  */
 //$$ public final class Mundo26 {
 //$$     private static final int NADIE = 0, MAPA = 1, MUNDO = 2;
+//$$     /** Lo que se está dibujando es el terreno del mapa que todavía no se usa: lleva su propia matriz. */
+//$$     private static boolean enObra;
 //$$     /** Qué se está dibujando ahora: solo entonces se cambian los programas de Minecraft. */
 //$$     private static int modo = NADIE;
 //$$     /** Falló en esta tarjeta de video o en esta versión del juego: quedan los efectos de pantalla. */
@@ -80,8 +82,11 @@ package com.axeliscore.shaders.client;
 //$$     private static boolean conMapa, enFluido;
 //$$     private static final long INICIO = System.nanoTime();
 //$$
+//$$     /** El mapa de sombras que se usa: {@link #fijo} o, si hay criaturas, {@link #conCriaturas}. */
 //$$     private static TextureTarget mapa, copia;
-//$$     private static MappableRingBuffer numeros;
+//$$     /** Solo el terreno; el que se va dibujando de a poco para reemplazarlo; y una copia del primero con las criaturas de este momento. */
+//$$     private static TextureTarget fijo, obra, conCriaturas;
+//$$     private static MappableRingBuffer numeros, numerosMapa;
 //$$     private static final int TAMANO = 64 * 5 + 16 * 18;
 //$$     private static final Map<String, TextureTarget> LIENZOS = new HashMap<>();
 //$$
@@ -102,10 +107,7 @@ package com.axeliscore.shaders.client;
 //$$     }
 //$$
 //$$     private static void soltar() {
-//$$         if (mapa != null) {
-//$$             mapa.destroyBuffers();
-//$$             mapa = null;
-//$$         }
+//$$         soltarMapas();
 //$$         if (copia != null) {
 //$$             copia.destroyBuffers();
 //$$             copia = null;
@@ -276,10 +278,10 @@ package com.axeliscore.shaders.client;
 //$$
 //$$     /** (Core) Un paso del dibujo pide los datos de siempre: van también los nuestros. */
 //$$     public static void uniformes(RenderPass r) {
-//$$         if (modo == NADIE || numeros == null) {
+//$$         if (modo == NADIE || (enObra ? numerosMapa : numeros) == null) {
 //$$             return;
 //$$         }
-//$$         r.setUniform("AxLuz", numeros.currentBuffer());
+//$$         r.setUniform("AxLuz", (enObra ? numerosMapa : numeros).currentBuffer());
 //$$         if (modo == MUNDO) {
 //$$             var cerca = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST);
 //$$             GpuTextureView mascara = Mascara26.vista();
@@ -342,22 +344,24 @@ package com.axeliscore.shaders.client;
 //$$                 }
 //$$             }
 //$$             boolean dibujar = false;
+//$$             ruido();                        // se arma aquí: con un paso abierto Minecraft no deja
+//$$             Mascara26.vista();
 //$$             ShadersCore.sonda(pedazos);
 //$$             ShadersCore.reloj(null);
 //$$             conMapa = false;
 //$$             if (fuerzaSol > 0.01F && ShadersCore.calidad() > ShadersCore.PATATA) {
-//$$                 dibujar = mapa == null || ShadersCore.tocaMapa() || !mapaDesde.equals(Tono.ancla(cam.pos));
-//$$                 if (dibujar) {
-//$$                     prepararMapa(cam.pos);
+//$$                 dibujar = mapaDeSombras(mc, cam.pos, terreno) || ShadersCore.tocaMapa();
+//$$                 if (dibujar && fijo != null) {
+//$$                     dibujar = !criaturas.isEmpty();
+//$$                     mapa = dibujar ? conCriaturas() : fijo;
 //$$                 }
-//$$                 conMapa = true;
+//$$                 conMapa = mapa != null;
+//$$                 dibujar &= conMapa;
 //$$             }
 //$$             mapaAhora.set(mapaMat).translate((float) (cam.pos.x - mapaDesde.x), (float) (cam.pos.y - mapaDesde.y), (float) (cam.pos.z - mapaDesde.z));
-//$$             Mascara26.vista();
-//$$             ruido();                        // se arma aquí: con un paso abierto Minecraft no deja
 //$$             escribirNumeros(mc, cam);
 //$$             if (dibujar) {
-//$$                 dibujarMapa(mc, cam.pos, criaturas, terreno);
+//$$                 sombrasDeCriaturas(criaturas);
 //$$             }
 //$$             ShadersCore.reloj("mapa");
 //$$             modo = MUNDO;
@@ -524,42 +528,127 @@ package com.axeliscore.shaders.client;
 //$$
 //$$     // ---------------------------------------------------------------- el mapa de sombras
 //$$
-//$$     private static void prepararMapa(Vec3 cam) {
-//$$         boolean ultra = ShadersCore.calidad() == ShadersCore.ULTRA;
-//$$         int lado = Math.min(Ajuste.lado(ultra), RenderSystem.getDevice().getDeviceInfo().limits().maxTextureSize());
-//$$         mapaRadio = Ajuste.radio(ultra);
-//$$         if (mapa == null || mapa.width != lado) {
-//$$             if (mapa != null) {
-//$$                 mapa.destroyBuffers();
-//$$             }
-//$$             mapa = new TextureTarget("Axelis: mapa de sombras", lado, lado, null, GpuFormat.D32_FLOAT);
-//$$         }
-//$$         mapaDesde = Tono.ancla(cam);
-//$$         Matrix4f mirada = new Matrix4f().lookAt(new Vector3f(sol).mul(160), new Vector3f(), new Vector3f(0, 0, 1));
-//$$         mapaMat.identity().setOrtho(-mapaRadio, mapaRadio, -mapaRadio, mapaRadio, 0.5F, 320, true).mul(mirada);
+//$$     /** Cómo se ve el mundo desde el sol en un mapa: qué tanto abarca, alrededor de qué punto y qué pedazos lleva. */
+//$$     private static final class Desde {
+//$$         final Matrix4f todo = new Matrix4f();
+//$$         final Vector3f sol = new Vector3f();
+//$$         Vec3 ancla = Vec3.ZERO;
+//$$         float radio = 88;
+//$$         SectionRenderDispatcher.RenderSection[] pedazos = {};
+//$$         Object[] hechos = {};
 //$$     }
 //$$
-//$$     private static void dibujarMapa(Minecraft mc, Vec3 cam, FeatureRenderDispatcher.PreparedFrame criaturas, ChunkSectionsToRender terreno) {
-//$$         var lr = mc.levelRenderer;
-//$$         var area = lr.viewArea();
+//$$     private static Desde listo = new Desde(), haciendo = new Desde();
+//$$     /** Por cuál pedazo va el que se está dibujando (-1 = no hay ninguno empezado). */
+//$$     private static int va = -1;
+//$$     private static long empezo, cuadroAntes;
+//$$     private static float cuadroMs = 16;
+//$$     private static Object deQuien;
+//$$
+//$$     private static void soltarMapas() {
+//$$         for (TextureTarget t : new TextureTarget[]{fijo, obra, conCriaturas}) {
+//$$             if (t != null) {
+//$$                 t.destroyBuffers();
+//$$             }
+//$$         }
+//$$         fijo = obra = conCriaturas = mapa = null;
+//$$         va = -1;
+//$$         listo = new Desde();
+//$$         haciendo = new Desde();
+//$$         deQuien = null;
+//$$     }
+//$$
+//$$     private static TextureTarget nuevoMapa(int lado) {
+//$$         return new TextureTarget("Axelis: mapa de sombras", lado, lado, null, GpuFormat.D32_FLOAT);
+//$$     }
+//$$
+//$$     private static TextureTarget conCriaturas() {
+//$$         if (conCriaturas == null) {
+//$$             conCriaturas = nuevoMapa(fijo.width);
+//$$         }
+//$$         return conCriaturas;
+//$$     }
+//$$
+//$$     /**
+//$$      * El terreno casi nunca cambia y es lo que más pesa: se dibuja por partes, un pedacito en cada cuadro, en un mapa aparte que al terminar
+//$$      * reemplaza al anterior. Las criaturas sí se mueven: van encima de una copia, seguido. true = hay un mapa nuevo.
+//$$      */
+//$$     private static boolean mapaDeSombras(Minecraft mc, Vec3 cam, ChunkSectionsToRender terreno) {
+//$$         var area = mc.levelRenderer.viewArea();
 //$$         if (area == null) {
-//$$             return;
+//$$             return false;
+//$$         }
+//$$         long n = System.nanoTime();
+//$$         cuadroMs += (Math.min(100F, (n - cuadroAntes) / 1e6F) - cuadroMs) * 0.1F;
+//$$         cuadroAntes = n;
+//$$         boolean ultra = ShadersCore.calidad() == ShadersCore.ULTRA;
+//$$         int lado = Math.min(Ajuste.lado(ultra), RenderSystem.getDevice().getDeviceInfo().limits().maxTextureSize());
+//$$         float radio = Ajuste.radio(ultra);
+//$$         if (area != deQuien || fijo != null && fijo.width != lado) {
+//$$             soltarMapas();
+//$$             deQuien = area;
+//$$         }
+//$$         Vec3 ancla = Tono.ancla(cam);
+//$$         boolean nuevo = false;
+//$$         if (fijo == null || listo.ancla.distanceToSqr(ancla) > 30 * 30 || listo.radio != radio || listo.sol.dot(sol) < 0.9996F) {
+//$$             // recién empieza, se teletransportó o cambió la hora de golpe: completo de una vez
+//$$             empezarMapa(mc, cam, ancla, radio, lado, n);
+//$$             seguirMapa(mc, cam, Integer.MAX_VALUE, terreno);
+//$$             nuevo = true;
+//$$         } else {
+//$$             if (va < 0 && (n - empezo > 150_000_000L || !listo.ancla.equals(ancla) || n - empezo > Ajuste.cadaTerreno() && cambio())) {
+//$$                 empezarMapa(mc, cam, ancla, radio, lado, n);
+//$$             }
+//$$             if (va >= 0) {
+//$$                 // en unas 80 milésimas de segundo: a más cuadros por segundo, menos trabajo en cada uno
+//$$                 int partes = Math.max(2, Math.min(8, Math.round(80 / Math.max(1, cuadroMs))));
+//$$                 nuevo = seguirMapa(mc, cam, haciendo.pedazos.length / partes + 1, terreno);
+//$$             }
+//$$         }
+//$$         if (nuevo) {
+//$$             mapaMat.set(listo.todo);
+//$$             mapaDesde = listo.ancla;
+//$$             mapaRadio = listo.radio;
+//$$             pedazos = listo.pedazos.length;
+//$$         }
+//$$         return nuevo;
+//$$     }
+//$$
+//$$     /** ¿Cambió algo del terreno que ya está en el mapa (se puso o se quitó un bloque, o llegó un pedazo nuevo)? */
+//$$     private static boolean cambio() {
+//$$         for (int i = 0; i < listo.pedazos.length; i++) {
+//$$             if (listo.pedazos[i].getSectionMesh() != listo.hechos[i]) {
+//$$                 return true;
+//$$             }
+//$$         }
+//$$         return false;
+//$$     }
+//$$
+//$$     private static void empezarMapa(Minecraft mc, Vec3 cam, Vec3 ancla, float radio, int lado, long n) {
+//$$         empezo = n;
+//$$         va = 0;
+//$$         Desde h = haciendo;
+//$$         h.ancla = ancla;
+//$$         h.radio = radio;
+//$$         h.sol.set(sol);
+//$$         Matrix4f mirada = new Matrix4f().lookAt(new Vector3f(sol).mul(160), new Vector3f(), new Vector3f(0, 0, 1));
+//$$         h.todo.identity().setOrtho(-radio, radio, -radio, radio, 0.5F, 320, true).mul(mirada);
+//$$         if (obra == null) {
+//$$             obra = nuevoMapa(lado);
 //$$         }
 //$$         // los pedazos del mundo que caen dentro del mapa, aunque la cámara no los vea
+//$$         var area = mc.levelRenderer.viewArea();
 //$$         List<SectionRenderDispatcher.RenderSection> cerca = new ArrayList<>();
 //$$         Vector4f q = new Vector4f();
-//$$         int radio = Math.min(area.getViewDistance(), (int) (mapaRadio / 16) + 1);
+//$$         int r = Math.min(area.getViewDistance(), (int) (radio / 16) + 1);
 //$$         int bx = (int) Math.floor(cam.x) >> 4, by = (int) Math.floor(cam.y) >> 4, bz = (int) Math.floor(cam.z) >> 4;
-//$$         float borde = 1 + 14F / mapaRadio;
+//$$         float borde = 1 + 14F / radio;
 //$$         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-//$$         for (int sy = Math.max(area.minSectionY(), by - radio); sy <= Math.min(area.maxSectionY(), by + radio); sy++) {
-//$$             for (int sx = bx - radio; sx <= bx + radio; sx++) {
-//$$                 for (int sz = bz - radio; sz <= bz + radio; sz++) {
-//$$                     mapaMat.transform(q.set((float) (sx * 16 + 8 - mapaDesde.x), (float) (sy * 16 + 8 - mapaDesde.y), (float) (sz * 16 + 8 - mapaDesde.z), 1));
-//$$                     if (Math.abs(q.x) > borde || Math.abs(q.y) > borde || q.z < -0.05F || q.z > 1.05F) {
-//$$                         continue;
-//$$                     }
-//$$                     if (Enterrado.esta(mc.level, sx, sy, sz)) {
+//$$         for (int sy = Math.max(area.minSectionY(), by - r); sy <= Math.min(area.maxSectionY(), by + r); sy++) {
+//$$             for (int sx = bx - r; sx <= bx + r; sx++) {
+//$$                 for (int sz = bz - r; sz <= bz + r; sz++) {
+//$$                     h.todo.transform(q.set((float) (sx * 16 + 8 - ancla.x), (float) (sy * 16 + 8 - ancla.y), (float) (sz * 16 + 8 - ancla.z), 1));
+//$$                     if (Math.abs(q.x) > borde || Math.abs(q.y) > borde || q.z < -0.05F || q.z > 1.05F || Enterrado.esta(mc.level, sx, sy, sz)) {
 //$$                         continue;
 //$$                     }
 //$$                     var s = area.getRenderSectionAt(m.set(sx * 16, sy * 16, sz * 16));
@@ -569,27 +658,75 @@ package com.axeliscore.shaders.client;
 //$$                 }
 //$$             }
 //$$         }
-//$$         pedazos = cerca.size();
+//$$         h.pedazos = cerca.toArray(new SectionRenderDispatcher.RenderSection[0]);
+//$$         h.hechos = new Object[h.pedazos.length];
+//$$     }
+//$$
+//$$     /** Dibuja otros tantos pedazos del mapa empezado. true = ya quedó completo (y pasa a ser el que se usa). */
+//$$     private static boolean seguirMapa(Minecraft mc, Vec3 cam, int cuantos, ChunkSectionsToRender terreno) {
+//$$         Desde h = haciendo;
+//$$         boolean primero = va == 0;
+//$$         int hasta = cuantos > h.pedazos.length - va ? h.pedazos.length : va + cuantos;
+//$$         List<SectionRenderDispatcher.RenderSection> ahora = new ArrayList<>();
+//$$         for (; va < hasta; va++) {
+//$$             h.hechos[va] = h.pedazos[va].getSectionMesh();
+//$$             ahora.add(h.pedazos[va]);
+//$$         }
 //$$         // Minecraft arma las órdenes de dibujo de "lo que se ve": por un momento, lo que se ve es lo que hay cerca
+//$$         var lr = mc.levelRenderer;
 //$$         var visibles = lr.visibleSections();
 //$$         var antes = new ArrayList<>(visibles);
 //$$         ChunkSectionsToRender todo;
 //$$         try {
 //$$             visibles.clear();
-//$$             visibles.addAll(cerca);
+//$$             visibles.addAll(ahora);
 //$$             todo = terreno instanceof ChunkSectionsToRender.DrawIndirect ? lr.prepareChunkRendersIndirect(vista, false) : lr.prepareChunkRenders(vista, false);
 //$$         } finally {
 //$$             visibles.clear();
 //$$             visibles.addAll(antes);
 //$$         }
+//$$         if (numerosMapa == null) {
+//$$             numerosMapa = new MappableRingBuffer(() -> "Axelis: numeros del mapa de sombras", 130, TAMANO);
+//$$         }
+//$$         numerosMapa.rotate();
+//$$         try (GpuBufferSlice.MappedView v = numerosMapa.currentBuffer().map(false, true)) {
+//$$             Std140Builder.intoBuffer(v.data()).putMat4f(new Matrix4f(h.todo).translate((float) (cam.x - h.ancla.x), (float) (cam.y - h.ancla.y), (float) (cam.z - h.ancla.z)));
+//$$         }
 //$$         RenderSystem.resizeAllAutoStorageIndexBuffers();
 //$$         modo = MAPA;
+//$$         enObra = true;
 //$$         RenderPass r = RenderSystem.getDevice().createCommandEncoder().createRenderPass(RenderPassDescriptor.builder(() -> "Axelis: mapa de sombras")
-//$$                 .withDepthAttachment(mapa.getDepthTextureView(), OptionalDouble.of(1.0)).build());
+//$$                 .withDepthAttachment(obra.getDepthTextureView(), primero ? OptionalDouble.of(1.0) : OptionalDouble.empty()).build());
 //$$         try {
 //$$             RenderSystem.bindDefaultUniforms(r);
 //$$             todo.renderGroup(ChunkSectionLayerGroup.OPAQUE, r, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST),
 //$$                     mc.getTextureManager().getTexture(TextureAtlas.LOCATION_BLOCKS).getTextureView(), false);
+//$$         } finally {
+//$$             modo = NADIE;
+//$$             enObra = false;
+//$$             cerrar(r);
+//$$         }
+//$$         if (va < h.pedazos.length) {
+//$$             return false;
+//$$         }
+//$$         va = -1;
+//$$         haciendo = listo;
+//$$         listo = h;
+//$$         TextureTarget t = fijo;
+//$$         fijo = obra;
+//$$         obra = t;
+//$$         return true;
+//$$     }
+//$$
+//$$     /** Las criaturas que se ven, encima de una copia del terreno. */
+//$$     private static void sombrasDeCriaturas(FeatureRenderDispatcher.PreparedFrame criaturas) {
+//$$         conCriaturas.copyDepthFrom(fijo);
+//$$         RenderSystem.resizeAllAutoStorageIndexBuffers();
+//$$         modo = MAPA;
+//$$         RenderPass r = RenderSystem.getDevice().createCommandEncoder().createRenderPass(RenderPassDescriptor.builder(() -> "Axelis: sombras de criaturas")
+//$$                 .withDepthAttachment(conCriaturas.getDepthTextureView(), OptionalDouble.empty()).build());
+//$$         try {
+//$$             RenderSystem.bindDefaultUniforms(r);
 //$$             criaturas.executeSolid(r);
 //$$         } finally {
 //$$             modo = NADIE;

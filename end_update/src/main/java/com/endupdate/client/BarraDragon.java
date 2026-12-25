@@ -61,11 +61,8 @@ public final class BarraDragon {
 
     /** El dragón que ve el jugador (null: no hay, o todavía no ruge). */
     static Guardian actual(Minecraft mc) {
-        if (mc.level == null || mc.player == null) {
-            return null;
-        }
-        for (Guardian g : mc.level.getEntitiesOfClass(Guardian.class, mc.player.getBoundingBox().inflate(240))) {
-            if (g.listo() && !g.showcasing()) {
+        for (Guardian g : Pantalla.dragones(mc)) {
+            if (!g.isRemoved() && g.listo() && !g.showcasing()) {
                 return g;
             }
         }

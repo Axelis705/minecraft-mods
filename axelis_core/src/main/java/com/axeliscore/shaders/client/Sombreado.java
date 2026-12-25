@@ -82,7 +82,10 @@ public final class Sombreado {
     private static int vuelta;
     private static final long INICIO = System.nanoTime();
 
+    /** El mapa de sombras que se usa: {@link #fijo} o, si hay criaturas cerca, {@link #conCriaturas}. */
     private static TextureTarget mapa, copia;
+    /** Solo el terreno; el que se va dibujando de a poco para reemplazarlo; y una copia del primero con las criaturas de este momento. */
+    private static TextureTarget fijo, obra, conCriaturas;
     private static Field campoVista;
     /** (Pruebas) Pedazos del mundo dibujados en el último mapa de sombras. */
     public static int pedazos;
@@ -170,10 +173,7 @@ public final class Sombreado {
     }
 
     private static void soltarTodo() {
-        if (mapa != null) {
-            mapa.destroyBuffers();
-            mapa = null;
-        }
+        soltarMapas();
         if (copia != null) {
             copia.destroyBuffers();
             copia = null;
@@ -261,9 +261,7 @@ public final class Sombreado {
         ShadersCore.reloj(null);
         conMapa = false;
         if (!TERRENO_AJENO && fuerzaSol > 0.01F && ShadersCore.calidad() > ShadersCore.PATATA) {
-            if (mapa == null || ShadersCore.tocaMapa() || !mapaDesde.equals(Tono.ancla(cam))) {
-                dibujarMapa(mc.levelRenderer, cam, parcial);
-            }
+            mapaDeSombras(mc.levelRenderer, cam, parcial);
             conMapa = mapa != null;
         }
         ShadersCore.reloj("mapa");
@@ -537,8 +535,61 @@ public final class Sombreado {
         return t * t * (3 - 2 * t);
     }
 
-    /** El mundo cercano visto desde el sol. */
-    private static void dibujarMapa(LevelRenderer lr, Vec3 cam, float parcial) throws ReflectiveOperationException {
+    // ---------------------------------------------------------------- el mapa de sombras
+
+    /** Cómo se ve el mundo desde el sol en un mapa: hacia dónde mira, qué tanto abarca y alrededor de qué punto. */
+    private static final class Desde {
+        final Matrix4f mirada = new Matrix4f(), caja = new Matrix4f(), todo = new Matrix4f();
+        final Vector3f sol = new Vector3f();
+        Vec3 ancla = Vec3.ZERO;
+        float radio = 88;
+        List<net.minecraft.world.level.block.entity.BlockEntity> cofres = List.of();
+        //#if MC >= 1.20.2
+        //$$ net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection[] pedazos = {};
+        //$$ net.minecraft.client.renderer.chunk.SectionRenderDispatcher.CompiledSection[] hechos = {};
+        //#else
+        net.minecraft.client.renderer.chunk.ChunkRenderDispatcher.RenderChunk[] pedazos = {};
+        net.minecraft.client.renderer.chunk.ChunkRenderDispatcher.CompiledChunk[] hechos = {};
+        //#endif
+    }
+
+    private static Desde listo = new Desde(), haciendo = new Desde();
+    /** Por cuál pedazo va el que se está dibujando (-1 = no hay ninguno empezado). */
+    private static int va = -1;
+    private static long empezo, cuadroAntes;
+    private static float cuadroMs = 16;
+    private static ViewArea deQuien;
+
+    private static void soltarMapas() {
+        for (TextureTarget t : new TextureTarget[]{fijo, obra, conCriaturas}) {
+            if (t != null) {
+                t.destroyBuffers();
+            }
+        }
+        fijo = obra = conCriaturas = mapa = null;
+        va = -1;
+        listo = new Desde();
+        haciendo = new Desde();
+        deQuien = null;
+    }
+
+    private static TextureTarget nuevoMapa(int lado) {
+        TextureTarget t = new TextureTarget(lado, lado, true, Minecraft.ON_OSX);
+        // la tarjeta de video compara y suaviza sola los bordes de las sombras
+        GlStateManager._bindTexture(t.getDepthTextureId());
+        GlStateManager._texParameter(3553, 10241, 9729);
+        GlStateManager._texParameter(3553, 10240, 9729);
+        GlStateManager._texParameter(3553, 34892, 34894);
+        GlStateManager._texParameter(3553, 34893, 515);
+        GlStateManager._bindTexture(0);
+        return t;
+    }
+
+    /**
+     * El mundo cercano visto desde el sol. El terreno casi nunca cambia y es lo que más pesa: se dibuja por partes, un pedacito en cada
+     * cuadro, en un mapa aparte que al terminar reemplaza al anterior. Las criaturas sí se mueven: van encima de una copia, seguido.
+     */
+    private static void mapaDeSombras(LevelRenderer lr, Vec3 cam, float parcial) throws ReflectiveOperationException {
         if (campoVista == null) {
             for (Field f : LevelRenderer.class.getDeclaredFields()) {
                 if (f.getType() == ViewArea.class) {
@@ -547,55 +598,95 @@ public final class Sombreado {
                 }
             }
         }
-        ViewArea va = (ViewArea) campoVista.get(lr);
-        if (va == null || sombra == null) {
+        ViewArea area = (ViewArea) campoVista.get(lr);
+        if (area == null || sombra == null) {
             return;
         }
+        long n = System.nanoTime();
+        cuadroMs += (Math.min(100F, (n - cuadroAntes) / 1e6F) - cuadroMs) * 0.1F;
+        cuadroAntes = n;
         int calidad = ShadersCore.calidad(), lado = Ajuste.lado(calidad == ShadersCore.ULTRA);
         float radio = Ajuste.radio(calidad == ShadersCore.ULTRA);
-        mapaRadio = radio;
-        if (mapa != null && mapa.width != lado) {
-            mapa.destroyBuffers();
-            mapa = null;
+        if (area != deQuien || fijo != null && fijo.width != lado) {
+            soltarMapas();
+            deQuien = area;
         }
-        if (mapa == null) {
-            mapa = new TextureTarget(lado, lado, true, Minecraft.ON_OSX);
-            // la tarjeta de video compara y suaviza sola los bordes de las sombras
-            GlStateManager._bindTexture(mapa.getDepthTextureId());
-            GlStateManager._texParameter(3553, 10241, 9729);
-            GlStateManager._texParameter(3553, 10240, 9729);
-            GlStateManager._texParameter(3553, 34892, 34894);
-            GlStateManager._texParameter(3553, 34893, 515);
-            GlStateManager._bindTexture(0);
+        Vec3 ancla = Tono.ancla(cam);
+        boolean nuevo = false;
+        if (fijo == null || listo.ancla.distanceToSqr(ancla) > 30 * 30 || listo.radio != radio || listo.sol.dot(sol) < 0.9996F) {
+            // recién empieza, se teletransportó o cambió la hora de golpe: completo de una vez
+            empezarMapa(area, cam, ancla, radio, lado, n);
+            seguirMapa(Integer.MAX_VALUE, parcial);
+            nuevo = true;
+        } else {
+            if (va < 0 && (n - empezo > 150_000_000L || !listo.ancla.equals(ancla) || n - empezo > Ajuste.cadaTerreno() && cambio())) {
+                empezarMapa(area, cam, ancla, radio, lado, n);
+            }
+            if (va >= 0) {
+                // en unas 80 milésimas de segundo: a más cuadros por segundo, menos trabajo en cada uno
+                int partes = Math.max(2, Math.min(8, Math.round(80 / Math.max(1, cuadroMs))));
+                nuevo = seguirMapa(haciendo.pedazos.length / partes + 1, parcial);
+            }
         }
-        mapaDesde = Tono.ancla(cam);
+        if (nuevo || ShadersCore.tocaMapa()) {
+            mapa = fijo;
+            mapaMat.set(listo.todo);
+            mapaDesde = listo.ancla;
+            mapaRadio = listo.radio;
+            List<net.minecraft.world.entity.Entity> criaturas = calidad > 0 && !sinCriaturas ? criaturasCerca(cam, parcial) : List.of();
+            if (!criaturas.isEmpty()) {
+                if (conCriaturas == null) {
+                    conCriaturas = nuevoMapa(lado);
+                }
+                pasar(fijo, conCriaturas, 16384 | 256);
+                prepararSombra(conCriaturas);
+                sombrasDe(listo, parcial, criaturas, List.of());
+                acabarSombra();
+                mapa = conCriaturas;
+            }
+        }
+    }
+
+    /** ¿Cambió algo del terreno que ya está en el mapa (se puso o se quitó un bloque, o llegó un pedazo nuevo)? */
+    private static boolean cambio() {
+        for (int i = 0; i < listo.pedazos.length; i++) {
+            //#if MC >= 1.20.2
+            //$$ if (listo.pedazos[i].getCompiled() != listo.hechos[i]) {
+            //#else
+            if (listo.pedazos[i].getCompiledChunk() != listo.hechos[i]) {
+            //#endif
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static void empezarMapa(ViewArea area, Vec3 cam, Vec3 ancla, float radio, int lado, long n) {
+        empezo = n;
+        va = 0;
+        Desde h = haciendo;
+        h.ancla = ancla;
+        h.radio = radio;
+        h.sol.set(sol);
         // el "arriba" del mapa: cualquiera que no sea la dirección del sol
-        Matrix4f mirada = new Matrix4f().lookAt(new Vector3f(sol).mul(160), new Vector3f(), new Vector3f(0, 0, 1));
-        Matrix4f caja = new Matrix4f().setOrtho(-radio, radio, -radio, radio, 0.5F, 320);
-        mapaMat.set(caja).mul(mirada);
-        mapa.setClearColor(1, 1, 1, 1);
-        mapa.clear(Minecraft.ON_OSX);
-        mapa.bindWrite(true);
-        RenderSystem.enableDepthTest();
-        RenderSystem.depthMask(true);
-        RenderSystem.depthFunc(515);
-        RenderSystem.disableBlend();
-        RenderSystem.disableCull();
-        RenderSystem.enablePolygonOffset();
-        RenderSystem.polygonOffset(1.5F, 3F);
-        sombra.setSampler("Sampler0", Minecraft.getInstance().getModelManager().getAtlas(TextureAtlas.LOCATION_BLOCKS).getId());
-        sombra.MODEL_VIEW_MATRIX.set(mirada);
-        sombra.PROJECTION_MATRIX.set(caja);
-        sombra.apply();
-        RenderType[] capas = {RenderType.solid(), RenderType.cutoutMipped(), RenderType.cutout()};
-        int n = 0;
+        h.mirada.identity().lookAt(new Vector3f(sol).mul(160), new Vector3f(), new Vector3f(0, 0, 1));
+        h.caja.identity().setOrtho(-radio, radio, -radio, radio, 0.5F, 320);
+        h.todo.set(h.caja).mul(h.mirada);
+        if (obra == null) {
+            obra = nuevoMapa(lado);
+        }
+        obra.setClearColor(1, 1, 1, 1);
+        obra.clear(Minecraft.ON_OSX);
         Vector4f p = new Vector4f();
-        List<net.minecraft.world.level.block.entity.BlockEntity> cerca = new ArrayList<>();
+        ClientLevel w = Minecraft.getInstance().level;
+        List<net.minecraft.world.level.block.entity.BlockEntity> cofres = new ArrayList<>();
         //#if MC >= 1.20.2
-        //$$ for (net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection c : va.sections) {
+        //$$ List<net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection> l = new ArrayList<>();
+        //$$ for (net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection c : area.sections) {
         //$$     net.minecraft.client.renderer.chunk.SectionRenderDispatcher.CompiledSection hecho = c.getCompiled();
         //#else
-        for (net.minecraft.client.renderer.chunk.ChunkRenderDispatcher.RenderChunk c : va.chunks) {
+        List<net.minecraft.client.renderer.chunk.ChunkRenderDispatcher.RenderChunk> l = new ArrayList<>();
+        for (net.minecraft.client.renderer.chunk.ChunkRenderDispatcher.RenderChunk c : area.chunks) {
             net.minecraft.client.renderer.chunk.ChunkRenderDispatcher.CompiledChunk hecho = c.getCompiledChunk();
         //#endif
             if (hecho.hasNoRenderableLayers() && hecho.getRenderableBlockEntities().isEmpty()) {
@@ -603,16 +694,69 @@ public final class Sombreado {
             }
             BlockPos o = c.getOrigin();
             if (o.distToCenterSqr(cam.x - 8, cam.y - 8, cam.z - 8) < 40 * 40) {
-                cerca.addAll(hecho.getRenderableBlockEntities());
+                cofres.addAll(hecho.getRenderableBlockEntities());
             }
-            float x = (float) (o.getX() - mapaDesde.x), y = (float) (o.getY() - mapaDesde.y), z = (float) (o.getZ() - mapaDesde.z);
-            mapaMat.transform(p.set(x + 8, y + 8, z + 8, 1));
-            float borde = 1 + 14F / radio;
-            if (Math.abs(p.x) > borde || Math.abs(p.y) > borde || p.z < -1.1F || p.z > 1.1F) {
+            if (!cae(h, o, p) || Enterrado.esta(w, o.getX() >> 4, o.getY() >> 4, o.getZ() >> 4)) {
                 continue;
             }
-            if (Enterrado.esta(Minecraft.getInstance().level, o.getX() >> 4, o.getY() >> 4, o.getZ() >> 4)) {
-                continue;
+            l.add(c);
+        }
+        h.cofres = cofres;
+        //#if MC >= 1.20.2
+        //$$ h.pedazos = l.toArray(new net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection[0]);
+        //$$ h.hechos = new net.minecraft.client.renderer.chunk.SectionRenderDispatcher.CompiledSection[h.pedazos.length];
+        //#else
+        h.pedazos = l.toArray(new net.minecraft.client.renderer.chunk.ChunkRenderDispatcher.RenderChunk[0]);
+        h.hechos = new net.minecraft.client.renderer.chunk.ChunkRenderDispatcher.CompiledChunk[h.pedazos.length];
+        //#endif
+    }
+
+    /** ¿Ese pedazo de 16x16x16 cae dentro del mapa? */
+    private static boolean cae(Desde h, BlockPos o, Vector4f p) {
+        h.todo.transform(p.set((float) (o.getX() - h.ancla.x) + 8, (float) (o.getY() - h.ancla.y) + 8, (float) (o.getZ() - h.ancla.z) + 8, 1));
+        float borde = 1 + 14F / h.radio;
+        return Math.abs(p.x) <= borde && Math.abs(p.y) <= borde && p.z >= -1.1F && p.z <= 1.1F;
+    }
+
+    private static void prepararSombra(TextureTarget t) {
+        t.bindWrite(true);
+        RenderSystem.enableDepthTest();
+        RenderSystem.depthMask(true);
+        RenderSystem.depthFunc(515);
+        RenderSystem.disableBlend();
+        RenderSystem.disableCull();
+        RenderSystem.enablePolygonOffset();
+        RenderSystem.polygonOffset(1.5F, 3F);
+    }
+
+    private static void acabarSombra() {
+        RenderSystem.polygonOffset(0, 0);
+        RenderSystem.disablePolygonOffset();
+        RenderSystem.enableCull();
+    }
+
+    /** Dibuja otros tantos pedazos del mapa empezado. true = ya quedó completo (y pasa a ser el que se usa). */
+    private static boolean seguirMapa(int cuantos, float parcial) {
+        Desde h = haciendo;
+        prepararSombra(obra);
+        sombra.setSampler("Sampler0", Minecraft.getInstance().getModelManager().getAtlas(TextureAtlas.LOCATION_BLOCKS).getId());
+        sombra.MODEL_VIEW_MATRIX.set(h.mirada);
+        sombra.PROJECTION_MATRIX.set(h.caja);
+        sombra.apply();
+        RenderType[] capas = {RenderType.solid(), RenderType.cutoutMipped(), RenderType.cutout()};
+        Vector4f p = new Vector4f();
+        int hasta = cuantos > h.pedazos.length - va ? h.pedazos.length : va + cuantos;
+        for (; va < hasta; va++) {
+            var c = h.pedazos[va];
+            //#if MC >= 1.20.2
+            //$$ var hecho = c.getCompiled();
+            //#else
+            var hecho = c.getCompiledChunk();
+            //#endif
+            h.hechos[va] = hecho;
+            BlockPos o = c.getOrigin();
+            if (hecho.hasNoRenderableLayers() || !cae(h, o, p)) {
+                continue;                       // (al caminar, Minecraft reusa los pedazos que quedan atrás para los de adelante)
             }
             boolean puesto = false;
             for (RenderType t : capas) {
@@ -621,8 +765,7 @@ public final class Sombreado {
                 }
                 if (!puesto) {
                     puesto = true;
-                    n++;
-                    sombra.CHUNK_OFFSET.set(x, y, z);
+                    sombra.CHUNK_OFFSET.set((float) (o.getX() - h.ancla.x), (float) (o.getY() - h.ancla.y), (float) (o.getZ() - h.ancla.z));
                     sombra.CHUNK_OFFSET.upload();
                 }
                 VertexBuffer vb = c.getBuffer(t);
@@ -630,16 +773,46 @@ public final class Sombreado {
                 vb.draw();
             }
         }
-        pedazos = n;
         sombra.CHUNK_OFFSET.set(0F, 0F, 0F);
         sombra.clear();
         VertexBuffer.unbind();
-        if (calidad > 0 && !sinCriaturas) {
-            sombrasDeCriaturas(lr, mapaDesde, parcial, mirada, caja, cerca);
+        boolean completo = va >= h.pedazos.length;
+        if (completo) {
+            if (ShadersCore.calidad() > 0 && !sinCriaturas && !h.cofres.isEmpty()) {
+                sombrasDe(h, parcial, List.of(), h.cofres);
+            }
+            va = -1;
+            pedazos = h.pedazos.length;
+            haciendo = listo;
+            listo = h;
+            TextureTarget t = fijo;
+            fijo = obra;
+            obra = t;
         }
-        RenderSystem.polygonOffset(0, 0);
-        RenderSystem.disablePolygonOffset();
-        RenderSystem.enableCull();
+        acabarSombra();
+        return completo;
+    }
+
+    /** Las criaturas (y el jugador, los objetos tirados...) que hacen sombra: las más cercanas, y de las que quedan a la espalda solo las de junto. */
+    private static List<net.minecraft.world.entity.Entity> criaturasCerca(Vec3 cam, float parcial) {
+        Minecraft mc = Minecraft.getInstance();
+        Vector3f mira = mc.gameRenderer.getMainCamera().getLookVector();
+        double lejos = Ajuste.criaturasLejos();
+        List<net.minecraft.world.entity.Entity> l = new ArrayList<>();
+        for (net.minecraft.world.entity.Entity e : mc.level.entitiesForRendering()) {
+            double x = e.getX() - cam.x, y = e.getY() - cam.y, z = e.getZ() - cam.z, d = x * x + y * y + z * z, tam = e.getBbWidth() + e.getBbHeight();
+            if (d > lejos * lejos || e.isInvisible() || e.isSpectator() || x * mira.x() + y * mira.y() + z * mira.z() < -8 - tam * 2) {
+                continue;
+            }
+            l.add(e);
+        }
+        int caben = Ajuste.criaturasCuantas();
+        if (l.size() > caben) {
+            // las grandes cuentan como más cercanas: su sombra se nota más
+            l.sort(java.util.Comparator.comparingDouble(e -> e.distanceToSqr(cam) / Math.max(0.3, e.getBbWidth() * e.getBbHeight())));
+            l = new ArrayList<>(l.subList(0, caben));
+        }
+        return l;
     }
 
     /** Se están dibujando las criaturas en el mapa de sombras (no en la pantalla). */
@@ -650,8 +823,10 @@ public final class Sombreado {
     private static final com.mojang.blaze3d.vertex.VertexConsumer NADA = new Nada();
 
     /** Las criaturas, el jugador, los cofres... cercanos también tapan el sol. */
-    private static void sombrasDeCriaturas(LevelRenderer lr, Vec3 cam, float parcial, Matrix4f mirada, Matrix4f caja,
+    private static void sombrasDe(Desde h, float parcial, List<net.minecraft.world.entity.Entity> criaturas,
             List<net.minecraft.world.level.block.entity.BlockEntity> bloques) {
+        Vec3 cam = h.ancla;
+        Matrix4f mirada = h.mirada, caja = h.caja;
         Minecraft mc = Minecraft.getInstance();
         var dibujante = mc.getEntityRenderDispatcher();
         // cada textura tiene su propio lienzo y todo se dibuja junto al final: un dibujo por textura en vez de varios por criatura
@@ -700,16 +875,16 @@ public final class Sombreado {
         try {
             var pose = new com.mojang.blaze3d.vertex.PoseStack();
             dibujante.prepare(mc.level, mc.gameRenderer.getMainCamera(), mc.crosshairPickEntity);
-            for (net.minecraft.world.entity.Entity e : mc.level.entitiesForRendering()) {
+            for (net.minecraft.world.entity.Entity e : criaturas) {
                 double x = net.minecraft.util.Mth.lerp(parcial, e.xOld, e.getX()) - cam.x, y = net.minecraft.util.Mth.lerp(parcial, e.yOld, e.getY()) - cam.y,
                         z = net.minecraft.util.Mth.lerp(parcial, e.zOld, e.getZ()) - cam.z;
-                if (x * x + y * y + z * z > 40 * 40 || e.isInvisible() || e.isSpectator()) {
-                    continue;
-                }
                 float giro = net.minecraft.util.Mth.lerp(parcial, e.yRotO, e.getYRot());
                 dibujante.render(e, x, y, z, giro, parcial, pose, solo, 15728880);
             }
             for (var b : bloques) {
+                if (b.isRemoved()) {
+                    continue;
+                }
                 BlockPos p = b.getBlockPos();
                 pose.pushPose();
                 pose.translate(p.getX() - cam.x, p.getY() - cam.y, p.getZ() - cam.z);

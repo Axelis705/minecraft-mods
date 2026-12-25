@@ -28,6 +28,55 @@ final class MedidorScenario {
         t.waitFor("medido " + que, 60000, () -> listo);
     }
 
+    private static boolean hayCelular() {
+        try {
+            Class.forName("com.celular.client.PcMusica", false, MedidorScenario.class.getClassLoader());
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
+    }
+
+    /** Hace como que en la PC suena una canción con letra (el Celular la dibuja en el mundo). Por reflexión: aquí no se compila con él. */
+    private static boolean letras() {
+        try {
+            Class<?> pc = Class.forName("com.celular.client.PcMusica"), ah = Class.forName("com.celular.client.PcMusica$Ahora"),
+                    le = Class.forName("com.celular.music.Letras"), l = Class.forName("com.celular.music.Letra");
+            var c = ah.getDeclaredConstructor();
+            c.setAccessible(true);
+            Object a = c.newInstance();
+            for (Object[] x : new Object[][]{{"app", "Spotify"}, {"title", "Prueba"}, {"artist", "Axelis"}, {"status", 4}, {"dur", 240_000L}, {"has", true},
+                    {"base", System.currentTimeMillis()}, {"recibido", System.currentTimeMillis()}}) {
+                var f = ah.getDeclaredField((String) x[0]);
+                f.setAccessible(true);
+                f.set(a, x[1]);
+            }
+            var prueba = pc.getDeclaredField("prueba");
+            prueba.setAccessible(true);
+            prueba.set(null, true);
+            pc.getField("ahora").set(null, a);
+            Object pedido = pc.getMethod("pedido").invoke(null);
+            StringBuilder b = new StringBuilder();
+            for (int i = 0; i < 100; i++) {
+                b.append(String.format(java.util.Locale.ROOT, "[%02d:%05.2f]%s%n", (int) (i * 2.4 / 60), i * 2.4 % 60, i % 2 == 0 ? "caminando despacio por el bosque de noche" : "y la luna alumbra todo el valle"));
+            }
+            var lrc = l.getDeclaredMethod("lrc", String.class);
+            lrc.setAccessible(true);
+            var res = le.getDeclaredField("RES");
+            res.setAccessible(true);
+            @SuppressWarnings("unchecked")
+            java.util.Map<String, Object> m = (java.util.Map<String, Object>) res.get(null);
+            synchronized (m) {
+                m.put((String) pedido.getClass().getField("clave").get(pedido), lrc.invoke(null, b.toString()));
+            }
+            var sonando = pc.getMethod("sonando");
+            return (Boolean) sonando.invoke(null);
+        } catch (ReflectiveOperationException e) {
+            com.axeliscore.AxelisCore.LOGGER.warn("MEDIR sin letras", e);
+            return false;
+        }
+    }
+
     static void mods(ClientTest.Script t) {
         Minecraft mc = Minecraft.getInstance();
         t.add("recargar", 6000, () -> t.cmd("reload"));
@@ -83,6 +132,16 @@ final class MedidorScenario {
             });
             medir(t, "shaders " + ShadersCore.CALIDADES[q]);
         }
+        // con música de la PC y sus letras saliendo del terreno (Celular)
+        if (hayCelular()) {
+            t.add("letras", 3000, () -> t.check(letras(), "las letras del Celular suenan"));
+            medir(t, "shaders Ultra y letras del Celular");
+            t.add("letras caminando", 1000, () -> mc.options.keyUp.setDown(true));
+            medir(t, "shaders Ultra y letras, caminando");
+            t.add("parar", 1000, () -> mc.options.keyUp.setDown(false));
+        }
+        t.add("terreno nuevo", 3000, () -> t.cmd("execute as @p at @s run tp @s ~6000 140 ~6000 0 25"));
+        medir(t, "shaders Ultra, terreno nuevo cargando");
         t.add("grande", 2500, () -> {
             ShadersCore.prender(false);
             ModoPantalla.tamano(1280, 720);

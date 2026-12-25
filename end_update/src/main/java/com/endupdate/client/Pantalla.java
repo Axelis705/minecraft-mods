@@ -8,26 +8,29 @@ final class Pantalla {
     private Pantalla() {
     }
 
-    /** ¿Hay un dragón nuevo cerca? (se revisa una vez por tick) */
-    private static boolean hayDragon() {
-        Minecraft mc = Minecraft.getInstance();
+    /** Los dragones nuevos que hay cerca. Lo preguntan muchas cosas en cada cuadro: se busca una sola vez por tick. */
+    static java.util.List<Guardian> dragones(Minecraft mc) {
         if (mc.level == null || mc.player == null) {
-            return false;
+            hay = java.util.List.of();
+            mundo = null;
+            return hay;
         }
         long t = mc.level.getGameTime();
-        if (t != visto) {
+        if (t != visto || mundo != mc.level) {
             visto = t;
-            hay = !mc.level.getEntitiesOfClass(Guardian.class, mc.player.getBoundingBox().inflate(250)).isEmpty();
+            mundo = mc.level;
+            hay = mc.level.getEntitiesOfClass(Guardian.class, mc.player.getBoundingBox().inflate(250));
         }
         return hay;
     }
 
     private static long visto = -1;
-    private static boolean hay;
+    private static Object mundo;
+    private static java.util.List<Guardian> hay = java.util.List.of();
 
     /** En la pelea Minecraft cierra la niebla y a lo lejos el dragón no se vería venir: aquí se abre hasta donde alcance la vista. */
     static boolean niebla(net.minecraftforge.client.event.ViewportEvent.RenderFog e) {
-        if (e.getType() != net.minecraft.world.level.material.FogType.NONE || !hayDragon()) {
+        if (e.getType() != net.minecraft.world.level.material.FogType.NONE || dragones(Minecraft.getInstance()).isEmpty()) {
             return false;
         }
         float lejos = Math.max(e.getFarPlaneDistance(), Math.min(192F, Minecraft.getInstance().options.getEffectiveRenderDistance() * 16F));

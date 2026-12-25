@@ -40,7 +40,7 @@ public final class CamaraEntrada {
             }
             return;
         }
-        for (Guardian g : mc.level.getEntitiesOfClass(Guardian.class, mc.player.getBoundingBox().inflate(230))) {
+        for (Guardian g : Pantalla.dragones(mc)) {
             if (g.momento() != Guardian.ENTRA && g.getId() == visto) {
                 visto = -1;
             }

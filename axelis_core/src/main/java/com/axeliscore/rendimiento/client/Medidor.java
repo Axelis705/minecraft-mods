@@ -105,6 +105,18 @@ public final class Medidor {
                             break;
                         }
                     }
+                    if (sitio == null && pila.length > 0) {
+                        // lo del juego: lo último que se estaba haciendo y qué parte de Minecraft lo pidió
+                        sitio = pila[0].getMethodName();
+                        int vistos = 0;
+                        for (int i = 0; i < pila.length && vistos < 3; i++) {
+                            String c = pila[i].getClassName();
+                            if (c.startsWith("net.minecraft.") || c.startsWith("com.mojang.")) {
+                                sitio += "<" + c.substring(c.lastIndexOf('.') + 1) + "." + pila[i].getMethodName();
+                                vistos++;
+                            }
+                        }
+                    }
                     puntos.merge(quien, 1, Integer::sum);
                     if (sitio != null) {
                         donde.computeIfAbsent(quien, k -> new HashMap<>()).merge(sitio, 1, Integer::sum);

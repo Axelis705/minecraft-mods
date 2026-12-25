@@ -27,6 +27,7 @@ public final class RendimientoCliente {
 
     /** (Core) Cada tick del cliente. */
     public static void tick() {
+        Vigia.tick();
         //#if MC < 1.21.2
         Minecraft mc = Minecraft.getInstance();
         // solo minimizado: mirando otra pantalla el juego se sigue viendo, y Minecraft a veces cree que perdió la ventana y no es cierto

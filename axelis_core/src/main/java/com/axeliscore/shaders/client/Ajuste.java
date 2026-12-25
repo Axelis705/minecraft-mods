@@ -68,6 +68,20 @@ public final class Ajuste {
         return ultra ? CADA[nivel] : Math.max(33_000_000L, CADA[nivel]);
     }
 
+    /** Cada cuánto, como mucho, se empieza a dibujar otra vez el terreno del mapa de sombras si cambió algo. */
+    static long cadaTerreno() {
+        return CADA[nivel] * 2;
+    }
+
+    /** Hasta dónde y cuántas criaturas hacen sombra. */
+    static double criaturasLejos() {
+        return 40 - nivel * 5;
+    }
+
+    static int criaturasCuantas() {
+        return new int[]{40, 26, 16, 9}[nivel];
+    }
+
     static int lado(boolean ultra) {
         return ultra && nivel < 2 ? 4096 : ultra || nivel < 3 ? 2048 : 1024;
     }
