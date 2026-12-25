@@ -1,0 +1,148 @@
+[00:00:43] [Render thread/INFO]: AXCORE_AUTOTEST foto mods_0_pantalla
+[00:00:46] [Render thread/INFO]: AXCORE_AUTOTEST MEDIR quieto en la aldea
+[00:00:58] [Axelis: medidor/INFO]: AXCORE_MEDIDOR 19.9 FPS, 50.22 ms por cuadro, 3297 vistazos
+[00:00:58] [Axelis: medidor/INFO]: AXCORE_MEDIDOR *minecraft ms=48.363 parte=96.3% 
+[00:00:58] [Axelis: medidor/INFO]: AXCORE_MEDIDOR axelis_core ms=1.142 parte=2.3% G.fill 0.55, G.drawString 0.21, CombateHud.tick 0.15, G.blit 0.06, LookInfo.render 0.03, CombateHud.render 0.03
+[00:00:58] [Axelis: medidor/INFO]: AXCORE_MEDIDOR *espera ms=0.625 parte=1.2% 
+[00:00:58] [Axelis: medidor/INFO]: AXCORE_MEDIDOR divine_pacts ms=0.091 parte=0.2% PactoScreen.content 0.05, PactoScreen.tarjeta 0.03, Dioses.de 0.02
+[00:00:58] [Render thread/INFO]: AXCORE_AUTOTEST ok: medido quieto en la aldea
+[00:00:59] [Render thread/INFO]: AXCORE_AUTOTEST MEDIR quieto, sin quitar lo tapado
+[00:01:11] [Axelis: medidor/INFO]: AXCORE_MEDIDOR 19.3 FPS, 51.74 ms por cuadro, 3276 vistazos
+[00:01:11] [Axelis: medidor/INFO]: AXCORE_MEDIDOR *minecraft ms=50.346 parte=97.3% 
+[00:01:11] [Axelis: medidor/INFO]: AXCORE_MEDIDOR axelis_core ms=1.027 parte=2.0% G.fill 0.46, G.drawString 0.24, CombateHud.tick 0.08, BarraJefe.render 0.06, Axelis.ancho 0.06, MostrarFps.dibujar 0.02
+[00:01:11] [Axelis: medidor/INFO]: AXCORE_MEDIDOR *espera ms=0.300 parte=0.6% 
+[00:01:11] [Axelis: medidor/INFO]: AXCORE_MEDIDOR divine_pacts ms=0.063 parte=0.1% PactoScreen.content 0.05, PactoScreen.tarjeta 0.02
+[00:01:11] [Render thread/INFO]: AXCORE_AUTOTEST ok: medido quieto, sin quitar lo tapado
+[00:01:13] [Server thread/INFO]: Set the time to 18000
+[00:01:13] [Server thread/INFO]: Replaced a slot on Dev with [Torch]
+[00:01:17] [Render thread/INFO]: AXCORE_AUTOTEST MEDIR noche con antorcha, quieto
+[00:01:29] [Axelis: medidor/INFO]: AXCORE_MEDIDOR 19.6 FPS, 51.08 ms por cuadro, 3290 vistazos
+[00:01:29] [Axelis: medidor/INFO]: AXCORE_MEDIDOR *minecraft ms=49.136 parte=96.2% 
+[00:01:29] [Axelis: medidor/INFO]: AXCORE_MEDIDOR axelis_core ms=1.490 parte=2.9% G.fill 0.48, G.drawString 0.28, CombateHud.tick 0.23, Brillos.buscarFuentes 0.16, BarraJefe.render 0.05, Tapadas.macizo 0.05
+[00:01:29] [Axelis: medidor/INFO]: AXCORE_MEDIDOR *espera ms=0.373 parte=0.7% 
+[00:01:29] [Axelis: medidor/INFO]: AXCORE_MEDIDOR divine_pacts ms=0.078 parte=0.2% PactoScreen.content 0.05, PactoScreen.tarjeta 0.02, PactoScreen.m_86600_ 0.02
+[00:01:29] [Render thread/INFO]: AXCORE_AUTOTEST ok: medido noche con antorcha, quieto
+[00:01:30] [Render thread/INFO]: AXCORE_AUTOTEST MEDIR noche con antorcha, caminando
+[00:01:42] [Axelis: medidor/INFO]: AXCORE_MEDIDOR 19.7 FPS, 50.64 ms por cuadro, 3275 vistazos
+[00:01:42] [Axelis: medidor/INFO]: AXCORE_MEDIDOR *minecraft ms=48.430 parte=95.6% 
+[00:01:42] [Axelis: medidor/INFO]: AXCORE_MEDIDOR axelis_core ms=1.670 parte=3.3% G.fill 0.60, G.drawString 0.34, CombateHud.tick 0.12, Brillos.buscarFuentes 0.12, Axelis.ancho 0.06, G.blit 0.05
+[00:01:42] [Axelis: medidor/INFO]: AXCORE_MEDIDOR *espera ms=0.510 parte=1.0% 
+[00:01:42] [Axelis: medidor/INFO]: AXCORE_MEDIDOR divine_pacts ms=0.031 parte=0.1% ModClient.teclaPoder 0.02, PactoScreen.content 0.02
+[00:01:42] [Render thread/INFO]: AXCORE_AUTOTEST ok: medido noche con antorcha, caminando
+[00:01:42] [Server thread/INFO]: Set the time to 6000
+[00:01:50] [Render thread/INFO]: Shaders del Core: 181 dibujos de bloques reconocidos (64 dan luz) de un atlas de 1024x512 en 17 ms
+[00:01:52] [Render thread/WARN]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[00:01:52] [Render thread/WARN]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[00:01:53] [Render thread/INFO]: AXCORE_AUTOTEST MEDIR shaders patata
+[00:02:05] [Axelis: medidor/INFO]: AXCORE_MEDIDOR 13.8 FPS, 72.32 ms por cuadro, 3173 vistazos
+[00:02:05] [Axelis: medidor/INFO]: AXCORE_MEDIDOR *minecraft ms=63.176 parte=87.4% 
+[00:02:05] [Axelis: medidor/INFO]: AXCORE_MEDIDOR axelis_core ms=7.977 parte=11.0% Sombreado.escena 3.99, G.fill 1.73, G.drawString 0.59, Sombreado.pasar 0.43, G.blit 0.30, CombateHud.tick 0.16
+[00:02:05] [Axelis: medidor/INFO]: AXCORE_MEDIDOR *espera ms=1.117 parte=1.5% 
+[00:02:05] [Axelis: medidor/INFO]: AXCORE_MEDIDOR divine_pacts ms=0.046 parte=0.1% PactoScreen.content 0.05
+[00:02:05] [Render thread/INFO]: AXCORE_AUTOTEST ok: medido shaders patata
+[00:02:06] [Render thread/WARN]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[00:02:06] [Render thread/WARN]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[00:02:07] [Render thread/WARN]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[00:02:07] [Render thread/WARN]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[00:02:07] [Render thread/WARN]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/INFO]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[00:02:07] [Render thread/WARN]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[00:02:07] [Render thread/WARN]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[00:02:07] [Render thread/WARN]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[00:02:07] [Render thread/WARN]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[00:02:07] [Render thread/WARN]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[00:02:07] [Render thread/WARN]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[00:02:08] [Render thread/INFO]: AXCORE_AUTOTEST MEDIR shaders media
+[00:02:20] [Axelis: medidor/INFO]: AXCORE_MEDIDOR 10.7 FPS, 93.03 ms por cuadro, 3062 vistazos
+[00:02:20] [Axelis: medidor/INFO]: AXCORE_MEDIDOR *minecraft ms=60.216 parte=64.7% 
+[00:02:20] [Axelis: medidor/INFO]: AXCORE_MEDIDOR axelis_core ms=32.144 parte=34.6% Sombreado.sombrasDeCriaturas 10.09, Sombreado.escena 8.23, Sombreado.dibujarMapa 5.77, Sombreado.pasar 4.44, G.fill 1.34, G.drawString 1.00
+[00:02:20] [Axelis: medidor/INFO]: AXCORE_MEDIDOR *espera ms=0.425 parte=0.5% 
+[00:02:20] [Axelis: medidor/INFO]: AXCORE_MEDIDOR divine_pacts ms=0.243 parte=0.3% PactoScreen.content 0.12, PactoScreen.tarjeta 0.09, Dios.clave 0.03
+[00:02:20] [Render thread/INFO]: AXCORE_AUTOTEST ok: medido shaders media
+[00:02:20] [Render thread/WARN]: Shader axelis_core:ax_volumen could not find sampler named DiffuseSampler in the specified shader program.
+[00:02:20] [Render thread/WARN]: Shader axelis_core:ax_volumen could not find uniform named InSize in the specified shader program.
+[00:02:21] [Render thread/WARN]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[00:02:21] [Render thread/WARN]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[00:02:21] [Render thread/WARN]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[00:02:21] [Render thread/WARN]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[00:02:21] [Render thread/WARN]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[00:02:21] [Render thread/WARN]: Shader axelis_core:ax_volumen could not find sampler named DiffuseSampler in the specified shader program.
+[00:02:21] [Render thread/WARN]: Shader axelis_core:ax_volumen could not find uniform named InSize in the specified shader program.
+[00:02:21] [Render thread/WARN]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[00:02:21] [Render thread/WARN]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[00:02:23] [Render thread/INFO]: AXCORE_AUTOTEST MEDIR shaders ultra
+[00:02:35] [Axelis: medidor/INFO]: AXCORE_MEDIDOR 6.8 FPS, 146.35 ms por cuadro, 2868 vistazos
+[00:02:35] [Axelis: medidor/INFO]: AXCORE_MEDIDOR axelis_core ms=79.755 parte=54.5% Sombreado.sombrasDeCriaturas 34.75, Sombreado.dibujarMapa 20.10, Sombreado.escena 15.97, Sombreado.pasar 5.26, G.fill 0.87, G.drawString 0.71
+[00:02:35] [Axelis: medidor/INFO]: AXCORE_MEDIDOR *minecraft ms=66.131 parte=45.2% 
+[00:02:35] [Axelis: medidor/INFO]: AXCORE_MEDIDOR *espera ms=0.408 parte=0.3% 
+[00:02:35] [Axelis: medidor/INFO]: AXCORE_MEDIDOR divine_pacts ms=0.051 parte=0.0% PactoScreen.content 0.05
+[00:02:36] [Render thread/INFO]: AXCORE_AUTOTEST ok: medido shaders ultra
+[00:02:40] [Render thread/INFO]: AXCORE_AUTOTEST foto mods_1_general
+[00:02:42] [Render thread/INFO]: AXCORE_AUTOTEST foto mods_2_rendimiento
+[00:02:44] [Render thread/INFO]: AXCORE_AUTOTEST foto mods_3_medidor
+[00:02:44] [Render thread/INFO]: AXCORE_AUTOTEST ok: el medidor dio un resultado
+[00:02:44] [Render thread/INFO]: AXCORE_AUTOTEST ok: los FPS quedan a la vista
+[00:02:44] [Render thread/INFO]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=4 fallos=0
+[00:02:44] [Render thread/INFO]: Stopping!
+[00:02:45] [Server thread/INFO]: Dev lost connection: Disconnected
+[00:02:45] [Server thread/INFO]: Dev left the game
+[00:02:45] [Server thread/INFO]: Stopping singleplayer server as player logged out
+[00:02:45] [Server thread/INFO]: Stopping server
+[00:02:45] [Server thread/INFO]: Saving players
+[00:02:45] [Server thread/INFO]: Saving worlds
+[00:02:45] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[00:02:45] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[00:02:45] [Server thread/INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[00:02:45] [Server thread/INFO]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[00:02:45] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[00:02:45] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[00:02:45] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
