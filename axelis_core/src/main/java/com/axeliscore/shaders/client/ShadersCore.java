@@ -54,7 +54,12 @@ public final class ShadersCore {
         if (!medir) {
             return;
         }
-        org.lwjgl.opengl.GL11.glFinish();
+        try {
+            org.lwjgl.opengl.GL.getCapabilities();
+            org.lwjgl.opengl.GL11.glFinish();
+        } catch (IllegalStateException e) {
+            // 26.x puede ir con Vulkan: ahí solo se mide lo que tarda el procesador
+        }
         long n = System.nanoTime();
         if (parte != null) {
             long[] t = TIEMPOS.computeIfAbsent(parte, k -> new long[2]);

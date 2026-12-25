@@ -260,7 +260,7 @@ public final class Sombreado {
         if (!TERRENO_AJENO && fuerzaSol > 0.01F && ShadersCore.calidad() > ShadersCore.PATATA) {
             vuelta++;
             int cada = ShadersCore.calidad() == ShadersCore.ULTRA ? 1 : 3;
-            if (mapa == null || vuelta % cada == 0 || mapaDesde.distanceToSqr(cam) > 4) {
+            if (mapa == null || vuelta % cada == 0 || !mapaDesde.equals(Tono.ancla(cam))) {
                 dibujarMapa(mc.levelRenderer, cam, parcial);
             }
             conMapa = mapa != null;
@@ -510,7 +510,7 @@ public final class Sombreado {
             GlStateManager._texParameter(3553, 34893, 515);
             GlStateManager._bindTexture(0);
         }
-        mapaDesde = cam;
+        mapaDesde = Tono.ancla(cam);
         // el "arriba" del mapa: cualquiera que no sea la dirección del sol
         Matrix4f mirada = new Matrix4f().lookAt(new Vector3f(sol).mul(160), new Vector3f(), new Vector3f(0, 0, 1));
         Matrix4f caja = new Matrix4f().setOrtho(-radio, radio, -radio, radio, 0.5F, 320);
@@ -547,7 +547,7 @@ public final class Sombreado {
             if (o.distToCenterSqr(cam.x - 8, cam.y - 8, cam.z - 8) < 40 * 40) {
                 cerca.addAll(hecho.getRenderableBlockEntities());
             }
-            float x = (float) (o.getX() - cam.x), y = (float) (o.getY() - cam.y), z = (float) (o.getZ() - cam.z);
+            float x = (float) (o.getX() - mapaDesde.x), y = (float) (o.getY() - mapaDesde.y), z = (float) (o.getZ() - mapaDesde.z);
             mapaMat.transform(p.set(x + 8, y + 8, z + 8, 1));
             float borde = 1 + 14F / radio;
             if (Math.abs(p.x) > borde || Math.abs(p.y) > borde || p.z < -1.1F || p.z > 1.1F) {
@@ -574,7 +574,7 @@ public final class Sombreado {
         sombra.clear();
         VertexBuffer.unbind();
         if (calidad > 0 && !sinCriaturas) {
-            sombrasDeCriaturas(lr, cam, parcial, mirada, caja, cerca);
+            sombrasDeCriaturas(lr, mapaDesde, parcial, mirada, caja, cerca);
         }
         RenderSystem.polygonOffset(0, 0);
         RenderSystem.disablePolygonOffset();

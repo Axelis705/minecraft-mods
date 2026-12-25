@@ -9,5 +9,5 @@ in vec2 uv;
 out vec4 fragColor;
 
 void main() {
-    fragColor = cieloUltra(normalize(desdePantalla(uv, 0.9)), uv);
+    fragColor = cieloUltra(miradaDe(uv), uv);
 }

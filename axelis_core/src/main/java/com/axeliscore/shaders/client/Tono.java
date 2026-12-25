@@ -75,6 +75,14 @@ final class Tono {
         return c;
     }
 
+    /**
+     * Desde dónde se dibuja el mapa de sombras: un punto fijo del mundo cerca del jugador, no el jugador mismo. Así, al caminar, las orillas de
+     * las sombras se quedan quietas en vez de temblar con cada paso; solo se acomodan al cruzar de una casilla a otra.
+     */
+    static net.minecraft.world.phys.Vec3 ancla(net.minecraft.world.phys.Vec3 c) {
+        return new net.minecraft.world.phys.Vec3(Math.floor(c.x / 8) * 8 + 4, Math.floor(c.y / 8) * 8 + 4, Math.floor(c.z / 8) * 8 + 4);
+    }
+
     private Tono() {
     }
 }

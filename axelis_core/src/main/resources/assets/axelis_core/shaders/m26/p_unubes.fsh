@@ -10,5 +10,5 @@ layout(location = 0) in vec2 uv;
 layout(location = 0) out vec4 fragColor;
 
 void main() {
-    fragColor = nubes(normalize(desdePantalla(uv, 0.1)), ruidoFino(gl_FragCoord.xy), 44, true);
+    fragColor = nubes(miradaDe(uv), ruidoFino(gl_FragCoord.xy), 44, true);
 }

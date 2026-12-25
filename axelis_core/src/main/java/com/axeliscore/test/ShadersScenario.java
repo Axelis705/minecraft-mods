@@ -167,6 +167,9 @@ final class ShadersScenario {
             t.cmd("gamerule doMobSpawning false");
             t.cmd("gamerule doDaylightCycle false");
             t.cmd("gamerule doWeatherCycle false");
+            t.cmd("gamerule spawn_mobs false");         // (así se llaman en 26.x)
+            t.cmd("gamerule advance_time false");
+            t.cmd("gamerule advance_weather false");
             t.cmd("time set 2500");
             t.hud(false);
             var o = Minecraft.getInstance().options;

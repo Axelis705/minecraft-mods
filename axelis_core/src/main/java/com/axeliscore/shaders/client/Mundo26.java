@@ -348,7 +348,7 @@ package com.axeliscore.shaders.client;
 //$$             if (fuerzaSol > 0.01F && ShadersCore.calidad() > ShadersCore.PATATA) {
 //$$                 vuelta++;
 //$$                 int cada = ShadersCore.calidad() == ShadersCore.ULTRA ? 1 : 2;
-//$$                 dibujar = mapa == null || vuelta % cada == 0 || mapaDesde.distanceToSqr(cam.pos) > 4;
+//$$                 dibujar = mapa == null || vuelta % cada == 0 || !mapaDesde.equals(Tono.ancla(cam.pos));
 //$$                 if (dibujar) {
 //$$                     prepararMapa(cam.pos);
 //$$                 }
@@ -536,7 +536,7 @@ package com.axeliscore.shaders.client;
 //$$             }
 //$$             mapa = new TextureTarget("Axelis: mapa de sombras", lado, lado, null, GpuFormat.D32_FLOAT);
 //$$         }
-//$$         mapaDesde = cam;
+//$$         mapaDesde = Tono.ancla(cam);
 //$$         Matrix4f mirada = new Matrix4f().lookAt(new Vector3f(sol).mul(160), new Vector3f(), new Vector3f(0, 0, 1));
 //$$         mapaMat.identity().setOrtho(-mapaRadio, mapaRadio, -mapaRadio, mapaRadio, 0.5F, 320, true).mul(mirada);
 //$$     }
@@ -557,7 +557,7 @@ package com.axeliscore.shaders.client;
 //$$         for (int sy = Math.max(area.minSectionY(), by - radio); sy <= Math.min(area.maxSectionY(), by + radio); sy++) {
 //$$             for (int sx = bx - radio; sx <= bx + radio; sx++) {
 //$$                 for (int sz = bz - radio; sz <= bz + radio; sz++) {
-//$$                     mapaMat.transform(q.set((float) (sx * 16 + 8 - cam.x), (float) (sy * 16 + 8 - cam.y), (float) (sz * 16 + 8 - cam.z), 1));
+//$$                     mapaMat.transform(q.set((float) (sx * 16 + 8 - mapaDesde.x), (float) (sy * 16 + 8 - mapaDesde.y), (float) (sz * 16 + 8 - mapaDesde.z), 1));
 //$$                     if (Math.abs(q.x) > borde || Math.abs(q.y) > borde || q.z < -0.05F || q.z > 1.05F) {
 //$$                         continue;
 //$$                     }

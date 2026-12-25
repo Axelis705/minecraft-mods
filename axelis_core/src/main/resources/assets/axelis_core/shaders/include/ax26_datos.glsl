@@ -84,6 +84,13 @@ vec3 desdePantalla(vec2 s, float z) {
     return p.xyz / p.w;
 }
 
+/* Hacia dónde mira ese punto de la pantalla. Es la diferencia entre dos puntos del mismo rayo: así no cuenta el vaivén de la cabeza al
+   caminar (viene dentro de InvMat y mueve el ojo unos centímetros; al cielo, que está infinitamente lejos, no lo debe mover). */
+vec3 miradaDe(vec2 s) {
+    vec4 a = InvMat * vec4(s * 2.0 - 1.0, aCamara(0.0001), 1.0), b = InvMat * vec4(s * 2.0 - 1.0, aCamara(0.5), 1.0);
+    return normalize(a.xyz * b.w - b.xyz * a.w);
+}
+
 /* El mapa de sombras tiene más detalle cerca del jugador. */
 float encoge(vec2 p) {
     return length(p) * 0.88 + 0.12;

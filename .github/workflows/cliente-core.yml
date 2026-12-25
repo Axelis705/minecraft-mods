@@ -24,6 +24,9 @@ on:
       publicados:
         description: 'Probar en su lugar los jars YA PUBLICADOS (rama "publicados") junto a Spiritlings, con servidor y juego de verdad (si/no)'
         default: 'no'
+      graficos:
+        description: 'Con qué dibuja 26.x: opengl (como casi todos) o vulkan'
+        default: 'opengl'
       vecinos:
         description: 'Probar el Core dentro de core_prueba en un juego Forge de verdad junto a mods de Modrinth: "1.20.1=embeddium,oculus 26.3=nada"'
         default: ''
@@ -100,7 +103,7 @@ jobs:
       - name: Paquetes para dibujar sin pantalla
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils mesa-vulkan-drivers ffmpeg
+          sudo apt-get install -y -q xvfb libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0 mesa-utils mesa-vulkan-drivers ffmpeg
       - name: Generar los proyectos de ${{ matrix.mc }}
         if: matrix.mc != '1.20.1'
         run: |
@@ -152,6 +155,8 @@ jobs:
           narrator:0
           maxFps:60
           EOF
+          # 26.x: con OpenGL, como la mayoría de los jugadores (sin esto la nube se va a Vulkan y ahí no se ven las fallas de OpenGL)
+          if [ "${{ github.event.inputs.graficos }}" != "vulkan" ]; then echo 'preferredGraphicsBackend:"opengl"' >> $P/run/options.txt; fi
           printf 'earlyWindowControl = false\n' > $P/run/config/fml.toml
           if [ "${{ matrix.mc }}" = "1.20.1" ]; then
           cat >> $P/build.gradle <<'EOF'
@@ -181,6 +186,9 @@ jobs:
       - name: Abrir el juego y tomar las fotos
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
+          # 26.x abre la ventana con SDL y pide un formato que Xvfb no tiene por GLX; por EGL sí
+          SDL_VIDEO_FORCE_EGL: '1'
+          SDL_VIDEO_X11_FORCE_EGL: '1'
         run: |
           set +e
           cd $P
@@ -245,7 +253,7 @@ jobs:
         run: |
           sudo apt-get update -q
           # (mesa-vulkan-drivers: el juego de 26.x abre su ventana con Vulkan cuando no hay tarjeta de video)
-          sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils mesa-vulkan-drivers
+          sudo apt-get install -y -q xvfb libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0 mesa-utils mesa-vulkan-drivers
           pip install --break-system-packages -q portablemc || pip install -q portablemc
       - name: Los jars (el publicado y, si toca, Spiritlings)
         run: |
@@ -352,7 +360,7 @@ jobs:
       - name: Paquetes
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q xvfb libgl1-mesa-dri libglx-mesa0 mesa-utils mesa-vulkan-drivers
+          sudo apt-get install -y -q xvfb libegl1 libegl-mesa0 libgl1-mesa-dri libglx-mesa0 mesa-utils mesa-vulkan-drivers
           pip install --break-system-packages -q portablemc || pip install -q portablemc
       - name: Compilar el Core y core_prueba, y meter uno en el otro
         run: |

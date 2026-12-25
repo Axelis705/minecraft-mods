@@ -12,5 +12,5 @@ layout(location = 0) in vec2 uv;
 layout(location = 0) out vec4 fragColor;
 
 void main() {
-    fragColor = cieloUltra(normalize(desdePantalla(uv, 0.1)), uv);
+    fragColor = cieloUltra(miradaDe(uv), uv);
 }
