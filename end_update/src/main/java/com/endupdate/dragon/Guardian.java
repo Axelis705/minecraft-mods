@@ -89,7 +89,7 @@ public class Guardian extends Jefe {
     public static final int[] T_NOVA = {160, 160, 160, 130};
     /** Las vueltas que hay que darle a la torre, qué tan rápido se desenreda él (radianes por tick) y cada cuánto da un tirón. */
     /** Por fase: cuántas vueltas pide, cuánto se desenreda él (radianes por tick; corriendo se dan unos 0.030) y cuánto aguanta la cadena. */
-    static final double[] VUELTAS = {1.2, 1.5, 1.8, 1.8}, DESENREDA = {0.005, 0.007, 0.009, 0.009};
+    static final double[] VUELTAS = {1.2, 1.4, 1.6, 1.6}, DESENREDA = {0.005, 0.007, 0.0085, 0.0085};
     static final int[] T_FORCEJEO = {800, 960, 1160, 1160};
     static final int[] CADA_TIRON = {120, 95, 78, 78};
     public static final int AVISO_TIRON = 24;
@@ -1333,10 +1333,24 @@ public class Guardian extends Jefe {
 
     /** (Pruebas) Por qué se perdió la cadena la última vez. */
     public String perdida = "";
+    /** Cuántas veces se soltó por aguantar hasta el final: cada una lo deja más cansado y la siguiente jala menos. */
+    private int cansancio;
+    /** La torre junto a la que corre el que lleva la cadena, por dónde va alrededor de ella y qué tan rápido (radianes por tick). */
+    private int junto = -1;
+    private double juntoAngulo, juntoRitmo;
+
+    /** Lo que se desenreda por tick, ya con lo cansado que está. */
+    private double desenreda() {
+        return DESENREDA[Math.min(3, fase())] * Math.max(0.4, 1 - 0.25 * cansancio);
+    }
 
     /** Se le fue de las manos. */
     private void perderCadena(String por) {
         perdida = String.valueOf(por);
+        junto = -1;
+        if ("tarde".equals(por)) {
+            cansancio++;
+        }
         if (portador != null && por != null) {
             Plat.msg(portador, t(por), true);
         }
@@ -1417,23 +1431,35 @@ public class Guardian extends Jefe {
             // junto a una torre se le va por el otro lado: ahí la cadena la toca y empieza a enredarse (si solo lo siguiera como un
             // remolque, uno podría darle vueltas a la torre sin que nunca se atorara)
             double cerca = 15;
+            int cual = -1;
             for (int i = 0; i < t.size(); i++) {
-                Ver.Torre s = t.get(i);
-                double x = s.x() + 0.5 - p.getX(), z = s.z() + 0.5 - p.getZ(), k = Math.hypot(x, z);
+                double k = Math.hypot(t.get(i).x() + 0.5 - p.getX(), t.get(i).z() + 0.5 - p.getZ());
                 if (!caidas.contains(i) && k < cerca && k > 0.5) {
                     cerca = k;
-                    meta = new Vec3(s.x() + 0.5 + x / k * 15, p.getY() + 10, s.z() + 0.5 + z / k * 15);
+                    cual = i;
                 }
             }
+            if (cual >= 0) {
+                Ver.Torre s = t.get(cual);
+                double x = s.x() + 0.5, z = s.z() + 0.5, suyo = Math.atan2(p.getZ() - z, p.getX() - x), mio = Math.atan2(getZ() - z, getX() - x);
+                juntoRitmo = junto == cual ? Mth.lerp(0.12, juntoRitmo, vueltaCorta(suyo - juntoAngulo)) : 0;
+                juntoAngulo = suyo;
+                // un poco adelantado hacia donde corre: así la cadena queda detrás del jugador y se enreda; atrasado le quedaría
+                // enfrente y al seguir corriendo se despegaría una y otra vez
+                double quiere = suyo + Math.PI + Mth.clamp(juntoRitmo * 20, -0.4, 0.4), g = mio + Mth.clamp(vueltaCorta(quiere - mio), -0.6, 0.6);
+                meta = new Vec3(x + Math.cos(g) * 14, p.getY() + 10, z + Math.sin(g) * 14);
+            }
+            junto = cual;
         } else {
+            junto = -1;
             // el punto al que tira avanza siempre a la misma rapidez (si se midiera desde donde está él, se adelantaría solo y nadie podría enredarlo)
-            double soy = Math.atan2(getZ() - vuelta.z, getX() - vuelta.x), g = soy + Mth.clamp(vueltaCorta(jala + Math.signum(vuelta.giro) * DESENREDA[Math.min(3, fase())] - soy), -0.35, 0.35),
+            double soy = Math.atan2(getZ() - vuelta.z, getX() - vuelta.x), g = soy + Mth.clamp(vueltaCorta(jala + Math.signum(vuelta.giro) * desenreda() - soy), -0.35, 0.35),
                     r = Mth.lerp(Math.min(1, hechas / pide), 19, 12);
             jala = g;
             meta = new Vec3(vuelta.x + Math.cos(g) * r, piso(vuelta.x, vuelta.z).y, vuelta.z + Math.sin(g) * r);
             meta = new Vec3(meta.x, piso(meta.x, meta.z).y + 9.5, meta.z);
         }
-        aire(meta, vuelta == null ? 0.50 : 0.62, 0.10);
+        aire(meta, vuelta != null ? 0.62 : junto >= 0 ? 0.85 : 0.50, 0.10);
         girar(Combate.giro(p.position(), position()), 5F);
         if (va % 15 == 2) {
             playSonido("end_update:dragon.aleteo", 5F, 1F);
@@ -1477,7 +1503,8 @@ public class Guardian extends Jefe {
             Plat.msg(p, t("casi_suelta"), true);
             Combate.sonido(l, a, "end_update:cadena.tensa", 3F, 0.6F);
         }
-        if (va > aguanta) {
+        // si ya casi lo tiene, le da un último aliento
+        if (va > aguanta + (hechas > pide * 0.6 ? 160 : 0)) {
             perderCadena("tarde");
         }
     }
@@ -1570,6 +1597,8 @@ public class Guardian extends Jefe {
     private void enredar(int i) {
         Ver.Torre s = torres().get(i);
         caidas.add(i);
+        cansancio = 0;
+        junto = -1;
         Vec3 a = mano(portador), c = new Vec3(s.x() + 0.5, a.y, s.z() + 0.5), d = a.subtract(c);
         d = new Vec3(d.x, 0, d.z).normalize().scale(s.radio() + 1.55);
         gancho = c.add(d);
