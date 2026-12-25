@@ -1,0 +1,2 @@
+90	celular:sounds/flash_on.ogg	0.500	1.000	0.00	0.00	0.00	true	NONE	600.50	73.62	-139.50	91.4	16.0	master
+217	minecraft:sounds/random/fuse.ogg	1.000	1.000	593.50	73.00	-139.50	false	LINEAR	600.50	73.62	-139.50	91.9	16.0	player
