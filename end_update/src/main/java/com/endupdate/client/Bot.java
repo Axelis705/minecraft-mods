@@ -1,0 +1,276 @@
+package com.endupdate.client;
+
+import com.axeliscore.test.ClientTest;
+import com.endupdate.EndUpdate;
+import com.endupdate.Ver;
+import com.endupdate.dragon.Cadena;
+import com.endupdate.dragon.Guardian;
+import net.minecraft.client.Minecraft;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * (Pruebas) Un jugador de mentira que pelea contra el dragón de principio a fin con el mejor equipo de Minecraft: corre, se cubre, enreda
+ * la cadena y pega con la espada cuando puede. No es muy listo (no esquiva bien): sirve para ver que la pelea nunca se atora y para medir
+ * cuánto dura y cuánto castiga.
+ */
+final class Bot {
+    private static final Minecraft MC = Minecraft.getInstance();
+    private final ClientTest.Script t;
+    private long empezo, aviso, golpe, comio, enTorre;
+    private int totems, manzanas, vueltasCadena, fase = -1, momento = -1;
+    private float vidaAntes = -1, recibido;
+    private double giro = 0;
+    private int cual = -1;
+    private final long[] porMomento = new long[Guardian.NOMBRES.length];
+    private long marca;
+
+    Bot(ClientTest.Script t) {
+        this.t = t;
+    }
+
+    static void equipar(ClientTest.Script t) {
+        t.cmd("clear @a");
+        t.cmd("effect clear @a");
+        String[][] q = {{"armor.head", "netherite_helmet"}, {"armor.chest", "netherite_chestplate"}, {"armor.legs", "netherite_leggings"}, {"armor.feet", "netherite_boots"}, {"weapon.mainhand", "netherite_sword"}};
+        for (String[] a : q) {
+            String e = a[1].endsWith("sword") ? "sharpness" : "protection", n = e.equals("sharpness") ? "5" : "4";
+            //#if MC >= 26.1
+            //$$ t.cmd("item replace entity @a " + a[0] + " with minecraft:" + a[1] + "[enchantments={" + e + ":" + n + "}]");
+            //#else
+            t.cmd("item replace entity @a " + a[0] + " with minecraft:" + a[1] + "{Enchantments:[{id:\"minecraft:" + e + "\",lvl:" + n + "s}]}");
+            //#endif
+        }
+        t.cmd("gamemode survival @a");
+        t.cmd("effect give @a minecraft:saturation infinite 1 true");
+    }
+
+    private static ServerLevel fin() {
+        return MC.getSingleplayerServer().getLevel(Level.END);
+    }
+
+    private static Guardian g() {
+        for (var e : fin().getEntities(EndUpdate.GUARDIAN.get(), x -> x.isAlive())) {
+            return e;
+        }
+        return null;
+    }
+
+    private static ServerPlayer yo() {
+        return MC.getSingleplayerServer().getPlayerList().getPlayers().get(0);
+    }
+
+    private static void sv(Runnable r) {
+        MC.getSingleplayerServer().execute(r);
+    }
+
+    static void teclas(boolean camina, boolean corre, boolean agacha, boolean salta) {
+        MC.options.keyUp.setDown(camina);
+        MC.options.keySprint.setDown(corre);
+        MC.options.keyShift.setDown(agacha);
+        MC.options.keyJump.setDown(salta);
+    }
+
+    private static void hacia(Vec3 q, boolean corre) {
+        Vec3 p = MC.player.position();
+        MC.player.setYRot((float) Math.toDegrees(Math.atan2(-(q.x - p.x), q.z - p.z)));
+        MC.player.setXRot(4);
+        teclas(true, corre, false, MC.player.horizontalCollision);
+    }
+
+    private static double lejos(Vec3 q) {
+        return Math.hypot(q.x - MC.player.getX(), q.z - MC.player.getZ());
+    }
+
+    /** Un cuadro de la pelea. true cuando el dragón murió. */
+    boolean paso() {
+        long ya = System.currentTimeMillis();
+        if (empezo == 0) {
+            empezo = marca = ya;
+        }
+        Guardian d = g();
+        if (d == null) {
+            teclas(false, false, false, false);
+            t.log(String.format(java.util.Locale.ROOT, "BOT GANO en %.0f s: %d totems, %d manzanas, %d cadenas, daño recibido %.0f; tiempos %s", (ya - empezo) / 1000.0, totems, manzanas, vueltasCadena, recibido,
+                    tiempos()));
+            return true;
+        }
+        ServerPlayer p = yo();
+        int m = d.momento();
+        porMomento[Math.max(0, momento < 0 ? m : momento)] += ya - marca;
+        marca = ya;
+        if (m != momento) {
+            momento = m;
+            cual = -1;
+            enTorre = 0;
+            if (m == Guardian.TIRON) {
+                vueltasCadena++;
+            }
+        }
+        if (d.fase() != fase || ya - aviso > 15000) {
+            fase = d.fase();
+            aviso = ya;
+            t.log(String.format(java.util.Locale.ROOT, "BOT %.0f s: %s; yo %.0f de vida, %d totems, %d manzanas", (ya - empezo) / 1000.0, d.resumen(), p.getHealth(), totems, manzanas));
+        }
+        cuidarse(p, ya);
+        switch (m) {
+            case Guardian.ENTRA -> teclas(false, false, false, false);
+            case Guardian.FLOTA -> tomar();
+            case Guardian.FORCEJEO -> enredar(d);
+            case Guardian.NOVA -> cubrirse();
+            case Guardian.CAE, Guardian.DERRIBADO, Guardian.AGOTADO -> pegar(d, p, ya);
+            case Guardian.SUELO -> {
+                // un poco de todo: unos segundos rodeándolo y otros pegándole
+                if (ya / 2500 % 2 == 0) {
+                    rodear(d.position(), 11);
+                } else {
+                    pegar(d, p, ya);
+                }
+            }
+            default -> rodear(Vec3.ZERO, 24);
+        }
+        return false;
+    }
+
+    private String tiempos() {
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < porMomento.length; i++) {
+            if (porMomento[i] > 0) {
+                b.append(Guardian.NOMBRES[i]).append('=').append(porMomento[i] / 1000).append("s ");
+            }
+        }
+        return b.toString().trim();
+    }
+
+    /** Come manzanas encantadas y siempre trae un tótem en la otra mano (y los cuenta). */
+    private void cuidarse(ServerPlayer p, long ya) {
+        if (!p.isAlive()) {
+            return;
+        }
+        float v = p.getHealth() + p.getAbsorptionAmount();
+        if (vidaAntes >= 0 && v < vidaAntes) {
+            recibido += vidaAntes - v;
+        }
+        vidaAntes = v;
+        if (p.getItemInHand(InteractionHand.OFF_HAND).isEmpty()) {
+            totems++;
+            sv(() -> p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING)));
+        }
+        if (p.getHealth() < 11 && ya - comio > 9000) {
+            comio = ya;
+            manzanas++;
+            sv(() -> {
+                p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 400, 1));
+                p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 2400, 3));
+                p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 6000, 0));
+            });
+        }
+    }
+
+    private void rodear(Vec3 c, double r) {
+        Vec3 p = MC.player.position();
+        double a = Math.atan2(p.z - c.z, p.x - c.x) + 0.45;
+        hacia(new Vec3(c.x + Math.cos(a) * r, p.y, c.z + Math.sin(a) * r), true);
+    }
+
+    private void tomar() {
+        Guardian x = Escenario.cliente();
+        Cadena c = x == null ? null : x.cadena();
+        if (c == null) {
+            rodear(Vec3.ZERO, 18);
+            return;
+        }
+        double k = lejos(c.position());
+        hacia(c.position(), k > 4);
+        if (k < 4) {
+            MC.options.keyJump.setDown(true);
+        }
+    }
+
+    private void enredar(Guardian d) {
+        Guardian x = Escenario.cliente();
+        Cadena c = x == null ? null : x.cadena();
+        if (c == null) {
+            return;
+        }
+        var torres = Ver.torres(fin());
+        Vec3 p = MC.player.position();
+        if (cual < 0) {
+            double m = 1e9;
+            for (int i = 0; i < torres.size(); i++) {
+                double k = Math.hypot(torres.get(i).x() + 0.5 - p.x, torres.get(i).z() + 0.5 - p.z);
+                if (k < m && !d.caida(i)) {
+                    m = k;
+                    cual = i;
+                }
+            }
+            if (cual < 0) {
+                return;
+            }
+        }
+        var s = torres.get(cual);
+        double dx = p.x - s.x() - 0.5, dz = p.z - s.z() - 0.5, r = Math.hypot(dx, dz), quiere = s.radio() + 4.6, a = Math.atan2(dz, dx);
+        double b = a + (r > quiere + 5 ? 0.35 : 0.62), k = r > quiere + 5 ? quiere : quiere + (r < quiere ? 1.2 : 0);
+        hacia(new Vec3(s.x() + 0.5 + Math.cos(b) * k, p.y, s.z() + 0.5 + Math.sin(b) * k), true);
+        if (c.tensa() > 0) {
+            teclas(true, false, true, false);
+        }
+    }
+
+    /** Detrás de la torre más cercana (si a media carga todavía no llega, se le acerca de golpe: aquí se mide otra cosa). */
+    private void cubrirse() {
+        var torres = Ver.torres(fin());
+        Vec3 mejor = null;
+        for (var s : torres) {
+            double k = 1 + (s.radio() + 2.6) / Math.hypot(s.x(), s.z());
+            Vec3 q = new Vec3((s.x() + 0.5) * k, 0, (s.z() + 0.5) * k);
+            if (mejor == null || lejos(q) < lejos(mejor)) {
+                mejor = q;
+            }
+        }
+        if (mejor == null) {
+            return;
+        }
+        long ya = System.currentTimeMillis();
+        if (enTorre == 0) {
+            enTorre = ya;
+        }
+        if (lejos(mejor) < 1.2) {
+            teclas(false, false, false, false);
+        } else if (ya - enTorre > 3500) {
+            enTorre = ya;
+            Vec3 q = mejor;
+            int y = fin().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, (int) Math.floor(q.x), (int) Math.floor(q.z));
+            sv(() -> Ver.llevar(yo(), fin(), q.x, y + 0.1, q.z, 0, 0));
+        } else {
+            hacia(mejor, true);
+        }
+    }
+
+    private void pegar(Guardian d, ServerPlayer p, long ya) {
+        Vec3 c = d.getParts()[2].position();
+        if (lejos(c) > 4.4) {
+            hacia(c, true);
+        } else {
+            Vec3 q = c.subtract(MC.player.getEyePosition());
+            MC.player.setYRot((float) Math.toDegrees(Math.atan2(-q.x, q.z)));
+            teclas(false, false, false, false);
+        }
+        if (ya - golpe > 640 && d.getParts()[2].distanceTo(p) < 7) {
+            golpe = ya;
+            sv(() -> {
+                Guardian x = g();
+                if (x != null) {
+                    yo().attack(x.getParts()[2]);
+                }
+            });
+        }
+    }
+}

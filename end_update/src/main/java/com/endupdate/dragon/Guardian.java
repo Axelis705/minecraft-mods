@@ -430,6 +430,11 @@ public class Guardian extends Jefe {
         }
     }
 
+    /** ¿Ya tiró esa torre? */
+    public boolean caida(int torre) {
+        return caidas.contains(torre);
+    }
+
     public String resumen() {
         return String.format(java.util.Locale.ROOT, "END_DRAGON momento=%s vida=%.0f/%.0f fase=%d pos=%.1f,%.1f,%.1f cadena=%s portador=%d torres=%d", NOMBRES[momento()],
                 getHealth(), getMaxHealth(), fase() + 1, getX(), getY(), getZ(), cadena != null, portador == null ? 0 : 1, caidas.size())

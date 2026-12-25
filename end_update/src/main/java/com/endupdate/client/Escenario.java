@@ -43,6 +43,7 @@ public final class Escenario {
         ClientTest.scenario("end_update_variantes", Escenario::variantes);
         ClientTest.scenario("end_update_objetos", Escenario::objetos);
         ClientTest.scenario("end_update_alas", Escenario::alas);
+        ClientTest.scenario("end_update_completa", Escenario::completa);
     }
 
     // ------------------------------------------------------------------ ayudas
@@ -93,7 +94,7 @@ public final class Escenario {
         MC.player.setXRot((float) Math.toDegrees(-Math.atan2(d.y, d.horizontalDistance())));
     }
 
-    private static Guardian cliente() {
+    static Guardian cliente() {
         for (var e : MC.level.entitiesForRendering()) {
             if (e instanceof Guardian d) {
                 return d;
@@ -701,6 +702,43 @@ public final class Escenario {
             t.check(n >= 3, "están las recetas de la herrería");
         }));
         t.add("fin", 300, Escenario::ojos);
+    }
+
+    /** La pelea entera, con un jugador de mentira bien equipado ({@link Bot}). */
+    private static void completa(ClientTest.Script t) {
+        alEnd(t);
+        t.add("equipo", 1500, () -> Bot.equipar(t));
+        t.add("llamarlo", 500, () -> t.cmd("end_update dragon"));
+        t.waitFor("lo veo", 40000, () -> cliente() != null);
+        t.waitFor("termina la entrada", 40000, () -> g().momento() != Guardian.ENTRA && g().listo() && !com.axeliscore.cine.client.CamaraCine.activa());
+        t.add("a pelear", 200, () -> {
+            ojos();
+            t.hud(true);
+        });
+        Bot b = new Bot(t);
+        long[] foto = {System.currentTimeMillis(), 0};
+        t.waitFor("le gana", 1260000, () -> {
+            long ya = System.currentTimeMillis();
+            if (ya - foto[0] > 45000 && foto[1] < 24) {
+                foto[0] = ya;
+                t.shot("c_" + String.format("%02d", foto[1]++));
+            }
+            return b.paso();
+        });
+        t.add("premios", 6000, () -> {
+            var inv = yo().getInventory();
+            StringBuilder q = new StringBuilder();
+            for (int i = 0; i < inv.getContainerSize(); i++) {
+                if (!inv.getItem(i).isEmpty()) {
+                    q.append(inv.getItem(i)).append(", ");
+                }
+            }
+            t.log("inventario: " + q);
+            t.check(inv.contains(new ItemStack(com.endupdate.objeto.Objetos.COLMILLO.get(com.endupdate.dragon.Variante.NORMAL).get())), "me dio el Colmillo");
+            t.check(inv.contains(new ItemStack(com.endupdate.objeto.Objetos.ESCAMA.get())), "me dio escamas");
+        });
+        t.waitFor("se abrió el portal", 30000, Escenario::portal);
+        t.add("premio foto", 500, () -> t.shot("c_premio"));
     }
 
     /** Las Alas del Guardián: puestas, volando, el aletazo, en picada y las cuatro versiones. */
