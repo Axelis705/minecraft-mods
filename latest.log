@@ -1,0 +1,482 @@
+[25Dec2026 00:08:31.241] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forge_userdev_client, --version, MOD_DEV, --assetIndex, 17, --assetsDir, /home/runner/.minecraft/assets, --gameDir, ., --mixin.config, axelis_core.mixins.json, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[25Dec2026 00:08:31.243] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[25Dec2026 00:08:31.243] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.2.4 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[25Dec2026 00:08:31.314] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-1.21.1/run/config/fml.toml is not correct. Correcting
+[25Dec2026 00:08:31.315] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[25Dec2026 00:08:31.315] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
+[25Dec2026 00:08:31.315] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[25Dec2026 00:08:31.316] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[25Dec2026 00:08:31.316] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[25Dec2026 00:08:31.316] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[25Dec2026 00:08:31.316] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[25Dec2026 00:08:31.316] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[25Dec2026 00:08:31.317] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[25Dec2026 00:08:31.317] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[25Dec2026 00:08:31.317] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[25Dec2026 00:08:31.317] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[25Dec2026 00:08:31.318] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[25Dec2026 00:08:31.333] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[25Dec2026 00:08:31.382] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.7/8ab114ac385e6dbdad5efafe28aba4df8120915f/mixin-0.8.7.jar!/ Service=ModLauncher Env=CLIENT
+[25Dec2026 00:08:31.987] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[25Dec2026 00:08:32.407] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[25Dec2026 00:08:32.409] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forge_userdev_client' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.minecraft/assets, --assetIndex, 17, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[25Dec2026 00:08:33.236] [main/WARN] [oshi.util.FileUtil/]: Configuration conflict: there is more than one oshi.properties file on the classpath: [jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.properties, jar:file:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.properties, jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.properties, jar:file:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.properties]
+[25Dec2026 00:08:33.389] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 226 Datafixer optimizations took 167 milliseconds
+[25Dec2026 00:08:33.462] [main/WARN] [oshi.util.FileUtil/]: Configuration conflict: there is more than one oshi.architecture.properties file on the classpath: [jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.architecture.properties, jar:file:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.architecture.properties, jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.architecture.properties, jar:file:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.architecture.properties]
+[25Dec2026 00:08:36.290] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-1.21.1/.gradle/mavenizer/repo/net/minecraftforge/forge/1.21.1-52.1.20/forge-1.21.1-52.1.20.jar%230!/assets/.mcassetsroot' uses unexpected schema
+[25Dec2026 00:08:36.291] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-1.21.1/.gradle/mavenizer/repo/net/minecraftforge/forge/1.21.1-52.1.20/forge-1.21.1-52.1.20.jar%230!/data/.mcassetsroot' uses unexpected schema
+[25Dec2026 00:08:36.309] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[25Dec2026 00:08:36.319] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[25Dec2026 00:08:36.403] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.3+5
+[25Dec2026 00:08:36.845] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 52.1.20, for MC 1.21.1 with MCP 20240808.132146
+[25Dec2026 00:08:36.845] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v52.1.20 Initialized
+[25Dec2026 00:08:36.881] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Opening jdk.naming.dns/com.sun.jndi.dns to java.naming
+[25Dec2026 00:08:36.917] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: Axelis Core 2.1.0 (API 26)
+[25Dec2026 00:08:37.342] [Render thread/WARN] [net.minecraftforge.client.gui.overlay.ForgeLayeredDraw/]: Expected layer minecraft:crosshair was not found in stack minecraft:vanilla_root, no layer modifications have been made.
+[25Dec2026 00:08:37.361] [Render thread/INFO] [net.minecraftforge.gametest.ForgeGameTestHooks/]: Enabled Gametest Namespaces: []
+[25Dec2026 00:08:37.614] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources
+[25Dec2026 00:08:37.639] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-1.21.1/run/config/forge-client.toml is not correct. Correcting
+[25Dec2026 00:08:37.640] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[25Dec2026 00:08:37.640] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.alwaysSetupTerrainOffThread was corrected from null to its default, false. 
+[25Dec2026 00:08:37.640] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.experimentalForgeLightPipelineEnabled was corrected from null to its default, false. 
+[25Dec2026 00:08:37.642] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[25Dec2026 00:08:37.642] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.useCombinedDepthStencilAttachment was corrected from null to its default, false. 
+[25Dec2026 00:08:37.642] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.calculateAllNormals was corrected from null to its default, false. 
+[25Dec2026 00:08:37.642] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.stabilizeDirectionGetNearest was corrected from null to its default, true. 
+[25Dec2026 00:08:37.643] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[25Dec2026 00:08:37.782] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.1.05.hex, loading
+[25Dec2026 00:08:38.144] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-15.1.05.hex, loading
+[25Dec2026 00:08:38.585] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[25Dec2026 00:08:38.739] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 52.1.20 Target: 52.1.22
+[25Dec2026 00:08:39.857] [Worker-Main-1/INFO] [com.axeliscore.AxelisCore/]: Rendimiento: 26474 estados de bloques comparten su lista de vecinos (0 se dejaron igual) en 18 ms
+[25Dec2026 00:08:40.168] [Worker-Main-1/INFO] [com.axeliscore.AxelisCore/]: AXCORE_MEMORIA estados: 26761 KB menos
+[25Dec2026 00:08:40.796] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[25Dec2026 00:08:40.798] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[25Dec2026 00:08:40.816] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:207) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.init(Library.java:74) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:107) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:99) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:130) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:44) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[forge-1.21.1-52.1.20.jar:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:80) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:143) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:117) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:106) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1141) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:795) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:228) ~[forge-1.21.1-52.1.20.jar:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:85) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:69) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:77) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:97) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.run(Launcher.java:116) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.main(Launcher.java:75) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.4.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[25Dec2026 00:08:40.996] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[25Dec2026 00:08:41.008] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[25Dec2026 00:08:41.008] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[25Dec2026 00:08:41.009] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[25Dec2026 00:08:41.010] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[25Dec2026 00:08:41.014] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[25Dec2026 00:08:41.015] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[25Dec2026 00:08:41.015] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[25Dec2026 00:08:41.015] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[25Dec2026 00:08:41.417] [Render thread/INFO] [com.axeliscore.AxelisCore/]: Rendimiento: 39866 de 89830 caras de modelos comparten sus datos (5606 KB menos) en 36 ms
+[25Dec2026 00:08:41.776] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_MEMORIA modelos: 4915 KB menos
+[25Dec2026 00:08:41.821] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[25Dec2026 00:08:41.822] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[25Dec2026 00:08:41.823] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[25Dec2026 00:08:41.823] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[25Dec2026 00:08:41.823] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[25Dec2026 00:08:41.892] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[25Dec2026 00:08:42.045] [Render thread/INFO] [com.axeliscore.AxelisCore/]: Shaders del Core: listos (8 propios, 13 de Minecraft que se pueden cambiar)
+[25Dec2026 00:08:43.360] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1295 recipes
+[25Dec2026 00:08:43.471] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1399 advancements
+[25Dec2026 00:08:43.936] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.21.1
+[25Dec2026 00:08:43.937] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[25Dec2026 00:08:44.128] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[25Dec2026 00:08:44.384] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[25Dec2026 00:08:44.465] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[25Dec2026 00:08:44.517] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 285 ms
+[25Dec2026 00:08:44.534] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 6, from 10
+[25Dec2026 00:08:44.534] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 5, from 0
+[25Dec2026 00:08:45.108] [Render thread/INFO] [net.minecraftforge.common.ForgeHooks/]: Connected to a modded server.
+[25Dec2026 00:08:45.168] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:fd9473af] logged in with entity id 1 at (10.5, -60.0, 2.5)
+[25Dec2026 00:08:45.199] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev joined the game
+[25Dec2026 00:08:45.581] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[25Dec2026 00:08:45.585] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=57
+[25Dec2026 00:08:45.600] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Creative Mode
+[25Dec2026 00:08:46.187] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[25Dec2026 00:08:46.375] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[25Dec2026 00:08:55.608] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Reloading!
+[25Dec2026 00:08:55.699] [Worker-Main-2/INFO] [com.axeliscore.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[25Dec2026 00:08:55.704] [Worker-Main-2/INFO] [com.axeliscore.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[25Dec2026 00:08:55.845] [Server thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1295 recipes
+[25Dec2026 00:08:55.897] [Server thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1399 advancements
+[25Dec2026 00:08:56.361] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[25Dec2026 00:09:01.649] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gamerule doMobSpawning is now set to: false
+[25Dec2026 00:09:01.649] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST mejora tapadas activa=true otro=null
+[25Dec2026 00:09:01.649] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Incorrect argument for command
+[25Dec2026 00:09:01.650] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: gamerule spawn_mobs false<--[HERE]
+[25Dec2026 00:09:01.650] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 6000
+[25Dec2026 00:09:01.651] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the weather to clear
+[25Dec2026 00:09:01.667] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 71 entities
+[25Dec2026 00:09:01.678] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST mejora orbes activa=true otro=null
+[25Dec2026 00:09:01.679] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST mejora fondo activa=true otro=null
+[25Dec2026 00:09:01.679] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST mejora memoria activa=true otro=null
+[25Dec2026 00:09:01.679] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST mejora hojas activa=true otro=null
+[25Dec2026 00:09:01.679] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST mejora vsync activa=true otro=null
+[25Dec2026 00:09:03.227] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST estados=26810 compactados=26474 dejados=0
+[25Dec2026 00:09:03.227] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: los estados de los bloques cambian bien (mal=0)
+[25Dec2026 00:09:03.228] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST caras de modelos=89830 compartidas=39866
+[25Dec2026 00:09:03.228] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: los bloques comparten su lista de vecinos
+[25Dec2026 00:09:03.486] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 450 block(s)
+[25Dec2026 00:09:03.497] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.499] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.500] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.501] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.586] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.595] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.597] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.598] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.598] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.602] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.603] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.603] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.604] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.604] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.608] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.608] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.609] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.609] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.609] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.610] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.611] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.611] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.611] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.611] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.612] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.613] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.613] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.613] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.614] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.615] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.615] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.615] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.616] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.616] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.617] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.617] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.617] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.618] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.618] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.619] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.619] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.619] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.620] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.620] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.621] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.621] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.621] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.621] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.622] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.622] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.623] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.623] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.623] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.624] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.625] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.625] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.625] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.626] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.626] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.627] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.627] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.627] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.628] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.628] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.629] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.629] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.629] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.629] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.630] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.631] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.631] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.631] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.631] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.632] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.633] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.633] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.633] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.635] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.635] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.636] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.637] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.639] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.639] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.640] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.641] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.641] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.643] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.645] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.661] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.662] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.663] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.666] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.667] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.667] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.668] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.668] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.668] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.669] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.669] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.670] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.670] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.670] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.670] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.671] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.672] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.672] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.673] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.673] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.673] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.674] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.675] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.675] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.675] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.676] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.677] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.677] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.681] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.681] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.682] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.683] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.683] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.684] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.684] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.684] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.685] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.685] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.686] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.686] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.686] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.687] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.687] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.688] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.688] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.689] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.689] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.690] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.690] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.691] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.691] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.692] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.692] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.693] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.693] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.694] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.695] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.695] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.696] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.696] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.697] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.697] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.698] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.698] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.699] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.699] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.700] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.701] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Cow
+[25Dec2026 00:09:03.702] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Pig
+[25Dec2026 00:09:03.702] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Sheep
+[25Dec2026 00:09:03.704] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Chicken
+[25Dec2026 00:09:03.706] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Summoned new Villager
+[25Dec2026 00:09:03.718] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 232 block(s)
+[25Dec2026 00:09:03.735] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, -3.500000
+[25Dec2026 00:09:17.100] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS granja tras la pared, apagado = 53.4 (criaturas tapadas 0 de 161, bloques tapados 0, mirar costó 0 us)
+[25Dec2026 00:09:24.708] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS granja tras la pared, PRENDIDO = 85.6 (criaturas tapadas 160 de 161, bloques tapados 232, mirar costó 240 us)
+[25Dec2026 00:09:32.405] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS granja tras la pared, apagado = 54.7 (criaturas tapadas 0 de 161, bloques tapados 0, mirar costó 0 us)
+[25Dec2026 00:09:40.005] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS granja tras la pared, PRENDIDO = 80.0 (criaturas tapadas 160 de 161, bloques tapados 232, mirar costó 216 us)
+[25Dec2026 00:09:40.098] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: el enganche de las criaturas está puesto (161)
+[25Dec2026 00:09:40.098] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: las criaturas de atrás no se dibujan (160)
+[25Dec2026 00:09:40.098] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: los cofres de atrás no se dibujan (232)
+[25Dec2026 00:09:40.099] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: va más fluido (54 -> 83)
+[25Dec2026 00:09:40.858] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto rendimiento_1_pared
+[25Dec2026 00:09:41.207] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Changed the block at 0, -59, 8
+[25Dec2026 00:09:42.738] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto rendimiento_2_hueco_prendido
+[25Dec2026 00:09:44.630] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto rendimiento_2_hueco_apagado
+[25Dec2026 00:09:44.957] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 36 block(s)
+[25Dec2026 00:09:46.530] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto rendimiento_3_ventana_apagado
+[25Dec2026 00:09:48.383] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto rendimiento_3_ventana_prendido
+[25Dec2026 00:09:48.710] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 450 block(s)
+[25Dec2026 00:09:49.434] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto rendimiento_4_sin_pared
+[25Dec2026 00:09:49.756] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: sin pared se ven todas (0 tapadas)
+[25Dec2026 00:09:54.904] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS granja a la vista, prendido (lo que cuesta mirar) = 55.7 (criaturas tapadas 0 de 161, bloques tapados 0, mirar costó 16 us)
+[25Dec2026 00:10:01.055] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS granja a la vista, apagado = 56.7 (criaturas tapadas 0 de 161, bloques tapados 0, mirar costó 0 us)
+[25Dec2026 00:10:01.121] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/295, l='ServerLevel[world]', x=-8.20, y=-60.00, z=11.00] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.131] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/295, l='ClientLevel', x=-8.20, y=-60.00, z=11.00] died, message: 'Villager died'
+[25Dec2026 00:10:01.140] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/306, l='ServerLevel[world]', x=-0.95, y=-60.00, z=11.00] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.141] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/311, l='ServerLevel[world]', x=6.30, y=-60.00, z=11.00] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.142] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/316, l='ServerLevel[world]', x=13.55, y=-60.00, z=11.00] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.142] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/321, l='ServerLevel[world]', x=-8.20, y=-60.00, z=12.60] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.143] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/326, l='ServerLevel[world]', x=-0.95, y=-60.00, z=12.60] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.143] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/331, l='ServerLevel[world]', x=6.30, y=-60.00, z=12.60] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.144] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/336, l='ServerLevel[world]', x=13.55, y=-60.00, z=12.60] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.144] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/341, l='ServerLevel[world]', x=-8.20, y=-60.00, z=14.20] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.145] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/346, l='ServerLevel[world]', x=-0.95, y=-60.00, z=14.20] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.146] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/351, l='ServerLevel[world]', x=6.30, y=-60.00, z=14.20] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.146] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/356, l='ServerLevel[world]', x=13.55, y=-60.00, z=14.20] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.147] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/361, l='ServerLevel[world]', x=-8.20, y=-60.00, z=15.80] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.147] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/366, l='ServerLevel[world]', x=-0.95, y=-60.00, z=15.80] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.148] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/371, l='ServerLevel[world]', x=6.30, y=-60.00, z=15.80] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.148] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/376, l='ServerLevel[world]', x=13.55, y=-60.00, z=15.80] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.149] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/381, l='ServerLevel[world]', x=-8.20, y=-60.00, z=17.40] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.149] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/460, l='ServerLevel[world]', x=-0.95, y=-60.00, z=17.40] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.150] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/476, l='ServerLevel[world]', x=6.30, y=-60.00, z=17.40] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.150] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/481, l='ServerLevel[world]', x=13.55, y=-60.00, z=17.40] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.154] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/486, l='ServerLevel[world]', x=-8.20, y=-60.00, z=19.00] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.154] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/491, l='ServerLevel[world]', x=-0.95, y=-60.00, z=19.00] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.155] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/496, l='ServerLevel[world]', x=6.30, y=-60.00, z=19.00] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.155] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/501, l='ServerLevel[world]', x=13.55, y=-60.00, z=19.00] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.156] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/506, l='ServerLevel[world]', x=-8.20, y=-60.00, z=20.60] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.156] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/511, l='ServerLevel[world]', x=-0.95, y=-60.00, z=20.60] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.157] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/516, l='ServerLevel[world]', x=6.30, y=-60.00, z=20.60] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.158] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/521, l='ServerLevel[world]', x=13.55, y=-60.00, z=20.60] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.158] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/526, l='ServerLevel[world]', x=-8.20, y=-60.00, z=22.20] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.159] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/531, l='ServerLevel[world]', x=-0.95, y=-60.00, z=22.20] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.159] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/536, l='ServerLevel[world]', x=6.30, y=-60.00, z=22.20] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.160] [Server thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/541, l='ServerLevel[world]', x=13.55, y=-60.00, z=22.20] died, message: 'Villager was killed'
+[25Dec2026 00:10:01.161] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 227 entities
+[25Dec2026 00:10:01.174] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 232 block(s)
+[25Dec2026 00:10:01.175] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, -30.500000
+[25Dec2026 00:10:01.191] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/306, l='ClientLevel', x=-0.95, y=-60.00, z=11.00] died, message: 'Villager died'
+[25Dec2026 00:10:01.191] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/311, l='ClientLevel', x=6.30, y=-60.00, z=11.00] died, message: 'Villager died'
+[25Dec2026 00:10:01.191] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/316, l='ClientLevel', x=13.55, y=-60.00, z=11.00] died, message: 'Villager died'
+[25Dec2026 00:10:01.191] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/321, l='ClientLevel', x=-8.20, y=-60.00, z=12.60] died, message: 'Villager died'
+[25Dec2026 00:10:01.191] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/326, l='ClientLevel', x=-0.95, y=-60.00, z=12.60] died, message: 'Villager died'
+[25Dec2026 00:10:01.192] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/331, l='ClientLevel', x=6.30, y=-60.00, z=12.60] died, message: 'Villager died'
+[25Dec2026 00:10:01.192] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/336, l='ClientLevel', x=13.55, y=-60.00, z=12.60] died, message: 'Villager died'
+[25Dec2026 00:10:01.192] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/341, l='ClientLevel', x=-8.20, y=-60.00, z=14.20] died, message: 'Villager died'
+[25Dec2026 00:10:01.192] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/346, l='ClientLevel', x=-0.95, y=-60.00, z=14.20] died, message: 'Villager died'
+[25Dec2026 00:10:01.192] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/351, l='ClientLevel', x=6.30, y=-60.00, z=14.20] died, message: 'Villager died'
+[25Dec2026 00:10:01.192] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/356, l='ClientLevel', x=13.55, y=-60.00, z=14.20] died, message: 'Villager died'
+[25Dec2026 00:10:01.192] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/361, l='ClientLevel', x=-8.20, y=-60.00, z=15.80] died, message: 'Villager died'
+[25Dec2026 00:10:01.193] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/366, l='ClientLevel', x=-0.95, y=-60.00, z=15.80] died, message: 'Villager died'
+[25Dec2026 00:10:01.193] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/371, l='ClientLevel', x=6.30, y=-60.00, z=15.80] died, message: 'Villager died'
+[25Dec2026 00:10:01.193] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/376, l='ClientLevel', x=13.55, y=-60.00, z=15.80] died, message: 'Villager died'
+[25Dec2026 00:10:01.193] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/381, l='ClientLevel', x=-8.20, y=-60.00, z=17.40] died, message: 'Villager died'
+[25Dec2026 00:10:01.193] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/460, l='ClientLevel', x=-0.95, y=-60.00, z=17.40] died, message: 'Villager died'
+[25Dec2026 00:10:01.193] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/476, l='ClientLevel', x=6.30, y=-60.00, z=17.40] died, message: 'Villager died'
+[25Dec2026 00:10:01.194] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/481, l='ClientLevel', x=13.55, y=-60.00, z=17.40] died, message: 'Villager died'
+[25Dec2026 00:10:01.194] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/486, l='ClientLevel', x=-8.20, y=-60.00, z=19.00] died, message: 'Villager died'
+[25Dec2026 00:10:01.194] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/491, l='ClientLevel', x=-0.95, y=-60.00, z=19.00] died, message: 'Villager died'
+[25Dec2026 00:10:01.194] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/496, l='ClientLevel', x=6.30, y=-60.00, z=19.00] died, message: 'Villager died'
+[25Dec2026 00:10:01.194] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/501, l='ClientLevel', x=13.55, y=-60.00, z=19.00] died, message: 'Villager died'
+[25Dec2026 00:10:01.194] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/506, l='ClientLevel', x=-8.20, y=-60.00, z=20.60] died, message: 'Villager died'
+[25Dec2026 00:10:01.194] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/511, l='ClientLevel', x=-0.95, y=-60.00, z=20.60] died, message: 'Villager died'
+[25Dec2026 00:10:01.195] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/516, l='ClientLevel', x=6.30, y=-60.00, z=20.60] died, message: 'Villager died'
+[25Dec2026 00:10:01.195] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/521, l='ClientLevel', x=13.55, y=-60.00, z=20.60] died, message: 'Villager died'
+[25Dec2026 00:10:01.195] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/526, l='ClientLevel', x=-8.20, y=-60.00, z=22.20] died, message: 'Villager died'
+[25Dec2026 00:10:01.195] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/531, l='ClientLevel', x=-0.95, y=-60.00, z=22.20] died, message: 'Villager died'
+[25Dec2026 00:10:01.195] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/536, l='ClientLevel', x=6.30, y=-60.00, z=22.20] died, message: 'Villager died'
+[25Dec2026 00:10:01.196] [Render thread/INFO] [net.minecraft.world.entity.npc.Villager/]: Villager Villager['Villager'/541, l='ClientLevel', x=13.55, y=-60.00, z=22.20] died, message: 'Villager died'
+[25Dec2026 00:10:02.659] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 262 entities
+[25Dec2026 00:10:05.706] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ORBES unir=false cuantos=384 valen=6351
+[25Dec2026 00:10:06.353] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 406 entities
+[25Dec2026 00:10:09.398] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ORBES unir=true cuantos=5 valen=6351
+[25Dec2026 00:10:09.399] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: la experiencia vale lo mismo (6351 y 6351)
+[25Dec2026 00:10:09.399] [Server thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: quedan pocos orbes (5)
+[25Dec2026 00:10:10.006] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, -3.500000
+[25Dec2026 00:10:10.586] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto rendimiento_5_orbes_unidos
+[25Dec2026 00:10:10.925] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Killed 9 entities
+[25Dec2026 00:10:10.936] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:10.937] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:10.940] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:10.941] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:10.947] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:10.948] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:10.954] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:10.957] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:10.959] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:10.960] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:10.964] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:10.964] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:10.974] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:10.996] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:10.998] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:11.001] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:11.004] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:11.005] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:11.009] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:11.009] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:11.011] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:11.014] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:11.016] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:11.016] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:11.019] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:11.021] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:11.023] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:11.024] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:11.026] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:11.027] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:11.029] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:11.029] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:11.031] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:11.032] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:11.033] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:11.033] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:11.035] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:11.036] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:11.037] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:11.038] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:11.040] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:11.041] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:11.042] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:11.042] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:11.045] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:11.091] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:11.093] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:11.094] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:11.095] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 245 block(s)
+[25Dec2026 00:10:11.096] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Successfully filled 9 block(s)
+[25Dec2026 00:10:11.152] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Placed "minecraft:oak" at -5, -60, 7
+[25Dec2026 00:10:11.183] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Placed "minecraft:birch" at 0, -60, 8
+[25Dec2026 00:10:11.187] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Placed "minecraft:spruce" at 5, -60, 7
+[25Dec2026 00:10:11.188] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -56.000000, 0.500000
+[25Dec2026 00:10:23.014] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS bosque, hojas de siempre = 34.1 (criaturas tapadas 0 de 1, bloques tapados 0, mirar costó 0 us)
+[25Dec2026 00:10:23.458] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto rendimiento_6_hojas_siempre
+[25Dec2026 00:10:32.813] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS bosque, hojas ligeras = 54.6 (criaturas tapadas 0 de 1, bloques tapados 0, mirar costó 0 us)
+[25Dec2026 00:10:33.237] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto rendimiento_6_hojas_ligeras
+[25Dec2026 00:10:34.802] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto rendimiento_7_ajustes
+[25Dec2026 00:10:35.507] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=10 fallos=0
+[25Dec2026 00:10:35.526] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[25Dec2026 00:10:35.570] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[25Dec2026 00:10:35.570] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev left the game
+[25Dec2026 00:10:35.578] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[25Dec2026 00:10:35.616] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[25Dec2026 00:10:35.616] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[25Dec2026 00:10:35.616] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[25Dec2026 00:10:35.886] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[25Dec2026 00:10:35.959] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[25Dec2026 00:10:35.962] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[25Dec2026 00:10:36.020] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[25Dec2026 00:10:36.020] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[25Dec2026 00:10:36.020] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[25Dec2026 00:10:36.021] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
