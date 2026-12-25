@@ -716,7 +716,8 @@ public final class Sombreado {
     private static boolean cae(Desde h, BlockPos o, Vector4f p) {
         h.todo.transform(p.set((float) (o.getX() - h.ancla.x) + 8, (float) (o.getY() - h.ancla.y) + 8, (float) (o.getZ() - h.ancla.z) + 8, 1));
         float borde = 1 + 14F / h.radio;
-        return Math.abs(p.x) <= borde && Math.abs(p.y) <= borde && p.z >= -1.1F && p.z <= 1.1F;
+        // (las sombras se usan en un círculo: lo que cae en las esquinas del mapa no lo mira nadie)
+        return p.x * p.x + p.y * p.y <= borde * borde && p.z >= -1.1F && p.z <= 1.1F;
     }
 
     private static void prepararSombra(TextureTarget t) {

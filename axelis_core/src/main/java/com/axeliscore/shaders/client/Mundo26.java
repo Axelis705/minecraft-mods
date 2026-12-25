@@ -648,7 +648,7 @@ package com.axeliscore.shaders.client;
 //$$             for (int sx = bx - r; sx <= bx + r; sx++) {
 //$$                 for (int sz = bz - r; sz <= bz + r; sz++) {
 //$$                     h.todo.transform(q.set((float) (sx * 16 + 8 - ancla.x), (float) (sy * 16 + 8 - ancla.y), (float) (sz * 16 + 8 - ancla.z), 1));
-//$$                     if (Math.abs(q.x) > borde || Math.abs(q.y) > borde || q.z < -0.05F || q.z > 1.05F || Enterrado.esta(mc.level, sx, sy, sz)) {
+//$$                     if (q.x * q.x + q.y * q.y > borde * borde || q.z < -0.05F || q.z > 1.05F || Enterrado.esta(mc.level, sx, sy, sz)) {
 //$$                         continue;
 //$$                     }
 //$$                     var s = area.getRenderSectionAt(m.set(sx * 16, sy * 16, sz * 16));
