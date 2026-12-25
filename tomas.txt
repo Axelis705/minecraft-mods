@@ -1,0 +1,11 @@
+N-07A 120 cuadros a 20 fps 2.4M
+N-07B 120 cuadros a 20 fps 17M
+N-08A 160 cuadros a 20 fps 16M
+N-08B 160 cuadros a 20 fps 20M
+N-09A 160 cuadros a 20 fps 18M
+N-09B 160 cuadros a 20 fps 4.4M
+N-10A 200 cuadros a 20 fps 8.8M
+N-10B 200 cuadros a 20 fps 3.3M
+N-10X 120 cuadros a 20 fps 4.3M
+N-11A 160 cuadros a 20 fps 7.8M
+N-11B 160 cuadros a 20 fps 6.4M

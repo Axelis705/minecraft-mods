@@ -1,0 +1,1 @@
+53	celular:sounds/notify.ogg	0.500	1.000	0.00	0.00	0.00	true	NONE	576.50	88.62	-223.50	-12.1	16.0	master
