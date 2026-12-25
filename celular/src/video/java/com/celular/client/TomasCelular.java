@@ -32,6 +32,7 @@ public final class TomasCelular {
         ClientTest.scenario("celular_lugares", Lugares::escenario);
         ClientTest.scenario("celular_tomas", Escenas::escenario);
         ClientTest.scenario("celular_mapa", MapaBotones::escenario);
+        ClientTest.scenario("celular_nuevas", Nuevas::escenario);
     }
 
     static ServerLevel nivel() {
