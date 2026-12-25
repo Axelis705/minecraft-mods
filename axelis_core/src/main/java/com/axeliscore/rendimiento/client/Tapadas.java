@@ -220,6 +220,7 @@ public final class Tapadas {
                     && !(e instanceof net.minecraft.world.entity.projectile.FishingHook)
                     && !(e instanceof net.minecraft.world.entity.LightningBolt)
                     && !(e instanceof net.minecraft.world.entity.Display)
+                    && !(e instanceof com.axeliscore.combat.Jefe)               // los jefes suelen ser mucho más grandes que su caja
                     && !e.getType().builtInRegistryHolder().is(NUNCA);
             ESCONDIBLE.put(e.getType(), tipo);
         }
@@ -230,6 +231,10 @@ public final class Tapadas {
         if (e.noCulling) {
             return false;
         }
+        //#else
+        //$$ if (sinCaja(e)) {
+        //$$     return false;
+        //$$ }
         //#endif
         //#if MC >= 1.20.5
         //$$ if (e instanceof net.minecraft.world.entity.Leashable l && l.isLeashed()) {
@@ -245,6 +250,28 @@ public final class Tapadas {
         }
         return e.getBbWidth() < 8 && e.getBbHeight() < 8;
     }
+
+    //#if MC >= 1.21.2
+    //$$ private static java.lang.reflect.Method tapable;
+    //$$ private static boolean sinTapable;
+    //$$
+    //$$ /** ¿Su dibujo se sale de su caja? (aquí ya no lo dice la criatura sino quien la dibuja) */
+    //$$ private static boolean sinCaja(Entity e) {
+    //$$     if (sinTapable) {
+    //$$         return false;
+    //$$     }
+    //$$     try {
+    //$$         if (tapable == null) {
+    //$$             tapable = net.minecraft.client.renderer.entity.EntityRenderer.class.getDeclaredMethod("affectedByCulling", Entity.class);
+    //$$             tapable.setAccessible(true);
+    //$$         }
+    //$$         return Boolean.FALSE.equals(tapable.invoke(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(e), e));
+    //$$     } catch (ReflectiveOperationException | RuntimeException ex) {
+    //$$         sinTapable = true;
+    //$$         return false;
+    //$$     }
+    //$$ }
+    //#endif
 
     private static boolean sePuede(BlockEntity b) {
         Block k = b.getBlockState().getBlock();
