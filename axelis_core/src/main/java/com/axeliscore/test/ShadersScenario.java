@@ -195,15 +195,14 @@ final class ShadersScenario {
         // un lago con arbustos secos y pasto alrededor, visto desde lejos y de cerca
         t.add("lago", 4000, () -> {
             String e = String.format(java.util.Locale.ROOT, "execute positioned %.1f 150 %.1f run ", l[0][0], l[0][2]);
-            t.cmd(e + "fill ~-24 ~-3 ~10 ~24 ~-1 ~70 minecraft:red_sand");
-            t.cmd(e + "fill ~-24 ~-4 ~10 ~24 ~-4 ~70 minecraft:stone");
+            t.cmd(e + "fill ~-24 ~-4 ~10 ~24 ~-1 ~70 minecraft:orange_terracotta");
             t.cmd(e + "fill ~-16 ~-2 ~24 ~16 ~-1 ~60 minecraft:water");
             for (int i = 0; i < 90; i++) {
                 int x = (i * 37 % 47) - 23, z = 11 + i * 29 % 13 + (i % 4 == 0 ? 49 : 0);
                 t.cmd(e + "setblock ~" + x + " ~-1 ~" + z + " minecraft:grass_block");
                 t.cmd(e + "setblock ~" + x + " ~ ~" + z + " minecraft:" + (i % 3 == 0 ? "short_grass" : i % 3 == 1 ? "grass" : "fern"));
                 if (i % 2 == 0) {
-                    t.cmd(e + "setblock ~" + x + " ~-1 ~" + z + " minecraft:red_sand");
+                    t.cmd(e + "setblock ~" + x + " ~-1 ~" + z + " minecraft:orange_terracotta");
                     t.cmd(e + "setblock ~" + x + " ~ ~" + z + " minecraft:dead_bush");
                 }
             }

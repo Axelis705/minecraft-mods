@@ -127,7 +127,7 @@ jobs:
           spawn-npcs=false
           EOF
           # el escenario "caminar" necesita un mundo de verdad (cerros, árboles y agua), siempre el mismo
-          if [ "${{ github.event.inputs.escenario }}" = "caminar" ] && [ "${{ matrix.mc }}" != "1.21.1" ]; then
+          if [[ "${{ github.event.inputs.escenario }}" =~ ^(caminar|pulir)$ ]] && [ "${{ matrix.mc }}" != "1.21.1" ]; then
             printf 'level-type=minecraft\\:normal\nlevel-seed=705\ngenerate-structures=false\nspawn-protection=0\nonline-mode=false\nspawn-monsters=false\nspawn-animals=false\nspawn-npcs=false\n' > $P/run/server.properties
           fi
           # solo crear el mundo, sin los comandos de prueba del mod, si así se pidió
