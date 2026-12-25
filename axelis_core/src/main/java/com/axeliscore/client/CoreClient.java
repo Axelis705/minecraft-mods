@@ -29,7 +29,7 @@ public final class CoreClient {
             e.registerEntityRenderer(CoreEntities.BESTIA.get(), c -> new SimpleGeoRenderer<>(c, ns, "bestia", 0.6F, 1F));
             e.registerEntityRenderer(CoreEntities.ALADO.get(), c -> new SimpleGeoRenderer<>(c, ns, "alado", 0.4F, 1F));
             e.registerEntityRenderer(CoreEntities.GELATINA.get(), c -> new SimpleGeoRenderer<>(c, ns, "gelatina", 0.5F, 1F));
-            e.registerEntityRenderer(CoreEntities.COLOSO.get(), c -> new com.axeliscore.combat.client.JefeRenderer<>(c, ns, "coloso", 2.0F, 1.2F, 3));
+            e.registerEntityRenderer(CoreEntities.COLOSO.get(), c -> new com.axeliscore.combat.client.JefeRenderer<>(c, ns, "coloso", 6.0F, 2.0F, 3));
             // el enemigo de muestra: el modelo y las animaciones de la bestia con su propia textura
             e.registerEntityRenderer(CoreEntities.ACECHADOR.get(), c -> new SimpleGeoRenderer<com.axeliscore.character.Acechador>(c, ns, "bestia", 0.6F, 1.1F) {
                 private final net.minecraft.resources.ResourceLocation piel = com.axeliscore.plat.Ids.core("textures/entity/acechador.png");

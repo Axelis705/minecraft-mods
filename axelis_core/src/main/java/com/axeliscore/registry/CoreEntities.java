@@ -39,7 +39,7 @@ public final class CoreEntities {
             () -> Reg.entity(AxelisCore.MODID, "gelatina", EntityType.Builder.<Gelatina>of(Gelatina::new, MobCategory.CREATURE).sized(0.8F, 0.75F)
                     .clientTrackingRange(10))) : null;
     public static final RegistryObject<EntityType<Coloso>> COLOSO = com.axeliscore.Ejemplos.activos() ? ENTITIES.register("coloso",
-            () -> Reg.entity(AxelisCore.MODID, "coloso", EntityType.Builder.<Coloso>of(Coloso::new, MobCategory.MONSTER).sized(2.7F, 3.9F)
+            () -> Reg.entity(AxelisCore.MODID, "coloso", EntityType.Builder.<Coloso>of(Coloso::new, MobCategory.MONSTER).sized(9F, 9F)
                     .clientTrackingRange(12))) : null;
     /** El enemigo de muestra ({@link com.axeliscore.combat.Enemigo}): pelea como los jefes, en chico. */
     public static final RegistryObject<EntityType<com.axeliscore.character.Acechador>> ACECHADOR = com.axeliscore.Ejemplos.activos()

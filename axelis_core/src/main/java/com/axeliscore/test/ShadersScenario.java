@@ -93,6 +93,43 @@ final class ShadersScenario {
         });
     }
 
+    static void dragon(ClientTest.Script t) {
+        int[] y = new int[1];
+        t.add("preparar", 24000, () -> {
+            t.cmd("gamemode spectator @a");
+            t.cmd("gamerule doMobSpawning false");
+            t.hud(false);
+            Minecraft.getInstance().options.renderDistance().set(9);
+            ShadersCore.calidad(ShadersCore.ULTRA);
+            ShadersCore.prender(true);
+            t.cmd("execute in minecraft:the_end run tp @a -20 95 45 200 20");
+        });
+        t.add("dragón", 4000, () -> {
+            var s = Minecraft.getInstance().getSingleplayerServer();
+            y[0] = s.submit(() -> s.getLevel(net.minecraft.world.level.Level.END).getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, -8, 30)).join();
+            t.log("piso " + y[0]);
+            t.cmd("execute in minecraft:the_end run kill @e[type=!player]");
+            t.cmd("execute in minecraft:the_end run fill -22 " + (y[0] - 1) + " 16 6 " + (y[0] - 1) + " 46 minecraft:end_stone");
+            t.cmd("execute in minecraft:the_end run fill -22 " + y[0] + " 16 6 " + (y[0] + 14) + " 46 minecraft:air");
+            t.cmd("execute in minecraft:the_end run summon axelis_core:coloso -8 " + y[0] + " 30 {NoAI:1b,Silent:1b,Rotation:[66f,0f]}");
+        });
+        double[][] fotos = {{-20, 0.4, 47, -8, 6.5, 30}, {-24, 3, 37, -9, 6, 30}, {-14, 1.0, 43, -13, 8.5, 33}, {8, 14, 44, -8, 5, 30}, {-2, 2, 48, -8, 6, 30}};
+        for (int i = 0; i < fotos.length; i++) {
+            double[] f = fotos[i];
+            t.photo("ultra_" + i, 5000, () -> mirar(t, y[0], f));
+        }
+        t.photo("sin_shaders", 3000, () -> {
+            ShadersCore.prender(false);
+            mirar(t, y[0], fotos[0]);
+        });
+    }
+
+    private static void mirar(ClientTest.Script t, int y, double[] f) {
+        double dx = f[3] - f[0], dy = f[4] - (f[1] + 1.62), dz = f[5] - f[2];
+        t.cmd(String.format(java.util.Locale.ROOT, "execute in minecraft:the_end run tp @a %.2f %.2f %.2f %.1f %.1f", f[0], y + f[1], f[2],
+                Math.toDegrees(Math.atan2(-dx, dz)), Math.toDegrees(-Math.atan2(dy, Math.hypot(dx, dz)))));
+    }
+
     /** El Nether y el End de verdad (los que hace Minecraft), con cada calidad. */
     static void mundos(ClientTest.Script t) {
         if (!ShadersCore.hay()) {
