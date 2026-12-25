@@ -67,11 +67,13 @@ class Pose(dict):
 
     def plegar(self, k=1.0):
         """Las alas recogidas contra el cuerpo (k = 0 abiertas, 1 plegadas)."""
-        self.ala(arriba=14 * k, atras=52 * k, codo=12 * k, codo_atras=-98 * k, muneca=16 * k, muneca_atras=132 * k)
+        self.ala(arriba=6 * k, atras=52 * k, codo=14 * k, codo_atras=-98 * k, muneca=62 * k, muneca_atras=132 * k)
         for l in "rl":
             self.e(f"tela_{l}", 1, 1, 1 - 0.60 * k)
             self.e(f"ala2_{l}", 1 - 0.12 * k, 1, 1)
             self.e(f"tela2_{l}", 1, 1, 1 - 0.72 * k)
+            # el dedo del codo se acuesta sobre el antebrazo
+            self.r(f"dedo_{l}", 0, (1 if l == "l" else -1) * 84 * k, 0).e(f"dedo_{l}", 1, 1, 1 - 0.2 * k)
             # la mano se cierra como un abanico: dedos y tela juntos
             self.e(f"ala3_{l}", 1 - 0.10 * k, 1, 1 - 0.80 * k)
         return self

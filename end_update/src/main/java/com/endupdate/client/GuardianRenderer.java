@@ -54,6 +54,9 @@ public class GuardianRenderer extends JefeRenderer<Guardian> {
 
     @Override
     public void render(Guardian e, float yaw, float pt, PoseStack ps, MultiBufferSource buf, int light) {
+        // en el End casi no hay luz y él es negro: siempre se alcanza a ver, como si las torres lo alumbraran
+        light = net.minecraft.client.renderer.LightTexture.pack(Math.max(9, net.minecraft.client.renderer.LightTexture.block(light)),
+                net.minecraft.client.renderer.LightTexture.sky(light));
         base = new Matrix4f(ps.last().pose());
         super.render(e, yaw, pt, ps, buf, light);
         Cadena c = e.cadena();

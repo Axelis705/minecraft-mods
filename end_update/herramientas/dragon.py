@@ -372,7 +372,8 @@ class Dragon:
         e.lamina(f"tela_{l}", [P(X0 - 2) if s > 0 else -X1 - 0.3, Y, Z], [X1 - X0 + 2.3, 0, 47], self.tela(tela1, X0, Z, 1), grosor=0.3)
         e.lamina(f"tela2_{l}", [X1 - 0.3 if s > 0 else -X2 - 0.3, Y, Z], [X2 - X1 + 0.6, 0, 58], self.tela(tela2, X1, Z, 1), grosor=0.3)
         # el dedo que separa las dos telas
-        caja(f"ala2_{l}", X1 - 1.1, Y - 0.9, Z + 1, 2.2, 1.8, L1 - 2, br)
+        e.bone(f"dedo_{l}", [P(X1), Y, Z], f"ala2_{l}")
+        caja(f"dedo_{l}", X1 - 1.1, Y - 0.9, Z + 1, 2.2, 1.8, L1 - 2, br)
         # tela 3: el abanico de la mano
         dedos = [(4, 72), (30, 69), (59, 61), (90, L2)]
 

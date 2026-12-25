@@ -36,15 +36,41 @@ public final class ModClient {
     public static void onClientSetup(FMLClientSetupEvent e) {
         CamaraColgado.init();
         MinecraftForge.EVENT_BUS.addListener(ModClient::barraVieja);
+        MinecraftForge.EVENT_BUS.addListener(ModClient::niebla);
         Escenario.registrar();
+    }
+
+    /** ¿Hay un dragón nuevo cerca? (se revisa una vez por tick) */
+    private static boolean hayDragon() {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null) {
+            return false;
+        }
+        long t = mc.level.getGameTime();
+        if (t != visto) {
+            visto = t;
+            hay = !mc.level.getEntitiesOfClass(Guardian.class, mc.player.getBoundingBox().inflate(250)).isEmpty();
+        }
+        return hay;
+    }
+
+    private static long visto = -1;
+    private static boolean hay;
+
+    /** En la pelea Minecraft cierra la niebla y a lo lejos el dragón no se vería venir: aquí se abre hasta donde alcance la vista. */
+    private static void niebla(net.minecraftforge.client.event.ViewportEvent.RenderFog e) {
+        if (e.getType() == net.minecraft.world.level.material.FogType.NONE && e.getMode() == net.minecraft.client.renderer.FogRenderer.FogMode.FOG_TERRAIN && hayDragon()) {
+            float lejos = Math.max(e.getFarPlaneDistance(), Math.min(192F, Minecraft.getInstance().gameRenderer.getRenderDistance()));
+            e.setFarPlaneDistance(lejos);
+            e.setNearPlaneDistance(lejos * 0.30F);
+            e.setCanceled(true);
+        }
     }
 
     /** La barra del dragón de Minecraft no se dibuja mientras está el nuevo, que trae la suya. */
     private static void barraVieja(CustomizeGuiOverlayEvent.BossEventProgress e) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level != null && mc.player != null && e.getBossEvent().getName().getContents() instanceof TranslatableContents t
-                && t.getKey().equals("entity.minecraft.ender_dragon")
-                && !mc.level.getEntitiesOfClass(Guardian.class, mc.player.getBoundingBox().inflate(250)).isEmpty()) {
+        if (e.getBossEvent().getName().getContents() instanceof TranslatableContents t
+                && t.getKey().equals("entity.minecraft.ender_dragon") && hayDragon()) {
             e.setIncrement(0);
             e.setCanceled(true);
         }

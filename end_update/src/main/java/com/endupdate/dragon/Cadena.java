@@ -158,13 +158,19 @@ public class Cadena extends Entity {
     protected void positionRider(Entity e, Entity.MoveFunction f) {
         int i = getPassengers().indexOf(e), n = getPassengers().size();
         double a = n <= 1 ? 0 : i * Math.PI * 2 / n, r = n <= 1 ? 0 : 0.55;
-        f.accept(e, getX() + Math.cos(a) * r, getY() - 0.55, getZ() + Math.sin(a) * r);
+        // cuelga con los brazos arriba, de la parte de abajo del anillo; si está recién agarrado del piso, no se hunde en él
+        double x = getX() + Math.cos(a) * r, z = getZ() + Math.sin(a) * r, y = getY() - 3.1;
+        int h = level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, net.minecraft.util.Mth.floor(x), net.minecraft.util.Mth.floor(z));
+        if (h > y && h < getY() + 1.5) {
+            y = Math.min(h, getY());
+        }
+        f.accept(e, x, y, z);
         e.resetFallDistance();
     }
 
     @Override
     public Vec3 getDismountLocationForPassenger(net.minecraft.world.entity.LivingEntity e) {
-        return new Vec3(getX(), getY() - 0.4, getZ());
+        return e.position();
     }
 
     /** Va colgado, no sentado. */

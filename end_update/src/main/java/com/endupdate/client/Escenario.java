@@ -140,6 +140,8 @@ public final class Escenario {
 
     private static void pelea(ClientTest.Script t) {
         t.add("al End", 6000, () -> {
+            t.hud(false);
+            MC.options.gamma().set(0.8);
             t.cmd("difficulty normal");
             t.cmd("gamerule doMobSpawning false");
             t.cmd("execute in minecraft:the_end run forceload add -80 -80 80 80");
@@ -163,7 +165,9 @@ public final class Escenario {
             MC.player.setYRot((float) Math.toDegrees(Math.atan2(-d.x, d.z)));
             MC.player.setXRot((float) Math.toDegrees(-Math.atan2(d.y, d.horizontalDistance())));
         });
-        t.add("con barra", 300, () -> t.shot("1_barra"));
+        t.add("con barra", 300, () -> t.hud(true));
+        t.add("con barra foto", 300, () -> t.shot("1_barra"));
+        t.add("sin barra", 100, () -> t.hud(false));
 
         t.add("baja", 0, () -> sv(d -> d.forzar("baja")));
         t.waitFor("llegó a flotar", 20000, () -> g().momento() == Guardian.FLOTA);
@@ -173,21 +177,34 @@ public final class Escenario {
             t.log("cadena a " + String.format("%.1f", c.distanceTo(yo())) + " bloques del jugador, altura sobre él " + String.format("%.1f", c.getY() - yo().getY()));
             Vec3 p = c.position();
             ver(p.add(6, 2.5, 6), p.add(0, 2, 0));
+            t.check(c.distanceTo(yo()) < 9, "la cadena cuelga al lado del jugador");
         });
         t.add("cadena foto", 200, () -> t.shot("2_cadena"));
         t.add("agarrar", 200, () -> {
             ojos();
+            // cae sobre ella, como quien salta a agarrarla
             sv(d -> {
                 d.forzar("flota");
-                d.cadena().interact(yo(), net.minecraft.world.InteractionHand.MAIN_HAND);
+                yo().teleportTo(fin(), d.cadena().getX(), d.cadena().getY() + 1.2, d.cadena().getZ(), 0, 0);
             });
         });
         t.waitFor("va colgado", 5000, () -> MC.player.getVehicle() instanceof Cadena);
         t.add("colgado", 1300, () -> {
         });
+        t.add("colgado foto", 100, () -> t.hud(true));
         t.add("colgado foto", 100, () -> t.shot("3_colgado_ojos"));
+        t.add("sin barra", 50, () -> t.hud(false));
         foto(t, "3_colgado", 700, 16, 14, -2, -3);
-        t.add("de cerca", 100, () -> ver(MC.player.position().add(3.2, 1.6, 3.2), MC.player.position().add(0, 1.4, 0)));
+        long[] hasta = {0};
+        t.waitFor("de cerca", 3000, () -> {
+            if (hasta[0] == 0) {
+                hasta[0] = System.currentTimeMillis() + 400;
+            }
+            // un poco por delante: la cámara se pone y la foto sale unos ticks después
+            Vec3 v = MC.player.position().subtract(MC.player.xo, MC.player.yo, MC.player.zo).scale(2), p = MC.player.position().add(v);
+            ver(p.add(4.5, 2.4, 4.5), p.add(0, 2, 0));
+            return System.currentTimeMillis() > hasta[0];
+        });
         t.add("de cerca foto", 100, () -> t.shot("3_colgado_cerca"));
         t.add("a balancearse", 0, Escenario::ojos);
         t.waitFor("enredó la cadena balanceándose", 25000, Escenario::balancear);
@@ -195,7 +212,7 @@ public final class Escenario {
         t.add("tirón", 450, () -> {
             Guardian d = cliente();
             Vec3 p = d.cadena() == null ? d.position() : d.cadena().position();
-            ver(p.normalize().scale(8).add(0, p.y + 10, 0), p);
+            ver(new Vec3(p.x * 0.25, p.y + 7, p.z * 0.25), p);
         });
         t.add("tirón foto", 100, () -> t.shot("4_tiron"));
         t.waitFor("cae", 8000, () -> g().momento() >= Guardian.CAE);
@@ -205,7 +222,7 @@ public final class Escenario {
         foto(t, "6_derribado", 1800, 15, 13, 5, 2);
         t.add("torre", 600, () -> {
             var d = cliente().position();
-            ver(new Vec3(-d.x * 0.6, d.y + 22, -d.z * 0.6), new Vec3(d.x * 1.7, d.y + 12, d.z * 1.7));
+            ver(new Vec3(-d.x * 0.6, d.y + 24, -d.z * 0.6), new Vec3(d.x * 1.6, d.y + 3, d.z * 1.6));
         });
         t.add("torre foto", 100, () -> t.shot("6_torre"));
         t.add("resumen", 100, () -> t.log(g().resumen()));
@@ -230,12 +247,22 @@ public final class Escenario {
             t.add("sitio", 300, () -> sv(d -> frenteA(d, 10)));
             ataque(t, a, a.equals("mordida") ? 430 : a.equals("aliento") ? 1700 : 650, 17, 14, 8, 3);
         }
-        t.add("fase 2", 0, () -> sv(d -> d.setHealth(d.getMaxHealth() * 0.5F)));
+        t.add("fase 2", 0, () -> {
+            t.hud(true);
+            sv(d -> {
+                d.forzar("suelo");
+                d.setHealth(d.getMaxHealth() * 0.5F);
+            });
+        });
         t.waitFor("cambió a la fase 2", 15000, () -> g().fase() == 1);
         foto(t, "9_fase2", 900, 19, 10, 5, 5);
         t.waitFor("terminó de rugir", 8000, () -> !g().entrando());
+        t.add("sin barra", 100, () -> t.hud(false));
         ataque(t, "latigazo", 700, 18, 14, 8, 3);
-        t.add("fase 3", 0, () -> sv(d -> d.setHealth(d.getMaxHealth() * 0.2F)));
+        t.add("fase 3", 0, () -> sv(d -> {
+            d.forzar("suelo");
+            d.setHealth(d.getMaxHealth() * 0.2F);
+        }));
         t.waitFor("cambió a la fase 3", 15000, () -> g().fase() == 2);
         t.waitFor("terminó de rugir", 8000, () -> !g().entrando());
         ataque(t, "rugido", 1300, 18, 14, 9, 3);

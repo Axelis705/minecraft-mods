@@ -64,6 +64,8 @@ public class Guardian extends Jefe {
     public static final int VUELA = 0, BAJA = 1, FLOTA = 2, ARRASTRA = 3, TIRON = 4, CAE = 5, DERRIBADO = 6, LEVANTA = 7, SUELO = 8, DESPEGA = 9, ATERRIZA = 10;
     public static final String[] NOMBRES = {"vuela", "baja", "flota", "arrastra", "tiron", "cae", "derribado", "levanta", "suelo", "despega", "aterriza"};
     private static final EntityDataAccessor<Integer> MOMENTO = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.INT);
+    /** Tiene la cabeza abajo (muerde o echa su aliento). */
+    private static final EntityDataAccessor<Boolean> AGACHADO = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Integer> CADENA = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.INT);
 
     // ---- cuánto dura cada cosa en cada fase (ticks), y qué tan fuerte pega
@@ -92,6 +94,8 @@ public class Guardian extends Jefe {
     private final List<Integer> caidas = new ArrayList<>();
     private final List<Derrumbe> derrumbes = new ArrayList<>();
     private boolean enseno;
+    private int llegando;
+    private double largo = LARGO_VUELA;
 
     /** Una torre que se está cayendo. */
     private static final class Derrumbe {
@@ -323,6 +327,7 @@ public class Guardian extends Jefe {
                 if (presa == null) {
                     presa = presa();
                 }
+                llegando = 0;
                 playSonido("minecraft:entity.ender_dragon.growl", 4F, 0.9F);
             }
             case ARRASTRA -> {
@@ -373,6 +378,8 @@ public class Guardian extends Jefe {
                 Pelea.sigue(this, l);
             }
             pensar(l);
+            Ataque a = ataqueActual();
+            entityData.set(AGACHADO, a != null && (a.id.equals("mordida") || a.id.equals("aliento")));
         }
         if (!level().isClientSide()) {
             derrumbar((ServerLevel) level());
@@ -617,7 +624,11 @@ public class Guardian extends Jefe {
         double r = Math.hypot(p.x, p.z);
         Vec3 c = r > 34 ? new Vec3(p.x * 34 / r, p.y, p.z * 34 / r) : p;
         Vec3 meta = new Vec3(c.x, 0, c.z).subtract(mira.scale(6.5)).add(0, piso(getX(), getZ()).y + 8.2 + Math.sin(va * 0.33) * 0.5, 0);
-        aire(meta, va < 20 ? 0.8 : 0.16, 0.12);
+        double falta = position().distanceTo(meta);
+        if (falta > 5 && va > 1 && ++llegando < 160) {
+            va = 1;             // el tiempo para agarrarla cuenta desde que llega
+        }
+        aire(meta, falta > 5 ? 0.75 : 0.16, 0.12);
         girar(Combate.giro(position(), presa.position()), 3F);
         if (va == 12 && !enseno) {
             for (Player q : l.players()) {
@@ -650,7 +661,6 @@ public class Guardian extends Jefe {
         sinAgarrar = 0;
         enseno = true;
         playSonido("minecraft:block.chain.place", 3F, 0.6F);
-        Plat.msg(p, Component.translatable("end_update.dragon.balancea"), true);
         if (momento() == FLOTA) {
             empezar(ARRASTRA);
         }
@@ -667,6 +677,14 @@ public class Guardian extends Jefe {
         if (cadena == null || cadena.getPassengers().isEmpty()) {
             empezar(VUELA);
             return;
+        }
+        // (un poco después de agarrarse: Minecraft pone ahí su propio letrero de "agáchate para bajar")
+        if (va == 8 || va == 60) {
+            for (Entity e : cadena.getPassengers()) {
+                if (e instanceof Player p) {
+                    Plat.msg(p, Component.translatable("end_update.dragon.balancea"), true);
+                }
+            }
         }
         if (fase() > 0 && va % (fase() == 1 ? 90 : 65) == 40) {
             // se sacude: un empujón hacia el centro
@@ -730,7 +748,9 @@ public class Guardian extends Jefe {
             return;
         }
         int m = momento();
-        double largo = m == ARRASTRA ? Math.min(LARGO_ARRASTRA, 9 + va * 0.12) : m == FLOTA ? 14 : LARGO_VUELA;
+        // se alarga y se recoge poco a poco (al llevarse a alguien, primero lo levanta del piso)
+        double quiere = m == ARRASTRA ? va < 25 ? 9 : LARGO_ARRASTRA : m == FLOTA ? 14 : LARGO_VUELA;
+        largo += Mth.clamp(quiere - largo, -0.45, 0.15 + (m == FLOTA ? 0.2 : 0));
         Vec3 p = cadena.position(), v = p.subtract(cadena.antes == null ? p : cadena.antes).scale(0.985);
         v = v.add(0, -0.085, 0).add(empujon());
         Vec3 n = p.add(v);
@@ -744,6 +764,9 @@ public class Guardian extends Jefe {
             double piso = piso(n.x, n.z).y + 0.15;
             if (n.y < piso) {
                 n = new Vec3(n.x, piso, n.z);
+                if (tickCount % 10 == 0) {
+                    Combate.anillo(l, "end_rod", n.add(0, 0.2, 0), 1.7, 10);        // aquí es
+                }
                 if (tickCount % 6 == 0) {
                     l.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, n.x, n.y + 0.2, n.z, 3, 0.3, 0.1, 0.3, 0.05);
                     Combate.sonido(l, n, "minecraft:block.chain.step", 1.4F, 0.6F);
@@ -1000,8 +1023,7 @@ public class Guardian extends Jefe {
     private void acomodarPartes() {
         switch (momento()) {
             case SUELO, LEVANTA -> {
-                Ataque a = ataqueActual();
-                boolean baja = a != null && (a.id.equals("mordida") || a.id.equals("aliento"));
+                boolean baja = entityData.get(AGACHADO);
                 poner(cabeza, baja ? 9.5 : 7.4, 0, baja ? 1.6 : 7.6);
                 poner(cuello, baja ? 6.4 : 5.2, 0, baja ? 3.4 : 5.2);
                 poner(pecho, 0.8, 0, 1.2);
@@ -1195,6 +1217,7 @@ public class Guardian extends Jefe {
         super.defineSynchedData();
         entityData.define(MOMENTO, VUELA);
         entityData.define(CADENA, -1);
+        entityData.define(AGACHADO, false);
     }
 
     @Override
@@ -1254,7 +1277,7 @@ public class Guardian extends Jefe {
         // con el cuello busca al jugador más cercano
         Player p = level().getNearestPlayer(this, 60);
         float giro = 0, alza = 0;
-        if (p != null && (m == SUELO || m == FLOTA)) {
+        if (p != null && (m == SUELO && !entityData.get(AGACHADO) || m == FLOTA)) {
             Vec3 d = p.getEyePosition(pt).subtract(getX(), getY() + (m == FLOTA ? 9 : 8), getZ());
             giro = Mth.clamp(Mth.wrapDegrees(Combate.giro(Vec3.ZERO, d) - yBodyRot), -70, 70);
             alza = Mth.clamp((float) Math.toDegrees(Math.atan2(d.y, d.horizontalDistance())), -50, 30);
