@@ -48,12 +48,14 @@ public class EndUpdate {
         AxelisCore.estiloAxelis(MODID);
         //#if MC >= 26.1
         //$$ BusGroup bus = context.getModBusGroup();
+        //$$ net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent.getBus(bus).addListener(e -> e.enqueueWork(com.endupdate.objeto.Aletazo::red));
         //$$ EntityAttributeCreationEvent.BUS.addListener(e -> e.put(GUARDIAN.get(), Guardian.atributos().build()));
         //$$ net.minecraftforge.event.entity.EntityJoinLevelEvent.BUS.addListener(
         //$$         (java.util.function.Predicate<net.minecraftforge.event.entity.EntityJoinLevelEvent>) e -> Pelea.alEntrar(e.getEntity(), e.getLevel()));
         //$$ net.minecraftforge.event.RegisterCommandsEvent.BUS.addListener(Comandos::registrar);
         //#else
         IEventBus bus = context.getModEventBus();
+        bus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent e) -> e.enqueueWork(com.endupdate.objeto.Aletazo::red));
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(GUARDIAN.get(), Guardian.atributos().build()));
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.EntityJoinLevelEvent e) -> {
             if (Pelea.alEntrar(e.getEntity(), e.getLevel())) {
@@ -63,6 +65,7 @@ public class EndUpdate {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(Comandos::registrar);
         //#endif
         com.axeliscore.AxelisCore.onServerTick(com.endupdate.dragon.Pelea::tick);
+        com.axeliscore.AxelisCore.onServerTick(com.endupdate.objeto.Aletazo::tick);
         ENTIDADES.register(bus);
         com.endupdate.objeto.Objetos.registrar(bus);
         dragonNuevo();

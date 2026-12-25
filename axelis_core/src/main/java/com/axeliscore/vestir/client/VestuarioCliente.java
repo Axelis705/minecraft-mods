@@ -98,6 +98,63 @@ public final class VestuarioCliente {
         return PUESTAS.getOrDefault(id, List.of());
     }
 
+    private static final net.minecraft.world.entity.EquipmentSlot[] ESPACIOS = {net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
+            net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET};
+
+    /** Todo lo que se le ve a alguien: lo que le puso el servidor y lo que trae puesto que {@link com.axeliscore.vestir.SeViste se viste}. */
+    static List<Puesta> todo(UUID id, Entity e) {
+        List<Puesta> l = de(id);
+        if (!(e instanceof net.minecraft.world.entity.LivingEntity le)) {
+            return l;
+        }
+        List<Puesta> r = null;
+        for (net.minecraft.world.entity.EquipmentSlot s : ESPACIOS) {
+            net.minecraft.world.item.ItemStack st = le.getItemBySlot(s);
+            if (!st.isEmpty() && st.getItem() instanceof com.axeliscore.vestir.SeViste v) {
+                ResourceLocation p = v.prenda(st);
+                if (p != null) {
+                    if (r == null) {
+                        r = new ArrayList<>(l);
+                    }
+                    r.add(new Puesta(p, new CompoundTag()));
+                }
+            }
+        }
+        return r == null ? l : r;
+    }
+
+    // ------------------------------------------------------------------ las que se mueven solas
+
+    /** La animación de una prenda en una persona. */
+    private static final class Viva {
+        com.axeliscore.anim.Animator an;
+        Geo geo;
+        float reloj, usada;
+    }
+
+    private static final Map<String, Viva> VIVAS = new HashMap<>();
+
+    private static void mover(Prenda p, Prenda.Contexto c, ResourceLocation id, Geo geo, Pose pose) {
+        float t = com.axeliscore.ui.Ui.tiempo();
+        if (VIVAS.size() > 40) {
+            VIVAS.values().removeIf(v -> t - v.usada > 5);
+        }
+        Viva v = VIVAS.computeIfAbsent(c.uuid() + "|" + id, k -> new Viva());
+        if (v.geo != geo) {                     // la primera vez, o el modelo cambió en el estudio
+            v.geo = geo;
+            v.an = new com.axeliscore.anim.Animator(geo);
+            v.reloj = t;
+        }
+        p.movimiento.mover(c, v.an, com.axeliscore.anim.client.GeoAssets.clips(p.animaciones));
+        float dt = t - v.reloj;
+        if (dt > 0) {
+            v.an.tick(Math.min(dt, 0.1F));
+            v.reloj = t;
+        }
+        v.usada = t;
+        v.an.sample(pose);
+    }
+
     // ------------------------------------------------------------------ de dónde sale cada parte
 
     /** Matriz de una parte del modelo de jugador (como ModelPart.translateAndRotate), llevada al origen del modelo. */
@@ -114,7 +171,7 @@ public final class VestuarioCliente {
      */
     public static void dibujarJugador(UUID id, Entity e, boolean delgado, ModelPart[] partes, PoseStack ps, Draw d, int luz, int overlay,
             float alfa, boolean primeraPersona) {
-        List<Puesta> l = de(id);
+        List<Puesta> l = todo(id, e);
         if (l.isEmpty()) {
             return;
         }
@@ -142,7 +199,7 @@ public final class VestuarioCliente {
 
     /** Dibuja lo que lleva un personaje del Core hecho con el modelo de persona (huesos head, body, right_arm...). */
     public static void dibujarEnGeo(UUID id, Entity e, Geo geo, GeoRenderer.Frame f, PoseStack ps, Draw d, int luz, int overlay) {
-        List<Puesta> l = de(id);
+        List<Puesta> l = todo(id, e);
         if (l.isEmpty() || geo == null) {
             return;
         }
@@ -169,7 +226,7 @@ public final class VestuarioCliente {
             }
             Prenda.Contexto c = new Prenda.Contexto(id, e, pu.datos(), delgado, primeraPersona);
             try {
-                una(p, c, o, on, ps, d, luz, overlay, alfa);
+                una(p, c, pu.id(), o, on, ps, d, luz, overlay, alfa);
             } catch (RuntimeException ex) {
                 // una prenda mal hecha (modelo o textura) no debe tirar el juego
                 if (System.currentTimeMillis() - ultimoError > 10000) {
@@ -182,7 +239,7 @@ public final class VestuarioCliente {
 
     private static long ultimoError;
 
-    private static void una(Prenda p, Prenda.Contexto c, Matrix4f[] o, Matrix3f[] on, PoseStack ps, Draw d, int luz, int overlay, float alfa) {
+    private static void una(Prenda p, Prenda.Contexto c, ResourceLocation id, Matrix4f[] o, Matrix3f[] on, PoseStack ps, Draw d, int luz, int overlay, float alfa) {
         Geo geo = p.geoPara(c.delgado());
         if (geo == null || geo.bones.length == 0) {
             return;
@@ -196,6 +253,9 @@ public final class VestuarioCliente {
         pose.reset();
         if (!c.primeraPersona()) {
             TelaCliente.aplicar(geo, pose, c.entidad(), piernas);
+        }
+        if (p.movimiento != null) {
+            mover(p, c, id, geo, pose);
         }
         Matrix4f[] base = new Matrix4f[geo.roots.length];
         Matrix3f[] baseN = new Matrix3f[geo.roots.length];
@@ -230,6 +290,12 @@ public final class VestuarioCliente {
                 break;
             }
         }
+        Geo arde = p.geoBrillo == null ? null : com.axeliscore.anim.client.GeoAssets.geo(p.geoBrillo);
+        ResourceLocation luces = arde == null || alfa < 1F ? null : p.brillo.apply(c);
+        if (luces != null && arde.bones.length == geo.bones.length) {
+            GeoRenderer.draw(arde, pose, f, d.luz(EstudioArchivos.textura(luces)), GeoRenderer.Pass.ALL, 0xF000F0,
+                    net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
+        }
         if (p.decorador != null) {
             p.decorador.dibujar(c, new Lienzo(o, on, ps, d, luz, p.inflar));
         }
@@ -257,7 +323,7 @@ public final class VestuarioCliente {
     //$$ private static void brazo(net.minecraftforge.client.event.RenderArmEvent e) {
     //$$     Minecraft mc = Minecraft.getInstance();
     //$$     net.minecraft.client.player.LocalPlayer pl = mc.player;
-    //$$     if (pl == null || de(pl.getUUID()).isEmpty()) {
+    //$$     if (pl == null || todo(pl.getUUID(), pl).isEmpty()) {
     //$$         return;
     //$$     }
     //$$     if (!(mc.getEntityRenderDispatcher().getRenderer(pl) instanceof net.minecraft.client.renderer.entity.player.AvatarRenderer<?> ar)) {
@@ -280,7 +346,7 @@ public final class VestuarioCliente {
     /** La manga sobre la mano de primera persona (Minecraft avisa justo antes de dibujar el brazo, ya acomodado en la pantalla). */
     private static void brazo(net.minecraftforge.client.event.RenderArmEvent e) {
         net.minecraft.client.player.AbstractClientPlayer pl = e.getPlayer();
-        if (de(pl.getUUID()).isEmpty()) {
+        if (todo(pl.getUUID(), pl).isEmpty()) {
             return;
         }
         if (!(Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(pl) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer pr)) {

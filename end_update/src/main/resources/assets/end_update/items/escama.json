@@ -1,0 +1,13 @@
+{
+ "model": {
+  "type": "minecraft:special",
+  "base": "end_update:item/escama_base",
+  "model": {
+   "type": "axelis_core:geo",
+   "geo": "end_update:geo/escama.geo.json",
+   "textura": "end_update:textures/objeto/escama.png",
+   "geo_brillo": "end_update:geo/escama_brillo.geo.json",
+   "textura_brillo": "end_update:textures/objeto/escama_brillo.png"
+  }
+ }
+}

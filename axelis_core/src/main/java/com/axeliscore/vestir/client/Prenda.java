@@ -33,7 +33,10 @@ public final class Prenda {
         CABEZA, CUERPO, BRAZO_DER, BRAZO_IZQ, PIERNA_DER, PIERNA_IZQ
     }
 
-    /** Quién la lleva y con qué datos (los que puso el servidor). {@code entidad} puede ser null. */
+    /**
+     * Quién la lleva y con qué datos (los que puso el servidor; vacíos si viene de un objeto puesto, ver
+     * {@link com.axeliscore.vestir.SeViste}). {@code entidad} puede ser null.
+     */
     public record Contexto(UUID uuid, Entity entidad, CompoundTag datos, boolean delgado, boolean primeraPersona) {
         /** Un número sacado del uuid (para variantes fijas por persona: manchas, desgaste...). */
         public int semilla() {
@@ -46,7 +49,19 @@ public final class Prenda {
         void dibujar(Contexto c, Lienzo l);
     }
 
+    /**
+     * Mueve los huesos de una prenda con animaciones de Blockbench: se llama en cada cuadro, antes de dibujarla, con el {@link
+     * com.axeliscore.anim.Animator} de esa persona. Ahí se elige qué se reproduce ({@code an.play("base", clips.get("abierta"), 0.25F)}: si
+     * ya es esa, no la reinicia).
+     */
+    public interface Movimiento {
+        void mover(Contexto c, com.axeliscore.anim.Animator an, com.axeliscore.anim.Clip.Library clips);
+    }
+
     final ResourceLocation geo, geoDelgado;
+    ResourceLocation animaciones, geoBrillo;
+    Movimiento movimiento;
+    Function<Contexto, ResourceLocation> brillo;
     final ResourceLocation textura;
     ResourceLocation texturaDelgada;
     Function<Contexto, ResourceLocation> elegir;
@@ -114,6 +129,20 @@ public final class Prenda {
     /** Color que multiplica la textura según quién la lleva (ARGB; con alfa menor que 255 se ve transparente). */
     public Prenda tinte(Function<Contexto, Integer> f) {
         this.tinte = f;
+        return this;
+    }
+
+    /** Se mueve con animaciones propias (assets/mod/animations/nombre.animation.json), una por persona. */
+    public Prenda animada(ResourceLocation animaciones, Movimiento m) {
+        this.animaciones = animaciones;
+        this.movimiento = m;
+        return this;
+    }
+
+    /** Lo que le brilla encima a plena luz: otro geo con los mismos huesos (solo las piezas que brillan) y su textura según quién la lleva. */
+    public Prenda brillo(ResourceLocation geo, Function<Contexto, ResourceLocation> textura) {
+        this.geoBrillo = geo;
+        this.brillo = textura;
         return this;
     }
 

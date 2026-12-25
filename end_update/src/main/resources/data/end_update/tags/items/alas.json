@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "end_update:alas",
+  "end_update:alas_brasa",
+  "end_update:alas_escarcha",
+  "end_update:alas_tormenta"
+ ]
+}

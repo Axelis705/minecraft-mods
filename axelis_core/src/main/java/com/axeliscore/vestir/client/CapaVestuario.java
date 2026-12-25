@@ -55,7 +55,7 @@ public class CapaVestuario extends RenderLayer<AbstractClientPlayer, PlayerModel
     @Override
     public void render(PoseStack ps, MultiBufferSource buf, int light, AbstractClientPlayer e, float limb, float limbAmount, float pt, float age,
             float yaw, float pitch) {
-        if (VestuarioCliente.de(e.getUUID()).isEmpty() || e.isSpectator()) {
+        if (e.isSpectator() || VestuarioCliente.todo(e.getUUID(), e).isEmpty()) {
             return;
         }
         float alfa = 1F;

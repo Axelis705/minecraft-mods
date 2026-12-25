@@ -48,6 +48,7 @@ public final class ModClient {
         CamaraEntrada.init();
         BarraDragon.init();
         AvisosPelea.init();
+        AlasCliente.init();
         //#if MC >= 26.1
         //$$ net.minecraftforge.client.event.ViewportEvent.RenderFog.BUS.addListener(
         //$$         (java.util.function.Predicate<net.minecraftforge.client.event.ViewportEvent.RenderFog>) Pantalla::niebla);

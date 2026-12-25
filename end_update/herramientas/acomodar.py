@@ -8,26 +8,37 @@ axelis_core/herramientas/visor/VisorObjeto.java.
 """
 import json
 import os
+import sys
 
 import numpy as np
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+from escultor import giro  # noqa: E402
+
 R = os.path.join(AQUI, "..", "src", "main", "resources", "assets", "end_update")
 
 
 def puntos(geo):
-    """Las esquinas del modelo, en el espacio del objeto alrededor de su centro (en dieciseisavos)."""
+    """Las esquinas del modelo (con sus huesos en reposo), en el espacio del objeto alrededor de su centro (en dieciseisavos)."""
     g = json.load(open(os.path.join(R, "geo", geo + ".geo.json")))["minecraft:geometry"][0]
-    s = []
+    huesos, s = {b["name"]: b for b in g["bones"]}, []
+
+    def girar(p, piv, rot):
+        return np.array(piv, float) + giro(rot) @ (p - np.array(piv, float))
+
     for b in g["bones"]:
         for c in b.get("cubes", []):
             o, t = np.array(c["origin"], float), np.array(c["size"], float)
-            piv, rot = np.array(c.get("pivot", [0, 0, 0]), float), np.radians(c.get("rotation", [0, 0, 0]))
-            x, y, z = rot * (-1, -1, 1)
-            m = rz(z) @ ry(y) @ rx(x)
             for k in range(8):
                 p = o + t * ((k & 1), (k >> 1) & 1, (k >> 2) & 1)
-                p = piv + m @ (p - piv)
+                if "rotation" in c:
+                    p = girar(p, c["pivot"], c["rotation"])
+                h = b
+                while h:
+                    if "rotation" in h:
+                        p = girar(p, h["pivot"], h["rotation"])
+                    h = huesos.get(h.get("parent"))
                 s.append((-p[0], p[1] - 8, p[2]))
     return np.array(s)
 
@@ -92,7 +103,7 @@ def guardar(nombre, display):
     """El de 1.20.1 y 1.21.1 (_3d: lo dibuja el Core) y el de 26.x (_base: lo pide assets/end_update/items)."""
     for fin in ("_3d", "_base"):
         f = os.path.join(R, "models", "item", nombre + fin + ".json")
-        d = json.load(open(f))
+        d = {"gui_light": "front", "textures": {"particle": "minecraft:block/obsidian"}} if fin == "_base" else {"parent": "builtin/entity", "gui_light": "front"}
         d["display"] = display
         json.dump(d, open(f, "w"), indent=1)
 
@@ -114,5 +125,22 @@ def colmillo():
     })
 
 
+def sencillo(nombre, geo, m, lado, mano, suelo, frente=0.0, primera_=0.95, alto=2.6):
+    """Lo que no es un arma: en la mano se sostiene chico, de frente."""
+    p = puntos(geo)
+    c = (p.min(0) + p.max(0)) / 2
+    medio = (-c[0], c[1] + 8, c[2])
+    g = np.radians
+    tercera = pose(rx(g(20)) @ ry(np.pi + frente), mano, medio, (0, 3.0, 1.2))
+    primera = pose(ry(g(-28)) @ rx(g(6)) @ ry(frente), mano * primera_, medio, (1.0, alto, -1.0))
+    tierra = pose(np.eye(3), suelo, medio, (0, 4.0, 0))
+    guardar(nombre, {"thirdperson_righthand": tercera, "thirdperson_lefthand": espejo(tercera), "firstperson_righthand": primera, "firstperson_lefthand": espejo(primera),
+                     "ground": tierra, "gui": plano(p, m, lado), "fixed": plano(p, ry(np.pi) @ m, lado)})
+
+
 if __name__ == "__main__":
     colmillo()
+    g = np.radians
+    sencillo("escama", "escama", rx(g(12)) @ rz(g(-16)) @ ry(g(180 + 22)), 14.6, 0.42, 0.5, np.pi)
+    # las alas se ven por atrás, que es su lado bonito
+    sencillo("alas", "alas_objeto", rx(g(8)) @ ry(g(-14)), 16.4, 0.42, 0.42, 0.0, 0.62, 1.6)

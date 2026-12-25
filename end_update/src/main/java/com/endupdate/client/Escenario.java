@@ -42,6 +42,7 @@ public final class Escenario {
         ClientTest.scenario("end_update_ultra", Escenario::ultra);
         ClientTest.scenario("end_update_variantes", Escenario::variantes);
         ClientTest.scenario("end_update_objetos", Escenario::objetos);
+        ClientTest.scenario("end_update_alas", Escenario::alas);
     }
 
     // ------------------------------------------------------------------ ayudas
@@ -700,6 +701,105 @@ public final class Escenario {
             t.check(n >= 3, "están las recetas de la herrería");
         }));
         t.add("fin", 300, Escenario::ojos);
+    }
+
+    /** Las Alas del Guardián: puestas, volando, el aletazo, en picada y las cuatro versiones. */
+    private static void alas(ClientTest.Script t) {
+        t.add("preparar", 6000, () -> {
+            t.hud(false);
+            t.cmd("difficulty peaceful");
+            t.cmd("gamerule doDaylightCycle false");
+            t.cmd("gamerule advance_time false");
+            t.cmd("gamerule doWeatherCycle false");
+            t.cmd("gamerule advance_weather false");
+            t.cmd("time set 1500");
+            t.cmd("weather clear");
+            t.cmd("gamemode survival @a");
+            t.cmd("tp @a 0.5 ~ 0.5 0 0");
+        });
+        String[] v = {"", "_brasa", "_escarcha", "_tormenta"};
+        for (String q : v) {
+            String n = q.isEmpty() ? "normal" : q.substring(1);
+            t.add("poner " + n, 900, () -> t.cmd("item replace entity @a armor.chest with end_update:alas" + q));
+            t.add("espalda", 500, () -> {
+                MC.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+                MC.player.setYRot(20);
+                MC.player.setXRot(8);
+            });
+            t.add("espalda foto", 700, () -> t.shot("a_" + n + "_espalda"));
+            if (q.isEmpty()) {
+                t.add("frente", 200, () -> MC.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT));
+                t.add("frente foto", 700, () -> t.shot("a_" + n + "_frente"));
+                t.add("caminar", 100, () -> {
+                    MC.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);
+                    MC.options.keyUp.setDown(true);
+                    MC.options.keySprint.setDown(true);
+                });
+                t.add("caminar foto", 1200, () -> t.shot("a_" + n + "_corre"));
+                t.add("parar", 100, () -> {
+                    MC.options.keyUp.setDown(false);
+                    MC.options.keySprint.setDown(false);
+                });
+            }
+            t.add("arriba", 100, () -> t.cmd("tp @a ~ ~70 ~ 20 6"));
+            t.add("abre", 700, () -> MC.getSingleplayerServer().execute(() -> yo().startFallFlying()));
+            t.waitFor("vuela", 5000, () -> MC.player.isFallFlying());
+            t.add("planeo foto", 900, () -> t.shot("a_" + n + "_planeo"));
+            float[] antes = {0, 0};
+            t.add("salta", 0, () -> {
+                antes[0] = AlasCliente.quedan();
+                antes[1] = (float) MC.player.getDeltaMovement().y;
+                MC.options.keyJump.setDown(true);
+            });
+            t.waitFor("aleteó", 4000, () -> AlasCliente.quedan() < antes[0] - 0.5F);
+            t.add("aleteo foto 1", 60, () -> t.shot("a_" + n + "_aleteo1"));
+            t.add("aleteo foto 2", 140, () -> t.shot("a_" + n + "_aleteo2"));
+            t.add("subió", 60, () -> {
+                MC.options.keyJump.setDown(false);
+                t.log(n + ": quedan " + antes[0] + " -> " + AlasCliente.quedan() + ", vy " + antes[1] + " -> " + MC.player.getDeltaMovement().y + ", va a " + MC.player.getDeltaMovement().length());
+                t.check(MC.player.getDeltaMovement().y > antes[1] + 0.1, "el aletazo lo empuja hacia arriba");
+            });
+            if (q.isEmpty()) {
+                t.add("picada", 100, () -> MC.player.setXRot(62));
+                t.add("picada foto", 900, () -> t.shot("a_" + n + "_picada"));
+                t.add("frena", 50, () -> MC.player.setXRot(-32));
+                t.add("frena foto", 700, () -> t.shot("a_" + n + "_freno"));
+                t.add("primera", 100, () -> {
+                    t.hud(true);
+                    MC.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+                    MC.player.setXRot(4);
+                    MC.options.keyJump.setDown(true);
+                });
+                t.add("primera foto", 350, () -> t.shot("a_" + n + "_medidor"));
+                t.add("soltar", 50, () -> {
+                    MC.options.keyJump.setDown(false);
+                    t.hud(false);
+                });
+            }
+            t.add("bajar", 300, () -> {
+                t.cmd("tp @a 0.5 200 0.5");
+                t.cmd("effect give @a minecraft:slow_falling 3 1 true");
+                t.cmd("execute at @a run tp @a 0.5 -60 0.5");
+                t.cmd("spreadplayers 0 0 0 1 false @a");
+            });
+            t.add("calma", 900, () -> t.log("en el suelo " + MC.player.onGround()));
+        }
+        t.add("dar", 300, () -> {
+            for (String q : v) {
+                t.cmd("give @a end_update:alas" + q);
+            }
+            t.cmd("give @a end_update:escama 5");
+            t.hud(true);
+        });
+        t.add("inventario", 800, () -> com.axeliscore.plat.client.Screens.open(new net.minecraft.client.gui.screens.inventory.InventoryScreen(MC.player)));
+        t.add("inventario foto", 800, () -> t.shot("a_inventario"));
+        t.add("cerrar", 100, com.axeliscore.plat.client.Screens::close);
+        t.add("escama en la mano", 200, () -> {
+            t.cmd("clear @a");
+            t.cmd("give @a end_update:escama 5");
+        });
+        t.add("escama foto", 900, () -> t.shot("a_escama"));
+        t.add("fin", 200, Escenario::ojos);
     }
 
     private static boolean enfriando(net.minecraft.world.item.Item it) {

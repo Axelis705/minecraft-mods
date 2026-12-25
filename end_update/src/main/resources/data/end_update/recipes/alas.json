@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": {
+  "item": "end_update:escama"
+ },
+ "base": {
+  "item": "minecraft:elytra"
+ },
+ "addition": {
+  "item": "minecraft:netherite_ingot"
+ },
+ "result": {
+  "item": "end_update:alas"
+ }
+}

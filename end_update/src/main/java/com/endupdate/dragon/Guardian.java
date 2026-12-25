@@ -406,16 +406,17 @@ public class Guardian extends Jefe {
                 continue;
             }
             if (p.addTag("end_update.colmillo")) {
-                dar(p, com.endupdate.objeto.Objetos.COLMILLO.get(Variante.NORMAL).get());
+                dar(p, com.endupdate.objeto.Objetos.COLMILLO.get(Variante.NORMAL).get(), 1);
             }
+            dar(p, com.endupdate.objeto.Objetos.ESCAMA.get(), 3 + random.nextInt(3));
             if (variante() != Variante.NORMAL) {
-                dar(p, com.endupdate.objeto.Objetos.CORAZON.get(variante()).get());
+                dar(p, com.endupdate.objeto.Objetos.CORAZON.get(variante()).get(), 1);
             }
         }
     }
 
-    private void dar(ServerPlayer p, net.minecraft.world.item.Item i) {
-        net.minecraft.world.item.ItemStack st = new net.minecraft.world.item.ItemStack(i);
+    private void dar(ServerPlayer p, net.minecraft.world.item.Item i, int cuantos) {
+        net.minecraft.world.item.ItemStack st = new net.minecraft.world.item.ItemStack(i, cuantos);
         Fx.toastAxelis(p, st.copy(), Component.translatable("end_update.premio"), st.getHoverName(), variante().claro);
         if (!p.getInventory().add(st)) {
             p.level().addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(p.level(), p.getX(), p.getY() + 0.5, p.getZ(), st));

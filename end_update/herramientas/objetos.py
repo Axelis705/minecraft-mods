@@ -102,6 +102,23 @@ def corazon(variante):
     return e
 
 
+def escama(variante=None):
+    """Una escama de su lomo: en punta, con quilla y una grieta por donde todavía le brilla la luz."""
+    d, e = taller("escama", variante)
+    h = "arma"
+    e.bone("root", [0, 0, 0])
+    e.bone(h, [0, 8, 0], "root")
+    # se arma por renglones, de la raíz ancha a la punta; cada renglón dobla hacia atrás a los lados
+    for k, (y, w, alto) in enumerate(((12.6, 5.4, 4.6), (8.8, 5.8, 4.8), (5.2, 4.6, 4.4), (2.4, 2.8, 3.6))):
+        for s in (-1, 1):
+            e.cen(h, [s * w / 2, y, -0.25 * k], [w, alto, 1.4], placa(1, -1, ("north", "south"), tono=0.40 + 0.03 * k, rayas=1 if k < 2 else 0, sem=3 * k + s), [6, s * 20, -s * (3 + 5 * k)], piv=[0, y, -0.25 * k])
+    e.tramo(h, [0, 14.4, -0.8], [0, 1.4, -1.9], 1.4, 1.4, cuerno("hueso", 0.10, 0.80, 0.4, 4, 0.8)(0, 1), 45, mas=0)
+    for s, y, l, g in ((-1, 11.2, 4.4, 14), (1, 8.6, 5.0, -12), (-1, 6.0, 3.0, 18)):
+        e.cen(h, [s * 2.3, y, -1.35], [0.8, l, 0.5], liso("cristal", 0.74, 0.95), [6, s * 20, s * 6 + g], caras=("north",), piv=[0, y, -0.6])
+    e.cen(h, [0, 14.8, 0.2], [3.2, 2.6, 2.6], bronce(5), [0, 45, 0])
+    return e
+
+
 if __name__ == "__main__":
     sal = sys.argv[1] if len(sys.argv) > 1 else "/tmp/dv2"
     os.makedirs(os.path.join(sal, "animations"), exist_ok=True)
@@ -112,3 +129,5 @@ if __name__ == "__main__":
                 continue
             g = os.path.join(sal, "geo", n + ".geo.json")
             print(n + f, hacer(v).build(g, os.path.join(sal, "textures", n + f + ".png"), os.path.join(sal, "textures", n + f + "_brillo.png"), lejos=6))
+
+    print("escama", escama().build(os.path.join(sal, "geo", "escama.geo.json"), os.path.join(sal, "textures", "escama.png"), os.path.join(sal, "textures", "escama_brillo.png"), lejos=6))

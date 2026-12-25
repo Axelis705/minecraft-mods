@@ -1,0 +1,13 @@
+{
+ "model": {
+  "type": "minecraft:special",
+  "base": "end_update:item/alas_base",
+  "model": {
+   "type": "axelis_core:geo",
+   "geo": "end_update:geo/alas_objeto.geo.json",
+   "textura": "end_update:textures/objeto/alas_tormenta.png",
+   "geo_brillo": "end_update:geo/alas_objeto_brillo.geo.json",
+   "textura_brillo": "end_update:textures/objeto/alas_tormenta_brillo.png"
+  }
+ }
+}
