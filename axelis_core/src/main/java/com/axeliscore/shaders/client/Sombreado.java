@@ -255,12 +255,11 @@ public final class Sombreado {
         vistaInversa.set(vista).invert();
         Vec3 cam = e.getCamera().getPosition();
         luzDeAhora(w, cam, parcial);
+        ShadersCore.sonda(pedazos);
         ShadersCore.reloj(null);
         conMapa = false;
         if (!TERRENO_AJENO && fuerzaSol > 0.01F && ShadersCore.calidad() > ShadersCore.PATATA) {
-            vuelta++;
-            int cada = ShadersCore.calidad() == ShadersCore.ULTRA ? 1 : 3;
-            if (mapa == null || vuelta % cada == 0 || !mapaDesde.equals(Tono.ancla(cam))) {
+            if (mapa == null || ShadersCore.tocaMapa() || !mapaDesde.equals(Tono.ancla(cam))) {
                 dibujarMapa(mc.levelRenderer, cam, parcial);
             }
             conMapa = mapa != null;
@@ -498,7 +497,7 @@ public final class Sombreado {
             return;
         }
         int calidad = ShadersCore.calidad(), lado = calidad == ShadersCore.ULTRA ? 4096 : 2048;
-        float radio = calidad == ShadersCore.ULTRA ? 128 : 88;
+        float radio = calidad == ShadersCore.ULTRA ? 112 : 88;
         mapaRadio = radio;
         if (mapa == null) {
             mapa = new TextureTarget(lado, lado, true, Minecraft.ON_OSX);
@@ -551,6 +550,9 @@ public final class Sombreado {
             mapaMat.transform(p.set(x + 8, y + 8, z + 8, 1));
             float borde = 1 + 14F / radio;
             if (Math.abs(p.x) > borde || Math.abs(p.y) > borde || p.z < -1.1F || p.z > 1.1F) {
+                continue;
+            }
+            if (Enterrado.esta(Minecraft.getInstance().level, o.getX() >> 4, o.getY() >> 4, o.getZ() >> 4)) {
                 continue;
             }
             boolean puesto = false;

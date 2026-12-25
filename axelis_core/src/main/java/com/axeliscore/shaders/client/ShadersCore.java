@@ -44,6 +44,46 @@ public final class ShadersCore {
         return hay() && prendidos;
     }
 
+    private static long mapaFue;
+
+    /** ¿Ya toca dibujar otra vez el mapa de sombras? En ultra unas 45 veces por segundo y en media 30: con más no se nota y sí pesa. */
+    static boolean tocaMapa() {
+        long n = System.nanoTime();
+        if (n - mapaFue < (calidad() == ULTRA ? 22_000_000L : 33_000_000L)) {
+            return false;
+        }
+        mapaFue = n;
+        return true;
+    }
+
+    private static int cuadrosVistos, sondas;
+    private static long sondaDesde;
+
+    /**
+     * Cada cuadro. A ratos mide unos pocos cuadros por partes y lo deja en el registro del juego (latest.log): así, si a alguien le va lento,
+     * se sabe qué parte es sin pedirle nada más.
+     */
+    static void sonda(int pedazos) {
+        if (medir && sondaDesde == 0) {
+            return;                 // la prueba está midiendo por su cuenta
+        }
+        cuadrosVistos++;
+        if (sondaDesde == 0 && sondas < 6 && cuadrosVistos > 400) {
+            sondaDesde = System.nanoTime();
+            cuadrosVistos = 0;
+            medir = true;
+            TIEMPOS.clear();
+        } else if (sondaDesde != 0 && cuadrosVistos >= 12) {
+            var mc = net.minecraft.client.Minecraft.getInstance();
+            medir = false;
+            sondas++;
+            AxelisCore.LOGGER.info("AXCORE_SHADERS_TIEMPOS calidad={} {}x{} distancia={} fps={} pedazos_en_mapa={} ms: {}", calidad(), mc.getWindow().getWidth(),
+                    mc.getWindow().getHeight(), mc.options.renderDistance().get(), mc.getFps(), pedazos, tiempos());
+            sondaDesde = 0;
+            cuadrosVistos = sondas * -1200;
+        }
+    }
+
     // ---- (pruebas) cuánto tarda cada parte
     /** (Pruebas) Con esto prendido se espera a que la tarjeta de video acabe cada parte, para medirla sola. */
     public static boolean medir;
@@ -110,6 +150,8 @@ public final class ShadersCore {
 
     public static void calidad(int c) {
         calidad = Math.max(0, Math.min(2, c));
+        sondas = 0;
+        cuadrosVistos = 0;
         Config.of(AxelisCore.MODID).set("shaders_calidad", calidad);
         //#if MC < 1.21.2
         Sombreado.apagar();

@@ -63,6 +63,10 @@ float solVisible(vec3 rel, vec3 n, float cielo) {
             return abierto;
         }
         tapaA = (q.z - tapa / n) * 320.0;
+        // más ancho que esto no se difumina: si aquí todo tapa, es sombra completa y no hay que seguir buscando
+        if (n > 7.5) {
+            return smoothstep(0.8, 0.98, d) * abierto;
+        }
         float ancho = clamp(tapaA * 0.055, 0.03, 0.9) * bloque;
         ancho = max(ancho, Pixel * 0.9);
         for (int i = 0; i < 16; i++) {

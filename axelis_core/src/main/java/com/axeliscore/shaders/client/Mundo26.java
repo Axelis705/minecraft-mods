@@ -78,7 +78,6 @@ package com.axeliscore.shaders.client;
 //$$     private static final float[] colorSol = new float[3], colorCielo = new float[3], brilloSol = new float[3];
 //$$     private static float fuerzaSol, deDia, alSol;
 //$$     private static boolean conMapa, enFluido;
-//$$     private static int vuelta;
 //$$     private static final long INICIO = System.nanoTime();
 //$$
 //$$     private static TextureTarget mapa, copia;
@@ -343,12 +342,11 @@ package com.axeliscore.shaders.client;
 //$$                 }
 //$$             }
 //$$             boolean dibujar = false;
+//$$             ShadersCore.sonda(pedazos);
 //$$             ShadersCore.reloj(null);
 //$$             conMapa = false;
 //$$             if (fuerzaSol > 0.01F && ShadersCore.calidad() > ShadersCore.PATATA) {
-//$$                 vuelta++;
-//$$                 int cada = ShadersCore.calidad() == ShadersCore.ULTRA ? 1 : 2;
-//$$                 dibujar = mapa == null || vuelta % cada == 0 || !mapaDesde.equals(Tono.ancla(cam.pos));
+//$$                 dibujar = mapa == null || ShadersCore.tocaMapa() || !mapaDesde.equals(Tono.ancla(cam.pos));
 //$$                 if (dibujar) {
 //$$                     prepararMapa(cam.pos);
 //$$                 }
@@ -529,7 +527,7 @@ package com.axeliscore.shaders.client;
 //$$     private static void prepararMapa(Vec3 cam) {
 //$$         boolean ultra = ShadersCore.calidad() == ShadersCore.ULTRA;
 //$$         int lado = Math.min(ultra ? 4096 : 2048, RenderSystem.getDevice().getDeviceInfo().limits().maxTextureSize());
-//$$         mapaRadio = ultra ? 128 : 88;
+//$$         mapaRadio = ultra ? 112 : 88;
 //$$         if (mapa == null || mapa.width != lado) {
 //$$             if (mapa != null) {
 //$$                 mapa.destroyBuffers();
@@ -559,6 +557,9 @@ package com.axeliscore.shaders.client;
 //$$                 for (int sz = bz - radio; sz <= bz + radio; sz++) {
 //$$                     mapaMat.transform(q.set((float) (sx * 16 + 8 - mapaDesde.x), (float) (sy * 16 + 8 - mapaDesde.y), (float) (sz * 16 + 8 - mapaDesde.z), 1));
 //$$                     if (Math.abs(q.x) > borde || Math.abs(q.y) > borde || q.z < -0.05F || q.z > 1.05F) {
+//$$                         continue;
+//$$                     }
+//$$                     if (Enterrado.esta(mc.level, sx, sy, sz)) {
 //$$                         continue;
 //$$                     }
 //$$                     var s = area.getRenderSectionAt(m.set(sx * 16, sy * 16, sz * 16));
