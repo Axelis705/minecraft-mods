@@ -170,6 +170,11 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
         return super.isImmobile() || dormido();
     }
 
+    /** Hasta cuántos bloques se ve su barra (la del estilo Axelis). Los jefes que vuelan lejos pueden pedir más. */
+    public double alcanceBarra() {
+        return 80;
+    }
+
     /** Las fases en orden (la primera con {@code desde = 1}). Mejor una lista {@code static final}: se pide seguido. */
     protected abstract List<Fase> fases();
 

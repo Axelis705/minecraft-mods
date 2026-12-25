@@ -66,8 +66,9 @@ public final class BarraJefe {
         float dt = Math.max(0F, Math.min(0.1F, (now - antes) / 1000F));
         antes = now;
         List<Jefe> jefes = new ArrayList<>();
-        for (Jefe j : mc.level.getEntitiesOfClass(Jefe.class, mc.player.getBoundingBox().inflate(80))) {
-            if (j.esJefe() && j.barraAxelis() && !j.dormido()) {
+        for (Jefe j : mc.level.getEntitiesOfClass(Jefe.class, mc.player.getBoundingBox().inflate(200))) {
+            double v = j.alcanceBarra();
+            if (j.esJefe() && j.barraAxelis() && !j.dormido() && j.getBoundingBox().intersects(mc.player.getBoundingBox().inflate(v))) {
                 jefes.add(j);
             }
         }

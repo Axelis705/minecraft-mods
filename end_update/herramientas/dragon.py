@@ -18,6 +18,7 @@ import sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.join(AQUI, "..", "..")
 sys.path.insert(0, os.path.join(RAIZ, "spiritlings", "herramientas"))
+sys.path.insert(0, AQUI)
 import modelado  # noqa: E402
 from modelado import Escultor, fijo, luz, mix  # noqa: E402
 
@@ -450,7 +451,6 @@ if __name__ == "__main__":
     j = json.load(open(ruta))
     j["minecraft:geometry"][0]["axelis_luz"] = [{"bone": k, "fuerza": v} for k, v in LUZ.items()]
     json.dump(j, open(ruta, "w"))
-    os.makedirs(os.path.join(sal, "animations"), exist_ok=True)
-    with open(os.path.join(sal, "animations", "dragon_end.animation.json"), "w") as f:
-        json.dump({"format_version": "1.8.0", "animations": {"quieto": {"loop": True, "animation_length": 1, "bones": {}}}}, f)
+    import dragon_anim
+    print("animaciones:", dragon_anim.guardar(os.path.join(sal, "animations", "dragon_end.animation.json")))
     print("dragón:", len(d.e.items), "piezas,", len(d.e.bones), "huesos, textura", t)

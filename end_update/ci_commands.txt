@@ -1,0 +1,8 @@
+forceload add 0 0
+execute in minecraft:the_end run forceload add -80 -80 80 80
+#pausa 8
+end_update dragon
+#expect END_DRAGON momento=vuela
+end_update estado suelo
+end_update dragon
+#expect END_DRAGON momento=suelo

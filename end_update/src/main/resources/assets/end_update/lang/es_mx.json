@@ -1,0 +1,11 @@
+{
+ "entity.end_update.guardian": "Dragón del End",
+ "entity.end_update.cadena": "Cadena del dragón",
+ "end_update.dragon.fase1": "Alas de obsidiana",
+ "end_update.dragon.fase2": "Cadena suelta",
+ "end_update.dragon.fase3": "Último vuelo",
+ "end_update.dragon.agarra": "¡Trae la cadena colgando! Salta hacia ella o hazle clic derecho",
+ "end_update.dragon.balancea": "Camina para balancearte y choca la cadena con una torre · Agáchate para soltarte",
+ "end_update.dragon.enredada": "¡La cadena se enredó!",
+ "end_update.dragon.derribado": "¡Cayó! Pégale ahora que no puede defenderse"
+}
