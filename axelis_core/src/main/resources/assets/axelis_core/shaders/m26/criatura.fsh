@@ -8,7 +8,12 @@
 #endif
 #include <axelis_core:ax26_luz.glsl>
 
+uniform sampler2D Ruido;
+uniform sampler2D Escena;
+uniform sampler2D Fondo;
 uniform sampler2D Sampler0;
+#include <axelis_core:ax_cielo.glsl>
+#include <axelis_core:ax_ultra.glsl>
 #ifdef GLINT
 uniform sampler2D GlintSampler;
 #endif
@@ -43,14 +48,23 @@ void main() {
 #else
     float cielo = 1.0;
 #endif
+    float niebla = total_fog_value(distEsfera, distCilindro, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd) * FogColor.a;
     float sol;
-    c.rgb = c.rgb * cielo * iluminar(rel, n, luz, 0.25, sol);
+    if (Modo > 1.5) {
+        c.rgb = criaturaUltra(c.rgb, n, luz, rel, 0.0, FogColor.rgb);
+    } else {
+        c.rgb = c.rgb * cielo * iluminar(rel, n, luz, 0.25, sol);
+    }
 #ifdef GLINT
     c.a = max(c.a, GlintAlpha);
     vec4 brillo = GlintAlpha * texture(GlintSampler, uvBrillo);
     c.rgb += brillo.rgb * brillo.rgb;
 #endif
     c.rgb = hombro(c.rgb);
-    float niebla = total_fog_value(distEsfera, distCilindro, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd) * FogColor.a;
-    fragColor = vec4(mix(c.rgb, FogColor.rgb, niebla), c.a);
+    vec3 lejos = FogColor.rgb;
+    if (Modo > 1.5 && niebla > 0.004) {
+        vec3 mira = normalize(rel);
+        lejos = Dim > 1.5 && Dim < 2.5 ? mix(lejos, cieloEnd(mira, false), AireFuerza) : aireDe(mira, lejos);
+    }
+    fragColor = vec4(mix(c.rgb, lejos, niebla), c.a);
 }

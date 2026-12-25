@@ -59,6 +59,8 @@ public final class Sombreado {
             {"ax_cosa_recorte", "rendertype_entity_smooth_cutout"}, {"ax_cosa_recorte", "rendertype_entity_translucent"},
             {"ax_cosa_recorte", "rendertype_entity_translucent_cull"}, {"ax_cosa_recorte", "rendertype_item_entity_translucent_cull"},
             {"ax_cosa_armadura", "rendertype_armor_cutout_no_cull"}};
+    /** (Ultra) Los pasos de pantalla propios. */
+    private static final String[] PASES = {"ax_u_nubes", "ax_u_cielo", "ax_u_aire", "ax_u_escena", "ax_u_final"};
     private static final Map<String, ShaderInstance> NUESTROS = new HashMap<>();
     /** De Minecraft: cada shader y la puerta para cambiarlo. */
     private static final Map<String, Pair<ShaderInstance, Consumer<ShaderInstance>>> SUYOS = new HashMap<>();
@@ -123,6 +125,10 @@ public final class Sombreado {
                     hechos.add(new ShaderInstance(e.getResourceProvider(), Ids.core(c[0]),
                             c[0].startsWith("ax_cosa") ? DefaultVertexFormat.NEW_ENTITY : DefaultVertexFormat.BLOCK));
                 }
+            }
+            for (String n : PASES) {
+                nombres.add(n);
+                hechos.add(new ShaderInstance(e.getResourceProvider(), Ids.core(n), DefaultVertexFormat.POSITION));
             }
             nombres.add("ax_sombra");
             hechos.add(new ShaderInstance(e.getResourceProvider(), Ids.core("ax_sombra"), DefaultVertexFormat.BLOCK));
@@ -218,11 +224,13 @@ public final class Sombreado {
                 quitar();
             } else if (s == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
                 quitar();
+                nubesDeMinecraft(true);
                 Minecraft.getInstance().getEntityRenderDispatcher().setRenderShadow(true);
                 escena();
             }
         } catch (Throwable ex) {
             quitar();
+            nubesDeMinecraft(true);
             esteCuadro = false;
             Minecraft.getInstance().getEntityRenderDispatcher().setRenderShadow(true);
             Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
@@ -248,14 +256,14 @@ public final class Sombreado {
         conMapa = false;
         if (!TERRENO_AJENO && fuerzaSol > 0.01F && ShadersCore.calidad() > ShadersCore.PATATA) {
             vuelta++;
-            int cada = ShadersCore.calidad() == ShadersCore.ULTRA ? 2 : 3;
+            int cada = ShadersCore.calidad() == ShadersCore.ULTRA ? 1 : 3;
             if (mapa == null || vuelta % cada == 0 || mapaDesde.distanceToSqr(cam) > 4) {
                 dibujarMapa(mc.levelRenderer, cam, parcial);
             }
             conMapa = mapa != null;
         }
+        ponerValores(w, cam, parcial);
         if (!TERRENO_AJENO) {
-            ponerValores(w, cam, parcial);
             poner();
         }
         // con sombras de verdad sobra la manchita redonda que Minecraft pone debajo de las criaturas
@@ -266,6 +274,9 @@ public final class Sombreado {
         RenderSystem.clearColor(0, 0, 0, 1);
         RenderSystem.clear(16384, Minecraft.ON_OSX);
         RenderSystem.colorMask(true, true, true, true);
+        if (ShadersCore.calidad() == ShadersCore.ULTRA) {
+            cieloUltra(mc, w);
+        }
     }
 
     /** De qué color y qué tan fuerte es la luz del sol (o de la luna) a esta hora, con este clima. */
@@ -273,6 +284,8 @@ public final class Sombreado {
         boolean conSol = w.dimensionType().hasSkyLight() && !w.dimensionType().hasCeiling() && !w.dimensionType().hasFixedTime();
         float a = w.getTimeOfDay(parcial) * (float) (Math.PI * 2);
         sol.set(-(float) Math.sin(a), (float) Math.cos(a), 0);
+        solReal.set(sol);
+        lugarDeAhora(w, cam, parcial);
         boolean dia = sol.y > 0;
         deDia = conSol ? suave(-0.08F, 0.25F, sol.y) : 0.7F;
         if (!dia) {
@@ -298,10 +311,161 @@ public final class Sombreado {
             colorCielo[i] = conSol ? pleno + (sombra - pleno) * fuerzaSol : 1;
             brilloSol[i] = (dia ? Math.min(1.2F, s * 1.25F) : luna * 0.25F) * fuerzaSol;
         }
+        if (lugar == END && ShadersCore.calidad() == ShadersCore.ULTRA) {
+            // en el End alumbra la estrella tapada: siempre está en el mismo lugar
+            sol.set(Tono.ESTRELLA[0], Tono.ESTRELLA[1], Tono.ESTRELLA[2]).normalize();
+            fuerzaSol = 1;
+            alSol = 0.55F;
+            deDia = 0.45F;
+            for (int i = 0; i < 3; i++) {
+                colorSol[i] = Tono.LUZ_END[i];
+                colorCielo[i] = Tono.CIELO_END[i];
+                brilloSol[i] = Tono.LUZ_END[i] * 0.55F;
+            }
+        }
+        if (aire > 0.5F && lugar == NORMAL) {
+            // lo que no dibujan estos shaders (partículas, otros mods) se pierde en el mismo color que el cielo nuevo
+            float[] h = Tono.horizonte(solReal.y, w.getRainLevel(parcial));
+            RenderSystem.setShaderFogColor(h[0], h[1], h[2]);
+        }
         float[] niebla = RenderSystem.getShaderFogColor();
         for (int i = 0; i < 3; i++) {
             colorNeblina[i] = niebla[i];
         }
+    }
+
+    // ---------------------------------------------------------------- (ultra) el cielo, y en dónde está el jugador
+
+    private static final int NORMAL = 0, NETHER = 1, END = 2, OTRO = 3;
+    private static int lugar;
+    /** Hacia dónde está el sol de verdad, también de noche (sol es el que alumbra: de noche, la luna). */
+    private static final Vector3f solReal = new Vector3f(0, 1, 0);
+    /** 1 = el aire lo pinta el Core; 0 = lo de Minecraft (bajo el agua, con ceguera, en dimensiones de otros mods). */
+    private static float aire;
+    /** Cuánto cielo ve la cámara, como el ojo que se acostumbra: 0 en una cueva, 1 afuera. */
+    private static float ojo = 1;
+    private static long ojoAntes;
+    private static net.minecraft.client.renderer.texture.DynamicTexture ruido;
+    private static VertexBuffer cuadro;
+    /** El cuadro anterior, para los reflejos: cómo miraba la cámara y desde dónde. */
+    private static final Matrix4f pasada = new Matrix4f(), pasadaAhora = new Matrix4f(), pasadaInversa = new Matrix4f();
+    private static Vec3 pasadaDesde = Vec3.ZERO;
+
+    private static void lugarDeAhora(ClientLevel w, Vec3 cam, float parcial) {
+        String efectos = w.dimensionType().effectsLocation().toString();
+        lugar = switch (efectos) {
+            case "minecraft:overworld" -> w.dimensionType().hasSkyLight() ? NORMAL : OTRO;
+            case "minecraft:the_nether" -> NETHER;
+            case "minecraft:the_end" -> END;
+            default -> OTRO;
+        };
+        Minecraft mc = Minecraft.getInstance();
+        boolean tapado = mc.gameRenderer.getMainCamera().getFluidInCamera() != net.minecraft.world.level.material.FogType.NONE
+                || mc.player != null && (mc.player.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS) || mc.player.hasEffect(net.minecraft.world.effect.MobEffects.DARKNESS));
+        aire = ShadersCore.calidad() == ShadersCore.ULTRA && !tapado && lugar != OTRO ? 1 : 0;
+        long ahora = System.nanoTime();
+        float paso = Math.min(1, (ahora - ojoAntes) / 1e9F * 1.4F);
+        ojoAntes = ahora;
+        float ve = lugar == NORMAL || lugar == OTRO ? w.getBrightness(net.minecraft.world.level.LightLayer.SKY, BlockPos.containing(cam)) / 15F : 1;
+        ojo += (ve - ojo) * paso;
+    }
+
+    /** La textura con la que se hacen las nubes, la nebulosa, el humo y la lava: dos rebanadas seguidas del mismo ruido (ver ax_cielo.glsl). */
+    private static int ruido() {
+        if (ruido == null) {
+            int[] n = Tono.ruido();
+            com.mojang.blaze3d.platform.NativeImage im = new com.mojang.blaze3d.platform.NativeImage(256, 256, false);
+            for (int i = 0; i < n.length; i++) {
+                im.setPixelRGBA(i & 255, i >> 8, n[i]);
+            }
+            ruido = new net.minecraft.client.renderer.texture.DynamicTexture(im);
+            ruido.setFilter(true, false);
+        }
+        return ruido.getId();
+    }
+
+    /** Un paso de pantalla con un shader propio: de dónde lee ("nombre", textura...) y en dónde dibuja. */
+    private static void pase(String nombre, RenderTarget a, Object... texturas) {
+        ShaderInstance s = NUESTROS.get(nombre);
+        for (int i = 0; i < texturas.length; i += 2) {
+            s.setSampler((String) texturas[i], texturas[i + 1]);
+        }
+        if (cuadro == null) {
+            cuadro = new VertexBuffer(VertexBuffer.Usage.STATIC);
+            cuadro.bind();
+            //#if MC >= 1.21
+            //$$ var memoria = new com.mojang.blaze3d.vertex.ByteBufferBuilder(256);
+            //$$ var b = new com.mojang.blaze3d.vertex.BufferBuilder(memoria, com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+            //$$ b.addVertex(-1, -1, 0).addVertex(1, -1, 0).addVertex(1, 1, 0).addVertex(-1, 1, 0);
+            //$$ cuadro.upload(b.buildOrThrow());
+            //$$ memoria.close();
+            //#else
+            var b = new com.mojang.blaze3d.vertex.BufferBuilder(256);
+            b.begin(com.mojang.blaze3d.vertex.VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+            b.vertex(-1, -1, 0).endVertex();
+            b.vertex(1, -1, 0).endVertex();
+            b.vertex(1, 1, 0).endVertex();
+            b.vertex(-1, 1, 0).endVertex();
+            cuadro.upload(b.end());
+            //#endif
+        }
+        a.bindWrite(true);
+        RenderSystem.disableDepthTest();
+        RenderSystem.depthMask(false);
+        RenderSystem.disableCull();
+        s.apply();
+        cuadro.bind();
+        cuadro.draw();
+        VertexBuffer.unbind();
+        s.clear();
+        RenderSystem.enableCull();
+    }
+
+    private static boolean conNubes = true;
+    private static Field campoOpcion;
+    private static Object nubesAntes;
+
+    /** Mientras se dibuja el mundo se esconden las nubes planas de Minecraft: en ultra las hace el Core. (true = se devuelven) */
+    private static void nubesDeMinecraft(boolean devolver) {
+        try {
+            var o = Minecraft.getInstance().options.cloudStatus();
+            if (campoOpcion == null) {
+                for (Field f : net.minecraft.client.OptionInstance.class.getDeclaredFields()) {
+                    if (f.getType() == Object.class && !java.lang.reflect.Modifier.isFinal(f.getModifiers())) {
+                        f.setAccessible(true);
+                        campoOpcion = f;
+                    }
+                }
+            }
+            if (devolver) {
+                if (nubesAntes != null) {
+                    campoOpcion.set(o, nubesAntes);
+                    nubesAntes = null;
+                }
+            } else if (nubesAntes == null) {
+                nubesAntes = o.get();
+                campoOpcion.set(o, net.minecraft.client.CloudStatus.OFF);
+            }
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            AxelisCore.LOGGER.debug("Shaders del Core: no se pudieron esconder las nubes de Minecraft", ex);
+        }
+    }
+
+    /** El cielo de la calidad ultra, encima del de Minecraft y antes de todo lo demás. */
+    private static void cieloUltra(Minecraft mc, ClientLevel w) {
+        if (aire < 0.5F || lugar == NETHER || NUESTROS.get("ax_u_cielo") == null) {
+            return;
+        }
+        RenderTarget p = mc.getMainRenderTarget();
+        prepararPantalla();
+        TextureTarget n = lienzo("nubes", 2);
+        if (lugar == NORMAL) {
+            pase("ax_u_nubes", n, "Ruido", ruido());
+            nubesDeMinecraft(false);
+        }
+        pase("ax_u_cielo", p, "Ruido", ruido(), "Nubarron", n.getColorTextureId());
+        terminarPantalla();
+        RenderSystem.depthFunc(515);
     }
 
     private static float suave(float a, float b, float x) {
@@ -601,6 +765,20 @@ public final class Sombreado {
         float cx = (float) (cam.x - Math.floor(cam.x / 512) * 512), cy = (float) (cam.y - Math.floor(cam.y / 512) * 512), cz = (float) (cam.z - Math.floor(cam.z / 512) * 512);
         float[] bloque = Tono.BLOQUE;
         int mascara = Mascara.id();
+        boolean ultra = ShadersCore.calidad() == ShadersCore.ULTRA;
+        copia = tamano(copia, mc.getMainRenderTarget());
+        // los reflejos del piso buscan en el cuadro anterior: de este mundo al que se veía entonces
+        pasadaAhora.set(pasada).translate((float) (cam.x - pasadaDesde.x), (float) (cam.y - pasadaDesde.y), (float) (cam.z - pasadaDesde.z));
+        pasadaInversa.set(pasadaAhora).invert();
+        pasada.set(proyeccion).mul(vista);
+        pasadaDesde = cam;
+        float mx = (float) (cam.x - Math.floor(cam.x / 65536) * 65536), mz = (float) (cam.z - Math.floor(cam.z / 65536) * 65536);
+        Vec3 azul = w.getSkyColor(cam, parcial);
+        float[] tinte = Tono.tinte((float) azul.x, (float) azul.y, (float) azul.z);
+        float enAgua = mc.gameRenderer.getMainCamera().getFluidInCamera() == net.minecraft.world.level.material.FogType.WATER ? 1F : 0F;
+        if (nubesAntes == null) {
+            conNubes = mc.options.getCloudsType() != net.minecraft.client.CloudStatus.OFF;
+        }
         for (ShaderInstance s : NUESTROS.values()) {
             s.setSampler("Mascara", mascara);
             s.setSampler("MapaSombra", conMapa ? mapa.getDepthTextureId() : mascara);
@@ -618,6 +796,27 @@ public final class Sombreado {
             s.safeGetUniform("Lluvia").set(w.getRainLevel(parcial));
             s.safeGetUniform("VistaInv").set(vistaInversa);
             s.safeGetUniform("Pixel").set(conMapa ? 1F / mapa.width : 0.001F);
+            if (ultra) {
+                s.setSampler("Ruido", ruido());
+                s.safeGetUniform("PasadaMat").set(pasadaAhora);
+                s.safeGetUniform("PasadaInv").set(pasadaInversa);
+                s.safeGetUniform("SolReal").set(solReal.x, solReal.y, solReal.z);
+                s.safeGetUniform("Mundo").set(mx, (float) cam.y, mz);
+                s.safeGetUniform("TinteCielo").set(tinte[0], tinte[1], tinte[2]);
+                s.safeGetUniform("Dim").set((float) lugar);
+                s.safeGetUniform("Nubes").set(conNubes && lugar == NORMAL ? 1F : 0F);
+                s.safeGetUniform("AireFuerza").set(aire);
+                s.safeGetUniform("Ojo").set(ojo);
+                s.safeGetUniform("Fase").set(w.getMoonPhase() / 8F);
+                s.safeGetUniform("InvMat").set(inversa);
+                s.safeGetUniform("SolBrillo").set(brilloSol[0], brilloSol[1], brilloSol[2]);
+                s.safeGetUniform("NeblinaColor").set(colorNeblina[0], colorNeblina[1], colorNeblina[2]);
+                s.safeGetUniform("EnAgua").set(enAgua);
+            } else {
+                s.setSampler("Ruido", mascara);
+            }
+            s.setSampler("Escena", copia.getColorTextureId());
+            s.setSampler("Fondo", copia.getDepthTextureId());
         }
         ShaderInstance agua = NUESTROS.get("ax_agua");
         RenderTarget pantalla = mc.getMainRenderTarget();
@@ -627,9 +826,6 @@ public final class Sombreado {
         agua.safeGetUniform("CieloColor").set((float) cielo.x, (float) cielo.y, (float) cielo.z);
         agua.safeGetUniform("EnAgua").set(mc.gameRenderer.getMainCamera().getFluidInCamera() == net.minecraft.world.level.material.FogType.WATER ? 1F : 0F);
         agua.safeGetUniform("Reflejos").set((float) ShadersCore.calidad());
-        copia = tamano(copia, pantalla);
-        agua.setSampler("Escena", copia.getColorTextureId());
-        agua.setSampler("Fondo", copia.getDepthTextureId());
     }
 
     private static TextureTarget tamano(TextureTarget t, RenderTarget como) {
@@ -756,33 +952,23 @@ public final class Sombreado {
             s2.process(0);
             // rayos: dónde queda el sol en la pantalla
             TextureTarget r = lienzo("rayos", 4);
-            Vector4f q = new Vector4f(sol.x, sol.y, 0, 0);
+            Vector4f q = new Vector4f(sol.x, sol.y, lugar == END ? sol.z : 0, 0);
             new Matrix4f(proyeccion).mul(vista).transform(q);
             float x = q.w > 0.001F ? q.x / q.w * 0.5F + 0.5F : 0, y = q.w > 0.001F ? q.y / q.w * 0.5F + 0.5F : 0;
             float ve = q.w > 0.001F && !enFluido ? suave(0, 0.35F, q.w / (float) Math.sqrt(sol.x * sol.x + sol.y * sol.y)) * fuerzaSol * alSol : 0;
             PostPass ra = paso("ax_rayos", "rayos", p, r, "Fondo", p);
             u(ra, "SolPantalla").set(x, y, ve);
+            solX = x;
+            solY = y;
+            solVe = ve;
             ra.process(0);
-            // la luz que se cuela en el aire: se camina por el mapa de sombras y se ve por dónde pasa el sol
             TextureTarget v1 = r;
-            boolean volumen = ultra && conMapa && !enFluido;
-            if (volumen) {
-                v1 = lienzo("volumen", 2);
-                TextureTarget v2 = lienzo("volumen2", 2);
-                PostPass vo = pasoConMapa("ax_volumen", "volumen", p, v1, p);
-                u(vo, "InvMat").set(inversa);
-                u(vo, "SombraMat").set(mapaAhora);
-                u(vo, "SolDir").set(sol.x, sol.y, sol.z);
-                vo.process(0);
-                PostPass w1 = paso("ax_suave", "volsuave1", v1, v2);
-                u(w1, "Lado").set(1.5F, 0F);
-                w1.process(0);
-                PostPass w2 = paso("ax_suave", "volsuave2", v2, v1);
-                u(w2, "Lado").set(0F, 1.5F);
-                w2.process(0);
-            }
+            boolean volumen = false;
             // todo junto
             t = lienzo("junto", 1);
+            if (ultra) {
+                escenaUltra(mc, p, t, o1, r);
+            } else {
             PostPass j = paso("ax_escena", volumen ? "escenaV" : "escena", p, t, "Fondo", p, "Oclusion", o1, "Rayos", r, "Volumen", v1);
             u(j, "VolumenFuerza").set(volumen ? 0.85F * fuerzaSol : 0F);
             u(j, "InvMat").set(inversa);
@@ -798,6 +984,7 @@ public final class Sombreado {
             u(j, "BajoAgua").set(mc.gameRenderer.getMainCamera().getFluidInCamera() == net.minecraft.world.level.material.FogType.WATER ? 1F : 0F);
             u(j, "Lejos").set(Math.max(64F, mc.options.getEffectiveRenderDistance() * 16F));
             j.process(0);
+            }
         }
         // lo que resplandece, cada vez más chico y luego de vuelta
         TextureTarget b1 = lienzo("b1", 4), b2 = lienzo("b2", 8), b3 = lienzo("b3", 16), b4 = lienzo("b4", 32), b5 = lienzo("b5", 64);
@@ -805,7 +992,7 @@ public final class Sombreado {
         // de día solo resplandece lo que da luz; de noche también lo claro
         // (con Embeddium no se sabe qué da luz: se toma lo más claro)
         u(br, "Umbral").set(TERRENO_AJENO ? 0.55F + 0.38F * deDia : 0.72F + 0.20F * deDia);
-        u(br, "DeBloques").set(TERRENO_AJENO ? 0F : 1F);
+        u(br, "DeBloques").set(TERRENO_AJENO ? 0F : ultra ? 2F : 1F);
         br.process(0);
         paso("ax_baja", "baja2", b1, b2).process(0);
         paso("ax_baja", "baja3", b2, b3).process(0);
@@ -822,20 +1009,41 @@ public final class Sombreado {
         terminarPantalla();
     }
 
-    /** Un paso que además lee el mapa de sombras. */
-    private static PostPass pasoConMapa(String programa, String nombre, RenderTarget de, RenderTarget a, RenderTarget fondo) throws java.io.IOException {
-        boolean nuevo = !PASOS.containsKey(nombre);
-        PostPass p = paso(programa, nombre, de, a, "Fondo", fondo);
-        if (nuevo) {
-            p.addAuxAsset("MapaSombra", () -> mapa.getDepthTextureId(), mapa.width, mapa.height);
-        }
-        return p;
+    /** (Ultra) El aire (a la mitad del tamaño) y el mundo junto con él. */
+    private static void escenaUltra(Minecraft mc, RenderTarget p, RenderTarget t, RenderTarget rincones, RenderTarget rayos) {
+        ShaderInstance a = NUESTROS.get("ax_u_aire"), s = NUESTROS.get("ax_u_escena");
+        TextureTarget v = lienzo("aire", 2);
+        a.safeGetUniform("SombraFuerza").set(conMapa ? fuerzaSol : 0F);
+        pase("ax_u_aire", v, "Ruido", ruido(), "Fondo", p.getDepthTextureId(), "MapaSombra", conMapa ? mapa.getDepthTextureId() : Mascara.id());
+        boolean enFluido = mc.gameRenderer.getMainCamera().getFluidInCamera() != net.minecraft.world.level.material.FogType.NONE;
+        s.safeGetUniform("Neblina").set(enFluido ? 0F : Tono.NEBLINA * 0.8F);
+        s.safeGetUniform("RayosFuerza").set(enFluido ? 0F : Tono.RAYOS * 0.42F);
+        s.safeGetUniform("OclusionFuerza").set(enFluido ? 0F : 0.85F);
+        s.safeGetUniform("Lejos").set(Math.max(64F, mc.options.getEffectiveRenderDistance() * 16F));
+        pase("ax_u_escena", t, "Ruido", ruido(), "Fondo", p.getDepthTextureId(), "Entrada", p.getColorTextureId(), "Oclusion", rincones.getColorTextureId(),
+                "Rayos", rayos.getColorTextureId(), "Volumen", v.getColorTextureId());
     }
 
     private static void sube(String nombre, RenderTarget de, TextureTarget a, TextureTarget grande, float mezcla) throws java.io.IOException {
         PostPass p = paso("ax_sube", nombre, de, a, "Grande", grande);
         u(p, "Mezcla").set(mezcla);
         p.process(0);
+    }
+
+    private static float solX, solY, solVe;
+
+    private static void finalUltra(RenderTarget p, TextureTarget t, TextureTarget brillo) {
+        ShaderInstance s = NUESTROS.get("ax_u_final");
+        float[] f = Tono.ultra(lugar, deDia, ojo);
+        s.safeGetUniform("SolPantalla").set(solX, solY, solVe);
+        s.safeGetUniform("BrilloFuerza").set(f[0]);
+        s.safeGetUniform("Exposicion").set(f[1]);
+        s.safeGetUniform("Saturacion").set(f[2]);
+        s.safeGetUniform("Contraste").set(f[3]);
+        s.safeGetUniform("Vineta").set(f[4]);
+        s.safeGetUniform("Sombras").set(Tono.SOMBRAS[0], Tono.SOMBRAS[1], Tono.SOMBRAS[2]);
+        s.safeGetUniform("Luces").set(Tono.LUCES[0], Tono.LUCES[1], Tono.LUCES[2]);
+        pase("ax_u_final", t, "Entrada", p.getColorTextureId(), "Brillo", brillo.getColorTextureId(), "Rayos", lienzo("rayos", 4).getColorTextureId());
     }
 
     /** (Core) Después de la mano y antes de la interfaz: el resplandor y el color. */
@@ -849,6 +1057,13 @@ public final class Sombreado {
             int q = ShadersCore.calidad();
             RenderTarget p = Minecraft.getInstance().getMainRenderTarget();
             TextureTarget t = lienzo("junto", 1), b = lienzo("c1", 4);
+            if (q == ShadersCore.ULTRA) {
+                finalUltra(p, t, b);
+                pasar(t, p, 16384);
+                terminarPantalla();
+                cuadros++;
+                return;
+            }
             PostPass f = paso("ax_final", "final", p, t, "Brillo", b);
             u(f, "BrilloFuerza").set(Tono.RESPLANDOR[q] * (0.85F + Tono.DE_NOCHE[q] * (1 - deDia)));
             // donde no hay sol (Nether, End) todo es más oscuro: se abre un poco el ojo

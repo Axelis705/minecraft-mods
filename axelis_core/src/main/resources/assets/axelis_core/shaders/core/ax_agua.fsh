@@ -1,10 +1,11 @@
 #version 150
 
 #moj_import <axelis_core:ax_luz.glsl>
-
+#moj_import <axelis_core:ax_ultra_antes.glsl>
+#moj_import <axelis_core:ax_cielo.glsl>
 uniform sampler2D Sampler0;
-uniform sampler2D Escena;
-uniform sampler2D Fondo;
+#moj_import <axelis_core:ax_ultra.glsl>
+
 uniform mat4 ModelViewMat;
 uniform mat4 ProjMat;
 uniform mat4 InvMat;
@@ -12,9 +13,6 @@ uniform vec4 ColorModulator;
 uniform float FogStart;
 uniform float FogEnd;
 uniform vec4 FogColor;
-uniform vec3 Camara;
-uniform float Tiempo;
-uniform float Lluvia;
 uniform float Ondas;
 uniform vec2 Pantalla;
 uniform vec3 CieloColor;
@@ -61,7 +59,28 @@ float destellos(vec2 p, float t) {
     return pow(a, 7.0) + pow(b, 7.0) + pow(c, 7.0);
 }
 
+/* (Ultra) Olitas chicas de más, para que el reflejo no sea un espejo. */
+vec2 olitas(vec2 p, float t) {
+    vec2 e = vec2(0.06, 0.0), g = vec2(0.0);
+    vec2 a = p * 1.35 + vec2(t * 0.55, t * 0.32), b = p * 3.1 - vec2(t * 0.62, -t * 0.40);
+    g += vec2(ruido2(a + e.xy) - ruido2(a - e.xy), ruido2(a + e.yx) - ruido2(a - e.yx)) * 0.30;
+    g += vec2(ruido2(b + e.xy) - ruido2(b - e.xy), ruido2(b + e.yx) - ruido2(b - e.yx)) * 0.16;
+    return g;
+}
+
+/* (Ultra) Lo que refleja el agua cuando no hay nada enfrente: el cielo con sus nubes, la nebulosa del End o el aire del Nether. */
+vec3 cieloReflejado(vec3 r) {
+    if (Dim < 0.5) {
+        vec4 n = nubes(normalize(vec3(r.x, max(r.y, 0.02), r.z)), ruidoDePunto(), 12, false);
+        return mix(FogColor.rgb, aireNormal(r) * n.a + n.rgb, AireFuerza);
+    }
+    return alrededor(r, FogColor.rgb, 1.0, FogColor.rgb);
+}
+
 vec3 cieloEn(vec3 r) {
+    if (Modo > 1.5) {
+        return cieloReflejado(r);
+    }
     float h = clamp(r.y, 0.0, 1.0);
     return mix(FogColor.rgb, CieloColor, pow(h, 0.55));
 }
@@ -74,19 +93,26 @@ void main() {
     float niebla = clamp((distancia - FogStart) / max(FogEnd - FogStart, 0.001), 0.0, 1.0);
     niebla = niebla * niebla * (3.0 - 2.0 * niebla) * FogColor.a;
     if (que != 3) {
+        if (Modo > 1.5) {
+            fragColor = vidrioUltra(tex * tinte, n, luz, rel, caraDeMinecraft(n), niebla, FogColor.rgb);
+            return;
+        }
         // vidrio de color, hielo, miel...
         vec3 color = hombro(tex.rgb * tinte.rgb / mix(1.0, caraDeMinecraft(n), 0.55) * iluminar(rel, n, luz, 0.0, sol));
         fragColor = vec4(mix(color, FogColor.rgb, niebla), tex.a * tinte.a);
         return;
     }
     vec2 aqui = gl_FragCoord.xy / Pantalla;
-    vec3 mira = normalize(rel);
+    vec3 mira = normalize(rel), aire = Modo > 1.5 ? aireDe(mira, FogColor.rgb) : FogColor.rgb;
     vec3 on = n;
     if (abs(n.y) > 0.5) {
         vec2 g = cuesta(rel.xz + Camara.xz, Tiempo) * Ondas * (1.0 + Lluvia * 0.8) / (1.0 + distancia * 0.02);
+        if (Modo > 1.5) {
+            g = g * 1.15 + olitas(rel.xz + Mundo.xz, Tiempo) * Ondas * (1.0 + Lluvia) / (1.0 + distancia * 0.035);
+        }
         on = normalize(vec3(-g.x, 1.0, -g.y)) * sign(n.y);
     }
-    vec3 claridad = iluminar(rel, vec3(0.0, 1.0, 0.0), luz, 0.0, sol);
+    vec3 claridad = Modo > 1.5 ? luzUltra(rel, vec3(0.0, 1.0, 0.0), vec3(0.0, 1.0, 0.0), luz, 0.0, FogColor.rgb, sol) : iluminar(rel, vec3(0.0, 1.0, 0.0), luz, 0.0, sol);
     if (Modo < 0.5) {
         // patata: transparente como la de siempre, con el cielo y el sol reflejados
         float r0 = clamp(1.0 - max(dot(-mira, on), 0.0), 0.0, 1.0);
@@ -97,7 +123,7 @@ void main() {
         vec3 fondo = mix(vec3(g0), tinte.rgb, 0.6) * claridad * vec3(0.55, 0.92, 0.98);
         vec3 c0 = mix(fondo, mix(fondo, cieloEn(rf), smoothstep(0.3, 0.9, luz.y)), f0 * (1.0 - EnAgua));
         c0 += SolColor * pow(max(dot(rf, SolDir), 0.0), 320.0) * 2.0 * sol * (1.0 - EnAgua);
-        fragColor = vec4(mix(hombro(c0), FogColor.rgb, niebla), mix(0.62, 0.95, f0));
+        fragColor = vec4(mix(hombro(c0), aire, niebla), mix(0.62, 0.95, f0));
         return;
     }
     // el fondo, visto a través del agua y un poco torcido por las olas
@@ -116,7 +142,7 @@ void main() {
     vec3 tono = tinte.rgb * AguaTinte;
     if (EnAgua > 0.5) {
         // desde abajo: la superficie se ve clara y torcida
-        fragColor = vec4(mix(mix(atras, tono * claridad, 0.35), FogColor.rgb, niebla), 1.0);
+        fragColor = vec4(mix(mix(atras, tono * claridad, 0.35), aire, niebla), 1.0);
         return;
     }
     vec3 pasa = exp(-grueso * vec3(0.30, 0.115, 0.095));
@@ -128,7 +154,7 @@ void main() {
     float fresnel = 0.03 + 0.97 * pow(roce, 5.0);
     vec3 r = reflect(mira, on);
     r.y = abs(r.y);
-    float abierto = smoothstep(0.3, 0.9, luz.y);
+    float abierto = Dim > 0.5 && Modo > 1.5 ? 1.0 : smoothstep(0.3, 0.9, luz.y);
     vec3 reflejo = mix(cuerpo * 0.5, cieloEn(r), abierto);
     if (Reflejos > 0.5) {
         bool fino = Reflejos > 1.5;
@@ -185,5 +211,5 @@ void main() {
     color = mix(color, claridad * vec3(0.92, 0.97, 1.0), orilla * 0.28);
     color = hombro(color + chispa);
     float brillo = clamp(max(chispa.r, max(chispa.g, chispa.b)) * 0.7, 0.0, 0.8);
-    fragColor = vec4(mix(color, FogColor.rgb, niebla), 1.0 - brillo * 0.0);
+    fragColor = vec4(mix(color, aire, niebla), 1.0 - brillo * 0.0);
 }

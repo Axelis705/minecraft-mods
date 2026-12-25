@@ -35,7 +35,31 @@ import java.util.Set;
  * mueve con el viento, qué refleja y qué resplandece.
  */
 final class Mascara {
-    static final int HOJAS = 1, PLANTA = 2, AGUA = 3, LUZ = 4, PLANTA_ALTA = 5;
+    static final int HOJAS = 1, PLANTA = 2, AGUA = 3, LUZ = 4, PLANTA_ALTA = 5, PULIDO = 6, LAVA = 7;
+
+    /** (Ultra) Qué tan pulido es un bloque, de 0 (áspero) a 255; de 204 en adelante es metal. Se decide por su nombre: sirve con otros mods. */
+    static int pulido(String id) {
+        if (id.contains("raw_") || id.contains("_ore") || id.contains("cobble") || id.contains("rail") || id.contains("sand") || id.contains("wool")) {
+            return 0;
+        }
+        for (String m : new String[]{"iron_block", "gold_block", "copper_block", "netherite_block", "cut_copper", "exposed_copper", "weathered_copper",
+                "oxidized_copper", "steel_block", "silver_block", "bronze_block"}) {
+            if (id.endsWith(m)) {
+                return 225;
+            }
+        }
+        for (String m : new String[]{"diamond_block", "emerald_block", "lapis_block", "amethyst", "ice", "glass", "obsidian"}) {
+            if (id.contains(m) && !id.contains("slice")) {
+                return 190;
+            }
+        }
+        for (String m : new String[]{"polished", "quartz", "glazed", "prismarine", "purpur", "smooth_stone", "marble", "tiles"}) {
+            if (id.contains(m)) {
+                return 130;
+            }
+        }
+        return 0;
+    }
     /** Cada punto del mapa vale por este cuadro de pixeles. */
     private static final int CELDA = 16;
 
@@ -68,12 +92,13 @@ final class Mascara {
         Map<TextureAtlasSprite, Integer> que = new HashMap<>();
         Map<TextureAtlasSprite, Integer> nivel = new HashMap<>();
         Set<TextureAtlasSprite> apagadas = new HashSet<>();
+        Map<TextureAtlasSprite, Integer> pulidos = new HashMap<>();
         RandomSource azar = RandomSource.create(42);
         for (Block b : BuiltInRegistries.BLOCK) {
             BlockState base = b.defaultBlockState();
             boolean planta = b instanceof BushBlock && !(b instanceof net.minecraft.world.level.block.WaterlilyBlock);
             boolean varios = planta;
-            int luz = base.getLightEmission();
+            int luz = base.getLightEmission(), brilla = pulido(BuiltInRegistries.BLOCK.getKey(b).getPath());
             for (BlockState e : b.getStateDefinition().getPossibleStates()) {
                 varios |= e.getLightEmission() != luz || e.getLightEmission() > 0;
             }
@@ -98,6 +123,9 @@ final class Mascara {
                     } else {
                         apagadas.add(s);
                     }
+                    if (brilla > 0) {
+                        pulidos.merge(s, brilla, Math::max);
+                    }
                     if (b instanceof LeavesBlock) {
                         que.put(s, HOJAS);
                     } else if (planta) {
@@ -114,7 +142,12 @@ final class Mascara {
             }
         });
         fluido(atlas, Fluids.WATER, AGUA, que, nivel);
-        fluido(atlas, Fluids.LAVA, LUZ, que, nivel);
+        fluido(atlas, Fluids.LAVA, LAVA, que, nivel);
+        pulidos.forEach((s, p) -> {
+            if (que.putIfAbsent(s, PULIDO) == null) {
+                nivel.put(s, p);
+            }
+        });
         TextureAtlasSprite uno = que.keySet().iterator().next();
         int ancho = Math.round(uno.contents().width() / (uno.getU1() - uno.getU0())), alto = Math.round(uno.contents().height() / (uno.getV1() - uno.getV0()));
         NativeImage im = new NativeImage(Math.max(1, ancho / CELDA), Math.max(1, alto / CELDA), true);
@@ -149,7 +182,7 @@ final class Mascara {
         for (ResourceLocation r : new ResourceLocation[]{x.getStillTexture(), x.getFlowingTexture(), x.getOverlayTexture()}) {
             if (r != null) {
                 que.put(atlas.getSprite(r), tipo);
-                nivel.put(atlas.getSprite(r), tipo == LUZ ? 15 : 0);
+                nivel.put(atlas.getSprite(r), tipo == LAVA ? 15 : 0);
             }
         }
     }

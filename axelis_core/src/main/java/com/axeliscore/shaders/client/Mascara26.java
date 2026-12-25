@@ -58,10 +58,12 @@ package com.axeliscore.shaders.client;
 //$$         var modelos = mc.getModelManager().getBlockStateModelSet();
 //$$         Map<TextureAtlasSprite, Integer> que = new HashMap<>(), nivel = new HashMap<>();
 //$$         Set<TextureAtlasSprite> apagadas = new HashSet<>();
+//$$         Map<TextureAtlasSprite, Integer> pulidos = new HashMap<>();
 //$$         RandomSource azar = RandomSource.create(42);
 //$$         List<BlockStateModelPart> partes = new ArrayList<>();
 //$$         for (Block b : BuiltInRegistries.BLOCK) {
 //$$             BlockState base = b.defaultBlockState();
+//$$             int brilla = Mascara.pulido(BuiltInRegistries.BLOCK.getKey(b).getPath());
 //$$             boolean planta = b instanceof VegetationBlock && b != net.minecraft.world.level.block.Blocks.LILY_PAD, varios = planta;
 //$$             for (BlockState e : b.getStateDefinition().getPossibleStates()) {
 //$$                 varios |= e.getLightEmission() != base.getLightEmission() || e.getLightEmission() > 0;
@@ -91,6 +93,9 @@ package com.axeliscore.shaders.client;
 //$$                     } else {
 //$$                         apagadas.add(s);
 //$$                     }
+//$$                     if (brilla > 0) {
+//$$                         pulidos.merge(s, brilla, Math::max);
+//$$                     }
 //$$                     if (b instanceof LeavesBlock) {
 //$$                         que.put(s, Mascara.HOJAS);
 //$$                     } else if (planta) {
@@ -107,7 +112,12 @@ package com.axeliscore.shaders.client;
 //$$             }
 //$$         });
 //$$         fluido(mc, Fluids.WATER, Mascara.AGUA, que, nivel);
-//$$         fluido(mc, Fluids.LAVA, Mascara.LUZ, que, nivel);
+//$$         fluido(mc, Fluids.LAVA, Mascara.LAVA, que, nivel);
+//$$         pulidos.forEach((s, p) -> {
+//$$             if (que.putIfAbsent(s, Mascara.PULIDO) == null) {
+//$$                 nivel.put(s, p);
+//$$             }
+//$$         });
 //$$         NativeImage im = new NativeImage(ancho, alto, true);
 //$$         // primero con un punto de margen (la orilla de una cara cae justo en el punto siguiente) y luego cada dibujo en su lugar
 //$$         for (int margen = 1; margen >= 0; margen--) {
@@ -146,7 +156,7 @@ package com.axeliscore.shaders.client;
 //$$         for (var x : new net.minecraft.client.resources.model.sprite.Material.Baked[]{m.stillMaterial(), m.flowingMaterial(), m.overlayMaterial()}) {
 //$$             if (x != null) {
 //$$                 que.put(x.sprite(), tipo);
-//$$                 nivel.put(x.sprite(), tipo == Mascara.LUZ ? 15 : 0);
+//$$                 nivel.put(x.sprite(), tipo == Mascara.LAVA ? 15 : 0);
 //$$             }
 //$$         }
 //$$     }

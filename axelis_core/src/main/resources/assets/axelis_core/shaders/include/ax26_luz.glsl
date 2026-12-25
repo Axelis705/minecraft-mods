@@ -85,6 +85,13 @@ float caraDeMinecraft(vec3 n) {
     return a.y > 0.7 ? (n.y > 0.0 ? 1.0 : 0.5) : (a.z > a.x ? 0.8 : 0.6);
 }
 
+/* La luz de Minecraft por partes: toda, la de los bloques que alumbran y la que queda donde no hay nada. */
+void mapaDeLuz(vec2 luz, out vec3 total, out vec3 bloque, out vec3 nada) {
+    total = texture(Sampler2, luz + 0.5 / 16.0).rgb;
+    bloque = texture(Sampler2, vec2(luz.x + 0.5 / 16.0, 0.5 / 16.0)).rgb;
+    nada = texture(Sampler2, vec2(0.5 / 16.0)).rgb;
+}
+
 /* La luz que le llega a un punto: "blando" es para plantas y hojas, que dejan pasar la luz. */
 vec3 iluminar(vec3 rel, vec3 n, vec2 luz, float blando, out float sol) {
     vec3 total = texture(Sampler2, luz + 0.5 / 16.0).rgb;

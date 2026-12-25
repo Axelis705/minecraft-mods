@@ -20,6 +20,12 @@ layout(std140) uniform AxLuz {
     vec4 AxFinal;         // resplandor, saturación, contraste, viñeta
     vec4 AxSombras;
     vec4 AxLuces;
+    mat4 PasadaMat;       // del mundo de ahora a la pantalla del cuadro anterior
+    mat4 PasadaInv;
+    vec4 AxSolReal;       // el sol de verdad, también de noche; w: 0 mundo normal, 1 Nether, 2 End, 3 otro
+    vec4 AxMundo;         // dónde está la cámara; w: si hay nubes
+    vec4 AxTinte;         // el azul de esta zona; w: si el aire lo pinta el Core
+    vec4 AxOtros;         // fase de la luna, cuánto cielo ve la cámara
 };
 
 #define SolDir AxSol.xyz
@@ -36,6 +42,24 @@ layout(std140) uniform AxLuz {
 #define Lluvia AxCielo.w
 #define EnAgua AxMas.x
 #define Ondas AxMas.y
+#define SolReal AxSolReal.xyz
+#define Dim AxSolReal.w
+#define Mundo AxMundo.xyz
+#define Nubes AxMundo.w
+#define TinteCielo AxTinte.rgb
+#define AireFuerza AxTinte.w
+#define Fase AxOtros.x
+#define Ojo AxOtros.y
+#define SolBrillo AxSolBrillo.rgb
+#define SolPantalla AxSolPantalla.xyz
+#define RayosFuerza AxSolPantalla.w
+#define Neblina AxNeblina.w
+#define OclusionFuerza AxVarios.x
+#define Lejos AxVarios.y
+
+bool esCielo(float z) {
+    return z <= 0.0;
+}
 
 /* La distancia que guarda la pantalla, en la medida de la cámara (depende de la tarjeta de video). En 26.x 1 es cerca y 0 es el cielo. */
 float aCamara(float z) {
@@ -62,6 +86,15 @@ vec3 desdePantalla(vec2 s, float z) {
 /* El mapa de sombras tiene más detalle cerca del jugador. */
 float encoge(vec2 p) {
     return length(p) * 0.88 + 0.12;
+}
+
+bool tapadoPor(float z, vec4 c) {
+    return z > aGuardada(c.z / c.w);
+}
+
+vec3 desdePasada(vec2 s, float z) {
+    vec4 p = PasadaInv * vec4(s * 2.0 - 1.0, aCamara(max(z, 0.000002)), 1.0);
+    return p.xyz / p.w;
 }
 
 float ruidoFino(vec2 p) {

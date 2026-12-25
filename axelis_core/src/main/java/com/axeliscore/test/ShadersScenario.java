@@ -27,13 +27,99 @@ final class ShadersScenario {
     private static void porCalidad(ClientTest.Script t, String foto, int ms, Runnable antes) {
         for (int c = 0; c < ShadersCore.CALIDADES.length; c++) {
             int q = c;
-            t.photo(foto + "_" + ShadersCore.CALIDADES[c], q == 0 ? ms + 700 : 900, () -> {
+            t.photo(foto + "_" + ShadersCore.CALIDADES[c], q == 0 ? ms + 700 : q == 1 ? 900 : 4500, () -> {
                 if (q == 0) {
                     antes.run();
                 }
                 ShadersCore.calidad(q);
             });
         }
+    }
+
+    /** (En el servidor) Un buen lugar para mirar en esa zona: piso firme y mucho espacio libre enfrente. {x, y, z, hacia dónde}, o null. */
+    private static double[] mirador(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> mundo,
+            net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome> zona, net.minecraft.core.BlockPos desde, int abajo, int arriba) {
+        var s = Minecraft.getInstance().getSingleplayerServer();
+        return s.submit(() -> {
+            var w = s.getLevel(mundo);
+            var hallado = w.findClosestBiome3d(b -> b.is(zona), desde, 4000, 32, 64);
+            var c = hallado == null ? desde : hallado.getFirst();
+            double mejor = -1;
+            double[] r = null;
+            for (int i = 0; i < 160; i++) {
+                int x = c.getX() + (i * 37 % 81) - 40, z = c.getZ() + (i * 53 % 83) - 41;
+                for (int y = abajo; y < arriba; y++) {
+                    var p = new net.minecraft.core.BlockPos(x, y, z);
+                    if (w.getBlockState(p).isAir() || !w.getBlockState(p).getFluidState().isEmpty() || !w.getBlockState(p.above()).isAir() || !w.getBlockState(p.above(2)).isAir()
+                            || !w.getBlockState(p.above(3)).isAir()) {
+                        continue;
+                    }
+                    for (int g = 0; g < 8; g++) {
+                        double a = g * Math.PI / 4, libre = 0;
+                        for (int d = 1; d < 48; d++) {
+                            if (!w.getBlockState(net.minecraft.core.BlockPos.containing(x + 0.5 - Math.sin(a) * d, y + 2.5, z + 0.5 + Math.cos(a) * d)).isAir()) {
+                                break;
+                            }
+                            libre = d;
+                        }
+                        // ni pegado a una pared ni frente a la nada
+                        double vale = libre >= 46 ? 38 : libre;
+                        if (vale > mejor && w.getBiome(p).is(zona)) {
+                            mejor = vale;
+                            r = new double[]{x + 0.5, y + 1, z + 0.5, g * 45};
+                        }
+                    }
+                }
+            }
+            return r;
+        }).join();
+    }
+
+    private static void ir(ClientTest.Script t, String mundo, double[] l, double inclina) {
+        t.check(l != null, "hay dónde pararse en " + mundo);
+        t.cmd(String.format(java.util.Locale.ROOT, "execute in minecraft:%s run tp @a %.2f %.2f %.2f %.1f %.1f", mundo, l[0], l[1], l[2], l[3], inclina));
+    }
+
+    private static void enSitio(ClientTest.Script t, String foto, int ms, java.util.function.Supplier<double[]> donde, String mundo, double inclina) {
+        double[][] l = new double[1][];
+        t.add("buscar " + foto, 200, () -> l[0] = donde.get());
+        t.add("ir a " + foto, ms, () -> ir(t, mundo, l[0], inclina));
+        // tres veces lo mismo: al llegar, Minecraft todavía está armando el terreno
+        porCalidad(t, foto, 3000, () -> {
+        });
+    }
+
+    /** El Nether y el End de verdad (los que hace Minecraft), con cada calidad. */
+    static void mundos(ClientTest.Script t) {
+        if (!ShadersCore.hay()) {
+            return;
+        }
+        var nether = net.minecraft.world.level.Level.NETHER;
+        var end = net.minecraft.world.level.Level.END;
+        var centro = new net.minecraft.core.BlockPos(0, 64, 0);
+        t.add("preparar", 2000, () -> {
+            t.cmd("gamemode creative @a");
+            t.cmd("gamerule doMobSpawning false");
+            t.cmd("gamerule doDaylightCycle false");
+            t.cmd("gamerule doWeatherCycle false");
+            t.hud(false);
+            Minecraft.getInstance().options.renderDistance().set(9);
+            Minecraft.getInstance().options.cloudStatus().set(net.minecraft.client.CloudStatus.FANCY);
+            ShadersCore.calidad(ShadersCore.PATATA);
+            ShadersCore.prender(true);
+        });
+        enSitio(t, "end_isla", 22000, () -> new double[]{-14.5, 72, 62.5, 180}, "the_end", -8);
+        t.photo("end_cielo_ultra", 5000, () -> t.cmd("execute in minecraft:the_end run tp @a -14.5 72 62.5 208 -28"));
+        t.photo("end_islas_ultra", 5000, () -> t.cmd("execute in minecraft:the_end run tp @a 78 74 0 110 14"));
+        enSitio(t, "end_afuera", 26000, () -> mirador(end, net.minecraft.world.level.biome.Biomes.END_HIGHLANDS, new net.minecraft.core.BlockPos(1100, 64, 0), 45, 90), "the_end", 4);
+        enSitio(t, "nether_lava", 24000, () -> mirador(nether, net.minecraft.world.level.biome.Biomes.NETHER_WASTES, centro, 32, 60), "the_nether", 8);
+        enSitio(t, "nether_rojo", 22000, () -> mirador(nether, net.minecraft.world.level.biome.Biomes.CRIMSON_FOREST, centro, 33, 90), "the_nether", 2);
+        enSitio(t, "nether_azul", 22000, () -> mirador(nether, net.minecraft.world.level.biome.Biomes.WARPED_FOREST, centro, 33, 90), "the_nether", 2);
+        enSitio(t, "nether_almas", 22000, () -> mirador(nether, net.minecraft.world.level.biome.Biomes.SOUL_SAND_VALLEY, centro, 33, 90), "the_nether", 2);
+        t.add("fin mundos", 1500, () -> {
+            t.check(ShadersCore.activos(), "llegaron al final sin fallos");
+            t.check(ShadersCore.aviso() == null, "sin avisos: " + ShadersCore.aviso());
+        });
     }
 
     static void shaders(ClientTest.Script t) {

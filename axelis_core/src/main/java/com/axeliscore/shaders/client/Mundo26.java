@@ -83,7 +83,7 @@ package com.axeliscore.shaders.client;
 //$$
 //$$     private static TextureTarget mapa, copia;
 //$$     private static MappableRingBuffer numeros;
-//$$     private static final int TAMANO = 64 * 3 + 16 * 14;
+//$$     private static final int TAMANO = 64 * 5 + 16 * 18;
 //$$     private static final Map<String, TextureTarget> LIENZOS = new HashMap<>();
 //$$
 //$$     private Mundo26() {
@@ -130,9 +130,9 @@ package com.axeliscore.shaders.client;
 //$$     // ---------------------------------------------------------------- los programas
 //$$
 //$$     /** Lo que leen los nuestros además de lo de Minecraft. */
-//$$     private static final BindGroupLayout DEL_MUNDO = grupo("AxLuz", "MapaSombra", "Mascara", "Escena", "Fondo");
+//$$     private static final BindGroupLayout DEL_MUNDO = grupo("AxLuz", "MapaSombra", "Mascara", "Escena", "Fondo", "Ruido");
 //$$     private static final BindGroupLayout SOLO_LUZ = grupo("AxLuz");
-//$$     private static final BindGroupLayout DE_PANTALLA = grupo("AxLuz", "MapaSombra", "Entrada", "Fondo", "Oclusion", "Rayos", "Volumen", "Brillo", "Grande");
+//$$     private static final BindGroupLayout DE_PANTALLA = grupo("AxLuz", "MapaSombra", "Entrada", "Fondo", "Oclusion", "Rayos", "Volumen", "Brillo", "Grande", "Ruido", "Nubarron");
 //$$     private static final Map<RenderPipeline, RenderPipeline> EN_MUNDO = new IdentityHashMap<>(), EN_MAPA = new IdentityHashMap<>();
 //$$     private static final Map<String, RenderPipeline> PASOS = new HashMap<>();
 //$$     private static RenderPipeline sinManchita;
@@ -289,6 +289,7 @@ package com.axeliscore.shaders.client;
 //$$             boolean c = copia != null;
 //$$             r.setUniform("Escena", c ? copia.getColorTextureView() : mascara, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR));
 //$$             r.setUniform("Fondo", c ? copia.getDepthTextureView() : mascara, cerca);
+//$$             r.setUniform("Ruido", ruido(), RenderSystem.getSamplerCache().getRepeat(FilterMode.LINEAR));
 //$$         }
 //$$     }
 //$$
@@ -321,7 +322,14 @@ package com.axeliscore.shaders.client;
 //$$             pantalla.set(proyeccion).mul(vista);
 //$$             inversa.set(pantalla).invert();
 //$$             enFluido = cam.fogType != FogType.NONE;
+//$$             lugarDeAhora(mc, cam);
 //$$             luzDeAhora(mc);
+//$$             if (aire > 0.5F && lugar == NORMAL) {
+//$$                 // en ultra las nubes las hace el Core (Minecraft vuelve a leer esta opción en cada cuadro)
+//$$                 var o = mc.gameRenderer.gameRenderState().optionsRenderState;
+//$$                 conNubes = o.cloudStatus != net.minecraft.client.CloudStatus.OFF;
+//$$                 o.cloudStatus = net.minecraft.client.CloudStatus.OFF;
+//$$             }
 //$$             RenderTarget p = mc.gameRenderer.mainRenderTarget();
 //$$             if (ShadersCore.calidad() > ShadersCore.PATATA) {
 //$$                 if (copia == null || copia.width != p.width || copia.height != p.height) {
@@ -364,6 +372,7 @@ package com.axeliscore.shaders.client;
 //$$         boolean conSol = cielo.skybox == net.minecraft.world.level.dimension.DimensionType.Skybox.OVERWORLD;
 //$$         float a = conSol ? cielo.sunAngle : 0;
 //$$         sol.set(-(float) Math.sin(a), (float) Math.cos(a), 0);
+//$$         solReal.set(sol);
 //$$         boolean dia = sol.y > 0;
 //$$         deDia = conSol ? suave(-0.08F, 0.25F, sol.y) : 0.7F;
 //$$         if (!dia) {
@@ -386,6 +395,61 @@ package com.axeliscore.shaders.client;
 //$$             colorCielo[i] = conSol ? pleno + (sombra - pleno) * fuerzaSol : 1;
 //$$             brilloSol[i] = (dia ? Math.min(1.2F, s * 1.25F) : luna * 0.25F) * fuerzaSol;
 //$$         }
+//$$         if (lugar == END && ShadersCore.calidad() == ShadersCore.ULTRA) {
+//$$             // en el End alumbra la estrella tapada: siempre está en el mismo lugar
+//$$             sol.set(Tono.ESTRELLA[0], Tono.ESTRELLA[1], Tono.ESTRELLA[2]).normalize();
+//$$             fuerzaSol = 1;
+//$$             alSol = 0.55F;
+//$$             deDia = 0.45F;
+//$$             for (int i = 0; i < 3; i++) {
+//$$                 colorSol[i] = Tono.LUZ_END[i];
+//$$                 colorCielo[i] = Tono.CIELO_END[i];
+//$$                 brilloSol[i] = Tono.LUZ_END[i] * 0.55F;
+//$$             }
+//$$         }
+//$$     }
+//$$
+//$$     private static final int NORMAL = 0, NETHER = 1, END = 2, OTRO = 3;
+//$$     private static int lugar;
+//$$     /** Hacia dónde está el sol de verdad, también de noche (sol es el que alumbra: de noche, la luna). */
+//$$     private static final Vector3f solReal = new Vector3f(0, 1, 0);
+//$$     /** 1 = el aire lo pinta el Core; 0 = lo de Minecraft (bajo el agua, con ceguera, en dimensiones de otros mods). */
+//$$     private static float aire;
+//$$     /** Cuánto cielo ve la cámara, como el ojo que se acostumbra: 0 en una cueva, 1 afuera. */
+//$$     private static float ojo = 1;
+//$$     private static long ojoAntes;
+//$$     private static boolean conNubes = true;
+//$$     private static net.minecraft.client.renderer.texture.DynamicTexture ruido;
+//$$     /** El cuadro anterior, para los reflejos: cómo miraba la cámara y desde dónde. */
+//$$     private static final Matrix4f pasada = new Matrix4f(), pasadaAhora = new Matrix4f(), pasadaInversa = new Matrix4f();
+//$$     private static Vec3 pasadaDesde = Vec3.ZERO;
+//$$
+//$$     private static void lugarDeAhora(Minecraft mc, CameraRenderState cam) {
+//$$         var caja = mc.gameRenderer.gameRenderState().levelRenderState.skyRenderState.skybox;
+//$$         lugar = caja == net.minecraft.world.level.dimension.DimensionType.Skybox.OVERWORLD ? NORMAL
+//$$                 : caja == net.minecraft.world.level.dimension.DimensionType.Skybox.END ? END
+//$$                 : mc.level.dimension() == net.minecraft.world.level.Level.NETHER ? NETHER : OTRO;
+//$$         boolean tapado = enFluido || mc.player != null && (mc.player.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS)
+//$$                 || mc.player.hasEffect(net.minecraft.world.effect.MobEffects.DARKNESS));
+//$$         aire = ShadersCore.calidad() == ShadersCore.ULTRA && !tapado && lugar != OTRO ? 1 : 0;
+//$$         long ahora = System.nanoTime();
+//$$         float paso = Math.min(1, (ahora - ojoAntes) / 1e9F * 1.4F);
+//$$         ojoAntes = ahora;
+//$$         float ve = lugar == NORMAL || lugar == OTRO ? mc.level.getBrightness(net.minecraft.world.level.LightLayer.SKY, BlockPos.containing(cam.pos)) / 15F : 1;
+//$$         ojo += (ve - ojo) * paso;
+//$$     }
+//$$
+//$$     /** La textura con la que se hacen las nubes, la nebulosa, el humo y la lava (ver ax_cielo.glsl). */
+//$$     private static GpuTextureView ruido() {
+//$$         if (ruido == null) {
+//$$             int[] n = Tono.ruido();
+//$$             NativeImage im = new NativeImage(256, 256, false);
+//$$             for (int i = 0; i < n.length; i++) {
+//$$                 im.setPixelABGR(i & 255, i >> 8, n[i]);
+//$$             }
+//$$             ruido = new net.minecraft.client.renderer.texture.DynamicTexture(() -> "Axelis: ruido", im);
+//$$         }
+//$$         return ruido.getTextureView();
 //$$     }
 //$$
 //$$     private static float suave(float a, float b, float x) {
@@ -406,7 +470,17 @@ package com.axeliscore.shaders.client;
 //$$                 cz = (float) (cam.pos.z - Math.floor(cam.pos.z / 512) * 512);
 //$$         var c = mc.gameRenderer.gameRenderState().levelRenderState.skyRenderState.skyColor;
 //$$         Vector4f niebla = cam.fogData.color;
-//$$         Vector4f d = pantalla.transform(new Vector4f(sol.x, sol.y, 0, 0));
+//$$         Vector4f d = pantalla.transform(new Vector4f(sol.x, sol.y, lugar == END ? sol.z : 0, 0));
+//$$         if (aire > 0.5F && lugar == NORMAL) {
+//$$             float[] h = Tono.horizonte(solReal.y, lluvia);
+//$$             niebla = new Vector4f(h[0], h[1], h[2], niebla.w);
+//$$         }
+//$$         // los reflejos del piso buscan en el cuadro anterior: de este mundo al que se veía entonces
+//$$         pasadaAhora.set(pasada).translate((float) (cam.pos.x - pasadaDesde.x), (float) (cam.pos.y - pasadaDesde.y), (float) (cam.pos.z - pasadaDesde.z));
+//$$         pasadaInversa.set(pasadaAhora).invert();
+//$$         pasada.set(pantalla);
+//$$         pasadaDesde = cam.pos;
+//$$         float[] f = Tono.ultra(lugar, deDia, ojo), tinte = c == null ? new float[]{1, 1, 1} : Tono.tinte(c.x(), c.y(), c.z());
 //$$         float x = d.w > 0.001F ? d.x / d.w * 0.5F + 0.5F : 0, y = d.w > 0.001F ? d.y / d.w * 0.5F + 0.5F : 0;
 //$$         float ve = d.w > 0.001F && !enFluido ? suave(0, 0.35F, d.w / (float) Math.sqrt(sol.x * sol.x + sol.y * sol.y)) * fuerzaSol * alSol : 0;
 //$$         boolean cielo = mc.level.dimensionType().hasSkyLight();
@@ -419,15 +493,26 @@ package com.axeliscore.shaders.client;
 //$$             b.putVec4(Tono.BLOQUE[0], Tono.BLOQUE[1], Tono.BLOQUE[2], conMapa ? 1F / mapa.width : 0.001F);
 //$$             b.putVec4(cx, cy, cz, tiempo);
 //$$             b.putVec4(c == null ? niebla.x : c.x(), c == null ? niebla.y : c.y(), c == null ? niebla.z : c.z(), lluvia);
-//$$             b.putVec4(brilloSol[0] * k, brilloSol[1] * k, brilloSol[2] * k, volumen ? 0.85F * fuerzaSol : 0);
-//$$             b.putVec4(x, y, ve, Tono.RAYOS * (volumen ? 0.38F : 0.55F));
-//$$             b.putVec4(niebla.x, niebla.y, niebla.z, k * Tono.NEBLINA * (cielo ? 0.55F : 0.25F));
-//$$             b.putVec4(enFluido ? 0F : ultra ? 0.75F : 0.65F, Math.max(64F, mc.gameRenderer.gameRenderState().optionsRenderState.renderDistance * 16F),
+//$$             float ks = ultra ? 1 : k;
+//$$             b.putVec4(brilloSol[0] * ks, brilloSol[1] * ks, brilloSol[2] * ks, volumen ? 0.85F * fuerzaSol : 0);
+//$$             b.putVec4(x, y, ve, ultra ? k * Tono.RAYOS * 0.42F : Tono.RAYOS * 0.55F);
+//$$             b.putVec4(niebla.x, niebla.y, niebla.z, k * Tono.NEBLINA * (ultra ? 0.8F : cielo ? 0.55F : 0.25F));
+//$$             b.putVec4(enFluido ? 0F : ultra ? 0.85F : 0.65F, Math.max(64F, mc.gameRenderer.gameRenderState().optionsRenderState.renderDistance * 16F),
 //$$                     k * deDia * (1 - lluvia), ultra ? 1.35F : 1F);
-//$$             b.putVec4(cam.fogType == FogType.WATER ? 1 : 0, 1, 0.72F + 0.20F * deDia, Tono.EXPOSICION * (cielo ? 1F : Tono.SIN_CIELO));
-//$$             b.putVec4(Tono.RESPLANDOR[q] * (0.85F + Tono.DE_NOCHE[q] * (1 - deDia)), Tono.SATURACION[q], cielo ? Tono.CONTRASTE[q] : 1, Tono.VINETA[q] * (cielo ? 1 : 0.5F));
+//$$             b.putVec4(cam.fogType == FogType.WATER ? 1 : 0, 1, 0.72F + 0.20F * deDia, ultra ? f[1] : Tono.EXPOSICION * (cielo ? 1F : Tono.SIN_CIELO));
+//$$             if (ultra) {
+//$$                 b.putVec4(f[0], f[2], f[3], f[4]);
+//$$             } else {
+//$$                 b.putVec4(Tono.RESPLANDOR[q] * (0.85F + Tono.DE_NOCHE[q] * (1 - deDia)), Tono.SATURACION[q], cielo ? Tono.CONTRASTE[q] : 1, Tono.VINETA[q] * (cielo ? 1 : 0.5F));
+//$$             }
 //$$             b.putVec4(Tono.SOMBRAS[0], Tono.SOMBRAS[1], Tono.SOMBRAS[2], 0);
 //$$             b.putVec4(Tono.LUCES[0], Tono.LUCES[1], Tono.LUCES[2], 0);
+//$$             b.putMat4f(pasadaAhora).putMat4f(pasadaInversa);
+//$$             b.putVec4(solReal.x, solReal.y, solReal.z, lugar);
+//$$             b.putVec4((float) (cam.pos.x - Math.floor(cam.pos.x / 65536) * 65536), (float) cam.pos.y, (float) (cam.pos.z - Math.floor(cam.pos.z / 65536) * 65536),
+//$$                     conNubes && lugar == NORMAL ? 1 : 0);
+//$$             b.putVec4(tinte[0], tinte[1], tinte[2], aire);
+//$$             b.putVec4(mc.gameRenderer.gameRenderState().levelRenderState.skyRenderState.moonPhase.index() / 8F, ojo, 0, 0);
 //$$         }
 //$$     }
 //$$
@@ -524,7 +609,16 @@ package com.axeliscore.shaders.client;
 //$$             return;
 //$$         }
 //$$         try {
-//$$             paso("opaco", "", "", Minecraft.getInstance().gameRenderer.mainRenderTarget());
+//$$             RenderTarget p = Minecraft.getInstance().gameRenderer.mainRenderTarget();
+//$$             if (aire > 0.5F && lugar != NETHER) {
+//$$                 TextureTarget n = lienzo("nubes", 2);
+//$$                 if (lugar == NORMAL) {
+//$$                     paso("unubes", "", "", n);
+//$$                 }
+//$$                 paso("ucielo", "", "", p, "Nubarron", n);
+//$$             } else {
+//$$                 paso("opaco", "", "", p);
+//$$             }
 //$$         } catch (Throwable e) {
 //$$             fallo("preparar la pantalla", e);
 //$$         }
@@ -586,6 +680,9 @@ package com.axeliscore.shaders.client;
 //$$         try (RenderPass r = RenderSystem.getDevice().createCommandEncoder().createRenderPass(() -> "Axelis: " + programa, a.getColorTextureView(), Optional.empty())) {
 //$$             r.setPipeline(RenderSystem.getCompiledPipeline(p));
 //$$             r.setUniform("AxLuz", numeros.currentBuffer());
+//$$             if (programa.startsWith("u")) {
+//$$                 r.setUniform("Ruido", ruido(), RenderSystem.getSamplerCache().getRepeat(FilterMode.LINEAR));
+//$$             }
 //$$             for (int i = 0; i < entradas.length; i += 2) {
 //$$                 String n = (String) entradas[i];
 //$$                 RenderTarget t = (RenderTarget) entradas[i + 1];
@@ -614,15 +711,14 @@ package com.axeliscore.shaders.client;
 //$$                 paso("suave", "LADO", "Y", o1, "Entrada", o2);
 //$$                 TextureTarget r = lienzo("rayos", 4), v1 = r;
 //$$                 paso("rayos", "", "", r, "Fondo", p);
-//$$                 if (ultra && conMapa && !enFluido) {
-//$$                     v1 = lienzo("volumen", 2);
-//$$                     TextureTarget v2 = lienzo("volumen2", 2);
-//$$                     paso("volumen", "", "", v1, "Fondo", p, "MapaSombra", mapa);
-//$$                     paso("suave", "LADO", "X", v2, "Entrada", v1);
-//$$                     paso("suave", "LADO", "Y", v1, "Entrada", v2);
-//$$                 }
 //$$                 t = lienzo("junto", 1);
-//$$                 paso("escena", "", "", t, "Entrada", p, "Fondo", p, "Oclusion", o1, "Rayos", r, "Volumen", v1);
+//$$                 if (ultra) {
+//$$                     v1 = lienzo("aire", 2);
+//$$                     paso("uaire", "", "", v1, "Fondo", p, "MapaSombra", conMapa ? mapa : p);
+//$$                     paso("uescena", "", "", t, "Entrada", p, "Fondo", p, "Oclusion", o1, "Rayos", r, "Volumen", v1);
+//$$                 } else {
+//$$                     paso("escena", "", "", t, "Entrada", p, "Fondo", p, "Oclusion", o1, "Rayos", r, "Volumen", v1);
+//$$                 }
 //$$             }
 //$$             TextureTarget b1 = lienzo("b1", 4), b2 = lienzo("b2", 8), b3 = lienzo("b3", 16), b4 = lienzo("b4", 32), b5 = lienzo("b5", 64);
 //$$             paso("brillo", "", "", b1, "Entrada", t, "Fondo", p);
@@ -653,7 +749,11 @@ package com.axeliscore.shaders.client;
 //$$         try {
 //$$             RenderTarget p = Minecraft.getInstance().gameRenderer.mainRenderTarget();
 //$$             TextureTarget t = lienzo("junto", 1);
-//$$             paso("final", "", "", t, "Entrada", p, "Brillo", lienzo("c1", 4));
+//$$             if (ShadersCore.calidad() == ShadersCore.ULTRA) {
+//$$                 paso("ufinal", "", "", t, "Entrada", p, "Brillo", lienzo("c1", 4), "Rayos", lienzo("rayos", 4));
+//$$             } else {
+//$$                 paso("final", "", "", t, "Entrada", p, "Brillo", lienzo("c1", 4));
+//$$             }
 //$$             p.copyColorFrom(t);
 //$$             cuadros++;
 //$$             ultimoCuadro = System.nanoTime();
