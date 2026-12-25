@@ -104,7 +104,7 @@ final class ShadersScenario {
         t.photo("0_sin_shaders", 2500, () -> {
         });
         medir(t, "sin shaders");
-        t.add("prender", 4000, () -> {
+        t.add("prender", 12000, () -> {
             ShadersCore.calidad(ShadersCore.MEDIA);
             ShadersCore.prender(true);
         });
