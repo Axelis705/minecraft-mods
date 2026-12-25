@@ -203,9 +203,13 @@ public final class ClientTest {
             cmd(String.format(Locale.ROOT, "tp @a %.3f %.3f %.3f %.2f %.2f", x, y, z, yaw, pitch));
         }
 
-        /** Esconde la interfaz (barra, mira) para que las fotos salgan limpias (en 26.x no se puede de esta forma). */
+        /** Esconde la interfaz (barra, mira, mano) para que las fotos salgan limpias. */
         public void hud(boolean show) {
-            //#if MC < 26.1
+            //#if MC >= 26.2
+            //$$ if (Minecraft.getInstance().gui.hud.isHidden() == show) {
+            //$$     Minecraft.getInstance().gui.hud.toggle();
+            //$$ }
+            //#elif MC < 26.1
             Minecraft.getInstance().options.hideGui = !show;
             //#endif
         }

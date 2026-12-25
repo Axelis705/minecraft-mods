@@ -24,9 +24,11 @@ public final class Hud {
     private Hud() {
     }
 
-    /** ¿La interfaz está escondida (F1)? (En 26.x no se sabe desde aquí: false.) */
+    /** ¿La interfaz está escondida (F1)? */
     public static boolean oculto() {
-        //#if MC >= 26.1
+        //#if MC >= 26.2
+        //$$ return net.minecraft.client.Minecraft.getInstance().gui.hud.isHidden();
+        //#elif MC >= 26.1
         //$$ return false;
         //#else
         return net.minecraft.client.Minecraft.getInstance().options.hideGui;
@@ -38,6 +40,11 @@ public final class Hud {
     }
 
     static void renderAll(G g, int w, int h) {
+        //#if MC >= 26.2
+        //$$ if (oculto()) {
+        //$$     return;
+        //$$ }
+        //#endif
         for (Layer l : LAYERS) {
             try {
                 l.render(g, w, h);

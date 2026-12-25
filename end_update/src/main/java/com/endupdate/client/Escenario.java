@@ -653,7 +653,8 @@ public final class Escenario {
             MC.player.setXRot(6);
             net.minecraft.client.KeyMapping.click(MC.options.keyAttack.getKey());
         });
-        t.add("golpe foto", 90, () -> t.shot("o_tajo"));
+        t.add("golpe foto", 130, () -> t.shot("o_tajo"));
+        t.add("golpe foto 2", 120, () -> t.shot("o_tajo2"));
         t.add("cargar", 900, () -> {
             t.hud(true);
             MC.player.setXRot(6);

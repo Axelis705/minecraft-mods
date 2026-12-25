@@ -396,9 +396,12 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
     private static void estallido(Snap s, PoseStack ps, Draw d) {
         float k = Mth.clamp(s.edad / s.dura, 0, 1), sale = 1 - (float) Math.pow(1 - k, 2.6), fuerza = (1 - k) * (1 - k);
         double r = s.a * sale;
+        // desde adentro (el que lo hizo) se ve la onda irse, no una pantalla blanca
+        boolean dentro = s.cam.length() < s.a * 0.9;
+        fuerza *= dentro ? 0.30F : 1;
         esfera(new Pincel(d.luz(ONDA), ps.last(), true).color(s.v.claro, 0.85F * fuerza), r, s.edad * 0.02F, 0.03F, s.edad);
         esfera(new Pincel(d.luz(CRISTAL), ps.last(), true).color(s.v.fuerte, 0.6F * fuerza), r * 0.82, -s.edad * 0.03F, 0.05F, s.edad);
-        esfera(new Pincel(d.luz(BRILLO), ps.last(), true).color(0xFFFFFF, 1.2F * Math.max(0, 1 - k * 2.2F)), s.a * 0.35 * Math.min(1, k * 5), 0, 0.02F, s.edad);
+        esfera(new Pincel(d.luz(BRILLO), ps.last(), true).color(0xFFFFFF, (dentro ? 0.12F : 1.2F) * Math.max(0, 1 - k * 2.2F)), s.a * 0.35 * Math.min(1, k * 5), 0, 0.02F, s.edad);
         Pincel p = new Pincel(d.luz(ONDA), ps.last(), true);
         int n = 96;
         for (int i = 0; i < n; i++) {

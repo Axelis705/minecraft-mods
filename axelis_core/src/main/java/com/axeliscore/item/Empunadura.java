@@ -14,6 +14,13 @@ public final class Empunadura {
     public float uso = -1;
     /** El golpe de la mano, de 0 a 1 (0 = no está pegando). */
     public float golpe;
+    /** Segundos desde que empezó el último golpe: para golpes más largos (o más cortos) que el de Minecraft. */
+    public float pegado = 1000;
+    /**
+     * Cuánto lo baja Minecraft, de 0 a 1: al sacarlo y también después de cada golpe, mientras se vuelve a cargar. El objeto lo puede
+     * cambiar (0 = no se esconde).
+     */
+    public float baja;
     /** Segundos desde que lo soltó, y cuántos ticks lo había tenido apretado. */
     public float soltado = 1000, cargo;
     /** Reloj en segundos, para lo que se mueve solo. */

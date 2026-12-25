@@ -13,7 +13,7 @@ import org.joml.Quaternionf;
 final class EnMano {
     /** Una por mano: 0 = derecha, 1 = izquierda. */
     private static final Empunadura[] MANOS = {new Empunadura(), new Empunadura()};
-    private static final float[] SUELTA = {-1000, -1000};
+    private static final float[] SUELTA = {-1000, -1000}, PEGA = {-1000, -1000};
     private static final net.minecraft.world.item.Item[] QUE = new net.minecraft.world.item.Item[2];
 
     private EnMano() {
@@ -28,7 +28,11 @@ final class EnMano {
         if (QUE[m] != it) {
             QUE[m] = it;
             e.uso = -1;
-            SUELTA[m] = -1000;
+            SUELTA[m] = PEGA[m] = -1000;
+            e.golpe = 0;
+        }
+        if (golpe > 0 && (e.golpe <= 0 || golpe < e.golpe)) {
+            PEGA[m] = t;
         }
         if (usa) {
             e.uso = Math.max(0, p.getTicksUsingItem() + parte);
@@ -38,13 +42,15 @@ final class EnMano {
             SUELTA[m] = t;
         }
         e.soltado = t - SUELTA[m];
+        e.pegado = t - PEGA[m];
         e.golpe = golpe;
+        e.baja = baja;
         e.tiempo = t;
         e.limpiar();
         if (!it.empunar(st, e)) {
             return false;
         }
-        ps.translate(lado * 0.56F, -0.52F - baja * 0.6F, -0.72F);
+        ps.translate(lado * 0.56F, -0.52F - e.baja * 0.6F, -0.72F);
         ps.translate(lado * (e.x + e.px), e.y + e.py, e.z + e.pz);
         ps.mulPose(new Quaternionf().rotationYXZ((float) Math.toRadians(lado * e.gy), (float) Math.toRadians(e.gx), (float) Math.toRadians(lado * e.gz)));
         ps.translate(-lado * e.px, -e.py, -e.pz);

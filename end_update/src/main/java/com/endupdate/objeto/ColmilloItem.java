@@ -73,9 +73,9 @@ public class ColmilloItem extends CoreItem {
 
     // ------------------------------------------------------------------ cómo se mueve en la mano
 
-    /** Un espadón pesa: se echa atrás, cruza la pantalla y vuelve por abajo. (momento, x, y, z, gx, gy, gz) */
-    private static final float[][] TAJO = {{0, 0, 0, 0, 0, 0, 0}, {0.16F, 0.05F, 0.11F, 0.04F, 20, 0, -20}, {0.42F, -0.26F, 0.16F, -0.16F, -34, 14, 42},
-            {0.64F, -0.56F, 0.08F, -0.18F, -50, 26, 74}, {0.82F, -0.54F, -0.30F, -0.05F, -50, 20, 72}, {1, 0, 0, 0, 0, 0, 0}};
+    /** Un espadón pesa: se echa atrás, cruza la pantalla y vuelve por abajo. (segundos, x, y, z, gx, gy, gz) */
+    private static final float[][] TAJO = {{0, 0, 0, 0, 0, 0, 0}, {0.05F, 0.04F, 0.10F, 0.03F, 16, 0, -16}, {0.14F, -0.26F, 0.16F, -0.16F, -34, 14, 42},
+            {0.21F, -0.56F, 0.08F, -0.18F, -50, 26, 74}, {0.33F, -0.60F, -0.16F, -0.08F, -52, 24, 78}, {0.42F, -0.30F, -0.34F, 0, -30, 10, 40}, {0.68F, 0, 0, 0, 0, 0, 0}};
     /** Lo levanta por encima del hombro mientras junta la estrella (momento en ticks). */
     private static final float[][] LEVANTA = {{0, 0, 0, 0, 0, 0, 0}, {5, -0.08F, 0.18F, 0, 16, 0, 12}, {14, -0.28F, 0.38F, -0.08F, 34, 0, 32}, {24, -0.33F, 0.43F, -0.07F, 42, 0, 38}};
     /** Lo clava: con todo (estrella) o de un golpe corto (hilera); en segundos desde que se suelta. */
@@ -85,6 +85,9 @@ public class ColmilloItem extends CoreItem {
     @Override
     public boolean empunar(ItemStack st, com.axeliscore.item.Empunadura e) {
         e.y += (float) Math.sin(e.tiempo * 1.7F) * 0.004F;
+        if (e.pegado < 1.2F || e.soltado < 1.2F || e.uso >= 0) {
+            e.baja = 0;                     // su golpe ya trae su regreso: no se esconde mientras se recarga
+        }
         if (e.uso >= 0) {
             float k = Math.min(1, e.uso / CARGA);
             e.poses(LEVANTA, e.uso, 1).tiembla(k >= 1 ? 0.0045F : k * k * 0.003F);
@@ -99,8 +102,8 @@ public class ColmilloItem extends CoreItem {
             }
             return true;
         }
-        if (e.golpe > 0) {
-            e.poses(TAJO, e.golpe, 1);
+        if (e.pegado < 0.68F) {
+            e.poses(TAJO, e.pegado, 1);
         }
         return true;
     }
@@ -154,13 +157,26 @@ public class ColmilloItem extends CoreItem {
                 Combate.sonido(s, e.position(), "end_update:rayo.carga", 0.9F, 1.35F);
             } else if (t == CARGA) {
                 Combate.sonido(s, e.position(), "end_update:cristal.brota", 1F, 1.6F);
-                s.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, e.getX(), e.getY() + 2.3, e.getZ(), 18, 0.2, 0.2, 0.2, 0.12);
+                chispas(s, e, new Vec3(e.getX(), e.getY() + 2.3, e.getZ()), 18, new Vec3(0.2, 0.2, 0.2), 0.12);
             }
             if (t > 7 && t % 2 == 0) {
                 // lo de alrededor se va hacia la hoja
                 double a = e.getRandom().nextDouble() * 6.28, r = 2.2;
                 Vec3 q = e.position().add(Math.cos(a) * r, 1.0 + e.getRandom().nextDouble() * 1.8, Math.sin(a) * r), v = e.position().add(0, 2.3, 0).subtract(q).scale(0.12);
-                s.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, q.x, q.y, q.z, 0, v.x, v.y, v.z, 1);
+                chispas(s, e, q, 0, v, 1);
+            }
+        }
+    }
+
+    /** Las ven los demás: a quien lo carga le taparían la pantalla (él tiene el arco de la mira y su hoja). */
+    private static void chispas(ServerLevel l, LivingEntity e, Vec3 p, int n, Vec3 v, double rapidez) {
+        for (ServerPlayer o : l.players()) {
+            if (o != e) {
+                l.sendParticles(o, net.minecraft.core.particles.ParticleTypes.END_ROD, false,
+                        //#if MC >= 26.1
+                        //$$ false,
+                        //#endif
+                        p.x, p.y, p.z, n, v.x, v.y, v.z, rapidez);
             }
         }
     }
