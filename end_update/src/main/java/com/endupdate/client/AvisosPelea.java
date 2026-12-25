@@ -22,6 +22,8 @@ public final class AvisosPelea {
     private static final int VERDE = 0xFF7CF0A8, ROJO = 0xFFFF5A6E;
     private static boolean cubierto;
     private static float avance, sale, jala;
+    /** Desde cuándo llevo la cadena (en ticks del jugador); -1 si no la llevo. */
+    private static int desde = -1;
 
     private AvisosPelea() {
     }
@@ -160,7 +162,11 @@ public final class AvisosPelea {
         avance += ((mia ? c.avance() : 0) - avance) * 0.2F;
         jala += ((mia && c.tensa() > 0 ? 1 : 0) - jala) * 0.35F;
         if (!mia) {
+            desde = -1;
             return;
+        }
+        if (desde < 0 || desde > mc.player.tickCount) {
+            desde = mc.player.tickCount;
         }
         // un anillo de cuentas alrededor de la mira: se llena con cada vuelta
         int cx = w / 2, cy = h / 2, n = 28;
@@ -172,6 +178,11 @@ public final class AvisosPelea {
             g.fill(x - 1, y - 1, x + 1, y + 1, Ui.alpha(Axelis.NEGRO, 0.5F));
             g.fill(x - 1, y - 1, x + (ya ? 1 : 0), y + (ya ? 1 : 0), col);
         }
+        // cuánto le queda a la cadena antes de soltarse
+        float queda = Mth.clamp(1 - (mc.player.tickCount - desde) / (float) d.aguanta(), 0, 1);
+        int largo = Math.round(44 * queda), tono = queda < 0.2F ? Ui.mix(ROJO, 0xFFFFFFFF, 0.5F + 0.5F * Mth.sin(t * 16)) : Ui.mix(ROJO, Axelis.ORO, Mth.clamp((queda - 0.2F) / 0.4F, 0, 1));
+        g.fill(cx - 23, cy + 29, cx + 23, cy + 33, Ui.alpha(Axelis.NEGRO, 0.55F));
+        g.fill(cx - largo / 2, cy + 30, cx + largo - largo / 2, cy + 32, tono);
         double[] torre = c.torre() == null ? torreCerca(mc, d) : null;
         if (torre != null) {
             // una punta de flecha por fuera del anillo: para allá está la torre más cercana

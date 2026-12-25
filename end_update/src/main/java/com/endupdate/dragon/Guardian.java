@@ -1305,6 +1305,11 @@ public class Guardian extends Jefe {
         return true;
     }
 
+    /** Cuántos ticks aguanta la cadena en manos de alguien antes de soltarse, en esta fase. */
+    public int aguanta() {
+        return T_FORCEJEO[Math.min(3, fase())];
+    }
+
     /** (Pruebas) Por qué se perdió la cadena la última vez. */
     public String perdida = "";
 
@@ -1446,7 +1451,7 @@ public class Guardian extends Jefe {
                 Aviso.circulo(l, q, 2.0F, 24).color(Ataques.marca(this)).dano(this, dano(7)).empuje(0.4, 0.3).sonido("", 0, 1).particulas("").lanzar();
             }
         }
-        int aguanta = T_FORCEJEO[Math.min(3, fase())];
+        int aguanta = aguanta();
         if (va == aguanta - 120) {
             Plat.msg(p, t("casi_suelta"), true);
             Combate.sonido(l, a, "end_update:cadena.tensa", 3F, 0.6F);
