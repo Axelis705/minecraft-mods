@@ -193,7 +193,8 @@ final class ShadersScenario {
         });
         double[][] l = new double[2][];
         t.add("buscar", 200, () -> l[0] = mirador(normal, net.minecraft.world.level.biome.Biomes.PLAINS, new net.minecraft.core.BlockPos(0, 70, 0), 62, 110));
-        t.add("ir", 60000, () -> ir(t, "overworld", l[0], -6));
+        // (sin campo: es el mundo plano de la prueba)
+        t.add("ir", 60000, () -> ir(t, "overworld", l[0] = l[0] == null ? new double[]{0.5, -60, 0.5, 180} : l[0], -6));
         medir(t, "campo sin shaders");
         for (int q = 0; q < 3; q++) {
             int c = q;
@@ -231,6 +232,7 @@ final class ShadersScenario {
         t.add("bosque", 200, () -> {
             t.cmd("time set 2500");
             l[1] = mirador(normal, net.minecraft.world.level.biome.Biomes.FOREST, new net.minecraft.core.BlockPos(0, 70, 0), 62, 110);
+            l[1] = l[1] == null ? l[0] : l[1];
         });
         t.add("ir al bosque", 45000, () -> ir(t, "overworld", l[1], 0));
         t.photo("bosque_ultra", 3000, () -> {
