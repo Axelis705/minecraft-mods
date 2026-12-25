@@ -1,0 +1,2 @@
+core_prueba-1.0.0.jar
+harvest_crops-1.0.0-mc1.20.1.jar
