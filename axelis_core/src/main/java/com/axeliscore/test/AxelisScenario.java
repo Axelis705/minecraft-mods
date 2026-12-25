@@ -47,6 +47,7 @@ final class AxelisScenario {
             }
         });
         ClientTest.scenario("axelis", AxelisScenario::pasos);
+        ClientTest.scenario("pantalla", AxelisScenario::pantalla);
     }
 
     private static void limpiarChat() {
@@ -403,6 +404,11 @@ final class AxelisScenario {
             t.check(Ui.font().width(Axelis.negra("REY")) > Ui.font().width("REY") + 6, "la letra Negra se cargó (es más ancha que la de Minecraft)");
             t.check(Ui.font().width(Axelis.fina("Illi")) != Ui.font().width("Illi"), "la letra Fina se cargó (mide distinto que la de Minecraft)");
         });
+        pantalla(t);
+    }
+
+    /** El modo de pantalla, solo (escenario "pantalla"). */
+    private static void pantalla(ClientTest.Script t) {
         // el modo de pantalla (al final: cambia el tamaño de la ventana): sin bordes del tamaño del monitor, y de vuelta a ventana
         t.add("pantalla: de fábrica", 200, () -> {
             t.check(com.axeliscore.client.ModoPantalla.modo() == com.axeliscore.client.ModoPantalla.SIN_BORDES,
