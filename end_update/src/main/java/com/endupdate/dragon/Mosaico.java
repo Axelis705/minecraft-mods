@@ -39,7 +39,7 @@ final class Mosaico {
         if (pista < 9.5) {
             falta = 0.31;
         }
-        if (mancha(bx, bz) < falta || azar(bx, 3, bz) < 14) {
+        if (mancha(bx, bz) < falta || azar(bx, 3, bz) < 5) {
             return NADA;
         }
         int n = azar(bx, 5, bz);
@@ -60,7 +60,7 @@ final class Mosaico {
                 return NEGRA;
             }
             int k = (int) Math.floor(r) % 5;
-            return lat < 0.6 ? k == 0 ? LLORA : PILAR : k == 0 ? HUESO : PURPURA;
+            return lat < 0.6 ? k == 0 ? LLORA : PILAR : PURPURA;
         }
         if (r < 7.4) {
             return NEGRA;
@@ -86,12 +86,12 @@ final class Mosaico {
         }
         // los picos de la corona, entre camino y camino
         double pico = PATIO + 5.2 * (1 - medio / 5.0);
-        return r < pico - 1.3 ? HUESO : r < pico ? NEGRA : NADA;
+        return r < pico - 2.6 ? HUESO : r < pico - 1.3 ? LADRILLO : r < pico ? NEGRA : NADA;
     }
 
     /** Ruido suave de 0 a 1 (manchas de unos cinco bloques). */
     private static double mancha(int x, int z) {
-        return 0.68 * suave(x / 5.0, z / 5.0, 21) + 0.32 * suave(x / 2.2, z / 2.2, 33);
+        return 0.84 * suave(x / 5.5, z / 5.5, 21) + 0.16 * suave(x / 2.2, z / 2.2, 33);
     }
 
     private static double suave(double x, double z, int k) {

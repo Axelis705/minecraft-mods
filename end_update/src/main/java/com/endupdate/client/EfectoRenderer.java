@@ -369,8 +369,13 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         }
         Vec3 lado = new Vec3(-Math.sin(s.b), 0, Math.cos(s.b)), fuera = new Vec3(Math.cos(s.b), 0, Math.sin(s.b));
         Pincel g = new Pincel(d.luz(BRILLO), ps.last(), true);
-        g.color(s.v.fuerte, 0.55F * abre * late).frente(new Vec3(0, 4, 0), 74 * (0.5 + 0.5 * abre), 0, s.cam, 0, 0, 1, 1);
-        g.color(s.v.claro, 0.55F * abre).frente(new Vec3(0, -4, 0), 34 * abre, 0, s.cam, 0, 0, 1, 1);
+        // muchos resplandores medianos encimados, no uno enorme: de ese tamaño se le verían los cuadritos
+        for (int i = 0; i < 9; i++) {
+            double f = (i - 4) / 4.0, w = s.edad * 0.03 + i * 2.4;
+            g.color(i % 2 == 0 ? s.v.fuerte : s.v.peligro, (float) (0.17 * abre * late * (1 - f * f * 0.6)));
+            g.frente(lado.scale(f * 15).add(0, 1 + 5 * Math.sin(w) + 9 * (1 - f * f), 0), 25 * (0.6 + 0.4 * abre), (float) (w * 0.4), s.cam, 0, 0, 1, 1);
+        }
+        g.color(s.v.claro, 0.34F * abre).frente(new Vec3(0, -5, 0), 22 * abre, s.edad * 0.02F, s.cam, 0, 0, 1, 1);
         Pincel p = new Pincel(d.luz(RAYO), ps.last(), true);
         int n = 13;
         for (int i = 0; i < n; i++) {

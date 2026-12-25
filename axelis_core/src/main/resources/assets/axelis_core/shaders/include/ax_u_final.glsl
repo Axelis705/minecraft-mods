@@ -71,7 +71,10 @@ vec3 finalUltra(vec2 s, float brilloFuerza, float exposicion, float saturacion, 
     float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
     c = mix(vec3(l), c, saturacion);
     c *= mix(sombras, luces, smoothstep(0.05, 0.75, l));
-    c = max((c - 0.40) * contraste + 0.40, 0.0);
+    // (el contraste nunca apaga del todo un color: si no, lo rojo del Nether se queda en puro rojo y pierde el dibujo)
+    c = max((c - 0.40) * contraste + 0.40, c * 0.62);
+    float rojo = smoothstep(0.34, 0.12, c.g / max(c.r, 0.001)) * smoothstep(0.38, 0.14, c.b / max(c.r, 0.001)) * smoothstep(0.10, 0.45, c.r);
+    c = mix(c, vec3(c.r * 0.88, c.g + c.r * 0.075, c.b + c.r * 0.065), rojo);
     vec2 q = s - 0.5;
     c *= 1.0 - vineta * smoothstep(0.25, 0.85, length(q * vec2(1.1, 1.0)));
     // un grano invisible para que el cielo no salga a rayas

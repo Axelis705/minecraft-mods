@@ -69,13 +69,14 @@ public final class AvisosPelea {
         int t = mc.player.tickCount;
         for (double[] s : d.enPie()) {
             double r = Math.hypot(s[0], s[1]), ux = s[0] / r, uz = s[1] / r;
-            if (t % 2 == 0) {
-                double k = 8 + Math.random() * Math.max(1, r - s[2] - 12);
-                luz(mc, ux * k + (Math.random() - 0.5) * 1.6, uz * k + (Math.random() - 0.5) * 1.6, ux * 0.42, uz * 0.42, 0xFFB8E8, 0xFF3E9A, 0.34F, 20);
+            // tres luces que van una tras otra por el camino, siempre a la misma distancia: se lee como una flecha
+            for (int i = 0; i < 3; i++) {
+                double largo = Math.max(4, r - s[2] - 11), k = 7 + (t * 0.55 + i * largo / 3) % largo;
+                luz(mc, ux * k, uz * k, ux * 0.05, uz * 0.05, 0xFFC6EC, 0xFF3E9A, 0.85F, 9);
             }
-            if (t % 3 == 0) {
+            if (t % 2 == 0) {
                 double g = Math.atan2(uz, ux) + (Math.random() - 0.5) * 1.5, R = s[2] + 4 + Math.random() * 1.8;
-                luz(mc, s[0] + Math.cos(g) * R, s[1] + Math.sin(g) * R, 0, 0, 0xD6FFE4, 0x2EE08A, 0.40F, 26);
+                luz(mc, s[0] + Math.cos(g) * R, s[1] + Math.sin(g) * R, 0, 0, 0xD6FFE4, 0x2EE08A, 0.70F, 26);
             }
         }
     }
