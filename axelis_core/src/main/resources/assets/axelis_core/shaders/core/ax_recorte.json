@@ -1,4 +1,9 @@
 {
+  "blend": {
+    "func": "add",
+    "srcrgb": "srcalpha",
+    "dstrgb": "1-srcalpha"
+  },
   "vertex": "axelis_core:ax_terreno",
   "fragment": "axelis_core:ax_terreno",
   "attributes": [

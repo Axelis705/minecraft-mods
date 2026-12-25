@@ -428,7 +428,14 @@ public final class Sombreado {
         VertexBuffer.unbind();
         s.clear();
         RenderSystem.enableCull();
+        // Minecraft recuerda con qué mezcla se dibujó lo último y solo la cambia si la que sigue es distinta. Estos pasos no mezclan, así que
+        // lo primero que se dibujara después volvía a prenderla: el suelo salía mezclado con el cielo y lo que da luz se veía transparente
+        // (en su transparencia va escrito cuánto brilla). Aquí se le deja la mezcla de siempre, pero apagada.
+        DE_SIEMPRE.apply();
+        RenderSystem.disableBlend();
     }
+
+    private static final com.mojang.blaze3d.shaders.BlendMode DE_SIEMPRE = new com.mojang.blaze3d.shaders.BlendMode(770, 771, 32774);
 
     private static boolean conNubes = true;
     private static Field campoOpcion;
