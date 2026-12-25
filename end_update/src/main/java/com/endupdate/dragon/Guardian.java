@@ -77,6 +77,7 @@ public class Guardian extends Jefe {
     /** Está en una parte quieta de su ataque del aire (aletea en su lugar) o en la de lanzarse. */
     private static final EntityDataAccessor<Integer> ETAPA = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.INT);
 
+    private static final EntityDataAccessor<String> EN_PIE = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> VARIANTE = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.INT);
 
     // ---- cuánto dura cada cosa en cada fase (ticks)
@@ -428,6 +429,30 @@ public class Guardian extends Jefe {
         if (level() instanceof ServerLevel l) {
             Ataques.agujas(this, l, 6);
         }
+    }
+
+    /** Les dice a los clientes qué torres le quedan en pie (para marcarle el camino a quien lleva la cadena). */
+    private void avisarTorres() {
+        StringBuilder b = new StringBuilder();
+        List<Ver.Torre> t = torres();
+        for (int i = 0; i < t.size(); i++) {
+            if (!caidas.contains(i)) {
+                b.append(t.get(i).x()).append(',').append(t.get(i).z()).append(',').append(t.get(i).radio()).append(';');
+            }
+        }
+        entityData.set(EN_PIE, b.toString());
+    }
+
+    /** Las torres que siguen en pie: {x del centro, z del centro, radio}. Se saben desde que alguien toma la cadena. */
+    public List<double[]> enPie() {
+        List<double[]> r = new ArrayList<>();
+        for (String s : entityData.get(EN_PIE).split(";")) {
+            String[] q = s.split(",");
+            if (q.length == 3) {
+                r.add(new double[] {Integer.parseInt(q[0]) + 0.5, Integer.parseInt(q[1]) + 0.5, Integer.parseInt(q[2])});
+            }
+        }
+        return r;
     }
 
     /** ¿Ya tiró esa torre? */
@@ -1254,6 +1279,7 @@ public class Guardian extends Jefe {
         torreVuelta = -1;
         reloj = 0;
         cadena.llevar(p);
+        avisarTorres();
         playSonido("end_update:cadena.toma", 4F, 1F);
         Fx.shake(p, 0.4F, 10);
         for (Player q : level().players()) {
@@ -1339,12 +1365,23 @@ public class Guardian extends Jefe {
             Vec3 d = new Vec3(getX() - p.getX(), 0, getZ() - p.getZ());
             d = d.lengthSqr() < 0.01 ? new Vec3(1, 0, 0) : d.normalize();
             meta = p.position().add(d.scale(13)).add(0, 10, 0);
+            // junto a una torre se le va por el otro lado: ahí la cadena la toca y empieza a enredarse (si solo lo siguiera como un
+            // remolque, uno podría darle vueltas a la torre sin que nunca se atorara)
+            double cerca = 15;
+            for (int i = 0; i < t.size(); i++) {
+                Ver.Torre s = t.get(i);
+                double x = s.x() + 0.5 - p.getX(), z = s.z() + 0.5 - p.getZ(), k = Math.hypot(x, z);
+                if (!caidas.contains(i) && k < cerca && k > 0.5) {
+                    cerca = k;
+                    meta = new Vec3(s.x() + 0.5 + x / k * 15, p.getY() + 10, s.z() + 0.5 + z / k * 15);
+                }
+            }
         } else {
             double g = Math.atan2(getZ() - vuelta.z, getX() - vuelta.x) + Math.signum(vuelta.giro) * DESENREDA[Math.min(3, fase())] * 14, r = Mth.lerp(Math.min(1, hechas / pide), 19, 12);
             meta = new Vec3(vuelta.x + Math.cos(g) * r, piso(vuelta.x, vuelta.z).y, vuelta.z + Math.sin(g) * r);
             meta = new Vec3(meta.x, piso(meta.x, meta.z).y + 9.5, meta.z);
         }
-        aire(meta, vuelta == null ? 0.42 : 0.62, 0.10);
+        aire(meta, vuelta == null ? 0.50 : 0.62, 0.10);
         girar(Combate.giro(p.position(), position()), 5F);
         if (va % 15 == 2) {
             playSonido("end_update:dragon.aleteo", 5F, 1F);
@@ -1918,6 +1955,7 @@ public class Guardian extends Jefe {
     //$$     b.define(LISTO, false);
     //$$     b.define(CUENTA, 0);
     //$$     b.define(ETAPA, 0);
+    //$$     b.define(EN_PIE, "");
     //$$ }
     //#else
     @Override
@@ -1931,6 +1969,7 @@ public class Guardian extends Jefe {
         entityData.define(LISTO, false);
         entityData.define(CUENTA, 0);
         entityData.define(ETAPA, 0);
+        entityData.define(EN_PIE, "");
     }
     //#endif
 

@@ -35,6 +35,9 @@ public final class AvisosPelea {
     private static void tick() {
         Minecraft mc = Minecraft.getInstance();
         Guardian g = BarraDragon.actual(mc);
+        if (g != null && mc.player != null) {
+            camino(mc, g);
+        }
         if (g == null || g.cuenta() <= 0 || mc.player.tickCount % 3 != 0) {
             return;
         }
@@ -113,6 +116,44 @@ public final class AvisosPelea {
         g.fill(x + 11, y + 35, x + 11 + Math.round((ancho - 19) * k), y + 38, color);
     }
 
+    /** La torre en pie más cercana a quien juega ({x, z, radio}), o null. */
+    private static double[] torreCerca(Minecraft mc, Guardian d) {
+        double[] r = null;
+        double m = 1e9;
+        for (double[] s : d.enPie()) {
+            double k = Math.hypot(s[0] - mc.player.getX(), s[1] - mc.player.getZ());
+            if (k < m) {
+                m = k;
+                r = s;
+            }
+        }
+        return r;
+    }
+
+    /** Llevo la cadena y todavía no la atoro: un círculo de luz alrededor de cada torre en pie; el de la más cercana corre por donde hay que correr. */
+    private static void camino(Minecraft mc, Guardian d) {
+        Cadena c = d.cadena();
+        if (c == null || c.portador() != mc.player || c.torre() != null) {
+            return;
+        }
+        int t = mc.player.tickCount;
+        double[] cerca = torreCerca(mc, d);
+        for (double[] s : d.enPie()) {
+            double k = Math.hypot(s[0] - mc.player.getX(), s[1] - mc.player.getZ()), r = s[2] + 4.2;
+            if (k > 75 || s != cerca && !java.util.Arrays.equals(s, cerca) && t % 4 != 0) {
+                continue;
+            }
+            boolean esta = java.util.Arrays.equals(s, cerca);
+            for (int i = 0; i < (esta ? 3 : 1); i++) {
+                double a = esta ? t * 0.14 + i * Math.PI * 2 / 3 : Math.random() * Math.PI * 2, x = s[0] + Math.cos(a) * r, z = s[1] + Math.sin(a) * r;
+                int y = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z));
+                if (Math.abs(y - mc.player.getY()) < 24) {
+                    com.axeliscore.fx.client.Brillos.add(com.axeliscore.fx.client.Brillos.LUZ, x, y + 0.35, z, 0, 0.012, 0, 0xFFE2A0, 0xFF9A30, esta ? 0.42F : 0.30F, 0.05F, esta ? 26 : 34, 0F, 1F, 0.9F);
+                }
+            }
+        }
+    }
+
     private static void cadena(G g, int w, int h, Minecraft mc, Guardian d, float t) {
         Cadena c = d.cadena();
         boolean mia = c != null && c.portador() == mc.player;
@@ -130,6 +171,18 @@ public final class AvisosPelea {
             int col = ya ? Ui.mix(Axelis.ORO, 0xFFFFFFFF, i == (int) (avance * n - 0.01F) ? 0.6F : 0.1F) : Ui.alpha(0xFFFFFFFF, 0.25F);
             g.fill(x - 1, y - 1, x + 1, y + 1, Ui.alpha(Axelis.NEGRO, 0.5F));
             g.fill(x - 1, y - 1, x + (ya ? 1 : 0), y + (ya ? 1 : 0), col);
+        }
+        double[] torre = c.torre() == null ? torreCerca(mc, d) : null;
+        if (torre != null) {
+            // una punta de flecha por fuera del anillo: para allá está la torre más cercana
+            double a = Math.atan2(torre[1] - mc.player.getZ(), torre[0] - mc.player.getX()) - Math.toRadians(mc.player.getViewYRot(1F) + 90) - Math.PI / 2, ux = Math.cos(a), uy = Math.sin(a);
+            float va = 30 + 2.5F * Mth.sin(t * 7);
+            for (int i = 0; i < 6; i++) {
+                for (int j = -i; j <= i; j++) {
+                    int x = cx + (int) Math.round(ux * (va + 5 - i) - uy * j * 0.8), y = cy + (int) Math.round(uy * (va + 5 - i) + ux * j * 0.8);
+                    g.fill(x, y, x + 1, y + 1, Ui.mix(Axelis.ORO, 0xFFFFFFFF, i < 2 ? 0.6F : 0.1F));
+                }
+            }
         }
         int tensa = c.tensa();
         if (tensa > 0) {
