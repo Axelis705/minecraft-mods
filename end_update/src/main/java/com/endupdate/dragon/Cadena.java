@@ -92,7 +92,7 @@ public class Cadena extends Entity {
             return;
         }
         // saltando hacia ella también se agarra: apuntarle a algo que se mueve no siempre es fácil
-        for (Player p : level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(0.35))) {
+        for (Player p : level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(0.9))) {
             if (!p.isPassenger() && !p.onGround() && !p.isShiftKeyDown() && !p.isSpectator() && !p.getAbilities().flying
                     && soltados.getOrDefault(p.getUUID(), 0) < tickCount) {
                 agarrar(p);

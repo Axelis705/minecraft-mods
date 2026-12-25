@@ -102,6 +102,8 @@ public class Guardian extends Jefe {
     private boolean presentado;
     private double anguloEntrada;
     private int llegando;
+    /** Dónde se plantó a flotar (null: todavía va hacia el jugador). */
+    private Vec3 plantado;
     private double largo = LARGO_VUELA;
 
     /** Una torre que se está cayendo. */
@@ -336,6 +338,7 @@ public class Guardian extends Jefe {
                     presa = presa();
                 }
                 llegando = 0;
+                plantado = null;
                 playSonido("minecraft:entity.ender_dragon.growl", 4F, 0.9F);
             }
             case ARRASTRA -> {
@@ -713,12 +716,23 @@ public class Guardian extends Jefe {
         double r = Math.hypot(p.x, p.z);
         Vec3 c = r > 34 ? new Vec3(p.x * 34 / r, p.y, p.z * 34 / r) : p;
         Vec3 meta = new Vec3(c.x, 0, c.z).subtract(mira.scale(6.5)).add(0, piso(getX(), getZ()).y + 8.2 + Math.sin(va * 0.33) * 0.5, 0);
+        // al llegar se queda ahí: si siguiera al jugador, la cadena se alejaría de quien corre hacia ella. Solo se mueve si se le van lejos
+        if (plantado != null && cadena != null && cadena.distanceToSqr(presa) > 15 * 15) {
+            plantado = null;
+        }
+        if (plantado != null) {
+            meta = new Vec3(plantado.x, meta.y, plantado.z);
+        } else if (position().distanceTo(meta) < 3) {
+            plantado = meta;
+        }
         double falta = position().distanceTo(meta);
         if (falta > 5 && va > 1 && ++llegando < 160) {
             va = 1;             // el tiempo para agarrarla cuenta desde que llega
         }
         aire(meta, falta > 5 ? 0.75 : 0.16, 0.12);
-        girar(Combate.giro(position(), presa.position()), 3F);
+        if (plantado == null) {
+            girar(Combate.giro(position(), presa.position()), 3F);
+        }
         if (va == 12 && !enseno) {
             for (Player q : l.players()) {
                 if (q.distanceTo(this) < 90) {

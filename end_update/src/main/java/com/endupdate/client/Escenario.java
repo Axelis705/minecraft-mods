@@ -184,13 +184,24 @@ public final class Escenario {
         t.add("cadena foto", 200, () -> t.shot("2_cadena"));
         t.add("agarrar", 200, () -> {
             ojos();
-            // cae sobre ella, como quien salta a agarrarla
-            sv(d -> {
-                d.forzar("flota");
-                yo().teleportTo(fin(), d.cadena().getX(), d.cadena().getY() + 1.2, d.cadena().getZ(), 0, 0);
-            });
         });
-        t.waitFor("va colgado", 5000, () -> MC.player.getVehicle() instanceof Cadena);
+        // corre hacia ella y salta, con sus teclas, como un jugador
+        t.waitFor("corre a la cadena, salta y se cuelga", 15000, () -> {
+            var c = cliente() == null ? null : cliente().cadena();
+            boolean ya = MC.player.getVehicle() instanceof Cadena;
+            if (c != null && !ya) {
+                MC.player.setYRot((float) Math.toDegrees(Math.atan2(-(c.getX() - MC.player.getX()), c.getZ() - MC.player.getZ())));
+            }
+            MC.options.keyUp.setDown(!ya);
+            MC.options.keySprint.setDown(!ya);
+            MC.options.keyJump.setDown(!ya && c != null && Math.hypot(c.getX() - MC.player.getX(), c.getZ() - MC.player.getZ()) < 5);
+            return ya;
+        });
+        t.add("sueltas las teclas", 50, () -> {
+            MC.options.keyUp.setDown(false);
+            MC.options.keyJump.setDown(false);
+            MC.options.keySprint.setDown(false);
+        });
         t.add("colgado", 1300, () -> {
         });
         t.add("colgado foto", 100, () -> t.hud(true));
