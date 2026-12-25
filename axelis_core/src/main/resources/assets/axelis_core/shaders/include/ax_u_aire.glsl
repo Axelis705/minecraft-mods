@@ -21,7 +21,7 @@ vec4 aireUltra(vec3 v, bool cielo, float ruido, vec3 niebla) {
     vec3 delAire = aireDe(normalize(vec3(mira.x, nether ? mira.y : max(mira.y, 0.02), mira.z)), niebla);
     vec3 suma = vec3(0.0);
     float pasa = 1.0, rayo = 0.0, antes = 0.0;
-    const int N = 32;
+    int N = int(32.0 * Pasos + 0.5);
     for (int i = 0; i < N; i++) {
         // más pasos cerca que lejos
         float k = (float(i) + ruido) / float(N), d = hasta * k * k;

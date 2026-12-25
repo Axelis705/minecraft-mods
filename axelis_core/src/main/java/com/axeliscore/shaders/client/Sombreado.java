@@ -496,9 +496,13 @@ public final class Sombreado {
         if (va == null || sombra == null) {
             return;
         }
-        int calidad = ShadersCore.calidad(), lado = calidad == ShadersCore.ULTRA ? 4096 : 2048;
-        float radio = calidad == ShadersCore.ULTRA ? 112 : 88;
+        int calidad = ShadersCore.calidad(), lado = Ajuste.lado(calidad == ShadersCore.ULTRA);
+        float radio = Ajuste.radio(calidad == ShadersCore.ULTRA);
         mapaRadio = radio;
+        if (mapa != null && mapa.width != lado) {
+            mapa.destroyBuffers();
+            mapa = null;
+        }
         if (mapa == null) {
             mapa = new TextureTarget(lado, lado, true, Minecraft.ON_OSX);
             // la tarjeta de video compara y suaviza sola los bordes de las sombras
@@ -819,6 +823,7 @@ public final class Sombreado {
                 s.safeGetUniform("Nubes").set(conNubes && lugar == NORMAL ? 1F : 0F);
                 s.safeGetUniform("AireFuerza").set(aire);
                 s.safeGetUniform("Ojo").set(ojo);
+                s.safeGetUniform("Pasos").set(Ajuste.pasos());
                 s.safeGetUniform("Fase").set(w.getMoonPhase() / 8F);
                 s.safeGetUniform("InvMat").set(inversa);
                 s.safeGetUniform("SolBrillo").set(brilloSol[0], brilloSol[1], brilloSol[2]);
@@ -951,15 +956,17 @@ public final class Sombreado {
         RenderTarget t = p;
         if (calidad > ShadersCore.PATATA) {
             // rincones
-            TextureTarget o1 = lienzo("oclusion", ultra ? 1 : 2), o2 = lienzo("oclusion2", ultra ? 1 : 2);
-            PostPass oc = paso("ax_oclusion", "oclusion", p, o1, "Fondo", p);
+            boolean chicos = Ajuste.rinconesChicos(ultra);
+            String cual = chicos ? "_m" : "";
+            TextureTarget o1 = lienzo("oclusion" + cual, chicos ? 2 : 1), o2 = lienzo("oclusion2" + cual, chicos ? 2 : 1);
+            PostPass oc = paso("ax_oclusion", "oclusion" + cual, p, o1, "Fondo", p);
             u(oc, "InvMat").set(inversa);
             u(oc, "Fuerza").set(1F);
             oc.process(0);
-            PostPass s1 = paso("ax_suave", "suave1", o1, o2);
+            PostPass s1 = paso("ax_suave", "suave1" + cual, o1, o2);
             u(s1, "Lado").set(1F, 0F);
             s1.process(0);
-            PostPass s2 = paso("ax_suave", "suave2", o2, o1);
+            PostPass s2 = paso("ax_suave", "suave2" + cual, o2, o1);
             u(s2, "Lado").set(0F, 1F);
             s2.process(0);
             // rayos: dónde queda el sol en la pantalla
@@ -981,7 +988,7 @@ public final class Sombreado {
             if (ultra) {
                 escenaUltra(mc, p, t, o1, r);
             } else {
-            PostPass j = paso("ax_escena", volumen ? "escenaV" : "escena", p, t, "Fondo", p, "Oclusion", o1, "Rayos", r, "Volumen", v1);
+            PostPass j = paso("ax_escena", (volumen ? "escenaV" : "escena") + cual, p, t, "Fondo", p, "Oclusion", o1, "Rayos", r, "Volumen", v1);
             u(j, "VolumenFuerza").set(volumen ? 0.85F * fuerzaSol : 0F);
             u(j, "InvMat").set(inversa);
             u(j, "SolDir").set(sol.x, sol.y, sol.z * 0.2F);

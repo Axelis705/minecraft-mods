@@ -137,7 +137,9 @@ public class AjustesScreen extends UiScreen {
         // qué trae la elegida, sin tener que pasar el cursor
         add(linea(x, y + 50, w, () -> Component.translatable("axelis_core.ajustes.shaders."
                 + cs[com.axeliscore.shaders.client.ShadersCore.calidad()] + ".trae").getString(), false));
-        add(linea(x, y + 70, w, () -> Component.translatable("axelis_core.ajustes.shaders.fps", com.axeliscore.rendimiento.client.RendimientoCliente.fps()).getString(), true));
+        add(linea(x, y + 70, w, () -> Component.translatable("axelis_core.ajustes.shaders.fps", com.axeliscore.rendimiento.client.RendimientoCliente.fps()).getString()
+                + (com.axeliscore.shaders.client.Ajuste.nivel() > 0 ? " · " + Component.translatable("axelis_core.ajustes.shaders_auto.nivel").getString() : ""), true));
+        add(interruptor(x, y + 100, w, "shaders_auto", com.axeliscore.shaders.client.Ajuste.prendido(), com.axeliscore.shaders.client.Ajuste::prender));
         // por qué no se ven, si están prendidos y no salen (o salen a medias)
         add(linea(x, y + 82, w, () -> {
             String que = com.axeliscore.shaders.client.ShadersCore.aviso();

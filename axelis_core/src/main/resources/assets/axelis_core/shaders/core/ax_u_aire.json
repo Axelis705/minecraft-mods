@@ -203,6 +203,14 @@
         0.0,
         1.0
       ]
+    },
+    {
+      "name": "Pasos",
+      "type": "float",
+      "count": 1,
+      "values": [
+        1.0
+      ]
     }
   ]
 }

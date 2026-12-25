@@ -49,7 +49,7 @@ public final class ShadersCore {
     /** ¿Ya toca dibujar otra vez el mapa de sombras? En ultra unas 45 veces por segundo y en media 30: con más no se nota y sí pesa. */
     static boolean tocaMapa() {
         long n = System.nanoTime();
-        if (n - mapaFue < (calidad() == ULTRA ? 22_000_000L : 33_000_000L)) {
+        if (n - mapaFue < Ajuste.cadaCuanto(calidad() == ULTRA)) {
             return false;
         }
         mapaFue = n;
@@ -64,6 +64,7 @@ public final class ShadersCore {
      * se sabe qué parte es sin pedirle nada más.
      */
     static void sonda(int pedazos) {
+        Ajuste.cuadro();
         if (medir && sondaDesde == 0) {
             return;                 // la prueba está midiendo por su cuenta
         }
@@ -77,7 +78,7 @@ public final class ShadersCore {
             var mc = net.minecraft.client.Minecraft.getInstance();
             medir = false;
             sondas++;
-            AxelisCore.LOGGER.info("AXCORE_SHADERS_TIEMPOS calidad={} {}x{} distancia={} fps={} pedazos_en_mapa={} ms: {}", calidad(), mc.getWindow().getWidth(),
+            AxelisCore.LOGGER.info("AXCORE_SHADERS_TIEMPOS calidad={} aligerado={} {}x{} distancia={} fps={} pedazos_en_mapa={} ms: {}", calidad(), Ajuste.nivel(), mc.getWindow().getWidth(),
                     mc.getWindow().getHeight(), mc.options.renderDistance().get(), mc.getFps(), pedazos, tiempos());
             sondaDesde = 0;
             cuadrosVistos = sondas * -1200;
@@ -125,6 +126,7 @@ public final class ShadersCore {
     public static void prender(boolean v) {
         prendidos = v;
         rotos = false;
+        Ajuste.reiniciar();
         Config.of(AxelisCore.MODID).set("shaders", v);
         //#if MC < 1.21.2
         if (!v) {
@@ -152,6 +154,7 @@ public final class ShadersCore {
         calidad = Math.max(0, Math.min(2, c));
         sondas = 0;
         cuadrosVistos = 0;
+        Ajuste.reiniciar();
         Config.of(AxelisCore.MODID).set("shaders_calidad", calidad);
         //#if MC < 1.21.2
         Sombreado.apagar();

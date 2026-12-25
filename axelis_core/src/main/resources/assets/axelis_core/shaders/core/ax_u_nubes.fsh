@@ -8,5 +8,5 @@ out vec4 fragColor;
 
 void main() {
     float ruido = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
-    fragColor = nubes(miradaDe(uv), ruido, 44, true);
+    fragColor = nubes(miradaDe(uv), ruido, int(44.0 * Pasos + 0.5), true);
 }

@@ -25,7 +25,7 @@ layout(std140) uniform AxLuz {
     vec4 AxSolReal;       // el sol de verdad, también de noche; w: 0 mundo normal, 1 Nether, 2 End, 3 otro
     vec4 AxMundo;         // dónde está la cámara; w: si hay nubes
     vec4 AxTinte;         // el azul de esta zona; w: si el aire lo pinta el Core
-    vec4 AxOtros;         // fase de la luna, cuánto cielo ve la cámara
+    vec4 AxOtros;         // fase de la luna, cuánto cielo ve la cámara, cuántas muestras (1 = todas)
 };
 
 #define SolDir AxSol.xyz
@@ -50,6 +50,7 @@ layout(std140) uniform AxLuz {
 #define AireFuerza AxTinte.w
 #define Fase AxOtros.x
 #define Ojo AxOtros.y
+#define Pasos AxOtros.z
 #define SolBrillo AxSolBrillo.rgb
 #define SolPantalla AxSolPantalla.xyz
 #define RayosFuerza AxSolPantalla.w

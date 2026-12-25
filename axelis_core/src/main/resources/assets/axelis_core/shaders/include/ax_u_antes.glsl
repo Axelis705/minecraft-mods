@@ -19,6 +19,7 @@ uniform float Lluvia;
 uniform float Tiempo;
 uniform float EnAgua;
 uniform float Fase;
+uniform float Pasos;      // cuántas muestras: 1 = todas (ver Ajuste.java)
 
 vec3 desdePantalla(vec2 s, float z) {
     vec4 p = InvMat * vec4(vec3(s, z) * 2.0 - 1.0, 1.0);

@@ -518,7 +518,7 @@ package com.axeliscore.shaders.client;
 //$$             b.putVec4((float) (cam.pos.x - Math.floor(cam.pos.x / 65536) * 65536), (float) cam.pos.y, (float) (cam.pos.z - Math.floor(cam.pos.z / 65536) * 65536),
 //$$                     conNubes && lugar == NORMAL ? 1 : 0);
 //$$             b.putVec4(tinte[0], tinte[1], tinte[2], aire);
-//$$             b.putVec4(mc.gameRenderer.gameRenderState().levelRenderState.skyRenderState.moonPhase.index() / 8F, ojo, 0, 0);
+//$$             b.putVec4(mc.gameRenderer.gameRenderState().levelRenderState.skyRenderState.moonPhase.index() / 8F, ojo, Ajuste.pasos(), 0);
 //$$         }
 //$$     }
 //$$
@@ -526,8 +526,8 @@ package com.axeliscore.shaders.client;
 //$$
 //$$     private static void prepararMapa(Vec3 cam) {
 //$$         boolean ultra = ShadersCore.calidad() == ShadersCore.ULTRA;
-//$$         int lado = Math.min(ultra ? 4096 : 2048, RenderSystem.getDevice().getDeviceInfo().limits().maxTextureSize());
-//$$         mapaRadio = ultra ? 112 : 88;
+//$$         int lado = Math.min(Ajuste.lado(ultra), RenderSystem.getDevice().getDeviceInfo().limits().maxTextureSize());
+//$$         mapaRadio = Ajuste.radio(ultra);
 //$$         if (mapa == null || mapa.width != lado) {
 //$$             if (mapa != null) {
 //$$                 mapa.destroyBuffers();
@@ -716,7 +716,7 @@ package com.axeliscore.shaders.client;
 //$$             int q = ShadersCore.calidad();
 //$$             boolean ultra = q == ShadersCore.ULTRA;
 //$$             if (q > ShadersCore.PATATA) {
-//$$                 TextureTarget o1 = lienzo("oclusion", ultra ? 1 : 2), o2 = lienzo("oclusion2", ultra ? 1 : 2);
+//$$                 TextureTarget o1 = lienzo("oclusion", Ajuste.rinconesChicos(ultra) ? 2 : 1), o2 = lienzo("oclusion2", Ajuste.rinconesChicos(ultra) ? 2 : 1);
 //$$                 paso("oclusion", "", "", o1, "Fondo", p);
 //$$                 paso("suave", "LADO", "X", o2, "Entrada", o1);
 //$$                 paso("suave", "LADO", "Y", o1, "Entrada", o2);

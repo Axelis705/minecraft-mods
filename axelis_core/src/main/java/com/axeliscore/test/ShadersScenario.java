@@ -239,6 +239,17 @@ final class ShadersScenario {
         });
         medir(t, "bosque ultra");
         rafaga(t, "bosque", 4, true, 0);
+        // el ajuste automático, fingiendo cuadros: baja un paso cada vez que van lentos, y los regresa cuando sobran
+        float[] f = {20, 24, 29};
+        for (int i = 0; i < 3; i++) {
+            int n = i;
+            t.add("van lentos", 0, () -> com.axeliscore.shaders.client.Ajuste.fingir = f[n]);
+            t.waitFor("se aligera al paso " + (n + 1), 30000, () -> com.axeliscore.shaders.client.Ajuste.nivel() == n + 1);
+            t.photo("ligero_" + (n + 1), 1500, () -> com.axeliscore.shaders.client.Ajuste.fingir = 60);
+        }
+        t.add("sobran", 0, () -> com.axeliscore.shaders.client.Ajuste.fingir = 200);
+        t.waitFor("recupera un paso", 60000, () -> com.axeliscore.shaders.client.Ajuste.nivel() < 3);
+        t.add("de verdad", 100, () -> com.axeliscore.shaders.client.Ajuste.fingir = 0);
         t.add("al End", 25000, () -> ir(t, "the_end", new double[]{-14.5, 72, 62.5, 208}, -16));
         rafaga(t, "end", 10, true, 0);
         t.add("fin", 500, () -> {
