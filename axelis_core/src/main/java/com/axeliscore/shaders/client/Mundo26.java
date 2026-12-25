@@ -343,6 +343,7 @@ package com.axeliscore.shaders.client;
 //$$                 }
 //$$             }
 //$$             boolean dibujar = false;
+//$$             ShadersCore.reloj(null);
 //$$             conMapa = false;
 //$$             if (fuerzaSol > 0.01F && ShadersCore.calidad() > ShadersCore.PATATA) {
 //$$                 vuelta++;
@@ -360,6 +361,7 @@ package com.axeliscore.shaders.client;
 //$$             if (dibujar) {
 //$$                 dibujarMapa(mc, cam.pos, criaturas, terreno);
 //$$             }
+//$$             ShadersCore.reloj("mapa");
 //$$             modo = MUNDO;
 //$$             esteCuadro = true;
 //$$         } catch (Throwable e) {
@@ -625,6 +627,7 @@ package com.axeliscore.shaders.client;
 //$$             } else {
 //$$                 paso("opaco", "", "", p);
 //$$             }
+//$$             ShadersCore.reloj("cielo");
 //$$         } catch (Throwable e) {
 //$$             fallo("preparar la pantalla", e);
 //$$         }
@@ -707,6 +710,7 @@ package com.axeliscore.shaders.client;
 //$$             return;
 //$$         }
 //$$         try {
+//$$             ShadersCore.reloj("mundo");
 //$$             RenderTarget p = Minecraft.getInstance().gameRenderer.mainRenderTarget(), t = p;
 //$$             int q = ShadersCore.calidad();
 //$$             boolean ultra = q == ShadersCore.ULTRA;
@@ -740,6 +744,7 @@ package com.axeliscore.shaders.client;
 //$$             if (t != p) {
 //$$                 p.copyColorFrom(t);
 //$$             }
+//$$             ShadersCore.reloj("efectos");
 //$$         } catch (Throwable e) {
 //$$             fallo("terminar el mundo", e);
 //$$         }

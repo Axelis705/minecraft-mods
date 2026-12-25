@@ -134,6 +134,91 @@ final class ShadersScenario {
         t.add("botín bien", 100, () -> t.check(Minecraft.getInstance().getSingleplayerServer() != null && Minecraft.getInstance().getSingleplayerServer().isRunning(), "el servidor sigue"));
     }
 
+    /** Una ráfaga de fotos seguidas mientras camina (o gira): lo que solo se nota en movimiento. */
+    private static void rafaga(ClientTest.Script t, String nombre, int cuantas, boolean camina, float giro) {
+        var mc = Minecraft.getInstance();
+        t.add("empieza " + nombre, camina ? 700 : 50, () -> {
+            mc.player.getAbilities().flying = false;
+            mc.player.onUpdateAbilities();
+            mc.options.keyUp.setDown(camina);
+            mc.options.keySprint.setDown(camina);
+        });
+        for (int i = 0; i < cuantas; i++) {
+            int n = i;
+            t.add(nombre + n, 90, () -> {
+                t.shot(nombre + "_" + (char) ('a' + n));
+                mc.player.setYRot(mc.player.getYRot() + giro);
+            });
+        }
+        t.add("para " + nombre, 300, () -> {
+            mc.options.keyUp.setDown(false);
+            mc.options.keySprint.setDown(false);
+        });
+    }
+
+    /** Caminar y girar en un mundo de verdad (el CI lo crea normal, no plano), en el día y en el End. */
+    static void caminar(ClientTest.Script t) {
+        if (!ShadersCore.hay()) {
+            return;
+        }
+        var normal = net.minecraft.world.level.Level.OVERWORLD;
+        t.add("preparar", 3000, () -> {
+            t.cmd("gamemode creative @a");
+            t.cmd("gamerule doMobSpawning false");
+            t.cmd("gamerule doDaylightCycle false");
+            t.cmd("gamerule doWeatherCycle false");
+            t.cmd("time set 2500");
+            t.hud(false);
+            var o = Minecraft.getInstance().options;
+            o.renderDistance().set(12);
+            o.bobView().set(true);
+            o.cloudStatus().set(net.minecraft.client.CloudStatus.FANCY);
+            ShadersCore.calidad(ShadersCore.PATATA);
+            ShadersCore.prender(false);
+        });
+        double[][] l = new double[2][];
+        t.add("buscar", 200, () -> l[0] = mirador(normal, net.minecraft.world.level.biome.Biomes.PLAINS, new net.minecraft.core.BlockPos(0, 70, 0), 62, 110));
+        t.add("ir", 60000, () -> ir(t, "overworld", l[0], -6));
+        medir(t, "campo sin shaders");
+        for (int q = 0; q < 3; q++) {
+            int c = q;
+            t.add("calidad", 3500, () -> {
+                ShadersCore.prender(true);
+                ShadersCore.calidad(c);
+            });
+            medir(t, "campo " + ShadersCore.CALIDADES[q]);
+            t.add("medir por partes", 6000, () -> {
+                ShadersCore.medir = true;
+                ShadersCore.tiempos();
+            });
+            t.add("tiempos", 100, () -> t.log("TIEMPOS " + ShadersCore.CALIDADES[c] + " " + ShadersCore.tiempos()));
+            t.add("sin medir", 50, () -> ShadersCore.medir = false);
+            if (q > 0) {
+                rafaga(t, "campo_" + ShadersCore.CALIDADES[q], 8, true, 0);
+                t.add("volver", 1500, () -> ir(t, "overworld", l[0], -6));
+                rafaga(t, "giro_" + ShadersCore.CALIDADES[q], 5, false, 4);
+                t.add("volver", 1500, () -> ir(t, "overworld", l[0], -6));
+            }
+        }
+        t.photo("tarde_ultra", 4000, () -> t.cmd("time set 11800"));
+        rafaga(t, "tarde", 6, true, 0);
+        t.add("bosque", 200, () -> {
+            t.cmd("time set 2500");
+            l[1] = mirador(normal, net.minecraft.world.level.biome.Biomes.FOREST, new net.minecraft.core.BlockPos(0, 70, 0), 62, 110);
+        });
+        t.add("ir al bosque", 45000, () -> ir(t, "overworld", l[1], 0));
+        t.photo("bosque_ultra", 3000, () -> {
+        });
+        medir(t, "bosque ultra");
+        rafaga(t, "bosque", 4, true, 0);
+        t.add("al End", 25000, () -> ir(t, "the_end", new double[]{-14.5, 72, 62.5, 208}, -16));
+        rafaga(t, "end", 10, true, 0);
+        t.add("fin", 500, () -> {
+            t.check(ShadersCore.activos(), "llegaron al final sin fallos");
+            t.check(ShadersCore.aviso() == null, "sin avisos: " + ShadersCore.aviso());
+        });
+    }
+
     static void shaders(ClientTest.Script t) {
         if (!ShadersCore.hay()) {
             t.add("sin shaders", 100, () -> t.log("ok: en esta versión del juego no hay shaders propios"));

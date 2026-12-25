@@ -44,6 +44,34 @@ public final class ShadersCore {
         return hay() && prendidos;
     }
 
+    // ---- (pruebas) cuánto tarda cada parte
+    /** (Pruebas) Con esto prendido se espera a que la tarjeta de video acabe cada parte, para medirla sola. */
+    public static boolean medir;
+    private static final java.util.Map<String, long[]> TIEMPOS = new java.util.LinkedHashMap<>();
+    private static long reloj;
+
+    static void reloj(String parte) {
+        if (!medir) {
+            return;
+        }
+        org.lwjgl.opengl.GL11.glFinish();
+        long n = System.nanoTime();
+        if (parte != null) {
+            long[] t = TIEMPOS.computeIfAbsent(parte, k -> new long[2]);
+            t[0] += n - reloj;
+            t[1]++;
+        }
+        reloj = n;
+    }
+
+    /** (Pruebas) Milisegundos por cuadro de cada parte, y empieza de nuevo. */
+    public static String tiempos() {
+        StringBuilder b = new StringBuilder();
+        TIEMPOS.forEach((k, t) -> b.append(k).append('=').append(String.format(java.util.Locale.ROOT, "%.1f ", t[0] / 1e6 / Math.max(1, t[1]))));
+        TIEMPOS.clear();
+        return b.toString();
+    }
+
     /** ¿Se están dibujando ahora? */
     public static boolean activos() {
         return elegidos() && !rotos && !ShadersAjenos.enUso();

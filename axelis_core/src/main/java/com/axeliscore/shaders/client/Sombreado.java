@@ -226,7 +226,9 @@ public final class Sombreado {
                 quitar();
                 nubesDeMinecraft(true);
                 Minecraft.getInstance().getEntityRenderDispatcher().setRenderShadow(true);
+                ShadersCore.reloj("mundo");
                 escena();
+                ShadersCore.reloj("efectos");
             }
         } catch (Throwable ex) {
             quitar();
@@ -253,6 +255,7 @@ public final class Sombreado {
         vistaInversa.set(vista).invert();
         Vec3 cam = e.getCamera().getPosition();
         luzDeAhora(w, cam, parcial);
+        ShadersCore.reloj(null);
         conMapa = false;
         if (!TERRENO_AJENO && fuerzaSol > 0.01F && ShadersCore.calidad() > ShadersCore.PATATA) {
             vuelta++;
@@ -262,6 +265,7 @@ public final class Sombreado {
             }
             conMapa = mapa != null;
         }
+        ShadersCore.reloj("mapa");
         ponerValores(w, cam, parcial);
         if (!TERRENO_AJENO) {
             poner();
@@ -277,6 +281,7 @@ public final class Sombreado {
         if (ShadersCore.calidad() > ShadersCore.PATATA) {
             cieloUltra(mc, w);
         }
+        ShadersCore.reloj("cielo");
     }
 
     /** De qué color y qué tan fuerte es la luz del sol (o de la luna) a esta hora, con este clima. */
