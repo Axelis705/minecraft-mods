@@ -57,7 +57,10 @@ vec3 finalUltra(vec2 s, float brilloFuerza, float exposicion, float saturacion, 
     // el ojo se abre en lo oscuro, sin quemar lo que da luz
     float alto = max(c.r, max(c.g, c.b));
     c *= mix(exposicion, min(exposicion, 1.04), smoothstep(0.2, 0.75, alto));
-    c = mix(c, pelicula(c * 0.82), 0.62);
+    // la curva va sobre el canal más alto, para que la lava siga naranja y el oro amarillo en vez de volverse blancos
+    alto = max(max(c.r, max(c.g, c.b)), 0.0001);
+    vec3 fiel = c / alto * pelicula(vec3(alto * 0.80)).r;
+    c = mix(c, mix(fiel, pelicula(c * 0.80), 0.30), 0.70);
     float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
     c = mix(vec3(l), c, saturacion);
     c *= mix(sombras, luces, smoothstep(0.05, 0.75, l));

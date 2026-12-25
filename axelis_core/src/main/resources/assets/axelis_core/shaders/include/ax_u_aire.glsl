@@ -18,7 +18,7 @@ vec4 aireUltra(vec3 v, bool cielo, float ruido, vec3 niebla) {
     float mu = max(dot(mira, SolDir), 0.0);
     // se nota mirando hacia el sol; de espaldas casi nada (si no, todo se ve lavado)
     float fase = 0.035 + 0.62 * pow(mu, 3.0) + 0.55 * pow(mu, 14.0);
-    vec3 delAire = aireDe(normalize(vec3(mira.x, max(mira.y, 0.02), mira.z)), niebla);
+    vec3 delAire = aireDe(normalize(vec3(mira.x, nether ? mira.y : max(mira.y, 0.02), mira.z)), niebla);
     vec3 suma = vec3(0.0);
     float pasa = 1.0, rayo = 0.0, antes = 0.0;
     const int N = 32;
@@ -37,8 +37,8 @@ vec4 aireUltra(vec3 v, bool cielo, float ruido, vec3 niebla) {
         } else if (nether) {
             // humo que sube despacio, encendido por la lava
             float h = ruido3(w * 0.055 + vec3(Tiempo * 0.10, -Tiempo * 0.22, Tiempo * 0.05)) * 0.65 + ruido3(w * 0.14 + vec3(0.0, -Tiempo * 0.40, 0.0)) * 0.35;
-            denso = 0.003 + 0.034 * smoothstep(0.40, 0.85, h);
-            c = niebla * 1.55 + vec3(0.95, 0.30, 0.05) * exp(-max(w.y - 31.0, 0.0) / 12.0) * 0.75;
+            denso = 0.0012 + 0.024 * smoothstep(0.46, 0.80, h) * smoothstep(4.0, 22.0, d);
+            c = delAire * 1.25 + vec3(0.80, 0.24, 0.04) * exp(-max(w.y - 31.0, 0.0) / 9.0) * 0.40;
         } else if (end) {
             // el vacío tiene bruma, y sube en jirones hasta la orilla de las islas
             float h = ruido3(w * 0.030 + vec3(Tiempo * 0.06, 0.0, Tiempo * 0.04)) * 0.7 + ruido3(w * 0.085 - Tiempo * 0.05) * 0.3;
@@ -47,7 +47,7 @@ vec4 aireUltra(vec3 v, bool cielo, float ruido, vec3 niebla) {
         } else {
             float bajo = exp(-max(w.y - 63.0, 0.0) / 9.0);
             float h = ruido3(w * 0.045 + vec3(Tiempo * 0.12, 0.0, Tiempo * 0.05));
-            denso = (0.0006 + (0.013 * nar + 0.006 * (1.0 - dia)) * bajo * smoothstep(0.25, 0.85, h) * step(-20.0, w.y) + 0.004 * Lluvia) * Ojo;
+            denso = (0.0006 + (0.013 * nar + 0.006 * (1.0 - dia)) * bajo * smoothstep(0.25, 0.85, h) * step(-20.0, w.y) + 0.0016 * Lluvia) * Ojo;
             c = delAire * 0.92 + SolColor * s * SombraFuerza * fase * 0.9;
         }
         float tapa = 1.0 - exp(-denso * largo);

@@ -54,6 +54,7 @@ layout(std140) uniform AxLuz {
 #define SolPantalla AxSolPantalla.xyz
 #define RayosFuerza AxSolPantalla.w
 #define Neblina AxNeblina.w
+#define NeblinaColor AxNeblina.rgb
 #define OclusionFuerza AxVarios.x
 #define Lejos AxVarios.y
 

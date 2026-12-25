@@ -47,7 +47,7 @@ vec4 escenaUltra(vec2 s, vec3 niebla) {
         float propio = 1.0 - clamp(c.a, 0.0, 1.0);
         float o = mix(1.0, texture(Oclusion, t).r, OclusionFuerza * (1.0 - propio));
         // los rincones se van a un tono frío (cálido en el Nether), no a gris
-        vec3 hondo = Dim > 0.5 && Dim < 1.5 ? vec3(0.78, 0.60, 0.56) : vec3(0.60, 0.65, 0.80);
+        vec3 hondo = Dim > 0.5 && Dim < 1.5 ? vec3(0.62, 0.52, 0.56) : vec3(0.60, 0.65, 0.80);
         c.rgb *= mix(hondo * o, vec3(1.0), o);
         if (agua) {
             c.rgb *= 1.0 + ondaDeLuz((v + Mundo).xz * 0.95 + (v.y + Mundo.y) * vec2(0.4, 0.3), Tiempo) * 0.55 * Ojo * diaDe(SolReal.y) * exp(-lejos * 0.05);

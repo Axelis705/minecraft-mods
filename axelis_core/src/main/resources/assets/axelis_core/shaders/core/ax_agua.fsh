@@ -17,7 +17,6 @@ uniform float Ondas;
 uniform vec2 Pantalla;
 uniform vec3 CieloColor;
 uniform vec3 AguaTinte;
-uniform float EnAgua;
 uniform float Reflejos;
 
 in float distancia;

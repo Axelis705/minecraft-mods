@@ -355,6 +355,7 @@ package com.axeliscore.shaders.client;
 //$$             }
 //$$             mapaAhora.set(mapaMat).translate((float) (cam.pos.x - mapaDesde.x), (float) (cam.pos.y - mapaDesde.y), (float) (cam.pos.z - mapaDesde.z));
 //$$             Mascara26.vista();
+//$$             ruido();                        // se arma aquí: con un paso abierto Minecraft no deja
 //$$             escribirNumeros(mc, cam);
 //$$             if (dibujar) {
 //$$                 dibujarMapa(mc, cam.pos, criaturas, terreno);
@@ -497,7 +498,7 @@ package com.axeliscore.shaders.client;
 //$$             b.putVec4(brilloSol[0] * ks, brilloSol[1] * ks, brilloSol[2] * ks, volumen ? 0.85F * fuerzaSol : 0);
 //$$             b.putVec4(x, y, ve, ultra ? k * Tono.RAYOS * 0.42F : Tono.RAYOS * 0.55F);
 //$$             b.putVec4(niebla.x, niebla.y, niebla.z, k * Tono.NEBLINA * (ultra ? 0.8F : cielo ? 0.55F : 0.25F));
-//$$             b.putVec4(enFluido ? 0F : ultra ? 0.85F : 0.65F, Math.max(64F, mc.gameRenderer.gameRenderState().optionsRenderState.renderDistance * 16F),
+//$$             b.putVec4(enFluido ? 0F : ultra ? 0.62F : 0.65F, Math.max(64F, mc.gameRenderer.gameRenderState().optionsRenderState.renderDistance * 16F),
 //$$                     k * deDia * (1 - lluvia), ultra ? 1.35F : 1F);
 //$$             b.putVec4(cam.fogType == FogType.WATER ? 1 : 0, 1, 0.72F + 0.20F * deDia, ultra ? f[1] : Tono.EXPOSICION * (cielo ? 1F : Tono.SIN_CIELO));
 //$$             if (ultra) {
@@ -610,7 +611,7 @@ package com.axeliscore.shaders.client;
 //$$         }
 //$$         try {
 //$$             RenderTarget p = Minecraft.getInstance().gameRenderer.mainRenderTarget();
-//$$             if (aire > 0.5F && lugar != NETHER) {
+//$$             if (aire > 0.5F) {
 //$$                 TextureTarget n = lienzo("nubes", 2);
 //$$                 if (lugar == NORMAL) {
 //$$                     paso("unubes", "", "", n);

@@ -19,15 +19,15 @@ final class Tono {
     // ---------------------------------------------------------------- (ultra) el cielo y el aire propios
 
     /** Hacia dónde está la estrella tapada del End, su luz y la de la nebulosa. */
-    static final float[] ESTRELLA = {0.42F, 0.46F, -0.78F}, LUZ_END = {0.86F, 0.66F, 1.06F}, CIELO_END = {0.255F, 0.185F, 0.375F};
+    static final float[] ESTRELLA = {0.42F, 0.46F, -0.78F}, LUZ_END = {0.70F, 0.62F, 0.90F}, CIELO_END = {0.185F, 0.150F, 0.300F};
 
     /** Resplandor, exposición, color, contraste y viñeta de la calidad ultra. (lugar: 0 mundo normal, 1 Nether, 2 End, 3 otro) */
     static float[] ultra(int lugar, float deDia, float ojo) {
         return switch (lugar) {
-            case 1 -> new float[]{1.05F, 1.55F, 1.10F, 1.06F, 0.16F};
-            case 2 -> new float[]{1.15F, 1.30F, 1.12F, 1.06F, 0.16F};
+            case 1 -> new float[]{0.95F, 1.50F, 1.02F, 1.10F, 0.18F};
+            case 2 -> new float[]{0.85F, 1.22F, 1.12F, 1.10F, 0.18F};
             // en una cueva el ojo se abre; de noche también, un poco
-            case 0 -> new float[]{0.80F + 1.5F * (1 - deDia), 1.06F + 0.26F * (1 - ojo) + 0.22F * (1 - deDia) * ojo, 1.15F, 1.08F, 0.18F};
+            case 0 -> new float[]{0.60F + 1.4F * (1 - deDia), 1.08F + 0.24F * (1 - ojo) + 0.16F * (1 - deDia) * ojo, 1.17F, 1.14F, 0.18F};
             default -> new float[]{0.95F, 1.25F, 1.14F, 1.05F, 0.16F};
         };
     }
@@ -36,7 +36,7 @@ final class Tono {
     static float[] horizonte(float solY, float lluvia) {
         float t = Math.max(0, Math.min(1, (solY + 0.12F) / 0.36F)), dia = t * t * (3 - 2 * t);
         float n = (solY - 0.03F) / 0.17F, nar = (float) Math.exp(-n * n) * (1 - lluvia) * 0.92F;
-        float[] noche = {0.045F, 0.075F, 0.155F}, claro = {0.60F, 0.785F, 0.94F}, tarde = {0.75F, 0.45F, 0.38F}, gris = {0.42F, 0.47F, 0.53F}, c = new float[3];
+        float[] noche = {0.045F, 0.075F, 0.155F}, claro = {0.60F, 0.785F, 0.94F}, tarde = {0.78F, 0.40F, 0.30F}, gris = {0.42F, 0.47F, 0.53F}, c = new float[3];
         for (int i = 0; i < 3; i++) {
             float v = noche[i] + (claro[i] - noche[i]) * dia;
             v += (tarde[i] - v) * nar;

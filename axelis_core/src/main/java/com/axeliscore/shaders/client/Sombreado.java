@@ -453,7 +453,7 @@ public final class Sombreado {
 
     /** El cielo de la calidad ultra, encima del de Minecraft y antes de todo lo demás. */
     private static void cieloUltra(Minecraft mc, ClientLevel w) {
-        if (aire < 0.5F || lugar == NETHER || NUESTROS.get("ax_u_cielo") == null) {
+        if (aire < 0.5F || NUESTROS.get("ax_u_cielo") == null) {
             return;
         }
         RenderTarget p = mc.getMainRenderTarget();
@@ -992,7 +992,7 @@ public final class Sombreado {
         // de día solo resplandece lo que da luz; de noche también lo claro
         // (con Embeddium no se sabe qué da luz: se toma lo más claro)
         u(br, "Umbral").set(TERRENO_AJENO ? 0.55F + 0.38F * deDia : 0.72F + 0.20F * deDia);
-        u(br, "DeBloques").set(TERRENO_AJENO ? 0F : ultra ? 2F : 1F);
+        u(br, "DeBloques").set(TERRENO_AJENO ? 0F : ultra && mc.level.getRainLevel(1) < 0.05F ? 2F : 1F);
         br.process(0);
         paso("ax_baja", "baja2", b1, b2).process(0);
         paso("ax_baja", "baja3", b2, b3).process(0);
@@ -1018,7 +1018,7 @@ public final class Sombreado {
         boolean enFluido = mc.gameRenderer.getMainCamera().getFluidInCamera() != net.minecraft.world.level.material.FogType.NONE;
         s.safeGetUniform("Neblina").set(enFluido ? 0F : Tono.NEBLINA * 0.8F);
         s.safeGetUniform("RayosFuerza").set(enFluido ? 0F : Tono.RAYOS * 0.42F);
-        s.safeGetUniform("OclusionFuerza").set(enFluido ? 0F : 0.85F);
+        s.safeGetUniform("OclusionFuerza").set(enFluido ? 0F : 0.62F);
         s.safeGetUniform("Lejos").set(Math.max(64F, mc.options.getEffectiveRenderDistance() * 16F));
         pase("ax_u_escena", t, "Ruido", ruido(), "Fondo", p.getDepthTextureId(), "Entrada", p.getColorTextureId(), "Oclusion", rincones.getColorTextureId(),
                 "Rayos", rayos.getColorTextureId(), "Volumen", v.getColorTextureId());

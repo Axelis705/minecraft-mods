@@ -35,13 +35,14 @@ vec3 luzUltra(vec3 rel, vec3 n, vec3 plana, vec2 luz, float blando, vec3 niebla,
         c = AmbColor * (0.74 + 0.26 * n.y) + SolColor * cara * sol + nada * 0.30;
     } else if (Dim > 0.5 && Dim < 1.5) {
         // el mar de lava alumbra desde abajo; arriba queda el color del aire de cada zona
+        // y una luz fría y suave de arriba le da volumen a todo lo rojo
         float calor = calorEn(rel.y + Mundo.y);
-        vec3 tono = niebla / max(max(niebla.r, max(niebla.g, niebla.b)), 0.05);
-        c = nada * (mix(vec3(1.0), tono, 0.40) * (1.02 + 0.30 * n.y) + vec3(1.0, 0.33, 0.06) * calor * (0.62 - 0.62 * n.y) * 2.6);
+        float forma = 0.62 + 0.42 * n.y + 0.20 * abs(n.z) + 0.05 * abs(n.x);
+        c = nada * (vec3(0.90, 1.0, 1.16) * forma + vec3(1.0, 0.34, 0.06) * calor * (0.55 - 0.55 * n.y) * 2.6);
     } else {
         // lo que mira hacia abajo recibe la luz que rebota del piso
         vec3 rebote = SolColor * vec3(0.95, 1.0, 0.72) * SombraFuerza * 0.17 * (0.5 - 0.5 * n.y);
-        c = cielo * (AmbColor * (0.84 + 0.18 * n.y) + rebote + SolColor * 1.22 * cara * sol) + nada;
+        c = cielo * (AmbColor * (1.0 - 0.22 * SombraFuerza) * (0.84 + 0.18 * n.y) + rebote + SolColor * 1.36 * cara * sol) + nada;
     }
     // cerca de una antorcha la luz es cálida y más fuerte; lejos se apaga antes
     return c + cerca * mix(vec3(0.92), BloqueColor * 1.10, smoothstep(0.10, 0.80, luz.x));
@@ -135,10 +136,10 @@ vec4 lava(vec3 mundo, vec3 n, vec3 tex) {
     vec2 q = p * 0.30 + vec2(capas2(p * 0.17 + t), capas2(p * 0.17 - t + 9.0)) * 2.1;
     float v = capas2(q + vec2(t, -t * 0.7)) / 0.94;
     float vena = 1.0 - abs(capas2(q * 1.7 - t * 1.4) / 0.94 * 2.0 - 1.0);
-    float k = clamp(smoothstep(0.30, 0.72, v) * 0.75 + pow(vena, 5.0) * 0.55 + (max(tex.r, tex.g) - 0.7) * 0.25, 0.0, 1.0);
+    float k = clamp(smoothstep(0.36, 0.78, v) * 0.72 + pow(vena, 6.0) * 0.55 + (max(tex.r, tex.g) - 0.7) * 0.25, 0.0, 1.0);
     vec3 c = mix(vec3(0.24, 0.035, 0.010), vec3(0.93, 0.25, 0.025), smoothstep(0.05, 0.45, k));
     c = mix(c, vec3(1.0, 0.70, 0.20), smoothstep(0.45, 0.95, k));
-    return vec4(c, 0.10 + 0.55 * k);
+    return vec4(c, 0.06 + 0.40 * k);
 }
 
 // ---------------------------------------------------------------- los bloques
@@ -157,7 +158,7 @@ vec4 terrenoUltra(vec4 tex, vec3 tinte, vec3 n, vec2 donde, vec2 luz, vec3 rel, 
         vec3 base = tex.rgb * tinte / mix(1.0, cara, 0.55);
         // qué tan pulido es: lo dice la máscara; con la lluvia todo lo que mira hacia arriba se moja
         float pulido = que == 6 ? clase.y / 255.0 : 0.0, metal = step(0.80, pulido);
-        vec3 nr = blando > 0.5 ? n : relieve(n, rel, donde, que == 6 ? 1.1 : 2.3);
+        vec3 nr = blando > 0.5 ? n : relieve(n, rel, donde, que == 6 ? 0.8 : 1.5);
         float mojado = Dim < 0.5 && blando < 0.5 && luz.y > 0.90 ? Lluvia * smoothstep(0.2, 0.9, n.y) : 0.0, charco = 0.0;
         if (mojado > 0.01) {
             float m = capas2(mundo.xz * 0.21) / 0.94;
@@ -200,11 +201,15 @@ vec4 terrenoUltra(vec4 tex, vec3 tinte, vec3 n, vec2 donde, vec2 luz, vec3 rel, 
             // la parte clara de lo que da luz (la llama, el cristal) brilla por sí sola
             float claro = max(tex.r, max(tex.g, tex.b));
             brillo = smoothstep(0.45, 0.85, claro) * clamp(clase.y / 15.0, 0.0, 1.0);
-            color = mix(color, min(tex.rgb * 1.12, vec3(1.0)), brillo);
+            color = mix(color, tex.rgb * mix(0.98, 1.10, 1.0 - diaDe(SolReal.y)), brillo);
+            brillo *= Dim < 0.5 ? mix(0.75, 0.40, diaDe(SolReal.y) * Ojo) : 0.75;
         }
     }
     if (niebla > 0.004) {
-        vec3 lejos = Dim > 1.5 && Dim < 2.5 ? mix(nieblaColor, cieloEnd(mira, false), AireFuerza) : aireDe(mira, nieblaColor);
+        vec3 lejos = aireDe(mira, nieblaColor);
+        if (Dim > 1.5 && Dim < 2.5 && niebla > 0.45) {
+            lejos = mix(lejos, cieloEnd(mira, false), AireFuerza * smoothstep(0.45, 1.0, niebla));
+        }
         color = mix(color, lejos, niebla);
     }
     return vec4(color, 1.0 - brillo * 0.9 * (1.0 - niebla));

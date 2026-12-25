@@ -12,6 +12,7 @@ uniform float Dim;
 uniform float Nubes;
 uniform float AireFuerza;
 uniform float Ojo;
+uniform float EnAgua;
 uniform float Lluvia;
 uniform float Tiempo;
 uniform vec3 Camara;

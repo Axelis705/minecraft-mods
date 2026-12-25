@@ -52,8 +52,8 @@ vec3 aireNormal(vec3 d) {
     vec3 bajo = mix(vec3(0.045, 0.075, 0.155), vec3(0.60, 0.785, 0.94), dia);
     // al salir y al ponerse: naranja del lado del sol, rosa y morado del otro
     alto = mix(alto, vec3(0.13, 0.17, 0.42), nar * 0.75);
-    bajo = mix(bajo, mix(vec3(0.56, 0.40, 0.56), vec3(1.0, 0.50, 0.17), smoothstep(0.25, 1.0, haciaSol)), nar * 0.92);
-    vec3 medio = mix(mix(alto, bajo, 0.42), mix(vec3(0.42, 0.36, 0.60), vec3(0.93, 0.52, 0.42), smoothstep(0.3, 1.0, haciaSol)), nar * 0.6);
+    bajo = mix(bajo, mix(vec3(0.55, 0.36, 0.56), vec3(1.0, 0.43, 0.09), smoothstep(0.15, 0.95, haciaSol)), nar * 0.96);
+    vec3 medio = mix(mix(alto, bajo, 0.42), mix(vec3(0.38, 0.30, 0.60), vec3(0.96, 0.44, 0.30), smoothstep(0.2, 1.0, haciaSol)), nar * 0.78);
     vec3 c = mix(bajo, medio, smoothstep(0.0, 0.22, h));
     c = mix(c, alto, smoothstep(0.10, 0.85, h));
     // debajo del horizonte, el mismo aire un poco más oscuro
@@ -125,7 +125,7 @@ vec4 nubes(vec3 d, float salto, int pasos, bool fino) {
     float mu = dot(d, luz);
     // de frente al sol la orilla se enciende
     float fase = 0.55 + 0.50 * pow(max(mu, 0.0), 6.0) + 1.1 * pow(max(mu, 0.0), 40.0);
-    vec3 sol = mix(vec3(0.16, 0.21, 0.36), mix(vec3(1.30, 1.22, 1.10), vec3(1.55, 0.72, 0.34), nar), dia) * (1.0 - 0.72 * Lluvia);
+    vec3 sol = mix(vec3(0.16, 0.21, 0.36), mix(vec3(1.30, 1.22, 1.10), vec3(1.75, 0.66, 0.24), nar), dia) * (1.0 - 0.72 * Lluvia);
     vec3 cielo = mix(mix(vec3(0.035, 0.05, 0.10), vec3(0.50, 0.62, 0.80), dia), vec3(0.42, 0.32, 0.46), nar * 0.75) * (1.0 - 0.45 * Lluvia);
     vec3 suma = vec3(0.0);
     float pasa = 1.0, lejos = 0.0, peso = 0.0;
@@ -236,20 +236,20 @@ vec3 cieloEnd(vec3 d, bool todo) {
         c += estrellas(d, 0.075, 95.0) * 1.1 + estrellas(d, 0.12, 180.0) * 0.6;
         if (mu > 0.6) {
             vec3 u = normalize(cross(SolDir, vec3(0.0, 1.0, 0.0))), v = cross(u, SolDir);
-            vec2 q = vec2(dot(d, u), dot(d, v)) / 0.115;
+            vec2 q = vec2(dot(d, u), dot(d, v)) / 0.092;
             q = mat2(0.94, 0.34, -0.34, 0.94) * q;
             float r = length(q);
             // el disco, visto de lado, y la luz que se dobla por encima
             vec2 e = vec2(q.x, q.y * 4.6);
             float re = length(e), ang = atan(e.y, e.x);
-            float vetas = 0.62 + 0.55 * capas2(vec2(ang * 2.2 + Tiempo * 0.10 - re * 1.6, re * 3.4));
+            float vetas = 0.20 + 1.10 * capas2(vec2(ang * 2.2 + Tiempo * 0.10 - re * 1.6, re * 3.4));
             float disco = smoothstep(1.25, 1.55, re) * smoothstep(3.5, 1.7, re) * vetas;
-            float aro = exp(-pow((r - 1.22) * 7.5, 2.0)) * 1.15 + exp(-pow((r - 1.36) * 3.2, 2.0)) * 0.34;
+            float aro = exp(-pow((r - 1.22) * 7.5, 2.0)) * 0.92 + exp(-pow((r - 1.36) * 3.2, 2.0)) * 0.22;
             vec3 caliente = mix(vec3(0.70, 0.34, 1.0), vec3(1.0, 0.90, 0.98), smoothstep(2.7, 1.3, re));
             float delante = step(q.y, 0.0);
             c *= smoothstep(0.98, 1.06, r);
             c += vec3(1.0, 0.86, 1.0) * aro;
-            c = mix(c, c + caliente * disco * 1.7, max(delante, smoothstep(0.98, 1.06, r)));
+            c = mix(c, c + caliente * disco * 1.15, max(delante, smoothstep(0.98, 1.06, r)));
         }
     }
     c += vec3(0.58, 0.34, 0.92) * (pow(max(mu, 0.0), 18.0) * 0.24 + pow(max(mu, 0.0), 3.0) * 0.09);
@@ -258,6 +258,16 @@ vec3 cieloEnd(vec3 d, bool todo) {
 
 /* De qué color se pone lo lejano hacia ese lado. */
 vec3 aireDe(vec3 d, vec3 niebla) {
+    if (EnAgua > 0.5) {
+        // bajo el agua: verde azulado, más claro hacia la superficie
+        return mix(vec3(0.008, 0.075, 0.115), vec3(0.030, 0.270, 0.330), smoothstep(-0.6, 0.9, d.y)) * (0.25 + 0.75 * diaDe(SolReal.y)) * (0.35 + 0.65 * Ojo);
+    }
+    if (Dim > 0.5 && Dim < 1.5) {
+        // el Nether: el color de cada zona, menos chillón, y abajo el resplandor del mar de lava
+        float gris = dot(niebla, vec3(0.4, 0.4, 0.2));
+        vec3 c = mix(vec3(gris), niebla, 0.72) * (0.85 + 0.35 * smoothstep(-0.2, 0.7, d.y));
+        return mix(niebla, c + vec3(0.52, 0.15, 0.025) * exp(-max(Mundo.y - 31.0, 0.0) / 30.0) * smoothstep(0.18, -0.35, d.y), AireFuerza);
+    }
     if (Dim < 0.5) {
         return mix(niebla, aireNormal(d), AireFuerza);
     }
