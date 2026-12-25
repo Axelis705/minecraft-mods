@@ -214,9 +214,9 @@ final class ShadersScenario {
             }
         }
         t.photo("sombras_sin_recorte", 9000, () -> {
-            Minecraft.getInstance().options.renderDistance().set(16);
             com.axeliscore.shaders.client.Enterrado.apagado = true;
             ShadersCore.medir = true;
+            ShadersCore.tiempos();
         });
         t.add("tiempos", 9000, () -> {
             t.log("TIEMPOS completo pedazos=" + pedazos() + " " + ShadersCore.tiempos());
