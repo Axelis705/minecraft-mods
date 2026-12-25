@@ -1,0 +1,8 @@
+N-06A 360 cuadros a 60 fps 15M
+N-06B 360 cuadros a 60 fps 20M
+N-07A 360 cuadros a 60 fps 2.8M
+N-07B 360 cuadros a 60 fps 1.6M
+N-08A 480 cuadros a 60 fps 1.3M
+N-08B 480 cuadros a 60 fps 1.3M
+N-09A 480 cuadros a 60 fps 38M
+N-09B 480 cuadros a 60 fps 4.9M
