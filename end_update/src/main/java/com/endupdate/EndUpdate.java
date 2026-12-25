@@ -38,6 +38,11 @@ public class EndUpdate {
     public static final RegistryObject<EntityType<Cadena>> CADENA = ENTIDADES.register("cadena", () -> Reg.entity(MODID, "cadena", EntityType.Builder
             .<Cadena>of(Cadena::new, MobCategory.MISC).sized(2.2F, 2.2F).fireImmune().noSave().clientTrackingRange(16).updateInterval(1)));
 
+    public static final RegistryObject<EntityType<com.endupdate.dragon.Efecto>> EFECTO = ENTIDADES.register("efecto", () -> Reg.entity(MODID, "efecto", EntityType.Builder
+            .<com.endupdate.dragon.Efecto>of(com.endupdate.dragon.Efecto::new, MobCategory.MISC).sized(1F, 1F).fireImmune().noSave().clientTrackingRange(16).updateInterval(1)));
+    public static final RegistryObject<EntityType<com.endupdate.dragon.Campana>> CAMPANA = ENTIDADES.register("campana", () -> Reg.entity(MODID, "campana", EntityType.Builder
+            .<com.endupdate.dragon.Campana>of(com.endupdate.dragon.Campana::new, MobCategory.MISC).sized(3.4F, 4F).fireImmune().clientTrackingRange(12)));
+
     public EndUpdate(FMLJavaModLoadingContext context) {
         AxelisCore.use(MODID);
         AxelisCore.estiloAxelis(MODID);
@@ -57,7 +62,7 @@ public class EndUpdate {
         });
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(Comandos::registrar);
         //#endif
-        com.axeliscore.AxelisCore.onServerTick(com.endupdate.dragon.Pelea::callarBarra);
+        com.axeliscore.AxelisCore.onServerTick(com.endupdate.dragon.Pelea::tick);
         ENTIDADES.register(bus);
         dragonNuevo();
         entrada();

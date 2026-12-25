@@ -32,7 +32,7 @@ void main() {
     if (que == 2 || que == 5) {
         // una planta son dos hojas cruzadas: la que queda de canto solo se vería como una raya punteada
         vec3 g = cross(dFdx(rel), dFdy(rel));
-        if (abs(dot(normalize(rel), g)) < 0.05 * length(g)) {
+        if (abs(dot(normalize(rel), g)) < (0.045 + 0.065 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))))) * length(g)) {
             discard;
         }
     }

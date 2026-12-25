@@ -9,6 +9,7 @@ import com.axeliscore.plat.client.VB;
 import com.endupdate.EndUpdate;
 import com.endupdate.dragon.Cadena;
 import com.endupdate.dragon.Guardian;
+import com.endupdate.dragon.Vuelta;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -31,6 +32,7 @@ import java.util.List;
  */
 public class GuardianRenderer extends JefeRenderer<Guardian> {
     private static final ResourceLocation CADENA = Ids.rl(EndUpdate.MODID, "textures/entity/cadena.png");
+    private static final ResourceLocation BRILLO = Ids.rl(EndUpdate.MODID, "textures/entity/dragon_end_brillo.png"), GEO_BRILLO = Ids.rl(EndUpdate.MODID, "geo/dragon_end_brillo.geo.json");
     private static final float PASO = 0.80F;
 
     /** El eslabón del collar, contado desde los pies del dragón (en ejes del mundo). */
@@ -41,8 +43,18 @@ public class GuardianRenderer extends JefeRenderer<Guardian> {
         super(c, EndUpdate.MODID, "dragon_end", 3.5F, 2.0F, 1);
     }
 
+    /** Al pegarle no se pinta de rosa entero (es enorme): solo un destello claro que se apaga. Y se anota cuánto le brilla lo que le arde. */
+    @Override
+    protected void fill(Guardian e, float pt, Snap s) {
+        super.fill(e, pt, s);
+        s.overlay = OverlayTexture.pack(OverlayTexture.u(e.deathTime > 0 ? 0F : 0.34F * Math.max(0, e.hurtTime - pt) / 10F), OverlayTexture.v(false));
+        s.host.data.put("brillo", e.latido(pt));
+    }
+
     @Override
     protected void drawExtra(Snap s, Geo geo, GeoRenderer.Frame f, PoseStack ps, Draw d) {
+        // lo que arde (corazón, ojos, grietas, cristales, letras del collar) va encima, a plena luz
+        ArdeRenderer.arde(s, geo, f, d, GEO_BRILLO, BRILLO);
         int b = geo.bone("cadena");
         if (base != null && b >= 0) {
             PoseStack h = new PoseStack();
@@ -57,26 +69,68 @@ public class GuardianRenderer extends JefeRenderer<Guardian> {
         return LightTexture.pack(Math.max(9, LightTexture.block(light)), LightTexture.sky(light));
     }
 
-    /** Los puntos de la cadena contados desde los pies del dragón, menos el primero (que sale del hueso del collar), o null. */
+    /** Lo que hace falta de la cadena para dibujarla en un cuadro (todo en el lugar del mundo donde está). */
+    private record Colgante(Vec3 punta, BlockPos torre, double giro, float avance, int tensa, boolean suelta, Vec3 yo, float t) {
+    }
+
     private static Colgante colgante(Guardian e, float pt) {
         Cadena c = e.cadena();
         if (c == null || c.isRemoved()) {
             return null;
         }
         Vec3 yo = new Vec3(Mth.lerp(pt, e.xo, e.getX()), Mth.lerp(pt, e.yo, e.getY()), Mth.lerp(pt, e.zo, e.getZ()));
-        Vec3 punta = new Vec3(Mth.lerp(pt, c.xo, c.getX()), Mth.lerp(pt, c.yo, c.getY()), Mth.lerp(pt, c.zo, c.getZ())).subtract(yo).add(0, 1.0, 0);
-        return new Colgante(punta, c.torre(), yo, e.tickCount + pt);
-    }
-
-    /** Lo que hace falta de la cadena para dibujarla en un cuadro. */
-    private record Colgante(Vec3 punta, BlockPos torre, Vec3 yo, float t) {
+        var p = c.portador();
+        Vec3 punta;
+        if (p != null) {
+            // sale de su mano; en primera persona, de la esquina donde se ve la mano
+            var mc = net.minecraft.client.Minecraft.getInstance();
+            Vec3 mira = Vec3.directionFromRotation(0, p.getViewYRot(pt)), lado = new Vec3(-mira.z, 0, mira.x);
+            punta = p == mc.player && mc.options.getCameraType().isFirstPerson() ? p.getEyePosition(pt).add(mira.scale(0.55)).add(lado.scale(0.42)).add(0, -0.55, 0)
+                    : p.getPosition(pt).add(0, 0.95, 0).add(mira.scale(0.35)).add(lado.scale(0.3));
+        } else {
+            punta = new Vec3(Mth.lerp(pt, c.xo, c.getX()), Mth.lerp(pt, c.yo, c.getY()), Mth.lerp(pt, c.zo, c.getZ())).add(0, c.fija() ? 0 : 1.0, 0);
+        }
+        return new Colgante(punta, c.torre(), c.giro(), c.avance(), c.tensa(), p == null && !c.fija(), yo, e.tickCount + pt);
     }
 
     private void colgar(Colgante c, PoseStack ps, Draw d, int light) {
-        if (c != null) {
-            cadena(ps, d.cutout(CADENA), camino(new Vec3(collar.x, collar.y, collar.z), c.punta, c.torre, c.yo, c.t), light, c.torre == null);
-            d.flush();
+        if (c == null) {
+            return;
         }
+        Vec3 a = c.punta, b = c.yo.add(collar.x, collar.y, collar.z);
+        List<Vec3> l;
+        if (c.torre != null) {
+            BlockPos t = c.torre;
+            l = new Vuelta(t.getX() + 0.5, t.getZ() + 0.5, t.getY() + 1.5).alDibujar(a, b, c.giro).camino(a, b);
+        } else {
+            l = floja(b, a, c.suelta, c.tensa > 0, c.t);
+        }
+        for (int i = 0; i < l.size(); i++) {
+            l.set(i, l.get(i).subtract(c.yo));
+        }
+        // antes de un tirón se pone al rojo; mientras más enredada, más dorada
+        float rojo = c.tensa > 0 ? 0.55F + 0.45F * (float) Math.sin(c.t * 1.7F) : 0;
+        verde = (int) (255 - 175 * rojo);
+        azul = (int) (255 - 200 * rojo - 90 * c.avance * (1 - rojo));
+        cadena(ps, d.cutout(CADENA), l, c.tensa > 0 || c.avance > 0 ? Math.max(light, 0xB000B0) : light, c.suelta);
+        d.flush();
+        verde = 255;
+        azul = 255;
+    }
+
+    private static int verde = 255, azul = 255;
+
+    /** Colgando libre, o de la mano de alguien: hace panza si está floja y se mece. */
+    private static List<Vec3> floja(Vec3 a, Vec3 b, boolean suelta, boolean tensa, float t) {
+        List<Vec3> l = new ArrayList<>();
+        double lejos = a.distanceTo(b), panza = tensa ? 0 : Math.max(0, Math.min(3.0, ((suelta ? 14 : 24) - lejos) * 0.35)) * Math.min(1, Math.hypot(b.x - a.x, b.z - a.z) / 5);
+        Vec3 lado = new Vec3(-(b.z - a.z), 0, b.x - a.x).normalize();
+        int n = 24;
+        for (int i = 0; i <= n; i++) {
+            double k = i / (double) n, m = 4 * k * (1 - k);
+            l.add(a.lerp(b, k).add(lado.scale(Math.sin(t * (tensa ? 2.6 : 0.16) + k * (tensa ? 14 : 5)) * (tensa ? 0.10 : 0.16) * m)).add(0, -panza * m, 0));
+        }
+        return l;
     }
 
     //#if MC >= 26.1
@@ -117,28 +171,6 @@ public class GuardianRenderer extends JefeRenderer<Guardian> {
         colgar(colgante(e, pt), ps, new Draw(buf), light);
     }
     //#endif
-
-    /** Los puntos por donde pasa la cadena. */
-    private static List<Vec3> camino(Vec3 a, Vec3 b, BlockPos p, Vec3 yo, float t) {
-        List<Vec3> l = new ArrayList<>();
-        double lejos = a.distanceTo(b), floja = p != null ? 0 : Math.max(0, Math.min(3.0, (14 - lejos) * 0.35)) * Math.min(1, Math.hypot(b.x - a.x, b.z - a.z) / 5);
-        Vec3 lado = new Vec3(-(b.z - a.z), 0, b.x - a.x).normalize();
-        int n = 24;
-        for (int i = 0; i <= n; i++) {
-            double k = i / (double) n, m = 4 * k * (1 - k);
-            l.add(a.lerp(b, k).add(lado.scale(p != null ? 0 : Math.sin(t * 0.16 + k * 5) * 0.16 * m)).add(0, -floja * m, 0));
-        }
-        if (p != null) {
-            // dos vueltas y media alrededor de la torre
-            Vec3 o = new Vec3(p.getX() + 0.5, 0, p.getZ() + 0.5).subtract(yo.x, 0, yo.z);
-            double r = p.getY() + 0.75, g = Math.atan2(b.z - o.z, b.x - o.x);
-            for (int i = 1; i <= 70; i++) {
-                double x = g + i * Math.PI * 5 / 70;
-                l.add(new Vec3(o.x + Math.cos(x) * r, b.y - i * 0.034, o.z + Math.sin(x) * r));
-            }
-        }
-        return l;
-    }
 
     private static void cadena(PoseStack ps, VB v, List<Vec3> l, int light, boolean anillo) {
         double falta = 0;
@@ -206,7 +238,7 @@ public class GuardianRenderer extends JefeRenderer<Guardian> {
     private static void q(PoseStack.Pose m, VB v, int light, float u0, float u1, float nx, float ny, float nz, float... p) {
         float[] us = {u0, u1, u1, u0}, vs = {1, 1, 0, 0};
         for (int i = 0; i < 4; i++) {
-            v.v(m, p[i * 3], p[i * 3 + 1], p[i * 3 + 2], 255, 255, 255, 255, us[i], vs[i], OverlayTexture.NO_OVERLAY, light, nx, ny, nz);
+            v.v(m, p[i * 3], p[i * 3 + 1], p[i * 3 + 2], 255, verde, azul, 255, us[i], vs[i], OverlayTexture.NO_OVERLAY, light, nx, ny, nz);
         }
     }
 }

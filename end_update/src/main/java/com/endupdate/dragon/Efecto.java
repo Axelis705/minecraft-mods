@@ -1,0 +1,276 @@
+package com.endupdate.dragon;
+
+import com.axeliscore.combat.Combate;
+import com.axeliscore.fx.Fx;
+import com.axeliscore.plat.Plat;
+import com.endupdate.EndUpdate;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.HashSet;
+import java.util.Set;
+import java.util.UUID;
+
+/**
+ * Lo que sueltan los ataques del dragón: agujas de cristal que caen, espinas que brotan del piso, el rayo de su boca, su fuego, el fuego
+ * que se queda en el suelo, la onda de su rugido y la estrella que carga antes de estallar. Todo es una sola entidad con un tipo: el
+ * dibujo está en {@code client/EfectoRenderer}. No se guarda con el mundo.
+ */
+public class Efecto extends Entity {
+    public static final int AGUJA = 0, ESPINA = 1, RAYO = 2, NOVA = 3, ONDA = 4, FUEGO = 5, LLAMA = 6, ESTALLIDO = 7;
+    private static final EntityDataAccessor<Integer> TIPO = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DURA = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.INT);
+    /** Dos medidas (según el tipo) y hacia dónde llega (el rayo y la llama; contado desde el centro del mundo). */
+    private static final EntityDataAccessor<Float> A = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> B = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> HX = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> HY = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.FLOAT);
+    private static final EntityDataAccessor<Float> HZ = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.FLOAT);
+
+    // ---- (servidor)
+    private Guardian dueno;
+    private float dano;
+    private final Set<UUID> tocados = new HashSet<>();
+    // ---- (cliente) para dibujar sin saltos
+    public Vec3 hastaAntes;
+
+    public Efecto(EntityType<? extends Efecto> t, Level l) {
+        super(t, l);
+        this.noPhysics = true;
+        //#if MC < 1.21.2
+        this.noCulling = true;
+        //#endif
+        setNoGravity(true);
+    }
+
+    private static Efecto nuevo(Guardian g, int tipo, Vec3 p, int dura, float a, float b, float dano) {
+        Efecto e = Plat.create(EndUpdate.EFECTO.get(), (ServerLevel) g.level());
+        e.setPos(p.x, p.y, p.z);
+        e.entityData.set(TIPO, tipo);
+        e.entityData.set(DURA, dura);
+        e.entityData.set(A, a);
+        e.entityData.set(B, b);
+        e.dueno = g;
+        e.dano = dano;
+        g.level().addFreshEntity(e);
+        return e;
+    }
+
+    /** Una aguja que cae del cielo y llega al piso a los {@code ticks}; luego se queda clavada un momento y se rompe. */
+    static Efecto aguja(Guardian g, Vec3 piso, int ticks, float alto) {
+        return nuevo(g, AGUJA, piso, ticks + 46, ticks, alto, 0);
+    }
+
+    /** Una espina que brota del piso a los {@code ticks}. */
+    static Efecto espina(Guardian g, Vec3 piso, int ticks, float alto) {
+        return nuevo(g, ESPINA, piso, ticks + 34, ticks, alto, 0);
+    }
+
+    /** Fuego que se queda en el piso y quema a quien lo pisa. */
+    static Efecto fuego(Guardian g, Vec3 piso, float radio, int ticks, float dano) {
+        return nuevo(g, FUEGO, piso, ticks, radio, 0, dano);
+    }
+
+    /** Un anillo que se abre por el piso a {@code rapidez} bloques por tick; se esquiva saltando. */
+    static Efecto onda(Guardian g, Vec3 piso, float rapidez, float radio, float dano) {
+        return nuevo(g, ONDA, piso, Math.round(radio / rapidez), rapidez, radio, dano);
+    }
+
+    static Efecto rayo(Guardian g, Vec3 boca, Vec3 hasta, int avisa, int ticks) {
+        Efecto e = nuevo(g, RAYO, boca, ticks, avisa, 0, 0);
+        e.hasta(hasta);
+        return e;
+    }
+
+    static Efecto llama(Guardian g, Vec3 boca, Vec3 hasta, int ticks) {
+        Efecto e = nuevo(g, LLAMA, boca, ticks, 0, 0, 0);
+        e.hasta(hasta);
+        return e;
+    }
+
+    /** La estrella que carga frente al pecho: crece hasta {@code radio}. */
+    static Efecto nova(Guardian g, Vec3 p, int ticks, float radio) {
+        return nuevo(g, NOVA, p, ticks, radio, 0, 0);
+    }
+
+    static Efecto estallido(Guardian g, Vec3 p, float radio) {
+        return nuevo(g, ESTALLIDO, p, 34, radio, 0, 0);
+    }
+
+    void hasta(Vec3 v) {
+        entityData.set(HX, (float) v.x);
+        entityData.set(HY, (float) v.y);
+        entityData.set(HZ, (float) v.z);
+    }
+
+    public int tipo() {
+        return entityData.get(TIPO);
+    }
+
+    public int dura() {
+        return entityData.get(DURA);
+    }
+
+    public float a() {
+        return entityData.get(A);
+    }
+
+    public float b() {
+        return entityData.get(B);
+    }
+
+    public Vec3 hasta() {
+        return new Vec3(entityData.get(HX), entityData.get(HY), entityData.get(HZ));
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide()) {
+            hastaAntes = hastaAntes == null ? hasta() : hastaAntes.lerp(hasta(), 0.55);
+            //#if MC >= 26.1
+            //$$ getInterpolation().interpolate();
+            //#else
+            if (pasos > 0) {
+                setPos(getX() + (lx - getX()) / pasos, getY() + (ly - getY()) / pasos, getZ() + (lz - getZ()) / pasos);
+                pasos--;
+            }
+            //#endif
+            return;
+        }
+        ServerLevel l = (ServerLevel) level();
+        if (dueno == null || dueno.isRemoved() || tickCount > dura()) {
+            discard();
+            return;
+        }
+        int t = tipo();
+        if ((t == AGUJA || t == ESPINA) && tickCount == (int) a()) {
+            Combate.sonido(l, position(), t == AGUJA ? "end_update:cristal.clava" : "end_update:cristal.brota", 1.6F, 0.85F + random.nextFloat() * 0.3F);
+            Fx.shakeNear(this, 9, 0.35F, 8);
+        } else if ((t == AGUJA || t == ESPINA) && tickCount == dura() - 1) {
+            Combate.sonido(l, position(), "end_update:cristal.rompe", 0.9F, 0.9F + random.nextFloat() * 0.3F);
+        } else if (t == FUEGO && tickCount > 6 && tickCount % 10 == 0) {
+            for (Player p : l.players()) {
+                double dx = p.getX() - getX(), dz = p.getZ() - getZ();
+                if (Combate.blanco(dueno, p) && dx * dx + dz * dz < (a() + 0.3) * (a() + 0.3) && Math.abs(p.getY() - getY()) < 1.3) {
+                    dueno.pegar(p, dano);
+                }
+            }
+        } else if (t == ONDA) {
+            double r = a() * tickCount;
+            for (Player p : l.players()) {
+                double d = Math.hypot(p.getX() - getX(), p.getZ() - getZ());
+                if (Combate.blanco(dueno, p) && Math.abs(d - r) < 1.1 && !tocados.contains(p.getUUID())) {
+                    double piso = Combate.suelo(l, p.position().add(0, 0.3, 0));
+                    if (p.getY() - piso < 0.55) {
+                        tocados.add(p.getUUID());
+                        dueno.pegar(p, dano);
+                        Combate.empujarDesde(p, position(), 1.1, 0.55);
+                    }
+                }
+            }
+        }
+    }
+
+    // (cliente) llega a cada lugar en 2 ticks: la estrella y el rayo siguen al dragón sin brincar
+    //#if MC >= 26.1
+    //$$ @Override
+    //$$ protected net.minecraft.world.entity.InterpolationHandler createInterpolationHandler() {
+    //$$     return net.minecraft.world.entity.SteppedInterpolationHandler.create(this);
+    //$$ }
+    //#else
+    private int pasos;
+    private double lx, ly, lz;
+
+    @Override
+    //#if MC >= 1.20.2
+    //$$ public void lerpTo(double x, double y, double z, float yaw, float pitch, int n) {
+    //#else
+    public void lerpTo(double x, double y, double z, float yaw, float pitch, int n, boolean tp) {
+    //#endif
+        lx = x;
+        ly = y;
+        lz = z;
+        pasos = 2;
+    }
+    //#endif
+
+    //#if MC >= 1.20.5
+    //$$ @Override
+    //$$ protected void defineSynchedData(SynchedEntityData.Builder b) {
+    //$$     b.define(TIPO, 0);
+    //$$     b.define(DURA, 20);
+    //$$     b.define(A, 0F);
+    //$$     b.define(B, 0F);
+    //$$     b.define(HX, 0F);
+    //$$     b.define(HY, 0F);
+    //$$     b.define(HZ, 0F);
+    //$$ }
+    //#else
+    @Override
+    protected void defineSynchedData() {
+        entityData.define(TIPO, 0);
+        entityData.define(DURA, 20);
+        entityData.define(A, 0F);
+        entityData.define(B, 0F);
+        entityData.define(HX, 0F);
+        entityData.define(HY, 0F);
+        entityData.define(HZ, 0F);
+    }
+    //#endif
+
+    //#if MC >= 1.21.6
+    //$$ @Override
+    //$$ protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput t) {
+    //$$ }
+    //$$
+    //$$ @Override
+    //$$ protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput t) {
+    //$$ }
+    //#else
+    @Override
+    protected void readAdditionalSaveData(CompoundTag t) {
+    }
+
+    @Override
+    protected void addAdditionalSaveData(CompoundTag t) {
+    }
+    //#endif
+
+    //#if MC >= 1.21.2
+    //$$ @Override
+    //$$ public boolean hurtServer(ServerLevel l, net.minecraft.world.damagesource.DamageSource s, float n) {
+    //$$     return false;
+    //$$ }
+    //#endif
+
+    //#if MC < 1.20.5
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getAddEntityPacket() {
+        return new net.minecraft.network.protocol.game.ClientboundAddEntityPacket(this);
+    }
+    //#endif
+
+    @Override
+    public boolean shouldBeSaved() {
+        return false;
+    }
+
+    @Override
+    public boolean isPickable() {
+        return false;
+    }
+
+    @Override
+    public boolean isPushable() {
+        return false;
+    }
+}

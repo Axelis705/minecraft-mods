@@ -175,6 +175,16 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
         return 80;
     }
 
+    /** true: el mod dibuja él mismo la barra de este jefe (con {@code Hud.add}); el Core no pinta ninguna. */
+    public boolean barraPropia() {
+        return false;
+    }
+
+    /** Hasta cuántos bloques se oye su música. */
+    public double alcanceMusica() {
+        return 48;
+    }
+
     /** Las fases en orden (la primera con {@code desde = 1}). Mejor una lista {@code static final}: se pide seguido. */
     protected abstract List<Fase> fases();
 

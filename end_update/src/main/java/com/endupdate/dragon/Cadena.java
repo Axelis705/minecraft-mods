@@ -10,8 +10,6 @@ import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
@@ -19,23 +17,25 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
-
 /**
- * La punta de la cadena rota que el dragón lleva en el collar. Cuelga de él como un péndulo; el jugador se agarra (clic derecho, o
- * saltando hacia ella), se balancea con sus teclas de caminar y, si la cadena toca una torre, se enreda. Quién la mueve es el
+ * La punta de la cadena rota que el dragón lleva en el collar. Cuelga de él como un péndulo hasta que un jugador la toma (clic derecho, o
+ * saltando hacia ella): desde ahí va en su mano y él corre con ella para enredarla en una torre ({@link Vuelta}). Quien la mueve es el
  * {@link Guardian}: así los dos van siempre en el mismo tick.
  */
 public class Cadena extends Entity {
     private static final EntityDataAccessor<Integer> DUENO = SynchedEntityData.defineId(Cadena.class, EntityDataSerializers.INT);
-    /** Enredada en una torre (centro x, radio, centro z): ya no se mueve. */
-    private static final EntityDataAccessor<java.util.Optional<net.minecraft.core.BlockPos>> FIJA = SynchedEntityData.defineId(Cadena.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
-    static final int CABEN = 4;
+    /** Quién la lleva (el número de la entidad, o -1). */
+    private static final EntityDataAccessor<Integer> PORTADOR = SynchedEntityData.defineId(Cadena.class, EntityDataSerializers.INT);
+    /** La torre que está rodeando: x y z del centro, y en la altura el radio. */
+    private static final EntityDataAccessor<java.util.Optional<net.minecraft.core.BlockPos>> TORRE = SynchedEntityData.defineId(Cadena.class, EntityDataSerializers.OPTIONAL_BLOCK_POS);
+    private static final EntityDataAccessor<Float> GIRO = SynchedEntityData.defineId(Cadena.class, EntityDataSerializers.FLOAT);
+    /** Cuánto falta: 0 suelta, 1 ya enredada. */
+    private static final EntityDataAccessor<Float> AVANCE = SynchedEntityData.defineId(Cadena.class, EntityDataSerializers.FLOAT);
+    /** Ticks para el siguiente tirón del dragón (0: no viene ninguno). */
+    private static final EntityDataAccessor<Integer> TENSA = SynchedEntityData.defineId(Cadena.class, EntityDataSerializers.INT);
+    /** Ya se enredó: no se mueve más. */
+    private static final EntityDataAccessor<Boolean> FIJA = SynchedEntityData.defineId(Cadena.class, EntityDataSerializers.BOOLEAN);
 
-    /** (Servidor) Quién se acaba de soltar, y hasta cuándo no se vuelve a agarrar solo por tocarla. */
-    private final Map<UUID, Integer> soltados = new HashMap<>();
     Vec3 antes;
 
     public Cadena(EntityType<? extends Cadena> t, Level l) {
@@ -55,30 +55,81 @@ public class Cadena extends Entity {
         return level().getEntity(entityData.get(DUENO)) instanceof Guardian g ? g : null;
     }
 
-    public boolean fija() {
-        return entityData.get(FIJA).isPresent();
+    void llevar(Entity p) {
+        entityData.set(PORTADOR, p == null ? -1 : p.getId());
+        if (p == null) {
+            entityData.set(TORRE, java.util.Optional.empty());
+            entityData.set(AVANCE, 0F);
+            entityData.set(TENSA, 0);
+        }
     }
 
-    /** La torre en que está enredada: x y z del centro, y en la altura el radio (null si cuelga libre). */
+    /** Quién la lleva en la mano, o null. */
+    public Player portador() {
+        return level().getEntity(entityData.get(PORTADOR)) instanceof Player p ? p : null;
+    }
+
     public net.minecraft.core.BlockPos torre() {
-        return entityData.get(FIJA).orElse(null);
+        return entityData.get(TORRE).orElse(null);
     }
 
-    void fijar(net.minecraft.core.BlockPos t) {
-        entityData.set(FIJA, java.util.Optional.of(t));
+    public float giro() {
+        return entityData.get(GIRO);
+    }
+
+    public float avance() {
+        return entityData.get(AVANCE);
+    }
+
+    public int tensa() {
+        return entityData.get(TENSA);
+    }
+
+    void tensar(int n) {
+        entityData.set(TENSA, n);
+    }
+
+    public boolean fija() {
+        return entityData.get(FIJA);
+    }
+
+    void fijar() {
+        entityData.set(FIJA, true);
+        entityData.set(PORTADOR, -1);
+        entityData.set(TENSA, 0);
+    }
+
+    /** La vuelta que lleva (null: no toca ninguna torre). */
+    void rodear(net.minecraft.core.BlockPos torre, double giro, float avance) {
+        java.util.Optional<net.minecraft.core.BlockPos> t = java.util.Optional.ofNullable(torre);
+        if (!t.equals(entityData.get(TORRE))) {
+            entityData.set(TORRE, t);
+        }
+        entityData.set(GIRO, (float) giro);
+        entityData.set(AVANCE, avance);
     }
 
     //#if MC >= 1.20.5
     //$$ @Override
     //$$ protected void defineSynchedData(SynchedEntityData.Builder b) {
     //$$     b.define(DUENO, -1);
-    //$$     b.define(FIJA, java.util.Optional.empty());
+    //$$     b.define(PORTADOR, -1);
+    //$$     b.define(TORRE, java.util.Optional.empty());
+    //$$     b.define(GIRO, 0F);
+    //$$     b.define(AVANCE, 0F);
+    //$$     b.define(TENSA, 0);
+    //$$     b.define(FIJA, false);
     //$$ }
     //#else
     @Override
     protected void defineSynchedData() {
         entityData.define(DUENO, -1);
-        entityData.define(FIJA, java.util.Optional.empty());
+        entityData.define(PORTADOR, -1);
+        entityData.define(TORRE, java.util.Optional.empty());
+        entityData.define(GIRO, 0F);
+        entityData.define(AVANCE, 0F);
+        entityData.define(TENSA, 0);
+        entityData.define(FIJA, false);
     }
     //#endif
 
@@ -98,18 +149,17 @@ public class Cadena extends Entity {
         }
         Guardian g = dueno();
         if (g == null || !g.isAlive()) {
-            ejectPassengers();
             discard();
             return;
         }
-        if (fija() || !g.sePuedeAgarrar()) {
+        if (!g.sePuedeAgarrar()) {
             return;
         }
-        // saltando hacia ella también se agarra: apuntarle a algo que se mueve no siempre es fácil
+        // saltando hacia ella también se toma: apuntarle a algo que se mueve no siempre es fácil
         for (Player p : level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(0.9))) {
-            if (!p.isPassenger() && !p.onGround() && !p.isShiftKeyDown() && !p.isSpectator() && !p.getAbilities().flying
-                    && soltados.getOrDefault(p.getUUID(), 0) < tickCount) {
-                agarrar(p);
+            if (p instanceof ServerPlayer sp && !p.onGround() && g.puedeLlevar(sp)) {
+                g.tomarCadena(sp);
+                return;
             }
         }
     }
@@ -137,17 +187,6 @@ public class Cadena extends Entity {
     }
     //#endif
 
-    private boolean agarrar(Player p) {
-        if (!canAddPassenger(p) || !p.startRiding(this)) {
-            return false;
-        }
-        if (p instanceof ServerPlayer sp && dueno() != null) {
-            com.axeliscore.anim.mc.PosesJugador.tocar(sp, com.axeliscore.plat.Ids.rl(com.endupdate.EndUpdate.MODID, "animations/jugador.animation.json"), "colgado");
-            dueno().seAgarro(sp);
-        }
-        return true;
-    }
-
     @Override
     //#if MC >= 26.1
     //$$ public InteractionResult interact(Player p, InteractionHand mano, Vec3 donde) {
@@ -155,64 +194,13 @@ public class Cadena extends Entity {
     public InteractionResult interact(Player p, InteractionHand mano) {
     //#endif
         Guardian g = dueno();
-        if (g == null || fija() || p.isPassenger() || !g.sePuedeAgarrar()) {
+        if (g == null || !g.sePuedeAgarrar()) {
             return InteractionResult.PASS;
         }
-        if (!level().isClientSide()) {
-            return agarrar(p) ? InteractionResult.CONSUME : InteractionResult.PASS;
+        if (p instanceof ServerPlayer sp) {
+            return g.puedeLlevar(sp) && g.tomarCadena(sp) ? InteractionResult.CONSUME : InteractionResult.PASS;
         }
         return InteractionResult.SUCCESS;
-    }
-
-    @Override
-    protected boolean canAddPassenger(Entity e) {
-        return e instanceof Player && getPassengers().size() < CABEN;
-    }
-
-    /** Al soltarse baja flotando: colgarse nunca debe matar por la caída. */
-    @Override
-    protected void removePassenger(Entity e) {
-        super.removePassenger(e);
-        if (e instanceof Player p && !level().isClientSide()) {
-            soltados.put(p.getUUID(), tickCount + 30);
-            p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 140, 0, false, false, true));
-            p.resetFallDistance();
-            if (p instanceof ServerPlayer sp) {
-                com.axeliscore.anim.mc.PosesJugador.parar(sp);
-            }
-        }
-    }
-
-    @Override
-    protected void positionRider(Entity e, Entity.MoveFunction f) {
-        int i = getPassengers().indexOf(e), n = getPassengers().size();
-        double a = n <= 1 ? 0 : i * Math.PI * 2 / n, r = n <= 1 ? 0 : 0.55;
-        // cuelga con los brazos arriba, de la parte de abajo del anillo; si está recién agarrado del piso, no se hunde en él
-        Guardian g = dueno();
-        Vec3 u = g == null ? new Vec3(0, -1, 0) : position().subtract(g.collar(1F)).normalize();
-        double x = getX() + u.x * 2.4 + Math.cos(a) * r, z = getZ() + u.z * 2.4 + Math.sin(a) * r, y = getY() + 1 + u.y * 2.4 - 1.92;
-        int h = level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, net.minecraft.util.Mth.floor(x), net.minecraft.util.Mth.floor(z));
-        if (h > y && h < getY() + 1.5) {
-            y = Math.min(h, getY());
-        }
-        f.accept(e, x, y, z);
-        e.resetFallDistance();
-    }
-
-    @Override
-    public Vec3 getDismountLocationForPassenger(net.minecraft.world.entity.LivingEntity e) {
-        return e.position();
-    }
-
-    /** Va colgado, no sentado. */
-    @Override
-    public boolean shouldRiderSit() {
-        return false;
-    }
-
-    @Override
-    public boolean isPickable() {
-        return !isRemoved() && !fija();
     }
 
     //#if MC >= 1.21.2

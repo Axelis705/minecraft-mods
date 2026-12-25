@@ -6,19 +6,28 @@ import com.axeliscore.test.ClientTest;
 import com.endupdate.EndUpdate;
 import com.endupdate.Ver;
 import com.endupdate.dragon.Cadena;
+import com.endupdate.dragon.Campana;
 import com.endupdate.dragon.Guardian;
 import com.endupdate.dragon.Pelea;
+import com.endupdate.dragon.Torres;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.function.Consumer;
 
-/** La pelea entera en el juego de verdad (para el CI), con una foto de cada momento. El jugador se cuelga y se balancea con sus teclas. */
+/**
+ * La pelea entera en el juego de verdad (para el CI), con una foto de cada momento. "end_update": la campana, la entrada, la cadena (el
+ * jugador corre con sus teclas alrededor de una torre) y el suelo. "end_update_dos": las fases, la Supernova, la muerte y revivirlo.
+ */
 public final class Escenario {
     private Escenario() {
     }
@@ -29,8 +38,11 @@ public final class Escenario {
 
     static void registrar() {
         ClientTest.scenario(EndUpdate.MODID, Escenario::pelea);
+        ClientTest.scenario("end_update_dos", Escenario::fases);
         ClientTest.scenario("end_update_ultra", Escenario::ultra);
     }
+
+    // ------------------------------------------------------------------ ayudas
 
     private static ServerLevel fin() {
         return MC.getSingleplayerServer().getLevel(Level.END);
@@ -53,7 +65,7 @@ public final class Escenario {
         });
     }
 
-    /** La cámara, contada desde un punto y mirando a otro. */
+    /** La cámara en un punto, mirando a otro. */
     private static void ver(Vec3 desde, Vec3 hacia) {
         if (camara == null || camara.level() != MC.level) {
             camara = new ArmorStand(MC.level, 0, 0, 0);
@@ -68,13 +80,14 @@ public final class Escenario {
         MC.setCameraEntity(camara);
     }
 
-    private static void verDragon(double frente, double lado, double alto, double miraAlto) {
-        Guardian d = cliente();
-        if (d == null) {
-            throw new AssertionError("no veo al dragón");
-        }
-        Vec3 a = Combate.adelante(d.getYRot()), l = new Vec3(-a.z, 0, a.x);
-        ver(d.position().add(a.scale(frente)).add(l.scale(lado)).add(0, alto, 0), d.position().add(0, miraAlto, 0));
+    private static void ojos() {
+        MC.setCameraEntity(MC.player);
+    }
+
+    private static void mirar(Vec3 q) {
+        Vec3 d = q.subtract(MC.player.getEyePosition());
+        MC.player.setYRot((float) Math.toDegrees(Math.atan2(-d.x, d.z)));
+        MC.player.setXRot((float) Math.toDegrees(-Math.atan2(d.y, d.horizontalDistance())));
     }
 
     private static Guardian cliente() {
@@ -86,60 +99,56 @@ public final class Escenario {
         return null;
     }
 
-    private static void ojos() {
-        MC.setCameraEntity(MC.player);
+    private static void verDragon(double frente, double lado, double alto, double miraAlto) {
+        Guardian d = cliente();
+        if (d == null) {
+            throw new AssertionError("no veo al dragón");
+        }
+        Vec3 a = Combate.adelante(d.yBodyRot), l = new Vec3(-a.z, 0, a.x);
+        ver(d.position().add(a.scale(frente)).add(l.scale(lado)).add(0, alto, 0), d.position().add(0, miraAlto, 0));
     }
 
     /** Sigue al dragón un rato y toma la foto. */
     private static void foto(ClientTest.Script t, String n, long antes, double frente, double lado, double alto, double mira) {
-        t.waitFor("cámara " + n, antes + 4000, siguiendo(antes, frente, lado, alto, mira));
-        t.add(n, 200, () -> t.shot(n));
-    }
-
-    private static java.util.function.BooleanSupplier siguiendo(long ms, double frente, double lado, double alto, double mira) {
         long[] fin = {0};
-        return () -> {
+        t.waitFor("cámara " + n, antes + 6000, () -> {
             if (fin[0] == 0) {
-                fin[0] = System.currentTimeMillis() + ms;
+                fin[0] = System.currentTimeMillis() + antes;
             }
             verDragon(frente, lado, alto, mira);
             return System.currentTimeMillis() > fin[0];
-        };
+        });
+        t.add(n, 150, () -> t.shot(n));
     }
 
     private static void ataque(ClientTest.Script t, String id, long ms, double frente, double lado, double alto, double mira) {
+        t.add("frente a él", 400, () -> sv(d -> {
+            d.forzar("suelo");
+            frenteA(d, 11);
+        }));
         t.add("ataque " + id, 0, () -> sv(d -> {
             Ataque a = d.buscarAtaque(id);
             d.empezar(a, yo());
         }));
-        foto(t, "suelo_" + id, ms, frente, lado, alto, mira);
-        t.add("espera", 1800, () -> {
+        foto(t, "s_" + id, ms, frente, lado, alto, mira);
+        t.add("espera", 1500, () -> {
         });
     }
 
-    /** Lo que haría un jugador: mira hacia la torre en pie más cercana y camina hacia ella. */
-    private static boolean balancear() {
-        Guardian d = g();
-        if (d == null || d.momento() != Guardian.ARRASTRA || !(MC.player.getVehicle() instanceof Cadena c)) {
-            MC.options.keyUp.setDown(false);
-            return d != null && d.momento() == Guardian.TIRON;
-        }
-        Ver.Torre m = null;
-        double mejor = 1e9;
-        for (var s : Ver.torres(fin())) {
-            double k = Math.hypot(s.x() - c.getX(), s.z() - c.getZ());
-            if (k < mejor) {
-                mejor = k;
-                m = s;
-            }
-        }
-        MC.player.setYRot((float) Math.toDegrees(Math.atan2(-(m.x() - c.getX()), m.z() - c.getZ())));
-        MC.player.setXRot(5);
-        MC.options.keyUp.setDown(true);
-        return false;
+    private static void frenteA(Guardian d, double lejos) {
+        Vec3 p = d.position().add(Combate.adelante(d.getYRot()).scale(lejos));
+        p = Combate.alSuelo(fin(), p.add(0, 6, 0));
+        Ver.llevar(yo(), fin(), p.x, p.y + 0.1, p.z, d.getYRot() + 180, 0);
     }
 
-    private static void pelea(ClientTest.Script t) {
+    private static void teclas(boolean camina, boolean corre, boolean agacha, boolean salta) {
+        MC.options.keyUp.setDown(camina);
+        MC.options.keySprint.setDown(corre);
+        MC.options.keyShift.setDown(agacha);
+        MC.options.keyJump.setDown(salta);
+    }
+
+    private static void alEnd(ClientTest.Script t) {
         //#if MC >= 1.21 && MC < 26.1
         //$$ t.add("recargar", 6000, () -> t.cmd("reload"));
         //#endif
@@ -149,160 +158,297 @@ public final class Escenario {
             t.cmd("difficulty normal");
             t.cmd("gamerule doMobSpawning false");
             t.cmd("gamerule spawn_mobs false");
+            t.cmd("gamerule doImmediateRespawn true");
             t.cmd("execute in minecraft:the_end run forceload add -80 -80 80 80");
             t.cmd("execute in minecraft:the_end run tp @a 0 90 20");
         });
-        t.waitFor("aparece el dragón nuevo él solo", 90000, () -> g() != null);
-        t.waitFor("lo veo", 60000, () -> cliente() != null);
-        t.add("jugador", 50, () -> {
+        t.waitFor("aparece la campana", 90000, () -> Pelea.campana(fin()) != null);
+        t.waitFor("las torres cambian de aspecto", 60000, Torres::listas);
+        t.add("jugador", 1500, () -> {
+            t.check(g() == null, "el dragón todavía no existe");
             t.check(fin().getDragons().isEmpty(), "el de Minecraft no está");
-            t.cmd("execute in minecraft:the_end run spreadplayers 0 24 1 6 under 75 false @a");
             t.cmd("gamemode survival @a");
             t.cmd("effect give @a minecraft:resistance infinite 4 true");
             t.cmd("effect give @a minecraft:saturation infinite 1 true");
         });
-        entrada(t, false);
-        t.add("vuela", 0, () -> sv(d -> d.forzar("vuela")));
-        foto(t, "1_vuela", 1500, 20, 16, 4, 3);
-        foto(t, "1_vuela_abajo", 300, 16, -4, -9, 3);
-        t.add("ojos", 800, () -> {
-            ojos();
-            Vec3 d = cliente().position().subtract(MC.player.getEyePosition());
-            MC.player.setYRot((float) Math.toDegrees(Math.atan2(-d.x, d.z)));
-            MC.player.setXRot((float) Math.toDegrees(-Math.atan2(d.y, d.horizontalDistance())));
-        });
-        t.add("con barra", 300, () -> t.hud(true));
-        t.add("con barra foto", 300, () -> t.shot("1_barra"));
-        t.add("sin barra", 100, () -> t.hud(false));
+    }
 
-        t.add("baja", 0, () -> sv(d -> d.forzar("baja")));
-        t.waitFor("llegó a flotar", 20000, () -> g().momento() == Guardian.FLOTA);
-        t.waitFor("la cadena llega al lado del jugador", 12000, () -> g().cadena() != null && g().cadena().distanceTo(yo()) < 8);
-        foto(t, "2_flota", 900, 20, 12, 3, 5);
-        t.add("cadena", 300, () -> {
-            Cadena c = g().cadena();
-            t.log("cadena a " + String.format("%.1f", c.distanceTo(yo())) + " bloques del jugador, altura sobre él " + String.format("%.1f", c.getY() - yo().getY()));
-            Vec3 p = c.position();
-            ver(p.add(6, 2.5, 6), p.add(0, 2, 0));
+    private static Vec3 centro() {
+        return Pelea.campana(fin()).position();
+    }
+
+    // ------------------------------------------------------------------ primera parte
+
+    private static void pelea(ClientTest.Script t) {
+        alEnd(t);
+        t.add("frente a la campana", 1500, () -> {
+            Vec3 c = centro();
+            Vec3 p = Combate.alSuelo(fin(), new Vec3(7, c.y, 9));
+            t.log("campana en " + c + ", piso " + p.y);
+            Ver.llevar(yo(), fin(), 7, p.y + 0.1, 9, 142, -12);
         });
-        t.add("cadena foto", 200, () -> t.shot("2_cadena"));
-        t.add("agarrar", 200, () -> {
+        t.photo("0_campana", 1200, () -> {
+            Vec3 c = centro();
+            ver(c.add(5.2, -0.6, 8.2), c.add(0, 1.0, 0));
+        });
+        t.photo("0_campana_cerca", 600, () -> {
+            Vec3 c = centro();
+            ver(c.add(-2.6, 1.6, 4.4), c.add(0, 2.1, 0));
+        });
+        t.photo("0_torres", 900, () -> {
+            var s = Ver.torres(fin()).get(0);
+            double k = 1 - 26 / Math.hypot(s.x(), s.z());
+            ver(new Vec3(s.x() * k + 4, s.alto() - 20, s.z() * k - 4), new Vec3(s.x(), s.alto() - 16, s.z()));
+        });
+        t.photo("0_torre_abajo", 900, () -> {
+            var s = Ver.torres(fin()).get(3);
+            Vec3 p = Combate.alSuelo(fin(), new Vec3(s.x() * 0.74, 110, s.z() * 0.74));
+            ver(p.add(2, 2.4, 2), new Vec3(s.x(), p.y + 11, s.z()));
+        });
+        for (int i = 1; i <= 3; i++) {
+            int n = i;
+            t.add("toque " + i, i == 1 ? 100 : 1950, () -> {
+                ojos();
+                MC.getSingleplayerServer().execute(() -> yo().attack(Pelea.campana(fin())));
+                if (n == 2) {
+                    Vec3 c = centro();
+                    ver(c.add(4.6, -1.4, 6.6), c.add(0, 1.4, 0));
+                }
+            });
+            if (i == 2) {
+                t.add("toque foto", 420, () -> t.shot("0_toque"));
+            }
+            t.waitFor("sonó " + i, 3000, () -> Pelea.campana(fin()).toques() == n);
+        }
+        t.add("ojos", 0, Escenario::ojos);
+        t.waitFor("lo llamó", 9000, () -> g() != null);
+        t.waitFor("lo veo", 20000, () -> cliente() != null);
+        entrada(t);
+        t.add("se rompió la campana", 0, () -> t.check(Pelea.campana(fin()) == null, "la campana se hizo pedazos con el rugido"));
+        t.add("vuela", 0, () -> sv(d -> d.forzar("vuela")));
+        foto(t, "1_vuela", 1500, 26, 18, 6, 4);
+        foto(t, "1_vuela_abajo", 300, 20, -6, -10, 4);
+        t.add("ojos", 500, () -> {
             ojos();
+            mirar(cliente().position());
         });
-        // corre hacia ella y salta, con sus teclas, como un jugador
-        t.waitFor("corre a la cadena, salta y se cuelga", 15000, () -> {
-            var c = cliente() == null ? null : cliente().cadena();
-            boolean ya = MC.player.getVehicle() instanceof Cadena;
-            if (c != null && !ya) {
-                MC.player.setYRot((float) Math.toDegrees(Math.atan2(-(c.getX() - MC.player.getX()), c.getZ() - MC.player.getZ())));
-            }
-            MC.options.keyUp.setDown(!ya);
-            MC.options.keySprint.setDown(!ya);
-            MC.options.keyJump.setDown(!ya && c != null && Math.hypot(c.getX() - MC.player.getX(), c.getZ() - MC.player.getZ()) < 5);
-            return ya;
+        t.add("con barra", 200, () -> t.hud(true));
+        t.add("con barra foto", 200, () -> t.shot("1_barra"));
+        t.add("sin barra", 100, () -> t.hud(false));
+        // lo que hace desde el aire
+        t.add("rayo", 0, () -> sv(d -> d.forzar("rayo")));
+        t.waitFor("dispara el rayo", 20000, () -> g().momento() == Guardian.RAYO && g().etapa() == 1);
+        t.add("rayo", 2300, () -> {
+            Vec3 a = cliente().position(), b = MC.player.position(), m = a.lerp(b, 0.55), l = new Vec3(-(b.z - a.z), 0, b.x - a.x).normalize();
+            ver(m.add(l.scale(26)).add(0, 6, 0), m.add(0, 3, 0));
         });
-        t.add("sueltas las teclas", 50, () -> {
-            MC.options.keyUp.setDown(false);
-            MC.options.keyJump.setDown(false);
-            MC.options.keySprint.setDown(false);
-        });
-        t.add("colgado", 1300, () -> {
-        });
-        t.add("colgado foto", 100, () -> t.hud(true));
-        t.add("colgado foto", 100, () -> t.shot("3_colgado_ojos"));
-        t.add("sin barra", 50, () -> t.hud(false));
-        foto(t, "3_colgado", 700, 16, 14, -2, -3);
-        long[] hasta = {0};
-        t.waitFor("de cerca", 3000, () -> {
-            if (hasta[0] == 0) {
-                hasta[0] = System.currentTimeMillis() + 400;
-            }
-            // un poco por delante: la cámara se pone y la foto sale unos ticks después
-            Vec3 v = MC.player.position().subtract(MC.player.xo, MC.player.yo, MC.player.zo).scale(2), p = MC.player.position().add(v);
-            ver(p.add(4.5, 2.4, 4.5), p.add(0, 2, 0));
-            return System.currentTimeMillis() > hasta[0];
-        });
-        t.add("de cerca foto", 100, () -> t.shot("3_colgado_cerca"));
-        t.add("a balancearse", 0, Escenario::ojos);
-        t.waitFor("enredó la cadena balanceándose", 25000, Escenario::balancear);
-        t.add("soltar tecla", 0, () -> MC.options.keyUp.setDown(false));
-        t.add("tirón", 450, () -> {
+        t.add("rayo foto", 150, () -> t.shot("1_rayo"));
+        t.add("picada", 0, () -> sv(d -> d.forzar("picado")));
+        t.waitFor("se lanza", 20000, () -> g().momento() == Guardian.PICADO && g().etapa() == 2);
+        t.waitFor("pasa rozando", 5000, () -> {
             Guardian d = cliente();
-            Vec3 p = d.cadena() == null ? d.position() : d.cadena().position();
-            ver(new Vec3(p.x * 0.25, p.y + 7, p.z * 0.25), p);
+            Vec3 b = MC.player.position();
+            ver(b.add(Combate.adelante(d.yBodyRot + 118).scale(17)).add(0, 5, 0), d.position().lerp(b, 0.4).add(0, 3, 0));
+            return d.position().distanceTo(b) < 17;
         });
-        t.add("tirón foto", 100, () -> t.shot("4_tiron"));
-        t.waitFor("cae", 8000, () -> g().momento() >= Guardian.CAE);
-        foto(t, "5_cae", 250, 18, 14, 3, 1);
+        t.add("picada foto", 0, () -> t.shot("1_picada"));
+        cadena(t);
+        t.waitFor("cae", 8000, () -> g().momento() == Guardian.CAE);
+        foto(t, "5_cae", 250, 20, 16, 4, 2);
         t.waitFor("derribado", 8000, () -> g().momento() == Guardian.DERRIBADO);
-        foto(t, "6_estrella", 150, 17, 15, 7, 2);
-        t.add("torre cayendo", 500, () -> {
-            var d = cliente().position();
-            ver(new Vec3(-d.x * 0.5, d.y + 20, -d.z * 0.5), new Vec3(d.x * 1.7, d.y + 14, d.z * 1.7));
-        });
-        t.add("torre cayendo foto", 100, () -> t.shot("6_torre_cae"));
-        t.add("espada", 0, () -> sv(d -> {
-            yo().setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
-        }));
-        foto(t, "6_derribado", 1800, 15, 13, 5, 2);
-        t.add("torre", 600, () -> {
+        foto(t, "6_estrella", 150, 20, 17, 8, 3);
+        t.add("espada", 0, () -> sv(d -> yo().setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.DIAMOND_SWORD))));
+        foto(t, "6_derribado", 1700, 18, 15, 6, 3);
+        t.add("torre", 500, () -> {
             var d = cliente().position();
             ver(new Vec3(-d.x * 0.6, d.y + 24, -d.z * 0.6), new Vec3(d.x * 1.6, d.y + 3, d.z * 1.6));
         });
         t.add("torre foto", 100, () -> t.shot("6_torre"));
-        t.add("resumen", 100, () -> t.log(g().resumen()));
         t.add("pegarle", 300, () -> sv(d -> {
             float v = d.getHealth();
             // con una espada, a la parte del pecho, como lo haría el juego
             yo().attack(d.getParts()[2]);
             t.log("golpe de " + (v - d.getHealth()) + " estando derribado");
-            t.check(v - d.getHealth() > 5, "derribado le duele la espada");
+            t.check(v - d.getHealth() > 2, "derribado le duele la espada");
+            float a = d.getHealth(), m = d.getMaxHealth();
+            for (int i = 0; i < 40; i++) {
+                com.axeliscore.plat.Plat.sinInvulnerable(d);
+                d.hurt(fin().damageSources().playerAttack(yo()), 60);
+            }
+            t.log("le pegué 40 veces con 60: quitó " + String.format("%.3f", (a - d.getHealth()) / m) + " de la vida; " + d.resumen());
+            t.check((v - d.getHealth()) / m < 0.16, "en una caída no se le va media vida");
         }));
-        t.add("levanta", 0, () -> sv(d -> d.forzar("levanta")));
-        foto(t, "7_levanta", 900, 17, 13, 5, 4);
+        t.add("levanta", 300, () -> sv(d -> d.forzar("levanta")));
+        foto(t, "7_levanta", 900, 19, 15, 6, 5);
         t.waitFor("en el suelo", 8000, () -> g().momento() == Guardian.SUELO);
-        t.add("frente a él", 600, () -> sv(d -> frenteA(d, 11)));
-        foto(t, "8_suelo", 900, 16, 15, 6, 4);
-        t.add("ojos suelo", 700, () -> {
+        t.add("frente a él", 600, () -> sv(d -> frenteA(d, 12)));
+        foto(t, "8_suelo", 900, 18, 15, 5, 5);
+        foto(t, "8_cara", 200, 17, 3, 5, 7);
+        foto(t, "8_lomo", 200, -12, 13, 15, 5);
+        t.add("ojos suelo", 500, () -> {
             ojos();
-            mirar();
+            mirar(cliente().position().add(0, 6, 0));
         });
         t.add("ojos suelo foto", 100, () -> t.shot("8_ojos"));
-        for (String a : new String[] {"mordida", "coletazo", "aletazo", "aliento"}) {
-            t.add("sitio", 300, () -> sv(d -> frenteA(d, 10)));
-            ataque(t, a, a.equals("mordida") ? 430 : a.equals("aliento") ? 1700 : 650, 17, 14, 8, 3);
-        }
-        t.add("fase 2", 0, () -> {
-            t.hud(true);
-            sv(d -> {
-                d.forzar("suelo");
-                d.setHealth(d.getMaxHealth() * 0.5F);
-            });
-        });
-        t.waitFor("cambió a la fase 2", 15000, () -> g().fase() == 1);
-        foto(t, "9_fase2", 900, 19, 10, 5, 5);
-        t.waitFor("terminó de rugir", 8000, () -> !g().entrando());
+        ataque(t, "zarpazo", 420, 19, 12, 6, 4);
+        ataque(t, "mordida", 620, 19, 14, 6, 4);
+        ataque(t, "coletazo", 800, 16, 18, 10, 3);
+        ataque(t, "aletazo", 700, 22, 14, 7, 5);
+        ataque(t, "llamarada", 1700, 24, 20, 10, 3);
+        ataque(t, "espinas", 1500, 24, 20, 13, 2);
+        t.add("fin", 100, Escenario::ojos);
+    }
+
+    /** Su entrada, con la cámara del juego. */
+    private static void entrada(ClientTest.Script t) {
+        t.waitFor("la cámara lo sigue", 9000, () -> com.axeliscore.cine.client.CamaraCine.activa());
+        t.add("sube", 1300, () -> t.shot("0_entra_a"));
+        t.add("sube foto", 1300, () -> t.shot("0_entra_b"));
+        t.add("cruza foto", 1000, () -> t.shot("0_entra_c"));
+        t.waitFor("ruge", 9000, () -> g().momento() == Guardian.ENTRA && g().listo());
+        t.add("ruge foto", 650, () -> t.hud(true));
+        t.add("ruge foto", 100, () -> t.shot("0_entra_d"));
+        t.waitFor("termina la entrada", 12000, () -> g().momento() != Guardian.ENTRA && !com.axeliscore.cine.client.CamaraCine.activa());
         t.add("sin barra", 100, () -> t.hud(false));
-        ataque(t, "latigazo", 700, 18, 14, 8, 3);
-        t.add("fase 3", 0, () -> sv(d -> {
-            d.forzar("suelo");
-            d.setHealth(d.getMaxHealth() * 0.2F);
-        }));
-        t.waitFor("cambió a la fase 3", 15000, () -> g().fase() == 2);
-        t.waitFor("terminó de rugir", 8000, () -> !g().entrando());
-        ataque(t, "rugido", 1300, 18, 14, 9, 3);
+    }
+
+    /** Baja con la cadena colgando; el jugador la toma, corre a una torre y le da vueltas, agachándose en los tirones. */
+    private static void cadena(ClientTest.Script t) {
+        t.add("baja", 0, () -> sv(d -> d.forzar("baja")));
+        t.waitFor("llegó a flotar", 20000, () -> g().momento() == Guardian.FLOTA);
+        t.waitFor("la cadena llega cerca", 12000, () -> g().cadena() != null && g().cadena().distanceTo(yo()) < 13);
+        foto(t, "2_flota", 700, 21, 14, 3, 6);
+        t.add("a tomarla", 100, Escenario::ojos);
+        t.waitFor("corre a la cadena y la toma", 20000, () -> {
+            Cadena c = cliente() == null ? null : cliente().cadena();
+            if (c != null && c.portador() != null) {
+                teclas(false, false, false, false);
+                return true;
+            }
+            if (c != null) {
+                mirar(c.position().add(0, 1, 0));
+                double k = Math.hypot(c.getX() - MC.player.getX(), c.getZ() - MC.player.getZ());
+                teclas(k > 0.8, k > 4, false, k < 4);
+            }
+            return false;
+        });
+        t.add("la lleva", 300, () -> t.hud(true));
+        long[] desde = {0};
+        int[] cual = {-1}, sentido = {1}, fotos = {0};
+        double[] mejor = {0};
+        long[] cuando = {0};
+        t.waitFor("la enreda en una torre corriendo", 60000, () -> {
+            if (desde[0] == 0) {
+                desde[0] = System.currentTimeMillis();
+            }
+            Guardian d = g();
+            Cadena c = cliente() == null ? null : cliente().cadena();
+            if (d == null || d.momento() == Guardian.TIRON || d.momento() == Guardian.CAE) {
+                teclas(false, false, false, false);
+                return true;
+            }
+            if (d.momento() != Guardian.FORCEJEO || c == null) {
+                teclas(false, false, false, false);
+                throw new AssertionError("se le fue la cadena: " + d.resumen());
+            }
+            var torres = Ver.torres(fin());
+            Vec3 p = MC.player.position();
+            if (cual[0] < 0) {
+                double m = 1e9;
+                for (int i = 0; i < torres.size(); i++) {
+                    double k = Math.hypot(torres.get(i).x() + 0.5 - p.x, torres.get(i).z() + 0.5 - p.z);
+                    if (k < m) {
+                        m = k;
+                        cual[0] = i;
+                    }
+                }
+            }
+            var s = torres.get(cual[0]);
+            double x = p.x - s.x() - 0.5, z = p.z - s.z() - 0.5, r = Math.hypot(x, z), quiere = s.radio() + 4.6, a = Math.atan2(z, x);
+            // de lejos va derecho hacia un costado; ya cerca, camina por la tangente
+            double b = a + sentido[0] * (r > quiere + 5 ? 0.35 : 0.62), k = r > quiere + 5 ? quiere : quiere + (r < quiere ? 1.2 : 0);
+            Vec3 m = new Vec3(s.x() + 0.5 + Math.cos(b) * k, p.y, s.z() + 0.5 + Math.sin(b) * k);
+            MC.player.setYRot((float) Math.toDegrees(Math.atan2(-(m.x - p.x), m.z - p.z)));
+            MC.player.setXRot(4);
+            boolean agacha = c.tensa() > 0;
+            teclas(true, !agacha, agacha, !agacha && MC.player.horizontalCollision);
+            if (c.avance() > mejor[0] + 0.02) {
+                mejor[0] = c.avance();
+                cuando[0] = System.currentTimeMillis();
+            }
+            if (fotos[0] == 0 && agacha) {
+                fotos[0] = 1;
+                t.shot("3_tiron_agachado");
+            }
+            if (fotos[0] <= 1 && c.avance() > 0.45F) {
+                fotos[0] = 2;
+                t.shot("3_vueltas_ojos");
+            }
+            return false;
+        });
+        t.add("tardó", 0, () -> {
+            t.log("la enredó en " + (System.currentTimeMillis() - desde[0]) / 1000.0 + " s, avance " + mejor[0]);
+            t.hud(false);
+            teclas(false, false, false, false);
+        });
+        t.add("tirón", 250, () -> {
+            Guardian d = cliente();
+            Vec3 p = d.position();
+            ver(new Vec3(p.x * 0.45, p.y + 5, p.z * 0.45), p.add(0, 3, 0));
+        });
+        t.add("tirón foto", 100, () -> t.shot("4_tiron"));
+    }
+
+    // ------------------------------------------------------------------ segunda parte
+
+    private static void fases(ClientTest.Script t) {
+        alEnd(t);
+        t.add("lo llama el comando", 500, () -> t.cmd("end_update dragon"));
+        t.waitFor("lo veo", 40000, () -> cliente() != null);
+        t.waitFor("termina la entrada", 40000, () -> g().momento() != Guardian.ENTRA && g().listo() && !com.axeliscore.cine.client.CamaraCine.activa());
+        String[] musica = {"end_update:musica.dragon_1", "end_update:musica.dragon_1", "end_update:musica.dragon_2", "end_update:musica.dragon_3"};
+        t.add("música", 0, () -> t.check(musica[0].equals(g().musica()), "suena la música de la fase 1: " + g().musica()));
+        for (int f = 1; f <= 3; f++) {
+            int n = f;
+            t.add("a la marca " + (f + 1), 300, () -> sv(d -> {
+                d.setPos(14, fin().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, 14, 12), 12);
+                d.forzar("suelo");
+                d.setHealth(d.getMaxHealth() * (1.02F - n * 0.25F));
+                frenteA(d, 14);
+            }));
+            t.add("golpe enorme", 300, () -> sv(d -> {
+                com.axeliscore.plat.Plat.sinInvulnerable(d);
+                d.hurt(fin().damageSources().playerAttack(yo()), 5000);
+                t.check(d.getHealth() >= d.getMaxHealth() * (1 - n * 0.25F) - 1, "se detiene en la marca: " + d.resumen());
+            }));
+            t.waitFor("cambió a la fase " + (f + 1), 20000, () -> g().fase() == n);
+            t.add("barra", 0, () -> t.hud(true));
+            foto(t, "f" + (f + 1), 1300, 21, 10, 5, 6);
+            t.waitFor("terminó de rugir", 9000, () -> !g().entrando());
+            t.add("sin barra", 0, () -> {
+                t.hud(false);
+                t.check(musica[n].equals(g().musica()), "música de la fase " + (n + 1) + ": " + g().musica());
+            });
+            if (f == 1) {
+                ataque(t, "latigazo", 1000, 22, 18, 9, 4);
+            } else if (f == 2) {
+                ataque(t, "rugido", 1500, 24, 20, 11, 4);
+                novas(t);
+            }
+        }
         t.add("despega", 0, () -> sv(d -> d.forzar("despega")));
-        foto(t, "a_despega", 800, 18, 14, 3, 4);
+        foto(t, "g_despega", 900, 22, 16, 4, 5);
         t.waitFor("vuelve a volar", 8000, () -> g().momento() == Guardian.VUELA);
+        foto(t, "g_vuela_furia", 900, 22, -16, -5, 5);
         t.add("morir", 0, () -> sv(d -> {
             d.forzar("suelo");
             d.setPos(18, fin().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, 18, 12), 12);
             d.hurt(fin().damageSources().genericKill(), 100000);
         }));
-        foto(t, "b_muere", 2600, 17, 14, 6, 2);
-        foto(t, "b_muere2", 1700, 17, -14, 6, 2);
-        t.waitFor("murió y se abrió el portal", 20000, () -> g() == null && portal());
-        t.photo("c_portal", 2500, () -> ver(new Vec3(9, 74, 11), new Vec3(0, 64, 0)));
+        foto(t, "h_muere", 2600, 20, 16, 7, 3);
+        foto(t, "h_muere2", 1700, 20, -16, 7, 3);
+        t.waitFor("murió y se abrió el portal", 25000, () -> g() == null && portal());
+        t.photo("i_portal", 2500, () -> ver(new Vec3(9, 74, 11), new Vec3(0, 64, 0)));
         t.add("fin", 200, () -> {
             t.check(fin().getDragonFight().hasPreviouslyKilledDragon(), "la pelea de Minecraft sabe que murió");
             ojos();
@@ -324,99 +470,123 @@ public final class Escenario {
         });
     }
 
-    /** Su entrada, con la cámara del juego. */
-    private static void entrada(ClientTest.Script t, boolean forzar) {
-        if (forzar) {
-            t.waitFor("no está entrando ya", 20000, () -> g().momento() != Guardian.ENTRA && !com.axeliscore.cine.client.CamaraCine.activa());
-            t.add("entra", 0, () -> {
+    /** La Supernova tres veces: detrás de una torre, detrás de una pared puesta por el jugador, y a la vista (gasta el tótem). */
+    private static void novas(ClientTest.Script t) {
+        for (int i = 0; i < 3; i++) {
+            int n = i;
+            t.add("sitio nova " + i, 400, () -> MC.getSingleplayerServer().execute(() -> {
+                ServerPlayer p = yo();
+                p.setHealth(p.getMaxHealth());
+                p.setItemInHand(InteractionHand.OFF_HAND, n == 2 ? new ItemStack(Items.TOTEM_OF_UNDYING) : ItemStack.EMPTY);
+                p.removeAllEffects();
+                Vec3 q;
+                if (n == 0) {
+                    var s = Ver.torres(fin()).get(2);
+                    double k = 1 + (s.radio() + 3.2) / Math.hypot(s.x(), s.z());
+                    q = Combate.alSuelo(fin(), new Vec3((s.x() + 0.5) * k, 100, (s.z() + 0.5) * k));
+                } else {
+                    q = Combate.alSuelo(fin(), new Vec3(n == 1 ? 20.5 : -20.5, 90, 16.5));
+                }
+                if (n == 1) {
+                    // tres de ancho por tres de alto, entre él y el centro
+                    Vec3 u = new Vec3(-q.x, 0, -q.z).normalize(), l = new Vec3(-u.z, 0, u.x);
+                    for (int a = -2; a <= 2; a++) {
+                        for (int b = 0; b < 4; b++) {
+                            for (double w = 1.4; w < 2.6; w += 0.5) {
+                                fin().setBlockAndUpdate(BlockPos.containing(q.x + u.x * w + l.x * a * 0.8, q.y + b, q.z + u.z * w + l.z * a * 0.8), Blocks.COBBLESTONE.defaultBlockState());
+                            }
+                        }
+                    }
+                }
+                Ver.llevar(p, fin(), q.x, q.y + 0.1, q.z, 0, 0);
+                g().forzar("nova");
+            }));
+            t.waitFor("la carga " + i, 25000, () -> g().momento() == Guardian.NOVA && g().etapa() == 1);
+            t.add("mira", 3200, () -> {
+                t.hud(true);
                 ojos();
-                sv(d -> d.forzar("entra"));
+                mirar(new Vec3(0, MC.player.getY() + 6, 0));
             });
+            t.add("foto aviso", 300, () -> t.shot("n_aviso_" + n));
+            if (i == 2) {
+                t.add("de lejos", 300, () -> {
+                    t.hud(false);
+                    ver(new Vec3(24, MC.player.getY() + 9, -22), new Vec3(0, MC.player.getY() + 6, 0));
+                });
+                t.add("de lejos foto", 200, () -> t.shot("n_estrella"));
+            }
+            t.waitFor("estalla " + i, 20000, () -> g().momento() != Guardian.NOVA);
+            t.add("estalla foto", 150, () -> t.shot("n_estalla_" + n));
+            t.add("quién quedó", 1200, () -> {
+                ServerPlayer p = yo();
+                boolean totem = !p.getItemInHand(InteractionHand.OFF_HAND).isEmpty();
+                t.log("nova " + n + ": vida " + p.getHealth() + ", tótem " + totem + ", vivo " + p.isAlive());
+                if (n < 2) {
+                    t.check(p.isAlive() && p.getHealth() > 15, "a cubierto no le pasa nada (" + n + ")");
+                } else {
+                    t.check(!totem, "a la vista es muerte segura (gastó el tótem)");
+                }
+                t.hud(false);
+                t.cmd("effect give @a minecraft:resistance infinite 4 true");
+            });
+            foto(t, "n_agotado_" + n, 1500, 19, 15, 7, 3);
+            t.waitFor("quedó sin fuerzas", 9000, () -> g().momento() == Guardian.AGOTADO);
         }
-        t.waitFor("la cámara lo sigue", 6000, () -> com.axeliscore.cine.client.CamaraCine.activa());
-        t.add("sube", 1100, () -> {
-        });
-        t.add("sube foto", 1200, () -> t.shot("0_entra_a"));
-        t.add("sube foto", 1500, () -> t.shot("0_entra_b"));
-        t.add("cruza foto", 900, () -> t.shot("0_entra_c"));
-        t.waitFor("ruge", 5000, () -> g().resumen().contains("entra") && g().getDeltaMovement() != null && Math.hypot(g().getX(), g().getZ()) < 5);
-        t.add("ruge foto", 700, () -> t.hud(true));
-        t.add("ruge foto", 100, () -> t.shot("0_entra_d"));
-        t.waitFor("termina la entrada", 9000, () -> g().momento() == Guardian.VUELA && !com.axeliscore.cine.client.CamaraCine.activa());
-        t.add("sin barra", 100, () -> t.hud(false));
     }
 
-    private static int altoPortal() {
-        for (int y = 55; y < 80; y++) {
-            if (fin().getBlockState(new net.minecraft.core.BlockPos(1, y, 0)).is(Blocks.END_PORTAL)) {
-                return y;
-            }
-        }
-        return 62;
-    }
+    // ------------------------------------------------------------------ con los shaders
 
     /** El dragón con los shaders en ultra: que se vea, que brille lo que debe y que la cadena salga bien. */
     private static void ultra(ClientTest.Script t) {
-        //#if MC >= 1.21 && MC < 26.1
-        //$$ t.add("recargar", 6000, () -> t.cmd("reload"));
-        //#endif
-        t.add("al End", 6000, () -> {
-            t.hud(false);
-            t.cmd("difficulty normal");
-            t.cmd("gamerule doMobSpawning false");
-            t.cmd("gamerule spawn_mobs false");
-            t.cmd("execute in minecraft:the_end run forceload add -80 -80 80 80");
-            t.cmd("execute in minecraft:the_end run tp @a 0 90 20");
-        });
-        t.waitFor("aparece", 90000, () -> g() != null);
-        t.waitFor("lo veo", 60000, () -> cliente() != null);
-        t.add("jugador", 1500, () -> {
-            t.cmd("gamemode survival @a");
-            t.cmd("effect give @a minecraft:resistance infinite 4 true");
-            t.cmd("execute in minecraft:the_end run spreadplayers 0 24 1 6 under 75 false @a");
-        });
+        alEnd(t);
         t.add("shaders", 5000, () -> {
             com.axeliscore.shaders.client.ShadersCore.calidad(com.axeliscore.shaders.client.ShadersCore.ULTRA);
             com.axeliscore.shaders.client.ShadersCore.prender(true);
         });
-        entrada(t, true);
+        t.photo("u_campana", 2500, () -> {
+            Vec3 c = centro();
+            ver(c.add(5.2, -0.6, 8.2), c.add(0, 1.0, 0));
+        });
+        t.add("lo llama el comando", 100, () -> {
+            ojos();
+            t.cmd("end_update dragon");
+        });
+        t.waitFor("lo veo", 40000, () -> cliente() != null);
+        entrada(t);
         t.add("vuela", 0, () -> sv(d -> d.forzar("vuela")));
-        foto(t, "vuela", 1500, 20, 16, 4, 3);
+        foto(t, "u_vuela", 1500, 26, 18, 6, 4);
         t.add("baja", 0, () -> sv(d -> d.forzar("flota")));
-        t.waitFor("la cadena llega al lado del jugador", 15000, () -> g().cadena() != null && g().cadena().distanceTo(yo()) < 8);
-        foto(t, "flota", 700, 20, 12, 3, 5);
-        t.add("derribado", 0, () -> sv(d -> {
+        t.waitFor("la cadena llega cerca", 15000, () -> g().cadena() != null && g().cadena().distanceTo(yo()) < 14);
+        foto(t, "u_flota", 700, 21, 14, 3, 6);
+        t.add("suelo", 0, () -> sv(d -> {
             d.setPos(20, fin().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, 20, 8), 8);
-            d.forzar("derribado");
+            d.forzar("suelo");
         }));
-        foto(t, "derribado", 1500, 17, 15, 7, 2);
-        t.add("suelo", 0, () -> sv(d -> d.forzar("suelo")));
-        t.add("frente a él", 600, () -> sv(d -> frenteA(d, 11)));
-        foto(t, "suelo", 900, 16, 15, 6, 4);
-        ataque(t, "aliento", 1700, 17, 14, 8, 3);
+        t.add("frente a él", 600, () -> sv(d -> frenteA(d, 12)));
+        foto(t, "u_suelo", 900, 18, 15, 5, 5);
+        foto(t, "u_cara", 200, 17, 3, 5, 7);
+        ataque(t, "llamarada", 1700, 24, 20, 10, 3);
+        ataque(t, "espinas", 1500, 24, 20, 13, 2);
         t.add("fin", 200, () -> {
             t.check(com.axeliscore.shaders.client.ShadersCore.aviso() == null, "los shaders siguen bien");
             ojos();
         });
     }
 
-    private static void mirar() {
-        Vec3 d = cliente().position().add(0, 4, 0).subtract(MC.player.getEyePosition());
-        MC.player.setYRot((float) Math.toDegrees(Math.atan2(-d.x, d.z)));
-        MC.player.setXRot((float) Math.toDegrees(-Math.atan2(d.y, d.horizontalDistance())));
-    }
-
-    private static void frenteA(Guardian d, double lejos) {
-        Vec3 p = d.position().add(Combate.adelante(d.getYRot()).scale(lejos));
-        p = Combate.alSuelo(fin(), p.add(0, 6, 0));
-        Ver.llevar(yo(), fin(), p.x, p.y + 0.1, p.z, d.getYRot() + 180, 0);
+    private static int altoPortal() {
+        for (int y = 55; y < 80; y++) {
+            if (fin().getBlockState(new BlockPos(1, y, 0)).is(Blocks.END_PORTAL)) {
+                return y;
+            }
+        }
+        return 62;
     }
 
     private static boolean portal() {
         for (int x = -3; x <= 3; x++) {
             for (int z = -3; z <= 3; z++) {
                 for (int y = 55; y < 80; y++) {
-                    if (fin().getBlockState(new net.minecraft.core.BlockPos(x, y, z)).is(Blocks.END_PORTAL)) {
+                    if (fin().getBlockState(new BlockPos(x, y, z)).is(Blocks.END_PORTAL)) {
                         return true;
                     }
                 }

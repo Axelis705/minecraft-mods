@@ -64,12 +64,15 @@ public final class MusicaJefe {
         }
         ultimoTick = t;
         String quiero = "";
-        double mejor = 48 * 48;
-        for (Jefe j : mc.level.getEntitiesOfClass(Jefe.class, mc.player.getBoundingBox().inflate(48))) {
+        double mejor = Double.MAX_VALUE;
+        for (Jefe j : mc.level.getEntitiesOfClass(Jefe.class, mc.player.getBoundingBox().inflate(256))) {
             if (!j.isAlive() || j.showcasing()) {
                 continue;
             }
             double d = j.distanceToSqr(mc.player);
+            if (d > j.alcanceMusica() * j.alcanceMusica()) {
+                continue;
+            }
             String m = j.musica();
             if (d < mejor && !m.isEmpty()) {
                 mejor = d;

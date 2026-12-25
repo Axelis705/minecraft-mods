@@ -1,27 +1,44 @@
 package com.endupdate.dragon;
 
+import com.axeliscore.combat.Combate;
+import com.axeliscore.fx.Fx;
 import com.axeliscore.plat.Plat;
 import com.endupdate.EndUpdate;
 import com.endupdate.Ver;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
- * Une al dragón nuevo con la pelea de Minecraft. Minecraft crea su dragón (la primera vez, o al revivirlo con cristales) y aquí se cambia
- * por el {@link Guardian}; mientras vive se le avisa a la pelea que "su" dragón sigue ahí, y al morir se le avisa que murió: así salen el
- * portal, el huevo y la pasarela de siempre, y revivirlo funciona igual.
+ * Une al dragón nuevo con la pelea de Minecraft. La primera vez que alguien entra al End, Minecraft quiere poner su dragón: en su lugar
+ * aparece la {@link Campana} y las torres cambian de aspecto ({@link Torres}). Al tocarla sale el {@link Guardian}; mientras vive se le
+ * avisa a la pelea que "su" dragón sigue ahí, y al morir se le avisa que murió: así salen el portal, el huevo y la pasarela de siempre.
+ * Al revivirlo con cristales entra directo.
  */
 public final class Pelea {
     private Pelea() {
     }
 
-    /** Una barra que nadie ve: toma el lugar de la de Minecraft, porque el dragón nuevo trae la suya. */
+    // ------------------------------------------------------------------ la barra de Minecraft
+
+    /**
+     * Una barra que nadie ve: toma el lugar de la de Minecraft, porque el dragón nuevo trae la suya. Sí lleva la lista de los jugadores (la
+     * pelea se detiene si está vacía), pero no les manda nada.
+     */
     private static final class Muda extends net.minecraft.server.level.ServerBossEvent {
+        private final Set<ServerPlayer> cerca = new LinkedHashSet<>();
+
         Muda(net.minecraft.server.level.ServerBossEvent de) {
             //#if MC >= 26.1
             //$$ super(java.util.UUID.randomUUID(), de.getName(), de.getColor(), de.getOverlay());
@@ -32,19 +49,34 @@ public final class Pelea {
 
         @Override
         public void addPlayer(ServerPlayer p) {
+            cerca.add(p);
+        }
+
+        @Override
+        public void removePlayer(ServerPlayer p) {
+            cerca.remove(p);
+        }
+
+        @Override
+        public void removeAllPlayers() {
+            cerca.clear();
+        }
+
+        @Override
+        public Collection<ServerPlayer> getPlayers() {
+            return cerca;
         }
     }
 
     private static java.lang.reflect.Field campoBarra;
 
     /**
-     * (Cada tick del servidor) Calla la barra de Minecraft. Se hace aquí y no escondiéndola en la pantalla porque en Forge 26.3, si un mod
-     * cancela el dibujo de una barra de jefe, el juego se cierra.
+     * Calla la barra de Minecraft. Se hace aquí y no escondiéndola en la pantalla porque en Forge 26.3, si un mod cancela el dibujo de una
+     * barra de jefe, el juego se cierra.
      */
-    public static void callarBarra(net.minecraft.server.MinecraftServer s) {
-        ServerLevel l = s.getLevel(Level.END);
-        var f = l == null ? null : l.getDragonFight();
-        if (f == null || !EndUpdate.dragonNuevo()) {
+    private static void callarBarra(ServerLevel l) {
+        var f = l.getDragonFight();
+        if (f == null) {
             return;
         }
         try {
@@ -58,6 +90,9 @@ public final class Pelea {
             }
             if (campoBarra != null && campoBarra.get(f) instanceof net.minecraft.server.level.ServerBossEvent b && !(b instanceof Muda)) {
                 Muda m = new Muda(b);
+                for (ServerPlayer p : new ArrayList<>(b.getPlayers())) {
+                    m.addPlayer(p);
+                }
                 b.removeAllPlayers();
                 campoBarra.set(f, m);
             }
@@ -66,6 +101,43 @@ public final class Pelea {
         }
     }
 
+    // ------------------------------------------------------------------ cada tick del servidor
+
+    public static void tick(net.minecraft.server.MinecraftServer s) {
+        ServerLevel l = s.getLevel(Level.END);
+        if (l == null || !EndUpdate.dragonNuevo()) {
+            return;
+        }
+        callarBarra(l);
+        if (l.players().isEmpty()) {
+            return;
+        }
+        Torres.avanzar(l);
+        if (s.getTickCount() % 10 == 0) {
+            Guardian g = vivo(l);
+            if (g != null) {
+                espantar(l);
+            }
+        }
+    }
+
+    /** Mientras dura la pelea los endermans se van: aquí solo estorbaban. */
+    private static void espantar(ServerLevel l) {
+        //#if MC >= 26.1
+        //$$ var clase = net.minecraft.world.entity.monster.Enderman.class;
+        //#else
+        var clase = net.minecraft.world.entity.monster.EnderMan.class;
+        //#endif
+        for (var e : l.getEntitiesOfClass(clase, new AABB(-110, 0, -110, 110, 140, 110))) {
+            if (!e.hasCustomName()) {
+                l.sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, e.getX(), e.getY() + 1.4, e.getZ(), 24, 0.3, 0.9, 0.3, 0.05);
+                e.discard();
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ llamarlo
+
     /** Un dragón de Minecraft va a entrar al End: entra el nuevo en su lugar (true: el de Minecraft ya no entra). */
     public static boolean alEntrar(Entity quien, Level donde) {
         if (!(quien instanceof EnderDragon) || !(donde instanceof ServerLevel l) || l.dimension() != Level.END || l.getDragonFight() == null
@@ -73,8 +145,15 @@ public final class Pelea {
             return false;
         }
         l.getServer().execute(() -> {
-            if (vivo(l) == null) {
+            if (vivo(l) != null) {
+                return;
+            }
+            if (l.getDragonFight().hasPreviouslyKilledDragon()) {
+                Torres.vestir(l);
                 aparecer(l);
+            } else if (campana(l) == null) {
+                Torres.vestir(l);
+                ponerCampana(l);
             }
         });
         return true;
@@ -85,18 +164,69 @@ public final class Pelea {
         return g.isEmpty() ? null : g.get(0);
     }
 
+    public static Campana campana(ServerLevel l) {
+        List<? extends Campana> g = l.getEntities(EndUpdate.CAMPANA.get(), x -> x.isAlive());
+        return g.isEmpty() ? null : g.get(0);
+    }
+
+    public static Campana ponerCampana(ServerLevel l) {
+        Campana c = Plat.create(EndUpdate.CAMPANA.get(), l);
+        if (c == null) {
+            return null;
+        }
+        c.setPos(0.5, 70, 0.5);
+        c.acomodar();
+        l.addFreshEntity(c);
+        EndUpdate.LOGGER.info("END_UPDATE la campana espera en el centro, a la altura {}", c.getY());
+        return c;
+    }
+
+    static void romperCampana(ServerLevel l) {
+        Campana c = campana(l);
+        if (c != null) {
+            c.romper();
+        }
+    }
+
+    /** Cuántos pueden pelear, y cuántos de ellos ya están en el centro. */
+    static int[] reunidos(ServerLevel l) {
+        int todos = 0, listos = 0;
+        for (Player p : l.players()) {
+            if (p.isAlive() && !p.isSpectator() && Math.hypot(p.getX(), p.getZ()) < 300) {
+                todos++;
+                if (Math.hypot(p.getX(), p.getZ()) < 26) {
+                    listos++;
+                }
+            }
+        }
+        return new int[] {listos, todos};
+    }
+
     public static Guardian aparecer(ServerLevel l) {
         Guardian g = Plat.create(EndUpdate.GUARDIAN.get(), l);
         if (g == null) {
             return null;
         }
+        // nace abajo, en el Vacío, donde nadie lo ve: lo primero que hace es su entrada
         double a = l.getRandom().nextDouble() * Math.PI * 2;
-        g.moveTo(Math.cos(a) * 70, 112, Math.sin(a) * 70, 0, 0);
+        g.moveTo(Math.cos(a) * 84, 4, Math.sin(a) * 84, 0, 0);
         g.nacer();
         l.addFreshEntity(g);
         EndUpdate.LOGGER.info("END_UPDATE dragón nuevo en el End, vida {}", g.getMaxHealth());
         return g;
     }
+
+    /** Ya no queda nadie peleando: el dragón se va, las torres se levantan otra vez y la campana vuelve a su lugar. */
+    static void reiniciar(Guardian g, ServerLevel l) {
+        g.irse();
+        Torres.vestir(l);
+        if (campana(l) == null) {
+            ponerCampana(l);
+        }
+        EndUpdate.LOGGER.info("END_UPDATE nadie quedó en la pelea: vuelve a empezar desde la campana");
+    }
+
+    // ------------------------------------------------------------------ lo que se le dice a la pelea de Minecraft
 
     /** El dragón de Minecraft que se le enseña a la pelea: nunca entra al mundo. */
     private static EnderDragon doble(ServerLevel l) {
@@ -109,10 +239,10 @@ public final class Pelea {
     }
 
     /** "Sigue vivo" (si no, a los 60 segundos Minecraft crea otro). */
-    static void sigue(Guardian g, ServerLevel l) {
+    static void sigue(float vida, ServerLevel l) {
         EnderDragon d = doble(l);
         if (d != null) {
-            d.setHealth(Math.max(1F, d.getMaxHealth() * g.getHealth() / g.getMaxHealth()));
+            d.setHealth(Math.max(1F, d.getMaxHealth() * vida));
             l.getDragonFight().updateDragon(d);
         }
     }
@@ -129,8 +259,24 @@ public final class Pelea {
                 Ver.logro(p, d);
             }
         }
-        net.minecraft.world.entity.ExperienceOrb.award(l, g.position().add(0, 2, 0), primera ? 12000 : 500);
+        net.minecraft.world.entity.ExperienceOrb.award(l, g.position().add(0, 2, 0), primera ? 12000 : 2000);
         l.getDragonFight().setDragonKilled(d);
         EndUpdate.LOGGER.info("END_UPDATE el dragón murió (primera vez: {})", primera);
+    }
+
+    /** Un letrero para todos los que están en el End. */
+    static void avisar(ServerLevel l, Component c) {
+        for (Player p : l.players()) {
+            Plat.msg(p, c, true);
+        }
+    }
+
+    static void temblor(ServerLevel l, float fuerza, int ticks) {
+        for (ServerPlayer p : l.players()) {
+            if (Math.hypot(p.getX(), p.getZ()) < 220) {
+                Fx.shake(p, fuerza, ticks);
+                Combate.sonido(l, p.position().add(0, -6, 0), "minecraft:entity.warden.heartbeat", 2F, 0.5F);
+            }
+        }
     }
 }

@@ -211,6 +211,8 @@ def idle(t, L):
     P = respira(parado(), f)
     P.cola(onda=3.6, fase=TAU * f).cuello(y=5 * math.sin(TAU * f + 1.0))
     P.ala(arriba=1.6 * math.sin(TAU * f - 0.5))
+    # parpadea
+    P.e("ojos", 1, 1 - 0.92 * curva(f, (0.60, 0), (0.62, 1), (0.64, 1), (0.67, 0)), 1)
     return P
 
 
@@ -322,8 +324,73 @@ def muerte(t, L):
     return P.cola(x=18 * alza)
 
 
-CLIPS = [(vuelo, 1.15, True, 12), (planeo, 2.6, True, 10), (flota, 0.95, True, 12), (tiron, 1.4, True, 16), (caida, 0.9, "hold", 9), (derribado, 2.6, True, 10), (levanta, 1.9, False, 20),
-         (idle, 3.4, True, 10), (walk, 1.7, True, 14), (mordida, 1.15, False, 14), (coletazo, 1.45, False, 18), (aletazo, 1.5, False, 16), (aliento, 3.2, False, 30), (latigazo, 1.6, False, 18),
+def zarpazo(t, L):
+    """Dos manotazos seguidos: derecha (pega a los 0.5 s) e izquierda (0.95 s)."""
+    P = parado()
+    for l, s, t0, t1 in (("r", -1, 0.0, 0.50), ("l", 1, 0.42, 0.95)):
+        a = curva(t, (t0, 0), (t1 - 0.20, 1), (t1 - 0.02, 0), (L, 0))                       # arma el brazo
+        b = curva(t, (t1 - 0.20, 0), (t1, 1), (t1 + 0.14, 0.8), (t1 + 0.42, 0), (L, 0))     # y barre hacia adentro
+        P.r(f"brazo_{l}", -78 * a - 42 * b, s * 18 * a - s * 30 * b, -s * 46 * a + s * 40 * b).r(f"brazo2_{l}", -30 * a + 26 * b).r(f"mano_{l}", 46 * a - 22 * b)
+        P.r("pecho", -7 * a + 5 * b, -s * 14 * a + s * 20 * b, s * 9 * a - s * 5 * b).p("cuerpo", 0, 2.4 * a - 2.6 * b, 2.5 * a - 5 * b).r("cuerpo", -5 * a + 5 * b)
+        P.cuello(x=10 * a, y=s * 16 * a - s * 22 * b, cabeza=(-4 * a + 6 * b, -s * 6 * a, -s * 10 * a + s * 8 * b)).r("mandibula", 14 * a + 26 * b)
+        P.cola(y=-s * 26 * a + s * 34 * b).ala(arriba=10 * a + 6 * b, codo_atras=10 * a)
+        P.r("pierna_r", 6 * a).r("pierna_l", 6 * a)
+    return P
+
+
+def pisoton(t, L):
+    """Se para en las patas de atrás, se queda un momento arriba y cae con todo (0.9 s): de ahí salen los cristales."""
+    a = curva(t, (0, 0), (0.52, 1), (0.74, 1.04), (0.90, 0), (L, 0))
+    b = curva(t, (0.74, 0), (0.90, 1), (1.25, 0.85), (L, 0))
+    P = Pose().plegar(1 - max(a, 0.75 * b))
+    P.r("cuerpo", -40 * a + 7 * b).p("cuerpo", 0, 8 * a - 8 * b, 5 * a - 4 * b).cuello(x=30 * a + 16 * b, cabeza=(10 * a - 14 * b, 0, 0)).cola(x=34 * a + 6 * b, onda=5 * b, fase=t * 14)
+    P.ala(arriba=34 * a - 24 * b, atras=10 * a, codo=16 * a - 8 * b, muneca=16 * a - 12 * b)
+    for l, s in (("r", -1), ("l", 1)):
+        P.r(f"brazo_{l}", -44 * a - 12 * b, 0, -s * 14 * a - s * 8 * b).r(f"brazo2_{l}", -40 * a - 14 * b).r(f"mano_{l}", 56 * a + 24 * b)
+        P.r(f"pierna_{l}", 40 * a - 14 * b).r(f"pierna2_{l}", 10 * b).r(f"pie_{l}", 4 * b)
+    tiembla = b * math.exp(-max(0, t - 0.9) * 5) * math.sin(t * 60)
+    return P.r("mandibula", -9 + 30 * a + 44 * b).r("cabeza", 1.6 * tiembla).p("cuerpo", 0, 0.7 * tiembla, 0).r("cadena", 34 * a - 30 * b)
+
+
+def forcejeo(t, L):
+    """Alguien le tiene la cadena: tira hacia atrás con las alas mientras el cuello se le estira hacia abajo."""
+    f = TAU * t / L
+    P = aleteo(volando(Pose(), 0.55), t / L * 2, 0.98, 8)
+    k = math.sin(f)
+    P.r("cuerpo", -30 + 6 * math.sin(2 * f), 5 * k, 9 * k).cuello(x=52 + 8 * math.sin(2 * f + 0.6), y=20 * k, z=8 * k, cabeza=(-16 + 8 * math.sin(2 * f), 12 * math.sin(f + 0.5), 14 * k))
+    P.cola(x=14, onda=11, fase=2 * f, vert=7).r("mandibula", 12 + 16 * abs(math.sin(f + 0.4)))
+    for l, s in (("r", -1), ("l", 1)):
+        P.r(f"pierna_{l}", 4 + 14 * math.sin(2 * f + s)).r(f"brazo_{l}", -24 + 14 * math.sin(2 * f - s), 0, -s * 14).r(f"brazo2_{l}", -20 * abs(math.sin(f + s))).r(f"mano_{l}", 24)
+    return P
+
+
+def nova(t, L):
+    """Hecho ovillo alrededor de la estrella: las alas la abrazan, la cola se enrosca y todo le tiembla."""
+    f = TAU * t / L
+    k = math.sin(f)
+    P = volando(Pose(), 0.55)
+    P.r("cuerpo", -26 + 2 * k).p("cuerpo", 0, 1.6 * math.sin(f + 0.6), 0).cuello(x=62 + 4 * k, cabeza=(26 + 3 * k, 0, 0)).cola(x=-168 + 8 * k, vert=2.0, fase=f)
+    P.ala(arriba=-6 + 4 * k, atras=-46 - 4 * k, codo=-22 + 3 * k, codo_atras=-26 - 5 * k, muneca=-26 + 4 * math.sin(f - 0.6), muneca_atras=-18 - 5 * math.sin(f - 0.6))
+    for l, s in (("r", -1), ("l", 1)):
+        P.r(f"brazo_{l}", -40 + 4 * k, 0, s * 12).r(f"brazo2_{l}", -30).r(f"pierna_{l}", -36 - 4 * k).r(f"tobillo_{l}", -20)
+    tiembla = math.sin(t * 74)
+    return P.r("cabeza", 0.9 * tiembla).r("pecho", 0.5 * tiembla).r("mandibula", 4 + 4 * k)
+
+
+def picada(t, L):
+    """Las alas atrás como un halcón, el cuello recto y la cola temblando."""
+    f = TAU * t / L
+    P = volando(Pose(), 1.0).r("cuerpo", 12, 0, 3 * math.sin(f)).cuello(x=-8, cabeza=(-4, 0, 0)).cola(x=-6, onda=2.4, fase=2 * f)
+    P.ala(arriba=16 + 2 * math.sin(2 * f), atras=46, codo=-6, codo_atras=-52, muneca=20 + 3 * math.sin(2 * f + 1), muneca_atras=66)
+    for l, s in (("r", -1), ("l", 1)):
+        P.e(f"tela_{l}", 1, 1, 0.72).e(f"tela2_{l}", 1, 1, 0.55).r(f"dedo_{l}", 0, s * 44, 0).e(f"ala3_{l}", 1, 1, 0.50)
+        P.r(f"brazo_{l}", 12).r(f"pierna_{l}", 8)
+    return P.r("mandibula", 22 + 4 * math.sin(2 * f)).r("cabeza", 0.8 * math.sin(t * 66))
+
+
+CLIPS = [(zarpazo, 1.4, False, 28), (pisoton, 2.2, False, 33), (forcejeo, 1.3, True, 20), (nova, 1.8, True, 24), (picada, 0.8, True, 14),
+         (vuelo, 1.15, True, 12), (planeo, 2.6, True, 10), (flota, 0.95, True, 12), (tiron, 1.4, True, 16), (caida, 0.9, "hold", 9), (derribado, 2.6, True, 10), (levanta, 1.9, False, 20),
+         (idle, 3.4, True, 68), (walk, 1.7, True, 14), (mordida, 1.15, False, 14), (coletazo, 1.45, False, 18), (aletazo, 1.5, False, 16), (aliento, 3.2, False, 30), (latigazo, 1.6, False, 18),
          (rugido, 2.6, False, 30), (despega, 1.2, False, 14), (muerte, 6.4, "hold", 50)]
 NOMBRES = {"muerte": "death"}
 

@@ -34,11 +34,18 @@ import java.util.List;
 public class Visor {
     static final int W = Integer.getInteger("w", 300), H = Integer.getInteger("h", 380);
     static final float SCALE = Float.parseFloat(System.getProperty("escala", "92"));
+    /** -Dcentro=x,y,z (unidades del modelo): qué punto queda en medio de la imagen, para ver de cerca una parte. */
+    static final String CENTRO = System.getProperty("centro");
+    /** -Dbrillo=textura.png: lo que brilla encima, a plena luz (mismos lugares que la textura normal). */
+    static BufferedImage brillo;
 
     public static void main(String[] a) throws Exception {
         Geo geo = GeoLoader.parse(Files.readString(new File(a[0]).toPath()));
         Clip.Library lib = ClipLoader.library(ClipLoader.parse(Files.readString(new File(a[1]).toPath())));
         BufferedImage tex = ImageIO.read(new File(a[2]));
+        if (System.getProperty("brillo") != null) {
+            brillo = ImageIO.read(new File(System.getProperty("brillo")));
+        }
         List<BufferedImage> cells = new ArrayList<>();
         List<String> labels = new ArrayList<>();
         for (int k = 4; k < a.length; k++) {
@@ -121,6 +128,13 @@ public class Visor {
         }
         // piso
         int floorY = (int) (H * 0.86);
+        float medioX = W / 2F;
+        if (CENTRO != null) {
+            String[] c = CENTRO.split(",");
+            Vector4f q = new Vector4f(-Float.parseFloat(c[0]) / 16F, Float.parseFloat(c[1]) / 16F, Float.parseFloat(c[2]) / 16F, 1).mul(view);
+            medioX = W / 2F - q.x * scale;
+            floorY = (int) (H / 2F + q.y * scale);
+        }
         float[] v = new float[8];
         int[] e = new int[3];
         Vector3f light0 = new Vector3f(0.2F, 1F, -0.7F).normalize();
@@ -132,7 +146,7 @@ public class Visor {
             for (int k = 0; k < 4; k++) {
                 vb.read(q + k, v, e);
                 Vector4f p = new Vector4f(v[0], v[1], v[2], 1).mul(view);
-                sx[k] = new float[] {W / 2F + p.x * scale, floorY - p.y * scale, p.z, v[3], v[4]};
+                sx[k] = new float[] {medioX + p.x * scale, floorY - p.y * scale, p.z, v[3], v[4]};
                 if (k == 0) {
                     nor = new Vector3f(v[5], v[6], v[7]);
                     view.transformDirection(nor);
@@ -181,6 +195,14 @@ public class Visor {
                 }
                 zb[idx] = z;
                 int r = (int) (((col >> 16) & 255) * light), g = (int) (((col >> 8) & 255) * light), bb = (int) ((col & 255) * light);
+                if (brillo != null) {
+                    int q = brillo.getRGB(tx, ty);
+                    if ((q >>> 24) > 20) {
+                        r = Math.max(r, (q >> 16) & 255);
+                        g = Math.max(g, (q >> 8) & 255);
+                        bb = Math.max(bb, q & 255);
+                    }
+                }
                 img.setRGB(x, y, 0xFF000000 | r << 16 | g << 8 | bb);
             }
         }

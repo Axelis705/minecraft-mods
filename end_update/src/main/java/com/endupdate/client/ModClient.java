@@ -23,6 +23,8 @@ public final class ModClient {
     @SubscribeEvent
     public static void onRenderers(EntityRenderersEvent.RegisterRenderers e) {
         e.registerEntityRenderer(EndUpdate.GUARDIAN.get(), GuardianRenderer::new);
+        e.registerEntityRenderer(EndUpdate.EFECTO.get(), EfectoRenderer::new);
+        e.registerEntityRenderer(EndUpdate.CAMPANA.get(), c -> new ArdeRenderer<>(c, "campana", 0F, 1F, x -> x.luz()));
         // la cadena la dibuja el dragón (sale de su collar)
         //#if MC >= 26.1
         //$$ e.registerEntityRenderer(EndUpdate.CADENA.get(), c -> new EntityRenderer<Cadena, net.minecraft.client.renderer.entity.state.EntityRenderState>(c) {
@@ -43,8 +45,9 @@ public final class ModClient {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent e) {
-        CamaraColgado.init();
         CamaraEntrada.init();
+        BarraDragon.init();
+        AvisosPelea.init();
         //#if MC >= 26.1
         //$$ net.minecraftforge.client.event.ViewportEvent.RenderFog.BUS.addListener(
         //$$         (java.util.function.Predicate<net.minecraftforge.client.event.ViewportEvent.RenderFog>) Pantalla::niebla);

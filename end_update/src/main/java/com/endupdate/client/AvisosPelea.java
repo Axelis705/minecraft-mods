@@ -1,0 +1,128 @@
+package com.endupdate.client;
+
+import com.axeliscore.fx.client.Hud;
+import com.axeliscore.plat.client.G;
+import com.axeliscore.ui.Axelis;
+import com.axeliscore.ui.Ui;
+import com.endupdate.dragon.Cadena;
+import com.endupdate.dragon.Efecto;
+import com.endupdate.dragon.Guardian;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Lo que la pelea le dice al jugador en la pantalla: arriba a la derecha, la cuenta de la Supernova y si ya está a cubierto; y junto a la
+ * mira, cuánto lleva enredada la cadena y cuándo hay que agacharse.
+ */
+public final class AvisosPelea {
+    private static final int VERDE = 0xFF7CF0A8, ROJO = 0xFFFF5A6E;
+    private static boolean cubierto;
+    private static float avance, sale, jala;
+
+    private AvisosPelea() {
+    }
+
+    static void init() {
+        Hud.add(AvisosPelea::render);
+        VerCliente.cadaTick(AvisosPelea::tick);
+    }
+
+    /** Lo mismo que mira el servidor al estallar: ¿desde la estrella se le ve? */
+    private static void tick() {
+        Minecraft mc = Minecraft.getInstance();
+        Guardian g = BarraDragon.actual(mc);
+        if (g == null || g.cuenta() <= 0 || mc.player.tickCount % 3 != 0) {
+            return;
+        }
+        Vec3 e = null;
+        for (Efecto f : mc.level.getEntitiesOfClass(Efecto.class, g.getBoundingBox().inflate(30))) {
+            if (f.tipo() == Efecto.NOVA) {
+                e = f.position();
+            }
+        }
+        if (e == null) {
+            return;
+        }
+        boolean seVe = false;
+        for (double h : new double[] {0.9, 1.45}) {
+            Vec3 a = mc.player.position().add(0, h, 0);
+            var c = mc.level.clip(new ClipContext(e, a, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mc.player));
+            seVe |= c.getType() == HitResult.Type.MISS || c.getLocation().distanceToSqr(a) < 0.04;
+        }
+        cubierto = !seVe;
+    }
+
+    private static void render(G g, int w, int h) {
+        Minecraft mc = Minecraft.getInstance();
+        Guardian d = BarraDragon.actual(mc);
+        float t = Ui.tiempo();
+        if (d == null) {
+            sale = 0;
+            return;
+        }
+        nova(g, w, d, t);
+        cadena(g, w, h, mc, d, t);
+    }
+
+    private static void nova(G g, int w, Guardian d, float t) {
+        int cuenta = d.cuenta();
+        sale += ((cuenta > 0 ? 1 : 0) - sale) * 0.18F;
+        if (sale < 0.02F) {
+            return;
+        }
+        float k = Mth.clamp(cuenta / (float) Guardian.T_NOVA[Math.min(3, d.fase())], 0, 1), late = 0.5F + 0.5F * Mth.sin(t * (6 + 16 * (1 - k)));
+        int color = cubierto ? VERDE : ROJO, ancho = 132, alto = 46, x = w - Math.round((ancho + 8) * Ui.ease(sale)), y = 8;
+        g.fill(x, y, x + ancho, y + alto, Ui.alpha(Axelis.TINTA, 0.82F));
+        g.fill(x, y, x + 3, y + alto, Ui.alpha(color, 0.7F + 0.3F * late));
+        Axelis.marco(g, x, y, ancho, alto, Ui.alpha(color, 0.35F + 0.4F * late));
+        Component c = Axelis.negra(Component.translatable(cubierto ? "end_update.aviso.cubierto" : "end_update.aviso.cubrete").getString());
+        Axelis.contorno(g, c, x + 11, y + 8, Ui.mix(color, 0xFFFFFFFF, 0.25F + 0.4F * late), 1);
+        Axelis.texto(g, Component.translatable(cubierto ? "end_update.aviso.quieto" : "end_update.aviso.detras").getString(), x + 11, y + 21, Axelis.GRIS);
+        // la cuenta: un carril que se acaba y los segundos
+        String s = String.format(java.util.Locale.ROOT, "%.1f", cuenta / 20F);
+        Axelis.negraDer(g, s, x + ancho - 8, y + 8, Axelis.BLANCO);
+        g.fill(x + 11, y + 35, x + ancho - 8, y + 38, Ui.alpha(0xFFFFFFFF, 0.14F));
+        g.fill(x + 11, y + 35, x + 11 + Math.round((ancho - 19) * k), y + 38, color);
+    }
+
+    private static void cadena(G g, int w, int h, Minecraft mc, Guardian d, float t) {
+        Cadena c = d.cadena();
+        boolean mia = c != null && c.portador() == mc.player;
+        avance += ((mia ? c.avance() : 0) - avance) * 0.2F;
+        jala += ((mia && c.tensa() > 0 ? 1 : 0) - jala) * 0.35F;
+        if (!mia) {
+            return;
+        }
+        // un anillo de cuentas alrededor de la mira: se llena con cada vuelta
+        int cx = w / 2, cy = h / 2, n = 28;
+        for (int i = 0; i < n; i++) {
+            double a = -Math.PI / 2 + i * Math.PI * 2 / n;
+            int x = cx + (int) Math.round(Math.cos(a) * 21), y = cy + (int) Math.round(Math.sin(a) * 21);
+            boolean ya = i < avance * n - 0.01F;
+            int col = ya ? Ui.mix(Axelis.ORO, 0xFFFFFFFF, i == (int) (avance * n - 0.01F) ? 0.6F : 0.1F) : Ui.alpha(0xFFFFFFFF, 0.25F);
+            g.fill(x - 1, y - 1, x + 1, y + 1, Ui.alpha(Axelis.NEGRO, 0.5F));
+            g.fill(x - 1, y - 1, x + (ya ? 1 : 0), y + (ya ? 1 : 0), col);
+        }
+        int tensa = c.tensa();
+        if (tensa > 0) {
+            float k = tensa / (float) Guardian.AVISO_TIRON, late = 0.5F + 0.5F * Mth.sin(t * 24);
+            boolean bien = mc.player.isShiftKeyDown();
+            int col = bien ? VERDE : Ui.mix(ROJO, 0xFFFFFFFF, late * 0.5F), r = Math.round(26 + 34 * k);
+            for (int i = 0; i < 4; i++) {
+                // cuatro esquinas que se cierran sobre la mira
+                int sx = i % 2 == 0 ? -1 : 1, sy = i < 2 ? -1 : 1;
+                g.fill(Math.min(cx + sx * r, cx + sx * (r - 9)), cy + sy * r - 1, Math.max(cx + sx * r, cx + sx * (r - 9)), cy + sy * r + 1, col);
+                g.fill(cx + sx * r - 1, Math.min(cy + sy * r, cy + sy * (r - 9)), cx + sx * r + 1, Math.max(cy + sy * r, cy + sy * (r - 9)), col);
+            }
+            Component a = Axelis.negra(Component.translatable(bien ? "end_update.aviso.aguanta" : "end_update.aviso.agachate").getString());
+            Axelis.contorno(g, a, cx - Ui.font().width(a) / 2, cy + 40, col, 1);
+        } else {
+            String s = Component.translatable(c.torre() == null ? "end_update.aviso.busca_torre" : "end_update.aviso.sigue").getString();
+            Axelis.etiquetaContorno(g, s, cx - Axelis.anchoEtiqueta(s, 1) / 2, cy + 40, Axelis.ORO_CLARO, 1, 0.9F);
+        }
+    }
+}

@@ -1,0 +1,299 @@
+{
+ "dragon.rugido": {
+  "sounds": [
+   {
+    "name": "end_update:dragon/rugido",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "end_update.sonido.dragon.rugido"
+ },
+ "dragon.grunido": {
+  "sounds": [
+   {
+    "name": "end_update:dragon/grunido",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "end_update.sonido.dragon.grunido"
+ },
+ "dragon.dolor": {
+  "sounds": [
+   {
+    "name": "end_update:dragon/dolor",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "end_update.sonido.dragon.dolor"
+ },
+ "dragon.muere": {
+  "sounds": [
+   {
+    "name": "end_update:dragon/muere",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "end_update.sonido.dragon.muere"
+ },
+ "dragon.aleteo": {
+  "sounds": [
+   {
+    "name": "end_update:dragon/aleteo",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "end_update.sonido.dragon.aleteo"
+ },
+ "dragon.zarpa": {
+  "sounds": [
+   {
+    "name": "end_update:dragon/zarpa",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "end_update.sonido.dragon.zarpa"
+ },
+ "dragon.muerde": {
+  "sounds": [
+   {
+    "name": "end_update:dragon/muerde",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "end_update.sonido.dragon.muerde"
+ },
+ "dragon.cola": {
+  "sounds": [
+   {
+    "name": "end_update:dragon/cola",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "end_update.sonido.dragon.cola"
+ },
+ "dragon.pisoton": {
+  "sounds": [
+   {
+    "name": "end_update:dragon/pisoton",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "end_update.sonido.dragon.pisoton"
+ },
+ "dragon.choca": {
+  "sounds": [
+   {
+    "name": "end_update:dragon/choca",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "end_update.sonido.dragon.choca"
+ },
+ "dragon.picada": {
+  "sounds": [
+   {
+    "name": "end_update:dragon/picada",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "end_update.sonido.dragon.picada"
+ },
+ "dragon.llama": {
+  "sounds": [
+   {
+    "name": "end_update:dragon/llama",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "end_update.sonido.dragon.llama"
+ },
+ "cadena.toma": {
+  "sounds": [
+   {
+    "name": "end_update:cadena/toma",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "end_update.sonido.cadena.toma"
+ },
+ "cadena.arrastra": {
+  "sounds": [
+   {
+    "name": "end_update:cadena/arrastra",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "end_update.sonido.cadena.arrastra"
+ },
+ "cadena.tensa": {
+  "sounds": [
+   {
+    "name": "end_update:cadena/tensa",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "end_update.sonido.cadena.tensa"
+ },
+ "cadena.tiron": {
+  "sounds": [
+   {
+    "name": "end_update:cadena/tiron",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "end_update.sonido.cadena.tiron"
+ },
+ "cadena.enreda": {
+  "sounds": [
+   {
+    "name": "end_update:cadena/enreda",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "end_update.sonido.cadena.enreda"
+ },
+ "cadena.rompe": {
+  "sounds": [
+   {
+    "name": "end_update:cadena/rompe",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "end_update.sonido.cadena.rompe"
+ },
+ "cadena.latigo": {
+  "sounds": [
+   {
+    "name": "end_update:cadena/latigo",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "end_update.sonido.cadena.latigo"
+ },
+ "cristal.clava": {
+  "sounds": [
+   {
+    "name": "end_update:cristal/clava",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "end_update.sonido.cristal.clava"
+ },
+ "cristal.brota": {
+  "sounds": [
+   {
+    "name": "end_update:cristal/brota",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "end_update.sonido.cristal.brota"
+ },
+ "cristal.rompe": {
+  "sounds": [
+   {
+    "name": "end_update:cristal/rompe",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "end_update.sonido.cristal.rompe"
+ },
+ "rayo.carga": {
+  "sounds": [
+   {
+    "name": "end_update:rayo/carga",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "end_update.sonido.rayo.carga"
+ },
+ "rayo.dispara": {
+  "sounds": [
+   {
+    "name": "end_update:rayo/dispara",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "end_update.sonido.rayo.dispara"
+ },
+ "nova.carga": {
+  "sounds": [
+   {
+    "name": "end_update:nova/carga",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "end_update.sonido.nova.carga"
+ },
+ "nova.estalla": {
+  "sounds": [
+   {
+    "name": "end_update:nova/estalla",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "end_update.sonido.nova.estalla"
+ },
+ "nova.onda": {
+  "sounds": [
+   {
+    "name": "end_update:nova/onda",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "end_update.sonido.nova.onda"
+ },
+ "campana.toque": {
+  "sounds": [
+   {
+    "name": "end_update:campana/toque",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "end_update.sonido.campana.toque"
+ },
+ "campana.sorda": {
+  "sounds": [
+   {
+    "name": "end_update:campana/sorda",
+    "attenuation_distance": 40
+   }
+  ],
+  "subtitle": "end_update.sonido.campana.sorda"
+ },
+ "campana.rompe": {
+  "sounds": [
+   {
+    "name": "end_update:campana/rompe",
+    "attenuation_distance": 160
+   }
+  ],
+  "subtitle": "end_update.sonido.campana.rompe"
+ },
+ "musica.dragon_1": {
+  "sounds": [
+   {
+    "name": "end_update:musica/dragon_1",
+    "stream": true,
+    "volume": 0.55
+   }
+  ]
+ },
+ "musica.dragon_2": {
+  "sounds": [
+   {
+    "name": "end_update:musica/dragon_2",
+    "stream": true,
+    "volume": 0.55
+   }
+  ]
+ },
+ "musica.dragon_3": {
+  "sounds": [
+   {
+    "name": "end_update:musica/dragon_3",
+    "stream": true,
+    "volume": 0.55
+   }
+  ]
+ }
+}

@@ -91,7 +91,7 @@ def comprime(x, umbral=0.3, razon=4.0, ataque=0.004, suelta=0.12):
     env = np.abs(x).max(axis=0) if x.ndim > 1 else np.abs(x)
     e = lfilter([1 - np.exp(-1 / (suelta * SR))], [1, -np.exp(-1 / (suelta * SR))], env)
     e = np.maximum(e, lfilter([1 - np.exp(-1 / (ataque * SR))], [1, -np.exp(-1 / (ataque * SR))], env))
-    g = np.where(e > umbral, (e / umbral) ** (1 / razon - 1), 1.0)
+    g = np.where(e > umbral, (np.maximum(e, 1e-9) / umbral) ** (1 / razon - 1), 1.0)
     return x * g
 
 
@@ -277,7 +277,7 @@ class Pieza:
         toms = campana_eq(toms, 90, 5, 1) + sala(toms, 0.9, 5000, 6) * 0.25
         platos = filtro(bate({42, 46, 51, 53, 49, 57, 52}), "highpass", 380, 2)
         # el soundfont pone el hi hat bajito
-        bateria = comprime(np.tanh((bombo + caja + toms) * 1.25), 0.42, 3) + platos * 0.62
+        bateria = comprime(np.tanh((bombo + caja + toms) * 1.25), 0.42, 3) + platos * 1.05
         # coro, cuerdas, campanas
         co = toca_midi(self.coro, 52, self.bpm, self.total) if self.coro else np.zeros((2, self.total))
         cu = toca_midi(self.cuer, 48, self.bpm, self.total, 1) if self.cuer else np.zeros((2, self.total))
@@ -311,7 +311,7 @@ class Pieza:
             lead = np.vstack([l2 * 0.95, l2 * 1.0]) + sala(l, 1.8, 4500, 12) * 0.30
         # todo junto; el bombo le abre paso al bajo
         paso_bombo = 1 - 0.45 * np.clip(lfilter([1], [1, -np.exp(-1 / (0.05 * SR))], np.abs(clic)) / 220, 0, 1)
-        m = g * 0.92 + np.vstack([b, b]) * paso_bombo * 0.95 + bateria * 0.80 + fondo * 1.0 + lead * 1.05
+        m = g * 0.78 + np.vstack([b, b]) * paso_bombo * 0.95 + bateria * 1.02 + fondo * 1.0 + lead * 1.05
         # la cola del final suena encima del principio: así la vuelta no se oye
         fin = m[:, : self.largo].copy()
         cola = m[:, self.largo:]
