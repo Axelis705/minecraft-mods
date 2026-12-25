@@ -52,6 +52,18 @@ final class NuevasLetras {
         }
     }
 
+    /** Quita hojas, troncos y pasto alto en una caja del sitio (para que la cámara no quede adentro de un árbol). */
+    static void despejar(double ad0, double ad1, double la, int alto) {
+        t.add("despejar", 800, () -> {
+            Vec3 a = al(AQUI, ad0, -la, 0), b = al(AQUI, ad1, la, 0);
+            String caja = (int) Math.floor(Math.min(a.x, b.x)) + " " + y + " " + (int) Math.floor(Math.min(a.z, b.z)) + " " + (int) Math.floor(Math.max(a.x, b.x)) + " "
+                    + (y + alto) + " " + (int) Math.floor(Math.max(a.z, b.z));
+            for (String q : new String[]{"#minecraft:leaves", "#minecraft:logs", "minecraft:tall_grass", "minecraft:grass"}) {
+                t.cmd("fill " + caja + " minecraft:air replace " + q);
+            }
+        });
+    }
+
     static void todas() {
         n01();
         n02();
@@ -81,6 +93,7 @@ final class NuevasLetras {
             ir(arbol, k == 2 ? -4 : 0);
             t.add("podar", 1500, () -> mc().getSingleplayerServer().execute(() -> poda(9)));
             aqui(arbol);
+            despejar(-5, -1, 2.5, 4);
             t.add("celular", 1500, () -> {
                 if (k == 2) {
                     ClientHooks.open(new PhoneScreen(0, "music"));
@@ -106,7 +119,7 @@ final class NuevasLetras {
             }
             Grabadora.Camara cam = k == 0
                     ? rel(p(-2.9, -0.6, 2.45), p(-2.5, -0.55, 2.4), p(9, 0.3, 2.1), p(9, 0.3, 2.2), 8F)
-                    : rel(p(-4.6, 0.1, 1.3), p(-4.0, 0.1, 1.35), p(9, 0, 2.6), p(9, 0, 2.8), 8F);
+                    : rel(p(-2.6, 0.35, 1.25), p(-2.3, 0.3, 1.3), p(9, -0.2, 2.9), p(9, -0.2, 3.0), 8F);
             return libre(n, 8, cam, true).fov(46F)
                     .en((float) S, () -> {
                         AutoTest.myScreen(PhoneUse.MUSIC);
@@ -238,6 +251,7 @@ final class NuevasLetras {
             ir(paseo, 0);
             t.add("podar", 1500, () -> mc().getSingleplayerServer().execute(() -> poda(12)));
             aqui(paseo);
+            despejar(9.5, 14, 1.5, 4);
             t.add("neon", 300, () -> {
                 Prefs.lyricsNeon = true;
                 luces(new double[][]{{2, 1.6}, {5, -1.6}, {8, 1.6}, {11, -1.4}});
@@ -249,7 +263,7 @@ final class NuevasLetras {
             // A: detrás de él (camina hacia las letras); B: de frente, con las letras brillando detrás
             Grabadora.Camara cam = k == 0
                     ? Camarografo.detras(yo()).angulo(12).distancia(3.4F).altura(1.9F).mira(1.4F).adelante(3F).suave(1.4F).rumboFijo()
-                    : Camarografo.frente(yo()).angulo(16).distancia(3.4F).altura(1.6F).mira(1.4F).suave(1.4F).rumboFijo();
+                    : rel(p(12.5, 0.8, 1.7), p(12.0, 0.8, 1.7), p(5, 0, 1.3), p(8, 0, 1.4), 10F);
             return libre(n, 10, cam, true).fov(48F)
                     .en(0.4F, () -> Protagonista.get().caminar(al(AQUI, 9, 0, 0)))
                     .en((float) S, () -> letras(LetrasMundo.TERRENO, 0.15, lrc))
