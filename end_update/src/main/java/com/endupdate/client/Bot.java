@@ -29,10 +29,11 @@ final class Bot {
     private float vidaAntes = -1, recibido;
     private double giro = 0;
     private int cual = -1;
+    private double antesX, antesZ;
     /** ¿Lo mató? (si el dragón se fue porque murió el jugador, no) */
     boolean gano;
     private long tomo;
-    private double mejor;
+    private double mejor, corrido, aTorre;
     private int tirones, tensaAntes;
     private final java.util.TreeMap<String, float[]> golpes = new java.util.TreeMap<>();
     private final long[] porMomento = new long[Guardian.NOMBRES.length];
@@ -58,6 +59,10 @@ final class Bot {
 
     Bot(ClientTest.Script t) {
         this.t = t;
+    }
+
+    int cadenas() {
+        return vueltasCadena;
     }
 
     static void equipar(ClientTest.Script t) {
@@ -171,12 +176,13 @@ final class Bot {
         marca = ya;
         if (m != momento) {
             if (momento == Guardian.FORCEJEO) {
-                t.log(String.format(java.util.Locale.ROOT, "BOT cadena fase %d: %s tras %.1f s, torre %d, avance %.2f, %d tirones", d.fase() + 1, m == Guardian.TIRON ? "ENREDADA" : "perdida (" + d.perdida + ")",
-                        (ya - tomo) / 1000.0, cual, mejor, tirones));
+                t.log(String.format(java.util.Locale.ROOT, "BOT cadena fase %d: %s tras %.1f s, torre %d, avance %.2f, %d tirones, corrió %.0f, a %.1f de la torre", d.fase() + 1, m == Guardian.TIRON ? "ENREDADA" : "perdida (" + d.perdida + ")",
+                        (ya - tomo) / 1000.0, cual, mejor, tirones, corrido, aTorre));
             }
             if (m == Guardian.FORCEJEO) {
                 tomo = ya;
                 mejor = 0;
+                corrido = 0;
                 tirones = 0;
             }
             momento = m;
@@ -307,6 +313,10 @@ final class Bot {
             }
         }
         var s = torres.get(cual);
+        corrido += Math.min(1, Math.hypot(p.x - antesX, p.z - antesZ));
+        antesX = p.x;
+        antesZ = p.z;
+        aTorre = Math.hypot(p.x - s.x() - 0.5, p.z - s.z() - 0.5);
         double dx = p.x - s.x() - 0.5, dz = p.z - s.z() - 0.5, r = Math.hypot(dx, dz), quiere = s.radio() + 4.6, a = Math.atan2(dz, dx);
         double b = a + (r > quiere + 5 ? 0.35 : 0.62), k = r > quiere + 5 ? quiere : quiere + (r < quiere ? 1.2 : 0);
         Vec3 paso = new Vec3(s.x() + 0.5 + Math.cos(b) * k, p.y, s.z() + 0.5 + Math.sin(b) * k);

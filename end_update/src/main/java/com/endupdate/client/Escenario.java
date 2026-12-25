@@ -718,8 +718,8 @@ public final class Escenario {
         });
         for (String q : new String[] {"minecraft:diamond", "end_update:escama", "end_update:corazon_brasa", "end_update:alas", "end_update:colmillo", "axelis_core:sombrero_demo"}) {
             String n = q.substring(q.indexOf(':') + 1);
-            t.add("dar " + n, 200, () -> t.cmd("item replace entity @a weapon.mainhand with " + q));
-            t.add("foto " + n, 2500, () -> {
+            t.add("dar " + n, 2500, () -> t.cmd("item replace entity @a weapon.mainhand with " + q));
+            t.add("foto " + n, 300, () -> {
                 t.log(n + ": mano " + MC.player.getMainHandItem() + ", fuerza " + MC.player.getAttackStrengthScale(1F) + ", tick " + MC.player.tickCount);
                 t.shot("m_" + n);
             });
@@ -771,7 +771,7 @@ public final class Escenario {
             t.log("inventario: " + q);
             t.check(inv.contains(new ItemStack(com.endupdate.objeto.Objetos.COLMILLO.get(com.endupdate.dragon.Variante.NORMAL).get())), "me dio el Colmillo");
             t.check(inv.contains(new ItemStack(com.endupdate.objeto.Objetos.ESCAMA.get())), "me dio escamas");
-            for (String q2 : new String[] {"cadena", "guardian"}) {
+            for (String q2 : b.cadenas() > 0 ? new String[] {"cadena", "guardian"} : new String[] {"guardian"}) {
                 t.check(com.axeliscore.data.Logros.tiene(yo(), com.axeliscore.plat.Ids.rl(EndUpdate.MODID, q2)), "logro " + q2);
             }
         });
@@ -909,13 +909,13 @@ public final class Escenario {
         t.add("pantalla de logros", 900, () -> com.axeliscore.plat.client.Screens.open(new net.minecraft.client.gui.screens.advancements.AdvancementsScreen(MC.player.connection.getAdvancements())));
         t.add("logros foto", 1500, () -> t.shot("a_logros"));
         t.add("cerrar logros", 100, com.axeliscore.plat.client.Screens::close);
-        t.add("escama en la mano", 200, () -> {
+        t.add("escama en la mano", 2200, () -> {
             t.cmd("clear @a");
             t.cmd("give @a end_update:escama 5");
             MC.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
         });
         t.add("escama foto", 2200, () -> t.shot("a_escama"));
-        t.add("alas en la mano", 200, () -> t.cmd("item replace entity @a weapon.mainhand with end_update:alas"));
+        t.add("alas en la mano", 2200, () -> t.cmd("item replace entity @a weapon.mainhand with end_update:alas"));
         t.add("alas foto", 2200, () -> t.shot("a_en_mano"));
         t.add("fin", 200, Escenario::ojos);
     }

@@ -65,11 +65,24 @@ public final class Combate {
     /** Daño de un ataque (con los estados del que lo recibe, como marcado, ya contados por el Core). Devuelve true si le hizo daño. */
     public static boolean danar(LivingEntity e, DamageSource src, float cantidad) {
         Jefe j = src.getEntity() instanceof Jefe b && !e.level().isClientSide() ? b : null;
+        if (j != null && j.graciaTotem() > 0 && e instanceof Player t && recienSalvado(t, j.graciaTotem())) {
+            return false;
+        }
         boolean entro = e instanceof Player p && j != null && j.proporcional() != null ? proporcional(p, src, cantidad, j.proporcional()) : Plat.hurt(e, src, cantidad);
         if (entro && j != null) {
             j.alPegar(e, src, cantidad);
         }
         return entro;
+    }
+
+    /** ¿Lo acaba de salvar un tótem? (deja Absorción II de cinco segundos; ninguna manzana dorada deja ese nivel) */
+    public static boolean recienSalvado(Player p, int ticks) {
+        for (net.minecraft.world.effect.MobEffectInstance m : p.getActiveEffects()) {
+            if (m.getAmplifier() == 1 && m.getDuration() > 100 - ticks && m.getDuration() <= 100 && m.getDescriptionId().equals("effect.minecraft.absorption")) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

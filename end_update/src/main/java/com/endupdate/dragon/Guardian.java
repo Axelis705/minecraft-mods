@@ -286,6 +286,11 @@ public class Guardian extends Jefe {
         return super.dano(base) * (variante() == Variante.NORMAL ? 1 : 1.15F);
     }
 
+    @Override
+    public int graciaTotem() {
+        return 30;
+    }
+
     /** Cada variante deja lo suyo en cada golpe: fuego, frío o una sacudida. */
     @Override
     public void alPegar(LivingEntity a, DamageSource src, float cantidad) {

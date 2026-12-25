@@ -76,6 +76,14 @@ public abstract class Jefe extends CoreMob implements Estados.Resiste {
         return null;
     }
 
+    /**
+     * Cuántos ticks sus golpes no le hacen nada a quien acaba de salvar un tótem (0 = lo normal). Para jefes que pegan varias veces por
+     * segundo: si no, el tótem se gasta y el siguiente golpe mata igual.
+     */
+    public int graciaTotem() {
+        return 0;
+    }
+
     /** (Servidor) Uno de sus golpes entró: para dejar algo además del daño (fuego, frío, un tirón). */
     public void alPegar(net.minecraft.world.entity.LivingEntity a, net.minecraft.world.damagesource.DamageSource src, float cantidad) {
     }
