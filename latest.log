@@ -1,0 +1,558 @@
+[25Dec2026 14:24:03.266] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--gameDir, ., --launchTarget, forge_userdev_client, --version, MOD_DEV, --assetIndex, 34, --assetsDir, /home/runner/.minecraft/assets, --mixin.config, axelis_core.mixins.json, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[25Dec2026 14:24:03.267] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 25.0.5.1+2-LTS
+[25Dec2026 14:24:03.268] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.2.6 starting: java version 25.0.5.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[25Dec2026 14:24:03.332] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-26.3/run/config/fml.toml is not correct. Correcting
+[25Dec2026 14:24:03.333] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[25Dec2026 14:24:03.334] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
+[25Dec2026 14:24:03.334] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[25Dec2026 14:24:03.334] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[25Dec2026 14:24:03.334] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[25Dec2026 14:24:03.334] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[25Dec2026 14:24:03.334] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[25Dec2026 14:24:03.335] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[25Dec2026 14:24:03.335] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[25Dec2026 14:24:03.335] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[25Dec2026 14:24:03.336] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[25Dec2026 14:24:03.336] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[25Dec2026 14:24:03.336] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[25Dec2026 14:24:03.349] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[25Dec2026 14:24:03.422] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.7/8ab114ac385e6dbdad5efafe28aba4df8120915f/mixin-0.8.7.jar!/ Service=ModLauncher Env=CLIENT
+[25Dec2026 14:24:04.554] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/JAR-JAR]: JarJar Candidated for com.github.LlamaLad7:MixinExtras
+[25Dec2026 14:24:04.555] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/JAR-JAR]: 	*mixinextras-forge-0.5.4.jar!/META-INF/jars/MixinExtras-0.5.4.jar
+[25Dec2026 14:24:04.555] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/JAR-JAR]: JarJar Candidated for io.github.llamalad7:mixinextras-forge
+[25Dec2026 14:24:04.555] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/JAR-JAR]: 	*mixinextras-forge-0.5.4.jar
+[25Dec2026 14:24:04.555] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/JAR-JAR]: Found 2 dependencies adding them to mods collection
+[25Dec2026 14:24:04.752] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[25Dec2026 14:24:04.758] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forge_userdev_client' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.minecraft/assets, --assetIndex, 34, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[25Dec2026 14:24:06.929] [Datafixer Bootstrap #0/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 307 Datafixer optimizations took 566 milliseconds
+[25Dec2026 14:24:11.212] [Render thread/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.4).
+[25Dec2026 14:24:11.462] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-26.3/.gradle/mavenizer/repo/net/minecraftforge/forge/26.3-66.1.5/forge-26.3-66.1.5.jar%230!/assets/.mcassetsroot' uses unexpected schema
+[25Dec2026 14:24:11.463] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-26.3/.gradle/mavenizer/repo/net/minecraftforge/forge/26.3-66.1.5/forge-26.3-66.1.5.jar%230!/data/.mcassetsroot' uses unexpected schema
+[25Dec2026 14:24:11.496] [Render thread/INFO] [com.mojang.authlib.services.MinecraftServicesDiscoveryService/]: Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[25Dec2026 14:24:11.536] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[25Dec2026 14:24:11.718] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.4.3+4
+[25Dec2026 14:24:11.755] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App name: Minecraft
+[25Dec2026 14:24:11.755] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App version: 26.3
+[25Dec2026 14:24:11.755] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: App ID: com.mojang.minecraft
+[25Dec2026 14:24:11.755] [Render thread/INFO] [com.mojang.blaze3d.platform.SdlDebug/]: SDL [SYSTEM]: SDL revision: SDL-3.4.14--128-NOTFOUND
+[25Dec2026 14:24:13.068] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics backend OpenGL, using drivers: 4.6 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+[25Dec2026 14:24:13.068] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device: llvmpipe (LLVM 22.1.2, 256 bits) (Mesa)
+[25Dec2026 14:24:13.068] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Using graphics device extensions: GL_ARB_multi_draw_indirect, GL_ARB_buffer_storage, GL_ARB_shader_draw_parameters, GL_ARB_base_instance, GL_KHR_debug, GL_ARB_draw_indirect, GL_ARB_clip_control, GL_ARB_vertex_attrib_binding, GL_ARB_direct_state_access, GL_EXT_texture_filter_anisotropic
+[25Dec2026 14:24:13.080] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: Created window using SDL video driver: x11
+[25Dec2026 14:24:13.240] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 66.1.5, for MC 26.3 with MCP 20260918.230105
+[25Dec2026 14:24:13.241] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v66.1.5 Initialized
+[25Dec2026 14:24:13.261] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Opening jdk.naming.dns/com.sun.jndi.dns to java.naming
+[25Dec2026 14:24:13.308] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: Axelis Core 2.1.0 (API 26)
+[25Dec2026 14:24:14.063] [Render thread/WARN] [net.minecraftforge.client.gui.overlay.ForgeLayeredDraw/]: Expected layer minecraft:crosshair was not found in stack minecraft:vanilla_root, no layer modifications have been made.
+[25Dec2026 14:24:14.341] [Download-1/INFO] [com.mojang.realmsclient.client.RealmsClient/]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[25Dec2026 14:24:14.342] [Download-1/ERROR] [com.mojang.realmsclient.client.RealmsClient/]: Failed to fetch Realms feature flags
+com.mojang.realmsclient.exception.RealmsServiceException: Realms authentication error with message 'java.lang.RuntimeException: Failed to parse into SignedJWT: 0'
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.execute(RealmsClient.java:622) [forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.realmsclient.client.RealmsClient.fetchFeatureFlags(RealmsClient.java:177) [forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1789) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090) [?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614) [?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1474) [?:?]
+[25Dec2026 14:24:14.475] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, vanilla, mod:forge, mod:axelis_core
+[25Dec2026 14:24:14.509] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-26.3/run/config/forge-client.toml is not correct. Correcting
+[25Dec2026 14:24:14.510] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[25Dec2026 14:24:14.510] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[25Dec2026 14:24:14.510] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[25Dec2026 14:24:15.122] [Worker-Main-1/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-17.0.01.hex, loading
+[25Dec2026 14:24:15.125] [Worker-Main-3/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_pua-17.0.01.hex, loading
+[25Dec2026 14:24:15.307] [Worker-Main-1/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-17.0.01.hex, loading
+[25Dec2026 14:24:16.188] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[25Dec2026 14:24:16.299] [Worker-Main-3/WARN] [net.minecraft.client.resources.model.ModelDiscovery/]: Missing block model: minecraft:builtin/entity
+[25Dec2026 14:24:16.559] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 66.1.5 Target: 66.1.13
+[25Dec2026 14:24:20.205] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:185) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/com.mojang.blaze3d.audio.Library.init(Library.java:66) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:112) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:103) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:120) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:43) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:739) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:503) ~[?:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$prepareTasks$3(SimpleReloadInstance.java:75) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:160) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:135) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:116) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.runTick(Minecraft.java:1190) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.Minecraft.run(Minecraft.java:928) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at TRANSFORMER/minecraft@26.3/net.minecraft.client.main.Main.main(Main.java:286) ~[forge-26.3-66.1.5.jar%230!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:96) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@26.3-66.1.5/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:79) ~[fmlloader-26.3-66.1.5.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:84) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:104) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.run(Launcher.java:151) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.Launcher.main(Launcher.java:110) ~[modlauncher-10.2.6.jar:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.6/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) ~[modlauncher-10.2.6.jar:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) ~[bootstrap-2.1.8.jar:2.1.8]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) ~[bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[25Dec2026 14:24:20.210] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[25Dec2026 14:24:20.304] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[25Dec2026 14:24:20.306] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[25Dec2026 14:24:20.307] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[25Dec2026 14:24:20.327] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[25Dec2026 14:24:20.331] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[25Dec2026 14:24:20.333] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[25Dec2026 14:24:20.639] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[25Dec2026 14:24:20.654] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[25Dec2026 14:24:20.665] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[25Dec2026 14:24:20.666] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[25Dec2026 14:24:20.667] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[25Dec2026 14:24:23.419] [Worker-Main-1/INFO] [com.axeliscore.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[25Dec2026 14:24:23.428] [Worker-Main-1/INFO] [com.axeliscore.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[25Dec2026 14:24:23.466] [Worker-Main-1/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1866 advancements
+[25Dec2026 14:24:23.971] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 26.3
+[25Dec2026 14:24:23.972] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[25Dec2026 14:24:24.486] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 0 persistent chunks...
+[25Dec2026 14:24:24.497] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[25Dec2026 14:24:24.534] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[25Dec2026 14:24:24.541] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[25Dec2026 14:24:24.670] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[25Dec2026 14:24:28.456] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Loading 47 chunks for player spawn...
+[25Dec2026 14:24:28.456] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[25Dec2026 14:24:28.507] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[25Dec2026 14:24:28.525] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[25Dec2026 14:24:28.575] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[25Dec2026 14:24:28.625] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[25Dec2026 14:24:28.675] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[25Dec2026 14:24:28.725] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[25Dec2026 14:24:28.775] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[25Dec2026 14:24:28.825] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[25Dec2026 14:24:29.026] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[25Dec2026 14:24:29.525] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 16%
+[25Dec2026 14:24:30.030] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 29%
+[25Dec2026 14:24:30.525] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 29%
+[25Dec2026 14:24:31.025] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 29%
+[25Dec2026 14:24:31.525] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 57%
+[25Dec2026 14:24:32.025] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Preparing spawn area: 57%
+[25Dec2026 14:24:32.460] [Server thread/INFO] [net.minecraft.server.level.progress.LoggingLevelLoadListener/]: Time elapsed: 7974 ms
+[25Dec2026 14:24:33.124] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:05d7b206] logged in with entity id 27 at (-0.5, 70.0, 35.5)
+[25Dec2026 14:24:33.202] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev joined the game
+[25Dec2026 14:24:33.330] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=46
+[25Dec2026 14:24:33.395] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 6, from 10
+[25Dec2026 14:24:33.408] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 5, from 0
+[25Dec2026 14:24:33.427] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set Dev's game mode to Creative Mode
+[25Dec2026 14:24:33.498] [Render thread/WARN] [net.minecraft.client.renderer.ShaderManager/]: Requested post effect does not exist: minecraft:end_of_frame
+[25Dec2026 14:24:34.015] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[25Dec2026 14:24:34.367] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[25Dec2026 14:24:34.412] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[25Dec2026 14:24:34.758] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[25Dec2026 14:24:35.691] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[25Dec2026 14:24:37.221] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 16.
+[25Dec2026 14:24:37.222] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[25Dec2026 14:24:38.656] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[25Dec2026 14:24:39.524] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 16 reached during a single frame. New capacity will be 64.
+[25Dec2026 14:24:39.524] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 8 reached during a single frame. New capacity will be 32.
+[25Dec2026 14:24:39.994] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[25Dec2026 14:24:39.998] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[25Dec2026 14:24:41.141] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[25Dec2026 14:24:41.346] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[25Dec2026 14:24:43.311] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 256 reached during a single frame. New capacity will be 512.
+[25Dec2026 14:24:43.564] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Reloading!
+[25Dec2026 14:24:43.596] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[25Dec2026 14:24:44.619] [Worker-Main-1/INFO] [com.axeliscore.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[25Dec2026 14:24:44.620] [Worker-Main-1/INFO] [com.axeliscore.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[25Dec2026 14:24:44.651] [Worker-Main-1/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1866 advancements
+[25Dec2026 14:24:44.962] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[25Dec2026 14:24:49.666] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Incorrect argument for command
+[25Dec2026 14:24:49.668] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule doMobSpawning false<--[HERE]
+[25Dec2026 14:24:49.668] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Incorrect argument for command
+[25Dec2026 14:24:49.668] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule doDaylightCycle false<--[HERE]
+[25Dec2026 14:24:49.668] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Incorrect argument for command
+[25Dec2026 14:24:49.669] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule doWeatherCycle false<--[HERE]
+[25Dec2026 14:24:49.670] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Game rule spawn_mobs is now set to false
+[25Dec2026 14:24:49.670] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Game rule advance_time is now set to false
+[25Dec2026 14:24:49.671] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Game rule advance_weather is now set to false
+[25Dec2026 14:24:49.671] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Incorrect argument for command
+[25Dec2026 14:24:49.672] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: gamerule randomTickSpeed 0<--[HERE]
+[25Dec2026 14:24:49.673] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 2500 tick(s)
+[25Dec2026 14:24:49.687] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 12, from 6
+[25Dec2026 14:24:50.125] [Render thread/INFO] [com.axeliscore.AxelisCore/]: Shaders del Core: 343 dibujos de bloques reconocidos (99 dan luz) de un atlas de 2048x2048 en 103 ms
+[25Dec2026 14:24:50.193] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageMapped/]: Resizing Chunk Sections Command Buffer, capacity limit of 512 reached during a single frame. New capacity will be 1024.
+[25Dec2026 14:24:50.196] [Render thread/INFO] [net.minecraft.client.renderer.DynamicGpuDataStorageNonMapped/]: Resizing Chunk Sections Instanced, capacity limit of 256 reached during a single frame. New capacity will be 512.
+[25Dec2026 14:25:14.120] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 4795ms or 95 ticks behind
+[25Dec2026 14:25:14.909] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: hay dónde pararse en overworld
+[25Dec2026 14:25:14.992] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2331.500000, 96.000000, 3260.500000
+[25Dec2026 14:26:14.948] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto pulir_mesa
+[25Dec2026 14:26:15.696] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 11956 block(s)
+[25Dec2026 14:26:15.739] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 2442 block(s)
+[25Dec2026 14:26:15.743] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2308, 209, 3320
+[25Dec2026 14:26:15.743] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2308, 210, 3320
+[25Dec2026 14:26:15.744] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2308, 209, 3320
+[25Dec2026 14:26:15.744] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2308, 210, 3320
+[25Dec2026 14:26:15.747] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2345, 209, 3274
+[25Dec2026 14:26:15.747] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.747] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...~14 ~ ~14 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.747] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2335, 209, 3277
+[25Dec2026 14:26:15.748] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2335, 210, 3277
+[25Dec2026 14:26:15.751] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2335, 209, 3277
+[25Dec2026 14:26:15.751] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2335, 210, 3277
+[25Dec2026 14:26:15.751] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2325, 209, 3280
+[25Dec2026 14:26:15.752] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2325, 210, 3280
+[25Dec2026 14:26:15.752] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2315, 209, 3332
+[25Dec2026 14:26:15.754] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.755] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...-16 ~ ~72 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.757] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2315, 209, 3332
+[25Dec2026 14:26:15.757] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2315, 210, 3332
+[25Dec2026 14:26:15.757] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2352, 209, 3273
+[25Dec2026 14:26:15.757] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2352, 210, 3273
+[25Dec2026 14:26:15.758] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2342, 209, 3276
+[25Dec2026 14:26:15.758] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2342, 210, 3276
+[25Dec2026 14:26:15.758] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2342, 209, 3276
+[25Dec2026 14:26:15.759] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2342, 210, 3276
+[25Dec2026 14:26:15.762] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2332, 209, 3279
+[25Dec2026 14:26:15.762] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.762] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ... ~1 ~ ~19 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.762] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2322, 209, 3331
+[25Dec2026 14:26:15.762] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2322, 210, 3331
+[25Dec2026 14:26:15.763] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2322, 209, 3331
+[25Dec2026 14:26:15.763] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2322, 210, 3331
+[25Dec2026 14:26:15.763] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2312, 209, 3272
+[25Dec2026 14:26:15.763] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2312, 210, 3272
+[25Dec2026 14:26:15.764] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2349, 209, 3275
+[25Dec2026 14:26:15.764] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.764] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...~18 ~ ~15 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.764] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2349, 209, 3275
+[25Dec2026 14:26:15.768] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2349, 210, 3275
+[25Dec2026 14:26:15.768] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2339, 209, 3278
+[25Dec2026 14:26:15.768] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2339, 210, 3278
+[25Dec2026 14:26:15.768] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2329, 209, 3330
+[25Dec2026 14:26:15.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2329, 210, 3330
+[25Dec2026 14:26:15.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2329, 209, 3330
+[25Dec2026 14:26:15.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2329, 210, 3330
+[25Dec2026 14:26:15.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2319, 209, 3271
+[25Dec2026 14:26:15.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...-12 ~ ~11 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2309, 209, 3274
+[25Dec2026 14:26:15.770] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2309, 210, 3274
+[25Dec2026 14:26:15.771] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2309, 209, 3274
+[25Dec2026 14:26:15.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2309, 210, 3274
+[25Dec2026 14:26:15.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2346, 209, 3277
+[25Dec2026 14:26:15.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2346, 210, 3277
+[25Dec2026 14:26:15.774] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2336, 209, 3329
+[25Dec2026 14:26:15.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ... ~5 ~ ~69 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2336, 209, 3329
+[25Dec2026 14:26:15.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2336, 210, 3329
+[25Dec2026 14:26:15.775] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2326, 209, 3283
+[25Dec2026 14:26:15.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2326, 210, 3283
+[25Dec2026 14:26:15.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2316, 209, 3273
+[25Dec2026 14:26:15.776] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2316, 210, 3273
+[25Dec2026 14:26:15.777] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2316, 209, 3273
+[25Dec2026 14:26:15.777] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2316, 210, 3273
+[25Dec2026 14:26:15.777] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2353, 209, 3276
+[25Dec2026 14:26:15.777] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.777] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...~22 ~ ~16 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.778] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2343, 209, 3328
+[25Dec2026 14:26:15.781] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2343, 210, 3328
+[25Dec2026 14:26:15.781] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2343, 209, 3328
+[25Dec2026 14:26:15.781] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2343, 210, 3328
+[25Dec2026 14:26:15.782] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2333, 209, 3282
+[25Dec2026 14:26:15.782] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2333, 210, 3282
+[25Dec2026 14:26:15.782] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2323, 209, 3272
+[25Dec2026 14:26:15.782] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.782] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...~-8 ~ ~12 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.783] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2323, 209, 3272
+[25Dec2026 14:26:15.783] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2323, 210, 3272
+[25Dec2026 14:26:15.783] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2313, 209, 3275
+[25Dec2026 14:26:15.783] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2313, 210, 3275
+[25Dec2026 14:26:15.783] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2350, 209, 3327
+[25Dec2026 14:26:15.783] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2350, 210, 3327
+[25Dec2026 14:26:15.784] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2350, 209, 3327
+[25Dec2026 14:26:15.784] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2350, 210, 3327
+[25Dec2026 14:26:15.784] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2340, 209, 3281
+[25Dec2026 14:26:15.784] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.784] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ... ~9 ~ ~21 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.784] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2330, 209, 3271
+[25Dec2026 14:26:15.785] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2330, 210, 3271
+[25Dec2026 14:26:15.785] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2330, 209, 3271
+[25Dec2026 14:26:15.785] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2330, 210, 3271
+[25Dec2026 14:26:15.785] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2320, 209, 3274
+[25Dec2026 14:26:15.786] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2320, 210, 3274
+[25Dec2026 14:26:15.786] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2310, 209, 3326
+[25Dec2026 14:26:15.786] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.786] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...-21 ~ ~66 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.786] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2310, 209, 3326
+[25Dec2026 14:26:15.786] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2310, 210, 3326
+[25Dec2026 14:26:15.787] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2347, 209, 3280
+[25Dec2026 14:26:15.787] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2347, 210, 3280
+[25Dec2026 14:26:15.787] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2337, 209, 3283
+[25Dec2026 14:26:15.787] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2337, 210, 3283
+[25Dec2026 14:26:15.788] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2337, 209, 3283
+[25Dec2026 14:26:15.788] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2337, 210, 3283
+[25Dec2026 14:26:15.788] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2327, 209, 3273
+[25Dec2026 14:26:15.788] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.788] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...~-4 ~ ~13 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.788] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2317, 209, 3325
+[25Dec2026 14:26:15.788] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2317, 210, 3325
+[25Dec2026 14:26:15.789] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2317, 209, 3325
+[25Dec2026 14:26:15.789] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2317, 210, 3325
+[25Dec2026 14:26:15.789] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2354, 209, 3279
+[25Dec2026 14:26:15.789] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2354, 210, 3279
+[25Dec2026 14:26:15.790] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2344, 209, 3282
+[25Dec2026 14:26:15.790] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.790] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...~13 ~ ~22 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.790] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2344, 209, 3282
+[25Dec2026 14:26:15.790] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2344, 210, 3282
+[25Dec2026 14:26:15.790] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2334, 209, 3272
+[25Dec2026 14:26:15.791] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2334, 210, 3272
+[25Dec2026 14:26:15.791] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2324, 209, 3324
+[25Dec2026 14:26:15.791] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2324, 210, 3324
+[25Dec2026 14:26:15.791] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2324, 209, 3324
+[25Dec2026 14:26:15.792] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2324, 210, 3324
+[25Dec2026 14:26:15.792] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2314, 209, 3278
+[25Dec2026 14:26:15.792] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.792] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...-17 ~ ~18 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.792] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2351, 209, 3281
+[25Dec2026 14:26:15.792] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2351, 210, 3281
+[25Dec2026 14:26:15.793] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2351, 209, 3281
+[25Dec2026 14:26:15.793] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2351, 210, 3281
+[25Dec2026 14:26:15.793] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2341, 209, 3271
+[25Dec2026 14:26:15.793] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2341, 210, 3271
+[25Dec2026 14:26:15.793] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2331, 209, 3323
+[25Dec2026 14:26:15.793] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.794] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ... ~0 ~ ~63 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.794] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2331, 209, 3323
+[25Dec2026 14:26:15.794] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2331, 210, 3323
+[25Dec2026 14:26:15.794] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2321, 209, 3277
+[25Dec2026 14:26:15.794] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2321, 210, 3277
+[25Dec2026 14:26:15.794] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2311, 209, 3280
+[25Dec2026 14:26:15.795] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2311, 210, 3280
+[25Dec2026 14:26:15.795] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2311, 209, 3280
+[25Dec2026 14:26:15.795] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2311, 210, 3280
+[25Dec2026 14:26:15.795] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2348, 209, 3283
+[25Dec2026 14:26:15.795] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.795] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...~17 ~ ~23 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.796] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2338, 209, 3322
+[25Dec2026 14:26:15.796] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2338, 210, 3322
+[25Dec2026 14:26:15.796] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2338, 209, 3322
+[25Dec2026 14:26:15.796] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2338, 210, 3322
+[25Dec2026 14:26:15.796] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2328, 209, 3276
+[25Dec2026 14:26:15.797] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2328, 210, 3276
+[25Dec2026 14:26:15.797] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2318, 209, 3279
+[25Dec2026 14:26:15.797] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.797] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...-13 ~ ~19 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.797] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2318, 209, 3279
+[25Dec2026 14:26:15.797] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2318, 210, 3279
+[25Dec2026 14:26:15.798] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2308, 209, 3282
+[25Dec2026 14:26:15.798] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2308, 210, 3282
+[25Dec2026 14:26:15.798] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2345, 209, 3321
+[25Dec2026 14:26:15.798] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2345, 210, 3321
+[25Dec2026 14:26:15.798] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2345, 209, 3321
+[25Dec2026 14:26:15.799] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2345, 210, 3321
+[25Dec2026 14:26:15.799] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2335, 209, 3275
+[25Dec2026 14:26:15.799] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.799] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ... ~4 ~ ~15 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.799] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2325, 209, 3278
+[25Dec2026 14:26:15.799] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2325, 210, 3278
+[25Dec2026 14:26:15.800] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2325, 209, 3278
+[25Dec2026 14:26:15.800] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2325, 210, 3278
+[25Dec2026 14:26:15.800] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2315, 209, 3281
+[25Dec2026 14:26:15.800] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2315, 210, 3281
+[25Dec2026 14:26:15.800] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2352, 209, 3320
+[25Dec2026 14:26:15.800] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.800] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...~21 ~ ~60 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.801] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2352, 209, 3320
+[25Dec2026 14:26:15.801] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2352, 210, 3320
+[25Dec2026 14:26:15.801] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2342, 209, 3274
+[25Dec2026 14:26:15.801] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2342, 210, 3274
+[25Dec2026 14:26:15.801] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2332, 209, 3277
+[25Dec2026 14:26:15.802] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2332, 210, 3277
+[25Dec2026 14:26:15.802] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2332, 209, 3277
+[25Dec2026 14:26:15.802] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2332, 210, 3277
+[25Dec2026 14:26:15.802] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2322, 209, 3280
+[25Dec2026 14:26:15.802] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.802] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...~-9 ~ ~20 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.803] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2312, 209, 3332
+[25Dec2026 14:26:15.803] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2312, 210, 3332
+[25Dec2026 14:26:15.803] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2312, 209, 3332
+[25Dec2026 14:26:15.803] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2312, 210, 3332
+[25Dec2026 14:26:15.803] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2349, 209, 3273
+[25Dec2026 14:26:15.803] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2349, 210, 3273
+[25Dec2026 14:26:15.804] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2339, 209, 3276
+[25Dec2026 14:26:15.806] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.806] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ... ~8 ~ ~16 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.806] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2339, 209, 3276
+[25Dec2026 14:26:15.806] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2339, 210, 3276
+[25Dec2026 14:26:15.806] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2329, 209, 3279
+[25Dec2026 14:26:15.807] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2329, 210, 3279
+[25Dec2026 14:26:15.807] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2319, 209, 3331
+[25Dec2026 14:26:15.807] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2319, 210, 3331
+[25Dec2026 14:26:15.807] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2319, 209, 3331
+[25Dec2026 14:26:15.807] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2319, 210, 3331
+[25Dec2026 14:26:15.807] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2309, 209, 3272
+[25Dec2026 14:26:15.808] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.808] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...-22 ~ ~12 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.808] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2346, 209, 3275
+[25Dec2026 14:26:15.808] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2346, 210, 3275
+[25Dec2026 14:26:15.808] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2346, 209, 3275
+[25Dec2026 14:26:15.808] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2346, 210, 3275
+[25Dec2026 14:26:15.809] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2336, 209, 3278
+[25Dec2026 14:26:15.809] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2336, 210, 3278
+[25Dec2026 14:26:15.809] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2326, 209, 3330
+[25Dec2026 14:26:15.809] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.809] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...~-5 ~ ~70 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.809] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2326, 209, 3330
+[25Dec2026 14:26:15.809] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2326, 210, 3330
+[25Dec2026 14:26:15.809] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2316, 209, 3271
+[25Dec2026 14:26:15.810] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2316, 210, 3271
+[25Dec2026 14:26:15.810] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2353, 209, 3274
+[25Dec2026 14:26:15.810] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2353, 210, 3274
+[25Dec2026 14:26:15.810] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2353, 209, 3274
+[25Dec2026 14:26:15.814] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2353, 210, 3274
+[25Dec2026 14:26:15.814] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2343, 209, 3277
+[25Dec2026 14:26:15.814] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.814] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...~12 ~ ~17 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.814] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2333, 209, 3329
+[25Dec2026 14:26:15.814] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2333, 210, 3329
+[25Dec2026 14:26:15.815] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2333, 209, 3329
+[25Dec2026 14:26:15.815] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2333, 210, 3329
+[25Dec2026 14:26:15.816] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2323, 209, 3283
+[25Dec2026 14:26:15.817] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2323, 210, 3283
+[25Dec2026 14:26:15.817] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2313, 209, 3273
+[25Dec2026 14:26:15.817] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.817] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...-18 ~ ~13 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.817] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2313, 209, 3273
+[25Dec2026 14:26:15.817] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2313, 210, 3273
+[25Dec2026 14:26:15.817] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2350, 209, 3276
+[25Dec2026 14:26:15.817] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2350, 210, 3276
+[25Dec2026 14:26:15.818] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2340, 209, 3328
+[25Dec2026 14:26:15.818] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2340, 210, 3328
+[25Dec2026 14:26:15.818] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2340, 209, 3328
+[25Dec2026 14:26:15.818] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2340, 210, 3328
+[25Dec2026 14:26:15.818] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2330, 209, 3282
+[25Dec2026 14:26:15.818] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.819] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...~-1 ~ ~22 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.819] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2320, 209, 3272
+[25Dec2026 14:26:15.819] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2320, 210, 3272
+[25Dec2026 14:26:15.819] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2320, 209, 3272
+[25Dec2026 14:26:15.819] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2320, 210, 3272
+[25Dec2026 14:26:15.819] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2310, 209, 3275
+[25Dec2026 14:26:15.820] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2310, 210, 3275
+[25Dec2026 14:26:15.820] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2347, 209, 3327
+[25Dec2026 14:26:15.820] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.820] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...~16 ~ ~67 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.820] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2347, 209, 3327
+[25Dec2026 14:26:15.820] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2347, 210, 3327
+[25Dec2026 14:26:15.820] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2337, 209, 3281
+[25Dec2026 14:26:15.821] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2337, 210, 3281
+[25Dec2026 14:26:15.821] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2327, 209, 3271
+[25Dec2026 14:26:15.821] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2327, 210, 3271
+[25Dec2026 14:26:15.821] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2327, 209, 3271
+[25Dec2026 14:26:15.821] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2327, 210, 3271
+[25Dec2026 14:26:15.821] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2317, 209, 3274
+[25Dec2026 14:26:15.822] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.822] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...-14 ~ ~14 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.822] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2354, 209, 3326
+[25Dec2026 14:26:15.822] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2354, 210, 3326
+[25Dec2026 14:26:15.822] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2354, 209, 3326
+[25Dec2026 14:26:15.822] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2354, 210, 3326
+[25Dec2026 14:26:15.823] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2344, 209, 3280
+[25Dec2026 14:26:15.823] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2344, 210, 3280
+[25Dec2026 14:26:15.823] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2334, 209, 3283
+[25Dec2026 14:26:15.823] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.823] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ... ~3 ~ ~23 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.823] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2334, 209, 3283
+[25Dec2026 14:26:15.823] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2334, 210, 3283
+[25Dec2026 14:26:15.824] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2324, 209, 3273
+[25Dec2026 14:26:15.824] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2324, 210, 3273
+[25Dec2026 14:26:15.824] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2314, 209, 3325
+[25Dec2026 14:26:15.824] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2314, 210, 3325
+[25Dec2026 14:26:15.825] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2314, 209, 3325
+[25Dec2026 14:26:15.825] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2314, 210, 3325
+[25Dec2026 14:26:15.825] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2351, 209, 3279
+[25Dec2026 14:26:15.825] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.825] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...~20 ~ ~19 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.825] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2341, 209, 3282
+[25Dec2026 14:26:15.825] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2341, 210, 3282
+[25Dec2026 14:26:15.826] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2341, 209, 3282
+[25Dec2026 14:26:15.826] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2341, 210, 3282
+[25Dec2026 14:26:15.826] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2331, 209, 3272
+[25Dec2026 14:26:15.826] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2331, 210, 3272
+[25Dec2026 14:26:15.826] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2321, 209, 3324
+[25Dec2026 14:26:15.826] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Unknown block type 'minecraft:grass'
+[25Dec2026 14:26:15.826] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: ...-10 ~ ~64 minecraft:grass<--[HERE]
+[25Dec2026 14:26:15.827] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2321, 209, 3324
+[25Dec2026 14:26:15.827] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2321, 210, 3324
+[25Dec2026 14:26:15.827] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2311, 209, 3278
+[25Dec2026 14:26:15.827] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 2311, 210, 3278
+[25Dec2026 14:26:15.828] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2331.500000, 216.000000, 3234.500000
+[25Dec2026 14:26:20.475] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[25Dec2026 14:26:40.840] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto pulir_lago_lejos
+[25Dec2026 14:26:41.488] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2331.500000, 210.500000, 3267.500000
+[25Dec2026 14:26:46.025] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[25Dec2026 14:26:50.797] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto pulir_lago_cerca
+[25Dec2026 14:26:51.374] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 2334.500000, 210.200000, 3271.500000
+[25Dec2026 14:26:53.895] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto pulir_arbustos
+[25Dec2026 14:26:54.398] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 11600 tick(s)
+[25Dec2026 14:26:57.126] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto pulir_arbustos_tarde
+[25Dec2026 14:26:57.534] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Set minecraft:overworld to 2500 tick(s)
+[25Dec2026 14:26:59.067] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: hay dónde pararse en overworld
+[25Dec2026 14:26:59.080] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 11.500000, 63.000000, 3.500000
+[25Dec2026 14:27:24.660] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto pulir_rio
+[25Dec2026 14:27:26.080] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -399.500000, 225.000000, 0.500000
+[25Dec2026 14:27:28.500] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto pulir_nube_0
+[25Dec2026 14:27:29.266] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -229.500000, 250.000000, 90.500000
+[25Dec2026 14:27:31.675] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto pulir_nube_1
+[25Dec2026 14:27:32.111] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -59.500000, 285.000000, 180.500000
+[25Dec2026 14:27:35.102] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto pulir_nube_2
+[25Dec2026 14:27:35.573] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 110.500000, 225.000000, 270.500000
+[25Dec2026 14:27:38.164] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto pulir_nube_3
+[25Dec2026 14:27:38.914] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 280.500000, 250.000000, 360.500000
+[25Dec2026 14:27:41.384] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto pulir_nube_4
+[25Dec2026 14:27:42.408] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 450.500000, 285.000000, 450.500000
+[25Dec2026 14:27:44.637] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto pulir_nube_5
+[25Dec2026 14:27:45.174] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -0.020000, 130.000000, 5.500000
+[25Dec2026 14:27:47.981] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto pulir_cero_a
+[25Dec2026 14:27:48.407] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 13 advancements
+[25Dec2026 14:27:48.411] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.020000, 130.000000, 5.500000
+[25Dec2026 14:27:49.137] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto pulir_cero_b
+[25Dec2026 14:27:49.551] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev has made the advancement [We Need to Go Deeper]
+[25Dec2026 14:27:49.552] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.500000, 61.000000, -3.500000
+[25Dec2026 14:27:50.480] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has made the advancement [We Need to Go Deeper]
+[25Dec2026 14:27:51.596] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 40 advancements
+[25Dec2026 14:27:51.602] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 40 advancements
+[25Dec2026 14:27:59.424] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[25Dec2026 14:28:04.572] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 179 block(s)
+[25Dec2026 14:28:04.577] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 693 block(s)
+[25Dec2026 14:28:04.582] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 693 block(s)
+[25Dec2026 14:28:04.586] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 195 block(s)
+[25Dec2026 14:28:04.586] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Changed the block at 3, 76, 8
+[25Dec2026 14:28:04.587] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Successfully filled 45 block(s)
+[25Dec2026 14:28:04.589] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.020000, 61.000000, -3.500000
+[25Dec2026 14:28:10.580] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto pulir_lava_cae
+[25Dec2026 14:28:11.300] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.020000, 61.000000, 4.500000
+[25Dec2026 14:28:12.274] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Player Dev standing on air - force-sending blocks below
+[25Dec2026 14:28:13.072] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto pulir_lava_cae_cerca
+[25Dec2026 14:28:14.041] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto pulir_lava_cae_cerca_sin
+[25Dec2026 14:28:14.985] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to 0.020000, 61.000000, 0.500000
+[25Dec2026 14:28:16.650] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto pulir_lava_mano
+[25Dec2026 14:28:17.304] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Teleported Dev to -0.020000, 61.000000, 0.500000
+[25Dec2026 14:28:17.588] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto pulir_lava_mano_cero
+[25Dec2026 14:28:18.001] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: llegaron al final sin fallos: null
+[25Dec2026 14:28:18.761] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=19 fallos=0
+[25Dec2026 14:28:19.035] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[25Dec2026 14:28:19.075] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[25Dec2026 14:28:19.076] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[25Dec2026 14:28:19.093] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[25Dec2026 14:28:19.094] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: System chat: Dev left the game
+[25Dec2026 14:28:19.107] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[25Dec2026 14:28:19.107] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[25Dec2026 14:28:19.411] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[25Dec2026 14:28:19.423] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[25Dec2026 14:28:19.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
