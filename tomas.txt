@@ -1,0 +1,2 @@
+N-10A 600 cuadros a 60 fps 18M
+N-10B 600 cuadros a 60 fps 14M

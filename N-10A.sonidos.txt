@@ -1,0 +1,1 @@
+265	minecraft:sounds/random/levelup.ogg	0.600	1.200	560.50	79.00	-149.50	false	LINEAR	563.44	80.82	-146.76	133.0	16.0	player
