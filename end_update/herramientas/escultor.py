@@ -330,7 +330,7 @@ class Escultor:
             img[v:v + p.nv, u:u + p.nu, 3] = np.where(q.hueco, 0, 255)
             if (q.brilla > 0).any():
                 con_brillo.add(p.i)
-                bri[v:v + p.nv, u:u + p.nu, :3] = np.clip(col * (q.brilla * ~q.hueco)[..., None], 0, 255)
+                bri[v:v + p.nv, u:u + p.nu, :3] = 255 * np.clip(col / 255, 0, 1) ** 1.8 * (np.clip(q.brilla, 0, 1) * ~q.hueco)[..., None]   # más saturado: se suma a lo de abajo
                 bri[v:v + p.nv, u:u + p.nu, 3] = np.where((q.brilla > 0) & ~q.hueco, 255, 0)
             uvs.setdefault(p.i, {})[CLAVE[p.cara]] = {"uv": [u, v], "uv_size": [p.nu, p.nv]}
             if p.it["lam"]:

@@ -762,9 +762,9 @@ package com.axeliscore.shaders.client;
 //$$             RenderTarget p = Minecraft.getInstance().gameRenderer.mainRenderTarget();
 //$$             TextureTarget t = lienzo("junto", 1);
 //$$             if (ShadersCore.calidad() == ShadersCore.ULTRA) {
-//$$                 paso("ufinal", "", "", t, "Entrada", p, "Brillo", lienzo("c1", 4), "Rayos", lienzo("rayos", 4));
+//$$                 paso("ufinal", "", "", t, "Entrada", p, "Brillo", lienzo("c1", 4), "Rayos", lienzo("rayos", 4), "Fondo", p);
 //$$             } else {
-//$$                 paso("final", "", "", t, "Entrada", p, "Brillo", lienzo("c1", 4));
+//$$                 paso("final", "", "", t, "Entrada", p, "Brillo", lienzo("c1", 4), "Fondo", p);
 //$$             }
 //$$             p.copyColorFrom(t);
 //$$             cuadros++;
