@@ -83,6 +83,16 @@ public final class Torres {
                     fila = null;
                 }
             }
+            // a quien le tocó que el piso subiera, se le sube con él
+            for (var p : l.players()) {
+                if (Math.max(Math.abs(p.getX()), Math.abs(p.getZ())) < LEJOS + 1 && !p.isSpectator() && l.getBlockState(p.blockPosition()).is(Blocks.END_STONE)) {
+                    BlockPos.MutableBlockPos m = p.blockPosition().mutable();
+                    while (m.getY() < 110 && !l.getBlockState(m).isAir()) {
+                        m.move(Direction.UP);
+                    }
+                    p.teleportTo(p.getX(), m.getY(), p.getZ());
+                }
+            }
             return;
         }
         Trabajo w = PENDIENTES.peek();

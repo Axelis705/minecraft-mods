@@ -219,7 +219,8 @@ public final class Escenario {
         t.photo("0_torres", 900, () -> {
             var s = Ver.torres(fin()).get(0);
             double k = 1 - 26 / Math.hypot(s.x(), s.z());
-            ver(new Vec3(s.x() * k + 4, s.alto() - 20, s.z() * k - 4), new Vec3(s.x(), s.alto() - 16, s.z()));
+            double y = Math.max(s.alto() - 20, piso(s.x() * k + 4, s.z() * k - 4).y + 5);
+            ver(new Vec3(s.x() * k + 4, y, s.z() * k - 4), new Vec3(s.x(), y + 4, s.z()));
         });
         t.photo("0_torre_abajo", 900, () -> {
             var s = Ver.torres(fin()).get(3);
@@ -356,7 +357,7 @@ public final class Escenario {
             if (c != null) {
                 mirar(c.position().add(0, 1, 0));
                 double k = Math.hypot(c.getX() - MC.player.getX(), c.getZ() - MC.player.getZ());
-                teclas(k > 0.8, k > 4, false, k < 4);
+                teclas(k > 0.8, k > 4, false, k < 4 || MC.player.horizontalCollision);
             }
             return false;
         });
