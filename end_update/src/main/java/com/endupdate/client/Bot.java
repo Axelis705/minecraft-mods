@@ -29,6 +29,10 @@ final class Bot {
     private float vidaAntes = -1, recibido;
     private double giro = 0;
     private int cual = -1;
+    private long tomo;
+    private double mejor;
+    private int tirones, tensaAntes;
+    private final java.util.TreeMap<String, float[]> golpes = new java.util.TreeMap<>();
     private final long[] porMomento = new long[Guardian.NOMBRES.length];
     private long marca;
 
@@ -49,7 +53,6 @@ final class Bot {
             //#endif
         }
         t.cmd("gamemode survival @a");
-        t.cmd("effect give @a minecraft:saturation infinite 1 true");
     }
 
     private static ServerLevel fin() {
@@ -100,6 +103,7 @@ final class Bot {
             teclas(false, false, false, false);
             t.log(String.format(java.util.Locale.ROOT, "BOT GANO en %.0f s: %d totems, %d manzanas, %d cadenas, daño recibido %.0f; tiempos %s", (ya - empezo) / 1000.0, totems, manzanas, vueltasCadena, recibido,
                     tiempos()));
+            resumen();
             return true;
         }
         ServerPlayer p = yo();
@@ -107,6 +111,15 @@ final class Bot {
         porMomento[Math.max(0, momento < 0 ? m : momento)] += ya - marca;
         marca = ya;
         if (m != momento) {
+            if (momento == Guardian.FORCEJEO) {
+                t.log(String.format(java.util.Locale.ROOT, "BOT cadena fase %d: %s tras %.1f s, torre %d, avance %.2f, %d tirones", d.fase() + 1, m == Guardian.TIRON ? "ENREDADA" : "perdida (" + d.perdida + ")",
+                        (ya - tomo) / 1000.0, cual, mejor, tirones));
+            }
+            if (m == Guardian.FORCEJEO) {
+                tomo = ya;
+                mejor = 0;
+                tirones = 0;
+            }
             momento = m;
             cual = -1;
             enTorre = 0;
@@ -117,9 +130,9 @@ final class Bot {
         if (d.fase() != fase || ya - aviso > 15000) {
             fase = d.fase();
             aviso = ya;
-            t.log(String.format(java.util.Locale.ROOT, "BOT %.0f s: %s; yo %.0f de vida, %d totems, %d manzanas", (ya - empezo) / 1000.0, d.resumen(), p.getHealth(), totems, manzanas));
+            t.log(String.format(java.util.Locale.ROOT, "BOT %.0f s: %s; yo %.0f de vida, %d totems, %d manzanas, recibí %.0f", (ya - empezo) / 1000.0, d.resumen(), p.getHealth(), totems, manzanas, recibido));
         }
-        cuidarse(p, ya);
+        cuidarse(p, d, ya);
         switch (m) {
             case Guardian.ENTRA -> teclas(false, false, false, false);
             case Guardian.FLOTA -> tomar();
@@ -139,6 +152,14 @@ final class Bot {
         return false;
     }
 
+    /** De dónde vino cada golpe: cuántas veces, cuánto quitó en total y el más fuerte. */
+    void resumen() {
+        StringBuilder b = new StringBuilder();
+        golpes.forEach((k, q) -> b.append(String.format(java.util.Locale.ROOT, "%s x%.0f=%.0f(máx %.1f) ", k, q[0], q[1], q[2])));
+        t.log("BOT golpes: " + b);
+        t.log("BOT tiempos: " + tiempos());
+    }
+
     private String tiempos() {
         StringBuilder b = new StringBuilder();
         for (int i = 0; i < porMomento.length; i++) {
@@ -150,15 +171,25 @@ final class Bot {
     }
 
     /** Come manzanas encantadas y siempre trae un tótem en la otra mano (y los cuenta). */
-    private void cuidarse(ServerPlayer p, long ya) {
+    private void cuidarse(ServerPlayer p, Guardian d, long ya) {
         if (!p.isAlive()) {
             return;
         }
         float v = p.getHealth() + p.getAbsorptionAmount();
         if (vidaAntes >= 0 && v < vidaAntes) {
             recibido += vidaAntes - v;
+            float[] q = golpes.computeIfAbsent(Guardian.NOMBRES[d.momento()] + (d.ataqueActual() == null ? "" : ":" + d.ataqueActual().id), k -> new float[3]);
+            q[0]++;
+            q[1] += vidaAntes - v;
+            q[2] = Math.max(q[2], vidaAntes - v);
         }
         vidaAntes = v;
+        if (p.getFoodData().getFoodLevel() < 17) {
+            sv(() -> {
+                p.getFoodData().setFoodLevel(20);           // una zanahoria dorada
+                p.getFoodData().setSaturation(12);
+            });
+        }
         if (p.getItemInHand(InteractionHand.OFF_HAND).isEmpty()) {
             totems++;
             sv(() -> p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TOTEM_OF_UNDYING)));
@@ -200,6 +231,11 @@ final class Bot {
         if (c == null) {
             return;
         }
+        mejor = Math.max(mejor, c.avance());
+        if (c.tensa() > 0 && tensaAntes <= 0) {
+            tirones++;
+        }
+        tensaAntes = (int) c.tensa();
         var torres = Ver.torres(fin());
         Vec3 p = MC.player.position();
         if (cual < 0) {

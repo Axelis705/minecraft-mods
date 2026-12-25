@@ -43,7 +43,9 @@ public final class Escenario {
         ClientTest.scenario("end_update_variantes", Escenario::variantes);
         ClientTest.scenario("end_update_objetos", Escenario::objetos);
         ClientTest.scenario("end_update_alas", Escenario::alas);
-        ClientTest.scenario("end_update_completa", Escenario::completa);
+        ClientTest.scenario("end_update_completa", t -> completa(t, 1));
+        ClientTest.scenario("end_update_completa_dos", t -> completa(t, 0.745F));
+        ClientTest.scenario("end_update_completa_tres", t -> completa(t, 0.495F));
     }
 
     // ------------------------------------------------------------------ ayudas
@@ -705,7 +707,7 @@ public final class Escenario {
     }
 
     /** La pelea entera, con un jugador de mentira bien equipado ({@link Bot}). */
-    private static void completa(ClientTest.Script t) {
+    private static void completa(ClientTest.Script t, float vida) {
         alEnd(t);
         t.add("equipo", 1500, () -> Bot.equipar(t));
         t.add("llamarlo", 500, () -> t.cmd("end_update dragon"));
@@ -715,15 +717,22 @@ public final class Escenario {
             ojos();
             t.hud(true);
         });
+        if (vida < 1) {
+            t.add("empieza en otra fase", 300, () -> sv(d -> d.setHealth(d.getMaxHealth() * vida)));
+        }
         Bot b = new Bot(t);
         long[] foto = {System.currentTimeMillis(), 0};
-        t.waitFor("le gana", 1260000, () -> {
+        t.waitFor("le gana", vida < 1 ? 780000 : 1260000, () -> {
             long ya = System.currentTimeMillis();
             if (ya - foto[0] > 45000 && foto[1] < 24) {
                 foto[0] = ya;
                 t.shot("c_" + String.format("%02d", foto[1]++));
             }
             return b.paso();
+        });
+        t.add("cuentas", 0, () -> {
+            Bot.teclas(false, false, false, false);
+            b.resumen();
         });
         t.add("premios", 6000, () -> {
             var inv = yo().getInventory();
@@ -863,7 +872,9 @@ public final class Escenario {
             t.cmd("give @a end_update:escama 5");
             MC.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
         });
-        t.add("escama foto", 900, () -> t.shot("a_escama"));
+        t.add("escama foto", 2200, () -> t.shot("a_escama"));
+        t.add("alas en la mano", 200, () -> t.cmd("item replace entity @a weapon.mainhand with end_update:alas"));
+        t.add("alas foto", 2200, () -> t.shot("a_en_mano"));
         t.add("fin", 200, Escenario::ojos);
     }
 

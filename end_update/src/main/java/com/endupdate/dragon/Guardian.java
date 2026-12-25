@@ -1265,8 +1265,12 @@ public class Guardian extends Jefe {
         return true;
     }
 
+    /** (Pruebas) Por qué se perdió la cadena la última vez. */
+    public String perdida = "";
+
     /** Se le fue de las manos. */
     private void perderCadena(String por) {
+        perdida = String.valueOf(por);
         if (portador != null && por != null) {
             Plat.msg(portador, t(por), true);
         }
