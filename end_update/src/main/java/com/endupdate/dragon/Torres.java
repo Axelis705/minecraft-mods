@@ -9,13 +9,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import java.util.ArrayDeque;
+import java.util.List;
 
 /**
  * Las torres del End con otro aspecto: en vez de un tubo de obsidiana con un cristal encima, son agujas de una catedral en ruinas. Una
  * base de piedra labrada y rota; cuatro costillas que suben por los lados, de piedra negra a hueso, y se cierran arriba como garras;
  * abrazaderas de bronce con luces, de las que cuelgan cadenas (la misma mano que hizo la campana); vetas de obsidiana que llora y una
- * lámpara entre las garras. El tubo de Minecraft queda adentro (la pelea lo usa), y los cristales se quitan. Se arma por partes, unas
- * capas por tick, para que no se trabe.
+ * lámpara entre las garras. El tubo de Minecraft queda adentro (la pelea lo usa), y los cristales se quitan. Alrededor de cada una hay
+ * un andén: un anillo parejo de losas viejas por donde se corre con la cadena (en algunos mundos la torre cae junto a un hoyo o en una
+ * ladera, y ahí no se podía dar la vuelta). Se arma por partes, unas capas por tick, para que no se trabe.
  */
 public final class Torres {
     private record Trabajo(Ver.Torre t, int piso, int[] y) {
@@ -23,22 +25,32 @@ public final class Torres {
 
     private static final ArrayDeque<Trabajo> PENDIENTES = new ArrayDeque<>();
     private static ServerLevel de;
+    /** El andén: por qué fila va (null: ya está), las alturas de las torres y si también rebaja lo que estorba. */
+    private static int[] fila;
+    private static List<Trabajo> todas = List.of();
+    private static boolean rebaja;
 
     private Torres() {
     }
 
-    /** Las deja todas enteras y con su aspecto. */
-    public static void vestir(ServerLevel l) {
+    /**
+     * Las deja todas enteras y con su aspecto. La primera vez también rebaja las lomas del andén; después solo tapa hoyos, por si alguien
+     * construyó ahí.
+     */
+    public static void vestir(ServerLevel l, boolean nuevas) {
         PENDIENTES.clear();
         de = l;
+        rebaja = nuevas;
+        fila = new int[] {-LEJOS};
         for (Ver.Torre t : Ver.torres(l)) {
             int piso = piso(l, t);
             PENDIENTES.add(new Trabajo(t, piso, new int[] {piso - 3}));
         }
+        todas = List.copyOf(PENDIENTES);
     }
 
     public static boolean listas() {
-        return PENDIENTES.isEmpty();
+        return PENDIENTES.isEmpty() && fila == null;
     }
 
     /** La altura de la isla junto a la torre. */
@@ -47,7 +59,7 @@ public final class Torres {
         for (int i = 0; i < 8; i++) {
             int x = t.x() + (int) Math.round(Math.cos(i * Math.PI / 4) * r), z = t.z() + (int) Math.round(Math.sin(i * Math.PI / 4) * r);
             BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos(x, 80, z);
-            while (m.getY() > 40 && !l.getBlockState(m).is(Blocks.END_STONE)) {
+            while (m.getY() > 40 && !tierra(l.getBlockState(m))) {
                 m.move(Direction.DOWN);
             }
             if (m.getY() > 40) {
@@ -59,8 +71,22 @@ public final class Torres {
     }
 
     static void avanzar(ServerLevel l) {
+        if (de != l) {
+            return;
+        }
+        if (fila != null) {
+            for (int i = 0; i < 3 && fila != null; i++) {
+                for (int z = -LEJOS; z <= LEJOS; z++) {
+                    anden(l, fila[0], z);
+                }
+                if (++fila[0] > LEJOS) {
+                    fila = null;
+                }
+            }
+            return;
+        }
         Trabajo w = PENDIENTES.peek();
-        if (w == null || de != l) {
+        if (w == null) {
             return;
         }
         Ver.Torre t = w.t;
@@ -75,6 +101,75 @@ public final class Torres {
                 return;
             }
             capa(l, t, w.piso, w.y[0]++);
+        }
+    }
+
+    /** Hasta dónde llega el trabajo del andén desde el centro. */
+    private static final int LEJOS = 64;
+
+    private static boolean tierra(BlockState b) {
+        return b.is(Blocks.END_STONE) || b.is(Blocks.END_STONE_BRICKS) || b.is(Blocks.PURPUR_BLOCK);
+    }
+
+    /** Una columna del andén: pareja junto a la torre y, hacia afuera, se une poco a poco con la isla. */
+    private static void anden(ServerLevel l, int x, int z) {
+        double suma = 0, pesos = 0, mas = 0, borde = 99;
+        for (Trabajo w : todas) {
+            double d = Math.hypot(x - w.t.x(), z - w.t.z()) - w.t.radio();
+            if (d < 3.4) {
+                return;             // aquí va la base de la torre
+            }
+            double k = Math.max(0, Math.min(1, (14 - d) / 6.0));
+            k = k * k * (3 - 2 * k);
+            suma += k * k * (w.piso - 1);
+            pesos += k * k;
+            mas = Math.max(mas, k);
+            borde = Math.min(borde, d);
+        }
+        if (mas <= 0.001) {
+            return;
+        }
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos(x, 96, z);
+        while (m.getY() > 30 && !tierra(l.getBlockState(m))) {
+            m.move(Direction.DOWN);
+        }
+        int n = azar(x, 7, z), hay = m.getY() > 30 ? m.getY() : Integer.MIN_VALUE;
+        double libre = 1 - mas, meta = hay == Integer.MIN_VALUE ? suma / pesos : (suma + libre * libre * hay) / (pesos + libre * libre);
+        int y = (int) Math.round(meta), abajo;
+        if (hay == Integer.MIN_VALUE) {
+            // no hay isla: una repisa rota, más delgada hacia afuera
+            if (borde > 9 + (n & 3) * 0.7) {
+                return;
+            }
+            abajo = y - Math.max(1, (int) Math.round(6 - borde * 0.45 + (n >> 2 & 1)));
+        } else {
+            abajo = hay + 1;
+        }
+        if (rebaja) {
+            for (int q = hay; q > y; q--) {
+                m.setY(q);
+                if (l.getBlockState(m).is(Blocks.END_STONE)) {
+                    l.setBlock(m, Blocks.AIR.defaultBlockState(), 2 | 16);
+                }
+            }
+        } else if (hay != Integer.MIN_VALUE && y - hay < 2) {
+            return;
+        }
+        // si hay algo construido encima, no se toca
+        for (int q = abajo; q <= y; q++) {
+            m.setY(q);
+            if (!l.getBlockState(m).isAir()) {
+                return;
+            }
+        }
+        for (int q = abajo; q <= y; q++) {
+            m.setY(q);
+            l.setBlock(m, Blocks.END_STONE.defaultBlockState(), 2 | 16);
+        }
+        // las losas: seguidas junto a la torre y cada vez más sueltas
+        m.setY(y);
+        if (borde < 9 && (n & 63) < 44 - borde * 4.5 && l.getBlockState(m).is(Blocks.END_STONE)) {
+            l.setBlock(m, (azar(x, 11, z) & 7) == 1 ? Blocks.PURPUR_BLOCK.defaultBlockState() : Blocks.END_STONE_BRICKS.defaultBlockState(), 2 | 16);
         }
     }
 

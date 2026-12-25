@@ -180,7 +180,8 @@ public final class AvisosPelea {
         }
         // cuánto le queda a la cadena antes de soltarse
         float queda = Mth.clamp(1 - (mc.player.tickCount - desde) / (float) d.aguanta(), 0, 1);
-        int largo = Math.round(44 * queda), tono = queda < 0.2F ? Ui.mix(ROJO, 0xFFFFFFFF, 0.5F + 0.5F * Mth.sin(t * 16)) : Ui.mix(ROJO, Axelis.ORO, Mth.clamp((queda - 0.2F) / 0.4F, 0, 1));
+        // en el último aliento (ya casi estaba) la barra vuelve a llenarse, parpadeando
+        int largo = Math.round(44 * (queda <= 0 ? 1 : queda)), tono = queda < 0.2F ? Ui.mix(ROJO, 0xFFFFFFFF, 0.5F + 0.5F * Mth.sin(t * 16)) : Ui.mix(ROJO, Axelis.ORO, Mth.clamp((queda - 0.2F) / 0.4F, 0, 1));
         g.fill(cx - 23, cy + 29, cx + 23, cy + 33, Ui.alpha(Axelis.NEGRO, 0.55F));
         g.fill(cx - largo / 2, cy + 30, cx + largo - largo / 2, cy + 32, tono);
         double[] torre = c.torre() == null ? torreCerca(mc, d) : null;

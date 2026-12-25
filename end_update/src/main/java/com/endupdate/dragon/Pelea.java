@@ -149,7 +149,7 @@ public final class Pelea {
                 return;
             }
             if (l.getDragonFight().hasPreviouslyKilledDragon()) {
-                Torres.vestir(l);
+                Torres.vestir(l, false);
                 // al revivirlo nunca es el mismo de la vez pasada
                 Variante[] v = {Variante.BRASA, Variante.ESCARCHA, Variante.TORMENTA};
                 Variante sale;
@@ -159,7 +159,7 @@ public final class Pelea {
                 ultima = sale;
                 aparecer(l, sale);
             } else if (campana(l) == null) {
-                Torres.vestir(l);
+                Torres.vestir(l, true);
                 ponerCampana(l);
             }
         });
@@ -233,7 +233,7 @@ public final class Pelea {
     /** Ya no queda nadie peleando: el dragón se va, las torres se levantan otra vez y la campana vuelve a su lugar. */
     static void reiniciar(Guardian g, ServerLevel l) {
         g.irse();
-        Torres.vestir(l);
+        Torres.vestir(l, false);
         if (campana(l) == null) {
             ponerCampana(l);
         }

@@ -1403,12 +1403,32 @@ public class Guardian extends Jefe {
                 torreVuelta = -1;
             }
         }
+        // por dónde corre alrededor de la torre que tiene junto
+        int cual = torreVuelta;
+        double cerca = 15;
+        for (int i = 0; vuelta == null && i < t.size(); i++) {
+            double k = Math.hypot(t.get(i).x() + 0.5 - p.getX(), t.get(i).z() + 0.5 - p.getZ());
+            if (!caidas.contains(i) && k < cerca) {
+                cerca = k;
+                cual = i;
+            }
+        }
+        if (cual >= 0) {
+            double suyo = Math.atan2(p.getZ() - t.get(cual).z() - 0.5, p.getX() - t.get(cual).x() - 0.5);
+            juntoRitmo = junto == cual ? Mth.lerp(0.12, juntoRitmo, vueltaCorta(suyo - juntoAngulo)) : 0;
+            juntoAngulo = suyo;
+        }
+        junto = cual;
         if (vuelta == null) {
             for (int i = 0; i < t.size(); i++) {
                 Ver.Torre s = t.get(i);
                 Vuelta v = new Vuelta(s.x() + 0.5, s.z() + 0.5, s.radio() + 1.5);
                 if (!caidas.contains(i) && Math.hypot(a.x - v.x, a.z - v.z) < 26 && v.toca(a, b)) {
-                    vuelta = v.empezar(a, b);
+                    v.empezar(a, b);
+                    if (i == junto && Math.abs(juntoRitmo) > 0.006 && v.giro * juntoRitmo < 0) {
+                        continue;       // la tiene enfrente: al seguir corriendo se despegaría (él ya se está pasando al otro lado)
+                    }
+                    vuelta = v;
                     jala = Math.atan2(getZ() - v.z, getX() - v.x);
                     torreVuelta = i;
                     break;
@@ -1430,28 +1450,13 @@ public class Guardian extends Jefe {
             meta = p.position().add(d.scale(13)).add(0, 10, 0);
             // junto a una torre se le va por el otro lado: ahí la cadena la toca y empieza a enredarse (si solo lo siguiera como un
             // remolque, uno podría darle vueltas a la torre sin que nunca se atorara)
-            double cerca = 15;
-            int cual = -1;
-            for (int i = 0; i < t.size(); i++) {
-                double k = Math.hypot(t.get(i).x() + 0.5 - p.getX(), t.get(i).z() + 0.5 - p.getZ());
-                if (!caidas.contains(i) && k < cerca && k > 0.5) {
-                    cerca = k;
-                    cual = i;
-                }
-            }
-            if (cual >= 0) {
-                Ver.Torre s = t.get(cual);
-                double x = s.x() + 0.5, z = s.z() + 0.5, suyo = Math.atan2(p.getZ() - z, p.getX() - x), mio = Math.atan2(getZ() - z, getX() - x);
-                juntoRitmo = junto == cual ? Mth.lerp(0.12, juntoRitmo, vueltaCorta(suyo - juntoAngulo)) : 0;
-                juntoAngulo = suyo;
-                // un poco adelantado hacia donde corre: así la cadena queda detrás del jugador y se enreda; atrasado le quedaría
-                // enfrente y al seguir corriendo se despegaría una y otra vez
-                double quiere = suyo + Math.PI + Mth.clamp(juntoRitmo * 20, -0.4, 0.4), g = mio + Mth.clamp(vueltaCorta(quiere - mio), -0.6, 0.6);
+            if (junto >= 0) {
+                double x = t.get(junto).x() + 0.5, z = t.get(junto).z() + 0.5, mio = Math.atan2(getZ() - z, getX() - x);
+                // un poco adelantado hacia donde corre: así la cadena queda detrás del jugador y se enreda
+                double quiere = juntoAngulo + Math.PI + Mth.clamp(juntoRitmo * 20, -0.4, 0.4), g = mio + Mth.clamp(vueltaCorta(quiere - mio), -0.6, 0.6);
                 meta = new Vec3(x + Math.cos(g) * 14, p.getY() + 10, z + Math.sin(g) * 14);
             }
-            junto = cual;
         } else {
-            junto = -1;
             // el punto al que tira avanza siempre a la misma rapidez (si se midiera desde donde está él, se adelantaría solo y nadie podría enredarlo)
             double soy = Math.atan2(getZ() - vuelta.z, getX() - vuelta.x), g = soy + Mth.clamp(vueltaCorta(jala + Math.signum(vuelta.giro) * desenreda() - soy), -0.35, 0.35),
                     r = Mth.lerp(Math.min(1, hechas / pide), 19, 12);

@@ -237,7 +237,7 @@ public final class BarraDragon {
             letrero += ((j.entrando() ? 0 : 1) - letrero) * Math.min(1, dt * 6);
             Component n = fases.get(Math.min(fases.size() - 1, j.fase())).nombre();
             String s = Component.translatable("axelis_core.jefe.fase", j.fase() + 1).getString() + (n == null ? "" : " · " + n.getString());
-            Axelis.etiquetaContorno(g, s, (w - Axelis.anchoEtiqueta(s, 2)) / 2, y + ALTO + 13, Ui.mix(Axelis.ORO_CLARO, color, 0.35F), 2, sale * letrero);
+            Axelis.etiquetaContorno(g, s, (w - Axelis.anchoEtiqueta(s, 2)) / 2, y + ALTO + 15, Ui.mix(Axelis.ORO_CLARO, color, 0.35F), 2, sale * letrero);
         }
         // ---- las astillas
         for (int i = ASTILLAS.size() - 1; i >= 0; i--) {
