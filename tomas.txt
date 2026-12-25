@@ -1,0 +1,76 @@
+VIDEO DEL CELULAR (vertical) - TOMAS NUEVAS (25-dic)
+Todas: 1920x1080, horizontales, con la acción en la franja del centro (608 px) para recortar a vertical. Tienen 1 s de sobra
+al inicio y al final. Traen solo los sonidos del juego: sin música ni chat, sin la letra chiquita de la esquina y sin nombres.
+Las de 120 fps (N-01B y N-05B) se graban con más cuadros: a la mitad de velocidad se ven en cámara lenta y suave.
+
+LA CANCIÓN (inventada, a 100 BPM: un tiempo = 0,6 s, una palabra por tiempo)
+"Sube la música / no pares hoy / Déjate / llevar / Siente / el calor / Un paso / más / Brilla / conmigo / Canta / con nosotros"
+Todas las letras son de la misma canción, con la misma letra del mod. En el celular se llama "Sube la Música" (Luna Cúbica).
+Los segundos de abajo son los del archivo (contando el segundo de sobra del inicio).
+
+LETRAS
+N-01A  Gancho, 8 s, cerezos al atardecer, tercera persona detrás de P1 (se ve su cabeza abajo a la izquierda).
+       1,0 s: le da play (la pantalla de su celular cambia a Música y se oye el clic).
+       1,4 s: el tronco del cerezo de enfrente se abre y sale "Sube la música" (Sube 1,4 · la 2,0 · música 2,6).
+       3,8 s: "no pares hoy" (no 3,8 · pares 4,4 · hoy 5,0). Las letras se quedan donde salieron.
+       Ojo: "música" queda pegada a la orilla derecha de la franja.
+N-01B  El mismo gancho desde más abajo y de lado, a 120 FPS (cámara lenta). Mismos segundos.
+N-01C  EXTRA, primera persona: se ve la app de Música y cómo le da play (0,9 s). Baja el celular (1,0 s) y
+       el árbol se abre: "Sube la música" a 1,35 s y "no pares hoy" a 3,75 s. Úsala si en N-01A no se entiende el play.
+N-02A  5 s (+2), lago al amanecer, primera persona. Del agua sale escurriendo "Déjate" (1,0 s) y luego "llevar" (3,4 s).
+N-02B  El mismo lago, viendo más a la izquierda y más cerca. Mismos segundos.
+N-03A  5 s (+2), cueva oscura que solo alumbra la lava, primera persona. De la lava sale "Siente" (1,0 s) y
+       "el calor" (el 3,4 · calor 4,0).
+N-03B  La misma cueva desde un lado, más bajo. Mismos segundos.
+N-04A  5 s (+2), pradera de día, cámara a ras del pasto avanzando despacio. El suelo se agrieta y sale "Un paso"
+       (Un 1,0 · paso 1,6) y luego "más" (3,4 s).
+N-04B  Detrás de P1, que da un paso al frente a 2,1 s. Mismos segundos de la letra.
+N-05A  8 s (+2), noche junto al bosque, letras de neón. Cámara detrás de P1. 0,4 s: P1 empieza a caminar despacio.
+       1,6 s: "Brilla" (brilla cerca de la cámara, abajo). 4,0 s: "conmigo", a su lado. 5,5 s: voltea a ver las letras.
+N-05B  De frente: P1 camina hacia la cámara y las letras de neón brillan detrás, a 120 FPS. Mismos segundos.
+       Ojo: las letras de neón brillan, pero en el juego no alumbran de verdad. Para que se viera la cara de P1 de noche,
+       puse una luz invisible a los lados del camino.
+
+CELULAR
+N-06A  4 s (+2), pradera de día, de frente. 0,3 s: P1 ve a la cámara con la mano vacía. 1,0 s: saca el celular.
+       1,6 s: lo levanta hacia la cámara (como si te tomara una foto).
+N-06B  Lo mismo desde su derecha.
+N-07A  4 s (+2), pantalla de cerca. 0,8 s: se prende en la pantalla de bloqueo (fecha y hora). Hacia 2,4 s se
+       desbloquea y se ven todas las apps.
+N-07B  Empieza ya en la pantalla de bloqueo, se desbloquea hacia 1,5 s y pasa entre las páginas de apps (2,5 a 3,5 s).
+N-08A  6 s (+2), Petcraft de cerca. El huevo morado con su cuenta atrás ("Va a nacer en..."). 2,6 s: nace la mascota
+       (Nube) y sale el aviso "¡Nube nació!" arriba a la derecha.
+N-08B  Lo mismo con un huevo amarillo.
+       Ojo: en el mod el huevo no se ve rompiéndose: cambia de golpe a la mascota, con el aviso. Si quieren el cascarón
+       roto, hay que agregarlo al mod. No lo inventé en el video.
+N-09A  6 s (+2), bosque de cerezos de día, tercera persona por encima del hombro, con el zorro al centro. 1,0 s: levanta
+       el celular para la foto. 2,6 s: foto (suena el obturador) y sale el aviso "¡Nueva en tu Mobdex! #021 Zorro"
+       arriba a la derecha (queda fuera de la franja: si lo necesitan, mejor ponerlo como texto al editar).
+       4,2 s: baja el celular.
+N-09B  Pantalla de cerca: la cámara del celular apunta al zorro con la etiqueta "#021 Zorro ¡NUEVA!". 2,5 s: foto.
+       4,0 s: se abre la Mobdex.
+N-10A  8 s (+2), cabaña de noche con faroles. P1, Odette, Rafa y otro amigo sentados a la mesa con sus celulares jugando
+       Boom!. 2,0 s: Odette piensa. 2,9 s: el amigo asiente. 4,4 s: suena el "ganaste". 4,5 s: P1 festeja.
+       4,7 s: Rafa se queda inmóvil viendo a la cámara hasta el final. 4,8 s: Odette festeja. 5,0 s: el amigo aplaude.
+       6,8 s: P1 festeja otra vez.
+N-10B  Lo mismo desde el otro lado de la cabaña.
+N-10X  4 s (+2): de cerca de la cara de Rafa, quieto y viendo a la cámara.
+N-11A  6 s (+2), cueva muy oscura, primera persona con el celular en la mano. 1,5 s: prende la linterna y aparece
+       un creeper enfrente. 3,6 s: el creeper hace "sss".
+N-11B  Lo mismo por detrás de P1, con el creeper al fondo.
+
+FINAL
+N-12A  8 s (+2), colina de noche. P1, Odette y Rafa bailan junto a la bocina (pasos a 0,6, 3,4 y 6,2 s). Letras de neón
+       detrás: "Canta" a 1,5 s y "con nosotros" a 3,9 s. La cámara se aleja despacio todo el tiempo.
+       Ojo: "nosotros" queda pegada a la orilla derecha.
+N-12B  Lo mismo desde abajo y de lado; las letras salen más cerca de ellos.
+
+SPOTIFY
+N-13   NO SE GRABÓ. La conexión con Spotify solo funciona en la PC de Axel (Windows): el mod lee la canción que suena en
+       Spotify desde los controles de música de Windows. La computadora de la nube donde se graba no tiene Spotify, y no
+       lo simulé, como pidieron. Axel tiene que grabarla en su PC: abrir Música en el celular con Spotify sonando, cuidando
+       que no se vean su correo, el nombre de su cuenta ni sus listas.
+
+OTRAS NOTAS
+- La skin de Rafa es la de su amigo, la misma de los videos anteriores.
+- En las tomas de pantalla se ve la flechita del ratón: así se ve en el juego cuando se toca la pantalla.
