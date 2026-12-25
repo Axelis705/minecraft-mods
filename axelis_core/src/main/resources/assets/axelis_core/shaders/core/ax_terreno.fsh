@@ -29,6 +29,13 @@ void main() {
         discard;
     }
     int que = int(clase.x + 0.5);
+    if (que == 2 || que == 5) {
+        // una planta son dos hojas cruzadas: la que queda de canto solo se vería como una raya punteada
+        vec3 g = cross(dFdx(rel), dFdy(rel));
+        if (abs(dot(normalize(rel), g)) < 0.05 * length(g)) {
+            discard;
+        }
+    }
     vec3 n = normalize(normal);
     float blando = que == 1 || que == 2 || que == 5 ? 1.0 : Planta * 0.3;
     float cara = que == 2 || que == 5 ? 1.0 : caraDeMinecraft(n);

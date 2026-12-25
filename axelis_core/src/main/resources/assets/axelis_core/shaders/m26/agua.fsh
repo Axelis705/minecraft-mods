@@ -99,7 +99,7 @@ void main() {
     vec3 on = n;
     float huella = max(length(dFdx(rel.xz)), length(dFdy(rel.xz)));
     if (abs(n.y) > 0.5) {
-        vec2 g = cuesta(rel.xz + Camara.xz, Tiempo, huella) * Ondas * (1.0 + Lluvia * 0.8) / (1.0 + distEsfera * 0.02);
+        vec2 g = cuesta(rel.xz + Camara.xz, Tiempo, huella) * Ondas * (1.0 + Lluvia * 0.8) / (1.0 + distEsfera * 0.035);
         if (Modo > 1.5) {
             g = g * 1.15 + olitas(rel.xz + Mundo.xz, Tiempo, huella) * Ondas * (1.0 + Lluvia) / (1.0 + distEsfera * 0.035);
         }

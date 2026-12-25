@@ -26,7 +26,7 @@ vec3 luzUltra(vec3 rel, vec3 n, vec3 plana, vec2 luz, float blando, vec3 niebla,
         }
         if (blando > 0.9 && (luz.y > 0.5 || end)) {
             // el sol atraviesa las hojas: lo que está poco tapado también se enciende
-            sol = max(sol, exp(-tapaA * 0.55) * 0.75 * SombraFuerza);
+            sol = max(sol, exp(-tapaA * 0.55) * 0.96 * SombraFuerza);
         }
     }
     vec3 c;

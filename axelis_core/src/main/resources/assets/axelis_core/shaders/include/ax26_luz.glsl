@@ -48,7 +48,8 @@ float solVisible(vec3 rel, vec3 n, float cielo) {
         }
         tapaA = (q.z - tapa / n) * 320.0;
         // más ancho que esto no se difumina: si aquí todo tapa, es sombra completa y no hay que seguir buscando
-        if (n > 9.5) {
+        // (pegado a lo que tapa no se sabe: ahí se cuenta de verdad; si no, salían puntitos negros al pie de los escalones)
+        if (n > 9.5 && tapaA > 1.5) {
             return smoothstep(0.8, 0.98, d) * abierto;
         }
         float ancho = max(clamp(tapaA * 0.055, 0.03, 0.9) * bloque, Pixel * 1.3);
@@ -106,7 +107,7 @@ vec3 iluminar(vec3 rel, vec3 n, vec2 luz, float blando, out float sol) {
     sol = SombraFuerza <= 0.0 || cara <= 0.0 ? 0.0 : solVisible(rel, n, luz.y) * SombraFuerza;
     if (Modo > 1.5 && blando > 0.9 && SombraFuerza > 0.0 && luz.y > 0.5) {
         // el sol atraviesa las hojas: lo que está poco tapado también se enciende
-        sol = max(sol, exp(-tapaA * 0.55) * 0.75 * SombraFuerza);
+        sol = max(sol, exp(-tapaA * 0.55) * 0.96 * SombraFuerza);
     }
     vec3 delCielo = cielo * (AmbColor + SolColor * cara * sol);
     // cerca de una antorcha la luz es cálida; lejos se queda como está
