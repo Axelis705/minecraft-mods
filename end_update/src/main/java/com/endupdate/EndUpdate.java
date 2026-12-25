@@ -57,6 +57,7 @@ public class EndUpdate {
         });
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(Comandos::registrar);
         //#endif
+        com.axeliscore.AxelisCore.onServerTick(com.endupdate.dragon.Pelea::callarBarra);
         ENTIDADES.register(bus);
         dragonNuevo();
         entrada();

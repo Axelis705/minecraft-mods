@@ -2,10 +2,8 @@ package com.endupdate.client;
 
 import com.endupdate.dragon.Guardian;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.contents.TranslatableContents;
-import net.minecraftforge.client.event.CustomizeGuiOverlayEvent;
 
-/** (Cliente) Lo que la pelea cambia de la pantalla: la niebla del End y la barra de Minecraft, que se esconde. */
+/** (Cliente) Lo que la pelea cambia de la pantalla: la niebla del End. */
 final class Pantalla {
     private Pantalla() {
     }
@@ -36,14 +34,5 @@ final class Pantalla {
         e.setFarPlaneDistance(lejos);
         e.setNearPlaneDistance(lejos * 0.55F);
         return true;
-    }
-
-    /** La barra del dragón de Minecraft no se dibuja mientras está el nuevo, que trae la suya. */
-    static boolean barraVieja(CustomizeGuiOverlayEvent.BossEventProgress e) {
-        if (e.getBossEvent().getName().getContents() instanceof TranslatableContents t && t.getKey().equals("entity.minecraft.ender_dragon") && hayDragon()) {
-            e.setIncrement(0);
-            return true;
-        }
-        return false;
     }
 }

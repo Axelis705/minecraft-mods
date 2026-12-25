@@ -20,6 +20,52 @@ public final class Pelea {
     private Pelea() {
     }
 
+    /** Una barra que nadie ve: toma el lugar de la de Minecraft, porque el dragón nuevo trae la suya. */
+    private static final class Muda extends net.minecraft.server.level.ServerBossEvent {
+        Muda(net.minecraft.server.level.ServerBossEvent de) {
+            //#if MC >= 26.1
+            //$$ super(java.util.UUID.randomUUID(), de.getName(), de.getColor(), de.getOverlay());
+            //#else
+            super(de.getName(), de.getColor(), de.getOverlay());
+            //#endif
+        }
+
+        @Override
+        public void addPlayer(ServerPlayer p) {
+        }
+    }
+
+    private static java.lang.reflect.Field campoBarra;
+
+    /**
+     * (Cada tick del servidor) Calla la barra de Minecraft. Se hace aquí y no escondiéndola en la pantalla porque en Forge 26.3, si un mod
+     * cancela el dibujo de una barra de jefe, el juego se cierra.
+     */
+    public static void callarBarra(net.minecraft.server.MinecraftServer s) {
+        ServerLevel l = s.getLevel(Level.END);
+        var f = l == null ? null : l.getDragonFight();
+        if (f == null || !EndUpdate.dragonNuevo()) {
+            return;
+        }
+        try {
+            if (campoBarra == null) {
+                for (var c : f.getClass().getDeclaredFields()) {
+                    if (c.getType() == net.minecraft.server.level.ServerBossEvent.class) {
+                        c.setAccessible(true);
+                        campoBarra = c;
+                    }
+                }
+            }
+            if (campoBarra != null && campoBarra.get(f) instanceof net.minecraft.server.level.ServerBossEvent b && !(b instanceof Muda)) {
+                Muda m = new Muda(b);
+                b.removeAllPlayers();
+                campoBarra.set(f, m);
+            }
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            EndUpdate.LOGGER.warn("END_UPDATE no se pudo callar la barra de Minecraft", e);
+        }
+    }
+
     /** Un dragón de Minecraft va a entrar al End: entra el nuevo en su lugar (true: el de Minecraft ya no entra). */
     public static boolean alEntrar(Entity quien, Level donde) {
         if (!(quien instanceof EnderDragon) || !(donde instanceof ServerLevel l) || l.dimension() != Level.END || l.getDragonFight() == null

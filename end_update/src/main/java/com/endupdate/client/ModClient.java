@@ -7,7 +7,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.CustomizeGuiOverlayEvent;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 //#if MC < 26.1
 import net.minecraftforge.common.MinecraftForge;
@@ -47,15 +46,9 @@ public final class ModClient {
         CamaraColgado.init();
         CamaraEntrada.init();
         //#if MC >= 26.1
-        //$$ CustomizeGuiOverlayEvent.BossEventProgress.BUS.addListener((java.util.function.Predicate<CustomizeGuiOverlayEvent.BossEventProgress>) Pantalla::barraVieja);
         //$$ net.minecraftforge.client.event.ViewportEvent.RenderFog.BUS.addListener(
         //$$         (java.util.function.Predicate<net.minecraftforge.client.event.ViewportEvent.RenderFog>) Pantalla::niebla);
         //#else
-        MinecraftForge.EVENT_BUS.addListener((CustomizeGuiOverlayEvent.BossEventProgress x) -> {
-            if (Pantalla.barraVieja(x)) {
-                x.setCanceled(true);
-            }
-        });
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.ViewportEvent.RenderFog x) -> {
             if (x.getMode() == net.minecraft.client.renderer.FogRenderer.FogMode.FOG_TERRAIN && Pantalla.niebla(x)) {
                 x.setCanceled(true);
