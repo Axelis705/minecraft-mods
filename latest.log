@@ -1,0 +1,321 @@
+[25Dec2026 11:08:23.153] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forge_userdev_client, --version, MOD_DEV, --assetIndex, 17, --assetsDir, /home/runner/.minecraft/assets, --gameDir, ., --mixin.config, axelis_core.mixins.json, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[25Dec2026 11:08:23.156] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[25Dec2026 11:08:23.157] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 10.2.4 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[25Dec2026 11:08:23.238] [main/WARN] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-1.21.1/run/config/fml.toml is not correct. Correcting
+[25Dec2026 11:08:23.239] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowHeight] was corrected from null to 480
+[25Dec2026 11:08:23.240] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [versionCheck] was corrected from null to true
+[25Dec2026 11:08:23.240] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowFBScale] was corrected from null to 1
+[25Dec2026 11:08:23.240] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowProvider] was corrected from null to fmlearlywindow
+[25Dec2026 11:08:23.240] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowWidth] was corrected from null to 854
+[25Dec2026 11:08:23.241] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowMaximized] was corrected from null to false
+[25Dec2026 11:08:23.241] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [defaultConfigPath] was corrected from null to defaultconfigs
+[25Dec2026 11:08:23.241] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [disableOptimizedDFU] was corrected from null to true
+[25Dec2026 11:08:23.242] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[25Dec2026 11:08:23.242] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[25Dec2026 11:08:23.242] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [maxThreads] was corrected from null to -1
+[25Dec2026 11:08:23.243] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[25Dec2026 11:08:23.243] [main/INFO] [net.minecraftforge.fml.loading.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[25Dec2026 11:08:23.254] [main/INFO] [net.minecraftforge.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because splash screen is disabled
+[25Dec2026 11:08:23.364] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.7/8ab114ac385e6dbdad5efafe28aba4df8120915f/mixin-0.8.7.jar!/ Service=ModLauncher Env=CLIENT
+[25Dec2026 11:08:24.281] [main/INFO] [net.minecraftforge.fml.loading.moddiscovery.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[25Dec2026 11:08:24.948] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[25Dec2026 11:08:24.957] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forge_userdev_client' with arguments [--version, MOD_DEV, --gameDir, ., --assetsDir, /home/runner/.minecraft/assets, --assetIndex, 17, --quickPlaySingleplayer, prueba, --width, 1280, --height, 720]
+[25Dec2026 11:08:26.219] [main/WARN] [oshi.util.FileUtil/]: Configuration conflict: there is more than one oshi.properties file on the classpath: [jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.properties, jar:file:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.properties, jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.properties, jar:file:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.properties]
+[25Dec2026 11:08:26.465] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 226 Datafixer optimizations took 265 milliseconds
+[25Dec2026 11:08:26.532] [main/WARN] [oshi.util.FileUtil/]: Configuration conflict: there is more than one oshi.architecture.properties file on the classpath: [jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.architecture.properties, jar:file:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.architecture.properties, jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.architecture.properties, jar:file:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar!/oshi.architecture.properties]
+[25Dec2026 11:08:30.865] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-1.21.1/.gradle/mavenizer/repo/net/minecraftforge/forge/1.21.1-52.1.20/forge-1.21.1-52.1.20.jar%230!/assets/.mcassetsroot' uses unexpected schema
+[25Dec2026 11:08:30.866] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-1.21.1/.gradle/mavenizer/repo/net/minecraftforge/forge/1.21.1-52.1.20/forge-1.21.1-52.1.20.jar%230!/data/.mcassetsroot' uses unexpected schema
+[25Dec2026 11:08:30.885] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[25Dec2026 11:08:30.898] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[25Dec2026 11:08:31.000] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.3+5
+[25Dec2026 11:08:32.591] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Forge mod loading, version 52.1.20, for MC 1.21.1 with MCP 20240808.132146
+[25Dec2026 11:08:32.591] [modloading-worker-0/INFO] [net.minecraftforge.common.MinecraftForge/FORGE]: MinecraftForge v52.1.20 Initialized
+[25Dec2026 11:08:32.618] [modloading-worker-0/INFO] [net.minecraftforge.common.ForgeMod/FORGEMOD]: Opening jdk.naming.dns/com.sun.jndi.dns to java.naming
+[25Dec2026 11:08:32.692] [modloading-worker-0/INFO] [com.axeliscore.AxelisCore/]: Axelis Core 2.1.0 (API 26)
+[25Dec2026 11:08:33.312] [Render thread/WARN] [net.minecraftforge.client.gui.overlay.ForgeLayeredDraw/]: Expected layer minecraft:crosshair was not found in stack minecraft:vanilla_root, no layer modifications have been made.
+[25Dec2026 11:08:33.345] [Render thread/INFO] [net.minecraftforge.gametest.ForgeGameTestHooks/]: Enabled Gametest Namespaces: []
+[25Dec2026 11:08:33.733] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources
+[25Dec2026 11:08:33.756] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/minecraft-mods/minecraft-mods/gen/axelis_core-1.21.1/run/config/forge-client.toml is not correct. Correcting
+[25Dec2026 11:08:33.758] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[25Dec2026 11:08:33.758] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.alwaysSetupTerrainOffThread was corrected from null to its default, false. 
+[25Dec2026 11:08:33.759] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.experimentalForgeLightPipelineEnabled was corrected from null to its default, false. 
+[25Dec2026 11:08:33.759] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.showLoadWarnings was corrected from null to its default, true. 
+[25Dec2026 11:08:33.759] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.useCombinedDepthStencilAttachment was corrected from null to its default, false. 
+[25Dec2026 11:08:33.759] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.calculateAllNormals was corrected from null to its default, false. 
+[25Dec2026 11:08:33.759] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.stabilizeDirectionGetNearest was corrected from null to its default, true. 
+[25Dec2026 11:08:33.760] [modloading-worker-0/WARN] [net.minecraftforge.common.ForgeConfigSpec/CORE]: Incorrect key client.allowMipmapLowering was corrected from null to its default, false. 
+[25Dec2026 11:08:33.918] [Worker-Main-3/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.1.05.hex, loading
+[25Dec2026 11:08:34.244] [Worker-Main-3/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-15.1.05.hex, loading
+[25Dec2026 11:08:34.845] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[25Dec2026 11:08:35.028] [Forge Version Check/INFO] [net.minecraftforge.fml.VersionChecker/]: [forge] Found status: OUTDATED Current: 52.1.20 Target: 52.1.22
+[25Dec2026 11:08:36.738] [Worker-Main-3/INFO] [com.axeliscore.AxelisCore/]: Rendimiento: 26474 estados de bloques comparten su lista de vecinos (0 se dejaron igual) en 35 ms
+[25Dec2026 11:08:37.221] [Worker-Main-3/INFO] [com.axeliscore.AxelisCore/]: AXCORE_MEMORIA estados: 25505 KB menos
+[25Dec2026 11:08:38.246] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[25Dec2026 11:08:38.249] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[25Dec2026 11:08:38.295] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:207) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.init(Library.java:74) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:107) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:99) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:130) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:44) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[forge-1.21.1-52.1.20.jar:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:80) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:143) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:117) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:106) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1141) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:795) ~[forge-1.21.1-52.1.20.jar:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:228) ~[forge-1.21.1-52.1.20.jar:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:85) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+	at SECURE-BOOTSTRAP/net.minecraftforge.fmlloader@1.21.1-52.1.20/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.lambda$makeService$0(CommonLaunchHandler.java:69) ~[fmlloader-1.21.1-52.1.20.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:77) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:97) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.run(Launcher.java:116) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.Launcher.main(Launcher.java:75) [modlauncher-10.2.4.jar!/:?]
+	at SECURE-BOOTSTRAP/cpw.mods.modlauncher@10.2.4/cpw.mods.modlauncher.BootstrapEntry.main(BootstrapEntry.java:17) [modlauncher-10.2.4.jar!/:?]
+	at net.minecraftforge.bootstrap@2.1.7/net.minecraftforge.bootstrap.Bootstrap.moduleMain(Bootstrap.java:188) [bootstrap-2.1.8.jar!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at net.minecraftforge.bootstrap.Bootstrap.bootstrapMain(Bootstrap.java:133) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.Bootstrap.start(Bootstrap.java:53) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.bootstrap.ForgeBootstrap.main(ForgeBootstrap.java:19) [bootstrap-2.1.8.jar:2.1.8]
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) [slime-launcher-0.2.3.jar:0.2.3]
+	at net.minecraftforge.launcher.Main.main(Main.java:57) [slime-launcher-0.2.3.jar:0.2.3]
+[25Dec2026 11:08:38.574] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[25Dec2026 11:08:38.591] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[25Dec2026 11:08:38.592] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[25Dec2026 11:08:38.593] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[25Dec2026 11:08:38.595] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[25Dec2026 11:08:38.602] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[25Dec2026 11:08:38.603] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[25Dec2026 11:08:38.603] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[25Dec2026 11:08:38.603] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[25Dec2026 11:08:39.140] [Render thread/INFO] [com.axeliscore.AxelisCore/]: Rendimiento: 39866 de 89830 caras de modelos comparten sus datos (5606 KB menos) en 34 ms
+[25Dec2026 11:08:39.680] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_MEMORIA modelos: 4279 KB menos
+[25Dec2026 11:08:39.744] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[25Dec2026 11:08:39.747] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[25Dec2026 11:08:39.747] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[25Dec2026 11:08:39.748] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[25Dec2026 11:08:39.748] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[25Dec2026 11:08:39.846] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[25Dec2026 11:08:40.461] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find sampler named Escena in the specified shader program.
+[25Dec2026 11:08:40.461] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find sampler named Fondo in the specified shader program.
+[25Dec2026 11:08:40.461] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find uniform named PasadaMat in the specified shader program.
+[25Dec2026 11:08:40.461] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find uniform named PasadaInv in the specified shader program.
+[25Dec2026 11:08:40.461] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_solida could not find uniform named Camara in the specified shader program.
+[25Dec2026 11:08:40.471] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find sampler named Escena in the specified shader program.
+[25Dec2026 11:08:40.471] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find sampler named Fondo in the specified shader program.
+[25Dec2026 11:08:40.471] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find uniform named PasadaMat in the specified shader program.
+[25Dec2026 11:08:40.471] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find uniform named PasadaInv in the specified shader program.
+[25Dec2026 11:08:40.471] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_recorte could not find uniform named Camara in the specified shader program.
+[25Dec2026 11:08:40.481] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find sampler named Escena in the specified shader program.
+[25Dec2026 11:08:40.481] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find sampler named Fondo in the specified shader program.
+[25Dec2026 11:08:40.481] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find uniform named PasadaMat in the specified shader program.
+[25Dec2026 11:08:40.481] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find uniform named PasadaInv in the specified shader program.
+[25Dec2026 11:08:40.481] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_cosa_armadura could not find uniform named Camara in the specified shader program.
+[25Dec2026 11:08:40.509] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named SolDir in the specified shader program.
+[25Dec2026 11:08:40.510] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named SolColor in the specified shader program.
+[25Dec2026 11:08:40.510] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named SolBrillo in the specified shader program.
+[25Dec2026 11:08:40.510] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named NeblinaColor in the specified shader program.
+[25Dec2026 11:08:40.510] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named SombraFuerza in the specified shader program.
+[25Dec2026 11:08:40.510] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named Dim in the specified shader program.
+[25Dec2026 11:08:40.510] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named AireFuerza in the specified shader program.
+[25Dec2026 11:08:40.510] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named Ojo in the specified shader program.
+[25Dec2026 11:08:40.510] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named EnAgua in the specified shader program.
+[25Dec2026 11:08:40.510] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_nubes could not find uniform named Fase in the specified shader program.
+[25Dec2026 11:08:40.567] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_cielo could not find uniform named SolColor in the specified shader program.
+[25Dec2026 11:08:40.568] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_cielo could not find uniform named SolBrillo in the specified shader program.
+[25Dec2026 11:08:40.568] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_cielo could not find uniform named SombraFuerza in the specified shader program.
+[25Dec2026 11:08:40.568] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_cielo could not find uniform named Nubes in the specified shader program.
+[25Dec2026 11:08:40.585] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_aire could not find uniform named Nubes in the specified shader program.
+[25Dec2026 11:08:40.585] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_aire could not find uniform named Fase in the specified shader program.
+[25Dec2026 11:08:40.607] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_escena could not find uniform named SolDir in the specified shader program.
+[25Dec2026 11:08:40.607] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_escena could not find uniform named SolColor in the specified shader program.
+[25Dec2026 11:08:40.607] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_escena could not find uniform named SombraFuerza in the specified shader program.
+[25Dec2026 11:08:40.607] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_escena could not find uniform named Nubes in the specified shader program.
+[25Dec2026 11:08:40.607] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader axelis_core:ax_u_escena could not find uniform named Fase in the specified shader program.
+[25Dec2026 11:08:40.622] [Render thread/INFO] [com.axeliscore.AxelisCore/]: Shaders del Core: listos (13 propios, 13 de Minecraft que se pueden cambiar)
+[25Dec2026 11:08:42.518] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1295 recipes
+[25Dec2026 11:08:42.721] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1399 advancements
+[25Dec2026 11:08:43.383] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.21.1
+[25Dec2026 11:08:43.383] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[25Dec2026 11:08:43.732] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[25Dec2026 11:08:44.086] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[25Dec2026 11:08:44.122] [Server thread/INFO] [net.minecraftforge.server.permission.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[25Dec2026 11:08:44.217] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 6, from 10
+[25Dec2026 11:08:44.217] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 5, from 0
+[25Dec2026 11:08:44.436] [Render thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 579 ms
+[25Dec2026 11:08:44.877] [Render thread/INFO] [net.minecraftforge.common.ForgeHooks/]: Connected to a modded server.
+[25Dec2026 11:08:44.973] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:f273a964] logged in with entity id 1 at (-9.5, -60.0, -6.5)
+[25Dec2026 11:08:44.999] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev joined the game
+[25Dec2026 11:08:45.406] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=126
+[25Dec2026 11:08:45.421] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set Dev's game mode to Creative Mode
+[25Dec2026 11:08:45.444] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[25Dec2026 11:08:45.472] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[25Dec2026 11:08:46.247] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[25Dec2026 11:08:55.420] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Reloading!
+[25Dec2026 11:08:55.551] [Worker-Main-2/INFO] [com.axeliscore.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[25Dec2026 11:08:55.560] [Worker-Main-2/INFO] [com.axeliscore.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[25Dec2026 11:08:55.738] [Server thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1295 recipes
+[25Dec2026 11:08:55.837] [Server thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1399 advancements
+[25Dec2026 11:08:56.443] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[25Dec2026 11:09:01.436] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gamerule doMobSpawning is now set to: false
+[25Dec2026 11:09:01.436] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gamerule doDaylightCycle is now set to: false
+[25Dec2026 11:09:01.436] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Gamerule doWeatherCycle is now set to: false
+[25Dec2026 11:09:01.437] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Incorrect argument for command
+[25Dec2026 11:09:01.437] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: gamerule spawn_mobs false<--[HERE]
+[25Dec2026 11:09:01.437] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Incorrect argument for command
+[25Dec2026 11:09:01.438] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: gamerule advance_time false<--[HERE]
+[25Dec2026 11:09:01.438] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Incorrect argument for command
+[25Dec2026 11:09:01.438] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: gamerule advance_weather false<--[HERE]
+[25Dec2026 11:09:01.438] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 2500
+[25Dec2026 11:09:01.475] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 12, from 6
+[25Dec2026 11:09:04.731] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: hay dónde pararse en overworld
+[25Dec2026 11:09:04.737] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 0.500000
+[25Dec2026 11:10:09.831] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS campo sin shaders = 56.3
+[25Dec2026 11:10:09.956] [Render thread/INFO] [com.axeliscore.AxelisCore/]: Shaders del Core: 314 dibujos de bloques reconocidos (92 dan luz) de un atlas de 1024x512 en 26 ms
+[25Dec2026 11:10:11.442] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[25Dec2026 11:10:11.825] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[25Dec2026 11:10:18.493] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS campo patata = 29.1
+[25Dec2026 11:10:24.593] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST TIEMPOS patata mapa=0.0 cielo=1.0 mundo=15.9 efectos=2.9 
+[25Dec2026 11:10:27.881] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[25Dec2026 11:10:27.882] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[25Dec2026 11:10:28.116] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[25Dec2026 11:10:28.116] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[25Dec2026 11:10:28.163] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[25Dec2026 11:10:28.342] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[25Dec2026 11:10:28.342] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[25Dec2026 11:10:28.829] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[25Dec2026 11:10:28.829] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[25Dec2026 11:10:29.243] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[25Dec2026 11:10:29.243] [Render thread/INFO] [com.mojang.blaze3d.platform.GlDebug/]: OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[25Dec2026 11:10:29.273] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[25Dec2026 11:10:29.273] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[25Dec2026 11:10:29.285] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[25Dec2026 11:10:29.286] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[25Dec2026 11:10:29.288] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[25Dec2026 11:10:29.402] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[25Dec2026 11:10:33.348] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS campo media = 5.5
+[25Dec2026 11:10:39.503] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST TIEMPOS media mapa=75.6 cielo=1.1 mundo=22.9 efectos=23.1 
+[25Dec2026 11:10:40.794] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_campo_media_a
+[25Dec2026 11:10:41.134] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_campo_media_b
+[25Dec2026 11:10:41.399] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_campo_media_c
+[25Dec2026 11:10:41.653] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_campo_media_d
+[25Dec2026 11:10:41.895] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_campo_media_e
+[25Dec2026 11:10:42.185] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_campo_media_f
+[25Dec2026 11:10:42.457] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_campo_media_g
+[25Dec2026 11:10:42.697] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_campo_media_h
+[25Dec2026 11:10:43.269] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: hay dónde pararse en overworld
+[25Dec2026 11:10:43.270] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 0.500000
+[25Dec2026 11:10:45.105] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_giro_media_a
+[25Dec2026 11:10:45.337] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_giro_media_b
+[25Dec2026 11:10:45.584] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_giro_media_c
+[25Dec2026 11:10:45.816] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_giro_media_d
+[25Dec2026 11:10:46.050] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_giro_media_e
+[25Dec2026 11:10:46.645] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: hay dónde pararse en overworld
+[25Dec2026 11:10:46.647] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 0.500000
+[25Dec2026 11:10:49.805] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[25Dec2026 11:10:49.805] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[25Dec2026 11:10:51.317] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[25Dec2026 11:10:51.317] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[25Dec2026 11:10:51.347] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[25Dec2026 11:10:51.347] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[25Dec2026 11:10:57.227] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS campo ultra = 2.3
+[25Dec2026 11:11:03.930] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST TIEMPOS ultra mapa=186.7 cielo=53.7 mundo=46.3 efectos=132.7 
+[25Dec2026 11:11:05.812] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_campo_ultra_a
+[25Dec2026 11:11:06.359] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_campo_ultra_b
+[25Dec2026 11:11:06.926] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_campo_ultra_c
+[25Dec2026 11:11:07.475] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_campo_ultra_d
+[25Dec2026 11:11:08.008] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_campo_ultra_e
+[25Dec2026 11:11:08.684] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_campo_ultra_f
+[25Dec2026 11:11:09.236] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_campo_ultra_g
+[25Dec2026 11:11:09.787] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_campo_ultra_h
+[25Dec2026 11:11:10.672] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: hay dónde pararse en overworld
+[25Dec2026 11:11:10.675] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 0.500000
+[25Dec2026 11:11:13.061] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_giro_ultra_a
+[25Dec2026 11:11:13.712] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_giro_ultra_b
+[25Dec2026 11:11:14.291] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_giro_ultra_c
+[25Dec2026 11:11:14.847] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_giro_ultra_d
+[25Dec2026 11:11:15.397] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_giro_ultra_e
+[25Dec2026 11:11:16.309] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: hay dónde pararse en overworld
+[25Dec2026 11:11:16.311] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 0.500000
+[25Dec2026 11:11:27.534] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_sombras_sin_recorte
+[25Dec2026 11:11:27.977] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST TIEMPOS completo pedazos=145 mapa=186.3 cielo=54.1 mundo=46.5 efectos=130.4 
+[25Dec2026 11:11:37.345] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST TIEMPOS recortado pedazos=145 mapa=187.6 cielo=54.4 mundo=46.6 efectos=130.4 
+[25Dec2026 11:11:37.892] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_sombras_con_recorte
+[25Dec2026 11:11:38.787] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 11800
+[25Dec2026 11:11:42.930] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_tarde_ultra
+[25Dec2026 11:11:44.212] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_tarde_a
+[25Dec2026 11:11:44.697] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_tarde_b
+[25Dec2026 11:11:45.197] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_tarde_c
+[25Dec2026 11:11:45.706] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_tarde_d
+[25Dec2026 11:11:46.202] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_tarde_e
+[25Dec2026 11:11:46.715] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_tarde_f
+[25Dec2026 11:11:47.496] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Set the time to 2500
+[25Dec2026 11:11:47.881] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: hay dónde pararse en overworld
+[25Dec2026 11:11:47.882] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to 0.500000, -60.000000, 0.500000
+[25Dec2026 11:12:36.046] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_bosque_ultra
+[25Dec2026 11:12:41.799] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST FPS bosque ultra = 2.3
+[25Dec2026 11:12:43.233] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_bosque_a
+[25Dec2026 11:12:43.782] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_bosque_b
+[25Dec2026 11:12:44.334] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_bosque_c
+[25Dec2026 11:12:44.886] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_bosque_d
+[25Dec2026 11:12:49.263] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_SHADERS_AJUSTE nivel=1 fps=20 (van lentos)
+[25Dec2026 11:12:49.666] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se aligera al paso 1
+[25Dec2026 11:12:51.417] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_ligero_1
+[25Dec2026 11:12:58.072] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST TIEMPOS aligerado 1 mapa=195.7 cielo=29.9 mundo=50.9 efectos=115.7 
+[25Dec2026 11:13:01.401] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_SHADERS_AJUSTE nivel=2 fps=24 (van lentos)
+[25Dec2026 11:13:01.563] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[25Dec2026 11:13:01.563] [Render thread/WARN] [net.minecraft.client.renderer.EffectInstance/]: Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[25Dec2026 11:13:01.655] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se aligera al paso 2
+[25Dec2026 11:13:03.276] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_ligero_2
+[25Dec2026 11:13:09.811] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST TIEMPOS aligerado 2 mapa=79.8 cielo=25.7 mundo=47.0 efectos=74.9 
+[25Dec2026 11:13:13.217] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_SHADERS_AJUSTE nivel=3 fps=29 (van lentos)
+[25Dec2026 11:13:13.442] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: se aligera al paso 3
+[25Dec2026 11:13:15.214] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_ligero_3
+[25Dec2026 11:13:21.827] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST TIEMPOS aligerado 3 mapa=77.2 cielo=22.5 mundo=46.3 efectos=69.4 
+[25Dec2026 11:13:28.304] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_SHADERS_AJUSTE nivel=2 fps=200 (sobran)
+[25Dec2026 11:13:28.546] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: recupera un paso
+[25Dec2026 11:13:28.789] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: hay dónde pararse en the_end
+[25Dec2026 11:13:28.798] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev has made the advancement [The End?]
+[25Dec2026 11:13:28.799] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Teleported Dev to -14.500000, 72.000000, 62.500000
+[25Dec2026 11:13:29.630] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Dev has made the advancement [The End?]
+[25Dec2026 11:13:30.749] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 17 advancements
+[25Dec2026 11:13:31.349] [Server thread/INFO] [net.minecraft.world.level.dimension.end.EndDragonFight/]: Scanning for legacy world dragon fight...
+[25Dec2026 11:13:31.359] [Server thread/INFO] [net.minecraft.world.level.dimension.end.EndDragonFight/]: Found that the dragon has not yet been killed in this world.
+[25Dec2026 11:13:32.178] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 3256ms or 65 ticks behind
+[25Dec2026 11:13:54.764] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_end_a
+[25Dec2026 11:13:55.154] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_end_b
+[25Dec2026 11:13:55.552] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_end_c
+[25Dec2026 11:13:55.943] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_end_d
+[25Dec2026 11:13:56.344] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_end_e
+[25Dec2026 11:13:56.748] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_end_f
+[25Dec2026 11:13:57.229] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_end_g
+[25Dec2026 11:13:57.671] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_end_h
+[25Dec2026 11:13:58.094] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_end_i
+[25Dec2026 11:13:58.532] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST foto caminar_end_j
+[25Dec2026 11:13:59.380] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: llegaron al final sin fallos
+[25Dec2026 11:13:59.380] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST ok: sin avisos: null
+[25Dec2026 11:13:59.892] [Render thread/INFO] [com.axeliscore.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=53 fallos=0
+[25Dec2026 11:14:00.159] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[25Dec2026 11:14:00.174] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[25Dec2026 11:14:00.175] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev left the game
+[25Dec2026 11:14:00.180] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[25Dec2026 11:14:00.224] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[25Dec2026 11:14:00.225] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[25Dec2026 11:14:00.225] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[25Dec2026 11:14:00.748] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[25Dec2026 11:14:00.809] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[25Dec2026 11:14:00.820] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[25Dec2026 11:14:01.082] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[25Dec2026 11:14:01.082] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[25Dec2026 11:14:01.082] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[25Dec2026 11:14:01.082] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
