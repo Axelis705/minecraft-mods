@@ -84,6 +84,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             case Efecto.ONDA -> onda(s, ps, d);
             case Efecto.NOVA -> nova(s, ps, d);
             case Efecto.COLUMNA -> columna(s, ps, d);
+            case Efecto.ABISMO -> abismo(s, ps, d);
             default -> estallido(s, ps, d);
         }
     }
@@ -355,6 +356,49 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
     private static Vec3 bola(double r, double g, double f, float arruga, float edad) {
         double q = r * (1 + arruga * (Math.sin(g * 3 + edad * 0.31) * Math.cos(f * 4 - edad * 0.23) + 0.5 * Math.sin(g * 5 - edad * 0.41 + f * 3)));
         return new Vec3(Math.cos(g) * Math.cos(f) * q, Math.sin(f) * q, Math.sin(g) * Math.cos(f) * q);
+    }
+
+    /**
+     * El Vacío se abre: lienzos de luz que suben desde abajo de la isla y ondean, un resplandor grande detrás y aros que suben. {@code s.b}
+     * es el giro de la orilla: los lienzos se acomodan a lo largo de ella.
+     */
+    private static void abismo(Snap s, PoseStack ps, Draw d) {
+        float abre = suave(0, 26, s.edad) * (1 - suave(s.dura - 30, s.dura, s.edad)), late = 0.88F + 0.12F * (float) Math.sin(s.edad * 0.7);
+        if (abre <= 0.01F) {
+            return;
+        }
+        Vec3 lado = new Vec3(-Math.sin(s.b), 0, Math.cos(s.b)), fuera = new Vec3(Math.cos(s.b), 0, Math.sin(s.b));
+        Pincel g = new Pincel(d.luz(BRILLO), ps.last(), true);
+        g.color(s.v.fuerte, 0.55F * abre * late).frente(new Vec3(0, 4, 0), 74 * (0.5 + 0.5 * abre), 0, s.cam, 0, 0, 1, 1);
+        g.color(s.v.claro, 0.55F * abre).frente(new Vec3(0, -4, 0), 34 * abre, 0, s.cam, 0, 0, 1, 1);
+        Pincel p = new Pincel(d.luz(RAYO), ps.last(), true);
+        int n = 13;
+        for (int i = 0; i < n; i++) {
+            double f = (i - (n - 1) / 2.0) / (n / 2.0), junto = 1 - f * f * 0.75, vive = 0.6 + 0.4 * Math.sin(s.edad * (0.16 + 0.1 * azar(s.id, i)) + i * 1.9);
+            double alto = (22 + 26 * azar(s.id, i + 20)) * junto * abre, ancho = (1.6 + 3.4 * azar(s.id, i + 40)) * (0.6 + 0.4 * abre);
+            Vec3 pie = lado.scale(f * 20 + Math.sin(s.edad * 0.05 + i) * 0.8).add(fuera.scale((azar(s.id, i + 60) - 0.5) * 9)), antes = pie.add(0, -16, 0);
+            for (int k = 1; k <= 5; k++) {
+                double u = k / 5.0, onda = Math.sin(s.edad * 0.13 + i * 2.1 + u * 3.2) * 1.8 * u;
+                Vec3 a = pie.add(lado.scale(onda)).add(0, -16 + (alto + 16) * u, 0);
+                p.color(i % 3 == 1 ? s.v.claro : i % 3 == 2 ? s.v.hielo : s.v.fuerte, (float) (0.62 * abre * vive * junto * Math.pow(1 - u * 0.92, 0.8)));
+                p.tira(antes, a, ancho * (1.1 - u * 0.5 + 0.1), ancho * (1.1 - u * 0.5), s.cam, 0, 1);
+                antes = a;
+            }
+        }
+        for (int j = 0; j < 4; j++) {
+            float u = ((s.edad * 0.028F) + j * 0.25F) % 1;
+            double R = 5 + 15 * u, y = -10 + 40 * u;
+            float q = abre * (float) Math.sin(u * Math.PI) * 0.7F;
+            Vec3 antes = null;
+            for (int i = 0; i <= 36; i++) {
+                double w = i * Math.PI / 18 + s.edad * 0.05;
+                Vec3 a = new Vec3(Math.cos(w) * R, y + Math.sin(w * 2 + j) * 0.8, Math.sin(w) * R);
+                if (antes != null) {
+                    p.color(s.v.claro, q).tira(antes, a, 0.7, 0.7, s.cam, 0, 1);
+                }
+                antes = a;
+            }
+        }
     }
 
     private static void nova(Snap s, PoseStack ps, Draw d) {

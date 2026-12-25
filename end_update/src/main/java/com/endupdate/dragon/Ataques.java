@@ -16,7 +16,7 @@ import net.minecraft.world.phys.Vec3;
  * poco; los que tardan, mucho.
  */
 final class Ataques {
-    static final int HIELO = 0xFF9FD8FF, BRASA = 0xFFFF6E8E;
+    static final int HIELO = 0xFF38B6FF, BRASA = 0xFFFF2F5E;
 
     private Ataques() {
     }
@@ -24,35 +24,35 @@ final class Ataques {
     /** El color de sus marcas en el piso: morado, o el de su variante. */
     static int marca(com.axeliscore.combat.Jefe j) {
         Variante v = ((Guardian) j).variante();
-        return v == Variante.NORMAL ? 0xFFC79BFF : 0xFF000000 | v.claro;
+        return v == Variante.NORMAL ? 0xFFA63DFF : 0xFF000000 | v.fuerte;
     }
 
     /** Dos zarpazos seguidos, uno por lado: casi no avisa y quita poco. */
     static final Ataque ZARPAZO = new Ataque("zarpazo").clip("zarpazo").dura(28).golpe(9).distancia(0, 11).peso(5).espera(36).despues(14)
             .alEmpezar((j, t) -> {
                 for (int i = 0; i < 2; i++) {
-                    Aviso.cono(j.level(), j.position(), j.getYRot() + (i == 0 ? 24 : -24), 11F, 64, 10 + i * 9).color(marca(j)).dano(j, j.dano(5)).empuje(0.6, 0.2)
+                    Aviso.cono(j.level(), j.position(), j.getYRot() + (i == 0 ? 24 : -24), 11F, 64, 10 + i * 9).encendido().color(marca(j)).dano(j, j.dano(5)).empuje(0.6, 0.2)
                             .sonido("end_update:dragon.zarpa", 1.4F, 0.9F + i * 0.12F).particulas("crit").temblor(0.2F).lanzar();
                 }
             });
 
     static final Ataque MORDIDA = new Ataque("mordida").clip("mordida").dura(32).golpe(16).distancia(0, 14).peso(3).espera(80).despues(26)
-            .alEmpezar((j, t) -> Aviso.cono(j.level(), j.position(), j.getYRot(), 13.5F, 40, 17).color(BRASA).dano(j, j.dano(13)).empuje(1.0, 0.35)
+            .alEmpezar((j, t) -> Aviso.cono(j.level(), j.position(), j.getYRot(), 13.5F, 40, 17).encendido().color(BRASA).dano(j, j.dano(13)).empuje(1.0, 0.35)
                     .sonido("end_update:dragon.muerde", 2F, 0.8F).particulas("crit").temblor(0.6F).lanzar());
 
     static final Ataque COLETAZO = new Ataque("coletazo").clip("coletazo").dura(38).golpe(21).distancia(0, 14).peso(2).espera(130).despues(26)
             .alEmpezar((j, t) -> Aviso.anillo(j.level(), j.position().add(Combate.adelante(j.getYRot()).scale(-3)), 14F, 3.5F, 22).alto(1.0)
-                    .color(marca(j)).dano(j, j.dano(11)).empuje(1.6, 0.5).sonido("end_update:dragon.cola", 2.4F, 0.8F).particulas("cloud").temblor(0.7F).lanzar());
+                    .encendido().color(marca(j)).dano(j, j.dano(11)).empuje(1.6, 0.5).sonido("end_update:dragon.cola", 2.4F, 0.8F).particulas("cloud").temblor(0.7F).lanzar());
 
     static final Ataque ALETAZO = new Ataque("aletazo").clip("aletazo").dura(36).golpe(20).distancia(4, 22).peso(2).espera(180).despues(20)
-            .alEmpezar((j, t) -> Aviso.cono(j.level(), j.position(), j.getYRot(), 22F, 90, 20).color(HIELO).dano(j, j.dano(4)).empuje(2.6, 0.75)
+            .alEmpezar((j, t) -> Aviso.cono(j.level(), j.position(), j.getYRot(), 22F, 90, 20).encendido().color(HIELO).dano(j, j.dano(4)).empuje(2.6, 0.75)
                     .sonido("end_update:dragon.aleteo", 4F, 0.6F).particulas("cloud").temblor(0.4F).lanzar());
 
     /** Su fuego: barre de lado a lado y deja el piso ardiendo. Un pilar o una pared lo detienen. */
     static final Ataque LLAMARADA = new Ataque("llamarada").clip("aliento").dura(74).golpe(20).distancia(6, 26).peso(3).espera(220).despues(30)
             .alEmpezar((j, t) -> {
                 Combate.sonido(j.level(), j.position(), "end_update:dragon.grunido", 3F, 1.2F);
-                Aviso.cono(j.level(), j.position(), j.getYRot(), 22F, 74, 22).color(marca(j)).lanzar();
+                Aviso.cono(j.level(), j.position(), j.getYRot(), 22F, 74, 22).encendido().color(marca(j)).lanzar();
             })
             .mientras((j, t, k) -> ((Guardian) j).llamarada(k));
 
@@ -60,7 +60,7 @@ final class Ataques {
     static final Ataque LATIGAZO = new Ataque("latigazo").clip("latigazo").dura(40).golpe(22).distancia(5, 25).peso(3).espera(110).despues(24)
             .alEmpezar((j, t) -> {
                 for (int i = -1; i <= 1; i++) {
-                    Aviso.linea(j.level(), j.position(), j.getYRot() + i * 24, 25F, 2.8F, 23 + Math.abs(i) * 6).color(0xFFE0A050).dano(j, j.dano(12))
+                    Aviso.linea(j.level(), j.position(), j.getYRot() + i * 24, 25F, 2.8F, 23 + Math.abs(i) * 6).encendido().color(0xFFFFA22E).dano(j, j.dano(12))
                             .empuje(1.0, 0.6).sonido("end_update:cadena.latigo", 2.4F, 0.9F).particulas("crit").temblor(0.6F).lanzar();
                 }
             });
@@ -79,7 +79,7 @@ final class Ataques {
                         Vec3 p = Combate.alSuelo(j.level(), j.position().add(d.scale(5 + i * 2.7)).add(0, 2.5, 0));
                         int ticks = 14 + i * 4;
                         Efecto.espina(g, p, ticks, 2.6F + j.getRandom().nextFloat() * 1.6F);
-                        Aviso.circulo(j.level(), p, 1.45F, ticks).color(HIELO).dano(j, j.dano(14)).empuje(0.4, 0.75).sonido("", 0, 1).particulas("").lanzar();
+                        Aviso.circulo(j.level(), p, 1.45F, ticks).encendido().color(HIELO).dano(j, j.dano(14)).empuje(0.4, 0.75).sonido("", 0, 1).particulas("").lanzar();
                     }
                 }
             });
@@ -128,7 +128,7 @@ final class Ataques {
     /** Una columna con su marca y su daño. */
     static void columna(Guardian g, Vec3 p, int ticks, float radio, float dano, float alto) {
         Efecto.columna(g, p, ticks, alto);
-        Aviso.circulo(g.level(), p, radio, ticks).color(marca(g)).dano(g, g.dano(dano)).empuje(0.4, 0.7).sonido("", 0, 1).particulas("").lanzar();
+        Aviso.circulo(g.level(), p, radio, ticks).encendido().color(marca(g)).dano(g, g.dano(dano)).empuje(0.4, 0.7).sonido("", 0, 1).particulas("").lanzar();
     }
 
     /** Lo que dejan las agujas de una variante al clavarse. */
@@ -140,7 +140,7 @@ final class Ataques {
             for (int i = 0; i < 4; i++) {
                 Vec3 q = Combate.alSuelo(l, p.add(Math.cos(giro + i * Math.PI / 2) * 2.9, 2, Math.sin(giro + i * Math.PI / 2) * 2.9));
                 Efecto.espina(g, q, 13, 2.2F);
-                Aviso.circulo(l, q, 1.3F, 13).color(HIELO).dano(g, g.dano(6)).empuje(0.2, 0.4).sonido("", 0, 1).particulas("").lanzar();
+                Aviso.circulo(l, q, 1.3F, 13).encendido().color(HIELO).dano(g, g.dano(6)).empuje(0.2, 0.4).sonido("", 0, 1).particulas("").lanzar();
             }
         } else {
             // la chispa salta a quien esté cerca aunque no lo haya tocado
@@ -221,7 +221,7 @@ final class Ataques {
                 Vec3 q = Combate.alSuelo(l, p.position().add(Math.cos(a) * r, 2, Math.sin(a) * r));
                 int ticks = 28 + i * 4;
                 Efecto.aguja(g, q, ticks, 5F + g.getRandom().nextFloat() * 2.5F);
-                Aviso.circulo(l, q, 2.4F, ticks).color(marca(g)).dano(g, g.dano(8)).empuje(0.6, 0.3).sonido("", 0, 1).particulas("").lanzar();
+                Aviso.circulo(l, q, 2.4F, ticks).encendido().color(marca(g)).dano(g, g.dano(8)).empuje(0.6, 0.3).sonido("", 0, 1).particulas("").lanzar();
             }
         }
     }

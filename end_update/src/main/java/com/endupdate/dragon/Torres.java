@@ -16,8 +16,8 @@ import java.util.List;
  * base de piedra labrada y rota; cuatro costillas que suben por los lados, de piedra negra a hueso, y se cierran arriba como garras;
  * abrazaderas de bronce con luces, de las que cuelgan cadenas (la misma mano que hizo la campana); vetas de obsidiana que llora y una
  * lámpara entre las garras. El tubo de Minecraft queda adentro (la pelea lo usa), y los cristales se quitan. Alrededor de cada una hay
- * un andén: un anillo parejo de losas viejas por donde se corre con la cadena (en algunos mundos la torre cae junto a un hoyo o en una
- * ladera, y ahí no se podía dar la vuelta). Se arma por partes, unas capas por tick, para que no se trabe.
+ * un andén: un anillo parejo por donde se corre con la cadena (en algunos mundos la torre cae junto a un hoyo o en una ladera, y ahí no se
+ * podía dar la vuelta). Y en el centro, un patio con su dibujo ({@link Mosaico}). Se arma por partes, unas capas por tick, para que no se trabe.
  */
 public final class Torres {
     private record Trabajo(Ver.Torre t, int piso, int[] y) {
@@ -29,6 +29,9 @@ public final class Torres {
     private static int[] fila;
     private static List<Trabajo> todas = List.of();
     private static boolean rebaja;
+    /** La altura del patio del centro y las torres como las pide {@link Mosaico}. */
+    private static int patio;
+    private static double[][] lugares = {};
 
     private Torres() {
     }
@@ -47,6 +50,17 @@ public final class Torres {
             PENDIENTES.add(new Trabajo(t, piso, new int[] {piso - 3}));
         }
         todas = List.copyOf(PENDIENTES);
+        patio = patio(l);
+        lugares = todas.stream().map(w -> new double[] {w.t.x(), w.t.z(), w.t.radio()}).toArray(double[][]::new);
+    }
+
+    /** Donde se pisa junto al altar: la columna del centro mide cuatro bloques. */
+    private static int patio(ServerLevel l) {
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos(0, 100, 0);
+        while (m.getY() > 40 && !l.getBlockState(m).is(Blocks.BEDROCK)) {
+            m.move(Direction.DOWN);
+        }
+        return m.getY() > 40 ? m.getY() - 4 : piso(l, new Ver.Torre(0, 0, 2, 0, null)) - 1;
     }
 
     public static boolean listas() {
@@ -117,20 +131,53 @@ public final class Torres {
     /** Hasta dónde llega el trabajo del andén desde el centro. */
     private static final int LEJOS = 64;
 
-    private static boolean tierra(BlockState b) {
-        return b.is(Blocks.END_STONE) || b.is(Blocks.END_STONE_BRICKS) || b.is(Blocks.PURPUR_BLOCK);
+    private static final java.util.Map<Character, BlockState> LOSAS = new java.util.HashMap<>();
+    private static final java.util.Set<net.minecraft.world.level.block.Block> TIERRA = new java.util.HashSet<>();
+
+    /** La piedra de cada letra del mosaico. */
+    private static BlockState losa(char c) {
+        if (LOSAS.isEmpty()) {
+            LOSAS.put(Mosaico.LADRILLO, Blocks.END_STONE_BRICKS.defaultBlockState());
+            LOSAS.put(Mosaico.NEGRA, Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+            LOSAS.put(Mosaico.ROTA, Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+            LOSAS.put(Mosaico.PURPURA, Blocks.PURPUR_BLOCK.defaultBlockState());
+            LOSAS.put(Mosaico.PILAR, Blocks.SMOOTH_BASALT.defaultBlockState());
+            LOSAS.put(Mosaico.BRONCE, Ver.bloque("waxed_exposed_cut_copper"));
+            LOSAS.put(Mosaico.OXIDO, Ver.bloque("waxed_oxidized_cut_copper"));
+            LOSAS.put(Mosaico.LLORA, Blocks.CRYING_OBSIDIAN.defaultBlockState());
+            LOSAS.put(Mosaico.LUZ, Blocks.PEARLESCENT_FROGLIGHT.defaultBlockState());
+            LOSAS.put(Mosaico.AMATISTA, Blocks.AMETHYST_BLOCK.defaultBlockState());
+            LOSAS.put(Mosaico.HUESO, Blocks.CALCITE.defaultBlockState());
+        }
+        return LOSAS.get(c);
     }
 
-    /** Una columna del andén: pareja junto a la torre y, hacia afuera, se une poco a poco con la isla. */
+    private static boolean tierra(BlockState b) {
+        if (TIERRA.isEmpty()) {
+            losa(Mosaico.NEGRA);
+            LOSAS.values().forEach(x -> TIERRA.add(x.getBlock()));
+            TIERRA.add(Blocks.END_STONE);
+        }
+        return TIERRA.contains(b.getBlock());
+    }
+
+    private static double suave(double k) {
+        k = Math.max(0, Math.min(1, k));
+        return k * k * (3 - 2 * k);
+    }
+
+    /** Una columna del piso: pareja en el patio del centro y junto a las torres, y entre ellos se une poco a poco con la isla. */
     private static void anden(ServerLevel l, int x, int z) {
-        double suma = 0, pesos = 0, mas = 0, borde = 99;
+        double r = Math.hypot(x, z), k = suave((Mosaico.PATIO + 8.5 - r) / 7), suma = k * k * patio, pesos = k * k, mas = k, borde = 99;
+        if (r < 3.6) {
+            return;                 // el altar
+        }
         for (Trabajo w : todas) {
             double d = Math.hypot(x - w.t.x(), z - w.t.z()) - w.t.radio();
             if (d < 3.4) {
                 return;             // aquí va la base de la torre
             }
-            double k = Math.max(0, Math.min(1, (14 - d) / 6.0));
-            k = k * k * (3 - 2 * k);
+            k = suave((14 - d) / 6);
             suma += k * k * (w.piso - 1);
             pesos += k * k;
             mas = Math.max(mas, k);
@@ -163,7 +210,7 @@ public final class Torres {
                 }
             }
         } else if (hay != Integer.MIN_VALUE && y - hay < 2) {
-            return;
+            y = hay;                // ya había pelea: solo se tapan los hoyos
         }
         // si hay algo construido encima, no se toca
         for (int q = abajo; q <= y; q++) {
@@ -176,10 +223,10 @@ public final class Torres {
             m.setY(q);
             l.setBlock(m, Blocks.END_STONE.defaultBlockState(), 2 | 16);
         }
-        // las losas: seguidas junto a la torre y cada vez más sueltas
         m.setY(y);
-        if (borde < 9 && (n & 63) < 44 - borde * 4.5 && l.getBlockState(m).is(Blocks.END_STONE)) {
-            l.setBlock(m, (azar(x, 11, z) & 7) == 1 ? Blocks.PURPUR_BLOCK.defaultBlockState() : Blocks.END_STONE_BRICKS.defaultBlockState(), 2 | 16);
+        BlockState b = losa(Mosaico.losa(x, z, lugares));
+        if (b != null && l.getBlockState(m).is(Blocks.END_STONE)) {
+            l.setBlock(m, b, 2 | 16);
         }
     }
 

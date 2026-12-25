@@ -40,6 +40,9 @@ public final class AvisosPelea {
         if (g != null && mc.player != null) {
             camino(mc, g);
         }
+        if (g != null && g.cuenta() > 0 && mc.player != null) {
+            refugios(mc, g);
+        }
         if (g == null || g.cuenta() <= 0 || mc.player.tickCount % 3 != 0) {
             return;
         }
@@ -59,6 +62,29 @@ public final class AvisosPelea {
             seVe |= c.getType() == HitResult.Type.MISS || c.getLocation().distanceToSqr(a) < 0.04;
         }
         cubierto = !seVe;
+    }
+
+    /** Mientras carga la Supernova: luces que corren del centro a cada torre en pie, y detrás de ella un arco verde: ahí te salvas. */
+    private static void refugios(Minecraft mc, Guardian d) {
+        int t = mc.player.tickCount;
+        for (double[] s : d.enPie()) {
+            double r = Math.hypot(s[0], s[1]), ux = s[0] / r, uz = s[1] / r;
+            if (t % 2 == 0) {
+                double k = 8 + Math.random() * Math.max(1, r - s[2] - 12);
+                luz(mc, ux * k + (Math.random() - 0.5) * 1.6, uz * k + (Math.random() - 0.5) * 1.6, ux * 0.42, uz * 0.42, 0xFFB8E8, 0xFF3E9A, 0.34F, 20);
+            }
+            if (t % 3 == 0) {
+                double g = Math.atan2(uz, ux) + (Math.random() - 0.5) * 1.5, R = s[2] + 4 + Math.random() * 1.8;
+                luz(mc, s[0] + Math.cos(g) * R, s[1] + Math.sin(g) * R, 0, 0, 0xD6FFE4, 0x2EE08A, 0.40F, 26);
+            }
+        }
+    }
+
+    private static void luz(Minecraft mc, double x, double z, double vx, double vz, int c1, int c2, float tam, int vida) {
+        int y = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z));
+        if (Math.abs(y - mc.player.getY()) < 24) {
+            com.axeliscore.fx.client.Brillos.add(com.axeliscore.fx.client.Brillos.LUZ, x, y + 0.3, z, vx, 0.014, vz, c1, c2, tam, 0.05F, vida, 0F, 0.98F, 0.95F);
+        }
     }
 
     private static void render(G g, int w, int h) {
@@ -200,7 +226,7 @@ public final class AvisosPelea {
         if (tensa > 0) {
             float k = tensa / (float) Guardian.AVISO_TIRON, late = 0.5F + 0.5F * Mth.sin(t * 24);
             boolean bien = mc.player.isShiftKeyDown();
-            int col = bien ? VERDE : Ui.mix(ROJO, 0xFFFFFFFF, late * 0.5F), r = Math.round(26 + 34 * k);
+            int col = bien ? VERDE : Ui.mix(ROJO, 0xFFFFFFFF, late * 0.5F), r = Math.round(25 + 22 * k);
             for (int i = 0; i < 4; i++) {
                 // cuatro esquinas que se cierran sobre la mira
                 int sx = i % 2 == 0 ? -1 : 1, sy = i < 2 ? -1 : 1;
@@ -208,10 +234,10 @@ public final class AvisosPelea {
                 g.fill(cx + sx * r - 1, Math.min(cy + sy * r, cy + sy * (r - 9)), cx + sx * r + 1, Math.max(cy + sy * r, cy + sy * (r - 9)), col);
             }
             Component a = Axelis.negra(Component.translatable(bien ? "end_update.aviso.aguanta" : "end_update.aviso.agachate").getString());
-            Axelis.contorno(g, a, cx - Ui.font().width(a) / 2, cy - 50, col, 1);
+            Axelis.contorno(g, a, cx - Ui.font().width(a) / 2, cy + 38, col, 1);
         } else {
             String s = Component.translatable(c.torre() == null ? "end_update.aviso.busca_torre" : "end_update.aviso.sigue").getString();
-            Axelis.etiquetaContorno(g, s, cx - Axelis.anchoEtiqueta(s, 1) / 2, cy - 50, Axelis.ORO_CLARO, 1, 0.9F);
+            Axelis.etiquetaContorno(g, s, cx - Axelis.anchoEtiqueta(s, 1) / 2, cy + 39, Axelis.ORO_CLARO, 1, 0.9F);
         }
     }
 }

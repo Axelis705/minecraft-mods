@@ -25,7 +25,7 @@ import java.util.UUID;
  * dibujo está en {@code client/EfectoRenderer}. No se guarda con el mundo.
  */
 public class Efecto extends Entity {
-    public static final int AGUJA = 0, ESPINA = 1, RAYO = 2, NOVA = 3, ONDA = 4, FUEGO = 5, LLAMA = 6, ESTALLIDO = 7, COLUMNA = 8;
+    public static final int AGUJA = 0, ESPINA = 1, RAYO = 2, NOVA = 3, ONDA = 4, FUEGO = 5, LLAMA = 6, ESTALLIDO = 7, COLUMNA = 8, ABISMO = 9;
     private static final EntityDataAccessor<Integer> TIPO = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.INT);
     /** De qué variante es (los colores, y si la columna es de fuego, de hielo o un rayo). */
     private static final EntityDataAccessor<Integer> VARIANTE = SynchedEntityData.defineId(Efecto.class, EntityDataSerializers.INT);
@@ -144,6 +144,11 @@ public class Efecto extends Entity {
     /** La estrella que carga frente al pecho: crece hasta {@code radio}. */
     static Efecto nova(Guardian g, Vec3 p, int ticks, float radio) {
         return nuevo(g, NOVA, p, ticks, radio, 0, 0);
+    }
+
+    /** El Vacío que se abre por donde va a salir: una cortina de luz junto a la orilla. {@code giro}: hacia dónde queda, visto desde el centro. */
+    static Efecto abismo(Guardian g, Vec3 p, int ticks, float giro) {
+        return nuevo(g, ABISMO, p, ticks, 0, giro, 0);
     }
 
     static Efecto estallido(Guardian g, Vec3 p, float radio) {

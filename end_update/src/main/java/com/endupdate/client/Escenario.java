@@ -216,6 +216,14 @@ public final class Escenario {
             Vec3 c = centro();
             ver(c.add(-2.6, 1.6, 4.4), c.add(0, 2.1, 0));
         });
+        t.photo("0_patio", 1600, () -> {
+            Vec3 c = centro();
+            ver(c.add(14, 34, 34), c.add(0, -6, 2));
+        });
+        t.photo("0_patio_cerca", 700, () -> {
+            Vec3 c = centro();
+            ver(c.add(-10, 0.5, 17), c.add(3, -4, 2));
+        });
         t.photo("0_torres", 900, () -> {
             var s = Ver.torres(fin()).get(0);
             double k = 1 - 26 / Math.hypot(s.x(), s.z());
@@ -995,6 +1003,14 @@ public final class Escenario {
             Vec3 c = centro();
             ver(c.add(5.2, -0.6, 8.2), c.add(0, 1.0, 0));
         });
+        t.photo("u_patio", 1600, () -> {
+            Vec3 c = centro();
+            ver(c.add(14, 34, 34), c.add(0, -6, 2));
+        });
+        t.photo("u_patio_cerca", 700, () -> {
+            Vec3 c = centro();
+            ver(c.add(-10, 0.5, 17), c.add(3, -4, 2));
+        });
         t.add("lo llama el comando", 100, () -> {
             ojos();
             t.cmd("end_update dragon");
@@ -1013,6 +1029,7 @@ public final class Escenario {
         t.add("frente a él", 600, () -> sv(d -> frenteA(d, 12)));
         foto(t, "u_suelo", 900, 18, 15, 5, 5);
         foto(t, "u_cara", 200, 17, 3, 5, 7);
+        ataque(t, "coletazo", 800, 16, 18, 10, 3);
         ataque(t, "llamarada", 1700, 24, 20, 10, 3);
         ataque(t, "espinas", 1500, 24, 20, 13, 2);
         t.add("fin", 200, () -> {

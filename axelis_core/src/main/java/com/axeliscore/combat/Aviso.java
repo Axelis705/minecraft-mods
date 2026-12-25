@@ -41,6 +41,8 @@ public class Aviso extends Entity {
     private static final EntityDataAccessor<Integer> COLOR = SynchedEntityData.defineId(Aviso.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> DURA = SynchedEntityData.defineId(Aviso.class, EntityDataSerializers.INT);
 
+    private static final EntityDataAccessor<Boolean> ENCENDIDO = SynchedEntityData.defineId(Aviso.class, EntityDataSerializers.BOOLEAN);
+
     // ---- solo en el servidor (no se guarda: si se cierra el mundo, el aviso desaparece)
     private Entity dueno, sigue;
     private int fijarAntes;
@@ -117,6 +119,19 @@ public class Aviso extends Entity {
     }
 
     private boolean oculto;
+
+    /**
+     * La marca de los jefes grandes: el piso se quema por dentro, el borde es doble y con runas que giran, y del borde sale una cortina de
+     * luz (así se ve aunque el piso tenga escalones). El color conviene fuerte, no pastel. Sin esto, la marca sencilla de siempre.
+     */
+    public Aviso encendido() {
+        entityData.set(ENCENDIDO, true);
+        return this;
+    }
+
+    public boolean estaEncendido() {
+        return entityData.get(ENCENDIDO);
+    }
 
     public Aviso dano(Entity quien, float cantidad) {
         if (quien instanceof Jefe j && !j.marcaAtaque()) {
@@ -355,6 +370,7 @@ public class Aviso extends Entity {
     //$$     b.define(DIR, 0F);
     //$$     b.define(COLOR, ROJO);
     //$$     b.define(DURA, 20);
+    //$$     b.define(ENCENDIDO, false);
     //$$ }
     //#else
     @Override
@@ -365,6 +381,7 @@ public class Aviso extends Entity {
         this.entityData.define(DIR, 0F);
         this.entityData.define(COLOR, ROJO);
         this.entityData.define(DURA, 20);
+        this.entityData.define(ENCENDIDO, false);
     }
     //#endif
 

@@ -117,11 +117,6 @@ public class Campana extends Entity implements Animated {
         Pelea.avisar(l, n < PIDE ? Component.translatable("end_update.campana.toque", n, PIDE) : Component.translatable("end_update.campana.viene"));
         if (n >= PIDE) {
             llama = 56;
-            for (net.minecraft.server.level.ServerPlayer q : l.players()) {
-                if (q.distanceTo(this) < 60 && !q.isSpectator()) {
-                    com.endupdate.EndUpdate.logro(q, "campana");
-                }
-            }
         }
     }
 

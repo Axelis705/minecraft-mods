@@ -846,6 +846,8 @@ public class Guardian extends Jefe {
         presentado = true;
         ir(new Vec3(Math.cos(anguloEntrada) * 84, 6, Math.sin(anguloEntrada) * 84));
         vel = new Vec3(0, 0.9, 0);
+        Efecto.abismo(this, new Vec3(Math.cos(anguloEntrada) * 82, piso(0, 0).y - 6, Math.sin(anguloEntrada) * 82), T_SUBE + 44, (float) anguloEntrada);
+        Combate.sonido(level(), new Vec3(Math.cos(anguloEntrada) * 60, piso(0, 0).y, Math.sin(anguloEntrada) * 60), "end_update:nova.carga", 9F, 0.55F);
         float mira = Combate.giro(position(), Vec3.ZERO);
         setYRot(mira);
         yBodyRot = mira;
@@ -900,6 +902,12 @@ public class Guardian extends Jefe {
             Efecto.onda(this, new Vec3(0, piso + 0.2, 0), 1.1F, 44F, 0);
         }
         if (va >= T_ENTRA) {
+            for (Player q : l.players()) {
+                // (aquí y no al tocar la campana: el aviso taparía la barra justo cuando sale)
+                if (q instanceof ServerPlayer sp && !q.isSpectator() && q.distanceTo(this) < 160) {
+                    EndUpdate.logro(sp, "campana");
+                }
+            }
             empezar(VUELA);
         }
     }
@@ -958,7 +966,7 @@ public class Guardian extends Jefe {
                 if (position().distanceToSqr(picaA) < 49 || va > 90) {
                     etapa(1);
                     Vec3 o = new Vec3(picaA.x, picaA.y - 20, picaA.z);
-                    Aviso.linea(l, o, mira, (float) todo, 8.4F, 32).color(Ataques.BRASA).sonido("", 0, 1).particulas("").lanzar();
+                    Aviso.linea(l, o, mira, (float) todo, 8.4F, 32).encendido().color(Ataques.BRASA).sonido("", 0, 1).particulas("").lanzar();
                     playSonido("end_update:dragon.picada", 9F, 1F);
                 }
             }
@@ -1500,7 +1508,7 @@ public class Guardian extends Jefe {
             for (int i = -1; i <= 1; i++) {
                 Vec3 q = Combate.alSuelo(l, p.position().add(v).add(i * 3.6 * Math.signum(random.nextDouble() - 0.5), 2, i * 3.2));
                 Efecto.aguja(this, q, 24, 5.5F);
-                Aviso.circulo(l, q, 2.0F, 24).color(Ataques.marca(this)).dano(this, dano(7)).empuje(0.4, 0.3).sonido("", 0, 1).particulas("").lanzar();
+                Aviso.circulo(l, q, 2.0F, 24).encendido().color(Ataques.marca(this)).dano(this, dano(7)).empuje(0.4, 0.3).sonido("", 0, 1).particulas("").lanzar();
             }
         }
         int aguanta = aguanta();
