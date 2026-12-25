@@ -1,0 +1,1 @@
+21	minecraft:sounds/item/armor/equip_generic4.ogg	0.500	1.400	525.50	73.00	-130.50	false	LINEAR	522.81	73.45	-130.50	-90.0	16.0	player

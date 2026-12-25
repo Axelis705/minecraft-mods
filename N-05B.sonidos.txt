@@ -1,0 +1,5 @@
+37	minecraft:sounds/step/grass1.ogg	0.150	1.000	496.72	72.00	-124.50	false	LINEAR	492.79	73.59	-123.28	-108.8	16.0	player
+68	minecraft:sounds/step/grass4.ogg	0.150	1.000	498.43	72.00	-124.50	false	LINEAR	494.69	73.61	-123.27	-108.7	16.0	player
+98	minecraft:sounds/step/grass4.ogg	0.150	1.000	500.08	72.00	-124.50	false	LINEAR	496.45	73.59	-123.26	-109.6	16.0	player
+128	minecraft:sounds/step/grass5.ogg	0.150	1.000	501.73	72.00	-124.50	false	LINEAR	498.13	73.60	-123.27	-109.9	16.0	player
+159	minecraft:sounds/step/grass4.ogg	0.150	1.000	503.40	72.00	-124.50	false	LINEAR	499.81	73.60	-123.27	-109.5	16.0	player

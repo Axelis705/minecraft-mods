@@ -1,0 +1,6 @@
+N-05A 200 cuadros a 20 fps 25M
+N-05B 200 cuadros a 20 fps 20M
+N-06A 120 cuadros a 20 fps 8.3M
+N-06B 120 cuadros a 20 fps 14M
+N-12A 200 cuadros a 20 fps 12M
+N-12B 200 cuadros a 20 fps 15M
