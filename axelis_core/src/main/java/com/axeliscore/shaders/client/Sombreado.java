@@ -186,6 +186,7 @@ public final class Sombreado {
     private static void poner() {
         if (!puestos && !TERRENO_AJENO) {
             puestos = true;
+            copiarMezclas();
             for (String[] c : CAMBIOS) {
                 if (SUYOS.containsKey(c[1]) && NUESTROS.containsKey(c[0])) {
                     SUYOS.get(c[1]).getSecond().accept(NUESTROS.get(c[0]));
@@ -428,14 +429,55 @@ public final class Sombreado {
         VertexBuffer.unbind();
         s.clear();
         RenderSystem.enableCull();
-        // Minecraft recuerda con qué mezcla se dibujó lo último y solo la cambia si la que sigue es distinta. Estos pasos no mezclan, así que
-        // lo primero que se dibujara después volvía a prenderla: el suelo salía mezclado con el cielo y lo que da luz se veía transparente
-        // (en su transparencia va escrito cuánto brilla). Aquí se le deja la mezcla de siempre, pero apagada.
-        DE_SIEMPRE.apply();
+        mezclaDeSiempre();
         RenderSystem.disableBlend();
     }
 
-    private static final com.mojang.blaze3d.shaders.BlendMode DE_SIEMPRE = new com.mojang.blaze3d.shaders.BlendMode(770, 771, 32774);
+    /**
+     * Minecraft recuerda con qué mezcla se dibujó lo último y solo la cambia si la del shader que sigue es distinta. Nuestros pasos de
+     * pantalla no mezclan, así que lo primero que se dibujara después volvía a prenderla o la cambiaba: el suelo salía mezclado con el cielo
+     * (lo que da luz se veía transparente: en su transparencia va escrito cuánto brilla) y los resplandores salían como cuadros negros.
+     * Aquí se le deja la mezcla que traen los shaders de Minecraft en esta versión.
+     */
+    private static void mezclaDeSiempre() {
+        if (deSiempre == null) {
+            deSiempre = new com.mojang.blaze3d.shaders.BlendMode(770, 771, 32774);
+        }
+        deSiempre.apply();
+    }
+
+    private static com.mojang.blaze3d.shaders.BlendMode deSiempre;
+
+    /** Los nuestros se dibujan con la misma mezcla que el de Minecraft al que reemplazan (cambia de una versión a otra). */
+    private static void copiarMezclas() {
+        try {
+            Field campo = null;
+            for (Field f : ShaderInstance.class.getDeclaredFields()) {
+                if (f.getType() == com.mojang.blaze3d.shaders.BlendMode.class) {
+                    f.setAccessible(true);
+                    campo = f;
+                }
+            }
+            if (campo == null) {
+                return;
+            }
+            for (String[] c : CAMBIOS) {
+                if (SUYOS.containsKey(c[1]) && NUESTROS.containsKey(c[0])) {
+                    com.mojang.blaze3d.shaders.BlendMode m = (com.mojang.blaze3d.shaders.BlendMode) campo.get(SUYOS.get(c[1]).getFirst());
+                    campo.set(NUESTROS.get(c[0]), m);
+                    if (c[0].equals("ax_solido")) {
+                        deSiempre = m;
+                        if (sombra != null) {
+                            campo.set(sombra, m);
+                        }
+                        AxelisCore.LOGGER.info("Shaders del Core: Minecraft {} mezcla en sus shaders", m.isOpaque() ? "no declara" : "declara");
+                    }
+                }
+            }
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            AxelisCore.LOGGER.warn("Shaders del Core: no se pudo copiar la mezcla de Minecraft", ex);
+        }
+    }
 
     private static boolean conNubes = true;
     private static Field campoOpcion;
@@ -947,6 +989,7 @@ public final class Sombreado {
     private static void terminarPantalla() {
         RenderSystem.depthMask(true);
         RenderSystem.enableDepthTest();
+        mezclaDeSiempre();
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         Minecraft.getInstance().getMainRenderTarget().bindWrite(true);
@@ -1005,7 +1048,8 @@ public final class Sombreado {
             u(j, "Neblina").set(k * Tono.NEBLINA * (mc.level.dimensionType().hasSkyLight() ? 0.55F : 0.25F));
             u(j, "RayosFuerza").set(Tono.RAYOS * (volumen ? 0.38F : 0.55F));
             u(j, "OclusionFuerza").set(enFluido ? 0F : ultra ? 0.75F : 0.65F);
-            u(j, "CieloHondo").set(ultra ? 1.35F : 1F);
+            // (en el Nether y el End el cielo es la misma niebla del terreno: si se le cambia el tono, lo lejano se recorta como una silueta)
+            u(j, "CieloHondo").set(!mc.level.dimensionType().hasSkyLight() ? 0F : ultra ? 1.35F : 1F);
             u(j, "DeDia").set(k * deDia * (1 - mc.level.getRainLevel(1)));
             u(j, "BajoAgua").set(mc.gameRenderer.getMainCamera().getFluidInCamera() == net.minecraft.world.level.material.FogType.WATER ? 1F : 0F);
             u(j, "Lejos").set(Math.max(64F, mc.options.getEffectiveRenderDistance() * 16F));
