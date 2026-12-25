@@ -589,7 +589,9 @@ public final class Escenario {
                 MC.player.setXRot(4);
                 t.hud(false);
             });
+            t.add("con mano", 100, () -> t.hud(true));
             t.add("primera foto", 500, () -> t.shot("o_" + n + "_mano"));
+            t.add("sin mano", 100, () -> t.hud(false));
             t.photo("o_" + n + "_tercera", 500, () -> {
                 Vec3 p = MC.player.position();
                 ver(p.add(2.0, 1.7, 2.4), p.add(0, 1.05, 0));
@@ -640,7 +642,19 @@ public final class Escenario {
             });
         }
         // cargándolo con el clic, como un jugador
-        t.add("cargar", 600, () -> {
+        t.add("uno descansado", 300, () -> {
+            t.cmd("clear @a");
+            t.cmd("give @a end_update:colmillo");
+            MC.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+        });
+        t.waitFor("ya descansó", 16000, () -> MC.player.getMainHandItem().getItem() instanceof com.endupdate.objeto.ColmilloItem c && !enfriando(c));
+        t.add("golpe", 300, () -> {
+            t.hud(true);
+            MC.player.setXRot(6);
+            net.minecraft.client.KeyMapping.click(MC.options.keyAttack.getKey());
+        });
+        t.add("golpe foto", 90, () -> t.shot("o_tajo"));
+        t.add("cargar", 900, () -> {
             t.hud(true);
             MC.player.setXRot(6);
             MC.options.keyUse.setDown(true);
@@ -673,15 +687,26 @@ public final class Escenario {
             ver(p.add(0, 1.0, 0.4), p.add(0, 0.5, 3));
         });
         t.add("herrería", 100, () -> MC.getSingleplayerServer().execute(() -> {
-            var r = MC.getSingleplayerServer().getRecipeManager();
             int n = 0;
-            for (var x : r.getRecipes()) {
-                String id = x.toString() + x.getClass();
-                n += id.contains("end_update") ? 1 : 0;
+            for (var x : MC.getSingleplayerServer().getRecipeManager().getRecipes()) {
+                //#if MC >= 1.20.2
+                //$$ n += x.id().toString().contains("end_update") ? 1 : 0;
+                //#else
+                n += x.getId().getNamespace().equals("end_update") ? 1 : 0;
+                //#endif
             }
-            t.log("recetas " + r.getRecipes().size() + ", mías " + n);
+            t.log("mis recetas: " + n);
+            t.check(n >= 3, "están las recetas de la herrería");
         }));
         t.add("fin", 300, Escenario::ojos);
+    }
+
+    private static boolean enfriando(net.minecraft.world.item.Item it) {
+        //#if MC >= 26.1
+        //$$ return MC.player.getCooldowns().isOnCooldown(new ItemStack(it));
+        //#else
+        return MC.player.getCooldowns().isOnCooldown(it);
+        //#endif
     }
 
     private static float vidaZombis() {

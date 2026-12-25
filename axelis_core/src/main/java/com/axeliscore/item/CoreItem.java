@@ -67,16 +67,19 @@ public class CoreItem extends Item {
         return tex3d;
     }
 
-    //#if MC < 26.1
-    /**
-     * Minecraft llama esto dentro del constructor (antes de {@link #modelo3d}): por eso se pide siempre el dibujante de objetos 3D; solo
-     * se usa si el modelo del objeto es {@code axelis_core:item/modelo_3d} (y entonces dibuja lo que diga {@link #geo3d}).
-     */
+    /** Dibujo y manejo propios (el modelo 3D en 1.20.1 y 1.21.1, y {@link #empunar} en todas). */
     @Override
     public void initializeClient(Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> c) {
         c.accept(com.axeliscore.item.client.ObjetoModelo.extension());
     }
-    //#endif
+
+    /**
+     * (Cliente) Cómo se mueve en la mano, en primera persona: cambia {@code e} según lo que está pasando y devuelve true para usar ese
+     * movimiento en vez del de Minecraft. Lo normal (false) es el de siempre.
+     */
+    public boolean empunar(ItemStack st, Empunadura e) {
+        return false;
+    }
 
     /**
      * Cuadro de información al pasar el ratón (en cualquier pantalla). null = la ayuda normal de Minecraft con {@link #tooltip}.

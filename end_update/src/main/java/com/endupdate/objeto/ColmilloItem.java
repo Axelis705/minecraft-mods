@@ -71,6 +71,40 @@ public class ColmilloItem extends CoreItem {
     }
     //#endif
 
+    // ------------------------------------------------------------------ cómo se mueve en la mano
+
+    /** Un espadón pesa: se echa atrás, cruza la pantalla y vuelve por abajo. (momento, x, y, z, gx, gy, gz) */
+    private static final float[][] TAJO = {{0, 0, 0, 0, 0, 0, 0}, {0.16F, 0.05F, 0.11F, 0.04F, 20, 0, -20}, {0.42F, -0.26F, 0.16F, -0.16F, -34, 14, 42},
+            {0.64F, -0.56F, 0.08F, -0.18F, -50, 26, 74}, {0.82F, -0.54F, -0.30F, -0.05F, -50, 20, 72}, {1, 0, 0, 0, 0, 0, 0}};
+    /** Lo levanta por encima del hombro mientras junta la estrella (momento en ticks). */
+    private static final float[][] LEVANTA = {{0, 0, 0, 0, 0, 0, 0}, {5, -0.08F, 0.18F, 0, 16, 0, 12}, {14, -0.28F, 0.38F, -0.08F, 34, 0, 32}, {24, -0.33F, 0.43F, -0.07F, 42, 0, 38}};
+    /** Lo clava: con todo (estrella) o de un golpe corto (hilera); en segundos desde que se suelta. */
+    private static final float[][] CLAVA = {{0, 0, 0, 0, 0, 0, 0}, {0.10F, -0.30F, 0.08F, -0.30F, -52, 6, 20}, {0.18F, -0.30F, -0.10F, -0.28F, -86, 0, 8}, {0.44F, -0.30F, -0.12F, -0.27F, -84, 0, 8}, {0.85F, 0, 0, 0, 0, 0, 0}};
+    private static final float[][] PINCHA = {{0, 0, 0, 0, 0, 0, 0}, {0.08F, -0.16F, 0.0F, -0.24F, -54, 4, 14}, {0.22F, -0.16F, -0.03F, -0.23F, -52, 4, 13}, {0.48F, 0, 0, 0, 0, 0, 0}};
+
+    @Override
+    public boolean empunar(ItemStack st, com.axeliscore.item.Empunadura e) {
+        e.y += (float) Math.sin(e.tiempo * 1.7F) * 0.004F;
+        if (e.uso >= 0) {
+            float k = Math.min(1, e.uso / CARGA);
+            e.poses(LEVANTA, e.uso, 1).tiembla(k >= 1 ? 0.0045F : k * k * 0.003F);
+            return true;
+        }
+        boolean fuerte = e.cargo >= CARGA;
+        if (e.soltado < (fuerte ? 0.85F : 0.48F)) {
+            // sale de donde lo tenía levantado
+            e.poses(LEVANTA, e.cargo, Math.max(0, 1 - e.soltado / 0.09F)).poses(fuerte ? CLAVA : PINCHA, e.soltado, 1);
+            if (fuerte && e.soltado > 0.14F && e.soltado < 0.40F) {
+                e.tiembla(0.006F * (0.40F - e.soltado) / 0.26F);
+            }
+            return true;
+        }
+        if (e.golpe > 0) {
+            e.poses(TAJO, e.golpe, 1);
+        }
+        return true;
+    }
+
     // ------------------------------------------------------------------ usarlo
 
     @Override

@@ -122,13 +122,15 @@ public final class ObjetoModelo {
     /** (1.20.1 y 1.21.1) Nada que registrar: cada objeto pide su dibujante con {@link #extension()}. */
     public static void registrar() {
     }
+    //#endif
 
     private static net.minecraftforge.client.extensions.common.IClientItemExtensions ext;
 
-    /** (1.20.1 y 1.21.1) La extensión que hace que Minecraft le pida a este dibujante los objetos con modelo 3D. */
+    /** Lo que el Core le agrega a sus objetos en el cliente: su dibujante 3D (1.20.1 y 1.21.1) y cómo se mueven en la mano. */
     public static net.minecraftforge.client.extensions.common.IClientItemExtensions extension() {
         if (ext == null) {
             ext = new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+                //#if MC < 26.1
                 private Dibujante d;
 
                 @Override
@@ -139,11 +141,19 @@ public final class ObjetoModelo {
                     }
                     return d;
                 }
+                //#endif
+
+                @Override
+                public boolean applyForgeHandTransform(PoseStack ps, net.minecraft.client.player.LocalPlayer p, net.minecraft.world.entity.HumanoidArm brazo,
+                        net.minecraft.world.item.ItemStack st, float parte, float baja, float golpe) {
+                    return st.getItem() instanceof com.axeliscore.item.CoreItem ci && EnMano.mover(ci, ps, p, brazo, st, parte, baja, golpe);
+                }
             };
         }
         return ext;
     }
 
+    //#if MC < 26.1
     private static final class Dibujante extends net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer {
         Dibujante(net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher bed, net.minecraft.client.model.geom.EntityModelSet ms) {
             super(bed, ms);
