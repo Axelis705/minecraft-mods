@@ -2,15 +2,19 @@ package com.endupdate;
 
 import com.axeliscore.AxelisCore;
 import com.axeliscore.data.Config;
+import com.axeliscore.plat.Reg;
 import com.endupdate.dragon.Cadena;
 import com.endupdate.dragon.Guardian;
 import com.endupdate.dragon.Pelea;
 import com.mojang.logging.LogUtils;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+//#if MC >= 26.1
+//$$ import net.minecraftforge.eventbus.api.bus.BusGroup;
+//#else
 import net.minecraftforge.eventbus.api.IEventBus;
+//#endif
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
@@ -29,19 +33,31 @@ public class EndUpdate {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public static final DeferredRegister<EntityType<?>> ENTIDADES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, MODID);
-    public static final RegistryObject<EntityType<Guardian>> GUARDIAN = ENTIDADES.register("guardian", () -> EntityType.Builder
-            .<Guardian>of(Guardian::new, MobCategory.MONSTER).sized(5F, 5F).fireImmune().clientTrackingRange(16).updateInterval(1).build("guardian"));
-    public static final RegistryObject<EntityType<Cadena>> CADENA = ENTIDADES.register("cadena", () -> EntityType.Builder
-            .<Cadena>of(Cadena::new, MobCategory.MISC).sized(2.2F, 2.2F).fireImmune().noSave().clientTrackingRange(16).updateInterval(1).build("cadena"));
+    public static final RegistryObject<EntityType<Guardian>> GUARDIAN = ENTIDADES.register("guardian", () -> Reg.entity(MODID, "guardian", EntityType.Builder
+            .<Guardian>of(Guardian::new, MobCategory.MONSTER).sized(5F, 5F).fireImmune().clientTrackingRange(16).updateInterval(1)));
+    public static final RegistryObject<EntityType<Cadena>> CADENA = ENTIDADES.register("cadena", () -> Reg.entity(MODID, "cadena", EntityType.Builder
+            .<Cadena>of(Cadena::new, MobCategory.MISC).sized(2.2F, 2.2F).fireImmune().noSave().clientTrackingRange(16).updateInterval(1)));
 
     public EndUpdate(FMLJavaModLoadingContext context) {
         AxelisCore.use(MODID);
         AxelisCore.estiloAxelis(MODID);
+        //#if MC >= 26.1
+        //$$ BusGroup bus = context.getModBusGroup();
+        //$$ EntityAttributeCreationEvent.BUS.addListener(e -> e.put(GUARDIAN.get(), Guardian.atributos().build()));
+        //$$ net.minecraftforge.event.entity.EntityJoinLevelEvent.BUS.addListener(
+        //$$         (java.util.function.Predicate<net.minecraftforge.event.entity.EntityJoinLevelEvent>) e -> Pelea.alEntrar(e.getEntity(), e.getLevel()));
+        //$$ net.minecraftforge.event.RegisterCommandsEvent.BUS.addListener(Comandos::registrar);
+        //#else
         IEventBus bus = context.getModEventBus();
-        ENTIDADES.register(bus);
         bus.addListener((EntityAttributeCreationEvent e) -> e.put(GUARDIAN.get(), Guardian.atributos().build()));
-        MinecraftForge.EVENT_BUS.addListener(Pelea::alEntrar);
-        MinecraftForge.EVENT_BUS.addListener(Comandos::registrar);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.EntityJoinLevelEvent e) -> {
+            if (Pelea.alEntrar(e.getEntity(), e.getLevel())) {
+                e.setCanceled(true);
+            }
+        });
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(Comandos::registrar);
+        //#endif
+        ENTIDADES.register(bus);
         dragonNuevo();
         entrada();
     }

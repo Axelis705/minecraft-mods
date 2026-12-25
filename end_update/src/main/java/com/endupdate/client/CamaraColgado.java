@@ -9,8 +9,6 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.client.event.ViewportEvent;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.TickEvent;
 
 /**
  * Colgado de la cadena, la cámara pasa sola a tercera persona y se aleja: así se ve la cadena balanceándose y las torres. Al soltarse
@@ -25,15 +23,16 @@ public final class CamaraColgado {
     }
 
     static void init() {
-        MinecraftForge.EVENT_BUS.addListener(CamaraColgado::tick);
-        MinecraftForge.EVENT_BUS.addListener(CamaraColgado::camara);
+        VerCliente.cadaTick(CamaraColgado::tick);
+        //#if MC >= 26.1
+        //$$ ViewportEvent.ComputeCameraAngles.BUS.addListener(CamaraColgado::camara);
+        //#else
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CamaraColgado::camara);
+        //#endif
     }
 
-    private static void tick(TickEvent.ClientTickEvent e) {
+    private static void tick() {
         Minecraft mc = Minecraft.getInstance();
-        if (e.phase != TickEvent.Phase.END) {
-            return;
-        }
         boolean ahora = mc.player != null && mc.player.getVehicle() instanceof Cadena;
         if (ahora && !colgado) {
             antes = null;
@@ -55,9 +54,14 @@ public final class CamaraColgado {
         Minecraft mc = Minecraft.getInstance();
         var yo = mc.player;
         if (roto || yo == null || !(yo.getVehicle() instanceof Cadena) || mc.options.getCameraType() != CameraType.THIRD_PERSON_BACK || mc.getCameraEntity() != yo
-                || com.axeliscore.cine.client.CamaraCine.activa() || com.axeliscore.video.client.Grabadora.grabando()) {
+                || com.axeliscore.cine.client.CamaraCine.activa()) {
             return;
         }
+        //#if MC < 1.20.5
+        if (com.axeliscore.video.client.Grabadora.grabando()) {
+            return;
+        }
+        //#endif
         float pt = (float) e.getPartialTick();
         Vec3 ojo = yo.getEyePosition(pt);
         // atrás y un poco abajo: arriba va el dragón, y su panza taparía todo

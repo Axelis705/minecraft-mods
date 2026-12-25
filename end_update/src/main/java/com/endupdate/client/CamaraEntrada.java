@@ -1,6 +1,7 @@
 package com.endupdate.client;
 
 import com.axeliscore.cine.client.CamaraCine;
+import com.axeliscore.plat.Plat;
 import com.axeliscore.ui.Ui;
 import com.endupdate.dragon.Guardian;
 import net.minecraft.client.Minecraft;
@@ -8,8 +9,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.TickEvent;
 
 /**
  * La entrada del dragón: la cámara lo ve subir del Vacío desde la orilla de la isla, lo sigue al centro y se queda abajo de él mientras
@@ -24,12 +23,12 @@ public final class CamaraEntrada {
     }
 
     static void init() {
-        MinecraftForge.EVENT_BUS.addListener(CamaraEntrada::tick);
+        VerCliente.cadaTick(CamaraEntrada::tick);
     }
 
-    private static void tick(TickEvent.ClientTickEvent e) {
+    private static void tick() {
         Minecraft mc = Minecraft.getInstance();
-        if (e.phase != TickEvent.Phase.END || mc.level == null || mc.player == null) {
+        if (mc.level == null || mc.player == null) {
             return;
         }
         if (mia) {
@@ -78,7 +77,7 @@ public final class CamaraEntrada {
 
             @Override
             public Vec3 mira(float t) {
-                Vec3 q = g.getPosition(mc.getFrameTime()).add(0, 5.5, 0);
+                Vec3 q = g.getPosition(VerCliente.parcial(mc)).add(0, 5.5, 0);
                 // mientras sigue abajo, se mira la orilla por donde va a salir, no el piso
                 q = new Vec3(q.x, Math.max(q.y, y1 - 3), q.z);
                 float dt = Math.max(0, t - tarde[0]);
@@ -89,6 +88,6 @@ public final class CamaraEntrada {
             }
         }, DURA);
         mia = true;
-        mc.gui.setOverlayMessage(Component.translatable("end_update.dragon.saltar", mc.options.keyShift.getTranslatedKeyMessage()), false);
+        Plat.msg(mc.player, Component.translatable("end_update.dragon.saltar", mc.options.keyShift.getTranslatedKeyMessage()), true);
     }
 }

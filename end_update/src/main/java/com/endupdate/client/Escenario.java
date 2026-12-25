@@ -4,6 +4,7 @@ import com.axeliscore.combat.Ataque;
 import com.axeliscore.combat.Combate;
 import com.axeliscore.test.ClientTest;
 import com.endupdate.EndUpdate;
+import com.endupdate.Ver;
 import com.endupdate.dragon.Cadena;
 import com.endupdate.dragon.Guardian;
 import com.endupdate.dragon.Pelea;
@@ -13,7 +14,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.feature.SpikeFeature;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.function.Consumer;
@@ -124,27 +124,31 @@ public final class Escenario {
             MC.options.keyUp.setDown(false);
             return d != null && d.momento() == Guardian.TIRON;
         }
-        SpikeFeature.EndSpike m = null;
+        Ver.Torre m = null;
         double mejor = 1e9;
-        for (var s : SpikeFeature.getSpikesForLevel(fin())) {
-            double k = Math.hypot(s.getCenterX() - c.getX(), s.getCenterZ() - c.getZ());
+        for (var s : Ver.torres(fin())) {
+            double k = Math.hypot(s.x() - c.getX(), s.z() - c.getZ());
             if (k < mejor) {
                 mejor = k;
                 m = s;
             }
         }
-        MC.player.setYRot((float) Math.toDegrees(Math.atan2(-(m.getCenterX() - c.getX()), m.getCenterZ() - c.getZ())));
+        MC.player.setYRot((float) Math.toDegrees(Math.atan2(-(m.x() - c.getX()), m.z() - c.getZ())));
         MC.player.setXRot(5);
         MC.options.keyUp.setDown(true);
         return false;
     }
 
     private static void pelea(ClientTest.Script t) {
+        //#if MC >= 1.21 && MC < 26.1
+        //$$ t.add("recargar", 6000, () -> t.cmd("reload"));
+        //#endif
         t.add("al End", 6000, () -> {
             t.hud(false);
             MC.options.gamma().set(0.8);
             t.cmd("difficulty normal");
             t.cmd("gamerule doMobSpawning false");
+            t.cmd("gamerule spawn_mobs false");
             t.cmd("execute in minecraft:the_end run forceload add -80 -80 80 80");
             t.cmd("execute in minecraft:the_end run tp @a 0 90 20");
         });
@@ -353,10 +357,14 @@ public final class Escenario {
 
     /** El dragón con los shaders en ultra: que se vea, que brille lo que debe y que la cadena salga bien. */
     private static void ultra(ClientTest.Script t) {
+        //#if MC >= 1.21 && MC < 26.1
+        //$$ t.add("recargar", 6000, () -> t.cmd("reload"));
+        //#endif
         t.add("al End", 6000, () -> {
             t.hud(false);
             t.cmd("difficulty normal");
             t.cmd("gamerule doMobSpawning false");
+            t.cmd("gamerule spawn_mobs false");
             t.cmd("execute in minecraft:the_end run forceload add -80 -80 80 80");
             t.cmd("execute in minecraft:the_end run tp @a 0 90 20");
         });
@@ -401,7 +409,7 @@ public final class Escenario {
     private static void frenteA(Guardian d, double lejos) {
         Vec3 p = d.position().add(Combate.adelante(d.getYRot()).scale(lejos));
         p = Combate.alSuelo(fin(), p.add(0, 6, 0));
-        yo().teleportTo(fin(), p.x, p.y + 0.1, p.z, d.getYRot() + 180, 0);
+        Ver.llevar(yo(), fin(), p.x, p.y + 0.1, p.z, d.getYRot() + 180, 0);
     }
 
     private static boolean portal() {

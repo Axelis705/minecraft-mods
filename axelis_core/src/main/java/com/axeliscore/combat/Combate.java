@@ -182,6 +182,9 @@ public final class Combate {
             case "lava" -> ParticleTypes.LAVA;
             case "splash" -> ParticleTypes.SPLASH;
             case "heart" -> ParticleTypes.HEART;
+            //#if MC >= 26.1
+            //$$ case "dragon_breath" -> net.minecraft.core.particles.PowerParticleOption.create(ParticleTypes.DRAGON_BREATH, 1F);
+            //#endif
             case "" -> null;
             default -> porId(n);
         };

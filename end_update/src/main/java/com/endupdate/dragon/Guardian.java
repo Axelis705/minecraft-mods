@@ -13,6 +13,7 @@ import com.axeliscore.combat.Proporcional;
 import com.axeliscore.fx.Fx;
 import com.axeliscore.plat.Plat;
 import com.endupdate.EndUpdate;
+import com.endupdate.Ver;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -35,10 +36,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.DragonFireball;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.SpikeFeature;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -108,7 +107,7 @@ public class Guardian extends Jefe {
 
     /** Una torre que se está cayendo. */
     private static final class Derrumbe {
-        SpikeFeature.EndSpike torre;
+        Ver.Torre torre;
         int y, piso;
         Vec3 hacia;
     }
@@ -125,9 +124,16 @@ public class Guardian extends Jefe {
         alaD = new Parte(this, "ala", 5F, 1.8F, 0.7F);
         partes = new Parte[] {cabeza, cuello, pecho, cadera, cola1, cola2, alaI, alaD};
         // los pedazos llevan los números que siguen al del dragón, igual en el servidor y en el cliente
+        //#if MC >= 26.1
+        //$$ // (aquí Minecraft ya les dio números seguidos a todos)
+        //$$ setId(getId());
+        //#else
         setId(ENTITY_COUNTER.getAndAdd(partes.length + 1) + 1);
+        //#endif
         noPhysics = true;
+        //#if MC < 1.21.2
         noCulling = true;
+        //#endif
         setNoGravity(true);
         setPersistenceRequired();
         xpReward = 0;
@@ -267,14 +273,14 @@ public class Guardian extends Jefe {
         Vec3 dir = Combate.adelante(giro), boca = position().add(dir.scale(8.5)).add(0, 3.2, 0);
         for (int i = 0; i < 5; i++) {
             Vec3 v = dir.scale(0.5 + random.nextDouble() * 0.5).add((random.nextDouble() - 0.5) * 0.3, -0.10, (random.nextDouble() - 0.5) * 0.3);
-            l.sendParticles(net.minecraft.core.particles.ParticleTypes.DRAGON_BREATH, boca.x, boca.y, boca.z, 0, v.x, v.y, v.z, 1.0);
+            l.sendParticles(Ver.aliento(), boca.x, boca.y, boca.z, 0, v.x, v.y, v.z, 1.0);
         }
         if (k % 7 == 0) {
             double lejos = 11 + (k - 20) * 0.28;
             Vec3 p = Combate.alSuelo(l, position().add(dir.scale(lejos)).add(0, 2, 0));
             AreaEffectCloud c = new AreaEffectCloud(l, p.x, p.y, p.z);
             c.setOwner(this);
-            c.setParticle(net.minecraft.core.particles.ParticleTypes.DRAGON_BREATH);
+            Ver.nube(c);
             c.setRadius(2.6F);
             c.setDuration(110);
             c.setRadiusPerTick(-0.012F);
@@ -552,13 +558,13 @@ public class Guardian extends Jefe {
             x *= 9 / r;
             z *= 9 / r;
         }
-        List<SpikeFeature.EndSpike> torres = torres();
+        List<Ver.Torre> torres = torres();
         for (int i = 0; i < torres.size(); i++) {
-            SpikeFeature.EndSpike s = torres.get(i);
-            double dx = x - s.getCenterX(), dz = z - s.getCenterZ(), d = Math.hypot(dx, dz), deja = s.getRadius() + 4;
+            Ver.Torre s = torres.get(i);
+            double dx = x - s.x(), dz = z - s.z(), d = Math.hypot(dx, dz), deja = s.radio() + 4;
             if (!caidas.contains(i) && d < deja && d > 0.01) {
-                x = s.getCenterX() + dx / d * deja;
-                z = s.getCenterZ() + dz / d * deja;
+                x = s.x() + dx / d * deja;
+                z = s.z() + dz / d * deja;
             }
         }
         double h = alto(x, z);
@@ -572,8 +578,8 @@ public class Guardian extends Jefe {
         vel = Vec3.ZERO;
     }
 
-    private List<SpikeFeature.EndSpike> torres() {
-        return level() instanceof ServerLevel l ? SpikeFeature.getSpikesForLevel(l) : List.of();
+    private List<Ver.Torre> torres() {
+        return level() instanceof ServerLevel l ? Ver.torres(l) : List.of();
     }
 
     // ------------------------------------------------------------------ el cielo
@@ -624,7 +630,7 @@ public class Guardian extends Jefe {
             // sube pegado a la orilla, en vertical
             aire(new Vec3(c * 80, piso + 46, s * 80), 1.35, 0.10);
             if (va % 4 == 0) {
-                l.sendParticles(net.minecraft.core.particles.ParticleTypes.DRAGON_BREATH, getX(), getY() - 2, getZ(), 30, 3, 2, 3, 0.05);
+                l.sendParticles(Ver.aliento(), getX(), getY() - 2, getZ(), 30, 3, 2, 3, 0.05);
             }
             if (va == 20) {
                 playSonido("minecraft:entity.ender_dragon.growl", 8F, 0.7F);
@@ -654,7 +660,7 @@ public class Guardian extends Jefe {
             }
             for (int i = 0; i < 40; i++) {
                 double a = i * Math.PI / 20;
-                l.sendParticles(net.minecraft.core.particles.ParticleTypes.DRAGON_BREATH, getX(), piso + 1.5, getZ(), 0, Math.cos(a), 0.05, Math.sin(a), 0.9);
+                l.sendParticles(Ver.aliento(), getX(), piso + 1.5, getZ(), 0, Math.cos(a), 0.05, Math.sin(a), 0.9);
             }
         }
         if (va >= T_ENTRA) {
@@ -668,9 +674,7 @@ public class Guardian extends Jefe {
             return;
         }
         Vec3 boca = cabeza.position().add(0, 0.8, 0), d = p.getEyePosition().subtract(boca);
-        DragonFireball b = new DragonFireball(l, this, d.x, d.y, d.z);
-        b.setPos(boca.x, boca.y, boca.z);
-        l.addFreshEntity(b);
+        Ver.bola(l, this, boca, d);
         playSonido("minecraft:entity.ender_dragon.shoot", 6F, 0.9F);
     }
 
@@ -683,12 +687,12 @@ public class Guardian extends Jefe {
             return;
         }
         double a = Math.atan2(getZ(), getX());
-        List<SpikeFeature.EndSpike> t = torres();
+        List<Ver.Torre> t = torres();
         double mejor = a, lejos = -1;
         for (int i = 0; i < 24; i++) {
             double b = a + (i % 2 == 0 ? 1 : -1) * (i / 2) * 0.09, d = 99;
-            for (SpikeFeature.EndSpike s : t) {
-                d = Math.min(d, Math.hypot(Math.cos(b) * 42 - s.getCenterX(), Math.sin(b) * 42 - s.getCenterZ()) - s.getRadius());
+            for (Ver.Torre s : t) {
+                d = Math.min(d, Math.hypot(Math.cos(b) * 42 - s.x(), Math.sin(b) * 42 - s.z()) - s.radio());
             }
             if (d > lejos + 0.8) {
                 lejos = d;
@@ -798,11 +802,11 @@ public class Guardian extends Jefe {
         }
         // las torres que siguen en pie llaman la atención a la altura de la cadena
         if (va % 8 == 0) {
-            List<SpikeFeature.EndSpike> t = torres();
+            List<Ver.Torre> t = torres();
             for (int i = 0; i < t.size(); i++) {
-                SpikeFeature.EndSpike s = t.get(i);
-                if (!caidas.contains(i) && cadena.distanceToSqr(s.getCenterX(), cadena.getY(), s.getCenterZ()) < 34 * 34) {
-                    Combate.anillo(l, "end_rod", new Vec3(s.getCenterX() + 0.5, cadena.getY(), s.getCenterZ() + 0.5), s.getRadius() + 0.7, 12);
+                Ver.Torre s = t.get(i);
+                if (!caidas.contains(i) && cadena.distanceToSqr(s.x(), cadena.getY(), s.z()) < 34 * 34) {
+                    Combate.anillo(l, "end_rod", new Vec3(s.x() + 0.5, cadena.getY(), s.z() + 0.5), s.radio() + 0.7, 12);
                 }
             }
         }
@@ -843,7 +847,7 @@ public class Guardian extends Jefe {
     private void moverCadena(ServerLevel l) {
         Vec3 a = collar(1F);
         if (cadena == null || cadena.isRemoved()) {
-            cadena = EndUpdate.CADENA.get().create(l);
+            cadena = Plat.create(EndUpdate.CADENA.get(), l);
             if (cadena == null) {
                 return;
             }
@@ -910,15 +914,15 @@ public class Guardian extends Jefe {
     /** ¿La cadena está tocando una torre en pie? (su número, o -1) */
     private int torreTocada() {
         Vec3 a = collar(1F), p = cadena.position();
-        List<SpikeFeature.EndSpike> t = torres();
+        List<Ver.Torre> t = torres();
         for (int i = 0; i < t.size(); i++) {
-            SpikeFeature.EndSpike s = t.get(i);
+            Ver.Torre s = t.get(i);
             if (caidas.contains(i)) {
                 continue;
             }
             for (double k = 1; k >= 0.55; k -= 0.15) {
                 Vec3 q = a.lerp(p, k);
-                if (q.y < s.getHeight() + 1.5 && Math.hypot(q.x - s.getCenterX() - 0.5, q.z - s.getCenterZ() - 0.5) < s.getRadius() + 1.7) {
+                if (q.y < s.alto() + 1.5 && Math.hypot(q.x - s.x() - 0.5, q.z - s.z() - 0.5) < s.radio() + 1.7) {
                     return i;
                 }
             }
@@ -928,10 +932,10 @@ public class Guardian extends Jefe {
 
     /** ¡Se enredó! Los colgados se sueltan y empieza el tirón. */
     private void enredar(int i) {
-        SpikeFeature.EndSpike s = torres().get(i);
+        Ver.Torre s = torres().get(i);
         caidas.add(i);
-        Vec3 c = new Vec3(s.getCenterX() + 0.5, cadena.getY(), s.getCenterZ() + 0.5), d = cadena.position().subtract(c);
-        d = new Vec3(d.x, 0, d.z).normalize().scale(s.getRadius() + 0.8);
+        Vec3 c = new Vec3(s.x() + 0.5, cadena.getY(), s.z() + 0.5), d = cadena.position().subtract(c);
+        d = new Vec3(d.x, 0, d.z).normalize().scale(s.radio() + 0.8);
         gancho = c.add(d);
         for (Entity e : List.copyOf(cadena.getPassengers())) {
             if (e instanceof ServerPlayer p) {
@@ -941,15 +945,15 @@ public class Guardian extends Jefe {
         }
         cadena.ejectPassengers();
         cadena.setPos(gancho.x, gancho.y, gancho.z);
-        cadena.fijar(new BlockPos(s.getCenterX(), s.getRadius(), s.getCenterZ()));
+        cadena.fijar(new BlockPos(s.x(), s.radio(), s.z()));
         Vec3 r = position().subtract(gancho);
         radioTiron = Math.max(8, Math.hypot(r.x, r.z));
         anguloTiron = Math.atan2(r.z, r.x);
         giroTiron = vel.x * -Math.sin(anguloTiron) + vel.z * Math.cos(anguloTiron) >= 0 ? 1 : -1;
         Derrumbe q = new Derrumbe();
         q.torre = s;
-        q.y = s.getHeight() + 6;
-        q.piso = Mth.floor(piso(s.getCenterX() * 0.8, s.getCenterZ() * 0.8).y) + 2;
+        q.y = s.alto() + 6;
+        q.piso = Mth.floor(piso(s.x() * 0.8, s.z() * 0.8).y) + 2;
         derrumbes.add(q);
         Combate.sonido(level(), gancho, "minecraft:block.chain.break", 6F, 0.5F);
         Combate.sonido(level(), gancho, "minecraft:block.bell.use", 6F, 0.5F);
@@ -1039,21 +1043,21 @@ public class Guardian extends Jefe {
             if (d.hacia == null) {
                 continue;               // todavía está dando vueltas: la torre aguanta hasta que se estrella
             }
-            SpikeFeature.EndSpike s = d.torre;
-            if (d.y == s.getHeight() + 6) {
-                for (var c : l.getEntitiesOfClass(net.minecraft.world.entity.boss.enderdragon.EndCrystal.class, s.getTopBoundingBox())) {
+            Ver.Torre s = d.torre;
+            if (d.y == s.alto() + 6) {
+                for (var c : l.getEntitiesOfClass(net.minecraft.world.entity.boss.enderdragon.EndCrystal.class, s.arriba())) {
                     l.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION_EMITTER, c.getX(), c.getY(), c.getZ(), 1, 0, 0, 0, 0);
                     Combate.sonido(l, c.position(), "minecraft:entity.generic.explode", 5F, 0.8F);
                     c.discard();
                 }
-                Combate.sonido(l, new Vec3(s.getCenterX(), s.getHeight(), s.getCenterZ()), "minecraft:entity.warden.sonic_boom", 3F, 0.5F);
+                Combate.sonido(l, new Vec3(s.x(), s.alto(), s.z()), "minecraft:entity.warden.sonic_boom", 3F, 0.5F);
             }
             BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
             for (int capa = 0; capa < 1 && d.y > d.piso; capa++, d.y--) {
-                int r = s.getRadius() + 1, sueltos = 0;
+                int r = s.radio() + 1, sueltos = 0;
                 for (int x = -r; x <= r; x++) {
                     for (int z = -r; z <= r; z++) {
-                        m.set(s.getCenterX() + x, d.y, s.getCenterZ() + z);
+                        m.set(s.x() + x, d.y, s.z() + z);
                         var b = l.getBlockState(m);
                         if (b.isAir()) {
                             continue;
@@ -1068,8 +1072,8 @@ public class Guardian extends Jefe {
             }
             if (tickCount % 5 == 0) {
                 l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
-                        net.minecraft.world.level.block.Blocks.OBSIDIAN.defaultBlockState()), s.getCenterX(), d.y, s.getCenterZ(), 60, s.getRadius(), 1, s.getRadius(), 0.2);
-                Combate.sonido(l, new Vec3(s.getCenterX(), d.y, s.getCenterZ()), "minecraft:block.deepslate.break", 4F, 0.5F);
+                        net.minecraft.world.level.block.Blocks.OBSIDIAN.defaultBlockState()), s.x(), d.y, s.z(), 60, s.radio(), 1, s.radio(), 0.2);
+                Combate.sonido(l, new Vec3(s.x(), d.y, s.z()), "minecraft:block.deepslate.break", 4F, 0.5F);
             }
             if (d.y <= d.piso) {
                 derrumbes.remove(i);
@@ -1079,21 +1083,9 @@ public class Guardian extends Jefe {
 
     /** Un bloque que sale volando y se rompe al caer (no se queda en la arena). */
     private void pedazo(ServerLevel l, BlockPos p, net.minecraft.world.level.block.state.BlockState b, Vec3 hacia) {
-        var f = EntityType.FALLING_BLOCK.create(l);
-        if (f == null) {
-            return;
-        }
-        CompoundTag t = new CompoundTag();
-        t.put("BlockState", net.minecraft.nbt.NbtUtils.writeBlockState(b));
-        t.putInt("Time", 1);
-        t.putBoolean("DropItem", false);
-        t.putBoolean("CancelDrop", true);
-        f.load(t);
-        f.setPos(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
-        double lejos = Math.max(1, Math.hypot(hacia.x - f.getX(), hacia.z - f.getZ()));
+        double dx = hacia.x - p.getX() - 0.5, dz = hacia.z - p.getZ() - 0.5, lejos = Math.max(1, Math.hypot(dx, dz));
         double v = 0.15 + random.nextDouble() * 0.5;
-        f.setDeltaMovement((hacia.x - f.getX()) / lejos * v, 0.15 + random.nextDouble() * 0.25, (hacia.z - f.getZ()) / lejos * v);
-        l.addFreshEntity(f);
+        Ver.pedazo(l, p.immutable(), b, new Vec3(dx / lejos * v, 0.15 + random.nextDouble() * 0.25, dz / lejos * v));
     }
 
     // ------------------------------------------------------------------ dónde está cada pedazo de su cuerpo
@@ -1192,8 +1184,17 @@ public class Guardian extends Jefe {
     }
 
     @Override
+    //#if MC >= 1.21.2
+    //$$ public boolean isInvulnerableTo(ServerLevel l, DamageSource s) {
+    //$$     return super.isInvulnerableTo(l, s) || noLeHace(s);
+    //#else
     public boolean isInvulnerableTo(DamageSource s) {
-        return super.isInvulnerableTo(s) || s.getEntity() == this || s.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL)
+        return super.isInvulnerableTo(s) || noLeHace(s);
+    //#endif
+    }
+
+    private boolean noLeHace(DamageSource s) {
+        return s.getEntity() == this || s.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL)
                 || s.is(net.minecraft.tags.DamageTypeTags.IS_FALL) || s.is(net.minecraft.world.damagesource.DamageTypes.DRAGON_BREATH);
     }
 
@@ -1269,10 +1270,16 @@ public class Guardian extends Jefe {
     }
 
     @Override
+    //#if MC >= 26.1
+    //$$ protected void tickHeadTurn(float a) {
+    //$$     yBodyRot = getYRot();
+    //$$ }
+    //#else
     protected float tickHeadTurn(float a, float b) {
         yBodyRot = getYRot();
         return b;
     }
+    //#endif
 
     @Override
     protected void pushEntities() {
@@ -1289,7 +1296,11 @@ public class Guardian extends Jefe {
     }
 
     @Override
+    //#if MC >= 1.21
+    //$$ public boolean canUsePortal(boolean pasajeros) {
+    //#else
     public boolean canChangeDimensions() {
+    //#endif
         return false;
     }
 
@@ -1302,10 +1313,12 @@ public class Guardian extends Jefe {
     public void checkDespawn() {
     }
 
+    //#if MC < 1.21.2
     @Override
     public AABB getBoundingBoxForCulling() {
         return getBoundingBox().inflate(16);
     }
+    //#endif
 
     @Override
     public boolean shouldRenderAtSqrDistance(double d) {
@@ -1327,6 +1340,16 @@ public class Guardian extends Jefe {
         return null;
     }
 
+    //#if MC >= 1.20.5
+    //$$ @Override
+    //$$ protected void defineSynchedData(SynchedEntityData.Builder b) {
+    //$$     super.defineSynchedData(b);
+    //$$     b.define(MOMENTO, VUELA);
+    //$$     b.define(CADENA, -1);
+    //$$     b.define(AGACHADO, false);
+    //$$     b.define(ORILLA, 0F);
+    //$$ }
+    //#else
     @Override
     protected void defineSynchedData() {
         super.defineSynchedData();
@@ -1335,26 +1358,51 @@ public class Guardian extends Jefe {
         entityData.define(AGACHADO, false);
         entityData.define(ORILLA, 0F);
     }
+    //#endif
 
+    private int[] caidasGuardar() {
+        return caidas.stream().mapToInt(i -> i).toArray();
+    }
+
+    private void leer(boolean visto, boolean enSuelo, int[] torres) {
+        presentado = visto;
+        pasar(enSuelo ? SUELO : VUELA);
+        caidas.clear();
+        for (int i : torres) {
+            caidas.add(i);
+        }
+        angulo = Math.atan2(getZ(), getX());
+    }
+
+    //#if MC >= 1.21.6
+    //$$ @Override
+    //$$ protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput t) {
+    //$$     super.addAdditionalSaveData(t);
+    //$$     t.putBoolean("EuSuelo", !enElAire());
+    //$$     t.putBoolean("EuVisto", presentado);
+    //$$     t.putIntArray("EuTorres", caidasGuardar());
+    //$$ }
+    //$$
+    //$$ @Override
+    //$$ protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput t) {
+    //$$     super.readAdditionalSaveData(t);
+    //$$     leer(t.getBooleanOr("EuVisto", false), t.getBooleanOr("EuSuelo", false), t.getIntArray("EuTorres").orElse(new int[0]));
+    //$$ }
+    //#else
     @Override
     public void addAdditionalSaveData(CompoundTag t) {
         super.addAdditionalSaveData(t);
         t.putBoolean("EuSuelo", !enElAire());
         t.putBoolean("EuVisto", presentado);
-        t.putIntArray("EuTorres", caidas);
+        t.putIntArray("EuTorres", caidasGuardar());
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag t) {
         super.readAdditionalSaveData(t);
-        presentado = t.getBoolean("EuVisto");
-        pasar(t.getBoolean("EuSuelo") ? SUELO : VUELA);
-        caidas.clear();
-        for (int i : t.getIntArray("EuTorres")) {
-            caidas.add(i);
-        }
-        angulo = Math.atan2(getZ(), getX());
+        leer(t.getBoolean("EuVisto"), t.getBoolean("EuSuelo"), t.getIntArray("EuTorres"));
     }
+    //#endif
 
     // ------------------------------------------------------------------ animación (cliente)
 

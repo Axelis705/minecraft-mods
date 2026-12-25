@@ -41,7 +41,9 @@ public class Cadena extends Entity {
     public Cadena(EntityType<? extends Cadena> t, Level l) {
         super(t, l);
         this.noPhysics = true;
+        //#if MC < 1.21.2
         this.noCulling = true;
+        //#endif
         setNoGravity(true);
     }
 
@@ -66,20 +68,32 @@ public class Cadena extends Entity {
         entityData.set(FIJA, java.util.Optional.of(t));
     }
 
+    //#if MC >= 1.20.5
+    //$$ @Override
+    //$$ protected void defineSynchedData(SynchedEntityData.Builder b) {
+    //$$     b.define(DUENO, -1);
+    //$$     b.define(FIJA, java.util.Optional.empty());
+    //$$ }
+    //#else
     @Override
     protected void defineSynchedData() {
         entityData.define(DUENO, -1);
         entityData.define(FIJA, java.util.Optional.empty());
     }
+    //#endif
 
     @Override
     public void tick() {
         super.tick();
         if (level().isClientSide()) {
+            //#if MC >= 26.1
+            //$$ getInterpolation().interpolate();
+            //#else
             if (pasos > 0) {
                 setPos(getX() + (lx - getX()) / pasos, getY() + (ly - getY()) / pasos, getZ() + (lz - getZ()) / pasos);
                 pasos--;
             }
+            //#endif
             return;
         }
         Guardian g = dueno();
@@ -101,16 +115,27 @@ public class Cadena extends Entity {
     }
 
     // (cliente) llega a cada posición en 3 ticks, igual que el dragón: así los dos se mueven a la par y sin saltos
+    //#if MC >= 26.1
+    //$$ @Override
+    //$$ protected net.minecraft.world.entity.InterpolationHandler createInterpolationHandler() {
+    //$$     return net.minecraft.world.entity.SteppedInterpolationHandler.create(this);
+    //$$ }
+    //#else
     private int pasos;
     private double lx, ly, lz;
 
     @Override
+    //#if MC >= 1.20.2
+    //$$ public void lerpTo(double x, double y, double z, float yaw, float pitch, int n) {
+    //#else
     public void lerpTo(double x, double y, double z, float yaw, float pitch, int n, boolean tp) {
+    //#endif
         lx = x;
         ly = y;
         lz = z;
         pasos = 3;
     }
+    //#endif
 
     private boolean agarrar(Player p) {
         if (!canAddPassenger(p) || !p.startRiding(this)) {
@@ -124,7 +149,11 @@ public class Cadena extends Entity {
     }
 
     @Override
+    //#if MC >= 26.1
+    //$$ public InteractionResult interact(Player p, InteractionHand mano, Vec3 donde) {
+    //#else
     public InteractionResult interact(Player p, InteractionHand mano) {
+    //#endif
         Guardian g = dueno();
         if (g == null || fija() || p.isPassenger() || !g.sePuedeAgarrar()) {
             return InteractionResult.PASS;
@@ -186,13 +215,14 @@ public class Cadena extends Entity {
         return !isRemoved() && !fija();
     }
 
+    //#if MC >= 1.21.2
+    //$$ @Override
+    //$$ public boolean hurtServer(net.minecraft.server.level.ServerLevel l, net.minecraft.world.damagesource.DamageSource s, float n) {
+    //$$     return false;
+    //$$ }
+    //#else
     @Override
     public boolean hurt(net.minecraft.world.damagesource.DamageSource s, float n) {
-        return false;
-    }
-
-    @Override
-    public boolean canBeCollidedWith() {
         return false;
     }
 
@@ -200,12 +230,22 @@ public class Cadena extends Entity {
     public AABB getBoundingBoxForCulling() {
         return getBoundingBox().inflate(20);
     }
+    //#endif
 
     @Override
     public boolean shouldRenderAtSqrDistance(double d) {
         return d < 200 * 200;
     }
 
+    //#if MC >= 1.21.6
+    //$$ @Override
+    //$$ protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput t) {
+    //$$ }
+    //$$
+    //$$ @Override
+    //$$ protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput t) {
+    //$$ }
+    //#else
     @Override
     protected void readAdditionalSaveData(CompoundTag t) {
     }
@@ -213,9 +253,12 @@ public class Cadena extends Entity {
     @Override
     protected void addAdditionalSaveData(CompoundTag t) {
     }
+    //#endif
 
+    //#if MC < 1.20.5
     @Override
     public Packet<ClientGamePacketListener> getAddEntityPacket() {
         return new ClientboundAddEntityPacket(this);
     }
+    //#endif
 }

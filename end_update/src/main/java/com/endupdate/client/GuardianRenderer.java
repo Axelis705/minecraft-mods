@@ -10,7 +10,7 @@ import com.endupdate.EndUpdate;
 import com.endupdate.dragon.Cadena;
 import com.endupdate.dragon.Guardian;
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
@@ -52,37 +52,82 @@ public class GuardianRenderer extends JefeRenderer<Guardian> {
         }
     }
 
-    @Override
-    public void render(Guardian e, float yaw, float pt, PoseStack ps, MultiBufferSource buf, int light) {
-        // en el End casi no hay luz y él es negro: siempre se alcanza a ver, como si las torres lo alumbraran
-        light = net.minecraft.client.renderer.LightTexture.pack(Math.max(9, net.minecraft.client.renderer.LightTexture.block(light)),
-                net.minecraft.client.renderer.LightTexture.sky(light));
-        base = new Matrix4f(ps.last().pose());
-        super.render(e, yaw, pt, ps, buf, light);
+    /** En el End casi no hay luz y él es negro: siempre se alcanza a ver, como si las torres lo alumbraran. */
+    private static int alumbrar(int light) {
+        return LightTexture.pack(Math.max(9, LightTexture.block(light)), LightTexture.sky(light));
+    }
+
+    /** Los puntos de la cadena contados desde los pies del dragón, menos el primero (que sale del hueso del collar), o null. */
+    private static Colgante colgante(Guardian e, float pt) {
         Cadena c = e.cadena();
         if (c == null || c.isRemoved()) {
-            return;
+            return null;
         }
         Vec3 yo = new Vec3(Mth.lerp(pt, e.xo, e.getX()), Mth.lerp(pt, e.yo, e.getY()), Mth.lerp(pt, e.zo, e.getZ()));
         Vec3 punta = new Vec3(Mth.lerp(pt, c.xo, c.getX()), Mth.lerp(pt, c.yo, c.getY()), Mth.lerp(pt, c.zo, c.getZ())).subtract(yo).add(0, 1.0, 0);
-        Vec3 a = new Vec3(collar.x, collar.y, collar.z);
-        Draw d = new Draw(buf);
-        VB v = d.cutout(CADENA);
-        cadena(ps, v, camino(a, punta, c, yo, e.tickCount + pt), light, !c.fija());
-        d.flush();
+        return new Colgante(punta, c.torre(), yo, e.tickCount + pt);
     }
 
+    /** Lo que hace falta de la cadena para dibujarla en un cuadro. */
+    private record Colgante(Vec3 punta, BlockPos torre, Vec3 yo, float t) {
+    }
+
+    private void colgar(Colgante c, PoseStack ps, Draw d, int light) {
+        if (c != null) {
+            cadena(ps, d.cutout(CADENA), camino(new Vec3(collar.x, collar.y, collar.z), c.punta, c.torre, c.yo, c.t), light, c.torre == null);
+            d.flush();
+        }
+    }
+
+    //#if MC >= 26.1
+    //$$ private static final class Estado extends State {
+    //$$     Colgante cadena;
+    //$$ }
+    //$$
+    //$$ @Override
+    //$$ public State createRenderState() {
+    //$$     return new Estado();
+    //$$ }
+    //$$
+    //$$ @Override
+    //$$ protected boolean affectedByCulling(Guardian e) {
+    //$$     return false;
+    //$$ }
+    //$$
+    //$$ @Override
+    //$$ public void extractRenderState(Guardian e, State s, float pt) {
+    //$$     super.extractRenderState(e, s, pt);
+    //$$     s.snap.light = alumbrar(s.lightCoords);
+    //$$     ((Estado) s).cadena = colgante(e, pt);
+    //$$ }
+    //$$
+    //$$ @Override
+    //$$ public void submit(State s, PoseStack ps, net.minecraft.client.renderer.SubmitNodeCollector out,
+    //$$         net.minecraft.client.renderer.state.level.CameraRenderState cam) {
+    //$$     base = new Matrix4f(ps.last().pose());
+    //$$     super.submit(s, ps, out, cam);
+    //$$     colgar(((Estado) s).cadena, ps, new Draw(out), s.snap.light);
+    //$$ }
+    //#else
+    @Override
+    public void render(Guardian e, float yaw, float pt, PoseStack ps, net.minecraft.client.renderer.MultiBufferSource buf, int light) {
+        light = alumbrar(light);
+        base = new Matrix4f(ps.last().pose());
+        super.render(e, yaw, pt, ps, buf, light);
+        colgar(colgante(e, pt), ps, new Draw(buf), light);
+    }
+    //#endif
+
     /** Los puntos por donde pasa la cadena. */
-    private static List<Vec3> camino(Vec3 a, Vec3 b, Cadena c, Vec3 yo, float t) {
+    private static List<Vec3> camino(Vec3 a, Vec3 b, BlockPos p, Vec3 yo, float t) {
         List<Vec3> l = new ArrayList<>();
-        double lejos = a.distanceTo(b), floja = c.fija() ? 0 : Math.max(0, Math.min(3.0, (14 - lejos) * 0.35)) * Math.min(1, Math.hypot(b.x - a.x, b.z - a.z) / 5);
+        double lejos = a.distanceTo(b), floja = p != null ? 0 : Math.max(0, Math.min(3.0, (14 - lejos) * 0.35)) * Math.min(1, Math.hypot(b.x - a.x, b.z - a.z) / 5);
         Vec3 lado = new Vec3(-(b.z - a.z), 0, b.x - a.x).normalize();
         int n = 24;
         for (int i = 0; i <= n; i++) {
             double k = i / (double) n, m = 4 * k * (1 - k);
-            l.add(a.lerp(b, k).add(lado.scale(c.fija() ? 0 : Math.sin(t * 0.16 + k * 5) * 0.16 * m)).add(0, -floja * m, 0));
+            l.add(a.lerp(b, k).add(lado.scale(p != null ? 0 : Math.sin(t * 0.16 + k * 5) * 0.16 * m)).add(0, -floja * m, 0));
         }
-        BlockPos p = c.torre();
         if (p != null) {
             // dos vueltas y media alrededor de la torre
             Vec3 o = new Vec3(p.getX() + 0.5, 0, p.getZ() + 0.5).subtract(yo.x, 0, yo.z);

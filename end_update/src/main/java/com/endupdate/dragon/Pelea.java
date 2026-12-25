@@ -1,14 +1,13 @@
 package com.endupdate.dragon;
 
+import com.axeliscore.plat.Plat;
 import com.endupdate.EndUpdate;
-import net.minecraft.advancements.CriteriaTriggers;
+import com.endupdate.Ver;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.dimension.end.EndDragonFight;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 
 import java.util.List;
 
@@ -21,18 +20,18 @@ public final class Pelea {
     private Pelea() {
     }
 
-    /** Un dragón de Minecraft va a entrar al End: entra el nuevo en su lugar. */
-    public static void alEntrar(EntityJoinLevelEvent e) {
-        if (!(e.getEntity() instanceof EnderDragon) || !(e.getLevel() instanceof ServerLevel l) || l.dimension() != Level.END || l.getDragonFight() == null
+    /** Un dragón de Minecraft va a entrar al End: entra el nuevo en su lugar (true: el de Minecraft ya no entra). */
+    public static boolean alEntrar(Entity quien, Level donde) {
+        if (!(quien instanceof EnderDragon) || !(donde instanceof ServerLevel l) || l.dimension() != Level.END || l.getDragonFight() == null
                 || !EndUpdate.dragonNuevo()) {
-            return;
+            return false;
         }
-        e.setCanceled(true);
         l.getServer().execute(() -> {
             if (vivo(l) == null) {
                 aparecer(l);
             }
         });
+        return true;
     }
 
     public static Guardian vivo(ServerLevel l) {
@@ -41,11 +40,11 @@ public final class Pelea {
     }
 
     public static Guardian aparecer(ServerLevel l) {
-        Guardian g = EndUpdate.GUARDIAN.get().create(l);
+        Guardian g = Plat.create(EndUpdate.GUARDIAN.get(), l);
         if (g == null) {
             return null;
         }
-        double a = l.random.nextDouble() * Math.PI * 2;
+        double a = l.getRandom().nextDouble() * Math.PI * 2;
         g.moveTo(Math.cos(a) * 70, 112, Math.sin(a) * 70, 0, 0);
         g.nacer();
         l.addFreshEntity(g);
@@ -54,20 +53,18 @@ public final class Pelea {
     }
 
     /** El dragón de Minecraft que se le enseña a la pelea: nunca entra al mundo. */
-    private static EnderDragon doble(ServerLevel l, EndDragonFight f) {
-        if (f == null || f.getDragonUUID() == null) {
-            return null;
-        }
-        EnderDragon d = EntityType.ENDER_DRAGON.create(l);
+    private static EnderDragon doble(ServerLevel l) {
+        java.util.UUID u = Ver.dragonDe(l);
+        EnderDragon d = u == null ? null : Ver.dragonSuelto(l);
         if (d != null) {
-            d.setUUID(f.getDragonUUID());
+            d.setUUID(u);
         }
         return d;
     }
 
     /** "Sigue vivo" (si no, a los 60 segundos Minecraft crea otro). */
     static void sigue(Guardian g, ServerLevel l) {
-        EnderDragon d = doble(l, l.getDragonFight());
+        EnderDragon d = doble(l);
         if (d != null) {
             d.setHealth(Math.max(1F, d.getMaxHealth() * g.getHealth() / g.getMaxHealth()));
             l.getDragonFight().updateDragon(d);
@@ -76,19 +73,18 @@ public final class Pelea {
 
     /** Murió: el portal, el huevo, la pasarela y el logro. */
     static void murio(Guardian g, ServerLevel l) {
-        EndDragonFight f = l.getDragonFight();
-        EnderDragon d = doble(l, f);
+        EnderDragon d = doble(l);
         if (d == null) {
             return;
         }
-        boolean primera = !f.hasPreviouslyKilledDragon();
+        boolean primera = !l.getDragonFight().hasPreviouslyKilledDragon();
         for (ServerPlayer p : l.players()) {
             if (p.distanceToSqr(0, p.getY(), 0) < 200 * 200) {
-                CriteriaTriggers.PLAYER_KILLED_ENTITY.trigger(p, d, l.damageSources().playerAttack(p));
+                Ver.logro(p, d);
             }
         }
         net.minecraft.world.entity.ExperienceOrb.award(l, g.position().add(0, 2, 0), primera ? 12000 : 500);
-        f.setDragonKilled(d);
+        l.getDragonFight().setDragonKilled(d);
         EndUpdate.LOGGER.info("END_UPDATE el dragón murió (primera vez: {})", primera);
     }
 }

@@ -23,10 +23,17 @@ public class Parte extends PartEntity<Guardian> {
         refreshDimensions();
     }
 
+    //#if MC >= 1.21.2
+    //$$ @Override
+    //$$ public boolean hurtServer(net.minecraft.server.level.ServerLevel l, DamageSource s, float n) {
+    //$$     return !isInvulnerableToBase(s) && getParent().hurtServer(l, s, n * cuenta);
+    //$$ }
+    //#else
     @Override
     public boolean hurt(DamageSource s, float n) {
         return !isInvulnerableTo(s) && getParent().hurt(s, n * cuenta);
     }
+    //#endif
 
     @Override
     public boolean isPickable() {
@@ -48,10 +55,25 @@ public class Parte extends PartEntity<Guardian> {
         return false;
     }
 
+    //#if MC >= 1.20.5
+    //$$ @Override
+    //$$ protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData.Builder b) {
+    //$$ }
+    //#else
     @Override
     protected void defineSynchedData() {
     }
+    //#endif
 
+    //#if MC >= 1.21.6
+    //$$ @Override
+    //$$ protected void readAdditionalSaveData(net.minecraft.world.level.storage.ValueInput t) {
+    //$$ }
+    //$$
+    //$$ @Override
+    //$$ protected void addAdditionalSaveData(net.minecraft.world.level.storage.ValueOutput t) {
+    //$$ }
+    //#else
     @Override
     protected void readAdditionalSaveData(CompoundTag t) {
     }
@@ -59,4 +81,5 @@ public class Parte extends PartEntity<Guardian> {
     @Override
     protected void addAdditionalSaveData(CompoundTag t) {
     }
+    //#endif
 }
