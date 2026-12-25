@@ -140,6 +140,7 @@ final class MedidorScenario {
             medir(t, "shaders Ultra y letras, caminando");
             t.add("parar", 1000, () -> mc.options.keyUp.setDown(false));
         }
+        t.add("vigía", 12000, () -> com.axeliscore.rendimiento.client.Vigia.medir("prueba"));
         t.add("terreno nuevo", 3000, () -> t.cmd("execute as @p at @s run tp @s ~6000 140 ~6000 0 25"));
         medir(t, "shaders Ultra, terreno nuevo cargando");
         t.add("grande", 2500, () -> {

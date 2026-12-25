@@ -638,7 +638,8 @@ public final class Sombreado {
                 if (conCriaturas == null) {
                     conCriaturas = nuevoMapa(lado);
                 }
-                pasar(fijo, conCriaturas, 16384 | 256);
+                // (los colores del mapa solo los lee ultra: dicen qué tan lejos está lo que tapa)
+                pasar(fijo, conCriaturas, calidad == ShadersCore.ULTRA ? 16384 | 256 : 256);
                 prepararSombra(conCriaturas);
                 sombrasDe(listo, parcial, criaturas, List.of());
                 acabarSombra();
