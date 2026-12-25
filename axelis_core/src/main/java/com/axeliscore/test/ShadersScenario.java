@@ -156,6 +156,16 @@ final class ShadersScenario {
         });
     }
 
+    private static int pedazos() {
+        //#if MC >= 26.3
+        //$$ return com.axeliscore.shaders.client.Mundo26.pedazos;
+        //#elif MC < 1.21.2
+        return Sombreado.pedazos;
+        //#else
+        //$$ return 0;
+        //#endif
+    }
+
     /** Caminar y girar en un mundo de verdad (el CI lo crea normal, no plano), en el día y en el End. */
     static void caminar(ClientTest.Script t) {
         if (!ShadersCore.hay()) {
@@ -203,6 +213,17 @@ final class ShadersScenario {
                 t.add("volver", 1500, () -> ir(t, "overworld", l[0], -6));
             }
         }
+        t.photo("sombras_sin_recorte", 9000, () -> {
+            Minecraft.getInstance().options.renderDistance().set(16);
+            com.axeliscore.shaders.client.Enterrado.apagado = true;
+            ShadersCore.medir = true;
+        });
+        t.add("tiempos", 9000, () -> {
+            t.log("TIEMPOS completo pedazos=" + pedazos() + " " + ShadersCore.tiempos());
+            com.axeliscore.shaders.client.Enterrado.apagado = false;
+        });
+        t.photo("sombras_con_recorte", 50, () -> t.log("TIEMPOS recortado pedazos=" + pedazos() + " " + ShadersCore.tiempos()));
+        t.add("sin medir", 50, () -> ShadersCore.medir = false);
         t.photo("tarde_ultra", 4000, () -> t.cmd("time set 11800"));
         rafaga(t, "tarde", 6, true, 0);
         t.add("bosque", 200, () -> {

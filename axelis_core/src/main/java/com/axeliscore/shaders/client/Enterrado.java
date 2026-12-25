@@ -11,7 +11,9 @@ import java.util.Map;
  * hay cerca (cuevas y roca), y dibujarlo en cada cuadro era lo que más pesaba. Se recuerda la altura más baja de cada columna de 16x16
  * unos segundos.
  */
-final class Enterrado {
+public final class Enterrado {
+    /** (Pruebas) Para comparar cuánto se ahorra. */
+    public static boolean apagado;
     private static final Map<Long, long[]> ALTURAS = new HashMap<>();
     private static ClientLevel de;
 
@@ -20,7 +22,7 @@ final class Enterrado {
 
     /** ¿Ese pedazo (en coordenadas de 16) queda completo por debajo del piso, también el de sus vecinos (por si hay un barranco)? */
     static boolean esta(ClientLevel w, int sx, int sy, int sz) {
-        if (!w.dimensionType().hasSkyLight()) {
+        if (apagado || !w.dimensionType().hasSkyLight()) {
             return false;
         }
         if (w != de || ALTURAS.size() > 4000) {
