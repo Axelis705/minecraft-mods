@@ -97,9 +97,9 @@ final class NuevasLetras {
                 });
             }
             Grabadora.Camara cam = k == 0
-                    ? rel(p(-2.4, -0.5, 1.75), p(-2.0, -0.45, 1.72), p(9, 0, 2.4), p(9, 0, 2.5), 8F)
-                    : rel(p(-4.2, 0.1, 1.0), p(-3.6, 0.1, 1.05), p(9, 0, 2.8), p(9, 0, 3.0), 8F);
-            return libre(n, 8, cam, true)
+                    ? rel(p(-2.9, -0.6, 2.45), p(-2.5, -0.55, 2.4), p(9, 0.3, 2.1), p(9, 0.3, 2.2), 8F)
+                    : rel(p(-4.6, 0.1, 1.3), p(-4.0, 0.1, 1.35), p(9, 0, 2.6), p(9, 0, 2.8), 8F);
+            return libre(n, 8, cam, true).fov(46F)
                     .en((float) S, () -> {
                         AutoTest.myScreen(PhoneUse.MUSIC);
                         sonido(CLIC, al(AQUI, 0.3, 0, 1.2), 0.6F, 1.1F);
@@ -117,12 +117,15 @@ final class NuevasLetras {
             limpio(23800);
             ir(agua, 2);
             aqui(agua);
+            if (k == 1) {
+                esconder(agua);
+            }
         }, (k, n) -> {
             String lrc = dos(0, new String[]{"Déjate"}, new String[]{"llevar"});
             if (k == 0) {
                 return primera(n, 7).en(0F, () -> respira(AQUI[2], 2)).en((float) S, () -> letras(LetrasMundo.TERRENO, 0.3, lrc));
             }
-            return libre(n, 7, rel(p(-1.0, 2.6, 0.9), p(-0.5, 2.2, 1.0), p(11, -0.5, 0.6), p(11, -0.5, 0.8), 7F), false)
+            return libre(n, 7, rel(p(-1.0, 2.6, 1.4), p(-0.5, 2.2, 1.45), p(11, -0.5, 0.6), p(11, -0.5, 0.8), 7F), false).fov(46F)
                     .en((float) S, () -> letras(LetrasMundo.TERRENO, 0, lrc));
         });
     }
@@ -182,12 +185,15 @@ final class NuevasLetras {
             limpio(18000);
             ir(lava, 4);
             aqui(lava);
+            if (k == 1) {
+                esconder(lava);
+            }
         }, (k, n) -> {
             String lrc = dos(0, new String[]{"Siente"}, new String[]{"el", "calor"});
             if (k == 0) {
                 return primera(n, 7).en(0F, () -> respira(AQUI[2], 4)).en((float) S, () -> letras(LetrasMundo.TERRENO, 0.3, lrc));
             }
-            return libre(n, 7, rel(p(0.5, -3.0, 1.4), p(1.0, -2.6, 1.3), p(12, 0.5, 0.2), p(12, 0.5, 0.4), 7F), false)
+            return libre(n, 7, rel(p(0.5, -3.0, 1.6), p(1.0, -2.6, 1.5), p(12, 0.5, 0.2), p(12, 0.5, 0.4), 7F), false).fov(46F)
                     .en((float) S, () -> letras(LetrasMundo.TERRENO, 0, lrc));
         });
     }
@@ -201,15 +207,18 @@ final class NuevasLetras {
             ir(claro, 2);
             t.add("podar", 1500, () -> mc().getSingleplayerServer().execute(() -> poda(14)));
             aqui(claro);
+            if (k == 0) {
+                esconder(claro);
+            }
         }, (k, n) -> {
             String lrc = dos(0, new String[]{"Un", "paso"}, new String[]{"más"});
             if (k == 0) {
                 // A: cámara a ras del pasto, avanzando despacio
-                return libre(n, 7, rel(p(-1.2, 0, 0.35), p(-0.4, 0, 0.38), p(8, 0, 0.7), p(8, 0, 0.8), 7F), false)
+                return libre(n, 7, rel(p(-1.2, 0, 0.35), p(-0.4, 0, 0.38), p(8, 0, 0.7), p(8, 0, 0.8), 7F), false).fov(46F)
                         .en((float) S, () -> letras(LetrasMundo.TERRENO, 0, lrc));
             }
             // B: a la altura de los pies de P1, que da un paso al frente
-            return libre(n, 7, rel(p(-1.8, -0.6, 0.45), p(-1.4, -0.5, 0.5), p(7, 0, 0.9), p(7, 0, 1.0), 7F), true)
+            return libre(n, 7, rel(p(-2.4, -0.9, 1.9), p(-2.0, -0.8, 1.85), p(5, 0.2, 0.2), p(5, 0.2, 0.3), 7F), true).fov(46F)
                     .en((float) S, () -> letras(LetrasMundo.TERRENO, 0.2, lrc))
                     .en((float) S + 1.1F, () -> Protagonista.get().caminar(al(AQUI, 1.6, 0, 0)));
         });
@@ -220,7 +229,7 @@ final class NuevasLetras {
     static void n05() {
         double[] paseo = Escenas.Donde.PASEO;
         ab("N-05", "AB", k -> {
-            limpio(18000);
+            limpio(13800);
             ir(paseo, 0);
             t.add("podar", 1500, () -> mc().getSingleplayerServer().execute(() -> poda(12)));
             aqui(paseo);
@@ -231,12 +240,13 @@ final class NuevasLetras {
             });
         }, (k, n) -> {
             String lrc = dos(0.6, new String[]{"Brilla"}, new String[]{"conmigo"});
+            // A: detrás de él (camina hacia las letras); B: de frente, con las letras brillando detrás
             Grabadora.Camara cam = k == 0
-                    ? Camarografo.lado(yo()).distancia(4.2F).altura(1.5F).mira(1.3F).suave(1.4F).rumboFijo()
-                    : Camarografo.frente(yo()).angulo(20).distancia(3.6F).altura(1.6F).mira(1.4F).suave(1.4F).rumboFijo();
-            return libre(n, 10, cam, true)
+                    ? Camarografo.detras(yo()).angulo(12).distancia(3.4F).altura(1.9F).mira(1.4F).adelante(3F).suave(1.4F).rumboFijo()
+                    : Camarografo.frente(yo()).angulo(16).distancia(3.4F).altura(1.6F).mira(1.4F).suave(1.4F).rumboFijo();
+            return libre(n, 10, cam, true).fov(48F)
                     .en(0.4F, () -> Protagonista.get().ir(al(AQUI, 9, 0, 0), 1.1F))
-                    .en((float) S, () -> letras(LetrasMundo.TERRENO, 0.6, lrc))
+                    .en((float) S, () -> letras(LetrasMundo.TERRENO, 0.35, lrc))
                     .en(5.5F, () -> Protagonista.get().mirar(al(AQUI, 6, 2.5, 2.2)))
                     .en(7.5F, () -> Protagonista.get().mirarAdelante());
         });
@@ -247,7 +257,7 @@ final class NuevasLetras {
     static void n12() {
         double[] claro = Escenas.Donde.CLARO;
         ab("N-12", "AB", k -> {
-            limpio(18000);
+            limpio(14500);
             ir(claro, 0);
             t.add("podar", 1500, () -> mc().getSingleplayerServer().execute(() -> poda(12)));
             aqui(claro);

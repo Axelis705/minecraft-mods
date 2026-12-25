@@ -59,7 +59,7 @@ final class NuevasCelular {
         }, (k, n) -> {
             Grabadora.Camara cam = k == 0
                     ? rel(p(2.7, 0, 1.45), p(2.3, 0, 1.45), p(0, 0, 1.35), p(0, 0, 1.4), 6F)
-                    : rel(p(2.5, 1.4, 1.0), p(2.1, 1.2, 1.05), p(0, 0, 1.35), p(0, 0, 1.45), 6F);
+                    : rel(p(2.5, -1.5, 1.1), p(2.1, -1.3, 1.15), p(0, 0, 1.35), p(0, 0, 1.45), 6F);
             return libre(n, 6, cam, true)
                     .en(0.3F, () -> Protagonista.get().mirarCamara())
                     .en((float) S, () -> {
@@ -203,7 +203,7 @@ final class NuevasCelular {
                         .en((float) S + 3.0F, () -> ClientHooks.open(new PhoneScreen(0, "mobdex")));
             }
             // A: tercera persona por encima del hombro: levanta el celular, foto y aviso de la Mobdex
-            return libre(n, 8, rel(p(-1.7, -0.7, 1.8), p(-1.4, -0.65, 1.75), p(4.2, 0.3, 0.5), p(4.2, 0.3, 0.6), 8F), true)
+            return libre(n, 8, rel(p(-2.5, -1.7, 1.75), p(-2.2, -1.55, 1.7), p(4.2, 0.3, 0.4), p(4.2, 0.3, 0.5), 8F), true)
                     .en(0.3F, () -> Protagonista.get().mirar(al(AQUI, 4.2, 0.3, 0.4)))
                     .en((float) S, () -> AutoTest.myScreen(PhoneUse.CAMERA))
                     .en((float) S + 1.6F, () -> {
@@ -270,10 +270,12 @@ final class NuevasCelular {
         if (!quiere("N-10")) {
             return;
         }
+        limpio(18000);
+        ir(CABANA, 0);
+        t.add("cabana", 4000, NuevasCelular::cabana);
         ab("N-10", "ABX", k -> {
             limpio(18000);
             ir(CABANA, 0);
-            t.add("cabana", 4000, NuevasCelular::cabana);
             t.add("sentados", 2500, () -> {
                 sinGente();
                 odette = gente("P2", "Odette", silla(0, -1), 0F, cel(2, 5, PhoneUse.GAME));
@@ -296,8 +298,8 @@ final class NuevasCelular {
                 return libre(n, 6, s -> {
                     Entity r = rafa == null ? null : rafa.entidad();
                     Vec3 ojo = r == null ? mesa : r.getEyePosition();
-                    Vec3 ojoCam = v(cx + 0.5 - 0.55, piso + 1.75, cz + 0.5 + 0.35);
-                    return Grabadora.mover(ojoCam, ojoCam.add(0.08, 0, 0.04), ojo, ojo, 6F).en(s);
+                    Vec3 ojoCam = v(cx + 0.62, piso + 1.62, cz + 0.78);
+                    return Grabadora.mover(ojoCam, ojoCam.add(0.06, 0, -0.03), ojo, ojo, 6F).en(s);
                 }, true).en(0.2F, () -> {
                     if (rafa != null) {
                         rafa.mirarCamara();
@@ -348,6 +350,7 @@ final class NuevasCelular {
             aqui(TUNEL);
             t.add("tunel", 3500, NuevasCelular::tunel);
             t.add("creeper", 1500, () -> {
+                t.cmd("difficulty easy");
                 Vec3 c = al(AQUI, 7.2, 0, 0);
                 t.cmd("summon minecraft:creeper " + c.x + " " + y + " " + c.z + " {NoAI:1b,Silent:1b,PersistenceRequired:1b,Rotation:[" + (AQUI[2] + 180) + "f,0f]}");
             });
@@ -364,7 +367,7 @@ final class NuevasCelular {
                         .en((float) S + 0.5F, luz)
                         .en((float) S + 2.6F, sss);
             }
-            return libre(n, 8, rel(p(-1.6, 0.8, 1.75), p(-1.3, 0.7, 1.7), p(7.2, 0, 1.0), p(7.2, 0, 1.1), 8F), true)
+            return libre(n, 8, rel(p(-2.8, -0.7, 1.3), p(-2.5, -0.65, 1.3), p(7.2, 0, 1.0), p(7.2, 0, 1.1), 8F), true)
                     .en(0.3F, () -> Protagonista.get().mirar(al(AQUI, 7.2, 0, 1.2)))
                     .en((float) S + 0.5F, luz)
                     .en((float) S + 2.6F, sss);

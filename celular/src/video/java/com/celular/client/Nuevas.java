@@ -83,7 +83,7 @@ final class Nuevas {
     /** Suena la canción (en silencio: no hay bocinas) y su letra empieza a contar desde ya. */
     static void cancion(String lrc) {
         Prefs.musicToasts = false;
-        if (!MusicPlayer.library.isEmpty() && !MusicPlayer.active()) {
+        if (!MusicPlayer.library.isEmpty()) {
             int cual = 0;
             for (int i = 0; i < MusicPlayer.library.size(); i++) {
                 cual = MusicPlayer.library.get(i).title.contains("Sube") ? i : cual;
@@ -125,7 +125,8 @@ final class Nuevas {
             Prefs.lyricsNeon = false;
             MusicPlayer.stop();
             Flash.on = false;
-            levantar();
+            sinGente();
+            t.cmd("difficulty peaceful");
             t.cmd("ride @p dismount");
             t.cmd("time set " + tiempo);
             t.cmd("weather clear 999999");
@@ -137,11 +138,14 @@ final class Nuevas {
     }
 
     /** Me lleva ahí (al suelo) y espera a que cargue. {@code s}: x, z, hacia dónde. */
+    /** La altura del suelo de cada sitio, la primera vez (después ya hay techos y cabañas encima). */
+    static final java.util.Map<double[], Integer> ALTURA = new java.util.IdentityHashMap<>();
+
     static void ir(double[] s, double pitch) {
         t.add("ir", 7000, () -> mc().getSingleplayerServer().execute(() -> {
             x = s[0] + 0.5;
             z = s[1] + 0.5;
-            y = TomasCelular.suelo((int) s[0], (int) s[1]);
+            y = ALTURA.computeIfAbsent(s, q -> TomasCelular.suelo((int) q[0], (int) q[1]));
             t.cmd("tp @a " + x + " " + y + " " + z + " " + s[2] + " " + pitch);
         }));
         t.add("al suelo", 1200, () -> {
@@ -292,7 +296,7 @@ final class Nuevas {
 
     /** Primera persona (la vista del jugador; el ratón hace clics de verdad). */
     static Grabadora.Toma primera(String n, double seg) {
-        return new Grabadora.Toma(n, (float) seg, null).primeraPersona().conTextos().sinAvisos().sinMano().sinDestellos().fov(54F);
+        return new Grabadora.Toma(n, (float) seg, null).primeraPersona().conTextos().sinAvisos().sinMano().sinDestellos().fov(46F);
     }
 
     /** Primera persona con el celular en la mano (se ve la pantalla de cerca). */
@@ -304,6 +308,14 @@ final class Nuevas {
     static Grabadora.Toma libre(String n, double seg, Grabadora.Camara cam, boolean jugador) {
         Grabadora.Toma tm = new Grabadora.Toma(n, (float) seg, cam).conTextos().sinAvisos().sinDestellos().fov(56F);
         return jugador ? tm.conJugador() : tm;
+    }
+
+    /** Las tomas de letras sin P1: el jugador se va detrás de la cámara (si no, se ve su sombra). */
+    static void esconder(double[] s) {
+        t.add("esconder", 600, () -> {
+            Vec3 q = al(s, -4.5, 0, 0);
+            t.cmd(String.format(Locale.ROOT, "tp @a %.2f %d %.2f %.1f 0", q.x, y, q.z, s[2]));
+        });
     }
 
     /** La cámara "respira" despacio en primera persona (como en las tomas de antes). */
