@@ -61,16 +61,20 @@ import java.util.List;
  * {@link #aire} y {@link #suelo}.
  */
 public class Guardian extends Jefe {
-    public static final int VUELA = 0, BAJA = 1, FLOTA = 2, ARRASTRA = 3, TIRON = 4, CAE = 5, DERRIBADO = 6, LEVANTA = 7, SUELO = 8, DESPEGA = 9, ATERRIZA = 10;
-    public static final String[] NOMBRES = {"vuela", "baja", "flota", "arrastra", "tiron", "cae", "derribado", "levanta", "suelo", "despega", "aterriza"};
+    public static final int VUELA = 0, BAJA = 1, FLOTA = 2, ARRASTRA = 3, TIRON = 4, CAE = 5, DERRIBADO = 6, LEVANTA = 7, SUELO = 8, DESPEGA = 9, ATERRIZA = 10, ENTRA = 11;
+    public static final String[] NOMBRES = {"vuela", "baja", "flota", "arrastra", "tiron", "cae", "derribado", "levanta", "suelo", "despega", "aterriza", "entra"};
     private static final EntityDataAccessor<Integer> MOMENTO = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.INT);
     /** Tiene la cabeza abajo (muerde o echa su aliento). */
     private static final EntityDataAccessor<Boolean> AGACHADO = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.BOOLEAN);
+    /** Por qué lado de la isla sale en su entrada. */
+    private static final EntityDataAccessor<Float> ORILLA = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.FLOAT);
     private static final EntityDataAccessor<Integer> CADENA = SynchedEntityData.defineId(Guardian.class, EntityDataSerializers.INT);
 
     // ---- cuánto dura cada cosa en cada fase (ticks), y qué tan fuerte pega
     static final int[] T_VUELA = {200, 160, 120}, T_FLOTA = {110, 90, 75}, T_DERRIBADO = {200, 180, 160}, T_SUELO = {380, 380, 440};
     static final int T_ARRASTRA = 380, T_TIRON = 30, T_CAE = 20, T_LEVANTA = 38, T_DESPEGA = 24, T_MUERTE = 150;
+    /** La entrada: hasta cuándo sube del Vacío, hasta cuándo vuela al centro, y todo. */
+    public static final int T_SUBE = 56, T_CENTRO = 104, T_ENTRA = 168;
     static final double LARGO_VUELA = 8, LARGO_ARRASTRA = 13, RADIO_VUELO = 58, RADIO_ANILLO = 29;
     /** Lo que se le quita de vida cuando se estrella. */
     static final float GOLPE_TORRE = 0.08F;
@@ -94,6 +98,9 @@ public class Guardian extends Jefe {
     private final List<Integer> caidas = new ArrayList<>();
     private final List<Derrumbe> derrumbes = new ArrayList<>();
     private boolean enseno;
+    /** ¿Ya hizo su entrada? (una vez por dragón) */
+    private boolean presentado;
+    private double anguloEntrada;
     private int llegando;
     private double largo = LARGO_VUELA;
 
@@ -282,7 +289,7 @@ public class Guardian extends Jefe {
 
     public boolean enElAire() {
         int m = momento();
-        return m <= CAE || m == DESPEGA || m == ATERRIZA;
+        return m <= CAE || m == DESPEGA || m == ATERRIZA || m == ENTRA;
     }
 
     private int f(int[] t) {
@@ -323,6 +330,7 @@ public class Guardian extends Jefe {
                 sentido = random.nextBoolean() ? 1 : -1;
             }
             case BAJA -> prepararBajada();
+            case ENTRA -> prepararEntrada();
             case FLOTA -> {
                 if (presa == null) {
                     presa = presa();
@@ -389,7 +397,15 @@ public class Guardian extends Jefe {
 
     private void pensar(ServerLevel l) {
         switch (momento()) {
+            case ENTRA -> entrar(l);
             case VUELA -> {
+                if (!presentado && tickCount > 20 && presa() != null) {
+                    presentado = true;
+                    if (EndUpdate.entrada()) {
+                        empezar(ENTRA);
+                        break;
+                    }
+                }
                 angulo += sentido * 0.95 / RADIO_VUELO;
                 aire(new Vec3(Math.cos(angulo) * RADIO_VUELO, 92 + Math.sin(tickCount * 0.02) * 5, Math.sin(angulo) * RADIO_VUELO), 0.95, 0.07);
                 if (va % (fase() == 0 ? 60 : 42) == 30) {
@@ -469,7 +485,7 @@ public class Guardian extends Jefe {
             }
         }
         int m = momento();
-        if (m == VUELA || m == BAJA || m == FLOTA || m == ARRASTRA || m == TIRON || m == CAE) {
+        if (m == VUELA || m == ENTRA || m == BAJA || m == FLOTA || m == ARRASTRA || m == TIRON || m == CAE) {
             moverCadena(l);
         } else {
             soltarCadena();
@@ -568,6 +584,75 @@ public class Guardian extends Jefe {
             }
         }
         return l.isEmpty() ? null : l.get(random.nextInt(l.size()));
+    }
+
+    /** Hacia dónde queda la orilla por la que sale (la cámara se pone de ese lado). */
+    public float anguloDeEntrada() {
+        return entityData.get(ORILLA);
+    }
+
+    /** Sale del Vacío por la orilla más lejana del jugador. */
+    private void prepararEntrada() {
+        ServerPlayer p = presa();
+        anguloEntrada = (p == null ? 0 : Math.atan2(p.getZ(), p.getX())) + 2.5;
+        entityData.set(ORILLA, (float) anguloEntrada);
+        presentado = true;
+        ir(new Vec3(Math.cos(anguloEntrada) * 84, 6, Math.sin(anguloEntrada) * 84));
+        vel = new Vec3(0, 0.9, 0);
+        float mira = Combate.giro(position(), Vec3.ZERO);
+        setYRot(mira);
+        yBodyRot = mira;
+        yHeadRot = mira;
+        for (Player q : level().players()) {
+            if (q instanceof ServerPlayer s && Combate.blanco(this, s) && Math.hypot(s.getX(), s.getZ()) < 140) {
+                // nadie muere por ver la entrada
+                s.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, T_ENTRA + 20, 4, false, false, false));
+                Combate.sonido(level(), s.position().add(0, -8, 0), "minecraft:entity.warden.heartbeat", 3F, 0.5F);
+                Fx.shake(s, 0.35F, T_SUBE);
+            }
+        }
+    }
+
+    private void entrar(ServerLevel l) {
+        double c = Math.cos(anguloEntrada), s = Math.sin(anguloEntrada), piso = piso(0, 0).y;
+        if (va < T_SUBE) {
+            // sube pegado a la orilla, en vertical
+            aire(new Vec3(c * 80, piso + 46, s * 80), 1.35, 0.10);
+            if (va % 4 == 0) {
+                l.sendParticles(net.minecraft.core.particles.ParticleTypes.DRAGON_BREATH, getX(), getY() - 2, getZ(), 30, 3, 2, 3, 0.05);
+            }
+            if (va == 20) {
+                playSonido("minecraft:entity.ender_dragon.growl", 8F, 0.7F);
+            }
+        } else {
+            double y = piso + 14 + Math.sin(va * 0.33) * 0.5;
+            aire(new Vec3(0, va < T_CENTRO ? piso + 24 : y, 0), va < T_CENTRO ? 1.5 : 0.8, va < T_CENTRO ? 0.09 : 0.14);
+        }
+        if (va % 21 == 5) {
+            playSonido("minecraft:entity.ender_dragon.flap", 6F, 0.7F);
+        }
+        if (va >= T_CENTRO) {
+            ServerPlayer p = presa();
+            if (p != null) {
+                girar(Combate.giro(position(), p.position()), 6F);
+            }
+        }
+        if (va == T_CENTRO + 18) {
+            playSonido("minecraft:entity.ender_dragon.growl", 10F, 0.6F);
+            for (Player q : l.players()) {
+                if (q instanceof ServerPlayer sp && q.distanceTo(this) < 160) {
+                    Fx.shake(sp, 1F, 40);
+                    Fx.titleAxelis(sp, getDisplayName(), Component.translatable("end_update.dragon.pista"), 0xC77CFF);
+                }
+            }
+            for (int i = 0; i < 40; i++) {
+                double a = i * Math.PI / 20;
+                l.sendParticles(net.minecraft.core.particles.ParticleTypes.DRAGON_BREATH, getX(), piso + 1.5, getZ(), 0, Math.cos(a), 0.05, Math.sin(a), 0.9);
+            }
+        }
+        if (va >= T_ENTRA) {
+            empezar(VUELA);
+        }
     }
 
     private void bola(ServerLevel l) {
@@ -718,8 +803,14 @@ public class Guardian extends Jefe {
     public Vec3 collar(float pt) {
         Vec3 p = new Vec3(Mth.lerp(pt, xo, getX()), Mth.lerp(pt, yo, getY()), Mth.lerp(pt, zo, getZ()));
         int m = momento();
-        double alto = m == FLOTA ? 6.6 : 4.3, frente = m == FLOTA ? 2.2 : 3.2;
+        boolean quieto = m == FLOTA || m == ENTRA && flotando();
+        double alto = quieto ? 6.6 : 4.3, frente = quieto ? 2.2 : 3.2;
         return p.add(Combate.adelante(Mth.rotLerp(pt, yBodyRotO, yBodyRot)).scale(frente)).add(0, alto, 0);
+    }
+
+    /** ¿Va tan despacio que aletea parado en el aire? */
+    private boolean flotando() {
+        return Math.hypot(getX() - xo, getZ() - zo) < 0.28 && Math.abs(getY() - yo) < 0.5;
     }
 
     private void soltarCadena() {
@@ -1079,7 +1170,7 @@ public class Guardian extends Jefe {
     public float alRecibirDano(float n) {
         n = super.alRecibirDano(n);
         int m = momento();
-        return m == DERRIBADO ? n * 1.6F : enElAire() ? n * 0.3F : n;
+        return m == ENTRA ? 0 : m == DERRIBADO ? n * 1.6F : enElAire() ? n * 0.3F : n;
     }
 
     @Override
@@ -1224,18 +1315,21 @@ public class Guardian extends Jefe {
         entityData.define(MOMENTO, VUELA);
         entityData.define(CADENA, -1);
         entityData.define(AGACHADO, false);
+        entityData.define(ORILLA, 0F);
     }
 
     @Override
     public void addAdditionalSaveData(CompoundTag t) {
         super.addAdditionalSaveData(t);
         t.putBoolean("EuSuelo", !enElAire());
+        t.putBoolean("EuVisto", presentado);
         t.putIntArray("EuTorres", caidas);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag t) {
         super.readAdditionalSaveData(t);
+        presentado = t.getBoolean("EuVisto");
         pasar(t.getBoolean("EuSuelo") ? SUELO : VUELA);
         caidas.clear();
         for (int i : t.getIntArray("EuTorres")) {
@@ -1253,6 +1347,7 @@ public class Guardian extends Jefe {
         }
         String c = switch (momento()) {
             case FLOTA -> "flota";
+            case ENTRA -> flotando() ? "flota" : "vuelo";
             case TIRON -> "tiron";
             case CAE -> "caida";
             case DERRIBADO -> "derribado";
@@ -1276,14 +1371,14 @@ public class Guardian extends Jefe {
         int m = momento();
         // se ladea en las curvas y levanta o baja el cuerpo al subir o bajar
         float gira = Mth.wrapDegrees(yBodyRot - yBodyRotO), sube = (float) (getY() - yo), va = (float) Math.hypot(getX() - xo, getZ() - zo);
-        boolean vuela = m == VUELA || m == BAJA || m == ARRASTRA || m == DESPEGA || m == ATERRIZA;
+        boolean vuela = m == VUELA || m == ENTRA || m == BAJA || m == ARRASTRA || m == DESPEGA || m == ATERRIZA;
         float ladeo = suaviza(h, "ladeo", vuela ? Mth.clamp(gira * 11F, -38, 38) : 0), cabeceo = suaviza(h, "cabeceo",
                 vuela && va + Math.abs(sube) > 0.05F ? Mth.clamp((float) Math.toDegrees(Math.atan2(sube, Math.max(0.15F, va))), -42, 38) : 0);
         pose.addRot(g.bone("cuerpo"), -cabeceo * r, 0, ladeo * r);
         // con el cuello busca al jugador más cercano
         Player p = level().getNearestPlayer(this, 60);
         float giro = 0, alza = 0;
-        if (p != null && (m == SUELO && !entityData.get(AGACHADO) || m == FLOTA)) {
+        if (p != null && (m == ENTRA && flotando() || m == SUELO && !entityData.get(AGACHADO) || m == FLOTA)) {
             Vec3 d = p.getEyePosition(pt).subtract(getX(), getY() + (m == FLOTA ? 9 : 8), getZ());
             giro = Mth.clamp(Mth.wrapDegrees(Combate.giro(Vec3.ZERO, d) - yBodyRot), -70, 70);
             alza = Mth.clamp((float) Math.toDegrees(Math.atan2(d.y, d.horizontalDistance())), -50, 30);

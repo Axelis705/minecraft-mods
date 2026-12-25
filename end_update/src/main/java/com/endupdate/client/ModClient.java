@@ -35,6 +35,7 @@ public final class ModClient {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent e) {
         CamaraColgado.init();
+        CamaraEntrada.init();
         MinecraftForge.EVENT_BUS.addListener(ModClient::barraVieja);
         MinecraftForge.EVENT_BUS.addListener(ModClient::niebla);
         Escenario.registrar();

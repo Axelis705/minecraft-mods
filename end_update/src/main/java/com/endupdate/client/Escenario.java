@@ -29,6 +29,7 @@ public final class Escenario {
 
     static void registrar() {
         ClientTest.scenario(EndUpdate.MODID, Escenario::pelea);
+        ClientTest.scenario("end_update_ultra", Escenario::ultra);
     }
 
     private static ServerLevel fin() {
@@ -156,6 +157,7 @@ public final class Escenario {
             t.cmd("effect give @a minecraft:saturation infinite 1 true");
             t.cmd("execute in minecraft:the_end run spreadplayers 0 24 1 6 under 75 false @a");
         });
+        entrada(t);
         t.add("vuela", 0, () -> sv(d -> d.forzar("vuela")));
         foto(t, "1_vuela", 1500, 20, 16, 4, 3);
         foto(t, "1_vuela_abajo", 300, 16, -4, -9, 3);
@@ -288,6 +290,91 @@ public final class Escenario {
         t.photo("c_portal", 2500, () -> ver(new Vec3(9, 74, 11), new Vec3(0, 64, 0)));
         t.add("fin", 200, () -> {
             t.check(fin().getDragonFight().hasPreviouslyKilledDragon(), "la pelea de Minecraft sabe que murió");
+            ojos();
+        });
+        // revivirlo como en Minecraft: cuatro cristales en el portal
+        t.add("cristales", 1000, () -> {
+            int y = altoPortal();
+            for (int[] c : new int[][] {{3, 0}, {-3, 0}, {0, 3}, {0, -3}}) {
+                t.cmd("execute in minecraft:the_end run summon minecraft:end_crystal " + (c[0] + 0.5) + " " + (y + 1) + " " + (c[1] + 0.5));
+            }
+            t.cmd("execute in minecraft:the_end run tp @a 30 80 30");
+        });
+        t.add("revivir", 500, () -> MC.getSingleplayerServer().execute(() -> fin().getDragonFight().tryRespawn()));
+        t.waitFor("revive el dragón nuevo", 90000, () -> g() != null);
+        t.waitFor("lo veo otra vez", 20000, () -> cliente() != null);
+        t.add("revivido", 1500, () -> {
+            t.check(fin().getDragons().isEmpty(), "el de Minecraft tampoco esta vez");
+            t.log(g().resumen());
+        });
+    }
+
+    /** Su entrada, con la cámara del juego. */
+    private static void entrada(ClientTest.Script t) {
+        t.add("entra", 0, () -> {
+            ojos();
+            sv(d -> d.forzar("entra"));
+        });
+        t.waitFor("la cámara lo sigue", 6000, () -> com.axeliscore.cine.client.CamaraCine.activa());
+        t.add("sube", 1100, () -> {
+        });
+        t.add("sube foto", 1200, () -> t.shot("0_entra_a"));
+        t.add("sube foto", 1500, () -> t.shot("0_entra_b"));
+        t.add("cruza foto", 2300, () -> t.shot("0_entra_c"));
+        t.add("ruge foto", 100, () -> {
+            t.hud(true);
+        });
+        t.add("ruge foto", 100, () -> t.shot("0_entra_d"));
+        t.waitFor("termina la entrada", 9000, () -> g().momento() == Guardian.VUELA && !com.axeliscore.cine.client.CamaraCine.activa());
+        t.add("sin barra", 100, () -> t.hud(false));
+    }
+
+    private static int altoPortal() {
+        for (int y = 55; y < 80; y++) {
+            if (fin().getBlockState(new net.minecraft.core.BlockPos(1, y, 0)).is(Blocks.END_PORTAL)) {
+                return y;
+            }
+        }
+        return 62;
+    }
+
+    /** El dragón con los shaders en ultra: que se vea, que brille lo que debe y que la cadena salga bien. */
+    private static void ultra(ClientTest.Script t) {
+        t.add("al End", 6000, () -> {
+            t.hud(false);
+            t.cmd("difficulty normal");
+            t.cmd("gamerule doMobSpawning false");
+            t.cmd("execute in minecraft:the_end run forceload add -80 -80 80 80");
+            t.cmd("execute in minecraft:the_end run tp @a 0 90 20");
+        });
+        t.waitFor("aparece", 90000, () -> g() != null);
+        t.waitFor("lo veo", 60000, () -> cliente() != null);
+        t.add("jugador", 1500, () -> {
+            t.cmd("gamemode survival @a");
+            t.cmd("effect give @a minecraft:resistance infinite 4 true");
+            t.cmd("execute in minecraft:the_end run spreadplayers 0 24 1 6 under 75 false @a");
+        });
+        t.add("shaders", 5000, () -> {
+            com.axeliscore.shaders.client.ShadersCore.calidad(com.axeliscore.shaders.client.ShadersCore.ULTRA);
+            com.axeliscore.shaders.client.ShadersCore.prender(true);
+        });
+        entrada(t);
+        t.add("vuela", 0, () -> sv(d -> d.forzar("vuela")));
+        foto(t, "vuela", 1500, 20, 16, 4, 3);
+        t.add("baja", 0, () -> sv(d -> d.forzar("flota")));
+        t.waitFor("la cadena llega al lado del jugador", 15000, () -> g().cadena() != null && g().cadena().distanceTo(yo()) < 8);
+        foto(t, "flota", 700, 20, 12, 3, 5);
+        t.add("derribado", 0, () -> sv(d -> {
+            d.setPos(20, fin().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, 20, 8), 8);
+            d.forzar("derribado");
+        }));
+        foto(t, "derribado", 1500, 17, 15, 7, 2);
+        t.add("suelo", 0, () -> sv(d -> d.forzar("suelo")));
+        t.add("frente a él", 600, () -> sv(d -> frenteA(d, 11)));
+        foto(t, "suelo", 900, 16, 15, 6, 4);
+        ataque(t, "aliento", 1700, 17, 14, 8, 3);
+        t.add("fin", 200, () -> {
+            t.check(com.axeliscore.shaders.client.ShadersCore.aviso() == null, "los shaders siguen bien");
             ojos();
         });
     }

@@ -7,5 +7,7 @@
  "end_update.dragon.agarra": "Its chain is hanging down! Jump at it or right-click it",
  "end_update.dragon.balancea": "Move to swing and slam the chain into a tower · Sneak to let go",
  "end_update.dragon.enredada": "The chain is caught!",
- "end_update.dragon.derribado": "It's down! Strike while it can't fight back"
+ "end_update.dragon.derribado": "It's down! Strike while it can't fight back",
+ "end_update.dragon.pista": "Its broken chain is its weakness",
+ "end_update.dragon.saltar": "%s to skip"
 }

@@ -7,5 +7,7 @@
  "end_update.dragon.agarra": "¡Trae la cadena colgando! Salta hacia ella o hazle clic derecho",
  "end_update.dragon.balancea": "Camina para balancearte y choca la cadena con una torre · Agáchate para soltarte",
  "end_update.dragon.enredada": "¡La cadena se enredó!",
- "end_update.dragon.derribado": "¡Cayó! Pégale ahora que no puede defenderse"
+ "end_update.dragon.derribado": "¡Cayó! Pégale ahora que no puede defenderse",
+ "end_update.dragon.pista": "Su cadena rota es su debilidad",
+ "end_update.dragon.saltar": "%s para saltar"
 }

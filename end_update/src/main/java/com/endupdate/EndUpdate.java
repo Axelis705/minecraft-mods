@@ -43,6 +43,12 @@ public class EndUpdate {
         MinecraftForge.EVENT_BUS.addListener(Pelea::alEntrar);
         MinecraftForge.EVENT_BUS.addListener(Comandos::registrar);
         dragonNuevo();
+        entrada();
+    }
+
+    /** ¿El dragón hace su entrada con la cámara? */
+    public static boolean entrada() {
+        return Config.of(MODID).bool("entrada_de_cine", true, "La primera vez que entras, la cámara sigue al dragón mientras sale del Vacío");
     }
 
     /** ¿El dragón de Minecraft se cambia por el nuevo? (config/end_update.json; se puede apagar y dejar el de siempre) */
