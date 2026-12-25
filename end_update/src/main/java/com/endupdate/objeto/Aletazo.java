@@ -83,8 +83,8 @@ public final class Aletazo {
             return;
         }
         Vec3 q = Combate.alSuelo(l, p.position());
-        if (p.getY() - q.y > 14) {
-            return;                             // muy alto: no llega al suelo
+        if (l.getBlockState(net.minecraft.core.BlockPos.containing(q.x, q.y - 0.5, q.z)).isAir()) {
+            return;                             // va muy alto: no llega al suelo
         }
         Efecto.deJugador(p, v, Efecto.COLUMNA, q, 6, v == Variante.TORMENTA ? 14 : 3, 1.8F, 7, new java.util.HashSet<>());
     }

@@ -78,6 +78,24 @@ public final class CoreClient {
             }
         }
         //#endif
+        for (String t : new String[] {"armor_stand", "zombie", "husk", "drowned", "skeleton", "stray", "wither_skeleton"}) {
+            vestir(e, com.axeliscore.plat.Plat.tipo("minecraft:" + t));
+        }
+    }
+
+    /** Los soportes para armadura y los monstruos con forma de persona también muestran lo que se viste ({@link com.axeliscore.vestir.SeViste}). */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static void vestir(EntityRenderersEvent.AddLayers e, net.minecraft.world.entity.EntityType<?> t) {
+        //#if MC >= 26.1
+        //$$ Object r = e.getEntityRenderer((net.minecraft.world.entity.EntityType) t);
+        //#elif MC >= 1.21
+        //$$ Object r = e.getEntityRenderer((net.minecraft.world.entity.EntityType) t);
+        //#else
+        Object r = e.getRenderer((net.minecraft.world.entity.EntityType) t);
+        //#endif
+        if (r instanceof net.minecraft.client.renderer.entity.LivingEntityRenderer l && l.getModel() instanceof net.minecraft.client.model.HumanoidModel) {
+            l.addLayer(new com.axeliscore.vestir.client.CapaPuesta(l));
+        }
     }
 
     //#if MC < 1.21.2

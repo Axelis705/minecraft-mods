@@ -171,10 +171,10 @@ public final class AlasCliente {
                 continue;
             }
             for (int i = 0; i < 2; i++) {
-                int n = Mth.clamp((int) (antes[i].distanceTo(q[i]) / 0.22), 1, 9);
+                int n = Mth.clamp((int) (antes[i].distanceTo(q[i]) / 0.10), 1, 20);
                 for (int j = 0; j < n; j++) {
                     Vec3 o = antes[i].lerp(q[i], j / (double) n);
-                    Brillos.add(Brillos.LUZ, o.x, o.y, o.z, 0, 0, 0, a.variante.claro, a.variante.fuerte, 0.11F, 0.01F, 11, 0F, 1F, (float) Math.min(0.8, (v - 0.5) * 1.1));
+                    Brillos.add(Brillos.LUZ, o.x, o.y, o.z, 0, 0, 0, a.variante.claro, a.variante.fuerte, 0.085F, 0.005F, 10, 0F, 1F, (float) Math.min(0.55, (v - 0.5) * 0.8));
                 }
             }
         }

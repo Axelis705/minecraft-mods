@@ -171,7 +171,33 @@ public final class VestuarioCliente {
      */
     public static void dibujarJugador(UUID id, Entity e, boolean delgado, ModelPart[] partes, PoseStack ps, Draw d, int luz, int overlay,
             float alfa, boolean primeraPersona) {
-        List<Puesta> l = todo(id, e);
+        dibujarPartes(todo(id, e), id, e, delgado, partes, ps, d, luz, overlay, alfa, primeraPersona);
+    }
+
+    /** ¿Alguna de estas piezas {@link com.axeliscore.vestir.SeViste se viste}? */
+    static boolean algo(net.minecraft.world.item.ItemStack[] piezas) {
+        for (net.minecraft.world.item.ItemStack st : piezas) {
+            if (!st.isEmpty() && st.getItem() instanceof com.axeliscore.vestir.SeViste) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Solo lo que trae puesto alguien que no es jugador ({@code e} puede ser null). */
+    static void dibujarPuesto(UUID id, Entity e, net.minecraft.world.item.ItemStack[] piezas, ModelPart[] partes, PoseStack ps, Draw d, int luz, int overlay) {
+        List<Puesta> l = new ArrayList<>(2);
+        for (net.minecraft.world.item.ItemStack st : piezas) {
+            ResourceLocation p = !st.isEmpty() && st.getItem() instanceof com.axeliscore.vestir.SeViste v ? v.prenda(st) : null;
+            if (p != null) {
+                l.add(new Puesta(p, new CompoundTag()));
+            }
+        }
+        dibujarPartes(l, id, e, false, partes, ps, d, luz, overlay, 1F, false);
+    }
+
+    private static void dibujarPartes(List<Puesta> l, UUID id, Entity e, boolean delgado, ModelPart[] partes, PoseStack ps, Draw d, int luz, int overlay,
+            float alfa, boolean primeraPersona) {
         if (l.isEmpty()) {
             return;
         }

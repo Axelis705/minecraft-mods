@@ -783,6 +783,21 @@ public final class Escenario {
             t.add("abre", 700, () -> MC.getSingleplayerServer().execute(() -> yo().startFallFlying()));
             t.waitFor("vuela", 5000, () -> MC.player.isFallFlying());
             t.add("planeo foto", 900, () -> t.shot("a_" + n + "_planeo"));
+            // de lado y desde arriba, volando junto a él
+            for (int c = 0; c < 2; c++) {
+                int lado = c;
+                long[] hasta = {0};
+                t.waitFor("junto a él " + c, 6000, () -> {
+                    if (hasta[0] == 0) {
+                        hasta[0] = System.currentTimeMillis() + 700;
+                    }
+                    Vec3 p = MC.player.getPosition(1F), d = Combate.adelante(MC.player.getYRot()), l = new Vec3(-d.z, 0, d.x);
+                    ver(lado == 0 ? p.add(d.scale(-2.6)).add(l.scale(2.8)).add(0, 3.0, 0) : p.add(d.scale(3.4)).add(l.scale(-3.0)).add(0, -0.9, 0), p.add(0, 0.3, 0));
+                    return System.currentTimeMillis() > hasta[0];
+                });
+                t.add("junto a él foto", 0, () -> t.shot("a_" + n + (lado == 0 ? "_arriba" : "_abajo")));
+            }
+            t.add("ojos", 50, Escenario::ojos);
             float[] antes = {0, 0};
             t.add("salta", 0, () -> {
                 antes[0] = AlasCliente.quedan();
@@ -822,7 +837,18 @@ public final class Escenario {
             });
             t.add("calma", 900, () -> t.log("en el suelo " + MC.player.onGround()));
         }
+        t.add("soporte", 300, () -> {
+            for (int i = 0; i < 4; i++) {
+                t.cmd("execute at @p run summon minecraft:armor_stand ~" + (i * 2 - 3) + " ~ ~4 {ShowArms:1b,Rotation:[" + (i % 2 == 0 ? 180 : 0) + "f,0f],Tags:[\"alas" + i + "\"]}");
+                t.cmd("item replace entity @e[tag=alas" + i + "] armor.chest with end_update:alas" + v[i]);
+            }
+        });
+        t.photo("a_soportes", 1500, () -> {
+            Vec3 p = MC.player.position();
+            ver(p.add(0, 2.2, -0.5), p.add(0, 1.0, 4));
+        });
         t.add("dar", 300, () -> {
+            ojos();
             for (String q : v) {
                 t.cmd("give @a end_update:alas" + q);
             }
@@ -835,6 +861,7 @@ public final class Escenario {
         t.add("escama en la mano", 200, () -> {
             t.cmd("clear @a");
             t.cmd("give @a end_update:escama 5");
+            MC.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
         });
         t.add("escama foto", 900, () -> t.shot("a_escama"));
         t.add("fin", 200, Escenario::ojos);
