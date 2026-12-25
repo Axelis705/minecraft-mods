@@ -74,7 +74,7 @@ public class Guardian extends Jefe {
     static final int[] T_VUELA = {200, 160, 120}, T_FLOTA = {110, 90, 75}, T_DERRIBADO = {200, 180, 160}, T_SUELO = {380, 380, 440};
     static final int T_ARRASTRA = 380, T_TIRON = 30, T_CAE = 20, T_LEVANTA = 38, T_DESPEGA = 24, T_MUERTE = 150;
     /** La entrada: hasta cuándo sube del Vacío, hasta cuándo vuela al centro, y todo. */
-    public static final int T_SUBE = 56, T_CENTRO = 104, T_ENTRA = 168;
+    public static final int T_SUBE = 56, T_CENTRO = 112, T_ENTRA = 184;
     static final double LARGO_VUELA = 8, LARGO_ARRASTRA = 13, RADIO_VUELO = 58, RADIO_ANILLO = 29;
     /** Lo que se le quita de vida cuando se estrella. */
     static final float GOLPE_TORRE = 0.08F;
@@ -594,7 +594,7 @@ public class Guardian extends Jefe {
     /** Sale del Vacío por la orilla más lejana del jugador. */
     private void prepararEntrada() {
         ServerPlayer p = presa();
-        anguloEntrada = (p == null ? 0 : Math.atan2(p.getZ(), p.getX())) + 2.5;
+        anguloEntrada = (p == null ? 0 : Math.atan2(p.getZ(), p.getX())) + 1.7;
         // por en medio de un hueco entre dos torres (hay una cada 36 grados)
         anguloEntrada = Math.toRadians(Math.floor(Math.toDegrees(anguloEntrada) / 36) * 36 + 18);
         entityData.set(ORILLA, (float) anguloEntrada);
@@ -628,7 +628,9 @@ public class Guardian extends Jefe {
             }
         } else {
             double y = piso + 9 + Math.sin(va * 0.33) * 0.5;
-            aire(new Vec3(0, va < T_CENTRO ? piso + 20 : y, 0), va < T_CENTRO ? 1.5 : 0.8, va < T_CENTRO ? 0.09 : 0.14);
+            // frena con tiempo: si no, se pasa del centro y regresa
+            Vec3 m = new Vec3(0, va < T_CENTRO - 20 ? piso + 20 : y, 0);
+            aire(m, Math.min(1.6, position().distanceTo(m) * 0.09 + 0.02), va < T_SUBE + 14 ? 0.10 : 0.22);
         }
         if (va % 21 == 5) {
             playSonido("minecraft:entity.ender_dragon.flap", 6F, 0.7F);

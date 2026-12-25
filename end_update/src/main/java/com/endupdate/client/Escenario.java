@@ -320,9 +320,9 @@ public final class Escenario {
         });
         t.add("sube foto", 1200, () -> t.shot("0_entra_a"));
         t.add("sube foto", 1500, () -> t.shot("0_entra_b"));
-        t.add("cruza foto", 2300, () -> t.shot("0_entra_c"));
-        t.waitFor("ruge", 5000, () -> g().resumen().contains("entra") && g().getDeltaMovement() != null && Math.hypot(g().getX(), g().getZ()) < 4);
-        t.add("ruge foto", 900, () -> t.hud(true));
+        t.add("cruza foto", 900, () -> t.shot("0_entra_c"));
+        t.waitFor("ruge", 5000, () -> g().resumen().contains("entra") && g().getDeltaMovement() != null && Math.hypot(g().getX(), g().getZ()) < 5);
+        t.add("ruge foto", 700, () -> t.hud(true));
         t.add("ruge foto", 100, () -> t.shot("0_entra_d"));
         t.waitFor("termina la entrada", 9000, () -> g().momento() == Guardian.VUELA && !com.axeliscore.cine.client.CamaraCine.activa());
         t.add("sin barra", 100, () -> t.hud(false));

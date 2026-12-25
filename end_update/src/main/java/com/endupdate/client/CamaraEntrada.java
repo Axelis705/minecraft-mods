@@ -63,17 +63,17 @@ public final class CamaraEntrada {
         Vec3 yo = mc.player.position();
         double r = Math.max(1, Math.hypot(yo.x, yo.z));
         // primero, afuera del círculo de torres, cerca de la orilla; luego, entre el portal y el jugador, que es hacia donde él mira al rugir
-        Vec3 uno = new Vec3(c * 56 - s * 15, 0, s * 56 + c * 15), dos = new Vec3(yo.x / r * 31, 0, yo.z / r * 31);
-        Vec3 p1 = uno.add(0, piso(mc, uno.x, uno.z) + 9, 0), p2 = dos.add(0, piso(mc, dos.x, dos.z) + 8, 0);
+        // siempre alrededor del centro: entra por el mismo hueco entre torres que el dragón y luego da la vuelta por dentro del círculo
+        double lado = Mth.wrapDegrees(Math.toDegrees(Math.atan2(yo.z, yo.x) - a)), y1 = piso(mc, c * 57, s * 57) + 7, y2 = piso(mc, yo.x / r * 31, yo.z / r * 31) + 8;
         float[] tarde = {0};
         CamaraCine.tomar(new CamaraCine.Toma() {
             private Vec3 mira;
 
             @Override
             public Vec3 donde(float t) {
-                float k = Ui.ease(Mth.clamp((t - CAMBIA) / 2.4F, 0, 1));
-                // de una a otra por encima, para no atravesar el piso ni las torres bajas
-                return p1.lerp(p2, k).add(0, Math.sin(k * Math.PI) * 12, 0);
+                float k = Mth.clamp((t - CAMBIA) / 3.2F, 0, 1), dentro = Ui.ease(Mth.clamp(k / 0.55F, 0, 1)), vuelta = Ui.ease(Mth.clamp((k - 0.35F) / 0.65F, 0, 1));
+                double g1 = a + Math.toRadians((lado > 0 ? 7 : -7) * (1 - dentro) + lado * vuelta), rr = Mth.lerp(dentro, 57, 31);
+                return new Vec3(Math.cos(g1) * rr, Mth.lerp(dentro, y1, y2) + Math.sin(dentro * Math.PI) * 5, Math.sin(g1) * rr);
             }
 
             @Override
