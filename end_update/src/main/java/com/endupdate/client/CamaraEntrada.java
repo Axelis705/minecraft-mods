@@ -42,6 +42,9 @@ public final class CamaraEntrada {
             return;
         }
         for (Guardian g : mc.level.getEntitiesOfClass(Guardian.class, mc.player.getBoundingBox().inflate(230))) {
+            if (g.momento() != Guardian.ENTRA && g.getId() == visto) {
+                visto = -1;
+            }
             if (g.momento() == Guardian.ENTRA && g.getId() != visto && !mc.player.isSpectator() && !CamaraCine.activa()) {
                 visto = g.getId();
                 empezar(mc, g);
@@ -59,9 +62,9 @@ public final class CamaraEntrada {
         double a = g.anguloDeEntrada(), c = Math.cos(a), s = Math.sin(a);
         Vec3 yo = mc.player.position();
         double r = Math.max(1, Math.hypot(yo.x, yo.z));
-        // primero, cerca de la orilla; luego, entre el portal y el jugador, que es hacia donde él mira al rugir
-        Vec3 uno = new Vec3(c * 50 - s * 12, 0, s * 50 + c * 12), dos = new Vec3(yo.x / r * 23, 0, yo.z / r * 23);
-        Vec3 p1 = uno.add(0, piso(mc, uno.x, uno.z) + 5, 0), p2 = dos.add(0, piso(mc, dos.x, dos.z) + 4.5, 0);
+        // primero, afuera del círculo de torres, cerca de la orilla; luego, entre el portal y el jugador, que es hacia donde él mira al rugir
+        Vec3 uno = new Vec3(c * 56 - s * 15, 0, s * 56 + c * 15), dos = new Vec3(yo.x / r * 31, 0, yo.z / r * 31);
+        Vec3 p1 = uno.add(0, piso(mc, uno.x, uno.z) + 9, 0), p2 = dos.add(0, piso(mc, dos.x, dos.z) + 8, 0);
         float[] tarde = {0};
         CamaraCine.tomar(new CamaraCine.Toma() {
             private Vec3 mira;
@@ -70,7 +73,7 @@ public final class CamaraEntrada {
             public Vec3 donde(float t) {
                 float k = Ui.ease(Mth.clamp((t - CAMBIA) / 2.4F, 0, 1));
                 // de una a otra por encima, para no atravesar el piso ni las torres bajas
-                return p1.lerp(p2, k).add(0, Math.sin(k * Math.PI) * 9, 0);
+                return p1.lerp(p2, k).add(0, Math.sin(k * Math.PI) * 12, 0);
             }
 
             @Override

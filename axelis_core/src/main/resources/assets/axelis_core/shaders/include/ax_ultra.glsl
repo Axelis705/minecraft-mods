@@ -43,6 +43,8 @@ vec3 luzUltra(vec3 rel, vec3 n, vec3 plana, vec2 luz, float blando, vec3 niebla,
         // lo que mira hacia abajo recibe la luz que rebota del piso
         vec3 rebote = SolColor * vec3(0.95, 1.0, 0.72) * SombraFuerza * 0.17 * (0.5 - 0.5 * n.y);
         c = cielo * (AmbColor * (1.0 - 0.22 * SombraFuerza) * (0.84 + 0.18 * n.y) + rebote + SolColor * 1.36 * cara * sol) + nada;
+        // debajo de los árboles rebota luz por todos lados: la sombra es oscura, pero no negra
+        c += AmbColor * vec3(0.92, 1.0, 0.94) * 0.105 * smoothstep(0.12, 0.75, luz.y) * (1.0 - smoothstep(0.75, 1.0, luz.y) * 0.6) * diaDe(SolReal.y) * (0.75 + 0.25 * n.y);
     }
     // cerca de una antorcha la luz es cálida y más fuerte; lejos se apaga antes
     return c + cerca * mix(vec3(0.92), BloqueColor * 1.10, smoothstep(0.10, 0.80, luz.x));

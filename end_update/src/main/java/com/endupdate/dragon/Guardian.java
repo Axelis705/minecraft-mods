@@ -595,6 +595,8 @@ public class Guardian extends Jefe {
     private void prepararEntrada() {
         ServerPlayer p = presa();
         anguloEntrada = (p == null ? 0 : Math.atan2(p.getZ(), p.getX())) + 2.5;
+        // por en medio de un hueco entre dos torres (hay una cada 36 grados)
+        anguloEntrada = Math.toRadians(Math.floor(Math.toDegrees(anguloEntrada) / 36) * 36 + 18);
         entityData.set(ORILLA, (float) anguloEntrada);
         presentado = true;
         ir(new Vec3(Math.cos(anguloEntrada) * 84, 6, Math.sin(anguloEntrada) * 84));
@@ -625,8 +627,8 @@ public class Guardian extends Jefe {
                 playSonido("minecraft:entity.ender_dragon.growl", 8F, 0.7F);
             }
         } else {
-            double y = piso + 14 + Math.sin(va * 0.33) * 0.5;
-            aire(new Vec3(0, va < T_CENTRO ? piso + 24 : y, 0), va < T_CENTRO ? 1.5 : 0.8, va < T_CENTRO ? 0.09 : 0.14);
+            double y = piso + 9 + Math.sin(va * 0.33) * 0.5;
+            aire(new Vec3(0, va < T_CENTRO ? piso + 20 : y, 0), va < T_CENTRO ? 1.5 : 0.8, va < T_CENTRO ? 0.09 : 0.14);
         }
         if (va % 21 == 5) {
             playSonido("minecraft:entity.ender_dragon.flap", 6F, 0.7F);

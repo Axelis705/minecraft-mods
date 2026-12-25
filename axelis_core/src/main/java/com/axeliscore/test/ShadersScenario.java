@@ -246,6 +246,14 @@ final class ShadersScenario {
             t.add("van lentos", 0, () -> com.axeliscore.shaders.client.Ajuste.fingir = f[n]);
             t.waitFor("se aligera al paso " + (n + 1), 30000, () -> com.axeliscore.shaders.client.Ajuste.nivel() == n + 1);
             t.photo("ligero_" + (n + 1), 1500, () -> com.axeliscore.shaders.client.Ajuste.fingir = 60);
+            t.add("medir", 6000, () -> {
+                ShadersCore.tiempos();
+                ShadersCore.medir = true;
+            });
+            t.add("medido", 50, () -> {
+                t.log("TIEMPOS aligerado " + (n + 1) + " " + ShadersCore.tiempos());
+                ShadersCore.medir = false;
+            });
         }
         t.add("sobran", 0, () -> com.axeliscore.shaders.client.Ajuste.fingir = 200);
         t.waitFor("recupera un paso", 60000, () -> com.axeliscore.shaders.client.Ajuste.nivel() < 3);
