@@ -1,0 +1,400 @@
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:enchantment Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block_entity_type Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:particle_type Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:menu Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:painting_variant Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_type Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_serializer Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:attribute Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:stat_type Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:command_argument_type Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:villager_profession Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:point_of_interest_type Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:memory_module_type Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sensor_type Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:schedule Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:activity Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/carver Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/feature Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:chunk_status Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/block_state_provider_type Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/foliage_placer_type Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/tree_decorator_type Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/biome Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:entity_data_serializers Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:global_loot_modifier_serializers Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:biome_modifier_serializers Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:fluid_type Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:structure_modifier_serializers Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:holder_set_type Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:display_contexts Sync: ACTIVE -> STAGING
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Applying holder lookups
+[17:18:32] [Render thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Holder lookups applied
+[17:18:32] [Render thread/DEBUG] [ne.mi.se.ServerLifecycleHooks/CORE]: Generating PackInfo named mod:forge for mod file /
+[17:18:32] [Render thread/DEBUG] [ne.mi.se.ServerLifecycleHooks/CORE]: Generating PackInfo named mod:axelis_core for mod file /home/runner/work/minecraft-mods/minecraft-mods/axelis_core/build/libs/axelis_core-2.1.0-dev.jar
+[17:18:32] [Render thread/DEBUG] [ne.mi.se.ServerLifecycleHooks/CORE]: Generating PackInfo named mod:end_update for mod file /home/runner/work/minecraft-mods/minecraft-mods/end_update/build/resources/main
+[17:18:33] [Render thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/server/commands/SummonCommand
+[17:18:33] [Render thread/INFO] [co.ax.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[17:18:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[17:18:33] [Worker-Main-2/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/raid/Raid
+[17:18:33] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[17:18:33] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 1280 advancements
+[17:18:34] [Render thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[17:18:34] [Render thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[17:18:34] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[17:18:34] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[17:18:34] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Loading configs type SERVER
+[17:18:34] [Server thread/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Built TOML config for ./saves/prueba/serverconfig/forge-server.toml
+[17:18:34] [Server thread/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Loaded TOML config file ./saves/prueba/serverconfig/forge-server.toml
+[17:18:34] [Server thread/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Watching TOML config file ./saves/prueba/serverconfig/forge-server.toml for changes
+[17:18:34] [Server thread/DEBUG] [ne.mi.co.ForgeConfig/FORGEMOD]: Loaded forge config file forge-server.toml
+[17:18:34] [Thread-3/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Config file forge-server.toml changed, sending notifies
+[17:18:34] [Thread-3/DEBUG] [ne.mi.co.ForgeConfig/FORGEMOD]: Forge config just got changed on the file system!
+[17:18:34] [Thread-3/DEBUG] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Config file forge-server.toml changed, sending notifies
+[17:18:34] [Thread-3/DEBUG] [ne.mi.co.ForgeConfig/FORGEMOD]: Forge config just got changed on the file system!
+[17:18:34] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/levelgen/PhantomSpawner
+[17:18:34] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/levelgen/PatrolSpawner
+[17:18:34] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/npc/CatSpawner
+[17:18:34] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/entity/ai/village/VillageSiege
+[17:18:34] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[17:18:36] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:18:36] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:18:36] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:18:36] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:18:36] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[17:18:37] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 68%
+[17:18:37] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[17:18:37] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 2743 ms
+[17:18:37] [Server thread/DEBUG] [io.ne.bu.AbstractByteBuf/]: -Dio.netty.buffer.checkAccessible: true
+[17:18:37] [Server thread/DEBUG] [io.ne.bu.AbstractByteBuf/]: -Dio.netty.buffer.checkBounds: true
+[17:18:37] [Server thread/DEBUG] [io.ne.ut.ResourceLeakDetectorFactory/]: Loaded default ResourceLeakDetector: io.netty.util.ResourceLeakDetector@3f4295ab
+[17:18:37] [Server thread/DEBUG] [ne.mi.co.tr.CoreModBaseTransformer/COREMOD]: Transforming net/minecraft/world/level/NaturalSpawner
+[17:18:37] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 6, from 10
+[17:18:37] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 5, from 0
+[17:18:37] [Render thread/DEBUG] [io.ne.ch.MultithreadEventLoopGroup/]: -Dio.netty.eventLoopThreads: 8
+[17:18:37] [Render thread/DEBUG] [io.ne.ut.in.InternalThreadLocalMap/]: -Dio.netty.threadLocalMap.stringBuilder.initialSize: 1024
+[17:18:37] [Render thread/DEBUG] [io.ne.ut.in.InternalThreadLocalMap/]: -Dio.netty.threadLocalMap.stringBuilder.maxSize: 4096
+[17:18:37] [Render thread/DEBUG] [io.ne.ch.ni.NioEventLoop/]: -Dio.netty.noKeySetOptimization: false
+[17:18:37] [Render thread/DEBUG] [io.ne.ch.ni.NioEventLoop/]: -Dio.netty.selectorAutoRebuildThreshold: 512
+[17:18:37] [Render thread/DEBUG] [io.ne.ut.in.PlatformDependent/]: org.jctools-core.MpscChunkedArrayQueue: available
+[17:18:37] [Render thread/DEBUG] [io.ne.ch.DefaultChannelId/]: -Dio.netty.processId: 4254 (auto-detected)
+[17:18:37] [Render thread/WARN] [io.ne.ut.in.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[17:18:37] [Render thread/DEBUG] [io.ne.ut.NetUtil/]: -Djava.net.preferIPv4Stack: false
+[17:18:37] [Render thread/DEBUG] [io.ne.ut.NetUtil/]: -Djava.net.preferIPv6Addresses: false
+[17:18:37] [Render thread/DEBUG] [io.ne.ut.NetUtilInitializations/]: Loopback interface: lo (lo, 0:0:0:0:0:0:0:1%lo)
+[17:18:37] [Render thread/DEBUG] [io.ne.ut.NetUtil/]: /proc/sys/net/core/somaxconn: 4096
+[17:18:37] [Render thread/DEBUG] [io.ne.ch.DefaultChannelId/]: -Dio.netty.machineId: 60:45:bd:ff:fe:4b:e3:a5 (auto-detected)
+[17:18:37] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.numHeapArenas: 8
+[17:18:37] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.numDirectArenas: 8
+[17:18:37] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.pageSize: 8192
+[17:18:37] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.maxOrder: 9
+[17:18:37] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.chunkSize: 4194304
+[17:18:37] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.smallCacheSize: 256
+[17:18:37] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.normalCacheSize: 64
+[17:18:37] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.maxCachedBufferCapacity: 32768
+[17:18:37] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.cacheTrimInterval: 8192
+[17:18:37] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.cacheTrimIntervalMillis: 0
+[17:18:37] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.useCacheForAllThreads: false
+[17:18:37] [Render thread/DEBUG] [io.ne.bu.PooledByteBufAllocator/]: -Dio.netty.allocator.maxCachedByteBuffersPerChunk: 1023
+[17:18:37] [Render thread/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.allocator.type: pooled
+[17:18:37] [Render thread/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.threadLocalDirectBufferSize: 0
+[17:18:37] [Render thread/DEBUG] [io.ne.bu.ByteBufUtil/]: -Dio.netty.maxThreadLocalCharBufferSize: 16384
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Starting local connection.
+[17:18:37] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.maxCapacityPerThread: 4096
+[17:18:37] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.ratio: 8
+[17:18:37] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.chunkSize: 32
+[17:18:37] [Netty Local Client IO #0/DEBUG] [io.ne.ut.Recycler/]: -Dio.netty.recycler.blocking: false
+[17:18:37] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Starting local connection.
+[17:18:37] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Sending ticking packet info 'net.minecraftforge.network.HandshakeMessages$S2CModData' to 'fml:handshake' sequence 0
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 0
+[17:18:37] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Sending ticking packet info 'net.minecraftforge.network.HandshakeMessages$S2CModList' to 'fml:handshake' sequence 1
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 1
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Logging into server with mod list [minecraft, forge, axelis_core, end_update]
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:loginwrapper' : Version test of 'FML3' from server : ACCEPTED
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:tier_sorting' : Version test of '1.0' from server : ACCEPTED
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'end_update:main' : Version test of '1' from server : ACCEPTED
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:handshake' : Version test of 'FML3' from server : ACCEPTED
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'axelis_core:main' : Version test of '2' from server : ACCEPTED
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:unregister' : Version test of 'FML3' from server : ACCEPTED
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:play' : Version test of 'FML3' from server : ACCEPTED
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:register' : Version test of 'FML3' from server : ACCEPTED
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'axelis_core:armas' : Version test of '1' from server : ACCEPTED
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:split' : Version test of '1.1' from server : ACCEPTED
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Accepting channel list from server
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Dispatching wrapped packet reply for channel fml:handshake with index 1
+[17:18:37] [Netty Server IO #1/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 1
+[17:18:37] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received client indexed reply 1 of type net.minecraftforge.network.HandshakeMessages$C2SModListReply
+[17:18:37] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received client connection with modlist [minecraft, forge, axelis_core, end_update]
+[17:18:37] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:loginwrapper' : Version test of 'FML3' from client : ACCEPTED
+[17:18:37] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:tier_sorting' : Version test of '1.0' from client : ACCEPTED
+[17:18:37] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'end_update:main' : Version test of '1' from client : ACCEPTED
+[17:18:37] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:handshake' : Version test of 'FML3' from client : ACCEPTED
+[17:18:37] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'axelis_core:main' : Version test of '2' from client : ACCEPTED
+[17:18:37] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:unregister' : Version test of 'FML3' from client : ACCEPTED
+[17:18:37] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'fml:play' : Version test of 'FML3' from client : ACCEPTED
+[17:18:37] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'minecraft:register' : Version test of 'FML3' from client : ACCEPTED
+[17:18:37] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'axelis_core:armas' : Version test of '1' from client : ACCEPTED
+[17:18:37] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Channel 'forge:split' : Version test of '1.1' from client : ACCEPTED
+[17:18:37] [Netty Server IO #1/DEBUG] [ne.mi.ne.NetworkRegistry/NETREGISTRY]: Accepting channel list from client
+[17:18:37] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Accepted client connection mod list
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Accepted server connection
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/REGISTRIES]: Expecting 19 registries: [minecraft:command_argument_type, minecraft:recipe_serializer, minecraft:sound_event, minecraft:particle_type, minecraft:villager_profession, minecraft:item, minecraft:potion, minecraft:painting_variant, forge:fluid_type, minecraft:block_entity_type, forge:display_contexts, minecraft:block, forge:entity_data_serializers, minecraft:mob_effect, minecraft:stat_type, minecraft:menu, minecraft:enchantment, minecraft:fluid, minecraft:entity_type]
+[17:18:37] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Sending ticking packet info 'Config forge-server.toml' to 'fml:handshake' sequence 2
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 2
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received config sync from server
+[17:18:37] [Netty Local Client IO #0/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Dispatching wrapped packet reply for channel fml:handshake with index 2
+[17:18:37] [Netty Server IO #1/DEBUG] [ne.mi.ne.LoginWrapper/FMLHANDSHAKE]: Recieved login wrapper packet event for channel fml:handshake with index 2
+[17:18:37] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received client indexed reply 2 of type net.minecraftforge.network.HandshakeMessages$C2SAcknowledge
+[17:18:37] [Netty Server IO #1/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Received acknowledgement from client
+[17:18:37] [Server thread/DEBUG] [ne.mi.ne.HandshakeHandler/FMLHANDSHAKE]: Handshake complete!
+[17:18:38] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
+[17:18:38] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:4056783a] logged in with entity id 1 at (0.5, -60.0, 9.5)
+[17:18:38] [Server thread/INFO] [minecraft/MinecraftServer]: Dev joined the game
+[17:18:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=15
+[17:18:38] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Creative Mode
+[17:18:38] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 2 advancements
+[17:18:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[17:18:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[17:18:39] [Server thread/DEBUG] [io.ne.ut.in.ThreadLocalRandom/]: -Dio.netty.initialSeedUniquifier: 0x19ddc3e62a853b7e
+[17:18:48] [Server thread/INFO] [minecraft/MinecraftServer]: The difficulty has been set to Normal
+[17:18:48] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule doMobSpawning is now set to: false
+[17:18:48] [Server thread/INFO] [minecraft/MinecraftServer]: Incorrect argument for command
+[17:18:48] [Server thread/INFO] [minecraft/MinecraftServer]: gamerule spawn_mobs false<--[HERE]
+[17:18:48] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule doImmediateRespawn is now set to: true
+[17:18:50] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-5, -5] chunks in minecraft:the_end from [-5, -5] to [5, 5] to be force loaded
+[17:18:50] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2284ms or 45 ticks behind
+[17:18:50] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [The End?]
+[17:18:50] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported Dev to 0.500000, 90.000000, 20.500000
+[17:18:50] [Server thread/INFO] [minecraft/IntegratedServer]: Saving and pausing game...
+[17:18:50] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[17:18:50] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[17:18:50] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[17:18:51] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [The End?]
+[17:18:51] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 17 advancements
+[17:18:51] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[17:18:51] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[17:18:51] [Server thread/INFO] [minecraft/EndDragonFight]: Scanning for legacy world dragon fight...
+[17:18:52] [Server thread/INFO] [minecraft/EndDragonFight]: Found that the dragon has not yet been killed in this world.
+[17:18:53] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE la campana espera en el centro, a la altura 64.0
+[17:18:53] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 21 advancements
+[17:18:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: aparece la campana
+[17:18:58] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: las torres cambian de aspecto
+[17:18:58] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el dragón todavía no existe
+[17:18:58] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el de Minecraft no está
+[17:18:58] [Server thread/INFO] [minecraft/MinecraftServer]: Set Dev's game mode to Survival Mode
+[17:18:58] [Server thread/INFO] [minecraft/MinecraftServer]: Applied effect Resistance to Dev
+[17:18:58] [Server thread/INFO] [minecraft/MinecraftServer]: Applied effect Saturation to Dev
+[17:18:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Survival Mode
+[17:19:00] [Server thread/INFO] [minecraft/MinecraftServer]: No items were found on player Dev
+[17:19:00] [Server thread/INFO] [minecraft/MinecraftServer]: Removed every effect from Dev
+[17:19:00] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Netherite Helmet]
+[17:19:00] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Netherite Chestplate]
+[17:19:00] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Netherite Leggings]
+[17:19:00] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has completed the challenge [Cover Me in Debris]
+[17:19:00] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Netherite Boots]
+[17:19:00] [Server thread/INFO] [minecraft/MinecraftServer]: Replaced a slot on Dev with [Netherite Sword]
+[17:19:00] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has completed the challenge [Cover Me in Debris]
+[17:19:00] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 24 advancements
+[17:19:01] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE dragón nuevo en el End, vida 1000.0, variante NORMAL
+[17:19:01] [Server thread/INFO] [minecraft/MinecraftServer]: END_DRAGON momento=vuela vida=1000/1000 fase=1 pos=66.4,4.0,-51.4 cadena=false portador=0 torres=0 etapa=0 cuenta=0 marca=false
+[17:19:02] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: lo veo
+[17:19:12] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: termina la entrada
+[17:19:12] [Server thread/INFO] [co.ax.AxelisCore/]: AXCORE_JEFE_FASE Ender Dragon fase=1
+[17:19:12] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 0 s: END_DRAGON momento=vuela vida=745/1000 fase=2 pos=-4.6,73.8,-1.0 cadena=true portador=0 torres=0 etapa=0 cuenta=0 marca=false; yo 20 de vida, 0 totems, 0 manzanas, recibí 0
+[17:19:23] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_completa_dos_c_00
+[17:19:27] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 15 s: END_DRAGON momento=rayo vida=745/1000 fase=2 pos=24.2,82.8,-17.7 cadena=true portador=0 torres=0 etapa=1 cuenta=0 marca=false; yo 20 de vida, 1 totems, 0 manzanas, recibí 0
+[17:19:42] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 30 s: END_DRAGON momento=forcejeo vida=745/1000 fase=2 pos=-12.3,70.3,14.7 cadena=true portador=1 torres=0 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 0 manzanas, recibí 0
+[17:19:57] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 45 s: END_DRAGON momento=forcejeo vida=745/1000 fase=2 pos=-7.1,70.5,25.2 cadena=true portador=1 torres=0 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 0 manzanas, recibí 4
+[17:20:08] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [With its own chain]
+[17:20:08] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE la cadena se enredó en la torre 3
+[17:20:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [With its own chain]
+[17:20:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT cadena fase 2: ENREDADA tras 26.0 s, torre 3, avance 0.99, 4 tirones, corrió 107, a 7.5 de la torre
+[17:20:08] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 28 advancements
+[17:20:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_completa_dos_c_01
+[17:20:10] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE el dragón se estrelló, vida 713.962
+[17:20:13] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 60 s: END_DRAGON momento=derribado vida=683/1000 fase=2 pos=-6.3,61.0,20.0 cadena=false portador=0 torres=1 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 0 manzanas, recibí 8
+[17:20:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 75 s: END_DRAGON momento=suelo vida=575/1000 fase=2 pos=-4.5,61.0,16.1 cadena=false portador=0 torres=1 etapa=0 cuenta=0 marca=false; yo 13 de vida, 1 totems, 0 manzanas, recibí 15
+[17:20:43] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 90 s: END_DRAGON momento=vuela vida=563/1000 fase=2 pos=-50.1,96.8,29.1 cadena=true portador=0 torres=1 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 1 manzanas, recibí 27
+[17:20:53] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_completa_dos_c_02
+[17:20:58] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 105 s: END_DRAGON momento=picado vida=563/1000 fase=2 pos=60.1,91.8,-4.6 cadena=true portador=0 torres=1 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 1 manzanas, recibí 27
+[17:21:13] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 120 s: END_DRAGON momento=forcejeo vida=563/1000 fase=2 pos=-39.7,69.3,6.4 cadena=true portador=1 torres=1 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 1 manzanas, recibí 27
+[17:21:28] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 135 s: END_DRAGON momento=forcejeo vida=563/1000 fase=2 pos=-20.2,70.2,28.7 cadena=true portador=1 torres=1 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 1 manzanas, recibí 32
+[17:21:33] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE la cadena se enredó en la torre 4
+[17:21:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT cadena fase 2: ENREDADA tras 25.1 s, torre 4, avance 1.00, 4 tirones, corrió 105, a 7.5 de la torre
+[17:21:36] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE el dragón se estrelló, vida 532.07104
+[17:21:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_completa_dos_c_03
+[17:21:40] [Server thread/INFO] [co.ax.AxelisCore/]: AXCORE_JEFE_FASE Ender Dragon fase=2
+[17:21:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 148 s: END_DRAGON momento=suelo vida=500/1000 fase=3 pos=-16.5,62.0,12.9 cadena=false portador=0 torres=2 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 1 manzanas, recibí 32
+[17:21:55] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 163 s: END_DRAGON momento=vuela vida=500/1000 fase=3 pos=9.6,83.5,33.3 cadena=true portador=0 torres=2 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 1 manzanas, recibí 33
+[17:22:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 178 s: END_DRAGON momento=nova vida=500/1000 fase=3 pos=14.1,81.1,4.9 cadena=false portador=0 torres=2 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 1 manzanas, recibí 33
+[17:22:19] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has reached the goal [In the shade]
+[17:22:19] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE supernova: alcanzados 0, cubiertos 1
+[17:22:19] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has reached the goal [In the shade]
+[17:22:19] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 28 advancements
+[17:22:20] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE el dragón se estrelló, vida 500.0
+[17:22:23] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_completa_dos_c_04
+[17:22:25] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 193 s: END_DRAGON momento=agotado vida=500/1000 fase=3 pos=12.6,61.0,-6.1 cadena=false portador=0 torres=2 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 1 manzanas, recibí 33
+[17:22:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 208 s: END_DRAGON momento=suelo vida=482/1000 fase=3 pos=1.6,61.0,-11.5 cadena=false portador=0 torres=2 etapa=0 cuenta=0 marca=false; yo 16 de vida, 1 totems, 2 manzanas, recibí 65
+[17:22:55] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 223 s: END_DRAGON momento=rayo vida=473/1000 fase=3 pos=-21.9,79.9,-20.5 cadena=true portador=0 torres=2 etapa=1 cuenta=0 marca=false; yo 20 de vida, 1 totems, 3 manzanas, recibí 76
+[17:23:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_completa_dos_c_05
+[17:23:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 238 s: END_DRAGON momento=vuela vida=473/1000 fase=3 pos=-71.4,87.2,-7.3 cadena=true portador=0 torres=2 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 3 manzanas, recibí 76
+[17:23:25] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 253 s: END_DRAGON momento=forcejeo vida=473/1000 fase=3 pos=16.2,72.1,-24.1 cadena=true portador=1 torres=2 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 3 manzanas, recibí 76
+[17:23:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 268 s: END_DRAGON momento=forcejeo vida=473/1000 fase=3 pos=19.8,71.5,-15.7 cadena=true portador=1 torres=2 etapa=0 cuenta=0 marca=false; yo 18 de vida, 1 totems, 3 manzanas, recibí 94
+[17:23:40] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[17:23:40] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[17:23:53] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_completa_dos_c_06
+[17:23:54] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE la cadena se enredó en la torre 9
+[17:23:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT cadena fase 3: ENREDADA tras 32.5 s, torre 9, avance 1.00, 6 tirones, corrió 129, a 6.6 de la torre
+[17:23:55] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 283 s: END_DRAGON momento=tiron vida=473/1000 fase=3 pos=25.2,67.8,-31.2 cadena=true portador=0 torres=3 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 4 manzanas, recibí 109
+[17:23:57] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE el dragón se estrelló, vida 442.79895
+[17:24:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 298 s: END_DRAGON momento=suelo vida=332/1000 fase=3 pos=16.3,62.0,-13.2 cadena=false portador=0 torres=3 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 4 manzanas, recibí 120
+[17:24:25] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 313 s: END_DRAGON momento=suelo vida=308/1000 fase=3 pos=9.7,61.0,-5.3 cadena=false portador=0 torres=3 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 5 manzanas, recibí 146
+[17:24:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_completa_dos_c_07
+[17:24:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 328 s: END_DRAGON momento=vuela vida=308/1000 fase=3 pos=-41.9,88.7,27.0 cadena=true portador=0 torres=3 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 5 manzanas, recibí 146
+[17:24:55] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 343 s: END_DRAGON momento=nova vida=308/1000 fase=3 pos=-2.2,72.3,-1.2 cadena=false portador=0 torres=3 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 5 manzanas, recibí 151
+[17:25:03] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE supernova: alcanzados 0, cubiertos 1
+[17:25:04] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE el dragón se estrelló, vida 307.8557
+[17:25:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 358 s: END_DRAGON momento=agotado vida=308/1000 fase=3 pos=13.8,61.0,-2.5 cadena=false portador=0 torres=3 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 5 manzanas, recibí 151
+[17:25:23] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_completa_dos_c_08
+[17:25:25] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 373 s: END_DRAGON momento=suelo vida=287/1000 fase=3 pos=15.6,60.0,5.1 cadena=false portador=0 torres=3 etapa=0 cuenta=0 marca=false; yo 14 de vida, 1 totems, 6 manzanas, recibí 182
+[17:25:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 388 s: END_DRAGON momento=rayo vida=278/1000 fase=3 pos=-28.0,80.8,-11.0 cadena=true portador=0 torres=3 etapa=1 cuenta=0 marca=false; yo 20 de vida, 1 totems, 6 manzanas, recibí 182
+[17:25:55] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 403 s: END_DRAGON momento=vuela vida=278/1000 fase=3 pos=-65.4,96.1,4.3 cadena=true portador=0 torres=3 etapa=0 cuenta=0 marca=false; yo 17 de vida, 1 totems, 7 manzanas, recibí 193
+[17:26:08] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_completa_dos_c_09
+[17:26:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 418 s: END_DRAGON momento=forcejeo vida=278/1000 fase=3 pos=-16.6,69.9,-33.7 cadena=true portador=1 torres=3 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 7 manzanas, recibí 195
+[17:26:25] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 433 s: END_DRAGON momento=forcejeo vida=278/1000 fase=3 pos=-8.6,69.5,-23.4 cadena=true portador=1 torres=3 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 7 manzanas, recibí 207
+[17:26:40] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 448 s: END_DRAGON momento=forcejeo vida=278/1000 fase=3 pos=-22.8,68.5,-48.9 cadena=true portador=1 torres=3 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 7 manzanas, recibí 211
+[17:26:53] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE la cadena se enredó en la torre 7
+[17:26:53] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT cadena fase 3: ENREDADA tras 47.3 s, torre 7, avance 1.00, 9 tirones, corrió 180, a 9.2 de la torre
+[17:26:53] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_completa_dos_c_10
+[17:26:55] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE el dragón se estrelló, vida 250.0
+[17:26:56] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 463 s: END_DRAGON momento=derribado vida=250/1000 fase=3 pos=-3.8,60.0,-20.7 cadena=false portador=0 torres=4 etapa=0 cuenta=0 marca=true; yo 19 de vida, 1 totems, 7 manzanas, recibí 215
+[17:26:59] [Server thread/INFO] [co.ax.AxelisCore/]: AXCORE_JEFE_FASE Ender Dragon fase=3
+[17:26:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 466 s: END_DRAGON momento=suelo vida=250/1000 fase=4 pos=-3.8,60.0,-20.7 cadena=false portador=0 torres=4 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 7 manzanas, recibí 215
+[17:27:14] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 481 s: END_DRAGON momento=picado vida=250/1000 fase=4 pos=43.6,79.7,54.4 cadena=false portador=0 torres=4 etapa=1 cuenta=0 marca=false; yo 20 de vida, 1 totems, 7 manzanas, recibí 215
+[17:27:29] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 496 s: END_DRAGON momento=nova vida=250/1000 fase=4 pos=0.5,64.5,0.5 cadena=false portador=0 torres=4 etapa=1 cuenta=69 marca=false; yo 20 de vida, 1 totems, 7 manzanas, recibí 215
+[17:27:32] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE supernova: alcanzados 0, cubiertos 1
+[17:27:33] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE el dragón se estrelló, vida 250.0
+[17:27:38] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_completa_dos_c_11
+[17:27:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 511 s: END_DRAGON momento=suelo vida=234/1000 fase=4 pos=-11.7,60.0,-10.3 cadena=false portador=0 torres=4 etapa=0 cuenta=0 marca=false; yo 15 de vida, 1 totems, 7 manzanas, recibí 218
+[17:27:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 526 s: END_DRAGON momento=suelo vida=181/1000 fase=4 pos=-12.4,60.0,-7.2 cadena=false portador=0 torres=4 etapa=0 cuenta=0 marca=false; yo 10 de vida, 1 totems, 8 manzanas, recibí 257
+[17:28:14] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 542 s: END_DRAGON momento=picado vida=175/1000 fase=4 pos=46.6,81.9,-49.0 cadena=false portador=0 torres=4 etapa=1 cuenta=0 marca=false; yo 20 de vida, 1 totems, 8 manzanas, recibí 257
+[17:28:24] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_completa_dos_c_12
+[17:28:29] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 557 s: END_DRAGON momento=nova vida=175/1000 fase=4 pos=0.5,64.5,0.5 cadena=false portador=0 torres=4 etapa=1 cuenta=84 marca=false; yo 20 de vida, 1 totems, 8 manzanas, recibí 257
+[17:28:33] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE supernova: alcanzados 0, cubiertos 1
+[17:28:34] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE el dragón se estrelló, vida 175.37933
+[17:28:40] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[17:28:40] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[17:28:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 572 s: END_DRAGON momento=suelo vida=170/1000 fase=4 pos=-11.1,61.0,11.7 cadena=false portador=0 torres=4 etapa=0 cuenta=0 marca=false; yo 17 de vida, 1 totems, 8 manzanas, recibí 257
+[17:28:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 587 s: END_DRAGON momento=suelo vida=117/1000 fase=4 pos=-10.0,61.0,9.7 cadena=false portador=0 torres=4 etapa=0 cuenta=0 marca=false; yo 18 de vida, 1 totems, 9 manzanas, recibí 292
+[17:29:09] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_completa_dos_c_13
+[17:29:14] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 602 s: END_DRAGON momento=picado vida=106/1000 fase=4 pos=44.8,82.5,-51.3 cadena=false portador=0 torres=4 etapa=1 cuenta=0 marca=false; yo 20 de vida, 1 totems, 9 manzanas, recibí 292
+[17:29:29] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 617 s: END_DRAGON momento=nova vida=106/1000 fase=4 pos=0.5,64.4,0.5 cadena=false portador=0 torres=4 etapa=1 cuenta=89 marca=false; yo 20 de vida, 1 totems, 9 manzanas, recibí 292
+[17:29:33] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE supernova: alcanzados 0, cubiertos 1
+[17:29:34] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE el dragón se estrelló, vida 106.088715
+[17:29:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 632 s: END_DRAGON momento=suelo vida=101/1000 fase=4 pos=6.5,60.0,12.2 cadena=false portador=0 torres=4 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 9 manzanas, recibí 292
+[17:29:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_completa_dos_c_14
+[17:29:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 647 s: END_DRAGON momento=suelo vida=53/1000 fase=4 pos=7.0,60.0,11.1 cadena=false portador=0 torres=4 etapa=0 cuenta=0 marca=false; yo 19 de vida, 1 totems, 10 manzanas, recibí 307
+[17:30:14] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 662 s: END_DRAGON momento=picado vida=42/1000 fase=4 pos=-58.7,88.1,-20.1 cadena=false portador=0 torres=4 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 10 manzanas, recibí 312
+[17:30:29] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 677 s: END_DRAGON momento=nova vida=42/1000 fase=4 pos=0.4,64.8,0.6 cadena=false portador=0 torres=4 etapa=1 cuenta=102 marca=false; yo 20 de vida, 1 totems, 10 manzanas, recibí 312
+[17:30:34] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE supernova: alcanzados 0, cubiertos 1
+[17:30:35] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE el dragón se estrelló, vida 42.128124
+[17:30:39] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_completa_dos_c_15
+[17:30:44] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 692 s: END_DRAGON momento=suelo vida=42/1000 fase=4 pos=3.1,61.0,-12.4 cadena=false portador=0 torres=4 etapa=0 cuenta=0 marca=false; yo 20 de vida, 1 totems, 10 manzanas, recibí 312
+[17:30:59] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT 707 s: END_DRAGON momento=suelo vida=10/1000 fase=4 pos=7.7,61.0,-4.7 cadena=false portador=0 torres=4 etapa=0 cuenta=0 marca=false; yo 14 de vida, 1 totems, 11 manzanas, recibí 358
+[17:31:03] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 56 advancements
+[17:31:10] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [Monster Hunter]
+[17:31:10] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has made the advancement [Free the End]
+[17:31:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Monster Hunter]
+[17:31:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has made the advancement [Free the End]
+[17:31:11] [Server thread/INFO] [co.en.EndUpdate/]: END_UPDATE el dragón murió (primera vez: true)
+[17:31:11] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has reached the goal [The last guardian]
+[17:31:11] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has completed the challenge [No one fell]
+[17:31:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has reached the goal [The last guardian]
+[17:31:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has completed the challenge [No one fell]
+[17:31:11] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 61 advancements
+[17:31:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT GANO en 723 s: 1 totems, 11 manzanas, 4 cadenas, daño recibido 361; tiempos vuela=114s baja=10s flota=18s forcejeo=130s tiron=6s cae=9s derribado=19s levanta=19s suelo=161s despega=10s picado=60s rayo=52s nova=59s agotado=36s
+[17:31:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT golpes: despega x1=1(máx 0.7) forcejeo x12=63(máx 7.6) nova x3=1(máx 0.4) picado x2=10(máx 9.5) suelo x4=18(máx 8.4) suelo:aletazo x4=13(máx 4.7) suelo:coletazo x4=31(máx 10.9) suelo:espinas x4=37(máx 11.4) suelo:latigazo x1=11(máx 10.7) suelo:llamarada x2=7(máx 3.3) suelo:mordida x7=64(máx 11.1) suelo:rugido x5=32(máx 8.0) suelo:zarpazo x19=62(máx 4.6) tiron x1=4(máx 3.9) vuela x3=9(máx 5.3) 
+[17:31:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT tiempos: vuela=114s baja=10s flota=18s forcejeo=130s tiron=6s cae=9s derribado=19s levanta=19s suelo=161s despega=10s picado=60s rayo=52s nova=59s agotado=36s; atorado 7
+[17:31:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: le gana
+[17:31:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT golpes: despega x1=1(máx 0.7) forcejeo x12=63(máx 7.6) nova x3=1(máx 0.4) picado x2=10(máx 9.5) suelo x4=18(máx 8.4) suelo:aletazo x4=13(máx 4.7) suelo:coletazo x4=31(máx 10.9) suelo:espinas x4=37(máx 11.4) suelo:latigazo x1=11(máx 10.7) suelo:llamarada x2=7(máx 3.3) suelo:mordida x7=64(máx 11.1) suelo:rugido x5=32(máx 8.0) suelo:zarpazo x19=62(máx 4.6) tiron x1=4(máx 3.9) vuela x3=9(máx 5.3) 
+[17:31:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST BOT tiempos: vuela=114s baja=10s flota=18s forcejeo=130s tiron=6s cae=9s derribado=19s levanta=19s suelo=161s despega=10s picado=60s rayo=52s nova=59s agotado=36s; atorado 7
+[17:31:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST inventario: 1 netherite_sword, 1 colmillo, 3 escama, 1 netherite_boots, 1 netherite_leggings, 1 netherite_chestplate, 1 netherite_helmet, 1 totem_of_undying, 
+[17:31:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: me dio el Colmillo
+[17:31:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: me dio escamas
+[17:31:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: logro cadena
+[17:31:15] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: logro guardian
+[17:31:17] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto end_update_completa_dos_c_premio
+[17:31:18] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=17 fallos=0
+[17:31:18] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[17:31:18] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Disconnected
+[17:31:18] [Server thread/INFO] [minecraft/MinecraftServer]: Dev left the game
+[17:31:18] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[17:31:18] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[17:31:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[17:31:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[17:31:19] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[17:31:19] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[17:31:19] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[17:31:19] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: Gathering id map for writing to world save world
+[17:31:19] [Server thread/DEBUG] [ne.mi.co.ForgeHooks/WP]: ID Map collection complete world
+[17:31:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[17:31:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[17:31:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[17:31:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: Reverting to FROZEN data state.
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:fluid Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:item Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:mob_effect Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sound_event Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:potion Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:enchantment Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:entity_type Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:block_entity_type Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:particle_type Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:menu Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:painting_variant Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_type Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:recipe_serializer Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:attribute Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:stat_type Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:command_argument_type Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:villager_profession Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:point_of_interest_type Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:memory_module_type Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:sensor_type Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:schedule Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:activity Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/carver Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/feature Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:chunk_status Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/block_state_provider_type Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/foliage_placer_type Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/tree_decorator_type Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry minecraft:worldgen/biome Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:entity_data_serializers Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:global_loot_modifier_serializers Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:biome_modifier_serializers Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:fluid_type Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:structure_modifier_serializers Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:holder_set_type Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ForgeRegistry/REGISTRIES]: Registry forge:display_contexts Sync: ACTIVE -> FROZEN
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Applying holder lookups
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.ObjectHolderRegistry/REGISTRIES]: Holder lookups applied
+[17:31:19] [Server thread/DEBUG] [ne.mi.re.GameData/REGISTRIES]: FROZEN state restored.
+[17:31:19] [Server thread/DEBUG] [ne.mi.fm.co.ConfigTracker/CONFIG]: Unloading configs type SERVER
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1798219089668.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.8/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 13m 13s
+10 actionable tasks: 3 executed, 7 up-to-date
