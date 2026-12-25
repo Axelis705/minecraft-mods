@@ -1,0 +1,13 @@
+{
+ "model": {
+  "type": "minecraft:special",
+  "base": "end_update:item/corazon_base",
+  "model": {
+   "type": "axelis_core:geo",
+   "geo": "end_update:geo/corazon.geo.json",
+   "textura": "end_update:textures/objeto/corazon_tormenta.png",
+   "geo_brillo": "end_update:geo/corazon_brillo.geo.json",
+   "textura_brillo": "end_update:textures/objeto/corazon_tormenta_brillo.png"
+  }
+ }
+}

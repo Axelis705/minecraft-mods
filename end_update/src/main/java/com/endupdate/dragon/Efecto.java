@@ -39,8 +39,10 @@ public class Efecto extends Entity {
 
     // ---- (servidor)
     private Guardian dueno;
-    private float dano;
-    private final Set<UUID> tocados = new HashSet<>();
+    /** Si lo soltó un jugador (con el Colmillo): les pega a las criaturas, no a los jugadores, y cada quien recibe uno solo por golpe. */
+    private net.minecraft.server.level.ServerPlayer mano;
+    private float dano, alcance;
+    private Set<UUID> tocados = new HashSet<>();
     // ---- (cliente) para dibujar sin saltos
     public Vec3 hastaAntes;
 
@@ -51,6 +53,41 @@ public class Efecto extends Entity {
         this.noCulling = true;
         //#endif
         setNoGravity(true);
+    }
+
+    /** Lo suelta un jugador. {@code a}: cuándo pega (o cuánto dura el fuego); {@code medida}: su altura o radio; {@code ya}: a quiénes ya les pegó este golpe. */
+    public static Efecto deJugador(net.minecraft.server.level.ServerPlayer p, Variante v, int tipo, Vec3 q, int a, float medida, float alcance, float dano, Set<UUID> ya) {
+        Efecto e = Plat.create(EndUpdate.EFECTO.get(), (ServerLevel) p.level());
+        e.setPos(q.x, q.y, q.z);
+        e.entityData.set(TIPO, tipo);
+        e.entityData.set(VARIANTE, v.ordinal());
+        e.entityData.set(DURA, tipo == FUEGO ? a : tipo == ESTALLIDO ? 22 : a + (tipo == ESPINA || v == Variante.ESCARCHA ? 26 : 18));
+        e.entityData.set(A, tipo == FUEGO || tipo == ESTALLIDO ? medida : (float) Math.max(1, a));
+        e.entityData.set(B, tipo == ESTALLIDO ? 1F : medida);
+        e.mano = p;
+        e.dano = dano;
+        e.alcance = alcance;
+        if (ya != null) {
+            e.tocados = ya;
+        }
+        p.level().addFreshEntity(e);
+        return e;
+    }
+
+    private void herir(ServerLevel l, double r, double alto) {
+        for (net.minecraft.world.entity.LivingEntity x : l.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, new net.minecraft.world.phys.AABB(position(), position()).inflate(r, alto, r))) {
+            double d = Math.hypot(x.getX() - getX(), x.getZ() - getZ()) - x.getBbWidth() / 2;
+            if (d > r || !x.isAlive() || x == mano || x instanceof net.minecraft.world.entity.decoration.ArmorStand || x.isAlliedTo(mano) || x instanceof Player p && !mano.canHarmPlayer(p)
+                    || x instanceof net.minecraft.world.entity.TamableAnimal t && t.isOwnedBy(mano) || tipo() != FUEGO && !tocados.add(x.getUUID())) {
+                continue;
+            }
+            Plat.sinInvulnerable(x);
+            float n = tipo() == ESTALLIDO ? dano * (float) (1 - 0.55 * Math.max(0, d) / r) : dano;
+            if (Combate.danar(x, l.damageSources().playerAttack(mano), n)) {
+                variante().dejar(x);
+                Combate.empujarDesde(x, tipo() == ESTALLIDO ? position() : mano.position(), tipo() == ESTALLIDO ? 1.3 : 0.35, tipo() == FUEGO ? 0 : 0.5);
+            }
+        }
     }
 
     private static Efecto nuevo(Guardian g, int tipo, Vec3 p, int dura, float a, float b, float dano) {
@@ -159,15 +196,22 @@ public class Efecto extends Entity {
             return;
         }
         ServerLevel l = (ServerLevel) level();
-        if (dueno == null || dueno.isRemoved() || tickCount > dura()) {
+        if ((dueno == null || dueno.isRemoved()) && (mano == null || mano.isRemoved()) || tickCount > dura()) {
             discard();
             return;
         }
         int t = tipo();
+        if (mano != null) {
+            if ((t == ESPINA || t == COLUMNA) && tickCount == (int) a() || t == ESTALLIDO && tickCount == 2) {
+                herir(l, alcance, t == ESTALLIDO ? 5 : 3);
+            } else if (t == FUEGO && tickCount > 4 && tickCount % 10 == 0) {
+                herir(l, alcance, 1.2);
+            }
+        }
         if ((t == AGUJA || t == ESPINA) && tickCount == (int) a()) {
             Combate.sonido(l, position(), t == AGUJA ? "end_update:cristal.clava" : "end_update:cristal.brota", 1.6F, 0.85F + random.nextFloat() * 0.3F);
             Fx.shakeNear(this, 9, 0.35F, 8);
-            if (t == AGUJA && variante() != Variante.NORMAL) {
+            if (t == AGUJA && dueno != null && variante() != Variante.NORMAL) {
                 Ataques.alClavarse(dueno, l, position());
             }
         } else if ((t == AGUJA || t == ESPINA) && tickCount == dura() - 1) {
@@ -179,14 +223,14 @@ public class Efecto extends Entity {
             Fx.shakeNear(this, 14, v == Variante.TORMENTA ? 0.7F : 0.4F, 8);
         } else if (t == COLUMNA && variante() == Variante.ESCARCHA && tickCount == dura() - 1) {
             Combate.sonido(l, position(), "end_update:cristal.rompe", 1.2F, 0.8F + random.nextFloat() * 0.2F);
-        } else if (t == FUEGO && tickCount > 6 && tickCount % 10 == 0) {
+        } else if (t == FUEGO && dueno != null && tickCount > 6 && tickCount % 10 == 0) {
             for (Player p : l.players()) {
                 double dx = p.getX() - getX(), dz = p.getZ() - getZ();
                 if (Combate.blanco(dueno, p) && dx * dx + dz * dz < (a() + 0.3) * (a() + 0.3) && Math.abs(p.getY() - getY()) < 1.3) {
                     dueno.pegar(p, dano);
                 }
             }
-        } else if (t == ONDA) {
+        } else if (t == ONDA && dueno != null) {
             double r = a() * tickCount;
             for (Player p : l.players()) {
                 double d = Math.hypot(p.getX() - getX(), p.getZ() - getZ());

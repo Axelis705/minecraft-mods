@@ -60,12 +60,33 @@ public final class AvisosPelea {
         Minecraft mc = Minecraft.getInstance();
         Guardian d = BarraDragon.actual(mc);
         float t = Ui.tiempo();
+        colmillo(g, w, h, mc, t);
         if (d == null) {
             sale = 0;
             return;
         }
         nova(g, w, d, t);
         cadena(g, w, h, mc, d, t);
+    }
+
+    /** Mientras se carga el Colmillo: un arco de cuentas alrededor de la mira que se cierra, y destella cuando la estrella está lista. */
+    private static void colmillo(G g, int w, int h, Minecraft mc, float t) {
+        if (mc.player == null || !mc.player.isUsingItem() || !(mc.player.getUseItem().getItem() instanceof com.endupdate.objeto.ColmilloItem c)) {
+            return;
+        }
+        int usa = mc.player.getTicksUsingItem(), n = 20, cx = w / 2, cy = h / 2;
+        if (usa < 4) {
+            return;
+        }
+        float k = Mth.clamp(usa / (float) com.endupdate.objeto.ColmilloItem.CARGA, 0, 1), late = 0.5F + 0.5F * Mth.sin(t * 18);
+        int fuerte = 0xFF000000 | c.variante.fuerte, claro = 0xFF000000 | c.variante.claro;
+        for (int i = 0; i < n; i++) {
+            double a = -Math.PI / 2 + i * Math.PI * 2 / n + (k >= 1 ? t * 1.2 : 0);
+            int x = cx + (int) Math.round(Math.cos(a) * 13), y = cy + (int) Math.round(Math.sin(a) * 13);
+            boolean ya = i < k * n;
+            g.fill(x - 1, y - 1, x + 1, y + 1, Ui.alpha(Axelis.NEGRO, 0.45F));
+            g.fill(x - 1, y - 1, x + (ya ? 1 : 0), y + (ya ? 1 : 0), ya ? Ui.mix(fuerte, k >= 1 ? 0xFFFFFFFF : claro, k >= 1 ? late * 0.7F : i / (float) n) : Ui.alpha(0xFFFFFFFF, 0.22F));
+        }
     }
 
     private static void nova(G g, int w, Guardian d, float t) {

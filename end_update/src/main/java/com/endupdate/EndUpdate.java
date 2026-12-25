@@ -64,6 +64,7 @@ public class EndUpdate {
         //#endif
         com.axeliscore.AxelisCore.onServerTick(com.endupdate.dragon.Pelea::tick);
         ENTIDADES.register(bus);
+        com.endupdate.objeto.Objetos.registrar(bus);
         dragonNuevo();
         entrada();
     }

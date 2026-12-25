@@ -1,0 +1,9 @@
+{
+ "replace": false,
+ "values": [
+  "end_update:colmillo",
+  "end_update:colmillo_brasa",
+  "end_update:colmillo_escarcha",
+  "end_update:colmillo_tormenta"
+ ]
+}

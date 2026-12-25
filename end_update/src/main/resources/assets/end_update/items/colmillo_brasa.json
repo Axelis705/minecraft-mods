@@ -1,0 +1,13 @@
+{
+ "model": {
+  "type": "minecraft:special",
+  "base": "end_update:item/colmillo_base",
+  "model": {
+   "type": "axelis_core:geo",
+   "geo": "end_update:geo/colmillo.geo.json",
+   "textura": "end_update:textures/objeto/colmillo_brasa.png",
+   "geo_brillo": "end_update:geo/colmillo_brillo.geo.json",
+   "textura_brillo": "end_update:textures/objeto/colmillo_brasa_brillo.png"
+  }
+ }
+}

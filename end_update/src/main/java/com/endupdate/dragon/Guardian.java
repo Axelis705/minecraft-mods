@@ -286,21 +286,7 @@ public class Guardian extends Jefe {
     /** Cada variante deja lo suyo en cada golpe: fuego, frío o una sacudida. */
     @Override
     public void alPegar(LivingEntity a, DamageSource src, float cantidad) {
-        switch (variante()) {
-            case BRASA -> Ver.encender(a, 3);
-            case ESCARCHA -> {
-                a.setTicksFrozen(Math.min(a.getTicksRequiredToFreeze() + 90, a.getTicksFrozen() + 110));
-                a.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 40, 1));
-            }
-            case TORMENTA -> {
-                a.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 60, 0));
-                if (level() instanceof ServerLevel l) {
-                    l.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, a.getX(), a.getY() + 1, a.getZ(), 26, 0.4, 0.7, 0.4, 0.4);
-                }
-            }
-            default -> {
-            }
-        }
+        variante().dejar(a);
     }
 
     @Override
@@ -411,6 +397,29 @@ public class Guardian extends Jefe {
             }
         }
         return false;
+    }
+
+    /** A cada quien lo suyo: la primera vez que alguien lo vence, un Colmillo; y de cada variante, su corazón. */
+    private void premiar(ServerLevel l) {
+        for (ServerPlayer p : List.copyOf(l.players())) {
+            if (p.isSpectator() || Math.hypot(p.getX(), p.getZ()) > 220) {
+                continue;
+            }
+            if (p.addTag("end_update.colmillo")) {
+                dar(p, com.endupdate.objeto.Objetos.COLMILLO.get(Variante.NORMAL).get());
+            }
+            if (variante() != Variante.NORMAL) {
+                dar(p, com.endupdate.objeto.Objetos.CORAZON.get(variante()).get());
+            }
+        }
+    }
+
+    private void dar(ServerPlayer p, net.minecraft.world.item.Item i) {
+        net.minecraft.world.item.ItemStack st = new net.minecraft.world.item.ItemStack(i);
+        Fx.toastAxelis(p, st.copy(), Component.translatable("end_update.premio"), st.getHoverName(), variante().claro);
+        if (!p.getInventory().add(st)) {
+            p.level().addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(p.level(), p.getX(), p.getY() + 0.5, p.getZ(), st));
+        }
     }
 
     /** (Pruebas) Sus agujas, ahora mismo. */
@@ -1785,6 +1794,7 @@ public class Guardian extends Jefe {
             if (deathTime + 1 >= T_MUERTE && !isRemoved()) {
                 l.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + 2, getZ(), 6, 5, 1, 5, 0);
                 Pelea.murio(this, l);
+                premiar(l);
             }
         }
         super.tickDeath();

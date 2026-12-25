@@ -392,7 +392,7 @@ def variantes():
         for y in range(im.height):
             for x in range(im.width):
                 c = px[x, y]
-                if c[3] == 0 or not (x < 48 and y < 44):
+                if c[3] == 0 or y >= 60:
                     continue
                 h, s, b = colorsys.rgb_to_hsv(*[q / 255 for q in c[:3]])
                 if not 0.60 < h < 0.95 or s < 0.12:

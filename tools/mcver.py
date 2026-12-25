@@ -183,6 +183,9 @@ def recipe(obj, mc):
             r["ingredients"] = [ingredient(i) for i in r["ingredients"]]
         if "ingredient" in r:
             r["ingredient"] = ingredient(r["ingredient"])
+        for k in ("template", "base", "addition"):          # la mesa de herrería
+            if k in r:
+                r[k] = ingredient(r[k])
     return r
 
 

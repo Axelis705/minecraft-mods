@@ -26,7 +26,7 @@ public class CoreItem extends Item {
         super(props);
     }
 
-    private net.minecraft.resources.ResourceLocation geo3d, tex3d;
+    private net.minecraft.resources.ResourceLocation geo3d, tex3d, geoBrillo, texBrillo;
 
     /**
      * Se dibuja con un modelo de Blockbench (geo.json; en la carpeta del estudio también .bbmodel) en la mano, en el suelo, en los marcos
@@ -38,6 +38,24 @@ public class CoreItem extends Item {
         this.geo3d = geo;
         this.tex3d = textura;
         return this;
+    }
+
+    /**
+     * Lo que le brilla a plena luz, encima del modelo: otro geo (con los mismos huesos; lo normal es que traiga solo las piezas que
+     * brillan) y su textura. En 26.x se ponen en el json del objeto como {@code "geo_brillo"} y {@code "textura_brillo"}.
+     */
+    public CoreItem brillo3d(net.minecraft.resources.ResourceLocation geo, net.minecraft.resources.ResourceLocation textura) {
+        this.geoBrillo = geo;
+        this.texBrillo = textura;
+        return this;
+    }
+
+    public net.minecraft.resources.ResourceLocation geoBrillo() {
+        return geoBrillo;
+    }
+
+    public net.minecraft.resources.ResourceLocation texBrillo() {
+        return texBrillo;
     }
 
     /** El modelo 3D (null si se dibuja normal). */

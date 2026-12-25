@@ -36,6 +36,25 @@ public enum Variante {
         return NORMAL;
     }
 
+    /** (Servidor) Lo que le deja a quien le pega: fuego, frío o una sacudida. */
+    public void dejar(net.minecraft.world.entity.LivingEntity a) {
+        switch (this) {
+            case BRASA -> com.endupdate.Ver.encender(a, 3);
+            case ESCARCHA -> {
+                a.setTicksFrozen(Math.min(a.getTicksRequiredToFreeze() + 90, a.getTicksFrozen() + 110));
+                a.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 40, 1));
+            }
+            case TORMENTA -> {
+                a.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 60, 0));
+                if (a.level() instanceof net.minecraft.server.level.ServerLevel l) {
+                    l.sendParticles(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, a.getX(), a.getY() + 1, a.getZ(), 26, 0.4, 0.7, 0.4, 0.4);
+                }
+            }
+            default -> {
+            }
+        }
+    }
+
     /** El sufijo de sus texturas. */
     public String sufijo() {
         return id.isEmpty() ? "" : "_" + id;

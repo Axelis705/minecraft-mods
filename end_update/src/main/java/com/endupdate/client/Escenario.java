@@ -41,6 +41,7 @@ public final class Escenario {
         ClientTest.scenario("end_update_dos", Escenario::fases);
         ClientTest.scenario("end_update_ultra", Escenario::ultra);
         ClientTest.scenario("end_update_variantes", Escenario::variantes);
+        ClientTest.scenario("end_update_objetos", Escenario::objetos);
     }
 
     // ------------------------------------------------------------------ ayudas
@@ -555,6 +556,149 @@ public final class Escenario {
         }
     }
 
+    // ------------------------------------------------------------------ lo que deja
+
+    /** El Colmillo y los corazones: en la mano, en el inventario, su cuadro y sus poderes contra unos zombis. */
+    private static void objetos(ClientTest.Script t) {
+        //#if MC >= 1.21 && MC < 26.1
+        //$$ t.add("recargar", 6000, () -> t.cmd("reload"));
+        //#endif
+        t.add("preparar", 6000, () -> {
+            t.hud(false);
+            t.cmd("difficulty normal");
+            t.cmd("gamerule doMobSpawning false");
+            t.cmd("gamerule spawn_mobs false");
+            t.cmd("gamerule doDaylightCycle false");
+            t.cmd("gamerule advance_time false");
+            t.cmd("time set 14000");
+            t.cmd("kill @e[type=!player]");
+            t.cmd("gamemode creative @a");
+            t.cmd("tp @a 0.5 ~ 0.5 0 0");
+        });
+        String[] v = {"", "_brasa", "_escarcha", "_tormenta"};
+        for (String q : v) {
+            String n = q.isEmpty() ? "normal" : q.substring(1);
+            t.add("dar " + n, 600, () -> {
+                t.cmd("clear @a");
+                t.cmd("give @a end_update:colmillo" + q);
+            });
+            t.add("en primera", 700, () -> {
+                ojos();
+                MC.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON);
+                MC.player.setYRot(0);
+                MC.player.setXRot(4);
+                t.hud(false);
+            });
+            t.add("primera foto", 500, () -> t.shot("o_" + n + "_mano"));
+            t.photo("o_" + n + "_tercera", 500, () -> {
+                Vec3 p = MC.player.position();
+                ver(p.add(2.0, 1.7, 2.4), p.add(0, 1.05, 0));
+            });
+            t.add("zombis", 100, () -> {
+                t.cmd("kill @e[type=minecraft:zombie]");
+                for (int i = 0; i < 5; i++) {
+                    t.cmd("execute at @p run summon minecraft:zombie ~ ~ ~" + (4 + i * 2.5) + " {NoAI:1b,Silent:1b,PersistenceRequired:1b,Health:20f}");
+                }
+            });
+            t.add("camara", 600, () -> {
+                Vec3 p = MC.player.position();
+                ver(p.add(11, 5.5, 3), p.add(0, 1.2, 8));
+            });
+            float[] antes = {0};
+            t.add("clava", 200, () -> MC.getSingleplayerServer().execute(() -> {
+                antes[0] = vidaZombis();
+                usar(4);
+            }));
+            t.add("espinas foto", 420, () -> t.shot("o_" + n + "_espinas"));
+            t.add("pegó", 900, () -> {
+                float d = vidaZombis();
+                t.log(n + ": hilera, vida de los zombis " + antes[0] + " -> " + d);
+                t.check(antes[0] - d > 25, "la hilera les pega (" + n + ")");
+                antes[0] = d;
+                t.cmd("kill @e[type=minecraft:zombie]");
+                for (int i = 0; i < 8; i++) {
+                    double a = i * Math.PI / 4;
+                    t.cmd("execute at @p run summon minecraft:zombie ~" + String.format(java.util.Locale.ROOT, "%.2f", Math.cos(a) * 5) + " ~ ~" + String.format(java.util.Locale.ROOT, "%.2f", Math.sin(a) * 5)
+                            + " {NoAI:1b,Silent:1b,PersistenceRequired:1b,Health:20f}");
+                }
+            });
+            t.add("camara 2", 500, () -> {
+                Vec3 p = MC.player.position();
+                ver(p.add(10, 7, -11), p.add(0, 1.0, 0));
+            });
+            t.add("estalla", 300, () -> MC.getSingleplayerServer().execute(() -> {
+                antes[0] = vidaZombis();
+                usar(30);
+            }));
+            t.add("estallido foto", 260, () -> t.shot("o_" + n + "_estrella"));
+            t.add("estallido foto 2", 350, () -> t.shot("o_" + n + "_estrella2"));
+            t.add("pegó 2", 900, () -> {
+                float d = vidaZombis();
+                t.log(n + ": estallido, vida de los zombis " + antes[0] + " -> " + d);
+                t.check(antes[0] - d > 60, "el estallido les pega (" + n + ")");
+                ojos();
+            });
+        }
+        // cargándolo con el clic, como un jugador
+        t.add("cargar", 600, () -> {
+            t.hud(true);
+            MC.player.setXRot(6);
+            MC.options.keyUse.setDown(true);
+        });
+        t.add("cargando foto", 700, () -> t.shot("o_cargando"));
+        t.add("listo foto", 1100, () -> t.shot("o_listo"));
+        t.add("soltar", 100, () -> MC.options.keyUse.setDown(false));
+        t.add("soltado foto", 250, () -> t.shot("o_soltado"));
+        t.add("todo", 900, () -> {
+            t.cmd("clear @a");
+            for (String q : v) {
+                t.cmd("give @a end_update:colmillo" + q);
+            }
+            for (int i = 1; i < 4; i++) {
+                t.cmd("give @a end_update:corazon" + v[i]);
+            }
+            t.cmd("gamemode survival @a");
+        });
+        t.add("inventario", 900, () -> com.axeliscore.plat.client.Screens.open(new net.minecraft.client.gui.screens.inventory.InventoryScreen(MC.player)));
+        t.add("inventario foto", 700, () -> t.shot("o_inventario"));
+        t.add("cerrar", 100, () -> com.axeliscore.plat.client.Screens.close());
+        t.add("corazones al piso", 300, () -> {
+            t.cmd("clear @a");
+            for (int i = 1; i < 4; i++) {
+                t.cmd("execute at @p run summon minecraft:item ~" + (i - 2) * 1.3 + " ~0.3 ~3 {PickupDelay:32000s,Item:{id:\"end_update:corazon" + v[i] + "\",Count:1b,count:1}}");
+            }
+        });
+        t.photo("o_corazones", 900, () -> {
+            Vec3 p = MC.player.position();
+            ver(p.add(0, 1.0, 0.4), p.add(0, 0.5, 3));
+        });
+        t.add("herrería", 100, () -> MC.getSingleplayerServer().execute(() -> {
+            var r = MC.getSingleplayerServer().getRecipeManager();
+            int n = 0;
+            for (var x : r.getRecipes()) {
+                String id = x.toString() + x.getClass();
+                n += id.contains("end_update") ? 1 : 0;
+            }
+            t.log("recetas " + r.getRecipes().size() + ", mías " + n);
+        }));
+        t.add("fin", 300, Escenario::ojos);
+    }
+
+    private static float vidaZombis() {
+        float s = 0;
+        for (var z : MC.getSingleplayerServer().overworld().getEntities(net.minecraft.world.level.entity.EntityTypeTest.forClass(net.minecraft.world.entity.monster.Monster.class), x -> x.isAlive())) {
+            s += z.getHealth();
+        }
+        return s;
+    }
+
+    /** Lo usa como si lo hubiera tenido apretado tantos ticks. */
+    private static void usar(int ticks) {
+        ServerPlayer p = yo();
+        ItemStack st = p.getMainHandItem();
+        st.getItem().releaseUsing(st, p.level(), p, 72000 - ticks);
+    }
+
     // ------------------------------------------------------------------ las variantes
 
     /** Las tres que salen al revivirlo: cómo se ven, sus agujas y su ataque propio. */
@@ -584,7 +728,7 @@ public final class Escenario {
             ataque(t, q[1], q[0].equals("tormenta") ? 2300 : 1700, 25, 21, 13, 3);
             ataque(t, "llamarada", 1700, 24, 20, 10, 3);
             t.add("barra", 0, () -> t.hud(true));
-            t.add("barra foto", 400, () -> t.shot("v_" + q[0] + "_barra"));
+            t.add("barra foto", 2600, () -> t.shot("v_" + q[0] + "_barra"));
             t.add("quitar", 100, () -> {
                 t.hud(false);
                 sv(d -> d.discard());

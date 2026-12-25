@@ -1,0 +1,15 @@
+{
+ "type": "minecraft:smithing_transform",
+ "template": {
+  "item": "end_update:corazon_tormenta"
+ },
+ "base": {
+  "tag": "end_update:colmillos"
+ },
+ "addition": {
+  "item": "minecraft:amethyst_shard"
+ },
+ "result": {
+  "item": "end_update:colmillo_tormenta"
+ }
+}

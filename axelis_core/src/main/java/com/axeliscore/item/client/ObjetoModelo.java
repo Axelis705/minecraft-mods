@@ -27,6 +27,11 @@ public final class ObjetoModelo {
 
     /** Dibuja un modelo de objeto en el espacio de 0 a 1 del objeto (lo que entrega Minecraft después de las transformaciones). */
     public static void dibujar(ResourceLocation geoId, ResourceLocation tex, PoseStack ps, Draw d, int luz, int overlay) {
+        dibujar(geoId, tex, null, null, ps, d, luz, overlay);
+    }
+
+    /** Igual, con lo que le brilla encima (ver {@link com.axeliscore.item.CoreItem#brillo3d}; null = nada). */
+    public static void dibujar(ResourceLocation geoId, ResourceLocation tex, ResourceLocation geoBrillo, ResourceLocation texBrillo, PoseStack ps, Draw d, int luz, int overlay) {
         Geo geo = GeoAssets.geo(geoId);
         if (geo == null || geo.bones.length == 0) {
             return;
@@ -52,6 +57,10 @@ public final class ObjetoModelo {
                 break;
             }
         }
+        Geo arde = geoBrillo == null || texBrillo == null ? null : GeoAssets.geo(geoBrillo);
+        if (arde != null && arde.bones.length == geo.bones.length) {
+            GeoRenderer.draw(arde, pose, f, d.luz(EstudioArchivos.textura(texBrillo)), GeoRenderer.Pass.ALL, 0xF000F0, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
+        }
         ps.popPose();
     }
 
@@ -74,11 +83,13 @@ public final class ObjetoModelo {
     //$$ }
     //$$
     //$$ /** El dibujante especial de un objeto: su modelo y su textura (vienen del json del objeto). */
-    //$$ public record Especial(ResourceLocation geo, ResourceLocation textura)
+    //$$ public record Especial(ResourceLocation geo, ResourceLocation textura, java.util.Optional<ResourceLocation> geoBrillo, java.util.Optional<ResourceLocation> texturaBrillo)
     //$$         implements net.minecraft.client.renderer.special.NoDataSpecialModelRenderer.Unbaked {
     //$$     public static final com.mojang.serialization.MapCodec<Especial> CODEC = com.mojang.serialization.codecs.RecordCodecBuilder.mapCodec(
     //$$             i -> i.group(ResourceLocation.CODEC.fieldOf("geo").forGetter(Especial::geo),
-    //$$                     ResourceLocation.CODEC.fieldOf("textura").forGetter(Especial::textura)).apply(i, Especial::new));
+    //$$                     ResourceLocation.CODEC.fieldOf("textura").forGetter(Especial::textura),
+    //$$                     ResourceLocation.CODEC.optionalFieldOf("geo_brillo").forGetter(Especial::geoBrillo),
+    //$$                     ResourceLocation.CODEC.optionalFieldOf("textura_brillo").forGetter(Especial::texturaBrillo)).apply(i, Especial::new));
     //$$
     //$$     @Override
     //$$     public com.mojang.serialization.MapCodec<Especial> type() {
@@ -88,13 +99,13 @@ public final class ObjetoModelo {
     //$$     @Override
     //$$     public net.minecraft.client.renderer.special.NoDataSpecialModelRenderer bake(
     //$$             net.minecraft.client.renderer.special.SpecialModelRenderer.BakingContext c) {
-    //$$         ResourceLocation g = geo, t = textura;
+    //$$         ResourceLocation g = geo, t = textura, gb = geoBrillo.orElse(null), tb = texturaBrillo.orElse(null);
     //$$         return new net.minecraft.client.renderer.special.NoDataSpecialModelRenderer() {
     //$$             @Override
     //$$             public void submit(PoseStack ps, net.minecraft.client.renderer.SubmitNodeCollector out, int luz, int overlay, boolean foil,
     //$$                     int outline) {
     //$$                 Draw d = new Draw(out);
-    //$$                 dibujar(g, t, ps, d, luz, overlay);
+    //$$                 dibujar(g, t, gb, tb, ps, d, luz, overlay);
     //$$                 d.flush();
     //$$             }
     //$$
@@ -143,7 +154,7 @@ public final class ObjetoModelo {
                 net.minecraft.client.renderer.MultiBufferSource buf, int luz, int overlay) {
             if (st.getItem() instanceof com.axeliscore.item.CoreItem ci && ci.geo3d() != null) {
                 Draw d = new Draw(buf);
-                dibujar(ci.geo3d(), ci.textura3d(), ps, d, luz, overlay);
+                dibujar(ci.geo3d(), ci.textura3d(), ci.geoBrillo(), ci.texBrillo(), ps, d, luz, overlay);
                 d.flush();
             }
         }

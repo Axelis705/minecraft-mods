@@ -402,7 +402,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         Pincel p = new Pincel(d.luz(ONDA), ps.last(), true);
         int n = 96;
         for (int i = 0; i < n; i++) {
-            double g0 = i * Math.PI * 2 / n, g1 = (i + 1) * Math.PI * 2 / n, y = -5.6;
+            double g0 = i * Math.PI * 2 / n, g1 = (i + 1) * Math.PI * 2 / n, y = s.b > 0 ? -s.b : -5.6;
             Vec3 a = new Vec3(Math.cos(g0) * r * 1.04, y, Math.sin(g0) * r * 1.04), b = new Vec3(Math.cos(g1) * r * 1.04, y, Math.sin(g1) * r * 1.04), h = new Vec3(0, 7 * (1 - k * 0.6), 0);
             p.color(s.v.claro, fuerza).cuadro(a.add(h), b.add(h), b, a, (i % 4) / 4F, 0, (i % 4) / 4F + 0.25F, 1);
         }
