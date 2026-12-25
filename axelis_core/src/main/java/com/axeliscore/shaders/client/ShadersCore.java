@@ -10,8 +10,8 @@ import com.axeliscore.rendimiento.client.ShadersAjenos;
  * <ul>
  * <li><b>patata</b>: luz y color, viento en las plantas, agua con el cielo reflejado y resplandor. Sin mapa de sombras: para cualquier PC.</li>
  * <li><b>media</b>: sombras del sol, reflejos de lo que hay alrededor, rayos de sol y rincones con sombra.</li>
- * <li><b>ultra</b>: sombras que se suavizan con la distancia, luz que se cuela entre los árboles, destellos en el fondo del agua, hojas a
- * contraluz, charcos con la lluvia y todo con más detalle y más lejos.</li>
+ * <li><b>ultra</b>: shaders completos, para tarjetas de video fuertes: cielo y nubes con volumen, bloques con relieve, sombras que se
+ * suavizan, reflejos en charcos y bloques pulidos, lava que corre, y un Nether y un End con su propio cielo y su propia luz.</li>
  * </ul>
  * <p>
  * Se apagan solos si hay un paquete de shaders de Oculus/Iris puesto. Con Embeddium (que dibuja el terreno a su manera) quedan los efectos de

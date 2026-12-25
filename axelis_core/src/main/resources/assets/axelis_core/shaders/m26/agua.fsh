@@ -133,7 +133,7 @@ void main() {
     vec3 tono = tinte.rgb;
     if (EnAgua > 0.5) {
         // desde abajo: la superficie se ve clara y torcida
-        fragColor = vec4(mix(mix(atras, tono * claridad, 0.35), aire, niebla), 1.0);
+        fragColor = vec4(mix(mix(atras, (Modo > 1.5 ? vec3(0.10, 0.42, 0.50) : tono) * claridad, 0.35), aire, niebla), 1.0);
         return;
     }
     vec3 pasa = exp(-grueso * vec3(0.30, 0.115, 0.095));

@@ -77,6 +77,10 @@ final class ShadersScenario {
 
     private static void ir(ClientTest.Script t, String mundo, double[] l, double inclina) {
         t.check(l != null, "hay dónde pararse en " + mundo);
+        // volando: si el piso tarda en cargar, no se cae al vacío
+        var yo = Minecraft.getInstance().player;
+        yo.getAbilities().flying = true;
+        yo.onUpdateAbilities();
         t.cmd(String.format(java.util.Locale.ROOT, "execute in minecraft:%s run tp @a %.2f %.2f %.2f %.1f %.1f", mundo, l[0], l[1], l[2], l[3], inclina));
     }
 
@@ -120,6 +124,12 @@ final class ShadersScenario {
             t.check(ShadersCore.activos(), "llegaron al final sin fallos");
             t.check(ShadersCore.aviso() == null, "sin avisos: " + ShadersCore.aviso());
         });
+        // una muerte con botín, sin haber recargado nada antes
+        t.add("botín", 3000, () -> {
+            t.cmd("execute as @p at @s run summon minecraft:cow ~ ~ ~ {NoAI:1b}");
+            t.cmd("kill @e[type=minecraft:cow]");
+        });
+        t.add("botín bien", 100, () -> t.check(Minecraft.getInstance().getSingleplayerServer() != null && Minecraft.getInstance().getSingleplayerServer().isRunning(), "el servidor sigue"));
     }
 
     static void shaders(ClientTest.Script t) {
