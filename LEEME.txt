@@ -1,0 +1,2 @@
+core_prueba-1.0.0.jar
+end_update-0.4.0.jar

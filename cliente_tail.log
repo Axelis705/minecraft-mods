@@ -1,0 +1,400 @@
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+Caused by: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=ErrorResponse[path='/player/attributes', error='null', details=null, errorMessage='null']]
+	at MC-BOOTSTRAP/authlib@4.0.43/com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:85)
+	at MC-BOOTSTRAP/authlib@4.0.43/com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:48)
+	at MC-BOOTSTRAP/authlib@4.0.43/com.mojang.authlib.yggdrasil.YggdrasilUserApiService.fetchProperties(YggdrasilUserApiService.java:129)
+	... 20 more
+[22:50:13] [Render thread] [INFO] Setting user: Dev
+[22:50:13] [Render thread] [INFO] Backend library: LWJGL version 3.3.1 build 7
+[22:50:14] [modloading-worker-0] [INFO] core_prueba usa Axelis Core 2.1.0 (API 26)
+[22:50:14] [modloading-worker-0] [INFO] end_update usa Axelis Core 2.1.0 (API 26)
+[22:50:14] [modloading-worker-0] [INFO] Forge mod loading, version 47.4.10, for MC 1.20.1 with MCP 20230612.114412
+[22:50:14] [modloading-worker-0] [INFO] MinecraftForge v47.4.10 Initialized
+[22:50:14] [modloading-worker-0] [INFO] Axelis Core 2.1.0 (API 26)
+[22:50:15] [Render thread] [ERROR] com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:69)
+	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18)
+	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:19)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.<init>(Minecraft.java:553)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.main.Main.main(Main.java:182)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.10/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.10/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.10/net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+libflite.so: cannot open shared object file: No such file or directory
+libflite.so: cannot open shared object file: No such file or directory
+Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/pmc/libraries/cpw/mods/securejarhandler/2.1.10/securejarhandler-2.1.10.jar:/home/runner/pmc/libraries/org/ow2/asm/asm/9.8/asm-9.8.jar:/home/runner/pmc/libraries/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/home/runner/pmc/libraries/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/home/runner/pmc/libraries/org/ow2/asm/asm-util/9.8/asm-util-9.8.jar:/home/runner/pmc/libraries/org/ow2/asm/asm-analysis/9.8/asm-analysis-9.8.jar:/home/runner/pmc/libraries/net/minecraftforge/accesstransformers/8.0.4/accesstransformers-8.0.4.jar:/home/runner/pmc/libraries/org/antlr/antlr4-runtime/4.9.1/antlr4-runtime-4.9.1.jar:/home/runner/pmc/libraries/net/minecraftforge/eventbus/6.0.5/eventbus-6.0.5.jar:/home/runner/pmc/libraries/net/minecraftforge/forgespi/7.0.1/forgespi-7.0.1.jar:/home/runner/pmc/libraries/net/minecraftforge/coremods/5.2.4/coremods-5.2.4.jar:/home/runner/pmc/libraries/cpw/mods/modlauncher/10.0.9/modlauncher-10.0.9.jar:/home/runner/pmc/libraries/net/minecraftforge/unsafe/0.2.0/unsafe-0.2.0.jar:/home/runner/pmc/libraries/net/minecraftforge/mergetool/1.1.5/mergetool-1.1.5-api.jar:/home/runner/pmc/libraries/com/electronwill/night-config/core/3.6.4/core-3.6.4.jar:/home/runner/pmc/libraries/com/electronwill/night-config/toml/3.6.4/toml-3.6.4.jar:/home/runner/pmc/libraries/org/apache/maven/maven-artifact/3.8.5/maven-artifact-3.8.5.jar:/home/runner/pmc/libraries/net/jodah/typetools/0.6.3/typetools-0.6.3.jar:/home/runner/pmc/libraries/net/minecrell/terminalconsoleappender/1.2.0/terminalconsoleappender-1.2.0.jar:/home/runner/pmc/libraries/org/jline/jline-reader/3.12.1/jline-reader-3.12.1.jar:/home/runner/pmc/libraries/org/jline/jline-terminal/3.12.1/jline-terminal-3.12.1.jar:/home/runner/pmc/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar:/home/runner/pmc/libraries/org/openjdk/nashorn/nashorn-core/15.4/nashorn-core-15.4.jar:/home/runner/pmc/libraries/net/minecraftforge/JarJarSelector/0.3.19/JarJarSelector-0.3.19.jar:/home/runner/pmc/libraries/net/minecraftforge/JarJarMetadata/0.3.19/JarJarMetadata-0.3.19.jar:/home/runner/pmc/libraries/cpw/mods/bootstraplauncher/1.1.2/bootstraplauncher-1.1.2.jar:/home/runner/pmc/libraries/net/minecraftforge/JarJarFileSystems/0.3.19/JarJarFileSystems-0.3.19.jar:/home/runner/pmc/libraries/net/minecraftforge/fmlloader/1.20.1-47.4.10/fmlloader-1.20.1-47.4.10.jar:/home/runner/pmc/libraries/net/minecraftforge/fmlearlydisplay/1.20.1-47.4.10/fmlearlydisplay-1.20.1-47.4.10.jar:/home/runner/pmc/libraries/com/github/oshi/oshi-core/6.2.2/oshi-core-6.2.2.jar:/home/runner/pmc/libraries/com/google/code/gson/gson/2.10/gson-2.10.jar:/home/runner/pmc/libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar:/home/runner/pmc/libraries/com/google/guava/guava/31.1-jre/guava-31.1-jre.jar:/home/runner/pmc/libraries/com/ibm/icu/icu4j/71.1/icu4j-71.1.jar:/home/runner/pmc/libraries/com/mojang/authlib/4.0.43/authlib-4.0.43.jar:/home/runner/pmc/libraries/com/mojang/blocklist/1.0.10/blocklist-1.0.10.jar:/home/runner/pmc/libraries/com/mojang/brigadier/1.1.8/brigadier-1.1.8.jar:/home/runner/pmc/libraries/com/mojang/datafixerupper/6.0.8/datafixerupper-6.0.8.jar:/home/runner/pmc/libraries/com/mojang/logging/1.1.1/logging-1.1.1.jar:/home/runner/pmc/libraries/com/mojang/patchy/2.2.10/patchy-2.2.10.jar:/home/runner/pmc/libraries/com/mojang/text2speech/1.17.9/text2speech-1.17.9.jar:/home/runner/pmc/libraries/commons-codec/commons-codec/1.15/commons-codec-1.15.jar:/home/runner/pmc/libraries/commons-io/commons-io/2.11.0/commons-io-2.11.0.jar:/home/runner/pmc/libraries/commons-logging/commons-logging/1.2/commons-logging-1.2.jar:/home/runner/pmc/libraries/io/netty/netty-buffer/4.1.82.Final/netty-buffer-4.1.82.Final.jar:/home/runner/pmc/libraries/io/netty/netty-codec/4.1.82.Final/netty-codec-4.1.82.Final.jar:/home/runner/pmc/libraries/io/netty/netty-common/4.1.82.Final/netty-common-4.1.82.Final.jar:/home/runner/pmc/libraries/io/netty/netty-handler/4.1.82.Final/netty-handler-4.1.82.Final.jar:/home/runner/pmc/libraries/io/netty/netty-resolver/4.1.82.Final/netty-resolver-4.1.82.Final.jar:/home/runner/pmc/libraries/io/netty/netty-transport-classes-epoll/4.1.82.Final/netty-transport-classes-epoll-4.1.82.Final.jar:/home/runner/pmc/libraries/io/netty/netty-transport-native-epoll/4.1.82.Final/netty-transport-native-epoll-4.1.82.Final-linux-aarch_64.jar:/home/runner/pmc/libraries/io/netty/netty-transport-native-epoll/4.1.82.Final/netty-transport-native-epoll-4.1.82.Final-linux-x86_64.jar:/home/runner/pmc/libraries/io/netty/netty-transport-native-unix-common/4.1.82.Final/netty-transport-native-unix-common-4.1.82.Final.jar:/home/runner/pmc/libraries/io/netty/netty-transport/4.1.82.Final/netty-transport-4.1.82.Final.jar:/home/runner/pmc/libraries/it/unimi/dsi/fastutil/8.5.9/fastutil-8.5.9.jar:/home/runner/pmc/libraries/net/java/dev/jna/jna-platform/5.12.1/jna-platform-5.12.1.jar:/home/runner/pmc/libraries/net/java/dev/jna/jna/5.12.1/jna-5.12.1.jar:/home/runner/pmc/libraries/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:/home/runner/pmc/libraries/org/apache/commons/commons-compress/1.21/commons-compress-1.21.jar:/home/runner/pmc/libraries/org/apache/commons/commons-lang3/3.12.0/commons-lang3-3.12.0.jar:/home/runner/pmc/libraries/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar:/home/runner/pmc/libraries/org/apache/httpcomponents/httpcore/4.4.15/httpcore-4.4.15.jar:/home/runner/pmc/libraries/org/apache/logging/log4j/log4j-api/2.19.0/log4j-api-2.19.0.jar:/home/runner/pmc/libraries/org/apache/logging/log4j/log4j-core/2.19.0/log4j-core-2.19.0.jar:/home/runner/pmc/libraries/org/apache/logging/log4j/log4j-slf4j2-impl/2.19.0/log4j-slf4j2-impl-2.19.0.jar:/home/runner/pmc/libraries/org/joml/joml/1.10.5/joml-1.10.5.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-glfw/3.3.1/lwjgl-glfw-3.3.1.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-glfw/3.3.1/lwjgl-glfw-3.3.1-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-jemalloc/3.3.1/lwjgl-jemalloc-3.3.1.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-jemalloc/3.3.1/lwjgl-jemalloc-3.3.1-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-openal/3.3.1/lwjgl-openal-3.3.1.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-openal/3.3.1/lwjgl-openal-3.3.1-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-opengl/3.3.1/lwjgl-opengl-3.3.1.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-opengl/3.3.1/lwjgl-opengl-3.3.1-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-stb/3.3.1/lwjgl-stb-3.3.1.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-stb/3.3.1/lwjgl-stb-3.3.1-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-tinyfd/3.3.1/lwjgl-tinyfd-3.3.1.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-tinyfd/3.3.1/lwjgl-tinyfd-3.3.1-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1-natives-linux.jar:/home/runner/pmc/libraries/org/slf4j/slf4j-api/2.0.1/slf4j-api-2.0.1.jar:/home/runner/pmc/versions/forge-1.20.1-47.4.10/forge-1.20.1-47.4.10.jar)
+	at MC-BOOTSTRAP/com.sun.jna@5.12.1/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:307)
+	at MC-BOOTSTRAP/com.sun.jna@5.12.1/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:467)
+	at MC-BOOTSTRAP/com.sun.jna@5.12.1/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:409)
+	at MC-BOOTSTRAP/text2speech@1.17.9/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67)
+	... 20 more
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at MC-BOOTSTRAP/com.sun.jna@5.12.1/com.sun.jna.Native.open(Native Method)
+		at MC-BOOTSTRAP/com.sun.jna@5.12.1/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:197)
+		... 23 more
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at MC-BOOTSTRAP/com.sun.jna@5.12.1/com.sun.jna.Native.open(Native Method)
+		at MC-BOOTSTRAP/com.sun.jna@5.12.1/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:210)
+		... 23 more
+	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/pmc/libraries/cpw/mods/securejarhandler/2.1.10/securejarhandler-2.1.10.jar:/home/runner/pmc/libraries/org/ow2/asm/asm/9.8/asm-9.8.jar:/home/runner/pmc/libraries/org/ow2/asm/asm-commons/9.8/asm-commons-9.8.jar:/home/runner/pmc/libraries/org/ow2/asm/asm-tree/9.8/asm-tree-9.8.jar:/home/runner/pmc/libraries/org/ow2/asm/asm-util/9.8/asm-util-9.8.jar:/home/runner/pmc/libraries/org/ow2/asm/asm-analysis/9.8/asm-analysis-9.8.jar:/home/runner/pmc/libraries/net/minecraftforge/accesstransformers/8.0.4/accesstransformers-8.0.4.jar:/home/runner/pmc/libraries/org/antlr/antlr4-runtime/4.9.1/antlr4-runtime-4.9.1.jar:/home/runner/pmc/libraries/net/minecraftforge/eventbus/6.0.5/eventbus-6.0.5.jar:/home/runner/pmc/libraries/net/minecraftforge/forgespi/7.0.1/forgespi-7.0.1.jar:/home/runner/pmc/libraries/net/minecraftforge/coremods/5.2.4/coremods-5.2.4.jar:/home/runner/pmc/libraries/cpw/mods/modlauncher/10.0.9/modlauncher-10.0.9.jar:/home/runner/pmc/libraries/net/minecraftforge/unsafe/0.2.0/unsafe-0.2.0.jar:/home/runner/pmc/libraries/net/minecraftforge/mergetool/1.1.5/mergetool-1.1.5-api.jar:/home/runner/pmc/libraries/com/electronwill/night-config/core/3.6.4/core-3.6.4.jar:/home/runner/pmc/libraries/com/electronwill/night-config/toml/3.6.4/toml-3.6.4.jar:/home/runner/pmc/libraries/org/apache/maven/maven-artifact/3.8.5/maven-artifact-3.8.5.jar:/home/runner/pmc/libraries/net/jodah/typetools/0.6.3/typetools-0.6.3.jar:/home/runner/pmc/libraries/net/minecrell/terminalconsoleappender/1.2.0/terminalconsoleappender-1.2.0.jar:/home/runner/pmc/libraries/org/jline/jline-reader/3.12.1/jline-reader-3.12.1.jar:/home/runner/pmc/libraries/org/jline/jline-terminal/3.12.1/jline-terminal-3.12.1.jar:/home/runner/pmc/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar:/home/runner/pmc/libraries/org/openjdk/nashorn/nashorn-core/15.4/nashorn-core-15.4.jar:/home/runner/pmc/libraries/net/minecraftforge/JarJarSelector/0.3.19/JarJarSelector-0.3.19.jar:/home/runner/pmc/libraries/net/minecraftforge/JarJarMetadata/0.3.19/JarJarMetadata-0.3.19.jar:/home/runner/pmc/libraries/cpw/mods/bootstraplauncher/1.1.2/bootstraplauncher-1.1.2.jar:/home/runner/pmc/libraries/net/minecraftforge/JarJarFileSystems/0.3.19/JarJarFileSystems-0.3.19.jar:/home/runner/pmc/libraries/net/minecraftforge/fmlloader/1.20.1-47.4.10/fmlloader-1.20.1-47.4.10.jar:/home/runner/pmc/libraries/net/minecraftforge/fmlearlydisplay/1.20.1-47.4.10/fmlearlydisplay-1.20.1-47.4.10.jar:/home/runner/pmc/libraries/com/github/oshi/oshi-core/6.2.2/oshi-core-6.2.2.jar:/home/runner/pmc/libraries/com/google/code/gson/gson/2.10/gson-2.10.jar:/home/runner/pmc/libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar:/home/runner/pmc/libraries/com/google/guava/guava/31.1-jre/guava-31.1-jre.jar:/home/runner/pmc/libraries/com/ibm/icu/icu4j/71.1/icu4j-71.1.jar:/home/runner/pmc/libraries/com/mojang/authlib/4.0.43/authlib-4.0.43.jar:/home/runner/pmc/libraries/com/mojang/blocklist/1.0.10/blocklist-1.0.10.jar:/home/runner/pmc/libraries/com/mojang/brigadier/1.1.8/brigadier-1.1.8.jar:/home/runner/pmc/libraries/com/mojang/datafixerupper/6.0.8/datafixerupper-6.0.8.jar:/home/runner/pmc/libraries/com/mojang/logging/1.1.1/logging-1.1.1.jar:/home/runner/pmc/libraries/com/mojang/patchy/2.2.10/patchy-2.2.10.jar:/home/runner/pmc/libraries/com/mojang/text2speech/1.17.9/text2speech-1.17.9.jar:/home/runner/pmc/libraries/commons-codec/commons-codec/1.15/commons-codec-1.15.jar:/home/runner/pmc/libraries/commons-io/commons-io/2.11.0/commons-io-2.11.0.jar:/home/runner/pmc/libraries/commons-logging/commons-logging/1.2/commons-logging-1.2.jar:/home/runner/pmc/libraries/io/netty/netty-buffer/4.1.82.Final/netty-buffer-4.1.82.Final.jar:/home/runner/pmc/libraries/io/netty/netty-codec/4.1.82.Final/netty-codec-4.1.82.Final.jar:/home/runner/pmc/libraries/io/netty/netty-common/4.1.82.Final/netty-common-4.1.82.Final.jar:/home/runner/pmc/libraries/io/netty/netty-handler/4.1.82.Final/netty-handler-4.1.82.Final.jar:/home/runner/pmc/libraries/io/netty/netty-resolver/4.1.82.Final/netty-resolver-4.1.82.Final.jar:/home/runner/pmc/libraries/io/netty/netty-transport-classes-epoll/4.1.82.Final/netty-transport-classes-epoll-4.1.82.Final.jar:/home/runner/pmc/libraries/io/netty/netty-transport-native-epoll/4.1.82.Final/netty-transport-native-epoll-4.1.82.Final-linux-aarch_64.jar:/home/runner/pmc/libraries/io/netty/netty-transport-native-epoll/4.1.82.Final/netty-transport-native-epoll-4.1.82.Final-linux-x86_64.jar:/home/runner/pmc/libraries/io/netty/netty-transport-native-unix-common/4.1.82.Final/netty-transport-native-unix-common-4.1.82.Final.jar:/home/runner/pmc/libraries/io/netty/netty-transport/4.1.82.Final/netty-transport-4.1.82.Final.jar:/home/runner/pmc/libraries/it/unimi/dsi/fastutil/8.5.9/fastutil-8.5.9.jar:/home/runner/pmc/libraries/net/java/dev/jna/jna-platform/5.12.1/jna-platform-5.12.1.jar:/home/runner/pmc/libraries/net/java/dev/jna/jna/5.12.1/jna-5.12.1.jar:/home/runner/pmc/libraries/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar:/home/runner/pmc/libraries/org/apache/commons/commons-compress/1.21/commons-compress-1.21.jar:/home/runner/pmc/libraries/org/apache/commons/commons-lang3/3.12.0/commons-lang3-3.12.0.jar:/home/runner/pmc/libraries/org/apache/httpcomponents/httpclient/4.5.13/httpclient-4.5.13.jar:/home/runner/pmc/libraries/org/apache/httpcomponents/httpcore/4.4.15/httpcore-4.4.15.jar:/home/runner/pmc/libraries/org/apache/logging/log4j/log4j-api/2.19.0/log4j-api-2.19.0.jar:/home/runner/pmc/libraries/org/apache/logging/log4j/log4j-core/2.19.0/log4j-core-2.19.0.jar:/home/runner/pmc/libraries/org/apache/logging/log4j/log4j-slf4j2-impl/2.19.0/log4j-slf4j2-impl-2.19.0.jar:/home/runner/pmc/libraries/org/joml/joml/1.10.5/joml-1.10.5.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-glfw/3.3.1/lwjgl-glfw-3.3.1.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-glfw/3.3.1/lwjgl-glfw-3.3.1-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-jemalloc/3.3.1/lwjgl-jemalloc-3.3.1.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-jemalloc/3.3.1/lwjgl-jemalloc-3.3.1-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-openal/3.3.1/lwjgl-openal-3.3.1.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-openal/3.3.1/lwjgl-openal-3.3.1-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-opengl/3.3.1/lwjgl-opengl-3.3.1.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-opengl/3.3.1/lwjgl-opengl-3.3.1-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-stb/3.3.1/lwjgl-stb-3.3.1.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-stb/3.3.1/lwjgl-stb-3.3.1-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-tinyfd/3.3.1/lwjgl-tinyfd-3.3.1.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl-tinyfd/3.3.1/lwjgl-tinyfd-3.3.1-natives-linux.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1.jar:/home/runner/pmc/libraries/org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1-natives-linux.jar:/home/runner/pmc/libraries/org/slf4j/slf4j-api/2.0.1/slf4j-api-2.0.1.jar:/home/runner/pmc/versions/forge-1.20.1-47.4.10/forge-1.20.1-47.4.10.jar)
+		at MC-BOOTSTRAP/com.sun.jna@5.12.1/com.sun.jna.Native.extractFromResourcePath(Native.java:1145)
+		at MC-BOOTSTRAP/com.sun.jna@5.12.1/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:281)
+		... 23 more
+[22:50:15] [Render thread] [INFO] Reloading ResourceManager: vanilla, mod_resources
+[22:50:15] [modloading-worker-0] [WARN] Configuration file /home/runner/juego/config/forge-client.toml is not correct. Correcting
+[22:50:15] [modloading-worker-0] [WARN] Incorrect key client was corrected from null to its default, SimpleCommentedConfig:{}.
+[22:50:15] [modloading-worker-0] [WARN] Incorrect key client.alwaysSetupTerrainOffThread was corrected from null to its default, false.
+[22:50:15] [modloading-worker-0] [WARN] Incorrect key client.experimentalForgeLightPipelineEnabled was corrected from null to its default, false.
+[22:50:15] [modloading-worker-0] [WARN] Incorrect key client.showLoadWarnings was corrected from null to its default, true.
+[22:50:15] [modloading-worker-0] [WARN] Incorrect key client.useCombinedDepthStencilAttachment was corrected from null to its default, false.
+[22:50:15] [modloading-worker-0] [WARN] Incorrect key client.compressLanIPv6Addresses was corrected from null to its default, true.
+[22:50:15] [modloading-worker-0] [WARN] Incorrect key client.calculateAllNormals was corrected from null to its default, false.
+[22:50:15] [modloading-worker-0] [WARN] Incorrect key client.stabilizeDirectionGetNearest was corrected from null to its default, true.
+[22:50:15] [modloading-worker-0] [WARN] Incorrect key client.allowMipmapLowering was corrected from null to its default, false.
+[22:50:15] [Worker-Main-1] [INFO] Found unifont_all_no_pua-15.0.06.hex, loading
+[22:50:16] [Forge Version Check] [INFO] [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[22:50:16] [Forge Version Check] [INFO] [forge] Found status: OUTDATED Current: 47.4.10 Target: 47.4.32
+[22:50:18] [Worker-Main-2] [INFO] Rendimiento: 23936 estados de bloques comparten su lista de vecinos (0 se dejaron igual) en 31 ms
+[22:50:18] [Worker-Main-2] [INFO] AXCORE_MEMORIA estados: 23820 KB menos
+[22:50:19] [Render thread] [WARN] Missing sound for event: minecraft:item.goat_horn.play
+[22:50:19] [Render thread] [WARN] Missing sound for event: minecraft:entity.goat.screaming.horn_break
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+[22:50:19] [Render thread] [ERROR] java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@1.20.1/com.mojang.blaze3d.audio.Library.m_193472_(Library.java:283)
+	at TRANSFORMER/minecraft@1.20.1/com.mojang.blaze3d.audio.Library.m_231084_(Library.java:153)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.sounds.SoundEngine.m_120323_(SoundEngine.java:104)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.sounds.SoundEngine.m_120239_(SoundEngine.java:96)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.sounds.SoundManager.m_5787_(SoundManager.java:125)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.sounds.SoundManager.m_5787_(SoundManager.java:40)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.packs.resources.SimplePreparableReloadListener.m_10789_(SimplePreparableReloadListener.java:13)
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718)
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.server.packs.resources.SimpleReloadInstance.m_143940_(SimpleReloadInstance.java:69)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_6367_(BlockableEventLoop.java:156)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.m_6367_(ReentrantBlockableEventLoop.java:23)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_7245_(BlockableEventLoop.java:130)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.util.thread.BlockableEventLoop.m_18699_(BlockableEventLoop.java:115)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91383_(Minecraft.java:1106)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.Minecraft.m_91374_(Minecraft.java:718)
+	at TRANSFORMER/minecraft@1.20.1/net.minecraft.client.main.Main.main(Main.java:218)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.10/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:111)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.10/net.minecraftforge.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:99)
+	at MC-BOOTSTRAP/fmlloader@1.20.1-47.4.10/net.minecraftforge.fml.loading.targets.CommonClientLaunchHandler.lambda$makeService$0(CommonClientLaunchHandler.java:25)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.run(Launcher.java:108)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.Launcher.main(Launcher.java:78)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26)
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@10.0.9/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23)
+	at cpw.mods.bootstraplauncher@1.1.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141)
+[22:50:19] [Render thread] [INFO] Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[22:50:19] [Render thread] [INFO] Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[22:50:19] [Render thread] [INFO] Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[22:50:19] [Render thread] [INFO] Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[22:50:19] [Render thread] [INFO] Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[22:50:19] [Render thread] [INFO] Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[22:50:19] [Render thread] [INFO] Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[22:50:19] [Render thread] [INFO] Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[22:50:19] [Render thread] [INFO] Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[22:50:20] [Render thread] [INFO] Rendimiento: 29712 de 73256 caras de modelos comparten sus datos (4178 KB menos) en 35 ms
+[22:50:20] [Render thread] [INFO] AXCORE_MEMORIA modelos: 3778 KB menos
+[22:50:20] [Render thread] [WARN] Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_cosa_solida could not find sampler named Escena in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_cosa_solida could not find sampler named Fondo in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_cosa_solida could not find uniform named PasadaMat in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_cosa_solida could not find uniform named PasadaInv in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_cosa_solida could not find uniform named Camara in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_cosa_recorte could not find sampler named Escena in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_cosa_recorte could not find sampler named Fondo in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_cosa_recorte could not find uniform named PasadaMat in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_cosa_recorte could not find uniform named PasadaInv in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_cosa_recorte could not find uniform named Camara in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_cosa_armadura could not find sampler named Escena in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_cosa_armadura could not find sampler named Fondo in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_cosa_armadura could not find uniform named PasadaMat in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_cosa_armadura could not find uniform named PasadaInv in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_cosa_armadura could not find uniform named Camara in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_nubes could not find uniform named SolDir in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_nubes could not find uniform named SolColor in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_nubes could not find uniform named SolBrillo in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_nubes could not find uniform named NeblinaColor in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_nubes could not find uniform named SombraFuerza in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_nubes could not find uniform named Dim in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_nubes could not find uniform named AireFuerza in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_nubes could not find uniform named Ojo in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_nubes could not find uniform named EnAgua in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_nubes could not find uniform named Fase in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_cielo could not find uniform named SolColor in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_cielo could not find uniform named SolBrillo in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_cielo could not find uniform named SombraFuerza in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_cielo could not find uniform named Nubes in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_aire could not find uniform named Nubes in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_aire could not find uniform named Fase in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_escena could not find uniform named SolDir in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_escena could not find uniform named SolColor in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_escena could not find uniform named SombraFuerza in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_escena could not find uniform named Nubes in the specified shader program.
+[22:50:21] [Render thread] [WARN] Shader axelis_core:ax_u_escena could not find uniform named Fase in the specified shader program.
+[22:50:21] [Render thread] [INFO] Shaders del Core: listos (13 propios, 13 de Minecraft que se pueden cambiar)
+[22:50:21] [Render thread] [INFO] Created: 256x256x0 minecraft:textures/atlas/particles.png-atlas
+[22:50:21] [Render thread] [INFO] Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[22:50:21] [Render thread] [INFO] Created: 128x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[22:50:21] [Render thread] [INFO] Injecting existing registry data into this CLIENT instance
+[22:50:21] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: axelis_core:sombrero Expected: 1255 Got: 1259
+[22:50:21] [Render thread] [WARN] Registry minecraft:item: Object did not get ID it asked for. Name: axelis_core:ballesta_cristal Expected: 1256 Got: 1260
+[22:50:21] [Render thread] [WARN] Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:persona Expected: 124 Got: 129
+[22:50:21] [Render thread] [WARN] Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:bestia Expected: 125 Got: 130
+[22:50:21] [Render thread] [WARN] Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:alado Expected: 126 Got: 131
+[22:50:21] [Render thread] [WARN] Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:gelatina Expected: 127 Got: 132
+[22:50:21] [Render thread] [WARN] Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:coloso Expected: 128 Got: 133
+[22:50:21] [Render thread] [WARN] Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:acechador Expected: 129 Got: 134
+[22:50:21] [Render thread] [WARN] Registry minecraft:entity_type: Object did not get ID it asked for. Name: axelis_core:chispa Expected: 130 Got: 135
+[22:50:22] [Render thread] [INFO] DIAG_AXCORE_REGISTRO INTEGRATED
+[22:50:22] [Render thread] [INFO] AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[22:50:23] [Render thread] [INFO] Loaded 7 recipes
+[22:50:23] [Render thread] [INFO] Loaded 1280 advancements
+[22:50:23] [Server thread] [INFO] Starting integrated minecraft server version 1.20.1
+[22:50:23] [Server thread] [INFO] Generating keypair
+[22:50:26] [Server thread] [INFO] Preparing start region for dimension minecraft:overworld
+[22:50:29] [Render thread] [INFO] Preparing spawn area: 0%
+[22:50:29] [Render thread] [INFO] Preparing spawn area: 0%
+[22:50:29] [Render thread] [INFO] Preparing spawn area: 0%
+[22:50:29] [Render thread] [INFO] Preparing spawn area: 0%
+[22:50:29] [Render thread] [INFO] Preparing spawn area: 0%
+[22:50:29] [Render thread] [INFO] Preparing spawn area: 0%
+[22:50:29] [Render thread] [INFO] Preparing spawn area: 0%
+[22:50:29] [Render thread] [INFO] Preparing spawn area: 30%
+[22:50:30] [Server thread] [INFO] Successfully initialized permission handler forge:default_handler
+[22:50:30] [Render thread] [INFO] Time elapsed: 3926 ms
+[22:50:30] [Server thread] [INFO] Changing view distance to 6, from 10
+[22:50:30] [Server thread] [INFO] Changing simulation distance to 5, from 0
+[22:50:30] [Render thread] [WARN] Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[22:50:30] [Netty Local Client IO #0] [INFO] Connected to a modded server.
+[22:50:30] [Server thread] [INFO] Dev[local:E:939413f3] logged in with entity id 97 at (-2.5, 72.0, -38.5)
+[22:50:30] [Server thread] [INFO] Dev joined the game
+[22:50:31] [Render thread] [INFO] AXCORE_AUTOTEST inicio pasos=36
+[22:50:31] [Server thread] [INFO] Set Dev's game mode to Creative Mode
+[22:50:31] [Render thread] [INFO] Loaded 2 advancements
+[22:50:31] [Render thread] [INFO] [System] [CHAT] Your game mode has been updated to Creative Mode
+[22:50:32] [Render thread] [INFO] AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[22:50:41] [Server thread] [INFO] Reloading!
+[22:50:41] [Server thread] [INFO] DIAG_AXCORE_REGISTRO INTEGRATED
+[22:50:41] [Server thread] [INFO] AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[22:50:41] [Server thread] [INFO] Loaded 7 recipes
+[22:50:41] [Server thread] [INFO] Loaded 1280 advancements
+[22:50:42] [Render thread] [INFO] Loaded 2 advancements
+[22:50:47] [Server thread] [INFO] Set the time to 6000
+[22:50:47] [Server thread] [INFO] Set the weather to clear
+[22:50:47] [Server thread] [INFO] Gamerule doDaylightCycle is now set to: false
+[22:50:47] [Server thread] [INFO] Gamerule doWeatherCycle is now set to: false
+[22:50:49] [Server thread] [INFO] Generated structure "minecraft:village_plains" at -3, 72, -39
+[22:50:49] [Server thread] [INFO] Changing view distance to 12, from 6
+[22:50:49] [Server thread] [INFO] Summoned new Cow
+[22:50:49] [Server thread] [INFO] Summoned new Cow
+[22:50:49] [Server thread] [INFO] Summoned new Cow
+[22:50:49] [Server thread] [INFO] Summoned new Cow
+[22:50:49] [Server thread] [INFO] Summoned new Cow
+[22:50:49] [Server thread] [INFO] Summoned new Sheep
+[22:50:49] [Server thread] [INFO] Summoned new Sheep
+[22:50:49] [Server thread] [INFO] Summoned new Sheep
+[22:50:49] [Server thread] [INFO] Summoned new Sheep
+[22:50:49] [Server thread] [INFO] Summoned new Sheep
+[22:50:49] [Server thread] [INFO] Summoned new Chicken
+[22:50:49] [Server thread] [INFO] Summoned new Chicken
+[22:50:49] [Server thread] [INFO] Summoned new Chicken
+[22:50:49] [Server thread] [INFO] Summoned new Chicken
+[22:50:49] [Server thread] [INFO] Summoned new Chicken
+[22:50:49] [Server thread] [INFO] Summoned new Pig
+[22:50:49] [Server thread] [INFO] Summoned new Pig
+[22:50:49] [Server thread] [INFO] Summoned new Pig
+[22:50:49] [Server thread] [INFO] Summoned new Pig
+[22:50:49] [Server thread] [INFO] Summoned new Pig
+[22:50:49] [Server thread] [INFO] Summoned new Wolf
+[22:50:49] [Server thread] [INFO] Summoned new Wolf
+[22:50:49] [Server thread] [INFO] Summoned new Wolf
+[22:50:49] [Server thread] [INFO] Summoned new Wolf
+[22:50:49] [Server thread] [INFO] Summoned new Wolf
+[22:50:49] [Server thread] [INFO] Summoned new Cat
+[22:50:49] [Server thread] [INFO] Summoned new Cat
+[22:50:49] [Server thread] [INFO] Summoned new Cat
+[22:50:49] [Server thread] [INFO] Summoned new Cat
+[22:50:49] [Server thread] [INFO] Summoned new Cat
+[22:50:49] [Server thread] [INFO] Teleported Dev to -2.500000, 81.000000, -38.500000
+[22:51:33] [Render thread] [INFO] AXCORE_AUTOTEST foto mods_0_pantalla
+[22:51:36] [Render thread] [INFO] AXCORE_AUTOTEST MEDIR quieto en la aldea
+[22:51:48] [Axelis: medidor] [INFO] AXCORE_MEDIDOR 18.1 FPS, 55.30 ms por cuadro, 3219 vistazos
+[22:51:48] [Axelis: medidor] [INFO] AXCORE_MEDIDOR *minecraft ms=54.323 parte=98.2%
+[22:51:48] [Axelis: medidor] [INFO] AXCORE_MEDIDOR axelis_core ms=0.618 parte=1.1% G.drawString 0.09, CombateHud.tick 0.09, Tapadas.macizo 0.05, Tapadas.sePuede 0.05, G.fill 0.03, FxClient.rayos 0.03
+[22:51:48] [Axelis: medidor] [INFO] AXCORE_MEDIDOR *espera ms=0.189 parte=0.3%
+[22:51:48] [Axelis: medidor] [INFO] AXCORE_MEDIDOR end_update ms=0.172 parte=0.3% BarraDragon.actual 0.07, AlasCliente.tick 0.07, CamaraEntrada.tick 0.03
+[22:51:48] [Render thread] [INFO] AXCORE_AUTOTEST ok: medido quieto en la aldea
+[22:51:50] [Render thread] [INFO] AXCORE_AUTOTEST MEDIR quieto, sin quitar lo tapado
+[22:52:02] [Axelis: medidor] [INFO] AXCORE_MEDIDOR 18.5 FPS, 54.06 ms por cuadro, 3268 vistazos
+[22:52:02] [Axelis: medidor] [INFO] AXCORE_MEDIDOR *minecraft ms=53.137 parte=98.3%
+[22:52:02] [Axelis: medidor] [INFO] AXCORE_MEDIDOR axelis_core ms=0.496 parte=0.9% CombateHud.tick 0.13, MostrarFps.dibujar 0.08, BarraJefe.render 0.05, LookInfo.render 0.03, G.drawString 0.03, MusicaJefe.tick 0.03
+[22:52:02] [Axelis: medidor] [INFO] AXCORE_MEDIDOR end_update ms=0.232 parte=0.4% BarraDragon.actual 0.10, CamaraEntrada.tick 0.08, Pantalla.hayDragon 0.03, AvisosPelea.render 0.02
+[22:52:02] [Axelis: medidor] [INFO] AXCORE_MEDIDOR *espera ms=0.199 parte=0.4%
+[22:52:02] [Render thread] [INFO] AXCORE_AUTOTEST ok: medido quieto, sin quitar lo tapado
+[22:52:03] [Server thread] [INFO] Set the time to 18000
+[22:52:03] [Server thread] [INFO] Replaced a slot on Dev with [Torch]
+[22:52:08] [Render thread] [INFO] AXCORE_AUTOTEST MEDIR noche con antorcha, quieto
+[22:52:20] [Axelis: medidor] [INFO] AXCORE_MEDIDOR 19.3 FPS, 51.74 ms por cuadro, 3240 vistazos
+[22:52:20] [Axelis: medidor] [INFO] AXCORE_MEDIDOR *minecraft ms=50.986 parte=98.5%
+[22:52:20] [Axelis: medidor] [INFO] AXCORE_MEDIDOR axelis_core ms=0.543 parte=1.0% Brillos.buscarFuentes 0.13, Tapadas.macizo 0.08, G.drawString 0.05, CombateHud.tick 0.05, MusicaJefe.tick 0.03, CoreClient.lambda$onClientSetup$10 0.02
+[22:52:20] [Axelis: medidor] [INFO] AXCORE_MEDIDOR *espera ms=0.160 parte=0.3%
+[22:52:20] [Axelis: medidor] [INFO] AXCORE_MEDIDOR end_update ms=0.048 parte=0.1% Pantalla.hayDragon 0.03, BarraDragon.actual 0.02
+[22:52:20] [Render thread] [INFO] AXCORE_AUTOTEST ok: medido noche con antorcha, quieto
+[22:52:21] [Render thread] [INFO] AXCORE_AUTOTEST MEDIR noche con antorcha, caminando
+[22:52:33] [Axelis: medidor] [INFO] AXCORE_MEDIDOR 19.4 FPS, 51.50 ms por cuadro, 3257 vistazos
+[22:52:33] [Axelis: medidor] [INFO] AXCORE_MEDIDOR *minecraft ms=50.730 parte=98.5%
+[22:52:33] [Axelis: medidor] [INFO] AXCORE_MEDIDOR axelis_core ms=0.443 parte=0.9% Brillos.buscarFuentes 0.13, CombateHud.tick 0.05, Tapadas.macizo 0.05, BarraJefe.render 0.03, TeclasCliente.revisar 0.03, Brillos.foto 0.03
+[22:52:33] [Axelis: medidor] [INFO] AXCORE_MEDIDOR *espera ms=0.221 parte=0.4%
+[22:52:33] [Axelis: medidor] [INFO] AXCORE_MEDIDOR end_update ms=0.111 parte=0.2% BarraDragon.actual 0.11
+[22:52:33] [Render thread] [INFO] AXCORE_AUTOTEST ok: medido noche con antorcha, caminando
+[22:52:33] [Server thread] [INFO] Set the time to 6000
+[22:52:41] [Render thread] [INFO] Shaders del Core: 283 dibujos de bloques reconocidos (62 dan luz) de un atlas de 1024x512 en 24 ms
+[22:52:41] [Render thread] [INFO] Shaders del Core: Minecraft declara mezcla en sus shaders
+[22:52:44] [Render thread] [WARN] Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[22:52:44] [Render thread] [INFO] AXCORE_AUTOTEST MEDIR shaders patata
+[22:52:44] [Render thread] [WARN] Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[22:52:56] [Axelis: medidor] [INFO] AXCORE_MEDIDOR 13.1 FPS, 76.44 ms por cuadro, 3173 vistazos
+[22:52:56] [Axelis: medidor] [INFO] AXCORE_MEDIDOR *minecraft ms=68.703 parte=89.9%
+[22:52:56] [Axelis: medidor] [INFO] AXCORE_MEDIDOR axelis_core ms=7.371 parte=9.6% Sombreado.escena 4.02, Sombreado.pasar 1.76, CombateHud.tick 0.26, Sombreado.sube 0.22, Tapadas.macizo 0.14, Sombreado.acabado 0.12
+[22:52:56] [Axelis: medidor] [INFO] AXCORE_MEDIDOR end_update ms=0.217 parte=0.3% BarraDragon.actual 0.14, CamaraEntrada.tick 0.05, AlasCliente$$Lambda$6448/0x00007fc8d8e22c28.render 0.02
+[22:52:56] [Axelis: medidor] [INFO] AXCORE_MEDIDOR *espera ms=0.145 parte=0.2%
+[22:52:57] [Render thread] [INFO] AXCORE_AUTOTEST ok: medido shaders patata
+[22:53:03] [Render thread] [WARN] Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[22:53:03] [Render thread] [WARN] Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[22:53:03] [Render thread] [WARN] Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[22:53:03] [Render thread] [WARN] Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[22:53:03] [Render thread] [WARN] Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[22:53:03] [Render thread] [INFO] AXCORE_AUTOTEST MEDIR shaders media
+[22:53:03] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:03] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:04] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:04] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:04] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:04] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [INFO] OpenGL debug message: id=1, source=API, type=ERROR, severity=HIGH, message='GL_INVALID_OPERATION in glBindTexture(non-gen name)'
+[22:53:05] [Render thread] [WARN] Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[22:53:05] [Render thread] [WARN] Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[22:53:05] [Render thread] [WARN] Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[22:53:05] [Render thread] [WARN] Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[22:53:05] [Render thread] [WARN] Shader axelis_core:ax_escena could not find uniform named InSize in the specified shader program.
+[22:53:05] [Render thread] [WARN] Shader axelis_core:ax_final could not find uniform named InSize in the specified shader program.
+[22:53:15] [Axelis: medidor] [INFO] AXCORE_MEDIDOR 6.0 FPS, 166.67 ms por cuadro, 3105 vistazos
+[22:53:15] [Axelis: medidor] [INFO] AXCORE_MEDIDOR axelis_core ms=98.072 parte=58.8% Sombreado.sombrasDeCriaturas 66.83, Sombreado.dibujarMapa 17.18, Sombreado.escena 9.34, Sombreado.pasar 2.15, Sombreado.sube 0.48, CombateHud.tick 0.32
+[22:53:15] [Axelis: medidor] [INFO] AXCORE_MEDIDOR *minecraft ms=68.119 parte=40.9%
+[22:53:15] [Axelis: medidor] [INFO] AXCORE_MEDIDOR *espera ms=0.268 parte=0.2%
+[22:53:15] [Axelis: medidor] [INFO] AXCORE_MEDIDOR end_update ms=0.215 parte=0.1% BarraDragon.actual 0.16, Pantalla.hayDragon 0.05
+[22:53:16] [Render thread] [INFO] AXCORE_AUTOTEST ok: medido shaders media
+[22:53:17] [Render thread] [WARN] Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[22:53:17] [Render thread] [WARN] Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[22:53:18] [Render thread] [WARN] Shader axelis_core:ax_oclusion could not find sampler named DiffuseSampler in the specified shader program.
+[22:53:18] [Render thread] [WARN] Shader axelis_core:ax_oclusion could not find uniform named InSize in the specified shader program.
+[22:53:18] [Render thread] [WARN] Shader axelis_core:ax_rayos could not find sampler named DiffuseSampler in the specified shader program.
+[22:53:18] [Render thread] [WARN] Shader axelis_core:ax_rayos could not find uniform named InSize in the specified shader program.
+[22:53:19] [Render thread] [INFO] AXCORE_AUTOTEST MEDIR shaders ultra
+[22:53:31] [Axelis: medidor] [INFO] AXCORE_MEDIDOR 4.3 FPS, 230.86 ms por cuadro, 2783 vistazos
+[22:53:31] [Axelis: medidor] [INFO] AXCORE_MEDIDOR axelis_core ms=148.822 parte=64.5% Sombreado.sombrasDeCriaturas 88.43, Sombreado.dibujarMapa 31.19, Sombreado.escena 17.34, Sombreado.pase 6.14, Sombreado.pasar 3.48, Sombreado.sube 0.50
+[22:53:31] [Axelis: medidor] [INFO] AXCORE_MEDIDOR *minecraft ms=81.877 parte=35.5%
+[22:53:31] [Axelis: medidor] [INFO] AXCORE_MEDIDOR *espera ms=0.083 parte=0.0%
+[22:53:31] [Axelis: medidor] [INFO] AXCORE_MEDIDOR end_update ms=0.083 parte=0.0% BarraDragon.actual 0.08
+[22:53:31] [Render thread] [INFO] AXCORE_AUTOTEST ok: medido shaders ultra
+[22:53:35] [Render thread] [INFO] AXCORE_AUTOTEST foto mods_1_general
+[22:53:37] [Render thread] [INFO] AXCORE_AUTOTEST foto mods_2_rendimiento
+[22:53:39] [Render thread] [INFO] AXCORE_AUTOTEST foto mods_3_medidor
+[22:53:40] [Render thread] [INFO] AXCORE_AUTOTEST ok: el medidor dio un resultado
+[22:53:40] [Render thread] [INFO] AXCORE_AUTOTEST ok: los FPS quedan a la vista
+[22:53:40] [Render thread] [INFO] AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=4 fallos=0
+[22:53:40] [Render thread] [INFO] Stopping!
+[22:53:40] [Server thread] [INFO] Dev lost connection: Disconnected
+[22:53:40] [Server thread] [INFO] Dev left the game
+[22:53:40] [Server thread] [INFO] Stopping singleplayer server as player logged out
+[22:53:40] [Server thread] [INFO] Stopping server
+[22:53:40] [Server thread] [INFO] Saving players
+[22:53:40] [Server thread] [INFO] Saving worlds
+[22:53:41] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[22:53:41] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[22:53:41] [Server thread] [INFO] Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[22:53:41] [Server thread] [INFO] ThreadedAnvilChunkStorage (prueba): All chunks are saved
+[22:53:41] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[22:53:41] [Server thread] [INFO] ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[22:53:41] [Server thread] [INFO] ThreadedAnvilChunkStorage: All dimensions are saved
