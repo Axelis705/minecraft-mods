@@ -89,8 +89,12 @@ def espejo(d):
 
 
 def guardar(nombre, display):
-    f = os.path.join(R, "models", "item", nombre + "_3d.json")
-    json.dump({"parent": "builtin/entity", "gui_light": "front", "display": display}, open(f, "w"), indent=1)
+    """El de 1.20.1 y 1.21.1 (_3d: lo dibuja el Core) y el de 26.x (_base: lo pide assets/end_update/items)."""
+    for fin in ("_3d", "_base"):
+        f = os.path.join(R, "models", "item", nombre + fin + ".json")
+        d = json.load(open(f))
+        d["display"] = display
+        json.dump(d, open(f, "w"), indent=1)
 
 
 def colmillo():
