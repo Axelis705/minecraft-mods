@@ -1,0 +1,400 @@
+[00:40:47] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[00:40:47] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/celestials.png-atlas
+[00:40:47] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x128x0 minecraft:textures/atlas/decorated_pot.png-atlas
+[00:40:47] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[00:40:47] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/shield_patterns.png-atlas
+[00:40:47] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/banner_patterns.png-atlas
+[00:40:47] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 2048x2048x4 minecraft:textures/atlas/blocks.png-atlas
+[00:40:47] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x512x0 minecraft:textures/atlas/items.png-atlas
+[00:40:47] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x0 minecraft:textures/atlas/gui.png-atlas
+[00:40:47] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[00:40:47] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/chest.png-atlas
+[00:40:47] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x0 minecraft:textures/atlas/shulker_boxes.png-atlas
+[00:40:50] [Worker-Main-2/INFO] [co.ax.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[00:40:50] [Worker-Main-2/INFO] [co.ax.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[00:40:50] [Worker-Main-2/INFO] [minecraft/AdvancementTree]: Loaded 1866 advancements
+[00:40:51] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 26.3
+[00:40:51] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[00:40:51] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[00:40:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[00:40:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[00:40:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[00:40:51] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[00:40:52] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 48 chunks for player spawn...
+[00:40:52] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[00:40:52] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[00:40:52] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[00:40:53] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 16%
+[00:40:53] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 58%
+[00:40:53] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 2094 ms
+[00:40:54] [Server thread/INFO] [minecraft/PlayerList]: Dev[local:E:ebebe66f] logged in with entity id 1 at (4.5, -60.0, 8.5)
+[00:40:54] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev joined the game
+[00:40:54] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 6, from 10
+[00:40:54] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 5, from 0
+[00:40:54] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 2 advancements
+[00:40:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST inicio pasos=47
+[00:40:54] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set Dev's game mode to Creative Mode
+[00:40:54] [Render thread/WARN] [minecraft/ShaderManager]: Requested post effect does not exist: minecraft:end_of_frame
+[00:40:54] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[00:40:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Your game mode has been updated to Creative Mode
+[00:40:55] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[00:40:55] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[00:40:56] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[00:40:56] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[00:40:56] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_ESTUDIO recargado modelos=0 animaciones=0 texturas=0 errores=0
+[00:40:56] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[00:40:56] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[00:40:56] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[00:40:56] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[00:40:56] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[00:40:56] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[00:40:57] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[00:40:57] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[00:40:57] [Render thread/INFO] [minecraft/DynamicGpuDataStorageMapped]: Resizing Chunk Sections Command Buffer, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[00:40:57] [Render thread/INFO] [minecraft/DynamicGpuDataStorageNonMapped]: Resizing Chunk Sections Instanced, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[00:41:04] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Reloading!
+[00:41:05] [Worker-Main-3/INFO] [co.ax.AxelisCore/]: DIAG_AXCORE_REGISTRO INTEGRATED
+[00:41:05] [Worker-Main-3/INFO] [co.ax.AxelisCore/]: AXCORE_COMANDOS galeria* criaturas* probar emocion ir efecto datos* combate npc estudio* vestir desvestir luces* particulas
+[00:41:05] [Worker-Main-3/INFO] [minecraft/AdvancementTree]: Loaded 1866 advancements
+[00:41:05] [Render thread/INFO] [minecraft/AdvancementTree]: Loaded 2 advancements
+[00:41:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Incorrect argument for command
+[00:41:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST mejora tapadas activa=true otro=null
+[00:41:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: gamerule doMobSpawning false<--[HERE]
+[00:41:10] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST mejora orbes activa=true otro=null
+[00:41:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Game rule spawn_mobs is now set to false
+[00:41:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set minecraft:overworld to 6000 tick(s)
+[00:41:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Set the weather to clear
+[00:41:10] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 70 entities
+[00:41:11] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST estados=35849 compactados=0 dejados=0
+[00:41:11] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: los estados de los bloques cambian bien (mal=0)
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 450 block(s)
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Cow
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Pig
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Sheep
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Chicken
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Summoned new Villager
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 232 block(s)
+[00:41:12] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, -3.500000
+[00:41:25] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FPS granja tras la pared, apagado = 39.6 (criaturas tapadas 0 de 166, bloques tapados 0, mirar costó 0 us)
+[00:41:33] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FPS granja tras la pared, PRENDIDO = 59.1 (criaturas tapadas 165 de 166, bloques tapados 232, mirar costó 862 us)
+[00:41:41] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FPS granja tras la pared, apagado = 39.6 (criaturas tapadas 0 de 165, bloques tapados 0, mirar costó 0 us)
+[00:41:48] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FPS granja tras la pared, PRENDIDO = 58.0 (criaturas tapadas 163 de 164, bloques tapados 232, mirar costó 363 us)
+[00:41:48] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: el enganche de las criaturas está puesto (164)
+[00:41:48] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: las criaturas de atrás no se dibujan (163)
+[00:41:48] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: los cofres de atrás no se dibujan (232)
+[00:41:48] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: va más fluido (40 -> 59)
+[00:41:49] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto rendimiento_1_pared
+[00:41:49] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Changed the block at 0, -59, 8
+[00:41:51] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto rendimiento_2_hueco_prendido
+[00:41:53] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto rendimiento_2_hueco_apagado
+[00:41:53] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 36 block(s)
+[00:41:54] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto rendimiento_3_ventana_apagado
+[00:41:56] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto rendimiento_3_ventana_prendido
+[00:41:57] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 450 block(s)
+[00:41:57] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto rendimiento_4_sin_pared
+[00:41:58] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: sin pared se ven todas (0 tapadas)
+[00:42:03] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FPS granja a la vista, prendido (lo que cuesta mirar) = 42.7 (criaturas tapadas 0 de 162, bloques tapados 0, mirar costó 130 us)
+[00:42:09] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST FPS granja a la vista, apagado = 45.8 (criaturas tapadas 0 de 161, bloques tapados 0, mirar costó 0 us)
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/209, l='ServerLevel[world]', x=-8.20, y=-60.00, z=11.00] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/214, l='ServerLevel[world]', x=-0.95, y=-60.00, z=11.00] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/219, l='ServerLevel[world]', x=6.30, y=-60.00, z=11.00] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/224, l='ServerLevel[world]', x=13.55, y=-60.00, z=11.00] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/229, l='ServerLevel[world]', x=-8.20, y=-60.00, z=12.60] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/234, l='ServerLevel[world]', x=-0.95, y=-60.00, z=12.60] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/239, l='ServerLevel[world]', x=6.30, y=-60.00, z=12.60] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/244, l='ServerLevel[world]', x=13.55, y=-60.00, z=12.60] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/249, l='ServerLevel[world]', x=-8.20, y=-60.00, z=14.20] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/254, l='ServerLevel[world]', x=-0.95, y=-60.00, z=14.20] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/259, l='ServerLevel[world]', x=6.30, y=-60.00, z=14.20] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/264, l='ServerLevel[world]', x=13.55, y=-60.00, z=14.20] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/269, l='ServerLevel[world]', x=-8.20, y=-60.00, z=15.80] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/274, l='ServerLevel[world]', x=-0.95, y=-60.00, z=15.80] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/279, l='ServerLevel[world]', x=6.30, y=-60.00, z=15.80] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/284, l='ServerLevel[world]', x=13.55, y=-60.00, z=15.80] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/289, l='ServerLevel[world]', x=-8.20, y=-60.00, z=17.40] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/294, l='ServerLevel[world]', x=-0.95, y=-60.00, z=17.40] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/299, l='ServerLevel[world]', x=6.30, y=-60.00, z=17.40] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/304, l='ServerLevel[world]', x=13.55, y=-60.00, z=17.40] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/309, l='ServerLevel[world]', x=-8.20, y=-60.00, z=19.00] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/314, l='ServerLevel[world]', x=-0.95, y=-60.00, z=19.00] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/319, l='ServerLevel[world]', x=6.30, y=-60.00, z=19.00] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/324, l='ServerLevel[world]', x=13.55, y=-60.00, z=19.00] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/329, l='ServerLevel[world]', x=-8.20, y=-60.00, z=20.60] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/334, l='ServerLevel[world]', x=-0.95, y=-60.00, z=20.60] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/339, l='ServerLevel[world]', x=6.30, y=-60.00, z=20.60] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/344, l='ServerLevel[world]', x=13.55, y=-60.00, z=20.60] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/349, l='ServerLevel[world]', x=-8.20, y=-60.00, z=22.20] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/354, l='ServerLevel[world]', x=-0.95, y=-60.00, z=22.20] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/359, l='ServerLevel[world]', x=6.30, y=-60.00, z=22.20] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/364, l='ServerLevel[world]', x=13.55, y=-60.00, z=22.20] died, message: 'Villager was killed'
+[00:42:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 235 entities
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/209, l='ClientLevel', x=-8.20, y=-60.00, z=11.00] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/214, l='ClientLevel', x=-0.95, y=-60.00, z=11.00] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/219, l='ClientLevel', x=6.30, y=-60.00, z=11.00] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/224, l='ClientLevel', x=13.55, y=-60.00, z=11.00] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/229, l='ClientLevel', x=-8.20, y=-60.00, z=12.60] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/234, l='ClientLevel', x=-0.95, y=-60.00, z=12.60] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/239, l='ClientLevel', x=6.30, y=-60.00, z=12.60] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/244, l='ClientLevel', x=13.55, y=-60.00, z=12.60] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/249, l='ClientLevel', x=-8.20, y=-60.00, z=14.20] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/254, l='ClientLevel', x=-0.95, y=-60.00, z=14.20] died, message: 'Villager died'
+[00:42:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 232 block(s)
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/259, l='ClientLevel', x=6.30, y=-60.00, z=14.20] died, message: 'Villager died'
+[00:42:09] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, -30.500000
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/264, l='ClientLevel', x=13.55, y=-60.00, z=14.20] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/269, l='ClientLevel', x=-8.20, y=-60.00, z=15.80] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/274, l='ClientLevel', x=-0.95, y=-60.00, z=15.80] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/279, l='ClientLevel', x=6.30, y=-60.00, z=15.80] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/284, l='ClientLevel', x=13.55, y=-60.00, z=15.80] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/289, l='ClientLevel', x=-8.20, y=-60.00, z=17.40] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/294, l='ClientLevel', x=-0.95, y=-60.00, z=17.40] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/299, l='ClientLevel', x=6.30, y=-60.00, z=17.40] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/304, l='ClientLevel', x=13.55, y=-60.00, z=17.40] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/309, l='ClientLevel', x=-8.20, y=-60.00, z=19.00] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/314, l='ClientLevel', x=-0.95, y=-60.00, z=19.00] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/319, l='ClientLevel', x=6.30, y=-60.00, z=19.00] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/324, l='ClientLevel', x=13.55, y=-60.00, z=19.00] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/329, l='ClientLevel', x=-8.20, y=-60.00, z=20.60] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/334, l='ClientLevel', x=-0.95, y=-60.00, z=20.60] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/339, l='ClientLevel', x=6.30, y=-60.00, z=20.60] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/344, l='ClientLevel', x=13.55, y=-60.00, z=20.60] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/349, l='ClientLevel', x=-8.20, y=-60.00, z=22.20] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/354, l='ClientLevel', x=-0.95, y=-60.00, z=22.20] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/359, l='ClientLevel', x=6.30, y=-60.00, z=22.20] died, message: 'Villager died'
+[00:42:09] [Render thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/364, l='ClientLevel', x=13.55, y=-60.00, z=22.20] died, message: 'Villager died'
+[00:42:11] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 279 entities
+[00:42:14] [Server thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ORBES unir=false cuantos=377 valen=6351
+[00:42:14] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 408 entities
+[00:42:17] [Server thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ORBES unir=true cuantos=5 valen=6351
+[00:42:17] [Server thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: la experiencia vale lo mismo (6351 y 6351)
+[00:42:17] [Server thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST ok: quedan pocos orbes (5)
+[00:42:18] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -60.000000, -3.500000
+[00:42:18] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto rendimiento_5_orbes_unidos
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Killed 12 entities
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 245 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Successfully filled 9 block(s)
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Placed "minecraft:oak" at -5, -60, 7
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Placed "minecraft:birch" at 0, -60, 8
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Placed "minecraft:spruce" at 5, -60, 7
+[00:42:19] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Teleported Dev to 0.500000, -56.000000, 0.500000
+[00:42:20] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Player Dev standing on air - force-sending blocks below
+[00:42:23] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST foto rendimiento_7_ajustes
+[00:42:24] [Render thread/INFO] [co.ax.AxelisCore/]: AXCORE_AUTOTEST AXCORE_AUTOTEST_FIN fotos=8 fallos=0
+[00:42:24] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[00:42:24] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[00:42:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[00:42:24] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Dev lost connection: Disconnected
+[00:42:24] [Server thread/INFO] [minecraft/MinecraftServer]: System chat: Dev left the game
+[00:42:24] [Server thread/INFO] [minecraft/ServerCommonPacketListenerImpl]: Stopping singleplayer server as player logged out
+[00:42:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[00:42:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[00:42:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[00:42:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_7-1798159203265.json
+
+BUILD SUCCESSFUL in 2m 27s
+4 actionable tasks: 1 executed, 3 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.7.1/userguide/configuration_cache_enabling.html
