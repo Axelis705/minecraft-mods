@@ -1,0 +1,2 @@
+calendario-1.0.0+1.20.1.jar
+core_prueba-1.0.0.jar
