@@ -75,6 +75,7 @@ public final class Aletazo {
         NET.toNear(p, 128, new Va(p.getId(), d.quedan, true));
         Combate.sonido(l, p.position(), "end_update:dragon.aleteo", 0.9F, 1.45F);
         estela(l, p, a.variante);
+        EndUpdate.logro(p, "aletazo");
     }
 
     /** Lo que deja cada variante al aletear: quema, congela o le cae un rayo a lo que esté cerca detrás. */
@@ -95,7 +96,11 @@ public final class Aletazo {
             if (AlasItem.puestas(p) == null) {
                 continue;
             }
-            Aletazo d = DE.computeIfAbsent(p.getUUID(), k -> new Aletazo());
+            Aletazo d = DE.get(p.getUUID());
+            if (d == null) {
+                DE.put(p.getUUID(), d = new Aletazo());
+                EndUpdate.logro(p, "alas");
+            }
             if (p.tickCount < d.ultimo) {
                 d.ultimo = -100;                // volvió a aparecer
             }

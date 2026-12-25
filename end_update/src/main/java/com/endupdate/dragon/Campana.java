@@ -77,6 +77,7 @@ public class Campana extends Entity implements Animated {
             for (Player p : l.players()) {
                 // recién llegado: la oye a lo lejos y sabe a dónde ir
                 if (p instanceof net.minecraft.server.level.ServerPlayer s && p.tickCount > 60 && p.distanceTo(this) < 220 && p.onGround() && avisados.add(p.getUUID())) {
+                    com.endupdate.EndUpdate.logro(s, "raiz");
                     com.axeliscore.fx.Fx.titleAxelis(s, Component.translatable("end_update.campana.llegada"), Component.translatable("end_update.campana.llegada.pista"), 0xC79BFF);
                     Vec3 d = position().subtract(p.position());
                     Combate.sonido(l, p.position().add(d.scale(Math.min(1, 14 / Math.max(1, d.length())))), "end_update:campana.toque", 0.8F, 0.72F);
@@ -116,6 +117,11 @@ public class Campana extends Entity implements Animated {
         Pelea.avisar(l, n < PIDE ? Component.translatable("end_update.campana.toque", n, PIDE) : Component.translatable("end_update.campana.viene"));
         if (n >= PIDE) {
             llama = 56;
+            for (net.minecraft.server.level.ServerPlayer q : l.players()) {
+                if (q.distanceTo(this) < 60 && !q.isSpectator()) {
+                    com.endupdate.EndUpdate.logro(q, "campana");
+                }
+            }
         }
     }
 

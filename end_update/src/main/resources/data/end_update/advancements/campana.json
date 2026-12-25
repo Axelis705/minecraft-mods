@@ -1,0 +1,20 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:bell"
+  },
+  "title": {
+   "translate": "end_update.logro.campana"
+  },
+  "description": {
+   "translate": "end_update.logro.campana.texto"
+  },
+  "frame": "task"
+ },
+ "parent": "end_update:raiz",
+ "criteria": {
+  "hecho": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

@@ -72,6 +72,15 @@ public class EndUpdate {
         entrada();
     }
 
+    /** Le da uno de los logros del mod (data/end_update/advancements). */
+    public static void logro(net.minecraft.server.level.ServerPlayer p, String id) {
+        logro(p, id, "hecho");
+    }
+
+    public static void logro(net.minecraft.server.level.ServerPlayer p, String id, String criterio) {
+        com.axeliscore.data.Logros.dar(p, com.axeliscore.plat.Ids.rl(MODID, id), criterio);
+    }
+
     /** ¿El dragón hace su entrada con la cámara? */
     public static boolean entrada() {
         return Config.of(MODID).bool("entrada_de_cine", true, "La primera vez que entras, la cámara sigue al dragón mientras sale del Vacío");

@@ -1,0 +1,20 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:feather"
+  },
+  "title": {
+   "translate": "end_update.logro.aletazo"
+  },
+  "description": {
+   "translate": "end_update.logro.aletazo.texto"
+  },
+  "frame": "task"
+ },
+ "parent": "end_update:alas",
+ "criteria": {
+  "hecho": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "display": {
+  "icon": {
+   "item": "end_update:corazon_tormenta"
+  },
+  "title": {
+   "translate": "end_update.logro.variantes"
+  },
+  "description": {
+   "translate": "end_update.logro.variantes.texto"
+  },
+  "frame": "challenge"
+ },
+ "parent": "end_update:guardian",
+ "criteria": {
+  "brasa": {
+   "trigger": "minecraft:impossible"
+  },
+  "escarcha": {
+   "trigger": "minecraft:impossible"
+  },
+  "tormenta": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

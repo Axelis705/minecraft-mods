@@ -189,6 +189,18 @@ def recipe(obj, mc):
     return r
 
 
+def logro(obj, mc):
+    """Un logro escrito como en 1.20.1, al formato de la versión (el icono y el fondo cambiaron)."""
+    d = obj.get("display")
+    if not d:
+        return obj
+    if vkey(mc) >= (1, 20, 5) and "item" in d.get("icon", {}):
+        d["icon"] = {"id": d["icon"]["item"]}
+    if vkey(mc) >= (1, 21, 5) and "background" in d:
+        d["background"] = d["background"].replace("textures/", "", 1).removesuffix(".png")
+    return obj
+
+
 RENAMES_121 = [("/recipes/", "/recipe/"), ("/loot_tables/", "/loot_table/"), ("/advancements/", "/advancement/"),
                ("/tags/blocks/", "/tags/block/"), ("/tags/items/", "/tags/item/"), ("/tags/entity_types/", "/tags/entity_type/"),
                ("/tags/worldgen/structure/", "/tags/worldgen/structure/"),
@@ -218,6 +230,12 @@ def gen_resources(src_res, dst_res, mc, modid):
                     obj = json.load(fh)
                 with open(out, "w", encoding="utf-8") as fh:
                     json.dump(recipe(obj, mc), fh, indent=2, ensure_ascii=False)
+                continue
+            if f.endswith(".json") and relp.startswith("data/") and "/advancements/" in relp:
+                with open(full, encoding="utf-8") as fh:
+                    obj = json.load(fh)
+                with open(out, "w", encoding="utf-8") as fh:
+                    json.dump(logro(obj, mc), fh, indent=2, ensure_ascii=False)
                 continue
             if relp == "pack.mcmeta":
                 r, d = PACK[mc]

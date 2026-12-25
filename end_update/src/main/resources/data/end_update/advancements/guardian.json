@@ -1,0 +1,20 @@
+{
+ "display": {
+  "icon": {
+   "item": "minecraft:dragon_head"
+  },
+  "title": {
+   "translate": "end_update.logro.guardian"
+  },
+  "description": {
+   "translate": "end_update.logro.guardian.texto"
+  },
+  "frame": "goal"
+ },
+ "parent": "end_update:cadena",
+ "criteria": {
+  "hecho": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}

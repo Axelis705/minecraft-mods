@@ -403,6 +403,9 @@ public class Guardian extends Jefe {
     }
 
     /** A cada quien lo suyo: la primera vez que alguien lo vence, un Colmillo; y de cada variante, su corazón. */
+    /** ¿Murió algún jugador durante esta pelea? */
+    private boolean cayoAlguien;
+
     private void premiar(ServerLevel l) {
         for (ServerPlayer p : List.copyOf(l.players())) {
             if (p.isSpectator() || Math.hypot(p.getX(), p.getZ()) > 220) {
@@ -410,6 +413,13 @@ public class Guardian extends Jefe {
             }
             if (p.addTag("end_update.colmillo")) {
                 dar(p, com.endupdate.objeto.Objetos.COLMILLO.get(Variante.NORMAL).get(), 1);
+            }
+            EndUpdate.logro(p, "guardian");
+            if (!cayoAlguien) {
+                EndUpdate.logro(p, "nadie_cayo");
+            }
+            if (variante() != Variante.NORMAL) {
+                EndUpdate.logro(p, "variantes", variante().id);
             }
             dar(p, com.endupdate.objeto.Objetos.ESCAMA.get(), 3 + random.nextInt(3));
             if (variante() != Variante.NORMAL) {
@@ -563,6 +573,9 @@ public class Guardian extends Jefe {
             ServerLevel l = (ServerLevel) level();
             if (tickCount % 20 == 0) {
                 Pelea.sigue(getHealth() / getMaxHealth(), l);
+            }
+            for (ServerPlayer p : l.players()) {
+                cayoAlguien |= p.isDeadOrDying();
             }
             if (alguien(l)) {
                 sinNadie = 0;
@@ -1171,6 +1184,7 @@ public class Guardian extends Jefe {
                 Plat.hurt(p, Combate.fuente(l, this), 1.0E6F);
             } else {
                 salvos++;
+                EndUpdate.logro(p, "cubierto");
                 romperPared(l, e, p);
             }
         }
@@ -1555,6 +1569,7 @@ public class Guardian extends Jefe {
         d = new Vec3(d.x, 0, d.z).normalize().scale(s.radio() + 1.55);
         gancho = c.add(d);
         Fx.shake(portador, 0.8F, 12);
+        EndUpdate.logro(portador, "cadena");
         for (Player p : level().players()) {
             if (p.distanceTo(this) < 90) {
                 Plat.msg(p, t("enredada"), true);

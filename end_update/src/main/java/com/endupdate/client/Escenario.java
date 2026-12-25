@@ -771,6 +771,9 @@ public final class Escenario {
             t.log("inventario: " + q);
             t.check(inv.contains(new ItemStack(com.endupdate.objeto.Objetos.COLMILLO.get(com.endupdate.dragon.Variante.NORMAL).get())), "me dio el Colmillo");
             t.check(inv.contains(new ItemStack(com.endupdate.objeto.Objetos.ESCAMA.get())), "me dio escamas");
+            for (String q2 : new String[] {"cadena", "guardian"}) {
+                t.check(com.axeliscore.data.Logros.tiene(yo(), com.axeliscore.plat.Ids.rl(EndUpdate.MODID, q2)), "logro " + q2);
+            }
         });
         t.add("premio foto", 500, () -> t.shot("c_premio"));
     }
@@ -892,6 +895,20 @@ public final class Escenario {
         t.add("inventario", 800, () -> com.axeliscore.plat.client.Screens.open(new net.minecraft.client.gui.screens.inventory.InventoryScreen(MC.player)));
         t.add("inventario foto", 800, () -> t.shot("a_inventario"));
         t.add("cerrar", 100, com.axeliscore.plat.client.Screens::close);
+        t.add("logros", 300, () -> {
+            for (String q : new String[] {"alas", "aletazo"}) {
+                t.check(com.axeliscore.data.Logros.tiene(yo(), com.axeliscore.plat.Ids.rl(EndUpdate.MODID, q)), "logro " + q);
+            }
+            for (String q : new String[] {"raiz", "campana", "cadena", "cubierto", "guardian", "nadie_cayo"}) {
+                EndUpdate.logro(yo(), q);
+            }
+            for (String q : new String[] {"brasa", "escarcha"}) {
+                EndUpdate.logro(yo(), "variantes", q);
+            }
+        });
+        t.add("pantalla de logros", 900, () -> com.axeliscore.plat.client.Screens.open(new net.minecraft.client.gui.screens.advancements.AdvancementsScreen(MC.player.connection.getAdvancements())));
+        t.add("logros foto", 1500, () -> t.shot("a_logros"));
+        t.add("cerrar logros", 100, com.axeliscore.plat.client.Screens::close);
         t.add("escama en la mano", 200, () -> {
             t.cmd("clear @a");
             t.cmd("give @a end_update:escama 5");

@@ -1,0 +1,22 @@
+{
+ "display": {
+  "icon": {
+   "item": "end_update:escama"
+  },
+  "title": {
+   "translate": "end_update.logro.raiz"
+  },
+  "description": {
+   "translate": "end_update.logro.raiz.texto"
+  },
+  "frame": "task",
+  "background": "minecraft:textures/block/end_stone_bricks.png",
+  "show_toast": false,
+  "announce_to_chat": false
+ },
+ "criteria": {
+  "hecho": {
+   "trigger": "minecraft:impossible"
+  }
+ }
+}
