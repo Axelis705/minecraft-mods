@@ -1,0 +1,2 @@
+N-01B 960 cuadros a 120 fps 37M
+N-05B 1200 cuadros a 120 fps 27M
