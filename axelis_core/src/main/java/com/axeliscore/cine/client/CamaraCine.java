@@ -253,7 +253,8 @@ public final class CamaraCine {
             k = Math.min(k, 1 - Ui.ease(s));
         }
         Vec3 pos = ojo.add(donde.subtract(ojo).scale(k));
-        encima = pos.distanceToSqr(ojo) < 1.3 * 1.3;
+        // (este cuadro todavía se dibuja desde donde estaba la cámara en el anterior: con el juego lento se alcanzaba a ver su cabeza por dentro)
+        encima = Math.min(pos.distanceToSqr(ojo), cam.position().add(0, cam.getEyeHeight(), 0).distanceToSqr(ojo)) < 1.3 * 1.3;
         //#if MC >= 26.1
         //$$ CameraType va = encima ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_BACK;
         //$$ if (mc.options.getCameraType() != va) {
