@@ -60,7 +60,9 @@ public final class CamaraColgado {
         }
         float pt = (float) e.getPartialTick();
         Vec3 ojo = yo.getEyePosition(pt);
-        Vec3 quiere = ojo.add(Vec3.directionFromRotation(yo.getViewXRot(pt), yo.getViewYRot(pt)).scale(-11)).add(0, 2.2, 0);
+        // atrás y un poco abajo: arriba va el dragón, y su panza taparía todo
+        float cabeceo = Math.max(-25F, Math.min(18F, yo.getViewXRot(pt)));
+        Vec3 quiere = ojo.add(Vec3.directionFromRotation(cabeceo, yo.getViewYRot(pt)).scale(-9.5)).add(0, -0.8, 0);
         var choque = yo.level().clip(new ClipContext(ojo, quiere, ClipContext.Block.VISUAL, ClipContext.Fluid.NONE, yo));
         if (choque.getType() != HitResult.Type.MISS) {
             quiere = choque.getLocation().subtract(quiere.subtract(ojo).normalize().scale(0.3));

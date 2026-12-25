@@ -171,13 +171,13 @@ public final class Escenario {
 
         t.add("baja", 0, () -> sv(d -> d.forzar("baja")));
         t.waitFor("llegó a flotar", 20000, () -> g().momento() == Guardian.FLOTA);
-        foto(t, "2_flota", 2600, 20, 12, 3, 5);
+        t.waitFor("la cadena llega al lado del jugador", 12000, () -> g().cadena() != null && g().cadena().distanceTo(yo()) < 8);
+        foto(t, "2_flota", 900, 20, 12, 3, 5);
         t.add("cadena", 300, () -> {
             Cadena c = g().cadena();
             t.log("cadena a " + String.format("%.1f", c.distanceTo(yo())) + " bloques del jugador, altura sobre él " + String.format("%.1f", c.getY() - yo().getY()));
             Vec3 p = c.position();
             ver(p.add(6, 2.5, 6), p.add(0, 2, 0));
-            t.check(c.distanceTo(yo()) < 9, "la cadena cuelga al lado del jugador");
         });
         t.add("cadena foto", 200, () -> t.shot("2_cadena"));
         t.add("agarrar", 200, () -> {
@@ -218,7 +218,15 @@ public final class Escenario {
         t.waitFor("cae", 8000, () -> g().momento() >= Guardian.CAE);
         foto(t, "5_cae", 250, 18, 14, 3, 1);
         t.waitFor("derribado", 8000, () -> g().momento() == Guardian.DERRIBADO);
-        foto(t, "6_estrella", 350, 17, 15, 7, 2);
+        foto(t, "6_estrella", 150, 17, 15, 7, 2);
+        t.add("torre cayendo", 500, () -> {
+            var d = cliente().position();
+            ver(new Vec3(-d.x * 0.5, d.y + 20, -d.z * 0.5), new Vec3(d.x * 1.7, d.y + 14, d.z * 1.7));
+        });
+        t.add("torre cayendo foto", 100, () -> t.shot("6_torre_cae"));
+        t.add("espada", 0, () -> sv(d -> {
+            yo().setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
+        }));
         foto(t, "6_derribado", 1800, 15, 13, 5, 2);
         t.add("torre", 600, () -> {
             var d = cliente().position();
@@ -229,9 +237,9 @@ public final class Escenario {
         t.add("pegarle", 300, () -> sv(d -> {
             float v = d.getHealth();
             // con una espada, a la parte del pecho, como lo haría el juego
-            yo().setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
             yo().attack(d.getParts()[2]);
             t.log("golpe de " + (v - d.getHealth()) + " estando derribado");
+            t.check(v - d.getHealth() > 5, "derribado le duele la espada");
         }));
         t.add("levanta", 0, () -> sv(d -> d.forzar("levanta")));
         foto(t, "7_levanta", 900, 17, 13, 5, 4);

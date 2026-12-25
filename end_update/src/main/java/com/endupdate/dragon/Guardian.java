@@ -903,6 +903,12 @@ public class Guardian extends Jefe {
     private void golpeDeAterrizaje(float radio, float temblor) {
         Fx.shakeNear(this, 70, temblor, 24);
         if (level() instanceof ServerLevel l) {
+            for (int i = 0; i < 48; i++) {
+                // una nube de polvo que se abre en círculo
+                double a = i * Math.PI * 2 / 48;
+                l.sendParticles(net.minecraft.core.particles.ParticleTypes.CAMPFIRE_COSY_SMOKE, getX() + Math.cos(a) * radio * 0.6, getY() + 0.4,
+                        getZ() + Math.sin(a) * radio * 0.6, 0, Math.cos(a), 0.12, Math.sin(a), 0.16 + random.nextDouble() * 0.08);
+            }
             l.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION, getX(), getY() + 1, getZ(), 12, radio * 0.5, 0.6, radio * 0.5, 0);
             l.sendParticles(new net.minecraft.core.particles.BlockParticleOption(net.minecraft.core.particles.ParticleTypes.BLOCK,
                     net.minecraft.world.level.block.Blocks.END_STONE.defaultBlockState()), getX(), getY() + 0.4, getZ(), 260, radio * 0.7, 0.4, radio * 0.7, 0.3);
@@ -934,7 +940,7 @@ public class Guardian extends Jefe {
                 Combate.sonido(l, new Vec3(s.getCenterX(), s.getHeight(), s.getCenterZ()), "minecraft:entity.warden.sonic_boom", 3F, 0.5F);
             }
             BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-            for (int capa = 0; capa < 2 && d.y > d.piso; capa++, d.y--) {
+            for (int capa = 0; capa < 1 && d.y > d.piso; capa++, d.y--) {
                 int r = s.getRadius() + 1, sueltos = 0;
                 for (int x = -r; x <= r; x++) {
                     for (int z = -r; z <= r; z++) {
@@ -944,7 +950,7 @@ public class Guardian extends Jefe {
                             continue;
                         }
                         l.setBlock(m, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
-                        if (sueltos < 2 && random.nextInt(14) == 0 && b.is(net.minecraft.world.level.block.Blocks.OBSIDIAN)) {
+                        if (sueltos < 3 && random.nextInt(11) == 0 && b.is(net.minecraft.world.level.block.Blocks.OBSIDIAN)) {
                             sueltos++;
                             pedazo(l, m, b, d.hacia);
                         }

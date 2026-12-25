@@ -62,7 +62,7 @@ public final class ModClient {
         if (e.getType() == net.minecraft.world.level.material.FogType.NONE && e.getMode() == net.minecraft.client.renderer.FogRenderer.FogMode.FOG_TERRAIN && hayDragon()) {
             float lejos = Math.max(e.getFarPlaneDistance(), Math.min(192F, Minecraft.getInstance().gameRenderer.getRenderDistance()));
             e.setFarPlaneDistance(lejos);
-            e.setNearPlaneDistance(lejos * 0.30F);
+            e.setNearPlaneDistance(lejos * 0.55F);
             e.setCanceled(true);
         }
     }

@@ -159,7 +159,9 @@ public class Cadena extends Entity {
         int i = getPassengers().indexOf(e), n = getPassengers().size();
         double a = n <= 1 ? 0 : i * Math.PI * 2 / n, r = n <= 1 ? 0 : 0.55;
         // cuelga con los brazos arriba, de la parte de abajo del anillo; si está recién agarrado del piso, no se hunde en él
-        double x = getX() + Math.cos(a) * r, z = getZ() + Math.sin(a) * r, y = getY() - 3.1;
+        Guardian g = dueno();
+        Vec3 u = g == null ? new Vec3(0, -1, 0) : position().subtract(g.collar(1F)).normalize();
+        double x = getX() + u.x * 2.4 + Math.cos(a) * r, z = getZ() + u.z * 2.4 + Math.sin(a) * r, y = getY() + 1 + u.y * 2.4 - 1.92;
         int h = level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, net.minecraft.util.Mth.floor(x), net.minecraft.util.Mth.floor(z));
         if (h > y && h < getY() + 1.5) {
             y = Math.min(h, getY());
