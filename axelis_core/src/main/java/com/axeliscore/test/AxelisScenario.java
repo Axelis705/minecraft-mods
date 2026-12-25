@@ -421,6 +421,11 @@ final class AxelisScenario {
             });
             t.add("pantalla: revisar", 700, () -> t.check(com.axeliscore.client.ModoPantalla.estaSinBordes(),
                     "la ventana queda sin bordes y del tamaño del monitor"));
+            // desde pantalla completa: Minecraft sale un cuadro después y le devolvía su tamaño viejo (el error que vio Axelis)
+            t.add("pantalla: completa", 1500, () -> com.axeliscore.client.ModoPantalla.aplicar(com.axeliscore.client.ModoPantalla.COMPLETA));
+            t.add("pantalla: de completa a sin bordes", 1500, () -> com.axeliscore.client.ModoPantalla.aplicar(com.axeliscore.client.ModoPantalla.SIN_BORDES));
+            t.add("pantalla: revisar otra vez", 700, () -> t.check(com.axeliscore.client.ModoPantalla.estaSinBordes(),
+                    "de pantalla completa a completa en ventana también queda del tamaño del monitor"));
             t.add("pantalla: ventana", 700, () -> {
                 t.check(com.axeliscore.client.ModoPantalla.aplicar(com.axeliscore.client.ModoPantalla.VENTANA), "se puede volver a ventana");
                 t.check(!com.axeliscore.client.ModoPantalla.estaSinBordes(), "de vuelta en ventana ya no está sin bordes");

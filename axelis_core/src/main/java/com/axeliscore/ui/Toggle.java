@@ -31,7 +31,13 @@ public class Toggle extends Widget {
         if (hover > 0.01F) {
             g.fill(x - 2, y - 1, x + w + 2, y + h + 1, Ui.alpha(0xFFFFFFFF, 0.05F * hover));
         }
-        g.drawString(Ui.font(), label, x, y + 3, enabled ? t.text : t.textDim, false);
+        // el nombre nunca se encima con el interruptor: si no cabe, se aprieta
+        int cabe = w - 36, tinta = enabled ? t.text : t.textDim;
+        if (Ui.ancho(label) > cabe) {
+            Ui.textoQueCabe(g, label, x, y, cabe, 14, tinta, false, false);
+        } else {
+            g.drawString(Ui.font(), label, x, y + 3, tinta, false);
+        }
         if (t.axelis) {
             // estilo Axelis: un carril fino; el diamante va a la derecha y se llena de dorado al encender
             int largo = 22, lx = x + w - largo - 4, cy = y + 7;

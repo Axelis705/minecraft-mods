@@ -17,7 +17,7 @@ import net.minecraft.client.Minecraft;
  */
 public final class ModoPantalla {
     public static final int NO_TOCAR = 0, SIN_BORDES = 1, VENTANA = 2, COMPLETA = 3;
-    private static boolean hecho;
+    private static boolean hecho, prueba;
 
     private ModoPantalla() {
     }
@@ -28,9 +28,12 @@ public final class ModoPantalla {
                 "Modo de pantalla al abrir el juego: 1 = completa en ventana (sin bordes), 2 = ventana, 3 = pantalla completa, 0 = no tocar");
     }
 
-    /** Cada tick del cliente (solo hace algo la primera vez): pone el modo guardado. En las pruebas automáticas no toca la ventana. */
+    /** Cada tick del cliente: la primera vez pone el modo guardado; después termina de poner el que se haya pedido. En las pruebas automáticas no toca la ventana. */
     static void tick() {
         if (hecho) {
+            //#if MC < 26.1
+            VentanaGlfw.tick(!prueba);
+            //#endif
             return;
         }
         Minecraft mc = Minecraft.getInstance();
@@ -39,6 +42,7 @@ public final class ModoPantalla {
         }
         hecho = true;
         if (!System.getProperty("axcore.autotest", "").isEmpty() || !System.getProperty("axcore.grabar", "").isEmpty()) {
+            prueba = true;
             return;
         }
         int m = modo();

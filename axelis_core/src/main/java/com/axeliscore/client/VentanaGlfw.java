@@ -12,6 +12,9 @@ import org.lwjgl.glfw.GLFWVidMode;
 final class VentanaGlfw {
     /** Dónde y de qué tamaño estaba la ventana antes de quitarle los bordes (para devolverla ahí). */
     private static int[] antes;
+    /** El modo que falta terminar de poner (0 = ninguno) y cuántos ticks lleva intentándolo. */
+    private static int pendiente, intentos;
+    private static boolean eraCompleta;
 
     private VentanaGlfw() {
     }
@@ -24,6 +27,7 @@ final class VentanaGlfw {
             return false;
         }
         boolean completa = mc.getWindow().isFullscreen();
+        pendiente = 0;
         if (modo == COMPLETA) {
             GLFW.glfwSetWindowAttrib(v, GLFW.GLFW_DECORATED, GLFW.GLFW_TRUE);
             if (!completa) {
@@ -39,13 +43,49 @@ final class VentanaGlfw {
                 mc.options.fullscreen().set(false);
                 mc.options.save();
             }
-            if (modo == SIN_BORDES) {
-                sinBordes(v);
-            } else if (modo == VENTANA) {
-                conBordes(v);
+            // Minecraft sale de la pantalla completa hasta el siguiente cuadro, y ahí le devuelve a la ventana su tamaño viejo:
+            // si se cambiara ya, lo pisaría. Por eso se termina en tick(), que además comprueba que de verdad quedó.
+            pendiente = modo;
+            intentos = 0;
+            if (GLFW.glfwGetWindowMonitor(v) == 0L) {
+                terminar(v);
             }
         }
         return true;
+    }
+
+    private static void terminar(long v) {
+        if (pendiente == ModoPantalla.SIN_BORDES) {
+            sinBordes(v);
+        } else {
+            conBordes(v);
+        }
+    }
+
+    /** Cada tick: termina de poner el modo pedido. {@code vigilar}: si el jugador sale de la pantalla completa con F11, vuelve a sin bordes. */
+    static void tick(boolean vigilar) {
+        long v = ventana();
+        if (v == 0L) {
+            return;
+        }
+        boolean completa = GLFW.glfwGetWindowMonitor(v) != 0L;
+        if (vigilar && eraCompleta && !completa && pendiente == 0 && ModoPantalla.modo() == ModoPantalla.SIN_BORDES) {
+            pendiente = ModoPantalla.SIN_BORDES;
+            intentos = 0;
+        }
+        eraCompleta = completa;
+        if (pendiente == 0 || completa) {
+            return;
+        }
+        boolean listo = pendiente == ModoPantalla.SIN_BORDES ? estaSinBordes() : GLFW.glfwGetWindowAttrib(v, GLFW.GLFW_DECORATED) == GLFW.GLFW_TRUE;
+        // unos ticks bien seguidos: hay sistemas que mueven la ventana un momento después
+        if (++intentos > 60 || listo && intentos > 10) {
+            int[] t = tamano();
+            com.axeliscore.AxelisCore.LOGGER.info("AXCORE_PANTALLA modo {} {} ({}x{})", pendiente, listo ? "listo" : "no quedó", t[0], t[1]);
+            pendiente = 0;
+        } else if (!listo && intentos % 3 == 0) {
+            terminar(v);
+        }
     }
 
     /** ¿La ventana está ahora sin bordes y del tamaño de su monitor? */
@@ -58,7 +98,11 @@ final class VentanaGlfw {
         }
         int[] w = new int[1], h = new int[1];
         GLFW.glfwGetWindowSize(v, w, h);
-        return GLFW.glfwGetWindowAttrib(v, GLFW.GLFW_DECORATED) == GLFW.GLFW_FALSE && w[0] == modo.width() && h[0] == modo.height();
+        int[] x = new int[1], y = new int[1], mx = new int[1], my = new int[1];
+        GLFW.glfwGetWindowPos(v, x, y);
+        GLFW.glfwGetMonitorPos(mon, mx, my);
+        return GLFW.glfwGetWindowMonitor(v) == 0L && GLFW.glfwGetWindowAttrib(v, GLFW.GLFW_DECORATED) == GLFW.GLFW_FALSE && w[0] == modo.width()
+                && h[0] == modo.height() && x[0] == mx[0] && y[0] == my[0];
     }
 
     /** El tamaño de la ventana ahora ({ancho, alto}); y para ponerle uno (las pruebas la dejan como estaba). */
@@ -95,11 +139,13 @@ final class VentanaGlfw {
     }
 
     private static void conBordes(long v) {
-        if (GLFW.glfwGetWindowAttrib(v, GLFW.GLFW_DECORATED) == GLFW.GLFW_TRUE) {
-            return; // ya es una ventana normal: se queda como la tenga el jugador
-        }
         long mon = monitorDe(v);
         GLFWVidMode modo = mon == 0L ? null : GLFW.glfwGetVideoMode(mon);
+        int[] t = tamano();
+        boolean enorme = modo != null && t[0] >= modo.width() && t[1] >= modo.height() && GLFW.glfwGetWindowAttrib(v, GLFW.GLFW_MAXIMIZED) == GLFW.GLFW_FALSE;
+        if (GLFW.glfwGetWindowAttrib(v, GLFW.GLFW_DECORATED) == GLFW.GLFW_TRUE && !enorme) {
+            return; // ya es una ventana normal: se queda como la tenga el jugador
+        }
         GLFW.glfwSetWindowAttrib(v, GLFW.GLFW_DECORATED, GLFW.GLFW_TRUE);
         if (antes != null && modo != null && antes[2] < modo.width() && antes[3] < modo.height()) {
             GLFW.glfwSetWindowSize(v, antes[2], antes[3]);

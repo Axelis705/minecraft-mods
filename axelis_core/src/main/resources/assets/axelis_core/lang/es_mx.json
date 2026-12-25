@@ -179,7 +179,7 @@
   "key.axelis_core.recargar": "Recargar arma",
   "key.axelis_core.ajustes": "Ajustes de Axelis Core",
   "axelis_core.ajustes.titulo": "Ajustes",
-  "axelis_core.ajustes.barras": "Barra de vida de las criaturas",
+  "axelis_core.ajustes.barras": "Vida de las criaturas",
   "axelis_core.ajustes.barras.ayuda": "La barrita que sale encima de una criatura herida. Los jefes siempre llevan su barra grande.",
   "axelis_core.ajustes.numeros": "Números de daño",
   "axelis_core.ajustes.numeros.ayuda": "El número que salta al pegarle a algo.",

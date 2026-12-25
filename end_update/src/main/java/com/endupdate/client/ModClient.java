@@ -5,7 +5,6 @@ import com.endupdate.dragon.Cadena;
 import com.endupdate.dragon.Guardian;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.CustomizeGuiOverlayEvent;
@@ -48,58 +47,21 @@ public final class ModClient {
         CamaraColgado.init();
         CamaraEntrada.init();
         //#if MC >= 26.1
-        //$$ CustomizeGuiOverlayEvent.BossEventProgress.BUS.addListener((java.util.function.Predicate<CustomizeGuiOverlayEvent.BossEventProgress>) ModClient::barraVieja);
+        //$$ CustomizeGuiOverlayEvent.BossEventProgress.BUS.addListener((java.util.function.Predicate<CustomizeGuiOverlayEvent.BossEventProgress>) Pantalla::barraVieja);
         //$$ net.minecraftforge.client.event.ViewportEvent.RenderFog.BUS.addListener(
-        //$$         (java.util.function.Predicate<net.minecraftforge.client.event.ViewportEvent.RenderFog>) ModClient::niebla);
+        //$$         (java.util.function.Predicate<net.minecraftforge.client.event.ViewportEvent.RenderFog>) Pantalla::niebla);
         //#else
         MinecraftForge.EVENT_BUS.addListener((CustomizeGuiOverlayEvent.BossEventProgress x) -> {
-            if (barraVieja(x)) {
+            if (Pantalla.barraVieja(x)) {
                 x.setCanceled(true);
             }
         });
         MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.ViewportEvent.RenderFog x) -> {
-            if (x.getMode() == net.minecraft.client.renderer.FogRenderer.FogMode.FOG_TERRAIN && niebla(x)) {
+            if (x.getMode() == net.minecraft.client.renderer.FogRenderer.FogMode.FOG_TERRAIN && Pantalla.niebla(x)) {
                 x.setCanceled(true);
             }
         });
         //#endif
         Escenario.registrar();
-    }
-
-    /** ¿Hay un dragón nuevo cerca? (se revisa una vez por tick) */
-    private static boolean hayDragon() {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null) {
-            return false;
-        }
-        long t = mc.level.getGameTime();
-        if (t != visto) {
-            visto = t;
-            hay = !mc.level.getEntitiesOfClass(Guardian.class, mc.player.getBoundingBox().inflate(250)).isEmpty();
-        }
-        return hay;
-    }
-
-    private static long visto = -1;
-    private static boolean hay;
-
-    /** En la pelea Minecraft cierra la niebla y a lo lejos el dragón no se vería venir: aquí se abre hasta donde alcance la vista. */
-    private static boolean niebla(net.minecraftforge.client.event.ViewportEvent.RenderFog e) {
-        if (e.getType() != net.minecraft.world.level.material.FogType.NONE || !hayDragon()) {
-            return false;
-        }
-        float lejos = Math.max(e.getFarPlaneDistance(), Math.min(192F, Minecraft.getInstance().options.getEffectiveRenderDistance() * 16F));
-        e.setFarPlaneDistance(lejos);
-        e.setNearPlaneDistance(lejos * 0.55F);
-        return true;
-    }
-
-    /** La barra del dragón de Minecraft no se dibuja mientras está el nuevo, que trae la suya. */
-    private static boolean barraVieja(CustomizeGuiOverlayEvent.BossEventProgress e) {
-        if (e.getBossEvent().getName().getContents() instanceof TranslatableContents t && t.getKey().equals("entity.minecraft.ender_dragon") && hayDragon()) {
-            e.setIncrement(0);
-            return true;
-        }
-        return false;
     }
 }
