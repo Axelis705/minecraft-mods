@@ -12,8 +12,9 @@ import java.util.ArrayDeque;
 
 /**
  * Las torres del End con otro aspecto: en vez de un tubo de obsidiana con un cristal encima, son agujas de una catedral en ruinas. Una
- * base de piedra labrada y rota, cuatro costillas que suben por los lados y se cierran arriba como garras, anillos de obsidiana que llora
- * y una lámpara entre las garras. El tubo de Minecraft queda adentro (la pelea lo usa), y los cristales se quitan. Se arma por partes, unas
+ * base de piedra labrada y rota; cuatro costillas que suben por los lados, de piedra negra a hueso, y se cierran arriba como garras;
+ * abrazaderas de bronce con luces, de las que cuelgan cadenas (la misma mano que hizo la campana); vetas de obsidiana que llora y una
+ * lámpara entre las garras. El tubo de Minecraft queda adentro (la pelea lo usa), y los cristales se quitan. Se arma por partes, unas
  * capas por tick, para que no se trabe.
  */
 public final class Torres {
@@ -69,7 +70,7 @@ public final class Torres {
             }
         }
         for (int i = 0; i < 5; i++) {
-            if (w.y[0] > t.alto() + 9) {
+            if (w.y[0] > t.alto() + 11) {
                 PENDIENTES.poll();
                 return;
             }
@@ -110,12 +111,16 @@ public final class Torres {
         // el eje de las costillas: en cruz; "fuera" es cuánto se salen del tubo
         boolean eje = dx == 0 || dz == 0, junto = ax == 1 && az > 1 || az == 1 && ax > 1;
         int fuera = Math.max(ax, az) - r;
+        int banda = Math.floorMod(falta, BANDA);
+        boolean conBanda = sube > 8 && falta > 4, fila = conBanda && banda <= 1 && falta >= BANDA;
         if (falta >= 1) {
             if (tubo) {
-                // anillos que lloran, más seguidos cerca de la punta
-                int cada = falta < 22 ? 7 : 13;
-                if (sube > 3 && Math.floorMod(falta, cada) == 0 && d2 > (r - 1) * (r - 1)) {
-                    return Blocks.CRYING_OBSIDIAN.defaultBlockState();
+                if (sube > 3 && d2 > (r - 1) * (r - 1)) {
+                    // un anillo que llora justo bajo la punta y a la mitad de cada tramo; y vetas que bajan por las esquinas
+                    int veta = azar(t.x() + dx, Math.floorDiv(y, 6), t.z() + dz);
+                    if (falta == 3 || banda == BANDA / 2 + 1 || !eje && !junto && veta < 34) {
+                        return Blocks.CRYING_OBSIDIAN.defaultBlockState();
+                    }
                 }
                 return Blocks.OBSIDIAN.defaultBlockState();
             }
@@ -128,18 +133,27 @@ public final class Torres {
                 }
             }
             if (sube > 0) {
-                // las costillas: gruesas abajo, delgadas al subir
+                // las abrazaderas de bronce: dos hileras, con una luz en cada esquina
+                if (fila && fuera >= 1 && d2 <= (r + 1.5) * (r + 1.5) + 0.5) {
+                    if (!eje && Math.abs(ax - az) <= 1 && banda == 1) {
+                        return Blocks.PEARLESCENT_FROGLIGHT.defaultBlockState();
+                    }
+                    return (n & 3) == 0 ? Ver.bloque("waxed_oxidized_cut_copper") : (n & 3) == 1 ? Ver.bloque("waxed_weathered_cut_copper") : Ver.bloque("waxed_exposed_cut_copper");
+                }
+                // las costillas: gruesas abajo, delgadas al subir; con la altura se vuelven hueso
                 int sale = sube < 7 ? 2 : 1;
-                if (eje && fuera >= 1 && fuera <= sale) {
-                    return Math.floorMod(falta, 13) == 0 ? Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState()
-                            : (n & 7) == 2 ? Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.defaultBlockState() : Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
+                if (eje && fuera >= 1 && fuera <= sale || fila && eje && fuera == 2) {
+                    return costilla(sube / (double) Math.max(1, sube + falta), n, fila);
                 }
                 if (junto && fuera == 1 && (sube < 12 - (n & 3) || falta < 9)) {
-                    return Blocks.BLACKSTONE.defaultBlockState();
+                    return falta < 9 ? costilla(1, n, false) : Blocks.BLACKSTONE.defaultBlockState();
                 }
-                // cornisas en cada anillo grande
-                if (fuera == 1 && Math.floorMod(falta, 13) == 0 && d2 <= (r + 1) * (r + 1) + 1 && sube > 6 && (n & 7) != 0) {
-                    return Blocks.POLISHED_BLACKSTONE.defaultBlockState();
+                // cadenas viejas que cuelgan de las abrazaderas
+                if (fuera == 1 && !junto && d2 <= (r + 1.5) * (r + 1.5) + 0.5 && banda >= 2 && falta > BANDA) {
+                    int c = azar(t.x() + dx, Math.floorDiv(falta, BANDA), t.z() + dz);
+                    if (c % 3 == 0 && banda <= 2 + (c >> 3) % 6) {
+                        return Ver.bloque("iron_chain", "chain");
+                    }
                 }
             }
             return null;
@@ -149,21 +163,40 @@ public final class Torres {
         if (h == 0 && tubo) {
             return d2 <= 1 ? Blocks.CRYING_OBSIDIAN.defaultBlockState() : Blocks.POLISHED_BLACKSTONE.defaultBlockState();
         }
+        if (h == 0 && d2 <= (r + 1.5) * (r + 1.5) + 0.5 && !eje) {
+            return Ver.bloque((n & 1) == 0 ? "waxed_oxidized_cut_copper" : "waxed_exposed_cut_copper");
+        }
         if (dx == 0 && dz == 0) {
             // la lámpara, donde estaba el cristal
-            return h == 1 ? Blocks.AMETHYST_BLOCK.defaultBlockState() : h == 2 ? Blocks.PEARLESCENT_FROGLIGHT.defaultBlockState()
-                    : h == 3 ? Blocks.AMETHYST_CLUSTER.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP) : null;
+            return h == 1 ? Blocks.AMETHYST_BLOCK.defaultBlockState() : h == 2 || h == 3 ? Blocks.PEARLESCENT_FROGLIGHT.defaultBlockState()
+                    : h == 4 ? Blocks.AMETHYST_CLUSTER.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP) : null;
         }
         if (eje) {
-            // las garras: salen, suben y se cierran
-            int k = Math.max(ax, az), quiere = h <= 2 ? r + 1 : h <= 4 ? r + 1 - (h == 4 ? 1 : 0) : r - (h - 4);
-            if (h <= 7 && k == Math.max(1, quiere) || h <= 1 && k == r) {
-                return h >= 7 ? Blocks.POLISHED_BLACKSTONE_WALL.defaultBlockState() : h == 1 ? Blocks.CHISELED_POLISHED_BLACKSTONE.defaultBlockState() : Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
+            // las garras: salen, suben y se cierran sobre la lámpara
+            int k = Math.max(ax, az), quiere = h <= 1 ? r + 1 : h <= 4 ? r + 2 : h <= 6 ? r + 1 : r + 7 - h;
+            if (h <= 9 && (k == Math.max(1, quiere) || k == r + 1 && (h == 2 || h == 4) || h == 0 && k <= r + 2)) {
+                return costilla(1, n, h == 0);
             }
-            if (h == 8 && k == Math.max(1, r - 3)) {
+            if (h == 10 && k == Math.max(1, r - 2)) {
                 return Blocks.END_ROD.defaultBlockState().setValue(BlockStateProperties.FACING, Direction.UP);
             }
+        } else if (junto && h <= 3 && fuera == 1) {
+            return costilla(1, n, false);
         }
         return null;
+    }
+
+    /** Cada cuántas capas va una abrazadera. */
+    private static final int BANDA = 14;
+
+    /** De qué está hecha una costilla a esa altura (0 el piso, 1 la punta): piedra negra, basalto y al final hueso. */
+    private static BlockState costilla(double u, int n, boolean remate) {
+        if (remate) {
+            return Ver.bloque("waxed_cut_copper", "cut_copper");
+        }
+        double k = u + ((n & 31) - 16) / 160.0;
+        return k < 0.42 ? (n & 7) == 2 ? Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.defaultBlockState() : Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState()
+                : k < 0.58 ? Blocks.POLISHED_BASALT.defaultBlockState() : k < 0.70 ? Blocks.SMOOTH_BASALT.defaultBlockState() : k < 0.82 ? Ver.bloque("dead_brain_coral_block", "andesite")
+                : (n & 7) == 1 ? Blocks.CALCITE.defaultBlockState() : Blocks.BONE_BLOCK.defaultBlockState();
     }
 }

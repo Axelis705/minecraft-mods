@@ -19,7 +19,7 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
     public static final class Snap {
         int tipo, dura, id;
         float a, b, edad;
-        Vec3 hasta, cam;
+        Vec3 hasta, cam, boca;
     }
 
     private static ResourceLocation tex(String n) {
@@ -43,6 +43,16 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
         s.cam = Draw.camPos().subtract(yo);
         Vec3 h = e.hasta();
         s.hasta = (e.hastaAntes == null ? h : e.hastaAntes.lerp(h, 0.55 * pt)).subtract(yo);
+        if (s.tipo == Efecto.RAYO || s.tipo == Efecto.LLAMA) {
+            // sale de su boca de verdad, donde la tenga la animación en este cuadro
+            var g = BarraDragon.actual(net.minecraft.client.Minecraft.getInstance());
+            Vec3 b = g == null ? null : g.bocaCliente(pt);
+            if (b != null && b.distanceToSqr(yo) < 100) {
+                s.boca = b.subtract(yo);
+                s.hasta = s.hasta.subtract(s.boca);
+                s.cam = s.cam.subtract(s.boca);
+            }
+        }
         return s;
     }
 
@@ -60,6 +70,9 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
 
     @Override
     protected void draw(Snap s, PoseStack ps, Draw d, int light) {
+        if (s.boca != null) {
+            ps.translate(s.boca.x, s.boca.y, s.boca.z);
+        }
         switch (s.tipo) {
             case Efecto.AGUJA -> aguja(s, ps, d);
             case Efecto.ESPINA -> espina(s, ps, d);
@@ -222,10 +235,10 @@ public class EfectoRenderer extends CoreEntityRenderer<Efecto, EfectoRenderer.Sn
             float g = azar(s.id, i + 50) * 6.28F, lejos = k * 1.5F;
             Vec3 q = h.scale(sale / Math.max(0.01, largo)).add(Math.cos(g + s.edad * 0.1) * lejos * 0.6, Math.sin(g) * lejos * 0.45 + k * 0.6, Math.sin(g + s.edad * 0.1) * lejos * 0.6);
             int f = (int) (s.edad * 0.7F + i) & 3;
-            p.color(k < 0.22F ? 0xFFF0FF : k < 0.55F ? 0xE79BFF : VIOLETA, (1 - k * k) * 0.95F);
+            p.color(k < 0.16F ? 0xF3C8FF : k < 0.42F ? 0xC665F2 : k < 0.7F ? 0x8A3BE0 : 0x4E22B0, (1 - k * k) * 0.62F);
             p.frente(q, ancho, g + s.edad * 0.12F * (i % 2 == 0 ? 1 : -1), s.cam, 0, f / 4F, 1, (f + 1) / 4F);
         }
-        new Pincel(d.luz(BRILLO), ps.last(), true).color(LILA, 1).frente(Vec3.ZERO, 2.6 * abre, s.edad * 0.4F, s.cam, 0, 0, 1, 1);
+        new Pincel(d.luz(BRILLO), ps.last(), true).color(VIOLETA, 0.9F).frente(Vec3.ZERO, 2.2 * abre, s.edad * 0.4F, s.cam, 0, 0, 1, 1);
     }
 
     private static void fuego(Snap s, PoseStack ps, Draw d) {

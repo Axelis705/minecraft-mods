@@ -62,5 +62,7 @@
  "end_update.sonido.nova.onda": "Onda de choque",
  "end_update.sonido.campana.toque": "Suena la campana",
  "end_update.sonido.campana.sorda": "La campana no quiere sonar",
- "end_update.sonido.campana.rompe": "La campana se hace pedazos"
+ "end_update.sonido.campana.rompe": "La campana se hace pedazos",
+ "end_update.campana.llegada": "Algo duerme bajo la isla",
+ "end_update.campana.llegada.pista": "Toca la campana del centro para despertarlo"
 }

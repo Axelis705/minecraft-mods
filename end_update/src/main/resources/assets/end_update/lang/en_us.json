@@ -62,5 +62,7 @@
  "end_update.sonido.nova.onda": "Shockwave",
  "end_update.sonido.campana.toque": "Bell tolls",
  "end_update.sonido.campana.sorda": "Bell won't ring",
- "end_update.sonido.campana.rompe": "Bell shatters"
+ "end_update.sonido.campana.rompe": "Bell shatters",
+ "end_update.campana.llegada": "Something sleeps under the island",
+ "end_update.campana.llegada.pista": "Ring the bell at the center to wake it"
 }

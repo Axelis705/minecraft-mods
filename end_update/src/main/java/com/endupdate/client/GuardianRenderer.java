@@ -55,6 +55,14 @@ public class GuardianRenderer extends JefeRenderer<Guardian> {
     protected void drawExtra(Snap s, Geo geo, GeoRenderer.Frame f, PoseStack ps, Draw d) {
         // lo que arde (corazón, ojos, grietas, cristales, letras del collar) va encima, a plena luz
         ArdeRenderer.arde(s, geo, f, d, GEO_BRILLO, BRILLO);
+        int k = geo.bone("boca");
+        if (base != null && k >= 0) {
+            PoseStack h = new PoseStack();
+            atBone(f, k, h);
+            Vector3f q = h.last().pose().getTranslation(new Vector3f());
+            new Matrix4f(base).invert().transformPosition(q);
+            s.host.data.put("boca", new Vec3(q));
+        }
         int b = geo.bone("cadena");
         if (base != null && b >= 0) {
             PoseStack h = new PoseStack();

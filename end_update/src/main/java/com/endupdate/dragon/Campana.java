@@ -31,6 +31,8 @@ public class Campana extends Entity implements Animated {
     public static final int PIDE = 3, ESPERA = 34;
     private final AnimHost anim = new AnimHost();
     private int desde = -1000, llama = -1;
+    /** A quiénes ya se les dijo que hay algo esperando en el centro. */
+    private final java.util.Set<java.util.UUID> avisados = new java.util.HashSet<>();
     // (cliente)
     public int sonoVisto, sonoEn = -1000;
 
@@ -70,6 +72,16 @@ public class Campana extends Entity implements Animated {
         }
         if (toques() > 0 && toques() < PIDE && tickCount - desde > 400) {
             entityData.set(TOQUES, 0);
+        }
+        if (tickCount % 20 == 10 && toques() == 0) {
+            for (Player p : l.players()) {
+                // recién llegado: la oye a lo lejos y sabe a dónde ir
+                if (p instanceof net.minecraft.server.level.ServerPlayer s && p.tickCount > 60 && p.distanceTo(this) < 220 && p.onGround() && avisados.add(p.getUUID())) {
+                    com.axeliscore.fx.Fx.titleAxelis(s, Component.translatable("end_update.campana.llegada"), Component.translatable("end_update.campana.llegada.pista"), 0xC79BFF);
+                    Vec3 d = position().subtract(p.position());
+                    Combate.sonido(l, p.position().add(d.scale(Math.min(1, 14 / Math.max(1, d.length())))), "end_update:campana.toque", 0.8F, 0.72F);
+                }
+            }
         }
         if (toques() == 0 && tickCount % 50 == 0) {
             l.sendParticles(net.minecraft.core.particles.ParticleTypes.END_ROD, getX(), getY() + 1.6, getZ(), 5, 1.2, 0.8, 1.2, 0.01);

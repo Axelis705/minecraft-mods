@@ -450,6 +450,9 @@ public class Guardian extends Jefe {
             }
             pensar(l);
             Ataque a = ataqueActual();
+            if (efecto != null && efecto.tipo() == Efecto.LLAMA && (a == null || !a.id.equals("llamarada"))) {
+                apagarRayo();           // le cortaron el fuego a la mitad
+            }
             entityData.set(AGACHADO, a != null && (a.id.equals("mordida") || a.id.equals("llamarada")));
         }
         if (!level().isClientSide()) {
@@ -1409,7 +1412,7 @@ public class Guardian extends Jefe {
         giroTiron = vuelta == null || vuelta.giro > 0 ? -1 : 1;
         Derrumbe q = new Derrumbe();
         q.torre = s;
-        q.y = s.alto() + 8;
+        q.y = s.alto() + 11;
         q.piso = Mth.floor(piso(s.x() * 0.8, s.z() * 0.8).y) + 2;
         derrumbes.add(q);
         Combate.sonido(level(), gancho, "end_update:cadena.enreda", 6F, 1F);
@@ -1501,7 +1504,7 @@ public class Guardian extends Jefe {
                 continue;               // todavía está dando vueltas: la torre aguanta hasta que se estrella
             }
             Ver.Torre s = d.torre;
-            if (d.y == s.alto() + 8) {
+            if (d.y == s.alto() + 11) {
                 for (var c : l.getEntitiesOfClass(net.minecraft.world.entity.boss.enderdragon.EndCrystal.class, s.arriba())) {
                     l.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION_EMITTER, c.getX(), c.getY(), c.getZ(), 1, 0, 0, 0, 0);
                     Combate.sonido(l, c.position(), "minecraft:entity.generic.explode", 5F, 0.8F);
@@ -1520,7 +1523,7 @@ public class Guardian extends Jefe {
                             continue;
                         }
                         l.setBlock(m, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2 | 16);
-                        if (sueltos < 3 && random.nextInt(11) == 0 && (b.is(net.minecraft.world.level.block.Blocks.OBSIDIAN) || b.is(net.minecraft.world.level.block.Blocks.POLISHED_BLACKSTONE_BRICKS))) {
+                        if (sueltos < 3 && random.nextInt(11) == 0 && b.isCollisionShapeFullBlock(l, m)) {
                             sueltos++;
                             pedazo(l, m, b, d.hacia);
                         }
@@ -1985,6 +1988,11 @@ public class Guardian extends Jefe {
         v[0] = giro;
         v[1] = cabeceo;
         return v;
+    }
+
+    /** (Cliente) Dónde está su boca ahora mismo, con la animación que tenga (null si todavía no se dibuja). */
+    public Vec3 bocaCliente(float pt) {
+        return axHost().data.get("boca") instanceof Vec3 b ? new Vec3(Mth.lerp(pt, xo, getX()), Mth.lerp(pt, yo, getY()), Mth.lerp(pt, zo, getZ())).add(b) : null;
     }
 
     /** (Cliente) El color con el que le arde el pecho: late despacio, más aprisa mientras menos vida le queda, y se desboca con la estrella. */

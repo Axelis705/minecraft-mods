@@ -34,6 +34,8 @@ public final class CamaraCine {
     private static float dur;
     private static long saliendo = -1;
     private static CameraType antes;
+    /** La cámara todavía pasa junto a la cabeza del jugador: mientras, no se dibuja (se vería su cara por dentro). */
+    private static boolean encima;
 
     private CamaraCine() {
     }
@@ -45,6 +47,13 @@ public final class CamaraCine {
         //#else
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.RenderHandEvent e) -> {
             if (activa()) {
+                e.setCanceled(true);
+            }
+        });
+        //#endif
+        //#if MC < 26.1
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.client.event.RenderPlayerEvent.Pre e) -> {
+            if (activa() && encima && e.getEntity() == Minecraft.getInstance().player) {
                 e.setCanceled(true);
             }
         });
@@ -82,6 +91,7 @@ public final class CamaraCine {
         inicio = com.axeliscore.plat.Reloj.ms();
         dur = Math.max(0.5F, segundos);
         saliendo = -1;
+        encima = true;
         if (cam == null || cam.level() != mc.level) {
             cam = Asiento.crear(mc.level);
         }
@@ -90,7 +100,8 @@ public final class CamaraCine {
         //#if MC >= 26.1
         //$$ // en 26.x el jugador propio solo se dibuja si la cámara es él y va "separada": tercera persona con el jugador como
         //$$ // entidad de la cámara, y después de que Minecraft la acomoda se pone donde pide la toma (Camera.setPosition, protegido)
-        //$$ mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        //$$ // (los primeros pasos, en primera persona: así no se ve su propia cabeza por dentro)
+        //$$ mc.options.setCameraType(CameraType.FIRST_PERSON);
         //#else
         mc.options.setCameraType(CameraType.FIRST_PERSON);
         mc.setCameraEntity(cam);
@@ -242,6 +253,13 @@ public final class CamaraCine {
             k = Math.min(k, 1 - Ui.ease(s));
         }
         Vec3 pos = ojo.add(donde.subtract(ojo).scale(k));
+        encima = pos.distanceToSqr(ojo) < 1.3 * 1.3;
+        //#if MC >= 26.1
+        //$$ CameraType va = encima ? CameraType.FIRST_PERSON : CameraType.THIRD_PERSON_BACK;
+        //$$ if (mc.options.getCameraType() != va) {
+        //$$     mc.options.setCameraType(va);
+        //$$ }
+        //#endif
         // a dónde mira: de lo que mira el jugador a lo que pide la toma
         Vec3 dirJugador = mc.player.getViewVector(1F);
         Vec3 dirToma = mira.subtract(pos).normalize();

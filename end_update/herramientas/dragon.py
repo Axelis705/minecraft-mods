@@ -63,6 +63,7 @@ class Dragon:
         b("cadena", [0, 32, -22.5], "cuello1", [54, 0, 0])
         b("cabeza", [0, 43, -78], "cuello5", [22, 0, 0])
         b("ojos", [0, 46, -92], "cabeza")
+        b("boca", [0, 40.4, -107], "cabeza")                 # de aquí salen el fuego y el rayo
         b("mandibula", [0, 40.4, -82], "cabeza", [16, 0, 0])
         b("garganta", [0, 40, -84], "mandibula")
         z, padre = 37.0, "cadera"

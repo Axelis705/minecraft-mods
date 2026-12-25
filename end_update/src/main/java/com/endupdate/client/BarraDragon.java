@@ -38,6 +38,7 @@ public final class BarraDragon {
     private static final float[] ROTA = new float[4];
     private static int quien = -1, fase;
     private static float visto, rezago, espera, ultima, edad, muerte, tiembla, destello, dorado, escarcha, aire;
+    private static float letrero = 1;
     private static long antes;
 
     private BarraDragon() {
@@ -220,9 +221,11 @@ public final class BarraDragon {
         if (sale > 0.02F) {
             Component nombre = Axelis.negra(j.getDisplayName().getString());
             Axelis.contorno(g, nombre, (w - Ui.font().width(nombre)) / 2, y + ALTO + 2, Axelis.BLANCO, sale);
+            // mientras ruge sale el nombre de la fase en grande: aquí se quita para que no se encimen
+            letrero += ((j.entrando() ? 0 : 1) - letrero) * Math.min(1, dt * 6);
             Component n = fases.get(Math.min(fases.size() - 1, j.fase())).nombre();
             String s = Component.translatable("axelis_core.jefe.fase", j.fase() + 1).getString() + (n == null ? "" : " · " + n.getString());
-            Axelis.etiquetaContorno(g, s, (w - Axelis.anchoEtiqueta(s, 2)) / 2, y + ALTO + 13, Ui.mix(Axelis.ORO_CLARO, color, 0.35F), 2, sale);
+            Axelis.etiquetaContorno(g, s, (w - Axelis.anchoEtiqueta(s, 2)) / 2, y + ALTO + 13, Ui.mix(Axelis.ORO_CLARO, color, 0.35F), 2, sale * letrero);
         }
         // ---- las astillas
         for (int i = ASTILLAS.size() - 1; i >= 0; i--) {

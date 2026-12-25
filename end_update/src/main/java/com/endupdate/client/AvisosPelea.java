@@ -75,17 +75,18 @@ public final class AvisosPelea {
             return;
         }
         float k = Mth.clamp(cuenta / (float) Guardian.T_NOVA[Math.min(3, d.fase())], 0, 1), late = 0.5F + 0.5F * Mth.sin(t * (6 + 16 * (1 - k)));
-        int color = cubierto ? VERDE : ROJO, ancho = 132, alto = 46, x = w - Math.round((ancho + 8) * Ui.ease(sale)),
+        Component c = Axelis.negra(Component.translatable(cubierto ? "end_update.aviso.cubierto" : "end_update.aviso.cubrete").getString());
+        String s = String.format(java.util.Locale.ROOT, "%.1f", cuenta / 20F), abajo = Component.translatable(cubierto ? "end_update.aviso.quieto" : "end_update.aviso.detras").getString();
+        int color = cubierto ? VERDE : ROJO, ancho = Math.max(132, 20 + Math.max(Ui.font().width(abajo), Ui.font().width(c) + 14 + Ui.font().width(Axelis.negra(s)))), alto = 46,
+                x = w - Math.round((ancho + 8) * Ui.ease(sale)),
                 // en pantallas angostas baja, para no tapar la barra
                 y = w / 2 + BarraDragon.mitad(w) > w - ancho - 12 ? 70 : 8;
         g.fill(x, y, x + ancho, y + alto, Ui.alpha(Axelis.TINTA, 0.82F));
         g.fill(x, y, x + 3, y + alto, Ui.alpha(color, 0.7F + 0.3F * late));
         Axelis.marco(g, x, y, ancho, alto, Ui.alpha(color, 0.35F + 0.4F * late));
-        Component c = Axelis.negra(Component.translatable(cubierto ? "end_update.aviso.cubierto" : "end_update.aviso.cubrete").getString());
         Axelis.contorno(g, c, x + 11, y + 8, Ui.mix(color, 0xFFFFFFFF, 0.25F + 0.4F * late), 1);
-        Axelis.texto(g, Component.translatable(cubierto ? "end_update.aviso.quieto" : "end_update.aviso.detras").getString(), x + 11, y + 21, Axelis.GRIS);
+        Axelis.texto(g, abajo, x + 11, y + 21, Axelis.GRIS);
         // la cuenta: un carril que se acaba y los segundos
-        String s = String.format(java.util.Locale.ROOT, "%.1f", cuenta / 20F);
         Axelis.negraDer(g, s, x + ancho - 8, y + 8, Axelis.BLANCO);
         g.fill(x + 11, y + 35, x + ancho - 8, y + 38, Ui.alpha(0xFFFFFFFF, 0.14F));
         g.fill(x + 11, y + 35, x + 11 + Math.round((ancho - 19) * k), y + 38, color);

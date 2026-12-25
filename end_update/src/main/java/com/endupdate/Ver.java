@@ -39,6 +39,23 @@ public final class Ver {
         return r;
     }
 
+    private static final java.util.Map<String, BlockState> BLOQUES = new java.util.HashMap<>();
+
+    /** Un bloque de Minecraft por su nombre (el primero que exista): algunos cambiaron de nombre o de lugar entre versiones. */
+    public static BlockState bloque(String... nombres) {
+        return BLOQUES.computeIfAbsent(nombres[0], k -> {
+            for (String n : nombres) {
+                for (var b : net.minecraft.core.registries.BuiltInRegistries.BLOCK) {
+                    var id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(b);
+                    if (id.getNamespace().equals("minecraft") && id.getPath().equals(n)) {
+                        return b.defaultBlockState();
+                    }
+                }
+            }
+            return net.minecraft.world.level.block.Blocks.OBSIDIAN.defaultBlockState();
+        });
+    }
+
     /** Las partículas moradas del aliento. */
     public static ParticleOptions aliento() {
         return Combate.particula("dragon_breath");
