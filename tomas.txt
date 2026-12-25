@@ -1,0 +1,5 @@
+N-02B 420 cuadros a 60 fps 38M
+N-04B 420 cuadros a 60 fps 28M
+N-05A 600 cuadros a 60 fps 25M
+N-12A 600 cuadros a 60 fps 16M
+N-12B 600 cuadros a 60 fps 22M

@@ -1,0 +1,11 @@
+12	minecraft:sounds/minecart/base.ogg	0.000	1.000	696.50	-41.50	-38.50	false	LINEAR	654.50	66.62	-112.50	242.2	16.0	neutral
+17	minecraft:sounds/minecart/base.ogg	0.000	1.000	715.50	-37.50	-44.50	false	LINEAR	654.50	66.62	-112.50	242.3	16.0	neutral
+21	minecraft:sounds/minecart/base.ogg	0.000	1.000	738.50	-30.50	-57.50	false	LINEAR	654.50	66.62	-112.50	242.3	16.0	neutral
+24	minecraft:sounds/minecart/base.ogg	0.000	1.000	743.50	-42.50	-38.50	false	LINEAR	654.50	66.62	-112.50	242.4	16.0	neutral
+30	minecraft:sounds/minecart/base.ogg	0.000	1.000	745.50	-38.50	-106.50	false	LINEAR	654.50	66.62	-112.50	242.5	16.0	neutral
+134	minecraft:sounds/mob/bee/loop3.ogg	0.000	1.000	713.50	69.20	-207.60	false	LINEAR	654.50	66.62	-112.50	243.8	6.0	neutral
+179	minecraft:sounds/mob/bee/loop1.ogg	0.000	1.000	753.50	74.20	-143.60	false	LINEAR	654.50	66.62	-112.50	244.0	6.0	neutral
+206	minecraft:sounds/mob/bee/loop1.ogg	0.000	1.000	557.50	93.20	-191.60	false	LINEAR	654.50	66.62	-112.50	244.0	6.0	neutral
+218	minecraft:sounds/mob/bee/loop2.ogg	0.000	1.000	750.50	72.20	-137.60	false	LINEAR	654.50	66.62	-112.50	243.9	6.0	neutral
+230	minecraft:sounds/mob/bee/loop3.ogg	0.000	1.000	720.50	72.20	-179.60	false	LINEAR	654.50	66.62	-112.50	243.9	6.0	neutral
+326	minecraft:sounds/mob/bee/loop5.ogg	0.000	1.000	713.50	69.20	-207.60	false	LINEAR	654.50	66.62	-112.50	242.8	6.0	neutral
